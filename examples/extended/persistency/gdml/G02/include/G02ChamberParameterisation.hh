@@ -34,8 +34,8 @@
 //
 // ----------------------------------------------------------------------------
 
-#ifndef G02ChamberParameterisation_H
-#define G02ChamberParameterisation_H 1
+#ifndef G02CHAMBERPARAMETERISATION_H
+#define G02CHAMBERPARAMETERISATION_H
 
 #include "G4VPVParameterisation.hh"
 #include "globals.hh"

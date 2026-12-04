@@ -1,22 +1,22 @@
 #----------------------------------------------------------------------------
 #
-# MACRO FOR THE GAMMAKNIFE APPLICATION.  
-# 
-# THIS MACRO SIMPLY PERMIT TO  RUN A SIMULATION 
+# MACRO FOR THE GAMMAKNIFE APPLICATION.
+#
+# THIS MACRO SIMPLY PERMIT TO  RUN A SIMULATION
 # WITHOUT THE VISUALISATION
-#   
+#
 #
 # USERS SHOULD GIVE A LOOK TO THE HELP OF THE IDLE TO KNOW
 # THE ACTIVATED MESSSENGERS FOR THE GEOMETRY
 #
-# --------------------------------------------------------------------------------  
+# --------------------------------------------------------------------------------
 
 
 /control/verbose 1
 /tracking/verbose 0
 /run/verbose 1
 /event/verbose 0
- 
+
 
 /control/execute GPS.in                     # Defaults for the GeneralParticleSource
 
@@ -43,5 +43,7 @@
 /calorimeter/helmetSize 14
 
 /gammaknife/loadAngles MachineAngle.in
+# Increase the number of events to get better statistics
+
 /gammaknife/beamOn 10
 /score/dumpQuantityToFile boxMesh_1 eDep eDep_scorer.out

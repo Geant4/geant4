@@ -33,7 +33,7 @@
 #include "TETPSEnergyDeposit.hh"
 
 TETPSEnergyDeposit::TETPSEnergyDeposit(G4String name, TETModelImport* _tetData)
-  :G4PSEnergyDeposit(name), fTetData(_tetData)
+  : G4PSEnergyDeposit(name), fTetData(_tetData)
 {}
 
 G4int TETPSEnergyDeposit::GetIndex(G4Step* aStep)

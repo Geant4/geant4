@@ -37,8 +37,8 @@
 ///
 /// Original author: Jonas Hahnfeld, 2021
 
-#ifndef TrackingManagerHelper_hh
-#define TrackingManagerHelper_hh 1
+#ifndef TRACKINGMANAGERHELPER_HH
+#define TRACKINGMANAGERHELPER_HH
 
 #include "G4TrackVector.hh"
 #include "globals.hh"

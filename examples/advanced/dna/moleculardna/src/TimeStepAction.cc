@@ -59,7 +59,8 @@ void TimeStepAction::StartProcessing()
   auto det = dynamic_cast<const DetectorConstruction*>(
     G4RunManager::GetRunManager()->GetUserDetectorConstruction());
   fDNAGeometry = det->GetDNAGeometry();
-  if (fDNAGeometry == nullptr) {
+  if (fDNAGeometry == nullptr)
+  {
     G4ExceptionDescription exceptionDescription;
     exceptionDescription << "fDNAGeometry is null";
     G4Exception(
@@ -92,21 +93,26 @@ void TimeStepAction::UserReactionAction(const G4Track&, const G4Track&,
 
 void TimeStepAction::RadicalKillDistance()
 {
-  if (fpChemistryTrackHolder == nullptr) {
+  if (fpChemistryTrackHolder == nullptr)
+  {
     G4ExceptionDescription exceptionDescription;
     exceptionDescription << "fpChemistryTrackHolder is null";
     G4Exception(
       "TimeStepAction"
       "RadicalKillDistance",
       "NO_fpChemistryTrackHolder", FatalException, exceptionDescription);
-  }else{
+  }
+  else
+  {
     auto it_begin = fpChemistryTrackHolder->GetMainList()->begin();
     const auto it_end = fpChemistryTrackHolder->GetMainList()->end();
-    while (it_begin != it_end) {
-      G4Track *trackToKill = nullptr;
+    while (it_begin != it_end)
+    {
+      G4Track* trackToKill = nullptr;
 
       const G4VTouchable* touchable = it_begin->GetTouchable();
-      if (touchable == nullptr) {
+      if (touchable == nullptr)
+      {
         ++it_begin;
         continue;
       }
@@ -117,29 +123,36 @@ void TimeStepAction::RadicalKillDistance()
       OctreeNode* octree_track = fDNAGeometry->GetTopOctreeNode(trackLV);
       OctreeNode* octree_mother = fDNAGeometry->GetTopOctreeNode(motherLV);
 
-      if ((octree_track == nullptr) && (octree_mother == nullptr)) {
+      if ((octree_track == nullptr) && (octree_mother == nullptr))
+      {
         trackToKill = *it_begin;
       }
-      else if (octree_track != nullptr) {
+      else if (octree_track != nullptr)
+      {
         const G4AffineTransform& trans = it_begin->GetTouchable()->GetHistory()->GetTopTransform();
         G4ThreeVector pos = trans.TransformPoint(it_begin->GetPosition());
         size_t n = octree_track->SearchOctree(pos, fRadicalKillDistance).size();
-        if (n == 0) {
+        if (n == 0)
+        {
           trackToKill = *it_begin;
         }
-        if (fDNAGeometry->IsInsideHistone(trackLV, pos)) {
+        if (fDNAGeometry->IsInsideHistone(trackLV, pos))
+        {
           trackToKill = *it_begin;
         }
       }
-      else {
+      else
+      {
         const G4AffineTransform& trans = it_begin->GetTouchable()->GetHistory()->GetTopTransform();
         G4ThreeVector pos = trans.TransformPoint(it_begin->GetPosition());
-        if (fDNAGeometry->IsInsideHistone(trackLV, pos)) {
+        if (fDNAGeometry->IsInsideHistone(trackLV, pos))
+        {
           trackToKill = *it_begin;
         }
       }
       ++it_begin;
-      if (trackToKill != nullptr) {
+      if (trackToKill != nullptr)
+      {
         fpChemistryTrackHolder->PushToKill(trackToKill);
         G4Scheduler::Instance()->SetInteractionStep(true);
       }

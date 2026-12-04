@@ -1,5 +1,5 @@
 
-#include "sto"
+#include "sto.hh"
 
 namespace tools
 {

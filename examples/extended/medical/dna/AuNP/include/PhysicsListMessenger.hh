@@ -26,11 +26,12 @@
 /// \file PhysicsListMessenger.hh
 /// \brief Definition of the PhysicsListMessenger class
 
-#ifndef PhysicsListMessenger_h
-#define PhysicsListMessenger_h 1
+#ifndef PHYSICSLISTMESSENGER_H
+#define PHYSICSLISTMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
+
 #include <memory>
 
 class PhysicsList;
@@ -39,15 +40,17 @@ class G4UIcmdWithAString;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class PhysicsListMessenger final : public G4UImessenger {
-public:
-  explicit PhysicsListMessenger(PhysicsList *);
-  ~PhysicsListMessenger() override;
-  void SetNewValue(G4UIcommand *, G4String) override;
-private:
-  PhysicsList *fPhysicsList = nullptr;
-  std::unique_ptr<G4UIdirectory> fPhysDir;
-  std::unique_ptr<G4UIcmdWithAString> fListCmd;
+class PhysicsListMessenger final : public G4UImessenger
+{
+  public:
+    explicit PhysicsListMessenger(PhysicsList*);
+    ~PhysicsListMessenger() override;
+    void SetNewValue(G4UIcommand*, G4String) override;
+
+  private:
+    PhysicsList* fPhysicsList = nullptr;
+    std::unique_ptr<G4UIdirectory> fPhysDir;
+    std::unique_ptr<G4UIcmdWithAString> fListCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

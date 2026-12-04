@@ -226,6 +226,19 @@ class G4CutTubs : public G4CSGSolid
 
   private:
 
+    /**
+     * Direction membership for exits through the axis.
+     */
+    G4bool IsExitDirectionInPhi(const G4ThreeVector& v) const;
+
+    /**
+     * Reports an undefined exit normal without burdening the query stack.
+     */
+    void ReportUndefinedExitNormal(const G4ThreeVector& p, const G4ThreeVector& v,
+                                   G4double distance) const;
+
+  private:
+
     /** Radial and angular tolerances. */
     G4double kRadTolerance, kAngTolerance;
 

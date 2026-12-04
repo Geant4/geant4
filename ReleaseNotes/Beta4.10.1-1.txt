@@ -23,7 +23,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Official platforms:
     + Linux, gcc-4.4.7.
@@ -68,7 +68,7 @@ List of features and fixes included in this Beta release since 10.0.p02:
       reading, and their Root specializations: G4RootAnalysisReader,
       G4RootRNtupleManager. Introduced independent numbering of warnings
       from reader.
-    + Use G4Threading::IsMultithreadedApplication() instead of  
+    + Use G4Threading::IsMultithreadedApplication() instead of
       G4AnalysisManagerState::IsMT() (now removed); this function fixes files
       clean-up at the end of sequential application built against
       multi-threaded libraries.
@@ -79,7 +79,7 @@ List of features and fixes included in this Beta release since 10.0.p02:
   o Digits & Hits:
     -------------
     + Added Merge() methods to G4ScoringManager and G4VScoringMesh, needed
-      for multi-threading. 
+      for multi-threading.
     + Changed method names in G4VScoringMesh and derived classes.
     + Added missing options in command-based scorers in G4ScoreQuantityMessenger
       and G4ScoreQuantityMessengerQCmd.
@@ -132,10 +132,10 @@ List of features and fixes included in this Beta release since 10.0.p02:
     + G4MTcoutDestination: by default ignores the printout during the
       initialization of each thread, as they are identical to each other and
       thus redundant.
-    + Introduced G4SetPinAffinity() function (available only for LINUX): 
+    + Introduced G4SetPinAffinity() function (available only for LINUX):
       "locks" a pthread to the given CPU index. This will be used by run
       category as an option to improve performance on high-core counts CPUs.
-    + New utility function G4Threading::IsMultithreadedApplication() 
+    + New utility function G4Threading::IsMultithreadedApplication()
       and G4Threading::SetMultithreadedApplication(bool) used to specify which
       type of kernel is instantiated indipendently by build type (e.g. to
       distinghuish application migrated to MT or still using sequential run
@@ -257,7 +257,7 @@ List of features and fixes included in this Beta release since 10.0.p02:
       o Added experimental physics lists ShieldingM and NuBeam.
       o FTFP_BERT_TRV: use (temporary) G4HadronHElasticPhysics in order
         to allow testing of improvements in elastic.
-      o FTFP_BERT_HP, QGSP_BIC_HP, QGSP_BERT_HP: set cut on proton to 
+      o FTFP_BERT_HP, QGSP_BIC_HP, QGSP_BERT_HP: set cut on proton to
         zero to simulate all recoils from elastic scattering.
 
   o Electromagnetic Processes:
@@ -303,7 +303,7 @@ List of features and fixes included in this Beta release since 10.0.p02:
       o G4WentzelOKandVIxSection: fixed initialisation for low-energy model
         (this model is not combined with single scattering); fixed small
         inaccuracy for sampling.
-      o G4WentzelVIModel, G4WentzelVIRelModel, G4WentzelOKandVIxSection, 
+      o G4WentzelVIModel, G4WentzelVIRelModel, G4WentzelOKandVIxSection,
         G4eCoulombScatteringModel: revised and make consistent definition
         of min and max scattering angle for single scattering mode.
         Small optimisation to address some CPU penalty.
@@ -397,7 +397,7 @@ List of features and fixes included in this Beta release since 10.0.p02:
         hyperons which can be treated by Chips elastic scattering.
       o G4ChipsAntiBaryonElasticXS: include anti_Omega- in GetPTables().
     + management
-      o G4HadronicProcess: added method GetHadronicInteractionList() allowing 
+      o G4HadronicProcess: added method GetHadronicInteractionList() allowing
         access to the list of registered models, removed obsolete access methods
         to G4EnergyRangeManager.
       o G4HadronicProcessStore: changed to become G4ThreadLocalSingleton,
@@ -469,8 +469,8 @@ List of features and fixes included in this Beta release since 10.0.p02:
         "StateAQ" in G4LundStringFragmentation. This fix increases the
         production of neutral pions, while decreasing the production of
         charged pions. Therefore it affects the simulation of hadronic
-        showers by increasing the electromagnetic component, which makes 
-        the showers more compact and with higher energy response. 
+        showers by increasing the electromagnetic component, which makes
+        the showers more compact and with higher energy response.
     + models/pre_equilibrium
       o Added DeExciteModelDescription() to G4PreCompoundModel.
     + models/radioactive_decay
@@ -610,7 +610,7 @@ List of features and fixes included in this Beta release since 10.0.p02:
       o Added definition of muons and short-lived.
       o Revised method book() of analysis singleton.
     + extended/analysis
-      o Use physics list FTFP_BERT in AnaEx01,02,03. 
+      o Use physics list FTFP_BERT in AnaEx01,02,03.
         Removed custom PhysicList class from shared.
       o Create two ntuples in AnaEx02,03 instead of one in order to
         demonstrate how to do this with all tools.
@@ -744,4 +744,3 @@ List of features and fixes included in this Beta release since 10.0.p02:
         on basic/B1 example).
 
  ----------------------------------------------------------------------------
- 

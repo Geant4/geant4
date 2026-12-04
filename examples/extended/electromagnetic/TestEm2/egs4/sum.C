@@ -15,7 +15,7 @@
    in.open("sum.ascii");
 
    // Create a new histogram with sum.acsii values
-   int nb_bins = 40;   
+   int nb_bins = 40;
    float x_min = 0.25;
    float x_max = 20.25;
    TH1F* h1f = new TH1F("h1f","",nb_bins,x_min,x_max);

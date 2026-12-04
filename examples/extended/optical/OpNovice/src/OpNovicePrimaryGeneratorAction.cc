@@ -80,7 +80,8 @@ void OpNovicePrimaryGeneratorAction::SetOptPhotonPolar()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void OpNovicePrimaryGeneratorAction::SetOptPhotonPolar(G4double angle)
 {
-  if (fParticleGun->GetParticleDefinition()->GetParticleName() != "opticalphoton") {
+  if (fParticleGun->GetParticleDefinition()->GetParticleName() != "opticalphoton")
+  {
     G4ExceptionDescription ed;
     ed << "Warning: the particleGun is not an opticalphoton";
     G4Exception("OpNovicePrimaryGeneratorAction::SetOptPhotonPolar()", "OpNovice_010", JustWarning,

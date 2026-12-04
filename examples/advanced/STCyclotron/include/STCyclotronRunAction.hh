@@ -27,15 +27,15 @@
 //
 // file STCyclotronRunAction.hh
 //
-#ifndef STCyclotronRunAction_h
-#define STCyclotronRunAction_h 1
+#ifndef STCYCLOTRONRUNACTION_H
+#define STCYCLOTRONRUNACTION_H
+
+#include "STCyclotronDetectorConstruction.hh"
+#include "STCyclotronRun.hh"
+#include "STCyclotronRunActionMessenger.hh"
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
-
-#include "STCyclotronRunActionMessenger.hh"
-#include "STCyclotronDetectorConstruction.hh"
-#include "STCyclotronRun.hh"
 
 class G4Run;
 class STCyclotronRun;
@@ -43,27 +43,25 @@ class STCyclotronDetectorConstruction;
 
 class STCyclotronRunAction : public G4UserRunAction
 {
-public:
-  
-  STCyclotronRunAction(STCyclotronDetectorConstruction*);
-  virtual ~STCyclotronRunAction();
+  public:
+    STCyclotronRunAction(STCyclotronDetectorConstruction*);
+    virtual ~STCyclotronRunAction();
 
-  virtual void BeginOfRunAction(const G4Run*);
-  virtual void EndOfRunAction(const G4Run*);
-  virtual G4Run* GenerateRun();   
+    virtual void BeginOfRunAction(const G4Run*);
+    virtual void EndOfRunAction(const G4Run*);
+    virtual G4Run* GenerateRun();
 
-  void SetIrradiationTime(G4double); 
-  
-private:
-  STCyclotronRun* fRun;
-  STCyclotronRunActionMessenger* fMessenger;
-  
-  //position beginning/end of the target
-  //along the z axis (= beam axis)
-  G4double fIn,fOut;
-  
-  //Parameters
-  G4double fIrradiationTime;
+    void SetIrradiationTime(G4double);
+
+  private:
+    STCyclotronRun* fRun;
+    STCyclotronRunActionMessenger* fMessenger;
+
+    // position beginning/end of the target
+    // along the z axis (= beam axis)
+    G4double fIn, fOut;
+
+    // Parameters
+    G4double fIrradiationTime;
 };
 #endif
-

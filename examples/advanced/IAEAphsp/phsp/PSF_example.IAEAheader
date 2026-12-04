@@ -2,13 +2,13 @@ $IAEA_INDEX:
 1000   // Test header
 
 $TITLE:
-PHASESPACE in IAEA format 
+PHASESPACE in IAEA format
 
 $FILE_TYPE:
 0
 
 $CHECKSUM:
-5000 
+5000
 
 $RECORD_CONTENTS:
     1     // X is stored ?
@@ -20,7 +20,7 @@ $RECORD_CONTENTS:
     0     // Weight is stored ?
     0     // Extra floats stored ?
     1     // Extra longs stored ?
-    1     // Incremental history number stored in the extralong array [ 0] 
+    1     // Incremental history number stored in the extralong array [ 0]
 
 $RECORD_CONSTANT:
      5.0000     // Constant Z
@@ -60,9 +60,9 @@ $MACHINE_TYPE:
 $MONTE_CARLO_CODE_VERSION:
 
 $GLOBAL_PHOTON_ENERGY_CUTOFF:
-  0.00000 
+  0.00000
 $GLOBAL_PARTICLE_ENERGY_CUTOFF:
-  0.00000 
+  0.00000
 $COORDINATE_SYSTEM_DESCRIPTION:
 
 //  OPTIONAL INFORMATION
@@ -88,7 +88,7 @@ $INSTITUTION:
 $LINK_VALIDATION:
 
 $ADDITIONAL_NOTES:
-This is IAEA header as defined in the technical 
+This is IAEA header as defined in the technical
 report IAEA(NDS)-0484, Vienna, 2006
 
 $STATISTICAL_INFORMATION_PARTICLES:

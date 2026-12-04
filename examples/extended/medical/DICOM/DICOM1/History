@@ -6,15 +6,20 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-09-28 I. Hrivnacova (DICOM-V11-04-00)
+- README.md: documented run_DICOM_HEAD.mac.
+- README.md: identified 1.g4, 2.g4 and 3.g4 as binary data files rather
+  than command macros.
+
 ## 2025-04-24 Ben Morgan (DICOM-V11-03-00)
 - Refactor DICOM examples into single project. Retain this History file for
-  legacy reasons. 
-  
+  legacy reasons.
+
   **All new entries must go in the main `History`file in the top level DICOM
   directory.**
 
 ## 2024-06-05 L. T. Anh (DICOM-V11-02-00)
-- Correct symbols for Chlorine and Potassium elements in function 
+- Correct symbols for Chlorine and Potassium elements in function
   InitialisationOfMaterials().
 
 ## 2023-12-03 A. Howard (DICOM-V11-01-02)
@@ -25,11 +30,11 @@ It must **not** be used as a substitute for writing good git commit messages!
   navigation (default).
 - Updated README and .README to be more correct and include description of
   G4PSDoseDeposit3D and its usage for nested parameterisation.
-  
+
 ## 2023-11-25 C. Mancini (DICOM-V11-01-01)
 - Modified DicomNestedPhantomParameterisation: removed the "static" descriptor
   from the  "G4Material* mate" instantiation.
-  
+
 ## 2023-09-02 Gabriele Cosmo (DICOM-V11-01-00)
 - Removed forward declaration for G4VTouchable.
 

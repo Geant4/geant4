@@ -33,33 +33,31 @@
 //
 // -------------------------------------------------------------------
 
-#ifndef XrayFluoVDetectorType_hh
-#define XrayFluoVDetectorType_hh 1
+#ifndef XRAYFLUOVDETECTORTYPE_HH
+#define XRAYFLUOVDETECTORTYPE_HH
 
 #include "globals.hh"
 
 class XrayFluoVDetectorType
 
 {
-public:
-  
-  virtual ~XrayFluoVDetectorType();
-  virtual G4String GetDetectorMaterial()=0;
-  virtual G4double ResponseFunction(G4double)=0;
-  //returns a random value of the energy measured according to the tabulated
-  //peack just lower of the energy deposited. the third integer not always is used. 
-  //when it used, user must specify it, otherwise, he gets a runtime error.
-  virtual G4double GetInfData(G4double,G4double,G4int=0)=0;
-  //returns a random value of the energy measured according to the tabulated
-  //peack just upper of the energy deposited. the third integer not always is used. 
-  //when it used, user must specify it, otherwise, he gets a runtime error.
-  virtual G4double GetSupData(G4double,G4double,G4int=0)=0;
-  virtual void LoadResponseData(G4String)=0;
-  virtual void LoadEfficiencyData(G4String)=0;
-  
-protected:
-  
-  XrayFluoVDetectorType();
+  public:
+    virtual ~XrayFluoVDetectorType();
+    virtual G4String GetDetectorMaterial() = 0;
+    virtual G4double ResponseFunction(G4double) = 0;
+    // returns a random value of the energy measured according to the tabulated
+    // peack just lower of the energy deposited. the third integer not always is used.
+    // when it used, user must specify it, otherwise, he gets a runtime error.
+    virtual G4double GetInfData(G4double, G4double, G4int = 0) = 0;
+    // returns a random value of the energy measured according to the tabulated
+    // peack just upper of the energy deposited. the third integer not always is used.
+    // when it used, user must specify it, otherwise, he gets a runtime error.
+    virtual G4double GetSupData(G4double, G4double, G4int = 0) = 0;
+    virtual void LoadResponseData(G4String) = 0;
+    virtual void LoadEfficiencyData(G4String) = 0;
+
+  protected:
+    XrayFluoVDetectorType();
 };
 
 #endif

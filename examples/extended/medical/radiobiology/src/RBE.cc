@@ -23,11 +23,14 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file RBE.cc
+//
+/// \file radiobiology/src/RBE.cc
 /// \brief Implementation of the RadioBio::RBE class
 
 #include "RBE.hh"
 
+#include "G4Element.hh"
+#include "G4NistManager.hh"
 #include "G4Pow.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4UnitsTable.hh"
@@ -41,17 +44,38 @@
 // added.
 #include "Dose.hh"
 #include "Manager.hh"
-#include <G4NistManager.hh>
 
 #include <algorithm>
-#include <cstdlib>
 #include <fstream>
 #include <iomanip>
-#include <iostream>
 #include <numeric>
 #include <sstream>
 
-#define width 15L
+namespace
+{
+constexpr std::streamsize columnWidth = 15;
+
+/** Split a string into parts using a delimiter and strip spaces and quotes. */
+std::vector<G4String> Split(const G4String& line, const G4String& delimiter)
+{
+  std::vector<G4String> result;
+
+  std::size_t current = 0;
+  std::size_t pos = 0;
+
+  while (pos != G4String::npos) {
+    pos = line.find(delimiter, current);
+    G4String token = line.substr(current, pos - current);
+
+    G4StrUtil::strip(token);
+    G4StrUtil::strip(token, '\"');
+
+    result.push_back(token);
+    current = pos + delimiter.size();
+  }
+  return result;
+}
+}  // namespace
 
 namespace RadioBio
 {
@@ -110,38 +134,6 @@ void RBE::PrintParameters()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-/**
- * @short Split string into parts using a delimiter.
- *
- * @param line a string to be splitted
- * @param delimiter a string to be looked for
- *
- * Usage: Help function for reading CSV
- * Also remove spaces and quotes around.
- * Note: If delimiter is inside a string, the function fails!
- */
-std::vector<G4String> split(const G4String& line, const G4String& delimiter)
-{
-  std::vector<G4String> result;
-
-  size_t current = 0;
-  size_t pos = 0;
-
-  while (pos != G4String::npos) {
-    pos = line.find(delimiter, current);
-    G4String token = line.substr(current, pos - current);
-
-    G4StrUtil::strip(token);
-    G4StrUtil::strip(token, '\"');
-
-    result.push_back(token);
-    current = pos + delimiter.size();
-  }
-  return result;
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
 void RBE::LoadLEMTable(G4String path)
 {
   std::ifstream in(path);
@@ -149,71 +141,90 @@ void RBE::LoadLEMTable(G4String path)
     std::stringstream ss;
     ss << "Cannot open LEM table input file: " << path;
     G4Exception("RBE::LoadData", "WrongTable", FatalException, ss.str().c_str());
+    return;
   }
 
   // Start with the first line
   G4String line;
-  if (!getline(in, line)) {
+  if (!std::getline(in, line)) {
     std::stringstream ss;
     ss << "Cannot read header from the LEM table file: " << path;
     G4Exception("RBE::LoadLEMTable", "CannotReadHeader", FatalException, ss.str().c_str());
+    return;
   }
-  std::vector<G4String> header = split(line, ",");
+  std::vector<G4String> header = Split(line, ",");
 
   // Find the order of columns
   std::vector<G4String> columns = {"alpha_x", "beta_x", "D_t",  "specific_energy",
                                    "alpha",   "beta",   "cell", "particle"};
-  std::map<G4String, int> columnIndices;
-  for (auto columnName : columns) {
-    auto pos = find(header.begin(), header.end(), columnName);
+  std::map<G4String, G4int> columnIndices;
+  for (const auto& columnName : columns) {
+    auto pos = std::find(header.begin(), header.end(), columnName);
     if (pos == header.end()) {
       std::stringstream ss;
       ss << "Column " << columnName << " not present in the LEM table file.";
       G4Exception("RBE::LoadLEMTable", "ColumnNotPresent", FatalException, ss.str().c_str());
+      return;
     }
     else {
-      columnIndices[columnName] = distance(header.begin(), pos);
+      columnIndices[columnName] = static_cast<G4int>(std::distance(header.begin(), pos));
     }
   }
 
   // Continue line by line
-  while (getline(in, line)) {
-    std::vector<G4String> lineParts = split(line, ",");
+  while (std::getline(in, line)) {
+    if (line.empty()) continue;
+
+    std::vector<G4String> lineParts = Split(line, ",");
+    if (lineParts.size() != header.size()) {
+      std::stringstream ss;
+      ss << "Malformed row in the LEM table file: expected " << header.size() << " columns, got "
+         << lineParts.size() << ".";
+      G4Exception("RBE::LoadLEMTable", "MalformedRow", FatalException, ss.str().c_str());
+      return;
+    }
     G4String cellLine = lineParts[columnIndices["cell"]];
     // G4int element = elements.at(lineParts[columnIndices["particle"]]);
     G4NistManager* man = G4NistManager::Instance();
-    G4int element = man->FindOrBuildElement(lineParts[columnIndices["particle"]])->GetZasInt();
+    const auto* elementDefinition = man->FindOrBuildElement(lineParts[columnIndices["particle"]]);
+    if (elementDefinition == nullptr) {
+      G4Exception("RBE::LoadLEMTable", "UnknownElement", FatalException,
+                  "The LEM table contains an unknown particle element.");
+      return;
+    }
+    const G4int element = elementDefinition->GetZasInt();
 
     fTablesEnergy[cellLine][element].push_back(
       std::stod(lineParts[columnIndices["specific_energy"]]) * MeV);
-    fTablesAlpha[cellLine][element].push_back(stod(lineParts[columnIndices["alpha"]]));
+    fTablesAlpha[cellLine][element].push_back(std::stod(lineParts[columnIndices["alpha"]]));
     /* fTablesLet[cellLine][element].push_back(
         stod(lineParts[columnIndices["let"]])
     ); */
-    fTablesBeta[cellLine][element].push_back(stod(lineParts[columnIndices["beta"]]));
+    fTablesBeta[cellLine][element].push_back(std::stod(lineParts[columnIndices["beta"]]));
 
-    fTablesAlphaX[cellLine] = stod(lineParts[columnIndices["alpha_x"]]) / gray;
-    fTablesBetaX[cellLine] = stod(lineParts[columnIndices["beta_x"]]) / (gray * gray);
-    fTablesDoseCut[cellLine] = stod(lineParts[columnIndices["D_t"]]) * gray;
+    fTablesAlphaX[cellLine] = std::stod(lineParts[columnIndices["alpha_x"]]) / gray;
+    fTablesBetaX[cellLine] = std::stod(lineParts[columnIndices["beta_x"]]) / (gray * gray);
+    fTablesDoseCut[cellLine] = std::stod(lineParts[columnIndices["D_t"]]) * gray;
   }
 
   // Sort the tables by energy
   // (https://stackoverflow.com/a/12399290/2692780)
-  for (auto aPair : fTablesEnergy) {
-    for (auto ePair : aPair.second) {
+  for (const auto& aPair : fTablesEnergy) {
+    for (const auto& ePair : aPair.second) {
       std::vector<G4double>& tableEnergy = fTablesEnergy[aPair.first][ePair.first];
       std::vector<G4double>& tableAlpha = fTablesAlpha[aPair.first][ePair.first];
       std::vector<G4double>& tableBeta = fTablesBeta[aPair.first][ePair.first];
 
-      std::vector<size_t> idx(tableEnergy.size());
-      iota(idx.begin(), idx.end(), 0);
-      std::sort(idx.begin(), idx.end(),
-                [&tableEnergy](size_t i1, size_t i2) { return tableEnergy[i1] < tableEnergy[i2]; });
+      std::vector<std::size_t> idx(tableEnergy.size());
+      std::iota(idx.begin(), idx.end(), 0);
+      std::sort(idx.begin(), idx.end(), [&tableEnergy](std::size_t i1, std::size_t i2) {
+        return tableEnergy[i1] < tableEnergy[i2];
+      });
 
       std::vector<std::vector<G4double>*> tables = {&tableEnergy, &tableAlpha, &tableBeta};
       for (std::vector<G4double>* table : tables) {
         std::vector<G4double> copy = *table;
-        for (size_t i = 0; i < copy.size(); ++i) {
+        for (std::size_t i = 0; i < copy.size(); ++i) {
           (*table)[i] = copy[idx[i]];
         }
         // G4cout << (*table)[0];
@@ -226,9 +237,9 @@ void RBE::LoadLEMTable(G4String path)
   if (fVerboseLevel > 0) {
     G4cout << "RBE: read LEM data for the following cell lines and elements [number of points]:"
            << G4endl;
-    for (auto aPair : fTablesEnergy) {
+    for (const auto& aPair : fTablesEnergy) {
       G4cout << "- " << aPair.first << ": ";
-      for (auto ePair : aPair.second) {
+      for (const auto& ePair : aPair.second) {
         G4cout << ePair.first << "[" << ePair.second.size() << "] ";
       }
       G4cout << G4endl;
@@ -245,11 +256,13 @@ void RBE::SetCellLine(G4String name)
   if (fTablesEnergy.size() == 0) {
     G4Exception("RBE::SetCellLine", "NoCellLine", FatalException,
                 "Cannot select cell line, probably LEM table not loaded yet?");
+    return;
   }
   if (fTablesEnergy.find(name) == fTablesEnergy.end()) {
     std::stringstream str;
     str << "Cell line " << name << " not found in the LEM table.";
     G4Exception("RBE::SetCellLine", "", FatalException, str.str().c_str());
+    return;
   }
   else {
     fAlphaX = fTablesAlphaX[name];
@@ -265,7 +278,7 @@ void RBE::SetCellLine(G4String name)
     fMinEnergies.clear();
     fMaxEnergies.clear();
 
-    for (auto energyPair : *fActiveTableEnergy) {
+    for (const auto& energyPair : *fActiveTableEnergy) {
       if (!fMinZ || (energyPair.first < fMinZ)) fMinZ = energyPair.first;
       if (energyPair.first > fMaxZ) fMaxZ = energyPair.first;
 
@@ -288,6 +301,7 @@ std::tuple<G4double, G4double> RBE::GetHitAlphaAndBeta(G4double E, G4int Z)
   if (!fActiveTableEnergy) {
     G4Exception("RBE::GetHitAlphaAndBeta", "NoCellLine", FatalException,
                 "No cell line selected. Please, do it using the /rbe/cellLine command.");
+    return {0., 0.};
   }
 
   // Check we are in the tables
@@ -316,8 +330,8 @@ std::tuple<G4double, G4double> RBE::GetHitAlphaAndBeta(G4double E, G4int Z)
   std::vector<G4double>& vecBeta = (*fActiveTableBeta)[Z];
 
   // Find the row in energy tables
-  const auto eLarger = upper_bound(begin(vecEnergy), end(vecEnergy), E);
-  const G4int lower = distance(begin(vecEnergy), eLarger) - 1;
+  const auto eLarger = std::upper_bound(vecEnergy.begin(), vecEnergy.end(), E);
+  const G4int lower = static_cast<G4int>(std::distance(vecEnergy.begin(), eLarger)) - 1;
   const G4int upper = lower + 1;
 
   // Interpolation
@@ -340,6 +354,9 @@ std::tuple<G4double, G4double> RBE::GetHitAlphaAndBeta(G4double E, G4int Z)
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 // Zaider & Rossi alpha & Beta mean
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
 void RBE::ComputeAlphaAndBeta()
 {
   // Skip RBE computation if calculation not enabled.
@@ -359,7 +376,7 @@ void RBE::ComputeAlphaAndBeta()
   fAlpha.resize(fAlphaNumerator.size());  // Initialize with the same number of elements
   fBeta.resize(fBetaNumerator.size());  // Initialize with the same number of elements
 
-  for (size_t ii = 0; ii < fDenominator.size(); ii++) {
+  for (std::size_t ii = 0; ii < fDenominator.size(); ii++) {
     if (fDenominator[ii] > 0) {
       fAlpha[ii] = fAlphaNumerator[ii] / (fDenominator[ii] * gray);
       fBeta[ii] = std::pow(fBetaNumerator[ii] / (fDenominator[ii] * gray), 2.0);
@@ -439,53 +456,56 @@ void RBE::GetDose()
 {
   // Get the pointer to dose. If it does not exist, launch an exception
   const Dose* dose = dynamic_cast<const Dose*>(Manager::GetInstance()->GetQuantity("Dose"));
-  if (dose == nullptr)
+  if (dose == nullptr) {
     G4Exception("RBE::Compute", "RBEMissingDose", FatalException,
                 "Trying to compute RBE without knowing the dose. Please add a valid dose or "
                 "disable RBE calculation");
+    return;
+  }
 
   // Check whether dose has been calculated.
   // If not, give a warning
-  if (!dose->HasBeenCalculated())
+  if (!dose->HasBeenCalculated()) {
     G4Exception("RBE::Compute", "RBEDoseNotCalculated", JustWarning,
                 "Dose has not been calculated yet while computing RBE, that will be wrong."
                 " Please, first calculate dose");
+  }
   // Copy the proper vector from Dose class to RBE class
   fDose = dose->GetDose();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void RBE::SetDenominator(const RBE::array_type denom)
+void RBE::SetDenominator(const RBE::array_type& denominator)
 {
   if (fVerboseLevel > 1) {
     G4cout << "RBE: Setting denominator..." << G4endl;
   }
-  fDenominator = denom;
+  fDenominator = denominator;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void RBE::AddDenominator(const RBE::array_type denom)
+void RBE::AddDenominator(const RBE::array_type& denominator)
 {
   if (fVerboseLevel > 1) {
     G4cout << "RBE: Adding denominator...";
   }
   if (fDenominator.size()) {
-    fDenominator += denom;
+    fDenominator += denominator;
   }
   else {
     if (fVerboseLevel > 1) {
       G4cout << " (created empty array)";
     }
-    fDenominator = denom;
+    fDenominator = denominator;
   }
-  G4cout << G4endl;
+  if (fVerboseLevel > 1) G4cout << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void RBE::SetAlphaNumerator(const RBE::array_type alpha)
+void RBE::SetAlphaNumerator(const RBE::array_type& alpha)
 {
   if (fVerboseLevel > 1) {
     G4cout << "RBE: Setting alpha numerator..." << G4endl;
@@ -495,7 +515,7 @@ void RBE::SetAlphaNumerator(const RBE::array_type alpha)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void RBE::SetBetaNumerator(const RBE::array_type beta)
+void RBE::SetBetaNumerator(const RBE::array_type& beta)
 {
   if (fVerboseLevel > 1) {
     G4cout << "RBE: Setting beta numerator..." << G4endl;
@@ -505,7 +525,7 @@ void RBE::SetBetaNumerator(const RBE::array_type beta)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void RBE::AddAlphaNumerator(const RBE::array_type alpha)
+void RBE::AddAlphaNumerator(const RBE::array_type& alpha)
 {
   if (fVerboseLevel > 1) {
     G4cout << "RBE: Adding alpha numerator...";
@@ -519,12 +539,12 @@ void RBE::AddAlphaNumerator(const RBE::array_type alpha)
     }
     fAlphaNumerator = alpha;
   }
-  G4cout << G4endl;
+  if (fVerboseLevel > 1) G4cout << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void RBE::AddBetaNumerator(const RBE::array_type beta)
+void RBE::AddBetaNumerator(const RBE::array_type& beta)
 {
   if (fVerboseLevel > 1) {
     G4cout << "RBE: Adding beta numerator...";
@@ -538,7 +558,7 @@ void RBE::AddBetaNumerator(const RBE::array_type beta)
     }
     fBetaNumerator = beta;
   }
-  G4cout << G4endl;
+  if (fVerboseLevel > 1) G4cout << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -553,35 +573,39 @@ void RBE::StoreAlphaAndBeta()
     return;
   }
 
-  G4String AlphaBetaPath = fPath + "_AlphaAndBeta.out";
+  const G4String alphaBetaPath = fPath + "_AlphaAndBeta.out";
   if (fVerboseLevel > 1) {
     G4cout << "RBE: Writing alpha and beta..." << G4endl;
   }
-  std::ofstream ofs(AlphaBetaPath);
-
   Compute();
 
-  if (ofs.is_open()) {
-    ofs << std::left << std::setw(width) << "i" << std::setw(width) << "j" << std::setw(width)
-        << "k" << std::setw(width) << "alpha" << std::setw(width) << "beta " << G4endl;
-
-    auto voxSensDet = VoxelizedSensitiveDetector::GetInstance();
-
-    // Alpha and beta are written only if valid. If value is -nan, 0 is written
-    // on the text file
-    for (G4int i = 0; i < voxSensDet->GetVoxelNumberAlongX(); i++)
-      for (G4int j = 0; j < voxSensDet->GetVoxelNumberAlongY(); j++)
-        for (G4int k = 0; k < voxSensDet->GetVoxelNumberAlongZ(); k++) {
-          G4int v = voxSensDet->GetThisVoxelNumber(i, j, k);
-
-          ofs << std::left << std::setw(width) << i << std::setw(width) << j << std::setw(width)
-              << k << std::setw(width) << (std::isnan(fAlpha[v]) ? 0 : (fAlpha[v] * gray))
-              << std::setw(width) << (std::isnan(fBeta[v]) ? 0 : (fBeta[v] * std::pow(gray, 2.0)))
-              << G4endl;
-        }
+  std::ofstream ofs(alphaBetaPath);
+  if (!ofs.is_open()) {
+    G4Exception("RBE::StoreAlphaAndBeta", "RBEFileNotOpen", JustWarning,
+                ("Cannot open RBE alpha/beta output file: " + alphaBetaPath).c_str());
+    return;
   }
+
+  ofs << std::left << std::setw(columnWidth) << "i" << std::setw(columnWidth) << "j"
+      << std::setw(columnWidth) << "k" << std::setw(columnWidth) << "alpha"
+      << std::setw(columnWidth) << "beta " << G4endl;
+
+  auto voxSensDet = VoxelizedSensitiveDetector::GetInstance();
+
+  // Alpha and beta are written only if valid. If value is -nan, 0 is written
+  // on the text file
+  for (G4int i = 0; i < voxSensDet->GetVoxelNumberAlongX(); i++)
+    for (G4int j = 0; j < voxSensDet->GetVoxelNumberAlongY(); j++)
+      for (G4int k = 0; k < voxSensDet->GetVoxelNumberAlongZ(); k++) {
+        G4int v = voxSensDet->GetThisVoxelNumber(i, j, k);
+
+        ofs << std::left << std::setw(columnWidth) << i << std::setw(columnWidth) << j
+            << std::setw(columnWidth) << k << std::setw(columnWidth)
+            << (std::isnan(fAlpha[v]) ? 0 : (fAlpha[v] * gray)) << std::setw(columnWidth)
+            << (std::isnan(fBeta[v]) ? 0 : (fBeta[v] * std::pow(gray, 2.0))) << G4endl;
+      }
   if (fVerboseLevel > 0) {
-    G4cout << "RBE: Alpha and beta written to " << AlphaBetaPath << G4endl;
+    G4cout << "RBE: Alpha and beta written to " << alphaBetaPath << G4endl;
   }
 }
 
@@ -597,34 +621,41 @@ void RBE::StoreRBE()
     return;
   }
 
-  G4String RBEPath = fPath + "_RBE.out";
-  if (fSaved == true)
+  const G4String rbePath = fPath + "_RBE.out";
+  if (fSaved) {
     G4Exception("RBE::StoreRBE", "RBEOverwrite", JustWarning,
                 "Overwriting RBE file. For multiple runs, change filename.");
-  std::ofstream ofs(RBEPath);
+  }
 
   Compute();
 
-  if (ofs.is_open()) {
-    ofs << std::left << std::setw(width) << "i" << std::setw(width) << "j" << std::setw(width)
-        << "k" << std::setw(width) << "Dose(Gy)" << std::setw(width) << "ln(S) " << std::setw(width)
-        << "Survival" << std::setw(width) << "DoseB(Gy)" << std::setw(width) << "RBE" << G4endl;
-
-    auto voxSensDet = VoxelizedSensitiveDetector::GetInstance();
-
-    for (G4int i = 0; i < voxSensDet->GetVoxelNumberAlongX(); i++)
-      for (G4int j = 0; j < voxSensDet->GetVoxelNumberAlongY(); j++)
-        for (G4int k = 0; k < voxSensDet->GetVoxelNumberAlongZ(); k++) {
-          G4int v = voxSensDet->GetThisVoxelNumber(i, j, k);
-
-          ofs << std::left << std::setw(width) << i << std::setw(width) << j << std::setw(width)
-              << k << std::setw(width) << (fDose[v] / gray) << std::setw(width) << fLnS[v]
-              << std::setw(width) << fSurvival[v] << std::setw(width) << fDoseX[v] / gray
-              << std::setw(width) << (std::isnan(fRBE[v]) ? 0. : fRBE[v]) << G4endl;
-        }
+  std::ofstream ofs(rbePath);
+  if (!ofs.is_open()) {
+    G4Exception("RBE::StoreRBE", "RBEFileNotOpen", JustWarning,
+                ("Cannot open RBE output file: " + rbePath).c_str());
+    return;
   }
+
+  ofs << std::left << std::setw(columnWidth) << "i" << std::setw(columnWidth) << "j"
+      << std::setw(columnWidth) << "k" << std::setw(columnWidth) << "Dose(Gy)"
+      << std::setw(columnWidth) << "ln(S) " << std::setw(columnWidth) << "Survival"
+      << std::setw(columnWidth) << "DoseB(Gy)" << std::setw(columnWidth) << "RBE" << G4endl;
+
+  auto voxSensDet = VoxelizedSensitiveDetector::GetInstance();
+
+  for (G4int i = 0; i < voxSensDet->GetVoxelNumberAlongX(); i++)
+    for (G4int j = 0; j < voxSensDet->GetVoxelNumberAlongY(); j++)
+      for (G4int k = 0; k < voxSensDet->GetVoxelNumberAlongZ(); k++) {
+        G4int v = voxSensDet->GetThisVoxelNumber(i, j, k);
+
+        ofs << std::left << std::setw(columnWidth) << i << std::setw(columnWidth) << j
+            << std::setw(columnWidth) << k << std::setw(columnWidth) << (fDose[v] / gray)
+            << std::setw(columnWidth) << fLnS[v] << std::setw(columnWidth) << fSurvival[v]
+            << std::setw(columnWidth) << fDoseX[v] / gray << std::setw(columnWidth)
+            << (std::isnan(fRBE[v]) ? 0. : fRBE[v]) << G4endl;
+      }
   if (fVerboseLevel > 0) {
-    G4cout << "RBE: RBE written to " << RBEPath << G4endl;
+    G4cout << "RBE: RBE written to " << rbePath << G4endl;
   }
 
   fSaved = true;
@@ -642,6 +673,7 @@ void RBE::Reset()
   fDenominator = 0.0;
   fDose = 0.0;
   fCalculated = false;
+  fSaved = false;
   if (fVerboseLevel > 1) {
     G4cout << fAlphaNumerator.size() << " points." << G4endl;
   }
@@ -649,12 +681,18 @@ void RBE::Reset()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void RBE::AddFromAccumulable(G4VAccumulable* GenAcc)
+void RBE::AddFromAccumulable(G4VAccumulable* genericAccumulable)
 {
-  RBEAccumulable* acc = (RBEAccumulable*)GenAcc;
-  AddAlphaNumerator(acc->GetAlphaNumerator());
-  AddBetaNumerator(acc->GetBetaNumerator());
-  AddDenominator(acc->GetDenominator());
+  auto* accumulable = dynamic_cast<RBEAccumulable*>(genericAccumulable);
+  if (accumulable == nullptr) {
+    G4Exception("RBE::AddFromAccumulable", "WrongAccumulable", FatalException,
+                "RBE received an accumulable of the wrong type.");
+    return;
+  }
+
+  AddAlphaNumerator(accumulable->GetAlphaNumerator());
+  AddBetaNumerator(accumulable->GetBetaNumerator());
+  AddDenominator(accumulable->GetDenominator());
 
   fCalculated = false;
 }

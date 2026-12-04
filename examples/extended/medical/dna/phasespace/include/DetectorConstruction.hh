@@ -38,12 +38,12 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef DetectorConstruction_h
-#define DetectorConstruction_h 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "G4Box.hh"
-#include "G4Orb.hh"
 #include "G4NistManager.hh"
+#include "G4Orb.hh"
 #include "G4PVPlacement.hh"
 #include "G4VUserDetectorConstruction.hh"
 #include "G4VisAttributes.hh"
@@ -57,27 +57,25 @@ class DetectorConstruction : public G4VUserDetectorConstruction
   public:
     DetectorConstruction();
     ~DetectorConstruction() override;
-    
+
     G4VPhysicalVolume* Construct() override;
-    
+
     void SetMaterial(const G4String&);
-    void SetWorldSize(G4double); 
-    void SetScorerRadius(G4double); 
+    void SetWorldSize(G4double);
+    void SetScorerRadius(G4double);
 
   public:
-    
-    G4Material* MaterialWithDensity(G4String, G4double); 
+    G4Material* MaterialWithDensity(G4String, G4double);
 
-    G4double GetWorldSize() {return fWorldSize;};
-    G4double GetScorerRadius() {return fScorerRadius;};
-    const G4LogicalVolume* GetLogicalWorld() const {return fpLogicWorld;};
-    const G4LogicalVolume* GetLogicalScorer() const {return fpLogicScorer;}; 
-  
+    G4double GetWorldSize() { return fWorldSize; };
+    G4double GetScorerRadius() { return fScorerRadius; };
+    const G4LogicalVolume* GetLogicalWorld() const { return fpLogicWorld; };
+    const G4LogicalVolume* GetLogicalScorer() const { return fpLogicScorer; };
+
   private:
-   
     G4double fWorldSize = 0.;
     G4double fScorerRadius = 0.;
-    
+
     void DefineMaterials();
 
     DetectorMessenger* fpDetectorMessenger = nullptr;

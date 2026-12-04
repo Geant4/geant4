@@ -12,7 +12,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2026-01-09 Ben Morgan (persistency-V11-04-00)
 - Update header guards to style/format required by Geant4 coding guidelines.
 
-## 2022-05-10 Ben Morgan (persistency-V11-01-01) 
+## 2022-05-10 Ben Morgan (persistency-V11-01-01)
 - Split build of G4persistency into G4mctruth, G4geomtext and (optional) G4gdml
   libraries.
 
@@ -28,7 +28,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2022-01-28 Ben Morgan (persistency-V11-00-01)
 - Replace `geant4_global_library_target` with direct file inclusion and
   call to `geant4_add_category` to define library build from source modules.
-  
+
 ## 2021-12-10 Ben Morgan (persistency-V11-00-00)
 - Change to new Markdown History format
 

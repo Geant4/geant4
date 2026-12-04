@@ -37,7 +37,7 @@
 // * Organisation:      ESA/ESTEC, Noordwijk, THe Netherlands           *
 // *                                                                    *
 // **********************************************************************
-// 
+//
 // CHANGE HISTORY
 // --------------
 //
@@ -58,50 +58,45 @@
 // 06.11.2000 R.Nartallo
 // - First implementation of xray_telescope Physics list
 // - Based on Chandra and XMM models
-// 
+//
 // **********************************************************************
 
 #include "XrayTelSteppingAction.hh"
-#include "globals.hh"
-#include "G4Track.hh"
-#include "G4Step.hh"
-#include "G4Threading.hh"
 
 #include "XrayTelAnalysis.hh"
 
-XrayTelSteppingAction::XrayTelSteppingAction() 
-{;}
+#include "G4Step.hh"
+#include "G4Threading.hh"
+#include "G4Track.hh"
+#include "globals.hh"
 
+XrayTelSteppingAction::XrayTelSteppingAction()
+{
+  ;
+}
 
-XrayTelSteppingAction::~XrayTelSteppingAction()
-{ }
-
+XrayTelSteppingAction::~XrayTelSteppingAction() {}
 
 void XrayTelSteppingAction::UserSteppingAction(const G4Step* step)
 {
   G4bool entering = false;
   G4Track* track = step->GetTrack();
 
-  G4String volName; 
-  if (track->GetVolume()) volName =  track->GetVolume()->GetName(); 
+  G4String volName;
+  if (track->GetVolume()) volName = track->GetVolume()->GetName();
   G4String nextVolName;
-  if (track->GetNextVolume()) nextVolName =  track->GetNextVolume()->GetName();
+  if (track->GetNextVolume()) nextVolName = track->GetNextVolume()->GetName();
 
   XrayTelAnalysis* analysis = XrayTelAnalysis::getInstance();
- 
+
   // Entering Detector
-  if (volName != "Detector_P" && nextVolName == "Detector_P") 
-    {
-      entering = true;
-      analysis->Update(track->GetKineticEnergy(),G4Threading::G4GetThreadId());
-    }
+  if (volName != "Detector_P" && nextVolName == "Detector_P")
+  {
+    entering = true;
+    analysis->Update(track->GetKineticEnergy(), G4Threading::G4GetThreadId());
+  }
 
   // Do the analysis related to this step
- 
-  analysis->analyseStepping(*track,entering);
 
+  analysis->analyseStepping(*track, entering);
 }
-
-
-
-

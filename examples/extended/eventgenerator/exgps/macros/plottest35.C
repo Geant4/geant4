@@ -12,7 +12,7 @@
   // histogram for energy spectra
   int n = 41;
   float bin[41];
-  
+
   for (int i = 0; i < n; i++) {
     bin[i] =pow(10,(-2+0.1*i));
   }
@@ -48,7 +48,7 @@
   h_1->Draw("same") ;
   c1->Update();
   c1->Print("test35.png");
-  
+
   input_file_1->Close();
   input_file_2->Close();
 }

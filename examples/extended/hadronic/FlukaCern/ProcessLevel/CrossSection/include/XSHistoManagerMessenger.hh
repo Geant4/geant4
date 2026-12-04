@@ -41,7 +41,6 @@
 //
 // ***************************************************************************
 
-
 #ifndef HISTO_MANAGER_MESSENGER_HH
 #define HISTO_MANAGER_MESSENGER_HH
 

@@ -5,6 +5,9 @@ which **must** added in reverse chronological order (newest at the top).
 It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
+## 2026-09-02 Stewart Boogert (visVtk-V11-04-02)
+- Fix VTK warnings for VTK 9.7 (Typical Mac brew) whilst maintaining compilation
+  with alma9 and VTK 9.5
 
 ## 2026-06-08 Ben Morgan (visVtk-V11-04-01)
 - Add headers required for used declarations.

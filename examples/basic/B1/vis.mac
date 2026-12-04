@@ -1,4 +1,4 @@
-# Macro file for the visualization setting in the initialization phase 
+# Macro file for the visualization setting in the initialization phase
 # of the B1 example when running in interactive mode
 #
 
@@ -92,10 +92,10 @@
 /vis/scene/add/logo    # 3D logo
 #
 # Frame
-/vis/set/colour red
+/vis/set/frameColour red
 /vis/set/lineWidth 2
 /vis/scene/add/frame   # Simple frame around the view
-/vis/set/colour        # Revert to default colour (white)
+/vis/set/frameColour   # Revert to default colour (white)
 /vis/set/lineWidth     # Revert to default line width (1.)
 #
 # Attach text to one edge of Shape1, with a small, fixed offset

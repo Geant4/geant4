@@ -55,10 +55,10 @@ class G4EmDataRegistry
 
     // create or access data handler
     // nTable - number of tables in a new handler
-    G4EmDataHandler* GetHandlerByName(const G4String&, std::size_t nTable);
+    G4EmDataHandler* GetHandlerByName(const G4String&);
 
-    // register a new handler
-    void Register(G4LossTableManager*, G4int threadID);
+    // register a new manager
+    void Register(G4LossTableManager*);
 
     // register a new handler
     void Register(G4EmDataHandler*);
@@ -90,7 +90,7 @@ class G4EmDataRegistry
     // build tables in parallel
     void BuildTablesInParallel(const G4int verbose);
 
-    const std::vector<const G4ParticleDefinition*>& ListForParallelBuild() const;
+    const std::vector<const G4ParticleDefinition*>& ListOfParticles() const;
 
     G4bool TablesAreBuilt(const G4ParticleDefinition*, const G4int id);
 
@@ -103,8 +103,6 @@ class G4EmDataRegistry
   private:
 
     G4EmDataRegistry();
-
-    G4EmDataHandler* EmDataHandler(const G4String&);
 
     static G4EmDataRegistry* instance;
     G4EmParameters* theParameters;
@@ -120,7 +118,6 @@ class G4EmDataRegistry
     std::vector<G4LossTableManager*> fManagers;
     std::vector<const G4ParticleDefinition*> fParticle;
     std::vector<G4int> isBuilt;
-    std::vector<G4int> fID;
     std::vector<G4double>* theDensityFactor;
     std::vector<G4int>* theDensityIdx;
     std::vector<G4bool>* theFlag;

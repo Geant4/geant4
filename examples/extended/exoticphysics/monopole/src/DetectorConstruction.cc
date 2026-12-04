@@ -138,10 +138,12 @@ void DetectorConstruction::PrintParameters()
 
 void DetectorConstruction::SetSizeX(G4double value)
 {
-  if (value > 0.0) {
+  if (value > 0.0)
+  {
     fAbsorSizeX = value;
     fWorldSizeX = 1.2 * fAbsorSizeX;
-    if (G4StateManager::GetStateManager()->GetCurrentState() != G4State_PreInit) {
+    if (G4StateManager::GetStateManager()->GetCurrentState() != G4State_PreInit)
+    {
       G4RunManager::GetRunManager()->ReinitializeGeometry();
     }
   }
@@ -151,10 +153,12 @@ void DetectorConstruction::SetSizeX(G4double value)
 
 void DetectorConstruction::SetSizeYZ(G4double value)
 {
-  if (value > 0.0) {
+  if (value > 0.0)
+  {
     fAbsorSizeYZ = value;
     fWorldSizeYZ = 1.2 * fAbsorSizeYZ;
-    if (G4StateManager::GetStateManager()->GetCurrentState() != G4State_PreInit) {
+    if (G4StateManager::GetStateManager()->GetCurrentState() != G4State_PreInit)
+    {
       G4RunManager::GetRunManager()->ReinitializeGeometry();
     }
   }
@@ -166,15 +170,18 @@ void DetectorConstruction::SetMaterial(const G4String& namemat)
 {
   // search the material by its name
   G4Material* mat = G4NistManager::Instance()->FindOrBuildMaterial(namemat);
-  if (!mat) {
+  if (!mat)
+  {
     G4cout << "!!! DetectorConstruction::SetMaterial: WARNING Material <" << namemat
            << "> does not exist in DB" << G4endl;
     return;
   }
   // new material is found out
-  if (mat != fAbsorMaterial) {
+  if (mat != fAbsorMaterial)
+  {
     fAbsorMaterial = mat;
-    if (fLogAbsor) {
+    if (fLogAbsor)
+    {
       fLogAbsor->SetMaterial(mat);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -186,7 +193,8 @@ void DetectorConstruction::SetMaterial(const G4String& namemat)
 void DetectorConstruction::ConstructSDandField()
 {
   // Define magnetic field
-  if (!fMonFieldSetup.Get()) {
+  if (!fMonFieldSetup.Get())
+  {
     G4MonopoleFieldSetup* fieldSetup = new G4MonopoleFieldSetup();
     G4AutoDelete::Register(fieldSetup);  // Kernel will delete the F01FieldSetup
     fMonFieldSetup.Put(fieldSetup);
@@ -199,7 +207,8 @@ void DetectorConstruction::ConstructSDandField()
 void DetectorConstruction::SetMaxStepSize(G4double step)
 {
   fMaxStepSize = step;
-  if (fLogAbsor) {
+  if (fLogAbsor)
+  {
     fLogAbsor->SetUserLimits(new G4UserLimits(fMaxStepSize));
   }
 }

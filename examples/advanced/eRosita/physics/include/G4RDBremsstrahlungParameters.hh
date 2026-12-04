@@ -49,58 +49,45 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDBREMSSTRAHLUNGPARAMETERS_HH
-#define G4RDBREMSSTRAHLUNGPARAMETERS_HH 1
+#define G4RDBREMSSTRAHLUNGPARAMETERS_HH
 
-#include "globals.hh"
 #include "G4DataVector.hh"
+#include "globals.hh"
+
 #include <map>
 
 class G4RDVEMDataSet;
 class G4RDVDataSetAlgorithm;
 
-class G4RDBremsstrahlungParameters {
+class G4RDBremsstrahlungParameters
+{
+  public:
+    G4RDBremsstrahlungParameters(const G4String& name, size_t num, G4int minZ = 1, G4int maxZ = 99);
 
-public:
+    ~G4RDBremsstrahlungParameters();
 
-  G4RDBremsstrahlungParameters(const G4String& name, size_t num, G4int minZ = 1, G4int maxZ = 99);
+    G4double Parameter(G4int parameterIndex, G4int Z, G4double energy) const;
 
-  ~G4RDBremsstrahlungParameters();
+    G4double ParameterC(G4int index) const;
 
-  G4double Parameter(G4int parameterIndex, G4int Z, G4double energy) const;
+    void PrintData() const;
 
-  G4double ParameterC(G4int index) const;
+  private:
+    // hide assignment operator
+    G4RDBremsstrahlungParameters(const G4RDBremsstrahlungParameters&);
+    G4RDBremsstrahlungParameters& operator=(const G4RDBremsstrahlungParameters& right);
 
-  void PrintData() const;
+    void LoadData(const G4String& name);
 
-private:
+    std::map<G4int, G4RDVEMDataSet*, std::less<G4int>> param;
 
-  // hide assignment operator
-  G4RDBremsstrahlungParameters(const G4RDBremsstrahlungParameters&);
-  G4RDBremsstrahlungParameters & operator=(const G4RDBremsstrahlungParameters &right);
+    G4DataVector paramC;
+    G4DataVector activeZ;
 
-  void LoadData(const G4String& name);
+    G4int zMin;
+    G4int zMax;
 
-  std::map<G4int,G4RDVEMDataSet*,std::less<G4int> > param;
-
-  G4DataVector paramC;
-  G4DataVector activeZ;
-
-  G4int zMin;
-  G4int zMax;
-
-  size_t length;
-
+    size_t length;
 };
- 
+
 #endif
-
-
-
-
-
-
-
-
-
-
-

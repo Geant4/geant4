@@ -30,11 +30,11 @@
 //
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef RunActionMessenger_h
-#define RunActionMessenger_h 1
+#ifndef RUNACTIONMESSENGER_H
+#define RUNACTIONMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class RunAction;
 class G4UIcmdWithAString;
@@ -43,20 +43,19 @@ class G4UIcmdWithAString;
 
 /// Messenger of Run action class. It is used basically to set the output filename.
 
-class RunActionMessenger: public G4UImessenger
+class RunActionMessenger : public G4UImessenger
 {
-public: 
+  public:
     RunActionMessenger(RunAction*);
     ~RunActionMessenger() override;
-    
+
     void SetNewValue(G4UIcommand*, G4String) override;
-    
-private: 
+
+  private:
     RunAction* fRunAction{nullptr};
-    G4UIcmdWithAString* fSetFileNameCmd{nullptr};   
+    G4UIcmdWithAString* fSetFileNameCmd{nullptr};
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

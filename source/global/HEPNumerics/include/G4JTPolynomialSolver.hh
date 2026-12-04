@@ -60,7 +60,11 @@
 
 #include "globals.hh"
 
+#include <algorithm>
+#include <array>
 #include <cmath>
+#include <cstddef>
+#include <utility>
 #include <vector>
 
 class G4JTPolynomialSolver
@@ -74,6 +78,83 @@ class G4JTPolynomialSolver
 
   private:
 
+    // The solver is currently used for polynomials of degree at most eight
+    // in geometry navigation. Keep those work buffers within the solver
+    // object, while retaining a generic heap-backed path for higher degrees.
+    class Workspace
+    {
+      public:
+
+        Workspace() = default;
+        explicit Workspace(std::size_t size) { assign(size, 0.); }
+        Workspace(const Workspace& rhs) : fInline(rhs.fInline), fHeap(rhs.fHeap), fSize(rhs.fSize)
+        {
+          SelectStorage();
+        }
+        Workspace(Workspace&& rhs) noexcept
+          : fInline(std::move(rhs.fInline)), fHeap(std::move(rhs.fHeap)), fSize(rhs.fSize)
+        {
+          SelectStorage();
+          rhs.SelectStorage();
+        }
+
+        Workspace& operator=(const Workspace& rhs)
+        {
+          if (this != &rhs)
+          {
+            fInline = rhs.fInline;
+            fHeap = rhs.fHeap;
+            fSize = rhs.fSize;
+            SelectStorage();
+          }
+          return *this;
+        }
+
+        Workspace& operator=(Workspace&& rhs) noexcept
+        {
+          if (this != &rhs)
+          {
+            fInline = std::move(rhs.fInline);
+            fHeap = std::move(rhs.fHeap);
+            fSize = rhs.fSize;
+            SelectStorage();
+            rhs.SelectStorage();
+          }
+          return *this;
+        }
+
+        void assign(std::size_t size, G4double value)
+        {
+          fSize = size;
+          if (UsesInlineStorage())
+          {
+            std::fill_n(fInline.begin(), size, value);
+            fData = fInline.data();
+          }
+          else
+          {
+            fHeap.assign(size, value);
+            fData = fHeap.data();
+          }
+        }
+
+        G4double& operator[](std::size_t index) { return fData[index]; }
+
+        const G4double& operator[](std::size_t index) const { return fData[index]; }
+
+      private:
+
+        static constexpr std::size_t kInlineCapacity = 9;
+
+        G4bool UsesInlineStorage() const { return fSize <= kInlineCapacity; }
+        void SelectStorage() { fData = UsesInlineStorage() ? fInline.data() : fHeap.data(); }
+
+        std::array<G4double, kInlineCapacity> fInline{};
+        std::vector<G4double> fHeap;
+        std::size_t fSize = 0;
+        G4double* fData = fInline.data();
+    };
+
     void Quadratic(G4double a, G4double b1, G4double c, G4double* sr, G4double* si, G4double* lr,
                    G4double* li);
     void ComputeFixedShiftPolynomial(G4int l2, G4int* nz);
@@ -82,16 +163,16 @@ class G4JTPolynomialSolver
     void ComputeScalarFactors(G4int* type);
     void ComputeNextPolynomial(G4int* type);
     void ComputeNewEstimate(G4int type, G4double* uu, G4double* vv);
-    void QuadraticSyntheticDivision(G4int n, G4double* u, G4double* v, std::vector<G4double>& p,
-                                    std::vector<G4double>& q, G4double* a, G4double* b);
+    void QuadraticSyntheticDivision(G4int n, G4double* u, G4double* v, Workspace& p, Workspace& q,
+                                    G4double* a, G4double* b);
 
   private:
 
-    std::vector<G4double> p;
-    std::vector<G4double> qp;
-    std::vector<G4double> k;
-    std::vector<G4double> qk;
-    std::vector<G4double> svk;
+    Workspace p;
+    Workspace qp;
+    Workspace k;
+    Workspace qk;
+    Workspace svk;
 
     G4double sr = 0.0;
     G4double si = 0.0;

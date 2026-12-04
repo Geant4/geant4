@@ -23,7 +23,8 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file DoseMessenger.cc
+//
+/// \file radiobiology/src/DoseMessenger.cc
 /// \brief Implementation of the RadioBio::DoseMessenger class
 
 #include "DoseMessenger.hh"
@@ -43,7 +44,7 @@ namespace RadioBio
 
 DoseMessenger::DoseMessenger(Dose* dose) : G4UImessenger(), fDose(dose)
 {
-  // Diretory for dose commands
+  // Directory for dose commands
   fDoseDir = new G4UIdirectory("/dose/");
   fDoseDir->SetGuidance("commands to setup dose calculation");
 

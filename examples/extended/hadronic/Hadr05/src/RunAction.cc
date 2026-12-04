@@ -58,7 +58,8 @@ G4Run* RunAction::GenerateRun()
 void RunAction::BeginOfRunAction(const G4Run*)
 {
   // keep run condition
-  if (fPrimary) {
+  if (fPrimary)
+  {
     G4ParticleDefinition* particle = fPrimary->GetParticleGun()->GetParticleDefinition();
     G4double energy = fPrimary->GetParticleGun()->GetParticleEnergy();
     fRun->SetPrimary(particle, energy);
@@ -71,7 +72,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
 
   // save Rndm status and open the timer
 
-  if (isMaster) {
+  if (isMaster)
+  {
     //    G4Random::showEngineStatus();
     fTimer = new G4Timer();
     fTimer->Start();
@@ -83,9 +85,11 @@ void RunAction::BeginOfRunAction(const G4Run*)
 void RunAction::EndOfRunAction(const G4Run*)
 {
   // compute and print statistic
-  if (isMaster) {
+  if (isMaster)
+  {
     fTimer->Stop();
-    if (!((G4RunManager::GetRunManager()->GetRunManagerType() == G4RunManager::sequentialRM))) {
+    if (!((G4RunManager::GetRunManager()->GetRunManagerType() == G4RunManager::sequentialRM)))
+    {
       G4cout << "\n"
              << "Total number of events:  " << fRun->GetNumberOfEvent() << G4endl;
       G4cout << "Master thread time:  " << *fTimer << G4endl;
@@ -95,7 +99,8 @@ void RunAction::EndOfRunAction(const G4Run*)
   }
   // save histograms
   G4AnalysisManager* analysis = G4AnalysisManager::Instance();
-  if (analysis->IsActive()) {
+  if (analysis->IsActive())
+  {
     analysis->Write();
     analysis->CloseFile();
   }

@@ -46,10 +46,12 @@ void WLSTrackingAction::PreUserTrackingAction(const G4Track* aTrack)
 
   auto trackInformation = new WLSUserTrackInformation();
 
-  if (aTrack->GetMomentumDirection().z() > 0.0) {
+  if (aTrack->GetMomentumDirection().z() > 0.0)
+  {
     trackInformation->AddStatusFlag(right);
   }
-  else {
+  else
+  {
     trackInformation->AddStatusFlag(left);
   }
 

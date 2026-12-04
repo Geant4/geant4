@@ -48,11 +48,14 @@ SteppingAction::~SteppingAction() {}
 void SteppingAction::UserSteppingAction(const G4Step* aStep)
 {
   G4StepPoint* endPoint = aStep->GetPostStepPoint();
-  G4String procName = endPoint->GetProcessDefinedStep()->GetProcessName();
+  const auto* process = endPoint->GetProcessDefinedStep();
+  if (!process) return;
+  G4String procName = process->GetProcessName();
 
   // count processes
   //
   fRunAction->CountProcesses(procName);
+  fRunAction->SumTrackLength(aStep->GetStepLength());
 
   // plot energy transfered
   //
@@ -63,7 +66,7 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   G4double E2 = endPoint->GetKineticEnergy();
   G4double etrans = E1 - E2;
   G4double lgepsE = 0.;
-  if (etrans > 0.) lgepsE = std::log10(etrans / E1);
+  if (etrans > 0. && E1 > 0.) lgepsE = std::log10(etrans / E1);
 
   G4int id = 0;
   if (procName == "muIoni")
@@ -83,7 +86,15 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
     id = 7;
   else if (procName == "muToMuonPairProd")
     id = 8;
-  fHistoManager->FillHisto(id, lgepsE);
+  // Along-step energy-loss limits are not discrete interactions.
+  G4bool interaction =
+    endPoint->GetStepStatus() == fPostStepDoItProc
+    && (aStep->GetNumberOfSecondariesInCurrentStep() > 0 || procName == "muonNuclear");
+  if (id > 0 && interaction)
+  {
+    fRunAction->CountInteraction();
+    if (etrans > 0. && E1 > 0.) fHistoManager->FillHisto(id, lgepsE);
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

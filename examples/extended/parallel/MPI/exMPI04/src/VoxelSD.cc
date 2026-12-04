@@ -61,7 +61,8 @@ G4bool VoxelSD::ProcessHits(G4Step* astep, G4TouchableHistory*)
   Analysis* myana = Analysis::GetAnalysis();
 
   // incident position
-  if (tid == 1 && iz == 1000) {  // scored @ first layer
+  if (tid == 1 && iz == 1000)
+  {  // scored @ first layer
     myana->FillIncident(x0);
   }
 

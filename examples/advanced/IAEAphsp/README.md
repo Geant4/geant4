@@ -1,13 +1,11 @@
-\page ExampleIAEAphsp Example IAEAphsp
-
 # IAEAphsp — Geant4 Advanced Example
 
 Author: M.A. Cortes-Giraldo et al.
 Date: 14 Oct. 2025
 Email: miancortes@us.es
 
-IAEAphsp is an advanced Geant4 example that demonstrates **reading** and 
-**writing** IAEA phase-space (IAEAphsp) files (a binary `*.IAEAphsp` with 
+IAEAphsp is an advanced Geant4 example that demonstrates **reading** and
+**writing** IAEA phase-space (IAEAphsp) files (a binary `*.IAEAphsp` with
 human-readable `*.IAEAheader`) within a minimal, configurable application.
 The IAEAphsp format is defined by the IAEA Nuclear Data Section; this example
 shows how to use IAEAphsp files as input source (i.e. as a primary generator)
@@ -27,18 +25,18 @@ More information on the IAEAphsp format can be found at
 
 The most specific files of this example are:
 
-  - `phsp/` directory: Contains two IAEAphsp examples, 
+  - `phsp/` directory: Contains two IAEAphsp examples,
     1. The "test" IAEAphsp file available from the IAEAphsp project website,
     2. "PSF_example", an illustrative phsp file storing 200 particles (40 of
     each kind) recorded during 1000 original histories.
   - `iaea_phsp/` directory: Contains the files defining the IAEAphsp format
   and routines.
   - Three testing macro files:
-    - `test-reader.mac`: Case in which we only read an IAEAphsp file, no 
+    - `test-reader.mac`: Case in which we only read an IAEAphsp file, no
     IAEAphsp outputs.
-    - `test-writer.mac`: Regular particle gun is used, particles at specific 
+    - `test-writer.mac`: Regular particle gun is used, particles at specific
     phsp planes (z const) are recorded in IAEAphsp output files.
-    - `test-rw.mac`: Performs both reading and writing operations with 
+    - `test-rw.mac`: Performs both reading and writing operations with
     IAEAphsp files.
   - In addition, `vis.mac` macro is used for an interactive session.
 
@@ -46,7 +44,7 @@ The most specific files of this example are:
 
 ## Geometry
 
-Just a **box world volume** is created. You can configure world half-sizes at 
+Just a **box world volume** is created. You can configure world half-sizes at
 runtime via the UI commands in `/my_geom/` directory:
 ```
 /my_geom/worldXY  <L> <unit>   # world XY half-size
@@ -182,7 +180,7 @@ mkdir build && cd build
 cmake -DGeant4_DIR="$Geant4_DIR" ..
 cmake --build . --parallel
 ```
-This produces the executable **`IAEAphsp`** and copies the example macros and 
+This produces the executable **`IAEAphsp`** and copies the example macros and
 phsp files into the `build/` directory.
 
 ---
@@ -203,7 +201,7 @@ Use the provided macros from the build directory:
 ./IAEAphsp test-rw.mac
 ./IAEAphsp vis.mac
 ```
-This example accepts an **optional** thread-count as a second argument (MT 
+This example accepts an **optional** thread-count as a second argument (MT
 builds):
 ```bash
 ./IAEAphsp test-reader.mac 4

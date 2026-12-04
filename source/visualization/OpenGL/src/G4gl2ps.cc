@@ -29,7 +29,7 @@
 
 #include "G4gl2ps.hh"
 
-#include <tools/gl2ps>
+#include <tools/gl2ps.hh>
 
 #include <cstdlib>
 #include <cstring>

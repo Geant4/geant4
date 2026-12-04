@@ -53,10 +53,12 @@ void Run::SetPrimary(const G4ParticleDefinition* particle, G4double energy)
 void Run::CountProcesses(const G4String& procName)
 {
   std::map<G4String, G4int>::iterator it = fProcCounter.find(procName);
-  if (it == fProcCounter.end()) {
+  if (it == fProcCounter.end())
+  {
     fProcCounter[procName] = 1;
   }
-  else {
+  else
+  {
     fProcCounter[procName]++;
   }
 }
@@ -89,13 +91,16 @@ void Run::Merge(const G4Run* run)
 
   // map: processes count
   std::map<G4String, G4int>::const_iterator it;
-  for (it = localRun->fProcCounter.begin(); it != localRun->fProcCounter.end(); ++it) {
+  for (it = localRun->fProcCounter.begin(); it != localRun->fProcCounter.end(); ++it)
+  {
     G4String procName = it->first;
     G4int localCount = it->second;
-    if (fProcCounter.find(procName) == fProcCounter.end()) {
+    if (fProcCounter.find(procName) == fProcCounter.end())
+    {
       fProcCounter[procName] = localCount;
     }
-    else {
+    else
+    {
       fProcCounter[procName] += localCount;
     }
   }
@@ -122,20 +127,17 @@ void Run::EndOfRun()
          << " of " << material->GetName() << " (density: " << G4BestUnit(density, "Volumic Mass")
          << ")" << G4endl;
 
-  if (numberOfEvent == 0) {
+  if (numberOfEvent == 0)
+  {
     G4cout.precision(dfprec);
     return;
   }
 
   G4double dNbOfEvents = (G4double)numberOfEvent;
-  G4cout << "\n Energy deposit:   " 
-         << G4BestUnit(fEdep/dNbOfEvents,  "Energy") << G4endl;
-  G4cout << " Energy leakage:   " 
-         << G4BestUnit(fEleak/dNbOfEvents, "Energy") << G4endl;
-  G4cout << " Edep + Eleak:     " 
-         << G4BestUnit((fEdep+fEleak)/dNbOfEvents, "Energy") << G4endl;
-  G4cout << " \n NIEL energy calculated: " 
-         << G4BestUnit(fNIEL/dNbOfEvents,  "Energy") << G4endl;
+  G4cout << "\n Energy deposit:   " << G4BestUnit(fEdep / dNbOfEvents, "Energy") << G4endl;
+  G4cout << " Energy leakage:   " << G4BestUnit(fEleak / dNbOfEvents, "Energy") << G4endl;
+  G4cout << " Edep + Eleak:     " << G4BestUnit((fEdep + fEleak) / dNbOfEvents, "Energy") << G4endl;
+  G4cout << " \n NIEL energy calculated: " << G4BestUnit(fNIEL / dNbOfEvents, "Energy") << G4endl;
 
   // nb of tracks and steps per event
   //
@@ -150,7 +152,8 @@ void Run::EndOfRun()
   G4cout << "\n Process calls frequency :" << G4endl;
   G4int index = 0;
   std::map<G4String, G4int>::iterator it;
-  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++) {
+  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++)
+  {
     G4String procName = it->first;
     G4int count = it->second;
     G4String space = " ";
@@ -200,7 +203,15 @@ void Run::EndOfRun()
   G4cout << "\n proj Range = " << G4BestUnit(fProjRange, "Length")
          << "   rms = " << G4BestUnit(projRms, "Length");
 
-  G4cout << "\n proj/true  = " << fProjRange / fTrueRange;
+  G4cout << "\n proj/true  = ";
+  if (fTrueRange > 0.)
+  {
+    G4cout << fProjRange / fTrueRange;
+  }
+  else
+  {
+    G4cout << "not applicable (zero true range)";
+  }
 
   G4cout << "\n transverse dispersion at end = " << G4BestUnit(trvsRms, "Length");
 

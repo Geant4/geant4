@@ -9,4 +9,3 @@
 /vis/viewer/set/timeWindow/displayHeadTime true -0.1 -0.8 24 1.0 0.0 0.0
 /control/alias timeWindow 5
 /control/loop movie_chemistry.loop startTime -{timeWindow} {endTime} 1
-

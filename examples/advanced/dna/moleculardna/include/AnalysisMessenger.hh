@@ -51,6 +51,7 @@ class AnalysisMessenger : public G4UImessenger
     void SetNewValue(G4UIcommand*, G4String) override;
 
   protected:
+
   private:
     AnalysisManager* fpAnalysisManager;
 
@@ -63,6 +64,13 @@ class AnalysisMessenger : public G4UImessenger
     std::unique_ptr<G4UIcmdWithAnInteger> fpDSBDistance;
     std::unique_ptr<G4UIcmdWithoutParameter> fpTestClassifier;
     std::unique_ptr<G4UIcmdWithAString> fpFileName;
+
+    // For PSF
+    std::unique_ptr<G4UIdirectory> fPSFDir;
+    std::unique_ptr<G4UIcmdWithAString> fPatternCmd;
+    std::unique_ptr<G4UIcmdWithAString> fNOriginalCmd;
+    std::unique_ptr<G4UIcmdWithAString> fSamplingModeCmd;
+    std::unique_ptr<G4UIcmdWithAString> fPSFNTupleName;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

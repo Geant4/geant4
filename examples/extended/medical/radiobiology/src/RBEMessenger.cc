@@ -23,7 +23,8 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file RBEMessenger.cc
+//
+/// \file radiobiology/src/RBEMessenger.cc
 /// \brief Implementation of the RadioBio::RBEMessenger class
 
 #include "RBEMessenger.hh"

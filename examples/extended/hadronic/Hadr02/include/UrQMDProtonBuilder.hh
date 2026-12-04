@@ -29,8 +29,8 @@
 //---------------------------------------------------------------------------
 //
 
-#ifndef UrQMDProtonBuilder_h
-#define UrQMDProtonBuilder_h
+#ifndef URQMDPROTONBUILDER_H
+#define URQMDPROTONBUILDER_H
 
 #include "G4HadronElasticProcess.hh"
 #include "G4HadronInelasticProcess.hh"

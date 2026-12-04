@@ -42,8 +42,8 @@ namespace B3
 
 PrimaryGeneratorAction::PrimaryGeneratorAction()
 {
-  G4int n_particle = 1;
-  fParticleGun = new G4ParticleGun(n_particle);
+  G4int nofParticles = 1;
+  fParticleGun = new G4ParticleGun(nofParticles);
 
   // default particle kinematic
 
@@ -67,7 +67,8 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
 {
   G4ParticleDefinition* particle = fParticleGun->GetParticleDefinition();
-  if (particle == G4ChargedGeantino::ChargedGeantino()) {
+  if (particle == G4ChargedGeantino::ChargedGeantino())
+  {
     // fluorine
     G4int Z = 9, A = 18;
     G4double ionCharge = 0. * eplus;

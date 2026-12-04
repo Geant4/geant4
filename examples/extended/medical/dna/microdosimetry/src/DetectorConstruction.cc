@@ -95,7 +95,8 @@ void DetectorConstruction::DefineMaterials()
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
-  if (fPhysiWorld) {
+  if (fPhysiWorld)
+  {
     return fPhysiWorld;
   }
   DefineMaterials();
@@ -173,9 +174,11 @@ void DetectorConstruction::SetMaterial(const G4String& materialChoice)
   // Search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fpWaterMaterial = pttoMaterial;
-    if (fLogicWorld) {
+    if (fLogicWorld)
+    {
       fLogicWorld->SetMaterial(fpWaterMaterial);
     }
     G4RunManager::GetRunManager()->GeometryHasBeenModified();

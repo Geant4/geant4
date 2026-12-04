@@ -101,15 +101,18 @@ void PhysicsList::ConstructProcess()
   fEmPhysicsList->ConstructProcess();
   fDecayPhysicsList->ConstructProcess();
 
-  if (nullptr != fRadDecayPhysicsList) {
+  if (nullptr != fRadDecayPhysicsList)
+  {
     fRadDecayPhysicsList->ConstructProcess();
   }
 
-  if (!fDNAPL) {
+  if (!fDNAPL)
+  {
     fEmDNAActivator->ConstructProcess();
   }
 
-  if (fIsTrackingCutSet) {
+  if (fIsTrackingCutSet)
+  {
     TrackingCut();
   }
 }
@@ -118,7 +121,8 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::AddPhysics(const G4String& name)
 {
-  if (name == fEmPhysics) {
+  if (name == fEmPhysics)
+  {
     return;
   }
 
@@ -127,55 +131,66 @@ void PhysicsList::AddPhysics(const G4String& name)
 
   fEmPhysics = name;
 
-  if (name == "emstandard_opt0") {
+  if (name == "emstandard_opt0")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics();
     fDNAPL = false;
   }
-  else if (name == "emstandard_opt3") {
+  else if (name == "emstandard_opt3")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option3();
     fDNAPL = false;
   }
-  else if (name == "emstandard_opt4") {
+  else if (name == "emstandard_opt4")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option4();
     fDNAPL = false;
   }
-  else if (name == "raddecay") {
+  else if (name == "raddecay")
+  {
     if (nullptr == fRadDecayPhysicsList) fRadDecayPhysicsList = new G4RadioactiveDecayPhysics();
   }
-  else if (name == "emlivermore") {
+  else if (name == "emlivermore")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmLivermorePhysics();
     fDNAPL = false;
   }
-  else if (name == "empenelope") {
+  else if (name == "empenelope")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmPenelopePhysics();
     fDNAPL = false;
   }
-  else if (name == "DNA_Opt2") {
+  else if (name == "DNA_Opt2")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option2();
     fDNAPL = true;
   }
-  else if (name == "DNA_Opt4") {
+  else if (name == "DNA_Opt4")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option4();
     fDNAPL = true;
   }
-  else if (name == "DNA_Opt6") {
+  else if (name == "DNA_Opt6")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option6();
     fDNAPL = true;
   }
-  else if (name == "DNA_Opt8") {
+  else if (name == "DNA_Opt8")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option8();
     fDNAPL = true;
   }
-  else {
+  else
+  {
     G4cout << "### PhysicsList::AddPhysics Warning: Physics List <" << name
            << "> is does not exist - the command ignored" << G4endl;
   }

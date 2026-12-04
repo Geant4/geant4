@@ -26,20 +26,21 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
+#include "HadrontherapyMatrix.hh"
+
+#include "HadrontherapyAnalysisFileMessenger.hh"
+#include "HadrontherapyPrimaryGeneratorAction.hh"
+#include "HadrontherapySteppingAction.hh"
+
+#include "G4ParticleGun.hh"
+#include "G4RunManager.hh"
+#include "G4SystemOfUnits.hh"
+#include "globals.hh"
+
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <sstream>
-#include <iomanip>
-
-#include "HadrontherapyMatrix.hh"
-#include "HadrontherapyPrimaryGeneratorAction.hh"
-#include "globals.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4RunManager.hh"
-#include "G4ParticleGun.hh"
-#include "HadrontherapySteppingAction.hh"
-#include "HadrontherapyAnalysisFileMessenger.hh"
-#include "G4SystemOfUnits.hh"
 #include <time.h>
 
 HadrontherapyAnalysis* HadrontherapyAnalysis::instance = 0;
@@ -47,94 +48,93 @@ HadrontherapyAnalysis* HadrontherapyAnalysis::instance = 0;
 
 HadrontherapyAnalysis::HadrontherapyAnalysis()
 {
-    fMess = new HadrontherapyAnalysisFileMessenger(this);
+  fMess = new HadrontherapyAnalysisFileMessenger(this);
 }
 
 /////////////////////////////////////////////////////////////////////////////
 HadrontherapyAnalysis::~HadrontherapyAnalysis()
 {
-    delete fMess;
+  delete fMess;
 }
 
 /////////////////////////////////////////////////////////////////////////////
-HadrontherapyAnalysis* HadrontherapyAnalysis::GetInstance(){
-
-    if (instance == 0) instance = new HadrontherapyAnalysis;
-    return instance;
+HadrontherapyAnalysis* HadrontherapyAnalysis::GetInstance()
+{
+  if (instance == 0) instance = new HadrontherapyAnalysis;
+  return instance;
 }
 
 HadrontherapyMatrix* HadrontherapyMatrix::instance = NULL;
 G4bool HadrontherapyMatrix::secondary = false;
 
-
 // Only return a pointer to matrix
 HadrontherapyMatrix* HadrontherapyMatrix::GetInstance()
 {
-    return instance;
+  return instance;
 }
 
 /////////////////////////////////////////////////////////////////////////////
 // This STATIC method delete (!) the old matrix and rewrite a new object returning a pointer to it
 // TODO A check on the parameters is required!
-HadrontherapyMatrix* HadrontherapyMatrix::GetInstance(G4int voxelX, G4int voxelY, G4int voxelZ, G4double mass)
+HadrontherapyMatrix* HadrontherapyMatrix::GetInstance(G4int voxelX, G4int voxelY, G4int voxelZ,
+                                                      G4double mass)
 {
-    if (instance) delete instance;
-    instance = new HadrontherapyMatrix(voxelX, voxelY, voxelZ, mass);
-    instance -> Initialize();
-    return instance;
+  if (instance) delete instance;
+  instance = new HadrontherapyMatrix(voxelX, voxelY, voxelZ, mass);
+  instance->Initialize();
+  return instance;
 }
 
 /////////////////////////////////////////////////////////////////////////////
-HadrontherapyMatrix::HadrontherapyMatrix(G4int voxelX, G4int voxelY, G4int voxelZ, G4double mass):
-    stdFile("Dose.out"),
-    doseUnit(gray)
+HadrontherapyMatrix::HadrontherapyMatrix(G4int voxelX, G4int voxelY, G4int voxelZ, G4double mass)
+  : stdFile("Dose.out"), doseUnit(gray)
 {
-    // Number of the voxels of the phantom
-    // For Y = Z = 1 the phantom is divided in slices (and not in voxels)
-    // orthogonal to the beam axis
-    numberOfVoxelAlongX = voxelX;
-    numberOfVoxelAlongY = voxelY;
-    numberOfVoxelAlongZ = voxelZ;
-    massOfVoxel = mass;
+  // Number of the voxels of the phantom
+  // For Y = Z = 1 the phantom is divided in slices (and not in voxels)
+  // orthogonal to the beam axis
+  numberOfVoxelAlongX = voxelX;
+  numberOfVoxelAlongY = voxelY;
+  numberOfVoxelAlongZ = voxelZ;
+  massOfVoxel = mass;
 
+  // Create the dose matrix
+  matrix = new G4double[numberOfVoxelAlongX * numberOfVoxelAlongY * numberOfVoxelAlongZ];
+  if (matrix)
+  {
+    G4cout << "HadrontherapyMatrix: Memory space to store physical dose into "
+           << numberOfVoxelAlongX * numberOfVoxelAlongY * numberOfVoxelAlongZ
+           << " voxels has been allocated " << G4endl;
+  }
 
-    // Create the dose matrix
-    matrix = new G4double[numberOfVoxelAlongX*numberOfVoxelAlongY*numberOfVoxelAlongZ];
-    if (matrix)
-    {
-        G4cout << "HadrontherapyMatrix: Memory space to store physical dose into " <<
-                  numberOfVoxelAlongX*numberOfVoxelAlongY*numberOfVoxelAlongZ <<
-                  " voxels has been allocated " << G4endl;
-    }
+  else
+    G4Exception("HadrontherapyMatrix::HadrontherapyMatrix()", "Hadrontherapy0005", FatalException,
+                "Can't allocate memory to store physical dose!");
 
-    else G4Exception("HadrontherapyMatrix::HadrontherapyMatrix()", "Hadrontherapy0005", FatalException, "Can't allocate memory to store physical dose!");
+  // Hit voxel (TrackID) marker
+  // This array mark the status of voxel, if a hit occur, with the trackID of the particle
+  // Must be initialized
 
-
-    // Hit voxel (TrackID) marker
-    // This array mark the status of voxel, if a hit occur, with the trackID of the particle
-    // Must be initialized
-
-    hitTrack = new G4int[numberOfVoxelAlongX*numberOfVoxelAlongY*numberOfVoxelAlongZ];
-    ClearHitTrack();
+  hitTrack = new G4int[numberOfVoxelAlongX * numberOfVoxelAlongY * numberOfVoxelAlongZ];
+  ClearHitTrack();
 }
 
 /////////////////////////////////////////////////////////////////////////////
 HadrontherapyMatrix::~HadrontherapyMatrix()
 {
-    delete[] matrix;
-    delete[] hitTrack;
-    Clear();
+  delete[] matrix;
+  delete[] hitTrack;
+  Clear();
 }
 
 /////////////////////////////////////////////////////////////////////////////
 void HadrontherapyMatrix::Clear()
 {
-    for (size_t i=0; i<ionStore.size(); i++)
-    {
-        delete[] ionStore[i].dose;
-        delete[] ionStore[i].fluence;
-    }
-    ionStore.clear();
+  for (size_t i = 0; i < ionStore.size(); i++)
+  {
+    delete[] ionStore[i].dose;
+    delete[] ionStore[i].fluence;
+  }
+  ionStore.clear();
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -142,13 +142,13 @@ void HadrontherapyMatrix::Clear()
 
 void HadrontherapyMatrix::Initialize()
 {
-    // Clear ions store
-    Clear();
-    // Clear dose
-    for(int i=0;i<numberOfVoxelAlongX*numberOfVoxelAlongY*numberOfVoxelAlongZ;i++)
-    {
-        matrix[i] = 0;
-    }
+  // Clear ions store
+  Clear();
+  // Clear dose
+  for (int i = 0; i < numberOfVoxelAlongX * numberOfVoxelAlongY * numberOfVoxelAlongZ; i++)
+  {
+    matrix[i] = 0;
+  }
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -157,10 +157,10 @@ void HadrontherapyMatrix::Initialize()
 /////////////////////////////////////////////////////////////////////////////
 void HadrontherapyMatrix::PrintNuclides()
 {
-    for (size_t i=0; i<ionStore.size(); i++)
-    {
-        G4cout << ionStore[i].name << G4endl;
-    }
+  for (size_t i = 0; i < ionStore.size(); i++)
+  {
+    G4cout << ionStore[i].name << G4endl;
+  }
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -168,93 +168,84 @@ void HadrontherapyMatrix::PrintNuclides()
 
 void HadrontherapyMatrix::ClearHitTrack()
 {
-    for(G4int i=0; i<numberOfVoxelAlongX*numberOfVoxelAlongY*numberOfVoxelAlongZ; i++) hitTrack[i] = 0;
+  for (G4int i = 0; i < numberOfVoxelAlongX * numberOfVoxelAlongY * numberOfVoxelAlongZ; i++)
+    hitTrack[i] = 0;
 }
 
 // Return Hit status
 G4int* HadrontherapyMatrix::GetHitTrack(G4int i, G4int j, G4int k)
 {
-    return &(hitTrack[Index(i,j,k)]);
+  return &(hitTrack[Index(i, j, k)]);
 }
 
 /////////////////////////////////////////////////////////////////////////////
 // Dose methods...
 // Fill DOSE/fluence matrix for secondary particles:
-// If fluence parameter is true (default value is FALSE) then fluence at voxel (i, j, k) is increased.
-// The energyDeposit parameter fill the dose matrix for voxel (i,j,k)
+// If fluence parameter is true (default value is FALSE) then fluence at voxel (i, j, k) is
+// increased. The energyDeposit parameter fill the dose matrix for voxel (i,j,k)
 /////////////////////////////////////////////////////////////////////////////
-G4bool HadrontherapyMatrix::Fill(G4int trackID,
-                                 G4ParticleDefinition* particleDef,
-                                 G4int i, G4int j, G4int k,
-                                 G4double energyDeposit,
-                                 G4bool fluence)
+G4bool HadrontherapyMatrix::Fill(G4int trackID, G4ParticleDefinition* particleDef, G4int i, G4int j,
+                                 G4int k, G4double energyDeposit, G4bool fluence)
 {
+  if ((energyDeposit <= 0. && !fluence) || !secondary) return false;
 
-    if ( (energyDeposit <=0. && !fluence) || !secondary) return false;
+  // Get Particle Data Group particle ID
+  G4int PDGencoding = particleDef->GetPDGEncoding();
+  PDGencoding -= PDGencoding % 10;
 
-    // Get Particle Data Group particle ID
-    G4int PDGencoding = particleDef -> GetPDGEncoding();
-    PDGencoding -= PDGencoding%10;
+  // Search for already allocated data...
+  for (size_t l = 0; l < ionStore.size(); l++)
+  {
+    if (ionStore[l].PDGencoding == PDGencoding)
+    {  // Is it a primary or a secondary particle?
 
-    // Search for already allocated data...
-    for (size_t l=0; l < ionStore.size(); l++)
-    {
-        if (ionStore[l].PDGencoding == PDGencoding )
-        {   // Is it a primary or a secondary particle?
+      if ((trackID == 1 && ionStore[l].isPrimary) || (trackID != 1 && !ionStore[l].isPrimary))
+      {
+        if (energyDeposit > 0.) ionStore[l].dose[Index(i, j, k)] += energyDeposit;
 
-            if ( (trackID ==1 && ionStore[l].isPrimary) || (trackID !=1 && !ionStore[l].isPrimary))
-            {
-                if (energyDeposit > 0.)
+        // Fill a matrix per each ion with the fluence
 
-                    ionStore[l].dose[Index(i, j, k)] += energyDeposit;
-
-                // Fill a matrix per each ion with the fluence
-
-                if (fluence) ionStore[l].fluence[Index(i, j, k)]++;
-                return true;
-            }
-        }
-    }
-    G4int Z = particleDef-> GetAtomicNumber();
-    G4int A = particleDef-> GetAtomicMass();
-    G4String fullName = particleDef -> GetParticleName();
-    G4String name = fullName.substr (0, fullName.find("[") ); // cut excitation energy
-
-    // Let's put a new particle in our store...
-    ion newIon =
-    {
-        (trackID == 1) ? true:false,
-        PDGencoding,
-        name,
-        name.length(),
-        Z,
-        A,
-        new G4double[numberOfVoxelAlongX * numberOfVoxelAlongY * numberOfVoxelAlongZ],
-        new unsigned int[numberOfVoxelAlongX * numberOfVoxelAlongY * numberOfVoxelAlongZ]
-    };
-
-
-    // Initialize data
-    if (newIon.dose && newIon.fluence)
-    {
-        for(G4int q=0; q<numberOfVoxelAlongX*numberOfVoxelAlongY*numberOfVoxelAlongZ; q++)
-        {
-            newIon.dose[q] = 0.;
-            newIon.fluence[q] = 0;
-        }
-
-        if (energyDeposit > 0.) newIon.dose[Index(i, j, k)] += energyDeposit;
-        if (fluence) newIon.fluence[Index(i, j, k)]++;
-
-        ionStore.push_back(newIon);
+        if (fluence) ionStore[l].fluence[Index(i, j, k)]++;
         return true;
+      }
     }
+  }
+  G4int Z = particleDef->GetAtomicNumber();
+  G4int A = particleDef->GetAtomicMass();
+  G4String fullName = particleDef->GetParticleName();
+  G4String name = fullName.substr(0, fullName.find("["));  // cut excitation energy
 
-    else // XXX Out of memory! XXX
+  // Let's put a new particle in our store...
+  ion newIon = {(trackID == 1) ? true : false,
+                PDGencoding,
+                name,
+                name.length(),
+                Z,
+                A,
+                new G4double[numberOfVoxelAlongX * numberOfVoxelAlongY * numberOfVoxelAlongZ],
+                new unsigned int[numberOfVoxelAlongX * numberOfVoxelAlongY * numberOfVoxelAlongZ]};
 
+  // Initialize data
+  if (newIon.dose && newIon.fluence)
+  {
+    for (G4int q = 0; q < numberOfVoxelAlongX * numberOfVoxelAlongY * numberOfVoxelAlongZ; q++)
     {
-        return false;
+      newIon.dose[q] = 0.;
+      newIon.fluence[q] = 0;
     }
+
+    if (energyDeposit > 0.) newIon.dose[Index(i, j, k)] += energyDeposit;
+    if (fluence) newIon.fluence[Index(i, j, k)]++;
+
+    ionStore.push_back(newIon);
+    return true;
+  }
+
+  else  // XXX Out of memory! XXX
+
+  {
+    return false;
+  }
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -266,55 +257,54 @@ G4bool HadrontherapyMatrix::Fill(G4int trackID,
 // General method to store matrix data to filename
 void HadrontherapyMatrix::StoreMatrix(G4String file, void* data, size_t psize)
 {
-    if (data)
+  if (data)
+  {
+    ofs.open(file, std::ios::out);
+    if (ofs.is_open())
     {
-        ofs.open(file, std::ios::out);
-        if (ofs.is_open())
-        {
-            for(G4int i = 0; i < numberOfVoxelAlongX; i++)
-                for(G4int j = 0; j < numberOfVoxelAlongY; j++)
-                    for(G4int k = 0; k < numberOfVoxelAlongZ; k++)
-                    {
-                        G4int n = Index(i, j, k);
+      for (G4int i = 0; i < numberOfVoxelAlongX; i++)
+        for (G4int j = 0; j < numberOfVoxelAlongY; j++)
+          for (G4int k = 0; k < numberOfVoxelAlongZ; k++)
+          {
+            G4int n = Index(i, j, k);
 
-                        if (psize == sizeof(unsigned int))
-                        {
-                            unsigned int* pdata = (unsigned int*)data;
+            if (psize == sizeof(unsigned int))
+            {
+              unsigned int* pdata = (unsigned int*)data;
 
-                            if (pdata[n])
+              if (pdata[n]) ofs << i << '\t' << j << '\t' << k << '\t' << pdata[n] << G4endl;
+            }
 
-                                ofs << i << '\t' << j << '\t' << k << '\t' << pdata[n] << G4endl;
-                        }
+            else if (psize == sizeof(G4double))
 
-                        else if (psize == sizeof(G4double))
-
-                        {
-                            G4double* pdata = (G4double*)data;
-                            if (pdata[n]) ofs << i << '\t' << j << '\t' << k << '\t' << pdata[n] << G4endl;
-                        }
-                    }
-            ofs.close();
-        }
+            {
+              G4double* pdata = (G4double*)data;
+              if (pdata[n]) ofs << i << '\t' << j << '\t' << k << '\t' << pdata[n] << G4endl;
+            }
+          }
+      ofs.close();
     }
+  }
 }
 
 /////////////////////////////////////////////////////////////////////////////
 // Store fluence per single ion in multiple files
 void HadrontherapyMatrix::StoreFluenceData()
 {
-    for (size_t i=0; i < ionStore.size(); i++){
-        StoreMatrix(ionStore[i].name + "_Fluence.out", ionStore[i].fluence, sizeof(unsigned int));
-    }
+  for (size_t i = 0; i < ionStore.size(); i++)
+  {
+    StoreMatrix(ionStore[i].name + "_Fluence.out", ionStore[i].fluence, sizeof(unsigned int));
+  }
 }
 
 /////////////////////////////////////////////////////////////////////////////
 // Store dose per single ion in multiple files
 void HadrontherapyMatrix::StoreDoseData()
 {
-
-    for (size_t i=0; i < ionStore.size(); i++){
-        StoreMatrix(ionStore[i].name + "_Dose.out", ionStore[i].dose, sizeof(G4double));
-    }
+  for (size_t i = 0; i < ionStore.size(); i++)
+  {
+    StoreMatrix(ionStore[i].name + "_Dose.out", ionStore[i].dose, sizeof(G4double));
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////
@@ -325,90 +315,81 @@ void HadrontherapyMatrix::StoreDoseData()
 void HadrontherapyMatrix::StoreDoseFluenceAscii(G4String file)
 {
 #define width 15L
-    filename = (file=="") ? stdFile:file;
+  filename = (file == "") ? stdFile : file;
 
-    // Sort like periodic table
+  // Sort like periodic table
 
-    std::sort(ionStore.begin(), ionStore.end());
-    G4cout << "Dose is being written to " << filename << G4endl;
-    ofs.open(filename, std::ios::out);
+  std::sort(ionStore.begin(), ionStore.end());
+  G4cout << "Dose is being written to " << filename << G4endl;
+  ofs.open(filename, std::ios::out);
 
-    if (ofs.is_open())
+  if (ofs.is_open())
+  {
+    // Write the voxels index and the list of particles/ions
+    // ofs << std::setprecision(6) << std::left << "i\tj\tk\t";
+    ofs << "i" << '\t' << "j" << '\t' << "k";
+    G4cout << "i" << '\t' << "j" << '\t' << "k";
+
+    // Total dose
+    ofs << '\t' << "Dose(Gy)";
+    // ofs << std::setw(width) << "Dose(Gy)";
+    G4cout << '\t' << "Dose(Gy)";
+
+    G4String fluence = "_f";
+    if (secondary)
     {
-        // Write the voxels index and the list of particles/ions
-        //ofs << std::setprecision(6) << std::left << "i\tj\tk\t";
-        ofs << "i" << '\t' << "j" << '\t' << "k";
-        G4cout << "i" << '\t' << "j" << '\t' << "k";
+      for (size_t l = 0; l < ionStore.size(); l++)
+      {
+        G4String a = (ionStore[l].isPrimary) ? "_1" : "";  // is it a primary?
 
-        // Total dose
-        ofs <<'\t' <<"Dose(Gy)";
-        //ofs << std::setw(width) << "Dose(Gy)";
-        G4cout << '\t' << "Dose(Gy)";
+        // ofs << std::setw(width) << ionStore[l].name + a <<
+        //        std::setw(width) << ionStore[l].name  + a + fluence;
 
-        G4String fluence = "_f";
-        if (secondary)
-        {
-            for (size_t l=0; l < ionStore.size(); l++)
-            {
-                G4String a = (ionStore[l].isPrimary) ? "_1":"";     // is it a primary?
+        ofs << '\t' << ionStore[l].name + a << '\t' << ionStore[l].name + a + fluence;
 
-               // ofs << std::setw(width) << ionStore[l].name + a <<
-               //        std::setw(width) << ionStore[l].name  + a + fluence;
-
-                ofs << '\t' << ionStore[l].name + a <<
-                          '\t' << ionStore[l].name  + a + fluence;
-
-                G4cout << '\t' << ionStore[l].name + a <<
-                          '\t' << ionStore[l].name  + a + fluence;
-
-            }
-            //ofs << G4endl;
-        }
-
-        // Write data
-        for(G4int i = 0; i < numberOfVoxelAlongX; i++)
-            for(G4int j = 0; j < numberOfVoxelAlongY; j++)
-                for(G4int k = 0; k < numberOfVoxelAlongZ; k++)
-                {
-                    G4int n = Index(i, j, k);
-
-                    if (matrix[n])
-                    {
-                        ofs << G4endl;
-                        ofs << i << '\t' << j << '\t' << k << '\t';
-
-                        // Total dose
-                        //ofs << std::setw(width) << (matrix[n]/massOfVoxel)/doseUnit;
-                        ofs << (matrix[n]/massOfVoxel)/doseUnit;
-
-                        if (secondary)
-                        {
-                            for (size_t l=0; l < ionStore.size(); l++)
-                            {
-                                // Fill ASCII file rows
-                                //ofs << std::setw(width) << ionStore[l].dose[n]/massOfVoxel/doseUnit <<
-                                //       std::setw(width) << ionStore[l].fluence[n];
-
-                                 ofs << '\t' << ionStore[l].dose[n]/massOfVoxel/doseUnit <<
-                                     '\t' << ionStore[l].fluence[n];
-                            }
-                        }
-                    }
-                }
-        ofs.close();
+        G4cout << '\t' << ionStore[l].name + a << '\t' << ionStore[l].name + a + fluence;
+      }
+      // ofs << G4endl;
     }
+
+    // Write data
+    for (G4int i = 0; i < numberOfVoxelAlongX; i++)
+      for (G4int j = 0; j < numberOfVoxelAlongY; j++)
+        for (G4int k = 0; k < numberOfVoxelAlongZ; k++)
+        {
+          G4int n = Index(i, j, k);
+
+          if (matrix[n])
+          {
+            ofs << G4endl;
+            ofs << i << '\t' << j << '\t' << k << '\t';
+
+            // Total dose
+            // ofs << std::setw(width) << (matrix[n]/massOfVoxel)/doseUnit;
+            ofs << (matrix[n] / massOfVoxel) / doseUnit;
+
+            if (secondary)
+            {
+              for (size_t l = 0; l < ionStore.size(); l++)
+              {
+                // Fill ASCII file rows
+                // ofs << std::setw(width) << ionStore[l].dose[n]/massOfVoxel/doseUnit <<
+                //       std::setw(width) << ionStore[l].fluence[n];
+
+                ofs << '\t' << ionStore[l].dose[n] / massOfVoxel / doseUnit << '\t'
+                    << ionStore[l].fluence[n];
+              }
+            }
+          }
+        }
+    ofs.close();
+  }
 }
 //////////////////////////////////////////////////////////////////////////////
-void HadrontherapyMatrix::Fill(G4int i, G4int j, G4int k,
-                               G4double energyDeposit)
+void HadrontherapyMatrix::Fill(G4int i, G4int j, G4int k, G4double energyDeposit)
 {
-    if (matrix)
-        matrix[Index(i,j,k)] += energyDeposit;
+  if (matrix) matrix[Index(i, j, k)] += energyDeposit;
 
-    // Store the energy deposit in the matrix element corresponding
-    // to the phantom voxel
+  // Store the energy deposit in the matrix element corresponding
+  // to the phantom voxel
 }
-
-
-
-

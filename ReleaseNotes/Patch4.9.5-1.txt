@@ -219,7 +219,7 @@ List of fixes included in this public patch since the public release 9.5:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 9.5.
   o  Technical notes distributed for release 9.5 are also applicable and

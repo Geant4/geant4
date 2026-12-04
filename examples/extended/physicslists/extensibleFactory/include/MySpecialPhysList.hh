@@ -35,8 +35,8 @@
 //
 //----------------------------------------------------------------------------
 //
-#ifndef TMySpecialPhysList_h
-#define TMySpecialPhysList_h 1
+#ifndef TMYSPECIALPHYSLIST_H
+#define TMYSPECIALPHYSLIST_H
 
 #include "MySpecialPhysList.icc"
 

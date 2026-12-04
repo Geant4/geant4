@@ -3,7 +3,7 @@
 # Example macro file to show how to change geometric properties and voxelization of the phantom/detector
 
 #######################
-# Set of the verboses # 
+# Set of the verboses #
 #######################
 #
 /control/verbose 1
@@ -17,36 +17,36 @@
 #
 /Physics/addPhysics HADRONTHERAPY_1
 
-# Initialize geometry and physic 
+# Initialize geometry and physic
 /run/initialize
 
 # Set a very high time threshold to allow all decays to happen
 /process/had/rdm/thresholdForVeryLongDecayTime 1.0e+60 year
 
 #############################
-# Initialize graphic system #     
+# Initialize graphic system #
 #############################
-# 
+#
 #/vis/scene/create
 #/vis/open OGL
 ##/vis/open  ## open the default viewer
 /vis/viewer/flush
 /vis/viewer/set/viewpointThetaPhi 30 140 deg
 /vis/scene/add/trajectories
-/vis/scene/endOfEventAction accumulate -1 # this accumulate infinite tracks 
+/vis/scene/endOfEventAction accumulate -1 # this accumulate infinite tracks
 # zoom to phantom...
 /vis/viewer/panTo 1.5 0.5
 /vis/viewer/zoomTo 3
 
 ##########################
-# Set here the cut and the step max for the tracking. 
+# Set here the cut and the step max for the tracking.
 # Suggested values of cut and step:
 # Set cuts OUTSIDE the detector
 /run/setCut 0.01 mm
 # Set cuts ONLY inside the detector
 #/run/setCutForRegion DetectorLog 0.5 mm
 
-/Step/waterPhantomStepMax 0.01 mm 
+/Step/waterPhantomStepMax 0.01 mm
 
 #########################
 
@@ -74,8 +74,8 @@
 #
 
 /gps/ang/rot1 0 0 1
-/gps/ang/rot2 0 1 0 
-/gps/ang/type beam1d 
+/gps/ang/rot2 0 1 0
+/gps/ang/type beam1d
 /gps/ang/sigma_r 0. deg
 
 
@@ -92,7 +92,7 @@
 
 
 ############################
-# Change Phantom geometry  #              
+# Change Phantom geometry  #
 ############################
 # Move Phantom 10 cm forward the default position (20, 0 , 0 cm)
 # Position refers to the center of the phantom box respect to the center of the World
@@ -131,7 +131,7 @@
 /changeDetector/voxelSize 100. 0. 0. um
 /changePhantom/update
 # StepMax SHOULD not be bigger than 5% of the dose slice thickness!
-/Step/waterPhantomStepMax 0.005 mm 
+/Step/waterPhantomStepMax 0.005 mm
 #################################################################################################
 
 
@@ -139,9 +139,9 @@
 # Change Phantom/Detector geometry #
 ####################################
 ##########################################################################################
-# Cut & paste the following commands in order to create, starting from the default sizes, 
+# Cut & paste the following commands in order to create, starting from the default sizes,
 # an unique, 10 microns depth, slab in the detector,
-# enlarging it to fit to the phantom Y and Z sizes 
+# enlarging it to fit to the phantom Y and Z sizes
 
 # Set voxel size along X to 10 microns
 /changeDetector/voxelSize 10 0 0 um
@@ -158,7 +158,7 @@
 #########################################################################################
 
 ##########################################################################################
-# Cut & paste the following commands in order to create, starting from the default sizes, 
+# Cut & paste the following commands in order to create, starting from the default sizes,
 # a full voxellized (200 by 200 by 200) detector
 
 
@@ -173,4 +173,3 @@
 
 /run/beamOn 300
 ##########################################################################################
-

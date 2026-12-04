@@ -26,8 +26,8 @@
 /// \file RE02EventAction.hh
 /// \brief Definition of the RE02EventAction class
 
-#ifndef RE02EventAction_h
-#define RE02EventAction_h 1
+#ifndef RE02EVENTACTION_H
+#define RE02EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 

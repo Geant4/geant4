@@ -43,16 +43,22 @@
 
 #include "G4AnalysisManager.hh"
 
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
 G4MoleculeCounterScorer::G4MoleculeCounterScorer(G4String name, G4String counterName, G4int depth)
   : G4VPrimitiveMoleculeScorer<G4MoleculeCounter, G4MoleculeCounterIndex, G4String>(
       name, counterName, depth)
 {}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 std::tuple<G4String>
 G4MoleculeCounterScorer::ConvertCounterIndexToKey(const G4MoleculeCounterIndex& idx) const
 {
   return std::make_tuple(idx.GetMolecule()->GetName());
 }
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void G4MoleculeCounterScorer::WriteWithAnalysisManager() const
 {
@@ -84,3 +90,5 @@ void G4MoleculeCounterScorer::WriteWithAnalysisManager() const
     }
   }
 }
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

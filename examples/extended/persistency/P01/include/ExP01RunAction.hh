@@ -26,8 +26,8 @@
 /// \file ExP01RunAction.hh
 /// \brief Definition of the ExP01RunAction class
 
-#ifndef ExP01RunAction_h
-#define ExP01RunAction_h 1
+#ifndef EXP01RUNACTION_H
+#define EXP01RUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"

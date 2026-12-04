@@ -39,26 +39,24 @@
 // main program
 // --------------------------------------------------------------
 
-#include "G4Types.hh"
-#include "G4RunManagerFactory.hh"
-
-#include "G4UImanager.hh"
-#include "Randomize.hh"
-
-#include "G4VisExecutive.hh"
-#include "G4UIExecutive.hh"
-#include "G4AnalysisManager.hh"
-
+#include "DMXActionInitializer.hh"
 #include "DMXDetectorConstruction.hh"
 #include "DMXPhysicsList.hh"
-#include "DMXActionInitializer.hh"
 
-int main(int argc,char** argv) {
+#include "G4AnalysisManager.hh"
+#include "G4RunManagerFactory.hh"
+#include "G4Types.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4VisExecutive.hh"
+#include "Randomize.hh"
 
+int main(int argc, char** argv)
+{
   // Construct the default run manager
   auto* runManager = G4RunManagerFactory::CreateRunManager();
   G4int nThreads = 4;
-  runManager->SetNumberOfThreads(nThreads); 
+  runManager->SetNumberOfThreads(nThreads);
 
   // set mandatory initialization classes
   runManager->SetUserInitialization(new DMXDetectorConstruction);
@@ -75,39 +73,37 @@ int main(int argc,char** argv) {
   G4cout << " Using the DMX gun " << G4endl;
 #endif
 
-
-  //Initialize G4 kernel
+  // Initialize G4 kernel
   runManager->Initialize();
 
   // get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
   // Define UI session for interactive mode.
-  if(argc == 1)
-    {
-      G4UIExecutive* ui = new G4UIExecutive(argc, argv);
-      UImanager->ApplyCommand("/control/execute initInter.mac");
-      ui->SessionStart();
-      delete ui;
-    }
+  if (argc == 1)
+  {
+    G4UIExecutive* ui = new G4UIExecutive(argc, argv);
+    UImanager->ApplyCommand("/control/execute initInter.mac");
+    ui->SessionStart();
+    delete ui;
+  }
   // Batch mode
   else
-    {
-      G4String command = "/control/execute ";
-      G4String fileName = argv[1];
-      UImanager->ApplyCommand(command+fileName);
-    }
+  {
+    G4String command = "/control/execute ";
+    G4String fileName = argv[1];
+    UImanager->ApplyCommand(command + fileName);
+  }
 
-  //Close-out analysis:
-  // Save histograms
+  // Close-out analysis:
+  //  Save histograms
   G4AnalysisManager* man = G4AnalysisManager::Instance();
   man->Write();
   man->CloseFile();
 
-  if(visManager) delete visManager;
+  if (visManager) delete visManager;
 
   delete runManager;
 
   return 0;
 }
-

@@ -38,16 +38,16 @@
 // Added SelectRandomAtom A. Forti
 // Added map of the elements A. Forti
 //   10.04.2000 VL
-// - Correcting Fluorescence transition probabilities in order to take into account 
+// - Correcting Fluorescence transition probabilities in order to take into account
 //   non-radiative transitions. No Auger electron simulated yet: energy is locally deposited.
 // 17.02.2000 Veronique Lefebure
-// - bugs corrected in fluorescence simulation: 
+// - bugs corrected in fluorescence simulation:
 //   . when final use of binding energy: no photon was ever created
 //   . no Fluorescence was simulated when the photo-electron energy
 //     was below production threshold.
 //
 // 07-09-99,  if no e- emitted: edep=photon energy, mma
-// 24.04.01   V.Ivanchenko     remove RogueWave 
+// 24.04.01   V.Ivanchenko     remove RogueWave
 // 12.08.2001 MGP              Revised according to a design iteration
 // 16.09.2001 E. Guardincerri  Added fluorescence generation
 // 06.10.2001 MGP              Added protection to avoid negative electron energies
@@ -64,65 +64,62 @@
 
 #include "G4LowEnergyPhotoElectric.hh"
 
-#include "G4RDVPhotoElectricAngularDistribution.hh"
-#include "G4RDPhotoElectricAngularGeneratorSimple.hh"
-#include "G4RDPhotoElectricAngularGeneratorSauterGavrila.hh"
-#include "G4RDPhotoElectricAngularGeneratorPolarized.hh"
-
-#include "G4PhysicalConstants.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4ParticleDefinition.hh"
-#include "G4Track.hh"
-#include "G4Step.hh"
+#include "G4DynamicParticle.hh"
+#include "G4Electron.hh"
 #include "G4ForceCondition.hh"
 #include "G4Gamma.hh"
-#include "G4Electron.hh"
-#include "G4DynamicParticle.hh"
-#include "G4VParticleChange.hh"
-#include "G4ThreeVector.hh"
-#include "G4RDVCrossSectionHandler.hh"
-#include "G4RDCrossSectionHandler.hh"
-#include "G4RDVEMDataSet.hh"
-#include "G4RDCompositeEMDataSet.hh"
-#include "G4RDVDataSetAlgorithm.hh"
-#include "G4RDLogLogInterpolation.hh"
-#include "G4RDVRangeTest.hh"
-#include "G4RDRangeNoTest.hh"
-#include "G4RDAtomicTransitionManager.hh"
-#include "G4RDAtomicShell.hh"
+#include "G4ParticleDefinition.hh"
+#include "G4PhysicalConstants.hh"
 #include "G4ProductionCutsTable.hh"
+#include "G4RDAtomicShell.hh"
+#include "G4RDAtomicTransitionManager.hh"
+#include "G4RDCompositeEMDataSet.hh"
+#include "G4RDCrossSectionHandler.hh"
+#include "G4RDLogLogInterpolation.hh"
+#include "G4RDPhotoElectricAngularGeneratorPolarized.hh"
+#include "G4RDPhotoElectricAngularGeneratorSauterGavrila.hh"
+#include "G4RDPhotoElectricAngularGeneratorSimple.hh"
+#include "G4RDRangeNoTest.hh"
+#include "G4RDVCrossSectionHandler.hh"
+#include "G4RDVDataSetAlgorithm.hh"
+#include "G4RDVEMDataSet.hh"
+#include "G4RDVPhotoElectricAngularDistribution.hh"
+#include "G4RDVRangeTest.hh"
+#include "G4Step.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "G4Track.hh"
+#include "G4VParticleChange.hh"
 
 G4LowEnergyPhotoElectric::G4LowEnergyPhotoElectric(const G4String& processName)
-  : G4VDiscreteProcess(processName), lowEnergyLimit(250*eV), highEnergyLimit(100*GeV),
-    intrinsicLowEnergyLimit(10*eV),
-    intrinsicHighEnergyLimit(100*GeV),
-    cutForLowEnergySecondaryPhotons(250.*eV),
-    cutForLowEnergySecondaryElectrons(250.*eV)
+  : G4VDiscreteProcess(processName),
+    lowEnergyLimit(250 * eV),
+    highEnergyLimit(100 * GeV),
+    intrinsicLowEnergyLimit(10 * eV),
+    intrinsicHighEnergyLimit(100 * GeV),
+    cutForLowEnergySecondaryPhotons(250. * eV),
+    cutForLowEnergySecondaryElectrons(250. * eV)
 {
-  if (lowEnergyLimit < intrinsicLowEnergyLimit || 
-      highEnergyLimit > intrinsicHighEnergyLimit)
-    {
-      G4Exception("G4LowEnergyPhotoElectric::G4LowEnergyPhotoElectric()",
-                  "OutOfRange", FatalException,
-                  "Energy limit outside intrinsic process validity range!");
-    }
+  if (lowEnergyLimit < intrinsicLowEnergyLimit || highEnergyLimit > intrinsicHighEnergyLimit)
+  {
+    G4Exception("G4LowEnergyPhotoElectric::G4LowEnergyPhotoElectric()", "OutOfRange",
+                FatalException, "Energy limit outside intrinsic process validity range!");
+  }
 
   crossSectionHandler = new G4RDCrossSectionHandler();
   shellCrossSectionHandler = new G4RDCrossSectionHandler();
   meanFreePathTable = 0;
   rangeTest = new G4RDRangeNoTest;
   generatorName = "geant4.6.2";
-  ElectronAngularGenerator = new G4RDPhotoElectricAngularGeneratorSimple("GEANTSimpleGenerator");              // default generator
-
+  ElectronAngularGenerator =
+    new G4RDPhotoElectricAngularGeneratorSimple("GEANTSimpleGenerator");  // default generator
 
   if (verboseLevel > 0)
-    {
-      G4cout << GetProcessName() << " is created " << G4endl
-	     << "Energy range: "
-	     << lowEnergyLimit / keV << " keV - "
-	     << highEnergyLimit / GeV << " GeV"
-	     << G4endl;
-    }
+  {
+    G4cout << GetProcessName() << " is created " << G4endl
+           << "Energy range: " << lowEnergyLimit / keV << " keV - " << highEnergyLimit / GeV
+           << " GeV" << G4endl;
+  }
 }
 
 G4LowEnergyPhotoElectric::~G4LowEnergyPhotoElectric()
@@ -134,9 +131,8 @@ G4LowEnergyPhotoElectric::~G4LowEnergyPhotoElectric()
   delete ElectronAngularGenerator;
 }
 
-void G4LowEnergyPhotoElectric::BuildPhysicsTable(const G4ParticleDefinition& )
+void G4LowEnergyPhotoElectric::BuildPhysicsTable(const G4ParticleDefinition&)
 {
-
   crossSectionHandler->Clear();
   G4String crossSectionFile = "phot/pe-cs-";
   crossSectionHandler->LoadData(crossSectionFile);
@@ -150,37 +146,38 @@ void G4LowEnergyPhotoElectric::BuildPhysicsTable(const G4ParticleDefinition& )
 }
 
 G4VParticleChange* G4LowEnergyPhotoElectric::PostStepDoIt(const G4Track& aTrack,
-							  const G4Step& aStep)
+                                                          const G4Step& aStep)
 {
   // Fluorescence generated according to:
   // J. Stepanek ,"A program to determine the radiation spectra due to a single atomic
-  // subshell ionisation by a particle or due to deexcitation or decay of radionuclides", 
+  // subshell ionisation by a particle or due to deexcitation or decay of radionuclides",
   // Comp. Phys. Comm. 1206 pp 1-1-9 (1997)
- 
+
   aParticleChange.Initialize(aTrack);
-  
+
   const G4DynamicParticle* incidentPhoton = aTrack.GetDynamicParticle();
   G4double photonEnergy = incidentPhoton->GetKineticEnergy();
   if (photonEnergy <= lowEnergyLimit)
-    {
-      aParticleChange.ProposeTrackStatus(fStopAndKill);
-      aParticleChange.ProposeEnergy(0.);
-      aParticleChange.ProposeLocalEnergyDeposit(photonEnergy);
-      return G4VDiscreteProcess::PostStepDoIt(aTrack,aStep);
-    }
- 
-  G4ThreeVector photonDirection = incidentPhoton->GetMomentumDirection(); // Returns the normalized direction of the momentum
+  {
+    aParticleChange.ProposeTrackStatus(fStopAndKill);
+    aParticleChange.ProposeEnergy(0.);
+    aParticleChange.ProposeLocalEnergyDeposit(photonEnergy);
+    return G4VDiscreteProcess::PostStepDoIt(aTrack, aStep);
+  }
+
+  G4ThreeVector photonDirection =
+    incidentPhoton->GetMomentumDirection();  // Returns the normalized direction of the momentum
 
   // Select randomly one element in the current material
   const G4MaterialCutsCouple* couple = aTrack.GetMaterialCutsCouple();
-  G4int Z = crossSectionHandler->SelectRandomAtom(couple,photonEnergy);
+  G4int Z = crossSectionHandler->SelectRandomAtom(couple, photonEnergy);
 
   // Select the ionised shell in the current atom according to shell cross sections
-  size_t shellIndex = shellCrossSectionHandler->SelectRandomShell(Z,photonEnergy);
+  size_t shellIndex = shellCrossSectionHandler->SelectRandomShell(Z, photonEnergy);
 
   // Retrieve the corresponding identifier and binding energy of the selected shell
   const G4RDAtomicTransitionManager* transitionManager = G4RDAtomicTransitionManager::Instance();
-  const G4RDAtomicShell* shell = transitionManager->Shell(Z,shellIndex);
+  const G4RDAtomicShell* shell = transitionManager->Shell(Z, shellIndex);
   G4double bindingEnergy = shell->BindingEnergy();
   G4int shellId = shell->ShellId();
 
@@ -197,45 +194,43 @@ G4VParticleChange* G4LowEnergyPhotoElectric::PostStepDoIt(const G4Track& aTrack,
   // There may be cases where the binding energy of the selected shell is > photon energy
   // In such cases do not generate secondaries
   if (eKineticEnergy > 0.)
+  {
+    // Generate the electron only if with large enough range w.r.t. cuts and safety
+    G4double safety = aStep.GetPostStepPoint()->GetSafety();
+
+    if (rangeTest->Escape(G4Electron::Electron(), couple, eKineticEnergy, safety))
     {
-      // Generate the electron only if with large enough range w.r.t. cuts and safety
-      G4double safety = aStep.GetPostStepPoint()->GetSafety();
+      // Calculate direction of the photoelectron
+      G4ThreeVector gammaPolarization = incidentPhoton->GetPolarization();
+      G4ThreeVector electronDirection = ElectronAngularGenerator->GetPhotoElectronDirection(
+        photonDirection, eKineticEnergy, gammaPolarization, shellId);
 
-      if (rangeTest->Escape(G4Electron::Electron(),couple,eKineticEnergy,safety))
-	{
-
-	  // Calculate direction of the photoelectron
-	  G4ThreeVector gammaPolarization = incidentPhoton->GetPolarization();
-	  G4ThreeVector electronDirection = ElectronAngularGenerator->GetPhotoElectronDirection(photonDirection,eKineticEnergy,gammaPolarization,shellId);
-
-	  // The electron is created ...
-	  G4DynamicParticle* electron = new G4DynamicParticle (G4Electron::Electron(),
-							       electronDirection,
-							       eKineticEnergy);
-	  electronVector.push_back(electron);
-	}
-      else
-	{
-	  energyDeposit += eKineticEnergy;
-	}
+      // The electron is created ...
+      G4DynamicParticle* electron =
+        new G4DynamicParticle(G4Electron::Electron(), electronDirection, eKineticEnergy);
+      electronVector.push_back(electron);
     }
+    else
+    {
+      energyDeposit += eKineticEnergy;
+    }
+  }
   else
-    {
-      bindingEnergy = photonEnergy;
-    }
+  {
+    bindingEnergy = photonEnergy;
+  }
 
   G4int nElectrons = electronVector.size();
   size_t nTotPhotons = 0;
-  G4int nPhotons=0;
-  const G4ProductionCutsTable* theCoupleTable=
-        G4ProductionCutsTable::GetProductionCutsTable();
+  G4int nPhotons = 0;
+  const G4ProductionCutsTable* theCoupleTable = G4ProductionCutsTable::GetProductionCutsTable();
 
   size_t index = couple->GetIndex();
   G4double cutg = (*(theCoupleTable->GetEnergyCutsVector(0)))[index];
-  cutg = std::min(cutForLowEnergySecondaryPhotons,cutg);
-  
+  cutg = std::min(cutForLowEnergySecondaryPhotons, cutg);
+
   G4double cute = (*(theCoupleTable->GetEnergyCutsVector(1)))[index];
-  cute = std::min(cutForLowEnergySecondaryPhotons,cute);
+  cute = std::min(cutForLowEnergySecondaryPhotons, cute);
 
   G4DynamicParticle* aPhoton;
 
@@ -243,86 +238,86 @@ G4VParticleChange* G4LowEnergyPhotoElectric::PostStepDoIt(const G4Track& aTrack,
   // Data in EADL are available only for Z > 5
   // Protection to avoid generating photons in the unphysical case of
   // shell binding energy > photon energy
-  if (Z > 5  && (bindingEnergy > cutg || bindingEnergy > cute))
+  if (Z > 5 && (bindingEnergy > cutg || bindingEnergy > cute))
+  {
+    photonVector = deexcitationManager.GenerateParticles(Z, shellId);
+    nTotPhotons = photonVector->size();
+    for (size_t k = 0; k < nTotPhotons; k++)
     {
-      photonVector = deexcitationManager.GenerateParticles(Z,shellId);
-      nTotPhotons = photonVector->size();
-      for (size_t k=0; k<nTotPhotons; k++)
-	{
-	  aPhoton = (*photonVector)[k];
-	  if (aPhoton)
-	    {
-              G4double itsCut = cutg;
-              if(aPhoton->GetDefinition() == G4Electron::Electron()) itsCut = cute;
-	      G4double itsEnergy = aPhoton->GetKineticEnergy();
+      aPhoton = (*photonVector)[k];
+      if (aPhoton)
+      {
+        G4double itsCut = cutg;
+        if (aPhoton->GetDefinition() == G4Electron::Electron()) itsCut = cute;
+        G4double itsEnergy = aPhoton->GetKineticEnergy();
 
-	      if (itsEnergy > itsCut && itsEnergy <= bindingEnergy)
-		{
-		  nPhotons++;
-		  // Local energy deposit is given as the sum of the
-		  // energies of incident photons minus the energies
-		  // of the outcoming fluorescence photons
-		  bindingEnergy -= itsEnergy;
-
-		}
-	      else
-		{
-                  delete aPhoton;
-                  (*photonVector)[k] = 0;
-                }
-	    }
-	}
+        if (itsEnergy > itsCut && itsEnergy <= bindingEnergy)
+        {
+          nPhotons++;
+          // Local energy deposit is given as the sum of the
+          // energies of incident photons minus the energies
+          // of the outcoming fluorescence photons
+          bindingEnergy -= itsEnergy;
+        }
+        else
+        {
+          delete aPhoton;
+          (*photonVector)[k] = 0;
+        }
+      }
     }
+  }
 
   energyDeposit += bindingEnergy;
 
-  G4int nSecondaries  = nElectrons + nPhotons;
+  G4int nSecondaries = nElectrons + nPhotons;
   aParticleChange.SetNumberOfSecondaries(nSecondaries);
 
-  for (G4int l = 0; l<nElectrons; l++ )
+  for (G4int l = 0; l < nElectrons; l++)
+  {
+    aPhoton = electronVector[l];
+    if (aPhoton)
     {
-      aPhoton = electronVector[l];
-      if(aPhoton) {
-        aParticleChange.AddSecondary(aPhoton);
-      }
+      aParticleChange.AddSecondary(aPhoton);
     }
-  for ( size_t ll = 0; ll < nTotPhotons; ll++)
+  }
+  for (size_t ll = 0; ll < nTotPhotons; ll++)
+  {
+    aPhoton = (*photonVector)[ll];
+    if (aPhoton)
     {
-      aPhoton = (*photonVector)[ll];
-      if(aPhoton) {
-        aParticleChange.AddSecondary(aPhoton);
-      }
+      aParticleChange.AddSecondary(aPhoton);
     }
+  }
 
   delete photonVector;
 
   if (energyDeposit < 0)
-    {
-      G4cout << "WARNING - "
-	     << "G4LowEnergyPhotoElectric::PostStepDoIt - Negative energy deposit"
-	     << G4endl;
-      energyDeposit = 0;
-    }
+  {
+    G4cout << "WARNING - "
+           << "G4LowEnergyPhotoElectric::PostStepDoIt - Negative energy deposit" << G4endl;
+    energyDeposit = 0;
+  }
 
   // Kill the incident photon
-  aParticleChange.ProposeMomentumDirection( 0., 0., 0. );
-  aParticleChange.ProposeEnergy( 0. );
+  aParticleChange.ProposeMomentumDirection(0., 0., 0.);
+  aParticleChange.ProposeEnergy(0.);
 
   aParticleChange.ProposeLocalEnergyDeposit(energyDeposit);
-  aParticleChange.ProposeTrackStatus( fStopAndKill );
+  aParticleChange.ProposeTrackStatus(fStopAndKill);
 
   // Reset NbOfInteractionLengthLeft and return aParticleChange
-  return G4VDiscreteProcess::PostStepDoIt( aTrack, aStep );
+  return G4VDiscreteProcess::PostStepDoIt(aTrack, aStep);
 }
 
 G4bool G4LowEnergyPhotoElectric::IsApplicable(const G4ParticleDefinition& particle)
 {
-  return ( &particle == G4Gamma::Gamma() );
+  return (&particle == G4Gamma::Gamma());
 }
 
 G4double G4LowEnergyPhotoElectric::GetMeanFreePath(const G4Track& track,
-						   G4double, // previousStepSize
-					       G4ForceCondition*)
+                                                   G4double,  // previousStepSize
+                                                   G4ForceCondition*)
 {
   const G4DynamicParticle* photon = track.GetDynamicParticle();
   G4double energy = photon->GetKineticEnergy();
@@ -331,13 +326,13 @@ G4double G4LowEnergyPhotoElectric::GetMeanFreePath(const G4Track& track,
 
   G4double meanFreePath = DBL_MAX;
 
-  //  if (energy > highEnergyLimit) 
+  //  if (energy > highEnergyLimit)
   //    meanFreePath = meanFreePathTable->FindValue(highEnergyLimit,materialIndex);
   //  else if (energy < lowEnergyLimit) meanFreePath = DBL_MAX;
   //  else meanFreePath = meanFreePathTable->FindValue(energy,materialIndex);
 
-  G4double cross = shellCrossSectionHandler->ValueForMaterial(material,energy);
-  if(cross > 0.0) meanFreePath = 1.0/cross;
+  G4double cross = shellCrossSectionHandler->ValueForMaterial(material, energy);
+  if (cross > 0.0) meanFreePath = 1.0 / cross;
 
   return meanFreePath;
 }
@@ -359,7 +354,8 @@ void G4LowEnergyPhotoElectric::ActivateAuger(G4bool val)
   deexcitationManager.ActivateAugerElectronProduction(val);
 }
 
-void G4LowEnergyPhotoElectric::SetAngularGenerator(G4RDVPhotoElectricAngularDistribution* distribution)
+void G4LowEnergyPhotoElectric::SetAngularGenerator(
+  G4RDVPhotoElectricAngularDistribution* distribution)
 {
   ElectronAngularGenerator = distribution;
   ElectronAngularGenerator->PrintGeneratorInformation();
@@ -367,30 +363,32 @@ void G4LowEnergyPhotoElectric::SetAngularGenerator(G4RDVPhotoElectricAngularDist
 
 void G4LowEnergyPhotoElectric::SetAngularGenerator(const G4String& name)
 {
-  if (name == "default") 
-    {
-      delete ElectronAngularGenerator;
-      ElectronAngularGenerator = new G4RDPhotoElectricAngularGeneratorSimple("GEANT4LowEnergySimpleGenerator");
-      generatorName = name;
-    }
+  if (name == "default")
+  {
+    delete ElectronAngularGenerator;
+    ElectronAngularGenerator =
+      new G4RDPhotoElectricAngularGeneratorSimple("GEANT4LowEnergySimpleGenerator");
+    generatorName = name;
+  }
   else if (name == "standard")
-    {
-      delete ElectronAngularGenerator;
-      ElectronAngularGenerator = new G4RDPhotoElectricAngularGeneratorSauterGavrila("GEANT4SauterGavrilaGenerator");
-      generatorName = name;
-    }
+  {
+    delete ElectronAngularGenerator;
+    ElectronAngularGenerator =
+      new G4RDPhotoElectricAngularGeneratorSauterGavrila("GEANT4SauterGavrilaGenerator");
+    generatorName = name;
+  }
   else if (name == "polarized")
-    {
-      delete ElectronAngularGenerator;
-      ElectronAngularGenerator = new G4RDPhotoElectricAngularGeneratorPolarized("GEANT4LowEnergyPolarizedGenerator");
-      generatorName = name;
-    }
+  {
+    delete ElectronAngularGenerator;
+    ElectronAngularGenerator =
+      new G4RDPhotoElectricAngularGeneratorPolarized("GEANT4LowEnergyPolarizedGenerator");
+    generatorName = name;
+  }
   else
-    {
-      G4Exception("G4LowEnergyPhotoElectric::SetAngularGenerator()",
-                  "InvalidSetup", FatalException,
-                  "Generator does not exist!");
-    }
+  {
+    G4Exception("G4LowEnergyPhotoElectric::SetAngularGenerator()", "InvalidSetup", FatalException,
+                "Generator does not exist!");
+  }
 
   ElectronAngularGenerator->PrintGeneratorInformation();
 }

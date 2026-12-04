@@ -27,28 +27,30 @@
 /// \file FlashEventAction.hh
 /// \brief Definition of the FlashEventAction class
 
-#ifndef FlashEventAction_h
-#define FlashEventAction_h 1
+#ifndef FLASHEVENTACTION_H
+#define FLASHEVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
 
 class FlashRunAction;
+class G4Event;
 
 class FlashEventAction : public G4UserEventAction
 
 {
-public:
-  FlashEventAction();
+  public:
+    explicit FlashEventAction(FlashRunAction* runAction);
 
-  virtual ~FlashEventAction();
+    virtual ~FlashEventAction();
 
-  virtual void BeginOfEventAction(const G4Event *evt);
+    virtual void BeginOfEventAction(const G4Event* evt);
 
-  virtual void EndOfEventAction(const G4Event *evt);
+    virtual void EndOfEventAction(const G4Event* evt);
 
-private:
-  	G4int printModulo;
+  private:
+    G4int printModulo;
+    FlashRunAction* fRunAction;
 };
 
 #endif

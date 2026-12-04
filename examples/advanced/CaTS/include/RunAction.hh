@@ -48,11 +48,11 @@ class G4Run;
 
 class RunAction : public G4UserRunAction
 {
- private:
-  G4bool geo_initialized{ false };
+  private:
+    G4bool geo_initialized{false};
 
- public:
-  RunAction();
-  void BeginOfRunAction(const G4Run* run) final;
-  void EndOfRunAction(const G4Run* run) final;
+  public:
+    RunAction();
+    void BeginOfRunAction(const G4Run* run) final;
+    void EndOfRunAction(const G4Run* run) final;
 };

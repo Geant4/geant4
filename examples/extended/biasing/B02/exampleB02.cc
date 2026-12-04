@@ -76,7 +76,8 @@ int main(int argc, char** argv)
 {
   G4int mode = 0;
   if (argc > 1) mode = atoi(argv[1]);
-  if (mode != 0) {
+  if (mode != 0)
+  {
     G4cout << " mode not used yet, refer to B01 to see WeightWindow technique " << mode << G4endl;
   }
 

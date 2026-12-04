@@ -30,7 +30,7 @@
 
 #include "EmDNAChemistry.hh"
 
-#include "G4EmDNAPhysics_option2.hh"
+#include "G4EmDNAPhysics_option4.hh"
 #include "G4SystemOfUnits.hh"
 
 // // Change the physicsList
@@ -48,7 +48,7 @@ namespace scavenger
 
 PhysicsList::PhysicsList()
   : G4VModularPhysicsList(),
-    fpEmDNAPhysicsList(new G4EmDNAPhysics_option2(verboseLevel)),
+    fpEmDNAPhysicsList(new G4EmDNAPhysics_option4(verboseLevel)),
     fpEmDNAChemistryList(new EmDNAChemistry())
 {
   G4double currentDefaultCut = 1. * nanometer;
@@ -62,10 +62,12 @@ PhysicsList::PhysicsList()
 
 void PhysicsList::ConstructParticle()
 {
-  if (fpEmDNAPhysicsList) {
+  if (fpEmDNAPhysicsList)
+  {
     fpEmDNAPhysicsList->ConstructParticle();
   }
-  if (fpEmDNAChemistryList) {
+  if (fpEmDNAChemistryList)
+  {
     fpEmDNAChemistryList->ConstructParticle();
   }
 }
@@ -75,10 +77,12 @@ void PhysicsList::ConstructParticle()
 void PhysicsList::ConstructProcess()
 {
   AddTransportation();
-  if (fpEmDNAPhysicsList) {
+  if (fpEmDNAPhysicsList)
+  {
     fpEmDNAPhysicsList->ConstructProcess();
   }
-  if (fpEmDNAChemistryList) {
+  if (fpEmDNAChemistryList)
+  {
     fpEmDNAChemistryList->ConstructProcess();
   }
 }

@@ -6,6 +6,25 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-20 Gabriele Cosmo (gdml-V11-04-03)
+- Fixed unit validation in G4GDMLReadStructure::DivisionvolRead() to require
+  length units for kRho and angular units only for kPhi, consistent with the
+  GDML writer. Allows radial divisions using length units to be read correctly.
+  Addressing problem report #2804.
+
+## 2026-10-19 Gabriele Cosmo (gdml-V11-04-02)
+- Preserve G4DisplacedSolid in volume traversal and export it through the
+  dedicated writer. Fixes inverted rotations on GDML round trips for displaced
+  solids used directly in logical volumes.
+- Increased high-precision GDML export to 18 significant digits for geometry
+  attributes and material property matrices.
+
+## 2026-10-17 Gabriele Cosmo (gdml-V11-04-01)
+- Added optional high-precision GDML export through SetHighPrecisionExport()
+  and /persistency/gdml/export_high_precision. Uses max_digits10 significant
+  digits for geometry attributes and material property matrices, preserving
+  the historical output precision when disabled (the default).
+
 ## 2026-06-22 Gabriele Cosmo (gdml-V11-04-00)
 - Added support for G4DisplacedSolid to reader and writer.
 - Extended GDML schema with new element 'displacedSolid'.
@@ -13,7 +32,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2025-06-13 Witek Pokorski (gdml-V11-03-00)
 - Addressing problem report #2322, by explicitely adding '0x' string
-  before the address in case of WIN32 platform. 
+  before the address in case of WIN32 platform.
 
 ## 2024-06-20 Gabriele Cosmo (gdml-V11-02-04, 03)
 - Disabled schema validation by default, as XercesC currently does
@@ -55,7 +74,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   before importing the GDML file.
   By setting a locally stored alternative grammar, it will instruct the parser
   to ignore the default schema specified in the GDML file and therefore
-  no longer require access to the network for retrieving the schema. 
+  no longer require access to the network for retrieving the schema.
 - In G4GDMLWriteStructure::ExportSD(), use GetMasterSensitiveDetector() from
   logical volume to retrieve the shadow pointer of the sensitive detector.
   Fixes issue reported by CMS when exporting sensitive detector auxiliary
@@ -112,7 +131,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   of nested assemblies, not yet supported for exporting.
 
 13 September 2021 D. Sawkey (gdml-V10-07-10)
-- G4GDMLReadMaterials, G4GDMLReadSolids: add parameter createNewKey=true to 
+- G4GDMLReadMaterials, G4GDMLReadSolids: add parameter createNewKey=true to
   G4Material[Const]PropertiesTable::AddProperty()
 
 17 August 2021 G. Cosmo (gdml-V10-07-09)

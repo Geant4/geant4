@@ -30,27 +30,19 @@
 
 #include "G4GeomTestVolume.hh"
 
-#include "G4GeometryWorkspace.hh"
+#include "G4GeomTaskHelper.hh"
+#include "G4GeometryManager.hh"
 #include "G4LogicalVolume.hh"
 #include "G4MultiUnion.hh"
 #include "G4PVPlacement.hh"
 #include "G4PhysicalConstants.hh"
-#include "G4SolidsWorkspace.hh"
-#include "G4TaskGroup.hh"
-#include "G4ThreadPool.hh"
 #include "G4VPhysicalVolume.hh"
 #include "G4VSolid.hh"
-#include "Randomize.hh"
 
-#include "PTL/ThreadData.hh"
-
-#include <atomic>
 #include <cstdint>
 #include <functional>
-#include <memory>
 #include <queue>
 #include <set>
-#include <thread>
 #include <vector>
 
 namespace
@@ -64,87 +56,6 @@ struct OverlapCheckEntry
     G4bool completed = true;
     std::vector<G4String> warnings;
 };
-
-class ScopedTaskThreadData
-{
-  public:
-
-    explicit ScopedTaskThreadData(G4ThreadPool* pool)
-      : fData(pool), fPrevious(PTL::ThreadData::GetInstance())
-    {
-      if (fPrevious == nullptr)
-      {
-        PTL::ThreadData::GetInstance() = &fData;
-      }
-    }
-
-    ~ScopedTaskThreadData()
-    {
-      if (fPrevious == nullptr)
-      {
-        PTL::ThreadData::GetInstance() = nullptr;
-      }
-    }
-
-    ScopedTaskThreadData(const ScopedTaskThreadData&) = delete;
-    ScopedTaskThreadData& operator=(const ScopedTaskThreadData&) = delete;
-
-  private:
-
-    PTL::ThreadData fData;
-    PTL::ThreadData* fPrevious = nullptr;
-};
-
-class ScopedGeometryWorkspaces
-{
-  public:
-
-    ScopedGeometryWorkspaces()
-    {
-      auto* geometryPool = G4GeometryWorkspace::GetPool();
-      if (geometryPool->GetWorkspace() == nullptr)
-      {
-        geometryPool->CreateAndUseWorkspace();
-        fOwnGeometry = true;
-      }
-
-      auto* solidsPool = G4SolidsWorkspace::GetPool();
-      if (solidsPool->GetWorkspace() == nullptr)
-      {
-        solidsPool->CreateAndUseWorkspace();
-        fOwnSolids = true;
-      }
-    }
-
-    ~ScopedGeometryWorkspaces()
-    {
-      if (fOwnGeometry)
-      {
-        G4GeometryWorkspace::GetPool()->CleanUpAndDestroyAllWorkspaces();
-      }
-      if (fOwnSolids)
-      {
-        G4SolidsWorkspace::GetPool()->CleanUpAndDestroyAllWorkspaces();
-      }
-    }
-
-    ScopedGeometryWorkspaces(const ScopedGeometryWorkspaces&) = delete;
-    ScopedGeometryWorkspaces& operator=(const ScopedGeometryWorkspaces&) = delete;
-
-  private:
-
-    G4bool fOwnGeometry = false;
-    G4bool fOwnSolids = false;
-};
-
-std::uint64_t MixSeed(std::uint64_t value)
-{
-  value += 0x9e3779b97f4a7c15ULL;
-  value = (value ^ (value >> 30)) * 0xbf58476d1ce4e5b9ULL;
-  value = (value ^ (value >> 27)) * 0x94d049bb133111ebULL;
-  value ^= value >> 31;
-  return (value == 0) ? 1 : value;
-}
 
 G4bool NeedsSurfaceWarmup(const G4VSolid* solid)
 {
@@ -166,6 +77,7 @@ void WarmSurfaceSampling(G4VSolid* solid, std::set<G4VSolid*>& warmedSolids)
   }
   if (NeedsSurfaceWarmup(solid) && warmedSolids.insert(solid).second)
   {
+    G4GeomTaskHelper::SeedQuickRand(G4GeomTaskHelper::NextSeed());
     solid->GetPointOnSurface();
   }
 }
@@ -367,27 +279,9 @@ void G4GeomTestVolume::CheckVolumes(const std::vector<G4VPhysicalVolume*>& volum
     entries[i].placement = dynamic_cast<G4PVPlacement*>(volumes[i]);
   }
 
-  G4ThreadPool* pool = nullptr;
-  std::unique_ptr<G4ThreadPool> localPool;
-  PTL::ThreadData* previousTaskThreadData = nullptr;
-#ifdef G4MULTITHREADED
-  previousTaskThreadData = PTL::ThreadData::GetInstance();
-  pool = (previousTaskThreadData != nullptr) ? previousTaskThreadData->thread_pool : nullptr;
-  if (pool == nullptr)
-  {
-    auto threadCount =
-      std::min<std::size_t>(volumes.size(), std::max(1u, std::thread::hardware_concurrency()));
-    if (threadCount > 1)
-    {
-      G4ThreadPool::Config config;
-      config.pool_size = threadCount;
-      localPool = std::make_unique<G4ThreadPool>(config);
-      pool = localPool.get();
-    }
-  }
-#endif
-
-  G4bool useParallel = (pool != nullptr && pool->size() > 0);
+  const auto forceSerial = G4GeometryManager::GetInstance()->IsSerialOverlapsCheckForced();
+  G4GeomTaskHelper::PoolContext taskContext(forceSerial ? 0 : volumes.size(), true);
+  G4bool useParallel = !forceSerial && taskContext.IsValid();
   if (useParallel)
   {
     std::set<G4VSolid*> warmedSolids;
@@ -415,8 +309,7 @@ void G4GeomTestVolume::CheckVolumes(const std::vector<G4VPhysicalVolume*>& volum
     }
   }
 
-  std::uint64_t baseSeed =
-    useParallel ? static_cast<std::uint64_t>(G4Random::getTheEngine()->flat() * 0x1p53) : 0;
+  std::uint64_t baseSeed = useParallel ? G4GeomTaskHelper::NextSeed() : 0;
 
   auto compute = [&](std::size_t i) {
     if (entries[i].placement == nullptr)
@@ -424,27 +317,24 @@ void G4GeomTestVolume::CheckVolumes(const std::vector<G4VPhysicalVolume*>& volum
       return;
     }
     entries[i].overlap = entries[i].placement->ComputeOverlaps(
-      resolution, tolerance, maxErr, useParallel ? MixSeed(baseSeed + i) : 0, entries[i].checked,
-      entries[i].completed, entries[i].warnings);
+      resolution, tolerance, maxErr, useParallel ? G4GeomTaskHelper::MixSeed(baseSeed + i) : 0,
+      entries[i].checked, entries[i].completed, entries[i].warnings);
   };
 
   if (useParallel)
   {
-    ScopedTaskThreadData threadData(pool);
-    std::atomic<std::size_t> next{0};
-    auto workerCount = std::min<std::size_t>(entries.size(), pool->size());
-    G4TaskGroup<void> tasks(pool);
-    for (std::size_t worker = 0; worker < workerCount; ++worker)
-    {
-      tasks.exec([&]() {
-        ScopedGeometryWorkspaces workspaces;
-        for (std::size_t i = next.fetch_add(1); i < entries.size(); i = next.fetch_add(1))
+    G4GeomTaskHelper::ParallelForWithWorkerContext(
+      taskContext, entries.size(), 1,
+      [&](std::size_t begin, std::size_t end, std::size_t) {
+        for (std::size_t i = begin; i < end; ++i)
         {
           compute(i);
         }
+      },
+      [](std::size_t, const auto& run) {
+        G4GeomTaskHelper::ScopedGeometryWorkspaces workspaces;
+        run();
       });
-    }
-    tasks.wait();
   }
   else
   {
@@ -452,18 +342,6 @@ void G4GeomTestVolume::CheckVolumes(const std::vector<G4VPhysicalVolume*>& volum
     {
       compute(i);
     }
-  }
-
-  if (localPool != nullptr)
-  {
-    auto* localTaskThreadData = PTL::ThreadData::GetInstance();
-    localPool->destroy_threadpool();
-    localPool.reset();
-    if (localTaskThreadData != previousTaskThreadData)
-    {
-      delete localTaskThreadData;
-    }
-    PTL::ThreadData::GetInstance() = previousTaskThreadData;
   }
 
   for (const auto& entry : entries)

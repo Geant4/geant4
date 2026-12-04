@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -117,7 +117,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -351,7 +350,7 @@ G4SynchrotronRadiation::GetRandomEnergySR :
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=0.100000s Real=0.104480s Sys=0.000000s
+  User=0.110000s Real=0.107325s Sys=0.000000s
 Summary for synchrotron radiation :
   Number of photons = 64566
   Emean             = 20.42 +/- 0.1465 keV

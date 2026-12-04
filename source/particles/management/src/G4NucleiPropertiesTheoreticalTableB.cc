@@ -2748,16 +2748,16 @@ const G4int G4NucleiPropertiesTheoreticalTable::indexArray[2][G4NucleiProperties
 };
 
 //+------------------------------------------------------------+
-//| shortTable  
+//| shortTable
 // Reduced Table of Z for shorter index search.
 //   The index in this table coincide with Z-1
-//   For each Z value shortTable[Z-1] has the index of 
+//   For each Z value shortTable[Z-1] has the index of
 //   the 1st occurrence in the indexArray[][]
 //
 const G4int G4NucleiPropertiesTheoreticalTable::shortTable[G4NucleiPropertiesTheoreticalTable::shortTableSize] =
 {
-    0,   19,   41 ,  65,   91,  119,  150,  183,  218,  255, 
-  294,  335,  377,  421,  466,  513,  561,  610,  660,  711, 
+    0,   19,   41 ,  65,   91,  119,  150,  183,  218,  255,
+  294,  335,  377,  421,  466,  513,  561,  610,  660,  711,
   764,  818,  873,  928,  984, 1042, 1101, 1161, 1222, 1284,
  1347, 1411, 1476, 1542, 1609, 1677, 1746, 1816, 1887, 1958,
  2031, 2105, 2180, 2256, 2332, 2410, 2489, 2569, 2649, 2731,
@@ -2769,5 +2769,5 @@ const G4int G4NucleiPropertiesTheoreticalTable::shortTable[G4NucleiPropertiesThe
  7644, 7734, 7821, 7905, 7986, 8064, 8138, 8209, 8277, 8342,
  8404, 8463, 8519, 8572, 8622, 8668, 8711, 8751, 8788, 8822,
  8852, 8879, 8903, 8924, 8941, 8955, 8966, 8974, 8978,    0,
-    0,    0,    0,    0,    0,    0, 8979 
+    0,    0,    0,    0,    0,    0, 8979
 };

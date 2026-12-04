@@ -13,7 +13,7 @@
 /run/setCut 1 mm
 #
 /process/em/verbose 0
-/process/em/printParameters 
+/process/em/printParameters
 #
 /run/initialize
 #
@@ -24,7 +24,7 @@
 /analysis/setFileName C12
 #
 /analysis/h1/set  1 100   0    1 cm   #step size
-/analysis/h1/set  2 100 100  150 MeV  #continuous Edeposited 
+/analysis/h1/set  2 100 100  150 MeV  #continuous Edeposited
 /analysis/h1/set  3 100   0   20 MeV  #Etransfered by ionisation
 /analysis/h1/set  6 100   0   20 MeV  #total Etransfered
 /analysis/h1/set  7 100 100  150 MeV  #total Elost

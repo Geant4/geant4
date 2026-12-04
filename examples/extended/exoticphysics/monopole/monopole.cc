@@ -59,7 +59,8 @@ int main(int argc, char** argv)
 {
   // Evaluate arguments
   //
-  if (argc > 7) {
+  if (argc > 7)
+  {
     PrintUsage();
     return 1;
   }
@@ -67,15 +68,18 @@ int main(int argc, char** argv)
   G4String macro;
   G4String setupMonopole;
   G4int nThreads = 1;
-  for (G4int i = 1; i < argc; i = i + 2) {
+  for (G4int i = 1; i < argc; i = i + 2)
+  {
     if (G4String(argv[i]) == "-m")
       macro = argv[i + 1];
     else if (G4String(argv[i]) == "-s")
       setupMonopole = argv[i + 1];
-    else if (G4String(argv[i]) == "-t") {
+    else if (G4String(argv[i]) == "-t")
+    {
       nThreads = G4UIcommand::ConvertToInt(argv[i + 1]);
     }
-    else {
+    else
+    {
       PrintUsage();
       return 1;
     }
@@ -83,7 +87,8 @@ int main(int argc, char** argv)
 
   // Construct the default run manager
   auto* runManager = G4RunManagerFactory::CreateRunManager();
-  if (nThreads > 0) {
+  if (nThreads > 0)
+  {
     runManager->SetNumberOfThreads(nThreads);
   }
   G4cout << "===== Example is started with " << runManager->GetNumberOfThreads()
@@ -91,7 +96,8 @@ int main(int argc, char** argv)
 
   // Instantiate G4UIExecutive if interactive
   G4UIExecutive* ui = nullptr;
-  if (macro.empty()) {
+  if (macro.empty())
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -107,7 +113,8 @@ int main(int argc, char** argv)
   G4MonopolePhysics* theMonopole = new G4MonopolePhysics();
 
   // Setup monopole
-  if (setupMonopole.size()) {
+  if (setupMonopole.size())
+  {
     UImanager->ApplyCommand("/control/verbose 1");
     UImanager->ApplyCommand("/monopole/setup " + setupMonopole);
   }
@@ -129,12 +136,14 @@ int main(int argc, char** argv)
 
   // Process macro or start UI session
   //
-  if (macro.size()) {
+  if (macro.size())
+  {
     // batch mode
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + macro);
   }
-  else {
+  else
+  {
     // interactive mode : define UI session
     visManager = new G4VisExecutive();
     visManager->Initialize();

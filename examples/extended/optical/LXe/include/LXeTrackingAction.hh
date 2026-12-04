@@ -26,8 +26,8 @@
 /// \file LXeTrackingAction.hh
 /// \brief Definition of the LXeTrackingAction class
 
-#ifndef LXeTrackingAction_h
-#define LXeTrackingAction_h 1
+#ifndef LXETRACKINGACTION_H
+#define LXETRACKINGACTION_H
 
 #include "G4UserTrackingAction.hh"
 #include "globals.hh"

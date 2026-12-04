@@ -211,7 +211,7 @@ Oct 10th, 2011 Gunter Folger    (WLS-V09-04-01)
 -----------------------------------------------
     Fix compilation gcc46 compilation warning in WLSMaterials.cc and
       WLSPrimaryGeneratorAction.cc
-    
+
 Feb 3rd, 2011 Gunter Folger     (WLS-V09-04-00)
 -----------------------------------------------
     add missing #include <ctime> in  src/WLSRunAction.cc (Windows)
@@ -231,7 +231,7 @@ Jun 3rd, 2010 Peter Gumplinger    (WLS-V09-03-02)
 
 Mar 25th, 2010 Gunter Folger    (WLS-V09-03-01)
 -----------------------------------------------
-   replace use of 2*M_PI by twopi. M_PI is defind in math.h in Linux, but 
+   replace use of 2*M_PI by twopi. M_PI is defind in math.h in Linux, but
    not in Windows; pi/twopi is defined in CLHEP.
 
 Jan 11th, 2010 Peter Gumplinger (WLS-V09-03-00)
@@ -243,7 +243,7 @@ Dec 8th,  2009 Gunter Folger    (WLS-V09-02-02)
 - make gcc4.3 really happy:
    WLSDetectorConstruction.cc modified to avoid wrong error messages ( gcc bug?)
    WLSUserTrackInformation.cc add brackets to avoid warnings.
-   
+
 Dec 7th,  2009 Peter Gumplinger (WLS-V09-02-01)
 - keep gcc 4.3 compiler on SLC5 happy (modified WLSDetectorConstruction.cc)
 

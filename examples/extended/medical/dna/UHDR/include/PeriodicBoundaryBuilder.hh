@@ -26,8 +26,8 @@
 /// \file PeriodicBoundaryBuilder.hh
 /// \brief Definition of the PeriodicBoundaryBuilder class
 
-#ifndef PeriodicBoundaryBuilder_h
-#define PeriodicBoundaryBuilder_h 1
+#ifndef PERIODICBOUNDARYBUILDER_H
+#define PERIODICBOUNDARYBUILDER_H
 #include "LogicalVolumePeriodic.hh"
 
 class PeriodicBoundaryBuilder

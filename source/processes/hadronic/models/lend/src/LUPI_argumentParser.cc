@@ -219,7 +219,7 @@ std::string ArgumentBase::usage( bool a_requiredOption ) const {
  * @return                          The value of *a_index* + 1.
  ***********************************************************************************************************/
 
-void ArgumentBase::printStatus( std::string a_indent ) const {
+void ArgumentBase::printStatus( std::string const &a_indent ) const {
 
     std::string name1 = name( );
     if( name1.size( ) < 32 ) name1.resize( 32, ' ' );
@@ -790,7 +790,7 @@ void ArgumentParser::usage( ) const {
  * @return                          The value of *a_index* + 1.
  ***********************************************************************************************************/
 
-void ArgumentParser::printStatus( std::string a_indent ) const {
+void ArgumentParser::printStatus( std::string const &a_indent ) const {
 
     for( auto argumentIterator = m_arguments.begin( ); argumentIterator != m_arguments.end( ); ++argumentIterator ) {
         (*argumentIterator)->printStatus( a_indent );

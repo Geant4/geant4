@@ -43,22 +43,22 @@ inline G4double G4Polyhedra::GetEndPhi() const
 
 inline G4double G4Polyhedra::GetSinStartPhi() const
 {
-  return std::sin(startPhi);
+  return fSinStartPhi;
 }
 
 inline G4double G4Polyhedra::GetCosStartPhi() const
 {
-  return std::cos(startPhi);
+  return fCosStartPhi;
 }
 
 inline G4double G4Polyhedra::GetSinEndPhi() const
 {
-  return std::sin(endPhi);
+  return fSinEndPhi;
 }
 
 inline G4double G4Polyhedra::GetCosEndPhi() const
 {
-  return std::cos(endPhi);
+  return fCosEndPhi;
 }
 
 inline G4bool G4Polyhedra::IsOpen() const
@@ -84,6 +84,75 @@ inline G4PolyhedraSideRZ G4Polyhedra::GetCorner(const G4int index) const
 inline G4PolyhedraHistorical* G4Polyhedra::GetOriginalParameters() const
 {
   return original_parameters;
+}
+
+inline EInside G4Polyhedra::PhiState(const G4ThreeVector& p) const
+{
+  return G4VCSGfaceted::PhiState(phiIsOpen, startPhi, endPhi, fSinStartPhi, fCosStartPhi,
+                                 fSinEndPhi, fCosEndPhi, p);
+}
+
+inline G4double G4Polyhedra::DistanceToPhiBoundary(const G4ThreeVector& p,
+                                                   G4ThreeVector* normal) const
+{
+  return G4VCSGfaceted::DistanceToPhiBoundary(phiIsOpen, fSinStartPhi, fCosStartPhi, fSinEndPhi,
+                                              fCosEndPhi, p, normal);
+}
+
+inline G4bool G4Polyhedra::HasRZQueryFastPath() const
+{
+  // ProjectToRZRadius() represents the faceted solid exactly only for a
+  // proper, closed polygonal revolution. Open sectors and degenerate side
+  // counts must retain the exact per-face classification.
+  return numSide >= 3 && !phiIsOpen && !fRZSection.empty();
+}
+
+inline G4double G4Polyhedra::ProjectToRZRadius(const G4ThreeVector& p, G4double* midCos,
+                                               G4double* midSin) const
+{
+  if (fRZMidCos.empty() || fRZDeltaPhi <= 0.)
+  {
+    return -kInfinity;
+  }
+
+  G4double best = -kInfinity;
+  G4int iBest = 0;
+  const G4int nSide = G4int(fRZMidCos.size());
+
+  // A maximum dot product selects the panel without an angular transform.
+  for (G4int i = 0; i < nSide; ++i)
+  {
+    const G4double dot = p.x() * fRZMidCos[i] + p.y() * fRZMidSin[i];
+    if (dot > best)
+    {
+      best = dot;
+      iBest = i;
+    }
+  }
+
+  if (midCos != nullptr)
+  {
+    *midCos = fRZMidCos[iBest];
+  }
+  if (midSin != nullptr)
+  {
+    *midSin = fRZMidSin[iBest];
+  }
+
+  // Convert the panel apothem back to the profile's vertex-radius convention.
+  return best / fRZCosHalfPhi;
+}
+
+inline EInside G4Polyhedra::InsideRZ(const G4ThreeVector& p) const
+{
+  const EInside answer = InsideRZOnly(p);
+  return CombineInside(answer, PhiState(p));
+}
+
+inline G4double G4Polyhedra::DistanceToRZ(const G4ThreeVector& p, G4bool outgoing) const
+{
+  return DistanceToRZSections(ProjectToRZRadius(p), p.z(), fRZSection, fRZVoxel, outgoing,
+                              fRZCosHalfPhi);
 }
 
 inline void G4Polyhedra::SetOriginalParameters(G4PolyhedraHistorical* pars)

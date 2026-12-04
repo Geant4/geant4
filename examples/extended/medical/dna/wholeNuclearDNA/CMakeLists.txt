@@ -23,7 +23,7 @@ include(${Geant4_USE_FILE})
 #----------------------------------------------------------------------------
 # Locate sources and headers for this project
 #
-include_directories(${PROJECT_SOURCE_DIR}/include 
+include_directories(${PROJECT_SOURCE_DIR}/include
                     ${Geant4_INCLUDE_DIR})
 file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
 file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
@@ -41,38 +41,38 @@ target_link_libraries(${PROJECT_NAME} ${Geant4_LIBRARIES} )
 # relies on these scripts being in the current working directory.
 #
 set(dnageometry_SCRIPTS
-    wholenucleardna.in 
-    vis.mac 
-    chromo1.dat 
-    chromo2.dat 
-    chromo3.dat 
-    chromo4.dat 
-    chromo5.dat 
-    chromo6.dat 
-    chromo7.dat 
-    chromo8.dat 
-    chromo9.dat 
-    chromo10.dat 
-    chromo11.dat 
-    chromo12.dat 
-    chromo13.dat 
-    chromo14.dat 
-    chromo15.dat 
-    chromo16.dat 
-    chromo17.dat 
-    chromo18.dat 
-    chromo19.dat 
-    chromo20.dat 
-    chromo21.dat 
-    chromo22.dat 
-    chromoX.dat 
-    chromoY.dat 
+    wholenucleardna.in
+    vis.mac
+    chromo1.dat
+    chromo2.dat
+    chromo3.dat
+    chromo4.dat
+    chromo5.dat
+    chromo6.dat
+    chromo7.dat
+    chromo8.dat
+    chromo9.dat
+    chromo10.dat
+    chromo11.dat
+    chromo12.dat
+    chromo13.dat
+    chromo14.dat
+    chromo15.dat
+    chromo16.dat
+    chromo17.dat
+    chromo18.dat
+    chromo19.dat
+    chromo20.dat
+    chromo21.dat
+    chromo22.dat
+    chromoX.dat
+    chromoY.dat
   )
 
-file(GLOB SCRIPTS ${PROJECT_SOURCE_DIR}/*.mac 
+file(GLOB SCRIPTS ${PROJECT_SOURCE_DIR}/*.mac
                   ${PROJECT_SOURCE_DIR}/*.in
                   ${PROJECT_SOURCE_DIR}/*.dat
-                  ${PROJECT_SOURCE_DIR}/*.C 
+                  ${PROJECT_SOURCE_DIR}/*.C
                     )
 
 foreach(_script ${SCRIPTS})
@@ -87,4 +87,3 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS ${PROJECT_NAME} DESTINATION bin)
-

@@ -27,7 +27,7 @@
 /// \brief Definition of the volumeTreeVisitor::ActionInitialization class
 
 #ifndef VOLUME_TREE_VISITORS_ACTION_INITIALIZATION_H
-#define VOLUME_TREE_VISITORS_ACTION_INITIALIZATION_H 1
+#define VOLUME_TREE_VISITORS_ACTION_INITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

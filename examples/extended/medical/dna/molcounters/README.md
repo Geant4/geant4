@@ -1,8 +1,8 @@
 \page Examples_molcounters Category "medical/dna/molcounters"
 
 Author: C. Velten \n
-Date: 7 April 2025 \n
-Email: cv2415@columbia.edu
+Date: 30 October 2026 \n
+Email: christian.velten@cern.ch
 
 This example is provided by the Geant4-DNA collaboration
 (http://geant4-dna.org).
@@ -16,13 +16,18 @@ This example is provided by the Geant4-DNA collaboration
     Int. J. Model. Simul. Sci. Comput. 1 (2010) 157–178
 
 
-This folder contains two examples.
+This folder contains three examples.
 
 \ref Examplebasic
 
 "basic" focuses on the use of the molecule counter manager
 system and how to register different counters and adjust their
 parameters like, e.g., activation and time precision.
+
+\ref Examplemesoscopic
+
+"mesoscopic" introduces the mesoscopic molecule counter
+that can be used with the grid-based chemistry simulation.
 
 \ref Examplesdcounters
 

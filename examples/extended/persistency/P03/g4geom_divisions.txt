@@ -5,11 +5,11 @@
 :VOLU world BOX 5000. 5000. 5000. G4_AIR
 
 :VOLU subworld1 BOX 1000. 1000. 1000. G4_AIR
-:PLACE subworld1 1 world RM45 0. 2000. 0. 
+:PLACE subworld1 1 world RM45 0. 2000. 0.
 :VOLU subworld2 TUBE 500. 1000. 1000. G4_AIR
-:PLACE subworld2 1 world RM45 0. -2000. 0. 
+:PLACE subworld2 1 world RM45 0. -2000. 0.
 :VOLU subworld3 TRD 300. 1000. 600. 1000. 1000. G4_AIR
-:PLACE subworld3 1 world RM45 0. 0. 2000.  
+:PLACE subworld3 1 world RM45 0. 0. 2000.
 :COLOUR subworld1 1. 0. 0.
 :COLOUR subworld2 0. 1. 0.
 :COLOUR subworld3 0. 1. 1.
@@ -21,4 +21,3 @@
 :DIV_NDIV_WIDTH div3 subworld3 G4_WATER Z  5  200. 200.
 
 :VIS world OFF
-

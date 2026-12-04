@@ -639,10 +639,6 @@ inline G4bool G4VAnalysisManager::GetP2Plotting(G4int id) const
 //_____________________________________________________________________________
 inline G4bool G4VAnalysisManager::GetNtupleActivation(G4int id) const
 {
-  if (fVNtupleManager)
-  {
-    return fVNtupleManager->GetActivation(id);
-  }
   return fNtupleBookingManager->GetActivation(id);
 }
 

@@ -6,6 +6,12 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-04 Sandro Wenzel (transport-V11-04-01)
+- G4Transportation: offer the end-point isotropic safety to G4PropagatorInField
+  via UpdateSafety(..) when transport and propagator use the same navigator.
+  Avoids recomputing the end-point safety at every step when steps are short
+  (e.g. with small step limits in a field).
+
 ## 2026-06-10 Gabriele Cosmo (transport-V11-04-00)
 - In G4CoupledTransportation, fixed field configuration in StartTracking(..)
   before any AlongStep process can ask the shared G4PathFinder to compute the
@@ -43,9 +49,9 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2022-11-10 John Apostolakis (transport-V11-00-08)
 - New class G4TransporationParameters to hold looper parameters & others.
-  This is a class to be created in master and hold the values of all looper 
+  This is a class to be created in master and hold the values of all looper
   parameters for G4Transportation and derived classes.
-  * G4Transporation's  constructor checks for the existence of a default 
+  * G4Transporation's  constructor checks for the existence of a default
     instance. If found, its values will be assigned to the corresponding
     data members of G4Transporation.
     This behaviour is inherited by subclasses (using this constructor).
@@ -53,8 +59,8 @@ It must **not** be used as a substitute for writing good git commit messages!
     shared by all threads, and used for all particle types.
     These values could be subsequently changed - e.g. in User Actions.
   * The G4TransporationParameters object (instance) is current unique.
-    ( Future extensions are envisioned that allow an object of this  
-      to be associated with a separate instance of G4Transportation assigned 
+    ( Future extensions are envisioned that allow an object of this
+      to be associated with a separate instance of G4Transportation assigned
       to one or more particle types, e.g. electrons, or muons and positrons. )
 
 ## 2022-10-05 Gabriele Cosmo (transport-V11-00-07)
@@ -71,7 +77,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2022-04-24 Vladimir Ivanchenko (transport-V11-00-04)
 - moved G4UserSpecialCuts to physics_lists/constructors/limiters
-- GNUmakefile, source.cmake - removed dependence on electromagnetic/utils 
+- GNUmakefile, source.cmake - removed dependence on electromagnetic/utils
 
 ## 2022-04-20 Jonas Hahnfeld (transport-V11-00-03)
 - `G4CoupledTransportation`: Set flags from `G4Transportation`

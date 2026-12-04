@@ -26,8 +26,8 @@
 /// \file MagneticField.hh
 /// \brief Definition of the B5::MagneticField class
 
-#ifndef B5MagneticField_H
-#define B5MagneticField_H 1
+#ifndef B5MAGNETICFIELD_H
+#define B5MAGNETICFIELD_H
 
 #include "G4MagneticField.hh"
 #include "globals.hh"

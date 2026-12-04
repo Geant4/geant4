@@ -216,65 +216,84 @@ Par04InferenceMessenger::~Par04InferenceMessenger()
 
 void Par04InferenceMessenger::SetNewValue(G4UIcommand* aCommand, G4String aNewValue)
 {
-  if (aCommand == fInferenceLibraryCmd) {
+  if (aCommand == fInferenceLibraryCmd)
+  {
     fInference->SetInferenceLibrary(aNewValue);
   }
-  if (aCommand == fSizeLatentVectorCmd) {
+  if (aCommand == fSizeLatentVectorCmd)
+  {
     fInference->SetSizeLatentVector(std::stoi(aNewValue));
   }
-  if (aCommand == fSizeConditionVectorCmd) {
+  if (aCommand == fSizeConditionVectorCmd)
+  {
     fInference->SetSizeConditionVector(std::stoi(aNewValue));
   }
-  if (aCommand == fModelPathNameCmd) {
+  if (aCommand == fModelPathNameCmd)
+  {
     fInference->SetModelPathName(aNewValue);
   }
-  if (aCommand == fModelTypeCmd) {
+  if (aCommand == fModelTypeCmd)
+  {
     fInference->SetModelType(aNewValue);
   }
-  if (aCommand == fProfileFlagCmd) {
+  if (aCommand == fProfileFlagCmd)
+  {
     fInference->SetProfileFlag(std::stoi(aNewValue));
   }
-  if (aCommand == fOptimizationFlagCmd) {
+  if (aCommand == fOptimizationFlagCmd)
+  {
     fInference->SetOptimizationFlag(std::stoi(aNewValue));
   }
-  else if (aCommand == fMeshNbRhoCellsCmd) {
+  else if (aCommand == fMeshNbRhoCellsCmd)
+  {
     fInference->SetMeshNbOfCells(0, fMeshNbRhoCellsCmd->GetNewIntValue(aNewValue));
   }
-  else if (aCommand == fMeshNbPhiCellsCmd) {
+  else if (aCommand == fMeshNbPhiCellsCmd)
+  {
     fInference->SetMeshNbOfCells(1, fMeshNbPhiCellsCmd->GetNewIntValue(aNewValue));
     fInference->SetMeshSizeOfCells(1,
                                    2. * CLHEP::pi / fMeshNbPhiCellsCmd->GetNewIntValue(aNewValue));
   }
-  else if (aCommand == fMeshNbZCellsCmd) {
+  else if (aCommand == fMeshNbZCellsCmd)
+  {
     fInference->SetMeshNbOfCells(2, fMeshNbZCellsCmd->GetNewIntValue(aNewValue));
   }
-  else if (aCommand == fMeshSizeRhoCellsCmd) {
+  else if (aCommand == fMeshSizeRhoCellsCmd)
+  {
     fInference->SetMeshSizeOfCells(0, fMeshSizeRhoCellsCmd->GetNewDoubleValue(aNewValue));
   }
-  else if (aCommand == fMeshSizeZCellsCmd) {
+  else if (aCommand == fMeshSizeZCellsCmd)
+  {
     fInference->SetMeshSizeOfCells(2, fMeshSizeZCellsCmd->GetNewDoubleValue(aNewValue));
   }
   /// Onnx Runtime Execution Provider Flags
   /// Cuda
-  if (aCommand == fCudaFlagCmd) {
+  if (aCommand == fCudaFlagCmd)
+  {
     fInference->SetCudaFlag(std::stoi(aNewValue));
   }
-  if (aCommand == fCudaDeviceIdCmd) {
+  if (aCommand == fCudaDeviceIdCmd)
+  {
     fInference->SetCudaDeviceId(aNewValue);
   }
-  else if (aCommand == fCudaGpuMemLimitCmd) {
+  else if (aCommand == fCudaGpuMemLimitCmd)
+  {
     fInference->SetCudaGpuMemLimit(aNewValue);
   }
-  else if (aCommand == fCudaArenaExtendedStrategyCmd) {
+  else if (aCommand == fCudaArenaExtendedStrategyCmd)
+  {
     fInference->SetCudaArenaExtendedStrategy(aNewValue);
   }
-  else if (aCommand == fCudaCudnnConvAlgoSearchCmd) {
+  else if (aCommand == fCudaCudnnConvAlgoSearchCmd)
+  {
     fInference->SetCudaCudnnConvAlgoSearch(aNewValue);
   }
-  else if (aCommand == fCudaDoCopyInDefaultStreamCmd) {
+  else if (aCommand == fCudaDoCopyInDefaultStreamCmd)
+  {
     fInference->SetCudaDoCopyInDefaultStream(aNewValue);
   }
-  else if (aCommand == fCudaCudnnConvUseMaxWorkspaceCmd) {
+  else if (aCommand == fCudaCudnnConvUseMaxWorkspaceCmd)
+  {
     fInference->SetCudaCudnnConvUseMaxWorkspace(aNewValue);
   }
 }
@@ -285,60 +304,78 @@ G4String Par04InferenceMessenger::GetCurrentValue(G4UIcommand* aCommand)
 {
   G4String cv;
 
-  if (aCommand == fInferenceLibraryCmd) {
+  if (aCommand == fInferenceLibraryCmd)
+  {
     cv = fInferenceLibraryCmd->ConvertToString(fInference->GetInferenceLibrary());
   }
-  if (aCommand == fSizeLatentVectorCmd) {
+  if (aCommand == fSizeLatentVectorCmd)
+  {
     cv = fSizeLatentVectorCmd->ConvertToString(fInference->GetSizeLatentVector());
   }
-  if (aCommand == fSizeConditionVectorCmd) {
+  if (aCommand == fSizeConditionVectorCmd)
+  {
     cv = fSizeConditionVectorCmd->ConvertToString(fInference->GetSizeConditionVector());
   }
-  if (aCommand == fModelPathNameCmd) {
+  if (aCommand == fModelPathNameCmd)
+  {
     cv = fModelPathNameCmd->ConvertToString(fInference->GetModelPathName());
   }
-  if (aCommand == fModelTypeCmd) {
+  if (aCommand == fModelTypeCmd)
+  {
     cv = fModelTypeCmd->ConvertToString(fInference->GetModelType());
   }
-  if (aCommand == fProfileFlagCmd) {
+  if (aCommand == fProfileFlagCmd)
+  {
     cv = fSizeLatentVectorCmd->ConvertToString(fInference->GetProfileFlag());
   }
-  if (aCommand == fOptimizationFlagCmd) {
+  if (aCommand == fOptimizationFlagCmd)
+  {
     cv = fSizeLatentVectorCmd->ConvertToString(fInference->GetOptimizationFlag());
   }
-  else if (aCommand == fMeshNbRhoCellsCmd) {
+  else if (aCommand == fMeshNbRhoCellsCmd)
+  {
     cv = fMeshNbRhoCellsCmd->ConvertToString(fInference->GetMeshNbOfCells()[0]);
   }
-  else if (aCommand == fMeshNbPhiCellsCmd) {
+  else if (aCommand == fMeshNbPhiCellsCmd)
+  {
     cv = fMeshNbPhiCellsCmd->ConvertToString(fInference->GetMeshNbOfCells()[1]);
   }
-  else if (aCommand == fMeshNbZCellsCmd) {
+  else if (aCommand == fMeshNbZCellsCmd)
+  {
     cv = fMeshNbZCellsCmd->ConvertToString(fInference->GetMeshNbOfCells()[2]);
   }
-  else if (aCommand == fMeshSizeRhoCellsCmd) {
+  else if (aCommand == fMeshSizeRhoCellsCmd)
+  {
     cv = fMeshSizeRhoCellsCmd->ConvertToString(fInference->GetMeshSizeOfCells()[0]);
   }
-  else if (aCommand == fMeshSizeZCellsCmd) {
+  else if (aCommand == fMeshSizeZCellsCmd)
+  {
     cv = fMeshSizeZCellsCmd->ConvertToString(fInference->GetMeshSizeOfCells()[2]);
   }
   /// Onnx Runtime Execution Provider Flags
   /// Cuda
-  if (aCommand == fCudaDeviceIdCmd) {
+  if (aCommand == fCudaDeviceIdCmd)
+  {
     cv = fCudaDeviceIdCmd->ConvertToString(fInference->GetCudaDeviceId());
   }
-  else if (aCommand == fCudaGpuMemLimitCmd) {
+  else if (aCommand == fCudaGpuMemLimitCmd)
+  {
     cv = fCudaGpuMemLimitCmd->ConvertToString(fInference->GetCudaGpuMemLimit());
   }
-  else if (aCommand == fCudaArenaExtendedStrategyCmd) {
+  else if (aCommand == fCudaArenaExtendedStrategyCmd)
+  {
     cv = fCudaArenaExtendedStrategyCmd->ConvertToString(fInference->GetCudaArenaExtendedStrategy());
   }
-  else if (aCommand == fCudaCudnnConvAlgoSearchCmd) {
+  else if (aCommand == fCudaCudnnConvAlgoSearchCmd)
+  {
     cv = fCudaCudnnConvAlgoSearchCmd->ConvertToString(fInference->GetCudaCudnnConvAlgoSearch());
   }
-  else if (aCommand == fCudaDoCopyInDefaultStreamCmd) {
+  else if (aCommand == fCudaDoCopyInDefaultStreamCmd)
+  {
     cv = fCudaDoCopyInDefaultStreamCmd->ConvertToString(fInference->GetCudaDoCopyInDefaultStream());
   }
-  else if (aCommand == fCudaCudnnConvUseMaxWorkspaceCmd) {
+  else if (aCommand == fCudaCudnnConvUseMaxWorkspaceCmd)
+  {
     cv = fCudaCudnnConvUseMaxWorkspaceCmd->ConvertToString(
       fInference->GetCudaCudnnConvUseMaxWorkspace());
   }

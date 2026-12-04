@@ -26,8 +26,8 @@
 /// \file F04SimpleSolenoid.hh
 /// \brief Definition of the F04SimpleSolenoid class
 
-#ifndef F04SimpleSolenoid_h
-#define F04SimpleSolenoid_h 1
+#ifndef F04SIMPLESOLENOID_H
+#define F04SIMPLESOLENOID_H
 
 #include "F04ElementField.hh"
 #include "F04GlobalField.hh"

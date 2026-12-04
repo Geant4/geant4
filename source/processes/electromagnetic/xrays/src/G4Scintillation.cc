@@ -148,7 +148,7 @@ void G4Scintillation::ProcessDescription(std::ostream& out) const
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 G4bool G4Scintillation::IsApplicable(const G4ParticleDefinition& aParticleType)
 {
-  return (!aParticleType.IsShortLived());
+  return (aParticleType.GetParticleName() != "opticalphoton" && !aParticleType.IsShortLived());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -382,6 +382,21 @@ G4VParticleChange* G4Scintillation::PostStepDoIt(const G4Track& aTrack, const G4
   G4double deltaVelocity = pPostStepPoint->GetVelocity() - pPreStepPoint->GetVelocity();
   auto touchableHandle = aStep.GetPreStepPoint()->GetTouchableHandle();
 
+  // A physics vector is valid only if it exists and is non-empty
+  auto validVector = [&](const G4PhysicsFreeVector* v, G4int idx) -> G4bool {
+    if (v != nullptr && v->GetVectorLength() > 0) return true;
+
+    if (verboseLevel > 1 && fEmptyComponentWarnings.emplace(aMaterial->GetIndex(), idx).second)
+    {
+      G4ExceptionDescription ed;
+      ed << "Material " << aMaterial->GetName() << " SCINTILLATIONCOMPONENT" << idx + 1
+         << " has an empty scintillation integral; "
+         << "its photons are not generated." << G4endl;
+      G4Exception("G4Scintillation::PostStepDoIt", "Scint05", JustWarning, ed);
+    }
+    return false;
+  };
+
   for (G4int scnt = 0; scnt < N_timeconstants; ++scnt)
   {
     // if there is 1 time constant it is #1, etc.
@@ -395,20 +410,19 @@ G4VParticleChange* G4Scintillation::PostStepDoIt(const G4Track& aTrack, const G4
       {
         numPhot = yield1 / sum_yields * fNumPhotons;
       }
-      if (fScintillationByParticleType)
-      {
-        scintTime = timeconstant1;
-      }
-      else
-      {
-        scintTime = MPT->GetConstProperty(kSCINTILLATIONTIMECONSTANT1);
-      }
+
+      // skip before reading time constants that may not exist
+      scintIntegral = (G4PhysicsFreeVector*)((*fIntegralTable1)(indexMPT));
+      if (!validVector(scintIntegral, scnt)) continue;
+
+      scintTime = fScintillationByParticleType ? timeconstant1
+                                               : MPT->GetConstProperty(kSCINTILLATIONTIMECONSTANT1);
+
       if (fFiniteRiseTime)
       {
         riseTime = MPT->GetConstProperty(kSCINTILLATIONRISETIME1);
       }
       scintType = Fast;
-      scintIntegral = (G4PhysicsFreeVector*)((*fIntegralTable1)(indexMPT));
     }
     else if (scnt == 1)
     {
@@ -421,42 +435,37 @@ G4VParticleChange* G4Scintillation::PostStepDoIt(const G4Track& aTrack, const G4
       {
         numPhot = yield2 / sum_yields * fNumPhotons;
       }
-      if (fScintillationByParticleType)
-      {
-        scintTime = timeconstant2;
-      }
-      else
-      {
-        scintTime = MPT->GetConstProperty(kSCINTILLATIONTIMECONSTANT2);
-      }
+
+      scintIntegral = (G4PhysicsFreeVector*)((*fIntegralTable2)(indexMPT));
+      if (!validVector(scintIntegral, scnt)) continue;
+
+      scintTime = fScintillationByParticleType ? timeconstant2
+                                               : MPT->GetConstProperty(kSCINTILLATIONTIMECONSTANT2);
+
       if (fFiniteRiseTime)
       {
         riseTime = MPT->GetConstProperty(kSCINTILLATIONRISETIME2);
       }
       scintType = Medium;
-      scintIntegral = (G4PhysicsFreeVector*)((*fIntegralTable2)(indexMPT));
     }
     else if (scnt == 2)
     {
       numPhot = yield3 / sum_yields * fNumPhotons;
-      if (fScintillationByParticleType)
-      {
-        scintTime = timeconstant3;
-      }
-      else
-      {
-        scintTime = MPT->GetConstProperty(kSCINTILLATIONTIMECONSTANT3);
-      }
+
+      scintIntegral = (G4PhysicsFreeVector*)((*fIntegralTable3)(indexMPT));
+      if (!validVector(scintIntegral, scnt)) continue;
+
+      scintTime = fScintillationByParticleType ? timeconstant3
+                                               : MPT->GetConstProperty(kSCINTILLATIONTIMECONSTANT3);
+
       if (fFiniteRiseTime)
       {
         riseTime = MPT->GetConstProperty(kSCINTILLATIONRISETIME3);
       }
       scintType = Slow;
-      scintIntegral = (G4PhysicsFreeVector*)((*fIntegralTable3)(indexMPT));
     }
 
-    if (!scintIntegral) continue;
-
+    // Generate optical photons
     for (G4int i = 0; i < numPhot; ++i)
     {
       // Determine photon energy

@@ -12,9 +12,9 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2025-10-16 Batmunkh Munkhbaatar (neuron-V11-03-00)
 - Added UI commands to calculate water radiolysis products in specific regions
-- Commented out the initialization in main to allow G4DNAPhysicsActivator to 
+- Commented out the initialization in main to allow G4DNAPhysicsActivator to
   register DNA regions in the macro input file
-- updated README 
+- updated README
 
 ## 2023-12-27 Vladimir Ivanchenko (neuron-V11-02-00)
 - Clean-up to reduce number of Valgrind warnings, applied code style,
@@ -93,4 +93,3 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 10 February 2017 - M. Batmunkh, O.V. Belov - tag neuron-V10-03-00
 - Package created
-

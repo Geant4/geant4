@@ -18,7 +18,7 @@
 # open analysis file
 /analysis/openFile e-
 
-# e- 100MeV 
+# e- 100MeV
 /gun/particle e-
 /gun/energy 100 MeV
 /run/beamOn 10
@@ -29,7 +29,7 @@
 /analysis/reset
 
 
-# e- 200MeV 
+# e- 200MeV
 /gun/energy 200 MeV
 #
 # delete h1 with id 1 and 3
@@ -41,7 +41,7 @@
 /AnaEx03/runAction/printStatistic
 /analysis/reset
 #
-# e- 300MeV 
+# e- 300MeV
 /gun/energy 300 MeV
 #
 # create again h1 with id 1 and 3
@@ -56,7 +56,7 @@
 # open analysis file
 /analysis/openFile proton
 
-# proton 400MeV 
+# proton 400MeV
 /gun/particle proton
 /gun/energy 400 MeV
 /run/beamOn 40
@@ -64,7 +64,7 @@
 /AnaEx03/runAction/printStatistic
 /analysis/reset
 
-# proton 500MeV 
+# proton 500MeV
 /gun/energy 500 MeV
 #
 /run/beamOn 50

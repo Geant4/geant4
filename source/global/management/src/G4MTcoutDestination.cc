@@ -79,11 +79,12 @@ void G4MTcoutDestination::SetDefaultOutput(G4bool addmasterDestination, G4bool f
 
   // Default behavior, add a destination that uses cout and uses a mutex
   auto output = G4coutDestinationUPtr(new G4LockcoutDestination);
-  ref_defaultOut = output.get();
   output->AddDebugTransformer(filter_out);
   output->AddDebugTransformer(f);
   output->AddCoutTransformer(filter_out);
+  output->AddCoutTransformer([this](G4String&) { return !suppressCout; });
   output->AddCoutTransformer(f);
+  output->AddCerrTransformer([this](G4String&) { return !suppressCerr; });
   output->AddCerrTransformer(f);
   push_back(std::move(output));
   if (addmasterDestination)
@@ -97,13 +98,14 @@ void G4MTcoutDestination::AddMasterOutput(G4bool formatAlsoMaster)
 {
   // Add a destination, that forwards the message to the master thread
   auto forwarder = G4coutDestinationUPtr(new G4MasterForwardcoutDestination);
-  ref_masterOut = forwarder.get();
   const auto filter_out = [this](G4String&) -> G4bool {
     return !(this->ignoreCout
              || (this->ignoreInit && this->stateMgr->GetCurrentState() == G4State_Idle));
   };
   forwarder->AddDebugTransformer(filter_out);
   forwarder->AddCoutTransformer(filter_out);
+  forwarder->AddCoutTransformer([this](G4String&) { return !suppressCout; });
+  forwarder->AddCerrTransformer([this](G4String&) { return !suppressCerr; });
   if (formatAlsoMaster)
   {
     // Formatter: add prefix to each thread
@@ -138,6 +140,11 @@ G4MTcoutDestination::~G4MTcoutDestination()
 void G4MTcoutDestination::Reset()
 {
   clear();
+  ref_fileCout = nullptr;
+  ref_fileCerr = nullptr;
+  suppressCout = false;
+  suppressCerr = false;
+  useBuffer = false;
   SetDefaultOutput(masterDestinationFlag, masterDestinationFmtFlag);
 }
 
@@ -155,15 +162,17 @@ void G4MTcoutDestination::HandleFileCout(const G4String& fileN, G4bool ifAppend,
   // This reacts only to G4cout, so let's make a filter that ignores all other streams
   output->AddDebugTransformer([](G4String&) { return false; });
   output->AddCerrTransformer([](G4String&) { return false; });
-  push_back(std::move(output));
+  if (ref_fileCout == nullptr)
+  {
+    auto files = std::make_unique<G4MulticoutDestination>();
+    ref_fileCout = files.get();
+    push_back(std::move(files));
+  }
+  ref_fileCout->push_back(std::move(output));
   // Silence G4cout from default formatter
   if (suppressDefault)
   {
-    ref_defaultOut->AddCoutTransformer([](G4String&) { return false; });
-    if (ref_masterOut != nullptr)
-    {
-      ref_masterOut->AddCoutTransformer([](G4String&) { return false; });
-    }
+    suppressCout = true;
   }
 }
 
@@ -177,22 +186,29 @@ void G4MTcoutDestination::HandleFileCerr(const G4String& fileN, G4bool ifAppend,
   auto output = G4coutDestinationUPtr(new G4FilecoutDestination(fileN, mode));
   output->AddDebugTransformer([](G4String&) { return false; });
   output->AddCoutTransformer([](G4String&) { return false; });
-  push_back(std::move(output));
+  if (ref_fileCerr == nullptr)
+  {
+    auto files = std::make_unique<G4MulticoutDestination>();
+    ref_fileCerr = files.get();
+    push_back(std::move(files));
+  }
+  ref_fileCerr->push_back(std::move(output));
   if (suppressDefault)
   {
-    ref_defaultOut->AddCerrTransformer([](G4String&) { return false; });
-    if (ref_masterOut != nullptr)
-    {
-      ref_masterOut->AddCerrTransformer([](G4String&) { return false; });
-    }
+    suppressCerr = true;
   }
 }
 
 // --------------------------------------------------------------------
 void G4MTcoutDestination::SetCoutFileName(const G4String& fileN, G4bool ifAppend)
 {
-  // First let's go back to the default
-  Reset();
+  // File output takes precedence over buffering. Reset only this stream.
+  EnableBuffering(false);
+  if (ref_fileCout != nullptr)
+  {
+    ref_fileCout->clear();
+  }
+  suppressCout = false;
   if (fileN != "**Screen**")
   {
     HandleFileCout(fileN, ifAppend, true);
@@ -202,12 +218,24 @@ void G4MTcoutDestination::SetCoutFileName(const G4String& fileN, G4bool ifAppend
 // --------------------------------------------------------------------
 void G4MTcoutDestination::EnableBuffering(G4bool flag)
 {
+  // File destinations must survive a request to buffer screen output.
+  if (flag
+      && ((ref_fileCout != nullptr && !ref_fileCout->empty())
+          || (ref_fileCerr != nullptr && !ref_fileCerr->empty())))
+  {
+    return;
+  }
   // I was using buffered output and now I want to turn it off, dump current
   // buffer content and reset output
   if (useBuffer && !flag)
   {
     DumpBuffer();
-    Reset();
+    erase(std::remove_if(begin(), end(),
+                         [](const G4coutDestinationUPtr& output) {
+                           return dynamic_cast<G4BuffercoutDestination*>(output.get()) != nullptr;
+                         }),
+          end());
+    SetDefaultOutput(masterDestinationFlag, masterDestinationFmtFlag);
   }
   else if (useBuffer && flag)
   { /* do nothing: already using */
@@ -220,6 +248,8 @@ void G4MTcoutDestination::EnableBuffering(G4bool flag)
     // Remove everything, in this case also removing the forward to the master
     // thread, we want everything to be dumpled to a file
     clear();
+    ref_fileCout = nullptr;
+    ref_fileCerr = nullptr;
     const size_t infiniteSize = 0;
     push_back(G4coutDestinationUPtr(new G4BuffercoutDestination(infiniteSize)));
   }
@@ -241,8 +271,13 @@ void G4MTcoutDestination::AddCoutFileName(const G4String& fileN, G4bool ifAppend
 // --------------------------------------------------------------------
 void G4MTcoutDestination::SetCerrFileName(const G4String& fileN, G4bool ifAppend)
 {
-  // See SetCoutFileName for explanation
-  Reset();
+  // See SetCoutFileName for explanation.
+  EnableBuffering(false);
+  if (ref_fileCerr != nullptr)
+  {
+    ref_fileCerr->clear();
+  }
+  suppressCerr = false;
   if (fileN != "**Screen**")
   {
     HandleFileCerr(fileN, ifAppend, true);

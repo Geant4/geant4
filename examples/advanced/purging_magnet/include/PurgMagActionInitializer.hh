@@ -27,28 +27,26 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef PurgMagActionInitializer_h
-#define PurgMagActionInitializer_h 1
+#ifndef PURGMAGACTIONINITIALIZER_H
+#define PURGMAGACTIONINITIALIZER_H
 
-#include "G4VUserActionInitialization.hh"
 #include "G4VSteppingVerbose.hh"
+#include "G4VUserActionInitialization.hh"
 #include "globals.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class PurgMagActionInitializer : public G4VUserActionInitialization
 {
-public:
+  public:
+    PurgMagActionInitializer();
+    ~PurgMagActionInitializer() { ; };
 
-  PurgMagActionInitializer();
-  ~PurgMagActionInitializer(){;};
-  
-  void Build() const;
-  void BuildForMaster() const;
-  G4VSteppingVerbose* InitializeSteppingVerbose() const;
+    void Build() const;
+    void BuildForMaster() const;
+    G4VSteppingVerbose* InitializeSteppingVerbose() const;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

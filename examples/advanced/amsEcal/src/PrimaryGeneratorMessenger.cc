@@ -30,30 +30,29 @@
 #include "PrimaryGeneratorMessenger.hh"
 
 #include "PrimaryGeneratorAction.hh"
-#include "G4UIdirectory.hh"
-#include "G4UIcmdWithoutParameter.hh"
+
 #include "G4UIcmdWithADoubleAndUnit.hh"
+#include "G4UIcmdWithoutParameter.hh"
+#include "G4UIdirectory.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(
-                                             PrimaryGeneratorAction* Gun)
-:Action(Gun)
+PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction* Gun) : Action(Gun)
 {
   gunDir = new G4UIdirectory("/ams/gun/");
   gunDir->SetGuidance("gun control");
-   
-  DefaultCmd = new G4UIcmdWithoutParameter("/ams/gun/setDefault",this);
+
+  DefaultCmd = new G4UIcmdWithoutParameter("/ams/gun/setDefault", this);
   DefaultCmd->SetGuidance("set/reset kinematic defined in PrimaryGenerator");
-  DefaultCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
-  
-  RndmCmd = new G4UIcmdWithADoubleAndUnit("/ams/gun/beam",this);
+  DefaultCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+  RndmCmd = new G4UIcmdWithADoubleAndUnit("/ams/gun/beam", this);
   RndmCmd->SetGuidance("random lateral extension on the beam");
   RndmCmd->SetGuidance(" max: 0.5*sizeYZ");
-  RndmCmd->SetParameterName("rBeam",false);
+  RndmCmd->SetParameterName("rBeam", false);
   RndmCmd->SetRange("rBeam>=0.");
-  RndmCmd->SetUnitCategory("Length");  
-  RndmCmd->AvailableForStates(G4State_Idle);  
+  RndmCmd->SetUnitCategory("Length");
+  RndmCmd->AvailableForStates(G4State_Idle);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -62,20 +61,22 @@ PrimaryGeneratorMessenger::~PrimaryGeneratorMessenger()
 {
   delete DefaultCmd;
   delete RndmCmd;
-  delete gunDir;  
+  delete gunDir;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command,
-                                               G4String newValue)
-{ 
-  if( command == DefaultCmd )
-   { Action->SetDefaultKinematic();}
-   
-  if( command == RndmCmd )
-   { Action->SetRndmBeam(RndmCmd->GetNewDoubleValue(newValue));}   
+void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
+  if (command == DefaultCmd)
+  {
+    Action->SetDefaultKinematic();
+  }
+
+  if (command == RndmCmd)
+  {
+    Action->SetRndmBeam(RndmCmd->GetNewDoubleValue(newValue));
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-

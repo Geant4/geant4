@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
@@ -43,25 +43,19 @@
 
 #ifdef CEXMC_USE_PERSISTENCY
 
-#include <G4DecayTable.hh>
-#include "CexmcSimpleDecayTableStore.hh"
+#  include "CexmcSimpleDecayTableStore.hh"
 
+#  include <G4DecayTable.hh>
 
-CexmcSimpleDecayTableStore::CexmcSimpleDecayTableStore()
+CexmcSimpleDecayTableStore::CexmcSimpleDecayTableStore() {}
+
+CexmcSimpleDecayTableStore::CexmcSimpleDecayTableStore(const G4DecayTable* decayTable)
 {
-}
-
-
-CexmcSimpleDecayTableStore::CexmcSimpleDecayTableStore(
-                                            const G4DecayTable *  decayTable )
-{
-    for ( G4int  i( 0 ); i < decayTable->entries(); ++i )
-    {
-        decayBranches.insert(
-                CexmcDecayBranchesStore::value_type( i,
-                            decayTable->GetDecayChannel( i )->GetBR() ) );
-    }
+  for (G4int i(0); i < decayTable->entries(); ++i)
+  {
+    decayBranches.insert(
+      CexmcDecayBranchesStore::value_type(i, decayTable->GetDecayChannel(i)->GetBR()));
+  }
 }
 
 #endif
-

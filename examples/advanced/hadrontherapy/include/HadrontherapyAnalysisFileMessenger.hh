@@ -26,16 +26,15 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyAnalysisFileMessenger_h
-#define HadrontherapyAnalysisFileMessenger_h 1
-
+#ifndef HADRONTHERAPYANALYSISFILEMESSENGER_H
+#define HADRONTHERAPYANALYSISFILEMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
 
-class HadrontherapyAnalysis; ///< Provides SetanalysisFileName()
-class G4UIcmdWithAString; 
-class G4UIcmdWithABool; 
+class HadrontherapyAnalysis;  ///< Provides SetanalysisFileName()
+class G4UIcmdWithAString;
+class G4UIcmdWithABool;
 
 /**
  * A messenger object of this class is created by the AnalysisManager.
@@ -43,33 +42,31 @@ class G4UIcmdWithABool;
  * functionality.
  * The messenger needs to contain a command object and to have SetValue
  * method that is called once a command is set.
- * 
+ *
  * @see HadrontherapyAnalysisManager
  */
-class HadrontherapyAnalysisFileMessenger: public G4UImessenger
+class HadrontherapyAnalysisFileMessenger : public G4UImessenger
 {
-public:
-  HadrontherapyAnalysisFileMessenger(HadrontherapyAnalysis*);
-  ~HadrontherapyAnalysisFileMessenger();
+  public:
+    HadrontherapyAnalysisFileMessenger(HadrontherapyAnalysis*);
+    ~HadrontherapyAnalysisFileMessenger();
 
-  /**   
-   * Called when new command given.
-   * @param command is a pointer to the given command object
-   * @param newValue holds the argument given as a G4String
-   * @return is void   
-   */     
-  void SetNewValue(G4UIcommand* command, G4String newValue);
-  HadrontherapyAnalysis* AnalysisManager; ///< handle to AnalysisManager
-    
-private:
+    /**
+     * Called when new command given.
+     * @param command is a pointer to the given command object
+     * @param newValue holds the argument given as a G4String
+     * @return is void
+     */
+    void SetNewValue(G4UIcommand* command, G4String newValue);
+    HadrontherapyAnalysis* AnalysisManager;  ///< handle to AnalysisManager
 
-  /**   
-   * G4 user interface command (that takes a string argument) object
-   * Constructor requires command name and messenger class(this).
-   */ 
-  G4UIcmdWithABool *LetCmd, *secondaryCmd; 
-  G4UIcmdWithAString *DoseMatrixCmd;
-
+  private:
+    /**
+     * G4 user interface command (that takes a string argument) object
+     * Constructor requires command name and messenger class(this).
+     */
+    G4UIcmdWithABool *LetCmd, *secondaryCmd;
+    G4UIcmdWithAString* DoseMatrixCmd;
 };
 
 #endif

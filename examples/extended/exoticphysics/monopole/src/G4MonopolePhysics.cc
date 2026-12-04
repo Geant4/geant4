@@ -86,10 +86,12 @@ G4MonopolePhysics::~G4MonopolePhysics()
 
 void G4MonopolePhysics::ConstructParticle()
 {
-  if (!fMpl) {
+  if (!fMpl)
+  {
     fMpl = G4Monopole::MonopoleDefinition(fMonopoleMass, fMagCharge, fElCharge);
   }
-  else {
+  else
+  {
     G4Monopole::Monopole();
   }
 }
@@ -98,7 +100,8 @@ void G4MonopolePhysics::ConstructParticle()
 
 void G4MonopolePhysics::ConstructProcess()
 {
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "G4MonopolePhysics::ConstructProcess" << G4endl;
   }
 
@@ -112,20 +115,23 @@ void G4MonopolePhysics::ConstructProcess()
   G4int nbin = G4lrint(10 * std::log10(emax / emin));
 
   // dedicated trasporation
-  if (magn != 0.0) {
+  if (magn != 0.0)
+  {
     G4int idxt(0);
     pmanager->RemoveProcess(idxt);
     pmanager->AddProcess(new G4MonopoleTransportation(fMpl), -1, 0, 0);
   }
 
-  if (fMpl->GetPDGCharge() != 0.0) {
+  if (fMpl->GetPDGCharge() != 0.0)
+  {
     G4hIonisation* hhioni = new G4hIonisation();
     hhioni->SetDEDXBinning(nbin);
     hhioni->SetMinKinEnergy(emin);
     hhioni->SetMaxKinEnergy(emax);
     ph->RegisterProcess(hhioni, fMpl);
   }
-  if (magn != 0.0) {
+  if (magn != 0.0)
+  {
     G4mplIonisation* mplioni = new G4mplIonisation(magn);
     mplioni->SetDEDXBinning(nbin);
     mplioni->SetMinKinEnergy(emin);
@@ -139,11 +145,13 @@ void G4MonopolePhysics::ConstructProcess()
 
 void G4MonopolePhysics::SetMagneticCharge(G4double val)
 {
-  if (fMpl) {
+  if (fMpl)
+  {
     G4Exception("G4MonopolePhysics", "01", JustWarning,
                 "Cannot set value when monopole is already constructed.");
   }
-  else {
+  else
+  {
     fMagCharge = val;
   }
 }
@@ -152,11 +160,13 @@ void G4MonopolePhysics::SetMagneticCharge(G4double val)
 
 void G4MonopolePhysics::SetElectricCharge(G4double val)
 {
-  if (fMpl) {
+  if (fMpl)
+  {
     G4Exception("G4MonopolePhysics", "01", JustWarning,
                 "Cannot set value when monopole is already constructed.");
   }
-  else {
+  else
+  {
     fElCharge = val;
   }
 }
@@ -165,11 +175,13 @@ void G4MonopolePhysics::SetElectricCharge(G4double val)
 
 void G4MonopolePhysics::SetMonopoleMass(G4double mass)
 {
-  if (fMpl) {
+  if (fMpl)
+  {
     G4Exception("G4MonopolePhysics", "01", JustWarning,
                 "Cannot set value when monopole is already constructed.");
   }
-  else {
+  else
+  {
     fMonopoleMass = mass;
   }
 }

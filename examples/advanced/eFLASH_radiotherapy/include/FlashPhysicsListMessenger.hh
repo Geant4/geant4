@@ -26,11 +26,11 @@
 
 //
 
-#ifndef FlashPhysicsListMessenger_h
-#define FlashPhysicsListMessenger_h 1
+#ifndef FLASHPHYSICSLISTMESSENGER_H
+#define FLASHPHYSICSLISTMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class FlashPhysicsList;
 class G4UIdirectory;
@@ -39,26 +39,22 @@ class G4UIcmdWithAString;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class FlashPhysicsListMessenger: public G4UImessenger
+class FlashPhysicsListMessenger : public G4UImessenger
 {
   public:
-  
-    FlashPhysicsListMessenger(FlashPhysicsList* );
-   ~FlashPhysicsListMessenger();
-    
+    FlashPhysicsListMessenger(FlashPhysicsList*);
+    ~FlashPhysicsListMessenger();
+
     void SetNewValue(G4UIcommand*, G4String);
-    
+
   private:
-  
-  FlashPhysicsList* pPhysicsList;
-    
-  G4UIdirectory*             physDir;        
-     
-  G4UIcmdWithAString*        pListCmd;
- 
+    FlashPhysicsList* pPhysicsList;
+
+    G4UIdirectory* physDir;
+
+    G4UIcmdWithAString* pListCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

@@ -6,22 +6,42 @@ be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-06 Makoto Asai (event-V11-04-06)
+- G4SPSAngDistribution: unsynchronized shared Theta/Phi members corrupt
+  the primary momentum direction for user-defined angular distributions.
+  Bugzilla report #2796.
+
+## 2026-10-19 Gabriele Cosmo (event-V11-04-05)
+- G4PrimaryTransformer: added SetCheckPrimaryMass()/GetCheckPrimaryMass() to
+  enable or disable the primary mass check while preserving its tolerance
+  and exception severity. The check remains enabled by default.
+- In G4EvManMessenger, added "/event/checkPrimaryMass" UI command, available
+  in PreInit and Idle states and broadcast it to workers. Mention the command
+  in the mass warning and correct the reported exception origin.
+- Addressing problem report #2666.
+
+## 2026-10-16 Gabriele Cosmo (event-V11-04-04)
+- G4SingleParticleSource: move the position, momentum direction and energy
+  getters out of line to keep access to the particle-property cache inside
+  the event library, avoiding separate cache instances across Windows DLL
+  boundaries. Addressing problem report #2508.
+
 ## 2026-06-19 Ben Morgan (event-V11-04-03)
 - Apply clang-format to all C++ files.
 
-## 2026-06-04 Makoto Asai (event-V11-04-02) 
-- G4Event::GetNumberOfRemainingSubEvents() : use Mutex only for the G4Event used 
+## 2026-06-04 Makoto Asai (event-V11-04-02)
+- G4Event::GetNumberOfRemainingSubEvents() : use Mutex only for the G4Event used
   in the master thread in sub-event parallel mode. Addressing to Bug Report #2734.
- 
+
 ## 2026-05-07 Makoto Asai (event-V11-04-01)
 - G4StackManager::PushOneTrack() : remove the check for generic ion having
-  proper process manager. This is to avoid rare race condition issue of 
+  proper process manager. This is to avoid rare race condition issue of
   G4ParticleDefinition::GetParticleDefinitionID() method.
 
 ## 2026-01-09 Ben Morgan (event-V11-04-00)
 - Update header guards to style/format required by Geant4 coding guidelines.
 
-## 2025-11-06 Laurent Desorgher (event-V11-03-03) 
+## 2025-11-06 Laurent Desorgher (event-V11-03-03)
 - G4AdjointPrimaryGenerator: Make it G4ThreadLocal and add GetInstance() method
   to solve a bug in Reverse MC  simulation in MT mode.
 - Works with run-V11-03-06
@@ -30,12 +50,12 @@ be used as a substitute for writing good git commit messages!
 - G4EventManager.hh:
   - GetNumberOfRemainingSubEvents():
     - Fix warning: Implicit conversion loses integer precision.
-    
+
 ## 2025-10-29 Makoto Asai (event-V11-03-01)
 - G4EventManager: Enabling to receive next sub-event before completing the
     current sub-event when used in the worker thread of sub-event parallel mode
 - G4Event, G4SubEvent: Add some flags and pointers to enable above
-  
+
 ## 2025-02-13 Gabriele Cosmo (event-V11-03-00)
 - Fixed cut&paste error in G4StackManager::TransferStackedTracks(..),
   reported by Coverity.
@@ -50,7 +70,7 @@ be used as a substitute for writing good git commit messages!
 ## 2024-08-01 Alberto Ribon (event-V11-02-07)
 - G4PrimaryTransformer : adapt and extend this class after the introduction of
   the new class G4ChargedUnknownParticle.
-  ( This is part of ATLAS and LHCb request to assign automatically 
+  ( This is part of ATLAS and LHCb request to assign automatically
     ionisation and multiple scattering processes to charged primary particles
     with valid PDG code but not known to Geant4. )
 
@@ -161,7 +181,7 @@ August 21th, 2021 V.Ivanchenko (event-V10-07-04)
 - G4SPSEneDistribution - use more optimal access to G4PhysicsVector
 
 June 7th, 2021 M. Asai (event-V10-07-03)
-- Fix the default value of /gps/ang/maxphi command. Addressing to 
+- Fix the default value of /gps/ang/maxphi command. Addressing to
   the bug report 2383.
 
 May 18th, 2021 V.Ivanchenko (event-V10-07-02)

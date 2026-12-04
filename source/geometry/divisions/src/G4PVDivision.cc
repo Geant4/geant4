@@ -154,6 +154,10 @@ void G4PVDivision::CheckAndSetParameters(const EAxis pAxis, const G4int nDivs, c
                                          const G4double offset, DivisionType divType,
                                          const G4LogicalVolume* pMotherLogical)
 {
+  // Ensure the division's daughter logical volume needs a per-thread copy of its
+  // solid / material / mass / cuts-couple
+  GetLogicalVolume()->MarkMaterialMutable();
+
   if (divType == DivWIDTH)
   {
     fnReplicas = fparam->GetNoDiv();

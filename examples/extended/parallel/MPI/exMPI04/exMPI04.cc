@@ -95,7 +95,8 @@ int main(int argc, char** argv)
   runManager->Initialize();
 
   // extra worker (for collecting ntuple data)
-  if (g4MPI->IsExtraWorker()) {
+  if (g4MPI->IsExtraWorker())
+  {
     G4cout << "Set extra worker" << G4endl;
     G4UserRunAction* runAction = const_cast<G4UserRunAction*>(runManager->GetUserRunAction());
     g4MPI->SetExtraWorker(new G4MPIextraWorker(runAction));

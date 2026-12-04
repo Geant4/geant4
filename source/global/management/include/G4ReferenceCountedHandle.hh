@@ -202,7 +202,7 @@ template<class X>
 G4ReferenceCountedHandle<X>::G4ReferenceCountedHandle(const G4ReferenceCountedHandle<X>& right)
   : fObj(right.fObj)
 {
-  fObj->AddRef();
+  if (fObj != nullptr) fObj->AddRef();
 }
 
 template<class X>
@@ -219,7 +219,7 @@ G4ReferenceCountedHandle<X>::operator=(const G4ReferenceCountedHandle<X>& right)
   {
     if (fObj != nullptr) fObj->Release();
     this->fObj = right.fObj;
-    fObj->AddRef();
+    if (fObj != nullptr) fObj->AddRef();
   }
   return *this;
 }
@@ -228,7 +228,7 @@ template<class X>
 G4ReferenceCountedHandle<X>& G4ReferenceCountedHandle<X>::operator=(X* objPtr)
 {
   if (fObj != nullptr) fObj->Release();
-  this->fObj = new G4CountedObject<X>(objPtr);
+  this->fObj = (objPtr != nullptr) ? new G4CountedObject<X>(objPtr) : nullptr;
   return *this;
 }
 

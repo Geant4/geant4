@@ -78,7 +78,7 @@ List of fixes included in this public patch since the public release 11.0.2:
         account that strings are created in G4FTFAnnihilation; by default, the
         method CreateStrings() creates a string from a wounded nucleon/hadron,
         but this is not needed in the case of annihilation.
-        In G4FTFAnnihilation, removed splitting of hadron; fixed bugs in the 
+        In G4FTFAnnihilation, removed splitting of hadron; fixed bugs in the
         calculations of kinematical properties; set quark momenta at string
         ends, to properly account for string order on rapidity.
       o G4VSplitableHadron: changed the method Splitting() from "protected" to
@@ -94,7 +94,7 @@ List of fixes included in this public patch since the public release 11.0.2:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 11.0 series.
   o  Technical notes distributed for release 11.0 are also applicable and

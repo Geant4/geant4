@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -37,11 +37,11 @@
 //
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
-#ifndef IORTPhysicsListMessenger_h
-#define IORTPhysicsListMessenger_h 1
+#ifndef IORTPHYSICSLISTMESSENGER_H
+#define IORTPHYSICSLISTMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class IORTPhysicsList;
 class G4UIdirectory;
@@ -50,29 +50,26 @@ class G4UIcmdWithAString;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class IORTPhysicsListMessenger: public G4UImessenger
+class IORTPhysicsListMessenger : public G4UImessenger
 {
-public:
-  
-  IORTPhysicsListMessenger(IORTPhysicsList* );
-  ~IORTPhysicsListMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-private:
-  
-  IORTPhysicsList* pPhysicsList;
-    
-  G4UIdirectory*             physDir;        
-  G4UIcmdWithADoubleAndUnit* gammaCutCmd;
-  G4UIcmdWithADoubleAndUnit* electCutCmd;
-  G4UIcmdWithADoubleAndUnit* protoCutCmd;    
-  G4UIcmdWithADoubleAndUnit* allCutCmd;    
-  G4UIcmdWithADoubleAndUnit* allDetectorCmd;    
-  G4UIcmdWithAString*        pListCmd;
+  public:
+    IORTPhysicsListMessenger(IORTPhysicsList*);
+    ~IORTPhysicsListMessenger();
+
+    void SetNewValue(G4UIcommand*, G4String);
+
+  private:
+    IORTPhysicsList* pPhysicsList;
+
+    G4UIdirectory* physDir;
+    G4UIcmdWithADoubleAndUnit* gammaCutCmd;
+    G4UIcmdWithADoubleAndUnit* electCutCmd;
+    G4UIcmdWithADoubleAndUnit* protoCutCmd;
+    G4UIcmdWithADoubleAndUnit* allCutCmd;
+    G4UIcmdWithADoubleAndUnit* allDetectorCmd;
+    G4UIcmdWithAString* pListCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

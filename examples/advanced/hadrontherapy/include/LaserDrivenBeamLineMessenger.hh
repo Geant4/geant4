@@ -26,11 +26,11 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef LaserDrivenBeamLineMessenger_h
-#define LaserDrivenBeamLineMessenger_h 1
+#ifndef LASERDRIVENBEAMLINEMESSENGER_H
+#define LASERDRIVENBEAMLINEMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class LaserDrivenBeamLine;
 class G4UIdirectory;
@@ -38,42 +38,40 @@ class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithAString;
 class G4UIcmdWithoutParameter;
 
-class LaserDrivenBeamLineMessenger: public G4UImessenger
+class LaserDrivenBeamLineMessenger : public G4UImessenger
 {
-public:
-  LaserDrivenBeamLineMessenger(LaserDrivenBeamLine*);
-	~LaserDrivenBeamLineMessenger();
-    
+  public:
+    LaserDrivenBeamLineMessenger(LaserDrivenBeamLine*);
+    ~LaserDrivenBeamLineMessenger();
+
     void SetNewValue(G4UIcommand*, G4String);
-    
-private:
-	
-	// Pointer to the detector component
-	LaserDrivenBeamLine *laserDrivenMessengerPointer;
-	
-  G4UIdirectory *laserDrivenDir;
-  G4UIdirectory *energySelectorDir;
-  G4UIdirectory *FcollimatorDir;
-  G4UIdirectory *ScollimatorDir;
-  G4UIdirectory *slitDir;
-  G4UIdirectory *quadrupoleDir;
-  G4UIdirectory *relativePosDir;
 
-  G4UIcmdWithoutParameter *DisableESSCmd;
+  private:
+    // Pointer to the detector component
+    LaserDrivenBeamLine* laserDrivenMessengerPointer;
 
-  G4UIcmdWithADoubleAndUnit *FcollimatorRadiusCmd;
-  G4UIcmdWithADoubleAndUnit *FcollimatorThicknessCmd;
-  G4UIcmdWithADoubleAndUnit *FcollimatorZpositionCmd;
-  G4UIcmdWithADoubleAndUnit *ScollimatorRadiusCmd;
-  G4UIcmdWithADoubleAndUnit *ScollimatorThicknessCmd;
-  G4UIcmdWithADoubleAndUnit *ScollimatorZpositionCmd;
+    G4UIdirectory* laserDrivenDir;
+    G4UIdirectory* energySelectorDir;
+    G4UIdirectory* FcollimatorDir;
+    G4UIdirectory* ScollimatorDir;
+    G4UIdirectory* slitDir;
+    G4UIdirectory* quadrupoleDir;
+    G4UIdirectory* relativePosDir;
 
-  G4UIcmdWithADoubleAndUnit *SlitThicknessCmd;
-  G4UIcmdWithADoubleAndUnit *holeSlitDimensionYCmd;
-  G4UIcmdWithADoubleAndUnit *holeSlitDimensionZCmd;
-  G4UIcmdWithADoubleAndUnit *slitHolePositionZCmd;
+    G4UIcmdWithoutParameter* DisableESSCmd;
 
-  G4UIcmdWithoutParameter *DisableQuadsCmd;
+    G4UIcmdWithADoubleAndUnit* FcollimatorRadiusCmd;
+    G4UIcmdWithADoubleAndUnit* FcollimatorThicknessCmd;
+    G4UIcmdWithADoubleAndUnit* FcollimatorZpositionCmd;
+    G4UIcmdWithADoubleAndUnit* ScollimatorRadiusCmd;
+    G4UIcmdWithADoubleAndUnit* ScollimatorThicknessCmd;
+    G4UIcmdWithADoubleAndUnit* ScollimatorZpositionCmd;
 
+    G4UIcmdWithADoubleAndUnit* SlitThicknessCmd;
+    G4UIcmdWithADoubleAndUnit* holeSlitDimensionYCmd;
+    G4UIcmdWithADoubleAndUnit* holeSlitDimensionZCmd;
+    G4UIcmdWithADoubleAndUnit* slitHolePositionZCmd;
+
+    G4UIcmdWithoutParameter* DisableQuadsCmd;
 };
 #endif

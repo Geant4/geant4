@@ -42,25 +42,31 @@ int main(int argc, char** argv)
 {
   // detect interactive mode (if no arguments) and define UI session
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
   auto* runManager = G4RunManagerFactory::CreateRunManager();
   // Number of threads can be defined via 3rd argument
   G4int nThreads = 2;
-  if (argc == 3) {
-    if (G4String(argv[2]) == "NMAX") {
+  if (argc == 3)
+  {
+    if (G4String(argv[2]) == "NMAX")
+    {
       nThreads = G4Threading::G4GetNumberOfCores();
     }
-    else {
+    else
+    {
       nThreads = G4UIcommand::ConvertToInt(argv[2]);
     }
   }
-  else if (argc == 1) {
+  else if (argc == 1)
+  {
     nThreads = 1;
   }
-  if (nThreads > 0) {
+  if (nThreads > 0)
+  {
     runManager->SetNumberOfThreads(nThreads);
   }
 
@@ -78,14 +84,16 @@ int main(int argc, char** argv)
   // get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (ui) {
+  if (ui)
+  {
     // interactive mode
     visManager = new G4VisExecutive();
     visManager->Initialize();
     ui->SessionStart();
     delete ui;
   }
-  else {
+  else
+  {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];

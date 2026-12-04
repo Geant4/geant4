@@ -63,7 +63,8 @@ void EventAction::BeginOfEventAction(const G4Event*)
 void EventAction::EndOfEventAction(const G4Event*)
 {
   // Plot energy deposited per event
-  if (fTotalEdep > 0.) {
+  if (fTotalEdep > 0.)
+  {
     Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
     run->AddEdep(fTotalEdep);
     // G4cout << "*** Edep cumulated (eV) = " << run->GetEdep()/eV << G4endl;

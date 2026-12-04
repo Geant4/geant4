@@ -34,7 +34,6 @@
 #ifndef G4PHASESPACEDECAYCHANNEL_HH
 #define G4PHASESPACEDECAYCHANNEL_HH
 
-#include "G4Cache.hh"
 #include "G4VDecayChannel.hh"
 #include "G4ios.hh"
 #include "globals.hh"
@@ -73,12 +72,11 @@ class G4PhaseSpaceDecayChannel : public G4VDecayChannel
 
   private:
 
-    G4DecayProducts* OneBodyDecayIt();
-    G4DecayProducts* TwoBodyDecayIt();
-    G4DecayProducts* ThreeBodyDecayIt();
-    G4DecayProducts* ManyBodyDecayIt();
+    G4DecayProducts* OneBodyDecayIt(G4double parentmass);
+    G4DecayProducts* TwoBodyDecayIt(G4double parentmass);
+    G4DecayProducts* ThreeBodyDecayIt(G4double parentmass);
+    G4DecayProducts* ManyBodyDecayIt(G4double parentmass);
 
-    G4Cache<G4double> current_parent_mass;  // A thread-local object
     G4double givenDaughterMasses[MAX_N_DAUGHTERS];
     G4bool useGivenDaughterMass = false;
 };

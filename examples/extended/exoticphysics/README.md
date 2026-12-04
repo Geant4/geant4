@@ -1,6 +1,6 @@
 \page Examples_exoticphysics Category "exoticphysics"
 
- Examples in this directory demonstrate exotic physics applications. 
+ Examples in this directory demonstrate exotic physics applications.
  Currently, four examples are provided:
 
 \ref Examples_channeling
@@ -12,17 +12,13 @@
 
 \ref Exampledmparticle
 
-This is very preliminary and simplified Geant4 example for light dark matter 
-(LDM) particles. 
+This is very preliminary and simplified Geant4 example for light dark matter
+(LDM) particles.
 
 \ref Examplemonopole
 
 This example is devoted to the energy deposited by classical magnetic
 monopole.
-
-\ref Examplephonon
-
-This example simulates phonons in sub-Kelvin temperature Germanium crystal.
 
 \ref Examplesaxs
 

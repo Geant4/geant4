@@ -1,9 +1,17 @@
 # Example B03 History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
 
+-------------------------------------------------------------------------------
+
+## 2026-10-16 Gabriele Cosmo (B03-V11-04-00)
+- Fix importance sampling in MT mode by configuring the geometry sampler and
+  adding the importance process on both master and worker threads.
+- Move importance-store initialization from main() to the parallel world's
+  ConstructSD() so each thread has a populated thread-local store.
+- Addressing problem report #2522.
 
 ## 2021-12-10 Ben Morgan (B03-V11-00-00)
 - Change to new Markdown History format
@@ -93,5 +101,3 @@ Nov 22nd, 2013 A. Howard - B03-V09-06-00
   to the new MT compliant interface using modular physicslists.
 - Contains standalone physicslist implementation to demonstrate new MT
   compliance
-
-

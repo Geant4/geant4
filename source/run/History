@@ -6,6 +6,62 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-20 Sandro Wenzel (run-V11-04-24)
+- G4WorkerThread::UpdateGeometryAndPhysicsVectorFromMaster(): restore the field
+  managers of the worker with AssignFieldManager() instead of
+  SetFieldManager(fm, false), which also gave them to daughters without a field
+  manager. A daughter of a volume with a zero-field manager thus lost the global
+  field on the worker threads from the second run on.
+- Assisted by Claude Opus.
+
+## 2026-11-13 Gabriele Cosmo (run-V11-04-23)
+- Allocate physics-constructor builder vectors lazily, avoiding allocations
+  in unused workspace slots. Delete builders and their vector in an idempotent
+  G4VPCData::clear(), used by TerminateWorker() and workspace destruction.
+- Add optional per-slot cleanup to G4VUPLSplitter::FreeWorker() and reset its
+  capacity after freeing the array, allowing workspace recreation. Apply cleanup
+  to constructor data only; copied modular-list pointers remain master-owned.
+  Destroy builders before releasing the remaining physics-list split data.
+- Assisted by Codex (GPT-6.1 Sol).
+
+## 2026-10-28 Gabriele Cosmo (run-V11-04-22)
+- In G4WorkerThread, guard logical-volume and region split-data reads against
+  worker array capacity in UpdateGeometryAndPhysicsVectorFromMaster(),
+  preventing out-of-bounds reads during geometry rebuilds in MT and Tasking
+  modes while preserving existing worker associations.
+  Corrected the region manager null check.
+  Addressing problem report #2791.
+- Use out-of-line geometry HasSubInstance() checks in G4WorkerThread to avoid
+  direct access to imported splitter static data in Windows DLL builds.
+  Retains the worker array bounds checks for geometry rebuilds.
+- Assisted by Codex (GPT-6.1 Sol).
+
+## 2026-10-24 makoto Asai (run-V11-04-21)
+- G4MTRunManager.cc, G4TaskRunManager.cc
+  - Replace G4Exception with G4cout to notify changes of event modulo.
+
+## 2026-10-07 Sandro Wenzel (run-V11-04-20)
+- G4RunManagerKernel::CheckRegions: collect the regions of each world in one
+  pass over the volume tree, instead of one tree search per region.
+
+## 2026-09-16 Gabriele Cosmo (run-V11-04-19)
+- Report parallel voxel statistics from the master after worker synchronisation
+  in MT and tasking modes, avoiding suppression by worker initialisation filters.
+
+## 2026-08-28 David Lange (run-V11-04-18)
+- G4RunManagerKernel::CheckRegions: use the bool return value of
+  G4Region::SetWorld to avoid a redundant BelongsTo() tree search.
+  G4RunManagerKernel::CheckRegions now called only for master thread
+  within InitializePhysics in multithreaded application
+
+## 2026-06-29 Gabriele Cosmo (run-V11-04-17)
+- Implemented a guard in G4ExceptionHandler::DumpTrackInfo() such that
+  incomplete step data is handled by checking the step point and its
+  G4TouchableHandle before calling G4StepPoint::GetPhysicalVolume().
+  It still prints the usual step-point diagnostics when available, but
+  reports "not available" when the track is too new or the touchable has
+  not been initialized yet. Addressing problem report #2740.
+
 ## 2026-06-19 Ben Morgan (run-V11-04-16)
 - Apply clang-format to all C++ files.
 
@@ -97,7 +153,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Fixing the material scanner
  - G4MaterialScanner.cc
     Delete G4Event object at the end of each event.
-    Make sure geometry is optimized before starting the scan, cooping with 
+    Make sure geometry is optimized before starting the scan, cooping with
     multithreaded geometry optimization.
  - G4MSSteppingAction.cc
     Fix average A and average Z taking number of atoms into account.
@@ -109,7 +165,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2026-01-22 Igor Semeniouk (run-V11-04-02)
 - Introducing UI command to force geometry optimization
- - G4RunManager, G4MTRunManager, G4WorkerRunManager : add GeometryOptimisation method 
+ - G4RunManager, G4MTRunManager, G4WorkerRunManager : add GeometryOptimisation method
  - G4RunMessenger : the /run/undertakeOptimisation command added
 
 ## 2026-01-16 Alvaro Tolosa-Delgado (run-V11-04-01)
@@ -119,8 +175,8 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Update header guards to style/format required by Geant4 coding guidelines.
 
 ## 2025-11-06 Laurent Desorgher (run-V11-03-06)
-- G4AdjointPrimaryGeneratorAction : 
-    Remove pointer attribute on G4AdjointPrimaryGenerator and call it by G4AdjointPrimaryGenerator::GetInstance() 
+- G4AdjointPrimaryGeneratorAction :
+    Remove pointer attribute on G4AdjointPrimaryGenerator and call it by G4AdjointPrimaryGenerator::GetInstance()
     to solve a bug in Reverse MC  simulation in MT mode.  Works with event-V11-03-03.
 
 ## 2025-10-31 Vladimir Ivantchenko (run-V11-03-05)
@@ -147,11 +203,11 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Clear surfaces in G4RunManager::ReinitializeGeometry
 
 ## 2025-02-25 John Apostolakis (run-V11-03-00)
-- Correct when G4WorkerRunManager's InitializeGeometry calls G4GeometryManager's 
+- Correct when G4WorkerRunManager's InitializeGeometry calls G4GeometryManager's
   UndertakeOptimisation to contribute to parallel voxelisation.
 
 ## 2024-11-08 Laurent Desorgher (run-V11-02-26)
-- Change of G4AdjointSimManager G4AdjointSimMessenger to allow AdjointSimulation 
+- Change of G4AdjointSimManager G4AdjointSimMessenger to allow AdjointSimulation
 in MT mode.
 
 ## 2024-11-04 Philippe Canal (run-V11-02-25)
@@ -189,7 +245,7 @@ in MT mode.
     Idle state.
   - The kept events are deleted at the beginning of next run or at the
     termination of the program
- - G4Run 
+ - G4Run
   - Add GetNumberOfKeptEvents() method
  - G4SubEvtRunManager
   - Properly start the timer.

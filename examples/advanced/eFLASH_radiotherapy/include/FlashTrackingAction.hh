@@ -27,10 +27,11 @@
 /// \brief Definition of the FlashTrackingAction class
 //
 //
-#ifndef FlashTrackingAction_h
-#define FlashTrackingAction_h 1
+#ifndef FLASHTRACKINGACTION_H
+#define FLASHTRACKINGACTION_H
 
 #include "G4UserTrackingAction.hh"
+
 #include <fstream>
 //
 /// User tracking action class
@@ -41,16 +42,17 @@
 /// - void PostUserTrackingAction(const G4Track*)
 ///     does nothing
 //
-class FlashTrackingAction : public G4UserTrackingAction {
-
+class FlashTrackingAction : public G4UserTrackingAction
+{
   public:
-    FlashTrackingAction() ;
+    FlashTrackingAction();
     virtual ~FlashTrackingAction();
-   
+
     virtual void PreUserTrackingAction(const G4Track*);
     virtual void PostUserTrackingAction(const G4Track*);
-private:
-  std::ofstream EndFile;
+
+  private:
+    std::ofstream EndFile;
 };
 
 #endif

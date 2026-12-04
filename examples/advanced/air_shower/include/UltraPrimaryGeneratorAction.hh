@@ -29,23 +29,23 @@
 // --------------------------------------------------------------
 //
 // Code developed by:
-// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues 
+// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues
 //
 //   **********************************************
 //   *        UltraPrimaryGeneratorAction.hh
 //   **********************************************
-//  
+//
 //    Class used in the definition of the optical photons source
 //    A plane, circular source is used. Depending on the source position, optical
 //    photons may reach the UVscope directly or after reflection. By default direct
 //    incidence is used. The source parameters can be set directly in this class
 //    or through the GeneralParticleSource  messenger class.
 //
-#ifndef UltraPrimaryGeneratorAction_H
-#define UltraPrimaryGeneratorAction_H 1
+#ifndef ULTRAPRIMARYGENERATORACTION_H
+#define ULTRAPRIMARYGENERATORACTION_H
 
-#include "G4VUserPrimaryGeneratorAction.hh"
 #include "G4ThreeVector.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
 
 class G4GeneralParticleSource;
 class G4Event;
@@ -53,22 +53,16 @@ class G4Event;
 class UltraPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
   public:
-
     UltraPrimaryGeneratorAction();
     ~UltraPrimaryGeneratorAction();
 
   public:
-
     void GeneratePrimaries(G4Event* anEvent);
 
-    G4GeneralParticleSource* GetParticleGun(){return particleGun;}    
+    G4GeneralParticleSource* GetParticleGun() { return particleGun; }
 
   private:
-
     G4GeneralParticleSource* particleGun;
-
 };
 
-#endif 
-
-
+#endif

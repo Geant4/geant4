@@ -42,8 +42,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef G4AdjointPhysicsList_h
-#define G4AdjointPhysicsList_h 1
+#ifndef G4ADJOINTPHYSICSLIST_H
+#define G4ADJOINTPHYSICSLIST_H
 #include "G4VUserPhysicsList.hh"
 #include "G4eIonisation.hh"
 #include "G4hIonisation.hh"
@@ -85,8 +85,6 @@ class G4AdjointPhysicsList : public G4VUserPhysicsList
     // these methods Construct physics processes and register them
     void ConstructGeneral();
     void ConstructEM();
-
-
 
   private:
     G4AdjointPhysicsMessenger* fPhysicsMessenger;

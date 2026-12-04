@@ -1,0 +1,44 @@
+########################################
+#
+# define Probe to score flux
+#
+/score/create/probe Probes 5 cm
+/score/probe/locate 0 0 0 cm
+/score/quantity/volumeFlux volFlx
+/score/quantity/volumeFlux gammaFlx
+/score/filter/particle gammaFilter gamma
+/score/close
+#
+/score/list
+#
+#######################################
+#
+# define 1D histograms and make scorers fill them
+#
+/analysis/openFile RE03Plots.csv
+/analysis/h1/create volFlx1D Volume_Flux 100 0.01 1000. MeV ! log
+/score/fill1D {volFlx1D} Probes volFlx
+/analysis/h1/setXaxisLog {volFlx1D} true
+/analysis/h1/setYaxisLog {volFlx1D} true
+/analysis/h1/create gammaFlx1D Gamma_Flux 100 0.01 1000. MeV ! log
+/score/fill1D {gammaFlx1D} Probes gammaFlx
+/analysis/h1/setXaxisLog {gammaFlx1D} true
+/analysis/h1/setYaxisLog {gammaFlx1D} true
+/analysis/h1/setPlottingToAll true
+#
+########################################
+#
+# Run
+#
+/control/doifInteractive /vis/disable
+/gun/particle mu-
+/run/beamOn 2000
+/control/doifInteractive /vis/enable
+#
+########################################
+#
+# Write output histograms
+#
+/analysis/write
+/analysis/closeFile
+#

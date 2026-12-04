@@ -53,9 +53,11 @@ namespace
 {
 
 // wrappers for thread functions
-void thread_ExecuteThreadCommand(const G4String* command)
+void* thread_ExecuteThreadCommand(void* arg)
 {
+  const auto* command = static_cast<const G4String*>(arg);
   G4MPImanager::GetManager()->ExecuteThreadCommand(*command);
+  return nullptr;
 }
 
 // --------------------------------------------------------------------------
@@ -86,7 +88,8 @@ G4MPImanager::G4MPImanager(int nof_extra_workers)
 {
   int provided;
   MPI_Init_thread(nullptr, nullptr, MPI_THREAD_SERIALIZED, &provided);
-  if (provided < MPI_THREAD_SERIALIZED) {
+  if (provided < MPI_THREAD_SERIALIZED)
+  {
     G4Exception("G4MPImanager::G4MPImanager()", "G4MPImanager001", FatalException,
                 "MPI Initialization failed to setup with MPI_THREAD_SERIALIZED or better");
   }
@@ -110,7 +113,8 @@ G4MPImanager::G4MPImanager(int argc, char** argv, int nof_extra_workers)
 {
   int provided;
   MPI_Init_thread(&argc, &argv, MPI_THREAD_SERIALIZED, &provided);
-  if (provided < MPI_THREAD_SERIALIZED) {
+  if (provided < MPI_THREAD_SERIALIZED)
+  {
     G4Exception("G4MPImanager::G4MPImanager()", "G4MPImanager001", FatalException,
                 "MPI Initialization failed to setup with MPI_THREAD_SERIALIZED or better");
   }
@@ -127,22 +131,27 @@ G4MPImanager::~G4MPImanager()
   delete messenger_;
   delete session_;
 
-  if (nof_extra_workers_) {
+  if (nof_extra_workers_)
+  {
     MPI_Group_free(&world_group_);
     MPI_Group_free(&processing_group_);
     MPI_Group_free(&collecting_group_);
     MPI_Group_free(&all_group_);
-    if (processing_comm_ != MPI_COMM_NULL) {
+    if (processing_comm_ != MPI_COMM_NULL)
+    {
       MPI_Comm_free(&processing_comm_);
     }
-    if (collecting_comm_ != MPI_COMM_NULL) {
+    if (collecting_comm_ != MPI_COMM_NULL)
+    {
       MPI_Comm_free(&collecting_comm_);
     }
-    if (all_comm_ != MPI_COMM_NULL) {
+    if (all_comm_ != MPI_COMM_NULL)
+    {
       MPI_Comm_free(&all_comm_);
     }
   }
-  else {
+  else
+  {
     MPI_Comm_free(&COMM_G4COMMAND_);
   }
 
@@ -152,7 +161,8 @@ G4MPImanager::~G4MPImanager()
 // --------------------------------------------------------------------------
 G4MPImanager* G4MPImanager::GetManager()
 {
-  if (g4mpi_ == NULL) {
+  if (g4mpi_ == NULL)
+  {
     G4Exception("G4MPImanager::GetManager()", "MPI001", FatalException,
                 "G4MPImanager is not instantiated.");
   }
@@ -162,7 +172,8 @@ G4MPImanager* G4MPImanager::GetManager()
 // --------------------------------------------------------------------------
 void G4MPImanager::SetExtraWorker(G4VMPIextraWorker* extraWorker)
 {
-  if (!nof_extra_workers_) {
+  if (!nof_extra_workers_)
+  {
     G4Exception("G4MPImanager::SetExtraWorker()", "MPI001", FatalException,
                 "Number of extra workers >0 must be set first.");
   }
@@ -175,7 +186,8 @@ void G4MPImanager::Initialize()
 {
   // G4cout << "G4MPImanager::Initialize" << G4endl;
 
-  if (g4mpi_ != NULL) {
+  if (g4mpi_ != NULL)
+  {
     G4Exception("G4MPImanager::Initialize()", "MPI002", FatalException,
                 "G4MPImanager is already instantiated.");
   }
@@ -184,7 +196,8 @@ void G4MPImanager::Initialize()
 
   // get rank information
   MPI_Comm_size(MPI_COMM_WORLD, &world_size_);
-  if (world_size_ - nof_extra_workers_ <= 0) {
+  if (world_size_ - nof_extra_workers_ <= 0)
+  {
     G4Exception("G4MPImanager::SetExtraWorker()", "MPI001", JustWarning,
                 "Cannot reserve extra ranks: the MPI size is not sufficient.");
     nof_extra_workers_ = 0;
@@ -195,7 +208,8 @@ void G4MPImanager::Initialize()
   is_slave_ = (rank_ != kRANK_MASTER);
   is_extra_worker_ = false;
 
-  if (nof_extra_workers_) {
+  if (nof_extra_workers_)
+  {
     // G4cout << "Extra workers requested" << G4endl;
 
     // Define three groups of workers: processing, collecting and all;
@@ -232,7 +246,8 @@ void G4MPImanager::Initialize()
 
     MPI_Comm_dup(processing_comm_, &COMM_G4COMMAND_);
   }
-  else {
+  else
+  {
     // G4cout << "No extra workers requested" << G4endl;
     // initialize MPI communicator
     MPI_Comm_dup(MPI_COMM_WORLD, &COMM_G4COMMAND_);
@@ -246,7 +261,8 @@ void G4MPImanager::Initialize()
   session_ = new G4MPIsession;
   status_ = new G4MPIstatus;
 
-  if (!is_extra_worker_) {
+  if (!is_extra_worker_)
+  {
     // default seed generator is random generator.
     seed_generator_ = new G4MPIrandomSeedGenerator;
     DistributeSeeds();
@@ -272,50 +288,60 @@ void G4MPImanager::ParseArguments(int argc, char** argv)
 
   G4int option_index = -1;
 
-  for (int i = 1; i < argc; i++) {
+  for (int i = 1; i < argc; i++)
+  {
     G4String arg = argv[i];
     G4String sub;
     G4String endsub = sub;
-    if (arg.length() > 5) {
+    if (arg.length() > 5)
+    {
       sub = arg.substr(0, 5);
       endsub = arg.substr(arg.length() - 4);
     }
 
-    if (arg == "help") {
+    if (arg == "help")
+    {
       qhelp = 1;
     }
-    else if (arg == "verbose") {
+    else if (arg == "verbose")
+    {
       verbose_ = 1;
     }
-    else if (arg == "init") {
+    else if (arg == "init")
+    {
       qinitmacro_ = true;
       init_file_name_ = optarg;
     }
-    else if (arg == "ofile") {
+    else if (arg == "ofile")
+    {
       qfcout_ = true;
       if (optarg) ofprefix = optarg;
     }
-    else if (sub == "macro" or endsub == ".mac") {
+    else if (sub == "macro" or endsub == ".mac")
+    {
       option_index = i;
       qbatchmode_ = true;
     }
     // default:
     // G4cerr << "*** invalid options specified." << G4endl;
     // std::exit(EXIT_FAILURE);
-    else {
+    else
+    {
       _options.push_back(arg);
     }
   }
 
   // show help
-  if (qhelp) {
+  if (qhelp)
+  {
     if (is_master_) ShowHelp();
     MPI_Finalize();
     std::exit(EXIT_SUCCESS);
   }
 
   // file output
-  if (is_slave_ && qfcout_) {
+  if (is_slave_ && qfcout_)
+  {
     G4String prefix = ofprefix + ".%03d" + ".cout";
     char str[1024];
     snprintf(str, 1024, prefix.c_str(), rank_);
@@ -324,7 +350,8 @@ void G4MPImanager::ParseArguments(int argc, char** argv)
   }
 
   // non-option ARGV-elements ...
-  if (qbatchmode_) {
+  if (qbatchmode_)
+  {
     macro_file_name_ = argv[option_index];
   }
 }
@@ -340,15 +367,18 @@ void G4MPImanager::UpdateStatus()
   G4StateManager* stateManager = G4StateManager::GetStateManager();
   G4ApplicationState g4state = stateManager->GetCurrentState();
 
-  if (run) {
+  if (run)
+  {
     runid = run->GetRunID();
     neventTBP = run->GetNumberOfEventToBeProcessed();
     eventid = run->GetNumberOfEvent();
-    if (g4state == G4State_GeomClosed || g4state == G4State_EventProc) {
+    if (g4state == G4State_GeomClosed || g4state == G4State_EventProc)
+    {
       status_->StopTimer();
     }
   }
-  else {
+  else
+  {
     runid = 0;
     eventid = 0;
     neventTBP = 0;
@@ -365,7 +395,8 @@ void G4MPImanager::ShowStatus()
   UpdateStatus();
   G4bool gstatus = CheckThreadStatus();
 
-  if (is_master_) {
+  if (is_master_)
+  {
     status_->Print();  // for maser itself
 
     G4int nev = status_->GetEventID();
@@ -373,7 +404,8 @@ void G4MPImanager::ShowStatus()
     G4double cputime = status_->GetCPUTime();
 
     // receive from each slave
-    for (G4int islave = 1; islave < size_; islave++) {
+    for (G4int islave = 1; islave < size_; islave++)
+    {
       MPI_Recv(buff, G4MPIstatus::kNSIZE, MPI_INT, islave, kTAG_G4STATUS, COMM_G4COMMAND_,
                MPI_STATUS_IGNORE);
       status_->UnPack(buff);
@@ -386,10 +418,12 @@ void G4MPImanager::ShowStatus()
     }
 
     G4String strStatus;
-    if (gstatus) {
+    if (gstatus)
+    {
       strStatus = "Run";
     }
-    else {
+    else
+    {
       strStatus = "Idle";
     }
 
@@ -397,7 +431,8 @@ void G4MPImanager::ShowStatus()
            << "* #ranks= " << size_ << "   event= " << nev << "/" << nevtp
            << " state= " << strStatus << " time= " << cputime << "s" << G4endl;
   }
-  else {
+  else
+  {
     status_->Pack(buff);
     MPI_Send(buff, G4MPIstatus::kNSIZE, MPI_INT, kRANK_MASTER, kTAG_G4STATUS, COMM_G4COMMAND_);
   }
@@ -418,16 +453,19 @@ void G4MPImanager::ShowSeeds()
 {
   G4long buff;
 
-  if (is_master_) {
+  if (is_master_)
+  {
     // print master
     G4cout << "* rank= " << rank_ << " seed= " << G4Random::getTheSeed() << G4endl;
     // receive from each slave
-    for (G4int islave = 1; islave < size_; islave++) {
+    for (G4int islave = 1; islave < size_; islave++)
+    {
       MPI_Recv(&buff, 1, MPI_LONG, islave, kTAG_G4SEED, COMM_G4COMMAND_, MPI_STATUS_IGNORE);
       G4cout << "* rank= " << islave << " seed= " << buff << G4endl;
     }
   }
-  else {  // slaves
+  else
+  {  // slaves
     buff = G4Random::getTheSeed();
     MPI_Send(&buff, 1, MPI_LONG, kRANK_MASTER, kTAG_G4SEED, COMM_G4COMMAND_);
   }
@@ -436,7 +474,8 @@ void G4MPImanager::ShowSeeds()
 // --------------------------------------------------------------------------
 void G4MPImanager::SetSeed(G4int inode, G4long seed)
 {
-  if (rank_ == inode) {
+  if (rank_ == inode)
+  {
     CLHEP::HepRandom::setTheSeed(seed);
   }
 }
@@ -447,14 +486,17 @@ G4bool G4MPImanager::CheckThreadStatus()
   unsigned buff;
   unsigned qstatus = 0;
 
-  if (is_master_) {
+  if (is_master_)
+  {
     qstatus = (thread_id_ != 0);
     // get slave status
-    for (G4int islave = 1; islave < size_; islave++) {
+    for (G4int islave = 1; islave < size_; islave++)
+    {
       MPI_Request request;
       MPI_Irecv(&buff, 1, MPI_UNSIGNED, islave, kTAG_G4STATUS, COMM_G4COMMAND_, &request);
       int flag = 0;
-      while (!flag) {
+      while (!flag)
+      {
         MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
         ::Wait(1000);
       }
@@ -462,7 +504,8 @@ G4bool G4MPImanager::CheckThreadStatus()
       qstatus |= buff;
     }
   }
-  else {
+  else
+  {
     buff = (thread_id_ != 0);
     MPI_Send(&buff, 1, MPI_UNSIGNED, kRANK_MASTER, kTAG_G4STATUS, COMM_G4COMMAND_);
   }
@@ -487,7 +530,8 @@ void G4MPImanager::ExecuteThreadCommand(const G4String& command)
 
   G4int commandStatus = rc - (rc % 100);
 
-  switch (commandStatus) {
+  switch (commandStatus)
+  {
     case fCommandSucceeded:
       break;
     case fIllegalApplicationState:
@@ -499,7 +543,8 @@ void G4MPImanager::ExecuteThreadCommand(const G4String& command)
   }
 
   // thread is joined
-  if (thread_id_) {
+  if (thread_id_)
+  {
     pthread_join(thread_id_, 0);
     thread_id_ = 0;
   }
@@ -512,15 +557,18 @@ void G4MPImanager::ExecuteBeamOnThread(const G4String& command)
 {
   G4bool threadStatus = CheckThreadStatus();
 
-  if (threadStatus) {
-    if (is_master_) {
+  if (threadStatus)
+  {
+    if (is_master_)
+    {
       G4cout << "G4MPIsession:: beamOn is still running." << G4endl;
     }
   }
-  else {  // ok
+  else
+  {  // ok
     static G4String cmdstr;
     cmdstr = command;
-    G4int rc = pthread_create(&thread_id_, 0, (Func_t)thread_ExecuteThreadCommand, (void*)&cmdstr);
+    G4int rc = pthread_create(&thread_id_, 0, thread_ExecuteThreadCommand, (void*)&cmdstr);
     if (rc != 0)
       G4Exception("G4MPImanager::ExecuteBeamOnThread()", "MPI003", FatalException,
                   "Failed to create a beamOn thread.");
@@ -530,7 +578,8 @@ void G4MPImanager::ExecuteBeamOnThread(const G4String& command)
 // --------------------------------------------------------------------------
 void G4MPImanager::JoinBeamOnThread()
 {
-  if (thread_id_) {
+  if (thread_id_)
+  {
     pthread_join(thread_id_, 0);
     thread_id_ = 0;
   }
@@ -556,18 +605,22 @@ G4String G4MPImanager::BcastCommand(const G4String& command)
   // waiting message exhausts CPU in LAM!
 
   // another implementation
-  if (is_master_) {
-    for (G4int islave = 1; islave < size_; islave++) {
+  if (is_master_)
+  {
+    for (G4int islave = 1; islave < size_; islave++)
+    {
       MPI_Send(sbuff, kBUFF_SIZE, MPI_CHAR, islave, kTAG_G4COMMAND, COMM_G4COMMAND_);
     }
   }
-  else {
+  else
+  {
     // try non-blocking receive
     MPI_Request request;
     MPI_Irecv(sbuff, kBUFF_SIZE, MPI_CHAR, kRANK_MASTER, kTAG_G4COMMAND, COMM_G4COMMAND_, &request);
 
     int flag = 0;
-    while (!flag) {
+    while (!flag)
+    {
       MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
       ::Wait(1000);
     }
@@ -596,14 +649,16 @@ void G4MPImanager::BeamOn(G4int nevent, G4bool qdivide)
   G4RunManager* runManager = G4RunManager::GetRunManager();
 #endif
 
-  if (qdivide) {  // events are divided
+  if (qdivide)
+  {  // events are divided
     G4double ntot = master_weight_ + size_ - 1.;
     G4int nproc = G4int(nevent / ntot);
     G4int nproc0 = nevent - nproc * (size_ - 1);
     fevents_in_master = nproc0;
     fevents_in_slave = nproc;
 
-    if (verbose_ > 0 && is_master_) {
+    if (verbose_ > 0 && is_master_)
+    {
       G4cout << "#events in master=" << nproc0 << " / "
              << "#events in slave=" << nproc << G4endl;
     }
@@ -627,8 +682,10 @@ void G4MPImanager::BeamOn(G4int nevent, G4bool qdivide)
 
     status_->StopTimer();  // stop timer
   }
-  else {  // same events are generated in each node (for test use)
-    if (verbose_ > 0 && is_master_) {
+  else
+  {  // same events are generated in each node (for test use)
+    if (verbose_ > 0 && is_master_)
+    {
       G4cout << "#events in master=" << nevent << " / "
              << "#events in slave=" << nevent << G4endl;
     }
@@ -652,33 +709,41 @@ void G4MPImanager::WaitBeamOn()
   // G4cout << "G4MPImanager::WaitBeamOn" << G4endl;
 
   // Extra worker
-  if (is_extra_worker_) {
-    if (extra_worker_) {
+  if (is_extra_worker_)
+  {
+    if (extra_worker_)
+    {
       G4cout << "Calling extra_worker " << G4endl;
       extra_worker_->BeamOn();
     }
-    else {
+    else
+    {
       G4cout << " !!!! extra_worker_ is not defined " << G4endl;
     }
     return;
   }
 
   G4int buff = 0;
-  if (qbatchmode_) {  // valid only in batch mode
-    if (is_master_) {
+  if (qbatchmode_)
+  {  // valid only in batch mode
+    if (is_master_)
+    {
       // receive from each slave
-      for (G4int islave = 1; islave < size_; islave++) {
+      for (G4int islave = 1; islave < size_; islave++)
+      {
         // G4cout << "calling Irecv for islave " << islave << G4endl;
         MPI_Request request;
         MPI_Irecv(&buff, 1, MPI_INT, islave, kTAG_G4STATUS, COMM_G4COMMAND_, &request);
         int flag = 0;
-        while (flag) {
+        while (flag)
+        {
           MPI_Test(&request, &flag, MPI_STATUS_IGNORE);
           ::Wait(1000);
         }
       }
     }
-    else {
+    else
+    {
       buff = 1;
       // G4cout << "calling send for i " << kRANK_MASTER << G4endl;
       MPI_Send(&buff, 1, MPI_INT, kRANK_MASTER, kTAG_G4STATUS, COMM_G4COMMAND_);
@@ -689,14 +754,18 @@ void G4MPImanager::WaitBeamOn()
 // --------------------------------------------------------------------------
 void G4MPImanager::Print(const G4String& message)
 {
-  if (is_master_) {
+  if (is_master_)
+  {
     std::cout << message << std::flush;
   }
-  else {
-    if (qfcout_) {  // output to a file
+  else
+  {
+    if (qfcout_)
+    {  // output to a file
       fscout_ << message << std::flush;
     }
-    else {  // output to stdout
+    else
+    {  // output to stdout
       std::cout << rank_ << ":" << message << std::flush;
     }
   }

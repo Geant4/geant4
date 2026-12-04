@@ -47,9 +47,9 @@
 /control/alias pi 3.141592653589793
 #
 /analysis/h1/set 10  100  0.0  10.0 MeV    # Open Angle (rad)* E gamma (MeV)
-/analysis/h1/set 11  100 -2.0  2.0  none   # Log10 ( recoil momentum) 
-/analysis/h1/set 12  100 -{pi} {pi} none   # Phi recoil 
-/analysis/h1/set 13  100 -{pi} {pi} none   # Phi positron 
+/analysis/h1/set 11  100 -2.0  2.0  none   # Log10 ( recoil momentum)
+/analysis/h1/set 12  100 -{pi} {pi} none   # Phi recoil
+/analysis/h1/set 13  100 -{pi} {pi} none   # Phi positron
 /analysis/h1/set 14  100 -2.0  2.0  none   # Asymmentry 2 * cos(phi_+ + phi_-)
 /analysis/h1/set 15  100  0.0  1.0  none   # E plus / E gamma
 /analysis/h1/set 16  100 -{pi} {pi} none   # Phi of Gamma Polarization

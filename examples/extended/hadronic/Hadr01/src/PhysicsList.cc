@@ -113,7 +113,8 @@ PhysicsList::~PhysicsList()
   delete fMessenger;
   delete fParticleList;
   delete fEmPhysicsList;
-  for (std::size_t i = 0; i < fHadronPhys.size(); ++i) {
+  for (std::size_t i = 0; i < fHadronPhys.size(); ++i)
+  {
     delete fHadronPhys[i];
   }
 }
@@ -132,7 +133,8 @@ void PhysicsList::ConstructProcess()
   AddTransportation();
   fEmPhysicsList->ConstructProcess();
   fParticleList->ConstructProcess();
-  for (std::size_t i = 0; i < fHadronPhys.size(); ++i) {
+  for (std::size_t i = 0; i < fHadronPhys.size(); ++i)
+  {
     fHadronPhys[i]->ConstructProcess();
   }
 }
@@ -141,114 +143,141 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
-  if (name == "emstandard_opt0") {
+  if (name == "emstandard_opt0")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics(verboseLevel);
   }
-  else if (name == "emstandard_opt1") {
+  else if (name == "emstandard_opt1")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option1(verboseLevel);
   }
-  else if (name == "emstandard_opt2") {
+  else if (name == "emstandard_opt2")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option2(verboseLevel);
   }
-  else if (name == "emstandard_opt3") {
+  else if (name == "emstandard_opt3")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option3(verboseLevel);
   }
-  else if (name == "emstandard_opt4") {
+  else if (name == "emstandard_opt4")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option4(verboseLevel);
   }
-  else if (name == "emstandardGS") {
+  else if (name == "emstandardGS")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysicsGS(verboseLevel);
   }
-  else if (name == "FTFP_BERT_EMV") {
+  else if (name == "FTFP_BERT_EMV")
+  {
     AddPhysicsList("FTFP_BERT");
     AddPhysicsList("emstandard_opt1");
   }
-  else if (name == "FTFP_BERT_EMX") {
+  else if (name == "FTFP_BERT_EMX")
+  {
     AddPhysicsList("FTFP_BERT");
     AddPhysicsList("emstandard_opt2");
   }
-  else if (name == "FTFP_BERT_EMY") {
+  else if (name == "FTFP_BERT_EMY")
+  {
     AddPhysicsList("FTFP_BERT");
     AddPhysicsList("emstandard_opt3");
   }
-  else if (name == "FTFP_BERT_EMZ") {
+  else if (name == "FTFP_BERT_EMZ")
+  {
     AddPhysicsList("FTFP_BERT");
     AddPhysicsList("emstandard_opt4");
   }
-  else if (name == "FTFP_BERT") {
+  else if (name == "FTFP_BERT")
+  {
     SetBuilderList0(false);
     fHadronPhys.push_back(new G4HadronPhysicsFTFP_BERT(verboseLevel));
   }
-  else if (name == "FTFP_BERT_TRV") {
+  else if (name == "FTFP_BERT_TRV")
+  {
     AddPhysicsList("emstandardGS");
     SetBuilderList1(false);
     fHadronPhys.push_back(new G4HadronPhysicsFTFP_BERT_TRV(verboseLevel));
   }
-  else if (name == "FTF_BIC") {
+  else if (name == "FTF_BIC")
+  {
     SetBuilderList0(false);
     fHadronPhys.push_back(new G4HadronPhysicsFTF_BIC(verboseLevel));
   }
-  else if (name == "QBBC") {
+  else if (name == "QBBC")
+  {
     AddPhysicsList("emstandard_opt0");
     SetBuilderList2();
     fHadronPhys.push_back(new G4HadronInelasticQBBC(verboseLevel));
   }
-  else if (name == "QGSP_BERT") {
+  else if (name == "QGSP_BERT")
+  {
     SetBuilderList0(false);
     fHadronPhys.push_back(new G4HadronPhysicsQGSP_BERT(verboseLevel));
   }
-  else if (name == "QGSP_FTFP_BERT") {
+  else if (name == "QGSP_FTFP_BERT")
+  {
     SetBuilderList0(false);
     fHadronPhys.push_back(new G4HadronPhysicsQGSP_FTFP_BERT(verboseLevel));
   }
-  else if (name == "QGSP_FTFP_BERT_EMV") {
+  else if (name == "QGSP_FTFP_BERT_EMV")
+  {
     AddPhysicsList("QGSP_FTFP_BERT");
     AddPhysicsList("emstandard_opt1");
   }
-  else if (name == "QGSP_BERT_EMV") {
+  else if (name == "QGSP_BERT_EMV")
+  {
     AddPhysicsList("QGSP_BERT");
     AddPhysicsList("emstandard_opt1");
   }
-  else if (name == "QGSP_BERT_EMX") {
+  else if (name == "QGSP_BERT_EMX")
+  {
     AddPhysicsList("QGSP_BERT");
     AddPhysicsList("emstandard_opt2");
   }
-  else if (name == "QGSP_BERT_HP") {
+  else if (name == "QGSP_BERT_HP")
+  {
     SetBuilderList0(true);
     fHadronPhys.push_back(new G4HadronPhysicsQGSP_BERT_HP(verboseLevel));
     AddPhysicsList("RadioactiveDecay");
   }
-  else if (name == "QGSP_BIC") {
+  else if (name == "QGSP_BIC")
+  {
     SetBuilderList0(false);
     fHadronPhys.push_back(new G4HadronPhysicsQGSP_BIC(verboseLevel));
     fHadronPhys.push_back(new G4IonElasticPhysics(verboseLevel));
   }
-  else if (name == "QGSP_BIC_EMY") {
+  else if (name == "QGSP_BIC_EMY")
+  {
     AddPhysicsList("QGSP_BIC");
     AddPhysicsList("emstandard_opt3");
   }
-  else if (name == "QGS_BIC") {
+  else if (name == "QGS_BIC")
+  {
     SetBuilderList0(false);
     fHadronPhys.push_back(new G4HadronPhysicsQGS_BIC(verboseLevel));
   }
-  else if (name == "QGSP_BIC_HP") {
+  else if (name == "QGSP_BIC_HP")
+  {
     SetBuilderList0(true);
     fHadronPhys.push_back(new G4HadronPhysicsQGSP_BIC_HP(verboseLevel));
     AddPhysicsList("RadioactiveDecay");
   }
-  else if (name == "RadioactiveDecay") {
+  else if (name == "RadioactiveDecay")
+  {
     fHadronPhys.push_back(new G4RadioactiveDecayPhysics(verboseLevel));
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
            << " is not defined" << G4endl;
   }
@@ -259,15 +288,18 @@ void PhysicsList::AddPhysicsList(const G4String& name)
 void PhysicsList::SetBuilderList0(G4bool flagHP)
 {
   fHadronPhys.push_back(new G4EmExtraPhysics(verboseLevel));
-  if (flagHP) {
+  if (flagHP)
+  {
     fHadronPhys.push_back(new G4HadronElasticPhysicsHP(verboseLevel));
   }
-  else {
+  else
+  {
     fHadronPhys.push_back(new G4HadronElasticPhysics(verboseLevel));
   }
   fHadronPhys.push_back(new G4StoppingPhysics(verboseLevel));
   fHadronPhys.push_back(new G4IonPhysics(verboseLevel));
-  if (!flagHP) {
+  if (!flagHP)
+  {
     fHadronPhys.push_back(new G4NeutronTrackingCut(verboseLevel));
   }
 }
@@ -277,15 +309,18 @@ void PhysicsList::SetBuilderList0(G4bool flagHP)
 void PhysicsList::SetBuilderList1(G4bool flagHP)
 {
   fHadronPhys.push_back(new G4EmExtraPhysics(verboseLevel));
-  if (flagHP) {
+  if (flagHP)
+  {
     fHadronPhys.push_back(new G4HadronElasticPhysicsHP(verboseLevel));
   }
-  else {
+  else
+  {
     fHadronPhys.push_back(new G4HadronHElasticPhysics(verboseLevel));
   }
   fHadronPhys.push_back(new G4StoppingPhysics(verboseLevel));
   fHadronPhys.push_back(new G4IonPhysics(verboseLevel));
-  if (!flagHP) {
+  if (!flagHP)
+  {
     fHadronPhys.push_back(new G4NeutronTrackingCut(verboseLevel));
   }
 }

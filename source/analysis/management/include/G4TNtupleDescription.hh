@@ -61,6 +61,9 @@ class G4TNtupleDescription
 
     // Get methods
     std::shared_ptr<FT> GetFile() const;
+    // Borrow while this description is alive and not being reset/reassigned.
+    // Avoid changing a shared control block on every worker row.
+    const std::shared_ptr<FT>& GetFileReference() const;
     NT* GetNtuple() const;
     G4NtupleBooking* GetG4NtupleBooking() const;
     const tools::ntuple_booking& GetNtupleBooking() const;
@@ -126,6 +129,12 @@ void G4TNtupleDescription<NT, FT>::Reset()
 
 template<typename NT, typename FT>
 std::shared_ptr<FT> G4TNtupleDescription<NT, FT>::GetFile() const
+{
+  return fFile;
+}
+
+template<typename NT, typename FT>
+const std::shared_ptr<FT>& G4TNtupleDescription<NT, FT>::GetFileReference() const
 {
   return fFile;
 }

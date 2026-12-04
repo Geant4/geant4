@@ -65,7 +65,8 @@ StackingAction::~StackingAction()
 G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* track)
 {
   // get fDetector informations
-  if (first) {
+  if (first)
+  {
     fMatWall = fDetector->GetWallMaterial();
     fZcav = 0.5 * (fDetector->GetCavityThickness());
     fEmCal = new G4EmCalculator();
@@ -92,7 +93,8 @@ G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* track
   G4double position = (track->GetPosition()).z();
   G4double safe = std::abs(position) - fZcav;
   G4double range = fEmCal->GetRangeFromRestricteDEDX(energy, particle, fMatWall);
-  if (fKillTrack) {
+  if (fKillTrack)
+  {
     if (range < 0.8 * safe) status = fKill;
   }
 

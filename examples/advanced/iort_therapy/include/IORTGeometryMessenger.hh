@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -37,12 +37,12 @@
 //
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
-#ifndef IORTGeometryMessenger_h
-#define IORTGeometryMessenger_h 1
+#ifndef IORTGEOMETRYMESSENGER_H
+#define IORTGEOMETRYMESSENGER_H
 
-#include "globals.hh"
-#include "G4UImessenger.hh"
 #include "G4String.hh"
+#include "G4UImessenger.hh"
+#include "globals.hh"
 
 class IORTGeometryController;
 class G4UIdirectory;
@@ -50,22 +50,20 @@ class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithAString;
 class G4UIcmdWithoutParameter;
 
-class IORTGeometryMessenger: public G4UImessenger
+class IORTGeometryMessenger : public G4UImessenger
 {
-public:
-  IORTGeometryMessenger(IORTGeometryController* );
-  ~IORTGeometryMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String );
-    
-private:
+  public:
+    IORTGeometryMessenger(IORTGeometryController*);
+    ~IORTGeometryMessenger();
 
-  // Pointer to the detector component
-  IORTGeometryController* iortGeometryController;
+    void SetNewValue(G4UIcommand*, G4String);
 
-  G4UIdirectory *changeTheGeometryDir;      ///> UI directory for the geometry control
-  G4UIcmdWithAString *changeTheGeometryCmd; ///> Select the geometry
-  G4UIcmdWithoutParameter *updateCmd;
+  private:
+    // Pointer to the detector component
+    IORTGeometryController* iortGeometryController;
+
+    G4UIdirectory* changeTheGeometryDir;  ///> UI directory for the geometry control
+    G4UIcmdWithAString* changeTheGeometryCmd;  ///> Select the geometry
+    G4UIcmdWithoutParameter* updateCmd;
 };
 #endif
-

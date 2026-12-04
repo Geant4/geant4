@@ -37,19 +37,21 @@
 class DetectorConstruction;
 class G4Molecule;
 
-class TimeStepAction final : public G4UserTimeStepAction {
-public:
-  TimeStepAction();
-  ~TimeStepAction() override = default;
-  TimeStepAction(const TimeStepAction &other) = delete;
-  TimeStepAction &operator=(const TimeStepAction &other) = delete;
-  void UserPreTimeStepAction() override;
-  void EndProcessing() override { ; }
-  static void Save(const G4MolecularConfiguration *molconf);
-  static void SaveMoleculeInfo(const G4Track *track, G4int molID, const G4String &
-                               /*moleculeName*/);
-private:
-  const DetectorConstruction *fpDetector = nullptr;
+class TimeStepAction final : public G4UserTimeStepAction
+{
+  public:
+    TimeStepAction();
+    ~TimeStepAction() override = default;
+    TimeStepAction(const TimeStepAction& other) = delete;
+    TimeStepAction& operator=(const TimeStepAction& other) = delete;
+    void UserPreTimeStepAction() override;
+    void EndProcessing() override { ; }
+    static void Save(const G4MolecularConfiguration* molconf);
+    static void SaveMoleculeInfo(const G4Track* track, G4int molID, const G4String&
+                                 /*moleculeName*/);
+
+  private:
+    const DetectorConstruction* fpDetector = nullptr;
 };
 
 #endif  // ITACTION_H

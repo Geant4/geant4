@@ -35,8 +35,8 @@
 //
 ///////////////////////////////////////////
 
-#ifndef TargetSD_h
-#define TargetSD_h 1
+#ifndef TARGETSD_H
+#define TARGETSD_H
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 

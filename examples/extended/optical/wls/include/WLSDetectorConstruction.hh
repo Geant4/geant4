@@ -26,8 +26,8 @@
 /// \file WLSDetectorConstruction.hh
 /// \brief Definition of the WLSDetectorConstruction class
 
-#ifndef WLSDetectorConstruction_h
-#define WLSDetectorConstruction_h 1
+#ifndef WLSDETECTORCONSTRUCTION_H
+#define WLSDETECTORCONSTRUCTION_H
 
 #include "G4Cache.hh"
 #include "G4RotationMatrix.hh"

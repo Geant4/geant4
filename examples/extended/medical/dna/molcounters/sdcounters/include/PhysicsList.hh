@@ -39,15 +39,17 @@
 // Author: Christian Velten (2025)
 //
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 #include "G4VUserChemistryList.hh"
 #include "globals.hh"
 
 class G4VPhysicsConstructor;
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
 class PhysicsList : public G4VModularPhysicsList
 {
   public:
@@ -61,5 +63,7 @@ class PhysicsList : public G4VModularPhysicsList
     std::unique_ptr<G4VPhysicsConstructor> fEmDNAPhysicsList;
     std::unique_ptr<G4VPhysicsConstructor> fEmDNAChemistryList;
 };
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
 #endif

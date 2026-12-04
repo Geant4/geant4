@@ -37,7 +37,7 @@
 // * Organisation:      ESA/ESTEC, Noordwijk, THe Netherlands           *
 // *                                                                    *
 // **********************************************************************
-// 
+//
 // CHANGE HISTORY
 // --------------
 //
@@ -45,7 +45,7 @@
 // - Modified the analysis management
 //
 // 16.10.2001 R.Nartallo
-// - Clean up code to avoid 'pedantic' and 'ANSI' compiler warnings 
+// - Clean up code to avoid 'pedantic' and 'ANSI' compiler warnings
 //
 // 06.11.2000 R.Nartallo
 // - First implementation of X-ray Telescope advanced example.
@@ -54,8 +54,8 @@
 //
 // **********************************************************************
 
-#ifndef XrayTelRunAction_h
-#define XrayTelRunAction_h 1
+#ifndef XRAYTELRUNACTION_H
+#define XRAYTELRUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
@@ -64,16 +64,14 @@ class G4Run;
 
 class XrayTelRunAction : public G4UserRunAction
 {
-public:
-  XrayTelRunAction();
+  public:
+    XrayTelRunAction();
 
-  ~XrayTelRunAction();
+    ~XrayTelRunAction();
 
-  void BeginOfRunAction(const G4Run*);
+    void BeginOfRunAction(const G4Run*);
 
-  void EndOfRunAction(const G4Run*);
-
+    void EndOfRunAction(const G4Run*);
 };
 
 #endif
-

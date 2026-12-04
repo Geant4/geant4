@@ -17,7 +17,7 @@
  combine with the IRT-syn model (https://arxiv.org/abs/2409.11993).
  It allows simulating chemical reactions a longtime (beyond 1 us) of post-irradiation.
  Important: This example is provided as a prototype. Some mistakes may be present in the code.
- We would be happy to hear from you — please don’t hesitate to share your feedback and 
+ We would be happy to hear from you — please don’t hesitate to share your feedback and
  let us know about any difficulties you may encounter.
 
  To run the example:
@@ -48,7 +48,7 @@ In batch mode, the macro beam.in can be used as follows:
 
  The world volume is a simple water box 3.2 x 3.2 x 3.2 um3 for 0.01 Gy of a cut-off
  absorbed dose and 1.6 x 1.6 x 1.6 um3 for 1 Gy. This example is limited to these geometries.
- The choice of simulation volume is a compromise between enough chemical species 
+ The choice of simulation volume is a compromise between enough chemical species
   and an achievable computation time.
 
  Two parameters define the geometry :
@@ -71,11 +71,11 @@ In batch mode, the macro beam.in can be used as follows:
 
 ## Beamline Dose Cutoff
 
- A threshold dose value along a beamline in a simulation. 
- This is the total dose per beamline (across all pulses). The dose per pulse is automatically 
- and randomly sampled from the recorded dose distribution (see below). 
- The concept of the dose cutoff is that once the recorded dose exceeds this threshold, 
- the particle beam is automatically stopped. 
+ A threshold dose value along a beamline in a simulation.
+ This is the total dose per beamline (across all pulses). The dose per pulse is automatically
+ and randomly sampled from the recorded dose distribution (see below).
+ The concept of the dose cutoff is that once the recorded dose exceeds this threshold,
+ the particle beam is automatically stopped.
 
 ```
  /scorer/Dose/cutoff 0.1 Gy
@@ -88,7 +88,7 @@ In batch mode, the macro beam.in can be used as follows:
 
  This feature can be set by the following commands:
  # pH and Scavenger
-pH is defined in terms of the concentration of H3O+ and OH- scavengers. 
+pH is defined in terms of the concentration of H3O+ and OH- scavengers.
 See detail in http://dx.doi.org/10.2139/ssrn.6438061
 ```
  /UHDR/env/pH 5.5
@@ -143,11 +143,11 @@ This feature can be set by the following commands:
 ```
 # push structure file
 
-The pulse structure file represents the real pulse intensity as a function of time. 
-The Δt is sampled from this file. The file should contain two columns: 
-the first column is the time in microseconds (us), 
-and the second column is the relative intensity of the pulse at that time. 
-The higher amplitude means a higher probability of primary particle activation 
+The pulse structure file represents the real pulse intensity as a function of time.
+The Δt is sampled from this file. The file should contain two columns:
+the first column is the time in microseconds (us),
+and the second column is the relative intensity of the pulse at that time.
+The higher amplitude means a higher probability of primary particle activation
 (see sampling function in PulseAction.cc).
 The following command is used to push the pulse structure file:
 

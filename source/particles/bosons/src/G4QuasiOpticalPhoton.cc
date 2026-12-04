@@ -52,8 +52,8 @@ G4QuasiOpticalPhoton* G4QuasiOpticalPhoton::Definition()
     // clang-format off
    anInstance = new G4ParticleDefinition(
 	        name,              0.0*MeV,       0.0*MeV,           0.0,
-                   2,                   -1,            -1,          
-                   0,                    0,             0,             
+                   2,                   -1,            -1,
+                   0,                    0,             0,
              "qusai",                    0,             0,     -20000022,
                 true,                  0.0,       nullptr,
                false,      "opticalphoton",      -20000022

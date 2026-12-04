@@ -87,7 +87,7 @@ public: // With description
   virtual void DrawView () = 0;
   // Draw view of the scene currently attached to the scene handler -
   // see example of a minimal function at end of this file.
-  
+
   void RefreshView ();
   // Simply invokes SetView, ClearView, DrawView.
 
@@ -132,7 +132,7 @@ public: // With description
 
   // Called on the vis sub-thread when all events have been processed.
   virtual void MovingToMasterThread () {}
-  
+
   // Called on the master thread after the vis sub-thread has terminated.
   virtual void SwitchToMasterThread () {}
 
@@ -186,7 +186,7 @@ public: // With description
   const G4SceneTreeItem& GetSceneTree() {return fSceneTree;}
   G4SceneTreeItem& AccessSceneTree() {return fSceneTree;}
   void UpdateGUISceneTree();  // A utility
-  
+
   //GUI update functions
   void UpdateGUIControlWidgets();
   void UpdateGUIDrawingStyle();

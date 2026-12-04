@@ -41,8 +41,8 @@
 // + Université Laval, Québec (QC) Canada
 //*******************************************************//
 
-#ifndef DicomHandler_h
-#define DicomHandler_h 1
+#ifndef DICOMHANDLER_H
+#define DICOMHANDLER_H
 
 #include "globals.hh"
 

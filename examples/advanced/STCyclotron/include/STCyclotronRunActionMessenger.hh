@@ -26,33 +26,30 @@
 //  Author: F. Poignant, floriane.poignant@gmail.com
 //
 
-#ifndef STCyclotronRunActionMessenger_h
-#define STCyclotronRunActionMessenger_h 1
+#ifndef STCYCLOTRONRUNACTIONMESSENGER_H
+#define STCYCLOTRONRUNACTIONMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class STCyclotronRunAction;
 class G4UIdirectory;
 class G4UIcmdWithADouble;
 
-class STCyclotronRunActionMessenger: public G4UImessenger
+class STCyclotronRunActionMessenger : public G4UImessenger
 {
-public:
-  STCyclotronRunActionMessenger(STCyclotronRunAction* );
-  ~STCyclotronRunActionMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-private:
+  public:
+    STCyclotronRunActionMessenger(STCyclotronRunAction*);
+    ~STCyclotronRunActionMessenger();
 
-  // Pointer to the phantom/detector 
-  STCyclotronRunAction* fG4Run;
+    void SetNewValue(G4UIcommand*, G4String);
 
-  G4UIdirectory *fIrradiationTime; 
+  private:
+    // Pointer to the phantom/detector
+    STCyclotronRunAction* fG4Run;
 
-  G4UIcmdWithADouble *fChangeIrradiationTimeCmd; 
+    G4UIdirectory* fIrradiationTime;
 
+    G4UIcmdWithADouble* fChangeIrradiationTimeCmd;
 };
 #endif
-

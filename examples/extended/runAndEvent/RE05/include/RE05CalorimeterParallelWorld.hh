@@ -26,8 +26,8 @@
 /// \file RE05CalorimeterParallelWorld.hh
 /// \brief Definition of the RE05CalorimeterParallelWorld class
 
-#ifndef RE05CalorimeterParallelWorld_h
-#define RE05CalorimeterParallelWorld_h 1
+#ifndef RE05CALORIMETERPARALLELWORLD_H
+#define RE05CALORIMETERPARALLELWORLD_H
 
 #include "G4VUserParallelWorld.hh"
 

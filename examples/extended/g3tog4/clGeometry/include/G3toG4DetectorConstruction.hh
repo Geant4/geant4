@@ -26,8 +26,8 @@
 /// \file G3toG4DetectorConstruction.hh
 /// \brief Definition of the G3toG4DetectorConstruction class
 
-#ifndef G3toG4DetectorConstruction_h
-#define G3toG4DetectorConstruction_h 1
+#ifndef G3TOG4DETECTORCONSTRUCTION_H
+#define G3TOG4DETECTORCONSTRUCTION_H
 
 #include "G3G4Interface.hh"
 

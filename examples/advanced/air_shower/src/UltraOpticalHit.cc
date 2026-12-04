@@ -29,50 +29,50 @@
 // --------------------------------------------------------------
 //
 // Code developed by:
-// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues 
+// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues
 //
 //    ****************************************************
 //    *      UltraOpticalHit.cc
 //    ****************************************************
-//    
+//
 //    Classe defining an optical photon hit in the photomultiplier
-//    Data members are the photon energy and incidence position 
+//    Data members are the photon energy and incidence position
 //
 #include "UltraOpticalHit.hh"
+
 #include "G4SystemOfUnits.hh"
 
-G4ThreadLocal G4Allocator<UltraOpticalHit> *UltraOpticalHitAllocator=0;
+G4ThreadLocal G4Allocator<UltraOpticalHit>* UltraOpticalHitAllocator = 0;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 UltraOpticalHit::UltraOpticalHit()
 {
-
-  fPhotEne      = 0.0;
-  fPhotPos      = G4ThreeVector();
-
+  fPhotEne = 0.0;
+  fPhotPos = G4ThreeVector();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 UltraOpticalHit::~UltraOpticalHit()
-{;}
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 UltraOpticalHit::UltraOpticalHit(const UltraOpticalHit& right) : G4VHit()
 {
-  fPhotEne     =  right.fPhotEne;
-  fPhotPos     =  right.fPhotPos;
-
+  fPhotEne = right.fPhotEne;
+  fPhotPos = right.fPhotPos;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 const UltraOpticalHit& UltraOpticalHit::operator=(const UltraOpticalHit& right)
 {
-  fPhotEne =  right.fPhotEne;
-  fPhotPos =  right.fPhotPos;
+  fPhotEne = right.fPhotEne;
+  fPhotPos = right.fPhotPos;
 
   return *this;
 }
@@ -81,21 +81,22 @@ const UltraOpticalHit& UltraOpticalHit::operator=(const UltraOpticalHit& right)
 
 G4bool UltraOpticalHit::operator==(const UltraOpticalHit& right) const
 {
-  return (this==&right) ? true : false;
+  return (this == &right) ? true : false;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void UltraOpticalHit::Draw()
-{;}
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void UltraOpticalHit::Print()
 {
-
-  G4cout << fPhotEne/keV << G4endl;
-  G4cout << fPhotPos/mm      << G4endl;
+  G4cout << fPhotEne / keV << G4endl;
+  G4cout << fPhotPos / mm << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....

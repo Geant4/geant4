@@ -59,7 +59,7 @@ class G4ParticleHPDataUsed
     G4int theA{0};
     G4int theZ{0};
     G4int theM{0};
-    G4bool nat{true};
+    G4bool nat{false};
     G4String theName{""};
 };
 

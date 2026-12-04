@@ -1,7 +1,7 @@
 UR	      OOAD			Implemention		  Test
 -------------------------------------------------------------------------------
 1.1	DMX Class Diagram	DMXRunAction			Start Run
-	
+
 1.2	DMX Class Diagram	DMXEventAction			Run events
 
 
@@ -13,7 +13,7 @@ UR	      OOAD			Implemention		  Test
 
 2.4	DMX Class Diagram	DMXDetectorConstruction	    Track visualisation
 
-2.5	DMX Class Diagram	DMXPmtHit			Record photons 
+2.5	DMX Class Diagram	DMXPmtHit			Record photons
 
 
 3.1	DMX Class Diagram	DMXPhysicsList       Compare output E with expt
@@ -52,9 +52,9 @@ UR	      OOAD			Implemention		  Test
 
 5.1	DMX Class Diagram	DMXPhysicsList	     Run control and output
 
-5.2	DMX Class Diagram	DMXPhysicsList	     Run control and output 
+5.2	DMX Class Diagram	DMXPhysicsList	     Run control and output
 
-5.3	DMX Class Diagram	DMXPhysicsList	     Run control and output 
+5.3	DMX Class Diagram	DMXPhysicsList	     Run control and output
 
 
 6.1	DMX Class Diagram	DMXEventAction	         Saved output file
@@ -62,11 +62,11 @@ UR	      OOAD			Implemention		  Test
 6.2	DMX Class Diagram	DMXEventAction		 Saved output file
 
 
-7.1	DMX Class Diagram	DMXVisManager		    Visualisation 
+7.1	DMX Class Diagram	DMXVisManager		    Visualisation
 
 7.2	DMX Class Diagram	DMXEventAction		    Visualisation
 
-7.3	DMX Class Diagram	DMXEventActionMessenger	    Visualisation  
+7.3	DMX Class Diagram	DMXEventActionMessenger	    Visualisation
 
 7.4	DMX Class Diagram	DMXSteppingAction	    Visualisation
 
@@ -90,6 +90,3 @@ UR	      OOAD			Implemention		  Test
 9.1	DMX Class Diagram	DMXMaxTimeCuts		   Output summary file
 
 9.2	DMX Class Diagram	DMXStackingAction	Output and optimisation
-
-
-

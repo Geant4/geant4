@@ -89,27 +89,32 @@ void WLSEventAction::EndOfEventAction(const G4Event* evt)
   WLSPhotonDetHitsCollection* mppcHC = nullptr;
 
   // Get the hit collections
-  if (HCE) {
-    if (fMPPCCollID >= 0) {
+  if (HCE)
+  {
+    if (fMPPCCollID >= 0)
+    {
       mppcHC = (WLSPhotonDetHitsCollection*)(HCE->GetHC(fMPPCCollID));
     }
   }
 
   // Get hit information about photons that reached the detector in this event
   G4int n_hit = 0;
-  if (mppcHC) {
+  if (mppcHC)
+  {
     n_hit = mppcHC->entries();
   }
 
   auto analysisManager = G4AnalysisManager::Instance();
   analysisManager->FillH1(2, mppcHC->entries());
-  for (size_t i = 0; i < mppcHC->entries(); ++i) {
+  for (size_t i = 0; i < mppcHC->entries(); ++i)
+  {
     auto pdHit = (*mppcHC)[i];
     analysisManager->FillH1(0, pdHit->GetEnergy());
     analysisManager->FillH1(1, pdHit->GetArrivalTime());
   }
 
-  if (fVerboseLevel > 1) {
+  if (fVerboseLevel > 1)
+  {
     G4cout << "-------------------------------------" << G4endl
            << " In this event, number of:" << G4endl << "  TIR:           " << fNTIR << G4endl
            << "  Exiting:       " << fNExiting << G4endl << "  Escaped Mid:   " << fEscapedMid

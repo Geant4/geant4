@@ -38,8 +38,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef Run_h
-#define Run_h 1
+#ifndef RUN_H
+#define RUN_H
 
 #include "DetectorConstruction.hh"
 
@@ -50,7 +50,7 @@
 class Run : public G4Run
 {
   public:
-    Run(DetectorConstruction *);
+    Run(DetectorConstruction*);
     ~Run();
 
     void Merge(const G4Run*) override;
@@ -60,7 +60,7 @@ class Run : public G4Run
     inline G4double GetCylDoseDeposit(G4int i) const { return fCylDoseDeposit[i]; }
 
   private:
-    G4double * fCylDoseDeposit = nullptr;
+    G4double* fCylDoseDeposit = nullptr;
     DetectorConstruction* fMyDetectorConstruction = nullptr;
 };
 

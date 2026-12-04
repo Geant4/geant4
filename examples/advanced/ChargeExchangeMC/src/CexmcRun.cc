@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
@@ -43,91 +43,74 @@
 
 #include "CexmcRun.hh"
 
+CexmcRun::CexmcRun()
+  : nmbOfFalseHitsTriggeredEDT(0),
+    nmbOfFalseHitsTriggeredRec(0),
+    nmbOfSavedEvents(0),
+    nmbOfSavedFastEvents(0)
+{}
 
-CexmcRun::CexmcRun() : nmbOfFalseHitsTriggeredEDT( 0 ),
-    nmbOfFalseHitsTriggeredRec( 0 ), nmbOfSavedEvents( 0 ),
-    nmbOfSavedFastEvents( 0 )
+void CexmcRun::IncrementNmbOfHitsSampled(G4int index)
 {
+  CexmcNmbOfHitsInRanges::iterator found(nmbOfHitsSampled.find(index));
+  if (found == nmbOfHitsSampled.end())
+    nmbOfHitsSampled.insert(CexmcNmbOfHitsInRangesData(index, 1));
+  else
+    ++found->second;
 }
 
-
-void  CexmcRun::IncrementNmbOfHitsSampled( G4int  index )
+void CexmcRun::IncrementNmbOfHitsSampledFull(G4int index)
 {
-    CexmcNmbOfHitsInRanges::iterator  found(
-                                        nmbOfHitsSampled.find( index ) );
-    if ( found == nmbOfHitsSampled.end() )
-        nmbOfHitsSampled.insert( CexmcNmbOfHitsInRangesData( index, 1 ) );
-    else
-        ++found->second;
+  CexmcNmbOfHitsInRanges::iterator found(nmbOfHitsSampledFull.find(index));
+  if (found == nmbOfHitsSampledFull.end())
+    nmbOfHitsSampledFull.insert(CexmcNmbOfHitsInRangesData(index, 1));
+  else
+    ++found->second;
 }
 
-
-void  CexmcRun::IncrementNmbOfHitsSampledFull( G4int  index )
+void CexmcRun::IncrementNmbOfHitsTriggeredRealRange(G4int index)
 {
-    CexmcNmbOfHitsInRanges::iterator  found(
-                                        nmbOfHitsSampledFull.find( index ) );
-    if ( found == nmbOfHitsSampledFull.end() )
-        nmbOfHitsSampledFull.insert( CexmcNmbOfHitsInRangesData( index, 1 ) );
-    else
-        ++found->second;
+  CexmcNmbOfHitsInRanges::iterator found(nmbOfHitsTriggeredRealRange.find(index));
+  if (found == nmbOfHitsTriggeredRealRange.end())
+    nmbOfHitsTriggeredRealRange.insert(CexmcNmbOfHitsInRangesData(index, 1));
+  else
+    ++found->second;
 }
 
-
-void  CexmcRun::IncrementNmbOfHitsTriggeredRealRange( G4int  index )
+void CexmcRun::IncrementNmbOfHitsTriggeredRecRange(G4int index)
 {
-    CexmcNmbOfHitsInRanges::iterator  found(
-                                    nmbOfHitsTriggeredRealRange.find( index ) );
-    if ( found == nmbOfHitsTriggeredRealRange.end() )
-        nmbOfHitsTriggeredRealRange.insert(
-                                    CexmcNmbOfHitsInRangesData( index, 1 ) );
-    else
-        ++found->second;
+  CexmcNmbOfHitsInRanges::iterator found(nmbOfHitsTriggeredRecRange.find(index));
+  if (found == nmbOfHitsTriggeredRecRange.end())
+    nmbOfHitsTriggeredRecRange.insert(CexmcNmbOfHitsInRangesData(index, 1));
+  else
+    ++found->second;
 }
 
-
-void  CexmcRun::IncrementNmbOfHitsTriggeredRecRange( G4int  index )
+void CexmcRun::IncrementNmbOfOrphanHits(G4int index)
 {
-    CexmcNmbOfHitsInRanges::iterator  found(
-                                    nmbOfHitsTriggeredRecRange.find( index ) );
-    if ( found == nmbOfHitsTriggeredRecRange.end() )
-        nmbOfHitsTriggeredRecRange.insert(
-                                    CexmcNmbOfHitsInRangesData( index, 1 ) );
-    else
-        ++found->second;
+  CexmcNmbOfHitsInRanges::iterator found(nmbOfOrphanHits.find(index));
+  if (found == nmbOfOrphanHits.end())
+    nmbOfOrphanHits.insert(CexmcNmbOfHitsInRangesData(index, 1));
+  else
+    ++found->second;
 }
 
-
-void  CexmcRun::IncrementNmbOfOrphanHits( G4int  index )
+void CexmcRun::IncrementNmbOfFalseHitsTriggeredEDT(void)
 {
-    CexmcNmbOfHitsInRanges::iterator  found(
-                                        nmbOfOrphanHits.find( index ) );
-    if ( found == nmbOfOrphanHits.end() )
-        nmbOfOrphanHits.insert( CexmcNmbOfHitsInRangesData( index, 1 ) );
-    else
-        ++found->second;
+  ++nmbOfFalseHitsTriggeredEDT;
 }
 
-
-void  CexmcRun::IncrementNmbOfFalseHitsTriggeredEDT( void )
+void CexmcRun::IncrementNmbOfFalseHitsTriggeredRec(void)
 {
-    ++nmbOfFalseHitsTriggeredEDT;
+  ++nmbOfFalseHitsTriggeredRec;
 }
 
-
-void  CexmcRun::IncrementNmbOfFalseHitsTriggeredRec( void )
+void CexmcRun::IncrementNmbOfSavedEvents(void)
 {
-    ++nmbOfFalseHitsTriggeredRec;
+  ++nmbOfSavedEvents;
 }
 
-
-void  CexmcRun::IncrementNmbOfSavedEvents( void )
+void CexmcRun::IncrementNmbOfSavedFastEvents(void)
 {
-    ++nmbOfSavedEvents;
+  ++nmbOfSavedFastEvents;
 }
-
-
-void  CexmcRun::IncrementNmbOfSavedFastEvents( void )
-{
-    ++nmbOfSavedFastEvents;
-}
-

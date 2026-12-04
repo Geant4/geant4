@@ -26,8 +26,8 @@
 /// \file DicomIntersectVolume.hh
 /// \brief Definition of the DicomIntersectVolume class
 
-#ifndef DicomIntersectVolume__HH
-#define DicomIntersectVolume__HH
+#ifndef DICOMINTERSECTVOLUME__HH
+#define DICOMINTERSECTVOLUME__HH
 
 #include "G4PhantomParameterisation.hh"
 #include "G4RotationMatrix.hh"

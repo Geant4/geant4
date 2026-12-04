@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -39,27 +39,25 @@
 //////////////////////////////////////////////////////////////////////////////////////////////
 
 #include "IORTRunAction.hh"
+
+#include "IORTDetectorConstruction.hh"
+#include "IORTRunAction.hh"
+
 #include "G4Run.hh"
 #include "G4RunManager.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4Timer.hh"
 #include "G4UImanager.hh"
 #include "G4ios.hh"
-#include "IORTDetectorConstruction.hh"
-#include "G4Timer.hh"
-#include "IORTRunAction.hh"
-#include "G4SystemOfUnits.hh" 
 
-IORTRunAction::IORTRunAction()
-{}
+IORTRunAction::IORTRunAction() {}
 
-IORTRunAction::~IORTRunAction()
-{ }
+IORTRunAction::~IORTRunAction() {}
 
 void IORTRunAction::BeginOfRunAction(const G4Run* aRun)
-{ 	
-    G4RunManager::GetRunManager()-> SetRandomNumberStore(true);
-    G4cout << "Run " << aRun -> GetRunID() << " starts ..." << G4endl;
+{
+  G4RunManager::GetRunManager()->SetRandomNumberStore(true);
+  G4cout << "Run " << aRun->GetRunID() << " starts ..." << G4endl;
 }
 
-void IORTRunAction::EndOfRunAction(const G4Run*)
-{}
-
+void IORTRunAction::EndOfRunAction(const G4Run*) {}

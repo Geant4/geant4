@@ -25,42 +25,38 @@
 //
 // Authors: Susanna Guatelli and Francesco Romano
 // susanna@uow.edu.au, francesco.romano@ct.infn.it
-// 
+//
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
+
+#include "AnalysisManager.hh"
+#include "DetectorMessenger.hh"
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
-#include "AnalysisManager.hh"
-#include "DetectorMessenger.hh"
+
 #include <map>
 
 class RunAction : public G4UserRunAction
 {
-public:
+  public:
 #ifdef ANALYSIS_USE
     RunAction(AnalysisManager* analysis, DetectorMessenger* detector);
 #else
     RunAction(DetectorMessenger* detector);
 #endif
 
-   ~RunAction();
+    ~RunAction();
 
-public:
+  public:
     void BeginOfRunAction(const G4Run*);
     void EndOfRunAction(const G4Run*);
 
-private:
+  private:
 #ifdef ANALYSIS_USE
- AnalysisManager* analysisMan;
+    AnalysisManager* analysisMan;
 #endif
- DetectorMessenger* detectorMess;
-
+    DetectorMessenger* detectorMess;
 };
 #endif
-
-
-
-
-

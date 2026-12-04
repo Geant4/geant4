@@ -43,25 +43,27 @@
 
 #pragma once
 
+#include "TrackerHit.hh"
+
+#include "G4VSensitiveDetector.hh"
+
 #include <G4String.hh>
 #include <G4Types.hh>
-#include "G4VSensitiveDetector.hh"
-#include "TrackerHit.hh"
 class G4HCofThisEvent;
 class G4Step;
 class G4TouchableHistory;
 
 class TrackerSD : public G4VSensitiveDetector
 {
- public:
-  TrackerSD(G4String);
-  ~TrackerSD() = default;
-  void Initialize(G4HCofThisEvent*) final;
-  G4bool ProcessHits(G4Step*, G4TouchableHistory*) final;
-  void EndOfEvent(G4HCofThisEvent* hitCollection) final;
+  public:
+    TrackerSD(G4String);
+    ~TrackerSD() = default;
+    void Initialize(G4HCofThisEvent*) final;
+    G4bool ProcessHits(G4Step*, G4TouchableHistory*) final;
+    void EndOfEvent(G4HCofThisEvent* hitCollection) final;
 
- private:
-  TrackerHitsCollection* fTrackerHitsCollection{ nullptr };
-  G4int fHCID{ 0 };
-  G4bool verbose{ false };
+  private:
+    TrackerHitsCollection* fTrackerHitsCollection{nullptr};
+    G4int fHCID{0};
+    G4bool verbose{false};
 };

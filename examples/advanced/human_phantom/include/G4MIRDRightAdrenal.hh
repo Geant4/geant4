@@ -28,21 +28,20 @@
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
 //
-#ifndef G4MIRDRightAdrenal_h
-#define G4MIRDRightAdrenal_h 1
+#ifndef G4MIRDRIGHTADRENAL_H
+#define G4MIRDRIGHTADRENAL_H
 
-#include "G4VPhysicalVolume.hh"
 #include "G4VOrgan.hh"
+#include "G4VPhysicalVolume.hh"
 class G4VPhysicalVolume;
 class G4LogicalVolume;
 
-class G4MIRDRightAdrenal: public G4VOrgan
+class G4MIRDRightAdrenal : public G4VOrgan
 {
-public:
-
-  G4MIRDRightAdrenal() = default;
-  ~G4MIRDRightAdrenal() override = default;
-  G4VPhysicalVolume* Construct(const G4String&,G4VPhysicalVolume*, 
-				    const G4String&,G4bool, G4bool) override;
+  public:
+    G4MIRDRightAdrenal() = default;
+    ~G4MIRDRightAdrenal() override = default;
+    G4VPhysicalVolume* Construct(const G4String&, G4VPhysicalVolume*, const G4String&, G4bool,
+                                 G4bool) override;
 };
 #endif

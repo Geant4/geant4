@@ -16,7 +16,7 @@ be used as a substitute for writing good git commit messages!
   This is necessary since G4 11.2, being 1 year the default time
   threshold above which the decays are ignored.
   Note: in run01.mac, the above UI command is commented out
-        because system testing is running with the physics 
+        because system testing is running with the physics
         G4EmStandard_SpacePhysics and HadronInelasticQBBC, therefore without
         radioactive decay (hence the command would be undefined).
 

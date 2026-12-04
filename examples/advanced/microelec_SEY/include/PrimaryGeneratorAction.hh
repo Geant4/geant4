@@ -28,30 +28,28 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef PrimaryGeneratorAction_h
-#define PrimaryGeneratorAction_h 1
+#ifndef PRIMARYGENERATORACTION_H
+#define PRIMARYGENERATORACTION_H
 
-#include "G4VUserPrimaryGeneratorAction.hh"
-#include "G4ParticleGun.hh"
 #include "G4GeneralParticleSource.hh"
+#include "G4ParticleGun.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
-
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-public:
-  PrimaryGeneratorAction();    
-  ~PrimaryGeneratorAction();
-  
-  void GeneratePrimaries(G4Event*);
-  inline G4GeneralParticleSource* GetParticleGPS() { return GPSParticleGun; }
-  G4double GetEnergy() { return Einc; };
+  public:
+    PrimaryGeneratorAction();
+    ~PrimaryGeneratorAction();
 
-private:
-	G4GeneralParticleSource*   GPSParticleGun;
-	G4double Einc;
+    void GeneratePrimaries(G4Event*);
+    inline G4GeneralParticleSource* GetParticleGPS() { return GPSParticleGun; }
+    G4double GetEnergy() { return Einc; };
+
+  private:
+    G4GeneralParticleSource* GPSParticleGun;
+    G4double Einc;
 };
 #endif

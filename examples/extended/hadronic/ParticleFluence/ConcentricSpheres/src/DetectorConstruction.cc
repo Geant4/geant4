@@ -122,7 +122,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
   {
     isOK = false;
   }
-  if (!isOK) {
+  if (!isOK)
+  {
     G4cerr << G4endl << "ERROR: the radii are inconsistent !" << G4endl
            << " InnerRadiusTracker = " << fInnerRadiusTracker << " mm" << G4endl
            << " OuterRadiusTracker = " << fOuterRadiusTracker << " mm" << G4endl
@@ -345,7 +346,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
 void DetectorConstruction::SetMaterialTracker(const G4String name)
 {
   fMaterialTracker = G4NistManager::Instance()->FindOrBuildMaterial(name);
-  if (!fMaterialTracker) {
+  if (!fMaterialTracker)
+  {
     G4cout << G4endl << G4endl << "WARNING: the name of the material has not been recognized!"
            << G4endl << "     ===> the default  * G4_Si *  will be used." << G4endl << G4endl;
     fMaterialTracker = G4NistManager::Instance()->FindOrBuildMaterial("G4_Si");
@@ -358,7 +360,8 @@ void DetectorConstruction::SetMaterialTracker(const G4String name)
 void DetectorConstruction::SetMaterialEmCalo(const G4String name)
 {
   fMaterialEmCalo = G4NistManager::Instance()->FindOrBuildMaterial(name);
-  if (!fMaterialEmCalo) {
+  if (!fMaterialEmCalo)
+  {
     G4cout << G4endl << G4endl << "WARNING: the name of the material has not been recognized!"
            << G4endl << "     ===> the default  * G4_Pb *  will be used." << G4endl << G4endl;
     fMaterialEmCalo = G4NistManager::Instance()->FindOrBuildMaterial("G4_Pb");
@@ -371,7 +374,8 @@ void DetectorConstruction::SetMaterialEmCalo(const G4String name)
 void DetectorConstruction::SetMaterialHadCalo(const G4String name)
 {
   fMaterialHadCalo = G4NistManager::Instance()->FindOrBuildMaterial(name);
-  if (fMaterialHadCalo == nullptr) {
+  if (fMaterialHadCalo == nullptr)
+  {
     G4cout << G4endl << G4endl << "WARNING: the name of the material has not been recognized!"
            << G4endl << "     ===> the default  * G4_Fe *  will be used." << G4endl << G4endl;
     fMaterialHadCalo = G4NistManager::Instance()->FindOrBuildMaterial("G4_Fe");

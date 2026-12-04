@@ -24,12 +24,12 @@
 // ********************************************************************
 //
 
-#ifndef GammaKnifeDetectorConstruction_H
-#define GammaKnifeDetectorConstruction_H 1
+#ifndef GAMMAKNIFEDETECTORCONSTRUCTION_H
+#define GAMMAKNIFEDETECTORCONSTRUCTION_H
 
-#include "globals.hh"
-#include "G4VUserDetectorConstruction.hh"
 #include "G4RotationMatrix.hh"
+#include "G4VUserDetectorConstruction.hh"
+#include "globals.hh"
 
 class G4VPhysicalVolume;
 class G4LogicalVolume;
@@ -38,93 +38,82 @@ class G4Cons;
 class GammaKnifeBeamLine;
 class GammaKnifeDetectorMessenger;
 
-
 class GammaKnifeDetectorConstruction : public G4VUserDetectorConstruction
 {
-public:
+  public:
+    GammaKnifeDetectorConstruction();
 
-  GammaKnifeDetectorConstruction();
+    ~GammaKnifeDetectorConstruction();
 
-  ~GammaKnifeDetectorConstruction();
+    G4VPhysicalVolume* Construct();
 
-  G4VPhysicalVolume* Construct();  
+  private:
+    void ConstructBeamLine();
+    // This method allows to define the beam line geometry in the
+    // experimental set-up
 
-private: 
+    void UpdateHelmet();
+    // Called after the change of helmetSize to properly set the
+    // the collimator radii. Can be called before initialization
+    // as well as between the runs.
 
-  void ConstructBeamLine();
-  // This method allows to define the beam line geometry in the
-  // experimental set-up
+  public:
+    // Set helmet size and (if necessary) resize the collimator volume
+    // (valid values: 4, 8, 14, 18)
+    void SetHelmetSize(G4int);
 
- void UpdateHelmet();
- // Called after the change of helmetSize to properly set the
- // the collimator radii. Can be called before initialization
- // as well as between the runs.
+  private:
+    G4VPhysicalVolume* physicalTreatmentRoom;
 
-public: 
+    G4VPhysicalVolume* patientPhysicalVolume;
+    G4LogicalVolume* patientLogicalVolume;
+    G4Cons* solidColl_helmet;
 
- // Set helmet size and (if necessary) resize the collimator volume
- // (valid values: 4, 8, 14, 18)
- void SetHelmetSize(G4int);
+    G4Tubs* solidTube_source;
+    G4LogicalVolume* logicTube_source;
+    G4VPhysicalVolume* physiTube_source;
 
- 
-private:
+    G4Tubs* solidTube;
+    G4LogicalVolume* logicTube;
+    G4VPhysicalVolume* physiTube;
 
-  G4VPhysicalVolume* physicalTreatmentRoom;
+    G4Tubs* solidTube_Al;
+    G4LogicalVolume* logicTube_Al;
+    G4VPhysicalVolume* physiTube_Al;
 
-  G4VPhysicalVolume* patientPhysicalVolume;
-  G4LogicalVolume* patientLogicalVolume;
-  G4Cons* solidColl_helmet;          
+    G4Tubs* solidTube_Fe;
+    G4LogicalVolume* logicTube_Fe;
+    G4VPhysicalVolume* physiTube_Fe;
 
+    G4int helmetSize;  // helmet size (4, 8, 14, 18)
 
-  G4Tubs*            solidTube_source;    
-     G4LogicalVolume*   logicTube_source;     
-     G4VPhysicalVolume* physiTube_source;    
+    G4Tubs* solidTube_post;
+    G4LogicalVolume* logicTube_post;
+    G4VPhysicalVolume* physiTube_post;
 
-     G4Tubs*            solidTube;     
-     G4LogicalVolume*   logicTube;     
-     G4VPhysicalVolume* physiTube;    
+    G4Tubs* solidTube_coll;
+    G4LogicalVolume* logicTube_coll;
+    G4VPhysicalVolume* physiTube_coll;
 
-     G4Tubs*            solidTube_Al;    
-     G4LogicalVolume*   logicTube_Al;    
-     G4VPhysicalVolume* physiTube_Al;     
+    G4Tubs* solidTube_coll_Fe;
+    G4LogicalVolume* logicTube_coll_Fe;
+    G4VPhysicalVolume* physiTube_coll_Fe;
 
-     G4Tubs*            solidTube_Fe;     
-     G4LogicalVolume*   logicTube_Fe;    
-     G4VPhysicalVolume* physiTube_Fe;     
+    G4Cons* solidColl_fixed;
+    G4LogicalVolume* logicColl_fixed;
+    G4VPhysicalVolume* physiColl_fixed;
 
-     G4int helmetSize; // helmet size (4, 8, 14, 18)
+    G4Cons* solidColl_fixed_Fe;
+    G4LogicalVolume* logicColl_fixed_Fe;
+    G4VPhysicalVolume* physiColl_fixed_Fe;
 
-     G4Tubs* solidTube_post;           
-     G4LogicalVolume* logicTube_post;  
-     G4VPhysicalVolume* physiTube_post;
+    G4LogicalVolume* logicColl_helmet;
+    G4VPhysicalVolume* physiColl_helmet;
 
-     G4Tubs* solidTube_coll;          
-     G4LogicalVolume* logicTube_coll;  
-     G4VPhysicalVolume* physiTube_coll;
+    G4Cons* solidColl_helmet_Fe;
+    G4LogicalVolume* logicColl_helmet_Fe;
+    G4VPhysicalVolume* physiColl_helmet_Fe;
 
-     G4Tubs* solidTube_coll_Fe;           
-     G4LogicalVolume* logicTube_coll_Fe;  
-     G4VPhysicalVolume* physiTube_coll_Fe;
-
-    
-     G4Cons* solidColl_fixed;          
-     G4LogicalVolume* logicColl_fixed;  
-     G4VPhysicalVolume* physiColl_fixed;
-
-     G4Cons* solidColl_fixed_Fe;          
-     G4LogicalVolume* logicColl_fixed_Fe;  
-     G4VPhysicalVolume* physiColl_fixed_Fe;
-
-    
-     G4LogicalVolume* logicColl_helmet;  
-     G4VPhysicalVolume* physiColl_helmet;
-
-     G4Cons* solidColl_helmet_Fe;           
-     G4LogicalVolume* logicColl_helmet_Fe;  
-     G4VPhysicalVolume* physiColl_helmet_Fe;
-
-
-  GammaKnifeDetectorMessenger* detectorMessenger;
-
+    GammaKnifeDetectorMessenger* detectorMessenger;
 };
 #endif

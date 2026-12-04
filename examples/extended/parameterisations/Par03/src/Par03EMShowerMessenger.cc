@@ -87,22 +87,28 @@ Par03EMShowerMessenger::~Par03EMShowerMessenger()
 
 void Par03EMShowerMessenger::SetNewValue(G4UIcommand* aCommand, G4String aNewValues)
 {
-  if (aCommand == fPrintCmd) {
+  if (aCommand == fPrintCmd)
+  {
     fModel->Print();
   }
-  else if (aCommand == fSigmaCmd) {
+  else if (aCommand == fSigmaCmd)
+  {
     fModel->SetSigma(fSigmaCmd->GetNewDoubleValue(aNewValues));
   }
-  else if (aCommand == fAlphaCmd) {
+  else if (aCommand == fAlphaCmd)
+  {
     fModel->SetAlpha(fAlphaCmd->GetNewDoubleValue(aNewValues));
   }
-  else if (aCommand == fBetaCmd) {
+  else if (aCommand == fBetaCmd)
+  {
     fModel->SetBeta(fBetaCmd->GetNewDoubleValue(aNewValues));
   }
-  else if (aCommand == fNbOfHitsCmd) {
+  else if (aCommand == fNbOfHitsCmd)
+  {
     fModel->SetNbOfHits(fNbOfHitsCmd->GetNewIntValue(aNewValues));
   }
-  else if (aCommand == fLongMaxDepthCmd) {
+  else if (aCommand == fLongMaxDepthCmd)
+  {
     fModel->SetLongMaxDepth(fLongMaxDepthCmd->GetNewDoubleValue(aNewValues));
   }
 }
@@ -113,19 +119,24 @@ G4String Par03EMShowerMessenger::GetCurrentValue(G4UIcommand* aCommand)
 {
   G4String cv;
 
-  if (aCommand == fSigmaCmd) {
+  if (aCommand == fSigmaCmd)
+  {
     cv = fSigmaCmd->ConvertToString(fModel->GetSigma());
   }
-  else if (aCommand == fAlphaCmd) {
+  else if (aCommand == fAlphaCmd)
+  {
     cv = fAlphaCmd->ConvertToString(fModel->GetAlpha());
   }
-  else if (aCommand == fBetaCmd) {
+  else if (aCommand == fBetaCmd)
+  {
     cv = fBetaCmd->ConvertToString(fModel->GetBeta());
   }
-  else if (aCommand == fNbOfHitsCmd) {
+  else if (aCommand == fNbOfHitsCmd)
+  {
     cv = fNbOfHitsCmd->ConvertToString(fModel->GetNbOfHits());
   }
-  else if (aCommand == fLongMaxDepthCmd) {
+  else if (aCommand == fLongMaxDepthCmd)
+  {
     cv = fLongMaxDepthCmd->ConvertToString(fModel->GetLongMaxDepth());
   }
   return cv;

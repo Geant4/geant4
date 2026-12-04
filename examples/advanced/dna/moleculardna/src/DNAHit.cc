@@ -54,8 +54,10 @@ DNAHit::DNAHit(const molecule& mol, G4int placement_idx,  // ORG
     fRadical(radical)
 {
   // Computed quantities
-  if (fStrandIdx == 0) {
-    if ((fMoleculeEnum == SUGAR) || (fMoleculeEnum == PHOSPHATE)) {
+  if (fStrandIdx == 0)
+  {
+    if ((fMoleculeEnum == SUGAR) || (fMoleculeEnum == PHOSPHATE))
+    {
       fStrand1Rad = fRadical;
       fStrand1Energy = fEnergy;
     }
@@ -65,13 +67,16 @@ DNAHit::DNAHit(const molecule& mol, G4int placement_idx,  // ORG
       fBase1Rad = fRadical;
       fBP1Energy = fEnergy;
     }
-    else {
+    else
+    {
       G4Exception("DNAHit", "ERR_UNKNOWN_MOLECULE", JustWarning,
                   "Chemical Reaction with unknown molecule");
     }
   }
-  else if (fStrandIdx == 1) {
-    if ((fMoleculeEnum == SUGAR) || (fMoleculeEnum == PHOSPHATE)) {
+  else if (fStrandIdx == 1)
+  {
+    if ((fMoleculeEnum == SUGAR) || (fMoleculeEnum == PHOSPHATE))
+    {
       fStrand2Rad = fRadical;
       fStrand2Energy = fEnergy;
     }
@@ -81,7 +86,8 @@ DNAHit::DNAHit(const molecule& mol, G4int placement_idx,  // ORG
       fBase2Rad = fRadical;
       fBP2Energy = fEnergy;
     }
-    else {
+    else
+    {
       G4Exception("DNAHit", "ERR_UNKNOWN_MOLECULE", JustWarning, "Hit with unknown molecule");
     }
   }
@@ -99,16 +105,20 @@ void DNAHit::AddHit(const DNAHit& right)
   this->fStrand2Energy += right.GetStrand2Energy();
   this->fBP1Energy += right.GetBP1Energy();
   this->fBP2Energy += right.GetBP2Energy();
-  if (right.GetStrand1Rad() != nullptr) {
+  if (right.GetStrand1Rad() != nullptr)
+  {
     this->fStrand1Rad = right.GetStrand1Rad();
   }
-  if (right.GetBase1Rad() != nullptr) {
+  if (right.GetBase1Rad() != nullptr)
+  {
     this->fBase1Rad = right.GetBase1Rad();
   }
-  if (right.GetStrand2Rad() != nullptr) {
+  if (right.GetStrand2Rad() != nullptr)
+  {
     this->fStrand2Rad = right.GetStrand2Rad();
   }
-  if (right.GetBase2Rad() != nullptr) {
+  if (right.GetBase2Rad() != nullptr)
+  {
     this->fBase2Rad = right.GetBase2Rad();
   }
 }

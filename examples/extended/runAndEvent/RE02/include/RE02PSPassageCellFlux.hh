@@ -26,8 +26,8 @@
 /// \file RE02PSPassageCellFlux.hh
 /// \brief Definition of the RE02PSPassageCellFlux class
 
-#ifndef RE02PSPassageCellFlux_h
-#define RE02PSPassageCellFlux_h 1
+#ifndef RE02PSPASSAGECELLFLUX_H
+#define RE02PSPASSAGECELLFLUX_H
 
 #include "G4PSPassageCellFlux.hh"
 ///////////////////////////////////////////////////////////////////////////////

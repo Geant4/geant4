@@ -26,8 +26,8 @@
 /// \file F04PhysicsListMessenger.hh
 /// \brief Definition of the F04PhysicsListMessenger class
 
-#ifndef F04PhysicsListMessenger_h
-#define F04PhysicsListMessenger_h 1
+#ifndef F04PHYSICSLISTMESSENGER_H
+#define F04PHYSICSLISTMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

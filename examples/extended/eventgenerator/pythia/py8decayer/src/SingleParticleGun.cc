@@ -72,7 +72,8 @@ SingleParticleGun::~SingleParticleGun()
 
 void SingleParticleGun::GeneratePrimaries(G4Event* evt)
 {
-  if (!fGun) {
+  if (!fGun)
+  {
     G4cout << " ParticleGun is NOT set up; BAIL OUT from this event " << G4endl;
     G4cout << " Check if you are using ctor "
            << "SinglePartGun(const G4string& partname, const double pmom ) " << G4endl;
@@ -93,10 +94,12 @@ void SingleParticleGun::GeneratePrimaries(G4Event* evt)
   //
   // NOTE: one could probably compare by name but that'd mean comparing strings...
   //
-  if (fGun->GetParticleDefinition() == G4TauMinus::TauMinus()) {
+  if (fGun->GetParticleDefinition() == G4TauMinus::TauMinus())
+  {
     fGun->SetParticlePolarization(G4ThreeVector(-1.0 * x, -1.0 * y, -1.0 * z));
   }
-  else if (fGun->GetParticleDefinition() == G4TauPlus::TauPlus()) {
+  else if (fGun->GetParticleDefinition() == G4TauPlus::TauPlus())
+  {
     fGun->SetParticlePolarization(G4ThreeVector(x, y, z));
   }
 

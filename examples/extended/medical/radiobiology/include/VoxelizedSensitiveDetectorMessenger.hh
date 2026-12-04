@@ -26,8 +26,8 @@
 /// \file VoxelizedSensitiveDetectorMessenger.hh
 /// \brief Definition of the RadioBio::VoxelizedSensitiveDetectorMessenger class
 
-#ifndef RadiobiologyVoxelizedSensitiveDetectorMessenger_h
-#define RadiobiologyVoxelizedSensitiveDetectorMessenger_h 1
+#ifndef RADIOBIOLOGYVOXELIZEDSENSITIVEDETECTORMESSENGER_H
+#define RADIOBIOLOGYVOXELIZEDSENSITIVEDETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -41,9 +41,10 @@ class G4UIcmdWithoutParameter;
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
+// Forward declaration of other radiobiology classes
 class VoxelizedSensitiveDetector;
 
+/// Defines UI commands used to configure voxelization.
 class VoxelizedSensitiveDetectorMessenger : public G4UImessenger
 {
   public:
@@ -65,4 +66,4 @@ class VoxelizedSensitiveDetectorMessenger : public G4UImessenger
 
 }  // namespace RadioBio
 
-#endif  // VoxelizedSensitiveDetectorMessenger_h
+#endif  // RADIOBIOLOGYVOXELIZEDSENSITIVEDETECTORMESSENGER_H

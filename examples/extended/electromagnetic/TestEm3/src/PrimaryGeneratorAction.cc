@@ -69,8 +69,10 @@ void PrimaryGeneratorAction::SetDefaultKinematic()
   fParticleGun->SetParticleDefinition(particle);
   fParticleGun->SetParticleMomentumDirection(G4ThreeVector(1., 0., 0.));
   fParticleGun->SetParticleEnergy(1. * GeV);
-  G4double position = -0.5 * (fDetector->GetWorldSizeX());
-  fParticleGun->SetParticlePosition(G4ThreeVector(position, 0. * cm, 0. * cm));
+  G4double position = -(0.499) * (fDetector->GetWorldSizeX());
+  fDefaultPosition = G4ThreeVector(position, 0. * cm, 0. * cm);
+  fUseDefaultPosition = true;
+  fParticleGun->SetParticlePosition(fDefaultPosition);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -79,8 +81,24 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
   // this function is called at the begining of event
   //
+  // In serial mode the gun is created before the geometry is configured.
+  // Refresh the default position, unless the user has changed /gun/position.
+  if (fUseDefaultPosition)
+  {
+    if (fParticleGun->GetParticlePosition() == fDefaultPosition)
+    {
+      fDefaultPosition.setX(-0.499 * fDetector->GetWorldSizeX());
+      fParticleGun->SetParticlePosition(fDefaultPosition);
+    }
+    else
+    {
+      fUseDefaultPosition = false;
+    }
+  }
+
   // randomize the beam, if requested.
-  if (fRndmBeam > 0.) {
+  if (fRndmBeam > 0.)
+  {
     G4ThreeVector oldPosition = fParticleGun->GetParticlePosition();
     G4double rbeam = 0.5 * (fDetector->GetCalorSizeYZ()) * fRndmBeam;
     G4double x0 = oldPosition.x();

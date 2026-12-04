@@ -45,7 +45,8 @@ RE01CalorimeterSD::RE01CalorimeterSD(G4String name)
 {
   // Initialize data member.
   for (G4int j = 0; j < fNumberOfCellsInZ; j++)
-    for (G4int k = 0; k < fNumberOfCellsInPhi; k++) {
+    for (G4int k = 0; k < fNumberOfCellsInPhi; k++)
+    {
       fCellID[j][k] = -1;
     }
   //
@@ -64,12 +65,14 @@ void RE01CalorimeterSD::Initialize(G4HCofThisEvent* HCE)
 {
   fCalCollection = new RE01CalorimeterHitsCollection(SensitiveDetectorName, collectionName[0]);
   for (G4int j = 0; j < fNumberOfCellsInZ; j++)
-    for (G4int k = 0; k < fNumberOfCellsInPhi; k++) {
+    for (G4int k = 0; k < fNumberOfCellsInPhi; k++)
+    {
       fCellID[j][k] = -1;
     }
 
   static G4int HCID = -1;
-  if (HCID < 0) {
+  if (HCID < 0)
+  {
     HCID = GetCollectionID(0);
   }
   HCE->AddHitsCollection(HCID, fCalCollection);
@@ -90,7 +93,8 @@ G4bool RE01CalorimeterSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
   G4int copyIDinZ = ROhist->GetReplicaNumber();
   G4int copyIDinPhi = ROhist->GetReplicaNumber(1);
 
-  if (fCellID[copyIDinZ][copyIDinPhi] == -1) {
+  if (fCellID[copyIDinZ][copyIDinPhi] == -1)
+  {
     RE01CalorimeterHit* calHit =
       new RE01CalorimeterHit(ROhist->GetVolume()->GetLogicalVolume(), copyIDinZ, copyIDinPhi);
     calHit->SetEdep(edep);
@@ -101,14 +105,17 @@ G4bool RE01CalorimeterSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
     calHit->SetTrackInformation(aStep->GetTrack());
     G4int icell = fCalCollection->insert(calHit);
     fCellID[copyIDinZ][copyIDinPhi] = icell - 1;
-    if (verboseLevel > 0) {
+    if (verboseLevel > 0)
+    {
       G4cout << " New Calorimeter Hit on CellID " << copyIDinZ << " " << copyIDinPhi << G4endl;
     }
   }
-  else {
+  else
+  {
     (*fCalCollection)[fCellID[copyIDinZ][copyIDinPhi]]->AddEdep(edep);
     (*fCalCollection)[fCellID[copyIDinZ][copyIDinPhi]]->SetTrackInformation(aStep->GetTrack());
-    if (verboseLevel > 0) {
+    if (verboseLevel > 0)
+    {
       G4cout << " Energy added to CellID " << copyIDinZ << " " << copyIDinPhi << G4endl;
     }
   }

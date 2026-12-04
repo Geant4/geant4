@@ -27,36 +27,38 @@
 /// \file UserMolecule.hh
 /// \brief Definition of the UserMolecule class
 
-#ifndef UserMolecule_h
-#define UserMolecule_h
+#ifndef USERMOLECULE_H
+#define USERMOLECULE_H
 
 #include "G4Molecule.hh"
 class UserMolecule : public G4Molecule
 {
-public:
+  public:
     using G4Molecule::G4Molecule;
     ~UserMolecule() override = default;
-    //From G4VUserTrackInformation
-    void Print() const override {;;;};
-    //  new/delete operators are overloded to use G4Allocator
-    inline void *operator new(size_t);
-#ifdef __IBMCPP__
-    inline void *operator new(size_t sz, void* p)
+    // From G4VUserTrackInformation
+    void Print() const override
     {
-        return p;
-    }
+      ;
+      ;
+      ;
+    };
+    //  new/delete operators are overloded to use G4Allocator
+    inline void* operator new(size_t);
+#ifdef __IBMCPP__
+    inline void* operator new(size_t sz, void* p) { return p; }
 #endif
     inline void operator delete(void*);
-      // Copy number
-    void SetCopyNumber(G4int copyNum) {fCopyNumber=copyNum;}
-    G4int GetCopyNumber() const {return fCopyNumber;}
+    // Copy number
+    void SetCopyNumber(G4int copyNum) { fCopyNumber = copyNum; }
+    G4int GetCopyNumber() const { return fCopyNumber; }
     // DNA strand
-    void SetStrand(G4int strand) {fStrand=strand;}
-    G4int GetStrand() const {return fStrand;}
+    void SetStrand(G4int strand) { fStrand = strand; }
+    G4int GetStrand() const { return fStrand; }
 
-private:
-    G4int fCopyNumber=-1;
-    G4int fStrand=-1;
+  private:
+    G4int fCopyNumber = -1;
+    G4int fStrand = -1;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -69,20 +71,20 @@ extern G4DLLIMPORT G4Allocator<UserMolecule>*& UserMoleculeAllocator();
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-inline void * UserMolecule::operator new(size_t)
+inline void* UserMolecule::operator new(size_t)
 {
-    if (!UserMoleculeAllocator())
-    {
-        UserMoleculeAllocator() = new G4Allocator<UserMolecule>;
-    }
-    return (void *)UserMoleculeAllocator()->MallocSingle();
+  if (!UserMoleculeAllocator())
+  {
+    UserMoleculeAllocator() = new G4Allocator<UserMolecule>;
+  }
+  return (void*)UserMoleculeAllocator()->MallocSingle();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-inline void UserMolecule::operator delete(void * aMolecule)
+inline void UserMolecule::operator delete(void* aMolecule)
 {
-    UserMoleculeAllocator()->FreeSingle((UserMolecule *)aMolecule);
+  UserMoleculeAllocator()->FreeSingle((UserMolecule*)aMolecule);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

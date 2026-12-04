@@ -26,8 +26,8 @@
 /// \file ExGflashHit.hh
 /// \brief Definition of the ExGflashHit class
 
-#ifndef ExGflashHit_h
-#define ExGflashHit_h 1
+#ifndef EXGFLASHHIT_H
+#define EXGFLASHHIT_H
 
 #include "G4Allocator.hh"
 #include "G4RotationMatrix.hh"

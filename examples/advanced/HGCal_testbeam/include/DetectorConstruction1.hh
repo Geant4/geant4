@@ -30,16 +30,15 @@
 #include "G4String.hh"
 #include "G4Types.hh"
 
-#include <vector>
 #include <utility>
+#include <vector>
 
 /// Define detector setup for test beam run in October 2018
 /// Include the beamline elements in the simulation.
 /// @param[out] aDzMap List of element names and air gap to be placed in front
 /// of the element
 /// @param[out] aViewpoint Targer point to be set in the visualisation
-void DetectorConstruction1(
-    std::vector<std::pair<G4String, G4double>> &aDzMap,
-    G4double &aViewpoint);
+void DetectorConstruction1(std::vector<std::pair<G4String, G4double>>& aDzMap,
+                           G4double& aViewpoint);
 
 #endif /* DETECTORCONSTRUCTION1_HH */

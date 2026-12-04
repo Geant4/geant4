@@ -39,42 +39,40 @@
 //
 //
 
-#include "globals.hh"
-
 #include "BrachyPrimaryGeneratorAction.hh"
-#include "Randomize.hh"  
+
 #include "G4AnalysisManager.hh"
 #include "G4Event.hh"
 #include "G4GeneralParticleSource.hh"
 #include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
+#include "Randomize.hh"
+#include "globals.hh"
 
 BrachyPrimaryGeneratorAction::BrachyPrimaryGeneratorAction()
 {
-// Use the GPS to generate primary particles,
-// Particle type, energy position, direction are specified in 
-// macro files
- fGun = new G4GeneralParticleSource();
+  // Use the GPS to generate primary particles,
+  // Particle type, energy position, direction are specified in
+  // macro files
+  fGun = new G4GeneralParticleSource();
 }
 
 BrachyPrimaryGeneratorAction::~BrachyPrimaryGeneratorAction()
 {
-delete fGun;
+  delete fGun;
 }
 
 void BrachyPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
- fGun -> GeneratePrimaryVertex(anEvent);
+  fGun->GeneratePrimaryVertex(anEvent);
 
- if (fGun -> GetParticleDefinition()-> GetParticleName()== "gamma")
- { 
-  auto analysisManager = G4AnalysisManager::Instance();
-  G4double energy = fGun -> GetParticleEnergy();
-  // Fill histogram with the energy spectrum of 
-  // the photons emitted by the radionuclide
-  // when modelling the photons as primary particles (not via radioactive decay)
-   analysisManager -> FillH1(0, energy/keV);
- }
+  if (fGun->GetParticleDefinition()->GetParticleName() == "gamma")
+  {
+    auto analysisManager = G4AnalysisManager::Instance();
+    G4double energy = fGun->GetParticleEnergy();
+    // Fill histogram with the energy spectrum of
+    // the photons emitted by the radionuclide
+    // when modelling the photons as primary particles (not via radioactive decay)
+    analysisManager->FillH1(0, energy / keV);
+  }
 }
-
-

@@ -34,8 +34,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef G4atomic_defines_hh_
-#define G4atomic_defines_hh_
+#ifndef G4ATOMIC_DEFINES_HH_
+#define G4ATOMIC_DEFINES_HH_
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -76,7 +76,8 @@ inline void do_compare_and_swap(std::atomic<_Tp>* _atomic, const _Tp& _value,
                                 const OpFunction<_Tp>& _operator, std::memory_order mem_odr)
 {
   _Tp _expected = _Tp();
-  do {
+  do
+  {
     _expected = _atomic->load();
   } while (!(_atomic->compare_exchange_weak(_expected, _operator(_expected, _value), mem_odr)));
 }
@@ -86,7 +87,8 @@ inline void do_compare_and_swap(std::atomic<_Tp>* _atomic, const std::atomic<_Tp
                                 const OpFunction<_Tp>& _operator, std::memory_order mem_odr)
 {
   _Tp _expected = _Tp();
-  do {
+  do
+  {
     _expected = _atomic->load();
   } while (!(_atomic->compare_exchange_weak(_expected, _operator(_expected, _atomic_value.load()),
                                             mem_odr)));

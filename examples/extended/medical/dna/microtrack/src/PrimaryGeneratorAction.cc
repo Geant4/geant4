@@ -28,18 +28,17 @@
 
 #include "PrimaryGeneratorAction.hh"
 
+#include "PrimaryGeneratorMessenger.hh"
+
 #include "G4IonTable.hh"
 #include "G4ParticleDefinition.hh"
 #include "G4ParticleGun.hh"
 #include "G4ParticleTable.hh"
 #include "G4SystemOfUnits.hh"
 
-#include "PrimaryGeneratorMessenger.hh"
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PrimaryGeneratorAction::PrimaryGeneratorAction()
-  : G4VUserPrimaryGeneratorAction()
+PrimaryGeneratorAction::PrimaryGeneratorAction() : G4VUserPrimaryGeneratorAction()
 {
   // Create a messenger for this class
   fGunMessenger = std::make_unique<PrimaryGeneratorMessenger>(this);
@@ -62,9 +61,7 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
   // Set particle source
   fParticleGun->SetParticlePosition(G4ThreeVector(fX0, fY0, fZ0));
-  fParticleGun->SetParticleMomentumDirection(
-    G4ThreeVector(fMomentumX, fMomentumY, fMomentumZ));
-
+  fParticleGun->SetParticleMomentumDirection(G4ThreeVector(fMomentumX, fMomentumY, fMomentumZ));
 
   // this function is called at the begining of event
   fParticleGun->GeneratePrimaryVertex(anEvent);

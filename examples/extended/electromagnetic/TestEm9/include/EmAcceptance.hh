@@ -26,8 +26,8 @@
 /// \file EmAcceptance.hh
 /// \brief Definition of the EmAcceptance class
 
-#ifndef EmAcceptance_h
-#define EmAcceptance_h 1
+#ifndef EMACCEPTANCE_H
+#define EMACCEPTANCE_H
 
 #include "globals.hh"
 

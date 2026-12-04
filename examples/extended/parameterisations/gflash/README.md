@@ -17,7 +17,7 @@ The simulation time is measured, so the user can see immediately
 the speed up by using GFLASH.
 
 Geometry and parametrisation is defined in different ways in the set of three equivalent
-(in terms of produced showers) examples: \ref Examplegflash1, \ref Examplegflash2 and 
+(in terms of produced showers) examples: \ref Examplegflash1, \ref Examplegflash2 and
 \ref Examplegflash3, to demonstrate
 how to use the parametrisation, sensitive detectors and parallel geometry.
 The classes which are the same in all three examples have the names with ExGflash prefix while
@@ -41,7 +41,7 @@ Note: Instead of particle gun the gps class is used here for particle generation
 | Envelope for parametrisation | mass geo | parallel geo |   mass geo   |
 
 
-### \ref Examplegflash1
+### \ref Examplegflash1 "Example gflash1"
 
 Uses only the mass geometry, with each crystal defined as a volume,
 with parametrisation attached to the envelope in the mass geometry.
@@ -49,7 +49,7 @@ Geometry and sensitive detector are defined in:
 - ExGflash1DetectorConstruction
 - ExGflash1SensitiveDetector
 
-### \ref Examplegflash2
+### \ref Examplegflash2 "Example gflash2"
 
 Uses mass geometry to create volumes and to create a sensitive detector
 for storing hits, but parametrisation is attached to the envelope
@@ -59,7 +59,7 @@ Geometry and sensitive detector are defined in:
 - ExGflash2ParallelWorld
 - ExGflash2SensitiveDetector
 
-### \ref Examplegflash3
+### \ref Examplegflash3 "Example gflash3"
 
 Uses mass geometry to create the main volume (homogeneous material) and use it
 as an envelope for the parametrisation, but the readout geometry (crystals)

@@ -52,7 +52,8 @@ LXeSteppingMessenger::~LXeSteppingMessenger()
 
 void LXeSteppingMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fOneStepPrimariesCmd) {
+  if (command == fOneStepPrimariesCmd)
+  {
     fStepping->SetOneStepPrimaries(fOneStepPrimariesCmd->GetNewBoolValue(newValue));
   }
 }

@@ -68,7 +68,8 @@ IonHIJINGPhysics::IonHIJINGPhysics(G4int ver)
 {
   fModel = 0;
   SetPhysicsType(bIons);
-  if (fVerbose > 1) {
+  if (fVerbose > 1)
+  {
     G4cout << "### IonHIJINGPhysics" << G4endl;
   }
 }
@@ -80,7 +81,8 @@ IonHIJINGPhysics::~IonHIJINGPhysics() {}
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void IonHIJINGPhysics::ConstructProcess()
 {
-  if (fWasActivated) {
+  if (fWasActivated)
+  {
     return;
   }
   fWasActivated = true;
@@ -117,7 +119,8 @@ void IonHIJINGPhysics::ConstructProcess()
   AddProcess("alphaInelastic", G4Alpha::Alpha(), true);
   AddProcess("ionInelastic", G4GenericIon::GenericIon(), true);
 
-  if (fVerbose > 1) {
+  if (fVerbose > 1)
+  {
     G4cout << "IonHIJINGPhysics::ConstructProcess done! " << G4endl;
   }
 }

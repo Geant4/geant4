@@ -97,7 +97,8 @@ void F04PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValu
 {
   G4ParticleTable* fParticleTable = G4ParticleTable::GetParticleTable();
 
-  if (command == fPienuCMD) {
+  if (command == fPienuCMD)
+  {
     G4ParticleDefinition* fParticleDef = fParticleTable->FindParticle("pi+");
     G4VDecayChannel* fMode = new G4PhaseSpaceDecayChannel("pi+", 0.999983, 2, "e+", "nu_e");
     auto fTable = new G4DecayTable();
@@ -107,7 +108,8 @@ void F04PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValu
     fParticleDef->SetDecayTable(fTable);
   }
 
-  if (command == fPimunuCMD) {
+  if (command == fPimunuCMD)
+  {
     G4ParticleDefinition* fParticleDef = fParticleTable->FindParticle("pi+");
     G4VDecayChannel* fMode = new G4PhaseSpaceDecayChannel("pi+", 1.000, 2, "mu+", "nu_mu");
     auto fTable = new G4DecayTable();
@@ -115,7 +117,8 @@ void F04PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValu
     fParticleDef->SetDecayTable(fTable);
   }
 
-  else if (command == fStepMaxCMD) {
+  else if (command == fStepMaxCMD)
+  {
     fPhysicsList->SetStepMax(fStepMaxCMD->GetNewDoubleValue(newValue));
   }
   /*  else if (command == fClearPhysicsCMD) {

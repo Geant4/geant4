@@ -42,10 +42,12 @@
 
 #include "PrimaryGeneratorAction.hh"
 
+#include "Run.hh"
 #include "TestParameters.hh"
 
 #include "G4Electron.hh"
 #include "G4Event.hh"
+#include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -71,8 +73,8 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
   G4double z = fParam->GetPositionZ();
-  fParam->SetBeamParticle(fParticleGun->GetParticleDefinition());
-  fParam->SetBeamEnergy(fParticleGun->GetParticleEnergy());
+  auto run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
+  run->SetPrimary(fParticleGun->GetParticleDefinition(), fParticleGun->GetParticleEnergy());
   fParticleGun->SetParticlePosition(G4ThreeVector(0., 0., z));
   fParticleGun->GeneratePrimaryVertex(anEvent);
 }

@@ -118,7 +118,8 @@ void Par04Hit::Draw()
   if (fEdep <= 0) return;
   // Do not plot if default values were not changed
   if (fRhoId == -1 && fZId == -1 && fPhiId == -1) return;
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Transform3D trans(fRot, fPos);
     G4VisAttributes attribs;
     G4Tubs solid("draw", fRhoId * meshSize.x(), (fRhoId + 1) * meshSize.x(), meshSize.z() / 2.,
@@ -143,7 +144,8 @@ const std::map<G4String, G4AttDef>* Par04Hit::GetAttDefs() const
 {
   G4bool isNew;
   std::map<G4String, G4AttDef>* store = G4AttDefStore::GetInstance("Par04Hit", isNew);
-  if (isNew) {
+  if (isNew)
+  {
     (*store)["HitType"] = G4AttDef("HitType", "Hit Type", "Physics", "", "G4String");
     (*store)["Energy"] =
       G4AttDef("Energy", "Energy Deposited", "Physics", "G4BestUnit", "G4double");

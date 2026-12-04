@@ -23,36 +23,44 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file Dose.cc
+/// \file radiobiology/src/Dose.cc
 /// \brief Implementation of the RadioBio::Dose class
 
 #include "Dose.hh"
 
 #include "G4SystemOfUnits.hh"
 
-#include "DetectorConstruction.hh"
 #include "DoseAccumulable.hh"
 #include "DoseMessenger.hh"
 #include "VoxelizedSensitiveDetector.hh"
 
+#include <cctype>
 #include <fstream>
+#include <iomanip>
+
+namespace
+{
+constexpr std::streamsize columnWidth = 28;
+
+G4String MakeColumnSafe(G4String name)
+{
+  for (auto& character : name) {
+    const unsigned char c = static_cast<unsigned char>(character);
+    if (!(std::isalnum(c) || character == '+' || character == '-')) character = '_';
+  }
+  return name;
+}
+}  // namespace
 
 namespace RadioBio
 {
-
-#define width 15L
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 Dose::Dose()
 {
-  // Default output filename
   fPath = "RadioBio_Dose.out";
-
-  // Create the messenger
   fMessenger = new DoseMessenger(this);
-
-  // Initialize the class
   Initialize();
 }
 
@@ -69,10 +77,17 @@ void Dose::Initialize()
 {
   if (fVerboseLevel > 0) G4cout << "Dose::Initialize() called" << G4endl;
 
-  G4int VoxelNumber = VoxelizedSensitiveDetector::GetInstance()->GetTotalVoxelNumber();
+  const auto nVoxels = VoxelizedSensitiveDetector::GetInstance()->GetTotalVoxelNumber();
 
-  fEnDep.resize(VoxelNumber);
-  fDose.resize(VoxelNumber);
+  fEnDep.resize(nVoxels);
+  fPrimaryEnDep.resize(nVoxels);
+  fSecondaryEnDep.resize(nVoxels);
+  fDose.resize(nVoxels);
+  fPrimaryDose.resize(nVoxels);
+  fSecondaryDose.resize(nVoxels);
+
+  fSecondaryEnDepByParticle.clear();
+  fSecondaryDoseByParticle.clear();
   fInitialized = true;
 }
 
@@ -80,7 +95,6 @@ void Dose::Initialize()
 
 void Dose::Compute()
 {
-  // Skip Dose computation if calculation not enabled.
   if (!fCalculationEnabled) {
     if (fVerboseLevel > 0) {
       G4cout << "Dose::Compute() called but skipped as calculation not enabled" << G4endl;
@@ -92,19 +106,25 @@ void Dose::Compute()
 
   if (fVerboseLevel > 0) G4cout << "Dose::Compute() called" << G4endl;
 
-  auto voxSensDet = VoxelizedSensitiveDetector::GetInstance();
-
-  if (voxSensDet == nullptr)
+  auto* voxSensDet = VoxelizedSensitiveDetector::GetInstance();
+  if (voxSensDet == nullptr) {
     G4Exception("Dose::Compute", "VoxNotInit", FatalException,
                 "Calculating dose without voxelized geometry pointer!");
+  }
 
-  G4double voxelMass = voxSensDet->GetVoxelMass();
+  const G4double voxelMass = voxSensDet->GetVoxelMass();
 
-  for (G4int v = 0; v < voxSensDet->GetTotalVoxelNumber(); v++) {
-    if (fVerboseLevel > 1) G4cout << "Calculating Dose for voxel number " << v << G4endl;
+  for (G4int voxel = 0; voxel < voxSensDet->GetTotalVoxelNumber(); ++voxel) {
+    fDose[voxel] = fEnDep[voxel] / voxelMass;
+    fPrimaryDose[voxel] = fPrimaryEnDep[voxel] / voxelMass;
+    fSecondaryDose[voxel] = fSecondaryEnDep[voxel] / voxelMass;
+  }
 
-    // compute total Dose
-    fDose[v] = fEnDep[v] / voxelMass;
+  fSecondaryDoseByParticle.clear();
+  for (const auto& entry : fSecondaryEnDepByParticle) {
+    array_type particleDose(0.0, entry.second.size());
+    particleDose = entry.second / voxelMass;
+    fSecondaryDoseByParticle.emplace(entry.first, particleDose);
   }
 
   fCalculated = true;
@@ -114,7 +134,6 @@ void Dose::Compute()
 
 void Dose::Store()
 {
-  // Skip Dose store if calculation not enabled.
   if (!fCalculationEnabled) {
     if (fVerboseLevel > 0) {
       G4cout << "Dose::Store() called but skipped as calculation not enabled" << G4endl;
@@ -122,53 +141,104 @@ void Dose::Store()
     return;
   }
 
-  if (fSaved == true)
+  if (fSaved) {
     G4Exception("Dose::Store", "DoseOverwrite", JustWarning,
                 "Overwriting Dose file. For multiple runs, change filename.");
+  }
 
   Compute();
 
   std::ofstream ofs(fPath);
+  if (!ofs.is_open()) {
+    G4Exception("Dose::Store", "DoseFileNotOpen", JustWarning,
+                ("Cannot open dose output file: " + fPath).c_str());
+    return;
+  }
 
-  if (ofs.is_open()) {
-    ofs << "x_index" << std::setw(width) << "y_index" << std::setw(width) << "z_index"
-        << std::setw(width) << "Dose (Gy)" << G4endl;
+  ofs << std::left << std::setw(12) << "x_index" << std::setw(12) << "y_index" << std::setw(12)
+      << "z_index" << std::setw(columnWidth) << "Dose_total(Gy)" << std::setw(columnWidth)
+      << "Dose_prim(Gy)" << std::setw(columnWidth) << "Dose_sec(Gy)";
 
-    auto voxSensDet = VoxelizedSensitiveDetector::GetInstance();
+  for (const auto& entry : fSecondaryDoseByParticle) {
+    const G4String header = "Dose_sec_" + MakeColumnSafe(entry.first) + "(Gy)";
+    ofs << std::setw(columnWidth) << header;
+  }
+  ofs << G4endl;
 
-    for (G4int i = 0; i < voxSensDet->GetVoxelNumberAlongX(); i++)
-      for (G4int j = 0; j < voxSensDet->GetVoxelNumberAlongY(); j++)
-        for (G4int k = 0; k < voxSensDet->GetVoxelNumberAlongZ(); k++) {
-          G4int v = voxSensDet->GetThisVoxelNumber(i, j, k);
-          ofs << i << std::setw(width) << j << std::setw(width) << k << std::setw(width)
-              << fDose[v] / gray << G4endl;
+  auto* voxSensDet = VoxelizedSensitiveDetector::GetInstance();
+
+  ofs << std::scientific << std::setprecision(10);
+  for (G4int i = 0; i < voxSensDet->GetVoxelNumberAlongX(); ++i) {
+    for (G4int j = 0; j < voxSensDet->GetVoxelNumberAlongY(); ++j) {
+      for (G4int k = 0; k < voxSensDet->GetVoxelNumberAlongZ(); ++k) {
+        const G4int voxel = voxSensDet->GetThisVoxelNumber(i, j, k);
+
+        ofs << std::left << std::setw(12) << i << std::setw(12) << j << std::setw(12) << k
+            << std::setw(columnWidth) << fDose[voxel] / gray << std::setw(columnWidth)
+            << fPrimaryDose[voxel] / gray << std::setw(columnWidth) << fSecondaryDose[voxel] / gray;
+
+        for (const auto& entry : fSecondaryDoseByParticle) {
+          ofs << std::setw(columnWidth) << entry.second[voxel] / gray;
         }
+        ofs << G4endl;
+      }
+    }
   }
-  if (fVerboseLevel > 0) {
-    G4cout << "Dose: Dose written to " << fPath << G4endl;
-  }
+
+  if (fVerboseLevel > 0) G4cout << "Dose: Dose written to " << fPath << G4endl;
   fSaved = true;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void Dose::AddFromAccumulable(G4VAccumulable* GenAcc)
+void Dose::AddSecondaryEnergyDepositByParticle(const particle_map_type& depByParticle)
 {
-  DoseAccumulable* acc = (DoseAccumulable*)GenAcc;
-  AddEnergyDeposit(acc->GetEnDeposit());
+  for (const auto& entry : depByParticle) {
+    auto found = fSecondaryEnDepByParticle.find(entry.first);
+    if (found == fSecondaryEnDepByParticle.end()) {
+      fSecondaryEnDepByParticle.emplace(entry.first, entry.second);
+    }
+    else {
+      found->second += entry.second;
+    }
+  }
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+void Dose::AddFromAccumulable(G4VAccumulable* genericAccumulable)
+{
+  auto* accumulable = dynamic_cast<DoseAccumulable*>(genericAccumulable);
+  if (accumulable == nullptr) {
+    G4Exception("Dose::AddFromAccumulable", "WrongAccumulable", FatalException,
+                "Dose received an accumulable of the wrong type.");
+    return;
+  }
+
+  AddEnergyDeposit(accumulable->GetEnDeposit());
+  AddPrimaryEnergyDeposit(accumulable->GetPrimaryEnDeposit());
+  AddSecondaryEnergyDeposit(accumulable->GetSecondaryEnDeposit());
+  AddSecondaryEnergyDepositByParticle(accumulable->GetSecondaryEnDepositByParticle());
   fCalculated = false;
+  fSaved = false;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void Dose::Reset()
 {
-  if (fVerboseLevel > 1) {
-    G4cout << "Dose::Reset(): ";
-  }
+  if (fVerboseLevel > 1) G4cout << "Dose::Reset(): ";
+
   fEnDep = 0.0;
+  fPrimaryEnDep = 0.0;
+  fSecondaryEnDep = 0.0;
   fDose = 0.0;
+  fPrimaryDose = 0.0;
+  fSecondaryDose = 0.0;
+  fSecondaryEnDepByParticle.clear();
+  fSecondaryDoseByParticle.clear();
   fCalculated = false;
+  fSaved = false;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -180,7 +250,5 @@ void Dose::PrintParameters()
          << "*******************************************" << G4endl;
   PrintVirtualParameters();
 }
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 }  // namespace RadioBio

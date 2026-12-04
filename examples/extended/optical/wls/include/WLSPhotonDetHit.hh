@@ -26,8 +26,8 @@
 /// \file WLSPhotonDetHit.hh
 /// \brief Definition of the WLSPhotonDetHit class
 
-#ifndef WLSPhotonDetHit_h
-#define WLSPhotonDetHit_h 1
+#ifndef WLSPHOTONDETHIT_H
+#define WLSPHOTONDETHIT_H
 
 #include "G4Allocator.hh"
 #include "G4LogicalVolume.hh"

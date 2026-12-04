@@ -37,8 +37,8 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef PurgMagPrimaryGeneratorAction_h
-#define PurgMagPrimaryGeneratorAction_h 1
+#ifndef PURGMAGPRIMARYGENERATORACTION_H
+#define PURGMAGPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
@@ -50,19 +50,17 @@ class G4Event;
 
 class PurgMagPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-public:
-  PurgMagPrimaryGeneratorAction();    
-  ~PurgMagPrimaryGeneratorAction();
-  
-public:
-  void GeneratePrimaries(G4Event*);
-  void SetRndmVertex(G4bool val) { rndmVertex = val;} 
-  
-private:
-  G4ParticleGun*                  particleGun;
-  G4bool                       rndmVertex;      
+  public:
+    PurgMagPrimaryGeneratorAction();
+    ~PurgMagPrimaryGeneratorAction();
+
+  public:
+    void GeneratePrimaries(G4Event*);
+    void SetRndmVertex(G4bool val) { rndmVertex = val; }
+
+  private:
+    G4ParticleGun* particleGun;
+    G4bool rndmVertex;
 };
 
 #endif
-
-

@@ -109,16 +109,12 @@ void G4FermiFragmentPoolAN::AddFragment(const G4VFermiFragmentAN& fragment)
 
 G4FermiFragmentPoolAN::DefaultPoolANSource::DefaultPoolANSource()
 {
-#define FERMI_CONCAT(x, y) x##y
-#define FERMI_INSTANTIATE_MACRO(x, y) FERMI_CONCAT(x, y)
-
-#define FERMI_ADD_FRAGMENT_IMPL(NAME, VALUE) \
-  static auto NAME = VALUE;                  \
-  push_back(&NAME);
-
-// automatic unique names are added
 #define FERMI_ADD_FRAGMENT(VALUE) \
-  FERMI_ADD_FRAGMENT_IMPL(FERMI_INSTANTIATE_MACRO(G4VFermiFragmentAN, __COUNTER__), VALUE)
+  do                              \
+  {                               \
+    static auto fragment = VALUE; \
+    push_back(&fragment);         \
+  } while (false)
 
   FERMI_ADD_FRAGMENT(G4FermiStableFragment(1_m, 0_c, 2, 0.00 * CLHEP::MeV));
   FERMI_ADD_FRAGMENT(G4FermiStableFragment(1_m, 1_c, 2, 0.00 * CLHEP::MeV));
@@ -231,9 +227,6 @@ G4FermiFragmentPoolAN::DefaultPoolANSource::DefaultPoolANSource()
   FERMI_ADD_FRAGMENT(G4FermiStableFragment(16_m, 8_c, 3, 7.12 * CLHEP::MeV));
 
 #undef FERMI_ADD_FRAGMENT
-#undef FERMI_ADD_FRAGMENT_IMPL
-#undef FERMI_INSTANTIATE_MACRO
-#undef FERMI_CONCAT
 }
 
 void G4FermiFragmentPoolAN::DefaultPoolANSource::Initialize()

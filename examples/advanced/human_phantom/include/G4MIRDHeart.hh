@@ -27,22 +27,21 @@
 // Authors (since 2007): S. Guatelli,University of Wollongong, Australia
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
-#ifndef G4MIRDHeart_h
-#define G4MIRDHeart_h 1
+#ifndef G4MIRDHEART_H
+#define G4MIRDHEART_H
 
-#include "G4VPhysicalVolume.hh"
 #include "G4VOrgan.hh"
+#include "G4VPhysicalVolume.hh"
 class G4VPhysicalVolume;
 class G4LogicalVolume;
 class MarsMaterial;
 
-class G4MIRDHeart:public G4VOrgan
+class G4MIRDHeart : public G4VOrgan
 {
-public:
-
-  G4MIRDHeart() = default;
-  ~G4MIRDHeart() override = default ;
-  G4VPhysicalVolume* Construct(const G4String&,G4VPhysicalVolume*,
-				    const G4String&, G4bool, G4bool) override;
+  public:
+    G4MIRDHeart() = default;
+    ~G4MIRDHeart() override = default;
+    G4VPhysicalVolume* Construct(const G4String&, G4VPhysicalVolume*, const G4String&, G4bool,
+                                 G4bool) override;
 };
 #endif

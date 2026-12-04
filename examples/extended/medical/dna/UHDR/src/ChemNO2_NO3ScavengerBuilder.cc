@@ -33,7 +33,7 @@
 #include "G4SystemOfUnits.hh"
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void ChemNO2_NO3ScavengerBuilder ::NO2_NO3ScavengerReaction(
+void ChemNO2_NO3ScavengerBuilder::NO2_NO3ScavengerReaction(
   G4DNAMolecularReactionTable* pReactionTable)
 {
   auto table = G4MoleculeTable::Instance();

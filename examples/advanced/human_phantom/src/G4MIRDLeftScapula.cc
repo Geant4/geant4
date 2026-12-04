@@ -25,91 +25,78 @@
 //
 // Previous authors: G. Guerrieri, S. Guatelli and M. G. Pia, INFN Genova, Italy
 // Authors (since 2007): S. Guatelli, University of Wollongong, Australia
-// 
+//
 //
 #include "G4MIRDLeftScapula.hh"
 
-#include "globals.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4SDManager.hh"
+#include "G4Box.hh"
 #include "G4Cons.hh"
-#include "G4VisAttributes.hh"
-#include "G4HumanPhantomMaterial.hh"
 #include "G4EllipticalTube.hh"
-#include "G4ThreeVector.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4RotationMatrix.hh"
+#include "G4HumanPhantomColour.hh"
+#include "G4HumanPhantomMaterial.hh"
 #include "G4LogicalVolume.hh"
 #include "G4PVPlacement.hh"
+#include "G4RotationMatrix.hh"
+#include "G4SDManager.hh"
 #include "G4SubtractionSolid.hh"
-#include "G4HumanPhantomColour.hh"
-#include "G4Box.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "G4VPhysicalVolume.hh"
+#include "G4VisAttributes.hh"
+#include "globals.hh"
 
-G4VPhysicalVolume* G4MIRDLeftScapula::Construct(const G4String& volumeName, G4VPhysicalVolume* mother, 
-						const G4String& colourName, G4bool wireFrame,G4bool)
+G4VPhysicalVolume* G4MIRDLeftScapula::Construct(const G4String& volumeName,
+                                                G4VPhysicalVolume* mother,
+                                                const G4String& colourName, G4bool wireFrame,
+                                                G4bool)
 {
-  
-  G4cout<<"Construct "<<volumeName<<" with mother volume "<<mother->GetName()<<G4endl;
+  G4cout << "Construct " << volumeName << " with mother volume " << mother->GetName() << G4endl;
 
   auto* material = new G4HumanPhantomMaterial();
-  auto* skeleton = material -> GetMaterial("skeleton");
- 
-  G4double ax_in = 17.* cm;
-  G4double by_in = 9.8* cm;
-  G4double ax_out = 19.*cm;
-  G4double by_out = 9.8*cm;
-  G4double dz= 16.4* cm;
+  auto* skeleton = material->GetMaterial("skeleton");
 
-  auto* inner_scapula = new G4EllipticalTube("ScapulaIn", ax_in, by_in, (dz+ 1.*cm)/2);
-  auto* outer_scapula = new G4EllipticalTube("ScapulaOut", ax_out, by_out, dz/2);
+  G4double ax_in = 17. * cm;
+  G4double by_in = 9.8 * cm;
+  G4double ax_out = 19. * cm;
+  G4double by_out = 9.8 * cm;
+  G4double dz = 16.4 * cm;
 
-  auto* subtraction = new G4Box("subtraction",ax_out, ax_out, ax_out);
+  auto* inner_scapula = new G4EllipticalTube("ScapulaIn", ax_in, by_in, (dz + 1. * cm) / 2);
+  auto* outer_scapula = new G4EllipticalTube("ScapulaOut", ax_out, by_out, dz / 2);
 
-  G4double xx = ax_out * 0.242 ; //(sin 14deg)
-  G4double yy  = - ax_out * 0.97; // (cos 14 deg)
-						   
+  auto* subtraction = new G4Box("subtraction", ax_out, ax_out, ax_out);
+
+  G4double xx = ax_out * 0.242;  //(sin 14deg)
+  G4double yy = -ax_out * 0.97;  // (cos 14 deg)
+
   auto* rm = new G4RotationMatrix();
-  rm -> rotateZ(-14.* degree);
+  rm->rotateZ(-14. * degree);
 
-  auto* scapula_first =  new G4SubtractionSolid("Scapula_first",
-							      outer_scapula,
-							      subtraction,
-							      rm, 
-							      G4ThreeVector(xx, yy, 0. *cm));
+  auto* scapula_first = new G4SubtractionSolid("Scapula_first", outer_scapula, subtraction, rm,
+                                               G4ThreeVector(xx, yy, 0. * cm));
 
-  G4double xx2 = -ax_out * 0.62470 ; //(cos 51.34deg)
-  G4double yy2  = ax_out * 0.78087; // (sin 51.34 deg)
-						   
+  G4double xx2 = -ax_out * 0.62470;  //(cos 51.34deg)
+  G4double yy2 = ax_out * 0.78087;  // (sin 51.34 deg)
+
   auto* rm2 = new G4RotationMatrix();
-  rm2 -> rotateZ(-38.6598* degree);
+  rm2->rotateZ(-38.6598 * degree);
 
-  auto* scapula_bone =  new G4SubtractionSolid("Scapula",
-							     scapula_first,
-							     subtraction,
-							     rm2, 
-							     G4ThreeVector(xx2, yy2, 0. *cm));
+  auto* scapula_bone = new G4SubtractionSolid("Scapula", scapula_first, subtraction, rm2,
+                                              G4ThreeVector(xx2, yy2, 0. * cm));
 
-  auto* scapula =  new G4SubtractionSolid("Scapula",
-							scapula_bone,
-							inner_scapula);
+  auto* scapula = new G4SubtractionSolid("Scapula", scapula_bone, inner_scapula);
 
-  auto* logicLeftScapula = new G4LogicalVolume(scapula,
-						 skeleton,
-					         "logical" + volumeName,
-					         nullptr, nullptr, nullptr);
+  auto* logicLeftScapula =
+    new G4LogicalVolume(scapula, skeleton, "logical" + volumeName, nullptr, nullptr, nullptr);
 
-  G4VPhysicalVolume* physLeftScapula = new G4PVPlacement(nullptr,
-							 G4ThreeVector(0. * cm, 0. * cm, 24.1 *cm),
-							 "physicalLeftScapula",
-							 logicLeftScapula,
-							 mother,
-							 false,
-							 0, true);
+  G4VPhysicalVolume* physLeftScapula =
+    new G4PVPlacement(nullptr, G4ThreeVector(0. * cm, 0. * cm, 24.1 * cm), "physicalLeftScapula",
+                      logicLeftScapula, mother, false, 0, true);
 
   // Visualization Attributes
-  //G4VisAttributes* LeftScapulaVisAtt = new G4VisAttributes(G4Colour(0.94,0.5,0.5));
+  // G4VisAttributes* LeftScapulaVisAtt = new G4VisAttributes(G4Colour(0.94,0.5,0.5));
   auto* colourPointer = new G4HumanPhantomColour();
-  G4Colour colour = colourPointer -> GetColour(colourName);
+  G4Colour colour = colourPointer->GetColour(colourName);
   auto* LeftScapulaVisAtt = new G4VisAttributes(colour);
   LeftScapulaVisAtt->SetForceSolid(wireFrame);
   logicLeftScapula->SetVisAttributes(LeftScapulaVisAtt);
@@ -118,19 +105,19 @@ G4VPhysicalVolume* G4MIRDLeftScapula::Construct(const G4String& volumeName, G4VP
 
   // Testing LeftScapula Volume
   G4double LeftScapulaVol = logicLeftScapula->GetSolid()->GetCubicVolume();
-  G4cout << "Volume of LeftScapula = " << LeftScapulaVol/cm3 << " cm^3" << G4endl;
-  
+  G4cout << "Volume of LeftScapula = " << LeftScapulaVol / cm3 << " cm^3" << G4endl;
+
   // Testing LeftScapula Material
   G4String LeftScapulaMat = logicLeftScapula->GetMaterial()->GetName();
   G4cout << "Material of LeftScapula = " << LeftScapulaMat << G4endl;
-  
+
   // Testing Density
   G4double LeftScapulaDensity = logicLeftScapula->GetMaterial()->GetDensity();
-  G4cout << "Density of Material = " << LeftScapulaDensity*cm3/g << " g/cm^3" << G4endl;
+  G4cout << "Density of Material = " << LeftScapulaDensity * cm3 / g << " g/cm^3" << G4endl;
 
   // Testing Mass
   G4double LeftScapulaMass = (LeftScapulaVol)*LeftScapulaDensity;
-  G4cout << "Mass of LeftScapula = " << LeftScapulaMass/gram << " g" << G4endl;
-  
+  G4cout << "Mass of LeftScapula = " << LeftScapulaMass / gram << " g" << G4endl;
+
   return physLeftScapula;
 }

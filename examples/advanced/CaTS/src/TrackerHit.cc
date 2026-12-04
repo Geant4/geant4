@@ -40,38 +40,34 @@
 /// \brief Implementation of the CaTS::TrackerHit class
 
 // Geant4 headers
-#include "G4VVisManager.hh"
 #include "G4Circle.hh"
 #include "G4Colour.hh"
+#include "G4VVisManager.hh"
 #include "G4VisAttributes.hh"
 // project headers
 #include "TrackerHit.hh"
 G4ThreadLocal G4Allocator<TrackerHit>* TrackerHitAllocator = nullptr;
 
-TrackerHit::TrackerHit()
-  : G4VHit()
-{}
-TrackerHit::TrackerHit(G4double iedep, G4ThreeVector iposition, G4double itime)
-  : G4VHit()
+TrackerHit::TrackerHit() : G4VHit() {}
+TrackerHit::TrackerHit(G4double iedep, G4ThreeVector iposition, G4double itime) : G4VHit()
 {
-  fEdep     = iedep;
+  fEdep = iedep;
   fposition = iposition;
-  ftime     = itime;
+  ftime = itime;
 }
 
-TrackerHit::TrackerHit(const TrackerHit& right)
-  : G4VHit()
+TrackerHit::TrackerHit(const TrackerHit& right) : G4VHit()
 {
-  fEdep     = right.fEdep;
+  fEdep = right.fEdep;
   fposition = right.fposition;
-  ftime     = right.ftime;
+  ftime = right.ftime;
 }
 
 const TrackerHit& TrackerHit::operator=(const TrackerHit& right)
 {
-  fEdep     = right.fEdep;
+  fEdep = right.fEdep;
   fposition = right.fposition;
-  ftime     = right.ftime;
+  ftime = right.ftime;
   return *this;
 }
 
@@ -83,7 +79,7 @@ G4bool TrackerHit::operator==(const TrackerHit& right) const
 void TrackerHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if(pVVisManager)
+  if (pVVisManager)
   {
     G4Circle circle(fposition);
     circle.SetScreenSize(2.);

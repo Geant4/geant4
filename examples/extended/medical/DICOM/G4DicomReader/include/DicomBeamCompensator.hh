@@ -26,8 +26,8 @@
 /// \file DicomBeamCompensator.hh
 /// \brief Definition of the DicomBeamCompensator class
 
-#ifndef DicomBeamCompensator__HH
-#define DicomBeamCompensator__HH
+#ifndef DICOMBEAMCOMPENSATOR__HH
+#define DICOMBEAMCOMPENSATOR__HH
 
 #include "dcmtk/dcmrt/seq/drtcos.h"
 

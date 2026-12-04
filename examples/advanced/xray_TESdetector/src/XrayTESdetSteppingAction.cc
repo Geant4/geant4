@@ -32,30 +32,25 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "XrayTESdetSteppingAction.hh"
-#include "G4AnalysisManager.hh"
 
-#include "G4SteppingManager.hh"
-#include "G4RunManager.hh"
-#include "G4SystemOfUnits.hh"
+#include "G4AnalysisManager.hh"
 #include "G4PhysicalConstants.hh"
+#include "G4RunManager.hh"
+#include "G4SteppingManager.hh"
+#include "G4SystemOfUnits.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4String clean_name (const G4String& vol_name)
+G4String clean_name(const G4String& vol_name)
 {
   G4String cleaned_name = "";
 
   // Search if the vol_name contains one of the following part
-  if (((std::string)vol_name).find("Bipxl") != std::string::npos)
-    cleaned_name = "Bipxl";
-  if (((std::string)vol_name).find("membrane") != std::string::npos)
-    cleaned_name = "membrane";
-  if (((std::string)vol_name).find("gridpiece") != std::string::npos)
-    cleaned_name = "gridpiece";
-  if (((std::string)vol_name).find("trapezoid") != std::string::npos)
-    cleaned_name = "Mesh";
+  if (((std::string)vol_name).find("Bipxl") != std::string::npos) cleaned_name = "Bipxl";
+  if (((std::string)vol_name).find("membrane") != std::string::npos) cleaned_name = "membrane";
+  if (((std::string)vol_name).find("gridpiece") != std::string::npos) cleaned_name = "gridpiece";
+  if (((std::string)vol_name).find("trapezoid") != std::string::npos) cleaned_name = "Mesh";
   if (cleaned_name == "") cleaned_name = vol_name;
   return cleaned_name;
 }
@@ -65,7 +60,7 @@ G4String clean_name (const G4String& vol_name)
 void XrayTESdetSteppingAction::UserSteppingAction(const G4Step* step)
 {
   // Define quantities to use in the
-  G4RunManager *rm = G4RunManager::GetRunManager();
+  G4RunManager* rm = G4RunManager::GetRunManager();
   auto analysisManager = G4AnalysisManager::Instance();
 
   G4int eventID = rm->GetCurrentEvent()->GetEventID();
@@ -146,7 +141,8 @@ void XrayTESdetSteppingAction::UserSteppingAction(const G4Step* step)
         mother_name = track->GetVolume()->GetMotherLogical()->GetName();
       }
     }
-    if (((std::string)mother_name).find("Detector_log") != std::string::npos || ((std::string)mother_name).find("element_log") != std::string::npos)
+    if (((std::string)mother_name).find("Detector_log") != std::string::npos
+        || ((std::string)mother_name).find("element_log") != std::string::npos)
     {
       proceed = true;
     }
@@ -168,7 +164,7 @@ void XrayTESdetSteppingAction::UserSteppingAction(const G4Step* step)
     G4double theta = direction.theta();
     G4double phi = direction.phi();
     G4int pixel_number = track->GetVolume()->GetCopyNo();
-    G4int def_replica_number = -999;                        // default value, to be discarded during the analysis
+    G4int def_replica_number = -999;  // default value, to be discarded during the analysis
     G4int step_number = track->GetCurrentStepNumber();
     G4double step_energy_dep = step->GetTotalEnergyDeposit();
 

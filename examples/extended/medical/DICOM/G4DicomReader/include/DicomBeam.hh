@@ -26,8 +26,8 @@
 /// \file DicomBeam.hh
 /// \brief Definition of the DicomBeam class
 
-#ifndef DicomBeam__HH
-#define DicomBeam__HH
+#ifndef DICOMBEAM__HH
+#define DICOMBEAM__HH
 
 #include "dcmtk/dcmdata/dcfilefo.h"
 

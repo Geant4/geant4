@@ -127,7 +127,8 @@ void G4BlineTracerMessenger::SetNewValue(G4UIcommand* command, G4String newValue
     fTheBlineTool->SetMaxTrackingStep(fSetMaxTrackingStepCmd->GetNewDoubleValue(newValues));
   else if (command == fSetDrawBlineCmd)
     fTheBlineTool->GetEventAction()->SetDrawBline(fSetDrawBlineCmd->GetNewBoolValue(newValues));
-  else if (command == fSetDrawColourCmd) {
+  else if (command == fSetDrawColourCmd)
+  {
     G4ThreeVector vec = fSetDrawColourCmd->GetNew3VectorValue(newValues);
     fTheBlineTool->GetEventAction()->SetDrawColour(G4Colour(vec.x(), vec.y(), vec.z()));
   }

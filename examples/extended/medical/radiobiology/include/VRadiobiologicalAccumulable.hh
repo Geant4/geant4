@@ -26,14 +26,8 @@
 /// \file VRadiobiologicalAccumulable.hh
 /// \brief Definition of the RadioBio::VRadiobiologicalAccumulable class
 
-// This is a purely virtual class like G4Vaccumulable.
-// it only adds the method Accumulate(Hit*), and is needed
-// to permit a simpler and user-friendly way to create new
-// radiobiological quantities, thanks to the loop in SD
-// class.
-
-#ifndef RadiobiologyVRadiobiologicalAccumulable_H
-#define RadiobiologyVRadiobiologicalAccumulable_H 1
+#ifndef RADIOBIOLOGYVRADIOBIOLOGICALACCUMULABLE_H
+#define RADIOBIOLOGYVRADIOBIOLOGICALACCUMULABLE_H
 
 #include "G4VAccumulable.hh"
 
@@ -42,16 +36,16 @@
 namespace RadioBio
 {
 
+/// Base accumulable for quantities scored from RadioBio::Hit objects.
 class VRadiobiologicalAccumulable : public G4VAccumulable
 {
   public:
+    explicit VRadiobiologicalAccumulable(const G4String& name) : G4VAccumulable(name) {}
+    ~VRadiobiologicalAccumulable() override = default;
+
     virtual void Accumulate(Hit*) = 0;
-
-    VRadiobiologicalAccumulable(G4String name) : G4VAccumulable(name) {}
-
-    virtual ~VRadiobiologicalAccumulable() {}
 };
 
 }  // namespace RadioBio
 
-#endif
+#endif  // RADIOBIOLOGYVRADIOBIOLOGICALACCUMULABLE_H

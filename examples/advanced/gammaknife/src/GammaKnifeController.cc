@@ -24,173 +24,174 @@
 // ********************************************************************
 //
 
-
 #include "GammaKnifeController.hh"
-#include "G4UImanager.hh"
+
 #include "G4RunManager.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4UImanager.hh"
+
 #include <fstream>
 
-#include "G4SystemOfUnits.hh"
-
-GammaKnifeController::GammaKnifeController( GammaKnifeDetectorConstruction *det ) : scoreMaps( 0 )
+GammaKnifeController::GammaKnifeController(GammaKnifeDetectorConstruction* det) : scoreMaps(0)
 {
-    detector = det;
+  detector = det;
 
-    messenger = new GammaKnifeMessenger( this );
+  messenger = new GammaKnifeMessenger(this);
 }
 
 GammaKnifeController::~GammaKnifeController()
 {
-    delete messenger;
+  delete messenger;
 }
 
-void GammaKnifeController::BeamOn( G4int n_event )
+void GammaKnifeController::BeamOn(G4int n_event)
 {
-    PrepareHitsAccumulation();
-    for (G4int i = 0; i < GAMMAKNIFE_SOURCES; i++)
-    {
-        RotateForward(i);
-	G4RunManager::GetRunManager()->BeamOn(n_event);
+  PrepareHitsAccumulation();
+  for (G4int i = 0; i < GAMMAKNIFE_SOURCES; i++)
+  {
+    RotateForward(i);
+    G4RunManager::GetRunManager()->BeamOn(n_event);
 
-        if (i != (GAMMAKNIFE_SOURCES - 1))        
-	  StoreHits();
-        
-        RotateBack(i);
-    }
-    AccumulateAllHits();
+    if (i != (GAMMAKNIFE_SOURCES - 1)) StoreHits();
+
+    RotateBack(i);
+  }
+  AccumulateAllHits();
 }
 
-void GammaKnifeController::RotateForward( G4int position )
+void GammaKnifeController::RotateForward(G4int position)
 {
-    // Rotate all scoring meshes to the right position
-    G4ScoringManager* scm = G4ScoringManager::GetScoringManagerIfExist();
-    if (scm)
+  // Rotate all scoring meshes to the right position
+  G4ScoringManager* scm = G4ScoringManager::GetScoringManagerIfExist();
+  if (scm)
+  {
+    for (size_t i = 0; i < scm->GetNumberOfMesh(); i++)
     {
-        for (size_t i = 0; i < scm->GetNumberOfMesh(); i++)
-        {
-            G4VScoringMesh * mesh = scm->GetMesh(i);
-            mesh->RotateX( thetaAngles[position] );
-            mesh->RotateZ( phiAngles[position] );
-        }
+      G4VScoringMesh* mesh = scm->GetMesh(i);
+      mesh->RotateX(thetaAngles[position]);
+      mesh->RotateZ(phiAngles[position]);
     }
+  }
 }
 
-void GammaKnifeController::RotateBack( G4int position )
+void GammaKnifeController::RotateBack(G4int position)
 {
-    G4ScoringManager* scm = G4ScoringManager::GetScoringManagerIfExist();
-    if (scm)
+  G4ScoringManager* scm = G4ScoringManager::GetScoringManagerIfExist();
+  if (scm)
+  {
+    for (size_t i = 0; i < scm->GetNumberOfMesh(); i++)
     {
-        for (size_t i = 0; i < scm->GetNumberOfMesh(); i++)
-        {
-            G4VScoringMesh * mesh = scm->GetMesh(i);
-            mesh->RotateZ( - phiAngles[position] );
-            mesh->RotateX( - thetaAngles[position] );
-        }
+      G4VScoringMesh* mesh = scm->GetMesh(i);
+      mesh->RotateZ(-phiAngles[position]);
+      mesh->RotateX(-thetaAngles[position]);
     }
+  }
 }
 
 void GammaKnifeController::PrepareHitsAccumulation()
 {
-    G4ScoringManager* scm = G4ScoringManager::GetScoringManagerIfExist();
-    if (scm)
+  G4ScoringManager* scm = G4ScoringManager::GetScoringManagerIfExist();
+  if (scm)
+  {
+    size_t size = scm->GetNumberOfMesh();
+    scoreMaps = new MeshScoreMap[size];
+    for (size_t i = 0; i < size; i++)
     {
-        size_t size = scm->GetNumberOfMesh();
-        scoreMaps = new MeshScoreMap[size];
-        for (size_t i = 0; i < size; i++)
-        {
-            G4VScoringMesh * mesh = scm->GetMesh(i);
+      G4VScoringMesh* mesh = scm->GetMesh(i);
 
-            MeshScoreMap scoreMap = mesh->GetScoreMap();
-            MeshScoreMap& storedScoreMap = scoreMaps[i];
+      MeshScoreMap scoreMap = mesh->GetScoreMap();
+      MeshScoreMap& storedScoreMap = scoreMaps[i];
 
-            MeshScoreMap::iterator it = scoreMap.begin();
-            for( ; it != scoreMap.end(); it++)
-            {
-                std::string hitMapName = it->first;
-                G4THitsMap<G4StatDouble>* hitMapToStore
-                   = new G4THitsMap<G4StatDouble>("GammaKnifeController", hitMapName);
-                storedScoreMap[ hitMapName ] = hitMapToStore;
-            }
-        }
+      MeshScoreMap::iterator it = scoreMap.begin();
+      for (; it != scoreMap.end(); it++)
+      {
+        std::string hitMapName = it->first;
+        G4THitsMap<G4StatDouble>* hitMapToStore =
+          new G4THitsMap<G4StatDouble>("GammaKnifeController", hitMapName);
+        storedScoreMap[hitMapName] = hitMapToStore;
+      }
     }
+  }
 }
 
 void GammaKnifeController::StoreHits()
 {
-    G4ScoringManager* scm = G4ScoringManager::GetScoringManagerIfExist();
-    if (scm)
+  G4ScoringManager* scm = G4ScoringManager::GetScoringManagerIfExist();
+  if (scm)
+  {
+    for (size_t i = 0; i < scm->GetNumberOfMesh(); i++)
     {
-        for (size_t i = 0; i < scm->GetNumberOfMesh(); i++)
+      G4VScoringMesh* mesh = scm->GetMesh(i);
+
+      MeshScoreMap scoreMap = mesh->GetScoreMap();
+      MeshScoreMap& storedScoreMap = scoreMaps[i];
+
+      MeshScoreMap::iterator it = scoreMap.begin();
+      for (; it != scoreMap.end(); it++)
+      {
+        std::string hitMapName = it->first;
+        //*storedScoreMap[hitMapName] += *(it->second);
+        auto storedMap = storedScoreMap[hitMapName]->GetMap();
+        auto mapItr = it->second->GetMap()->begin();
+        for (; mapItr != it->second->GetMap()->end(); mapItr++)
         {
-            G4VScoringMesh* mesh = scm->GetMesh(i);
-
-
-            MeshScoreMap scoreMap = mesh->GetScoreMap();
-            MeshScoreMap& storedScoreMap = scoreMaps[i];
-
-            MeshScoreMap::iterator it = scoreMap.begin();
-            for( ; it != scoreMap.end(); it++)
-            {
-               std::string hitMapName = it->first;
-               //*storedScoreMap[hitMapName] += *(it->second);
-               auto storedMap = storedScoreMap[hitMapName]->GetMap();
-               auto mapItr = it->second->GetMap()->begin();
-               for(;mapItr!=it->second->GetMap()->end();mapItr++)
-               {
-                 auto key = mapItr->first;
-                 auto val = mapItr->second;
-                 if(storedMap->find(key)==storedMap->end())
-                 { (*storedMap)[key] = new G4StatDouble(); }
-                 (*storedMap)[key]->add(val);
-               }
-            }
+          auto key = mapItr->first;
+          auto val = mapItr->second;
+          if (storedMap->find(key) == storedMap->end())
+          {
+            (*storedMap)[key] = new G4StatDouble();
+          }
+          (*storedMap)[key]->add(val);
         }
+      }
     }
+  }
 }
 
 void GammaKnifeController::AccumulateAllHits()
 {
-    G4ScoringManager* scm = G4ScoringManager::GetScoringManagerIfExist();
-    if (scm)
+  G4ScoringManager* scm = G4ScoringManager::GetScoringManagerIfExist();
+  if (scm)
+  {
+    for (size_t i = 0; i < scm->GetNumberOfMesh(); i++)
     {
-        for (size_t i = 0; i < scm->GetNumberOfMesh(); i++)
-        {
-            G4VScoringMesh* mesh = scm->GetMesh(i);
-            MeshScoreMap& storedScoreMap = scoreMaps[i];
-            MeshScoreMap::iterator it = storedScoreMap.begin();
-            for( ; it != storedScoreMap.end(); it++)
-            {
-                mesh->Accumulate( it->second );
-            }
-        }
+      G4VScoringMesh* mesh = scm->GetMesh(i);
+      MeshScoreMap& storedScoreMap = scoreMaps[i];
+      MeshScoreMap::iterator it = storedScoreMap.begin();
+      for (; it != storedScoreMap.end(); it++)
+      {
+        mesh->Accumulate(it->second);
+      }
     }
+  }
 }
 
-void GammaKnifeController::ReadFile( std::string fileName )
+void GammaKnifeController::ReadFile(std::string fileName)
 {
-  //G4cout << "Enter ReadFile()...";
+  // G4cout << "Enter ReadFile()...";
   const int SZ = 100;
   char buf[SZ];
-  
-  phiAngles.clear();    // If called for the second time
+
+  phiAngles.clear();  // If called for the second time
   thetaAngles.clear();  // we won't have 402 positions...
-  
+
   std::ifstream ifs;
-  ifs.open( fileName.c_str() );
-  
+  ifs.open(fileName.c_str());
+
   for (G4int i = 0; i < GAMMAKNIFE_SOURCES; i++)
-    {
-      G4double phi, theta;
-      
-      /* Skip the "Axx" at the beginning of the line */
-      for (G4int c = 0; c < 4; c++) ifs.get();
-      
-      ifs >> phi >> theta;
-      ifs.getline(buf, SZ); // Next line
-      
-      phiAngles.push_back( phi * degree );
-      thetaAngles.push_back( theta * degree );
-    }
+  {
+    G4double phi, theta;
+
+    /* Skip the "Axx" at the beginning of the line */
+    for (G4int c = 0; c < 4; c++)
+      ifs.get();
+
+    ifs >> phi >> theta;
+    ifs.getline(buf, SZ);  // Next line
+
+    phiAngles.push_back(phi * degree);
+    thetaAngles.push_back(theta * degree);
+  }
   ifs.close();
-  //G4cout << "... done " << G4endl;
+  // G4cout << "... done " << G4endl;
 }

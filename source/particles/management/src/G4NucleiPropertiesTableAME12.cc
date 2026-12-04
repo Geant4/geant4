@@ -1188,7 +1188,7 @@ const G4double G4NucleiPropertiesTableAME12::MassExcess[G4NucleiPropertiesTableA
  158816      , 163638      , 158861      , 161400      , 164475      , 162225      , 166483      , 164983      , 167415      , 171062      ,
  169725      , 171613      , 170825      , 173987      , 177639      , 174722      , 179536      , 177374      , 180363      , 184587      ,
  182550      , 185030      , 183570      , 187302      , 191454      , 187921      , 193251      , 190479      , 193970      , 198932      ,
- 196044      , 199266      , 201427      
+ 196044      , 199266      , 201427
 };
 
 //+----------------------------+
@@ -1532,13 +1532,13 @@ const G4double G4NucleiPropertiesTableAME12::BetaEnergy[G4NucleiPropertiesTableA
   -4821    ,      0    ,  -2539    ,  -3075    ,      0    ,  -4258    ,      0    ,  -2431    ,  -3647    ,      0    ,
   -1888    ,      0    ,  -3161    ,  -3653    ,      0    ,  -4814    ,      0    ,  -2988    ,  -4224    ,      0    ,
   -2480    ,      0    ,  -3731    ,  -4153    ,      0    ,  -5329    ,      0    ,  -3492    ,  -4962    ,      0    ,
-  -3222    ,      0    ,      0    
+  -3222    ,      0    ,      0
 
 };
 
 // Reduced Table of A for shorter index search.
 //         The index in this table coincide with A-1
-//         For each A value shortTable[A-1] has the index of 
+//         For each A value shortTable[A-1] has the index of
 //         the 1st occurrence in the indexArray[][]
 //
 const G4int G4NucleiPropertiesTableAME12::shortTable[G4NucleiPropertiesTableAME12::MaxA+1]=

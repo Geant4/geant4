@@ -5,11 +5,11 @@ different techniques for achieving event parallelism with Geant4.
 
 - \ref Examples_MPI
 
-  The directory contains a native interface with MPI libraries, 
+  The directory contains a native interface with MPI libraries,
   as a Geant4 UI library, and a set of parallelized examples.
-  Using this interface, users applications can be parllelized with 
+  Using this interface, users applications can be parllelized with
   different MPI compliant libraries, such as LAM/MPI, MPICH2, OpenMPI,
-  and so on. 
+  and so on.
 
 - \ref ExampleThreadsafeScorers
 

@@ -67,12 +67,12 @@ G4GenericIon* G4GenericIon::Definition()
     // clang-format off
    anInstance = new G4Ions(
                  name,   0.9382723*GeV,       0.0*MeV,       eplus,
-                    1,              +1,             0,          
-                    1,              +1,             0,             
+                    1,              +1,             0,
+                    1,              +1,             0,
 	    "nucleus",               0,            +1,           0,
 		 true,            -1.0,          nullptr,
 		 false,      "generic",             0,
-		 0.0 
+		 0.0
               );
     // clang-format on
   }

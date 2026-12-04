@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,28 +46,24 @@
 
 #include <G4UImessenger.hh>
 
-class  G4UIcommand;
-class  G4UIcmdWithADoubleAndUnit;
-class  CexmcPhysicsManager;
+class G4UIcommand;
+class G4UIcmdWithADoubleAndUnit;
+class CexmcPhysicsManager;
 
-
-class  CexmcPhysicsManagerMessenger : public G4UImessenger
+class CexmcPhysicsManagerMessenger : public G4UImessenger
 {
-    public:
-        explicit CexmcPhysicsManagerMessenger(
-                                        CexmcPhysicsManager *  physicsManager );
+  public:
+    explicit CexmcPhysicsManagerMessenger(CexmcPhysicsManager* physicsManager);
 
-        ~CexmcPhysicsManagerMessenger();
+    ~CexmcPhysicsManagerMessenger();
 
-    public:
-        void  SetNewValue( G4UIcommand *  cmd, G4String  value );
+  public:
+    void SetNewValue(G4UIcommand* cmd, G4String value);
 
-    private:
-        CexmcPhysicsManager *        physicsManager;
+  private:
+    CexmcPhysicsManager* physicsManager;
 
-        G4UIcmdWithADoubleAndUnit *  setMaxILCorrection;
+    G4UIcmdWithADoubleAndUnit* setMaxILCorrection;
 };
 
-
 #endif
-

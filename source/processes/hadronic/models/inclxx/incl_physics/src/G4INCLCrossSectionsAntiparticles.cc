@@ -646,7 +646,7 @@ namespace G4INCL {
             return sigma;
         }
         else{ // nnbar case
-            sigma = KinematicsUtils::compute_xs(std::move(BFMM6), pLab)*KinematicsUtils::compute_xs(std::move(BFMM471), pLab)/KinematicsUtils::compute_xs(std::move(BFMM1), pLab);
+            sigma = KinematicsUtils::compute_xs(std::move(BFMM6), pLab);
             return sigma;
         }
     }

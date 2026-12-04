@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -41,30 +41,30 @@
 #include "IORTEventActionMessenger.hh"
 
 #include "IORTEventAction.hh"
-#include "G4UIdirectory.hh"
+
 #include "G4UIcmdWithAString.hh"
 #include "G4UIcmdWithAnInteger.hh"
+#include "G4UIdirectory.hh"
 
 /////////////////////////////////////////////////////////////////////////////
-IORTEventActionMessenger::IORTEventActionMessenger(IORTEventAction* EvAct)
-:eventAction(EvAct)
+IORTEventActionMessenger::IORTEventActionMessenger(IORTEventAction* EvAct) : eventAction(EvAct)
 {
   eventDir = new G4UIdirectory("/event/");
   eventDir->SetGuidance("Permits controls on simulation events");
- 
-  DrawCmd = new G4UIcmdWithAString("/event/drawTracks",this);
+
+  DrawCmd = new G4UIcmdWithAString("/event/drawTracks", this);
   DrawCmd->SetGuidance("Draw the tracks in the event");
   DrawCmd->SetGuidance("  Choice : none,charged, all, neutral");
-  DrawCmd->SetParameterName("choice",true);
+  DrawCmd->SetParameterName("choice", true);
   DrawCmd->SetDefaultValue("all");
   DrawCmd->SetCandidates("none charged all neutral");
   DrawCmd->AvailableForStates(G4State_Idle);
-  
-  PrintCmd = new G4UIcmdWithAnInteger("/event/printEventNumber",this);
+
+  PrintCmd = new G4UIcmdWithAnInteger("/event/printEventNumber", this);
   PrintCmd->SetGuidance("Print the event number of modulo n");
-  PrintCmd->SetParameterName("EventNb",false);
+  PrintCmd->SetParameterName("EventNb", false);
   PrintCmd->SetRange("EventNb>0");
-  PrintCmd->AvailableForStates(G4State_Idle);      
+  PrintCmd->AvailableForStates(G4State_Idle);
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -72,16 +72,19 @@ IORTEventActionMessenger::~IORTEventActionMessenger()
 {
   delete DrawCmd;
   delete PrintCmd;
-  delete eventDir;         
+  delete eventDir;
 }
 
 /////////////////////////////////////////////////////////////////////////////
-void IORTEventActionMessenger::SetNewValue(G4UIcommand* command,
-                                          G4String newValue)
-{ 
-  if(command == DrawCmd)
-    {eventAction->SetDrawFlag(newValue);}
-    
-  if(command == PrintCmd)
-    {eventAction->SetPrintModulo(PrintCmd->GetNewIntValue(newValue));}           
- }
+void IORTEventActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
+  if (command == DrawCmd)
+  {
+    eventAction->SetDrawFlag(newValue);
+  }
+
+  if (command == PrintCmd)
+  {
+    eventAction->SetPrintModulo(PrintCmd->GetNewIntValue(newValue));
+  }
+}

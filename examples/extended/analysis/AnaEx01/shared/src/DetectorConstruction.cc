@@ -95,6 +95,14 @@ void DetectorConstruction::DefineMaterials()
 
 G4VPhysicalVolume* DetectorConstruction::ConstructCalorimeter()
 {
+  ComputeCalorParameters();
+  if (fLayerThickness <= 0.)
+  {
+    G4Exception("DetectorConstruction::ConstructCalorimeter", "AnaExGeom001", FatalErrorInArgument,
+                "Absorber and gap thickness cannot both be zero.");
+    return nullptr;
+  }
+
   // Clean old geometry, if any
   //
   G4GeometryManager::GetInstance()->OpenGeometry();
@@ -133,7 +141,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructCalorimeter()
   fLogicLayer = nullptr;
   fPhysiLayer = nullptr;
 
-  if (fCalorThickness > 0.) {
+  if (fCalorThickness > 0.)
+  {
     fSolidCalor = new G4Box("Calorimeter",  // its name
                             fCalorThickness / 2, fCalorSizeYZ / 2, fCalorSizeYZ / 2);  // size
 
@@ -158,7 +167,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructCalorimeter()
     fLogicLayer = new G4LogicalVolume(fSolidLayer,  // its solid
                                       fDefaultMaterial,  // its material
                                       "Layer");  // its name
-    if (fNbOfLayers > 1) {
+    if (fNbOfLayers > 1)
+    {
       fPhysiLayer = new G4PVReplica("Layer",  // its name
                                     fLogicLayer,  // its logical volume
                                     fLogicCalor,  // its mother
@@ -166,7 +176,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructCalorimeter()
                                     fNbOfLayers,  // number of replica
                                     fLayerThickness);  // witdth of replica
     }
-    else {
+    else
+    {
       fPhysiLayer = new G4PVPlacement(nullptr,  // no rotation
                                       G4ThreeVector(),  // at (0,0,0)
                                       fLogicLayer,  // its logical volume
@@ -184,7 +195,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructCalorimeter()
   fLogicAbsorber = nullptr;
   fPhysiAbsorber = nullptr;
 
-  if (fAbsorberThickness > 0.) {
+  if (fAbsorberThickness > 0.)
+  {
     fSolidAbsorber = new G4Box("Absorber",  // its name
                                fAbsorberThickness / 2, fCalorSizeYZ / 2, fCalorSizeYZ / 2);  // size
 
@@ -208,7 +220,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructCalorimeter()
   fLogicGap = nullptr;
   fPhysiGap = nullptr;
 
-  if (fGapThickness > 0.) {
+  if (fGapThickness > 0.)
+  {
     fSolidGap = new G4Box("Gap", fGapThickness / 2, fCalorSizeYZ / 2, fCalorSizeYZ / 2);
 
     fLogicGap = new G4LogicalVolume(fSolidGap, fGapMaterial, fGapMaterial->GetName());
@@ -229,8 +242,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructCalorimeter()
   //
   fLogicWorld->SetVisAttributes(G4VisAttributes::GetInvisible());
 
-  auto simpleBoxVisAtt = new G4VisAttributes(G4Colour(1.0, 1.0, 1.0));
-  simpleBoxVisAtt->SetVisibility(true);
+  G4VisAttributes simpleBoxVisAtt(G4Colour(1.0, 1.0, 1.0));
+  simpleBoxVisAtt.SetVisibility(true);
   fLogicCalor->SetVisAttributes(simpleBoxVisAtt);
 
   //
@@ -256,9 +269,11 @@ void DetectorConstruction::SetAbsorberMaterial(const G4String& materialChoice)
 {
   // search the material by its name
   auto material = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
-  if (material != nullptr) {
+  if (material != nullptr)
+  {
     fAbsorberMaterial = material;
-    if (fLogicAbsorber != nullptr) {
+    if (fLogicAbsorber != nullptr)
+    {
       fLogicAbsorber->SetMaterial(fAbsorberMaterial);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
@@ -270,9 +285,11 @@ void DetectorConstruction::SetAbsorberMaterial(const G4String& materialChoice)
 void DetectorConstruction::SetGapMaterial(const G4String& materialChoice)
 {
   auto material = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
-  if (material != nullptr) {
+  if (material != nullptr)
+  {
     fGapMaterial = material;
-    if (fLogicGap != nullptr) {
+    if (fLogicGap != nullptr)
+    {
       fLogicGap->SetMaterial(fGapMaterial);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
@@ -285,7 +302,8 @@ void DetectorConstruction::SetAbsorberThickness(G4double value)
 {
   // change Absorber thickness and recompute the calorimeter parameters
   fAbsorberThickness = value;
-  if (G4StateManager::GetStateManager()->GetCurrentState() != G4State_PreInit) {
+  if (G4StateManager::GetStateManager()->GetCurrentState() != G4State_PreInit)
+  {
     G4RunManager::GetRunManager()->ReinitializeGeometry();
   }
 }
@@ -296,7 +314,8 @@ void DetectorConstruction::SetGapThickness(G4double value)
 {
   // change Gap thickness and recompute the calorimeter parameters
   fGapThickness = value;
-  if (G4StateManager::GetStateManager()->GetCurrentState() != G4State_PreInit) {
+  if (G4StateManager::GetStateManager()->GetCurrentState() != G4State_PreInit)
+  {
     G4RunManager::GetRunManager()->ReinitializeGeometry();
   }
 }
@@ -307,7 +326,8 @@ void DetectorConstruction::SetCalorSizeYZ(G4double value)
 {
   // change the transverse size and recompute the calorimeter parameters
   fCalorSizeYZ = value;
-  if (G4StateManager::GetStateManager()->GetCurrentState() != G4State_PreInit) {
+  if (G4StateManager::GetStateManager()->GetCurrentState() != G4State_PreInit)
+  {
     G4RunManager::GetRunManager()->ReinitializeGeometry();
   }
 }
@@ -317,7 +337,8 @@ void DetectorConstruction::SetCalorSizeYZ(G4double value)
 void DetectorConstruction::SetNbOfLayers(G4int value)
 {
   fNbOfLayers = value;
-  if (G4StateManager::GetStateManager()->GetCurrentState() != G4State_PreInit) {
+  if (G4StateManager::GetStateManager()->GetCurrentState() != G4State_PreInit)
+  {
     G4RunManager::GetRunManager()->ReinitializeGeometry();
   }
 }

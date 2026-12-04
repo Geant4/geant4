@@ -251,13 +251,13 @@ void G4GDMLWriteSolids::DisplacedWrite(xercesc::DOMElement* solElement,
 {
   G4String tag("displacedSolid");
 
-  G4VSolid* solid  = displaced->GetConstituentMovedSolid();
+  G4VSolid* solid = displaced->GetConstituentMovedSolid();
   G4ThreeVector pos = displaced->GetObjectTranslation();
   G4ThreeVector rot = GetAngles(displaced->GetObjectRotation());
 
   AddSolid(solid);  // Add the constituent solid!
 
-  const G4String& name     = GenerateName(displaced->GetName(), displaced);
+  const G4String& name = GenerateName(displaced->GetName(), displaced);
   const G4String& solidref = GenerateName(solid->GetName(), solid);
 
   xercesc::DOMElement* displacedElement = NewElement(tag);
@@ -267,16 +267,14 @@ void G4GDMLWriteSolids::DisplacedWrite(xercesc::DOMElement* solElement,
   solidElement->setAttributeNode(NewAttribute("ref", solidref));
   displacedElement->appendChild(solidElement);
 
-  if((std::fabs(pos.x()) > kLinearPrecision) ||
-     (std::fabs(pos.y()) > kLinearPrecision) ||
-     (std::fabs(pos.z()) > kLinearPrecision))
+  if ((std::fabs(pos.x()) > kLinearPrecision) || (std::fabs(pos.y()) > kLinearPrecision)
+      || (std::fabs(pos.z()) > kLinearPrecision))
   {
     PositionWrite(displacedElement, name + "_pos", pos);
   }
 
-  if((std::fabs(rot.x()) > kAngularPrecision) ||
-     (std::fabs(rot.y()) > kAngularPrecision) ||
-     (std::fabs(rot.z()) > kAngularPrecision))
+  if ((std::fabs(rot.x()) > kAngularPrecision) || (std::fabs(rot.y()) > kAngularPrecision)
+      || (std::fabs(rot.z()) > kAngularPrecision))
   {
     RotationWrite(displacedElement, name + "_rot", rot);
   }
@@ -1085,7 +1083,8 @@ void G4GDMLWriteSolids::AddSolid(const G4VSolid* const solidPtr)
   {
     BooleanWrite(solidsElement, booleanPtr);
   }
-  else if(const G4DisplacedSolid* const displacedPtr = dynamic_cast<const G4DisplacedSolid*>(solidPtr))
+  else if (const G4DisplacedSolid* const displacedPtr =
+             dynamic_cast<const G4DisplacedSolid*>(solidPtr))
   {
     DisplacedWrite(solidsElement, displacedPtr);
   }

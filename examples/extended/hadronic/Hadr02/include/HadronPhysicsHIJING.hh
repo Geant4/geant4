@@ -36,8 +36,8 @@
 // 07.02.2012 A. Dotti: First version
 //----------------------------------------------------------------------------
 //
-#ifndef HadronPhysicsHIJING_h
-#define HadronPhysicsHIJING_h 1
+#ifndef HADRONPHYSICSHIJING_H
+#define HADRONPHYSICSHIJING_H
 
 #include "HIJINGAntiBarionBuilder.hh"
 #include "HIJINGNeutronBuilder.hh"

@@ -31,23 +31,22 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "XraySPODetectorConstruction.hh"
+
 #include "XraySPODetectorMessenger.hh"
-#include "G4NistManager.hh"
-#include "G4Material.hh"
+
 #include "G4LogicalVolume.hh"
-
-#include "G4PhysicalVolumeStore.hh"
-
+#include "G4Material.hh"
+#include "G4NistManager.hh"
 #include "G4PhysicalConstants.hh"
+#include "G4PhysicalVolumeStore.hh"
 #include "G4SystemOfUnits.hh"
+
 #include <iomanip>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-XraySPODetectorConstruction::XraySPODetectorConstruction()
-: fDetectorMessenger(nullptr)
+XraySPODetectorConstruction::XraySPODetectorConstruction() : fDetectorMessenger(nullptr)
 {
   // materials
   DefineMaterials();
@@ -88,23 +87,23 @@ void XraySPODetectorConstruction::DefineMaterials()
   G4Element* H = man->FindOrBuildElement("H");
   G4Element* O = man->FindOrBuildElement("O");
 
-  G4Material* H2O = new G4Material("Water", 1.000*g/cm3, 2);
+  G4Material* H2O = new G4Material("Water", 1.000 * g / cm3, 2);
   H2O->AddElement(H, 2);
   H2O->AddElement(O, 1);
-  H2O->GetIonisation()->SetMeanExcitationEnergy(78.0*eV);
+  H2O->GetIonisation()->SetMeanExcitationEnergy(78.0 * eV);
 
-  G4double density = universe_mean_density;    //from PhysicalConstants.h
-  G4double pressure = 3.e-18*pascal;
-  G4double temperature = 2.73*kelvin;
-  G4Material* Galactic =  new G4Material("Galactic", 1., 1.008*g/mole, density, kStateGas, temperature, pressure);
+  G4double density = universe_mean_density;  // from PhysicalConstants.h
+  G4double pressure = 3.e-18 * pascal;
+  G4double temperature = 2.73 * kelvin;
+  G4Material* Galactic =
+    new G4Material("Galactic", 1., 1.008 * g / mole, density, kStateGas, temperature, pressure);
 
   fDefaultMaterial = Galactic;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
-void XraySPODetectorConstruction::SetReadFile(G4String &input_geometry)
+void XraySPODetectorConstruction::SetReadFile(G4String& input_geometry)
 {
   fReadFile = std::move(input_geometry);
 }
@@ -119,16 +118,22 @@ G4VPhysicalVolume* XraySPODetectorConstruction::ConstructDetector()
   }
   else
   {
-    auto *InnerRegion = new G4Region("InnerRegion");
+    auto* InnerRegion = new G4Region("InnerRegion");
     G4cout << "Build geometry from GDML file: " << fReadFile << G4endl;
     G4VPhysicalVolume* fWorldPhysVol;
     fParser.Read(fReadFile);
     fWorldPhysVol = fParser.GetWorldVolume();
-    fWorld_log =  fWorldPhysVol->GetLogicalVolume();
+    fWorld_log = fWorldPhysVol->GetLogicalVolume();
     G4int num_volumes = 9;
-    auto *inner_volumes = new G4String[num_volumes];
-    inner_volumes[0] = "cone_1"; inner_volumes[1] = "cone_2"; inner_volumes[2] = "cone_3"; inner_volumes[3] = "cone_4";
-    inner_volumes[4] = "cone_5"; inner_volumes[5] = "cone_6"; inner_volumes[6] = "cone_7"; inner_volumes[7] = "cone_8";
+    auto* inner_volumes = new G4String[num_volumes];
+    inner_volumes[0] = "cone_1";
+    inner_volumes[1] = "cone_2";
+    inner_volumes[2] = "cone_3";
+    inner_volumes[3] = "cone_4";
+    inner_volumes[4] = "cone_5";
+    inner_volumes[5] = "cone_6";
+    inner_volumes[6] = "cone_7";
+    inner_volumes[7] = "cone_8";
 
     G4cout << "Adding volumes to the InnerRegion" << G4endl;
     // Add volumes to the InnerRegion
@@ -139,7 +144,8 @@ G4VPhysicalVolume* XraySPODetectorConstruction::ConstructDetector()
         if (fWorld_log->GetDaughter(i)->GetLogicalVolume()->GetName() == inner_volumes[j])
         {
           InnerRegion->AddRootLogicalVolume(fWorld_log->GetDaughter(i)->GetLogicalVolume());
-          G4cout << "Added: " << fWorld_log->GetDaughter(i)->GetLogicalVolume()->GetName() << G4endl;
+          G4cout << "Added: " << fWorld_log->GetDaughter(i)->GetLogicalVolume()->GetName()
+                 << G4endl;
         }
       }
     }
@@ -149,4 +155,3 @@ G4VPhysicalVolume* XraySPODetectorConstruction::ConstructDetector()
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-

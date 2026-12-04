@@ -24,36 +24,32 @@
 // ********************************************************************
 //
 
-#ifndef GammaKnifeDetectorMessenger_h
-#define GammaKnifeDetectorMessenger_h 1
-
-#include "globals.hh"
-#include "G4UImessenger.hh"
+#ifndef GAMMAKNIFEDETECTORMESSENGER_H
+#define GAMMAKNIFEDETECTORMESSENGER_H
 
 #include "G4UIcmdWithAnInteger.hh"
+#include "G4UImessenger.hh"
+#include "globals.hh"
 
 class GammaKnifeDetectorConstruction;
 class G4UIdirectory;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithAString;
 
-class GammaKnifeDetectorMessenger: public G4UImessenger
+class GammaKnifeDetectorMessenger : public G4UImessenger
 {
   public:
-  GammaKnifeDetectorMessenger(GammaKnifeDetectorConstruction* );
-  ~GammaKnifeDetectorMessenger();
-    
+    GammaKnifeDetectorMessenger(GammaKnifeDetectorConstruction*);
+    ~GammaKnifeDetectorMessenger();
+
     void SetNewValue(G4UIcommand*, G4String);
-    
-private:
 
-  // Pointer to the detector component
-  GammaKnifeDetectorConstruction* GammaKnifeDetector;
-  
-  G4UIdirectory* calorimeterDir; // Control of the calorimeter
- 
-  G4UIcmdWithAnInteger* calorimeterHelmetSizeCmd;
+  private:
+    // Pointer to the detector component
+    GammaKnifeDetectorConstruction* GammaKnifeDetector;
 
+    G4UIdirectory* calorimeterDir;  // Control of the calorimeter
+
+    G4UIcmdWithAnInteger* calorimeterHelmetSizeCmd;
 };
 #endif
-

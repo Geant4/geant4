@@ -27,41 +27,43 @@
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
 #include "HadrontherapyActionInitialization.hh"
+
+#include "HadrontherapyDetectorConstruction.hh"
+#include "HadrontherapyEventAction.hh"
 #include "HadrontherapyPrimaryGeneratorAction.hh"
 #include "HadrontherapyRunAction.hh"
 #include "HadrontherapySteppingAction.hh"
-#include "HadrontherapyDetectorConstruction.hh"
-#include "G4GeneralParticleSource.hh"
 
-#include "HadrontherapyEventAction.hh"
+#include "G4GeneralParticleSource.hh"
 #include "G4RunManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-HadrontherapyActionInitialization::HadrontherapyActionInitialization(/*G4VUserDetectorConstruction* detConstruction*/)
-: G4VUserActionInitialization()//,
- // fDetectorConstruction(detConstruction)
+HadrontherapyActionInitialization::HadrontherapyActionInitialization(
+  /*G4VUserDetectorConstruction* detConstruction*/)
+  : G4VUserActionInitialization()  //,
+                                   // fDetectorConstruction(detConstruction)
 {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 HadrontherapyActionInitialization::~HadrontherapyActionInitialization()
-{//delete masterGPS;
+{  // delete masterGPS;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void HadrontherapyActionInitialization::BuildForMaster() const
 {
-	// In MT mode, to be clearer, the RunAction class for the master thread might be
-	// different than the one used for the workers.
-	// This RunAction will be called before and after starting the
-	// workers.
-	// For more details, please refer to :
-	// https://twiki.cern.ch/twiki/bin/view/Geant4/Geant4MTForApplicationDevelopers
-	//
-	// HadrontherapyRunAction* runAction= new HadrontherapyRunAction(fDetectorConstruction);
-	// SetUserAction(runAction);
+  // In MT mode, to be clearer, the RunAction class for the master thread might be
+  // different than the one used for the workers.
+  // This RunAction will be called before and after starting the
+  // workers.
+  // For more details, please refer to :
+  // https://twiki.cern.ch/twiki/bin/view/Geant4/Geant4MTForApplicationDevelopers
+  //
+  // HadrontherapyRunAction* runAction= new HadrontherapyRunAction(fDetectorConstruction);
+  // SetUserAction(runAction);
   HadrontherapyRunAction* pRunAction = new HadrontherapyRunAction();
   SetUserAction(pRunAction);
 }
@@ -69,22 +71,21 @@ void HadrontherapyActionInitialization::BuildForMaster() const
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void HadrontherapyActionInitialization::Build() const
-{       
- // Initialize the primary particles
-  HadrontherapyPrimaryGeneratorAction *pPrimaryGenerator = new HadrontherapyPrimaryGeneratorAction();
+{
+  // Initialize the primary particles
+  HadrontherapyPrimaryGeneratorAction* pPrimaryGenerator =
+    new HadrontherapyPrimaryGeneratorAction();
   SetUserAction(pPrimaryGenerator);
-	
+
   // Optional UserActions: run, event, stepping
   HadrontherapyRunAction* pRunAction = new HadrontherapyRunAction();
   SetUserAction(pRunAction);
 
-	
   HadrontherapyEventAction* pEventAction = new HadrontherapyEventAction();
   SetUserAction(pEventAction);
-	
-  HadrontherapySteppingAction* steppingAction = new HadrontherapySteppingAction(pRunAction); 
-  SetUserAction(steppingAction);  
 
+  HadrontherapySteppingAction* steppingAction = new HadrontherapySteppingAction(pRunAction);
+  SetUserAction(steppingAction);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

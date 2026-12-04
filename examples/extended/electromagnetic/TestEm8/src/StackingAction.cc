@@ -57,7 +57,8 @@ G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* aTrac
   G4ClassificationOfNewTrack status = fUrgent;
 
   // keep primary particle
-  if (aTrack->GetParentID() == 0 || !fKillSecondary) {
+  if (aTrack->GetParentID() == 0 || !fKillSecondary)
+  {
     return status;
   }
 

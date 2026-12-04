@@ -46,8 +46,7 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-RunAction::RunAction()
-:G4UserRunAction()
+RunAction::RunAction() : G4UserRunAction()
 {
   if (isMaster)
   {
@@ -90,8 +89,7 @@ RunAction::RunAction()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-RunAction::~RunAction()
-{}
+RunAction::~RunAction() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -103,7 +101,7 @@ G4Run* RunAction::GenerateRun()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void RunAction::BeginOfRunAction(const G4Run *)
+void RunAction::BeginOfRunAction(const G4Run*)
 {
   if (isMaster)
   {
@@ -117,7 +115,7 @@ void RunAction::BeginOfRunAction(const G4Run *)
 }
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void RunAction::EndOfRunAction(const G4Run * /*aRun*/)
+void RunAction::EndOfRunAction(const G4Run* /*aRun*/)
 {
   if (isMaster)
   {
@@ -130,29 +128,29 @@ void RunAction::EndOfRunAction(const G4Run * /*aRun*/)
     G4double X, Y, Z;
 
     // Total mass of voxels
-    G4double redMassTot=0.;
-    G4double greenMassTot=0.;
-    G4double blueMassTot=0.;
+    G4double redMassTot = 0.;
+    G4double greenMassTot = 0.;
+    G4double blueMassTot = 0.;
 
     redMassTot = fMyPhantomParam->GetRedMass();
     greenMassTot = fMyPhantomParam->GetGreenMass();
     blueMassTot = fMyPhantomParam->GetBlueMass();
 
     // (Optional) Numbers of voxel
-    //G4double redVox=0;
-    //G4double greenVox=0;
-    //G4double blueVox=0;
-    //redVox = fMyPhantomParam->GetRedTotalPixels();
-    //greenVox = fMyPhantomParam->GetGreenTotalPixels();
-    //blueVox = fMyPhantomParam->GetBlueTotalPixels();
+    // G4double redVox=0;
+    // G4double greenVox=0;
+    // G4double blueVox=0;
+    // redVox = fMyPhantomParam->GetRedTotalPixels();
+    // greenVox = fMyPhantomParam->GetGreenTotalPixels();
+    // blueVox = fMyPhantomParam->GetBlueTotalPixels();
 
     // (Optional) Single voxel mass
-    //G4double redMass=0.;
-    //G4double greenMass=0.;
-    //G4double blueMass=0.;
-    //redMass = redMassTot/redVox;
-    //greenMass = greenMassTot/greenVox;
-    //blueMass = blueMassTot/blueVox;
+    // G4double redMass=0.;
+    // G4double greenMass=0.;
+    // G4double blueMass=0.;
+    // redMass = redMassTot/redVox;
+    // greenMass = greenMassTot/greenVox;
+    // blueMass = blueMassTot/blueVox;
 
     // Save x, y, z and energy for every voxel having absorbed an energy above 0.
     // Energy is in keV
@@ -173,32 +171,32 @@ void RunAction::EndOfRunAction(const G4Run * /*aRun*/)
 
         if (fMyPhantomParam->GetMaterial(i) == 1)
         {
-          man->FillNtupleDColumn(1,0,X);
-          man->FillNtupleDColumn(1,1,Y);
-          man->FillNtupleDColumn(1,2,Z);
-          man->FillNtupleDColumn(1,3,cumulatedDeposit/keV);
-          man->FillNtupleDColumn(1,4,((cumulatedDeposit/joule)/(redMassTot/kg)));
-          man->FillNtupleIColumn(1,5,i);
+          man->FillNtupleDColumn(1, 0, X);
+          man->FillNtupleDColumn(1, 1, Y);
+          man->FillNtupleDColumn(1, 2, Z);
+          man->FillNtupleDColumn(1, 3, cumulatedDeposit / keV);
+          man->FillNtupleDColumn(1, 4, ((cumulatedDeposit / joule) / (redMassTot / kg)));
+          man->FillNtupleIColumn(1, 5, i);
           man->AddNtupleRow(1);
         }
         else if (fMyPhantomParam->GetMaterial(i) == 2)
         {
-          man->FillNtupleDColumn(2,0,X);
-          man->FillNtupleDColumn(2,1,Y);
-          man->FillNtupleDColumn(2,2,Z);
-          man->FillNtupleDColumn(2,3,cumulatedDeposit/keV);
-          man->FillNtupleDColumn(2,4,((cumulatedDeposit/joule)/(greenMassTot/kg)));
-          man->FillNtupleIColumn(2,5,i);
+          man->FillNtupleDColumn(2, 0, X);
+          man->FillNtupleDColumn(2, 1, Y);
+          man->FillNtupleDColumn(2, 2, Z);
+          man->FillNtupleDColumn(2, 3, cumulatedDeposit / keV);
+          man->FillNtupleDColumn(2, 4, ((cumulatedDeposit / joule) / (greenMassTot / kg)));
+          man->FillNtupleIColumn(2, 5, i);
           man->AddNtupleRow(2);
         }
         else if (fMyPhantomParam->GetMaterial(i) == 3)
         {
-          man->FillNtupleDColumn(3,0,X);
-          man->FillNtupleDColumn(3,1,Y);
-          man->FillNtupleDColumn(3,2,Z);
-          man->FillNtupleDColumn(3,3,cumulatedDeposit/keV);
-          man->FillNtupleDColumn(3,4,((cumulatedDeposit/joule)/(blueMassTot/kg)));
-          man->FillNtupleIColumn(3,5,i);
+          man->FillNtupleDColumn(3, 0, X);
+          man->FillNtupleDColumn(3, 1, Y);
+          man->FillNtupleDColumn(3, 2, Z);
+          man->FillNtupleDColumn(3, 3, cumulatedDeposit / keV);
+          man->FillNtupleDColumn(3, 4, ((cumulatedDeposit / joule) / (blueMassTot / kg)));
+          man->FillNtupleIColumn(3, 5, i);
           man->AddNtupleRow(3);
         }
       }

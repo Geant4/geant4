@@ -94,7 +94,8 @@ G4bool SensitiveDetectorHit::operator==(const SensitiveDetectorHit& /*right*/) c
 void SensitiveDetectorHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Circle circle(fWorldPos);
     circle.SetScreenSize(2);
     circle.SetFillStyle(G4Circle::filled);
@@ -111,7 +112,8 @@ const std::map<G4String, G4AttDef>* SensitiveDetectorHit::GetAttDefs() const
 {
   G4bool isNew;
   std::map<G4String, G4AttDef>* store = G4AttDefStore::GetInstance("SensitiveDetectorHit", isNew);
-  if (isNew) {
+  if (isNew)
+  {
     G4String ID("ID");
     (*store)[ID] = G4AttDef(ID, "ID", "Physics", "", "G4int");
 

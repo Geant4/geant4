@@ -34,17 +34,19 @@
 //
 //
 #include "BrachyFactoryI.hh"
-#include "BrachyDetectorConstructionI.hh"
-#include "G4ParticleTable.hh"
-#include "Randomize.hh"  
-#include "G4Event.hh"
-#include "G4ParticleGun.hh"
-#include "G4IonTable.hh"
-#include "G4UImanager.hh"
-#include "globals.hh"
-#include "G4RunManager.hh" 
 
-BrachyFactoryI:: BrachyFactoryI()
+#include "BrachyDetectorConstructionI.hh"
+
+#include "G4Event.hh"
+#include "G4IonTable.hh"
+#include "G4ParticleGun.hh"
+#include "G4ParticleTable.hh"
+#include "G4RunManager.hh"
+#include "G4UImanager.hh"
+#include "Randomize.hh"
+#include "globals.hh"
+
+BrachyFactoryI::BrachyFactoryI()
 {
   fIodineSource = new BrachyDetectorConstructionI();
 }
@@ -56,11 +58,11 @@ BrachyFactoryI::~BrachyFactoryI()
 
 void BrachyFactoryI::CreateSource(G4VPhysicalVolume* mother)
 {
-  fIodineSource -> ConstructIodine(mother);
+  fIodineSource->ConstructIodine(mother);
 }
 
 void BrachyFactoryI::CleanSource()
 {
- fIodineSource -> CleanIodine(); 
- fIodineSource = nullptr;
+  fIodineSource->CleanIodine();
+  fIodineSource = nullptr;
 }

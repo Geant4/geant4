@@ -26,11 +26,11 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyPhysicsListMessenger_h
-#define HadrontherapyPhysicsListMessenger_h 1
+#ifndef HADRONTHERAPYPHYSICSLISTMESSENGER_H
+#define HADRONTHERAPYPHYSICSLISTMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class HadrontherapyPhysicsList;
 class G4UIdirectory;
@@ -39,24 +39,21 @@ class G4UIcmdWithAString;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class HadrontherapyPhysicsListMessenger: public G4UImessenger
+class HadrontherapyPhysicsListMessenger : public G4UImessenger
 {
-public:
-  
-  HadrontherapyPhysicsListMessenger(HadrontherapyPhysicsList* );
-  ~HadrontherapyPhysicsListMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-private:
-  
-  HadrontherapyPhysicsList* pPhysicsList;
-    
-  G4UIdirectory*             physDir;        
-    G4UIcmdWithAString*      pListCmd;
+  public:
+    HadrontherapyPhysicsListMessenger(HadrontherapyPhysicsList*);
+    ~HadrontherapyPhysicsListMessenger();
+
+    void SetNewValue(G4UIcommand*, G4String);
+
+  private:
+    HadrontherapyPhysicsList* pPhysicsList;
+
+    G4UIdirectory* physDir;
+    G4UIcmdWithAString* pListCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

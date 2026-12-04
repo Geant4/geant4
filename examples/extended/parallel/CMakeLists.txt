@@ -10,8 +10,6 @@ include(${Geant4_USE_FILE})
 find_package(MPI QUIET)
 if(MPI_CXX_FOUND)
   add_subdirectory(MPI)
-else()  
-  message(STATUS "G4 Examples: MPI not installed --> MPI examples disabled")  
+else()
+  message(STATUS "G4 Examples: MPI not installed --> MPI examples disabled")
 endif()
-
-

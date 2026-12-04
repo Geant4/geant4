@@ -43,12 +43,15 @@ DicomBeamDevicePos::DicomBeamDevicePos(DRTBeamLimitingDevicePositionSequence::It
          << " BeamLimitingDeviceType " << fstr << G4endl;
   SetType(fstr);
   size_t ii = 0;
-  for (;; ii++) {
-    if (bldpsItem.getLeafJawPositions(ffloat, ii) == EC_Normal) {
+  for (;; ii++)
+  {
+    if (bldpsItem.getLeafJawPositions(ffloat, ii) == EC_Normal)
+    {
       G4cout << "    " << ii << " LeafPositionBoundaries " << ffloat << G4endl;
       AddPositionBoundary(ffloat);
     }
-    else {
+    else
+    {
       break;
     }
   }
@@ -59,7 +62,8 @@ DicomBeamDevicePos::DicomBeamDevicePos(DRTBeamLimitingDevicePositionSequence::It
 void DicomBeamDevicePos::DumpToFile(std::ofstream& fout)
 {
   G4int nLeafs = theNumberOfLeafJawPairs;
-  for (G4int jj = 0; jj < nLeafs; jj++) {
+  for (G4int jj = 0; jj < nLeafs; jj++)
+  {
     fout << ":P " << theType << "_" + std::to_string(jj + 1) + "_POS " << thePositionBoundaries[jj]
          << G4endl;
   }

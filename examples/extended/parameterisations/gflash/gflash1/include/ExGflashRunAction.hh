@@ -26,8 +26,8 @@
 /// \file ExGflashRunAction.hh
 /// \brief Definition of the ExGflashRunAction class
 
-#ifndef ExGflashRunAction_h
-#define ExGflashRunAction_h
+#ifndef EXGFLASHRUNACTION_H
+#define EXGFLASHRUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
@@ -37,7 +37,6 @@ class G4Run;
 class ExGflashRunAction : public G4UserRunAction
 {
   public:
-
     ExGflashRunAction();
     ~ExGflashRunAction() override;
 
@@ -45,7 +44,6 @@ class ExGflashRunAction : public G4UserRunAction
     void EndOfRunAction(const G4Run* aRun) override;
 
   private:
-
     G4int fRunID{0};
 };
 

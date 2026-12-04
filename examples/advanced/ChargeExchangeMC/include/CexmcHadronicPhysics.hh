@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,48 +44,39 @@
 #ifndef CEXMC_HADRONIC_PHYSICS_HH
 #define CEXMC_HADRONIC_PHYSICS_HH
 
-#include "CexmcStudiedPhysics.hh"
 #include "CexmcHadronicProcess.hh"
+#include "CexmcStudiedPhysics.hh"
 
-
-template  < typename  ProductionModel >
-class  CexmcHadronicPhysics : public CexmcStudiedPhysics< CexmcHadronicProcess >
+template<typename ProductionModel>
+class CexmcHadronicPhysics : public CexmcStudiedPhysics<CexmcHadronicProcess>
 {
-    public:
-        explicit CexmcHadronicPhysics( CexmcPhysicsManager *  physicsManager );
+  public:
+    explicit CexmcHadronicPhysics(CexmcPhysicsManager* physicsManager);
 
-        ~CexmcHadronicPhysics();
+    ~CexmcHadronicPhysics();
 
-    private:
-        void  ApplyInteractionModel( G4VProcess *  process );
+  private:
+    void ApplyInteractionModel(G4VProcess* process);
 };
 
-
-template  < typename  ProductionModel >
-CexmcHadronicPhysics< ProductionModel >::CexmcHadronicPhysics(
-                                    CexmcPhysicsManager *  physicsManager_ ) :
-    CexmcStudiedPhysics< CexmcHadronicProcess >( physicsManager_ )
+template<typename ProductionModel>
+CexmcHadronicPhysics<ProductionModel>::CexmcHadronicPhysics(CexmcPhysicsManager* physicsManager_)
+  : CexmcStudiedPhysics<CexmcHadronicProcess>(physicsManager_)
 {
-    productionModel = new ProductionModel;
+  productionModel = new ProductionModel;
 }
 
-
-template  < typename  ProductionModel >
-CexmcHadronicPhysics< ProductionModel >::~CexmcHadronicPhysics()
+template<typename ProductionModel>
+CexmcHadronicPhysics<ProductionModel>::~CexmcHadronicPhysics()
 {
-    delete productionModel;
+  delete productionModel;
 }
 
-
-template  < typename  ProductionModel >
-void  CexmcHadronicPhysics< ProductionModel >::ApplyInteractionModel(
-                                                        G4VProcess *  process )
+template<typename ProductionModel>
+void CexmcHadronicPhysics<ProductionModel>::ApplyInteractionModel(G4VProcess* process)
 {
-    CexmcHadronicProcess *  theProcess( static_cast< CexmcHadronicProcess * >(
-                                                                    process ) );
-    theProcess->RegisterProductionModel( productionModel );
+  CexmcHadronicProcess* theProcess(static_cast<CexmcHadronicProcess*>(process));
+  theProcess->RegisterProductionModel(productionModel);
 }
-
 
 #endif
-

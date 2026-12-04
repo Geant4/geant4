@@ -65,7 +65,8 @@ SteppingAction::SteppingAction(RunAction* run) : G4UserSteppingAction(), fRunAct
 
 void SteppingAction::UserSteppingAction(const G4Step* step)
 {
-  if (step->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName() != "Transportation") {
+  if (step->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName() != "Transportation")
+  {
     G4double edepStep = step->GetTotalEnergyDeposit();
     G4VPhysicalVolume* volumeStep = step->GetPreStepPoint()->GetPhysicalVolume();
     G4TouchableHandle touchStep = step->GetPreStepPoint()->GetTouchableHandle();
@@ -81,39 +82,46 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
     run->CountProcesses(process);
 
     // Edep in all volume
-    if (edepStep > 0.) {
+    if (edepStep > 0.)
+    {
       fRunAction->AddEdepALL(edepStep);
 
       // Edep in a target volume (Bounding slice)
-      if (volumeStep == volumeSlice) {
+      if (volumeStep == volumeSlice)
+      {
         fRunAction->AddEdepSlice(edepStep);
       }
 
       // Edep in Soma
-      if (volumeStep->GetName() == "Soma") {
+      if (volumeStep->GetName() == "Soma")
+      {
         fRunAction->AddEdepSoma(edepStep);
         run->AddSomaCompart(touchStep->GetCopyNumber(), edepStep);
       }
 
       // Edep in Dendrites
-      if (volumeStep->GetName() == "Dendrites") {
+      if (volumeStep->GetName() == "Dendrites")
+      {
         fRunAction->AddEdepDend(edepStep);
         run->AddDendCompart(touchStep->GetCopyNumber(), edepStep);
       }
 
       // Edep in Axon
-      if (volumeStep->GetName() == "Axon") {
+      if (volumeStep->GetName() == "Axon")
+      {
         fRunAction->AddEdepAxon(edepStep);
         run->AddAxonCompart(touchStep->GetCopyNumber(), edepStep);
       }
 
       // Edep in whole Neuron
-      if (volumeStep != volumeMedium && volumeStep != volumeSlice) {
+      if (volumeStep != volumeMedium && volumeStep != volumeSlice)
+      {
         fRunAction->AddEdepNeuron(edepStep);
       }
 
       // Edep outside bounding scice
-      if (volumeStep == volumeMedium) {
+      if (volumeStep == volumeMedium)
+      {
         fRunAction->AddEdepMedium(edepStep);
       }
     }  // end edep>0

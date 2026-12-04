@@ -78,13 +78,15 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
   // *** FOR ELECTRONS
 
   // Track length of primary particle or charged secondaries
-  if (trackID == 1 && track->GetDefinition()->GetPDGCharge() == -1) {
+  if (trackID == 1 && track->GetDefinition()->GetPDGCharge() == -1)
+  {
     run->AddTrackLength(tracklen);
     analysisManager->FillH1(1, tracklen);
   };
 
   // Extract projected range of primary particle
-  if (trackID == 1 && track->GetDefinition()->GetPDGCharge() == -1) {
+  if (trackID == 1 && track->GetDefinition()->GetPDGCharge() == -1)
+  {
     G4double pr =
       (track->GetPosition()) * (fPrimary->GetParticleGun()->GetParticleMomentumDirection());
     run->AddProjRange(pr);
@@ -92,7 +94,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
   }
 
   // Extract penetration range of primary particle
-  if (trackID == 1 && track->GetDefinition()->GetPDGCharge() == -1) {
+  if (trackID == 1 && track->GetDefinition()->GetPDGCharge() == -1)
+  {
     G4double pene = std::sqrt((track->GetPosition()) * (track->GetPosition()));
     run->AddPenetration(pene);
     analysisManager->FillH1(3, pene);
@@ -108,7 +111,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
     // Local cumulation is required before scoring once
     fTrackLength = fTrackLength + tracklen;
 
-    if (track->GetKineticEnergy() == 0) {
+    if (track->GetKineticEnergy() == 0)
+    {
       run->AddTrackLength(fTrackLength);
       analysisManager->FillH1(1, fTrackLength);
     }
@@ -121,7 +125,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
     G4double pr =
       (track->GetPosition()) * (fPrimary->GetParticleGun()->GetParticleMomentumDirection());
 
-    if (track->GetKineticEnergy() == 0) {
+    if (track->GetKineticEnergy() == 0)
+    {
       run->AddProjRange(pr);
       analysisManager->FillH1(2, pr);
     }
@@ -133,7 +138,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
   {
     G4double pene = std::sqrt((track->GetPosition()) * (track->GetPosition()));
 
-    if (track->GetKineticEnergy() == 0) {
+    if (track->GetKineticEnergy() == 0)
+    {
       run->AddPenetration(pene);
       analysisManager->FillH1(3, pene);
     }

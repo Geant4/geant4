@@ -64,17 +64,12 @@ G4PVReplica::G4PVReplica(const G4String& pName, G4LogicalVolume* pLogical,
                 "Cannot place a volume inside itself!");
     return;
   }
+
+  CheckNoDaughters(motherLogical);
+
   SetMotherLogical(motherLogical);
   motherLogical->AddDaughter(this);
-  if (motherLogical->GetNoDaughters() != 1)
-  {
-    std::ostringstream message;
-    message << "Replica or parameterised volume must be the only daughter !" << G4endl
-            << "     Mother physical volume: " << pMother->GetName() << G4endl
-            << "     Replicated volume: " << pName;
-    G4Exception("G4PVReplica::G4PVReplica()", "GeomVol0002", FatalException, message);
-    return;
-  }
+
   CheckAndSetParameters(pAxis, nReplicas, width, offset);
 }
 
@@ -100,17 +95,11 @@ G4PVReplica::G4PVReplica(const G4String& pName, G4LogicalVolume* pLogical,
     return;
   }
 
+  CheckNoDaughters(pMotherLogical);
+
   pMotherLogical->AddDaughter(this);
   SetMotherLogical(pMotherLogical);
-  if (pMotherLogical->GetNoDaughters() != 1)
-  {
-    std::ostringstream message;
-    message << "Replica or parameterised volume must be the only daughter !" << G4endl
-            << "     Mother logical volume: " << pMotherLogical->GetName() << G4endl
-            << "     Replicated volume: " << pName;
-    G4Exception("G4PVReplica::G4PVReplica()", "GeomVol0002", FatalException, message);
-    return;
-  }
+
   CheckAndSetParameters(pAxis, nReplicas, width, offset);
 }
 
@@ -138,34 +127,61 @@ G4PVReplica::G4PVReplica(const G4String& pName, G4int nReplicas, EAxis pAxis,
                 "Cannot place a volume inside itself!");
     return;
   }
-  CheckOnlyDaughter(pMotherLogical);
-  /***
-  if (pMotherLogical->GetNoDaughters() != 0)
+  CheckNoDaughters(pMotherLogical);
+
+  // Note: this constructor does not register 'this' as a daughter of
+  // pMotherLogical (see comment above) - CheckOnlyDaughter() is therefore
+  // not applicable here; the derived type's constructor completes that step.
+  CheckAndSetParameters(pAxis, nReplicas, 0.0, 0.0);
+}
+
+// ----------------------------------------------------------------------
+void G4PVReplica::CheckNoDaughters(G4LogicalVolume* pMotherLogical)
+{
+  std::size_t noDaughters = pMotherLogical->GetNoDaughters();
+  if (noDaughters != 0)
   {
     std::ostringstream message;
     message << "Replica or parameterised volume must be the only daughter !"
-            << G4endl
-            << "     Mother logical volume: " << pMotherLogical->GetName()
-            << G4endl
-            << "     Replicated volume: " << pName;
-    G4Exception("G4PVReplica::G4PVReplica()", "GeomVol0002",
-                FatalException, message);
+            << "  Replicated volume: " << this->GetName() << G4endl
+            << "  Yet the proposed mother logical volume: " << pMotherLogical->GetName()
+            << "  already has " << noDaughters << " daughter volumes." << G4endl;
+
+    G4VPhysicalVolume* daughter0 = pMotherLogical->GetDaughter(0);
+    if (daughter0 != nullptr)
+    {
+      message << "     Existing daughter of mother ('sister'): " << daughter0->GetName();
+    }
+    else
+    {
+      message << "     No existing 'sister' volume : daughter-ptr= " << daughter0;
+    }
+    G4Exception("G4PVReplica::G4PVReplica()", "GeomVol0002", FatalException, message);
     return;
   }
-  **/
-  CheckAndSetParameters(pAxis, nReplicas, 0.0, 0.0);
 }
 
 // ----------------------------------------------------------------------
 void G4PVReplica::CheckOnlyDaughter(G4LogicalVolume* pMotherLogical)
 {
-  if (pMotherLogical->GetNoDaughters() != 0)
+  if (pMotherLogical->GetNoDaughters() != 1)
   {
     std::ostringstream message;
     message << "Replica or parameterised volume must be the only daughter !" << G4endl
             << "     Mother logical volume: " << pMotherLogical->GetName() << G4endl
-            << "     Replicated volume: " << this->GetName() << G4endl
-            << "     Existing 'sister': " << pMotherLogical->GetDaughter(0)->GetName();
+            << "     Replicated volume: " << this->GetName() << G4endl;
+    if (pMotherLogical->GetNoDaughters() > 1)
+    {
+      G4VPhysicalVolume* daughter0 = pMotherLogical->GetDaughter(0);
+      if (daughter0 != nullptr)
+      {
+        message << "     Existing 'sister': " << daughter0->GetName();
+      }
+      else
+      {
+        message << "     No existing 'sister' volume : " << daughter0;
+      }
+    }
     G4Exception("G4PVReplica::G4PVReplica()", "GeomVol0002", FatalException, message);
     return;
   }

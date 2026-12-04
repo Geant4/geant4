@@ -29,9 +29,9 @@
 
 #/scorer/species/addTimeToRecord 1 ps
 #/scorer/species/addTimeToRecord 10 ps
-#/scorer/species/addTimeToRecord 100 ps        
-#/scorer/species/addTimeToRecord 1 ns       
-#/scorer/species/addTimeToRecord 10 ns       
+#/scorer/species/addTimeToRecord 100 ps
+#/scorer/species/addTimeToRecord 1 ns
+#/scorer/species/addTimeToRecord 10 ns
 #/scorer/species/addTimeToRecord 100 ns
 #/scorer/species/addTimeToRecord 1 us
 
@@ -101,4 +101,3 @@
 
 /gun/energy 20000 keV
 /run/beamOn 10
-

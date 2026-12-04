@@ -6,4 +6,3 @@ Read("Oncura", "opt0");
 Read("Oncura", "opt4");
 gROOT->ProcessLine(".x compare_6711.C");
 }
-

@@ -52,7 +52,8 @@ RE05PrimaryGeneratorAction::RE05PrimaryGeneratorAction()
   : G4VUserPrimaryGeneratorAction(), fParticleGun(0), fMessenger(0), fUseHEPEvt(false)
 {
   G4AutoLock lock(&RE05PrimGenDestrMutex);
-  if (!fHEPEvt) {
+  if (!fHEPEvt)
+  {
     const char* filename = "pythia_event.data";
     fHEPEvt = new G4HEPEvtInterface(filename, 1);
   }
@@ -78,7 +79,8 @@ RE05PrimaryGeneratorAction::RE05PrimaryGeneratorAction()
 RE05PrimaryGeneratorAction::~RE05PrimaryGeneratorAction()
 {
   G4AutoLock lock(&RE05PrimGenDestrMutex);
-  if (fHEPEvt) {
+  if (fHEPEvt)
+  {
     delete fHEPEvt;
     fHEPEvt = 0;
   }
@@ -90,11 +92,13 @@ RE05PrimaryGeneratorAction::~RE05PrimaryGeneratorAction()
 
 void RE05PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  if (fUseHEPEvt) {
+  if (fUseHEPEvt)
+  {
     G4AutoLock lock(&RE05PrimGenMutex);
     fHEPEvt->GeneratePrimaryVertex(anEvent);
   }
-  else {
+  else
+  {
     fParticleGun->GeneratePrimaryVertex(anEvent);
   }
 }

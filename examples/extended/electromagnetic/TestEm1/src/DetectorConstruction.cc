@@ -176,7 +176,8 @@ void DetectorConstruction::DefineMaterials()
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
-  if (fPBox) {
+  if (fPBox)
+  {
     return fPBox;
   }
   fBox = new G4Box("Container",  // its name
@@ -217,13 +218,16 @@ void DetectorConstruction::SetMaterial(const G4String& materialChoice)
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fMaterial = pttoMaterial;
-    if (fLBox) {
+    if (fLBox)
+    {
       fLBox->SetMaterial(fMaterial);
     }
   }
-  else {
+  else
+  {
     G4cout << "\n--> warning from DetectorConstruction::SetMaterial : " << materialChoice
            << " not found" << G4endl;
   }
@@ -235,7 +239,8 @@ void DetectorConstruction::SetMaterial(const G4String& materialChoice)
 void DetectorConstruction::SetSize(G4double value)
 {
   fBoxSize = value;
-  if (fBox) {
+  if (fBox)
+  {
     fBox->SetXHalfLength(fBoxSize / 2);
     fBox->SetYHalfLength(fBoxSize / 2);
     fBox->SetZHalfLength(fBoxSize / 2);
@@ -246,7 +251,8 @@ void DetectorConstruction::SetSize(G4double value)
 
 void DetectorConstruction::ConstructSDandField()
 {
-  if (fFieldMessenger.Get() == 0) {
+  if (fFieldMessenger.Get() == 0)
+  {
     // Create global magnetic field messenger.
     // Uniform magnetic field is then created automatically if
     // the field value is not zero.

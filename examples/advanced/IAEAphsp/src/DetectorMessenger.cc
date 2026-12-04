@@ -24,29 +24,29 @@
 // ********************************************************************
 //
 
-#include "G4UIdirectory.hh"
-#include "G4UIcmdWithADoubleAndUnit.hh"
-
 #include "DetectorMessenger.hh"
+
 #include "DetectorConstruction.hh"
+
+#include "G4UIcmdWithADoubleAndUnit.hh"
+#include "G4UIdirectory.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-DetectorMessenger::DetectorMessenger(DetectorConstruction* geom)
-  : fGeom(geom)
+DetectorMessenger::DetectorMessenger(DetectorConstruction* geom) : fGeom(geom)
 {
   fGeomDir = new G4UIdirectory("/my_geom/");
   fGeomDir->SetGuidance("Commands to set the geometry");
 
-  fWorldXYCmd = new G4UIcmdWithADoubleAndUnit("/my_geom/worldXY",this);
+  fWorldXYCmd = new G4UIcmdWithADoubleAndUnit("/my_geom/worldXY", this);
   fWorldXYCmd->SetGuidance("Set XY half-length of the world volume.");
-  fWorldXYCmd->SetParameterName("worldXY",true);
+  fWorldXYCmd->SetParameterName("worldXY", true);
   fWorldXYCmd->SetUnitCategory("Length");
   fWorldXYCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  fWorldZCmd = new G4UIcmdWithADoubleAndUnit("/my_geom/worldZ",this);
+  fWorldZCmd = new G4UIcmdWithADoubleAndUnit("/my_geom/worldZ", this);
   fWorldZCmd->SetGuidance("Set Z half-length of the world volume.");
-  fWorldZCmd->SetParameterName("worldZ",true);
+  fWorldZCmd->SetParameterName("worldZ", true);
   fWorldZCmd->SetUnitCategory("Length");
   fWorldZCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
@@ -61,7 +61,6 @@ DetectorMessenger::~DetectorMessenger()
 }
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
   if (command == fWorldXYCmd)
@@ -71,6 +70,4 @@ void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
     fGeom->SetWorldZ(fWorldZCmd->GetNewDoubleValue(newValue));
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-

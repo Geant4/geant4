@@ -36,48 +36,43 @@
 // -------------------------------------------------------------------
 
 #include "XrayFluoEventAction.hh"
-#include "XrayFluoSensorHit.hh"
-#include "XrayFluoEventActionMessenger.hh"
-#include "XrayFluoDataSet.hh"
-#include "XrayFluoAnalysisManager.hh"
 
-#include "G4SystemOfUnits.hh"
+#include "XrayFluoAnalysisManager.hh"
+#include "XrayFluoDataSet.hh"
+#include "XrayFluoEventActionMessenger.hh"
+#include "XrayFluoSensorHit.hh"
+
 #include "G4Event.hh"
 #include "G4EventManager.hh"
 #include "G4HCofThisEvent.hh"
-#include "G4VHitsCollection.hh"
 #include "G4SDManager.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4UImanager.hh"
-#include "G4ios.hh"
 #include "G4UnitsTable.hh"
+#include "G4VHitsCollection.hh"
+#include "G4ios.hh"
 #include "Randomize.hh"
+
 #include <fstream>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 XrayFluoEventAction::XrayFluoEventAction(const XrayFluoDetectorConstruction* det)
-  :drawFlag("all"),
-   HPGeCollID(0),
-   eventMessenger(0),
-   printModulo(1),
-   detectorType(0)
+  : drawFlag("all"), HPGeCollID(0), eventMessenger(0), printModulo(1), detectorType(0)
 {
   eventMessenger = new XrayFluoEventActionMessenger(this);
-  
-  if (!(det->GetPhaseSpaceFlag()) ){
+
+  if (!(det->GetPhaseSpaceFlag()))
+  {
     detectorType = det->GetDetectorType();
-    HPGeCollID=-1;
+    HPGeCollID = -1;
   }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 XrayFluoEventAction::XrayFluoEventAction(const XrayFluoPlaneDetectorConstruction* det)
-  :drawFlag("all"),
-   HPGeCollID(-1),
-   eventMessenger(0),
-   printModulo(1),
-   detectorType(0)
+  : drawFlag("all"), HPGeCollID(-1), eventMessenger(0), printModulo(1), detectorType(0)
 {
   eventMessenger = new XrayFluoEventActionMessenger(this);
   detectorType = det->GetDetectorType();
@@ -86,11 +81,7 @@ XrayFluoEventAction::XrayFluoEventAction(const XrayFluoPlaneDetectorConstruction
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 XrayFluoEventAction::XrayFluoEventAction(const XrayFluoMercuryDetectorConstruction* det)
-  :drawFlag("all"),
-   HPGeCollID(-1),
-   eventMessenger(0),
-   printModulo(1),
-   detectorType(0)
+  : drawFlag("all"), HPGeCollID(-1), eventMessenger(0), printModulo(1), detectorType(0)
 {
   eventMessenger = new XrayFluoEventActionMessenger(this);
   detectorType = det->GetDetectorType();
@@ -100,73 +91,72 @@ XrayFluoEventAction::XrayFluoEventAction(const XrayFluoMercuryDetectorConstructi
 
 XrayFluoEventAction::~XrayFluoEventAction()
 {
-   delete eventMessenger;
-   eventMessenger = 0;
+  delete eventMessenger;
+  eventMessenger = 0;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void XrayFluoEventAction::BeginOfEventAction(const G4Event* evt)
 {
-
-  G4int eventNumber = (evt->GetEventID())+1;
-  if ( eventNumber == 1){
-
-  G4cout << "# = 100000 events" << G4endl;
-  G4cout << "1--------+---------+---------+---------+---------5e6"<<G4endl;
+  G4int eventNumber = (evt->GetEventID()) + 1;
+  if (eventNumber == 1)
+  {
+    G4cout << "# = 100000 events" << G4endl;
+    G4cout << "1--------+---------+---------+---------+---------5e6" << G4endl;
   }
 
-  if ( ((eventNumber) % 100000) == 0 )  {
-
-    if ( eventNumber % (G4int)5e6 != 0 ) G4cout << "#" << std::flush;
-    else G4cout << "#"<< G4endl;   
+  if (((eventNumber) % 100000) == 0)
+  {
+    if (eventNumber % (G4int)5e6 != 0)
+      G4cout << "#" << std::flush;
+    else
+      G4cout << "#" << G4endl;
   }
 
-  if (HPGeCollID==-1)    
-    {
-      G4SDManager * SDman = G4SDManager::GetSDMpointer();
-      HPGeCollID = SDman->GetCollectionID("HPGeCollection");
-      //the pointer points to the ID number of the sensitive detector
-    }
+  if (HPGeCollID == -1)
+  {
+    G4SDManager* SDman = G4SDManager::GetSDMpointer();
+    HPGeCollID = SDman->GetCollectionID("HPGeCollection");
+    // the pointer points to the ID number of the sensitive detector
+  }
 }
-  
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void XrayFluoEventAction::EndOfEventAction(const G4Event* evt)
 {
-  if (detectorType) {
-    
+  if (detectorType)
+  {
     // extracted from hits, compute the total energy deposit (and total charged
-    // track length) 
+    // track length)
     G4HCofThisEvent* HCE = evt->GetHCofThisEvent();
-    
+
     XrayFluoSensorHitsCollection* HPGeHC = 0;
     G4int n_hit = 0;
-    G4double totEnergy=0., energyD=0.;
-    
-    if (HCE) HPGeHC = 
-      (XrayFluoSensorHitsCollection*)(HCE->GetHC(HPGeCollID));
+    G4double totEnergy = 0., energyD = 0.;
 
-    if(HPGeHC)            
+    if (HCE) HPGeHC = (XrayFluoSensorHitsCollection*)(HCE->GetHC(HPGeCollID));
+
+    if (HPGeHC)
+    {
+      n_hit = HPGeHC->entries();
+
+      for (G4int i = 0; i < n_hit; i++)
       {
-	n_hit = HPGeHC->entries();
-    
-	for (G4int i=0;i<n_hit;i++)
-	  {
-	    totEnergy += (*HPGeHC)[i]->GetEdepTot(); 
-	    energyD = detectorType->ResponseFunction(totEnergy);	    
-	    XrayFluoAnalysisManager* analysis = XrayFluoAnalysisManager::getInstance();
-	    analysis->analyseEnergyDep(energyD);
-	  }
+        totEnergy += (*HPGeHC)[i]->GetEdepTot();
+        energyD = detectorType->ResponseFunction(totEnergy);
+        XrayFluoAnalysisManager* analysis = XrayFluoAnalysisManager::getInstance();
+        analysis->analyseEnergyDep(energyD);
       }
-  }  
+    }
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-
 G4double XrayFluoEventAction::RandomCut(G4double energy)
-  
+
 {
   G4double efficiency = 1.;
   G4double F = 0.15;
@@ -174,17 +164,17 @@ G4double XrayFluoEventAction::RandomCut(G4double energy)
   G4double deltaE = 220 * eV;
   G4double EdepDetect = 0.;
 
-  G4double  Random = G4UniformRand(); 
+  G4double Random = G4UniformRand();
 
-  if ( Random<efficiency )
-    {
-      G4double sigma = std::sqrt(F*epsilon*energy+std::pow(deltaE/2355,2));      
-      EdepDetect = G4RandGauss::shoot(energy, sigma );
-      
-    }
-  else {EdepDetect = 0.;}
+  if (Random < efficiency)
+  {
+    G4double sigma = std::sqrt(F * epsilon * energy + std::pow(deltaE / 2355, 2));
+    EdepDetect = G4RandGauss::shoot(energy, sigma);
+  }
+  else
+  {
+    EdepDetect = 0.;
+  }
 
-  return   EdepDetect;  
+  return EdepDetect;
 }
-
-

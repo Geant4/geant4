@@ -46,15 +46,15 @@ RE01TrackerParametrisation::~RE01TrackerParametrisation()
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-void RE01TrackerParametrisation ::ComputeTransformation(const G4int,
-                                                        G4VPhysicalVolume* physVol) const
+void RE01TrackerParametrisation::ComputeTransformation(const G4int,
+                                                       G4VPhysicalVolume* physVol) const
 {
   G4ThreeVector origin;
   physVol->SetTranslation(origin);
 }
 
-void RE01TrackerParametrisation ::ComputeDimensions(G4Tubs& trackerLayer, const G4int copyNo,
-                                                    const G4VPhysicalVolume*) const
+void RE01TrackerParametrisation::ComputeDimensions(G4Tubs& trackerLayer, const G4int copyNo,
+                                                   const G4VPhysicalVolume*) const
 {
   trackerLayer.SetInnerRadius(fTracker_radius[copyNo]);
   trackerLayer.SetOuterRadius(fTracker_radius[copyNo] + fTracker_thick);

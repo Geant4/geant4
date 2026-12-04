@@ -84,7 +84,7 @@
 
 // clang-format off
 
-const G4double G4SandiaTable::fSandiaTable[981][5] = 
+const G4double G4SandiaTable::fSandiaTable[981][5] =
 {
 
 
@@ -1400,7 +1400,7 @@ const G4double G4SandiaTable::fSandiaTable[981][5] =
 // of energy interval in which Sandia coeeficients are parametrized for each
 // element.
 
-static const G4int fNbOfIntervals [101] = 
+static const G4int fNbOfIntervals [101] =
 {
 
       0,  // nonexisting 'zero' element
@@ -1441,14 +1441,14 @@ static const G4int fNbOfIntervals [101] =
 //   Am,    Cm,    Bk,    Cf,    Es,    Fm                             (100)
      11,    11,    11,    11,    12,    12
 
-};    
+};
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.... ....oooOO0OOooo....
 
 // The ration of atomic number to atomic mass for first 100 elements
 // (which assumes A in amu/atom or in g/mole)
 
-static const G4double fZtoAratio[101] = 
+static const G4double fZtoAratio[101] =
 {
 
       0,  // nonexisting 'zero' element
@@ -1489,7 +1489,7 @@ static const G4double fZtoAratio[101] =
 //   Am,     Cm,     Bk,     Cf,     Es,     Fm                                (100)
  0.3909, 0.3887, 0.3927, 0.3904, 0.3929, 0.3891
 
-};     
+};
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.... ....oooOO0OOooo....
 
@@ -1503,7 +1503,7 @@ static const G4double fZtoAratio[101] =
 // energy necessary to remove to infinity one electron from an atom of the
 // element.
 
-															
+
 static const G4double fIonizationPotentials[101] =
 {
      0,  // nonexisting 'zero' element
@@ -1546,7 +1546,7 @@ static const G4double fIonizationPotentials[101] =
 
 };     // ............... end of fIonizationPotentials array
 
-static const G4double fH2OlowerI1[23][5] = 
+static const G4double fH2OlowerI1[23][5] =
 {
 
   { 1.993334e-09,	1.864182e-09,	8.181011e-18,	-4.963267e-26,	5.482299e-35 },

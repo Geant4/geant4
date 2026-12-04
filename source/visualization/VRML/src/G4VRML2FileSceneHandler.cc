@@ -72,7 +72,6 @@ const int DEFAULT_MAX_WRL_FILE_NUM = 100;
 
 G4VRML2FileSceneHandler::G4VRML2FileSceneHandler(G4VRML2File& system, const G4String& name)
   : G4VSceneHandler(system, fSceneIdCount++, name),
-    fSystem(system),
     fFlagDestOpen(false),
     fPVPickable(false),
     fDest()

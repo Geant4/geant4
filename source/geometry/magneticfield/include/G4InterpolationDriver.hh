@@ -213,11 +213,6 @@ class G4InterpolationDriver : public G4RKIntegrationDriver<T>
     G4int fMaxTrials = 100;  // Constant
     G4int fTotalStepsForTrack = 0;
 
-    /** Statistics. */
-    G4int fTotalNoTrials = 0;
-    G4int fNoCalls = 0;
-    G4int fmaxTrials = 0;
-
     using Base = G4RKIntegrationDriver<T>;
 };
 

@@ -33,11 +33,12 @@
 // Code developed by:
 //  S.Guatelli
 //
-#ifndef BrachyFactoryI_h
-#define BrachyFactoryI_h 1
+#ifndef BRACHYFACTORYI_H
+#define BRACHYFACTORYI_H
 
 #include "BrachyDetectorConstructionI.hh"
 #include "BrachyFactory.hh"
+
 #include "G4RunManager.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"
 
@@ -47,18 +48,18 @@ class G4ParticleGun;
 class G4Run;
 class G4Event;
 
-// This class manages the creation of Bebig Isoseed I-125 source 
+// This class manages the creation of Bebig Isoseed I-125 source
 // used in interstitial brachytherapy ...
-class BrachyFactoryI:public BrachyFactory
+class BrachyFactoryI : public BrachyFactory
 {
-public:
-  explicit BrachyFactoryI();
- ~BrachyFactoryI();
+  public:
+    explicit BrachyFactoryI();
+    ~BrachyFactoryI();
 
-  void CreateSource(G4VPhysicalVolume*)override;
-  void CleanSource() override;
+    void CreateSource(G4VPhysicalVolume*) override;
+    void CleanSource() override;
 
-private:
-  BrachyDetectorConstructionI* fIodineSource;
+  private:
+    BrachyDetectorConstructionI* fIodineSource;
 };
 #endif

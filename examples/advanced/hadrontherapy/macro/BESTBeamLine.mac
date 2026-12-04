@@ -1,7 +1,7 @@
 ##############################
 ####### BEST BEAM LINE #######
 ##############################
-# Set of the verboses 
+# Set of the verboses
 #
 /control/verbose 1
 /tracking/verbose 0
@@ -48,8 +48,8 @@
 #
 
 /gps/ang/rot1 0 0 1
-/gps/ang/rot2 0 1 0 
-/gps/ang/type beam1d 
+/gps/ang/rot2 0 1 0
+/gps/ang/type beam1d
 /gps/ang/sigma_r 0.16 deg
 
 
@@ -66,10 +66,10 @@
 /beamLine/BESTFinalCollimator/halfInnerRad 12.5 mm
 
 ##########################
-# Set here the cut and the step max for the tracking. 
+# Set here the cut and the step max for the tracking.
 # Suggested values of cut and step:
 # Set cuts OUTSIDE the detector
-# 
+#
 /run/setCut 1 m
 
 
@@ -78,10 +78,10 @@
 #
 /run/setCutForRegion DetectorLog 0.05 mm
 
-/Step/waterPhantomStepMax 1 mm 
+/Step/waterPhantomStepMax 1 mm
 
 #########################
-############################################################################################################################## 
+##############################################################################################################################
 # 							 DETECTOR DESCRIPTION
 ###################################################
 # USE THE FOLLOWING FOUR LINES FOR DEFINITION OF PHANTOM
@@ -108,7 +108,7 @@
 /changePhantom/update
 
 
-# Visualisation 
+# Visualisation
 #
 #/vis/scene/create
 #/vis/open OGL
@@ -126,7 +126,7 @@
 #########################
 # Display the event number
 # during the run
-# 
+#
 /event/printEventNumber 1
 /run/printProgress 1000
 

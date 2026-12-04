@@ -40,8 +40,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef DetectorMessenger_h
-#define DetectorMessenger_h 1
+#ifndef DETECTORMESSENGER_H
+#define DETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

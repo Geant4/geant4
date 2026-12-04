@@ -37,10 +37,14 @@
 //
 // Factory of brachytherapic sources
 //
-#include"BrachyFactory.hh"
+#include "BrachyFactory.hh"
 
 BrachyFactory::BrachyFactory()
-{;}
+{
+  ;
+}
 
 BrachyFactory::~BrachyFactory()
-{;}
+{
+  ;
+}

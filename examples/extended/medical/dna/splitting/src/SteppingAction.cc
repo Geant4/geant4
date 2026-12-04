@@ -55,7 +55,8 @@ SteppingAction::~SteppingAction() {}
 
 void SteppingAction::UserSteppingAction(const G4Step* theStep)
 {
-  if (theStep->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName() != "Transportation") {
+  if (theStep->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName() != "Transportation")
+  {
     // Get if hit was an ionization and get energy deposit
     //
     G4double edepStep = theStep->GetTotalEnergyDeposit() / eV;
@@ -65,11 +66,13 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
                                 ->GetLogicalVolume()
                                 ->GetRegion();
 
-    if (edepStep > 0. && (fRegion == currentRegion)) {
+    if (edepStep > 0. && (fRegion == currentRegion))
+    {
       const G4String processName =
         theStep->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName();
 
-      if ("Wrappede-_G4DNAIonisation" == processName || "e-_G4DNAIonisation" == processName) {
+      if ("Wrappede-_G4DNAIonisation" == processName || "e-_G4DNAIonisation" == processName)
+      {
         // Get the flag/label
         UserTrackInformation* trackInformation =
           (UserTrackInformation*)(theStep->GetTrack()->GetUserInformation());

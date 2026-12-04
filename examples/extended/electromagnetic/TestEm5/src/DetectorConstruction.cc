@@ -32,7 +32,6 @@
 
 #include "G4AutoDelete.hh"
 #include "G4Box.hh"
-#include "G4GeometryManager.hh"
 #include "G4GlobalMagFieldMessenger.hh"
 #include "G4LogicalVolume.hh"
 #include "G4LogicalVolumeStore.hh"
@@ -230,9 +229,12 @@ void DetectorConstruction::ComputeGeomParameters()
   fXendAbs = fXposAbs + 0.5 * fAbsorberThickness;
 
   G4double xmax = std::max(std::abs(fXstartAbs), std::abs(fXendAbs));
-  fWorldSizeX = 2.4 * xmax;
-  fWorldSizeYZ = 1.2 * fAbsorberSizeYZ;
-  if (nullptr != fPhysiWorld) {
+  // Retain explicit world dimensions, while keeping the absorber inside.
+  fWorldSizeX = fWorldSizeXSet ? std::max(fWorldSizeX, 2.4 * xmax) : 2.4 * xmax;
+  fWorldSizeYZ =
+    fWorldSizeYZSet ? std::max(fWorldSizeYZ, 1.2 * fAbsorberSizeYZ) : 1.2 * fAbsorberSizeYZ;
+  if (nullptr != fPhysiWorld)
+  {
     ChangeGeometry();
   }
 }
@@ -241,7 +243,8 @@ void DetectorConstruction::ComputeGeomParameters()
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
-  if (nullptr != fPhysiWorld) {
+  if (nullptr != fPhysiWorld)
+  {
     return fPhysiWorld;
   }
   // World
@@ -310,9 +313,11 @@ void DetectorConstruction::SetAbsorberMaterial(const G4String& materialChoice)
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial && fAbsorberMaterial != pttoMaterial) {
+  if (pttoMaterial && fAbsorberMaterial != pttoMaterial)
+  {
     fAbsorberMaterial = pttoMaterial;
-    if (fLogicAbsorber) {
+    if (fLogicAbsorber)
+    {
       fLogicAbsorber->SetMaterial(fAbsorberMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -326,9 +331,11 @@ void DetectorConstruction::SetWorldMaterial(const G4String& materialChoice)
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial && fWorldMaterial != pttoMaterial) {
+  if (pttoMaterial && fWorldMaterial != pttoMaterial)
+  {
     fWorldMaterial = pttoMaterial;
-    if (fLogicWorld) {
+    if (fLogicWorld)
+    {
       fLogicWorld->SetMaterial(fWorldMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -356,6 +363,7 @@ void DetectorConstruction::SetAbsorberSizeYZ(G4double val)
 void DetectorConstruction::SetWorldSizeX(G4double val)
 {
   fWorldSizeX = val;
+  fWorldSizeXSet = true;
   ComputeGeomParameters();
 }
 
@@ -364,6 +372,7 @@ void DetectorConstruction::SetWorldSizeX(G4double val)
 void DetectorConstruction::SetWorldSizeYZ(G4double val)
 {
   fWorldSizeYZ = val;
+  fWorldSizeYZSet = true;
   ComputeGeomParameters();
 }
 
@@ -379,7 +388,8 @@ void DetectorConstruction::SetAbsorberXpos(G4double val)
 
 void DetectorConstruction::ConstructSDandField()
 {
-  if (fFieldMessenger.Get() == 0) {
+  if (fFieldMessenger.Get() == 0)
+  {
     // Create global magnetic field messenger.
     // Uniform magnetic field is then created automatically if
     // the field value is not zero.
@@ -402,6 +412,8 @@ void DetectorConstruction::ChangeGeometry()
   fSolidAbsorber->SetXHalfLength(fAbsorberThickness * 0.5);
   fSolidAbsorber->SetYHalfLength(fAbsorberSizeYZ * 0.5);
   fSolidAbsorber->SetZHalfLength(fAbsorberSizeYZ * 0.5);
+  fPhysiAbsorber->SetTranslation(G4ThreeVector(fXposAbs, 0., 0.));
+  G4RunManager::GetRunManager()->GeometryHasBeenModified();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

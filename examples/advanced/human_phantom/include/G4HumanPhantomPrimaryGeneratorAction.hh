@@ -26,11 +26,12 @@
 // Previous authors: G. Guerrieri, S. Guatelli and M. G. Pia, INFN Genova, Italy
 // Authors (since 2007): S. Guatelli,University of Wollongong, Australia
 //
-#ifndef G4HumanPhantomPrimaryGeneratorAction_h
-#define G4HumanPhantomPrimaryGeneratorAction_h 1
+#ifndef G4HUMANPHANTOMPRIMARYGENERATORACTION_H
+#define G4HUMANPHANTOMPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
+
 #include <vector>
 
 class G4GeneralParticleSource;
@@ -49,5 +50,3 @@ class G4HumanPhantomPrimaryGeneratorAction : public G4VUserPrimaryGeneratorActio
     G4GeneralParticleSource* particleGun;
 };
 #endif
-
-

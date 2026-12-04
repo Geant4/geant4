@@ -36,8 +36,8 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef PurgMagEventAction_h
-#define PurgMagEventAction_h 1
+#ifndef PURGMAGEVENTACTION_H
+#define PURGMAGEVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
@@ -47,21 +47,18 @@
 class PurgMagEventAction : public G4UserEventAction
 {
   public:
-  
     PurgMagEventAction();
-   ~PurgMagEventAction();
+    ~PurgMagEventAction();
 
     void BeginOfEventAction(const G4Event*);
-    void   EndOfEventAction(const G4Event*);
-    
-    void SetDrawFlag   (G4String val)  {drawFlag    = val;};
-    void SetPrintModulo(G4int    val)  {printModulo = val;};
-        
+    void EndOfEventAction(const G4Event*);
+
+    void SetDrawFlag(G4String val) { drawFlag = val; };
+    void SetPrintModulo(G4int val) { printModulo = val; };
+
   private:
-    G4String                 drawFlag;
-    G4int                    printModulo;         
+    G4String drawFlag;
+    G4int printModulo;
 };
 
 #endif
-
-    

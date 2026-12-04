@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,53 +46,44 @@
 
 #include "CexmcEnergyDepositInLeftRightSet.hh"
 
-class  CexmcSetup;
+class CexmcSetup;
 
-
-class  CexmcEnergyDepositInCalorimeter : public CexmcEnergyDepositInLeftRightSet
+class CexmcEnergyDepositInCalorimeter : public CexmcEnergyDepositInLeftRightSet
 {
-    public:
-        CexmcEnergyDepositInCalorimeter( const G4String &  name,
-                                         const CexmcSetup *  setup );
+  public:
+    CexmcEnergyDepositInCalorimeter(const G4String& name, const CexmcSetup* setup);
 
-    public:
-        void   PrintAll( void );
+  public:
+    void PrintAll(void);
 
-    protected:
-        G4int  GetIndex( G4Step *  step );
+  protected:
+    G4int GetIndex(G4Step* step);
 
-    public:
-        static G4int  GetRow( G4int  index );
+  public:
+    static G4int GetRow(G4int index);
 
-        static G4int  GetColumn( G4int  index );
+    static G4int GetColumn(G4int index);
 
-        static G4int  GetCopyDepth1BitsOffset( void );
+    static G4int GetCopyDepth1BitsOffset(void);
 
-    protected:
-        static const G4int  copyDepth1BitsOffset = 8;
+  protected:
+    static const G4int copyDepth1BitsOffset = 8;
 };
 
-
-inline G4int  CexmcEnergyDepositInCalorimeter::GetRow( G4int  index )
+inline G4int CexmcEnergyDepositInCalorimeter::GetRow(G4int index)
 {
-    index &= ( ( 1 << ( leftRightBitsOffset - 1 ) ) |
-                          ( ( 1 << ( leftRightBitsOffset - 1 ) ) - 1 ) );
-    return index >> copyDepth1BitsOffset;
+  index &= ((1 << (leftRightBitsOffset - 1)) | ((1 << (leftRightBitsOffset - 1)) - 1));
+  return index >> copyDepth1BitsOffset;
 }
 
-
-inline G4int  CexmcEnergyDepositInCalorimeter::GetColumn( G4int  index )
+inline G4int CexmcEnergyDepositInCalorimeter::GetColumn(G4int index)
 {
-    return index & ( ( 1 << ( copyDepth1BitsOffset - 1 ) ) |
-                              ( ( 1 << ( copyDepth1BitsOffset - 1 ) ) - 1 ) );
+  return index & ((1 << (copyDepth1BitsOffset - 1)) | ((1 << (copyDepth1BitsOffset - 1)) - 1));
 }
 
-
-inline G4int  CexmcEnergyDepositInCalorimeter::GetCopyDepth1BitsOffset( void )
+inline G4int CexmcEnergyDepositInCalorimeter::GetCopyDepth1BitsOffset(void)
 {
-    return copyDepth1BitsOffset;
+  return copyDepth1BitsOffset;
 }
-
 
 #endif
-

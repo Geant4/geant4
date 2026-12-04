@@ -35,66 +35,62 @@
 // This implies that all hit objects created for a given shower
 // have the same value for
 // - Entry (= local coordinates of the entrance point of the particle
-//            in the unit where the shower starts) 
+//            in the unit where the shower starts)
 // - the TrackID (= Identification number of the incident particle)
 // - the IncidentEnergy (= energy of that particle)
 //
 ///////////////////////////////////////////////////////////////////////////////
 
-#ifndef CCalHit_h
-#define CCalHit_h 1
+#ifndef CCALHIT_H
+#define CCALHIT_H
 
-#include <iostream>
-#include <CLHEP/Vector/ThreeVector.h>
 #include "globals.hh"
 
+#include <CLHEP/Vector/ThreeVector.h>
+#include <iostream>
 
-class CCalHit {
+class CCalHit
+{
+    friend std::ostream& operator<<(std::ostream&, const CCalHit&);
 
-  friend std::ostream& operator<< (std::ostream&, const CCalHit&);
-  
-public:
-  
-  CCalHit();
-  ~CCalHit();
-  CCalHit(const CCalHit &right);
-  const CCalHit& operator=(const CCalHit &right);
-  G4bool operator==(const CCalHit &){return false;}
-  
-  void print();
-  
-public:
-  
-  CLHEP::Hep3Vector   getEntry() const;
-  void         setEntry(CLHEP::Hep3Vector xyz);
-  
-  G4double     getIncidentEnergy() const;
-  void         setIncidentEnergy (G4double e);
-  
-  G4int        getTrackID() const;
-  void         setTrackID (G4int i);
-  
-  unsigned int getUnitID() const;
-  void         setUnitID (unsigned int i);
-  
-  G4double       getTimeSlice() const;     
-  void         setTimeSlice(G4double d);
-  G4int          getTimeSliceID() const;     
-  
-  G4double     getEnergyDeposit() const;
-  void         setEnergyDeposit(const G4double e);
-  void         addEnergyDeposit(const CCalHit& aHit);
-  void         addEnergyDeposit(const G4double e);
-  
-private:
-  
-  CLHEP::Hep3Vector   entry;        // Entry point
-  G4double       theIncidentEnergy; // Energy of the primary particle
-  G4int          theTrackID;        // Identification number of the primary particle
-  unsigned int theUnitID;           // Calorimeter Unit Number
-  G4double       theTimeSlice;      // Time Slice Identification
-  G4double       theEnergyDeposit;  // Cumulated Energy deposit
+  public:
+    CCalHit();
+    ~CCalHit();
+    CCalHit(const CCalHit& right);
+    const CCalHit& operator=(const CCalHit& right);
+    G4bool operator==(const CCalHit&) { return false; }
 
+    void print();
+
+  public:
+    CLHEP::Hep3Vector getEntry() const;
+    void setEntry(CLHEP::Hep3Vector xyz);
+
+    G4double getIncidentEnergy() const;
+    void setIncidentEnergy(G4double e);
+
+    G4int getTrackID() const;
+    void setTrackID(G4int i);
+
+    unsigned int getUnitID() const;
+    void setUnitID(unsigned int i);
+
+    G4double getTimeSlice() const;
+    void setTimeSlice(G4double d);
+    G4int getTimeSliceID() const;
+
+    G4double getEnergyDeposit() const;
+    void setEnergyDeposit(const G4double e);
+    void addEnergyDeposit(const CCalHit& aHit);
+    void addEnergyDeposit(const G4double e);
+
+  private:
+    CLHEP::Hep3Vector entry;  // Entry point
+    G4double theIncidentEnergy;  // Energy of the primary particle
+    G4int theTrackID;  // Identification number of the primary particle
+    unsigned int theUnitID;  // Calorimeter Unit Number
+    G4double theTimeSlice;  // Time Slice Identification
+    G4double theEnergyDeposit;  // Cumulated Energy deposit
 };
 
 #endif

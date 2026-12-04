@@ -26,14 +26,13 @@
 /// \file PhysicsListMessenger.hh
 /// \brief Definition of the PhysicsListMessenger class
 
-#ifndef PhysicsListMessenger_h
-#define PhysicsListMessenger_h 1
+#ifndef PHYSICSLISTMESSENGER_H
+#define PHYSICSLISTMESSENGER_H
 
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
 #include "G4UImessenger.hh"
 #include "globals.hh"
-
 
 class PhysicsList;
 class G4UIdirectory;

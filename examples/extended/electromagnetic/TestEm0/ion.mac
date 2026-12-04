@@ -16,5 +16,5 @@
 /gun/particle ion
 /gun/ion 3 7
 /gun/energy 20 MeV
-/run/beamOn 
+/run/beamOn
 #

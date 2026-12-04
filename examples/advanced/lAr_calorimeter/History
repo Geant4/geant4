@@ -21,7 +21,7 @@ be used as a substitute for writing good git commit messages!
 
 21.10.2021 - S. Guatelli (lar_calorimeter-V10-07-03)
              Migration to G4RunManagerFactory.
-             
+
 07.10.2021 - I. Hrivnacova (lar_calorimeter-V10-07-02)
              Migration to new G4AnalysisManager.hh header;
              define the default output file type (root),
@@ -178,4 +178,3 @@ be used as a substitute for writing good git commit messages!
 
 30.09.2002 - A.Howard
              Created. First version.
-

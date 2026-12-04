@@ -43,23 +43,24 @@
 
 #pragma once
 
-#include <G4String.hh>
-#include <vector>
-#include <map>
 #include "G4Types.hh"
+
+#include <G4String.hh>
+#include <map>
+#include <vector>
 class G4VHit;
 
 class Event
 {
- public:
-  Event()          = default;
-  virtual ~Event() = default;
-  inline void SetEventNr(G4int i) { fEvtNum = i; }
-  inline G4int GetEventNumber() const { return fEvtNum; }
-  inline std::map<G4String, std::vector<G4VHit*>>* GetHCMap() { return &hcmap; }
-  void Reset();
+  public:
+    Event() = default;
+    virtual ~Event() = default;
+    inline void SetEventNr(G4int i) { fEvtNum = i; }
+    inline G4int GetEventNumber() const { return fEvtNum; }
+    inline std::map<G4String, std::vector<G4VHit*>>* GetHCMap() { return &hcmap; }
+    void Reset();
 
- private:
-  G4int fEvtNum{ 0 };
-  std::map<G4String, std::vector<G4VHit*>> hcmap;  // map of Hit Collections
+  private:
+    G4int fEvtNum{0};
+    std::map<G4String, std::vector<G4VHit*>> hcmap;  // map of Hit Collections
 };

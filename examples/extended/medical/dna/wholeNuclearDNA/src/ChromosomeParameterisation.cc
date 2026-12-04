@@ -59,7 +59,8 @@ ChromosomeParameterisation::ChromosomeParameterisation(const char* filename)
   fPositions.reserve(100);
   fRotations.reserve(100);
 
-  while (!f.eof()) {
+  while (!f.eof())
+  {
     double x, y, z, rot;
     f >> x >> y >> z >> rot;
     fPositions.push_back(new G4ThreeVector(x * nanometer, y * nanometer, z * nanometer));

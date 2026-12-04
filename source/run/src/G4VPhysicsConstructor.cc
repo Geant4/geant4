@@ -32,8 +32,6 @@
 
 #include "G4PhysicsBuilderInterface.hh"
 
-#include <algorithm>
-
 // This field helps to use the class G4VPCManager
 //
 G4VPCManager G4VPhysicsConstructor::subInstanceManager;
@@ -42,7 +40,21 @@ G4VPCManager G4VPhysicsConstructor::subInstanceManager;
 void G4VPCData::initialize()
 {
   _aParticleIterator = G4ParticleTable::GetParticleTable()->GetIterator();
-  _builders = new PhysicsBuilders_V;
+  _builders = nullptr;
+}
+
+// --------------------------------------------------------------------
+void G4VPCData::clear()
+{
+  if (_builders != nullptr)
+  {
+    for (auto* builder : *_builders)
+    {
+      delete builder;
+    }
+    delete _builders;
+    _builders = nullptr;
+  }
 }
 
 // --------------------------------------------------------------------
@@ -77,30 +89,20 @@ G4ParticleTable::G4PTblDicIterator* G4VPhysicsConstructor::GetParticleIterator()
 // --------------------------------------------------------------------
 G4VPhysicsConstructor::PhysicsBuilder_V G4VPhysicsConstructor::GetBuilders() const
 {
-  const auto& tls = *((subInstanceManager.offset[g4vpcInstanceID])._builders);
-  PhysicsBuilder_V copy(tls.size());
-  G4int i = 0;
-  for (const auto& el : tls)
-  {
-    copy[i++] = el;
-  }
-  return copy;
+  const auto* builders = (subInstanceManager.offset[g4vpcInstanceID])._builders;
+  return builders != nullptr ? *builders : PhysicsBuilder_V{};
 }
 
 // --------------------------------------------------------------------
 void G4VPhysicsConstructor::AddBuilder(G4PhysicsBuilderInterface* bld)
 {
-  (subInstanceManager.offset[g4vpcInstanceID])._builders->push_back(bld);
+  auto*& builders = (subInstanceManager.offset[g4vpcInstanceID])._builders;
+  if (builders == nullptr) builders = new PhysicsBuilder_V;
+  builders->push_back(bld);
 }
 
 // --------------------------------------------------------------------
 void G4VPhysicsConstructor::TerminateWorker()
 {
-  if (subInstanceManager.offset[g4vpcInstanceID]._builders != nullptr)
-  {
-    std::for_each(subInstanceManager.offset[g4vpcInstanceID]._builders->begin(),
-                  subInstanceManager.offset[g4vpcInstanceID]._builders->end(),
-                  [](PhysicsBuilder_V::value_type bld) { delete bld; });
-    subInstanceManager.offset[g4vpcInstanceID]._builders->clear();
-  }
+  subInstanceManager.offset[g4vpcInstanceID].clear();
 }

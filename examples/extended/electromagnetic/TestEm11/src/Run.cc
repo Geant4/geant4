@@ -44,13 +44,15 @@
 
 Run::Run(DetectorConstruction* detector) : fDetector(detector)
 {
-  for (G4int i = 0; i < 3; ++i) {
+  for (G4int i = 0; i < 3; ++i)
+  {
     fStatus[i] = 0;
     fTotEdep[i] = fEleak[i] = fEtotal[i] = 0.;
   }
   fTotEdep[1] = fEleak[1] = fEtotal[1] = joule;
 
-  for (G4int i = 0; i < kMaxAbsor; ++i) {
+  for (G4int i = 0; i < kMaxAbsor; ++i)
+  {
     fEdeposit[i] = 0.;
     fEmin[i] = joule;
     fEmax[i] = 0.;
@@ -71,7 +73,8 @@ void Run::SetPrimary(G4ParticleDefinition* particle, G4double energy)
 
 void Run::AddEdep(G4int i, G4double e)
 {
-  if (e > 0.) {
+  if (e > 0.)
+  {
     fEdeposit[i] += e;
     if (e < fEmin[i]) fEmin[i] = e;
     if (e > fEmax[i]) fEmax[i] = e;
@@ -82,7 +85,8 @@ void Run::AddEdep(G4int i, G4double e)
 
 void Run::AddTotEdep(G4double e)
 {
-  if (e > 0.) {
+  if (e > 0.)
+  {
     fTotEdep[0] += e;
     if (e < fTotEdep[1]) fTotEdep[1] = e;
     if (e > fTotEdep[2]) fTotEdep[2] = e;
@@ -93,7 +97,8 @@ void Run::AddTotEdep(G4double e)
 
 void Run::AddEleak(G4double e)
 {
-  if (e > 0.) {
+  if (e > 0.)
+  {
     fEleak[0] += e;
     if (e < fEleak[1]) fEleak[1] = e;
     if (e > fEleak[2]) fEleak[2] = e;
@@ -104,7 +109,8 @@ void Run::AddEleak(G4double e)
 
 void Run::AddEtotal(G4double e)
 {
-  if (e > 0.) {
+  if (e > 0.)
+  {
     fEtotal[0] += e;
     if (e < fEtotal[1]) fEtotal[1] = e;
     if (e > fEtotal[2]) fEtotal[2] = e;
@@ -193,7 +199,8 @@ void Run::Merge(const G4Run* run)
   fStepSize2 += localRun->fStepSize2;
 
   G4int nbOfAbsor = fDetector->GetNbOfAbsor();
-  for (G4int i = 1; i <= nbOfAbsor; ++i) {
+  for (G4int i = 1; i <= nbOfAbsor; ++i)
+  {
     fEdeposit[i] += localRun->fEdeposit[i];
     fCsdaRange[i] = localRun->fCsdaRange[i];
     fXfrontNorm[i] = localRun->fXfrontNorm[i];
@@ -249,7 +256,8 @@ void Run::EndOfRun()
   G4cout << "\n ======================== run summary =====================\n";
   G4cout << "\n The run is " << numberOfEvent << " " << partName << " of "
          << G4BestUnit(fEkin, "Energy") << " through " << nbOfAbsor << " absorbers: \n";
-  for (G4int i = 1; i <= nbOfAbsor; i++) {
+  for (G4int i = 1; i <= nbOfAbsor; i++)
+  {
     G4Material* material = fDetector->GetAbsorMaterial(i);
     G4double thickness = fDetector->GetAbsorThickness(i);
     G4double density = material->GetDensity();
@@ -258,7 +266,8 @@ void Run::EndOfRun()
            << G4endl;
   }
 
-  if (numberOfEvent == 0) {
+  if (numberOfEvent == 0)
+  {
     G4cout.setf(mode, std::ios::floatfield);
     G4cout.precision(prec);
     return;
@@ -269,7 +278,8 @@ void Run::EndOfRun()
 
   // Edep in absorbers
   //
-  for (G4int i = 1; i <= nbOfAbsor; i++) {
+  for (G4int i = 1; i <= nbOfAbsor; i++)
+  {
     fEdeposit[i] /= numberOfEvent;
 
     G4cout << "\n Edep in absorber " << i << " = " << G4BestUnit(fEdeposit[i], "Energy") << "\t("
@@ -277,7 +287,8 @@ void Run::EndOfRun()
   }
   G4cout << G4endl;
 
-  if (nbOfAbsor > 1) {
+  if (nbOfAbsor > 1)
+  {
     fTotEdep[0] /= numberOfEvent;
     G4cout << "\n Edep in all absorbers = " << G4BestUnit(fTotEdep[0], "Energy") << "\t("
            << G4BestUnit(fTotEdep[1], "Energy") << "-->" << G4BestUnit(fTotEdep[2], "Energy") << ")"
@@ -315,7 +326,8 @@ void Run::EndOfRun()
   // compare with csda range
   //
   G4int NbOfAbsor = fDetector->GetNbOfAbsor();
-  if (NbOfAbsor == 1) {
+  if (NbOfAbsor == 1)
+  {
     G4cout << "\n Range from EmCalculator = " << G4BestUnit(fCsdaRange[1], "Length")
            << " (from full dE/dx)" << G4endl;
   }

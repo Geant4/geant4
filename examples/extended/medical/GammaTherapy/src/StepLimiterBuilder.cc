@@ -67,11 +67,13 @@ void StepLimiterBuilder::ConstructProcess()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
-    if (stepMax->IsApplicable(*particle) && !particle->IsShortLived()) {
+    if (stepMax->IsApplicable(*particle) && !particle->IsShortLived())
+    {
       pmanager->AddDiscreteProcess(stepMax);
     }
   }

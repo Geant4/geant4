@@ -54,7 +54,8 @@ MCTruthManager::~MCTruthManager() {}
 
 MCTruthManager* MCTruthManager::GetInstance()
 {
-  if (instance == 0) {
+  if (instance == 0)
+  {
     instance = new MCTruthManager();
   }
   return instance;
@@ -97,7 +98,8 @@ void MCTruthManager::AddParticle(G4LorentzVector& momentum, G4LorentzVector& pro
     // belong to the given primary tree
     HepMC::GenParticle* mother = fEvent->barcode_to_particle(motherID);
     //
-    if (mother) {
+    if (mother)
+    {
       // we first check whether the mother's end vertex corresponds to the particle's
       // production vertex
       HepMC::GenVertex* motherendvtx = mother->end_vertex();
@@ -122,7 +124,8 @@ void MCTruthManager::AddParticle(G4LorentzVector& momentum, G4LorentzVector& pro
                  motherendvtx->particles_out_const_begin();
                it != motherendvtx->particles_out_const_end(); it++)
           {
-            if ((*it)->pdg_id() == -999999) {
+            if ((*it)->pdg_id() == -999999)
+            {
               HepMC::FourVector dp0 = (*it)->end_vertex()->position();
               G4LorentzVector dummypos(dp0.x(), dp0.y(), dp0.z(), dp0.t());
               ;
@@ -140,7 +143,8 @@ void MCTruthManager::AddParticle(G4LorentzVector& momentum, G4LorentzVector& pro
           // and if not, create a dummy particle connecting
           // to the end vertex of the mother
           //
-          if (!found) {
+          if (!found)
+          {
             HepMC::GenVertex* childvtx = new HepMC::GenVertex(prodpos);
             childvtx->add_particle_out(particle);
 
@@ -279,7 +283,8 @@ void MCTruthManager::PrintTree(HepMC::GenParticle* particle, G4String offset)
 
     G4int curr = std::fmod(double((*it)->barcode()), 10000000.);
     G4int part = std::fmod(double(particle->barcode()), 10000000.);
-    if (curr != part) {
+    if (curr != part)
+    {
       deltaoffset = " | ";
     }
 

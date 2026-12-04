@@ -30,7 +30,7 @@
 
 #include "G4PhysicalVolumeModel.hh"
 
-#include <tools/sg/separator>
+#include <tools/sg/separator.hh>
 
 class G4ToolsSGNode : public tools::sg::separator
 {

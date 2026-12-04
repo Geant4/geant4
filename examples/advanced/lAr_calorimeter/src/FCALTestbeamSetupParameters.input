@@ -13,7 +13,7 @@ ScintS2SizeX	  = 7.5*cm;
 ScintS2SizeY      = 15.*cm;
 ScintS2SizeZ	  = 0.5*cm;
 
-ScintS1_S3PosX    = 0.*cm; 
+ScintS1_S3PosX    = 0.*cm;
 ScintS1_S3PosY    = 0.*cm;
 ScintS1PosZ       = 3221.5*cm;
 ScintS2PosZ       = 3107.5*cm;
@@ -29,7 +29,7 @@ MWPCSizeZ   = 2.*cm;
 MWPCPosX    = 0.;
 MWPCPosY    = 0.;
 MWPCPosZ[0] = 2591.*cm;
-MWPCPosZ[1] = 895.*cm; 
+MWPCPosZ[1] = 895.*cm;
 MWPCPosZ[2] = 440.*cm;
 MWPCPosZ[3] = 352.*cm;
 MWPCPosZ[4] = 349.*cm;
@@ -44,7 +44,7 @@ HoleCntrScintSizeZ = 1.0*cm;
 HoleCntrAbsrbSizeZ = 0.5*cm;         // Absrb = Pb or Al
 
 HoleCntrScintPosX  = 0.0*cm;
-HoleCntrScintPosY  = 18.75*cm; 
+HoleCntrScintPosY  = 18.75*cm;
 HoleCntrScintPosZ  = 289.0*cm;
 
 HoleCntrPbPosX     = 0.0*cm;
@@ -69,14 +69,14 @@ HolePosY           = -18.75*cm;
 HolePosZ           = 0.0*cm;
 
 //------------------
-//  Lead Wall     
+//  Lead Wall
 //------------------
 LeadWallSizeX     = 100.0*cm;
 LeadWallSizeY     = 67.5*cm;
 LeadWallSizeZ     = 0.55*cm;
 
 LeadWallSlitSizeX = 2.5*cm;
-LeadWallSlitSizeY = 10.0*cm;  
+LeadWallSlitSizeY = 10.0*cm;
 LeadWallSlitSizeZ = 0.55*cm;
 
 LeadWallPosX      = 0.0*cm;
@@ -84,14 +84,14 @@ LeadWallPosY      = 0.0*cm;
 LeadWallPosZ      = 249.55*cm;
 
 //------------------
-//  Iron Wall     
+//  Iron Wall
 //------------------
 IronWallSizeX     = 130.0*cm;
 IronWallSizeY     = 75.0*cm;
 IronWallSizeZ     = 20.0*cm;
 
 IronWallSlitSizeX = 5.0*cm;
-IronWallSlitSizeY = 30.0*cm;  
+IronWallSlitSizeY = 30.0*cm;
 IronWallSlitSizeZ = 20.0*cm;
 
 IronWallPosX      = 0.0*cm;
@@ -128,7 +128,7 @@ SmallIronSizeY = 20.0*cm;
 IronSizeZ      = 5.0*cm;
 IronPosX       = 0.0*cm;
 IronPosY       = 0.0*cm;
-IronPosZ[0]    = -200.0*cm;   // Big Iron Plates     
+IronPosZ[0]    = -200.0*cm;   // Big Iron Plates
 IronPosZ[1]    = -219.0*cm;
 IronPosZ[2]    = -240.0*cm;   // Small Iron Plates
 IronPosZ[3]    = -254.0*cm;
@@ -158,7 +158,7 @@ MuCntrSIzeX = 20.0*cm;
 MuCntrSIzeY = 20.0*cm;
 MuCntrSIzeZ = 1.0*cm;
 MuCntrPosX  = 0.0*cm;
-MuCntrPosY  = 0.0*cm;  
+MuCntrPosY  = 0.0*cm;
 MuCntrPosZ  = -681.0*cm;
 
 

@@ -110,7 +110,8 @@ void G4PhysicsListWorkspace::InitialiseWorkspace()
 // --------------------------------------------------------------------
 void G4PhysicsListWorkspace::DestroyWorkspace()
 {
+  // Builders may still need the physics-list data during destruction.
+  fpVPCSIM->FreeWorker([](G4VPCData& data) { data.clear(); });
   fpVUPLSIM->FreeWorker();
-  fpVPCSIM->FreeWorker();
   fpVMPLSIM->FreeWorker();
 }

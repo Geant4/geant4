@@ -105,7 +105,8 @@ TSPhysicsList::~TSPhysicsList()
 
 void TSPhysicsList::ConstructParticle()
 {
-  for (auto c : fConstructors) {
+  for (auto c : fConstructors)
+  {
     c->ConstructParticle();
   }
 }
@@ -118,7 +119,8 @@ void TSPhysicsList::ConstructProcess()
   //
   AddTransportation();
 
-  for (auto c : fConstructors) {
+  for (auto c : fConstructors)
+  {
     c->ConstructProcess();
   }
 
@@ -142,7 +144,8 @@ void TSPhysicsList::ConstructProcess()
 
   G4PhysicsListHelper* ph = G4PhysicsListHelper::GetPhysicsListHelper();
 
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4String pname = particle->GetParticleName();
 

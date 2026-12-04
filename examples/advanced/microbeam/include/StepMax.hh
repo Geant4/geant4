@@ -24,51 +24,47 @@
 // ********************************************************************
 //
 // This example is provided by the Geant4-DNA collaboration
-// Any report or published results obtained using the Geant4-DNA software 
+// Any report or published results obtained using the Geant4-DNA software
 // shall cite the following Geant4-DNA collaboration publication:
 // Med. Phys. 37 (2010) 4692-4708
 // The Geant4-DNA web site is available at http://geant4-dna.org
-// 
+//
 // If you use this example, please cite the following publication:
 // Rad. Prot. Dos. 133 (2009) 2-11
 //
-#ifndef StepMax_h
-#define StepMax_h 1
+#ifndef STEPMAX_H
+#define STEPMAX_H
 
-#include "globals.hh"
-#include "G4VEmProcess.hh"
 #include "G4ParticleDefinition.hh"
 #include "G4Step.hh"
+#include "G4VEmProcess.hh"
+#include "globals.hh"
 
 class PhysicsListMessenger;
 
 class StepMax : public G4VEmProcess
 {
-public:
+  public:
+    explicit StepMax(PhysicsListMessenger* mess);
+    ~StepMax() override;
 
-  explicit StepMax(PhysicsListMessenger* mess);
-  ~StepMax() override;
+    G4bool IsApplicable(const G4ParticleDefinition&) override;
 
-  G4bool IsApplicable(const G4ParticleDefinition&) override;
+    void PreparePhysicsTable(const G4ParticleDefinition&) override;
 
-  void PreparePhysicsTable(const G4ParticleDefinition&)override;
+    void BuildPhysicsTable(const G4ParticleDefinition&) override;
 
-  void BuildPhysicsTable(const G4ParticleDefinition&)override;
+    void InitialiseProcess(const G4ParticleDefinition*) override;
 
-  void InitialiseProcess(const G4ParticleDefinition*)override;
+    G4double PostStepGetPhysicalInteractionLength(const G4Track& track, G4double previousStep,
+                                                  G4ForceCondition* cond) override;
 
-  G4double PostStepGetPhysicalInteractionLength(const G4Track& track,
-                                                        G4double previousStep,
-                                                        G4ForceCondition* cond)override;
+    G4VParticleChange* PostStepDoIt(const G4Track&, const G4Step&) override;
 
-  G4VParticleChange* PostStepDoIt(const G4Track&, const G4Step&) override;
+  private:
+    PhysicsListMessenger* fMessenger;
 
-private:
-
-  PhysicsListMessenger* fMessenger;
-
-  G4double fMaxChargedStep;
-  G4bool isInitialised;
+    G4double fMaxChargedStep;
+    G4bool isInitialised;
 };
 #endif
-

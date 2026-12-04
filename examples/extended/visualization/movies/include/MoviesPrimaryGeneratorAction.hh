@@ -26,8 +26,8 @@
 /// \file MoviesPrimaryGeneratorAction.hh
 /// \brief Definition of the MoviesPrimaryGeneratorAction class
 
-#ifndef MoviesPrimaryGeneratorAction_h
-#define MoviesPrimaryGeneratorAction_h 1
+#ifndef MOVIESPRIMARYGENERATORACTION_H
+#define MOVIESPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"

@@ -26,14 +26,13 @@
 /// \file PrimaryGeneratorMessenger.hh
 /// \brief Definition of the PrimaryGeneratorMessenger class
 
-#ifndef PrimaryGeneratorMessenger_h
-#define PrimaryGeneratorMessenger_h 1
+#ifndef PRIMARYGENERATORMESSENGER_H
+#define PRIMARYGENERATORMESSENGER_H
 
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
 #include "G4UImessenger.hh"
 #include "globals.hh"
-
 
 class PrimaryGeneratorAction;
 class G4UIdirectory;

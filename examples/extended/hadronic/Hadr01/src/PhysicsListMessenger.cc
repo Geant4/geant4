@@ -73,14 +73,18 @@ PhysicsListMessenger::~PhysicsListMessenger()
 
 void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fPListCmd) {
-    if (fPhysicsList) {
+  if (command == fPListCmd)
+  {
+    if (fPhysicsList)
+    {
       G4String name = newValue;
-      if (name == "PHYSLIST") {
+      if (name == "PHYSLIST")
+      {
         char* path = std::getenv(name);
         if (path)
           name = G4String(path);
-        else {
+        else
+        {
           G4cout << "### PhysicsListMessenger WARNING: "
                  << " environment variable PHYSLIST is not defined" << G4endl;
           return;
@@ -88,17 +92,21 @@ void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
       }
       fPhysicsList->AddPhysicsList(name);
     }
-    else {
+    else
+    {
       G4cout << "### PhysicsListMessenger WARNING: "
              << " /testhadr/Physics UI command is not available "
              << "for reference Physics List" << G4endl;
     }
   }
-  else if (command == fListCmd) {
-    if (fPhysicsList) {
+  else if (command == fListCmd)
+  {
+    if (fPhysicsList)
+    {
       fPhysicsList->List();
     }
-    else {
+    else
+    {
       G4cout << "### PhysicsListMessenger WARNING: "
              << " /testhadr/ListPhysics UI command is not available "
              << "for reference Physics List" << G4endl;

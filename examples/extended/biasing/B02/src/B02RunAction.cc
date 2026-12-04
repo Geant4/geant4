@@ -95,7 +95,8 @@ void B02RunAction::EndOfRunAction(const G4Run* aRun)
   G4RunManager* mgr = G4RunManager::GetRunManager();
   //
 
-  for (G4int i = 0; i < (G4int)fSDName.size(); i++) {
+  for (G4int i = 0; i < (G4int)fSDName.size(); i++)
+  {
     const G4VUserDetectorConstruction* vdet = mgr->GetUserDetectorConstruction();
     B02ImportanceDetectorConstruction* bdet = (B02ImportanceDetectorConstruction*)vdet;
     //
@@ -123,11 +124,13 @@ void B02RunAction::EndOfRunAction(const G4Run* aRun)
     G4THitsMap<G4double>* SLW_V = b02Run->GetHitsMap(fSDName[i] + "/SLW_V");
     G4THitsMap<G4double>* SLWE_V = b02Run->GetHitsMap(fSDName[i] + "/SLWE_V");
 
-    if (IsMaster()) {
+    if (IsMaster())
+    {
       G4cout << "\n--------------------End of Global Run-----------------------" << G4endl;
       G4cout << " Number of event processed : " << aRun->GetNumberOfEvent() << G4endl;
     }
-    else {
+    else
+    {
       G4cout << "\n--------------------End of Local Run------------------------" << G4endl;
       G4cout << " Number of event processed : " << aRun->GetNumberOfEvent() << G4endl;
     }
@@ -138,7 +141,8 @@ void B02RunAction::EndOfRunAction(const G4Run* aRun)
     std::ostream* myout = &G4cout;
     PrintHeader(myout);
 
-    for (G4int iz = 0; iz < 20; iz++) {
+    for (G4int iz = 0; iz < 20; iz++)
+    {
       G4double* SumCollisions = (*Collisions)[iz];
       G4double* SumCollWeight = (*CollWeight)[iz];
       G4double* Populations = (*Population)[iz];
@@ -201,7 +205,8 @@ void B02RunAction::PrintHeader(std::ostream* out)
   //*out << vname << '|';
   *out << std::setw(fFieldValue) << "Volume"
        << " |";
-  for (std::vector<G4String>::iterator it = vecScoreName.begin(); it != vecScoreName.end(); it++) {
+  for (std::vector<G4String>::iterator it = vecScoreName.begin(); it != vecScoreName.end(); it++)
+  {
     //      vname = FillString((*it),
     //                         ' ',
     //                         fFieldValue+1,
@@ -218,17 +223,21 @@ std::string B02RunAction::FillString(const std::string& name, char c, G4int n, G
 {
   std::string fname("");
   G4int k = n - name.size();
-  if (k > 0) {
-    if (back) {
+  if (k > 0)
+  {
+    if (back)
+    {
       fname = name;
       fname += std::string(k, c);
     }
-    else {
+    else
+    {
       fname = std::string(k, c);
       fname += name;
     }
   }
-  else {
+  else
+  {
     fname = name;
   }
   return fname;

@@ -113,25 +113,32 @@ Par03DetectorMessenger::~Par03DetectorMessenger()
 
 void Par03DetectorMessenger::SetNewValue(G4UIcommand* aCommand, G4String aNewValue)
 {
-  if (aCommand == fPrintCmd) {
+  if (aCommand == fPrintCmd)
+  {
     fDetector->Print();
   }
-  else if (aCommand == fDetectorRadiusCmd) {
+  else if (aCommand == fDetectorRadiusCmd)
+  {
     fDetector->SetRadius(fDetectorRadiusCmd->GetNewDoubleValue(aNewValue));
   }
-  else if (aCommand == fDetectorLengthCmd) {
+  else if (aCommand == fDetectorLengthCmd)
+  {
     fDetector->SetLength(fDetectorRadiusCmd->GetNewDoubleValue(aNewValue));
   }
-  else if (aCommand == fDetectorMaterialCmd) {
+  else if (aCommand == fDetectorMaterialCmd)
+  {
     fDetector->SetMaterial(aNewValue);
   }
-  else if (aCommand == fNbLayersCmd) {
+  else if (aCommand == fNbLayersCmd)
+  {
     fDetector->SetNbOfLayers(fNbLayersCmd->GetNewIntValue(aNewValue));
   }
-  else if (aCommand == fNbRhoCellsCmd) {
+  else if (aCommand == fNbRhoCellsCmd)
+  {
     fDetector->SetNbOfRhoCells(fNbRhoCellsCmd->GetNewIntValue(aNewValue));
   }
-  else if (aCommand == fNbPhiCellsCmd) {
+  else if (aCommand == fNbPhiCellsCmd)
+  {
     fDetector->SetNbOfPhiCells(fNbPhiCellsCmd->GetNewIntValue(aNewValue));
   }
 }
@@ -142,22 +149,28 @@ G4String Par03DetectorMessenger::GetCurrentValue(G4UIcommand* aCommand)
 {
   G4String cv;
 
-  if (aCommand == fDetectorRadiusCmd) {
+  if (aCommand == fDetectorRadiusCmd)
+  {
     cv = fDetectorRadiusCmd->ConvertToString(fDetector->GetRadius(), "mm");
   }
-  else if (aCommand == fDetectorLengthCmd) {
+  else if (aCommand == fDetectorLengthCmd)
+  {
     cv = fDetectorLengthCmd->ConvertToString(fDetector->GetLength(), "mm");
   }
-  else if (aCommand == fDetectorMaterialCmd) {
+  else if (aCommand == fDetectorMaterialCmd)
+  {
     cv = fDetector->GetMaterial();
   }
-  else if (aCommand == fNbLayersCmd) {
+  else if (aCommand == fNbLayersCmd)
+  {
     cv = fNbLayersCmd->ConvertToString(fDetector->GetNbOfLayers());
   }
-  else if (aCommand == fNbPhiCellsCmd) {
+  else if (aCommand == fNbPhiCellsCmd)
+  {
     cv = fNbPhiCellsCmd->ConvertToString(fDetector->GetNbOfPhiCells());
   }
-  else if (aCommand == fNbRhoCellsCmd) {
+  else if (aCommand == fNbRhoCellsCmd)
+  {
     cv = fNbRhoCellsCmd->ConvertToString(fDetector->GetNbOfRhoCells());
   }
   return cv;

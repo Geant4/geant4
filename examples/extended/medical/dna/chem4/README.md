@@ -7,7 +7,7 @@
 This example is provided by the Geant4-DNA collaboration.
 (http://geant4-dna.org)
 
-Any report or published results obtained using the Geant4-DNA software shall 
+Any report or published results obtained using the Geant4-DNA software shall
 cite the following Geant4-DNA collaboration publications: \n
 Phys. Med. 31 (2015) 861-874    \n
 Med. Phys. 37 (2010) 4692-4708  \n
@@ -47,7 +47,7 @@ The default geometry is constructed in DetectorConstruction class.
   ```
   /chem/reaction/add H + H -> H2  | Fix |  1.2e10 | 0
     where : *H* is username, *1.2e10* is reaction rate, *0* is reaction type.
-  ```  
+  ```
   Spaces between characters are needed.
 
   (parameters can be found in Prog. Nucl. Sci. Tec. 2 (2011))
@@ -99,35 +99,35 @@ The default geometry is constructed in DetectorConstruction class.
   The information about all the molecular species is scored in a ROOT
   ntuple file Species.root. The root macro program PlotNtuple.C can be used to
   plot the G values vs time, for each species.
-  
+
 ### Primary Killer
-  The G-values are computing for a range of deposited energy. 
-  We are in an infinite volume. Therefore the energy lost by the 
-  primary equals the deposited energy since all secondary particles 
-  will finally slow down to the thermal energy. 
-  The primary is killed once it has deposited more energy than a 
-  minimum threshold. 
-  IMPORTANT: However, when the primary particle looses more energy in 
-  few interaction steps than the maximum allowed thresold, the event is 
+  The G-values are computing for a range of deposited energy.
+  We are in an infinite volume. Therefore the energy lost by the
+  primary equals the deposited energy since all secondary particles
+  will finally slow down to the thermal energy.
+  The primary is killed once it has deposited more energy than a
+  minimum threshold.
+  IMPORTANT: However, when the primary particle looses more energy in
+  few interaction steps than the maximum allowed thresold, the event is
   disregarded (=aborted). \n
-  
+
   These two macro commands can be used to control the energy loss by the primary:
-  
+
 ```
-/primaryKiller/eLossMin 1 keV 
+/primaryKiller/eLossMin 1 keV
 # after 1 keV of energy loss by the primary particle, the primary is killed
 
-/primaryKiller/eLossMax 2 keV 
+/primaryKiller/eLossMax 2 keV
 # if the primary particle losses more than 2 keV, the event is aborted
 ```
 
   The G-values are then computed for a deposited energy in the range [1 keV;2 keV].
 
-  Note that if the upper boundary of the energy lost by the primary is not set, the chemistry may 
+  Note that if the upper boundary of the energy lost by the primary is not set, the chemistry may
   take a lot of time to compute as the number of secondaries may be huge.
   This set of macros is embedded in the PrimaryKiller class.
   The species scorer must check whether the event was aborted before taking it or not into
-  account for the computation of the results. 
+  account for the computation of the results.
 
 ## STACKING ACTION
 
@@ -153,29 +153,29 @@ The default geometry is constructed in DetectorConstruction class.
   Chemical reactions are printed.
     The molecular reaction as a function of the elapsed time can be displayed
    setting the macro command /scheduler/verbose 1
-   
+
 ## RELEVANT MACRO COMMANDS
 ```
 /primaryKiller/eLossMax 1 keV    # after 1 keV of energy loss by the primary particle, the primary is killed
 /scheduler/verbose 1             # set the verbose level of the G4Scheduler class (time steps, reactions ...)
 /scheduler/endTime 1 microsecond # set the time at which the simulation stops
-/scheduler/whyDoYouStop          # for advanced users: print information at the end of the chemical stage 
+/scheduler/whyDoYouStop          # for advanced users: print information at the end of the chemical stage
                                  # to know why the simulation has stopped
 ```
 
 ## PLOT
   The information about all the molecular species is scored in a ROOT
   ntuple file Species.root during the run of chem4.
-  The ROOT program plotG can be used to plot the G values vs time, 
-  for each species. It must be launched after 
-  chem4 has run. When "plotG" is executed, select the root file output by the 
+  The ROOT program plotG can be used to plot the G values vs time,
+  for each species. It must be launched after
+  chem4 has run. When "plotG" is executed, select the root file output by the
   chem4 application.
-  You can also execute plotG as: 
+  You can also execute plotG as:
 ```
-./plot/plotG Species.root 
+./plot/plotG Species.root
 ```
   where Species.root is the file output by the chem4 application.
-  
+
 ## OTHER INFORMATION
   I have access to a track. How do I access to its molecular information?
 ```cpp
@@ -183,7 +183,7 @@ The default geometry is constructed in DetectorConstruction class.
 G4Track* thisIsMytrack = ...
 G4Molecule* thisIsMyMolecule = GetMolecule(thisIsMyTrack);
 ```
- If the pointer thisIsMyMolecule is null, then this is NOT a chemical species 
+ If the pointer thisIsMyMolecule is null, then this is NOT a chemical species
 
   How do I get the molecule's name?
 ```cpp
@@ -192,14 +192,14 @@ const G4String& moleculeName = thisIsMyMolecule->GetName();
 ```
 
 How can I display the reaction information?
- - Use this macro command: 
+ - Use this macro command:
 ```
 /scheduler/verbose 1
 ```
 
 How can I display the step by step information?
  1. Add ITTrackingInteraction to the G4Scheduler singleton (cf. chem3)
- 2. Use  
+ 2. Use
 ```
 /chem/tracking/verbose 1
 ```

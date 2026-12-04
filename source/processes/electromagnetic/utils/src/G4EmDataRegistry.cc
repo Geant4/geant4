@@ -70,7 +70,6 @@ G4EmDataRegistry* G4EmDataRegistry::Instance()
 G4EmDataRegistry::G4EmDataRegistry()
 {
   fManagers.reserve(nManagerMax);
-  fID.reserve(nManagerMax);
   fParticle.reserve(nManagerMax);
   isBuilt.reserve(nManagerMax);
   fDataHandlers.reserve(nHandlerMax);
@@ -106,21 +105,18 @@ G4EmDataRegistry::~G4EmDataRegistry()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4EmDataHandler* G4EmDataRegistry::GetHandlerByName(const G4String& nam, std::size_t n)
+G4EmDataHandler* G4EmDataRegistry::GetHandlerByName(const G4String& nam)
 {
-  // handler already exist
-  G4EmDataHandler* ptr = EmDataHandler(nam);
-  if (nullptr != ptr)
-  {
-    return ptr;
-  }
+  G4EmDataHandler* ptr{nullptr};
 
-  // create a new handler
   G4AutoLock l(&theEmData);
-  ptr = EmDataHandler(nam);
-  if (nullptr == ptr)
+  for (auto const& p : fDataHandlers)
   {
-    ptr = new G4EmDataHandler(n, nam);
+    if (p->GetName() == nam)
+    {
+      ptr = p;
+      break;
+    }
   }
   l.unlock();
 
@@ -135,14 +131,22 @@ void G4EmDataRegistry::Register(G4EmDataHandler* ptr)
   {
     return;
   }
+
+  G4AutoLock l(&theEmData);
+  G4bool ok{true};
   for (auto const& p : fDataHandlers)
   {
     if (p == ptr)
     {
-      return;
+      ok = false;
+      break;
     }
   }
-  fDataHandlers.push_back(ptr);
+  if (ok)
+  {
+    fDataHandlers.push_back(ptr);
+  }
+  l.unlock();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -153,55 +157,48 @@ void G4EmDataRegistry::DeRegister(G4EmDataHandler* ptr)
   {
     return;
   }
+
+  G4AutoLock l(&theEmData);
   std::size_t n = fDataHandlers.size();
   for (std::size_t i = 0; i < n; ++i)
   {
     if (fDataHandlers[i] == ptr)
     {
       fDataHandlers[i] = nullptr;
-      return;
-    }
-  }
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-void G4EmDataRegistry::Register(G4LossTableManager* ptr, G4int id)
-{
-  if (nullptr == ptr || fNumberOfManagers >= nManagerMax)
-  {
-    return;
-  }
-  for (auto const& p : fManagers)
-  {
-    if (p == ptr)
-    {
-      return;
-    }
-  }
-  fManagers.push_back(ptr);
-  fID.push_back(id);
-  ++fNumberOfManagers;
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-G4EmDataHandler* G4EmDataRegistry::EmDataHandler(const G4String& nam)
-{
-  G4EmDataHandler* ptr = nullptr;
-  if (fDataHandlers.empty())
-  {
-    return ptr;
-  }
-  for (auto const& p : fDataHandlers)
-  {
-    if (p->GetName() == nam)
-    {
-      ptr = p;
       break;
     }
   }
-  return ptr;
+  l.unlock();
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+void G4EmDataRegistry::Register(G4LossTableManager* ptr)
+{
+  if (nullptr == ptr)
+  {
+    return;
+  }
+
+  G4AutoLock l(&theEmData);
+  if (fNumberOfManagers < nManagerMax)
+  {
+    G4bool ok{true};
+    for (auto const& p : fManagers)
+    {
+      if (p == ptr)
+      {
+        ok = false;
+        break;
+      }
+    }
+    if (ok)
+    {
+      fManagers.push_back(ptr);
+      ++fNumberOfManagers;
+    }
+  }
+  l.unlock();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -392,13 +389,13 @@ void G4EmDataRegistry::BuildTablesInParallel(const G4int verb)
 
 G4bool G4EmDataRegistry::TablesAreBuilt(const G4ParticleDefinition* part, const G4int id)
 {
+  G4bool res{true};
   if (!parallelIni || id >= nManagerMax)
   {
-    return true;
+    return res;
   }
 
   G4AutoLock l(&theEmData);
-  G4bool res = true;
   G4int i = 0;
   for (; i < nManagerMax; ++i)
   {
@@ -440,7 +437,9 @@ void G4EmDataRegistry::ResetFlag(const G4ParticleDefinition* part)
   }
 }
 
-const std::vector<const G4ParticleDefinition*>& G4EmDataRegistry::ListForParallelBuild() const
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+const std::vector<const G4ParticleDefinition*>& G4EmDataRegistry::ListOfParticles() const
 {
   return fParticle;
 }

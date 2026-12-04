@@ -26,8 +26,8 @@
 /// \file ExN04CalorimeterROGeometry.hh
 /// \brief Definition of the ExN04CalorimeterROGeometry class
 
-#ifndef ExN04CalorimeterROGeometry_h
-#define ExN04CalorimeterROGeometry_h 1
+#ifndef EXN04CALORIMETERROGEOMETRY_H
+#define EXN04CALORIMETERROGEOMETRY_H
 
 #include "G4VReadOutGeometry.hh"
 

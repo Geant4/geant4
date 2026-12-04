@@ -51,7 +51,8 @@ void OpNoviceSteppingAction::UserSteppingAction(const G4Step* step)
   const G4ParticleDefinition* particleDef =
     step->GetTrack()->GetDynamicParticle()->GetParticleDefinition();
 
-  if (particleDef == opticalphoton) {
+  if (particleDef == opticalphoton)
+  {
     G4StepPoint* endPoint = step->GetPostStepPoint();
     const G4VProcess* pds = endPoint->GetProcessDefinedStep();
     G4String procname = pds->GetProcessName();
@@ -64,18 +65,21 @@ void OpNoviceSteppingAction::UserSteppingAction(const G4Step* step)
 
     // for boundary scattering, process name in 'transportation'.
     // Need to check differently:
-    if (endPoint->GetStepStatus() == fGeomBoundary) {
+    if (endPoint->GetStepStatus() == fGeomBoundary)
+    {
       G4OpBoundaryProcessStatus theStatus = Undefined;
       G4ProcessManager* opManager = opticalphoton->GetProcessManager();
       G4int n_proc = opManager->GetPostStepProcessVector(typeDoIt)->entries();
       G4ProcessVector* postStepDoItVector = opManager->GetPostStepProcessVector(typeDoIt);
-      for (G4int i = 0; i < n_proc; ++i) {
+      for (G4int i = 0; i < n_proc; ++i)
+      {
         G4VProcess* currentProcess = (*postStepDoItVector)[i];
 
         auto opProc = dynamic_cast<G4OpBoundaryProcess*>(currentProcess);
         if (opProc) theStatus = opProc->GetStatus();
       }
-      if (theStatus != Undefined && theStatus != NotAtBoundary && theStatus != StepTooSmall) {
+      if (theStatus != Undefined && theStatus != NotAtBoundary && theStatus != StepTooSmall)
+      {
         fEventAction->AddBoundary();
       }
     }

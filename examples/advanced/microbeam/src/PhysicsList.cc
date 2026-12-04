@@ -24,31 +24,32 @@
 // ********************************************************************
 //
 // This example is provided by the Geant4-DNA collaboration
-// Any report or published results obtained using the Geant4-DNA software 
+// Any report or published results obtained using the Geant4-DNA software
 // shall cite the following Geant4-DNA collaboration publication:
 // Med. Phys. 37 (2010) 4692-4708
 // The Geant4-DNA web site is available at http://geant4-dna.org
-// 
+//
 // If you use this example, please cite the following publication:
 // Rad. Prot. Dos. 133 (2009) 2-11
 
 #include "PhysicsList.hh"
-#include "PhysicsListMessenger.hh"
 
-#include "G4SystemOfUnits.hh"
+#include "PhysicsListMessenger.hh"
 #include "StepMax.hh"
+
+#include "G4DecayPhysics.hh"
+#include "G4Electron.hh"
+#include "G4EmLivermorePhysics.hh"
+#include "G4EmPenelopePhysics.hh"
 #include "G4EmStandardPhysics.hh"
 #include "G4EmStandardPhysics_option1.hh"
 #include "G4EmStandardPhysics_option2.hh"
 #include "G4EmStandardPhysics_option3.hh"
 #include "G4EmStandardPhysics_option4.hh"
-#include "G4EmLivermorePhysics.hh"
-#include "G4EmPenelopePhysics.hh"
-#include "G4DecayPhysics.hh"
-#include "G4ProcessManager.hh"
 #include "G4Gamma.hh"
-#include "G4Electron.hh"
 #include "G4Positron.hh"
+#include "G4ProcessManager.hh"
+#include "G4SystemOfUnits.hh"
 
 PhysicsList::PhysicsList() : G4VModularPhysicsList()
 {
@@ -57,7 +58,7 @@ PhysicsList::PhysicsList() : G4VModularPhysicsList()
   SetVerboseLevel(1);
 
   // EM physics
-  fEmName = G4String("emlivermore");  
+  fEmName = G4String("emlivermore");
 
   fEmPhysicsList = new G4EmLivermorePhysics();
 
@@ -81,69 +82,68 @@ void PhysicsList::ConstructProcess()
 {
   // transportation
   AddTransportation();
-  
+
   // electromagnetic physics list
   fEmPhysicsList->ConstructProcess();
 
   // decay physics list
   fDecPhysicsList->ConstructProcess();
-  
+
   // step limitation (as a full process)
-  AddStepMax();  
-  
+  AddStepMax();
 }
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel>1) {
+  if (verboseLevel > 1)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
 
   if (name == fEmName) return;
 
-  if (name == "emstandard_opt0") {
-
+  if (name == "emstandard_opt0")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics(1);
-
-  } else if (name == "emstandard_opt1") {
-
+  }
+  else if (name == "emstandard_opt1")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option1();
-
-  } else if (name == "emstandard_opt2") {
-
+  }
+  else if (name == "emstandard_opt2")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option2();
-    
-  } else if (name == "emstandard_opt3") {
-
+  }
+  else if (name == "emstandard_opt3")
+  {
     fEmName = name;
     delete fEmPhysicsList;
-    fEmPhysicsList = new G4EmStandardPhysics_option3();    
-
-  } else if (name == "emstandard_opt4") {
-
+    fEmPhysicsList = new G4EmStandardPhysics_option3();
+  }
+  else if (name == "emstandard_opt4")
+  {
     fEmName = name;
     delete fEmPhysicsList;
-    fEmPhysicsList = new G4EmStandardPhysics_option4();    
-
-  } else if (name == "emlivermore") {
-
+    fEmPhysicsList = new G4EmStandardPhysics_option4();
+  }
+  else if (name == "emlivermore")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmLivermorePhysics();
-
-  } else if (name == "empenelope") {
-    
+  }
+  else if (name == "empenelope")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmPenelopePhysics();
-
-  } 
+  }
 }
 
 void PhysicsList::AddStepMax()
@@ -151,15 +151,16 @@ void PhysicsList::AddStepMax()
   // Step limitation seen as a process
   StepMax* stepMaxProcess = new StepMax(fMessenger);
 
-  auto particleIterator=GetParticleIterator();
+  auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()){
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
     if (stepMaxProcess->IsApplicable(*particle))
-      {
-        pmanager ->AddDiscreteProcess(stepMaxProcess);
-      }
+    {
+      pmanager->AddDiscreteProcess(stepMaxProcess);
+    }
   }
 }

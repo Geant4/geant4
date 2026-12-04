@@ -1,5 +1,5 @@
 #
-# Macro file for "TestEm2.cc" 
+# Macro file for "TestEm2.cc"
 # (can be run in batch, without graphic)
 #
 # H2O L = 9.97 radl  R = 0.665 radl; electron 1 GeV
@@ -29,5 +29,3 @@
 /run/printProgress 10
 #
 /run/beamOn 500
-
-

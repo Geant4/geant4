@@ -26,41 +26,41 @@
 //
 //
 
-#ifndef G4HumanPhantomHit_h
-#define G4HumanPhantomHit_h 1
+#ifndef G4HUMANPHANTOMHIT_H
+#define G4HUMANPHANTOMHIT_H
 
-#include "G4VHit.hh"
-#include "G4THitsCollection.hh"
+#include "tls.hh"  // FOR MT
+
 #include "G4Allocator.hh"
+#include "G4THitsCollection.hh"
 #include "G4ThreeVector.hh"
-#include "tls.hh" // FOR MT
+#include "G4VHit.hh"
 
 class G4HumanPhantomHit : public G4VHit
 {
-public:
+  public:
+    G4HumanPhantomHit();
+    ~G4HumanPhantomHit();
+    G4HumanPhantomHit(const G4HumanPhantomHit&);
+    const G4HumanPhantomHit& operator=(const G4HumanPhantomHit&);
+    G4bool operator==(const G4HumanPhantomHit&) const;
 
-  G4HumanPhantomHit();
-  ~G4HumanPhantomHit();
-  G4HumanPhantomHit(const G4HumanPhantomHit&);
-  const G4HumanPhantomHit& operator=(const G4HumanPhantomHit&);
-  G4bool operator==(const G4HumanPhantomHit&) const;
+    inline void* operator new(size_t);
+    inline void operator delete(void*);
 
-  inline void* operator new(size_t);
-  inline void  operator delete(void*);
+    void Draw();
+    void Print();
 
-  void Draw();
-  void Print();
+  public:
+    void SetBodyPartID(G4String bodyPartName) { bodyPartID = bodyPartName; };
+    void SetEdep(G4double de) { edep = de; };
 
-public:  
-  void SetBodyPartID  (G4String bodyPartName) { bodyPartID = bodyPartName;};
-  void SetEdep (G4double de) { edep = de; };
-      
-  G4String GetBodyPartID() { return bodyPartID; };
-  G4double GetEdep()    { return edep; };      
-      
-private:
-  G4String bodyPartID;
-  G4double      edep;    
+    G4String GetBodyPartID() { return bodyPartID; };
+    G4double GetEdep() { return edep; };
+
+  private:
+    G4String bodyPartID;
+    G4double edep;
 };
 
 typedef G4THitsCollection<G4HumanPhantomHit> G4HumanPhantomHitsCollection;
@@ -69,14 +69,13 @@ extern G4ThreadLocal G4Allocator<G4HumanPhantomHit>* G4HumanPhantomHitAllocator;
 
 inline void* G4HumanPhantomHit::operator new(size_t)
 {
-  if(!G4HumanPhantomHitAllocator)
-      G4HumanPhantomHitAllocator = new G4Allocator<G4HumanPhantomHit>;
-  return (void *) G4HumanPhantomHitAllocator->MallocSingle();
+  if (!G4HumanPhantomHitAllocator) G4HumanPhantomHitAllocator = new G4Allocator<G4HumanPhantomHit>;
+  return (void*)G4HumanPhantomHitAllocator->MallocSingle();
 }
 
-inline void G4HumanPhantomHit::operator delete(void *aHit)
+inline void G4HumanPhantomHit::operator delete(void* aHit)
 {
-  G4HumanPhantomHitAllocator -> FreeSingle((G4HumanPhantomHit*) aHit);
+  G4HumanPhantomHitAllocator->FreeSingle((G4HumanPhantomHit*)aHit);
 }
 
 #endif

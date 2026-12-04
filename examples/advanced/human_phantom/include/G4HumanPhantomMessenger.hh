@@ -27,8 +27,8 @@
 // Authors (since 2007): S. Guatelli,University of Wollongong, Australia
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
-#ifndef G4HumanPhantomMessenger_h
-#define G4HumanPhantomMessenger_h 1
+#ifndef G4HUMANPHANTOMMESSENGER_H
+#define G4HUMANPHANTOMMESSENGER_H
 
 class G4HumanPhantomConstruction;
 
@@ -39,31 +39,31 @@ class G4UIcmdWithoutParameter;
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
+
 #include <iostream>
 
-class G4HumanPhantomMessenger: public G4UImessenger
+class G4HumanPhantomMessenger : public G4UImessenger
 {
-public:
-  G4HumanPhantomMessenger(G4HumanPhantomConstruction* myUsrPhtm);
-  ~G4HumanPhantomMessenger();
-    
-  void SetNewValue(G4UIcommand* command, G4String newValue);
+  public:
+    G4HumanPhantomMessenger(G4HumanPhantomConstruction* myUsrPhtm);
+    ~G4HumanPhantomMessenger();
 
-  void AddBodyPart(G4String);	      // Set Body Parts Sensitivity
+    void SetNewValue(G4UIcommand* command, G4String newValue);
 
-private:
-  G4HumanPhantomConstruction*    fUserPhantom;
+    void AddBodyPart(G4String);  // Set Body Parts Sensitivity
 
-  G4UIdirectory*                 fPhantomDir;
-  G4UIdirectory*                 fDir;
+  private:
+    G4HumanPhantomConstruction* fUserPhantom;
 
-  G4UIcmdWithAString*            fModelCmd; 
-  G4UIcmdWithAString*            fSexCmd;  
-  G4UIcmdWithAString*            fBodypartCmd;
-  G4UIcmdWithoutParameter*       fEndCmd;
+    G4UIdirectory* fPhantomDir;
+    G4UIdirectory* fDir;
 
-  G4String                       fBodypart;
-  G4bool                         fBps;
+    G4UIcmdWithAString* fModelCmd;
+    G4UIcmdWithAString* fSexCmd;
+    G4UIcmdWithAString* fBodypartCmd;
+    G4UIcmdWithoutParameter* fEndCmd;
+
+    G4String fBodypart;
+    G4bool fBps;
 };
 #endif
-

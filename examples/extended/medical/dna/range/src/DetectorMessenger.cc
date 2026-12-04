@@ -99,15 +99,18 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fMaterCmd) {
+  if (command == fMaterCmd)
+  {
     fDetector->SetMaterial(newValue);
   }
 
-  if (command == fRadiusCmd) {
+  if (command == fRadiusCmd)
+  {
     fDetector->SetRadius(fRadiusCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fTrackingCutCmd) {
+  if (command == fTrackingCutCmd)
+  {
     fDetector->SetTrackingCut(fTrackingCutCmd->GetNewDoubleValue(newValue));
   }
 }

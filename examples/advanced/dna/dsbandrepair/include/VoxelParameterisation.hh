@@ -30,27 +30,28 @@
 #ifndef VOXELPARAMETERISATION_HH
 #define VOXELPARAMETERISATION_HH
 
-#include "G4VPVParameterisation.hh"
+#include "PhysGeoImport.hh"
+
+#include "G4LogicalVolume.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4ThreeVector.hh"
 #include "G4UnitsTable.hh"
-#include "G4SystemOfUnits.hh"
+#include "G4VPVParameterisation.hh"
 #include "G4VPhysicalVolume.hh"
-#include "G4LogicalVolume.hh"
 #include "G4VSolid.hh"
 #include "G4VisAttributes.hh"
-#include "PhysGeoImport.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 class VoxelParameterisation : public G4VPVParameterisation
 {
-public:
-    VoxelParameterisation(std::map<G4String, G4LogicalVolume*>& voxelMap, 
-                            std::vector<Voxel>* voxels);
+  public:
+    VoxelParameterisation(std::map<G4String, G4LogicalVolume*>& voxelMap,
+                          std::vector<Voxel>* voxels);
     ~VoxelParameterisation() override;
 
     void ComputeTransformation(const G4int copyNo, G4VPhysicalVolume* physVol) const override;
 
-private:
+  private:
     std::map<G4String, G4LogicalVolume*> fVoxelMap;
     std::vector<Voxel>* fVoxels{nullptr};
 
@@ -60,4 +61,4 @@ private:
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#endif // VOXELPARAMETERISATION_HH
+#endif  // VOXELPARAMETERISATION_HH

@@ -74,12 +74,14 @@ void PhysListEmStandard::ConstructProcess()
   //
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "gamma") {
+    if (particleName == "gamma")
+    {
       pmanager->AddDiscreteProcess(new G4RayleighScattering);
       pmanager->AddDiscreteProcess(new G4PhotoElectricEffect);
       G4ComptonScattering* compt = new G4ComptonScattering;
@@ -88,29 +90,35 @@ void PhysListEmStandard::ConstructProcess()
       pmanager->AddDiscreteProcess(new G4GammaConversion);
       pmanager->AddDiscreteProcess(new G4GammaConversionToMuons);
     }
-    else if (particleName == "e-") {
+    else if (particleName == "e-")
+    {
       pmanager->AddProcess(new G4eIonisation, -1, -1, 1);
       pmanager->AddProcess(new G4eBremsstrahlung, -1, -1, 2);
     }
-    else if (particleName == "e+") {
+    else if (particleName == "e+")
+    {
       pmanager->AddProcess(new G4eIonisation, -1, -1, 1);
       pmanager->AddProcess(new G4eBremsstrahlung, -1, -1, 2);
       pmanager->AddProcess(new G4eplusAnnihilation, 0, -1, 3);
     }
-    else if (particleName == "mu+" || particleName == "mu-") {
+    else if (particleName == "mu+" || particleName == "mu-")
+    {
       pmanager->AddProcess(new G4MuIonisation, -1, -1, 1);
       pmanager->AddProcess(new G4MuBremsstrahlung, -1, -1, 2);
       pmanager->AddProcess(new G4MuPairProduction, -1, -1, 3);
     }
-    else if (particleName == "proton" || particleName == "pi-" || particleName == "pi+") {
+    else if (particleName == "proton" || particleName == "pi-" || particleName == "pi+")
+    {
       pmanager->AddProcess(new G4hIonisation, -1, -1, 1);
       pmanager->AddProcess(new G4hBremsstrahlung, -1, -1, 2);
       pmanager->AddProcess(new G4hPairProduction, -1, -1, 3);
     }
-    else if (particleName == "alpha" || particleName == "He3") {
+    else if (particleName == "alpha" || particleName == "He3")
+    {
       pmanager->AddProcess(new G4ionIonisation, -1, -1, 1);
     }
-    else if (particleName == "GenericIon") {
+    else if (particleName == "GenericIon")
+    {
       G4ionIonisation* ionIoni = new G4ionIonisation();
       ionIoni->SetEmModel(new G4IonParametrisedLossModel());
       pmanager->AddProcess(ionIoni, -1, -1, 1);

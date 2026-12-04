@@ -32,8 +32,8 @@
 //
 //
 
-#ifndef MolecularDNAHashing_h
-#define MolecularDNAHashing_h
+#ifndef MOLECULARDNAHASHING_H
+#define MOLECULARDNAHASHING_H
 
 #include <cstdint>
 #include <string>

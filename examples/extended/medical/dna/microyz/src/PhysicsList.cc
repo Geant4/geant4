@@ -65,7 +65,7 @@ PhysicsList::PhysicsList() : G4VModularPhysicsList()
 {
   fMessenger = std::make_unique<PhysicsListMessenger>(this);
   SetVerboseLevel(1);
-  fEmPhysicsList = std::make_unique<G4EmDNAPhysics_option2>();
+  fEmPhysicsList = std::make_unique<G4EmDNAPhysics_option4>();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -123,41 +123,50 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel > -1) {
+  if (verboseLevel > -1)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
 
   if (name == fEmName) return;
 
-  if (name == "dna_opt2") {
+  if (name == "dna_opt2")
+  {
     fEmName = name;
     fEmPhysicsList = std::make_unique<G4EmDNAPhysics_option2>();
   }
-  else if (name == "dna_opt4") {
+  else if (name == "dna_opt4")
+  {
     fEmName = name;
     fEmPhysicsList = std::make_unique<G4EmDNAPhysics_option4>();
   }
-  else if (name == "dna_opt6") {
+  else if (name == "dna_opt6")
+  {
     fEmName = name;
     fEmPhysicsList = std::make_unique<G4EmDNAPhysics_option6>();
   }
-  else if (name == "dna_opt8") {
+  else if (name == "dna_opt8")
+  {
     fEmName = name;
     fEmPhysicsList = std::make_unique<G4EmDNAPhysics_option8>();
   }
-  else if (name == "liv") {
+  else if (name == "liv")
+  {
     fEmName = name;
     fEmPhysicsList = std::make_unique<G4EmLivermorePhysics>();
   }
-  else if (name == "pene") {
+  else if (name == "pene")
+  {
     fEmName = name;
     fEmPhysicsList = std::make_unique<G4EmPenelopePhysics>();
   }
-  else if (name == "emstandard_opt4") {
+  else if (name == "emstandard_opt4")
+  {
     fEmName = name;
     fEmPhysicsList = std::make_unique<G4EmStandardPhysics_option4>();
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
            << " is not defined" << G4endl;
   }
@@ -171,11 +180,13 @@ void PhysicsList::AddTrackingCut()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "e-") {
+    if (particleName == "e-")
+    {
       ph->RegisterProcess(new G4UserSpecialCuts(), particle);
     }
   }
@@ -189,11 +200,13 @@ void PhysicsList::AddMaxStepSize()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "e-") {
+    if (particleName == "e-")
+    {
       ph->RegisterProcess(new G4StepLimiter(), particle);
     }
   }

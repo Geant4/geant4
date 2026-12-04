@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -43,18 +43,15 @@
 
 #include "CexmcIncidentParticleTrackInfo.hh"
 
+CexmcIncidentParticleTrackInfo::CexmcIncidentParticleTrackInfo(CexmcTrackType trackType_)
+  : CexmcTrackInfo(trackType_),
+    currentTrackLengthInTarget(0.),
+    finalTrackLengthInTarget(0.),
+    isStudiedProcessActivated(false),
+    needsTrackLengthResampling(false)
+{}
 
-CexmcIncidentParticleTrackInfo::CexmcIncidentParticleTrackInfo(
-                                                CexmcTrackType  trackType_ ) :
-    CexmcTrackInfo( trackType_ ), currentTrackLengthInTarget( 0. ),
-    finalTrackLengthInTarget( 0. ), isStudiedProcessActivated( false ),
-    needsTrackLengthResampling( false )
+G4int CexmcIncidentParticleTrackInfo::GetTypeInfo(void) const
 {
+  return CexmcIncidentParticleTrackType;
 }
-
-
-G4int  CexmcIncidentParticleTrackInfo::GetTypeInfo( void ) const
-{
-    return CexmcIncidentParticleTrackType;
-}
-

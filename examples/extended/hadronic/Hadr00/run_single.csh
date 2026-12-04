@@ -5,6 +5,6 @@
 #================================================
 
 rm -f $1.out
-$G4BIN/$G4SYSTEM/Hadr00 $2.in $1 >& $1.out 
+$G4BIN/$G4SYSTEM/Hadr00 $2.in $1 >& $1.out
 
 #

@@ -65,10 +65,7 @@ G4DecayProducts* G4PhaseSpaceDecayChannel::DecayIt(G4double parentMass)
   CheckAndFillParent();
   CheckAndFillDaughters();
 
-  if (parentMass > 0.0)
-    current_parent_mass.Put(parentMass);
-  else
-    current_parent_mass.Put(G4MT_parent_mass);
+  const G4double mass = parentMass > 0.0 ? parentMass : G4MT_parent_mass;
 
   switch (numberOfDaughters)
   {
@@ -82,16 +79,16 @@ G4DecayProducts* G4PhaseSpaceDecayChannel::DecayIt(G4double parentMass)
 #endif
       break;
     case 1:
-      products = OneBodyDecayIt();
+      products = OneBodyDecayIt(mass);
       break;
     case 2:
-      products = TwoBodyDecayIt();
+      products = TwoBodyDecayIt(mass);
       break;
     case 3:
-      products = ThreeBodyDecayIt();
+      products = ThreeBodyDecayIt(mass);
       break;
     default:
-      products = ManyBodyDecayIt();
+      products = ManyBodyDecayIt(mass);
       break;
   }
 #ifdef G4VERBOSE
@@ -105,14 +102,11 @@ G4DecayProducts* G4PhaseSpaceDecayChannel::DecayIt(G4double parentMass)
   return products;
 }
 
-G4DecayProducts* G4PhaseSpaceDecayChannel::OneBodyDecayIt()
+G4DecayProducts* G4PhaseSpaceDecayChannel::OneBodyDecayIt(G4double parentmass)
 {
 #ifdef G4VERBOSE
   if (GetVerboseLevel() > 1) G4cout << "G4PhaseSpaceDecayChannel::OneBodyDecayIt()" << G4endl;
 #endif
-  // parent mass
-  G4double parentmass = current_parent_mass.Get();
-
   // create parent G4DynamicParticle at rest
   G4ThreeVector dummy;
   auto parentparticle = new G4DynamicParticle(G4MT_parent, dummy, 0.0, parentmass);
@@ -136,14 +130,11 @@ G4DecayProducts* G4PhaseSpaceDecayChannel::OneBodyDecayIt()
   return products;
 }
 
-G4DecayProducts* G4PhaseSpaceDecayChannel::TwoBodyDecayIt()
+G4DecayProducts* G4PhaseSpaceDecayChannel::TwoBodyDecayIt(G4double parentmass)
 {
 #ifdef G4VERBOSE
   if (GetVerboseLevel() > 1) G4cout << "G4PhaseSpaceDecayChannel::TwoBodyDecayIt()" << G4endl;
 #endif
-  // parent mass
-  G4double parentmass = current_parent_mass.Get();
-
   // daughters'mass, width
   G4double daughtermass[2], daughterwidth[2];
   daughtermass[0] = G4MT_daughters_mass[0];
@@ -176,8 +167,8 @@ G4DecayProducts* G4PhaseSpaceDecayChannel::TwoBodyDecayIt()
         {
           G4cout << "G4PhaseSpaceDecayChannel::TwoBodyDecayIt()" << G4endl
                  << "Sum of daughter mass is larger than parent mass!" << G4endl;
-          G4cout << "Parent :" << G4MT_parent->GetParticleName() << "  "
-                 << current_parent_mass.Get() / GeV << G4endl;
+          G4cout << "Parent :" << G4MT_parent->GetParticleName() << "  " << parentmass / GeV
+                 << G4endl;
           G4cout << "Daughter 1 :" << G4MT_daughters[0]->GetParticleName() << "  "
                  << daughtermass[0] / GeV << G4endl;
           G4cout << "Daughter 2:" << G4MT_daughters[1]->GetParticleName() << "  "
@@ -215,8 +206,7 @@ G4DecayProducts* G4PhaseSpaceDecayChannel::TwoBodyDecayIt()
     {
       G4cout << "G4PhaseSpaceDecayChannel::TwoBodyDecayIt()" << G4endl
              << "Sum of daughter mass is larger than parent mass!" << G4endl;
-      G4cout << "Parent :" << G4MT_parent->GetParticleName() << "  "
-             << current_parent_mass.Get() / GeV << G4endl;
+      G4cout << "Parent :" << G4MT_parent->GetParticleName() << "  " << parentmass / GeV << G4endl;
       G4cout << "Daughter 1 :" << G4MT_daughters[0]->GetParticleName() << "  "
              << daughtermass[0] / GeV << G4endl;
       G4cout << "Daughter 2:" << G4MT_daughters[1]->GetParticleName() << "  "
@@ -264,15 +254,13 @@ G4DecayProducts* G4PhaseSpaceDecayChannel::TwoBodyDecayIt()
   return products;
 }
 
-G4DecayProducts* G4PhaseSpaceDecayChannel::ThreeBodyDecayIt()
+G4DecayProducts* G4PhaseSpaceDecayChannel::ThreeBodyDecayIt(G4double parentmass)
 {
   // Algorithm of this code originally written in GDECA3 of GEANT3
 
 #ifdef G4VERBOSE
   if (GetVerboseLevel() > 1) G4cout << "G4PhaseSpaceDecayChannel::ThreeBodyDecayIt()" << G4endl;
 #endif
-  // parent mass
-  G4double parentmass = current_parent_mass.Get();
   // daughters'mass
   G4double daughtermass[3], daughterwidth[3];
   G4double sumofdaughtermass = 0.0;
@@ -307,8 +295,8 @@ G4DecayProducts* G4PhaseSpaceDecayChannel::ThreeBodyDecayIt()
         {
           G4cout << "G4PhaseSpaceDecayChannel::ThreeBodyDecayIt()" << G4endl
                  << "Sum of daughter mass is larger than parent mass!" << G4endl;
-          G4cout << "Parent :" << G4MT_parent->GetParticleName() << "  "
-                 << current_parent_mass.Get() / GeV << G4endl;
+          G4cout << "Parent :" << G4MT_parent->GetParticleName() << "  " << parentmass / GeV
+                 << G4endl;
           G4cout << "Daughter 1 :" << G4MT_daughters[0]->GetParticleName() << "  "
                  << daughtermass[0] / GeV << G4endl;
           G4cout << "Daughter 2:" << G4MT_daughters[1]->GetParticleName() << "  "
@@ -356,8 +344,7 @@ G4DecayProducts* G4PhaseSpaceDecayChannel::ThreeBodyDecayIt()
     {
       G4cout << "G4PhaseSpaceDecayChannel::ThreeBodyDecayIt()" << G4endl
              << "Sum of daughter mass is larger than parent mass!" << G4endl;
-      G4cout << "Parent :" << G4MT_parent->GetParticleName() << "  "
-             << current_parent_mass.Get() / GeV << G4endl;
+      G4cout << "Parent :" << G4MT_parent->GetParticleName() << "  " << parentmass / GeV << G4endl;
       G4cout << "Daughter 1 :" << G4MT_daughters[0]->GetParticleName() << "  "
              << daughtermass[0] / GeV << G4endl;
       G4cout << "Daughter 2:" << G4MT_daughters[1]->GetParticleName() << "  "
@@ -479,7 +466,7 @@ G4DecayProducts* G4PhaseSpaceDecayChannel::ThreeBodyDecayIt()
   return products;
 }
 
-G4DecayProducts* G4PhaseSpaceDecayChannel::ManyBodyDecayIt()
+G4DecayProducts* G4PhaseSpaceDecayChannel::ManyBodyDecayIt(G4double parentmass)
 {
   // Algorithm of this code originally written in FORTRAN by M.Asai
   // **************************************************************
@@ -492,9 +479,6 @@ G4DecayProducts* G4PhaseSpaceDecayChannel::ManyBodyDecayIt()
 #ifdef G4VERBOSE
   if (GetVerboseLevel() > 1) G4cout << "G4PhaseSpaceDecayChannel::ManyBodyDecayIt()" << G4endl;
 #endif
-
-  // parent mass
-  G4double parentmass = current_parent_mass.Get();
 
   // parent particle
   G4ThreeVector dummy;
@@ -527,8 +511,7 @@ G4DecayProducts* G4PhaseSpaceDecayChannel::ManyBodyDecayIt()
     {
       G4cout << "G4PhaseSpaceDecayChannel::ManyBodyDecayIt()" << G4endl
              << "Sum of daughter mass is larger than parent mass!" << G4endl;
-      G4cout << "Parent :" << G4MT_parent->GetParticleName() << "  "
-             << current_parent_mass.Get() / GeV << G4endl;
+      G4cout << "Parent :" << G4MT_parent->GetParticleName() << "  " << parentmass / GeV << G4endl;
       G4cout << "Daughter 1 :" << G4MT_daughters[0]->GetParticleName() << "  "
              << daughtermass[0] / GeV << G4endl;
       G4cout << "Daughter 2:" << G4MT_daughters[1]->GetParticleName() << "  "

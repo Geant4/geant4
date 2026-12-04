@@ -54,6 +54,7 @@
 #include "G4MaterialPropertyVector.hh"
 #include "globals.hh"
 
+#include <string_view>
 #include <vector>
 
 class G4MaterialPropertiesTable
@@ -152,6 +153,14 @@ class G4MaterialPropertiesTable
     // Calculate the group velocity based on RINDEX
     G4MaterialPropertyVector* CalculateGROUPVEL();
 
+    // Build, search and extend the indices sorted by property name.
+    static std::vector<G4int> MakePropertyIndices(const std::vector<G4String>& names);
+    static G4int FindPropertyIndex(const std::vector<G4String>& names,
+                                   const std::vector<G4int>& indices, std::string_view key);
+    static void AddPropertyIndex(const std::vector<G4String>& names, std::vector<G4int>& indices);
+
+  private:
+
     // Vector of pointer to material property vectors.
     // All entries are initialized to nullptr.  Pointer is not null when mat.prop. vector defined.
     // Order of entries in MP defined by enum in G4MaterialPropertiesIndex.
@@ -162,6 +171,11 @@ class G4MaterialPropertiesTable
     // is 'true' if the property is defined.
     // Order of entries in MCP defined by enum in G4MaterialPropertiesIndex.
     std::vector<std::pair<G4double, G4bool>> fMCP;
+
+    // Indices sorted by property name for binary lookup without duplicating strings.
+    // The name vectors retain their enum/insertion order.
+    std::vector<G4int> fMatPropIndices;
+    std::vector<G4int> fMatConstPropIndices;
 
     std::vector<G4String> fMatPropNames;  // vector of strings of property names
     std::vector<G4String> fMatConstPropNames;  // vector of strings of property names

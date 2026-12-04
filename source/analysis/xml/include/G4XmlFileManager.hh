@@ -36,7 +36,7 @@
 #include "G4VTFileManager.hh"
 #include "globals.hh"
 
-#include "tools/waxml/ntuple"
+#include "tools/waxml/ntuple.hh"
 
 #include <fstream>
 #include <memory>

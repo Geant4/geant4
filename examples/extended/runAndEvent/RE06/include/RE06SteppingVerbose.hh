@@ -28,8 +28,8 @@
 
 class RE06SteppingVerbose;
 
-#ifndef RE06SteppingVerbose_h
-#define RE06SteppingVerbose_h 1
+#ifndef RE06STEPPINGVERBOSE_H
+#define RE06STEPPINGVERBOSE_H
 
 #include "G4SliceTimer.hh"
 #include "G4VSteppingVerbose.hh"

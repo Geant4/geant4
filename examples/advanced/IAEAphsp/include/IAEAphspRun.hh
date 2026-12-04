@@ -24,8 +24,8 @@
 // ********************************************************************
 //
 
-#ifndef IAEAphspRun_h
-#define IAEAphspRun_h 1
+#ifndef IAEAPHSPRUN_H
+#define IAEAPHSPRUN_H
 
 #include "G4Run.hh"
 
@@ -34,41 +34,34 @@ class G4Event;
 class G4IAEAphspWriter;
 class G4IAEAphspWriterStack;
 
-
 class IAEAphspRun : public G4Run
 {
+  public:
+    // constructor and destructor.
+    IAEAphspRun();
+    IAEAphspRun(G4IAEAphspWriterStack* iaeaStack);
+    virtual ~IAEAphspRun() override;
 
-public:
+    // virtual method from G4Run.
+    // The method is overriden in this class for scoring.
+    virtual void RecordEvent(const G4Event*) override;
 
-  // constructor and destructor.
-  IAEAphspRun();
-  IAEAphspRun(G4IAEAphspWriterStack* iaeaStack);
-  virtual ~IAEAphspRun() override;
+    // virtual method from G4Run.
+    // To merge local G4Run object into the global G4Run object.
+    virtual void Merge(const G4Run*) override;
 
-  // virtual method from G4Run. 
-  // The method is overriden in this class for scoring.
-  virtual void RecordEvent(const G4Event*) override;
+    // method to dump info into IAEAphsp output files
+    void DumpToIAEAphspFiles(const G4IAEAphspWriterStack*);
 
-  // virtual method from G4Run.
-  // To merge local G4Run object into the global G4Run object.
-  virtual void Merge(const G4Run*) override;
+    // Get/Set methods
+    G4IAEAphspWriter* GetIAEAphspWriter() const { return fIAEAphspWriter; }
+    G4IAEAphspWriterStack* GetIAEAphspWriterStack() const { return fIAEAphspWriterStack; }
 
-  // method to dump info into IAEAphsp output files
-  void DumpToIAEAphspFiles(const G4IAEAphspWriterStack*);
+  private:
+    // DATA MEMBERS
 
-  // Get/Set methods
-  G4IAEAphspWriter* GetIAEAphspWriter() const   { return fIAEAphspWriter; }
-  G4IAEAphspWriterStack* GetIAEAphspWriterStack() const
-  { return fIAEAphspWriterStack; }
-
-
-private:
-
-  // DATA MEMBERS
-  
-  G4IAEAphspWriter* fIAEAphspWriter = nullptr;
-  G4IAEAphspWriterStack* fIAEAphspWriterStack = nullptr;
-
+    G4IAEAphspWriter* fIAEAphspWriter = nullptr;
+    G4IAEAphspWriterStack* fIAEAphspWriterStack = nullptr;
 };
 
 #endif

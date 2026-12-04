@@ -39,8 +39,8 @@
 // Author: Christian Velten (2025)
 //
 
-#ifndef RunAction_hh
-#define RunAction_hh 1
+#ifndef RUNACTION_HH
+#define RUNACTION_HH
 
 #include "G4UserRunAction.hh"
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

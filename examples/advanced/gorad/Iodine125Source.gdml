@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd">
+
+  <define>
+    <position name="pos0" unit="m" x="0" y="0" z="0"/>
+    <rotation name="rot0" x="0" y="0" z="0"/>
+    <position name="pos83" unit="m" x="0" y="0" z="0"/>
+    <rotation name="rot83" x="-3.1415926535897931" y="-1.5707963267948966" z="0"/>
+    <position name="pos84" unit="m" x="-0.0018500000000000001" y="0" z="0"/>
+    <rotation name="rot84" x="0" y="0" z="0"/>
+    <position name="pos85" unit="m" x="0.0018500000000000001" y="0" z="0"/>
+    <rotation name="rot85" x="0" y="0" z="0"/>
+    <rotation name="rot87" x="-3.1415926535897931" y="-1.5707963267948966" z="0"/>
+    <position name="pos87" unit="m" x="0" y="0" z="-0.0018500000000000001"/>
+    <rotation name="rot87" x="-3.1415926535897931" y="-1.5707963267948966" z="0"/>
+    <rotation name="rot88" x="-3.1415926535897931" y="-1.5707963267948966" z="0"/>
+    <position name="pos87" unit="m" x="0" y="0" z="-0.0018500000000000001"/>
+    <position name="pos88" unit="m" x="0" y="0" z="0.0018500000000000001"/>
+    <position name="pos89" unit="m" x="0" y="0" z="0"/>
+    <rotation name="rot89" x="0" y="-0" z="0"/>
+    <position name="pos90" unit="m" x="0" y="0" z="0"/>
+    <rotation name="rot90" x="0" y="-0" z="0"/>
+    <position name="pos91" unit="m" x="0" y="0" z="0"/>
+    <rotation name="rot91" x="0" y="-0" z="0"/>
+  </define>
+
+  <solids>
+    <box name="WorldBox" lunit="m" x="0.050000000000000003" y="0.050000000000000003" z="0.050000000000000003"/>
+    <tube name="CapsuleBody" lunit="m" rmax="0.00040000000000000002" z="0.0037000000000000002" deltaphi="6.2831853071795862"/>
+    <sphere name="Endcap1" lunit="m" rmax="0.00040000000000000002" startphi="0" deltaphi="6.2831853071795862" starttheta="0" deltatheta="3.1415926535897931" rmin="0"/>
+    <sphere name="Endcap2" lunit="m" rmax="0.00040000000000000002" startphi="0" deltaphi="6.2831853071795862" starttheta="0" deltatheta="3.1415926535897931" rmin="0"/>
+    <multiUnion name="TitaniumCapsule">
+      <multiUnionNode name="node-1">
+        <solid ref="CapsuleBody"/>
+      </multiUnionNode>
+      <multiUnionNode name="node-2">
+        <solid ref="Endcap1"/>
+        <positionref ref="pos87"/>
+        <rotationref ref="rot87"/>
+      </multiUnionNode>
+      <multiUnionNode name="node-3">
+        <solid ref="Endcap2"/>
+        <positionref ref="pos88"/>
+        <rotationref ref="rot88"/>
+      </multiUnionNode>
+    </multiUnion>
+    <tube name="InnerVoid" lunit="m" rmax="0.00035" z="0.0037000000000000002" deltaphi="6.2831853071795862"/>
+    <tube name="IodineCoat" lunit="m" rmax="0.00025999999999999998" z="0.0030000000000000001" deltaphi="6.2831853071795862"/>
+    <tube name="RadiatorCore" lunit="m" rmax="0.00025000000000000001" z="0.0028999999999999998" deltaphi="6.2831853071795862"/>
+  </solids>
+  <structure>
+    <volume name="RadiatorCore_vol">
+      <materialref ref="G4_Ag"/>
+      <solidref ref="RadiatorCore"/>
+    </volume>
+    <volume name="IodineCoat_vol">
+      <materialref ref="G4_I"/>
+      <solidref ref="IodineCoat"/>
+      <physvol name="RadiatorCore_pv">
+        <volumeref ref="RadiatorCore_vol"/>
+        <positionref ref="pos91"/>
+        <rotationref ref="rot91"/>
+      </physvol>
+    </volume>
+    <volume name="InnerVoid_vol">
+      <materialref ref="G4_WATER"/>
+      <solidref ref="InnerVoid"/>
+      <physvol name="IodineCoat_pv">
+        <volumeref ref="IodineCoat_vol"/>
+        <positionref ref="pos90"/>
+        <rotationref ref="rot90"/>
+      </physvol>
+    </volume>
+    <volume name="TitaniumCapsule_vol">
+      <materialref ref="G4_Ti"/>
+      <solidref ref="TitaniumCapsule"/>
+      <physvol name="InnerVoid_pv">
+        <volumeref ref="InnerVoid_vol"/>
+        <positionref ref="pos89"/>
+        <rotationref ref="rot89"/>
+      </physvol>
+    </volume>
+    <volume name="World">
+      <materialref ref="G4_WATER"/>
+      <solidref ref="WorldBox"/>
+      <physvol name="TitaniumCapsule_pv">
+        <volumeref ref="TitaniumCapsule_vol"/>
+        <positionref ref="pos83"/>
+        <rotationref ref="rot83"/>
+      </physvol>
+    </volume>
+  </structure>
+  <setup name="Default" version="1.0">
+    <world ref="World"/>
+  </setup>
+</gdml>

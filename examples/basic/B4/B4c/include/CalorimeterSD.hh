@@ -26,8 +26,8 @@
 /// \file CalorimeterSD.hh
 /// \brief Definition of the B4c::CalorimeterSD class
 
-#ifndef B4cCalorimeterSD_h
-#define B4cCalorimeterSD_h 1
+#ifndef B4CCALORIMETERSD_H
+#define B4CCALORIMETERSD_H
 
 #include "CalorHit.hh"
 

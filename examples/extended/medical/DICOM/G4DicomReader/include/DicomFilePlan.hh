@@ -29,8 +29,8 @@
 // ROTATIONS: http://dicom.nema.org/medical/dicom/2014c/output/chtml/part03/sect_C.31.3.html
 // http://arxiv.org/pdf/1406.0014.pdf
 
-#ifndef DicomFilePlan__HH
-#define DicomFilePlan__HH
+#ifndef DICOMFILEPLAN__HH
+#define DICOMFILEPLAN__HH
 
 #include "DicomVFile.hh"
 class DcmDataSet;

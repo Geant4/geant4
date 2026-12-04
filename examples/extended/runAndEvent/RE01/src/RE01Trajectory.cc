@@ -55,12 +55,15 @@ RE01Trajectory::RE01Trajectory(const G4Track* aTrack)
   fParticleName = fParticleDefinition->GetParticleName();
   fPDGCharge = fParticleDefinition->GetPDGCharge();
   fPDGEncoding = fParticleDefinition->GetPDGEncoding();
-  if (fParticleName == "unknown") {
+  if (fParticleName == "unknown")
+  {
     G4PrimaryParticle* pp = aTrack->GetDynamicParticle()->GetPrimaryParticle();
-    if (pp) {
+    if (pp)
+    {
       if (pp->GetCharge() < DBL_MAX) fPDGCharge = pp->GetCharge();
       fPDGEncoding = pp->GetPDGcode();
-      if (pp->GetG4code() != 0) {
+      if (pp->GetG4code() != 0)
+      {
         fParticleName += " : ";
         fParticleName += pp->GetG4code()->GetParticleName();
       }
@@ -69,13 +72,16 @@ RE01Trajectory::RE01Trajectory(const G4Track* aTrack)
   fTrackID = aTrack->GetTrackID();
   RE01TrackInformation* trackInfo = (RE01TrackInformation*)(aTrack->GetUserInformation());
   fTrackStatus = trackInfo->GetTrackingStatus();
-  if (fTrackStatus == 1) {
+  if (fTrackStatus == 1)
+  {
     fParentID = aTrack->GetParentID();
   }
-  else if (fTrackStatus == 2) {
+  else if (fTrackStatus == 2)
+  {
     fParentID = trackInfo->GetSourceTrackID();
   }
-  else {
+  else
+  {
     fParentID = -1;
   }
   fPositionRecord = new RE01TrajectoryPointContainer();
@@ -89,7 +95,8 @@ RE01Trajectory::RE01Trajectory(const G4Track* aTrack)
 RE01Trajectory::~RE01Trajectory()
 {
   size_t i;
-  for (i = 0; i < fPositionRecord->size(); i++) {
+  for (i = 0; i < fPositionRecord->size(); i++)
+  {
     delete (*fPositionRecord)[i];
   }
   fPositionRecord->clear();
@@ -109,7 +116,8 @@ void RE01Trajectory::ShowTrajectory(std::ostream& os) const
      << "  Global time : " << G4BestUnit(fGlobalTime, "Time") << G4endl;
   os << "  Current trajectory has " << fPositionRecord->size() << " points." << G4endl;
 
-  for (size_t i = 0; i < fPositionRecord->size(); i++) {
+  for (size_t i = 0; i < fPositionRecord->size(); i++)
+  {
     G4TrajectoryPoint* aTrajectoryPoint = (G4TrajectoryPoint*)((*fPositionRecord)[i]);
     os << "Point[" << i << "]"
        << " Position= " << aTrajectoryPoint->GetPosition() << G4endl;
@@ -123,7 +131,8 @@ void RE01Trajectory::DrawTrajectory() const
   G4ThreeVector pos;
 
   G4Polyline pPolyline;
-  for (size_t i = 0; i < fPositionRecord->size(); i++) {
+  for (size_t i = 0; i < fPositionRecord->size(); i++)
+  {
     G4TrajectoryPoint* aTrajectoryPoint = (G4TrajectoryPoint*)((*fPositionRecord)[i]);
     pos = aTrajectoryPoint->GetPosition();
     pPolyline.push_back(pos);
@@ -138,13 +147,15 @@ void RE01Trajectory::DrawTrajectory() const
   else if (fParticleDefinition == G4MuonMinus::MuonMinusDefinition()
            || fParticleDefinition == G4MuonPlus::MuonPlusDefinition())
     colour = G4Colour(0., 1., 0.);
-  else if (fParticleDefinition->GetParticleType() == "meson") {
+  else if (fParticleDefinition->GetParticleType() == "meson")
+  {
     if (fPDGCharge != 0.)
       colour = G4Colour(1., 0., 0.);
     else
       colour = G4Colour(0.5, 0., 0.);
   }
-  else if (fParticleDefinition->GetParticleType() == "baryon") {
+  else if (fParticleDefinition->GetParticleType() == "baryon")
+  {
     if (fPDGCharge != 0.)
       colour = G4Colour(0., 1., 1.);
     else
@@ -161,7 +172,8 @@ const std::map<G4String, G4AttDef>* RE01Trajectory::GetAttDefs() const
 {
   G4bool isNew;
   std::map<G4String, G4AttDef>* store = G4AttDefStore::GetInstance("RE01Trajectory", isNew);
-  if (isNew) {
+  if (isNew)
+  {
     G4String id("ID");
     (*store)[id] = G4AttDef(id, "Track ID", "Bookkeeping", "", "G4int");
 
@@ -241,7 +253,8 @@ void RE01Trajectory::MergeTrajectory(G4VTrajectory* secondTrajectory)
   G4int ent = seco->GetPointEntries();
   //
   // initial point of the second trajectory should not be merged
-  for (int i = 1; i < ent; i++) {
+  for (int i = 1; i < ent; i++)
+  {
     fPositionRecord->push_back((*(seco->fPositionRecord))[i]);
   }
   delete (*seco->fPositionRecord)[0];

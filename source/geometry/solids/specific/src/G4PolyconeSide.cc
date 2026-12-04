@@ -167,6 +167,16 @@ G4PolyconeSide::G4PolyconeSide(const G4PolyconeSideRZ* prevRZ, const G4PolyconeS
   lAdj = std::sqrt(rNormEdge[1] * rNormEdge[1] + zNormEdge[1] * zNormEdge[1]);
   rNormEdge[1] /= lAdj;
   zNormEdge[1] /= lAdj;
+
+  // Screen reentrant endpoints in the dominant RZ coordinate. Cache the
+  // projected tolerance so ordinary face hits need no endpoint projection.
+  fConcaveStart = !allBehind && prevRS * zS - prevZS * rS < 0.;
+  fConcaveEnd = !allBehind && rS * nextZS - zS * nextRS < 0.;
+  fEdgeUseZ = std::abs(zS) >= std::abs(rS);
+  const G4double component = fEdgeUseZ ? zS : rS;
+  fEdgeForward = component > 0.;
+  fEdgeStartLimit = (fEdgeUseZ ? z[0] : r[0]) + 0.5 * kCarTolerance * component;
+  fEdgeEndLimit = (fEdgeUseZ ? z[1] : r[1]) - 0.5 * kCarTolerance * component;
 }
 
 // Fake default constructor - sets only member data and allocates memory
@@ -246,6 +256,12 @@ void G4PolyconeSide::CopyStuff(const G4PolyconeSide& source)
   deltaPhi = source.deltaPhi;
   phiIsOpen = source.phiIsOpen;
   allBehind = source.allBehind;
+  fConcaveStart = source.fConcaveStart;
+  fConcaveEnd = source.fConcaveEnd;
+  fEdgeUseZ = source.fEdgeUseZ;
+  fEdgeForward = source.fEdgeForward;
+  fEdgeStartLimit = source.fEdgeStartLimit;
+  fEdgeEndLimit = source.fEdgeEndLimit;
 
   kCarTolerance = source.kCarTolerance;
   fSurfaceArea = source.fSurfaceArea;
@@ -307,62 +323,57 @@ G4bool G4PolyconeSide::Intersect(const G4ThreeVector& p, const G4ThreeVector& v,
 
   if (PointOnCone(hit, normSign, p, v, normal))
   {
+    // PointOnCone has checked the direction at the hit.
     //
-    // Good intersection! What about the normal?
+    // We have a valid intersection, but it could very easily
+    // be behind the point. To decide if we tolerate this,
+    // we have to see if the point p is on the surface near
+    // the intersecting point.
     //
-    if (normSign * v.dot(normal) > 0)
+    // What does it mean exactly for the point p to be "near"
+    // the intersection? It means that if we draw a line from
+    // p to the hit, the line remains entirely within the
+    // tolerance bounds of the cone. To test this, we can
+    // ask if the normal is correct near p.
+    //
+    G4double pr = p.perp();
+    if (pr < DBL_MIN)
+    {
+      pr = DBL_MIN;
+    }
+    G4ThreeVector pNormal(rNorm * p.x() / pr, rNorm * p.y() / pr, zNorm);
+    if (normSign * v.dot(pNormal) > 0)
     {
       //
-      // We have a valid intersection, but it could very easily
-      // be behind the point. To decide if we tolerate this,
-      // we have to see if the point p is on the surface near
-      // the intersecting point.
+      // p and intersection in same hemisphere
       //
-      // What does it mean exactly for the point p to be "near"
-      // the intersection? It means that if we draw a line from
-      // p to the hit, the line remains entirely within the
-      // tolerance bounds of the cone. To test this, we can
-      // ask if the normal is correct near p.
-      //
-      G4double pr = p.perp();
-      if (pr < DBL_MIN)
+      G4double distOutside2;
+      distFromSurface = -normSign * DistanceAway(p, false, distOutside2);
+      if (distOutside2 < surfTolerance * surfTolerance)
       {
-        pr = DBL_MIN;
-      }
-      G4ThreeVector pNormal(rNorm * p.x() / pr, rNorm * p.y() / pr, zNorm);
-      if (normSign * v.dot(pNormal) > 0)
-      {
-        //
-        // p and intersection in same hemisphere
-        //
-        G4double distOutside2;
-        distFromSurface = -normSign * DistanceAway(p, false, distOutside2);
-        if (distOutside2 < surfTolerance * surfTolerance)
+        if (distFromSurface > -surfTolerance && (s1 >= 0. || distFromSurface < surfTolerance))
         {
-          if (distFromSurface > -surfTolerance)
-          {
-            //
-            // We are just inside or away from the
-            // surface. Accept *any* value of distance.
-            //
-            distance = s1;
-            return true;
-          }
+          //
+          // We are just inside or away from the
+          // surface. A backward hit is only valid within surface tolerance.
+          //
+          distance = s1;
+          return true;
         }
       }
-      else
-      {
-        distFromSurface = s1;
-      }
+    }
+    else
+    {
+      distFromSurface = s1;
+    }
 
-      //
-      // Accept positive distances
-      //
-      if (s1 > 0)
-      {
-        distance = s1;
-        return true;
-      }
+    //
+    // Accept positive distances
+    //
+    if (s1 > 0)
+    {
+      distance = s1;
+      return true;
     }
   }
 
@@ -378,40 +389,35 @@ G4bool G4PolyconeSide::Intersect(const G4ThreeVector& p, const G4ThreeVector& v,
 
   if (PointOnCone(hit, normSign, p, v, normal))
   {
-    //
-    // Good intersection! What about the normal?
-    //
-    if (normSign * v.dot(normal) > 0)
+    // Check whether the starting point is in the same hemisphere.
+    G4double pr = p.perp();
+    if (pr < DBL_MIN)
     {
-      G4double pr = p.perp();
-      if (pr < DBL_MIN)
+      pr = DBL_MIN;
+    }
+    G4ThreeVector pNormal(rNorm * p.x() / pr, rNorm * p.y() / pr, zNorm);
+    if (normSign * v.dot(pNormal) > 0)
+    {
+      G4double distOutside2;
+      distFromSurface = -normSign * DistanceAway(p, false, distOutside2);
+      if (distOutside2 < surfTolerance * surfTolerance)
       {
-        pr = DBL_MIN;
-      }
-      G4ThreeVector pNormal(rNorm * p.x() / pr, rNorm * p.y() / pr, zNorm);
-      if (normSign * v.dot(pNormal) > 0)
-      {
-        G4double distOutside2;
-        distFromSurface = -normSign * DistanceAway(p, false, distOutside2);
-        if (distOutside2 < surfTolerance * surfTolerance)
+        if (distFromSurface > -surfTolerance && (s2 >= 0. || distFromSurface < surfTolerance))
         {
-          if (distFromSurface > -surfTolerance)
-          {
-            distance = s2;
-            return true;
-          }
+          distance = s2;
+          return true;
         }
       }
-      else
-      {
-        distFromSurface = s2;
-      }
+    }
+    else
+    {
+      distFromSurface = s2;
+    }
 
-      if (s2 > 0)
-      {
-        distance = s2;
-        return true;
-      }
+    if (s2 > 0)
+    {
+      distance = s2;
+      return true;
     }
   }
 
@@ -1221,6 +1227,33 @@ G4bool G4PolyconeSide::PointOnCone(const G4ThreeVector& hit, G4double normSign,
   {
     normal = G4ThreeVector(rNorm * hit.x() / rx, rNorm * hit.y() / rx, zNorm);
   }
+  if (!(normSign * v.dot(normal) > 0.))
+  {
+    return false;
+  }
+
+  // At a reentrant RZ corner the material is on the inside of either face.
+  // Crossing this face is not an exit if the ray enters its neighbour.
+  if (normSign > 0. && (fConcaveStart || fConcaveEnd))
+  {
+    const G4double coordinate = fEdgeUseZ ? hit.z() : rx;
+    const G4bool atStart =
+      fConcaveStart
+      && (fEdgeForward ? coordinate <= fEdgeStartLimit : coordinate >= fEdgeStartLimit);
+    const G4bool atEnd =
+      fConcaveEnd && (fEdgeForward ? coordinate >= fEdgeEndLimit : coordinate <= fEdgeEndLimit);
+    if (atStart || atEnd)
+    {
+      const G4double vr =
+        rx > DBL_MIN ? (v.x() * hit.x() + v.y() * hit.y()) / rx : std::hypot(v.x(), v.y());
+      if ((atStart && prevZS * vr - prevRS * v.z() < 0.)
+          || (atEnd && nextZS * vr - nextRS * v.z() < 0.))
+      {
+        return false;
+      }
+    }
+  }
+
   return true;
 }
 

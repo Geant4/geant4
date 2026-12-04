@@ -59,14 +59,17 @@ Run::Run(DetectorConstruction* det) : fDetector(det) {}
 void Run::Merge(std::map<G4String, ParticleData>& destinationMap,
                 const std::map<G4String, ParticleData>& sourceMap) const
 {
-  for (const auto& particleData : sourceMap) {
+  for (const auto& particleData : sourceMap)
+  {
     G4String name = particleData.first;
     const ParticleData& localData = particleData.second;
-    if (destinationMap.find(name) == destinationMap.end()) {
+    if (destinationMap.find(name) == destinationMap.end())
+    {
       destinationMap[name] = ParticleData(localData.fCount, localData.fEmean, localData.fEmin,
                                           localData.fEmax, localData.fTmean);
     }
-    else {
+    else
+    {
       ParticleData& data = destinationMap[name];
       data.fCount += localData.fCount;
       data.fEmean += localData.fEmean;
@@ -94,10 +97,12 @@ void Run::CountProcesses(const G4VProcess* process)
   if (process == nullptr) return;
   G4String procName = process->GetProcessName();
   std::map<G4String, G4int>::iterator it = fProcCounter.find(procName);
-  if (it == fProcCounter.end()) {
+  if (it == fProcCounter.end())
+  {
     fProcCounter[procName] = 1;
   }
-  else {
+  else
+  {
     fProcCounter[procName]++;
   }
 }
@@ -107,10 +112,12 @@ void Run::CountProcesses(const G4VProcess* process)
 void Run::ParticleCount(G4String name, G4double Ekin, G4double meanLife)
 {
   std::map<G4String, ParticleData>::iterator it = fParticleDataMap1.find(name);
-  if (it == fParticleDataMap1.end()) {
+  if (it == fParticleDataMap1.end())
+  {
     fParticleDataMap1[name] = ParticleData(1, Ekin, Ekin, Ekin, meanLife);
   }
-  else {
+  else
+  {
     ParticleData& data = it->second;
     data.fCount++;
     data.fEmean += Ekin;
@@ -143,10 +150,12 @@ void Run::AddEflow(G4double eflow)
 void Run::ParticleFlux(G4String name, G4double Ekin)
 {
   std::map<G4String, ParticleData>::iterator it = fParticleDataMap2.find(name);
-  if (it == fParticleDataMap2.end()) {
+  if (it == fParticleDataMap2.end())
+  {
     fParticleDataMap2[name] = ParticleData(1, Ekin, Ekin, Ekin, -1 * ns);
   }
-  else {
+  else
+  {
     ParticleData& data = it->second;
     data.fCount++;
     data.fEmean += Ekin;
@@ -167,7 +176,8 @@ G4int Run::GetIonId(G4String ionName)
   // updating the global ion map needs to be locked
 
   std::map<G4String, G4int>::const_iterator it = fgIonMap.find(ionName);
-  if (it == fgIonMap.end()) {
+  if (it == fgIonMap.end())
+  {
     fgIonMap[ionName] = fgIonId;
     if (fgIonId < (kMaxHisto2 - 1)) fgIonId++;
   }
@@ -193,13 +203,16 @@ void Run::Merge(const G4Run* run)
   fEnergyFlow2 += localRun->fEnergyFlow2;
 
   // map: processes count
-  for (const auto& procCounter : localRun->fProcCounter) {
+  for (const auto& procCounter : localRun->fProcCounter)
+  {
     G4String procName = procCounter.first;
     G4int localCount = procCounter.second;
-    if (fProcCounter.find(procName) == fProcCounter.end()) {
+    if (fProcCounter.find(procName) == fProcCounter.end())
+    {
       fProcCounter[procName] = localCount;
     }
-    else {
+    else
+    {
       fProcCounter[procName] += localCount;
     }
   }
@@ -231,7 +244,8 @@ void Run::EndOfRun()
          << G4BestUnit(fDetector->GetAbsorThickness(), "Length") << " of " << material->GetName()
          << " (density: " << G4BestUnit(density, "Volumic Mass") << ")" << G4endl;
 
-  if (numberOfEvent == 0) {
+  if (numberOfEvent == 0)
+  {
     G4cout.precision(dfprec);
     return;
   }
@@ -240,7 +254,8 @@ void Run::EndOfRun()
   //
   G4cout << "\n Process calls frequency :" << G4endl;
   G4int index = 0;
-  for (const auto& procCounter : fProcCounter) {
+  for (const auto& procCounter : fProcCounter)
+  {
     G4String procName = procCounter.first;
     G4int count = procCounter.second;
     G4String space = " ";
@@ -253,7 +268,8 @@ void Run::EndOfRun()
   //
   G4cout << "\n List of generated particles (with meanLife != 0):" << G4endl;
 
-  for (const auto& particleData : fParticleDataMap1) {
+  for (const auto& particleData : fParticleDataMap1)
+  {
     G4String name = particleData.first;
     ParticleData data = particleData.second;
     G4int count = data.fCount;
@@ -302,7 +318,8 @@ void Run::EndOfRun()
   //
   G4cout << "\n List of particles emerging from the target :" << G4endl;
 
-  for (const auto& particleData : fParticleDataMap2) {
+  for (const auto& particleData : fParticleDataMap2)
+  {
     G4String name = particleData.first;
     ParticleData data = particleData.second;
     G4int count = data.fCount;
@@ -324,7 +341,8 @@ void Run::EndOfRun()
   // Update the histogram titles according to the ion map
   // and print new titles
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  for (const auto& ionMapElement : fgIonMap) {
+  for (const auto& ionMapElement : fgIonMap)
+  {
     G4String ionName = ionMapElement.first;
     G4int h1Id = ionMapElement.second;
     // print new titles
@@ -346,7 +364,8 @@ void Run::EndOfRun()
   G4double fac = (1. / (numberOfEvent * binWidth)) * (mm / MeV);
   analysisManager->ScaleH1(ih, fac);
 
-  for (ih = 14; ih < 24; ih++) {
+  for (ih = 14; ih < 24; ih++)
+  {
     binWidth = analysisManager->GetH1Width(ih);
     G4double unit = analysisManager->GetH1Unit(ih);
     fac = (second / (binWidth * unit));

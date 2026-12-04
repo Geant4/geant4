@@ -61,4 +61,3 @@ add_custom_target(gflash3 DEPENDS ExGflash3)
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS ExGflash3 DESTINATION bin)
-

@@ -44,6 +44,84 @@
 
 #define G4warn G4cout
 
+////////////// /vis/set/AColour ////////////////////////////////////
+
+// Create command for setting the colour of specialised items
+// The colour is used in certain /vis/scene/add/ commands - see G4VisCommandsScaneAdd.cc
+G4VisCommandSetAColour::G4VisCommandSetAColour(const G4String& item, const G4String& defaultColour)
+  : fItem(item)
+{
+  // Convert defaultColour
+  G4Colour c;
+  if (!G4Colour::GetColour(defaultColour, c))
+  {
+    G4ExceptionDescription ed;
+    ed << "Colour \"" << defaultColour << "\" not recognised.";
+    G4Exception("G4VisCommandSetAColour constructor", "visman1004", FatalErrorInArgument, ed);
+  }
+
+  G4bool omitable;
+  if (item == "")
+  {
+    fpCommand = new G4UIcommand(G4String("/vis/set/colour"), this);
+  }
+  else
+  {
+    fpCommand = new G4UIcommand(G4String("/vis/set/" + item + "Colour"), this);
+  }
+  fpCommand->SetGuidance(
+    G4String("Defines colour and opacity for \"/vis/scene/add/" + item + "\" commands."));
+  fpCommand->SetGuidance(ConvertToColourGuidance());
+  fpCommand->SetGuidance(G4String("Default: " + defaultColour));
+  G4UIparameter* parameter;
+  parameter = new G4UIparameter("red", 's', omitable = true);
+  parameter->SetGuidance(
+    "Red component or a string, e.g., \"cyan\" (green and blue parameters are ignored).");
+  parameter->SetDefaultValue(G4UIcommand::ConvertToString(c.GetRed()));
+  fpCommand->SetParameter(parameter);
+  parameter = new G4UIparameter("green", 'd', omitable = true);
+  parameter->SetDefaultValue(c.GetGreen());
+  fpCommand->SetParameter(parameter);
+  parameter = new G4UIparameter("blue", 'd', omitable = true);
+  parameter->SetDefaultValue(c.GetBlue());
+  fpCommand->SetParameter(parameter);
+  parameter = new G4UIparameter("alpha", 'd', omitable = true);
+  parameter->SetDefaultValue(c.GetAlpha());
+  parameter->SetGuidance("Opacity");
+  fpCommand->SetParameter(parameter);
+
+  // Fill colour map
+  fCurrentColourMap[item] = c;
+}
+
+G4VisCommandSetAColour::~G4VisCommandSetAColour()
+{
+  delete fpCommand;
+}
+
+G4String G4VisCommandSetAColour::GetCurrentValue(G4UIcommand*)
+{
+  return G4String();
+}
+
+void G4VisCommandSetAColour::SetNewValue(G4UIcommand*, G4String newValue)
+{
+  G4VisManager::Verbosity verbosity = fpVisManager->GetVerbosity();
+
+  G4String redOrString;
+  G4double green, blue, opacity;
+  std::istringstream iss(newValue);
+  iss >> redOrString >> green >> blue >> opacity;
+
+  ConvertToColour(fCurrentColourMap[fItem], redOrString, green, blue, opacity);
+
+  if (verbosity >= G4VisManager::confirmations)
+  {
+    G4cout << "Colour for future \"" << fItem << "\" commands has been set to "
+           << fCurrentColourMap[fItem] << '.' << G4endl;
+  }
+}
+
 ////////////// /vis/set/arrow3DLineSegmentsPerCircle ////////////////////////////////////
 
 G4VisCommandSetArrow3DLineSegmentsPerCircle::G4VisCommandSetArrow3DLineSegmentsPerCircle()
@@ -79,64 +157,6 @@ void G4VisCommandSetArrow3DLineSegmentsPerCircle::SetNewValue(G4UIcommand*, G4St
     G4cout << "Number of line segments per circle for drawing 3D arrows for future"
               "\n  \"/vis/scene/add/\" commands has been set to "
            << fCurrentArrow3DLineSegmentsPerCircle << G4endl;
-  }
-}
-
-////////////// /vis/set/colour ////////////////////////////////////
-
-G4VisCommandSetColour::G4VisCommandSetColour()
-{
-  G4bool omitable;
-  fpCommand = new G4UIcommand("/vis/set/colour", this);
-  fpCommand->SetGuidance("Defines colour and opacity for future \"/vis/scene/add/\" commands.");
-  fpCommand->SetGuidance(
-    "(Except \"/vis/scene/add/text\" commands - see \"/vis/set/textColour\".)");
-  fpCommand->SetGuidance(ConvertToColourGuidance());
-  fpCommand->SetGuidance("Default: white and opaque.");
-  G4UIparameter* parameter;
-  parameter = new G4UIparameter("red", 's', omitable = true);
-  parameter->SetGuidance(
-    "Red component or a string, e.g., \"cyan\" (green and blue parameters are ignored).");
-  parameter->SetDefaultValue("1.");
-  fpCommand->SetParameter(parameter);
-  parameter = new G4UIparameter("green", 'd', omitable = true);
-  parameter->SetDefaultValue(1.);
-  fpCommand->SetParameter(parameter);
-  parameter = new G4UIparameter("blue", 'd', omitable = true);
-  parameter->SetDefaultValue(1.);
-  fpCommand->SetParameter(parameter);
-  parameter = new G4UIparameter("alpha", 'd', omitable = true);
-  parameter->SetDefaultValue(1.);
-  parameter->SetGuidance("Opacity");
-  fpCommand->SetParameter(parameter);
-}
-
-G4VisCommandSetColour::~G4VisCommandSetColour()
-{
-  delete fpCommand;
-}
-
-G4String G4VisCommandSetColour::GetCurrentValue(G4UIcommand*)
-{
-  return G4String();
-}
-
-void G4VisCommandSetColour::SetNewValue(G4UIcommand*, G4String newValue)
-{
-  G4VisManager::Verbosity verbosity = fpVisManager->GetVerbosity();
-
-  G4String redOrString;
-  G4double green, blue, opacity;
-  std::istringstream iss(newValue);
-  iss >> redOrString >> green >> blue >> opacity;
-
-  ConvertToColour(fCurrentColour, redOrString, green, blue, opacity);
-
-  if (verbosity >= G4VisManager::confirmations)
-  {
-    G4cout << "Colour for future \"/vis/scene/add/\" commands has been set to " << fCurrentColour
-           << ".\n(Except \"/vis/scene/add/text\" commands - use \"/vis/set/textColour\".)"
-           << G4endl;
   }
 }
 
@@ -235,64 +255,9 @@ void G4VisCommandSetLineWidth::SetNewValue(G4UIcommand*, G4String newValue)
 
   if (verbosity >= G4VisManager::warnings)
   {
-    G4warn << "Line width for *future* \"/vis/scene/add/\" commands has been set to "
+    G4warn << "Line width for future \"/vis/scene/add/\" commands has been set to "
            << fCurrentLineWidth << "\nSee \"/vis/viewer/set/lineWidth\" for more information."
            << G4endl;
-  }
-}
-
-////////////// /vis/set/textColour ////////////////////////////////////
-
-G4VisCommandSetTextColour::G4VisCommandSetTextColour()
-{
-  G4bool omitable;
-  fpCommand = new G4UIcommand("/vis/set/textColour", this);
-  fpCommand->SetGuidance("Defines colour and opacity for future \"/vis/scene/add/text\" commands.");
-  fpCommand->SetGuidance(ConvertToColourGuidance());
-  fpCommand->SetGuidance("Default: blue and opaque.");
-  G4UIparameter* parameter;
-  parameter = new G4UIparameter("red", 's', omitable = true);
-  parameter->SetGuidance(
-    "Red component or a string, e.g., \"cyan\" (green and blue parameters are ignored).");
-  parameter->SetDefaultValue("0.");
-  fpCommand->SetParameter(parameter);
-  parameter = new G4UIparameter("green", 'd', omitable = true);
-  parameter->SetDefaultValue(0.);
-  fpCommand->SetParameter(parameter);
-  parameter = new G4UIparameter("blue", 'd', omitable = true);
-  parameter->SetDefaultValue(1.);
-  fpCommand->SetParameter(parameter);
-  parameter = new G4UIparameter("alpha", 'd', omitable = true);
-  parameter->SetDefaultValue(1.);
-  parameter->SetGuidance("Opacity");
-  fpCommand->SetParameter(parameter);
-}
-
-G4VisCommandSetTextColour::~G4VisCommandSetTextColour()
-{
-  delete fpCommand;
-}
-
-G4String G4VisCommandSetTextColour::GetCurrentValue(G4UIcommand*)
-{
-  return G4String();
-}
-
-void G4VisCommandSetTextColour::SetNewValue(G4UIcommand*, G4String newValue)
-{
-  G4VisManager::Verbosity verbosity = fpVisManager->GetVerbosity();
-
-  G4String redOrString;
-  G4double green, blue, opacity;
-  std::istringstream iss(newValue);
-  iss >> redOrString >> green >> blue >> opacity;
-
-  ConvertToColour(fCurrentTextColour, redOrString, green, blue, opacity);
-
-  if (verbosity >= G4VisManager::confirmations)
-  {
-    G4cout << "Colour for future \"/vis/scene/add/text\" commands has been set to "
-           << fCurrentTextColour << '.' << G4endl;
   }
 }
 
@@ -337,7 +302,7 @@ void G4VisCommandSetTextLayout::SetNewValue(G4UIcommand*, G4String newValue)
   G4VisManager::Verbosity verbosity = fpVisManager->GetVerbosity();
   if (verbosity >= G4VisManager::confirmations)
   {
-    G4cout << "Text layout (for future \"text\" commands) has been set to \"" << fCurrentTextLayout
+    G4cout << "Text layout for future \"text\" commands has been set to \"" << fCurrentTextLayout
            << "\"." << G4endl;
   }
 }

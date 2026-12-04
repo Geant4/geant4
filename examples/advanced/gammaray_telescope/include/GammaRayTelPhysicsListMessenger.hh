@@ -29,8 +29,8 @@
 
 // Code based on the hadrontherapy && radioprotection advanced example
 
-#ifndef GammaRayTelPhysicsListMessenger_h
-#define GammaRayTelPhysicsListMessenger_h 1
+#ifndef GAMMARAYTELPHYSICSLISTMESSENGER_H
+#define GAMMARAYTELPHYSICSLISTMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -42,29 +42,30 @@ class G4UIdirectory;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithAString;
 
-class GammaRayTelPhysicsListMessenger: public G4UImessenger {
-public:
+class GammaRayTelPhysicsListMessenger : public G4UImessenger
+{
+  public:
     explicit GammaRayTelPhysicsListMessenger(GammaRayTelPhysicsList*);
 
     ~GammaRayTelPhysicsListMessenger() override;
 
-    void SetNewValue(G4UIcommand *command, G4String newValue) override;
+    void SetNewValue(G4UIcommand* command, G4String newValue) override;
 
-private:
-    GammaRayTelPhysicsList *pPhysicsList;
+  private:
+    GammaRayTelPhysicsList* pPhysicsList;
 
-    G4UIdirectory *physDir;
+    G4UIdirectory* physDir;
 
-    G4UIcmdWithADoubleAndUnit *gammaCutCmd;
+    G4UIcmdWithADoubleAndUnit* gammaCutCmd;
 
-    G4UIcmdWithADoubleAndUnit *electronCutCmd;
+    G4UIcmdWithADoubleAndUnit* electronCutCmd;
 
-    G4UIcmdWithADoubleAndUnit *protonCutCmd;
+    G4UIcmdWithADoubleAndUnit* protonCutCmd;
 
-    G4UIcmdWithADoubleAndUnit *allCutCmd;
+    G4UIcmdWithADoubleAndUnit* allCutCmd;
 
-    G4UIcmdWithAString *pListCmd;
+    G4UIcmdWithAString* pListCmd;
 
-    G4UIcmdWithAString *packageListCmd;
+    G4UIcmdWithAString* packageListCmd;
 };
 #endif

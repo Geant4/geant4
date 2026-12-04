@@ -26,8 +26,8 @@
 /// \file B1Run.hh
 /// \brief Definition of the B1Run class
 
-#ifndef B1Run_h
-#define B1Run_h 1
+#ifndef B1RUN_H
+#define B1RUN_H
 
 #include "G4Run.hh"
 #include "globals.hh"

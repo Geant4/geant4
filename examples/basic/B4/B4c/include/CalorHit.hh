@@ -26,8 +26,8 @@
 /// \file CalorHit.hh
 /// \brief Definition of the B4c::CalorHit class
 
-#ifndef B4cCalorHit_h
-#define B4cCalorHit_h 1
+#ifndef B4CCALORHIT_H
+#define B4CCALORHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"
@@ -85,7 +85,8 @@ extern G4ThreadLocal G4Allocator<CalorHit>* CalorHitAllocator;
 
 inline void* CalorHit::operator new(size_t)
 {
-  if (!CalorHitAllocator) {
+  if (!CalorHitAllocator)
+  {
     CalorHitAllocator = new G4Allocator<CalorHit>;
   }
   void* hit;
@@ -95,7 +96,8 @@ inline void* CalorHit::operator new(size_t)
 
 inline void CalorHit::operator delete(void* hit)
 {
-  if (!CalorHitAllocator) {
+  if (!CalorHitAllocator)
+  {
     CalorHitAllocator = new G4Allocator<CalorHit>;
   }
   CalorHitAllocator->FreeSingle((CalorHit*)hit);

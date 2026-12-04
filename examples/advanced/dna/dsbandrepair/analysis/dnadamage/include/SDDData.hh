@@ -31,137 +31,135 @@
 #ifndef SDDDATA_HH
 #define SDDDATA_HH
 
+#include "Damage.hh"
+
+#include <map>
+#include <sstream>
 #include <string>
 #include <vector>
-#include <sstream>
-#include <map>
-#include "Damage.hh"
 
 class SDDData
 {
-public:
+  public:
+    /** SDD header structure
+     *
+     *  Define the content of SSD file header
+     */
+    struct SDDHeader
+    {
+        std::string sdd_version{""};
 
-/** SDD header structure
- *
- *  Define the content of SSD file header
- */
-	struct SDDHeader 
-	{  
-		std::string        sdd_version{""};
+        std::string software{""};
 
-		std::string         software{""};
+        std::string author{""};
 
-		std::string         author{""};
+        std::string sim_details{""};
 
-		std::string         sim_details{""};
+        std::string src_details{""};
+        int src_type{0};
+        std::vector<int> src_pdg;
+        std::vector<double> src_energy;
+        std::string energy_dist{""};
+        std::vector<double> part_fraction;
+        std::vector<double> dose;
+        double dose_rate{0};
 
-		std::string         src_details{""};
-		int                 src_type{0};
-		std::vector<int>    src_pdg;
-		std::vector<double> src_energy;
-		std::string         energy_dist{""};
-		std::vector<double> part_fraction;
-		std::vector<double> dose;
-		double              dose_rate{0};
+        std::string target{""};
+        std::vector<double> volumes;
+        std::vector<double> chromo_size;
+        double dna_density{0};
 
-		std::string         target{""};
-		std::vector<double> volumes;
-		std::vector<double> chromo_size;
-		double              dna_density{0};
+        std::vector<double> cell_cycle;
+        std::vector<int> dna_struct;
+        int vitro_vivo{0};
+        std::string proliferation{""};
+        std::vector<double> microenv;
 
-		std::vector<double> cell_cycle;
-		std::vector<int>    dna_struct;
-		int                 vitro_vivo{0};
-		std::string         proliferation{""};
-		std::vector<double> microenv;
+        std::vector<double> damage_def;
+        double time{0};
+        std::vector<int> damage_prim_count;
 
-		std::vector<double> damage_def;
-		double              time{0};
-		std::vector<int>    damage_prim_count;
+        std::vector<bool> entries;
 
-		std::vector<bool>   entries;
+        std::string info{""};
+    };
 
-		std::string         info{""};
-	}; 
+    /** SDD damage structure
+     *
+     *  Define the content of a damage as stored in SDD file
+     */
+    struct SDDDamage
+    {
+        std::vector<int> classification;
+        std::vector<double> coordinates;
+        std::vector<int> chromo_ID;
+        std::vector<double> chromo_position;
+        std::vector<int> cause;
+        std::vector<int> types;
 
-/** SDD damage structure
- *
- *  Define the content of a damage as stored in SDD file
- */
-	struct SDDDamage
-	{
-		std::vector<int>		classification;
-		std::vector<double>		coordinates;
-		std::vector<int>		chromo_ID;
-		std::vector<double>		chromo_position;
-		std::vector<int>		cause;
-		std::vector<int>		types;
+        std::vector<int> break_spec;
+        std::vector<int> dna_seq;
+        std::vector<double> lesion_time;
 
-		std::vector<int>		break_spec;
-		std::vector<int>		dna_seq;
-		std::vector<double>		lesion_time;
+        std::vector<int> particles;
+        std::vector<double> energy;
+        std::vector<double> translation;
+        std::vector<double> direction;
+        std::vector<double> particle_time;
+    };
 
-		std::vector<int>		particles;
-		std::vector<double> 	energy;
-		std::vector<double>		translation;
-		std::vector<double>		direction;
-		std::vector<double>		particle_time;
-	}; 
+    /** Constructor */
+    SDDData(std::string /*p_name*/);
+    /** Destructor */
+    ~SDDData() = default;
 
-  	/** Constructor */
- 	SDDData(std::string /*p_name*/);
-  	/** Destructor */
-	~SDDData() = default;
+    /** Read header
+     *   Reads and returns the header of a SDD file
+     */
+    SDDHeader ReadHeader();
 
-	/** Read header
-	*   Reads and returns the header of a SDD file
-	*/
-	SDDHeader ReadHeader();
+    /** Chromosome sizes
+     * Returns the list of sizes of each chromosome in the cell geometry
+     */
+    std::map<int, unsigned long long int> GetChromosomeBpSizesMap(double& sum);
 
-	/** Chromosome sizes
-	* Returns the list of sizes of each chromosome in the cell geometry
-	*/
-	std::map<int,unsigned long long int> GetChromosomeBpSizesMap(double &sum);
+    /** Dose
+     * Returns the absorbed dose
+     */
+    double GetDose();
 
-	/** Dose
-	* Returns the absorbed dose
-	*/
-	double GetDose();
+    /** Parse data
+     *   Parse data of SDD files and stores the data
+     *   as SDDDamage in data_
+     */
+    void ParseData();
+    /** Get SDD damage
+     * 	Returns all the SDD damage (i.e. data_)
+     */
+    std::vector<SDDDamage>& GetSDDDamage() { return data_; };
 
-	/** Parse data
-	*   Parse data of SDD files and stores the data
-	*   as SDDDamage in data_
-	*/
-	void ParseData();
-	/** Get SDD damage
-	* 	Returns all the SDD damage (i.e. data_)
-	*/
-	std::vector<SDDDamage>& GetSDDDamage(){return data_;};
+    /** Get Damage
+     *   Returns all the damage that have been converted into lighter object
+     *   see Damage class
+     */
+    std::map<unsigned int, std::map<unsigned int, std::vector<Damage>>> GetAllDamage();
 
-	/** Get Damage
-	*   Returns all the damage that have been converted into lighter object
-	*   see Damage class
-	*/
-	std::map<unsigned int,std::map<unsigned int,std::vector<Damage> > > GetAllDamage();
+  private:
+    std::string filename_;
+    SDDHeader header_;
+    std::vector<SDDDamage> data_;
 
-private:
+    void ParseLineData(std::string&);
 
-	std::string filename_;
-	SDDHeader header_;
-	std::vector<SDDDamage> data_;
+    void ReadString(std::ifstream&, std::string&);
+    void ReadInt(std::ifstream&, int&);
+    void ReadInts(std::ifstream&, std::vector<int>&);
+    void ReadDouble(std::ifstream&, double&);
+    void ReadDoubles(std::ifstream&, std::vector<double>&);
+    void ReadBools(std::ifstream&, std::vector<bool>&);
 
-	void ParseLineData(std::string&);
-
-	void ReadString(std::ifstream&,std::string&);
-	void ReadInt(std::ifstream&,int&);
-	void ReadInts(std::ifstream&,std::vector<int>&);
-	void ReadDouble(std::ifstream&,double&);
-	void ReadDoubles(std::ifstream&,std::vector<double>&);
-	void ReadBools(std::ifstream&,std::vector<bool>&);
-
-	void ExtractInts(std::string&,int,std::vector<int>&);
-	void ExtractDoubles(std::string&,int,std::vector<double>&);
-
+    void ExtractInts(std::string&, int, std::vector<int>&);
+    void ExtractDoubles(std::string&, int, std::vector<double>&);
 };
 
-#endif // SDDDATA_HH
+#endif  // SDDDATA_HH

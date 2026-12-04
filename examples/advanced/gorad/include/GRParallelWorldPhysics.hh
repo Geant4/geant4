@@ -25,10 +25,19 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
@@ -36,41 +45,35 @@
 //   Utility class that adds GRParallelWorldBiasingProcess to the
 //   process managers of particles
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#ifndef GRParallelWorldPhysics_h
-#define GRParallelWorldPhysics_h 1
+#ifndef GRPARALLELWORLDPHYSICS_H
+#define GRPARALLELWORLDPHYSICS_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"
 
 class GRParallelWorldPhysics : public G4VPhysicsConstructor
 {
-public:
+  public:
+    GRParallelWorldPhysics(const G4String& name = "ParallelWP", G4bool layerdMass = false);
+    virtual ~GRParallelWorldPhysics();
 
-  GRParallelWorldPhysics(const G4String& name = "ParallelWP", G4bool layerdMass = false);
-  virtual ~GRParallelWorldPhysics();
+  public:
+    // This method is dummy for physics
+    virtual void ConstructParticle();
 
-public:
+    // This method will be invoked in the Construct() method.
+    // each physics process will be instantiated and
+    // registered to the process manager of each particle type
+    virtual void ConstructProcess();
 
-  // This method is dummy for physics
-  virtual void ConstructParticle();
+  private:
+    // hide assignment operator
+    GRParallelWorldPhysics& operator=(const GRParallelWorldPhysics& right);
+    GRParallelWorldPhysics(const GRParallelWorldPhysics&);
 
-  // This method will be invoked in the Construct() method.
-  // each physics process will be instantiated and
-  // registered to the process manager of each particle type
-  virtual void ConstructProcess();
-
-private:
-
-   // hide assignment operator
-  GRParallelWorldPhysics & operator=(const GRParallelWorldPhysics &right);
-  GRParallelWorldPhysics(const GRParallelWorldPhysics&);
-
-  G4bool fLayeredMass;
+    G4bool fLayeredMass;
 };
 
 #endif

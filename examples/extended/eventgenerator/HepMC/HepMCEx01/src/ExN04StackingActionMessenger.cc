@@ -75,16 +75,20 @@ ExN04StackingActionMessenger::~ExN04StackingActionMessenger()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void ExN04StackingActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fMuonCmd) {
+  if (command == fMuonCmd)
+  {
     fMyAction->SetNRequestMuon(fMuonCmd->GetNewIntValue(newValue));
   }
-  else if (command == fIsoMuonCmd) {
+  else if (command == fIsoMuonCmd)
+  {
     fMyAction->SetNRequestIsoMuon(fIsoMuonCmd->GetNewIntValue(newValue));
   }
-  else if (command == fIsoCmd) {
+  else if (command == fIsoCmd)
+  {
     fMyAction->SetNIsolation(fIsoCmd->GetNewIntValue(newValue));
   }
-  else if (command == fRoiCmd) {
+  else if (command == fRoiCmd)
+  {
     fMyAction->SetRoIAngle(fRoiCmd->GetNewDoubleValue(newValue));
   }
 }
@@ -94,16 +98,20 @@ G4String ExN04StackingActionMessenger::GetCurrentValue(G4UIcommand* command)
 {
   G4String cv;
 
-  if (command == fMuonCmd) {
+  if (command == fMuonCmd)
+  {
     cv = fMuonCmd->ConvertToString(fMyAction->GetNRequestMuon());
   }
-  else if (command == fIsoMuonCmd) {
+  else if (command == fIsoMuonCmd)
+  {
     cv = fIsoMuonCmd->ConvertToString(fMyAction->GetNRequestIsoMuon());
   }
-  else if (command == fIsoCmd) {
+  else if (command == fIsoCmd)
+  {
     cv = fIsoCmd->ConvertToString(fMyAction->GetNIsolation());
   }
-  else if (command == fRoiCmd) {
+  else if (command == fRoiCmd)
+  {
     cv = fRoiCmd->ConvertToString(fMyAction->GetRoIAngle(), "deg");
   }
 

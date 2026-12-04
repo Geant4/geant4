@@ -26,8 +26,8 @@
 /// \file UserActionInitialization.hh
 /// \brief Definition of the UserActionInitialization class
 
-#ifndef UserActionInitialization_h
-#define UserActionInitialization_h 1
+#ifndef USERACTIONINITIALIZATION_H
+#define USERACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 class G4GeneralParticleSource;

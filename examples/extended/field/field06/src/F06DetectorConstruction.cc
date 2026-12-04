@@ -132,7 +132,8 @@ void F06DetectorConstruction::ConstructSDandField()
 {
   using StepperType = G4ClassicalRK4;
 
-  if (!fField) {
+  if (!fField)
+  {
     fField = new G4UniformGravityField();
 
     auto equation = new G4RepleteEofM(fField);
@@ -148,10 +149,12 @@ void F06DetectorConstruction::ConstructSDandField()
 
     G4double minStep = 0.01 * mm;
     G4ChordFinder* chordFinder = nullptr;
-    if (stepper) {
+    if (stepper)
+    {
       auto intgrDriver =
         new G4IntegrationDriver<StepperType>(minStep, stepper, stepper->GetNumberOfVariables());
-      if (intgrDriver) {
+      if (intgrDriver)
+      {
         chordFinder = new G4ChordFinder(intgrDriver);
       }
     }

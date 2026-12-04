@@ -32,17 +32,17 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "XrayTESdetRunAction.hh"
+
 #include "XrayTESdetHistoManager.hh"
-#include "G4Run.hh"
-#include "G4EmCalculator.hh"
-#include "G4EmParameters.hh"
-#include "G4UnitsTable.hh"
-#include "G4SystemOfUnits.hh"
-#include "Randomize.hh"
 
 #include "G4AnalysisManager.hh"
+#include "G4EmCalculator.hh"
+#include "G4EmParameters.hh"
+#include "G4Run.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4UnitsTable.hh"
+#include "Randomize.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 

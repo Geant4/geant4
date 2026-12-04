@@ -29,6 +29,7 @@
 // --------------------------------------------------------------------
 
 #include "G4Exception.hh"
+#include "G4FieldPropagationStats.hh"
 #include "G4FieldUtils.hh"
 #include "G4LineSection.hh"
 
@@ -64,16 +65,7 @@ G4InterpolationDriver<T, StepperCachesDchord>::G4InterpolationDriver(G4double hm
 
 template<class T, G4bool StepperCachesDchord>
 G4InterpolationDriver<T, StepperCachesDchord>::~G4InterpolationDriver()
-{
-#ifdef G4VERBOSE
-  if (fVerboseLevel > 0)
-  {
-    G4cout << "G4ChordFinder statistics report: \n"
-           << "  No trials: " << fTotalNoTrials << "  No Calls: " << fNoCalls
-           << "  Max-trial: " << fmaxTrials << G4endl;
-  }
-#endif
-}
+{}
 
 template<class T, G4bool StepperCachesDchord>
 void G4InterpolationDriver<T, StepperCachesDchord>::OnStartTracking()
@@ -152,6 +144,7 @@ void G4InterpolationDriver<T, StepperCachesDchord>::InterpolateImpl(G4double cur
                                                                     ConstStepperIterator it,
                                                                     field_utils::State& y) const
 {
+  G4FieldPropagationStats::CountInterpolation();
   const G4double tau = (curveLength - it->begin) * it->inverseLength;
   return it->stepper->Interpolate(field_utils::clamp(tau, 0., 1.), y);
 }
@@ -209,6 +202,7 @@ G4double G4InterpolationDriver<T, StepperCachesDchord>::AdvanceChordLimited(G4Fi
 
   if (fKeepLastStepper)
   {
+    G4FieldPropagationStats::CountInterpolationReuse();
     std::swap(*fSteppers.begin(), *fLastStepper);
     it = fSteppers.begin();  // new begin, update iterator
     fLastStepper = it;
@@ -373,6 +367,7 @@ G4bool G4InterpolationDriver<T, StepperCachesDchord>::AccurateAdvance(G4FieldTra
                                                                       G4double /*hinitial*/
 )
 {
+  G4FieldPropagationStats::CountAccurateAdvance();
   if (hstep == 0.0)
   {
     std::ostringstream message;
@@ -431,6 +426,7 @@ G4double G4InterpolationDriver<T, StepperCachesDchord>::OneGoodStep(
   {
     it->stepper->Stepper(y, dydx, h, ytemp, yerr, dydxtemp);
     error2 = field_utils::relativeError2(y, yerr, h, epsStep);
+    G4FieldPropagationStats::CountIntegrationTrial(error2 <= 1.0);
 
     if (error2 <= 1.0)
     {
@@ -541,13 +537,7 @@ void G4InterpolationDriver<T, StepperCachesDchord>::CheckState() const
 template<class T, G4bool StepperCachesDchord>
 void G4InterpolationDriver<T, StepperCachesDchord>::AccumulateStatistics(G4int noTrials)
 {
-  fTotalNoTrials += noTrials;
-  ++fNoCalls;
-
-  if (noTrials > fmaxTrials)
-  {
-    fmaxTrials = noTrials;
-  }
+  G4FieldPropagationStats::CountChordFinder(noTrials);
 }
 
 template<class T, G4bool StepperCachesDchord>

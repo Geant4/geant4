@@ -46,22 +46,24 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-CellParameterisation *CellParameterisation::gInstance = nullptr;
+CellParameterisation* CellParameterisation::gInstance = nullptr;
 
-CellParameterisation::CellParameterisation
-(G4String fileName,
- G4Material *RedMat, G4Material *GreenMat, G4Material *BlueMat,
- G4double shiftX, G4double shiftY, G4double shiftZ
-)
-:fRedMaterial(RedMat), fGreenMaterial(GreenMat), fBlueMaterial(BlueMat),
- fShiftX(shiftX), fShiftY(shiftY), fShiftZ(shiftZ)
+CellParameterisation::CellParameterisation(G4String fileName, G4Material* RedMat,
+                                           G4Material* GreenMat, G4Material* BlueMat,
+                                           G4double shiftX, G4double shiftY, G4double shiftZ)
+  : fRedMaterial(RedMat),
+    fGreenMaterial(GreenMat),
+    fBlueMaterial(BlueMat),
+    fShiftX(shiftX),
+    fShiftY(shiftY),
+    fShiftZ(shiftZ)
 {
   Initialize(fileName);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void CellParameterisation::Initialize(const G4String &fileName)
+void CellParameterisation::Initialize(const G4String& fileName)
 {
   G4int ncols, l, mat;
   G4int pixelX, pixelY, pixelZ;
@@ -72,7 +74,7 @@ void CellParameterisation::Initialize(const G4String &fileName)
 
   // Read phantom
 
-  FILE *fMap;
+  FILE* fMap;
   fMap = fopen(fileName, "r");
 
   fRedMass = 0;
@@ -80,13 +82,14 @@ void CellParameterisation::Initialize(const G4String &fileName)
   fBlueMass = 0;
 
   ncols = fscanf(fMap, "%d  %d  %d  %d", &fPhantomTotalPixels, &fRedTotalPixels, &fGreenTotalPixels,
-                                         &fBlueTotalPixels);
+                 &fBlueTotalPixels);
   ncols = fscanf(fMap, "%lf  %lf  %lf  %s", &fSizeRealX, &fSizeRealY, &fSizeRealZ, &fRealUnit);
-  ncols = fscanf(fMap, "%lf  %lf  %lf  %s", &fDimCellBoxX, &fDimCellBoxY, &fDimCellBoxZ, &fRealUnit);
+  ncols =
+    fscanf(fMap, "%lf  %lf  %lf  %s", &fDimCellBoxX, &fDimCellBoxY, &fDimCellBoxZ, &fRealUnit);
 
-  fMapCell = new G4ThreeVector[fPhantomTotalPixels]; //geant4 coordinates space
-  fMapCellPxl = new G4ThreeVector[fPhantomTotalPixels]; //voxel space
-  fMapCellOriginal = new G4ThreeVector[fPhantomTotalPixels]; //original coordinates space
+  fMapCell = new G4ThreeVector[fPhantomTotalPixels];  // geant4 coordinates space
+  fMapCellPxl = new G4ThreeVector[fPhantomTotalPixels];  // voxel space
+  fMapCellOriginal = new G4ThreeVector[fPhantomTotalPixels];  // original coordinates space
   fMaterial = new G4int[fPhantomTotalPixels];
 
   fDimCellBoxX = fDimCellBoxX * um;
@@ -97,22 +100,22 @@ void CellParameterisation::Initialize(const G4String &fileName)
   den2 = fGreenMaterial->GetDensity();
   den3 = fBlueMaterial->GetDensity();
 
-  fOffsetX = -fSizeRealX / 2 *um;
-  fOffsetY = -fSizeRealY / 2 *um;
-  fOffsetZ = -fSizeRealZ / 2 *um;
+  fOffsetX = -fSizeRealX / 2 * um;
+  fOffsetY = -fSizeRealY / 2 * um;
+  fOffsetZ = -fSizeRealZ / 2 * um;
 
   G4cout << G4endl;
   G4cout << " #########################################################################" << G4endl;
   G4cout << "                               Phantom placement and density              " << G4endl;
   G4cout << " #########################################################################" << G4endl;
   G4cout << G4endl;
-  G4cout << " ==========> Phantom origin - X (um) = " << (fOffsetX + fShiftX)/um << G4endl;
-  G4cout << " ==========> Phantom origin - Y (um) = " << (fOffsetY + fShiftY)/um << G4endl;
-  G4cout << " ==========> Phantom origin - Z (um) = " << (fOffsetZ + fShiftZ)/um << G4endl;
+  G4cout << " ==========> Phantom origin - X (um) = " << (fOffsetX + fShiftX) / um << G4endl;
+  G4cout << " ==========> Phantom origin - Y (um) = " << (fOffsetY + fShiftY) / um << G4endl;
+  G4cout << " ==========> Phantom origin - Z (um) = " << (fOffsetZ + fShiftZ) / um << G4endl;
   G4cout << G4endl;
-  G4cout << " ==========> Red density (g/cm3)   = " << den1/(g/cm3) << G4endl;
-  G4cout << " ==========> Green density (g/cm3) = " << den2/(g/cm3) << G4endl;
-  G4cout << " ==========> Blue density (g/cm3)  = " << den3/(g/cm3) << G4endl;
+  G4cout << " ==========> Red density (g/cm3)   = " << den1 / (g / cm3) << G4endl;
+  G4cout << " ==========> Green density (g/cm3) = " << den2 / (g / cm3) << G4endl;
+  G4cout << " ==========> Blue density (g/cm3)  = " << den3 / (g / cm3) << G4endl;
   G4cout << G4endl;
   G4cout << " #########################################################################" << G4endl;
   G4cout << G4endl;
@@ -122,18 +125,17 @@ void CellParameterisation::Initialize(const G4String &fileName)
     ncols = fscanf(fMap, "%lf %lf %lf %d", &x, &y, &z, &mat);
     if (ncols < 0) break;
 
-    G4ThreeVector v( x*um + fOffsetX + fShiftX, // phantom shift
-                   -(y*um + fOffsetY + fShiftY),
-                     z*um + fOffsetZ + fShiftZ );
+    G4ThreeVector v(x * um + fOffsetX + fShiftX,  // phantom shift
+                    -(y * um + fOffsetY + fShiftY), z * um + fOffsetZ + fShiftZ);
 
     // Pixel coordinates
-    pixelX = (x*um)/fDimCellBoxX;
-    pixelY = (y*um)/fDimCellBoxY;
-    pixelZ = (z*um)/fDimCellBoxZ;
+    pixelX = (x * um) / fDimCellBoxX;
+    pixelY = (y * um) / fDimCellBoxY;
+    pixelZ = (z * um) / fDimCellBoxZ;
 
     G4ThreeVector w(pixelX, pixelY, pixelZ);
 
-    G4ThreeVector v_original(x*um, y*um, z*um);
+    G4ThreeVector v_original(x * um, y * um, z * um);
 
     fMapCell[l] = v;
     fMapCellPxl[l] = w;
@@ -141,13 +143,16 @@ void CellParameterisation::Initialize(const G4String &fileName)
 
     fMaterial[l] = mat;
 
-    if (mat == 1){
+    if (mat == 1)
+    {
       fRedMass += den1 * fDimCellBoxX * fDimCellBoxY * fDimCellBoxZ;
     }
-    else if (mat == 2){
+    else if (mat == 2)
+    {
       fGreenMass += den2 * fDimCellBoxX * fDimCellBoxY * fDimCellBoxZ;
     }
-    else if (mat == 3){
+    else if (mat == 3)
+    {
       fBlueMass += den3 * fDimCellBoxX * fDimCellBoxY * fDimCellBoxZ;
     }
     l++;
@@ -180,46 +185,41 @@ CellParameterisation::~CellParameterisation()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void CellParameterisation::ComputeTransformation
-(const G4int copyNo, G4VPhysicalVolume *physVol) const
+void CellParameterisation::ComputeTransformation(const G4int copyNo,
+                                                 G4VPhysicalVolume* physVol) const
 {
-  if(fMapCell == nullptr)
+  if (fMapCell == nullptr)
   {
     G4ExceptionDescription ex;
-    ex<< "fMapCell == nullptr ";
-    G4Exception("CellParameterisation::ComputeTransformation",
-                "CellParameterisation001",
-                FatalException,
-                ex);
+    ex << "fMapCell == nullptr ";
+    G4Exception("CellParameterisation::ComputeTransformation", "CellParameterisation001",
+                FatalException, ex);
   }
   else
   {
-    G4ThreeVector
-      origin(fMapCell[copyNo].x(), fMapCell[copyNo].y(), fMapCell[copyNo].z());
+    G4ThreeVector origin(fMapCell[copyNo].x(), fMapCell[copyNo].y(), fMapCell[copyNo].z());
 
     physVol->SetTranslation(origin);
   }
 }
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4Material *
-CellParameterisation::ComputeMaterial(const G4int copyNo,
-                                      G4VPhysicalVolume *physVol,
-                                      const G4VTouchable *)
+G4Material* CellParameterisation::ComputeMaterial(const G4int copyNo, G4VPhysicalVolume* physVol,
+                                                  const G4VTouchable*)
 {
-  if (fMaterial[copyNo] == 3) // fMaterial 3 is blue
+  if (fMaterial[copyNo] == 3)  // fMaterial 3 is blue
   {
     physVol->SetName("physicalMat3");
     physVol->GetLogicalVolume()->SetVisAttributes(fBlueAttributes);
     return fBlueMaterial;
   }
-  else if (fMaterial[copyNo] == 2) // fMaterial 2 is green
+  else if (fMaterial[copyNo] == 2)  // fMaterial 2 is green
   {
     physVol->SetName("physicalMat2");
     physVol->GetLogicalVolume()->SetVisAttributes(fGreenAttributes);
     return fGreenMaterial;
   }
-  else if (fMaterial[copyNo] == 1) // fMaterial 1 is red
+  else if (fMaterial[copyNo] == 1)  // fMaterial 1 is red
   {
     physVol->SetName("physicalMat1");
     physVol->GetLogicalVolume()->SetVisAttributes(fRedAttributes);

@@ -89,13 +89,16 @@ Par04ParallelMessenger::~Par04ParallelMessenger()
 
 void Par04ParallelMessenger::SetNewValue(G4UIcommand* aCommand, G4String aNewValue)
 {
-  if (aCommand == fPrintCmd) {
+  if (aCommand == fPrintCmd)
+  {
     fParallel->Print();
   }
-  else if (aCommand == fNbSlicesCmd) {
+  else if (aCommand == fNbSlicesCmd)
+  {
     fParallel->SetNbOfSlices(fNbSlicesCmd->GetNewIntValue(aNewValue));
   }
-  else if (aCommand == fNbRowsCmd) {
+  else if (aCommand == fNbRowsCmd)
+  {
     fParallel->SetNbOfRows(fNbRowsCmd->GetNewIntValue(aNewValue));
   }
 }
@@ -106,10 +109,12 @@ G4String Par04ParallelMessenger::GetCurrentValue(G4UIcommand* aCommand)
 {
   G4String cv;
 
-  if (aCommand == fNbSlicesCmd) {
+  if (aCommand == fNbSlicesCmd)
+  {
     cv = fNbSlicesCmd->ConvertToString(fParallel->GetNbOfSlices());
   }
-  else if (aCommand == fNbRowsCmd) {
+  else if (aCommand == fNbRowsCmd)
+  {
     cv = fNbRowsCmd->ConvertToString(fParallel->GetNbOfRows());
   }
   return cv;

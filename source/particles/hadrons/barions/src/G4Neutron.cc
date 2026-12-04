@@ -70,13 +70,13 @@ G4Neutron* G4Neutron::Definition()
 
     // clang-format off
     anInstance = new G4Ions(
-                 name, neutron_mass_c2, 7.478e-28*GeV,         0.0, 
-		    1,              +1,             0,          
-		    1,              -1,             0,             
+                 name, neutron_mass_c2, 7.478e-28*GeV,         0.0,
+		    1,              +1,             0,
+		    1,              -1,             0,
 	     "baryon",               0,            +1,        2112,
 		false,    880.2*second,          nullptr,
 		false,       "nucleon",         -2112,
-		 0.0,                0 
+		 0.0,                0
               );
     // clang-format on
 

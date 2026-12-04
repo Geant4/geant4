@@ -49,7 +49,8 @@ void ExTGTrackerSD::Initialize(G4HCofThisEvent* HCE)
 {
   fTrackerCollection = new ExTGTrackerHitsCollection(SensitiveDetectorName, collectionName[0]);
   static G4int HCID = -1;
-  if (HCID < 0) {
+  if (HCID < 0)
+  {
     HCID = G4SDManager::GetSDMpointer()->GetCollectionID(collectionName[0]);
   }
   HCE->AddHitsCollection(HCID, fTrackerCollection);
@@ -60,7 +61,8 @@ G4bool ExTGTrackerSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 {
   G4double edep = aStep->GetTotalEnergyDeposit();
 
-  if (edep == 0.) {
+  if (edep == 0.)
+  {
     return false;
   }
 
@@ -83,7 +85,8 @@ void ExTGTrackerSD::EndOfEvent(G4HCofThisEvent*)
   G4int NbHits = fTrackerCollection->entries();
   G4cout << "\n-------->Hits Collection: in this event there are " << NbHits
          << " hits in the tracker chambers: " << G4endl;
-  for (G4int i = 0; i < NbHits; i++) {
+  for (G4int i = 0; i < NbHits; i++)
+  {
     (*fTrackerCollection)[i]->Print();
   }
 }

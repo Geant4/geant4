@@ -46,4 +46,3 @@
 #cmakedefine GEANT4_USE_TBB
 
 #endif // G4GLOBALCONFIG_HH
-

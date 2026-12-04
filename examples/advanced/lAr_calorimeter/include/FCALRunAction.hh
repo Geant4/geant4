@@ -24,14 +24,13 @@
 // ********************************************************************
 //
 //
-// 
+//
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-
-#ifndef FCALRunAction_h
-#define FCALRunAction_h 1
+#ifndef FCALRUNACTION_H
+#define FCALRUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
@@ -42,17 +41,14 @@ class G4Run;
 
 class FCALRunAction : public G4UserRunAction
 {
-public:
-  FCALRunAction();
-  ~FCALRunAction();
-  
-public:
-  void BeginOfRunAction(const G4Run*);
-  
-  void EndOfRunAction(const G4Run*);
-  
+  public:
+    FCALRunAction();
+    ~FCALRunAction();
+
+  public:
+    void BeginOfRunAction(const G4Run*);
+
+    void EndOfRunAction(const G4Run*);
 };
 
-
 #endif
-

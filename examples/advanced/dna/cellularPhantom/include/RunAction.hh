@@ -40,20 +40,19 @@
 // doi: 110.1088/0031-9155/57/8/2189
 // -----------------------------------------------------------------------------
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
 #include "Run.hh"
 
-#include "G4UserRunAction.hh"
 #include "G4AnalysisManager.hh"
+#include "G4UserRunAction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 class RunAction : public G4UserRunAction
 {
   public:
-
     explicit RunAction();
     ~RunAction() override;
 
@@ -63,8 +62,7 @@ class RunAction : public G4UserRunAction
     G4Run* GenerateRun() override;
 
   private:
-
-    const CellParameterisation * fMyPhantomParam = nullptr;
+    const CellParameterisation* fMyPhantomParam = nullptr;
     Run* fRun;
 };
 

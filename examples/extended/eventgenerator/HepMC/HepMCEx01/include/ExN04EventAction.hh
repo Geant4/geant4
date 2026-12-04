@@ -26,8 +26,8 @@
 /// \file ExN04EventAction.hh
 /// \brief Definition of the ExN04EventAction class
 
-#ifndef ExN04EventAction_h
-#define ExN04EventAction_h 1
+#ifndef EXN04EVENTACTION_H
+#define EXN04EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"

@@ -71,7 +71,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Tested platforms:
     + Linux, gcc-8.3.1.
@@ -241,7 +241,7 @@ List of features and fixes included in this Beta release since 11.1.p02:
     + Refactored modules into G4UIcore and G4UIimplementation to isolate
       core/always on functionality from concrete UIs requiring external
       libraries. Both modules are still built into a G4interfaces library,
-      with no change to user interface for applications. 
+      with no change to user interface for applications.
     + Applied clang-tidy and clang-format fixes, together with
       public/protected/private ordering in headers.
     + G4UIQt: fixed mutex bug in implementation of G4UIQt::ReceiveG4debug();
@@ -302,7 +302,7 @@ List of features and fixes included in this Beta release since 11.1.p02:
       o In G4GDMLWriteStructure::ExportSD(), use GetMasterSensitiveDetector()
         from logical volume to retrieve the shadow pointer of the sensitive
         detector.
-    
+
   o Physics Lists:
     -------------
     + Constructors:
@@ -351,7 +351,7 @@ List of features and fixes included in this Beta release since 11.1.p02:
           restricted to pion+, pion-, proton and neutron, and only for QBBC.
       o constructors/stopping (phys-ctor-stopping-V11-01-00)
         - G4StoppingPhysicsWithINCLXX: new class, similar to G4StoppingPhysics,
-          with the only difference that the INCLXX model (instead of FTFP) is 
+          with the only difference that the INCLXX model (instead of FTFP) is
           utilized for the antiproton annihilation at rest.
     + lists:
       o New class QBBC_ABLA, which is similar to QBBC, except that for
@@ -534,7 +534,7 @@ List of features and fixes included in this Beta release since 11.1.p02:
         Addressing problem report #2528.
         Improved diagnostics.
       o G4HadronicProcessStore: avoid checking of environment variables, call
-        G4HadronicParameters instead. 
+        G4HadronicParameters instead.
     + models/abla
       o G4AblaInterface: implemented method ApplyYourself() to allow the
         coupling between Binary Cascade (BIC) and Abla, i.e. using BIC for the
@@ -561,7 +561,7 @@ List of features and fixes included in this Beta release since 11.1.p02:
       o G4CascadeParameters: added Boolean flag that enables the Abla
         de-dexcitation model in the case that the new environmental variable
         G4CASCADE_USE_ABLA is set.
-      o Fixed coverity defect for incorrect integer divide in fission part of 
+      o Fixed coverity defect for incorrect integer divide in fission part of
         G4EquilibriumEvaporator::deExcite().
     + models/de_excitation
       o G4LevelReader: allow to add more levels of a given isotope than the
@@ -654,7 +654,7 @@ List of features and fixes included in this Beta release since 11.1.p02:
         algorithm. This is needed to have a consistent value in methods
         GetBiasedThermalNucleus() in G4Nucleus and G4ParticleHPElasticFS
         respectively, to avoid circular dependency with 'particle_hp' module.
-        Removed two obsolete environment variables and access methods; added 
+        Removed two obsolete environment variables and access methods; added
         flag for charge exchange.
         Added class members defined via environment variable and access methods
         for these members, this allows to remove the majority of calls to
@@ -789,7 +789,7 @@ List of features and fixes included in this Beta release since 11.1.p02:
       o No longer link to QtPrintSupport, which is not used in the toolkit.
       o Support compilation against Qt5 and Qt6.
     + Qt3D
-      o Support compilation against Qt5 and Qt6. 
+      o Support compilation against Qt5 and Qt6.
     + ToolsGS:
       o First version of the TSG_[QT,X11,XT,WINDOWS]_ZB sub drivers, allowing
         the rendering with g4tools/zbuffer (the same used by TSG_OFFSCREEN).
@@ -856,7 +856,7 @@ List of features and fixes included in this Beta release since 11.1.p02:
         trajectories. Disabled auto refresh *before* creating scene.
     + advanced/stim_pixe_tomography
       o New application for simulating three-dimensional STIM or PIXE tomography
-        experiments. References: NIM Phys.Res. B (536) 2023: 38-44; 
+        experiments. References: NIM Phys.Res. B (536) 2023: 38-44;
         Phys. Med. (94) 2022: 85-93; Phys. Med. (65) 2019: 172-180.
     + advanced/xray_TESdetector
       o New example of the application of Geant4 in a space environment.
@@ -998,4 +998,3 @@ List of features and fixes included in this Beta release since 11.1.p02:
         visualise the geometry alone, i.e., without run manager and physics.
 
  ----------------------------------------------------------------------------
- 

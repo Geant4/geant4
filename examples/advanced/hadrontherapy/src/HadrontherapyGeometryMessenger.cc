@@ -28,43 +28,45 @@
 
 //
 #include "HadrontherapyGeometryMessenger.hh"
+
 #include "HadrontherapyGeometryController.hh"
-#include "G4UIdirectory.hh"
+
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
+#include "G4UIdirectory.hh"
 
 /////////////////////////////////////////////////////////////////////////////
-HadrontherapyGeometryMessenger::HadrontherapyGeometryMessenger(HadrontherapyGeometryController* controller)
-:hadrontherapyGeometryController(controller)
+HadrontherapyGeometryMessenger::HadrontherapyGeometryMessenger(
+  HadrontherapyGeometryController* controller)
+  : hadrontherapyGeometryController(controller)
 
 {
-    changeTheGeometryDir = new G4UIdirectory("/geometrySetup/");
-    changeTheGeometryDir -> SetGuidance("Geometry setup");
-    
-    changeTheGeometryCmd = new G4UIcmdWithAString("/geometrySetup/selectGeometry",this);
-    changeTheGeometryCmd -> SetGuidance("Select the geometry you wish to use");
-    changeTheGeometryCmd -> SetParameterName("Geometry",false);
-    changeTheGeometryCmd -> AvailableForStates(G4State_PreInit);
-    
-    /*  changeTheDetectorCmd = new G4UIcmdWithAString("/geometrySetup/selectDetector",this);
-    changeTheDetectorCmd -> SetGuidance("Select the detector you wish to use");
-    changeTheDetectorCmd -> SetParameterName("Detector",false);
-    changeTheDetectorCmd -> AvailableForStates(G4State_PreInit);*/
+  changeTheGeometryDir = new G4UIdirectory("/geometrySetup/");
+  changeTheGeometryDir->SetGuidance("Geometry setup");
+
+  changeTheGeometryCmd = new G4UIcmdWithAString("/geometrySetup/selectGeometry", this);
+  changeTheGeometryCmd->SetGuidance("Select the geometry you wish to use");
+  changeTheGeometryCmd->SetParameterName("Geometry", false);
+  changeTheGeometryCmd->AvailableForStates(G4State_PreInit);
+
+  /*  changeTheDetectorCmd = new G4UIcmdWithAString("/geometrySetup/selectDetector",this);
+  changeTheDetectorCmd -> SetGuidance("Select the detector you wish to use");
+  changeTheDetectorCmd -> SetParameterName("Detector",false);
+  changeTheDetectorCmd -> AvailableForStates(G4State_PreInit);*/
 }
 
 /////////////////////////////////////////////////////////////////////////////
 HadrontherapyGeometryMessenger::~HadrontherapyGeometryMessenger()
 {
-    delete changeTheGeometryDir;
-    delete changeTheGeometryCmd;
+  delete changeTheGeometryDir;
+  delete changeTheGeometryCmd;
 }
 
 /////////////////////////////////////////////////////////////////////////////
-void HadrontherapyGeometryMessenger::SetNewValue(G4UIcommand* command,G4String newValue)
+void HadrontherapyGeometryMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-
- if( command == changeTheGeometryCmd )
-    {
-        hadrontherapyGeometryController -> SetGeometry (newValue);
-    }
+  if (command == changeTheGeometryCmd)
+  {
+    hadrontherapyGeometryController->SetGeometry(newValue);
+  }
 }

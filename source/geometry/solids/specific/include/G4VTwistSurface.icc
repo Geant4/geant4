@@ -51,6 +51,33 @@ inline G4bool EqualIntersection(const Intersection& a, const Intersection& b)
 }
 
 //=====================================================================
+//* Exact-query predicates --------------------------------------------
+
+inline G4bool G4VTwistSurface::IsNearlyParallel(G4double normalDot, G4double halfPi)
+{
+  constexpr G4double sineTolerance = 0x1.0624da5218a62p-10;  // std::sin(0.001)
+  constexpr G4double ambiguity = 128. * std::numeric_limits<G4double>::epsilon();
+  const G4double absoluteDot = std::fabs(normalDot);
+  if (std::fabs(absoluteDot - sineTolerance) <= ambiguity)
+  {
+    return std::fabs(std::acos(normalDot) - halfPi) < 0.001;
+  }
+  return absoluteDot < sineTolerance;
+}
+
+inline G4bool G4VTwistSurface::IsWithinTolerance(const G4ThreeVector& delta, G4double tolerance)
+{
+  const G4double delta2 = delta.mag2();
+  const G4double tolerance2 = tolerance * tolerance;
+  constexpr G4double ambiguity = 128. * std::numeric_limits<G4double>::epsilon();
+  if (std::fabs(delta2 - tolerance2) <= ambiguity * (delta2 + tolerance2))
+  {
+    return delta.mag() <= tolerance;
+  }
+  return delta2 <= tolerance2;
+}
+
+//=====================================================================
 //* DistanceToPlaneWithV ----------------------------------------------
 
 inline G4double G4VTwistSurface::DistanceToPlaneWithV(const G4ThreeVector& p,

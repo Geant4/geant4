@@ -27,25 +27,27 @@
 /// \file FlashSteppingAction.hh
 /// \brief Definition of the FlashSteppingAction class
 
-#ifndef FlashSteppingAction_h
-#define FlashSteppingAction_h 1
+#ifndef FLASHSTEPPINGACTION_H
+#define FLASHSTEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"
+
 #include <fstream>
 class FlashEventAction;
 
 class G4LogicalVolume;
 
-class FlashSteppingAction : public G4UserSteppingAction {
-public:
-  FlashSteppingAction(FlashEventAction *);
-  virtual ~FlashSteppingAction();
+class FlashSteppingAction : public G4UserSteppingAction
+{
+  public:
+    FlashSteppingAction(FlashEventAction*);
+    virtual ~FlashSteppingAction();
 
-  virtual void UserSteppingAction(const G4Step *);
+    virtual void UserSteppingAction(const G4Step*);
 
-private:
-  // FlashEventAction *fEventAction;
+  private:
+    // FlashEventAction *fEventAction;
 };
 
 #endif

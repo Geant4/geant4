@@ -247,67 +247,88 @@ WLSDetectorMessenger::~WLSDetectorMessenger()
 
 void WLSDetectorMessenger::SetNewValue(G4UIcommand* command, G4String val)
 {
-  if (command == fSetPhotonDetGeometryCmd) {
+  if (command == fSetPhotonDetGeometryCmd)
+  {
     fDetector->SetPhotonDetGeometry(val);
   }
-  else if (command == fSetNumOfCladLayersCmd) {
+  else if (command == fSetNumOfCladLayersCmd)
+  {
     fDetector->SetNumberOfCladding(G4UIcmdWithAnInteger::GetNewIntValue(val));
   }
-  else if (command == fSetSurfaceRoughnessCmd) {
+  else if (command == fSetSurfaceRoughnessCmd)
+  {
     fDetector->SetSurfaceRoughness(G4UIcmdWithADouble::GetNewDoubleValue(val));
   }
-  else if (command == fSetXYRatioCmd) {
+  else if (command == fSetXYRatioCmd)
+  {
     fDetector->SetXYRatio(G4UIcmdWithADouble::GetNewDoubleValue(val));
   }
-  else if (command == fSetMirrorPolishCmd) {
+  else if (command == fSetMirrorPolishCmd)
+  {
     fDetector->SetMirrorPolish(G4UIcmdWithADouble::GetNewDoubleValue(val));
   }
-  else if (command == fSetMirrorReflectivityCmd) {
+  else if (command == fSetMirrorReflectivityCmd)
+  {
     fDetector->SetMirrorReflectivity(G4UIcmdWithADouble::GetNewDoubleValue(val));
   }
-  else if (command == fSetPhotonDetPolishCmd) {
+  else if (command == fSetPhotonDetPolishCmd)
+  {
     fDetector->SetPhotonDetPolish(G4UIcmdWithADouble::GetNewDoubleValue(val));
   }
-  else if (command == fSetPhotonDetReflectivityCmd) {
+  else if (command == fSetPhotonDetReflectivityCmd)
+  {
     fDetector->SetPhotonDetReflectivity(G4UIcmdWithADouble::GetNewDoubleValue(val));
   }
-  else if (command == fSetWLSLengthCmd) {
+  else if (command == fSetWLSLengthCmd)
+  {
     fDetector->SetWLSLength(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(val));
   }
-  else if (command == fSetWLSRadiusCmd) {
+  else if (command == fSetWLSRadiusCmd)
+  {
     fDetector->SetWLSRadius(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(val));
   }
-  else if (command == fSetClad1RadiusCmd) {
+  else if (command == fSetClad1RadiusCmd)
+  {
     fDetector->SetClad1Radius(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(val));
   }
-  else if (command == fSetClad2RadiusCmd) {
+  else if (command == fSetClad2RadiusCmd)
+  {
     fDetector->SetClad2Radius(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(val));
   }
-  else if (command == fSetPhotonDetHalfLengthCmd) {
+  else if (command == fSetPhotonDetHalfLengthCmd)
+  {
     fDetector->SetPhotonDetHalfLength(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(val));
   }
-  else if (command == fSetGapCmd) {
+  else if (command == fSetGapCmd)
+  {
     fDetector->SetGap(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(val));
   }
-  else if (command == fSetPhotonDetAlignmentCmd) {
+  else if (command == fSetPhotonDetAlignmentCmd)
+  {
     fDetector->SetPhotonDetAlignment(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(val));
   }
-  else if (command == fSetMirrorCmd) {
+  else if (command == fSetMirrorCmd)
+  {
     fDetector->SetMirror(G4UIcmdWithABool::GetNewBoolValue(val));
   }
-  else if (command == fSetBarLengthCmd) {
+  else if (command == fSetBarLengthCmd)
+  {
     fDetector->SetBarLength(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(val));
   }
-  else if (command == fSetBarBaseCmd) {
+  else if (command == fSetBarBaseCmd)
+  {
     fDetector->SetBarBase(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(val));
   }
-  else if (command == fSetHoleRadiusCmd) {
+  else if (command == fSetHoleRadiusCmd)
+  {
     fDetector->SetHoleRadius(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(val));
   }
-  else if (command == fSetCoatingThicknessCmd) {
+  else if (command == fSetCoatingThicknessCmd)
+  {
     fDetector->SetCoatingThickness(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(val));
   }
-  else if (command == fSetCoatingRadiusCmd) {
+  else if (command == fSetCoatingRadiusCmd)
+  {
     fDetector->SetCoatingRadius(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(val));
   }
 }

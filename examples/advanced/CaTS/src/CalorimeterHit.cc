@@ -45,42 +45,39 @@
 #include "G4VisAttributes.hh"
 // project headers
 #include "CalorimeterHit.hh"
+
 #include "G4VVisManager.hh"
 G4ThreadLocal G4Allocator<CalorimeterHit>* CalorimeterHitAllocator = nullptr;
 
-CalorimeterHit::CalorimeterHit()
-  : G4VHit()
-{}
+CalorimeterHit::CalorimeterHit() : G4VHit() {}
 
-CalorimeterHit::CalorimeterHit(unsigned i, G4double e, G4double em, G4double t,
-                               G4ThreeVector p)
+CalorimeterHit::CalorimeterHit(unsigned i, G4double e, G4double em, G4double t, G4ThreeVector p)
   : G4VHit()
 {
-  fid       = i;
-  fEdep     = e;
-  fem_Edep  = em;
-  ftime     = t;
+  fid = i;
+  fEdep = e;
+  fem_Edep = em;
+  ftime = t;
   fposition = p;
 }
 
-CalorimeterHit::CalorimeterHit(const CalorimeterHit& right)
-  : G4VHit()
+CalorimeterHit::CalorimeterHit(const CalorimeterHit& right) : G4VHit()
 {
   // No need to call class member functions via this->
-  fid       = right.fid;
-  fEdep     = right.fEdep;
-  fem_Edep  = right.fem_Edep;
-  ftime     = right.ftime;
+  fid = right.fid;
+  fEdep = right.fEdep;
+  fem_Edep = right.fem_Edep;
+  ftime = right.ftime;
   fposition = right.fposition;
 }
 
 const CalorimeterHit& CalorimeterHit::operator=(const CalorimeterHit& right)
 {
   // No need to call class member functions via this->
-  fid       = right.fid;
-  fEdep     = right.fEdep;
-  fem_Edep  = right.fem_Edep;
-  ftime     = right.ftime;
+  fid = right.fid;
+  fEdep = right.fEdep;
+  fem_Edep = right.fem_Edep;
+  ftime = right.ftime;
   fposition = right.fposition;
   return *this;
 }
@@ -93,7 +90,7 @@ G4bool CalorimeterHit::operator==(const CalorimeterHit& right) const
 void CalorimeterHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if(pVVisManager)
+  if (pVVisManager)
   {
     G4Circle circle(fposition);
     circle.SetScreenSize(2.);

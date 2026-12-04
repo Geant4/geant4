@@ -36,7 +36,7 @@
 #include "G4VFileManager.hh"
 #include "globals.hh"
 
-#include "tools/wcsv_ntuple"
+#include "tools/wcsv_ntuple.hh"
 
 template<typename FT>
 class G4VTFileManager : public G4VFileManager, public G4TFileManager<FT>

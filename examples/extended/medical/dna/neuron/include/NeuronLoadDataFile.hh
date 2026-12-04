@@ -41,8 +41,8 @@
 //
 //
 
-#ifndef NeuronLoadDataFile_H
-#define NeuronLoadDataFile_H 1
+#ifndef NEURONLOADDATAFILE_H
+#define NEURONLOADDATAFILE_H
 
 #include "G4Colour.hh"
 #include "G4Material.hh"

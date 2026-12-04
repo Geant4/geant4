@@ -26,16 +26,17 @@
 /// \file StackingAction.hh
 /// \brief Definition of the StackingAction class
 
-#ifndef G4ITStackingAction_h
-#define G4ITStackingAction_h 1
+#ifndef G4ITSTACKINGACTION_H
+#define G4ITSTACKINGACTION_H
 
 #include "G4UserStackingAction.hh"
 
-class StackingAction final : public G4UserStackingAction {
-public:
-  StackingAction() = default;
-  ~StackingAction() override = default;
-  void NewStage() override;
+class StackingAction final : public G4UserStackingAction
+{
+  public:
+    StackingAction() = default;
+    ~StackingAction() override = default;
+    void NewStage() override;
 };
 
 #endif

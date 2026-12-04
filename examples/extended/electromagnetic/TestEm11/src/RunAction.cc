@@ -70,13 +70,15 @@ G4Run* RunAction::GenerateRun()
 void RunAction::BeginOfRunAction(const G4Run*)
 {
   // show Rndm status
-  if (isMaster) {
+  if (isMaster)
+  {
     G4Random::showEngineStatus();
     G4EmParameters::Instance()->Dump();
   }
 
   // keep run condition
-  if (fPrimary) {
+  if (fPrimary)
+  {
     G4ParticleDefinition* particle = fPrimary->GetParticleGun()->GetParticleDefinition();
     G4double energy = fPrimary->GetParticleGun()->GetParticleEnergy();
     fRun->SetPrimary(particle, energy);
@@ -85,7 +87,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
   // histograms
   //
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->OpenFile();
   }
 
@@ -95,24 +98,28 @@ void RunAction::BeginOfRunAction(const G4Run*)
   //
   G4double stepMax = DBL_MAX;
   G4int ih = 1;
-  if (analysisManager->GetH1Activation(ih)) {
+  if (analysisManager->GetH1Activation(ih))
+  {
     stepMax = analysisManager->GetH1Width(ih) * analysisManager->GetH1Unit(ih);
   }
 
   ih = 8;
   G4ParticleDefinition* particle = fPrimary->GetParticleGun()->GetParticleDefinition();
-  if (particle->GetPDGCharge() != 0.) {
+  if (particle->GetPDGCharge() != 0.)
+  {
     G4double width = analysisManager->GetH1Width(ih);
     if (width == 0.) width = 1.;
     G4EmCalculator emCalculator;
     G4double energy = fPrimary->GetParticleGun()->GetParticleEnergy();
     G4int nbOfAbsor = fDetector->GetNbOfAbsor();
-    for (G4int i = 1; i <= nbOfAbsor; i++) {
+    for (G4int i = 1; i <= nbOfAbsor; i++)
+    {
       G4Material* material = fDetector->GetAbsorMaterial(i);
       G4double newCsdaRange = emCalculator.GetCSDARange(energy, particle, material);
       fRun->SetCsdaRange(i, newCsdaRange);
       if (analysisManager->GetH1Activation(ih)) stepMax = std::min(stepMax, width * newCsdaRange);
-      if (i > 1) {
+      if (i > 1)
+      {
         G4double thickness = fDetector->GetAbsorThickness(i - 1);
         G4double xfrontNorm = fRun->GetXfrontNorm(i - 1);
         G4double csdaRange = fRun->GetCsdaRange(i - 1);
@@ -132,7 +139,8 @@ void RunAction::EndOfRunAction(const G4Run*)
 
   // save histograms
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->Write();
     analysisManager->CloseFile();
   }

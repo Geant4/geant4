@@ -28,32 +28,34 @@
 // Description: Container of logical volume pointers which can be sensitive
 //              detectors
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalSensitiveDetectors_h
-#define CCalSensitiveDetectors_h 1
+#ifndef CCALSENSITIVEDETECTORS_H
+#define CCALSENSITIVEDETECTORS_H
 
-#include <vector>
-#include <map>
-#include "G4VSensitiveDetector.hh"
 #include "G4LogicalVolume.hh"
 #include "G4ThreadLocalSingleton.hh"
+#include "G4VSensitiveDetector.hh"
 
-typedef std::multimap< G4String, G4LogicalVolume*, std::less<G4String> > mmslv;
+#include <map>
+#include <vector>
+
+typedef std::multimap<G4String, G4LogicalVolume*, std::less<G4String>> mmslv;
 
 class CCalSensitiveDetectors
 {
-friend class G4ThreadLocalSingleton< CCalSensitiveDetectors >;
-public:    
-  ~CCalSensitiveDetectors(){};
-  std::vector<G4LogicalVolume*> getVolumes (const G4String& name,
-                                            G4bool exists = false);
-  void registerVolume (const G4String& name, G4LogicalVolume*);
-  G4bool setSensitive(const G4String& string, G4VSensitiveDetector* sens);
-  static CCalSensitiveDetectors* getInstance();
-private:
-  CCalSensitiveDetectors(){};
-  static G4ThreadLocal CCalSensitiveDetectors* theInstance;
-  // logical volume container: name, G4LogicalVolume*
-  mmslv theLVs;
+    friend class G4ThreadLocalSingleton<CCalSensitiveDetectors>;
+
+  public:
+    ~CCalSensitiveDetectors() {};
+    std::vector<G4LogicalVolume*> getVolumes(const G4String& name, G4bool exists = false);
+    void registerVolume(const G4String& name, G4LogicalVolume*);
+    G4bool setSensitive(const G4String& string, G4VSensitiveDetector* sens);
+    static CCalSensitiveDetectors* getInstance();
+
+  private:
+    CCalSensitiveDetectors() {};
+    static G4ThreadLocal CCalSensitiveDetectors* theInstance;
+    // logical volume container: name, G4LogicalVolume*
+    mmslv theLVs;
 };
 
 #endif

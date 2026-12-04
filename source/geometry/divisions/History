@@ -6,6 +6,26 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-07-22 John Apostolakis (geomdiv-V11-04-01)
+- G4PVDivision, G4ReplicatedSlice: adapted to new scheme of providing
+  a separate, per-thread instances of a logical volume's solid, material,
+  mass and cuts-couple attributes.
+  For the new split-class mechanism (trigerred at runtime) these classes
+  signal the need to use separate per-thread state by calling
+  G4LogicalVolume::MarkMaterialMutable().
+- G4ReplicatedSlice: enhanced parameter checks in the constructor;
+  CheckAndSetParameters() takes a non-const pLogical, so it can mark the
+  logical volume mutable.
+
+## 2026-07-21 Gabriele Cosmo (geomdiv-V11-04-00)
+- Fix in G4VDivisionParameterisation to cure a double-free in MT mode.
+  ChangeRotMatrix() assigned one thread-local rotation matrix to multiple
+  division physical volumes; as each replica owns and deletes its rotation
+  during worker teardown, this was producing a double-free.
+  The fix reuses the per-volume rotation matrix already allocated by
+  G4PVReplica, resets it before applying each phi rotation and removes
+  the shared thread-local rotation and G4AutoDelete registration.
+
 ## 2025-09-15 Gabriele Cosmo (geomdiv-V11-03-01)
 - Reorganised and enriched comments in headers to follow Doxygen style.
 - Removed unused data in G4VDivisionParameterisation.
@@ -40,7 +60,7 @@ October 14th, 2021 G.Cosmo (geomdiv-V10-07-03)
 September 24th, 2021 P.Arce (geomdiv-V10-07-02)
 - Fix bug in G4ParameterisationTrd for division along X.
   Debug messages cleaning.
-  
+
 August 18th, 2021 G.Cosmo (geomdiv-V10-07-01)
 - Bring internal interactive test for divisions up-to-date.
   No functional changes.

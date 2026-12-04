@@ -43,19 +43,19 @@
 // Opticks Headers
 #include "OpticksGenstep.h"
 #include "OpticksPhoton.hh"
-#include "SEvt.hh"
 #include "QSim.hh"
+#include "SEvt.hh"
+
 #include "G4CXOpticks.hh"
 // G4 Headers
-#include "G4RunManager.hh"
 #include "G4AutoLock.hh"
+#include "G4RunManager.hh"
 #include "G4Threading.hh"
 #include "G4ThreeVector.hh"
 
 class OpticksHitHandler
 {
   public:
-
     static OpticksHitHandler* getInstance()
     {
       G4AutoLock lock(&mtx);
@@ -89,7 +89,6 @@ class OpticksHitHandler
     std::vector<OpticksHit> GetHits();
 
   private:
-
     OpticksHitHandler() {};
     static OpticksHitHandler* instance;
     static G4Mutex mtx;
@@ -109,7 +108,7 @@ inline std::vector<OpticksHitHandler::OpticksHit> OpticksHitHandler::GetHits()
   std::vector<OpticksHit> hits_swapped;
   {
     G4AutoLock lock(&mtx);
-    hits_swapped.swap(hits); // This creates a copy of the hits vector
+    hits_swapped.swap(hits);  // This creates a copy of the hits vector
   }
   return hits_swapped;
 }

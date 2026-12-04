@@ -23,11 +23,11 @@
 *     * acceptance of all terms of the Geant4 Software license.          *
 *     ********************************************************************
 *    
-*    
-*    
-*     
+*
+*
+*
 *--   Author : Jouko Vuoskoski, CERN, Jouko.Vuoskoski@cern.ch
-*     
+*
       SUBROUTINE JSHAPE(RSHAPE,SHAPE)
       implicit none
       real rshape

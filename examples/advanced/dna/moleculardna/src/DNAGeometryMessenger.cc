@@ -134,23 +134,29 @@ DNAGeometryMessenger::DNAGeometryMessenger(DNAGeometry* dnaGeometry)
 void DNAGeometryMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
   // Fractals
-  if (command == fpNewPlacementVolumeFile.get()) {
+  if (command == fpNewPlacementVolumeFile.get())
+  {
     std::vector<G4String> cmd = utility::Split(newValue, ' ');
     // input validation
-    if (!(cmd.size() == 2 || cmd.size() == 3)) {
+    if (!(cmd.size() == 2 || cmd.size() == 3))
+    {
       G4cout << "Invalid input. Command takes 2 string parameters only" << G4endl
              << "separated by a space, or three parameters" << G4endl
              << "where the last is a boolean." << G4endl;
     }
-    else {
+    else
+    {
       G4String vname = (G4String)cmd[0];
       G4String path = (G4String)cmd[1];
       G4bool twist = false;
-      if (cmd.size() == 3) {
-        if ((G4String)cmd[2] == "true") {
+      if (cmd.size() == 3)
+      {
+        if ((G4String)cmd[2] == "true")
+        {
           twist = true;
         }
-        else if ((G4String)cmd[2] != "false") {
+        else if ((G4String)cmd[2] != "false")
+        {
           G4ExceptionDescription errmsg;
           errmsg << "Invalid input. Third value must be a boolean"
                  << "written as true or false." << G4endl;
@@ -159,48 +165,61 @@ void DNAGeometryMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
         }
       }
 
-      if (utility::Path_exists(path)) {
+      if (utility::Path_exists(path))
+      {
         fpDNAGeometry->AddVoxelFile(vname, path, twist);
       }
-      else {
+      else
+      {
         G4ExceptionDescription errmsg;
         errmsg << path << " has wrong path or does not exist :";
         G4Exception("DNAGeometryMessenger::SetNewValue", "DNAGeometry002", FatalException, errmsg);
       }
     }
   }
-  else if (command == fpVoxelPlacementsFile.get()) {
+  else if (command == fpVoxelPlacementsFile.get())
+  {
     G4String path = newValue;
-    if (utility::Path_exists(path)) {
+    if (utility::Path_exists(path))
+    {
       fpDNAGeometry->SetFractalFilename(path);
     }
-    else {
+    else
+    {
       G4ExceptionDescription errmsg;
       errmsg << "The fractal file path has wrong path or does not exist : " << path << G4endl;
       G4Exception("DNAGeometryMessenger::SetNewValue", "DNAGeometry003", FatalException, errmsg);
     }
   }
-  else if (command == fpVoxelSideLength.get()) {
+  else if (command == fpVoxelSideLength.get())
+  {
     fpDNAGeometry->SetVoxelSideLength(G4UIcmdWith3VectorAndUnit::GetNew3VectorValue(newValue));
   }
-  else if (command == fpFractalScaling.get()) {
+  else if (command == fpFractalScaling.get())
+  {
     fpDNAGeometry->SetFractalScaling(G4UIcmdWith3VectorAndUnit::GetNew3VectorValue(newValue));
   }
-  else if (command == fpAnglesAsPi.get()) {
+  else if (command == fpAnglesAsPi.get())
+  {
     fpDNAGeometry->SetFractalAnglesAsPi(G4UIcmdWithABool::GetNewBoolValue(newValue));
   }
-  else if (command == fpCustomMoleculeSizes.get()) {
+  else if (command == fpCustomMoleculeSizes.get())
+  {
     fpDNAGeometry->EnableCustomMoleculeSizes(G4UIcmdWithABool::GetNewBoolValue(newValue));
   }
-  else if (command == fpAddMoleculeSize.get()) {
+  else if (command == fpAddMoleculeSize.get())
+  {
     std::vector<G4String> cmd = utility::Split(newValue, ' ');
     // input validation
-    if (cmd.size() == 4) {
+    if (cmd.size() == 4)
+    {
       G4cout << "Invalid input. Command takes 4  parameters only" << G4endl
              << "separated by a space, e.g. phosphate 1 2 3" << G4endl;
     }
-    else {
-      try {
+    else
+    {
+      try
+      {
         G4String name = cmd[0];
         G4int x_size = std::stod(cmd[1]);
         G4int y_size = std::stod(cmd[2]);
@@ -208,41 +227,52 @@ void DNAGeometryMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
         G4ThreeVector molecule_size = G4ThreeVector(x_size, y_size, z_size);
         fpDNAGeometry->AddChangeMoleculeSize(name, molecule_size);
       }
-      catch (const std::invalid_argument& ia) {
+      catch (const std::invalid_argument& ia)
+      {
         G4cerr << "Invalid argument to convert to double: " << ia.what() << G4endl;
       }
     }
   }
   // control
-  else if (command == fpCheckDNAOverlaps.get()) {
+  else if (command == fpCheckDNAOverlaps.get())
+  {
     fpDNAGeometry->SetOverlaps(G4UIcmdWithABool::GetNewBoolValue(newValue));
   }
-  else if (command == fpVerbosity.get()) {
+  else if (command == fpVerbosity.get())
+  {
     fpDNAGeometry->SetVerbosity(G4UIcmdWithAnInteger::GetNewIntValue(newValue));
   }
-  else if (command == fpSmartless.get()) {
+  else if (command == fpSmartless.get())
+  {
     fpDNAGeometry->SetSmartless(G4UIcmdWithAnInteger::GetNewIntValue(newValue));
   }
-  else if (command == fpIntRangeDirect.get()) {
+  else if (command == fpIntRangeDirect.get())
+  {
     fpDNAGeometry->SetDirectInteractionRange(
       G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(newValue));
   }
-  else if (command == fpRadicalKillDistance.get()) {
+  else if (command == fpRadicalKillDistance.get())
+  {
     fpDNAGeometry->SetRadicalKillDistance(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(newValue));
   }
-  else if (command == fpUseHistoneScav.get()) {
+  else if (command == fpUseHistoneScav.get())
+  {
     fpDNAGeometry->SetHistoneScav(G4UIcmdWithABool::GetNewBoolValue(newValue));
   }
-  else if (command == fpDrawCellVolumes.get()) {
+  else if (command == fpDrawCellVolumes.get())
+  {
     fpDNAGeometry->SetDrawCellVolumes(G4UIcmdWithABool::GetNewBoolValue(newValue));
   }
-  else if (command == fpChromosomeTest.get()) {
+  else if (command == fpChromosomeTest.get())
+  {
     fpDNAGeometry->ChromosomeTest();
   }
-  else if (command == fpBasePairTest.get()) {
+  else if (command == fpBasePairTest.get())
+  {
     fpDNAGeometry->BasePairIndexTest();
   }
-  else if (command == fpUniqueIDTest.get()) {
+  else if (command == fpUniqueIDTest.get())
+  {
     fpDNAGeometry->UniqueIDTest();
   }
 }

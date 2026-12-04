@@ -84,7 +84,8 @@ const std::map<G4String, G4AttDef>* HadCalorimeterHit::GetAttDefs() const
   G4bool isNew;
   auto store = G4AttDefStore::GetInstance("HadCalorimeterHit", isNew);
 
-  if (isNew) {
+  if (isNew)
+  {
     (*store)["HitType"] = G4AttDef("HitType", "Hit Type", "Physics", "", "G4String");
 
     (*store)["Column"] = G4AttDef("Column", "Column ID", "Physics", "", "G4int");

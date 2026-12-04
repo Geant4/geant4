@@ -32,10 +32,10 @@
 //
 // Author: Ivana Hrivnacova, 21/11/2018 (ivana@ipno.in2p3.fr)
 
-#ifndef G4RootMpiPNtupleManager_h
-#define G4RootMpiPNtupleManager_h 1
+#ifndef G4ROOTMPIPNTUPLEMANAGER_H
+#define G4ROOTMPIPNTUPLEMANAGER_H
 
-#include "tools/wroot/base_pntuple"
+#include "tools/wroot/base_pntuple.hh"
 
 #include "G4AnalysisManagerState.hh"
 #include "G4AnalysisUtilities.hh"
@@ -152,12 +152,14 @@ template<>
 inline G4bool G4RootMpiPNtupleManager::FillNtupleTColumn(G4int ntupleId, G4int columnId,
                                                          const std::string& value)
 {
-  if (fState.GetIsActivation() && (!GetActivation(ntupleId))) {
+  if (fState.GetIsActivation() && (!GetActivation(ntupleId)))
+  {
     G4cout << "Skipping FillNtupleIColumn for " << ntupleId << G4endl;
     return false;
   }
 
-  if (IsVerbose(G4Analysis::kVL4)) {
+  if (IsVerbose(G4Analysis::kVL4))
+  {
     Message(G4Analysis::kVL4, "fill", "pntuple T column",
             " ntupleId " + to_string(ntupleId) + " columnId " + to_string(columnId) + " value "
               + G4Analysis::ToString(value));
@@ -167,7 +169,8 @@ inline G4bool G4RootMpiPNtupleManager::FillNtupleTColumn(G4int ntupleId, G4int c
   if (!ntuple) return false;
 
   auto index = columnId - fFirstNtupleColumnId;
-  if (index < 0 || index >= G4int(ntuple->columns().size())) {
+  if (index < 0 || index >= G4int(ntuple->columns().size()))
+  {
     G4ExceptionDescription description;
     description << "      "
                 << "ntupleId " << ntupleId << " columnId " << columnId << " does not exist.";
@@ -178,7 +181,8 @@ inline G4bool G4RootMpiPNtupleManager::FillNtupleTColumn(G4int ntupleId, G4int c
 
   auto icolumn = ntuple->columns()[index];
   auto column = dynamic_cast<tools::wroot::base_pntuple::column_string*>(icolumn);
-  if (!column) {
+  if (!column)
+  {
     G4ExceptionDescription description;
     description << " Column type does not match: "
                 << " ntupleId " << ntupleId << " columnId " << columnId << " value " << value;
@@ -188,7 +192,8 @@ inline G4bool G4RootMpiPNtupleManager::FillNtupleTColumn(G4int ntupleId, G4int c
 
   column->fill(value);
 
-  if (IsVerbose(G4Analysis::kVL4)) {
+  if (IsVerbose(G4Analysis::kVL4))
+  {
     Message(G4Analysis::kVL4, "done fill", "pntuple T column",
             " ntupleId " + to_string(ntupleId) + " columnId " + to_string(columnId) + " value "
               + value);
@@ -201,12 +206,14 @@ inline G4bool G4RootMpiPNtupleManager::FillNtupleTColumn(G4int ntupleId, G4int c
 template<typename T>
 G4bool G4RootMpiPNtupleManager::FillNtupleTColumn(G4int ntupleId, G4int columnId, const T& value)
 {
-  if (fState.GetIsActivation() && (!GetActivation(ntupleId))) {
+  if (fState.GetIsActivation() && (!GetActivation(ntupleId)))
+  {
     G4cout << "Skipping FillNtupleIColumn for " << ntupleId << G4endl;
     return false;
   }
 
-  if (IsVerbose(G4Analysis::kVL4)) {
+  if (IsVerbose(G4Analysis::kVL4))
+  {
     Message(G4Analysis::kVL4, "fill", "pntuple T column",
             " ntupleId " + to_string(ntupleId) + " columnId " + to_string(columnId) + " value "
               + G4Analysis::ToString(value));
@@ -218,7 +225,8 @@ G4bool G4RootMpiPNtupleManager::FillNtupleTColumn(G4int ntupleId, G4int columnId
 
   // get generic column
   auto index = columnId - fFirstNtupleColumnId;
-  if (index < 0 || index >= G4int(ntuple->columns().size())) {
+  if (index < 0 || index >= G4int(ntuple->columns().size()))
+  {
     G4ExceptionDescription description;
     description << "      "
                 << "ntupleId " << ntupleId << " columnId " << columnId << " does not exist.";
@@ -229,7 +237,8 @@ G4bool G4RootMpiPNtupleManager::FillNtupleTColumn(G4int ntupleId, G4int columnId
 
   // get column and check its type
   auto column = dynamic_cast<tools::wroot::base_pntuple::column<T>*>(icolumn);
-  if (!column) {
+  if (!column)
+  {
     G4ExceptionDescription description;
     description << " Column type does not match: "
                 << " ntupleId " << ntupleId << " columnId " << columnId << " value " << value;
@@ -239,7 +248,8 @@ G4bool G4RootMpiPNtupleManager::FillNtupleTColumn(G4int ntupleId, G4int columnId
 
   column->fill(value);
 
-  if (IsVerbose(G4Analysis::kVL4)) {
+  if (IsVerbose(G4Analysis::kVL4))
+  {
     Message(G4Analysis::kVL4, "done fill", "pntuple T column",
             " ntupleId " + to_string(ntupleId) + " columnId " + to_string(columnId) + " value "
               + G4Analysis::ToString(value));

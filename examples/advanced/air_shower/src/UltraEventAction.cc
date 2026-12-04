@@ -39,28 +39,33 @@
 //    filling
 //
 #include "UltraEventAction.hh"
-#include "UltraPrimaryGeneratorAction.hh"
-#include "UltraOpticalHit.hh"
 
-#include "G4RunManager.hh"
+#include "UltraOpticalHit.hh"
+#include "UltraPrimaryGeneratorAction.hh"
+
+#include "G4AnalysisManager.hh"
 #include "G4Event.hh"
 #include "G4EventManager.hh"
-#include "G4SDManager.hh"
-#include "G4HCofThisEvent.hh"
-#include "G4VHitsCollection.hh"
 #include "G4GeneralParticleSource.hh"
-#include "G4AnalysisManager.hh"
+#include "G4HCofThisEvent.hh"
+#include "G4RunManager.hh"
+#include "G4SDManager.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4VHitsCollection.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-UltraEventAction::UltraEventAction()
-  :OpticalHitsCollID(-1)
-{;}
+UltraEventAction::UltraEventAction() : OpticalHitsCollID(-1)
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-UltraEventAction::~UltraEventAction(){;}
+UltraEventAction::~UltraEventAction()
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -72,50 +77,48 @@ void UltraEventAction::BeginOfEventAction(const G4Event* evt)
 
   auto SDman = G4SDManager::GetSDMpointer();
 
-
-  if(OpticalHitsCollID==-1) {
+  if (OpticalHitsCollID == -1)
+  {
     OpticalHitsCollID = SDman->GetCollectionID("OpticalHitsCollection");
   }
 
-
-  if (evtNb%printModulo == 0)
-    G4cout << "\n---> Begin of Event: " << evtNb << G4endl;
-
+  if (evtNb % printModulo == 0) G4cout << "\n---> Begin of Event: " << evtNb << G4endl;
 }
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void UltraEventAction::EndOfEventAction(const G4Event* evt)
 {
-
   auto HCE = evt->GetHCofThisEvent();
   UltraOpticalHitsCollection* OpticalHitsColl = nullptr;
 
   // Fill histograms
   auto man = G4AnalysisManager::Instance();
 
-  if(HCE){
-    if(OpticalHitsCollID != -1) OpticalHitsColl =
-      (UltraOpticalHitsCollection*)(HCE->GetHC(OpticalHitsCollID));
+  if (HCE)
+  {
+    if (OpticalHitsCollID != -1)
+      OpticalHitsColl = (UltraOpticalHitsCollection*)(HCE->GetHC(OpticalHitsCollID));
   }
 
-  auto nOptHits = 0 ;
+  auto nOptHits = 0;
 
-  if(OpticalHitsColl){
+  if (OpticalHitsColl)
+  {
     nOptHits = OpticalHitsColl->entries();
 
 #ifdef ULTRA_VERBOSE
-    if (nOptHits > 0){
-      G4cout << " Optical Hit # " << " " << "Energy (eV)" <<  " " << "x,y,z (cm)" << G4endl ;
+    if (nOptHits > 0)
+    {
+      G4cout << " Optical Hit # " << " " << "Energy (eV)" << " " << "x,y,z (cm)" << G4endl;
     }
 #endif
 
-    for(auto iHit=0; iHit<nOptHits; iHit++){
-      auto HitEnergy = (*OpticalHitsColl)[iHit]->GetEnergy() ;
-      man->FillH1(1,HitEnergy/eV);
+    for (auto iHit = 0; iHit < nOptHits; iHit++)
+    {
+      auto HitEnergy = (*OpticalHitsColl)[iHit]->GetEnergy();
+      man->FillH1(1, HitEnergy / eV);
     }
+  }
 
- }
-
-  man->FillH1(2,nOptHits);
-
+  man->FillH1(2, nOptHits);
 }

@@ -26,8 +26,8 @@
 /// \file LXeHistoManager.hh
 /// \brief Definition of the LXeHistoManager class
 
-#ifndef LXeHistoManager_h
-#define LXeHistoManager_h 1
+#ifndef LXEHISTOMANAGER_H
+#define LXEHISTOMANAGER_H
 
 #include "G4AnalysisManager.hh"
 #include "globals.hh"

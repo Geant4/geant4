@@ -26,8 +26,8 @@
 /// \file G4LDMHi.hh
 /// \brief Definition of the G4LDMHi class
 
-#ifndef G4LDMHi_h
-#define G4LDMHi_h 1
+#ifndef G4LDMHI_H
+#define G4LDMHI_H
 
 /////////////////////////////////////////////////
 //

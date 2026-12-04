@@ -6,7 +6,7 @@ include(HEPNumerics/sources.cmake)
 include(HEPRandom/sources.cmake)
 include(management/sources.cmake)
 
-geant4_add_category(G4global MODULES 
+geant4_add_category(G4global MODULES
   G4hepgeometry
   G4hepnumerics
   G4heprandom

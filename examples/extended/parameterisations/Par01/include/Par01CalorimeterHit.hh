@@ -26,8 +26,8 @@
 /// \file Par01CalorimeterHit.hh
 /// \brief Definition of the Par01CalorimeterHit class
 
-#ifndef Par01CalorimeterHit_h
-#define Par01CalorimeterHit_h 1
+#ifndef PAR01CALORIMETERHIT_H
+#define PAR01CALORIMETERHIT_H
 
 #include "G4Allocator.hh"
 #include "G4LogicalVolume.hh"

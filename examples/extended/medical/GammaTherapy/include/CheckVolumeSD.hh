@@ -26,8 +26,8 @@
 /// \file CheckVolumeSD.hh
 /// \brief Definition of the CheckVolumeSD class
 
-#ifndef CheckVolumeSD_h
-#define CheckVolumeSD_h 1
+#ifndef CHECKVOLUMESD_H
+#define CHECKVOLUMESD_H
 
 // -------------------------------------------------------------
 //

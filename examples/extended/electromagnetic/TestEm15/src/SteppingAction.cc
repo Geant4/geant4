@@ -68,7 +68,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   G4String procName = endPoint->GetProcessDefinedStep()->GetProcessName();
   fRunAction->CountProcesses(procName);
 
-  if (procName == "msc" || procName == "muMsc" || procName == "stepMax") {
+  if (procName == "msc" || procName == "muMsc" || procName == "stepMax")
+  {
     // below, only multiple Scattering happens
     //
     G4ThreeVector position = endPoint->GetPosition();
@@ -106,11 +107,13 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
     analysisManager->FillH1(8, phiDir);
 
     G4double phiCorrel = 0.;
-    if (lateralDisplacement > 0.) phiCorrel = (yend * ydir + zend * zdir) / lateralDisplacement;
+    G4double transverseDirection = std::sqrt(ydir * ydir + zdir * zdir);
+    if (lateralDisplacement > 0. && transverseDirection > 0.) phiCorrel = std::cos(phiPos - phiDir);
     fRunAction->SumPhiCorrel(phiCorrel);
     analysisManager->FillH1(9, phiCorrel);
   }
-  else if (procName == "conv" || procName == "GammaToMuPair") {
+  else if (procName == "conv" || procName == "GammaToMuPair")
+  {
     // gamma conversion
 
     G4StepPoint* PrePoint = aStep->GetPreStepPoint();
@@ -121,14 +124,15 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
     G4double Eplus = -1;
     G4ThreeVector Pplus, Pminus, Precoil;
 
-    const G4TrackVector* secondary = fpSteppingManager->GetSecondary();
+    const auto* secondary = aStep->GetSecondaryInCurrentStep();
 
     const size_t Nsecondaries = (*secondary).size();
 
     // No conversion , E < threshold
     if (Nsecondaries == 0) return;
 
-    for (size_t lp = 0; lp < std::min(Nsecondaries, size_t(2)); lp++) {
+    for (size_t lp = 0; lp < std::min(Nsecondaries, size_t(2)); lp++)
+    {
       if (((*secondary)[lp]->GetDefinition() == G4Electron::Definition())
           || ((*secondary)[lp]->GetDefinition() == G4MuonMinus::Definition()))
       {
@@ -142,7 +146,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
       }
     }
 
-    if (Nsecondaries >= 3) {
+    if (Nsecondaries >= 3)
+    {
       Precoil = (*secondary)[2]->GetMomentum();
     }
 
@@ -155,10 +160,12 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
 
     // pola perpendicular to direction
 
-    if (PolaGamma.mag() != 0.0) {
+    if (PolaGamma.mag() != 0.0)
+    {
       x = PolaGamma.unit();
     }
-    else {  // Pola = 0 case
+    else
+    {  // Pola = 0 case
       x = z.orthogonal().unit();
     }
 
@@ -171,7 +178,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
     G4double angleE = Pplus.angle(Pminus) * EGamma;
     analysisManager->FillH1(10, angleE);
 
-    if (Nsecondaries >= 3) {
+    if (Nsecondaries >= 3)
+    {
       // recoil returned
       analysisManager->FillH1(11, std::log10(Precoil.mag()));
       analysisManager->FillH1(12, Precoil.transform(WtoG).phi());

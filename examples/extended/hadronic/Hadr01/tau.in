@@ -3,7 +3,7 @@
 /run/verbose 2
 /tracking/verbose 2
 #
-/testhadr/TargetMat        G4_Al 
+/testhadr/TargetMat        G4_Al
 /testhadr/TargetRadius     1  cm
 /testhadr/TargetLength     0.001 mm
 /testhadr/NumberDivZ       10

@@ -54,14 +54,17 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   G4double edep = aStep->GetTotalEnergyDeposit();
 
   G4double stepl = 0.;
-  if (aStep->GetTrack()->GetDefinition()->GetPDGCharge() != 0.) {
+  if (aStep->GetTrack()->GetDefinition()->GetPDGCharge() != 0.)
+  {
     stepl = aStep->GetStepLength();
   }
 
-  if (volume == fDetector->GetAbsorber()) {
+  if (volume == fDetector->GetAbsorber())
+  {
     fEventAction->AddAbs(edep, stepl);
   }
-  if (volume == fDetector->GetGap()) {
+  if (volume == fDetector->GetGap())
+  {
     fEventAction->AddGap(edep, stepl);
   }
 }

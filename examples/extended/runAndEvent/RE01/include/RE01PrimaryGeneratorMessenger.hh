@@ -26,8 +26,8 @@
 /// \file RE01PrimaryGeneratorMessenger.hh
 /// \brief Definition of the RE01PrimaryGeneratorMessenger class
 
-#ifndef RE01PrimaryGeneratorMessenger_h
-#define RE01PrimaryGeneratorMessenger_h 1
+#ifndef RE01PRIMARYGENERATORMESSENGER_H
+#define RE01PRIMARYGENERATORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

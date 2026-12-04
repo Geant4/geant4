@@ -26,8 +26,8 @@
 /// \file PrimaryGeneratorAction.hh
 /// \brief Definition of the PrimaryGeneratorAction class
 
-#ifndef PrimaryGeneratorAction_h
-#define PrimaryGeneratorAction_h 1
+#ifndef PRIMARYGENERATORACTION_H
+#define PRIMARYGENERATORACTION_H
 
 #include "G4ParticleGun.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"
@@ -56,6 +56,8 @@ class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
     G4ParticleGun* fParticleGun = nullptr;
     DetectorConstruction* fDetector = nullptr;
     G4double fRndmBeam = 0.;  // lateral beam extension in fraction of sizeYZ
+    G4ThreeVector fDefaultPosition;
+    G4bool fUseDefaultPosition = true;
 
     PrimaryGeneratorMessenger* fGunMessenger = nullptr;
 };

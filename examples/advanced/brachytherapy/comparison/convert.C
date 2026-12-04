@@ -1,7 +1,7 @@
 void ReadASCII(TString source_file_ascii, TString output_file_root)
 {
 
-// This macro converts the results of the simulation stored in ASCII files to ROOT files. 
+// This macro converts the results of the simulation stored in ASCII files to ROOT files.
   ifstream in;
   in.open(source_file_ascii);
 

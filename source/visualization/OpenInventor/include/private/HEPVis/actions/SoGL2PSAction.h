@@ -24,7 +24,7 @@
 // ********************************************************************
 //
 #ifndef HEPVis_SoGL2PSAction_h
-#define HEPVis_SoGL2PSAction_h 
+#define HEPVis_SoGL2PSAction_h
 
 #include <Inventor/actions/SoGLRenderAction.h>
 
@@ -46,7 +46,7 @@ public:
   virtual ~SoGL2PSAction();
 public: /*SoINTERNAL*/
   static void initClass();
-public:  
+public:
   void setFileName(const std::string&);
   void setTitleAndProducer(const std::string&,const std::string&);
   void setExportImageFormat_PS();
@@ -60,7 +60,7 @@ public:
   bool addBitmap(int,int,float=0,float=0,float=0,float=0);
 protected:
   virtual void beginTraversal(SoNode*);
-private:  
+private:
   bool openFile();
   void closeFile();
   bool beginPage(int,int,int,int);
@@ -74,4 +74,3 @@ private:
 };
 
 #endif
-

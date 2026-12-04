@@ -33,7 +33,7 @@
 #include "G4UnitsTable.hh"
 #include "G4XmlFileManager.hh"
 
-#include "tools/ntuple_booking"
+#include "tools/ntuple_booking.hh"
 
 using namespace G4Analysis;
 

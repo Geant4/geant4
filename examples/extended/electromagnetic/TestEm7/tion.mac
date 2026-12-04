@@ -50,7 +50,7 @@
 #
 #Bi209 at 879.6 MeV/u
 /gun/particle ion
-/gun/ion 83 209 
+/gun/ion 83 209
 /gun/energy 183836.4 MeV
 /run/beamOn 500
 #

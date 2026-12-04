@@ -79,7 +79,8 @@ class G4NeutrinoNucleusModel : public G4HadronicInteraction
 
     //////// fragmentation functions /////////////////////////
 
-    void ClusterDecay(G4LorentzVector& lvX, G4int qX);
+    // Return false only when no charge-conserving low-mass channel is open.
+    G4bool ClusterDecay(G4LorentzVector& lvX, G4int qX);
 
     void MesonDecay(G4LorentzVector& lvX, G4int qX);
 
@@ -159,6 +160,9 @@ class G4NeutrinoNucleusModel : public G4HadronicInteraction
     virtual void ModelDescription(std::ostream&) const;
 
   protected:
+
+    G4HadFinalState* NoInteraction(const G4HadProjectile& aTrack);
+    G4bool DecayLowMassCluster(G4LorentzVector& lvX, G4int qX);
 
     G4ParticleDefinition* theMuonMinus;
     G4ParticleDefinition* theMuonPlus;

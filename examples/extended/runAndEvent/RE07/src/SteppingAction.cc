@@ -72,11 +72,13 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
 
   // collect step length of charged particles
   G4double stepl = 0.;
-  if (particle->GetPDGCharge() != 0.) {
+  if (particle->GetPDGCharge() != 0.)
+  {
     stepl = aStep->GetStepLength();
     run->AddChargedStep();
   }
-  else {
+  else
+  {
     run->AddNeutralStep();
   }
 

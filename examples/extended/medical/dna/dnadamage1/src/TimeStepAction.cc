@@ -75,7 +75,8 @@ void TimeStepAction::UserReactionAction(const G4Track& trackA, const G4Track& tr
   }
 
   // check for the case "no product"
-  if (!pProducts) {
+  if (!pProducts)
+  {
     return;
   }
 
@@ -83,16 +84,19 @@ void TimeStepAction::UserReactionAction(const G4Track& trackA, const G4Track& tr
 
   const G4Track* DNAElement = nullptr;
   const G4Track* radical = nullptr;
-  if (GetMolecule(&trackA)->GetDefinition() == G4Deoxyribose::Definition()) {
+  if (GetMolecule(&trackA)->GetDefinition() == G4Deoxyribose::Definition())
+  {
     DNAElement = &trackA;
     radical = &trackB;
   }
-  else {
+  else
+  {
     DNAElement = &trackB;
     radical = &trackA;
   }
 
-  if (GetMolecule(radical)->GetDefinition() != G4OH::Definition()) {
+  if (GetMolecule(radical)->GetDefinition() != G4OH::Definition())
+  {
     return;
   }
 

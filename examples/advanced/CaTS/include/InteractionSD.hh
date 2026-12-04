@@ -43,10 +43,12 @@
 
 #pragma once
 
+#include "InteractionHit.hh"
+
+#include "G4VSensitiveDetector.hh"
+
 #include <G4String.hh>
 #include <G4Types.hh>
-#include "G4VSensitiveDetector.hh"
-#include "InteractionHit.hh"
 class G4HCofThisEvent;
 class G4Step;
 class G4TouchableHistory;
@@ -54,15 +56,15 @@ class ParticleChange;
 
 class InteractionSD : public G4VSensitiveDetector
 {
- public:
-  InteractionSD(G4String);
-  ~InteractionSD();
-  void Initialize(G4HCofThisEvent*);
-  G4bool ProcessHits(G4Step*, G4TouchableHistory*);
+  public:
+    InteractionSD(G4String);
+    ~InteractionSD();
+    void Initialize(G4HCofThisEvent*);
+    G4bool ProcessHits(G4Step*, G4TouchableHistory*);
 
- private:
-  G4int fHCID;
-  ParticleChange* fFirstInter;
-  ParticleChange* fOtherInter;
-  InteractionHitsCollection* fInteractionHitsCollection;
+  private:
+    G4int fHCID;
+    ParticleChange* fFirstInter;
+    ParticleChange* fOtherInter;
+    InteractionHitsCollection* fInteractionHitsCollection;
 };

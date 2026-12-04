@@ -627,13 +627,13 @@ G4double G4IonisParamMat::FindMeanExcitationEnergy(const G4Material* mat) const
       // gas 0 - 12
       "NH_3",       "C_4H_10",     "CO_2",      "C_2H_6",      "C_7H_16-Gas",
       // "G4_AMMONIA", "G4_BUTANE","G4_CARBON_DIOXIDE","G4_ETHANE", "G4_N-HEPTANE"
-      "C_6H_14-Gas",   "CH_4",     "NO",        "N_2O",        "C_8H_18-Gas",      
+      "C_6H_14-Gas",   "CH_4",     "NO",        "N_2O",        "C_8H_18-Gas",
       // "G4_N-HEXANE" , "G4_METHANE", "x", "G4_NITROUS_OXIDE", "G4_OCTANE"
-      "C_5H_12-Gas",   "C_3H_8",   "H_2O-Gas",                        
+      "C_5H_12-Gas",   "C_3H_8",   "H_2O-Gas",
       // "G4_N-PENTANE", "G4_PROPANE", "G4_WATER_VAPOR"
 
       // liquid 13 - 39
-      "C_3H_6O",    "C_6H_5NH_2",  "C_6H_6",    "C_4H_9OH",    "CCl_4", 
+      "C_3H_6O",    "C_6H_5NH_2",  "C_6H_6",    "C_4H_9OH",    "CCl_4",
       //"G4_ACETONE","G4_ANILINE","G4_BENZENE","G4_N-BUTYL_ALCOHOL","G4_CARBON_TETRACHLORIDE"
       "C_6H_5Cl",   "CHCl_3",      "C_6H_12",   "C_6H_4Cl_2",  "C_4Cl_2H_8O",
       //"G4_CHLOROBENZENE","G4_CHLOROFORM","G4_CYCLOHEXANE","G4_1,2-DICHLOROBENZENE",
@@ -644,7 +644,7 @@ G4double G4IonisParamMat::FindMeanExcitationEnergy(const G4Material* mat) const
       //"G4_N-HEXANE","G4_METHANOL","G4_NITROBENZENE","G4_N-PENTANE","G4_N-PROPYL_ALCOHOL",
       "C_5H_5N",    "C_8H_8",      "C_2Cl_4",   "C_7H_8",      "C_2Cl_3H",
       //"G4_PYRIDINE","G4_POLYSTYRENE","G4_TETRACHLOROETHYLENE","G4_TOLUENE","G4_TRICHLOROETHYLENE"
-      "H_2O",       "C_8H_10",             
+      "H_2O",       "C_8H_10",
       // "G4_WATER", "G4_XYLENE"
 
       // solid 40 - 53
@@ -665,15 +665,15 @@ G4double G4IonisParamMat::FindMeanExcitationEnergy(const G4Material* mat) const
       48.2,   47.1,  71.6,
 
       64.2,   66.2,  63.4,  59.9,  166.3,
-      89.1,  156.0,  56.4, 106.5,  103.3, 
-      111.9,   60.0,  62.9,  72.6,   54.4,  
-      54.0,  67.6,   75.8,  53.6,   61.1,  
-      66.2,  64.0,  159.2,  62.5,  148.1,  
+      89.1,  156.0,  56.4, 106.5,  103.3,
+      111.9,   60.0,  62.9,  72.6,   54.4,
+      54.0,  67.6,   75.8,  53.6,   61.1,
+      66.2,  64.0,  159.2,  62.5,  148.1,
       75.0,  61.8,
 
       71.4,  75.0,   63.9,  48.3,   57.4,
       74.0,  68.7,   65.1, 145.2,  166.,
-      94.0, 331.0,   99.1, 139.2 
+      94.0, 331.0,   99.1, 139.2
     };
     // clang-format on
 

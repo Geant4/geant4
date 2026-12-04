@@ -30,14 +30,10 @@
 #ifndef MOLECULAR_PRIMARY_GENERATORACTION_HH
 #define MOLECULAR_PRIMARY_GENERATORACTION_HH
 
-#include "PrimaryGeneratorMessenger.hh"
-
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
 
 class G4GeneralParticleSource;
-class PrimaryGeneratorSourceGRASCSV;
-class PrimaryGeneratorMessenger;
 class G4ParticleGun;
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -50,19 +46,13 @@ class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 
     void GeneratePrimaries(G4Event* anEvent) override;
 
-    // Generate events from Phase Space file
     void SetInputFileName(const G4String& filename) { fMyInputFileName = filename; }
 
   private:
     G4GeneralParticleSource* fpGPS = nullptr;
     G4ParticleGun* fpParticleGun = nullptr;
-    // parameters for input from file
-    G4String fMyInputFileName;
-    static PrimaryGeneratorSourceGRASCSV* fPrimarySource;
-    G4bool fFirstEvent;
 
-    // class messenger
-    PrimaryGeneratorMessenger* fGunMessenger = nullptr;
+    G4String fMyInputFileName = "";
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

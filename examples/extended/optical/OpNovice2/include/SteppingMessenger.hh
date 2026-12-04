@@ -26,8 +26,8 @@
 /// \file SteppingMessenger.hh
 /// \brief Definition of the SteppingMessenger class
 
-#ifndef SteppingMessenger_h
-#define SteppingMessenger_h 1
+#ifndef STEPPINGMESSENGER_H
+#define STEPPINGMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

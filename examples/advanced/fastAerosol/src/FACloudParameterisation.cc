@@ -28,20 +28,19 @@
 
 #include "FACloudParameterisation.hh"
 
-#include "G4VPhysicalVolume.hh"
-#include "G4ThreeVector.hh"
 #include "G4Sphere.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "G4VPhysicalVolume.hh"
 
-CloudParameterisation::CloudParameterisation(  
-        const std::vector<G4ThreeVector>& positions)
- : G4VPVParameterisation()
+CloudParameterisation::CloudParameterisation(const std::vector<G4ThreeVector>& positions)
+  : G4VPVParameterisation()
 {
- fPositions  =  positions;
+  fPositions = positions;
 }
 
-void CloudParameterisation::ComputeTransformation
-(const G4int copyNo, G4VPhysicalVolume* physVol) const
+void CloudParameterisation::ComputeTransformation(const G4int copyNo,
+                                                  G4VPhysicalVolume* physVol) const
 {
   physVol->SetTranslation(fPositions[copyNo]);
 }

@@ -48,8 +48,8 @@
 #include <TProfile.h>
 #include <TROOT.h>
 #include <TTree.h>
-#include <cstring>
 #include <cmath>
+#include <cstring>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -172,7 +172,8 @@ void ProcessSingleFile(TFile* file)
   Long64_t nentries = tree->GetEntries();
   // cout << nentries <<" entries" << endl;
 
-  if (nentries == 0) {
+  if (nentries == 0)
+  {
     cout << "No entries found in the tree species contained in the file " << file->GetPath()
          << endl;
     exit(1);
@@ -184,7 +185,8 @@ void ProcessSingleFile(TFile* file)
 
   std::map<int, std::map<double, SpeciesInfoAOS>> speciesTimeInfo;
 
-  for (int j = 0; j < nentries; j++) {
+  for (int j = 0; j < nentries; j++)
+  {
     tree->GetEntry(j);
 
     SpeciesInfoAOS& infoAOS = speciesTimeInfo[speciesID][time];
@@ -203,7 +205,8 @@ void ProcessSingleFile(TFile* file)
   auto it_SOA = speciesTimeInfo.begin();
   auto end_SOA = speciesTimeInfo.end();
 
-  for (; it_SOA != end_SOA; ++it_SOA) {
+  for (; it_SOA != end_SOA; ++it_SOA)
+  {
     const int _speciesID = it_SOA->first;
     SpeciesInfoSOA& info = speciesInfo[_speciesID];
 
@@ -216,12 +219,14 @@ void ProcessSingleFile(TFile* file)
     info.fGerr.resize(size2);
     info.fTime.resize(size2);
 
-    for (int i2 = 0; it2 != end2; ++it2, ++i2) {
+    for (int i2 = 0; it2 != end2; ++it2, ++i2)
+    {
       SpeciesInfoAOS& infoAOS = it2->second;
 
       double _SumG2 = infoAOS.fG2;
       double _MeanG = infoAOS.fG / infoAOS.fNEvent;
-      double _Gerr = std::sqrt((_SumG2 / infoAOS.fNEvent - std::pow(_MeanG, 2)) / (infoAOS.fNEvent - 1));
+      double _Gerr =
+        std::sqrt((_SumG2 / infoAOS.fNEvent - std::pow(_MeanG, 2)) / (infoAOS.fNEvent - 1));
 
       info.fG[i2] = _MeanG;
       info.fGerr[i2] = _Gerr;
@@ -239,7 +244,8 @@ void ProcessSingleFile(TFile* file)
   std::map<int, SpeciesInfoSOA>::iterator it = speciesInfo.begin();
   std::map<int, SpeciesInfoSOA>::iterator end = speciesInfo.end();
 
-  for (; it != end; ++it) {
+  for (; it != end; ++it)
+  {
     speciesID = it->first;
     SpeciesInfoSOA& info = it->second;
     //    if(strstr(info.fName.c_str(), "H2O^") != 0) continue;
@@ -278,7 +284,8 @@ void ProcessSingleFile(TFile* file)
 
 #ifdef USE_CANVASINTAB
   int nCanvas = myFrame->GetNCanvas();
-  for (int i = 0; i < nCanvas; ++i) {
+  for (int i = 0; i < nCanvas; ++i)
+  {
     myFrame->GetCanvas(i)->Update();
   }
 #endif
@@ -288,23 +295,27 @@ void ProcessSingleFile(TFile* file)
 
 int ProcessSingleFile(const char* filePath)
 {
-  if (filePath == 0 || strlen(filePath) == 0) {
+  if (filePath == 0 || strlen(filePath) == 0)
+  {
     perror("You must provide a valid file");
     return 1;
   }
 
   TFile* file = TFile::Open(filePath);
 
-  if (file == 0) {
+  if (file == 0)
+  {
     perror("Error opening ntuple file");
     exit(1);
   }
 
-  if (!file->IsOpen()) {
+  if (!file->IsOpen())
+  {
     perror("Error opening ntuple file");
     exit(1);
   }
-  else {
+  else
+  {
     cout << "Opening ntple file " << filePath << endl;
   }
   ProcessSingleFile(file);
@@ -321,7 +332,8 @@ int main(int argc, char** argv)
   //--------------------------------
   int initialArgc = argc;
   vector<char*> initialArgv(argc);
-  for (int i = 0; i < argc; ++i) {
+  for (int i = 0; i < argc; ++i)
+  {
     initialArgv[i] = argv[i];
   }
   //--------------------------------
@@ -334,7 +346,8 @@ int main(int argc, char** argv)
   {
     const TGFileInfo* fileInfo = OpenRootFile();
     filePath = fileInfo->fFilename;
-    if (fileInfo->fFileNamesList && fileInfo->fFileNamesList->GetSize() > 1) {
+    if (fileInfo->fFileNamesList && fileInfo->fFileNamesList->GetSize() > 1)
+    {
       // several files selected
       // user has to tick "Multiple selection"
       perror("Multiple selection of files not supported, implement your own!");
@@ -345,7 +358,8 @@ int main(int argc, char** argv)
       // Or call ProcessSingleFile for each file,
       // you'll need to do some adaptation
     }
-    else {
+    else
+    {
       if (_PROCESS_ONE_FILE_(filePath)) return 1;
     }
   }

@@ -12,9 +12,9 @@ find_package(ROOT REQUIRED)
 # Setup include directory for this project
 #
 include_directories(${PROJECT_SOURCE_DIR}/include
-                    ${ROOT_INCLUDE_DIRS}  
-                    ${PROJECT_SOURCE_DIR}/dnadamage/include  
-                    ${PROJECT_SOURCE_DIR}/repairmodels/include        
+                    ${ROOT_INCLUDE_DIRS}
+                    ${PROJECT_SOURCE_DIR}/dnadamage/include
+                    ${PROJECT_SOURCE_DIR}/repairmodels/include
                     )
 
 #----------------------------------------------------------------------------
@@ -23,9 +23,9 @@ include_directories(${PROJECT_SOURCE_DIR}/include
 #
 file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc
     ${PROJECT_SOURCE_DIR}/dnadamage/src/*.cc
-    ${PROJECT_SOURCE_DIR}/repairmodels/src/*.cc  
+    ${PROJECT_SOURCE_DIR}/repairmodels/src/*.cc
     )
-		   
+
 file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh
     ${PROJECT_SOURCE_DIR}/dnadamage/include/*.hh
     ${PROJECT_SOURCE_DIR}/repairs/include/*.hh

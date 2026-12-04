@@ -22,5 +22,5 @@
 /analysis/setFileName time
 /analysis/h1/set 8  100  0. 50. min	#time of life
 #
-/run/printProgress 10000  
+/run/printProgress 10000
 /run/beamOn 100000

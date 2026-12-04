@@ -82,7 +82,8 @@ G4MonopoleTransportation::G4MonopoleTransportation(const G4Monopole* mpl, G4int 
   SetProcessSubType(TRANSPORTATION);
 
   // Do not finalize the G4MonopoleTransportation class
-  if (G4Threading::IsMasterThread() && G4Threading::IsMultithreadedApplication()) {
+  if (G4Threading::IsMasterThread() && G4Threading::IsMultithreadedApplication())
+  {
     return;
   }
 
@@ -115,7 +116,8 @@ G4MonopoleTransportation::G4MonopoleTransportation(const G4Monopole* mpl, G4int 
 
 G4MonopoleTransportation::~G4MonopoleTransportation()
 {
-  if ((verboseLevel > 0) && (fSumEnergyKilled > 0.0)) {
+  if ((verboseLevel > 0) && (fSumEnergyKilled > 0.0))
+  {
     G4cout << " G4MonopoleTransportation: Statistics for looping particles " << G4endl;
     G4cout << "   Sum of energy of loopers killed: " << fSumEnergyKilled << G4endl;
     G4cout << "   Max energy of loopers killed: " << fMaxEnergyKilled << G4endl;
@@ -165,10 +167,12 @@ G4double G4MonopoleTransportation::AlongStepGetPhysicalInteractionLength(
   //
   G4ThreeVector OriginShift = startPosition - fPreviousSftOrigin;
   G4double MagSqShift = OriginShift.mag2();
-  if (MagSqShift >= sqr(fPreviousSafety)) {
+  if (MagSqShift >= sqr(fPreviousSafety))
+  {
     currentSafety = 0.0;
   }
-  else {
+  else
+  {
     currentSafety = fPreviousSafety - std::sqrt(MagSqShift);
   }
 
@@ -189,9 +193,11 @@ G4double G4MonopoleTransportation::AlongStepGetPhysicalInteractionLength(
   G4FieldManager* fieldMgr = 0;
   G4bool fieldExertsForce = false;
 
-  if ((particleMagneticCharge != 0.0)) {
+  if ((particleMagneticCharge != 0.0))
+  {
     fieldMgr = fFieldPropagator->FindAndSetFieldManager(track.GetVolume());
-    if (fieldMgr != 0) {
+    if (fieldMgr != 0)
+    {
       // Message the field Manager, to configure it for this track
       fieldMgr->ConfigureForTrack(&track);
       // Moved here, in order to allow a transition
@@ -208,15 +214,18 @@ G4double G4MonopoleTransportation::AlongStepGetPhysicalInteractionLength(
 
   // Choose the calculation of the transportation: Field or not
   //
-  if (!fieldExertsForce) {
+  if (!fieldExertsForce)
+  {
     G4double linearStepLength;
-    if (fShortStepOptimisation && (currentMinimumStep <= currentSafety)) {
+    if (fShortStepOptimisation && (currentMinimumStep <= currentSafety))
+    {
       // The Step is guaranteed to be taken
       //
       geometryStepLength = currentMinimumStep;
       fGeometryLimitedStep = false;
     }
-    else {
+    else
+    {
       //  Find whether the straight path intersects a volume
       //
       linearStepLength = fLinearNavigator->ComputeStep(startPosition, startMomentumDir,
@@ -232,11 +241,13 @@ G4double G4MonopoleTransportation::AlongStepGetPhysicalInteractionLength(
       currentSafety = newSafety;
 
       fGeometryLimitedStep = (linearStepLength <= currentMinimumStep);
-      if (fGeometryLimitedStep) {
+      if (fGeometryLimitedStep)
+      {
         // The geometry limits the Step size (an intersection was found.)
         geometryStepLength = linearStepLength;
       }
-      else {
+      else
+      {
         // The full Step is taken.
         geometryStepLength = currentMinimumStep;
       }
@@ -282,20 +293,24 @@ G4double G4MonopoleTransportation::AlongStepGetPhysicalInteractionLength(
                                             track.GetGlobalTime(),  // Lab.
                                             track.GetProperTime(),  // Part.
                                             &spin);
-    if (currentMinimumStep > 0) {
+    if (currentMinimumStep > 0)
+    {
       // Do the Transport in the field (non recti-linear)
       //
       lengthAlongCurve = fFieldPropagator->ComputeStep(aFieldTrack, currentMinimumStep,
                                                        currentSafety, track.GetVolume());
       fGeometryLimitedStep = lengthAlongCurve < currentMinimumStep;
-      if (fGeometryLimitedStep) {
+      if (fGeometryLimitedStep)
+      {
         geometryStepLength = lengthAlongCurve;
       }
-      else {
+      else
+      {
         geometryStepLength = currentMinimumStep;
       }
     }
-    else {
+    else
+    {
       geometryStepLength = lengthAlongCurve = 0.0;
       fGeometryLimitedStep = false;
     }
@@ -328,18 +343,21 @@ G4double G4MonopoleTransportation::AlongStepGetPhysicalInteractionLength(
   // If we are asked to go a step length of 0, and we are on a boundary
   // then a boundary will also limit the step -> we must flag this.
   //
-  if (currentMinimumStep == 0.0) {
+  if (currentMinimumStep == 0.0)
+  {
     if (currentSafety == 0.0) fGeometryLimitedStep = true;
   }
 
   // Update the safety starting from the end-point,
   // if it will become negative at the end-point.
   //
-  if (currentSafety < endpointDistance) {
+  if (currentSafety < endpointDistance)
+  {
     // if( particleMagneticCharge == 0.0 )
     // G4cout  << "  Avoiding call to ComputeSafety : charge = 0.0 " << G4endl;
 
-    if (particleMagneticCharge != 0.0) {
+    if (particleMagneticCharge != 0.0)
+    {
       G4double endSafety = fLinearNavigator->ComputeSafety(fTransportEndPosition);
       currentSafety = endSafety;
       fPreviousSftOrigin = fTransportEndPosition;
@@ -380,7 +398,8 @@ G4VParticleChange* G4MonopoleTransportation::AlongStepDoIt(const G4Track& track,
 {
   ++noCalls;
 
-  if (fGeometryLimitedStep) {
+  if (fGeometryLimitedStep)
+  {
     stepData.GetPostStepPoint()->SetStepStatus(fGeomBoundary);
   }
 
@@ -401,7 +420,8 @@ G4VParticleChange* G4MonopoleTransportation::AlongStepDoIt(const G4Track& track,
 
   G4double startTime = track.GetGlobalTime();
 
-  if (!fEndGlobalTimeComputed) {
+  if (!fEndGlobalTimeComputed)
+  {
     // The time was not integrated .. make the best estimate possible
     //
     G4double finalVelocity = track.GetVelocity();
@@ -409,18 +429,21 @@ G4VParticleChange* G4MonopoleTransportation::AlongStepDoIt(const G4Track& track,
     G4double stepLength = track.GetStepLength();
 
     deltaTime = 0.0;  // in case initialVelocity = 0
-    if (finalVelocity > 0.0) {
+    if (finalVelocity > 0.0)
+    {
       G4double meanInverseVelocity;
       // deltaTime = stepLength/finalVelocity ;
       meanInverseVelocity = 0.5 * (1.0 / initialVelocity + 1.0 / finalVelocity);
       deltaTime = stepLength * meanInverseVelocity;
     }
-    else if (initialVelocity > 0.0) {
+    else if (initialVelocity > 0.0)
+    {
       deltaTime = stepLength / initialVelocity;
     }
     fCandidateEndGlobalTime = startTime + deltaTime;
   }
-  else {
+  else
+  {
     deltaTime = fCandidateEndGlobalTime - startTime;
   }
 
@@ -437,22 +460,26 @@ G4VParticleChange* G4MonopoleTransportation::AlongStepDoIt(const G4Track& track,
   // boundaries) in a magnetic field (doing many steps)
   //   THEN this kills it ...
   //
-  if (fParticleIsLooping) {
+  if (fParticleIsLooping)
+  {
     G4double endEnergy = fTransportEndKineticEnergy;
 
-    if ((endEnergy < fThreshold_Important_Energy) || (fNoLooperTrials >= fThresholdTrials)) {
+    if ((endEnergy < fThreshold_Important_Energy) || (fNoLooperTrials >= fThresholdTrials))
+    {
       // Kill the looping particle
       //
       fParticleChange.ProposeTrackStatus(fStopAndKill);
 
       // 'Bare' statistics
       fSumEnergyKilled += endEnergy;
-      if (endEnergy > fMaxEnergyKilled) {
+      if (endEnergy > fMaxEnergyKilled)
+      {
         fMaxEnergyKilled = endEnergy;
       }
 
 #ifdef G4VERBOSE
-      if ((verboseLevel > 1) || (endEnergy > fThreshold_Warning_Energy)) {
+      if ((verboseLevel > 1) || (endEnergy > fThreshold_Warning_Energy))
+      {
         G4cout << " G4MonopoleTransportation is killing track "
                << "that is looping or stuck " << G4endl << "   This track has "
                << track.GetKineticEnergy() / MeV << " MeV energy." << G4endl;
@@ -462,10 +489,12 @@ G4VParticleChange* G4MonopoleTransportation::AlongStepDoIt(const G4Track& track,
 #endif
       fNoLooperTrials = 0;
     }
-    else {
+    else
+    {
       fNoLooperTrials++;
 #ifdef G4VERBOSE
-      if ((verboseLevel > 2)) {
+      if ((verboseLevel > 2))
+      {
         G4cout << "   G4MonopoleTransportation::AlongStepDoIt(): "
                << "Particle looping - "
                << "   Number of trials = " << fNoLooperTrials << "   No of calls to  = " << noCalls
@@ -474,7 +503,8 @@ G4VParticleChange* G4MonopoleTransportation::AlongStepDoIt(const G4Track& track,
 #endif
     }
   }
-  else {
+  else
+  {
     fNoLooperTrials = 0;
   }
 
@@ -519,7 +549,8 @@ G4VParticleChange* G4MonopoleTransportation::PostStepDoIt(const G4Track& track, 
   // If the Step was determined by the volume boundary,
   // logically relocate the particle
 
-  if (fGeometryLimitedStep) {
+  if (fGeometryLimitedStep)
+  {
     // fCurrentTouchable will now become the previous touchable,
     // and what was the previous will be freed.
     // (Needed because the preStepPoint can point to the previous touchable)
@@ -530,7 +561,8 @@ G4VParticleChange* G4MonopoleTransportation::PostStepDoIt(const G4Track& track, 
     // Check whether the particle is out of the world volume
     // If so it has exited and must be killed.
     //
-    if (fCurrentTouchableHandle->GetVolume() == 0) {
+    if (fCurrentTouchableHandle->GetVolume() == 0)
+    {
       fParticleChange.ProposeTrackStatus(fStopAndKill);
     }
     retCurrentTouchable = fCurrentTouchableHandle;
@@ -554,7 +586,8 @@ G4VParticleChange* G4MonopoleTransportation::PostStepDoIt(const G4Track& track, 
   const G4VPhysicalVolume* pNewVol = retCurrentTouchable->GetVolume();
   const G4Material* pNewMaterial = 0;
   G4VSensitiveDetector* pNewSensitiveDetector = 0;
-  if (pNewVol != 0) {
+  if (pNewVol != 0)
+  {
     pNewMaterial = pNewVol->GetLogicalVolume()->GetMaterial();
     pNewSensitiveDetector = pNewVol->GetLogicalVolume()->GetSensitiveDetector();
   }
@@ -565,7 +598,8 @@ G4VParticleChange* G4MonopoleTransportation::PostStepDoIt(const G4Track& track, 
   fParticleChange.SetSensitiveDetectorInTouchable(pNewSensitiveDetector);
 
   const G4MaterialCutsCouple* pNewMaterialCutsCouple = 0;
-  if (pNewVol != 0) {
+  if (pNewVol != 0)
+  {
     pNewMaterialCutsCouple = pNewVol->GetLogicalVolume()->GetMaterialCutsCouple();
   }
 
@@ -616,7 +650,8 @@ void G4MonopoleTransportation::StartTracking(G4Track* aTrack)
 
   // ChordFinder reset internal state
   //
-  if (DoesGlobalFieldExist()) {
+  if (DoesGlobalFieldExist())
+  {
     fFieldPropagator->ClearPropagatorState();
     // Resets all state of field propagator class (ONLY)
     // including safety values

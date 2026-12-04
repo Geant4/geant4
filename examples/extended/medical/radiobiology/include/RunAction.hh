@@ -26,8 +26,8 @@
 /// \file RunAction.hh
 /// \brief Definition of the RadioBio::RunAction class
 
-#ifndef RadiobiologyRunAction_h
-#define RadiobiologyRunAction_h 1
+#ifndef RADIOBIOLOGYRUNACTION_H
+#define RADIOBIOLOGYRUNACTION_H
 
 #include "G4UserRunAction.hh"
 
@@ -37,12 +37,13 @@ class G4Run;
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
+// Forward declaration of other radiobiology classes
+class BeamFluenceAccumulable;
 class RBEAccumulable;
 class LETAccumulable;
 class DoseAccumulable;
 
-/// Run action class
+/// Manages accumulables at the beginning and end of each run.
 class RunAction : public G4UserRunAction
 {
   public:
@@ -53,6 +54,7 @@ class RunAction : public G4UserRunAction
     void EndOfRunAction(const G4Run* run) override;
 
   private:
+    BeamFluenceAccumulable* fBeamFluenceAccumulable = nullptr;
     DoseAccumulable* fDoseAccumulable = nullptr;
     LETAccumulable* fLETAccumulable = nullptr;
     RBEAccumulable* fRBEAccumulable = nullptr;
@@ -60,4 +62,4 @@ class RunAction : public G4UserRunAction
 
 }  // namespace RadioBio
 
-#endif  // RunAction_h
+#endif  // RADIOBIOLOGYRUNACTION_H

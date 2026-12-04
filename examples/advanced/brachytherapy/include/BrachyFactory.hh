@@ -33,10 +33,10 @@
 //    **********************************
 //
 // this is the abstract class which manages the sources' realisation
-// in terms of geometry 
+// in terms of geometry
 
-#ifndef BrachyFactory_h
-#define BrachyFactory_h 1
+#ifndef BRACHYFACTORY_H
+#define BRACHYFACTORY_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 
@@ -47,18 +47,17 @@ class G4VPhysicalVolume;
 
 class BrachyFactory
 {
-public:
+  public:
+    explicit BrachyFactory();
+    virtual ~BrachyFactory();
 
-  explicit BrachyFactory();
-  virtual ~BrachyFactory();
+    // this function manages the creation of the source in terms of
+    // geometry ...
+    virtual void CreateSource(G4VPhysicalVolume*) = 0;
 
-  // this function manages the creation of the source in terms of 
-  // geometry ...
-  virtual void CreateSource(G4VPhysicalVolume*) = 0;
-
-  // ...
-  // This function deletes the source in the geometry (phantom); to be
-  // used when the user needs to substitute one source with another one ...
-  virtual void CleanSource() = 0;
+    // ...
+    // This function deletes the source in the geometry (phantom); to be
+    // used when the user needs to substitute one source with another one ...
+    virtual void CleanSource() = 0;
 };
 #endif

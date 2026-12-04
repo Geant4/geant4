@@ -11,7 +11,3 @@ export CCAL_GLOBALPATH=./dataglobal
 export CCAL_GEOMPATH=./datageom
 export CCAL_VISPATH=./datavis
 # ---
-
-
-
-

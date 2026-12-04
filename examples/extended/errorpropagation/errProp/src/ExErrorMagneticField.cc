@@ -58,11 +58,13 @@ void ExErrorMagneticField::SetFieldValue(G4ThreeVector fieldVector)
   // Find the Field Manager for the global field
   G4FieldManager* fieldMgr = GetGlobalFieldManager();
 
-  if (fieldVector != G4ThreeVector(0., 0., 0.)) {
+  if (fieldVector != G4ThreeVector(0., 0., 0.))
+  {
     G4UniformMagField::SetFieldValue(fieldVector);
     fieldMgr->SetDetectorField(this);
   }
-  else {
+  else
+  {
     // If the new field's value is Zero, then it is best to
     //  insure that it is not used for propagation.
     G4MagneticField* magField = NULL;

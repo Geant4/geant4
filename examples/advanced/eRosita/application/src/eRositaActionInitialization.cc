@@ -25,8 +25,9 @@
 //
 
 #include "eRositaActionInitialization.hh"
-#include "eRositaPrimaryGeneratorAction.hh"
+
 #include "eRositaEventAction.hh"
+#include "eRositaPrimaryGeneratorAction.hh"
 #include "eRositaRunAction.hh"
 #include "eRositaSteppingAction.hh"
 
@@ -34,33 +35,29 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-eRositaActionInitialization::eRositaActionInitialization()
-{
-}
+eRositaActionInitialization::eRositaActionInitialization() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-eRositaActionInitialization::~eRositaActionInitialization()
-{
-}
+eRositaActionInitialization::~eRositaActionInitialization() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void eRositaActionInitialization::Build() const
 {
-    auto *primaryGeneratorAction = new eRositaPrimaryGeneratorAction();
-    SetUserAction(primaryGeneratorAction);
+  auto* primaryGeneratorAction = new eRositaPrimaryGeneratorAction();
+  SetUserAction(primaryGeneratorAction);
 
-    auto *runAction = new eRositaRunAction();
-    SetUserAction(runAction);    
-    SetUserAction(new eRositaEventAction);
-    SetUserAction(new eRositaSteppingAction);
+  auto* runAction = new eRositaRunAction();
+  SetUserAction(runAction);
+  SetUserAction(new eRositaEventAction);
+  SetUserAction(new eRositaSteppingAction);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void eRositaActionInitialization::BuildForMaster() const
 {
-    auto *runAction = new eRositaRunAction();
-    SetUserAction(runAction);
+  auto* runAction = new eRositaRunAction();
+  SetUserAction(runAction);
 }

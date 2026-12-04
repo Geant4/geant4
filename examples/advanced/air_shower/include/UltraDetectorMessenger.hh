@@ -24,33 +24,29 @@
 // ********************************************************************
 //
 //
-#ifndef UltraDetectorMessenger_h
-#define UltraDetectorMessenger_h 1
+#ifndef ULTRADETECTORMESSENGER_H
+#define ULTRADETECTORMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class UltraDetectorConstruction;
 class G4UIdirectory;
 class G4UIcmdWithAString;
 
-
-class UltraDetectorMessenger: public G4UImessenger
+class UltraDetectorMessenger : public G4UImessenger
 {
-	friend class UltraDetectorConstruction;
+    friend class UltraDetectorConstruction;
 
-public:
- 
-  void SetNewValue(G4UIcommand*, G4String);
-  
-private:
-	
-	UltraDetectorMessenger(UltraDetectorConstruction* );
-	~UltraDetectorMessenger();
-	UltraDetectorConstruction*   fDetector;// pointer to detector
-	G4UIdirectory*               fDetectorDir; 
-	G4UIcmdWithAString*          fMirrorCmd; // change surface reflective properties
+  public:
+    void SetNewValue(G4UIcommand*, G4String);
+
+  private:
+    UltraDetectorMessenger(UltraDetectorConstruction*);
+    ~UltraDetectorMessenger();
+    UltraDetectorConstruction* fDetector;  // pointer to detector
+    G4UIdirectory* fDetectorDir;
+    G4UIcmdWithAString* fMirrorCmd;  // change surface reflective properties
 };
 
 #endif
-

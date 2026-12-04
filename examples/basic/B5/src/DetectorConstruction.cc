@@ -36,6 +36,7 @@
 #include "HodoscopeSD.hh"
 #include "MagneticField.hh"
 
+#include "G4AutoDelete.hh"
 #include "G4Box.hh"
 #include "G4Colour.hh"
 #include "G4FieldManager.hh"
@@ -67,8 +68,8 @@ G4ThreadLocal G4FieldManager* DetectorConstruction::fFieldMgr = nullptr;
 
 DetectorConstruction::DetectorConstruction()
 {
-  fArmRotation = new G4RotationMatrix();
-  fArmRotation->rotateY(fArmAngle);
+  fArmRotation.rotateY(fArmAngle);
+  fFieldRotation.rotateX(90. * deg);
 
   // define commands for this class
   DefineCommands();
@@ -78,8 +79,8 @@ DetectorConstruction::DetectorConstruction()
 
 DetectorConstruction::~DetectorConstruction()
 {
-  delete fArmRotation;
   delete fMessenger;
+  delete fStepLimit;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -114,14 +115,12 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
   // placement of Tube
 
-  auto fieldRot = new G4RotationMatrix();
-  fieldRot->rotateX(90. * deg);
-  new G4PVPlacement(fieldRot, G4ThreeVector(), fMagneticLogical, "magneticPhysical", worldLogical,
-                    false, 0, checkOverlaps);
+  new G4PVPlacement(&fFieldRotation, G4ThreeVector(), fMagneticLogical, "magneticPhysical",
+                    worldLogical, false, 0, checkOverlaps);
 
   // set step limit in tube with magnetic field
-  auto userLimits = new G4UserLimits(1 * m);
-  fMagneticLogical->SetUserLimits(userLimits);
+  if (!fStepLimit) fStepLimit = new G4UserLimits(1 * m);
+  fMagneticLogical->SetUserLimits(fStepLimit);
 
   // first arm
   auto firstArmSolid = new G4Box("firstArmBox", 1.5 * m, 1. * m, 3. * m);
@@ -134,14 +133,15 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   auto secondArmLogical = new G4LogicalVolume(secondArmSolid, air, "secondArmLogical");
   auto x = -5. * m * std::sin(fArmAngle);
   auto z = 5. * m * std::cos(fArmAngle);
-  fSecondArmPhys = new G4PVPlacement(fArmRotation, G4ThreeVector(x, 0., z), secondArmLogical,
+  fSecondArmPhys = new G4PVPlacement(&fArmRotation, G4ThreeVector(x, 0., z), secondArmLogical,
                                      "fSecondArmPhys", worldLogical, false, 0, checkOverlaps);
 
   // hodoscopes in first arm
   auto hodoscope1Solid = new G4Box("hodoscope1Box", 5. * cm, 20. * cm, 0.5 * cm);
   fHodoscope1Logical = new G4LogicalVolume(hodoscope1Solid, scintillator, "hodoscope1Logical");
 
-  for (auto i = 0; i < kNofHodoscopes1; i++) {
+  for (auto i = 0; i < kNofHodoscopes1; i++)
+  {
     G4double x1 = (i - kNofHodoscopes1 / 2) * 10. * cm;
     new G4PVPlacement(nullptr, G4ThreeVector(x1, 0., -1.5 * m), fHodoscope1Logical,
                       "hodoscope1Physical", firstArmLogical, false, i, checkOverlaps);
@@ -151,7 +151,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   auto chamber1Solid = new G4Box("chamber1Box", 1. * m, 30. * cm, 1. * cm);
   auto chamber1Logical = new G4LogicalVolume(chamber1Solid, argonGas, "chamber1Logical");
 
-  for (auto i = 0; i < kNofChambers; i++) {
+  for (auto i = 0; i < kNofChambers; i++)
+  {
     G4double z1 = (i - kNofChambers / 2) * 0.5 * m;
     new G4PVPlacement(nullptr, G4ThreeVector(0., 0., z1), chamber1Logical, "chamber1Physical",
                       firstArmLogical, false, i, checkOverlaps);
@@ -167,7 +168,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   auto hodoscope2Solid = new G4Box("hodoscope2Box", 5. * cm, 20. * cm, 0.5 * cm);
   fHodoscope2Logical = new G4LogicalVolume(hodoscope2Solid, scintillator, "hodoscope2Logical");
 
-  for (auto i = 0; i < kNofHodoscopes2; i++) {
+  for (auto i = 0; i < kNofHodoscopes2; i++)
+  {
     G4double x2 = (i - kNofHodoscopes2 / 2) * 10. * cm;
     new G4PVPlacement(nullptr, G4ThreeVector(x2, 0., 0.), fHodoscope2Logical, "hodoscope2Physical",
                       secondArmLogical, false, i, checkOverlaps);
@@ -177,7 +179,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   auto chamber2Solid = new G4Box("chamber2Box", 1.5 * m, 30. * cm, 1. * cm);
   auto chamber2Logical = new G4LogicalVolume(chamber2Solid, argonGas, "chamber2Logical");
 
-  for (auto i = 0; i < kNofChambers; i++) {
+  for (auto i = 0; i < kNofChambers; i++)
+  {
     G4double z2 = (i - kNofChambers / 2) * 0.5 * m - 1.5 * m;
     new G4PVPlacement(nullptr, G4ThreeVector(0., 0., z2), chamber2Logical, "chamber2Physical",
                       secondArmLogical, false, i, checkOverlaps);
@@ -306,7 +309,11 @@ void DetectorConstruction::ConstructSDandField()
   fHadCalScintiLogical->SetSensitiveDetector(hadCalorimeter);
 
   // magnetic field ----------------------------------------------------------
-  fMagneticField = new MagneticField();
+  if (!fMagneticField)
+  {
+    fMagneticField = new MagneticField();
+    G4AutoDelete::Register(fMagneticField);
+  }
   fFieldMgr = new G4FieldManager();
   fFieldMgr->SetDetectorField(fMagneticField);
   fFieldMgr->CreateChordFinder(fMagneticField);
@@ -357,14 +364,11 @@ void DetectorConstruction::ConstructMaterials()
 
 void DetectorConstruction::SetArmAngle(G4double val)
 {
-  if (!fSecondArmPhys) {
-    G4cerr << "Detector has not yet been constructed." << G4endl;
-    return;
-  }
-
   fArmAngle = val;
-  *fArmRotation = G4RotationMatrix();  // make it unit vector
-  fArmRotation->rotateY(fArmAngle);
+  fArmRotation = G4RotationMatrix();  // reset to the identity rotation
+  fArmRotation.rotateY(fArmAngle);
+  if (!fSecondArmPhys) return;
+
   auto x = -5. * m * std::sin(fArmAngle);
   auto z = 5. * m * std::cos(fArmAngle);
   fSecondArmPhys->SetTranslation(G4ThreeVector(x, 0., z));
@@ -383,6 +387,7 @@ void DetectorConstruction::DefineCommands()
   // armAngle command
   auto& armAngleCmd = fMessenger->DeclareMethodWithUnit(
     "armAngle", "deg", &DetectorConstruction::SetArmAngle, "Set rotation angle of the second arm.");
+  armAngleCmd.SetStates(G4State_PreInit, G4State_Idle);
   armAngleCmd.SetParameterName("angle", true);
   armAngleCmd.SetRange("angle>=0. && angle<180.");
   armAngleCmd.SetDefaultValue("30.");

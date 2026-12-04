@@ -26,8 +26,8 @@
 /// \file F04RunAction.hh
 /// \brief Definition of the F04RunAction class
 
-#ifndef F04RunAction_h
-#define F04RunAction_h 1
+#ifndef F04RUNACTION_H
+#define F04RUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"

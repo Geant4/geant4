@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,69 +44,63 @@
 #ifndef CEXMC_TRACKING_ACTION_HH
 #define CEXMC_TRACKING_ACTION_HH
 
-#include <G4UserTrackingAction.hh>
 #include "CexmcCommon.hh"
 
-class  G4Track;
-class  G4LogicalVolume;
-class  G4ParticleDefinition;
-class  CexmcPhysicsManager;
+#include <G4UserTrackingAction.hh>
 
+class G4Track;
+class G4LogicalVolume;
+class G4ParticleDefinition;
+class CexmcPhysicsManager;
 
-class  CexmcTrackingAction : public G4UserTrackingAction
+class CexmcTrackingAction : public G4UserTrackingAction
 {
-    public:
-        explicit CexmcTrackingAction( CexmcPhysicsManager *  physicsManager );
+  public:
+    explicit CexmcTrackingAction(CexmcPhysicsManager* physicsManager);
 
-    public:
-        void  PreUserTrackingAction( const G4Track *  track );
+  public:
+    void PreUserTrackingAction(const G4Track* track);
 
-        void  BeginOfEventAction( void );
+    void BeginOfEventAction(void);
 
-    private:
-        void  ResetOutputParticleTrackId( void );
+  private:
+    void ResetOutputParticleTrackId(void);
 
-        void  ResetOutputParticleDecayProductCopyNumber( void );
+    void ResetOutputParticleDecayProductCopyNumber(void);
 
-        void  SetupIncidentParticleTrackInfo( const G4Track *  track );
+    void SetupIncidentParticleTrackInfo(const G4Track* track);
 
-    private:
-        CexmcPhysicsManager *    physicsManager;
+  private:
+    CexmcPhysicsManager* physicsManager;
 
-        const G4LogicalVolume *  targetVolume;
+    const G4LogicalVolume* targetVolume;
 
-        G4int                    outputParticleTrackId;
+    G4int outputParticleTrackId;
 
-        G4int                    outputParticleDecayProductCopyNumber;
+    G4int outputParticleDecayProductCopyNumber;
 
-    private:
-        G4ParticleDefinition *   incidentParticle;
+  private:
+    G4ParticleDefinition* incidentParticle;
 
-        G4ParticleDefinition *   outputParticle;
+    G4ParticleDefinition* outputParticle;
 
-        G4ParticleDefinition *   nucleusOutputParticle;
+    G4ParticleDefinition* nucleusOutputParticle;
 };
 
-
-inline void  CexmcTrackingAction::ResetOutputParticleTrackId( void )
+inline void CexmcTrackingAction::ResetOutputParticleTrackId(void)
 {
-    outputParticleTrackId = CexmcInvalidTrackId;
+  outputParticleTrackId = CexmcInvalidTrackId;
 }
 
-
-inline void  CexmcTrackingAction::ResetOutputParticleDecayProductCopyNumber(
-                                                                        void )
+inline void CexmcTrackingAction::ResetOutputParticleDecayProductCopyNumber(void)
 {
-    outputParticleDecayProductCopyNumber = 0;
+  outputParticleDecayProductCopyNumber = 0;
 }
 
-
-inline void  CexmcTrackingAction::BeginOfEventAction( void )
+inline void CexmcTrackingAction::BeginOfEventAction(void)
 {
-    ResetOutputParticleTrackId();
-    ResetOutputParticleDecayProductCopyNumber();
+  ResetOutputParticleTrackId();
+  ResetOutputParticleDecayProductCopyNumber();
 }
-
 
 #endif
-

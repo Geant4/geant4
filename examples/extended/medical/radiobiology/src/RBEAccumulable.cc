@@ -23,7 +23,8 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file RBEAccumulable.cc
+//
+/// \file radiobiology/src/RBEAccumulable.cc
 /// \brief Implementation of the RadioBio::RBEAccumulable class
 
 #include "RBEAccumulable.hh"
@@ -65,19 +66,15 @@ void RBEAccumulable::Reset()
   if (GetVerboseLevel() > 0) {
     G4cout << "RBEAccumulable::Reset()" << G4endl;
   }
-  if (fInitialized) {
-    fAlphaNumerator = 0.0;
-    fBetaNumerator = 0.0;
-    fDenominator = 0.0;
-  }
-  else {
-    Initialize();
-  }
+  Initialize();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 // to accumulate given the hit
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
 void RBEAccumulable::Accumulate(Hit* hit)
 {
   G4double kineticEnergy = hit->GetEkinMean();
@@ -112,11 +109,22 @@ void RBEAccumulable::Accumulate(G4double E, G4double energyDeposit, G4double dX,
   }
 
   // Get the global voxel number for the given indexes
-  size_t n = VoxelizedSensitiveDetector::GetInstance()->GetThisVoxelNumber(i, j, k);
+  const G4int voxel = VoxelizedSensitiveDetector::GetInstance()->GetThisVoxelNumber(i, j, k);
+  if (voxel < 0 || static_cast<std::size_t>(voxel) >= fVoxels) {
+    G4Exception("RBEAccumulable::Accumulate", "InvalidVoxelIndex", JustWarning,
+                "Ignoring an RBE contribution with an invalid voxel index.");
+    return;
+  }
+  const auto n = static_cast<std::size_t>(voxel);
 
   // Calculate only for hadrons that traveled finite range and released finite energy.
   if ((Z >= 1) && (dX > 0) && (E > 0)) {
     RBE* rbe = dynamic_cast<RBE*>(Manager::GetInstance()->GetQuantity("RBE"));
+    if (rbe == nullptr) {
+      G4Exception("RBEAccumulable::Accumulate", "MissingRBE", FatalException,
+                  "Cannot accumulate RBE data without a registered RBE quantity.");
+      return;
+    }
     std::tuple<G4double, G4double> alpha_beta = rbe->GetHitAlphaAndBeta(E, Z);
     fDenominator[n] += energyDeposit;
     fAlphaNumerator[n] += std::get<0>(alpha_beta) * energyDeposit;

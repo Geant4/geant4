@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -37,8 +37,8 @@
 //
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
-#ifndef IORTStepMaxMessenger_h
-#define IORTStepMaxMessenger_h 1
+#ifndef IORTSTEPMAXMESSENGER_H
+#define IORTSTEPMAXMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -47,17 +47,17 @@ class IORTStepMax;
 class G4UIcmdWithADoubleAndUnit;
 
 /////////////////////////////////////////////////////////////////////////////
-class IORTStepMaxMessenger: public G4UImessenger
+class IORTStepMaxMessenger : public G4UImessenger
 {
-public:
-  IORTStepMaxMessenger(IORTStepMax*);
-  ~IORTStepMaxMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-private:
-  IORTStepMax* stepMax;
-  G4UIcmdWithADoubleAndUnit* StepMaxCmd;
+  public:
+    IORTStepMaxMessenger(IORTStepMax*);
+    ~IORTStepMaxMessenger();
+
+    void SetNewValue(G4UIcommand*, G4String);
+
+  private:
+    IORTStepMax* stepMax;
+    G4UIcmdWithADoubleAndUnit* StepMaxCmd;
 };
 
 #endif

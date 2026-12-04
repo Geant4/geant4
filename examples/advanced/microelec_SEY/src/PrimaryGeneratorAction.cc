@@ -27,15 +27,16 @@
 // -------------------------------------------------------------------
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-  
+
 #include "PrimaryGeneratorAction.hh"
+
 #include "G4SystemOfUnits.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 PrimaryGeneratorAction::PrimaryGeneratorAction()
 {
-   GPSParticleGun = new G4GeneralParticleSource();
+  GPSParticleGun = new G4GeneralParticleSource();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
@@ -49,6 +50,6 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-   GPSParticleGun->GeneratePrimaryVertex(anEvent);
-   Einc = anEvent->GetPrimaryVertex()->GetPrimary()->GetKineticEnergy();
+  GPSParticleGun->GeneratePrimaryVertex(anEvent);
+  Einc = anEvent->GetPrimaryVertex()->GetPrimary()->GetKineticEnergy();
 }

@@ -50,13 +50,15 @@ EmCalorimeterSD::EmCalorimeterSD(G4String name) : G4VSensitiveDetector(name)
 void EmCalorimeterSD::Initialize(G4HCofThisEvent* hce)
 {
   fHitsCollection = new EmCalorimeterHitsCollection(SensitiveDetectorName, collectionName[0]);
-  if (fHCID < 0) {
+  if (fHCID < 0)
+  {
     fHCID = G4SDManager::GetSDMpointer()->GetCollectionID(fHitsCollection);
   }
   hce->AddHitsCollection(fHCID, fHitsCollection);
 
   // fill calorimeter hits with zero energy deposition
-  for (auto i = 0; i < kNofEmCells; i++) {
+  for (auto i = 0; i < kNofEmCells; i++)
+  {
     fHitsCollection->insert(new EmCalorimeterHit(i));
   }
 }
@@ -74,7 +76,8 @@ G4bool EmCalorimeterSD::ProcessHits(G4Step* step, G4TouchableHistory*)
 
   auto hit = (*fHitsCollection)[copyNo];
   // check if it is first touch
-  if (!(hit->GetLogV())) {
+  if (!(hit->GetLogV()))
+  {
     // fill volume information
     hit->SetLogV(physical->GetLogicalVolume());
     G4AffineTransform transform = touchable->GetHistory()->GetTopTransform();

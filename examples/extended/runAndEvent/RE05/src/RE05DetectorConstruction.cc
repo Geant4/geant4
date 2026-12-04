@@ -171,7 +171,8 @@ G4VPhysicalVolume* RE05DetectorConstruction::Construct()
     new G4Box("muoncounter_box", fMuBox_width, fMuBox_thick, fMuBox_length);
   G4LogicalVolume* muoncounter_log =
     new G4LogicalVolume(muoncounter_box, fScinti, "mucounter_L", 0, 0, 0);
-  for (int i = 0; i < fNomucounter; i++) {
+  for (int i = 0; i < fNomucounter; i++)
+  {
     G4double phi, x, y, z;
     phi = 360. * deg / fNomucounter * i;
     x = fMuBox_radius * std::sin(phi);

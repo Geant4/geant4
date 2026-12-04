@@ -25,12 +25,12 @@
 //
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
-#ifndef HadrontherapyGeometryController_hh
-#define HadrontherapyGeometryController_hh 1
+#ifndef HADRONTHERAPYGEOMETRYCONTROLLER_HH
+#define HADRONTHERAPYGEOMETRYCONTROLLER_HH
 
-#include "globals.hh"
 #include "G4String.hh"
 #include "G4VUserDetectorConstruction.hh"
+#include "globals.hh"
 
 /**
  * Controller for geometry selection
@@ -41,17 +41,17 @@
  */
 class HadrontherapyGeometryController
 {
-public:
-  HadrontherapyGeometryController();
-  ~HadrontherapyGeometryController();
+  public:
+    HadrontherapyGeometryController();
+    ~HadrontherapyGeometryController();
 
-  /**
-   * Select a geometry by name.
-   */
-  void SetGeometry(G4String);
+    /**
+     * Select a geometry by name.
+     */
+    void SetGeometry(G4String);
 
-private:
-  void registerGeometry(G4VUserDetectorConstruction *detector);
+  private:
+    void registerGeometry(G4VUserDetectorConstruction* detector);
 };
 
 #endif

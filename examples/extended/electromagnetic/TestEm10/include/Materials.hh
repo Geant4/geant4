@@ -36,8 +36,8 @@
 //
 //
 
-#ifndef Materials_h
-#define Materials_h 1
+#ifndef MATERIALS_H
+#define MATERIALS_H
 
 #include "globals.hh"
 

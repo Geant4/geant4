@@ -135,6 +135,16 @@ void G4RadioactiveDecay::ProcessDescription(std::ostream& outFile) const
 G4RadioactiveDecay::~G4RadioactiveDecay()
 {
   delete theRadioactivationMessenger;
+  ClearRadioactivityTables();
+}
+
+void G4RadioactiveDecay::ClearRadioactivityTables()
+{
+  for (auto* table : theRadioactivityTables)
+  {
+    delete table;
+  }
+  theRadioactivityTables.clear();
 }
 
 G4bool G4RadioactiveDecay::IsRateTableReady(const G4ParticleDefinition& aParticle)
@@ -773,7 +783,7 @@ void G4RadioactiveDecay::SetDecayBias(const G4String& filename)
   G4int dWindows = 0;
   G4int i;
 
-  theRadioactivityTables.clear();
+  ClearRadioactivityTables();
 
   NDecayBin = -1;
 

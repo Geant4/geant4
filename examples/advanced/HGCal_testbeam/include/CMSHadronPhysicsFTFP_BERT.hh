@@ -37,25 +37,25 @@
 //
 //---------------------------------------------------------------------------
 //
-#ifndef CMSHadronPhysicsFTFP_BERT_h
-#define CMSHadronPhysicsFTFP_BERT_h
-
-#include "globals.hh"
-#include "G4ios.hh"
+#ifndef CMSHADRONPHYSICSFTFP_BERT_H
+#define CMSHADRONPHYSICSFTFP_BERT_H
 
 #include "G4HadronPhysicsFTFP_BERT.hh"
+#include "G4ios.hh"
+#include "globals.hh"
 
-class CMSHadronPhysicsFTFP_BERT : public G4HadronPhysicsFTFP_BERT {
-public:
-  explicit CMSHadronPhysicsFTFP_BERT(G4int verb);
+class CMSHadronPhysicsFTFP_BERT : public G4HadronPhysicsFTFP_BERT
+{
+  public:
+    explicit CMSHadronPhysicsFTFP_BERT(G4int verb);
 
-  ~CMSHadronPhysicsFTFP_BERT() override;
+    ~CMSHadronPhysicsFTFP_BERT() override;
 
-  void ConstructProcess() override;
+    void ConstructProcess() override;
 
-  // copy constructor and hide assignment operator
-  CMSHadronPhysicsFTFP_BERT(CMSHadronPhysicsFTFP_BERT &) = delete;
-  CMSHadronPhysicsFTFP_BERT &operator=(const CMSHadronPhysicsFTFP_BERT &right) = delete;
+    // copy constructor and hide assignment operator
+    CMSHadronPhysicsFTFP_BERT(CMSHadronPhysicsFTFP_BERT&) = delete;
+    CMSHadronPhysicsFTFP_BERT& operator=(const CMSHadronPhysicsFTFP_BERT& right) = delete;
 };
 
 #endif

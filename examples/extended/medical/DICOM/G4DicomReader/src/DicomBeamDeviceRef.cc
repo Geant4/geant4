@@ -54,7 +54,8 @@ DicomBeamDeviceRef::DicomBeamDeviceRef(DRTBeamLimitingDeviceSequenceInRTBeamsMod
          << " NumberOfLeafJawPairs " << fint << G4endl;
   bldsItem.getLeafPositionBoundaries(fvfloat);
   if (fint != 1) fint++;
-  for (int ii = 0; ii < fint; ii++) {
+  for (int ii = 0; ii < fint; ii++)
+  {
     G4cout << "   " << ii << " LeafPositionBoundaries " << fvfloat[ii] << G4endl;
     AddPositionBoundary(fvfloat[ii]);
   }

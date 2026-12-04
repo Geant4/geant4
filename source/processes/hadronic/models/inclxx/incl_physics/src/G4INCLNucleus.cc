@@ -55,7 +55,7 @@
 #include "G4INCLStrangeAbsorbtionChannel.hh"
 #include "G4INCLCluster.hh"
 #include "G4INCLClusterDecay.hh"
-#include "G4INCLDeJongSpin.hh"
+//#include "G4INCLDeJongSpin.hh"
 #include "G4INCLParticleSpecies.hh"
 #include "G4INCLParticleTable.hh"
 #include <iterator>
@@ -1260,6 +1260,14 @@ void Nucleus::restoreSrcPartner(Particle *particle, ThreeVector m) {
       eventInfo->EStarRem[eventInfo->nRemnants] = eStar;
       if(eventInfo->EStarRem[eventInfo->nRemnants]<0.) {
     INCL_WARN("Negative excitation energy in projectile-like remnant! EStarRem = " << eventInfo->EStarRem[eventInfo->nRemnants] << '\n');
+      }
+      // Projectile spin is always zero, so here the total spin (projectile+target) is 
+      // shared between both systems according to their masses
+      if (hasRemnant())
+      {
+        auto spin_wA = (theProjectileRemnant->getSpin() + getSpin()) / (eventInfo->ARem[eventInfo->nRemnants] + getA());
+        theProjectileRemnant->setSpin(spin_wA * eventInfo->ARem[eventInfo->nRemnants]);
+        setSpin(spin_wA * getA());
       }
       const ThreeVector &spin = theProjectileRemnant->getSpin();
       if(eventInfo->ARem[eventInfo->nRemnants]%2==0) { // even-A nucleus

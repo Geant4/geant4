@@ -118,7 +118,7 @@ void G4VisCommandSceneActivateModel::SetNewValue(G4UIcommand*, G4String newValue
       {
         G4ExceptionDescription ed;
         ed << "More than 2 quotation marks in search string: " << searchString;
-        G4Exception("G4VisCommandSceneActivateModel::SetNewValue", "visman0301", JustWarning, ed);
+        G4Exception("G4VisCommandSceneActivateModel::SetNewValue", "visman1001", JustWarning, ed);
       }
     }
   }

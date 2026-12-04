@@ -26,8 +26,8 @@
 /// \file LXePMTHit.hh
 /// \brief Definition of the LXePMTHit class
 
-#ifndef LXePMTHit_h
-#define LXePMTHit_h 1
+#ifndef LXEPMTHIT_H
+#define LXEPMTHIT_H
 
 #include "G4Allocator.hh"
 #include "G4LogicalVolume.hh"

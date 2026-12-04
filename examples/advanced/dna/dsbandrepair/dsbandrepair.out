@@ -1,4 +1,4 @@
-Initial Seed for random engine: 1782352080
+Initial Seed for random engine: 1796190418
 Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Forcing G4RunManager type...
 
         ############################################
@@ -12,7 +12,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -70,7 +70,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      600 MeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -321,6 +320,19 @@ nuclearStopping:  for GenericIon SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  600 MeV  deltaVI
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    1 MeV Emax=  600 MeV
@@ -411,6 +423,24 @@ hIoni:  for anti_proton  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             ICRU73QO : Emin=    0 eV  Emax=    2 MeV  deltaVI
           BetheBloch : Emin=    2 MeV Emax=  600 MeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    1 MeV Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          BetheBloch : Emin=199.901 MeV Emax=  600 MeV  deltaVI
+
+deuteron_G4DNAIonisation:  for deuteron SubType=53 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNARuddIonisationExtendedModel : Emin=    0 eV  Emax=199.901 MeV  deltaRudd Fluo
+          DummyModel : Emin=199.901 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 helium_G4DNAElastic:  for helium SubType=51 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -537,6 +567,24 @@ hIoni:  for pi-  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             ICRU73QO : Emin=    0 eV  Emax=297.505 keV  deltaVI
           BetheBloch : Emin=297.505 keV Emax=  600 MeV  deltaVI
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  600 MeV  deltaVI
+G4ParameterisationChecker: marked logical volume 'VoxelLeft2_logic' as mutable - reassigned by parameterised physical volume 'VoxelParam'.
+G4ParameterisationChecker: marked logical volume 'VoxelRight2_logic' as mutable - reassigned by parameterised physical volume 'VoxelParam'.
+G4ParameterisationChecker: marked logical volume 'VoxelStraight2_logic' as mutable - reassigned by parameterised physical volume 'VoxelParam'.
+G4ParameterisationChecker: marked logical volume 'VoxelUp2_logic' as mutable - reassigned by parameterised physical volume 'VoxelParam'.
+G4ParameterisationChecker: 4 logical volume(s) marked mutable due to parameterisation reassignment.
 ### Run 0 starts.
 ... set ntuple merging row mode : row-wise - done
 ... create file : phys_output/phys_output.root - done

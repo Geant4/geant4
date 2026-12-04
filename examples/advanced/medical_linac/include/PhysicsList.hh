@@ -30,11 +30,12 @@
 // (1) Istituto Superiore di Sanita' and INFN Roma, Italy
 // (2) Univ. La Sapienza and INFN Roma, Italy
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
+
+#include "globals.hh"
 
 #include <G4VModularPhysicsList.hh>
-#include "globals.hh"
 
 class G4VPhysicsConstructor;
 class StepMax;
@@ -42,33 +43,31 @@ class PhysicsListMessenger;
 
 class PhysicsList : public G4VModularPhysicsList
 {
-public:
-	PhysicsList();
-	~PhysicsList();
+  public:
+    PhysicsList();
+    ~PhysicsList();
 
-	void SetCuts () override;
-	void ConstructParticle() override;
-	void AddPhysicsList(const G4String& name);
-	void ConstructProcess() override;
+    void SetCuts() override;
+    void ConstructParticle() override;
+    void AddPhysicsList(const G4String& name);
+    void ConstructProcess() override;
 
-	void AddStepMax();
+    void AddStepMax();
 
+  private:
+    G4bool helIsRegistered;
+    G4bool bicIsRegistered;
+    G4bool biciIsRegistered;
+    G4bool locIonIonInelasticIsRegistered;
 
-private:
+    G4String emName;
+    G4VPhysicsConstructor* emPhysicsList;
+    G4VPhysicsConstructor* decPhysicsList;
+    std::vector<G4VPhysicsConstructor*> hadronPhys;
 
-  G4bool helIsRegistered;
-  G4bool bicIsRegistered;
-  G4bool biciIsRegistered;
-  G4bool locIonIonInelasticIsRegistered;
+    StepMax* stepMaxProcess;
 
-  G4String                             emName;
-  G4VPhysicsConstructor*               emPhysicsList;
-  G4VPhysicsConstructor*               decPhysicsList;
-  std::vector<G4VPhysicsConstructor*>  hadronPhys;
-
-  StepMax* stepMaxProcess;
-
-  PhysicsListMessenger* pMessenger;
+    PhysicsListMessenger* pMessenger;
 };
 
 #endif

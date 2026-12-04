@@ -4,9 +4,18 @@ See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
 which **must** added in reverse chronological order (newest at the top). It must **not**
 be used as a substitute for writing good git commit messages!
 
+## 2026-08-21 J. Apostolakis (exGeomVolumeTreeVisitors-V11-04-01)
+
+- Use and demonstrate G4LogicalVolumeUsageVisitor to answer the following questions:
+  How many logical volumes are used in placements, how many in replicas, how many in
+  parameterised volumes, and what overlap is there?
+- If a volume is used in a replica or parameterised volume, show how it can be
+  marked as 'mutable' - ie additional properties can vary depending on the current
+  thread.  ( This is done internally by Geant4 already - it is here as a demo only.)
+
 ## 2026-06-03 J. Apostolakis (exGeomVolumeTreeVisitors-V11-04-00)
 
-- Added new extended example 'volumeTreeVisitors' to demonstrate the new G4TouchableWalker 
+- Added new extended example 'volumeTreeVisitors' to demonstrate the new G4TouchableWalker
   and its associated G4VTouchableVisitor interface.
 - It uses the G4TouchableCollector concrete class which collects a list of touchables
   which correspond to a logical or physical volume.

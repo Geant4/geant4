@@ -1,5 +1,5 @@
 ###################################################
-# Visualization of detector geometry and events  
+# Visualization of detector geometry and events
 ###################################################
 
 # reading Geometry from STEP file
@@ -35,4 +35,3 @@
 #/tracking/verbose 1
 /run/beamOn 10
 #
-

@@ -2,7 +2,7 @@
 #
 #=======================  PATHS FOR INPUTS          ======================
 #
-## if don't set semi-lengths for world Box, code will use the sizes 
+## if don't set semi-lengths for world Box, code will use the sizes
 ## of cell nucleus for calculating: WorldSemiXY = 2*SemiXY, WorldSemiZ = SemiZ.
 /dsbandrepair/det/worldBoxSizes 100 100 0.6 um  # Set WorldSemiX, WorldSemiY, WorldSemiZ for world box;
 
@@ -33,7 +33,7 @@
 
 #
 #=======================  SET PARTICLE'S INFO       ======================
-# 
+#
 /gps/particle proton
 /gps/energy 1. MeV
 #
@@ -41,4 +41,3 @@
 #
 /run/printProgress 10 # Print progress for each mpi process
 /run/beamOn 5
-

@@ -68,13 +68,16 @@ namespace flair
 G4String getAbscissaName(const Abscissa abscissaKind)
 {
   G4String abscissaName = "";
-  if (abscissaKind == Abscissa::KineticEnergy) {
+  if (abscissaKind == Abscissa::KineticEnergy)
+  {
     abscissaName = "kE";
   }
-  else if (abscissaKind == Abscissa::Z) {
+  else if (abscissaKind == Abscissa::Z)
+  {
     abscissaName = "Z";
   }
-  else if (abscissaKind == Abscissa::A) {
+  else if (abscissaKind == Abscissa::A)
+  {
     abscissaName = "A";
   }
   return abscissaName;
@@ -86,7 +89,8 @@ G4String getAbscissaName(const Abscissa abscissaKind)
 G4String getAbscissaUnit(const Abscissa abscissaKind)
 {
   G4String abscissaUnit = "";
-  if (abscissaKind == Abscissa::KineticEnergy) {
+  if (abscissaKind == Abscissa::KineticEnergy)
+  {
     abscissaUnit = "GeV";
   }
   return abscissaUnit;
@@ -98,7 +102,8 @@ G4String getAbscissaUnit(const Abscissa abscissaKind)
 G4double getAbscissaUnitValue(const Abscissa abscissaKind)
 {
   G4double abscissaUnitValue = 1.;
-  if (abscissaKind == Abscissa::KineticEnergy) {
+  if (abscissaKind == Abscissa::KineticEnergy)
+  {
     abscissaUnitValue = G4UnitDefinition::GetValueOf(getAbscissaUnit(Abscissa::KineticEnergy));
   }
   return abscissaUnitValue;
@@ -113,7 +118,8 @@ G4String sformat(const char* fmt, ...)
 {
   std::unique_ptr<char[]> formatted;
   G4int n = (G4int)strlen(fmt) * 2;  // Reserve two times as much as the length of the fmt_str.
-  while (true) {
+  while (true)
+  {
     // Wrap the plain char array into the unique_ptr.
     formatted.reset(new char[n]);
     strcpy(&formatted[0], fmt);
@@ -121,10 +127,12 @@ G4String sformat(const char* fmt, ...)
     va_start(ap, fmt);
     G4int final_n = vsnprintf(&formatted[0], n, fmt, ap);
     va_end(ap);
-    if (final_n < 0 || final_n >= n) {
+    if (final_n < 0 || final_n >= n)
+    {
       n += std::abs(final_n - n + 1);
     }
-    else {
+    else
+    {
       break;
     }
   }
@@ -189,7 +197,8 @@ void dumpG4H1InFlairFormat(std::ofstream& output, const G4int indexInOutputFile,
   const G4double abscissaUnitValue = getAbscissaUnitValue(abscissaKind);
 
   // START HEADER.
-  if (indexInOutputFile != 1) {
+  if (indexInOutputFile != 1)
+  {
     output << G4endl << G4endl;
   }
   output << std::left << std::setw(13) << "# Detector: " << indexInOutputFile << " " << histoName
@@ -197,7 +206,8 @@ void dumpG4H1InFlairFormat(std::ofstream& output, const G4int indexInOutputFile,
   output << std::left << std::setw(13) << "# Dim: " << histo->get_dimension() << G4endl;
   output << std::left << std::setw(13) << "# Entries: " << numEvents << G4endl;
 
-  if (!isProfile) {
+  if (!isProfile)
+  {
     // Total integral
     const G4double total = static_cast<G4double>(histo->sum_all_bin_heights()) / numEvents;
     const G4double totalError = computeError(total, sumSquaredEventTotals, numEvents);
@@ -240,26 +250,30 @@ void dumpG4H1InFlairFormat(std::ofstream& output, const G4int indexInOutputFile,
   output << std::left << std::setw(13) << "# Column: "
          << "3  dN/d(" << abscissaName << ")  "
          << "[1" << (abscissaUnit.empty() ? "" : ("/" + abscissaUnit)) << "/pr]" << G4endl;
-  if (!isProfile) {
+  if (!isProfile)
+  {
     output << std::left << std::setw(13) << "# Column: "
            << "4  error  "
            << "[%]" << G4endl;
   }
 
   // HISTO / PROFILE DATA.
-  for (G4int binIndex = 0; binIndex < numBins; ++binIndex) {
+  for (G4int binIndex = 0; binIndex < numBins; ++binIndex)
+  {
     const G4double mean = histo->bin_height(binIndex) / numEvents;
     const G4double err = computeError(mean, histo->bins_sum_w2().at(binIndex + 1), numEvents);
 
     // histo mode
-    if (!isProfile) {
+    if (!isProfile)
+    {
       output << sformat("%15g %15g %15g %6.2f\n",
                         histo->axis().bin_lower_edge(binIndex) / abscissaUnitValue,
                         histo->axis().bin_upper_edge(binIndex) / abscissaUnitValue,
                         mean / histo->axis().bin_width(binIndex) * abscissaUnitValue, err);
     }
     // profile mode
-    else {
+    else
+    {
       output << sformat("%15g %15g %15g\n",
                         histo->axis().bin_lower_edge(binIndex) / abscissaUnitValue,
                         histo->axis().bin_upper_edge(binIndex) / abscissaUnitValue,

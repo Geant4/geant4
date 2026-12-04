@@ -62,22 +62,22 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   //
   auto world_sizeXYZ = 1. * kilometer;
 
-  auto  solidWorld =
+  auto solidWorld =
     new G4Box("World", 0.5 * world_sizeXYZ, 0.5 * world_sizeXYZ, 0.5 * world_sizeXYZ);
 
-  auto  logicWorld = new G4LogicalVolume(solidWorld, water, "World");
+  auto logicWorld = new G4LogicalVolume(solidWorld, water, "World");
 
   auto physWorld = new G4PVPlacement(nullptr,  // no rotation
-                                                   G4ThreeVector(),  // its position at (0,0,0)
-                                                   logicWorld,  // its logical volume
-                                                   "World",  // its name
-                                                   nullptr,  // its mother  volume
-                                                   false,  // no boolean operation
-                                                   0,  // copy number
-                                                   true);  // checking overlaps
+                                     G4ThreeVector(),  // its position at (0,0,0)
+                                     logicWorld,  // its logical volume
+                                     "World",  // its name
+                                     nullptr,  // its mother  volume
+                                     false,  // no boolean operation
+                                     0,  // copy number
+                                     true);  // checking overlaps
 
   // Visualization attributes
-  auto  worldVisAtt = new G4VisAttributes(G4Colour(.5, 1.0, .5));
+  auto worldVisAtt = new G4VisAttributes(G4Colour(.5, 1.0, .5));
   worldVisAtt->SetVisibility(true);
   logicWorld->SetVisAttributes(worldVisAtt);
 

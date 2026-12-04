@@ -26,8 +26,8 @@
 /// \file LXeMainVolume.hh
 /// \brief Definition of the LXeMainVolume class
 
-#ifndef LXeMainVolume_h
-#define LXeMainVolume_h 1
+#ifndef LXEMAINVOLUME_H
+#define LXEMAINVOLUME_H
 
 #include "LXeDetectorConstruction.hh"
 

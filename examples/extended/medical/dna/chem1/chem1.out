@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -19,7 +19,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
                              WWW : http://geant4.org/
 **************************************************************
 
-===== Register constructor ==== G4EmDNAPhysics_option2
+===== Register constructor ==== G4EmDNAPhysics_option4
 ===== Register constructor ==== G4EmDNAChemistry
 userDetector->Construct() start.
 World is registered to the default region.
@@ -42,7 +42,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      600 MeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -112,10 +111,10 @@ Type of PIXE cross section for e+-                 Livermore
 =======================================================================
 ======                 DNA Physics Parameters                  ========
 =======================================================================
-Min DNA electron energy                            7.4 eV
+Min DNA electron energy                            10 eV
 Min DNA proton energy                              100 eV
 Min DNA ion energy                                 1000 eV
-Max DNA electron energy                            1 MeV
+Max DNA electron energy                            10 MeV
 Max DNA proton energy                              3e+08 MeV
 Max DNA ion energy                                 100 MeV/u
 Use fast sampling in DNA models                    1
@@ -155,7 +154,7 @@ Rayl:  for gamma SubType=11 BuildTable=1
 
 msc:  for e-  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-  GoudsmitSaunderson : Emin=    1 MeV Emax=  600 MeV Nbins=60   1 MeV - 600 MeV
+  GoudsmitSaunderson : Emin=   10 MeV Emax=  600 MeV Nbins=40  10 MeV - 600 MeV
           StepLim=SafetyPlus Rfact=0.08 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
 
 eIoni:  for e-  XStype:3  SubType=2
@@ -163,49 +162,37 @@ eIoni:  for e-  XStype:3  SubType=2
       Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
       StepFunction=(0.2, 0.01 mm), integ: 3, fluct: 1, linLossLim= 0.01
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-        MollerBhabha : Emin=    1 MeV Emax=  600 MeV  deltaVI
+        MollerBhabha : Emin=   10 MeV Emax=  600 MeV  deltaVI
 
 eBrem:  for e-  XStype:4  SubType=3
       dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
       Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
       LPM flag: 1 for E > 0.6 GeV,  VertexHighEnergyTh(GeV)= 100000
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-             eBremSB : Emin=    1 MeV Emax=  600 MeV  AngularGen2BS
+             eBremSB : Emin=   10 MeV Emax=  600 MeV  AngularGen2BS
 
 e-_G4DNAElectronSolvation:  for e- SubType=58 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAOneStepThermalizationModel_Meesungnoen2002 : Emin=    0 eV  Emax=  7.4 eV 
-          DummyModel : Emin=  7.4 eV  Emax=  600 MeV
+DNAOneStepThermalizationModel_Meesungnoen2002 : Emin=    0 eV  Emax=   10 eV 
+          DummyModel : Emin=   10 eV  Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAElastic:  for e- SubType=51 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAChampionElasticModel : Emin=    0 eV  Emax=    1 MeV
-          DummyModel : Emin=    1 MeV Emax=  600 MeV
+DNAUeharaScreenedRutherfordElasticModel : Emin=    0 eV  Emax=   10 MeV
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAExcitation:  for e- SubType=52 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNABornExcitationModel : Emin=    0 eV  Emax=    1 MeV
-          DummyModel : Emin=    1 MeV Emax=  600 MeV
+DNAEmfietzoglouExcitationModel : Emin=    0 eV  Emax=   10 MeV
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAIonisation:  for e- SubType=53 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNABornIonisationModel : Emin=    0 eV  Emax=    1 MeV  deltaBorn Fluo
-          DummyModel : Emin=    1 MeV Emax=  600 MeV
-          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-
-e-_G4DNAVibExcitation:  for e- SubType=54 BuildTable=0
-      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNASancheExcitationModel : Emin=    0 eV  Emax=  100 eV 
-          DummyModel : Emin=  100 eV  Emax=  600 MeV
-          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-
-e-_G4DNAAttachment:  for e- SubType=55 BuildTable=0
-      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAMeltonAttachmentModel : Emin=    0 eV  Emax=   13 eV 
-          DummyModel : Emin=   13 eV  Emax=  600 MeV
+DNAEmfietzoglouIonisationModel : Emin=    0 eV  Emax=   10 MeV  deltaBorn Fluo
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 msc:  for e+  SubType= 10
@@ -292,6 +279,19 @@ DNAIonIonisationModel : Emin=    0 eV  Emax=  100 MeV
 nuclearStopping:  for GenericIon SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  600 MeV  deltaVI
 
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -383,6 +383,24 @@ hIoni:  for anti_proton  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             ICRU73QO : Emin=    0 eV  Emax=    2 MeV  deltaVI
           BetheBloch : Emin=    2 MeV Emax=  600 MeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    1 MeV Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          BetheBloch : Emin=199.901 MeV Emax=  600 MeV  deltaVI
+
+deuteron_G4DNAIonisation:  for deuteron SubType=53 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNARuddIonisationExtendedModel : Emin=    0 eV  Emax=199.901 MeV  deltaRudd Fluo
+          DummyModel : Emin=199.901 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 helium_G4DNAElastic:  for helium SubType=51 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -510,6 +528,19 @@ hIoni:  for pi-  XStype:3  SubType=2
             ICRU73QO : Emin=    0 eV  Emax=297.505 keV  deltaVI
           BetheBloch : Emin=297.505 keV Emax=  600 MeV  deltaVI
 
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  600 MeV  deltaVI
+
 Region <DefaultRegionForTheWorld> --  -- appears in <World> world volume
  This region is in the mass world.
  Root logical volume(s) : World 
@@ -583,290 +614,323 @@ The molecule counter manager tried to verify its settings but it appears that th
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
 *** G4Scheduler starts processing 
-At time :       1 ps  Reaction : °OH^0 (-992) + °OH^0 (-1042) -> H2O2^0 (-1081)
-At time :       1 ps  Reaction : OH^-1 (-546) + H3O^1 (-938) -> No product
-At time :       1 ps  Reaction : OH^-1 (-561) + H3O^1 (-837) -> No product
-At time :       1 ps  Reaction : OH^-1 (-543) + H3O^1 (-757) -> No product
-At time :       5 ps  Reaction : °OH^0 (-1053) + °OH^0 (-602) -> H2O2^0 (-1082)
-At time :       9 ps  Reaction : °OH^0 (-1075) + H^0 (-1076) -> No product
-At time :      10 ps  Reaction : e_aq^-1 (-198) + °OH^0 (-838) -> OH^-1 (-1083)
-At time :      10 ps  Reaction : OH^-1 (-1083) + H3O^1 (-831) -> No product
-At time :      11 ps  Reaction : °OH^0 (-997) + °OH^0 (-576) -> H2O2^0 (-1084)
-At time :      15 ps  Reaction : °OH^0 (-952) + H^0 (-953) -> No product
-At time :      17 ps  Reaction : °OH^0 (-588) + °OH^0 (-916) -> H2O2^0 (-1085)
-At time :      17 ps  Reaction : °OH^0 (-648) + °OH^0 (-774) -> H2O2^0 (-1086)
-At time :      21 ps  Reaction : e_aq^-1 (-185) + H3O^1 (-879) -> H^0 (-1087)
-At time :      28 ps  Reaction : e_aq^-1 (-498) + H3O^1 (-719) -> H^0 (-1088)
-At time :      32 ps  Reaction : H3O^1 (-1027) + e_aq^-1 (-444) -> H^0 (-1089)
-At time :      33 ps  Reaction : °OH^0 (-985) + °OH^0 (-764) -> H2O2^0 (-1090)
-At time :      38 ps  Reaction : °OH^0 (-995) + °OH^0 (-996) -> H2O2^0 (-1091)
-At time :      42 ps  Reaction : OH^-1 (-549) + H3O^1 (-801) -> No product
-At time :      49 ps  Reaction : °OH^0 (-670) + °OH^0 (-860) -> H2O2^0 (-1092)
-At time :      50 ps  Reaction : °OH^0 (-1021) + °OH^0 (-730) -> H2O2^0 (-1093)
-At time :      52 ps  Reaction : °OH^0 (-1046) + °OH^0 (-608) -> H2O2^0 (-1094)
-At time :      62 ps  Reaction : °OH^0 (-1065) + °OH^0 (-1068) -> H2O2^0 (-1095)
-At time :      64 ps  Reaction : °OH^0 (-1048) + e_aq^-1 (-244) -> OH^-1 (-1096)
-At time :      64 ps  Reaction : OH^-1 (-1096) + H3O^1 (-577) -> No product
-At time :      68 ps  Reaction : H^0 (-1020) + °OH^0 (-640) -> No product
-At time :      70 ps  Reaction : °OH^0 (-784) + e_aq^-1 (-927) -> OH^-1 (-1097)
-At time :      70 ps  Reaction : OH^-1 (-555) + H3O^1 (-817) -> No product
-At time :      70 ps  Reaction : OH^-1 (-1097) + H3O^1 (-649) -> No product
-At time :      73 ps  Reaction : H^0 (-983) + °OH^0 (-630) -> No product
-At time :   89.15 ps  Reaction : °OH^0 (-644) + °OH^0 (-750) -> H2O2^0 (-1098)
-At time :   92.15 ps  Reaction : °OH^0 (-1026) + °OH^0 (-935) -> H2O2^0 (-1099)
-At time :   99.15 ps  Reaction : °OH^0 (-568) + °OH^0 (-656) -> H2O2^0 (-1100)
-At time :  100.15 ps  Reaction : °OH^0 (-618) + °OH^0 (-904) -> H2O2^0 (-1101)
-At time :  104.15 ps  Reaction : °OH^0 (-1029) + °OH^0 (-740) -> H2O2^0 (-1102)
-At time :  104.15 ps  Reaction : °OH^0 (-974) + °OH^0 (-872) -> H2O2^0 (-1103)
-At time :  109.15 ps  Reaction : °OH^0 (-982) + °OH^0 (-634) -> H2O2^0 (-1104)
-At time :  130.75 ps  Reaction : °OH^0 (-612) + °OH^0 (-794) -> H2O2^0 (-1105)
-At time :  134.75 ps  Reaction : e_aq^-1 (-930) + H^0 (-957) -> OH^-1 (-1106) + H_2^0 (-1107)
-At time :  140.75 ps  Reaction : H3O^1 (-671) + OH^-1 (-1106) -> No product
-At time :  141.75 ps  Reaction : °OH^0 (-988) + H^0 (-1039) -> No product
-At time :  149.75 ps  Reaction : H^0 (-1000) + °OH^0 (-1006) -> No product
-At time :  158.75 ps  Reaction : H^0 (-1080) + °OH^0 (-896) -> No product
-At time :  189.48 ps  Reaction : e_aq^-1 (-212) + °OH^0 (-582) -> OH^-1 (-1108)
-At time :  192.48 ps  Reaction : °OH^0 (-1059) + °OH^0 (-596) -> H2O2^0 (-1109)
-At time :  204.48 ps  Reaction : H3O^1 (-825) + OH^-1 (-1108) -> No product
-At time :  204.48 ps  Reaction : °OH^0 (-960) + e_aq^-1 (-347) -> OH^-1 (-1110)
-At time :  204.48 ps  Reaction : °OH^0 (-584) + °OH^0 (-664) -> H2O2^0 (-1111)
-At time :  204.48 ps  Reaction : OH^-1 (-1110) + H3O^1 (-781) -> No product
-At time :  208.48 ps  Reaction : e_aq^-1 (-265) + °OH^0 (-553) -> OH^-1 (-1112)
-At time :  214.48 ps  Reaction : °OH^0 (-760) + °OH^0 (-922) -> H2O2^0 (-1113)
-At time :  214.48 ps  Reaction : °OH^0 (-824) + °OH^0 (-830) -> H2O2^0 (-1114)
-At time :  228.48 ps  Reaction : °OH^0 (-842) + e_aq^-1 (-915) -> OH^-1 (-1115)
-At time :  228.48 ps  Reaction : OH^-1 (-1115) + H3O^1 (-841) -> No product
-At time :  234.48 ps  Reaction : °OH^0 (-604) + °OH^0 (-826) -> H2O2^0 (-1116)
-At time :  236.48 ps  Reaction : °OH^0 (-626) + °OH^0 (-636) -> H2O2^0 (-1117)
-At time :  240.77 ps  Reaction : e_aq^-1 (-406) + °OH^0 (-790) -> OH^-1 (-1118)
-At time :  255.99 ps  Reaction : e_aq^-1 (-249) + °OH^0 (-816) -> OH^-1 (-1119)
-At time :  273.66 ps  Reaction : °OH^0 (-1037) + °OH^0 (-574) -> H2O2^0 (-1120)
-At time :  293.49 ps  Reaction : OH^-1 (-552) + H3O^1 (-895) -> No product
-At time :  310.64 ps  Reaction : e_aq^-1 (-308) + H2O2^0 (-1100) -> OH^-1 (-1121) + °OH^0 (-1122)
-At time :  318.57 ps  Reaction : OH^-1 (-558) + H3O^1 (-883) -> No product
-At time :  325.79 ps  Reaction : °OH^0 (-978) + H^0 (-979) -> No product
-At time :  349.99 ps  Reaction : H3O^1 (-773) + e_aq^-1 (-939) -> H^0 (-1123)
-At time :  383.46 ps  Reaction : OH^-1 (-1119) + H3O^1 (-811) -> No product
-At time :  386.46 ps  Reaction : H3O^1 (-787) + OH^-1 (-1121) -> No product
-At time :  426.72 ps  Reaction : e_aq^-1 (-219) + °OH^0 (-559) -> OH^-1 (-1124)
-At time :   444.8 ps  Reaction : e_aq^-1 (-207) + °OH^0 (-562) -> OH^-1 (-1125)
-At time :  485.33 ps  Reaction : °OH^0 (-1038) + °OH^0 (-766) -> H2O2^0 (-1126)
-At time :  527.22 ps  Reaction : H^0 (-1063) + e_aq^-1 (-942) -> OH^-1 (-1127) + H_2^0 (-1128)
-At time :  534.22 ps  Reaction : °OH^0 (-808) + °OH^0 (-810) -> H2O2^0 (-1129)
-At time :  594.66 ps  Reaction : °OH^0 (-798) + °OH^0 (-898) -> H2O2^0 (-1130)
-At time :  611.87 ps  Reaction : OH^-1 (-1125) + H3O^1 (-829) -> No product
-At time :  620.64 ps  Reaction : e_aq^-1 (-457) + H3O^1 (-735) -> H^0 (-1131)
-At time :  625.79 ps  Reaction : e_aq^-1 (-507) + H3O^1 (-617) -> H^0 (-1132)
-At time :  643.76 ps  Reaction : °OH^0 (-1019) + °OH^0 (-738) -> H2O2^0 (-1133)
-At time :  680.68 ps  Reaction : H^0 (-961) + °OH^0 (-989) -> No product
-At time :  738.54 ps  Reaction : e_aq^-1 (-418) + H3O^1 (-695) -> H^0 (-1134)
-At time :  787.21 ps  Reaction : °OH^0 (-986) + °OH^0 (-778) -> H2O2^0 (-1135)
-At time :  804.78 ps  Reaction : H3O^1 (-1031) + e_aq^-1 (-461) -> H^0 (-1136)
-At time :  841.19 ps  Reaction : e_aq^-1 (-201) + H3O^1 (-827) -> H^0 (-1137)
-At time :  1.1404 ns  Reaction : H^0 (-1061) + °OH^0 (-672) -> No product
-At time :  1.1454 ns  Reaction : e_aq^-1 (-200) + °OH^0 (-828) -> OH^-1 (-1138)
-At time :  1.1454 ns  Reaction : e_aq^-1 (-398) + H3O^1 (-691) -> H^0 (-1139)
-At time :  1.1712 ns  Reaction : °OH^0 (-668) + °OH^0 (-854) -> H2O2^0 (-1140)
-At time :  1.1722 ns  Reaction : e_aq^-1 (-264) + H3O^1 (-793) -> H^0 (-1141)
-At time :  1.2426 ns  Reaction : °OH^0 (-1056) + °OH^0 (-1072) -> H2O2^0 (-1142)
-At time :  1.3173 ns  Reaction : OH^-1 (-1118) + H3O^1 (-797) -> No product
-At time :  1.4604 ns  Reaction : H^0 (-963) + °OH^0 (-786) -> No product
-At time :  1.5468 ns  Reaction : H^0 (-991) + °OH^0 (-990) -> No product
-At time :  1.5518 ns  Reaction : °OH^0 (-772) + °OH^0 (-776) -> H2O2^0 (-1143)
-At time :  1.6665 ns  Reaction : H^0 (-1016) + °OH^0 (-728) -> No product
-At time :  1.6885 ns  Reaction : e_aq^-1 (-450) + H3O^1 (-629) -> H^0 (-1144)
-At time :  1.7158 ns  Reaction : H^0 (-1024) + °OH^0 (-734) -> No product
-At time :   1.736 ns  Reaction : OH^-1 (-1112) + H3O^1 (-803) -> No product
-At time :   1.781 ns  Reaction : e_aq^-1 (-130) + °OH^0 (-864) -> OH^-1 (-1145)
-At time :  1.7913 ns  Reaction : e_aq^-1 (-118) + °OH^0 (-590) -> OH^-1 (-1146)
-At time :  1.7923 ns  Reaction : H3O^1 (-861) + OH^-1 (-1146) -> No product
-At time :  1.8021 ns  Reaction : e_aq^-1 (-391) + °OH^0 (-646) -> OH^-1 (-1147)
-At time :   1.868 ns  Reaction : e_aq^-1 (-111) + °OH^0 (-862) -> OH^-1 (-1148)
-At time :   1.877 ns  Reaction : e_aq^-1 (-270) + °OH^0 (-804) -> OH^-1 (-1149)
-At time :    2.05 ns  Reaction : °OH^0 (-965) + e_aq^-1 (-276) -> OH^-1 (-1150)
-At time :  2.1254 ns  Reaction : e_aq^-1 (-241) + °OH^0 (-890) -> OH^-1 (-1151)
-At time :  2.1288 ns  Reaction : OH^-1 (-1151) + H3O^1 (-607) -> No product
-At time :  2.1569 ns  Reaction : H2O2^0 (-1143) + e_aq^-1 (-367) -> OH^-1 (-1152) + °OH^0 (-1153)
-At time :  2.2442 ns  Reaction : H3O^1 (-805) + OH^-1 (-1147) -> No product
-At time :  2.3102 ns  Reaction : H3O^1 (-799) + OH^-1 (-1149) -> No product
-At time :  2.4309 ns  Reaction : e_aq^-1 (-311) + °OH^0 (-762) -> OH^-1 (-1154)
-At time :  2.4762 ns  Reaction : H3O^1 (-609) + OH^-1 (-1150) -> No product
-At time :  2.5047 ns  Reaction : H3O^1 (-667) + OH^-1 (-1145) -> No product
-At time :  2.8792 ns  Reaction : OH^-1 (-1152) + H3O^1 (-769) -> No product
-At time :  2.9665 ns  Reaction : °OH^0 (-1122) + °OH^0 (-788) -> H2O2^0 (-1155)
-At time :  3.0882 ns  Reaction : e_aq^-1 (-462) + °OH^0 (-628) -> OH^-1 (-1156)
-At time :  3.1125 ns  Reaction : °OH^0 (-654) + e_aq^-1 (-924) -> OH^-1 (-1157)
-At time :  3.2219 ns  Reaction : °OH^0 (-1001) + °OH^0 (-858) -> H2O2^0 (-1158)
-At time :  3.4327 ns  Reaction : e_aq^-1 (-218) + °OH^0 (-684) -> OH^-1 (-1159)
-At time :  3.6068 ns  Reaction : e_aq^-1 (-377) + °OH^0 (-652) -> OH^-1 (-1160)
-At time :  4.0338 ns  Reaction : e_aq^-1 (-399) + H3O^1 (-783) -> H^0 (-1161)
-At time :  4.1556 ns  Reaction : H3O^1 (-1005) + OH^-1 (-1124) -> No product
-At time :  4.1993 ns  Reaction : e_aq^-1 (-88) + °OH^0 (-594) -> OH^-1 (-1162)
-At time :  4.2865 ns  Reaction : °OH^0 (-1079) + e_aq^-1 (-400) -> OH^-1 (-1163)
-At time :   4.315 ns  Reaction : e_aq^-1 (-474) + H3O^1 (-737) -> H^0 (-1164)
-At time :  4.3391 ns  Reaction : OH^-1 (-1157) + H3O^1 (-795) -> No product
-At time :  4.3509 ns  Reaction : H3O^1 (-653) + OH^-1 (-1160) -> No product
-At time :   4.583 ns  Reaction : e_aq^-1 (-539) + °OH^0 (-708) -> OH^-1 (-1165)
-At time :  4.7352 ns  Reaction : e_aq^-1 (-393) + °OH^0 (-894) -> OH^-1 (-1166)
-At time :  5.2105 ns  Reaction : °OH^0 (-970) + H^0 (-1123) -> No product
-At time :   5.224 ns  Reaction : OH^-1 (-1163) + H3O^1 (-689) -> No product
-At time :  5.3822 ns  Reaction : H^0 (-1043) + e_aq^-1 (-267) -> OH^-1 (-1167) + H_2^0 (-1168)
-At time :  5.5701 ns  Reaction : OH^-1 (-1166) + H3O^1 (-807) -> No product
-At time :   5.641 ns  Reaction : e_aq^-1 (-443) + °OH^0 (-638) -> OH^-1 (-1169)
-At time :  5.6885 ns  Reaction : H3O^1 (-631) + OH^-1 (-1169) -> No product
-At time :  6.4278 ns  Reaction : e_aq^-1 (-517) + °OH^0 (-946) -> OH^-1 (-1170)
-At time :  6.5122 ns  Reaction : OH^-1 (-1165) + H3O^1 (-711) -> No product
-At time :  6.8237 ns  Reaction : e_aq^-1 (-146) + H3O^1 (-871) -> H^0 (-1171)
-At time :  8.8355 ns  Reaction : e_aq^-1 (-533) + °OH^0 (-1008) -> OH^-1 (-1172)
-At time :  8.8883 ns  Reaction : °OH^0 (-682) + °OH^0 (-876) -> H2O2^0 (-1173)
-At time :  9.0155 ns  Reaction : e_aq^-1 (-468) + °OH^0 (-564) -> OH^-1 (-1174)
-At time :  9.0778 ns  Reaction : e_aq^-1 (-125) + H2O2^0 (-1158) -> OH^-1 (-1175) + °OH^0 (-1176)
-At time :  9.7217 ns  Reaction : e_aq^-1 (-172) + °OH^0 (-844) -> OH^-1 (-1177)
-At time :  10.015 ns  Reaction : H3O^1 (-845) + OH^-1 (-1162) -> No product
-At time :  10.409 ns  Reaction : e_aq^-1 (-351) + °OH^0 (-756) -> OH^-1 (-1178)
-At time :  11.442 ns  Reaction : e_aq^-1 (-127) + °OH^0 (-866) -> OH^-1 (-1179)
-At time :  11.603 ns  Reaction : OH^-1 (-1148) + H3O^1 (-673) -> No product
-At time :  11.932 ns  Reaction : H^0 (-977) + °OH^0 (-874) -> No product
-At time :  12.031 ns  Reaction : °OH^0 (-1058) + e_aq^-1 (-945) -> OH^-1 (-1180)
-At time :  12.897 ns  Reaction : °OH^0 (-547) + °OH^0 (-566) -> H2O2^0 (-1181)
-At time :  13.046 ns  Reaction : e_aq^-1 (-192) + H3O^1 (-581) -> H^0 (-1182)
-At time :  13.544 ns  Reaction : H3O^1 (-591) + OH^-1 (-1127) -> No product
-At time :  13.816 ns  Reaction : H2O2^0 (-1081) + e_aq^-1 (-402) -> OH^-1 (-1183) + °OH^0 (-1184)
-At time :  13.996 ns  Reaction : °OH^0 (-1067) + °OH^0 (-592) -> H2O2^0 (-1185)
-At time :  14.609 ns  Reaction : H3O^1 (-765) + OH^-1 (-1183) -> No product
-At time :  14.793 ns  Reaction : e_aq^-1 (-233) + H3O^1 (-813) -> H^0 (-1186)
-At time :  14.997 ns  Reaction : H3O^1 (-1071) + OH^-1 (-1177) -> No product
-At time :  15.128 ns  Reaction : e_aq^-1 (-147) + °OH^0 (-958) -> OH^-1 (-1187)
-At time :  15.992 ns  Reaction : e_aq^-1 (-383) + °OH^0 (-937) -> OH^-1 (-1188)
-At time :  16.366 ns  Reaction : °OH^0 (-698) + °OH^0 (-900) -> H2O2^0 (-1189)
-At time :  16.514 ns  Reaction : e_aq^-1 (-499) + °OH^0 (-919) -> OH^-1 (-1190)
-At time :  17.576 ns  Reaction : H3O^1 (-1040) + e_aq^-1 (-334) -> H^0 (-1191)
-At time :  17.655 ns  Reaction : H3O^1 (-627) + OH^-1 (-1174) -> No product
-At time :  17.941 ns  Reaction : e_aq^-1 (-274) + °OH^0 (-782) -> OH^-1 (-1192)
-At time :  19.045 ns  Reaction : OH^-1 (-1179) + H3O^1 (-873) -> No product
-At time :  19.195 ns  Reaction : °OH^0 (-632) + °OH^0 (-744) -> H2O2^0 (-1193)
-At time :   19.89 ns  Reaction : e_aq^-1 (-472) + °OH^0 (-742) -> OH^-1 (-1194)
-At time :  19.897 ns  Reaction : e_aq^-1 (-136) + °OH^0 (-846) -> OH^-1 (-1195)
-At time :  20.068 ns  Reaction : e_aq^-1 (-224) + °OH^0 (-884) -> OH^-1 (-1196)
-At time :  20.095 ns  Reaction : e_aq^-1 (-134) + H3O^1 (-869) -> H^0 (-1197)
-At time :  20.422 ns  Reaction : °OH^0 (-572) + H^0 (-951) -> No product
-At time :  20.558 ns  Reaction : H3O^1 (-819) + OH^-1 (-1196) -> No product
-At time :  21.715 ns  Reaction : H3O^1 (-595) + OH^-1 (-1180) -> No product
-At time :  21.784 ns  Reaction : °OH^0 (-976) + °OH^0 (-680) -> H2O2^0 (-1198)
-At time :  22.293 ns  Reaction : H^0 (-1182) + °OH^0 (-882) -> No product
-At time :  23.437 ns  Reaction : e_aq^-1 (-175) + H3O^1 (-833) -> H^0 (-1199)
-At time :  24.102 ns  Reaction : e_aq^-1 (-287) + °OH^0 (-800) -> OH^-1 (-1200)
-At time :  25.718 ns  Reaction : e_aq^-1 (-337) + °OH^0 (-642) -> OH^-1 (-1201)
-At time :  26.335 ns  Reaction : H3O^1 (-615) + OH^-1 (-1190) -> No product
-At time :  26.388 ns  Reaction : e_aq^-1 (-226) + °OH^0 (-820) -> OH^-1 (-1202)
-At time :  27.281 ns  Reaction : H3O^1 (-881) + OH^-1 (-1202) -> No product
-At time :  27.406 ns  Reaction : H^0 (-1004) + °OH^0 (-586) -> No product
-At time :  29.769 ns  Reaction : e_aq^-1 (-298) + °OH^0 (-614) -> OH^-1 (-1203)
-At time :  29.928 ns  Reaction : e_aq^-1 (-403) + °OH^0 (-544) -> OH^-1 (-1204)
-At time :  31.852 ns  Reaction : e_aq^-1 (-229) + H^0 (-1199) -> OH^-1 (-1205) + H_2^0 (-1206)
-At time :  32.011 ns  Reaction : e_aq^-1 (-408) + H3O^1 (-643) -> H^0 (-1207)
-At time :  33.511 ns  Reaction : e_aq^-1 (-217) + °OH^0 (-836) -> OH^-1 (-1208)
-At time :  33.551 ns  Reaction : e_aq^-1 (-348) + H3O^1 (-645) -> H^0 (-1209)
-At time :  35.048 ns  Reaction : e_aq^-1 (-155) + °OH^0 (-973) -> OH^-1 (-1210)
-At time :  36.474 ns  Reaction : e_aq^-1 (-451) + H^0 (-1088) -> OH^-1 (-1211) + H_2^0 (-1212)
-At time :  38.215 ns  Reaction : e_aq^-1 (-108) + °OH^0 (-956) -> OH^-1 (-1213)
-At time :  38.717 ns  Reaction : H3O^1 (-659) + OH^-1 (-1200) -> No product
-At time :  42.354 ns  Reaction : OH^-1 (-1205) + H3O^1 (-875) -> No product
-At time :  42.364 ns  Reaction : e_aq^-1 (-197) + °OH^0 (-834) -> OH^-1 (-1214)
-At time :  43.209 ns  Reaction : e_aq^-1 (-338) + °OH^0 (-812) -> OH^-1 (-1215)
-At time :  44.346 ns  Reaction : e_aq^-1 (-390) + °OH^0 (-1035) -> OH^-1 (-1216)
-At time :  45.497 ns  Reaction : H3O^1 (-855) + OH^-1 (-1214) -> No product
-At time :  46.318 ns  Reaction : e_aq^-1 (-417) + H3O^1 (-731) -> H^0 (-1217)
-At time :  47.011 ns  Reaction : e_aq^-1 (-521) + e_aq^-1 (-541) -> OH^-1 (-1218) + OH^-1 (-1219) + H_2^0 (-1220)
-At time :  47.125 ns  Reaction : e_aq^-1 (-439) + H3O^1 (-721) -> H^0 (-1221)
-At time :  49.754 ns  Reaction : °OH^0 (-1032) + H^0 (-1144) -> No product
-At time :  50.186 ns  Reaction : e_aq^-1 (-370) + °OH^0 (-796) -> OH^-1 (-1222)
-At time :  50.753 ns  Reaction : e_aq^-1 (-168) + H3O^1 (-877) -> H^0 (-1223)
-At time :   52.14 ns  Reaction : H^0 (-1137) + °OH^0 (-822) -> No product
-At time :  54.096 ns  Reaction : e_aq^-1 (-419) + H3O^1 (-621) -> H^0 (-1224)
-At time :   58.47 ns  Reaction : °OH^0 (-1153) + H^0 (-1134) -> No product
-At time :  58.971 ns  Reaction : °OH^0 (-692) + °OH^0 (-696) -> H2O2^0 (-1225)
-At time :  59.696 ns  Reaction : °OH^0 (-868) + °OH^0 (-940) -> H2O2^0 (-1226)
-At time :  60.483 ns  Reaction : °OH^0 (-550) + °OH^0 (-806) -> H2O2^0 (-1227)
-At time :  61.074 ns  Reaction : e_aq^-1 (-128) + e_aq^-1 (-165) -> OH^-1 (-1228) + OH^-1 (-1229) + H_2^0 (-1230)
-At time :   63.47 ns  Reaction : e_aq^-1 (-292) + H^0 (-1209) -> OH^-1 (-1231) + H_2^0 (-1232)
-At time :   67.65 ns  Reaction : H3O^1 (-605) + OH^-1 (-1201) -> No product
-At time :  69.861 ns  Reaction : H3O^1 (-611) + OH^-1 (-1188) -> No product
-At time :  72.633 ns  Reaction : H2O2^0 (-1111) + e_aq^-1 (-166) -> OH^-1 (-1233) + °OH^0 (-1234)
-At time :  77.014 ns  Reaction : °OH^0 (-1234) + °OH^0 (-954) -> H2O2^0 (-1235)
-At time :  77.157 ns  Reaction : e_aq^-1 (-252) + H2O2^0 (-1091) -> OH^-1 (-1236) + °OH^0 (-1237)
-At time :  78.633 ns  Reaction : e_aq^-1 (-484) + H^0 (-1191) -> OH^-1 (-1238) + H_2^0 (-1239)
-At time :  80.524 ns  Reaction : e_aq^-1 (-373) + °OH^0 (-610) -> OH^-1 (-1240)
-At time :  86.183 ns  Reaction : H3O^1 (-749) + OH^-1 (-1240) -> No product
-At time :  88.365 ns  Reaction : OH^-1 (-1219) + H3O^1 (-713) -> No product
-At time :  92.559 ns  Reaction : e_aq^-1 (-369) + H^0 (-1221) -> OH^-1 (-1241) + H_2^0 (-1242)
-At time :  93.172 ns  Reaction : H^0 (-1049) + H^0 (-1224) -> H_2^0 (-1243)
-At time :  93.629 ns  Reaction : H3O^1 (-893) + OH^-1 (-1236) -> No product
-At time :  96.883 ns  Reaction : e_aq^-1 (-161) + H3O^1 (-585) -> H^0 (-1244)
-At time :  106.96 ns  Reaction : e_aq^-1 (-375) + H2O2^0 (-1181) -> OH^-1 (-1245) + °OH^0 (-1246)
-At time :  107.24 ns  Reaction : e_aq^-1 (-133) + °OH^0 (-999) -> OH^-1 (-1247)
-At time :  110.26 ns  Reaction : e_aq^-1 (-410) + °OH^0 (-660) -> OH^-1 (-1248)
-At time :  112.82 ns  Reaction : H3O^1 (-571) + OH^-1 (-1156) -> No product
-At time :  118.16 ns  Reaction : OH^-1 (-1195) + H3O^1 (-847) -> No product
-At time :  120.77 ns  Reaction : H^0 (-1022) + H^0 (-1012) -> H_2^0 (-1249)
-At time :  122.03 ns  Reaction : OH^-1 (-1204) + H3O^1 (-761) -> No product
-At time :  134.02 ns  Reaction : e_aq^-1 (-405) + °OH^0 (-624) -> OH^-1 (-1250)
-At time :  136.99 ns  Reaction : H3O^1 (-639) + OH^-1 (-1250) -> No product
-At time :  143.31 ns  Reaction : °OH^0 (-666) + °OH^0 (-913) -> H2O2^0 (-1251)
-At time :  144.61 ns  Reaction : °OH^0 (-686) + °OH^0 (-754) -> H2O2^0 (-1252)
-At time :  148.91 ns  Reaction : H3O^1 (-613) + OH^-1 (-1154) -> No product
-At time :  156.11 ns  Reaction : e_aq^-1 (-137) + °OH^0 (-856) -> OH^-1 (-1253)
-At time :  163.19 ns  Reaction : e_aq^-1 (-411) + e_aq^-1 (-409) -> OH^-1 (-1254) + OH^-1 (-1255) + H_2^0 (-1256)
-At time :  163.63 ns  Reaction : e_aq^-1 (-456) + °OH^0 (-570) -> OH^-1 (-1257)
-At time :  169.55 ns  Reaction : °OH^0 (-850) + H^0 (-1197) -> No product
-At time :  171.54 ns  Reaction : OH^-1 (-1159) + H3O^1 (-901) -> No product
-At time :  173.11 ns  Reaction : H3O^1 (-637) + OH^-1 (-1194) -> No product
-At time :  176.16 ns  Reaction : e_aq^-1 (-361) + H3O^1 (-785) -> H^0 (-1258)
-At time :  187.26 ns  Reaction : OH^-1 (-1248) + H3O^1 (-663) -> No product
-At time :  234.65 ns  Reaction : °OH^0 (-1060) + °OH^0 (-598) -> H2O2^0 (-1259)
-At time :  243.42 ns  Reaction : e_aq^-1 (-176) + H^0 (-1087) -> OH^-1 (-1260) + H_2^0 (-1261)
-At time :  250.84 ns  Reaction : e_aq^-1 (-495) + H2O2^0 (-1099) -> OH^-1 (-1262) + °OH^0 (-1263)
-At time :  261.69 ns  Reaction : °OH^0 (-1034) + °OH^0 (-802) -> H2O2^0 (-1264)
-At time :  276.81 ns  Reaction : e_aq^-1 (-121) + H3O^1 (-843) -> H^0 (-1265)
-At time :   294.1 ns  Reaction : OH^-1 (-1203) + H3O^1 (-815) -> No product
-At time :   323.2 ns  Reaction : e_aq^-1 (-177) + H3O^1 (-1036) -> H^0 (-1266)
-At time :  376.42 ns  Reaction : e_aq^-1 (-420) + H^0 (-993) -> OH^-1 (-1267) + H_2^0 (-1268)
-At time :  377.01 ns  Reaction : OH^-1 (-1211) + H3O^1 (-705) -> No product
-At time :  383.44 ns  Reaction : e_aq^-1 (-490) + °OH^0 (-746) -> OH^-1 (-1269)
-At time :   394.9 ns  Reaction : e_aq^-1 (-231) + °OH^0 (-1041) -> OH^-1 (-1270)
-At time :  402.67 ns  Reaction : H3O^1 (-964) + OH^-1 (-1238) -> No product
-At time :  405.11 ns  Reaction : H^0 (-998) + °OH^0 (-814) -> No product
-At time :  418.84 ns  Reaction : e_aq^-1 (-290) + H3O^1 (-897) -> H^0 (-1271)
-At time :  459.43 ns  Reaction : e_aq^-1 (-93) + °OH^0 (-674) -> OH^-1 (-1272)
-At time :  465.04 ns  Reaction : e_aq^-1 (-151) + H^0 (-955) -> OH^-1 (-1273) + H_2^0 (-1274)
-At time :  476.87 ns  Reaction : H3O^1 (-867) + OH^-1 (-1233) -> No product
-At time :  511.43 ns  Reaction : e_aq^-1 (-502) + °OH^0 (-910) -> OH^-1 (-1275)
-At time :  568.31 ns  Reaction : e_aq^-1 (-467) + H3O^1 (-633) -> H^0 (-1276)
-At time :  656.42 ns  Reaction : e_aq^-1 (-90) + H2O2^0 (-1114) -> OH^-1 (-1277) + °OH^0 (-1278)
-At time :  693.99 ns  Reaction : H^0 (-971) + H^0 (-1244) -> H_2^0 (-1279)
-At time :  743.81 ns  Reaction : e_aq^-1 (-214) + H3O^1 (-579) -> H^0 (-1280)
-At time :  782.57 ns  Reaction : OH^-1 (-1228) + H3O^1 (-891) -> No product
-At time :  814.64 ns  Reaction : e_aq^-1 (-107) + H2O2^0 (-1185) -> OH^-1 (-1281) + °OH^0 (-1282)
-At time :  828.62 ns  Reaction : OH^-1 (-1262) + H3O^1 (-905) -> No product
-At time :  862.07 ns  Reaction : H3O^1 (-1007) + OH^-1 (-1187) -> No product
-At time :  872.77 ns  Reaction : e_aq^-1 (-145) + °OH^0 (-606) -> OH^-1 (-1283)
-At time :  890.74 ns  Reaction : °OH^0 (-724) + H^0 (-1136) -> No product
-At time :  909.67 ns  Reaction : e_aq^-1 (-230) + °OH^0 (-662) -> OH^-1 (-1284)
-At time :  938.71 ns  Reaction : e_aq^-1 (-503) + H3O^1 (-687) -> H^0 (-1285)
-At time :  948.31 ns  Reaction : e_aq^-1 (-105) + °OH^0 (-880) -> OH^-1 (-1286)
-At time :  952.12 ns  Reaction : H3O^1 (-1025) + OH^-1 (-1247) -> No product
-At time :  957.03 ns  Reaction : °OH^0 (-1013) + °OH^0 (-1263) -> H2O2^0 (-1287)
+At time :       2 ps  Reaction : °OH^0 (-1045) + °OH^0 (-970) -> H2O2^0 (-1139)
+At time :       2 ps  Reaction : °OH^0 (-936) + e_aq^-1 (-938) -> OH^-1 (-1140)
+At time :       2 ps  Reaction : °OH^0 (-729) + °OH^0 (-914) -> H2O2^0 (-1141)
+At time :       2 ps  Reaction : OH^-1 (-1140) + H3O^1 (-937) -> No product
+At time :       3 ps  Reaction : H^0 (-1069) + °OH^0 (-1068) -> No product
+At time :       3 ps  Reaction : °OH^0 (-1052) + °OH^0 (-991) -> H2O2^0 (-1142)
+At time :       3 ps  Reaction : e_aq^-1 (-243) + H3O^1 (-949) -> H^0 (-1143)
+At time :       4 ps  Reaction : °OH^0 (-707) + e_aq^-1 (-884) -> OH^-1 (-1144)
+At time :       4 ps  Reaction : H3O^1 (-706) + OH^-1 (-1144) -> No product
+At time :       5 ps  Reaction : °OH^0 (-1111) + e_aq^-1 (-872) -> OH^-1 (-1145)
+At time :       5 ps  Reaction : H3O^1 (-780) + OH^-1 (-1145) -> No product
+At time :       6 ps  Reaction : °OH^0 (-583) + e_aq^-1 (-923) -> OH^-1 (-1146)
+At time :       6 ps  Reaction : H3O^1 (-582) + OH^-1 (-1146) -> No product
+At time :       7 ps  Reaction : H3O^1 (-943) + e_aq^-1 (-947) -> H^0 (-1147)
+At time :       9 ps  Reaction : °OH^0 (-1117) + °OH^0 (-973) -> H2O2^0 (-1148)
+At time :       9 ps  Reaction : e_aq^-1 (-441) + °OH^0 (-549) -> OH^-1 (-1149)
+At time :      11 ps  Reaction : °OH^0 (-1056) + e_aq^-1 (-908) -> OH^-1 (-1150)
+At time :      13 ps  Reaction : H3O^1 (-1085) + OH^-1 (-1150) -> No product
+At time :      15 ps  Reaction : °OH^0 (-1137) + °OH^0 (-999) -> H2O2^0 (-1151)
+At time :      16 ps  Reaction : H3O^1 (-548) + OH^-1 (-1149) -> No product
+At time :      17 ps  Reaction : °OH^0 (-1058) + H^0 (-1059) -> No product
+At time :      17 ps  Reaction : °OH^0 (-547) + °OH^0 (-917) -> H2O2^0 (-1152)
+At time :      18 ps  Reaction : °OH^0 (-647) + H^0 (-1008) -> No product
+At time :      19 ps  Reaction : H3O^1 (-744) + e_aq^-1 (-926) -> H^0 (-1153)
+At time :      20 ps  Reaction : °OH^0 (-1135) + °OH^0 (-751) -> H2O2^0 (-1154)
+At time :      22 ps  Reaction : °OH^0 (-1060) + H^0 (-1061) -> No product
+At time :      25 ps  Reaction : °OH^0 (-719) + e_aq^-1 (-893) -> OH^-1 (-1155)
+At time :      26 ps  Reaction : OH^-1 (-1155) + H3O^1 (-600) -> No product
+At time :      27 ps  Reaction : °OH^0 (-981) + H^0 (-982) -> No product
+At time :      33 ps  Reaction : e_aq^-1 (-488) + °OH^0 (-891) -> OH^-1 (-1156)
+At time :      33 ps  Reaction : H3O^1 (-892) + OH^-1 (-1156) -> No product
+At time :      35 ps  Reaction : °OH^0 (-955) + °OH^0 (-1013) -> H2O2^0 (-1157)
+At time :      35 ps  Reaction : °OH^0 (-1007) + H^0 (-1010) -> No product
+At time :      36 ps  Reaction : °OH^0 (-1065) + e_aq^-1 (-875) -> OH^-1 (-1158)
+At time :      36 ps  Reaction : H3O^1 (-1064) + OH^-1 (-1158) -> No product
+At time :      39 ps  Reaction : °OH^0 (-1035) + H^0 (-1036) -> No product
+At time :      40 ps  Reaction : °OH^0 (-1120) + °OH^0 (-819) -> H2O2^0 (-1159)
+At time :      41 ps  Reaction : °OH^0 (-601) + °OH^0 (-841) -> H2O2^0 (-1160)
+At time :      42 ps  Reaction : °OH^0 (-1048) + H^0 (-1049) -> No product
+At time :      43 ps  Reaction : °OH^0 (-783) + H^0 (-1016) -> No product
+At time :      47 ps  Reaction : °OH^0 (-978) + e_aq^-1 (-980) -> OH^-1 (-1161)
+At time :      47 ps  Reaction : H3O^1 (-862) + e_aq^-1 (-863) -> H^0 (-1162)
+At time :      47 ps  Reaction : H3O^1 (-979) + OH^-1 (-1161) -> No product
+At time :      55 ps  Reaction : H^0 (-1112) + °OH^0 (-793) -> No product
+At time :  65.085 ps  Reaction : °OH^0 (-565) + °OH^0 (-971) -> H2O2^0 (-1163)
+At time :  66.085 ps  Reaction : °OH^0 (-1070) + °OH^0 (-901) -> H2O2^0 (-1164)
+At time :  67.085 ps  Reaction : e_aq^-1 (-482) + H3O^1 (-889) -> H^0 (-1165)
+At time :  91.234 ps  Reaction : °OH^0 (-1041) + e_aq^-1 (-929) -> OH^-1 (-1166)
+At time :  96.234 ps  Reaction : H^0 (-1138) + °OH^0 (-927) -> No product
+At time :  100.23 ps  Reaction : °OH^0 (-1093) + °OH^0 (-575) -> H2O2^0 (-1167)
+At time :  100.23 ps  Reaction : H^0 (-1053) + H^0 (-992) -> H_2^0 (-1168)
+At time :  105.23 ps  Reaction : e_aq^-1 (-310) + °OH^0 (-765) -> OH^-1 (-1169)
+At time :  119.23 ps  Reaction : H^0 (-1047) + °OH^0 (-655) -> No product
+At time :  145.61 ps  Reaction : e_aq^-1 (-220) + °OH^0 (-801) -> OH^-1 (-1170)
+At time :  146.61 ps  Reaction : °OH^0 (-787) + e_aq^-1 (-959) -> OH^-1 (-1171)
+At time :  151.61 ps  Reaction : H^0 (-1094) + °OH^0 (-633) -> No product
+At time :  153.61 ps  Reaction : °OH^0 (-1081) + °OH^0 (-737) -> H2O2^0 (-1172)
+At time :  154.61 ps  Reaction : °OH^0 (-942) + e_aq^-1 (-950) -> OH^-1 (-1173)
+At time :     178 ps  Reaction : H^0 (-1051) + H^0 (-1082) -> H_2^0 (-1174)
+At time :  191.51 ps  Reaction : OH^-1 (-1166) + H3O^1 (-928) -> No product
+At time :  201.51 ps  Reaction : H3O^1 (-656) + e_aq^-1 (-977) -> H^0 (-1175)
+At time :  247.86 ps  Reaction : e_aq^-1 (-545) + H3O^1 (-702) -> H^0 (-1176)
+At time :  287.05 ps  Reaction : °OH^0 (-1133) + °OH^0 (-699) -> H2O2^0 (-1177)
+At time :  295.37 ps  Reaction : °OH^0 (-1095) + °OH^0 (-767) -> H2O2^0 (-1178)
+At time :  310.39 ps  Reaction : e_aq^-1 (-911) + e_aq^-1 (-920) -> OH^-1 (-1179) + OH^-1 (-1180) + H_2^0 (-1181)
+At time :  317.54 ps  Reaction : OH^-1 (-1180) + H3O^1 (-748) -> No product
+At time :  344.65 ps  Reaction : °OH^0 (-649) + °OH^0 (-1011) -> H2O2^0 (-1182)
+At time :   354.7 ps  Reaction : °OH^0 (-966) + e_aq^-1 (-968) -> OH^-1 (-1183)
+At time :  396.59 ps  Reaction : °OH^0 (-1088) + °OH^0 (-759) -> H2O2^0 (-1184)
+At time :     409 ps  Reaction : °OH^0 (-1023) + H^0 (-1024) -> No product
+At time :  416.67 ps  Reaction : e_aq^-1 (-451) + °OH^0 (-1076) -> OH^-1 (-1185)
+At time :  417.67 ps  Reaction : H^0 (-1143) + e_aq^-1 (-944) -> OH^-1 (-1186) + H_2^0 (-1187)
+At time :  451.92 ps  Reaction : H3O^1 (-904) + OH^-1 (-1185) -> No product
+At time :  473.16 ps  Reaction : e_aq^-1 (-79) + °OH^0 (-1029) -> OH^-1 (-1188)
+At time :  487.31 ps  Reaction : °OH^0 (-561) + °OH^0 (-771) -> H2O2^0 (-1189)
+At time :  500.31 ps  Reaction : e_aq^-1 (-215) + e_aq^-1 (-869) -> OH^-1 (-1190) + OH^-1 (-1191) + H_2^0 (-1192)
+At time :  532.93 ps  Reaction : H^0 (-994) + H^0 (-1153) -> H_2^0 (-1193)
+At time :  625.58 ps  Reaction : °OH^0 (-773) + e_aq^-1 (-953) -> OH^-1 (-1194)
+At time :  626.58 ps  Reaction : °OH^0 (-1019) + H^0 (-1022) -> No product
+At time :  627.58 ps  Reaction : H3O^1 (-952) + OH^-1 (-1194) -> No product
+At time :  651.87 ps  Reaction : °OH^0 (-1131) + e_aq^-1 (-477) -> OH^-1 (-1195)
+At time :  652.87 ps  Reaction : e_aq^-1 (-111) + °OH^0 (-1025) -> OH^-1 (-1196)
+At time :  669.04 ps  Reaction : °OH^0 (-639) + °OH^0 (-679) -> H2O2^0 (-1197)
+At time :  670.04 ps  Reaction : e_aq^-1 (-536) + °OH^0 (-609) -> OH^-1 (-1198)
+At time :  706.95 ps  Reaction : °OH^0 (-1109) + °OH^0 (-791) -> H2O2^0 (-1199)
+At time :  732.23 ps  Reaction : °OH^0 (-739) + °OH^0 (-747) -> H2O2^0 (-1200)
+At time :  742.57 ps  Reaction : °OH^0 (-823) + °OH^0 (-1027) -> H2O2^0 (-1201)
+At time :  771.31 ps  Reaction : °OH^0 (-1090) + e_aq^-1 (-335) -> OH^-1 (-1202)
+At time :   846.7 ps  Reaction : H3O^1 (-856) + OH^-1 (-1202) -> No product
+At time :  857.02 ps  Reaction : °OH^0 (-627) + H^0 (-1000) -> No product
+At time :   894.2 ps  Reaction : °OH^0 (-587) + °OH^0 (-733) -> H2O2^0 (-1203)
+At time :   906.9 ps  Reaction : H^0 (-1147) + °OH^0 (-951) -> No product
+At time :  926.66 ps  Reaction : °OH^0 (-705) + °OH^0 (-709) -> H2O2^0 (-1204)
+At time :  929.74 ps  Reaction : H3O^1 (-1083) + OH^-1 (-1179) -> No product
+At time :  943.85 ps  Reaction : °OH^0 (-1031) + H^0 (-1032) -> No product
+At time :  945.85 ps  Reaction : °OH^0 (-1050) + °OH^0 (-741) -> H2O2^0 (-1205)
+At time :  996.42 ps  Reaction : °OH^0 (-886) + °OH^0 (-887) -> H2O2^0 (-1206)
+At time :  996.42 ps  Reaction : °OH^0 (-876) + e_aq^-1 (-878) -> OH^-1 (-1207)
+At time :  1.0269 ns  Reaction : e_aq^-1 (-333) + H3O^1 (-762) -> H^0 (-1208)
+At time :  1.0672 ns  Reaction : H^0 (-1102) + °OH^0 (-643) -> No product
+At time :  1.0784 ns  Reaction : e_aq^-1 (-410) + H3O^1 (-616) -> H^0 (-1209)
+At time :  1.0997 ns  Reaction : OH^-1 (-1196) + H3O^1 (-814) -> No product
+At time :  1.1139 ns  Reaction : e_aq^-1 (-123) + °OH^0 (-1114) -> OH^-1 (-1210)
+At time :  1.1177 ns  Reaction : e_aq^-1 (-139) + H3O^1 (-564) -> H^0 (-1211)
+At time :  1.1277 ns  Reaction : °OH^0 (-849) + °OH^0 (-983) -> H2O2^0 (-1212)
+At time :  1.1428 ns  Reaction : H3O^1 (-1113) + OH^-1 (-1170) -> No product
+At time :  1.1507 ns  Reaction : e_aq^-1 (-469) + H3O^1 (-578) -> H^0 (-1213)
+At time :  1.2026 ns  Reaction : OH^-1 (-1207) + H3O^1 (-792) -> No product
+At time :  1.2277 ns  Reaction : °OH^0 (-1062) + °OH^0 (-775) -> H2O2^0 (-1214)
+At time :  1.2638 ns  Reaction : e_aq^-1 (-403) + °OH^0 (-921) -> OH^-1 (-1215)
+At time :  1.2648 ns  Reaction : H3O^1 (-746) + OH^-1 (-1215) -> No product
+At time :  1.3249 ns  Reaction : e_aq^-1 (-428) + H2O2^0 (-1154) -> OH^-1 (-1216) + °OH^0 (-1217)
+At time :  1.3675 ns  Reaction : H3O^1 (-740) + OH^-1 (-1216) -> No product
+At time :  1.3695 ns  Reaction : OH^-1 (-1191) + H3O^1 (-644) -> No product
+At time :  1.3849 ns  Reaction : e_aq^-1 (-271) + °OH^0 (-641) -> OH^-1 (-1218)
+At time :  1.4359 ns  Reaction : e_aq^-1 (-276) + H3O^1 (-678) -> H^0 (-1219)
+At time :   1.534 ns  Reaction : °OH^0 (-667) + °OH^0 (-813) -> H2O2^0 (-1220)
+At time :  1.5542 ns  Reaction : °OH^0 (-781) + °OH^0 (-795) -> H2O2^0 (-1221)
+At time :   1.606 ns  Reaction : H^0 (-1063) + H^0 (-1006) -> H_2^0 (-1222)
+At time :  1.6406 ns  Reaction : H3O^1 (-1097) + OH^-1 (-1186) -> No product
+At time :  1.6406 ns  Reaction : e_aq^-1 (-77) + H^0 (-1038) -> OH^-1 (-1223) + H_2^0 (-1224)
+At time :  1.7175 ns  Reaction : °OH^0 (-1044) + H^0 (-1026) -> No product
+At time :  1.7749 ns  Reaction : H^0 (-1130) + °OH^0 (-723) -> No product
+At time :  1.7921 ns  Reaction : °OH^0 (-665) + °OH^0 (-815) -> H2O2^0 (-1225)
+At time :  1.9571 ns  Reaction : °OH^0 (-1072) + °OH^0 (-717) -> H2O2^0 (-1226)
+At time :  1.9591 ns  Reaction : e_aq^-1 (-147) + °OH^0 (-671) -> OH^-1 (-1227)
+At time :  2.1043 ns  Reaction : °OH^0 (-1098) + e_aq^-1 (-252) -> OH^-1 (-1228)
+At time :  2.1487 ns  Reaction : e_aq^-1 (-101) + °OH^0 (-661) -> OH^-1 (-1229)
+At time :  2.1692 ns  Reaction : e_aq^-1 (-125) + °OH^0 (-659) -> OH^-1 (-1230)
+At time :  2.2693 ns  Reaction : e_aq^-1 (-272) + H2O2^0 (-1197) -> OH^-1 (-1231) + °OH^0 (-1232)
+At time :  2.3175 ns  Reaction : H3O^1 (-976) + OH^-1 (-1188) -> No product
+At time :  2.3437 ns  Reaction : OH^-1 (-1229) + H3O^1 (-662) -> No product
+At time :  2.3514 ns  Reaction : e_aq^-1 (-143) + H3O^1 (-664) -> H^0 (-1233)
+At time :  2.5141 ns  Reaction : e_aq^-1 (-248) + °OH^0 (-779) -> OH^-1 (-1234)
+At time :  2.5151 ns  Reaction : H^0 (-1057) + °OH^0 (-599) -> No product
+At time :  2.5524 ns  Reaction : e_aq^-1 (-497) + °OH^0 (-985) -> OH^-1 (-1235)
+At time :  2.6462 ns  Reaction : °OH^0 (-909) + °OH^0 (-913) -> H2O2^0 (-1236)
+At time :  2.6689 ns  Reaction : e_aq^-1 (-282) + °OH^0 (-769) -> OH^-1 (-1237)
+At time :  2.8579 ns  Reaction : °OH^0 (-974) + °OH^0 (-1033) -> H2O2^0 (-1238)
+At time :  2.9225 ns  Reaction : H3O^1 (-642) + OH^-1 (-1234) -> No product
+At time :  3.0022 ns  Reaction : e_aq^-1 (-453) + °OH^0 (-753) -> OH^-1 (-1239)
+At time :  3.0174 ns  Reaction : e_aq^-1 (-510) + °OH^0 (-847) -> OH^-1 (-1240)
+At time :  3.0348 ns  Reaction : H^0 (-990) + H^0 (-996) -> H_2^0 (-1241)
+At time :  3.0476 ns  Reaction : e_aq^-1 (-113) + °OH^0 (-653) -> OH^-1 (-1242)
+At time :  3.1461 ns  Reaction : °OH^0 (-1100) + °OH^0 (-777) -> H2O2^0 (-1243)
+At time :  3.3927 ns  Reaction : H3O^1 (-572) + OH^-1 (-1231) -> No product
+At time :  3.4345 ns  Reaction : e_aq^-1 (-191) + °OH^0 (-870) -> OH^-1 (-1244)
+At time :  3.4475 ns  Reaction : H3O^1 (-592) + OH^-1 (-1242) -> No product
+At time :  3.5063 ns  Reaction : e_aq^-1 (-87) + H3O^1 (-820) -> H^0 (-1245)
+At time :  3.5237 ns  Reaction : e_aq^-1 (-400) + °OH^0 (-743) -> OH^-1 (-1246)
+At time :  3.6333 ns  Reaction : e_aq^-1 (-142) + H3O^1 (-824) -> H^0 (-1247)
+At time :  3.7023 ns  Reaction : OH^-1 (-1218) + H3O^1 (-946) -> No product
+At time :   3.712 ns  Reaction : e_aq^-1 (-306) + H3O^1 (-632) -> H^0 (-1248)
+At time :  3.8272 ns  Reaction : °OH^0 (-1084) + °OH^0 (-852) -> H2O2^0 (-1249)
+At time :  4.3217 ns  Reaction : H3O^1 (-790) + OH^-1 (-1210) -> No product
+At time :  4.3926 ns  Reaction : °OH^0 (-948) + H^0 (-1004) -> No product
+At time :  4.5442 ns  Reaction : e_aq^-1 (-466) + H3O^1 (-754) -> H^0 (-1250)
+At time :  4.7974 ns  Reaction : °OH^0 (-1115) + °OH^0 (-657) -> H2O2^0 (-1251)
+At time :  5.0125 ns  Reaction : e_aq^-1 (-419) + H3O^1 (-728) -> H^0 (-1252)
+At time :  5.0205 ns  Reaction : °OH^0 (-761) + e_aq^-1 (-866) -> OH^-1 (-1253)
+At time :  5.1073 ns  Reaction : °OH^0 (-1092) + e_aq^-1 (-356) -> OH^-1 (-1254)
+At time :  5.1583 ns  Reaction : e_aq^-1 (-348) + H3O^1 (-580) -> H^0 (-1255)
+At time :  5.2716 ns  Reaction : e_aq^-1 (-332) + H3O^1 (-734) -> H^0 (-1256)
+At time :  5.3012 ns  Reaction : °OH^0 (-839) + e_aq^-1 (-890) -> OH^-1 (-1257)
+At time :   5.436 ns  Reaction : °OH^0 (-1086) + °OH^0 (-903) -> H2O2^0 (-1258)
+At time :   5.437 ns  Reaction : e_aq^-1 (-398) + H3O^1 (-742) -> H^0 (-1259)
+At time :  5.4701 ns  Reaction : e_aq^-1 (-190) + H3O^1 (-874) -> H^0 (-1260)
+At time :  5.7032 ns  Reaction : OH^-1 (-1190) + H3O^1 (-868) -> No product
+At time :  5.9517 ns  Reaction : e_aq^-1 (-89) + H3O^1 (-658) -> H^0 (-1261)
+At time :  6.3202 ns  Reaction : e_aq^-1 (-304) + °OH^0 (-635) -> OH^-1 (-1262)
+At time :  6.4559 ns  Reaction : e_aq^-1 (-407) + H^0 (-1136) -> OH^-1 (-1263) + H_2^0 (-1264)
+At time :  6.4902 ns  Reaction : °OH^0 (-651) + °OH^0 (-797) -> H2O2^0 (-1265)
+At time :  6.6703 ns  Reaction : e_aq^-1 (-91) + °OH^0 (-1021) -> OH^-1 (-1266)
+At time :  6.7676 ns  Reaction : e_aq^-1 (-460) + °OH^0 (-597) -> OH^-1 (-1267)
+At time :  6.8773 ns  Reaction : H^0 (-1252) + H^0 (-1259) -> H_2^0 (-1268)
+At time :  7.0341 ns  Reaction : e_aq^-1 (-423) + °OH^0 (-731) -> OH^-1 (-1269)
+At time :  7.1601 ns  Reaction : H3O^1 (-618) + OH^-1 (-1267) -> No product
+At time :  7.7003 ns  Reaction : e_aq^-1 (-80) + °OH^0 (-975) -> OH^-1 (-1270)
+At time :   7.838 ns  Reaction : H3O^1 (-760) + OH^-1 (-1169) -> No product
+At time :  8.0804 ns  Reaction : e_aq^-1 (-223) + °OH^0 (-675) -> OH^-1 (-1271)
+At time :  8.3918 ns  Reaction : e_aq^-1 (-274) + H3O^1 (-802) -> H^0 (-1272)
+At time :  8.5278 ns  Reaction : H3O^1 (-750) + OH^-1 (-1269) -> No product
+At time :  8.5569 ns  Reaction : °OH^0 (-916) + °OH^0 (-918) -> H2O2^0 (-1273)
+At time :  8.6866 ns  Reaction : H3O^1 (-808) + OH^-1 (-1183) -> No product
+At time :  9.5123 ns  Reaction : e_aq^-1 (-337) + H3O^1 (-865) -> H^0 (-1274)
+At time :   9.548 ns  Reaction : e_aq^-1 (-145) + H3O^1 (-674) -> H^0 (-1275)
+At time :  9.6316 ns  Reaction : H^0 (-1108) + °OH^0 (-645) -> No product
+At time :  10.293 ns  Reaction : °OH^0 (-591) + °OH^0 (-789) -> H2O2^0 (-1276)
+At time :   10.42 ns  Reaction : OH^-1 (-1171) + H3O^1 (-877) -> No product
+At time :  10.447 ns  Reaction : H^0 (-1126) + °OH^0 (-1125) -> No product
+At time :  10.468 ns  Reaction : e_aq^-1 (-137) + °OH^0 (-825) -> OH^-1 (-1277)
+At time :  11.101 ns  Reaction : H3O^1 (-652) + OH^-1 (-1270) -> No product
+At time :  11.115 ns  Reaction : e_aq^-1 (-458) + H3O^1 (-752) -> H^0 (-1278)
+At time :  11.199 ns  Reaction : e_aq^-1 (-259) + e_aq^-1 (-268) -> OH^-1 (-1279) + OH^-1 (-1280) + H_2^0 (-1281)
+At time :  11.309 ns  Reaction : OH^-1 (-1253) + H3O^1 (-832) -> No product
+At time :  11.912 ns  Reaction : e_aq^-1 (-144) + °OH^0 (-963) -> OH^-1 (-1282)
+At time :  12.207 ns  Reaction : °OH^0 (-725) + °OH^0 (-902) -> H2O2^0 (-1283)
+At time :  12.285 ns  Reaction : e_aq^-1 (-153) + H3O^1 (-830) -> H^0 (-1284)
+At time :  12.456 ns  Reaction : °OH^0 (-681) + °OH^0 (-831) -> H2O2^0 (-1285)
+At time :   12.69 ns  Reaction : e_aq^-1 (-399) + °OH^0 (-585) -> OH^-1 (-1286)
+At time :  12.926 ns  Reaction : H3O^1 (-1103) + OH^-1 (-1228) -> No product
+At time :  13.486 ns  Reaction : H3O^1 (-550) + OH^-1 (-1262) -> No product
+At time :   14.46 ns  Reaction : e_aq^-1 (-288) + °OH^0 (-1001) -> OH^-1 (-1287)
+At time :  15.409 ns  Reaction : H^0 (-1132) + H^0 (-1071) -> H_2^0 (-1288)
+At time :  15.427 ns  Reaction : OH^-1 (-1277) + H3O^1 (-871) -> No product
+At time :  16.827 ns  Reaction : e_aq^-1 (-519) + H3O^1 (-710) -> H^0 (-1289)
+At time :  17.001 ns  Reaction : e_aq^-1 (-402) + H2O2^0 (-1249) -> OH^-1 (-1290) + °OH^0 (-1291)
+At time :  17.294 ns  Reaction : H2O2^0 (-1221) + e_aq^-1 (-962) -> OH^-1 (-1292) + °OH^0 (-1293)
+At time :  17.528 ns  Reaction : e_aq^-1 (-82) + H2O2^0 (-1220) -> OH^-1 (-1294) + °OH^0 (-1295)
+At time :  17.533 ns  Reaction : e_aq^-1 (-480) + °OH^0 (-897) -> OH^-1 (-1296)
+At time :  17.683 ns  Reaction : e_aq^-1 (-98) + H^0 (-1116) -> OH^-1 (-1297) + H_2^0 (-1298)
+At time :  17.895 ns  Reaction : H3O^1 (-584) + OH^-1 (-1246) -> No product
+At time :   18.37 ns  Reaction : e_aq^-1 (-299) + H^0 (-1162) -> OH^-1 (-1299) + H_2^0 (-1300)
+At time :  19.013 ns  Reaction : H3O^1 (-570) + OH^-1 (-1271) -> No product
+At time :  19.791 ns  Reaction : e_aq^-1 (-216) + e_aq^-1 (-965) -> OH^-1 (-1301) + OH^-1 (-1302) + H_2^0 (-1303)
+At time :  19.981 ns  Reaction : H3O^1 (-1119) + OH^-1 (-1294) -> No product
+At time :  20.056 ns  Reaction : e_aq^-1 (-455) + °OH^0 (-924) -> OH^-1 (-1304)
+At time :  20.632 ns  Reaction : e_aq^-1 (-116) + °OH^0 (-1232) -> OH^-1 (-1305)
+At time :  21.032 ns  Reaction : H^0 (-1030) + °OH^0 (-1037) -> No product
+At time :  22.077 ns  Reaction : H^0 (-1096) + e_aq^-1 (-345) -> OH^-1 (-1306) + H_2^0 (-1307)
+At time :  23.348 ns  Reaction : H3O^1 (-828) + OH^-1 (-1282) -> No product
+At time :  23.572 ns  Reaction : e_aq^-1 (-131) + H2O2^0 (-1159) -> OH^-1 (-1308) + °OH^0 (-1309)
+At time :  23.575 ns  Reaction : H3O^1 (-552) + OH^-1 (-1239) -> No product
+At time :  24.089 ns  Reaction : °OH^0 (-593) + °OH^0 (-821) -> H2O2^0 (-1310)
+At time :  24.167 ns  Reaction : e_aq^-1 (-434) + °OH^0 (-835) -> OH^-1 (-1311)
+At time :  25.294 ns  Reaction : H3O^1 (-562) + OH^-1 (-1292) -> No product
+At time :  25.919 ns  Reaction : OH^-1 (-1230) + H3O^1 (-668) -> No product
+At time :  26.032 ns  Reaction : e_aq^-1 (-354) + °OH^0 (-861) -> OH^-1 (-1312)
+At time :  26.563 ns  Reaction : H^0 (-1247) + H^0 (-1034) -> H_2^0 (-1313)
+At time :  26.567 ns  Reaction : °OH^0 (-1217) + e_aq^-1 (-854) -> OH^-1 (-1314)
+At time :  27.303 ns  Reaction : e_aq^-1 (-149) + H2O2^0 (-1214) -> OH^-1 (-1315) + °OH^0 (-1316)
+At time :  28.242 ns  Reaction : OH^-1 (-1302) + H3O^1 (-961) -> No product
+At time :  29.813 ns  Reaction : e_aq^-1 (-446) + °OH^0 (-1291) -> OH^-1 (-1317)
+At time :  30.126 ns  Reaction : e_aq^-1 (-444) + H3O^1 (-614) -> H^0 (-1318)
+At time :  30.226 ns  Reaction : e_aq^-1 (-395) + H3O^1 (-724) -> H^0 (-1319)
+At time :  30.382 ns  Reaction : H^0 (-1318) + °OH^0 (-623) -> No product
+At time :  31.082 ns  Reaction : OH^-1 (-1280) + H3O^1 (-796) -> No product
+At time :  31.276 ns  Reaction : OH^-1 (-1266) + H3O^1 (-804) -> No product
+At time :  33.133 ns  Reaction : H3O^1 (-560) + OH^-1 (-1227) -> No product
+At time :  35.268 ns  Reaction : e_aq^-1 (-309) + °OH^0 (-934) -> OH^-1 (-1320)
+At time :  37.909 ns  Reaction : H3O^1 (-606) + OH^-1 (-1198) -> No product
+At time :   38.32 ns  Reaction : e_aq^-1 (-346) + °OH^0 (-631) -> OH^-1 (-1321)
+At time :  40.321 ns  Reaction : H3O^1 (-836) + OH^-1 (-1195) -> No product
+At time :  41.753 ns  Reaction : H3O^1 (-568) + OH^-1 (-1308) -> No product
+At time :  41.946 ns  Reaction : e_aq^-1 (-456) + °OH^0 (-997) -> OH^-1 (-1322)
+At time :  46.688 ns  Reaction : e_aq^-1 (-189) + H^0 (-1275) -> OH^-1 (-1323) + H_2^0 (-1324)
+At time :   47.16 ns  Reaction : e_aq^-1 (-405) + H^0 (-1209) -> OH^-1 (-1325) + H_2^0 (-1326)
+At time :  48.904 ns  Reaction : e_aq^-1 (-502) + °OH^0 (-858) -> OH^-1 (-1327)
+At time :  49.212 ns  Reaction : H3O^1 (-554) + OH^-1 (-1299) -> No product
+At time :  50.159 ns  Reaction : e_aq^-1 (-133) + °OH^0 (-673) -> OH^-1 (-1328)
+At time :  51.522 ns  Reaction : e_aq^-1 (-178) + °OH^0 (-589) -> OH^-1 (-1329)
+At time :  51.752 ns  Reaction : e_aq^-1 (-108) + °OH^0 (-1309) -> OH^-1 (-1330)
+At time :  51.795 ns  Reaction : OH^-1 (-1290) + H3O^1 (-732) -> No product
+At time :  52.036 ns  Reaction : e_aq^-1 (-941) + °OH^0 (-1005) -> OH^-1 (-1331)
+At time :  53.139 ns  Reaction : OH^-1 (-1320) + H3O^1 (-766) -> No product
+At time :  57.052 ns  Reaction : e_aq^-1 (-504) + H3O^1 (-716) -> H^0 (-1332)
+At time :  63.664 ns  Reaction : e_aq^-1 (-311) + H^0 (-1219) -> OH^-1 (-1333) + H_2^0 (-1334)
+At time :  63.739 ns  Reaction : e_aq^-1 (-193) + H3O^1 (-800) -> H^0 (-1335)
+At time :  67.428 ns  Reaction : H3O^1 (-598) + OH^-1 (-1322) -> No product
+At time :  68.344 ns  Reaction : e_aq^-1 (-155) + H3O^1 (-672) -> H^0 (-1336)
+At time :  69.741 ns  Reaction : H3O^1 (-622) + OH^-1 (-1315) -> No product
+At time :  69.903 ns  Reaction : e_aq^-1 (-474) + °OH^0 (-615) -> OH^-1 (-1337)
+At time :  71.174 ns  Reaction : H3O^1 (-638) + OH^-1 (-1305) -> No product
+At time :  76.882 ns  Reaction : H3O^1 (-556) + OH^-1 (-1173) -> No product
+At time :  79.151 ns  Reaction : H^0 (-1335) + H^0 (-1012) -> H_2^0 (-1338)
+At time :  79.682 ns  Reaction : e_aq^-1 (-197) + °OH^0 (-1003) -> OH^-1 (-1339)
+At time :  85.737 ns  Reaction : °OH^0 (-811) + H^0 (-1175) -> No product
+At time :  96.433 ns  Reaction : H2O2^0 (-1226) + e_aq^-1 (-899) -> OH^-1 (-1340) + °OH^0 (-1341)
+At time :  96.657 ns  Reaction : e_aq^-1 (-535) + H3O^1 (-883) -> H^0 (-1342)
+At time :  97.555 ns  Reaction : H3O^1 (-636) + OH^-1 (-1244) -> No product
+At time :  106.53 ns  Reaction : °OH^0 (-617) + °OH^0 (-625) -> H2O2^0 (-1343)
+At time :  112.33 ns  Reaction : e_aq^-1 (-351) + H^0 (-1256) -> OH^-1 (-1344) + H_2^0 (-1345)
+At time :  122.48 ns  Reaction : e_aq^-1 (-420) + °OH^0 (-573) -> OH^-1 (-1346)
+At time :  126.33 ns  Reaction : e_aq^-1 (-467) + H3O^1 (-692) -> H^0 (-1347)
+At time :  144.55 ns  Reaction : H3O^1 (-964) + OH^-1 (-1306) -> No product
+At time :  144.84 ns  Reaction : H3O^1 (-660) + OH^-1 (-1237) -> No product
+At time :  145.86 ns  Reaction : °OH^0 (-559) + °OH^0 (-677) -> H2O2^0 (-1348)
+At time :  161.45 ns  Reaction : H3O^1 (-768) + OH^-1 (-1297) -> No product
+At time :  162.59 ns  Reaction : H3O^1 (-586) + OH^-1 (-1296) -> No product
+At time :  168.24 ns  Reaction : H^0 (-1055) + e_aq^-1 (-242) -> OH^-1 (-1349) + H_2^0 (-1350)
+At time :  178.95 ns  Reaction : °OH^0 (-1129) + °OH^0 (-837) -> H2O2^0 (-1351)
+At time :  181.99 ns  Reaction : e_aq^-1 (-349) + °OH^0 (-817) -> OH^-1 (-1352)
+At time :  186.37 ns  Reaction : OH^-1 (-1329) + H3O^1 (-798) -> No product
+At time :  197.93 ns  Reaction : °OH^0 (-1079) + e_aq^-1 (-327) -> OH^-1 (-1353)
+At time :  205.64 ns  Reaction : e_aq^-1 (-436) + °OH^0 (-757) -> OH^-1 (-1354)
+At time :  222.85 ns  Reaction : e_aq^-1 (-489) + °OH^0 (-721) -> OH^-1 (-1355)
+At time :  223.61 ns  Reaction : °OH^0 (-833) + °OH^0 (-906) -> H2O2^0 (-1356)
+At time :  265.56 ns  Reaction : e_aq^-1 (-301) + e_aq^-1 (-411) -> OH^-1 (-1357) + OH^-1 (-1358) + H_2^0 (-1359)
+At time :  266.71 ns  Reaction : H^0 (-1067) + H^0 (-1020) -> H_2^0 (-1360)
+At time :  270.41 ns  Reaction : H3O^1 (-646) + OH^-1 (-1339) -> No product
+At time :  275.74 ns  Reaction : OH^-1 (-1263) + H3O^1 (-838) -> No product
+At time :  282.13 ns  Reaction : OH^-1 (-1358) + H3O^1 (-919) -> No product
+At time :  300.33 ns  Reaction : e_aq^-1 (-183) + °OH^0 (-1009) -> OH^-1 (-1361)
+At time :  322.45 ns  Reaction : °OH^0 (-1104) + °OH^0 (-669) -> H2O2^0 (-1362)
+At time :  344.75 ns  Reaction : °OH^0 (-1054) + e_aq^-1 (-336) -> OH^-1 (-1363)
+At time :  348.45 ns  Reaction : °OH^0 (-805) + °OH^0 (-827) -> H2O2^0 (-1364)
+At time :  357.66 ns  Reaction : e_aq^-1 (-424) + °OH^0 (-551) -> OH^-1 (-1365)
+At time :  375.14 ns  Reaction : H3O^1 (-730) + OH^-1 (-1323) -> No product
+At time :  439.44 ns  Reaction : OH^-1 (-1353) + H3O^1 (-940) -> No product
+At time :  496.25 ns  Reaction : OH^-1 (-1312) + H3O^1 (-788) -> No product
+At time :  557.56 ns  Reaction : H3O^1 (-700) + OH^-1 (-1254) -> No product
+At time :  562.94 ns  Reaction : °OH^0 (-1316) + °OH^0 (-867) -> H2O2^0 (-1366)
+At time :  657.62 ns  Reaction : H3O^1 (-602) + OH^-1 (-1257) -> No product
+At time :  756.17 ns  Reaction : e_aq^-1 (-289) + H3O^1 (-1123) -> H^0 (-1367)
+At time :  940.72 ns  Reaction : H^0 (-1211) + e_aq^-1 (-298) -> OH^-1 (-1368) + H_2^0 (-1369)
+At time :  998.13 ns  Reaction : H3O^1 (-608) + OH^-1 (-1357) -> No product
 *** G4Scheduler ends at time : 1 us 
 ___________________________________
  Run terminated.
 Run Summary
   Number of events processed : 1
-  User=41.870000s Real=41.968469s Sys=0.000000s
+  User=38.300000s Real=39.825033s Sys=0.010000s
 G4 kernel has come to Quit state.
 Deleting G4Run (id:0) 
-UserDetectorConstruction deleted 0x186c150
-UserPhysicsList deleted 0x186cd48
-UserActionInitialization deleted 0x18e24c0
+UserDetectorConstruction deleted 0x1e71e70
+UserPhysicsList deleted 0x1e72a68
+UserActionInitialization deleted 0x1ee4430
 UserWorkerInitialization deleted 0
 UserWorkerThreadInitialization deleted 0
 UserRunAction deleted.
@@ -876,26 +940,26 @@ G4SDManager deleted.
 EventManager deleted.
 Units table cleared.
 TransportationManager deleted.
-Total navigation history collections cleaned: 1630
+Total navigation history collections cleaned: 1759
 G4RNGHelper object is deleted.
 ================== Deleting memory pools ===================
-Pool ID '20G4NavigationLevelRep', size : 1.32 MB
+Pool ID '20G4NavigationLevelRep', size : 1.42 MB
 Pool ID '19G4ElectronOccupancy', size : 0.000961 MB
 Pool ID '24G4ReferenceCountedHandleIvE', size : 0.000961 MB
 Pool ID '7G4Event', size : 0.000961 MB
 Pool ID '15G4PrimaryVertex', size : 0.000961 MB
 Pool ID '17G4PrimaryParticle', size : 0.000961 MB
-Pool ID '17G4DynamicParticle', size : 0.154 MB
-Pool ID '7G4Track', size : 0.308 MB
-Pool ID '18G4TouchableHistory', size : 0.0779 MB
-Pool ID '15G4CountedObjectIvE', size : 0.0279 MB
-Pool ID '10G4Molecule', size : 0.0923 MB
+Pool ID '17G4DynamicParticle', size : 0.167 MB
+Pool ID '7G4Track', size : 0.334 MB
+Pool ID '18G4TouchableHistory', size : 0.0817 MB
+Pool ID '15G4CountedObjectIvE', size : 0.0125 MB
+Pool ID '10G4Molecule', size : 0.1 MB
 Pool ID '8G4KDTree', size : 0.000961 MB
-Pool ID '8G4KDNodeI4G4ITE', size : 0.05 MB
+Pool ID '8G4KDNodeI4G4ITE', size : 0.0529 MB
 Pool ID '14G4KDTreeResult', size : 0.000961 MB
 Pool ID '8G4KDNodeI10G4MoleculeE', size : 0.000961 MB
 Number of memory pools allocated: 15 of which, static: 0
-Dynamic pools deleted: 15 / Total memory freed: 2 MB
+Dynamic pools deleted: 15 / Total memory freed: 2.2 MB
 ============================================================
 G4Allocator objects are deleted.
 UImanager deleted.

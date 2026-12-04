@@ -26,14 +26,14 @@
 //
 //
 // Author: Maria Grazia Pia (Maria.Grazia.Pia@cern.ch)
-//         V. Ivanchenko 
+//         V. Ivanchenko
 //         Values of the parameters from A. Forti's fit
 //
 // History:
 // -----------
 // 31 Jul 2001   MGP        Created
-// 12.09.01 V.Ivanchenko    Add param and interpolation of parametersVI  
-// 10.10.2001 MGP           Revision to improve code quality and 
+// 12.09.01 V.Ivanchenko    Add param and interpolation of parametersVI
+// 10.10.2001 MGP           Revision to improve code quality and
 //                          consistency with design
 // 29.11.01  V.Ivanchenko    Parametrisation is updated
 //
@@ -41,55 +41,53 @@
 
 // Class description:
 // Low Energy Electromagnetic Physics
-// Set of parameters for LowEnergyIonisation described spectrum 
+// Set of parameters for LowEnergyIonisation described spectrum
 // of delta-electrons retrieved from EEDL database.
 // Further documentation available from http://www.ge.infn.it/geant4/lowE
 
 // -------------------------------------------------------------------
 
 #ifndef G4RDIONISATIONPARAMETERS_HH
-#define G4RDIONISATIONPARAMETERS_HH 1
+#define G4RDIONISATIONPARAMETERS_HH
 
-#include "globals.hh"
 #include "G4DataVector.hh"
+#include "globals.hh"
+
 #include <map>
 
 class G4RDVDataSetAlgorithm;
 class G4RDVEMDataSet;
 
-class G4RDeIonisationParameters {
- 
-public:
+class G4RDeIonisationParameters
+{
+  public:
+    G4RDeIonisationParameters(G4int minZ = 1, G4int maxZ = 99);
 
-  G4RDeIonisationParameters(G4int minZ = 1, G4int maxZ = 99);
+    ~G4RDeIonisationParameters();
 
-  ~G4RDeIonisationParameters();
- 
-  G4double Parameter(G4int Z, G4int shellIndex, 
-		     G4int parameterIndex, G4double e) const;
+    G4double Parameter(G4int Z, G4int shellIndex, G4int parameterIndex, G4double e) const;
 
-  G4double Excitation(G4int Z, G4double e) const;
-  
-  void PrintData() const;
+    G4double Excitation(G4int Z, G4double e) const;
 
-private:
+    void PrintData() const;
 
-  // Hide copy constructor and assignment operator 
-  G4RDeIonisationParameters(const G4RDeIonisationParameters&);
-  G4RDeIonisationParameters & operator=(const G4RDeIonisationParameters &right);
+  private:
+    // Hide copy constructor and assignment operator
+    G4RDeIonisationParameters(const G4RDeIonisationParameters&);
+    G4RDeIonisationParameters& operator=(const G4RDeIonisationParameters& right);
 
-  void LoadData();
+    void LoadData();
 
-  G4int zMin;
-  G4int zMax;
+    G4int zMin;
+    G4int zMax;
 
-  G4DataVector activeZ;
+    G4DataVector activeZ;
 
-  // Parameters of the energy spectra
-  std::map<G4int,G4RDVEMDataSet*,std::less<G4int> > param;
-  std::map<G4int,G4RDVEMDataSet*,std::less<G4int> > excit;
+    // Parameters of the energy spectra
+    std::map<G4int, G4RDVEMDataSet*, std::less<G4int>> param;
+    std::map<G4int, G4RDVEMDataSet*, std::less<G4int>> excit;
 
-  size_t length;
+    size_t length;
 };
- 
+
 #endif

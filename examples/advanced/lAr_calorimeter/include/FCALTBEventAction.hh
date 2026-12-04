@@ -24,18 +24,19 @@
 // ********************************************************************
 //
 //
-// 
+//
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef FCALTBEventAction_h
-#define FCALTBEventAction_h 1
+#ifndef FCALTBEVENTACTION_H
+#define FCALTBEVENTACTION_H
 
-#include "G4UserEventAction.hh"
 #include "FCALSteppingAction.hh"
-#include "globals.hh"
+
 #include "G4ThreeVector.hh"
+#include "G4UserEventAction.hh"
+#include "globals.hh"
 
 class FCALTBEventActionMessenger;
 
@@ -48,23 +49,21 @@ class FCALTBEventAction : public G4UserEventAction
     virtual ~FCALTBEventAction();
 
   public:
-    virtual void   BeginOfEventAction(const G4Event*);
-    virtual void   EndOfEventAction(const G4Event*);
-    
-    void SetDrawFlag   (G4String val)  {drawFlag = val;};
-    void SetPrintModulo(G4int    val)  {printModulo = val;};
+    virtual void BeginOfEventAction(const G4Event*);
+    virtual void EndOfEventAction(const G4Event*);
+
+    void SetDrawFlag(G4String val) { drawFlag = val; };
+    void SetPrintModulo(G4int val) { printModulo = val; };
 
   private:
-    G4String                    drawFlag;
-    G4int                       printModulo;   
-     
+    G4String drawFlag;
+    G4int printModulo;
+
     FCALSteppingAction* StepAction;
-    FCALTBEventActionMessenger*  eventMessenger;
+    FCALTBEventActionMessenger* eventMessenger;
 
   private:
-  G4double NTracksOutOfWorld, NSecondaries;
-    
-  };
+    G4double NTracksOutOfWorld, NSecondaries;
+};
 
-#endif  
-  
+#endif

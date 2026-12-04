@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -41,56 +41,56 @@
 #include "IORTPhysicsListMessenger.hh"
 
 #include "IORTPhysicsList.hh"
-#include "G4UIdirectory.hh"
+
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
+#include "G4UIdirectory.hh"
 
 /////////////////////////////////////////////////////////////////////////////
-IORTPhysicsListMessenger::IORTPhysicsListMessenger(IORTPhysicsList* pPhys)
-:pPhysicsList(pPhys)
+IORTPhysicsListMessenger::IORTPhysicsListMessenger(IORTPhysicsList* pPhys) : pPhysicsList(pPhys)
 {
   physDir = new G4UIdirectory("/Physics/");
   physDir->SetGuidance("Commands to activate physics models and set cuts");
-   
-  gammaCutCmd = new G4UIcmdWithADoubleAndUnit("/Physics/setGCut",this);  
+
+  gammaCutCmd = new G4UIcmdWithADoubleAndUnit("/Physics/setGCut", this);
   gammaCutCmd->SetGuidance("Set gamma cut.");
-  gammaCutCmd->SetParameterName("Gcut",false);
+  gammaCutCmd->SetParameterName("Gcut", false);
   gammaCutCmd->SetUnitCategory("Length");
   gammaCutCmd->SetRange("Gcut>0.0");
-  gammaCutCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  gammaCutCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  electCutCmd = new G4UIcmdWithADoubleAndUnit("/Physics/setECut",this);  
+  electCutCmd = new G4UIcmdWithADoubleAndUnit("/Physics/setECut", this);
   electCutCmd->SetGuidance("Set electron cut.");
-  electCutCmd->SetParameterName("Ecut",false);
+  electCutCmd->SetParameterName("Ecut", false);
   electCutCmd->SetUnitCategory("Length");
   electCutCmd->SetRange("Ecut>0.0");
-  electCutCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
-  
-  protoCutCmd = new G4UIcmdWithADoubleAndUnit("/Physics/setPCut",this);  
+  electCutCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+  protoCutCmd = new G4UIcmdWithADoubleAndUnit("/Physics/setPCut", this);
   protoCutCmd->SetGuidance("Set positron cut.");
-  protoCutCmd->SetParameterName("Pcut",false);
+  protoCutCmd->SetParameterName("Pcut", false);
   protoCutCmd->SetUnitCategory("Length");
   protoCutCmd->SetRange("Pcut>0.0");
-  protoCutCmd->AvailableForStates(G4State_PreInit,G4State_Idle);  
+  protoCutCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  allCutCmd = new G4UIcmdWithADoubleAndUnit("/Physics/setCuts",this);  
+  allCutCmd = new G4UIcmdWithADoubleAndUnit("/Physics/setCuts", this);
   allCutCmd->SetGuidance("Set cut for all.");
-  allCutCmd->SetParameterName("cut",false);
+  allCutCmd->SetParameterName("cut", false);
   allCutCmd->SetUnitCategory("Length");
   allCutCmd->SetRange("cut>0.0");
-  allCutCmd->AvailableForStates(G4State_PreInit,G4State_Idle);  
+  allCutCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  allDetectorCmd = new G4UIcmdWithADoubleAndUnit("/Physics/setDetectorCuts",this);  
+  allDetectorCmd = new G4UIcmdWithADoubleAndUnit("/Physics/setDetectorCuts", this);
   allDetectorCmd->SetGuidance("Set cut for all. into Detector");
-  allDetectorCmd->SetParameterName("cut",false);
+  allDetectorCmd->SetParameterName("cut", false);
   allDetectorCmd->SetUnitCategory("Length");
   allDetectorCmd->SetRange("cut>0.0");
-  allDetectorCmd->AvailableForStates(G4State_PreInit,G4State_Idle);  
+  allDetectorCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  pListCmd = new G4UIcmdWithAString("/Physics/addPhysics",this);  
+  pListCmd = new G4UIcmdWithAString("/Physics/addPhysics", this);
   pListCmd->SetGuidance("Add physics list.");
-  pListCmd->SetParameterName("PList",false);
-  pListCmd->AvailableForStates(G4State_PreInit, G4State_Idle);  
+  pListCmd->SetParameterName("PList", false);
+  pListCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -102,34 +102,41 @@ IORTPhysicsListMessenger::~IORTPhysicsListMessenger()
   delete allCutCmd;
   delete allDetectorCmd;
   delete pListCmd;
-  delete physDir;    
+  delete physDir;
 }
 
 /////////////////////////////////////////////////////////////////////////////
-void IORTPhysicsListMessenger::SetNewValue(G4UIcommand* command,
-                                          G4String newValue)
-{       
-  if( command == gammaCutCmd )
-   { pPhysicsList->SetCutForGamma(gammaCutCmd->GetNewDoubleValue(newValue));}
-     
-  else if( command == electCutCmd )
-   { pPhysicsList->SetCutForElectron(electCutCmd->GetNewDoubleValue(newValue));}
-     
-  else if( command == protoCutCmd )
-   { pPhysicsList->SetCutForPositron(protoCutCmd->GetNewDoubleValue(newValue));}
-
-  else if( command == allCutCmd )
-    {
-      G4double cut = allCutCmd->GetNewDoubleValue(newValue);
-      pPhysicsList->SetCutForGamma(cut);
-      pPhysicsList->SetCutForElectron(cut);
-      pPhysicsList->SetCutForPositron(cut);
-    } 
-  else if( command == allDetectorCmd)
+void IORTPhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
+  if (command == gammaCutCmd)
   {
-      G4double cut = allDetectorCmd -> GetNewDoubleValue(newValue);
-      pPhysicsList -> SetDetectorCut(cut);
+    pPhysicsList->SetCutForGamma(gammaCutCmd->GetNewDoubleValue(newValue));
   }
-  else if( command == pListCmd )
-   { pPhysicsList->AddPhysicsList(newValue);}
+
+  else if (command == electCutCmd)
+  {
+    pPhysicsList->SetCutForElectron(electCutCmd->GetNewDoubleValue(newValue));
+  }
+
+  else if (command == protoCutCmd)
+  {
+    pPhysicsList->SetCutForPositron(protoCutCmd->GetNewDoubleValue(newValue));
+  }
+
+  else if (command == allCutCmd)
+  {
+    G4double cut = allCutCmd->GetNewDoubleValue(newValue);
+    pPhysicsList->SetCutForGamma(cut);
+    pPhysicsList->SetCutForElectron(cut);
+    pPhysicsList->SetCutForPositron(cut);
+  }
+  else if (command == allDetectorCmd)
+  {
+    G4double cut = allDetectorCmd->GetNewDoubleValue(newValue);
+    pPhysicsList->SetDetectorCut(cut);
+  }
+  else if (command == pListCmd)
+  {
+    pPhysicsList->AddPhysicsList(newValue);
+  }
 }

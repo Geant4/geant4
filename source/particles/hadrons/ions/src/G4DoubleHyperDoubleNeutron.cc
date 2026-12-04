@@ -66,7 +66,7 @@ G4DoubleHyperDoubleNeutron* G4DoubleHyperDoubleNeutron::Definition()
                                      0,               0,             0,
                              "nucleus",               0,            +4,   1020000040,
                                  false,       0.2631*ns,       nullptr,
-		                 false,        "static",   -1020000040, 
+		                 false,        "static",   -1020000040,
 		                   0.0,                0                             );
     // clang-format on
 

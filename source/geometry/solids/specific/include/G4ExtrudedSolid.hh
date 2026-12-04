@@ -302,6 +302,22 @@ class G4ExtrudedSolid : public G4TessellatedSolid
 
   private:
 
+    G4ThreeVector SurfaceNormalLinear(const G4ThreeVector& p) const;
+    G4ThreeVector SurfaceNormalLarge(const G4ThreeVector& p) const;
+    G4double DistanceToInSections(const G4ThreeVector& p, const G4ThreeVector& v) const;
+    G4double DistanceToInGeneral(const G4ThreeVector& p, const G4ThreeVector& v) const;
+    G4double DistanceToOutGeneral(const G4ThreeVector& p, const G4ThreeVector& v, G4bool calcNorm,
+                                  G4bool* validNorm, G4ThreeVector* n) const;
+    EInside InsideGeneral(const G4ThreeVector& p) const;
+    G4bool InsideConvexPolygon(const G4TwoVector& p, EInside& inside, G4int* side = nullptr) const;
+    template<G4bool toIn>
+    G4double DistanceToConvexExtrusion(const G4ThreeVector& p, const G4ThreeVector& v,
+                                       G4bool calcNorm = false, G4ThreeVector* n = nullptr) const;
+    template<G4bool toIn>
+    G4double DistanceToRightPrism(const G4ThreeVector& p, const G4ThreeVector& v,
+                                  G4bool calcNorm = false, G4ThreeVector* n = nullptr,
+                                  G4bool* validNorm = nullptr) const;
+
     std::size_t fNv;
     std::size_t fNz;
     std::vector<G4TwoVector> fPolygon;
@@ -316,6 +332,7 @@ class G4ExtrudedSolid : public G4TessellatedSolid
         G4double a, b, c, d;
     };  // a*x + b*y + c*z + d = 0
     std::vector<plane> fPlanes;
+    std::vector<G4bool> fSupportingPlanes;  // right-prism lateral planes
     struct line
     {
         G4double k, m;

@@ -25,28 +25,26 @@
 //
 //  Author: F. Poignant, floriane.poignant@gmail.com
 //
-#ifndef STCyclotronActionInitialization_h
-#define STCyclotronActionInitialization_h 1
+#ifndef STCYCLOTRONACTIONINITIALIZATION_H
+#define STCYCLOTRONACTIONINITIALIZATION_H
+
+#include "STCyclotronDetectorConstruction.hh"
 
 #include "G4VUserActionInitialization.hh"
-#include "STCyclotronDetectorConstruction.hh"
 
 class G4GeneralParticleSource;
 
-class STCyclotronActionInitialization: public G4VUserActionInitialization
+class STCyclotronActionInitialization : public G4VUserActionInitialization
 {
   public:
-  STCyclotronActionInitialization(STCyclotronDetectorConstruction* det);
+    STCyclotronActionInitialization(STCyclotronDetectorConstruction* det);
     virtual ~STCyclotronActionInitialization();
 
     virtual void BuildForMaster() const;
     virtual void Build() const;
 
-private:
-  STCyclotronDetectorConstruction* fDetector;
-
+  private:
+    STCyclotronDetectorConstruction* fDetector;
 };
 
 #endif
-
-    

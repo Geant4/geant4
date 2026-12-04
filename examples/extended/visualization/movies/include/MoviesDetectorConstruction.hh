@@ -26,8 +26,8 @@
 /// \file MoviesDetectorConstruction.hh
 /// \brief Definition of the MoviesDetectorConstruction class
 
-#ifndef MoviesDetectorConstruction_h
-#define MoviesDetectorConstruction_h 1
+#ifndef MOVIESDETECTORCONSTRUCTION_H
+#define MOVIESDETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 

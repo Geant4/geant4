@@ -31,71 +31,72 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 #include "SensitiveDetector.hh"
-#include "SensitiveDetectorHit.hh"
-#include "DetectorConstruction.hh"
 
-#include "G4RunManager.hh"
+#include "DetectorConstruction.hh"
+#include "SensitiveDetectorHit.hh"
+
 #include "G4HCofThisEvent.hh"
+#include "G4Navigator.hh"
+#include "G4RunManager.hh"
+#include "G4SDManager.hh"
+#include "G4Step.hh"
 #include "G4TouchableHistory.hh"
 #include "G4Track.hh"
-#include "G4Step.hh"
-#include "G4SDManager.hh"
-#include "G4Navigator.hh"
 #include "G4ios.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-SensitiveDetector::SensitiveDetector(G4String name):G4VSensitiveDetector(name)
+SensitiveDetector::SensitiveDetector(G4String name) : G4VSensitiveDetector(name)
 {
-    G4String HCname;
-    collectionName.insert(HCname="collection");
+  G4String HCname;
+  collectionName.insert(HCname = "collection");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void SensitiveDetector::Initialize(G4HCofThisEvent* HCE)
 {
-    fHitsCollection = 
-        new SensitiveDetectorHitsCollection(SensitiveDetectorName,collectionName[0]);
-    if (fHCID < 0)
-        fHCID = G4SDManager::GetSDMpointer()->GetCollectionID(fHitsCollection);
-    HCE->AddHitsCollection(fHCID, fHitsCollection);
+  fHitsCollection = new SensitiveDetectorHitsCollection(SensitiveDetectorName, collectionName[0]);
+  if (fHCID < 0) fHCID = G4SDManager::GetSDMpointer()->GetCollectionID(fHitsCollection);
+  HCE->AddHitsCollection(fHCID, fHitsCollection);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 bool SensitiveDetector::ProcessHits(G4Step* aStep, G4TouchableHistory*)
-{   
-    G4Track* vTrack = aStep->GetTrack();
-    
-    G4StepPoint* preStepPoint = aStep->GetPreStepPoint();
-                   
-    if (!(preStepPoint->GetStepStatus() == fGeomBoundary)) {return true;}    
+{
+  G4Track* vTrack = aStep->GetTrack();
 
-    G4String particle = 
-        vTrack->GetDynamicParticle()->GetParticleDefinition()->GetParticleName();
-    
-    G4ThreeVector position = preStepPoint->GetPosition();
-       
-    G4int detID = preStepPoint->GetTouchableHandle()->GetVolume()->GetCopyNo(); 
+  G4StepPoint* preStepPoint = aStep->GetPreStepPoint();
 
-    G4ThreeVector momentum = preStepPoint->GetMomentum();            
-    
-    if (momentum.getZ() > 0) {    
-        SensitiveDetectorHit* aHit = new SensitiveDetectorHit();
-        aHit->SetParticle(particle);
-        aHit->SetDetID(detID);
-        aHit->SetPos(position);
-        aHit->SetMom(momentum);    
-        aHit->SetEnergy(preStepPoint->GetKineticEnergy());
-        aHit->SetTime(preStepPoint->GetGlobalTime());
-        aHit->SetWeight(vTrack->GetWeight());
-        aHit->SetTrackID(vTrack->GetTrackID());
-        aHit->SetTrackIDP(vTrack->GetParentID());
-        fHitsCollection->insert(aHit);
-    }
-    
+  if (!(preStepPoint->GetStepStatus() == fGeomBoundary))
+  {
     return true;
+  }
+
+  G4String particle = vTrack->GetDynamicParticle()->GetParticleDefinition()->GetParticleName();
+
+  G4ThreeVector position = preStepPoint->GetPosition();
+
+  G4int detID = preStepPoint->GetTouchableHandle()->GetVolume()->GetCopyNo();
+
+  G4ThreeVector momentum = preStepPoint->GetMomentum();
+
+  if (momentum.getZ() > 0)
+  {
+    SensitiveDetectorHit* aHit = new SensitiveDetectorHit();
+    aHit->SetParticle(particle);
+    aHit->SetDetID(detID);
+    aHit->SetPos(position);
+    aHit->SetMom(momentum);
+    aHit->SetEnergy(preStepPoint->GetKineticEnergy());
+    aHit->SetTime(preStepPoint->GetGlobalTime());
+    aHit->SetWeight(vTrack->GetWeight());
+    aHit->SetTrackID(vTrack->GetTrackID());
+    aHit->SetTrackIDP(vTrack->GetParentID());
+    fHitsCollection->insert(aHit);
+  }
+
+  return true;
 }
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-

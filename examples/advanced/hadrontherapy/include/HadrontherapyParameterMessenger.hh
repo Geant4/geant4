@@ -26,11 +26,11 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyParameterMessenger_h
-#define HadrontherapyParameterMessenger_h 1
+#ifndef HADRONTHERAPYPARAMETERMESSENGER_H
+#define HADRONTHERAPYPARAMETERMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class HadrontherapyInteractionParameters;
 class G4UIdirectory;
@@ -39,17 +39,16 @@ class G4UIcmdWithoutParameter;
 
 class HadrontherapyParameterMessenger : public G4UImessenger
 {
-public:
-  HadrontherapyParameterMessenger(HadrontherapyInteractionParameters* );
-  ~HadrontherapyParameterMessenger();
+  public:
+    HadrontherapyParameterMessenger(HadrontherapyInteractionParameters*);
+    ~HadrontherapyParameterMessenger();
 
-  void SetNewValue(G4UIcommand*, G4String);
+    void SetNewValue(G4UIcommand*, G4String);
 
-private:
-  HadrontherapyInteractionParameters* pParam;
+  private:
+    HadrontherapyInteractionParameters* pParam;
 
-  G4UIdirectory           *paramDir;
-  G4UIcmdWithAString      *dedxCmd, *listCmd;  
-
+    G4UIdirectory* paramDir;
+    G4UIcmdWithAString *dedxCmd, *listCmd;
 };
 #endif

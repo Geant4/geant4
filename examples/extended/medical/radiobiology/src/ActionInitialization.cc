@@ -23,15 +23,14 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file ActionInitialization.cc
+//
+/// \file radiobiology/src/ActionInitialization.cc
 /// \brief Implementation of the RadioBio::ActionInitialization class
 
 #include "ActionInitialization.hh"
 
 #include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
-
-class DetectorConstruction;
 
 namespace RadioBio
 {

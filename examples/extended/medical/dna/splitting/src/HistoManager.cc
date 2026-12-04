@@ -61,7 +61,8 @@ void HistoManager::Book()
   G4double vmax = 100.;
 
   // Create all histograms as inactivated
-  for (G4int k = 0; k < kMaxHisto; k++) {
+  for (G4int k = 0; k < kMaxHisto; k++)
+  {
     G4int ih = analysisManager->CreateH1(id[k], title[k], nbins, vmin, vmax);
     analysisManager->SetH1Activation(ih, false);
   }

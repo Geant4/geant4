@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -39,85 +39,74 @@
 //////////////////////////////////////////////////////////////////////////////////////////////
 
 #include "IORTGeometryController.hh"
-#include "IORTDetectorConstruction.hh"
+
+#include "Collimator100BeamLine.hh"
 #include "Collimator40BeamLine.hh"
 #include "Collimator50BeamLine.hh"
 #include "Collimator60BeamLine.hh"
 #include "Collimator70BeamLine.hh"
 #include "Collimator80BeamLine.hh"
-#include "Collimator100BeamLine.hh"
-#include "G4RunManager.hh"
+#include "IORTDetectorConstruction.hh"
 #include "IORTGeometryMessenger.hh"
 
-/////////////////////////////////////////////////////////////////////////////
-IORTGeometryController::IORTGeometryController()
-{}
+#include "G4RunManager.hh"
 
 /////////////////////////////////////////////////////////////////////////////
-IORTGeometryController::~IORTGeometryController()
-{}
+IORTGeometryController::IORTGeometryController() {}
+
+/////////////////////////////////////////////////////////////////////////////
+IORTGeometryController::~IORTGeometryController() {}
 
 /////////////////////////////////////////////////////////////////////////////
 void IORTGeometryController::SetGeometry(G4String name)
 {
+  if (name == "coll100")
+  {
+    registerGeometry(new Collimator100BeamLine());
+    G4cout << "Collimator 100 geometry activated" << G4endl;
+  }
+  else if (name == "coll80")
+  {
+    registerGeometry(new Collimator80BeamLine());
+    G4cout << "Collimator 80 geometry activated" << G4endl;
+  }
 
-    if (name == "coll100")
-    {
-	registerGeometry(new Collimator100BeamLine());
-	G4cout <<"Collimator 100 geometry activated" << G4endl;
-      
-    }
-    else if (name == "coll80")
-    {
-	registerGeometry(new Collimator80BeamLine());
-	G4cout <<"Collimator 80 geometry activated" << G4endl;
-      
-    } 
-     
-    else if (name == "coll70")
-    {
-	registerGeometry(new Collimator70BeamLine());
-	G4cout <<"Collimator 70 geometry activated" << G4endl;
-      
-    } 
-    else if (name == "coll50")
-    {
-	registerGeometry(new Collimator50BeamLine());
-	G4cout <<"Collimator 50 geometry activated" << G4endl;
-      
-    } 
-    else if (name == "coll40")
-    {
-	registerGeometry(new Collimator40BeamLine());
-	G4cout <<"Collimator 40 geometry activated" << G4endl;
-      
-    } 
-    else if(name == "default") 
-        
-    {
-	registerGeometry(new Collimator60BeamLine());
-    } 
-    else
-    {
-	G4cout <<"Unknown geometry: " << name << ". Geometry not changed." << G4endl;
-    }
+  else if (name == "coll70")
+  {
+    registerGeometry(new Collimator70BeamLine());
+    G4cout << "Collimator 70 geometry activated" << G4endl;
+  }
+  else if (name == "coll50")
+  {
+    registerGeometry(new Collimator50BeamLine());
+    G4cout << "Collimator 50 geometry activated" << G4endl;
+  }
+  else if (name == "coll40")
+  {
+    registerGeometry(new Collimator40BeamLine());
+    G4cout << "Collimator 40 geometry activated" << G4endl;
+  }
+  else if (name == "default")
+
+  {
+    registerGeometry(new Collimator60BeamLine());
+  }
+  else
+  {
+    G4cout << "Unknown geometry: " << name << ". Geometry not changed." << G4endl;
+  }
 }
-	
+
 /////////////////////////////////////////////////////////////////////////////
-void IORTGeometryController::registerGeometry(G4VUserDetectorConstruction *detector)
+void IORTGeometryController::registerGeometry(G4VUserDetectorConstruction* detector)
 {
-	G4RunManager *runManager = G4RunManager::GetRunManager();
-	runManager->SetUserInitialization(detector);
-	runManager->GeometryHasBeenModified();
+  G4RunManager* runManager = G4RunManager::GetRunManager();
+  runManager->SetUserInitialization(detector);
+  runManager->GeometryHasBeenModified();
 }
 /////////////////////////////////////////////////////////////////////////////
 
 void IORTGeometryController::UpdateGeometry()
 {
-        G4RunManager::GetRunManager() -> GeometryHasBeenModified();
-
+  G4RunManager::GetRunManager()->GeometryHasBeenModified();
 }
-
-
-
-

@@ -54,7 +54,8 @@ StepMaxMessenger::~StepMaxMessenger()
 
 void StepMaxMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fStepMaxCmd) {
+  if (command == fStepMaxCmd)
+  {
     fStepMax->SetMaxStep(fStepMaxCmd->GetNewDoubleValue(newValue));
   }
 }

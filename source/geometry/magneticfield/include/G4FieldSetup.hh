@@ -140,22 +140,16 @@ class G4FieldSetup
     G4EquationOfMotion* CreateEquation(G4EquationType equation);
 
     /**
-     * Creates and sets the field integration stepper.
+     * Creates the field integration stepper and its type-specific driver.
      *  @param[in] equation Pointer to the equation of motion.
      *  @param[in] stepper The stepper type.
-     *  @returns The pointer to the created integration stepper.
-     */
-    G4MagIntegratorStepper* CreateStepper(G4EquationOfMotion* equation, G4StepperType stepper);
-
-    /**
-     * Creates and sets the FSAL field integration driver.
-     *  @param[in] equation Pointer to the equation of motion.
-     *  @param[in] stepper The stepper type.
+     *  @param[in] driver The field integration driver type.
      *  @param[in] minStep The minimum allowed step.
-     *  @returns The pointer to the created FSAL integration driver.
+     *  @returns The pointer to the created integration driver.
      */
-    G4VIntegrationDriver* CreateFSALStepperAndDriver(G4EquationOfMotion* equation,
-                                                     G4StepperType stepper, G4double minStep);
+    G4VIntegrationDriver* CreateStepperAndDriver(G4EquationOfMotion* equation,
+                                                 G4StepperType stepper, G4FieldDriverType driver,
+                                                 G4double minStep);
 
     // Methods to update field setup step by step
 
@@ -202,7 +196,7 @@ class G4FieldSetup
     /** The magnetic integrator stepper. */
     G4MagIntegratorStepper* fStepper = nullptr;
 
-    /** The magnetic integrator driver. */
+    /** The field integration driver; owned by the chord finder. */
     G4VIntegrationDriver* fDriver = nullptr;
 
     /** Chord finder. */

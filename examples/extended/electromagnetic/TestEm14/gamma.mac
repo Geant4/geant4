@@ -19,11 +19,11 @@
 /gun/energy 10 MeV
 #
 /analysis/setFileName gamma
-/analysis/h1/set 1  100 0. 100. keV	#energy  of primary  
+/analysis/h1/set 1  100 0. 100. keV	#energy  of primary
 /analysis/h1/set 2  200 -1. +1. none	#costeta of primary
-/analysis/h1/set 3  100 0. 100. keV	#energy  of ch. secondary  
+/analysis/h1/set 3  100 0. 100. keV	#energy  of ch. secondary
 /analysis/h1/set 4  200 -1. +1. none	#costeta of ch. secondary
-/analysis/h1/set 5  100 0. 100. keV	#energy  of gamma  
+/analysis/h1/set 5  100 0. 100. keV	#energy  of gamma
 /analysis/h1/set 6  200 -1. +1. none	#costeta of gamma
 #
 /run/beamOn 100000

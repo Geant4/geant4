@@ -1,4 +1,4 @@
-#!/bin/sh 
+#!/bin/sh
 
 # run all TestEm10 macros and save their outputs in  log directory
 

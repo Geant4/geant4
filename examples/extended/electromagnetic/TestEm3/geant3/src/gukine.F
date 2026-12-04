@@ -1,6 +1,6 @@
 
       SUBROUTINE GUKINE
-*  
+*
 *    Generates Kinematics for primary track
 *
 *    Data card Kine : Itype  Ekine x0  y0  z0  ux  uy  uz rbeam
@@ -11,12 +11,12 @@
 #include "geant321/gcflag.inc"
 #include "geant321/gckine.inc"
 #include "calor.inc"
-#include "histo.inc"                                                          
-*                                                                               
+#include "histo.inc"
+*
       DIMENSION VERTEX(3),PLAB(3)
       dimension rndm(2)
 *
-      data aMeV /1.e-3/      
+      data aMeV /1.e-3/
 *
 * *** set/reset default kinematic
       IF ((IKINE.LT.0).or.(abs(PKINE(2)).GT.0.5*worldX)) THEN
@@ -33,7 +33,7 @@
       if ((pkine(8).lt.0.).or.(pkine(8).gt.1.)) pkine(8) = 0.
       rbeam = pkine(8)*0.5*calorYZ
       call GRNDM (rndm,2)
-*        
+*
       VERTEX(1) = PKINE(2)
       VERTEX(2) = PKINE(3) + (2*rndm(1)-1.)*rbeam
       VERTEX(3) = PKINE(4) + (2*rndm(2)-1.)*rbeam
@@ -52,5 +52,5 @@
 *
 * *** Kinematics debug
       IF (IEVENT.EQ.1.OR.IDEBUG.NE.0) CALL GPRINT('KINE',0)
-*                                                                               
-      END                                                                       
+*
+      END

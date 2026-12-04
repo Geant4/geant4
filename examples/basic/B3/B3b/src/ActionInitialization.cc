@@ -31,9 +31,9 @@
 #include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
 
-#include "G4RunManager.hh"
-#include "G4NeutrinoE.hh"
 #include "G4ClassificationOfNewTrack.hh"
+#include "G4NeutrinoE.hh"
+#include "G4RunManager.hh"
 
 using namespace B3;
 

@@ -35,7 +35,7 @@
 #include "G4VTFileManager.hh"
 #include "globals.hh"
 
-#include "toolx/hdf5/ntuple"  // for hid_t
+#include "toolx/hdf5/ntuple.hh"  // for hid_t
 
 #include <memory>
 #include <string_view>

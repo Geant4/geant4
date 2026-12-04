@@ -95,7 +95,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   G4double worldSizeX;
   worldSizeX = fNeuronLoadParamz->GetdiagnlLength() * um;
 
-  if (worldSizeX <= 0.0) {
+  if (worldSizeX <= 0.0)
+  {
     worldSizeX = 10. * cm;
   }
 
@@ -248,10 +249,12 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
                       fNeuronLoadParamz->GetshiftZ());
 
   G4int n = fNeuronLoadParamz->GetnbSomacomp();
-  if (n <= 0) {
+  if (n <= 0)
+  {
     G4cout << " ---- Soma not found! ---- " << G4endl;
   }
-  else {
+  else
+  {
     G4cout << " ---- Soma for construction: ---- " << G4endl;
     G4cout << " Total number of compartments into Soma : " << n << G4endl;
     fnbSomacomp = n;
@@ -262,7 +265,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
     fsomaLV.resize(n, nullptr);
     fsomaPV.resize(n, nullptr);
 
-    for (G4int i = 0; i < n; ++i) {
+    for (G4int i = 0; i < n; ++i)
+    {
       fsomaS[i] = new G4Orb("Soma", fNeuronLoadParamz->GetRadSomacomp(i) * um);
       // you can change parameters of Soma with a single compartment
       G4ThreeVector pos = (fNeuronLoadParamz->GetPosSomacomp(i) - shift) * um;
@@ -280,10 +284,12 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   // Structure-2: Dendrites
 
   n = fNeuronLoadParamz->GetnbDendritecomp();
-  if (n <= 0) {
+  if (n <= 0)
+  {
     G4cout << " ---- Dendrites not found! ---- " << G4endl;
   }
-  else {
+  else
+  {
     fnbDendritecomp = n;
     G4cout << " ---- Dendrites for construction: ---- " << G4endl;
     G4cout << " Total number of compartments into Dendrites: " << n << G4endl;
@@ -300,7 +306,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
     fdendriteS.resize(n, nullptr);
     fdendriteLV.resize(n, nullptr);
     fdendritePV.resize(n, nullptr);
-    for (G4int i = 1; i < n; ++i) {
+    for (G4int i = 1; i < n; ++i)
+    {
       fdendriteS[i] = new G4Tubs("Dendrites", 0., fNeuronLoadParamz->GetRadDendcomp(i) * um,
                                  fNeuronLoadParamz->GetHeightDendcomp(i) * um / 2., 0., 2. * pi);
       fdendriteLV[i] = new G4LogicalVolume(fdendriteS[i], fpWaterMaterial, "Dendrites");
@@ -323,10 +330,12 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   // Structure-3: Axon
 
   n = fNeuronLoadParamz->GetnbAxoncomp();
-  if (n <= 0) {
+  if (n <= 0)
+  {
     G4cout << " ---- Axon not found! ---- " << G4endl;
   }
-  else {
+  else
+  {
     G4cout << " ---- Axon for construction: ---- " << G4endl;
     G4cout << " Total number of compartments into Axon : " << n << G4endl;
     // Active Geant4-DNA processes in this region
@@ -342,7 +351,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
     faxonLV.resize(n, nullptr);
     faxonPV.resize(n, nullptr);
 
-    for (G4int i = 1; i < n; ++i) {
+    for (G4int i = 1; i < n; ++i)
+    {
       faxonS[i] = new G4Tubs("Axon", 0., fNeuronLoadParamz->GetRadAxoncomp(i) * um,
                              fNeuronLoadParamz->GetHeightAxoncomp(i) * um / 2., 0., 2. * pi);
       faxonLV[i] = new G4LogicalVolume(faxonS[i], fpWaterMaterial, "Axon");
@@ -359,10 +369,12 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   }
   // =======================================================================
   // Structure-4: Spines
-  if (fNeuronLoadParamz->GetnbSpinecomp() == 0) {
+  if (fNeuronLoadParamz->GetnbSpinecomp() == 0)
+  {
     G4cout << " ---- Spines not found! ---- " << G4endl;
   }
-  else {
+  else
+  {
     G4cout << " ---- Spines for construction: ---- " << G4endl;
     G4cout << " Total number of compartments into Spines : " << fNeuronLoadParamz->GetnbSpinecomp()
            << G4endl;

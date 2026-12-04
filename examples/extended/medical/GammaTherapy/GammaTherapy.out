@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -182,7 +182,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      10 GeV
 Number of bins per decade of a table               10
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -368,6 +367,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=   10 GeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=   10 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 10 GeV in 90 bins
+      Lambda tables from threshold to 10 GeV, 10 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=   10 GeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=   10 GeV
@@ -380,6 +392,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=   10 GeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=   10 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 10 GeV in 90 bins
+      Lambda tables from threshold to 10 GeV, 10 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=   10 GeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=   10 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 10 GeV in 90 bins
+      Lambda tables from threshold to 10 GeV, 10 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=   10 GeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=   10 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 10 GeV in 90 bins
+      Lambda tables from threshold to 10 GeV, 10 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=   10 GeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -412,6 +463,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=   10 GeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=   10 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 10 GeV in 90 bins
+      Lambda tables from threshold to 10 GeV, 10 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=   10 GeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=   10 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 10 GeV in 90 bins
+      Lambda tables from threshold to 10 GeV, 10 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=   10 GeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -605,6 +682,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=   10 GeV
 
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=   10 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 10 GeV in 90 bins
+      Lambda tables from threshold to 10 GeV, 10 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=   10 GeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=   10 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 10 GeV in 90 bins
+      Lambda tables from threshold to 10 GeV, 10 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=   10 GeV
+
 ========= Table of registered couples ============================
 
 Index : 0     used in the geometry : Yes
@@ -665,7 +768,7 @@ N=17 V[N]={906770732717044781, 629165745432651234, 1235682547346241386, 68420008
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=1.540000s Real=1.583918s Sys=0.000000s
+  User=1.570000s Real=1.578901s Sys=0.000000s
 Histo: End of run actions are started
 ========================================================
 Number of events                             10000
@@ -691,5 +794,5 @@ N=17 V[N]={550551344088505224, 200142912893400285, 1166005340567315354, 47111646
 #
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 10 of which, static: 0
-Dynamic pools deleted: 10 / Total memory freed: 0.058 MB
+Dynamic pools deleted: 10 / Total memory freed: 0.041 MB
 ============================================================

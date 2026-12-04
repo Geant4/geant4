@@ -66,7 +66,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* aTrack)
 
   run->ScoreNewTrack(aTrack);
 
-  if (run->GetVerbose()) {
+  if (run->GetVerbose())
+  {
     G4cout << "New track #" << aTrack->GetTrackID() << " of "
            << aTrack->GetParticleDefinition()->GetParticleName()
            << " Ekin(MeV)= " << aTrack->GetKineticEnergy() / MeV << " parent # "

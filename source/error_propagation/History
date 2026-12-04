@@ -6,6 +6,11 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-14 Pedro Arce (error_propagation-V11-04-02)
+- Fix sign of (lambda, zPerp) multiple-scattering correlation in G4ErrorFreeTrajState.
+  Based on [GitHub PR#117](https://github.com/Geant4/geant4/pull/117).
+  Addressing problem report #2767.
+
 ## 2026-06-19 Ben Morgan (error_propagation-V11-04-01)
 - Apply clang-format to all C++ files.
 

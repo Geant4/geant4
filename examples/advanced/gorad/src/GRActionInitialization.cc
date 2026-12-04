@@ -25,66 +25,82 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
 //
 // ********************************************************************
 //
-// GRActionInitialization.cc
-//   Action initialization class
-//
 // History
-//   September 8th, 2020 : first implementation
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 
 #include "GRActionInitialization.hh"
-#include "GRRunAction.hh"
+
 #include "GRPrimaryGeneratorAction.hh"
+#include "GRRunAction.hh"
+#include "GRTrackRecorderMessenger.hh"
+
+#include "G4AnalysisManager.hh"
 #include "G4GenericMessenger.hh"
+#include "G4TScoreHistFiller.hh"
 
 GRActionInitialization::GRActionInitialization()
 {
-  generatorMsg = new G4GenericMessenger(this,"/gorad/generator/",
-                            "primary particle generator selection");
+  // Make sure Analysis Manager available in the master thread
+  G4AnalysisManager::Instance();
 
-  auto& useParticleGunCmd = generatorMsg->DeclareProperty("useParticleGun",
-                useParticleGun, "use Particle Gun");
+  // Make primitive scorer directly fill histograms
+  filler = new G4TScoreHistFiller<G4AnalysisManager>;
+
+  generatorMsg =
+    new G4GenericMessenger(this, "/gorad/generator/", "primary particle generator selection");
+
+  auto& useParticleGunCmd =
+    generatorMsg->DeclareProperty("useParticleGun", useParticleGun, "use Particle Gun");
   useParticleGunCmd.SetStates(G4State_PreInit);
   useParticleGunCmd.SetToBeBroadcasted(false);
-  auto& useParticleSourceCmd = generatorMsg->DeclareProperty("useParticleSource",
-                useParticleSource, "use General Particle Source");
+  auto& useParticleSourceCmd = generatorMsg->DeclareProperty("useParticleSource", useParticleSource,
+                                                             "use General Particle Source");
   useParticleSourceCmd.SetStates(G4State_PreInit);
   useParticleSourceCmd.SetToBeBroadcasted(false);
-
-  filler = new G4TScoreHistFiller<G4AnalysisManager>;
 }
 
 GRActionInitialization::~GRActionInitialization()
 {
-  delete generatorMsg; 
+  delete generatorMsg;
   delete filler;
 }
 
 void GRActionInitialization::BuildForMaster() const
 {
+  new GRTrackRecorderMessenger();
   SetUserAction(new GRRunAction);
 }
 
 void GRActionInitialization::Build() const
 {
+  // Make sure Analysis Manager available in the worker thread
+  G4AnalysisManager::Instance();
+
+  new GRTrackRecorderMessenger();
   SetUserAction(new GRRunAction);
-  if(!useParticleGun && !useParticleSource)
+  if (!useParticleGun && !useParticleSource)
   {
     G4ExceptionDescription ed;
     ed << "Neither Particle Gun nor General Particle Source is selected.\n"
        << "No way to generate primary particle!!!\n"
        << "Use /gorad/generator/useParticleGun or /gorad/generator/useParticleSource command.";
-    G4Exception("GRActionInitialization::Build()","GORAD0001",FatalException,ed);
+    G4Exception("GRActionInitialization::Build()", "GORAD0001", FatalException, ed);
   }
   else
-  { SetUserAction(new GRPrimaryGeneratorAction(useParticleGun,useParticleSource)); }
-}  
-
+  {
+    SetUserAction(new GRPrimaryGeneratorAction(useParticleGun, useParticleSource));
+  }
+}

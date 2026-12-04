@@ -25,44 +25,50 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
 // GRRun.hh
 //   Header file of Gorad Run class
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#ifndef GRRun_h
-#define GRRun_h 1
+#ifndef GRRUN_H
+#define GRRUN_H
 
-#include "G4Run.hh"
 #include "G4Event.hh"
-
+#include "G4Run.hh"
 #include "G4THitsMap.hh"
+
 #include <vector>
 
 class GRRunAction;
 
-class GRRun : public G4Run {
+class GRRun : public G4Run
+{
+  public:
+    GRRun(GRRunAction*);
+    virtual ~GRRun();
 
-public:
-  GRRun(GRRunAction*);
-  virtual ~GRRun();
+  public:
+    virtual void RecordEvent(const G4Event*);
+    virtual void Merge(const G4Run*);
 
-public:
-  virtual void RecordEvent(const G4Event*);
-  virtual void Merge(const G4Run*);
-
-private:
-  GRRunAction* pRA;
+  private:
+    GRRunAction* pRA;
 };
 
 #endif

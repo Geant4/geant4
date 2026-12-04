@@ -37,10 +37,10 @@
 
 class ActionInitialization : public G4VUserActionInitialization
 {
-public:
-	void Build() const override;
+  public:
+    void Build() const override;
 
-	void BuildForMaster() const override;
+    void BuildForMaster() const override;
 };
 
 #endif

@@ -29,8 +29,8 @@
 //---------------------------------------------------------------------------
 //
 
-#ifndef HIJINGProtonBuilder_h
-#define HIJINGProtonBuilder_h
+#ifndef HIJINGPROTONBUILDER_H
+#define HIJINGPROTONBUILDER_H
 
 #include "G4HIJING_Model.hh"
 #include "G4HadronElasticProcess.hh"

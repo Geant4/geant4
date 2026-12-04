@@ -70,6 +70,7 @@ class G4VPCData
 
     using PhysicsBuilders_V = std::vector<G4PhysicsBuilderInterface*>;
     void initialize();
+    void clear();
     G4ParticleTable::G4PTblDicIterator* _aParticleIterator;
 
     PhysicsBuilders_V* _builders = nullptr;

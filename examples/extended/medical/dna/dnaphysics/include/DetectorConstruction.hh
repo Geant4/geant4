@@ -37,8 +37,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef DetectorConstruction_h
-#define DetectorConstruction_h 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "G4Box.hh"
 #include "G4NistManager.hh"
@@ -58,20 +58,17 @@ class DetectorConstruction : public G4VUserDetectorConstruction
 
     ~DetectorConstruction() override;
     G4VPhysicalVolume* Construct() override;
-    
+
     void SetMaterial(const G4String&);
-    void SetSize(G4double); 
+    void SetSize(G4double);
 
   public:
-    
-    G4Material* 
-    MaterialWithDensity(G4String, G4double); 
-    G4double GetSize() {return fWorldSize;};
-     
+    G4Material* MaterialWithDensity(G4String, G4double);
+    G4double GetSize() { return fWorldSize; };
+
   private:
-   
     G4double fWorldSize = 0.;
-    
+
     void DefineMaterials();
 
     DetectorMessenger* fDetectorMessenger;

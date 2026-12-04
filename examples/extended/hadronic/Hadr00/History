@@ -5,6 +5,10 @@ which **must** added in reverse chronological order (newest at the top). It must
 be used as a substitute for writing good git commit messages!
 
 
+## 2026-09-28 I. Hrivnacova (exhadr00-V11-04-00)
+- README.md: documented ge.mac, hadr00.in, hadr00_all.in, hadr00_all_hp.in, n.mac,
+  pi.mac, pn.mac, si.in, test.mac.
+
 ## 2021-12-10 Ben Morgan (exhadr00-V11-00-00)
 - Change to new Markdown History format
 
@@ -148,4 +152,3 @@ be used as a substitute for writing good git commit messages!
 
 07-07-08 V.Ivant (exhadr00-V09-01-00)
 - first release
-

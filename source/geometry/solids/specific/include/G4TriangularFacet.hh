@@ -217,11 +217,25 @@ class G4TriangularFacet : public G4VFacet
 
   private:
 
+    friend class G4QuadrangularFacet;
+
+    /**
+     * Initialises standalone vertex storage, also reused during quad construction.
+     */
+    void Define(const G4ThreeVector& vt0, const G4ThreeVector& vt1, const G4ThreeVector& vt2,
+                G4FacetVertexType vertexType);
+
     /**
      * Utilities for copying/moving data.
      */
     void CopyFrom(const G4TriangularFacet& rhs);
     void MoveFrom(G4TriangularFacet& rhs);
+
+    /**
+     * Returns the squared distance to its caller. All query scratch data
+     * is local, so facets may be queried concurrently.
+     */
+    G4ThreeVector DistanceVector(const G4ThreeVector& p, G4double& squareDistance) const;
 
     G4ThreeVector fSurfaceNormal;
     G4double fArea = 0.0;
@@ -232,7 +246,7 @@ class G4TriangularFacet : public G4VFacet
 
     G4double fA, fB, fC;
     G4double fDet;
-    G4double fSqrDist = 0.0;
+
     G4ThreeVector fE1, fE2;
     G4bool fIsDefined = false;
 };

@@ -26,8 +26,8 @@
 /// \file ExN04RunAction.hh
 /// \brief Definition of the ExN04RunAction class
 
-#ifndef ExN04RunAction_h
-#define ExN04RunAction_h 1
+#ifndef EXN04RUNACTION_H
+#define EXN04RUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"

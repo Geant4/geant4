@@ -1,8 +1,22 @@
 # Example MPI History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-11-19 Juan Miguel Carceller (MPI-V11-04-02)
+- Keep the MPI run merger's data records as aggregates in C++20 and later.
+
+## 2026-10-16 John Apostolakis (MPI-V11-04-01)
+- G4MPImanager: beamOn thread function now has the pthread signature, removing
+  a function-type-mismatch cast warning.
+- exMPI02, exMPI03, exMPI04: enlarged world (300 cm) so that the beam source
+  at z = -125 cm is inside it.
+
+## 2026-09-03 Ben Morgan (MPI-V11-04-00)
+- Update use of G4tools headers to use .hh extension
 
 ## 2025-07-25 I. Hrivnacova (MPI-V11-03-03)
 - Fixed doxygen pages tags
@@ -18,7 +32,7 @@ be used as a substitute for writing good git commit messages!
 
 ## 2025-02-18 Chris Brady, Filippo Falezza, Ben Morgan (MPI-V11-03-00)
 - Move MPI from deprecated C++ interface to C interface (MPI 3+)
-  - Changes from privately supplied patch, and through [GitHub PR #81](https://github.com/Geant4/geant4/pull/81/) 
+  - Changes from privately supplied patch, and through [GitHub PR #81](https://github.com/Geant4/geant4/pull/81/)
 
 ## 2023-03-11 Ben Morgan (MPI-V11-02-00)
 - Move CTests definitions to tests/ctests_examples
@@ -35,18 +49,18 @@ be used as a substitute for writing good git commit messages!
 ## 2023-11-02 I. Hrivnacova (MPI-V11-01-01)
 - Updated analysis classes and exMPI04 for changes in analysis
   in analysis-V11-01-*
-- Changed struct G4RootMpiPNtupleDescription in class 
+- Changed struct G4RootMpiPNtupleDescription in class
 
 ## 2023-01-09 Ben Morgan (MPI-V11-01-00)
-- Use PROJECT_ scoped _SOURCE/BINARY_DIR variables in place of CMAKE_ 
-  scope version to ease use of Geant4 as a CMake subproject. 
+- Use PROJECT_ scoped _SOURCE/BINARY_DIR variables in place of CMAKE_
+  scope version to ease use of Geant4 as a CMake subproject.
   - Fixes [GitHub PR #52](https://github.com/Geant4/geant4/pull/52)
 
 ## 2022-11-09 I. Hrivnacova (MPI-V11-00-03)
 - Updated analysis classes for changes in analysis
   in analysis-V11-00-*
 - Fixed exMPI04 example failing in sequential mode when
-  MPI ntuple merging is activated   
+  MPI ntuple merging is activated
 
 ## 2022-05-18 Guy Barrand (MPI-V11-00-02)
 - have "toolx" namespace for g4tools code related to MPI, then:
@@ -101,13 +115,13 @@ be used as a substitute for writing good git commit messages!
   This fixes problem report #2163.
 
 23 November 2018 I. Hrivnacova (MPI-V10-04-01)
-- Adapted g4mpi to allow to define an extra worker for collecting data 
+- Adapted g4mpi to allow to define an extra worker for collecting data
   from processing workers (needed for merging ntuples)
 - Added classes for ntuple merging (in source/analysis)
 - Added exMPI04 demonstrating merging ntuples via MPI
   (with Root output only)
-- In exMPI03: fixed warning from analysis when opening the second output 
-  file (dose-merged) within the same run 
+- In exMPI03: fixed warning from analysis when opening the second output
+  file (dose-merged) within the same run
 
 02 May 2018 J.Allison (MPI-V10-04-00)
 - Removed G4VIS_USE and G4UI_USE.
@@ -124,14 +138,14 @@ be used as a substitute for writing good git commit messages!
 
 5 Oct 2016 A. Dotti (MPI-V10-02-02)
 - Porting of scoring merging to new G4StatDouble based hits
- 
+
 20 Jul 2016 I. Hrivnacova (MPI-V10-02-01)
 - Coding guidelines (class data member names, separators)
 
-04 Jul 2016 I. Hrivnacova (MPI-V10-02-00) 
+04 Jul 2016 I. Hrivnacova (MPI-V10-02-00)
 - Fixes for Doxygen documentation
 
-18 Nov 2015 A.Dotti (MPI-V10-01-23) 
+18 Nov 2015 A.Dotti (MPI-V10-01-23)
 - Support for both static and shared at the same time
 
 17 Nov 2015 A.Dotti (MPI-V10-01-22)
@@ -141,13 +155,13 @@ be used as a substitute for writing good git commit messages!
 - Tagging for release
 
 17 Sep 2015 A.Dotti
-- Check existance of exMPI02 when configuring both library and 
+- Check existance of exMPI02 when configuring both library and
   examples together
 
-2 Sep 2015 A.Dotti 
+2 Sep 2015 A.Dotti
 - Implementing G4 convention on lib[64] for output
-- Adding advanced option G4MPI_OLD_MPI to set old MPI 
-  back-compatible flag for old MPI signatures 
+- Adding advanced option G4MPI_OLD_MPI to set old MPI
+  back-compatible flag for old MPI signatures
 
 2 Sep 2015 A.Dotti (MPI-V10-01-20)
 - Fixing previus tag for ctest usage
@@ -166,7 +180,7 @@ be used as a substitute for writing good git commit messages!
 - Code cleanup
 
 20 Aug 2015 A. DOtti (MPI-V10-01-15)
-- Fixing race condition in exMPI03 for merging 
+- Fixing race condition in exMPI03 for merging
 
 19 Aug 2015 A. Dotti (MPI-V10-01-14)
 - Functionalities shown in exMPI03:
@@ -174,7 +188,7 @@ be used as a substitute for writing good git commit messages!
   - New merging of user data associated to Run
 
 25 July 2015 A. Dotti (MPI-V10-01-13)
-- Fix compilation error 
+- Fix compilation error
 
 24 July 2015 A. Dotti (MPI-V10-01-12)
 - Increasing verbosity during cmake phase to print out
@@ -195,7 +209,7 @@ be used as a substitute for writing good git commit messages!
 - Added implementation of histo merger with use of g4analysis
   and with use of g4tools; kept temporarily old merger class
 - Fixed exMPI03 Analysis class: separated Close() from Save() to
-  avoid resetting histogram before performing Merge.  
+  avoid resetting histogram before performing Merge.
 
 17 Feb 2015 A.Dotti (MPI-V10-01-05)
 - Adding MPI examples for ctest/cdash
@@ -205,7 +219,7 @@ be used as a substitute for writing good git commit messages!
 
 10 Feb 2015 A.Dotti (MPI-V10-01-01,02,03)
 - Fix for sequential mode
-- Simplify cmake 
+- Simplify cmake
 - Fix for possible issues with allocation of axis
 
 6 Feb 2015 A.Dotti (MPI-V10-01-00)
@@ -221,12 +235,12 @@ be used as a substitute for writing good git commit messages!
   (Bug #1653)
 
 13 June 2014 A. Dotti (MPI-V10-00-01)
-- Adding first version of G4RunMerger and 
+- Adding first version of G4RunMerger and
   G4ScorerMerger
 
 10 June 2014 A. Dotti (MPI-V10-00-00)
 - New CMake receipe: increase portability of the code
- 
+
 10 Novembeer 2013 K. Murakami (MPI-V09-06-00)
 [source]
 - new coding guide line
@@ -235,7 +249,7 @@ be used as a substitute for writing good git commit messages!
 - MT migration : beamOn thread stacked to main for MT
                  use /run/beamOn command, instead of direct call of RM.BeamOn()
 [examples]
-- change coding guideling to the example guide 
+- change coding guideling to the example guide
 - MT migration
 - PhysicsList is changed to FTFP_BERT
 - add run.mac
@@ -256,7 +270,7 @@ be used as a substitute for writing good git commit messages!
   - Removed exMPI02/FindROOT.cmake (available with Geant4 distribution)
   - Minor changes in exMPI01, exMPI02 CMake build in order to be able
     to build examples from the upper directories
-  - Added comment lines 
+  - Added comment lines
   - Added copying macros in the build area
   - Install targets under CMAKE_INSTALL_PREFIX/bin and not in source
 
@@ -294,7 +308,7 @@ be used as a substitute for writing good git commit messages!
  - changed "beamOn" behavior for better performance
     * thread-out for interactive, on-thread for batch
  << exMPI01 >>
- - use G4UIcsh instead of G4UItcsh because OpenMPI is now default. 
+ - use G4UIcsh instead of G4UItcsh because OpenMPI is now default.
  - use G4eMultipleScattering instead of obsolete G4MultipleScattering.
  << exMPI02 >>
  - use G4UIcsh instead of G4UItcsh because OpenMPI is now default.

@@ -31,12 +31,12 @@
 #include "G4ToolsSGViewer.hh"
 #include "G4UIcmdWithABool.hh"
 
-#include <tools/fpng>
-#include <tools/sto>
-#include <tools/toojpeg>
-#include <tools/tos>
+#include <tools/fpng.hh>
+#include <tools/sto.hh>
+#include <tools/toojpeg.hh>
+#include <tools/tos.hh>
 
-#include <tools/offscreen/sg_viewer>
+#include <tools/offscreen/sg_viewer.hh>
 
 class G4ToolsSGOffscreenViewer
   : public G4ToolsSGViewer<tools::offscreen::session, tools::offscreen::sg_viewer>

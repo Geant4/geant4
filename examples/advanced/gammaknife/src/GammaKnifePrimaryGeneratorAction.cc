@@ -25,27 +25,28 @@
 //
 
 #include "GammaKnifePrimaryGeneratorAction.hh"
+
 #include "GammaKnifeDetectorConstruction.hh"
-#include "G4ios.hh"
+
 #include "G4Event.hh"
 #include "G4GeneralParticleSource.hh"
-#include "G4ParticleTable.hh"
 #include "G4ParticleDefinition.hh"
-#include "Randomize.hh"
+#include "G4ParticleTable.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4ios.hh"
+#include "Randomize.hh"
 
 GammaKnifePrimaryGeneratorAction::GammaKnifePrimaryGeneratorAction()
 {
   particleSource = new G4GeneralParticleSource();
-}  
+}
 
 GammaKnifePrimaryGeneratorAction::~GammaKnifePrimaryGeneratorAction()
 {
   delete particleSource;
 }
 
-
 void GammaKnifePrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
   particleSource->GeneratePrimaryVertex(anEvent);
-} 
+}

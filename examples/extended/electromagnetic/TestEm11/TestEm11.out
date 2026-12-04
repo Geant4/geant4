@@ -11,23 +11,13 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
                                  : NIM A 835 (2016), 186-225
                              WWW : http://geant4.org/
 **************************************************************
-
-
-  Material:    G4_Si    density:  2.330 g/cm3   RadL:   9.366 cm   Nucl.Int.Length:  45.660 cm 
-                       Imean: 173.000 eV   temperature: 293.15 K  pressure:   1.00 atm
-
-   --->  Element: Si (Si)   Z = 14.0   N =    28   A = 28.085 g/mole
-         --->  Isotope:  Si28   Z = 14   N =  28   A =  27.98 g/mole   abundance: 92.230 %
-         --->  Isotope:  Si29   Z = 14   N =  29   A =  28.98 g/mole   abundance:  4.683 %
-         --->  Isotope:  Si30   Z = 14   N =  30   A =  29.97 g/mole   abundance:  3.087 %
-          ElmMassFraction: 100.00 %  ElmAbundance 100.00 % 
 
 /run/verbose 1
 #
@@ -88,7 +78,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -314,6 +303,24 @@ Threshold for very long decay time at rest        1 y
                            Hadronic Processes for GenericIon
   Process: RadioactiveDecay
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+      CSDA range table up to 1 GeV in 160 bins
+
+nuclearStopping:  for He3 SubType=8 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -331,6 +338,48 @@ ionIoni:  for alpha  XStype:3  SubType=2
 nuclearStopping:  for alpha SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+      CSDA range table up to 1 GeV in 160 bins
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV  deltaVI
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV  deltaVI
+      CSDA range table up to 1 GeV in 160 bins
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
+      CSDA range table up to 1 GeV in 160 bins
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -358,6 +407,34 @@ hPairProd:  for anti_proton  XStype:1  SubType=4
       Sampling table 17x1001, from 7.50618 GeV to 100 TeV 
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
            hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
+      CSDA range table up to 1 GeV in 160 bins
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
+      CSDA range table up to 1 GeV in 160 bins
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -521,6 +598,34 @@ hPairProd:  for pi-  XStype:1  SubType=4
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
            hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
 
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV  deltaVI
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV  deltaVI
+      CSDA range table up to 1 GeV in 160 bins
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
+      CSDA range table up to 1 GeV in 160 bins
+
 ========= Table of registered couples ============================
 
 Index : 0     used in the geometry : Yes
@@ -545,96 +650,12 @@ Index : 1     used in the geometry : Yes
  Initial seed (index) = 0
  Current couple of seeds = 9876, 54321
 ----------------------------------------
-=======================================================================
-======                 Electromagnetic Physics Parameters      ========
-=======================================================================
-LPM effect enabled                                 1
-Enable creation and use of sampling tables         0
-Apply cuts on all EM processes                     0
-Use combined TransportationWithMsc                 Disabled
-Use general process                                1
-Enable linear polarisation for gamma               0
-Enable photoeffect sampling below K-shell          1
-Enable sampling of quantum entanglement            0
-X-section factor for integral approach             0.8
-Min kinetic energy for tables                      10 eV 
-Max kinetic energy for tables                      100 TeV
-Number of bins per decade of a table               20
-Verbose level                                      1
-Verbose level for worker thread                    0
-Bremsstrahlung energy threshold above which 
-  primary e+- is added to the list of secondary    100 TeV
-Bremsstrahlung energy threshold above which primary
-  muon/hadron is added to the list of secondary    100 TeV
-Positron annihilation at rest model                AllisonPositronium
-Enable 3 gamma annihilation on fly                 0
-Lowest triplet kinetic energy                      1 MeV
-Enable sampling of gamma linear polarisation       0
-5D gamma conversion model type                     0
-5D gamma conversion model on isolated ion          0
-Use RiGe 5D e+e- pair production model by muons    0
-Livermore data directory                           epics_2017
-=======================================================================
-======                 Ionisation Parameters                   ========
-=======================================================================
-Step function for e+-                              (0.2, 0.1 mm)
-Step function for muons/hadrons                    (0.2, 0.05 mm)
-Step function for light ions                       (0.1, 0.02 mm)
-Step function for general ions                     (0.1, 0.001 mm)
-Lowest e+e- kinetic energy                         100 eV 
-Lowest muon/hadron kinetic energy                  1 keV
-Use ICRU90 data                                    1
-Fluctuations of dE/dx are enabled                  1
-Type of fluctuation model for leptons and hadrons  Urban
-Use built-in Birks saturation                      0
-Build CSDA range enabled                           1
-Use cut as a final range enabled                   0
-Enable angular generator interface                 1
-Enable parallel initialisation of physics tables   0
-Max kinetic energy for CSDA tables                 1 GeV
-Max kinetic energy for NIEL computation            1 MeV
-Linear loss limit                                  0.01
-Read data from file for e+e- pair production by mu 0
-=======================================================================
-======                 Multiple Scattering Parameters          ========
-=======================================================================
-Type of msc step limit algorithm for e+-           3
-Type of msc step limit algorithm for muons/hadrons 0
-Msc lateral displacement for e+- enabled           1
-Msc lateral displacement for muons and hadrons     1
-Urban msc model lateral displacement alg96         1
-Range factor for msc step limit for e+-            0.04
-Range factor for msc step limit for muons/hadrons  0.2
-Geometry factor for msc step limitation of e+-     2.5
-Safety factor for msc step limit for e+-           0.6
-Skin parameter for msc step limitation of e+-      1
-Lambda limit for msc step limit for e+-            1 mm
-Use Mott correction for e- scattering              1
-Factor used for dynamic computation of angular 
-  limit between single and multiple scattering     1
-Fixed angular limit between single 
-  and multiple scattering                          3.1416 rad
-Upper energy limit for e+- multiple scattering     100 MeV
-Type of electron single scattering model           0
-Type of nuclear form-factor                        1
-Screening factor                                   1
-=======================================================================
-======                 Atomic Deexcitation Parameters          ========
-=======================================================================
-Fluorescence enabled                               1
-Directory in G4LEDATA for fluorescence data files  fluor
-Auger electron cascade enabled                     0
-PIXE atomic de-excitation enabled                  0
-De-excitation module ignores cuts                  0
-Type of PIXE cross section for hadrons             Empirical
-Type of PIXE cross section for e+-                 Livermore
-=======================================================================
 --> Event 0 starts.
 --> Event 10000 starts.
  Run terminated.
 Run Summary
   Number of events processed : 20000
-  User=0.660000s Real=0.661705s Sys=0.000000s
+  User=0.640000s Real=0.639148s Sys=0.000000s
 
  ======================== run summary =====================
 
@@ -661,5 +682,5 @@ Run Summary
 ----------------------------------------
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 9 of which, static: 0
-Dynamic pools deleted: 9 / Total memory freed: 0.014 MB
+Dynamic pools deleted: 9 / Total memory freed: 0.012 MB
 ============================================================

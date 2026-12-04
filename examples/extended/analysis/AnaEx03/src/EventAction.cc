@@ -46,7 +46,8 @@ EventAction::~EventAction() = default;
 void EventAction::BeginOfEventAction(const G4Event* evt)
 {
   G4int evtNb = evt->GetEventID();
-  if (evtNb % fPrintModulo == 0) {
+  if (evtNb % fPrintModulo == 0)
+  {
     G4cout << "\n---> Begin of event: " << evtNb << G4endl;
   }
 
@@ -62,12 +63,14 @@ void EventAction::EndOfEventAction(const G4Event*)
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
   analysisManager->FillH1(0, fEnergyAbs);
-  if (analysisManager->GetH1(1) != nullptr) {
+  if (analysisManager->GetH1(1) != nullptr)
+  {
     // histogram may not exist for all runs
     analysisManager->FillH1(1, fEnergyGap);
   }
   analysisManager->FillH1(2, fTrackLAbs);
-  if (analysisManager->GetH1(3) != nullptr) {
+  if (analysisManager->GetH1(3) != nullptr)
+  {
     // histogram may not exist for all runs
     analysisManager->FillH1(3, fTrackLGap);
   }

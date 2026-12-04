@@ -40,7 +40,7 @@ target_link_libraries(RE03 ${Geant4_LIBRARIES} )
 # relies on these scripts being in the current working directory.
 #
 set(RE03_SCRIPTS
-    run.mac run2.mac run3.mac run4.mac run5.mac vis.mac
+    run.mac run2.mac run3.mac run4.mac run5.mac run6.mac vis.mac
   )
 
 foreach(_script ${RE03_SCRIPTS})
@@ -55,4 +55,3 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS RE03 DESTINATION bin)
-

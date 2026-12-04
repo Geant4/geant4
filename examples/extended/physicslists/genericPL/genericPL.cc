@@ -71,7 +71,8 @@ int main(int argc, char** argv)
 {
   // Evaluate arguments
   //
-  if (argc > 9) {
+  if (argc > 9)
+  {
     PrintUsage();
     return 1;
   }
@@ -83,7 +84,8 @@ int main(int argc, char** argv)
 #ifdef G4MULTITHREADED
   G4int nofThreads = 0;
 #endif
-  for (G4int i = 1; i < argc; i = i + 2) {
+  for (G4int i = 1; i < argc; i = i + 2)
+  {
     if (G4String(argv[i]) == "-m")
       macro = argv[i + 1];
     else if (G4String(argv[i]) == "-u")
@@ -91,11 +93,13 @@ int main(int argc, char** argv)
     else if (G4String(argv[i]) == "-p")
       physListMacro = argv[i + 1];
 #ifdef G4MULTITHREADED
-    else if (G4String(argv[i]) == "-t") {
+    else if (G4String(argv[i]) == "-t")
+    {
       nofThreads = G4UIcommand::ConvertToInt(argv[i + 1]);
     }
 #endif
-    else {
+    else
+    {
       PrintUsage();
       return 1;
     }
@@ -104,7 +108,8 @@ int main(int argc, char** argv)
   // Detect interactive mode (if no arguments) and define UI session
   //
   G4UIExecutive* ui = nullptr;
-  if (!macro.size()) {
+  if (!macro.size())
+  {
     ui = new G4UIExecutive(argc, argv, session);
   }
 
@@ -114,7 +119,8 @@ int main(int argc, char** argv)
   // Construct the run manager
   auto* runManager = G4RunManagerFactory::CreateRunManager();
 #ifdef G4MULTITHREADED
-  if (nofThreads > 0) {
+  if (nofThreads > 0)
+  {
     runManager->SetNumberOfThreads(nofThreads);
   }
 #endif
@@ -124,12 +130,14 @@ int main(int argc, char** argv)
 
   // Physics List
   G4VModularPhysicsList* physList = nullptr;
-  if (physListMacro.size()) {
+  if (physListMacro.size())
+  {
     // via macro
     physList = new G4GenericPhysicsList();
     UImanager->ApplyCommand("/control/execute " + physListMacro);
   }
-  else {
+  else
+  {
     // from vector of physics cobstructor names
     auto myConstructors = new std::vector<G4String>;
 
@@ -158,12 +166,14 @@ int main(int argc, char** argv)
   // G4VisManager* visManager = new G4VisExecutive("Quiet");
   visManager->Initialize();
 
-  if (macro.size()) {
+  if (macro.size())
+  {
     // batch mode
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + macro);
   }
-  else {
+  else
+  {
     // interactive mode : define UI session
     UImanager->ApplyCommand("/control/execute init_vis.mac");
     ui->SessionStart();

@@ -77,13 +77,16 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fMaterial) {
+  if (command == fMaterial)
+  {
     fDetector->SetMaterial(newValue);
   }
-  if (command == fRadius) {
+  if (command == fRadius)
+  {
     fDetector->SetRadius(fRadius->GetNewDoubleValue(newValue));
   }
-  if (command == fUpdateCommand) {
+  if (command == fUpdateCommand)
+  {
     fDetector->UpdateGeometry();
   }
 }

@@ -26,8 +26,8 @@
 /// \file DicomBeamControlPoint.hh
 /// \brief Definition of the DicomBeamControlPoint class
 
-#ifndef DicomBeamControlPoint__HH
-#define DicomBeamControlPoint__HH
+#ifndef DICOMBEAMCONTROLPOINT__HH
+#define DICOMBEAMCONTROLPOINT__HH
 
 #include "dcmtk/dcmrt/seq/drtcps.h"  // for ControlPointSequence
 

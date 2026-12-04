@@ -42,8 +42,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef RMC01DetectorMessenger_h
-#define RMC01DetectorMessenger_h 1
+#ifndef RMC01DETECTORMESSENGER_H
+#define RMC01DETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

@@ -77,5 +77,3 @@ add_custom_target(ExampleCompositeCalorimeter DEPENDS CompositeCalorimeter)
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS CompositeCalorimeter DESTINATION bin)
-
-

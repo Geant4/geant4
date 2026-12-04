@@ -21,7 +21,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2022-01-28 Ben Morgan (physics-lists-V11-00-01)
 - Replace `geant4_global_library_target` with direct file inclusion and
   call to `geant4_add_category` to define library build from source modules.
-  
+
 ## 2021-12-10 Ben Morgan (physics-lists-V11-00-00)
 - Change to new Markdown History format
 
@@ -31,7 +31,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 25-08-2021 Dennis Wright (physics-lists-V10-07-02)
 - completed name migration by replacing G4RadioactiveDecayBase with
-  G4RadioactiveDecay everywhere in physics_lists (/lists, /constructors) 
+  G4RadioactiveDecay everywhere in physics_lists (/lists, /constructors)
 
 16-04-2021 Ben Morgan (physics-lists-V10-07-01)
 - Migrate build to modular CMake API

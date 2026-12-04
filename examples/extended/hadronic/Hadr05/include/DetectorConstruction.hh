@@ -26,8 +26,8 @@
 /// \file DetectorConstruction.hh
 /// \brief Definition of the DetectorConstruction class
 
-#ifndef DetectorConstruction_h
-#define DetectorConstruction_h 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "G4Cache.hh"
 #include "G4VUserDetectorConstruction.hh"

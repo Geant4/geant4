@@ -45,21 +45,24 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PrimaryGeneratorAction::PrimaryGeneratorAction() {
-  fDetector = dynamic_cast<const DetectorConstruction *>(
+PrimaryGeneratorAction::PrimaryGeneratorAction()
+{
+  fDetector = dynamic_cast<const DetectorConstruction*>(
     G4RunManager::GetRunManager()->GetUserDetectorConstruction());
   fParticleGun = std::make_unique<G4ParticleGun>(1);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PrimaryGeneratorAction::~PrimaryGeneratorAction() {
+PrimaryGeneratorAction::~PrimaryGeneratorAction()
+{
   G4StateManager::GetStateManager()->DeregisterDependent(this);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void PrimaryGeneratorAction::GeneratePrimaries(G4Event *anEvent) {
+void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
+{
   const G4double R = fDetector->GetNPRadius();
   G4double Ryz = 9999;
 
@@ -69,15 +72,14 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event *anEvent) {
   constexpr G4double scale = 1.;
 
   G4double xpos = 0, ypos = 0, zpos = 0;
-  while (!(Ryz < R)) {
+  while (!(Ryz < R))
+  {
     ypos = (2. * G4UniformRand() - 1.) * R;
     zpos = (2. * G4UniformRand() - 1.) * R;
     Ryz = std::sqrt(ypos * ypos + zpos * zpos);
   }
   xpos = std::sqrt(R * R - (ypos * ypos + zpos * zpos));
-  fParticleGun->SetParticlePosition(G4ThreeVector(-xpos * scale,
-                                                  ypos * scale,
-                                                  zpos * scale));
+  fParticleGun->SetParticlePosition(G4ThreeVector(-xpos * scale, ypos * scale, zpos * scale));
   fParticleGun->SetParticleMomentumDirection(G4ThreeVector(1, 0, 0));
 
   fParticleGun->GeneratePrimaryVertex(anEvent);
@@ -85,8 +87,10 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event *anEvent) {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4bool PrimaryGeneratorAction::Notify(G4ApplicationState requestedState) {
-  if (requestedState == G4State_Idle) {
+G4bool PrimaryGeneratorAction::Notify(G4ApplicationState requestedState)
+{
+  if (requestedState == G4State_Idle)
+  {
     if (fParticleGun != nullptr) return true;
     const G4double R = fDetector->GetNPRadius();
     G4double Ryz = 9999;
@@ -96,7 +100,8 @@ G4bool PrimaryGeneratorAction::Notify(G4ApplicationState requestedState) {
 
     fParticleGun->SetParticleMomentumDirection(G4ThreeVector(-1, 0, 0));
 
-    while (!(Ryz < R)) {
+    while (!(Ryz < R))
+    {
       const G4double ypos = (2. * G4UniformRand() - 1.) * R;
       const G4double zpos = (2. * G4UniformRand() - 1.) * R;
       Ryz = std::sqrt(ypos * ypos + zpos * zpos);

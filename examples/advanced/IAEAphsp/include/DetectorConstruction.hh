@@ -24,8 +24,8 @@
 // ********************************************************************
 //
 
-#ifndef DetectorConstruction_h
-#define DetectorConstruction_h 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -36,29 +36,25 @@ class G4LogicalVolume;
 class G4Material;
 class DetectorMessenger;
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class DetectorConstruction : public G4VUserDetectorConstruction
 {
-public:
+  public:
+    DetectorConstruction();
+    virtual ~DetectorConstruction() override;
 
-  DetectorConstruction();
-  virtual ~DetectorConstruction() override;
+    G4VPhysicalVolume* Construct() override;
 
-  G4VPhysicalVolume* Construct() override;
+    void DumpGeometryParameters();
 
-  void DumpGeometryParameters();
+    inline void SetWorldXY(G4double val) { fWorldXY = val; }
+    inline void SetWorldZ(G4double val) { fWorldZ = val; }
 
-  inline void SetWorldXY(G4double val)   { fWorldXY = val; }
-  inline void SetWorldZ(G4double val)    { fWorldZ = val; }
-
-
-private:  
-
-  G4double fWorldXY, fWorldZ;
-  G4Material* fWorldMat;
-  DetectorMessenger* fMessenger;
+  private:
+    G4double fWorldXY, fWorldZ;
+    G4Material* fWorldMat;
+    DetectorMessenger* fMessenger;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

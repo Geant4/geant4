@@ -24,32 +24,31 @@
 // ********************************************************************
 //
 // This example is provided by the Geant4-DNA collaboration
-// Any report or published results obtained using the Geant4-DNA software 
+// Any report or published results obtained using the Geant4-DNA software
 // shall cite the following Geant4-DNA collaboration publication:
 // Med. Phys. 37 (2010) 4692-4708
 // The Geant4-DNA web site is available at http://geant4-dna.org
-// 
+//
 // If you use this example, please cite the following publication:
 // Rad. Prot. Dos. 133 (2009) 2-11
 
-#ifndef EMField_h
-#define EMField_h 1
+#ifndef EMFIELD_H
+#define EMFIELD_H
 
 #include "G4ElectroMagneticField.hh"
 #include "G4TransportationManager.hh"
 
 class EMField
 #ifndef STANDALONE
- : public G4ElectroMagneticField
+  : public G4ElectroMagneticField
 #endif
 
-{  
+{
   public:
-
     explicit EMField();
-  
-    void  GetFieldValue( const  double Point[4], double *Bfield ) const;
-		       
-    G4bool DoesFieldChangeEnergy() const {return true;}
+
+    void GetFieldValue(const double Point[4], double* Bfield) const;
+
+    G4bool DoesFieldChangeEnergy() const { return true; }
 };
 #endif

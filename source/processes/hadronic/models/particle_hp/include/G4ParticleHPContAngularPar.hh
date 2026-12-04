@@ -33,8 +33,8 @@
 #ifndef G4PARTICLEHPCONTANGULARPAR_HH
 #define G4PARTICLEHPCONTANGULARPAR_HH
 
-#include "G4Cache.hh"
 #include "G4InterpolationManager.hh"
+#include "G4ParticleHPCache.hh"
 #include "G4ParticleHPInterpolator.hh"
 #include "G4ParticleHPList.hh"
 #include "G4ReactionProduct.hh"
@@ -143,7 +143,7 @@ class G4ParticleHPContAngularPar
 
     G4ParticleHPInterpolator theInt;
 
-    G4Cache<toBeCached> fCache;
+    G4ParticleHPCache<toBeCached> fCache;
 
     G4bool adjustResult{true};
     // if not set it will not force the conservation of energy in angularRep==1,

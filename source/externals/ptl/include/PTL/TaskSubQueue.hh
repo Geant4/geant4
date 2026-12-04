@@ -102,7 +102,9 @@ TaskSubQueue::AcquireClaim()
     bool is_avail = m_available.load(std::memory_order_relaxed);
     if(!is_avail)
         return false;
+    // Synchronize queue accesses with the previous owner's ReleaseClaim().
     return m_available.compare_exchange_strong(is_avail, false,
+                                               std::memory_order_acquire,
                                                std::memory_order_relaxed);
 }
 

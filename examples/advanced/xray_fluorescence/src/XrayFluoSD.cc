@@ -36,50 +36,46 @@
 // -------------------------------------------------------------------
 
 #include "XrayFluoSD.hh"
-#include "XrayFluoSensorHit.hh"
+
 #include "XrayFluoDetectorConstruction.hh"
-#include "XrayFluoPlaneDetectorConstruction.hh"
 #include "XrayFluoMercuryDetectorConstruction.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4Step.hh"
-#include "G4VTouchable.hh"
-#include "G4TouchableHistory.hh"
+#include "XrayFluoPlaneDetectorConstruction.hh"
+#include "XrayFluoSensorHit.hh"
+
 #include "G4SDManager.hh"
-#include "G4ios.hh"
+#include "G4Step.hh"
+#include "G4TouchableHistory.hh"
+#include "G4VPhysicalVolume.hh"
 #include "G4VProcess.hh"
+#include "G4VTouchable.hh"
+#include "G4ios.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-XrayFluoSD::XrayFluoSD(G4String name,
-                                   XrayFluoDetectorConstruction* det)
-  :G4VSensitiveDetector(name),Detector(0),planeDetector(0),mercuryDetector(0)
+XrayFluoSD::XrayFluoSD(G4String name, XrayFluoDetectorConstruction* det)
+  : G4VSensitiveDetector(name), Detector(0), planeDetector(0), mercuryDetector(0)
 {
-
   Detector = det;
   collectionName.insert("HPGeCollection");
   HitHPGeID = new G4int[500];
   G4cout << "XrayFluoSD created" << G4endl;
-
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-XrayFluoSD::XrayFluoSD(G4String name,
-		       XrayFluoPlaneDetectorConstruction* det)
-  :G4VSensitiveDetector(name),Detector(0),planeDetector(0),mercuryDetector(0)
+XrayFluoSD::XrayFluoSD(G4String name, XrayFluoPlaneDetectorConstruction* det)
+  : G4VSensitiveDetector(name), Detector(0), planeDetector(0), mercuryDetector(0)
 {
   planeDetector = det;
   collectionName.insert("HPGeCollection");
   HitHPGeID = new G4int[500];
   G4cout << "XrayFluoSD created" << G4endl;
-
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-XrayFluoSD::XrayFluoSD(G4String name,
-		       XrayFluoMercuryDetectorConstruction* det)
-  :G4VSensitiveDetector(name),Detector(0),planeDetector(0),mercuryDetector(0)
+XrayFluoSD::XrayFluoSD(G4String name, XrayFluoMercuryDetectorConstruction* det)
+  : G4VSensitiveDetector(name), Detector(0), planeDetector(0), mercuryDetector(0)
 {
   mercuryDetector = det;
   collectionName.insert("HPGeCollection");
@@ -89,13 +85,9 @@ XrayFluoSD::XrayFluoSD(G4String name,
 
 // //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-
-
-
 XrayFluoSD::~XrayFluoSD()
 {
-
-  delete [] HitHPGeID;
+  delete[] HitHPGeID;
 
   // delete HPGeCollection;
 
@@ -105,123 +97,119 @@ XrayFluoSD::~XrayFluoSD()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void XrayFluoSD::Initialize(G4HCofThisEvent*)
- 
-//initializes HCE with the hits collection(s) created by this 
-  //sensitive detector
-{ 
-  HPGeCollection = new XrayFluoSensorHitsCollection
-    (SensitiveDetectorName,collectionName[0]); 
-  
+
+// initializes HCE with the hits collection(s) created by this
+// sensitive detector
+{
+  HPGeCollection = new XrayFluoSensorHitsCollection(SensitiveDetectorName, collectionName[0]);
+
   G4int nPixel = 0;
-  
-  if (Detector) {nPixel = Detector->GetNbOfPixels();}
-  else if (planeDetector) {nPixel = planeDetector->GetNbOfPixels();}
-  else if (mercuryDetector) {nPixel = mercuryDetector->GetNbOfPixels();}
-  
-  for (G4int j=0;j<nPixel;j++)
-    {HitHPGeID [j]= -1;};
+
+  if (Detector)
+  {
+    nPixel = Detector->GetNbOfPixels();
+  }
+  else if (planeDetector)
+  {
+    nPixel = planeDetector->GetNbOfPixels();
+  }
+  else if (mercuryDetector)
+  {
+    nPixel = mercuryDetector->GetNbOfPixels();
+  }
+
+  for (G4int j = 0; j < nPixel; j++)
+  {
+    HitHPGeID[j] = -1;
+  };
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-G4bool XrayFluoSD::ProcessHits(G4Step* aStep,G4TouchableHistory*)
-{	
-
-
-
+G4bool XrayFluoSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
+{
   G4double edep = aStep->GetTotalEnergyDeposit();
 
   /*
-    G4String particleName = aStep->GetTrack()->GetDynamicParticle()->GetDefinition()->GetParticleName();
+    G4String particleName =
+    aStep->GetTrack()->GetDynamicParticle()->GetDefinition()->GetParticleName();
 
     G4Track* track = aStep->GetTrack();
     G4int trackId = track->GetTrackID();
     //G4String processName = aStep->GetTrack()->GetCreatorProcess()->GetProcessName();
 
-    G4double partEnergy = aStep->GetPreStepPoint()->GetKineticEnergy(); 
+    G4double partEnergy = aStep->GetPreStepPoint()->GetKineticEnergy();
     G4double secondEnergy = aStep->GetPostStepPoint()->GetKineticEnergy();
     G4cout << " la particella che deposita e': " << particleName << " ha una energia di keV "
-	   << partEnergy  << " e deposita "<< edep << G4endl;
-    G4cout << " la particella creata ha energia cinetica: " << secondEnergy << G4endl;  
+     << partEnergy  << " e deposita "<< edep << G4endl;
+    G4cout << " la particella creata ha energia cinetica: " << secondEnergy << G4endl;
   */
 
-  if (edep==0.) return false;      
+  if (edep == 0.) return false;
 
-  //G4cout << " edep =  " << edep << G4endl;
+  // G4cout << " edep =  " << edep << G4endl;
 
-  G4TouchableHistory* theTouchable
-    = (G4TouchableHistory*)(aStep->GetPreStepPoint()->GetTouchable());
-    
+  G4TouchableHistory* theTouchable =
+    (G4TouchableHistory*)(aStep->GetPreStepPoint()->GetTouchable());
 
-
-  G4VPhysicalVolume* physVol = theTouchable->GetVolume(); 
+  G4VPhysicalVolume* physVol = theTouchable->GetVolume();
   G4int PixelNumber = 0;
 
-  if (Detector && Detector->GetNbOfPixels()>1) {PixelNumber= physVol->GetCopyNo();}
-  else if (planeDetector && planeDetector->GetNbOfPixels()>1) {PixelNumber= physVol->GetCopyNo();}
-  else if (mercuryDetector && mercuryDetector->GetNbOfPixels()>1) {PixelNumber= physVol->GetCopyNo();}
+  if (Detector && Detector->GetNbOfPixels() > 1)
+  {
+    PixelNumber = physVol->GetCopyNo();
+  }
+  else if (planeDetector && planeDetector->GetNbOfPixels() > 1)
+  {
+    PixelNumber = physVol->GetCopyNo();
+  }
+  else if (mercuryDetector && mercuryDetector->GetNbOfPixels() > 1)
+  {
+    PixelNumber = physVol->GetCopyNo();
+  }
 
-
-  
-  if ( HitHPGeID[PixelNumber]==-1)
-    { 
-      XrayFluoSensorHit* HPGeHit = new XrayFluoSensorHit();
-      HPGeHit->AddEnergy(edep);
-      HitHPGeID[PixelNumber] = HPGeCollection->insert(HPGeHit) - 1;
-      if (verboseLevel>0){
-	G4cout << " New Hit on pixel: " << PixelNumber << G4endl;
-      }
+  if (HitHPGeID[PixelNumber] == -1)
+  {
+    XrayFluoSensorHit* HPGeHit = new XrayFluoSensorHit();
+    HPGeHit->AddEnergy(edep);
+    HitHPGeID[PixelNumber] = HPGeCollection->insert(HPGeHit) - 1;
+    if (verboseLevel > 0)
+    {
+      G4cout << " New Hit on pixel: " << PixelNumber << G4endl;
     }
+  }
   else
-    { 
-      (*HPGeCollection)[HitHPGeID[PixelNumber]]->AddEnergy(edep);
-      //G4double ED =(*HPGeCollection)[HitHPGeID[PixelNumber]]->GetEdepTot(); 
-      if (verboseLevel>0)
-	G4cout << " Energy added to Pixel: " << PixelNumber << G4endl; 
-    }
-  
+  {
+    (*HPGeCollection)[HitHPGeID[PixelNumber]]->AddEnergy(edep);
+    // G4double ED =(*HPGeCollection)[HitHPGeID[PixelNumber]]->GetEdepTot();
+    if (verboseLevel > 0) G4cout << " Energy added to Pixel: " << PixelNumber << G4endl;
+  }
+
   return true;
 }
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void XrayFluoSD::EndOfEvent(G4HCofThisEvent* HCE)
 {
   static G4int HCID = -1;
-  if(HCID<0)
-  { HCID = G4SDManager::GetSDMpointer()->GetCollectionID(collectionName[0]); }
-  HCE->AddHitsCollection(HCID,HPGeCollection);
+  if (HCID < 0)
+  {
+    HCID = G4SDManager::GetSDMpointer()->GetCollectionID(collectionName[0]);
+  }
+  HCE->AddHitsCollection(HCID, HPGeCollection);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void XrayFluoSD::clear()
-{} 
+void XrayFluoSD::clear() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void XrayFluoSD::DrawAll()
-{} 
+void XrayFluoSD::DrawAll() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void XrayFluoSD::PrintAll()
-{} 
+void XrayFluoSD::PrintAll() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

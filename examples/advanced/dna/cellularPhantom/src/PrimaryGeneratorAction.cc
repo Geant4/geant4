@@ -42,13 +42,13 @@
 
 #include "PrimaryGeneratorAction.hh"
 
-#include <G4GeneralParticleSource.hh>
 #include "G4ParticleTable.hh"
+
+#include <G4GeneralParticleSource.hh>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PrimaryGeneratorAction::PrimaryGeneratorAction()
-:G4VUserPrimaryGeneratorAction()
+PrimaryGeneratorAction::PrimaryGeneratorAction() : G4VUserPrimaryGeneratorAction()
 {
   fGPS = new G4GeneralParticleSource();
 

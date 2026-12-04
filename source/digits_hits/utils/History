@@ -6,13 +6,18 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-20 Ben Morgan (detutil-V11-04-02)
+- G4ScoreQuantityMessenger: added /score/filter/ion and /score/filter/ions
+  - Calls associated methods in G4SDParticleFilter
+  - As provided in [GitHub PR 108](https://github.com/Geant4/geant4/pull/108)
+
 ## 2026-04-29 Makoto Asai (detutil-V11-04-01)
 - Polish drawing methods of scorers
  - Add options to refresh or overlay new scoring mesh
  - Add options to write more than one color charts
  - Optimize the background black painting behind the texts in color chart
  - Add/modify drawing and related UI commands based on above changes
- - Clean up the implementation of log-scale color map 
+ - Clean up the implementation of log-scale color map
 
 ## 2026-04-21 Akinori Kimura (detutil-V11-04-00)
 - Added draw method for Probe
@@ -30,7 +35,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Additional fix for probe scorer.
 
 ## 2023-04-28 Makoto Asai (detutil-V11-01-00)
-- Fixed probe scorer with alternative material setting, that didn't properly 
+- Fixed probe scorer with alternative material setting, that didn't properly
   work in tasking mode.
 
 ## 2022-11-29 I. Hrivnacova (detutil-V11-00-06)
@@ -71,7 +76,7 @@ September 27th, 2021 M. Asai (detutil-V10-07-05)
   Co-working with detscorer-V10-07-01.  Addressing to bug report #2418.
 
 August 23rd, 2021 M. Asai (detutil-V10-07-04)
-- G4VScoringMesh : Correct the warning messages when the size or number 
+- G4VScoringMesh : Correct the warning messages when the size or number
   of bins have already been set but tried to change.
 
 July 22nd, 2021 I. Hrivnacova (detutil-V10-07-03)
@@ -216,4 +221,3 @@ November 18, 2005  M.Asai (detutils-V07-01-01)
 
 November 16, 2005  M.Asai (detutils-V07-01-00)
 - Created.
-

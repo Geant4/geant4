@@ -26,8 +26,8 @@
 /// \file PrimaryKiller.hh
 /// \brief Definition of the scavenger::PrimaryKiller class
 
-#ifndef SCAVENGER_PKiller_h
-#define SCAVENGER_PKiller_h 1
+#ifndef SCAVENGER_PKILLER_H
+#define SCAVENGER_PKILLER_H
 
 #include "G4SystemOfUnits.hh"
 

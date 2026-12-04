@@ -144,7 +144,7 @@ List of fixes included in this public patch since the public release 11.1.1:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 11.1 series.
   o  Technical notes distributed for release 11.1 are also applicable and

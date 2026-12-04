@@ -25,160 +25,179 @@
 //
 ///////////////////////////////////////////////////////////////////////////////
 // File: CCalMaterial.cc
-// Description: CCalMaterial transient class to store information from 
+// Description: CCalMaterial transient class to store information from
 //              material table (database) which is used to make a G4Material
 ///////////////////////////////////////////////////////////////////////////////
 #include "CCalMaterial.hh"
 
-//#define debug
+// #define debug
 
-CCalMaterial::CCalMaterial(G4String mat, G4double dens, G4int nconst, 
-                           CCalMaterial** constituents, G4double* weights,
-                           FractionType ft): name(mat), density(dens) {
+CCalMaterial::CCalMaterial(G4String mat, G4double dens, G4int nconst, CCalMaterial** constituents,
+                           G4double* weights, FractionType ft)
+  : name(mat), density(dens)
+{
   nElem = 0;
-  
-  G4int i=0;
-  for (i=0; i<nconst; i++)
+
+  G4int i = 0;
+  for (i = 0; i < nconst; i++)
     nElem += constituents[i]->NElements();
 
   theElements = new G4String[nElem];
-  theWeights  = new G4double[nElem];
+  theWeights = new G4double[nElem];
 
   G4double factor;
-  G4int nelem=0;
-  for (i=0; i<nconst; i++) {
-    if (ft==FTWeight)
-      factor=1.0;
+  G4int nelem = 0;
+  for (i = 0; i < nconst; i++)
+  {
+    if (ft == FTWeight)
+      factor = 1.0;
     else
-      factor=constituents[i]->Density();
-    for (G4int j=0; j<constituents[i]->NElements(); j++) {
+      factor = constituents[i]->Density();
+    for (G4int j = 0; j < constituents[i]->NElements(); j++)
+    {
       theElements[nelem] = constituents[i]->Element(j);
-      theWeights[nelem]  = constituents[i]->Weight(j)* weights[i] * factor;
+      theWeights[nelem] = constituents[i]->Weight(j) * weights[i] * factor;
       nelem++;
     }
   }
 
-  if (density<0) { //Let's compute density
+  if (density < 0)
+  {  // Let's compute density
     computeDensity(nconst, constituents, weights, ft);
   }
   closeMaterial();
 }
 
-CCalMaterial::CCalMaterial(const CCalMaterial& mat):
-  name(mat.name), density(mat.density), nElem(mat.nElem) {
+CCalMaterial::CCalMaterial(const CCalMaterial& mat)
+  : name(mat.name), density(mat.density), nElem(mat.nElem)
+{
   theElements = new G4String[nElem];
-  theWeights  = new G4double[nElem];
-  for (G4int i=0; i<nElem; i++){
-    theElements[i]=mat.theElements[i];
-    theWeights[i]=mat.theWeights[i];
+  theWeights = new G4double[nElem];
+  for (G4int i = 0; i < nElem; i++)
+  {
+    theElements[i] = mat.theElements[i];
+    theWeights[i] = mat.theWeights[i];
   }
 }
 
-CCalMaterial::~CCalMaterial() {
-  if (theElements)
-    delete[] theElements;
-  if (theWeights)
-    delete[] theWeights;
+CCalMaterial::~CCalMaterial()
+{
+  if (theElements) delete[] theElements;
+  if (theWeights) delete[] theWeights;
 }
 
-void CCalMaterial::computeDensity(G4int nconst, 
-                                  CCalMaterial** constituents, 
-                                  G4double* weights, FractionType ft) {
-  G4double mass=0;
-  G4double volume=0;
-  for (G4int i=0; i<nconst; i++) {
-    if (ft==FTWeight) {
-      mass+=weights[i];
-      volume+=(weights[i]/constituents[i]->Density());
+void CCalMaterial::computeDensity(G4int nconst, CCalMaterial** constituents, G4double* weights,
+                                  FractionType ft)
+{
+  G4double mass = 0;
+  G4double volume = 0;
+  for (G4int i = 0; i < nconst; i++)
+  {
+    if (ft == FTWeight)
+    {
+      mass += weights[i];
+      volume += (weights[i] / constituents[i]->Density());
     }
-    else { //by volume
-      mass+=(weights[i]*constituents[i]->Density());
-      volume+=weights[i];
+    else
+    {  // by volume
+      mass += (weights[i] * constituents[i]->Density());
+      volume += weights[i];
     }
   }
-  density=mass/volume;
+  density = mass / volume;
 }
 
-CCalMaterial& CCalMaterial::operator=(const CCalMaterial& mat){
-  if(theElements)
-    delete[] theElements;
-  if(theWeights)
-    delete[] theWeights;
+CCalMaterial& CCalMaterial::operator=(const CCalMaterial& mat)
+{
+  if (theElements) delete[] theElements;
+  if (theWeights) delete[] theWeights;
 
-  name=mat.name;
-  density=mat.density;
-  nElem=mat.nElem;
-  
+  name = mat.name;
+  density = mat.density;
+  nElem = mat.nElem;
+
   theElements = new G4String[nElem];
-  theWeights  = new G4double[nElem];
-  for (G4int i=0; i<nElem; i++){
-    theElements[i]=mat.theElements[i];
-    theWeights[i]=mat.theWeights[i];
+  theWeights = new G4double[nElem];
+  for (G4int i = 0; i < nElem; i++)
+  {
+    theElements[i] = mat.theElements[i];
+    theWeights[i] = mat.theWeights[i];
   }
   return *this;
 }
 
-G4bool CCalMaterial::operator==(const CCalMaterial& mat) const{
-  return (name==mat.name);
+G4bool CCalMaterial::operator==(const CCalMaterial& mat) const
+{
+  return (name == mat.name);
 }
 
-G4bool CCalMaterial::operator!=(const CCalMaterial& mat) const{
-  return (name!=mat.name);
+G4bool CCalMaterial::operator!=(const CCalMaterial& mat) const
+{
+  return (name != mat.name);
 }
 
-void CCalMaterial::closeMaterial() {
-  G4int trueConst=0;
+void CCalMaterial::closeMaterial()
+{
+  G4int trueConst = 0;
 
-  G4double norm=0;
+  G4double norm = 0;
 
-  for (G4int i=0; i<nElem; i++) {
-    norm+=theWeights[i];
-    if (theElements[i]!="") {
+  for (G4int i = 0; i < nElem; i++)
+  {
+    norm += theWeights[i];
+    if (theElements[i] != "")
+    {
       trueConst++;
-      for (G4int j=i+1; j<nElem; j++) {
-        if(theElements[i]==theElements[j]){
-          theWeights[i]+=theWeights[j];
-          theElements[j]="";
+      for (G4int j = i + 1; j < nElem; j++)
+      {
+        if (theElements[i] == theElements[j])
+        {
+          theWeights[i] += theWeights[j];
+          theElements[j] = "";
         }
-      }//for j
-    } //if
-  }//for i
+      }  // for j
+    }  // if
+  }  // for i
 
-  if (trueConst != nElem) {
+  if (trueConst != nElem)
+  {
     G4String* newConst = new G4String[trueConst];
     G4double* newWeight = new G4double[trueConst];
-    
-    G4int newi=0;
-    for(G4int i=0; i<nElem; i++){
-      if (theElements[i]!="") {
-        newConst[newi]  = theElements[i];
-        newWeight[newi] = theWeights[i]/norm;
+
+    G4int newi = 0;
+    for (G4int i = 0; i < nElem; i++)
+    {
+      if (theElements[i] != "")
+      {
+        newConst[newi] = theElements[i];
+        newWeight[newi] = theWeights[i] / norm;
         newi++;
       }
     }
 
-#ifdef debug    
-    G4cout << "\tGoing from " << nElem <<" constituents to " << trueConst << G4endl;
+#ifdef debug
+    G4cout << "\tGoing from " << nElem << " constituents to " << trueConst << G4endl;
 #endif
-    nElem=trueConst;
-    
+    nElem = trueConst;
+
     delete[] theElements;
     delete[] theWeights;
 
-    theElements=newConst;
-    theWeights=newWeight;
+    theElements = newConst;
+    theWeights = newWeight;
   }
-  else { //Let's normalize the weights
-    for (G4int i=0; i<nElem; i++)
-      theWeights[i] = theWeights[i]/norm;
+  else
+  {  // Let's normalize the weights
+    for (G4int i = 0; i < nElem; i++)
+      theWeights[i] = theWeights[i] / norm;
   }
 }
 
-std::ostream& operator<<(std::ostream& os, const CCalMaterial& mat) {
+std::ostream& operator<<(std::ostream& os, const CCalMaterial& mat)
+{
   os << mat.name << G4endl;
-  os << "Density= " << mat.density << " g/cm3. Number of Elements: "
-     << mat.nElem << G4endl;
-  for (G4int i=0; i<mat.nElem; i++)
+  os << "Density= " << mat.density << " g/cm3. Number of Elements: " << mat.nElem << G4endl;
+  for (G4int i = 0; i < mat.nElem; i++)
     os << '\t' << mat.theElements[i] << '\t' << mat.theWeights[i] << G4endl;
   return os;
 }

@@ -75,20 +75,25 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::SetMode(const G4String& name)
 {
-  if (verboseLevel > -1) {
+  if (verboseLevel > -1)
+  {
     G4cout << "PhysicsList::SetMode: <" << name << ">" << G4endl;
   }
 
-  if (name == "processes") {
+  if (name == "processes")
+  {
     fEmPhysicsList.reset(new G4EmStandardPhysics(GetVerboseLevel()));
   }
-  else if (name == "tracking") {
+  else if (name == "tracking")
+  {
     fEmPhysicsList.reset(new PhysicsListEmStandardTracking(GetVerboseLevel()));
   }
-  else if (name == "specialized") {
+  else if (name == "specialized")
+  {
     fEmPhysicsList.reset(new PhysicsListEmSpecialized(GetVerboseLevel()));
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::SetMode: <" << name << ">"
            << " is not defined" << G4endl;
   }

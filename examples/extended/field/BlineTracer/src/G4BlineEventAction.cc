@@ -70,11 +70,13 @@ void G4BlineEventAction::BeginOfEventAction(const G4Event*) {}
 void G4BlineEventAction::EndOfEventAction(const G4Event* evt)
 {
   G4TrajectoryContainer* trajectoryContainer = evt->GetTrajectoryContainer();
-  if (trajectoryContainer) {
+  if (trajectoryContainer)
+  {
     // visualisation
     // -------------
 
-    if (fDrawBline || fDrawPoints) {
+    if (fDrawBline || fDrawPoints)
+    {
       G4int n_point = (*(evt->GetTrajectoryContainer()))[0]->GetPointEntries();
 
       G4Polyline pPolyline;
@@ -85,7 +87,8 @@ void G4BlineEventAction::EndOfEventAction(const G4Event* evt)
       stepPoints.SetFillStyle(G4VMarker::filled);
       stepPoints.SetVisAttributes(fTrajectoryVisAttributes.back());
 
-      for (G4int i = 0; i < n_point; i++) {
+      for (G4int i = 0; i < n_point; i++)
+      {
         G4ThreeVector pos =
           ((G4TrajectoryPoint*)((*(evt->GetTrajectoryContainer()))[0]->GetPoint(i)))->GetPosition();
         if (fDrawBline) pPolyline.push_back(pos);
@@ -108,13 +111,15 @@ void G4BlineEventAction::DrawFieldLines(G4double, G4double, G4double)
   size_t npoints = fTrajectoryPoints.size();
 
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (!pVVisManager) {
+  if (!pVVisManager)
+  {
     G4Exception("G4BlineEventAction::DrawFieldLines()", "NullPointer", JustWarning,
                 "Missing visualisation driver for visualising magnetic field lines!");
     return;
   }
 
-  if (nline == 0) {
+  if (nline == 0)
+  {
     G4cout << "WARNING - G4BlineEventAction::DrawFieldLines()" << G4endl
            << "          There is nothing to visualise !" << G4endl;
     return;

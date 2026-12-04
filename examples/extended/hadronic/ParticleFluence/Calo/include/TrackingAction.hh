@@ -26,8 +26,8 @@
 /// \file TrackingAction.hh
 /// \brief Definition of the TrackingAction class
 
-#ifndef TrackingAction_h
-#define TrackingAction_h 1
+#ifndef TRACKINGACTION_H
+#define TRACKINGACTION_H
 
 #include "G4UserTrackingAction.hh"
 #include "globals.hh"
@@ -47,6 +47,7 @@ class TrackingAction : public G4UserTrackingAction
     // The aim is then to try to correlate some changes in these (more primitive)
     // quantities with the observed changes in the (more indirect and complex)
     // particle fluences.
+
   public:
     TrackingAction();
     ~TrackingAction() override = default;

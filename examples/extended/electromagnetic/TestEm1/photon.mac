@@ -14,7 +14,7 @@
 #
 /control/execute vis.mac
 #
-/testem/gun/setDefault 
+/testem/gun/setDefault
 /gun/particle gamma
 /gun/energy 300 keV
 # spread beam spot

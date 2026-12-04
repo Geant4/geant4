@@ -150,7 +150,8 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
   // Store the information about the ID and the kinetic energy of the primary particle,
   // at the first step of the first event.
   // Note that for the kinetic energy, we are considering the "pre-step" point of such first step.
-  if (theStep->GetTrack()->GetParentID() == 0 && theStep->GetTrack()->GetCurrentStepNumber() == 1) {
+  if (theStep->GetTrack()->GetParentID() == 0 && theStep->GetTrack()->GetCurrentStepNumber() == 1)
+  {
     fPrimaryParticleId = theStep->GetTrack()->GetDefinition()->GetPDGEncoding();
     fPrimaryParticleInitialKineticEnergy = theStep->GetPreStepPoint()->GetKineticEnergy();
     fPrimaryParticleInitialTotalEnergy = theStep->GetPreStepPoint()->GetTotalEnergy();
@@ -161,11 +162,13 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
     fPrimaryParticleInitialGamma = theStep->GetPreStepPoint()->GetGamma();
     // As tolerance for EP violations, consider the max value between the default value
     // and 1 billionth of the initial, primary particle kinetic energy.
-    if (fToleranceEPviolations < fPrimaryParticleInitialKineticEnergy * 1.0e-9) {
+    if (fToleranceEPviolations < fPrimaryParticleInitialKineticEnergy * 1.0e-9)
+    {
       fToleranceEPviolations = fPrimaryParticleInitialKineticEnergy * 1.0e-9;
     }
     // Set the values of this run to the Run object
-    if (fRunPtr) {
+    if (fRunPtr)
+    {
       fRunPtr->SetPrimaryParticleId(fPrimaryParticleId);
       fRunPtr->SetPrimaryParticleInitialKineticEnergy(fPrimaryParticleInitialKineticEnergy);
       fRunPtr->SetPrimaryParticleInitialTotalEnergy(fPrimaryParticleInitialTotalEnergy);
@@ -180,34 +183,42 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
       fRunPtr->SetIsBoostToLabEnabled(IsBoostToLabEnabled());
     }
     // Use the preassigned decay is enabled
-    if (IsPreassignedDecayEnabled() && (!theStep->GetTrack()->GetDefinition()->GetPDGStable())) {
+    if (IsPreassignedDecayEnabled() && (!theStep->GetTrack()->GetDefinition()->GetPDGStable()))
+    {
       G4DynamicParticle* dynamicParent =
         const_cast<G4DynamicParticle*>(theStep->GetTrack()->GetDynamicParticle());
-      if (dynamicParent != nullptr) {
+      if (dynamicParent != nullptr)
+      {
         G4DecayProducts* decayProducts =
           (G4DecayProducts*)(dynamicParent->GetPreAssignedDecayProducts());
-        if (decayProducts == nullptr) {
+        if (decayProducts == nullptr)
+        {
           G4ParticleDefinition* parentDef = theStep->GetTrack()->GetDefinition();
           G4DecayTable* decayTable = (parentDef == nullptr ? nullptr : parentDef->GetDecayTable());
-          if (decayTable != nullptr) {
+          if (decayTable != nullptr)
+          {
             G4double parentMass = dynamicParent->GetMass();
             G4VDecayChannel* decayChannel = decayTable->SelectADecayChannel(parentMass);
-            if (decayChannel != nullptr) {
+            if (decayChannel != nullptr)
+            {
               decayProducts = decayChannel->DecayIt(parentMass);
               if (!decayProducts->IsChecked()) decayProducts->DumpInfo();
-              if (IsBoostToLabEnabled()) {
+              if (IsBoostToLabEnabled())
+              {
                 // boost all decay products to laboratory frame
                 decayProducts->Boost(dynamicParent->GetTotalEnergy(),
                                      dynamicParent->GetMomentumDirection());
               }
             }
-            else {
+            else
+            {
               decayProducts = new G4DecayProducts(*dynamicParent);
             }
             dynamicParent->SetPreAssignedDecayProducts(decayProducts);
           }
         }
-        else {
+        else
+        {
           G4cout << "WARNING : already present preassign decay !" << G4endl;
         }
       }
@@ -306,7 +317,8 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
     G4double gamma_from_beta = 0.0;
     G4double gamma_deltaMax2 = 0.0;
     G4double gamma_deltaMax3 = 0.0;
-    if (beta_val < 1.0) {
+    if (beta_val < 1.0)
+    {
       gamma_from_beta = 1.0 / std::sqrt(1.0 - beta_val * beta_val);
       gamma_deltaMax2 = std::abs(gamma_postStepPoint - gamma_from_beta);
       gamma_deltaMax3 = std::abs(gamma_from_e_over_m - gamma_from_beta);
@@ -348,7 +360,8 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
     fMeanMc_truth_rPos_deltaMax += mc_truth_rPos_deltaMax;
     // G4cout << "\t mc_truth_rPos_deltaMax [mum] = "
     //        << mc_truth_rPos_deltaMax / CLHEP::micrometer << G4endl;
-    if (mc_truth_rPos_deltaMax > ToleranceDeltaDecayRadius()) {
+    if (mc_truth_rPos_deltaMax > ToleranceDeltaDecayRadius())
+    {
       // G4cout << std::setprecision(6)
       //        << " Large : mc_truth_rPos_deltaMax [mum]="
       //        << mc_truth_rPos_deltaMax / CLHEP::micrometer
@@ -407,10 +420,12 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
     //  smaller than the real one, then we count this unexpected occurrence and we further notify
     //  this special situation in the output with "***UNEXPECTED***" for post-processing
     //  evaluation.
-    if (std::abs(rDeltaPos) > ToleranceDeltaDecayRadius()) {
+    if (std::abs(rDeltaPos) > ToleranceDeltaDecayRadius())
+    {
       // G4cout << "\t LARGE_DELTA_R : mc_truth_rPos[mm]=" << mc_truth_rPos
       //        << " ; rPos[mm]=" << rPos;
-      if (rDeltaPos < 0.0) {
+      if (rDeltaPos < 0.0)
+      {
         // G4cout << "\t ***UNEXPECTED***";
         if (fRunPtr) fRunPtr->IncrementNumberUnexpectedDecays();
       }
@@ -475,7 +490,8 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
     //        << underestimated_mc_truth_rPos_delta / CLHEP::micrometer
     //        << " ; overestimated_mc_truth_rPos_delta [mum] = "
     //        << overestimated_mc_truth_rPos_delta / CLHEP::micrometer << G4endl;
-    if (-underestimated_mc_truth_rPos_delta > ToleranceDeltaDecayRadius()) {
+    if (-underestimated_mc_truth_rPos_delta > ToleranceDeltaDecayRadius())
+    {
       // G4cout << std::setprecision(6)
       //        << " Large : underestimated_mc_truth_rPos_delta [mum]="
       //        << underestimated_mc_truth_rPos_delta / CLHEP::micrometer
@@ -483,7 +499,8 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
       //        << mc_truth_rPos_val << " mm" << G4endl;
       if (fRunPtr) fRunPtr->IncrementNumber_underestimated_mc_truth_rPos_delta_above();
     }
-    if (overestimated_mc_truth_rPos_delta > ToleranceDeltaDecayRadius()) {
+    if (overestimated_mc_truth_rPos_delta > ToleranceDeltaDecayRadius())
+    {
       // G4cout << std::setprecision(6)
       //        << " Large : overestimated_mc_truth_rPos_delta [mum]="
       //        << overestimated_mc_truth_rPos_delta / CLHEP::micrometer
@@ -499,10 +516,12 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
     //        << "\t underestimated_rDeltaPos=" << underestimated_rDeltaPos/CLHEP::micrometer
     //        << " ; overestimated_rDeltaPos=" << overestimated_rDeltaPos/CLHEP::micrometer
     //        << " mum" << G4endl;
-    if (-underestimated_rDeltaPos > ToleranceDeltaDecayRadius()) {
+    if (-underestimated_rDeltaPos > ToleranceDeltaDecayRadius())
+    {
       if (fRunPtr) fRunPtr->IncrementNumberLargeUnderestimates();
     }
-    if (overestimated_rDeltaPos > ToleranceDeltaDecayRadius()) {
+    if (overestimated_rDeltaPos > ToleranceDeltaDecayRadius())
+    {
       if (fRunPtr) fRunPtr->IncrementNumberLargeOverestimates();
     }
     // Keep note of the biggest discrepancies
@@ -557,11 +576,14 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
     std::size_t nSec = theStep->GetNumberOfSecondariesInCurrentStep();
     const std::vector<const G4Track*>* ptrVecSecondaries = theStep->GetSecondaryInCurrentStep();
     G4double deltaE = 0.0, deltaPx = 0.0, deltaPy = 0.0, deltaPz = 0.0;
-    if (nSec > 0 && ptrVecSecondaries != nullptr) {
+    if (nSec > 0 && ptrVecSecondaries != nullptr)
+    {
       G4double sumEsecondaries = 0.0;
       G4ThreeVector sumPsecondaries(0.0, 0.0, 0.0);
-      for (std::size_t i = 0; i < nSec; ++i) {
-        if ((*ptrVecSecondaries)[i]) {
+      for (std::size_t i = 0; i < nSec; ++i)
+      {
+        if ((*ptrVecSecondaries)[i])
+        {
           sumEsecondaries += (*ptrVecSecondaries)[i]->GetTotalEnergy();
           sumPsecondaries += (*ptrVecSecondaries)[i]->GetMomentum();
         }
@@ -570,7 +592,8 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
       fMeanViolationE_primaryDecay += deltaE;
       fMinViolationE_primaryDecay = std::min(fMinViolationE_primaryDecay, deltaE);
       fMaxViolationE_primaryDecay = std::max(fMaxViolationE_primaryDecay, deltaE);
-      if (std::abs(deltaE) > ToleranceEPviolations()) {
+      if (std::abs(deltaE) > ToleranceEPviolations())
+      {
         if (fRunPtr) fRunPtr->IncrementNumberEviolations();
       }
       deltaPx = sumPsecondaries.x() - xMom;
@@ -591,11 +614,13 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
         if (fRunPtr) fRunPtr->IncrementNumberPviolations();
       }
     }
-    else {
+    else
+    {
       if (fRunPtr) fRunPtr->IncrementNumberBadPrimaryDecays();
     }
 
-    if (fRunPtr) {
+    if (fRunPtr)
+    {
       fRunPtr->IncrementNumberDecays();
       fRunPtr->SetDecayT(tPos);
       fRunPtr->SetDecayR_mc_truth(mc_truth_rPos);

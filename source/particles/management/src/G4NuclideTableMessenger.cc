@@ -52,22 +52,22 @@ G4NuclideTableMessenger::G4NuclideTableMessenger(G4NuclideTable* nuclideTable)
   halflifeCmd->SetGuidance("Set threshold of half-life.");
   halflifeCmd->SetGuidance("Unit of the time can be :");
   halflifeCmd->SetGuidance(" s, ms, ns (default)");
-  halflifeCmd->SetParameterName("life", false);
+  halflifeCmd->SetParameterName("halflife", false);
   halflifeCmd->SetDefaultValue(0.69314718);
   halflifeCmd->SetRange("halflife > 0.0");
   halflifeCmd->SetDefaultUnit("ns");
-  halflifeCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+  halflifeCmd->AvailableForStates(G4State_PreInit);
 
   // particle/manage/nuclide/min_meanlife
   meanlifeCmd = new G4UIcmdWithADoubleAndUnit("/particle/nuclideTable/min_meanlife", this);
   meanlifeCmd->SetGuidance("Set threshold of mean life.");
   meanlifeCmd->SetGuidance("Unit of the time can be :");
   meanlifeCmd->SetGuidance(" s, ms, ns (default)");
-  meanlifeCmd->SetParameterName("life", false);
+  meanlifeCmd->SetParameterName("meanlife", false);
   meanlifeCmd->SetDefaultValue(1.0);
   meanlifeCmd->SetRange("meanlife > 0.0");
   meanlifeCmd->SetDefaultUnit("ns");
-  meanlifeCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+  meanlifeCmd->AvailableForStates(G4State_PreInit);
 
   // particle/manage/nuclide/level_tolerance
   lToleranceCmd = new G4UIcmdWithADoubleAndUnit("/particle/nuclideTable/level_tolerance", this);

@@ -23,7 +23,7 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-// 
+//
 // -------------------------------------------------------------------
 //
 // Author: A. Forti
@@ -32,7 +32,7 @@
 // -----------
 // 02 Mar 1999  A. Forti        1st implementation
 // 27 Sep 2001  V. Ivanchenko   Major revision according to a design iteration
-// 10 Oct 2001  M.G. Pia        Revision to improve code quality 
+// 10 Oct 2001  M.G. Pia        Revision to improve code quality
 //                              and consistency with design
 // 29 Nov 2001  V.Ivanchenko    New parametrisation of EEDL data
 // 21 Feb 2003  V.Ivanchenko    Energy bins for spectrum are defined here
@@ -49,12 +49,11 @@
 
 // --------------------------------------------------------------
 
-
 #ifndef G4RDLOWENERGYBREMSSTRAHLUNG_HH
-#define G4RDLOWENERGYBREMSSTRAHLUNG_HH 1
+#define G4RDLOWENERGYBREMSSTRAHLUNG_HH
 
-#include "G4eLowEnergyLoss.hh"
 #include "G4DataVector.hh"
+#include "G4eLowEnergyLoss.hh"
 
 class G4Track;
 class G4Step;
@@ -66,71 +65,51 @@ class G4RDVCrossSectionHandler;
 class G4RDVBremAngularDistribution;
 
 class G4LowEnergyBremsstrahlung : public G4eLowEnergyLoss
-{ 
-public:
- 
-  G4LowEnergyBremsstrahlung(const G4String& processName = "LowEnBrem");
-  
-  
-  //  G4LowEnergyBremsstrahlung(const G4String& processName = "LowEnBrem",
-  //			    G4RDVBremAngularDistribution* distribution = 0);
-  
-  ~G4LowEnergyBremsstrahlung();
-  
-  G4bool IsApplicable(const G4ParticleDefinition&);
-  
-  void BuildPhysicsTable(const G4ParticleDefinition& particleType);
-  
-  G4VParticleChange* PostStepDoIt(const G4Track& track,         
-				  const G4Step& step);
-  
-  void SetCutForLowEnSecPhotons(G4double cut);
-  
-  void SetAngularGenerator(G4RDVBremAngularDistribution* distribution);
+{
+  public:
+    G4LowEnergyBremsstrahlung(const G4String& processName = "LowEnBrem");
 
-  void SetAngularGenerator(const G4String& name);
-  
-  void PrintInfoDefinition();
-        
+    //  G4LowEnergyBremsstrahlung(const G4String& processName = "LowEnBrem",
+    //			    G4RDVBremAngularDistribution* distribution = 0);
 
-protected:
+    ~G4LowEnergyBremsstrahlung();
 
-  G4double GetMeanFreePath(const G4Track& track,
-			   G4double previousStepSize,
-			   G4ForceCondition* condition );
- 
-private:
+    G4bool IsApplicable(const G4ParticleDefinition&);
 
-  // Hide copy constructor and assignment operator as private 
-  G4LowEnergyBremsstrahlung(const G4LowEnergyBremsstrahlung& );
-  G4LowEnergyBremsstrahlung& operator = (const G4LowEnergyBremsstrahlung& right);
-  
-  void BuildLossTable(const G4ParticleDefinition& ParticleType);
-  
-  G4RDVCrossSectionHandler* crossSectionHandler;
-  G4RDVEMDataSet* theMeanFreePath;
-  G4RDVEnergySpectrum* energySpectrum;
-  G4DataVector  energyBins;
-  G4RDVBremAngularDistribution* angularDistribution;
-  G4RDVBremAngularDistribution* TsaiAngularDistribution;
-  G4String generatorName;
+    void BuildPhysicsTable(const G4ParticleDefinition& particleType);
 
-  // Lower limit for generation of gamma in this model
-  G4DataVector cutForSecondaryPhotons;
-  G4double cutForPhotons;
+    G4VParticleChange* PostStepDoIt(const G4Track& track, const G4Step& step);
+
+    void SetCutForLowEnSecPhotons(G4double cut);
+
+    void SetAngularGenerator(G4RDVBremAngularDistribution* distribution);
+
+    void SetAngularGenerator(const G4String& name);
+
+    void PrintInfoDefinition();
+
+  protected:
+    G4double GetMeanFreePath(const G4Track& track, G4double previousStepSize,
+                             G4ForceCondition* condition);
+
+  private:
+    // Hide copy constructor and assignment operator as private
+    G4LowEnergyBremsstrahlung(const G4LowEnergyBremsstrahlung&);
+    G4LowEnergyBremsstrahlung& operator=(const G4LowEnergyBremsstrahlung& right);
+
+    void BuildLossTable(const G4ParticleDefinition& ParticleType);
+
+    G4RDVCrossSectionHandler* crossSectionHandler;
+    G4RDVEMDataSet* theMeanFreePath;
+    G4RDVEnergySpectrum* energySpectrum;
+    G4DataVector energyBins;
+    G4RDVBremAngularDistribution* angularDistribution;
+    G4RDVBremAngularDistribution* TsaiAngularDistribution;
+    G4String generatorName;
+
+    // Lower limit for generation of gamma in this model
+    G4DataVector cutForSecondaryPhotons;
+    G4double cutForPhotons;
 };
 
-
-
 #endif
-
-
-
-
-
-
-
-
-
-
-

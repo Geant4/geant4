@@ -35,9 +35,17 @@
 #ifndef G4VCSGFACETED_HH
 #define G4VCSGFACETED_HH
 
+#include "G4VCSGface.hh"
 #include "G4VSolid.hh"
 
-class G4VCSGface;
+#include <CLHEP/Units/PhysicalConstants.h>
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <memory>
+#include <vector>
+
 class G4VisExtent;
 
 /**
@@ -150,6 +158,13 @@ class G4VCSGfaceted : public G4VSolid
     virtual G4double DistanceTo(const G4ThreeVector& p, const G4bool outgoing) const;
 
     /**
+     * Builds the Z-section optimisation structure for faceted solids whose
+     * faces are arranged along Z. The optimisation is conservative: it only
+     * rejects faces whose cached Z extent cannot improve the current query.
+     */
+    void BuildZSectionIndex();
+
+    /**
      * Returns a random point located on the surface of the solid
      * in case of generic Polycone or generic Polyhedra.
      */
@@ -162,7 +177,120 @@ class G4VCSGfaceted : public G4VSolid
     void CopyStuff(const G4VCSGfaceted& source);
     void DeleteStuff();
 
+    /**
+     * Z section auxiliary methods for fast retrieval.
+     */
+    inline G4bool HasZSectionIndex() const;
+    inline EInside InsideNoZ(const G4ThreeVector& p) const;
+    inline EInside InsideZ(const G4ThreeVector& p) const;
+    inline std::size_t GetZSlabIndex(G4double z) const;
+    static std::size_t FindZSlabIndex(const std::vector<G4double>& boundaries, G4double z);
+    static std::size_t FindZSlabIndex(const std::vector<G4double>& boundaries, G4double z,
+                                      G4double edgeTolerance);
+    static void BuildZVoxelizer(const std::vector<G4double>& sectionZMin,
+                                const std::vector<G4double>& sectionZMax, G4double minHalfZ,
+                                std::vector<G4double>& slabBoundary,
+                                std::vector<std::vector<G4int>>& slabCandidate);
+    template<typename Section>
+    static void BuildZVoxelizer(const std::vector<Section>& sections, G4double minHalfZ,
+                                std::vector<G4double>& slabBoundary,
+                                std::vector<std::vector<G4int>>& slabCandidate);
+    const std::vector<G4int>& FindZCandidates(const std::vector<G4double>& boundaries,
+                                              const std::vector<std::vector<G4int>>& candidates,
+                                              G4double z) const;
+    EInside PhiState(G4bool phiIsOpen, G4double startPhi, G4double endPhi, G4double sStart,
+                     G4double cStart, G4double sEnd, G4double cEnd, const G4ThreeVector& p) const;
+    G4double DistanceToPhiBoundary(G4bool phiIsOpen, G4double sStart, G4double cStart,
+                                   G4double sEnd, G4double cEnd, const G4ThreeVector& p,
+                                   G4ThreeVector* normal = nullptr) const;
+    const std::vector<G4int>& GetZCandidates(G4double z) const;
+    inline G4bool FaceCanImprovePoint(G4int i, G4double z, G4double best, G4double tolerance) const;
+    inline G4bool RayIntersectsFaceZ(G4int i, const G4ThreeVector& p, const G4ThreeVector& v,
+                                     G4double best, G4double tolerance,
+                                     G4bool radialCull = true) const;
+    static inline G4bool RayMissesRadialLimit(const G4ThreeVector& p, const G4ThreeVector& v,
+                                              G4double t0, G4double t1, G4double radialLimit);
+    static G4double RayStartZ(const G4ThreeVector& p, const G4ThreeVector& v, G4double radialLimit,
+                              G4double tolerance);
+    static inline EInside CombineInside(EInside rz, EInside phi);
+
   protected:
+
+    /**
+     * R/Z section handling data and functions.
+     */
+    struct G4ZCandidateData
+    {
+        std::vector<G4double> boundary;
+        std::vector<std::vector<G4int>> candidate;
+        std::vector<G4int> global;
+        /** Conservative outer radius for ray rejection in each Z slab. */
+        std::vector<G4double> rMax;
+        G4double maxRadius = 0.;
+        /** R/Z bounding tree for long contours. */
+        std::vector<std::array<G4double, 4>> bounds;
+        /** Sections ordered by lower Z, and prefix maxima of their upper Z. */
+        std::vector<G4int> safetyOrder;
+        std::vector<G4double> safetyZMax;
+    };
+
+    struct G4RZSection
+    {
+        G4double r0 = 0., z0 = 0., r1 = 0., z1 = 0.;
+        G4double rS = 0., zS = 0., length = 0.;
+        G4double rNorm = 0., zNorm = 0.;
+        G4double zMin = 0., zMax = 0.;
+    };
+
+    static std::unique_ptr<G4ZCandidateData>
+    CopyZCandidateData(const std::unique_ptr<G4ZCandidateData>& source);
+    static std::unique_ptr<G4ZCandidateData> MakeZCandidateData(G4int nFace);
+
+    template<typename Corner>
+    static G4bool HasRZEdge(const Corner& a, const Corner& b);
+
+    template<typename Section, typename Corner>
+    static G4bool InitRZSection(Section& section, const Corner& a, const Corner& b);
+
+    template<typename Section>
+    void AddRZSectionCandidate(const Section& section, std::vector<Section>& sections,
+                               G4ZCandidateData* data) const;
+
+    template<typename Section>
+    void BuildRZVoxel(const std::vector<Section>& sections,
+                      std::unique_ptr<G4ZCandidateData>& data) const;
+
+    template<typename Section>
+    inline G4double DistanceToRZSections(G4double radius, G4double z,
+                                         const std::vector<Section>& sections,
+                                         const std::unique_ptr<G4ZCandidateData>& data,
+                                         G4bool outgoing, G4double metricScale = 1.) const;
+
+    template<typename Section>
+    inline EInside InsideRZSections(G4double radius, G4double z,
+                                    const std::vector<Section>& sections,
+                                    const std::unique_ptr<G4ZCandidateData>& data) const;
+
+    template<typename Visit>
+    static G4bool VisitZSlabsBySafety(const std::vector<G4double>& boundaries, G4double z,
+                                      const G4double& best, G4double tolerance, Visit&& visit);
+
+  protected:
+
+    /** Stack-backed visited tracking for facets, to avoid per-query heap
+        allocation in voxel traversal. */
+    class G4StackVisited
+    {
+      public:
+
+        inline explicit G4StackVisited(G4int entries);
+        inline G4bool TestAndSet(G4int i);
+
+      private:
+
+        std::array<unsigned long long, 16> fStack = {};
+        std::vector<unsigned long long> fHeap;
+    };
 
     G4int numFace = 0;
     G4VCSGface** faces = nullptr;
@@ -170,6 +298,15 @@ class G4VCSGfaceted : public G4VSolid
     G4double fSurfaceArea = 0.0;
     mutable G4bool fRebuildPolyhedron = false;
     mutable G4Polyhedron* fpPolyhedron = nullptr;
+    std::vector<G4double> fZSectionMin;
+    std::vector<G4double> fZSectionMax;
+    std::vector<G4double> fRSectionMax;
+    G4double fMaxRayRadius = 0.;
+    std::vector<G4double> fZSlabBoundary;
+    std::vector<std::vector<G4int>> fZSlabCandidate;
+    std::vector<G4int> fZGlobalCandidate;
+
+    static constexpr G4int kMinZSectionIndexFaces = 17;
 
   private:
 
@@ -178,5 +315,9 @@ class G4VCSGfaceted : public G4VSolid
     G4double fCubVolEpsilon;
     G4double fAreaAccuracy;
 };
+
+// Inlined methods
+
+#include "G4VCSGfaceted.icc"
 
 #endif

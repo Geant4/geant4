@@ -127,12 +127,15 @@ void Par04ParallelFullWorld::Construct()
   auto solidSlice =
     new G4Tubs("Slice", detectorInnerRadius, detectorOuterRadius, rowThickness / 2, 0, cellPhi);
   auto logicSlice = new G4LogicalVolume(solidSlice, dummy, "Slice");
-  if (fNbOfLayers > 1 && fullLayerThickness == fLayerThickness) {
+  if (fNbOfLayers > 1 && fullLayerThickness == fLayerThickness)
+  {
     new G4PVReplica("Slice", logicSlice, logicRow, kPhi, fNbOfSlices, cellPhi, -cellPhi);
   }
-  else {
+  else
+  {
     // full simulation readout, cannot use replica because of gaps between absorbers
-    for (int iSlice = 0; iSlice < fNbOfSlices; iSlice++) {
+    for (int iSlice = 0; iSlice < fNbOfSlices; iSlice++)
+    {
       auto rotation = new G4RotationMatrix();
       rotation->setPhi((iSlice + 0.5) * cellPhi);
       new G4PVPlacement(rotation, G4ThreeVector(), logicSlice, "Slice_" + std::to_string(iSlice),
@@ -144,7 +147,8 @@ void Par04ParallelFullWorld::Construct()
   G4VisAttributes attribs;
   attribs.SetColour(G4Colour(0, 1, 0, 0.1));
   attribs.SetForceSolid(true);
-  if (fNbOfLayers > 1 && fullLayerThickness == fLayerThickness) {
+  if (fNbOfLayers > 1 && fullLayerThickness == fLayerThickness)
+  {
     auto solidCell = new G4Tubs("Cell", detectorInnerRadius + sensitiveLayerOffset,
                                 detectorInnerRadius + sensitiveLayerOffset + fLayerThickness,
                                 rowThickness / 2, 0, cellPhi);
@@ -152,9 +156,11 @@ void Par04ParallelFullWorld::Construct()
     new G4PVReplica("Cell", fLogicalCell.back(), logicSlice, kRho, fNbOfLayers, fLayerThickness,
                     detectorInnerRadius);
   }
-  else {
+  else
+  {
     // full simulation readout, cannot use replica because of gaps between absorbers
-    for (int iLayer = 0; iLayer < fNbOfLayers; iLayer++) {
+    for (int iLayer = 0; iLayer < fNbOfLayers; iLayer++)
+    {
       auto solidCell = new G4Tubs(
         "Cell_" + std::to_string(iLayer),
         detectorInnerRadius + iLayer * fullLayerThickness + sensitiveLayerOffset,

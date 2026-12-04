@@ -128,7 +128,8 @@ void PhysicsList::ConstructProcess()
   AddTransportation();
   fEmPhysicsList->ConstructProcess();
   fDecayPhysics->ConstructProcess();
-  if (fHadPhysicsList) {
+  if (fHadPhysicsList)
+  {
     fHadPhysicsList->ConstructProcess();
   }
   AddStepMax();
@@ -143,11 +144,13 @@ void PhysicsList::AddStepMax()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
-    if (stepMaxProcess->IsApplicable(*particle)) {
+    if (stepMaxProcess->IsApplicable(*particle))
+    {
       pmanager->AddDiscreteProcess(stepMaxProcess);
     }
   }
@@ -157,96 +160,115 @@ void PhysicsList::AddStepMax()
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel > 1) {
+  if (verboseLevel > 1)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
 
   if (name == fEmName) return;
 
-  if (name == "local") {
+  if (name == "local")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new PhysListEmStandard(name);
   }
-  else if (name == "emstandard_opt0") {
+  else if (name == "emstandard_opt0")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics();
   }
-  else if (name == "emstandard_opt1") {
+  else if (name == "emstandard_opt1")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option1();
   }
-  else if (name == "emstandard_opt2") {
+  else if (name == "emstandard_opt2")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option2();
   }
-  else if (name == "emstandard_opt3") {
+  else if (name == "emstandard_opt3")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option3();
   }
-  else if (name == "emstandard_opt4") {
+  else if (name == "emstandard_opt4")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option4();
   }
-  else if (name == "emstandardSS") {
+  else if (name == "emstandardSS")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysicsSS();
   }
-  else if (name == "emstandardWVI") {
+  else if (name == "emstandardWVI")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysicsWVI();
   }
-  else if (name == "emstandardGS") {
+  else if (name == "emstandardGS")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysicsGS();
   }
-  else if (name == "empenelope") {
+  else if (name == "empenelope")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmPenelopePhysics();
   }
-  else if (name == "emlowenergy") {
+  else if (name == "emlowenergy")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmLowEPPhysics();
   }
-  else if (name == "emlivermore") {
+  else if (name == "emlivermore")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmLivermorePhysics();
   }
-  else if (name == "dna_opt2") {
+  else if (name == "dna_opt2")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option2();
   }
-  else if (name == "dna_opt4") {
+  else if (name == "dna_opt4")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option4();
   }
-  else if (name == "dna_opt6") {
+  else if (name == "dna_opt6")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option6();
   }
-  else if (name == "dna_opt8") {
+  else if (name == "dna_opt8")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option8();
   }
-  else if (name == "had_elastic" && !fHadPhysicsList) {
+  else if (name == "had_elastic" && !fHadPhysicsList)
+  {
     fHadPhysicsList = new G4HadronElasticPhysics();
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
            << " is not defined" << G4endl;
   }

@@ -72,7 +72,7 @@ RE01TrackInformation::RE01TrackInformation(const G4Track* aTrack) : G4VUserTrack
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-RE01TrackInformation ::RE01TrackInformation(const RE01TrackInformation* aTrackInfo)
+RE01TrackInformation::RE01TrackInformation(const RE01TrackInformation* aTrackInfo)
   : G4VUserTrackInformation()
 {
   fOriginalTrackID = aTrackInfo->fOriginalTrackID;
@@ -98,7 +98,7 @@ RE01TrackInformation::~RE01TrackInformation()
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-RE01TrackInformation& RE01TrackInformation ::operator=(const RE01TrackInformation& aTrackInfo)
+RE01TrackInformation& RE01TrackInformation::operator=(const RE01TrackInformation& aTrackInfo)
 {
   fOriginalTrackID = aTrackInfo.fOriginalTrackID;
   fParticleDefinition = aTrackInfo.fParticleDefinition;

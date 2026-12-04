@@ -423,11 +423,11 @@ LUPI_HOST_DEVICE double ProtareComposite::crossSection( URR_protareInfos const &
  ***********************************************************************************************************/
 
 LUPI_HOST_DEVICE void ProtareComposite::crossSectionVector( double a_temperature, double a_userFactor, 
-                std::size_t a_numberAllocated, double *a_crossSectionVector ) const {
+                std::size_t a_numberAllocated, double *a_crossSectionVector, bool a_sampling ) const {
 
     std::size_t length = static_cast<std::size_t>( m_protares.size( ) );
 
-    for( std::size_t i1 = 0; i1 < length; ++i1 ) m_protares[i1]->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+    for( std::size_t i1 = 0; i1 < length; ++i1 ) m_protares[i1]->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
 }
 
 /* *********************************************************************************************************//**
@@ -440,11 +440,11 @@ LUPI_HOST_DEVICE void ProtareComposite::crossSectionVector( double a_temperature
  ***********************************************************************************************************/
 
 LUPI_HOST_DEVICE void ProtareComposite::crossSectionVector( double a_temperature, double a_userFactor, 
-                std::size_t a_numberAllocated, float *a_crossSectionVector ) const {
+                std::size_t a_numberAllocated, float *a_crossSectionVector, bool a_sampling ) const {
 
     std::size_t length = static_cast<std::size_t>( m_protares.size( ) );
 
-    for( std::size_t i1 = 0; i1 < length; ++i1 ) m_protares[i1]->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+    for( std::size_t i1 = 0; i1 < length; ++i1 ) m_protares[i1]->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
 }
 
 /* *********************************************************************************************************//**

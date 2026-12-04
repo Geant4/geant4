@@ -6,6 +6,275 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-22 Gabriele Cosmo (geom-specific-V11-04-27)
+- G4TessellatedSolid: prevent floating-point divide-by-zero in facet-tree
+  classification for axis-aligned rays under release optimisation with
+  -fno-trapping-math. Use a nonzero volatile denominator to prevent speculative
+  division by zero while preserving parallel-ray handling.
+- Assisted by Codex (GPT-6).
+
+## 2026-10-23 Gabriele Cosmo (geom-specific-V11-04-26)
+- G4TriangularFacet: corrected Intersect() edge tolerances to use physical
+  distances, fixing false inside classifications and overlap reports for
+  thin tessellated facets. Use signed edge-distance tests near boundaries
+  to avoid barycentric cancellation, with a conservative barycentric filter
+  for ordinary crossings and no additional per-facet storage. Fixing issue
+  reported in [GitHub PR #125](https://github.com/Geant4/geant4/pull/125)
+- Assisted by Codex (GPT-6).
+
+## 2026-10-22 Gabriele Cosmo (geom-specific-V11-04-25)
+- G4Polycone: use supporting half-planes for convex RZ classification, fixing
+  false phi-face entries and zero safeties for descending-Z profiles.
+  Cache slope-adjusted radial tolerances for correct normal-distance
+  classification on steep inner and outer conical faces; precompute
+  interpolation slopes to avoid per-query division and retain finite-edge
+  checks at Z joins. Resolves few cases of zero-step cycle detected in ATLAS
+  geometry.
+- G4PolyconeSide: reject spurious step-plane crossings at radial endpoints,
+  preserving inward grazing exits and genuine adjoining-face crossings.
+  Reject non-crossing exits at reentrant RZ joins using the adjoining face
+  normal, including axial rays through step/cone corners.
+  Cache corner flags and endpoint limits, and check the hit direction before
+  corner tests to keep ordinary face hits fast.
+  Resolves few cases of zero-step cycle detected in ATLAS geometry.
+- G4PolyhedraSide: reject non-crossing exits at reentrant RZ joins when
+  the ray enters the adjoining face's half-space. Cache corner flags and
+  reuse edge-normal bisectors; preserve genuine corner crossings and grazing
+  contacts. Fixes cases detected in CMS geometry.
+- G4GenericTrap: reject outward surface re-entry in DistanceToIn(p,v), while
+  preserving later intersections with concave ray profiles on twisted faces.
+- Assisted by Codex (GPT-6).
+
+## 2026-09-30 Gabriele Cosmo (geom-specific-V11-04-24)
+- G4Ellipsoid: combine entry rejection checks to reduce branching.
+  Measured approximately 15% lower exact-entry time.
+- G4Hype: simplify exit-surface tracking and defer output-normal construction.
+  Measured approximately 7% lower exact-exit time without/with normals.
+- G4Tet: simplify candidate-face collection and skip normal bookkeeping for
+  distance-only exit queries; measured approximately 30% lower exact-exit time.
+- G4EllipticalTube: reduced entry-rejection branching and reordered slab
+  calculations; measured approximately 34% lower exact-entry time.
+- G4EllipticalCone: combined exit-cap branches and avoid redundant cap checks;
+  measured approximately 11% lower exact-exit time without normals and 6% with
+  normals.
+- G4ExtrudedSolid: cache supporting edges for valid exit normals in concave
+  right prisms; retain facet-based validity for multisection extrusions.
+- G4Polyhedra: classify supporting side faces from the RZ profile to correctly
+  report valid exit normals, including for convex prisms.
+- Added regression coverage for exit-normal validity.
+- Assisted by Codex (GPT-6).
+
+## 2026-09-26 Gabriele Cosmo (geom-specific-V11-04-23)
+- G4PolyhedraSide: construct thin-panel directions without cancellation and
+  include adjoining-face normals at open phi edges/corners.
+- Reject backward conical-face intersections outside surface tolerance.
+- Stabilise near-generator cone intersections at the apex by factoring the
+  quadratic coefficients.
+- Improved G4Polycone/G4Polyhedra exit safety with local Z-ordered contour
+  searches, retaining the RZ bounds tree for long profiles.
+- Pruned entry traversal using shared conservative radial bounds and cached
+  squared radii for enclosing-cylinder rejection.
+- Fixed false-positive compilation warnings for uninitialised data on Linux
+  in G4Voxelizer.
+- Assisted by Codex (GPT-6).
+
+## 2026-09-25 Andrei Gheata (geom-specific-V11-04-22)
+- Corrected the inner-surface normal test in `G4Hype::DistanceToIn(p,v)`, which
+  used the outer stereo angle. Rays entering the material through the inner
+  hyperbolic surface could be rejected, returning `kInfinity` for a crossing
+  that exists.
+- Corrected the surface relation used by the `G4Paraboloid::DistanceToIn(p)`
+  safety, which solved `rho^2 = k1*z + k2` the wrong way round in both the
+  surface radius and the slope. The safety could exceed the true distance to
+  the solid, so a step of one safety could reach material.
+- Assisted by Codex (GPT-6).
+
+## 2026-09-23 Gabriele Cosmo (geom-specific-V11-04-21)
+- Retain tolerated entries at finite cylinder/cone joins in the shared
+  polycone intersection solver, including G4GenericPolycone.
+- Corrected grazing exits starting just outside a non-convex G4ExtrudedSolid
+  prism.
+- In G4GenericPolycone, fixed cap-adjacent convex RZ classification and
+  consequent safety overestimates; retain indexed classification for long
+  profiles.
+- Add regression test for ATLAS operand cases and shallow cone end planes.
+- Assisted by Codex (GPT-6).
+
+## 2026-09-22 Andrei Gheata (geom-specific-V11-04-20)
+- G4Polyhedra: fixed SurfaceNormal() on slanted lateral facets; the
+  cos(halfPhi) foreshortening of the RZ-profile normal was applied to the
+  radial instead of the z component, tilting normals by a few degrees.
+- G4Hype: fixed DistanceToIn(p,v) accepting a root of the hyperbolic
+  surface far beyond halfLenZ when an endplate crossing was certified,
+  returning a distance shorter than the safety for distant rays.
+- Added regression cases to testG4Polyhedra and testG4Hype.
+- Assisted by Codex (GPT-6).
+
+## 2026-09-21 Gabriele Cosmo (geom-specific-V11-04-19)
+- Improved polycone/polyhedra safety scaling with a compact RZ bounds hierarchy,
+  retaining direct scans for short profiles. Localised horizontal-edge checks
+  in Inside() to the relevant Z slabs.
+- Use linear lookup for short Z-slab tables and extend phi-face rejection
+  to short polyhedra normal queries, preserving near-tie comparisons.
+- Bypass azimuth selection in one-sided polyhedra Inside() and safety
+  queries, with conservative phi-face rejection for short profiles.
+- Fixed grazing cone intersections and cap rounding, retaining a common
+  solver for sensitive two-plane exits with and without normals.
+- Corrected polycone phi-cut exits and rotated full-phi polyhedra bounds.
+- Assisted by Codex (GPT-6).
+
+## 2026-09-18 Gabriele Cosmo (geom-specific-V11-04-18)
+- Fixed DCLP thread-safety in all GetPolyhedron() implementations by holding
+  the shared recursive mutex across cache checks, rebuilding and pointer
+  retrieval, replacing local polyhedron mutexes.
+
+## 2026-09-17 Gabriele Cosmo (geom-specific-V11-04-17)
+- Fixed compilation warnings for implicit type conversions on macOS/XCode
+  in G4ExtrudedSolid and G4Voxelizer.
+
+## 2026-09-16 Gabriele Cosmo (geom-specific-V11-04-16)
+- Fixed G4Polycone entry safety on phi cuts and surface exits in two-plane
+  profiles. Corrected normal validity on concave radial boundaries.
+  Corrected grazing and distant-ray intersections in G4Polycone and
+  G4IntersectingCone.
+- Fixed G4Polyhedra Inside() classification beyond finite RZ profile edges.
+- Corrected missed corner intersections and off-surface grazing-ray hits in
+  G4PolyhedraSide using finite-face checks with numerical tolerances,
+  preserving rejection of rays parallel to and outside a section's Z range.
+- G4EllipticalTube: preserved small transverse components in near-axis rays.
+- G4ExtrudedSolid: retain unambiguous vertex exits from non-convex right prisms,
+  avoiding missed tessellated intersections that returned a zero exit distance.
+- Assisted by Codex (GPT-6).
+
+## 2026-09-14 Andrei Gheata (geom-specific-V11-04-15)
+- Corrected G4EllipticalTube zero-distance exit normals to use the original
+  ellipse coordinates in both outgoing and grazing lateral-surface branches.
+- Extended testG4EllipticalTube with exit-normal and supporting-plane regressions.
+- Kept native-specific shallow-entry and surface-start face-normal assertions
+  conditional in USOLIDS builds, documenting the convention differences.
+- Assisted by Codex (GPT-6).
+
+## 2026-09-11 Gabriele Cosmo (geom-specific-V11-04-14)
+- Replaced dense G4Voxelizer masks for solids with bounded cell candidate
+  lists, coarsening the grid as needed for O(N) retained and temporary storage.
+  Added direct point lookup and preserved candidate exclusions and diagnostics.
+  Helps in improving memory scaling in G4MultiUnion structures.
+
+## 2026-09-09 Gabriele Cosmo (geom-specific-V11-04-13)
+- Accelerated navigation in G4TessellatedSolid and G4QuadrangularFacet
+  queries using geometry caches and hierarchies, preserving finite-surface
+  safety and tolerance handling. Code cleanup.
+- Fixed missed voxel entries, copying/reopening and shared scratch handling.
+- Recorded speedups over original native navigation (geometric means):
+  tessellated Inside 2-74x, normals 3.9x, exit safety 9.4x and exact entry/exit
+  1.2x/8.2x.
+- In G4ExtrudedSolid, accelerated polygon queries and exact entry with edge
+  rejection, cap shortcuts and convex Z-slab clipping, prioritising small
+  prisms. Measured gains: Inside 1.5-1.8x and exact entry/exit 2.2x/2.1x.
+- Improved scaling over the number of facets; large-mesh construction gained
+  9-15x over earlier native versions, with up to 55x less heap in the tested
+  toroidal mesh.
+- Assisted by Codex (GPT-5.6).
+
+## 2026-09-03 Gabriele Cosmo (geom-specific-V11-04-12)
+- Corrected twisted-faceted exit normals and directional intersections,
+  including certified high-twist vertical crossings and fixed
+  assignments to release old constituent surfaces before rebuilding.
+- Accelerated G4TwistedTubs::Inside() with immutable cached bounds and direct
+  radial, phi and endcap classification, retaining the legacy path for directly
+  persisted objects; measured about 5.0x for Inside() and a further 1.2x for
+  directional exact distances and SurfaceNormal across the benchmarked
+  topologies. Code cleanup.
+- Accelerated faceted solids (G4TwistedBox, Trap and Trd) Inside, safety,
+  SurfaceNormal and exact-distance queries with immutable untwisted-face data,
+  early candidate rejection, allocation-free storage and a certified first-root
+  solver with exact fallbacks. Measured about 7.0x for DistanceToIn(p,v) and
+  12.0x for both DistanceToOut(p,v) variants. Code cleanup.
+- Added deterministic regression coverage for tolerance boundaries, grazing,
+  edge and corner cases, extreme coordinates and concurrent navigation,
+  using representable offsets around floating-point tolerance discontinuities.
+- Assisted by Codex (GPT-5.6).
+
+## 2026-09-01 Gabriele Cosmo (geom-specific-V11-04-11)
+- Removed a redundant vertex copy in G4GenericTrap assignment operator.
+
+## 2026-08-27 Gabriele Cosmo (geom-specific-V11-04-10)
+- Fixed stale polyhedra after dimension or visualisation changes in the VecGeom
+  wrappers for G4Ellipsoid, G4EllipticalCone, G4EllipticalTube, G4GenericTrap
+  and G4Paraboloid, and while building or finalising G4TessellatedSolid.
+  Applied the matching visualisation-subdivision fix to native G4GenericTrap.
+- Added the missing parameterisation dispatch to G4UEllipsoid and corrected
+  G4UHype bounding limits to use the outer end radius.
+
+## 2026-08-26 Gabriele Cosmo (geom-specific-V11-04-09)
+- Removed obsolete G4GEOM_USE_SYS_USOLIDS guards from the VecGeom wrappers for
+  G4Ellipsoid, G4EllipticalCone, G4EllipticalTube, G4Hype and G4Paraboloid,
+  enabling their replacement when GEANT4_USE_USOLIDS is set to ALL.
+- Corrected the include ordering in G4EllipticalCone so its wrapper-selection
+  macro is defined before guarding the native implementation.
+
+## 2026-08-21 Gabriele Cosmo (geom-specific-V11-04-08)
+- Accelerated polycone/polyhedra queries for large, stepped and non-convex RZ
+  profiles using indexed candidate traversal, with exact faceted fallbacks.
+
+## 2026-08-19 Gabriele Cosmo (geom-specific-V11-04-07)
+- Restricted G4Polycone, G4Polyhedra and G4GenericPolycone RZ fast paths
+  to profiles where their signed RZ safety/normal classification is
+  semantically equivalent to the faceted implementation.
+- Added supporting-boundary convexity checks for RZ profiles; allow ordered
+  z-plane fast paths for G4Polycone and closed-phi G4Polyhedra while keeping
+  open G4Polyhedra sectors on the faceted path.
+- Fixes CMS navigation regressions from unsafe RZ shortcuts while preserving
+  performance gains for regular monotonic and convex profiles.
+- Assisted by Codex (GPT-5.6).
+
+## 2026-07-24 Gabriele Cosmo (geom-specific-V11-04-06)
+- Added a compact exact-distance kernel for full-phi, two-plane G4Polycone,
+  including hollow profiles, while retaining the general faceted fallback.
+- Use direct or binary Z-segment lookup for monotonic standard polycones.
+- Apply more aggressive inlining, where feasible.
+- Improved timings of 62.6% and 59.9% for full-phi, two-plane G4Polycone
+  DistanceToIn(p,v) and DistanceToOut(p,v), respectively. For 100 Z planes,
+  Inside(p) is 69.5% lower and all G4Polycone queries average 18.5% lower.
+- Added concise comments in G4Polycone, G4Polyhedra and G4VCSGfaceted.
+- Assisted by Codex (GPT-5.6).
+
+## 2026-07-24 Gabriele Cosmo (geom-specific-V11-04-05)
+- Fixed case of overestimated safety in G4Polyhedra::DistanceToRZ() by
+  supplying a metric scale for distance calculation.
+
+## 2026-07-21 Gabriele Cosmo (geom-specific-V11-04-04)
+- Optimised G4Polycone, G4GenericPolycone and G4Polyhedra queries with
+  solid-specific RZ/phi fast paths, cached phi-boundary trigonometry and
+  flattened Z/RZ candidate tables allocated only for large solids.
+- Added an analytic exact-vector-distance path for G4Polycone using cached
+  cone sections, Z-directed section traversal and integrated phi-plane tests.
+- Removed atan2() from G4Polyhedra/G4PolyhedraSide segment selection and
+  improved G4IntersectingCone line intersections.
+- Reduced G4VCSGfaceted exact-distance and safety overhead with Z-section
+  indexing, early candidate rejection and stack-backed visited tracking.
+- Extended G4Voxelizer to support voxelisation along a subset of axes.
+  A zero component in the reduction-ratio vector now collapses that axis
+  to one enclosing slice, and candidate queries ignore collapsed axes.
+- Measured geometric-mean speedups of about 12.7x for Inside(), 9.3x for
+  SurfaceNormal(), 3.7x for DistanceToIn(p), 1.9x for DistanceToIn(p,v),
+  3.7x for DistanceToOut(p), and 2.2x for both DistanceToOut(p,v) variants.
+  A 100 Z-plane configurations improve by about 7.0x overall.
+- Assisted by Codex (GPT-5.6).
+
+## 2026-06-30 Gabriele Cosmo (geom-specific-V11-04-03)
+- G4SolidsWorkspace now registers task-local workspace setup and cleanup
+  callbacks with G4GeomTaskHelper.
+
+## 2026-06-29 Gabriele Cosmo (geom-specific-V11-04-02)
+- Use area-weighted point-on-surface sampling for G4VCSGfaceted and
+  G4TessellatedSolid without adding persistent cumulative area tables;
+  G4TessellatedSolid now samples facets proportionally to facet area.
+- Fixed lazy initialisation races for point-on-surface surface-element tables
+  in G4GenericPolycone, G4Polycone and G4Polyhedra.
+- Strengthened lazy cache initialisation for faceted and tessellated solids,
+  computing area/volume in local temporaries before publishing cached values.
+
 ## 2026-05-29 Gabriele Cosmo (geom-specific-V11-04-01)
 - Fixed data races in twisted solids implementation; solids now remain
   read-only after construction and navigation queries are stateless:

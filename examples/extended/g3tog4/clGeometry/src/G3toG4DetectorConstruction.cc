@@ -64,7 +64,8 @@ G4VPhysicalVolume* G3toG4DetectorConstruction::Construct()
 {
   G4LogicalVolume* lv = G4BuildGeom(fInFile);
   // G4LogicalVolume* lv = SimpleConstruct();
-  if (lv) {
+  if (lv)
+  {
     G4VPhysicalVolume* pv = new G4PVPlacement(0, G4ThreeVector(), lv, lv->GetName(), 0, false, 0);
     G4cout << "Top-level G3toG4 logical volume " << lv->GetName() << " "
            << *(lv->GetVisAttributes()) << G4endl;

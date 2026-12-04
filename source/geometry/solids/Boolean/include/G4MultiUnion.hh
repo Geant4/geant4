@@ -32,9 +32,12 @@
 // instance. An instance of "G4MultiUnion" is subsequently composed of one
 // or several nodes.
 
-// Author: Marek Gayer (CERN), 19.10.2012 - Original implementation from USolids
-//         Gabriele Cosmo (CERN) 06.04.2017 - Adapted implementation in Geant4
-//                                            for VecGeom migration
+// Original author: Marek Gayer (CERN), 19.10.2012 - USolids implementation
+//
+// CHANGE HISTORY
+// --------------
+// 06.04.2017 G.Cosmo (CERN) - Adapted implementation for VecGeom migration
+// 11.09.2026 G.Cosmo (CERN) - Improved scaling on components and optimised
 // --------------------------------------------------------------------
 #ifndef G4MULTIUNION_HH
 #define G4MULTIUNION_HH
@@ -47,6 +50,7 @@
 #include "G4Vector3D.hh"
 #include "G4Voxelizer.hh"
 
+#include <memory>
 #include <vector>
 
 class G4Polyhedron;
@@ -119,7 +123,9 @@ class G4MultiUnion : public G4VSolid
 
     /**
      * Methods to compute the accurate or not accurate (the default)
-     * safety distance, given point "aPoint".
+     * safety distance, given point "aPoint". Accurate outside safety uses
+     * a component-bounds hierarchy prepared by Voxelize() for larger unions.
+     * It remains a conservative estimate when component safeties are inexact.
      */
     G4double DistanceToIn(const G4ThreeVector& aPoint) const override;
     G4double DistanceToOut(const G4ThreeVector& aPoint) const override;
@@ -185,7 +191,8 @@ class G4MultiUnion : public G4VSolid
     void Extent(EAxis aAxis, G4double& aMin, G4double& aMax) const;
 
     /**
-     * Computes the bounding limits of the solid.
+     * Computes the bounding limits of the solid. Limits are cached by
+     * Voxelize(); calls Voxelize() again after changing component geometry.
      *  @param[out] aMin The minimum bounding limit point.
      *  @param[out] aMax The maximum bounding limit point.
      */
@@ -266,10 +273,24 @@ class G4MultiUnion : public G4VSolid
     /**
      * Utility methods for safety and distance computation.
      */
-    EInside InsideWithExclusion(const G4ThreeVector& aPoint, G4SurfBits* bits = nullptr) const;
+    EInside InsideWithExclusion(const G4ThreeVector& aPoint, G4int excluded = -1) const;
+    EInside InsideCandidates(const G4ThreeVector& point, const std::vector<G4int>& candidates,
+                             G4int excluded) const;
     G4int SafetyFromOutsideNumberNode(const G4ThreeVector& aPoint, G4double& safety) const;
+
+    /**
+     * Builds a balanced hierarchy of component bounds for accurate safety.
+     * The hierarchy is immutable between Voxelize() calls.
+     */
+    void BuildSafetyHierarchy();
+    G4int BuildSafetyNode(G4int begin, G4int end);
+
+    void SafetyFromNode(const G4ThreeVector& point, G4int node, G4double& safety) const;
+    G4double SafetyNodeDistanceSquared(const G4ThreeVector& point, G4int node) const;
+
     G4double DistanceToInCandidates(const G4ThreeVector& aPoint, const G4ThreeVector& aDirection,
-                                    std::vector<G4int>& candidates, G4SurfBits& bits) const;
+                                    const std::vector<G4int>& candidates, G4SurfBits& bits,
+                                    std::vector<G4int>& checked) const;
 
     /**
      * Conversion utilities.
@@ -287,15 +308,68 @@ class G4MultiUnion : public G4VSolid
 
   private:
 
-    struct G4MultiUnionSurface
+    /** Entry rays need to remember components already tested in earlier voxels.
+     *  Reuse storage per thread, with a separate frame for every nested/reentrant
+     *  query. Clear only the visited bits, avoiding an O(N) reset for local rays. */
+    struct MultiUnionEntryScratch
     {
-        G4ThreeVector point;
-        G4VSolid* solid;
+        G4SurfBits excluded;
+        std::vector<G4int> checked;
+        std::vector<G4int> voxel = std::vector<G4int>(3);
+        G4bool busy = false;
+        std::unique_ptr<MultiUnionEntryScratch> next;
     };
+
+    class MultiUnionEntryScope
+    {
+      public:
+
+        MultiUnionEntryScope()
+        {
+          static thread_local MultiUnionEntryScratch first;
+          frame = &first;
+          while (frame->busy)
+          {
+            if (!frame->next)
+            {
+              frame->next = std::make_unique<MultiUnionEntryScratch>();
+            }
+            frame = frame->next.get();
+          }
+          frame->busy = true;
+        }
+
+        ~MultiUnionEntryScope()
+        {
+          for (const auto candidate : frame->checked)
+          {
+            frame->excluded.ResetBitNumber(candidate);
+          }
+          frame->checked.clear();
+          frame->busy = false;
+        }
+        MultiUnionEntryScope(const MultiUnionEntryScope&) = delete;
+        MultiUnionEntryScope& operator=(const MultiUnionEntryScope&) = delete;
+        MultiUnionEntryScratch* frame;
+    };
+
+    struct SafetyNode
+    {
+        G4ThreeVector minimum, maximum;
+        G4int begin, end;  // Range in fSafetyIndices for a leaf
+        G4int right = -1;  // Internal node: left child immediately follows this node
+    };
+
+    std::vector<SafetyNode> fSafetyNodes;
+    std::vector<G4int> fSafetyIndices;
 
     std::vector<G4VSolid*> fSolids;
     std::vector<G4Transform3D> fTransformObjs;
     G4Voxelizer fVoxels;  // Vozelizer for the solid
+
+    G4ThreeVector fBoundingMinimum, fBoundingMaximum;
+    G4bool fBoundingLimitsValid = false;
+
     G4double fCubicVolume = 0.0;  // Cubic Volume
     G4double fSurfaceArea = 0.0;  // Surface Area
     G4double kRadTolerance;  // Cached radial tolerance

@@ -6,6 +6,9 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-09-03 Ben Morgan (opengl-V11-04-04)
+- Update use of G4tools headers to use .hh extension
+
 ## 2026-06-24 Gabriele Cosmo (opengl-V11-04-03)
 - Added "#undef pascal" for WIN32 in G4OpenGL.hh to cure shadowing compilation
   warnings due to header ordering change after clang-format.
@@ -23,7 +26,7 @@ It must **not** be used as a substitute for writing good git commit messages!
     - #include <CLHEP/Units/SystemOfUnits.h>
 
 ## 2025-12-26 John Allison (opengl-V11-04-00)
-- G4OpenGLQtViewer.cc: Fix bug 2688: 
+- G4OpenGLQtViewer.cc: Fix bug 2688:
   - In G4OpenGLQtViewer::G4wheelEvent:
     - Fix for Qt version < 5.14.
 
@@ -66,7 +69,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2025-05-12 Andrea Barresi (opengl-V11-03-05)
 - G4OpenGLQtViewer.cc:
-  - Fixed the original pick feature to show pick info window and removed the workaround. 
+  - Fixed the original pick feature to show pick info window and removed the workaround.
 
 ## 2025-04-29 John Allison (opengl-V11-03-04)
 - G4OpenGLQtViewer.cc:
@@ -121,7 +124,7 @@ It must **not** be used as a substitute for writing good git commit messages!
        tree is currently (partially) disabled, but this code somehow affects
        the view in rare cases, e.g., after twinkling the volume does not return
        to its original colour. So I have disabled this, pending a review of
-       the old scene tree. 
+       the old scene tree.
 
 ## 2024-10-25 John Allison (opengl-V11-02-08)
 - G4OpenGLQtViewer.cc:
@@ -237,7 +240,7 @@ It must **not** be used as a substitute for writing good git commit messages!
     but for *all* subsequent viewers, so using OGLSQt completely prevents
     use of the "new" scene tree. Geant4 examples execute
     "/vis/open OGL" in the "vis.mac" macro, so the "new" scene tree is
-    never seen nor used. 
+    never seen nor used.
   - This is a "stop-gap" solution - we need to decide how to proceed.
     - We could keep the "old" scene tree as an option.
       - In favour of this: the "old" tree is more highly featured.

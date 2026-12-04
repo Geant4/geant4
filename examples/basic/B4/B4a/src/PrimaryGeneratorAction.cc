@@ -76,14 +76,17 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
 
   // Check that the world volume has box shape
   G4Box* worldBox = nullptr;
-  if (worldLV) {
+  if (worldLV)
+  {
     worldBox = dynamic_cast<G4Box*>(worldLV->GetSolid());
   }
 
-  if (worldBox) {
+  if (worldBox)
+  {
     worldZHalfLength = worldBox->GetZHalfLength();
   }
-  else {
+  else
+  {
     G4ExceptionDescription msg;
     msg << "World volume of box shape not found." << G4endl;
     msg << "Perhaps you have changed geometry." << G4endl;

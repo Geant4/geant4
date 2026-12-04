@@ -1,10 +1,10 @@
-\page Exampleexgps Example exgps 
+\page Exampleexgps Example exgps
 
   exgps is created to demonstrate the usage of G4GeneralParticleSource
   for generating  primary particle according to user defined distributions.
   These range from simple monocromatic point source to complicated mutiple
-  sources with various biasing schemes. 
-   
+  sources with various biasing schemes.
+
 ## GEOMETRY
 
   Simple geometry consists of a "Vacuum" world and, in it, two other components:
@@ -18,21 +18,21 @@
 ## EVENT
 
   The event generator is the G4GeneralParticleSource (GPS). The instantiation of
-  G4GeneralParticleSource is same as that for G4ParticleGun. 
-  See the exGPSPrimaryGeneratorAction.cc file for details.  
-  
+  G4GeneralParticleSource is same as that for G4ParticleGun.
+  See the exGPSPrimaryGeneratorAction.cc file for details.
+
 ## VISUALIZATION
- 
-  Visualisation of the geometry and the tracks is possible with many of the 
+
+  Visualisation of the geometry and the tracks is possible with many of the
   G4 visualisation packages.
-  An example of displaying the geometry and tracks using OGL is given in the 
-  macro vis.mac.  
+  An example of displaying the geometry and tracks using OGL is given in the
+  macro vis.mac.
 
 ## HISTOGRAMS
 
   This example implements an histo manager which creates histograms and
   ntuples using Geant4 analysis tools.
-     
+
   The output file can contain the following histograms and one ntuple:
 
   - histo1D 1: energy spectrum.
@@ -45,39 +45,39 @@
   - histo2D 3: vertex position in the Y-Z plane.
   - histo2D 4: angular distribution: phi-cos(theta).
   - histo2D 5: angular distribution: of phi-theta.
- 
-  In the ntuple the following data are recorded for each incident particle:  
+
+  In the ntuple the following data are recorded for each incident particle:
 
   - Particle ID
   - Kinetic energy (Ekin);
   - Incident Position (x,y,z);
   - Incident Angle (theta,phi);
   - Particle weight;
-	
-  The histograms are managed by G4AnalysisManager class and its Messenger. 
+
+  The histograms are managed by G4AnalysisManager class and its Messenger.
   The histos, not activated by default, can be individually activated with the command :
 ```
   /analysis/h1/set id nbBins  valMin valMax unit
 ```
   where unit is the desired unit for the histo (MeV or keV, deg or mrad, etc..)
-   
+
   One can control the name of the histograms file with the command:
 ```
   /analysis/setFileName  name  (default exgps)
 ```
-   
+
   It is possible to choose the format of the histogram file : root (default),
-  xml, csv, by using namespace in HistoManager.hh 
-	
+  xml, csv, by using namespace in HistoManager.hh
+
 
 ## GETTING STARTED
- 
+
   - Execute exgps in 'batch' mode from macro files
 ```
 % ./exgps exgps.in
 % ./exgps exgps_MT.in   # larger number of events
 ```
-  		
+
   - Execute exgps in 'interactive mode' with visualization
 ```
 % ./exgps
@@ -86,10 +86,10 @@ Idle> type your commands
 ....
 Idle> exit
 ```
- 
+
 ## FURTHER EXAMPLES of MACRO FILES
 
- There are a number of mac files in the ./macros subdirectory, to show the 
+ There are a number of mac files in the ./macros subdirectory, to show the
  various features of GPS.
 
  - test01.mac : point source, isotropic radiation, monoenergetic

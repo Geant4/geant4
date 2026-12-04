@@ -32,15 +32,12 @@
 
 // 140825 First implementation done by T. Koi (SLAC/PPA)
 //
-#include "G4ThreadLocalSingleton.hh"
 #include "globals.hh"
 
 class G4ParticleHPReactionWhiteBoard;
 
 class G4ParticleHPThreadLocalManager
 {
-    friend class G4ThreadLocalSingleton<G4ParticleHPThreadLocalManager>;
-
   public:
 
     static G4ParticleHPThreadLocalManager* GetInstance();
@@ -50,12 +47,12 @@ class G4ParticleHPThreadLocalManager
 
   private:
 
-    G4ParticleHPThreadLocalManager();
+    G4ParticleHPThreadLocalManager() = default;
     G4ParticleHPThreadLocalManager(const G4ParticleHPThreadLocalManager&);
-    ~G4ParticleHPThreadLocalManager() = default;
+    ~G4ParticleHPThreadLocalManager();
 
   private:
 
-    G4ParticleHPReactionWhiteBoard* RWB{nullptr};
+    G4ParticleHPReactionWhiteBoard* RWB = nullptr;
 };
 #endif

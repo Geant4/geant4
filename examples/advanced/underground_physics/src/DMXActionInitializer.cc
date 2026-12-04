@@ -28,36 +28,35 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "DMXActionInitializer.hh"
+
+#include "DMXEventAction.hh"
 #include "DMXPrimaryGeneratorAction.hh"
 #include "DMXRunAction.hh"
-#include "DMXEventAction.hh"
-#include "DMXSteppingAction.hh"
 #include "DMXStackingAction.hh"
-
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-DMXActionInitializer::DMXActionInitializer() : 
-  G4VUserActionInitialization()
-{;}
+#include "DMXSteppingAction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void DMXActionInitializer::Build() const 
+DMXActionInitializer::DMXActionInitializer() : G4VUserActionInitialization()
+{
+  ;
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+void DMXActionInitializer::Build() const
 {
   SetUserAction(new DMXPrimaryGeneratorAction());
   SetUserAction(new DMXRunAction());
   SetUserAction(new DMXEventAction());
   SetUserAction(new DMXSteppingAction());
   SetUserAction(new DMXStackingAction());
-  
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void DMXActionInitializer::BuildForMaster() const
 {
-  //Run action in the master
+  // Run action in the master
   SetUserAction(new DMXRunAction());
 }
-

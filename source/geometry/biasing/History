@@ -6,6 +6,12 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-12 Gabriele Cosmo (geombias-V11-04-00)
+- Optimised G4WeightWindowStore::GetLowerWeight() to avoid copying the
+  energy-to-weight map. Addressing problem report #2802.
+  In addition to the above, use upper_bound() instead of a linear scan,
+  preserving strict energy boundaries and error handling for NaN energies.
+
 ## 2025-10-06 Gabriele Cosmo (geombias-V11-03-01)
 - Reorganised and enriched comments in headers to follow Doxygen style.
 - Removed empty source files for G4VGCellFinder, G4VIStore,

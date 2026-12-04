@@ -34,8 +34,8 @@
 //
 //----------------------------------------------------------------------------
 
-#ifndef EventAction_h
-#define EventAction_h 1
+#ifndef EVENTACTION_H
+#define EVENTACTION_H
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....

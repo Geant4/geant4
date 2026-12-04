@@ -28,6 +28,7 @@
 // Author: Dmitry Sorokin (CERN, Google Summer of Code 2017), 20.10.2017
 // --------------------------------------------------------------------
 
+#include "G4FieldPropagationStats.hh"
 #include "G4FieldUtils.hh"
 
 template<class T>
@@ -46,18 +47,7 @@ G4FSALIntegrationDriver<T>::G4FSALIntegrationDriver(G4double hminimum, T* pStepp
 
 template<class T>
 G4FSALIntegrationDriver<T>::~G4FSALIntegrationDriver()
-{
-#ifdef G4VERBOSE
-  if (fVerboseLevel > 0)
-  {
-    G4cout << "G4FSALIntegration Driver Stats: "
-           << "#QuickAdvance " << fNoQuickAvanceCalls << " - #AccurateAdvance "
-           << fNoAccurateAdvanceCalls << G4endl << "#good steps " << fNoAccurateAdvanceGoodSteps
-           << " "
-           << "#bad steps " << fNoAccurateAdvanceBadSteps << G4endl;
-  }
-#endif
-}
+{}
 
 // Runge-Kutta driver with adaptive stepsize control. Integrate starting
 // values at y_current over hstep x2 with accuracy eps.
@@ -69,13 +59,13 @@ template<class T>
 G4bool G4FSALIntegrationDriver<T>::AccurateAdvance(G4FieldTrack& track, G4double hstep,
                                                    G4double eps, G4double hinitial)
 {
-  ++fNoAccurateAdvanceCalls;
+  G4FieldPropagationStats::CountAccurateAdvance();
 
   if (hstep < GetMinimumStep())
   {
     G4double dchord_step = 0.0, dyerr = 0.0;
     G4double dydx[G4FieldTrack::ncompSVEC];
-    Base::GetDerivatives(track, dydx);
+    GetDerivatives(track, dydx);
     return QuickAdvance(track, dydx, hstep, dchord_step, dyerr);
   }
 
@@ -97,17 +87,27 @@ G4bool G4FSALIntegrationDriver<T>::AccurateAdvance(G4FieldTrack& track, G4double
     h = hinitial;
   }
 
-  Base::GetStepper()->RightHandSide(y, dydx);
+  if (!CopyCachedDerivative(y, dydx))
+  {
+    Base::GetStepper()->RightHandSide(y, dydx);
+  }
 
   for (G4int iter = 0; iter < Base::GetMaxNoSteps(); ++iter)
   {
+#ifdef G4DEBUG_FIELD
     const G4ThreeVector StartPos = field_utils::makeVector(y, field_utils::Value3D::Position);
+#endif
 
     OneGoodStep(y, dydx, curveLength, h, eps, hdid, hnext);
+    if (iter > 0)
+    {
+      G4FieldPropagationStats::CountFSALDerivativeReuse();
+    }
 
+#ifdef G4DEBUG_FIELD
     const G4ThreeVector EndPos = field_utils::makeVector(y, field_utils::Value3D::Position);
-
     CheckStep(EndPos, StartPos, hdid);
+#endif
 
     G4double restCurveLength = endCurveLength - curveLength;
     if (restCurveLength < GetSmallestFraction() * hstep)
@@ -122,6 +122,11 @@ G4bool G4FSALIntegrationDriver<T>::AccurateAdvance(G4FieldTrack& track, G4double
   {
     track.LoadFromArray(y, Base::GetStepper()->GetNumberOfVariables());
     track.SetCurveLength(track.GetCurveLength() + curveLength);
+    CacheEndpointDerivative(track, y, dydx);
+  }
+  else
+  {
+    fEndpointDerivativeIsValid = false;
   }
 
   return succeeded;
@@ -161,6 +166,7 @@ void G4FSALIntegrationDriver<T>::OneGoodStep(G4double y[], G4double dydx[],
   {
     Base::GetStepper()->Stepper(y, dydx, hstep, yOut, yError, dydxOut);
     error2 = field_utils::relativeError2(y, yError, hstep, eps_rel_max);
+    G4FieldPropagationStats::CountIntegrationTrial(error2 <= 1.0);
 
     // Step succeeded.
     if (error2 <= 1)
@@ -186,7 +192,7 @@ G4bool G4FSALIntegrationDriver<T>::QuickAdvance(G4FieldTrack& fieldTrack, const 
                                                 G4double hstep, G4double& dchord_step,
                                                 G4double& dyerr)
 {
-  ++fNoQuickAvanceCalls;
+  IncrementQuickAdvanceCalls();
 
   if (hstep == 0)
   {
@@ -215,10 +221,132 @@ G4bool G4FSALIntegrationDriver<T>::QuickAdvance(G4FieldTrack& fieldTrack, const 
 
   fieldTrack.LoadFromArray(yOut, Base::GetStepper()->GetNumberOfVariables());
   fieldTrack.SetCurveLength(fieldTrack.GetCurveLength() + hstep);
+  CacheEndpointDerivative(fieldTrack, yOut, dydxOut);
 
   dyerr = field_utils::absoluteError(yOut, yError, hstep);
 
   return true;
+}
+
+template<class T>
+void G4FSALIntegrationDriver<T>::GetDerivatives(const G4FieldTrack& track, G4double dydx[]) const
+{
+  G4double state[G4FieldTrack::ncompSVEC];
+  track.DumpToArray(state);
+  if (CopyCachedDerivative(state, dydx))
+  {
+    CacheStartDerivative(state, dydx);
+    return;
+  }
+
+  Base::GetDerivatives(track, dydx);
+  CacheStartDerivative(state, dydx);
+}
+
+template<class T>
+void G4FSALIntegrationDriver<T>::GetDerivatives(const G4FieldTrack& track, G4double dydx[],
+                                                G4double field[]) const
+{
+  // A cached derivative does not include the separately requested field.
+  Base::GetDerivatives(track, dydx, field);
+  fEndpointDerivativeIsValid = false;
+  G4double state[G4FieldTrack::ncompSVEC];
+  track.DumpToArray(state);
+  CacheStartDerivative(state, dydx);
+}
+
+template<class T>
+void G4FSALIntegrationDriver<T>::SetEquationOfMotion(G4EquationOfMotion* equation)
+{
+  InvalidateDerivativeCache();
+  Base::SetEquationOfMotion(equation);
+}
+
+template<class T>
+void G4FSALIntegrationDriver<T>::RenewStepperAndAdjust(G4MagIntegratorStepper* stepper)
+{
+  InvalidateDerivativeCache();
+  Base::RenewStepperAndAdjust(stepper);
+}
+
+template<class T>
+G4bool G4FSALIntegrationDriver<T>::CopyCachedDerivative(const G4double state[],
+                                                        G4double dydx[]) const
+{
+  const auto stateMatches = [state](const G4double cachedState[]) {
+    for (G4int i = 0; i < G4FieldTrack::ncompSVEC; ++i)
+    {
+      if (state[i] != cachedState[i])
+      {
+        return false;
+      }
+    }
+    return true;
+  };
+
+  const G4double* cachedDerivative = nullptr;
+  if (fEndpointDerivativeIsValid && stateMatches(fEndpointState))
+  {
+    cachedDerivative = fEndpointDerivative;
+  }
+  else if (fStartDerivativeIsValid && stateMatches(fStartState))
+  {
+    cachedDerivative = fStartDerivative;
+  }
+
+  if (cachedDerivative == nullptr)
+  {
+    return false;
+  }
+
+  for (G4int i = 0; i < Base::GetStepper()->GetNumberOfVariables(); ++i)
+  {
+    dydx[i] = cachedDerivative[i];
+  }
+  G4FieldPropagationStats::CountFSALDerivativeReuse();
+  return true;
+}
+
+template<class T>
+void G4FSALIntegrationDriver<T>::CacheStartDerivative(const G4double state[],
+                                                      const G4double dydx[]) const
+{
+  for (G4int i = 0; i < G4FieldTrack::ncompSVEC; ++i)
+  {
+    fStartState[i] = state[i];
+  }
+  for (G4int i = 0; i < Base::GetStepper()->GetNumberOfVariables(); ++i)
+  {
+    fStartDerivative[i] = dydx[i];
+  }
+  fStartDerivativeIsValid = true;
+}
+
+template<class T>
+void G4FSALIntegrationDriver<T>::CacheEndpointDerivative(const G4FieldTrack& track,
+                                                         const G4double state[],
+                                                         const G4double dydx[])
+{
+  track.DumpToArray(fEndpointState);
+  for (G4int i = 0; i < Base::GetStepper()->GetNumberOfVariables(); ++i)
+  {
+    // LoadFromArray() may transform or omit variables which the stepper
+    // integrated. Reuse is valid only if its endpoint is the retained state.
+    if (fEndpointState[i] != state[i])
+    {
+      fEndpointDerivativeIsValid = false;
+      return;
+    }
+    fEndpointDerivative[i] = dydx[i];
+  }
+  fEndpointDerivativeIsValid = true;
+}
+
+template<class T>
+void G4FSALIntegrationDriver<T>::InvalidateDerivativeCache()
+{
+  fStartDerivativeIsValid = false;
+  fEndpointDerivativeIsValid = false;
 }
 
 template<class T>
@@ -242,23 +370,18 @@ template<class T>
 void G4FSALIntegrationDriver<T>::CheckStep(const G4ThreeVector& posIn, const G4ThreeVector& posOut,
                                            G4double hdid)
 {
-  const G4double endPointDist = (posOut - posIn).mag();
-  if (endPointDist >= hdid * (1. + CLHEP::perMillion))
+  const G4double endPointDist2 = (posOut - posIn).mag2();
+  const G4double maxEndPointDist = hdid * (1. + CLHEP::perMillion);
+  if (endPointDist2 >= maxEndPointDist * maxEndPointDist)
   {
-    ++fNoAccurateAdvanceBadSteps;
-#ifdef G4DEBUG_FIELD
     // Issue a warning only for gross differences -
     // we understand how small difference occur.
-    if (endPointDist >= hdid * (1. + perThousand))
+    const G4double grossEndPointDist = hdid * (1. + CLHEP::perThousand);
+    if (endPointDist2 >= grossEndPointDist * grossEndPointDist)
     {
       G4Exception("G4FSALIntegrationDriver::CheckStep()", "GeomField1002", JustWarning,
                   "endPointDist >= hdid!");
     }
-#endif
-  }
-  else
-  {
-    ++fNoAccurateAdvanceGoodSteps;
   }
 }
 
@@ -295,7 +418,7 @@ G4double G4FSALIntegrationDriver<T>::GetSmallestFraction() const
 template<class T>
 void G4FSALIntegrationDriver<T>::IncrementQuickAdvanceCalls()
 {
-  ++fNoQuickAvanceCalls;
+  G4FieldPropagationStats::CountQuickAdvance();
 }
 
 template<class T>
@@ -309,6 +432,7 @@ template<class T>
 void G4FSALIntegrationDriver<T>::OnStartTracking()
 {
   ChordFinderDelegate::ResetStepEstimate();
+  InvalidateDerivativeCache();
 }
 
 template<class T>

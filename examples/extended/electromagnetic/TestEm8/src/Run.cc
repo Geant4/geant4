@@ -64,7 +64,8 @@ void Run::BeginOfRun()
   fEgas.resize(fNbins, 0.0);
   fEdep.reset();
 
-  if (fVerbose > 0) {
+  if (fVerbose > 0)
+  {
     G4int binsCluster = fParam->GetNumberBinsCluster();
     G4cout << " BinsCluster= " << binsCluster << "    BinsE= " << fNbins
            << "   Emax(keV)= " << fMaxEnergy / keV << G4endl;
@@ -78,6 +79,7 @@ void Run::BeginOfRun()
 void Run::EndOfRun()
 {
   G4int nEvt = GetNumberOfEvent();
+  if (nEvt == 0) return;
   G4double norm = (nEvt > 0) ? 1.0 / (G4double)nEvt : 0.0;
 
   fTotStepGas *= norm;
@@ -94,8 +96,8 @@ void Run::EndOfRun()
   fFactorALICE = fParam->GetFactorALICE();
 
   G4cout << " ====================================================" << G4endl;
-  G4cout << "   Beam Particle: " << fParam->GetBeamParticle()->GetParticleName() << G4endl
-         << "   Ekin(MeV)    = " << fParam->GetBeamEnergy() / MeV << G4endl
+  G4cout << "   Beam Particle: " << fParticle->GetParticleName() << G4endl
+         << "   Ekin(MeV)    = " << fBeamEnergy / MeV << G4endl
          << "   Z(mm)        = " << fParam->GetPositionZ() / mm << G4endl;
   G4cout << " ================== run summary =====================" << G4endl;
   G4int prec = G4cout.precision(5);
@@ -105,7 +107,8 @@ void Run::EndOfRun()
   G4cout << G4endl;
   G4cout << "   Mean energy deposit in absorber = " << y1 / keV << " +- "
          << y2 * std::sqrt(norm) / keV << " keV; ";
-  if (y1 > 0.0) {
+  if (y1 > 0.0)
+  {
     G4cout << "   RMS/Emean = " << y2 / y1;
   }
   G4cout << G4endl;
@@ -125,7 +128,8 @@ void Run::EndOfRun()
 
   fileOut << fNbins << G4endl;
 
-  for (G4int j = 0; j < fNbins; ++j) {
+  for (G4int j = 0; j < fNbins; ++j)
+  {
     G4cout << std::setw(5) << j << std::setw(10) << x1 / keV << std::setw(12) << fEgas[j]
            << std::setw(12) << fEgas[j] * norm << G4endl;
     fileOut << x1 / keV << "\t" << fEgas[j] << G4endl;
@@ -160,7 +164,8 @@ void Run::EndOfEvent()
   fTotStepGas += fStepGas;
   fTotCluster += fCluster;
 
-  if (fWidthALICE > 0.0) {
+  if (fWidthALICE > 0.0)
+  {
     G4double x = G4RandGauss::shoot(0., fWidthALICE);
     fTotEdep += x;
     fTotEdep = std::max(fTotEdep, 0.0);
@@ -168,13 +173,16 @@ void Run::EndOfEvent()
 
   G4int idx = G4int(fTotEdep * fNbins / fMaxEnergy);
 
-  if (idx < 0) {
+  if (idx < 0)
+  {
     fEgas[0] += 1.0;
   }
-  if (idx >= fNbins) {
+  if (idx >= fNbins)
+  {
     fOverflow += 1.0;
   }
-  else {
+  else
+  {
     fEgas[idx] += 1.0;
   }
 
@@ -191,6 +199,10 @@ void Run::EndOfEvent()
 void Run::Merge(const G4Run* run)
 {
   const Run* localRun = static_cast<const Run*>(run);
+  if (localRun->fParticle)
+  {
+    SetPrimary(localRun->fParticle, localRun->fBeamEnergy);
+  }
 
   fTotStepGas += localRun->fTotStepGas;
   fTotCluster += localRun->fTotCluster;
@@ -201,7 +213,8 @@ void Run::Merge(const G4Run* run)
 
   fEdep.add(stat);
 
-  for (G4int j = 0; j < fNbins; ++j) {
+  for (G4int j = 0; j < fNbins; ++j)
+  {
     fEgas[j] += localRun->fEgas[j];
   }
 
@@ -212,12 +225,15 @@ void Run::Merge(const G4Run* run)
 
 void Run::AddEnergy(G4double edep, const G4Step* step)
 {
-  if (1 < fVerbose) {
+  if (1 < fVerbose)
+  {
     G4cout << "Run::AddEnergy: e(keV)= " << edep / keV << G4endl;
   }
   fTotEdep += edep;
-  if (step) {
-    if (1 == step->GetTrack()->GetTrackID()) {
+  if (step)
+  {
+    if (1 == step->GetTrack()->GetTrackID())
+    {
       fStepGas += 1.0;
     }
 

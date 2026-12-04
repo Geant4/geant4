@@ -57,7 +57,8 @@ Par02Output::~Par02Output() = default;
 
 Par02Output* Par02Output::Instance()
 {
-  if (!fPar02Output) {
+  if (!fPar02Output)
+  {
     fPar02Output = new Par02Output();
   }
   return fPar02Output;
@@ -89,7 +90,8 @@ G4String Par02Output::GetFileName()
 void Par02Output::StartAnalysis(G4int aRunID)
 {
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (fFileNameWithRunNo) {
+  if (fFileNameWithRunNo)
+  {
     fFileName += "_run";
     fFileName += G4UIcommand::ConvertToString(aRunID);
   }
@@ -169,7 +171,8 @@ void Par02Output::SaveTrack(SaveType aWhatToSave, G4int aPartID, G4int aPDG, G4T
                             G4double aResolution, G4double aEfficiency, G4double aEnergy)
 {
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  switch (aWhatToSave) {
+  switch (aWhatToSave)
+  {
     case Par02Output::eNoSave:
       break;
     case Par02Output::eSaveMC: {

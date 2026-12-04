@@ -1,0 +1,2869 @@
+<HTML>
+<HEAD>
+<TITLE>Geant4 11.5 Release Notes</TITLE>
+</HEAD>
+<BODY BGCOLOR='F0F0F0'>
+
+<P> </P>
+<BR>
+<P> </P>
+
+<P ALIGN="Center">
+<FONT SIZE="+4" COLOR="#238E23">
+<B>Geant4 11.5 Release Notes</B>
+</FONT>
+
+<TABLE WIDTH="100%">
+<TR><TD ALIGN="Right">
+<FONT SIZE="-1" COLOR="#5C3317">
+<B><I>December 4<SUP>th</SUP>, 2026</I></B>
+</FONT>
+</TD></TR>
+</TABLE>
+
+<BR><BR>
+<HR ALIGN="Center" SIZE="7%">
+<P>
+The code and binary libraries for the supported systems are available
+through our <A TARGET="ext" HREF="https://cern.ch/geant4/support/download">Source
+Code Web page</A>.
+</P>
+<P>
+<I>We are grateful for the efforts of Geant4 users who have provided
+   detailed feedback or comprehensive reports of issues.<BR>
+   We thank in particular those who have contributed corrections,
+   improvements or developments included in this release.</I>
+</P>
+<P>
+Please refer to the
+<A TARGET="ext" HREF="https://cern.ch/geant4/support/user_documentation">Geant4
+User Documentation</A> for further information about using Geant4.
+</P>
+
+<H2><I>Contents</I></H2>
+<OL>
+<LI><A HREF="#1.">Supported and Tested Platforms</A></LI>
+<LI><A HREF="#2.">Supported CLHEP, VecGeom and PTL versions</A></LI>
+<LI><A HREF="#3.">Items for migration of the user code</A></LI>
+<LI><A HREF="#4.">New Developments and Capabilities</A></LI>
+<LI><A HREF="#5.">Expected effects on physics and performance</A></LI>
+<LI><A HREF="#6.">Known Run-Time Problems and Limitations</A></LI>
+<LI><A HREF="#7.">Compilation Warnings</A></LI>
+<LI><A HREF="#8.">Geant4 Software License</A></LI>
+<LI><A HREF="#9.">Detailed list of changes and fixes</A></LI>
+</OL>
+
+<P> </P>
+<A NAME="1."></a>
+<HR>
+
+<!-- ============================================== -->
+
+<H2>1. Supported and Tested Platforms</H2>
+
+Platforms:
+<UL>
+<LI>Linux, gcc-16.2.0.<BR>
+    Tested on 64 bit architectures (Intel or AMD) with
+    Alma Linux 10 (based on RedHat Linux Enterprise 10).</LI>
+<LI>macOS 27.2 Golden Gate with Apple LLVM/clang-21.<BR>
+    Tested on 64 bit architectures (Apple Silicon).</LI>
+<LI>Windows-11 with Visual C++ 19.5 (Visual Studio 2026), 64 bits.</LI>
+</UL>
+
+More verified and tested configurations (64 bits):
+<UL>
+<LI>Linux, 11.5/12.1/13.3/14.3/15.2, clang-20/23</LI>
+<LI>Linux, Intel-icx 2026.1</LI>
+<LI>macOS 15.8/26.7 with Apple LLVM/clang-17/21</LI>
+</UL>
+
+<P> </P>
+<A NAME="2."></A>
+<HR>
+
+<!-- ============================================== -->
+
+<H2>2. Supported CLHEP, VecGeom and PTL versions</H2>
+
+This release of Geant4 has been verified with
+<A TARGET="ext" HREF="https://cern.ch/clhep/">CLHEP</A>, release <B>2.4.7.2</B>.
+Use of a different CLHEP version may cause incorrect simulation results.<BR>
+NOTE: an internal module of the relevant CLHEP classes is provided and can be
+used as alternative to an external CLHEP library installation.<BR>
+A configuration option allows a Geant4 installation to use the
+<A TARGET="ext" HREF="https://gitlab.cern.ch/VecGeom/VecGeom/">VecGeom Library</A>
+primitives, to replace the original Geant4 solids.<BR>
+VecGeom version <B>2.2.1</B> should be adopted when using such configuration.<BR>
+PTL version <B>3.0.1</B> or later is required for external installation of the
+<A TARGET="ext" HREF="https://github.com/jrmadsen/PTL">PTL tasking library</A>.<BR>
+CMake <B>3.16</B> is the minimum version required to build Geant4.
+
+<P> </P>
+<A NAME="3."></A>
+<HR>
+
+<!-- ============================================== -->
+
+<H2>3. Items for migration of the user code</H2>
+
+Listed here is some relevant information on developments included in this
+release.
+Note that for all users a full re-installation of libraries (or a full
+re-compilation) and a re-compilation of user applications is required.
+
+<P> </P>
+<B>General</B>
+<P> </P>
+<UL>
+<LI>Applied clang-format to the entire code base, included examples.
+    Standardised end-of-file as newline and removed trailing whitespaces.</LI>
+<LI>Updated header guards to style/format according to coding guidelines
+    in all modules.</LI>
+</UL>
+
+<P> </P>
+<B>Geometry</B>
+<P> </P>
+<UL>
+<LI>Custom user code which visits all volumes in a geometry hierarchy can be
+    refactored to use the new geometry traversal capabilities provided by
+    G4VolumeTreeWalker or G4TouchableWalker.</LI>
+</UL>
+
+<P> </P>
+<B>Electromagnetic and optical physics</B>
+<P> </P>
+<UL>
+<LI>New dataset <TT>G4EMLOW-9.0</TT> is required and should be used.</LI>
+</UL>
+
+<P> </P>
+<B>Hadronic physics</B>
+<P> </P>
+<UL>
+<LI>In the method G4CascadeFinalStateAlgorithm::GenerateCosTheta() of
+    Bertini-like model (BERT), reverted to the original algorithm for 4-or-higher
+    body generation of <TT>cos(theta)</TT>, to fix an observed symmetric double bump
+    in the Feynman-x distribution; the update also repairs unphysical bumps
+    in certain spectra of secondary pions coming from h+A interactions and
+    does not induce any additional unphysical effects in the simulated spectra
+    of secondary pions, protons, and neutrons resulting from h+A interactions.
+    Note that the switch to roll back BERT as in Geant4 version 11.2 remains
+    available.</LI>
+<LI>In G4DeexPrecoParameters, changed the default FermiBreakUp model, from
+    G4FermiBreakUpVI to G4FermiBreakUpAN. No user modification is needed.</LI>
+<LI>Extension of the INCLXX intranuclear cascade model for in-flight antideuteron
+    nuclear interactions. No user modification is needed.</LI>
+<LI>New hadronic dataset <TT>G4RadioactiveDecay-6.1.4</TT> is required and
+    should be used.</LI>
+</UL>
+
+<P> </P>
+<B>Solid State physics</B>
+<P> </P>
+<UL>
+<LI>Removed obsolete <TT>phonon</TT> module and extended example, processes are now
+    integral part of the
+    <A HREF="https://confluence.slac.stanford.edu/spaces/G4CMP/overview">G4CMP package</A>.</LI>
+</UL>
+
+<P> </P>
+<B>Physics Lists</B>
+<UL>
+<LI>The NuDEX model can be used for neutron capture also in FTFP_BERT_HP,
+    QGSP_BERT_HP, FTFP_INCLXX_HP, QGSP_INCLXX_HP and Shielding physics lists.</LI>
+<LI>The QGSP_BERT_HP physics list has been restored to its Geant4 11.1 configuration.
+    The "experimental" (i.e. not recommended for physics studies) QGSP_BERT_HP
+    physics list has been renamed to QGSP_BERT_HP_VI, as it was in Geant4 versions
+    11.2, 11.3 and 11.4.</LI>
+<LI>The obsolete DNA option 1, 3, 5, 7 and all G4EmDNAPhysics_stationary*
+    constructors have been removed.</LI>
+</UL>
+
+<P> </P>
+<B>Visualization and Modeling</B>
+<P> </P>
+<UL>
+<LI>Support for Qt-5 is deprecated in this release and its configuration will
+    be removed in future. Qt-6 is now the default Qt version in use.</LI>
+</UL>
+
+<P> </P>
+<B>Data Sets</B>
+<P> </P>
+<UL>
+<LI>This release introduces new data set versions.
+    Please see the corresponding details in
+    <A href="#data-notes">Section 9</A> of this document.
+    <UL>
+    <LI>New data set versions: <TT>G4RadioactoveDecay-6.1.4, G4EMLOW-9.0</TT>.</LI>
+    <LI>In order to use <TT>ParticleHP</TT> for charged particles
+        (protons, deuterons, tritons, He3 and alphas), an <U>optional</U> data
+        set <TT>G4TENDL-1.4</TT> is required, and can be optionally
+        downloaded in addition.</LI>
+    <LI><U>Optional</U> nuclear data sets for use with the LEND (Low Energy
+        Nuclear Data) Cross Section and Model can be optionally downloaded
+        here:<BR>
+        <A HREF="https://cern.ch/geant4-data/datasets/LEND_GNDS2.0_ENDF.BVII.1.tar.gz">LEND_GNDS2.0_ENDF.BVII.1</A> (2.87 Gb),
+        <A HREF="https://cern.ch/geant4-data/datasets/LEND_GNDS2.0_ENDF.BVIII.0.tar.gz">LEND_GNDS2.0_ENDF.BVIII.0</A> (4.24 Gb),
+        <A HREF="https://cern.ch/geant4-data/datasets/LEND_GNDS2.0_ENDF.BVIII.1.tar.gz">LEND_GNDS2.0_ENDF.BVIII.1</A> (5.78 Gb).<BR>
+        The <TT>G4LENDDATA</TT> environment variable should be used to switch
+        the path to the appropriate nuclear data library unpacked and
+        installed.</LI>
+    </UL></LI>
+</UL>
+
+<A NAME="4."></A>
+<HR>
+
+<!-- ============================================== -->
+
+<H2>4. New Developments and Capabilities </H2>
+
+<B>General</B>
+<UL>
+<LI>Keep G4cout and G4cerr file destinations independent in G4MTcoutDestination,
+    preserving the other stream's files when replacing or restoring a destination.
+    Preserve file redirection when buffering is requested.</LI>
+<LI>Fixed all known event-loop run-time leaks reported by Valgrind.</LI>
+<LI>Added support for FPE handling on macOS with Apple Silicon.</LI>
+</UL>
+
+<B>Geometry & Field</B>
+<UL>
+<LI>Parallelised overlap checks for placed volumes in G4GeomTestVolume using
+    the available tasking thread pool, or a temporary local pool in MT builds.</LI>
+<LI>Parallelised <TT>EstimateCubicVolume()</TT> and <TT>EstimateSurfaceArea()</TT>
+    calculations in G4VSolid, using the tasking infrastructure on demand.</LI>
+<LI>Parallelised <TT>GetMass()</TT> calculation G4LogicalVolume for independent
+    daughter contributions using the tasking infrastructure on demand.</LI>
+<LI>Introduced G4TouchableWalker to traverse the complete tree of touchable volumes,
+    allowing a G4VTouchableVisitor-derived class to visit every touchable in the
+    geometry hierarchy. When it encounters a replicated physical volume (replica,
+    parameterised volume, division or replicated slice), it visits each instance
+    and the volumes contained within it.</LI>
+<LI>Building on this interface, G4TouchableCollector creates a list of touchables
+    that are instances of a specified logical or physical volume.</LI>
+<LI>Introduced G4VolumeTreeWalker to visit each physical and logical volume in a
+    hierarchy. It calls a class derived from G4VVolumeTreeVisitor for each volume
+    visited. In this traversal, a replicated physical volume (replica,
+    parameterised volume, division or replicated slice) and its contents are
+    visited only once per encounter in the geometry tree.</LI>
+<LI>In G4LogicalVolume, refined the storage of key attributes which are constant
+    during simulation - those for logical volumes used only in placement and
+    replica physical volumes. In logical volumes used by "varying" physical
+    volumes (parameterised, divisions, replicated slices) the values of these
+    attributes change. These volumes are marked as "mutable" and maintain a
+    per-thread instance of the attributes. This reduces the per-thread memory
+    use in applications with large geometries, and enables caching of common
+    attributes.</LI>
+<LI>Optimised G4Polycone, G4GenericPolycone and G4Polyhedra queries with
+    solid-specific fast paths, cached trigonometry and candidate tables for large
+    solids. Accelerated polycone/polyhedra queries for large, stepped and
+    non-convex RZ profiles.</LI>
+<LI>Improved G4Para's directional distance queries, G4Polycone/G4Polyhedra
+    performance scaling on the number of Z sections, G4ExtrudedSolid and
+    G4TessellatedSolid performance and memory scaling on the number of facets.</LI>
+<LI>Accelerated sphere/torus queries by replacing atan2-based phi checks and
+    using a scale-normalised analytical Newton quartic in torus.</LI>
+<LI>Accelerated G4MultiUnion's accurate <TT>DistanceToIn(p)</TT> safety with a
+    component bounding-box hierarchy. Accelerated queries for faceted twisted
+    solids.</LI>
+<LI>Sanity check and fixes in G4Tubs, G4Cons, G4CutTubs, G4Sphere and G4Torus,
+    as well as in G4Hype, G4Paraboloid, and G4EllipticalTube.</LI>
+<LI>Added explicit selection of the field integration driver through
+    G4FieldParameters and dedicated UI command. Optimised field propagation
+    and added optional diagnostics.</LI>
+</UL>
+
+<B>Persistency</B>
+<UL>
+<LI>In GDML, added support for importing/exporting G4DisplacedSolid entities.
+    Extended GDML schema with new element <TT>displacedSolid</TT> and updated to
+    version 3.2.0.</LI>
+<LI>Added optional high-precision GDML export.</LI>
+</UL>
+
+<B>Electromagnetic physics</B>
+<UL>
+<LI>Optimised computation of mass ratio for ions in G4VEnergyLossProcess.</LI>
+<LI>Updated G4UrbanMscModel with final optimisation of the step limit
+    algorithm, used in EM physics option3.</LI>
+<LI>Added G4MesoscopicMoleculeCounter and added hooks for
+    G4MoleculeCounterManager into G4DNAEventScheduler to record snapshots.</LI>
+<LI>Extended the Geant4-DNA option 4 physics constructor from <TT>10 keV</TT>
+    to <TT>10 MeV</TT>.</LI>
+<LI>Added multiple ionisation for protons, alphas and carbon ions in Geant4-DNA
+    DNA physics constructors.</LI>
+<LI>Added ionisation for deuteron in Geant4-DNA physics constructors.</LI>
+</UL>
+
+<B>Hadronic physics</B>
+<UL>
+<LI>Updated LEND model to GIDI+ 3.35.0-3 and pugixml v1.15.
+    Added a thick-target Bremsstrahlung model.</LI>
+<LI>In hadronic de_excitation model, limit energy non-conservation to 0.5 MeV
+    in G4UnstableFragmentBreakUp. Fixed thread safety issues in G4FermiBreakUpAN
+    and set it as the default Fermi-BreakUp model.</LI>
+<LI>Extension of INCLXX for in-flight antideuteron nuclear interactions.</LI>
+</UL>
+
+<B>Materials</B>
+<UL>
+<LI>Added a new material <TT>G4_BlackBody</TT> in G4NistMaterialBuilder, needed for
+    simulation of Compton process on black body photons.</LI>
+</UL>
+
+<B>Run, Scoring</B>
+<UL>
+<LI>In G4MTRunManager, added interface for initializing event seeds, enabling
+    flexible integration with external schedulers without requiring additional
+    code changes.</LI>
+<LI>In G4MaterialScanner, G4MatScanMessenger and G4MSSteppingAction,
+    calculate hadronic interaction length from hadron inelastic cross-sections
+    instead of relying on the empirical formula of G4Material.</LI>
+<LI>Added options for writing scan results to a file from material scanner.</LI>
+<LI>Introduced UI command <TT>/run/undertakeOptimisation</TT> to force geometry
+    optimization and added to G4RunMessenger.</LI>
+<LI>Added drawing methods for scorers; added options to refresh or overlay
+    new scoring mesh.</LI>
+</UL>
+
+<B>Examples</B>
+<UL>
+<LI>New extended example <B>volumeTreeVisitors</B>, demonstrating the use of
+    G4TouchableWalker, its associated G4VTouchableVisitor interface and the
+    concrete class G4TouchableCollector. It uses the G4TouchableCollector
+    concrete class, collecting a list of touchables which correspond to a
+    logical or physical volume.
+    It uses and demonstrates G4LogicalVolumeUsageVisitor to answer how many
+    logical volumes are used in placements, in replicas and in parameterised
+    volumes, and what overlap is there. If a volume is used in a replica or
+    parameterised volume, it shows how it can be marked as "mutable", i.e.
+    additional properties can vary depending on the current thread.</LI>
+<LI>New advanced application <B>ML_LWFA</B>, implementing a simulation framework
+    based on Geant4 for modeling plasma-accelerated particle beams. It integrates
+    traditional Monte Carlo methods with machine learning-based ONNX beam generation,
+    allowing flexible, high-fidelity simulations of beam transport through dipole
+    and quadrupole fields according to the PALLAS experiment.</LI>
+</UL>
+
+<A NAME="5."></A>
+<HR>
+
+<!-- ============================================== -->
+
+<H2>5. Expected effects on physics and computing performance</H2>
+
+<B>Geometry</B>
+<UL>
+<LI>Significant speed-up (of the order of 5-10%) is expected in complex
+    geometry setups, such as those of the LHC experiments, thanks to the
+    developments made on geometry primitives and on volumes dispatching.</LI>
+</UL>
+
+<B>Electromagnetic physics</B>
+<UL>
+<LI>Electromagnetic showers remain stable as in previous Geant4 versions.</LI>
+</UL>
+
+<B>Hadronic physics</B>
+<UL>
+<LI>Hadronic showers remain stable for most physics lists, except for FTFP_BERT_ATL
+    for which the energy response increases by a few percent, and the longitudinal
+    shower shapes become shorter by about 5-10%. This is due to the changes in the
+    BERT model, which is used in the physics list FTFP_BERT_ATL in a wider range of
+    hadron projectile energies (<TT>3-12 GeV</TT>) with respect to all other
+    reference physics lists (where BERT is used in the range of <TT>3-6 GeV</TT>).
+    For the sake of stability of hadronic showers, it is worth reminding that it is
+    possible to roll back the BERT model as it was in Geant4 version 11.2.</LI>
+</UL>
+
+<P> </P>
+<A NAME="6."></A>
+<HR>
+
+<!-- ============================================== -->
+
+<H2>6. Known Run-Time Problems and Limitations</H2>
+For a complete list of outstanding run-time problems and to submit any
+problem you may find while running this version of Geant4, please refer
+to the
+<A TARGET="ext" HREF="https://bugzilla-geant4.kek.jp/">Geant4 Problem
+Reporting System</A>.
+
+<P> </P> 
+<A NAME="7."></A>
+<HR>
+
+<!-- ============================================== -->
+
+<H2>7. Compilation Warnings</H2>
+
+There may be a few compilation warnings on some platforms.
+We do not believe that any of these lead to incorrect run-time behaviour.
+
+<P> </P>
+<A NAME="8."></A>
+<HR>
+
+<!-- ============================================== -->
+
+<H2>8. Geant4 Software License</H2>
+
+A Software License applies to the Geant4 code.
+Users must accept this license in order to use it.<BR>
+The details and the list of copyright holders is available at
+<A href="https://cern.ch/geant4/license">https://cern.ch/geant4/license</A>
+and also in the text file <TT>LICENSE</TT> distributed with the source code.
+
+<P> </P>
+<A NAME="9."></A>
+<HR>
+
+<!-- ============================================== -->
+
+<H2>9. Detailed list of changes and fixes</H2>
+
+These are the main new features/fixes included in this release since the
+last patched public release (for more detailed lists of fixes/additions,
+please refer to the corresponding History files provided in most packages):
+
+<P> </P>
+
+<A NAME="conf-notes">
+<H3><I>Configuration</I></H3></A>
+<UL>
+<LI><U>CMake</U>
+    <UL>
+    <LI>Include optional dependency include paths and linker flags in build-tree
+        and installed <TT>geant4-config</TT> scripts, including Xerces-C for GDML
+        support. Keep GUI dependencies separate for <TT>--without-gui</TT> queries
+        and order external libraries after the Geant4 libraries that use them.
+        Corrected Qt6 OpenGLWidgets flags and include VTK libraries and visualization
+        definitions, retaining macOS framework support.
+        Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2496">#2496</A>.</LI>
+    <LI>Make <TT>geant4-config --check-datasets</TT> exit with a non-zero status
+        when any dataset is not found, so that scripts can check the installation.</LI>
+    <LI>In G4InterfaceOptions.cmake, find Qt before SoQt and VTK to preserve access
+        to Qt's dependency find modules and avoid WrapVulkanHeaders configuration
+        warnings when both drivers are enabled.</LI>
+    <LI>Preserve resolved library paths, including versioned libraries, and select
+        Windows import libraries instead of DLLs, respecting configuration
+        mappings.</LI>
+    <LI>Added the GEANT4_BUILD_FIELD_STATISTICS option to enable collection of
+        detailed per-thread field-propagation statistics.</LI>
+    <LI>Detect VecGeom exit-normal API support when configuring VecGeom wrappers,
+        retaining the existing minimum dependency version and older-adapter
+        compatibility.</LI>
+    <LI>Suppress false-positive warnings from Intel/icx compiler for use of
+        __COMMON__ macro in G4CMakeRuless_cxx.cmake.</LI>
+    <LI>Honour dataset environment variables in <TT>geant4-config</TT>, if set.
+        Based on
+        <A HREF="https://github.com/Geant4/geant4/pull/110">GitHub PR #110</A>.</LI>
+    <LI>Added build type for test coverage monitoring.
+        Currently only enabled for GNU/Clang compilers.</LI>
+    <LI>Support opt-in builds with CMAKE_UNITY_BUILD by using target-level private
+        include paths and excluding sources that conflict in combined translation
+        units.</LI>
+    <LI>Added first setup for Doxygen-ation of toolkit code.</LI>
+    <LI>New data sets <TT>G4RadioactiveDecay-6.1.4</TT>, <TT>G4EMLOW-9.0</TT>.</LI>
+    <LI>Updated tag-IDs for 11.5.</LI>
+    </UL></LI>
+<LI><U>Documentation</U>
+    <UL>
+    <LI>Preliminary configuration and build of Doxygen docs for the toolkit code.</LI>
+    <LI>Added global and geometry directories to Doxyfile.</LI>
+    </UL></LI>
+</UL>
+
+<A NAME="ana-notes">
+<H3><I>Analysis</I></H3></A>
+<UL>
+<LI><U>Internal changes</U>:
+    <UL>
+    <LI>In G4THnMessenger, define UI alias to the id of newly created histogram.
+        Alias name is the histogram name.</LI>
+    <LI>Removed redundant G4TH*ToolsManager.hh, G4TP*ToolsManager.hh header files
+        with template specialization declarations; the P-files contained erroneous
+        header guards which hid an obsolete declaration in P2-file.</LI>
+    <LI>Added headers required for used declarations.</LI>
+    <LI>Updated use of G4tools headers to use .hh extension.</LI>
+    </UL></LI>
+<LI><U>Fixes</U>:
+    <UL>
+    <LI>Fixed redundant n-tuple locking and analysis file error handling.
+        Use <TT>std::defer_lock</TT> in <TT>G4RootPNtupleManager::AddNtupleRow()</TT>
+        and <TT>Merge()</TT> to avoid unnecessary mutex acquisition and release
+        before g4tools performs its own locking. Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2789">#2789</A>.</LI>
+    <LI>Return nullptr on Root and HDF5 file creation failures so callers correctly
+        detect failure instead of accepting invalid file tuples.
+        Release HDF5 resources on initialization failures, invalidate groups when
+        attribute writing fails, and propagate file/group close errors while
+        attempting all close operations.</LI>
+    <LI>Pass the stored compression level to lazily created file managers so
+        <TT>/analysis/compression</TT> takes effect before the first OpenFile
+        call. Completes the fix for problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2625">#2625</A>.</LI>
+    <LI>Keep n-tuple and description indices aligned when skipping inactive or
+        deleted n-tuples in <TT>G4RootMainNtupleManager::Merge()</TT>,
+        preventing an MT crash.</LI>
+    <LI>Read <TT>GetNtupleActivation()</TT> from the booking manager so merging
+        workers return the configured activation before the first fill,
+        without warnings about missing n-tuple descriptions.</LI>
+    <LI>Replaced per-value dynamic_cast checks with g4tools class-ID casts in
+        G4TNtupleManager, G4RootNtupleManager and G4RootPNtupleManager,
+        preserving type-mismatch diagnostics and return values.</LI>
+    <LI>Borrow the Root file handle in <TT>G4RootPNtupleManager::AddNtupleRow()</TT>
+        and <TT>Merge()</TT>, avoiding shared-pointer copies and contended
+        reference counts on every row while retaining ownership in the n-tuple
+        description.</LI>
+    <LI>Broadcast <TT>/analysis/closeFile</TT> so workers created later replay
+        queued open/close commands consistently. Preserve workers-first closing
+        on the master and skip duplicate physical closes for non-merging workers.
+        Always close/reset merged-worker n-tuples even when no physical file
+        is open.</LI>
+    <LI>Fixed <TT>/analysis/ntuple/setActivationToAll</TT> UI command which was
+        incorrectly changing global activation selection instead of n-tuple
+        activation.</LI>
+    <LI>Fixed n-tuple analysis issues reported in dnaphysics and microdosimetry.</LI>
+    </UL></LI>
+</UL>
+
+<A NAME="digits-notes">
+<H3><I>Digitization &amp; Hits</I></H3></A>
+<UL>
+<LI>Added <TT>draw()</TT> method for Probe. Added options to refresh or overlay
+    new scoring mesh; added options to write more than one color charts;
+    optimised the background black painting behind the texts in color chart;
+    added/modified drawing and related UI commands based on above changes.
+    Cleaned up the implementation of log-scale color map.</LI>
+<LI>Calculate parameterised dose-scoring volumes on a cloned solid to preserve
+    navigation geometry. Fixes alternating-bin energy deposits with coupled
+    transportation and dose scoring. Addressing problem report
+    <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2447">#2447</A>.</LI>
+<LI>In G4SDParticleFilter, added <TT>addIon()</TT> for Z,A,E,flb.<BR>
+    In G4ScoreQuantityMessenger, added <TT>/score/filter/ion</TT> and
+    <TT>/score/filter/ions</TT> UI commands. Calls associated methods in
+    G4SDParticleFilter.
+    Based on <A HREF="https://github.com/Geant4/geant4/pull/108">GitHub PR #108</A>.
+</UL>
+
+<A NAME="emstd-notes">
+<H3><I>Electromagnetic Processes</I></H3></A>
+<UL>
+<LI><B>DNA</B>:
+    <UL>
+    <LI>Updated G4DNADoubleIonisationModel, G4DNATripleIonisationModel and
+        G4DNAQuadrupleIonisationModel to enable the usage of stationary mode
+        through G4EmParameters.</LI>
+    <LI>G4DNARuddIonisationDynamicModel: fixed max energy transfer.</LI>
+    <LI>G4DNARuddIonisationDynamicModel, G4DNARuddIonisationExtendedModel: at
+        initialisation, changed the order of definition of type of charged
+        particle to enable deuteron ionisation in DNA.</LI>
+    <LI>G4DNAIonisation: use EM parameters to define energy limits for a model.</LI>
+    <LI>G4DNAIonisation, G4DNARuddIonisationDynamicModel and
+        G4DNARuddIonisationExtendedModel: use updated EM parameters.</LI>
+    <LI>G4DNAElastic: use correct type of ions.</LI>
+    <LI>Added verbose for PhyChem processes.</LI>
+    <LI>Updated molecule counter dump templates and added counter output method.</LI>
+    <LI>In G4DNARuddIonisationDynamicModel and G4DNARuddIonisationExtendedModel,
+        apply correction factor only on cross-section of Hydrogen.
+        In G4DNARuddIonisationExtendedModel, correction to delta-electron energy
+        distribution is now different for neutral hydrogen and helium. Improved
+        initialisation of static data. Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2710">#2710</A>.</LI>
+    <LI>G4DNARuddIonisationExtendedModel, G4DNARuddIonisationDynamicModel: fixed
+        Bragg peak position for deuteron.</LI>
+    <LI>G4DNAMolecularReactionTable: added protection, checking (R1, R2), to avoid
+        adding double reactions.</LI>
+    <LI>In G4DNABornIonisationModel, use <TT>Verbose()</TT> instead of
+        <TT>WorkerVerbose()</TT>.</LI>
+    <LI>Fixed "out of bounds" access in Event Molecule Counter.</LI>
+    <LI>In G4DNAEmfietzoglouExcitationModel, G4DNAEmfietzoglouIonisationModel
+        and G4DNAUeharaScreenedRutherfordElasticModel, modified for extension
+        of DNA option4 to <TT>10 MeV</TT>.</LI>
+    <LI>Added G4MesoscopicMoleculeCounter and added hooks for
+        G4MoleculeCounterManager into G4DNAEventScheduler to record snapshots.</LI>
+    <LI>In G4DNAPTBExcitationStructure, fixed index retrieval for N2 in function
+        <TT>ReplaceMaterial()</TT>. Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2756">#2756</A>.</LI>
+    <LI>Fixes in the calculation of the scattering angles in classes
+        G4DNAChampionElasticModel, G4DNAELSEPAElasticModel, G4DNAIonElasticModel,
+        G4DNAPTBElasticModel, G4DNAScreenedRutherfordElasticModel and
+        G4DNAUeharaScreenedRutherfordElasticModel.</LI>
+    <LI>In <TT>G4DNAIRT::MakeReaction()</TT>, make IRT chemistry reproducible.</LI>
+    <LI>G4DNASmoluchowskiReactionModel: in <TT>FindReaction()</TT>, fixed double
+        counting of a coordinate (k index), causing SBS chemistry losing
+        reactions (in the Brownian bridge).</LI>
+    <LI>Fixed RBEBV formula for DNA materials in G4DNACPA100IonisationModel.
+        Every ionisation now ejects an electron with the default (fast) sampling
+        of option 6. Before, when the sampled energy transfer was not above the
+        binding energy, the H2O+ was created but no electron (0.8 % of the
+        ionisations above <TT>100 eV</TT>, 2-11 % between 11 and <TT>20 eV</TT>):
+        sample the energy transfer again for the same shell when
+        it is not above the binding energy; just above a shell threshold, scale
+        it from the next table row instead of interpolating it from 0.</LI>
+    <LI>In G4DNAEmfietzoglouExcitationModel, G4DNABornExcitationModel1,
+        G4DNABornExcitationModel2 and G4DNARPWBAExcitationModel, create the
+        excited water molecule only when the excitation happens. Before, when
+        the sampled level was at or above the particle energy, the particle
+        kept its energy and nothing was deposited, but the chemistry still got
+        an excited water molecule and its products.
+        Emfietzoglou (option 4): 1-14 % of the excitations of <TT>10-13.77 eV</TT>
+        electrons, 1.9 % of all excitation steps of <TT>1 keV</TT> electrons.
+        Born model 1: up to 56 % of the excitations at <TT>10 eV</TT>.
+        Results without chemistry do not change.</LI>
+    <LI>In G4DNAOneStepThermalizationModel, for Terrisol1990 below <TT>1 eV</TT>,
+        interpolate in the table interval that contains the energy.
+        Terrisol1990 uses the last value of its table above <TT>9 eV</TT>.
+        It raised a fatal exception, but options 4 and 6 hand electrons up
+        to 10 and <TT>11 eV</TT> to the solvation model: with this model and
+        chemistry the first electron solvated above <TT>9 eV</TT> aborted
+        the run.</LI>
+    <LI>Moved <TT>G4ITReactionSet::Instance()</TT> to the source file, so
+        that it can be called from outside the library on Windows DLL builds.</LI>
+    <LI>Fixed reported Coverity defects in G4DNAQuinnPlasmonExcitationModel and
+        G4DNAELSEPAElasticModel.</LI>
+    <LI>Fixed compilation warning on Intel/icx compiler for variable defined but
+        not used in G4_NO_VERBOSE mode in
+        <TT>G4ITTransportation::AlongStepDoIt()</TT>.</LI>
+    <LI>Fixed header guard in G4DNACPA100LogLogInterpolation.</LI>
+    <LI>Added headers required for used declarations.</LI>
+    <LI>Requiring new data set <TT>G4EMLOW-9.0</TT>.</LI>
+    </UL></LI>
+<LI><B>Low Energy</B>
+    <UL>
+    <LI>G4PenelopeOscillatorManager: use a local static G4ThreadLocal object to
+        release each worker's manager and oscillator tables at thread exit.
+        Remove the raw singleton pointer and recursive self-deletion.
+        Reset cleared table pointers, making <TT>Clear()</TT> safe before
+        table creation, on repeated calls and before rebuilding material
+        tables.</LI>
+    </UL></LI>
+<LI><B>Muons</B>
+    <UL>
+    <LI>G4EnergyLossForExtrapolator: in order to avoid data race in the MT mode,
+        implemented backward propagation only for materials used in geometry,
+        and ignore base material approach. Use <TT>FindIndex()</TT> in
+        TrueStepLength as per use in other functions.</LI>
+    <LI>G4EnergyLossForExtrapolator, G4TablesForExtrapolator: technical
+        modifications according to changes in <TT>utils</TT> module. No changes in
+        physics behavior.</LI>
+    <LI>In G4TablesForExtrapolator, fixed reported Coverity defect on memory
+        leak at exit.</LI>
+    <LI>In G4MuPairProductionModel, G4EnergyLossForExtrapolator, make static
+        initialisation safe for the MT mode.</LI>
+    <LI>G4MuPairProductionModel, G4RiGeMuPairProductionModel: fixed reversed
+        bounds on the number of integration subintervals for restricted energy
+        loss and microscopic cross-sections, restoring the intended range of
+        1 to 8. Validation against composite Simpson integration for six
+        elements and muon energies from <TT>851 MeV</TT> to <TT>1 PeV</TT>
+        reduces the maximum relative energy-loss error in the tested cases
+        from 2.60% to 0.235% for both models.
+        The large errors only appear in unrestricted or high-cut dE/dx at
+        <TT>T &gt;= 10TeV</TT>.</LI>
+    </UL></LI>
+<LI><B>Standard</B>
+    <UL>
+    <LI>Updated G4UrbanMscModel with final optimisation of the step limit
+        algorithm, used in EM physics option3.</LI>
+    <LI>G4CoulombScattering: provide correct printout at initialisation (do not
+        limit per particle type).</LI>
+    <LI>G4eplusAnnihilation: added a new limitation for positronium that cannot be
+        formed in vacuum; the current limit is set to the density of the media
+        (<TT>1.e^-5 g/cm3</TT>).</LI>
+    <LI>G4OrePowellAtRestModel, G4PolarizedOrePowellAtRestModel: minor change in
+        info printout to be uniform.</LI>
+    </UL></LI>
+<LI><B>Utils</B>
+    <UL>
+    <LI>G4EmParameters, G4EmLowEParameters: added member functions to
+        enable/disable the usage of multiple ionisation for DNA physics.
+        Added corresponding command in G4EmLowEParametersMessenger.</LI>
+    <LI>G4LossTableBuilder: in order to avoid data race in backward propagator,
+        added extra logical parameter to public methods; should not affect any
+        existing application.</LI>
+    <LI>G4EmDataRegistry, G4VMultipleScattering: added new methods for use in
+        parallel initialisation of EM physics.</LI>
+    <LI>G4VEnergyLossProcess: optimised computation of mass ratio for ions.</LI>
+    <LI>G4EmDataHandler: fixed destruction at exit.</LI>
+    <LI>G4EmParameters, G4EmLowEParameters: added extra parameters and extended
+        information printout for energy transition between DNA and standard
+        models. Defined new parameters for e-, protons, and ions.</LI>
+    <LI>G4EmLowEParameterMessenger: added UI commands for transition energies.</LI>
+    <LI>In G4EmTableUtil, added a new method <TT>IsForPrinting()</TT> allowing
+        to select the list of particles for print of the process/model information
+        in one place. This list is extended to deuterons and some hadrons,
+        for which hadronic information is printed but EM information was
+        not printed.</LI>
+    <LI>G4VEmProcess, G4VEnergyLossProcess, G4VMultipleScattering and
+       G4TransportationWithMsc: use <TT>IsForPrinting()</TT> method from
+       G4EmTableUtil to identify particles, for which the default printout
+       is needed; the method <TT>IsForPrinting()</TT> from G4EmParameters is
+       not used.</LI>
+    <LI>In G4VEmProcess, fixed possible read out of boundary.
+        Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2770">#2770</A>.</LI>
+    <LI>G4EmParameters: simplified usage of the flag for printing EM parameters,
+        it is now only used for dumping of the EM parameters table of this class,
+        so atomic pattern is not needed; added warning to corresponding methods,
+        only <TT>verbose</TT> is used in consumer classes.</LI>
+    <LI>G4LossTableManager: added new methods <TT>RunNumber()</TT> and
+        <TT>ThreadID()</TT>; internal variable <TT>run</TT> is now incremented
+        in one place of the code both in the master and worker threads; do not
+        set flags into the class G4EmParameters.
+        Skip registered energy-loss processes with no particle during table
+        construction and verbose diagnostics. Custom
+        tracking managers may leave ordinary processes registered but
+        unprepared.</LI>
+    <LI>G4EmDataRegistry: use protection locks in several methods to avoid
+        potential data race in the case of non-standard use of the class; removed
+        obsolete private method.</LI>
+    <LI>G4EmSaturation, G4EmBiasingManager: use <TT>std::size_t</TT>.</LI>
+    <LI>G4EmCalculator: fixed reported Coverity defects.</LI>
+    <LI>G4EmTableUtil now takes the G4EmModelManager as an argument, such that it
+        is callable from the G4TransportationWithMsc as well. The shared helper is
+        now used in both G4VMultipleScattering and G4TransportationWithMsc.</LI>
+    <LI>Build cross-section tables for multiple-scattering models on master thread
+        for G4TransportationWithMsc.</LI>
+    <LI>G4EmBiasingManager: skip null secondary entries in both
+        directional-splitting overloads, preventing crashes with Livermore
+        Compton atomic relaxation. Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2746">#2746</A>.</LI>
+    <LI>In G4EmParametersMessenger, fixed typo in parameter name.
+        Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2775">#2775</A>.</LI>
+    </UL></LI>
+<LI><B>Xrays</B>
+    <UL>
+    <LI>G4QuasiScintillation: skip generating real optical photons if quasi
+        optical photon is created, following the same logic used in
+        G4QuasiCerenkov.</LI>
+    <LI>In G4Scintillation and G4QuasiScintillation, fixed crash on empty integrals
+        and fatal error on missing constants for components that are skipped.
+        Added a warning when scintillation components are empty.
+        Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2768">#2768</A>.</LI>
+    <LI>G4CerenkovQuasiTrackInfo, G4ScintillationQuasiTrackInfo: added <TT>Clone()</TT>
+        method. This method is used when cloning G4Track for sub-event.</LI>
+    <LI>In G4XrayReflection, minor update of surface attenuation.</LI>
+    </UL></LI>
+</UL>
+
+<A NAME="errprop-notes">
+<H3><I>Error Propagation</I></H3></A>
+<UL>
+<LI>Fixed sign of (lambda, zPerp) multiple-scattering correlation in
+    G4ErrorFreeTrajState. Addressing problem report
+    <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2767">#2767</A>.
+    Based on
+    <A HREF="https://github.com/Geant4/geant4/pull/117">GitHub PR#117</A>.</LI>
+</UL>
+
+<A NAME="event-notes">
+<H3><I>Event</I></H3></A>
+<UL>
+<LI>G4PrimaryTransformer: added <TT>SetCheckPrimaryMass()/GetCheckPrimaryMass()</TT>
+    to enable or disable the primary mass check while preserving its tolerance
+    and exception severity. The check remains enabled by default.
+    In G4EvManMessenger, added <TT>/event/checkPrimaryMass</TT> UI command, available
+    in <TT>PreInit</TT> and <TT>Idle</TT> states and broadcast it to workers. Mention
+    the command in the mass warning and correct the reported exception origin.
+    Addressing problem report
+    <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2666">#2666</A>.</LI>
+<LI>G4SingleParticleSource: moved the position, momentum direction and energy
+    getters out of line to keep access to the particle-property cache inside
+    the event library, avoiding separate cache instances across Windows DLL
+    boundaries. Addressing problem report
+    <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2508">#2508</A>.</LI>
+<LI>Fix in G4SPSAngDistribution, where unsynchronized shared Theta/Phi members
+    were corrupting the primary momentum direction for user-defined angular
+    distributions. Addressing problem report
+    <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2796">#2796</A>.</LI>
+</UL>
+
+<A NAME="externals-notes">
+<H3><I>Externals</I></H3></A>
+<UL>
+<LI>Disable unity builds for all bundled dependencies in the parent CMake
+    directory, keeping this policy independent of upstream dependency updates.</LI>
+<LI><U>G4tools</U>:
+    <UL>
+    <LI>General modernization of classes in tools/lina (linear algebra):
+        removed unused classes, member functions; removed deprecated/duplicated
+        member functions, updated client code to use single form where needed;
+        refactored box/line/plane/vec/quat/mat into single forms; refactored
+        colorf to use composition; preliminary refactor of matrix classes.</LI>
+    <LI>Modernised, simplified and optimised string-related functions.</LI>
+    <LI>Maintenance fixes highlighted by implementing unit tests for string
+        related functionality.</LI>
+    <LI>Removed obsolete <TT>rtausmef</TT> RNG; C++ Standard Library provides
+        sufficient quality and distributions for use within tools itself.</LI>
+    <LI>In tools/sg/group, added <TT>takeover_nodes()</TT> method to transfer
+        nodes from another group.</LI>
+    <LI>In toolx/sg/text_freetype_marker, override <TT>char_height_touched()</TT>
+        to properly handle the field <TT>height</TT>.</LI>
+    <LI>Tidy unused/irrelevant/redundant code from within tools/sg plotting.</LI>
+    <LI>Fixed compilation warnings for "missing braces around initializer",
+        observed with gcc-11.5. Addressing the problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2705">#2705</A>.</LI>
+    <LI>Fixed HDF5 Boolean scalar serialization in toolx/hdf5/T_tools.hh by
+        converting through an int buffer, preserving the existing file datatype.
+        Prevents reading uninitialised bytes beyond histogram axis flags, reported
+        by Valgrind in AnaEx01 example, and overwriting adjacent bytes when
+        reading them.</LI>
+    <LI>Omit entry-offset tables for fixed-size scalar int, float and double
+        n-tuple columns, storing entries with a fixed byte stride.</LI>
+    <LI>Updated branch metadata and both flushed and embedded basket headers
+        consistently, including MPI basket reconstruction.</LI>
+    <LI>Retain entry-offset tables for variable-size columns.</LI>
+    <LI>Move MT basket preparation and compression outside the shared file mutex
+        in all three n-tuple layouts, allowing workers to compress concurrently.
+        Keep file-offset allocation, writes and branch metadata updates locked.
+        Write each basket group under one lock in the column-wise layout that
+        preserves rows, maintaining alignment between columns.
+        Retain the serial basket write path and bound the compressed-buffer memory
+        retained while preparing a basket group.</LI>
+    <LI>Clear the branch basket pointer before transferring ownership in
+        <TT>pfill()</TT> and <TT>end_pfill()</TT>, preventing use-after-free
+        during cleanup after a failed basket write.</LI>
+    <LI>Migrated G4tools headers/includes to use .hh extension for clarity and
+        discoverability. Extension chosen for consistency with remainder of
+        toolkit.</LI>
+    <LI>Rationalised header and namespace ordering for clarity.</LI>
+    </UL></LI>
+<LI><U>PTL</U>:
+    <UL>
+    <LI>Protect thread-ID map removal in <TT>ThreadPool::destroy_threadpool()</TT>
+        with the same mutex used for registration and lookup. Joining one worker
+        does not prevent other workers from accessing the global map; concurrent
+        removal could corrupt it and cause an invalid free during pool
+        destruction.</LI>
+    <LI>Use acquire ordering when successfully claiming a TaskSubQueue, paired
+        with release ordering in <TT>ReleaseClaim()</TT>, to synchronize accesses
+        to the underlying task list. Relaxed ordering did not protect queue
+        contents between successive owners and caused data races during
+        insertion/removal.</LI>
+    </UL></LI>
+</UL>
+
+<A NAME="gen-notes">
+<H3><I>General Processes</I></H3></A>
+<UL>
+<LI><B>Biasing</B>
+    <UL>
+    <LI>Moved processes classes G4UserSpecialCuts, G4SpecialCuts, G4MaxTimeCuts
+        and G4MinEkineCuts from physics_lists/constructors/limiters module.</LI>
+    <LI>Fixed G4BiasingProcessInterface to preserve the parallel-world biasing
+        operator across scoring-mesh boundaries, preventing importance biasing
+        from being disabled. Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2620">#2620</A>.</LI>
+    <LI>Fixed memory leak in G4ImportanceProcess by deleting the ghost step in
+        the destructor. Release ghost-step and process touchable handles in
+        <TT>EndTracking()</TT> on the tracking thread, avoiding use of thread-local
+        allocators from the master during process deletion.</LI>
+    <LI>Fixed G4ImportanceConfigurator to retain each thread's importance process
+        and remove it from its process manager and process table before deletion.
+        Made track-terminator lookup thread-specific and prevented duplicate
+        configuration within a thread. Removed unnecessary G4MULTITHREADED guards
+        around mutex declaration and locking.</LI>
+    </UL></LI>
+<LI><B>Cuts</B>
+    <UL>
+    <LI>Refactored <TT>ScanAndSetCouple()</TT> in G4ProductionCutsTable to
+        avoid re-visiting shared logical volumes reachable via multiple paths
+        in the volume hierarchy.</LI>
+    </UL></LI>
+<LI><B>Parameterisation</B>
+    <UL>
+    <LI>G4FastSimulationManagerProcess: in <TT>StartTracking()</TT>, call
+        <TT>PrepareNewTrack()</TT> from G4PathFinder only when a ghost
+        (parallel) world is navigated.</LI>
+    </UL></LI>
+<LI><B>Scoring</B>
+    <UL>
+    <LI>Replaced leaked thread-local scratch pointers in G4ParallelWorldProcess and
+        G4ParallelWorldScoringProcess with local static thread local G4FieldTrack
+        end-state objects and automatic ELimited step-limit values, scoped to the
+        navigation branch of <TT>AlongStepGetPhysicalInteractionLength()</TT>.
+        Avoid scratch-storage allocation and retention, including when the safety
+        shortcut is taken.</LI>
+    </UL></LI>
+<LI><B>Solid State</B>
+    <UL>
+    <LI>Removed obsolete <TT>phonon</TT> module, processes now integral part
+        of the G4CMP package.</LI>
+    </UL></LI>
+<LI><B>Transportation</B>
+    <UL>
+    <LI>In G4Transportation, offer the end-point isotropic safety to
+        G4PropagatorInField via <TT>UpdateSafety(..)</TT> when transport and
+        propagator use the same navigator. This avoids recomputing the end-point
+        safety at every step when steps are short (e.g. with small step limits
+        in a field).</LI>
+    </UL></LI>
+</UL>
+
+<A NAME="geo-notes">
+<H3><I>Geometry</I></H3></A>
+<UL>
+<LI>Updated Doxygen documentation with grouping commands to organise
+    classes/functions documentation by category/subcategory.</LI>
+<LI><B>Biasing</B>
+    <UL>
+    <LI>In G4WeightWindowStore, optimised <TT>GetLowerWeight()</TT> to avoid
+        copying the energy-to-weight map. Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2802">#2802</A>.</LI>
+    <LI>In addition to the above, use <TT>upper_bound()</TT> instead of a
+        linear scan, preserving strict energy boundaries and error handling
+        for NaN energies.</LI>
+    </UL></LI>
+<LI><B>Divisions</B>
+    <UL>
+    <LI>In G4PVDivision and G4ReplicatedSlice, adapted to new scheme of providing
+        a separate, per-thread instances of a logical volume's solid, material,
+        mass and cuts-couple attributes. For the new split-class mechanism
+        (trigerred at runtime) these classes signal the need to use separate
+        per-thread state by calling <TT>MarkMaterialMutable()</TT> from
+        G4LogicalVolume.</LI>
+    <LI>In G4ReplicatedSlice, enhanced parameter checks in the constructor;
+        <TT>CheckAndSetParameters()</TT> takes a non-const <TT>pLogical</TT>,
+        so it can mark the logical volume mutable.</LI>
+    </UL></LI>
+<LI><B>Magnetic Field</B>
+    <UL>
+    <LI>Preserve concrete stepper types in G4FieldSetup: construct type-specific
+        integration drivers for built-in field steppers instead of instantiating
+        their drivers with G4MagIntegratorStepper as the template parameter:
+        create G4IntegrationDriver for regular steppers; retain type-specific
+        FSAL driver construction; use polymorphic fallback for user-provided
+        steppers; support both magnetic and electromagnetic field configurations;
+        correct driver ownership during repeated field updates.</LI>
+    <LI>Added explicit field integration driver selection: added a driver type
+        to G4FieldParameters and exposed it through the <TT>/field/driverType</TT>
+        UI command.</LI>
+    <LI>Support explicit selection of the integration, FSAL, and interpolation
+        drivers while retaining the existing stepper-based choice as the default.
+        Validate driver and stepper compatibility in G4FieldSetup.</LI>
+    <LI>Optimised field propagation and added optional diagnostics:
+        reuse FSAL endpoint derivatives across chord advances when the complete
+        retained field-track state is unchanged, and invalidate cached derivatives
+        when tracking starts or the equation or stepper changes.
+        Added G4FieldPropagationStats with optional per-thread counters for field
+        and RHS evaluations, integration and chord trials, reintegrations,
+        interpolation reuse and FSAL derivative reuse.</LI>
+    <LI>Reduced the chord-error calculation from two square roots to one.</LI>
+    <LI>Removed legacy integration-driver counters superseded by
+       G4FieldPropagationStats, and restrict endpoint-distance checks to
+       G4DEBUG_FIELD builds.</LI>
+    <LI>In G4BorisDriver, fixed <TT>AccurateAdvance()</TT> to return false when
+        integration stops before reaching the requested curve length, so chord
+        advancement reports the actual distance advanced. Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2805">#2805</A>.</LI>
+    <LI>Fixed out-of-bounds accesses in G4BogackiShampine45 and G4TsitourasRK45
+        <TT>DistChord()</TT> for six integration variables by sizing buffers for
+        the full state and preserving the initial time for the auxiliary step.
+        Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2790">#2790</A>.</LI>
+    <LI>Fixed header guard in G4MonopoleEq.</LI>
+    </UL></LI>
+<LI><B>Management</B>
+    <UL>
+    <LI>In G4VSolid, parallelised <TT>EstimateCubicVolume()</TT> and
+        <TT>EstimateSurfaceArea()</TT> using the tasking infrastructure on
+        demand, splitting Monte Carlo samples into deterministic chunks with
+        local random streams and reductions.</LI>
+    <LI>In G4LogicalVolume, parallelised <TT>GetMass()</TT> for independent
+        daughter contributions using the tasking infrastructure on demand.
+        Warm cubic-volume caches before parallel mass traversal, avoiding lock
+        ordering deadlocks in lazily computed composed solids while preserving
+        on-demand initialisation.</LI>
+    <LI>Added G4GeomTaskHelper to factorise setup and cleanup of geometry tasking
+        thread pools, PTL thread data and registered task-local workspace callbacks.
+        Added an independent seed stream and G4QuickRand seeding helper for
+        on-demand geometry calculations, avoiding use of the simulation random
+        engine.</LI>
+    <LI>Added G4GeometryManager switches to force serial processing for
+        <TT>GetMass()</TT> and <TT>GetPointOnSurface()</TT> related estimates
+        and geometry overlap checks.</LI>
+    <LI>In G4LogicalVolume, refined the storage of key attributes which are
+        constant during simulation for specific volumes types, i.e. logical
+        volumes used only in placement and replicas physical volumes.
+        The attributes are the solid, material, and cuts-couple pointers, and the
+        value of the mass; for these instances the 'master' value is always used
+        and a slot for "per-thread" values is NOT created.
+        Logical volumes used by "varying" physical volumes (parameterised,
+        divisions, replicated slices) are marked as "mutable" and maintain a
+        per-thread (split) instance of the attributes, as they can have
+        multiple values.</LI>
+    <LI>Added a class, G4ParameterisationChecker, which checks for a parameterised
+        replica-family logical volume which is inconsistent with orthodox
+        expectations (e.g. a parameterisation keeps the same logical volume for
+        all daughter volumes). Marks these as "mutable" and provides (temporary)
+        work-around.</LI>
+    <LI>Added a shared recursive polyhedron-cache mutex in G4VSolid to avoid lock
+        ordering deadlocks for nested solids.
+        Documented cache lifetime constraints.</LI>
+    <LI>Avoid duplicate tree search done in G4RunManagerKernel when invoking
+        <TT>CheckRegions()</TT>, by adding a Boolean return value to
+        <TT>SetWorld()</TT> in G4Region, to indicate if the volume is placed
+        in the world or not.</LI>
+    <LI>In G4Region, added static <TT>CollectRegions()</TT> function to collect the
+        regions below a logical volume, visiting each logical volume once, and
+        <TT>SetWorldPhysical()</TT>. <TT>BelongsTo()</TT> keeps its early exit
+        and now visits each logical volume once.</LI>
+    <LI>Added out-of-line <TT>HasSubInstance()</TT> checks to G4LogicalVolume and
+        G4Region to keep splitter static-data accesses within the geometry library,
+        avoiding dllimport template-instantiation errors in Windows DLL builds.</LI>
+    <LI>In G4LogicalCrystalVolume, replaced old and obsolete G4LatticePhysical
+        name string with G4LogicalCrystalVolume in a verbose message.</LI>
+    <LI>In G4UAdapter use VecGeom exit-normal output when available, including
+        the supporting-plane flag, avoiding a separate normal query.
+        Retain compatibility with older VecGeom versions and the ordinary
+        distance-only path. Evaluate the fallback exit normal at a non-negative
+        distance for wrong-side points.
+        Return the VecGeom exit normal also for non-supporting exit planes, keeping
+        <TT>validNorm</TT> tied to the supporting-plane flag. Requires VecGeom to
+        provide requested normals for all finite exits.</LI>
+    <LI>Fixed <TT>GetPolyhedron()</TT> cache locking in G4UAdapter and
+        G4ReflectedSolid; delete the old reflected polyhedron when rebuilding.
+        Exposed <TT>EstimateSurfaceArea()</TT> of G4VSolid, resolving its
+        ambiguity with VecGeom shapes.</LI>
+    </UL></LI>
+<LI><B>Navigation</B>
+    <UL>
+    <LI>Parallelised overlap checks for placed volumes in G4GeomTestVolume
+        using the available tasking thread pool, or a temporary local pool in
+        MT builds. Temporary results are cached by G4GeomTestVolume and
+        reported in geometry traversal order. Parameterised and other
+        specialised physical volumes retain their existing serial overlap
+        checks.</LI>
+    <LI>Added task-local geometry and solids workspaces, deterministic random
+        seeds and surface sampling warm-up, including constituents of
+        G4MultiUnion, for safe concurrent overlap calculations.
+        Made UI commands for checking overlaps master-only commands to avoid
+        repeating the full overlap check on every worker in MT/tasking
+        applications.</LI>
+    <LI>Reuse G4GeomTaskHelper in G4GeomTestVolume to share the tasking pool,
+        PTL thread-data and task-local geometry workspace setup with geometry
+        management code while preserving the overlap-check execution policy.
+        Use the independent G4GeomTaskHelper seed stream for parallel overlap
+        checks and composed-solid surface warm-up, avoiding use of the simulation
+        random engine.</LI>
+    <LI>Added <TT>/geometry/test</TT> UI commands to force serial processing for
+        <TT>GetMass()</TT> and <TT>GetPointOnSurface()</TT> related estimates and
+        overlap checks.</LI>
+    <LI>Introduced new classes G4TouchableWalker and interface
+        G4VTouchableVisitor, allowing perusal of the full tree of touchables,
+        i.e. all the trunk and leaf volumes of the geometry (descending every
+        copy of replicas and/or parameterised volumes).
+        A concrete example visitor class G4TouchableCollector identifies any
+        touchables that are instances of a particular logical or physical
+        volume.</LI>
+    <LI>Added new classes G4VolumeTreeWalker and G4VVolumeTreeVisitor which
+        visit each physical and logical volume. In this case a replicated volume
+        (replica, parameterised volume) is visited only once. A concrete example
+        visitor class G4VolumeTreeReporter prints the volume tree, one line per
+        logical and physical volume.</LI>
+    <LI>Added a new class, G4GeometryMemoryAdvisor, to analyses a constructed
+        geometry and report how many distinct logical volumes are either
+        "mutable" (daughter of a G4PVParameterised, G4PVDivision, or a
+        G4ReplicatedSlice), and so carry per-thread attributes, versus "shared"
+        (everything else, sharing those fields across all threads with no
+        per-thread storage for them). The class also reports the per-thread
+        LV-side memory this geometry actually uses, and the amount saved.</LI>
+    <LI>Extended G4LogicalVolumeUsageVisitor to count physical volume types.
+        Extended G4VTouchableVisitor and G4TouchableWalker to 'Regular'
+        Structures.</LI>
+    <LI>In G4VolumeTreeWalker, fixed undefined behaviour in dispatch with did not
+        correctly distinguish between the three independent sibling physical
+        volume subclasses.</LI>
+    <LI>Added new checker class G4ParameterisationCheckVisitor, exercising every
+        parameterisation, including ones nested inside one or two replica levels.</LI>
+    <LI>Added helper method <TT>CheckAndConfirmTouchable()</TT> in G4Navigator, which
+        undertakes a check of candidate touchable, corrects the location if it is
+        in another volumes and reports if position is outside the world volume.
+        Added auxiliary methods <TT>ReportOutsidePoint()</TT>.</LI>
+    <LI>In G4VoxelNavigation, added consistency checks in <TT>ComputeStep()</TT> and
+        <TT>ComputeSafety()</TT>, that internal data (VoxelStack) is up-to-date with
+        the current volume's voxel header (if not correct, fix it before proceeding);
+        ensure that daughter indices found in voxel data structures are within
+        bounds; a warning is issued when either problem occurs, with frequency
+        reducing; navigation proceeds, with a corrective action.</LI>
+    <LI>In G4PropagatorInField, added <TT>UpdateSafety(position, safety)</TT>,
+        which lets a caller offer an isotropic safety computed at <TT>position</TT>
+        (e.g. at the end point of a step). It replaces the remembered safety only
+        if it is larger at that point, so that following chords inside it can skip
+        the navigator.</LI>
+    <LI>In G4MultiLevelLocator, fixed potential out of bounds array access in
+        <TT>EstimateIntersectionPoint(..)</TT>.</LI>
+    <LI>In G4VoxelNavigation and G4VoxelSafety, use G4AffineTransform's
+        <TT>InverseTransformPoint()</TT> instead of calling <TT>Inverse()</TT>
+        and then <TT>TransformPoint()</TT>, avoiding extra work.</LI>
+    <LI>In G4AuxiliaryNavServices, added a method <TT>CheckTransformedPoint()</TT>,
+        which checks if the new way of applying transformation using
+        <TT>InverseTransformPoint()</TT> provides the same results as the old way.</LI>
+    <LI>Removed unused G4MultiNavigator data member <TT>fMinSafety</TT>, fixes a
+        compilation warning on Clang compiler.</LI>
+    </UL></LI>
+<LI><B>Solids (Boolean)</B>
+    <UL>
+    <LI>Independently copy internally created displaced operand-B wrappers in
+        Boolean copy construction and assignment, preventing clone destruction
+        from invalidating the original’s transformations.</LI>
+    <LI>Fixed <TT>GetPolyhedron()</TT> cache races in G4BooleanSolid, G4MultiUnion,
+        G4DisplacedSolid and G4ScaledSolid using the shared recursive mutex,
+        allowing nested-solid access without lock ordering deadlocks.
+        Delete old displaced and scaled polyhedra when rebuilding their caches.</LI>
+    <LI>Corrected union normals at hidden operand edges and distant Boolean entry
+        queries. Fixed cached interval offsets and progression in intersection
+        traversal, avoiding zero entry distances on iteration exhaustion.</LI>
+    <LI>In G4SubtractionSolid, preserve operand A entries rounded outside its
+        surface when operand B is outside, preventing missed subtraction
+        intersections.</LI>
+    <LI>Accelerated G4MultiUnion accurate <TT>DistanceToIn(p)</TT> safety with a
+        component bounding-box hierarchy: measured 47x/192x/54x gains for
+        grid/chain/rotated-grid layouts at 16,384 components; worst-case query
+        complexity remains O(N). Reused cached voxel candidates and reentrant
+        thread-local entry scratch, eliminating measured warmed-query allocations.
+        At 16,384 components, local navigation gained 6-20x and longitudinal
+        chain exits 12x, with approximately linear measured chain-exit scaling
+        (N^1.08 over 64-16,384 components). Cached bounds during voxelization,
+        making <TT>BoundingLimits()</TT>/<TT>CalculateExtent()</TT> O(1) afterwards;
+        invalidate on <TT>AddNode()</TT> and rebuild on re-voxelization.
+        With updated G4Voxelizer for solids, G4MultiUnion retained memory at 16,384
+        components fell from 132.8 to 4.66 MB for overlapping chains and from 4.52
+        to 3.93 MB for separated grids; both measured approximately N^1.01 scaling
+        over 64-16,384 components. Coarsening can increase candidate counts for
+        dense or irregular layouts. Preserved accurate-safety mode during outside
+        <TT>SurfaceNormal()</TT> queries.</LI>
+    </UL></LI>
+<LI><B>Solids (CSG)</B>
+    <UL>
+    <LI>G4Tubs, G4CutTubs and G4Cons: replaced atan2-based phi checks with cached
+        phi-plane predicates in <TT>Inside()</TT>, <TT>SurfaceNormal()</TT> and
+        <TT>DistanceToOut()</TT> queries. Simplified code overall in those queries.
+        Account for angular tolerance in phi exits and code refactoring.
+        Corrected near-axis and corner ray intersections and classification of
+        nearly full phi spans. Corrected the inner-cone exit side and normal
+        validity in G4Cons, and oblique phi-face areas in G4CutTubs.
+        Navigation benchmark averages improved by 1.8x for G4Tubs, 1.7x for
+        G4CutTubs and 1.6x for G4Cons, using different topology configurations.</LI>
+    <LI>G4Tubs: corrected grazing departures from tolerated phi surfaces and
+        distant cylinder entries when cancellation erases the discriminant. Accept
+        tolerated outward entries at the inner cylinder, avoiding potential missed
+        cut boundaries in subtraction exits.</LI>
+    <LI>G4Cons: clamp tolerated outward departures before checking intersections
+        and retain shallow exits. Handle rounded outer-surface tangencies.
+        Fixed case of spurious entry on axial ray through cone apex.
+        Stabilise distant tube/cone entries before evaluating radial roots.
+        Corrected tube exits through the axis and phi normals at the axis.
+        Stabilise the positive quadratic root in <TT>DistanceToIn(p,v)</TT>,
+        avoiding spurious zero-length entries from cancellation at stave
+        boundaries.</LI>
+    <LI>G4Box: little optimisation in <TT>DistanceToIn(p,v)</TT> and
+        <TT>DistanceToOut(p,v)</TT>.</LI>
+    <LI>Reworked G4Para directional distance queries in its oblique box frame,
+        replacing repeated side-plane clipping with three slab intersections and
+        direct exit-face selection. Shared the exit traversal between normal and
+        no-normal queries to avoid duplicated code.</LI>
+    <LI>In G4Trap, cache a separate outward-entry rejection tolerance, offset from
+        Inside's inner surface threshold by the local roundoff allowance. Prevents
+        rounded departures from being accepted again as zero-distance entries;
+        retain classification, inward entries and ordinary exits. Copy the new
+        cache. Resolves a zero-step cycle detected in CMS geometry.</LI>
+    <LI>In G4Trd, refactored <TT>DistanceToIn(p,v)</TT> and
+        <TT>DistanceToOut(p,v,n)</TT>.</LI>
+    <LI>In G4Sphere and G4Torus, replaced atan2-based phi checks with cached
+        predicates in <TT>Inside()</TT> and surface-normal queries; also use the
+        predicate when filtering exact G4Torus intersections. Removed the remaining
+        atan2-based angular checks using cached cone/wedge predicates and monotonic
+        polar-angle comparisons. In G4Sphere, avoid computing the point theta angle
+        in <TT>DistanceToIn()</TT> for solids without theta cuts.
+        Code cleanup, removed obsolete branches, redundant temporary arrays,
+        repeated phi trigonometry and verbose safety calculations. Expressed theta
+        safeties directly as cone-plane distances.
+        Speedup mean over all benchmarked queries improved by 2.26x for G4Sphere
+        and 5.00x for G4Torus.</LI>
+    <LI>G4Sphere: fixed negative distances in <TT>DistanceToOut()</TT> for
+        cone-parallel rays by rejecting backward and wrong-half-cone theta
+        intersections. Based on
+        <A HREF="https://github.com/Geant4/geant4/pull/116">GitHub PR #116</A>.
+        Fixed <TT>DistanceToOut()</TT> for a wide-phi (>pi) sphere starting on a
+        phi cut plane, which could report the outer-sphere distance for a ray
+        that immediately leaves the valid wedge.</LI>
+    <LI>In G4Torus, use a scale-normalised analytical quartic with Newton polishing
+        and residual validation for exact-distance queries, retaining Jenkins-Traub
+        as a fallback. Use fixed-size root buffers and cached phi trigonometry
+        throughout. Condition distant ray entries at the bounding box to avoid
+        missed intersections and inaccurate entry distances for thin tori.
+        Fixed selection of the VecGeom wrapper by removing the obsolete
+        G4GEOM_USE_SYS_USOLIDS guard. In G4UTorus wrapper, rebuild all VecGeom
+        derived state when setters are used, preserving phi wedges and bounds for
+        parameterised solids.</LI>
+    <LI>In G4Tubs, G4CutTubs, G4Cons and G4Torus, fixed defects (DIVIDE_BY_ZERO)
+        reported by Coverity in <TT>ApproxSurfaceNormal()</TT>.</LI>
+    <LI>Fixed DCLP thread-safety in <TT>GetPolyhedron()</TT> of G4CSGSolid by
+        holding the shared recursive mutex across cache checks, rebuilding and
+        pointer retrieval.</LI>
+    <LI>G4UTrap: fixed the Right Angular Wedge constructor passing an
+        already-computed slope where VecGeom's UnplacedTrapezoid expects an
+        angle and applies its own tangent, shearing the wedge incorrectly.</LI>
+    </UL></LI>
+<LI><B>Solids (Specific)</B>
+    <UL>
+    <LI>G4SolidsWorkspace now registers task-local workspace setup and cleanup
+        callbacks with G4GeomTaskHelper.</LI>
+    <LI>Use area-weighted point-on-surface sampling for G4VCSGfaceted and
+        G4TessellatedSolid without adding persistent cumulative area tables;
+        G4TessellatedSolid now samples facets proportionally to facet area.</LI>
+    <LI>Fixed lazy initialisation races for point-on-surface surface-element
+        tables in G4GenericPolycone, G4Polycone and G4Polyhedra.</LI>
+    <LI>Strengthened lazy area/volume cache initialisation with checks under the
+        cache mutex; G4TessellatedSolid accumulates values locally before
+        publishing them.</LI>
+    <LI>Optimised G4Polycone, G4GenericPolycone and G4Polyhedra queries with
+        solid-specific RZ/phi fast paths, cached phi-boundary trigonometry and
+        flattened Z/RZ candidate tables allocated only for large solids.
+        Added an analytic exact-vector-distance path for G4Polycone using cached
+        cone sections, Z-directed section traversal and integrated phi-plane tests.
+        Removed <TT>atan2()</TT> from G4Polyhedra/G4PolyhedraSide segment selection
+        and improved G4IntersectingCone line intersections.</LI>
+    <LI>Reduced G4VCSGfaceted exact-distance and safety overhead with Z-section
+        indexing, early candidate rejection and stack-backed visited tracking.</LI>
+    <LI>Accelerated polycone/polyhedra queries for large, stepped and non-convex RZ
+        profiles using indexed candidate traversal, with exact faceted fallbacks.</LI>
+    <LI>Added a compact exact-distance kernel for full-phi, two-plane G4Polycone,
+        including hollow profiles, while retaining the general faceted fallback.</LI>
+    <LI>Use direct or binary Z-segment lookup for monotonic standard polycones.
+        Improved timings of 62.6% and 59.9% for full-phi, two-plane G4Polycone
+        <TT>DistanceToIn(p,v)</TT> and <TT>DistanceToOut(p,v)</TT>, respectively.
+        For 100 Z planes, <TT>Inside(p)</TT> is 69.5% lower and all G4Polycone
+        queries average 18.5% lower.</LI>
+    <LI>Restricted G4Polycone, G4Polyhedra and G4GenericPolycone RZ fast paths
+        to profiles where their signed RZ safety/normal classification is
+        semantically equivalent to the faceted implementation.
+        Added supporting-boundary convexity checks for RZ profiles; allow ordered
+        z-plane fast paths for G4Polycone and closed-phi G4Polyhedra. Fixes CMS
+        navigation regressions from unsafe RZ shortcuts while preserving performance
+        gains for regular monotonic and convex profiles.</LI>
+    <LI>Improved G4Polycone/G4Polyhedra safety scaling with a compact RZ bounds
+        hierarchy, retaining direct scans for short profiles.
+        Localised horizontal-edge checks in <TT>Inside()</TT> to the relevant
+        Z slabs. Use linear lookup for short Z-slab tables and extend phi-face
+        rejection to short polyhedra normal queries, preserving near-tie
+        comparisons. Improved exit safety with local Z-ordered contour searches,
+        retaining the RZ bounds tree for long profiles.
+        Bypass azimuth selection in one-sided polyhedra <TT>Inside()</TT> and
+        safety queries, with conservative phi-face rejection for short profiles.
+        Fixed grazing cone intersections and cap rounding, retaining a common
+        solver for sensitive two-plane exits with and without normals.
+        Corrected polycone phi-cut exits and rotated full-phi polyhedra bounds.</LI>
+    <LI>In G4Polyhedra, fixed <TT>SurfaceNormal()</TT> on slanted lateral facets.
+        Fixed <TT>Inside()</TT> classification beyond finite RZ profile edges.
+        Classify supporting side faces from the RZ profile to correctly report
+        valid exit normals, including for convex prisms.</LI>
+    <LI>In G4PolyhedraSide, reject non-crossing exits at reentrant RZ joins when
+        the ray enters the adjoining face's half-space. Cache corner flags and
+        reuse edge-normal bisectors; preserve genuine corner crossings and grazing
+        contacts. Fixes cases detected in CMS geometry. </LI>
+    <LI>Fixed G4Polycone entry safety on phi cuts and surface exits in two-plane
+        profiles. Corrected normal validity on concave radial boundaries.
+        Corrected grazing and distant-ray intersections in G4Polycone and
+        G4IntersectingCone. Retain tolerated entries at finite cylinder/cone
+        joins in the shared polycone intersection solver, including
+        G4GenericPolycone.</LI>
+    <LI>In G4Polycone, use supporting half-planes for convex RZ classification,
+        fixing false phi-face entries and zero safeties for descending-Z profiles.
+        Cache slope-adjusted radial tolerances for correct normal-distance
+        classification on steep inner and outer conical faces; precompute
+        interpolation slopes to avoid per-query division and retain finite-edge
+        checks at Z joins. Resolves few cases of zero-step cycle detected in ATLAS
+        geometry.</LI>
+    <LI>In G4PolyconeSide, reject spurious step-plane crossings at radial endpoints,
+        preserving inward grazing exits and genuine adjoining-face crossings.
+        Reject non-crossing exits at reentrant RZ joins using the adjoining face
+        normal, including axial rays through step/cone corners.
+        Cache corner flags and endpoint limits, and check the hit direction before
+        corner tests to keep ordinary face hits fast.
+        Resolves few cases of zero-step cycle detected in ATLAS geometry.</LI>
+    <LI>In G4GenericPolycone, fixed cap-adjacent convex RZ classification and
+        consequent safety overestimates; retain indexed classification for long
+        profiles.</LI>
+    <LI>In G4Hype, fixed <TT>DistanceToIn(p,v)</TT> accepting a root of the
+        hyperbolic surface far beyond halfLenZ when an endplate crossing was
+        certified, returning a distance shorter than the safety for distant rays.
+        Corrected the inner-surface normal test in <TT>DistanceToIn(p,v)</TT>,
+        which used the outer stereo angle. Rays entering the material through
+        the inner hyperbolic surface could be rejected, returning
+        <TT>kInfinity</TT> for a crossing that exists.</LI>
+    <LI>In G4Paraboloid, corrected the surface relation used by
+        <TT>DistanceToIn(p)</TT> safety. The safety could exceed the true
+        distance to the solid, so a step of one safety could reach material.</LI>
+    <LI>Corrected G4EllipticalTube zero-distance exit normals to use the original
+        ellipse coordinates in both outgoing and grazing lateral-surface branches.
+        Preserve small transverse components in near-axis rays.</LI>
+    <LI>In G4ExtrudedSolid, accelerated polygon queries and exact entry with edge
+        rejection, cap shortcuts and convex Z-slab clipping, prioritising small
+        prisms. Measured gains: Inside 1.5-1.8x and exact entry/exit 2.2x/2.1x.
+        Improved scaling over the number of facets; large-mesh construction gained
+        9-15x over earlier native versions, with up to 55x less heap in the tested
+        toroidal mesh. Retain unambiguous vertex exits from non-convex right
+        prisms, avoiding missed tessellated intersections that returned a zero exit
+        distance. Corrected grazing exits starting just outside a non-convex
+        prism.</LI>
+    <LI>Fixed DCLP thread-safety in all <TT>GetPolyhedron()</TT> implementations
+        by holding the shared recursive mutex across cache checks, rebuilding and
+        pointer retrieval, replacing local polyhedron mutexes.</LI>
+    <LI>Accelerated navigation in G4TessellatedSolid and G4QuadrangularFacet
+        queries using geometry caches and hierarchies, preserving finite-surface
+        safety and tolerance handling. Code cleanup.
+        Fixed missed voxel entries, copying/reopening and shared scratch handling.
+        Recorded speedups over original native navigation (geometric means):
+        tessellated Inside 2-74x, normals 3.9x, exit safety 9.4x and exact
+        entry/exit 1.2x/8.2x.</LI>
+    <LI>G4TriangularFacet: corrected <TT>Intersect()</TT> edge tolerances to use
+        physical distances, fixing false inside classifications and overlap
+        reports for thin tessellated facets. Use signed edge-distance tests
+        near boundaries to avoid barycentric cancellation, with a conservative
+        barycentric filter for ordinary crossings and no additional per-facet
+        storage. Fixing issue reported in
+        <A HREF="https://github.com/Geant4/geant4/pull/125">GitHub PR #125</A>.</LI>
+    <LI>In G4ExtrudedSolid, cache supporting edges for valid exit normals in concave
+        right prisms; retain facet-based validity for multisection extrusions.</LI>
+    <LI>G4GenericTrap: reject outward surface re-entry in <TT>DistanceToIn(p,v)</TT>,
+        while preserving later intersections with concave ray profiles on
+        twisted faces. Removed a redundant vertex copy in assignment operator.</LI>
+    <LI>G4Tet: simplified candidate-face collection and skip normal bookkeeping for
+        distance-only exit queries; measured approximately 30% lower exact-exit
+        time.</LI>
+    <LI>Extended G4Voxelizer to support voxelisation along a subset of axes.
+        Replaced dense G4Voxelizer masks for solids with bounded cell candidate
+        lists, coarsening the grid as needed for O(N) retained and temporary
+        storage. Added direct point lookup and preserved candidate exclusions
+        and diagnostics. Helps in improving memory scaling in G4MultiUnion
+        structures.</LI>
+    <LI>G4Ellipsoid: combine entry rejection checks to reduce branching.
+        Measured approximately 15% lower exact-entry time.</LI>
+    <LI>G4Hype: simplified exit-surface tracking and defer output-normal
+        construction. Measured approximately 7% lower exact-exit time
+        without/with normals.</LI>
+    <LI>G4EllipticalTube: reduced entry-rejection branching and reordered slab
+        calculations; measured approximately 34% lower exact-entry time.</LI>
+    <LI>G4EllipticalCone: combined exit-cap branches and avoid redundant cap
+        checks; measured approximately 11% lower exact-exit time without
+        normals and 6% with normals.</LI>
+    <LI>Corrected twisted-faceted exit normals and directional intersections,
+        including certified high-twist vertical crossings and fixed
+        assignments to release old constituent surfaces before rebuilding.</LI>
+    <LI>Accelerated G4TwistedTubs for <TT>Inside()</TT> with immutable cached
+        bounds and direct radial, phi and endcap classification, retaining the
+        legacy path for directly persisted objects; measured about 5.0x for
+        <TT>Inside()</TT> and a further 1.2x for directional exact distances
+        and SurfaceNormal across the benchmarked topologies. Code cleanup.</LI>
+    <LI>Accelerated faceted solids (G4TwistedBox, Trap and Trd) <TT>Inside()</TT>,
+        safety queries, <TT>SurfaceNormal()</TT> and exact-distance queries with
+        immutable untwisted-face data, early candidate rejection, allocation-free
+        storage and a certified first-root solver with exact fallbacks. Measured
+        about 7.0x for <TT>DistanceToIn(p,v)</TT> and 12.0x for both
+        <TT>DistanceToOut(p,v)</TT> variants. Code cleanup.</LI>
+    <LI>Removed obsolete G4GEOM_USE_SYS_USOLIDS guards from the VecGeom wrappers
+        for G4Ellipsoid, G4EllipticalCone, G4EllipticalTube, G4Hype and
+        G4Paraboloid, enabling their replacement when GEANT4_USE_USOLIDS is set
+        to ALL. Corrected the include ordering in G4EllipticalCone so its
+        wrapper-selection macro is defined before guarding the native
+        implementation.</LI>
+    <LI>Fixed stale polyhedra after dimension or visualisation changes in the
+        VecGeom wrappers for G4Ellipsoid, G4EllipticalCone, G4EllipticalTube,
+        G4GenericTrap and G4Paraboloid, and while building or finalising
+        G4TessellatedSolid. Applied the matching visualisation-subdivision fix to
+        native G4GenericTrap.</LI>
+    <LI>Added the missing parameterisation dispatch to G4UEllipsoid and corrected
+        G4UHype bounding limits to use the outer end radius.</LI>
+    </UL></LI>
+<LI><B>Volumes</B>
+    <UL>
+    <LI>Refactored G4PVPlacement overlap checking to separate computation from
+        reporting without retaining results in the physical volume, enabling
+        concurrent checks with ordered diagnostic output.
+        Added optional task-local random streams for deterministic surface
+        sampling without changing the random stream used by serial overlap
+        checks.</LI>
+    <LI>G4PVPlacement overlap checking now seeds only the independent geometry
+        quick-random stream through G4GeomTaskHelper, avoiding temporary
+        replacement of the simulation random engine.</LI>
+    <LI>G4GeometryWorkspace now registers task-local workspace setup and cleanup
+        callbacks with G4GeomTaskHelper.</LI>
+    <LI>G4PVParameterised, G4GeometryWorkspace: adapted for the new per-instance
+        runtime mutable/shared logical-volume split.</LI>
+    <LI>In G4GeometryWorkspace, added a G4GeomSplitter-based manager for the extra
+        spliting. In <TT>InitialisePhysicalVolumes()</TT>, only call
+        <TT>CloneReplicaSolid()</TT> if the logical volume is mutable.</LI>
+    <LI>In G4PVReplica, added <TT>CheckNoDaughters()</TT> function to call before
+        adding it to mother. Made public <TT>CheckOnlyDaughter()</TT>.
+        Removed unused code.</LI>
+    </UL></LI>
+</UL>
+
+<A NAME="glob-notes">
+<H3><I>Global</I></H3></A>
+<UL>
+<LI>In G4VSIntegration, use random array with 3 random values instead of 2;
+    removed divisions operations; clearer logic by keeping algorithm basically
+    unchanged; moved computation of possible second peak height to the
+    <TT>ComputeIntegral()</TT> method; made integration less dependent on shape
+    of the probability function; improved and reorganized comments to the code.</LI>
+<LI>Optimised G4JTPolynomialSolver work buffers with inline storage for
+    polynomials through degree eight and a generic heap fallback for higher
+    degrees, avoiding allocations in geometry navigation queries.</LI>
+<LI>Use smart pointer and C++11 static semantics to implement G4Cache
+    backing store.</LI>
+<LI>In G4CacheDetails, added internal <TT>ClearThreadCache()</TT> helpers in
+    G4CacheReference for value and double caches, allowing subsystem cleanup
+    after a thread's cache users stop. Existing G4Cache ownership and
+    destruction behaviour is unchanged.</LI>
+<LI>Fixed G4ReferenceCountedHandle null-pointer assignment to avoid allocating
+    a zero-count wrapper that leaks on release. Guard reference-count increments
+    when copying or assigning an empty handle to prevent null-pointer access.</LI>
+<LI>Keep G4cout and G4cerr file destinations independent in G4MTcoutDestination,
+    preserving the other stream's files when replacing or restoring a destination.
+    Preserve file redirection when buffering is requested.
+    Honour G4cerr transformer filters to prevent errors entering G4cout files.
+    Addressing problem reports
+    <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2720">#2720</A> and
+    <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2736">#2736</A>.</LI>
+<LI>Added support for FPE handling on macOS with Apple Silicon.
+    In G4FPEDetection, refactored <TT>InvalidOperationDetection()</TT> and
+    <TT>TerminationSignalHandler()</TT> into a common implementation.</LI>
+<LI>Removed the legacy <TT>__thread</TT> fallback for Intel compilers older than
+    version 15 in tls.hh; Intel builds now use standard C++ <TT>thread_local</TT>
+    storage.</LI>
+<LI>Enriched and grouped Doxygen documentation for core global management
+    classes. Provided basic Doxygen docstrings. In G4PhysicsVector, document
+    pre and post conditions on some functions.</LI>
+<LI>Added headers required for used declarations.</LI>
+<LI>Updated date of release for 11.5.</LI>
+</UL>
+
+<A NAME="had-notes">
+<H3><I>Hadronic Processes</I></H3></A>
+<UL>
+<LI><B>Cross Sections</B>
+    <UL>
+    <LI>In G4GammaNuclearXS, protected initialisation of the shared static
+        element data table with G4AutoLock.</LI>
+    <LI>Make low-energy limit configurable in G4ElectroNuclearCrossSection while
+        preserving the original default value as <TT>sLowEnergyLimitDefault</TT>.</LI>
+    <LI>Fix to address potential division by zero reported by Coverity.</LI>
+    <LI>In G4EMDissociationCrossSection, fix to calculate beta from the dynamic
+        particle four momentum opposed to use <TT>GetBeta()</TT> which sets beta
+        to 1 for LHC heavy ion energies.</LI>
+    <LI>In G4CrossSectionDataStore, use <TT>G4endl</TT> in <TT>DumpPhysicsTable()</TT>
+        in printout of data-set entries. Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2811">#2811</A>.</LI>
+    </UL></LI>
+<LI><B>Management</B>
+    <UL>
+    <LI>G4HadronicProcessStore: introduced <TT>GetInteractionLength()</TT>
+        method.</LI>
+    <LI>Added headers required for used declarations.</LI>
+    </UL></LI>
+<LI><B>Stopping</B>
+    <UL>
+    <LI>In G4MuonMinusAtomicCapture, added missing implementations of inline
+        setters <TT>SetElementSelector()</TT> and <TT>SetEmCascade()</TT>.
+        Fixed initialisation of local time of muonic-atom secondary in
+        <TT>AtRestDoIt(..)</TT>, so its track is created at the <TT>mu-</TT>
+        stop time. Previously, the later addition of <TT>time0</TT> gave
+        the atom a global creation time of twice the muon's stop time.
+        Based on <A HREF="https://github.com/Geant4/geant4/pull/129">GitHub PR #129</A>
+        and <A HREF="https://github.com/Geant4/geant4/pull/130">GitHub PR #130</A>.</LI>
+    </UL></LI>
+<LI><B>Utilities</B>
+    <UL>
+    <LI>G4ReactionProduct, G4ReactionProductVector: fixed reported Coverity
+        defect; added move operator; use <TT>std::size_t</TT>; use the same format
+        for all inline methods; removed unused header G4HadronicException.hh;
+        use <TT>default</TT> keyword.</LI>
+    <LI>G4KineticTrack: added a const <TT>GetNucleon()</TT> accessor so Binary
+        Cascade can associate an outgoing projectile spectator with its original
+        nucleon and recover the sampled Fermi momentum. The accessor does not change
+        the existing tracking-momentum prescription.</LI>
+    <LI>Added as an option, the correlated sampling of inclusive final-state data
+        (option switched off by default). Based on
+        <A HREF="https://github.com/Geant4/geant4/pull/124">GitHub PR #124</A>.</LI>
+    <LI>Fixed leak in G4SampleResonance: replaced the heap-allocated thread-local
+        minimum-mass cache pointer with a function-local cache object, releasing
+        the map and its entries at thread exit. Removed unnecessary cache
+        allocations in <TT>SampleMass()</TT> and the obsolete const_cast used to
+        populate the cache.</LI>
+    <LI>G4HadFinalState: fixed condition for exception in <TT>GetSecondary()</TT>.
+        Use <TT>std::size_t</TT>; minor code formatting.</LI>
+    <LI>G4DecayStrongResonances: simplified code and some clean-up.</LI>
+    </UL></LI>
+<LI><B>Abrasion</B>
+    <UL>
+    <LI>G4WilsonAbrasionModel: in <TT>GetAbradedNucleons()</TT>, fixed momentum
+        rejection sampling to resample the momentum on each attempt and include
+        the hyperbolic term in the rejection envelope. Use <TT>std::sinh()</TT>
+        for stable evaluation near zero and the limiting ratio at zero.
+        Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2616">#2616</A>.</LI>
+    </UL></LI>
+<LI><B>Bertini Cascade</B>
+    <UL>
+    <LI>G4CascadeFinalStateAlgorithm: in <TT>GenerateCosTheta()</TT>, revert to the
+        original algorithm for 4-or-higher body generation of <TT>cos(theta)</TT>,
+        to fix an observed symmetric double bump in the Feynman-x distribution;
+        the update also repairs unphysical bumps in certain spectra of
+        secondary pions coming from <TT>h+A</TT> interactions and does not induce
+        any additional unphysical effects in the simulated spectra of secondary
+        pions, protons, and neutrons resulting from h+A interactions.</LI>
+    <LI>Corrected the acceptance-rejection algorithm for generating the polar
+        angle by uniformly sampling <TT>cos(theta)</TT> in (-1,1) for the
+        4-or-more body final states.</LI>
+    <LI>Fixed Bertini secondary creator model IDs in G4CascadeInterface,
+        tagging particles from precompound and evaporation stages with their
+        corresponding  submodel instead of always using 'model_BertiniCascade'.</LI>
+    <LI>G4InuclCollider now retries elastic-like hadron-nucleus cascade trials
+        before de-excitation. This avoids sending an unchanged ground-state target
+        recoil fragment to de-excitation and then removing it during
+        recoil-fragment cleanup, which leaves only the original projectile and
+        causes a later retry.</LI>
+    <LI>G4ElementaryParticleCollider: added missing <TT>setVerboseLevel()</TT>
+        override, propagating verbosity to the final-state generator at set-time,
+        as the other colliders already do; removed the equivalent call from
+        <TT>generateSCMfinalState()</TT>. No change in results or in verbose
+        output.</LI>
+    <LI>Fix in G4CascadeT33piNChannel: the <TT>pi+ p</TT> 6-body channel number
+        31 reported <TT>n pi+ pi+ pi- K+ K0bar</TT> instead of
+        <TT>n pi+ pi+ pi0 K0 K0bar</TT>, the only missing charge assignment
+        of that particle pattern; the isospin-mirror <TT>pi- n</TT> table
+        had the mirrored duplicate instead of <TT>p pi- pi- pi0 K+ K-</TT>.</LI>
+    <LI>Fix in G4CascadeOmegaMinusNChannel: the 4-body channel number 30 repeated
+        <TT>Xi0 Sigma- K0 K0bar</TT> instead of <TT>Xi- Sigma- K+ K0bar</TT>,
+        the mirror of the <TT>Omega- p</TT> channel <TT>Xi0 Sigma+ K- K0</TT>.
+        The duplicated final states were produced with the summed cross-section
+        of both entries and the missing ones never.</LI>
+    <LI>In G4CascadeSampler, fix in <TT>findFinalStateIndex()</TT>: when a
+        multiplicity has only one channel, it returned that channel's position
+        in the full list of channels instead of 0, its position within the
+        multiplicity. The caller then read the wrong entry, past the end
+        of the array. No result changes: the only such channels (<TT>mu- p</TT>,
+        3 to 9 bodies) have zero cross section, so they are never chosen.</LI>
+    </UL></LI>
+<LI><B>Binary Cascade</B>
+    <UL>
+    <LI>G4GeneratorPrecompoundInterface: in the method <TT>Propagate()</TT>,
+        removed older check on whether the string model is FTF or QGS.
+        The exciton's 4-momentum is now determined by imposing the overall
+        4-momentum conservation of the hadronic interaction, rather than by
+        summing the residual and captured 4-momenta, as done before.</LI>
+    <LI>In G4BinaryCascade, retain the original projectile-rest-frame momentum of
+        each incoming nucleon and transfer it to its outgoing spectator product.
+        Reset the metadata on each <TT>Propagate()</TT> call and preserve spectator
+        identification also when the target nucleus is destroyed.
+        Added <TT>GetProjectileSpectatorMomentum()</TT> function.
+    <LI>In G4BinaryLightIonReaction, restore the sampled Fermi momentum when a
+        neutron-only or single-nucleon projectile remnant is emitted as free
+        spectators, addressing an unphysical forward neutron energy peak seen
+        for light-ion beams around <TT>135 MeV/nucleon</TT>. Use on-shell
+        free-nucleon energies and Lorentz boosts, retain transport field kicks,
+        and preserve the original momentum correlations without recentering the
+        spectator subset. Balance the other products against the restored spectators
+        before appending them, avoiding a subsequent global spectator rescaling.
+        In <TT>EnergyAndMomentumCorrector()</TT>, on iterative nonconvergence,
+        fall back to a bracketed scalar solve using the original centre-of-mass
+        momenta. Regenerate impossible final states up to 20 times, returning the
+        unchanged primary if the attempts are exhausted.
+        Addressing long-standing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=1446">#1446</A>.</LI>
+    <LI>Delete the remaining final-state tracks in the G4BinaryCascade destructor
+        to fix a memory leak at shutdown.</LI>
+    </UL></LI>
+<LI><B>De-excitation</B>
+    <UL>
+    <LI>G4UnstableFragmentBreakUp: reorganised class for sampling of decay of
+        unstable fragments, which do not have decay channels due to Coulomb
+        barrier. Updated model may be used for decay of fragments with high
+        excitation. Limit energy non-conservation to <TT>0.5 MeV</TT>.
+        Removed parasitic printout, which is seen in the case of deuteron
+        target; removed also debug printout.</LI>
+    <LI>G4Evaporation: updated usage of G4UnstableFragmentBreakUp.</LI>
+    <LI>G4DeexPrecoParameters: changed the default FermiBreakUp model, from
+        G4FermiBreakUpVI to G4FermiBreakUpAN.</LI>
+    <LI>Fixed Clang compilation warnings in G4FermiFragmentPoolAN by replacing
+        the non-standard __COUNTER__ macro with separately scoped static
+        fragments.</LI>
+    </UL></LI>
+<LI><B>High Energy Theoretical</B>
+    <UL>
+    <LI>Fixed header guard in G4VCrossSectionComposite.</LI>
+    </UL></LI>
+<LI><B>INCLXX</B>
+    <UL>
+    <LI>In G4INCLKinematicsUtils, added protections in function momentumInCM()
+        to avoid potential square root of negative number leading to observed
+        FPE in system testing.</LI>
+    <LI>Extension of INCLXX for in-flight antideuteron interactions.</LI>
+    <LI>Avoid unnecessary use of generic <TT>std::pow()</TT> in
+        <TT>momentumInCM()</TT> functions.</LI>
+    <LI>G4INCLHFB: the four HFB tables are now allocated per thread on first use
+        in <TT>HFB::initialize()</TT>, instead of being G4ThreadLocal arrays.
+        This removes 1.1 MB of thread-local storage from every thread, also
+        in applications that do not use INCL++. Results are unchanged.
+        Use an owning smart pointer for the lazily allocated HFB tables,
+        releasing their storage at thread exit (or program exit in sequential
+        and standalone builds).</LI>
+    <LI>G4INCLInteractionAvatar: removed the unused per-avatar EventInfo member
+        and accessed the static thread-local <TT>EventInfo::eventNumber</TT>
+        directly in debug messages. Reduces each interaction avatar by about
+        65 KB, avoiding unnecessary event-data initialization and reducing
+        allocation-pool memory retention.</LI>
+    <LI>G4INCLXXInterfaceStore: use a function-local thread-local singleton to
+        release the cached model and UI messenger automatically at thread exit.
+        Removed the unused <TT>DeleteInstance()</TT> method.</LI>
+    <LI>G4INCLAllocationPool: own pools in a thread-local registry initialized
+        before the interface store, releasing recycled storage after model
+        teardown.</LI>
+    <LI>G4INCLCrossSectionsStrangeness: use local temporary pion objects in
+        <TT>omegaNToLK()</TT> and <TT>omegaNToSK()</TT> to avoid leaking a
+        particle on each call.</LI>
+    <LI>G4INCLXXInterfaceStore: added const <TT>GetINCLConfig()</TT>, which
+        does not delete the model.</LI>
+    </UL></LI>
+<LI><B>Lend</B>
+    <UL>
+    <LI>Refactored G4LEND to make GIDI+ an implementation detail.
+        Made all GIDI+ headers private to G4LEND so they are not exposed to
+        toolkit code or when installed. Hide use of GIDI+ types in G4GIDI
+        classes behind a Pimpl pattern so that clients are not exposed directly
+        to GIDI+. As G4GIDI provides the core interface(s) needed to GIDI+, no
+        further changes are needed. No changes to GIDI+ code, while G4LEND code
+        changes are pure interface changes.</LI>
+    <LI>Updated model to GIDI+ 3.35.0-3 and pugixml v1.15. Addressed many Coverity
+        reported defects. Added a thick-target Bremsstrahlung model (usage requires
+        additional data in the G4LENDDATA directory).</LI>
+    <LI>Added LUPI_HOST_DEVICE_INLINE macro and shared memory placement options
+        for performance improvements.</LI>
+    <LI>Fixed a bug in thermal upscatter models B and DBRC: angular distribution
+        was sampled at the wrong projectile energy.</LI>
+    <LI>Removed unused data member <TT>m_userNeutronIndex</TT> and its constructor
+        initializers, fixing a compilation warning on Clang compiler.</LI>
+    <LI>Fixed compilation warnings on gcc-16.1 and addressed reported Coverity
+        defects.</LI>
+    </UL></LI>
+<LI><B>Lepto-Nuclear</B>
+    <UL>
+    <LI>Addressing reported charge imbalances in Neutrino charged current nuclear
+        scattering. Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2764">#2764</A>.</LI>
+    <LI>Corrected quasi-elastic charged-current nucleon conversion and recoil
+        charge in neutrino and antineutrino nucleus models.</LI>
+    <LI>In G4NeutrinoNucleusModel, corrected nucleon and negative-charge resonance
+        assignments in cluster decay. Reject sampled single-nucleon channels with
+        impossible charge, discard partial secondaries and return the incident
+        neutrino unchanged. Updated all charged-current and neutral-current callers.
+        Restrict the neutral phi shortcut to neutral meson clusters. For charges
+        +2 and -1 below the first baryon resonance, generate an allowed nucleon and
+        charged pion above their physical threshold instead of discarding the
+        interaction. Sample meson-cluster masses only within the domain leaving
+        a valid baryon-mass interval, avoiding proposal-induced null interactions
+        without regenerating the event. Sample the low-mass two-body nucleon-pion
+        decay direction isotropically in the cluster rest frame before boosting
+        the daughters to the lab, removing the fixed transverse-axis and at-rest
+        bias.</LI>
+    <LI>Corrected pion and hadronic-cluster charge assignments in the electron and
+        tau antineutrino charged-current models.</LI>
+    <LI>In G4ANuMuNucleusCcModel, corrected the hadronic-system charge from +2 to 0
+        for charged-current muon antineutrino interactions on hydrogen, balancing
+        the outgoing positive muon charge.</LI>
+    <LI>Derive neutral-current cluster charge directly from the struck nucleon in
+        all six models, correcting the tau-antineutrino proton branch. Discard the
+        outgoing neutrino when the subsequent QE kinematic check fails.</LI>
+    </UL></LI>
+<LI><B>Nudex</B>
+    <UL>
+    <LI>G4NuDEXStatisticalNucleus: commented out one line printout.</LI>
+    </UL></LI>
+<LI><B>Particle High Precision</B>
+    <UL>
+    <LI>Fix in G4ParticleHPProbabilityTablesStore to use canonical function-local
+        static singleton definition. Fixes thread-safety issue during physics
+        initialisation and final memory leak.</LI>
+    <LI>Guard probability-table destructors against missing data and incomplete
+        initialisation, preventing null dereferences and out-of-bounds access
+        during cleanup at job closure.</LI>
+    <LI>In G4NeutronHPCaptureData, fixed wrong sampling of target isotope in neutron
+        capture reactions. Before, the target isotope was selected based on the
+        natural composition of the element, without taking into account the
+        neutron capture isotope cross-section. The element cross-section
+        is used for the step and the isotope cross-sections are computed only in
+        <TT>SelectIsotope()</TT>, when a capture takes place.
+        This fix affects all HP-based physics lists (except QGSP_BERT_HP as this
+        uses G4NeutronHPCaptureXS to select correctly the target isotope).
+        Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2782">#2782</A>.
+        Based on
+        <A HREF="https://github.com/Geant4/geant4/pull/119">GitHub PR #119</A>.</LI>
+    <LI>Added as an option the correlated sampling of inclusive final-state data.
+        Based on <A HREF="https://github.com/Geant4/geant4/pull/124">GitHub PR #124</A>.</LI>
+    <LI>Delete the limit of number of light particles, previously set to 8 in
+        G4ParticleEnAngCorrelation.</LI>
+    <LI>Fixed improper indexing of H in <TT>G4ParticleHPNames::GetName()</TT>.
+        Based on <A HREF="https://github.com/Geant4/geant4/pull/132">GitHub PR #132</A>.</LI>
+    <LI>Added Bernoulli sampling as an alternative to Poisson and BetweenInts to
+        obtain the multiplicity of products.
+        Make Bernoulli the default multiplicity option of G4ParticleHPProduct,
+        overriding the Geant4 11.3 change where BetweenInts replaced Poisson.</LI>
+    <LI>Introduced a new enviromental variable G4PHP_MULTIPLICITY_BERNOULLI_A_MIN,
+        so that Bernoulli is only applied if atomic number &gt;= A_MIN.</LI>
+    <LI>Fixed G4ParticleHPHash assignment with copy-and-swap: release the previous
+        upper hash chain, copy the prepared state and preserve the destination
+        if copying fails.</LI>
+    <LI>In G4ParticleHPVector, read the numbers of the data files with
+        <TT>std::from_chars</TT> where it supports double, to avoid one heap
+        allocation for each number with libstdc++. Other compilers keep
+        <TT>operator()&gt;&gt;</TT>. The values read do not change.</LI>
+    <LI>In G4ParticleHPChannelList, fixed leaks of final-state prototypes
+        in <TT>Register()</TT> by taking ownership and deleting the prototype
+        after isotope cloning, including on exceptions. Covers HP and VI
+        inelastic initialisation.</LI>
+    <LI>Kept <TT>G4ParticleHPChannel::Register()</TT> non-owning for reusable
+        prototypes; use a stack prototype in
+        <TT>G4ParticleHPFission::BuildPhysicsTable()</TT>.</LI>
+    <LI>Added G4ParticleHPCache to release worker cache storage at thread exit.
+        Pointer caches now own final-state results, interpolated angular tables and
+        photon multiplicities. Delete these objects before their nested cache
+        storage. Preserve normal master cache lifetime and non-owning G4Cache
+        pointer semantics.</LI>
+    <LI>Give G4ParticleHPThreadLocalManager native thread-local lifetime and
+        delete any remaining reaction whiteboard on the owning thread.</LI>
+    <LI>In G4ParticleHPIsoData, create the vector with the number of points given
+        in the file, to avoid repeated reallocation while reading the data.</LI>
+    <LI>Initialise the natural-abundance flag in G4ParticleHPDataUsed to false so
+        <TT>skip_missing_isotopes</TT> sets missing-isotope cross-sections to zero
+        instead of accepting data for a neighbouring isotope. Natural-abundance
+        data remain available as a fallback when present in the library.
+        Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2765">#2765</A>.</LI>
+    </UL></LI>
+<LI><B>Parton-String</B>
+    <UL>
+    <LI>G4FTFAnnihilation: protected the two- and three-string annihilation
+        kinematics against a floating-point exception caused by a small
+        negative roundoff in the squared decay momentum near threshold.
+        Fixes occasional FPE crashes detected on test64 with ftfp.in input
+        macro.</LI>
+    <LI>Fixed leak by releasing the generated strings and their vector on every
+        scattering attempt in G4VPartonStringModel, including when the attempt is
+        retried.</LI>
+    <LI>Added headers required for used declarations.</LI>
+    </UL></LI>
+<LI><B>QMD</B>
+    <UL>
+    <LI>Re-optimised several QMD model parameters including the Gaussian wave
+        packet width, the envelope factor of the impact parameter and the maximum
+        evolution time, with multi-ion datasets (energy range:
+        <TT>30-400 MeV/n</TT>). This model uses G4FermiBreakUpVI as Fermi
+        Break-Up model.</LI>
+    </UL></LI>
+<LI><B>Radioactive Decay</B>
+    <UL>
+    <LI>G4VRadioactiveDecay: exclude negative-Q transitions when loading decay
+        tables, before constructing channels or normalising branching ratios.
+        Negative-Q alpha transitions cause a square root of a negative value in
+        <TT>G4AlphaDecay::DecayIt()</TT>. Apply the check to all implemented
+        spontaneous modes: beta decay, electron capture, alpha/proton/neutron/triton
+        emission and spontaneous fission.
+        Issue a JustWarning for each discarded transition, identifying the mode,
+        parent, daughter excitation and negative Q value. Preserve the total
+        branching ratio of each mode over its remaining valid branches. If a
+        positive-probability mode loses all usable branches, report a fatal data
+        error and require corrected data before caching or using the scheme,
+        including sole-mode schemes. This avoids silently killing the parent or
+        assigning the missing probability to other modes, and keeps analog yields,
+        biased weights and chain rates consistent.
+        Requires the new data-set <TT>RadioactiveDecay-6.1.4</TT>.
+    <LI>Delete process-owned G4RadioactivityTable objects in G4RadioactiveDecay
+        destruction and before <TT>SetDecayBias()</TT> replaces the observation
+        windows, fixing observed leak.</LI>
+    <LI>Made internal method <TT>GetDecayTable()</TT> private.</LI>
+    </UL></LI>
+</UL>
+
+<A NAME="interc-notes">
+<H3><I>Intercoms</I></H3></A>
+<UL>
+<LI>Enabled <TT>/control/cout/setCoutFile</TT> and <TT>setCerrFile</TT> in
+    sequential mode, using the specified filenames and independent stream
+    destinations. Restore screen output to the current UI session with
+    <TT>**Screen**</TT>. Updated command guidance; retained worker-only file
+    redirection in MT mode. Addressing problem reports
+    <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2720">#2720</A> and
+    <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2736">#2736</A>.</LI>
+<LI>Preserve double precision in internal unit conversions in G4GenericMessenger,
+    G4UIcmdWithADoubleAndUnit and G4UIcmdWith3VectorAndUnit, independently of
+    <TT>/control/useDoublePrecision</TT>. Use 17 significant digits for numeric
+    round trips; leave display formatting unchanged.</LI>
+<LI>In G4UIcontrolMessenger, fixed typo which could allow zero-division in
+    <TT>/control/reminder</TT> UI command. Addressing problem report
+    <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2808">#2808</A>.
+    Based on <A HREF="https://github.com/Geant4/geant4/pull/139">GitHub PR #139</A>.</LI>
+</UL>
+
+<A NAME="interf-notes">
+<H3><I>Interfaces</I></H3></A>
+<UL>
+<LI>In G4UIQt, improved HelpTree rebuild conditions in <TT>FillHelpTree()</TT>
+    to prevent items for closing when submitting a command.</LI>
+</UL>
+
+<A NAME="materials-notes">
+<H3><I>Materials</I></H3></A>
+<UL>
+<LI>G4NistMaterialBuilder: added a new material <TT>G4_BlackBody</TT>, needed for
+    simulation of Compton process on black body photons.</LI>
+<LI>In G4Material, raise a fatal exception if adding material recursively to
+    itself in <TT>AddMaterial()</TT>.</LI>
+<LI>In G4MaterialPropertiesTable, replaced linear property-name searches with
+    binary searches over sorted index vectors, avoiding duplicate strings and
+    per-entry allocations while preserving property indices and custom keys.
+    Avoid temporary G4String construction in <TT>const char*</TT> lookups.</LI>
+<LI>Removed G4LatticeLogical and G4LatticePhysical obsolete classes, now
+    integral part of the G4CMP package.</LI>
+<LI>Added Doxygen documentation, mostly autogenerated.</LI>
+</UL>
+
+<A NAME="parameterisations-notes">
+<H3><I>Parameterisations</I></H3></A>
+<UL>
+<LI>GFlash:
+    <UL>
+    <LI>In GVFlashShowerParameterisation, added <TT>GetEffZoA()</TT> method.</LI>
+    <LI>GFlashHomoShowerParameterisation, GFlashSamplingShowerParameterisation:
+        made <TT>SetMaterial()</TT> private; corrected <TT>Ec</TT> calculation.</LI>
+    <LI>In GFlashShowerModel, added methods <TT>SetParameterisation()</TT>,
+        <TT>SetHitMaker()</TT>, <TT>SetParticleBounds()</TT> and <TT>GetPBound()</TT>.
+        Use <TT>GetPBound()</TT> in GFlashShowerModelMessenger.</LI>
+    </UL></LI>
+</UL>
+
+<A NAME="part-notes">
+<H3><I>Particles</I></H3></A>
+<UL>
+<LI>Pass the parent mass directly to the G4PhaseSpaceDecayChannel decay
+    helpers to eliminate a thread-local cache leak at worker shutdown.
+    Fixing a leak induced by the use of G4Cache.</LI>
+<LI>G4DecayTable: make <TT>DumpInfo()</TT> safe for an empty table, whose
+    parent is null.</LI>
+<LI>In G4IonTable, fix in <TT>GetMuonicAtom(..)</TT> for locking atom
+    construction by worker threads avoiding contention and duplicate
+    registration of particles in the table, leading to potential aborts.
+    Based on <A HREF="https://github.com/Geant4/geant4/pull/131">GitHub PR #131</A>.</LI>
+<LI>In G4NuclideTableMessenger, fixed parameter names of
+    <TT>/particle/nuclideTable/</TT> <TT>min_halflife</TT> and
+    <TT>min_meanlife</TT> UI commands, which did not match the names
+    used in their range expressions, causing the commands to be always rejected.
+    Restricted both commands to <TT>G4State_PreInit</TT>: ions already created in
+    G4IonTable keep the properties assigned at creation time, so a change of
+    the threshold in Idle state would only apply to states not yet created.</LI>
+<LI>Removed three obsolete G4Phonon* particle types classes, now integral part
+    of the G4CMP package.</LI>
+</UL>
+
+<A NAME="pers-notes">
+<H3><I>Persistency</I></H3></A>
+<UL>
+<LI>Ascii:
+    <UL>
+    <LI>Added support for G4CutTubs. Based on
+        <A HREF="https://github.com/Geant4/geant4/pull/115">GitHub PR #115</A>.</LI>
+    </UL></LI>
+<LI>GDML:
+    <UL>
+    <LI>Added support for importing/exporting G4DisplacedSolid entities.
+        Preserve G4DisplacedSolid in volume traversal and export it through the
+        dedicated writer.</LI>
+    <LI>Extended GDML schema with new element <TT>displacedSolid</TT>.
+        Updated GDML schema to version 3.2.0.</LI>
+    <LI>Added optional high-precision GDML export through
+        <TT>SetHighPrecisionExport()</TT> and
+        <TT>/persistency/gdml/export_high_precision</TT> UI command.
+        Uses 18 significant digits for geometry attributes and material
+        property matrices, preserving the historical output precision when
+        disabled (the default).</LI>
+    <LI>In G4GDMLReadStructure, fixed unit validation in <TT>DivisionvolRead()</TT>
+        to require length units for kRho and angular units only for <TT>kPhi</TT>,
+        consistent with the GDML writer. Allows radial divisions using length
+        units to be read correctly. Addressing problem report
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2804">#2804</A>.</LI>
+    </UL></LI>
+</UL>
+
+<A NAME="lst-notes">
+<H3><I>Physics lists</I></H3></A>
+<UL>
+<LI><B>Builders</B>:
+    <UL>
+    <LI>G4NeutronPHPBuilder: added an option to enable the NuDEX model.</LI>
+    <LI>Extension of INCLXX for in-flight antideuteron interaction:
+        in <TT>BuildINCLXX()</TT>, INCLXX handles the antideuteron.</LI>
+    </UL></LI>
+<LI><B>Constructors</B>:
+    <UL>
+    <LI><U>electromagnetic</U>:
+        <UL>
+        <LI>Set <TT>ApplyCuts</TT> to true for G4EmStandard_opt2.</LI>
+        <LI>G4ChemMIDissociationChannels: new class to set dissociative decay
+            channels for multiple ionised water ions.</LI>
+        <LI>G4ChemDissociationChannels_option1: updated function
+            <TT>ConstructDissociationChannels()</TT> to configure dissociation
+            channels for multiple ionisation processes.</LI>
+        <LI>G4EmDNABuilder: added functions <TT>FindOrBuild*Ionisation()</TT>
+            for setting multiple ionisation for proton, alpha++ and carbon.
+            Fix for the activation of nultiple scattering and elastic scattering
+            above <TT>1 MeV</TT> for option4. Corrected the product names in
+            the <TT>O3- -&gt; O- + O2</TT> reaction data.</LI>
+        <LI>Added verbose for PhyChem processes.</LI>
+        <LI>G4EmDNAPhysics, G4EmDNAPhysics_option2, G4EmDNAPhysics_option4,
+            G4EmDNAPhysics_option6, G4EmDNAPhysics_option8, G4EmDNABuilder,
+            G4EmDNAPhysicsActivator: added deuteron to the list of DNA particles
+            using track structure Rudd model of ionisation at low-energy.</LI>
+        <LI>In G4GeneralGammaProcess, fix to address reported Coverity defect
+            and minor code clean-up.</LI>
+        <LI>Removed DNA option 1, 3, 5, 7 and all G4EmDNAPhysics_stationary*
+            constructors.</LI>
+        <LI>G4EmDNAPhysics, G4EmDNAPhysics_option2, G4EmDNAPhysics_option4,
+            G4EmDNAPhysics_option6, G4EmDNAPhysics_option8, G4EmDNABuilder,
+            G4EmDNAPhysicsActivator: use new parameters for transition between
+            DNA and standard physics, which are defined inside G4EmParameters.</LI>
+        <LI>Added JustWarning G4Exception to
+            <TT>G4EmDNAPhysics::ConstructProcesses()</TT>
+            to discourage use of to-be-deprecated option0 class.</LI>
+        <LI>G4EmDNABuilder: all energy limits with values are now taken from
+            EM parameters or from namespace for the class.</LI>
+        <LI>Modified G4EmDNAPhysics_option4 and G4EmDNABuilder; DNA physics is
+            unchanged; standard models for electrons are deactivated below
+            <TT>10 MeV</TT>; added comments and better indentation of the code.</LI>
+        <LI>In G4EmDNAPhysics_option4, extended to <TT>10 MeV</TT>.
+            Modified G4EmDNABuilder accordingly.</LI>
+        <LI>Requiring new data set G4EMLOW-9.0.</LI>
+        </UL></LI>
+    <LI><U>factory</U>:
+        <UL>
+        <LI>Removed DNA option 1, 3, 5, 7 and all G4EmDNAPhysics_stationary*
+            constructors.</LI>
+        </UL></LI>
+    <LI><U>hadron_inelastic</U>:
+        <UL>
+        <LI>Restored G4HadronPhysicsQGSP_BERT_HP constructor to its Geant4 11.1
+            configuration.</LI>
+        <LI>Added an option to use of the NuDEX model in G4HadronPhysicsFTFP_BERT_HP
+            G4HadronPhysicsQGSP_BERT_HP, G4HadronPhysicsINCLXX and
+            G4HadronPhysicsShielding via G4NeutronPHPBuilder.</LI>
+        <LI>Renamed the current G4HadronPhysicsQGSP_BERT_HP physics constructor
+            to G4HadronPhysicsQGSP_BERT_HP_VI.</LI>
+        <LI>Fix in G4HadronPhysicsQGSP_BIC_AllHP; proton G4ParticleHPInelasticData
+            was restricted to <TT>20 MeV</TT>, while the ProtonHPInelastic model
+            is used up to <TT>200 MeV</TT> (the limit of the TENDL database).</LI>
+        </UL></LI>
+    <LI><U>limiters</U>:
+        <UL>
+        <LI>Removed G4UserSpecialCuts process from G4StepLimiterPhysics.</LI>
+        <LI>Moved processes classes G4UserSpecialCuts, G4SpecialCuts,
+            G4MaxTimeCuts and G4MinEkineCuts to biasing/management module.</LI>
+        </UL></LI>
+    </UL></LI>
+<LI><B>Lists</B>:
+    <UL>
+    <LI>Restored the QGSP_BERT_HP physics list to its Geant4 11.1 configuration.</LI>
+    <LI>Renamed the current experimental physics QGSP_BERT_HP physics list to
+        QGSP_BERT_HP_VI with G4HadronPhysicsQGSP_BERT_HP_VI.</LI>
+    <LI>Added QGSP_BERT_HP_VI to G4PhysListFactory.</LI>
+    <LI>Register the built-in LBE physics as a constructor and use modular list
+        construction so additional physics constructors are invoked in order.</LI>
+    <LI>Retain proton-scaled deuteron/triton ionisation. Omit their Bremsstrahlung
+        processes as a workaround for the EM-core crash when mixing base-particle
+        ionisation and independent loss tables.</LI>
+    <LI>Added dependency on processes/biasing/management module.</LI>
+    </UL></LI>
+</UL>
+
+<A NAME="run-notes">
+<H3><I>Run</I></H3></A>
+<UL>
+<LI>Added public interface for event seed initialization: in G4MTRunManager,
+    added interface for initializing event seeds, enabling flexible
+    integration with external schedulers without requiring additional code
+    changes.</LI>
+<LI>Fix in G4MSSteppingAction, to remove average <TT>A</TT> and <TT>Z</TT>
+    and add integrated mass length (a.k.a. column density) instead.</LI>
+<LI>In G4RunManagerKernel, in <TT>CheckRegions()</TT>, use the Boolean return
+    value from <TT>G4Region::SetWorld()</TT> to avoid a redundant tree search.
+    <TT>CheckRegions()</TT> is now called only for the master thread
+    within <TT>InitializePhysics()</TT> in a multi-threaded application.</LI>
+<LI>G4RunManagerKernel: in <TT>CheckRegions()</TT>, collect the regions of each
+    world in one pass over the volume tree, instead of one tree search per
+    region.</LI>
+<LI>In G4MaterialScanner and G4MatScanMessenger, unify the length unit
+    to <TT>cm</TT>; added an option to ignore low-density materials.</LI>
+<LI>In G4MaterialScanner, G4MatScanMessenger and G4MSSteppingAction,
+    calculate hadronic interaction length from hadron inelastic
+    cross-sections instead of relying on the empirical formula of G4Material.</LI>
+<LI>Added options for writing messages to a file. In G4ExceptionHandler and
+    G4ExceptionHandlerMessenger, write specified or all warning messages to a
+    file rather than on display. In G4MaterialScanner and G4MatScanMessenger,
+    write scan results to a file rather than on display.
+    Added a UI command to alter the particle type and its momentum for
+    estimating the hadronic interaction length.
+    Use <TT>const G4String&</TT> as arguments in G4ExceptionHandler.</LI>
+<LI>In G4WorkerThread, guard logical-volume and region split-data reads against
+    worker array capacity in <TT>UpdateGeometryAndPhysicsVectorFromMaster()</TT>,
+    preventing out-of-bounds reads during geometry rebuilds in MT and Tasking
+    modes while preserving existing worker associations.
+    Corrected the region manager null check. Addressing problem report
+    <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2791">#2791</A>.<BR>
+    Fix to restore the field managers of the worker with <TT>AssignFieldManager()</TT> 
+    instead of using <TT>SetFieldManager(fm, false)</TT>, which also gave them to
+    daughters without a field manager. A daughter of a volume with a zero-field
+    manager thus lost the global field on the worker threads from the second
+    run on.</LI>
+<LI>Allocate physics-constructor builder vectors lazily, avoiding allocations
+    in unused workspace slots. Delete builders and their vector in an idempotent
+    <TT>G4VPCData::clear()</TT>, used by <TT>TerminateWorker()</TT> and workspace
+    destruction.</LI>
+<LI>Added optional per-slot cleanup to <TT>G4VUPLSplitter::FreeWorker()</TT> and
+    reset its capacity after freeing the array, allowing workspace recreation.
+    Apply cleanup to constructor data only; copied modular-list pointers remain
+    master-owned. Destroy builders before releasing the remaining physics-list
+    split data.</LI>
+<LI>In G4MTRunManager and G4TaskRunManager, replaced G4Exception with simple
+    notification to G4cout, for notifying changes of event modulo.</LI>
+</UL>
+
+<A NAME="track-notes">
+<H3><I>Track &amp; Tracking</I></H3></A>
+<UL>
+<LI>In G4Track, G4VAuxiliaryTrackInformation is cloned when cloning G4Track
+    for sub-event. In G4VAuxiliaryTrackInformation, added virtual <TT>Clone()</TT>
+    method; this method must be implemented in the concrete class if
+    AuxiliaryTrackInformation is used in sub-event parallel mode.</LI>
+<LI>In G4SteppingManager, refine how <TT>SetInitialStep()</TT> obtains the
+    physical volume and touchable from G4Navigator. Also protected the use
+    of physical volume in case it is null (for vertex) before the track is killed.
+    Improvements in G4Navigator ensure that, if the position was outside the 
+    world, the <TT>fCurrentVolume</TT> pointer is null.</LI>
+<LI>Update the particle time when multiple-scattering changes the step length
+    in G4ParticleChangeForMSC and in G4ParticleChangeForTransport.</LI>
+</UL>
+
+<A NAME="vis-notes">
+<H3><I>Visualization</I></H3></A>
+<UL>
+<LI><B>General</B>
+    <UL>
+    <LI>Updated use of G4tools headers to use .hh extension.</LI>
+    </UL></LI>
+<LI><B>Management</B>
+    <UL>
+    <LI>In G4VisManager, fixed End-of-run bug; test of <TT>isValidViewForRun</TT>
+        was preventing printing of number of kept events when vis was disabled.
+        Moved to after test for ableness. Improved end of run printing.</LI>
+    <LI>Introduced additional <TT>/vis/set/...Colour</TT> commands. These give
+        the user more control over the colour of items added to the scene with
+        <TT>/vis/scene/add/</TT> commands.<BR>
+        - Corresponding adaptations of: arrow, date, eventID, frame and line.<BR>
+        - Implemented a generic class G4VisCommandSetAColour, to facilitate for all
+        the above, and make it easier for future extensions.</LI>
+    <LI>In <TT>G4VSceneHandler::GetMarkerSize()</TT>, fixed missing
+        "markerSizeType = screen" in the case of dots.</LI>
+    </UL></LI>
+<LI><B>gMocren</B>
+    <UL>
+    <LI>Delete the list command in G4GMocrenMessenger destruction to release its
+        storage and remove the UI command pointing to the destroyed messenger.
+        Delete the gMocren directory after all its commands.</LI>
+    </UL></LI>
+<LI><B>OpenGL</B>
+    <UL>
+    <LI>Fixed shadowing compilation warning on Windows for <TT>pascal</TT>
+        symbol in G4OpenGL header.</LI>
+    <LI>Fixed bounds check compilation warnings on Alma9/gcc-15.</LI>
+    </UL></LI>
+<LI><B>ToolsSG</B>
+    <UL>
+    <LI>In G4ToolsSGSceneHandler, added a "trash group" logic to handle
+        properly deletion of the graphics storage in MT mode; it fixes a
+        "crash at exit" when using textures.</LI>
+    <LI>G4ToolsSGViewer in <TT>DrawView()</TT>, use
+        <TT>fpSceneHandler.EmptyTrash()</TT> to remove no more used nodes
+        deposited in the "trash" in G4ToolsSceneHandler.</LI>
+    <LI>In G4ToolsSGViewer destructor, proprely clear the SceneHandler nodes.</LI>
+    <LI>In G4ToolsSGQtGLESViewer and G4ToolsSGQtZBViewer: restrict
+        <TT>FinishView()</TT> to the widget's Qt thread, deferring painting from 
+        the visualization sub-thread to the end-of-run refresh. Fixes potential
+        <TT>/run/beamOn</TT> deadlock observed on macOS when the GUI thread
+        waits for the visualization sub-thread to finish.</LI>
+    </UL></LI>
+<LI><B>VRML</B>
+    <UL>
+    <LI>Removed unused data member <TT>fSystem</TT> in G4VRML2FileSceneHandler
+        and its constructor initializer, fixing a compilation warning on Clang
+        compiler.</LI>
+    </UL></LI>
+</UL>
+
+<A NAME="data-notes">
+<H3><I>Data sets</I></H3></A>
+<UL>
+<LI>Updated photon evaporation data set version, <B>G4RadioactiveDecay-6.1.4</B>:
+    <UL>
+    <LI>Checked and corrected where needed Q Values of all files.</LI>
+    <LI>Recomputed files with negative Q-values.</LI>
+    <LI>Recomputed and corrected several files for daughter levels.</LI>
+    <LI>Checked and corrected if needed the time in the header of all files.</LI>
+    <LI>Corrected parent half life of some decays by comparison with ENDSFSTATE.</LI>
+    <LI>Corrected by hand the following files:
+        <UL>
+        <LI>*z65.a162 - Removed last BetaMinus channels with negative QValue.</LI>
+        <LI>*z95.a234 - Removed unknown alpha decay and correct Beta minus with
+                        decay directly to the ground.</LI>
+        <LI>*z4.a9 - Changed negative beta minus Qvalue of very excited
+                     level to <TT>10 keV</TT>.</LI>
+        <LI>*z52.a133 - Removed one beta minus decay with negative Qvalue.</LI>
+        <LI>*z66.a163 - Removed beta minus decay of ground state.</LI>
+        <LI>*z84.a212 - Merged together decays.</LI>
+        <LI>*z77.a194 - Corrected Q values (<TT>+50 keV</TT>)
+                        for <TT>Ir194[190X]</TT> decay.</LI>
+        </UL></LI>
+    <LI>Addressing problem reports
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2748">#2748</A>,
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2780">#2780</A> and
+        <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2794">#2794</A>.</LI>
+    </UL></LI>
+<LI>Updated low energy electromagnetic data set version, <B>G4EMLOW-9.0</B>:
+    <UL>
+    <LI>Corrected sigmadiff_cumulated_ionisation_e_cpa100_rel.dat:
+        section for <TT>32 eV</TT> should be <TT>32.2 eV</TT>.</LI>
+    <LI>Added files for extended option4 up to 10 MeV:
+        sigma_excitation_e_emfietzoglou-x.dat,
+        sigma_ionisation_e_emfietzoglou-x.dat,
+        sigmadiff_ionisation_e_emfietzoglou-x.dat,
+        sigmadiff_cumulated_ionisation_e_emfietzoglou-x.dat.</LI>
+    <LI>Removed old files: sigma_excitation_e_emfietzoglou.dat,
+        sigma_ionisation_e_emfietzoglou.dat, sigmadiff_ionisation_e_emfietzoglou.dat
+        and sigmadiff_cumulated_ionisation_e_emfietzoglou.dat.</LI>
+    </UL></LI>
+</UL></LI>
+
+<A NAME="ex-notes">
+<H3><I>Examples</I></H3></A>
+<UL>
+<LI>Applied clang-format to all examples code.</LI>
+<LI>Updated reference outputs, macros, READMEs and scripts.</LI>
+<LI>Fixes for Doxygen documentation and coding guidelines.</LI>
+<LI>Migration to markdown of the README files of all advanced examples.</LI>
+<LI>Updated header guards of all files to all upper case without a value.</LI>
+<LI><B><U>advanced</U></B>
+    <UL>
+    <LI><B>CaTS</B>
+        <UL>
+        <LI>Integration of Celeritas as an option to offload the transport
+            of optical photons. Added new class MakeCelerOptions  for user
+            configuration of Celeritas. Hits produced by Celeritas are
+            converted into G4Hits for further Geant4 processing, e.g.
+            analysis and/or I/O.</LI>
+        <LI>Added a simple, Root-based validation analysis binary.</LI>
+        <LI>In RootIO source, use smart pointers for root file cleanup.</LI>
+        <LI>Updated CMake script to support proper compilation and linkage
+            with the latest Opticks version.</LI>
+        <LI>Added MySensorIdentifier.hh and OpticksHitHandler.hh to provide
+            sensor'ID assignment and Opticks hit collection.</LI>
+        <LI>Added QuasiOpticalPhysics constructor with quasi-optical processes.
+            QuasiOpticalPhysics is equivalent to G4OpticalPhysics, with extensions
+            for quasi-optical processes to support offloading of optical photon
+            generation and transport.</LI>
+        <LI>Implemented a new SteppingAction to transfer optical photon information
+            (Cerenkov and scintillation) to Opticks and to register boundary
+            interactions as hits.</LI>
+        <LI>Modified IArTPCSD, PhotonSD, and RadiatorSD to incorporate Opticks
+            generated hits into their sensitive detector workflows.</LI>
+        <LI>Added simpleLArTPC_Opticks.gdml for testing geometry and validating
+            Opticks integration.</LI>
+        <LI>Added a new example macro, electron.mac, which generates a single
+            electron for testing and validation.</LI>
+        <LI>Performed code cleanup: removed unused and commented code;
+            replaced int with G4int and std::cout with G4cout in multiple
+            files.</LI>
+        <LI>Corrected indentation issues across the codebase.
+        <LI>OpticksHitHandler: use swap in <TT>GetHits()</TT> to prevent data
+            races.</LI>
+        <LI>Use <TT>unique_ptr</TT> to simplify management of per-thread Root
+            files.</LI>
+        <LI>Replace two boolean options WITH_G4OPTICKS=ON/OFF, WITH_CELERITAS=ON/OFF
+            with a single string option WITH_ENGINE=Opticks|Celeritas|Geant4
+            (default=Geant4)</LI>
+        <LI>Use Log scale for some validation plots.</LI>
+        <LI>Removed unnecessary code in <TT>main()</TT>.</LI>
+        </UL></LI>
+    <LI><B>dna/dsbandrepair</B>
+        <UL>
+        <LI>Adjusted to revision of split-class design in G4LogicalVolume.
+            As VoxelParameterisation reassigns the physical volume's logical volume,
+            DetectorConstruction needs to request, on the master thread, the
+            (optional) consistency pass to runs at geometry closure. This discovers
+            every logical volume bound by each parameterisation and provides them
+            per-thread storage before voxelisation or navigation, which avoid a
+            crash.</LI>
+        </UL></LI>
+    <LI><B>dna/moleculardna</B>:
+        <UL>
+        <LI>Updated analysis macros for statistical analysis of errors and fixed
+            a bug regarding error calculation in ecoli.C.</LI>
+        <LI>Fixed a bug in computing the mean pairwise distance in
+            AnalysisManager.</LI>
+        <LI>Fixed wrong gap: too long gaps can be identified sometime; base-pair
+            ids were assigned to the molecules in the voxel located outside of
+            defined chromosome geometry.</LI>
+        <LI>Corrected World volume size in phage.mac.</LI>
+        <LI>Corrected error estimation in analysis macros and refactored.</LI>
+        <LI>Added neutrons to physics list.</LI>
+        <LI>Added UI commands for PSF handling.</LI>
+        <LI>New handling of PSF in CSV format, working in MT mode
+            Added PSF function, fixing the PSF in MT mode.
+            Added analysis macros to illustrate PSF usage.
+            Added ecoli_PSF.mac input macro.</LI>
+        </UL></LI>
+    <LI><B>doiPET</B>
+        <UL>
+        <LI>In <TT>doiPETRun::FindInteractingCrystal()</TT>,
+            use <TT>multimap::lower_bound()</TT> instead of <TT>find()</TT>
+            to start at the first interaction of a block; fixes crash with
+            recent libc++ on macOS.</LI>
+        <LI>Clear per-block vectors when a block's deposit is zero.</LI>
+        </UL></LI>
+    <LI><B>eFLASH_radiotherapy</B>
+        <UL>
+        <LI>Added new geometry in Detector Construction.</LI>
+        <LI>Added primitive scorer (multifunctional detector).</LI>
+        <LI>Added messanger to activate/deactivate the calorimeter.</LI>
+        <LI>Added new macro for sensitive detectors activation.</LI>
+        </UL></LI>
+    <LI><B>exp_microdosimetry</B>
+        <UL>
+        <LI>Detector construction: added new geometry with array/matrix of
+            silicon microdosimeters.</LI>
+        <LI>Sensitive detector: when the Silicon array is selected, each
+            detector is an independent sensitive detector with energy
+            deposited scored (<TT>copyNo</TT> used for identification).</LI>
+        <LI>Detector messenger: added macro commands to set size, distance
+            and number of detector for Silicon array configuration.</LI>
+        <LI>Water phantom set as default configuration in the macro file.</LI>
+        </UL></LI>
+    <LI><B>gammaknife</B>
+        <UL>
+        <LI>Fixed issue related to wrong inizialisation of radioactive decay.</LI>
+        <LI>Changed the cuts in the default macro to obtain no null values
+            within the scorer.</LI>
+        </UL></LI>
+    <LI><B>gorad</B>
+        <UL>
+        <LI>In addition to spherical biasing volume, cuboid biasing volume
+            is also now available.</LI>
+        <LI>Added option of biasing outward for spherical biasing volume.</LI>
+        <LI>Added a primitive scorer with corresponding UI commands, to record a
+            phase-space file.</LI>
+        <LI>Added two primary particle generation options: Beam line and radioactive
+            volume).</LI>
+        <LI>Added a new macro file of Iodine125 brachytherapy seed to demonstrate
+            recording phase-space file and radioactive volume source.</LI>
+        <LI>Fixed the size and location of the probe in Iodine125.mac.</LI>
+        <LI>Make <TT>/process/had/rdm/thresholdForVeryLongDecayTime</TT> UI
+            command applied only if Radioactive Decay Module is used.</LI>
+        <LI>Some code clean-up.</LI>
+        </UL></LI>
+    <LI><B>ML_LWFA</B>
+        <UL>
+        <LI>New application implementing a simulation framework based on Geant4 for
+            modeling plasma-accelerated particle beams. It integrates traditional
+            Monte Carlo methods with machine learning-based ONNX beam generation,
+            allowing flexible, high-fidelity simulations of beam transport through
+            dipole and quadrupole fields according to the PALLAS experiment.</LI>
+        </UL></LI>
+    </UL></LI>
+<LI><B><U>basic</U></B>
+    <UL>
+    <LI><B>B1</B>
+        <UL>
+        <LI>Refresh primary-generator and scoring-volume pointers after geometry
+            reconstruction.</LI>
+        <LI>Use new <TT>frameColour</TT> command in vis macro.</LI>
+        <LI>Renamed local variables containing underscores to camelCase.</LI>
+        <LI>Fixed typo and extra word. Based on
+            <A HREF="https://github.com/Geant4/geant4/pull/106">GitHub PR #106</A>.</LI>
+        </UL></LI>
+    <LI><B>B2</B>
+        <UL>
+        <LI>Preserve material selections made before initialization by assigning
+            defaults only to unset material pointers in <TT>DefineMaterials()</TT>.</LI>
+        <LI>Initialize chamber pointers in B2a.</LI>
+        <LI>Handle inactive tracker sensitive detectors without dereferencing
+            missing hit collections (the tracker can be deactivated at runtime
+            via <TT>/hits/inactivate</TT>).</LI>
+        <LI>Renamed the local trajectory-count variable to camelCase in B2a
+            and B2b.</LI>
+        </UL></LI>
+    <LI><B>B3</B>
+        <UL>
+        <LI>Use ring and crystal copy numbers for unique crystal energy-deposit
+            scoring.</LI>
+        <LI>Clarify in README.md that each modelled Crystal block is scored
+            independently in both variants, and describe the simplified good-event
+            criterion.</LI>
+        <LI>Handle inactive crystal and patient scorers; count B3b events even
+            without hit collections.</LI>
+        <LI>Renamed local variables and hit-collection ID data members containing
+            underscores to camelCase in B3a and B3b.</LI>
+        </UL></LI>
+    <LI><B>B4</B>
+        <UL>
+        <LI>Validate option values before accessing command-line arguments in all
+            variants.</LI>
+        <LI>Accept the complete documented combination of command-line options.</LI>
+        </UL></LI>
+    <LI><B>B5</B>
+        <UL>
+        <LI>Provide master n-tuple vector storage without allocating an unowned
+            EventAction.</LI>
+        <LI>Manage the magnetic field, placement rotation and user limits with
+            explicit lifetimes.</LI>
+        <LI>Store both arm and field rotations as G4RotationMatrix value members.</LI>
+        <LI>Preserve arm-angle selections made before geometry construction and
+            restrict the command to PreInit and Idle.</LI>
+        <LI>Fixed compilation warnings for implicit type conversion on
+            macOS/XCode.</LI>
+        </UL></LI>
+    </UL></LI>
+<LI><B><U>extended</U></B>
+    <UL>
+    <LI><B>analysis</B>
+        <UL>
+        <LI><B>AnaEx01</B>
+            <UL>
+            <LI>Refresh the default source position after geometry construction
+                and size changes, preserving user-selected positions and keeping
+                the default inside the world.</LI>
+            <LI>Reject configurations with zero absorber and gap thickness
+                before creating solids.</LI>
+            <LI>Pass visualization attributes by value so the logical volume
+                owns its copy.</LI>
+            <LI>Enable n-tuple merging only for an actual multithreaded
+                application.</LI>
+            <LI>Release the application-owned HistoManager in RunAction
+                destruction.</LI>
+            </UL></LI>
+        <LI><B>AnaEx02</B>
+            <UL>
+            <LI>Refresh the default source position after geometry construction
+                and size changes, preserving user-selected positions and keeping
+                the default inside the world.</LI>
+            <LI>Reject configurations with zero absorber and gap thickness before
+                creating solids.</LI>
+            <LI>Pass visualization attributes by value so the logical volume owns
+                its copy.</LI>
+            <LI>Detect unusable Root output files and report a fatal
+                file-creation error.</LI>
+            <LI>Release Root files between runs, clear deleted-object pointers,
+                and release the application-owned HistoManager in RunAction
+                destruction.</LI>
+            </UL></LI>
+        <LI><B>AnaEx03</B>
+            <UL>
+            <LI>Refresh the default source position after geometry construction
+                and size changes, preserving user-selected positions and keeping
+                the default inside the world.</LI>
+            <LI>Reject configurations with zero absorber and gap thickness
+                before creating solids.</LI>
+            <LI>Pass visualization attributes by value so the logical volume
+                owns its copy.</LI>
+            <LI>Enable n-tuple merging only for an actual multithreaded
+                application.</LI>
+            <LI>Release the application-owned run-action messenger.</LI>
+            </UL></LI>
+        <LI><B>B1Con</B>
+            <UL>
+            <LI>Retain event identifiers when accumulating energy deposits and
+                restore event order after worker merging before calculating
+                convergence histories.</LI>
+            <LI>Refresh envelope and scoring-volume pointers after geometry
+                reconstruction.</LI>
+            <LI>Release the convergence tester on empty-run exit.</LI>
+            </UL></LI>
+        </UL></LI>
+    <LI><B>biasing</B>
+        <UL>
+        <LI><B>B03</B>
+            <UL>
+            <LI>Fixed importance sampling in MT mode by configuring the
+                geometry sampler and adding the importance process on both
+                master and worker threads.</LI>
+            <LI>Move importance-store initialization from <TT>main()</TT>
+                to the parallel world's <TT>ConstructSD()</TT> so each
+                thread has a populated thread-local store.</LI>
+            <LI>Addressing problem report
+                <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2522">#2522</A>.</LI>
+            </UL></LI>
+        </UL></LI>
+    <LI><B>electromagnetic</B>
+        <UL>
+        <LI><B>TestEm0</B>
+            <UL>
+            <LI>In RunAction, use the photon production cut for hadron
+                Bremsstrahlung when computing cross-sections and restricted
+                stopping powers.</LI>
+            <LI>In DetectorConstruction, calculate xenon gas density from
+                its molar mass, pressure and temperature using the ideal-gas
+                law; document that the high-pressure xenon material also uses
+                the ideal-gas approximation.</LI>
+            </UL></LI>
+        <LI><B>TestEm1</B>
+            <UL>
+            <LI>In radioactive.mac, corrected sodium iodide material name.</LI>
+            <LI>In TrackingAction, removed unused <TT>fPrimary</TT> data member
+                and associated initialization after switching displacement
+                calculations to the track's actual vertex position.</LI>
+            <LI>In PrimaryGeneratorAction, update the default front-face source
+                position after geometry size changes, preserving user-selected
+                positions.</LI>
+            <LI>In Run, report the projected-to-true range ratio as not
+                applicable when the true range is zero.</LI>
+            </UL></LI>
+        <LI><B>TestEm2</B>
+            <UL>
+            <LI>In Run, corrected interpolation of the 90% confinement radius,
+                including crossings in the first and last radial bins; avoid
+                an out-of-bounds read.</LI>
+            <LI>In DetectorConstruction, update dimensions and notify the run
+                manager when changing material, preserving bin sizes expressed
+                in radiation lengths.</LI>
+            <LI>In test.mac, replaced the obsolete UseSuperProcess command
+                with UseGeneralProcess.</LI>
+            <LI>In TestEm2.in, removed line with WorkerVerbose command.</LI>
+            </UL></LI>
+        <LI><B>TestEm3</B>
+            <UL>
+            <LI>In <TT>main()</TT>, use 4 threads by default.</LI>
+            <LI>In PhysicsList, define particle via constructor of EM, decay,
+                hadronic physics to avoid situation when an update in some
+                constructors (like extra DNA particle) needs to be propagated
+                in the example by hand.</LI>
+            <LI>Run: improved summary printout on energy conservation avoiding
+                precision loss. Retain beam kinetic energy as the reference for
+                the global energy-balance residual; document expected nonzero 
+                residuals from rest-mass conversion.</LI>
+            <LI>In RunAction, added extra timer to print initialisation time
+                in the master thread.</LI>
+            <LI>In PrimaryGeneratorAction, refresh the default source position
+                from the constructed geometry, avoiding an out-of-world primary
+                after pre-initialization geometry changes in serial mode;
+                preserve user-specified gun positions.</LI>
+            <LI>In SteppingAction and TrackingAction, apply statistical weights
+                consistently to energy flow and leakage, and use the pre-step
+                weight for energy deposition. Clarify that internal calorimeter
+                energy flow retains the positron annihilation contribution to
+                reconstruct deposited energy.</LI>
+            <LI>In TrackingAction, score world-boundary leakage using weighted
+                kinetic energy only, including for escaping positrons.</LI>
+            <LI>Validated the build and escaping/contained positron cases in
+                serial and MT modes.</LI>
+            </UL></LI>
+        <LI><B>TestEm5</B>
+            <UL>
+            <LI>In EventAction, TrackingAction and Run: added transmitted and
+                reflected energy analysis. Include lateral world-boundary
+                leakage; score leakage using kinetic energy only, including
+                for escaping positrons. Retain beam kinetic energy as the
+                energy-balance reference and document expected nonzero residuals
+                from rest-mass conversion. Accumulate leakage per event before
+                computing its uncertainty. Normalize transmitted/reflected
+                energy percentages to the primary energy, with protection
+                for zero energy.</LI>
+            <LI>Fix in TrackingAction in order to have correct reflection
+                counts.</LI>
+            <LI>Run: improved summary printout on energy conservation avoiding
+                precision loss.</LI>
+            <LI>In DetectorConstruction, retain explicit world dimensions and
+                notify the run manager when changing solid dimensions.</LI>
+            <LI>In PrimaryGeneratorAction, update the default source position
+                after geometry changes, preserving user-specified positions.</LI>
+            </UL></LI>
+        <LI><B>TestEm6</B>
+            <UL>
+            <LI>In StepMax, honor the volume's G4UserLimits as well as the
+                process step limit, making <TT>/testem/tracking/stepMax</TT>
+                effective for charged particles.</LI>
+            </UL></LI>
+        <LI><B>TestEm7</B>
+            <UL>
+            <LI>In SteppingAction, exclude energy deposited in the world from
+                absorber scoring.</LI>
+            <LI>In DetectorConstruction, reject requests for unconstructed
+                tallies after initialization; update the material and mass of
+                all existing tally volumes, including tallies disabled for
+                reporting.</LI>
+            <LI>In G4ScreenedNuclearRecoil, use the element's isotope abundances
+                when available; invalidate cached cross-section and mean-free-path
+                tables when physics tables are rebuilt, avoiding a crash after
+                selecting a newly created material.</LI>
+            <LI>In PhysListEmStandardNR, match the multiple-scattering activation
+                thresholds to the screened-recoil energy limit, accounting for
+                light-ion total kinetic energy and GenericIon proton-mass-scaled
+                energy.</LI>
+            </UL></LI>
+        <LI><B>TestEm8</B>
+            <UL>
+            <LI>Keep beam metadata in worker-local Run objects and merge it
+                into the master run, avoiding concurrent writes to shared
+                <TT>TestParameters</TT>.</LI>
+            <LI>Open and notify geometry changes made between runs; use the
+                current charged step limit so that Idle-state updates take
+                effect.</LI>
+            <LI>Corrected the stepMax command spelling in the ALICE TPC
+                and TRD macros.</LI>
+            </UL></LI>
+        <LI><B>TestEm9</B>
+            <UL>
+            <LI>Centre the vertex pads and size their mother from the
+                actual pad count, removing protrusions outside the mother
+                volume.</LI>
+            <LI>Assign distinct pad copy numbers and include the layer
+                in vertex hit IDs.</LI>
+            <LI>Preserve macro-defined acceptance parameters at run start;
+                disable acceptance by default and restore electron references
+                after the muon run in TestEm9.in.</LI>
+            <LI>Weight deposited energy with the pre-step weight, as in
+                G4PSEnergyDeposit.</LI>
+            </UL></LI>
+        <LI><B>TestEm10</B>
+            <UL>
+            <LI>Convert the 85/15 Xe/CO2 gas composition from mole to mass
+                fractions.</LI>
+            <LI>Account for histogram units when reporting the absorber mean
+                energy and RMS.</LI>
+            <LI>Restrict XTR model selection to PreInit and validate supported
+                model names.</LI>
+            <LI>Use the actual XTR region names when setting production cuts
+                in the six experimental-setup macros.</LI>
+            <LI>Fix the dimensionless attenuation in the local XTR
+                stack-interference factor; plate and gas optical depths
+                already include their thicknesses.</LI>
+            </UL></LI>
+        <LI><B>TestEm11</B>
+            <UL>
+            <LI>Initialize material and thickness defaults for every selectable
+                absorber, preventing invalid geometry when the absorber count
+                is increased.</LI>
+            <LI>Include zero-energy-deposit steps in primary and
+                charged-secondary step-size histograms.</LI>
+            </UL></LI>
+        <LI><B>TestEm12</B>
+            <UL>
+            <LI>Clear geometry stores and cached volume/solid pointers when
+                reconstructing the detector, preventing stale-pointer access
+                after geometry reinitialization.</LI>
+            <LI>Open geometry and notify the run manager when scaling the
+                sphere radii; update the layer thickness as well.</LI>
+            <LI>Include zero-energy-deposit steps in primary and
+                charged-secondary step-size histograms.</LI>
+            </UL></LI>
+        <LI><B>TestEm13</B>
+            <UL>
+            <LI>Apply material changes to the constructed logical volume
+                as well as the detector configuration before rebuilding
+                physics tables.</LI>
+            <LI>Compute the reference cross-section sum over all active
+                EM processes, including processes not sampled in the run.</LI>
+            <LI>Disable Rayleigh scattering in the macros intended to
+                isolate Compton scattering, photoelectric absorption and
+                pair conversion.</LI>
+            </UL></LI>
+        <LI><B>TestEm14</B>
+            <UL>
+            <LI>Apply material changes to the constructed logical volume
+                before rebuilding physics.</LI>
+            <LI>Include every active EM process in the reference cross-section
+                sum, even when it was not sampled; do not estimate mean free
+                path from an empty sample.</LI>
+            <LI>Disable Rayleigh scattering in the Compton and pair-conversion
+                macros.</LI>
+            </UL></LI>
+        <LI><B>TestEm15</B>
+            <UL>
+            <LI>Normalise the azimuthal displacement/direction correlation to
+                compute <TT>cos(phiPos-phiDir)</TT>, as documented.</LI>
+            <LI>Read conversion secondaries from the current step rather than the
+                cumulative tracking secondary vector.</LI>
+            </UL></LI>
+        <LI><B>TestEm16</B>
+            <UL>
+            <LI>Score reflection angles at photon creation, using the incoming
+                step direction and current-step secondaries; avoid dependence
+                on later transport steps.</LI>
+            <LI>Accumulate the full track length between synchrotron emissions,
+                including intervening steps, and use current-step secondaries
+                for photon scoring.</LI>
+            <LI>Set reflection output filenames before opening each run's
+                analysis file.</LI>
+            <LI>Retain PreInit surface roughness settings and update the
+                toolkit's shared roughness only on the master; restrict
+                synchrotron model selection to PreInit.</LI>
+            <LI>Refresh geometry when changing the GDML input, and bind
+                material changes to the current world logical volume after
+                GDML reconstruction.</LI>
+            <LI>Enlarge the reflection GDML world to contain the displaced
+                copper block.</LI>
+            <LI>Remove the obsolete detector-update command from run02.mac.</LI>
+            <LI>Release application-owned generator, analysis helper, detector
+                control, user-limit and physics helper objects at destruction.</LI>
+            </UL></LI>
+        <LI><B>TestEm17</B>
+            <UL>
+            <LI>Reconstruct the box after size updates and explicit geometry
+                reinitialisation.</LI>
+            <LI>Count only discrete interactions of the studied energy-transfer 
+                processes in cross-section estimates and spectra; exclude
+                continuous step limits, normalise to actual primary track length,
+                and evaluate active reference processes even when no interaction
+                was sampled; guard empty samples, zero-energy reference
+                calculations and null step-defining processes.</LI>
+            <LI>Match pair-production reference thresholds to the toolkit's
+                secondary cuts and model thresholds; query muon-nuclear cross
+                sections via the hadronic store.</LI>
+            <LI>Correct energy-unit conversion in cross-section histograms
+                and write ASCII output before resetting histograms; reject
+                out-of-range histogram indices.</LI>
+            <LI>Preserve the requested EM table energy range when selecting
+                a constructor.</LI>
+            <LI>Release application-owned histogram and physics-constructor
+                helpers and avoid repeated allocation of the optional
+                muon-nuclear builder.</LI>
+            </UL></LI>
+        <LI><B>TestEm18</B>
+            <UL>
+            <LI>Reconstruct geometry after material and size changes so
+                tracking and physics calculations use the requested box
+                and material.</LI>
+            <LI>Finalise analysis files and clear run data on neutral-primary
+                and empty-run exit paths; skip stopping-power comparisons
+                for charged geantinos and guard zero-step samples and null
+                step-defining processes; record zero-transfer events in
+                transfer minima and maxima.</LI>
+            <LI>Account separately for positron/target-electron rest energy
+                released in primary annihilation, excluding it from primary
+                kinetic-energy loss while retaining physical secondary-energy
+                records; updated histogram labels.</LI>
+            </UL></LI>
+        </UL></LI>
+    <LI><B>exoticphysics</B>
+        <UL>
+        <LI>Removed obsolete <TT>phonon</TT> example.</LI>
+        </UL></LI>
+    <LI><B>geometry</B>
+        <UL>
+        <LI><B>vecGeomNavigation</B>
+            <UL>
+            <LI>Use latest available version of VecGeom in CMake
+                configuration.</LI>
+            <LI>Stick to use Master branch for the G4VecGeomNav package.</LI>
+            <LI>In CMake script, replaced obsolete use of
+                <TT>FetchContent_Populate</TT> with
+                <TT>FetchContent_MakeAvailable</TT>, as per policy CMP0169.
+            </UL></LI>
+        <LI><B>volumeTreeVisitors</B>
+            <UL>
+            <LI>New example demonstrating use of G4TouchableWalker, its associated
+                G4VTouchableVisitor interface and the concrete class
+                G4TouchableCollector. It uses the G4TouchableCollector concrete class
+                which collects a list of touchables which correspond to a logical or
+                physical volume. Use and demonstrate G4LogicalVolumeUsageVisitor to
+                answer how many logical volumes are used in placements, in replicas
+                and in parameterised volumes, and what overlap is there. If a volume
+                is used in a replica or parameterised volume, show how it can be
+                marked as "mutable", i.e. additional properties can vary depending
+                on the current thread.</LI>
+            </UL></LI>
+        </UL></LI>
+    <LI><B>hadronic</B>
+        <UL>
+        <LI><B>FissionFragment</B>
+            <UL>
+            <LI>FFDetectorConstruction: fixed overlaps between plates by avoiding
+                duplicate fuel plate placements at y = 0; it removes four coincident
+                overlaps and reduces the plate count to 308.</LI>
+            <LI>Removed unnecessary threads setting control in <TT>main()</TT> and
+                enabled MT.</LI>
+            </UL></LI>
+        </UL></LI>
+    <LI><B>medical/dna</B>
+        <UL>
+        <LI>Replaced G4EmDNAPhysics option2 with option4 as default
+            (opt6 in <TT>spower</TT>).</LI>
+        <LI>Removed usage of G4EmDNAPhysics (option0), replaced with option4.</LI>
+        <LI><B>AuNP</B>:
+            <UL>
+            <LI>Added macros for physics test and chemistry test.</LI>
+            <LI>Changed the name of the analysis code.</LI>
+            </UL></LI>
+        <LI><B>chem4</B>:
+            <UL>
+            <LI>Fix to use std namespace for mathematical functions in Plot.cc.</LI>
+            </UL></LI>
+        <LI><B>chem6</B>:
+            <UL>
+            <LI>Modified PrimaryKiller in order to terminate transportation for
+                ions as well as electrons following energy range set through macro files.</LI>
+            <LI>Fixed physics constructor name.</LI>
+            <LI>Added verbose for PhyChem processes.</LI>
+            <LI>Fixed FTE failure in messenger.</LI>
+            </UL></LI>
+        <LI><B>dnaphysics</B>:
+            <UL>
+            <LI>SteppingAction, TrackingAction: look up the
+                G4DNAGenericIonsManager ions once (static pointers) instead
+                of calling <TT>GetIon()</TT>, a search of a map by name, at
+                every step and track. No change of results.</LI>
+            <LI>Fixed default physics constructor (option4).</LI>
+            </UL></LI>
+        <LI><B>microdosimetry</B>:
+            <UL>
+            <LI>SteppingAction: look up the G4DNAGenericIonsManager ions once
+                (static pointers) instead of calling <TT>GetIon()</TT>, a search
+                of a map by name, at every step. No change of results.</LI>
+            </UL></LI>
+        <LI><B>microtrack</B>:
+            <UL>
+            <LI>Fixed processMicrotrack.C analysis script to normalize properly
+                microdosimetric distributions and added suitable axis scales
+                and titles.</LI>
+            </UL></LI>
+        <LI><B>microyz</B>:
+            <UL>
+            <LI>Minor fix in TrackerSD commented lines.</LI>
+            <LI>Reduced number of DNA physics constructors.</LI>
+            </UL></LI>
+        <LI><B>molcounters</B>:
+            <UL>
+            <LI>Added UI for counter examples.</LI>
+            <LI>Added abstract base for molecule scorers.</LI>
+            <LI>Added basic mesoscopic counter example.</LI>
+            <LI>Code formatting.</LI>
+            </UL></LI>
+        <LI><B>radial</B>:
+            <UL>
+            <LI>SteppingAction: look up the G4DNAGenericIonsManager ions once
+                (static pointers) instead of calling <TT>GetIon()</TT>, a search
+                of a map by name, at every step. No change of results.</LI>
+            </UL></LI>
+        <LI><B>spower</B>:
+            <UL>
+            <LI>SteppingAction, TrackingAction: look up the
+                G4DNAGenericIonsManager ions once (static pointers) instead
+                of calling <TT>GetIon()</TT>, a search of a map by name, at
+                every step and track. No change of results.</LI>
+            </UL></LI>
+        <LI><B>UHDR</B>:
+            <UL>
+            <LI>Added <TT>/UHDR/source/ion</TT> UI command to support ion sources
+                (Z, A, optional Q, E*).</LI>
+            <LI>Added <TT>/UHDR/source/energyPerNucleon</TT> UI command to set
+                kinetic energy per nucleon.</LI>
+            </UL></LI>
+        </UL></LI>
+    <LI><B>medical/radiobiology</B>
+        <UL>
+        <LI>Added an outer air world so that beams can originate outside the
+            voxelized scoring container.</LI>
+        <LI>Added voxel-resolved primary and secondary dose distributions.</LI>
+        <LI>Added voxel-resolved particle-entry counts for primary and secondary
+            tracks, including per-species output.</LI>
+        <LI>Made geometry reinitialization and scorer array sizing safe between
+            runs.</LI>
+        <LI>Added short regression-test and analysis scripts.</LI>
+        </UL></LI>
+    <LI><B>parallel</B>
+        <UL>
+        <LI><B>MPI</B>
+           <UL>
+           <LI>In G4MPImanager, <TT>beamOn</TT> thread function now has the
+               pthread signature, removing a function-type-mismatch cast
+               warning.</LI>
+           <LI>In exMPI02, exMPI03 and exMPI04, enlarged the world so that
+               the beam source at <TT>z= -125 cm</TT> is inside it.</LI>
+           <LI>Keep the MPI run merger's data records as aggregates in C++20
+               and later.</LI>
+           </UL></LI>
+        </UL></LI>
+    <LI><B>parameterisations</B>
+        <UL>
+        <LI><B>gflash/gflasha</B>
+           <UL>
+           <LI>In ExGflashMessenger, limited max number of crystals per raw/col.</LI>
+           <LI>In ExGflashDetectorConstruction, do not use <TT>SetMaterial()</TT>
+               call from GFlashHomoShowerParameterisation.</LI>
+           <LI>Some code cleanup.</LI>
+           </UL></LI>
+        <LI><B>gflash/gflash1/2/3</B>
+           <UL>
+           <LI>Corrected crystal copy numbering.</LI>
+           <LI>Simplified processing; draw hits as circles.</LI>
+           <LI>Pass Gflash classes by pointer.</LI>
+           <LI>Removed delete GFlash classes in DetectorConstruction.</LI>
+           <LI>Removed static G4ThreadLocal pointers to GFlash classes.</LI>
+           <LI>In test.mac, test both gflash on and off cases.</LI>
+           </UL></LI>
+        <LI><B>Par02</B>
+           <UL>
+           <LI>In Par02FastSimModelTracker, prepare G4PathFinder before using it,
+               as G4FastSimulationManagerProcess no longer does it for the mass
+               geometry.</LI>
+           </UL></LI>
+        <LI><B>Par04</B>
+           <UL>
+           <LI>Fixed ONNX Runtime build warnings in CPU-only builds.</LI>
+           </UL></LI>
+        </UL></LI>
+    <LI><B>radioactivedecay</B>
+        <UL>
+        <LI><B>rdecay02</B>
+            <UL>
+            <LI>BiasedRDPhysics: added rdecay physics to triton.</LI>
+            <LI>HistoManager and TrackingAction: adde n-tuple merging in MT mode;
+                added registering of modelID in n-tuple T1 and RDecayProducts.</LI>
+            <LI>Added a macro triton.mac.</LI>
+            </UL></LI>
+        </UL></LI>
+    <LI><B>runAndEvent</B>
+        <UL>
+        <LI><B>RE03</B>
+            <UL>
+            <LI>In RE03ActionInitialization, make sure analysis UI commands be
+                available in both master and worker threads.</LI>
+            <LI>Added new macro file run6.mac, to demonstrate plotting of
+                histograms directly from primitive scorers.</LI>
+            <LI>run4.mac, run5.mac: shoot muons instead of electrons for better
+                demonstration.</LI>
+            <LI>Updated macro files to draw various scoring meshes and probes.</LI>
+            </UL></LI>
+        </UL></LI>
+    </UL></LI>
+</UL>
+
+<HR>
+
+</BODY>
+</HTML>

@@ -26,8 +26,8 @@
 /// \file WLSRunAction.hh
 /// \brief Definition of the WLSRunAction class
 
-#ifndef WLSRunAction_h
-#define WLSRunAction_h 1
+#ifndef WLSRUNACTION_H
+#define WLSRUNACTION_H
 
 #include "G4UserRunAction.hh"
 

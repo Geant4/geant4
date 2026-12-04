@@ -30,16 +30,17 @@
 //
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
 #include "RunActionMessenger.hh"
 
-#include "G4UserRunAction.hh"
 #include "G4Accumulable.hh"
-#include "globals.hh"
-#include <fstream>
 #include "G4AnalysisManager.hh"
+#include "G4UserRunAction.hh"
+#include "globals.hh"
+
+#include <fstream>
 
 class G4Run;
 
@@ -49,24 +50,23 @@ class G4Run;
 
 class RunAction : public G4UserRunAction
 {
-public:
+  public:
     RunAction();
     ~RunAction() override = default;
 
     void BeginOfRunAction(const G4Run*) override;
-    void   EndOfRunAction(const G4Run*) override;
-    G4Run* GenerateRun() override;  
+    void EndOfRunAction(const G4Run*) override;
+    G4Run* GenerateRun() override;
 
     void SetFileName(G4String);
-    
-private:
+
+  private:
     G4String fFileName = "output";
-    RunActionMessenger* fMessenger{nullptr};    
-    G4AnalysisManager* fAnalysisManager{nullptr};    
+    RunActionMessenger* fMessenger{nullptr};
+    G4AnalysisManager* fAnalysisManager{nullptr};
     G4bool fIsFileOpened = false;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

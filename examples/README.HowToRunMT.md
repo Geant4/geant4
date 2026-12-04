@@ -1,10 +1,10 @@
 \page README_HowToRunMT Tips how to run an example in multi-threading mode
 
-Only migrated examples or user applications can be run in multi-threading (MT) mode. 
-The instructions for migrating user applications can be found in Geant4 documentation guides 
+Only migrated examples or user applications can be run in multi-threading (MT) mode.
+The instructions for migrating user applications can be found in Geant4 documentation guides
 and a short howto is available here:
 
-https://twiki.cern.ch/twiki/bin/view/Geant4/QuickMigrationGuideForGeant4V10 
+https://twiki.cern.ch/twiki/bin/view/Geant4/QuickMigrationGuideForGeant4V10
 
 In this file, we give just useful tips for running already migrated examples
 (or user applications).
@@ -12,7 +12,7 @@ In this file, we give just useful tips for running already migrated examples
 ## Run example in multi-threading mode
 
 No special steps are needed to build an example in multi-threading (MT) mode.
-The examples which has been migrated to multi-threading will automatically 
+The examples which has been migrated to multi-threading will automatically
 run in MT when they are built against the Geant4 libraries built with MT mode
 activated, otherwise they will run in sequential mode.
 Not migrated examples will run in sequential mode even when built against
@@ -45,24 +45,24 @@ ways:
 /run/numberOfThreads 4
 ```
 
-- by setting the environment variable 
+- by setting the environment variable
 ```
-export G4FORCENUMBEROFTHREADS = 4  
+export G4FORCENUMBEROFTHREADS = 4
 or
 setenv G4FORCENUMBEROFTHREADS 4
 ```
 
-The environment variable value is forced and it cannot be changed from a code 
+The environment variable value is forced and it cannot be changed from a code
 call or a macro. A warning is issued in such situation.
 
 ## Output from threads
 
 In MT processing each worker produces its output and these messages are interlayed
-on the screen. The messeges from threads are preceded with a predefined string 
-G4WTi> where i is the thread number.  Users can change this default behaviour 
+on the screen. The messeges from threads are preceded with a predefined string
+G4WTi> where i is the thread number.  Users can change this default behaviour
 and choose
 
-- to limit the output from threads to one selected thread only: 
+- to limit the output from threads to one selected thread only:
 ```
 /control/cout/ignoreThreadsExcept 0
 ```

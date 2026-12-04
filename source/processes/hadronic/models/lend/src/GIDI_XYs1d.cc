@@ -161,6 +161,19 @@ XYs1d::XYs1d( XYs1d const &a_XYs1d ) :
 }
 
 /* *********************************************************************************************************//**
+ * Move constructor.
+ *
+ * @param a_XYs1d                   [in]    XYs1d to move from.
+ ***********************************************************************************************************/
+
+XYs1d::XYs1d( XYs1d &&a_XYs1d ) noexcept :
+        Function1dForm( std::move( a_XYs1d ) ),
+        m_ptwXY( a_XYs1d.m_ptwXY ) {
+
+    a_XYs1d.m_ptwXY = nullptr;
+}
+
+/* *********************************************************************************************************//**
  ***********************************************************************************************************/
 
 XYs1d::~XYs1d( ) {
@@ -183,6 +196,25 @@ XYs1d &XYs1d::operator=( XYs1d const &a_rhs ) {
         LUPI::StatusMessageReporting smr;
         m_ptwXY = ptwXY_clone2( smr.smr( ), a_rhs.ptwXY( ) );
         if( m_ptwXY == nullptr ) throw Exception( smr.constructMessage( "XYs1d::operator=", -1, true ) );
+    }
+
+    return( *this );
+}
+
+/* *********************************************************************************************************//**
+ * Move assignment operator. This method moves the members of *a_rhs* to *this*.
+ *
+ * @param a_rhs                     [in]    Instance whose members are moved to *this*.
+ ***********************************************************************************************************/
+
+XYs1d &XYs1d::operator=( XYs1d &&a_rhs ) noexcept {
+
+    if( this != &a_rhs ) {
+        Function1dForm::operator=( std::move( a_rhs ) );
+
+        ptwXY_free( m_ptwXY );
+        m_ptwXY = a_rhs.m_ptwXY;
+        a_rhs.m_ptwXY = nullptr;
     }
 
     return( *this );

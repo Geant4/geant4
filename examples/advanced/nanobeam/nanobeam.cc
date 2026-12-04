@@ -26,16 +26,15 @@
 // Please cite the following paper if you use this software
 // Nucl.Instrum.Meth.B260:20-27, 2007
 
-#include "G4Types.hh"
-#include "G4RunManagerFactory.hh"
-
-#include "G4UImanager.hh"
-
 #include "ActionInitialization.hh"
 #include "DetectorConstruction.hh"
 #include "PhysicsList.hh"
 
-int main(int argc,char** argv) 
+#include "G4RunManagerFactory.hh"
+#include "G4Types.hh"
+#include "G4UImanager.hh"
+
+int main(int argc, char** argv)
 {
   // Construct the default run manager
 
@@ -68,15 +67,15 @@ int main(int argc,char** argv)
 
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (argc==1)   // Define UI session for interactive mode.
+  if (argc == 1)  // Define UI session for interactive mode.
   {
     UImanager->ApplyCommand("/control/execute default.mac");
   }
-  else           // Batch mode
+  else  // Batch mode
   {
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
-    UImanager->ApplyCommand(command+fileName);
+    UImanager->ApplyCommand(command + fileName);
   }
 
   //

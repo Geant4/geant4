@@ -35,82 +35,75 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
  */
 
-#include <G4Step.hh>
-#include <G4Track.hh>
-#include <G4ParticleDefinition.hh>
-#include <G4VTouchable.hh>
-#include <G4NavigationHistory.hh>
-#include <G4AffineTransform.hh>
-#include <G4UnitsTable.hh>
-#include <G4RunManager.hh>
 #include "CexmcSteppingAction.hh"
+
+#include "CexmcCommon.hh"
+#include "CexmcIncidentParticleTrackInfo.hh"
 #include "CexmcPhysicsManager.hh"
 #include "CexmcSetup.hh"
-#include "CexmcIncidentParticleTrackInfo.hh"
-#include "CexmcCommon.hh"
 
+#include <G4AffineTransform.hh>
+#include <G4NavigationHistory.hh>
+#include <G4ParticleDefinition.hh>
+#include <G4RunManager.hh>
+#include <G4Step.hh>
+#include <G4Track.hh>
+#include <G4UnitsTable.hh>
+#include <G4VTouchable.hh>
 
-CexmcSteppingAction::CexmcSteppingAction(
-                                    CexmcPhysicsManager *  physicsManager_ ) :
-    physicsManager( physicsManager_ ), targetVolume( NULL )
+CexmcSteppingAction::CexmcSteppingAction(CexmcPhysicsManager* physicsManager_)
+  : physicsManager(physicsManager_), targetVolume(NULL)
 {
-    G4RunManager *      runManager( G4RunManager::GetRunManager() );
-    const CexmcSetup *  setup( static_cast< const CexmcSetup * >(
-                                runManager->GetUserDetectorConstruction() ) );
-    targetVolume = setup->GetVolume( CexmcSetup::Target );
+  G4RunManager* runManager(G4RunManager::GetRunManager());
+  const CexmcSetup* setup(
+    static_cast<const CexmcSetup*>(runManager->GetUserDetectorConstruction()));
+  targetVolume = setup->GetVolume(CexmcSetup::Target);
 }
 
-
-void  CexmcSteppingAction::UserSteppingAction( const G4Step *  step )
+void CexmcSteppingAction::UserSteppingAction(const G4Step* step)
 {
-    G4Track *         track( step->GetTrack() );
-    CexmcTrackInfo *  trackInfo( static_cast< CexmcTrackInfo * >(
-                                                track->GetUserInformation() ) );
+  G4Track* track(step->GetTrack());
+  CexmcTrackInfo* trackInfo(static_cast<CexmcTrackInfo*>(track->GetUserInformation()));
 
-    if ( ! trackInfo ||
-         trackInfo->GetTypeInfo() != CexmcIncidentParticleTrackType )
-        return;
+  if (!trackInfo || trackInfo->GetTypeInfo() != CexmcIncidentParticleTrackType) return;
 
-    CexmcIncidentParticleTrackInfo *  theTrackInfo(
-                static_cast< CexmcIncidentParticleTrackInfo * >( trackInfo ) );
+  CexmcIncidentParticleTrackInfo* theTrackInfo(
+    static_cast<CexmcIncidentParticleTrackInfo*>(trackInfo));
 
-    G4StepPoint *         postStepPoint( step->GetPostStepPoint() );
-    G4StepStatus          stepStatus( postStepPoint->GetStepStatus() );
-    const G4VTouchable *  touchable( postStepPoint->GetTouchable() );
-    G4VPhysicalVolume *   volume( touchable->GetVolume() );
+  G4StepPoint* postStepPoint(step->GetPostStepPoint());
+  G4StepStatus stepStatus(postStepPoint->GetStepStatus());
+  const G4VTouchable* touchable(postStepPoint->GetTouchable());
+  G4VPhysicalVolume* volume(touchable->GetVolume());
 
-    if ( volume && volume->GetLogicalVolume() == targetVolume )
+  if (volume && volume->GetLogicalVolume() == targetVolume)
+  {
+    if (!theTrackInfo->IsStudiedProcessActivated())
     {
-        if ( ! theTrackInfo->IsStudiedProcessActivated() )
-        {
-            physicsManager->ResampleTrackLengthInTarget( track, postStepPoint );
-            theTrackInfo->ActivateStudiedProcess();
-        }
-
-        if ( stepStatus != fGeomBoundary )
-        {
-            if ( theTrackInfo->NeedsTrackLengthResampling() )
-                physicsManager->ResampleTrackLengthInTarget(
-                                                        track, postStepPoint );
-            else
-                theTrackInfo->AddTrackLengthInTarget( step->GetStepLength() );
-        }
+      physicsManager->ResampleTrackLengthInTarget(track, postStepPoint);
+      theTrackInfo->ActivateStudiedProcess();
     }
 
-    G4StepPoint *  preStepPoint( step->GetPreStepPoint() );
-    touchable = preStepPoint->GetTouchable();
-    volume = touchable->GetVolume();
-
-    if ( volume && volume->GetLogicalVolume() == targetVolume )
+    if (stepStatus != fGeomBoundary)
     {
-        if ( stepStatus == fGeomBoundary )
-            theTrackInfo->ActivateStudiedProcess( false );
+      if (theTrackInfo->NeedsTrackLengthResampling())
+        physicsManager->ResampleTrackLengthInTarget(track, postStepPoint);
+      else
+        theTrackInfo->AddTrackLengthInTarget(step->GetStepLength());
     }
+  }
+
+  G4StepPoint* preStepPoint(step->GetPreStepPoint());
+  touchable = preStepPoint->GetTouchable();
+  volume = touchable->GetVolume();
+
+  if (volume && volume->GetLogicalVolume() == targetVolume)
+  {
+    if (stepStatus == fGeomBoundary) theTrackInfo->ActivateStudiedProcess(false);
+  }
 }
-

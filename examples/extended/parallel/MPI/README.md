@@ -10,7 +10,7 @@ Andrea Dotti (SLAC) / adotti@slac.stanford.edu
 
 About the interface
 ===================
-G4MPI is a native interface with MPI libraries. The directory contains 
+G4MPI is a native interface with MPI libraries. The directory contains
 a Geant4 UI library and a couple of parallelized examples.
 Using this interface, users applications can be parallelized with
 different MPI compliant libraries, such as OpenMPI, MPICH2 and so on.
@@ -20,7 +20,7 @@ System Requirements:
 
 ### MPI Library
 
-The MPI interface can work with MPI-compliant libraries, 
+The MPI interface can work with MPI-compliant libraries,
 such as Open MPI, MPICH, Intel MPI etc.
 
 For example, the information about Open MPI can be obtained from
@@ -32,10 +32,10 @@ G4mpi has been tested with the following MPI flavors:
  *   OpenMPI 5.0.2 and 4.1.4
  *   ~~MPICH 3.2~~
  *   ~~Intel MPI 5.0.1~~
- 
+
 ### CMake
 
-CMake is used to build <a href="./group__extended__parallel__MPI__libG4mpi.html"> G4MPI </a>library,
+CMake is used to build G4MPI library,
 that co-works with Geant4 build system.
 
 ### Optional (for exMPI02)
@@ -56,13 +56,13 @@ Follow these commands,
     > make
     > make install
 
-The cmake step will try to guess where MPI is installed, mpi executables should 
-be in PATH. You can specify CXX and CC environment variables to your specific 
+The cmake step will try to guess where MPI is installed, mpi executables should
+be in PATH. You can specify CXX and CC environment variables to your specific
 mpi wrappers if needed.
 
-The library and header files will be installed on the installation directory 
+The library and header files will be installed on the installation directory
 specified in CMAKE_INSTALL_PREFIX
-a CMake configuration file will also be installed 
+a CMake configuration file will also be installed
 (see examples on how to compile an application using G4mpi)
 
 How to use
@@ -81,10 +81,10 @@ int main(int argc,char** argv)
 {
   // At first, G4MPImanager/G4MPIsession should be created.
   G4MPImanager* g4MPI= new G4MPImanager(argc,argv);
-      
+
   // MPI session (G4MPIsession) instead of G4UIterminal
   G4MPIsession* session= g4MPI-> GetMPIsession();
-      
+
   // user application setting
   G4RunManager* runManager= new G4RunManager();
 
@@ -103,7 +103,7 @@ int main(int argc,char** argv)
 How to compile
 ---------------
 
-Using cmake, assuming G4mpi library is installed in path _g4mpi-path_ and 
+Using cmake, assuming G4mpi library is installed in path _g4mpi-path_ and
 Geant4 is installed in _g4-path_:
 
     > mkdir build
@@ -149,10 +149,10 @@ G4UI commands handling the G4MPI interface are placed in /mpi/.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Command directory path : /mpi/
-    
+
 Guidance :
 MPI control commands
-    
+
  Sub-directories :
  Commands :
    verbose *        Set verbose level.
@@ -184,8 +184,7 @@ For using ROOT libraries (exMPI02)
 
 - *ROOTSYS* : root path of the ROOT package
 
-\ref exMPI01
-------------
+## \ref ExampleexMPI01 "exMPI01"
 
 A simple application.
 
@@ -199,8 +198,7 @@ A simple application.
 - Particles are transported in a geometry without any scoring.
 - Learn how to parallelized your G4 session.
 
-\ref exMPI02 (ROOT application)
--------------------------------
+## \ref ExampleexMPI02 "exMPI02" (ROOT application)
 
 An example of dosimetry in a water phantom.
 Note: due to limited MT support in ROOT, in this example
@@ -219,27 +217,27 @@ Note: due to limited MT support in ROOT, in this example
 - Learn how to parallelized your applications.
 - Create a ROOT file containing histograms/trees in each node.
 
-\ref exMPI03 (merging of histograms via MPI)
---------------------------------------------
+## \ref ExampleexMPI03 "exMPI03" (merging of histograms via MPI)
+
 This example is the same as exMPI02 with the following
 differences:
 - It uses Geant4 analysis instead of ROOT for histogramming
 - It shows how to merge, using g4tools, histograms via MPI
   so that the entire statistics is accumulated in a single output file
-- It also shows how to merge G4Run objects from different ranks and 
+- It also shows how to merge G4Run objects from different ranks and
   how to merge scorers
 - MT is enabled.
 - Root output files from application run with `mpiexec -n 3`
   - dose-merged.root - merged histograms
   - dose-rank0,1,2 - histograms data collected on rank 0, 1,2 before merge
 
-\ref exMPI04 (merging of ntuples via MPI)
------------------------------------------
+## \ref ExampleexMPI04 "exMPI04" (merging of ntuples via MPI)
+
 This example is the same as exMPI03 with added ntuple.
 - It uses Geant4 analysis for histogramming and ntuples.
 - It shows how to merge, using g4tools, ntuples via MPI in sequential mode,
   so that the entire statistics is accumulated in a single output file.
-- If MT is enabled, the ntuples are merged from threads to 
+- If MT is enabled, the ntuples are merged from threads to
   files per ranks.
 - Combined MT + MPI merging is not yet supported.
 - Merging ntuples is actually supported only with Root output format.
@@ -255,4 +253,3 @@ This example is the same as exMPI03 with added ntuple.
     - dose-merged.root - merged histograms from ranks 0, 1, 2 and 3
     - dose-rank0,1,2,3.root -  histograms data collected on rank N before merge;
          ntuples merged on each rank N from rank threads
-

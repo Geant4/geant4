@@ -130,18 +130,22 @@ HepMCG4PythiaMessenger::~HepMCG4PythiaMessenger()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void HepMCG4PythiaMessenger::SetNewValue(G4UIcommand* command, G4String newValues)
 {
-  if (command == verbose) {  // /verbose ...
+  if (command == verbose)
+  {  // /verbose ...
     G4int level = verbose->GetNewIntValue(newValues);
     gen->SetVerboseLevel(level);
   }
-  else if (command == mpylist) {  // /mpylist ...
+  else if (command == mpylist)
+  {  // /mpylist ...
     G4int mlist = mpylist->GetNewIntValue(newValues);
     gen->SetPylist(mlist);
   }
-  else if (command == print) {  // /print ...
+  else if (command == print)
+  {  // /print ...
     gen->Print();
   }
-  else if (command == cpyinit) {  // /pyinit ...
+  else if (command == cpyinit)
+  {  // /pyinit ...
     const char* strvaluelist = newValues.c_str();
     std::istringstream is(strvaluelist);
     G4String sframe, sbeam, starget;
@@ -149,41 +153,50 @@ void HepMCG4PythiaMessenger::SetNewValue(G4UIcommand* command, G4String newValue
     is >> sframe >> sbeam >> starget >> dwin;
     gen->CallPyinit(sframe, sbeam, starget, dwin);
   }
-  else if (command == cpystat) {  // /pystat ...
+  else if (command == cpystat)
+  {  // /pystat ...
     G4int imod = cpystat->GetNewIntValue(newValues);
     gen->CallPystat(imod);
   }
-  else if (command == cpygive) {  // /pygive ...
+  else if (command == cpygive)
+  {  // /pygive ...
     G4String s = newValues;
     gen->CallPygive(s);
   }
-  else if (command == setUserParameters) {  // /setUserParameters ...
+  else if (command == setUserParameters)
+  {  // /setUserParameters ...
     gen->SetUserParameters();
   }
-  else if (command == setSeed) {  // /setSeed ...
+  else if (command == setSeed)
+  {  // /setSeed ...
     G4int iseed = setSeed->GetNewIntValue(newValues);
     gen->SetRandomSeed(iseed);
   }
-  else if (command == cpyrget) {  // /pyrget ...
+  else if (command == cpyrget)
+  {  // /pyrget ...
     const char* strvaluelist = newValues.c_str();
     std::istringstream is(strvaluelist);
     G4int lun, move;
     is >> lun >> move;
     gen->CallPyrget(lun, move);
   }
-  else if (command == cpyrset) {  // /pyrset ...
+  else if (command == cpyrset)
+  {  // /pyrset ...
     const char* strvaluelist = newValues.c_str();
     std::istringstream is(strvaluelist);
     G4int lun, move;
     is >> lun >> move;
     gen->CallPyrset(lun, move);
   }
-  else if (command == printRandomStatus) {  // /printRandomStatus ...
+  else if (command == printRandomStatus)
+  {  // /printRandomStatus ...
     G4String s = newValues;
-    if (newValues == "std::cout") {
+    if (newValues == "std::cout")
+    {
       gen->PrintRandomStatus();
     }
-    else {
+    else
+    {
       // to a file (overwrite mode)
       std::ofstream ofs;
       ofs.open(s.c_str(), std::ios::out);
@@ -199,10 +212,12 @@ void HepMCG4PythiaMessenger::SetNewValue(G4UIcommand* command, G4String newValue
 G4String HepMCG4PythiaMessenger::GetCurrentValue(G4UIcommand* command)
 {
   G4String cv;
-  if (command == verbose) {
+  if (command == verbose)
+  {
     cv = verbose->ConvertToString(gen->GetVerboseLevel());
   }
-  else if (command == mpylist) {
+  else if (command == mpylist)
+  {
     cv = verbose->ConvertToString(gen->GetPylist());
   }
   return cv;

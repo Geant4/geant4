@@ -94,12 +94,14 @@ void Par03Hit::Draw()
   if (!pVVisManager->FilterHit(*this)) return;
   // Do not draw empty hits
   if (fEdep < 0) return;
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Transform3D trans(fRot, fPos);
     G4VisAttributes attribs;
     // Create default dimensions
     G4Tubs solid("draw", 0, 1 * cm, 1 * cm, 0, 0.05 * CLHEP::pi);
-    if (fLogVol) {
+    if (fLogVol)
+    {
       const G4VisAttributes* pVA = fLogVol->GetVisAttributes();
       if (pVA) attribs = *pVA;
       // Cannot use directly fLogVol due to rho parametrisation (change of
@@ -126,7 +128,8 @@ const std::map<G4String, G4AttDef>* Par03Hit::GetAttDefs() const
 {
   G4bool isNew;
   std::map<G4String, G4AttDef>* store = G4AttDefStore::GetInstance("Par03Hit", isNew);
-  if (isNew) {
+  if (isNew)
+  {
     (*store)["HitType"] = G4AttDef("HitType", "Hit Type", "Physics", "", "G4String");
     (*store)["Energy"] =
       G4AttDef("Energy", "Energy Deposited", "Physics", "G4BestUnit", "G4double");

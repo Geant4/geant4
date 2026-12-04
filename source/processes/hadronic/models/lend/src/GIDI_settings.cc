@@ -25,6 +25,7 @@ namespace Transporting {
 Settings::Settings( std::string const &a_projectileID, DelayedNeutrons a_delayedNeutrons ) :
         m_projectileID( a_projectileID ),
         m_delayedNeutrons( a_delayedNeutrons ),
+        m_decayPositronium( true ),
         m_nuclearPlusCoulombInterferenceOnly( false ),
         m_throwOnError( true ),
         m_zeroDepositionIfAllProductsTracked( true ) {
@@ -140,7 +141,7 @@ MG::MG( std::string const &a_projectileID, Mode a_mode, DelayedNeutrons a_delaye
  ***********************************************************************************************************/
 
 Form const *MG::form( LUPI::StatusMessageReporting &a_smr, GIDI::Suite const &a_suite, Styles::TemperatureInfo const &a_temperatureInfo,
-                    std::string a_dataType, std::string const &a_label ) const {
+                    std::string const &a_dataType, std::string const &a_label ) const {
 
     std::string label;
 

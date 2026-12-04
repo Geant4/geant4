@@ -35,9 +35,9 @@
 // Revised: Evgueni Tcherniaev
 // --------------------------------------------------------------------
 
-#if !(defined(G4GEOM_USE_UELLIPTICALCONE) && defined(G4GEOM_USE_SYS_USOLIDS))
+#include "G4EllipticalCone.hh"
 
-#  include "G4EllipticalCone.hh"
+#if !defined(G4GEOM_USE_UELLIPTICALCONE)
 
 #  include "G4AffineTransform.hh"
 #  include "G4AutoLock.hh"
@@ -50,7 +50,6 @@
 
 namespace
 {
-G4Mutex polyhedronMutex = G4MUTEX_INITIALIZER;
 G4Mutex elconeMutex = G4MUTEX_INITIALIZER;
 }  // namespace
 
@@ -669,39 +668,19 @@ G4double G4EllipticalCone::DistanceToOut(const G4ThreeVector& p, const G4ThreeVe
   distMin = kInfinity;
   surface = kNoSurf;
 
-  if (v.z() < 0.0)
+  if (v.z() != 0.0)
   {
-    lambda = (-p.z() - zTopCut) / v.z();
-
-    if ((sqr((p.x() + lambda * v.x()) / xSemiAxis) + sqr((p.y() + lambda * v.y()) / ySemiAxis))
-        < sqr(zheight + zTopCut + halfCarTol))
-    {
-      distMin = std::fabs(lambda);
-
-      if (!calcNorm)
-      {
-        return distMin;
-      }
-    }
+    const G4double zcut = std::copysign(zTopCut, v.z());
+    lambda = (zcut - p.z()) / v.z();
     distMin = std::fabs(lambda);
     surface = kPlaneSurf;
-  }
 
-  if (v.z() > 0.0)
-  {
-    lambda = (zTopCut - p.z()) / v.z();
-
-    if ((sqr((p.x() + lambda * v.x()) / xSemiAxis) + sqr((p.y() + lambda * v.y()) / ySemiAxis))
-        < (sqr(zheight - zTopCut + halfCarTol)))
+    if (!calcNorm
+        && (sqr((p.x() + lambda * v.x()) / xSemiAxis) + sqr((p.y() + lambda * v.y()) / ySemiAxis))
+             < sqr(zheight - zcut + halfCarTol))
     {
-      distMin = std::fabs(lambda);
-      if (!calcNorm)
-      {
-        return distMin;
-      }
+      return distMin;
     }
-    distMin = std::fabs(lambda);
-    surface = kPlaneSurf;
   }
 
   // if we are here then it either intersects or grazes the
@@ -993,17 +972,16 @@ G4Polyhedron* G4EllipticalCone::CreatePolyhedron() const
 
 G4Polyhedron* G4EllipticalCone::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if ((fpPolyhedron == nullptr) || fRebuildPolyhedron
       || (fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
           != fpPolyhedron->GetNumberOfRotationSteps()))
   {
-    G4AutoLock l(&polyhedronMutex);
     delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
-    l.unlock();
   }
   return fpPolyhedron;
 }
 
-#endif  // !defined(G4GEOM_USE_UELLIPTICALCONE) || !defined(G4GEOM_USE_SYS_USOLIDS)
+#endif  // !defined(G4GEOM_USE_UELLIPTICALCONE)

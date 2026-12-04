@@ -74,7 +74,8 @@ WLSTrajectory::WLSTrajectory(WLSTrajectory& right) : G4VTrajectory()
   fInitialMomentum = right.fInitialMomentum;
   fpPointsContainer = new WLSTrajectoryPointContainer();
 
-  for (size_t i = 0; i < right.fpPointsContainer->size(); ++i) {
+  for (size_t i = 0; i < right.fpPointsContainer->size(); ++i)
+  {
     auto rightPoint = (WLSTrajectoryPoint*)((*(right.fpPointsContainer))[i]);
     fpPointsContainer->push_back(new WLSTrajectoryPoint(*rightPoint));
   }
@@ -84,7 +85,8 @@ WLSTrajectory::WLSTrajectory(WLSTrajectory& right) : G4VTrajectory()
 
 WLSTrajectory::~WLSTrajectory()
 {
-  for (size_t i = 0; i < fpPointsContainer->size(); ++i) {
+  for (size_t i = 0; i < fpPointsContainer->size(); ++i)
+  {
     delete (*fpPointsContainer)[i];
   }
   fpPointsContainer->clear();
@@ -123,7 +125,8 @@ void WLSTrajectory::MergeTrajectory(G4VTrajectory* secondTrajectory)
   auto second = (WLSTrajectory*)secondTrajectory;
   G4int ent = second->GetPointEntries();
   // initial point of the second trajectory should not be merged
-  for (G4int i = 1; i < ent; ++i) {
+  for (G4int i = 1; i < ent; ++i)
+  {
     fpPointsContainer->push_back((*(second->fpPointsContainer))[i]);
   }
   delete (*second->fpPointsContainer)[0];
@@ -137,7 +140,8 @@ const std::map<G4String, G4AttDef>* WLSTrajectory::GetAttDefs() const
   G4bool isNew;
   std::map<G4String, G4AttDef>* store = G4AttDefStore::GetInstance("Trajectory", isNew);
 
-  if (isNew) {
+  if (isNew)
+  {
     G4String ID("ID");
     (*store)[ID] = G4AttDef(ID, "Track ID", "Bookkeeping", "", "G4int");
 

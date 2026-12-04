@@ -38,8 +38,8 @@
 ////////////////////////////////////////////////////////////////////////
 //
 
-#ifndef EventActionMessenger_h
-#define EventActionMessenger_h 1
+#ifndef EVENTACTIONMESSENGER_H
+#define EVENTACTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

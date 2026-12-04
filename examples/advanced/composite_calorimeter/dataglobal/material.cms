@@ -75,192 +75,192 @@
 *DO  GMIX   0 -U -A4CW -c1/50      #.          GMIX
   #. list of mixtures
 "Boron"                  2     2.34           #. comp.no. dens   GMIX
-          "Bor 10"             -.20           #. Atomic proportions 
+          "Bor 10"             -.20           #. Atomic proportions
           "Bor 11"             -.80
 "B_2 O_3"                2     2.34           #. comp.no. dens   GMIX
-          "Boron"             -2.             #. Atomic proportions 
-          "Oxygen"            -3.  
+          "Boron"             -2.             #. Atomic proportions
+          "Oxygen"            -3.
 "Al_2 O_3"               2    -1.0            #. comp.no. dens   GMIX
-          "Aluminium"         -2.0            #. Atomic proportions 
-          "Oxygen"            -3.0 
+          "Aluminium"         -2.0            #. Atomic proportions
+          "Oxygen"            -3.0
 "Fe_2 O_3"               2    -1.0            #. comp.no. dens   GMIX
-          "Iron"              -2.0            #. Atomic proportions 
-          "Oxygen"            -3.0 
+          "Iron"              -2.0            #. Atomic proportions
+          "Oxygen"            -3.0
 "S_2 O_3"                2    -1.0            #. comp.no. dens   GMIX
-          "Sulfur"            -2.0            #. Atomic proportions 
-          "Oxygen"            -3.0 
+          "Sulfur"            -2.0            #. Atomic proportions
+          "Oxygen"            -3.0
 "Barium sulfate"         3    -1.0            #. comp.no. dens   GMIX
-          "Barium"            -1.0            #. Atomic proportions 
-          "Sulfur"            -1.0 
-          "Oxygen"            -4.0 
+          "Barium"            -1.0            #. Atomic proportions
+          "Sulfur"            -1.0
+          "Oxygen"            -4.0
 "Ni_2 O_3"               2    -1.0            #. comp.no. dens   GMIX
-          "Nickel"            -2.0            #. Atomic proportions 
-          "Oxygen"            -3.0 
+          "Nickel"            -2.0            #. Atomic proportions
+          "Oxygen"            -3.0
 "C O_2"                  2    1.8182E-3       #. comp.no. dens   GMIX
-          "Carbon"            -1.0            #. Atomic proportions 
-          "Oxygen"            -2.0 
+          "Carbon"            -1.0            #. Atomic proportions
+          "Oxygen"            -2.0
 "Ti_2 O_3"               2     4.6            #.
           "Titanium"          -2.0
           "Oxygen"            -3.0
 "C F_4"                  2    3.7037E-3       #. comp.no. dens   GMIX
-          "Carbon"            -1.0            #. Atomic proportions 
-          "Fluorine"          -4.0 
+          "Carbon"            -1.0            #. Atomic proportions
+          "Fluorine"          -4.0
 "Si O_2"                 2     2.64           #. comp.no. dens   GMIX
-          "Silicon"           -1.0            #. Atomic proportions 
-          "Oxygen"            -2.0 
+          "Silicon"           -1.0            #. Atomic proportions
+          "Oxygen"            -2.0
 "Quartz"                 2     2.64           #. comp.no. dens   GMIX
-          "Silicon"           -1.0            #. Atomic proportions 
-          "Oxygen"            -2.0 
+          "Silicon"           -1.0            #. Atomic proportions
+          "Oxygen"            -2.0
 "QuartzFibers"           1     2.64           #. comp.no. dens   GMIX
-          "Quartz"            -1.0 
+          "Quartz"            -1.0
 "Doped Quartz"           3     2.5            #. comp.no dens
-          "Silicon"           -1.0000         #. Atomic proportions 
+          "Silicon"           -1.0000         #. Atomic proportions
           "Oxygen"            -2.0000
           "Fluorine"          -2.0000
 "PhotoCathode"           1     1.87
           "Cesium"            -1.0
 "Ca O"                   2    -1.0            #. comp.no. dens   GMIX
-          "Calcium"           -1.0            #. Atomic proportions 
-          "Oxygen"            -1.0 
+          "Calcium"           -1.0            #. Atomic proportions
+          "Oxygen"            -1.0
 "Mg O"                   2    -1.0            #. comp.no. dens   GMIX
-          "Magnesium"         -1.0            #. Atomic proportions 
-          "Oxygen"            -1.0 
+          "Magnesium"         -1.0            #. Atomic proportions
+          "Oxygen"            -1.0
 "Mn O"                   2    -1.0            #. comp.no. dens   GMIX
-          "Manganese"         -1.0            #. Atomic proportions 
-          "Oxygen"            -1.0 
+          "Manganese"         -1.0            #. Atomic proportions
+          "Oxygen"            -1.0
 "Ba O"                   2    -1.0            #. comp.no. dens   GMIX
-          "Barium"            -1.0            #. Atomic proportions 
-          "Oxygen"            -1.0 
+          "Barium"            -1.0            #. Atomic proportions
+          "Oxygen"            -1.0
 "Na_2 O"                 2    -1.0            #. comp.no. dens   GMIX
-          "Sodium"            -2.0            #. Atomic proportions 
-          "Oxygen"            -1.0 
+          "Sodium"            -2.0            #. Atomic proportions
+          "Oxygen"            -1.0
 "K_2 O"                  2    -1.0            #. comp.no. dens   GMIX
-          "Potassium"         -2.0            #. Atomic proportions 
-          "Oxygen"            -1.0 
+          "Potassium"         -2.0            #. Atomic proportions
+          "Oxygen"            -1.0
 "Water"                  2     1.0            #. comp.no. dens   GMIX
-          "Hydrogen"          -2.0            #. Atomic proportions 
-          "Oxygen"            -1.0 
+          "Hydrogen"          -2.0            #. Atomic proportions
+          "Oxygen"            -1.0
 "Air"                    4    1.214e-3        #. Huhtinen, Air 18 degr.C and 58% humidity
           "Nitrogen"         74.94            #. Weight fraction
           "Oxygen"           23.69            #. Weight fraction
           "Argon"             1.29            #. Weight fraction
           "Hydrogen"          0.08            #. Weight fraction
 "Wood"                   2     0.5            #. comp.no. dens   GMIX
-          "Hydrogen"          -21.            #. Atomic proportions 
-          "Oxygen"            -10. 
+          "Hydrogen"          -21.            #. Atomic proportions
+          "Oxygen"            -10.
 "Gas"                    3    0.19573E-2      #. comp.no. dens   GMIX
-          "Carbon"           -0.52            #. Atomic proportions 
-          "Oxygen"           -0.40 
-          "Hydrogen"         -0.08 
+          "Carbon"           -0.52            #. Atomic proportions
+          "Oxygen"           -0.40
+          "Hydrogen"         -0.08
 "Freon-12"               3    0.493E-2        #. comp.no. dens   GMIX
-          "Carbon"            -1.0            #. Atomic proportions 
-          "Chlorine"          -2.0 
-          "Fluorine"          -2.0 
+          "Carbon"            -1.0            #. Atomic proportions
+          "Chlorine"          -2.0
+          "Fluorine"          -2.0
 "RPC Gas"                3    1.8768520E-3    #. comp.no. dens   GMIX
-          "Argon"            -0.02            #. Atomic proportions 
-          "Freon-12"         -0.02 
-          "C O_2"            -0.96 
+          "Argon"            -0.02            #. Atomic proportions
+          "Freon-12"         -0.02
+          "C O_2"            -0.96
 "Kapton"                 3     1.11           #. comp.no. dens   GMIX
-          "Carbon"            -5.0            #. Atomic proportions 
-          "Hydrogen"          -8.0 
-          "Oxygen"            -2.0 
+          "Carbon"            -5.0            #. Atomic proportions
+          "Hydrogen"          -8.0
+          "Oxygen"            -2.0
 "StainlessSteel"         5    8.02            #. AISI Cr-Ni steel,default is type 304
           "Iron"              69.96           #. Weight fractions SDC definition
-          "Carbon"             0.04 
-          "Manganese"          1.00 
-          "Chromium"          19.00 
-          "Nickel"            10.00 
+          "Carbon"             0.04
+          "Manganese"          1.00
+          "Chromium"          19.00
+          "Nickel"            10.00
 "Methane"                2    0.71700E-3      #. comp.no. dens   GMIX
-          "Carbon"            -1.0            #. Atomic proportions 
-          "Hydrogen"          -4.0 
+          "Carbon"            -1.0            #. Atomic proportions
+          "Hydrogen"          -4.0
 "Ethane"                 2   1.35600E-3       #. comp.no. dens   GMIX
-          "Carbon"            -2.0            #. Atomic proportions 
-          "Hydrogen"          -6.0 
+          "Carbon"            -2.0            #. Atomic proportions
+          "Hydrogen"          -6.0
 "Carbon fibre str."      3     1.69           #. comp.no. dens   GMIX
-          "Carbon"            -10.            #. Atomic proportions 
-          "Hydrogen"          -6.0 
-          "Oxygen"            -1.0 
+          "Carbon"            -10.            #. Atomic proportions
+          "Hydrogen"          -6.0
+          "Oxygen"            -1.0
      #. ECAL Carbon fiber mixture parameters from  Jean-Pierre VIALLE
 "Carbon fib.str."        2     1.45               #. comp.no. dens   GMIX
-          "Carbon"            -2.0                #. Atomic proportions 
-          "Hydrogen"             -13.0 
+          "Carbon"            -2.0                #. Atomic proportions
+          "Hydrogen"             -13.0
 "Rohacell"                   1    0.7             #. comp.no. dens   GMIX
           "Carbon fibre str."     -1.0
 "Foam"                       2    0.10            #. comp.no. dens   GMIX
-          "Carbon"                -1.0            #. Atomic proportions 
-          "Hydrogen"              -2.0 
+          "Carbon"                -1.0            #. Atomic proportions
+          "Hydrogen"              -2.0
 "Al support"                 1    0.254           #. comp.no. dens   GMIX
-          "Aluminium"             -1.0            #. Atomic proportions 
+          "Aluminium"             -1.0            #. Atomic proportions
 "Insulation"                 6     1.69           #. comp.no. dens   GMIX
-          "Helium"               -0.250E-1        #. Atomic proportions 
+          "Helium"               -0.250E-1        #. Atomic proportions
           "Carbon"               -0.450E-1
           "Hydrogen"             -0.360E-1
           "Oxygen"               -0.180E-1
           "Aluminium"            -0.500E-1
-          "Iron"                 -0.18 
+          "Iron"                 -0.18
 "Epoxy"                      3     1.3            #. comp.no. dens   GMIX
-          "Carbon"                -15.            #. Atomic proportions 
-          "Hydrogen"              -44. 
-          "Oxygen"                -7.0 
+          "Carbon"                -15.            #. Atomic proportions
+          "Hydrogen"              -44.
+          "Oxygen"                -7.0
 "Al-MMC"                     1     1.84           #. comp.no. dens   GMIX
-          "Aluminium"             -1.0            #. Atomic proportion 
+          "Aluminium"             -1.0            #. Atomic proportion
 "Mg-MMC"                     1     1.52           #. comp.no. dens   GMIX
-          "Magnesium"             -1.0            #. Atomic proportion 
+          "Magnesium"             -1.0            #. Atomic proportion
 "Polystyrene"                2     1.032          #. comp.no  dens
           "Carbon"               -19.000         #. Atomic proportions
           "Hydrogen"              -21.000
 "Scintillator"               1     1.0320         #. comp.no. dens   GMIX
-          "Polystyrene"           -1.0 
+          "Polystyrene"           -1.0
 "NEMA G10 plate"             3     1.7      #. from rho=1.7=>1.57 for X_0=19.4
-          "Si O_2"               -0.773           #. Atomic proportions 
+          "Si O_2"               -0.773           #. Atomic proportions
           "Epoxy"                -0.147
           "Chlorine"             -0.080
 "Polyethylene"               2     0.95
-          "Carbon"                -1.0            #. Atomic proportions 
-          "Hydrogen"              -2.0 
+          "Carbon"                -1.0            #. Atomic proportions
+          "Hydrogen"              -2.0
 "DropsPolyethylene"          1     0.45
-          "Polyethylene"          -1.0            #. Atomic proportion 
+          "Polyethylene"          -1.0            #. Atomic proportion
 "Noryl"                      1     1.0            #. should be checked
           "Polyethylene"         -1.00000
 "Polymer Concrete"           2     0.45     #. from rho=1.7=>1.57 for X_0=19.4
-          "Si O_2"               -0.853           #. Atomic proportions 
+          "Si O_2"               -0.853           #. Atomic proportions
           "Epoxy"                -0.147
 "FrontEnd Electronics"      -3    -1.0            #. comp.no.  dens     GMIX
-          "Air"                  -0.750           #. Volume fractions 
-          "Silicon"              -0.200 
-          "Lead"                 -0.050 
+          "Air"                  -0.750           #. Volume fractions
+          "Silicon"              -0.200
+          "Lead"                 -0.050
 "Plexiglas"                  3     1.18           #. comp.no. dens   GMIX
-          "Hydrogen"              -8.0            #. Atomic proportions 
-          "Carbon"                -5.0 
-          "Oxygen"                -2.0 
+          "Hydrogen"              -8.0            #. Atomic proportions
+          "Carbon"                -5.0
+          "Oxygen"                -2.0
 "Ar CO_2 gas 50:50"          2    -1.0            #. comp.no. dens   GMIX
-          "Argon"                 -1.0            #. Atomic proportions 
-          "C O_2"                 -1.0 
+          "Argon"                 -1.0            #. Atomic proportions
+          "C O_2"                 -1.0
 "CF_4 CO_2 50:50"            2    -1.0            #. comp.no. dens   GMIX
-          "C F_4"                 -0.5            #. Atomic proportions 
-          "C O_2"                 -0.5 
+          "C F_4"                 -0.5            #. Atomic proportions
+          "C O_2"                 -0.5
 "Argon CF_4 CO_2"           -3    -1.0            #. comp.no. dens   GMIX
-          "Argon"                 -0.3            #. Atomic proportions 
-          "C F_4"                 -0.2 
-          "C O_2"                 -0.5 
+          "Argon"                 -0.3            #. Atomic proportions
+          "C F_4"                 -0.2
+          "C O_2"                 -0.5
 "Argon 50% CF_4 CO_2"        3    -1.0            #. comp.no. dens   GMIX
-          "Argon"                 -0.5            #. Atomic proportions 
-          "C F_4"                 -0.2 
-          "C O_2"                 -0.3 
+          "Argon"                 -0.5            #. Atomic proportions
+          "C F_4"                 -0.2
+          "C O_2"                 -0.3
 "Isobutane"                  2    0.267E-2        #. comp.no. dens   GMIX
-          "Carbon"                -4.0            #. Atomic proportions 
-          "Hydrogen"              -10. 
+          "Carbon"                -4.0            #. Atomic proportions
+          "Hydrogen"              -10.
 "80% Argon + 20% CO_2"       2    -1.0            #. comp.no. dens   GMIX
-          "Argon"                 -0.8            #. Atomic proportions 
-          "C O_2"                 -0.2 
+          "Argon"                 -0.8            #. Atomic proportions
+          "C O_2"                 -0.2
 "DTBX gas"                   2    0.0018194
           "Argon"                 -5.4800
           "C O_2"                -94.5200
 "Honeycomb"                  1    0.28            #. comp.no. dens   GMIX
-          "Aluminium"            -1.0             #. Atomic proportions 
+          "Aluminium"            -1.0             #. Atomic proportions
 "Aluminium honeycomb"       -2   -1.0             #. 0.050
-          "Aluminium"            -1.850           #. Volume fractions 
-          "Air"                 -98.150 
+          "Aluminium"            -1.850           #. Volume fractions
+          "Air"                 -98.150
 "Glass"                      3    2.23        #. Borisilcate glass (Pyrex)
           "Si O_2"               -0.800       #. Atomic fraction
           "B_2 O_3"              -0.120       #. Atomic fraction
@@ -282,91 +282,91 @@
           "Iron"               1.4            #. Weight fraction
 #. *DO  GMIX   0 -U -A4CW -c1/50      #.          GMIX
  #.
- #.  John Rutherfoord: REPORT ON THE FIRST GEM NOBLE LIQUID MONITORING 
+ #.  John Rutherfoord: REPORT ON THE FIRST GEM NOBLE LIQUID MONITORING
  #.  WORKING GROUP MEETING 6/18/93
  #.                         LAr (89K)       LKr (123K)
  #.  rho (density)           1.38 g/cm^3      2.39 g/cm^3
  #.  (1/rho)d(rho)/dT        0.458%/K         0.324%/K
  #.  (1/rho)d(rho)/dP        0.03%/bar        0.02%/bar
 "Liquid Argon"               1     1.39           #. comp.no. dens   GMIX
-          "Argon"                 -1.0            #. Atomic proportions 
+          "Argon"                 -1.0            #. Atomic proportions
 "Liquid Ar Detector"         1     1.39           #. comp.no. dens   GMIX
-          "Argon"                 -1.0            #. Atomic proportions 
+          "Argon"                 -1.0            #. Atomic proportions
 "Liquid Krypton"             1     2.39           #. comp.no. dens   GMIX
-          "Krypton"               -1.0            #. Atomic proportions 
+          "Krypton"               -1.0            #. Atomic proportions
 "Liquid Kr Detector"         1     2.39           #. comp.no. dens   GMIX
-          "Krypton"               -1.0            #. Atomic proportions 
+          "Krypton"               -1.0            #. Atomic proportions
 "Bakelite"                   3     1.3            #. comp.no. dens   GMIX
-          "Hydrogen"              -8.0            #. Atomic proportions 
-          "Carbon"                -7.0 
-          "Oxygen"                -1.0 
+          "Hydrogen"              -8.0            #. Atomic proportions
+          "Carbon"                -7.0
+          "Oxygen"                -1.0
 "Borated Polyethyl."         5     0.95       #. 5%-borated polyethylene (BPE)
           "Hydrogen"               11.6       #. C.R.Wuest  SSCL-GEM TN 92-172.
           "Carbon"                 61.2       #.  composition of "Reactor Experiments, Inc."
           "Bor 11"                  4.0       #. Weight fraction               GMIX
           "Bor 10"                  1.0       #. Weight fraction               GMIX
           "Oxygen"                 22.2       #. Weight fraction               GMIX
-"Lithium Polyethyl."         4     0.95       #. 
+"Lithium Polyethyl."         4     0.95       #.
           "Hydrogen"               11.3       #.
           "Carbon"                 59.6       #.
           "Lithium"                 7.5       #. Weight fraction     GMIX
           "Oxygen"                 21.6       #. Weight fraction     GMIX
 "Lucite"                     3     1.16           #. comp.no. dens   GMIX
-          "Carbon"                -5.0            #. Atomic proportions 
-          "Hydrogen"              -8.0 
-          "Oxygen"                -2.0 
+          "Carbon"                -5.0            #. Atomic proportions
+          "Hydrogen"              -8.0
+          "Oxygen"                -2.0
 "Mylar"                      3     1.39           #. comp.no. dens   GMIX
-          "Carbon"                -5.0            #. Atomic proportions 
-          "Hydrogen"              -4.0 
-          "Oxygen"                -2.0 
+          "Carbon"                -5.0            #. Atomic proportions
+          "Hydrogen"              -4.0
+          "Oxygen"                -2.0
 "Aluminized Mylar"          -2    -1.0            #. comp.no. dens   GMIX
-          "Mylar"                 -5.0            #. Atomic proportions 
+          "Mylar"                 -5.0            #. Atomic proportions
           "Aluminium"             -1.0000
 "Hexel for CSC"              3     0.1650         #. comp.no. dens   GMIX
                                                   #. 2cm Hexel+G10+2*17mkm Cu
-          "Copper"               -0.00170         #. Atomic proportions 
-          "NEMA G10 plate"       -1.   
-          "Epoxy"                -1.10 
+          "Copper"               -0.00170         #. Atomic proportions
+          "NEMA G10 plate"       -1.
+          "Epoxy"                -1.10
 "Transmission line"          1     1.5            #. comp.no. dens   GMIX
-          "Si O_2"                -1.0            #. Atomic proportion 
+          "Si O_2"                -1.0            #. Atomic proportion
 "Quartz support"             1     2.64           #. comp.no. dens   GMIX
-          "Si O_2"                -1.0            #. Atomic proportion 
+          "Si O_2"                -1.0            #. Atomic proportion
 "Super Conductor"           -4   -1.0             #. comp.no. dens   GMIX
-          "Copper"               -0.45            #. Atomic proportions 
+          "Copper"               -0.45            #. Atomic proportions
           "Niobium"              -0.450E-1
           "Titanium"             -0.105
-          "Helium"               -0.40 
+          "Helium"               -0.40
 "Magnet Conductor"           6     3.1570         #. comp.no. dens   GMIX
-          "Copper"               -0.458E-1        #. Atomic proportions 
+          "Copper"               -0.458E-1        #. Atomic proportions
           "Niobium"              -0.460E-2
           "Titanium"             -0.107E-1
           "Helium"               -0.407E-1
           "Aluminium"            -0.84110
           "Iron"                 -0.572E-1
 "Graphite Epoxy suprt"       3     1.3830         #. comp.no. dens   GMIX
-          "Carbon"                -18.450         #. Atomic proportions 
-          "Hydrogen"              -20. 
-          "Oxygen"                -2.0 
+          "Carbon"                -18.450         #. Atomic proportions
+          "Hydrogen"              -20.
+          "Oxygen"                -2.0
 "Graph.Epoxy Sup."           3    0.13830         #. comp.no. dens   GMIX
-          "Carbon"                -18.450         #. Atomic proportions 
-          "Hydrogen"              -20. 
-          "Oxygen"                -2.0 
+          "Carbon"                -18.450         #. Atomic proportions
+          "Hydrogen"              -20.
+          "Oxygen"                -2.0
 "CO2Ar Freon"                5    0.204E-2        #. comp.no. dens   GMIX
-          "Argon"                -0.200E-1        #. Atomic proportions 
-          "Carbon"               -0.98 
+          "Argon"                -0.200E-1        #. Atomic proportions
+          "Carbon"               -0.98
           "Chlorine"             -0.400E-1
           "Fluorine"             -0.400E-1
           "Oxygen"                -1.98
 "Marble"                     2     2.35           #. comp.no. dens   GMIX
-          "Si O_2"                -.95            #. Atomic proportions 
-          "Water"                 -.05 
+          "Si O_2"                -.95            #. Atomic proportions
+          "Water"                 -.05
 "CSC Electronics"           -2    -1.0            #. comp.no.   dens GMIX
-          "FrontEnd Electronics" -10.0            #. Volume fractions 
-          "Aluminium"            -1.50  
+          "FrontEnd Electronics" -10.0            #. Volume fractions
+          "Aluminium"            -1.50
 "Nomex for CSC"              1     0.0289         #. comp.no. dens   GMIX
-          "Lucite"               -1.              #. Atomic proportion 
+          "Lucite"               -1.              #. Atomic proportion
 "NEMA FR4 plate"             4     1.025   #. from rho=1.7=>1.025 for X_0=19.4
-          "Si O_2"               -0.613           #. Atomic proportions 
+          "Si O_2"               -0.613           #. Atomic proportions
           "Epoxy"                -0.147
           "Bromine"              -0.080
           "Oxygen"               -0.160
@@ -374,7 +374,7 @@
           "Quartz"               -0.50
           "Air"                  -0.50
 "Polycarbonate"              1     0.0070         #. comp.no. dens   GMIX
-          "Lucite"               -1.              #. Atomic proportions 
+          "Lucite"               -1.              #. Atomic proportions
 #. *DO  GMIX   0 -U -A4CW -c1/50                     #.          GMIX
 "Kr/Pb mixture for EM"      -6   -1.0         #. comp.no.             dens     GMIX
           "Liquid Krypton"       -0.20        #. Volume fraction
@@ -451,15 +451,15 @@
           "Copper"                -0.9330     #. Volume fraction
 #. *DO  GMIX   0 -U -A4CW -c1/50      #.          GMIX
 "AQBB borated concre"        6     2.1350         #. comp.no. dens   GMIX
-          "Fe_2 O_3"              -1.660          #. Atomic proportions 
+          "Fe_2 O_3"              -1.660          #. Atomic proportions
           "Al_2 O_3"             -21.810
           "Si O_2"               -10.550
-          "Ca O"                 -28.8 
-          "B_2 O_3"               -7.  
+          "Ca O"                 -28.8
+          "B_2 O_3"               -7.
           "Water"                -30.190
 "BET2a concrete +Poly"       7     1.7            #. comp.no. dens   GMIX
           "Polystyrene"          -55.870
-          "Si O_2"                -5.750          #. Atomic proportions 
+          "Si O_2"                -5.750          #. Atomic proportions
           "Ca O"                 -14.850
           "Al_2 O_3"             -12.550
           "Fe_2 O_3"              -0.870
@@ -467,14 +467,14 @@
           "Water"                 -6.560
 "BET2b concrete +Poly"       7     1.35           #. comp.no. dens   GMIX
           "Polystyrene"          -81.420
-          "Si O_2"                -2.430          #. Atomic proportions 
+          "Si O_2"                -2.430          #. Atomic proportions
           "Ca O"                  -6.180
           "Al_2 O_3"              -5.230
           "Fe_2 O_3"              -0.340
           "B_2 O_3"               -1.540
           "Water"                 -2.850
 "Standard Serpentine"        9     2.302          #. comp.no. dens   GMIX#
-          "Water"                -25.31           #. Atomic proportions 
+          "Water"                -25.31           #. Atomic proportions
           "Si O_2"               -61.23
           "Al_2 O_3"              -5.36
           "Fe_2 O_3"              -1.07
@@ -484,7 +484,7 @@
           "Na_2 O"                -1.79
           "K_2 O"                 -0.85
 "Serpentine 2"               9     2.01           #. comp.no. dens   GMIX#
-          "Water"                -37.25           #. Atomic proportions 
+          "Water"                -37.25           #. Atomic proportions
           "Si O_2"               -34.93
           "Al_2 O_3"              -2.32
           "Fe_2 O_3"              -2.17
@@ -494,24 +494,24 @@
           "K_2 O"                 -0.24
           "Ni_2 O_3"              -0.07
 "Serpentine - Iron"          9    3.765           #. comp.no. dens   GMIX#
-          "Water"                -21.66           #. Atomic proportions 
+          "Water"                -21.66           #. Atomic proportions
           "Si O_2"               -19.43
           "Al_2 O_3"              -1.62
           "S_2 O_3"               -0.18
           "Fe_2 O_3"              -1.91
           "Ca O"                  -5.95
-          "Mg O"                 -17.  
+          "Mg O"                 -17.
           "C O_2"                 -0.62
           "Iron"                 -31.62
 "Limonite"                   6     2.96           #. comp.no. dens   GMIX#
-          "Water"                -41.66           #. Atomic proportions 
+          "Water"                -41.66           #. Atomic proportions
           "Si O_2"                -3.84
           "Al_2 O_3"              -1.30
           "Fe_2 O_3"             -44.03
           "Ca O"                  -7.58
           "Mg O"                  -0.33
 "Magetite"                   7     3.12           #. comp.no. dens   GMIX#
-          "Water"                -32.98           #. Atomic proportions 
+          "Water"                -32.98           #. Atomic proportions
           "Oxygen"                -1.47
           "Si O_2"                -4.02
           "Al_2 O_3"              -1.44
@@ -519,11 +519,11 @@
           "Ca O"                  -7.85
           "Mg O"                  -0.36
 "Limonite magetite"          6     3.41           #. comp.no. dens   GMIX#
-          "Water"                -25.31           #. Atomic proportions 
+          "Water"                -25.31           #. Atomic proportions
           "Si O_2"                -4.15
           "Al_2 O_3"              -1.35
           "Fe_2 O_3"             -60.79
-          "Ca O"                  -8.  
+          "Ca O"                  -8.
           "Mg O"                  -0.40
 "Limonite Iron"              8     4.16       #. comp.no.             dens     GMIX#
           "Water"                -23.94       #. Atomic fraction
@@ -535,9 +535,9 @@
           "Mn O"                  -0.12       #. Atomic fraction
           "Iron"                 -42.27       #. Atomic fraction
 "Barite"                     8     3.20           #. comp.no. dens   GMIX#
-          "Water"                -28.07           #. Atomic proportions 
+          "Water"                -28.07           #. Atomic proportions
           "Si O_2"                -2.88
-          "Al_2 O_3"              -1.  
+          "Al_2 O_3"              -1.
           "Fe_2 O_3"              -5.55
           "Ca O"                  -6.46
           "Mg O"                  -0.22
@@ -580,19 +580,19 @@
           "Barium sulfate"       -40.64       #. Atomic fraction
 #. *DO  GMIX   0 -U -A4CW -c1/50      #.Title created on 941013 at 0034            GMIX
 "MagnetiteBoron"            9     3.637           #. comp.no.    dens     GMIX#
-          "Hydrogen"              0.70            #. Weight fractions 
-          "Bor 10"                0.26  
-          "Bor 11"                1.04  
-          "Oxygen"               35.00  
-          "Sodium"                1.30  
-          "Aluminium"             2.00  
-          "Silicon"               2.00  
-          "Calcium"               2.70  
-          "Iron"                 55.00  
+          "Hydrogen"              0.70            #. Weight fractions
+          "Bor 10"                0.26
+          "Bor 11"                1.04
+          "Oxygen"               35.00
+          "Sodium"                1.30
+          "Aluminium"             2.00
+          "Silicon"               2.00
+          "Calcium"               2.70
+          "Iron"                 55.00
 "MagnetiteConc"             9     3.65            #. comp.no.    dens     GMIX#
           "Hydrogen"              0.35            #. Weight fractions
-          "Bor 10"                0.26  
-          "Bor 11"                1.04  
+          "Bor 10"                0.26
+          "Bor 11"                1.04
           "Oxygen"               35.12
           "Sodium"                1.31
           "Aluminium"             2.01
@@ -611,11 +611,11 @@
           "Iron"                  -98.599
 "YokeSteel"                    6     7.87     #. M.Huhtinen 21-Sep-96
           "Carbon"                  0.10      #. Weight fractions     GMIX
-          "Silicon"                 0.10 
-          "Manganese"               0.40 
-          "Nickel"                  1.00 
-          "Copper"                  0.15 
-          "Iron"                   98.25 
+          "Silicon"                 0.10
+          "Manganese"               0.40
+          "Nickel"                  1.00
+          "Copper"                  0.15
+          "Iron"                   98.25
 "Steel-light"                  1    0.52
            "Steel-008"              1.0
 #. *DO  GMIX   0 -U -A4CW -c1/50      #.Title created on 941013 at 0034 GMIX
@@ -625,8 +625,8 @@
            "Chlorine"            -1.0         #. Atomic fraction
 "Low Tension cables"         -2    -1.0           #. comp.no. dens   GMIX
                             #. Area/cable (cm^2)
-          "Aluminium"            -0.105           #. Volume fractions 
-          "Polyethylene"         -0.006 
+          "Aluminium"            -0.105           #. Volume fractions
+          "Polyethylene"         -0.006
 "High Tension cables"        -3    -1.0           #. comp.no. dens   GMIX
                                  #. Area/cable (mm^2)
           "Aluminium"            -1.51            #. core + armour + screen
@@ -634,7 +634,7 @@
           "Mylar"                -0.47            #. PET
 "Optical fibre"              1     1.05
           "Polystyrene"          -0.0625          #. area/fibre
-"Pipe with Water"           -3   -1.0             #. Cooling pipe : water, 
+"Pipe with Water"           -3   -1.0             #. Cooling pipe : water,
                                                   #. Al (500mkm) + 500 mkm insulation
           "Polyethylene"         -0.4765          #. Total cross section = 3.46 cm^2
           "Aluminium"            -0.4565
@@ -673,44 +673,44 @@
           "Flushing gas"         -0.28
           "Pipe with gas"        -3.97
 "Cables"                     4    2.68        #.  2.68
-          "Copper"               58.600       #. Weight fractions 
-          "Carbon"               25.900 
-          "Oxygen"               13.800 
-          "Hydrogen"              1.700 
+          "Copper"               58.600       #. Weight fractions
+          "Carbon"               25.900
+          "Oxygen"               13.800
+          "Hydrogen"              1.700
 "CT Cu cable"               -4   -1.0         #. comp.no. dens   GMIX
-          "Copper"               -0.38            #. Volume fractions 
-          "Carbon"               -0.21  
-          "Hydrogen"             -0.33  
-          "Oxygen"               -0.800E-1 
+          "Copper"               -0.38            #. Volume fractions
+          "Carbon"               -0.21
+          "Hydrogen"             -0.33
+          "Oxygen"               -0.800E-1
 "CT Al cable"              -4    -1.0             #. comp.no. dens   GMIX
-          "Aluminium"            -0.38            #. Volume fractions 
-          "Carbon"               -0.21  
-          "Hydrogen"             -0.33  
-          "Oxygen"               -0.800E-1 
+          "Aluminium"            -0.38            #. Volume fractions
+          "Carbon"               -0.21
+          "Hydrogen"             -0.33
+          "Oxygen"               -0.800E-1
 #. *DO  GMIX   0 -U -A4CW -c1/50                     #.          GMIX
 "Coil average"              -2    -1.0            #. comp.no. dens   GMIX#
-          "Copper"                -0.564          #. Volume fractions 
-          "Helium"                -0.436 
+          "Copper"                -0.564          #. Volume fractions
+          "Helium"                -0.436
 "Hcal sci"                   2    1.032           #. comp.no. dens   GMIX
-          "Carbon"                -0.5            #. Atomic proportions 
-          "Hydrogen"              -0.5 
+          "Carbon"                -0.5            #. Atomic proportions
+          "Hydrogen"              -0.5
 "Hcal average"              -4    -1.0            #. comp.no. dens   GMIX#
-          "Copper"                -0.90           #. Volume fractions 
-          "Air"                   -0.02 
-          "Carbon"                -0.04 
-          "Hydrogen"              -0.04 
+          "Copper"                -0.90           #. Volume fractions
+          "Air"                   -0.02
+          "Carbon"                -0.04
+          "Hydrogen"              -0.04
 "Vcal CO2"                   1    0.00198         #. comp.no. dens   GMIX#
-          "C O_2"                  1.0            #. Atomic proportion 
+          "C O_2"                  1.0            #. Atomic proportion
 "Vcal C4H10"                 2    0.00267         #. comp.no. dens   GMIX#
-          "Carbon"                -4.             #. Atomic proportions 
-          "Hydrogen"              -10. 
+          "Carbon"                -4.             #. Atomic proportions
+          "Hydrogen"              -10.
 "Vcal average"               2    7.55            #. comp.no. dens   GMIX#
-          "Steel-008"             -1.750          #. Atomic proportions 
+          "Steel-008"             -1.750          #. Atomic proportions
           "Vcal C4H10"            -0.075
 "Bi_4 Ge_3 O_12"             3    7.1             #. comp.no. dens   GMIX#
-          "Bismuth"               -4.             #. Atomic proportions 
-          "Germanium"             -3.  
-          "Oxygen"               -12.  
+          "Bismuth"               -4.             #. Atomic proportions
+          "Germanium"             -3.
+          "Oxygen"               -12.
 "Ce F_3"                     2   6.16
           "Cerium"               -1.0
           "Fluorine"             -3.0
@@ -727,20 +727,20 @@
           "Argon"                 -.40
           "Ethane"                -.60
 "Muon average"              -2    -1.0            #. comp.no. dens   GMIX#
-          "Ar(40%)+Ethane(60%)"   -1.0            #. Volume fractions 
-          "Aluminium"             -0.2  
+          "Ar(40%)+Ethane(60%)"   -1.0            #. Volume fractions
+          "Aluminium"             -0.2
 #. *DO  GMIX   0 -U -A4CW -c1/50      #.          GMIX
 "Alumina"                     2   3.52             #. comp.no. dens   GMIX#
-          "Aluminium"           -2.0               #. Atomic proportions 
-          "Oxygen"              -3.0    
+          "Aluminium"           -2.0               #. Atomic proportions
+          "Oxygen"              -3.0
 "Ceramic"                     2   3.96525          #. comp.no.
-          "Aluminium"           -2.0               #. Atomic proportions 
-          "Oxygen"              -3.0    
+          "Aluminium"           -2.0               #. Atomic proportions
+          "Oxygen"              -3.0
 "Beryllia"                    2   2.63             #. comp.no. dens   GMIX#
-          "Beryllium"           -1.0               #. Atomic proportions 
-          "Oxygen"              -1.0    
+          "Beryllium"           -1.0               #. Atomic proportions
+          "Oxygen"              -1.0
 #. *DO  GMIX   0 -U -A4CW -c1/80      #.          GMIX
-"M_Copper"                    1   8.96            #. 
+"M_Copper"                    1   8.96            #.
           "Copper"                -1.
 "M_NEMA FR4 plate"            1   1.7             #.
           "NEMA FR4 plate"        -1.
@@ -762,40 +762,40 @@
           "Air"                  -1.0
 "E_Aluminium"                 1     2.7000
           "Aluminium"            -1.0
-"E_Carbon Fibre"              2     1.45 
-          "Carbon"                0.65  
-          "Hydrogen"              0.35  
+"E_Carbon Fibre"              2     1.45
+          "Carbon"                0.65
+          "Hydrogen"              0.35
 "E_Polythene"                 1     0.95
           "Polyethylene"         -1.0
 #. Barrel Muon materials
-"M_B_Air"               1     0.12050E-02   
+"M_B_Air"               1     0.12050E-02
 	"Air"          		1.0  	#. Weight fraction
-"M_Air"               	1     0.12050E-02   
+"M_Air"               	1     0.12050E-02
 	"Air"          		1.0  	#. Weight fraction
-"M_Aluminium"           1     8.9000        
+"M_Aluminium"           1     8.9000
 	"Aluminium"    		1.0  	#. Weight fraction
-"M_Cables"              1     2.68   
+"M_Cables"              1     2.68
 	"Cables"          	1.0  	#. Weight fraction
-"M_DTBX_Gas"            1     0.0018194     
+"M_DTBX_Gas"            1     0.0018194
 	"DTBX gas"     		1.0  	#. Weight fraction
-"M_RPC_Bakelite"        1     1.3           
+"M_RPC_Bakelite"        1     1.3
 	"Bakelite"     		1.0  	#. Weight fraction
-"M_Electronics_averag"  1     1.3           
+"M_Electronics_averag"  1     1.3
 	"Bakelite"     		1.0  	#. Weight fraction
-"M_RPC_Gas"             1     1.8768520E-3  
+"M_RPC_Gas"             1     1.8768520E-3
 	"RPC Gas"      		1.0  	#. Weight fraction
-"M_YokeSteel"           1     7.800         
+"M_YokeSteel"           1     7.800
 	"YokeSteel"    		1.0  	#. Weight fraction
-"M_Steel-008"           1     7.800         
+"M_Steel-008"           1     7.800
 	"Steel-008"   		-1.0
-"M_Thick_Steel-008"     1     7.800         
+"M_Thick_Steel-008"     1     7.800
 	"Steel-008"   		-1.0
-"M_honeycomb"          -2    -1.000         
+"M_honeycomb"          -2    -1.000
 	"Aluminium"   		-1.85 	#. Volume fraction
 	"Air"        		-98.15 	#. Volume fraction
 #. Forward Muon material
-"AISI-1045-Steel"	5     7.87    
-          "Carbon"                  0.50  
+"AISI-1045-Steel"	5     7.87
+          "Carbon"                  0.50
           "Manganese"               0.90
           "Phosphor"                0.04
           "Sulfur"                  0.05
@@ -804,13 +804,13 @@
  "Brass"                2     8.53
           "Copper"                0.70
           "Zinc"                  0.30
- "QuartzBundle"        -4   1.30515      
-        "Quartz"                 -0.3000 
-        "Polystyrene"            -0.0600 
-        "Doped Quartz"           -0.0600 
-        "Air"                    -0.5800 
- "LeadBPolymer"         8     3.53       
-          "Hydrogen"              2.30 
+ "QuartzBundle"        -4   1.30515
+        "Quartz"                 -0.3000
+        "Polystyrene"            -0.0600
+        "Doped Quartz"           -0.0600
+        "Air"                    -0.5800
+ "LeadBPolymer"         8     3.53
+          "Hydrogen"              2.30
           "Boron"                 2.00
           "Fluorine"             11.40
           "Carbon"               10.20
@@ -839,15 +839,15 @@
           "Peek"                 -20.00
           "Copper"               -10.00
           "Air"                  -70.00
-"Tk_CF_supp"                  1   1.69 
+"Tk_CF_supp"                  1   1.69
           "Carbon fibre str."    -100.
-"Tk_CF_supp_sili"             1   1.69 
+"Tk_CF_supp_sili"             1   1.69
           "Carbon fibre str."    -100.
-"T_Carbon fibre str."         1   1.69 
+"T_Carbon fibre str."         1   1.69
           "Carbon fibre str."    -100.
 "T_Kapton"                   -1    1.40
            "Kapton"              -100.
-"T_PIXEL-Average"             1    8.00    
+"T_PIXEL-Average"             1    8.00
           "Silicon"               1.00
 "T_SITRA-Average"             1    7.00
           "Silicon"               1.00
@@ -863,12 +863,12 @@
           "T_Kapton"             -2.20
 "Aluminium silicate"          3     3.156
           "Aluminium"            -6.0
-          "Silicon"              -2.0 
+          "Silicon"              -2.0
           "Oxygen"               -13.0
 "Al-silicate + Zi"            2    3.3196
            "Aluminium silicate"  0.9
            "Zinc"                0.1
-"HFE"                         4     1.52     
+"HFE"                         4     1.52
           "Hydrogen"             -3.
           "Oxygen"               -1.
           "Carbon"               -5.
@@ -889,7 +889,7 @@
           "Carbon"               -0.608
           "Carbon fibre str."    -47.429
           "T_Kapton"             -33.504
-"Tk_IO_board"                -8     2.303   
+"Tk_IO_board"                -8     2.303
           "SMD_metal"            -0.192
           "Copper"               -1.727
           "Alumina"              -20.247
@@ -953,7 +953,7 @@
 "MS_cntrl_cable"             -2       1.467
           "Copper"               -10.000
           "Polyethylene"         -90.000
-"MS_cntr"                    -3   2.049    
+"MS_cntr"                    -3   2.049
           "Iron"                 -8.306
           "Aluminium"            -31.894
           "T_Kapton"             -59.801
@@ -978,7 +978,7 @@
 "MS_Al_cable"                -2    1.95062
           "Aluminium"            -44.465
           "Polyethylene"         -55.535
-"MS_Cu_cable"                -2    9.4537 
+"MS_Cu_cable"                -2    9.4537
           "Copper"               -52.830
           "Polyethylene"         -47.170
 "Px_cool_pipe"               -2    2.72629
@@ -991,26 +991,26 @@
           "Aluminium"            -30.947
           "T_OPC"                -68.357
           "Tk_Opt_Ribbon"        -0.696
-"Tk_panels_in"               -1    0.1525  
+"Tk_panels_in"               -1    0.1525
           "MS_Al_cable"          -100.
-"Tk_panels_mid1"             -2    0.165       
+"Tk_panels_mid1"             -2    0.165
          "Carbon fibre str."      -3.837
           "Nomex"                -96.163
-"Tk_panels_mid2"             -3    1.1085      
+"Tk_panels_mid2"             -3    1.1085
           "MS_cntr"              -18.361
           "Carbon fibre str."     -6.048
           "Nomex"                -75.592
-"Tk_panels_mid3"             -3    0.166       
+"Tk_panels_mid3"             -3    0.166
           "Silver"                -0.020
           "Carbon fibre str."     -3.845
           "Nomex"                -96.135
-"Tk_panels_out"              -1   0.591 
+"Tk_panels_out"              -1   0.591
           "MS_Cu_cable"         -100.0
-"Tk_panels_up"               -3    0.1203   
+"Tk_panels_up"               -3    0.1203
           "Outer_pipes"          -38.678
           "MS_Al_cable"          -55.743
           "Fibre_Ribbon"          -5.579
-"Tk_Cable_1"                 -7    0.9428  
+"Tk_Cable_1"                 -7    0.9428
           "MS_Cu_cable"          -14.204
           "Px_cool_pipe"          -0.873
           "Tk_cool_pipe"         -12.569
@@ -1028,100 +1028,100 @@
           "Fibre_Ribbon"         -49.320
 "Tk_support"                 -1    5.25617
           "Iron"                   -100.
-"Pix_Bar_Det"             -1   2.33 
+"Pix_Bar_Det"             -1   2.33
           "Silicon"          -1.0
 "Pix_Bar_Readout"         -1   2.33
           "Silicon"          -1.0
-"Pix_Bar_Cable"           -3   -1.0 
-          "Kapton"          -0.0100 
-          "Copper"          -0.0002 
-          "Aluminium"       -0.0040 
-"Pix_Bar_Hybrid"          -6   -1.0 
+"Pix_Bar_Cable"           -3   -1.0
+          "Kapton"          -0.0100
+          "Copper"          -0.0002
+          "Aluminium"       -0.0040
+"Pix_Bar_Hybrid"          -6   -1.0
           "Carbon fibre str." -0.045
-          "Si O_2"          -0.0046 
-          "Epoxy"           -0.0100 
-          "Tin"             -0.0001 
-          "Copper"          -0.0006 
-          "Kapton"          -0.0050 
-"Pix_Bar_Ring"            -2   -1.0 
+          "Si O_2"          -0.0046
+          "Epoxy"           -0.0100
+          "Tin"             -0.0001
+          "Copper"          -0.0006
+          "Kapton"          -0.0050
+"Pix_Bar_Ring"            -2   -1.0
           "Carbon fibre str."   -0.0520
           "Carbon fibre str."   -0.0150
-"Pix_Bar_Cool"            -2   -1.0 
-          "Coolant"          -9.61 
-          "Aluminium"        -2.64 
+"Pix_Bar_Cool"            -2   -1.0
+          "Coolant"          -9.61
+          "Aluminium"        -2.64
 "Pix_Bar_Water"           -2   -1.0
-          "Coolant"         -0.25  
-          "Peek"            -0.24  
+          "Coolant"         -0.25
+          "Peek"            -0.24
 "Pix_Bar_Conn1"           -5   -1.0
-          "NEMA G10 plate"   -38.5 
-          "Copper"           -10.7 
+          "NEMA G10 plate"   -38.5
+          "Copper"           -10.7
           "Tin"               -0.45
           "Epoxy"             -5.65
-          "Kapton"           -48.6 
+          "Kapton"           -48.6
 "Pix_Bar_Conn2"           -8   -1.0
           "Carbon fibre str." -159.8
-          "NEMA G10 plate"   -77.0 
-          "Copper"           -12.0 
-          "Tin"              -0.45 
-          "Epoxy"            -11.3 
-          "Kapton"           -74.6 
-          "Aluminium"        -44.4 
-          "Coolant"         -126.7 
+          "NEMA G10 plate"   -77.0
+          "Copper"           -12.0
+          "Tin"              -0.45
+          "Epoxy"            -11.3
+          "Kapton"           -74.6
+          "Aluminium"        -44.4
+          "Coolant"         -126.7
 "Pix_Bar_Services"        -6   -1.0
           "Carbon fibre str."   -5.8
-          "Coolant"          -4.5 
-          "Copper"          -0.02 
-          "Aluminium"       -4.20 
-          "Optical fibre"   -0.13 
-          "Polyethylene"    -0.23 
+          "Coolant"          -4.5
+          "Copper"          -0.02
+          "Aluminium"       -4.20
+          "Optical fibre"   -0.13
+          "Polyethylene"    -0.23
 "Carbon fibre st_b"         1   1.69
           "Carbon fibre str."    -100.
 "Aluminium Pix_b"           1   2.70
           "Aluminium"            -100.
-"Pixel Cables"             -2    -1.0 
+"Pixel Cables"             -2    -1.0
           "Aluminium"            -0.050
           "Kapton"               -0.150
-"Barrel PixelCables"       -2    -1.0   
-          "Pixel Cables"         -0.400 
+"Barrel PixelCables"       -2    -1.0
+          "Pixel Cables"         -0.400
           "Coolant"              -0.600
-"Pix_Fwd_Det"              -1   2.33 
+"Pix_Fwd_Det"              -1   2.33
           "Silicon"          -1.0
-"Pix_Fwd_Readout"          -1   2.33 
+"Pix_Fwd_Readout"          -1   2.33
           "Silicon"          -1.0
-"Pix_Fwd_Ring"             -2   -1.0 
-          "Carbon fibre str." -0.14 
-          "Air"               -0.36 
-"Pix_Fwd_Cool"             -2   -1.0  
-          "Coolant"           -12.0 
-          "Aluminium"         -3.2  
-"Pix_Fwd_Blade"            -5   -1.0 
+"Pix_Fwd_Ring"             -2   -1.0
+          "Carbon fibre str." -0.14
+          "Air"               -0.36
+"Pix_Fwd_Cool"             -2   -1.0
+          "Coolant"           -12.0
+          "Aluminium"         -3.2
+"Pix_Fwd_Blade"            -5   -1.0
           "Carbon fibre str." -0.0250
           "Copper"            -0.0003
           "Aluminium"         -0.0029
           "Epoxy"             -0.0043
           "Kapton"            -0.0026
 "Pix_Fwd_PortCard"           -8   -1.0
-          "NEMA G10 plate"   -0.0340 
-          "Copper"           -0.0020 
-          "Aluminium"        -0.0094 
-          "Epoxy"            -0.0038 
-          "Kapton"           -0.1038 
-          "Iron"             -0.0032 
-          "Silicon"          -0.0008 
-          "Air"              -0.8430 
-"Pix_Fwd_Services_1"      -5   -1.0  
+          "NEMA G10 plate"   -0.0340
+          "Copper"           -0.0020
+          "Aluminium"        -0.0094
+          "Epoxy"            -0.0038
+          "Kapton"           -0.1038
+          "Iron"             -0.0032
+          "Silicon"          -0.0008
+          "Air"              -0.8430
+"Pix_Fwd_Services_1"      -5   -1.0
           "Carbon fibre str." -0.0100
           "Coolant"           -0.0175
           "Aluminium"         -0.0170
           "Optical fibre"     -0.0009
           "Air"               -0.8430
-"Pix_Fwd_Services_2"      -5   -1.0  
+"Pix_Fwd_Services_2"      -5   -1.0
           "Carbon fibre str." -0.0100
           "Coolant"           -0.0350
           "Aluminium"         -0.0240
           "Optical fibre"     -0.0018
           "Air"               -0.8292
-"Pix_Fwd_Services_3"      -5   -1.0  
+"Pix_Fwd_Services_3"      -5   -1.0
           "Carbon fibre str." -0.0230
           "Coolant"           -0.0350
           "Aluminium"         -0.0240
@@ -1130,7 +1130,7 @@
 "Forw.Pixel Cooling"       -2    -1.0
           "Aluminium"            -0.200
           "Coolant"              -0.800
-"ForwardPixelCables"       -2    -1.0 
+"ForwardPixelCables"       -2    -1.0
           "Pixel Cables"         -0.575
           "Coolant"              -0.425
 "TIB_Wafer"           1   2.33
@@ -1257,11 +1257,11 @@
           "MS_Al48"              -20.253
 "TIB_Rib_in1"        -1       1.640
           "Carbon fibre str."   -100.000
-"TIB_Rib_in2"        -1       1.640    
+"TIB_Rib_in2"        -1       1.640
           "Carbon fibre str."   -100.000
-"TIB_Rib_in3"        -1       1.640    
+"TIB_Rib_in3"        -1       1.640
           "Carbon fibre str."   -100.000
-"TIB_Rib_in4"        -1       1.640    
+"TIB_Rib_in4"        -1       1.640
           "Carbon fibre str."   -100.000
 "TIB_ele1"           -6       2.774
           "Alumina"              -44.700
@@ -1393,7 +1393,7 @@
           "Fibre_connector"      -68.574
 "TIE_Wafer"           1       2.33
           "Silicon"            -100.
-"TIE_frame_light"    -2       2.33 
+"TIE_frame_light"    -2       2.33
           "Aluminium"            -28.121
           "Carbon fibre str."    -71.879
 "TIE_frame_light_back"     -1     1.4378
@@ -1406,13 +1406,13 @@
           "ICB"                  -2.484
           "Carbon fibre str."    -5.497
           "Nomex"                -91.643
-"TIE_Fixframe"       -2     100. 
+"TIE_Fixframe"       -2     100.
           "Iron"                 -6.421
           "Aluminium"            -93.579
 "TIE_Connector"      -2       0.303
           "T_Kapton"             -95.052
           "Copper"                -4.948
-"active_screen"      -2      11.197 
+"active_screen"      -2      11.197
           "HFE"                  -58.824
           "Carbon fibre str."    -41.176
 "Tk_SO_FC_G"         -1     1.69
@@ -1455,9 +1455,9 @@
           "Quartz"                -1.873
 "TOB_plate_A"         -1       0.674
           "Aluminium"            -100.0
-"TOB_plate_B"         -1       2.7 
+"TOB_plate_B"         -1       2.7
           "Aluminium"            -100.0
-"TOB_plate_C"         -1       2.7 
+"TOB_plate_C"         -1       2.7
           "Aluminium"            -100.0
 "TOB_coolmanifold1"   -4       2.379
           "TOB_CuNi"             -12.379
@@ -1737,7 +1737,7 @@
           "Silicon"              -100.0
 "TOB_Wafer"           -1    2.33
           "Silicon"              -100.0
-"TOE_ax_cable"        -2     1.499 
+"TOE_ax_cable"        -2     1.499
           "MS_Al_cable"          -87.932
           "Fibre_Ribbon"         -12.068
 "TOE_rad_cable"       -3    21.5813
@@ -1746,7 +1746,7 @@
           "HFE"                  -63.090
 "TOE_Wafer"           -1    2.33
           "Silicon"              -100.0
-"TOE_ele1"        -7        14.745 
+"TOE_ele1"        -7        14.745
           "SMD_metal"            -0.591
           "Alumina"              -6.942
           "Aluminium"            -44.940
@@ -1770,7 +1770,7 @@
           "Carbon"               -1.267
           "Carbon fibre str."    -23.755
           "T_Kapton"             -7.127
-"TOE_ele4"        -7        20.37        
+"TOE_ele4"        -7        20.37
           "SMD_metal"            -0.380
           "Alumina"              -4.704
           "Aluminium"            -60.338
@@ -1786,7 +1786,7 @@
           "Carbon"               -1.688
           "Carbon fibre str."    -31.648
           "T_Kapton"             -9.494
-"TOE_ele6"        -7        20.37 
+"TOE_ele6"        -7        20.37
           "SMD_metal"            -0.380
           "Alumina"              -4.704
           "Aluminium"            -60.338
@@ -1794,7 +1794,7 @@
           "Carbon"               -1.267
           "Carbon fibre str."    -23.755
           "T_Kapton"             -7.127
-"TOE_ele7"        -7        20.37    
+"TOE_ele7"        -7        20.37
           "SMD_metal"            -0.380
           "Alumina"              -4.704
           "Aluminium"            -60.338
@@ -1802,7 +1802,7 @@
           "Carbon"               -1.267
           "Carbon fibre str."    -23.755
           "T_Kapton"             -7.127
-"TOE_ICC1"             -7    1.074   
+"TOE_ICC1"             -7    1.074
           "Pigtails"             -7.434
           "O_Hybrid"             -14.433
           "P_pipes"              -19.163
@@ -1812,7 +1812,7 @@
           "Carbon"               -13.724
 "TOE_ICC2"             -1    0.001214
            "Air"                 -100.00
-"TOE_ICC3"             -7    0.826 
+"TOE_ICC3"             -7    0.826
           "Pigtails"             -4.991
           "O_Hybrid"             -9.691
           "P_pipes"              -21.227
@@ -1828,7 +1828,7 @@
           "G_conntr"             -8.891
           "Quartz"               -0.044
           "Carbon"               -11.949
-"TOE_ICC5"             -7    0.659 
+"TOE_ICC5"             -7    0.659
           "Pigtails"             -3.834
           "O_Hybrid"             -6.381
           "P_pipes"              -20.294
@@ -1836,7 +1836,7 @@
           "G_conntr"             -7.815
           "Quartz"               -0.061
           "Carbon"               -9.708
-"TOE_ICC6"             -7    0.964 
+"TOE_ICC6"             -7    0.964
           "Pigtails"             -6.112
           "O_Hybrid"             -10.680
           "P_pipes"              -18.346
@@ -1856,32 +1856,32 @@
           "Tk_CCU_board"         -2.142
           "Carbon"               -2.898
           "Fibre_connector"      -58.655
-"TOE_rods"            -2     2.379 
+"TOE_rods"            -2     2.379
           "Outer_pipes"          -70.691
           "Carbon fibre str."    -29.309
-"TOE_mech"            -2     0.091 
+"TOE_mech"            -2     0.091
           "Carbon fibre str."    -3.614
-          "Nomex"                -96.386 
-"Tk_SO_FC_A"          -1    1.69 
+          "Nomex"                -96.386
+"Tk_SO_FC_A"          -1    1.69
           "Carbon fibre str."    -100.0
-"Tk_SO_FC_B"          -1    1.69 
+"Tk_SO_FC_B"          -1    1.69
           "Carbon fibre str."    -100.0
-"Tk_SO_FC_C"          -1    1.69 
+"Tk_SO_FC_C"          -1    1.69
           "Carbon fibre str."    -100.0
-"Tk_SO_FC_D"          -1    1.69 
+"Tk_SO_FC_D"          -1    1.69
           "Carbon fibre str."    -100.0
-"Tk_SO_FC_E"          -1    1.69 
+"Tk_SO_FC_E"          -1    1.69
           "Carbon fibre str."    -100.0
-"Tk_SO_FC_F"          -1    1.69 
+"Tk_SO_FC_F"          -1    1.69
           "Carbon fibre str."    -100.0
 "TOE_Side_Wafer"       1    2.33
           "Silicon"            -100.
-"TOE_frame_light"           -2     2.33 
+"TOE_frame_light"           -2     2.33
           "Aluminium"            -28.121
           "Carbon fibre str."    -71.879
-"TOE_frame_heavy"           -2     1.96 
+"TOE_frame_heavy"           -2     1.96
           "Aluminium"            -11.906
-          "Carbon fibre str."    -88.094 
+          "Carbon fibre str."    -88.094
 "TOE_frame_light_back"   -1     1.4378
           "Carbon fibre str."    -100.0
 "TOE_frame_heavy_back"   -1     1.6137
@@ -1956,9 +1956,9 @@
           "T_FR4"                -91.273
           "Copper"                -4.655
           "Aluminium"             -4.072
-"TEC_ICC21"          -1    1.214e-3 
+"TEC_ICC21"          -1    1.214e-3
            "Air"                 -100.00
-"TEC_ICC1B1"         -4       1.696 
+"TEC_ICC1B1"         -4       1.696
           "T_FR4"                -81.860
           "Copper"                -5.124
           "T_Kapton"             -10.761
@@ -1983,17 +1983,17 @@
           "Copper"                -7.481
           "T_Kapton"             -24.424
           "Aluminium"             -1.221
-"TEC_ICC23"          -4       2.437 
+"TEC_ICC23"          -4       2.437
           "T_FR4"                -68.774
           "Copper"                -7.155
           "T_Kapton"             -21.883
           "Aluminium"             -2.188
-"TEC_ICC1B2"         -4       1.725 
+"TEC_ICC1B2"         -4       1.725
           "T_FR4"                -79.409
           "Copper"                -5.273
           "T_Kapton"             -13.865
           "Aluminium"             -1.453
-"TEC_ICC2B2"         -4       1.807 
+"TEC_ICC2B2"         -4       1.807
           "T_FR4"                -75.515
           "Copper"                -5.377
           "T_Kapton"             -17.296
@@ -2074,7 +2074,7 @@
           "TEC_Nomex"           -100.000
 "TEC_wheelinsert"    -1       3.162
           "Aluminium"           -100.000
-"TEC_SO_FC_A"        -1       1.69 
+"TEC_SO_FC_A"        -1       1.69
           "Carbon fibre str."    -100.0
 "TEC_SO_FC_B"        -2       0.076
           "Carbon fibre str."     -2.696
@@ -2082,11 +2082,11 @@
 "TEC_SO_FC_C"        -2       0.152
           "Carbon fibre str."     -7.407
           "TEC_Nomex"            -92.593
-"TEC_SO_FC_D"        -1    1.69 
+"TEC_SO_FC_D"        -1    1.69
           "Carbon fibre str."    -100.0
-"TEC_SO_FC_E"        -1    1.69 
+"TEC_SO_FC_E"        -1    1.69
           "Carbon fibre str."    -100.0
-"TEC_SO_FC_F"        -1    1.69 
+"TEC_SO_FC_F"        -1    1.69
           "Carbon fibre str."    -100.0
 "TEC_Side_Wafer"       1    2.33
           "Silicon"            -100.

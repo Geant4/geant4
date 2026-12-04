@@ -93,7 +93,8 @@ void DetectorConstruction::ComputeGeomParameters()
   // Sizes
   fWorldR = fRadius + CLHEP::cm;
   fWorldZ = fLength + CLHEP::cm;
-  if (fPhysWorld) {
+  if (fPhysWorld)
+  {
     fSolidW->SetOuterRadius(fWorldR);
     fSolidW->SetZHalfLength(fWorldZ * 0.5);
     fSolidA->SetOuterRadius(fRadius);
@@ -103,7 +104,8 @@ void DetectorConstruction::ComputeGeomParameters()
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
-  if (fPhysWorld) {
+  if (fPhysWorld)
+  {
     return fPhysWorld;
   }
   ComputeGeomParameters();
@@ -145,9 +147,11 @@ void DetectorConstruction::SetTargetMaterial(const G4String& mat)
   // search the material by its name
   G4Material* material = G4NistManager::Instance()->FindOrBuildMaterial(mat);
 
-  if (material && material != fTargetMaterial) {
+  if (material && material != fTargetMaterial)
+  {
     fTargetMaterial = material;
-    if (fLogicTarget) {
+    if (fLogicTarget)
+    {
       fLogicTarget->SetMaterial(fTargetMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -161,9 +165,11 @@ void DetectorConstruction::SetWorldMaterial(const G4String& mat)
   // search the material by its name
   G4Material* material = G4NistManager::Instance()->FindOrBuildMaterial(mat);
 
-  if (material && material != fWorldMaterial) {
+  if (material && material != fWorldMaterial)
+  {
     fWorldMaterial = material;
-    if (fLogicWorld) {
+    if (fLogicWorld)
+    {
       fLogicWorld->SetMaterial(fWorldMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -172,7 +178,8 @@ void DetectorConstruction::SetWorldMaterial(const G4String& mat)
 
 void DetectorConstruction::SetTargetRadius(G4double val)
 {
-  if (val > 0.0 && val != fRadius) {
+  if (val > 0.0 && val != fRadius)
+  {
     fRadius = val;
     ComputeGeomParameters();
   }
@@ -182,7 +189,8 @@ void DetectorConstruction::SetTargetRadius(G4double val)
 
 void DetectorConstruction::SetTargetLength(G4double val)
 {
-  if (val > 0.0 && val != fLength) {
+  if (val > 0.0 && val != fLength)
+  {
     fLength = val;
     ComputeGeomParameters();
   }

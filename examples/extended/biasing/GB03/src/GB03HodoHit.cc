@@ -84,7 +84,8 @@ void GB03HodoHit::Print()
 void GB03HodoHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager != nullptr) {
+  if (pVVisManager != nullptr)
+  {
     G4Circle circle(fPos);
     circle.SetScreenSize(0.04);
     circle.SetFillStyle(G4Circle::filled);

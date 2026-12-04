@@ -51,9 +51,12 @@ class G4BinaryLightIonReaction : public G4HadronicInteraction
     G4ReactionProductVector* FuseNucleiAndPrompound(const G4LorentzVector& mom);
     G4ReactionProductVector* Interact(G4LorentzVector& mom, const G4LorentzRotation&);
     G4double GetProjectileExcitation();
-    void DeExciteSpectatorNucleus(G4ReactionProductVector* spectators,
-                                  G4ReactionProductVector* cascaders,
-                                  G4double theStatisticalExEnergy, G4LorentzVector& momentum);
+    G4bool RestoreFreeSpectatorMomenta(G4ReactionProductVector* spectators,
+                                       const G4LorentzVector& projectileMomentum,
+                                       G4LorentzVector& spectatorMomentum);
+    G4bool DeExciteSpectatorNucleus(G4ReactionProductVector* spectators,
+                                    G4ReactionProductVector* cascaders,
+                                    G4double theStatisticalExEnergy, G4LorentzVector& momentum);
     G4LorentzVector SortResult(G4ReactionProductVector* result, G4ReactionProductVector* spectators,
                                G4ReactionProductVector* cascaders);
 

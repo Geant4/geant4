@@ -256,12 +256,38 @@ G4ThreeVector G4UnionSolid::SurfaceNormal(const G4ThreeVector& p) const
     return fPtrSolidB->SurfaceNormal(p);
   }
 
-  if (positionA == kSurface && positionB == kSurface)
+  if (positionA == kSurface && positionB == kSurface
+      && std::max(p.z() - fPMax.z(), fPMin.z() - p.z()) <= 0.)
   {
-    if (Inside(p) == kSurface)
+    G4ThreeVector normalA = fPtrSolidA->SurfaceNormal(p);
+    G4ThreeVector normalB = fPtrSolidB->SurfaceNormal(p);
+    static const G4double rtol = 1000 * G4GeometryTolerance::GetInstance()->GetRadialTolerance();
+    if ((normalA + normalB).mag2() >= rtol)
     {
-      G4ThreeVector normalA = fPtrSolidA->SurfaceNormal(p);
-      G4ThreeVector normalB = fPtrSolidB->SurfaceNormal(p);
+      // Recover a common face when operand edge normals include hidden faces.
+      //
+      if (normalA.dot(normalB) < 1. - 1.e-12)
+      {
+        const G4ThreeVector direction = (normalA + normalB).unit();
+        G4ThreeVector faceNormal, exitNormal;
+        G4bool valid;
+        if (fPtrSolidA->DistanceToOut(p, direction, true, &valid, &faceNormal) <= halfCarTolerance
+            && faceNormal.mag2() > 0.5
+            && fPtrSolidB->DistanceToOut(p, faceNormal, true, &valid, &exitNormal)
+                 <= halfCarTolerance
+            && exitNormal.dot(faceNormal) > 1. - 1.e-12)
+        {
+          return faceNormal;
+        }
+        if (fPtrSolidB->DistanceToOut(p, direction, true, &valid, &faceNormal) <= halfCarTolerance
+            && faceNormal.mag2() > 0.5
+            && fPtrSolidA->DistanceToOut(p, faceNormal, true, &valid, &exitNormal)
+                 <= halfCarTolerance
+            && exitNormal.dot(faceNormal) > 1. - 1.e-12)
+        {
+          return faceNormal;
+        }
+      }
       return (normalA + normalB).unit();
     }
   }
@@ -512,6 +538,11 @@ G4double G4UnionSolid::GetCubicVolume()
     return fCubicVolume;
   }
   G4RecursiveAutoLock l(&unionMutex);
+  if (fCubicVolume >= 0.)
+  {
+    l.unlock();
+    return fCubicVolume;
+  }
   G4ThreeVector bminA, bmaxA, bminB, bmaxB;
   fPtrSolidA->BoundingLimits(bminA, bmaxA);
   fPtrSolidB->BoundingLimits(bminB, bmaxB);

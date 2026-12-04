@@ -27,25 +27,25 @@
 /// \file UserMoleculeGun.hh
 /// \brief Definition of the UserMoleculeGun class
 
-#ifndef UserMoleculeGun_h
-#define UserMoleculeGun_h 1
+#ifndef USERMOLECULEGUN_H
+#define USERMOLECULEGUN_H
 
 #include "G4DNAChemistryManager.hh"
 #include "G4MoleculeGun.hh"
 
 class UserMoleculeGun;
 
-class UserMoleculeShoot : public G4enable_shared_from_this<UserMoleculeShoot>, 
-public G4MoleculeShoot
+class UserMoleculeShoot : public G4enable_shared_from_this<UserMoleculeShoot>,
+                          public G4MoleculeShoot
 {
-public:
-
+  public:
     UserMoleculeShoot();
     ~UserMoleculeShoot() override;
     void Shoot(G4MoleculeGun*) override {};
     virtual void MyShoot(UserMoleculeGun*) = 0;
 
-    template<typename TYPE> G4shared_ptr<UserMoleculeShoot> ChangeType();
+    template<typename TYPE>
+    G4shared_ptr<UserMoleculeShoot> ChangeType();
 
     G4int fCopyNumber{-1};
     G4int fStrand{-1};
@@ -56,11 +56,12 @@ public:
 template<typename TYPE>
 class TUserMoleculeShoot : public UserMoleculeShoot
 {
-public:
-    TUserMoleculeShoot() : UserMoleculeShoot(){;}
-    ~TUserMoleculeShoot() override {;}
+  public:
+    TUserMoleculeShoot() : UserMoleculeShoot() { ; }
+    ~TUserMoleculeShoot() override { ; }
     void MyShoot(UserMoleculeGun*) override;
-protected:
+
+  protected:
     void ShootAtRandomPosition(UserMoleculeGun*);
     void ShootAtFixedPosition(UserMoleculeGun*);
 };
@@ -70,52 +71,43 @@ protected:
 template<typename TYPE>
 G4shared_ptr<UserMoleculeShoot> UserMoleculeShoot::ChangeType()
 {
-    G4shared_ptr<UserMoleculeShoot> output(new TUserMoleculeShoot<TYPE>);
-    output->fMoleculeName = fMoleculeName;
-    output->fPosition = fPosition;
-    output->fTime = fTime;
-    output->fNumber = fNumber;
-    output->fBoxSize = fBoxSize;
-    output->fCopyNumber = fCopyNumber;
-    output->fStrand = fStrand;
-    return output;
+  G4shared_ptr<UserMoleculeShoot> output(new TUserMoleculeShoot<TYPE>);
+  output->fMoleculeName = fMoleculeName;
+  output->fPosition = fPosition;
+  output->fTime = fTime;
+  output->fNumber = fNumber;
+  output->fBoxSize = fBoxSize;
+  output->fCopyNumber = fCopyNumber;
+  output->fStrand = fStrand;
+  return output;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class UserMoleculeGun : public G4ITGun
 {
-public:
+  public:
     UserMoleculeGun() = default;
     ~UserMoleculeGun() override = default;
 
     void DefineTracks() override;
 
-    void AddMolecule(const G4String& name,
-    const G4ThreeVector& position,
-    G4double time,
-    G4int copyNumber,
-    G4int strand);
+    void AddMolecule(const G4String& name, const G4ThreeVector& position, G4double time,
+                     G4int copyNumber, G4int strand);
 
-    void AddWaterMolecule(const G4ThreeVector& position,
-        G4int trackId,
-        ElectronicModification elecModif,
-        G4int electronicLevel);
+    void AddWaterMolecule(const G4ThreeVector& position, G4int trackId,
+                          ElectronicModification elecModif, G4int electronicLevel);
 
-protected:
-    void BuildAndPushTrack(const G4String& name,
-    const G4ThreeVector& position,
-    G4double time = 0);
+  protected:
+    void BuildAndPushTrack(const G4String& name, const G4ThreeVector& position, G4double time = 0);
 
-    void BuildAndPushTrack(const G4String& name,
-                            const G4ThreeVector& position,
-                            G4double time,
-                            G4int copyNumber,
-                            G4int strand);
+    void BuildAndPushTrack(const G4String& name, const G4ThreeVector& position, G4double time,
+                           G4int copyNumber, G4int strand);
 
-    std::vector<G4shared_ptr<UserMoleculeShoot> > fShoots;
-friend class UserMoleculeShoot;
-template<class T> friend class TUserMoleculeShoot;
+    std::vector<G4shared_ptr<UserMoleculeShoot>> fShoots;
+    friend class UserMoleculeShoot;
+    template<class T>
+    friend class TUserMoleculeShoot;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

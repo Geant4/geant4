@@ -40,57 +40,60 @@
 
 auto main(int argumentCount, char** argumentVector) -> int
 {
-    // User verbose output class
-    //
-    auto *verbosity = new eRositaSteppingVerbose();
-    G4VSteppingVerbose::SetInstance(verbosity);
+  // User verbose output class
+  //
+  auto* verbosity = new eRositaSteppingVerbose();
+  G4VSteppingVerbose::SetInstance(verbosity);
 
-    // Run manager
-    //
-    auto *runManager = G4RunManagerFactory::CreateRunManager();
+  // Run manager
+  //
+  auto* runManager = G4RunManagerFactory::CreateRunManager();
 
-    constexpr auto NUMBER_OF_THREADS{4};
-    runManager->SetNumberOfThreads(NUMBER_OF_THREADS);
+  constexpr auto NUMBER_OF_THREADS{4};
+  runManager->SetNumberOfThreads(NUMBER_OF_THREADS);
 
-    G4cout << "***********************" << G4endl;
-    G4cout << "** Seed: " << G4Random::getTheSeed() << " **" << G4endl;
-    G4cout << "***********************" << G4endl;
+  G4cout << "***********************" << G4endl;
+  G4cout << "** Seed: " << G4Random::getTheSeed() << " **" << G4endl;
+  G4cout << "***********************" << G4endl;
 
-    runManager->SetUserInitialization(new eRositaDetectorConstruction);
-    runManager->SetUserInitialization(new eRositaPhysicsList);
-    runManager->SetUserInitialization(new eRositaActionInitialization());
+  runManager->SetUserInitialization(new eRositaDetectorConstruction);
+  runManager->SetUserInitialization(new eRositaPhysicsList);
+  runManager->SetUserInitialization(new eRositaActionInitialization());
 
-    // Initialize GEANT4 kernel
-    //
-    runManager->Initialize();
+  // Initialize GEANT4 kernel
+  //
+  runManager->Initialize();
 
-    // Get the pointer to the User Interface (UI) manager
-    //
-    auto *userInterfaceManager = G4UImanager::GetUIpointer();
+  // Get the pointer to the User Interface (UI) manager
+  //
+  auto* userInterfaceManager = G4UImanager::GetUIpointer();
 
-    if (argumentCount != 1) { // batch mode
-        G4String command = "/control/execute ";
-        G4String fileName = argumentVector[1];
-        userInterfaceManager->ApplyCommand(command + fileName);
-    } else { // interactive mode : define visualization and UI terminal
-        auto *visualizationManager = new G4VisExecutive;
-        visualizationManager->Initialize();
+  if (argumentCount != 1)
+  {  // batch mode
+    G4String command = "/control/execute ";
+    G4String fileName = argumentVector[1];
+    userInterfaceManager->ApplyCommand(command + fileName);
+  }
+  else
+  {  // interactive mode : define visualization and UI terminal
+    auto* visualizationManager = new G4VisExecutive;
+    visualizationManager->Initialize();
 
-        auto *userInterface = new G4UIExecutive(argumentCount, argumentVector);
-        userInterfaceManager->ApplyCommand("/control/execute vis.mac");
-        userInterface->SessionStart();
-        
-        delete userInterface;
-        delete visualizationManager;
-    }
+    auto* userInterface = new G4UIExecutive(argumentCount, argumentVector);
+    userInterfaceManager->ApplyCommand("/control/execute vis.mac");
+    userInterface->SessionStart();
 
-    // Free the store:
-    // user actions, physics list and detector description are
-    // owned and deleted by the run manager,
-    // so they should not be deleted in the main() program!
+    delete userInterface;
+    delete visualizationManager;
+  }
 
-    delete verbosity;
-    delete runManager;
+  // Free the store:
+  // user actions, physics list and detector description are
+  // owned and deleted by the run manager,
+  // so they should not be deleted in the main() program!
 
-    return 0;
+  delete verbosity;
+  delete runManager;
+
+  return 0;
 }

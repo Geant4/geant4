@@ -104,23 +104,28 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fMaterCmd) {
+  if (command == fMaterCmd)
+  {
     fDetector->SetMaterial(newValue);
   }
 
-  if (command == fSizeCmd) {
+  if (command == fSizeCmd)
+  {
     fDetector->SetSize(fSizeCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fMagFieldCmd) {
+  if (command == fMagFieldCmd)
+  {
     fDetector->SetMagField(fMagFieldCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fUpdateCmd) {
+  if (command == fUpdateCmd)
+  {
     fDetector->UpdateGeometry();
   }
 
-  if (command == fMaxStepCmd) {
+  if (command == fMaxStepCmd)
+  {
     fDetector->SetMaxStepSize(fMaxStepCmd->GetNewDoubleValue(newValue));
   }
 }

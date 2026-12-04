@@ -26,8 +26,8 @@
 /// \file LXeWLSSlab.hh
 /// \brief Definition of the LXeWLSSlab class
 
-#ifndef LXeWLSSlab_h
-#define LXeWLSSlab_h 1
+#ifndef LXEWLSSLAB_H
+#define LXEWLSSLAB_H
 
 #include "LXeDetectorConstruction.hh"
 

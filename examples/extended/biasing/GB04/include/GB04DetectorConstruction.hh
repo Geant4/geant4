@@ -26,8 +26,8 @@
 /// \file GB04DetectorConstruction.hh
 /// \brief Definition of the GB04DetectorConstruction class
 
-#ifndef GB04DetectorConstruction_h
-#define GB04DetectorConstruction_h 1
+#ifndef GB04DETECTORCONSTRUCTION_H
+#define GB04DETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"

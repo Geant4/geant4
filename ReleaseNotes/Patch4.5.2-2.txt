@@ -33,7 +33,7 @@ List of fixes included in this public patch since release 5.2.p01:
         generation in all materials with more than two elements.
     + cross_sections:
       o Fixes in the high energy equivalent photon generation in the
-        electronuclear interactions above 50 GeV. 
+        electronuclear interactions above 50 GeV.
 
   o Particles:
     ---------
@@ -57,7 +57,7 @@ List of fixes included in this public patch since release 5.2.p01:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 5.2-patch01.
      It is NOT a cumulative patch !

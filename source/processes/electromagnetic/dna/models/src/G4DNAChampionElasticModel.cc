@@ -277,7 +277,8 @@ void G4DNAChampionElasticModel::SampleSecondaries(std::vector<G4DynamicParticle*
   G4double phi = 2. * pi * G4UniformRand();
 
   G4ThreeVector zVers = aDynamicElectron->GetMomentumDirection();
-  G4ThreeVector xVers = zVers.orthogonal();
+  // Claude fix : addition of .unit()
+  G4ThreeVector xVers = zVers.orthogonal().unit();
   G4ThreeVector yVers = zVers.cross(xVers);
 
   G4double xDir = std::sqrt(1. - cosTheta * cosTheta);

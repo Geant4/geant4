@@ -28,6 +28,9 @@
 
 #include "DetectorConstruction.hh"
 
+#include "DetectorMessenger.hh"
+#include "TrackerSD.hh"
+
 #include "G4Box.hh"
 #include "G4Exception.hh"
 #include "G4GeometryManager.hh"
@@ -40,9 +43,6 @@
 #include "G4StateManager.hh"
 #include "G4SystemOfUnits.hh"
 #include "globals.hh"
-
-#include "DetectorMessenger.hh"
-#include "TrackerSD.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -75,7 +75,8 @@ void DetectorConstruction::DefineMaterials()
 {
   // Taking water from the NIST database
   G4NistManager* nist = G4NistManager::Instance();
-  if (!fMat) {
+  if (!fMat)
+  {
     fMat = nist->FindOrBuildMaterial("G4_WATER");
   }
 
@@ -88,7 +89,8 @@ void DetectorConstruction::DefineMaterials()
 
 void DetectorConstruction::CheckConsistency()
 {
-  if (!(fMaxRange > 0.)) {
+  if (!(fMaxRange > 0.))
+  {
     G4ExceptionDescription msg;
     msg << "fMaxRange must be > 0.\n"
         << "Please consider using the formula by Tabata for the calculation "
@@ -98,27 +100,26 @@ void DetectorConstruction::CheckConsistency()
         << "the z-axis.\n"
         << "Sizes along x- and y-axes are set by fHitSelRegXY and the "
         << "site radius." << G4endl;
-    G4Exception("DetectorConstruction::CheckConsistency()", "DetCons0001",
-                FatalException, msg);
+    G4Exception("DetectorConstruction::CheckConsistency()", "DetCons0001", FatalException, msg);
   }
-  if (!(fHitSelRegZ > 0.)) {
+  if (!(fHitSelRegZ > 0.))
+  {
     G4ExceptionDescription msg;
     msg << "fHitSelRegZ must be > 0.\n"
         << "Otherwise, no hits are eligible to set randomly the site "
         << "position using the weighted method.\n"
         << G4endl;
-    G4Exception("DetectorConstruction::CheckConsistency()", "DetCons0002",
-                FatalException, msg);
+    G4Exception("DetectorConstruction::CheckConsistency()", "DetCons0002", FatalException, msg);
   }
-  if (!(fHitSelRegXY > 0.)) {
+  if (!(fHitSelRegXY > 0.))
+  {
     G4ExceptionDescription msg;
     msg << "fHitSelRegXY must be > 0.\n"
         << "Otherwise, no hits are eligible to set randomly the site "
         << "position using the weighted method." << G4endl
         << "Note: This parameter, together with the site radius, sets the "
         << "world volume size along the xy-axes." << G4endl;
-    G4Exception("DetectorConstruction::CheckConsistency()", "DetCons0003",
-                FatalException, msg);
+    G4Exception("DetectorConstruction::CheckConsistency()", "DetCons0003", FatalException, msg);
   }
 }
 
@@ -147,19 +148,17 @@ G4VPhysicalVolume* DetectorConstruction::DefineWorld()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4VPhysicalVolume*
-DetectorConstruction::DefineSD(G4VPhysicalVolume* mother) const
+G4VPhysicalVolume* DetectorConstruction::DefineSD(G4VPhysicalVolume* mother) const
 {
   // Define the sensitive detector volume
 
   G4double SensDetZ = fHitSelRegZ + 4. * fSiteRadius;
   G4double SensDetXY = fHitSelRegXY + 4. * fSiteRadius;
 
-  auto* sSDbox =
-    new G4Box("SDbox", SensDetXY / 2., SensDetXY / 2., SensDetZ / 2.);
+  auto* sSDbox = new G4Box("SDbox", SensDetXY / 2., SensDetXY / 2., SensDetZ / 2.);
   auto* lSDbox = new G4LogicalVolume(sSDbox, fMat, "SDbox", 0, 0, 0);
-  G4VPhysicalVolume* SDbox = new G4PVPlacement(
-    0, G4ThreeVector(), lSDbox, "SDbox", mother->GetLogicalVolume(), false, 0);
+  G4VPhysicalVolume* SDbox =
+    new G4PVPlacement(0, G4ThreeVector(), lSDbox, "SDbox", mother->GetLogicalVolume(), false, 0);
   // Print the sensitive detector volume information
   PrintParameters(SDbox);
 
@@ -191,14 +190,16 @@ void DetectorConstruction::SetMaterial(const G4String& name)
 
   G4Material* mat = nist->FindOrBuildMaterial(name);
 
-  if (!mat) {
+  if (!mat)
+  {
     G4ExceptionDescription ed;
     ed << "Material '" << name << "' not found. Falling back to G4_WATER.";
     G4Exception("DetectorConstruction::SetMaterial", "MTK001", JustWarning, ed);
     mat = nist->FindOrBuildMaterial("G4_WATER");
   }
 
-  if (fMat != mat) {
+  if (fMat != mat)
+  {
     fMat = mat;
   }
 }
@@ -207,7 +208,8 @@ void DetectorConstruction::SetMaterial(const G4String& name)
 
 void DetectorConstruction::PrintParameters(G4VPhysicalVolume* physVol) const
 {
-  if (!physVol) {
+  if (!physVol)
+  {
     G4cerr << "Error: Physical volume is null!" << G4endl;
     return;
   }
@@ -223,13 +225,15 @@ void DetectorConstruction::PrintParameters(G4VPhysicalVolume* physVol) const
   G4cout << "Material: " << material->GetName() << G4endl;
 
   // Detect shape and print dimensions accordingly
-  if (auto box = dynamic_cast<G4Box*>(solid)) {
+  if (auto box = dynamic_cast<G4Box*>(solid))
+  {
     G4cout << "Shape: Box" << G4endl;
     G4cout << "Dimensions (full): " << 2 * box->GetXHalfLength() / mm << " x "
-           << 2 * box->GetYHalfLength() / mm << " x "
-           << 2 * box->GetZHalfLength() / mm << " mm" << G4endl;
+           << 2 * box->GetYHalfLength() / mm << " x " << 2 * box->GetZHalfLength() / mm << " mm"
+           << G4endl;
   }
-  else {
+  else
+  {
     G4cout << "Shape: Unknown or not handled yet." << G4endl;
   }
 

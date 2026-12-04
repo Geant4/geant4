@@ -90,7 +90,8 @@ G4bool Par01CalorimeterHit::operator==(const Par01CalorimeterHit& right) const
 void Par01CalorimeterHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Transform3D trans(fRot, fPosition);
     G4VisAttributes attribs;
     const G4VisAttributes* pVA = fLogV->GetVisAttributes();

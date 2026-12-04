@@ -38,41 +38,36 @@
 //    *******************************
 //
 //
-#include "G4Types.hh"
-#include "G4RunManagerFactory.hh"
-#include "G4UImanager.hh"
-#include "G4UIExecutive.hh"
 #include "BrachyActionInitialization.hh"
-#include "G4VisExecutive.hh"
 #include "BrachyDetectorConstruction.hh"
 #include "BrachyPhysicsList.hh"
 #include "BrachyPrimaryGeneratorAction.hh"
-#include "G4SDManager.hh"
-#include "Randomize.hh"
-#include "G4RunManager.hh"
-#include "G4SDManager.hh"
-#include "G4UImanager.hh"
-#include "G4UImessenger.hh"
-
-#include "G4ScoringManager.hh"
-#include "G4UIExecutive.hh"
-
-#include "G4ScoringManager.hh"
 #include "BrachyUserScoreWriter.hh"
 
-int main(int argc ,char ** argv)
+#include "G4RunManager.hh"
+#include "G4RunManagerFactory.hh"
+#include "G4SDManager.hh"
+#include "G4ScoringManager.hh"
+#include "G4Types.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4UImessenger.hh"
+#include "G4VisExecutive.hh"
+#include "Randomize.hh"
+
+int main(int argc, char** argv)
 
 {
- // Construct the default run manager
- //
+  // Construct the default run manager
+  //
   auto* pRunManager = G4RunManagerFactory::CreateRunManager();
   G4int nThreads = 4;
   pRunManager->SetNumberOfThreads(nThreads);
- 
+
   G4cout << "***********************" << G4endl;
   G4cout << "*** Seed: " << G4Random::getTheSeed() << " ***" << G4endl;
   G4cout << "***********************" << G4endl;
- 
+
   // Access to the Scoring Manager pointer
 
   G4ScoringManager* scoringManager = G4ScoringManager::GetScoringManager();
@@ -81,19 +76,19 @@ int main(int argc ,char ** argv)
   scoringManager->SetScoreWriter(new BrachyUserScoreWriter());
 
   // Initialize the physics component
-  pRunManager -> SetUserInitialization(new BrachyPhysicsList);
+  pRunManager->SetUserInitialization(new BrachyPhysicsList);
 
   // Initialize the detector component
-  auto pDetectorConstruction = new  BrachyDetectorConstruction();
-  pRunManager -> SetUserInitialization(pDetectorConstruction);
+  auto pDetectorConstruction = new BrachyDetectorConstruction();
+  pRunManager->SetUserInitialization(pDetectorConstruction);
 
   // User action initialization
 
- auto actions = new BrachyActionInitialization();
+  auto actions = new BrachyActionInitialization();
   pRunManager->SetUserInitialization(actions);
 
-  //Initialize G4 kernel
- // pRunManager -> Initialize();
+  // Initialize G4 kernel
+  // pRunManager -> Initialize();
 
   // Visualization manager
   G4VisManager* visManager = new G4VisExecutive;
@@ -101,23 +96,23 @@ int main(int argc ,char ** argv)
 
   // get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
-  if (argc == 1)   // Define UI session for interactive mode.
-    {
-      auto ui = new G4UIExecutive(argc, argv);
-      G4cout << " UI session starts ..." << G4endl;
-      UImanager -> ApplyCommand("/control/execute VisualisationMacro.mac");
-      ui -> SessionStart();
-      delete ui;
-    }
-  else           // Batch mode
-    {
-      G4String command = "/control/execute ";
-      G4String fileName = argv[1];
-      UImanager -> ApplyCommand(command+fileName);
-    }
+  if (argc == 1)  // Define UI session for interactive mode.
+  {
+    auto ui = new G4UIExecutive(argc, argv);
+    G4cout << " UI session starts ..." << G4endl;
+    UImanager->ApplyCommand("/control/execute VisualisationMacro.mac");
+    ui->SessionStart();
+    delete ui;
+  }
+  else  // Batch mode
+  {
+    G4String command = "/control/execute ";
+    G4String fileName = argv[1];
+    UImanager->ApplyCommand(command + fileName);
+  }
 
   // Job termination
- // Close the root file
+  // Close the root file
 
   delete visManager;
   delete pRunManager;

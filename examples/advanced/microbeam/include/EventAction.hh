@@ -24,16 +24,16 @@
 // ********************************************************************
 //
 // This example is provided by the Geant4-DNA collaboration
-// Any report or published results obtained using the Geant4-DNA software 
+// Any report or published results obtained using the Geant4-DNA software
 // shall cite the following Geant4-DNA collaboration publication:
 // Med. Phys. 37 (2010) 4692-4708
 // The Geant4-DNA web site is available at http://geant4-dna.org
-// 
+//
 // If you use this example, please cite the following publication:
 // Rad. Prot. Dos. 133 (2009) 2-11
 
-#ifndef EventAction_h
-#define EventAction_h 1
+#ifndef EVENTACTION_H
+#define EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
@@ -48,10 +48,8 @@ class EventAction : public G4UserEventAction
 
     void BeginOfEventAction(const G4Event*) override;
     void EndOfEventAction(const G4Event*) override;
-    
-  private:  
+
+  private:
     RunAction* fRun;
 };
 #endif
-
-    

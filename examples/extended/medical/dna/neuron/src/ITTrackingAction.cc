@@ -99,7 +99,8 @@ void ITTrackingAction::PreUserTrackingAction(const G4Track* track)
   //}
   // count secondary particles in neuron
   // else //
-  if (volumeStep != volumeMedium && volumeStep != volumeSlice) {
+  if (volumeStep != volumeMedium && volumeStep != volumeSlice)
+  {
     run->MoleculeCountNeuron(molecule);
     // run->MoleculeCountNeuron(moleculeName,GTime);
 

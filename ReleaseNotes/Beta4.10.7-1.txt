@@ -77,7 +77,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Tested platforms:
     + Linux, gcc-4.9.3.
@@ -493,7 +493,7 @@ List of features and fixes included in this Beta release since 10.6.p02:
         methods.
       o G4LindhardSorensenData: fixed few numbers in the data table.
       o G4eeToTwoGammaModel: code cleanup; added static flag, which identifies
-        if electron motion is taken into account for sampling of acollinearity, 
+        if electron motion is taken into account for sampling of acollinearity,
         when annihilation happens at rest; ensuring that by default no extra
         computation is performed; also removed extra printout at initialisation
         and extra data structure.
@@ -621,7 +621,7 @@ List of features and fixes included in this Beta release since 10.6.p02:
     + models/lepto_nuclear
       o G4NuMuNucleusCcModel, G4NeutrinoNucleusModel, new access methods
         and minor fixes in in nu-mu nucleus model.
-      o Added classes G4ANuElNucleusCcModel and G4ANuElNucleusNcModel, 
+      o Added classes G4ANuElNucleusCcModel and G4ANuElNucleusNcModel,
         for anti_nu_e. Initialization from G4PARTICLEXS (neutrino/anti_nu_e).
       o Added classes G4NuElNucleusCcModel and G4NuElNucleusNcModel,
         for nu_e. Initialization from G4PARTICLEXS (neutrino/nu_e).
@@ -696,7 +696,7 @@ List of features and fixes included in this Beta release since 10.6.p02:
       o G4QuasiElasticChannel: use inheritance from G4HadronicInteraction.
         In G4TheoFSGenerator do not destruct G4QuasiElasticChannel.
       o G4QuasiElasticChannel, G4TheoFSGenerator: clean-up; use of C++11
-        keywords and loops, removed unused methods, formatting. 
+        keywords and loops, removed unused methods, formatting.
     + models/util
       o Fixed compilation warnings on clang-10.
     + processes
@@ -750,7 +750,7 @@ List of features and fixes included in this Beta release since 10.6.p02:
 
   o Track & Tracking
     ----------------
-    + G4Track: use new G4OpticalPhoton PDG code; removed static thread local 
+    + G4Track: use new G4OpticalPhoton PDG code; removed static thread local
       variables; slightly simplified velocity computation; fixed Coverity
       warnings connected with unnecessary checks for valid pointers to G4Step
       and G4DynamicParticle; removed commented code.
@@ -882,4 +882,3 @@ List of features and fixes included in this Beta release since 10.6.p02:
       o In Run, corrected a protection on maximum number of histograms.
 
  ----------------------------------------------------------------------------
- 

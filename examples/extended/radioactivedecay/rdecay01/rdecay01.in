@@ -11,13 +11,13 @@
 /rdecay01/fullChain false
 #
 /tracking/verbose 2
-/run/beamOn 
+/run/beamOn
 /tracking/verbose 0
 #
-/run/printProgress 10000  
+/run/printProgress 10000
 /run/beamOn 100000
 #
-/rdecay01/fullChain true  
+/rdecay01/fullChain true
 /run/beamOn 100000
 #
 # test biasing:

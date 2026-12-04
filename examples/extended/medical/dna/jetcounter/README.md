@@ -4,7 +4,7 @@
 * e-mail:marcin.pietrzak@fuw.edu.pl  or marcin.pietrzak@ncbj.gov.pl \n
 
 This example is provided by the Geant4-DNA collaboration \n
-Any report or published results obtained using the Geant4-DNA software \n  
+Any report or published results obtained using the Geant4-DNA software \n
 shall cite the following Geant4-DNA collaboration publications: \n
 [1] Med. Phys. 37 (2010) 4692-4708 \n
 [2] Phys. Med. 31 (2015) 861-874 \n

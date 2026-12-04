@@ -124,7 +124,7 @@ illustrates the usage of a dedicated UI command :
 /step/recordOnlyFirstStep value
 ```
 
-where value is 0 or 1. Setting value to 1 only records the first step and then kills 
+where value is 0 or 1. Setting value to 1 only records the first step and then kills
 the track and its secondaries.
 
 The naming scheme for particles and processes on the displayed ROOT plots

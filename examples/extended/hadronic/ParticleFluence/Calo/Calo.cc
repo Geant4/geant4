@@ -53,9 +53,11 @@ int main(int argc, char** argv)
   runManager->Initialize();
 
   G4UImanager* UI = G4UImanager::GetUIpointer();
-  if (argc == 1) {  // Define UI session for interactive mode.
+  if (argc == 1)
+  {  // Define UI session for interactive mode.
   }
-  else {  // Batch mode
+  else
+  {  // Batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
     UI->ApplyCommand(command + fileName);

@@ -32,11 +32,11 @@
 #include "G4AnalysisUtilities.hh"
 #include "G4RootRFileManager.hh"
 
-#include "tools/rroot/fac"
-#include "tools/rroot/file"
-#include "tools/rroot/rall"
-#include "tools/rroot/streamers"
-#include "tools/rroot/tree"
+#include "tools/rroot/fac.hh"
+#include "tools/rroot/file.hh"
+#include "tools/rroot/rall.hh"
+#include "tools/rroot/streamers.hh"
+#include "tools/rroot/tree.hh"
 
 using namespace G4Analysis;
 

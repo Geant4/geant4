@@ -34,23 +34,20 @@
 //
 //
 
-#ifndef PurgMagTrackingAction_h
-#define PurgMagTrackingAction_h 1
+#ifndef PURGMAGTRACKINGACTION_H
+#define PURGMAGTRACKINGACTION_H
 
 #include "G4UserTrackingAction.hh"
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class PurgMagTrackingAction : public G4UserTrackingAction 
+class PurgMagTrackingAction : public G4UserTrackingAction
 {
-
-  public:  
+  public:
     PurgMagTrackingAction();
-   ~PurgMagTrackingAction() {};
-   
-    void PostUserTrackingAction(const G4Track*);
+    ~PurgMagTrackingAction() {};
 
+    void PostUserTrackingAction(const G4Track*);
 };
 
 #endif

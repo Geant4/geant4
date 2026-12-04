@@ -29,8 +29,8 @@
 // Simplified setup for ALICE XTR test beam (~2004).
 // Runs by : Test salice.mac
 
-#ifndef DetectorALICE06_h
-#define DetectorALICE06_h 1
+#ifndef DETECTORALICE06_H
+#define DETECTORALICE06_H
 
 #include "RadiatorDescription.hh"
 

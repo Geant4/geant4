@@ -7,10 +7,10 @@
 *************************************************************
 
 You are using the RE02PhysicsList
-This PhysicsList originally comes from 
-example/extended/analysis/A01, and is modified 
+This PhysicsList originally comes from
+example/extended/analysis/A01, and is modified
 in Hadron Physics in order to involve Binary Cascade
-at low energy region and inelastic process for generic ions. 
+at low energy region and inelastic process for generic ions.
 Full set of particles (barions bosons and mesons) will be created and
 Standard EM Physics and Low & High Energy parameterized models will be applied.
 RE02PhysicsList is optimized for robustness
@@ -51,7 +51,7 @@ Registered model factories:
   drawByParticleID
   drawByOriginVolume
 
-Registered models: 
+Registered models:
   None
 
 Registered filter factories:
@@ -63,12 +63,12 @@ Registered filters:
   None
 
 
-The materials defined are : 
+The materials defined are :
 
 
 ***** Table : Nb of materials = 3 *****
 
- Material:   G4_AIR     density:  1.205 mg/cm3  temperature: 273.15 K  pressure:   1.00 atm  RadLength: 303.921 m  
+ Material:   G4_AIR     density:  1.205 mg/cm3  temperature: 273.15 K  pressure:   1.00 atm  RadLength: 303.921 m
    --->  Element: C (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
    --->  Isotope:     C   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
    --->  Isotope:     C   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %  ElmMassFraction:   0.01 %  ElmAbundance   0.02 %
@@ -84,7 +84,7 @@ The materials defined are :
    --->  Isotope:    Ar   Z = 18   N =  38   A =  37.96 g/mole   abundance:   0.06 %
    --->  Isotope:    Ar   Z = 18   N =  40   A =  39.96 g/mole   abundance:  99.60 %  ElmMassFraction:   1.28 %  ElmAbundance   0.47 %
 
- Material: G4_WATER H_2O   density:  1.000 g/cm3   temperature: 273.15 K  pressure:   1.00 atm  RadLength:  36.083 cm 
+ Material: G4_WATER H_2O   density:  1.000 g/cm3   temperature: 273.15 K  pressure:   1.00 atm  RadLength:  36.083 cm
    --->  Element: H (H)   Z =  1.0   N =   1.0   A =   1.01 g/mole
    --->  Isotope:     H   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
    --->  Isotope:     H   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %  ElmMassFraction:  11.19 %  ElmAbundance  66.67 %
@@ -93,7 +93,7 @@ The materials defined are :
    --->  Isotope:     O   Z =  8   N =  17   A =  17.00 g/mole   abundance:   0.04 %
    --->  Isotope:     O   Z =  8   N =  18   A =  18.00 g/mole   abundance:   0.20 %  ElmMassFraction:  88.81 %  ElmAbundance  33.33 %
 
- Material:    G4_Pb     density: 11.350 g/cm3   temperature: 273.15 K  pressure:   1.00 atm  RadLength:   5.613 mm 
+ Material:    G4_Pb     density: 11.350 g/cm3   temperature: 273.15 K  pressure:   1.00 atm  RadLength:   5.613 mm
    --->  Element: Pb (Pb)   Z = 82.0   N = 207.2   A = 207.22 g/mole
    --->  Isotope:    Pb   Z = 82   N = 204   A = 203.97 g/mole   abundance:   1.40 %
    --->  Isotope:    Pb   Z = 82   N = 206   A = 205.97 g/mole   abundance:  24.10 %
@@ -122,14 +122,14 @@ gamma
 gamma
 -------------------------------------------
  G4SDKineticEnergyFilter:: gammaE filter LowE  1 MeV HighE 10 MeV
-Thank you for using G4BinaryCascade. 
-Thank you for using G4BinaryCascade. 
-Thank you for using G4BinaryCascade. 
+Thank you for using G4BinaryCascade.
+Thank you for using G4BinaryCascade.
+Thank you for using G4BinaryCascade.
 /run/verbose 2
 #/event/verbose 0
 #/tracking/verbose 1
-# 
-# 
+#
+#
 #/vis/scene/create
 #
 # Create a scene handler for a specific graphics system
@@ -151,9 +151,9 @@ Thank you for using G4BinaryCascade.
 #  Beam Parameters
 #  for carbon ion.
 #   UIcommands from G4ParticleGun.
-# 
+#
 /gun/particle ion
-/gun/ion 6 12  
+/gun/ion 6 12
 #
 # Kinetic Energy.
 # 195.MeV/u * 12(AtomicMass) = 2340. MeV
@@ -162,7 +162,7 @@ Thank you for using G4BinaryCascade.
 #
 /gun/position 0 0 -100 cm
 /gun/direction 0 0 1
-#  
+#
 /run/beamOn 10000
 
 conv:  Total cross sections has a good parametrisation from 1.5 MeV to 100 GeV for all Z;
@@ -175,7 +175,7 @@ compt:  Total cross sections has a good parametrisation from 10 KeV to (100/Z) G
       tables are built for  gamma
       Lambda tables from 100 eV  to 100 GeV in 90 bins.
 
-phot:  Total cross sections from Sandia parametrisation. 
+phot:  Total cross sections from Sandia parametrisation.
 
 msc:  Model variant of multiple scattering for e-
       Lambda tables from 100 eV  to 100 TeV in 120 bins.
@@ -190,7 +190,7 @@ eIoni:   tables are built for  e-
 eBrem:   tables are built for  e-
       dE/dx and range tables from 100 eV  to 100 TeV in 120 bins.
       Lambda tables from threshold to 100 TeV in 120 bins.
-      Total cross sections from a parametrisation based on the EEDL data library. 
+      Total cross sections from a parametrisation based on the EEDL data library.
       Good description from 1 KeV to 100 GeV, log scale extrapolation above 100 GeV.
 
 eIoni:   tables are built for  e+
@@ -202,7 +202,7 @@ eIoni:   tables are built for  e+
 eBrem:   tables are built for  e+
       dE/dx and range tables from 100 eV  to 100 TeV in 120 bins.
       Lambda tables from threshold to 100 TeV in 120 bins.
-      Total cross sections from a parametrisation based on the EEDL data library. 
+      Total cross sections from a parametrisation based on the EEDL data library.
       Good description from 1 KeV to 100 GeV, log scale extrapolation above 100 GeV.
 
 annihil:       Heilter model of formula of annihilation into 2 photons
@@ -241,7 +241,7 @@ hIoni:   tables are built for  anti_proton
 muIoni:   tables are built for  mu+
       dE/dx and range tables from 100 eV  to 100 TeV in 120 bins.
       Lambda tables from threshold to 100 TeV in 120 bins.
-      Bether-Bloch model for E > 0.2 MeV, parametrisation of Bragg peak below, 
+      Bether-Bloch model for E > 0.2 MeV, parametrisation of Bragg peak below,
       radiative corrections for E > 1 GeV
       Step function: finalRange(mm)= 1, dRoverRange= 0.2, integral: 1
 
@@ -252,29 +252,29 @@ msc:  Model variant of multiple scattering for mu+
 muBrems:   tables are built for  mu+
       dE/dx and range tables from 100 eV  to 100 TeV in 120 bins.
       Lambda tables from threshold to 100 TeV in 120 bins.
-      Parametrised model 
+      Parametrised model
 
 muPairProd:   tables are built for  mu+
       dE/dx and range tables from 100 eV  to 100 TeV in 120 bins.
       Lambda tables from threshold to 100 TeV in 120 bins.
-      Parametrised model 
+      Parametrised model
 
 muIoni:   tables are built for  mu-
       dE/dx and range tables from 100 eV  to 100 TeV in 120 bins.
       Lambda tables from threshold to 100 TeV in 120 bins.
-      Bether-Bloch model for E > 0.2 MeV, parametrisation of Bragg peak below, 
+      Bether-Bloch model for E > 0.2 MeV, parametrisation of Bragg peak below,
       radiative corrections for E > 1 GeV
       Step function: finalRange(mm)= 1, dRoverRange= 0.2, integral: 1
 
 muBrems:   tables are built for  mu-
       dE/dx and range tables from 100 eV  to 100 TeV in 120 bins.
       Lambda tables from threshold to 100 TeV in 120 bins.
-      Parametrised model 
+      Parametrised model
 
 muPairProd:   tables are built for  mu-
       dE/dx and range tables from 100 eV  to 100 TeV in 120 bins.
       Lambda tables from threshold to 100 TeV in 120 bins.
-      Parametrised model 
+      Parametrised model
 
 hIoni:   tables are built for  pi+
       dE/dx and range tables from 100 eV  to 100 TeV in 120 bins.
@@ -295,30 +295,30 @@ msc:  Model variant of multiple scattering for pi-
       Boundary/stepping algorithm is active with facrange= 0.02  Step limitation 1
 
 Region <DefaultRegionForTheWorld> -- appears in <World> world volume
- Materials : G4_AIR G4_WATER G4_Pb 
- Production cuts :  gamma 1 mm     e- 1 mm     e+ 1 mm 
+ Materials : G4_AIR G4_WATER G4_Pb
+ Production cuts :  gamma 1 mm     e- 1 mm     e+ 1 mm
 
 ========= Table of registered couples ==============================
 
-Index : 0     used in the geometry : Yes     recalculation needed : No 
+Index : 0     used in the geometry : Yes     recalculation needed : No
  Material : G4_AIR
- Range cuts        :  gamma 1 mm     e- 1 mm     e+ 1 mm 
- Energy thresholds :  gamma 990 eV     e- 990 eV     e+ 990 eV 
- Region(s) which use this couple : 
+ Range cuts        :  gamma 1 mm     e- 1 mm     e+ 1 mm
+ Energy thresholds :  gamma 990 eV     e- 990 eV     e+ 990 eV
+ Region(s) which use this couple :
     DefaultRegionForTheWorld
 
-Index : 1     used in the geometry : Yes     recalculation needed : No 
+Index : 1     used in the geometry : Yes     recalculation needed : No
  Material : G4_WATER
- Range cuts        :  gamma 1 mm     e- 1 mm     e+ 1 mm 
+ Range cuts        :  gamma 1 mm     e- 1 mm     e+ 1 mm
  Energy thresholds :  gamma 2.90186 keV    e- 347.138 keV    e+ 338.695 keV
- Region(s) which use this couple : 
+ Region(s) which use this couple :
     DefaultRegionForTheWorld
 
-Index : 2     used in the geometry : Yes     recalculation needed : No 
+Index : 2     used in the geometry : Yes     recalculation needed : No
  Material : G4_Pb
- Range cuts        :  gamma 1 mm     e- 1 mm     e+ 1 mm 
+ Range cuts        :  gamma 1 mm     e- 1 mm     e+ 1 mm
  Energy thresholds :  gamma 100.511 keV    e- 1.37814 MeV    e+ 1.28002 MeV
- Region(s) which use this couple : 
+ Region(s) which use this couple :
     DefaultRegionForTheWorld
 
 ====================================================================

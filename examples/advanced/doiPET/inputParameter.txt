@@ -2,7 +2,7 @@
 #For theoretical look-up table (equally spaced position response), the out most reflector value is set to be 0
 
 #Reflector pattern for layer 1
-reflectorLayer1_Tangential:	1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 
+reflectorLayer1_Tangential:	1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1
 reflectorLayer1_Axial:	1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1
 #
 #Reflector pattern for layer 2
@@ -11,7 +11,7 @@ reflectorLayer2_Axial:	0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
 #
 #Reflector pattern for layer 3
 reflectorLayer3_Tangential:	0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
-reflectorLayer3_Axial:	1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 
+reflectorLayer3_Axial:	1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1
 #
 #Reflector pattern for layer 4
 reflectorLayer4_Tangential:	0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
@@ -25,7 +25,7 @@ module_DeadTime: 0 ns
 
 #choose type of resolution
 fixedResolution: false
-	
+
 crystalResolutionMin: 0.13
 crystalResolutionMax: 0.17
 
@@ -40,7 +40,7 @@ crystalQuantumEfficiency: 1.0
 lowerThreshold: 400 keV
 upperThreshold: 600 keV
 triggerEnergy:  0.05 keV # equals to 50 eV
- 
+
 #Apply Anger logic calculation
 ApplyAngerLogic: true
 
@@ -49,5 +49,3 @@ PMTblurring: 1.5 1.5
 
 #Choose the type of output: singlesOutput or coincidenceOutput
 TypeOfOutput: singlesOutput
-
-

@@ -32,38 +32,46 @@
 // File name:     G4RDPhotoElectricAngularGeneratorSimple
 //
 // Author:        Andreia Trindade (andreia@lip.pt)
-// 
+//
 // Creation date: 10 May 2004
 //
-// Modifications: 
+// Modifications:
 // 10 May 2003       A. Trindade    First implementation acording with new design
 //
-// Class Description: 
+// Class Description:
 //
 // Concrete class for PhotoElectric Electron Angular Distribution Generation - ( < 4.6.2 model)
 //
-// Class Description: End 
+// Class Description: End
 //
 // -------------------------------------------------------------------
 //
-//    
+//
 
 #include "G4RDPhotoElectricAngularGeneratorSimple.hh"
+
 #include "Randomize.hh"
-
-//    
-
-G4RDPhotoElectricAngularGeneratorSimple::G4RDPhotoElectricAngularGeneratorSimple(const G4String& name):G4RDVPhotoElectricAngularDistribution(name)
-{;}
-
-//    
-
-G4RDPhotoElectricAngularGeneratorSimple::~G4RDPhotoElectricAngularGeneratorSimple() 
-{;}
 
 //
 
-G4ThreeVector G4RDPhotoElectricAngularGeneratorSimple::GetPhotoElectronDirection(const G4ThreeVector& direction, const G4double, const G4ThreeVector&, const G4int) const
+G4RDPhotoElectricAngularGeneratorSimple::G4RDPhotoElectricAngularGeneratorSimple(
+  const G4String& name)
+  : G4RDVPhotoElectricAngularDistribution(name)
+{
+  ;
+}
+
+//
+
+G4RDPhotoElectricAngularGeneratorSimple::~G4RDPhotoElectricAngularGeneratorSimple()
+{
+  ;
+}
+
+//
+
+G4ThreeVector G4RDPhotoElectricAngularGeneratorSimple::GetPhotoElectronDirection(
+  const G4ThreeVector& direction, const G4double, const G4ThreeVector&, const G4int) const
 {
   return direction;
 }
@@ -76,4 +84,4 @@ void G4RDPhotoElectricAngularGeneratorSimple::PrintGeneratorInformation() const
   G4cout << "Simple Photoelectric Angular Generator" << G4endl;
   G4cout << "Photoelectron is emmited with the same direction " << G4endl;
   G4cout << "than the incident photon (see Physics Reference Manual) \n" << G4endl;
-} 
+}

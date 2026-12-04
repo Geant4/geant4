@@ -250,7 +250,23 @@ G4ThreeVector G4SubtractionSolid::SurfaceNormal(const G4ThreeVector& p) const
 
 G4double G4SubtractionSolid::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) const
 {
+  if (p.mag2() > 1.e12)
+  {
+    G4double distance = DistanceToInFar(p, v);
+    if (distance >= 0.)
+    {
+      return distance;
+    }
+  }
+
   G4double dist = 0.0, dist2 = 0.0, disTmp = 0.0;
+
+  // An entry returned by A can round outside A; only B can hide that entry.
+  //
+  const auto removed = [this](const G4ThreeVector& q) {
+    const EInside inB = fPtrSolidB->Inside(q);
+    return inB == kInside || (inB == kSurface && Inside(q) == kOutside);
+  };
 
 #ifdef G4BOOLDEBUG
   if (Inside(p) == kInside)
@@ -286,7 +302,7 @@ G4double G4SubtractionSolid::DistanceToIn(const G4ThreeVector& p, const G4ThreeV
         }
         dist += disTmp;
 
-        if (Inside(p + dist * v) == kOutside)
+        if (removed(p + dist * v))
         {
           disTmp = fPtrSolidB->DistanceToOut(p + dist * v, v);
           dist2 = dist + disTmp;
@@ -319,6 +335,10 @@ G4double G4SubtractionSolid::DistanceToIn(const G4ThreeVector& p, const G4ThreeV
             return dist;
           }
         }
+        else
+        {
+          return dist;
+        }
       } while (Inside(p + dist * v) == kOutside);
     }
   }
@@ -332,7 +352,7 @@ G4double G4SubtractionSolid::DistanceToIn(const G4ThreeVector& p, const G4ThreeV
     }
 
     G4int count2 = 0;
-    while (Inside(p + dist * v) == kOutside)  // pushing loop
+    while (removed(p + dist * v))  // pushing loop
     {
       disTmp = fPtrSolidB->DistanceToOut(p + dist * v, v);
       dist += disTmp;
@@ -556,6 +576,11 @@ G4double G4SubtractionSolid::GetCubicVolume()
     return fCubicVolume;
   }
   G4RecursiveAutoLock l(&subMutex);
+  if (fCubicVolume >= 0.)
+  {
+    l.unlock();
+    return fCubicVolume;
+  }
   G4ThreeVector bminA, bmaxA, bminB, bmaxB;
   fPtrSolidA->BoundingLimits(bminA, bmaxA);
   fPtrSolidB->BoundingLimits(bminB, bmaxB);

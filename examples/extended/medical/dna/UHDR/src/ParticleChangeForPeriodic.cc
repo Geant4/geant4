@@ -66,7 +66,8 @@ G4Step* ParticleChangeForPeriodic::UpdateStepForPostStep(G4Step* pStep)
   pPostStepPoint->SetPolarization(fProposedPolarization);
   pPostStepPoint->SetPosition(fProposedPosition);
 
-  if (isParentWeightProposed) {
+  if (isParentWeightProposed)
+  {
     pPostStepPoint->SetWeight(theParentWeight);
   }
 

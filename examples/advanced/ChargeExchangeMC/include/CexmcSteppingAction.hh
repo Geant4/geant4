@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
@@ -46,25 +46,22 @@
 
 #include <G4UserSteppingAction.hh>
 
-class  G4Step;
-class  G4LogicalVolume;
-class  CexmcPhysicsManager;
+class G4Step;
+class G4LogicalVolume;
+class CexmcPhysicsManager;
 
-
-class  CexmcSteppingAction : public G4UserSteppingAction
+class CexmcSteppingAction : public G4UserSteppingAction
 {
-    public:
-        explicit CexmcSteppingAction( CexmcPhysicsManager *  physicsManager );
+  public:
+    explicit CexmcSteppingAction(CexmcPhysicsManager* physicsManager);
 
-    public:
-        void  UserSteppingAction( const G4Step *  step );
+  public:
+    void UserSteppingAction(const G4Step* step);
 
-    private:
-        CexmcPhysicsManager *    physicsManager;
+  private:
+    CexmcPhysicsManager* physicsManager;
 
-        const G4LogicalVolume *  targetVolume;
+    const G4LogicalVolume* targetVolume;
 };
 
-
 #endif
-

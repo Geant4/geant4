@@ -126,7 +126,7 @@ List of fixes included in this public patch since the public release 10.2:
         Some code cleanup and performance improvements.
       o Fixed sampling of scattering angle in G4eSingleCoulombScatteringModel.
         Addressing problem report #1823.
-      o G4GoudsmitSaundersonMscModel G4GoudsmitSaundersonTable: updated step 
+      o G4GoudsmitSaundersonMscModel G4GoudsmitSaundersonTable: updated step
         limitations. Fixed Coverity defects and improved comments.
     + utils:
       o G4EmSaturation: corrected method name from VisibleEnergyDeposition() to
@@ -157,8 +157,8 @@ List of fixes included in this public patch since the public release 10.2:
     + models/abla:
       o Fixed bug in de-excitation of boosted nucleon remnants.
     + models/de_excitation:
-      o G4GammaTransition: added protection against rare problem in sampling 
-        of internal conversion when transition energy is lower than atomic 
+      o G4GammaTransition: added protection against rare problem in sampling
+        of internal conversion when transition energy is lower than atomic
         level energy: instead of stopping the cascade, set bound level energy
         to zero and produce final e-; this allows to complete radioactive-decay
         cascade. Addressing problem report #1806.
@@ -238,7 +238,7 @@ List of fixes included in this public patch since the public release 10.2:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.2.
   o  Technical notes distributed for release 10.2 are also applicable and

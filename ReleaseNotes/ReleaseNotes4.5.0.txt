@@ -17,7 +17,7 @@ to the related History files):
         definition.
       o AIX-xlC.gmk: updated for porting on AIX with xlC 6.0 (unsupported).
       o WIN32-g++.gmk: updated setup to compile with -ansi and gcc-2.95.3
-        for most recent versions of CygWin (unsupported). 
+        for most recent versions of CygWin (unsupported).
       o Darwin-g++.gmk: updated setup to support MacOS 10.2 (unsupported).
     - liblist.c:
       o Enhanced script to provide the whole list of installed libraries
@@ -125,13 +125,13 @@ to the related History files):
       o New design iteration for importance biasing and scoring and
         reorganisation of classes to proper modules (digits+hits/detector,
         event and processes/transportation).
-        + no biasing is applied between cells that are not known by 
+        + no biasing is applied between cells that are not known by
           the G4IStore and its neighbors.
         + importance value 0 is allowed to flag that no biasing should
           be done betweeen the cell and its neighbors.
         + changed G4ParallelNavigator to use G4TouchableHanle and
           LocateGlobalPointAndSetup().
-        + renamed G4VPScorer to G4VScorer and G4PStep to G4GeometryCellStep 
+        + renamed G4VPScorer to G4VScorer and G4PStep to G4GeometryCellStep
         + changes to handle 'pre' and 'post' importance in
           G4(V)ImportanceAlgorithm, G4ImportanceSplitExaminer and
           G4ImportanceFinder.
@@ -142,19 +142,19 @@ to the related History files):
       o Added checks for illegal geometry contructions for G4PVReplica and
         G4PVParameterised. Contructors now verify unicity of daughter volumes
         for replicas and parameterised volumes, as well as checks for attempt
-        to replicate/parameterise the world volume. 
+        to replicate/parameterise the world volume.
       o Added pure virtual method StreamInfo() in  G4VSolid to stream contents
         of a solid to a generic output stream. Interface change required for
         all derived concrete solids.
         Added method DumpInfo() using StreamInfo() to dump contents to the
-        standard output. 
+        standard output.
       o G4AssemblyVolume:
-        + Fixed bug #409 concerning missing imprint counter method. 
-        + Fixed bug #410 concerning the internal counting mechanism. 
-          Added accessor methods for retrieving the instance ID. 
+        + Fixed bug #409 concerning missing imprint counter method.
+        + Fixed bug #410 concerning the internal counting mechanism.
+          Added accessor methods for retrieving the instance ID.
       o Added new method IsParameterised() for G4PVParameterised and
         G4PVPlacement, to enquire for existing parameterisation for a placed
-        volume. 
+        volume.
       o Added methods IsParameterised() and GetMultiplicity() for G4PVReplica
         and G4VPhysicalVolume to enquire for existing parameterisation of
         placed volume, and number of replicated volumes.
@@ -164,26 +164,26 @@ to the related History files):
         Field Manager to the daughter volumes. Fixes bug report for field
         by logical volume.
     - Solids
-      o Implemented mechanism for dumping contents of solids to streams. 
+      o Implemented mechanism for dumping contents of solids to streams.
       o G4Cons: bug fixed in DistanceToIn(p,v) concerning z-crossing at
         the edge with Rmin,Rmax.
       o Boolean solids:
         + Added method CleanTransformations() to G4DisplacedSolid and
           corrected implementation in destructor of G4BooleanSolid not to
-          call for deletion of G4VSolid in the case where displacement is used. 
+          call for deletion of G4VSolid in the case where displacement is used.
           Fixes a problem noticed on Linux-g++ at application closeout for
-          double deletion of a solid in such special case. 
+          double deletion of a solid in such special case.
       o BREPS solids:
         + Fix in G4BREPSolidPCone in construction for creation of
           begin & end planar surfaces in the case where
-          [RMIN[0] == 0.0 && RMAX[0] > 0.0] and/or 
-          [RMIN[sections] == 0.0 && RMAX[sections] > 0.0]. 
-          Fixes problem report #419. 
+          [RMIN[0] == 0.0 && RMAX[0] > 0.0] and/or
+          [RMIN[sections] == 0.0 && RMAX[sections] > 0.0].
+          Fixes problem report #419.
         + G4Ray, G4Surface: made static inline methods not inlined
           to allow porting on Windows DLLs.
       o Specific solids: fixed un-initialised data members in constructors
-        of classes: G4ClippablePolygon, G4EnclosingCylinder, G4PolyconeSide, 
-        G4ReduciblePolygon, G4VCSGfaceted. 
+        of classes: G4ClippablePolygon, G4EnclosingCylinder, G4PolyconeSide,
+        G4ReduciblePolygon, G4VCSGfaceted.
       o STEPinterface: made all static inline methods not inlined,
         to allow porting on Windows DLLs.
       o Some general cleanup.
@@ -201,9 +201,9 @@ to the related History files):
         + Introduced memory of Charge Mass and Momentum in order for it to
           message the correct ChordFinder at each step. Fixes problem observed
           when multiple field managers are used.
-        + Removed not-implemented constructor taking G4Navigator* as argument. 
-        + Get rid of static const data for default 'epsilonStep' size. 
-        + Initialised all data members in constructor! 
+        + Removed not-implemented constructor taking G4Navigator* as argument.
+        + Get rid of static const data for default 'epsilonStep' size.
+        + Initialised all data members in constructor!
       o G4BlockingList.cc: fixed initialisation of fBlockTagNo.
         Fixes warnings reported by Valgrind to G4BlockingList,
         G4VoxelNavigation and G4ParameterisedNavigation.
@@ -218,9 +218,9 @@ to the related History files):
     - Migration to new G4ApplicationState, prepending "G4State_" to each
       application state ID.
     - G4Allocator: moved page size to become data-member of G4Allocator.
-      'fPageSize' is now computed according to the size of the object 
+      'fPageSize' is now computed according to the size of the object
       to be allocated. The default size is 1024 bytes for objects whose
-      size is less than 512 bytes, 10 times the size of the object otherwise. 
+      size is less than 512 bytes, 10 times the size of the object otherwise.
     - G4UnitsTable: made GetUnitsTable() static method not inlined.
     - G4Integrator: plugged minor memory leak and fixed uninitialised values.
 
@@ -250,7 +250,7 @@ to the related History files):
         (G4PiNuclearCrossSection), affecting in particular the absorption
         dominated (T<500MeV) region.
     - management
-      + changed the memory management policy for model classes 
+      + changed the memory management policy for model classes
         (G4HadronicInteraction derived), so they get deleted exactly once,
         no matter what the physics list looks like.
     - processes
@@ -278,7 +278,7 @@ to the related History files):
       + extended neutron spectrum to reach below 1 MeV
     - models/low_energy
       + improved treatement of the K0 system.
-      + removed long-standing (small) memory leak in light ion reactions 
+      + removed long-standing (small) memory leak in light ion reactions
       + improved treatement of pion absorption at lowest energies
     - models/neutron_hp
       + added description of inelastic channel in case no energy distributions
@@ -322,20 +322,20 @@ to the related History files):
   o Magnetic Field:
     --------------
     - G4FieldManager:
-      o made 'fDefault_Delta_One_Step_Value' and 
+      o made 'fDefault_Delta_One_Step_Value' and
         'fDefault_Delta_Intersection_Val' non static constants to resolve
-        initialisation problems. Fixes problem report #383. 
-    - G4ChordFinder: 
+        initialisation problems. Fixes problem report #383.
+    - G4ChordFinder:
       o fixed case of stepTrial >> stepTrialOld, for large multiple.
       o added guard for null stepTrial in FindNextChord().
       o correction from zero dChord in case of not-updated 'Unconstrained'
         step estimate (state).
       o Added instance variables to store number of calls and chord-trials.
-    - G4EquationOfMotion: 
+    - G4EquationOfMotion:
       o made RightHandSide() inlined.
       o changed signature of Point in GetFieldValue(), now double[4].
     - Protection against division by 0 in
-      G4MagIntegratorDriver::ComputeNewStepSize. 
+      G4MagIntegratorDriver::ComputeNewStepSize.
     - Fixes for unitialised variables in G4MagIntegratorStepper,
       G4FieldTrack, G4MagErrorStepper, G4Mag_SpinEqRhs, G4ExplicitEuler,
       and G4ImplicitEuler
@@ -410,8 +410,8 @@ to the related History files):
       o changed sampler concept: instead of separate samplers for
         all combinations of importance sampling, scoring, weight roulette
         for parallel and mass geometry, two samplers now are used
-        for the mass and parallel geometry: G4MassGeometrySampler 
-        and G4ParallelGeometrySampler. 
+        for the mass and parallel geometry: G4MassGeometrySampler
+        and G4ParallelGeometrySampler.
       o bug fixes in G4MassGeometrySampler, G4ParallelGeometrySampler,
         and G4MassGeometry.
       o moved G4CellStoreScorer, G4TrackLogger to digits+hits/detector.
@@ -427,7 +427,7 @@ to the related History files):
     - Added /vis/viewer/set/globalMarkerScale.
     - Improved algorithm of CompareForKernelVisit on OpenGL and OpenInventor.
     - OpenGL driver: fixes for WIN32 architecture at compilation level.
-      Viewer still to be implemented. 
+      Viewer still to be implemented.
     - Patched access to static data in G4VisCommandsSceneAdd.cc,
       G4VisManager.cc and G4FlavoredParallelWorldModel.cc to allow porting
       on Windows DLLs.
@@ -443,8 +443,8 @@ to the related History files):
 
   o g3tog4 tool:
     -----------
-    - Fix in G4gsdvn G4gsposp to enable larger number of clone volumes 
-    - Fix for division defined in a mother with not yet defined parameters. 
+    - Fix in G4gsdvn G4gsposp to enable larger number of clone volumes
+    - Fix for division defined in a mother with not yet defined parameters.
 
   o data
     ----
@@ -482,7 +482,7 @@ to the related History files):
     o eventGenerator
       + enhanced interface to HepMC to use CLHEP module.
     o gdml:
-      + fixed warnings on SUN and SUN linker problem. 
+      + fixed warnings on SUN and SUN linker problem.
     o persistency
       + introduced example (PersEx01) for persistency of calorimeter hits
         using ROOT-I/O.
@@ -493,7 +493,7 @@ to the related History files):
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
 The code and some binary libraries are available through our "Source Code"
 Web page:
@@ -533,13 +533,13 @@ Platforms configured but not tested and not supported:
   o DEC V4.0, cxx C++ V6.1-027
   o HP 10.20, aCC C++ B3910B A.01.23
   o SGI V6.5.5, CC 7.2.1
-  o AIX 4.3.2, xlC 6.0 
+  o AIX 4.3.2, xlC 6.0
   o MacOS 10.2, gcc 2.92.2 / gcc-3.2
 
 2. AIDA and CLHEP
 -----------------
 
-Geant4 5.0 requires the installation of CLHEP. 
+Geant4 5.0 requires the installation of CLHEP.
 
 See CLHEP (http://cern.ch/clhep/INSTALLATION/clhep.html).
 Tests have been performed with CLHEP 1.8.0.0.
@@ -613,10 +613,10 @@ on reducing them.
 The following messages can be written to error output while tracking.
 We believe none give rise to incorrect behaviour.
 
-  o G4PropagateInField: Warning: Particle is looping 
-    -  tracking in field will be stopped. 
+  o G4PropagateInField: Warning: Particle is looping
+    -  tracking in field will be stopped.
        It has performed 10000 steps in Field while a maximum of 10000
-       are allowed. 
+       are allowed.
 
 
 8. Items for migration of user code

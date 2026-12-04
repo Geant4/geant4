@@ -20,6 +20,7 @@ geant4_add_module(G4phys_lists
     QGS_BIC.hh
     QGSP_BERT.hh
     QGSP_BERT_HP.hh
+    QGSP_BERT_HP_VI.hh
     QGSP_BIC.hh
     QGSP_BIC_HP.hh
     QGSP_BIC_HPT.hh
@@ -55,6 +56,7 @@ geant4_add_module(G4phys_lists
     QGS_BIC.cc
     QGSP_BERT.cc
     QGSP_BERT_HP.cc
+    QGSP_BERT_HP_VI.cc
     QGSP_BIC_AllHP.cc
     QGSP_BIC.cc
     QGSP_BIC_HP.cc

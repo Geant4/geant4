@@ -25,42 +25,42 @@
 //
 ///////////////////////////////////////////////////////////////////////////////
 // File: CCalGeometryConfiguration.hh
-// Description: This singleton holds the information in the file geometry.conf 
+// Description: This singleton holds the information in the file geometry.conf
 //              Use getInstance to retrieve it.
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalGeometryConfiguration_h
-#define CCalGeometryConfiguration_h 1
+#ifndef CCALGEOMETRYCONFIGURATION_H
+#define CCALGEOMETRYCONFIGURATION_H
+
+#include "CCalutils.hh"
 
 #include <map>
-#include "CCalutils.hh"
 
 class CCalGeometryConfiguration
 {
-  struct GCInfo { 
-    G4String FileName;
-    G4int      ConstructFlag;
-  };
+    struct GCInfo
+    {
+        G4String FileName;
+        G4int ConstructFlag;
+    };
 
-  typedef std::map<G4String, GCInfo, std::less<G4String> > CCalGeometryConfTable;
-  
-public:
-  ~CCalGeometryConfiguration() {}
+    typedef std::map<G4String, GCInfo, std::less<G4String>> CCalGeometryConfTable;
 
-  static CCalGeometryConfiguration* getInstance();
+  public:
+    ~CCalGeometryConfiguration() {}
 
-  G4int getConstructFlag(const G4String& n) /*const*/;
-  G4String getFileName(const G4String& n) /*const*/;
+    static CCalGeometryConfiguration* getInstance();
 
-  CCalGeometryConfTable& getConfTable() { 
-    return theConfiguration;
-  }
+    G4int getConstructFlag(const G4String& n) /*const*/;
+    G4String getFileName(const G4String& n) /*const*/;
 
-private:
-  CCalGeometryConfiguration();
+    CCalGeometryConfTable& getConfTable() { return theConfiguration; }
 
-private:
-  static CCalGeometryConfiguration* instance;
-  CCalGeometryConfTable theConfiguration;
+  private:
+    CCalGeometryConfiguration();
+
+  private:
+    static CCalGeometryConfiguration* instance;
+    CCalGeometryConfTable theConfiguration;
 };
 
 #endif

@@ -36,7 +36,8 @@ TrackingAction::TrackingAction() : G4UserTrackingAction() {}
 
 void TrackingAction::PostUserTrackingAction(const G4Track* track)
 {
-  if (track->GetTrackID() == 1) {
+  if (track->GetTrackID() == 1)
+  {
     G4cout << "Energy of primary: " << G4BestUnit(track->GetKineticEnergy(), "Energy") << G4endl;
   }
 }

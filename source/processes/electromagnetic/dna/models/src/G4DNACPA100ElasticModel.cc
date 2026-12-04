@@ -293,7 +293,14 @@ void G4DNACPA100ElasticModel::SampleSecondaries(std::vector<G4DynamicParticle*>*
 
   fParticleChangeForGamma->ProposeMomentumDirection(zPrimeVers.unit());
 
-  auto EnergyDeposit = fpModelData->GetElasticLevel(materialID) * (1. - cosTheta) * electronEnergy0;
+  // Claude fix
+  // GetElasticLevel is 4 m/M for water of DNA molecules
+  // The recoil energy is
+  // 4 m/M E sin^2(theta/2) = 2 m/M E (1 - cos(theta))
+  // Factor 0.5 added
+  auto EnergyDeposit =
+    fpModelData->GetElasticLevel(materialID) * 0.5 * (1. - cosTheta) * electronEnergy0;
+
   fParticleChangeForGamma->ProposeLocalEnergyDeposit(EnergyDeposit);
   if (statCode)
   {

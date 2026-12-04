@@ -39,8 +39,8 @@
 // Author: Laurent Desorgher (desorgher@phim.unibe.ch)
 //         Created - 2003-10-06
 // --------------------------------------------------------------------
-#ifndef G4BlineEquation_h
-#define G4BlineEquation_h 1
+#ifndef G4BLINEEQUATION_H
+#define G4BLINEEQUATION_H
 
 #include "G4Mag_EqRhs.hh"
 #include "G4MagneticField.hh"

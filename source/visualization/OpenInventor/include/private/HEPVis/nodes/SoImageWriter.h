@@ -25,13 +25,13 @@
 //
 ////////////////////////////////////////////////////////////
 //
-//  This node is able to produce PostScript, GIF files. 
+//  This node is able to produce PostScript, GIF files.
 //
 ////////////////////////////////////////////////////////////
 
 
 #ifndef HEPVis_SoImageWriter_h
-#define HEPVis_SoImageWriter_h 
+#define HEPVis_SoImageWriter_h
 
 #include <Inventor/nodes/SoSubNode.h>
 #include <Inventor/fields/SoSFEnum.h>
@@ -64,4 +64,3 @@ private:
 };
 
 #endif
-

@@ -29,7 +29,7 @@
 
 #include "G4ToolsSGOffscreenViewer.hh"
 
-#include <tools/offscreen/sg_viewer>
+#include <tools/offscreen/sg_viewer.hh>
 
 G4ToolsSGOffscreen::G4ToolsSGOffscreen()
   : parent(

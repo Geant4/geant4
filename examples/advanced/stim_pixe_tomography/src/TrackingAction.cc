@@ -31,12 +31,12 @@
 
 #include "TrackingAction.hh"
 
+#include "Run.hh"
+#include "RunAction.hh"
+
 #include "G4Proton.hh"
 #include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
-
-#include "Run.hh"
-#include "RunAction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -52,7 +52,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
 {
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
   auto energy_keV = (G4float)(aTrack->GetKineticEnergy() / keV);
-  if (run->GetIsPIXE()) {
+  if (run->GetIsPIXE())
+  {
     // gammas getting out of object
     // parentID > 0 => secondary
     const G4double threshold = 0.9;  //* keV;
@@ -72,12 +73,14 @@ void TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
       run->FillGammaAtExit(gammaInfo);
     }
   }
-  else {
+  else
+  {
     //
     // primary protons (getting out of object)
     // parentID > 0 => secondary; parentID = 0 => primary
     if (energy_keV > 0.0 && aTrack->GetDefinition() == G4Proton::Proton()
-        && aTrack->GetParentID() == 0) {
+        && aTrack->GetParentID() == 0)
+    {
       auto mx = (G4float)aTrack->GetMomentumDirection().x();
       auto my = (G4float)aTrack->GetMomentumDirection().y();
       auto mz = (G4float)aTrack->GetMomentumDirection().z();

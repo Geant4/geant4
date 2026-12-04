@@ -26,8 +26,8 @@
 /// \file Run.hh
 /// \brief Definition of the scavenger::Run class
 
-#ifndef SCAVENGER_Run_h
-#define SCAVENGER_Run_h 1
+#ifndef SCAVENGER_RUN_H
+#define SCAVENGER_RUN_H
 
 #include "G4Run.hh"
 

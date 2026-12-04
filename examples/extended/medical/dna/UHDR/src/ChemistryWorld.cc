@@ -64,11 +64,13 @@ void ChemistryWorld::ConstructChemistryBoundary()
 
 void ChemistryWorld::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpAddpH.get()) {
+  if (command == fpAddpH.get())
+  {
     fpH = fpAddpH->GetNewDoubleValue(newValue);
     ConstructChemistryComponents();
   }
-  else if (command == fpAddScavengerName.get()) {
+  else if (command == fpAddScavengerName.get())
+  {
     std::istringstream iss(newValue);
     G4String species;
     iss >> species;
@@ -77,15 +79,18 @@ void ChemistryWorld::SetNewValue(G4UIcommand* command, G4String newValue)
     iss >> concentraion;
     G4String unit;
     iss >> unit;
-    if (unit == "M") {
+    if (unit == "M")
+    {
       G4double ConcentrationInM = concentraion / (mole * liter);
       fpChemicalComponent[scavengerConf] = ConcentrationInM;
     }
-    else if (unit == "mM") {
+    else if (unit == "mM")
+    {
       G4double ConcentrationInM = concentraion / (mole * liter * 1e3);
       fpChemicalComponent[scavengerConf] = ConcentrationInM;
     }
-    else if (unit == "uM") {
+    else if (unit == "uM")
+    {
       G4double ConcentrationInM = concentraion / (mole * liter * 1e6);
       fpChemicalComponent[scavengerConf] = ConcentrationInM;
     }
@@ -99,11 +104,13 @@ void ChemistryWorld::SetNewValue(G4UIcommand* command, G4String newValue)
       G4double ConcentrationInM = (concentraion / 100) * kH / (mole * liter);
       fpChemicalComponent[scavengerConf] = ConcentrationInM;
     }
-    else {
+    else
+    {
       throw std::runtime_error("Unit should be in Molarity");
     }
   }
-  else if (command == fpTargetVolume.get()) {
+  else if (command == fpTargetVolume.get())
+  {
     fHalfBox = G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(newValue);
     std::initializer_list<G4double> l{fHalfBox,  -fHalfBox, fHalfBox,
                                       -fHalfBox, fHalfBox,  -fHalfBox};

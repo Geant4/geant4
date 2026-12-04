@@ -26,8 +26,8 @@
 /// \file SAXSPhysicsList.hh
 /// \brief Definition of the SAXSPhysicsList class
 
-#ifndef SAXSPhysicsList_h
-#define SAXSPhysicsList_h 1
+#ifndef SAXSPHYSICSLIST_H
+#define SAXSPHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 #include "G4VUserPhysicsList.hh"

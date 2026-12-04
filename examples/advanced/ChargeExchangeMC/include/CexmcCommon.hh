@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,158 +44,137 @@
 #ifndef CEXMC_COMMON_HH
 #define CEXMC_COMMON_HH
 
-#include <vector>
-#include <limits>
 #include <G4String.hh>
 #include <G4Types.hh>
+#include <limits>
+#include <vector>
 
-#define CEXMC_LINE_START  "--- Cexmc ---  "
+#define CEXMC_LINE_START "--- Cexmc ---  "
 
+typedef std::vector<G4double> CexmcEnergyDepositCrystalRowCollection;
 
-typedef std::vector< G4double >  CexmcEnergyDepositCrystalRowCollection;
+typedef std::vector<CexmcEnergyDepositCrystalRowCollection> CexmcEnergyDepositCalorimeterCollection;
 
-typedef std::vector< CexmcEnergyDepositCrystalRowCollection >
-                                 CexmcEnergyDepositCalorimeterCollection;
+const G4double CexmcDblMax(std::numeric_limits<double>::max());
 
+const G4String CexmcStudiedProcessFirstName("studiedProcess_");
+const G4String CexmcStudiedProcessLastName("Cexmc");
+const G4String CexmcStudiedProcessFullName(CexmcStudiedProcessFirstName
+                                           + CexmcStudiedProcessLastName);
+const G4String CexmcChargeExchangeProductionModelName("ChargeExchange");
+const G4String CexmcChargeExchangeInteractionName("Cexmc" + CexmcChargeExchangeProductionModelName);
 
-const G4double  CexmcDblMax( std::numeric_limits< double >::max() );
+const G4String CexmcEDDigitizerName("EDDig");
+const G4String CexmcTPDigitizerName("TPDig");
 
-const G4String  CexmcStudiedProcessFirstName( "studiedProcess_" );
-const G4String  CexmcStudiedProcessLastName( "Cexmc" );
-const G4String  CexmcStudiedProcessFullName( CexmcStudiedProcessFirstName +
-                                             CexmcStudiedProcessLastName );
-const G4String  CexmcChargeExchangeProductionModelName( "ChargeExchange" );
-const G4String  CexmcChargeExchangeInteractionName( "Cexmc" +
-                                    CexmcChargeExchangeProductionModelName );
+const G4String CexmcScenePrimitivesDescription("CexmcScenePrimitives");
 
-const G4String  CexmcEDDigitizerName( "EDDig" );
-const G4String  CexmcTPDigitizerName( "TPDig" );
+const G4double CexmcFwhmToStddev(0.42466);
+const G4double CexmcInvalidCosTheta(2.0);
 
-const G4String  CexmcScenePrimitivesDescription( "CexmcScenePrimitives" );
-
-const G4double  CexmcFwhmToStddev( 0.42466 );
-const G4double  CexmcInvalidCosTheta( 2.0 );
-
-const G4int     CexmcInvalidTrackId( -1 );
-
+const G4int CexmcInvalidTrackId(-1);
 
 enum CexmcBasePhysicsUsed
 {
-    CexmcNoBasePhysics,
-    Cexmc_QGSP_BERT,
-    Cexmc_QGSP_BIC_EMY,
-    Cexmc_FTFP_BERT
+  CexmcNoBasePhysics,
+  Cexmc_QGSP_BERT,
+  Cexmc_QGSP_BIC_EMY,
+  Cexmc_FTFP_BERT
 };
 
-
-enum  CexmcProductionModelType
+enum CexmcProductionModelType
 {
-    CexmcUnknownProductionModel,
-    CexmcPionZeroProduction,
-    CexmcEtaProduction
+  CexmcUnknownProductionModel,
+  CexmcPionZeroProduction,
+  CexmcEtaProduction
 };
 
-
-enum  CexmcTriggerType
+enum CexmcTriggerType
 {
-    CexmcTPT,
-    CexmcEDT,
-    CexmcRT
+  CexmcTPT,
+  CexmcEDT,
+  CexmcRT
 };
 
-
-enum  CexmcEventCountPolicy
+enum CexmcEventCountPolicy
 {
-    CexmcCountAllEvents,
-    CexmcCountEventsWithInteraction,
-    CexmcCountEventsWithTrigger
+  CexmcCountAllEvents,
+  CexmcCountEventsWithInteraction,
+  CexmcCountEventsWithTrigger
 };
 
-
-enum  CexmcTrackType
+enum CexmcTrackType
 {
-    CexmcInsipidTrack,
-    CexmcBeamParticleTrack,
-    CexmcOutputParticleTrack,
-    CexmcNucleusParticleTrack,
-    CexmcOutputParticleDecayProductTrack
+  CexmcInsipidTrack,
+  CexmcBeamParticleTrack,
+  CexmcOutputParticleTrack,
+  CexmcNucleusParticleTrack,
+  CexmcOutputParticleDecayProductTrack
 };
 
-
-enum  CexmcTrackTypeInfo
+enum CexmcTrackTypeInfo
 {
-    CexmcBasicTrackType,
-    CexmcIncidentParticleTrackType
+  CexmcBasicTrackType,
+  CexmcIncidentParticleTrackType
 };
 
-
-enum  CexmcSide
+enum CexmcSide
 {
-    CexmcLeft,
-    CexmcRight
+  CexmcLeft,
+  CexmcRight
 };
 
-
-enum  CexmcOuterCrystalsVetoAlgorithm
+enum CexmcOuterCrystalsVetoAlgorithm
 {
-    CexmcNoOuterCrystalsVeto,
-    CexmcMaximumEDInASingleOuterCrystalVeto,
-    CexmcFractionOfEDInOuterCrystalsVeto
+  CexmcNoOuterCrystalsVeto,
+  CexmcMaximumEDInASingleOuterCrystalVeto,
+  CexmcFractionOfEDInOuterCrystalsVeto
 };
 
-
-enum  CexmcCalorimeterTriggerAlgorithm
+enum CexmcCalorimeterTriggerAlgorithm
 {
-    CexmcAllCrystalsMakeEDTriggerThreshold,
-    CexmcInnerCrystalsMakeEDTriggerThreshold
+  CexmcAllCrystalsMakeEDTriggerThreshold,
+  CexmcInnerCrystalsMakeEDTriggerThreshold
 };
 
-
-enum  CexmcCalorimeterEntryPointDefinitionAlgorithm
+enum CexmcCalorimeterEntryPointDefinitionAlgorithm
 {
-    CexmcEntryPointInTheCenter,
-    CexmcEntryPointInTheCenterOfCrystalWithMaxED,
-    CexmcEntryPointByLinearEDWeights,
-    CexmcEntryPointBySqrtEDWeights
+  CexmcEntryPointInTheCenter,
+  CexmcEntryPointInTheCenterOfCrystalWithMaxED,
+  CexmcEntryPointByLinearEDWeights,
+  CexmcEntryPointBySqrtEDWeights
 };
 
-
-enum  CexmcCalorimeterEntryPointDepthDefinitionAlgorithm
+enum CexmcCalorimeterEntryPointDepthDefinitionAlgorithm
 {
-    CexmcEntryPointDepthPlain,
-    CexmcEntryPointDepthSphere
+  CexmcEntryPointDepthPlain,
+  CexmcEntryPointDepthSphere
 };
 
-
-enum  CexmcCrystalSelectionAlgorithm
+enum CexmcCrystalSelectionAlgorithm
 {
-    CexmcSelectAllCrystals,
-    CexmcSelectAdjacentCrystals
+  CexmcSelectAllCrystals,
+  CexmcSelectAdjacentCrystals
 };
 
-
-enum  CexmcEDCollectionAlgoritm
+enum CexmcEDCollectionAlgoritm
 {
-    CexmcCollectEDInAllCrystals,
-    CexmcCollectEDInAdjacentCrystals
+  CexmcCollectEDInAllCrystals,
+  CexmcCollectEDInAdjacentCrystals
 };
 
-
-enum  CexmcEventDataVerboseLevel
+enum CexmcEventDataVerboseLevel
 {
-    CexmcWriteNoEventData,
-    CexmcWriteEventDataOnEveryEDT,
-    CexmcWriteEventDataOnEveryTPT
+  CexmcWriteNoEventData,
+  CexmcWriteEventDataOnEveryEDT,
+  CexmcWriteEventDataOnEveryTPT
 };
 
-
-enum  CexmcOutputDataType
+enum CexmcOutputDataType
 {
-    CexmcOutputRun,
-    CexmcOutputGeometry,
-    CexmcOutputEvents
+  CexmcOutputRun,
+  CexmcOutputGeometry,
+  CexmcOutputEvents
 };
-
 
 #endif
-

@@ -26,8 +26,8 @@
 // Authors: M. Large, S. Guatelli -  University of Wollongong, Australia
 //
 
-#ifndef ICRP110PhantomMessenger_h
-#define ICRP110PhantomMessenger_h 1
+#ifndef ICRP110PHANTOMMESSENGER_H
+#define ICRP110PHANTOMMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -36,18 +36,17 @@ class G4UIcommand;
 class G4UIdirectory;
 class G4UIcmdWithAString;
 
-class ICRP110PhantomMessenger: public G4UImessenger
+class ICRP110PhantomMessenger : public G4UImessenger
 {
-public:
-  explicit ICRP110PhantomMessenger(ICRP110PhantomConstruction* myUsrPhtm);
-  ~ICRP110PhantomMessenger();    
-  void SetNewValue(G4UIcommand* command, G4String newValue) override;
+  public:
+    explicit ICRP110PhantomMessenger(ICRP110PhantomConstruction* myUsrPhtm);
+    ~ICRP110PhantomMessenger();
+    void SetNewValue(G4UIcommand* command, G4String newValue) override;
 
-private:
-  ICRP110PhantomConstruction*    fUserPhantom;
-  G4UIdirectory*                 fPhantomDir;
-  G4UIcmdWithAString*            fSexCmd; 
-  G4UIcmdWithAString*            fSectionCmd;
+  private:
+    ICRP110PhantomConstruction* fUserPhantom;
+    G4UIdirectory* fPhantomDir;
+    G4UIcmdWithAString* fSexCmd;
+    G4UIcmdWithAString* fSectionCmd;
 };
 #endif
-

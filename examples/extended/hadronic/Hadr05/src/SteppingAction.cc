@@ -79,7 +79,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   fEventAct->SumEnergy(absorNum, edep, stepl);
 
   // longitudinal profile of edep per absorber
-  if (edep > 0.) {
+  if (edep > 0.)
+  {
     G4AnalysisManager::Instance()->FillH1(kMaxAbsor + absorNum, G4double(layerNum + 1), edep);
   }
 
@@ -90,7 +91,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   G4int plane;
   //
   // leaving the absorber ?
-  if (endPoint->GetStepStatus() == fGeomBoundary) {
+  if (endPoint->GetStepStatus() == fGeomBoundary)
+  {
     G4ThreeVector position = endPoint->GetPosition();
     G4ThreeVector direction = endPoint->GetMomentumDirection();
     G4double Eflow = endPoint->GetKineticEnergy();
@@ -121,7 +123,8 @@ G4double SteppingAction::BirksAttenuation(const G4Step* aStep)
   G4double charge = aStep->GetTrack()->GetDefinition()->GetPDGCharge();
   //
   G4double response = destep;
-  if (birk1 * destep * stepl * charge != 0.) {
+  if (birk1 * destep * stepl * charge != 0.)
+  {
     response = destep / (1. + birk1 * destep / stepl);
   }
   return response;

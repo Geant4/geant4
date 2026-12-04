@@ -26,8 +26,8 @@
 /// \file WLSUserTrackInformation.hh
 /// \brief Definition of the WLSUserTrackInformation class
 
-#ifndef WLSUserTrackInformation_h
-#define WLSUserTrackInformation_h 1
+#ifndef WLSUSERTRACKINFORMATION_H
+#define WLSUSERTRACKINFORMATION_H
 
 #include "G4ThreeVector.hh"
 #include "G4VUserTrackInformation.hh"

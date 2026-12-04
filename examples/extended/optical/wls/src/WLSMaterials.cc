@@ -60,7 +60,8 @@ WLSMaterials::~WLSMaterials()
 
 WLSMaterials* WLSMaterials::GetInstance()
 {
-  if (!fInstance) {
+  if (!fInstance)
+  {
     fInstance = new WLSMaterials();
   }
   return fInstance;
@@ -73,7 +74,8 @@ G4Material* WLSMaterials::GetMaterial(const G4String material)
   G4Material* mat = fNistMan->FindOrBuildMaterial(material);
 
   if (!mat) mat = G4Material::GetMaterial(material);
-  if (!mat) {
+  if (!mat)
+  {
     G4ExceptionDescription ed;
     ed << "Material " << material << " not found!";
     G4Exception("WLSMaterials::GetMaterial", "", FatalException, ed);

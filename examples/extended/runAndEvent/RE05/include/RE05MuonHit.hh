@@ -26,8 +26,8 @@
 /// \file RE05MuonHit.hh
 /// \brief Definition of the RE05MuonHit class
 
-#ifndef RE05MuonHit_h
-#define RE05MuonHit_h 1
+#ifndef RE05MUONHIT_H
+#define RE05MUONHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"

@@ -65,7 +65,8 @@ PhysicsListMessenger::~PhysicsListMessenger() = default;
 
 void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fListCmd.get()) {
+  if (command == fListCmd.get())
+  {
     fPhysicsList->AddPhysicsList(newValue);
   }
 }

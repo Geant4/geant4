@@ -27,6 +27,5 @@ chmod +x $name.xb
 # cleanup
 #
 rm -f *.o
-echo 'done'  
+echo 'done'
 exit
- 

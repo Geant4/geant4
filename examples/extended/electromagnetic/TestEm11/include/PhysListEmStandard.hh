@@ -26,8 +26,8 @@
 /// \file PhysListEmStandard.hh
 /// \brief Definition of the PhysListEmStandard class
 
-#ifndef PhysListEmStandard_h
-#define PhysListEmStandard_h 1
+#ifndef PHYSLISTEMSTANDARD_H
+#define PHYSLISTEMSTANDARD_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

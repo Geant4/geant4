@@ -2,7 +2,7 @@
 
 <gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd" >
 
- <define> 
+ <define>
 
   <constant name="PI" value="1.*pi" />
 
@@ -24,13 +24,13 @@
 
   <rotation name="TrunkRot" unit="degree" x="90" y="0" z="0" />
 
- </define> 
+ </define>
 
 
 
  <materials>
 
-  <material name="sH_leftbreast" formula=" " Z="1."> 
+  <material name="sH_leftbreast" formula=" " Z="1.">
 
    <D value="0.00009" />
 
@@ -38,7 +38,7 @@
 
   </material>
 
-  <material name="sC_leftbreast" formula=" " Z="6."> 
+  <material name="sC_leftbreast" formula=" " Z="6.">
 
    <D value="0.00226" />
 
@@ -46,7 +46,7 @@
 
   </material>
 
-  <material name="sN_leftbreast" formula=" " Z="7."> 
+  <material name="sN_leftbreast" formula=" " Z="7.">
 
    <D value="0.00125" />
 
@@ -54,7 +54,7 @@
 
   </material>
 
-  <material name="sO_leftbreast" formula=" " Z="8."> 
+  <material name="sO_leftbreast" formula=" " Z="8.">
 
    <D value="0.00143" />
 
@@ -62,7 +62,7 @@
 
   </material>
 
-  <material name="sF_leftbreast" formula=" " Z="9."> 
+  <material name="sF_leftbreast" formula=" " Z="9.">
 
    <D value="0.00169" />
 
@@ -70,7 +70,7 @@
 
   </material>
 
-  <material name="sNa_leftbreast" formula=" " Z="11."> 
+  <material name="sNa_leftbreast" formula=" " Z="11.">
 
    <D value="0.00097" />
 
@@ -78,7 +78,7 @@
 
   </material>
 
-  <material name="sMg_leftbreast" formula=" " Z="12."> 
+  <material name="sMg_leftbreast" formula=" " Z="12.">
 
    <D value="0.00174" />
 
@@ -86,7 +86,7 @@
 
   </material>
 
-  <material name="sSi_leftbreast" formula=" " Z="14."> 
+  <material name="sSi_leftbreast" formula=" " Z="14.">
 
    <D value="0.00233" />
 
@@ -94,7 +94,7 @@
 
   </material>
 
-  <material name="sP_leftbreast" formula=" " Z="15."> 
+  <material name="sP_leftbreast" formula=" " Z="15.">
 
    <D value="0.00182" />
 
@@ -102,7 +102,7 @@
 
   </material>
 
-  <material name="sS_leftbreast" formula=" " Z="16."> 
+  <material name="sS_leftbreast" formula=" " Z="16.">
 
    <D value="0.00207" />
 
@@ -110,7 +110,7 @@
 
   </material>
 
-  <material name="sCl_leftbreast" formula=" " Z="17."> 
+  <material name="sCl_leftbreast" formula=" " Z="17.">
 
    <D value="0.00321" />
 
@@ -118,7 +118,7 @@
 
   </material>
 
-  <material name="sK_leftbreast" formula=" " Z="19."> 
+  <material name="sK_leftbreast" formula=" " Z="19.">
 
    <D value="0.00086" />
 
@@ -126,7 +126,7 @@
 
   </material>
 
-  <material name="sCa_leftbreast" formula=" " Z="20."> 
+  <material name="sCa_leftbreast" formula=" " Z="20.">
 
    <D value="0.00155" />
 
@@ -134,7 +134,7 @@
 
   </material>
 
-  <material name="sFe_leftbreast" formula=" " Z="26."> 
+  <material name="sFe_leftbreast" formula=" " Z="26.">
 
    <D value="0.00786" />
 
@@ -142,7 +142,7 @@
 
   </material>
 
-  <material name="sZn_leftbreast" formula=" " Z="30."> 
+  <material name="sZn_leftbreast" formula=" " Z="30.">
 
    <D value="0.00714" />
 
@@ -150,15 +150,15 @@
 
   </material>
 
-  <material name="sRb_leftbreast" formula=" " Z="37."> 
+  <material name="sRb_leftbreast" formula=" " Z="37.">
 
    <D value="0.00153" />
 
    <atom value="85.47"/>
 
-  </material> 
+  </material>
 
-  <material name="sSr_leftbreast" formula=" " Z="38."> 
+  <material name="sSr_leftbreast" formula=" " Z="38.">
 
    <D value="0.00260" />
 
@@ -166,7 +166,7 @@
 
   </material>
 
-  <material name="sZr_leftbreast" formula=" " Z="40."> 
+  <material name="sZr_leftbreast" formula=" " Z="40.">
 
    <D value="0.00649" />
 
@@ -174,7 +174,7 @@
 
   </material>
 
-  <material name="sPb_leftbreast" formula=" " Z="82."> 
+  <material name="sPb_leftbreast" formula=" " Z="82.">
 
    <D value="0.01140" />
 
@@ -251,4 +251,3 @@
  </setup>
 
 </gdml>
-

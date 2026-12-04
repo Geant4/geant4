@@ -28,8 +28,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef TrackingAction_h
-#define TrackingAction_h 1
+#ifndef TRACKINGACTION_H
+#define TRACKINGACTION_H
 
 #include "G4UserTrackingAction.hh"
 #include "globals.hh"
@@ -38,11 +38,11 @@
 
 class TrackingAction : public G4UserTrackingAction
 {
-public:
-  TrackingAction();
-  ~TrackingAction() override;
+  public:
+    TrackingAction();
+    ~TrackingAction() override;
 
-  void PostUserTrackingAction(const G4Track*) override;
+    void PostUserTrackingAction(const G4Track*) override;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

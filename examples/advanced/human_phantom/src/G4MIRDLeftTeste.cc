@@ -25,62 +25,52 @@
 //
 // Previous authors: G. Guerrieri, S. Guatelli and M. G. Pia, INFN Genova, Italy
 // Authors (since 2007): S. Guatelli, University of Wollongong, Australia
-// 
+//
 //
 #include "G4MIRDLeftTeste.hh"
 
-#include "globals.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4SDManager.hh"
-#include "G4VisAttributes.hh"
 #include "G4Ellipsoid.hh"
-#include "G4ThreeVector.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4RotationMatrix.hh"
-#include "G4Material.hh"
-#include "G4LogicalVolume.hh"
-#include "G4HumanPhantomMaterial.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4PVPlacement.hh"
-#include "G4UnionSolid.hh"
 #include "G4HumanPhantomColour.hh"
+#include "G4HumanPhantomMaterial.hh"
+#include "G4LogicalVolume.hh"
+#include "G4Material.hh"
+#include "G4PVPlacement.hh"
+#include "G4RotationMatrix.hh"
+#include "G4SDManager.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "G4UnionSolid.hh"
+#include "G4VPhysicalVolume.hh"
+#include "G4VisAttributes.hh"
+#include "globals.hh"
 
-G4VPhysicalVolume* G4MIRDLeftTeste::Construct(const G4String& volumeName,G4VPhysicalVolume* mother, 
-					      const G4String& colourName, G4bool wireFrame, G4bool)
-{ 
-  G4cout<<"Construct "<<volumeName<<" with mother volume "<<mother->GetName()<<G4endl;
+G4VPhysicalVolume* G4MIRDLeftTeste::Construct(const G4String& volumeName, G4VPhysicalVolume* mother,
+                                              const G4String& colourName, G4bool wireFrame, G4bool)
+{
+  G4cout << "Construct " << volumeName << " with mother volume " << mother->GetName() << G4endl;
 
   auto* material = new G4HumanPhantomMaterial();
-  auto* soft = material -> GetMaterial("soft_tissue");
+  auto* soft = material->GetMaterial("soft_tissue");
   delete material;
- 
-  G4double ax= 1.3*cm;
-  G4double by= 1.5*cm;
-  G4double cz= 2.3*cm;
 
-  auto* OneTeste = new G4Ellipsoid("OneTeste",
-					  ax, by, cz);
+  G4double ax = 1.3 * cm;
+  G4double by = 1.5 * cm;
+  G4double cz = 2.3 * cm;
 
+  auto* OneTeste = new G4Ellipsoid("OneTeste", ax, by, cz);
 
-  auto* logicLeftTeste = new G4LogicalVolume(OneTeste,
-							soft,
-							"logical" + volumeName,
-							nullptr, nullptr, nullptr);
-  
+  auto* logicLeftTeste =
+    new G4LogicalVolume(OneTeste, soft, "logical" + volumeName, nullptr, nullptr, nullptr);
+
   // Define rotation and position here!
-  G4VPhysicalVolume* physLeftTeste = new G4PVPlacement(nullptr,
-						       G4ThreeVector(1.4 *cm,3.*cm, 0*cm),
-						       "physicalLeftTeste",
-						       logicLeftTeste,
-						       mother,
-						       false,
-						       0, true);
-
+  G4VPhysicalVolume* physLeftTeste =
+    new G4PVPlacement(nullptr, G4ThreeVector(1.4 * cm, 3. * cm, 0 * cm), "physicalLeftTeste",
+                      logicLeftTeste, mother, false, 0, true);
 
   // Visualization Attributes
-  //G4VisAttributes* LeftTesteVisAtt = new G4VisAttributes(G4Colour(0.85,0.44,0.84));
+  // G4VisAttributes* LeftTesteVisAtt = new G4VisAttributes(G4Colour(0.85,0.44,0.84));
   auto* colourPointer = new G4HumanPhantomColour();
-  G4Colour colour = colourPointer -> GetColour(colourName);
+  G4Colour colour = colourPointer->GetColour(colourName);
   delete colourPointer;
 
   auto* LeftTesteVisAtt = new G4VisAttributes(colour);
@@ -91,19 +81,19 @@ G4VPhysicalVolume* G4MIRDLeftTeste::Construct(const G4String& volumeName,G4VPhys
 
   // Testing LeftTeste Volume
   G4double LeftTesteVol = logicLeftTeste->GetSolid()->GetCubicVolume();
-  G4cout << "Volume of LeftTeste = " << LeftTesteVol/cm3 << " cm^3" << G4endl;
-  
+  G4cout << "Volume of LeftTeste = " << LeftTesteVol / cm3 << " cm^3" << G4endl;
+
   // Testing LeftTeste Material
   G4String LeftTesteMat = logicLeftTeste->GetMaterial()->GetName();
   G4cout << "Material of LeftTeste = " << LeftTesteMat << G4endl;
-  
+
   // Testing Density
   G4double LeftTesteDensity = logicLeftTeste->GetMaterial()->GetDensity();
-  G4cout << "Density of Material = " << LeftTesteDensity*cm3/g << " g/cm^3" << G4endl;
+  G4cout << "Density of Material = " << LeftTesteDensity * cm3 / g << " g/cm^3" << G4endl;
 
   // Testing Mass
   G4double LeftTesteMass = (LeftTesteVol)*LeftTesteDensity;
-  G4cout << "Mass of LeftTeste = " << LeftTesteMass/gram << " g" << G4endl;
-  
+  G4cout << "Mass of LeftTeste = " << LeftTesteMass / gram << " g" << G4endl;
+
   return physLeftTeste;
 }

@@ -6,16 +6,21 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-12 Severin Diederichs (param-V11-04-01)
+- G4FastSimulationManagerProcess: in StartTracking(), call
+  G4PathFinder::PrepareNewTrack() only when a ghost (parallel) world is
+  navigated.
+
 ## 2026-05-21 Gabriele Cosmo (param-V11-04-00)
 - Fixed instantiation of G4GlobalFastSimulationManager to construct it as a
   normal singleton with thread-local instance, creating the per-thread manager
   lazily. This cures a potential MT data race previously occurring on
   G4Cache<T*>::id, where two workers first touch this path at event flushing;
   one was constructing the shared G4ThreadLocalSingleton wrapper, the other
-  was already reading its G4Cache id. 
+  was already reading its G4Cache id.
 
 ## 2023-11-21 Ivana Hrivnacova (param-V11-01-04)
-- In G4GlobalFastSimulationManager: 
+- In G4GlobalFastSimulationManager:
   use G4ThreadLocalSingleton to avoid undeleted static object at exit
 
 ## 2023-10-18 Ben Morgan (param-V11-01-03)

@@ -86,7 +86,8 @@ G4bool TrackerSD::ProcessHits(G4Step* step, G4TouchableHistory*)
 
 void TrackerSD::EndOfEvent(G4HCofThisEvent*)
 {
-  if (verboseLevel > 1) {
+  if (verboseLevel > 1)
+  {
     std::size_t nofHits = fHitsCollection->entries();
     G4cout << G4endl << "-------->Hits Collection: in this event they are " << nofHits
            << " hits in the tracker chambers: " << G4endl;

@@ -49,7 +49,6 @@ G4ParticleHPContEnergyAngular::G4ParticleHPContEnergyAngular(const G4ParticleDef
 G4ParticleHPContEnergyAngular::~G4ParticleHPContEnergyAngular()
 {
   delete[] theAngular;
-  delete fCacheAngular.Get();
 }
 
 void G4ParticleHPContEnergyAngular::Init(std::istream& aDataFile)

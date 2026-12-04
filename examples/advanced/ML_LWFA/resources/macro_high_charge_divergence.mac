@@ -1,0 +1,86 @@
+###################################################################
+################# PART FOR MESSENGER INFORMATION ##################
+###################################################################
+/ML_LWFA/geometry/setQ1Length 0.1 m                        # Set Q1 Length
+/ML_LWFA/geometry/setQ2Length 0.1 m                        # Set Q2 Length
+/ML_LWFA/geometry/setQ3Length 0.2 m                        # Set Q3 Length
+/ML_LWFA/geometry/setQ4Length 0.1 m                        # Set Q4 Length
+/ML_LWFA/geometry/setSourceQ1Distance 0.173331 m           # Distance from source to Q1
+/ML_LWFA/geometry/setQ1Q2Distance 0.165062 m               # Distance between Q1 & Q2
+/ML_LWFA/geometry/setQ2Q3Distance 0.259041 m               # Distance between Q2 & Q3
+/ML_LWFA/geometry/setQ3Q4Distance 0.86536 m                # Distance between Q3 & Q4
+/ML_LWFA/geometry/setSourceCollimatorsDistance 2884.5 mm   # Distance from source to collimators
+
+/ML_LWFA/display/setStatusDisplayDump 0                    # Display Dump section (1) or not (0)
+/ML_LWFA/display/setStatusDisplayQuadrupoles 1             # Display quadrupoles (1) or not (0)
+
+/ML_LWFA/display/setStatusDisplayCollimators 1             # Display collimators (1) or not (0)
+/ML_LWFA/geometry/setHorizontalSlitOpening 0.4 mm          # Horizontal slit collimator (1st collimator)
+/ML_LWFA/geometry/setVerticalSlitOpening 0.2 mm            # Vertical slit opening (2nd collimator)
+/run/reinitializeGeometry                                         # Apply geometry changes
+
+# ------------------------- MAGNETIC FIELDS -----------------------
+/ML_LWFA/field/setQ1Gradient -40.777059 tesla/m            # Set constant Q1 gradient field
+/ML_LWFA/field/setQ2Gradient 29.517133 tesla/m             # Set constant Q2 gradient field
+/ML_LWFA/field/setQ3Gradient -7.928288 tesla/m             # Set constant Q3 gradient field
+/ML_LWFA/field/setQ4Gradient 8.503759 tesla/m              # Set constant Q4 gradient field
+/ML_LWFA/field/setConstantDipoleBField 0.65 tesla          # Set constant dipole field
+
+/ML_LWFA/step/SetTrackingStatus true                       # Enable tracking (true) or not (false)
+/ML_LWFA/step/SetTrackingStatusCollimators false           # Enable tracking (true) or not (false)
+                                                                  # after collision with collimators
+
+/tracking/verbose 0                                               # Enable or not detailed tracking output
+/run/verbose 1                                                    # Enable or not verbose run output
+/run/printProgress 100000
+
+###################################################################
+############ PART TO SIMULATE PARTICLE WITH PARTICLEGUN ###########
+###################################################################
+/ML_LWFA/gun/setStatusONNX 0                               # Enable ONNX-based particle gun (1) or disabled (0)
+/ML_LWFA/gun/setParticleName e-                            # Set particle type
+/ML_LWFA/laser/setOffsetLaserFocus 558                     # Laser focus offset in micrometers [-399.824698 ; 1798.325132]
+/ML_LWFA/laser/setNormVecPotential 1.43                    # Normalized vector potential [1.100516 ; 1.849792]
+/ML_LWFA/laser/setFracDopTargetChamber 0.0188              # Dopant fraction in target chamber (%) [0.002064 ; 0.119983]
+/ML_LWFA/laser/setPressure 58.6                            # Chamber pressure in mbar [10.094508 ; 99.957409]
+
+###################################################################
+########## PART TO SIMULATE PARTICLE WITH GPS (no setgun) #########
+###################################################################
+# The GPS parameters below are meant to correspond to the beam that the
+# ONNX model would generate with these inputs (values given by the user):
+#   Ekin = 211.63 MeV, dEkin = 0.053, Q = 2.045e-10, epsb = 5.38e-6
+# (Q is only stored in the output file; GPS has no notion of bunch charge.)
+#
+# This configuration corresponds to relativily high pressure and relatively
+# strong intensity at upstream focus leading to strong self-focusing so
+# inducing a very high injected charge even for a low dopant concentration.
+# This high charge induces a high emittance and this beam is interesting for
+# high energy physics and radiation therapy application
+#
+# The ONNX model gives only Ekin, dEkin, Q, epsb. The transverse phase space
+# is then sampled as a Gaussian with Twiss alpha = 0, beta = 1,
+# eps_x = epsb/2.5 and eps_z = epsb, so sigma_position = sigma_angle = sqrt(eps).
+/gps/number 1                                                     # Generate 1 particle
+/gps/particle e-                                                  # Set particle type
+
+# Energy: Gaussian, mean = Ekin, sigma = dEkin * Ekin = 0.053 * 211.63 MeV
+/gps/ene/type Gauss
+/gps/ene/mono 211.63 MeV
+/gps/ene/sigma 11.22 MeV
+
+# Position: Gaussian in x and z at y = 0 (sqrt(eps_x) = 1.467 um, sqrt(eps_z) = 2.320 um)
+/gps/pos/type Beam
+/gps/pos/shape Circle
+/gps/pos/centre 0.0 0.0 0.0 mm
+/gps/pos/rot1 1 0 0
+/gps/pos/rot2 0 0 1
+/gps/pos/sigma_x 0.001467 mm                                      # x
+/gps/pos/sigma_y 0.002320 mm                                      # z
+
+# Direction: Gaussian divergence around +Y (1.467 mrad in x', 2.320 mrad in z')
+/gps/ang/type beam2d
+/gps/ang/rot1 1 0 0
+/gps/ang/rot2 0 0 1
+/gps/ang/sigma_x 1.467 mrad                                       # x'
+/gps/ang/sigma_y 2.320 mrad                                       # z'

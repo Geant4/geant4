@@ -77,12 +77,14 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   // this function is called at the begining of event
   //
   G4double Zvertex;
-  if (G4UniformRand() < fMassWallRatio) {
+  if (G4UniformRand() < fMassWallRatio)
+  {
     Zvertex = 0.5 * fCavityThickness + G4UniformRand() * fEffWallThick;
     if (G4UniformRand() < 0.5) Zvertex = -Zvertex;
     fNwall++;
   }
-  else {
+  else
+  {
     Zvertex = (G4UniformRand() - 0.5) * fCavityThickness;
     fNcavity++;
   }

@@ -35,9 +35,9 @@
 #include "G4TNtupleDescription.hh"
 #include "globals.hh"
 
-#include "tools/ntuple_booking"
-#include "tools/wroot/mt_ntuple_column_wise"
-#include "tools/wroot/mt_ntuple_row_wise"
+#include "tools/ntuple_booking.hh"
+#include "tools/wroot/mt_ntuple_column_wise.hh"
+#include "tools/wroot/mt_ntuple_row_wise.hh"
 
 #include <fstream>
 

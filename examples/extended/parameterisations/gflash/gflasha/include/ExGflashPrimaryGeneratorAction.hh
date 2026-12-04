@@ -26,8 +26,8 @@
 /// \file ExGflashPrimaryGeneratorAction.hh
 /// \brief Definition of the ExGflashPrimaryGeneratorAction class
 
-#ifndef ExGflashPrimaryGeneratorAction_h
-#define ExGflashPrimaryGeneratorAction_h
+#ifndef EXGFLASHPRIMARYGENERATORACTION_H
+#define EXGFLASHPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 

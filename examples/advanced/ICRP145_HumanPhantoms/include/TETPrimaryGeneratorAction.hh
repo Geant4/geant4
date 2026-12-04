@@ -24,19 +24,19 @@
 // ********************************************************************
 //
 // TETPrimaryGeneratorAction.hh
-// 
+//
 // Author: Haegin Han
 // Reference: ICRP Publication 145. Ann. ICRP 49(3), 2020.
 // Geant4 Contributors: J. Allison and S. Guatelli
 //
-#ifndef TETPrimaryGeneratorAction_h
-#define TETPrimaryGeneratorAction_h 1
+#ifndef TETPRIMARYGENERATORACTION_H
+#define TETPRIMARYGENERATORACTION_H
 
-#include "G4VUserPrimaryGeneratorAction.hh"
-#include "globals.hh"
 #include "G4Event.hh"
 #include "G4GeneralParticleSource.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
+#include "globals.hh"
 
 // *********************************************************************
 // This is UserPrimaryGeneratorAction, and the source was defined by
@@ -47,15 +47,14 @@
 
 class TETPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-public:
+  public:
     explicit TETPrimaryGeneratorAction();
     virtual ~TETPrimaryGeneratorAction();
 
-public:
+  public:
     virtual void GeneratePrimaries(G4Event* anEvent) override;
 
-private:
+  private:
     G4GeneralParticleSource* fGeneralParticleSource;
 };
 #endif
-

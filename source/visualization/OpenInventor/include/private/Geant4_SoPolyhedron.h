@@ -42,7 +42,7 @@ class G4Polyhedron;
  * classes may be found, the G4Polyhedron (through usage of CPP macros)
  * had been renamed G4Polyhedron in the HEPVis lib.
  *  The solids are modeled with G4Polyedron objects. The G4Polyhedron
- * permits to produce a new G4Polyhedron according to the boolean 
+ * permits to produce a new G4Polyhedron according to the boolean
  * operation done on them. The resulting G4Polyhedron  is then given
  * to an SoPolyhedron for rendering.
  *  Note that a boolean operation could be rendered in wire frame
@@ -74,7 +74,7 @@ protected:
   virtual void doAction(SoAction*);
 protected:
   virtual ~Geant4_SoPolyhedron();
-private: 
+private:
   G4Polyhedron* fPolyhedron;
 };
 

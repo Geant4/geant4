@@ -30,9 +30,9 @@
 
 #include "F02DetectorConstruction.hh"
 
+#include "G4UIcmdWith3VectorAndUnit.hh"
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
-#include "G4UIcmdWith3VectorAndUnit.hh"
 #include "G4UIcmdWithoutParameter.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -99,10 +99,10 @@ F02DetectorMessenger::F02DetectorMessenger(F02DetectorConstruction* det) : fDete
   fFieldDir = new G4UIdirectory("/field02/");
   fFieldDir->SetGuidance("F02 field control.");
 
-  fElFieldCmd = new G4UIcmdWith3VectorAndUnit("/field02/setField",this);
+  fElFieldCmd = new G4UIcmdWith3VectorAndUnit("/field02/setField", this);
   fElFieldCmd->SetGuidance("Define uniform Electric field.");
   fElFieldCmd->SetGuidance("Value of Electric field has to be given in volt/m");
-  fElFieldCmd->SetParameterName("Ex","Ey","Ez",false,false);
+  fElFieldCmd->SetParameterName("Ex", "Ey", "Ez", false, false);
   fElFieldCmd->SetDefaultUnit("megavolt/m");
   fElFieldCmd->AvailableForStates(G4State_Idle);
 }
@@ -127,36 +127,46 @@ F02DetectorMessenger::~F02DetectorMessenger()
 
 void F02DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fAbsMaterCmd) {
+  if (command == fAbsMaterCmd)
+  {
     fDetector->SetAbsorberMaterial(newValue);
   }
 
-  if (command == fWorldMaterCmd) {
+  if (command == fWorldMaterCmd)
+  {
     fDetector->SetWorldMaterial(newValue);
   }
 
-  if (command == fAbsThickCmd) {
+  if (command == fAbsThickCmd)
+  {
     fDetector->SetAbsorberThickness(fAbsThickCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAbsRadCmd) {
+  if (command == fAbsRadCmd)
+  {
     fDetector->SetAbsorberRadius(fAbsRadCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAbsZposCmd) {
+  if (command == fAbsZposCmd)
+  {
     fDetector->SetAbsorberZpos(fAbsZposCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fWorldZCmd) {
+  if (command == fWorldZCmd)
+  {
     fDetector->SetWorldSizeZ(fWorldZCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fWorldRCmd) {
+  if (command == fWorldRCmd)
+  {
     fDetector->SetWorldSizeR(fWorldRCmd->GetNewDoubleValue(newValue));
   }
 
-  if( command == fElFieldCmd ) {
-   { fDetector->SetFieldValue(fElFieldCmd->GetNew3VectorValue(newValue));}
+  if (command == fElFieldCmd)
+  {
+    {
+      fDetector->SetFieldValue(fElFieldCmd->GetNew3VectorValue(newValue));
+    }
   }
 }
 

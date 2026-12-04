@@ -75,7 +75,8 @@ GB05BOptnSplitAndKillByCrossSection::GenerateBiasingFinalState(const G4Track* tr
   G4double splittingFactor = 2.0;
   G4double killingFactor = 2.0;
 
-  if (track->GetMomentumDirection().z() > 0) {
+  if (track->GetMomentumDirection().z() > 0)
+  {
     // -- We split if the track is moving forward:
 
     // Define the tracks weight:
@@ -94,17 +95,20 @@ GB05BOptnSplitAndKillByCrossSection::GenerateBiasingFinalState(const G4Track* tr
     // -- primary. Here call not mandatory and both tracks have same weights.
     fParticleChange.SetSecondaryWeightByProcess(true);
   }
-  else {
+  else
+  {
     // -- We apply Russian roulette if the track is moving backward:
 
     // Shoot a random number (in ]0,1[ segment):
     G4double random = G4UniformRand();
     G4double killingProbability = 1.0 - 1.0 / killingFactor;
-    if (random < killingProbability) {
+    if (random < killingProbability)
+    {
       // We ask for the the track to be killed:
       fParticleChange.ProposeTrackStatus(fStopAndKill);
     }
-    else {
+    else
+    {
       // In this case, the track survives. We change its weight
       // to conserve weight among killed and survival tracks:
       fParticleChange.ProposeParentWeight(initialWeight * killingFactor);

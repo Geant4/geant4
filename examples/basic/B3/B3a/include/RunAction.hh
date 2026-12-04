@@ -26,12 +26,11 @@
 /// \file RunAction.hh
 /// \brief Definition of the B3a::RunAction class
 
-#ifndef B3aRunAction_h
-#define B3aRunAction_h 1
-
-#include "G4UserRunAction.hh"
+#ifndef B3ARUNACTION_H
+#define B3ARUNACTION_H
 
 #include "G4Accumulable.hh"
+#include "G4UserRunAction.hh"
 #include "globals.hh"
 
 class G4Run;

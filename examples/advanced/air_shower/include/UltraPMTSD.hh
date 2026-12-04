@@ -29,7 +29,7 @@
 // --------------------------------------------------------------
 //
 // Code developed by:
-// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues 
+// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues
 //
 //   **********************************************
 //   *        UltraPMTSD.hh
@@ -38,8 +38,8 @@
 //    Class used to define the Ultra photomultiplier as a sensitive detector.
 //    Hits in this sensitive detector are defined in the UltraOpticalHit class
 //
-#ifndef UltraPMTSD_h
-#define UltraPMTSD_h 1
+#ifndef ULTRAPMTSD_H
+#define ULTRAPMTSD_H
 
 #include "G4VSensitiveDetector.hh"
 #include "globals.hh"
@@ -54,24 +54,20 @@ class G4Step;
 
 class UltraPMTSD : public G4VSensitiveDetector
 {
-public:
-  
-  UltraPMTSD(G4String);
-  ~UltraPMTSD();
-  
-  void    Initialize(G4HCofThisEvent*);
-  G4bool  ProcessHits(G4Step* astep,G4TouchableHistory* ROHist);
-  void    EndOfEvent(G4HCofThisEvent*);
+  public:
+    UltraPMTSD(G4String);
+    ~UltraPMTSD();
 
-  void clear();
-  void DrawAll();
-  void PrintAll();
-  
-private:
-  
-  UltraOpticalHitsCollection*  OpticalHitsCollection;   
+    void Initialize(G4HCofThisEvent*);
+    G4bool ProcessHits(G4Step* astep, G4TouchableHistory* ROHist);
+    void EndOfEvent(G4HCofThisEvent*);
 
+    void clear();
+    void DrawAll();
+    void PrintAll();
 
+  private:
+    UltraOpticalHitsCollection* OpticalHitsCollection;
 };
 
 #endif

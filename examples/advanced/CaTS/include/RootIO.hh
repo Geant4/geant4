@@ -36,15 +36,16 @@
 /// \brief Definition of the CaTS::RootIO class
 
 #ifdef WITH_ROOT
-#pragma once
+#  pragma once
 
-#include <G4Types.hh>
-#include <G4String.hh>
-#include "G4ThreadLocalSingleton.hh"
+#  include "Event.hh"
 
-#include "G4VHit.hh"
-#include "G4VHitsCollection.hh"
-#include "Event.hh"
+#  include "G4ThreadLocalSingleton.hh"
+#  include "G4VHit.hh"
+#  include "G4VHitsCollection.hh"
+
+#  include <G4String.hh>
+#  include <G4Types.hh>
 
 class G4Event;
 class TBranch;
@@ -53,38 +54,38 @@ class TTree;
 
 class RootIO
 {
-  friend class G4ThreadLocalSingleton<RootIO>;
+    friend class G4ThreadLocalSingleton<RootIO>;
 
- public:
-  static RootIO* GetInstance();
+  public:
+    static RootIO* GetInstance();
 
-  ~RootIO() = default;
-  void Write(const G4Event* event);
-  void Merge();
-  void Close();
+    ~RootIO() = default;
+    void Write(const G4Event* event);
+    void Merge();
+    void Close();
 
- private:
-  // Private constructor used only for the static instance
-  RootIO();
+  private:
+    // Private constructor used only for the static instance
+    RootIO();
 
-  // Split a string using the delimiter character
-  std::vector<G4String> Split(const G4String& s, char delim);
+    // Split a string using the delimiter character
+    std::vector<G4String> Split(const G4String& s, char delim);
 
-  // Add hits from sensitive detectors into the CaTS event data
-  template<typename T>
-  void AddHits(G4VHitsCollection* hc, Event* event_data);
+    // Add hits from sensitive detectors into the CaTS event data
+    template<typename T>
+    void AddHits(G4VHitsCollection* hc, Event* event_data);
 
-private:
-  G4String fFileName;
-  TBranch* fEvtBranch{ nullptr };
-  TFile* fFile{ nullptr };
-  TTree* fTree{ nullptr };
+  private:
+    G4String fFileName;
+    TBranch* fEvtBranch{nullptr};
+    TFile* fFile{nullptr};
+    TTree* fTree{nullptr};
 };
 
 template<typename T>
 void RootIO::AddHits(G4VHitsCollection* hc, Event* event_data)
 {
-  std::map<G4String, std::vector< G4VHit*>> *hcmap = event_data->GetHCMap();
+  std::map<G4String, std::vector<G4VHit*>>* hcmap = event_data->GetHCMap();
   std::vector<G4VHit*> hitsVector;
   G4int NbHits = hc->GetSize();
   G4String hcname = hc->GetName();
@@ -92,7 +93,7 @@ void RootIO::AddHits(G4VHitsCollection* hc, Event* event_data)
   for (G4int ii = 0; ii < NbHits; ++ii)
   {
     G4VHit* hit = hc->GetHit(ii);
-    T* tpcHit = dynamic_cast<T*> (hit);
+    T* tpcHit = dynamic_cast<T*>(hit);
     hitsVector.push_back(tpcHit);
   }
   hcmap->insert(std::make_pair(hcname, hitsVector));

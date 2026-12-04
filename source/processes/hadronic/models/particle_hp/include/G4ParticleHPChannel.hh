@@ -73,6 +73,7 @@ class G4ParticleHPChannel
 
     G4bool HasAnyData(G4int isoNumber) const { return theFinalStates[isoNumber]->HasAnyData(); }
 
+    // Borrows the prototype to create isotope-specific final states via New().
     G4bool Register(G4ParticleHPFinalState* theFS);
 
     void Init(G4Element* theElement, const G4String& dirName);

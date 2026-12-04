@@ -26,8 +26,8 @@
 /// \file WLSSteppingAction.hh
 /// \brief Definition of the WLSSteppingAction class
 
-#ifndef WLSSteppingAction_h
-#define WLSSteppingAction_h 1
+#ifndef WLSSTEPPINGACTION_H
+#define WLSSTEPPINGACTION_H
 
 #include "G4Types.hh"
 #include "G4UserSteppingAction.hh"

@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -19,7 +19,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
                              WWW : http://geant4.org/
 **************************************************************
 
-===== Register constructor ==== G4EmDNAPhysics_option2
+===== Register constructor ==== G4EmDNAPhysics_option4
 ===== Register constructor ==== G4EmDNAChemistry_option2
 Visualization Manager instantiating with verbosity "warnings (3)"...
 Visualization Manager initialising...
@@ -35,16 +35,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -121,7 +117,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      600 MeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -191,10 +186,10 @@ Type of PIXE cross section for e+-                 Livermore
 =======================================================================
 ======                 DNA Physics Parameters                  ========
 =======================================================================
-Min DNA electron energy                            7.4 eV
+Min DNA electron energy                            10 eV
 Min DNA proton energy                              100 eV
 Min DNA ion energy                                 1000 eV
-Max DNA electron energy                            1 MeV
+Max DNA electron energy                            10 MeV
 Max DNA proton energy                              3e+08 MeV
 Max DNA ion energy                                 100 MeV/u
 Use fast sampling in DNA models                    1
@@ -234,7 +229,7 @@ Rayl:  for gamma SubType=11 BuildTable=1
 
 msc:  for e-  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-  GoudsmitSaunderson : Emin=    1 MeV Emax=  600 MeV Nbins=60   1 MeV - 600 MeV
+  GoudsmitSaunderson : Emin=   10 MeV Emax=  600 MeV Nbins=40  10 MeV - 600 MeV
           StepLim=SafetyPlus Rfact=0.08 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
 
 eIoni:  for e-  XStype:3  SubType=2
@@ -242,49 +237,37 @@ eIoni:  for e-  XStype:3  SubType=2
       Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
       StepFunction=(0.2, 0.01 mm), integ: 3, fluct: 1, linLossLim= 0.01
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-        MollerBhabha : Emin=    1 MeV Emax=  600 MeV  deltaVI
+        MollerBhabha : Emin=   10 MeV Emax=  600 MeV  deltaVI
 
 eBrem:  for e-  XStype:4  SubType=3
       dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
       Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
       LPM flag: 1 for E > 0.6 GeV,  VertexHighEnergyTh(GeV)= 100000
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-             eBremSB : Emin=    1 MeV Emax=  600 MeV  AngularGen2BS
+             eBremSB : Emin=   10 MeV Emax=  600 MeV  AngularGen2BS
 
 e-_G4DNAElectronSolvation:  for e- SubType=58 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAOneStepThermalizationModel_Meesungnoen2002 : Emin=    0 eV  Emax=  7.4 eV 
-          DummyModel : Emin=  7.4 eV  Emax=  600 MeV
+DNAOneStepThermalizationModel_Meesungnoen2002 : Emin=    0 eV  Emax=   10 eV 
+          DummyModel : Emin=   10 eV  Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAElastic:  for e- SubType=51 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAChampionElasticModel : Emin=    0 eV  Emax=    1 MeV
-          DummyModel : Emin=    1 MeV Emax=  600 MeV
+DNAUeharaScreenedRutherfordElasticModel : Emin=    0 eV  Emax=   10 MeV
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAExcitation:  for e- SubType=52 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNABornExcitationModel : Emin=    0 eV  Emax=    1 MeV
-          DummyModel : Emin=    1 MeV Emax=  600 MeV
+DNAEmfietzoglouExcitationModel : Emin=    0 eV  Emax=   10 MeV
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAIonisation:  for e- SubType=53 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNABornIonisationModel : Emin=    0 eV  Emax=    1 MeV  deltaBorn Fluo
-          DummyModel : Emin=    1 MeV Emax=  600 MeV
-          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-
-e-_G4DNAVibExcitation:  for e- SubType=54 BuildTable=0
-      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNASancheExcitationModel : Emin=    0 eV  Emax=  100 eV 
-          DummyModel : Emin=  100 eV  Emax=  600 MeV
-          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-
-e-_G4DNAAttachment:  for e- SubType=55 BuildTable=0
-      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAMeltonAttachmentModel : Emin=    0 eV  Emax=   13 eV 
-          DummyModel : Emin=   13 eV  Emax=  600 MeV
+DNAEmfietzoglouIonisationModel : Emin=    0 eV  Emax=   10 MeV  deltaBorn Fluo
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 msc:  for e+  SubType= 10
@@ -371,6 +354,19 @@ DNAIonIonisationModel : Emin=    0 eV  Emax=  100 MeV
 nuclearStopping:  for GenericIon SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  600 MeV  deltaVI
 
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -462,6 +458,24 @@ hIoni:  for anti_proton  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             ICRU73QO : Emin=    0 eV  Emax=    2 MeV  deltaVI
           BetheBloch : Emin=    2 MeV Emax=  600 MeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    1 MeV Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          BetheBloch : Emin=199.901 MeV Emax=  600 MeV  deltaVI
+
+deuteron_G4DNAIonisation:  for deuteron SubType=53 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNARuddIonisationExtendedModel : Emin=    0 eV  Emax=199.901 MeV  deltaRudd Fluo
+          DummyModel : Emin=199.901 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 helium_G4DNAElastic:  for helium SubType=51 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -589,6 +603,19 @@ hIoni:  for pi-  XStype:3  SubType=2
             ICRU73QO : Emin=    0 eV  Emax=297.505 keV  deltaVI
           BetheBloch : Emin=297.505 keV Emax=  600 MeV  deltaVI
 
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  600 MeV  deltaVI
+
 Region <DefaultRegionForTheWorld> --  -- appears in <physWorld> world volume
  This region is in the mass world.
  Root logical volume(s) : logicWorld 
@@ -620,17 +647,17 @@ Start closing geometry.
 G4VoxelisationHelper::ReportVoxelStats -- Voxel Statistics
 
     Total memory consumed for geometry optimisation:   2913 kByte
-    Total CPU time elapsed for geometry optimisation: 3.01 seconds
+    Total CPU time elapsed for geometry optimisation: 3.22 seconds
 
     Voxelisation: top CPU users:
     Percent   Total CPU    System CPU       Memory  Volume
     -------   ----------   ----------     --------  ----------
-      98.67         2.97         0.01         2914k VoxelStraight_logic
+      99.07         3.19         0.01         2914k VoxelStraight_logic
 
     Voxelisation: top memory users:
     Percent     Memory      Heads    Nodes   Pointers    Total CPU    Volume
     -------   --------     ------   ------   --------   ----------    ----------
-     100.00       2913k     20884    21735      54614         2.97    VoxelStraight_logic
+     100.00       2913k     20884    21735      54614         3.19    VoxelStraight_logic
 --------------------------------------------------------------------------------
 
 ### Run 0 starts.
@@ -718,164 +745,134 @@ The molecule counter manager tried to verify its settings but it appears that th
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
 *** G4Scheduler starts processing 
-At time :       1 ps  Reaction : °OH^0 (-14622) + °OH^0 (-14683) -> H2O2^0 (-14684)
-At time :       1 ps  Reaction : °OH^0 (-14682) + H^0 (-14623) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14679) + °OH^0 (-14680) -> H2O2^0 (-14685)
-At time :       1 ps  Reaction : °OH^0 (-14675) + °OH^0 (-14674) -> H2O2^0 (-14686)
-At time :       1 ps  Reaction : °OH^0 (-14671) + H^0 (-14672) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14669) + H^0 (-14670) -> No product
-At time :       1 ps  Reaction : H^0 (-14625) + °OH^0 (-14668) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14582) + °OH^0 (-14666) -> H2O2^0 (-14687)
-At time :       1 ps  Reaction : °OH^0 (-14583) + °OH^0 (-14665) -> H2O2^0 (-14688)
-At time :       1 ps  Reaction : °OH^0 (-14662) + H^0 (-14663) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14660) + H^0 (-14661) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14658) + °OH^0 (-14659) -> H2O2^0 (-14689)
-At time :       1 ps  Reaction : °OH^0 (-14655) + H^0 (-14656) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14653) + H^0 (-14654) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14651) + H^0 (-14652) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14649) + °OH^0 (-14650) -> H2O2^0 (-14690)
-At time :       1 ps  Reaction : °OH^0 (-14646) + °OH^0 (-14647) -> H2O2^0 (-14691)
-At time :       1 ps  Reaction : Histone^0 (-12082) + H^0 (-14644) -> Histone^0 (-14692)
-At time :       1 ps  Reaction : e_aq^-1 (-115) + °OH^0 (-14643) -> OH^-1 (-14693)
-At time :       1 ps  Reaction : °OH^0 (-14638) + °OH^0 (-14639) -> H2O2^0 (-14694)
-At time :       1 ps  Reaction : °OH^0 (-14635) + H^0 (-14636) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14558) + H^0 (-14631) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14585) + °OH^0 (-14630) -> H2O2^0 (-14695)
-At time :       1 ps  Reaction : °OH^0 (-14626) + °OH^0 (-14629) -> H2O2^0 (-14696)
+At time :       1 ps  Reaction : °OH^0 (-14551) + H^0 (-14643) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14608) + °OH^0 (-14642) -> H2O2^0 (-14644)
+At time :       1 ps  Reaction : °OH^0 (-14640) + H^0 (-14641) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14590) + H^0 (-14639) -> No product
+At time :       1 ps  Reaction : e_aq^-1 (-50) + °OH^0 (-14638) -> OH^-1 (-14645)
+At time :       1 ps  Reaction : °OH^0 (-14636) + H^0 (-14637) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14634) + H^0 (-14635) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14632) + H^0 (-14633) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14630) + H^0 (-14631) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14628) + H^0 (-14629) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14626) + H^0 (-14627) -> No product
+At time :       1 ps  Reaction : H^0 (-14625) + °OH^0 (-14624) -> No product
 At time :       1 ps  Reaction : °OH^0 (-14620) + H^0 (-14621) -> No product
-At time :       1 ps  Reaction : H^0 (-14619) + °OH^0 (-14618) -> No product
-At time :       1 ps  Reaction : H^0 (-14617) + °OH^0 (-14616) -> No product
-At time :       1 ps  Reaction : H^0 (-14615) + °OH^0 (-14614) -> No product
-At time :       1 ps  Reaction : H^0 (-14613) + °OH^0 (-14573) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14612) + H^0 (-14574) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14618) + H^0 (-14619) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14616) + H^0 (-14617) -> No product
+At time :       1 ps  Reaction : H^0 (-14615) + °OH^0 (-14549) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14614) + H^0 (-14550) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14612) + H^0 (-14613) -> No product
 At time :       1 ps  Reaction : H^0 (-14611) + °OH^0 (-14610) -> No product
-At time :       1 ps  Reaction : H^0 (-14609) + °OH^0 (-14608) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14607) + °OH^0 (-14606) -> H2O2^0 (-14697)
+At time :       1 ps  Reaction : H^0 (-14609) + °OH^0 (-14606) -> No product
 At time :       1 ps  Reaction : H^0 (-14604) + °OH^0 (-14603) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14601) + e_aq^-1 (-116) -> OH^-1 (-14698)
-At time :       1 ps  Reaction : H^0 (-14600) + e_aq^-1 (-14554) -> OH^-1 (-14699) + H_2^0 (-14700)
-At time :       1 ps  Reaction : H^0 (-14598) + °OH^0 (-14595) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14597) + H^0 (-14596) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14594) + °OH^0 (-14593) -> H2O2^0 (-14701)
-At time :       1 ps  Reaction : °OH^0 (-14591) + °OH^0 (-14590) -> H2O2^0 (-14702)
-At time :       1 ps  Reaction : H^0 (-14588) + °OH^0 (-14587) -> No product
-At time :       1 ps  Reaction : H^0 (-14580) + °OH^0 (-14579) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14577) + H^0 (-14578) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14575) + H^0 (-14576) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14571) + °OH^0 (-14572) -> H2O2^0 (-14703)
-At time :       1 ps  Reaction : °OH^0 (-14568) + °OH^0 (-14569) -> H2O2^0 (-14704)
-At time :       1 ps  Reaction : °OH^0 (-14565) + H^0 (-14566) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14563) + H^0 (-14564) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14562) + Guanine^0 (-7826) -> Damaged_Guanine^0 (-14705)
-At time :       1 ps  Reaction : °OH^0 (-14555) + e_aq^-1 (-14557) -> OH^-1 (-14706)
-At time :       1 ps  Reaction : °OH^0 (-14549) + e_aq^-1 (-14551) -> OH^-1 (-14707)
-At time :       1 ps  Reaction : OH^-1 (-14707) + H3O^1 (-14550) -> No product
-At time :       1 ps  Reaction : OH^-1 (-14706) + H3O^1 (-14556) -> No product
-At time :       1 ps  Reaction : OH^-1 (-14699) + H3O^1 (-14545) -> No product
-At time :       1 ps  Reaction : Histone^0 (-14692) + OH^-1 (-14698) -> Histone^0 (-14708)
-At time :       1 ps  Reaction : °OH^0 (-14548) + Histone^0 (-14708) -> Histone^0 (-14709)
-At time :       1 ps  Reaction : Histone^0 (-14709) + °OH^0 (-14546) -> Histone^0 (-14710)
-At time :       1 ps  Reaction : Histone^0 (-14710) + °OH^0 (-14641) -> Histone^0 (-14711)
-At time :       1 ps  Reaction : Histone^0 (-14711) + °OH^0 (-14642) -> Histone^0 (-14712)
-At time :       1 ps  Reaction : OH^-1 (-14693) + Histone^0 (-14712) -> Histone^0 (-14713)
-At time :       1 ps  Reaction : H_2^0 (-14640) + Histone^0 (-14713) -> Histone^0 (-14714)
-At time :       1 ps  Reaction : H_2^0 (-14637) + Histone^0 (-14714) -> Histone^0 (-14715)
-At time :       1 ps  Reaction : H3O^1 (-14547) + Histone^0 (-14715) -> Histone^0 (-14716)
-At time :       1 ps  Reaction : H^0 (-14602) + Histone^0 (-14716) -> Histone^0 (-14717)
-At time :       1 ps  Reaction : H2O2^0 (-14694) + Histone^0 (-14717) -> Histone^0 (-14718)
-At time :    1.35 ps  Reaction : H^0 (-14559) + °OH^0 (-14586) -> No product
-At time :     1.7 ps  Reaction : °OH^0 (-14599) + °OH^0 (-14552) -> H2O2^0 (-14719)
-At time :   3.117 ps  Reaction : °OH^0 (-14677) + Guanine^0 (-7818) -> Damaged_Guanine^0 (-14720)
-At time :  40.538 ps  Reaction : °OH^0 (-14561) + Adenine^0 (-7822) -> Damaged_Adenine^0 (-14721)
-At time :  78.953 ps  Reaction : e_aq^-1 (-127) + Thymine^0 (-7543) -> Damaged_Thymine^0 (-14722)
-At time :   141.2 ps  Reaction : Histone^0 (-2470) + H_2^0 (-14657) -> Histone^0 (-14723)
-At time :  303.44 ps  Reaction : Histone^0 (-14718) + H_2^0 (-14648) -> Histone^0 (-14724)
-At time :  486.91 ps  Reaction : H2O2^0 (-14719) + Histone^0 (-14724) -> Histone^0 (-14725)
-At time :  567.72 ps  Reaction : H_2^0 (-14592) + Histone^0 (-14725) -> Histone^0 (-14726)
-At time :  969.31 ps  Reaction : H_2^0 (-14560) + Histone^0 (-7276) -> Histone^0 (-14727)
-At time :  973.77 ps  Reaction : H2O2^0 (-14690) + Histone^0 (-14726) -> Histone^0 (-14728)
-At time :  1.1002 ns  Reaction : Histone^0 (-11281) + H_2^0 (-14645) -> Histone^0 (-14729)
-At time :  1.4816 ns  Reaction : H_2^0 (-14673) + Histone^0 (-14728) -> Histone^0 (-14730)
-At time :  2.2211 ns  Reaction : Deoxyribose^0 (-2891) + H^0 (-14627) -> Damaged_Deoxyribose^0 (-14731)
-At time :  2.4768 ns  Reaction : H_2^0 (-14584) + Histone^0 (-14730) -> Histone^0 (-14732)
+At time :       1 ps  Reaction : H^0 (-14602) + e_aq^-1 (-14540) -> OH^-1 (-14646) + H_2^0 (-14647)
+At time :       1 ps  Reaction : H^0 (-14600) + °OH^0 (-14599) -> No product
+At time :       1 ps  Reaction : H^0 (-14598) + °OH^0 (-14597) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14596) + °OH^0 (-14595) -> H2O2^0 (-14648)
+At time :       1 ps  Reaction : H^0 (-14593) + °OH^0 (-14592) -> No product
+At time :       1 ps  Reaction : H^0 (-14589) + °OH^0 (-14588) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14587) + °OH^0 (-14586) -> H2O2^0 (-14649)
+At time :       1 ps  Reaction : H^0 (-14584) + °OH^0 (-14583) -> No product
+At time :       1 ps  Reaction : H^0 (-14582) + e_aq^-1 (-14537) -> OH^-1 (-14650) + H_2^0 (-14651)
+At time :       1 ps  Reaction : °OH^0 (-14581) + °OH^0 (-14535) -> H2O2^0 (-14652)
+At time :       1 ps  Reaction : °OH^0 (-14580) + °OH^0 (-14579) -> H2O2^0 (-14653)
+At time :       1 ps  Reaction : H^0 (-14577) + °OH^0 (-14576) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14574) + H^0 (-14575) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14572) + H^0 (-14573) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14568) + H^0 (-14569) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14566) + H^0 (-14567) -> No product
+At time :       1 ps  Reaction : H^0 (-14565) + °OH^0 (-14547) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14564) + H^0 (-14548) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14563) + °OH^0 (-14562) -> H2O2^0 (-14654)
+At time :       1 ps  Reaction : °OH^0 (-14559) + °OH^0 (-14560) -> H2O2^0 (-14655)
+At time :       1 ps  Reaction : °OH^0 (-14554) + °OH^0 (-14555) -> H2O2^0 (-14656)
+At time :       1 ps  Reaction : °OH^0 (-14545) + H^0 (-14546) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14543) + H^0 (-14544) -> No product
+At time :       1 ps  Reaction : OH^-1 (-14650) + H3O^1 (-14536) -> No product
+At time :       1 ps  Reaction : OH^-1 (-14646) + H3O^1 (-14539) -> No product
+At time :       1 ps  Reaction : OH^-1 (-14645) + H3O^1 (-14533) -> No product
+At time :    1.35 ps  Reaction : °OH^0 (-14601) + °OH^0 (-14538) -> H2O2^0 (-14657)
+At time :    1.35 ps  Reaction : °OH^0 (-14556) + H^0 (-14557) -> No product
+At time :     1.7 ps  Reaction : °OH^0 (-14541) + H^0 (-14542) -> No product
+At time :  28.534 ps  Reaction : H_2^0 (-14651) + Histone^0 (-7264) -> Histone^0 (-14658)
+At time :  49.053 ps  Reaction : H_2^0 (-14578) + Histone^0 (-14658) -> Histone^0 (-14659)
+At time :  64.724 ps  Reaction : H2O2^0 (-14654) + Histone^0 (-14659) -> Histone^0 (-14660)
+At time :  69.724 ps  Reaction : H^0 (-14591) + °OH^0 (-14534) -> No product
+At time :  125.59 ps  Reaction : H_2^0 (-14594) + Histone^0 (-2458) -> Histone^0 (-14661)
+At time :  673.76 ps  Reaction : H_2^0 (-14605) + Histone^0 (-14661) -> Histone^0 (-14662)
+At time :  872.62 ps  Reaction : H2O2^0 (-14648) + Histone^0 (-14662) -> Histone^0 (-14663)
 *** G4Scheduler ends at time : 2.5 ns 
 ___________________________________
 Physics stage ends
 *** G4Scheduler starts processing 
-At time :       1 ps  Reaction : °OH^0 (-14623) + °OH^0 (-14542) -> H2O2^0 (-14624)
-At time :       1 ps  Reaction : °OH^0 (-14622) + °OH^0 (-14543) -> H2O2^0 (-14625)
-At time :       1 ps  Reaction : °OH^0 (-14619) + H^0 (-14620) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14617) + H^0 (-14618) -> No product
-At time :       1 ps  Reaction : H^0 (-14616) + °OH^0 (-14615) -> No product
-At time :       1 ps  Reaction : H^0 (-14614) + °OH^0 (-14576) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14613) + °OH^0 (-14578) -> H2O2^0 (-14626)
-At time :       1 ps  Reaction : H^0 (-14612) + °OH^0 (-14611) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14609) + °OH^0 (-14610) -> H2O2^0 (-14627)
-At time :       1 ps  Reaction : °OH^0 (-14607) + °OH^0 (-14569) -> H2O2^0 (-14628)
-At time :       1 ps  Reaction : H^0 (-14570) + °OH^0 (-14606) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14532) + °OH^0 (-14604) -> H2O2^0 (-14629)
-At time :       1 ps  Reaction : H^0 (-14533) + °OH^0 (-14603) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14562) + H^0 (-14601) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14600) + °OH^0 (-14563) -> H2O2^0 (-14630)
-At time :       1 ps  Reaction : °OH^0 (-14598) + H^0 (-14599) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14593) + °OH^0 (-14592) -> H2O2^0 (-14631)
-At time :       1 ps  Reaction : H^0 (-14590) + °OH^0 (-14587) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14589) + H^0 (-14588) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14585) + H^0 (-14586) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14583) + Cytosine^0 (-6559) -> Damaged_Cytosine^0 (-14632)
-At time :       1 ps  Reaction : °OH^0 (-14582) + °OH^0 (-14581) -> H2O2^0 (-14633)
-At time :       1 ps  Reaction : °OH^0 (-14574) + °OH^0 (-14575) -> H2O2^0 (-14634)
-At time :       1 ps  Reaction : °OH^0 (-14571) + H^0 (-14572) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14567) + H^0 (-14568) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14565) + °OH^0 (-14566) -> H2O2^0 (-14635)
-At time :       1 ps  Reaction : °OH^0 (-14559) + H^0 (-14560) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14555) + °OH^0 (-14557) -> H2O2^0 (-14636)
-At time :       1 ps  Reaction : °OH^0 (-14553) + H^0 (-14554) -> No product
-At time :       1 ps  Reaction : H^0 (-14552) + °OH^0 (-14551) -> No product
-At time :       1 ps  Reaction : Adenine^0 (-6874) + °OH^0 (-14550) -> Damaged_Adenine^0 (-14637)
-At time :       1 ps  Reaction : Guanine^0 (-6878) + °OH^0 (-14549) -> Damaged_Guanine^0 (-14638)
-At time :       1 ps  Reaction : H^0 (-14547) + °OH^0 (-14546) -> No product
-At time :       1 ps  Reaction : H^0 (-14545) + °OH^0 (-14544) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14539) + °OH^0 (-14540) -> H2O2^0 (-14639)
-At time :       1 ps  Reaction : °OH^0 (-14536) + H^0 (-14537) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14534) + H^0 (-14535) -> No product
-At time :       1 ps  Reaction : °OH^0 (-14529) + e_aq^-1 (-14531) -> OH^-1 (-14640)
-At time :       1 ps  Reaction : °OH^0 (-14523) + e_aq^-1 (-14525) -> OH^-1 (-14641)
-At time :       1 ps  Reaction : °OH^0 (-14520) + e_aq^-1 (-14522) -> OH^-1 (-14642)
-At time :       1 ps  Reaction : H3O^1 (-14518) + OH^-1 (-14642) -> No product
-At time :       1 ps  Reaction : H3O^1 (-14524) + OH^-1 (-14641) -> No product
-At time :       1 ps  Reaction : OH^-1 (-14640) + H3O^1 (-14530) -> No product
-At time :    1.35 ps  Reaction : H^0 (-14577) + H^0 (-14579) -> H_2^0 (-14643)
-At time :    2.05 ps  Reaction : H^0 (-14556) + H^0 (-14558) -> H_2^0 (-14644)
-At time :  12.046 ps  Reaction : H^0 (-14595) + °OH^0 (-14526) -> No product
-At time :  41.046 ps  Reaction : Histone^0 (-11250) + °OH^0 (-14517) -> Histone^0 (-14645)
-At time :  89.046 ps  Reaction : Deoxyribose^0 (-2055) + °OH^0 (-14519) -> Damaged_Deoxyribose^0 (-14646)
-At time :   123.2 ps  Reaction : H2O2^0 (-14626) + Histone^0 (-6444) -> Histone^0 (-14647)
-At time :  330.63 ps  Reaction : e_aq^-1 (-109) + Thymine^0 (-2582) -> Damaged_Thymine^0 (-14648)
-At time :  371.79 ps  Reaction : H_2^0 (-14580) + Histone^0 (-14647) -> Histone^0 (-14649)
-At time :  535.52 ps  Reaction : H3O^1 (-14516) + Histone^0 (-14645) -> Histone^0 (-14650)
-At time :   582.7 ps  Reaction : H2O2^0 (-14628) + Histone^0 (-14650) -> Histone^0 (-14651)
-At time :  1.1935 ns  Reaction : Histone^0 (-14649) + H2O2^0 (-14633) -> Histone^0 (-14652)
-At time :  1.2586 ns  Reaction : Histone^0 (-2439) + H3O^1 (-14521) -> Histone^0 (-14653)
-At time :  1.2871 ns  Reaction : Guanine^0 (-11688) + e_aq^-1 (-49) -> Damaged_Guanine^0 (-14654)
-At time :  2.1065 ns  Reaction : H2O2^0 (-14627) + Histone^0 (-14651) -> Histone^0 (-14655)
-At time :  2.3213 ns  Reaction : Histone^0 (-14655) + H2O2^0 (-14629) -> Histone^0 (-14656)
-At time :  2.4765 ns  Reaction : Histone^0 (-5643) + H_2^0 (-14643) -> Histone^0 (-14657)
+At time :       1 ps  Reaction : e_aq^-1 (-14525) + °OH^0 (-14612) -> OH^-1 (-14613)
+At time :       1 ps  Reaction : °OH^0 (-14611) + °OH^0 (-14540) -> H2O2^0 (-14614)
+At time :       1 ps  Reaction : °OH^0 (-14608) + H^0 (-14609) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14606) + H^0 (-14607) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14604) + H^0 (-14605) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14602) + H^0 (-14603) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14600) + H^0 (-14601) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14599) + e_aq^-1 (-91) -> OH^-1 (-14615)
+At time :       1 ps  Reaction : Histone^0 (-12857) + °OH^0 (-14598) -> Histone^0 (-14616)
+At time :       1 ps  Reaction : °OH^0 (-14553) + H^0 (-14596) -> No product
+At time :       1 ps  Reaction : H^0 (-14554) + °OH^0 (-14595) -> No product
+At time :       1 ps  Reaction : e_aq^-1 (-14531) + H^0 (-14590) -> OH^-1 (-14617) + H_2^0 (-14618)
+At time :       1 ps  Reaction : °OH^0 (-14588) + °OH^0 (-14587) -> H2O2^0 (-14619)
+At time :       1 ps  Reaction : °OH^0 (-14584) + H^0 (-14585) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14582) + H^0 (-14583) -> No product
+At time :       1 ps  Reaction : H^0 (-14581) + °OH^0 (-14578) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14580) + H^0 (-14579) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14576) + H^0 (-14577) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14574) + H^0 (-14575) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14572) + H^0 (-14573) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14568) + H^0 (-14571) -> No product
+At time :       1 ps  Reaction : H^0 (-14569) + °OH^0 (-14570) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14536) + H^0 (-14567) -> No product
+At time :       1 ps  Reaction : H^0 (-14537) + °OH^0 (-14566) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14564) + H^0 (-14565) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14562) + H^0 (-14563) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14560) + H^0 (-14561) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14558) + °OH^0 (-14559) -> H2O2^0 (-14620)
+At time :       1 ps  Reaction : °OH^0 (-14555) + H^0 (-14556) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14523) + H^0 (-14552) -> No product
+At time :       1 ps  Reaction : e_aq^-1 (-14528) + H^0 (-14550) -> OH^-1 (-14621) + H_2^0 (-14622)
+At time :       1 ps  Reaction : H^0 (-14548) + °OH^0 (-14547) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14546) + °OH^0 (-14545) -> H2O2^0 (-14623)
+At time :       1 ps  Reaction : °OH^0 (-14534) + H^0 (-14543) -> No product
+At time :       1 ps  Reaction : H^0 (-14535) + °OH^0 (-14542) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14538) + H^0 (-14539) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14532) + H^0 (-14533) -> No product
+At time :       1 ps  Reaction : H3O^1 (-14527) + OH^-1 (-14621) -> No product
+At time :       1 ps  Reaction : H3O^1 (-14521) + OH^-1 (-14617) -> No product
+At time :       1 ps  Reaction : °OH^0 (-14520) + Histone^0 (-14616) -> Histone^0 (-14624)
+At time :       1 ps  Reaction : H3O^1 (-14519) + OH^-1 (-14615) -> No product
+At time :       1 ps  Reaction : H3O^1 (-14524) + OH^-1 (-14613) -> No product
+At time :       1 ps  Reaction : Histone^0 (-14624) + H_2^0 (-14597) -> Histone^0 (-14625)
+At time :    1.35 ps  Reaction : H^0 (-14594) + °OH^0 (-14593) -> No product
+At time :    1.35 ps  Reaction : °OH^0 (-14529) + °OH^0 (-14589) -> H2O2^0 (-14626)
+At time :    1.35 ps  Reaction : °OH^0 (-14551) + H^0 (-14541) -> No product
+At time :    1.35 ps  Reaction : °OH^0 (-14526) + °OH^0 (-14549) -> H2O2^0 (-14627)
+At time :  83.365 ps  Reaction : Histone^0 (-14625) + H_2^0 (-14610) -> Histone^0 (-14628)
+At time :  591.61 ps  Reaction : H_2^0 (-14544) + Histone^0 (-7250) -> Histone^0 (-14629)
+At time :  988.72 ps  Reaction : H3O^1 (-14530) + Histone^0 (-3245) -> Histone^0 (-14630)
+At time :   1.683 ns  Reaction : H2O2^0 (-14620) + Histone^0 (-14628) -> Histone^0 (-14631)
+At time :  1.7034 ns  Reaction : Histone^0 (-14631) + H_2^0 (-14557) -> Histone^0 (-14632)
 *** G4Scheduler ends at time : 2.5 ns 
 ___________________________________
  Run terminated.
 Run Summary
   Number of events processed : 2
-  User=368.710000s Real=378.950869s Sys=0.080000s
+  User=115.760000s Real=117.416562s Sys=0.050000s
 
 ----> Histograms are saved
 Graphics systems deleted.
 Visualization Manager deleting...
 G4 kernel has come to Quit state.
 Deleting G4Run (id:0) 
-UserDetectorConstruction deleted 0xacf850
-UserPhysicsList deleted 0xad0450
-UserActionInitialization deleted 0xd84730
+UserDetectorConstruction deleted 0x14fe150
+UserPhysicsList deleted 0x14fed50
+UserActionInitialization deleted 0x17af080
 UserWorkerInitialization deleted 0
 UserWorkerThreadInitialization deleted 0
 UserRunAction deleted.
@@ -885,26 +882,26 @@ G4SDManager deleted.
 EventManager deleted.
 Units table cleared.
 TransportationManager deleted.
-Total navigation history collections cleaned: 29143
+Total navigation history collections cleaned: 29084
 G4RNGHelper object is deleted.
 ================== Deleting memory pools ===================
 Pool ID '20G4NavigationLevelRep', size : 27.9 MB
 Pool ID '19G4ElectronOccupancy', size : 0.000961 MB
-Pool ID '15G4CountedObjectIvE', size : 0.67 MB
 Pool ID '24G4ReferenceCountedHandleIvE', size : 0.000961 MB
 Pool ID '7G4Event', size : 0.000961 MB
 Pool ID '15G4PrimaryVertex', size : 0.000961 MB
 Pool ID '17G4PrimaryParticle', size : 0.000961 MB
-Pool ID '17G4DynamicParticle', size : 2.34 MB
-Pool ID '7G4Track', size : 4.68 MB
-Pool ID '18G4TouchableHistory', size : 1.56 MB
+Pool ID '17G4DynamicParticle', size : 2.33 MB
+Pool ID '7G4Track', size : 4.67 MB
+Pool ID '18G4TouchableHistory', size : 1.55 MB
+Pool ID '15G4CountedObjectIvE', size : 0.222 MB
 Pool ID '10G4Molecule', size : 1.4 MB
 Pool ID '8G4KDTree', size : 0.000961 MB
-Pool ID '8G4KDNodeI4G4ITE', size : 0.999 MB
+Pool ID '8G4KDNodeI4G4ITE', size : 0.998 MB
 Pool ID '14G4KDTreeResult', size : 0.000961 MB
-Pool ID '8G4KDNodeI10G4MoleculeE', size : 0.00192 MB
+Pool ID '8G4KDNodeI10G4MoleculeE', size : 0.000961 MB
 Number of memory pools allocated: 15 of which, static: 0
-Dynamic pools deleted: 15 / Total memory freed: 40 MB
+Dynamic pools deleted: 15 / Total memory freed: 39 MB
 ============================================================
 G4Allocator objects are deleted.
 UImanager deleted.

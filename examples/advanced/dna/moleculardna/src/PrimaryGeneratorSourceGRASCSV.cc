@@ -39,23 +39,26 @@ PrimaryGeneratorSourceGRASCSV::PrimaryGeneratorSourceGRASCSV(const G4String& fil
 
   // open file
   fInputFile.open(filename);
-  if (fInputFile.is_open()) {
+  if (fInputFile.is_open())
+  {
     G4cout << "*** Opening particle source file " << filename << " ***" << G4endl;
     // find the starting particle source box
     G4String line = "";
     G4int totalevents = 0;
-    while (std::getline(fInputFile, line)) {
-      if (line.find("TOTAL_EVENTS") != std::string::npos) {
+    while (std::getline(fInputFile, line))
+    {
+      if (line.find("TOTAL_EVENTS") != std::string::npos)
+      {
         // Create a stringstream of the current line
         std::stringstream ss(line);
         G4String tmp = "";
         ss >> tmp >> tmp >> totalevents;
       }
-      if (line.find
-          ("TWO-STAGE PARTICLE PHASE SPACE OUTPUT FILE: PARTICLE PHASE-SPACE INFORMATION")
+      if (line.find("TWO-STAGE PARTICLE PHASE SPACE OUTPUT FILE: PARTICLE PHASE-SPACE INFORMATION")
           != std::string::npos)
       {
-        for (G4int i = 0; i < 18; i++) {
+        for (G4int i = 0; i < 18; i++)
+        {
           std::getline(fInputFile, line);
           // Print the header information
           G4cout << line << G4endl;
@@ -66,7 +69,8 @@ PrimaryGeneratorSourceGRASCSV::PrimaryGeneratorSourceGRASCSV(const G4String& fil
     // set the number of particles
     fnParticles = totalevents;
   }
-  else {
+  else
+  {
     G4cout << "*** Warning: can't open particle source file in reading mode ***" << G4endl;
   }
 }
@@ -76,7 +80,8 @@ PrimaryGeneratorSourceGRASCSV::PrimaryGeneratorSourceGRASCSV(const G4String& fil
 PrimaryGeneratorSourceGRASCSV::~PrimaryGeneratorSourceGRASCSV()
 {
   // close file and clear structures
-  if (fInputFile.is_open()) {
+  if (fInputFile.is_open())
+  {
     fInputFile.close();
   }
   fPrimaryList.clear();
@@ -97,27 +102,31 @@ Primary* PrimaryGeneratorSourceGRASCSV::GetPrimary()
 {
   if (fInputFile.peek() == EOF || fEndOfFile == true) return nullptr;
   // Read in primaries if the primary list is empty
-  if (fPrimaryList.size() == 0) {
+  if (fPrimaryList.size() == 0)
+  {
     // Read 100 primaries at a time
     G4int num = fBufferSize;
-    if (num > fnParticles) {
+    if (num > fnParticles)
+    {
       num = fnParticles;
     }
 
-    for (G4int i = 0; i < num; i++) {
-      if (fInputFile.peek() == EOF) {
+    for (G4int i = 0; i < num; i++)
+    {
+      if (fInputFile.peek() == EOF)
+      {
         // End of file
         fEndOfFile = true;
         break;
       }
       G4String line = "";
       std::getline(fInputFile, line);
-      if (line.find
-          ("TWO-STAGE PARTICLE PHASE SPACE OUTPUT FILE: PARTICLE PHASE-SPACE INFORMATION")
+      if (line.find("TWO-STAGE PARTICLE PHASE SPACE OUTPUT FILE: PARTICLE PHASE-SPACE INFORMATION")
           != std::string::npos)
       {
         const G4int lines = 18;
-        for (G4int j = 0; j < lines; j++) {
+        for (G4int j = 0; j < lines; j++)
+        {
           std::getline(fInputFile, line);
         }
         i--;
@@ -136,13 +145,12 @@ Primary* PrimaryGeneratorSourceGRASCSV::GetPrimary()
       while (ss >> tempString)
         tempVect.push_back(tempString);
 
-      try {
+      try
+      {
         // Define position and momentum direction vectors
-        G4ThreeVector pos = G4ThreeVector(std::stod(tempVect.at(10)),
-                                          std::stod(tempVect.at(11)),
+        G4ThreeVector pos = G4ThreeVector(std::stod(tempVect.at(10)), std::stod(tempVect.at(11)),
                                           std::stod(tempVect.at(12)));
-        G4ThreeVector momDir = G4ThreeVector(std::stod(tempVect.at(16)),
-                                             std::stod(tempVect.at(17)),
+        G4ThreeVector momDir = G4ThreeVector(std::stod(tempVect.at(16)), std::stod(tempVect.at(17)),
                                              std::stod(tempVect.at(18)));
         G4int PDGEncoding = std::stoi(tempVect.at(2));
         G4double KE = 0;
@@ -158,10 +166,12 @@ Primary* PrimaryGeneratorSourceGRASCSV::GetPrimary()
         // Populate the primaries list
         fPrimaryList.push_back(primary);
       }
-      catch (const std::invalid_argument&) {
+      catch (const std::invalid_argument&)
+      {
         G4cerr << "Phase Space reading error: invalid_argument" << G4endl;
       }
-      catch (const std::out_of_range&) {
+      catch (const std::out_of_range&)
+      {
         G4cerr << "Phase Space reading error: out_of_range" << G4endl;
       }
     }
@@ -169,7 +179,8 @@ Primary* PrimaryGeneratorSourceGRASCSV::GetPrimary()
 
   // Get first element and delete it so it's not reused
   Primary* primary = nullptr;
-  if (fPrimaryList.size() > 0) {
+  if (fPrimaryList.size() > 0)
+  {
     primary = fPrimaryList.front();
     fPrimaryList.pop_front();
   }

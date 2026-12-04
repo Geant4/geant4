@@ -26,8 +26,8 @@
 /// \file Run.hh
 /// \brief Definition of the Run class
 
-#ifndef Run_h
-#define Run_h 1
+#ifndef RUN_H
+#define RUN_H
 
 #include "SteppingAction.hh"
 #include "TrackingAction.hh"
@@ -54,6 +54,7 @@ class Run : public G4Run
     // object.
     // Note that, for simplicity and brevity, we avoid histograms and print-out instead some
     // statistics (compute by ourself) at the end of the run.
+
   public:
     Run();
     ~Run() override = default;

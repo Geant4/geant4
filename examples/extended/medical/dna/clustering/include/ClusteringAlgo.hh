@@ -36,8 +36,8 @@
 //
 //
 
-#ifndef ClusteringAlgo_H
-#define ClusteringAlgo_H 1
+#ifndef CLUSTERINGALGO_H
+#define CLUSTERINGALGO_H
 
 #include "ClusterSBPoints.hh"
 #include "SBPoint.hh"

@@ -184,7 +184,7 @@ inline G4Colour G4Colour::Black()   {return G4Colour(0.0, 0.0, 0.0);}
 inline G4Colour G4Colour::Brown()   {return G4Colour(0.45,0.25,0.0);}
 inline G4Colour G4Colour::Red()     {return G4Colour(1.0, 0.0, 0.0);}
 inline G4Colour G4Colour::Green()   {return G4Colour(0.0, 1.0, 0.0);}
-inline G4Colour G4Colour::Blue()    {return G4Colour(0.0, 0.0, 1.0);} 
+inline G4Colour G4Colour::Blue()    {return G4Colour(0.0, 0.0, 1.0);}
 inline G4Colour G4Colour::Cyan()    {return G4Colour(0.0, 1.0, 1.0);}
 inline G4Colour G4Colour::Magenta() {return G4Colour(1.0, 0.0, 1.0);}
 inline G4Colour G4Colour::Yellow()  {return G4Colour(1.0, 1.0, 0.0);}

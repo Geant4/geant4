@@ -36,7 +36,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -45,51 +45,44 @@
 #ifndef CEXMC_ENERGY_DEPOSIT_IN_LEFT_RIGHT_SET_HH
 #define CEXMC_ENERGY_DEPOSIT_IN_LEFT_RIGHT_SET_HH
 
-#include "CexmcSimpleEnergyDeposit.hh"
 #include "CexmcCommon.hh"
+#include "CexmcSimpleEnergyDeposit.hh"
 
-class  CexmcSetup;
+class CexmcSetup;
 
-
-class  CexmcEnergyDepositInLeftRightSet : public CexmcSimpleEnergyDeposit
+class CexmcEnergyDepositInLeftRightSet : public CexmcSimpleEnergyDeposit
 {
-    public:
-        CexmcEnergyDepositInLeftRightSet( const G4String &  name,
-                                          const CexmcSetup *  setup );
+  public:
+    CexmcEnergyDepositInLeftRightSet(const G4String& name, const CexmcSetup* setup);
 
-    public:
-        void   PrintAll( void );
+  public:
+    void PrintAll(void);
 
-    protected:
-        G4int  GetIndex( G4Step *  step );
+  protected:
+    G4int GetIndex(G4Step* step);
 
-    protected:
-        const CexmcSetup *  setup;
+  protected:
+    const CexmcSetup* setup;
 
-    public:
-        static CexmcSide  GetSide( G4int  index );
+  public:
+    static CexmcSide GetSide(G4int index);
 
-        static G4int  GetLeftRightBitsOffset( void );
+    static G4int GetLeftRightBitsOffset(void);
 
-    protected:
-        static const G4int  leftRightBitsOffset = 16;
+  protected:
+    static const G4int leftRightBitsOffset = 16;
 };
 
-
-inline CexmcSide  CexmcEnergyDepositInLeftRightSet::GetSide( G4int  index )
+inline CexmcSide CexmcEnergyDepositInLeftRightSet::GetSide(G4int index)
 {
-    if ( index >> leftRightBitsOffset == 1 )
-        return CexmcRight;
+  if (index >> leftRightBitsOffset == 1) return CexmcRight;
 
-    return CexmcLeft;
+  return CexmcLeft;
 }
 
-
-inline G4int  CexmcEnergyDepositInLeftRightSet::GetLeftRightBitsOffset( void )
+inline G4int CexmcEnergyDepositInLeftRightSet::GetLeftRightBitsOffset(void)
 {
-    return leftRightBitsOffset;
+  return leftRightBitsOffset;
 }
-
 
 #endif
-

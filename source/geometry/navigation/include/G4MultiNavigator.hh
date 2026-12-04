@@ -267,7 +267,6 @@ class G4MultiNavigator : public G4Navigator
     // Lowest values - determine step length, and safety
     //
     G4double fMinStep = -kInfinity;  // As reported by Navigators
-    G4double fMinSafety = -kInfinity;
     G4double fTrueMinStep = -kInfinity;  // Corrected if fMinStep>=proposed
 
     // State after calling 'locate'

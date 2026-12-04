@@ -26,8 +26,8 @@
 /// \file F04SteppingVerbose.hh
 /// \brief Definition of the F04SteppingVerbose class
 
-#ifndef F04SteppingVerbose_h
-#define F04SteppingVerbose_h 1
+#ifndef F04STEPPINGVERBOSE_H
+#define F04STEPPINGVERBOSE_H
 
 #include "G4SteppingVerbose.hh"
 

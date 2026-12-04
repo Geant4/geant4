@@ -36,8 +36,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef tsphysicslist_hh
-#define tsphysicslist_hh 1
+#ifndef TSPHYSICSLIST_HH
+#define TSPHYSICSLIST_HH
 
 #include "G4VPhysicsConstructor.hh"
 #include "G4VUserPhysicsList.hh"

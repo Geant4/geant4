@@ -15,29 +15,29 @@
 - main()
 
   See mains() in field04.cc.
-  
+
   The example can be run with the following optional arguments:
-  
+
   ```
   % ./field04 [-m macro ] [-p physicsList] [-r randomSeed] [-s preinit|idle]
   ```
-  
+
   If a macro is provided with the option "-m", the program runs in a batch mode,
   otherwise the program open the interactive session after executing the
   default initialization macro init_vis.mac. The option "-s preinit" can be used
   to start the program without initialization in PreInit phase.
-  
+
   For example:
   to assign the F04PhysicsList:
   ```
   % ./field04 -p QGSP_BERT
   ```
-  
+
   an initial random number seed with:
   ```
   % ./field04 field04.in -r 12345
   ```
-  
+
   to start with a macro file and an initial seed:
   ```
   % ./field04 -m field04.in -r 12345
@@ -60,19 +60,19 @@
   The "World" consists of a solid cylinder made of a given material.
   (It is the responsibility of the user to make the world
   large enough to contain the rest of the geometry!)
-  
+
   Three parameters define the world :
   - the material of the world,
   - the world radius,
   - the world length.
-  
+
   Example (default values):
   ```
   /field04/SetWorldMat G4_AIR
   /field04/SetWorldR  5.0 m
   /field04/SetWorldZ 50.0 m
   ```
-  
+
   The "Target" is a solid cylinder made of a given material.
   Five parameters define the target:
   - the material of the target,
@@ -80,7 +80,7 @@
   - the target thickness,
   - the target position inside the "CaptureMgnt",
   - the target axis angle relative to that of the "CaptureMgnt".
-  
+
   Example (default values):
   ```
   /field04/SetTgtMat G4_W
@@ -89,15 +89,15 @@
   /field04/SetTgtPos 0.0 cm
   /field04/SetTgtAng 170
   ```
-  
+
   The "Degrader" is a solid cylinder made of a given material.
-  
+
   Four parameters define the degrader:
   - the material of the degrader,
   - the degrader radius,
   - the degrader thickness,
   - the degrader position relative to the "TransferMgnt" center.
-  
+
   Example (default values):
   ```
   /field04/SetDgrMat G4_Pb
@@ -105,19 +105,19 @@
   /field04/SetDgrThick 0.1 cm
   /field04/SetDgrPos -7.4 m
   ```
-  
+
   The "CaptureMgnt" is a solenoid (vacuum cylinder). It is either
   a two-sided or a one-sided magnetic bottle with the B field
   varying linearly from the center value B1 to the edge value B2.
   The one-sided F04FocusSolenoid has the open end at +z and focuses
   on the z < 0 side.
-  
+
   Four parameters define the "CaptureMgnt":
   - the magnet radius,
   - the magnet length,
   - the weaker magnetic field at the center B1
   - the stronger magnetic field at the edge B2
-  
+
   Example (default values):
   ```
   /field04/SetCaptureR 0.6 m
@@ -125,18 +125,18 @@
   /field/SetCaptureB1 2.5 tesla
   /field/SetCaptureB2 5.0 tesla
   ```
-  
+
   The "TransferMgnt" is a solenoid (vacuum cylinder) with a
   constant B-field. When the "TransferMgnt" follows immediately
   the "CaptureMgnt", its relative position is at 0 cm.
-  
+
   Four parameters define the "TransferMgnt":
   - the magnet radius,
   - the magnet length,
   - the magnet field,
   - the magnet relative position
     (its upstream face wrt the downstream face of the "CaptureMgnt".)
-  
+
   Example (default values):
   ```
   /field04/SetTransferR  0.3 m
@@ -147,9 +147,9 @@
   The default geometry is constructed in F04DetectorConstruction class,
   but all the parameters can be changed via the commands defined in
   the F04DetectorMessenger class.
-  
+
 - F04Materials
-  
+
   Material definitions are done through the singleton class F04Materials
   which keeps a pointer to the G4NistManager. It has a method
   GetMaterial by name (G4String) which in turn invokes the
@@ -157,10 +157,10 @@
   methods. It has also a method CreateMaterials which, for materials
   absent from the NIST data base, shows how to create them using the
   G4NistManager::ConstructNewMaterial method.
-  
-  
+
+
 - F04PrimaryGeneratorAction
-  
+
   The primary kinematic consists of a single particle which hits the
   target perpendicular to its upstream face. The type of the particle
   and its energy are set in the F04PrimaryGeneratorAction class, and can
@@ -171,7 +171,7 @@
   the target, directed along dx = dy = 0, dz = 1 wrt the target frame.
   The default direction should NOT be changed! The arguments of the
   x/y/zvertex commands are relative to the target center.
-  
+
   Example:
   ```
   /gun/random on
@@ -179,7 +179,7 @@
   #/gun/yvertex 0 mm
   #/gun/zvertex -100 mm
   ```
-  
+
 - DETECTOR RESPONSE in F04SteppingAction
 
   Information is extracted from the program via F04SteppingAction

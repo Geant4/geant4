@@ -26,8 +26,8 @@
 /// \file EventAction.hh
 /// \brief Definition of the EventAction class
 
-#ifndef EventAction_h
-#define EventAction_h 1
+#ifndef EVENTACTION_H
+#define EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
@@ -46,12 +46,12 @@ class EventAction : public G4UserEventAction
     inline void AddEdep(G4double Edep) { fTotalEnergyDeposit += Edep; };
     inline void AddNIEL(G4double Edep) { fNIEL += Edep; };
     inline G4double GetEnergyDeposit() { return fTotalEnergyDeposit; };
-    inline void AddEleak(G4double eleak) {fEnergyLeak += eleak;};
-    
+    inline void AddEleak(G4double eleak) { fEnergyLeak += eleak; };
+
   private:
     G4double fTotalEnergyDeposit = 0.;
     G4double fNIEL = 0.;
-    G4double fEnergyLeak = 0.;  
+    G4double fEnergyLeak = 0.;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

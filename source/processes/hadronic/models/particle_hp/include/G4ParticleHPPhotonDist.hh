@@ -37,10 +37,10 @@
 #ifndef G4PARTICLEHPPHOTONDIST_HH
 #define G4PARTICLEHPPHOTONDIST_HH
 
-#include "G4Cache.hh"
 #include "G4Gamma.hh"
 #include "G4InterpolationManager.hh"
 #include "G4ParticleHPAngularP.hh"
+#include "G4ParticleHPCache.hh"
 #include "G4ParticleHPFastLegendre.hh"
 #include "G4ParticleHPInterpolator.hh"
 #include "G4ParticleHPLegendreTable.hh"
@@ -117,7 +117,6 @@ class G4ParticleHPPhotonDist
       delete[] theLevelEnergies;
       delete[] theTransitionProbabilities;
       delete[] thePhotonTransitionFraction;
-      if (actualMult.Get() != nullptr) delete actualMult.Get();
     }
 
     G4bool InitMean(std::istream& aDataFile);
@@ -166,7 +165,7 @@ class G4ParticleHPPhotonDist
     G4ParticleHPVector* probs;  // probabilities for the partial distributions.
     G4ParticleHPPartial** partials;  // the partials, parallel to the above
 
-    G4Cache<std::vector<G4int>*> actualMult;
+    G4ParticleHPCache<std::vector<G4int>*> actualMult;
 
     // for transition prob arrays start
     G4int theInternalConversionFlag{0};

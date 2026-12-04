@@ -61,7 +61,7 @@ DetectorConstruction::DetectorConstruction()
   fMessenger = new DetectorMessenger(this);
 
   fNbOfChambers = 5;
-  fLogicChamber = new G4LogicalVolume*[fNbOfChambers];
+  fLogicChamber = new G4LogicalVolume*[fNbOfChambers]();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -96,10 +96,10 @@ void DetectorConstruction::DefineMaterials()
   nistManager->FindOrBuildMaterial("G4_AIR");
 
   // Lead defined using NIST Manager
-  fTargetMaterial = nistManager->FindOrBuildMaterial("G4_Pb");
+  if (!fTargetMaterial) fTargetMaterial = nistManager->FindOrBuildMaterial("G4_Pb");
 
   // Xenon gas defined using NIST Manager
-  fChamberMaterial = nistManager->FindOrBuildMaterial("G4_Xe");
+  if (!fChamberMaterial) fChamberMaterial = nistManager->FindOrBuildMaterial("G4_Xe");
 
   // Print materials
   G4cout << *(G4Material::GetMaterialTable()) << G4endl;
@@ -208,15 +208,18 @@ G4VPhysicalVolume* DetectorConstruction::DefineVolumes()
   G4double rmaxFirst = 0.5 * firstLength;
 
   G4double rmaxIncr = 0.0;
-  if (fNbOfChambers > 0) {
+  if (fNbOfChambers > 0)
+  {
     rmaxIncr = 0.5 * (lastLength - firstLength) / (fNbOfChambers - 1);
-    if (chamberSpacing < chamberWidth) {
+    if (chamberSpacing < chamberWidth)
+    {
       G4Exception("DetectorConstruction::DefineVolumes()", "InvalidSetup", FatalException,
                   "Width>Spacing");
     }
   }
 
-  for (G4int copyNo = 0; copyNo < fNbOfChambers; copyNo++) {
+  for (G4int copyNo = 0; copyNo < fNbOfChambers; copyNo++)
+  {
     G4double Zposition = firstPosition + copyNo * chamberSpacing;
     G4double rmax = rmaxFirst + copyNo * rmaxIncr;
 
@@ -293,13 +296,16 @@ void DetectorConstruction::SetTargetMaterial(G4String materialName)
 
   G4Material* pttoMaterial = nistManager->FindOrBuildMaterial(materialName);
 
-  if (fTargetMaterial != pttoMaterial) {
-    if (pttoMaterial) {
+  if (fTargetMaterial != pttoMaterial)
+  {
+    if (pttoMaterial)
+    {
       fTargetMaterial = pttoMaterial;
       if (fLogicTarget) fLogicTarget->SetMaterial(fTargetMaterial);
       G4cout << G4endl << "----> The target is made of " << materialName << G4endl;
     }
-    else {
+    else
+    {
       G4cout << G4endl << "-->  WARNING from SetTargetMaterial : " << materialName << " not found"
              << G4endl;
     }
@@ -314,15 +320,19 @@ void DetectorConstruction::SetChamberMaterial(G4String materialName)
 
   G4Material* pttoMaterial = nistManager->FindOrBuildMaterial(materialName);
 
-  if (fChamberMaterial != pttoMaterial) {
-    if (pttoMaterial) {
+  if (fChamberMaterial != pttoMaterial)
+  {
+    if (pttoMaterial)
+    {
       fChamberMaterial = pttoMaterial;
-      for (G4int copyNo = 0; copyNo < fNbOfChambers; copyNo++) {
+      for (G4int copyNo = 0; copyNo < fNbOfChambers; copyNo++)
+      {
         if (fLogicChamber[copyNo]) fLogicChamber[copyNo]->SetMaterial(fChamberMaterial);
       }
       G4cout << G4endl << "----> The chambers are made of " << materialName << G4endl;
     }
-    else {
+    else
+    {
       G4cout << G4endl << "-->  WARNING from SetChamberMaterial : " << materialName << " not found"
              << G4endl;
     }

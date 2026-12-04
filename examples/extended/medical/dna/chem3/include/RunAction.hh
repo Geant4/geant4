@@ -35,8 +35,8 @@
 //
 //
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
 #include "G4UserRunAction.hh"
 

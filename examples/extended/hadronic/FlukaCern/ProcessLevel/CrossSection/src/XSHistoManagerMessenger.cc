@@ -86,25 +86,32 @@ XSHistoManagerMessenger::XSHistoManagerMessenger(XSHistoManager* const histoMana
 
 void XSHistoManagerMessenger::SetNewValue(G4UIcommand* command, G4String value)
 {
-  if (command == &fOutputFileNameCmd) {
+  if (command == &fOutputFileNameCmd)
+  {
     fHisto->SetOutputFileName(value);
   }
-  else if (command == &fParticleNameCmd) {
+  else if (command == &fParticleNameCmd)
+  {
     fHisto->SetParticle(value);
   }
-  else if (command == &fElementNameCmd) {
+  else if (command == &fElementNameCmd)
+  {
     fHisto->SetElement(value);
   }
-  else if (command == &fNonElementaryMaterialNameCmd) {
+  else if (command == &fNonElementaryMaterialNameCmd)
+  {
     fHisto->SetMaterial(value);
   }
-  else if (command == &fNumBinsCmd) {
+  else if (command == &fNumBinsCmd)
+  {
     fHisto->SetNumberOfBins(fNumBinsCmd.GetNewIntValue(value));
   }
-  else if (command == &fMinKineticEnergyCmd) {
+  else if (command == &fMinKineticEnergyCmd)
+  {
     fHisto->SetMinKinEnergy(fMinKineticEnergyCmd.GetNewDoubleValue(value));
   }
-  else if (command == &fMaxKineticEnergyCmd) {
+  else if (command == &fMaxKineticEnergyCmd)
+  {
     fHisto->SetMaxKinEnergy(fMaxKineticEnergyCmd.GetNewDoubleValue(value));
   }
 }

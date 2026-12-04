@@ -32,8 +32,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "XraySPOActionInitialization.hh"
+
 #include "XraySPOPrimaryGeneratorAction.hh"
 #include "XraySPORunAction.hh"
 #include "XraySPOSteppingAction.hh"
@@ -42,7 +42,7 @@
 
 void XraySPOActionInitialization::BuildForMaster() const
 {
-  auto *runAction = new XraySPORunAction();
+  auto* runAction = new XraySPORunAction();
   SetUserAction(runAction);
 }
 
@@ -50,11 +50,10 @@ void XraySPOActionInitialization::BuildForMaster() const
 
 void XraySPOActionInitialization::Build() const
 {
-  auto *kinematics = new XraySPOPrimaryGeneratorAction();
+  auto* kinematics = new XraySPOPrimaryGeneratorAction();
   SetUserAction(kinematics);
   SetUserAction(new XraySPORunAction());
   SetUserAction(new XraySPOSteppingAction());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-

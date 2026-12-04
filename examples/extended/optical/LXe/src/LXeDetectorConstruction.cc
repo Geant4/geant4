@@ -225,13 +225,15 @@ G4VPhysicalVolume* LXeDetectorConstruction::Construct()
   fExperimentalHall_log->SetVisAttributes(G4VisAttributes::GetInvisible());
 
   // Place the main volume
-  if (fMainVolumeOn) {
+  if (fMainVolumeOn)
+  {
     fMainVolume =
       new LXeMainVolume(nullptr, G4ThreeVector(), fExperimentalHall_log, false, 0, this);
   }
 
   // Place the WLS slab
-  if (fWLSslab) {
+  if (fWLSslab)
+  {
     G4VPhysicalVolume* slab =
       new LXeWLSSlab(nullptr, G4ThreeVector(0., 0., -fScint_z / 2. - fSlab_z - 1. * cm),
                      fExperimentalHall_log, false, 0, this);
@@ -268,7 +270,8 @@ void LXeDetectorConstruction::ConstructSDandField()
   // PMT SD
 
   LXePMTSD* pmt = fPmt_SD.Get();
-  if (!pmt) {
+  if (!pmt)
+  {
     // Created here so it exists as pmts are being placed
     G4cout << "Construction /LXeDet/pmtSD" << G4endl;
     auto pmt_SD = new LXePMTSD("/LXeDet/pmtSD");
@@ -277,7 +280,8 @@ void LXeDetectorConstruction::ConstructSDandField()
     pmt_SD->InitPMTs();
     pmt_SD->SetPmtPositions(fMainVolume->GetPmtPositions());
   }
-  else {
+  else
+  {
     pmt->InitPMTs();
     pmt->SetPmtPositions(fMainVolume->GetPmtPositions());
   }
@@ -294,7 +298,8 @@ void LXeDetectorConstruction::ConstructSDandField()
 
   // Scint SD
 
-  if (!fScint_SD.Get()) {
+  if (!fScint_SD.Get())
+  {
     G4cout << "Construction /LXeDet/scintSD" << G4endl;
     auto scint_SD = new LXeScintSD("/LXeDet/scintSD");
     fScint_SD.Put(scint_SD);

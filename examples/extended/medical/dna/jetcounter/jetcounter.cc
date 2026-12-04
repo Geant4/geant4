@@ -41,12 +41,14 @@
 int main(int argc, char** argv)
 {
   G4UIExecutive* pUi = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     G4cout << "WARNING! Please specify macro to be used: vis or run, or "
               "specify path to macro file. See README for more detail.\n";
     return 0;
   }
-  if (argc > 1 && strcmp(argv[1], "vis") == 0) {
+  if (argc > 1 && strcmp(argv[1], "vis") == 0)
+  {
     pUi = new G4UIExecutive(argc, argv);
   }
 
@@ -63,17 +65,20 @@ int main(int argc, char** argv)
   runManager->SetUserInitialization(new ActionInitialization(detector));
 
   auto UImanager = G4UImanager::GetUIpointer();
-  if (strcmp(argv[1], "run") == 0) {
+  if (strcmp(argv[1], "run") == 0)
+  {
     UImanager->ApplyCommand("/control/execute run.mac");
   }
 
-  else if (strcmp(argv[1], "vis") == 0) {
+  else if (strcmp(argv[1], "vis") == 0)
+  {
     auto visManager = new G4VisExecutive;
     visManager->Initialize();
     UImanager->ApplyCommand("/control/execute vis.mac");
     pUi->SessionStart();
   }
-  else {
+  else
+  {
     G4String filename = argv[1];
     UImanager->ApplyCommand("/control/execute " + filename);
   }

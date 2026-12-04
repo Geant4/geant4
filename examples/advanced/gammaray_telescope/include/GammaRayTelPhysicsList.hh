@@ -27,56 +27,57 @@
 //
 
 #ifndef GammaRayTelPhysicsList_h
-#define GammarayTelPhysicsList_h 1
+#  define GammarayTelPhysicsList_h 1
 
-#include "G4VModularPhysicsList.hh"
-#include "G4EmConfigurator.hh"
-#include "globals.hh"
+#  include "G4EmConfigurator.hh"
+#  include "G4VModularPhysicsList.hh"
+#  include "globals.hh"
 
 class G4VPhysicsConstructor;
 class GammaRayTelPhysicsListMessenger;
 
-class GammaRayTelPhysicsList: public G4VModularPhysicsList {
-public:
-	explicit GammaRayTelPhysicsList();
+class GammaRayTelPhysicsList : public G4VModularPhysicsList
+{
+  public:
+    explicit GammaRayTelPhysicsList();
 
-	~GammaRayTelPhysicsList() override;
+    ~GammaRayTelPhysicsList() override;
 
-	void AddPackage(const G4String &name);
+    void AddPackage(const G4String& name);
 
-	void AddPhysicsList(const G4String &name);
+    void AddPhysicsList(const G4String& name);
 
-	void ConstructParticle() override;
+    void ConstructParticle() override;
 
-	void ConstructProcess() override;
+    void ConstructProcess() override;
 
-	void SetCutForElectron(G4double cut);
+    void SetCutForElectron(G4double cut);
 
-	void SetCutForGamma(G4double cut);
+    void SetCutForGamma(G4double cut);
 
-	void SetCutForPositron(G4double cut);
+    void SetCutForPositron(G4double cut);
 
-private:
-	G4EmConfigurator emConfigurator;
+  private:
+    G4EmConfigurator emConfigurator;
 
-	G4bool helIsRegisted;
+    G4bool helIsRegisted;
 
-	G4bool bicIsRegisted;
+    G4bool bicIsRegisted;
 
-	G4bool biciIsRegisted;
+    G4bool biciIsRegisted;
 
-	G4bool locIonIonInelasticIsRegistered;
+    G4bool locIonIonInelasticIsRegistered;
 
-	G4bool radioactiveDecayIsRegisted;
+    G4bool radioactiveDecayIsRegisted;
 
-	G4String emName;
+    G4String emName;
 
-	G4VPhysicsConstructor *emPhysicsList;
+    G4VPhysicsConstructor* emPhysicsList;
 
-	G4VPhysicsConstructor *decPhysicsList;
+    G4VPhysicsConstructor* decPhysicsList;
 
-	std::vector<G4VPhysicsConstructor*> hadronPhys;
+    std::vector<G4VPhysicsConstructor*> hadronPhys;
 
-	GammaRayTelPhysicsListMessenger *pMessenger;
+    GammaRayTelPhysicsListMessenger* pMessenger;
 };
 #endif

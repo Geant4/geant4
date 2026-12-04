@@ -1,8 +1,19 @@
 # Example TestEm13 History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-10-07 I. Hrivnacova (testem13-V11-04-00)
+- Apply material changes to the constructed logical volume as well as the
+  detector configuration before rebuilding physics tables.
+- Compute the reference cross-section sum over all active EM processes,
+  including processes not sampled in the run.
+- Disable Rayleigh scattering in the macros intended to isolate Compton
+  scattering, photoelectric absorption and pair conversion.
+Developed with assistance from OpenAI Codex.
 
 ## 2025-03-04 Michel Maire (testem13-V11-03-00)
 - PhysListEmStandard::ContructProcess() : add G4RayleighScattering
@@ -19,10 +30,10 @@ be used as a substitute for writing good git commit messages!
 ---
 
 # History entries prior to 11.0
-     
+
 10-05-21 mma (testem13-V10-07-00)
 - Migration to G4RunManagerFactory and G4SteppingVerboseWithUnits.
-     
+
 26-11-19 I. Hrivnacova (testem13-V10-05-01)
 - Fixed Doxygen warnings
 
@@ -30,7 +41,7 @@ be used as a substitute for writing good git commit messages!
 - update PhysListEmStandard, livermore, penelope
   go back to V10-03-00 : register only post step part of the processes.
 - PhysicsList::SetCuts() : set lower limit = 100 eV
-     
+
 09-05-18 B.Morgan (testem13-V10-04-03)
 - Include G4Types before use of G4MULTITHREADED. For forward
   compatibility with move to #defines over -D for G4 preprocessor
@@ -64,13 +75,13 @@ be used as a substitute for writing good git commit messages!
 
 27-09-15 mma (testem13-V10-01-00)
 - DetectorConstruction::SetMatetial(): allow nist materials
-	 
+
 24-10-14 mma (testem13-V10-00-03)
 - TestEm12.in : /run/numberOfThreads 2
 
 04-10-14 mma (testem13-V10-00-02)
 - TestEm13.cc : use G4Random
-	 
+
 03-10-14 mma (testem13-V10-00-01)
 - MT migration
 
@@ -80,14 +91,14 @@ be used as a substitute for writing good git commit messages!
 
 19-06-13 mma (testem13-V09-06-04)
 - SteppingVerbose: use G4Step::GetSecondaryInCurrentStep().
-     
+
 07-06-13 mma (testem13-V09-06-03)
 - Cosmetic in SteppingAction.
-     
-01-04-13 A.Dotti (testem13-V09-06-02)
-- New G4VUserPhysicsList interface 
 
-13-02-13 I.Hrivnacova(testem13-V09-06-01) 
+01-04-13 A.Dotti (testem13-V09-06-02)
+- New G4VUserPhysicsList interface
+
+13-02-13 I.Hrivnacova(testem13-V09-06-01)
 - Applied coding guidelines (virtual keyword, data members initialization)
 
 11-12-12 V.Ivant (testem13-V09-06-00)
@@ -95,67 +106,67 @@ be used as a substitute for writing good git commit messages!
 
 12-10-12 V.Ivant (testem13-V09-05-02)
 - Migration to the updated analysis tool and inplicit units
-     
+
 08-10-12 mma (testem13-V09-05-01)
 - G4 coding conventions: virtual
-     
+
 10-04-12 mma (testem13-V09-05-00)
 - all classes : apply G4 coding conventions
-     
+
 08-11-11 mma (testem13-V09-04-02)
 - modify SteppingVerbose for OutOfWorld
-          
+
 31-05-11 mma (testem13-V09-04-01)
 - DetectorConstruction : for Water, set I = 78 eV (instead of 75 eV)
 
 12-05-11 mma (testem13-V09-04-00)
-- PhysListEmStandard: adapted for 9.4-ref-03 
+- PhysListEmStandard: adapted for 9.4-ref-03
   include AtomicDeexcitation, new G4PEEffectFluoModel, G4KleinNishinaModel.
-       
+
 06-06-10 J.Perl (testem13-V09-03-03)
 - Remove unused variable in EventAction
 
 03-06-10 J.Perl (testem13-V09-03-02)
-- Updated vis usage 
+- Updated vis usage
 
 05-04-10 mma (testem13-V09-03-01)
 - PhysicsList: remove non pertinent EmOptions
-- RunAction: replace ProcessCount by map<string, int> 
-    
+- RunAction: replace ProcessCount by map<string, int>
+
 02-04-10 mma (testem13-V09-03-00)
 - PhysicsList: extend ProductionCuts down to 100 eV
 - PhysListEmStandard, Livermore, Penelope:
       all processes registered as discrete -> no continuous Eloss
 - cleanup SteppingAction
-- TestEm14.cc : introduction of G4UIExecutive      
+- TestEm14.cc : introduction of G4UIExecutive
 - update README
-     
+
 19-11-09 mma (testem13-V09-02-01)
 - add new livermore and penelope physics lists
-          
+
 25-09-09 mma (testem13-V09-02-00)
 - Remove old livermore and penelope physics lists
- 
-12-06-08 mma (testem13-V09-01-00)
-- Remove AIDA from GNUmakefile 
 
-02-07-07 V.Ivant (testem13-V09-00-00) 
-     
-25-06-07 mma (testem13-V08-03-00) 
+12-06-08 mma (testem13-V09-01-00)
+- Remove AIDA from GNUmakefile
+
+02-07-07 V.Ivant (testem13-V09-00-00)
+
+25-06-07 mma (testem13-V08-03-00)
 - SteppingAction : modify logic to take into account low energy packages
 - cosmetic in TestEm13.in
-     
-06-04-07 mma (testem13-V08-02-00) 
+
+06-04-07 mma (testem13-V08-02-00)
 - vis.mac : suppress the command drawTracks
 
-24-10-06 mma (testem13-V08-01-00) 
+24-10-06 mma (testem13-V08-01-00)
 - GNUmakefile : LOADLIBS
-     
+
 19-05-06 mma (testem13-V08-00-08)
 - update README
-     
+
 10-05-06 mma (testem13-V08-00-07)
 - added protection in DetectorConstruction::UpdateDeometry()
-          
+
 26-04-06 mma (testem13-V08-00-06)
 - creation, from previous TestEm13 which is renamed TestEm14

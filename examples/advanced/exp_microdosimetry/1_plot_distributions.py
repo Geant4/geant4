@@ -18,9 +18,9 @@ ntuple_name = "radioprotection_nt_102"
 output_name = ntuple_name + "_t" + "*" + ".csv"
 output_list = glob.glob(output_name)
 
-for this_file in output_list :	
+for this_file in output_list :
 	energy_thread, length_thread = np.loadtxt(this_file, delimiter=',', unpack=True, usecols=(0,1))
-	
+
 	energy = np.append(energy, energy_thread)
 	length = np.append(length, length_thread)
 
@@ -38,14 +38,14 @@ conversion_factor = 1.
 if conversion_factor == 1. :
 	detector = np.array(["Diamond", "MicroDiamond", "Silicon", "SiliconBridge"])
 	factor = np.array([0.32, 0.32, 0.57, 0.57])	# conversion factor based on material stopping power
-	
+
 	with open("geometry.mac") as search:
 		for line in search:
 			line = line.rstrip()  # remove new line
-			
+
 			for this in detector :
 				match = "/geometrySetup/selectDetector " + this
-				
+
 				if match == line:
 					conversion_factor = factor[ detector == this ][0]
 				else:

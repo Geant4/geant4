@@ -35,65 +35,60 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
  */
 
-#include <iostream>
 #include "CexmcTrackPointInfo.hh"
 
+#include <iostream>
 
-std::ostream &  operator<<( std::ostream &  out,
-                            const CexmcTrackPointInfo &  trackPointInfo )
+std::ostream& operator<<(std::ostream& out, const CexmcTrackPointInfo& trackPointInfo)
 {
-    if ( ! trackPointInfo.IsValid() )
-        return out << "tp is not valid";
+  if (!trackPointInfo.IsValid()) return out << "tp is not valid";
 
-    const char *  trackTypeInfo = "???";
+  const char* trackTypeInfo = "???";
 
-    switch ( trackPointInfo.trackType )
-    {
-    case CexmcBeamParticleTrack :
-        trackTypeInfo = "bp";
-        break;
-    case CexmcOutputParticleTrack :
-        trackTypeInfo = "op";
-        break;
-    case CexmcNucleusParticleTrack :
-        trackTypeInfo = "np";
-        break;
-    case CexmcOutputParticleDecayProductTrack :
-        trackTypeInfo = "opdp";
-        break;
-    default :
-        break;
-    }
+  switch (trackPointInfo.trackType)
+  {
+    case CexmcBeamParticleTrack:
+      trackTypeInfo = "bp";
+      break;
+    case CexmcOutputParticleTrack:
+      trackTypeInfo = "op";
+      break;
+    case CexmcNucleusParticleTrack:
+      trackTypeInfo = "np";
+      break;
+    case CexmcOutputParticleDecayProductTrack:
+      trackTypeInfo = "opdp";
+      break;
+    default:
+      break;
+  }
 
-    std::ostream::fmtflags  savedFlags( out.flags() );
-    std::streamsize         prec( out.precision() );
+  std::ostream::fmtflags savedFlags(out.flags());
+  std::streamsize prec(out.precision());
 
-    out.precision( 4 );
+  out.precision(4);
 
-    out << trackPointInfo.particle->GetParticleName() << " [" <<
-           trackPointInfo.trackId << "," << trackTypeInfo << "] " <<
-           G4BestUnit( trackPointInfo.momentumAmp, "Energy" ) << " :  " <<
-           G4BestUnit( trackPointInfo.positionLocal, "Length" ) << " [" <<
-           trackPointInfo.directionLocal.x() << ", " <<
-           trackPointInfo.directionLocal.y() << ", " <<
-           trackPointInfo.directionLocal.z() << "]";
+  out << trackPointInfo.particle->GetParticleName() << " [" << trackPointInfo.trackId << ","
+      << trackTypeInfo << "] " << G4BestUnit(trackPointInfo.momentumAmp, "Energy") << " :  "
+      << G4BestUnit(trackPointInfo.positionLocal, "Length") << " ["
+      << trackPointInfo.directionLocal.x() << ", " << trackPointInfo.directionLocal.y() << ", "
+      << trackPointInfo.directionLocal.z() << "]";
 #ifdef CEXMC_DEBUG_TP
-    out << std::endl << "                            < in world: " <<
-           G4BestUnit( trackPointInfo.positionWorld, "Length" ) << " [" <<
-           trackPointInfo.directionWorld.x() << ", " <<
-           trackPointInfo.directionWorld.y() << ", " <<
-           trackPointInfo.directionWorld.z() << "] >";
+  out << std::endl
+      << "                            < in world: "
+      << G4BestUnit(trackPointInfo.positionWorld, "Length") << " ["
+      << trackPointInfo.directionWorld.x() << ", " << trackPointInfo.directionWorld.y() << ", "
+      << trackPointInfo.directionWorld.z() << "] >";
 #endif
 
-    out.precision( prec );
-    out.flags( savedFlags );
+  out.precision(prec);
+  out.flags(savedFlags);
 
-    return out;
+  return out;
 }
-

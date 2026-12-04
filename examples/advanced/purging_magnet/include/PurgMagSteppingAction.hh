@@ -35,13 +35,13 @@
 //
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef PurgMagSteppingAction_h
-#define PurgMagSteppingAction_h 1
+#ifndef PURGMAGSTEPPINGACTION_H
+#define PURGMAGSTEPPINGACTION_H
 
-#include "G4UserSteppingAction.hh"
-#include "G4VPVParameterisation.hh"
 #include "G4PVParameterised.hh"
 #include "G4Tubs.hh"
+#include "G4UserSteppingAction.hh"
+#include "G4VPVParameterisation.hh"
 
 class PurgMagDetectorConstruction;
 class PurgMagAnalysisManager;
@@ -50,19 +50,14 @@ class PurgMagAnalysisManager;
 
 class PurgMagSteppingAction : public G4UserSteppingAction
 {
-public:
-  PurgMagSteppingAction(const PurgMagDetectorConstruction*);
-  ~PurgMagSteppingAction();
-  
-  void UserSteppingAction(const G4Step*);
-  
-private:
-  const PurgMagDetectorConstruction* Detector; 
-  
+  public:
+    PurgMagSteppingAction(const PurgMagDetectorConstruction*);
+    ~PurgMagSteppingAction();
+
+    void UserSteppingAction(const G4Step*);
+
+  private:
+    const PurgMagDetectorConstruction* Detector;
 };
 
 #endif
-
-
-
-

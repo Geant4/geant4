@@ -26,7 +26,7 @@
 //
 //
 // ---------------------------------------------------------------
-//      GEANT 4 class inlined methods file 
+//      GEANT 4 class inlined methods file
 //
 //      History: based on object model of
 //      2nd December 1995, G.Cosmo
@@ -44,68 +44,61 @@
 //
 // ---------------------------------------------------------------
 
-inline G4double G4eLowEnergyLoss::GetConstraints(
-                                      const G4DynamicParticle* aParticle,
-                                      const G4MaterialCutsCouple* couple)
+inline G4double G4eLowEnergyLoss::GetConstraints(const G4DynamicParticle* aParticle,
+                                                 const G4MaterialCutsCouple* couple)
 {
   G4double StepLimit;
   // returns the Step limit
   // dRoverRange is the max. allowed relative range loss in one Step
   // it calculates dEdx and the range as well....
 
-  const G4ParticleDefinition* ParticleType=aParticle->GetDefinition();
+  const G4ParticleDefinition* ParticleType = aParticle->GetDefinition();
 
   Charge = aParticle->GetDefinition()->GetPDGCharge();
-  if(Charge != lastCharge) lastCharge = Charge ;
+  if (Charge != lastCharge) lastCharge = Charge;
 
   G4double KineticEnergy = aParticle->GetKineticEnergy();
 
-  fdEdx = G4EnergyLossTables::GetDEDX(ParticleType,KineticEnergy,couple);
-  fRangeNow =
-           G4EnergyLossTables::GetRange(ParticleType,KineticEnergy,couple);
+  fdEdx = G4EnergyLossTables::GetDEDX(ParticleType, KineticEnergy, couple);
+  fRangeNow = G4EnergyLossTables::GetRange(ParticleType, KineticEnergy, couple);
 
-  G4double r = std::min(finalRange, couple->GetProductionCuts()
-                 ->GetProductionCut(idxG4ElectronCut));
+  G4double r =
+    std::min(finalRange, couple->GetProductionCuts()->GetProductionCut(idxG4ElectronCut));
 
-  if (fRangeNow > r) {
-    StepLimit = dRoverRange*fRangeNow + r*(1.0 - dRoverRange)*(2.0 - r/fRangeNow);
-    //randomise this value
-    if (rndmStepFlag) StepLimit = finalRange + (StepLimit-finalRange)*G4UniformRand();
+  if (fRangeNow > r)
+  {
+    StepLimit = dRoverRange * fRangeNow + r * (1.0 - dRoverRange) * (2.0 - r / fRangeNow);
+    // randomise this value
+    if (rndmStepFlag) StepLimit = finalRange + (StepLimit - finalRange) * G4UniformRand();
     if (StepLimit > fRangeNow) StepLimit = fRangeNow;
   }
-  else StepLimit = fRangeNow;
+  else
+    StepLimit = fRangeNow;
 
   return StepLimit;
 }
 
 //
 
-inline G4double G4eLowEnergyLoss::GetContinuousStepLimit(
-                                               const G4Track& track,
-                                               G4double,
-                                               G4double currentMinimumStep,
-                                               G4double&)
+inline G4double G4eLowEnergyLoss::GetContinuousStepLimit(const G4Track& track, G4double,
+                                                         G4double currentMinimumStep, G4double&)
 {
+  G4double Step = GetConstraints(track.GetDynamicParticle(), track.GetMaterialCutsCouple());
 
-  G4double Step =
-    GetConstraints(track.GetDynamicParticle(),track.GetMaterialCutsCouple());
+  if ((Step > 0.0) && (Step < currentMinimumStep)) currentMinimumStep = Step;
 
-  if ((Step>0.0)&&(Step<currentMinimumStep)) currentMinimumStep = Step;
-
-  return Step ;
+  return Step;
 }
 
 //
-inline G4bool G4eLowEnergyLoss::IsApplicable(const G4ParticleDefinition&
-                                                     particle)
+inline G4bool G4eLowEnergyLoss::IsApplicable(const G4ParticleDefinition& particle)
 {
-  return(   (&particle == G4Electron::Electron())
-           ||(&particle == G4Positron::Positron()) );
+  return ((&particle == G4Electron::Electron()) || (&particle == G4Positron::Positron()));
 }
 
 inline void G4eLowEnergyLoss::ActivateFluorescence(G4bool val)
 {
-  theFluo = val; 
+  theFluo = val;
 }
 
 inline G4bool G4eLowEnergyLoss::Fluorescence() const
@@ -113,5 +106,4 @@ inline G4bool G4eLowEnergyLoss::Fluorescence() const
   return theFluo;
 }
 
-//    
-
+//

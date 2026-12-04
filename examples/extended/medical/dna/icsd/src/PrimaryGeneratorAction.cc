@@ -67,7 +67,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   G4Tubs* targetSolid =
     dynamic_cast<G4Tubs*>(G4LogicalVolumeStore::GetInstance()->GetVolume("Target")->GetSolid());
 
-  if (targetSolid != nullptr) {
+  if (targetSolid != nullptr)
+  {
     G4double radius = targetSolid->GetOuterRadius();
     fpParticleGun->SetParticlePosition(G4ThreeVector(-radius, 0., 0));
   }

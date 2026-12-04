@@ -68,21 +68,33 @@
 ///--------------------------------------------------------------------------------------
 G4ParticleHPIsoProbabilityTable::~G4ParticleHPIsoProbabilityTable()
 {
-  for (auto it = theProbabilities->cbegin(); it != theProbabilities->cend(); ++it)
+  if (theProbabilities != nullptr)
   {
-    delete *it;
+    for (auto* data : *theProbabilities)
+    {
+      delete data;
+    }
   }
-  for (auto it = theElasticData->cbegin(); it != theElasticData->cend(); ++it)
+  if (theElasticData != nullptr)
   {
-    delete *it;
+    for (auto* data : *theElasticData)
+    {
+      delete data;
+    }
   }
-  for (auto it = theCaptureData->cbegin(); it != theCaptureData->cend(); ++it)
+  if (theCaptureData != nullptr)
   {
-    delete *it;
+    for (auto* data : *theCaptureData)
+    {
+      delete data;
+    }
   }
-  for (auto it = theFissionData->cbegin(); it != theFissionData->cend(); ++it)
+  if (theFissionData != nullptr)
   {
-    delete *it;
+    for (auto* data : *theFissionData)
+    {
+      delete data;
+    }
   }
   delete theEnergies;
   delete theProbabilities;

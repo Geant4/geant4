@@ -24,13 +24,13 @@
 // ********************************************************************
 //
 
-#ifndef ActionInitializationMessenger_h
-#define ActionInitializationMessenger_h 1
+#ifndef ACTIONINITIALIZATIONMESSENGER_H
+#define ACTIONINITIALIZATIONMESSENGER_H
 
 //....oooOO0OOooo........oooOO00OOooo........oooOO00OOooo........oooOO0OOooo....
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class ActionInitialization;
 
@@ -40,26 +40,23 @@ class G4UIcmdWithAString;
 
 //....oooOO0OOooo........oooOO00OOooo........oooOO00OOooo........oooOO0OOooo....
 
-
-class ActionInitializationMessenger: public G4UImessenger
+class ActionInitializationMessenger : public G4UImessenger
 {
-public:
+  public:
+    ActionInitializationMessenger(ActionInitialization*);
+    virtual ~ActionInitializationMessenger() override;
 
-  ActionInitializationMessenger(ActionInitialization* );
-  virtual ~ActionInitializationMessenger() override;
-    
-  void SetNewValue(G4UIcommand*, G4String) override;
-    
-private:
+    void SetNewValue(G4UIcommand*, G4String) override;
 
-  ActionInitialization*   fAction;
-    
-  G4UIdirectory*             fActionDir;
-  G4UIdirectory*             fIAEAphspReaderDir;
-  G4UIdirectory*             fIAEAphspWriterDir;
-  G4UIcmdWithAString*        fIAEAphspReaderFileCmd;
-  G4UIcmdWithAString*        fIAEAphspWriterFileCmd;
-  G4UIcmdWithADoubleAndUnit* fIAEAphspWriterZphspCmd;
+  private:
+    ActionInitialization* fAction;
+
+    G4UIdirectory* fActionDir;
+    G4UIdirectory* fIAEAphspReaderDir;
+    G4UIdirectory* fIAEAphspWriterDir;
+    G4UIcmdWithAString* fIAEAphspReaderFileCmd;
+    G4UIcmdWithAString* fIAEAphspWriterFileCmd;
+    G4UIcmdWithADoubleAndUnit* fIAEAphspWriterZphspCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....

@@ -79,10 +79,12 @@ PrimaryKiller::~PrimaryKiller()
 
 void PrimaryKiller::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpELossUI) {
+  if (command == fpELossUI)
+  {
     fELossRange_Min = fpELossUI->GetNewDoubleValue(newValue);
   }
-  else if (command == fpAbortEventIfELossUpperThan) {
+  else if (command == fpAbortEventIfELossUpperThan)
+  {
     fELossRange_Max = fpAbortEventIfELossUpperThan->GetNewDoubleValue(newValue);
   }
 }
@@ -107,7 +109,8 @@ G4bool PrimaryKiller::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 
   fELoss += eLoss;
 
-  if (fELoss > fELossRange_Max) {
+  if (fELoss > fELossRange_Max)
+  {
     G4RunManager::GetRunManager()->AbortEvent();
     int eventID = G4EventManager::GetEventManager()->GetConstCurrentEvent()->GetEventID();
     G4cout << " * PrimaryKiller: aborts event " << eventID
@@ -118,7 +121,8 @@ G4bool PrimaryKiller::ProcessHits(G4Step* aStep, G4TouchableHistory*)
            << G4endl;
   }
 
-  if (fELoss >= fELossRange_Min || kineticE <= fKineticE_Min) {
+  if (fELoss >= fELossRange_Min || kineticE <= fKineticE_Min)
+  {
     ((G4Track*)track)->SetTrackStatus(fStopAndKill);
     //     G4cout << "kill track at : "
     //           << G4BestUnit(kineticE, "Energy")

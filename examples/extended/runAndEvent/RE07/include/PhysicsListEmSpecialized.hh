@@ -26,8 +26,8 @@
 /// \file PhysicsListEmSpecialized.hh
 /// \brief Definition of the PhysicsListEmSpecialized class
 
-#ifndef PhysicsListEmSpecialized_h
-#define PhysicsListEmSpecialized_h 1
+#ifndef PHYSICSLISTEMSPECIALIZED_H
+#define PHYSICSLISTEMSPECIALIZED_H
 
 #include "G4EmStandardPhysics.hh"
 #include "globals.hh"

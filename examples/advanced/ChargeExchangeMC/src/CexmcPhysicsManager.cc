@@ -35,27 +35,29 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
  */
 
 #include "CexmcPhysicsManager.hh"
-#include "CexmcPhysicsManagerMessenger.hh"
+
 #include "CexmcCommon.hh"
+#include "CexmcPhysicsManagerMessenger.hh"
 
-CexmcPhysicsManager::CexmcPhysicsManager() : basicMaxIL( CexmcDblMax ),
-    maxILCorrection( 0 ), proposedMaxIL( CexmcDblMax ),
-    numberOfTriggeredStudiedInteractions( 0 ),
-    onlyBeamParticleCanTriggerStudiedProcess( false ), messenger( NULL )
+CexmcPhysicsManager::CexmcPhysicsManager()
+  : basicMaxIL(CexmcDblMax),
+    maxILCorrection(0),
+    proposedMaxIL(CexmcDblMax),
+    numberOfTriggeredStudiedInteractions(0),
+    onlyBeamParticleCanTriggerStudiedProcess(false),
+    messenger(NULL)
 {
-    messenger = new CexmcPhysicsManagerMessenger( this );
+  messenger = new CexmcPhysicsManagerMessenger(this);
 }
-
 
 CexmcPhysicsManager::~CexmcPhysicsManager()
 {
-    delete messenger;
+  delete messenger;
 }
-

@@ -273,6 +273,26 @@ class G4Tubs : public G4CSGSolid
 
     /** Cached half tolerance values. */
     G4double halfCarTolerance, halfRadTolerance, halfAngTolerance;
+
+  private:
+
+    /**
+     * Reports an undefined exit normal without burdening the query stack.
+     */
+    void ReportUndefinedExitNormal(const G4ThreeVector& p, const G4ThreeVector& v,
+                                   G4double distance) const;
+
+    /**
+     * Direction membership for an exit through the axis
+     * (nonzero transverse direction).
+     */
+    G4bool IsExitDirectionInPhi(const G4ThreeVector& v) const;
+
+    /**
+     * Separate the uncommon wide-sector classification from the ordinary path.
+     */
+    inline EInside InsideWidePhi(const G4ThreeVector& p, EInside in, G4double sinS, G4double cosS,
+                                 G4double sinE, G4double cosE, G4double tolerance) const;
 };
 
 #  include "G4Tubs.icc"

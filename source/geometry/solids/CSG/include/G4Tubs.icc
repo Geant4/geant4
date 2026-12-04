@@ -219,3 +219,19 @@ inline G4double G4Tubs::FastInverseRxy(const G4ThreeVector& pos, G4double invRad
   G4double invRho = onSurface ? invRad : 1.0 / std::sqrt(rho2);
   return invRho;
 }
+
+inline EInside G4Tubs::InsideWidePhi(const G4ThreeVector& p, EInside in, G4double sinS,
+                                     G4double cosS, G4double sinE, G4double cosE,
+                                     G4double tolerance) const
+{
+  G4double d = std::min(p.x() * sinS - p.y() * cosS, p.y() * cosE - p.x() * sinE);
+  if (d * d <= 0.25 * tolerance * tolerance * p.perp2())
+  {
+    if (p.x() * cosS + p.y() * sinS < 0. && p.x() * cosE + p.y() * sinE < 0.)
+    {
+      return in;
+    }
+    return kSurface;
+  }
+  return d > 0. ? kOutside : in;
+}

@@ -26,8 +26,8 @@
 /// \file WLSPrimaryGeneratorAction.hh
 /// \brief Definition of the WLSPrimaryGeneratorAction class
 
-#ifndef WLSPrimaryGeneratorAction_h
-#define WLSPrimaryGeneratorAction_h 1
+#ifndef WLSPRIMARYGENERATORACTION_H
+#define WLSPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"

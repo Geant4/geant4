@@ -7,6 +7,26 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-17 Gabriele Cosmo (hadr-util-V11-04-06)
+- Fixed leak in G4SampleResonance: replaced the heap-allocated thread-local
+  minimum-mass cache pointer with a function-local cache object, releasing the
+  map and its entries at thread exit. Removed unnecessary cache allocations
+  in SampleMass() and the obsolete const_cast used to populate the cache.
+
+## 2026-11-04 Pedro Arce (hadr-util-V11-04-05)
+- Add, as an option, the correlated sampling of inclusive final-state data.
+  https://github.com/Geant4/geant4/pull/124 by James Shen
+- Related to hadr-hpp-V11-04-12
+
+## 2026-10-14 Gabriele Cosmo (hadr-util-V11-04-04)
+- G4KineticTrack: added a const GetNucleon() accessor so Binary Cascade can
+  associate an outgoing projectile spectator with its original nucleon
+  and recover the sampled Fermi momentum. The accessor does not change
+  the existing tracking-momentum prescription.
+
+## 2026-09-1 Alvaro Tolosa-Delgado (hadr-util-V11-04-03)
+- G4HadFinalState::GetSecondary: fix condition for exception
+
 ## 2025-05-16 Vladimir Ivanchenko (hadr-util-V11-04-02)
 - G4ReactionProduct - restore SetZero() method by request of CMS
 
@@ -69,7 +89,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2024-06-06 Vladimir Ivanchenko (hadr-util-V11-02-01)
 - G4HadronicParameters: introduced Getter/Setter of flag of the NUDEX gamma
-  de-excitation module. 
+  de-excitation module.
 
 ## 2024-02-22 Vladimir Ivanchenko (hadr-util-V11-02-00)
 - G4IsotopeList header with static data is moved into this directory
@@ -81,7 +101,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2023-11-16 Alberto Ribon (hadr-util-V11-01-07)
 - G4HadronicParameters: introduced Getter/Setter for the time threshold of
-  radioactive decays (i.e. radioactive decays that happen later than this 
+  radioactive decays (i.e. radioactive decays that happen later than this
   value are ignored). This offers a C++ interface to set this parameter.
 
 ## 2023-05-25 Alberto Ribon (hadr-util-V11-01-06)
@@ -96,7 +116,7 @@ It must **not** be used as a substitute for writing good git commit messages!
     variable BINARY_CASCADE_DEBUG
 
 ## 2023-03-29 Vladimir Ivanchenko (hadr-util-V11-01-04)
-- G4HadronicParameters - added two strings and extra methods to access 
+- G4HadronicParameters - added two strings and extra methods to access
   environment variables used in G4HadronicProcessStore. These variables
   are not used in ordinary runs but are checked in each thread and for
   each particle. With this update these variables will be checked only once.
@@ -104,10 +124,10 @@ It must **not** be used as a substitute for writing good git commit messages!
   is not defined (gitlab issue #160).
 
 ## 2023-03-27 Alberto Ribon (hadr-util-V11-01-03)
-- G4HadronicParameter : introduced the neutron kinetic energy threshold for 
-  applying the SVT (Sampling of the Velocity of the Target) algorithm. 
+- G4HadronicParameter : introduced the neutron kinetic energy threshold for
+  applying the SVT (Sampling of the Velocity of the Target) algorithm.
   This is needed to have a consistent value in the two methods
-  G4Nucleus::GetBiasedThermalNucleus and 
+  G4Nucleus::GetBiasedThermalNucleus and
   G4ParticleHPElasticFS::GetBiasedThermalNucleus
   without cycling dependencies between util/ and models/particle_hp/ .
 - G4Nucleus : in the method GetBiasedThermalNucleus, get the neutron kinetic
@@ -157,7 +177,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2022-05-25 Alberto Ribon (hadr-util-V11-00-06)
 - G4KineticTrack, G4HadSecondary, G4ReactionProduct, G4DecayKineticTracks,
-  G4DecayStrongResonances: propagate the information on parent resonance 
+  G4DecayStrongResonances: propagate the information on parent resonance
 
 ## 2022-05-14 Vladimir Ivanchenko (hadr-util-V11-00-05)
 - G4HadronicParameters - changed integral flags from per particle
@@ -171,7 +191,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2022-04-04 Vladimir Ivanchenko (hadr-util-V11-00-03)
 - G4Fragment - fixed computation of binding energy for hypernuclei;
-    added a new private method to recompute ground state mass, 
+    added a new private method to recompute ground state mass,
     excitation energy, and to check consistency of input;
     left inlined only simple methods; added new methods
     SetZAandMomentum(...) and RecomputeGroundStateMass();
@@ -209,10 +229,10 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 04 August 2021 Alberto Ribon (hadr-util-V10-07-05)
 --------------------------------------------------------
-- G4Fragment, G4KineticTrack, G4HadSecondary, G4ReactionProduct : 
+- G4Fragment, G4KineticTrack, G4HadSecondary, G4ReactionProduct :
   introduced consistent naming of the Set/Get methods for the
   creator model ID.
-- G4DecayKineticTracks, G4KineticTrack, G4DecayStrongResonances : 
+- G4DecayKineticTracks, G4KineticTrack, G4DecayStrongResonances :
   propagate correctly the information regarding the creator model ID.
 
 19 July 2021 Alberto Ribon (hadr-util-V10-07-04)
@@ -698,6 +718,3 @@ NOTE:  These changes require modifications to a few packages:
 25 Nov 2005 Dennis Wright (hadr-util-V07-01-00)
 ----------------------------------------------
 - G4HadTmpUtil.cc : <sstream> migration
-
-
-

@@ -33,15 +33,16 @@
 #include "G4AutoLock.hh"
 #include "G4ImportanceAlgorithm.hh"
 #include "G4ImportanceProcess.hh"
+#include "G4ProcessManager.hh"
 #include "G4ProcessPlacer.hh"
+#include "G4ProcessTable.hh"
+#include "G4Threading.hh"
 #include "G4TransportationManager.hh"
 
-#ifdef G4MULTITHREADED
 namespace
 {
 G4Mutex BiasConfigMutex = G4MUTEX_INITIALIZER;
 }
-#endif
 
 G4ImportanceConfigurator::G4ImportanceConfigurator(const G4VPhysicalVolume* worldvolume,
                                                    const G4String& particlename, G4VIStore& istore,
@@ -76,10 +77,18 @@ G4ImportanceConfigurator::G4ImportanceConfigurator(const G4String& worldvolumeNa
 
 G4ImportanceConfigurator::~G4ImportanceConfigurator()
 {
-  if (fImportanceProcess)
+  G4AutoLock l(&BiasConfigMutex);
+  for (const auto& item : fImportanceProcesses)
   {
-    fPlacer.RemoveProcess(fImportanceProcess);
-    delete fImportanceProcess;
+    const auto& entry = item.second;
+    entry.manager->RemoveProcess(entry.process);
+    // RemoveProcess updates the calling thread's table. Also remove the entry
+    // from the table in which a worker registered its process.
+    if (entry.table != G4ProcessTable::GetProcessTable())
+    {
+      entry.table->Remove(entry.process, entry.manager);
+    }
+    delete entry.process;
   }
   if (fDeleteIalg)
   {
@@ -97,28 +106,32 @@ void G4ImportanceConfigurator::Configure(G4VSamplerConfigurator* preConf)
     terminator = preConf->GetTrackTerminator();
   }
 
-#ifdef G4MULTITHREADED
   G4AutoLock l(&BiasConfigMutex);
-#endif
-  fImportanceProcess =
+  const auto threadId = G4Threading::G4GetThreadId();
+  if (fImportanceProcesses.find(threadId) != fImportanceProcesses.end()) return;
+
+  auto importanceProcess =
     new G4ImportanceProcess(*fIalgorithm, fIStore, terminator, "ImportanceProcess", paraflag);
 
-  if (!fImportanceProcess)
+  if (!importanceProcess)
   {
     G4Exception("G4ImportanceConfigurator::Configure()", "FatalError", FatalException,
                 "Failed allocation of G4ImportanceProcess !");
   }
 
-  if (paraflag) fImportanceProcess->SetParallelWorld(fWorld->GetName());
-#ifdef G4MULTITHREADED
-  l.unlock();
-#endif
-  fPlacer.AddProcessAsSecondDoIt(fImportanceProcess);
+  if (paraflag) importanceProcess->SetParallelWorld(fWorld->GetName());
+  fPlacer.AddProcessAsSecondDoIt(importanceProcess);
+  fImportanceProcesses.emplace(
+    threadId, ProcessEntry{importanceProcess,
+                           const_cast<G4ProcessManager*>(importanceProcess->GetProcessManager()),
+                           G4ProcessTable::GetProcessTable()});
 }
 
 const G4VTrackTerminator* G4ImportanceConfigurator::GetTrackTerminator() const
 {
-  return fImportanceProcess;
+  G4AutoLock l(&BiasConfigMutex);
+  const auto entry = fImportanceProcesses.find(G4Threading::G4GetThreadId());
+  return entry == fImportanceProcesses.end() ? nullptr : entry->second.process;
 }
 
 void G4ImportanceConfigurator::SetWorldName(const G4String& name)

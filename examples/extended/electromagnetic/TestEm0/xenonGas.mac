@@ -15,6 +15,6 @@
 #
 /testem/det/setMat XenonGas0
 /run/beamOn
-# 
+#
 /testem/det/setMat XenonGas1
-/run/beamOn 
+/run/beamOn

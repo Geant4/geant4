@@ -43,7 +43,8 @@ ExTGRCRegionCutsMgr* ExTGRCRegionCutsMgr::fInstance = 0;
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 ExTGRCRegionCutsMgr* ExTGRCRegionCutsMgr::GetInstance()
 {
-  if (!fInstance) {
+  if (!fInstance)
+  {
     fInstance = new ExTGRCRegionCutsMgr;
   }
   return fInstance;
@@ -61,7 +62,8 @@ ExTGRCRegionCutsMgr::~ExTGRCRegionCutsMgr()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void ExTGRCRegionCutsMgr::AddRegionData(const std::vector<G4String>& rd)
 {
-  if ((rd.size() > 1) && (FindRegionData(rd[0]).size() != 0)) {
+  if ((rd.size() > 1) && (FindRegionData(rd[0]).size() != 0))
+  {
     G4Exception("ExTGRCRegionCutsMgr::AddRegionData", "InvalidArgument", JustWarning,
                 G4String("Region already exists: " + rd[0]).c_str());
     return;
@@ -72,7 +74,8 @@ void ExTGRCRegionCutsMgr::AddRegionData(const std::vector<G4String>& rd)
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void ExTGRCRegionCutsMgr::AddRegionCuts(const std::vector<G4String>& rc)
 {
-  if (rc.size() == 0) {
+  if (rc.size() == 0)
+  {
     G4cerr << "ERROR - ExTGRCRegionCutsMgr::AddRegionCuts()" << G4endl
            << "        Must have 3 or 4 arguments : REGION_NAME, gamma_CUT,"
            << " e-_CUT (e+_CUT)." << G4endl << "        It has only " << rc.size() << " !"
@@ -85,12 +88,14 @@ void ExTGRCRegionCutsMgr::AddRegionCuts(const std::vector<G4String>& rc)
   // std::vector<ExTGRCRegionData*>::const_iterator iter;
   std::vector<ExTGRCRegionData*> regs = FindRegionData(rc[0]);
 
-  if (regs.size() == 0) {
+  if (regs.size() == 0)
+  {
     G4Exception("ExTGRCRegionCutsMgr::AddRegionCuts()", "InvalidArgument", FatalErrorInArgument,
                 G4String(" region does not exist: " + rc[0]).c_str());
   }
 
-  for (size_t ii = 0; ii < regs.size(); ii++) {
+  for (size_t ii = 0; ii < regs.size(); ii++)
+  {
     regs[ii]->SetCutsData(rc);
   }
 }
@@ -99,8 +104,10 @@ std::vector<ExTGRCRegionData*> ExTGRCRegionCutsMgr::FindRegionData(const G4Strin
 {
   std::vector<ExTGRCRegionData*> regs;
   std::vector<ExTGRCRegionData*>::const_iterator iter;
-  for (iter = fRegionDatae.begin(); iter != fRegionDatae.end(); iter++) {
-    if (G4tgrUtils::AreWordsEquivalent(name, (*iter)->GetRegionName())) {
+  for (iter = fRegionDatae.begin(); iter != fRegionDatae.end(); iter++)
+  {
+    if (G4tgrUtils::AreWordsEquivalent(name, (*iter)->GetRegionName()))
+    {
       regs.push_back(*iter);
     }
   }
@@ -113,10 +120,12 @@ void ExTGRCRegionCutsMgr::BuildRegions()
   std::vector<ExTGRCRegionData*>::const_iterator iter;
   std::vector<G4String>::const_iterator ites;
   // std::vector<G4LogicalVolume*>::const_iterator itelv;
-  for (iter = fRegionDatae.begin(); iter != fRegionDatae.end(); iter++) {
+  for (iter = fRegionDatae.begin(); iter != fRegionDatae.end(); iter++)
+  {
     G4Region* reg = new G4Region((*iter)->GetRegionName());
     std::vector<G4String> lvs = (*iter)->GetLVNames();
-    for (ites = lvs.begin(); ites != lvs.end(); ites++) {
+    for (ites = lvs.begin(); ites != lvs.end(); ites++)
+    {
       G4LogicalVolume* logVol = G4tgbVolumeMgr::GetInstance()->FindG4LogVol(*ites, true);
       reg->AddRootLogicalVolume(logVol);
     }
@@ -129,10 +138,13 @@ void ExTGRCRegionCutsMgr::BuildProductionCuts()
   std::vector<ExTGRCRegionData*>::const_iterator iter;
   G4RegionStore* regions = G4RegionStore::GetInstance();
   //----- loop to region datae
-  for (iter = fRegionDatae.begin(); iter != fRegionDatae.end(); iter++) {
-    if ((*iter)->CutsAreSet()) {
+  for (iter = fRegionDatae.begin(); iter != fRegionDatae.end(); iter++)
+  {
+    if ((*iter)->CutsAreSet())
+    {
       G4Region* reg = regions->GetRegion((*iter)->GetRegionName());
-      if (!reg) {
+      if (!reg)
+      {
         G4Exception("ExTGRCRegionCutsMgr::BuildProductionCuts()", "InvalidArgument",
                     FatalErrorInArgument,
                     G4String("Region not found: " + (*iter)->GetRegionName()).c_str());

@@ -47,6 +47,7 @@
 
 #include <cmath>
 #include <fstream>
+#include <string>
 #include <vector>
 
 #if defined WIN32 - VC
@@ -216,9 +217,11 @@ class G4ParticleHPVector
     void Init(std::istream& aDataFile, G4int total, G4double ux = 1., G4double uy = 1.)
     {
       G4double x, y;
+      std::string token;  // reused for all numbers, to avoid allocations
       for (G4int i = 0; i < total; i++)
       {
-        aDataFile >> x >> y;
+        ReadNumber(aDataFile, token, x);
+        ReadNumber(aDataFile, token, y);
         x *= ux;
         y *= uy;
         SetData(i, x, y);
@@ -525,6 +528,9 @@ class G4ParticleHPVector
   private:
 
     void Check(G4int i);
+
+    // Reads the next number from the stream
+    static void ReadNumber(std::istream& aDataFile, std::string& token, G4double& value);
 
     G4bool IsBlocked(G4double aX);
 

@@ -37,8 +37,8 @@
 
 //
 
-#ifndef __has_c2_function_hh
-#define __has_c2_function_hh 1
+#ifndef __HAS_C2_FUNCTION_HH
+#define __HAS_C2_FUNCTION_HH
 
 // MSVC does not automatically define numerical constants such as M_PI
 // this came from the msdn website, so it should be right...
@@ -173,7 +173,8 @@ class c2_function
     {
       if (sampling_grid && !no_overwrite_grid) delete sampling_grid;
       if (root_info) delete root_info;
-      if (owner_count) {
+      if (owner_count)
+      {
         std::ostringstream outstr;
         outstr << "attempt to delete an object with non-zero ownership in class";
         outstr << typeid(*this).name() << std::endl;
@@ -526,7 +527,8 @@ class c2_function
     /// \return final owner count, to check whether object should disappear.
     size_t release_ownership_for_return() const /* throw(c2_exception) */
     {
-      if (!owner_count) {
+      if (!owner_count)
+      {
         std::ostringstream outstr;
         outstr << "attempt to release ownership of an unowned function in class ";
         outstr << typeid(*this).name() << std::endl;
@@ -1098,7 +1100,8 @@ class c2_cached_function_p : public c2_function<float_type>
     virtual float_type value_with_derivatives(float_type x, float_type* yprime,
                                               float_type* yprime2) const /* throw(c2_exception) */
     {
-      if (!init || x != x0) {
+      if (!init || x != x0)
+      {
         y = this->func->value_with_derivatives(x, &yp, &ypp);
         x0 = x;
         init = true;
@@ -1134,14 +1137,16 @@ class c2_composed_function_p : public c2_binary_function<float_type>
                               float_type* yprime, float_type* yprime2) /* throw(c2_exception) */
     {
       float_type y0, y1;
-      if (yprime || yprime2) {
+      if (yprime || yprime2)
+      {
         float_type yp0, ypp0, yp1, ypp1;
         y0 = right.value_with_derivatives(x, &yp0, &ypp0);
         y1 = left.value_with_derivatives(y0, &yp1, &ypp1);
         if (yprime) *yprime = yp1 * yp0;
         if (yprime2) *yprime2 = ypp0 * yp1 + yp0 * yp0 * ypp1;
       }
-      else {
+      else
+      {
         y0 = right(x);
         y1 = left(y0);
       }
@@ -1168,14 +1173,16 @@ class c2_sum_p : public c2_binary_function<float_type>
                               float_type* yprime, float_type* yprime2) /* throw(c2_exception) */
     {
       float_type y0, y1;
-      if (yprime || yprime2) {
+      if (yprime || yprime2)
+      {
         float_type yp0, ypp0, yp1, ypp1;
         y0 = left.value_with_derivatives(x, &yp0, &ypp0);
         y1 = right.value_with_derivatives(x, &yp1, &ypp1);
         if (yprime) *yprime = yp0 + yp1;
         if (yprime2) *yprime2 = ypp0 + ypp1;
       }
-      else {
+      else
+      {
         y0 = left(x);
         y1 = right(x);
       }
@@ -1202,14 +1209,16 @@ class c2_diff_p : public c2_binary_function<float_type>
                               float_type* yprime, float_type* yprime2) /* throw(c2_exception) */
     {
       float_type y0, y1;
-      if (yprime || yprime2) {
+      if (yprime || yprime2)
+      {
         float_type yp0, ypp0, yp1, ypp1;
         y0 = left.value_with_derivatives(x, &yp0, &ypp0);
         y1 = right.value_with_derivatives(x, &yp1, &ypp1);
         if (yprime) *yprime = yp0 - yp1;
         if (yprime2) *yprime2 = ypp0 - ypp1;
       }
-      else {
+      else
+      {
         y0 = left(x);
         y1 = right(x);
       }
@@ -1239,14 +1248,16 @@ class c2_product_p : public c2_binary_function<float_type>
                               float_type* yprime, float_type* yprime2) /* throw(c2_exception) */
     {
       float_type y0, y1;
-      if (yprime || yprime2) {
+      if (yprime || yprime2)
+      {
         float_type yp0, ypp0, yp1, ypp1;
         y0 = left.value_with_derivatives(x, &yp0, &ypp0);
         y1 = right.value_with_derivatives(x, &yp1, &ypp1);
         if (yprime) *yprime = y1 * yp0 + y0 * yp1;
         if (yprime2) *yprime2 = ypp0 * y1 + 2.0 * yp0 * yp1 + ypp1 * y0;
       }
-      else {
+      else
+      {
         y0 = left(x);
         y1 = right(x);
       }
@@ -1276,7 +1287,8 @@ class c2_ratio_p : public c2_binary_function<float_type>
                               float_type* yprime, float_type* yprime2) /* throw(c2_exception) */
     {
       float_type y0, y1;
-      if (yprime || yprime2) {
+      if (yprime || yprime2)
+      {
         float_type yp0, ypp0, yp1, ypp1;
         y0 = left.value_with_derivatives(x, &yp0, &ypp0);
         y1 = right.value_with_derivatives(x, &yp1, &ypp1);
@@ -1285,7 +1297,8 @@ class c2_ratio_p : public c2_binary_function<float_type>
           *yprime2 = (y1 * y1 * ypp0 + y0 * (2 * yp1 * yp1 - y1 * ypp1) - 2 * y1 * yp0 * yp1)
                      / (y1 * y1 * y1);
       }
-      else {
+      else
+      {
         y0 = left(x);
         y1 = right(x);
       }
@@ -1943,10 +1956,12 @@ class c2_tan_p : public c2_function<float_type>
       float_type c = std::cos(x), ss = std::sin(x);
       float_type t = ss / c;
       float_type yp = 1 / (c * c);
-      if (yprime) {
+      if (yprime)
+      {
         *yprime = yp;
       }
-      if (yprime2) {
+      if (yprime2)
+      {
         *yprime2 = 2 * t * yp;
       }
       return t;

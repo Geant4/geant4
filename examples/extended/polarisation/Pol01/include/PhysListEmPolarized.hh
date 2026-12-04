@@ -26,8 +26,8 @@
 /// \file PhysListEmPolarized.hh
 /// \brief Definition of the PhysListEmPolarized class
 
-#ifndef PhysListEmPolarized_h
-#define PhysListEmPolarized_h 1
+#ifndef PHYSLISTEMPOLARIZED_H
+#define PHYSLISTEMPOLARIZED_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

@@ -48,3 +48,12 @@ ExN04StackingAction.
 ```
 % ./HepMCEx01 hepmc_pygen.in
 ```
+
+Additional batch macros:
+
+- `hepmc_ascii.in`: Read three events from data/example_MyPythia.dat using the HepMC
+  ASCII generator.
+- `pyh4mu.mac`: Configure PYTHIA production of a 200 GeV Higgs boson decaying through
+  two Z bosons to four muons.
+- `pyset.mac`: Select PYTHIA, execute pyh4mu.mac and initialise proton-proton collisions
+  at a centre-of-mass energy of 14 TeV.

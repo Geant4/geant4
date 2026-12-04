@@ -26,8 +26,8 @@
 /// \file RE05PrimaryGeneratorMessenger.hh
 /// \brief Definition of the RE05PrimaryGeneratorMessenger class
 
-#ifndef RE05PrimaryGeneratorMessenger_h
-#define RE05PrimaryGeneratorMessenger_h 1
+#ifndef RE05PRIMARYGENERATORMESSENGER_H
+#define RE05PRIMARYGENERATORMESSENGER_H
 
 class RE05PrimaryGeneratorAction;
 class G4UIdirectory;

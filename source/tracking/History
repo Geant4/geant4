@@ -5,6 +5,13 @@ which **must** added in reverse chronological order (newest at the top).
 It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
+## 2026-09-07 John Apostolakis (tracking-V11-04-03)
+- G4SteppingManager: Refine how SetInitialStep obtains the physical volume
+  and touchable from the Navigator.
+  Also protect use of physical volume in case it is null (for Vertex) before
+  track is killed.
+  Improvements in G4Navigator ensure that, if the position was outside the
+  world, the fCurrentVolume is null.
 
 ## 2026-06-19 Ben Morgan (tracking-V11-04-02)
 - Apply clang-format to all C++ files.
@@ -89,7 +96,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   tracking from EM physics; ApplyCut method in this place was never used and cannot be
   use consistently, because energy deposition strongly depend on particle type, physics
   models, and user requirement. It is very difficult implementing ApplyCuts here for
-  all use cases, it is why the real implementation is done within EM physics classes  
+  all use cases, it is why the real implementation is done within EM physics classes
 
 ## 2022-05-10 Jonas Hahnfeld (tracking-V11-00-04)
 - `G4SteppingManager`:
@@ -129,11 +136,11 @@ September 21, 2021 A. Ribon (tracking-V10-07-17)
   to a pointer to a G4NoProcess instance, and used it in the method
   InvokeAtRestDoItProcs() to flag a stable ion at rest.
   This avoids the otherwise confusing (but correct and harmless)
-  information that Radioactive Decay is the process defining the 
+  information that Radioactive Decay is the process defining the
   last step of a stable ion at rest.
 
 August 13, 2021 M. Asai (tracking-V10-07-16)
-- G4SteppingManager2.cc : Making sure Transportation limits the step 
+- G4SteppingManager2.cc : Making sure Transportation limits the step
   if a volume boundary in a parallel world is co-limiting the step.
   Addressing to Bugzilla Report #2240.
 
@@ -158,10 +165,10 @@ June 21, 2021 M. Asai (tracking-V10-07-12)
 
 June 1, 2021 M. Maire (tracking-V10-07-11)
 - fix a format in G4VSteppingVerboseWithUnits
-     
+
 May 25, 2021 M. Maire (tracking-V10-07-10)
 - complete G4VSteppingVerboseWithUnits
-  
+
 May 4, 2021 G. Cosmo (tracking-V10-07-09)
 - Export protected static symbols in G4VSteppingVerbose for DLL builds
   on Windows.

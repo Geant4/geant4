@@ -36,10 +36,12 @@
 void RE05TrackingAction::PreUserTrackingAction(const G4Track* aTrack)
 {
   // Create trajectory only for primaries
-  if (aTrack->GetParentID() == 0) {
+  if (aTrack->GetParentID() == 0)
+  {
     fpTrackingManager->SetStoreTrajectory(true);
   }
-  else {
+  else
+  {
     fpTrackingManager->SetStoreTrajectory(false);
   }
 }

@@ -34,15 +34,15 @@
 // Author:     Pedro Rodrigues  (psilva@lip.pt)
 //             Andreia Trindade (andreia@lip.pt)
 //             Luis Peralta     (luis@lip.pt)
-//             Design from Maria Grazia Pia (MariaGrazia.Pia@ge.infn.it) 
-//            
-// 
+//             Design from Maria Grazia Pia (MariaGrazia.Pia@ge.infn.it)
+//
+//
 // Creation date: 21 March 2003
 //
-// Modifications: 
+// Modifications:
 // 21 Mar 2003       A. Trindade    First implementation acording with new design
 //
-// Class Description: 
+// Class Description:
 //
 // Abstract class for Bremsstrahlung Angular Distribution Generation
 // Further documentation available from http://www.ge.infn.it/geant4/lowE
@@ -50,36 +50,30 @@
 // -------------------------------------------------------------------
 //
 
-#ifndef G4RDVBremAngularDistribution_h
-#define G4RDVBremAngularDistribution_h 1
+#ifndef G4RDVBREMANGULARDISTRIBUTION_H
+#define G4RDVBREMANGULARDISTRIBUTION_H
 
 #include "G4ios.hh"
 #include "globals.hh"
 
-class G4RDVBremAngularDistribution 
+class G4RDVBremAngularDistribution
 {
+  public:
+    G4RDVBremAngularDistribution(const G4String& name);
 
-public:
+    virtual ~G4RDVBremAngularDistribution();
 
-  G4RDVBremAngularDistribution(const G4String& name);
+    virtual G4double PolarAngle(const G4double initial_energy, const G4double final_energy,
+                                const G4int Z) = 0;
 
-  virtual ~G4RDVBremAngularDistribution();
+    virtual void PrintGeneratorInformation() const = 0;
 
-  virtual G4double PolarAngle(const G4double initial_energy,
-			      const G4double final_energy,
-                              const G4int Z) = 0;
+  protected:
 
-  virtual void PrintGeneratorInformation() const = 0;
-
-protected:
-
-private:
-
-  // hide assignment operator 
-     G4RDVBremAngularDistribution & operator=(const  G4RDVBremAngularDistribution &right);
-     G4RDVBremAngularDistribution(const  G4RDVBremAngularDistribution&);
-
+  private:
+    // hide assignment operator
+    G4RDVBremAngularDistribution& operator=(const G4RDVBremAngularDistribution& right);
+    G4RDVBremAngularDistribution(const G4RDVBremAngularDistribution&);
 };
 
 #endif
-

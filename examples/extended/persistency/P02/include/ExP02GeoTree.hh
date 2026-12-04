@@ -27,7 +27,7 @@
 /// \brief Definition of the ExP02GeoTree class
 
 #ifndef INCLUDE_EXP02GEOTREE_H
-#define INCLUDE_EXP02GEOTREE_H 1
+#define INCLUDE_EXP02GEOTREE_H
 
 // Include files
 #include "G4Element.hh"

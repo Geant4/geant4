@@ -7,7 +7,7 @@
             History file for High Precision Neutron model
             ---------------------------------------------
 
-This file should be used to summarize modifications introduced in the 
+This file should be used to summarize modifications introduced in the
 code and to keep track of all tags.
 
      ---------------------------------------------------------------
@@ -22,11 +22,11 @@ Add dummy file of G4NeutronHP.cc at src avoiding error in GNU system
 
 
 28 October 2015 Tatsumi Koi	(hadr-hpn-V10-01-23)
-Re tag for testing 
+Re tag for testing
 
 
 25 October 2015 Tatsumi Koi	(hadr-hpn-V10-01-22)
-Re tag for testing 
+Re tag for testing
 
 
 19 October 2015 Tatsumi Koi	(hadr-hpn-V10-01-21)
@@ -51,7 +51,7 @@ Fix circular dependency, co-working with hadr-hpp-V10-01-22
 
 6 October 2015 Tatsumi Koi	(hadr-hpn-V10-01-19)
 Fix problem on previous tag.
-	Instead of comment out delete corresponding lines 
+	Instead of comment out delete corresponding lines
 	sources.cmake
 
 
@@ -75,7 +75,7 @@ Code clean up
 
 
 1 July 2015 Tatsumi Koi		(hadr-hpn-V10-01-16)
-Adding UI command for changing verbose level 
+Adding UI command for changing verbose level
 	include/G4NeutronHPMessenger.hh
        	src/G4NeutronHPMessenger.cc
 
@@ -138,22 +138,22 @@ Fix coverity issue #60888&60889
 
 13 April 2015 Tatsumi Koi	(hadr-hpn-V10-01-07)
 Fix coverity issue #14992
-	src/G4NeutronHPEnAngCorrelation.cc 
+	src/G4NeutronHPEnAngCorrelation.cc
 
 
 27 March 2015 Tatsumi Koi	(hadr-hpn-V10-01-06)
-Fix warning from compiler 
-	src/G4NeutronHPFission.cc 
+Fix warning from compiler
+	src/G4NeutronHPFission.cc
 
 
 20 March 2015 Tatsumi Koi	(hadr-hpn-V10-01-05)
-Fix problem of Wendt-Fission-Fragment model in multi thread library 
-	include/G4NeutronHPChannel.hh 
-	include/G4WendtFissionFragmentGenerator.hh 
+Fix problem of Wendt-Fission-Fragment model in multi thread library
+	include/G4NeutronHPChannel.hh
+	include/G4WendtFissionFragmentGenerator.hh
 	src/G4FPYSamplingOps.cc
-	src/G4NeutronHPChannel.cc 
-	src/G4NeutronHPFission.cc 
-	src/G4WendtFissionFragmentGenerator.cc 
+	src/G4NeutronHPChannel.cc
+	src/G4NeutronHPFission.cc
+	src/G4WendtFissionFragmentGenerator.cc
 
 
 09 Febrary 2015 Tatsumi Koi	(hadr-hpn-V10-01-04)
@@ -188,7 +188,7 @@ Fix potential overwritten problem Bugzilla#1689
 
 
 17 November 2014 Tatsumi Koi   (hadr-hpn-V10-00-35)
-Fix problem caused by QNAN on Windows 
+Fix problem caused by QNAN on Windows
 	src/G4FPYSamplingOps.cc
 
 
@@ -204,7 +204,7 @@ Fix for Bugzilla #1686
 
 
 11 November 2014 Tatsumi Koi   (hadr-hpn-V10-00-32)
-Fix warning message in gcc4.1 compiler 
+Fix warning message in gcc4.1 compiler
 	include/G4NeutronHPEnAngCorrelation.hh
 
 
@@ -236,7 +236,7 @@ Additional fix for problem on prvious tag on non multi thread library
 
 
 26 October 2014 Tatsumi Koi   (hadr-hpn-V10-00-28)
-Additional fix for problem on prvious tag on gcc4.4.7 compilers 
+Additional fix for problem on prvious tag on gcc4.4.7 compilers
 
 
 23 October 2014 Tatsumi Koi   (hadr-hpn-V10-00-27)
@@ -331,9 +331,9 @@ Cross section data is shared among worker threads.
 
 
 25 August 2014 Tatsumi Koi   (hadr-hpn-V10-00-18)
--Delete unnecessary issue of BuildPhysicTable 
+-Delete unnecessary issue of BuildPhysicTable
 	src/G4NeutronHPThermalScattering.cc
--Introducing ThreadLocalManager 
+-Introducing ThreadLocalManager
 for storing information related to each individual reactions
         sources.cmake
         include/G4NeutronHPThreadLocalManager.hh
@@ -357,15 +357,15 @@ for storing information related to each individual reactions
 	src/G4NeutronHPManager.cc
 	src/G4NeutronHPElasticData.cc
 -Adding G4NeutronHPMessenger class
-	sources.cmake 
-	include/G4NeutronHPMessenger.hh  
+	sources.cmake
+	include/G4NeutronHPMessenger.hh
 	src/G4NeutronHPMessenger.cc
 
 
 14 August 2014 Tatsumi Koi   (hadr-hpn-V10-00-16)
--Adding information of data source to each data file 
+-Adding information of data source to each data file
 	G4NDL4.5
-- Migrate G4NDL4.5 
+- Migrate G4NDL4.5
   Reading and storing source information
 	include/G4NeutronHPManager.hh
 	src/G4NeutronHPNames.cc
@@ -374,7 +374,7 @@ for storing information related to each individual reactions
 
 6 August 2014 Tatsumi Koi   (hadr-hpn-V10-00-15)
 -Fix rare core dump caused by angular parameter being all zero.
- The angular parameters of the first and last seoncondary energy 
+ The angular parameters of the first and last seoncondary energy
 in ThermalScattering/Inelastic/FS have all zero elements
 	include/G4NeutronHPThermalScattering.hh
        	src/G4NeutronHPThermalScattering.cc
@@ -398,14 +398,14 @@ in ThermalScattering/Inelastic/FS have all zero elements
 
 
 21 May 2014 Andrea Dotti     (hadr-hpn-V10-00-11)
-- Do not call G4PhysicsTable::clearAndDestroy() in destructors of 
+- Do not call G4PhysicsTable::clearAndDestroy() in destructors of
   G4NeutronHPCaptureData, G4NeutronHPElasticData, G4NeutronHPFissionData
   G4NeutronHPInelasticData. Because G4PhysicsTable content are manged by
   allocators
 
 
 20 May 2014 Tatsumi Koi      (hadr-hpn-V10-00-10)
--Fix bug in kinematics of residual nucleus 
+-Fix bug in kinematics of residual nucleus
        src/G4NeutronHPCaptureFS.cc
 
 
@@ -435,7 +435,7 @@ in ThermalScattering/Inelastic/FS have all zero elements
 
 
 4 May 2014 Tatsumi Koi       (hadr-hpn-V10-00-05)
--Fix problem on single temperature data file 
+-Fix problem on single temperature data file
        src/G4NeutronHPThermalScattering.cc
 
 
@@ -468,7 +468,7 @@ Removed low_energy from sources.cmake
 
 
 16 December 2013 Tatsumi Koi (hadr-hpn-V10-00-00)
-Fix problem reading zlibed data files 
+Fix problem reading zlibed data files
 	src/G4NeutronHPThermalScatteringData.cc
 
 
@@ -478,14 +478,14 @@ Made the data arrays 'const' in place of G4ThreadLocal.
 
 
 12 November 2013 Tatsumi Koi (hadr-hpn-V09-06-23)
-Fix compiler warnings: 
+Fix compiler warnings:
        include/G4ENDFTapeRead.hh
        src/G4WendtFissionFragmentGenerator.cc
        src/G4ENDFTapeRead.cc
 
 
 10 November 2013 Tatsumi Koi (hadr-hpn-V09-06-22)
-Fix compiler warnings: 
+Fix compiler warnings:
        src/G4WendtFissionFragmentGenerator.cc
        src/G4FPYBiasedLightFragmentDist.cc
        src/G4FPYSamplingOps.cc
@@ -521,7 +521,7 @@ Please read FissFragGen.History for detail information
 
 
 15 October 2013 Tatsumi Koi (hadr-hpn-V09-06-17)
--Change G4ParticleTable::GetParticleTable()->GetIon(,,) 
+-Change G4ParticleTable::GetParticleTable()->GetIon(,,)
      to G4IonTable::GetIonTable()->GetIon(,,);
 	src/G4NeutronHPFinalState.cc
 	src/G4NeutronHPInelasticBaseFS.cc
@@ -570,7 +570,7 @@ Please read FissFragGen.History for detail information
 
 
 28 May 2013 Tatsumi Koi (hadr-hpn-V09-06-12)
--Adding a capability to disable adjustment of final state photons in capture 
+-Adding a capability to disable adjustment of final state photons in capture
 Fix for Bugzilla #1279
 	include/G4NeutronHPFinalState.hh
 	src/G4NeutronHPCaptureFS.cc
@@ -582,12 +582,12 @@ Fix for Bugzilla #1279
 
 
 7 May 2013 Tatsumi Koi (hadr-hpn-V09-06-10)
-- Making GetVerboseLevel into const member function 
+- Making GetVerboseLevel into const member function
 
 
 2 May 2013 Tatsumi Koi (hadr-hpn-V09-06-09)
-Add package-wide verbose level control 
-Sharing one value on entire package 
+Add package-wide verbose level control
+Sharing one value on entire package
 	include/G4NeutronHPManager.hh
 	include/G4NeutronHPCapture.hh
 	include/G4NeutronHPCaptureData.hh
@@ -606,14 +606,14 @@ Sharing one value on entire package
 	src/G4NeutronHPFissionData.cc
 	src/G4NeutronHPInelastic.cc
 	src/G4NeutronHPInelasticData.cc
-Delete (Comment out) BuildPhysicsTable from constructor 
+Delete (Comment out) BuildPhysicsTable from constructor
 	src/G4NeutronHPCaptureData.cc
 	src/G4NeutronHPElasticData.cc
 	src/G4NeutronHPFissionData.cc
 	src/G4NeutronHPInelasticData.cc
-Construction for UR-14 
+Construction for UR-14
 	src/G4NeutronHPName.cc
-	
+
 
 30 April 2013 Tatsumi Koi (hadr-hpn-V09-06-08)
 Fix UNINIT_CTOR "theBuffer"
@@ -623,19 +623,19 @@ Replace std::cout to G4cout
 
 
 16 April 2013 Tatsumi Koi (hadr-hpn-V09-06-07)
-Deactivate capability of reading zlibed G4NEUTRONHPDATA library 
+Deactivate capability of reading zlibed G4NEUTRONHPDATA library
 	src/G4NeutronHPManager.cc
 
 
 16 April 2013 Tatsumi Koi (hadr-hpn-V09-06-06)
-Merging branch of "hpz" which enable to read zlibed data files 
+Merging branch of "hpz" which enable to read zlibed data files
 Step 1 merge trunk to the branch
 svn merge -r 67425:68410 svn+ssh://svn.cern.ch/reps/geant4/trunk/geant4/source/processes/hadronic/models/neutron_hp
 Step 2 merge the branch to trunk
 g4svn merge --branch hpz
 Step 3 restore test before commit
 svn update --force test
-Step 4 
+Step 4
 svn commit
 
 
@@ -647,16 +647,16 @@ svn commit
 
 
 12 March 2013  Dennis Wright (hadr-hpn-V09-06-04)
-- fix MacOS Clang compiler warnings: 
+- fix MacOS Clang compiler warnings:
   G4NeutronHPCapture.hh : remove unused private variable "it"
   G4NeutronHPCaptureFS.hh : remove unused private variables "theCurrentA"
-                            and "theCurrentZ"  
-  G4NeutronHPThermalScattering.hh : remove unused private variable "xSec" 
-                            and "numEle"  
+                            and "theCurrentZ"
+  G4NeutronHPThermalScattering.hh : remove unused private variable "xSec"
+                            and "numEle"
 
 
 9 January  2013  Tatsumi Koi (hadr-hpn-V09-06-03)
-Fixed improper use of abort() 
+Fixed improper use of abort()
 	src/G4NeutronHPThermalScattering.cc
 
 
@@ -687,7 +687,7 @@ Fix compilation warnings for shadowed variables
 	src/G4NeutronHPCapture.cc
 Bug fix in returing unchaged final states
         src/G4NeutronHPChannelList.cc
-Fix potential floating point error 
+Fix potential floating point error
 	src/G4NeutronHPContAngularPar.cc
 
 
@@ -709,7 +709,7 @@ Enhance functionality of ReactionWhiteBoard
 
 
 2 November 2012 Tatsumi Koi (hadr-hpn-V09-05-20)
-Enable to handle final states of dynamically generated G4Elements 
+Enable to handle final states of dynamically generated G4Elements
 	include/G4NeutronHPCapture.hh
 	include/G4NeutronHPElastic.hh
 	include/G4NeutronHPFission.hh
@@ -721,7 +721,7 @@ Enable to handle final states of dynamically generated G4Elements
 
 
 1 November 2012 Tatsumi Koi (hadr-hpn-V09-05-19)
-Enable to handle cross sections of dynamically generated G4Elements 
+Enable to handle cross sections of dynamically generated G4Elements
 	include/G4NeutronHPData.hh
 	src/G4NeutronHPData.cc
 	include/G4NeutronHPCaptureData.hh
@@ -759,7 +759,7 @@ Set A and Z of the reaction into "targetNucleus" from HadronicProcess
 
 
 31 July 2012  Tatsumi Koi (hadr-hpn-V09-05-15)
-- Add name 
+- Add name
 	G4NeutronHPJENDLHEData.cc
 
 
@@ -804,7 +804,7 @@ Allow the difference caused by miss much in target isotope selections
         src/G4NeutronHPChannelList.cc
 - Add final momentum check which expected to be
 	src/G4NeutronHPInelasticBaseFS.cc
-- Add method to loosen check for bad energy violation 
+- Add method to loosen check for bad energy violation
 and allow huge differences when "G4NEUTRONHP_DO_NOT_ADJUST_FINAL_STATE" was set
 	include/G4NeutronHPInelastic.hh
 	src/G4NeutronHPInelastic.cc
@@ -815,7 +815,7 @@ and allow huge differences when "G4NEUTRONHP_DO_NOT_ADJUST_FINAL_STATE" was set
 	src/G4NeutronHPInelasticCompFS.cc
 - Add Isotropic emission in CM system
 	src/G4NeutronHPAngular.cc
-- Add non LIN-LIN interpolation 
+- Add non LIN-LIN interpolation
 	include/G4NeutronHPVector.hh
 	src/G4NeutronHPVector.cc
 - Bug fix
@@ -825,14 +825,14 @@ and allow huge differences when "G4NEUTRONHP_DO_NOT_ADJUST_FINAL_STATE" was set
 	src/G4NeutronHPArbitaryTab.cc
 - Protection for Zero devided
 	src/G4NeutronHPInterpolator.cc
-- Bug fix 
+- Bug fix
 	src/G4NeutronHPCaptureFS.cc
 - Modified sources.cmake for 09-05-06
 	sources.cmake
 
 
 1 June 2012  Tatsumi Koi (hadr-hpn-V09-05-06)
-- Add Capability to produce fission fragments those currently neglected, based on ENDF nfy data 
+- Add Capability to produce fission fragments those currently neglected, based on ENDF nfy data
   Enable by setting enviroment varibale for "G4NEUTRONHP_PRODUCE_FISSION_FRAGMENTS"
 	include/G4NeutronHPFFFissionFS.hh
 	include/G4NeutronHPFissionFS.hh
@@ -866,9 +866,9 @@ and allow huge differences when "G4NEUTRONHP_DO_NOT_ADJUST_FINAL_STATE" was set
 
 
 11 May 2012 Gunter Folger  (hadr-hpn-V09-05-03)
-- In G4NeutronHPFission add method to loosen check for bad energy violation 
+- In G4NeutronHPFission add method to loosen check for bad energy violation
    to allow for a violation of order of nuclear mass (250GeV)
-   
+
 
 24 April 2012  Tatsumi Koi (hadr-hpn-V09-05-02)
 - Add NeutronHPBGGNucleonInelasticXS to avoid problem in Shielding Physics List
@@ -901,7 +901,7 @@ and allow huge differences when "G4NEUTRONHP_DO_NOT_ADJUST_FINAL_STATE" was set
 3 November 2011  Tatsumi Koi (hadr-hpn-V09-04-30)
 - Fix Bug which introduced previous tag and add several administrations
 	src/G4NeutronHPNames.cc
-- Fix memory leak 
+- Fix memory leak
 	src/G4NeutronHPThermalScatteringData.cc
 - Fix FPE error
 	src/G4NeutronHPThermalScattering.cc
@@ -918,13 +918,13 @@ and allow huge differences when "G4NEUTRONHP_DO_NOT_ADJUST_FINAL_STATE" was set
 	src/G4NeutronHPCaptureFS.cc
 	src/G4NeutronHPElasticFS.cc
 	src/G4NeutronHPElastic.cc
-- Add ENDF/B-VII Thermal Scattering Materials 
+- Add ENDF/B-VII Thermal Scattering Materials
 Excluding para (ortho) H and D, liquid (solid) methane and benzene
 	src/G4NeutronHPThermalScatteringNames.cc
 
 
 17 October 2011  Tatsumi Koi (hadr-hpn-V09-04-28)
-- Enable to handle excited isomer nuclie as targets 
+- Enable to handle excited isomer nuclie as targets
 	include/G4NeutronHP4NInelasticFS.hh
 	include/G4NeutronHPND2AInelasticFS.hh
 	include/G4NeutronHPElasticFS.hh
@@ -1048,7 +1048,7 @@ Excluding para (ortho) H and D, liquid (solid) methane and benzene
 	src/G4NeutronHPElasticFS.cc
 
 25 September 2011  Tatsumi Koi (hadr-hpn-V09-04-24)
-- Migrate to integer A and Z 
+- Migrate to integer A and Z
 	src/G4NeutronHPorLCaptureModel.cc
 	src/G4NeutronHPorLFissionModel.cc
 	src/G4NeutronHPorLElasticModel.cc
@@ -1086,12 +1086,12 @@ Excluding para (ortho) H and D, liquid (solid) methane and benzene
 	src/G4NeutronHPElasticFS.cc
 
 20 June 2011  Tatsumi Koi (hadr-hpn-V09-04-20)
-- Reasonably relax the checking condition of inconsistency in repFlag3 
+- Reasonably relax the checking condition of inconsistency in repFlag3
 	src/G4NeutronHPElasticFS.cc
 
 11 June 2011  Tatsumi Koi (hadr-hpn-V09-04-19)
 - Protection for very low "remaining_energy"
-        Unexpected edge value 
+        Unexpected edge value
         src/G4NeutronHPContAngularPar.cc
 
 11 June 2011  Tatsumi Koi (hadr-hpn-V09-04-18)
@@ -1115,32 +1115,32 @@ Excluding para (ortho) H and D, liquid (solid) methane and benzene
         src/G4NeutronHPNames.cc
 
 9 June 2011  Tatsumi Koi (hadr-hpn-V09-04-14)
-- Instead of internal level schemes as a function of mt value, 
+- Instead of internal level schemes as a function of mt value,
 use QI value for calculating excitation energy of residual.
 Request from E.Mendoza and D.Cano (CIEMAT)
 	src/G4NeutronHPInelasticCompFS.cc
 
 9 June 2011  Tatsumi Koi (hadr-hpn-V09-04-13)
-- Fix for wrong interpretation and use of "interpolE" 
+- Fix for wrong interpretation and use of "interpolE"
 Pointed out by E.Mendoza and D.Cano (CIEMAT)
         src/G4NeutronHPContAngularPar.cc
 
 9 June 2011  Tatsumi Koi (hadr-hpn-V09-04-12)
 -Fix for migration to G4NDL3.15(ENDF-VII.r0)
 	src/G4NeutronHPIsotropic.cc
--Set Cross section Name in costructor 
+-Set Cross section Name in costructor
 	src/G4NeutronHPCaptureData.cc
 	src/G4NeutronHPFissionData.cc
 	src/G4NeutronHPInelasticData.cc
 	src/G4NeutronHPElasticData.cc
 
 5 June 2011  Tatsumi Koi (hadr-hpn-V09-04-11)
--Use vector for keeping QI and LR values 
+-Use vector for keeping QI and LR values
 	include/G4NeutronHPInelasticCompFS.hh
 	src/G4NeutronHPInelasticCompFS.cc
 
 2 June 2011  Tatsumi Koi for E.Mendoza and D.Cano (CIEMAT) (hadr-hpn-V09-04-10)
--Bug corrected 
+-Bug corrected
 	src/G4NeutronHPPartial.cc
 
 27 May 2011  Tatsumi Koi (hadr-hpn-V09-04-09)
@@ -1155,17 +1155,17 @@ Pointed out by E.Mendoza and D.Cano (CIEMAT)
 12 May 2011  Tatsumi Koi (hadr-hpn-V09-04-08)
 -Bug fix setting an index of the last element of an array
 	src/G4NeutronHPFinalState.cc
--Protection ENDF-VII.0 21Sc45 has trouble in MF4MT22 (n,np) targetMass is not properly recorded, 
+-Protection ENDF-VII.0 21Sc45 has trouble in MF4MT22 (n,np) targetMass is not properly recorded,
 and similar situation
 	src/G4NeutronHPInelasticBaseFS.cc
--Bug fix for calling an element with negative index 
+-Bug fix for calling an element with negative index
 	src/G4NeutronHPPhotonDist.cc
 
 10 May 2011  Tatsumi Koi (hadr-hpn-V09-04-07)
 -Modifed for ENDF-VII
 	src/G4NeutronHPFission.cc
 	src/G4NeutronHPorLFission.cc
-- delete above the protection which introduced in (adr-hpn-V09-04-05)  with more coordinated work to other classes 
+- delete above the protection which introduced in (adr-hpn-V09-04-05)  with more coordinated work to other classes
 	include/G4NeutronHPAngular.hh
 	src/G4NeutronHPAngular.cc
 
@@ -1181,7 +1181,7 @@ and similar situation
 	src/G4NeutronHPAngular.cc
 
 5 May 2011  Tatsumi Koi (hadr-hpn-V09-04-04)
--Enable FSMF6 in Capture final state 
+-Enable FSMF6 in Capture final state
 	include/G4NeutronHPCaptureFS.hh
 	src/G4NeutronHPCaptureFS.cc
 -Add Reaction Q value and break up flag (MF3::QI and LR)
@@ -1191,7 +1191,7 @@ and similar situation
 	include/G4NeutronHPFastLegendre.hh
 
 12 April 2011  Tatsumi Koi (hadr-hpn-V09-04-03)
--Add "Fermium" 
+-Add "Fermium"
 	include/G4NeutronHPNames.hh
 
 11 April 2011  Tatsumi Koi (hadr-hpn-V09-04-02)
@@ -1205,7 +1205,7 @@ and similar situation
         G4NeutronHPCaptureData.cc
 
 24 March 2011  Tatsumi Koi (hadr-hpn-V09-04-00)
--Bug fix in MF=6, LAW=2 case; contribution from E. Mendoza, D. Cano-Ott (CIEMAT) 
+-Bug fix in MF=6, LAW=2 case; contribution from E. Mendoza, D. Cano-Ott (CIEMAT)
 	G4NeutronHPDiscreteTwoBody.cc
 	G4NeutronHPDiscreteTwoBody.hh
 
@@ -1224,15 +1224,15 @@ and similar situation
 11 November 2010  Tatsumi Koi (hadr-hpn-V09-03-09)
 -Add Special treatment in Be9(n,2n)Be8(2a) case
         G4NeutronHPInelasticBaseFS.cc
--Add Safty for _nat_ data 
+-Add Safty for _nat_ data
 	G4NeutronHPInelasticCompFS.cc
 
 10 November 2010  Tatsumi Koi (hadr-hpn-V09-03-08)
--Set lower limit for gamma energy 
+-Set lower limit for gamma energy
 	G4NeutronHPFinalState.cc
 
 10 November 2010  Tatsumi Koi (hadr-hpn-V09-03-07)
--Bug fix in MF=6, LAW=2 case; contribution from E. Mendoza, D. Cano-Ott (CIEMAT) 
+-Bug fix in MF=6, LAW=2 case; contribution from E. Mendoza, D. Cano-Ott (CIEMAT)
 	G4NeutronHPDiscreteTwoBody.cc
 
 9 September 2010  Tatsumi Koi (hadr-hpn-V09-03-06)
@@ -1256,19 +1256,19 @@ and similar situation
 	G4NeutronHPEnAngCorrelation.cc
 
 6 April 2010  Tatsumi Koi (hadr-hpn-V09-03-01)
-- "nothingWasKnownOnHadron=1" then sample mu isotropic in CM 
+- "nothingWasKnownOnHadron=1" then sample mu isotropic in CM
    mu and p are correlated
 	G4NeutronHPInelasticCompFS.hh
 	G4NeutronHPInelasticCompFS.cc
 
 24 March 2010  Dennis Wright (hadr-hpn-V09-03-00)
 -------------------------------------------------
-- move all code in hadr-hpn-V09-02-01 to HEAD and tag as 
+- move all code in hadr-hpn-V09-02-01 to HEAD and tag as
   hadr-hpn-V09-03-00
 
 18 November 2009 Tatsumi Koi (hadr-hpn-V09-02-01)
 -------------------------------------------------
-- Add Ignore and Enable On Flight Doppler Broadening methods  
+- Add Ignore and Enable On Flight Doppler Broadening methods
 	G4NeutronHPElasticData.cc
 	G4NeutronHPInelasticData.cc
 	G4NeutronHPCaptureData.cc
@@ -1290,7 +1290,7 @@ and similar situation
 	G4NeutronHPInelasticCompFS.cc
 
 3 December 2008  Tatsumi Koi  (hadr-hpn-V09-01-28)
-- Fix bug in Register in G4NeutronHPChannel 
+- Fix bug in Register in G4NeutronHPChannel
   and add limitation of trial of creating final states and proctection for pure 1H case in G4NeutronHPInelastic
 	G4NeutronHPChannel.cc
         G4NeutronHPInelastic.cc
@@ -1300,7 +1300,7 @@ and similar situation
         G4NeutronHPThermalScattering.cc
 
 1 December 2008  Tatsumi Koi  (hadr-hpn-V09-01-26)
-- Fix for Memory Leak 
+- Fix for Memory Leak
         G4NeutronHPThermalScattering.cc
 
 24 November 2008  Tatsumi Koi  (hadr-hpn-V09-01-25)
@@ -1308,15 +1308,15 @@ and similar situation
         G4NeutronHPFissionData.cc
 
 05 November 2008  Dennis Wright  (hadr-hpn-V09-01-24)
-  G4NeutronHPNames.cc: put parentheses around && in || (line 324) to 
+  G4NeutronHPNames.cc: put parentheses around && in || (line 324) to
   satisfy gcc 4.3 compiler.
 
 27 October 2008 Tatsumi Koi (hadr-hpn-V09-01-23)
-  Z,A to A,Z for functions of NucleiProperties 
-	recommit and re tag hadr-hpn-V09-01-22 
+  Z,A to A,Z for functions of NucleiProperties
+	recommit and re tag hadr-hpn-V09-01-22
 
 27 October 2008 Tatsumi Koi (hadr-hpn-V09-01-22)
-  Z,A to A,Z for functions of NucleiProperties 
+  Z,A to A,Z for functions of NucleiProperties
 	G4NeutronHPThermalBoost.hh
         G4NeutronHPCaptureData.cc
         G4NeutronHPCaptureFS.cc
@@ -1354,7 +1354,7 @@ and similar situation
 
 4 September 2008 Tatsumi Koi (hadr-hpn-V09-01-19)
 ---------------------------------------------
-- Add Protection for negative energy results in very low energy ( 1E-6 eV ) scattering 
+- Add Protection for negative energy results in very low energy ( 1E-6 eV ) scattering
 	G4NeutronHPElasticFS.cc
 
 1 September 2008 Tatsumi Koi (hadr-hpn-V09-01-18)
@@ -1363,30 +1363,30 @@ and similar situation
 	G4NeutronHPProduct.cc
 - Set protection for selecting data in hydrogen and alpha
 	G4NeutronHPName.cc
-- Avoiding troubles which caused by G4PhysicsVecotor of length 0 
+- Avoiding troubles which caused by G4PhysicsVecotor of length 0
 	G4NeutronHPIsoData.cc
 
 11 August 2008 Tatsumi Koi (hadr-hpn-V09-01-17)
 ---------------------------------------------
 - Bug fix G4NeutronHPLabAngularEnergy
 	G4NeutronHPLabAngularEnergy.cc
-  Change interpolation scheme for histogram  
+  Change interpolation scheme for histogram
 	G4NeutronHPInterpolator.hh
-  Bug fix in Sample and GetXsec in G4NeutronHpVector 
+  Bug fix in Sample and GetXsec in G4NeutronHpVector
 	G4NeutronHPVector.hh
 	G4NeutronHPVector.cc
   Prohibit level transition to oneself
 	G4NeutronHPDeExGammas.cc
-  Fix memory leak and Correcting data disorder which happened 
-      when both InitPartial and InitAnglurar methods 
-      was called in a same instance 
+  Fix memory leak and Correcting data disorder which happened
+      when both InitPartial and InitAnglurar methods
+      was called in a same instance
 	G4NeutronHPPhotonDist.cc
 
 1 August 2008 Tatsumi Koi (hadr-hpn-V09-01-16)
 ---------------------------------------------
 - Introduce theNDLDataA,Z which has A and Z of used NDL data
   residual reconstraction with theNDLDataA,Z
-  several fixes and protection for G4FPE_DEBUF and checking with valgrind 
+  several fixes and protection for G4FPE_DEBUF and checking with valgrind
 	G4NeutronHPFinalState.hh
 	G4NeutronHPFinalState.cc
 	G4NeutronHPInelasticCompFS.cc
@@ -1421,22 +1421,22 @@ and similar situation
 
 26 June 2008 Tatsumi Koi (hadr-hpn-V09-01-12)
 ---------------------------------------------
-- Fix for Memory Leak 
+- Fix for Memory Leak
 	G4NeutronHPPhotonDist.hh
 
 18 June 2008 Tatsumi Koi (hadr-hpn-V09-01-11)
 ---------------------------------------------
-- Fix for tag hadr-hpn-V09-01-09 and 10 
+- Fix for tag hadr-hpn-V09-01-09 and 10
 	G4NeutronHPDiscreteTwoBody.cc
 
 13 June 2008 Tatsumi Koi (hadr-hpn-V09-01-10)
 ---------------------------------------------
-- Bug fixes contribution from Benoit Pirard and Laurent Desorgher (Univ. Bern) 
-	G4NeutronHPContAngularPar.cc 
+- Bug fixes contribution from Benoit Pirard and Laurent Desorgher (Univ. Bern)
+	G4NeutronHPContAngularPar.cc
 
 12 June 2008 Tatsumi Koi (hadr-hpn-V09-01-09)
 ---------------------------------------------
-- Bug fixes contribution from Benoit Pirard and Laurent Desorgher (Univ. Bern) 
+- Bug fixes contribution from Benoit Pirard and Laurent Desorgher (Univ. Bern)
 	G4NeutronHPLegendreStore.hh
 	G4NeutronHPAngular.cc
 	G4NeutronHPDiscreteTwoBody.cc
@@ -1463,7 +1463,7 @@ and similar situation
 
 28 April 2008 Tatsumi Koi (hadr-hpn-V09-01-05)
 ---------------------------------------------
-- Change checking point of "neglecting doppler broadening" flag 
+- Change checking point of "neglecting doppler broadening" flag
   from GetCrossSection to BuildPhysicsTable by T. Koi
 	G4NeutronHPElasticData.hh
 	G4NeutronHPInelasticData.hh
@@ -1493,7 +1493,7 @@ and similar situation
 9 April 2008 Tatsumi Koi (hadr-hpn-V09-01-02)
 ---------------------------------------------
 - Bug fixes for G4FPE_DEBUG by T. Koi
-	G4NeutronHPContAngularPar.cc 
+	G4NeutronHPContAngularPar.cc
 
 9 April 2008 Tatsumi Koi (hadr-hpn-V09-01-01)
 ---------------------------------------------
@@ -1504,7 +1504,7 @@ and similar situation
 19 March 2008 Tatsumi Koi (hadr-hpn-V09-01-00)
 ---------------------------------------------
 - Fix compilation warnings - gcc-4.3.0 by T. Koi
-  (This fix has a real effect to the code.) 
+  (This fix has a real effect to the code.)
 	G4NeutronHPContAngularPar.cc
 - Also tagged "hadr-hpn-V09-00-05".
 
@@ -1518,7 +1518,7 @@ and similar situation
 
 31 Oct 2007 Tatsumi Koi (hadr-hpn-V09-00-03)
 ---------------------------------------------
-- Bug fix which pointed out by A. Howard 
+- Bug fix which pointed out by A. Howard
 	G4NeutronHPChannel.cc
 
 2 Oct 2007 Tatsumi Koi (hadr-hpn-V09-00-02)
@@ -1542,13 +1542,13 @@ and similar situation
 25 Jun 2007 Tatsumi Koi (hadr-hpn-V08-03-07)
 --------------------------------------------
 - Changed logic of data selection when G4NEUTRONHP_SKIP_MISSING_ISOTOPES turn on
-  natural abandance data are allowed. 
+  natural abandance data are allowed.
 	G4NeutronHPDataUsed.hh
 	G4NeutronHPNames.cc
 
 25 Jun 2007 Tatsumi Koi (hadr-hpn-V08-03-06)
 --------------------------------------------
-- fixes for memory leaking 
+- fixes for memory leaking
 	G4NeutronHPFissionData.cc
 	G4NeutronHPThermalScattering.cc
 	G4NeutronHPThermalScatteringData.hh
@@ -1570,18 +1570,18 @@ and similar situation
 
 18 Jun 2007 Tatsumi Koi (hadr-hpn-V08-03-04)
 --------------------------------------------
-- fixes for memory leaking 
+- fixes for memory leaking
 	G4NeutronHPPartial.hh
 	G4NeutronHPPhotonDist.hh
 	G4NeutronHPPhotonDist.cc
 
 08 Jun 2007 Tatsumi Koi (hadr-hpn-V08-03-03)
 --------------------------------------------
-- fixes for memory leaking 
+- fixes for memory leaking
 	G4NeutronHPAngular.hh G4NeutronHPChannel.hh G4NeutronHPPhotonDist.hh
-        G4NeutronHPCaptureData.cc G4NeutronHPElasticData.cc G4NeutronHPInelasticData.cc 
+        G4NeutronHPCaptureData.cc G4NeutronHPElasticData.cc G4NeutronHPInelasticData.cc
 	G4NeutronHPNames.cc
-	
+
 
 08 Jun 2007 Tatsumi Koi (hadr-hpn-V08-03-02)
 --------------------------------------------
@@ -1596,7 +1596,7 @@ and similar situation
 	G4NeutronHPPhotonDist.hh
 	G4NeutronHPPhotonDist.cc
 	G4NeutronHPInelasticCompFS.cc
-   
+
 
 25 May 2007 Dennis Wright (hadr-hpn-V08-03-00)
 ----------------------------------------------
@@ -1614,7 +1614,7 @@ and similar situation
 
 23 May 2007 Tatsumi Koi (hadr-hpn-V08-02-04)
 ------------------------------------------------
-- Bug fixes for G4FPE_DEBUG on by A. Howard 
+- Bug fixes for G4FPE_DEBUG on by A. Howard
 	G4NeutronHPAngular.cc
 	G4NeutronHPCapture.cc
 	G4NeutronHPElastic.cc
@@ -1628,7 +1628,7 @@ and similar situation
 22 May 2007 Tatsumi Koi (hadr-hpn-V08-02-02)
 ------------------------------------------------
 - Enable to use only exact data file NeutronHP_USE_ONLY_EXACT_FILE
-  and add warnig when substitute file is used 
+  and add warnig when substitute file is used
   Modified method of searching substitute isotope data
     G4NeutronHPNames.cc
 - added  NeutronHP_ALWAYS_USE_PHOTONEVAPORATION_FOR_CAPTURE_FS flag
@@ -1636,7 +1636,7 @@ and similar situation
 
 11 April 2007 Dennis Wright (hadr-hpn-V08-02-01)
 ------------------------------------------------
-- added model names for hadronic whiteboard error reporting.  
+- added model names for hadronic whiteboard error reporting.
   Files affected:
 
     G4NeutronHPCapture.cc
@@ -1661,18 +1661,18 @@ and similar situation
 - G4NeutronHPElasticFS.hh , cc : add new type final state generator
 - G4NeutronHPFission.cc : Bug Report[857]
 - 4NeutronHPElasticFS.cc : buf fix
-- new cross secton data set and models below 4eV based on 
-  Thermal neutron scattering files from the evaluated nuclear data files 
+- new cross secton data set and models below 4eV based on
+  Thermal neutron scattering files from the evaluated nuclear data files
   ENDF/B-VI, Release2
-   New files 
-      G4NeutronHPThermalScatteringNames.hh , cc 
-      G4NeutronHPThermalScattering.hh , cc 
-      G4NeutronHPThermalScatteringData.hh , cc 
+   New files
+      G4NeutronHPThermalScatteringNames.hh , cc
+      G4NeutronHPThermalScattering.hh , cc
+      G4NeutronHPThermalScatteringData.hh , cc
 - new cross secton data set based on JENDL HE files 20MeV - 3GeV
-   New files 
-      G4NeutronHPJENDLHEData.hh , .cc 
-      G4NeutronHPJENDLHEElasticData.hh , .cc 
-      G4NeutronHPJENDLHEInelasticData.hh , .cc 
+   New files
+      G4NeutronHPJENDLHEData.hh , .cc
+      G4NeutronHPJENDLHEElasticData.hh , .cc
+      G4NeutronHPJENDLHEInelasticData.hh , .cc
 
 02 June 2006 Dennis Wright for Tatsumi Koi (hadr-hpn-V08-00-03)
 ---------------------------------------------------------------
@@ -1684,14 +1684,14 @@ and similar situation
 05 May 2006 Dennis Wright (hadr-hpn-V08-00-02)
 ----------------------------------------------
 - installed option to turn off neutron suspension in HPElastic models
-    added method DoNotSuspend() to 
+    added method DoNotSuspend() to
     G4NeutronHPElastic and G4NeutronHPorLElastic
 
 16 Jan 2006 Dennis Wright for Tatsumi Koi (hadr-hpn-V08-00-01)
 --------------------------------------------------------------
 - fixed problem seen in NeutronHP models: core dump when neutron energy
-    gets close to 20 MeV in some materials.  In 
-    G4NeutronHPPartial::Sample(G4double)  change look-up index from 
+    gets close to 20 MeV in some materials.  In
+    G4NeutronHPPartial::Sample(G4double)  change look-up index from
     nData-1 to nData.
 
 22 Nov 2005 Dennis Wright (hadr-hpn-V07-01-03)
@@ -1702,7 +1702,7 @@ and similar situation
 
 22 Nov 2005 Dennis Wright for Tatsumi Koi (hadr-hpn-V07-01-02)
 --------------------------------------------------------------
-- T. Koi implemented new process which switches from HP neutron model 
+- T. Koi implemented new process which switches from HP neutron model
   to Low Energy Parameterized model when HP neutron data are absent.
 
   New files:
@@ -1724,11 +1724,10 @@ and similar situation
 ----------------------------------------------
 
 - <sstream> migration for
-         G4NeutronHPInelasticBaseFS.cc, G4NeutronHPInelasticCompFS.cc, 
-         G4NeutronHPNInelasticFS.cc, G4NeutronHPIsoData.hh, 
-         G4NeutronHPNames.hh 
+         G4NeutronHPInelasticBaseFS.cc, G4NeutronHPInelasticCompFS.cc,
+         G4NeutronHPNInelasticFS.cc, G4NeutronHPIsoData.hh,
+         G4NeutronHPNames.hh
 
 - fix division NAN compiler warning in outer while loop for
-         G4NeutronHPCaptureData.cc, G4NeutronHPElasticData.cc, 
+         G4NeutronHPCaptureData.cc, G4NeutronHPElasticData.cc,
          G4NeutronHPInelasticData.cc, G4NeutronHPFissionData.cc
-

@@ -37,7 +37,8 @@
 
 #define DMSG(LVL, MSG)         \
   {                            \
-    if (verbose > LVL) {       \
+    if (verbose > LVL)         \
+    {                          \
       G4cout << MSG << G4endl; \
     }                          \
   }
@@ -146,7 +147,8 @@ void G4MPIscorerMerger::Merge()
   DMSG(0, "G4MPIscorerMerger::Merge called");
   const unsigned int myrank = G4MPImanager::GetManager()->GetRank();
   commSize = G4MPImanager::GetManager()->GetActiveSize();
-  if (commSize == 1) {
+  if (commSize == 1)
+  {
     DMSG(1, "Comm world size is 1, nothing to do");
     return;
   }
@@ -201,7 +203,8 @@ void G4MPIscorerMerger::Merge()
   const G4double elapsed = MPI_Wtime() - sttime;
   long total = 0;
   MPI_Reduce(&bytesSent, &total, 1, MPI_LONG, MPI_SUM, destinationRank, comm);
-  if (verbose > 0 && myrank == destinationRank) {
+  if (verbose > 0 && myrank == destinationRank)
+  {
     // Collect from ranks how much data was sent around
     G4cout << "G4MPIscorerMerger::Merge() -data transfer performances: "
            << double(total) / 1000. / elapsed << " kB/s"
@@ -238,7 +241,8 @@ void G4MPIscorerMerger::Receive(const unsigned int source)
   const G4int newbuffsize = nbs;  // Need this interposed since G4int may not be int
   DMSG(2, "Preparing to receive buffer of size: " << newbuffsize);
   char* buffer = outputBuffer;
-  if (newbuffsize > outputBufferSize) {
+  if (newbuffsize > outputBufferSize)
+  {
     DMSG(3, "New larger buffer expected, resize");
     // New larger buffer incoming, recreate buffer
     // TODO: use realloc?
@@ -263,7 +267,8 @@ void G4MPIscorerMerger::Send(const unsigned int destination)
   const G4int newbuffsize = CalculatePackSize(scoringManager);
   // DestroyBuffer();
   char* buffer = outputBuffer;
-  if (newbuffsize > outputBufferSize) {
+  if (newbuffsize > outputBufferSize)
+  {
     delete[] outputBuffer;
     buffer = new char[newbuffsize];
     // Avoid complains from valgrind (i'm not really sure why this is needed, but, beside the
@@ -287,7 +292,8 @@ void G4MPIscorerMerger::Send(const unsigned int destination)
 void G4MPIscorerMerger::Pack(const G4ScoringManager* sm)
 {
   assert(sm != nullptr);
-  if (outputBuffer == nullptr || outputBufferPosition >= outputBufferSize) {
+  if (outputBuffer == nullptr || outputBufferPosition >= outputBufferSize)
+  {
     G4Exception("G4MPIscorerMerger::Pack(const G4ScoringManager*)", "MPI001", FatalException,
                 "Call SetOututBuffer before trying to pack");
     return;
@@ -296,7 +302,8 @@ void G4MPIscorerMerger::Pack(const G4ScoringManager* sm)
   /*const*/ size_t numMeshes = sm->GetNumberOfMesh();  // TODO: OLD MPI interface
   MPI_Pack(&numMeshes, 1, MPI_UNSIGNED, outputBuffer, outputBufferSize, &outputBufferPosition,
            comm);
-  for (size_t i = 0; i < numMeshes; ++i) {
+  for (size_t i = 0; i < numMeshes; ++i)
+  {
     MPI_Pack(&i, 1, MPI_UNSIGNED, outputBuffer, outputBufferSize, &outputBufferPosition, comm);
     Pack(sm->GetMesh(i));
   }
@@ -305,7 +312,8 @@ void G4MPIscorerMerger::Pack(const G4ScoringManager* sm)
 void G4MPIscorerMerger::UnPackAndMerge(const G4ScoringManager* sm)
 {
   assert(sm != nullptr);
-  if (outputBuffer == nullptr || outputBufferPosition >= outputBufferSize) {
+  if (outputBuffer == nullptr || outputBufferPosition >= outputBufferSize)
+  {
     G4Exception("G4MPIscorerMerger::UnPack(const G4ScroingManager*)", "MPI001", FatalException,
                 "Call SetOututBuffer before trying to un-pack");
     return;
@@ -313,7 +321,8 @@ void G4MPIscorerMerger::UnPackAndMerge(const G4ScoringManager* sm)
   size_t numMeshes = 0;
   MPI_Unpack(outputBuffer, outputBufferSize, &outputBufferPosition, &numMeshes, 1, MPI_UNSIGNED,
              comm);
-  if (numMeshes != sm->GetNumberOfMesh()) {
+  if (numMeshes != sm->GetNumberOfMesh())
+  {
     G4ExceptionDescription msg;
     msg << "Number of meshes to unpack (" << numMeshes;
     msg << ") does not correspond to expected number (" << sm->GetNumberOfMesh();
@@ -324,10 +333,12 @@ void G4MPIscorerMerger::UnPackAndMerge(const G4ScoringManager* sm)
   }
 
   size_t meshid = 0;
-  for (size_t i = 0; i < numMeshes; ++i) {
+  for (size_t i = 0; i < numMeshes; ++i)
+  {
     MPI_Unpack(outputBuffer, outputBufferSize, &outputBufferPosition, &meshid, 1, MPI_UNSIGNED,
                comm);
-    if (meshid != i) {
+    if (meshid != i)
+    {
       G4ExceptionDescription msg;
       msg << "Cannot unpack: expecting mesh " << i << " and found " << meshid;
       msg << " during unpack.";
@@ -350,7 +361,8 @@ void G4MPIscorerMerger::Pack(const G4VScoringMesh* mesh)
   auto map = mesh->GetScoreMap();
   /*const*/ size_t nummaps = map.size();  // TODO: old MPI interface
   MPI_Pack(&nummaps, 1, MPI_UNSIGNED, outputBuffer, outputBufferSize, &outputBufferPosition, comm);
-  for (const auto& ele : map) {
+  for (const auto& ele : map)
+  {
     const G4String& name = ele.first;
     /*const*/ size_t ss = name.size();
     MPI_Pack(&ss, 1, MPI_UNSIGNED, outputBuffer, outputBufferSize, &outputBufferPosition, comm);
@@ -378,7 +390,8 @@ void G4MPIscorerMerger::UnPackAndMerge(G4VScoringMesh* inmesh)
   size_t nummaps = 0;
   MPI_Unpack(outputBuffer, outputBufferSize, &outputBufferPosition, &nummaps, 1, MPI_UNSIGNED,
              comm);
-  for (size_t i = 0; i < nummaps; ++i) {
+  for (size_t i = 0; i < nummaps; ++i)
+  {
     size_t nameSize = 0;
     MPI_Unpack(outputBuffer, outputBufferSize, &outputBufferPosition, &nameSize, 1, MPI_UNSIGNED,
                comm);
@@ -415,7 +428,8 @@ void G4MPIscorerMerger::Pack(const HitStatDoubleMap* sm)
   assert(/*ids.size()==vals.size()&&*/ ids.size() == numEl);
   MPI_Pack(ids.data(), ids.size(), MPI_INT, outputBuffer, outputBufferSize, &outputBufferPosition,
            comm);
-  for (const auto& e : theMap) {
+  for (const auto& e : theMap)
+  {
     const MPIStatDouble sd(*e.second, verbose);
     sd.Pack(outputBuffer, outputBufferSize, &outputBufferPosition, comm);
   }
@@ -433,7 +447,8 @@ HitStatDoubleMap* G4MPIscorerMerger::UnPackHitStatDoubleMap(const G4String& detN
   G4int* ids = new G4int[numEl];
   MPI_Unpack(outputBuffer, outputBufferSize, &outputBufferPosition, ids, numEl, MPI_INT, comm);
   HitStatDoubleMap* result = new HitStatDoubleMap(detName, colName);
-  for (unsigned int i = 0; i < numEl; ++i) {
+  for (unsigned int i = 0; i < numEl; ++i)
+  {
     MPIStatDouble sd(verbose);
     sd.UnPack(outputBuffer, outputBufferSize, &outputBufferPosition, comm);
     result->set(ids[i], sd);
@@ -454,7 +469,8 @@ G4int G4MPIscorerMerger::CalculatePackSize(const G4ScoringManager* sm) const
   G4int size = sizeof(unsigned int);
   DMSG(3, "There are " << sm->GetNumberOfMesh() << " meshes.");
   // Loop on mesh
-  for (size_t i = 0; i < sm->GetNumberOfMesh(); ++i) {
+  for (size_t i = 0; i < sm->GetNumberOfMesh(); ++i)
+  {
     size += sizeof(unsigned int);  // ID
     size += CalculatePackSize(sm->GetMesh(i));
   }
@@ -467,7 +483,8 @@ G4int G4MPIscorerMerger::CalculatePackSize(const G4VScoringMesh* mesh) const
   // PackSingleMesh(Mesh)
   G4int size = sizeof(unsigned int);  // num maps
   auto map = mesh->GetScoreMap();
-  for (const auto& ele : map) {
+  for (const auto& ele : map)
+  {
     // PackHitsMap
     size += sizeof(unsigned int);  // name size
     const G4String& name = ele.first;

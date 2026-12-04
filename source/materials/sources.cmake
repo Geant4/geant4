@@ -26,8 +26,6 @@ geant4_add_module(G4materials
 		G4IonStoppingData.hh
 		G4Isotope.hh
 		G4IsotopeVector.hh
-		G4LatticeLogical.hh
-		G4LatticePhysical.hh
 		G4MatUtils.hh
 		G4Material.hh
                 G4MaterialPropertiesIndex.hh
@@ -67,8 +65,6 @@ geant4_add_module(G4materials
 		G4IonisParamMat.cc
 		G4IonStoppingData.cc
 		G4Isotope.cc
-		G4LatticeLogical.cc
-		G4LatticePhysical.cc
 		G4MatUtils.cc
 		G4Material.cc
 		G4MaterialPropertiesTable.cc
@@ -90,4 +86,3 @@ geant4_module_link_libraries(G4materials
           G4intercoms
   PRIVATE
     ${G4ZLIB_LIBRARIES})
-

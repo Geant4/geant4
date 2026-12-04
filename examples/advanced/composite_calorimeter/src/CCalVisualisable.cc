@@ -29,28 +29,31 @@
 ///////////////////////////////////////////////////////////////////////////////
 #include "CCalVisualisable.hh"
 
-#include <fstream>
 #include "CCalutils.hh"
 
-//Comment/Uncomment next line to unset/set debug information printing
-//#define debug
+#include <fstream>
+
+// Comment/Uncomment next line to unset/set debug information printing
+// #define debug
 
 const char* visEnvName = "CCAL_VISPATH";
-const char* CCalVisualisable::pathName=0;
+const char* CCalVisualisable::pathName = 0;
 
-CCalVisualisable::CCalVisualisable(G4String file):visFile(file) {
-  if (!pathName)
-    setPath();
+CCalVisualisable::CCalVisualisable(G4String file) : visFile(file)
+{
+  if (!pathName) setPath();
   setDefault();
   readFile();
 }
 
-G4bool CCalVisualisable::readFile(G4String file) { 
-  visFile=file;
+G4bool CCalVisualisable::readFile(G4String file)
+{
+  visFile = file;
   return readFile();
 }
 
-void CCalVisualisable::setDefault(){
+void CCalVisualisable::setDefault()
+{
   theParameters[Sensitive] = visParameters(true);
   theParameters[Electronics] = visParameters(false);
   theParameters[Support] = visParameters(false);
@@ -59,36 +62,36 @@ void CCalVisualisable::setDefault(){
   theParameters[PseudoVolumes] = visParameters(false);
 }
 
-void CCalVisualisable::setColor(visType v, G4double r, G4double g, G4double b){
-  theParameters[v].rColor=r;
-  theParameters[v].gColor=g;
-  theParameters[v].bColor=b;
+void CCalVisualisable::setColor(visType v, G4double r, G4double g, G4double b)
+{
+  theParameters[v].rColor = r;
+  theParameters[v].gColor = g;
+  theParameters[v].bColor = b;
 }
 
-void CCalVisualisable::setPath() {
+void CCalVisualisable::setPath()
+{
   pathName = std::getenv(visEnvName);
-  if (!pathName) {
-     G4ExceptionDescription ed;
-     ed << "ERROR: " << visEnvName << " environmental variable not set!" 
-        << G4endl;
-     ed << "       Set it and restart." << G4endl;
-     G4Exception("CCalVisualisable::setPath()","ccal007",
-                 FatalException,ed);
+  if (!pathName)
+  {
+    G4ExceptionDescription ed;
+    ed << "ERROR: " << visEnvName << " environmental variable not set!" << G4endl;
+    ed << "       Set it and restart." << G4endl;
+    G4Exception("CCalVisualisable::setPath()", "ccal007", FatalException, ed);
   }
 }
 
-G4bool CCalVisualisable::readFile() {
-  if (visFile=="") {
-    G4cerr << "ERROR: No file was specified from which to read Visualisation parameters" 
-         << G4endl;
+G4bool CCalVisualisable::readFile()
+{
+  if (visFile == "")
+  {
+    G4cerr << "ERROR: No file was specified from which to read Visualisation parameters" << G4endl;
     return false;
   }
 
   ///////////////////////////////////////////////////////////////
-  //Let's open the file
-  G4cout << " ==> Opening file " << visFile 
-       << " to read visualisation parameters..."
-       << G4endl;
+  // Let's open the file
+  G4cout << " ==> Opening file " << visFile << " to read visualisation parameters..." << G4endl;
 
   G4String pathname(pathName);
   std::ifstream is;
@@ -96,56 +99,56 @@ G4bool CCalVisualisable::readFile() {
   G4cout << "Viualisable : Path " << pathname << " FIle " << visFile << G4endl;
 #endif
   G4bool ok = openGeomFile(is, pathname, visFile);
-  if (!ok) {
+  if (!ok)
+  {
     G4cout << "WARNING: Could not read " << visFile << G4endl;
     G4cout << "         Default visualization parameters will be used." << G4endl;
     return false;
   }
-  
-  while (is) {
+
+  while (is)
+  {
     G4String viewvol;
-    readName(is,viewvol);
+    readName(is, viewvol);
 
     visType vt = Undefined;
-    if (viewvol=="Sensitive")
-      vt=Sensitive;
-    else if (viewvol=="Electronics")
-      vt=Electronics;
-    else if (viewvol=="Support")
-      vt=Support;
-    else if (viewvol=="Absorber")
-      vt=Absorber;
-    else if (viewvol=="Cable")
-      vt=Cable;
-    else if (viewvol=="OtherServices")
-      vt=OtherServices;
-    else if (viewvol=="PseudoVolumes")
-      vt=PseudoVolumes;
-    else {
-      vt=Undefined;
-      G4cerr << "WARNING: Unknown type of visualisable object \"" << viewvol
-           << "\"." << G4endl;
+    if (viewvol == "Sensitive")
+      vt = Sensitive;
+    else if (viewvol == "Electronics")
+      vt = Electronics;
+    else if (viewvol == "Support")
+      vt = Support;
+    else if (viewvol == "Absorber")
+      vt = Absorber;
+    else if (viewvol == "Cable")
+      vt = Cable;
+    else if (viewvol == "OtherServices")
+      vt = OtherServices;
+    else if (viewvol == "PseudoVolumes")
+      vt = PseudoVolumes;
+    else
+    {
+      vt = Undefined;
+      G4cerr << "WARNING: Unknown type of visualisable object \"" << viewvol << "\"." << G4endl;
     }
-
 
     G4int isvisible, wireframe;
     G4double r, g, b;
-    
+
     is >> isvisible >> r >> g >> b >> wireframe >> jump;
 
-    r=checkColorRange(r,'R');
-    g=checkColorRange(g,'G');
-    b=checkColorRange(b,'B');
+    r = checkColorRange(r, 'R');
+    g = checkColorRange(g, 'G');
+    b = checkColorRange(b, 'B');
 
-    if (vt!=Undefined) {
+    if (vt != Undefined)
+    {
 #ifdef debug
-      G4cout << tab << viewvol << tab << isvisible << tab 
-           << r << " " << g << " "<< b << tab
-           << wireframe << G4endl;
+      G4cout << tab << viewvol << tab << isvisible << tab << r << " " << g << " " << b << tab
+             << wireframe << G4endl;
 #endif
-      theParameters[vt]=visParameters(isvisible, r, g, b, wireframe);
+      theParameters[vt] = visParameters(isvisible, r, g, b, wireframe);
     }
-
   }
 
   ///////////////////////////////////////////////////////////////
@@ -156,16 +159,17 @@ G4bool CCalVisualisable::readFile() {
   return true;
 }
 
-G4double CCalVisualisable::checkColorRange(G4double cvalue, char ctype) const {
-  if (cvalue>1) {
-    G4cerr << "ERROR: In " << visFile << ". Color " << ctype << "=" 
-         << cvalue << " > 1" << G4endl;
+G4double CCalVisualisable::checkColorRange(G4double cvalue, char ctype) const
+{
+  if (cvalue > 1)
+  {
+    G4cerr << "ERROR: In " << visFile << ". Color " << ctype << "=" << cvalue << " > 1" << G4endl;
     G4cerr << "       It will be reset to 1." << G4endl;
     return 1.;
   }
-  if (cvalue<0) {
-    G4cerr << "ERROR: In " << visFile << ". Color " << ctype << "=" 
-         << cvalue << " < 0" << G4endl;
+  if (cvalue < 0)
+  {
+    G4cerr << "ERROR: In " << visFile << ". Color " << ctype << "=" << cvalue << " < 0" << G4endl;
     G4cerr << "       It will be reset to 0." << G4endl;
     return 0.;
   }

@@ -34,145 +34,169 @@
 //
 // ************************************************************
 
-#include <vector>
+#include "GammaRayTelDigitizer.hh"
 
 #include "GammaRayTelAnticoincidenceHit.hh"
 #include "GammaRayTelCalorimeterHit.hh"
 #include "GammaRayTelDigi.hh"
-#include "GammaRayTelDigitizer.hh"
 #include "GammaRayTelDigitizerMessenger.hh"
 #include "GammaRayTelTrackerHit.hh"
 
 #include "G4DigiManager.hh"
 #include "G4Event.hh"
 #include "G4EventManager.hh"
-#include "G4ios.hh"
 #include "G4SDManager.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4ios.hh"
+
+#include <vector>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelDigitizer::GammaRayTelDigitizer(G4String name) : G4VDigitizerModule(name) {
-    constexpr auto DIGIT_COLLECTION_NAME{"DigitsCollection"};
-    collectionName.push_back(DIGIT_COLLECTION_NAME);
+GammaRayTelDigitizer::GammaRayTelDigitizer(G4String name) : G4VDigitizerModule(name)
+{
+  constexpr auto DIGIT_COLLECTION_NAME{"DigitsCollection"};
+  collectionName.push_back(DIGIT_COLLECTION_NAME);
 
-    // create a messenger for this class
-    digitizerMessenger = new GammaRayTelDigitizerMessenger(this);
+  // create a messenger for this class
+  digitizerMessenger = new GammaRayTelDigitizerMessenger(this);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelDigitizer::~GammaRayTelDigitizer() {
-    delete digitizerMessenger;
+GammaRayTelDigitizer::~GammaRayTelDigitizer()
+{
+  delete digitizerMessenger;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void GammaRayTelDigitizer::Digitize() {
-    digitsCollection = new GammaRayTelDigitsCollection("GammaRayTelDigitizer", "DigitsCollection"); // to create the Digi Collection
+void GammaRayTelDigitizer::Digitize()
+{
+  digitsCollection = new GammaRayTelDigitsCollection(
+    "GammaRayTelDigitizer", "DigitsCollection");  // to create the Digi Collection
 
-    auto *digitManager = G4DigiManager::GetDMpointer();
+  auto* digitManager = G4DigiManager::GetDMpointer();
 
-    G4int trackerCollectionIdentifier{0}; // TrackerCollection
-    G4int calorimeterCollectionIdentifier{0}; // CalorimeterCollection
-    G4int anticoincidenceCollectionIdentifier{0}; // AnticoincidenceCollection
+  G4int trackerCollectionIdentifier{0};  // TrackerCollection
+  G4int calorimeterCollectionIdentifier{0};  // CalorimeterCollection
+  G4int anticoincidenceCollectionIdentifier{0};  // AnticoincidenceCollection
 
-    totalEnergy = 0.; // at each event
+  totalEnergy = 0.;  // at each event
 
-    // TKR hits collection
+  // TKR hits collection
 
-    trackerCollectionIdentifier = digitManager->GetHitsCollectionID("TrackerCollection");
-    GammaRayTelTrackerHitsCollection *trackerCollection{nullptr};
-    trackerCollection = (GammaRayTelTrackerHitsCollection*) (digitManager->GetHitsCollection(trackerCollectionIdentifier));
+  trackerCollectionIdentifier = digitManager->GetHitsCollectionID("TrackerCollection");
+  GammaRayTelTrackerHitsCollection* trackerCollection{nullptr};
+  trackerCollection = (GammaRayTelTrackerHitsCollection*)(digitManager->GetHitsCollection(
+    trackerCollectionIdentifier));
 
-    // CAL hits collection
+  // CAL hits collection
 
-    calorimeterCollectionIdentifier = digitManager->GetHitsCollectionID("CalorimeterCollection");
-    GammaRayTelCalorimeterHitsCollection *calorimeterCollection{nullptr};
-    calorimeterCollection = (GammaRayTelCalorimeterHitsCollection*) (digitManager->GetHitsCollection(calorimeterCollectionIdentifier));
+  calorimeterCollectionIdentifier = digitManager->GetHitsCollectionID("CalorimeterCollection");
+  GammaRayTelCalorimeterHitsCollection* calorimeterCollection{nullptr};
+  calorimeterCollection = (GammaRayTelCalorimeterHitsCollection*)(digitManager->GetHitsCollection(
+    calorimeterCollectionIdentifier));
 
-    // ACD hits collection
+  // ACD hits collection
 
-    anticoincidenceCollectionIdentifier = digitManager->GetHitsCollectionID("AnticoincidenceCollection");
-    GammaRayTelAnticoincidenceHitsCollection *anticoincidenceCollection{nullptr};
-    anticoincidenceCollection = (GammaRayTelAnticoincidenceHitsCollection*) (digitManager->GetHitsCollection(anticoincidenceCollectionIdentifier));
+  anticoincidenceCollectionIdentifier =
+    digitManager->GetHitsCollectionID("AnticoincidenceCollection");
+  GammaRayTelAnticoincidenceHitsCollection* anticoincidenceCollection{nullptr};
+  anticoincidenceCollection =
+    (GammaRayTelAnticoincidenceHitsCollection*)(digitManager->GetHitsCollection(
+      anticoincidenceCollectionIdentifier));
 
-    if (trackerCollection != nullptr) {
-        G4int numberOfHits = trackerCollection->entries();
+  if (trackerCollection != nullptr)
+  {
+    G4int numberOfHits = trackerCollection->entries();
 
-        for (auto i = 0; i < numberOfHits; i++) {
-            G4double depositedEnergy = (*trackerCollection)[i]->GetDepositedEnergy();
-            G4int stripNumber = (*trackerCollection)[i]->GetStripNumber();
-            G4int planeNumber = (*trackerCollection)[i]->GetSiliconPlaneNumber();
-            G4int IsX = (*trackerCollection)[i]->GetPlaneType();
+    for (auto i = 0; i < numberOfHits; i++)
+    {
+      G4double depositedEnergy = (*trackerCollection)[i]->GetDepositedEnergy();
+      G4int stripNumber = (*trackerCollection)[i]->GetStripNumber();
+      G4int planeNumber = (*trackerCollection)[i]->GetSiliconPlaneNumber();
+      G4int IsX = (*trackerCollection)[i]->GetPlaneType();
 
-            // digi generation only if energy deposit is greater than threshold
+      // digi generation only if energy deposit is greater than threshold
 
-            if (depositedEnergy > energyThreshold) {
-                auto *digit = new GammaRayTelDigi();
-                digit->SetPlaneNumber(planeNumber);
-                digit->SetPlaneType(IsX);
-                digit->SetStripNumber(stripNumber);
-                digit->SetDigitType(0);
-                digit->SetEnergy(0.);
-                digitsCollection->insert(digit);
-            }
-        }
+      if (depositedEnergy > energyThreshold)
+      {
+        auto* digit = new GammaRayTelDigi();
+        digit->SetPlaneNumber(planeNumber);
+        digit->SetPlaneType(IsX);
+        digit->SetStripNumber(stripNumber);
+        digit->SetDigitType(0);
+        digit->SetEnergy(0.);
+        digitsCollection->insert(digit);
+      }
+    }
+  }
+
+  if (calorimeterCollection != nullptr)
+  {
+    G4int numberOfHits = calorimeterCollection->entries();
+
+    for (auto i = 0; i < numberOfHits; i++)
+    {
+      totalEnergy += (*calorimeterCollection)[i]->GetCALDepositedEnergy();
     }
 
-    if (calorimeterCollection != nullptr) {
-        G4int numberOfHits = calorimeterCollection->entries();
+    // digit generation only if energy deposit is greater than 0.
 
-        for (auto i = 0; i < numberOfHits; i++) {
-            totalEnergy += (*calorimeterCollection)[i]->GetCALDepositedEnergy();
-        }
-
-        // digit generation only if energy deposit is greater than 0.
-
-        if (totalEnergy > 0.) {
-            auto *digit = new GammaRayTelDigi();
-            digit->SetPlaneNumber(0);
-            digit->SetPlaneType(0);
-            digit->SetStripNumber(0);
-            digit->SetDigitType(1);
-            digit->SetEnergy(totalEnergy);
-            digitsCollection->insert(digit);
-        }
+    if (totalEnergy > 0.)
+    {
+      auto* digit = new GammaRayTelDigi();
+      digit->SetPlaneNumber(0);
+      digit->SetPlaneType(0);
+      digit->SetStripNumber(0);
+      digit->SetDigitType(1);
+      digit->SetEnergy(totalEnergy);
+      digitsCollection->insert(digit);
     }
+  }
 
-    if (anticoincidenceCollection != nullptr) {
-        G4int numberOfHits = anticoincidenceCollection->entries();
+  if (anticoincidenceCollection != nullptr)
+  {
+    G4int numberOfHits = anticoincidenceCollection->entries();
 
-        for (G4int i = 0; i < numberOfHits; i++) {
-            auto energy = (*anticoincidenceCollection)[i]->GetEdepACD();
-            auto type = (*anticoincidenceCollection)[i]->GetACDTileNumber();
+    for (G4int i = 0; i < numberOfHits; i++)
+    {
+      auto energy = (*anticoincidenceCollection)[i]->GetEdepACD();
+      auto type = (*anticoincidenceCollection)[i]->GetACDTileNumber();
 
-            // digit generation only if energy deposit is greater than 0.
+      // digit generation only if energy deposit is greater than 0.
 
-            if (energy > acdThreshold) {
-                auto *digit = new GammaRayTelDigi();
-                digit->SetPlaneNumber(0);
-                digit->SetPlaneType(0);
-                digit->SetStripNumber(type);
-                digit->SetDigitType(2);
-                digit->SetEnergy(energy);
-                digitsCollection->insert(digit);
-            }
-        }
+      if (energy > acdThreshold)
+      {
+        auto* digit = new GammaRayTelDigi();
+        digit->SetPlaneNumber(0);
+        digit->SetPlaneType(0);
+        digit->SetStripNumber(type);
+        digit->SetDigitType(2);
+        digit->SetEnergy(energy);
+        digitsCollection->insert(digit);
+      }
     }
+  }
 
-    if (trackerCollection != nullptr || anticoincidenceCollection != nullptr || calorimeterCollection != nullptr) {
-        G4cout << "Number of digits in this event: " << digitsCollection->entries()
-        // << " " << digitsCollection->GetName()
-        // << " " << digitsCollection->GetDMname()
-            << G4endl;
-    }
+  if (trackerCollection != nullptr || anticoincidenceCollection != nullptr
+      || calorimeterCollection != nullptr)
+  {
+    G4cout << "Number of digits in this event: "
+           << digitsCollection->entries()
+           // << " " << digitsCollection->GetName()
+           // << " " << digitsCollection->GetDMname()
+           << G4endl;
+  }
 
-    StoreDigiCollection(digitsCollection);
+  StoreDigiCollection(digitsCollection);
 
-    G4int digitsCollectionIdentifier{-1};
-    if (digitsCollectionIdentifier < 0) {
-        // digiManager->List();
-        digitsCollectionIdentifier = digitManager->GetDigiCollectionID("GammaRayTelDigitizer/DigitsCollection");
-    }
+  G4int digitsCollectionIdentifier{-1};
+  if (digitsCollectionIdentifier < 0)
+  {
+    // digiManager->List();
+    digitsCollectionIdentifier =
+      digitManager->GetDigiCollectionID("GammaRayTelDigitizer/DigitsCollection");
+  }
 }

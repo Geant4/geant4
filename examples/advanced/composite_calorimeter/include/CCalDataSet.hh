@@ -23,69 +23,67 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-#ifndef CCalDataSet_h
-#define CCalDataSet_h
+#ifndef CCALDATASET_H
+#define CCALDATASET_H
 
 #include "G4ParticleHPInterpolator.hh"
+
 #include <vector>
 
 // by JPW, working, but to be cleaned up. @@@@
 
-class CCalDataSet 
+class CCalDataSet
 {
-public:
-
-  void insert(G4double anEnergy, G4double aXsection)
-  {
-    pair<G4double, G4double> aPoint(anEnergy, aXsection);
-    theData.push_back(aPoint);
-  }
-  
-  double getCrossSection(G4double anEnergy)
-  {
-    G4double result;
-    if(anEnergy < theData[0].first)
+  public:
+    void insert(G4double anEnergy, G4double aXsection)
     {
-      result = 0;
+      pair<G4double, G4double> aPoint(anEnergy, aXsection);
+      theData.push_back(aPoint);
     }
-    else
+
+    double getCrossSection(G4double anEnergy)
     {
-      G4double x1,x2;
-      G4double y1,y2;
-      if(anEnergy > theData[theData.size()-1].second)
+      G4double result;
+      if (anEnergy < theData[0].first)
       {
-        // extrapolation
-        G4int n=theData.size();
-        x1 = theData[n-1].first;
-        y1 = theData[n-1].second;
-        x2 = theData[n-2].first;
-        y2 = theData[n-2].second;
+        result = 0;
       }
       else
       {
-        // linear search and interpolation
-        unsigned int i;
-        for(i=0; i<theData.size(); ++i)
+        G4double x1, x2;
+        G4double y1, y2;
+        if (anEnergy > theData[theData.size() - 1].second)
         {
-          if(theData[i].first>anEnergy) break;
+          // extrapolation
+          G4int n = theData.size();
+          x1 = theData[n - 1].first;
+          y1 = theData[n - 1].second;
+          x2 = theData[n - 2].first;
+          y2 = theData[n - 2].second;
         }
-        x1 = theData[i-1].first;
-        y1 = theData[i-1].second;
-        x2 = theData[i].first;
-        y2 = theData[i].second;
+        else
+        {
+          // linear search and interpolation
+          unsigned int i;
+          for (i = 0; i < theData.size(); ++i)
+          {
+            if (theData[i].first > anEnergy) break;
+          }
+          x1 = theData[i - 1].first;
+          y1 = theData[i - 1].second;
+          x2 = theData[i].first;
+          y2 = theData[i].second;
+        }
+        // interpolate logarithmic in energy and linear in cross-section
+        result = theInterpolator.Interpolate(LOGLIN, anEnergy, x1, x2, y1, y2);
       }
-      // interpolate logarithmic in energy and linear in cross-section
-      result = theInterpolator.Interpolate(LOGLIN, anEnergy,  x1,x2,y1,y2);
+      return result * barn;
     }
-    return result*barn;
-  }
 
-private:
+  private:
+    G4ParticleHPInterpolator theInterpolator;
 
-  G4ParticleHPInterpolator theInterpolator;
-  
-private:
-
-  vector<pair<G4double, G4double> > theData;
+  private:
+    vector<pair<G4double, G4double>> theData;
 };
 #endif

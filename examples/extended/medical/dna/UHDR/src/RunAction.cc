@@ -60,14 +60,17 @@ G4Run* RunAction::GenerateRun()
 void RunAction::BeginOfRunAction(const G4Run* run)
 {
   G4cout << "### Run " << run->GetRunID() << " starts." << G4endl;
-  if (G4Threading::IsMultithreadedApplication() && IsMaster()) {
+  if (G4Threading::IsMultithreadedApplication() && IsMaster())
+  {
     return;
   }
   auto runInfo = dynamic_cast<const Run*>(run);
   auto GvaluesScorer = dynamic_cast<Scorer<Gvalues>*>(runInfo->GetGvaluesScorer());
 
-  if (fpEventScheduler != nullptr) {
-    for (const auto& it : GvaluesScorer->GetpScorer()->fTimeToRecord) {
+  if (fpEventScheduler != nullptr)
+  {
+    for (const auto& it : GvaluesScorer->GetpScorer()->fTimeToRecord)
+    {
       fpEventScheduler->AddTimeToRecord(it);
     }
   }
@@ -79,13 +82,15 @@ void RunAction::BeginOfRunAction(const G4Run* run)
 void RunAction::EndOfRunAction(const G4Run* run)
 {
   G4int nofEvents = run->GetNumberOfEvent();
-  if (nofEvents == 0) {
+  if (nofEvents == 0)
+  {
     return;
   }
   auto pRun = dynamic_cast<const Run*>(run);
   G4double sumDose = pRun->GetSumDose();
 
-  if (G4Threading::IsMultithreadedApplication() && IsMaster()) {
+  if (G4Threading::IsMultithreadedApplication() && IsMaster())
+  {
     G4cout << G4endl << "--------------------------End of Global Run------------------------------"
            << G4endl << "The run has " << nofEvents << " events " << G4endl;
 
@@ -105,7 +110,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
            << " events. Actual average dose : " << DoseInGray / nofEvents << " Gy" << G4endl;
     masterGvaluesScorer->OutputAndClear(std::to_string(dose_mean));
   }
-  else {
+  else
+  {
     G4cout << G4endl << "--------------------------End of Local Run------------------------------"
            << G4endl << "The run has " << nofEvents << " events. Scavenger info:" << G4endl;
     auto pScavengerMaterial =

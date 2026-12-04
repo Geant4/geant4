@@ -33,7 +33,7 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // RunActionMessenger program
@@ -41,39 +41,37 @@
 
 #include "DMXRunActionMessenger.hh"
 
-#include <sstream>
-
 #include "DMXRunAction.hh"
 
-#include "G4UIcmdWithAString.hh"
 #include "G4UIcmdWithABool.hh"
+#include "G4UIcmdWithAString.hh"
 #include "G4ios.hh"
 #include "globals.hh"
 
+#include <sstream>
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-DMXRunActionMessenger::DMXRunActionMessenger(DMXRunAction* run)
-:DMXRun(run)
-{ 
-  SaveHitsCmd = new G4UIcmdWithAString("/dmx/hitsfile",this);
+DMXRunActionMessenger::DMXRunActionMessenger(DMXRunAction* run) : DMXRun(run)
+{
+  SaveHitsCmd = new G4UIcmdWithAString("/dmx/hitsfile", this);
   SaveHitsCmd->SetGuidance("output file for hits collection (txt)");
   SaveHitsCmd->SetGuidance("Default = hits.out");
   SaveHitsCmd->SetParameterName("savehitsFile", false);
   SaveHitsCmd->SetDefaultValue("hits.out");
 
-  SavePmtCmd = new G4UIcmdWithAString("/dmx/pmtfile",this);
+  SavePmtCmd = new G4UIcmdWithAString("/dmx/pmtfile", this);
   SavePmtCmd->SetGuidance("output file for pmt hits (txt)");
   SavePmtCmd->SetGuidance("Default = pmt.out");
   SavePmtCmd->SetParameterName("savepmtFile", false);
   SavePmtCmd->SetDefaultValue("pmt.out");
 
-  SaveHistFileCmd = new G4UIcmdWithAString("/dmx/histogramfile",this);
+  SaveHistFileCmd = new G4UIcmdWithAString("/dmx/histogramfile", this);
   SaveHistFileCmd->SetGuidance("output file for histograms");
   SaveHistFileCmd->SetGuidance("Default = dmx.his");
   //  SaveHistFileCmd->SetParameterName("savehistFile", false);
   SaveHistFileCmd->SetParameterName("histFile", false);
   SaveHistFileCmd->SetDefaultValue("dmx.his");
-
 
   //  FileCmd->AvailableForStates(G4State_Idle);
 }
@@ -82,32 +80,20 @@ DMXRunActionMessenger::DMXRunActionMessenger(DMXRunAction* run)
 
 DMXRunActionMessenger::~DMXRunActionMessenger()
 {
-  delete SaveHitsCmd;  
-  delete SavePmtCmd;  
-  delete SaveHistFileCmd;  
+  delete SaveHitsCmd;
+  delete SavePmtCmd;
+  delete SaveHistFileCmd;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void DMXRunActionMessenger::SetNewValue(G4UIcommand * command,G4String newValue)
-{ 
-  if(command == SaveHitsCmd)
-    DMXRun->SetsavehitsFile(newValue);
+void DMXRunActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
+  if (command == SaveHitsCmd) DMXRun->SetsavehitsFile(newValue);
 
-  if(command == SavePmtCmd)
-    DMXRun->SetsavepmtFile(newValue);
+  if (command == SavePmtCmd) DMXRun->SetsavepmtFile(newValue);
 
-  if(command == SaveHistFileCmd)
-    DMXRun->SetsavehistFile(newValue);
-
-
+  if (command == SaveHistFileCmd) DMXRun->SetsavehistFile(newValue);
 }
 
-
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-
-
-
-

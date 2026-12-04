@@ -24,28 +24,30 @@ The experiment represents the most accurate benchmark of its type.
 
 A schematic of the experimental setup is shown in NRCC_electron_scat.pdf
 
-The experimental data was itself published, as document number E-MPHYA6-35-034809 at http://www.aip.org/pubservs/epaps.html
+The experimental data, originally published as EPAPS document E-MPHYA6-35-034809,
+are available in the supplementary material of the
+[measurement paper](https://aapm.onlinelibrary.wiley.com/doi/10.1118/1.2968095).
 
 The testing of three Monte Carlo simulation codes against this experimental benchmark has been
 publshed as:
-"The accuracy of EGSnrc, Geant4 and PENELOPE Monte Carlo systems for the simulation of electron 
+"The accuracy of EGSnrc, Geant4 and PENELOPE Monte Carlo systems for the simulation of electron
 scatter in external beam radiotherapy,"
 by Bruce A Faddegon, Iwan Kawrakow, Yuri Kubyshin, Joseph Perl, Josep Sempau and Laszlo Urban,
-Phys. Med. Biol. 54 (2009) 6151-6163, DOI:10.1088/0031-9155/54/20/008 
+Phys. Med. Biol. 54 (2009) 6151-6163, DOI:10.1088/0031-9155/54/20/008
 
 This present example, electronScattering2, was the Geant4 code used for this publication.
 
-	
+
 ## GEOMETRY DEFINITION
- 
+
  The geometry is described in the enclosed documument: NRCC_electron_scat.pdf
  - A "World" volume contains an Exit Window, Primary Foil, Monitor Chamber and Helium Bag.
  - The Helium Bag contains a Gas volume, which in turn contains 2 aluminium Rings
  - A scoring cylinder is defined near the end of the World.
- 	
+
  The default geometry is constructed in the DetectorConstruction class.
  The parameters of the Primary Foil (material and thickness) are defined from macro commands.
- 
+
 
 ## PHYSICS LIST
 
@@ -73,10 +75,10 @@ This present example, electronScattering2, was the Geant4 code used for this pub
 
  Note that options set through G4EmProcessOptions are global, eg for all particle types.
  In G4 builders, it is shown how to set options per particle type.
- 
-       	
+
+
 ## PRIMARY GENERATOR
- 
+
  All of the work of the primary event generation is deferred to the G4GeneralParticleSource.
  The specific characteristics of the source are configured from the macro file, using
  /gps commands.
@@ -86,15 +88,15 @@ This present example, electronScattering2, was the Geant4 code used for this pub
  - Source type is set to beam.
  - Spatial distribution of the beam is set as a circle gassian sigma_r of 0.042 cm
 
- 
+
 ## VISUALIZATION
- 
+
  Visualization is controlled by the standard G4VisExecutive.
  The standard set of visualization options is supported.
-  	
+
 
 ## SCORING
-  	
+
  All of the work of the scoring is done by the standard Geant4 scorers, G4PSCellFlux and G4PSPopulation.
  - Flux and population are scored in concentric rings at the scoring surface.
  - Flux is corrected for ring area just before output (as PSCellFlux assumes the area is the complete
@@ -115,9 +117,9 @@ This present example, electronScattering2, was the Geant4 code used for this pub
  that were used in the actual experiment.
  Separate directories of these macros are provided for the different EM Physics options, Opt0, 1, 2 and 3.
 
- 	
+
 ## HOW TO START
- 
+
  - Execute electornScattering2 in 'batch' mode from macro files:
 ```
 % ./electronScattering2 <macro_file> <starting_seed> <output_file>
@@ -129,7 +131,7 @@ This present example, electronScattering2, was the Geant4 code used for this pub
 ```
 
  - If macro_file is not specfied, the job starts and then just waits for interactive commands
- 
+
  - If starting_seed is not specified, it defaults to 1.
    Precision benchmark studies often involve running multiple long batch jobs and then combining the results.
    If you plan to combine more than one job with the same primary foil and energy, be sure to use different
@@ -149,7 +151,7 @@ run.csh Opt2/Al1_13MeV 1
 ```
 
 ## OUTPUT
-	
+
   Results are given as comma-separated values (csv) files.
   - The first column gives the CellFlux for all particles.
   - The second column gives the CellFlux counting only electrons.

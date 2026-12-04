@@ -74,9 +74,11 @@ void VG01SteppingVerboseWithDir::StepInfo()
 
   G4int prec = G4cout.precision(6);
 
-  if (verboseLevel >= 1) {
+  if (verboseLevel >= 1)
+  {
     if (verboseLevel >= 4) VerboseTrack();
-    if (verboseLevel >= 3) {
+    if (verboseLevel >= 3)
+    {
       Banner();
     }
 
@@ -93,11 +95,13 @@ void VG01SteppingVerboseWithDir::StepInfo()
 
     G4cout.precision(5);
     G4StepPoint* preStepPt = fTrack->GetStep()->GetPreStepPoint();
-    if (preStepPt != nullptr) {
+    if (preStepPt != nullptr)
+    {
       G4double safety = preStepPt->GetSafety();
       G4cout << std::setw(8) << ((safety > 1.0e-9) ? safety : 0.0) << " ";
     }
-    else {
+    else
+    {
       G4cout << std::setw(8) << "-0.0_(N/A)"
              << " ";
     }
@@ -112,11 +116,13 @@ void VG01SteppingVerboseWithDir::StepInfo()
     G4cout << std::setw(14) << ((pds != nullptr) ? pds->GetProcessName() : G4String("User Limit"))
            << " ";
     // if( fStepStatus != fWorldBoundary){
-    if (fTrack->GetNextVolume() != nullptr) {
+    if (fTrack->GetNextVolume() != nullptr)
+    {
       G4cout << std::setw(10) << fTrack->GetNextVolume()->GetName();
       G4cout << std::setw(4) << fTrack->GetNextVolume()->GetCopyNo();
     }
-    else {
+    else
+    {
       G4cout << std::setw(10) << "OutOfWorld";
     }
 
@@ -124,9 +130,11 @@ void VG01SteppingVerboseWithDir::StepInfo()
 
     G4cout << G4endl;
 
-    if (verboseLevel == 2) {
+    if (verboseLevel == 2)
+    {
       G4int tN2ndariesTot = fN2ndariesAtRestDoIt + fN2ndariesAlongStepDoIt + fN2ndariesPostStepDoIt;
-      if (tN2ndariesTot > 0) {
+      if (tN2ndariesTot > 0)
+      {
         G4cout << "    :----- List of 2ndaries - "
                << "#SpawnInStep=" << std::setw(3) << tN2ndariesTot << "(Rest=" << std::setw(2)
                << fN2ndariesAtRestDoIt << ",Along=" << std::setw(2) << fN2ndariesAlongStepDoIt
@@ -134,7 +142,8 @@ void VG01SteppingVerboseWithDir::StepInfo()
                << "#SpawnTotal=" << std::setw(3) << (*fSecondary).size() << " ---------------"
                << G4endl;
 
-        for (size_t lp1 = (*fSecondary).size() - tN2ndariesTot; lp1 < (*fSecondary).size(); lp1++) {
+        for (size_t lp1 = (*fSecondary).size() - tN2ndariesTot; lp1 < (*fSecondary).size(); lp1++)
+        {
           G4cout << "    : " << std::setw(8) << (*fSecondary)[lp1]->GetPosition().x() / CLHEP::mm
                  << " " << std::setw(8) << (*fSecondary)[lp1]->GetPosition().y() / CLHEP::mm << " "
                  << std::setw(8) << (*fSecondary)[lp1]->GetPosition().z() / CLHEP::mm << " "
@@ -159,7 +168,8 @@ void VG01SteppingVerboseWithDir::TrackingStarted()
 {
   CopyState();
   G4int prec = G4cout.precision(6);
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     Banner();
 
     G4cout << std::setw(5) << fTrack->GetCurrentStepNumber() << " " << std::setw(9)
@@ -177,11 +187,13 @@ void VG01SteppingVerboseWithDir::TrackingStarted()
     G4Step const* step = fTrack->GetStep();
     G4StepPoint const* preStepPt = nullptr;
     if (step != nullptr) preStepPt = fTrack->GetStep()->GetPreStepPoint();
-    if (preStepPt != nullptr) {
+    if (preStepPt != nullptr)
+    {
       G4double safety = preStepPt->GetSafety();
       G4cout << std::setw(8) << ((safety > 1.0e-9) ? safety : 0.0) << " ";
     }
-    else {
+    else
+    {
       G4cout << std::setw(8) << "N/A"
              << " ";
     }
@@ -191,12 +203,15 @@ void VG01SteppingVerboseWithDir::TrackingStarted()
            << fTrack->GetMomentumDirection().z() << " | ";
 
     // Material and volume name
-    if (fTrack->GetVolume()) {
+    if (fTrack->GetVolume())
+    {
       G4Material* material = fTrack->GetVolume()->GetLogicalVolume()->GetMaterial();
-      if (material != nullptr) {
+      if (material != nullptr)
+      {
         G4cout << std::setw(15) << material->GetName() << " ";
       }
-      else {
+      else
+      {
         G4cout << std::setw(15) << "No-Material"
                << " ";
       }
@@ -205,7 +220,8 @@ void VG01SteppingVerboseWithDir::TrackingStarted()
       G4cout << std::setw(10) << fTrack->GetVolume()->GetName();
       G4cout << std::setw(4) << fTrack->GetVolume()->GetCopyNo() << " (initial Volume)";
     }
-    else {
+    else
+    {
       G4cout << std::setw(10) << "No-Material"
              << " ";
       G4cout << std::setw(14) << "initStep"

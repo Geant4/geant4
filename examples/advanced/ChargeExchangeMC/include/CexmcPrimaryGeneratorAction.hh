@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,148 +44,124 @@
 #ifndef CEXMC_PRIMARY_GENERATOR_ACTION_HH
 #define CEXMC_PRIMARY_GENERATOR_ACTION_HH
 
-#include <G4VUserPrimaryGeneratorAction.hh>
 #include "CexmcException.hh"
 
-class  G4Event;
-class  CexmcParticleGun;
-class  CexmcPhysicsManager;
-class  CexmcPrimaryGeneratorActionMessenger;
+#include <G4VUserPrimaryGeneratorAction.hh>
 
+class G4Event;
+class CexmcParticleGun;
+class CexmcPhysicsManager;
+class CexmcPrimaryGeneratorActionMessenger;
 
-class  CexmcPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
+class CexmcPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-    public:
-        explicit CexmcPrimaryGeneratorAction(
-                                        CexmcPhysicsManager *  physicsManager );
+  public:
+    explicit CexmcPrimaryGeneratorAction(CexmcPhysicsManager* physicsManager);
 
-        ~CexmcPrimaryGeneratorAction();
+    ~CexmcPrimaryGeneratorAction();
 
-    public:
-        void      GeneratePrimaries( G4Event *  event );
+  public:
+    void GeneratePrimaries(G4Event* event);
 
-    public:
-        void      SetFwhmPosX( G4double  value, G4bool  fromMessenger = true );
+  public:
+    void SetFwhmPosX(G4double value, G4bool fromMessenger = true);
 
-        void      SetFwhmPosY( G4double  value, G4bool  fromMessenger = true );
+    void SetFwhmPosY(G4double value, G4bool fromMessenger = true);
 
-        void      SetFwhmDirX( G4double  value, G4bool  fromMessenger = true );
+    void SetFwhmDirX(G4double value, G4bool fromMessenger = true);
 
-        void      SetFwhmDirY( G4double  value, G4bool  fromMessenger = true );
+    void SetFwhmDirY(G4double value, G4bool fromMessenger = true);
 
-        void      SetFwhmMomentumAmp( G4double  value,
-                                      G4bool  fromMessenger = true );
+    void SetFwhmMomentumAmp(G4double value, G4bool fromMessenger = true);
 
-        G4double  GetFwhmPosX( void ) const;
+    G4double GetFwhmPosX(void) const;
 
-        G4double  GetFwhmPosY( void ) const;
+    G4double GetFwhmPosY(void) const;
 
-        G4double  GetFwhmDirX( void ) const;
+    G4double GetFwhmDirX(void) const;
 
-        G4double  GetFwhmDirY( void ) const;
+    G4double GetFwhmDirY(void) const;
 
-        G4double  GetFwhmMomentumAmp( void ) const;
+    G4double GetFwhmMomentumAmp(void) const;
 
-    public:
-        CexmcParticleGun *  GetParticleGun( void );
+  public:
+    CexmcParticleGun* GetParticleGun(void);
 
-    private:
-        CexmcParticleGun *  particleGun;
+  private:
+    CexmcParticleGun* particleGun;
 
-        G4double            fwhmPosX;
+    G4double fwhmPosX;
 
-        G4double            fwhmPosY;
+    G4double fwhmPosY;
 
-        G4double            fwhmDirX;
+    G4double fwhmDirX;
 
-        G4double            fwhmDirY;
+    G4double fwhmDirY;
 
-        G4double            fwhmMomentumAmp;
+    G4double fwhmMomentumAmp;
 
-    private:
-        CexmcPrimaryGeneratorActionMessenger *  messenger;
+  private:
+    CexmcPrimaryGeneratorActionMessenger* messenger;
 };
 
-
-inline void  CexmcPrimaryGeneratorAction::SetFwhmPosX( G4double  value,
-                                                       G4bool  fromMessenger )
+inline void CexmcPrimaryGeneratorAction::SetFwhmPosX(G4double value, G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcCmdIsNotAllowed );
+  if (fromMessenger) ThrowExceptionIfProjectIsRead(CexmcCmdIsNotAllowed);
 
-    fwhmPosX = value;
+  fwhmPosX = value;
 }
 
-
-inline void  CexmcPrimaryGeneratorAction::SetFwhmPosY( G4double  value,
-                                                       G4bool  fromMessenger )
+inline void CexmcPrimaryGeneratorAction::SetFwhmPosY(G4double value, G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcCmdIsNotAllowed );
+  if (fromMessenger) ThrowExceptionIfProjectIsRead(CexmcCmdIsNotAllowed);
 
-    fwhmPosY = value;
+  fwhmPosY = value;
 }
 
-
-inline void  CexmcPrimaryGeneratorAction::SetFwhmDirX( G4double  value,
-                                                       G4bool  fromMessenger )
+inline void CexmcPrimaryGeneratorAction::SetFwhmDirX(G4double value, G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcCmdIsNotAllowed );
+  if (fromMessenger) ThrowExceptionIfProjectIsRead(CexmcCmdIsNotAllowed);
 
-    fwhmDirX = value;
+  fwhmDirX = value;
 }
 
-
-inline void  CexmcPrimaryGeneratorAction::SetFwhmDirY( G4double  value,
-                                                       G4bool  fromMessenger )
+inline void CexmcPrimaryGeneratorAction::SetFwhmDirY(G4double value, G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcCmdIsNotAllowed );
+  if (fromMessenger) ThrowExceptionIfProjectIsRead(CexmcCmdIsNotAllowed);
 
-    fwhmDirY = value;
+  fwhmDirY = value;
 }
 
-
-inline void  CexmcPrimaryGeneratorAction::SetFwhmMomentumAmp( G4double  value,
-                                                        G4bool  fromMessenger )
+inline void CexmcPrimaryGeneratorAction::SetFwhmMomentumAmp(G4double value, G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcCmdIsNotAllowed );
+  if (fromMessenger) ThrowExceptionIfProjectIsRead(CexmcCmdIsNotAllowed);
 
-    fwhmMomentumAmp = value;
+  fwhmMomentumAmp = value;
 }
 
-
-inline G4double  CexmcPrimaryGeneratorAction::GetFwhmPosX( void ) const
+inline G4double CexmcPrimaryGeneratorAction::GetFwhmPosX(void) const
 {
-    return fwhmPosX;
+  return fwhmPosX;
 }
 
-
-inline G4double  CexmcPrimaryGeneratorAction::GetFwhmPosY( void ) const
+inline G4double CexmcPrimaryGeneratorAction::GetFwhmPosY(void) const
 {
-    return fwhmPosY;
+  return fwhmPosY;
 }
 
-
-inline G4double  CexmcPrimaryGeneratorAction::GetFwhmDirX( void ) const
+inline G4double CexmcPrimaryGeneratorAction::GetFwhmDirX(void) const
 {
-    return fwhmDirX;
+  return fwhmDirX;
 }
 
-
-inline G4double  CexmcPrimaryGeneratorAction::GetFwhmDirY( void ) const
+inline G4double CexmcPrimaryGeneratorAction::GetFwhmDirY(void) const
 {
-    return fwhmDirY;
+  return fwhmDirY;
 }
 
-
-inline G4double  CexmcPrimaryGeneratorAction::GetFwhmMomentumAmp( void ) const
+inline G4double CexmcPrimaryGeneratorAction::GetFwhmMomentumAmp(void) const
 {
-    return fwhmMomentumAmp;
+  return fwhmMomentumAmp;
 }
-
 
 #endif
-

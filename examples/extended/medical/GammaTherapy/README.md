@@ -7,7 +7,7 @@ CERN, Geneva, Switzerland
 Electron beam of 50 MeV converted on target. All charged particles removed
 from the beam after the target. Gamma beam irradiate a water phantom.
 In front of the phantom a thin CheckVolume is placed to score gamma
-beam properties. Inside the phantom a score volume is placed to calculate 
+beam properties. Inside the phantom a score volume is placed to calculate
 radial radiation dose distribution.
 
 
@@ -19,7 +19,7 @@ GammaTherapy application geometry consists of along z:
 -# Generator of electrons directed along z-axis
 -# Target1 (Be, W)
 -# Target2 (W, Cu)
--# GasVolume (He) :            all charged particles are killed inside 
+-# GasVolume (He) :            all charged particles are killed inside
 -# CheckVolume (Air) :         is sensitive for scoring in front of thephantom
 -# Phantom (H2O) :             is sensitive for radioactive dose calculation
 -# Absorber in Phantom (H2O) : is sensitive for transverse dose calculation
@@ -34,7 +34,7 @@ Following macro files are prepared for different targets used in the real
 setup: be.in (thin Be target), be_w.in (thick BeW target), cu_w.in (thick
 Cu W target).
 
-Only Physics Lists from physics_list kernal library can be activated. 
+Only Physics Lists from physics_list kernal library can be activated.
 Corresponding UI commands are following
 
 ```

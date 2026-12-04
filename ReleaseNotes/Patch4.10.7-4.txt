@@ -9,7 +9,7 @@ List of fixes included in this public patch since the public release 10.7.p03:
   o Configuration
     -------------
     + CMake:
-      o Update extraction of include paths from VecGeom to use imported target 
+      o Update extraction of include paths from VecGeom to use imported target
         property. Addressing problem report #2485.
 
   o Global:
@@ -63,7 +63,7 @@ List of fixes included in this public patch since the public release 10.7.p03:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.7 series.
   o  Technical notes distributed for release 10.7 are also applicable and

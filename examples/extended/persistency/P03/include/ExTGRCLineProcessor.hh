@@ -26,8 +26,8 @@
 /// \file ExTGRCLineProcessor.hh
 /// \brief Definition of the ExTGRCLineProcessor class
 
-#ifndef ExTGRCLineProcessor_H
-#define ExTGRCLineProcessor_H 1
+#ifndef EXTGRCLINEPROCESSOR_H
+#define EXTGRCLINEPROCESSOR_H
 
 #include "G4tgrLineProcessor.hh"
 #include "globals.hh"

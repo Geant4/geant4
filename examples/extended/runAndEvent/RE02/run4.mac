@@ -1,6 +1,6 @@
 #
 # Macro file for "exampleRE02.cc"
-# 
+#
 # can be run in batch, without graphic
 # or interactively: Idle> /control/execute run2.mac
 #
@@ -8,7 +8,7 @@
 /run/verbose 2
 #/event/verbose 0
 #/tracking/verbose 1
-# 
+#
 ## Open a viewer
 #/vis/open
 ## This opens the default viewer - see examples/basic/B1/vis.mac for a
@@ -27,7 +27,7 @@
 #  Beam Parameters
 #  for electron
 #   UIcommands from G4ParticleGun.
-# 
+#
 /gun/particle gamma
 #
 # Kinetic Energy.
@@ -37,6 +37,6 @@
 #
 /gun/position  0 0 -100. cm
 /gun/direction 0 0 1
-#  
+#
 /run/beamOn 10000
 #

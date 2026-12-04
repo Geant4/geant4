@@ -67,7 +67,8 @@ void EventAction::EndOfEventAction(const G4Event*)
 {
   // Plot energy deposited per event
 
-  if (fCytoEdep > 0.) {
+  if (fCytoEdep > 0.)
+  {
     Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
     run->AddCytoEdep(fCytoEdep);
@@ -78,7 +79,8 @@ void EventAction::EndOfEventAction(const G4Event*)
     analysisManager->FillH1(5, fCytoEdep);
   }
 
-  if (fNuclEdep > 0.) {
+  if (fNuclEdep > 0.)
+  {
     Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
     run->AddNuclEdep(fNuclEdep);

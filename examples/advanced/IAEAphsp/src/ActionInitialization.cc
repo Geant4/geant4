@@ -25,23 +25,21 @@
 //
 
 #include "ActionInitialization.hh"
-#include "ActionInitializationMessenger.hh"
 
-#include "globals.hh"
+#include "ActionInitializationMessenger.hh"
 #include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
 #include "SteppingAction.hh"
-#include "G4RunManager.hh"
-#include "G4Threading.hh"
 
 #include "G4IAEAphspReader.hh"
 #include "G4IAEAphspWriterStack.hh"
-
+#include "G4RunManager.hh"
+#include "G4Threading.hh"
+#include "globals.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-ActionInitialization::ActionInitialization()
-  : G4VUserActionInitialization()
+ActionInitialization::ActionInitialization() : G4VUserActionInitialization()
 {
   // Messenger
   fMessenger = new ActionInitializationMessenger(this);
@@ -61,11 +59,12 @@ ActionInitialization::ActionInitialization()
 
 ActionInitialization::~ActionInitialization()
 {
-  if (fZphspVec) {
+  if (fZphspVec)
+  {
     fZphspVec->clear();
     delete fZphspVec;
   }
-  if (fMessenger)           delete fMessenger;
+  if (fMessenger) delete fMessenger;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -81,38 +80,38 @@ void ActionInitialization::BuildForMaster() const
 void ActionInitialization::Build() const
 {
   // G4cout << "ActionInitialization::Build() started" << G4endl;
-  G4cout << "IAEAphsp file to read is \"" << fIAEAphspReaderName << "\"."
-	 << G4endl;
+  G4cout << "IAEAphsp file to read is \"" << fIAEAphspReaderName << "\"." << G4endl;
 
   PrimaryGeneratorAction* prim = new PrimaryGeneratorAction(fNumberOfThreads);
-  if ( !fIAEAphspReaderName.empty() )   // never true in sequential mode
+  if (!fIAEAphspReaderName.empty())  // never true in sequential mode
     prim->SetIAEAphspReader(fIAEAphspReaderName);
   SetUserAction(prim);
 
   RunAction* runAct = new RunAction();
-  if (fIAEAphspWriterNamePrefix != "") {  // never true in sequential mode
+  if (fIAEAphspWriterNamePrefix != "")
+  {  // never true in sequential mode
     // Set G4IAEAphspWriterStack object for the local thread
     // and register zphsp values to it
     runAct->SetIAEAphspWriterStack(fIAEAphspWriterNamePrefix);
 
-    if (fZphspVec->size() > 0) {
+    if (fZphspVec->size() > 0)
+    {
       for (const auto& zphsp : (*fZphspVec))
-	runAct->AddZphsp(zphsp);
+        runAct->AddZphsp(zphsp);
     }
-    else {
+    else
+    {
       G4ExceptionDescription msg;
       msg << "IAEAphsp output file name provided, but no zphsp values "
-	  << "have been registered!" << G4endl;
-      G4Exception("ActionInitialization::Build()",
-		  "ActionInit001", FatalException, msg);
+          << "have been registered!" << G4endl;
+      G4Exception("ActionInitialization::Build()", "ActionInit001", FatalException, msg);
     }
   }
   SetUserAction(runAct);
 
-  SteppingAction *steppingAction = new SteppingAction();
+  SteppingAction* steppingAction = new SteppingAction();
   SetUserAction(steppingAction);
 }
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -120,17 +119,17 @@ void ActionInitialization::SetIAEAphspReader(const G4String& name)
 {
   fIAEAphspReaderName = name;
 
-  if ( !(G4Threading::IsMultithreadedApplication()) ) {
+  if (!(G4Threading::IsMultithreadedApplication()))
+  {
     // In sequential mode, when this command is issued, Build() has been
     // called already. Thus, we must set G4IAEAphspReader object here
 
     const G4VUserPrimaryGeneratorAction* basePrim =
       G4RunManager::GetRunManager()->GetUserPrimaryGeneratorAction();
-    if (!basePrim) return; // No PGA yet (very unlikely in sequential)
+    if (!basePrim) return;  // No PGA yet (very unlikely in sequential)
 
     // 1) cast while preserving constness
-    const auto* myConstPrim =
-      dynamic_cast<const PrimaryGeneratorAction*>(basePrim);
+    const auto* myConstPrim = dynamic_cast<const PrimaryGeneratorAction*>(basePrim);
     if (!myConstPrim) return;
 
     // 2) Drop constness to set G4IAEAphspReader object
@@ -139,19 +138,18 @@ void ActionInitialization::SetIAEAphspReader(const G4String& name)
   }
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void ActionInitialization::SetIAEAphspWriterPrefix(const G4String& prefix)
 {
   fIAEAphspWriterNamePrefix = prefix;
 
-  if ( !(G4Threading::IsMultithreadedApplication()) ) {
+  if (!(G4Threading::IsMultithreadedApplication()))
+  {
     // In sequential mode, when this command is issued, Build() has been
     // called already. Thus, we must set G4IAEAphspWriterStack object here
-    const G4UserRunAction* baseRA =
-      G4RunManager::GetRunManager()->GetUserRunAction();
-    if (!baseRA) return; // No run action defined
+    const G4UserRunAction* baseRA = G4RunManager::GetRunManager()->GetUserRunAction();
+    if (!baseRA) return;  // No run action defined
 
     // 1) cast while preserving constness
     const auto* myConstRA = dynamic_cast<const RunAction*>(baseRA);
@@ -163,19 +161,18 @@ void ActionInitialization::SetIAEAphspWriterPrefix(const G4String& prefix)
   }
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void ActionInitialization::AddZphsp(const G4double zphsp)
 {
   fZphspVec->push_back(zphsp);
 
-  if ( !(G4Threading::IsMultithreadedApplication()) ) {
+  if (!(G4Threading::IsMultithreadedApplication()))
+  {
     // In sequential mode, when this command is issued, Build() has been
     // called already. Thus, we must set G4IAEAphspWriterStack object here
-    const G4UserRunAction* baseRA =
-      G4RunManager::GetRunManager()->GetUserRunAction();
-    if (!baseRA) return; // No run action defined
+    const G4UserRunAction* baseRA = G4RunManager::GetRunManager()->GetUserRunAction();
+    if (!baseRA) return;  // No run action defined
 
     // 1) cast while preserving constness
     const auto* myConstRA = dynamic_cast<const RunAction*>(baseRA);

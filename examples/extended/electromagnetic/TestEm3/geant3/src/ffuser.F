@@ -6,6 +6,6 @@
       CHARACTER*4  keyw
 *
       call UHTOC(ikey,4,keyw,4)
-      if (keyw.eq.'HIST') call uhinit		   
-*                                                                               
-      END                                                                       
+      if (keyw.eq.'HIST') call uhinit
+*
+      END

@@ -25,20 +25,31 @@
 //
 // G4ExtrudedSolid implementation
 //
-// Author: Ivana Hrivnacova, IPN Orsay
+// Right prisms use dedicated polygon queries, with small-prism paths first.
+// General containment projects onto the polygon, using a binary fan search for
+// larger convex polygons and edge/triangle tests otherwise. Z-section lookup
+// is linear. Large right-prism normals use the convex fan search or the existing
+// tessellated facet hierarchy, retaining boundary normal averaging.
+// Convex right-prism safety uses plane bounds; concave right-prism safety uses
+// finite polygon-edge distances and the Z interval. General safety uses facets.
+// Exact rays use plane clipping for convex two-section extrusions and direct
+// edge/cap intersections for concave right prisms. Convex multisection entry
+// clips successive Z slabs in ray order. Other general ray queries and
+// ambiguous boundary cases retain the tessellated implementation.
+//
+// Original author: Ivana Hrivnacova, IPN Orsay
 //
 // CHANGE HISTORY
 // --------------
 //
-// 31.10.2017 E.Tcherniaev: added implementation for a non-convex
-//            right prism
-// 08.09.2017 E.Tcherniaev: added implementation for a convex
-//            right prism
+// 31.10.2017 E.Tcherniaev: added implementation for a non-convex right prism.
+// 08.09.2017 E.Tcherniaev: added implementation for a convex right prism.
 // 21.10.2016 E.Tcherniaev: reimplemented CalculateExtent(),
 //            used G4GeomTools::PolygonArea() to calculate area,
-//            replaced IsConvex() with G4GeomTools::IsConvex()
+//            replaced IsConvex() with G4GeomTools::IsConvex().
 // 02.03.2016 E.Tcherniaev: added CheckPolygon() to remove
-//            collinear and coincident points from polygon
+//            collinear and coincident points from polygon.
+// 11.09.2026 G.Cosmo: optimised polygon queries and exact entries.
 // --------------------------------------------------------------------
 
 #include "G4ExtrudedSolid.hh"
@@ -172,6 +183,10 @@ G4ExtrudedSolid::G4ExtrudedSolid(const G4String& pName, const std::vector<G4TwoV
     fSolidType = (fIsConvex) ? 1 : 2;  // 1 - convex, 2 - non-convex right prism
     ComputeLateralPlanes();
   }
+  else if (fIsConvex)
+  {
+    ComputeLateralPlanes();
+  }
 }
 
 //_____________________________________________________________________________
@@ -258,6 +273,10 @@ G4ExtrudedSolid::G4ExtrudedSolid(const G4String& pName, const std::vector<G4TwoV
     fSolidType = (fIsConvex) ? 1 : 2;  // 1 - convex, 2 - non-convex right prism
     ComputeLateralPlanes();
   }
+  else if (fIsConvex)
+  {
+    ComputeLateralPlanes();
+  }
 }
 
 //_____________________________________________________________________________
@@ -295,6 +314,7 @@ G4ExtrudedSolid& G4ExtrudedSolid::operator=(const G4ExtrudedSolid& rhs)
   fGeometryType = rhs.fGeometryType;
   fSolidType = rhs.fSolidType;
   fPlanes = rhs.fPlanes;
+  fSupportingPlanes = rhs.fSupportingPlanes;
   fLines = rhs.fLines;
   fLengths = rhs.fLengths;
   fKScales = rhs.fKScales;
@@ -342,6 +362,19 @@ void G4ExtrudedSolid::ComputeProjectionParameters()
 
 void G4ExtrudedSolid::ComputeLateralPlanes()
 {
+  if (fSolidType == 0 && fNz == 2)
+  {
+    const auto anchor = GetVertex(0, 0);
+    const auto caps = GetNumberOfFacets() - fNv;
+    fPlanes.resize(fNv);
+    for (std::size_t i = 0; i < fNv; ++i)
+    {
+      const auto* facet = GetFacet((G4int)(caps + i));
+      const auto normal = facet->GetSurfaceNormal();
+      fPlanes[i] = {normal.x(), normal.y(), normal.z(), -normal.dot(facet->GetVertex(0) - anchor)};
+    }
+    return;
+  }
   // Compute lateral planes: a*x + b*y + c*z + d = 0
   //
   std::size_t Nv = fPolygon.size();
@@ -353,6 +386,29 @@ void G4ExtrudedSolid::ComputeLateralPlanes()
     fPlanes[i].b = norm.x();
     fPlanes[i].c = 0;
     fPlanes[i].d = norm.y() * fPolygon[i].x() - norm.x() * fPolygon[i].y();
+  }
+
+  if (fSolidType == 0) return;
+
+  // A concave polygon can still have supporting edges. Cache this property
+  // so requesting an exit normal does not require another polygon scan.
+  //
+  fSupportingPlanes.assign(Nv, true);
+  if (!fIsConvex)
+  {
+    for (std::size_t i = 0; i < Nv; ++i)
+    {
+      const auto& pl = fPlanes[i];
+      for (const auto& vertex : fPolygon)
+      {
+        if (pl.a * (vertex.x() - fPolygon[i].x()) + pl.b * (vertex.y() - fPolygon[i].y())
+            > kCarToleranceHalf)
+        {
+          fSupportingPlanes[i] = false;
+          break;
+        }
+      }
+    }
   }
 
   // Compute edge equations: x = k*y + m
@@ -857,6 +913,75 @@ EInside G4ExtrudedSolid::Inside(const G4ThreeVector& p) const
     }
   }
 
+  return InsideGeneral(p);
+}
+
+//_____________________________________________________________________________
+
+G4bool G4ExtrudedSolid::InsideConvexPolygon(const G4TwoVector& p, EInside& inside,
+                                            G4int* side) const
+{
+  // Locate the containing fan triangle in a clockwise convex polygon. Points
+  // close to fan boundaries retain the original tolerance classification.
+
+  const auto q = p - fPolygon[0];
+  const auto cross = [](const G4TwoVector& a, const G4TwoVector& b) {
+    return a.x() * b.y() - a.y() * b.x();
+  };
+  const auto first = fPolygon[1] - fPolygon[0];
+  const auto last = fPolygon.back() - fPolygon[0];
+  const auto cfirst = cross(first, q);
+  const auto clast = cross(last, q);
+  const auto margin = 4. * kCarTolerance;
+  if (cfirst > margin * first.mag() || clast < -margin * last.mag())
+  {
+    inside = kOutside;
+    return true;
+  }
+  if (std::abs(cfirst) <= margin * first.mag() || std::abs(clast) <= margin * last.mag())
+  {
+    return false;
+  }
+  std::size_t lo = 1, hi = fNv - 1;
+  while (hi - lo > 1)
+  {
+    const auto mid = (lo + hi) / 2;
+    if (cross(fPolygon[mid] - fPolygon[0], q) <= 0.)
+    {
+      lo = mid;
+    }
+    else
+    {
+      hi = mid;
+    }
+  }
+  const auto edge = fPolygon[hi] - fPolygon[lo];
+  const auto d = cross(edge, p - fPolygon[lo]);
+  if (IsSameLineSegment(p, fPolygon[lo], fPolygon[hi]))
+  {
+    inside = kSurface;
+    const auto along = (p - fPolygon[lo]).dot(edge);
+    if (side && along > margin * edge.mag() && along < edge.mag2() - margin * edge.mag())
+    {
+      *side = static_cast<G4int>(hi);
+    }
+  }
+  else if (std::abs(d) <= margin * edge.mag())
+  {
+    return false;
+  }
+  else
+  {
+    inside = d < 0. ? kInside : kOutside;
+  }
+
+  return true;
+}
+
+//_____________________________________________________________________________
+
+EInside G4ExtrudedSolid::InsideGeneral(const G4ThreeVector& p) const
+{
   // Override the base class function  as it fails in case of concave polygon.
   // Project the point in the original polygon scale and check if it is inside
   // for each triangle.
@@ -874,6 +999,21 @@ EInside G4ExtrudedSolid::Inside(const G4ThreeVector& p) const
   // Project point p(z) to the polygon scale p0
   //
   G4TwoVector pscaled = ProjectPoint(p);
+
+  if (fIsConvex && fNv >= 16)
+  {
+    EInside inside;
+    if (InsideConvexPolygon(pscaled, inside))
+    {
+      if (inside == kInside
+          && (std::abs(p.z() - fZSections.front().fZ) < kCarToleranceHalf
+              || std::abs(p.z() - fZSections.back().fZ) < kCarToleranceHalf))
+      {
+        return kSurface;
+      }
+      return inside;
+    }
+  }
 
   // Check if on surface of polygon
   //
@@ -928,6 +1068,17 @@ EInside G4ExtrudedSolid::Inside(const G4ThreeVector& p) const
 //_____________________________________________________________________________
 
 G4ThreeVector G4ExtrudedSolid::SurfaceNormal(const G4ThreeVector& p) const
+{
+  if (fNv < 64)
+  {
+    return SurfaceNormalLinear(p);
+  }
+  return SurfaceNormalLarge(p);
+}
+
+//_____________________________________________________________________________
+
+inline G4ThreeVector G4ExtrudedSolid::SurfaceNormalLinear(const G4ThreeVector& p) const
 {
   G4int nsurf = 0;
   G4double nx = 0., ny = 0., nz = 0.;
@@ -1038,6 +1189,56 @@ G4ThreeVector G4ExtrudedSolid::SurfaceNormal(const G4ThreeVector& p) const
   DumpInfo();
 #  endif
   return ApproxSurfaceNormal(p);
+}
+
+//_____________________________________________________________________________
+
+G4ThreeVector G4ExtrudedSolid::SurfaceNormalLarge(const G4ThreeVector& p) const
+{
+  // Handle large-prism normals separately from the common small-prism path.
+
+  if (fSolidType == 1)
+  {
+    EInside inside;
+    G4int side = -1;
+    if (InsideConvexPolygon({p.x(), p.y()}, inside, &side))
+    {
+      const auto lower = std::abs(p.z() - fZSections.front().fZ);
+      const auto upper = std::abs(p.z() - fZSections.back().fZ);
+      if (inside == kInside)
+      {
+        if (lower <= kCarToleranceHalf && upper > kCarToleranceHalf)
+        {
+          return {0., 0., -1.};
+        }
+        if (upper <= kCarToleranceHalf && lower > kCarToleranceHalf)
+        {
+          return {0., 0., 1.};
+        }
+      }
+      if (inside == kSurface && side >= 0 && lower > kCarToleranceHalf && upper > kCarToleranceHalf)
+      {
+        return {fPlanes[side].a, fPlanes[side].b, 0.};
+      }
+    }
+    return SurfaceNormalLinear(p);
+  }
+  if (fSolidType == 0)
+  {
+    return G4TessellatedSolid::SurfaceNormal(p);
+  }
+  const auto index = InteriorSurfaceFacet(p);
+  if (index >= 0)
+  {
+    const auto caps = GetNumberOfFacets() - fNv;
+    if (static_cast<std::size_t>(index) < caps)
+    {
+      return {0., 0., std::copysign(1., GetFacet(index)->GetSurfaceNormal().z())};
+    }
+    const auto& pl = fPlanes[(index - caps + 1) % fNv];
+    return {pl.a, pl.b, 0.};
+  }
+  return SurfaceNormalLinear(p);
 }
 
 //_____________________________________________________________________________
@@ -1153,6 +1354,285 @@ G4ThreeVector G4ExtrudedSolid::ApproxSurfaceNormal(const G4ThreeVector& p) const
 
 //_____________________________________________________________________________
 
+template<G4bool toIn>
+G4double G4ExtrudedSolid::DistanceToConvexExtrusion(const G4ThreeVector& p, const G4ThreeVector& v,
+                                                    G4bool calcNorm, G4ThreeVector* n) const
+{
+  // General convex two-section extrusions use true three-dimensional planes.
+  // This separate kernel keeps their arithmetic out of the right-prism loops.
+
+  const auto anchor = GetVertex(0, 0);
+  const auto q = p - anchor;
+  const auto height = fZSections.back().fZ - anchor.z();
+  G4double near = 0., far = kInfinity;
+  G4int side = -1;
+  G4bool ambiguous = false;
+  for (std::size_t i = 0; i < fNv + 2; ++i)
+  {
+    G4double dot, dist;
+    if (i < fNv)
+    {
+      const auto& pl = fPlanes[i];
+      dot = pl.a * v.x() + pl.b * v.y() + pl.c * v.z();
+      dist = pl.a * q.x() + pl.b * q.y() + pl.c * q.z() + pl.d;
+    }
+    else
+    {
+      dot = i == fNv ? -v.z() : v.z();
+      dist = i == fNv ? -q.z() : q.z() - height;
+    }
+    if (std::abs(dist) <= 4. * kCarTolerance)
+    {
+      return -1.;
+    }
+    if constexpr (toIn)
+    {
+      if (dot == 0.)
+      {
+        if (dist > 0.) return kInfinity;
+        continue;
+      }
+      const auto t = -dist / dot;
+      if (dot < 0.)
+      {
+        near = std::max(near, t);
+      }
+      else
+      {
+        far = std::min(far, t);
+      }
+      if (near > far + kCarToleranceHalf)
+      {
+        return kInfinity;
+      }
+    }
+    else if (dot > 0.)
+    {
+      const auto t = -dist / dot;
+      if (t < far - kCarTolerance)
+      {
+        far = t;
+        side = static_cast<G4int>(i);
+        ambiguous = false;
+      }
+      else if (std::abs(t - far) <= kCarTolerance)
+      {
+        ambiguous = true;
+      }
+    }
+  }
+  if (ambiguous)
+  {
+    return -1.;
+  }
+  if constexpr (toIn)
+  {
+    if (far < 0.)
+    {
+      return kInfinity;
+    }
+    if (far - near <= kCarTolerance)
+    {
+      return -1.;
+    }
+    return near;
+  }
+  else
+  {
+    if (far < 0. || side < 0)
+    {
+      return -1.;
+    }
+    if (calcNorm)
+    {
+      if (static_cast<std::size_t>(side) < fNv)
+      {
+        n->set(fPlanes[side].a, fPlanes[side].b, fPlanes[side].c);
+      }
+      else
+      {
+        n->set(0., 0., static_cast<std::size_t>(side) == fNv ? -1. : 1.);
+      }
+    }
+    return far;
+  }
+}
+
+//_____________________________________________________________________________
+
+template<G4bool toIn>
+G4double G4ExtrudedSolid::DistanceToRightPrism(const G4ThreeVector& p, const G4ThreeVector& v,
+                                               G4bool calcNorm, G4ThreeVector* n,
+                                               G4bool* validNorm) const
+{
+  // Intersect the finite polygon edges and caps directly. A negative result asks
+  // the tessellated kernel to resolve an edge, vertex or tolerance ambiguity.
+
+  const auto z0 = fZSections.front().fZ;
+  const auto z1 = fZSections.back().fZ;
+  const auto margin = 4. * kCarTolerance;
+  if constexpr (toIn)
+  {
+    if (std::abs(p.z() - z0) <= margin || std::abs(p.z() - z1) <= margin)
+    {
+      return -1.;
+    }
+  }
+  G4double best = kInfinity;
+  G4int side = -1;
+  if (v.z() != 0.)
+  {
+    const auto z = (toIn ? v.z() > 0. : v.z() < 0.) ? z0 : z1;
+    const auto t = (z - p.z()) / v.z();
+    if (t >= -kCarToleranceHalf)
+    {
+      if constexpr (toIn)
+      {
+        const auto q = p + std::max(t, 0.) * v;
+        if (PointInPolygon(q))
+        {
+          // The first cap precedes every lateral hit for an origin beyond it.
+          for (const auto& pl : fPlanes)
+          {
+            if (std::abs(pl.a * q.x() + pl.b * q.y() + pl.d) <= margin)
+            {
+              return -1.;
+            }
+          }
+          return std::max(t, 0.);
+        }
+      }
+      else
+      {
+        best = std::max(t, 0.);
+      }
+      side = z == z0 ? -1 : -2;
+    }
+  }
+  G4double previous = 0.;
+  if constexpr (toIn)
+  {
+    previous = v.x() * (fPolygon.back().y() - p.y()) - v.y() * (fPolygon.back().x() - p.x());
+  }
+  for (std::size_t i = 0; i < fNv; ++i)
+  {
+    if constexpr (toIn)
+    {
+      const auto& vertex = fPolygon[i];
+      const auto current = v.x() * (vertex.y() - p.y()) - v.y() * (vertex.x() - p.x());
+      const auto skip = previous > margin || current < -margin;
+      previous = current;
+      if (skip)
+      {
+        continue;
+      }
+    }
+    const auto& pl = fPlanes[i];
+    const auto dot = pl.a * v.x() + pl.b * v.y();
+    const auto dist = pl.a * p.x() + pl.b * p.y() + pl.d;
+    if ((toIn || std::abs(dot) * fLengths[i] <= margin) && std::abs(dist) <= margin
+        && p.z() >= z0 - margin && p.z() <= z1 + margin)
+    {
+      const auto along = pl.a * (p.y() - fPolygon[i].y()) - pl.b * (p.x() - fPolygon[i].x());
+      if (along >= -margin && along <= fLengths[i] + margin)
+      {
+        if constexpr (!toIn)
+        {
+          // A grazing ray on the outside half of the surface band cannot
+          // acquire a distant exit through another edge of the polygon.
+          //
+          if (dist >= 0.)
+          {
+            if (calcNorm)
+            {
+              n->set(pl.a, pl.b, 0.);
+              *validNorm = fSupportingPlanes[i];
+            }
+            return 0.;
+          }
+        }
+        return -1.;
+      }
+    }
+    if (toIn ? dot >= 0. : dot <= 0.)
+    {
+      continue;
+    }
+    if (toIn ? dist < -kCarToleranceHalf : dist > kCarToleranceHalf)
+    {
+      continue;
+    }
+    const auto t = !toIn && std::abs(dist) <= kCarToleranceHalf ? 0. : -dist / dot;
+    if (t < 0. || t > best + margin)
+    {
+      continue;
+    }
+    const auto hit = p + std::max(t, 0.) * v;
+    if (hit.z() < z0 - margin || hit.z() > z1 + margin)
+    {
+      continue;
+    }
+    const auto along = pl.a * (hit.y() - fPolygon[i].y()) - pl.b * (hit.x() - fPolygon[i].x());
+    if (along < -margin || along > fLengths[i] + margin)
+    {
+      continue;
+    }
+    if (along <= margin || along >= fLengths[i] - margin || std::abs(hit.z() - z0) <= margin
+        || std::abs(hit.z() - z1) <= margin)
+    {
+      if constexpr (toIn)
+      {
+        return -1.;
+      }
+      if (std::abs(hit.z() - z0) <= margin || std::abs(hit.z() - z1) <= margin)
+      {
+        return -1.;
+      }
+
+      // A vertex is an unambiguous exit when both adjacent faces are outgoing.
+      //
+      const auto j = along <= margin ? (i + 1) % fNv : (i + fNv - 1) % fNv;
+      if (fPlanes[j].a * v.x() + fPlanes[j].b * v.y() <= 0.)
+      {
+        return -1.;
+      }
+    }
+    if (t > best)
+    {
+      if constexpr (toIn)
+      {
+        return -1.;
+      }
+      continue;
+    }
+    best = std::max(t, 0.);
+    side = static_cast<G4int>(i);
+  }
+  if constexpr (!toIn)
+  {
+    if (best == kInfinity)
+    {
+      return -1.;
+    }
+    if (calcNorm)
+    {
+      if (side < 0)
+      {
+        n->set(0., 0., side == -1 ? -1. : 1.);
+        *validNorm = true;
+      }
+      else
+      {
+        n->set(fPlanes[side].a, fPlanes[side].b, 0.);
+        *validNorm = fSupportingPlanes[side];
+      }
+    }
+  }
+  return best;
+}
+
+//_____________________________________________________________________________
+
 G4double G4ExtrudedSolid::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) const
 {
   G4double z0 = fZSections[0].fZ;
@@ -1219,8 +1699,121 @@ G4double G4ExtrudedSolid::DistanceToIn(const G4ThreeVector& p, const G4ThreeVect
       }
       return (tmin < kCarToleranceHalf) ? 0. : tmin;
     }
-    case 2:  // non-convex right prism
+  }
+  return DistanceToInGeneral(p, v);
+}
+
+//_____________________________________________________________________________
+
+G4double G4ExtrudedSolid::DistanceToInSections(const G4ThreeVector& p, const G4ThreeVector& v) const
+{
+  // Each adjacent pair of sections bounds a convex slab. Visit slabs in ray
+  // order, clipping against their lateral planes and their z interval.
+
+  const auto margin = 4. * kCarTolerance;
+  G4int iz = 0;
+  while (iz + 1 < static_cast<G4int>(fNz) - 1 && p.z() > fZSections[iz + 1].fZ)
+  {
+    ++iz;
+  }
+  const G4int step = v.z() < 0. ? -1 : 1;
+  for (; iz >= 0 && iz < static_cast<G4int>(fNz) - 1; iz += step)
+  {
+    const auto z0 = fZSections[iz].fZ;
+    const auto z1 = fZSections[iz + 1].fZ;
+    if (std::abs(p.z() - z0) <= margin || std::abs(p.z() - z1) <= margin)
     {
+      return -1.;
+    }
+    G4double near = 0., far = kInfinity;
+    if (v.z() == 0.)
+    {
+      if (p.z() < z0 || p.z() > z1)
+      {
+        return kInfinity;
+      }
+    }
+    else
+    {
+      auto a = (z0 - p.z()) / v.z(), b = (z1 - p.z()) / v.z();
+      if (a > b) std::swap(a, b);
+      near = std::max(near, a);
+      far = b;
+      if (far < near)
+      {
+        continue;
+      }
+    }
+    const auto x = p.x() - fOffset0s[iz].x();
+    const auto y = p.y() - fOffset0s[iz].y();
+    const auto z = p.z() - (z0 + z1) * 0.5;
+    for (const auto& pl : fPlanes)
+    {
+      const auto c = pl.d * fKScales[iz] - pl.a * fKOffsets[iz].x() - pl.b * fKOffsets[iz].y();
+      const auto dist = pl.a * x + pl.b * y + pl.d * fScale0s[iz] + c * z;
+      const auto dot = pl.a * v.x() + pl.b * v.y() + c * v.z();
+      if (dist * dist <= margin * margin * (1. + c * c))
+      {
+        return -1.;
+      }
+      if (dot == 0.)
+      {
+        if (dist > 0.)
+        {
+          far = -1.;
+          break;
+        }
+        continue;
+      }
+      const auto t = -dist / dot;
+      if (dot < 0.)
+      {
+        near = std::max(near, t);
+      }
+      else
+      {
+        far = std::min(far, t);
+      }
+      if (near > far + kCarToleranceHalf)
+      {
+        break;
+      }
+    }
+    if (near <= far + kCarToleranceHalf)
+    {
+      if (far - near <= margin || near <= margin)
+      {
+        return -1.;
+      }
+      return near;
+    }
+    if (v.z() == 0.)
+    {
+      break;
+    }
+  }
+  return kInfinity;
+}
+
+//_____________________________________________________________________________
+
+G4double G4ExtrudedSolid::DistanceToInGeneral(const G4ThreeVector& p, const G4ThreeVector& v) const
+{
+  if (fSolidType == 2)
+  {
+    const auto distance = DistanceToRightPrism<true>(p, v);
+    if (distance >= 0.)
+    {
+      return distance;
+    }
+  }
+  else if (fSolidType == 0 && fIsConvex && !fPlanes.empty())
+  {
+    const auto distance =
+      fNz == 2 ? DistanceToConvexExtrusion<true>(p, v) : DistanceToInSections(p, v);
+    if (distance >= 0.)
+    {
+      return distance;
     }
   }
   return G4TessellatedSolid::DistanceToIn(p, v);
@@ -1354,21 +1947,41 @@ G4double G4ExtrudedSolid::DistanceToOut(const G4ThreeVector& p, const G4ThreeVec
       }
       return tmax;
     }
-    case 2:  // non-convex right prism
+  }
+  return DistanceToOutGeneral(p, v, calcNorm, validNorm, n);
+}
+
+//_____________________________________________________________________________
+
+G4double G4ExtrudedSolid::DistanceToOutGeneral(const G4ThreeVector& p, const G4ThreeVector& v,
+                                               G4bool calcNorm, G4bool* validNorm,
+                                               G4ThreeVector* n) const
+{
+  if (fSolidType == 2)
+  {
+    const auto distance = DistanceToRightPrism<false>(p, v, calcNorm, n, validNorm);
+    if (distance >= 0.)
     {
+      return distance;
     }
   }
 
-  // Override the base class function to redefine validNorm
-  // (the solid can be concave)
-
-  G4double distOut = G4TessellatedSolid::DistanceToOut(p, v, calcNorm, validNorm, n);
-  if (validNorm != nullptr)
+  if (fSolidType == 0 && fNz == 2 && fIsConvex && !fPlanes.empty())
   {
-    *validNorm = fIsConvex;
+    const auto distance = DistanceToConvexExtrusion<false>(p, v, calcNorm, n);
+    if (distance >= 0.)
+    {
+      if (calcNorm)
+      {
+        *validNorm = true;
+      }
+      return distance;
+    }
   }
 
-  return distOut;
+  // Keep the facet's supporting-plane classification: a convex base polygon
+  // does not imply a convex solid when scales or offsets vary between sections.
+  return G4TessellatedSolid::DistanceToOut(p, v, calcNorm, validNorm, n);
 }
 
 //_____________________________________________________________________________

@@ -26,8 +26,8 @@
 /// \file RunAction.hh
 /// \brief Definition of the RunAction class
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
 #include "ProcessesCount.hh"
 
@@ -59,6 +59,8 @@ class RunAction : public G4UserRunAction
     virtual void EndOfRunAction(const G4Run*);
 
     void CountProcesses(const G4String&);
+    void SumTrackLength(G4double length) { fTrackLength += length; }
+    void CountInteraction() { ++fInteractionCount; }
 
   private:
     G4double ComputeTheory(const G4String&, G4int);
@@ -70,6 +72,8 @@ class RunAction : public G4UserRunAction
     ProcessesCount* fProcCounter;
     HistoManager* fHistoManager;
     MuCrossSections* fMucs;
+    G4double fTrackLength = 0.;
+    G4long fInteractionCount = 0;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

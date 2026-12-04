@@ -63,7 +63,7 @@ private:
     SO_KIT_CATALOG_ENTRY_HEADER(childList);
       SO_KIT_CATALOG_ENTRY_HEADER(previewSeparator);
       SO_KIT_CATALOG_ENTRY_HEADER(fullSeparator);
-   
+
 
 public:
 
@@ -93,9 +93,9 @@ public:
 
   // Generate AlternateRep, required.  Generating an alternate representation
   // must be done upon users request.  It allows an Inventor program to read
-  // back the file without requiring *this* code to be dynamically linked. 
+  // back the file without requiring *this* code to be dynamically linked.
   // If the users expects that *this* code will be dynamically linked, he
-  // need not invoke this method.  
+  // need not invoke this method.
   virtual void generateAlternateRep();
 
   // We better be able to clear it, too!
@@ -107,12 +107,12 @@ protected:
   virtual ~SoDetectorTreeKit();
 
   virtual void doAction(SoAction*);
-private: 
+private:
 
   // This is needed as well
   void createInitialTree();
 
-  // This is the callback function that will be 
+  // This is the callback function that will be
   // added to the callback list
   static void   expand   (void *userData, SoEventCallback *eventCB);
   static void   contract (void *userData, SoEventCallback *eventCB);

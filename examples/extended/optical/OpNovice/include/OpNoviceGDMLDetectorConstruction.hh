@@ -26,8 +26,8 @@
 /// \file OpNoviceGDMLDetectorConstruction.hh
 /// \brief Definition of the OpNoviceGDMLDetectorConstruction class
 
-#ifndef OpNoviceGDMLDetectorConstruction_h
-#define OpNoviceGDMLDetectorConstruction_h 1
+#ifndef OPNOVICEGDMLDETECTORCONSTRUCTION_H
+#define OPNOVICEGDMLDETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 

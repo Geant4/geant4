@@ -26,8 +26,8 @@
 /// \file LXeDetectorMessenger.hh
 /// \brief Definition of the LXeDetectorMessenger class
 
-#ifndef LXeDetectorMessenger_h
-#define LXeDetectorMessenger_h 1
+#ifndef LXEDETECTORMESSENGER_H
+#define LXEDETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

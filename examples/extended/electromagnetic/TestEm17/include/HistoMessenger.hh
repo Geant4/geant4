@@ -26,8 +26,8 @@
 /// \file HistoMessenger.hh
 /// \brief Definition of the HistoMessenger class
 
-#ifndef HistoMessenger_h
-#define HistoMessenger_h 1
+#ifndef HISTOMESSENGER_H
+#define HISTOMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

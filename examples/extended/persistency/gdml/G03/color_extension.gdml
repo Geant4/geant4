@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gdml_simple_extension xmlns:gdml_simple_extension="https://www.example.org"
-		       xmlns:xs="https://www.w3.org/2001/XMLSchema-instance"          
-		       xs:noNamespaceSchemaLocation="./SimpleExtensionSchema/SimpleExtension.xsd"> 
+		       xmlns:xs="https://www.w3.org/2001/XMLSchema-instance"
+		       xs:noNamespaceSchemaLocation="./SimpleExtensionSchema/SimpleExtension.xsd">
 
     <extension>
-      <color name="test_color"  R="0.1"  G="0.2"  B="0.3"  A="1.0" />	
+      <color name="test_color"  R="0.1"  G="0.2"  B="0.3"  A="1.0" />
     </extension>
 
-    <define>      
+    <define>
       <!-- world -->
       <constant name="world_side" value="10000" />
       <constant name="world_x" value="world_side" />
@@ -47,11 +47,11 @@
     <solids>
 
       <!-- world -->
-      <box lunit="mm" 
+      <box lunit="mm"
 	   aunit="degree"
 	   name="world_box"
-	   x="world_x"  
-	   y="world_y"  
+	   x="world_x"
+	   y="world_y"
 	   z="world_z" />
 
       <!-- test volume -->
@@ -68,10 +68,10 @@
       <volume name="test_volume">
 	<materialref ref="Air"/>
 	<solidref ref="test_box"/>
-	<!-- color extension element -->	
-	<colorref ref="test_color"/> 
+	<!-- color extension element -->
+	<colorref ref="test_color"/>
       </volume>
-      
+
       <volume name="world">
 	<materialref ref="Air"/>
 	<solidref ref="world_box"/>

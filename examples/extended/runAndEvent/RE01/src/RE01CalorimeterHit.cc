@@ -67,7 +67,8 @@ RE01CalorimeterHit::~RE01CalorimeterHit()
 void RE01CalorimeterHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Transform3D trans(fRot, fPos);
     G4VisAttributes attribs;
     const G4VisAttributes* pVA = fPLogV->GetVisAttributes();
@@ -85,7 +86,8 @@ const std::map<G4String, G4AttDef>* RE01CalorimeterHit::GetAttDefs() const
 {
   G4bool isNew;
   std::map<G4String, G4AttDef>* store = G4AttDefStore::GetInstance("RE01CalorimeterHit", isNew);
-  if (isNew) {
+  if (isNew)
+  {
     G4String hitType("HitType");
     (*store)[hitType] = G4AttDef(hitType, "Hit Type", "Physics", "", "G4String");
 

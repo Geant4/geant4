@@ -1,6 +1,6 @@
 # %%
-# To run, change the links and definitions in this script and 
-# type in the terminal containing the file 
+# To run, change the links and definitions in this script and
+# type in the terminal containing the file
 # $python3 chromosAnalysis.py
 
 # python version tested 3.10.12
@@ -65,7 +65,7 @@ number = 0
 f = root.TFile(iRootFile)
 gTree = f.Get("tuples/primary_source")
 number += gTree.GetEntries()
-    
+
 nEntries = 0
 fTree = f.Get("tuples/damage")
 nEntries += fTree.GetEntries()
@@ -136,7 +136,7 @@ for e in fTree:
                 c_SSBp[i] += 1
             elif e.TypeClassification=="2SSB":
                 c_SSBpp[i] += 1
-            
+
 for e in fTree:
     for i in range(1,len(lc)):
         if (e.BasePair>=slc[i-1] and e.BasePair<slc[i]):
@@ -213,7 +213,7 @@ for i in range(1,len(lc)):
     cSSBppsum += c_SSBpp[i]
     cDSBpsum  += c_DSBp[i]
     cDSBppsum += c_DSBpp[i]
-    
+
     ccDSBsum += cc_DSB[i]
     ccSSBsum += cc_SSB[i]
 #print("total DSB/Gy/GBp:",ccDSBsum/(sum_lc/1e+9)/dose, "\ttotal SSB/Gy/GBp:",ccSSBsum/(sum_lc/1e+9)/dose)

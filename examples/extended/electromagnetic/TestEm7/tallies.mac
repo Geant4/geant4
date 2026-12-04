@@ -21,7 +21,7 @@
 /testem/det/tallyPosition 2  0.  0. 0. cm
 /testem/det/tallyPosition 3  5.  0. 0. cm
 #
-/testem/phys/addPhysics  local	# em physics  
+/testem/phys/addPhysics  local	# em physics
 #
 /run/initialize
 #

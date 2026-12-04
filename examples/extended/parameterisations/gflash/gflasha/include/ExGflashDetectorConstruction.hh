@@ -25,8 +25,8 @@
 /// \file ExGflashDetectorConstruction.hh
 /// \brief Definition of the ExGflashDetectorConstruction class
 
-#ifndef ExGflashDetectorConstruction_h
-#define ExGflashDetectorConstruction_h 1
+#ifndef EXGFLASHDETECTORCONSTRUCTION_H
+#define EXGFLASHDETECTORCONSTRUCTION_H
 
 #include "G4Threading.hh"
 #include "G4ThreeVector.hh"

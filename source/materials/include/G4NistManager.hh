@@ -76,143 +76,274 @@ class G4NistManager
 {
   public:
 
+    /**
+     * Get the singleton instance of G4NistManager
+     * @return Pointer to the G4NistManager instance
+     */
     static G4NistManager* Instance();
+    /** Destructor */
     ~G4NistManager();
 
-    // Deleted copy-ctor and assignment operator
-    //
+    /** Deleted copy constructor */
     G4NistManager(const G4NistManager&) = delete;
+    /** Deleted assignment operator */
     G4NistManager& operator=(const G4NistManager&) = delete;
 
-    // Get G4Element by index
-    //
+    /**
+     * Get an element by its index in the element table
+     * @param index Index in the element table
+     * @return Pointer to the element, or nullptr if index is out of bounds
+     */
     inline G4Element* GetElement(std::size_t index) const;
 
-    // Find or build G4Element by atomic number
-    //
+    /**
+     * Find an element by atomic number
+     * @param Z Atomic number
+     * @return Pointer to the element, or nullptr if not found
+     */
     inline G4Element* FindElement(G4int Z) const;
+    /**
+     * Find or build an element by atomic number
+     * @param Z Atomic number
+     * @param isotopes If true, use isotope composition
+     * @return Pointer to the element
+     */
     inline G4Element* FindOrBuildElement(G4int Z, G4bool isotopes = true);
 
-    // Find or build G4Element by symbol
-    //
+    /**
+     * Find or build an element by symbol
+     * @param symb Element symbol
+     * @param isotopes If true, use isotope composition
+     * @return Pointer to the element
+     */
     inline G4Element* FindOrBuildElement(const G4String& symb, G4bool isotopes = true);
 
-    // Get number of elements
-    //
+    /**
+     * Get the number of defined elements
+     * @return Number of elements
+     */
     inline std::size_t GetNumberOfElements() const;
 
-    // Get atomic number by element symbol
-    //
+    /**
+     * Get the atomic number from element symbol
+     * @param symb Element symbol
+     * @return Atomic number
+     */
     inline G4int GetZ(const G4String& symb) const;
 
-    // Get atomic weight by element symbol - mean mass in units of amu of
-    // an atom with electron shell for the natural isotope composition
-    //
+    /**
+     * Get the atomic mass in atomic mass units by element symbol
+     * Mean mass of an atom with electron shell for natural isotope composition
+     * @param symb Element symbol
+     * @return Atomic mass in AMU
+     */
     inline G4double GetAtomicMassAmu(const G4String& symb) const;
 
-    // Get atomic weight in atomic units - mean mass in units of amu of an atom
-    // with electron shell for the natural isotope composition
-    //
+    /**
+     * Get the atomic mass in atomic mass units by atomic number
+     * Mean mass of an atom with electron shell for natural isotope composition
+     * @param Z Atomic number
+     * @return Atomic mass in AMU
+     */
     inline G4double GetAtomicMassAmu(G4int Z) const;
 
-    // Get mass of isotope without electron shell in Geant4 energy units
-    //
+    /**
+     * Get the mass of an isotope without electron shell in Geant4 energy units
+     * @param Z Atomic number
+     * @param N Number of nucleons
+     * @return Isotope mass
+     */
     inline G4double GetIsotopeMass(G4int Z, G4int N) const;
 
-    // Get mass in Geant4 energy units of an atom of a particular isotope
-    // with the electron shell
-    //
+    /**
+     * Get the atomic mass in Geant4 energy units with electron shell
+     * @param Z Atomic number
+     * @param N Number of nucleons
+     * @return Atomic mass
+     */
     inline G4double GetAtomicMass(G4int Z, G4int N) const;
 
-    // Get total ionisation energy of an atom
-    //
+    /**
+     * Get the total ionisation energy of an atom
+     * @param Z Atomic number
+     * @return Total electron binding energy
+     */
     inline G4double GetTotalElectronBindingEnergy(G4int Z) const;
 
-    // Get N for the first natural isotope
-    //
+    /**
+     * Get the neutron number (N) for the first natural isotope
+     * @param Z Atomic number
+     * @return Number of neutrons
+     */
     inline G4int GetNistFirstIsotopeN(G4int Z) const;
 
-    // Get number of natural isotopes
-    //
+    /**
+     * Get the number of natural isotopes for an element
+     * @param Z Atomic number
+     * @return Number of isotopes
+     */
     inline G4int GetNumberOfNistIsotopes(G4int Z) const;
 
-    // Get natural isotope abundance
-    //
+    /**
+     * Get the natural isotope abundance
+     * @param Z Atomic number
+     * @param N Number of nucleons
+     * @return Isotope abundance fraction
+     */
     inline G4double GetIsotopeAbundance(G4int Z, G4int N) const;
 
-    // Print element by Z
-    //
+    /**
+     * Print element information by atomic number
+     * @param Z Atomic number
+     */
     inline void PrintElement(G4int Z) const;
 
-    // Print element from internal DB by symbol, if "all" - print all elements
-    //
-    void PrintElement(const G4String&) const;
+    /**
+     * Print element information from internal database by symbol
+     * @param name Element symbol, or "all" to print all elements
+     */
+    void PrintElement(const G4String& name) const;
 
-    // Print G4Element by name, if "all" - print all G4Elements
-    //
-    void PrintG4Element(const G4String&) const;
+    /**
+     * Print G4Element information by name
+     * @param name Element name, or "all" to print all G4Elements
+     */
+    void PrintG4Element(const G4String& name) const;
 
-    // Access to the vector of Geant4 predefined element names
-    //
+    /**
+     * Get the vector of Geant4 predefined element names
+     * @return Reference to the vector of element names
+     */
     inline const std::vector<G4String>& GetNistElementNames() const;
 
-    // Access mean ionisation energy for atoms (Z <= 98) by its index
-    //
+    /**
+     * Get the mean ionisation energy for an atom by atomic number
+     * @param Z Atomic number (Z <= 98)
+     * @return Mean ionisation energy
+     */
     inline G4double GetMeanIonisationEnergy(G4int Z) const;
 
-    // Access nominal density by atomic number for simple materials and
-    // by the index for other NIST materials
-    //
+    /** Get the nominal density
+     *
+     * Uses atomic number for simple materials and the index for other NIST materials
+     * @param Z Atomic number
+     * @return Nominal density
+     */
     inline G4double GetNominalDensity(G4int Z) const;
 
-    // Get G4Material by index
-    //
+    /**
+     * Get a material by its index in the material table
+     * @param index Index in the material table
+     * @return Pointer to the material, or nullptr if index is out of bounds
+     */
     inline G4Material* GetMaterial(std::size_t index) const;
 
-    // Find or build a G4Material by name, from the Geant4 dataBase
-    //
+    /**
+     * Find a material by name in the Geant4 database
+     * @param name Material name
+     * @return Pointer to the material, or nullptr if not found
+     */
     inline G4Material* FindMaterial(const G4String& name) const;
+    /**
+     * Find or build a material by name from the Geant4 database
+     * @param name Material name
+     * @param isotopes If true, use isotope composition
+     * @param warning If true, print warning if material not found
+     * @return Pointer to the material
+     */
     inline G4Material* FindOrBuildMaterial(const G4String& name, G4bool isotopes = true,
                                            G4bool warning = false);
 
-    // Find or build a simple material via atomic number
-    //
+    /**
+     * Find a simple material by atomic number
+     * @param Z Atomic number
+     * @return Pointer to the simple material, or nullptr if not found
+     */
     inline G4Material* FindSimpleMaterial(G4int Z) const;
+    /**
+     * Find or build a simple material by atomic number
+     * @param Z Atomic number
+     * @param warning If true, print warning if material not found
+     * @return Pointer to the simple material
+     */
     inline G4Material* FindOrBuildSimpleMaterial(G4int Z, G4bool warning = false);
 
-    // Build G4Material with user defined name and density on base
-    // of a material from Geant4 dataBase
-    //
+    /** Build a material with user defined name and density
+     *
+     * Uses database entry as base and builds user-defined element onto this
+     *
+     * @param name New material name
+     * @param basename Base material name from database
+     * @param density New material density
+     * @param temp Temperature (default NTP temperature)
+     * @param pres Pressure (default STP pressure)
+     * @return Pointer to the new material
+     */
     G4Material* BuildMaterialWithNewDensity(const G4String& name, const G4String& basename,
                                             G4double density = 0.0, G4double temp = NTP_Temperature,
                                             G4double pres = CLHEP::STP_Pressure);
 
-    // Construct a G4Material from scratch by atome count
-    // temperature and pressure should be consistent with the density
-    //
+    /**
+     * Construct a material from scratch by atom count
+     * Temperature and pressure should be consistent with the density
+     * @param name Material name
+     * @param elm Vector of element symbols
+     * @param nbAtoms Vector of number of atoms for each element
+     * @param dens Material density
+     * @param isotopes If true, use isotope composition
+     * @param state Material state
+     * @param temp Temperature
+     * @param pressure Pressure
+     * @return Pointer to the new material
+     */
     inline G4Material* ConstructNewMaterial(const G4String& name, const std::vector<G4String>& elm,
                                             const std::vector<G4int>& nbAtoms, G4double dens,
                                             G4bool isotopes = true, G4State state = kStateSolid,
                                             G4double temp = NTP_Temperature,
                                             G4double pressure = CLHEP::STP_Pressure);
 
-    // Construct a G4Material from scratch by fraction mass
-    // temperature and pressure should be consistent with the density
-    //
+    /**
+     * Construct a material from scratch by fraction mass
+     * Temperature and pressure should be consistent with the density
+     * @param name Material name
+     * @param elm Vector of element symbols
+     * @param weight Vector of mass fractions for each element
+     * @param dens Material density
+     * @param isotopes If true, use isotope composition
+     * @param state Material state
+     * @param temp Temperature
+     * @param pressure Pressure
+     * @return Pointer to the new material
+     */
     inline G4Material* ConstructNewMaterial(const G4String& name, const std::vector<G4String>& elm,
                                             const std::vector<G4double>& weight, G4double dens,
                                             G4bool isotopes = true, G4State state = kStateSolid,
                                             G4double temp = NTP_Temperature,
                                             G4double pressure = CLHEP::STP_Pressure);
 
-    // Construct a gas G4Material from scratch by atome count
-    //
+    /**
+     * Construct a gas material from scratch by atom count
+     * @param name Material name
+     * @param nameNist Name of NIST material as base
+     * @param temp Temperature
+     * @param pres Pressure
+     * @param isotopes If true, use isotope composition
+     * @return Pointer to the new gas material
+     */
     inline G4Material* ConstructNewGasMaterial(const G4String& name, const G4String& nameNist,
                                                G4double temp, G4double pres,
                                                G4bool isotopes = true);
 
-    // Construct an ideal gas G4Material from scratch by atom count
-    //
+    /**
+     * Construct an ideal gas material from scratch by atom count
+     * @param name Material name
+     * @param elm Vector of element symbols
+     * @param nbAtoms Vector of number of atoms for each element
+     * @param isotopes If true, use isotope composition
+     * @param temp Temperature
+     * @param pressure Pressure
+     * @return Pointer to the new ideal gas material
+     */
     inline G4Material* ConstructNewIdealGasMaterial(const G4String& name,
                                                     const std::vector<G4String>& elm,
                                                     const std::vector<G4int>& nbAtoms,
@@ -220,53 +351,99 @@ class G4NistManager
                                                     G4double temp = NTP_Temperature,
                                                     G4double pressure = CLHEP::STP_Pressure);
 
-    // enable/disable density effect calculator by material name
-    //
-    void SetDensityEffectCalculatorFlag(const G4String&, G4bool);
+    /**
+     * Enable or disable density effect calculator by material name
+     * @param name Material name
+     * @param flag If true, enable density effect calculation
+     */
+    void SetDensityEffectCalculatorFlag(const G4String& name, G4bool flag);
 
-    // enable/disable density effect calculator by material pointer
-    //
-    void SetDensityEffectCalculatorFlag(G4Material*, G4bool);
+    /**
+     * Enable or disable density effect calculator by material pointer
+     * @param material Pointer to the material
+     * @param flag If true, enable density effect calculation
+     */
+    void SetDensityEffectCalculatorFlag(G4Material* material, G4bool flag);
 
-    // Get number of G4Materials
-    //
+    /**
+     * Get the number of defined materials
+     * @return Number of materials
+     */
     inline std::size_t GetNumberOfMaterials() const;
 
+    /**
+     * Get the verbosity level
+     * @return Verbosity level
+     */
     inline G4int GetVerbose() const;
 
-    void SetVerbose(G4int);
+    /**
+     * Set the verbosity level
+     * @param verb Verbosity level
+     */
+    void SetVerbose(G4int verb);
 
-    // Print G4Material by name
-    //
-    void PrintG4Material(const G4String&) const;
+    /**
+     * Print material information by name
+     * @param name Material name
+     */
+    void PrintG4Material(const G4String& name) const;
 
-    // Print predefined Geant4 materials:
-    // "simple" - only pure materials in basic state (Z = 1, ..., 98)
-    // "compound" - NIST compounds
-    // "hep" - HEP materials and compounds
-    // "bio" - bio-medical materials and compounds
-    // "all" - all
-    //
+    /** Print predefined Geant4 materials by category
+     *
+     * Options:
+     * "simple" - only pure materials in basic state (Z = 1, ..., 98)
+     * "compound" - NIST compounds
+     * "hep" - HEP materials and compounds
+     * "bio" - bio-medical materials and compounds
+     * "all" - all
+     * @param list Material category to print
+     */
     inline void ListMaterials(const G4String&) const;
 
-    // Access to the list of names of Geant4 predefined materials
-    //
+    /**
+     * Get the vector of Geant4 predefined material names
+     * @return Reference to the vector of material names
+     */
     inline const std::vector<G4String>& GetNistMaterialNames() const;
 
-    // Fast computation of Z^1/3
-    //
+    /**
+     * Fast computation of Z^(1/3)
+     * @param Z Value to compute
+     * @return Z^(1/3)
+     */
     inline G4double GetZ13(G4double Z) const;
+    /**
+     * Fast computation of Z^(1/3)
+     * @param Z Atomic number
+     * @return Z^(1/3)
+     */
     inline G4double GetZ13(G4int Z) const;
 
-    // Fast computation of A^0.27 for natuaral abundances
-    //
+    /**
+     * Fast computation of A^0.27 for natural abundances
+     * @param Z Atomic number
+     * @return A^0.27
+     */
     inline G4double GetA27(G4int Z) const;
 
-    // Fast computation of log(A)
-    //
+    /**
+     * Fast computation of log(Z)
+     * @param Z Atomic number
+     * @return log(Z)
+     */
     inline G4double GetLOGZ(G4int Z) const;
+    /**
+     * Fast computation of log(A) for natural abundances
+     * @param Z Atomic number
+     * @return log(A)
+     */
     inline G4double GetLOGAMU(G4int Z) const;
 
+    /**
+     * Get the ICRU90 stopping power data
+     * @return Pointer to ICRU90 stopping data
+     */
     G4ICRU90StoppingData* GetICRU90StoppingData();
 
   private:

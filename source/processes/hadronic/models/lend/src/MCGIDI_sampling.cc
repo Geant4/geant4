@@ -36,7 +36,7 @@ namespace Sampling {
  * @return                              The index bounding *a_energy* in the member *a_energies*.
  ***********************************************************************************************************/
 
-LUPI_HOST_DEVICE std::size_t evaluationForHashIndex( std::size_t a_hashIndex, Vector<std::size_t> const &a_hashIndices, double a_energy, 
+LUPI_HOST_DEVICE_INLINE std::size_t evaluationForHashIndex( std::size_t a_hashIndex, Vector<std::size_t> const &a_hashIndices, double a_energy, 
                 Vector<double> const &a_energies, double *a_energyFraction ) {
 
     *a_energyFraction = 1.0;

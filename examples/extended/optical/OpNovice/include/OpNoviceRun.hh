@@ -26,8 +26,8 @@
 /// \file OpNoviceRun.hh
 /// \brief Definition of the OpNoviceRun class
 
-#ifndef OpNoviceRun_h
-#define OpNoviceRun_h 1
+#ifndef OPNOVICERUN_H
+#define OPNOVICERUN_H
 
 #include "G4Run.hh"
 

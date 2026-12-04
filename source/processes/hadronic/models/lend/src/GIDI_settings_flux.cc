@@ -421,9 +421,10 @@ std::vector<int> Fluxes_from_bdfls::FIDs( ) const {
 void Fluxes_from_bdfls::print( bool a_outline, unsigned int a_valuesPerLine ) const {
 
     auto nfs = m_fluxes.size( );
+    static const std::string indent( "  " );
 
     std::cout << "BDFLS FLUXes: number of fluxes = " << nfs << std::endl;
-    for( std::size_t if1 = 0; if1 < nfs ; ++if1 ) m_fluxes[if1].print( "  ", a_outline, a_valuesPerLine );
+    for( std::size_t if1 = 0; if1 < nfs ; ++if1 ) m_fluxes[if1].print( indent, a_outline, a_valuesPerLine );
 }
 
 }

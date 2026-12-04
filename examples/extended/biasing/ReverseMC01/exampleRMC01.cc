@@ -57,17 +57,17 @@ int main(int argc, char** argv)
 {
   // Instantiate G4UIExecutive if interactive mode
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
   // Construct a serial run manager
-   auto* runManager = G4RunManagerFactory::CreateRunManager();
-
+  auto* runManager = G4RunManagerFactory::CreateRunManager();
 
   // Physics and geometry are declared as in a normal G4 application
   //--------------------------------------------
-  runManager->SetUserInitialization( new RMC01DetectorConstruction());
+  runManager->SetUserInitialization(new RMC01DetectorConstruction());
   runManager->SetUserInitialization(new G4AdjointPhysicsList);
   runManager->SetUserInitialization(new RMC01ActionInitialization);
 
@@ -84,7 +84,8 @@ int main(int argc, char** argv)
     G4String fileName = argv[1];
     UImanager->ApplyCommand(command + fileName);
   }
-  else {  // interactive mode : define UI session
+  else
+  {  // interactive mode : define UI session
     ui->SessionStart();
     delete ui;
   }
@@ -92,7 +93,7 @@ int main(int argc, char** argv)
   // job termination
   delete visManager;
 
-  if (runManager)  delete runManager;
+  if (runManager) delete runManager;
 
   return 0;
 }

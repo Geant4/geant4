@@ -6,6 +6,52 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ------------------------------------------------------------------------------
 
+## 2026-09-23 Gabriele Cosmo (geom-bool-V11-04-07)
+- Copy owned displaced operands independently in Boolean copy construction
+  and assignment, preventing clone destruction from invalidating the original.
+
+## 2026-09-18 Gabriele Cosmo (geom-bool-V11-04-06)
+- Fixed GetPolyhedron() cache races in G4BooleanSolid, G4MultiUnion,
+  G4DisplacedSolid and G4ScaledSolid using the shared recursive mutex,
+  allowing nested-solid access without lock ordering deadlocks.
+- Delete old displaced and scaled polyhedra when rebuilding their caches.
+
+## 2026-09-15 Gabriele Cosmo (geom-bool-V11-04-05)
+- Corrected union normals at hidden operand edges and distant Boolean entry
+  queries. Fixed cached interval offsets and progression in intersection
+  traversal, avoiding zero entry distances on iteration exhaustion.
+- In G4SubtractionSolid, preserve operand A entries rounded outside its
+  surface when operand B is outside, preventing missed subtraction
+  intersections.
+- Assisted by Codex (GPT-6).
+
+## 2026-09-11 Gabriele Cosmo (geom-bool-V11-04-04)
+- Accelerated G4MultiUnion accurate DistanceToIn(p) safety with a component
+  bounding-box hierarchy: measured 47x/192x/54x gains for grid/chain/rotated-grid
+  layouts at 16,384 components; worst-case query complexity remains O(N).
+- Reused cached voxel candidates and reentrant thread-local entry scratch,
+  eliminating measured warmed-query allocations. At 16,384 components, local
+  navigation gained 6-20x and longitudinal chain exits 12x, with approximately
+  linear measured chain-exit scaling (N^1.08 over 64-16,384 components).
+- Cached bounds during voxelization, making BoundingLimits/CalculateExtent
+  O(1) afterwards; invalidate on AddNode and rebuild on re-voxelization.
+- With updated G4Voxelizer for solids, G4MultiUnion retained memory at 16,384
+  components fell from 132.8 to 4.66 MB for overlapping chains and from 4.52
+  to 3.93 MB for separated grids; both measured approximately N^1.01 scaling
+  over 64-16,384 components. Coarsening can increase candidate counts for
+  dense or irregular layouts.
+- Preserved accurate-safety mode during outside SurfaceNormal queries.
+- Assisted by Codex (GPT-6).
+
+## 2026-06-29 Gabriele Cosmo (geom-bool-V11-04-03)
+- Cache the primitive list and total primitive surface area in
+  G4BooleanSolid::GetPointOnSurface(), allowing area-weighted random
+  surface sampling without adding a persistent cumulative area table.
+- Strengthened lazy cache initialisation for Boolean solids, G4MultiUnion,
+  G4UnionSolid and G4SubtractionSolid to avoid duplicate computations when
+  volume, area or surface sampling are first requested concurrently.
+- Assisted by Codex (GPT-5.6).
+
 ## 2026-05-05 Gabriele Cosmo (geom-bool-V11-04-02)
 - Moved back method InsideNoVoxels(p) in G4MultiUnion to public section.
 
@@ -59,7 +105,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Added new methods GetNumOfConstituents() and IsFaceted().
 
 ## 2023-12-22 Stewart Boogert (geom-bool-V11-02-00)
-- Added extra external processor method to process solid. Added to void using G4Polyhedron 
+- Added extra external processor method to process solid. Added to void using G4Polyhedron
   under any circumstances (floating point math as in G4Polyhedron is almost always going to
   fail)
 
@@ -89,7 +135,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2022-10-27 Evgueni Tcherniaev (geom-bool-V11-00-06)
 - G4SubtractionSolid::GetCubicVolume(): Fix problem of non-zero volume for
-  null resulting objects. 
+  null resulting objects.
 
 ## 2022-05-04 Gabriele Cosmo (geom-bool-V11-00-05)
 - Minor cleanup in headers and G4UnionSolid constructors.
@@ -125,9 +171,9 @@ May 6, 2021 J.Apostolakis geom-bool-V10-07-02
 - Revised GetCubicVolume of UnionSolid and SubtractionSolid to use cubic volume
   of constituent volume(s) and the intersection solid.
   Test cases show the potential for improvement: factors of 40-3000.
-  Cases with small overlap will improve most. Not all cases will improve. 
-  Need to monitor cpu cost in most difficult cases: 
-   - Union now   involves 3 calculations (a, b, a n b) - likely 2x cost. 
+  Cases with small overlap will improve most. Not all cases will improve.
+  Need to monitor cpu cost in most difficult cases:
+   - Union now   involves 3 calculations (a, b, a n b) - likely 2x cost.
    - Subtraction involves 2 calculations (a, a n b) -  1.5x cost.
 
 March 30, 2021 B.Morgan geom-bool-V10-07-01

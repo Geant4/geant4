@@ -26,8 +26,8 @@
 /// \file F03CalorHit.hh
 /// \brief Definition of the F03CalorHit class
 
-#ifndef F03CalorHit_h
-#define F03CalorHit_h 1
+#ifndef F03CALORHIT_H
+#define F03CALORHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"

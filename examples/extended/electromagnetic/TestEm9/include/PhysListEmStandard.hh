@@ -42,8 +42,8 @@
 // This class provides construction of default EM standard physics
 //
 
-#ifndef PhysListEmStandard_h
-#define PhysListEmStandard_h 1
+#ifndef PHYSLISTEMSTANDARD_H
+#define PHYSLISTEMSTANDARD_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

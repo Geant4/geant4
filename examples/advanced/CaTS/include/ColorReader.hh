@@ -42,27 +42,28 @@
 
 #pragma once
 
-#include <map>
 #include "G4GDMLReadStructure.hh"
+
 #include <G4String.hh>
+#include <map>
 namespace xercesc_3_2
 {
-  class DOMElement;
+class DOMElement;
 }
 class G4VisAttributes;
 
 class ColorReader : public G4GDMLReadStructure
 {
- public:
-  ColorReader();
-  ~ColorReader();
-  void ExtensionRead(const xercesc::DOMElement* const element);
-  void ColorRead(const xercesc::DOMElement* const element);
-  G4VisAttributes* GetVisAttribute(const G4String& ref);
+  public:
+    ColorReader();
+    ~ColorReader();
+    void ExtensionRead(const xercesc::DOMElement* const element);
+    void ColorRead(const xercesc::DOMElement* const element);
+    G4VisAttributes* GetVisAttribute(const G4String& ref);
 
- protected:
-  virtual void VolumeRead(const xercesc::DOMElement* const);
+  protected:
+    virtual void VolumeRead(const xercesc::DOMElement* const);
 
- private:
-  std::map<G4String, G4VisAttributes*> fAttribs;
+  private:
+    std::map<G4String, G4VisAttributes*> fAttribs;
 };

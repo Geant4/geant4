@@ -33,7 +33,10 @@
 #include "G4HadronicException.hh"
 #include "G4ParticleHPReactionWhiteBoard.hh"
 
-G4ParticleHPThreadLocalManager::G4ParticleHPThreadLocalManager() = default;
+G4ParticleHPThreadLocalManager::~G4ParticleHPThreadLocalManager()
+{
+  delete RWB;
+}
 
 G4ParticleHPThreadLocalManager::G4ParticleHPThreadLocalManager(
   const G4ParticleHPThreadLocalManager&)
@@ -41,8 +44,8 @@ G4ParticleHPThreadLocalManager::G4ParticleHPThreadLocalManager(
 
 G4ParticleHPThreadLocalManager* G4ParticleHPThreadLocalManager::GetInstance()
 {
-  static G4ThreadLocalSingleton<G4ParticleHPThreadLocalManager> instance;
-  return instance.Instance();
+  static G4ThreadLocal G4ParticleHPThreadLocalManager instance;
+  return &instance;
 }
 
 void G4ParticleHPThreadLocalManager::OpenReactionWhiteBoard()

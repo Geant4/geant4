@@ -29,8 +29,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef XrayFluoPhysicsListMessenger_h
-#define XrayFluoPhysicsListMessenger_h 1
+#ifndef XRAYFLUOPHYSICSLISTMESSENGER_H
+#define XRAYFLUOPHYSICSLISTMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -43,30 +43,27 @@ class G4UIcmdWithADoubleAndUnit;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class XrayFluoPhysicsListMessenger: public G4UImessenger
+class XrayFluoPhysicsListMessenger : public G4UImessenger
 {
-public:
-  
-  XrayFluoPhysicsListMessenger(XrayFluoPhysicsList* );
-  virtual ~XrayFluoPhysicsListMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-private:
-  
-  XrayFluoPhysicsList* pPhysicsList;
-    
-  G4UIdirectory*             physDir;    
-  G4UIcmdWithAString*        pListCmd;    
-  G4UIcmdWithADoubleAndUnit* gammaCutCmd;
-  G4UIcmdWithADoubleAndUnit* electCutCmd;
-  G4UIcmdWithADoubleAndUnit* protoCutCmd;    
-  G4UIcmdWithADoubleAndUnit* allCutCmd;        
-  //  G4UIcmdWithABool*          fluoCmd;
-  //  G4UIcmdWithABool*          pixeCmd;
+  public:
+    XrayFluoPhysicsListMessenger(XrayFluoPhysicsList*);
+    virtual ~XrayFluoPhysicsListMessenger();
+
+    void SetNewValue(G4UIcommand*, G4String);
+
+  private:
+    XrayFluoPhysicsList* pPhysicsList;
+
+    G4UIdirectory* physDir;
+    G4UIcmdWithAString* pListCmd;
+    G4UIcmdWithADoubleAndUnit* gammaCutCmd;
+    G4UIcmdWithADoubleAndUnit* electCutCmd;
+    G4UIcmdWithADoubleAndUnit* protoCutCmd;
+    G4UIcmdWithADoubleAndUnit* allCutCmd;
+    //  G4UIcmdWithABool*          fluoCmd;
+    //  G4UIcmdWithABool*          pixeCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

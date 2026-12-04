@@ -52,8 +52,8 @@ This example exhibits the functionality of UCN physics
 
 ## PHYSICS LIST
 
-  The ExUCNPhysicsList defines only 
-  - G4Neutron, G4Proton, G4Electron, G4AntiNeutrinoE, G4MuonPlus, G4MuonMinus and 
+  The ExUCNPhysicsList defines only
+  - G4Neutron, G4Proton, G4Electron, G4AntiNeutrinoE, G4MuonPlus, G4MuonMinus and
     G4GenericIon
 
   Through ExUCNExtraPhysics the following processes are instantiated:
@@ -67,7 +67,7 @@ This example exhibits the functionality of UCN physics
 
 ## THE PRIMARY GENERATOR
 
-  The primary kinematic consists of a single ultra-colde neutron 
+  The primary kinematic consists of a single ultra-colde neutron
   (uniform between 1neV and 100neV from the origin uniform into 4pi
 
   A RUN is a set of events.
@@ -77,7 +77,7 @@ This example exhibits the functionality of UCN physics
 
   The Visualization Manager is set in the main() for interactive session.
   The initialisation of the drawing is done via the command
-    
+
 ```
 /control/execute vis.mac
 ```

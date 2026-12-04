@@ -26,8 +26,8 @@
 /// \file RunData.hh
 /// \brief Definition of the B4b::RunData class
 
-#ifndef B4bRunData_h
-#define B4bRunData_h 1
+#ifndef B4BRUNDATA_H
+#define B4BRUNDATA_H
 
 #include "G4Run.hh"
 #include "globals.hh"

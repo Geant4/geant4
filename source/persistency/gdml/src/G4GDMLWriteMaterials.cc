@@ -230,6 +230,10 @@ void G4GDMLWriteMaterials::PropertyVectorWrite(const G4String& key,
   matrixElement->setAttributeNode(NewAttribute("name", matrixref));
   matrixElement->setAttributeNode(NewAttribute("coldim", "2"));
   std::ostringstream pvalues;
+  if (highPrecisionExport)
+  {
+    pvalues.precision(18);
+  }
   for (std::size_t i = 0; i < pvec->GetVectorLength(); ++i)
   {
     if (i != 0)
@@ -252,6 +256,10 @@ void G4GDMLWriteMaterials::PropertyConstWrite(const G4String& key, const G4doubl
   matrixElement->setAttributeNode(NewAttribute("name", matrixref));
   matrixElement->setAttributeNode(NewAttribute("coldim", "1"));
   std::ostringstream pvalues;
+  if (highPrecisionExport)
+  {
+    pvalues.precision(18);
+  }
 
   pvalues << pval;
   matrixElement->setAttributeNode(NewAttribute("values", pvalues.str()));

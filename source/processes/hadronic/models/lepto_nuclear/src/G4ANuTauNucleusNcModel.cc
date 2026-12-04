@@ -372,7 +372,7 @@ G4HadFinalState* G4ANuTauNucleusNcModel::ApplyYourself(const G4HadProjectile& aT
 
     // if( G4UniformRand() > 0.1 ) //  > 0.9999 ) // > 0.0001 ) //
     {
-      ClusterDecay(lvX, qB);
+      if (!ClusterDecay(lvX, qB)) return NoInteraction(aTrack);
     }
     return &theParticleChange;
   }
@@ -433,22 +433,17 @@ G4HadFinalState* G4ANuTauNucleusNcModel::ApplyYourself(const G4HadProjectile& aT
     }
     G4double eTh = fMr + 0.5 * (fMr * fMr - mX * mX) / rM;
 
-    if (eX <= eTh)  // vmg, very rarely out of kinematics
+    if (eX <= eTh)  // out of kinematics
     {
-      theParticleChange.SetEnergyChange(energy);
-      theParticleChange.SetMomentumChange(aTrack.Get4Momentum().vect().unit());
-      return &theParticleChange;
+      return NoInteraction(aTrack);
     }
     FinalBarion(lvX, 0, fPDGencoding);  // p(n)+deexcited recoil
   }
   else  // if ( eX < 9500000.*GeV ) // < 25.*GeV) //  < 95.*GeV ) // < 2.5*GeV ) //cluster decay
   {
-    if (fProton && pName == "nu_tau")
-      qB = 1;
-    else if (!fProton && pName == "nu_tau")
-      qB = 0;
+    qB = fProton ? 1 : 0;
 
-    ClusterDecay(lvX, qB);
+    if (!ClusterDecay(lvX, qB)) return NoInteraction(aTrack);
   }
   return &theParticleChange;
 }

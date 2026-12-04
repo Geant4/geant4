@@ -130,43 +130,37 @@ G4double G4UTorus::GetCosEndPhi() const
 
 void G4UTorus::SetRmin(G4double arg)
 {
-  Base_t::SetRMin(arg);
-  fRebuildPolyhedron = true;
+  SetAllParameters(arg, GetRmax(), GetRtor(), GetSPhi(), GetDPhi());
 }
 
 void G4UTorus::SetRmax(G4double arg)
 {
-  Base_t::SetRMax(arg);
-  fRebuildPolyhedron = true;
+  SetAllParameters(GetRmin(), arg, GetRtor(), GetSPhi(), GetDPhi());
 }
 
 void G4UTorus::SetRtor(G4double arg)
 {
-  Base_t::SetRTor(arg);
-  fRebuildPolyhedron = true;
+  SetAllParameters(GetRmin(), GetRmax(), arg, GetSPhi(), GetDPhi());
 }
 
 void G4UTorus::SetSPhi(G4double arg)
 {
-  Base_t::SetSPhi(arg);
-  fRebuildPolyhedron = true;
+  SetAllParameters(GetRmin(), GetRmax(), GetRtor(), arg, GetDPhi());
 }
 
 void G4UTorus::SetDPhi(G4double arg)
 {
-  Base_t::SetDPhi(arg);
-  fRebuildPolyhedron = true;
+  SetAllParameters(GetRmin(), GetRmax(), GetRtor(), GetSPhi(), arg);
 }
 
 void G4UTorus::SetAllParameters(G4double arg1, G4double arg2, G4double arg3, G4double arg4,
                                 G4double arg5)
 {
-  SetRmin(arg1);
-  SetRmax(arg2);
-  SetRtor(arg3);
-  SetSPhi(arg4);
-  SetDPhi(arg5);
-  fRebuildPolyhedron = true;
+  // VecGeom's individual setters do not rebuild all derived Torus state
+  // (notably the phi wedge, bounding tube and bounding box).  Constructing
+  // and assigning a complete solid keeps parameterised instances coherent.
+  G4UTorus updated(GetName(), arg1, arg2, arg3, arg4, arg5);
+  *this = updated;
 }
 
 ////////////////////////////////////////////////////////////////////////

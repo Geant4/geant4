@@ -34,12 +34,12 @@
 #ifndef G4PARTICLEHPFINALSTATE_HH
 #define G4PARTICLEHPFINALSTATE_HH
 
-#include "G4Cache.hh"
 #include "G4HadFinalState.hh"
 #include "G4HadProjectile.hh"
 #include "G4IonTable.hh"
 #include "G4Material.hh"
 #include "G4Neutron.hh"
+#include "G4ParticleHPCache.hh"
 #include "G4ParticleHPManager.hh"
 #include "G4ParticleHPNames.hh"
 #include "G4ParticleHPVector.hh"
@@ -136,7 +136,7 @@ class G4ParticleHPFinalState
     G4bool hasAnyData{true};
     G4ParticleHPNames theNames;
 
-    G4Cache<G4HadFinalState*> theResult;
+    G4ParticleHPCache<G4HadFinalState*> theResult;
 };
 
 #endif

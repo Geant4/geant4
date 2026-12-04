@@ -38,8 +38,8 @@
 ////////////////////////////////////////////////////////////////////////
 //
 
-#ifndef TargetSD_h
-#define TargetSD_h 1
+#ifndef TARGETSD_H
+#define TARGETSD_H
 
 #include "G4VSensitiveDetector.hh"
 #include "globals.hh"

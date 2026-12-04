@@ -40,47 +40,47 @@
 /// \brief Implementation of the CaTS::StackingAction class
 
 // Geant4 headers
-#include "G4ParticleDefinition.hh"
-#include "G4Track.hh"
-#include "G4ios.hh"
-#include "G4VProcess.hh"
 #include "G4ClassificationOfNewTrack.hh"
 #include "G4GenericMessenger.hh"
+#include "G4ParticleDefinition.hh"
+#include "G4Track.hh"
+#include "G4VProcess.hh"
+#include "G4ios.hh"
 // project headers
 #include "StackingAction.hh"
 
-StackingAction::StackingAction()
-  : G4UserStackingAction()
+StackingAction::StackingAction() : G4UserStackingAction()
 {
   DefineCommands();
 }
 
-StackingAction::~StackingAction() { delete fMessenger; }
-G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(
-  const G4Track* aTrack)
+StackingAction::~StackingAction()
+{
+  delete fMessenger;
+}
+G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* aTrack)
 {
   G4ClassificationOfNewTrack classification = fWaiting;
-  if(aTrack->GetParentID() == 0)
-    return classification;
-  if(aTrack->GetDefinition()->GetParticleName() == "pi0")
+  if (aTrack->GetParentID() == 0) return classification;
+  if (aTrack->GetDefinition()->GetParticleName() == "pi0")
   {
-    if(fkillPi0)
+    if (fkillPi0)
     {
       classification = fKill;
     }
   }
-  if(aTrack->GetDefinition()->GetParticleName() == "eta")
+  if (aTrack->GetDefinition()->GetParticleName() == "eta")
   {
-    if(fkilleta)
+    if (fkilleta)
     {
       classification = fKill;
     }
   }
-  if(aTrack->GetDefinition()->GetParticleName() == "gamma")
+  if (aTrack->GetDefinition()->GetParticleName() == "gamma")
   {
-    if(aTrack->GetCreatorProcess()->GetProcessName() == "nCapture")
+    if (aTrack->GetCreatorProcess()->GetProcessName() == "nCapture")
     {
-      if(fkillGammafromnCapture)
+      if (fkillGammafromnCapture)
       {
         classification = fKill;
       }
@@ -95,15 +95,13 @@ void StackingAction::Print()
   G4cout << " StackingAction configuration:      " << G4endl;
   G4cout << " Kill Pi0s :                        " << fkillPi0 << G4endl;
   G4cout << " Kill etas :                        " << fkilleta << G4endl;
-  G4cout << " Kill Gammas from neutron Capture:  " << fkillGammafromnCapture
-         << G4endl;
+  G4cout << " Kill Gammas from neutron Capture:  " << fkillGammafromnCapture << G4endl;
   G4cout << "===================================================" << G4endl;
 }
 
 void StackingAction::DefineCommands()
 {
-  fMessenger       = new G4GenericMessenger(this, "/CaTS/StackingAction/",
-                                      "select particles to kill");
+  fMessenger = new G4GenericMessenger(this, "/CaTS/StackingAction/", "select particles to kill");
   auto& killPi0Cmd = fMessenger->DeclareProperty("killPi0", fkillPi0);
   killPi0Cmd.SetGuidance("kill Pi0 (true/false)");
   killPi0Cmd.SetStates(G4State_PreInit, G4State_Init, G4State_Idle);
@@ -112,11 +110,10 @@ void StackingAction::DefineCommands()
   killetaCmd.SetGuidance("kill eta (true/false)");
   killetaCmd.SetStates(G4State_PreInit, G4State_Init, G4State_Idle);
   killetaCmd.SetDefaultValue("false");
-  auto& killGammafromnCaptureCmd = fMessenger->DeclareProperty(
-    "killGammafromnCapture", fkillGammafromnCapture);
+  auto& killGammafromnCaptureCmd =
+    fMessenger->DeclareProperty("killGammafromnCapture", fkillGammafromnCapture);
   killGammafromnCaptureCmd.SetGuidance("kill GammafromnCapture (true/false)");
-  killGammafromnCaptureCmd.SetStates(G4State_PreInit, G4State_Init,
-                                     G4State_Idle);
+  killGammafromnCaptureCmd.SetStates(G4State_PreInit, G4State_Init, G4State_Idle);
   killGammafromnCaptureCmd.SetDefaultValue("false");
   fMessenger->DeclareMethod("Print", &StackingAction::Print)
     .SetGuidance("Print StackingAction configuration")

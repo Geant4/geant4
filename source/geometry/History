@@ -6,6 +6,10 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-07-24 John Apostolakis (geometry-V11-04-03)
+- Integrates geommng-V11-04-11 geomvol-V11-04-02 geomdiv-V11-04-00 geomnav-V11-04-07:
+  Per-instance runtime mutable/shared split of G4LogicalVolume data.
+
 ## 2026-06-19 Ben Morgan (geometry-V11-04-02)
 - Apply clang-format to all C++ files.
 

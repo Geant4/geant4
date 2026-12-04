@@ -70,24 +70,26 @@ using vecgeom::Provenance;
 void G4VecGeomLogger(Provenance prov, LogLevel lev, std::string str)
 {
   std::ostringstream where;
-  if (!prov.file.empty()) {
+  if (!prov.file.empty())
+  {
     // Only print out the last path component of the originating file
     auto pos = prov.file.rfind('/') + 1;
     where << prov.file.substr(pos);
   }
-  if (prov.line != 0) {
+  if (prov.line != 0)
+  {
     where << ':' << prov.line;
   }
 
-  if (lev < LogLevel::warning) {
-    G4cout << "VecGeom: " << where.str() << ": " << vecgeom::to_cstring(lev)
-           << ": " << str << std::endl;
+  if (lev < LogLevel::warning)
+  {
+    G4cout << "VecGeom: " << where.str() << ": " << vecgeom::to_cstring(lev) << ": " << str
+           << std::endl;
     return;
   }
 
   G4Exception(where.str().c_str(), "VecGeom",
-              lev == LogLevel::warning ? JustWarning : FatalException,
-              str.c_str());
+              lev == LogLevel::warning ? JustWarning : FatalException, str.c_str());
 }
 }  // namespace
 #endif
@@ -118,7 +120,8 @@ VG01DetectorConstruction::VG01DetectorConstruction()
 VG01DetectorConstruction::~VG01DetectorConstruction()
 {
   delete fDetectorMessenger;
-  if (fUniformMagField) {
+  if (fUniformMagField)
+  {
     delete fUniformMagField;
   }
 }
@@ -128,8 +131,7 @@ VG01DetectorConstruction::~VG01DetectorConstruction()
 G4VPhysicalVolume* VG01DetectorConstruction::Construct()
 {
   //  parser.SetOverlapCheck(true);
-  G4TransportationManager* trMgr =
-    G4TransportationManager::GetTransportationManager();
+  G4TransportationManager* trMgr = G4TransportationManager::GetTransportationManager();
   assert(trMgr);
 
   fParser.Read(fGDMLFileName, false);
@@ -147,16 +149,18 @@ G4VPhysicalVolume* VG01DetectorConstruction::Construct()
 
   fFieldMgr = trMgr->GetFieldManager();
   fWorld->GetLogicalVolume()->SetVisAttributes(G4VisAttributes::GetInvisible());
-  if (fWorld == nullptr) {
+  if (fWorld == nullptr)
+  {
     G4ExceptionDescription ed;
     ed << "World volume not set properly check your setup selection criteria"
        << "or GDML input!" << G4endl;
-    G4Exception("VG01DetectorConstruction::Construct()",
-                "G4VecGeomNavExtExample_0001", FatalException, ed);
+    G4Exception("VG01DetectorConstruction::Construct()", "G4VecGeomNavExtExample_0001",
+                FatalException, ed);
   }
   CreateMagFieldAndIntegrator();
 
-  if (fUseVecGeom) {
+  if (fUseVecGeom)
+  {
     // This is converting the geometry to VecGeom and implicitely also setting
     // the navigator; We should pull this out really
     G4VecGeomConverter::Instance().SetVerbose(1);
@@ -172,19 +176,19 @@ void VG01DetectorConstruction::CreateMagFieldAndIntegrator()
 {
   delete fUniformMagField;
 
-  if (std::abs(fglobFieldValue) > 0.0) {
+  if (std::abs(fglobFieldValue) > 0.0)
+  {
     // Apply a global uniform magnetic field along the Z axis.
     // Note:  only when the magnetic field (pointer) is NOT zero,
     //        does the Geant4 transportion in field get activated.
-    fUniformMagField = new G4UniformMagField(G4ThreeVector(0.0, 0.0,
-                                             fglobFieldValue));
+    fUniformMagField = new G4UniformMagField(G4ThreeVector(0.0, 0.0, fglobFieldValue));
     fFieldMgr->SetDetectorField(fUniformMagField);
     fFieldMgr->CreateChordFinder(fUniformMagField);
-    G4cout << G4endl
-           << " *** SETTING MAGNETIC FIELD in Z direction : fieldValue = "
+    G4cout << G4endl << " *** SETTING MAGNETIC FIELD in Z direction : fieldValue = "
            << fglobFieldValue / tesla << " tesla *** " << G4endl << G4endl;
   }
-  else {
+  else
+  {
     fFieldMgr->SetDetectorField(nullptr);
     G4cout << G4endl << " *** NO MAGNETIC FIELD SET  *** " << G4endl << G4endl;
   }

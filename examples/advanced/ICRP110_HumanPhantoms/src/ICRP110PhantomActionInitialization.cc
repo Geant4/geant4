@@ -27,19 +27,18 @@
 // S.Guatelli, M. Large and A. Malaroda, University of Wollongong
 //
 #include "ICRP110PhantomActionInitialization.hh"
+
 #include "ICRP110PhantomPrimaryGeneratorAction.hh"
 
-ICRP110PhantomActionInitialization::ICRP110PhantomActionInitialization():
-G4VUserActionInitialization()
+ICRP110PhantomActionInitialization::ICRP110PhantomActionInitialization()
+  : G4VUserActionInitialization()
 {}
 
-ICRP110PhantomActionInitialization::~ICRP110PhantomActionInitialization()
-{}
+ICRP110PhantomActionInitialization::~ICRP110PhantomActionInitialization() {}
 
-void ICRP110PhantomActionInitialization::BuildForMaster() const
-{}
+void ICRP110PhantomActionInitialization::BuildForMaster() const {}
 
 void ICRP110PhantomActionInitialization::Build() const
-{   
-SetUserAction(new ICRP110PhantomPrimaryGeneratorAction);
-}  
+{
+  SetUserAction(new ICRP110PhantomPrimaryGeneratorAction);
+}

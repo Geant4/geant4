@@ -75,7 +75,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   G4double rz = 1 * m;
   G4double myRadius = 0;
 
-  do {
+  do
+  {
     rx = (2 * G4UniformRand() - 1) * (radius + thickness) * 1.01;
     ry = (2 * G4UniformRand() - 1) * (radius + thickness) * 1.01;
     rz = (2 * G4UniformRand() - 1) * (radius + thickness) * 1.01;
@@ -92,7 +93,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
 G4bool PrimaryGeneratorAction::Notify(G4ApplicationState requestedState)
 {
-  if (requestedState == G4State_Idle) {
+  if (requestedState == G4State_Idle)
+  {
     if (fParticleGun != 0) return true;
 
     fParticleGun = new G4ParticleGun(1);

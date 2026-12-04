@@ -26,8 +26,8 @@
 #ifndef DETECTORCONSTRUCTION2_HH
 #define DETECTORCONSTRUCTION2_HH
 
-#include "G4Types.hh"
 #include "G4String.hh"
+#include "G4Types.hh"
 
 #include <utility>
 #include <vector>
@@ -36,7 +36,7 @@
 /// @param[out] aDzMap List of element names and air gap to be placed in front
 /// of the element
 /// @param[out] aViewpoint Targer point to be set in the visualisation
-void DetectorConstruction2(std::vector<std::pair<G4String, G4double>> &aDzMap,
-                         G4double &aViewpoint);
+void DetectorConstruction2(std::vector<std::pair<G4String, G4double>>& aDzMap,
+                           G4double& aViewpoint);
 
 #endif /* DETECTORCONSTRUCTION2_HH */

@@ -37,41 +37,37 @@
 // * Organisation:      ESA/ESTEC, Noordwijk, THe Netherlands           *
 // *                                                                    *
 // **********************************************************************
-// 
+//
 // CHANGE HISTORY
 // --------------
 //
 // 06.11.2000 R.Nartallo
 // - First implementation of xray_telescope Physics list
 // - Based on Chandra and XMM models
-// 
+//
 //
 // **********************************************************************
 
-#include "G4Step.hh"
-#include "G4VParticleChange.hh"
-#include "G4EnergyLossTables.hh"
-
 #include "XrayTelStepCut.hh"
 
+#include "G4EnergyLossTables.hh"
+#include "G4Step.hh"
+#include "G4VParticleChange.hh"
+
 XrayTelStepCut::XrayTelStepCut(const G4String& aName)
-  : G4VDiscreteProcess(aName),MaxChargedStep(DBL_MAX)
+  : G4VDiscreteProcess(aName), MaxChargedStep(DBL_MAX)
 {
-  if (verboseLevel>0) {
-    G4cout << GetProcessName() << " is created "<< G4endl;
+  if (verboseLevel > 0)
+  {
+    G4cout << GetProcessName() << " is created " << G4endl;
   }
 }
 
-XrayTelStepCut::~XrayTelStepCut()
-{
-}
+XrayTelStepCut::~XrayTelStepCut() {}
 
-XrayTelStepCut::XrayTelStepCut(XrayTelStepCut& right)
-  :G4VDiscreteProcess(right)
-{}
+XrayTelStepCut::XrayTelStepCut(XrayTelStepCut& right) : G4VDiscreteProcess(right) {}
 
 void XrayTelStepCut::SetMaxStep(G4double step)
 {
-  MaxChargedStep = step ;
+  MaxChargedStep = step;
 }
-

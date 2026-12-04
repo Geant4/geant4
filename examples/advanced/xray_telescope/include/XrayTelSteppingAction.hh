@@ -45,7 +45,7 @@
 // - Modified the analysis management
 //
 // 16.10.2001 R.Nartallo
-// - Clean up code to avoid 'pedantic' and 'ANSI' compiler warnings 
+// - Clean up code to avoid 'pedantic' and 'ANSI' compiler warnings
 //
 // 06.11.2000 R.Nartallo
 // - First implementation of X-ray Telescope advanced example.
@@ -54,8 +54,8 @@
 //
 // **********************************************************************
 
-#ifndef XrayTelSteppingAction_h
-#define XrayTelSteppingAction_h 1
+#ifndef XRAYTELSTEPPINGACTION_H
+#define XRAYTELSTEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 
@@ -64,15 +64,12 @@ class XrayTelRunAction;
 
 class XrayTelSteppingAction : public G4UserSteppingAction
 {
-public:
+  public:
+    XrayTelSteppingAction();
 
-  XrayTelSteppingAction();
+    virtual ~XrayTelSteppingAction();
 
-  virtual ~XrayTelSteppingAction();
-
-  virtual void UserSteppingAction(const G4Step* step);
-  
-
+    virtual void UserSteppingAction(const G4Step* step);
 };
 
 #endif

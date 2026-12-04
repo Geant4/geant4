@@ -11,7 +11,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   Make proper use of G4String in main().
 
 ## 2023-10-26 Alberto Ribon (exhadr09-V11-01-00)
-- README : documented macro hadr09.in 
+- README : documented macro hadr09.in
 
 ## 2022-11-17 Alberto Ribon (exhadr09-V11-00-01)
 - Hadr09, HadronicGenerator : extended to hypernuclei and anti-hypernuclei
@@ -33,4 +33,3 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 08-11-20 Alberto Ribon (exhadr09-V10-06-00)
 - Created this example.
-

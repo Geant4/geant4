@@ -41,7 +41,8 @@ G4mpi::commMap_t G4mpi::buildCommunicationMap(std::vector<G4mpi::rank_t>& input)
   using namespace G4mpi;
   // Check validity of input
   std::sort(input.begin(), input.end());
-  if (input.size() < 1 || input[0] != 0) {
+  if (input.size() < 1 || input[0] != 0)
+  {
     G4Exception("G4mpi::buildCommunicationMap(...)", "G4mpi001", FatalException,
                 "Empty input or cannot find rank 0 in input.");
   }
@@ -49,7 +50,8 @@ G4mpi::commMap_t G4mpi::buildCommunicationMap(std::vector<G4mpi::rank_t>& input)
   std::vector<rank_t> copy(input.size());
   std::copy(input.begin(), input.end(), copy.begin());
   copy.erase(std::unique(copy.begin(), copy.end()), copy.end());
-  if (copy != input) {
+  if (copy != input)
+  {
     G4Exception("G4mpi::buildCommunicationMap(...)", "G4mpi001", FatalException,
                 "There are duplicates in list of input ranks.");
   }
@@ -61,13 +63,15 @@ G4mpi::commMap_t G4mpi::buildCommunicationMap(std::vector<G4mpi::rank_t>& input)
   // The communication map value
   std::vector<couple_t> couples;
   // Start a loop (on cycles) that will break
-  do {
+  do
+  {
     // An helper container
     std::vector<rank_t> receiving;
     couples.clear();
     // Loop on all input until there is
     // at least a couple
-    while (input.size() > 1) {
+    while (input.size() > 1)
+    {
       // Sort input in ascending order
       std::sort(input.begin(), input.end());
       // Pop from back of the input a couple
@@ -118,11 +122,14 @@ int _testMe(int argc, char** argv)
 
   // Build the initial network of ranks
   std::vector<rank_t> ranks(worldSize);
-  for (unsigned int i = 0; i < worldSize; ++i) {
-    if (i != 2) {
+  for (unsigned int i = 0; i < worldSize; ++i)
+  {
+    if (i != 2)
+    {
       ranks.push_back(i);
     }
-    else {
+    else
+    {
       ranks.push_back(i);
       ranks.push_back(i);
     }
@@ -131,7 +138,8 @@ int _testMe(int argc, char** argv)
   ranks.erase(std::unique(ranks.begin(), ranks.end()), ranks.end());
 
   // Optimize network trafic
-  if (ranks.size() == 1) {
+  if (ranks.size() == 1)
+  {
     std::cout << "only one rank, nothing to do" << std::endl;
     return 0;
   }
@@ -139,22 +147,28 @@ int _testMe(int argc, char** argv)
   assert(ranks.size() == 1 && ranks[0] == 0);
 
   std::cout << "Communiction Map (size: " << comms.size() << "):" << std::endl;
-  for (const auto& x : comms) {
+  for (const auto& x : comms)
+  {
     std::cout << "Cycle " << x.first << ": ";
-    for (const auto& y : x.second) {
+    for (const auto& y : x.second)
+    {
       std::cout << y.first << "->" << y.second << ", ";
     }
     std::cout << std::endl;
   }
 
   std::cout << "Simulate communication pattern for rank: " << myRank << std::endl;
-  for (const auto& x : comms) {
+  for (const auto& x : comms)
+  {
     std::cout << "Cycle " << x.first << std::endl;
-    for (const auto& y : x.second) {
-      if (myRank == y.first) {
+    for (const auto& y : x.second)
+    {
+      if (myRank == y.first)
+      {
         MPI_Send(y.first, y.second);
       }
-      else if (myRank == y.second) {
+      else if (myRank == y.second)
+      {
         MPI_Receive(y.first, y.second);
       }
     }
@@ -175,16 +189,20 @@ void G4mpi::Merge(std::function<void(unsigned int)> senderF,
   std::iota(ranks.begin(), ranks.end(), 0);  //{0,1,2,3,...}
   auto comms = G4mpi::buildCommunicationMap(ranks);
   // Loop on cycles of communications
-  for (const auto& cycle : comms) {
+  for (const auto& cycle : comms)
+  {
     // Each cycle is a set of communications between ranks, it is guarantted that
     // each rank participate in one and only one communication for each cycle
-    for (const auto& pattern : cycle.second) {
+    for (const auto& pattern : cycle.second)
+    {
       // pattern is a couple: sender,receiver
-      if (myrank == pattern.first) {
+      if (myrank == pattern.first)
+      {
         // Send to destination
         senderF(pattern.second);
       }
-      else if (myrank == pattern.second) {
+      else if (myrank == pattern.second)
+      {
         // Receive from source
         receiverF(pattern.first);
       }

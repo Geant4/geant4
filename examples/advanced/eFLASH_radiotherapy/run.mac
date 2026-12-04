@@ -1,5 +1,5 @@
 #########################
-# Set of the verboses 
+# Set of the verboses
 #
 /control/verbose 1
 /tracking/verbose 0
@@ -33,7 +33,7 @@
 
 /score/mesh/boxSize 60 2 2 mm
 /score/mesh/nBin 120 1 1
-/score/mesh/translate/xyz 60 0 0 mm 
+/score/mesh/translate/xyz 60 0 0 mm
 /score/quantity/doseDeposit dose Gy
 
 /score/close
@@ -50,10 +50,9 @@
 /score/close
 
 
-/score/list  
+/score/list
 
 /run/beamOn	200000
 
 /score/dumpQuantityToFile boxMesh_1 dose dose_longitudinal.out
 /score/dumpQuantityToFile boxMesh_2 dose dose_transversal.out
-

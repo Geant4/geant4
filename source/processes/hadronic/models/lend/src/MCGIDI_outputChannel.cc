@@ -77,6 +77,7 @@ LUPI_HOST OutputChannel::OutputChannel( GIDI::OutputChannel const *a_outputChann
         }
 
         bool electronPresent = false;
+        bool electronInProductsToDo = false;
         std::size_t size = 0;
         std::set<std::size_t> productsToDo;
         for( std::size_t i1 = 0; i1 < a_outputChannel->products( ).size( ); ++i1 ) {
@@ -86,26 +87,48 @@ LUPI_HOST OutputChannel::OutputChannel( GIDI::OutputChannel const *a_outputChann
             if( electronPresent && !a_setupInfo.m_isPhotoAtomicIncoherentScattering ) continue;
             if( !electronPresent && !product->isCompleteParticle( ) && ( product->outputChannel( ) == nullptr ) ) continue;
 
-            if( ( product->outputChannel( ) != nullptr ) || a_settings.sampleNonTransportingParticles( ) || a_particles.hasParticle( product->particle( ).ID( ) ) )
+            if( ( product->outputChannel( ) != nullptr ) || a_settings.sampleNonTransportingParticles( ) || a_particles.hasParticle( product->particle( ).ID( ) ) ) {
                 productsToDo.insert( i1 );
+                if( product->particle( ).ID( ) == PoPI::IDs::electron ) electronInProductsToDo = true;
+            }
         }
         size = productsToDo.size( );
-        if( a_setupInfo.m_isPairProduction ) {
+        bool decayPositronium = a_settings.decayPositronium( );
+        if( a_setupInfo.m_isPairProduction && decayPositronium ) {
             size += 2;
             size = 2;                               // This is a kludge until the ENDL to GNDS translator is fixed.
         }
-
+        
         bool addIncoherentPhotoAtomicScatteringElectron = false;
-        if( a_setupInfo.m_isPhotoAtomicIncoherentScattering && a_particles.hasParticle( PoPI::IDs::electron ) ) {   // May need to add electron for legacy GNDS files.
-            if( !electronPresent ) {
-// FIXME: BRB 7/Nov/2024, Why is an electron added, this is incoherent atomic scattering which does not emit an electron?
-                addIncoherentPhotoAtomicScatteringElectron = true;
-                ++size;
+        bool addPairProductionElectron = false;
+        bool addPhotoelectricElectron = false;
+        bool addIncoherentDopplerPhotoAtomicScatteringElectron = false;
+
+        bool returnElectrons = a_particles.hasParticle( PoPI::IDs::electron );
+        if( returnElectrons ) {
+            // the or is because the electron isn't listed as a product in GNDS as of Jul/2025
+            if( electronPresent || a_setupInfo.m_isPhotoAtomicIncoherentScattering ) {
+                if( a_setupInfo.m_isPhotoAtomicIncoherentScattering ) {
+                    if( !electronInProductsToDo ) {
+                        addIncoherentPhotoAtomicScatteringElectron = true;
+                        ++size;
+                    }
+                } else if (a_setupInfo.m_isPhotoAtomicIncoherentDopplerScattering) {
+                    addIncoherentDopplerPhotoAtomicScatteringElectron = true;
+                    ++size;
+                } else if ( a_setupInfo.m_isPairProduction && !decayPositronium ) {
+                    addPairProductionElectron = true;
+                    size += 2;
+                } else if ( a_setupInfo.m_isPhotoelectric ) {
+                    addPhotoelectricElectron = true;
+                    ++size;
+                }
             }
         }
+
         m_products.reserve( size );
 
-        if( a_setupInfo.m_isPairProduction ) {
+        if( a_setupInfo.m_isPairProduction && decayPositronium ) {
             std::string ID( PoPI::IDs::photon );
             std::string label = ID;
 
@@ -140,12 +163,49 @@ LUPI_HOST OutputChannel::OutputChannel( GIDI::OutputChannel const *a_outputChann
             }
             m_products.push_back( new Product( product, a_setupInfo, a_settings, a_particles, m_isFission ) );
 
-            if( addIncoherentPhotoAtomicScatteringElectron && ( product->particle( ).ID( ) == PoPI::IDs::photon ) ) {
-                addIncoherentPhotoAtomicScatteringElectron = false;
+            // Legacy branch for inserting an incoherent photo-atomic scattering electron has been removed
+            // as redundant (see notes by northroj 17/Jul/2025).
+        }
 
-                Product *product2 = new Product( a_setupInfo.m_pops, PoPI::IDs::electron, PoPI::IDs::electron );
+        std::string electronID( PoPI::IDs::electron );
+        std::string electronLabel = electronID;
+
+        std::string positronID( PoPI::IDs::electron + PoPI::IDs::anti );
+        std::string positronLabel = positronID;
+        
+        if( a_setupInfo.m_isPhotoAtomicIncoherentScattering ) {
+            if( addIncoherentPhotoAtomicScatteringElectron ) {
+                Product *product2 = new Product( a_setupInfo.m_popsUser, electronID, electronLabel );
                 product2->setMultiplicity( new Functions::Constant1d( a_setupInfo.m_domainMin, a_setupInfo.m_domainMax, 1.0, 0.0 ) );
                 product2->distribution( new Distributions::IncoherentPhotoAtomicScatteringElectron( a_setupInfo ) );
+                m_products.push_back( product2 );
+            }
+        } else if( a_setupInfo.m_isPhotoAtomicIncoherentDopplerScattering ) {
+            if( addIncoherentDopplerPhotoAtomicScatteringElectron ) {
+                Product *product2 = new Product( a_setupInfo.m_popsUser, electronID, electronLabel );
+                product2->setMultiplicity( new Functions::Constant1d( a_setupInfo.m_domainMin, a_setupInfo.m_domainMax, 1.0, 0.0 ) );
+                product2->distribution( new Distributions::IncoherentBoundToFreePhotoAtomicScatteringElectron( a_setupInfo ) );
+                m_products.push_back( product2 );
+            }
+        } else if( a_setupInfo.m_isPairProduction ) {
+            if( addPairProductionElectron ) {
+                Product *product2 = new Product( a_setupInfo.m_popsUser, electronID, electronLabel );
+                product2->setMultiplicity( new Functions::Constant1d( a_setupInfo.m_domainMin, a_setupInfo.m_domainMax, 1.0, 0.0 ) );
+                product2->distribution( new Distributions::PairProductionElectron( a_setupInfo ) );
+                product2->setTwoBodyOrder( TwoBodyOrder::firstParticle );
+                m_products.push_back( product2 );
+
+                Product *product3 = new Product( a_setupInfo.m_popsUser, positronID, positronLabel );
+                product3->setMultiplicity( new Functions::Constant1d( a_setupInfo.m_domainMin, a_setupInfo.m_domainMax, 1.0, 0.0 ) );
+                product3->distribution( new Distributions::PairProductionElectron( a_setupInfo ) );
+                product3->setTwoBodyOrder( TwoBodyOrder::secondParticle );
+                m_products.push_back( product3 );
+            }
+        } else if( electronPresent ) { //photoelectric
+            if( addPhotoelectricElectron ) {
+                Product *product2 = new Product( a_setupInfo.m_popsUser, electronID, electronLabel );
+                product2->setMultiplicity( new Functions::Constant1d( a_setupInfo.m_domainMin, a_setupInfo.m_domainMax, 1.0, 0.0 ) );
+                product2->distribution( new Distributions::PhotoelectricElectron( a_setupInfo ) );
                 m_products.push_back( product2 );
             }
         }

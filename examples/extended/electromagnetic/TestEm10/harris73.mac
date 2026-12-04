@@ -1,5 +1,5 @@
 #
-# Macro file 'salice.mac' for the initialization phase of "TestEm10.cc"       
+# Macro file 'salice.mac' for the initialization phase of "TestEm10.cc"
 # with NIM 107 (1973) 413-422 (fig. 3b) setup
 #
 /control/verbose 2
@@ -18,7 +18,7 @@
 #
 #
 # Change and choice of experimental setups. Can be
-# simpleALICE., 
+# simpleALICE.,
 #
 #
 /XTRdetector/setup harris73
@@ -41,8 +41,8 @@
 #/emphyslist/setXTRModel  regM
 #/emphyslist/setXTRModel  regR
 #
-#/emphyslist/eMinEnergy 100.  
-#/emphyslist/gMinEnergy 100.  
+#/emphyslist/eMinEnergy 100.
+#/emphyslist/gMinEnergy 100.
 #
 #
 /run/particle/applyCuts
@@ -52,15 +52,15 @@
 # set cuts
 #
 /run/setCut 1.
-/run/setCutForRegion Radiator 1.
-/run/setCutForRegion Absorber 1.
+/run/setCutForRegion XTRradiator 1.
+/run/setCutForRegion XTRdEdxDetector 1.
 #
 #/hits/verbose 1
 #
 #/XTRdetector/update
 #
 #Innactivate some processes: msc eIoni eBrem RegularXTRadiator
-#                            hIoni 
+#                            hIoni
 #
 # (switch off dEdx and msc always together!)
 #
@@ -95,13 +95,3 @@
 /run/printProgress 1000
 /run/beamOn 20000
 #
-
-
-
-
-
-
-
-
-
-

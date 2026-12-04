@@ -26,14 +26,14 @@
 // Code developed by:
 // S.Guatelli, Matthew Large and A. Malaroda, University of Wollongong
 //
-#ifndef ICRP110PhantomActionInitialization_h
-#define ICRP110PhantomActionInitialization_h 1
+#ifndef ICRP110PHANTOMACTIONINITIALIZATION_H
+#define ICRP110PHANTOMACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
 class G4GeneralParticleSource;
 
-class ICRP110PhantomActionInitialization: public G4VUserActionInitialization
+class ICRP110PhantomActionInitialization : public G4VUserActionInitialization
 {
   public:
     explicit ICRP110PhantomActionInitialization();
@@ -43,5 +43,3 @@ class ICRP110PhantomActionInitialization: public G4VUserActionInitialization
     virtual void Build() const;
 };
 #endif
-
-    

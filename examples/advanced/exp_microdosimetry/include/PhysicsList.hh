@@ -28,57 +28,55 @@
 //
 // Code based on the hadrontherapy advanced example
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 
-#include "G4VModularPhysicsList.hh"
 #include "G4EmConfigurator.hh"
+#include "G4VModularPhysicsList.hh"
 #include "globals.hh"
 
 class G4VPhysicsConstructor;
 class HadrontherapyStepMax;
 class PhysicsListMessenger;
 
-class PhysicsList: public G4VModularPhysicsList
+class PhysicsList : public G4VModularPhysicsList
 {
-public:
+  public:
+    PhysicsList();
+    virtual ~PhysicsList();
 
-  PhysicsList();
-  virtual ~PhysicsList();
+    void ConstructParticle();
 
-  void ConstructParticle();
+    void SetCutForGamma(G4double);
+    void SetCutForElectron(G4double);
+    void SetCutForPositron(G4double);
 
-  void SetCutForGamma(G4double);
-  void SetCutForElectron(G4double);
-  void SetCutForPositron(G4double);
+    void AddPhysicsList(const G4String& name);
+    void ConstructProcess();
 
-  void AddPhysicsList(const G4String& name);
-  void ConstructProcess();
+    void AddStepMax();  // At the moment this is not used
 
-  void AddStepMax();// At the moment this is not used
-  
-  void AddPackage(const G4String& name);
+    void AddPackage(const G4String& name);
 
-private:
+  private:
+    G4EmConfigurator em_config;
 
-  G4EmConfigurator em_config;
+    G4double cutForGamma;
+    G4double cutForElectron;
+    G4double cutForPositron;
 
-  G4double cutForGamma;
-  G4double cutForElectron;
-  G4double cutForPositron;
+    G4bool helIsRegisted;
+    G4bool bicIsRegisted;
+    G4bool biciIsRegisted;
+    G4bool locIonIonInelasticIsRegistered;
+    G4bool radioactiveDecayIsRegisted;
 
-  G4bool helIsRegisted;
-  G4bool bicIsRegisted;
-  G4bool biciIsRegisted;
-  G4bool locIonIonInelasticIsRegistered;
-  G4bool radioactiveDecayIsRegisted;
+    G4String emName;
+    G4VPhysicsConstructor* emPhysicsList;
+    G4VPhysicsConstructor* decPhysicsList;
+    std::vector<G4VPhysicsConstructor*> hadronPhys;
 
-  G4String                             emName;
-  G4VPhysicsConstructor*               emPhysicsList;
-  G4VPhysicsConstructor*               decPhysicsList;
-  std::vector<G4VPhysicsConstructor*>  hadronPhys;
-
-  PhysicsListMessenger* pMessenger;
+    PhysicsListMessenger* pMessenger;
 };
 
 #endif

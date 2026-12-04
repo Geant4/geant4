@@ -124,9 +124,9 @@ re-compilation) and a re-compilation of user applications is required.
 <B>Electromagnetic and optical physics</B>
 <P> </P>
 <UL>
-<LI>EM physics (both standard and low-energy) now require 
-    the G4EMLOW data files (version 6.32 is needed).</LI> 
-<LI>Obsolete methods <TT>Get/SetModel()</TT> have been removed from 
+<LI>EM physics (both standard and low-energy) now require
+    the G4EMLOW data files (version 6.32 is needed).</LI>
+<LI>Obsolete methods <TT>Get/SetModel()</TT> have been removed from
     optical processes, requiring an update (i.e. removal of such calls) for
     those custom physics lists and physics configurations in which optical
     boundary process is
@@ -137,7 +137,7 @@ re-compilation) and a re-compilation of user applications is required.
 <B>Hadronic physics</B>
 <P> </P>
 <UL>
-<LI>Hadronic physics now require new G4SAIDDATA data files.</LI> 
+<LI>Hadronic physics now require new G4SAIDDATA data files.</LI>
 </UL>
 
 <P> </P>
@@ -175,7 +175,7 @@ Please see the corresponding details in
     and obtain exactly the same results, if the user specifies or restores
     the status of the pseudo random generator  at the beginning of the event.
     This strict event reproducibility is achieved in all physics models, with
-    two exceptions: 
+    two exceptions:
     CHIPS stopping and neutron HP. This means that event reproducibility is
     valid for the  majority of the physics lists, including FTFP_BERT,
     QGSP_BERT and QGSP_FTFP_BERT.</LI>
@@ -232,7 +232,7 @@ Please see the corresponding details in
 <LI>A new option in the nuclear de-excitation module allows
     to ignore Doppler broadening for long lived meta-stable isotopes and
     provide instead decay at rest. This new feature is activated by the
-    environment variable 
+    environment variable
   <IT>G4AddTimeLimitToPhotonEvaporation</IT>
   . If
     this environment variable is set the momentum balance of the
@@ -265,7 +265,7 @@ Please see the corresponding details in
     (deprecated) CHIPS model for handling lepton-nuclear interactions.</LI>
 <LI>Introduced Bertini model for
     nuclear capture at rest of pi-, K-, Sigma-, Xi- and Omega- in most
-    physics lists. 
+    physics lists.
     Also use Fritiof/Pre-compound model for anti-proton, anti-Sigma+
     and light anti-nucleus capture at rest in the same physics lists.
     Only LHEP- and CHIPS-based physics lists are still using the
@@ -275,7 +275,7 @@ Please see the corresponding details in
     default module. They can now be selected individually for use in physics
     lists.</LI>
 <LI>Barashenkov-Glauber-Gribov nucleon-nucleus inelastic cross sections
-    are now used in most physics lists instead of Axen-Wellisch 
+    are now used in most physics lists instead of Axen-Wellisch
     proton-nucleus and Laidlaw-Wellisch neutron-nucleus inelastic
     cross sections.</LI>
 <LI>Glauber-Gribov nucleus-nucleus inelastic cross sections are now used
@@ -337,7 +337,7 @@ Please see the corresponding details in
 <UL>
 <LI>Compared with Geant4 9.5.p02 a minor speedup of simulation of EM showers
     (2-3%) in calorimeters is expected, also about factor 2 speedup of EM
-    initialisation.</LI> 
+    initialisation.</LI>
 </UL>
 
 <B>Hadronic physics</B>
@@ -357,7 +357,7 @@ Please see the corresponding details in
 
 <H2>6. Known Run-Time Problems and Limitations</H2>
 For a complete list of outstanding run-time problems and to submit any
-problem you may find while running this version of Geant4, please refer 
+problem you may find while running this version of Geant4, please refer
 to the
 <A TARGET="ext" HREF="http://cern.ch/geant4/problemreport">Geant4 Problem
 Reporting System</A>.
@@ -457,7 +457,7 @@ please refer to the corresponding History files provided in most packages):
           times.</LI>
       <LI>Improved description of workaround for sourcing Cshell scripts
           non-interactively.</LI>
-      <LI>Fixed problem on Windows, for the case that a space appears in the 
+      <LI>Fixed problem on Windows, for the case that a space appears in the
           install prefix.</LI>
       <LI>Removed use of STATUS in error messages so all errors go to stderr
           when validating source files.</LI>
@@ -468,7 +468,7 @@ please refer to the corresponding History files provided in most packages):
           Updated the required version of CLHEP to 2.1.3.1.</LI>
       <LI>Removed obsolete files geant4-env.[c]sh.in.</LI>
       <LI>Updated references to data libraries version for 9.6.</LI>
-      </UL></LI> 
+      </UL></LI>
   <LI>GNUMake:
       <UL>
       <LI>Updated paths for X11 in X11FLAGS on Darwin targets, for porting on
@@ -476,7 +476,7 @@ please refer to the corresponding History files provided in most packages):
       <LI>Exclude "setup" and "clean_setup" targets from dependencies step.</LI>
       <LI>Replaced "photolepton_hadron" module with "lepto_nuclear".
           Removed path to hadronic INCL package.</LI>
-      </UL></LI> 
+      </UL></LI>
 </UL>
 
 <A NAME="ana-notes">
@@ -595,7 +595,7 @@ please refer to the corresponding History files provided in most packages):
         simulation: very low energy electromagnetic models for protons and
         heavy ions in Si", NIM B, vol. 287, pp. 124 - 129, 2012.</LI>
     <LI>Added new Compton model G4MUComptonModel.</LI>
-    <LI>G4LivermorePhotoElectricModel and G4LivermoreGammaConversionModel: 
+    <LI>G4LivermorePhotoElectricModel and G4LivermoreGammaConversionModel:
         migration to G4PhysicsVector and G4ElementData data structures.</LI>
     <LI>Removed obsolete Penelope v2001 models and related helper classes.</LI>
     <LI>Make a consistent use of G4Element::GetA() and GetAtomicMassAmu()
@@ -618,7 +618,7 @@ please refer to the corresponding History files provided in most packages):
         normalized values of the shell cross sections. It will be used for
         Penelope-PIXE.</LI>
     <LI>Penelope-based cross-section model for electron PIXE registered in
-        G4UAtomicDeexcitation. Added warning messages to Penelope models to 
+        G4UAtomicDeexcitation. Added warning messages to Penelope models to
         verify the proper activation of fluorescence.</LI>
     <LI>Updated G4PenelopeOscillatorManager to accomodate the calculation of
         PIXE cross-sections. First implementation of Penelope-specific PIXE
@@ -626,11 +626,11 @@ please refer to the corresponding History files provided in most packages):
     <LI>Corrected G4PenelopeBremsstrahlungFS to avoid anomaly in the gamma-ray
         spectrum close to the cut.</LI>
     <LI>G4RayleighScattering: build physics table above 100 keV,
-        Substituted calls to methods Model(), SetModel() with 
+        Substituted calls to methods Model(), SetModel() with
         EmModel(), SetEmModel()</LI>
     <LI>Migration to the common SampleDirection() interface in
         G4VEmAngularDistribution for Livermore and Penelope models.</LI>
-    <LI>Introduced new class G4RayleighAngularGenerator.</LI> 
+    <LI>Introduced new class G4RayleighAngularGenerator.</LI>
     <LI>G4Generator2BS: fixed sampling according to the original paper.</LI>
     <LI>G4PhotoElectricAngularGeneratorPolarized: added protection against
         possible infinite loop.</LI>
@@ -647,7 +647,7 @@ please refer to the corresponding History files provided in most packages):
 <LI><B>Muons</B>
     <UL>
     <LI>G4MuMultipleScattering: use G4UrbanMscModel95 as a default.
-        Substituted calls to methods Model(), SetModel() with 
+        Substituted calls to methods Model(), SetModel() with
         EmModel(), SetEmModel().</LI>
     <LI>G4MuBremsstrahlung, G4MuIonisation,  G4MuPairProduction: secondary
         particle type defined in constructors and not in Initialise() method,
@@ -667,27 +667,27 @@ please refer to the corresponding History files provided in most packages):
         <LI>G4CoulombScattering, G4NuclearStopping, G4eMultipleScattering,
             G4hMultipleScattering, G4ComptonScattering: substituted methods
             Model(), SetModel() with EmModel(), SetEmModel().</LI>
-        <LI>G4CoulombScattering: added method MinPrimaryEnergy() 
+        <LI>G4CoulombScattering: added method MinPrimaryEnergy()
             allowing to define
             low edge of physics table when Coulomb scattering is combined with
             multiple or single scattering;
-            modified initialisation allowing easier addition 
+            modified initialisation allowing easier addition
             of a custom model; improved list of options/flags in constructor
             to reduce size of cross-section tables; do not allow
             anymore to change polar angle limit after first initialisation;
-            fixed initialisation for the case when polar angle limit 
+            fixed initialisation for the case when polar angle limit
             is below pi.</LI>
         <LI>For all multiple scattering models:
             sampling of scattering moved from PostStep to AlongStep;
             implemented StartTracking() method allowing to ensure
-            reproducibility of simulation moved cross-section table from 
+            reproducibility of simulation moved cross-section table from
             process to model; fixed event non-reproducibility for
             the case where more than one model is configured for
             a particle for different energies; removed method GetLambda();
-            added protection to stop sample scattering if energy is below 
+            added protection to stop sample scattering if energy is below
             1 eV.</LI>
         <LI>G4hMultipleScattering: use G4UrbanMscModel95 as a default.</LI>
-        <LI>G4UrbanMscModel95: improved fix for cases of abnormal tail using 
+        <LI>G4UrbanMscModel95: improved fix for cases of abnormal tail using
             results of single scattering model for tuning (protection against
             very large angles is retained);
             added protection into GetTrueStepLength method (true length cannot
@@ -695,21 +695,21 @@ please refer to the corresponding History files provided in most packages):
         <LI>G4UrbanMscModel96: new version of the Urban model.</LI>
         <LI>G4WentzelVIModel: added "no scattering" check inside
             SampleScattering().</LI>
-        <LI>G4WentzelOKandVIxSection: revert to 9.5 version, 
+        <LI>G4WentzelOKandVIxSection: revert to 9.5 version,
             as giving better fit
             with MuScat experimental data; make special case only for Hydrogen.</LI>
         <LI>G4GoudsmitSaundersonMscModel: fixed FPE bug; fixed inconsistency -
             lateral displacement is not anymore sampled for plural scattering;
             improved method of definition of screening parameter.</LI>
-        <LI>G4ScreeningMottCrossSection, G4eSingleCoulombScatteringModel: 
-            updated version of electron scattering code based on analytical 
-            approximation of the Mott cross-section by means of Hose 
-            coefficients. Added new 
+        <LI>G4ScreeningMottCrossSection, G4eSingleCoulombScatteringModel:
+            updated version of electron scattering code based on analytical
+            approximation of the Mott cross-section by means of Hose
+            coefficients. Added new
             class G4MottCoefficients.</LI>
         </UL></LI>
     <LI>Bremsstrahlung models:
         <UL>
-        <LI>G4SeltzerBergerModel: fixed minor problem of sampling for 
+        <LI>G4SeltzerBergerModel: fixed minor problem of sampling for
             positrons;
             made internal data structure static to be used by both e+ and e-
             models providing some memory reduction; use simplified computation
@@ -756,11 +756,11 @@ please refer to the corresponding History files provided in most packages):
         secondary particle type defined in constructors and not in
         Initialise() method, this is needed for correct initialisation
             at G4_PreInit.</LI>
-    <LI>G4NuclearStopping: added check of upper energy limit and ion energy 
+    <LI>G4NuclearStopping: added check of upper energy limit and ion energy
         to speedup computations.</LI>
     <LI>G4ICRU49NuclearStoppingModel: reduced upper limit for protons from
         100 MeV to 1 MeV (for CPU performance)</LI>
-    <LI>G4XrayRayleighModel: update of cross-sections and angular 
+    <LI>G4XrayRayleighModel: update of cross-sections and angular
         distribution.</LI>
     <LI>Added deprecation warning to obsolete methods and classes.</LI>
     </UL></LI>
@@ -784,8 +784,8 @@ please refer to the corresponding History files provided in most packages):
           print process/model information for the
           same list of particles.</LI>
         <LI>G4VEnergyLossProcess, G4VMultipleScattering, G4VEmModel: added
-          implementation of StartTracking() method; moved initialisation 
-          of a new track inside this method; defined flag 'isIon' for all 
+          implementation of StartTracking() method; moved initialisation
+          of a new track inside this method; defined flag 'isIon' for all
           nucleus except deuteron, triton and
           special DNA ions (fixing event non-reproducibility for ions).</LI>
         <LI>G4VMultipleScatteringProcess, G4VMscModel: sampling scattering is
@@ -793,7 +793,7 @@ please refer to the corresponding History files provided in most packages):
       </UL>
     </LI>
     <LI>G4VMultipleScattering: removed transport cross-section table (it
-          is assigned to msc models); simplified 
+          is assigned to msc models); simplified
           AlongStepGetPhysicalInteractionLength() method; added
           protection against zero kinetic energy into PostStepDoIt();
           optimised initialisation and reduced number of checks at run time;
@@ -808,27 +808,27 @@ please refer to the corresponding History files provided in most packages):
         method; this was needed in order to  combined  different models for multiple scattering. Changed initialisation for ions.        </LI>
     <LI>G4VEmModel: added virtual method Value(), by default computing
         cross-section; added inline methods HighEnergyActivationLimit(),
-        LowEnergyActivationLimit(), ForceBuildTableFlag(), 
+        LowEnergyActivationLimit(), ForceBuildTableFlag(),
         ForceBuildTable().</LI>
     <LI>G4VMscModel: critical fix for stopping particles, based
         on ATLAS report on extremely small steps of low-energy ions.
-        Computes true path length even if multiple-scattering 
+        Computes true path length even if multiple-scattering
         model is inactive.
         Builds table for all particles except  when
         the same instance of the multiple-scattering process is shared by many different nuclei - the case when it is registered for G4GenericIon.
-        Added building of transport cross-section table and new 
+        Added building of transport cross-section table and new
         method GetTransportCrossSection() to be used at run-time; added method
         GetTransportMeanFreePath(); added GetDEDX() method.</LI>
-    <LI>G4VEmAngularDistribution added  methods 
+    <LI>G4VEmAngularDistribution added  methods
         SampleDirection() and Initialise().</LI>
-    <LI>G4EmCalculator: modified method to access a process to take into 
-        account that the same process may be used by different particle types; 
-        added new methods ActiveForParticle(), FindEnLossProcess(), 
+    <LI>G4EmCalculator: modified method to access a process to take into
+        account that the same process may be used by different particle types;
+        added new methods ActiveForParticle(), FindEnLossProcess(),
         FindDiscreteProcess() and FindMscProcess(); fixed method FindRegion();
         improved model selection for multiple-scattering processes;
         added ComputeGammaAttenuationLength() method.</LI>
     <LI>G4EmCorrections: fixed event reproducibility violation due to cashing
-        of 'IonHighOrderCorrections' with a vector depending 
+        of 'IonHighOrderCorrections' with a vector depending
         on the ion charge.</LI>
     <LI>G4VAtomDeexcitation: fixed logic of activation of de-excitation per
       region and for all geometries; updated initialization for the case
@@ -909,7 +909,7 @@ please refer to the corresponding History files provided in most packages):
 <LI>Updated CLHEP module to version 2.1.3.1:
     <UL>
     <LI>Random: use a template to get rid of the warnings in Ranlux64Engine.</LI>
-    <LI>Vector, Geometry, Random: changed names of internal variables 
+    <LI>Vector, Geometry, Random: changed names of internal variables
         to avoid shadowing of variable.</LI>
     <LI>Evaluator: fixed a problem with unary +/- and exponentials in
         Evaluator class.</LI>
@@ -990,17 +990,17 @@ please refer to the corresponding History files provided in most packages):
         call whether point is inside current volume.</LI>
     <LI>G4RegularNavigationHelper: transform it to  singleton created upon first use, instead of static
         utility class. Make vector of Step Lengths a
-        data member. Adapted G4RegularNavigation to the 
+        data member. Adapted G4RegularNavigation to the
          singleton. Fixes run-time errors on
         Windows DLLs.</LI>
-    <LI>G4ErrorPropagationNavigator: cosmetic change to improve readability 
+    <LI>G4ErrorPropagationNavigator: cosmetic change to improve readability
         of initialisation of a double.</LI>
     </UL></LI>
 <LI><B>Solids (Boolean)</B>
     <UL>
     <LI><TT>G4BooleanSolid</TT>: added <TT>'AreaRatio'</TT> data member and
         method <TT>GetAreaRatio()</TT> to store the ratio of surface areas of
-        SolidA to SolidA+SolidB. 
+        SolidA to SolidA+SolidB.
         The ratio is used in <TT>GetPointOnSurface()</TT> to better approximate
         uniform coverage of points. Uniformity cannot be guaranteed in all
         cases. One exception is when constituent solids have shared surfaces.</LI>
@@ -1098,7 +1098,7 @@ please refer to the corresponding History files provided in most packages):
         Added new method GetCoulombBarrier().</LI>
     <LI>G4GGNuclNuclCrossSection, G4GlauberGribovCrossSection: updated to get
         total and inelastic cross-sections from G4HadronNucleonXsc.</LI>
-    <LI>G4BGGNucleonInelastic, G4BGGNucleonElastic: use SAID data for 
+    <LI>G4BGGNucleonInelastic, G4BGGNucleonElastic: use SAID data for
         scattering
         off hydrogen below 1.3 GeV for neutrons and below 2 GeV for protons.
         G4BGGPionInelastic, G4BGGPionElastic: use SAID data for scattering
@@ -1133,11 +1133,11 @@ please refer to the corresponding History files provided in most packages):
 <LI><B>Management</B>
     <UL>
     <LI>Added method to address energy non-conservation; if check finds
-        violation of energy conservation, re-sample the interaction. 
+        violation of energy conservation, re-sample the interaction.
         <UL>
         <LI>Limits are set in
             G4HadronicInteraction, and may be overridden per model; LEP and HEP
-            override defaults, as these do not include the recoil nucleus in the 
+            override defaults, as these do not include the recoil nucleus in the
             final state.</LI>
         <LI>Failure of E/p conservation is signalled only if both checks,
             absolute and relative, fail. Thus violations which  either a) are
@@ -1151,7 +1151,7 @@ please refer to the corresponding History files provided in most packages):
     </LI>
     <LI>G4HadronicProcess
         <UL>
-        <LI>Moved some data members to protected to be used in 
+        <LI>Moved some data members to protected to be used in
             derived classes; removed unused code. </LI>
         <LI>Changed logic of definition of time for secondary particles
             inside method FillResults().</LI>
@@ -1185,7 +1185,7 @@ please refer to the corresponding History files provided in most packages):
         <UL>
         <LI>Moved G4InelasticInteraction class to 'low_energy' model.</LI>
         <LI>G4IsoParticleChange: moved from main 'management' module.</LI>
-        <LI>G4VIsotopeProduction: replace G4Track argument in GetIsotope() with 
+        <LI>G4VIsotopeProduction: replace G4Track argument in GetIsotope() with
             G4HadProjectile.</LI>
         <LI>G4VHighEnergyGenerator: added virtual method
             PartonStringModelDescription().</LI>
@@ -1195,7 +1195,7 @@ please refer to the corresponding History files provided in most packages):
             energy non-conservation. Current default is a deviation larger than
             150 MeV and at least 10% of the kinetic energy of the primary.
             Set default limit for energy non-conservation to 5 GeV;</LI>
-        <LI>Added G4VIntraNuclearTransportModel::Description() method, printing 
+        <LI>Added G4VIntraNuclearTransportModel::Description() method, printing
             a descriptive message before throwing a G4Exception.</LI>
         <LI>Modified G4VHighEnergyGenerator: added ModelDescripion() to interface;
             made private the copy-constructor and the =,  ==, and != operators, which are not
@@ -1378,8 +1378,8 @@ please refer to the corresponding History files provided in most packages):
 <LI><B>De-excitation</B>
     <UL>
     <LI>G4ExcitationHandler: propagate G4VPhotonEvaporation pointer to
-        G4Evaporation and do not delete it; this allows usage of the same 
-        gamma evaporation object inside G4Evaporation class and 
+        G4Evaporation and do not delete it; this allows usage of the same
+        gamma evaporation object inside G4Evaporation class and
         G4ExcitationHandler; added access methods to de-excitation components.</LI>
     <LI>G4VEvaporationFactory, G4Evaporation, G4EvaporationGEMFactory,
         G4EvaporationFactory, G4EvaporationDefaultGEMFactory: correct deletion
@@ -1391,7 +1391,7 @@ please refer to the corresponding History files provided in most packages):
         <TT>G4AddTimeLimitToPhotonEvaporation</TT>, if it is defined a time
         limit 1.e10-16 is compared with the nuclear level life time allows to
         identify and sample narrow gamma lines or use relativistic kinematics
-        which will result in Doppler broadening for other nuclear lines; this 
+        which will result in Doppler broadening for other nuclear lines; this
         option has a side effect for energy-momentum non-conservation.</LI>
     <LI>New classes G4PromptPhotonEvaporation, G4LevelManager, G4NucLevel, and
         G4LevelReader implementing new photon-evaporation model.</LI>
@@ -1573,7 +1573,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4PreCompoundModel: deal correctly with instantiation and deletion of
         G4ExcitationHandler in constructor and destructor.
         Prepared to use factory approach.</LI>
-    <LI>Added Description() method in G4PreCompoundModel printing the 
+    <LI>Added Description() method in G4PreCompoundModel printing the
         description from the Physics Reference Manual.</LI>
     </UL></LI>
 <LI><B>QMD Reaction</B>
@@ -1672,7 +1672,7 @@ please refer to the corresponding History files provided in most packages):
 <H3><I>Materials</I></H3></A>
 <UL>
 <LI>G4Element, G4Isotope, G4NistManager, G4NistMaterialBuilder,
-    G4NistElement, G4NistElementBuilder: added/reviewed methods GetA(), 
+    G4NistElement, G4NistElementBuilder: added/reviewed methods GetA(),
     GetAtomicMassAmu().</LI>
 <LI>G4Element: added construction of isotope-vector for all elements;
     if user does not create isotopes, then vector of isotopes with natural
@@ -1743,15 +1743,15 @@ please refer to the corresponding History files provided in most packages):
     <UL>
     <LI>Marked supported: FTFP_BERT_HP.</LI>
     <LI>Marked experimental: QGSP_INCLXX.</LI>
-    <LI>Marked unsupported: LHEP, LHEP_EMV, CHIPS, CHIPS_HP, QGSC_BERT, 
-        QGSC_CHIPS, QGSP_BERT_CHIPS, QGSP_BERT_NOLEP, QGSP_BERT_TRV, QGSP_QEL, 
+    <LI>Marked unsupported: LHEP, LHEP_EMV, CHIPS, CHIPS_HP, QGSC_BERT,
+        QGSC_CHIPS, QGSP_BERT_CHIPS, QGSP_BERT_NOLEP, QGSP_BERT_TRV, QGSP_QEL,
         QGSP_BERT_95, QGSP_BERT_95XS, QGSP_FTFP_BERT_95, QGSP_FTFP_BERT_95XS.</LI>
     </UL></LI>
     <LI>EM physics builders and options:
     <UL>
     <LI>In all EM builders use the same instances of the Bremsstrahlung and
         e+/e- pair production processes for each particle/antiparticle pair.
-        As a result, mu+ and mu- share one instance of each process. Pi+ 
+        As a result, mu+ and mu- share one instance of each process. Pi+
         and pi- share a different instance of each process.  The same occurs
         for K+ and K-, and for proton and antiproton.
         Expect reduction of memory required for physics tables and
@@ -1763,17 +1763,17 @@ please refer to the corresponding History files provided in most packages):
         low-energy physics configuration as best combination.
         Added "opt4" to G4PhysListFactory.</LI>
     <LI>Modified method of instantiation of multiple scattering: the same
-        process instance is used by mu+ and mu-; 
+        process instance is used by mu+ and mu-;
         Note: different instances are still used for  pi+, pi-, K+, K-, proton
         and antiprotons. Separate processes are needed to enable the different
         internal transport cross-section tables.
-        For all others particles one (extra) process instance is used and no table 
+        For all others particles one (extra) process instance is used and no table
         is built.</LI>
     <LI>Use the WentzelVI model for e+ and e- above 100 MeV in all standard
         builders for HEP use cases (Opt0, Opt1, Opt2).  This is coupled with
-        single Coulomb scattering using G4eCoulombScattering models. 
+        single Coulomb scattering using G4eCoulombScattering models.
         Below 100 MeV the G4UrbanMscModel95 model is retained.
-        This addresses the issue of unphysical large angle scatters of GeV 
+        This addresses the issue of unphysical large angle scatters of GeV
         electrons reported by Atlas.</LI>
     <LI>Substituted obsolete method SetModel() by SetEmModel().</LI>
     <LI>G4EmExtraPhysics: changed name of class G4VDMuonNuclearModel
@@ -1814,7 +1814,7 @@ please refer to the corresponding History files provided in most packages):
         collisions with INCL++.</LI>
     <LI>Reduced number of objects deleted in hadronic builders to avoid cases
         of double deletion.</LI>
-    <LI>Renamed G4IonFTFPBinaryCascadePhysics as G4IonPhysics 
+    <LI>Renamed G4IonFTFPBinaryCascadePhysics as G4IonPhysics
         (while the original G4IonPhysics has been renamed as
         G4IonLHEPPhysics).
         Migrated G4IonPhysics and G4IonBinaryCascadePhysics to use

@@ -81,7 +81,8 @@ void ExN04CalorimeterHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
 
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Transform3D trans(frot, fpos);
     G4VisAttributes attribs;
     const G4VisAttributes* pVA = fpLogV->GetVisAttributes();

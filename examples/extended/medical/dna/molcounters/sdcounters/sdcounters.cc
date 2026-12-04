@@ -59,8 +59,9 @@ int main(int argc, char** argv)
 
   auto uiRequested = ArgumentsContain(argc, argv, "-ui") || ArgumentsContain(argc, argv, "-gui");
 
-  if (argc == 1 || uiRequested) {
-    if (ArgumentsContain(argc, argv, "-gui")) // must be Qt
+  if (argc == 1 || uiRequested)
+  {
+    if (ArgumentsContain(argc, argv, "-gui"))  // must be Qt
       ui = new G4UIExecutive(argc, argv, "qt");
     else
       ui = new G4UIExecutive(argc, argv);
@@ -82,13 +83,16 @@ int main(int argc, char** argv)
 
   G4String command = "/control/execute ";
   char* fileName = FirstNonOptionArgument(argc, argv);
-  if (fileName != nullptr && fileName[0] != '\0') {
+  if (fileName != nullptr && fileName[0] != '\0')
+  {
     UImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     UImanager->ApplyCommand(command + "simple_sbs.in");
   }
-  if (ui != nullptr) {
+  if (ui != nullptr)
+  {
     ui->SessionStart();
   }
 
@@ -103,7 +107,8 @@ int main(int argc, char** argv)
 
 bool ArgumentsContain(int argc, char** argv, const char* pattern)
 {
-  for (auto i = 1; i < argc; ++i) {
+  for (auto i = 1; i < argc; ++i)
+  {
     if (strcmp(argv[i], pattern) == 0) return true;
   }
   return false;
@@ -111,7 +116,8 @@ bool ArgumentsContain(int argc, char** argv, const char* pattern)
 
 char* FirstNonOptionArgument(int argc, char** argv)
 {
-  for (auto i = 1; i < argc; ++i) {
+  for (auto i = 1; i < argc; ++i)
+  {
     if (argv[i] == nullptr || argv[i][0] == '\0') continue;
     if (argv[i][0] == '-' || argv[i][0] == '/') continue;
     return argv[i];

@@ -1,0 +1,90 @@
+#######################################################
+#
+# Sample macro file of Gorad
+#######################################################
+# Set verbosities
+#######################################################
+/control/saveHistory
+/run/verbose 2
+/control/verbose 2
+/event/verbose 0
+/tracking/verbose 0
+/process/verbose 0
+
+#######################################################
+# Set number of threads
+#######################################################
+/run/numberOfThreads 8
+
+#######################################################
+# Geometry of the simulation
+#######################################################
+/gorad/geometry/selectGDML Iodine125Source.gdml
+
+#######################################################
+# Physics of the simulation
+#######################################################
+/gorad/physics/EM Op_0
+/gorad/physics/Hadronic FTFP_BERT
+/gorad/physics/cuts/setParticleCut gamma 1.0 mm
+/gorad/physics/cuts/setParticleCut e- 1.0 mm
+/gorad/physics/cuts/setParticleCut e+ 1.0 mm
+/gorad/physics/cuts/setParticleCut proton 1.0 mm
+
+#######################################################
+# GORAD and Geant4 initialization
+#######################################################
+/gorad/initialize
+/run/eventModulo 0 1
+
+# Set a very high time threshold to allow all decays to happen
+/control/doif {GoradUseRDM} == 1 \
+  /process/had/rdm/thresholdForVeryLongDecayTime 1.0e+60 year
+
+#######################################################
+# Selection of primary particle source
+# Note: currently /gorad/source/riSource command works
+#       only for monochromatic energy
+#######################################################
+/gorad/source/riSource IodineCoat_pv gamma 35 keV
+
+#######################################################
+# Define probes and scorers
+#######################################################
+/score/create/boxMesh PhantomMesh
+/score/mesh/boxSize 0.02 0.001 0.02 m
+/score/mesh/nBin 20 1 20
+/score/quantity/cellFlux meshCellFlux0
+/score/quantity/doseDeposit meshDoseDeposit0 Gy
+/score/close
+
+/score/create/probe phaseSpaceProbe 0.001 m
+/score/probe/locate 0. 0.01 0. m
+/score/quantity/recorder volFlx
+/score/close
+
+#######################################################
+# Define histograms for batch mode
+#######################################################
+/control/doifBatch /gorad/analysis/plot -1
+/control/doifBatch /analysis/plot/setLayout 1 2
+/control/doifBatch /gorad/analysis/1D/spectrum phaseSpaceProbe volFlx
+/control/doifBatch /gorad/analysis/ntuple/recordTrack phaseSpaceProbe volFlx
+
+#######################################################
+# Setup visualization for interactive mode
+#######################################################
+/control/doifInteractive /run/beamOn 0
+/control/doifInteractive /control/execute vis.mac
+/control/doifInteractive /run/beamOn 1000
+/control/doifInteractive /score/drawProjection PhantomMesh meshDoseDeposit0
+
+#######################################################
+# Run for batch mode
+#######################################################
+/control/doifBatch /run/eventModulo 0 1
+/control/doifBatch /run/printProgress 10000
+/control/doifBatch /run/beamOn 1000000
+/control/doifBatch /score/dumpAllQuantitiesToFile PhantomMesh PhantomMesh.csv
+
+exit

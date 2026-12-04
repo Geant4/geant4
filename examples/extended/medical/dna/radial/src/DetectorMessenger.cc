@@ -39,17 +39,18 @@
 //
 
 #include "DetectorMessenger.hh"
+
 #include "DetectorConstruction.hh"
 #include "PhysicsList.hh"
 
 #include "G4UIcmdWithABool.hh"
-#include "G4UIcmdWithAString.hh"
 #include "G4UIcmdWithADoubleAndUnit.hh"
+#include "G4UIcmdWithAString.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 DetectorMessenger::DetectorMessenger(DetectorConstruction* det, PhysicsList* pl)
-:fDetector(det), fPhysList(pl)
+  : fDetector(det), fPhysList(pl)
 {
   fDetDir = new G4UIdirectory("/radial/");
   fDetDir->SetGuidance("radial commands");
@@ -72,37 +73,37 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction* det, PhysicsList* pl)
   fTrackingCutCmd->AvailableForStates(G4State_PreInit);
   fTrackingCutCmd->SetToBeBroadcasted(false);
 
-  fWorldRadiusCmd = new G4UIcmdWithADoubleAndUnit("/radial/setWorldRadius",this);
+  fWorldRadiusCmd = new G4UIcmdWithADoubleAndUnit("/radial/setWorldRadius", this);
   fWorldRadiusCmd->SetGuidance("Set size of the World");
-  fWorldRadiusCmd->SetParameterName("Size",false);
+  fWorldRadiusCmd->SetParameterName("Size", false);
   fWorldRadiusCmd->SetRange("Size>0.");
   fWorldRadiusCmd->SetUnitCategory("Length");
   fWorldRadiusCmd->AvailableForStates(G4State_PreInit);
 
-  fWorldOffsetLengthCmd = new G4UIcmdWithADoubleAndUnit("/radial/setWorldOffsetLength",this);
+  fWorldOffsetLengthCmd = new G4UIcmdWithADoubleAndUnit("/radial/setWorldOffsetLength", this);
   fWorldOffsetLengthCmd->SetGuidance("Set offset in length for the World");
-  fWorldOffsetLengthCmd->SetParameterName("Size",false);
+  fWorldOffsetLengthCmd->SetParameterName("Size", false);
   fWorldOffsetLengthCmd->SetRange("Size>=0.");
   fWorldOffsetLengthCmd->SetUnitCategory("Length");
   fWorldOffsetLengthCmd->AvailableForStates(G4State_PreInit);
 
-  fCylinderLengthCmd = new G4UIcmdWithADoubleAndUnit("/radial/setCylinderLength",this);
+  fCylinderLengthCmd = new G4UIcmdWithADoubleAndUnit("/radial/setCylinderLength", this);
   fCylinderLengthCmd->SetGuidance("Set length cylinders");
-  fCylinderLengthCmd->SetParameterName("Size",false);
+  fCylinderLengthCmd->SetParameterName("Size", false);
   fCylinderLengthCmd->SetRange("Size>0.");
   fCylinderLengthCmd->SetUnitCategory("Length");
   fCylinderLengthCmd->AvailableForStates(G4State_PreInit);
 
-  fCylinderThicknessCmd = new G4UIcmdWithADoubleAndUnit("/radial/setCylinderThickness",this);
+  fCylinderThicknessCmd = new G4UIcmdWithADoubleAndUnit("/radial/setCylinderThickness", this);
   fCylinderThicknessCmd->SetGuidance("Set thickness of cylinders");
-  fCylinderThicknessCmd->SetParameterName("Size",false);
+  fCylinderThicknessCmd->SetParameterName("Size", false);
   fCylinderThicknessCmd->SetRange("Size>0.");
   fCylinderThicknessCmd->SetUnitCategory("Length");
   fCylinderThicknessCmd->AvailableForStates(G4State_PreInit);
 
-  fCylinderMinRadiusCmd = new G4UIcmdWithADoubleAndUnit("/radial/setCylinderMinRadius",this);
+  fCylinderMinRadiusCmd = new G4UIcmdWithADoubleAndUnit("/radial/setCylinderMinRadius", this);
   fCylinderMinRadiusCmd->SetGuidance("Set minimum radius of the cylinders");
-  fCylinderMinRadiusCmd->SetParameterName("Size",false);
+  fCylinderMinRadiusCmd->SetParameterName("Size", false);
   fCylinderMinRadiusCmd->SetRange("Size>0.");
   fCylinderMinRadiusCmd->SetUnitCategory("Length");
   fCylinderMinRadiusCmd->AvailableForStates(G4State_PreInit);

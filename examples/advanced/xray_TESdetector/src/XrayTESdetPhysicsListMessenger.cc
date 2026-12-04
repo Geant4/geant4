@@ -32,17 +32,18 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "XrayTESdetPhysicsListMessenger.hh"
+
 #include "XrayTESdetPhysicsList.hh"
-#include "G4UIdirectory.hh"
-#include "G4UIcmdWithAString.hh"
+
 #include "G4UIcmdWithADoubleAndUnit.hh"
+#include "G4UIcmdWithAString.hh"
+#include "G4UIdirectory.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 XrayTESdetPhysicsListMessenger::XrayTESdetPhysicsListMessenger(XrayTESdetPhysicsList* pPhys)
-: fPhysicsList(pPhys),fPhysDir(nullptr),fListCmd(nullptr)
+  : fPhysicsList(pPhys), fPhysDir(nullptr), fListCmd(nullptr)
 {
   fPhysDir = new G4UIdirectory("/testem/phys/");
   fPhysDir->SetGuidance("physics list commands");
@@ -65,7 +66,7 @@ XrayTESdetPhysicsListMessenger::~XrayTESdetPhysicsListMessenger()
 
 void XrayTESdetPhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if(command == fListCmd)
+  if (command == fListCmd)
   {
     fPhysicsList->AddPhysicsList(newValue);
   }

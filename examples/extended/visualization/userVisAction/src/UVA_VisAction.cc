@@ -41,7 +41,8 @@
 void UVA_VisAction::Draw()
 {
   G4VVisManager* pVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVisManager) {
+  if (pVisManager)
+  {
     // A simple logo...
     G4Orb orb("my_logo_orb", 5 * cm);
     G4Box box("my_cut_box", 5 * cm, 5 * cm, 5 * cm);

@@ -27,18 +27,21 @@
 /// \brief Implementation of the EventAction class
 
 #include "EventAction.hh"
+
 #include "HistoManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void EventAction::BeginOfEventAction(const G4Event *) {
+void EventAction::BeginOfEventAction(const G4Event*)
+{
   // initialization per event
   fEnergyDeposit = 0.;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void EventAction::EndOfEventAction(const G4Event *) {
+void EventAction::EndOfEventAction(const G4Event*)
+{
   G4AnalysisManager::Instance()->FillH1(0, 0);
 }
 

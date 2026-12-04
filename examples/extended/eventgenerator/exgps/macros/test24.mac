@@ -14,7 +14,7 @@
 /gps/hist/point 0.  0
 /gps/hist/point 0.4 5
 /gps/hist/point 0.6 0
-/gps/hist/point 1.  2 
+/gps/hist/point 1.  2
 
 # angular distribution
 /gps/ang/type iso

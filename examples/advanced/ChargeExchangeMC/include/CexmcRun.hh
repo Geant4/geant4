@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,139 +44,119 @@
 #ifndef CEXMC_RUN_HH
 #define CEXMC_RUN_HH
 
-#include <map>
 #include <G4Run.hh>
+#include <map>
 
+typedef std::map<G4int, G4int> CexmcNmbOfHitsInRanges;
 
-typedef std::map< G4int, G4int >            CexmcNmbOfHitsInRanges;
+typedef CexmcNmbOfHitsInRanges::value_type CexmcNmbOfHitsInRangesData;
 
-typedef CexmcNmbOfHitsInRanges::value_type  CexmcNmbOfHitsInRangesData;
-
-
-class  CexmcRun : public G4Run
+class CexmcRun : public G4Run
 {
-    public:
-        CexmcRun();
+  public:
+    CexmcRun();
 
-    public:
-        void  IncrementNmbOfHitsSampled( G4int  index );
+  public:
+    void IncrementNmbOfHitsSampled(G4int index);
 
-        void  IncrementNmbOfHitsSampledFull( G4int  index );
+    void IncrementNmbOfHitsSampledFull(G4int index);
 
-        void  IncrementNmbOfHitsTriggeredRealRange( G4int  index );
+    void IncrementNmbOfHitsTriggeredRealRange(G4int index);
 
-        void  IncrementNmbOfHitsTriggeredRecRange( G4int  index );
+    void IncrementNmbOfHitsTriggeredRecRange(G4int index);
 
-        void  IncrementNmbOfOrphanHits( G4int  index );
+    void IncrementNmbOfOrphanHits(G4int index);
 
-        void  IncrementNmbOfFalseHitsTriggeredEDT( void );
+    void IncrementNmbOfFalseHitsTriggeredEDT(void);
 
-        void  IncrementNmbOfFalseHitsTriggeredRec( void );
+    void IncrementNmbOfFalseHitsTriggeredRec(void);
 
-        void  IncrementNmbOfSavedEvents( void );
+    void IncrementNmbOfSavedEvents(void);
 
-        void  IncrementNmbOfSavedFastEvents( void );
+    void IncrementNmbOfSavedFastEvents(void);
 
-    public:
-        const CexmcNmbOfHitsInRanges &  GetNmbOfHitsSampled( void ) const;
+  public:
+    const CexmcNmbOfHitsInRanges& GetNmbOfHitsSampled(void) const;
 
-        const CexmcNmbOfHitsInRanges &  GetNmbOfHitsSampledFull( void ) const;
+    const CexmcNmbOfHitsInRanges& GetNmbOfHitsSampledFull(void) const;
 
-        const CexmcNmbOfHitsInRanges &  GetNmbOfHitsTriggeredRealRange( void )
-                                                                        const;
+    const CexmcNmbOfHitsInRanges& GetNmbOfHitsTriggeredRealRange(void) const;
 
-        const CexmcNmbOfHitsInRanges &  GetNmbOfHitsTriggeredRecRange( void )
-                                                                        const;
+    const CexmcNmbOfHitsInRanges& GetNmbOfHitsTriggeredRecRange(void) const;
 
-        const CexmcNmbOfHitsInRanges &  GetNmbOfOrphanHits( void ) const;
+    const CexmcNmbOfHitsInRanges& GetNmbOfOrphanHits(void) const;
 
-        G4int  GetNmbOfFalseHitsTriggeredEDT( void ) const;
+    G4int GetNmbOfFalseHitsTriggeredEDT(void) const;
 
-        G4int  GetNmbOfFalseHitsTriggeredRec( void ) const;
+    G4int GetNmbOfFalseHitsTriggeredRec(void) const;
 
-        G4int  GetNmbOfSavedEvents( void ) const;
+    G4int GetNmbOfSavedEvents(void) const;
 
-        G4int  GetNmbOfSavedFastEvents( void ) const;
+    G4int GetNmbOfSavedFastEvents(void) const;
 
-    private:
-        CexmcNmbOfHitsInRanges  nmbOfHitsSampled;
+  private:
+    CexmcNmbOfHitsInRanges nmbOfHitsSampled;
 
-        CexmcNmbOfHitsInRanges  nmbOfHitsSampledFull;
+    CexmcNmbOfHitsInRanges nmbOfHitsSampledFull;
 
-        CexmcNmbOfHitsInRanges  nmbOfHitsTriggeredRealRange;
+    CexmcNmbOfHitsInRanges nmbOfHitsTriggeredRealRange;
 
-        CexmcNmbOfHitsInRanges  nmbOfHitsTriggeredRecRange;
+    CexmcNmbOfHitsInRanges nmbOfHitsTriggeredRecRange;
 
-        CexmcNmbOfHitsInRanges  nmbOfOrphanHits;
+    CexmcNmbOfHitsInRanges nmbOfOrphanHits;
 
-        G4int                   nmbOfFalseHitsTriggeredEDT;
+    G4int nmbOfFalseHitsTriggeredEDT;
 
-        G4int                   nmbOfFalseHitsTriggeredRec;
+    G4int nmbOfFalseHitsTriggeredRec;
 
-        G4int                   nmbOfSavedEvents;
+    G4int nmbOfSavedEvents;
 
-        G4int                   nmbOfSavedFastEvents;
+    G4int nmbOfSavedFastEvents;
 };
 
-
-inline const CexmcNmbOfHitsInRanges &
-                            CexmcRun::GetNmbOfHitsSampled( void ) const
+inline const CexmcNmbOfHitsInRanges& CexmcRun::GetNmbOfHitsSampled(void) const
 {
-    return nmbOfHitsSampled;
+  return nmbOfHitsSampled;
 }
 
-
-inline const CexmcNmbOfHitsInRanges &
-                            CexmcRun::GetNmbOfHitsSampledFull( void ) const
+inline const CexmcNmbOfHitsInRanges& CexmcRun::GetNmbOfHitsSampledFull(void) const
 {
-    return nmbOfHitsSampledFull;
+  return nmbOfHitsSampledFull;
 }
 
-
-inline const CexmcNmbOfHitsInRanges &
-                        CexmcRun::GetNmbOfHitsTriggeredRealRange( void ) const
+inline const CexmcNmbOfHitsInRanges& CexmcRun::GetNmbOfHitsTriggeredRealRange(void) const
 {
-    return nmbOfHitsTriggeredRealRange;
+  return nmbOfHitsTriggeredRealRange;
 }
 
-
-inline const CexmcNmbOfHitsInRanges &
-                        CexmcRun::GetNmbOfHitsTriggeredRecRange( void ) const
+inline const CexmcNmbOfHitsInRanges& CexmcRun::GetNmbOfHitsTriggeredRecRange(void) const
 {
-    return nmbOfHitsTriggeredRecRange;
+  return nmbOfHitsTriggeredRecRange;
 }
 
-
-inline const CexmcNmbOfHitsInRanges &
-                            CexmcRun::GetNmbOfOrphanHits( void ) const
+inline const CexmcNmbOfHitsInRanges& CexmcRun::GetNmbOfOrphanHits(void) const
 {
-    return nmbOfOrphanHits;
+  return nmbOfOrphanHits;
 }
 
-
-inline G4int  CexmcRun::GetNmbOfFalseHitsTriggeredEDT( void ) const
+inline G4int CexmcRun::GetNmbOfFalseHitsTriggeredEDT(void) const
 {
-    return nmbOfFalseHitsTriggeredEDT;
+  return nmbOfFalseHitsTriggeredEDT;
 }
 
-
-inline G4int  CexmcRun::GetNmbOfFalseHitsTriggeredRec( void ) const
+inline G4int CexmcRun::GetNmbOfFalseHitsTriggeredRec(void) const
 {
-    return nmbOfFalseHitsTriggeredRec;
+  return nmbOfFalseHitsTriggeredRec;
 }
 
-
-inline G4int  CexmcRun::GetNmbOfSavedEvents( void ) const
+inline G4int CexmcRun::GetNmbOfSavedEvents(void) const
 {
-    return nmbOfSavedEvents;
+  return nmbOfSavedEvents;
 }
 
-
-inline G4int  CexmcRun::GetNmbOfSavedFastEvents( void ) const
+inline G4int CexmcRun::GetNmbOfSavedFastEvents(void) const
 {
-    return nmbOfSavedFastEvents;
+  return nmbOfSavedFastEvents;
 }
-
 
 #endif
-

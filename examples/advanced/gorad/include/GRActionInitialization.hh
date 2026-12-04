@@ -25,30 +25,29 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
 //
 // ********************************************************************
-//
-// GRActionInitialization.hh  
-//   Action initialization class
 //
 // History
-//   September 8th, 2020 : first implementation
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 
-#ifndef GRActionInitialization_h
-#define GRActionInitialization_h 1
+#ifndef GRACTIONINITIALIZATION_H
+#define GRACTIONINITIALIZATION_H
 
+#include "G4Types.hh"
 #include "G4VUserActionInitialization.hh"
 
-#include "G4AnalysisManager.hh"
-#include "G4TScoreHistFiller.hh"
-#include "G4Types.hh"
-
+class G4VScoreHistFiller;
 class G4GenericMessenger;
 
 class GRActionInitialization : public G4VUserActionInitialization
@@ -61,12 +60,10 @@ class GRActionInitialization : public G4VUserActionInitialization
     virtual void Build() const;
 
   private:
-    G4GenericMessenger* generatorMsg;
+    G4GenericMessenger* generatorMsg = nullptr;
+    G4VScoreHistFiller* filler = nullptr;
     G4bool useParticleGun = false;
     G4bool useParticleSource = true;
-    G4TScoreHistFiller<G4AnalysisManager>* filler;
 };
 
 #endif
-
-    

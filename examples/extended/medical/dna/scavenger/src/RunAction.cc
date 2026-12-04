@@ -31,10 +31,10 @@
 #include "Run.hh"
 #include "ScoreSpecies.hh"
 
+#include "G4DNAChemistryManager.hh"
 #include "G4Run.hh"
 #include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
-#include "G4DNAChemistryManager.hh"
 
 namespace scavenger
 {
@@ -74,12 +74,14 @@ void RunAction::EndOfRunAction(const G4Run* run)
     G4DNAChemistryManager::GetInstanceIfExists()->EndOfRunAction(run);
 
   G4int nofEvents = run->GetNumberOfEvent();
-  if (nofEvents == 0) {
+  if (nofEvents == 0)
+  {
     return;
   }
   const Run* scavengerRun = dynamic_cast<const Run*>(run);
   G4double sumDose = scavengerRun->GetSumDose();
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     G4cout << G4endl << "--------------------End of Global Run-----------------------" << G4endl
            << "  The run has " << nofEvents << " events " << G4endl;
     auto masterScorer = dynamic_cast<ScoreSpecies*>(scavengerRun->GetPrimitiveScorer());
@@ -87,7 +89,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
            << masterScorer->GetNumberOfRecordedEvents() << G4endl;
     masterScorer->OutputAndClear();
   }
-  else {
+  else
+  {
     G4cout << G4endl << "--------------------End of Local Run------------------------" << G4endl
            << "  The run has " << nofEvents << " events" << G4endl;
   }

@@ -35,49 +35,54 @@
 //
 //
 #include "BrachyDetectorMessenger.hh"
-#include "BrachyDetectorConstruction.hh"
-#include "G4UIdirectory.hh"
-#include "G4UIcmdWithAString.hh"
 
-BrachyDetectorMessenger::BrachyDetectorMessenger(BrachyDetectorConstruction* detector): fDetector(detector)
-{ 
+#include "BrachyDetectorConstruction.hh"
+
+#include "G4UIcmdWithAString.hh"
+#include "G4UIdirectory.hh"
+
+BrachyDetectorMessenger::BrachyDetectorMessenger(BrachyDetectorConstruction* detector)
+  : fDetector(detector)
+{
   fDetectorDir = new G4UIdirectory("/phantom/");
-  fDetectorDir -> SetGuidance(" phantom control.");
-      
-  fPhantomMaterialCmd = new G4UIcmdWithAString("/phantom/selectMaterial",this);
-  fPhantomMaterialCmd -> SetGuidance("Select Material of the phantom.");
-  fPhantomMaterialCmd -> SetParameterName("choice",false);
-  fPhantomMaterialCmd -> AvailableForStates(G4State_Idle);
-  
-  fSourceCmd = new G4UIcmdWithAString("/source/switch",this);
-  fSourceCmd -> SetGuidance("Assign the selected geometry to G4RunManager."); 
-  fSourceCmd -> SetParameterName("choice",true);
-  fSourceCmd -> SetDefaultValue(" ");
-  fSourceCmd -> SetCandidates("TG186 Flexi Iodine Leipzig Oncura");
-  fSourceCmd -> AvailableForStates(G4State_PreInit,G4State_Idle); 
- }
+  fDetectorDir->SetGuidance(" phantom control.");
+
+  fPhantomMaterialCmd = new G4UIcmdWithAString("/phantom/selectMaterial", this);
+  fPhantomMaterialCmd->SetGuidance("Select Material of the phantom.");
+  fPhantomMaterialCmd->SetParameterName("choice", false);
+  fPhantomMaterialCmd->AvailableForStates(G4State_Idle);
+
+  fSourceCmd = new G4UIcmdWithAString("/source/switch", this);
+  fSourceCmd->SetGuidance("Assign the selected geometry to G4RunManager.");
+  fSourceCmd->SetParameterName("choice", true);
+  fSourceCmd->SetDefaultValue(" ");
+  fSourceCmd->SetCandidates("TG186 Flexi Iodine Leipzig Oncura");
+  fSourceCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+}
 
 BrachyDetectorMessenger::~BrachyDetectorMessenger()
 {
   delete fSourceCmd;
-  delete fPhantomMaterialCmd; 
+  delete fPhantomMaterialCmd;
   delete fDetectorDir;
 }
 
-void BrachyDetectorMessenger::SetNewValue(G4UIcommand* command,G4String newValue)
-{ 
+void BrachyDetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
   // Change the material of the phantom
-  if( command == fPhantomMaterialCmd )
-   { fDetector -> SetPhantomMaterial(newValue);}
+  if (command == fPhantomMaterialCmd)
+  {
+    fDetector->SetPhantomMaterial(newValue);
+  }
 
   // Switch the source in the phantom
-  if( command == fSourceCmd )
-   {
-    if(newValue=="Iodine" || newValue=="TG186"|| newValue=="Leipzig" || newValue== "Flexi" || newValue== "Oncura")
-     { 
-       fDetector -> SelectBrachytherapicSeed(newValue); 
-       fDetector -> SwitchBrachytherapicSeed();
-      }
-   }
+  if (command == fSourceCmd)
+  {
+    if (newValue == "Iodine" || newValue == "TG186" || newValue == "Leipzig" || newValue == "Flexi"
+        || newValue == "Oncura")
+    {
+      fDetector->SelectBrachytherapicSeed(newValue);
+      fDetector->SwitchBrachytherapicSeed();
+    }
+  }
 }
-

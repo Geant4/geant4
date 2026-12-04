@@ -27,7 +27,7 @@
 #/gun/energy 20 MeV
 #
 # step limit
-/run/setCut 0.1 mm 
+/run/setCut 0.1 mm
 /testem/stepMax 0.1 mm
 #
 #/run/printProgress 100

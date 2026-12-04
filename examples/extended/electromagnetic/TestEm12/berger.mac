@@ -2,7 +2,7 @@
 # macro for TestEm12 : Dose Point Kernel
 # Seltzer, Appl. Radiat. Isot. 42(1991) page 917
 # L. Ferrer et al. Cancer Bio. Rad. 22-1 (2007)
-# Mainegra et al. Med. Phys. 32, 685-699 (2005)       
+# Mainegra et al. Med. Phys. 32, 685-699 (2005)
 #
 /control/cout/ignoreThreadsExcept 0
 /control/verbose 2

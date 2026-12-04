@@ -85,13 +85,14 @@ class G4MTcoutDestination : public G4MulticoutDestination
 
   private:
 
-    // Reference to the default destination
-    G4coutDestination* ref_defaultOut = nullptr;
-
-    // Reference to the master destination
-    G4coutDestination* ref_masterOut = nullptr;
     G4bool masterDestinationFlag = true;
     G4bool masterDestinationFmtFlag = true;
+
+    // Keep the file destinations for the two streams independent.
+    G4MulticoutDestination* ref_fileCout = nullptr;
+    G4MulticoutDestination* ref_fileCerr = nullptr;
+    G4bool suppressCout = false;
+    G4bool suppressCerr = false;
 
     const G4int id;
     G4bool useBuffer = false;

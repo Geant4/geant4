@@ -68,7 +68,7 @@ class TimeStepAction : public G4UserTimeStepAction
      * Inform about a reaction
      */
     void UserReactionAction(const G4Track& /*trackA*/, const G4Track& /*trackB*/,
-                                    const std::vector<G4Track*>* /*products*/) override;
+                            const std::vector<G4Track*>* /*products*/) override;
 
     void EndProcessing() override { ; }
 };

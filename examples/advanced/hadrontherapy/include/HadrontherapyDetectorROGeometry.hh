@@ -26,63 +26,58 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-//The detectior is devided in voxels. 
+// The detectior is devided in voxels.
 //
 //
-#ifndef HadrontherapyDetectorROGeometry_h
-#define HadrontherapyDetectorROGeometry_h 
+#ifndef HADRONTHERAPYDETECTORROGEOMETRY_H
+#define HADRONTHERAPYDETECTORROGEOMETRY_H
 
-//#include "G4VReadOutGeometry.hh"
-#include "G4VUserParallelWorld.hh"
-#include "G4ThreeVector.hh"
+// #include "G4VReadOutGeometry.hh"
 #include "G4Box.hh"
+#include "G4ThreeVector.hh"
+#include "G4VUserParallelWorld.hh"
 
 class HadrontherapyDetectorROGeometry : public G4VUserParallelWorld
 {
-public:
-  HadrontherapyDetectorROGeometry(G4String);
-  ~HadrontherapyDetectorROGeometry();
+  public:
+    HadrontherapyDetectorROGeometry(G4String);
+    ~HadrontherapyDetectorROGeometry();
 
-  void Initialize(G4ThreeVector detectorPos,
-		  G4double detectorDimX,
-		  G4double detectorDimY,
-		  G4double detectorDimZ,
-		  G4int numberOfVoxelsX,
-		  G4int numberOfVoxelsY,
-		  G4int numberOfVoxelsZ);
+    void Initialize(G4ThreeVector detectorPos, G4double detectorDimX, G4double detectorDimY,
+                    G4double detectorDimZ, G4int numberOfVoxelsX, G4int numberOfVoxelsY,
+                    G4int numberOfVoxelsZ);
 
-  void UpdateROGeometry();
+    void UpdateROGeometry();
 
-  virtual void Construct();
-  virtual void ConstructSD();
+    virtual void Construct();
+    virtual void ConstructSD();
 
-private:  
-  //Parameters used for the construction
-  G4ThreeVector detectorToWorldPosition; 
-  G4double detectorSizeX;
-  G4double detectorSizeY; 
-  G4double detectorSizeZ;
+  private:
+    // Parameters used for the construction
+    G4ThreeVector detectorToWorldPosition;
+    G4double detectorSizeX;
+    G4double detectorSizeY;
+    G4double detectorSizeZ;
 
-  G4int numberOfVoxelsAlongX;
-  G4int numberOfVoxelsAlongY; 
-  G4int numberOfVoxelsAlongZ; 
-  
-  //Solids that are updated on-the fly
-  G4Box* RODetector;
-  G4Box* RODetectorXDivision;
-  G4Box* RODetectorYDivision;
-  G4Box* RODetectorZDivision;
+    G4int numberOfVoxelsAlongX;
+    G4int numberOfVoxelsAlongY;
+    G4int numberOfVoxelsAlongZ;
 
-  //Logical volumes used for the re-build on-the-fly
-  G4LogicalVolume* worldLogical;
-  G4LogicalVolume* RODetectorLog;
-  G4LogicalVolume* RODetectorXDivisionLog;
-  G4LogicalVolume* RODetectorYDivisionLog;
-  G4LogicalVolume* RODetectorZDivisionLog;
-  G4LogicalVolume* sensitiveLogicalVolume;
+    // Solids that are updated on-the fly
+    G4Box* RODetector;
+    G4Box* RODetectorXDivision;
+    G4Box* RODetectorYDivision;
+    G4Box* RODetectorZDivision;
 
+    // Logical volumes used for the re-build on-the-fly
+    G4LogicalVolume* worldLogical;
+    G4LogicalVolume* RODetectorLog;
+    G4LogicalVolume* RODetectorXDivisionLog;
+    G4LogicalVolume* RODetectorYDivisionLog;
+    G4LogicalVolume* RODetectorZDivisionLog;
+    G4LogicalVolume* sensitiveLogicalVolume;
 
-  G4bool isBuilt;
-  G4bool isInitialized;
+    G4bool isBuilt;
+    G4bool isInitialized;
 };
 #endif

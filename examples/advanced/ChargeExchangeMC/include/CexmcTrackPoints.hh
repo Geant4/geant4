@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,50 +44,46 @@
 #ifndef CEXMC_TRACK_POINTS_HH
 #define CEXMC_TRACK_POINTS_HH
 
-#include <G4THitsMap.hh>
 #include "CexmcPrimitiveScorer.hh"
 #include "CexmcTrackPointInfo.hh"
 
-class  G4HCofThisEvent;
-class  G4Step;
+#include <G4THitsMap.hh>
 
+class G4HCofThisEvent;
+class G4Step;
 
-typedef G4THitsMap< CexmcTrackPointInfo >  CexmcTrackPointsCollection;
+typedef G4THitsMap<CexmcTrackPointInfo> CexmcTrackPointsCollection;
 
-typedef std::map< G4int, CexmcTrackPointInfo * >
-                                           CexmcTrackPointsCollectionData;
+typedef std::map<G4int, CexmcTrackPointInfo*> CexmcTrackPointsCollectionData;
 
-
-class  CexmcTrackPoints : public CexmcPrimitiveScorer
+class CexmcTrackPoints : public CexmcPrimitiveScorer
 {
-    public:
-        explicit CexmcTrackPoints( const G4String &  name );
+  public:
+    explicit CexmcTrackPoints(const G4String& name);
 
-    public:
-        void   Initialize( G4HCofThisEvent *  hcOfThisEvent );
+  public:
+    void Initialize(G4HCofThisEvent* hcOfThisEvent);
 
-        void   EndOfEvent( G4HCofThisEvent *  hcOfThisEvent );
+    void EndOfEvent(G4HCofThisEvent* hcOfThisEvent);
 
-        void   DrawAll( void );
+    void DrawAll(void);
 
-        void   PrintAll( void );
+    void PrintAll(void);
 
-        void   clear( void );
+    void clear(void);
 
-    protected:
-        G4int   GetTrackId( G4Step *  step );
+  protected:
+    G4int GetTrackId(G4Step* step);
 
-        G4int   GetIndex( G4Step *  step );
+    G4int GetIndex(G4Step* step);
 
-        G4bool  ProcessHits( G4Step *  step, G4TouchableHistory *  tHistory );
+    G4bool ProcessHits(G4Step* step, G4TouchableHistory* tHistory);
 
-    protected:
-        CexmcTrackPointsCollection *  eventMap;
+  protected:
+    CexmcTrackPointsCollection* eventMap;
 
-    private:
-        G4int                         hcId;
+  private:
+    G4int hcId;
 };
 
-
 #endif
-

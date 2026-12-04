@@ -113,7 +113,8 @@ G4VPhysicalVolume* GB05DetectorConstruction::Construct()
 
 void GB05DetectorConstruction::ConstructSDandField()
 {
-  if (fBiasingFlag) {
+  if (fBiasingFlag)
+  {
     // -- Fetch volume for biasing:
     G4LogicalVolume* logicShield = G4LogicalVolumeStore::GetInstance()->GetVolume("shield.logical");
 

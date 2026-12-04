@@ -50,9 +50,11 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
 
   // Energy flow initialisation for primary particle
   //
-  if (track->GetTrackID() == 1) {
+  if (track->GetTrackID() == 1)
+  {
     G4int Idnow = 1;
-    if (track->GetVolume() != fDetector->GetphysiWorld()) {
+    if (track->GetVolume() != fDetector->GetphysiWorld())
+    {
       // unique identificator of layer+absorber
       const G4VTouchable* touchable = track->GetTouchable();
       G4int absorNum = touchable->GetCopyNumber();
@@ -66,7 +68,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
     /// }
 
     // flux artefact, if primary vertex is inside the calorimeter
-    for (G4int pl = 1; pl <= Idnow; ++pl) {
+    for (G4int pl = 1; pl <= Idnow; ++pl)
+    {
       run->SumEnergyFlow(pl, Eflow);
     }
   }
@@ -78,7 +81,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
 {
   // energy leakage
   G4StepStatus status = aTrack->GetStep()->GetPostStepPoint()->GetStepStatus();
-  if (status == fWorldBoundary) {
+  if (status == fWorldBoundary)
+  {
     G4int parentID = aTrack->GetParentID();
     G4int index = 0;
     if (parentID > 0) index = 1;  // primary=0, secondaries=1

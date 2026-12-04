@@ -35,7 +35,8 @@ G4bool WLSUserTrackInformation::AddStatusFlag(TrackStatus s)
 // Cannot Add Undefine or a flag that conflicts with another flag
 // Return true if the addition of flag is successful, false otherwise
 {
-  switch (s) {
+  switch (s)
+  {
     case left:
     case right:
 

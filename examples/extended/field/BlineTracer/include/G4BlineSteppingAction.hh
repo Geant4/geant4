@@ -38,8 +38,8 @@
 // Author: Laurent Desorgher (desorgher@phim.unibe.ch)
 //         Created - 2003-10-06
 // --------------------------------------------------------------------
-#ifndef G4BlineSteppingAction_h
-#define G4BlineSteppingAction_h 1
+#ifndef G4BLINESTEPPINGACTION_H
+#define G4BLINESTEPPINGACTION_H
 
 #include "G4Types.hh"
 #include "G4UserSteppingAction.hh"

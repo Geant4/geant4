@@ -37,7 +37,7 @@ List of fixes included in this public patch since the public release 10.1.p01:
       (no need to activate verbosity for each source).
       Protecting the command /gps/source/set in case of out-of-bound index.
       Addressing problem report #1744.
-    + Clean up code and removed not needed thread-local data that 
+    + Clean up code and removed not needed thread-local data that
       need to be shared for UI commands to work properly.
     + Fixes for Coverity defects.
 
@@ -258,7 +258,7 @@ List of fixes included in this public patch since the public release 10.1.p01:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.1 or 10.1.p01.
   o  Technical notes distributed for release 10.1 are also applicable and

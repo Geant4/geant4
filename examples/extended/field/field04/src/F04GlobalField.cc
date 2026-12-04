@@ -153,10 +153,13 @@ void F04GlobalField::ConstructField()
   simpleSolenoid->SetMaxStep(1.5 * mm);
   simpleSolenoid->SetMaxStep(2.5 * mm);
 
-  if (fFields) {
-    if (fFields->size() > 0) {
+  if (fFields)
+  {
+    if (fFields->size() > 0)
+    {
       FieldList::iterator i;
-      for (i = fFields->begin(); i != fFields->end(); ++i) {
+      for (i = fFields->begin(); i != fFields->end(); ++i)
+      {
         (*i)->Construct();
       }
     }
@@ -185,7 +188,8 @@ void F04GlobalField::SetStepper()
 {
   delete fStepper;
 
-  switch (fStepperType) {
+  switch (fStepperType)
+  {
     case 0:
       //      fStepper = new G4ExplicitEuler( fEquation, 8 ); // no spin tracking
       fStepper = new G4ExplicitEuler(fEquation, 12);  // with spin tracking
@@ -244,9 +248,11 @@ void F04GlobalField::GetFieldValue(const G4double* point, G4double* field) const
   // (can't use fNfp or fFp, as they may change)
   if (fFirst) ((F04GlobalField*)this)->SetupArray();  // (cast away const)
 
-  for (int i = 0; i < fNfp; ++i) {
+  for (int i = 0; i < fNfp; ++i)
+  {
     const F04ElementField* p = fFp[i];
-    if (p->IsInBoundingBox(point)) {
+    if (p->IsInBoundingBox(point))
+    {
       p->AddFieldValue(point, field);
     }
   }
@@ -256,8 +262,10 @@ void F04GlobalField::GetFieldValue(const G4double* point, G4double* field) const
 
 void F04GlobalField::Clear()
 {
-  if (fFields) {
-    if (fFields->size() > 0) {
+  if (fFields)
+  {
+    if (fFields->size() > 0)
+    {
       FieldList::iterator i;
       for (i = fFields->begin(); i != fFields->end(); ++i)
         delete *i;

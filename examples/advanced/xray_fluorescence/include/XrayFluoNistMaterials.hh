@@ -33,58 +33,53 @@
 //
 // -------------------------------------------------------------------
 
-#ifndef XrayFluoNistMaterials_hh
-#define XrayFluoNistMaterials_hh 1
+#ifndef XRAYFLUONISTMATERIALS_HH
+#define XRAYFLUONISTMATERIALS_HH
 
-#include "globals.hh"
 #include "G4Material.hh"
 #include "G4NistManager.hh"
+#include "globals.hh"
 
 class XrayFluoNistMaterials
 {
-public:
+  public:
+    ~XrayFluoNistMaterials();
 
-  ~XrayFluoNistMaterials();
-  
-  static XrayFluoNistMaterials* GetInstance();
-  
-  G4Material* GetMaterial(G4String);
+    static XrayFluoNistMaterials* GetInstance();
 
-  
-private:
-  
-  XrayFluoNistMaterials();
-  
-  void CreateMaterials();
+    G4Material* GetMaterial(G4String);
 
-private:
+  private:
+    XrayFluoNistMaterials();
 
-  static XrayFluoNistMaterials* instance;
+    void CreateMaterials();
 
-  G4NistManager*     nistMan;
+  private:
+    static XrayFluoNistMaterials* instance;
 
-  G4Material*        copper;
-  G4Material*        SiLi;
-  G4Material*        dolorite;
-  G4Material*        HPGe;
-  G4Material*        mars1;
-  G4Material*        hawaiianWD;
-  G4Material*        hawaiianRF;
-  G4Material*        anorthosite;
-  G4Material*        basalt;
-  G4Material*        gabbro;
-  G4Material*        gabbroWD;
-  G4Material*        gabbroRF;
-  G4Material*        Air;
-  G4Material*        Sci;
-  G4Material*        Vacuum;
-  G4Material*        madaBasalt;
-  G4Material*        icelandicBasalt;
-  G4Material*        icelandicWD;
-  G4Material*        icelandicRF;
-  G4Material*        GaAs;
-  G4Material*        galactic;
+    G4NistManager* nistMan;
 
+    G4Material* copper;
+    G4Material* SiLi;
+    G4Material* dolorite;
+    G4Material* HPGe;
+    G4Material* mars1;
+    G4Material* hawaiianWD;
+    G4Material* hawaiianRF;
+    G4Material* anorthosite;
+    G4Material* basalt;
+    G4Material* gabbro;
+    G4Material* gabbroWD;
+    G4Material* gabbroRF;
+    G4Material* Air;
+    G4Material* Sci;
+    G4Material* Vacuum;
+    G4Material* madaBasalt;
+    G4Material* icelandicBasalt;
+    G4Material* icelandicWD;
+    G4Material* icelandicRF;
+    G4Material* GaAs;
+    G4Material* galactic;
 };
 
 #endif

@@ -27,8 +27,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef TrackingAction_h
-#define TrackingAction_h 1
+#ifndef TRACKINGACTION_H
+#define TRACKINGACTION_H
 
 #include "G4UserTrackingAction.hh"
 #include "globals.hh"
@@ -37,18 +37,18 @@ class DetectorConstruction;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class TrackingAction : public G4UserTrackingAction {
-
-  public:  
+class TrackingAction : public G4UserTrackingAction
+{
+  public:
     TrackingAction(DetectorConstruction*);
-    
-   ~TrackingAction() {};
-   
-    void  PreUserTrackingAction(const G4Track*);   
+
+    ~TrackingAction() {};
+
+    void PreUserTrackingAction(const G4Track*);
     void PostUserTrackingAction(const G4Track*);
-    
+
   private:
-    DetectorConstruction*   detector;
+    DetectorConstruction* detector;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -32,8 +32,8 @@
 /// \file G4UrQMD1_3Interface.hh
 /// \brief Definition of the G4UrQMD1_3Interface class
 
-#ifndef G4UrQMD1_3Interface_hh
-#define G4UrQMD1_3Interface_hh
+#ifndef G4URQMD1_3INTERFACE_HH
+#define G4URQMD1_3INTERFACE_HH
 
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 //

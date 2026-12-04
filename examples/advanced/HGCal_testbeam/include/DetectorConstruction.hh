@@ -26,8 +26,8 @@
 #ifndef DETECTORCONSTRUCTION_HH
 #define DETECTORCONSTRUCTION_HH
 
-#include "G4VUserDetectorConstruction.hh"
 #include "G4Types.hh"
+#include "G4VUserDetectorConstruction.hh"
 
 #include <utility>
 #include <vector>
@@ -46,43 +46,44 @@ class HGCalTBMaterials;
  *
  */
 
-class DetectorConstruction : public G4VUserDetectorConstruction {
-public:
-  DetectorConstruction();
-  virtual ~DetectorConstruction();
+class DetectorConstruction : public G4VUserDetectorConstruction
+{
+  public:
+    DetectorConstruction();
+    virtual ~DetectorConstruction();
 
-  virtual G4VPhysicalVolume *Construct();
-  virtual void ConstructSDandField();
+    virtual G4VPhysicalVolume* Construct();
+    virtual void ConstructSDandField();
 
-private:
-  /// Define UI commands: configuration of detector (geometry setup), and
-  /// maximal step size in silicon
-  void DefineCommands();
-  /// Set detector setup configuration based on ID
-  /// @param[in] aValue ID of detector configuration
-  void SelectConfiguration(G4int aValue);
-  /// Set maximal size of step within silicon sensor
-  /// Can be changed by the UI command /HGCalTestbeam/setup/stepSilicon
-  /// @param[in] aValue Max step size
-  void SetStepSizeSilicon(G4double aValue);
-  /// Helper method placing the logical volumes from map of elements
-  void ConstructHGCal();
+  private:
+    /// Define UI commands: configuration of detector (geometry setup), and
+    /// maximal step size in silicon
+    void DefineCommands();
+    /// Set detector setup configuration based on ID
+    /// @param[in] aValue ID of detector configuration
+    void SelectConfiguration(G4int aValue);
+    /// Set maximal size of step within silicon sensor
+    /// Can be changed by the UI command /HGCalTestbeam/setup/stepSilicon
+    /// @param[in] aValue Max step size
+    void SetStepSizeSilicon(G4double aValue);
+    /// Helper method placing the logical volumes from map of elements
+    void ConstructHGCal();
 
-  /// Pointer to the logical volume of the world
-  G4LogicalVolume *fLogicWorld = nullptr;
-  /// Pointer to the messenger for UI commands
-  G4GenericMessenger *fMessenger = nullptr;
-  /// Pointer to the class that defines materials and logical volumes of all
-  /// possible elements, to be placed according to the configuration setup
-  HGCalTBMaterials *fMaterials = nullptr;
-  /// Map of elements to be placed along z axis: name and distance to the
-  /// previous element is specified
-  std::vector<std::pair<G4String, G4double>> fElementsMap;
-  /// Viewpoint for the visualisation
-  G4double fVisViewpoint = 0;
-  /// Configuration of the detector setup
-  /// Can be changed by the UI command /HGCalTestbeam/setup/configuration
-  G4int fConfiguration = 0;
+    /// Pointer to the logical volume of the world
+    G4LogicalVolume* fLogicWorld = nullptr;
+    /// Pointer to the messenger for UI commands
+    G4GenericMessenger* fMessenger = nullptr;
+    /// Pointer to the class that defines materials and logical volumes of all
+    /// possible elements, to be placed according to the configuration setup
+    HGCalTBMaterials* fMaterials = nullptr;
+    /// Map of elements to be placed along z axis: name and distance to the
+    /// previous element is specified
+    std::vector<std::pair<G4String, G4double>> fElementsMap;
+    /// Viewpoint for the visualisation
+    G4double fVisViewpoint = 0;
+    /// Configuration of the detector setup
+    /// Can be changed by the UI command /HGCalTestbeam/setup/configuration
+    G4int fConfiguration = 0;
 };
 
 #endif /* DETECTORCONSTRUCTION_HH */

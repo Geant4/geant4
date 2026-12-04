@@ -26,8 +26,8 @@
 /// \file DetectorConstruction.hh
 /// \brief Definition of the scavenger::DetectorConstruction class
 
-#ifndef SCAVENGER_DetectorConstruction_h
-#define SCAVENGER_DetectorConstruction_h 1
+#ifndef SCAVENGER_DETECTORCONSTRUCTION_H
+#define SCAVENGER_DETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 

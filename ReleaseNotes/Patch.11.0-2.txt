@@ -132,7 +132,7 @@ List of fixes included in this public patch since the public release 11.0.1:
     + models/particle_hp
       o Fixed issue for photons too high in energy generated from
         G4NDL/Capture/FSMF6 data. Addressing problem report #2468.
-      o Code cleanup in G4ParticleHPContEnergyAngular and 
+      o Code cleanup in G4ParticleHPContEnergyAngular and
         G4ParticleHPContAngularPar.
       o Fixed compilation warnings on Intel compilers for deprecated use of
         operator=() in G4ParticleHPDataPoint.
@@ -187,7 +187,7 @@ List of fixes included in this public patch since the public release 11.0.1:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 11.0 series.
   o  Technical notes distributed for release 11.0 are also applicable and

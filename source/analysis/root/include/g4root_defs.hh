@@ -31,8 +31,8 @@
 
 #include "g4hntools_defs.hh"
 
-#include "tools/rroot/ntuple"
-#include "tools/wroot/ntuple"
+#include "tools/rroot/ntuple.hh"
+#include "tools/wroot/ntuple.hh"
 
 // Root output specific types
 using G4RootNtuple = tools::wroot::ntuple;

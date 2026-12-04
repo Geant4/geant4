@@ -69,10 +69,12 @@ void Run::Reset()
 
   // initialize arrays of cumulative energy deposition
   //
-  for (G4int i = 0; i < f_nLbin; ++i) {
+  for (G4int i = 0; i < f_nLbin; ++i)
+  {
     fSumELongit[i] = fSumE2Longit[i] = fSumELongitCumul[i] = fSumE2LongitCumul[i] = 0.;
   }
-  for (G4int j = 0; j < f_nRbin; ++j) {
+  for (G4int j = 0; j < f_nRbin; ++j)
+  {
     fSumERadial[j] = fSumE2Radial[j] = fSumERadialCumul[j] = fSumE2RadialCumul[j] = 0.;
   }
   // initialize track length
@@ -84,11 +86,13 @@ void Run::Reset()
 void Run::InitializePerEvent()
 {
   // initialize arrays of energy deposit per bin
-  for (G4int i = 0; i < f_nLbin; ++i) {
+  for (G4int i = 0; i < f_nLbin; ++i)
+  {
     f_dEdL[i] = 0.;
   }
 
-  for (G4int j = 0; j < f_nRbin; ++j) {
+  for (G4int j = 0; j < f_nRbin; ++j)
+  {
     f_dEdR[j] = 0.;
   }
 
@@ -103,7 +107,8 @@ void Run::FillPerEvent()
   // accumulate statistic
   //
   G4double dLCumul = 0.;
-  for (G4int i = 0; i < f_nLbin; ++i) {
+  for (G4int i = 0; i < f_nLbin; ++i)
+  {
     fSumELongit[i] += f_dEdL[i];
     fSumE2Longit[i] += f_dEdL[i] * f_dEdL[i];
     dLCumul += f_dEdL[i];
@@ -112,7 +117,8 @@ void Run::FillPerEvent()
   }
 
   G4double dRCumul = 0.;
-  for (G4int j = 0; j < f_nRbin; j++) {
+  for (G4int j = 0; j < f_nRbin; j++)
+  {
     fSumERadial[j] += f_dEdR[j];
     fSumE2Radial[j] += f_dEdR[j] * f_dEdR[j];
     dRCumul += f_dEdR[j];
@@ -140,12 +146,14 @@ void Run::FillPerEvent()
   // profiles
   G4double norm = 100. / (Ekin + mass);
   G4double dLradl = fDet->GetdLradl();
-  for (G4int i = 0; i < f_nLbin; ++i) {
+  for (G4int i = 0; i < f_nLbin; ++i)
+  {
     G4double bin = (i + 0.5) * dLradl;
     analysisManager->FillP1(0, bin, norm * f_dEdL[i] / dLradl);
   }
   G4double dRradl = fDet->GetdRradl();
-  for (G4int j = 0; j < f_nRbin; ++j) {
+  for (G4int j = 0; j < f_nRbin; ++j)
+  {
     G4double bin = (j + 0.5) * dRradl;
     analysisManager->FillP1(1, bin, norm * f_dEdR[j] / dRradl);
   }
@@ -160,14 +168,16 @@ void Run::Merge(const G4Run* run)
   fChargedStep += localRun->fChargedStep;
   fNeutralStep += localRun->fNeutralStep;
 
-  for (G4int i = 0; i < f_nLbin; ++i) {
+  for (G4int i = 0; i < f_nLbin; ++i)
+  {
     fSumELongit[i] += localRun->fSumELongit[i];
     fSumE2Longit[i] += localRun->fSumE2Longit[i];
     fSumELongitCumul[i] += localRun->fSumELongitCumul[i];
     fSumE2LongitCumul[i] += localRun->fSumE2LongitCumul[i];
   }
 
-  for (G4int j = 0; j < f_nRbin; ++j) {
+  for (G4int j = 0; j < f_nRbin; ++j)
+  {
     fSumERadial[j] += localRun->fSumERadial[j];
     fSumE2Radial[j] += localRun->fSumE2Radial[j];
     fSumERadialCumul[j] += localRun->fSumERadialCumul[j];
@@ -207,7 +217,8 @@ void Run::EndOfRun(G4double edep, G4double rms, G4double& limit)
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
   G4int i;
-  for (i = 0; i < f_nLbin; ++i) {
+  for (i = 0; i < f_nLbin; ++i)
+  {
     MeanELongit[i] = norme * fSumELongit[i];
     rmsELongit[i] =
       norme * std::sqrt(std::abs(NbOfEvents * fSumE2Longit[i] - fSumELongit[i] * fSumELongit[i]));
@@ -231,7 +242,8 @@ void Run::EndOfRun(G4double edep, G4double rms, G4double& limit)
   MyVector MeanERadial(f_nRbin), rmsERadial(f_nRbin);
   MyVector MeanERadialCumul(f_nRbin), rmsERadialCumul(f_nRbin);
 
-  for (i = 0; i < f_nRbin; ++i) {
+  for (i = 0; i < f_nRbin; ++i)
+  {
     MeanERadial[i] = norme * fSumERadial[i];
     rmsERadial[i] =
       norme * std::sqrt(std::abs(NbOfEvents * fSumE2Radial[i] - fSumERadial[i] * fSumERadial[i]));
@@ -253,15 +265,20 @@ void Run::EndOfRun(G4double edep, G4double rms, G4double& limit)
   //
   const G4double EMoliere = 90.;
   G4double iMoliere = 0.;
-  if ((MeanERadialCumul[0] <= EMoliere) && (MeanERadialCumul[f_nRbin - 1] >= EMoliere)) {
+  if (MeanERadialCumul[f_nRbin - 1] >= EMoliere)
+  {
     G4int imin = 0;
-    while ((imin < f_nRbin - 1) && (MeanERadialCumul[imin] < EMoliere)) {
+    while ((imin < f_nRbin - 1) && (MeanERadialCumul[imin] < EMoliere))
+    {
       ++imin;
     }
 
-    G4double del = MeanERadialCumul[imin + 1] - MeanERadialCumul[imin];
-    G4double ratio = (del > 0.0) ? (EMoliere - MeanERadialCumul[imin]) / del : 0.0;
-    iMoliere = 1. + imin + ratio;
+    // Interpolate within the bin that first reaches 90%, starting at zero
+    // cumulative energy and radius when the crossing is in the first bin.
+    G4double lower = (imin > 0) ? MeanERadialCumul[imin - 1] : 0.;
+    G4double del = MeanERadialCumul[imin] - lower;
+    G4double ratio = (del > 0.) ? (EMoliere - lower) / del : 0.;
+    iMoliere = imin + ratio;
   }
 
   // track length
@@ -282,7 +299,8 @@ void Run::EndOfRun(G4double edep, G4double rms, G4double& limit)
   G4cout.setf(std::ios::fixed, std::ios::floatfield);
   G4int prec = G4cout.precision(2);
 
-  if (fVerbose) {
+  if (fVerbose)
+  {
     G4cout << "                 LOGITUDINAL PROFILE                   "
            << "      CUMULATIVE LOGITUDINAL PROFILE" << G4endl << G4endl;
 
@@ -292,7 +310,8 @@ void Run::EndOfRun(G4double edep, G4double rms, G4double& limit)
            << "           Mean      rms \n"
            << G4endl;
 
-    for (i = 0; i < f_nLbin; ++i) {
+    for (i = 0; i < f_nLbin; ++i)
+    {
       G4double inf = i * dLradl, sup = inf + dLradl;
 
       G4cout << std::setw(8) << inf << "->" << std::setw(5) << sup << " radl: " << std::setw(7)
@@ -313,7 +332,8 @@ void Run::EndOfRun(G4double edep, G4double rms, G4double& limit)
            << "           Mean      rms \n"
            << G4endl;
 
-    for (i = 0; i < f_nRbin; ++i) {
+    for (i = 0; i < f_nRbin; ++i)
+    {
       G4double inf = i * dRradl, sup = inf + dRradl;
 
       G4cout << std::setw(8) << inf << "->" << std::setw(5) << sup << " radl: " << std::setw(7)
@@ -337,7 +357,8 @@ void Run::EndOfRun(G4double edep, G4double rms, G4double& limit)
   G4cout << " neutral traklen: " << std::setw(7) << MeanNeutrTrLength << " radl +- " << std::setw(7)
          << rmsNeutrTrLength << " radl" << G4endl;
 
-  if (iMoliere > 0.) {
+  if (iMoliere > 0.)
+  {
     G4double RMoliere1 = iMoliere * fDet->GetdRradl();
     G4double RMoliere2 = iMoliere * fDet->GetdRlength();
     G4cout << "\n " << EMoliere << " % confinement: radius = " << RMoliere1 << " radl  ("
@@ -352,7 +373,8 @@ void Run::EndOfRun(G4double edep, G4double rms, G4double& limit)
   // Acceptance
 
   G4int nLbin = fDet->GetnLtot();
-  if (limit < DBL_MAX) {
+  if (limit < DBL_MAX)
+  {
     EmAcceptance acc;
     acc.BeginOfAcceptance("Total Energy in Absorber", NbOfEvents);
     G4double e = MeanELongitCumul[nLbin - 1] / 100.;

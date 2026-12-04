@@ -72,17 +72,17 @@ class SoCons:public SoShape {
 
   // The following is required:
   SO_NODE_HEADER(SoCons);
- 
+
 public:
 
   //
   //! Inside radius at -fDz
   //
-  SoSFFloat fRmin1;   
+  SoSFFloat fRmin1;
   //
   //! Inside radius at +fDz
   //
-  SoSFFloat fRmin2;   
+  SoSFFloat fRmin2;
   //
   //! Outside radius at -fDz
   //
@@ -102,7 +102,7 @@ public:
   //
   //! Delta-angle, in radians
   //
-  SoSFFloat fDPhi;             
+  SoSFFloat fDPhi;
   //
   //! An Inventor option - slightly better render, worse performance
   //
@@ -125,9 +125,9 @@ public:
   //
   //! Generate AlternateRep, required.  Generating an alternate representation
   //! must be done upon users request.  It allows an Inventor program to read
-  //! back the file without requiring *this* code to be dynamically linked. 
+  //! back the file without requiring *this* code to be dynamically linked.
   //! If the users expects that *this* code will be dynamically linked, he
-  //! need not invoke this method.  
+  //! need not invoke this method.
   //
   virtual void generateAlternateRep();
 
@@ -160,22 +160,22 @@ protected:
   //
   virtual ~SoCons();
 
-private: 
+private:
 
   //
   //! Generate Children. Used to create the hidden children. Required whenever
-  //! the node has hidden children.  
+  //! the node has hidden children.
   //
-  void generateChildren();  
+  void generateChildren();
 
   //
-  //! Used to modify hidden children when a data field is changed. Required 
-  //! whenever the class has hidden children. 
+  //! Used to modify hidden children when a data field is changed. Required
+  //! whenever the class has hidden children.
   //
   void updateChildren();
 
   //
-  //! ChildList. Required whenever the class has hidden children.  
+  //! ChildList. Required whenever the class has hidden children.
   //
   SoChildList *children;
 
@@ -185,7 +185,7 @@ private:
   void inc(double & sinPhi, double & cosPhi, double sinDeltaPhi, double cosDeltaPhi) const {
     double oldSin=sinPhi,oldCos=cosPhi;
     sinPhi = oldSin*cosDeltaPhi+oldCos*sinDeltaPhi;
-    cosPhi = oldCos*cosDeltaPhi-oldSin*sinDeltaPhi;    
+    cosPhi = oldCos*cosDeltaPhi-oldSin*sinDeltaPhi;
   }
 };
 

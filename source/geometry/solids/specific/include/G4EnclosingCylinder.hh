@@ -41,6 +41,8 @@
 
 #include "geomdefs.hh"
 
+#include <algorithm>
+
 class G4ReduciblePolygon;
 
 /**
@@ -82,6 +84,11 @@ class G4EnclosingCylinder
     G4bool ShouldMiss(const G4ThreeVector& p, const G4ThreeVector& v) const;
 
     /**
+     * Conservative radius of an enclosing sphere centred at the origin.
+     */
+    inline G4double GetMaxExtent() const;
+
+    /**
      * Fake default constructor for usage restricted to direct object
      * persistency for clients requiring preallocation of memory for
      * persistifiable objects.
@@ -91,6 +98,7 @@ class G4EnclosingCylinder
   private:
 
     G4double radius;  // radius of our cylinder
+    G4double radius2 = 0.;  // squared radius for rejection tests
     G4double zLo, zHi;  // z extent
 
     G4bool phiIsOpen;  // true if there is a phi segment
@@ -102,5 +110,12 @@ class G4EnclosingCylinder
 
     G4bool concave;  // true, if x/y cross section is concave
 };
+
+// Inline methods
+
+inline G4double G4EnclosingCylinder::GetMaxExtent() const
+{
+  return radius + std::max(std::abs(zLo), std::abs(zHi));
+}
 
 #endif

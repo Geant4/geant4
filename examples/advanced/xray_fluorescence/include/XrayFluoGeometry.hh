@@ -29,12 +29,12 @@
 //
 // History:
 // -----------
-//  22 Aug 2003  Alfonso Mantero Created 
+//  22 Aug 2003  Alfonso Mantero Created
 //
 // -------------------------------------------------------------------
 
-#ifndef XrayFluoGeometry_hh
-#define XrayFluoGeometry_hh 1
+#ifndef XRAYFLUOGEOMETRY_HH
+#define XRAYFLUOGEOMETRY_HH
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
@@ -45,53 +45,40 @@ class XrayFluoVDetectorType;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class XrayFluoGeometry: public G4VUserDetectorConstruction
+class XrayFluoGeometry : public G4VUserDetectorConstruction
 {
+  public:
+    ~XrayFluoGeometry();
 
-public:
-  
-  ~XrayFluoGeometry();
-  
-  virtual G4VPhysicalVolume* Construct()=0;
-  
-  virtual void UpdateGeometry()=0;
+    virtual G4VPhysicalVolume* Construct() = 0;
 
+    virtual void UpdateGeometry() = 0;
 
-  virtual void SetSampleMaterial(G4String)=0;
+    virtual void SetSampleMaterial(G4String) = 0;
 
-  virtual void SetDetectorType(G4String)=0;
+    virtual void SetDetectorType(G4String) = 0;
 
-  //virtual static XrayFluoDetectorConstruction* GetInstance();
+    // virtual static XrayFluoDetectorConstruction* GetInstance();
 
-  virtual void PrintApparateParameters()=0; 
+    virtual void PrintApparateParameters() = 0;
 
-  virtual XrayFluoVDetectorType* GetDetectorType()=0;
+    virtual XrayFluoVDetectorType* GetDetectorType() = 0;
 
+    virtual G4double GetWorldSizeZ() = 0;
+    virtual G4double GetWorldSizeXY() = 0;
 
-  virtual G4double GetWorldSizeZ()=0;
-  virtual G4double GetWorldSizeXY()=0;
-  
-  virtual G4Material* GetSampleMaterial()=0;
+    virtual G4Material* GetSampleMaterial() = 0;
 
-protected:
-  
-  XrayFluoGeometry();
+  protected:
+    XrayFluoGeometry();
 
-  
-// private:
-  
-//   virtual void DefineDefaultMaterials()=0;
-//   virtual G4VPhysicalVolume* ConstructApparate()=0;
+    // private:
 
-//   //calculates some quantities used to construct geometry
-//   virtual void ComputeApparateParameters()=0;
+    //   virtual void DefineDefaultMaterials()=0;
+    //   virtual G4VPhysicalVolume* ConstructApparate()=0;
 
+    //   //calculates some quantities used to construct geometry
+    //   virtual void ComputeApparateParameters()=0;
 };
 
 #endif
-
-
-
-
-
-

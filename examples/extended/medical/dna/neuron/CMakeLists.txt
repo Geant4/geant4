@@ -23,7 +23,7 @@ include(${Geant4_USE_FILE})
 #----------------------------------------------------------------------------
 # Locate sources and headers for this project
 #
-include_directories(${PROJECT_SOURCE_DIR}/include 
+include_directories(${PROJECT_SOURCE_DIR}/include
                     ${Geant4_INCLUDE_DIR})
 file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
 file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
@@ -39,7 +39,7 @@ target_link_libraries(neuron ${Geant4_LIBRARIES} )
 # build neuron. This is so that we can run the executable directly because it
 # relies on these scripts being in the current working directory.
 #
-file(GLOB MAC_FILES ${PROJECT_SOURCE_DIR}/*.mac 
+file(GLOB MAC_FILES ${PROJECT_SOURCE_DIR}/*.mac
                     ${PROJECT_SOURCE_DIR}/*.in
                     ${PROJECT_SOURCE_DIR}/*.C
                     ${PROJECT_SOURCE_DIR}/README
@@ -59,4 +59,3 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS neuron DESTINATION bin)
-

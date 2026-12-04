@@ -70,7 +70,8 @@ G4BlineTracer::~G4BlineTracer()
   delete fSteppingAction;
   delete fEventAction;
   delete fPrimaryGeneratorAction;
-  for (size_t i = 0; i < fVecEquationOfMotion.size(); i++) {
+  for (size_t i = 0; i < fVecEquationOfMotion.size(); i++)
+  {
     if (fVecEquationOfMotion[i]) delete fVecEquationOfMotion[i];
     if (fVecChordFinders[i]) delete fVecChordFinders[i];
   }
@@ -90,7 +91,8 @@ void G4BlineTracer::ComputeBlines(G4int n_of_lines)
 {
   // the first time ResetChordFinders should be called
   //
-  if (!fWas_ResetChordFinders_already_called) {
+  if (!fWas_ResetChordFinders_already_called)
+  {
     ResetChordFinders();
     fWas_ResetChordFinders_already_called = true;
   }
@@ -124,9 +126,11 @@ void G4BlineTracer::ComputeBlines(G4int n_of_lines)
 
   std::vector<G4ChordFinder*> user_chord_finders;
   std::vector<G4double> user_largest_acceptable_step;
-  for (size_t i = 0; i < fVecChordFinders.size(); i++) {
+  for (size_t i = 0; i < fVecChordFinders.size(); i++)
+  {
     user_largest_acceptable_step.push_back(-1.);
-    if (fVecChordFinders[i]) {
+    if (fVecChordFinders[i])
+    {
       user_chord_finders.push_back(fVecFieldManagers[i]->GetChordFinder());
       fVecChordFinders[i]->SetDeltaChord(user_chord_finders[i]->GetDeltaChord());
       fVecFieldManagers[i]->SetChordFinder(fVecChordFinders[i]);
@@ -156,20 +160,23 @@ void G4BlineTracer::ComputeBlines(G4int n_of_lines)
 
   // Start the integration of n_of_lines different magnetic field lines
 
-  for (G4int il = 0; il < n_of_lines; il++) {
+  for (G4int il = 0; il < n_of_lines; il++)
+  {
     // for each magnetic field line we integrate once backward and once
     // forward from the same starting point
 
     // backward integration
 
-    for (size_t i = 0; i < fVecEquationOfMotion.size(); i++) {
+    for (size_t i = 0; i < fVecEquationOfMotion.size(); i++)
+    {
       if (fVecEquationOfMotion[i]) fVecEquationOfMotion[i]->SetBackwardDirectionOfIntegration(true);
     }
     theRunManager->BeamOn(1);
 
     // forward integration
 
-    for (size_t i = 0; i < fVecEquationOfMotion.size(); i++) {
+    for (size_t i = 0; i < fVecEquationOfMotion.size(); i++)
+    {
       if (fVecEquationOfMotion[i])
         fVecEquationOfMotion[i]->SetBackwardDirectionOfIntegration(false);
     }
@@ -197,7 +204,8 @@ void G4BlineTracer::ComputeBlines(G4int n_of_lines)
 
   // set user defined chord finders and largest acceptable step
 
-  for (size_t i = 0; i < fVecFieldManagers.size(); i++) {
+  for (size_t i = 0; i < fVecFieldManagers.size(); i++)
+  {
     if (user_chord_finders[i]) fVecFieldManagers[i]->SetChordFinder(user_chord_finders[i]);
   }
 }
@@ -244,7 +252,8 @@ G4bool G4BlineTracer::CheckMagneticFields()
 
 void G4BlineTracer::ResetChordFinders()
 {
-  for (size_t i = 0; i < fVecEquationOfMotion.size(); i++) {
+  for (size_t i = 0; i < fVecEquationOfMotion.size(); i++)
+  {
     delete fVecEquationOfMotion[i];
     delete fVecChordFinders[i];
   }
@@ -261,9 +270,11 @@ void G4BlineTracer::ResetChordFinders()
   fVecEquationOfMotion.push_back(nullptr);
   fVecFieldManagers.push_back(
     G4TransportationManager::GetTransportationManager()->GetFieldManager());
-  if (fVecFieldManagers[0]) {
+  if (fVecFieldManagers[0])
+  {
     fVecMagneticFields[0] = (G4MagneticField*)fVecFieldManagers[0]->GetDetectorField();
-    if (fVecMagneticFields[0]) {
+    if (fVecMagneticFields[0])
+    {
       fVecEquationOfMotion[0] = new G4BlineEquation(fVecMagneticFields[0]);
       auto pStepper = new G4CashKarpRKF45(fVecEquationOfMotion[0]);
       auto pIntgrDriver =
@@ -277,14 +288,17 @@ void G4BlineTracer::ResetChordFinders()
   G4LogicalVolumeStore* theVolumeStore = G4LogicalVolumeStore::GetInstance();
 
   size_t j = 0;
-  for (size_t i = 0; i < theVolumeStore->size(); i++) {
-    if ((*theVolumeStore)[i]->GetFieldManager()) {
+  for (size_t i = 0; i < theVolumeStore->size(); i++)
+  {
+    if ((*theVolumeStore)[i]->GetFieldManager())
+    {
       j++;
       fVecFieldManagers.push_back(((*theVolumeStore)[i])->GetFieldManager());
       fVecMagneticFields.push_back((G4MagneticField*)fVecFieldManagers[j]->GetDetectorField());
       fVecEquationOfMotion.push_back(nullptr);
       fVecChordFinders.push_back(nullptr);
-      if (fVecMagneticFields[j]) {
+      if (fVecMagneticFields[j])
+      {
         fVecEquationOfMotion[j] = new G4BlineEquation(fVecMagneticFields[j]);
         auto pStepper = new G4CashKarpRKF45(fVecEquationOfMotion[j]);
         auto pIntgrDriver =

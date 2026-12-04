@@ -98,27 +98,33 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fTargMatCmd) {
+  if (command == fTargMatCmd)
+  {
     fDetector->SetTargetMaterial(newValue);
   }
 
-  if (command == fTargLengthCmd) {
+  if (command == fTargLengthCmd)
+  {
     fDetector->SetTargetLength(fTargLengthCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fTargRadiusCmd) {
+  if (command == fTargRadiusCmd)
+  {
     fDetector->SetTargetRadius(fTargLengthCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fDetectMatCmd) {
+  if (command == fDetectMatCmd)
+  {
     fDetector->SetDetectorMaterial(newValue);
   }
 
-  if (command == fDetectLengthCmd) {
+  if (command == fDetectLengthCmd)
+  {
     fDetector->SetDetectorLength(fDetectLengthCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fDetectThicknessCmd) {
+  if (command == fDetectThicknessCmd)
+  {
     fDetector->SetDetectorThickness(fDetectThicknessCmd->GetNewDoubleValue(newValue));
   }
 }

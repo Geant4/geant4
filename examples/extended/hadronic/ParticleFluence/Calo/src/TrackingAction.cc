@@ -143,7 +143,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* aTrack)
   index = GetIndex(iScoringVolume, 0, 0);
   ++fArrayMultiplicities[index];
   fArraySumKineticEnergies[index] += aTrack->GetKineticEnergy();
-  if (fRunPtr) {
+  if (fRunPtr)
+  {
     fRunPtr->SetTrackingArray1(fArrayMultiplicities);
     fRunPtr->SetTrackingArray2(fArraySumKineticEnergies);
   }

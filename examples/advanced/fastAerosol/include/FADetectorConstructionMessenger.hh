@@ -27,8 +27,8 @@
 // (adapted from B2aDetectorMessenger)
 // Author: A.Knaian (ara@nklabs.com), N.MacFadden (natemacfadden@gmail.com)
 
-#ifndef DetectorConstructionMessenger_h
-#define DetectorConstructionMessenger_h 1
+#ifndef DETECTORCONSTRUCTIONMESSENGER_H
+#define DETECTORCONSTRUCTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 
@@ -41,37 +41,37 @@ class G4UIcmdWithABool;
 class G4UIcmdWithAString;
 class DetectorConstruction;
 
-class DetectorConstructionMessenger: public G4UImessenger
+class DetectorConstructionMessenger : public G4UImessenger
 {
-	public:
-		DetectorConstructionMessenger(DetectorConstruction* detectorIn);
-		virtual ~DetectorConstructionMessenger();
-		virtual void SetNewValue(G4UIcommand*, G4String);
+  public:
+    DetectorConstructionMessenger(DetectorConstruction* detectorIn);
+    virtual ~DetectorConstructionMessenger();
+    virtual void SetNewValue(G4UIcommand*, G4String);
 
-	private:
-		DetectorConstruction* 		fDetector;
+  private:
+    DetectorConstruction* fDetector;
 
-		G4UIdirectory*				fGeometryDirectory;
+    G4UIdirectory* fGeometryDirectory;
 
-		G4UIcmdWithADoubleAndUnit*	fStepLimCmd;
+    G4UIcmdWithADoubleAndUnit* fStepLimCmd;
 
-		G4UIcmdWithADoubleAndUnit*	fDropletRCmd;
-		G4UIcmdWithADouble*			fDropletNumDensCmd;
+    G4UIcmdWithADoubleAndUnit* fDropletRCmd;
+    G4UIcmdWithADouble* fDropletNumDensCmd;
 
-		G4UIcmdWithABool*			fFastAerosolCloudCmd;
-		G4UIcmdWithABool*			fParameterisedCloudCmd;
-		G4UIcmdWithABool*			fSmoothCloudCmd;
+    G4UIcmdWithABool* fFastAerosolCloudCmd;
+    G4UIcmdWithABool* fParameterisedCloudCmd;
+    G4UIcmdWithABool* fSmoothCloudCmd;
 
-		G4UIcmdWithAString*			fCloudShapeCmd;
-		G4UIcmdWithAString*			fDropletShapeCmd;
+    G4UIcmdWithAString* fCloudShapeCmd;
+    G4UIcmdWithAString* fDropletShapeCmd;
 
-		G4UIcmdWithABool*			fPrePopulateCmd;
+    G4UIcmdWithABool* fPrePopulateCmd;
 
-		G4UIcmdWithADoubleAndUnit*	fMinSpacingCmd;
+    G4UIcmdWithADoubleAndUnit* fMinSpacingCmd;
 
-		G4UIcmdWithADouble*			fSmartlessCmd;
+    G4UIcmdWithADouble* fSmartlessCmd;
 
-		G4UIcmdWithAnInteger*		fCloudSeedCmd;
+    G4UIcmdWithAnInteger* fCloudSeedCmd;
 };
 
 #endif

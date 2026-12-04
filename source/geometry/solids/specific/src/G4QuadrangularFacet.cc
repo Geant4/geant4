@@ -24,22 +24,38 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-// G4QuadrangularFacet class implementation.
+// G4QuadrangularFacet implementation.
 //
-// 31 October 2004 P R Truscott, QinetiQ Ltd, UK - Created.
-// 12 October 2012 M Gayer, CERN
-//                 New implementation reducing memory requirements by 50%,
-//                 and considerable CPU speedup together with the new
-//                 implementation of G4TessellatedSolid.
-// 29 February 2016 E Tcherniaev, CERN
-//                 Added exhaustive tests to catch various problems with a
-//                 quadrangular facet: collinear vertices, non planar surface,
-//                 degenerate, concave or self intersecting quadrilateral.
+// G4QuadrangularFacet caches inward edge planes. Interior projection distance
+// is a plane calculation; exterior distance searches the relevant finite outer
+// edges. Common ray queries intersect one plane and test edge half-spaces;
+// surface starts, near-parallel rays and edge bands use the constituent
+// triangles. A conservative margin covers their barycentric acceptance band
+// before rejecting a miss. Construction reuses triangle vertex buffers,
+// eliminating four temporary allocations/deallocations per quadrangle.
+//
+// Original author: P.R.Truscott, QinetiQ Ltd (UK) - 31 October 2004
+//
+// CHANGE HISTORY
+// --------------
+//
+// 12.10.2012 M.Gayer, CERN
+//            New implementation reducing memory requirements by 50%,
+//            and considerable CPU speedup together with the new
+//            implementation of G4TessellatedSolid.
+// 29.02.2016 E.Tcherniaev, CERN
+//            Added exhaustive tests to catch various problems with a
+//            quadrangular facet: collinear vertices, non planar surface,
+//            degenerate, concave or self intersecting quadrilateral.
+// 08.09.2026 G.Cosmo, CERN
+//            Optimised quadrangular-facet queries and construction.
 // --------------------------------------------------------------------
 
 #include "G4QuadrangularFacet.hh"
 
 #include "G4QuickRand.hh"
+
+#include <algorithm>
 
 using namespace std;
 
@@ -170,21 +186,35 @@ G4QuadrangularFacet::G4QuadrangularFacet(const G4ThreeVector& vt0, const G4Three
 
   // Define facet
   //
-  fFacet1 = G4TriangularFacet(GetVertex(0), GetVertex(1), GetVertex(2), ABSOLUTE);
-  fFacet2 = G4TriangularFacet(GetVertex(0), GetVertex(2), GetVertex(3), ABSOLUTE);
+  // Reuse the constituent triangles' vertex buffers instead of constructing
+  // and moving two temporary triangles (four extra allocations per quad).
+  fFacet1.Define(GetVertex(0), GetVertex(1), GetVertex(2), ABSOLUTE);
+  fFacet2.Define(GetVertex(0), GetVertex(2), GetVertex(3), ABSOLUTE);
 
   normal = normal.unit();
   fFacet1.SetSurfaceNormal(normal);
   fFacet2.SetSurfaceNormal(normal);
 
-  G4ThreeVector vtmp = 0.5 * (e1 + e2);
-  fCircumcentre = GetVertex(0) + vtmp;
-  G4double radiusSqr = vtmp.mag2();
-  fRadius = std::sqrt(radiusSqr);
-  // 29.02.2016 Remark by E.Tcherniaev: computation
-  // of fCircumcenter and fRadius is wrong, however
-  // it did not create any problem till now.
-  // Bizarre! Need to investigate!
+  // A guaranteed enclosing sphere (the old centre/radius missed vertex 3).
+  const G4ThreeVector centre = .25 * (e1 + e2 + e3);
+  fCircumcentre = GetVertex(0) + centre;
+  G4double radiusSquared = 0.;
+  const std::array<G4double, 4> edgeLengths = {leng1, leng2, leng3, leng4};
+  for (G4int i = 0; i < 4; ++i)
+  {
+    const auto relative = GetVertex(i) - GetVertex(0);
+    radiusSquared = std::max(radiusSquared, (GetVertex(i) - fCircumcentre).mag2());
+    const auto edge = GetVertex((i + 1) % 4) - GetVertex(i);
+    fEdgePlanes[i].normal = normal.cross(edge) / edgeLengths[i];
+    fEdgePlanes[i].offset = fEdgePlanes[i].normal.dot(relative);
+  }
+  fRadius = std::sqrt(radiusSquared);
+  // Enclose the acceptance band of both legacy triangle kernels before
+  // rejecting a plane hit outside the finite quadrangle.
+  const auto length = std::max({leng1, leng2, leng3, leng4, diag1, diag2});
+  fIntersectionMargin = std::max(32. * kCarTolerance, 16. * kCarTolerance * length * length * length
+                                                        / std::min(s1 * s1, s3 * s3));
+  fPlanarCacheValid = true;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -193,7 +223,11 @@ G4QuadrangularFacet::G4QuadrangularFacet(const G4QuadrangularFacet& rhs) : G4VFa
 {
   fFacet1 = rhs.fFacet1;
   fFacet2 = rhs.fFacet2;
-  fRadius = 0.0;
+  fCircumcentre = rhs.fCircumcentre;
+  fRadius = rhs.fRadius;
+  fEdgePlanes = rhs.fEdgePlanes;
+  fPlanarCacheValid = rhs.fPlanarCacheValid;
+  fIntersectionMargin = rhs.fIntersectionMargin;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -207,7 +241,11 @@ G4QuadrangularFacet& G4QuadrangularFacet::operator=(const G4QuadrangularFacet& r
 
   fFacet1 = rhs.fFacet1;
   fFacet2 = rhs.fFacet2;
-  fRadius = 0.0;
+  fCircumcentre = rhs.fCircumcentre;
+  fRadius = rhs.fRadius;
+  fEdgePlanes = rhs.fEdgePlanes;
+  fPlanarCacheValid = rhs.fPlanarCacheValid;
+  fIntersectionMargin = rhs.fIntersectionMargin;
 
   return *this;
 }
@@ -223,24 +261,67 @@ G4VFacet* G4QuadrangularFacet::GetClone()
 
 ///////////////////////////////////////////////////////////////////////////////
 //
+G4bool G4QuadrangularFacet::ProjectionInside(const G4ThreeVector& relative, G4double margin) const
+{
+  for (const auto& edge : fEdgePlanes)
+  {
+    if (edge.normal.dot(relative) - edge.offset <= margin)
+    {
+      return false;
+    }
+  }
+  return true;
+}
+
 G4ThreeVector G4QuadrangularFacet::Distance(const G4ThreeVector& p)
 {
-  G4ThreeVector v1 = fFacet1.Distance(p);
-  G4ThreeVector v2 = fFacet2.Distance(p);
-
-  if (v1.mag2() < v2.mag2())
+  if (!fPlanarCacheValid)
   {
-    return v1;
+    const auto v1 = fFacet1.Distance(p);
+    const auto v2 = fFacet2.Distance(p);
+    return v1.mag2() < v2.mag2() ? v1 : v2;
   }
-  return v2;
+  const auto normal = GetSurfaceNormal();
+  const auto relative = p - GetVertex(0);
+  if (ProjectionInside(relative, 0.))
+  {
+    return -normal.dot(relative) * normal;
+  }
+
+  // Outside the projected polygon, the closest point lies on an outer edge.
+  // The internal triangulation diagonal is not a boundary of the quadrangle.
+  G4ThreeVector closest;
+  G4double minimum = kInfinity;
+  for (G4int i = 0; i < 4; ++i)
+  {
+    // An interior closest point on an edge must violate that edge's plane.
+    // At a closest vertex, at least one incident supporting plane is violated.
+    if (fEdgePlanes[i].normal.dot(relative) > fEdgePlanes[i].offset)
+    {
+      continue;
+    }
+    const auto a = GetVertex(i);
+    const auto edge = GetVertex((i + 1) % 4) - a;
+    const auto t = std::clamp((p - a).dot(edge) / edge.mag2(), 0., 1.);
+    const auto delta = (a - p) + t * edge;
+    if (delta.mag2() < minimum)
+    {
+      closest = delta;
+      minimum = delta.mag2();
+    }
+  }
+  return closest;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-G4double G4QuadrangularFacet::Distance(const G4ThreeVector& p, G4double)
+G4double G4QuadrangularFacet::Distance(const G4ThreeVector& p, G4double minDist)
 {
-  G4double dist = Distance(p).mag();
-  return dist;
+  if (fPlanarCacheValid && (p - fCircumcentre).mag2() > (minDist + fRadius) * (minDist + fRadius))
+  {
+    return kInfinity;
+  }
+  return Distance(p).mag();
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -285,6 +366,37 @@ G4bool G4QuadrangularFacet::Intersect(const G4ThreeVector& p, const G4ThreeVecto
                                       G4bool outgoing, G4double& distance,
                                       G4double& distFromSurface, G4ThreeVector& normal)
 {
+  // One plane intersection suffices away from edges and tolerance boundaries.
+  // Retain the triangle kernels for grazing, edge and wrong-side starts.
+  if (fPlanarCacheValid)
+  {
+    normal = GetSurfaceNormal();
+    const auto w = normal.dot(v);
+    const auto d = normal.dot(GetVertex(0) - p);
+    if ((outgoing && w > 1.e-10 && d > .5 * kCarTolerance)
+        || (!outgoing && w < -1.e-10 && d < -.5 * kCarTolerance))
+    {
+      const auto t = d / w;
+      const auto hit = (p - GetVertex(0)) + t * v;
+      G4double edgeDistance = kInfinity;
+      for (const auto& edge : fEdgePlanes)
+      {
+        edgeDistance = std::min(edgeDistance, edge.normal.dot(hit) - edge.offset);
+      }
+      if (edgeDistance < -fIntersectionMargin)
+      {
+        distance = distFromSurface = kInfinity;
+        normal.set(0., 0., 0.);
+        return false;
+      }
+      if (edgeDistance > 32. * kCarTolerance)
+      {
+        distance = t;
+        distFromSurface = outgoing ? d : -d;
+        return true;
+      }
+    }
+  }
   G4bool intersect = fFacet1.Intersect(p, v, outgoing, distance, distFromSurface, normal);
   if (!intersect)
   {

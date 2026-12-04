@@ -41,8 +41,8 @@
 //-----------------------------------------------------------------
 //
 
-#ifndef GB01BOptrMultiParticleChangeCrossSection_hh
-#define GB01BOptrMultiParticleChangeCrossSection_hh 1
+#ifndef GB01BOPTRMULTIPARTICLECHANGECROSSSECTION_HH
+#define GB01BOPTRMULTIPARTICLECHANGECROSSSECTION_HH
 
 #include "G4VBiasingOperator.hh"
 class GB01BOptrChangeCrossSection;

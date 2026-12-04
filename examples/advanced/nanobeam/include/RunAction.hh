@@ -26,14 +26,14 @@
 // Please cite the following paper if you use this software
 // Nucl.Instrum.Meth.B260:20-27, 2007
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
-#include <CLHEP/Matrix/Vector.h>
+#include "PrimaryGeneratorAction.hh"
 
 #include "G4UserRunAction.hh"
 
-#include "PrimaryGeneratorAction.hh"
+#include <CLHEP/Matrix/Vector.h>
 
 class G4Run;
 
@@ -41,36 +41,34 @@ class G4Run;
 
 class RunAction : public G4UserRunAction
 {
-public:
-  
-  RunAction(DetectorConstruction*, PrimaryGeneratorAction*);
-  ~RunAction();
+  public:
+    RunAction(DetectorConstruction*, PrimaryGeneratorAction*);
+    ~RunAction();
 
-  void BeginOfRunAction(const G4Run*);
-  void EndOfRunAction(const G4Run*);
-    
-  G4int GetRow(){return fRow;}
-  void AddRow() {fRow=fRow+1;}
-  
-  void AddToXVector(float v) {fXVector(fRow)=v;}
-  void AddToYVector(float v) {fYVector(fRow)=v;}
-  void AddToThetaVector(float v) {fThetaVector(fRow)=v;}
-  void AddToPhiVector(float v) {fPhiVector(fRow)=v;}
-    
-private:
+    void BeginOfRunAction(const G4Run*);
+    void EndOfRunAction(const G4Run*);
 
-  DetectorConstruction* fDetector;    
-  PrimaryGeneratorAction* fPrimary;   
-    
-  // Matrix handling 
-  
-  G4int fRow;
-  
-  CLHEP::HepVector fXVector;
-  CLHEP::HepVector fYVector;
-  CLHEP::HepVector fThetaVector;
-  CLHEP::HepVector fPhiVector;
-  CLHEP::HepMatrix fBeamMatrix;
+    G4int GetRow() { return fRow; }
+    void AddRow() { fRow = fRow + 1; }
+
+    void AddToXVector(float v) { fXVector(fRow) = v; }
+    void AddToYVector(float v) { fYVector(fRow) = v; }
+    void AddToThetaVector(float v) { fThetaVector(fRow) = v; }
+    void AddToPhiVector(float v) { fPhiVector(fRow) = v; }
+
+  private:
+    DetectorConstruction* fDetector;
+    PrimaryGeneratorAction* fPrimary;
+
+    // Matrix handling
+
+    G4int fRow;
+
+    CLHEP::HepVector fXVector;
+    CLHEP::HepVector fYVector;
+    CLHEP::HepVector fThetaVector;
+    CLHEP::HepVector fPhiVector;
+    CLHEP::HepMatrix fBeamMatrix;
 };
 
 #endif

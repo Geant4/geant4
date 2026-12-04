@@ -32,7 +32,7 @@
 #include "G4RootMpiNtupleManager.hh"
 #include "G4RootMpiPNtupleManager.hh"
 
-#include <tools/impi>
+#include <tools/impi.hh>
 
 using namespace G4Analysis;
 using std::make_shared;
@@ -62,7 +62,8 @@ void G4RootMpiNtupleFileManager::SetMpiNtupleMergingMode(G4int nofNtupleFiles)
   auto canMerge = true;
 
   // Illegal situations
-  if (fMpiSize < 2) {
+  if (fMpiSize < 2)
+  {
     G4ExceptionDescription description;
     description << "Merging ntuples is not applicable on a single rank." << G4endl
                 << "Setting was ignored.";
@@ -72,23 +73,27 @@ void G4RootMpiNtupleFileManager::SetMpiNtupleMergingMode(G4int nofNtupleFiles)
   }
 
   G4String mergingMode;
-  if (!canMerge) {
+  if (!canMerge)
+  {
     fNtupleMergeMode = G4NtupleMergeMode::kNone;
     mergingMode = "G4NtupleMergeMode::kNone";
   }
-  else {
+  else
+  {
     // Set the number of reduced ntuple files
     // (multiple output files are not yet supported)
     fNofNtupleFiles = nofNtupleFiles;
 
     // Forced merging mode
     // MPI
-    if (fMpiRank >= fMpiSize) {
+    if (fMpiRank >= fMpiSize)
+    {
       // the extra worker
       fNtupleMergeMode = G4NtupleMergeMode::kMain;
       mergingMode = "G4NtupleMergeMode::kMain";
     }
-    else {
+    else
+    {
       // processing worker
       fNtupleMergeMode = G4NtupleMergeMode::kSlave;
       mergingMode = "G4NtupleMergeMode::kSlave";
@@ -106,7 +111,8 @@ void G4RootMpiNtupleFileManager::SetMpiNtupleMergingMode(G4int nofNtupleFiles)
 void G4RootMpiNtupleFileManager::SetMpiNtupleMerging(tools::impi* impi, G4int mpiRank,
                                                      G4int mpiSize, G4int nofNtupleFiles)
 {
-  if (fIsInitialized) {
+  if (fIsInitialized)
+  {
     G4ExceptionDescription description;
     description << "Cannot change merging mode." << G4endl
                 << "The function must be called before OpenFile().";
@@ -130,7 +136,8 @@ std::shared_ptr<G4VNtupleManager> G4RootMpiNtupleFileManager::CreateNtupleManage
   Message(kVL4, "create", "mpi ntuple manager");
 
   std::shared_ptr<G4VNtupleManager> activeNtupleManager = nullptr;
-  switch (fNtupleMergeMode) {
+  switch (fNtupleMergeMode)
+  {
     case G4NtupleMergeMode::kNone:
       fNtupleManager = make_shared<G4RootNtupleManager>(fState, fBookingManager, 0, 0,
                                                         fNtupleRowWise, fNtupleRowMode);
@@ -156,7 +163,8 @@ std::shared_ptr<G4VNtupleManager> G4RootMpiNtupleFileManager::CreateNtupleManage
   }
 
   G4String mergeMode;
-  switch (fNtupleMergeMode) {
+  switch (fNtupleMergeMode)
+  {
     case G4NtupleMergeMode::kNone:
       mergeMode = "";
       break;
@@ -178,23 +186,28 @@ std::shared_ptr<G4VNtupleManager> G4RootMpiNtupleFileManager::CreateNtupleManage
 G4bool G4RootMpiNtupleFileManager::ActionAtOpenFile(const G4String& fileName)
 {
   // No MPI merging, call base class
-  if (fNtupleMergeMode == G4NtupleMergeMode::kNone) {
+  if (fNtupleMergeMode == G4NtupleMergeMode::kNone)
+  {
     return G4RootNtupleFileManager::ActionAtOpenFile(fileName);
   }
 
-  if (!fNtupleBooked) {
+  if (!fNtupleBooked)
+  {
     G4String objectType = "analysis file";
-    if (fNtupleMergeMode == G4NtupleMergeMode::kMain) {
+    if (fNtupleMergeMode == G4NtupleMergeMode::kMain)
+    {
       objectType = "main analysis file";
     }
     Message(kVL4, "open", objectType, fileName);
 
-    if (fNtupleMergeMode == G4NtupleMergeMode::kMain) {
+    if (fNtupleMergeMode == G4NtupleMergeMode::kMain)
+    {
       // Creating files is triggered from CreateNtuple
       fNtupleManager->CreateNtuplesFromBooking(fBookingManager->GetNtupleBookingVector());
     }
 
-    if (fNtupleMergeMode == G4NtupleMergeMode::kSlave) {
+    if (fNtupleMergeMode == G4NtupleMergeMode::kSlave)
+    {
       // G4cout << "Slave: Go to create ntuples from booking" << G4endl;
       // No file is open by Slave manager
       fMpiSlaveNtupleManager->CreateNtuplesFromBooking(fBookingManager->GetNtupleBookingVector());
@@ -212,7 +225,8 @@ G4bool G4RootMpiNtupleFileManager::ActionAtOpenFile(const G4String& fileName)
 G4bool G4RootMpiNtupleFileManager::ActionAtWrite()
 {
   // No MPI merging, call base class
-  if (fNtupleMergeMode == G4NtupleMergeMode::kNone) {
+  if (fNtupleMergeMode == G4NtupleMergeMode::kNone)
+  {
     return G4RootNtupleFileManager::ActionAtWrite();
   }
 
@@ -224,11 +238,13 @@ G4bool G4RootMpiNtupleFileManager::ActionAtWrite()
 
   Message(kVL4, "merge", ntupleType);
 
-  if (fNtupleMergeMode == G4NtupleMergeMode::kMain) {
+  if (fNtupleMergeMode == G4NtupleMergeMode::kMain)
+  {
     result &= fNtupleManager->Merge();
   }
 
-  if (fNtupleMergeMode == G4NtupleMergeMode::kSlave) {
+  if (fNtupleMergeMode == G4NtupleMergeMode::kSlave)
+  {
     result &= fMpiSlaveNtupleManager->Merge();
   }
 
@@ -241,11 +257,13 @@ G4bool G4RootMpiNtupleFileManager::ActionAtWrite()
 G4bool G4RootMpiNtupleFileManager::ActionAtCloseFile()
 {
   // No MPI merging, call base class
-  if (fNtupleMergeMode == G4NtupleMergeMode::kNone) {
+  if (fNtupleMergeMode == G4NtupleMergeMode::kNone)
+  {
     return G4RootNtupleFileManager::ActionAtCloseFile();
   }
 
-  if (fNtupleMergeMode == G4NtupleMergeMode::kSlave) {
+  if (fNtupleMergeMode == G4NtupleMergeMode::kSlave)
+  {
     fMpiSlaveNtupleManager->SetNewCycle(false);
     return true;
   }
@@ -259,17 +277,20 @@ G4bool G4RootMpiNtupleFileManager::Reset()
   // Reset ntuples
 
   // No MPI merging, call base class
-  if (fNtupleMergeMode == G4NtupleMergeMode::kNone) {
+  if (fNtupleMergeMode == G4NtupleMergeMode::kNone)
+  {
     return G4RootNtupleFileManager::Reset();
   }
 
   auto result = true;
 
-  if (fNtupleMergeMode == G4NtupleMergeMode::kMain) {
+  if (fNtupleMergeMode == G4NtupleMergeMode::kMain)
+  {
     result &= fNtupleManager->Reset();
   }
 
-  if (fNtupleMergeMode == G4NtupleMergeMode::kSlave) {
+  if (fNtupleMergeMode == G4NtupleMergeMode::kSlave)
+  {
     result &= fMpiSlaveNtupleManager->Reset();
   }
 

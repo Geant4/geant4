@@ -1,17 +1,17 @@
 #
-# macro file for TestEm5.cc    
+# macro file for TestEm5.cc
 #
 # angle distribution of  6.56 MeV protons
 # transmitted through thin silicon targets.
-# J.Vincour,P.Bem NIM 148 (1978) page 396. 
-#     		    
+# J.Vincour,P.Bem NIM 148 (1978) page 396.
+#
 /control/cout/ignoreThreadsExcept 0
 /control/verbose 2
 /run/verbose 2
 #
-/testem/det/setAbsMat   Silicon      
+/testem/det/setAbsMat   Silicon
 /testem/det/setAbsThick 50 um
-###/testem/det/setAbsThick 92.6 um  
+###/testem/det/setAbsThick 92.6 um
 /testem/det/setAbsYZ    1 cm
 #
 /run/setCut 7 um
@@ -19,11 +19,11 @@
 /run/initialize
 #
 /testem/gun/setDefault
-/gun/particle proton 
+/gun/particle proton
 /gun/energy 6.56 MeV
 #
 /analysis/setFileName vincour
-/analysis/h1/set 12  60 0. 6. deg		#space angle  
+/analysis/h1/set 12  60 0. 6. deg		#space angle
 #
 /testem/stack/killSecondaries
 #

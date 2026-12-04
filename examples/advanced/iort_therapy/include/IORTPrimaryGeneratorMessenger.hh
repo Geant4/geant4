@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -37,8 +37,8 @@
 //
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
-#ifndef IORTPrimaryGeneratorMessenger_h
-#define IORTPrimaryGeneratorMessenger_h 1
+#ifndef IORTPRIMARYGENERATORMESSENGER_H
+#define IORTPRIMARYGENERATORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -48,33 +48,30 @@ class G4UIdirectory;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithADouble;
 
-class IORTPrimaryGeneratorMessenger: public G4UImessenger
+class IORTPrimaryGeneratorMessenger : public G4UImessenger
 {
-public:
-  IORTPrimaryGeneratorMessenger(IORTPrimaryGeneratorAction*);
-  ~IORTPrimaryGeneratorMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
+  public:
+    IORTPrimaryGeneratorMessenger(IORTPrimaryGeneratorAction*);
+    ~IORTPrimaryGeneratorMessenger();
 
-private:
-  IORTPrimaryGeneratorAction* IORTAction; 
-  G4UIdirectory*                    beamParametersDir;
-  G4UIdirectory*                    EnergyDir;
-  G4UIdirectory*                    particlePositionDir;
-  G4UIdirectory*                    MomentumDir;
-  G4UIcmdWithADoubleAndUnit*        meanKineticEnergyCmd;    
-  G4UIcmdWithADoubleAndUnit*        sigmaEnergyCmd;  
-  G4UIcmdWithADoubleAndUnit*        XpositionCmd;   
-  G4UIcmdWithADoubleAndUnit*        YpositionCmd; 
-  G4UIcmdWithADoubleAndUnit*        ZpositionCmd; 
-  G4UIcmdWithADoubleAndUnit*        sigmaYCmd; 
-  G4UIcmdWithADoubleAndUnit*        sigmaZCmd; 
-  //  G4UIcmdWithADouble*        sigmaMomentumYCmd; 
-  //  G4UIcmdWithADouble*        sigmaMomentumZCmd;
-  G4UIcmdWithADoubleAndUnit*        ThetaCmd; 
+    void SetNewValue(G4UIcommand*, G4String);
 
-
+  private:
+    IORTPrimaryGeneratorAction* IORTAction;
+    G4UIdirectory* beamParametersDir;
+    G4UIdirectory* EnergyDir;
+    G4UIdirectory* particlePositionDir;
+    G4UIdirectory* MomentumDir;
+    G4UIcmdWithADoubleAndUnit* meanKineticEnergyCmd;
+    G4UIcmdWithADoubleAndUnit* sigmaEnergyCmd;
+    G4UIcmdWithADoubleAndUnit* XpositionCmd;
+    G4UIcmdWithADoubleAndUnit* YpositionCmd;
+    G4UIcmdWithADoubleAndUnit* ZpositionCmd;
+    G4UIcmdWithADoubleAndUnit* sigmaYCmd;
+    G4UIcmdWithADoubleAndUnit* sigmaZCmd;
+    //  G4UIcmdWithADouble*        sigmaMomentumYCmd;
+    //  G4UIcmdWithADouble*        sigmaMomentumZCmd;
+    G4UIcmdWithADoubleAndUnit* ThetaCmd;
 };
 
 #endif
-

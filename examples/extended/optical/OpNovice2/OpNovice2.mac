@@ -24,7 +24,7 @@
 /gun/particle opticalphoton
 /gun/energy 3 eV
 /gun/position 0 0 0 cm
-/gun/direction 1 0 0 
+/gun/direction 1 0 0
 /opnovice2/gun/optPhotonPolar
 #
 

@@ -13,7 +13,7 @@ G4FastSimulationPhysics:
 
     One, or several, G4FastSimulationManagerProcess objects are added to the
     process manager of particles for which a fast simulation is requested.
-    
+
     The fast simulation may be associated to regions in the mass geometry, in
     what case a call like fastSimPhys->ActivateFastSimulation("e-") must be
     done to allow for fast simulation of electrons.
@@ -39,7 +39,7 @@ G4GenericBiasingPhysics:
 	  process manager) that provides step limitation on the parallel
 	  geometries used in generic biasing. A process can handle several
 	  parallel geometries associated to one particle type.
-	  
+
     Various methods are provided to activate these functionnalities per
     particle, set of particles, to activate physics-based only or
     non-physics-based only or both functionnalities, and to activate the

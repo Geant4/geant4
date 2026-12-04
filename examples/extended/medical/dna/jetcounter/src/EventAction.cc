@@ -52,11 +52,13 @@ void EventAction::BeginOfEventAction(const G4Event*)
 
 void EventAction::EndOfEventAction(const G4Event* anEvent)
 {
-  if (fValidEvent && fFinalEnergy > 0) {
+  if (fValidEvent && fFinalEnergy > 0)
+  {
     fTextFile << fClusterSize << " " << fInitialEnergy << " " << fInteractionEnergy << " "
               << fFinalEnergy << std::endl;
 
-    if (anEvent->GetEventID() % 1000 == 0) {
+    if (anEvent->GetEventID() % 1000 == 0)
+    {
       G4cout << "ev: " << anEvent->GetEventID()
              << G4endl;  // notify user after each 1000 particles simulated
     }

@@ -26,65 +26,61 @@
 //  Author: F. Poignant, floriane.poignant@gmail.com
 //
 
-
-
-#ifndef STCyclotronPhysicsList_h
-#define STCyclotronPhysicsList_h 1
+#ifndef STCYCLOTRONPHYSICSLIST_H
+#define STCYCLOTRONPHYSICSLIST_H
 
 #include "STCyclotronDetectorConstruction.hh"
+
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"
+
 #include <vector>
 
 class G4PhysicsConstructor;
 class STCyclotronDetectorConstruction;
 
-class STCyclotronPhysicsList: public G4VModularPhysicsList
+class STCyclotronPhysicsList : public G4VModularPhysicsList
 {
-public:
- 
-  STCyclotronPhysicsList(STCyclotronDetectorConstruction* det);
-  virtual ~STCyclotronPhysicsList();
-  void ConstructParticle();
-  void ConstructProcess();
-  
-  void SetCuts();
-  void SetCutForGamma(G4double);
-  void SetCutForElectron(G4double);
-  void SetCutForPositron(G4double);
-  void SetCutFoil(G4double cutProton, G4double cutElectron, G4double cutPositron, G4double cutGamma);
-  void SetCutTarget(G4double cutProton, G4double cutElectron, G4double cutPositron, G4double cutGamma);
-  
- 
+  public:
+    STCyclotronPhysicsList(STCyclotronDetectorConstruction* det);
+    virtual ~STCyclotronPhysicsList();
+    void ConstructParticle();
+    void ConstructProcess();
 
+    void SetCuts();
+    void SetCutForGamma(G4double);
+    void SetCutForElectron(G4double);
+    void SetCutForPositron(G4double);
+    void SetCutFoil(G4double cutProton, G4double cutElectron, G4double cutPositron,
+                    G4double cutGamma);
+    void SetCutTarget(G4double cutProton, G4double cutElectron, G4double cutPositron,
+                      G4double cutGamma);
 
-  
-private:
-  G4String                   fEmName;
-  G4VPhysicsConstructor*     fEmPhysicsList;
-  G4VPhysicsConstructor*     fDecPhysicsList;
-  G4VPhysicsConstructor*     fHadPhysicsList;
-  G4VPhysicsConstructor*     fRaddecayList;
- 
-  G4double fThickness_target;
-  G4double fThickness_foil;
+  private:
+    G4String fEmName;
+    G4VPhysicsConstructor* fEmPhysicsList;
+    G4VPhysicsConstructor* fDecPhysicsList;
+    G4VPhysicsConstructor* fHadPhysicsList;
+    G4VPhysicsConstructor* fRaddecayList;
 
-  G4double fCutForGamma;
-  G4double fCutForElectron;
-  G4double fCutForPositron;
-  
-  G4double fCutTargetProton;
-  G4double fCutTargetElectron;
-  G4double fCutTargetPositron;
-  G4double fCutTargetGamma;
+    G4double fThickness_target;
+    G4double fThickness_foil;
 
-  G4double fCutFoilProton;
-  G4double fCutFoilElectron;
-  G4double fCutFoilPositron;
-  G4double fCutFoilGamma;
-  
-  STCyclotronDetectorConstruction* fDetector;
+    G4double fCutForGamma;
+    G4double fCutForElectron;
+    G4double fCutForPositron;
 
+    G4double fCutTargetProton;
+    G4double fCutTargetElectron;
+    G4double fCutTargetPositron;
+    G4double fCutTargetGamma;
+
+    G4double fCutFoilProton;
+    G4double fCutFoilElectron;
+    G4double fCutFoilPositron;
+    G4double fCutFoilGamma;
+
+    STCyclotronDetectorConstruction* fDetector;
 };
 
 #endif

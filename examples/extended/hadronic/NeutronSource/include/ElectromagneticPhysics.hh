@@ -26,8 +26,8 @@
 /// \file ElectromagneticPhysics.hh
 /// \brief Definition of the ElectromagneticPhysics class
 
-#ifndef ElectromagneticPhysics_h
-#define ElectromagneticPhysics_h 1
+#ifndef ELECTROMAGNETICPHYSICS_H
+#define ELECTROMAGNETICPHYSICS_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

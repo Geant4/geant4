@@ -35,7 +35,7 @@
 #include "G4ToolsAnalysisReader.hh"
 #include "globals.hh"
 
-#include "toolx/raxml"
+#include "toolx/raxml.hh"
 
 #include <memory>
 #include <string_view>

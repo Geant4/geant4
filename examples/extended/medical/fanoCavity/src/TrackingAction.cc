@@ -59,7 +59,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track*)
   // sum energy in cavity
   //
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
-  if (fEdepCavity > 0.) {
+  if (fEdepCavity > 0.)
+  {
     run->AddEdepCavity(fEdepCavity);
     G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
     analysisManager->FillH1(11, fEdepCavity);

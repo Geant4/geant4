@@ -26,18 +26,19 @@
 /// \file RBEAccumulable.hh
 /// \brief Definition of the RadioBio::RBEAccumulable class
 
-#ifndef RadiobiologyRBEACCUMULABLE_HH
-#define RadiobiologyRBEACCUMULABLE_HH
+#ifndef RADIOBIOLOGYRBEACCUMULABLE_HH
+#define RADIOBIOLOGYRBEACCUMULABLE_HH
 
 #include "VRadiobiologicalAccumulable.hh"
 #include <G4VAccumulable.hh>
 
+#include <cstddef>
 #include <valarray>
 
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
+// Forward declaration of other radiobiology classes
 class Hit;
 
 /**
@@ -56,6 +57,7 @@ class Hit;
  * @note std::valarray is used (instead of C arrays or std::vectors)
  *    to accumulate data for its logical simplicity.
  */
+/// Accumulates quantities required for RBE computation.
 class RBEAccumulable : public VRadiobiologicalAccumulable
 {
   public:
@@ -75,9 +77,9 @@ class RBEAccumulable : public VRadiobiologicalAccumulable
     using array_type = std::valarray<G4double>;
 
     // Access to stored data (to be called on the merged data)
-    const array_type GetAlphaNumerator() const { return fAlphaNumerator; }
-    const array_type GetBetaNumerator() const { return fBetaNumerator; }
-    const array_type GetDenominator() const { return fDenominator; }
+    const array_type& GetAlphaNumerator() const { return fAlphaNumerator; }
+    const array_type& GetBetaNumerator() const { return fBetaNumerator; }
+    const array_type& GetDenominator() const { return fDenominator; }
 
     // Verbosity, shared with RBE
     G4int GetVerboseLevel() const;
@@ -93,11 +95,11 @@ class RBEAccumulable : public VRadiobiologicalAccumulable
 
     // How many voxels do we have?
     // ...along each axis
-    size_t fVoxelsAlongX = -1;
-    size_t fVoxelsAlongY = -1;
-    size_t fVoxelsAlongZ = -1;
+    std::size_t fVoxelsAlongX = 0;
+    std::size_t fVoxelsAlongY = 0;
+    std::size_t fVoxelsAlongZ = 0;
     // ...and in total
-    size_t fVoxels = -1;
+    std::size_t fVoxels = 0;
 };
 
 }  // namespace RadioBio

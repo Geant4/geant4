@@ -31,31 +31,29 @@
 //    *****************************************
 //
 //
-// 
-#ifndef BrachyDetectorMessenger_h
-#define BrachyDetectorMessenger_h 1
+//
+#ifndef BRACHYDETECTORMESSENGER_H
+#define BRACHYDETECTORMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class BrachyDetectorConstruction;
 class G4UIdirectory;
 class G4UIcmdWithAString;
 
-class BrachyDetectorMessenger: public G4UImessenger
+class BrachyDetectorMessenger : public G4UImessenger
 {
-public:
-  explicit BrachyDetectorMessenger(BrachyDetectorConstruction* );
-  ~BrachyDetectorMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String) override;
-  
-private:
+  public:
+    explicit BrachyDetectorMessenger(BrachyDetectorConstruction*);
+    ~BrachyDetectorMessenger();
 
-  BrachyDetectorConstruction*  fDetector;// pointer to detector
-  G4UIdirectory*               fDetectorDir; 
-  G4UIcmdWithAString*          fPhantomMaterialCmd; // change phantom material
-  G4UIcmdWithAString*          fSourceCmd; // change brachytherapic source 
+    void SetNewValue(G4UIcommand*, G4String) override;
+
+  private:
+    BrachyDetectorConstruction* fDetector;  // pointer to detector
+    G4UIdirectory* fDetectorDir;
+    G4UIcmdWithAString* fPhantomMaterialCmd;  // change phantom material
+    G4UIcmdWithAString* fSourceCmd;  // change brachytherapic source
 };
 #endif
-

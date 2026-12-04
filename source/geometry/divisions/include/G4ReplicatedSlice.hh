@@ -236,7 +236,7 @@ class G4ReplicatedSlice : public G4PVReplica
      */
     void CheckAndSetParameters(const EAxis pAxis, const G4int nDivs, const G4double width,
                                const G4double half_gap, const G4double offset, DivisionType divType,
-                               G4LogicalVolume* pMotherLogical, const G4LogicalVolume* pLogical);
+                               G4LogicalVolume* pMotherLogical, G4LogicalVolume* pLogical);
 
     /**
      * Sets the parameterisation according to the allowed type of solid

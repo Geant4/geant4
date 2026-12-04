@@ -27,29 +27,21 @@
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
 #ifndef HADRONTHERAPYPARTICLES_HH
-#define HADRONTHERAPYPARTICLES_HH 1
+#define HADRONTHERAPYPARTICLES_HH
 
-#include "globals.hh"
 #include "G4VPhysicsConstructor.hh"
+#include "globals.hh"
 
-class HadrontherapyParticles : public G4VPhysicsConstructor {
-public: 
+class HadrontherapyParticles : public G4VPhysicsConstructor
+{
+  public:
+    HadrontherapyParticles(const G4String& name = "particles");
 
-  HadrontherapyParticles(const G4String& name = "particles");
-  
-  virtual ~HadrontherapyParticles();
-  
-  virtual void ConstructParticle();
-  
-  // This method is dummy
-  virtual void ConstructProcess() {};  
+    virtual ~HadrontherapyParticles();
+
+    virtual void ConstructParticle();
+
+    // This method is dummy
+    virtual void ConstructProcess() {};
 };
 #endif
-
-
-
-
-
-
-
-

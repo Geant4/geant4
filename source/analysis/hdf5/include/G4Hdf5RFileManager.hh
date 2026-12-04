@@ -34,7 +34,7 @@
 #include "G4VRFileManager.hh"
 #include "globals.hh"
 
-#include "toolx/hdf5/ntuple"
+#include "toolx/hdf5/ntuple.hh"
 
 #include <map>
 #include <string_view>

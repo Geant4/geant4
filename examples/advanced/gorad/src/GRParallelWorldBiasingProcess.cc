@@ -25,10 +25,19 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
@@ -38,44 +47,44 @@
 //   to the geometry importance biasing and biasing parameters are
 //   associated to the region defined in that parallel world.
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#include "G4ios.hh"
 #include "GRParallelWorldBiasingProcess.hh"
-#include "G4Step.hh"
-#include "G4Track.hh"
-#include "G4Navigator.hh"
-#include "G4PathFinder.hh"
-#include "G4VTouchable.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4ParticleChange.hh"
-#include "G4ParticleChangeForNothing.hh"
-#include "Randomize.hh"
-#include "G4Region.hh"
+
 #include "GRBiasingRegionInfo.hh"
 
-GRParallelWorldBiasingProcess::
-GRParallelWorldBiasingProcess(const G4String& processName,G4ProcessType theType)
-:G4ParallelWorldProcess(processName,theType)
+#include "G4Navigator.hh"
+#include "G4ParticleChange.hh"
+#include "G4ParticleChangeForNothing.hh"
+#include "G4PathFinder.hh"
+#include "G4Region.hh"
+#include "G4Step.hh"
+#include "G4Track.hh"
+#include "G4VPhysicalVolume.hh"
+#include "G4VTouchable.hh"
+#include "G4ios.hh"
+#include "Randomize.hh"
+
+GRParallelWorldBiasingProcess::GRParallelWorldBiasingProcess(const G4String& processName,
+                                                             G4ProcessType theType)
+  : G4ParallelWorldProcess(processName, theType)
 {
   particleChange = new G4ParticleChange();
   emptyParticleChange = new G4ParticleChangeForNothing();
 }
 
 GRParallelWorldBiasingProcess::~GRParallelWorldBiasingProcess()
-{;}
+{
+  ;
+}
 
-G4VParticleChange* GRParallelWorldBiasingProcess::PostStepDoIt(
-     const G4Track& track,
-     const G4Step& step)
-{ 
+G4VParticleChange* GRParallelWorldBiasingProcess::PostStepDoIt(const G4Track& track,
+                                                               const G4Step& step)
+{
   fOldGhostTouchable = fGhostPostStepPoint->GetTouchableHandle();
   CopyStep(step);
 
-  if(fOnBoundary)
+  if (fOnBoundary)
   {
     fNewGhostTouchable = fPathFinder->CreateTouchableHandle(fNavigatorID);
   }
@@ -83,34 +92,41 @@ G4VParticleChange* GRParallelWorldBiasingProcess::PostStepDoIt(
   {
     fNewGhostTouchable = fOldGhostTouchable;
   }
-    
+
   fGhostPreStepPoint->SetTouchableHandle(fOldGhostTouchable);
   fGhostPostStepPoint->SetTouchableHandle(fNewGhostTouchable);
 
-  if(fNewGhostTouchable->GetVolume() == nullptr) 
-  { 
+  if (fNewGhostTouchable->GetVolume() == nullptr)
+  {
     // world volume boundary
     emptyParticleChange->Initialize(track);
     return emptyParticleChange;
   }
-  if(fNewGhostTouchable->GetVolume() == fOldGhostTouchable->GetVolume()) 
+  //  if (fNewGhostTouchable->GetVolume() == fOldGhostTouchable->GetVolume())
+  //  {
+  //    // stayed in the same volume
+  //    emptyParticleChange->Initialize(track);
+  //    return emptyParticleChange;
+  //  }
+
+  G4int preStepCopyNo = fOldGhostTouchable->GetReplicaNumber();
+  G4int postStepCopyNo = fNewGhostTouchable->GetReplicaNumber();
+
+  if (preStepCopyNo == postStepCopyNo)
   {
     // stayed in the same volume
     emptyParticleChange->Initialize(track);
     return emptyParticleChange;
   }
 
-  G4int preStepCopyNo = fOldGhostTouchable->GetReplicaNumber();
-  G4int postStepCopyNo = fNewGhostTouchable->GetReplicaNumber();
-  
-  GRBiasingRegionInfo* biasInfo = static_cast<GRBiasingRegionInfo*>
-    (fNewGhostTouchable->GetVolume()->GetLogicalVolume()->GetRegion()->GetUserInformation());
+  GRBiasingRegionInfo* biasInfo = static_cast<GRBiasingRegionInfo*>(
+    fNewGhostTouchable->GetVolume()->GetLogicalVolume()->GetRegion()->GetUserInformation());
   auto probability = biasInfo->GetProbability();
-  if(probability < 1.)
+  if (probability < 1.)
   {
-    // skip biasing to avoid over biasing 
+    // skip biasing to avoid over biasing
     G4double ran = G4UniformRand();
-    if(ran > probability)
+    if (ran > probability)
     {
       emptyParticleChange->Initialize(track);
       return emptyParticleChange;
@@ -121,19 +137,20 @@ G4VParticleChange* GRParallelWorldBiasingProcess::PostStepDoIt(
   particleChange->Initialize(track);
 
   auto biasFactor = biasInfo->GetBiasingFactor();
-  if(biasFactor==1)
+  if (biasFactor == 1)
   {
     // not biasing
     emptyParticleChange->Initialize(track);
     return emptyParticleChange;
   }
 
-  if(preStepCopyNo < postStepCopyNo)
+  G4bool rev = biasInfo->IfReverse();
+  if ((!rev && preStepCopyNo < postStepCopyNo) || (rev && preStepCopyNo > postStepCopyNo))
   {
     // getting into more important volume, i.e. do splitting
     trackWeight /= biasFactor;
     particleChange->ProposeParentWeight(trackWeight);
-    for(G4int iClone=1;iClone<biasFactor;iClone++)
+    for (G4int iClone = 1; iClone < biasFactor; iClone++)
     {
       G4Track* clonedTrack = new G4Track(track);
       clonedTrack->SetWeight(trackWeight);
@@ -141,12 +158,12 @@ G4VParticleChange* GRParallelWorldBiasingProcess::PostStepDoIt(
     }
     particleChange->SetSecondaryWeightByProcess(true);
   }
-  else if(preStepCopyNo > postStepCopyNo)
+  else if ((!rev && preStepCopyNo > postStepCopyNo) || (rev && preStepCopyNo < postStepCopyNo))
   {
     // getting into less important volume, i.e. do Russian Rouletting
-    G4double survivalRate = 1.0/biasFactor;
+    G4double survivalRate = 1.0 / biasFactor;
     G4double ran = G4UniformRand();
-    if(ran > survivalRate)
+    if (ran > survivalRate)
     {
       // dead
       particleChange->ProposeTrackStatus(fStopAndKill);
@@ -157,16 +174,18 @@ G4VParticleChange* GRParallelWorldBiasingProcess::PostStepDoIt(
       trackWeight *= biasFactor;
       particleChange->ProposeParentWeight(trackWeight);
     }
-  } 
+  }
   else
   {
     // This should not happen!!
     G4ExceptionDescription ed;
-    ed << "pre step point :  "<<fOldGhostTouchable->GetVolume()->GetName()<<" - copy no. "<<fOldGhostTouchable->GetReplicaNumber()<<"\n"
-       << "post step point : "<<fNewGhostTouchable->GetVolume()->GetName()<<" - copy no. "<<fNewGhostTouchable->GetReplicaNumber();
-    G4Exception("GRParallelWorldBiasingProcess::PostStepDoIt()","GoradProc0001",FatalException,ed);
+    ed << "pre step point :  " << fOldGhostTouchable->GetVolume()->GetName() << " - copy no. "
+       << fOldGhostTouchable->GetReplicaNumber() << "\n"
+       << "post step point : " << fNewGhostTouchable->GetVolume()->GetName() << " - copy no. "
+       << fNewGhostTouchable->GetReplicaNumber();
+    G4Exception("GRParallelWorldBiasingProcess::PostStepDoIt()", "GoradProc0001", FatalException,
+                ed);
   }
 
   return particleChange;
 }
-

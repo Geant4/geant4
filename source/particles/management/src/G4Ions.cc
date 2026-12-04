@@ -40,11 +40,11 @@
 // clang-format off
 G4Ions::G4Ions(
        const G4String&     aName,        G4double            mass,
-       G4double            width,        G4double            charge,   
-       G4int               iSpin,        G4int               iParity,    
-       G4int               iConjugation, G4int               iIsospin,   
+       G4double            width,        G4double            charge,
+       G4int               iSpin,        G4int               iParity,
+       G4int               iConjugation, G4int               iIsospin,
        G4int               iIsospin3,    G4int               gParity,
-       const G4String&     pType,        G4int               lepton,      
+       const G4String&     pType,        G4int               lepton,
        G4int               baryon,       G4int               encoding,
        G4bool              stable,       G4double            lifetime,
        G4DecayTable        *decaytable , G4bool              shortlived,
@@ -178,9 +178,9 @@ G4Ions::G4FloatLevelBase G4Ions::FloatLevelBase(char flbChar)
 G4Ions::G4FloatLevelBase G4Ions::FloatLevelBase(G4int flbIdx)
 {
   // clang-format off
-  static G4Ions::G4FloatLevelBase flb[] = 
+  static G4Ions::G4FloatLevelBase flb[] =
   { noFloat,
-    plusX, plusY, plusZ, plusU, plusV, plusW, 
+    plusX, plusY, plusZ, plusU, plusV, plusW,
     plusR, plusS, plusT, plusA, plusB, plusC, plusD, plusE };
   // clang-format on
   return (flbIdx >= 0 && flbIdx < 15) ? flb[flbIdx] : flb[0];

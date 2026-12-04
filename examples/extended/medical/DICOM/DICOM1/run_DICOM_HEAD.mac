@@ -2,10 +2,10 @@
 #
 # Macro file recommended for the use with DICOM example and built-in physic list.
 # This macro uses the physics list already contained in the Geant4 distribution
-# 
+#
 
 #########################
-# Set of the verboses 
+# Set of the verboses
 #
 /control/verbose 1
 /tracking/verbose 0

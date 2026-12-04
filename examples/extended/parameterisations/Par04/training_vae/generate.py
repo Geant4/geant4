@@ -1,6 +1,6 @@
 """
 ** generate **
-generate showers using a saved VAE model 
+generate showers using a saved VAE model
 """
 import argparse
 

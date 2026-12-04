@@ -99,32 +99,38 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fAbsMaterCmd) {
+  if (command == fAbsMaterCmd)
+  {
     fDetector->SetAbsorberMaterial(newValue);
     return;
   }
 
-  if (command == fGapMaterCmd) {
+  if (command == fGapMaterCmd)
+  {
     fDetector->SetGapMaterial(newValue);
     return;
   }
 
-  if (command == fAbsThickCmd) {
+  if (command == fAbsThickCmd)
+  {
     fDetector->SetAbsorberThickness(fAbsThickCmd->GetNewDoubleValue(newValue));
     return;
   }
 
-  if (command == fGapThickCmd) {
+  if (command == fGapThickCmd)
+  {
     fDetector->SetGapThickness(fGapThickCmd->GetNewDoubleValue(newValue));
     return;
   }
 
-  if (command == fSizeYZCmd) {
+  if (command == fSizeYZCmd)
+  {
     fDetector->SetCalorSizeYZ(fSizeYZCmd->GetNewDoubleValue(newValue));
     return;
   }
 
-  if (command == fNbLayersCmd) {
+  if (command == fNbLayersCmd)
+  {
     fDetector->SetNbOfLayers(fNbLayersCmd->GetNewIntValue(newValue));
     return;
   }

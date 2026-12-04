@@ -231,7 +231,7 @@ G4MultiLevelLocator::EstimateIntersectionPoint(const G4FieldTrack& CurveStartPoi
 
   // Final_section boolean store
   //
-  G4bool fin_section_depth[max_depth];
+  G4bool fin_section_depth[max_depth + 1];  // depth can reach max_depth.
   for (bool& idepth : fin_section_depth)
   {
     idepth = true;

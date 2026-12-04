@@ -1,4 +1,4 @@
-#ifdef batch  
+#ifdef batch
 
       PROGRAM main
 *
@@ -21,7 +21,7 @@
 *
       STOP
       END
-      
+
 #else
 
       PROGRAM main

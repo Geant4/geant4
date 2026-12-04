@@ -92,6 +92,13 @@ void DetectorConstruction::DefineMaterials()
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
+  G4GeometryManager::GetInstance()->OpenGeometry();
+  G4PhysicalVolumeStore::GetInstance()->Clean();
+  G4LogicalVolumeStore::GetInstance()->Clean();
+  G4SolidStore::GetInstance()->Clean();
+  fSpheres.clear();
+  fLVolumes.clear();
+
   // Absorber
   //
   G4Sphere* sAbsor = new G4Sphere("Absorber",  // name
@@ -116,7 +123,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   //
   fLayerThickness = fAbsorRadius / fNbOfLayers;
 
-  for (G4int i = 1; i <= fNbOfLayers; i++) {
+  for (G4int i = 1; i <= fNbOfLayers; i++)
+  {
     G4Sphere* sLayer =
       new G4Sphere("Layer", (i - 1) * fLayerThickness, i * fLayerThickness, 0., twopi, 0., pi);
 
@@ -161,20 +169,26 @@ void DetectorConstruction::PrintParameters()
 void DetectorConstruction::SetRadius(G4double value)
 {
   // geometry was already constructed - scale radii of all spheres
-  if (fAbsor) {
+  if (fAbsor)
+  {
     G4double scale = value / fAbsorRadius;
-    for (auto solid : fSpheres) {
-      if (scale > 1.0) {
+    for (auto solid : fSpheres)
+    {
+      if (scale > 1.0)
+      {
         solid->SetOuterRadius(solid->GetOuterRadius() * scale);
         solid->SetInnerRadius(solid->GetInnerRadius() * scale);
       }
-      else {
+      else
+      {
         solid->SetInnerRadius(solid->GetInnerRadius() * scale);
         solid->SetOuterRadius(solid->GetOuterRadius() * scale);
       }
     }
   }
   fAbsorRadius = value;
+  fLayerThickness = fAbsorRadius / fNbOfLayers;
+  if (fAbsor) G4RunManager::GetRunManager()->GeometryHasBeenModified();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -184,13 +198,16 @@ void DetectorConstruction::SetMaterial(G4String materialChoice)
   // search the material by its name
   G4Material* pttoMaterial = G4Material::GetMaterial(materialChoice);
 
-  if (pttoMaterial && pttoMaterial != fAbsorMaterial) {
+  if (pttoMaterial && pttoMaterial != fAbsorMaterial)
+  {
     fAbsorMaterial = pttoMaterial;
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
 
     // geometry was already constructed - only change material
-    if (fAbsor) {
-      for (auto lv : fLVolumes) {
+    if (fAbsor)
+    {
+      for (auto lv : fLVolumes)
+      {
         lv->SetMaterial(fAbsorMaterial);
       }
     }

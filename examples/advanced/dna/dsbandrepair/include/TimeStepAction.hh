@@ -30,24 +30,23 @@
 #ifndef CHEMITACTION_H
 #define CHEMITACTION_H
 
-#include "G4UserTimeStepAction.hh"
 #include "G4ChemTimeStepModel.hh"
+#include "G4UserTimeStepAction.hh"
 class G4ParticleDefinition;
 class TimeStepAction : public G4UserTimeStepAction
 {
-    public:
+  public:
     TimeStepAction();
     ~TimeStepAction() override = default;
     TimeStepAction(const TimeStepAction& other);
     TimeStepAction& operator=(const TimeStepAction& other);
 
-    void UserReactionAction(const G4Track&a, const G4Track&b,
-                                    const std::vector<G4Track*>* products) override;
+    void UserReactionAction(const G4Track& a, const G4Track& b,
+                            const std::vector<G4Track*>* products) override;
 
     void StartProcessing() override;
 
-private:
-
+  private:
     G4int fReactif1{0};
     G4int fReactif2{0};
     G4int fProduct1{0};
@@ -56,4 +55,4 @@ private:
     G4int SetParticleFlag(const G4ParticleDefinition*);
 };
 
-#endif // ITACTION_H
+#endif  // ITACTION_H

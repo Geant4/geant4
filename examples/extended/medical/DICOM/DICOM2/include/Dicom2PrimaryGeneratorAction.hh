@@ -26,8 +26,8 @@
 /// \file Dicom2PrimaryGeneratorAction.hh
 /// \brief Definition of the Dicom2PrimaryGeneratorAction class
 
-#ifndef Dicom2PrimaryGeneratorAction_h
-#define Dicom2PrimaryGeneratorAction_h 1
+#ifndef DICOM2PRIMARYGENERATORACTION_H
+#define DICOM2PRIMARYGENERATORACTION_H
 
 #include "G4ParticleGun.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"

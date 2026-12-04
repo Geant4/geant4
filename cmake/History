@@ -6,6 +6,68 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-12-01 Juan Miguel Carceller (cmake-V11-04-15)
+- Make `geant4-config --check-datasets` exit with a non-zero status when any
+  dataset is not found, so that scripts can check the installation.
+
+## 2026-11-14 Juan Miguel Carceller (cmake-V11-04-14)
+- Support opt-in builds with `CMAKE_UNITY_BUILD` by using target-level private
+  include paths and excluding sources that conflict in combined translation units.
+
+## 2026-11-07 Ivana Hrivnacova (cmake-V11-04-13)
+- Added the GEANT4_BUILD_FIELD_STATISTICS option to enable collection of
+  detailed per-thread field-propagation statistics.
+
+## 2026-11-06 Gabriele Cosmo (cmake-V11-04-12)
+- In G4InterfaceOptions.cmake, find Qt before SoQt and VTK to preserve access
+  to Qt's dependency find modules and avoid WrapVulkanHeaders configuration
+  warnings when both drivers are enabled.
+
+# 2026-11-05 Ben Morgan (cmake-V11-04-11)
+- Bump RadioactiveDecay dataset to v6.1.4, which addresses
+  - https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2794
+
+# 2026-11-02 Ben Morgan (cmake-V11-04-10)
+- Bump RadioactiveDecay dataset to v6.1.3, which addresses
+  - https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2748
+  - https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2780
+
+## 2026-10-19 Gabriele Cosmo (cmake-V11-04-09)
+- Include optional dependency include paths and linker flags in build-tree and
+  installed geant4-config scripts, including Xerces-C for GDML support.
+  Keep GUI dependencies separate for --without-gui queries and order external
+  libraries after the Geant4 libraries that use them.
+  Correct Qt6 OpenGLWidgets flags and include VTK libraries and visualization
+  definitions, retaining macOS framework support.
+  Addressing problem report #2496.
+- Preserve resolved library paths, including versioned libraries, and select
+  Windows import libraries instead of DLLs, respecting configuration mappings.
+- Assisted by Codex GPT-6.1 Sol.
+
+## 2026-09-28 Andrei Gheata (cmake-V11-04-08)
+- Detect VecGeom exit-normal API support when configuring USOLIDS, retaining
+  the existing minimum dependency version and older-adapter compatibility.
+
+## 2026-09-22 Gunter Folger (cmake-V11-04-07)
+- In G4CMakeRuless_cxx.cmake, for Intel compiler, suppress warnings for use of c2y feature
+    (in fermi_breakup the use of the macro __COMMON__ triggers such warnings)
+
+## 2026-08-28 Ben Morgan (cmake-V11-04-06)
+- Honour dataset environment variables in geant4-config, if set.
+  - Applies [GitHub PR 110](https://github.com/Geant4/geant4/pull/110)
+
+## 2026-08-04 Ben Morgan (cmake-V11-04-05)
+- Add build type for test coverage monitoring.
+  - Currently only enabled for GNU/Clang compilers
+  - No additional support/functionality for running gcov/lcov/gcovr or exclusions yet.
+
+## 2026-07-10 Ben Morgan (cmake-V11-04-04)
+- Apply [GitHub PR 102](https://github.com/Geant4/geant4/pull/102) to address
+  [Bugzilla 2744](https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2744)
+  - If the build path contains valid but special characters like "+", module composition
+    step can fail due to use of regexing. The patch escapes special characters so they
+    don't get interpreted as regex directives.
+
 ## 2026-05-11 Ben Morgan (cmake-V11-04-03)
 - Bump G4EMLOW dataset to version 9.0 (see #289, !5670).
 
@@ -49,7 +111,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2024-10-29 Ben Morgan (cmake-V11-03-13)
 - Bump G4PARTICLEXS dataset definition to 4.2
-  - See request in Issue #263 
+  - See request in Issue #263
 
 ## 2025-10-24 Ben Morgan (cmake-V11-03-12)
 - Bump G4CHANELLING dataset definition to 2.0
@@ -185,7 +247,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   - Essentially `-O3 -g`, so maximum optimization with debugging symbols
   - Intended to help diagnose FPE exceptions on Alma9/gcc13/c++20 and future
     proof against similar
-- Remove obsolete `Maintainer` build mode that is nothing more than `Debug` 
+- Remove obsolete `Maintainer` build mode that is nothing more than `Debug`
 
 ## 2024-04-30 Ben Morgan (cmake-V11-02-11)
 - Simplifications to Geant4Config.cmake
@@ -217,7 +279,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   - Applies [GitHub PR 63](https://github.com/Geant4/geant4/pull/63)
 
 ## 2024-03-11 Ben Morgan (cmake-V11-02-04)
-- Fix escaping of regex in geant4_module_check to satisfy latest Python3. 
+- Fix escaping of regex in geant4_module_check to satisfy latest Python3.
 
 ## 2024-03-06 Ben Morgan (cmake-V11-02-03)
 - Bump G4PARTICLEXS dataset to v4.1
@@ -225,7 +287,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2024-01-29 Ben Morgan (cmake-V11-02-02)
 - Manually check versions of found SoXX packages to workaround their use of
   the `ExactVersionOnly` version checking strategy in find_package. Geant4
-  only requires a minimum version. 
+  only requires a minimum version.
 
 ## 2024-01-26 Ben Morgan (cmake-V11-02-01)
 - Add -F flag for Qt when on macOS and with a framework build of Qt
@@ -233,7 +295,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2024-01-19 Ben Morgan (cmake-V11-02-00)
 - Add compiler flags for GCC only to help detect/debug LTO-related problems when
-  building with CMAKE_INTERPROCEDURAL_OPTIMIZATION. 
+  building with CMAKE_INTERPROCEDURAL_OPTIMIZATION.
 
 ## 2023-11-28 Ben Morgan (cmake-V11-01-30)
 - Bump minimum VecGeom version to 1.2.6
@@ -275,7 +337,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2023-05-31 Ben Morgan (cmake-V11-01-19)
 - Require Qt5 >= 5.9 if Qt5 support is selected
-  - Version chosen as current system version on oldest support OS (CentOS7)  
+  - Version chosen as current system version on oldest support OS (CentOS7)
 
 ## 2023-05-29 Guy Barrand (cmake-V11-01-18)
 - Templates/Geant4Config.cmake.inm Modules/G4InterfaceOptions.cmake: handle the TOOLSSG_[X11,XT,WINDOWS,QT]_ZB vis drivers.
@@ -342,8 +404,8 @@ It must **not** be used as a substitute for writing good git commit messages!
   - Addresses issue reported on [Geant4 Forum](https://geant4-forum.web.cern.ch/t/missing-g4toolssg-in-geant4-config-in-pre-compiled-geant4-11-1-for-linux/9738)
 
 ## 2023-01-09 Ben Morgan (cmake-V11-01-01)
-- Use PROJECT_ or Geant4_ scoped _SOURCE/BINARY_DIR variables in place of CMAKE_ 
-  scope version to ease use of Geant4 as a CMake subproject. 
+- Use PROJECT_ or Geant4_ scoped _SOURCE/BINARY_DIR variables in place of CMAKE_
+  scope version to ease use of Geant4 as a CMake subproject.
   - Fixes [GitHub PR #52](https://github.com/Geant4/geant4/pull/52)
 
 ## 2022-12-20 Gunter Folger (cmake-V11-01-00)
@@ -369,7 +431,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Keep file timestamps from unpacked data libraries in CMake 3.24 and newer.
 
 ## 2022-10-27 Ben Morgan (cmake-V11-00-45)
-- Fix bug in Qt3D activation as [reported on the Forum](https://geant4-forum.web.cern.ch/t/compiling-geant4-11-1-0-beta-failed-on-built-target-g4physicslist-s/9064/8) 
+- Fix bug in Qt3D activation as [reported on the Forum](https://geant4-forum.web.cern.ch/t/compiling-geant4-11-1-0-beta-failed-on-built-target-g4physicslist-s/9064/8)
 
 ## 2022-10-20 Guy Barrand (cmake-V11-00-44)
 - Modules/G4InterfaceOptions.cmake: remove usage of GEANT4_USE_TOOLSSG since ToolsSG
@@ -382,7 +444,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2022-10-12 Gunter Folger (cmake-V11-00-42)
 - add new dataset G4EMLOW 8.2 as provided by Vladimir:
-    This modification include additions for atomic de-excitation for Z=101-104 
+    This modification include additions for atomic de-excitation for Z=101-104
     and N2 DNA data. No change for existing tests is expected.
 
 ## 2022-10-07 Gabriele Cosmo (cmake-V11-00-41)
@@ -427,7 +489,7 @@ It must **not** be used as a substitute for writing good git commit messages!
    - the environment variables for individual dataset commented in scripts
 
 ## 2022-06-07 Ben Morgan (cmake-V11-00-31)
-- Rationalize interlinked PTL/TBB build options 
+- Rationalize interlinked PTL/TBB build options
 
 ## 2022-05-30 Guilherme Amadio (cmake-V11-00-30)
 - Add options --sh and --csh to geant4-config script
@@ -492,19 +554,19 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Change default value of GEANT4_BUILD_BUILTIN_BACKTRACE to OFF
 
 ## 2022-03-15 Ben Morgan (cmake-V11-00-13)
-- Rationalize declaration and use of internal builds of required externals CLHEP, 
+- Rationalize declaration and use of internal builds of required externals CLHEP,
   zlib, expat, PTL and tools libraries.
 
 ## 2022-03-10 Ben Morgan (cmake-V11-00-12)
 - Remove deprecated functions in G4DeveloperAPI
-- Support declaration and composition of header-only modules and libraries  
+- Support declaration and composition of header-only modules and libraries
 
 ## 2022-03-03 Ben Morgan (cmake-V11-00-11)
 - Provide GEANT4_BUILD_ENABLE_ASSERTIONS option to enable assert() in all
   release build modes (Release, RelWithDebInfo, MinSizeRel)
   - Addresses GitLab Issue #104
 - Forward `CMAKE_<LANG>_FLAGS[_<MODE>]` flags to `geant4_add_test` so that
-  a consistent set is used through the project. 
+  a consistent set is used through the project.
 
 ## 2022-03-07 Gunter Folger (cmake-V11-00-10)
 - fix in CMakeCPackOptions.cmake.in to avoid PATH with only /, without \, for g4_small.bmp
@@ -520,7 +582,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2022-02-11 Ben Morgan (cmake-V11-00-07)
 - Apply [GitHub PR 37](https://github.com/Geant4/geant4/pull/37) from gondiaz.
   - Add G4ptl and G4tasking libraries to link list in geant4-config
-- Fixup: place G4tasking in correct location in dependency list 
+- Fixup: place G4tasking in correct location in dependency list
 
 ## 2022-02-11 Igor Semeniouk (cmake-V11-00-06)
 - Bug fix in functions _g4tc_prepend_path, _g4tc_apppend_path on geant4.bat genaration ( Windows only)
@@ -580,7 +642,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 8 November 2021 - Ben Morgan (cmake-V10-07-47)
 - Retire G4UI/G4INTY_... preprocessor symbols in toolkit build, only required
   by obsolete GNUmake system
-  
+
 2 November 2021 - Gunter Folger (cmake-V10-07-46)
 - switch to new dataset G4EMLOW8.0, given by Vladimir
 

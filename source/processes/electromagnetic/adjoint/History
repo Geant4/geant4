@@ -13,10 +13,10 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4ContinuousGainOfEnergy - updated signature of CorrectionsAlongStep(..)
 
 ## 2024-11-01 Laurent Desorgher (emadjoint-V11-02-01)
-- Add attribute fLastFreeFlightTrackId in G4AdjointForcedInteractionForGamma 
-in order to run adjoint simulation in MT mode 
+- Add attribute fLastFreeFlightTrackId in G4AdjointForcedInteractionForGamma
+in order to run adjoint simulation in MT mode
 - Add attribute fCurrentParticleDef in G4AdjointCSmanager in order
- to run adjoint simulation in MT mode 
+ to run adjoint simulation in MT mode
 
 ## 2024-10-10 Gabriele Cosmo (emadjoint-V11-02-00)
 - Fixed reported Coverity defects for use of const G4String& and std::move().
@@ -46,15 +46,15 @@ in order to run adjoint simulation in MT mode
 # History entries prior to 11.0
 
 29 October 2021: L. Desorgher (emadjoint-V10-07-07)
-- G4AdjointForcedInteractionForGamma : Improve the forced interaction for 
-									gamma reverse tracking for thick shielding 
+- G4AdjointForcedInteractionForGamma : Improve the forced interaction for
+									gamma reverse tracking for thick shielding
 - G4AdjointhIonisationModel : Correct weight correction to limit dependence
 								 of proton dose results on cut in range
-- G4AdjointCSManager :   Fixing of coverity issues 
-	
+- G4AdjointCSManager :   Fixing of coverity issues
+
 - G4VEMAdjointModel : Fixing of coverity issues
 
-	
+
 18 July 2021: V. Ivanchenko (emadjoint-V10-07-06)
 G4AdjointCSManager - updated interfaces to G4PhysicsVector
 
@@ -280,6 +280,3 @@ Coverity fixes
 
 14 Nov 2008: G.Cosmo (emadjoint-V09-01-00)
 - First commit.
-
-
-

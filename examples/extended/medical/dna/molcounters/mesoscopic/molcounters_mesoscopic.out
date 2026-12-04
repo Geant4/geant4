@@ -1,0 +1,855 @@
+Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Forcing G4RunManager type...
+
+        ############################################
+        !!! WARNING - FPE detection is activated !!!
+        ############################################
+
+
+          ################################
+          !!! G4Backtrace is activated !!!
+          ################################
+
+
+**************************************************************
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
+                       Copyright : Geant4 Collaboration
+                      References : NIM A 506 (2003), 250-303
+                                 : IEEE-TNS 53 (2006), 270-278
+                                 : NIM A 835 (2016), 186-225
+                             WWW : http://geant4.org/
+**************************************************************
+
+G4MoleculeCounterManager::RegisterCounter (master)
+G4MoleculeCounterManager::RegisterCounter (master)
+Visualization Manager instantiating with verbosity "warnings (3)"...
+Visualization Manager initialising...
+Registering graphics systems...
+
+You have successfully registered the following graphics systems.
+Registered graphics systems are:
+  ASCIITree (ATree)
+  DAWNFILE (DAWNFILE)
+  RayTracer (RT)
+  VRML2FILE (VRML2FILE)
+  gMocrenFile (gMocrenFile)
+  TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
+  OpenGLImmediateQt (OGLIQt, OGLI)
+  OpenGLStoredQt (OGLSQt, OGLS)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
+  RayTracerX (RTX)
+  RayTracerQt (RTQt)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
+  TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
+  TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
+  TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
+You may choose a graphics system (driver) with a parameter of
+the command "/vis/open" or "/vis/sceneHandler/create",
+or you may omit the driver parameter and choose at run time:
+- by argument in the construction of G4VisExecutive
+- by environment variable "G4VIS_DEFAULT_DRIVER"
+- by entry in "~/.g4session"
+- by build flags.
+- Note: This feature is not allowed in batch mode.
+For further information see "examples/basic/B1/exampleB1.cc"
+and "vis.mac".
+
+Registering model factories...
+
+You have successfully registered the following model factories.
+Registered model factories:
+  generic
+  drawByAttribute
+  drawByCharge
+  drawByOriginVolume
+  drawByParticleID
+  drawByEncounteredVolume
+
+Registered models:
+  None
+
+Registered filter factories:
+  attributeFilter
+  chargeFilter
+  originVolumeFilter
+  particleFilter
+  encounteredVolumeFilter
+
+Registered filters:
+  None
+
+You have successfully registered the following user vis actions.
+Run Duration User Vis Actions: none
+End of Event User Vis Actions: none
+End of Run User Vis Actions: none
+
+Some /vis commands (optionally) take a string to specify colour.
+"/vis/list" to see available colours.
+*** /run/numberOfThreads command is issued in sequential mode.
+Command is ignored.
+G4SDManager::AddNewCollection : the collection <mfDetector/MoleculeCounts> is registered at 1
+New sensitive detector <mfDetector> is registered at /
+G4MoleculeCounterManager::Initialize (master)
+--------------------------------------------------------------------------------
+ ::           G4MoleculeCounterManager::ManagerFlagsAreReasonable()          :: 
+--------------------------------------------------------------------------------
+  Manager flags are set to:
+   - ResetCountersBeforeEvent      = true
+   - ResetCountersBeforeRun        = false
+   - AccumulateCounterIntoMaster   = true
+   - ResetMasterCounterWithWorkers = false
+
+  The G4MoleculeCounterManager has verified the accumulation and reset
+   flags and identified that they match the following cases:
+ (case1) assumes UserScorer::EndOfEvent + Run::Merge + 
+         RunAction::EndOfRunAction->UserScorer
+ (case3) assumes RunAction::EndOfRunAction(Master)->CounterManager
+--------------------------------------------------------------------------------
+  Ensure that your code is using any of these pipelines to extract the
+   molecule counter data from the manager.
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+Number of chemical species involved in reactions = 18
+Reaction                                    Reaction Rate [dm3/(mol*s)]   
+----------------------------------------------------------------------------
+H3O^1 + OH^-1 -> No product                 1.13e+11                      
+----------------------------------------------------------------------------
+H3O^1 + O_3^-1 -> °OH^0 + O_2^0            9e+10                         
+----------------------------------------------------------------------------
+H3O^1 + e_aq^-1 -> H^0                      2.11e+10                      
+----------------------------------------------------------------------------
+H3O^1 + O_2^-1 -> HO_2°^0                  4.78e+10                      
+----------------------------------------------------------------------------
+H3O^1 + HO_2^-1 -> H2O2^0                   5e+10                         
+----------------------------------------------------------------------------
+H3O^1 + O^-1 -> °OH^0                      4.78e+10                      
+----------------------------------------------------------------------------
+H3O^1 + OH^-1 -> No product                 0.0112                        
+----------------------------------------------------------------------------
+°OH^0 + °O^0 -> HO_2°^0                  2.02e+10                      
+----------------------------------------------------------------------------
+°OH^0 + H^0 -> No product                  1.55e+10                      
+----------------------------------------------------------------------------
+°OH^0 + °OH^0 -> H2O2^0                   5.5e+09                       
+----------------------------------------------------------------------------
+°OH^0 + H2O2^0 -> HO_2°^0                 2.88e+07                      
+----------------------------------------------------------------------------
+°OH^0 + H_2^0 -> H^0                       3.28e+07                      
+----------------------------------------------------------------------------
+°OH^0 + e_aq^-1 -> OH^-1                   2.95e+10                      
+----------------------------------------------------------------------------
+°OH^0 + OH^-1 -> O^-1                      6.3e+09                       
+----------------------------------------------------------------------------
+°OH^0 + HO_2°^0 -> O_2^0                  7.9e+09                       
+----------------------------------------------------------------------------
+°OH^0 + O_2^-1 -> O_2^0 + OH^-1            1.07e+10                      
+----------------------------------------------------------------------------
+°OH^0 + HO_2^-1 -> HO_2°^0 + OH^-1        8.32e+09                      
+----------------------------------------------------------------------------
+°OH^0 + O^-1 -> HO_2^-1                    1e+09                         
+----------------------------------------------------------------------------
+°OH^0 + O_3^-1 -> O_2^-1 + HO_2°^0        8.5e+09                       
+----------------------------------------------------------------------------
+°OH^0 + OH^-1 -> O^-1                      0.000624                      
+----------------------------------------------------------------------------
+OH^-1 + H^0 -> e_aq^-1                      2.51e+07                      
+----------------------------------------------------------------------------
+OH^-1 + H2O2^0 -> HO_2^-1                   4.71e+08                      
+----------------------------------------------------------------------------
+OH^-1 + HO_2°^0 -> O_2^-1                  6.3e+09                       
+----------------------------------------------------------------------------
+OH^-1 + °O^0 -> HO_2^-1                    4.2e+08                       
+----------------------------------------------------------------------------
+OH^-1 + H3O^1 -> No product                 0.0112                        
+----------------------------------------------------------------------------
+e_aq^-1 + H^0 -> OH^-1 + H_2^0              2.5e+10                       
+----------------------------------------------------------------------------
+e_aq^-1 + e_aq^-1 -> OH^-1 + OH^-1 + H_2^0  6.36e+09                      
+----------------------------------------------------------------------------
+e_aq^-1 + H2O2^0 -> OH^-1 + °OH^0          1.1e+10                       
+----------------------------------------------------------------------------
+e_aq^-1 + O_2^0 -> O_2^-1                   1.74e+10                      
+----------------------------------------------------------------------------
+e_aq^-1 + HO_2°^0 -> HO_2^-1               1.29e+10                      
+----------------------------------------------------------------------------
+e_aq^-1 + O_2^-1 -> H2O2^0 + OH^-1 + OH^-1  1.29e+10                      
+----------------------------------------------------------------------------
+e_aq^-1 + HO_2^-1 -> O^-1 + OH^-1           3.51e+09                      
+----------------------------------------------------------------------------
+e_aq^-1 + O^-1 -> OH^-1 + OH^-1             2.31e+10                      
+----------------------------------------------------------------------------
+e_aq^-1 + H2O^0 -> H^0 + OH^-1              1.58e-05                      
+----------------------------------------------------------------------------
+e_aq^-1 + H3O^1 -> H^0                      0.00209                       
+----------------------------------------------------------------------------
+H^0 + H^0 -> H_2^0                          5.03e+09                      
+----------------------------------------------------------------------------
+H^0 + °O^0 -> °OH^0                       2.02e+10                      
+----------------------------------------------------------------------------
+H^0 + O^-1 -> OH^-1                         2e+10                         
+----------------------------------------------------------------------------
+H^0 + H2O2^0 -> °OH^0                      3.5e+07                       
+----------------------------------------------------------------------------
+H^0 + O_2^0 -> HO_2°^0                     2.1e+10                       
+----------------------------------------------------------------------------
+H^0 + HO_2°^0 -> H2O2^0                    1e+10                         
+----------------------------------------------------------------------------
+H^0 + O_2^-1 -> HO_2^-1                     1e+10                         
+----------------------------------------------------------------------------
+H^0 + H2O^0 -> e_aq^-1 + H3O^1              5.94e-06                      
+----------------------------------------------------------------------------
+H^0 + OH^-1 -> e_aq^-1                      2.48e-06                      
+----------------------------------------------------------------------------
+H_2^0 + °O^0 -> H^0 + °OH^0               4770                          
+----------------------------------------------------------------------------
+H_2^0 + O^-1 -> H^0 + OH^-1                 1.21e+08                      
+----------------------------------------------------------------------------
+H2O2^0 + °O^0 -> HO_2°^0 + °OH^0         1.6e+09                       
+----------------------------------------------------------------------------
+H2O2^0 + O^-1 -> HO_2°^0 + OH^-1           5.55e+08                      
+----------------------------------------------------------------------------
+H2O2^0 + OH^-1 -> HO_2^-1                   4.66e-05                      
+----------------------------------------------------------------------------
+HO_2°^0 + °O^0 -> O_2^0 + °OH^0          2.02e+10                      
+----------------------------------------------------------------------------
+HO_2°^0 + HO_2°^0 -> H2O2^0 + O_2^0       980000                        
+----------------------------------------------------------------------------
+HO_2°^0 + O_2^-1 -> HO_2^-1 + O_2^0        9.7e+07                       
+----------------------------------------------------------------------------
+HO_2°^0 + H2O^0 -> H3O^1 + O_2^-1          0.715                         
+----------------------------------------------------------------------------
+HO_2°^0 + OH^-1 -> O_2^-1                  0.000624                      
+----------------------------------------------------------------------------
+HO_2^-1 + °O^0 -> O_2^-1 + °OH^0          5.3e+09                       
+----------------------------------------------------------------------------
+HO_2^-1 + O^-1 -> O_2^-1 + OH^-1            3.5e+08                       
+----------------------------------------------------------------------------
+HO_2^-1 + H2O^0 -> H2O2^0 + OH^-1           1.36                          
+----------------------------------------------------------------------------
+HO_2^-1 + H3O^1 -> H2O2^0                   0.00495                       
+----------------------------------------------------------------------------
+°O^0 + °O^0 -> O_2^0                      2.2e+10                       
+----------------------------------------------------------------------------
+°O^0 + O_2^0 -> O_3^0                      4e+09                         
+----------------------------------------------------------------------------
+°O^0 + H2O^0 -> °OH^0 + °OH^0            0.001                         
+----------------------------------------------------------------------------
+°O^0 + OH^-1 -> HO_2^-1                    4.16e-05                      
+----------------------------------------------------------------------------
+O^-1 + O_2^0 -> O_3^-1                      3.7e+09                       
+----------------------------------------------------------------------------
+O^-1 + O_2^-1 -> O_2^0 + OH^-1 + OH^-1      6e+08                         
+----------------------------------------------------------------------------
+O^-1 + O^-1 -> H2O2^0 + OH^-1 + OH^-1       1e+08                         
+----------------------------------------------------------------------------
+O^-1 + O_3^-1 -> O_2^-1 + O_2^-1            7e+08                         
+----------------------------------------------------------------------------
+O^-1 + H2O^0 -> °OH^0 + OH^-1              1.36                          
+----------------------------------------------------------------------------
+O^-1 + H3O^1 -> °OH^0                      0.00473                       
+----------------------------------------------------------------------------
+O_2^-1 + H2O^0 -> HO_2°^0 + OH^-1          1.5e-07                       
+----------------------------------------------------------------------------
+O_2^-1 + H3O^1 -> HO_2°^0                  0.00473                       
+----------------------------------------------------------------------------
+O_3^-1 + None^0 -> O^-1 + O_2^0             0.00266                       
+----------------------------------------------------------------------------
+O_3^-1 + H3O^1 -> °OH^0 + O_2^0            0.00891                       
+----------------------------------------------------------------------------
+=======================================================================
+======                 Electromagnetic Physics Parameters      ========
+=======================================================================
+LPM effect enabled                                 true
+Enable creation and use of sampling tables         false
+Apply cuts on all EM processes                     false
+Use combined TransportationWithMsc                 Disabled
+Use general process                                false
+Enable linear polarisation for gamma               false
+Enable photoeffect sampling below K-shell          true
+Enable sampling of quantum entanglement            false
+X-section factor for integral approach             0.8
+Min kinetic energy for tables                      10 eV 
+Max kinetic energy for tables                      600 MeV
+Number of bins per decade of a table               20
+Verbose level                                      1
+Bremsstrahlung energy threshold above which 
+  primary e+- is added to the list of secondary    100 TeV
+Bremsstrahlung energy threshold above which primary
+  muon/hadron is added to the list of secondary    100 TeV
+Positron annihilation at rest model                AllisonPositronium
+Enable 3 gamma annihilation on fly                 false
+Lowest triplet kinetic energy                      1 MeV
+Enable sampling of gamma linear polarisation       false
+5D gamma conversion model type                     0
+5D gamma conversion model on isolated ion          false
+Use RiGe 5D e+e- pair production model by muons    false
+Livermore data directory                           epics_2017
+=======================================================================
+======                 Ionisation Parameters                   ========
+=======================================================================
+Step function for e+-                              (0.2, 0.01 mm)
+Step function for muons/hadrons                    (0.1, 0.05 mm)
+Step function for light ions                       (0.1, 0.02 mm)
+Step function for general ions                     (0.1, 0.001 mm)
+Lowest e+e- kinetic energy                         0 eV 
+Lowest muon/hadron kinetic energy                  1 keV
+Use ICRU90 data                                    true
+Fluctuations of dE/dx are enabled                  true
+Type of fluctuation model for leptons and hadrons  Universal
+Use built-in Birks saturation                      false
+Build CSDA range enabled                           false
+Use cut as a final range enabled                   false
+Enable angular generator interface                 true
+Enable parallel initialisation of physics tables   false
+Max kinetic energy for CSDA tables                 1 GeV
+Max kinetic energy for NIEL computation            0 eV 
+Linear loss limit                                  0.01
+Read data from file for e+e- pair production by mu false
+=======================================================================
+======                 Multiple Scattering Parameters          ========
+=======================================================================
+Type of msc step limit algorithm for e+-           2
+Type of msc step limit algorithm for muons/hadrons 0
+Msc lateral displacement for e+- enabled           true
+Msc lateral displacement for muons and hadrons     false
+Urban msc model lateral displacement alg96         true
+Range factor for msc step limit for e+-            0.08
+Range factor for msc step limit for muons/hadrons  0.2
+Geometry factor for msc step limitation of e+-     2.5
+Safety factor for msc step limit for e+-           0.6
+Skin parameter for msc step limitation of e+-      3
+Lambda limit for msc step limit for e+-            1 mm
+Use Mott correction for e- scattering              true
+Factor used for dynamic computation of angular 
+  limit between single and multiple scattering     1
+Fixed angular limit between single 
+  and multiple scattering                          3.1416 rad
+Upper energy limit for e+- multiple scattering     100 MeV
+Type of electron single scattering model           0
+Type of nuclear form-factor                        1
+Screening factor                                   1
+=======================================================================
+======                 Atomic Deexcitation Parameters          ========
+=======================================================================
+Fluorescence enabled                               true
+Directory in G4LEDATA for fluorescence data files  fluor
+Auger electron cascade enabled                     true
+PIXE atomic de-excitation enabled                  false
+De-excitation module ignores cuts                  true
+Type of PIXE cross section for hadrons             Empirical
+Type of PIXE cross section for e+-                 Livermore
+=======================================================================
+======                 DNA Physics Parameters                  ========
+=======================================================================
+Min DNA electron energy                            10 eV
+Min DNA proton energy                              100 eV
+Min DNA ion energy                                 1000 eV
+Max DNA electron energy                            10 MeV
+Max DNA proton energy                              3e+08 MeV
+Max DNA ion energy                                 100 MeV/u
+Use fast sampling in DNA models                    true
+Use Stationary option in DNA models                false
+Use DNA with multiple scattering of e-             false
+Use DNA multiple ionisation                        false
+Use DNA e- solvation model type                    11003
+Use DNA Chemistry model                            IRT_syn
+=======================================================================
+
+### ===  Deexcitation model UAtomDeexcitation is activated for 1 region:
+          DefaultRegionForTheWorld  true  true  false
+### ===  Auger flag: true
+### ===  Ignore cuts flag:   true
+
+phot:  for gamma SubType=12 BuildTable=false
+      LambdaPrime table from 200 keV to 600 MeV in 72 bins 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+ LivermorePhElectric : Emin=    0 eV  Emax=  600 MeV  SauterGavrila Fluo
+
+compt:  for gamma SubType=13 BuildTable=true
+      Lambda table from 10 eV  to 1 MeV, 21 bins/decade, spline: true
+      LambdaPrime table from 1 MeV to 600 MeV in 57 bins 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   LowEPComptonModel : Emin=    0 eV  Emax=   20 MeV Fluo
+        KleinNishina : Emin=   20 MeV Emax=  600 MeV Fluo
+
+conv:  for gamma SubType=14 BuildTable=true
+      Lambda table from 1.022 MeV to 600 MeV, 28 bins/decade, spline: true
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+     BetheHeitlerLPM : Emin=    0 eV  Emax=  600 MeV  ModifiedTsai
+
+Rayl:  for gamma SubType=11 BuildTable=true
+      Lambda table from 10 eV  to 150 keV, 21 bins/decade, spline: false
+      LambdaPrime table from 150 keV to 600 MeV in 74 bins 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   LivermoreRayleigh : Emin=    0 eV  Emax=  600 MeV  CullenGenerator
+
+msc:  for e-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  GoudsmitSaunderson : Emin=   10 MeV Emax=  600 MeV Nbins=40  10 MeV - 600 MeV
+          StepLim=SafetyPlus Rfact=0.08 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=3 Llim=1 mm
+
+eIoni:  for e-  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.2, 0.01 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        MollerBhabha : Emin=   10 MeV Emax=  600 MeV  deltaVI
+
+eBrem:  for e-  XStype:4  SubType=3
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      LPM flag: true for E > 0.6 GeV,  VertexHighEnergyTh(GeV)= 100000
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+             eBremSB : Emin=   10 MeV Emax=  600 MeV  AngularGen2BS
+
+e-_G4DNAElectronSolvation:  for e- SubType=58 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNAOneStepThermalizationModel_Meesungnoen2002 : Emin=    0 eV  Emax=   10 eV 
+          DummyModel : Emin=   10 eV  Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+e-_G4DNAElastic:  for e- SubType=51 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNAUeharaScreenedRutherfordElasticModel : Emin=    0 eV  Emax=   10 MeV
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+e-_G4DNAExcitation:  for e- SubType=52 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNAEmfietzoglouExcitationModel : Emin=    0 eV  Emax=   10 MeV
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+e-_G4DNAIonisation:  for e- SubType=53 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNAEmfietzoglouIonisationModel : Emin=    0 eV  Emax=   10 MeV  deltaBorn Fluo
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+msc:  for e+  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  600 MeV Nbins=140 100 eV  - 600 MeV
+          StepLim=SafetyPlus Rfact=0.08 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=3 Llim=1 mm
+
+eIoni:  for e+  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.2, 0.01 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        MollerBhabha : Emin=    0 eV  Emax=  600 MeV  deltaVI
+
+eBrem:  for e+  XStype:4  SubType=3
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      LPM flag: true for E > 0.6 GeV,  VertexHighEnergyTh(GeV)= 100000
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+             eBremSB : Emin=    0 eV  Emax=  600 MeV  AngularGen2BS
+
+annihil:  for e+ XStype:2 SubType=5 AtRestModel:Allison BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            eplus2gg : Emin=    0 eV  Emax=  600 MeV
+
+msc:  for proton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    1 MeV Emax=  600 MeV Nbins=60   1 MeV - 600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+hIoni:  for proton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          BetheBloch : Emin=  300 MeV Emax=  600 MeV  deltaVI
+
+proton_G4DNAElastic:  for proton SubType=51 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  DNAIonElasticModel : Emin=    0 eV  Emax=    1 MeV
+          DummyModel : Emin=    1 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+proton_G4DNAExcitation:  for proton SubType=52 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNAMillerGreenExcitationModel : Emin=    0 eV  Emax=  500 keV
+DNABornExcitationModel : Emin=  500 keV Emax=  100 MeV
+DNARPWBAExcitationModel : Emin=  100 MeV Emax=  300 MeV
+          DummyModel : Emin=  300 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+proton_G4DNAIonisation:  for proton SubType=53 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNARuddIonisationExtendedModel : Emin=    0 eV  Emax=  500 keV  deltaRudd Fluo
+DNABornIonisationModel : Emin=  500 keV Emax=  100 MeV  deltaBorn Fluo
+DNARPWBAIonisationModel : Emin=  100 MeV Emax=  300 MeV  deltaBorn Fluo
+          DummyModel : Emin=  300 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+proton_G4DNAChargeDecrease:  for proton SubType=56 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNADingfelderChargeDecreaseModel : Emin=    0 eV  Emax=  100 MeV
+          DummyModel : Emin=  100 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+msc:  for GenericIon  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+ionIoni:  for GenericIon  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.001 mm), integ: 3, fluct: true, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+    LindhardSorensen : Emin=  100 MeV Emax=  600 MeV  deltaVI
+
+GenericIon_G4DNAIonisation:  for GenericIon SubType=53 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNAIonIonisationModel : Emin=    0 eV  Emax=  100 MeV
+          DummyModel : Emin=  100 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+nuclearStopping:  for GenericIon SubType=8 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+hIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  600 MeV  deltaVI
+
+msc:  for alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    1 MeV Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+ionIoni:  for alpha  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: true, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          BetheBloch : Emin=397.26 MeV Emax=  600 MeV  deltaVI
+
+alpha_G4DNAElastic:  for alpha SubType=51 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  DNAIonElasticModel : Emin=    0 eV  Emax=    1 MeV
+          DummyModel : Emin=    1 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+alpha_G4DNAExcitation:  for alpha SubType=52 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNAMillerGreenExcitationModel : Emin=    0 eV  Emax=397.26 MeV
+          DummyModel : Emin=397.26 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+alpha_G4DNAIonisation:  for alpha SubType=53 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNARuddIonisationExtendedModel : Emin=    0 eV  Emax=397.26 MeV  deltaRudd Fluo
+          DummyModel : Emin=397.26 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+alpha_G4DNAChargeDecrease:  for alpha SubType=56 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNADingfelderChargeDecreaseModel : Emin=    0 eV  Emax=  100 MeV
+          DummyModel : Emin=  100 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+msc:  for alpha+  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    1 MeV Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+hIoni:  for alpha+  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          BetheBloch : Emin=397.264 MeV Emax=  600 MeV  deltaVI
+
+alpha+_G4DNAElastic:  for alpha+ SubType=51 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  DNAIonElasticModel : Emin=    0 eV  Emax=    1 MeV
+          DummyModel : Emin=    1 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+alpha+_G4DNAExcitation:  for alpha+ SubType=52 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNAMillerGreenExcitationModel : Emin=    0 eV  Emax=397.264 MeV
+          DummyModel : Emin=397.264 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+alpha+_G4DNAIonisation:  for alpha+ SubType=53 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNARuddIonisationExtendedModel : Emin=    0 eV  Emax=397.264 MeV  deltaRudd Fluo
+          DummyModel : Emin=397.264 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+alpha+_G4DNAChargeIncrease:  for alpha+ SubType=57 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNADingfelderChargeIncreaseModel : Emin=    0 eV  Emax=  100 MeV
+          DummyModel : Emin=  100 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+alpha+_G4DNAChargeDecrease:  for alpha+ SubType=56 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNADingfelderChargeDecreaseModel : Emin=    0 eV  Emax=  100 MeV
+          DummyModel : Emin=  100 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+msc:  for anti_proton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+hIoni:  for anti_proton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=    2 MeV  deltaVI
+          BetheBloch : Emin=    2 MeV Emax=  600 MeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    1 MeV Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          BetheBloch : Emin=199.901 MeV Emax=  600 MeV  deltaVI
+
+deuteron_G4DNAIonisation:  for deuteron SubType=53 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNARuddIonisationExtendedModel : Emin=    0 eV  Emax=199.901 MeV  deltaRudd Fluo
+          DummyModel : Emin=199.901 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+helium_G4DNAElastic:  for helium SubType=51 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  DNAIonElasticModel : Emin=    0 eV  Emax=    1 MeV
+          DummyModel : Emin=    1 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+helium_G4DNAExcitation:  for helium SubType=52 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNAMillerGreenExcitationModel : Emin=    0 eV  Emax=397.264 MeV
+          DummyModel : Emin=397.264 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+helium_G4DNAIonisation:  for helium SubType=53 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNARuddIonisationExtendedModel : Emin=    0 eV  Emax=397.264 MeV  deltaRudd Fluo
+          DummyModel : Emin=397.264 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+helium_G4DNAChargeIncrease:  for helium SubType=57 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNADingfelderChargeIncreaseModel : Emin=    0 eV  Emax=  100 MeV
+          DummyModel : Emin=  100 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+hydrogen_G4DNAElastic:  for hydrogen SubType=51 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+  DNAIonElasticModel : Emin=    0 eV  Emax=    1 MeV
+          DummyModel : Emin=    1 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+hydrogen_G4DNAExcitation:  for hydrogen SubType=52 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNAMillerGreenExcitationModel : Emin=    0 eV  Emax=  500 keV
+          DummyModel : Emin=  500 keV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+hydrogen_G4DNAIonisation:  for hydrogen SubType=53 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNARuddIonisationExtendedModel : Emin=    0 eV  Emax=  100 MeV  deltaRudd Fluo
+          DummyModel : Emin=  100 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+hydrogen_G4DNAChargeIncrease:  for hydrogen SubType=57 BuildTable=false
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNADingfelderChargeIncreaseModel : Emin=    0 eV  Emax=  100 MeV
+          DummyModel : Emin=  100 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:true Skin=1 Llim=1 mm
+
+msc:  for kaon+  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+hIoni:  for kaon+  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=1.05231 MeV  deltaVI
+          BetheBloch : Emin=1.05231 MeV Emax=  600 MeV  deltaVI
+
+msc:  for kaon-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+hIoni:  for kaon-  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=1.05231 MeV  deltaVI
+          BetheBloch : Emin=1.05231 MeV Emax=  600 MeV  deltaVI
+
+msc:  for mu+  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+hIoni:  for mu+  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=225.219 keV  deltaVI
+          BetheBloch : Emin=225.219 keV Emax=  600 MeV  deltaVI
+
+msc:  for mu-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+hIoni:  for mu-  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=225.219 keV  deltaVI
+          BetheBloch : Emin=225.219 keV Emax=  600 MeV  deltaVI
+
+msc:  for pi+  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+hIoni:  for pi+  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=297.505 keV  deltaVI
+          BetheBloch : Emin=297.505 keV Emax=  600 MeV  deltaVI
+
+msc:  for pi-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+hIoni:  for pi-  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=297.505 keV  deltaVI
+          BetheBloch : Emin=297.505 keV Emax=  600 MeV  deltaVI
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:false Skin=3 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: true
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: true, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  600 MeV  deltaVI
+### Run 0 starts.
+### Run 0 starts.
+--> Event 0 starts.
+G4MoleculeCounterManager::ResetCounters (master)
+G4VUserMoleculeCounter<32G4MesoscopicMoleculeCounterIndex>(SpatialMolecules)::ResetCounter
+
+DNAIndependentReactionTimeModel will be used ==========================
+
+=======================================================================
+
+G4MoleculeCounterManager::Initialize (master)
+--------------------------------------------------------------------------------
+ ::           G4MoleculeCounterManager::ManagerFlagsAreReasonable()          :: 
+--------------------------------------------------------------------------------
+  Manager flags are set to:
+   - ResetCountersBeforeEvent      = true
+   - ResetCountersBeforeRun        = false
+   - AccumulateCounterIntoMaster   = true
+   - ResetMasterCounterWithWorkers = false
+
+  The G4MoleculeCounterManager has verified the accumulation and reset
+   flags and identified that they match the following cases:
+ (case1) assumes UserScorer::EndOfEvent + Run::Merge + 
+         RunAction::EndOfRunAction->UserScorer
+ (case3) assumes RunAction::EndOfRunAction(Master)->CounterManager
+--------------------------------------------------------------------------------
+  Ensure that your code is using any of these pipelines to extract the
+   molecule counter data from the manager.
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+There is no scavenger
+G4MesoscopicMoleculeCounter(SpatialMolecules)::SetMeshSnapshot at time: 1 us  (Resolution: 50 nm )
+G4MesoscopicMoleculeCounter(SpatialMolecules)::SetMeshSnapshot at time: 10 us  (Resolution: 400 nm )
+G4MesoscopicMoleculeCounter(SpatialMolecules)::SetMeshSnapshot at time: 100 us  (Resolution: 1.6 um )
+G4MesoscopicMoleculeCounter(SpatialMolecules)::SetMeshSnapshot at time: 1 ms  (Resolution: 1.6 um )
+G4MesoscopicMoleculeCounter(SpatialMolecules)::SetMeshSnapshot at time: 10 ms  (Resolution: 3.2 um )
+G4MesoscopicMoleculeCounter(SpatialMolecules)::SetMeshSnapshot at time: 100 ms  (Resolution: 3.2 um )
+There is no scavenger
+G4MesoscopicMoleculeCounter(SpatialMolecules)::SetMeshSnapshot at time: 1 s   (Resolution: 6.25 nm )
+G4MoleculeCounterManager::ResetCounters (master)
+G4VUserMoleculeCounter<32G4MesoscopicMoleculeCounterIndex>(SpatialMolecules)::ResetCounter
+There is no scavenger
+There is no scavenger
+G4MoleculeCounterManager::ResetCounters (master)
+G4VUserMoleculeCounter<32G4MesoscopicMoleculeCounterIndex>(SpatialMolecules)::ResetCounter
+There is no scavenger
+There is no scavenger
+G4MoleculeCounterManager::ResetCounters (master)
+G4VUserMoleculeCounter<32G4MesoscopicMoleculeCounterIndex>(SpatialMolecules)::ResetCounter
+There is no scavenger
+There is no scavenger
+G4MoleculeCounterManager::ResetCounters (master)
+G4VUserMoleculeCounter<32G4MesoscopicMoleculeCounterIndex>(SpatialMolecules)::ResetCounter
+There is no scavenger
+There is no scavenger
+G4MoleculeCounterManager::ResetCounters (master)
+G4VUserMoleculeCounter<32G4MesoscopicMoleculeCounterIndex>(SpatialMolecules)::ResetCounter
+There is no scavenger
+There is no scavenger
+G4MoleculeCounterManager::ResetCounters (master)
+G4VUserMoleculeCounter<32G4MesoscopicMoleculeCounterIndex>(SpatialMolecules)::ResetCounter
+There is no scavenger
+There is no scavenger
+G4MoleculeCounterManager::ResetCounters (master)
+G4VUserMoleculeCounter<32G4MesoscopicMoleculeCounterIndex>(SpatialMolecules)::ResetCounter
+There is no scavenger
+There is no scavenger
+G4MoleculeCounterManager::ResetCounters (master)
+G4VUserMoleculeCounter<32G4MesoscopicMoleculeCounterIndex>(SpatialMolecules)::ResetCounter
+There is no scavenger
+There is no scavenger
+G4MoleculeCounterManager::ResetCounters (master)
+G4VUserMoleculeCounter<32G4MesoscopicMoleculeCounterIndex>(SpatialMolecules)::ResetCounter
+There is no scavenger
+There is no scavenger
+End of Global Run totaling nEvents = 10
+--- BEGIN COUNTER MAP INDEX DUMP ---
+---  END  COUNTER MAP INDEX DUMP ---
+--- BEGIN COUNTER MAP DUMP ---
+---  END  COUNTER MAP DUMP ---
+Graphics systems deleted.
+Visualization Manager deleting...

@@ -38,8 +38,8 @@
 //
 //----------------------------------------------------------------------------
 //
-#ifndef HIJING_h
-#define HIJING_h 1
+#ifndef HIJING_H
+#define HIJING_H
 
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"

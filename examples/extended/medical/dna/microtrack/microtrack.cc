@@ -41,6 +41,10 @@
 // Example ref. paper: A. Baratto-Roldan et al., Front Phys 9 (2021) 726787
 //
 
+#include "ActionInitialization.hh"
+#include "DetectorConstruction.hh"
+#include "PhysicsList.hh"
+
 #include "G4RunManagerFactory.hh"
 #include "G4SteppingVerbose.hh"
 #include "G4Types.hh"
@@ -48,10 +52,6 @@
 #include "G4UImanager.hh"
 #include "G4VisExecutive.hh"
 #include "Randomize.hh"
-
-#include "ActionInitialization.hh"
-#include "DetectorConstruction.hh"
-#include "PhysicsList.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -69,10 +69,10 @@ int main(int argc, char** argv)
   G4SteppingVerbose::UseBestUnit(precision);
 
   // Creating run manager
-  auto runManager =
-    G4RunManagerFactory::CreateRunManager(G4RunManagerType::Default);
+  auto runManager = G4RunManagerFactory::CreateRunManager(G4RunManagerType::Default);
 
-  if (argc == 3) {
+  if (argc == 3)
+  {
     G4int nThreads = G4UIcommand::ConvertToInt(argv[2]);
     runManager->SetNumberOfThreads(nThreads);
   }
@@ -92,7 +92,8 @@ int main(int argc, char** argv)
   // get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (ui) {
+  if (ui)
+  {
     // interactive mode
     visManager = new G4VisExecutive;
     visManager->Initialize();
@@ -100,7 +101,8 @@ int main(int argc, char** argv)
     ui->SessionStart();
     delete ui;
   }
-  else {
+  else
+  {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];

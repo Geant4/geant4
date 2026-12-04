@@ -46,7 +46,7 @@ enum Mode
   Soft,
   Hard
 };
-}
+}  // namespace FilterMode
 
 template<typename T>
 class G4VisFilterManager

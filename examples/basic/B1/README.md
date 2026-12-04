@@ -10,14 +10,13 @@
    The setup consists of a an envelope of box shape containing two
    volumes: a spherical cone and a trapezoid.
 
-   In this example we use  some common materials materials for medical
+   In this example we use some common materials for medical
    applications. The envelope is made of water and the two inner volumes
    are made from tissue and bone materials.
    The materials are created with the help of the G4NistManager class,
    which allows to build a material from the NIST database using their
    names. Available materials and their compositions can be found in
-   <a href="http://geant4.web.cern.ch/geant4/UserDocumentation/UsersGuides
-                                    /ForApplicationDeveloper/html/apas10.html">
+   <a href="https://geant4-userdoc.web.cern.ch/UsersGuides/ForApplicationDeveloper/html/Appendix/materialNames.html">
    the Geant4 User's Guide for Application Developers, Appendix 10:
    Geant4 Materials Database
    </a>.
@@ -28,8 +27,7 @@
    in this example are set in the QBBC physics list. This physics list
    requires data files for electromagnetic and hadronic processes.
    See more on installation of the datasets in
-   <a href="http://geant4.web.cern.ch/geant4/UserDocumentation/UsersGuides
-                                         /InstallationGuide/html/ch03s03.html">
+   <a href="https://geant4-userdoc.web.cern.ch/UsersGuides/InstallationGuide/html/installguide.html">
    Geant4 Installation Guide, Chapter 3.3: Note On Geant4 Datasets </a>.
    The following datasets: G4LEDATA, G4LEVELGAMMADATA, G4NEUTRONXSDATA,
    G4SAIDXSDATA and G4ENSDFSTATEDATA are mandatory for this example.
@@ -45,7 +43,7 @@
    A newly introduced class, B1::ActionInitialization, instantiates and registers
    to Geant4 kernel all user action classes.
 
-   While in sequential mode the action classes are instatiated just once,
+   While in sequential mode the action classes are instantiated just once,
    via invoking the method:
       B1::ActionInitialization::Build()
    in multi-threading mode the same method is invoked for each thread worker
@@ -120,9 +118,9 @@
        - The window-size-hint can optionally be added, e.g:
        - (bash) export G4VIS_DEFAULT_DRIVER="RayTracerQt 1000x1000-0+0"
    - on the command line, precede the app invocation, e.g:
-     - ```
-       G4VIS_DEFAULT_DRIVER=Vtk ./<application-name>
-       ```
+     ```
+     G4VIS_DEFAULT_DRIVER=Vtk ./<application-name>
+     ```
    - with ~/.g4session.
 
    For other suggestions for G4VIS_DEFAULT_DRIVER (see list of registered
@@ -201,5 +199,3 @@ Idle> exit
 % exampleB1 run2.mac
 % exampleB1 exampleB1.in > exampleB1.out
 ```
-
-

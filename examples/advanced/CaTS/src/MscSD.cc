@@ -41,32 +41,30 @@
 
 // Geant4 headers
 #include "G4HCofThisEvent.hh"
-#include "G4Step.hh"
 #include "G4SDManager.hh"
+#include "G4Step.hh"
 // project headers
-#include "MscSD.hh"
 #include "ConfigurationManager.hh"
+#include "MscSD.hh"
 
-MscSD::MscSD(G4String name)
-  : G4VSensitiveDetector(name)
+MscSD::MscSD(G4String name) : G4VSensitiveDetector(name)
 {
   G4String HCname = name + "_HC";
   collectionName.insert(HCname);
-  G4cout << collectionName.size() << "   MscSD name:  " << name
-         << " collection Name: " << HCname << G4endl;
-  fHCID   = -1;
+  G4cout << collectionName.size() << "   MscSD name:  " << name << " collection Name: " << HCname
+         << G4endl;
+  fHCID = -1;
   verbose = ConfigurationManager::getInstance()->isEnable_verbose();
 }
 
 void MscSD::Initialize(G4HCofThisEvent* hce)
 {
-  fMscHitsCollection =
-    new MscHitsCollection(SensitiveDetectorName, collectionName[0]);
-  if(fHCID < 0)
+  fMscHitsCollection = new MscHitsCollection(SensitiveDetectorName, collectionName[0]);
+  if (fHCID < 0)
   {
-    if(verbose)
-      G4cout << "MscSD::Initialize:  " << SensitiveDetectorName << "   "
-             << collectionName[0] << G4endl;
+    if (verbose)
+      G4cout << "MscSD::Initialize:  " << SensitiveDetectorName << "   " << collectionName[0]
+             << G4endl;
     fHCID = G4SDManager::GetSDMpointer()->GetCollectionID(collectionName[0]);
   }
   hce->AddHitsCollection(fHCID, fMscHitsCollection);
@@ -75,16 +73,14 @@ void MscSD::Initialize(G4HCofThisEvent* hce)
 
 G4bool MscSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 {
-  if(!done)
+  if (!done)
   {
-    if(aStep->GetTrack()->GetParentID() ==
-       0)  // only care about the primary particle
+    if (aStep->GetTrack()->GetParentID() == 0)  // only care about the primary particle
     {
       const G4StepPoint* postStep = aStep->GetPostStepPoint();
-      if(postStep->GetStepStatus() == fGeomBoundary)
+      if (postStep->GetStepStatus() == fGeomBoundary)
       {
-        MscHit* newHit =
-          new MscHit(postStep->GetKineticEnergy(), postStep->GetMomentum());
+        MscHit* newHit = new MscHit(postStep->GetKineticEnergy(), postStep->GetMomentum());
         fMscHitsCollection->insert(newHit);
         done = true;
       }
@@ -96,6 +92,5 @@ G4bool MscSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 void MscSD::EndOfEvent(G4HCofThisEvent*)
 {
   G4int NbHits = fMscHitsCollection->entries();
-  if(verbose)
-    G4cout << " Number of MscHits:  " << NbHits << G4endl;
+  if (verbose) G4cout << " Number of MscHits:  " << NbHits << G4endl;
 }

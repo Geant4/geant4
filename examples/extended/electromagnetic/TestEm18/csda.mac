@@ -13,14 +13,14 @@
 /run/setCut 100 km
 #
 /process/em/verbose 0
-/process/em/printParameters 
+/process/em/printParameters
 #
 /run/initialize
 #
 /process/eLoss/fluct false
 /process/eLoss/StepFunction 1 1 mm
 #
-/gun/particle e- 
+/gun/particle e-
 /gun/energy 20 MeV
 #
 /run/beamOn 1

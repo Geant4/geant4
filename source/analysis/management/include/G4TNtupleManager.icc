@@ -121,7 +121,8 @@ G4bool G4TNtupleManager<NT, FT>::FillNtupleTColumn(G4int ntupleId, G4int columnI
   auto icolumn = ntuple->columns()[index];
 
   // get column and check its type
-  auto column = dynamic_cast<typename NT::template column<T>*>(icolumn);
+  using ColumnType = typename NT::template column<T>;
+  auto column = static_cast<ColumnType*>(icolumn->cast(ColumnType::id_class()));
   if (!column)
   {
     G4Analysis::Warn(

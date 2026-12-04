@@ -33,7 +33,7 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // PhysicsList header
@@ -41,56 +41,53 @@
 //  History:
 //  -------
 //  5/12/05: AH - modified member functions for new hadronic constructor
-//  
+//
 //
 // --------------------------------------------------------------
 
-#ifndef DMXPhysicsList_h
-#define DMXPhysicsList_h 1
+#ifndef DMXPHYSICSLIST_H
+#define DMXPHYSICSLIST_H
 
 #include "G4VUserPhysicsList.hh"
 #include "globals.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class DMXPhysicsList: public G4VUserPhysicsList
+class DMXPhysicsList : public G4VUserPhysicsList
 {
-public:
-  DMXPhysicsList();
-  ~DMXPhysicsList();
+  public:
+    DMXPhysicsList();
+    ~DMXPhysicsList();
 
-public:
-  virtual void SetCuts();
+  public:
+    virtual void SetCuts();
 
+  protected:
+    // Construct particle and physics
+    virtual void ConstructParticle();
+    virtual void ConstructProcess();
 
-protected:
-  // Construct particle and physics
-  virtual void ConstructParticle();
-  virtual void ConstructProcess();
-    
-  // these methods Construct physics processes and register them
-  virtual void ConstructGeneral();
-  virtual void ConstructEM();
-  virtual void ConstructHad();
-  virtual void ConstructOp();
+    // these methods Construct physics processes and register them
+    virtual void ConstructGeneral();
+    virtual void ConstructEM();
+    virtual void ConstructHad();
+    virtual void ConstructOp();
 
+    virtual void AddTransportation();
 
-  virtual void AddTransportation();
+  private:
+    G4int VerboseLevel;
+    G4int OpVerbLevel;
 
-private:
-  G4int VerboseLevel;
-  G4int OpVerbLevel;
+    G4double cutForGamma;
+    G4double cutForElectron;
+    G4double cutForPositron;
 
-  G4double cutForGamma;
-  G4double cutForElectron;
-  G4double cutForPositron;
-
-  // these methods Construct particles 
-  void ConstructMyBosons();
-  void ConstructMyLeptons();
-  void ConstructMyHadrons();
-  void ConstructMyShortLiveds();
-
+    // these methods Construct particles
+    void ConstructMyBosons();
+    void ConstructMyLeptons();
+    void ConstructMyHadrons();
+    void ConstructMyShortLiveds();
 };
 
 #endif

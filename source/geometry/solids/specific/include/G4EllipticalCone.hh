@@ -73,7 +73,7 @@
 #  define G4GEOM_USE_UELLIPTICALCONE 1
 #endif
 
-#if (defined(G4GEOM_USE_UELLIPTICALCONE) && defined(G4GEOM_USE_SYS_USOLIDS))
+#if defined(G4GEOM_USE_UELLIPTICALCONE)
 #  define G4UEllipticalCone G4EllipticalCone
 #  include "G4UEllipticalCone.hh"
 #else
@@ -236,6 +236,6 @@ class G4EllipticalCone : public G4VSolid
 
 #  include "G4EllipticalCone.icc"
 
-#endif  // defined(G4GEOM_USE_UELLIPTICALCONE) && defined(G4GEOM_USE_SYS_USOLIDS)
+#endif  // defined(G4GEOM_USE_UELLIPTICALCONE)
 
 #endif  // G4ELLIPTICALCONE_HH

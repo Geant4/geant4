@@ -1,6 +1,6 @@
 #
 # Macro file for "TestEm11.cc"
-# 
+#
 # compute the csda range of the primary particle
 # with or without fluctuations
 #
@@ -31,6 +31,6 @@
 #
 /analysis/setFileName range
 /analysis/h1/set 3 200 0 4 mm	# csda range
-#	 
+#
 /run/printProgress 2000
 /run/beamOn 20000

@@ -29,17 +29,16 @@
 //
 // History:
 // -----------
-//  19 Sep 03  Alfonso Mantero created  
+//  19 Sep 03  Alfonso Mantero created
 //
 // -------------------------------------------------------------------
 
-
-#ifndef XrayFluoMercuryPrimaryGeneratorMessenger_h
-#define XrayFluoMercuryPrimaryGeneratorMessenger_h 1
+#ifndef XRAYFLUOMERCURYPRIMARYGENERATORMESSENGER_H
+#define XRAYFLUOMERCURYPRIMARYGENERATORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
-//#include "XrayFluoPlanePrimaryGeneratorAction.hh"
+// #include "XrayFluoPlanePrimaryGeneratorAction.hh"
 
 class XrayFluoMercuryPrimaryGeneratorAction;
 class G4UIcmdWithAString;
@@ -47,31 +46,28 @@ class G4UIcmdWithABool;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class XrayFluoMercuryPrimaryGeneratorMessenger: public G4UImessenger
+class XrayFluoMercuryPrimaryGeneratorMessenger : public G4UImessenger
 {
   public:
-  XrayFluoMercuryPrimaryGeneratorMessenger(XrayFluoMercuryPrimaryGeneratorAction*);
-  ~XrayFluoMercuryPrimaryGeneratorMessenger();
-  
-  void SetNewValue(G4UIcommand*, G4String);
-  
-private:
+    XrayFluoMercuryPrimaryGeneratorMessenger(XrayFluoMercuryPrimaryGeneratorAction*);
+    ~XrayFluoMercuryPrimaryGeneratorMessenger();
 
-  XrayFluoMercuryPrimaryGeneratorAction* XrayFluoAction; 
+    void SetNewValue(G4UIcommand*, G4String);
 
-//   //command to set a random impact point
-//   G4UIcmdWithAString*          RndmCmd;
+  private:
+    XrayFluoMercuryPrimaryGeneratorAction* XrayFluoAction;
 
-//  //command to choose a plane circular source
-//   G4UIcmdWithAString*          RndmVert;
+    //   //command to set a random impact point
+    //   G4UIcmdWithAString*          RndmCmd;
 
-  //command to shoot particles according to certain spectra
-  G4UIcmdWithAString* spectrum;
+    //  //command to choose a plane circular source
+    //   G4UIcmdWithAString*          RndmVert;
 
-  //command to shoot particles to all Mercury illuminated surface
-  G4UIcmdWithABool* globalCmd;
+    // command to shoot particles according to certain spectra
+    G4UIcmdWithAString* spectrum;
 
+    // command to shoot particles to all Mercury illuminated surface
+    G4UIcmdWithABool* globalCmd;
 };
 
 #endif
-

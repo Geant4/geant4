@@ -41,7 +41,7 @@ int main(){
 
 	cout<<"============Axial Sensitivity Analysis =========================="<<endl;
 
-	int eventID0, blockID0, crystalID_axial0, crystalID_tangential0, DOI_ID0; 
+	int eventID0, blockID0, crystalID_axial0, crystalID_tangential0, DOI_ID0;
 	double timeStamp0, totalEdep0;
     int eventID1, blockID1, crystalID_axial1, crystalID_tangential1, DOI_ID1;
 	double timeStamp1, totalEdep1;
@@ -80,17 +80,17 @@ int main(){
 	}
 #ifdef ASCII
     cout<<"\nASCII coincidence list-mode data is being analised..."<<endl;
-	while (InFile >> eventID0 >> blockID0 >> crystalID_axial0 >> crystalID_tangential0 >> DOI_ID0 >> timeStamp0 >> totalEdep0 >> 
-		             eventID1 >> blockID1 >> crystalID_axial1 >> crystalID_tangential1 >> DOI_ID1 >> timeStamp1 >> totalEdep1 >> 
+	while (InFile >> eventID0 >> blockID0 >> crystalID_axial0 >> crystalID_tangential0 >> DOI_ID0 >> timeStamp0 >> totalEdep0 >>
+		             eventID1 >> blockID1 >> crystalID_axial1 >> crystalID_tangential1 >> DOI_ID1 >> timeStamp1 >> totalEdep1 >>
 					 spositionX >> spositionY >> spositionZ){
-		
+
 		planeNumber = int(spositionZ/planeWidth + numberOfSlices/2 - 0.5 + 0.5);
 		Counts_per_plane[planeNumber]++;
 		total_sensitivity++;
 	}
 #endif
-	
-	
+
+
 #ifdef UseROOT
 	cout<<"\nROOT coincidence list-mode data is being analised..."<<endl;
 	TFile *f = new TFile("resultCoincidence.root","READ");
@@ -120,14 +120,14 @@ int main(){
 	int nentries = 0;
 	nentries = Singles->GetEntries();
 	for(int entry=0; entry<nentries; entry++){
-		Singles->GetEntry(entry);      
+		Singles->GetEntry(entry);
 		planeNumber = int(spositionZ/planeWidth + numberOfSlices/2 - 0.5 + 0.5);
 		Counts_per_plane[planeNumber]++;
 		total_sensitivity++;
 	}
-#endif 
+#endif
 
-	
+
 	//Save it into CSV file
 	for (int i_plane = 0; i_plane < numberOfSlices; i_plane++){
 		//Axial mid-position of the plane or slice

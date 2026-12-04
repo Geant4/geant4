@@ -28,8 +28,8 @@
 ///
 /// \author J. Yarba; FNAL
 
-#ifndef Py8DecayerPhysics_H
-#define Py8DecayerPhysics_H
+#ifndef PY8DECAYERPHYSICS_H
+#define PY8DECAYERPHYSICS_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

@@ -26,8 +26,8 @@
 /// \file TSRunAction.hh
 /// \brief Definition of the TSRunAction class
 
-#ifndef tsrunaction_hh
-#define tsrunaction_hh 1
+#ifndef TSRUNACTION_HH
+#define TSRUNACTION_HH
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"

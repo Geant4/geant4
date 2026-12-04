@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -37,11 +37,11 @@
 //
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
-#ifndef IORTRunAction_h
-#define IORTRunAction_h 1
+#ifndef IORTRUNACTION_H
+#define IORTRUNACTION_H
 
-#include "G4UserRunAction.hh"
 #include "G4RunManager.hh"
+#include "G4UserRunAction.hh"
 #include "globals.hh"
 
 class G4Run;
@@ -50,15 +50,12 @@ class IORTFactory;
 
 class IORTRunAction : public G4UserRunAction
 {
-public:
-  IORTRunAction();
-  ~IORTRunAction();
+  public:
+    IORTRunAction();
+    ~IORTRunAction();
 
-public:
-  void BeginOfRunAction(const G4Run*);
-  void EndOfRunAction(const G4Run* );
+  public:
+    void BeginOfRunAction(const G4Run*);
+    void EndOfRunAction(const G4Run*);
 };
 #endif
-
-
-

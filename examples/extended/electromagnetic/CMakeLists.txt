@@ -1,4 +1,4 @@
-#---Adding all electromagnetic examples subdirectories explicitly 
+#---Adding all electromagnetic examples subdirectories explicitly
 
 cmake_minimum_required(VERSION 3.16...3.27)
 

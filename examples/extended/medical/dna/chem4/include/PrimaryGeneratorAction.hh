@@ -35,8 +35,8 @@
 //
 //
 
-#ifndef CHEM4_PrimaryGeneratorAction_h
-#define CHEM4_PrimaryGeneratorAction_h 1
+#ifndef CHEM4_PRIMARYGENERATORACTION_H
+#define CHEM4_PRIMARYGENERATORACTION_H
 
 #include "G4ParticleGun.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"

@@ -6,7 +6,7 @@
 #  Currently, we identify a problem if a track
 # enters the cylindrical mesh at exactly the
 # center of the top/bottom circlic face exactly
-# along the local z-axis of the cylinder. 
+# along the local z-axis of the cylinder.
 # To avoid this, we place the mesh slightly
 # offset from the origin.
 #
@@ -29,7 +29,7 @@
 /score/list
 #
 /control/doifInteractive /vis/disable
-/gun/particle e-
+/gun/particle mu-
 /run/beamOn 2000
 /control/doifInteractive /vis/enable
 #

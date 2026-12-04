@@ -370,7 +370,7 @@ Please see the corresponding details in
     corrected calculation of nuclear residual excitation energy.</LI>
 <LI>Major revision of the QGS final-state model: implemented Reggeon cascading
     and "Fermi motion"; new algorithm for the determination of the kinematical
-    properties of partons; improved formation of the residual nucleus. 
+    properties of partons; improved formation of the residual nucleus.
     Improved cross-sections of K-meson - nucleon interactions in QGS: Pomeron
     and two non-vacuum exchanges are taken into account.
     Gamma-nucleon cross sections are also improved by tuning of parameters.
@@ -443,9 +443,9 @@ Please see the corresponding details in
 <LI><I>exMPI04</I>: new example in extended/parallel/MPI demonstrating
     merging n-tuples via MPI. The  <I>G4mpi </I> classes were adapted to
     allow to define (an) extra worker(s) for collecting data
-    from processing workers (needed for merging n-tuples).</LI>    
-<LI><I>field01</I>: Added code to demonstrate use of G4PhysicsListHelper's 
-    <TT>Use[Low|High]LooperThresholds()</TT> methods and code to demonstrate 
+    from processing workers (needed for merging n-tuples).</LI>
+<LI><I>field01</I>: Added code to demonstrate use of G4PhysicsListHelper's
+    <TT>Use[Low|High]LooperThresholds()</TT> methods and code to demonstrate
     fine grained control of G4[Coupled]Transportation parameters for (killing)
     looping tracks (tracks which take too many iterations to finish integration;
     typically due to electrons in vacuum, but also can affect other charged
@@ -469,7 +469,7 @@ Please see the corresponding details in
 <B>Hadronic physics</B>
 <UL>
 <LI>Both hadronic string models (FTF and QGS) describe generally better the
-    thin-target data with respect to the previous versions. 
+    thin-target data with respect to the previous versions.
     Moreover, the QGS model becomes competitive with the FTF model, for
     most thin-target observables for projectile kinetic energies above
     about 20 GeV.</LI>
@@ -967,7 +967,7 @@ please refer to the corresponding History files provided in most packages):
         virtual method, previously introduced for use with G4NystromRK4
         (calling non-virtual <TT>RightHandSide()</TT> instead).</LI>
     <LI>New experimental class G4BFieldIntegrationDriver for pure magnetic
-        field. 
+        field.
         In <TT>QuickAdvance()</TT> it uses helix stepper when rotation angle
         is larger than <TT>pi/3</TT>.</LI>
     <LI>New experimental class G4InterpolationDriver; using Runge-Kutta method
@@ -1268,10 +1268,10 @@ please refer to the corresponding History files provided in most packages):
         Addressing problem report
         <A HREF="http://bugzilla-geant4.kek.jp/show_bug.cgi?id=2092">#2092</A>.</LI>
     <LI>G4ComponentGGNuclNuclXsc: fixed nuclear radius parameterisation.</LI>
-    <LI>G4ComponentGGHadronNucleusXsc: choose NS (i.e. by N. Starkov) 
+    <LI>G4ComponentGGHadronNucleusXsc: choose NS (i.e. by N. Starkov)
         parameterisation for kaon scattering off Hydrogen.</LI>
     <LI>G4BGGPionElasticXS, G4BGGPionInelasticXS, G4BGGNucleonInelasticXS: use
-        SAID cross-section at low energy. Use NS (i.e. by N. Starkov) 
+        SAID cross-section at low energy. Use NS (i.e. by N. Starkov)
         parameterisation for cross-sections on Hydrogen. G4BGGNucleonElasticXS:
         limit elastic cross-section off proton at low energy.</LI>
     <LI>G4ComponentSAIDTotalXS - make class thread safe </LI>
@@ -1309,7 +1309,7 @@ please refer to the corresponding History files provided in most packages):
         G4HadronicProcess, which returns a pointer to G4HadronicInteraction.</LI>
     <LI>Removed obsolete class G4HadronicInteractionWrapper.</LI>
     <LI>G4HadronicProcess: added check if secondary particle is on the mass
-        shell; if its mass differ from the PDG mass by more than <TT>1.5 MeV</TT> 
+        shell; if its mass differ from the PDG mass by more than <TT>1.5 MeV</TT>
         then the mass is forced to the mass shell, keeping total energy
         conserved but not 3-momentum.</LI>
     </UL></LI>
@@ -1602,11 +1602,11 @@ please refer to the corresponding History files provided in most packages):
         and Pt for baryons 3/2 production at <TT>900 MeV/c</TT>.</LI>
     <LI>Fine tuning of G4LundStringFragmentation (for the string fragmentation
         of the FTF model). Pt of mesons created at quark fragmentation is
-        decreased. Pt of baryons created at quark and di-quark is increased. 
+        decreased. Pt of baryons created at quark and di-quark is increased.
         Corrected fragmentation functions of <TT>qq-&gt;B(1/2)</TT> and <TT>B(3/2)</TT>.
         Re-organized and cleaned up code; the variant is tuned using NA49
         experimental data on <TT>pp-&gt;p/pi/K +X</TT>.</LI>
-    <LI>Introduced smearing of delta-isobar mass in the FTF model; 
+    <LI>Introduced smearing of delta-isobar mass in the FTF model;
         delta-isobars are now treated as a kinetic track; improved
         parameterisation of the quark exchange process with excitation.
         NA61/SHINE exp. data on Pi+, Pi-, K+, K- and protons in PP interactions
@@ -1618,13 +1618,13 @@ please refer to the corresponding History files provided in most packages):
         NA61/SHINE experimental data on <TT>p+p-&gt;p+X</TT>. Improvements in
         the method SetMinimalStringMass(), relevant for Pbar P annihilation.</LI>
     <LI>In the FTF model, improved process probability parameterizations for
-        Pi - Nucleon interactions. Good results are obtained for HARP data 
+        Pi - Nucleon interactions. Good results are obtained for HARP data
         (<TT>p/Pi+/Pi- + A</TT> at <TT>3, 5, 8, 12 GeV/c</TT>) and for Pi N
         inclusive reactions.</LI>
     <LI>Corrected calculation of nuclear residual excitation energy in the FTF model.
         Fine tuning of the FTF model parameters.</LI>
     <LI>For the FTF model, set to false the switches for the A-dependence
-        in nuclear destruction for baryon projectile in G4FTFParameters. 
+        in nuclear destruction for baryon projectile in G4FTFParameters.
         Uncommented checks for these switches in the code. No changes in the
         random number sequence.</LI>
     <LI>Improved versions and tuning of Lund and QGS fragmentations
@@ -1645,7 +1645,7 @@ please refer to the corresponding History files provided in most packages):
         the square root (which is now computed only once).</LI>
     <LI>Moved G4PomeronCrossSection class to 'qgsm' module.</LI>
     <LI>G4FTFAnnihilation: fix to get flat <TT>cos(theta)</TT> and <TT>phi</TT>
-        distributions for antiproton annihilation at rest in the FTF model. 
+        distributions for antiproton annihilation at rest in the FTF model.
         Added also a protection for the evaluation of the rapidity.</LI>
     <LI>G4FTFModel, G4DiffractiveExcitation, G4FTFAnnihilation: code
         improvements of the FTF model. No changes in physics output, but with

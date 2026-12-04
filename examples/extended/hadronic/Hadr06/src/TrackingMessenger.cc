@@ -66,11 +66,13 @@ TrackingMessenger::~TrackingMessenger()
 
 void TrackingMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fCountCmd) {
+  if (command == fCountCmd)
+  {
     fTrackingAction->SetParticleCount(fCountCmd->GetNewBoolValue(newValue));
   }
 
-  if (command == fKillCmd) {
+  if (command == fKillCmd)
+  {
     fTrackingAction->SetKillNeutrons(fKillCmd->GetNewBoolValue(newValue));
   }
 }

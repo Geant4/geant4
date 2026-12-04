@@ -40,8 +40,8 @@
 //
 //----------------------------------------------------------------------------
 //
-#ifndef CRMCKaonBuilder_h
-#define CRMCKaonBuilder_h 1
+#ifndef CRMCKAONBUILDER_H
+#define CRMCKAONBUILDER_H
 
 #include "G4SystemOfUnits.hh"
 #include "G4VKaonBuilder.hh"
@@ -59,6 +59,7 @@ class CRMCKaonBuilder : public G4VKaonBuilder
     inline void SetMinEnergy(G4double aM) final override { fMin = aM; }
     inline void SetMaxEnergy(G4double aM) final override { fMax = aM; }
     using G4VKaonBuilder::Build;  // Prevent compiler warning
+
   private:
     HadronicInelasticModelCRMC* fModel;
     G4double fMin;

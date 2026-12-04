@@ -21,6 +21,10 @@
 ################################################################################
 # Geometry
 #
+# The outer world is filled with G4_AIR.
+/detectorGeom/setWorldBoxSizes 8 8 8 cm
+
+# Inner voxelized container
 /detectorGeom/setMat G4_WATER
 /detectorGeom/setBoxSizes 4 4 4 cm
 
@@ -43,7 +47,8 @@
 #
 /gps/particle proton
 
-/gps/pos/centre -2. 0. 0. cm
+# Source located 1 cm upstream of the container surface
+/gps/pos/centre -3. 0. 0. cm
 /gps/pos/type Point
 /gps/pos/shape Circle
 /gps/pos/radius 0.2 cm
@@ -56,7 +61,6 @@
 /gps/ene/mono 58. MeV
 /gps/ene/sigma 0.65 MeV
 
-################################################################################
 # Dose
 #
 /dose/reset
@@ -91,5 +95,3 @@
 #
 /run/printProgress 10000
 /run/beamOn 100000
-
- 

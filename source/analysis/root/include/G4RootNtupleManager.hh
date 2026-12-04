@@ -36,7 +36,7 @@
 #include "G4TNtupleManager.hh"
 #include "globals.hh"
 
-#include "tools/wroot/ntuple"
+#include "tools/wroot/ntuple.hh"
 
 #include <string_view>
 

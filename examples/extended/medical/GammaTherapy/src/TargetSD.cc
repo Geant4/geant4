@@ -67,7 +67,8 @@ void TargetSD::Initialize(G4HCofThisEvent*)
 {
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
   ++fEvno;
-  if (run->GetVerbose()) {
+  if (run->GetVerbose())
+  {
     G4cout << "TargetSD: Begin Of Event # " << fEvno << G4endl;
   }
 }
@@ -78,7 +79,8 @@ G4bool TargetSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 {
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
   const G4Track* track = aStep->GetTrack();
-  if (track->GetTrackID() == 1) {
+  if (track->GetTrackID() == 1)
+  {
     run->AddStepInTarget();
   }
   return true;

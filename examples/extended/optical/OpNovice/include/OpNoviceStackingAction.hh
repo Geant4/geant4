@@ -26,8 +26,8 @@
 /// \file OpNoviceStackingAction.hh
 /// \brief Definition of the OpNoviceStackingAction class
 
-#ifndef OpNoviceStackingAction_h
-#define OpNoviceStackingAction_h 1
+#ifndef OPNOVICESTACKINGACTION_H
+#define OPNOVICESTACKINGACTION_H
 
 #include "G4UserStackingAction.hh"
 #include "globals.hh"

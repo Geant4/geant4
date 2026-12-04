@@ -23,7 +23,7 @@ include(${Geant4_USE_FILE})
 #----------------------------------------------------------------------------
 # Locate sources and headers for this project
 #
-include_directories(${PROJECT_SOURCE_DIR}/include 
+include_directories(${PROJECT_SOURCE_DIR}/include
                     ${Geant4_INCLUDE_DIR})
 file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
 file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
@@ -43,12 +43,12 @@ set(Hadr04_SCRIPTS
     debug.mac
     envHadronic.csh
     envHadronic.sh
-    fission.mac 
-    graphite.mac 
+    fission.mac
+    graphite.mac
     hadr06.in
     plotHisto.C
     run1.mac
-    singleFission.mac 
+    singleFission.mac
     vis.mac
   )
 
@@ -64,4 +64,3 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS Hadr06 DESTINATION bin)
-

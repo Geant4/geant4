@@ -31,7 +31,7 @@
 // -----------
 // 31 Jul 2001   MGP        Created
 //  9 Mar 2008   MGP        Cleaned up unreadable code modified by former developer
-//                          (Further clean-up needed) 
+//                          (Further clean-up needed)
 //
 // -------------------------------------------------------------------
 
@@ -44,67 +44,72 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDSHELLEMDATASET_HH
-#define G4RDSHELLEMDATASET_HH 1
+#define G4RDSHELLEMDATASET_HH
 
-#include <vector>
-#include <CLHEP/Units/SystemOfUnits.h>
-
-#include "globals.hh"
 #include "G4RDVEMDataSet.hh"
+#include "globals.hh"
+
+#include <CLHEP/Units/SystemOfUnits.h>
+#include <vector>
 
 class G4RDVDataSetAlgorithm;
 
-class G4RDShellEMDataSet : public G4RDVEMDataSet 
-{ 
-public:
-  G4RDShellEMDataSet(G4int Z, 
-		   G4RDVDataSetAlgorithm* algo, 
-		   G4double eUnit=CLHEP::MeV, 
-		   G4double dataUnit=CLHEP::barn);
+class G4RDShellEMDataSet : public G4RDVEMDataSet
+{
+  public:
+    G4RDShellEMDataSet(G4int Z, G4RDVDataSetAlgorithm* algo, G4double eUnit = CLHEP::MeV,
+                       G4double dataUnit = CLHEP::barn);
 
-  virtual ~G4RDShellEMDataSet();
- 
-  virtual G4double FindValue(G4double energy, G4int componentId=0) const;
-  
-  virtual void PrintData(void) const;
+    virtual ~G4RDShellEMDataSet();
 
-  virtual const G4RDVEMDataSet*  GetComponent(G4int componentId) const { return components[componentId]; }
-  virtual void AddComponent(G4RDVEMDataSet* dataSet) { components.push_back(dataSet); }
-  virtual size_t NumberOfComponents(void) const { return components.size(); }
+    virtual G4double FindValue(G4double energy, G4int componentId = 0) const;
 
-  virtual const G4DataVector& GetEnergies(G4int componentId) const { return GetComponent(componentId)->GetEnergies(0); }
-  virtual const G4DataVector& GetData(G4int componentId) const { return GetComponent(componentId)->GetData(0); }
-  virtual void SetEnergiesData(G4DataVector* energies, G4DataVector* data, G4int componentId);
+    virtual void PrintData(void) const;
 
-  virtual G4bool LoadData(const G4String& fileName);
-  virtual G4bool SaveData(const G4String& fileName) const;
+    virtual const G4RDVEMDataSet* GetComponent(G4int componentId) const
+    {
+      return components[componentId];
+    }
+    virtual void AddComponent(G4RDVEMDataSet* dataSet) { components.push_back(dataSet); }
+    virtual size_t NumberOfComponents(void) const { return components.size(); }
 
-  virtual G4double RandomSelect(G4int /*componentId = 0*/) const { return -1.; };
-   
-protected:
+    virtual const G4DataVector& GetEnergies(G4int componentId) const
+    {
+      return GetComponent(componentId)->GetEnergies(0);
+    }
+    virtual const G4DataVector& GetData(G4int componentId) const
+    {
+      return GetComponent(componentId)->GetData(0);
+    }
+    virtual void SetEnergiesData(G4DataVector* energies, G4DataVector* data, G4int componentId);
 
-  G4double GetUnitEnergies() const { return unitEnergies; }
-  G4double GetUnitData() const { return unitData; }
-  const G4RDVDataSetAlgorithm* GetAlgorithm() const { return algorithm; }
-   
-  void CleanUpComponents(void);
+    virtual G4bool LoadData(const G4String& fileName);
+    virtual G4bool SaveData(const G4String& fileName) const;
 
-private:
+    virtual G4double RandomSelect(G4int /*componentId = 0*/) const { return -1.; };
 
-  G4String FullFileName(const G4String& fileName) const;
-  
-  // Hide copy constructor and assignment operator 
-  G4RDShellEMDataSet();
-  G4RDShellEMDataSet(const G4RDShellEMDataSet& copy);
-  G4RDShellEMDataSet& operator=(const G4RDShellEMDataSet& right);
+  protected:
+    G4double GetUnitEnergies() const { return unitEnergies; }
+    G4double GetUnitData() const { return unitData; }
+    const G4RDVDataSetAlgorithm* GetAlgorithm() const { return algorithm; }
 
-  std::vector<G4RDVEMDataSet*> components;          // Owned pointers
+    void CleanUpComponents(void);
 
-  G4int z;
+  private:
+    G4String FullFileName(const G4String& fileName) const;
 
-  G4RDVDataSetAlgorithm* algorithm;           // Owned pointer 
-  
-  G4double unitEnergies;
-  G4double unitData;
+    // Hide copy constructor and assignment operator
+    G4RDShellEMDataSet();
+    G4RDShellEMDataSet(const G4RDShellEMDataSet& copy);
+    G4RDShellEMDataSet& operator=(const G4RDShellEMDataSet& right);
+
+    std::vector<G4RDVEMDataSet*> components;  // Owned pointers
+
+    G4int z;
+
+    G4RDVDataSetAlgorithm* algorithm;  // Owned pointer
+
+    G4double unitEnergies;
+    G4double unitData;
 };
 #endif /* G4SHELLEMDATASET_HH */

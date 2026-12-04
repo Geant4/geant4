@@ -1,4 +1,4 @@
-#---Adding all g3tog4 examples subdirectories explicitly 
+#---Adding all g3tog4 examples subdirectories explicitly
 
 cmake_minimum_required(VERSION 3.16...3.27)
 
@@ -8,6 +8,6 @@ cmake_minimum_required(VERSION 3.16...3.27)
 find_package(Geant4)
 if(Geant4_g3tog4_FOUND)
   add_subdirectory(clGeometry)
-else()  
-  message(STATUS "G4 Examples: G3TOG4 not installed --> g3tog4 examples disabled")  
+else()
+  message(STATUS "G4 Examples: G3TOG4 not installed --> g3tog4 examples disabled")
 endif()

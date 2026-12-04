@@ -39,20 +39,22 @@
 /// \file Event.cc
 /// \brief Implementation of the CaTS::Event class
 
-#include "G4Version.hh"
 #include "Event.hh"
+
+#include "G4Version.hh"
+
 #include <utility>
 
 void Event::Reset()
 {
-#if(G4VERSION_NUMBER > 1072)
-  for(auto [name, hitvector] : hcmap)
+#if (G4VERSION_NUMBER > 1072)
+  for (auto [name, hitvector] : hcmap)
   {
     hitvector.clear();
   }
 #else
   std::map<G4String, std::vector<G4VHit*>>::iterator it;
-  for(it = hcmap.begin(); it != hcmap.end(); it++)
+  for (it = hcmap.begin(); it != hcmap.end(); it++)
   {
     (it->second).clear();
   }

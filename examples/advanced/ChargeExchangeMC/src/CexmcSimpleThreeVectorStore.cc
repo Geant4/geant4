@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
@@ -43,27 +43,20 @@
 
 #ifdef CEXMC_USE_PERSISTENCY
 
-#include "CexmcSimpleThreeVectorStore.hh"
+#  include "CexmcSimpleThreeVectorStore.hh"
 
+CexmcSimpleThreeVectorStore::CexmcSimpleThreeVectorStore() {}
 
-CexmcSimpleThreeVectorStore::CexmcSimpleThreeVectorStore()
+CexmcSimpleThreeVectorStore::CexmcSimpleThreeVectorStore(const G4ThreeVector& threeVector)
 {
+  x = threeVector.x();
+  y = threeVector.y();
+  z = threeVector.z();
 }
-
-
-CexmcSimpleThreeVectorStore::CexmcSimpleThreeVectorStore(
-                                            const G4ThreeVector &  threeVector )
-{
-    x = threeVector.x();
-    y = threeVector.y();
-    z = threeVector.z();
-}
-
 
 CexmcSimpleThreeVectorStore::operator G4ThreeVector() const
 {
-    return G4ThreeVector( x, y, z );
+  return G4ThreeVector(x, y, z);
 }
 
 #endif
-

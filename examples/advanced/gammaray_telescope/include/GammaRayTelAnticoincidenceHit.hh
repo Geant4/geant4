@@ -35,91 +35,92 @@
 // ************************************************************
 // This Class describe the hits on the Anticoincidence
 
-#ifndef GammaRayTelAnticoincidenceHit_h
-#define GammaRayTelAnticoincidenceHit_h 1
+#ifndef GAMMARAYTELANTICOINCIDENCEHIT_H
+#define GAMMARAYTELANTICOINCIDENCEHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"
 #include "G4ThreeVector.hh"
 #include "G4VHit.hh"
 
-class GammaRayTelAnticoincidenceHit: public G4VHit {
-public:
-	GammaRayTelAnticoincidenceHit();
+class GammaRayTelAnticoincidenceHit : public G4VHit
+{
+  public:
+    GammaRayTelAnticoincidenceHit();
 
-	~GammaRayTelAnticoincidenceHit() override;
+    ~GammaRayTelAnticoincidenceHit() override;
 
-	GammaRayTelAnticoincidenceHit(const GammaRayTelAnticoincidenceHit &right);
+    GammaRayTelAnticoincidenceHit(const GammaRayTelAnticoincidenceHit& right);
 
-	auto operator=(const GammaRayTelAnticoincidenceHit &right) -> const GammaRayTelAnticoincidenceHit&;
+    auto operator=(const GammaRayTelAnticoincidenceHit& right)
+      -> const GammaRayTelAnticoincidenceHit&;
 
-	auto operator==(const GammaRayTelAnticoincidenceHit &right) const -> G4bool;
+    auto operator==(const GammaRayTelAnticoincidenceHit& right) const -> G4bool;
 
-	inline auto operator new(size_t) -> void*;
+    inline auto operator new(size_t) -> void*;
 
-	inline auto operator delete(void* hit) -> void;
+    inline auto operator delete(void* hit) -> void;
 
-	void Draw() override;
+    void Draw() override;
 
-	void Print() override;
+    void Print() override;
 
-	inline void AddEnergy(G4double value) {
-		acdDepositedEnergy += value;
-	}
+    inline void AddEnergy(G4double value) { acdDepositedEnergy += value; }
 
-	inline void SetACDTileNumber(const G4int &value) {
-		acdTileNumber = value;
-	}
+    inline void SetACDTileNumber(const G4int& value) { acdTileNumber = value; }
 
-	inline void SetACDType(const G4int &value) {
-		isACDPlane = value;
-	}
+    inline void SetACDType(const G4int& value) { isACDPlane = value; }
 
-	inline void SetPosition(const G4ThreeVector &value) {
-		position = value;
-	}
+    inline void SetPosition(const G4ThreeVector& value) { position = value; }
 
-	[[nodiscard]]
-	inline auto GetEdepACD() const -> G4double {
-		return acdDepositedEnergy;
-	}
+    [[nodiscard]]
+    inline auto GetEdepACD() const -> G4double
+    {
+      return acdDepositedEnergy;
+    }
 
-	[[nodiscard]]
-	inline auto GetACDTileNumber() const -> G4int  {
-		return acdTileNumber;
-	}
+    [[nodiscard]]
+    inline auto GetACDTileNumber() const -> G4int
+    {
+      return acdTileNumber;
+    }
 
-	[[nodiscard]]
-	inline auto GetACDType() const -> G4int {
-		return isACDPlane;
-	}
+    [[nodiscard]]
+    inline auto GetACDType() const -> G4int
+    {
+      return isACDPlane;
+    }
 
-	[[nodiscard]]
-	inline auto GetPosition() const -> G4ThreeVector {
-		return position;
-	}
+    [[nodiscard]]
+    inline auto GetPosition() const -> G4ThreeVector
+    {
+      return position;
+    }
 
-private:
-	G4int acdTileNumber{0}; // Number of the ACD tile
+  private:
+    G4int acdTileNumber{0};  // Number of the ACD tile
 
-	G4int isACDPlane{0}; // Type of the plane (0: top, 1: L-R, 2: F-R)
+    G4int isACDPlane{0};  // Type of the plane (0: top, 1: L-R, 2: F-R)
 
-    G4double acdDepositedEnergy{0.}; // Energy deposited on the ACD tile
+    G4double acdDepositedEnergy{0.};  // Energy deposited on the ACD tile
 
-    G4ThreeVector position{G4ThreeVector(0., 0., 0.)}; // Position of the hit
+    G4ThreeVector position{G4ThreeVector(0., 0., 0.)};  // Position of the hit
 };
 
 using GammaRayTelAnticoincidenceHitsCollection = G4THitsCollection<GammaRayTelAnticoincidenceHit>;
-extern G4ThreadLocal G4Allocator<GammaRayTelAnticoincidenceHit> *anticoincidenceHitAllocator;
+extern G4ThreadLocal G4Allocator<GammaRayTelAnticoincidenceHit>* anticoincidenceHitAllocator;
 
-inline auto GammaRayTelAnticoincidenceHit::operator new(size_t) -> void* {
-	if (anticoincidenceHitAllocator == nullptr) {
-	    anticoincidenceHitAllocator = new G4Allocator<GammaRayTelAnticoincidenceHit>;
-	}
-	return (void*) anticoincidenceHitAllocator->MallocSingle();
+inline auto GammaRayTelAnticoincidenceHit::operator new(size_t) -> void*
+{
+  if (anticoincidenceHitAllocator == nullptr)
+  {
+    anticoincidenceHitAllocator = new G4Allocator<GammaRayTelAnticoincidenceHit>;
+  }
+  return (void*)anticoincidenceHitAllocator->MallocSingle();
 }
 
-inline auto GammaRayTelAnticoincidenceHit::operator delete(void *hit) -> void {
-    anticoincidenceHitAllocator->FreeSingle((GammaRayTelAnticoincidenceHit*) hit);
+inline auto GammaRayTelAnticoincidenceHit::operator delete(void* hit) -> void
+{
+  anticoincidenceHitAllocator->FreeSingle((GammaRayTelAnticoincidenceHit*)hit);
 }
 #endif

@@ -1,8 +1,8 @@
 
-      SUBROUTINE GUOUT 
+      SUBROUTINE GUOUT
 *
 *     User routine called at the end of each event
-*     
+*
 #include "geant321/gcflag.inc"
 #include "calor.inc"
 #include "celoss.inc"
@@ -23,7 +23,7 @@
 *
         su2Edep(k) = su2Edep(k) + EdepAbs(k)**2
         su2Trck(k) = su2Trck(k) + TrckAbs(k)**2
-      enddo      
+      enddo
 *
 * *** print
       IF (ISWIT(1).NE.0) THEN
@@ -33,19 +33,19 @@
 	enddo
 	print 749
       ENDIF
-*      
-#ifndef batch      
-*                                                                               
+*
+#ifndef batch
+*
 * *** drawing
-*                                                          
+*
       IF (ISWIT(1).NE.0) THEN
          CALL GDHEAD (110110,'TestEm3',0.)
          CALL GDSHOW (3)
          CALL GDXYZ  (0)
       END IF
-#endif                
-  749 FORMAT(/) 
+#endif
+  749 FORMAT(/)
   751 FORMAT(1X,'Absorber',I2,' : Energy deposit: ',F8.3,A4,
-     &                        '   Track length: '  ,F8.3,' cm')   
+     &                        '   Track length: '  ,F8.3,' cm')
 *
       END

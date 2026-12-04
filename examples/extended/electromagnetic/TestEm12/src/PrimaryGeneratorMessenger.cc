@@ -58,7 +58,8 @@ PrimaryGeneratorMessenger::~PrimaryGeneratorMessenger()
 
 void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fRndmCmd) {
+  if (command == fRndmCmd)
+  {
     fAction->SetRndmBeam(fRndmCmd->GetNewBoolValue(newValue));
   }
 }

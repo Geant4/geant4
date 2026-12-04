@@ -26,10 +26,14 @@
 // Previous authors: G. Guerrieri, S. Guatelli and M. G. Pia, INFN Genova, Italy
 // Authors (since 2007): S. Guatelli, University of Wollongong, Australia
 //
-#include"G4VBodyFactory.hh"
+#include "G4VBodyFactory.hh"
 
 G4VBodyFactory::G4VBodyFactory()
-{;}
+{
+  ;
+}
 
 G4VBodyFactory::~G4VBodyFactory()
-{;}
+{
+  ;
+}

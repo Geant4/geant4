@@ -26,11 +26,11 @@
 //
 //  Author: Susanna Guatelli
 //
-#ifndef BrachyRunAction_h
-#define BrachyRunAction_h 1
+#ifndef BRACHYRUNACTION_H
+#define BRACHYRUNACTION_H
 
-#include "G4UserRunAction.hh"
 #include "G4RunManager.hh"
+#include "G4UserRunAction.hh"
 #include "globals.hh"
 
 class BrachyRunMessenger;
@@ -38,15 +38,12 @@ class G4Run;
 
 class BrachyRunAction : public G4UserRunAction
 {
-public:
-  explicit BrachyRunAction()=default;
-  ~BrachyRunAction() override =default;
+  public:
+    explicit BrachyRunAction() = default;
+    ~BrachyRunAction() override = default;
 
-public:
-  void BeginOfRunAction(const G4Run*) override;
-  void EndOfRunAction(const G4Run*) override;
+  public:
+    void BeginOfRunAction(const G4Run*) override;
+    void EndOfRunAction(const G4Run*) override;
 };
 #endif
-
-
-

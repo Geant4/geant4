@@ -63,4 +63,3 @@ target_link_libraries(pythia8_decayer  ${Geant4_LIBRARIES} Pythia8::Pythia8 )
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS pythia8_decayer DESTINATION bin)
-

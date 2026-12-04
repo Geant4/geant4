@@ -4,4 +4,3 @@
 /control/execute pyset.mac
 /run/beamOn 5
 /generator/pythia/pystat 1
-

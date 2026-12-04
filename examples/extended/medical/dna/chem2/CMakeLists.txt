@@ -38,7 +38,7 @@ target_link_libraries(${PROJECT_NAME} ${Geant4_LIBRARIES} )
 install(TARGETS ${PROJECT_NAME} DESTINATION bin)
 
 # -----------------------------------------------------------------------------
-# --- Copy MAC files 
+# --- Copy MAC files
 # -----------------------------------------------------------------------------
 file(GLOB MAC_FILES ${PROJECT_SOURCE_DIR}/*.mac ${PROJECT_SOURCE_DIR}/*.in)
 
@@ -49,6 +49,3 @@ foreach(_script ${MAC_FILES})
     COPYONLY
     )
 endforeach()
-
-
-

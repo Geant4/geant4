@@ -6,6 +6,11 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-08-28 Ben Morgan (hadr-cohe-V11-04-02)
+- G4NeutrinoElectronNcModel.cc - Correct typo in particle name conditional.
+  - Applies [GitHub PR 113](https://github.com/Geant4/geant4/pull/113)
+  - Fixes [Bugzilla 2760](https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2760)
+
 ## 2026-01-05 Vladimir Ivanchenko (hadr-cohe-V11-04-01)
 - G4ChargeExchange - fixed bug in sampling of scattering angle for kaons
 
@@ -34,7 +39,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2025-04-27 Vladimir Ivanchenko (hadr-cohe-V11-03-01)
 - G4ChargeExchange - fixed problem in final state generation for the case of
     unstable meson production omega(782) and f2(1270).
-  
+
 ## 2025-04-15 Vladimir Ivanchenko (hadr-cohe-V11-03-00)
 - G4ChargeExchange - fixed problem in kinematic computations, allowed recoil
   nucleus to be in an excited state.
@@ -66,7 +71,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4ChargeExchange - fixed parameter for SampleT(..) method
 
 ## 2023-08-09 Tim Lok Chau (hadr-cohe-V11-01-01)
-- G4ChargeExchange - update input parameters for method  
+- G4ChargeExchange - update input parameters for method
   SampleSecondaryType(..)
 
 ## 2023-07-21 Vladimir Ivanchenko (hadr-cohe-V11-01-00)
@@ -79,7 +84,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4AntiNuclElastic : Vladimir Uzhinsky's extension of the SampleInvariantT method
   for the simulation of a light anti-hypernucleus projectile elastic scattering
   on a target nucleus.
-  Note: most of the considered light anti-hypernuclei projectiles have 
+  Note: most of the considered light anti-hypernuclei projectiles have
   baryon number equal to -4 : it is assumed that their properties are similar
   to anti-He4, therefore their elastic scattering is set-up as for anti-He4
   elastic nuclear scattering. These properties can be improved in the future
@@ -1138,4 +1143,3 @@ is added
 ------------------------------------------------
   Integration of recent development of the subpackage
   Remove of the G4Rutherford for the time being
-

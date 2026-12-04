@@ -25,8 +25,8 @@
 //
 // Author: Susanna Guatelli susanna@uow.edu.au
 //
-#ifndef BrachyPhysicsListMessenger_h
-#define BrachyPhysicsListMessenger_h 1
+#ifndef BRACHYPHYSICSLISTMESSENGER_H
+#define BRACHYPHYSICSLISTMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -35,19 +35,17 @@ class BrachyPhysicsList;
 class G4UIdirectory;
 class G4UIcmdWithAString;
 
-class BrachyPhysicsListMessenger: public G4UImessenger
+class BrachyPhysicsListMessenger : public G4UImessenger
 {
   public:
-    explicit BrachyPhysicsListMessenger(BrachyPhysicsList* );
-   ~BrachyPhysicsListMessenger();
+    explicit BrachyPhysicsListMessenger(BrachyPhysicsList*);
+    ~BrachyPhysicsListMessenger();
 
-    virtual    
-    void SetNewValue(G4UIcommand*, G4String) override;
-    
+    virtual void SetNewValue(G4UIcommand*, G4String) override;
+
   private:
-    BrachyPhysicsList*         fPhysicsList;  
-    G4UIdirectory*             fPhysDir;
-    G4UIcmdWithAString*        fListCmd;
+    BrachyPhysicsList* fPhysicsList;
+    G4UIdirectory* fPhysDir;
+    G4UIcmdWithAString* fListCmd;
 };
 #endif
-

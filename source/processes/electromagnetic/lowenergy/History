@@ -6,6 +6,13 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-16 Gabriele Cosmo (emlowen-V11-04-01)
+- G4PenelopeOscillatorManager: use a local static G4ThreadLocal object to
+  release each worker's manager and oscillator tables at thread exit.
+  Remove the raw singleton pointer and recursive self-deletion. Reset cleared
+  table pointers, making Clear() safe before table creation, on repeated calls
+  and before rebuilding material tables.
+
 ## 2025-12-15 J. Allison (emlowen-V11-04-00)
 - G4LivermorePolarizedComptonModel.cc:
   - Improve/correct references to quantum entanglement papers.
@@ -36,7 +43,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Fix residual Coverity defect on G4ShellData.
 
 ## 2025-01-09 L. Pandola (emlowen-V11-03-00)
-- Fix Coverity warnings in Penenelope models, G4ShellData, G4FluoData and 
+- Fix Coverity warnings in Penenelope models, G4ShellData, G4FluoData and
   G4AugerTransition
 
 ## 2024-12-02 A. Ribon (emlowen-V11-02-07)
@@ -52,8 +59,8 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4hIonEffChargeSquare - fixed Coverity warning
 
 ## 2024-08-29 L. Pandola (emlowen-V11-02-04)
-- Fix in G4PenelopeBremsstrahlungAngular, causing a crash when the 
-  angular generator is used with a bremsstrahlung model other than 
+- Fix in G4PenelopeBremsstrahlungAngular, causing a crash when the
+  angular generator is used with a bremsstrahlung model other than
   G4PenelopeBremsstrahungModel
 
 ## 2024-08-13 G. Cosmo (emlowen-V11-02-03)
@@ -81,8 +88,8 @@ It must **not** be used as a substitute for writing good git commit messages!
     fix Coverity reports
 - G4MicroElecInelasticModel_new - changed implementation of Interpolate(..)
     method to avoid division by zero identified by Coverity; attempt to
-    fix destruction 
-- G4MicroElecSurface - removed repeated checks in Initilise(.. ) method 
+    fix destruction
+- G4MicroElecSurface - removed repeated checks in Initilise(.. ) method
     in order to fix Coverity report
 - G4MicroElecLOPhononModel - removed unused class member to address Coverity report
 
@@ -116,7 +123,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 	New classe for a best estimate of the non ionizing energy deposition
 
 ## 2023-07-25 L.Pandola and D.Iuso (emlowen-V11-01-04)
-- fix for (rare) infinite loops in G4PenelopeComptonModel due to FP. Reported 
+- fix for (rare) infinite loops in G4PenelopeComptonModel due to FP. Reported
   in https://github.com/Geant4/geant4/pull/61
 
 ## 2023-03-14 Z.Li (emlowen-V11-01-03)
@@ -156,13 +163,13 @@ spline interpolation by calling FillSecondDerivatives()
   diff cross section. Addressing bug 2293.
 
 ## 2022-10-19 V. Ivanchenko (emlowen-V11-00-12)
-- G4UAtomicDeexcitation, G4AtomicTransitionManager, G4ShellData, G4AugerData 
+- G4UAtomicDeexcitation, G4AtomicTransitionManager, G4ShellData, G4AugerData
     added de-excitation for heavy elements Z=101-104 proposed by R.Chakma;
-    removed commented lines; improved comments; improved code format; 
+    removed commented lines; improved comments; improved code format;
     use ++i instead of i++.
 - G4AtomicTransitionManager - read fluorescence data using new interface
     G4EmParameters::FluoDirectory()
-- G4LivermoreComptonModel - minor clean-up 
+- G4LivermoreComptonModel - minor clean-up
 
 ## 2022-10-06 Gabriele Cosmo (emlowen-V11-00-11)
 - Fixed compilation warnings on Intel/icx compiler for variables set
@@ -194,7 +201,7 @@ spline interpolation by calling FillSecondDerivatives()
 - G4MicroElecInelasticModel_new - removed not working if{} block.
 
 ## 2022-02-06 V. Ivanchenko (emlowen-V11-00-03)
-- G4MicroElecInelasticModel_new - C. Inguimbert change interpolate method 
+- G4MicroElecInelasticModel_new - C. Inguimbert change interpolate method
     making a choice between log-log, lin-log, and lin-lin interpolations and
     added a protection for zero input energy. When sample transition the choice
     the choice is implemented for transition from atomic level and Fermi level.
@@ -220,13 +227,13 @@ spline interpolation by calling FillSecondDerivatives()
 18.11.2021 L.Pandola, emlowen-V10-07-26
 - Fix memory leak reported by Valgrind in Penelope models
 
-10.11.2021 S. Guatelli, emlowen-V10-07-25    
-- included new PIXE data libraries following ANSTO 
-  reccommendations      
+10.11.2021 S. Guatelli, emlowen-V10-07-25
+- included new PIXE data libraries following ANSTO
+  reccommendations
 - included new classes to model the ANSTO ECPSSR cross sections
   for protons and alpha particles
 
-04.11.2021 D.Lambert, emlowen-V10-07-24          
+04.11.2021 D.Lambert, emlowen-V10-07-24
 - G4MicroElecInelasticModel_new: fix delete pointer pb
         in initialisation/destructor
 
@@ -236,7 +243,7 @@ spline interpolation by calling FillSecondDerivatives()
 - G4LivermorePhotoElectricModel: code clean-up
 
 01.11.2021 V.Ivanchenko, emlowen-V10-07-22
-- G4LivermorePolarizedRayleighModel - read data from the 
+- G4LivermorePolarizedRayleighModel - read data from the
     $G4LEDATA/livermore directory; code clean-up
 - G4LivermoreRayleighModel - code clean-up
 - G4MicroElecCrossSectionDataSet_new, G4MicroElecElasticModel_new -
@@ -245,8 +252,8 @@ spline interpolation by calling FillSecondDerivatives()
     removed because are not used in any PhysicsList, example, or test
 
 15.10.2021 Z.li, emlowen-V10-07-21
-- G4LivermoreComptonModel, G4LivermoreGammaConversionModel, 
-  G4LivermorePhotoElectricModel, G4LivermoreRayleighModel, 
+- G4LivermoreComptonModel, G4LivermoreGammaConversionModel,
+  G4LivermorePhotoElectricModel, G4LivermoreRayleighModel,
   G4RayleighAngularGenerator: updated to use EPICS2017 data
 
 23.09.2021 A.Ribon, emlowen-V10-07-20
@@ -268,7 +275,7 @@ spline interpolation by calling FillSecondDerivatives()
 
 09.07.2021 V.Ivanchenko, emlowen-V10-07-17
 - G4AugerData - removed dead code
-- G4VCrossSectionHandler, G4eIonisationParameters - use const 
+- G4VCrossSectionHandler, G4eIonisationParameters - use const
     pointers to G4Element
 
 31.05.2021 J.Allison, emlowen-V10-07-16
@@ -276,7 +283,7 @@ spline interpolation by calling FillSecondDerivatives()
   o Correct the reference to the Quantum Entanglement paper.
 
 19.05.2021 L.Pandola, emlowen-V10-07-15
-- Migrate the spline treatment for all PhysicsVectors 
+- Migrate the spline treatment for all PhysicsVectors
 
 16.04.2021 B.Morgan, emlowen-V10-07-14
 - Migrate build to modular CMake API
@@ -3913,5 +3920,3 @@ M. Omer and R. Hajima
                 MeanFreePath Table
 
 21.01.2000 - create by Michel Maire
-
-

@@ -68,7 +68,8 @@ StackingAction::~StackingAction() {}
 
 void StackingAction::NewStage()
 {
-  if (stackManager->GetNTotalTrack() == 0) {
+  if (stackManager->GetNTotalTrack() == 0)
+  {
     // Run Chemistry
     G4DNAChemistryManager::Instance()->Run();
   }

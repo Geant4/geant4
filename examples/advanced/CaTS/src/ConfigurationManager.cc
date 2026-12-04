@@ -40,8 +40,9 @@
 /// \brief Implementation of the CaTS::ConfigurationManager class
 
 // Geant4 headers
-#include <G4ios.hh>
 #include "G4GenericMessenger.hh"
+
+#include <G4ios.hh>
 // project headers
 #include "ConfigurationManager.hh"
 // c++ headers
@@ -50,9 +51,15 @@
 ConfigurationManager* ConfigurationManager::fginstance = nullptr;
 std::once_flag ConfigurationManager::fginitInstanceFlag;
 
-ConfigurationManager::ConfigurationManager() { DefineCommands(); }
+ConfigurationManager::ConfigurationManager()
+{
+  DefineCommands();
+}
 
-ConfigurationManager::~ConfigurationManager() { delete fMessenger; }
+ConfigurationManager::~ConfigurationManager()
+{
+  delete fMessenger;
+}
 
 void ConfigurationManager::Print()
 {
@@ -80,8 +87,7 @@ void ConfigurationManager::DefineCommands()
   //
   // Commands defining RootIO
 #ifdef WITH_ROOT
-  auto& HistoFileNameCmd =
-    fMessenger->DeclareProperty("HistoFileName", fHistoFileName);
+  auto& HistoFileNameCmd = fMessenger->DeclareProperty("HistoFileName", fHistoFileName);
   HistoFileNameCmd.SetGuidance("Filename for Analysis Histograms");
   HistoFileNameCmd.SetStates(G4State_PreInit, G4State_Init, G4State_Idle);
   HistoFileNameCmd.SetDefaultValue("histograms.root");
@@ -101,37 +107,32 @@ void ConfigurationManager::DefineCommands()
   //
   // Commands enabling G4Opticks and frequency calling it:
   //
-  auto& enable_opticksCmd =
-    fMessenger->DeclareProperty("enable_opticks", fenable_opticks);
-  enable_opticksCmd.SetGuidance(
-    "use opticks for generating and tracing of optical photons");
+  auto& enable_opticksCmd = fMessenger->DeclareProperty("enable_opticks", fenable_opticks);
+  enable_opticksCmd.SetGuidance("use opticks for generating and tracing of optical photons");
   enable_opticksCmd.SetDefaultValue("false");
   enable_opticksCmd.SetStates(G4State_PreInit, G4State_Init, G4State_Idle);
   auto& MaxPhotonsCmd = fMessenger->DeclareProperty("MaxPhotons", fMaxPhotons);
-  MaxPhotonsCmd.SetGuidance(
-    "set number of photons to be collecetd befores invoking G4Opticks");
+  MaxPhotonsCmd.SetGuidance("set number of photons to be collecetd befores invoking G4Opticks");
   MaxPhotonsCmd.SetDefaultValue("1000000");
   MaxPhotonsCmd.SetStates(G4State_PreInit, G4State_Init, G4State_Idle);
   //
   // general command to control verbosity and writing out geometry to a gdml
   // file:
   //
-  fMessenger->DeclareMethod("list", &ConfigurationManager::Print)
-    .SetGuidance("Print all configuration parameters")
-    .SetStates(G4State_PreInit, G4State_Init, G4State_Idle);
   auto& verboseCmd = fMessenger->DeclareProperty("verbose", fenable_verbose);
   verboseCmd.SetGuidance("Set flag for enabling verbose diagnostic printout");
   verboseCmd.SetDefaultValue("false");
   verboseCmd.SetStates(G4State_PreInit, G4State_Init, G4State_Idle);
-  auto& GDMLFileNameCmd =
-    fMessenger->DeclareProperty("GDMLFileName", fGDMLFileName);
-  GDMLFileNameCmd.SetGuidance(
-    "Set Filename to dump GDML representation of Geometry");
+  auto& GDMLFileNameCmd = fMessenger->DeclareProperty("GDMLFileName", fGDMLFileName);
+  GDMLFileNameCmd.SetGuidance("Set Filename to dump GDML representation of Geometry");
   GDMLFileNameCmd.SetStates(G4State_PreInit, G4State_Init, G4State_Idle);
   GDMLFileNameCmd.SetDefaultValue("dump.gdml_G4");
   auto& dumpgdmlCmd = fMessenger->DeclareProperty("dumpgdml", fdumpgdml);
-  dumpgdmlCmd.SetGuidance(
-    "Set flag for enabling dumping the Geometry to a gdml file");
+  dumpgdmlCmd.SetGuidance("Set flag for enabling dumping the Geometry to a gdml file");
   dumpgdmlCmd.SetStates(G4State_PreInit, G4State_Init, G4State_Idle);
   dumpgdmlCmd.SetDefaultValue("false");
+
+  fMessenger->DeclareMethod("list", &ConfigurationManager::Print)
+    .SetGuidance("Print all configuration parameters")
+    .SetStates(G4State_PreInit, G4State_Init, G4State_Idle);
 }

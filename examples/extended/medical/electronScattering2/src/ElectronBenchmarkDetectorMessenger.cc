@@ -76,13 +76,16 @@ ElectronBenchmarkDetectorMessenger::~ElectronBenchmarkDetectorMessenger()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void ElectronBenchmarkDetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fPrimFoilMatCmd) {
+  if (command == fPrimFoilMatCmd)
+  {
     fDetector->SetPrimFoilMaterial(newValue);
   }
-  else if (command == fPrimFoilThickCmd) {
+  else if (command == fPrimFoilThickCmd)
+  {
     fDetector->SetPrimFoilThickness(fPrimFoilThickCmd->GetNewDoubleValue(newValue));
   }
-  else {
+  else
+  {
     G4cout << "***** Command is not found !!! " << newValue << G4endl;
   }
 }

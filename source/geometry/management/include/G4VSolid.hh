@@ -49,6 +49,7 @@
 #define G4VSOLID_HH
 
 #include "G4String.hh"
+#include "G4Threading.hh"
 #include "G4Types.hh"
 
 #include "geomdefs.hh"
@@ -296,6 +297,9 @@ class G4VSolid
     /**
      * Smart access function - creates on request and stores for future
      * access. A null pointer means "not available".
+     * The returned pointer is owned by the solid and invalidated on rebuilding.
+     * Concurrent callers must use the same rotation-step setting and must not
+     * modify the solid while a returned polyhedron is in use.
      */
     virtual G4Polyhedron* GetPolyhedron() const;
 
@@ -409,6 +413,12 @@ class G4VSolid
                      const EAxis pAxis) const;
 
   protected:
+
+    /**
+     * Shared recursive lock for polyhedron caches. A common lock avoids lock
+     * ordering inversions when composite solids request constituent polyhedra.
+     */
+    static G4RecursiveMutex& GetPolyhedronMutex();
 
     /** Cached geometrical tolerance. */
     G4double kCarTolerance;

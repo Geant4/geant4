@@ -32,9 +32,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
-#ifndef XrayTESdetActionInitialization_h
-#define XrayTESdetActionInitialization_h 1
+#ifndef XRAYTESDETACTIONINITIALIZATION_H
+#define XRAYTESDETACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
@@ -43,13 +42,11 @@
 class XrayTESdetActionInitialization : public G4VUserActionInitialization
 {
   public:
-
     explicit XrayTESdetActionInitialization() = default;
     ~XrayTESdetActionInitialization() override = default;
 
     void BuildForMaster() const override;
     void Build() const override;
-
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -26,8 +26,8 @@
 /// \file ExTGRCDetectorBuilder.hh
 /// \brief Definition of the ExTGRCDetectorBuilder class
 
-#ifndef ExTGRCDetectorBuilder_h
-#define ExTGRCDetectorBuilder_h
+#ifndef EXTGRCDETECTORBUILDER_H
+#define EXTGRCDETECTORBUILDER_H
 
 #include "G4tgbDetectorBuilder.hh"
 #include "globals.hh"

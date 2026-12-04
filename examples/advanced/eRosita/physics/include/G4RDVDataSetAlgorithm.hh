@@ -39,43 +39,27 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDVDATASETALGORITHM_HH
-#define G4RDVDATASETALGORITHM_HH 1
+#define G4RDVDATASETALGORITHM_HH
 
-#include "globals.hh"
 #include "G4DataVector.hh"
+#include "globals.hh"
 
-class G4RDVDataSetAlgorithm {
- 
-public:
+class G4RDVDataSetAlgorithm
+{
+  public:
+    G4RDVDataSetAlgorithm() {}
 
-  G4RDVDataSetAlgorithm() { }
+    virtual ~G4RDVDataSetAlgorithm() {}
 
-  virtual ~G4RDVDataSetAlgorithm() { }
- 
+    virtual G4double Calculate(G4double point, G4int bin, const G4DataVector& energies,
+                               const G4DataVector& data) const = 0;
 
-  virtual G4double Calculate(G4double point, G4int bin, 
-			     const G4DataVector& energies, 
-			     const G4DataVector& data) const = 0;
+    virtual G4RDVDataSetAlgorithm* Clone() const = 0;
 
-  virtual G4RDVDataSetAlgorithm* Clone() const = 0;
-
-private:
-  
-  // Hide copy constructor and assignment operator
-  G4RDVDataSetAlgorithm(const G4RDVDataSetAlgorithm&);
-  G4RDVDataSetAlgorithm& operator=(const G4RDVDataSetAlgorithm& right);
-
+  private:
+    // Hide copy constructor and assignment operator
+    G4RDVDataSetAlgorithm(const G4RDVDataSetAlgorithm&);
+    G4RDVDataSetAlgorithm& operator=(const G4RDVDataSetAlgorithm& right);
 };
- 
+
 #endif
- 
-
-
-
-
-
-
-
-
-
-

@@ -28,51 +28,45 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef MicroElecPhysics_h
-#define MicroElecPhysics_h 1
+#ifndef MICROELECPHYSICS_H
+#define MICROELECPHYSICS_H
 
-
-#include "G4VUserPhysicsList.hh"
-#include "G4ProcessManager.hh"
 #include "G4ParticleTypes.hh"
-
-
+#include "G4ProcessManager.hh"
+#include "G4VUserPhysicsList.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class MicroElecPhysics: public G4VUserPhysicsList
+class MicroElecPhysics : public G4VUserPhysicsList
 
 {
-public:
+  public:
+    MicroElecPhysics();
+    ~MicroElecPhysics() override;
 
-  MicroElecPhysics();
-  ~MicroElecPhysics()override;
+    void SetGammaCut(G4double);
+    void SetElectronCut(G4double);
+    void SetPositronCut(G4double);
+    void SetProtonCut(G4double);
 
-  void SetGammaCut(G4double);
-  void SetElectronCut(G4double);
-  void SetPositronCut(G4double);
-  void SetProtonCut(G4double);
-  
-protected:
+  protected:
+    // these methods construct particles
+    void ConstructBosons();
+    void ConstructLeptons();
+    void ConstructBarions();
 
-  // these methods construct particles 
-  void ConstructBosons();
-  void ConstructLeptons();
-  void ConstructBarions();
+    // these methods construct physics processes and register them
+    void ConstructGeneral();
+    void ConstructEM();
 
-  // these methods construct physics processes and register them
-  void ConstructGeneral();
-  void ConstructEM();
+    // Construct particle and physics
+    void ConstructParticle() override;
+    void ConstructProcess() override;
 
-  // Construct particle and physics
-  void ConstructParticle() override;
-  void ConstructProcess() override;
-  
-private:
-  G4double cutForGamma;
-  G4double cutForElectron;
-  G4double cutForPositron;
-  G4double cutForProton;
-  
+  private:
+    G4double cutForGamma;
+    G4double cutForElectron;
+    G4double cutForPositron;
+    G4double cutForProton;
 };
 #endif

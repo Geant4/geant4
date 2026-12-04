@@ -41,10 +41,9 @@
 
 #include "Run.hh"
 
+#include "G4MoleculeCounterManager.hh"
 #include "G4MoleculeCounterScorer.hh"
 #include "G4MoleculeReactionCounterScorer.hh"
-
-#include "G4MoleculeCounterManager.hh"
 #include "G4SDManager.hh"
 #include "G4VSensitiveDetector.hh"
 
@@ -55,9 +54,13 @@ Run::Run() : G4Run()
   auto mfdet = dynamic_cast<G4MultiFunctionalDetector*>(
     G4SDManager::GetSDMpointer()->FindSensitiveDetector("mfDetector"));
 
-  fScorerMoleculesBasic = dynamic_cast<G4MoleculeCounterScorer*>(mfdet->GetPrimitive(G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/BasicMoleculeCounts")));
-  fScorerMoleculesBasicVariablePrecision = dynamic_cast<G4MoleculeCounterScorer*>(mfdet->GetPrimitive(G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/BasicCounter_VariablePrecision")));
-  fScorerReactionsBasic = dynamic_cast<G4MoleculeReactionCounterScorer*>(mfdet->GetPrimitive(G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/BasicReactionCounts")));
+  fScorerMoleculesBasic = dynamic_cast<G4MoleculeCounterScorer*>(mfdet->GetPrimitive(
+    G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/BasicMoleculeCounts")));
+  fScorerMoleculesBasicVariablePrecision =
+    dynamic_cast<G4MoleculeCounterScorer*>(mfdet->GetPrimitive(
+      G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/BasicCounter_VariablePrecision")));
+  fScorerReactionsBasic = dynamic_cast<G4MoleculeReactionCounterScorer*>(mfdet->GetPrimitive(
+    G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/BasicReactionCounts")));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -65,7 +68,7 @@ Run::Run() : G4Run()
 void Run::Merge(const G4Run* aRun)
 {
   if (aRun == nullptr || aRun == this) return;
-	
+
   auto myRun = static_cast<const Run*>(aRun);
 
   // Ideally, merging of workers -> master counters is handled by the counter manager
@@ -75,6 +78,7 @@ void Run::Merge(const G4Run* aRun)
   //   (1) ignore the master counter entries and merge results from sensitive detector workers; or
   //   (2) do not trigger sensitive detectors in the workers and read out from the master, only
   // If the counter manager does not accumulate, only option (1) is feasible.
+  //
   //
   // In the case of resets between events, and the counter manager does not accumulate, the user
   // must:

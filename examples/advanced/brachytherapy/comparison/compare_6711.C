@@ -69,5 +69,3 @@ leg->AddEntry(gr2, "Geant4 - 20B Events", "lp");
 leg->Draw();
 
 }
-
-

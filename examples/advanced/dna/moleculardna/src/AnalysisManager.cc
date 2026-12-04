@@ -66,9 +66,10 @@ AnalysisManager::~AnalysisManager()
 
 void AnalysisManager::Initialize()
 {
-  G4AnalysisManager::Instance()->SetNtupleMerging(true);// enable ntuple merging
+  G4AnalysisManager::Instance()->SetNtupleMerging(true);  // enable ntuple merging
   const G4Run* run = G4RunManager::GetRunManager()->GetCurrentRun();
-  if (run->GetRunID() == 0) {
+  if (run->GetRunID() == 0)
+  {
     G4cout << "AnalysisManager::Initialize() GetRunID : " << run->GetRunID() << G4endl;
     fAnalysisManager->SetDefaultFileType("root");
     fAnalysisManager->SetVerboseLevel(1);
@@ -166,7 +167,8 @@ void AnalysisManager::Initialize()
     fAnalysisManager->FinishNtuple();
   }
 
-  if (!fFileName) {
+  if (!fFileName)
+  {
     fFileName = "molecular-dna";
   }
   fAnalysisManager->OpenFile(fFileName);
@@ -174,7 +176,8 @@ void AnalysisManager::Initialize()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void AnalysisManager::Close() const {
+void AnalysisManager::Close() const
+{
   fAnalysisManager->Write();
   fAnalysisManager->CloseFile();
 }
@@ -184,21 +187,25 @@ void AnalysisManager::Close() const {
 void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dnaHits)
 {
   // Check we have DNA Geometry (runs once)
-  if (fpDNAGeometry == nullptr) {
+  if (fpDNAGeometry == nullptr)
+  {
     auto det = dynamic_cast<const DetectorConstruction*>(
       G4RunManager::GetRunManager()->GetUserDetectorConstruction());
     fpDNAGeometry = det->GetDNAGeometry();
   }
 
-  if (dnaHits.empty()) {
+  if (dnaHits.empty())
+  {
     return;
   }
   const G4Event* event = G4EventManager::GetEventManager()->GetConstCurrentEvent();
   // SSBs
-  for (auto dnaHit : dnaHits) {
+  for (auto dnaHit : dnaHits)
+  {
     fAnalysisManager->FillH1(fAnalysisManager->GetH1Id("ssb_energies_ev"),
                              dnaHit->GetEnergy() / eV);
-    if (fChainToSave == -1) {
+    if (fChainToSave == -1)
+    {
       // save all chains
       fAnalysisManager->FillH3(
         fAnalysisManager->GetH3Id("local_pos"), dnaHit->GetLocalPosition().getX() / nm,
@@ -207,7 +214,8 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
                                dnaHit->GetPosition().getX() / nm, dnaHit->GetPosition().getY() / nm,
                                dnaHit->GetPosition().getZ() / nm);
     }
-    else if (fChainToSave == dnaHit->GetChainIdx()) {  // what is different ?
+    else if (fChainToSave == dnaHit->GetChainIdx())
+    {  // what is different ?
       // save only specified chain
       fAnalysisManager->FillH3(
         fAnalysisManager->GetH3Id("local_pos"), dnaHit->GetLocalPosition().getX() / nm,
@@ -227,17 +235,21 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
   // Populate the binary tree
   // G4cout << "Building Binary Trees for " << dnaHits.size() << " Nodes" <<
   // G4endl;
-  for (auto it = dnaHits.begin(); it != dnaHits.end(); ++it) {
+  for (auto it = dnaHits.begin(); it != dnaHits.end(); ++it)
+  {
     std::pair<G4String, G4int> key = std::make_pair((*it)->GetChromosome(), (*it)->GetChainIdx());
-    if (treemap.find(key) == treemap.end()) {
+    if (treemap.find(key) == treemap.end())
+    {
       treemap[key] = new BinaryTree();
-      if (fAnalysisManager->GetVerboseLevel() >= 2) {
+      if (fAnalysisManager->GetVerboseLevel() >= 2)
+      {
         G4cout << "Constructing binary tree. Chromosome: " << key.first << " Chain: " << key.second
                << G4endl;
       }
     }
     treemap.at(key)->Insert(*it);
-    if (fAnalysisManager->GetVerboseLevel() >= 2) {
+    if (fAnalysisManager->GetVerboseLevel() >= 2)
+    {
       G4cout << "Adding hit to binary tree. Chromosome: " << key.first << " Chain: " << key.second
              << G4endl;
     }
@@ -247,8 +259,10 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
   // Create a vector to stock damage records for the event
   // G4cout << "Building Damage Records" << G4endl;
   std::vector<DamageRecord*> damageRecords;
-  for (auto& it : treemap) {
-    if (fAnalysisManager->GetVerboseLevel() >= 2) {
+  for (auto& it : treemap)
+  {
+    if (fAnalysisManager->GetVerboseLevel() >= 2)
+    {
       G4cout << "Analysing hits for chromosome: " << it.first.first << " Chain: " << it.first.second
              << G4endl;
     }
@@ -256,9 +270,11 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
     DNAHit* nextHit = currentHit;
 
     // Runs while their are still hits
-    while (nextHit) {
+    while (nextHit)
+    {
       // Create record for this fragment
-      if (currentHit->GetBasePairIdx() > 9223372036854775807) {
+      if (currentHit->GetBasePairIdx() > 9223372036854775807)
+      {
         G4cout << " SEE AnalysisManager !!!" << G4endl;
         abort();
       }  // dousatsu
@@ -279,7 +295,8 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
       // bookend with 10 bps on either side of no damage
       record->AddEmptyBPDamage(idx - startidx);
       // continues until fragment ends
-      while (true) {
+      while (true)
+      {
         bp = new BasePairDamageRecord;
         bp->fStrand1Energy = currentHit->GetStrand1Energy();
         bp->fStrand2Energy = currentHit->GetStrand2Energy();
@@ -300,29 +317,35 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
         //        if(bp->fStrand1DirectDmg) bp->fStrandIdx = 1;
         //        else if(bp->fStrand2DirectDmg) strandID = 2;
 
-        if (bp->fBp1IndirectEvt) {
+        if (bp->fBp1IndirectEvt)
+        {
           bp->fBp1IndirectDmg =
             fpDNAGeometry->GetDamageModel()->IsIndirectBaseDamage(currentHit->GetBase1Rad());
-          if (bp->fBp1IndirectDmg) {
+          if (bp->fBp1IndirectDmg)
+          {
             bp->fbp1InducedBreak =
               fpDNAGeometry->GetDamageModel()->IsInducedStrandBreak(currentHit->GetBase1Rad());
           }
         }
 
-        if (bp->fBp2IndirectEvt) {
+        if (bp->fBp2IndirectEvt)
+        {
           bp->fBp2IndirectDmg =
             fpDNAGeometry->GetDamageModel()->IsIndirectBaseDamage(currentHit->GetBase2Rad());
-          if (bp->fBp2IndirectDmg) {
+          if (bp->fBp2IndirectDmg)
+          {
             bp->fbp2InducedBreak =
               fpDNAGeometry->GetDamageModel()->IsInducedStrandBreak(currentHit->GetBase2Rad());
           }
         }
 
-        if (bp->fStrand1IndirectEvt) {
+        if (bp->fStrand1IndirectEvt)
+        {
           bp->fStrand1IndirectDmg =
             fpDNAGeometry->GetDamageModel()->IsIndirectStrandDamage(currentHit->GetStrand1Rad());
         }
-        if (bp->fStrand2IndirectEvt) {
+        if (bp->fStrand2IndirectEvt)
+        {
           bp->fStrand2IndirectDmg =
             fpDNAGeometry->GetDamageModel()->IsIndirectStrandDamage(currentHit->GetStrand2Rad());
         }
@@ -330,17 +353,21 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
         // it is possible for base/strand damage to not correspond to
         // direct hits due to the damage induction probabilities.
         // This mainly affects strands.
-        if (bp->fBp1IndirectDmg) {
+        if (bp->fBp1IndirectDmg)
+        {
           record->AddBaseHit(currentHit->GetBase1Rad()->GetDefinition());
         }
-        if (bp->fBp2IndirectDmg) {
+        if (bp->fBp2IndirectDmg)
+        {
           record->AddBaseHit(currentHit->GetBase2Rad()->GetDefinition());
         }
-        if (bp->fStrand1IndirectDmg) {
+        if (bp->fStrand1IndirectDmg)
+        {
           record->AddStrandHit(currentHit->GetStrand1Rad()->GetDefinition());
           //         strandID = 1;
         }
-        if (bp->fStrand2IndirectDmg) {
+        if (bp->fStrand2IndirectDmg)
+        {
           record->AddStrandHit(currentHit->GetStrand2Rad()->GetDefinition());
           //          strandID = 2;
         }
@@ -348,43 +375,53 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
         record->AddBasePairDamage(bp, currentHit->GetPosition());
 
         nextHit = it.second->Next(currentHit);
-        if (nextHit == nullptr) {
+        if (nextHit == nullptr)
+        {
           break;
         }
 
-        //added protection for over counting damage
-        if (nextHit->GetBasePairIdx() - currentHit->GetBasePairIdx() < 1) {
+        // added protection for over counting damage
+        if (nextHit->GetBasePairIdx() - currentHit->GetBasePairIdx() < 1)
+        {
           G4Exception("AnalaysisManager", "ERR_DAMAGE_OVERLAP", FatalException,
                       "Two hits have same bp Idx !!");
         }
-        //Hoang fixed the wrong gap: a gap (distance between 2 hits) can be 0
+        // Hoang fixed the wrong gap: a gap (distance between 2 hits) can be 0
         gap = nextHit->GetBasePairIdx() - currentHit->GetBasePairIdx() - 1;
 
-        if (fFragmentGap > 0) {
+        if (fFragmentGap > 0)
+        {
           // case 1: continuous strand
-          if (gap > fFragmentGap) {
+          if (gap > fFragmentGap)
+          {
             currentHit = nextHit;
             break;
           }
-          else {
+          else
+          {
             record->AddEmptyBPDamage(gap);
           }
         }
-        else if (fFragmentGap == 0) {
+        else if (fFragmentGap == 0)
+        {
           // case 2: individual placements, not joined
           // ie. plasmids etc. Each placement is a separate strand
-          if (currentHit->GetPlacementIdx() != nextHit->GetPlacementIdx()) {
-            if (fpDNAGeometry->GetVerbosity() > 1) {
+          if (currentHit->GetPlacementIdx() != nextHit->GetPlacementIdx())
+          {
+            if (fpDNAGeometry->GetVerbosity() > 1)
+            {
               G4cout << "Analysis passing to a new placement" << G4endl;
             }
             currentHit = nextHit;
             break;
           }
-          else {
+          else
+          {
             record->AddEmptyBPDamage(gap);
           }
         }
-        else {
+        else
+        {
           G4Exception("AnalaysisManager", "ERR_FRAGMENT_VALUE", FatalException,
                       "The value set in /analysisDNA/fragmentGap is bad");
         }
@@ -415,7 +452,8 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
   sourcemap[DSBi] = 0;
   sourcemap[undefined] = 0;
 
-  for (auto& damageRecord : damageRecords) {
+  for (auto& damageRecord : damageRecords)
+  {
     auto classif = damageRecord->GetClassification(fDSBDistance);
     breakmap[classif->fComplexity]++;
     sourcemap[classif->fSource]++;
@@ -429,7 +467,8 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
       4, 2, event->GetPrimaryVertex()->GetPrimary()->GetKineticEnergy());
 
     G4String complexityString = "None";
-    switch (classif->fComplexity) {
+    switch (classif->fComplexity)
+    {
       case SSB:
         complexityString = "SSB";
         break;
@@ -455,7 +494,8 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
     fAnalysisManager->FillNtupleSColumn(4, 3, complexityString);
 
     G4String sourceString = "undefined";
-    switch (classif->fSource) {
+    switch (classif->fSource)
+    {
       case SSBd:
         sourceString = "SSBd";
         break;
@@ -502,7 +542,8 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
     fAnalysisManager->FillNtupleIColumn(4, 21, classif->fInducedBreaks);
     fAnalysisManager->FillNtupleIColumn(4, 22, damageRecord->GetChainIdx());
     fAnalysisManager->FillNtupleIColumn(4, 23, damageRecord->GetPlacementIdx());
-    fAnalysisManager->FillNtupleDColumn(4, 24, static_cast<G4double>(damageRecord->GetStartBPIdx()));
+    fAnalysisManager->FillNtupleDColumn(4, 24,
+                                        static_cast<G4double>(damageRecord->GetStartBPIdx()));
     // fAnalysisManager->FillNtupleIColumn(4, 23, (*it)->GetStartBPIdx());//ORG
     fAnalysisManager->FillNtupleSColumn(4, 25, damageRecord->GetName());
     fAnalysisManager->AddNtupleRow(4);
@@ -512,7 +553,8 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
     // is continuously joined to a past event or not.
     // If yes, save the fragment length.
     //
-    if (fSaveStrands) {
+    if (fSaveStrands)
+    {
       damageRecord->PrintRecord(fStrandDirectory + "/" + std::to_string(event->GetEventID()) + "_"
                                 + damageRecord->GetName() + ".txt");
     }
@@ -546,20 +588,25 @@ void AnalysisManager::ProcessDNAHitsVector(const std::vector<const DNAHit*>& dna
   fAnalysisManager->FillNtupleIColumn(3, 9, sourcemap[DSBh]);
   fAnalysisManager->AddNtupleRow(3);
 
-  for (auto it : damageRecords) {
+  for (auto it : damageRecords)
+  {
     delete it;
   }
 
   // Cleanup, delete binary trees
-  for (const auto& it : treemap) {
+  for (const auto& it : treemap)
+  {
     delete it.second;
   }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void AnalysisManager::ProcessChromosomeHitMap(const std::map<uint32_t, ChromosomeHit*>& chromosomes) const {
-  for (auto chromosome : chromosomes) {
+void AnalysisManager::ProcessChromosomeHitMap(
+  const std::map<uint32_t, ChromosomeHit*>& chromosomes) const
+{
+  for (auto chromosome : chromosomes)
+  {
     fAnalysisManager->FillNtupleSColumn(1, 0, chromosome.second->GetName());
     fAnalysisManager->FillNtupleDColumn(1, 1, chromosome.second->GetChromosomeEdep() / keV);
     fAnalysisManager->FillNtupleDColumn(1, 2, chromosome.second->GetDNAEdep() / keV);
@@ -570,7 +617,8 @@ void AnalysisManager::ProcessChromosomeHitMap(const std::map<uint32_t, Chromosom
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void AnalysisManager::ProcessPrimary(const G4ThreeVector& primstoppos, const G4double& tlcell,
-                                     const G4double& tlchro) const {
+                                     const G4double& tlchro) const
+{
   const G4Event* event = G4EventManager::GetEventManager()->GetConstCurrentEvent();
   fAnalysisManager->FillNtupleSColumn(
     0, 0, event->GetPrimaryVertex()->GetPrimary()->GetParticleDefinition()->GetParticleName());
@@ -594,7 +642,8 @@ void AnalysisManager::ProcessPrimary(const G4ThreeVector& primstoppos, const G4d
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void AnalysisManager::ProcessCellEdep(const G4double& edep) const {
+void AnalysisManager::ProcessCellEdep(const G4double& edep) const
+{
   fAnalysisManager->FillH1(fAnalysisManager->GetH1Id("e_cell_kev"), edep / keV);
 }
 
@@ -620,8 +669,9 @@ BinaryTree::~BinaryTree()
 void BinaryTree::Insert(const DNAHit* hit)
 {
   const auto newHit = new DNAHit(*hit);
-  if (fRoot == nullptr) {
-    const auto  node = new Node;
+  if (fRoot == nullptr)
+  {
+    const auto node = new Node;
     node->fleft = nullptr;
     node->fright = nullptr;
     node->fparent = nullptr;
@@ -629,7 +679,8 @@ void BinaryTree::Insert(const DNAHit* hit)
     node->fkey = newHit->GetBasePairIdx();
     fRoot = node;
   }
-  else {
+  else
+  {
     Insert_(newHit, fRoot);
   }
 }
@@ -644,7 +695,8 @@ DNAHit* BinaryTree::Search(const int64_t index) const
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void BinaryTree::Destroy_tree() const {
+void BinaryTree::Destroy_tree() const
+{
   Destroy_tree_(fRoot);
 }
 
@@ -652,7 +704,8 @@ void BinaryTree::Destroy_tree() const {
 
 void BinaryTree::Destroy_tree_(const Node* node)
 {
-  if (node != nullptr) {
+  if (node != nullptr)
+  {
     Destroy_tree_(node->fleft);
     Destroy_tree_(node->fright);
     delete node->fdata;
@@ -664,7 +717,8 @@ void BinaryTree::Destroy_tree_(const Node* node)
 
 void BinaryTree::Insert_(DNAHit* hit, Node* node)
 {
-  if (hit->GetBasePairIdx() > 9223372036854775807) {
+  if (hit->GetBasePairIdx() > 9223372036854775807)
+  {
     G4cout << " SEE AnalysisManager !!!" << G4endl;
     G4ExceptionDescription exceptionDescription;
     exceptionDescription << "!!!!!!!!!!!!!!!!!!!!" << G4endl;
@@ -678,12 +732,15 @@ void BinaryTree::Insert_(DNAHit* hit, Node* node)
   }
   int64_t key = hit->GetBasePairIdx();  // dousatsu
   // G4int key = hit->GetBasePairIdx();//ORG
-  if (key < node->fkey) {
-    if (node->fleft != nullptr) {
+  if (key < node->fkey)
+  {
+    if (node->fleft != nullptr)
+    {
       Insert_(hit, node->fleft);
     }
-    else {
-      const auto  daughter = new Node;
+    else
+    {
+      const auto daughter = new Node;
       daughter->fparent = node;
       daughter->fleft = nullptr;
       daughter->fright = nullptr;
@@ -692,12 +749,15 @@ void BinaryTree::Insert_(DNAHit* hit, Node* node)
       node->fleft = daughter;
     }
   }
-  else if (key > node->fkey) {
-    if (node->fright != nullptr) {
+  else if (key > node->fkey)
+  {
+    if (node->fright != nullptr)
+    {
       Insert_(hit, node->fright);
     }
-    else {
-      const auto  daughter = new Node;
+    else
+    {
+      const auto daughter = new Node;
       daughter->fparent = node;
       daughter->fleft = nullptr;
       daughter->fright = nullptr;
@@ -706,7 +766,8 @@ void BinaryTree::Insert_(DNAHit* hit, Node* node)
       node->fright = daughter;
     }
   }
-  else {
+  else
+  {
     node->fdata->AddHit(*hit);
   }
 }
@@ -715,18 +776,23 @@ void BinaryTree::Insert_(DNAHit* hit, Node* node)
 
 DNAHit* BinaryTree::Search_(const int64_t key, const Node* node)  // dousatsu check
 {
-  if (node != nullptr) {
-    if (key < node->fkey) {
+  if (node != nullptr)
+  {
+    if (key < node->fkey)
+    {
       return Search_(key, node->fleft);
     }
-    else if (key > node->fkey) {
+    else if (key > node->fkey)
+    {
       return Search_(key, node->fright);
     }
-    else {
+    else
+    {
       return node->fdata;
     }
   }
-  else {
+  else
+  {
     return nullptr;
   }
 }
@@ -735,21 +801,26 @@ DNAHit* BinaryTree::Search_(const int64_t key, const Node* node)  // dousatsu ch
 
 DNAHit* BinaryTree::First() const
 {
-  if (fRoot == nullptr) {
+  if (fRoot == nullptr)
+  {
     return nullptr;
   }
-  else {
+  else
+  {
     return First_(fRoot);
   }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-DNAHit* BinaryTree::First_(const Node* node) {
-  if (node->fleft == nullptr) {
+DNAHit* BinaryTree::First_(const Node* node)
+{
+  if (node->fleft == nullptr)
+  {
     return node->fdata;
   }
-  else {
+  else
+  {
     return First_(node->fleft);
   }
 }
@@ -758,7 +829,8 @@ DNAHit* BinaryTree::First_(const Node* node) {
 
 DNAHit* BinaryTree::Next(const DNAHit* hit) const
 {
-  if (hit->GetBasePairIdx() > 9223372036854775807) {
+  if (hit->GetBasePairIdx() > 9223372036854775807)
+  {
     G4cout << " SEE AnalysisManager !!!" << G4endl;
     G4ExceptionDescription exceptionDescription;
     exceptionDescription << "!!!!!!!!!!!!!!!!!!!!" << G4endl;
@@ -771,10 +843,12 @@ DNAHit* BinaryTree::Next(const DNAHit* hit) const
       "insert000", FatalException, exceptionDescription);
   }
   int64_t key = hit->GetBasePairIdx();  // dousatsu
-  if (fRoot == nullptr) {
+  if (fRoot == nullptr)
+  {
     return nullptr;
   }
-  else {
+  else
+  {
     return Next_(key, fRoot);
   }
 }
@@ -784,10 +858,12 @@ DNAHit* BinaryTree::Next(const DNAHit* hit) const
 // Looks more complicated than it is
 // The interface to these functions with integer keys rather than node
 // objects makes this look more complicated than standard algorithms
-DNAHit* BinaryTree::Next_(const int64_t key, const Node* node) // dousatsu
+DNAHit* BinaryTree::Next_(const int64_t key, const Node* node)  // dousatsu
 {
-  if (key < node->fkey) {
-    if (node->fleft != nullptr) {
+  if (key < node->fkey)
+  {
+    if (node->fleft != nullptr)
+    {
       return Next_(key, node->fleft);
     }
     else  // left is NULL
@@ -797,17 +873,21 @@ DNAHit* BinaryTree::Next_(const int64_t key, const Node* node) // dousatsu
   }
   else  // (key >= node->key)
   {
-    if (node->fright != nullptr) {
+    if (node->fright != nullptr)
+    {
       return Next_(key, node->fright);
     }
     else  // right is NULL; solution is higher in tree
     {
-      while (true) {
+      while (true)
+      {
         node = node->fparent;
-        if (node == nullptr) {
+        if (node == nullptr)
+        {
           return nullptr;
         }
-        if (key < node->fkey) {
+        if (key < node->fkey)
+        {
           return node->fdata;
         }
       }
@@ -836,7 +916,8 @@ DamageRecord::DamageRecord(const G4String& name, int64_t startIndex, G4int place
 
 DamageRecord::~DamageRecord()
 {
-  for (const auto& fDamageRecord : fDamageRecords) {
+  for (const auto& fDamageRecord : fDamageRecords)
+  {
     delete fDamageRecord;
   }
 }
@@ -849,7 +930,8 @@ void DamageRecord::PrintRecord(const G4String& filename, const G4double& dsbDist
   std::stringstream bp1;
   std::stringstream bp2;
   std::stringstream strand2;
-  for (auto& fDamageRecord : fDamageRecords) {
+  for (auto& fDamageRecord : fDamageRecords)
+  {
     strand1 << GetChar(fDamageRecord->fStrand1DirectDmg, fDamageRecord->fStrand1IndirectDmg,
                        fDamageRecord->fStrand1Energy);
     bp1 << GetChar(fDamageRecord->fbp1DirectDmg, fDamageRecord->fBp1IndirectDmg,
@@ -861,7 +943,8 @@ void DamageRecord::PrintRecord(const G4String& filename, const G4double& dsbDist
   }
 
   // print to with no filename
-  if (filename.empty()) {
+  if (filename.empty())
+  {
     DamageClassification* classification = this->GetClassification(dsbDistance);
     G4cout << "Sequences starts at base pair " << fStartIndex << " in placement " << fStartPlacement
            << ", Chain " << fChainIdx << ". Total length: " << fDamageRecords.size()
@@ -875,7 +958,8 @@ void DamageRecord::PrintRecord(const G4String& filename, const G4double& dsbDist
   }
   // To Text output
   std::fstream fs(filename, std::fstream::in | std::fstream::out | std::fstream::trunc);
-  if (fs.fail()) {
+  if (fs.fail())
+  {
     G4cout << "Could not open filestream" << G4endl;
   }
   DamageClassification* classification = this->GetClassification(dsbDistance);
@@ -893,19 +977,24 @@ void DamageRecord::PrintRecord(const G4String& filename, const G4double& dsbDist
 
 const char* DamageRecord::GetChar(const G4bool& direct, const G4bool& indirect, const G4double& e)
 {
-  if (direct && indirect) {
+  if (direct && indirect)
+  {
     return fBothDamageChar;
   }
-  else if (direct) {
+  else if (direct)
+  {
     return fDirectDamageChar;
   }
-  else if (indirect) {
+  else if (indirect)
+  {
     return fIndirectDamageChar;
   }
-  else if (e > 0) {
+  else if (e > 0)
+  {
     return fHitNoDamageChar;
   }
-  else {
+  else
+  {
     return fNotHitChar;
   }
 }
@@ -984,7 +1073,8 @@ DamageClassification* DamageRecord::GetClassification(const G4double& dsbDistanc
   G4int baseDamage = 0;
   G4int strandDamage = 0;
   uint32_t truncator = std::pow(2, dsbDistance + 1) - 1;
-  for (G4int ii = 0; ii != static_cast<G4int>(fDamageRecords.size()); ii++) {
+  for (G4int ii = 0; ii != static_cast<G4int>(fDamageRecords.size()); ii++)
+  {
     lastTenDirectStrand1 = (lastTenDirectStrand1 << 1) & truncator;
     lastTenDirectStrand2 = (lastTenDirectStrand2 << 1) & truncator;
     lastTenIndirectStrand1 = (lastTenIndirectStrand1 << 1) & truncator;
@@ -1005,38 +1095,48 @@ DamageClassification* DamageRecord::GetClassification(const G4double& dsbDistanc
     count2 = count_bytes(lastTenStrand2);
 
     // Nightmare of if statements
-    if (fDamageRecords.at(ii)->fStrand1DirectDmg) {
+    if (fDamageRecords.at(ii)->fStrand1DirectDmg)
+    {
       strand1Direct = true;
       classification->fDirectBreaks++;
     }
-    if (fDamageRecords.at(ii)->fStrand1IndirectDmg) {
+    if (fDamageRecords.at(ii)->fStrand1IndirectDmg)
+    {
       strand1Indirect = true;
       classification->fIndirectBreaks++;
     }
-    if (fDamageRecords.at(ii)->fStrand2DirectDmg) {
+    if (fDamageRecords.at(ii)->fStrand2DirectDmg)
+    {
       strand2Direct = true;
       classification->fDirectBreaks++;
     }
-    if (fDamageRecords.at(ii)->fStrand2IndirectDmg) {
+    if (fDamageRecords.at(ii)->fStrand2IndirectDmg)
+    {
       strand2Indirect = true;
       classification->fIndirectBreaks++;
     }
-    if (fDamageRecords.at(ii)->fbp1DirectDmg) {
+    if (fDamageRecords.at(ii)->fbp1DirectDmg)
+    {
       // classification->fDirectBreaks++; //???
     }
-    if (fDamageRecords.at(ii)->fBp1IndirectDmg) {
-      if (fDamageRecords.at(ii)->fbp1InducedBreak) {
+    if (fDamageRecords.at(ii)->fBp1IndirectDmg)
+    {
+      if (fDamageRecords.at(ii)->fbp1InducedBreak)
+      {
         // Counts as a hit only if it breaks a strand
         classification->fIndirectBreaks++;
         strand1Indirect = true;
         classification->fInducedBreaks++;
       }
     }
-    if (fDamageRecords.at(ii)->fbp2DirectDmg) {
+    if (fDamageRecords.at(ii)->fbp2DirectDmg)
+    {
       // classification->fDirectBreaks++; //???
     }
-    if (fDamageRecords.at(ii)->fBp2IndirectDmg) {
-      if (fDamageRecords.at(ii)->fbp2InducedBreak) {
+    if (fDamageRecords.at(ii)->fBp2IndirectDmg)
+    {
+      if (fDamageRecords.at(ii)->fbp2InducedBreak)
+      {
         // Counts as a hit only if it breaks a strand
         classification->fIndirectBreaks++;
         strand2Indirect = true;
@@ -1059,71 +1159,89 @@ DamageClassification* DamageRecord::GetClassification(const G4double& dsbDistanc
 
     // Update the damage type counters
     // strand 1
-    if (s1IndirectBreak) {
+    if (s1IndirectBreak)
+    {
       lastTenIndirectStrand1++;
     }
-    if (fDamageRecords.at(ii)->fStrand1DirectDmg) {
+    if (fDamageRecords.at(ii)->fStrand1DirectDmg)
+    {
       lastTenDirectStrand1++;
     }
     // strand 2
-    if (s2IndirectBreak) {
+    if (s2IndirectBreak)
+    {
       lastTenIndirectStrand2++;
     }
     if (fDamageRecords.at(ii)->fStrand2DirectDmg) lastTenDirectStrand2++;
 
     oldnDSB = nDSB + nDSBPlus;
-    if (strand1hit && strand2hit) {
+    if (strand1hit && strand2hit)
+    {
       nDSB++;
-      if (count1 || count2) {
+      if (count1 || count2)
+      {
         nDSBPlus++;
       }
       lastTenStrand1++;
       lastTenStrand2++;
     }
-    else if (strand1hit) {
-      if (lastTenTracked2) {
+    else if (strand1hit)
+    {
+      if (lastTenTracked2)
+      {
         nDSB++;
         lastTenTracked2 = (1 << (utility::Fls(lastTenTracked2) - 1)) ^ lastTenTracked2;
-        if ((count2 > 1) || (count1)) {
+        if ((count2 > 1) || (count1))
+        {
           nDSBPlus++;
         }
       }
-      else if (count1 && count2) {
+      else if (count1 && count2)
+      {
         nDSBPlus++;
       }
-      else {
+      else
+      {
         nSSB++;
       }
       SSB1 = true;
       lastTenTracked1++;
       lastTenStrand1++;
     }
-    else if (strand2hit) {
-      if (lastTenTracked1) {
+    else if (strand2hit)
+    {
+      if (lastTenTracked1)
+      {
         nDSB++;
         lastTenTracked1 = (1 << (utility::Fls(lastTenTracked1) - 1)) ^ lastTenTracked1;
-        if ((count1 > 1) || (count2)) {
+        if ((count1 > 1) || (count2))
+        {
           nDSBPlus++;
         }
       }
-      else if (count1 && count2) {
+      else if (count1 && count2)
+      {
         nDSBPlus++;
       }
-      else {
+      else
+      {
         nSSB++;
       }
       SSB2 = true;
       lastTenStrand2++;
       lastTenTracked2++;
     }
-    if (oldnDSB != (nDSB + nDSBPlus)) {
+    if (oldnDSB != (nDSB + nDSBPlus))
+    {
       // we have had a DSB, time to classify its source.
       // DSB
-      if (lastTenDirectStrand1 && lastTenDirectStrand2) {
+      if (lastTenDirectStrand1 && lastTenDirectStrand2)
+      {
         nDSBd = true;
         if (lastTenIndirectStrand1 || lastTenIndirectStrand2) nDSBm = true;
       }
-      if (lastTenIndirectStrand1 && lastTenIndirectStrand2) {
+      if (lastTenIndirectStrand1 && lastTenIndirectStrand2)
+      {
         nDSBi = true;
         if (lastTenDirectStrand1 || lastTenDirectStrand2) nDSBh = true;
         if (lastTenDirectStrand1 && lastTenDirectStrand2) nDSBm = true;
@@ -1141,65 +1259,85 @@ DamageClassification* DamageRecord::GetClassification(const G4double& dsbDistanc
   // G4String complexity = "None";
 
   complexityEnum complexity = NoneComplexity;
-  if (nDSB > 1 && strandDamage > 3) {//fixed by Batmunkh,
-    //the DSB++ should have at least 4 strand damages, according to https://moleculardna.org
+  if (nDSB > 1 && strandDamage > 3)
+  {  // fixed by Batmunkh,
+    // the DSB++ should have at least 4 strand damages, according to https://moleculardna.org
     complexity = DSBplusplus;
   }
-  else if (nDSBPlus != 0) {
+  else if (nDSBPlus != 0)
+  {
     complexity = DSBplus;
   }
-  else if (nDSB != 0) {
+  else if (nDSB != 0)
+  {
     complexity = DSB;
   }
-  else if ((nSSB != 0) && SSB1 && SSB2) {
+  else if ((nSSB != 0) && SSB1 && SSB2)
+  {
     complexity = twoSSB;
   }
-  else if (nSSB > 1) {
+  else if (nSSB > 1)
+  {
     complexity = SSBplus;
   }
-  else if (nSSB != 0) {
+  else if (nSSB != 0)
+  {
     complexity = SSB;
   }
-  else {
+  else
+  {
     complexity = NoneComplexity;
   }
   G4bool direct = (strand1Direct || strand2Direct);
   G4bool indirect = (strand1Indirect || strand2Indirect);
   sourceEnum source = undefined;
-  if (nDSB == 0) {
-    if (direct && indirect) {
+  if (nDSB == 0)
+  {
+    if (direct && indirect)
+    {
       source = SSBm;
     }
-    else if (direct) {
+    else if (direct)
+    {
       source = SSBd;
     }
-    else if (indirect) {
+    else if (indirect)
+    {
       source = SSBi;
     }
-    else {
+    else
+    {
       source = undefined;
     }
   }
-  else {
-    if (nDSBm != 0) {
+  else
+  {
+    if (nDSBm != 0)
+    {
       source = DSBm;
     }
-    else if ((nDSBd != 0) && (nDSBi != 0)) {
+    else if ((nDSBd != 0) && (nDSBi != 0))
+    {
       source = DSBm;
     }
-    else if ((nDSBd != 0) && (nDSBh != 0)) {
+    else if ((nDSBd != 0) && (nDSBh != 0))
+    {
       source = DSBm;
     }
-    else if (nDSBd != 0) {
+    else if (nDSBd != 0)
+    {
       source = DSBd;
     }
-    else if (nDSBh != 0) {
+    else if (nDSBh != 0)
+    {
       source = DSBh;  // Catches DSBi && DSBh
     }
-    else if (nDSBi != 0) {
+    else if (nDSBi != 0)
+    {
       source = DSBi;
     }
-    else {
+    else
+    {
       G4ExceptionDescription errmsg;
       this->PrintRecord("", dsbDistance);
       errmsg << "Error in source classification routine" << G4endl;
@@ -1241,43 +1379,55 @@ DamageClassification* DamageRecord::GetClassification(const G4double& dsbDistanc
 void DamageRecord::AddTestDamage(G4int s1, G4int b1, G4int b2, G4int s2)
 {
   auto* bp = new BasePairDamageRecord;
-  if (s1 == 0) {
+  if (s1 == 0)
+  {
     bp->fStrand1IndirectDmg = true;
   }
-  if (s1 > 0) {
+  if (s1 > 0)
+  {
     bp->fStrand1Energy = 10 * eV;
   }
-  if (s1 > 1) {
+  if (s1 > 1)
+  {
     bp->fStrand1DirectDmg = true;
   }
 
-  if (b1 == 0) {
+  if (b1 == 0)
+  {
     bp->fBp1IndirectDmg = true;
   }
-  if (b1 > 0) {
+  if (b1 > 0)
+  {
     bp->fBp1Energy = 10 * eV;
   }
-  if (b1 > 1) {
+  if (b1 > 1)
+  {
     bp->fbp1DirectDmg = true;
   }
 
-  if (s2 == 0) {
+  if (s2 == 0)
+  {
     bp->fStrand2IndirectDmg = true;
   }
-  if (s2 > 0) {
+  if (s2 > 0)
+  {
     bp->fStrand2Energy = 10 * eV;
   }
-  if (s2 > 1) {
+  if (s2 > 1)
+  {
     bp->fStrand2DirectDmg = true;
   }
 
-  if (b2 == 0) {
+  if (b2 == 0)
+  {
     bp->fBp2IndirectDmg = true;
   }
-  if (b2 > 0) {
+  if (b2 > 0)
+  {
     bp->fBp2Energy = 10 * eV;
   }
-  if (b2 > 1) {
+  if (b2 > 1)
+  {
     bp->fbp2DirectDmg = true;
   }
 
@@ -2002,7 +2152,8 @@ void AnalysisManager::TestClassification()
 void DamageRecord::AddEmptyBPDamage(int64_t ii)  // dousatsu
 {
   auto basePairNumber = ii;
-  while (basePairNumber > 0) {
+  while (basePairNumber > 0)
+  {
     fDamageRecords.push_back(new BasePairDamageRecord);
     basePairNumber--;
   }
@@ -2012,13 +2163,16 @@ void DamageRecord::AddEmptyBPDamage(int64_t ii)  // dousatsu
 
 void DamageRecord::AddStrandHit(const G4MoleculeDefinition* mol)
 {
-  if (mol == G4OH::Definition()) {
+  if (mol == G4OH::Definition())
+  {
     fOHStrand++;
   }
-  else if (mol == G4Electron_aq::Definition()) {
+  else if (mol == G4Electron_aq::Definition())
+  {
     fEaqStrand++;
   }
-  else if (mol == G4Hydrogen::Definition()) {
+  else if (mol == G4Hydrogen::Definition())
+  {
     fHStrand++;
   }
 }
@@ -2027,13 +2181,16 @@ void DamageRecord::AddStrandHit(const G4MoleculeDefinition* mol)
 
 void DamageRecord::AddBaseHit(const G4MoleculeDefinition* mol)
 {
-  if (mol == fOH) {
+  if (mol == fOH)
+  {
     fOHBase++;
   }
-  else if (mol == fe_aq) {
+  else if (mol == fe_aq)
+  {
     fEaqBase++;
   }
-  else if (mol == fH) {
+  else if (mol == fH)
+  {
     fHBase++;
   }
 }
@@ -2045,19 +2202,22 @@ G4ThreeVector DamageRecord::GetMeanPosition() const
   G4double x(0.);
   G4double y(0.);
   G4double z(0.);
-  for (const auto& fPosition : fPositions) {
+  for (const auto& fPosition : fPositions)
+  {
     x += fPosition.getX();
     y += fPosition.getY();
     z += fPosition.getZ();
   }
 
-  if (fPositions.empty()) {
+  if (fPositions.empty())
+  {
     G4ExceptionDescription errmsg;
     errmsg << "fPositions is emply ";
     G4Exception("DamageRecord", "ERR_INVALID_PROB", FatalException, errmsg);
     return G4ThreeVector(0., 0., 0.);
   }
-  else {
+  else
+  {
     const G4double factor = 1.0 / fPositions.size();
     return G4ThreeVector(x * factor, y * factor, z * factor);
   }
@@ -2067,14 +2227,20 @@ G4ThreeVector DamageRecord::GetMeanPosition() const
 
 G4double DamageRecord::GetMeanDistance() const
 {
+  const std::size_t number = fPositions.size();
+  if (number < 2)
+  {
+    return 0.0;
+  }
   G4double d = 0.;
-  for (auto it = fPositions.begin(); it != fPositions.end(); ++it) {
-    for (auto jt = it + 1; jt != fPositions.end(); ++jt) {
+  for (auto it = fPositions.begin(); it != fPositions.end(); ++it)
+  {
+    for (auto jt = it + 1; jt != fPositions.end(); ++jt)
+    {
       d += ((*jt) - (*it)).mag();
     }
   }
-  const G4int number = fPositions.size();
-  return d / number;
+  return d / (number * (number - 1) / 2);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -2082,7 +2248,8 @@ G4double DamageRecord::GetMeanDistance() const
 G4double DamageRecord::GetEnergy() const
 {
   G4double en = 0;
-  for (const auto bp : fDamageRecords) {
+  for (const auto bp : fDamageRecords)
+  {
     en = en + bp->fBp1Energy + bp->fBp2Energy + bp->fStrand1Energy + bp->fStrand2Energy;
   }
   return en;

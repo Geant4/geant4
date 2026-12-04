@@ -26,8 +26,8 @@
 /// \file DicomRunAction.hh
 /// \brief Definition of the DicomRunAction class
 
-#ifndef DicomRunAction_h
-#define DicomRunAction_h 1
+#ifndef DICOMRUNACTION_H
+#define DICOMRUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"

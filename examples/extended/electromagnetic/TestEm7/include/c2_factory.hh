@@ -35,8 +35,8 @@
  */
 //
 
-#ifndef __has_c2_factory_hh
-#define __has_c2_factory_hh 1
+#ifndef __HAS_C2_FACTORY_HH
+#define __HAS_C2_FACTORY_HH
 
 #include "c2_function.hh"
 
@@ -198,23 +198,23 @@ class c2_factory
 #if 0
 /// \brief handle template for inverse_integrated_density_bins
 /// \brief <float_type, Final<float_type> >(bincenters, binheights)
-template <template <typename f_t> class Final > 
-    static interpolating_function_p<float_type> 
+template <template <typename f_t> class Final >
+    static interpolating_function_p<float_type>
     & inverse_integrated_density_bins(const std::vector<float_type> &bincenters,
                 const std::vector<float_type> &binheights)
-                throw(c2_exception) 
+                throw(c2_exception)
       {
         return ::inverse_integrated_density_bins<float_type, Final<float_type> >
                         (bincenters, binheights);
       }
 /// \brief handle template for inverse_integrated_density_function
 /// \brief <float_type, Final<float_type> >(bincenters, binheights)
-template <template <typename f_t> class Final > 
+template <template <typename f_t> class Final >
     static interpolating_function_p<float_type>
     & inverse_integrated_density_function(
                 const std::vector<float_type> &bincenters,
                 const c2_function<float_type> &binheights)
-                throw(c2_exception) 
+                throw(c2_exception)
       {
         return ::inverse_integrated_density_function<float_type,
                                                      Final<float_type> >

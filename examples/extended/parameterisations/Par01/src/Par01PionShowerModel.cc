@@ -145,7 +145,8 @@ void Par01PionShowerModel::Explode(const G4FastTrack& fastTrack)
   feSpotList.clear();
 
   G4double z, r, phi;
-  for (int i = 0; i < nSpot; i++) {
+  for (int i = 0; i < nSpot; i++)
+  {
     z = G4RandGauss::shoot(0, 20 * cm);
     r = G4RandGauss::shoot(0, 10 * cm);
     phi = G4UniformRand() * twopi;
@@ -160,7 +161,8 @@ void Par01PionShowerModel::Explode(const G4FastTrack& fastTrack)
 void Par01PionShowerModel::BuildDetectorResponse()
 {
   // Does the assignation of the energy spots to the sensitive volumes:
-  for (size_t i = 0; i < feSpotList.size(); i++) {
+  for (size_t i = 0; i < feSpotList.size(); i++)
+  {
     // Draw the energy spot:
     //      G4Colour red(1.,0.,0.);
     //      feSpotList[i].Draw(&red);
@@ -189,9 +191,11 @@ void Par01PionShowerModel::AssignSpotAndCallHit(const Par01EnergySpot& eSpot)
   G4VPhysicalVolume* pCurrentVolume = fFakeStep->GetPreStepPoint()->GetPhysicalVolume();
   G4VSensitiveDetector* pSensitive;
 
-  if (pCurrentVolume != nullptr) {
+  if (pCurrentVolume != nullptr)
+  {
     pSensitive = pCurrentVolume->GetLogicalVolume()->GetSensitiveDetector();
-    if (pSensitive != nullptr) {
+    if (pSensitive != nullptr)
+    {
       pSensitive->Hit(fFakeStep);
     }
   }
@@ -204,7 +208,8 @@ void Par01PionShowerModel::FillFakeStep(const Par01EnergySpot& eSpot)
   //-----------------------------------------------------------
   // find in which volume the spot is.
   //-----------------------------------------------------------
-  if (!fNaviSetup) {
+  if (!fNaviSetup)
+  {
     fpNavigator->SetWorldVolume(G4TransportationManager::GetTransportationManager()
                                   ->GetNavigatorForTracking()
                                   ->GetWorldVolume());
@@ -212,7 +217,8 @@ void Par01PionShowerModel::FillFakeStep(const Par01EnergySpot& eSpot)
       eSpot.GetPosition(), G4ThreeVector(0., 0., 0.), fTouchableHandle, false);
     fNaviSetup = true;
   }
-  else {
+  else
+  {
     fpNavigator->LocateGlobalPointAndUpdateTouchableHandle(
       eSpot.GetPosition(), G4ThreeVector(0., 0., 0.), fTouchableHandle);
   }

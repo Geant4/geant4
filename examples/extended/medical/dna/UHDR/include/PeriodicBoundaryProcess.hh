@@ -47,8 +47,8 @@
  *
  * team@amentum.space
  */
-#ifndef PeriodicBoundaryProcess_h
-#define PeriodicBoundaryProcess_h 1
+#ifndef PERIODICBOUNDARYPROCESS_H
+#define PERIODICBOUNDARYPROCESS_H
 
 #include "ParticleChangeForPeriodic.hh"
 
@@ -118,7 +118,8 @@ inline G4bool PeriodicBoundaryProcess::IsApplicable(const G4ParticleDefinition& 
 {
   G4bool applicable = false;
   // applied only for electrons
-  if (&aParticleType == G4Electron::Electron()) {
+  if (&aParticleType == G4Electron::Electron())
+  {
     applicable = true;
   }
   return applicable;

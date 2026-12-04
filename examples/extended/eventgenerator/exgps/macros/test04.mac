@@ -10,7 +10,7 @@
 /gps/pos/centre 2. 1. 0. cm
 /gps/pos/radius 3. cm
 
-# cosine-law 
+# cosine-law
 /gps/ang/type cos
 
 # exponetial energy distri.
@@ -25,8 +25,8 @@
 /analysis/h1/set 1 100 1 15 MeV
 /analysis/h2/setX 1 100 -5 5 cm  #x-y
 /analysis/h2/setY 1 100 -5 5 cm  #x-y
-/analysis/h2/setX 4 120 0 360 deg 
-/analysis/h2/setY 4 100 -1 1 none 
+/analysis/h2/setX 4 120 0 360 deg
+/analysis/h2/setY 4 100 -1 1 none
 #
 #/control/execute vis.mac
 #

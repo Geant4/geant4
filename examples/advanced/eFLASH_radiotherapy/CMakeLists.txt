@@ -50,7 +50,8 @@ set(flash_SCRIPTS
   vis.mac
   9MeVEF.mac
   7MeVEF.mac
-minibeam.mac
+  minibeam.mac
+  SensitiveDetectors.mac
   )
 
 foreach(_script ${flash_SCRIPTS})
@@ -71,5 +72,3 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS flash DESTINATION bin)
-
-

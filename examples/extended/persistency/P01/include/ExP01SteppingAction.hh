@@ -26,8 +26,8 @@
 /// \file ExP01SteppingAction.hh
 /// \brief Definition of the ExP01SteppingAction class
 
-#ifndef ExP01SteppingAction_h
-#define ExP01SteppingAction_h 1
+#ifndef EXP01STEPPINGACTION_H
+#define EXP01STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 

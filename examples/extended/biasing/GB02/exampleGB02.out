@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -47,16 +47,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -117,7 +113,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -290,6 +285,32 @@ CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -303,6 +324,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 TeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -315,6 +349,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -347,6 +420,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -539,6 +638,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -799,7 +924,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -838,7 +963,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
     6    -18.7     33.8     28.7     0.055        0     22.8       765   test.phys compt
     7     28.8     24.9     29.1      0.05        0     48.3       813   test.phys compt
     8     26.8    -1.72      6.6    0.0473        0     34.9       848   test.phys compt
-    9     25.3    0.262 3.55e-15    0.0473        0     7.07       855       World Transportation
+    9     25.3    0.262 2.43e-15    0.0473        0     7.07       855       World Transportation
    10 -2.33e+03    3e+03   -1e+04    0.0473        0 1.07e+04  1.16e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -927,7 +1052,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
     1        0        0      159     0.214        0      159       659   test.phys compt
     2     40.1    -32.4     62.3     0.159        0      109       768   test.phys compt
     3     22.6    -65.1     58.4     0.107        0     37.2       805   test.phys compt
-    4      110    -35.1        0     0.107        0      109       915       World Transportation
+    4      110    -35.1 2.25e-15     0.107        0      109       915       World Transportation
     5    1e+04 3.36e+03 -6.61e+03     0.107        0 1.24e+04  1.33e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -1080,7 +1205,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
     0        0        0        0         1        0        0       500   test.phys initStep
     1        0        0     63.6     0.298        0     63.6       564   test.phys compt
     2    -10.4    -87.5     45.3     0.215        0       90       654   test.phys compt
-    3    -9.89      -94        0     0.215        0     45.7       699       World Transportation
+    3    -9.89      -94    2e-17     0.215        0     45.7       699       World Transportation
     4     92.5 -1.53e+03   -1e+04     0.215        0 1.01e+04  1.08e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -1123,7 +1248,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
     3     -321      230     72.7     0.255        0      384       938   test.phys compt
     4     -327      231     51.7     0.254        0       22       960   test.phys compt
     5     -329      231     45.1     0.239        0     6.67       967   test.phys compt
-    6     -335      206        0     0.239        0     51.8  1.02e+03       World Transportation
+    6     -335      206 7.63e-16     0.239        0     51.8  1.02e+03       World Transportation
     7 -1.76e+03 -5.25e+03   -1e+04     0.239        0 1.15e+04  1.25e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -1214,7 +1339,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
    10      152      175      127    0.0611        0      110  1.16e+03   test.phys compt
    11      139      171     69.4    0.0601        0     59.5  1.21e+03   test.phys compt
    12      154      152     9.32    0.0573        0     64.9  1.28e+03   test.phys compt
-   13      177      149        0    0.0573        0     24.9   1.3e+03       World Transportation
+   13      177      149 -3.61e-15    0.0573        0     24.9   1.3e+03       World Transportation
    14    1e+04     -958 -3.99e+03    0.0573        0 1.07e+04   1.2e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -2561,7 +2686,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
 
 Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
     0     10.8        7     97.6     0.511        0        0         0   test.phys initStep
-    1      103      317        0     0.511        0      338       338       World Transportation
+    1      103      317 2.85e-15     0.511        0      338       338       World Transportation
     2 2.97e+03    1e+04 -3.04e+03     0.511        0 1.05e+04  1.09e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -2573,7 +2698,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
     1    0.368    -28.2      109      0.51        0     38.4      38.4   test.phys compt
     2    -21.3    -96.2      126     0.256        0     73.5       112   test.phys compt
     3     14.1     -111      114     0.165        0     40.1       152   test.phys compt
-    4    -55.1     -142 1.42e-14     0.165        0      137       289       World Transportation
+    4    -55.1     -142 -6.02e-15     0.165        0      137       289       World Transportation
     5 -6.12e+03 -2.9e+03   -1e+04     0.165        0  1.2e+04  1.23e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -2868,7 +2993,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
 Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
     0        0        0        0         1        0        0       500   test.phys initStep
     1        0        0     91.5     0.759        0     91.5       591   test.phys biasWrapper(hadElastic)
-    2    -41.7    -6.81        0     0.759        0      101       692       World Transportation
+    2    -41.7    -6.81 -2.05e-15     0.759        0      101       692       World Transportation
     3 -4.6e+03     -751   -1e+04     0.759        0  1.1e+04  1.17e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -2919,7 +3044,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
 Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
     0        0        0        0         1        0        0       500   test.phys initStep
     1        0        0      163     0.764        0      163       663   test.phys biasWrapper(hadElastic)
-    2    -82.7    -48.2        0     0.764        0      189       852       World Transportation
+    2    -82.7    -48.2 -9.43e-15     0.764        0      189       852       World Transportation
     3 -5.16e+03   -3e+03   -1e+04     0.764        0 1.16e+04  1.24e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -3019,7 +3144,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
 Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
     0        0        0        0         1        0        0       500   test.phys initStep
     1        0        0     60.2     0.751        0     60.2       560   test.phys biasWrapper(hadElastic)
-    2     4.08     11.9        0     0.751        0     61.5       622       World Transportation
+    2     4.08     11.9  3.1e-15     0.751        0     61.5       622       World Transportation
     3      683 1.98e+03   -1e+04     0.751        0 1.02e+04  1.08e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -3049,7 +3174,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
     0        0        0        0         1        0        0       500   test.phys initStep
     1        0        0     26.4      0.76        0     26.4       526   test.phys biasWrapper(hadElastic)
     2     -8.4     1.48     9.25     0.657        0     19.2       546   test.phys biasWrapper(hadElastic)
-    3     9.16    -10.8 -3.55e-15     0.657        0     23.3       569       World Transportation
+    3     9.16    -10.8 4.64e-15     0.657        0     23.3       569       World Transportation
     4    1e+04 -6.98e+03 -5.26e+03     0.657        0 1.33e+04  1.38e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -3173,7 +3298,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
 Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
     0        0        0     36.5       2.8        0        0         0   test.phys initStep
     1     19.1    -91.5       27      2.67        0       94        94   test.phys biasWrapper(hadElastic)
-    2     51.2     -115        0      2.67        0     47.8       142       World Transportation
+    2     51.2     -115 -2.23e-15      2.67        0     47.8       142       World Transportation
     3    1e+04 -7.26e+03 -8.37e+03      2.67        0 1.48e+04   1.5e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -3565,7 +3690,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
 
 Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
     0        0        0      122     0.565        0        0         0   test.phys initStep
-    1    -6.33     -172        0     0.565        0      211       211       World Transportation
+    1    -6.33     -172 9.25e-16     0.565        0      211       211       World Transportation
     2     -367   -1e+04 -6.93e+03     0.565        0  1.2e+04  1.22e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -3785,7 +3910,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
 Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
     0      1.5     1.37      109      2.99        0        0         0   test.phys initStep
     1    -36.7      120     43.8      1.88        0      141       141   test.phys compt
-    2     -158      258        0      1.88        0      189       329       World Transportation
+    2     -158      258 -2.57e-15      1.88        0      189       329       World Transportation
     3 -8.67e+03    1e+04 -3.09e+03      1.88        0 1.33e+04  1.36e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -4326,7 +4451,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
 
 Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
     0    -24.3    -5.07      169         2        0        0         0   test.phys initStep
-    1      -87     -7.1        0         2        0      180       180       World Transportation
+    1      -87     -7.1 8.49e-15         2        0      180       180       World Transportation
     2 -3.81e+03     -127   -1e+04         2        0 1.07e+04  1.08e+04  OutOfWorld Transportation
 
 *********************************************************************************************************
@@ -4335,7 +4460,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
 
 Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
     0    -24.3    -5.07      169      2.45        0        0         0   test.phys initStep
-    1      247    -23.7 -2.84e-14      2.45        0      320       320       World Transportation
+    1      247    -23.7 6.42e-15      2.45        0      320       320       World Transportation
     2    1e+04     -695 -6.07e+03      2.45        0 1.15e+04  1.18e+04  OutOfWorld Transportation
 
 *********************************************************************************************************

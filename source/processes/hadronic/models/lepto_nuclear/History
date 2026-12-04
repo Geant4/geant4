@@ -6,6 +6,62 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-12 Gabriele Cosmo (hadr-lepnuc-V11-04-04)
+- Derive neutral-current cluster charge directly from the struck nucleon in
+  all six models, correcting the tau-antineutrino proton branch. Discard the
+  outgoing neutrino when the subsequent QE kinematic check fails.
+- G4NeutrinoNucleusModel: restrict the neutral phi shortcut to neutral meson
+  clusters. For charges +2 and -1 below the first baryon resonance, generate
+  an allowed nucleon and charged pion above their physical threshold instead
+  of discarding the interaction. Sample meson-cluster masses only within the
+  domain leaving a valid baryon-mass interval, avoiding proposal-induced null
+  interactions without regenerating the event.
+  Sample the low-mass two-body nucleon-pion decay direction isotropically in
+  the cluster rest frame before boosting the daughters to the lab, removing
+  the fixed transverse-axis and at-rest bias.
+- Follow-up to problem report #2764. Assisted by Codex GPT-6.1 Sol.
+
+## 2026-11-10 Gabriele Cosmo (hadr-lepnuc-V11-04-03)
+- Corrected quasi-elastic charged-current nucleon conversion and recoil charge
+  in neutrino and antineutrino nucleus models.
+- G4NeutrinoNucleusModel: corrected nucleon and negative-charge resonance
+  assignments in cluster decay. Reject sampled single-nucleon channels with
+  impossible charge, discard partial secondaries and return the incident
+  neutrino unchanged. Updated all charged-current and neutral-current callers.
+- Corrected pion and hadronic-cluster charge assignments in the electron and
+  tau antineutrino charged-current models.
+- In G4ANuMuNucleusCcModel, corrected the hadronic-system charge from +2 to 0
+  for charged-current muon antineutrino interactions on hydrogen, balancing
+  the outgoing positive muon charge.
+- This is addressing reported charge imbalances in Neutrino charged current
+  nuclear scattering; separate energy and momentum discrepancies remain
+  oustanding. Addressing problem report #2764.
+- Assisted by Codex GPT-6.1 Sol.
+
+## 2026-09-18 Gabriele Cosmo (hadr-lepnuc-V11-04-02)
+- Fixed thread safety issue in G4MuonVDNuclearModel constructor, to guarantee
+  exactly-once initialisation of 'fElementData' with full ordering.
+
+## 2026-08-28 Ben Morgan (hadr-lepnuc-V11-04-01)
+- G4NeutrinoElectronCcModel.cc - Correct calculation of neutrino-electron energy threshold
+  - Applies [GitHub PR 114](https://github.com/Geant4/geant4/pull/114)
+  - Fixes [Bugzilla 2761](https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2761)
+
+## 2026-07-22 Alberto Ribon (hadr-lepnuc-V11-04-00)
+- G4ElectroVDNuclearModel, G4MuonVDNuclearModel : added missing rotation
+  of the final-state secondaries produced by the real-gamma/pi0 inelastic
+  nuclear interaction. This rotation would not be needed (because it is
+  done in the method G4HadronicProcess::FillResult) if the projectile could
+  be assumed flying along the z-axis direction : this is the case for the
+  lepton, but not for the real-gamma/pi0 that undergoes the inelastic
+  nuclear interaction and which originates from the virtual gamma emitted
+  by the lepton.
+  This fixes the Bugzilla report #2695.
+  Note that 3-momentum is still not conserved (although the violation
+  before was larger): this is something inevitable, due to the fact that
+  the approach relies on an unphysical transformation of a virtual gamma
+  into an on-shell particle, either a real gamma or a pi0.
+
 ## 2024-02-01 Vladimir Ivanchenko (hadr-lepnuc-V11-02-00)
 - Fixed Coverity warning on unused variable in neutrino models
 
@@ -13,10 +69,10 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4ElectroVDNuclearModel : updated initialisation of data tables
 
 ## 2022-10-30 Vladimir Grichine(hadr-lepnuc-V11-00-06)
-- G4(A)NuTauMucleusNc(Cc)Models added for (anti)_nu_tau final state 
+- G4(A)NuTauMucleusNc(Cc)Models added for (anti)_nu_tau final state
 
 ## 2022-10-26 Alberto Ribon (hadr-lepnuc-V11-00-05)
-- G4ElectroVDNuclearModel : added protections against null pointers to 
+- G4ElectroVDNuclearModel : added protections against null pointers to
   gamma cross section and material (causing rare crashes).
 
 ## 2022-06-20 Igor Semeniouk (hadr-lepnuc-V11-00-04)

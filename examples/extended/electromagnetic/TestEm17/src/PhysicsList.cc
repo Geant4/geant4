@@ -71,6 +71,8 @@ PhysicsList::PhysicsList()
 
 PhysicsList::~PhysicsList()
 {
+  delete fEmPhysicsList;
+  delete fMuNuclPhysicsList;
   delete fMessenger;
 }
 
@@ -115,33 +117,45 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel > -1) {
+  if (verboseLevel > -1)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
 
   if (name == fEmName) return;
 
-  if (name == "emstandard_opt0") {
+  if (name == "emstandard_opt0")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics();
   }
-  else if (name == "emstandard_opt4") {
+  else if (name == "emstandard_opt4")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option4();
   }
-  else if (name == "local") {
+  else if (name == "local")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new PhysListEmStandard(name);
   }
-  else if (name == "muNucl") {
-    fMuNuclPhysicsList = new MuNuclearBuilder(name);
+  else if (name == "muNucl")
+  {
+    if (!fMuNuclPhysicsList) fMuNuclPhysicsList = new MuNuclearBuilder(name);
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
            << " is not defined" << G4endl;
+  }
+  if (name == fEmName)
+  {
+    auto parameters = G4EmParameters::Instance();
+    parameters->SetMinEnergy(100 * eV);
+    parameters->SetMaxEnergy(1000 * PeV);
   }
 }
 

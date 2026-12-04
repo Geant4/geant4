@@ -68,9 +68,11 @@ RE05StackingAction::~RE05StackingAction()
 G4ClassificationOfNewTrack RE05StackingAction::ClassifyNewTrack(const G4Track* aTrack)
 {
   G4ClassificationOfNewTrack classification = fWaiting;
-  switch (fStage) {
+  switch (fStage)
+  {
     case 0:  // Stage 0 : Primary muons only
-      if (aTrack->GetParentID() == 0) {
+      if (aTrack->GetParentID() == 0)
+      {
         G4ParticleDefinition* particleType = aTrack->GetDefinition();
         if ((particleType == G4MuonPlus::MuonPlusDefinition())
             || (particleType == G4MuonMinus::MuonMinusDefinition()))
@@ -82,13 +84,16 @@ G4ClassificationOfNewTrack RE05StackingAction::ClassifyNewTrack(const G4Track* a
 
     case 1:  // Stage 1 : Charged primaries only
              //           Suspended tracks will be sent to the waiting stack
-      if (aTrack->GetParentID() != 0) {
+      if (aTrack->GetParentID() != 0)
+      {
         break;
       }
-      if (aTrack->GetTrackStatus() == fSuspend) {
+      if (aTrack->GetTrackStatus() == fSuspend)
+      {
         break;
       }
-      if (aTrack->GetDefinition()->GetPDGCharge() == 0.) {
+      if (aTrack->GetDefinition()->GetPDGCharge() == 0.)
+      {
         break;
       }
       classification = fUrgent;
@@ -97,11 +102,13 @@ G4ClassificationOfNewTrack RE05StackingAction::ClassifyNewTrack(const G4Track* a
     default:  // Stage 2 : Accept all primaries
               //           Accept all secondaries in RoI
               //           Kill secondaries outside RoI
-      if (aTrack->GetParentID() == 0) {
+      if (aTrack->GetParentID() == 0)
+      {
         classification = fUrgent;
         break;
       }
-      if ((fAngRoI < 0.) || InsideRoI(aTrack, fAngRoI)) {
+      if ((fAngRoI < 0.) || InsideRoI(aTrack, fAngRoI))
+      {
         classification = fUrgent;
         break;
       }
@@ -114,10 +121,12 @@ G4ClassificationOfNewTrack RE05StackingAction::ClassifyNewTrack(const G4Track* a
 
 G4bool RE05StackingAction::InsideRoI(const G4Track* aTrack, G4double ang)
 {
-  if (!fMuonHits) {
+  if (!fMuonHits)
+  {
     fMuonHits = (RE05MuonHitsCollection*)GetCollection("muonCollection");
   }
-  if (!fMuonHits) {
+  if (!fMuonHits)
+  {
     G4cerr << "muonCollection NOT FOUND" << G4endl;
     return true;
   }
@@ -125,10 +134,12 @@ G4bool RE05StackingAction::InsideRoI(const G4Track* aTrack, G4double ang)
   G4int nhits = fMuonHits->entries();
 
   const G4ThreeVector trPos = aTrack->GetPosition();
-  for (G4int i = 0; i < nhits; i++) {
+  for (G4int i = 0; i < nhits; i++)
+  {
     G4ThreeVector muHitPos = (*fMuonHits)[i]->GetPos();
     G4double angl = muHitPos.angle(trPos);
-    if (angl < ang) {
+    if (angl < ang)
+    {
       return true;
     }
   }
@@ -143,7 +154,8 @@ G4VHitsCollection* RE05StackingAction::GetCollection(G4String colName)
   G4SDManager* SDMan = G4SDManager::GetSDMpointer();
   G4RunManager* runMan = G4RunManager::GetRunManager();
   int colID = SDMan->GetCollectionID(colName);
-  if (colID >= 0) {
+  if (colID >= 0)
+  {
     const G4Event* currentEvent = runMan->GetCurrentEvent();
     G4HCofThisEvent* HCE = currentEvent->GetHCofThisEvent();
     return HCE->GetHC(colID);
@@ -157,20 +169,24 @@ void RE05StackingAction::NewStage()
 {
   fStage++;
   G4int nhits;
-  if (fStage == 1) {
+  if (fStage == 1)
+  {
     // Stage 0->1 : check if at least "fReqMuon" hits on muon chamber
     //              otherwise abort current event
-    if (!fMuonHits) {
+    if (!fMuonHits)
+    {
       fMuonHits = (RE05MuonHitsCollection*)GetCollection("muonCollection");
     }
-    if (!fMuonHits) {
+    if (!fMuonHits)
+    {
       G4cerr << "muonCollection NOT FOUND" << G4endl;
       return;
     }
     nhits = fMuonHits->entries();
     ////    G4cout << "Stage 0->1 : " << nhits << " hits found in the muon chamber."
     ////         << G4endl;
-    if (nhits < fReqMuon) {
+    if (nhits < fReqMuon)
+    {
       stackManager->clear();
       ////      G4cout << "++++++++ event aborted" << G4endl;
       return;
@@ -179,7 +195,8 @@ void RE05StackingAction::NewStage()
     return;
   }
 
-  else if (fStage == 2) {
+  else if (fStage == 2)
+  {
     // Stage 1->2 : check the isolation of muon tracks
     //              at least "fReqIsoMuon" isolated muons
     //              otherwise abort current event.
@@ -187,26 +204,31 @@ void RE05StackingAction::NewStage()
     //              (including own hits) in the RoI region
     //              in the tracker layers.
     nhits = fMuonHits->entries();
-    if (!fTrkHits) {
+    if (!fTrkHits)
+    {
       fTrkHits = (RE05TrackerHitsCollection*)GetCollection("trackerCollection");
     }
-    if (!fTrkHits) {
+    if (!fTrkHits)
+    {
       G4cerr << "trackerCollection NOT FOUND" << G4endl;
       return;
     }
     G4int nTrkhits = fTrkHits->entries();
     G4int isoMuon = 0;
-    for (G4int j = 0; j < nhits; j++) {
+    for (G4int j = 0; j < nhits; j++)
+    {
       G4ThreeVector hitPos = (*fMuonHits)[j]->GetPos();
       G4int nhitIn = 0;
-      for (G4int jj = 0; (jj < nTrkhits) && (nhitIn <= fReqIso); jj++) {
+      for (G4int jj = 0; (jj < nTrkhits) && (nhitIn <= fReqIso); jj++)
+      {
         G4ThreeVector trkhitPos = (*fTrkHits)[jj]->GetPos();
         if (trkhitPos.angle(hitPos) < fAngRoI) nhitIn++;
       }
       if (nhitIn <= fReqIso) isoMuon++;
     }
     ////    G4cout << "Stage 1->2 : " << isoMuon << " isolated muon found." << G4endl;
-    if (isoMuon < fReqIsoMuon) {
+    if (isoMuon < fReqIsoMuon)
+    {
       stackManager->clear();
       ////      G4cout << "++++++++ event aborted" << G4endl;
       return;
@@ -215,7 +237,8 @@ void RE05StackingAction::NewStage()
     return;
   }
 
-  else {
+  else
+  {
     // Other fStage change : just re-classify
     stackManager->ReClassify();
   }

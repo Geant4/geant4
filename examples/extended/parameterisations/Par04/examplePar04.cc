@@ -77,27 +77,34 @@ int main(int argc, char** argv)
     "\n\t-r\t\trun manager type (0=serial,1=MT,2=tasking)"
     "\n\t-t\t\tnumber of threads for MT mode (no change for other modes)."
     );
-  if (argc < 2) {
+  if (argc < 2)
+  {
     G4Exception("main", "No arguments", FatalErrorInArgument,
                 ("No arguments passed to " + G4String(argv[0]) + "\n" + helpMsg).c_str());
   }
-  for (G4int i = 1; i < argc; ++i) {
+  for (G4int i = 1; i < argc; ++i)
+  {
     G4String argument(argv[i]);
-    if (argument == "-h" || argument == "--help") {
+    if (argument == "-h" || argument == "--help")
+    {
       G4cout << helpMsg << G4endl;
       return 0;
     }
-    else if (argument == "-m") {
+    else if (argument == "-m")
+    {
       batchMacroName = G4String(argv[i + 1]);
       ++i;
     }
-    else if (argument == "-i") {
+    else if (argument == "-i")
+    {
       useInteractiveMode = true;
     }
-    else if (argument == "-r") {
+    else if (argument == "-r")
+    {
       G4int tmp = atoi(argv[i + 1]);
       ++i;
-      switch (tmp) {
+      switch (tmp)
+      {
         case 0:
           runManagerTypeInt = tmp;
           runManagerType = G4RunManagerType::Serial;
@@ -116,11 +123,13 @@ int main(int argc, char** argv)
           break;
       }
     }
-    else if (argument == "-t") {
+    else if (argument == "-t")
+    {
       numOfThreadsOrTasks = atoi(argv[i + 1]);
       ++i;
     }
-    else {
+    else
+    {
       G4Exception(
         "main", "Unknown argument", FatalErrorInArgument,
         ("Unknown argument passed to " + G4String(argv[0]) + " : " + argument + "\n" + helpMsg)
@@ -137,15 +146,16 @@ int main(int argc, char** argv)
   // Instantiate G4UIExecutive if interactive mode
   G4UIExecutive* ui = nullptr;
 
-  if (useInteractiveMode) {
+  if (useInteractiveMode)
+  {
     ui = new G4UIExecutive(argc, argv);
     runManagerType = G4RunManagerType::Serial;
   }
 
   // Initialization of default Run manager
-  auto* runManager =
-    G4RunManagerFactory::CreateRunManager(runManagerType);
-  if(runManagerTypeInt == 1 || runManagerTypeInt == 2) {
+  auto* runManager = G4RunManagerFactory::CreateRunManager(runManagerType);
+  if (runManagerTypeInt == 1 || runManagerTypeInt == 2)
+  {
     runManager->SetNumberOfThreads(numOfThreadsOrTasks);
   }
 
@@ -180,7 +190,8 @@ int main(int argc, char** argv)
   runManager->SetUserInitialization(new Par04ActionInitialisation(detector, parallelWorldFull));
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (useInteractiveMode) {
+  if (useInteractiveMode)
+  {
     //----------------
     // Visualization:
     //----------------
@@ -188,7 +199,8 @@ int main(int argc, char** argv)
     G4VisManager* visManager = new G4VisExecutive;
     visManager->Initialize();
 
-    if (batchMacroName.empty()) {
+    if (batchMacroName.empty())
+    {
       G4Exception("main", "Unknown macro name", FatalErrorInArgument,
                   ("No macro name passed to " + G4String(argv[0])).c_str());
     }
@@ -197,7 +209,8 @@ int main(int argc, char** argv)
     ui->SessionStart();
     delete visManager;
   }
-  else {
+  else
+  {
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + batchMacroName);
   }

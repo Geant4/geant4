@@ -55,7 +55,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Tested platforms:
     + Linux, gcc-11.3.1.
@@ -294,7 +294,7 @@ List of features and fixes included in this Beta release since 11.2.p02:
       o G4IonICRU73Data: fix for the case when target material has an element
         with Z>92; improved debug printouts. In the Lindhard-Sorensen model to
         compute dEdx the first try is to take it from ICRU73 or ICRU90 data,
-        if this class returns zero, then dEdx is computed from G4GenericIon 
+        if this class returns zero, then dEdx is computed from G4GenericIon
         and effective charge. Addressing problem report #2586.
       o G4eeToTwoGammaModel: fixed precision lost in sampling of final state
         for the very high energy (ATLAS report).
@@ -310,7 +310,7 @@ List of features and fixes included in this Beta release since 11.2.p02:
     + Utils:
       o G4EmParameters: increased low-limit on 'maxKinEnergy' parameter from
         10 MeV to 600 MeV in order to have standard ionisation and multiple
-        scattering always defined for DNA physics configurations. 
+        scattering always defined for DNA physics configurations.
         Added protection to fix segmentation fault when data is unavailable.
       o G4EmParameters, G4EmParametersMessenger: added enumerator and a new
         flag G4PositronAtRestModel, which allows selection and configuration of
@@ -369,7 +369,7 @@ List of features and fixes included in this Beta release since 11.2.p02:
       o G4BGGPionElasticXS, G4BGGNucleonInelasticXS, G4BGGNucleonElasticXS:
         added check of G4VERBOSE compilation flag.
     + management
-      o G4HadronicProcessStore: fixed handling of rare processes, printout, 
+      o G4HadronicProcessStore: fixed handling of rare processes, printout,
         cross-section maximum search, and deletion at the end of run.
     + models/abla
       o Added array extension for super-heavy nuclei.
@@ -392,7 +392,7 @@ List of features and fixes included in this Beta release since 11.2.p02:
       o G4EvaporationChannel, G4EvaporationProbability: fixed usage of pairing
         corrections; agreement with test data is improved.
       o G4EvaporationChannel: fixed computation of minimal kinetic energy of a
-        fragment for odd-even residual nucleus. 
+        fragment for odd-even residual nucleus.
       o G4DeexPrecoParameters: moved definition of int and bool parameters to
         source; improved comments; added default width of nuclear level needed
         for selection of final excitation in a decay of an excited state.
@@ -738,4 +738,3 @@ List of features and fixes included in this Beta release since 11.2.p02:
       o In DrawGeometryVisAction: use G4PhysicalVolumeModel to determine extent.
 
  ----------------------------------------------------------------------------
- 

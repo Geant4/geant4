@@ -24,192 +24,190 @@
 // ********************************************************************
 //
 // This example is provided by the Geant4-DNA collaboration
-// Any report or published results obtained using the Geant4-DNA software 
+// Any report or published results obtained using the Geant4-DNA software
 // shall cite the following Geant4-DNA collaboration publication:
 // Med. Phys. 37 (2010) 4692-4708
 // The Geant4-DNA web site is available at http://geant4-dna.org
-// 
+//
 // If you use this example, please cite the following publication:
 // Rad. Prot. Dos. 133 (2009) 2-11
 
-#ifndef DetectorConstruction_h
-#define DetectorConstruction_h 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "CellParameterisation.hh"
 #include "EMField.hh"
-#include "G4VUserDetectorConstruction.hh"
+
 #include "G4Box.hh"
-#include "G4Cons.hh"
-#include "G4Material.hh"
-#include "G4PVPlacement.hh"
-#include "G4UserLimits.hh"
-#include "G4PVParameterised.hh"
-#include "G4EqMagElectricField.hh"
-#include "G4PropagatorInField.hh"
-#include "G4TransportationManager.hh"
 #include "G4ChordFinder.hh"
 #include "G4ClassicalRK4.hh"
+#include "G4Cons.hh"
+#include "G4EqMagElectricField.hh"
+#include "G4Material.hh"
+#include "G4PVParameterised.hh"
+#include "G4PVPlacement.hh"
+#include "G4PropagatorInField.hh"
+#include "G4TransportationManager.hh"
+#include "G4UserLimits.hh"
+#include "G4VUserDetectorConstruction.hh"
 
 class DetectorConstruction : public G4VUserDetectorConstruction
 {
-public:
+  public:
+    explicit DetectorConstruction();
+    ~DetectorConstruction() override;
 
-  explicit DetectorConstruction();
-  ~DetectorConstruction() override;
+    G4VPhysicalVolume* Construct() override;
 
-  G4VPhysicalVolume* Construct() override;
-  
-  void DefineMaterials();
-  
-  void ConstructSDandField() override;
-     
-  void SetMassNucleus(G4double mN) {fMassNucleus = mN;}
-  G4double GetMassNucleus() const  {return fMassNucleus;}          
+    void DefineMaterials();
 
-  void SetMassCytoplasm(G4double mC) {fMassCytoplasm = mC;}
-  G4double GetMassCytoplasm() const  {return fMassCytoplasm;}          
+    void ConstructSDandField() override;
 
-  void SetNbOfPixelsInPhantom(G4int nP) {fNbOfPixelsInPhantom = nP;}
-  G4int GetNbOfPixelsInPhantom() const {return fNbOfPixelsInPhantom;}          
+    void SetMassNucleus(G4double mN) { fMassNucleus = mN; }
+    G4double GetMassNucleus() const { return fMassNucleus; }
 
-  const G4LogicalVolume* GetLogicalCollDetYoke() const {return fLogicYoke2;};
-  const G4LogicalVolume* GetLogicalIsobutane()   const {return fLogicBoiteIso;};
-  const G4LogicalVolume* GetLogicalCollDetGap4() const {return fLogic4Gap;};
-  const G4LogicalVolume* GetLogicalPolyprop()    const {return fLogicBoite3;};
-  const G4LogicalVolume* GetLogicalKgm()         const {return fLogicKgm;};
-  
-  const G4Material * GetNucleusMaterial1()   const {return  fNucleusMaterial1;};
-  const G4Material * GetNucleusMaterial2()   const {return  fNucleusMaterial2;};
-  const G4Material * GetNucleusMaterial3()   const {return  fNucleusMaterial3;};
-  const G4Material * GetCytoplasmMaterial1() const {return  fCytoplasmMaterial1;};
-  const G4Material * GetCytoplasmMaterial2() const {return  fCytoplasmMaterial2;};
-  const G4Material * GetCytoplasmMaterial3() const {return  fCytoplasmMaterial3;};
-  
-  const CellParameterisation * GetCellParameterisation() const 
-        {return fMyCellParameterisation;};
-        
-  G4VPhysicalVolume* ConstructLine();     
-  
-private:
-  
-  CellParameterisation * fMyCellParameterisation;
-  
-  // Materials
-  G4Material* fDefaultMaterial;
-  G4Material* fCollimatorMaterial;
-  G4Material* fBoiteMaterial;
-  G4Material* fCathodeMaterial;
-  G4Material* fVerreMaterial;
-  G4Material* fVerre2Material;
-  G4Material* fKgmMaterial;
-  G4Material* fBoite2Material;
-  G4Material* fBoite3Material;
-  G4Material* fNucleusMaterial1;
-  G4Material* fCytoplasmMaterial1;
-  G4Material* fNucleusMaterial2;
-  G4Material* fCytoplasmMaterial2;
-  G4Material* fNucleusMaterial3;
-  G4Material* fCytoplasmMaterial3;
-  
-// Volumes
+    void SetMassCytoplasm(G4double mC) { fMassCytoplasm = mC; }
+    G4double GetMassCytoplasm() const { return fMassCytoplasm; }
 
-  G4VPhysicalVolume* fPhysiWorld;
-  G4LogicalVolume*   fLogicWorld;  
-  G4Box*             fSolidWorld;
-  
-  G4VPhysicalVolume* fPhysiVol;
-  G4LogicalVolume*   fLogicVol;  
-  G4Box*             fSolidVol;
-  
-  G4VPhysicalVolume* fPhysiBoite;
-  G4LogicalVolume*   fLogicBoite;  
-  G4Box*             fSolidBoite;
-  
-  G4VPhysicalVolume* fPhysiYoke1;
-  G4LogicalVolume*   fLogicYoke1;  
-  G4Box*             fSolidYoke1;
+    void SetNbOfPixelsInPhantom(G4int nP) { fNbOfPixelsInPhantom = nP; }
+    G4int GetNbOfPixelsInPhantom() const { return fNbOfPixelsInPhantom; }
 
-  G4VPhysicalVolume* fPhysi1Gap;
-  G4LogicalVolume*   fLogic1Gap;  
-  G4Cons*            fSolid1Gap; 
+    const G4LogicalVolume* GetLogicalCollDetYoke() const { return fLogicYoke2; };
+    const G4LogicalVolume* GetLogicalIsobutane() const { return fLogicBoiteIso; };
+    const G4LogicalVolume* GetLogicalCollDetGap4() const { return fLogic4Gap; };
+    const G4LogicalVolume* GetLogicalPolyprop() const { return fLogicBoite3; };
+    const G4LogicalVolume* GetLogicalKgm() const { return fLogicKgm; };
 
-  G4VPhysicalVolume* fPhysi2Gap;
-  G4LogicalVolume*   fLogic2Gap;  
-  G4Cons*            fSolid2Gap; 
-  
-  G4VPhysicalVolume* fPhysi3Gap;
-  G4LogicalVolume*   fLogic3Gap;  
-  G4Cons*            fSolid3Gap; 
-  
-  G4VPhysicalVolume* fPhysiYoke2;
-  G4LogicalVolume*   fLogicYoke2;  
-  G4Box*             fSolidYoke2;
-  
-  G4VPhysicalVolume* fPhysi4Gap;
-  G4LogicalVolume*   fLogic4Gap;  
-  G4Cons*            fSolid4Gap; 
+    const G4Material* GetNucleusMaterial1() const { return fNucleusMaterial1; };
+    const G4Material* GetNucleusMaterial2() const { return fNucleusMaterial2; };
+    const G4Material* GetNucleusMaterial3() const { return fNucleusMaterial3; };
+    const G4Material* GetCytoplasmMaterial1() const { return fCytoplasmMaterial1; };
+    const G4Material* GetCytoplasmMaterial2() const { return fCytoplasmMaterial2; };
+    const G4Material* GetCytoplasmMaterial3() const { return fCytoplasmMaterial3; };
 
-  G4VPhysicalVolume* fPhysi5Gap;
-  G4LogicalVolume*   fLogic5Gap;  
-  G4Cons*            fSolid5Gap; 
-    
-  G4VPhysicalVolume* fPhysiBoiteIso;
-  G4LogicalVolume*   fLogicBoiteIso;  
-  G4Box*             fSolidBoiteIso;
-  
-  G4VPhysicalVolume* fPhysiCathode;
-  G4LogicalVolume*   fLogicCathode;  
-  G4Box*             fSolidCathode;
-  
-  G4VPhysicalVolume* fPhysiIso;
-  G4LogicalVolume*   fLogicIso;  
-  G4Box*             fSolidIso;
-  
-  G4VPhysicalVolume* fPhysiVerre;
-  G4LogicalVolume*   fLogicVerre;  
-  G4Box*             fSolidVerre;
+    const CellParameterisation* GetCellParameterisation() const { return fMyCellParameterisation; };
 
-  G4VPhysicalVolume* fPhysiBoite2;
-  G4LogicalVolume*   fLogicBoite2;  
-  G4Box*             fSolidBoite2;
+    G4VPhysicalVolume* ConstructLine();
 
-  G4VPhysicalVolume* fPhysiBoite3;
-  G4LogicalVolume*   fLogicBoite3;  
-  G4Box*             fSolidBoite3;
-  
-  G4VPhysicalVolume* fPhysiKgm;
-  G4LogicalVolume*   fLogicKgm;  
-  G4Box*             fSolidKgm;
+  private:
+    CellParameterisation* fMyCellParameterisation;
 
-  G4VPhysicalVolume* fPhysiVerre2;
-  G4LogicalVolume*   fLogicVerre2;  
-  G4Box*             fSolidVerre2;
+    // Materials
+    G4Material* fDefaultMaterial;
+    G4Material* fCollimatorMaterial;
+    G4Material* fBoiteMaterial;
+    G4Material* fCathodeMaterial;
+    G4Material* fVerreMaterial;
+    G4Material* fVerre2Material;
+    G4Material* fKgmMaterial;
+    G4Material* fBoite2Material;
+    G4Material* fBoite3Material;
+    G4Material* fNucleusMaterial1;
+    G4Material* fCytoplasmMaterial1;
+    G4Material* fNucleusMaterial2;
+    G4Material* fCytoplasmMaterial2;
+    G4Material* fNucleusMaterial3;
+    G4Material* fCytoplasmMaterial3;
 
-  // CELL PHANTOM
+    // Volumes
 
-  G4VPhysicalVolume* fPhysiPhantom;
-  G4LogicalVolume*   fLogicPhantom;  
-  G4Box*             fSolidPhantom; 
+    G4VPhysicalVolume* fPhysiWorld;
+    G4LogicalVolume* fLogicWorld;
+    G4Box* fSolidWorld;
 
-  G4double fMassNucleus;
-  G4double fMassCytoplasm;
+    G4VPhysicalVolume* fPhysiVol;
+    G4LogicalVolume* fLogicVol;
+    G4Box* fSolidVol;
 
-  G4double fDensityPhantom;
-  G4double fDensityNucleus;
-  G4double fDensityCytoplasm;
-    
-  G4double fWorldSizeXY;
-  G4double fWorldSizeZ;
-  G4double fCollObjSizeXY;
-  G4double fCollObjSizeZ;
+    G4VPhysicalVolume* fPhysiBoite;
+    G4LogicalVolume* fLogicBoite;
+    G4Box* fSolidBoite;
 
-  G4double fCiblePositionX;
-  G4double fCiblePositionY;
-  G4double fCiblePositionZ;
-  
-  G4double fLineAngle;
-  
-  G4int    fNbOfPixelsInPhantom;
+    G4VPhysicalVolume* fPhysiYoke1;
+    G4LogicalVolume* fLogicYoke1;
+    G4Box* fSolidYoke1;
+
+    G4VPhysicalVolume* fPhysi1Gap;
+    G4LogicalVolume* fLogic1Gap;
+    G4Cons* fSolid1Gap;
+
+    G4VPhysicalVolume* fPhysi2Gap;
+    G4LogicalVolume* fLogic2Gap;
+    G4Cons* fSolid2Gap;
+
+    G4VPhysicalVolume* fPhysi3Gap;
+    G4LogicalVolume* fLogic3Gap;
+    G4Cons* fSolid3Gap;
+
+    G4VPhysicalVolume* fPhysiYoke2;
+    G4LogicalVolume* fLogicYoke2;
+    G4Box* fSolidYoke2;
+
+    G4VPhysicalVolume* fPhysi4Gap;
+    G4LogicalVolume* fLogic4Gap;
+    G4Cons* fSolid4Gap;
+
+    G4VPhysicalVolume* fPhysi5Gap;
+    G4LogicalVolume* fLogic5Gap;
+    G4Cons* fSolid5Gap;
+
+    G4VPhysicalVolume* fPhysiBoiteIso;
+    G4LogicalVolume* fLogicBoiteIso;
+    G4Box* fSolidBoiteIso;
+
+    G4VPhysicalVolume* fPhysiCathode;
+    G4LogicalVolume* fLogicCathode;
+    G4Box* fSolidCathode;
+
+    G4VPhysicalVolume* fPhysiIso;
+    G4LogicalVolume* fLogicIso;
+    G4Box* fSolidIso;
+
+    G4VPhysicalVolume* fPhysiVerre;
+    G4LogicalVolume* fLogicVerre;
+    G4Box* fSolidVerre;
+
+    G4VPhysicalVolume* fPhysiBoite2;
+    G4LogicalVolume* fLogicBoite2;
+    G4Box* fSolidBoite2;
+
+    G4VPhysicalVolume* fPhysiBoite3;
+    G4LogicalVolume* fLogicBoite3;
+    G4Box* fSolidBoite3;
+
+    G4VPhysicalVolume* fPhysiKgm;
+    G4LogicalVolume* fLogicKgm;
+    G4Box* fSolidKgm;
+
+    G4VPhysicalVolume* fPhysiVerre2;
+    G4LogicalVolume* fLogicVerre2;
+    G4Box* fSolidVerre2;
+
+    // CELL PHANTOM
+
+    G4VPhysicalVolume* fPhysiPhantom;
+    G4LogicalVolume* fLogicPhantom;
+    G4Box* fSolidPhantom;
+
+    G4double fMassNucleus;
+    G4double fMassCytoplasm;
+
+    G4double fDensityPhantom;
+    G4double fDensityNucleus;
+    G4double fDensityCytoplasm;
+
+    G4double fWorldSizeXY;
+    G4double fWorldSizeZ;
+    G4double fCollObjSizeXY;
+    G4double fCollObjSizeZ;
+
+    G4double fCiblePositionX;
+    G4double fCiblePositionY;
+    G4double fCiblePositionZ;
+
+    G4double fLineAngle;
+
+    G4int fNbOfPixelsInPhantom;
 };
 
 #endif

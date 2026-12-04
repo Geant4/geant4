@@ -30,21 +30,21 @@
 //
 #ifdef G4LIB_USE_GDML
 
-#ifndef G4ORNLFemaleBodyFactory_h
-#define G4ORNLFemaleBodyFactory_h 1
+#  ifndef G4ORNLFEMALEBODYFACTORY_H
+#    define G4ORNLFEMALEBODYFACTORY_H
 
-#include "G4VBodyFactory.hh"
-#include "G4VPhysicalVolume.hh"
+#    include "G4VBodyFactory.hh"
+#    include "G4VPhysicalVolume.hh"
 
 class G4VBodyFactory;
-class G4ORNLFemaleBodyFactory: public G4VBodyFactory
+class G4ORNLFemaleBodyFactory : public G4VBodyFactory
 {
-public:
-  G4ORNLFemaleBodyFactory();
- ~G4ORNLFemaleBodyFactory();
-  
-  G4VPhysicalVolume* CreateOrgan(const G4String&,G4VPhysicalVolume*,
-				 const G4String&, G4bool, G4bool);
+  public:
+    G4ORNLFemaleBodyFactory();
+    ~G4ORNLFemaleBodyFactory();
+
+    G4VPhysicalVolume* CreateOrgan(const G4String&, G4VPhysicalVolume*, const G4String&, G4bool,
+                                   G4bool);
 };
-#endif
+#  endif
 #endif

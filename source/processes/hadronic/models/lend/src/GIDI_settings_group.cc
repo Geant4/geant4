@@ -321,9 +321,10 @@ std::vector<int> Groups_from_bdfls::GIDs( ) const {
 void Groups_from_bdfls::print( bool a_outline, unsigned int a_valuesPerLine ) const {
 
     std::size_t ngs = m_multiGroups.size( );
+    static const std::string indent( "  " );
 
     std::cout << "BDFLS GROUPs: number of groups = " << ngs << std::endl;
-    for( std::size_t if1 = 0; if1 < ngs ; ++if1 ) m_multiGroups[if1].print( "  ", a_outline, a_valuesPerLine );
+    for( std::size_t if1 = 0; if1 < ngs ; ++if1 ) m_multiGroups[if1].print( indent, a_outline, a_valuesPerLine );
 }
 
 }

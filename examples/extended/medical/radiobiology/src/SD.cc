@@ -23,7 +23,8 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file SD.cc
+//
+/// \file radiobiology/src/SD.cc
 /// \brief Implementation of the RadioBio::SD class
 
 #include "SD.hh"
@@ -32,11 +33,13 @@
 #include "G4HCofThisEvent.hh"
 #include "G4SDManager.hh"
 #include "G4Step.hh"
-#include "G4ThreeVector.hh"
+#include "G4StepStatus.hh"
+#include "G4Track.hh"
 
 #include "Hit.hh"
 #include "Manager.hh"
 #include "VRadiobiologicalAccumulable.hh"
+#include "VoxelizedSensitiveDetector.hh"
 
 namespace RadioBio
 {
@@ -55,75 +58,121 @@ void SD::Initialize(G4HCofThisEvent* hce)
   // Create hits collection
   fHitsCollection = new RadioBioHitsCollection(SensitiveDetectorName, collectionName[0]);
 
-  // Add this collection in hce
+  // Add this collection to the hit collection of the current event
   G4int hcID = G4SDManager::GetSDMpointer()->GetCollectionID(collectionName[0]);
+
   hce->AddHitsCollection(hcID, fHitsCollection);
+
+  // Track IDs restart for every event, so the anti-double-counting cache
+  // must also restart for every event.
+  fCountedVoxelEntries.clear();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 G4bool SD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 {
-  // FIXME why the namespace specification? Should not be necessary...
+  // Create a new hit
   RadioBio::Hit* newHit = new RadioBio::Hit();
 
   // Get the pre-step kinetic energy
   G4double eKinPre = aStep->GetPreStepPoint()->GetKineticEnergy();
+
   // Get the post-step kinetic energy
   G4double eKinPost = aStep->GetPostStepPoint()->GetKineticEnergy();
-  // Get the step average kinetic energy
+
+  // Get the average kinetic energy during the step
   G4double eKinMean = (eKinPre + eKinPost) * 0.5;
 
+  // Get all secondary particles generated during the current step
   const std::vector<const G4Track*>* secondary = aStep->GetSecondaryInCurrentStep();
 
-  size_t SecondarySize = (*secondary).size();
-  G4double EnergySecondary = 0.;
+  const std::size_t secondarySize = secondary->size();
 
-  // Get secondary electrons energy deposited
-  if (SecondarySize)  // Calculate only secondary particles
-  {
-    for (size_t numsec = 0; numsec < SecondarySize; numsec++) {
-      // Get the PDG code of every secondaty particles in current step
-      G4int PDGSecondary = (*secondary)[numsec]->GetDefinition()->GetPDGEncoding();
+  G4double energySecondaryElectrons = 0.;
 
-      if (PDGSecondary == 11)  // Calculate only secondary electrons
-      {
-        // Calculate the energy deposit of secondary electrons in current step
-        EnergySecondary += (*secondary)[numsec]->GetKineticEnergy();
+  if (secondarySize > 0) {
+    for (std::size_t numsec = 0; numsec < secondarySize; ++numsec) {
+      const G4Track* secondaryTrack = (*secondary)[numsec];
+
+      const G4ParticleDefinition* secondaryDefinition = secondaryTrack->GetParticleDefinition();
+
+      // Get the PDG code of the secondary particle
+      const G4int pdgSecondary = secondaryDefinition->GetPDGEncoding();
+
+      // Accumulate the kinetic energy of generated secondary electrons
+      if (pdgSecondary == 11) {
+        energySecondaryElectrons += secondaryTrack->GetKineticEnergy();
       }
     }
   }
 
   // Update the hit with the necessary quantities
   newHit->SetTrackID(aStep->GetTrack()->GetTrackID());
+
+  newHit->SetParentID(aStep->GetTrack()->GetParentID());
+
   newHit->SetPartType(aStep->GetTrack()->GetParticleDefinition());
+
   newHit->SetEkinMean(eKinMean);
+
   newHit->SetDeltaE(aStep->GetTotalEnergyDeposit());
+
   newHit->SetEinit(aStep->GetPreStepPoint()->GetKineticEnergy());
+
   newHit->SetTrackLength(aStep->GetStepLength());
-  newHit->SetElectronEnergy(EnergySecondary);
+
+  newHit->SetElectronEnergy(energySecondaryElectrons);
+
   newHit->SetPhysicalVolume(aStep->GetPreStepPoint()->GetPhysicalVolume());
+
   newHit->SetVoxelIndexes(aStep->GetPreStepPoint()->GetTouchableHandle());
 
-  // Insert the hit in the hitcollection
+  // Count a particle when it enters a voxel through a geometrical boundary
+  // or when it is created inside that voxel. Each track is counted at most
+  // once in a given voxel during the event.
+  G4bool voxelEntry = false;
+  const G4Track* track = aStep->GetTrack();
+  const G4StepPoint* preStepPoint = aStep->GetPreStepPoint();
+
+  const auto* beamFluence = Manager::GetInstance()->GetQuantity("BeamFluence");
+  if (beamFluence != nullptr && beamFluence->IsCalculationEnabled()
+      && (preStepPoint->GetStepStatus() == fGeomBoundary || track->GetCurrentStepNumber() == 1))
+  {
+    const auto entryKey = std::make_tuple(track->GetTrackID(), newHit->GetXindex(),
+                                          newHit->GetYindex(), newHit->GetZindex());
+
+    voxelEntry = fCountedVoxelEntries.insert(entryKey).second;
+  }
+
+  newHit->SetVoxelEntry(voxelEntry);
+
+  // Insert the hit into the hits collection
   fHitsCollection->insert(newHit);
 
   // Accumulables are accumulated only if calculation is enabled
   for (G4int i = 0; i < G4AccumulableManager::Instance()->GetNofAccumulables(); ++i) {
-    // Get the accumulable from the proper manager
-    G4VAccumulable* GenAcc = G4AccumulableManager::Instance()->GetAccumulable(i);
+    // Get the accumulable from the accumulable manager
+    G4VAccumulable* generalAccumulable = G4AccumulableManager::Instance()->GetAccumulable(i);
 
-    // Get the quantity from the proper manager using the name
-    auto q = Manager::GetInstance()->GetQuantity(GenAcc->GetName());
+    VRadiobiologicalAccumulable* radiobiologicalAccumulable =
+      dynamic_cast<VRadiobiologicalAccumulable*>(generalAccumulable);
 
-    VRadiobiologicalAccumulable* radioAcc = dynamic_cast<VRadiobiologicalAccumulable*>(GenAcc);
+    // Ignore accumulables that are not radiobiological accumulables
+    if (radiobiologicalAccumulable == nullptr) {
+      continue;
+    }
 
-    // If the dynamic_cast did not work, this means that accumulable
-    // was not a VRadiobiologicalAccumulable
-    if (radioAcc == nullptr) continue;
+    // Get the radiobiological quantity only after confirming the accumulable type.
+    auto* quantity = Manager::GetInstance()->GetQuantity(generalAccumulable->GetName());
+    if (quantity == nullptr) {
+      continue;
+    }
 
-    // If calculation is enabled, accumulate
-    if (q->IsCalculationEnabled()) radioAcc->Accumulate(newHit);
+    // Accumulate only if the corresponding calculation is enabled
+    if (quantity->IsCalculationEnabled()) {
+      radiobiologicalAccumulable->Accumulate(newHit);
+    }
   }
 
   return true;
@@ -134,11 +183,14 @@ G4bool SD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 void SD::EndOfEvent(G4HCofThisEvent*)
 {
   if (verboseLevel > 1) {
-    G4int nofHits = fHitsCollection->entries();
-    G4cout << G4endl << "-------->Hits Collection: in this event they are " << nofHits
-           << " hits in the detector slices: " << G4endl;
-    for (G4int i = 0; i < nofHits; i++)
+    const G4int numberOfHits = fHitsCollection->entries();
+
+    G4cout << G4endl << "--------> Hits Collection: in this event there are " << numberOfHits
+           << " hits in the detector slices:" << G4endl;
+
+    for (G4int i = 0; i < numberOfHits; ++i) {
       (*fHitsCollection)[i]->Print();
+    }
   }
 }
 

@@ -1,8 +1,26 @@
 # Example B1 History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-11-13 J. Allison (exampleB1-V11-04-03)
+- Use new frameColour command.
+  - After visman-V11-04-05, without this fix, the frame colour defaults to white.
+
+## 2026-10-29 I. Hrivnacova (exampleB1-V11-04-02)
+- Rename local variables containing underscores to camelCase.
+- Naming cleanup assisted by OpenAI Codex (GPT-6.1).
+
+## 2026-10-28 I. Hrivnacova (exampleB1-V11-04-01)
+- Refresh primary-generator and scoring-volume pointers after geometry reconstruction.
+- Review and corrections assisted by OpenAI Codex (GPT-6.1).
+
+
+## 2026-08-22 Ben Morgan (exampleB1-V11-04-00)
+- Fix typo and extra word [GitHub PR 106] (https://github.com/Geant4/geant4/pull/106/changes)
 
 ## 2025-10-22 M. Maire (exampleB1-V11-03-01)
 - RunAction.cc: modify printout to use the expression "Absorbed dose"

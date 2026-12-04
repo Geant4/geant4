@@ -147,9 +147,11 @@ void RunAction::EndOfRunAction(const G4Run*)
   // total number of process calls
   //
   G4cout << "\n Number of process calls --->";
-  for (size_t i = 0; i < fProcCounter->size(); ++i) {
+  for (size_t i = 0; i < fProcCounter->size(); ++i)
+  {
     G4String procName = (*fProcCounter)[i]->GetName();
-    if (procName != "Transportation") {
+    if (procName != "Transportation")
+    {
       G4int count = (*fProcCounter)[i]->GetCounter();
       G4cout << "\t" << procName << " : " << count;
     }
@@ -196,7 +198,8 @@ void RunAction::EndOfRunAction(const G4Run*)
 
   // Compute CrossSections and Fill histgrams
   //
-  for (G4int i = 0; i <= fnBin; ++i) {
+  for (G4int i = 0; i <= fnBin; ++i)
+  {
     G4double energy = v.Energy(i);
     G4double x = std::log10(energy / GeV);
 
@@ -244,7 +247,8 @@ void RunAction::EndOfRunAction(const G4Run*)
     // Theoretical calculation
     //
     G4double X1 = energy / Me;
-    if (X1 > 1 && i % 1000 == 0) {
+    if (X1 > 1 && i % 1000 == 0)
+    {
       G4double crs_annihil_theory =
         atomicZ * pi * Re * Re
         * ((X1 * X1 + 4 * X1 + 1) * G4Log(X1 + std::sqrt(X1 * X1 - 1)) / (X1 * X1 - 1)
@@ -254,7 +258,8 @@ void RunAction::EndOfRunAction(const G4Run*)
     }
 
     G4double X2 = Eth / energy;
-    if (X2 < 1. && i % 1000 == 0) {
+    if (X2 < 1. && i % 1000 == 0)
+    {
       G4double crs_annihiToMu_theory =
         atomicZ * pi * Ru * Ru / 3 * X2 * (1 + X2 / 2) * std::sqrt(1 - X2);
       fAnalysis->FillH1(11, x, crs_annihiToMu_theory / microbarn);

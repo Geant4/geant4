@@ -75,33 +75,35 @@
 //
 // **********************************************************************
 
-#include "G4Types.hh"
-#include "G4RunManagerFactory.hh"
-#include "G4UImanager.hh"
+#include "XrayTelActionInitializer.hh"
 #include "XrayTelDetectorConstruction.hh"
 #include "XrayTelPhysicsList.hh"
-#include "XrayTelActionInitializer.hh"
-#include "G4VisExecutive.hh"
-#include "G4UIExecutive.hh"
 
-int main( int argc, char** argv )
+#include "G4RunManagerFactory.hh"
+#include "G4Types.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4VisExecutive.hh"
+
+int main(int argc, char** argv)
 {
   // Construct the default run manager
   auto* runManager = G4RunManagerFactory::CreateRunManager();
   G4int nThreads = 4;
-  runManager->SetNumberOfThreads(nThreads); 
-  
+  runManager->SetNumberOfThreads(nThreads);
+
   // set mandatory initialization classes
-  runManager->SetUserInitialization(new XrayTelDetectorConstruction ) ;
+  runManager->SetUserInitialization(new XrayTelDetectorConstruction);
   runManager->SetUserInitialization(new XrayTelPhysicsList);
   runManager->SetUserInitialization(new XrayTelActionInitializer());
 
-  //Initialize G4 kernel
+  // Initialize G4 kernel
   runManager->Initialize();
 
   // get the pointer to the User Interface manager
   auto* UImanager = G4UImanager::GetUIpointer();
-  if ( argc==1 ){
+  if (argc == 1)
+  {
     auto* visManager = new G4VisExecutive;
     visManager->Initialize();
 
@@ -111,12 +113,14 @@ int main( int argc, char** argv )
     delete ui;
     delete visManager;
   }
-  else {
+  else
+  {
     // Create a pointer to the User Interface manager
     G4String command = "/control/execute ";
-    for (int i=2; i<=argc; i++) {
-      G4String macroFileName = argv[i-1];
-      UImanager->ApplyCommand(command+macroFileName);
+    for (int i = 2; i <= argc; i++)
+    {
+      G4String macroFileName = argv[i - 1];
+      UImanager->ApplyCommand(command + macroFileName);
     }
   }
 

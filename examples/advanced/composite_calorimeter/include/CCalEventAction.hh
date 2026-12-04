@@ -28,8 +28,8 @@
 // Description: CCalEndOfEventAction provides User actions at end of event
 ///////////////////////////////////////////////////////////////////////////////
 
-#ifndef CCalEventAction_h
-#define CCalEventAction_h
+#ifndef CCALEVENTACTION_H
+#define CCALEVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
@@ -41,26 +41,25 @@ class CCalSteppingAction;
 
 typedef G4String nameType;
 
-class CCalEventAction: public G4UserEventAction{
+class CCalEventAction : public G4UserEventAction
+{
+  public:
+    CCalEventAction(CCalPrimaryGeneratorAction*, CCalSteppingAction*);
+    ~CCalEventAction();
+    virtual void BeginOfEventAction(const G4Event* evt);
+    virtual void EndOfEventAction(const G4Event* evt);
 
-public:
-  CCalEventAction(CCalPrimaryGeneratorAction*,CCalSteppingAction*);
-  ~CCalEventAction();
-  virtual void BeginOfEventAction(const G4Event* evt);    
-  virtual void EndOfEventAction(const G4Event* evt);    
+  private:
+    void initialize();
 
-private:
-  void initialize();    
+  private:
+    G4bool isInitialized;
 
-private:
-  G4bool                      isInitialized;
-
-  CCalPrimaryGeneratorAction* fPrimaryGenerator;
-  CCalSteppingAction*         fSteppingAction;
-  nameType*                   SDnames;
-  G4int                       numberOfSD;
-  CCaloOrganization*          theOrg;
-
+    CCalPrimaryGeneratorAction* fPrimaryGenerator;
+    CCalSteppingAction* fSteppingAction;
+    nameType* SDnames;
+    G4int numberOfSD;
+    CCaloOrganization* theOrg;
 };
 
 #endif

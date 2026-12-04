@@ -27,20 +27,18 @@
 /// \file PhysChemIO.hh
 /// \brief Definition of the PhysChemIO class
 
-#ifndef PhysChemIO_h
-#define PhysChemIO_h 1
+#ifndef PHYSCHEMIO_H
+#define PHYSCHEMIO_H
 
 #include "G4VPhysChemIO.hh"
 class SteppingAction;
 class PhysChemIO : public G4VPhysChemIO
 {
-public:
+  public:
     PhysChemIO(SteppingAction* steppingAction);
     ~PhysChemIO() override = default;
-    void CreateWaterMolecule(G4int /*electronicModif*/,
-                            G4int /*electronicLevel*/,
-                            G4double /*energy*/,
-                            const G4Track* /*theIncomingTrack*/) override;
+    void CreateWaterMolecule(G4int /*electronicModif*/, G4int /*electronicLevel*/,
+                             G4double /*energy*/, const G4Track* /*theIncomingTrack*/) override;
     void CreateSolvatedElectron(const G4Track* /*theIncomingTrack*/,
                                 G4ThreeVector* finalPosition = 0) override;
 
@@ -49,7 +47,8 @@ public:
     void NewEvent() override {};
     void WriteInto(const G4String&, std::ios_base::openmode) override {};
     void CloseFile() override {};
-private:
+
+  private:
     SteppingAction* fSteppingAction;
 };
 

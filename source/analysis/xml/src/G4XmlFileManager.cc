@@ -32,7 +32,7 @@
 #include "G4AnalysisUtilities.hh"
 #include "G4XmlHnFileManager.hh"
 
-#include "tools/waxml/begend"
+#include "tools/waxml/begend.hh"
 
 using namespace G4Analysis;
 using namespace tools;

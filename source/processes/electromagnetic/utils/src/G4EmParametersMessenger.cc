@@ -474,7 +474,7 @@ G4EmParametersMessenger::G4EmParametersMessenger(G4EmParameters* ptr) : theParam
   posiCmd = new G4UIcmdWithAString("/process/em/setPositronAtRestModel", this);
   posiCmd->SetGuidance("Define model of positron annihilation at rest");
   posiCmd->SetParameterName("Posi", true);
-  posiCmd->SetCandidates("Simple Allison OrePawell OrePowellPolar");
+  posiCmd->SetCandidates("Simple Allison OrePowell OrePowellPolar");
   posiCmd->AvailableForStates(G4State_PreInit);
   posiCmd->SetToBeBroadcasted(false);
 

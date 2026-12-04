@@ -137,7 +137,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructWorld()
   // Geometry parameters
   G4double worldSize = 1000 * 1 * angstrom;
 
-  if (!fpDefaultMaterial) {
+  if (!fpDefaultMaterial)
+  {
     G4Exception("DetectorConstruction::ConstructWorld", "DEFAULT_MATERIAL_NOT_INIT_2",
                 FatalException, "Default material not initialized.");
   }
@@ -197,37 +198,46 @@ G4VPhysicalVolume* DetectorConstruction::DefineVolumes(G4String filename, unsign
   int verbosity = 0;  // To be implemented
   unsigned short int isDNA;
   fpMoleculeList = fPDBlib.Load(filename, isDNA, verbosity);
-  if (fpMoleculeList != NULL && isDNA == 1) {
+  if (fpMoleculeList != NULL && isDNA == 1)
+  {
     fPDBlib.ComputeNbNucleotidsPerStrand(fpMoleculeList);
     fpBarycenterList = fPDBlib.ComputeNucleotideBarycenters(fpMoleculeList);
     G4cout << "This PDB file is DNA." << G4endl;
   }
 
-  if (fpMoleculeList != NULL) {
+  if (fpMoleculeList != NULL)
+  {
     fPdbFileStatus = 1;
   }
 
-  if (option == 1) {
+  if (option == 1)
+  {
     AtomisticView(worldLV, fpMoleculeList, 1.0);
   }
-  else if (option == 2) {
+  else if (option == 2)
+  {
     BarycenterView(worldLV, fpBarycenterList);
   }
-  else if (option == 3) {
+  else if (option == 3)
+  {
     ResiduesView(worldLV, fpBarycenterList);
   }
-  else if (option == 10) {
+  else if (option == 10)
+  {
     DrawBoundingVolume(worldLV, fpMoleculeList);
   }
-  else if (option == 11) {
+  else if (option == 11)
+  {
     AtomisticView(worldLV, fpMoleculeList, 1.0);
     DrawBoundingVolume(worldLV, fpMoleculeList);
   }
-  else if (option == 12) {
+  else if (option == 12)
+  {
     BarycenterView(worldLV, fpBarycenterList);
     DrawBoundingVolume(worldLV, fpMoleculeList);
   }
-  else if (option == 13) {
+  else if (option == 13)
+  {
     ResiduesView(worldLV, fpBarycenterList);
     DrawBoundingVolume(worldLV, fpMoleculeList);
   }
@@ -331,60 +341,69 @@ void DetectorConstruction::AtomisticView(G4LogicalVolume* worldLV, Molecule* mol
   int nbAtomX = 0;
   int k = 0;
 
-  while (moleculeListTemp) {
+  while (moleculeListTemp)
+  {
     residueListTemp = moleculeListTemp->GetFirst();
 
     k++;
-    while (residueListTemp) {
+    while (residueListTemp)
+    {
       AtomTemp = residueListTemp->GetFirst();
 
       int startFrom = 0;
       int upTo = residueListTemp->fNbAtom;  // case Base+sugar+phosphat (all atoms)
       for (int i = 0; i < (upTo + startFrom); i++)  // Phosphat or Sugar or Base
       {
-        if (AtomTemp->fElement.compare("H") == 0) {
+        if (AtomTemp->fElement.compare("H") == 0)
+        {
           nbAtomH++;
           new G4PVPlacement(0,
                             G4ThreeVector(AtomTemp->fX * 1 * angstrom, AtomTemp->fY * 1 * angstrom,
                                           AtomTemp->fZ * 1 * angstrom),
                             atomLV_H, "atomP", worldLV, false, 0, fCheckOverlaps);
         }
-        else if (AtomTemp->fElement.compare("C") == 0) {
+        else if (AtomTemp->fElement.compare("C") == 0)
+        {
           nbAtomC++;
           new G4PVPlacement(0,
                             G4ThreeVector(AtomTemp->fX * 1 * angstrom, AtomTemp->fY * 1 * angstrom,
                                           AtomTemp->fZ * 1 * angstrom),
                             atomLV_C, "atomP", worldLV, false, 0, fCheckOverlaps);
         }
-        else if (AtomTemp->fElement.compare("O") == 0) {
+        else if (AtomTemp->fElement.compare("O") == 0)
+        {
           nbAtomO++;
           new G4PVPlacement(0,
                             G4ThreeVector(AtomTemp->fX * 1 * angstrom, AtomTemp->fY * 1 * angstrom,
                                           AtomTemp->fZ * 1 * angstrom),
                             atomLV_O, "atomP", worldLV, false, 0, fCheckOverlaps);
         }
-        else if (AtomTemp->fElement.compare("N") == 0) {
+        else if (AtomTemp->fElement.compare("N") == 0)
+        {
           nbAtomN++;
           new G4PVPlacement(0,
                             G4ThreeVector(AtomTemp->fX * 1 * angstrom, AtomTemp->fY * 1 * angstrom,
                                           AtomTemp->fZ * 1 * angstrom),
                             atomLV_N, "atomP", worldLV, false, 0, fCheckOverlaps);
         }
-        else if (AtomTemp->fElement.compare("S") == 0) {
+        else if (AtomTemp->fElement.compare("S") == 0)
+        {
           nbAtomS++;
           new G4PVPlacement(0,
                             G4ThreeVector(AtomTemp->fX * 1 * angstrom, AtomTemp->fY * 1 * angstrom,
                                           AtomTemp->fZ * 1 * angstrom),
                             atomLV_S, "atomP", worldLV, false, 0, fCheckOverlaps);
         }
-        else if (AtomTemp->fElement.compare("P") == 0) {
+        else if (AtomTemp->fElement.compare("P") == 0)
+        {
           nbAtomP++;
           new G4PVPlacement(0,
                             G4ThreeVector(AtomTemp->fX * 1 * angstrom, AtomTemp->fY * 1 * angstrom,
                                           AtomTemp->fZ * 1 * angstrom),
                             atomLV_P, "atomP", worldLV, false, 0, fCheckOverlaps);
         }
-        else {
+        else
+        {
           nbAtomX++;
           new G4PVPlacement(0,
                             G4ThreeVector(AtomTemp->fX * 1 * angstrom, AtomTemp->fY * 1 * angstrom,
@@ -428,7 +447,8 @@ void DetectorConstruction::BarycenterView(G4LogicalVolume* worldLV, Barycenter* 
   G4LogicalVolume* atomLV_ZZ;
   G4VisAttributes* MyVisAtt_ZZ;
 
-  while (barycenterListTemp) {
+  while (barycenterListTemp)
+  {
     atomS_ZZ = new G4Orb("Sphere", (barycenterListTemp->GetRadius()) * angstrom);
     atomLV_ZZ = new G4LogicalVolume(atomS_ZZ, fpWaterMaterial, "atomLV_ZZ");
     MyVisAtt_ZZ = new G4VisAttributes(G4Colour(G4Colour::Magenta()));
@@ -467,7 +487,8 @@ void DetectorConstruction::ResiduesView(G4LogicalVolume* worldLV, Barycenter* ba
   G4VSolid* CS_ZZ;
   G4LogicalVolume* CLV_ZZ;
 
-  while (barycenterListTemp) {
+  while (barycenterListTemp)
+  {
     // 3 spheres to Base, Sugar, Phosphate)
     AS_ZZ = new G4Orb("Sphere", 1. * angstrom);
     ALV_ZZ = new G4LogicalVolume(AS_ZZ, fpWaterMaterial, "ALV_ZZ");

@@ -160,4 +160,3 @@ void plotG_LET()
    main->Resize();   // resize to default size
    main->MapWindow();
 }
-

@@ -1,9 +1,9 @@
 // *********************************************************************
-// To execute this macro under ROOT after your simulation ended, 
+// To execute this macro under ROOT after your simulation ended,
 //   1 - launch ROOT (usually type 'root' at your machine's prompt)
 //   2 - type '.X spectrum.C' at the ROOT session prompt
 //   3 - OR type directly 'root spectrum.C'
-// this will generate an output energy spectrum spectrum.txt, 
+// this will generate an output energy spectrum spectrum.txt,
 // according to selected statistics and distribution
 // (energy unit assumed by svalue example: eV)
 // *********************************************************************
@@ -22,7 +22,7 @@ FILE * fp = fopen("spectrum.txt","w");
 
 TRandom r;
 
-for (int i=0;i<nbValues;i++) 
+for (int i=0;i<nbValues;i++)
 {
 // 2) SELECT distribution
 //    here Gaussian with mean, sigma

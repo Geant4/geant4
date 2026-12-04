@@ -83,11 +83,13 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpMaterCmd) {
+  if (command == fpMaterCmd)
+  {
     fpDetector->SetMaterial(newValue);
   }
 
-  if (command == fpTrackingCutCmd) {
+  if (command == fpTrackingCutCmd)
+  {
     fpDetector->SetTrackingCut(fpTrackingCutCmd->GetNewDoubleValue(newValue));
   }
 }

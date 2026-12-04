@@ -66,27 +66,33 @@ int main()
   // 1: propagate until target, returning control to the user at each step
   G4int iProp = 0;
   char* prop = std::getenv("G4ERROR_PROP");
-  if (prop) {
-    if (G4String(prop) == G4String("UNTIL_TARGET")) {
+  if (prop)
+  {
+    if (G4String(prop) == G4String("UNTIL_TARGET"))
+    {
       iProp = 0;
     }
-    else if (G4String(prop) == G4String("STEP_BY_STEP")) {
+    else if (G4String(prop) == G4String("STEP_BY_STEP"))
+    {
       iProp = 1;
     }
-    else {
+    else
+    {
       G4Exception("exG4eReco", "Fatal error in Argument", FatalErrorInArgument,
                   G4String("Variable G4ERROR_PROP = " + G4String(prop)
                            + "   It must be: UNTIL_TARGET or STEP_BY_STEP")
                     .c_str());
     }
   }
-  else {
+  else
+  {
     G4Exception("exG4eReco", "Fatal error in Argument", JustWarning,
                 "Variable G4ERROR_PROP not defined, taking it = UNTIL_TARGET");
   }
 
   size_t nEvents = 3;
-  for (size_t ii = 0; ii < nEvents; ii++) {
+  for (size_t ii = 0; ii < nEvents; ii++)
+  {
     ProcessEvent(iProp, ii);
   }
 
@@ -119,27 +125,34 @@ void Initialize()
   // 4: TrackLengthTarget
   G4int iTarget = 1;
   char* target = std::getenv("G4ERROR_TARGET");
-  if (target) {
-    if (G4String(target) == G4String("PLANE_SURFACE")) {
+  if (target)
+  {
+    if (G4String(target) == G4String("PLANE_SURFACE"))
+    {
       iTarget = 1;
     }
-    else if (G4String(target) == G4String("CYL_SURFACE")) {
+    else if (G4String(target) == G4String("CYL_SURFACE"))
+    {
       iTarget = 2;
     }
-    else if (G4String(target) == G4String("VOLUME")) {
+    else if (G4String(target) == G4String("VOLUME"))
+    {
       iTarget = 3;
     }
-    else if (G4String(target) == G4String("TRKLEN")) {
+    else if (G4String(target) == G4String("TRKLEN"))
+    {
       iTarget = 4;
     }
-    else {
+    else
+    {
       G4Exception("exG4eReco", "Fatal error in Argument", FatalErrorInArgument,
                   G4String("Variable G4ERROR_TARGET = " + G4String(target)
                            + "   It must be:  PLANE_SURFACE, CYL_SURFACE, VOLUME, TRKLEN")
                     .c_str());
     }
   }
-  else {
+  else
+  {
     G4Exception("exG4eReco", "Fatal error in Argument", JustWarning,
                 "Variable G4ERROR_TARGET not defined, taking it = PLANE_SURFACE");
   }
@@ -149,21 +162,26 @@ void Initialize()
 
   theG4ErrorMode = G4ErrorMode_PropBackwards;
   char* mode = std::getenv("G4ERROR_MODE");
-  if (mode) {
-    if (G4String(mode) == G4String("FORWARDS")) {
+  if (mode)
+  {
+    if (G4String(mode) == G4String("FORWARDS"))
+    {
       theG4ErrorMode = G4ErrorMode_PropForwards;
     }
-    else if (G4String(mode) == G4String("BACKWARDS")) {
+    else if (G4String(mode) == G4String("BACKWARDS"))
+    {
       theG4ErrorMode = G4ErrorMode_PropBackwards;
     }
-    else {
+    else
+    {
       G4Exception("exG4eReco", "Fatal error in Argument", FatalErrorInArgument,
                   G4String("Variable G4ERROR_MODE = " + G4String(mode)
                            + "   It must be:  FORWARDS or BACKWARDS")
                     .c_str());
     }
   }
-  else {
+  else
+  {
     G4Exception("exG4eReco", "Fatal error in Argument", JustWarning,
                 "Variable G4ERROR_MODE not defined, taking it = BACKWARDS");
   }
@@ -186,12 +204,14 @@ void ProcessEvent(G4int iProp, size_t)
   //-  G4ErrorTarget* theG4ErrorTarget
   //     = new G4ErrorPlaneSurfaceTarget(surfNorm, surfPos );
 
-  if (iProp == 0) {
+  if (iProp == 0)
+  {
     // Propagate until G4ErrorTarget is found all in one go
     // ierr =
     g4emgr->Propagate(g4ErrorTrajState, theTarget, theG4ErrorMode);
   }
-  else if (iProp == 1) {
+  else if (iProp == 1)
+  {
     // Propagate until G4ErrorTarget is reached step by step
 
     g4emgr->InitTrackPropagation();
@@ -199,12 +219,14 @@ void ProcessEvent(G4int iProp, size_t)
     //    G4Track* aTrack
     //      = G4EventManager::GetEventManager()->GetTrackingManager()->GetTrack();
     bool moreEvt = TRUE;
-    while (moreEvt) {
+    while (moreEvt)
+    {
       // ierr =
       g4emgr->PropagateOneStep(g4ErrorTrajState, theG4ErrorMode);
 
       //---- Check if target is reached
-      if (g4emgr->GetPropagator()->CheckIfLastStep(g4ErrorTrajState->GetG4Track())) {
+      if (g4emgr->GetPropagator()->CheckIfLastStep(g4ErrorTrajState->GetG4Track()))
+      {
         g4emgr->GetPropagator()->InvokePostUserTrackingAction(g4ErrorTrajState->GetG4Track());
         moreEvt = 0;
         G4cout << "STEP_BY_STEP propagation: Last Step " << G4endl;
@@ -226,22 +248,27 @@ void ProcessEvent(G4int iProp, size_t)
 G4ErrorTarget* BuildTarget(G4int iTarget)
 {
   G4ErrorTarget* target = 0;
-  if (iTarget == 1) {
+  if (iTarget == 1)
+  {
     G4Point3D surfPos(221. * cm, 0., 0.);
     G4Normal3D surfNorm(1., 0., 0.);
     target = new G4ErrorPlaneSurfaceTarget(surfNorm, surfPos);
   }
-  else if (iTarget == 2) {
+  else if (iTarget == 2)
+  {
     G4double radius = 222 * cm;
     target = new G4ErrorCylSurfaceTarget(radius);
   }
-  else if (iTarget == 3) {
+  else if (iTarget == 3)
+  {
     target = new G4ErrorGeomVolumeTarget("MUON");
   }
-  else if (iTarget == 4) {
+  else if (iTarget == 4)
+  {
     target = new G4ErrorTrackLengthTarget(223. * cm);
   }
-  else {
+  else
+  {
     G4Exception("exG4eReco", "Fatal error in Argument", FatalErrorInArgument,
                 "Target type has to be between 1 and 4");
   }

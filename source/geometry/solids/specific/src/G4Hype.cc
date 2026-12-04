@@ -32,7 +32,7 @@
 
 #include "G4Hype.hh"
 
-#if !(defined(G4GEOM_USE_UHYPE) && defined(G4GEOM_USE_SYS_USOLIDS))
+#if !defined(G4GEOM_USE_UHYPE)
 
 #  include "G4AffineTransform.hh"
 #  include "G4AutoLock.hh"
@@ -47,7 +47,6 @@
 
 namespace
 {
-G4Mutex polyhedronMutex = G4MUTEX_INITIALIZER;
 G4Mutex hypeMutex = G4MUTEX_INITIALIZER;
 }  // namespace
 
@@ -644,7 +643,12 @@ G4double G4Hype::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) co
         {
           continue;
         }
-        if (zi > +halfLenZ && couldMissOuter)
+        //
+        // A certified endplate crossing only vouches for a root within
+        // tolerance of the end plane; reject more distant roots so a
+        // later, valid root can still be reached
+        //
+        if (zi > +halfLenZ && (couldMissOuter || zi > halfLenZ + fHalfTol))
         {
           continue;
         }
@@ -726,7 +730,10 @@ G4double G4Hype::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) co
       {
         continue;
       }
-      if (zi > +halfLenZ && couldMissInner)
+      //
+      // Same tolerance bound as for the outer surface above
+      //
+      if (zi > +halfLenZ && (couldMissInner || zi > halfLenZ + fHalfTol))
       {
         continue;
       }
@@ -736,7 +743,7 @@ G4double G4Hype::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) co
       //
       G4double xi = p.x() + q[i] * v.x(), yi = p.y() + q[i] * v.y();
 
-      if (xi * v.x() + yi * v.y() - zi * tanOuterStereo2 * vz < 0)
+      if (xi * v.x() + yi * v.y() - zi * tanInnerStereo2 * vz < 0)
       {
         continue;
       }
@@ -854,15 +861,11 @@ G4double G4Hype::DistanceToIn(const G4ThreeVector& p) const
 G4double G4Hype::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
                                const G4bool calcNorm, G4bool* validNorm, G4ThreeVector* norm) const
 {
-  static const G4ThreeVector normEnd1(0.0, 0.0, +1.0);
-  static const G4ThreeVector normEnd2(0.0, 0.0, -1.0);
-
   //
   // Keep track of closest surface
   //
   G4double sBest;  // distance to
-  const G4ThreeVector* nBest;  // normal vector
-  G4bool vBest;  // whether "valid"
+  G4int side = 0;  // 0: endcap, 1: outer surface, -1: inner surface
 
   //
   // Check endplate, taking advantage of symmetry.
@@ -875,11 +878,6 @@ G4double G4Hype::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
   {
     pz = -pz;
     vz = -vz;
-    nBest = &normEnd2;
-  }
-  else
-  {
-    nBest = &normEnd1;
   }
 
   //
@@ -889,7 +887,7 @@ G4double G4Hype::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
   {
     if (calcNorm)
     {
-      *norm = *nBest;
+      norm->set(0., 0., v.z() < 0. ? -1. : 1.);
       *validNorm = true;
     }
     return 0;
@@ -899,7 +897,6 @@ G4double G4Hype::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
   // Nope. Get distance. Beware of zero vz.
   //
   sBest = (vz > DBL_MIN) ? (halfLenZ - pz) / vz : kInfinity;
-  vBest = true;
 
   //
   // Check outer surface
@@ -908,8 +905,6 @@ G4double G4Hype::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
 
   G4double q[2];
   G4int n = IntersectHype(p, v, outerRadius2, tanOuterStereo2, q);
-
-  G4ThreeVector norm1, norm2;
 
   if (n > 0)
   {
@@ -950,12 +945,11 @@ G4double G4Hype::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
         // solution is an outgoing solution)
         //
         G4ThreeVector pk(p + q[i] * v);
-        norm1 = G4ThreeVector(pk.x(), pk.y(), -pk.z() * tanOuterStereo2);
+        G4ThreeVector norm1(pk.x(), pk.y(), -pk.z() * tanOuterStereo2);
         if (norm1.dot(v) > 0)
         {
           sBest = q[i];
-          nBest = &norm1;
-          vBest = false;
+          side = 1;
           break;
         }
       }
@@ -1000,12 +994,11 @@ G4double G4Hype::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
         if (q[i] > 0)
         {
           G4ThreeVector pk(p + q[i] * v);
-          norm2 = G4ThreeVector(-pk.x(), -pk.y(), pk.z() * tanInnerStereo2);
+          G4ThreeVector norm2(-pk.x(), -pk.y(), pk.z() * tanInnerStereo2);
           if (norm2.dot(v) > 0)
           {
             sBest = q[i];
-            nBest = &norm2;
-            vBest = false;
+            side = -1;
             break;
           }
         }
@@ -1018,15 +1011,16 @@ G4double G4Hype::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
   //
   if (calcNorm)
   {
-    *validNorm = vBest;
-
-    if (nBest == &norm1 || nBest == &norm2)
+    *validNorm = (side == 0);
+    if (side == 0)
     {
-      *norm = nBest->unit();
+      norm->set(0., 0., v.z() < 0. ? -1. : 1.);
     }
     else
     {
-      *norm = *nBest;
+      G4ThreeVector pk(p + sBest * v);
+      *norm = (side > 0) ? G4ThreeVector(pk.x(), pk.y(), -pk.z() * tanOuterStereo2).unit()
+                         : G4ThreeVector(-pk.x(), -pk.y(), pk.z() * tanInnerStereo2).unit();
     }
   }
 
@@ -1398,17 +1392,16 @@ G4Polyhedron* G4Hype::CreatePolyhedron() const
 //
 G4Polyhedron* G4Hype::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if (fpPolyhedron == nullptr || fRebuildPolyhedron
       || fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
            != fpPolyhedron->GetNumberOfRotationSteps())
   {
-    G4AutoLock l(&polyhedronMutex);
     delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
-    l.unlock();
   }
   return fpPolyhedron;
 }
 
-#endif  // !defined(G4GEOM_USE_UHYPE) || !defined(G4GEOM_USE_SYS_USOLIDS)
+#endif  // !defined(G4GEOM_USE_UHYPE)

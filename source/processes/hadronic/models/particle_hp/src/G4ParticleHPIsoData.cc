@@ -93,9 +93,9 @@ G4bool G4ParticleHPIsoData::Init(G4int A, G4int Z, G4int M, G4double abun, const
   }
   G4int dummy;
   theChannel >> dummy >> dummy;
-  theChannelData = new G4ParticleHPVector;
   G4int nData;
   theChannel >> nData;
+  theChannelData = new G4ParticleHPVector(nData);
   theChannelData->Init(theChannel, nData, CLHEP::eV, abundance * CLHEP::barn);
   return result;
 }

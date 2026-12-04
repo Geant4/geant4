@@ -33,20 +33,20 @@
 #include "G4VViewer.hh"
 #include "G4VVisCommand.hh"
 
-#include <tools/fpng>
-#include <tools/sg/blend>
-#include <tools/sg/keys>
-#include <tools/sg/noderef>
-#include <tools/sg/ortho>
-#include <tools/sg/perspective>
-#include <tools/sg/separator>
-#include <tools/sg/torche>
-#include <tools/tokenize>
-#include <tools/toojpeg>
+#include <tools/fpng.hh>
+#include <tools/sg/blend.hh>
+#include <tools/sg/keys.hh>
+#include <tools/sg/noderef.hh>
+#include <tools/sg/ortho.hh>
+#include <tools/sg/perspective.hh>
+#include <tools/sg/separator.hh>
+#include <tools/sg/torche.hh>
+#include <tools/tokenize.hh>
+#include <tools/toojpeg.hh>
 
-#include <tools/sg/device_interactor>
-#include <tools/sg/shade_model>
-#include <tools/sg/write_paper>
+#include <tools/sg/device_interactor.hh>
+#include <tools/sg/shade_model.hh>
+#include <tools/sg/write_paper.hh>
 
 class G4ToolsSG_viewer
 {

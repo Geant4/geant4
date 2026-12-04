@@ -6,6 +6,10 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-08 Andrea Barresi (interfaces-V11-04-06)
+- G4UIQt: Improved HelpTree rebuild conditions in FillHelpTree to prevent
+          items for closing when submitting a command
+
 ## 2026-06-19 Ben Morgan (interfaces-V11-04-05)
 - Apply clang-format to all C++ files.
 
@@ -28,18 +32,18 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2025-10-31 Andrea Barresi (interfaces-V11-03-12)
 -G4VInteractiveSession:
-  - Added UpdateDrawingStyle, UpdateProjectionStyle, UpdateTransparencySlider 
+  - Added UpdateDrawingStyle, UpdateProjectionStyle, UpdateTransparencySlider
     virtual methods to update the control widgets
 - G4UIQt:
-  - Added UpdateDrawingStyle, UpdateProjectionStyle, UpdateTransparencySlider 
+  - Added UpdateDrawingStyle, UpdateProjectionStyle, UpdateTransparencySlider
     methods to update the control widgets
   - Moved transparency slider radio buttons to be class members
-  - Added icon for point cloud surface style 
+  - Added icon for point cloud surface style
   - Added icon to reset target point
   - Changed behavior of the icon "Reset camera" to avoid popup window with dedicated call back
   - Improved picking behavior avoiding opening picking window when picking is enabled
   - Fixed icons selection behaviour and syncronization
-  
+
 ## 2025-10-24 Guy Barrand (interfaces-V11-03-11)
 - implementation/sources.cmake: handle "-DTOOLS_USE_GL_VERSION_3_2" in case "GEANT4_USE_VTK".
 
@@ -66,7 +70,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2025-06-18 Andrea Barresi (interfaces-V11-03-06)
 - G4UIQt:
   - Added icon to reset camera and improved base size of MainWindow
-  
+
 ## 2025-05-12 Andrea Barresi (interfaces-V11-03-05)
 - G4UIQt:
   - Improved pick info window size
@@ -166,7 +170,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2024-03-13 Gabriele Cosmo (interfaces-V11-02-03)
 - Fixed string assignments in G4Win32 and G4UIWin32, to support either UNICODE
   or UTF-16 encoding on Windows. Addressing problem report #2599.
-  
+
 ## 2024-02-02 Gabriele Cosmo (interfaces-V11-02-02)
 - Use std::size_t as arrays size in G4InteractorMessenger and G4UIArrayString.
 
@@ -199,7 +203,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4UIQt::BuildPVQTree:
   - Reduce tooltip for a touchable to a simple two-lines:
     - PVPath, e.g., "World 0 Envelope 0 Shape1 0"
-    - "To see properties, right-click/dump."  
+    - "To see properties, right-click/dump."
 
 ## 2023-10-17 John Allison (interfaces-V11-01-28)
 - G4UIQt::NewSceneTreeItemTreeWidget::ActWithoutParameter:
@@ -217,7 +221,7 @@ It must **not** be used as a substitute for writing good git commit messages!
       daughtersInvisible/false and check visibility of descendants individually."
     - This pop-up uses QMessageBox. In my opinion it's a little clumsy. I would
       have preferred a more tailored window more closely associated with the
-      the scene tree item, so if any knows a better way...      
+      the scene tree item, so if any knows a better way...
 
 ## 2023-10-03 John Allison (interfaces-V11-01-26)
 - G4UIQt::CreateCommandWidget:
@@ -321,7 +325,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   - I had an app that hammered all 3 output streams from 8 worker threads
     and the vis sub-thread simultaneously and occasionally the output to
     Qt UI output window was very strange. This MR fixed it for me.
-  
+
 ## 2023-02-15 John Allison (interfaces-V11-01-05)
 - G4UIQt.cc: Fix mutex bug in implementation of G4UIQt::ReceiveG4debug.
   - Move "workaround output" (std::cout) under control of mutex.
@@ -340,7 +344,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Refactor modules into G4UIcore and G4UIimplementation to isolate core/always on
   functionality from concrete UIs requiring external libraries.
   - Both modules are still built into a G4interfaces library, with no change to
-    user interface for applications. 
+    user interface for applications.
 
 ## 2023-01-15 John Allison (interfaces-V11-01-02)
 - Tentative implementation of user-specified output styles - /gui/outputStyle.

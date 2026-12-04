@@ -4,6 +4,10 @@ See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
 which **must** added in reverse chronological order (newest at the top). It must **not**
 be used as a substitute for writing good git commit messages!
 
+## 2026-09-28 I. Hrivnacova (exgflasha-V11-04-03)
+- Coding guidelines: wrapped the long shower-parameterisation construction
+  in ExGflashDetectorConstruction.cc.
+
 ## 2026-05-28   I. Semeniouk  (exgflasha-V11-04-02)
   - remove delete GFlash classes in DetectorConstruction
   - remove static G4ThreadLocal pointers to GFlash classes
@@ -35,4 +39,3 @@ be used as a substitute for writing good git commit messages!
 ---
 
 # History entries prior to 11.0
-

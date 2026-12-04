@@ -26,8 +26,8 @@
 /// \file Run.hh
 /// \brief Definition of the Run class
 
-#ifndef Run_h
-#define Run_h 1
+#ifndef RUN_H
+#define RUN_H
 
 #include "DetectorConstruction.hh"
 

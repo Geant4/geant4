@@ -38,6 +38,7 @@
 #include "G4GeometryTolerance.hh"
 #include "G4GlobalMagFieldMessenger.hh"
 #include "G4LogicalVolume.hh"
+#include "G4LogicalVolumeStore.hh"
 #include "G4Material.hh"
 #include "G4NistManager.hh"
 #include "G4PVPlacement.hh"
@@ -48,11 +49,11 @@
 #include "G4VisAttributes.hh"
 
 // To test / demonstrate Volume Tree Walker
-#include "G4VolumeTreeReporter.hh"
-#include "G4VolumeTreeWalker.hh"
-
+#include "G4LogicalVolumeUsageVisitor.hh"
 #include "G4TouchableCollector.hh"
 #include "G4TouchableWalker.hh"
+#include "G4VolumeTreeReporter.hh"
+#include "G4VolumeTreeWalker.hh"
 
 // #include "G4NavigationHistory.hh"
 #include "G4TransportationManager.hh"
@@ -89,15 +90,31 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   DefineMaterials();
 
   // Define volumes
-  G4VPhysicalVolume* worldPV=
-     DefineVolumes();
-  
+  G4VPhysicalVolume* worldPV = DefineVolumes();
+
   G4cout << " DetectorConstruction::Construct() called. \n"
          << " Calling G4VolumeTreeReporter " << G4endl;
-  
+
   G4VolumeTreeReporter printer;
   G4VolumeTreeWalker walker(printer);
   walker.Walk(worldPV);
+
+  G4cout << " Calling G4LogicalVolumeUsageVisitor " << G4endl;
+  G4LogicalVolumeUsageVisitor usageVisitor;
+  G4VolumeTreeWalker usageWalker(usageVisitor);
+  usageWalker.Walk(worldPV);
+  usageVisitor.PrintSummary();
+
+  G4cout << " Identifying and marking mutable logical volumes... " << G4endl;
+  G4LogicalVolumeStore* store = G4LogicalVolumeStore::GetInstance();
+  for (G4LogicalVolume* lv : *store)
+  {
+    if (usageVisitor.IsUsedAsReplicaOrParameterised(lv))
+    {
+      lv->MarkMaterialMutable();
+      G4cout << "  - Marked logical volume " << lv->GetName() << " as mutable." << G4endl;
+    }
+  }
 
   return worldPV;
 }
@@ -226,15 +243,18 @@ G4VPhysicalVolume* DetectorConstruction::DefineVolumes()
   G4double rmaxFirst = 0.5 * firstLength;
 
   G4double rmaxIncr = 0.0;
-  if (fNbOfChambers > 0) {
+  if (fNbOfChambers > 0)
+  {
     rmaxIncr = 0.5 * (lastLength - firstLength) / (fNbOfChambers - 1);
-    if (chamberSpacing < chamberWidth) {
+    if (chamberSpacing < chamberWidth)
+    {
       G4Exception("DetectorConstruction::DefineVolumes()", "InvalidSetup", FatalException,
                   "Width>Spacing");
     }
   }
 
-  for (G4int copyNo = 0; copyNo < fNbOfChambers; copyNo++) {
+  for (G4int copyNo = 0; copyNo < fNbOfChambers; copyNo++)
+  {
     G4double Zposition = firstPosition + copyNo * chamberSpacing;
     G4double rmax = rmaxFirst + copyNo * rmaxIncr;
 
@@ -311,13 +331,16 @@ void DetectorConstruction::SetTargetMaterial(G4String materialName)
 
   G4Material* pttoMaterial = nistManager->FindOrBuildMaterial(materialName);
 
-  if (fTargetMaterial != pttoMaterial) {
-    if (pttoMaterial) {
+  if (fTargetMaterial != pttoMaterial)
+  {
+    if (pttoMaterial)
+    {
       fTargetMaterial = pttoMaterial;
       if (fLogicTarget) fLogicTarget->SetMaterial(fTargetMaterial);
       G4cout << G4endl << "----> The target is made of " << materialName << G4endl;
     }
-    else {
+    else
+    {
       G4cout << G4endl << "-->  WARNING from SetTargetMaterial : " << materialName << " not found"
              << G4endl;
     }
@@ -332,15 +355,19 @@ void DetectorConstruction::SetChamberMaterial(G4String materialName)
 
   G4Material* pttoMaterial = nistManager->FindOrBuildMaterial(materialName);
 
-  if (fChamberMaterial != pttoMaterial) {
-    if (pttoMaterial) {
+  if (fChamberMaterial != pttoMaterial)
+  {
+    if (pttoMaterial)
+    {
       fChamberMaterial = pttoMaterial;
-      for (G4int copyNo = 0; copyNo < fNbOfChambers; copyNo++) {
+      for (G4int copyNo = 0; copyNo < fNbOfChambers; copyNo++)
+      {
         if (fLogicChamber[copyNo]) fLogicChamber[copyNo]->SetMaterial(fChamberMaterial);
       }
       G4cout << G4endl << "----> The chambers are made of " << materialName << G4endl;
     }
-    else {
+    else
+    {
       G4cout << G4endl << "-->  WARNING from SetChamberMaterial : " << materialName << " not found"
              << G4endl;
     }

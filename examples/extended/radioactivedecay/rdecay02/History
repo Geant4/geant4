@@ -1,8 +1,17 @@
 # Example rdecay02 History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-11-05 Laurent Desorgher (rdecay02-V11-04-00)
+- BiasedRDPhysics - add rdecay physics to triton
+- HistoManager and TrackingAction
+- Added Ntuple merging in multithreading mode
+- Added registering of modelID in ntuple T1 and RDecayProducts.
+- Added a macro triton.mac
 
 ## 2024-06-07 Vladimir Ivanchenko (rdecay02-V11-02-00)
 - BiasedRDPhysics - removed unnecessary lines and forward declarations
@@ -27,14 +36,14 @@ be used as a substitute for writing good git commit messages!
 ---
 
 # History entries prior to 11.0
-     
+
 06-10-21 I. Hrivnacova (rdecay02-V10-07-04)
 - Migration to new G4AnalysisManager.hh header;
   define the default output file type (root).
 
 27-07-21 mma (rdecay02-V10-07-03)
 - RunAction::CountProcesses() : add a protection if (process == nullptr)
-    
+
 19-07-21 I. Hrivnacova (rdecay02-V10-07-02)
 --------------------------------------
 - Updated for changes in the analysis category:
@@ -51,7 +60,7 @@ be used as a substitute for writing good git commit messages!
 - rdecay02.cc: RunManagerFactory
                G4SteppingVerboseWithUnits
 - ActionInitialization.hh and cc: remove SteppingVerbose class
-      
+
 05-08-20  Alberto Ribon (rdecay02-V10-06-00)
 --------------------------------------------
 - README, .README.txt, macros/* : migrated UI commands from "/grdm/..."
@@ -59,14 +68,14 @@ be used as a substitute for writing good git commit messages!
 
 20-06-19  Dennis Wright (rdecay02-V10-05-00)
 --------------------------------------------
-- in order to separate biased from unbiased RDM in physics lists, create new 
+- in order to separate biased from unbiased RDM in physics lists, create new
   class BiasedRDPhysics which uses new G4Radioactivation process with all
-  biasing available, instead of using 
+  biasing available, instead of using
   physics_lists/constructors/decay/G4RadioactiveDecayPhysics
   which will in future used only unbiased RDM.
 
 - PhysicsList.cc: replace G4RadioactiveDecayPhysics with BiasedRDPhysics,
-  also remove HP option physics lists 
+  also remove HP option physics lists
 
 - Run.cc:  replace G4RadioactiveDecay with G4Radioactivation
 
@@ -83,7 +92,7 @@ be used as a substitute for writing good git commit messages!
 04-04-18 Dennis Wright (rdecay02-V10-04-01)
 - in /src
     PhysicsList.cc: in ctor set nuclide table half-life threshold to
-    0.1 picosecond and level tolerance to 1.0 eV, otherwise we miss many 
+    0.1 picosecond and level tolerance to 1.0 eV, otherwise we miss many
     short-lived nuclides
 
     HistoManager.cc, TrackingAction.cc: add two histograms to look at
@@ -108,32 +117,32 @@ be used as a substitute for writing good git commit messages!
 
 15-06-17 Dennis Wright (rdecay02-V10-03-00)
 - README: add note stating that all histograms but one are turned off by
-    default, and describing how to turn them back on.  Solves user 
-    complaint in bug report #1936 
+    default, and describing how to turn them back on.  Solves user
+    complaint in bug report #1936
 
 14-10-16 G.Folger (rdecay02-V10-02-01)
 - remove direct use of theParticleIterator, use GetParticleTableIterator().
     fix required by clang39 on Linux and MAC
-	 
+
 04-07-16 I. Hrivnacova
 - Fixes for Doxygen documentation
 
 22-02-2016  mma  (rdecay02-V10-02-00)
 - PhysicsList : register hadronic processes
- 
+
 24-08-2015  mma  (rdecay02-V10-01-03)
 - update Readme
-     
+
 10-05-2015  mma  (rdecay02-V10-01-02)
 - HistoManager: SetNtupleActivation(false)
-     
+
 02-03-2015  mma  (rdecay02-V10-01-01)
 - modify rdecay02.in
-      
+
 27-02-2015  Michel Maire  (rdecay02-V10-01-00)
 - Rewritten.
 - use analysis g4tools
-- migration to MT 
+- migration to MT
 
 16 October 2014  Ivana Hrivnacova  (rdecay02-V10-00-03)
 ------------------------------------------------
@@ -143,16 +152,16 @@ be used as a substitute for writing good git commit messages!
 ------------------------------------------------
 - fix bug 1461: no elastic cross section found for generic ions
   Assigned model G4NuclNuclDiffuseElastic and cross section G4GGNuclNuclCrossSection
-  to generic ions in exrdmPhysListHadron 
-     
+  to generic ions in exrdmPhysListHadron
+
 18/02/2014 mma     (rdecay02-V10-00-01)
-- exrdmAnalysisManager::EndOfEvent(), 217 : do not force 'second' 
-     
+- exrdmAnalysisManager::EndOfEvent(), 217 : do not force 'second'
+
 07/01/2014 Gunter Folger     (rdecay02-V10-00-00)
-- Fix problem identified in boudary chack mode. In exrdmHisto.cc::AddRow(), 
-   using root, float ar[4] was used to take 6 elements. 
+- Fix problem identified in boudary chack mode. In exrdmHisto.cc::AddRow(),
+   using root, float ar[4] was used to take 6 elements.
 	Fix is to new ar with proper size.
-	
+
 18/11/2013  Ivana Hrivnacova (rdecay02-V09-06-06)
 - Fixed .README
 
@@ -169,13 +178,13 @@ be used as a substitute for writing good git commit messages!
     instead of obsolete
 
 22/08/2013  Vladimir Ivanchenko (rdecay02-V09-06-02)
-- Removed unused include of G4UrbanMscModel93.hh 
+- Removed unused include of G4UrbanMscModel93.hh
 
 01/04/2013 A.Dotti (rdecay02-V09-06-01)
 - New API for phsyics list
 
-19/02/2013 I. Hrivnacova 
-- Applied coding guidelines (data members initialization)    
+19/02/2013 I. Hrivnacova
+- Applied coding guidelines (data members initialization)
 
 01/02/2013  Vladimir Ivanchenko (rdecay02-V09-06-00)
 - Migration to new physics_lists directory structure
@@ -190,16 +199,16 @@ be used as a substitute for writing good git commit messages!
 - Migrated to the new stopping physics.
 
 25/09/2012  Ivana Hrivnacova
-- Fixed AIDA dependent code 
+- Fixed AIDA dependent code
 
 13/06/2012  Laurent Desorgher  (rdecay02-V09-05-02)
- - Update/Review of the code according to coding guide lines 2.1-3.1 
+ - Update/Review of the code according to coding guide lines 2.1-3.1
 
-01/05/2012  Laurent Desorgher  (rdecay02-V09-05-01)     
+01/05/2012  Laurent Desorgher  (rdecay02-V09-05-01)
 - Adding of tuple RDecayProducts registering Z,A,time,energy, PID,weight of each radioactive decay product
-- Changes in  UserRadDataCf238Test.mac and UserRadData_z82.a210 to check  
-  that the mean life time given in  UserRadData_z82.a210 is properly taken into account in the code. 
-- Merge the modification  of Fan Lei for the activation computation in the new tag 
+- Changes in  UserRadDataCf238Test.mac and UserRadData_z82.a210 to check
+  that the mean life time given in  UserRadData_z82.a210 is properly taken into account in the code.
+- Merge the modification  of Fan Lei for the activation computation in the new tag
 
 04/04/2012  Laurent Desorgher  (rdecay02-V09-05-00)
 - Update/Review of the code according to coding guide lines 1.3, 1.4, and 1.5
@@ -208,16 +217,16 @@ be used as a substitute for writing good git commit messages!
 
 -Add the commands "/process/em/fluo true" "/process/em/auger true"
 in all macro files to have the atomic relaxation taking place, with the new EM interface
-for atomic relaxation. 
+for atomic relaxation.
 -Update of the README file to warn on the need of these commands.
 
 
 
 23/11/2011 - L.Desorgher    (rdecay02-V09-04-03)
 - Create this intermediate tag as copy  of   exradioactive-V09-04-00 for what concern
-rdecay02.   The exradioactive-V09-04-00 tag was created in the parent directory, 
+rdecay02.   The exradioactive-V09-04-00 tag was created in the parent directory,
 but it contains only change in  rdecay02.So its cirrect place would have been here.
-For changes from  rdecay02-V09-04-02 to rdecay02-V09-04-03 see the History file in the parent 
+For changes from  rdecay02-V09-04-02 to rdecay02-V09-04-03 see the History file in the parent
 directory.
 
 
@@ -229,7 +238,7 @@ directory.
     included indirectly via G4ExcitationHandler.
 
 04/03/2011 - L. Desorgher (rdecay02-V09-04-00)
--Correct prepocessor lines 316-320 in exrdmHisto.cc to get the code 
+-Correct prepocessor lines 316-320 in exrdmHisto.cc to get the code
  also compiled with ROOT (G4ANALYSIS_USE_ROOT switch on)
 
 17/11/2010 - F.Lei (rdecay02-V09-03-04)
@@ -246,13 +255,13 @@ directory.
 - Fix AIDA file option.
 
 08/11/2010 - J.Allison (rdecay02-V09-03-01)
-- Introduced G4UIExecutive. 
+- Introduced G4UIExecutive.
 
 16/10/2010 - G.Cosmo (rdecay02-V09-03-00)
 - Migrated from "exrdm".
 
 06/06/2010 - J.Perl (exrdm-V09-03-02)
-- Remove unused variable in EventAction 
+- Remove unused variable in EventAction
 
 02/06/2010 - J.Perl (exrdm-V09-03-01)
 - Updated vis usage
@@ -261,12 +270,12 @@ directory.
 - substitute G4MultipleScattering by specialized processes per particle type
 
 22/09/2009 G.Folger (exrdm-V09-02-00)
--  remove trivial compilation warning when compiled without G4ANALYSIS_USE in 
+-  remove trivial compilation warning when compiled without G4ANALYSIS_USE in
    src/src/exrdmHisto.cc
 
 05/12/2008 F.Lei (exrdm-V09-01-04)
 - exrdmAnalysisManager.cc, exrdmSteppingAction.cc
-   - better G4ANALYSIS_USE and G4ANALYSIS_USE_ROOT logic 
+   - better G4ANALYSIS_USE and G4ANALYSIS_USE_ROOT logic
 - GNUMakefile
 
 04/12/2008 F.Lei (exrdm-V09-01-03)
@@ -285,9 +294,9 @@ directory.
   disconnect properly the G4/vis.
 
 02/12/2008 F.Lei (exrdm-V09-01-02)
-- exrdmHisto,exrdmHistoMessenger & exrdmAnalysisManager: updated the usage 
+- exrdmHisto,exrdmHistoMessenger & exrdmAnalysisManager: updated the usage
   of AIDA analysis package.
-  
+
 August 10th, 2008 V.Ivanchenko (exrdm-V09-01-01)
 --------------------------------------------------
 - exdrmMatarialMessenger - fix units of density
@@ -301,7 +310,7 @@ August 10th, 2008 V.Ivanchenko (exrdm-V09-01-01)
 01 May 2008, Fan Lei (exrdm-V09-01-00)
 --------------------------------------------------
 - Removed "," from the Ntuple header definition
-- All energy depositions are collected, apart from that of the primary track.  
+- All energy depositions are collected, apart from that of the primary track.
 
 November 15th, 2007 V.Ivanchenko (exrdm-V09-00-02)
 --------------------------------------------------
@@ -322,7 +331,7 @@ February 14th, 2006 V.Ivanchenko (exrdm-V08-02-01)
 - Use standard EM builder from physics_list subdirectory
 
 21/12/2006 F.Lei (exrdm-V08-02-00)
-- Added ROOT format option for outputting results. It is the default format now. 
+- Added ROOT format option for outputting results. It is the default format now.
 
 February 16th, 2006 V.Ivanchenko (exrdm-V08-00-00)
 -------------------------------
@@ -342,13 +351,13 @@ November 15th, 2005 Gabriele Cosmo (exrdm-V07-01-01)
 
 July 19th, 2005 Fan Lei (exrdm-V07-01-00)
 -----------------------
-- Changed in GNUmakefile 
+- Changed in GNUmakefile
      LOADLIBS += `aida-config --lib`
        with:
      LDLIBS += `aida-config --lib`
   fixing AIDA link problem for WIN32-VC.
 - Corrected a typo in exRDMHistoMessenger.cc.
- 
+
 June 3rd, 2005 Fan Lei (exrdm-V07-00-01)
 ----------------------
 - updates to physics list
@@ -372,4 +381,4 @@ December 3rd, 2004 Gabriele Cosmo (exrdm-V06-02-01)
 
 November 11th, 2004 Fan lei (exrdm-V06-02-00)
 ---------------------------
-- First release 
+- First release

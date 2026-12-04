@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,26 +46,24 @@
 
 #ifdef CEXMC_USE_GENBOD
 
-#include "CexmcPhaseSpaceGenerator.hh"
+#  include "CexmcPhaseSpaceGenerator.hh"
 
-
-class  CexmcGenbod : public CexmcPhaseSpaceGenerator
+class CexmcGenbod : public CexmcPhaseSpaceGenerator
 {
-    public:
-        CexmcGenbod();
+  public:
+    CexmcGenbod();
 
-    public:
-        G4bool    CheckKinematics( void );
+  public:
+    G4bool CheckKinematics(void);
 
-        G4double  Generate( void );
+    G4double Generate(void);
 
-    private:
-        void      ParticleChangeHook( void );
+  private:
+    void ParticleChangeHook(void);
 
-        void      FermiEnergyDepStatusChangeHook( void );
+    void FermiEnergyDepStatusChangeHook(void);
 };
 
 #endif
 
 #endif
-

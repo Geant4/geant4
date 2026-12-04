@@ -28,50 +28,47 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 
-#include "G4VUserPhysicsList.hh"
-#include "G4ProcessManager.hh"
 #include "G4ParticleTypes.hh"
+#include "G4ProcessManager.hh"
+#include "G4VUserPhysicsList.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class PhysicsList: public G4VUserPhysicsList
+class PhysicsList : public G4VUserPhysicsList
 {
-public:
+  public:
+    PhysicsList();
+    virtual ~PhysicsList();
 
-  PhysicsList();
-  virtual ~PhysicsList();
+    void SetGammaCut(G4double);
+    void SetElectronCut(G4double);
+    void SetPositronCut(G4double);
+    void SetProtonCut(G4double);
 
-  void SetGammaCut(G4double);
-  void SetElectronCut(G4double);
-  void SetPositronCut(G4double);
-  void SetProtonCut(G4double);
-  
-protected:
+  protected:
+    // these methods construct particles
+    void ConstructBosons();
+    void ConstructLeptons();
+    void ConstructBarions();
 
-  // these methods construct particles 
-  void ConstructBosons();
-  void ConstructLeptons();
-  void ConstructBarions();
+    // these methods construct physics processes and register them
+    void ConstructGeneral();
+    void ConstructEM();
 
-  // these methods construct physics processes and register them
-  void ConstructGeneral();
-  void ConstructEM();
+    // Construct particle and physics
+    void ConstructParticle();
+    void ConstructProcess();
 
-  // Construct particle and physics
-  void ConstructParticle();
-  void ConstructProcess();
-  
-  // set cuts
-  void SetCuts();
-    
-private:
-  G4double cutForGamma;
-  G4double cutForElectron;
-  G4double cutForPositron;
-  G4double cutForProton;
-  
+    // set cuts
+    void SetCuts();
+
+  private:
+    G4double cutForGamma;
+    G4double cutForElectron;
+    G4double cutForPositron;
+    G4double cutForProton;
 };
 #endif

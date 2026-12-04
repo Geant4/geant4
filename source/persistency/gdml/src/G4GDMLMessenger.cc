@@ -74,6 +74,14 @@ G4GDMLMessenger::G4GDMLMessenger(G4GDMLParser* myPars) : myParser(myPars)
   WriterCmd->AvailableForStates(G4State_Idle);
   WriterCmd->SetToBeBroadcasted(false);
 
+  PrecisionCmd = new G4UIcmdWithABool("/persistency/gdml/export_high_precision", this);
+  PrecisionCmd->SetGuidance("Use full floating-point precision when writing a GDML file.");
+  PrecisionCmd->SetGuidance("Exports 18 significant digits, including material properties.");
+  PrecisionCmd->SetParameterName("export_high_precision", true);
+  PrecisionCmd->SetDefaultValue(false);
+  PrecisionCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+  PrecisionCmd->SetToBeBroadcasted(false);
+
   StripCmd = new G4UIcmdWithABool("/persistency/gdml/strip_pointers", this);
   StripCmd->SetGuidance("Enable/disable stripping of pointers on names");
   StripCmd->SetGuidance("when reading a GDML file.");
@@ -129,6 +137,7 @@ G4GDMLMessenger::~G4GDMLMessenger()
   delete ReaderSchema;
   delete ReaderCmd;
   delete WriterCmd;
+  delete PrecisionCmd;
   delete ClearCmd;
   delete TopVolCmd;
   delete RegionCmd;
@@ -143,6 +152,11 @@ G4GDMLMessenger::~G4GDMLMessenger()
 // --------------------------------------------------------------------
 void G4GDMLMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
+  if (command == PrecisionCmd)
+  {
+    myParser->SetHighPrecisionExport(PrecisionCmd->GetNewBoolValue(newValue));
+  }
+
   if (command == StripCmd)
   {
     G4bool mode = StripCmd->GetNewBoolValue(newValue);

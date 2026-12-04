@@ -30,11 +30,11 @@
 
 #include "RunAction.hh"
 
-#include "G4EmCalculator.hh"
-#include "G4Run.hh"
-
 #include "Run.hh"
 #include "RunActionMessenger.hh"
+
+#include "G4EmCalculator.hh"
+#include "G4Run.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -71,8 +71,10 @@ G4Run* RunAction::GenerateRun()
 
 void RunAction::BeginOfRunAction(const G4Run*)
 {
-  if (IsMaster()) {
-    if (fInterFlag) {
+  if (IsMaster())
+  {
+    if (fInterFlag)
+    {
       G4cout << "####Resume simulation####" << G4endl;
     }
 

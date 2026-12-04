@@ -46,7 +46,8 @@ void GB02BOptrMultiParticleForceCollision::AddParticle(G4String particleName)
   const G4ParticleDefinition* particle =
     G4ParticleTable::GetParticleTable()->FindParticle(particleName);
 
-  if (particle == nullptr) {
+  if (particle == nullptr)
+  {
     G4ExceptionDescription ed;
     ed << "Particle `" << particleName << "' not found !" << G4endl;
     G4Exception("GB02BOptrMultiParticleForceCollision::AddParticle(...)", "exGB02.01", JustWarning,

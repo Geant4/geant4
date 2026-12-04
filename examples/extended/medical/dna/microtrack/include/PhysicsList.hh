@@ -26,8 +26,8 @@
 /// \file PhysicsList.hh
 /// \brief Definition of the PhysicsList class
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 
 #include "G4SystemOfUnits.hh"
 #include "G4VModularPhysicsList.hh"
@@ -51,7 +51,6 @@ class PhysicsList : public G4VModularPhysicsList
     void AddPhysicsList(const G4String& name);
 
   private:
-  
     G4String fName = "";
     std::unique_ptr<G4VPhysicsConstructor> fPhysicsList;
     std::unique_ptr<PhysicsListMessenger> fMessenger;

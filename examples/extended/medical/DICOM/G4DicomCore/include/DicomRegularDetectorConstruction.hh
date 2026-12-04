@@ -31,8 +31,8 @@
 //*******************************************************
 //
 
-#ifndef DicomRegularDetectorConstruction_h
-#define DicomRegularDetectorConstruction_h 1
+#ifndef DICOMREGULARDETECTORCONSTRUCTION_H
+#define DICOMREGULARDETECTORCONSTRUCTION_H
 
 #include "DicomDetectorConstruction.hh"
 

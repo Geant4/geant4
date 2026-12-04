@@ -81,7 +81,8 @@ DicomRun::~DicomRun()
 {
   //--- Clear HitsMap for RUN
   size_t Nmap = fRunMap.size();
-  for (size_t i = 0; i < Nmap; ++i) {
+  for (size_t i = 0; i < Nmap; ++i)
+  {
     if (fRunMap[i]) fRunMap[i]->clear();
   }
   fCollName.clear();
@@ -108,9 +109,11 @@ void DicomRun::ConstructMFD(const std::vector<G4String>& mfdName)
     G4MultiFunctionalDetector* mfd =
       (G4MultiFunctionalDetector*)(SDman->FindSensitiveDetector(detName));
     //
-    if (mfd) {
+    if (mfd)
+    {
       //--- Loop over the registered primitive scorers.
-      for (G4int icol = 0; icol < mfd->GetNumberOfPrimitives(); ++icol) {
+      for (G4int icol = 0; icol < mfd->GetNumberOfPrimitives(); ++icol)
+      {
         // Get Primitive Scorer object.
         G4VPrimitiveScorer* scorer = mfd->GetPrimitive(icol);
         // collection name and collectionID for HitsCollection,
@@ -122,7 +125,8 @@ void DicomRun::ConstructMFD(const std::vector<G4String>& mfdName)
         G4String fullCollectionName = detName + "/" + collectionName;
         G4int collectionID = SDman->GetCollectionID(fullCollectionName);
         //
-        if (collectionID >= 0) {
+        if (collectionID >= 0)
+        {
           G4cout << "++ " << fullCollectionName << " id " << collectionID << G4endl;
           // Store obtained HitsCollection information into data members.
           // And, creates new G4THitsMap for accumulating quantities during RUN.
@@ -130,7 +134,8 @@ void DicomRun::ConstructMFD(const std::vector<G4String>& mfdName)
           fCollID.push_back(collectionID);
           fRunMap.push_back(new G4THitsMap<G4double>(detName, collectionName));
         }
-        else {
+        else
+        {
           G4cout << "** collection " << fullCollectionName << " not found. " << G4endl;
         }
       }
@@ -167,10 +172,12 @@ void DicomRun::RecordEvent(const G4Event* aEvent)
     {
       EvtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(fCollID[i]));
     }
-    else {
+    else
+    {
       G4cout << " Error EvtMap Not Found " << i << G4endl;
     }
-    if (EvtMap) {
+    if (EvtMap)
+    {
       //=== Sum up HitsMap of this event to HitsMap of RUN.===
       *fRunMap[i] += *EvtMap;
       // G4cout << "Summing EvtMap into RunMap at " << i << "..." << G4endl;
@@ -193,7 +200,8 @@ void DicomRun::Merge(const G4Run* aRun)
   size_t ncopies = Copy(fRunMap, localRun->fRunMap);
   // copy function returns the fRunMap size if all data is copied
   // so this loop isn't executed the first time around
-  for (size_t i = ncopies; i < fRunMap.size(); ++i) {
+  for (size_t i = ncopies; i < fRunMap.size(); ++i)
+  {
     *fRunMap[i] += *localRun->fRunMap[i];
   }
   G4Run::Merge(aRun);
@@ -221,8 +229,10 @@ G4THitsMap<G4double>* DicomRun::GetHitsMap(const G4String& fullName) const
   // G4THitsMap<G4double>* hitsmap = 0;
 
   size_t Ncol = fCollName.size();
-  for (size_t i = 0; i < Ncol; ++i) {
-    if (fCollName[i] == fullName) {
+  for (size_t i = 0; i < Ncol; ++i)
+  {
+    if (fCollName[i] == fullName)
+    {
       return fRunMap[i];
       // if(hitsmap) { *hitsmap += *fRunMap[i]; }
       // if(!hitsmap) { hitsmap = fRunMap[i]; }

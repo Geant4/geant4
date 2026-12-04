@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -47,16 +47,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -117,7 +113,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -290,6 +285,32 @@ CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -303,6 +324,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 TeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -315,6 +349,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -347,6 +420,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -539,6 +638,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -799,7 +924,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -812,298 +937,470 @@ Store e- internal conversion data                   1
 Correlated gamma emission flag                      0
 Max 2J for sampling of angular correlations         10
 =======================================================================
-       neutron, kinetic energy (MeV) =      900.501, position (cm) = (-33.6602,-28.201,200),	 weight = 2
-    anti_nu_mu, kinetic energy (MeV) =      35.7369, position (cm) = (-60.802,-12.4978,200),	 weight = 5
-       neutron, kinetic energy (MeV) =      1156.09, position (cm) = (-23.7504,13.9878,200),	 weight = 1
-    anti_nu_mu, kinetic energy (MeV) =      36.4514, position (cm) = (89.1903,-1.02577,200),	 weight = 2
-         gamma, kinetic energy (MeV) =       0.1286, position (cm) = (-78.5944,83.1399,200),	 weight = 1
-            e+, kinetic energy (MeV) =      24.1401, position (cm) = (-20.3059,-31.0195,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.147219, position (cm) = (-20.3064,-31.0069,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      6.02108, position (cm) = (-20.3053,-31.3898,200),	 weight = 1
-         gamma, kinetic energy (MeV) =    0.0465963, position (cm) = (-18.1105,-28.1301,200),	 weight = 1
-            e-, kinetic energy (MeV) =      182.151, position (cm) = (-20.2318,-31.4299,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.147139, position (cm) = (-20.2317,-31.4298,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      8.09462, position (cm) = (-20.2316,-31.4247,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      0.19302, position (cm) = (-18.4098,-29.0665,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.197828, position (cm) = (-19.828,-31.1626,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.785744, position (cm) = (-21.3286,-31.9307,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.124564, position (cm) = (-9.60359,12.0178,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      3.01561, position (cm) = (-0.277639,26.4026,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.202992, position (cm) = (2.73231,5.77143,200),	 weight = 1
-            e-, kinetic energy (MeV) =      12.4224, position (cm) = (-1.13023,24.6439,200),	 weight = 1
-            e-, kinetic energy (MeV) =      5.80495, position (cm) = (-1.1366,24.424,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      27.7591, position (cm) = (-1.70555,24.0291,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      21.8364, position (cm) = (-2.02513,23.8698,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      20.6009, position (cm) = (-1.3332,23.9428,200),	 weight = 1
-         gamma, kinetic energy (MeV) =    0.0833077, position (cm) = (1.3874,30.7317,200),	 weight = 1
-         gamma, kinetic energy (MeV) =    0.0784945, position (cm) = (-0.296911,21.7145,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      25.1884, position (cm) = (-1.74399,24.3076,200),	 weight = 1
-         gamma, kinetic energy (MeV) =       5.5091, position (cm) = (-1.97598,23.3236,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      24.8411, position (cm) = (-3.08342,24.6739,200),	 weight = 1
-            e-, kinetic energy (MeV) =      1.83771, position (cm) = (-3.00116,25.081,200),	 weight = 1
-            e-, kinetic energy (MeV) =      1.68885, position (cm) = (-3.0181,25.1189,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      12.2806, position (cm) = (-3.9499,24.3213,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      6.35678, position (cm) = (40.4844,-23.2206,200),	 weight = 1
-       neutron, kinetic energy (MeV) =      307.941, position (cm) = (21.9577,-23.1075,200),	 weight = 1
-        proton, kinetic energy (MeV) =      233.325, position (cm) = (30.882,-23.0838,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      527.468, position (cm) = (29.6914,-22.095,200),	 weight = 1
-       neutron, kinetic energy (MeV) =      183.321, position (cm) = (-17.1835,-1.41336,200),	 weight = 2
-         gamma, kinetic energy (MeV) =     0.145075, position (cm) = (24.6157,7.06013,200),	 weight = 1
-            e-, kinetic energy (MeV) =      56.6982, position (cm) = (26.9825,2.55838,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      16.0077, position (cm) = (26.9978,2.5678,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      1.92356, position (cm) = (26.9528,2.59782,200),	 weight = 1
-         gamma, kinetic energy (MeV) =       2.4803, position (cm) = (26.9917,2.52195,200),	 weight = 1
-         gamma, kinetic energy (MeV) =    0.0815982, position (cm) = (26.4,3.07572,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.103397, position (cm) = (30.2645,2.99059,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      5.79144, position (cm) = (11.5473,8.14355,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.328246, position (cm) = (3.65574,-3.79339,200),	 weight = 1
-       neutron, kinetic energy (MeV) =      70.6275, position (cm) = (-8.73702,-3.23399,200),	 weight = 2
-         gamma, kinetic energy (MeV) =      7.21802, position (cm) = (-29.7822,-15.8155,200),	 weight = 6
-        proton, kinetic energy (MeV) =      389.663, position (cm) = (-20.5453,-17.4865,200),	 weight = 1
-          nu_e, kinetic energy (MeV) =      35.0116, position (cm) = (17.1877,-44.3732,200),	 weight = 2
-        proton, kinetic energy (MeV) =      765.706, position (cm) = (-77.5418,4.16687,200),	 weight = 1
-        proton, kinetic energy (MeV) =      269.534, position (cm) = (7.85315,-8.34954,200),	 weight = 3
-       neutron, kinetic energy (MeV) =       921.15, position (cm) = (1.44465,-5.32897,200),	 weight = 2
-           pi-, kinetic energy (MeV) =      323.562, position (cm) = (-9.15842,-3.8897,200),	 weight = 6
-         gamma, kinetic energy (MeV) =     0.129412, position (cm) = (-9.15598,0.847555,200),	 weight = 2
-         gamma, kinetic energy (MeV) =      2.63754, position (cm) = (7.35882,-18.1129,200),	 weight = 2
-       neutron, kinetic energy (MeV) =       846.86, position (cm) = (0.388268,-6.8067,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      136.197, position (cm) = (-2.2248,-18.1831,200),	 weight = 2
-         gamma, kinetic energy (MeV) =     0.674193, position (cm) = (5.95433,-8.85627,200),	 weight = 1
-    anti_nu_mu, kinetic energy (MeV) =      37.5888, position (cm) = (43.0189,-5.55562,200),	 weight = 1
-         nu_mu, kinetic energy (MeV) =      29.7919, position (cm) = (-98.0659,-63.9805,200),	 weight = 1
-    anti_nu_mu, kinetic energy (MeV) =      52.2481, position (cm) = (-39.8361,34.7844,200),	 weight = 3
-          nu_e, kinetic energy (MeV) =      39.1113, position (cm) = (-13.1853,95.9713,200),	 weight = 1
-         nu_mu, kinetic energy (MeV) =      29.7919, position (cm) = (-77.1645,-30.4753,200),	 weight = 1
-       neutron, kinetic energy (MeV) =      6.60912, position (cm) = (12.1913,-35.5344,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      55.7032, position (cm) = (-11.5492,15.8488,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.230214, position (cm) = (-26.1941,-14.7335,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.149291, position (cm) = (-5.65199,17.1741,200),	 weight = 1
-          nu_e, kinetic energy (MeV) =      28.9657, position (cm) = (40.284,-16.287,200),	 weight = 3
-       neutron, kinetic energy (MeV) =  1.06009e-05, position (cm) = (-9.09607,-30.4756,200),	 weight = 3
-         gamma, kinetic energy (MeV) =     0.249454, position (cm) = (26.0243,23.0701,200),	 weight = 3
-       neutron, kinetic energy (MeV) =      68.4152, position (cm) = (28.3267,15.2806,200),	 weight = 1
-         gamma, kinetic energy (MeV) =       82.962, position (cm) = (30.0298,-24.7627,200),	 weight = 4
-         gamma, kinetic energy (MeV) =       4.4894, position (cm) = (-36.3413,43.4961,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      187.049, position (cm) = (-3.34352,-6.36636,200),	 weight = 3
-       neutron, kinetic energy (MeV) =      28.2195, position (cm) = (-1.4893,2.23111,200),	 weight = 10
-       neutron, kinetic energy (MeV) =      0.76749, position (cm) = (-0.977832,0.325609,200),	 weight = 5
-         gamma, kinetic energy (MeV) =      1.69458, position (cm) = (4.3485,5.81486,200),	 weight = 5
-        proton, kinetic energy (MeV) =      93.5512, position (cm) = (3.4482,-3.13436,200),	 weight = 5
-           pi-, kinetic energy (MeV) =      111.323, position (cm) = (10.054,5.55991,200),	 weight = 2
-         gamma, kinetic energy (MeV) =    0.0622976, position (cm) = (6.24667,6.48565,200),	 weight = 2
-         gamma, kinetic energy (MeV) =      617.085, position (cm) = (3.60578,4.32657,200),	 weight = 1
-        proton, kinetic energy (MeV) =      1849.11, position (cm) = (6.23053,5.3943,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.174764, position (cm) = (-20.2345,0.301719,200),	 weight = 9
-       neutron, kinetic energy (MeV) =  3.27524e-05, position (cm) = (-26.2662,-2.48718,200),	 weight = 3
-       neutron, kinetic energy (MeV) =      127.337, position (cm) = (-0.757243,-1.07915,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      17.1173, position (cm) = (-11.357,34.4,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      1.95846, position (cm) = (-9.54311,34.1732,200),	 weight = 3
-         gamma, kinetic energy (MeV) =      13.0159, position (cm) = (-11.7197,34.5686,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.757617, position (cm) = (-15.6436,33.5141,200),	 weight = 1
-        proton, kinetic energy (MeV) =      408.296, position (cm) = (57.8268,60.1525,200),	 weight = 4
-    anti_nu_mu, kinetic energy (MeV) =      41.0514, position (cm) = (2.86305,-22.2243,200),	 weight = 2
-         nu_mu, kinetic energy (MeV) =      29.7919, position (cm) = (10.117,37.7082,200),	 weight = 2
-        proton, kinetic energy (MeV) =      282.304, position (cm) = (-32.7738,18.9998,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.814111, position (cm) = (35.6271,-54.1592,200),	 weight = 2
-         gamma, kinetic energy (MeV) =     0.101475, position (cm) = (7.68381,2.07117,200),	 weight = 2
-         gamma, kinetic energy (MeV) =      17.8423, position (cm) = (-0.0886473,17.4419,200),	 weight = 2
-         gamma, kinetic energy (MeV) =     0.948179, position (cm) = (-5.04987,33.1156,200),	 weight = 2
-         gamma, kinetic energy (MeV) =      134.427, position (cm) = (13.8505,19.4439,200),	 weight = 2
-            e+, kinetic energy (MeV) =      75.3688, position (cm) = (19.3586,19.4042,200),	 weight = 2
-         gamma, kinetic energy (MeV) =      3.82448, position (cm) = (19.3587,19.4024,200),	 weight = 2
-         gamma, kinetic energy (MeV) =    0.0417964, position (cm) = (19.3721,19.4057,200),	 weight = 2
-         gamma, kinetic energy (MeV) =       1.6313, position (cm) = (19.3601,19.3805,200),	 weight = 2
-         gamma, kinetic energy (MeV) =     0.211914, position (cm) = (10.174,24.0534,200),	 weight = 2
-         gamma, kinetic energy (MeV) =      1.82166, position (cm) = (19.2423,19.4196,200),	 weight = 2
-         gamma, kinetic energy (MeV) =      39.7509, position (cm) = (18.4873,17.5189,200),	 weight = 2
-         gamma, kinetic energy (MeV) =     0.220283, position (cm) = (16.8096,16.0204,200),	 weight = 2
-         gamma, kinetic energy (MeV) =     0.170272, position (cm) = (14.5006,1.11518,200),	 weight = 2
-         gamma, kinetic energy (MeV) =     0.226016, position (cm) = (17.7541,12.2944,200),	 weight = 2
-         gamma, kinetic energy (MeV) =     0.145644, position (cm) = (10.0601,2.29227,200),	 weight = 2
-         gamma, kinetic energy (MeV) =     0.491058, position (cm) = (19.1922,8.58154,200),	 weight = 2
-         gamma, kinetic energy (MeV) =      0.24037, position (cm) = (15.2847,38.7321,200),	 weight = 6
-         gamma, kinetic energy (MeV) =      53.0788, position (cm) = (0.671139,10.1418,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      6.31133, position (cm) = (45.0318,-7.25602,200),	 weight = 18
-         gamma, kinetic energy (MeV) =      2.70964, position (cm) = (21.5279,2.60579,200),	 weight = 3
-       neutron, kinetic energy (MeV) =      29.8192, position (cm) = (-45.5114,15.9585,200),	 weight = 1
-       neutron, kinetic energy (MeV) =      1.41164, position (cm) = (-38.2476,4.02057,200),	 weight = 2
-         gamma, kinetic energy (MeV) =     0.155452, position (cm) = (-68.7521,18.6322,200),	 weight = 3
-         gamma, kinetic energy (MeV) =     0.133625, position (cm) = (12.8101,-46.5521,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      0.15998, position (cm) = (4.32293,-49.9701,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      12.0727, position (cm) = (5.47311,-30.7664,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.161123, position (cm) = (-13.7244,64.3441,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      11.9326, position (cm) = (32.7796,2.85185,200),	 weight = 1
-         nu_mu, kinetic energy (MeV) =      29.7919, position (cm) = (-16.3558,-26.6947,200),	 weight = 2
-          nu_e, kinetic energy (MeV) =      26.2411, position (cm) = (36.048,-5.283,200),	 weight = 6
-        proton, kinetic energy (MeV) =      1346.52, position (cm) = (18.7659,-12.9838,200),	 weight = 1
-        proton, kinetic energy (MeV) =      6232.04, position (cm) = (-3.65059,0.674278,200),	 weight = 1
-            e-, kinetic energy (MeV) =      2.66389, position (cm) = (-3.5984,0.725933,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.188715, position (cm) = (17.5338,-2.97276,200),	 weight = 3
-           pi+, kinetic energy (MeV) =      630.134, position (cm) = (18.8657,-3.93255,200),	 weight = 2
-         gamma, kinetic energy (MeV) =      8.48952, position (cm) = (15.2651,0.995526,200),	 weight = 2
-         gamma, kinetic energy (MeV) =    0.0723563, position (cm) = (19.3078,4.24359,200),	 weight = 3
-       neutron, kinetic energy (MeV) =      181.461, position (cm) = (16.8213,4.23749,200),	 weight = 1
-       neutron, kinetic energy (MeV) =      416.411, position (cm) = (11.1146,-6.49104,200),	 weight = 2
-        proton, kinetic energy (MeV) =      362.015, position (cm) = (8.50935,-7.6739,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.211942, position (cm) = (-12.2455,24.7806,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      2.66313, position (cm) = (1.33902,-3.58306,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      3.53189, position (cm) = (-14.5689,-2.23949,200),	 weight = 1
-         gamma, kinetic energy (MeV) =       28.488, position (cm) = (-3.22059,-2.7135,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      1.02251, position (cm) = (-3.54921,0.198439,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      2.38454, position (cm) = (-3.00804,-1.11543,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.945314, position (cm) = (-2.55702,-5.21215,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.424496, position (cm) = (-1.93473,0.939906,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      4.47513, position (cm) = (-23.2408,-20.8167,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.166542, position (cm) = (-26.3573,-3.7342,200),	 weight = 1
-            e-, kinetic energy (MeV) =      6.12316, position (cm) = (-13.0788,-7.89561,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      3.62477, position (cm) = (-24.0383,0.261884,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.157448, position (cm) = (21.6168,-12.4557,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.502943, position (cm) = (9.95008,-10.4904,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.510999, position (cm) = (-2.58048,-1.4777,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.162641, position (cm) = (1.47086,-9.01934,200),	 weight = 1
-            e-, kinetic energy (MeV) =      28.2673, position (cm) = (-1.84687,-0.414173,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      0.20096, position (cm) = (-1.87156,-0.418313,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.492092, position (cm) = (-6.20675,5.15602,200),	 weight = 1
-         gamma, kinetic energy (MeV) =    0.0781345, position (cm) = (14.7303,13.2123,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      4.55454, position (cm) = (3.97114,15.541,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.119649, position (cm) = (10.211,-23.0658,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      3.30497, position (cm) = (-10.0959,-14.6782,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.152215, position (cm) = (-7.20915,-19.8616,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      11.0579, position (cm) = (-4.55347,-2.29474,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      1.62624, position (cm) = (-5.81872,10.0281,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      4.99183, position (cm) = (17.2207,0.363111,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      18.9136, position (cm) = (6.95437,9.61673,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      15.8276, position (cm) = (8.59967,7.54039,200),	 weight = 1
-         gamma, kinetic energy (MeV) =       2.2587, position (cm) = (-6.86745,-1.37266,200),	 weight = 1
-         gamma, kinetic energy (MeV) =    0.0942252, position (cm) = (-13.0882,-4.66286,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      1.15479, position (cm) = (5.72406,-5.67853,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.522983, position (cm) = (5.22372,8.60146,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.498613, position (cm) = (-2.02452,1.66197,200),	 weight = 1
-            e-, kinetic energy (MeV) =      1.52777, position (cm) = (1.19285,2.66066,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.282946, position (cm) = (1.18069,2.67404,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.257094, position (cm) = (1.60318,2.69423,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      10.0957, position (cm) = (0.0295582,3.65373,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      28.2553, position (cm) = (-8.4761,-12.7978,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      44.9775, position (cm) = (-7.99157,-16.1847,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.391886, position (cm) = (23.9984,-18.7124,200),	 weight = 1
-         gamma, kinetic energy (MeV) =    0.0814301, position (cm) = (-1.07397,-24.7251,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      1.25343, position (cm) = (-7.37601,42.4622,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.491577, position (cm) = (-3.68709,-11.6573,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.964085, position (cm) = (0.90034,15.1867,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.201232, position (cm) = (-22.8719,-7.24212,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      30.0184, position (cm) = (-6.35948,-10.5885,200),	 weight = 1
-         gamma, kinetic energy (MeV) =    0.0972718, position (cm) = (4.96883,-7.89358,200),	 weight = 1
-         gamma, kinetic energy (MeV) =       1.8792, position (cm) = (2.6793,-6.16846,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.317932, position (cm) = (-3.93529,-5.5826,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      3.90489, position (cm) = (7.66697,-34.4256,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      4.76946, position (cm) = (-0.417962,-12.8618,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.129005, position (cm) = (-3.5173,-14.2814,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      9.58307, position (cm) = (21.4383,-2.23773,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.510999, position (cm) = (-7.15483,-3.74013,200),	 weight = 1
-            e-, kinetic energy (MeV) =      4.48199, position (cm) = (-8.41302,-3.03975,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.249938, position (cm) = (-8.5261,-3.03193,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.144092, position (cm) = (-7.67454,11.5646,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      8.01255, position (cm) = (-19.0035,-3.15339,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.927169, position (cm) = (-6.54829,-2.75417,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.542505, position (cm) = (-10.1654,-5.20406,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      1.58606, position (cm) = (-17.0491,-16.2321,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.236593, position (cm) = (9.2349,3.88352,200),	 weight = 1
-            e-, kinetic energy (MeV) =      1.50084, position (cm) = (2.40589,-0.564894,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      4.94319, position (cm) = (-3.45488,-27.3716,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      7.06311, position (cm) = (-5.64683,7.30592,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      21.5687, position (cm) = (8.99904,-3.88589,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      29.7173, position (cm) = (7.35542,-1.65686,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      4.40993, position (cm) = (-0.0142024,-8.40478,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.115822, position (cm) = (3.2606,-5.35174,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      6.14077, position (cm) = (14.3702,-5.44721,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.123235, position (cm) = (-5.31019,-7.64131,200),	 weight = 1
-         gamma, kinetic energy (MeV) =       4.3738, position (cm) = (-13.5399,-11.2209,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.149294, position (cm) = (-20.727,-2.50757,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.470531, position (cm) = (-3.29461,-8.7582,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.835793, position (cm) = (-23.8329,8.28768,200),	 weight = 1
-         gamma, kinetic energy (MeV) =    0.0692097, position (cm) = (-24.0419,-4.11592,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.698466, position (cm) = (0.365307,-24.7907,200),	 weight = 1
-            e-, kinetic energy (MeV) =      17.5455, position (cm) = (0.406473,-24.7748,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      0.13675, position (cm) = (4.2187,7.23567,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      0.95369, position (cm) = (-11.3887,11.4442,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      20.3572, position (cm) = (-11.1662,-1.75691,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      23.6991, position (cm) = (-3.12303,-2.71254,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      13.3983, position (cm) = (2.9045,-1.93948,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.243536, position (cm) = (-25.4318,29.8408,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      25.0791, position (cm) = (-5.55731,-10.9948,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.159331, position (cm) = (7.56007,0.949128,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      22.7696, position (cm) = (8.71146,-8.2162,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      11.3212, position (cm) = (-1.82654,2.13375,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      2.98707, position (cm) = (0.522103,-1.79201,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      3.20604, position (cm) = (-5.72722,-32.0917,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.192751, position (cm) = (26.3624,-15.2951,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      10.4185, position (cm) = (-12.9727,-6.88155,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.110536, position (cm) = (-1.44772,17.4381,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      9.62822, position (cm) = (17.0061,13.6672,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      20.3952, position (cm) = (6.16911,12.2888,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      30.6794, position (cm) = (7.88488,1.18733,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      14.8258, position (cm) = (3.49535,-0.220239,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      1.53997, position (cm) = (-6.98662,2.22308,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.288383, position (cm) = (-10.362,1.22727,200),	 weight = 1
-         gamma, kinetic energy (MeV) =        12.83, position (cm) = (-7.09685,6.55466,200),	 weight = 1
-            e+, kinetic energy (MeV) =      6.54818, position (cm) = (2.08806,-0.81917,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      2.24408, position (cm) = (2.09646,-0.85726,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      11.7618, position (cm) = (1.80428,-0.687231,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      7.23822, position (cm) = (3.19129,-1.19712,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      2.84574, position (cm) = (-15.568,-12.9748,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      2.00024, position (cm) = (7.65705,0.0949818,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      3.39945, position (cm) = (3.26846,-9.72562,200),	 weight = 1
-            e+, kinetic energy (MeV) =      16.6186, position (cm) = (8.85823,3.5939,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.409104, position (cm) = (8.87809,3.63772,200),	 weight = 1
-            e-, kinetic energy (MeV) =      16.5938, position (cm) = (8.66803,3.22632,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      1.97086, position (cm) = (6.65629,3.53173,200),	 weight = 1
-            e-, kinetic energy (MeV) =     0.936383, position (cm) = (6.8673,3.74172,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.191667, position (cm) = (-0.985566,2.76581,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      6.02453, position (cm) = (3.08102,1.93567,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.113758, position (cm) = (14.0039,3.32133,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      12.3117, position (cm) = (-1.23362,-4.49889,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      15.6414, position (cm) = (1.56185,-0.744642,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      7.83858, position (cm) = (-7.64342,-3.60503,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      1.37454, position (cm) = (-1.72222,15.951,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      3.81931, position (cm) = (15.9186,27.4571,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      14.0419, position (cm) = (17.0048,14.5621,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      2.46311, position (cm) = (-3.65672,11.7916,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      14.9955, position (cm) = (-13.4313,1.45925,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.100306, position (cm) = (8.47968,-5.92718,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      3.78173, position (cm) = (-4.17208,3.98773,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      3.59648, position (cm) = (-7.48142,-0.0821552,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      2.36388, position (cm) = (0.895008,2.03268,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.278829, position (cm) = (0.871259,3.53532,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.403348, position (cm) = (-4.15143,23.4909,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.665247, position (cm) = (-5.49318,19.2531,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      7.28217, position (cm) = (-8.65243,-2.37139,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      3.78042, position (cm) = (-5.17413,-2.97611,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      62.0213, position (cm) = (-1.75494,-2.61817,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      4.13138, position (cm) = (-0.052909,9.62657,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      1.67639, position (cm) = (8.14458,-12.5708,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      32.1411, position (cm) = (-0.534953,1.76279,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.519243, position (cm) = (2.53961,18.0421,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      3.95963, position (cm) = (0.643223,-14.7823,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      1.69072, position (cm) = (-7.797,-18.053,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      34.2541, position (cm) = (-2.30969,0.881819,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.180099, position (cm) = (-16.9338,11.1356,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.220082, position (cm) = (-27.2165,8.20365,200),	 weight = 1
-            e+, kinetic energy (MeV) =      4.97726, position (cm) = (5.87103,-1.74718,200),	 weight = 1
-            e-, kinetic energy (MeV) =      8.75151, position (cm) = (5.82502,-1.76999,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      10.9774, position (cm) = (-2.54255,0.633943,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.186441, position (cm) = (-19.8632,2.47168,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      28.9708, position (cm) = (-2.46355,0.702615,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.246126, position (cm) = (-8.47003,8.74615,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.660987, position (cm) = (13.8943,52.1379,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      2.16277, position (cm) = (7.53252,-0.3757,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      25.5297, position (cm) = (0.0622661,8.06023,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      42.7909, position (cm) = (0.0994153,-3.19488,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      4.01587, position (cm) = (-22.7834,4.1464,200),	 weight = 1
-         gamma, kinetic energy (MeV) =     0.309505, position (cm) = (-1.21699,9.86754,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      0.70473, position (cm) = (1.01726,13.8395,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      59.5706, position (cm) = (1.58854,6.47926,200),	 weight = 1
-         gamma, kinetic energy (MeV) =      3.56405, position (cm) = (1.6697,6.32435,200),	 weight = 1
-         gamma, kinetic energy (MeV) =        3.215, position (cm) = (-0.55744,8.74512,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      14.3104, position (cm) = (18.4928,-20.9905,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.104019, position (cm) = (-5.16031,-45.7862,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      58.9501, position (cm) = (-37.8003,12.971,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      15.8698, position (cm) = (-30.6454,12.3618,200),	 weight = 1
+       neutron, kinetic energy (MeV) =      217.534, position (cm) = (24.541,-11.1682,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.27327, position (cm) = (-61.5583,47.6096,200),	 weight = 2
+           pi-, kinetic energy (MeV) =      1798.08, position (cm) = (-66.8761,18.0363,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.444166, position (cm) = (-62.3725,17.476,200),	 weight = 1
+    anti_nu_mu, kinetic energy (MeV) =      41.8734, position (cm) = (29.3227,25.0321,200),	 weight = 1
+            e+, kinetic energy (MeV) =      12.0081, position (cm) = (3.14068,-34.5199,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.236604, position (cm) = (-9.61735,-30.6077,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.144902, position (cm) = (1.70531,-33.7734,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.379155, position (cm) = (3.14296,-34.4863,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.858692, position (cm) = (3.17555,-34.3964,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      4.80167, position (cm) = (3.07954,-33.8136,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.463198, position (cm) = (3.1169,-33.5454,200),	 weight = 3
+         gamma, kinetic energy (MeV) =    0.0756568, position (cm) = (2.9867,-33.5531,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      7.21004, position (cm) = (3.03165,-33.1064,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.531997, position (cm) = (2.68686,-33.2477,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      0.24805, position (cm) = (2.04719,-32.4046,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      3.36673, position (cm) = (2.40623,-30.6839,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      6.27086, position (cm) = (4.22318,-30.3203,200),	 weight = 3
+         gamma, kinetic energy (MeV) =       1.3609, position (cm) = (3.4282,-28.3087,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      1.98507, position (cm) = (10.3617,-28.2365,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      13.6246, position (cm) = (0.914593,-28.8059,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.284063, position (cm) = (6.24402,-27.4356,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      0.12017, position (cm) = (2.98092,-28.6872,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      16.2028, position (cm) = (4.95233,-29.1183,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.152647, position (cm) = (3.07198,-32.3503,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.121339, position (cm) = (4.6572,-30.1197,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.781734, position (cm) = (2.89996,-33.2357,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      4.12273, position (cm) = (6.07252,-31.7041,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      49.6021, position (cm) = (4.33104,-30.9161,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.837445, position (cm) = (4.13841,-30.8571,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      6.87977, position (cm) = (4.18714,-31.6639,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.147871, position (cm) = (5.52429,-43.8437,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      5.17907, position (cm) = (4.12781,-31.3854,200),	 weight = 3
+            e-, kinetic energy (MeV) =       9.9563, position (cm) = (4.70013,-30.9997,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.719422, position (cm) = (4.49048,-31.5191,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      2.48626, position (cm) = (2.45563,-28.4814,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      1.85873, position (cm) = (12.1264,-38.6818,200),	 weight = 3
+         gamma, kinetic energy (MeV) =     0.126566, position (cm) = (-2.28191,-16.1977,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      5.78204, position (cm) = (2.99508,-32.1433,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      3.59451, position (cm) = (2.41063,-21.3524,200),	 weight = 3
+       neutron, kinetic energy (MeV) =     0.391718, position (cm) = (19.6277,-44.8895,200),	 weight = 3
+       neutron, kinetic energy (MeV) =      6.21715, position (cm) = (37.3543,-69.9851,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      12.7304, position (cm) = (-56.8738,-12.4082,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       0.1143, position (cm) = (-52.165,13.7039,200),	 weight = 1
+            e+, kinetic energy (MeV) =      20.5261, position (cm) = (-56.3671,-18.1302,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.939928, position (cm) = (-56.3941,-18.2016,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       1.2917, position (cm) = (-56.7524,-18.1204,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0579684, position (cm) = (-57.1746,-18.8977,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.545266, position (cm) = (-56.8636,-17.3651,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      10.5253, position (cm) = (-56.023,-16.2111,200),	 weight = 1
+            e-, kinetic energy (MeV) =      63.1734, position (cm) = (-56.1226,-16.3044,200),	 weight = 1
+            e-, kinetic energy (MeV) =     0.297887, position (cm) = (-56.0281,-16.2461,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.564072, position (cm) = (-56.0811,-16.2841,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      9.31558, position (cm) = (-56.3393,-16.5041,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.421599, position (cm) = (-54.1903,-16.6916,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      10.3617, position (cm) = (-54.949,-10.9767,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.55036, position (cm) = (-61.4771,-14.9279,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.15011, position (cm) = (-48.6769,-11.3981,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.156058, position (cm) = (-51.4198,-18.6976,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.96183, position (cm) = (-55.699,-13.3677,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      20.0521, position (cm) = (-53.0636,-14.8318,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      0.28031, position (cm) = (-52.2087,-12.4766,200),	 weight = 1
+        proton, kinetic energy (MeV) =      76.9765, position (cm) = (-30.1119,0.300777,200),	 weight = 2
+        proton, kinetic energy (MeV) =      153.686, position (cm) = (-40.2088,-8.50359,200),	 weight = 2
+        proton, kinetic energy (MeV) =      772.126, position (cm) = (-49.2623,29.406,200),	 weight = 1
+         nu_mu, kinetic energy (MeV) =      235.532, position (cm) = (38.0793,-48.9536,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.111881, position (cm) = (-5.16304,82.1758,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.198778, position (cm) = (-7.99481,78.6749,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.19297, position (cm) = (-5.45228,83.5965,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.102295, position (cm) = (6.62579,76.7223,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       4.8708, position (cm) = (-3.23064,89.5032,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.263031, position (cm) = (0.674731,80.1228,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0769861, position (cm) = (-8.76554,72.3057,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0629471, position (cm) = (-1.22175,84.8268,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      7.75747, position (cm) = (-1.35109,89.671,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.273266, position (cm) = (0.783501,89.8494,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.263006, position (cm) = (4.44729,64.1554,200),	 weight = 1
+       neutron, kinetic energy (MeV) =      585.939, position (cm) = (-60.0864,-12.8539,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      12.5073, position (cm) = (2.94819,5.09209,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      6.31104, position (cm) = (-1.30978,-13.869,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.510999, position (cm) = (5.94315,-44.1715,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.177221, position (cm) = (7.02302,-44.9194,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.156977, position (cm) = (14.6385,-42.2357,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.561374, position (cm) = (38.2315,-31.8849,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      5.19531, position (cm) = (19.1534,-50.3878,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      4.16039, position (cm) = (20.286,-47.9874,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.817889, position (cm) = (-28.4183,-48.0279,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.54513, position (cm) = (10.4532,-47.0252,200),	 weight = 1
+          nu_e, kinetic energy (MeV) =      34.6765, position (cm) = (34.6341,-69.1383,200),	 weight = 1
+       neutron, kinetic energy (MeV) =      180.936, position (cm) = (-28.0666,-21.707,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.626856, position (cm) = (-18.9376,-10.2127,200),	 weight = 2
+         gamma, kinetic energy (MeV) =     0.873687, position (cm) = (5.92183,-26.3921,200),	 weight = 1
+       neutron, kinetic energy (MeV) =  1.21919e-05, position (cm) = (-30.2379,-39.0354,200),	 weight = 1
+           pi-, kinetic energy (MeV) =      1832.16, position (cm) = (17.6007,0.766049,200),	 weight = 4
+         gamma, kinetic energy (MeV) =     0.132024, position (cm) = (15.4126,2.95876,200),	 weight = 4
+         gamma, kinetic energy (MeV) =     0.297222, position (cm) = (20.3757,11.9789,200),	 weight = 1
+        proton, kinetic energy (MeV) =      1945.76, position (cm) = (15.9646,8.29477,200),	 weight = 1
+       neutron, kinetic energy (MeV) =     0.371766, position (cm) = (52.1672,-45.5525,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      18.4953, position (cm) = (-27.3644,-15.3308,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.148778, position (cm) = (-16.9003,-13.4635,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      13.6552, position (cm) = (-13.3744,8.68588,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      108.015, position (cm) = (-6.97513,8.25399,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      15.7739, position (cm) = (-7.66114,7.74897,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      24.1932, position (cm) = (-5.10566,7.25176,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.312072, position (cm) = (-1.98473,-2.25176,200),	 weight = 1
+       neutron, kinetic energy (MeV) =  1.19839e-07, position (cm) = (33.8639,-9.39994,200),	 weight = 3
+           pi+, kinetic energy (MeV) =      49.4533, position (cm) = (-38.7886,-14.6644,200),	 weight = 1
+    anti_nu_mu, kinetic energy (MeV) =      38.8222, position (cm) = (-5.33151,90.1849,200),	 weight = 8
+         gamma, kinetic energy (MeV) =     0.132039, position (cm) = (-14.2763,15.2973,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.92371, position (cm) = (-4.87849,13.5416,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      5.58793, position (cm) = (35.2434,13.7124,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.423588, position (cm) = (33.6511,28.2547,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.72742, position (cm) = (21.7763,28.3547,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.450816, position (cm) = (11.6396,42.3799,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      9.19551, position (cm) = (19.1779,-9.54888,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.92744, position (cm) = (16.4723,-7.56544,200),	 weight = 1
+       neutron, kinetic energy (MeV) =      394.353, position (cm) = (27.9164,32.969,200),	 weight = 2
+       neutron, kinetic energy (MeV) =      92.9979, position (cm) = (-45.3019,12.538,200),	 weight = 12
+          nu_e, kinetic energy (MeV) =      17.3807, position (cm) = (-73.2542,11.0461,200),	 weight = 1
+          nu_e, kinetic energy (MeV) =      18.2128, position (cm) = (-28.7913,95.4653,200),	 weight = 3
+         nu_mu, kinetic energy (MeV) =      29.7919, position (cm) = (-33.5472,-46.5716,200),	 weight = 3
+          nu_e, kinetic energy (MeV) =      38.6845, position (cm) = (-10.5225,14.0609,200),	 weight = 1
+       neutron, kinetic energy (MeV) =      95.3167, position (cm) = (23.4484,-24.3794,200),	 weight = 1
+       neutron, kinetic energy (MeV) =      347.176, position (cm) = (-8.05746,-31.4666,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0581297, position (cm) = (61.1259,-61.6718,200),	 weight = 2
+       neutron, kinetic energy (MeV) =      9.45745, position (cm) = (54.5325,-72.9554,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.466471, position (cm) = (58.5992,-65.5536,200),	 weight = 1
+       neutron, kinetic energy (MeV) =      7.17816, position (cm) = (64.588,-66.3374,200),	 weight = 1
+        proton, kinetic energy (MeV) =      130.191, position (cm) = (64.9074,-64.6095,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.504128, position (cm) = (17.9946,7.76463,200),	 weight = 2
+            e-, kinetic energy (MeV) =      4.60448, position (cm) = (16.4832,9.57853,200),	 weight = 2
+         gamma, kinetic energy (MeV) =     0.333853, position (cm) = (16.4985,9.57303,200),	 weight = 2
+         gamma, kinetic energy (MeV) =     0.285632, position (cm) = (18.6325,9.6907,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      1.31835, position (cm) = (18.2639,9.84652,200),	 weight = 2
+         gamma, kinetic energy (MeV) =     0.775337, position (cm) = (20.9321,11.4479,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      2.39132, position (cm) = (17.3344,13.3015,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      1.09292, position (cm) = (16.6723,12.6069,200),	 weight = 2
+         gamma, kinetic energy (MeV) =     0.275335, position (cm) = (20.9494,7.26681,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      0.29573, position (cm) = (3.59474,5.65868,200),	 weight = 2
+         gamma, kinetic energy (MeV) =    0.0777226, position (cm) = (17.9938,3.09014,200),	 weight = 2
+         gamma, kinetic energy (MeV) =     0.913038, position (cm) = (17.0075,12.8751,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      1.32523, position (cm) = (1.7607,19.0709,200),	 weight = 6
+         gamma, kinetic energy (MeV) =     0.140884, position (cm) = (13.1564,14.2076,200),	 weight = 2
+         gamma, kinetic energy (MeV) =    0.0963782, position (cm) = (22.5519,6.93045,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      0.36261, position (cm) = (22.6978,15.7002,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      9.18631, position (cm) = (20.2241,11.7592,200),	 weight = 2
+         gamma, kinetic energy (MeV) =        3.167, position (cm) = (17.5254,11.5291,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      132.604, position (cm) = (20.2136,10.8474,200),	 weight = 2
+         gamma, kinetic energy (MeV) =     0.151575, position (cm) = (27.736,1.37195,200),	 weight = 2
+         gamma, kinetic energy (MeV) =     0.169115, position (cm) = (22.9139,11.6883,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      20.4456, position (cm) = (18.8589,12.7028,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      6.60839, position (cm) = (19.2889,12.3927,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      1.50915, position (cm) = (19.5506,12.6829,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      1.66622, position (cm) = (20.01,11.508,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      1.01326, position (cm) = (16.4566,14.0603,200),	 weight = 2
+         gamma, kinetic energy (MeV) =     0.571873, position (cm) = (21.5853,17.0157,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      4.11901, position (cm) = (14.7228,10.1661,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      0.78701, position (cm) = (19.1399,12.0513,200),	 weight = 2
+            e+, kinetic energy (MeV) =      5.57336, position (cm) = (18.9261,10.5535,200),	 weight = 2
+         gamma, kinetic energy (MeV) =     0.341456, position (cm) = (18.9263,10.5535,200),	 weight = 2
+            e-, kinetic energy (MeV) =      26.1499, position (cm) = (18.9129,10.5567,200),	 weight = 2
+         gamma, kinetic energy (MeV) =     0.483699, position (cm) = (22.3082,9.75818,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      22.7145, position (cm) = (20.2686,10.5087,200),	 weight = 2
+         gamma, kinetic energy (MeV) =     0.509999, position (cm) = (31.4073,15.9626,200),	 weight = 2
+       neutron, kinetic energy (MeV) =      1223.88, position (cm) = (-30.2472,1.00118,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.880076, position (cm) = (6.99388,10.5762,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      17.1559, position (cm) = (15.6974,17.9227,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.08716, position (cm) = (25.1973,23.221,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0916727, position (cm) = (30.3666,29.1255,200),	 weight = 2
+         gamma, kinetic energy (MeV) =    0.0674237, position (cm) = (11.3096,15.9048,200),	 weight = 2
+         gamma, kinetic energy (MeV) =      0.59977, position (cm) = (24.9091,27.9017,200),	 weight = 2
+         gamma, kinetic energy (MeV) =     0.390792, position (cm) = (-49.862,10.9483,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      5.82703, position (cm) = (-53.3518,5.38786,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.924308, position (cm) = (-34.9948,20.463,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.142361, position (cm) = (-47.2496,9.92198,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.38244, position (cm) = (-46.6234,6.47855,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.510999, position (cm) = (-44.8615,10.6599,200),	 weight = 1
+            e-, kinetic energy (MeV) =      1.63628, position (cm) = (-50.7736,7.58375,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0662751, position (cm) = (-46.7758,3.90401,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.30124, position (cm) = (-47.8943,9.2806,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.06024, position (cm) = (-44.4939,25.8212,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       20.667, position (cm) = (-40.4896,11.1687,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      0.28392, position (cm) = (-40.1369,13.657,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      8.43396, position (cm) = (-47.9492,11.811,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.165453, position (cm) = (-48.4609,13.0372,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      5.22961, position (cm) = (-47.4528,13.1019,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.985194, position (cm) = (-45.0019,14.4919,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       12.012, position (cm) = (-31.4773,1.33627,200),	 weight = 3
+       neutron, kinetic energy (MeV) =      144.728, position (cm) = (-23.7997,1.08502,200),	 weight = 6
+         gamma, kinetic energy (MeV) =     0.467767, position (cm) = (-74.0409,23.0004,200),	 weight = 6
+       neutron, kinetic energy (MeV) =      15.0674, position (cm) = (-74.1944,24.3597,200),	 weight = 3
+       neutron, kinetic energy (MeV) =      271.571, position (cm) = (-65.3811,-7.86038,200),	 weight = 1
+       neutron, kinetic energy (MeV) =      2.13104, position (cm) = (39.4259,-20.4956,200),	 weight = 5
+        proton, kinetic energy (MeV) =      575.401, position (cm) = (41.8911,-14.2018,200),	 weight = 1
+       neutron, kinetic energy (MeV) =      141.524, position (cm) = (-16.9826,47.0403,200),	 weight = 2
+        proton, kinetic energy (MeV) =      1370.09, position (cm) = (-34.2043,33.5803,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0985814, position (cm) = (27.8432,-7.64456,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.02887, position (cm) = (14.6887,-16.0591,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      12.5204, position (cm) = (3.15145,3.58809,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0793387, position (cm) = (-11.1205,17.9204,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      6.18107, position (cm) = (-3.87279,3.40946,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      0.20028, position (cm) = (-16.3668,34.7037,200),	 weight = 1
+            e+, kinetic energy (MeV) =      39.5686, position (cm) = (0.513524,-1.01515,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0925759, position (cm) = (0.516346,-1.01322,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0727803, position (cm) = (0.531312,-1.00867,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.449778, position (cm) = (0.501542,-0.957529,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      21.4625, position (cm) = (0.511389,-1.07661,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.47383, position (cm) = (0.425224,-1.06531,200),	 weight = 1
+            e-, kinetic energy (MeV) =      33.9068, position (cm) = (0.765367,-1.12814,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.23838, position (cm) = (0.775383,-1.08751,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      7.08777, position (cm) = (-11.1097,16.0084,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      6.84684, position (cm) = (3.9887,15.0509,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.158195, position (cm) = (-19.3642,1.634,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      34.1076, position (cm) = (3.22569,6.2555,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      6.38442, position (cm) = (5.67818,0.0313981,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      11.3385, position (cm) = (17.5564,10.4606,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      12.2106, position (cm) = (3.052,-4.90464,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.433442, position (cm) = (3.44512,-7.6662,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      10.7277, position (cm) = (9.59371,-0.406003,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      0.74325, position (cm) = (-13.8034,-7.18338,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.73163, position (cm) = (-17.6655,5.16907,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.20734, position (cm) = (-9.42184,10.198,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      12.7479, position (cm) = (4.49834,14.163,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.510999, position (cm) = (-5.4074,1.83836,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      25.4178, position (cm) = (6.45596,1.90483,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.488131, position (cm) = (23.944,-4.54771,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      4.38206, position (cm) = (29.8721,-4.08904,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.218311, position (cm) = (-6.29451,-7.73409,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      7.24882, position (cm) = (24.8321,21.6953,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      23.2625, position (cm) = (-7.89009,-9.93608,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.153403, position (cm) = (2.18588,5.66616,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.120743, position (cm) = (0.283848,2.17291,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.411912, position (cm) = (-3.16699,-0.79459,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.120301, position (cm) = (-0.146571,1.23792,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.88022, position (cm) = (-8.2511,34.4973,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.04294, position (cm) = (-19.6198,17.5367,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.14866, position (cm) = (-17.6024,3.81577,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.168056, position (cm) = (-21.3245,13.278,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.510999, position (cm) = (-21.6421,4.59989,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      5.16893, position (cm) = (32.993,22.0267,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      31.0914, position (cm) = (-2.24291,3.66222,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.935354, position (cm) = (13.4706,0.0909835,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.282338, position (cm) = (13.2912,-0.123847,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.105849, position (cm) = (33.47,-5.16752,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0836721, position (cm) = (4.70985,-6.72656,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      4.02375, position (cm) = (-87.1224,66.6694,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      5.89979, position (cm) = (-63.1038,44.0467,200),	 weight = 1
+         gamma, kinetic energy (MeV) =        6.694, position (cm) = (-16.0665,-7.40877,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.44683, position (cm) = (-0.036563,-1.23929,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.46271, position (cm) = (23.6806,40.168,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       4.8741, position (cm) = (-17.4926,-17.129,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.50572, position (cm) = (12.5459,20.2805,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      5.58027, position (cm) = (-7.63363,-19.5382,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0744745, position (cm) = (-17.6978,-4.63835,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.181617, position (cm) = (-3.22342,-10.5593,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      9.21296, position (cm) = (-4.39099,1.29369,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      9.72932, position (cm) = (-5.49831,-1.68179,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      64.2864, position (cm) = (2.29189,-2.24972,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      4.04167, position (cm) = (-1.8313,5.58769,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      4.00481, position (cm) = (-0.828782,-10.6256,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.362522, position (cm) = (-8.54583,-28.67,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      4.73379, position (cm) = (-13.4753,-18.8135,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      115.801, position (cm) = (1.39213,-2.412,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.218152, position (cm) = (8.03549,-8.74882,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.342247, position (cm) = (5.90529,6.53703,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.819666, position (cm) = (0.676617,10.633,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      6.05363, position (cm) = (6.19428,12.0035,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.06923, position (cm) = (7.80584,-30.2374,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.32611, position (cm) = (-5.50661,-13.2444,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      0.27555, position (cm) = (-6.2585,-25.1974,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.411938, position (cm) = (8.4515,33.0348,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      32.1723, position (cm) = (-17.1459,-18.2417,200),	 weight = 1
+            e-, kinetic energy (MeV) =      1.49539, position (cm) = (-28.492,-27.3805,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.80508, position (cm) = (0.909906,3.36891,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.55576, position (cm) = (-17.0343,-3.8983,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.61773, position (cm) = (-6.84941,-2.29326,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      0.10539, position (cm) = (13.4649,-8.62086,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.12765, position (cm) = (-8.12672,2.4503,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0826095, position (cm) = (6.99017,-3.42062,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.29256, position (cm) = (-0.89749,-0.757365,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.08279, position (cm) = (-1.25566,-0.729889,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      19.8234, position (cm) = (-1.47976,0.413699,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0646585, position (cm) = (-4.02139,-14.0606,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.128081, position (cm) = (-7.82503,28.2434,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.145855, position (cm) = (-9.27845,0.850965,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.650852, position (cm) = (-0.00896224,-0.412489,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       21.123, position (cm) = (-4.43342,-10.3377,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.887496, position (cm) = (3.78248,-8.78501,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      5.11366, position (cm) = (-25.4427,-13.8058,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.64973, position (cm) = (28.6971,-29.9268,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.320111, position (cm) = (13.7863,-3.12703,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      13.7266, position (cm) = (-0.746132,-0.579131,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0576708, position (cm) = (4.37731,-10.6266,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      8.90679, position (cm) = (14.1196,-18.7848,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      7.30954, position (cm) = (-4.47469,-1.45667,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.412564, position (cm) = (43.1946,-20.4914,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.09647, position (cm) = (25.687,-19.1342,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      10.3669, position (cm) = (-0.173922,-3.43403,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      80.4464, position (cm) = (2.97734,-7.47867,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      17.2956, position (cm) = (2.06724,-3.69923,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.49428, position (cm) = (-2.93159,-16.2704,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.454378, position (cm) = (15.0346,-4.25365,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0533919, position (cm) = (-26.576,8.72553,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      6.46885, position (cm) = (-4.833,0.400829,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      4.77861, position (cm) = (-2.96015,0.889807,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0448005, position (cm) = (-3.54537,0.314752,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.216119, position (cm) = (-3.61374,0.13086,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.919018, position (cm) = (-0.0370443,-28.9583,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      135.371, position (cm) = (1.10713,-0.323669,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       4.3627, position (cm) = (6.31349,-4.13874,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.82492, position (cm) = (-2.59345,4.33882,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.184034, position (cm) = (-7.53473,-0.889373,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      16.3373, position (cm) = (-8.44119,-10.0833,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.192962, position (cm) = (3.98175,9.78291,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.191197, position (cm) = (0.598951,10.5466,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.19534, position (cm) = (7.18243,7.38199,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      0.28775, position (cm) = (5.41043,1.74031,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.128237, position (cm) = (-3.08844,5.32692,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.85849, position (cm) = (-1.3605,10.2614,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.56836, position (cm) = (-11.0899,12.1273,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      33.2547, position (cm) = (2.78828,10.018,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      4.23428, position (cm) = (8.96545,-8.51802,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.69827, position (cm) = (1.91655,-5.5962,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.136048, position (cm) = (14.3626,-0.0775886,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.45691, position (cm) = (-4.0055,4.3173,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      12.9665, position (cm) = (7.14136,3.761,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0616758, position (cm) = (11.407,-6.59951,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      39.6802, position (cm) = (0.551138,-2.33115,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       8.3562, position (cm) = (4.1152,-7.23387,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      130.142, position (cm) = (0.345713,-1.18096,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      26.2314, position (cm) = (0.247941,-1.58612,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      4.48374, position (cm) = (-2.61121,0.72318,200),	 weight = 3
+         gamma, kinetic energy (MeV) =      1.28855, position (cm) = (-16.0267,-10.8909,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.10758, position (cm) = (0.345824,12.2865,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.28951, position (cm) = (-1.28023,0.538979,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0667718, position (cm) = (26.6291,-30.3171,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.141971, position (cm) = (5.80586,-25.5154,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0620495, position (cm) = (27.1132,-25.1813,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      6.62478, position (cm) = (3.5034,6.26956,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      65.8611, position (cm) = (0.546855,0.397061,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.79301, position (cm) = (7.68142,0.131376,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.08995, position (cm) = (3.47352,-7.25494,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.189303, position (cm) = (3.54519,-8.18613,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      6.11613, position (cm) = (0.991424,-7.55543,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      77.2886, position (cm) = (1.74838,-7.8819,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       2.0323, position (cm) = (-3.33911,-1.2953,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      9.29861, position (cm) = (0.207051,-2.96072,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.121932, position (cm) = (-1.72431,5.01167,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.840748, position (cm) = (-1.57918,-3.42051,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      0.21149, position (cm) = (-13.8961,-15.8031,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      9.17586, position (cm) = (-3.28088,-0.333902,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.180195, position (cm) = (-14.9302,-5.23537,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      6.61635, position (cm) = (2.54298,-1.09605,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.720754, position (cm) = (7.90085,11.3211,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.157774, position (cm) = (19.7217,-5.77237,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      0.15958, position (cm) = (0.911103,1.72022,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.159326, position (cm) = (1.12255,5.71461,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      25.9721, position (cm) = (-4.69525,0.837152,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.120489, position (cm) = (-23.0341,-16.258,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       11.657, position (cm) = (-4.49964,-6.03685,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.10325, position (cm) = (32.9031,-9.97321,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0822479, position (cm) = (3.5242,-11.5534,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      5.81473, position (cm) = (-11.5317,0.36679,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.97791, position (cm) = (-12.1335,0.117372,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.121272, position (cm) = (-11.2997,5.17736,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      48.3856, position (cm) = (-3.97137,-1.06542,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.17492, position (cm) = (-8.93071,3.15419,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0925424, position (cm) = (-5.93278,-6.15402,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.60889, position (cm) = (-9.57616,-1.45432,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      26.8805, position (cm) = (-5.34897,-3.35239,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      5.79378, position (cm) = (-2.79833,-1.6771,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      10.3443, position (cm) = (-7.73382,3.56995,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       2.0693, position (cm) = (-4.23843,-13.9938,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       3.5828, position (cm) = (-7.79423,-2.3664,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      0.10955, position (cm) = (9.48131,-0.219956,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.02675, position (cm) = (11.2606,-1.59226,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.304965, position (cm) = (6.84692,-5.66399,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.68263, position (cm) = (1.81928,-0.689555,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.603603, position (cm) = (22.1635,8.09245,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      6.04904, position (cm) = (15.2874,-4.60346,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.375233, position (cm) = (11.4572,3.58193,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.510999, position (cm) = (-2.6092,1.30814,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      58.5404, position (cm) = (-0.258412,-1.21728,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.67983, position (cm) = (-8.69814,-0.179412,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.30833, position (cm) = (9.94657,22.2573,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.40132, position (cm) = (-0.318553,-0.288213,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.306685, position (cm) = (-1.46183,1.9292,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.247886, position (cm) = (-3.39629,-0.343704,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      5.90273, position (cm) = (-4.44478,-8.17106,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.364492, position (cm) = (7.99687,0.0113129,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0720026, position (cm) = (12.9796,-7.23379,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      0.59582, position (cm) = (-0.222059,1.53256,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      3.89179, position (cm) = (2.83941,-2.56247,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.00531, position (cm) = (4.02574,0.386505,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       6.8252, position (cm) = (5.58758,-1.5365,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      20.5702, position (cm) = (4.92629,-0.322268,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      9.47629, position (cm) = (0.951033,-5.42014,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      13.6022, position (cm) = (-0.306399,-2.22033,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.161831, position (cm) = (-8.41672,8.89226,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.75937, position (cm) = (2.49297,15.6878,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.10847, position (cm) = (-5.10836,2.1908,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.83712, position (cm) = (0.443209,3.60025,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.510999, position (cm) = (0.595013,1.1643,200),	 weight = 1
+            e-, kinetic energy (MeV) =      15.8323, position (cm) = (0.0165848,1.36812,200),	 weight = 1
+         gamma, kinetic energy (MeV) =       11.022, position (cm) = (7.6456,-4.64727,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      7.68467, position (cm) = (-7.46395,-4.09091,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      0.76714, position (cm) = (28.3513,7.42078,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      17.9913, position (cm) = (-2.48001,0.513059,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      45.3292, position (cm) = (-16.1735,24.2282,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      8.70192, position (cm) = (-17.5326,22.0497,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      8.49672, position (cm) = (0.412477,-10.7833,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0531039, position (cm) = (14.0722,11.7983,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.34234, position (cm) = (14.9811,12.0296,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      4.31813, position (cm) = (-31.5441,8.9452,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      0.24132, position (cm) = (-11.269,-6.83286,200),	 weight = 1
+            e-, kinetic energy (MeV) =      6.07722, position (cm) = (-8.93702,-5.32978,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.36557, position (cm) = (-8.88097,-5.2581,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.634329, position (cm) = (-3.42893,-8.29882,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.225262, position (cm) = (12.3525,0.388366,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      9.61553, position (cm) = (-4.44254,-0.61897,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      6.46722, position (cm) = (-8.40712,2.58208,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      14.3335, position (cm) = (12.6773,-9.08216,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.121069, position (cm) = (-28.4839,26.1801,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      5.38596, position (cm) = (5.63836,-0.722472,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.51637, position (cm) = (9.46597,-0.0150122,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.02647, position (cm) = (0.230077,5.69538,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.40241, position (cm) = (2.36457,7.00778,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.191631, position (cm) = (-2.11809,15.1781,200),	 weight = 1
+            e-, kinetic energy (MeV) =     0.194855, position (cm) = (-1.44875,11.8103,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      1.86323, position (cm) = (2.33008,3.036,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.510999, position (cm) = (-4.16877,5.27835,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.217519, position (cm) = (-4.46231,8.40651,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.111559, position (cm) = (-4.24722,6.82991,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      4.34308, position (cm) = (-13.9789,1.45095,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      20.9875, position (cm) = (18.1412,-3.00141,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.67291, position (cm) = (42.1663,-9.30274,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.189596, position (cm) = (-10.3694,-5.33918,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.851093, position (cm) = (-1.16544,7.17046,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      48.7027, position (cm) = (0.284728,3.18228,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      7.31506, position (cm) = (5.62704,-4.28003,200),	 weight = 1
+         gamma, kinetic energy (MeV) =    0.0960452, position (cm) = (-10.8646,19.7011,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.102228, position (cm) = (-4.57325,-3.32451,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      10.5261, position (cm) = (-3.25346,-5.3879,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.51953, position (cm) = (-4.78767,7.43197,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      18.1063, position (cm) = (-0.298227,-0.496051,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.510999, position (cm) = (1.38762,-0.504104,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.245483, position (cm) = (0.139642,-0.290655,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      2.16291, position (cm) = (1.98334,-0.0583208,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.102478, position (cm) = (0.378931,-1.3613,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.383121, position (cm) = (2.1248,0.448778,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.317227, position (cm) = (1.21085,0.11902,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      7.24393, position (cm) = (0.955254,-0.154558,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.246703, position (cm) = (-0.471618,0.820627,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.394724, position (cm) = (0.979378,-0.399143,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      49.7838, position (cm) = (-6.34862,4.56955,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      4.37989, position (cm) = (-21.278,-18.2958,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.611068, position (cm) = (4.82864,-9.1021,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      48.0332, position (cm) = (0.947484,14.9436,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.292332, position (cm) = (-22.3199,-3.08988,200),	 weight = 1
+         gamma, kinetic energy (MeV) =     0.114991, position (cm) = (-19.619,17.4817,200),	 weight = 1
+         gamma, kinetic energy (MeV) =      4.46657, position (cm) = (1.77407,4.16477,200),	 weight = 1
 Graphics systems deleted.
 Visualization Manager deleting...

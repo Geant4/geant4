@@ -26,8 +26,8 @@
 /// \file Histo.hh
 /// \brief Definition of the Histo class
 
-#ifndef Histo_h
-#define Histo_h 1
+#ifndef HISTO_H
+#define HISTO_H
 
 //---------------------------------------------------------------------------
 //

@@ -26,8 +26,8 @@
 /// \file LXeTrajectory.hh
 /// \brief Definition of the LXeTrajectory class
 
-#ifndef LXeTrajectory_h
-#define LXeTrajectory_h 1
+#ifndef LXETRAJECTORY_H
+#define LXETRAJECTORY_H
 
 #include "G4Allocator.hh"
 #include "G4Track.hh"

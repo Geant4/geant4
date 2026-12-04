@@ -27,21 +27,18 @@
 // Authors (since 2007): S. Guatelli,University of Wollongong, Australia
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
-#ifndef G4VBodyFactory_h
-#define G4VBodyFactory_h 1
+#ifndef G4VBODYFACTORY_H
+#define G4VBODYFACTORY_H
 
 #include "G4VPhysicalVolume.hh"
 class G4VPhysicalVolume;
 class G4VBodyFactory
 {
-public:
-
-  G4VBodyFactory();
-  virtual ~G4VBodyFactory();
-  virtual G4VPhysicalVolume* CreateOrgan(const G4String& idFile, 
-					 G4VPhysicalVolume* motherVolume,  
-					 const G4String& colour, 
-					 G4bool solidFrame,
-					 G4bool sensitivity)=0;
+  public:
+    G4VBodyFactory();
+    virtual ~G4VBodyFactory();
+    virtual G4VPhysicalVolume* CreateOrgan(const G4String& idFile, G4VPhysicalVolume* motherVolume,
+                                           const G4String& colour, G4bool solidFrame,
+                                           G4bool sensitivity) = 0;
 };
 #endif

@@ -85,10 +85,12 @@ void RunAction::EndOfRunAction(const G4Run* run)
   bool sequential =
     (G4RunManager::GetRunManager()->GetRunManagerType() == G4RunManager::sequentialRM);
 
-  if (isMaster && sequential == false) {
+  if (isMaster && sequential == false)
+  {
     EndMaster(run);
   }
-  else {
+  else
+  {
     EndWorker(run);
   }
 }
@@ -97,7 +99,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
 
 void RunAction::BeginMaster(const G4Run* run)
 {
-  if (fDebug) {
+  if (fDebug)
+  {
     bool sequential =
       (G4RunManager::GetRunManager()->GetRunManagerType() == G4RunManager::sequentialRM);
     G4cout << "===================================" << G4endl;
@@ -111,7 +114,8 @@ void RunAction::BeginMaster(const G4Run* run)
 
 void RunAction::BeginWorker(const G4Run* run)
 {
-  if (fDebug) {
+  if (fDebug)
+  {
     G4cout << "===================================" << G4endl;
     G4cout << "================ RunAction::BeginWorker" << G4endl;
     PrintRunInfo(run);
@@ -130,13 +134,16 @@ void RunAction::EndMaster(const G4Run*) {}
 
 void RunAction::EndWorker(const G4Run* run)
 {
-  if (fDebug) {
+  if (fDebug)
+  {
     PrintRunInfo(run);
   }
 
   G4int nofEvents = run->GetNumberOfEvent();
-  if (nofEvents == 0) {
-    if (fDebug) {
+  if (nofEvents == 0)
+  {
+    if (fDebug)
+    {
       G4cout << "================ NO EVENTS TREATED IN THIS RUN ==> Exit" << G4endl;
     }
     return;
@@ -185,10 +192,12 @@ void RunAction::CreateNtuple()
 
   // Open an output file
   G4String fileName;
-  if (command->GetOption().empty() == false) {
+  if (command->GetOption().empty() == false)
+  {
     fileName = command->GetOption();
   }
-  else {
+  else
+  {
     fileName = "wholeNuclearDNA";
     //   fileName = command->GetDefaultOption(); // should work as well
   }

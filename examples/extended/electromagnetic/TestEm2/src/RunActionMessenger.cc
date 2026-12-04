@@ -67,11 +67,13 @@ RunActionMessenger::~RunActionMessenger()
 
 void RunActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fAccCmd) {
+  if (command == fAccCmd)
+  {
     fRun->SetEdepAndRMS(fAccCmd->GetNew3VectorValue(newValue));
   }
 
-  if (command == fVerbCmd) {
+  if (command == fVerbCmd)
+  {
     fRun->SetVerbose(fVerbCmd->GetNewIntValue(newValue));
   }
 }

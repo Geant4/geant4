@@ -158,7 +158,7 @@
     <auxiliary auxtype="SensDet" auxvalue="logDummyEntranceSD"/>
   </volume>
 
-  <volume name="logDummyExit"> 
+  <volume name="logDummyExit">
     <materialref ref="galactic_vacuum"/>
     <solidref ref="dummyExit"/>
     <auxiliary auxtype="SensDet" auxvalue="logDummyExitSD"/>

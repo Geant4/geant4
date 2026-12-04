@@ -25,32 +25,31 @@
 //
 // Authors: Susanna Guatelli and Francesco Romano
 // susanna@uow.edu.au, francesco.romano@ct.infn.it
-// 
+//
 
 #include "RunAction.hh"
+
 #include "AnalysisManager.hh"
+
+#include "G4Run.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4UnitsTable.hh"
 #include "G4ios.hh"
-#include "G4Run.hh"
 
 #ifdef ANALYSIS_USE
 RunAction::RunAction(AnalysisManager* analysis, DetectorMessenger* detector)
-{ 
-
+{
   analysisMan = analysis;
   detectorMess = detector;
-
 }
 #else
 RunAction::RunAction(DetectorMessenger* detector)
 {
-   detectorMess = detector;
+  detectorMess = detector;
 }
 #endif
 
-RunAction::~RunAction()
-{ }
+RunAction::~RunAction() {}
 
 void RunAction::BeginOfRunAction(const G4Run* aRun)
 {
@@ -59,29 +58,32 @@ void RunAction::BeginOfRunAction(const G4Run* aRun)
 
 #ifdef ANALYSIS_USE
   G4bool additionalOutput;
-  G4String detectorType = detectorMess -> GetDetectorType();
-  if( detectorType == "DiamondTelescope" ) additionalOutput = true;
-  else additionalOutput = false;
-  
+  G4String detectorType = detectorMess->GetDetectorType();
+  if (detectorType == "DiamondTelescope")
+    additionalOutput = true;
+  else
+    additionalOutput = false;
+
   // Create ROOT file, histograms and ntuple
-  analysisMan -> book(additionalOutput);
+  analysisMan->book(additionalOutput);
 #else
   G4cout << "Output to file disabled: no file will be generated. "
-  << "To enable it, re-run cmake with the -DWITH_ANALYSIS_USE=ON flag." << G4endl;
+         << "To enable it, re-run cmake with the -DWITH_ANALYSIS_USE=ON flag." << G4endl;
 #endif
-  
+
   // check if there are pending changes in the geometry
-  if( detectorMess -> AreTherePendingChanges() )
+  if (detectorMess->AreTherePendingChanges())
   {
-    G4cout << "WARNING: pending changes to the geometry found during BeginOfRunAction. " 
-    << "These will be ignored during the current run. "
-    << "Use /geometrySetup/applyChanges if you want to apply them in your next run." << G4endl;
+    G4cout << "WARNING: pending changes to the geometry found during BeginOfRunAction. "
+           << "These will be ignored during the current run. "
+           << "Use /geometrySetup/applyChanges if you want to apply them in your next run."
+           << G4endl;
   }
-  
+
   // print the current geometry setup
   G4cout << "Simulating the " << detectorMess->GetDetectorType() << " detector "
-  << "with dimensions: " << detectorMess->GetDetectorSizeWidth()/um << " um width, "
-  << detectorMess->GetDetectorSizeThickness()/um << " um thickness." << G4endl;
+         << "with dimensions: " << detectorMess->GetDetectorSizeWidth() / um << " um width, "
+         << detectorMess->GetDetectorSizeThickness() / um << " um thickness." << G4endl;
 }
 
 void RunAction::EndOfRunAction(const G4Run* aRun)
@@ -89,8 +91,7 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   G4cout << "Number of events = " << aRun->GetNumberOfEvent() << G4endl;
 
 #ifdef ANALYSIS_USE
-// Close the output ROOT file with the results
-   analysisMan -> finish(); 
+  // Close the output ROOT file with the results
+  analysisMan->finish();
 #endif
 }
-

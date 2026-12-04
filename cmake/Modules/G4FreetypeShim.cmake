@@ -34,4 +34,3 @@ if(Freetype_FOUND)
     endif()
   endif()
 endif()
-

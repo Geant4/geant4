@@ -52,7 +52,7 @@ List of fixes included in this public patch since the public release 9.6:
         Use safer expression in SampleCosineTheta() to avoid numerical problems.
         Extended initialisation at StartTracking() method: class members are
         reset to default values to avoid rare cases of non-reproducibility.
-      o G4UrbanMscModel96: optimised tuning of Urban model.       
+      o G4UrbanMscModel96: optimised tuning of Urban model.
     + Utils:
       o G4VMultipleScattering, G4VMscModel: fixed signature of method
         SampleScattering(). Use momentum direction from PostStepPoint instead
@@ -81,7 +81,7 @@ List of fixes included in this public patch since the public release 9.6:
     + models/coherent_elastic:
       o Fixed conditional statement depending on uninitialised variable.
     + models/de_excitation:
-      o Fix in G4ExcitationHandler: if FermiBreakUp returns unchanged 
+      o Fix in G4ExcitationHandler: if FermiBreakUp returns unchanged
         fragment then the fragment is decayed by Evaporation instead of
         PhotonEvaporation to avoid production of non-physical isotopes
         like 4H.
@@ -115,7 +115,7 @@ List of fixes included in this public patch since the public release 9.6:
   o Physics Lists:
     -------------
     + G4EmStandardPhysics_option4: substituted new low-energy Compton
-      model by old LivermoreCompton model to avoid numerical problems 
+      model by old LivermoreCompton model to avoid numerical problems
       in high statistic runs.
 
   o Tracking:
@@ -136,7 +136,7 @@ List of fixes included in this public patch since the public release 9.6:
     + extended/electromagnetic/TestEm7:
       o G4ScreenedNuclearRecoil: define type and sub-type of process;
         removed inlusion of obsolete header
-      o PhysListEmStandardNR: use standard electron ionisation instead 
+      o PhysListEmStandardNR: use standard electron ionisation instead
         of Penelope, use multiple scattering for ions above 100 MeV/u.
       o PhysListEmStandard: use SetEmModel() method.
       o RunAction: delete analysis manager and all histograms at the end of run.
@@ -148,7 +148,7 @@ List of fixes included in this public patch since the public release 9.6:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 9.6.
   o  Technical notes distributed for release 9.6 are also applicable and

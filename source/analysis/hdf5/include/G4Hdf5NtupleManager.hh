@@ -35,7 +35,7 @@
 #include "G4TNtupleManager.hh"
 #include "globals.hh"
 
-#include "toolx/hdf5/ntuple"
+#include "toolx/hdf5/ntuple.hh"
 
 #include <memory>
 #include <utility>

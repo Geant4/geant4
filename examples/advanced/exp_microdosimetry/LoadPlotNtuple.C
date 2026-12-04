@@ -2,7 +2,7 @@
 
 //Open File where data has been stored!
 TFile* f = new TFile("radioprotection_NEW.root");
-TDirectory* dir = (TDirectory*)f->Get("radioprotection_ntuple"); 
+TDirectory* dir = (TDirectory*)f->Get("radioprotection_ntuple");
 
 TTree * ntuple1 = (TTree*)dir->Get("101");
 TTree * ntuple2 = (TTree*)dir->Get("102");
@@ -28,12 +28,12 @@ TH1F* edep1Distribution = new TH1F("h1", "Energy deposition; Edep (kev);Frequenc
 				     numberOfBinsX, Xmin, Xmax);       //Edep // binning, xmin, xmax, along x direction
 
 
-TH2F* edep2DDistribution = new TH2F("h2", "Energy deposited by Ions; Z; Edep (keV)", 
+TH2F* edep2DDistribution = new TH2F("h2", "Energy deposited by Ions; Z; Edep (keV)",
 				     numberOfBinsX, Xmin, Xmax,    // Z     // binning, xmin, xmax, along x direction
 				     numberOfBinsY, Ymin, Ymax); 	//Edep   // binning, xmin, xmax, along y direction
 
 
-TH3F* edep3DDistribution = new TH3F("h3", "3Dedep; Edep (keV) ; A; Z", 
+TH3F* edep3DDistribution = new TH3F("h3", "3Dedep; Edep (keV) ; A; Z",
 				     numberOfBinsX, Xmin, Xmin,  // edep  // binning, xmin, xmax, along x direction
 				     numberOfBinsY, Ymin, Ymax, 	// A     //binning, xmin, xmax, along y direction
 				     numberOfBinsZ, Zmin, Zmax);	// Z     //binning, xmin, xmax, along z direction
@@ -46,4 +46,4 @@ ntuple1->Draw("Ek>>h0","","");
 //Plot 2D/3D Histogram of energy with particle type using A and Z
 //ntuple3.Draw("Z:edep>>h2", "", "");
 //ntuple3.Draw("Z:A:edep>>h3", "", "");
-}			
+}

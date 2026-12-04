@@ -61,7 +61,8 @@ ExErrorDetectorMessenger::~ExErrorDetectorMessenger()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void ExErrorDetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fFieldCmd) {
+  if (command == fFieldCmd)
+  {
     fMyDetector->SetMagField(fFieldCmd->GetNewDoubleValue(newValue));
   }
 }

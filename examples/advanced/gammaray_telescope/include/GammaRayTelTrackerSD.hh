@@ -34,8 +34,8 @@
 //
 // ************************************************************
 
-#ifndef GammaRayTelTrackerSD_h
-#define GammaRayTelTrackerSD_h 1
+#ifndef GAMMARAYTELTRACKERSD_H
+#define GAMMARAYTELTRACKERSD_H
 
 #include "G4VSensitiveDetector.hh"
 #include "globals.hh"
@@ -46,37 +46,38 @@ class G4Step;
 
 #include "GammaRayTelTrackerHit.hh"
 
-class GammaRayTelTrackerSD: public G4VSensitiveDetector {
-public:
+class GammaRayTelTrackerSD : public G4VSensitiveDetector
+{
+  public:
     explicit GammaRayTelTrackerSD(G4String name);
 
-	~GammaRayTelTrackerSD() override;
+    ~GammaRayTelTrackerSD() override;
 
-	void Initialize(G4HCofThisEvent *event) override;
+    void Initialize(G4HCofThisEvent* event) override;
 
-	auto ProcessHits(G4Step *step, G4TouchableHistory *history) -> G4bool override;
+    auto ProcessHits(G4Step* step, G4TouchableHistory* history) -> G4bool override;
 
-	void EndOfEvent(G4HCofThisEvent *collection) override;
+    void EndOfEvent(G4HCofThisEvent* collection) override;
 
-	void clear() override;
+    void clear() override;
 
-	void DrawAll() override;
+    void DrawAll() override;
 
-	void PrintAll() override;
+    void PrintAll() override;
 
-private:
-	GammaRayTelTrackerHitsCollection *trackerCollection;
+  private:
+    GammaRayTelTrackerHitsCollection* trackerCollection;
 
-	GammaRayTelDetectorConstruction *detector;
+    GammaRayTelDetectorConstruction* detector;
 
-	G4int *tkrHitXID;
+    G4int* tkrHitXID;
 
-	G4int *tkrHitYID;
+    G4int* tkrHitYID;
 
-	G4int numberOfTKRLayers;
+    G4int numberOfTKRLayers;
 
-	G4int numberOfTKRStrips;
+    G4int numberOfTKRStrips;
 
-	G4int numberOfTKRChannels;
+    G4int numberOfTKRChannels;
 };
 #endif

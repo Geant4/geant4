@@ -35,8 +35,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 //
-#ifndef CHEM5_ScoreSpecies_h
-#define CHEM5_ScoreSpecies_h 1
+#ifndef CHEM5_SCORESPECIES_H
+#define CHEM5_SCORESPECIES_H
 
 #include "G4THitsMap.hh"
 #include "G4VPrimitiveScorer.hh"
@@ -97,7 +97,7 @@ class ScoreSpecies : public G4VPrimitiveScorer
   private:
     using Species = const G4MolecularConfiguration;
     using InnerSpeciesMap = std::map<Species*, SpeciesInfo>;
-    using SpeciesMap = std::map<double, InnerSpeciesMap> ;
+    using SpeciesMap = std::map<double, InnerSpeciesMap>;
     SpeciesMap fSpeciesInfoPerTime;
 
     std::set<G4double> fTimeToRecord;

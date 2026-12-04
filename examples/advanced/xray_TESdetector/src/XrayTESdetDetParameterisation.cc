@@ -32,33 +32,35 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "XrayTESdetDetParameterisation.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4LogicalVolume.hh"
-#include "G4ThreeVector.hh"
+
 #include "G4Box.hh"
-#include "G4SystemOfUnits.hh"
+#include "G4LogicalVolume.hh"
 #include "G4PhysicalConstants.hh"
-#include <cstdlib>
-#include <cstdio>
+#include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "G4VPhysicalVolume.hh"
+
+#include <algorithm>
 #include <cmath>
-#include <iostream>
+#include <cstdio>
+#include <cstdlib>
 #include <fstream>
 #include <iomanip>
+#include <iostream>
+#include <sstream>
 #include <string>
 #include <vector>
-#include <algorithm>
-#include <sstream>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 XrayTESdetDetParameterisation::XrayTESdetDetParameterisation(
   G4int NoChambers,
-  G4double startX,           //  X of center of first
-  G4double spacingX,         //  X spacing of centers
-  G4double startY,           //  Y of center of first
-  G4double spacingY          //  Y spacing of centers
-){
+  G4double startX,  //  X of center of first
+  G4double spacingX,  //  X spacing of centers
+  G4double startY,  //  Y of center of first
+  G4double spacingY  //  Y spacing of centers
+)
+{
   fNoChambers = NoChambers;
   fStartX = startX;
   fStartY = startY;
@@ -68,26 +70,30 @@ XrayTESdetDetParameterisation::XrayTESdetDetParameterisation(
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void XrayTESdetDetParameterisation::ComputeTransformation (const G4int copyNo, G4VPhysicalVolume* physVol) const
+void XrayTESdetDetParameterisation::ComputeTransformation(const G4int copyNo,
+                                                          G4VPhysicalVolume* physVol) const
 {
   G4double Xposition;
   G4double Yposition;
   G4int no_daug = physVol->GetLogicalVolume()->GetNoDaughters();
 
-  for (G4int k=0; k<no_daug; k++)
+  for (G4int k = 0; k < no_daug; k++)
   {
     physVol->GetLogicalVolume()->GetDaughter(k)->SetCopyNo(-copyNo);
   }
   std::ifstream input("pixelpos.txt");
-  if ( !input )
+  if (!input)
   {
-    G4cout << "Cannot open pixels positions' file\n"; exit( -1 );
+    G4cout << "Cannot open pixels positions' file\n";
+    exit(-1);
   }
 
-  std::vector<G4double> xpos; G4double b;
-  std::vector<G4double> ypos; G4double c;
+  std::vector<G4double> xpos;
+  G4double b;
+  std::vector<G4double> ypos;
+  G4double c;
 
-  while(!input.eof())
+  while (!input.eof())
   {
     input >> b >> c;
     xpos.push_back(b);
@@ -96,8 +102,8 @@ void XrayTESdetDetParameterisation::ComputeTransformation (const G4int copyNo, G
 
   input.close();
 
-  Xposition = xpos[copyNo]*mm;
-  Yposition = ypos[copyNo]*mm;
+  Xposition = xpos[copyNo] * mm;
+  Yposition = ypos[copyNo] * mm;
 
   G4ThreeVector origin(Xposition, Yposition, 0);
   physVol->SetTranslation(origin);

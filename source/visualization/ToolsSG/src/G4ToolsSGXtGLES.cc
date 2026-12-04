@@ -30,7 +30,7 @@
 #include "G4ToolsSGViewer.hh"
 #include "G4Xt.hh"
 
-#include <toolx/Xt/sg_viewer>
+#include <toolx/Xt/sg_viewer.hh>
 
 class session : public toolx::Xt::session
 {

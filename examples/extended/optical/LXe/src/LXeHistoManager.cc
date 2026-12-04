@@ -74,7 +74,8 @@ void LXeHistoManager::Book()
                             vmax);
 
   // Create all histograms as inactivated
-  for (G4int i = 0; i < analysisManager->GetNofH1s(); ++i) {
+  for (G4int i = 0; i < analysisManager->GetNofH1s(); ++i)
+  {
     analysisManager->SetH1Activation(i, false);
   }
 }

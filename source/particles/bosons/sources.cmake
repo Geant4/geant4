@@ -9,9 +9,6 @@ geant4_add_module(G4bosons
     G4Gamma.hh
     G4Geantino.hh
     G4OpticalPhoton.hh
-    G4PhononLong.hh
-    G4PhononTransFast.hh
-    G4PhononTransSlow.hh
     G4QuasiOpticalPhoton.hh
     G4UnknownParticle.hh
   SOURCES
@@ -21,9 +18,6 @@ geant4_add_module(G4bosons
     G4Gamma.cc
     G4Geantino.cc
     G4OpticalPhoton.cc
-    G4PhononLong.cc
-    G4PhononTransFast.cc
-    G4PhononTransSlow.cc
     G4QuasiOpticalPhoton.cc
     G4UnknownParticle.cc)
 

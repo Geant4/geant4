@@ -144,7 +144,7 @@ List of fixes included in this public patch since the public release 10.4.p01:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.4 or 10.4.p01.
   o  Technical notes distributed for release 10.4 are also applicable and

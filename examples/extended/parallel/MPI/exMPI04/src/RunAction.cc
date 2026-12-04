@@ -32,7 +32,7 @@
 
 #include "Analysis.hh"
 #include "Run.hh"
-#include "toolx/mpi/wrmpi"
+#include "toolx/mpi/wrmpi.hh"
 
 #include "G4MPImanager.hh"
 #include "G4MPIscorerMerger.hh"

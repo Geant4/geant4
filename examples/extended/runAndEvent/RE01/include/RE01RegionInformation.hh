@@ -26,8 +26,8 @@
 /// \file RE01RegionInformation.hh
 /// \brief Definition of the RE01RegionInformation class
 
-#ifndef RE01RegionInformation_H
-#define RE01RegionInformation_H 1
+#ifndef RE01REGIONINFORMATION_H
+#define RE01REGIONINFORMATION_H
 
 #include "G4VUserRegionInformation.hh"
 #include "globals.hh"

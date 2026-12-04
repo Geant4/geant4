@@ -1,15 +1,15 @@
 \page Examples_medical Category "medical"
 
- Specific examples for medical physics applications are demonstarted 
- in this directory. 
+ Specific examples for medical physics applications are demonstarted
+ in this directory.
 
 \ref Examples_DICOM
 
-These example serve first to convert a DICOM file to a simple ASCII 
-file, where the Hounsfield numbers are converted to materials and 
-densities so that it can be used by GEANT4. They serve also to create 
-a GEANT4 geometry based on the DICOM file information using the 
-G4PhantomParameterisation. 
+These example serve first to convert a DICOM file to a simple ASCII
+file, where the Hounsfield numbers are converted to materials and
+densities so that it can be used by GEANT4. They serve also to create
+a GEANT4 geometry based on the DICOM file information using the
+G4PhantomParameterisation.
 
 \ref Examples_dna
 
@@ -18,7 +18,7 @@ Set of examples using the Geant4-DNA physics processes and models.
 \ref ExampleelectronScattering
 \ref ExampleelectronScattering2
 
-These example demonstrate electron scattering benchmarks. 
+These example demonstrate electron scattering benchmarks.
 ElectronScattering2 simulates the experiment with a minimum of user code, whereas the other
 version of this example shows how to do more of the work directly as the user.
 
@@ -41,5 +41,3 @@ This example demonstrates a gamma therapy application.
 
 An application realized for dosimetric and radiobiological applications of proton
 and ion beams.
-
-

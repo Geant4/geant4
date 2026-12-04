@@ -26,8 +26,8 @@
 /// \file ExUCNPrimaryGeneratorAction.hh
 /// \brief Definition of the ExUCNPrimaryGeneratorAction class
 
-#ifndef ExUCNPrimaryGeneratorAction_h
-#define ExUCNPrimaryGeneratorAction_h 1
+#ifndef EXUCNPRIMARYGENERATORACTION_H
+#define EXUCNPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"

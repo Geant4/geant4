@@ -6,7 +6,7 @@ be used as a substitute for writing good git commit messages!
 
 
 ## 2026-06-03 J. Apostolakis (exGeometry-V11-04-00)
-- Added new example 'volumeTreeVisitors' to demonstrate G4TouchableWalker, 
+- Added new example 'volumeTreeVisitors' to demonstrate G4TouchableWalker,
   its associated G4VTouchableVisitor interface and the concrete class
   G4TouchableCollector.
 

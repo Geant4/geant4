@@ -96,7 +96,8 @@ void DicomBeamCompensator::DumpToFile(std::ofstream& fout)
   fout << name << "SourceToCompensatorTrayDistance " << theSourceToCompensatorTrayDistance
        << G4endl;
 
-  for (size_t ii = 0; ii < theSourceToCompensatorDistance.size(); ii++) {
+  for (size_t ii = 0; ii < theSourceToCompensatorDistance.size(); ii++)
+  {
     int iCol = ii % theCompensatorColumns;
     int iRow = ii / theCompensatorColumns;
     fout << name

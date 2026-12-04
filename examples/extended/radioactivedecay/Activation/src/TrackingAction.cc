@@ -76,7 +76,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
   if ((particle->GetPDGStable()) && (ekin == 0.)) fTimeEnd = DBL_MAX;
 
   // count population of ions with meanLife > 0.
-  if ((G4IonTable::IsIon(particle)) && (meanLife != 0.)) {
+  if ((G4IonTable::IsIon(particle)) && (meanLife != 0.))
+  {
     G4int id = run->GetIonId(name);
     G4double unit = analysis->GetH1Unit(id);
     G4double tmin = analysis->GetH1Xmin(id) * unit;
@@ -104,51 +105,63 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
   G4double charge = particle->GetPDGCharge();
   G4double time = track->GetGlobalTime();
   G4double weight = track->GetWeight();
-  if (charge > 3.) {
+  if (charge > 3.)
+  {
     ih1 = 10;
     ih2 = 20;
   }
-  else if (particle == G4Gamma::Gamma()) {
+  else if (particle == G4Gamma::Gamma())
+  {
     ih1 = 4;
     ih2 = 14;
   }
-  else if (particle == G4Electron::Electron()) {
+  else if (particle == G4Electron::Electron())
+  {
     ih1 = 5;
     ih2 = 15;
   }
-  else if (particle == G4Positron::Positron()) {
+  else if (particle == G4Positron::Positron())
+  {
     ih1 = 5;
     ih2 = 15;
   }
-  else if (particle == G4Neutron::Neutron()) {
+  else if (particle == G4Neutron::Neutron())
+  {
     ih1 = 6;
     ih2 = 16;
   }
-  else if (particle == G4Proton::Proton()) {
+  else if (particle == G4Proton::Proton())
+  {
     ih1 = 7;
     ih2 = 17;
   }
-  else if (particle == G4Deuteron::Deuteron()) {
+  else if (particle == G4Deuteron::Deuteron())
+  {
     ih1 = 8;
     ih2 = 18;
   }
-  else if (particle == G4Alpha::Alpha()) {
+  else if (particle == G4Alpha::Alpha())
+  {
     ih1 = 9;
     ih2 = 19;
   }
-  else if (type == "nucleus") {
+  else if (type == "nucleus")
+  {
     ih1 = 10;
     ih2 = 20;
   }
-  else if (type == "baryon") {
+  else if (type == "baryon")
+  {
     ih1 = 11;
     ih2 = 21;
   }
-  else if (type == "meson") {
+  else if (type == "meson")
+  {
     ih1 = 12;
     ih2 = 22;
   }
-  else if (type == "lepton") {
+  else if (type == "lepton")
+  {
     ih1 = 13;
     ih2 = 23;
   };

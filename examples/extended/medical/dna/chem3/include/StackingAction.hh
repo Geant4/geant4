@@ -35,8 +35,8 @@
 //
 //
 
-#ifndef G4ITStackingAction_h
-#define G4ITStackingAction_h 1
+#ifndef G4ITSTACKINGACTION_H
+#define G4ITSTACKINGACTION_H
 
 #include "G4UserStackingAction.hh"
 #include "globals.hh"

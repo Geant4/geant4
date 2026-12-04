@@ -19,26 +19,26 @@
             <D value="1e-24"/>
             <atom value="1.00794"/>
         </material>
-        <element name="Oxygen"   formula="O"  Z="8.">  
-            <atom value="16.0"/>   
+        <element name="Oxygen"   formula="O"  Z="8.">
+            <atom value="16.0"/>
         </element>
-        <element name="Nitrogen" formula="N"  Z="7.">  
-            <atom value="14.01"/>  
+        <element name="Nitrogen" formula="N"  Z="7.">
+            <atom value="14.01"/>
         </element>
-        <element name="Fluorine" formula="F"  Z="9.">  
-            <atom value="18.9984032"/>  
+        <element name="Fluorine" formula="F"  Z="9.">
+            <atom value="18.9984032"/>
         </element>
-        <element name="Lead"     formula="Pb" Z="82."> 
-            <atom value="207.20"/> 
+        <element name="Lead"     formula="Pb" Z="82.">
+            <atom value="207.20"/>
         </element>
-        <element name="Bismuth"  formula="Bi" Z="83."> 
-            <atom value="208.98040"/> 
+        <element name="Bismuth"  formula="Bi" Z="83.">
+            <atom value="208.98040"/>
         </element>
-        <element name="Germanium"  formula="Ge" Z="32."> 
-            <atom value="72.63"/> 
+        <element name="Germanium"  formula="Ge" Z="32.">
+            <atom value="72.63"/>
         </element>
-        <element name="Tungsten"  formula="W" Z="74."> 
-            <atom value="183.84"/> 
+        <element name="Tungsten"  formula="W" Z="74.">
+            <atom value="183.84"/>
         </element>
         <material name="Air">
             <D value="1.290" unit="mg/cm3"/>
@@ -51,7 +51,7 @@
             <composite n="1" ref="Lead"/>
             <composite n="1" ref="Tungsten"/>
             <composite n="4" ref="Oxygen"/>
-        </material>	      
+        </material>
     </materials>
     <solids>
         <box name="WorldBox" lunit="mm" x="cellsize+1000" y="cellsize+1000" z="cellsize+1000"/>
@@ -65,7 +65,7 @@
             <auxiliary auxtype="SensDet" auxvalue="Calorimeter"/>
             <colorref ref="green"/>
         </volume>
-    
+
         <volume name="TOP">
             <materialref ref="AIR"/>
             <solidref ref="WorldBox"/>
@@ -79,6 +79,4 @@
     <setup version="1.0" name="Default">
         <world ref="TOP"/>
     </setup>
-</gdml_simple_extension> 
-
-
+</gdml_simple_extension>

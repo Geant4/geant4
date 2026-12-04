@@ -6,6 +6,35 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-16 Gabriele Cosmo (hadr-deex-V11-04-13)
+- Fixed Clang compilation warnings in G4FermiFragmentPoolAN by replacing
+  the non-standard __COUNTER__ macro with separately scoped static fragments.
+
+## 2026-10-19 Alberto Ribon (hadr-deex-V11-04-12)
+- G4DeexPrecoParameters : changed the default FermiBreakUp model, from
+  G4FermiBreakUpVI to G4FermiBreakUpAN.
+  Based on the results of the next monthly reference tag, 11.4.ref10,
+  a decision will be made on the default FermiBreakUp model for the release 11.5.
+
+## 2026-08-28 Artemii Novikov (via Dmitri Konstantinov) (hadr-deex-V11-04-11)
+- G4FermiBreakUpAN - require an energetically open decay channel in
+  IsApplicable(), allowing evaporation to handle light fragments below the
+  Fermi break-up threshold; reject invalid nuclei and non-finite or negative
+  excitation energies.
+
+## 2026-07-17 Dmitri Konstantinov (hadr-deex-V11-04-10)
+- Fixed thread safety issues in G4FermiBreakUpAN; removed shared mutable state
+  from a const method and made BreakItUp() properly reentrant; made singletons
+  fully build themselves in their constructors.
+
+## 2026-07-06 Vladimir Ivanchenko (hadr-deex-V11-04-09)
+- Fixed problems #2702 and #2706 by use of G4double type of variables to read
+  data on IC and gamma probabilities. In the internal data structure G4float
+  still is used. The limit on fAlpha value is removed but extra check on
+  numerical accuracy is added to avoid precision loss in arithmetics. This
+  should also fix the problem reported by M. Omer at the Geant4 Technical Forum
+  (https://indico.cern.ch/event/1659856/contributions/7025712/attachments/3263543/5828084/67thGeant4TechnicalForum_Omer.pdf).
+
 ## 2026-06-10 Gabriele Cosmo (hadr-deex-V11-04-08)
 - Fixed compilation warning on Intel/icx compiler for variable set but not used
   in G4_NO_VERBOSE mode in G4LevelReader.
@@ -29,13 +58,13 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2026-05-10 Seth R Johnson (hadr-deex-V11-04-05)
 - Fix crash when G4LEVELGAMMADATA environment variable is not set
 
-## 2026-04-29 D. Konstantinov (hadr-deex-V11-04-04)
+## 2026-04-29 Dmitri Konstantinov (hadr-deex-V11-04-04)
 - G4FermiBreakUpVI - protect initialisation of the shared static Fermi
     fragments pool with G4AutoLock.
 
 ## 2026-02-27 Vladimir Ivanchenko (hadr-deex-V11-04-03)
 - G4UnstableFragmentBreakUp - fixed issue #279 - remove parasitic printout,
-  which is seen in the case of deuteron target. 
+  which is seen in the case of deuteron target.
 
 ## 2026-02-26 Vladimir Ivanchenko (hadr-deex-V11-04-02)
 - G4UnstableFragmentBreakUp - removed debug cout.
@@ -47,7 +76,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4UnstableFragmentBreakUp - reorganized class for sampling of decay of
     unstable fragments, which do no have decay channels due to Coulomb
     barrier. Updated model may be used for decay of fragments with high
-    excitation. 
+    excitation.
 - G4Evaporation - updated usage of G4UnstableFragmentBreakUp.
 
 ## 2025-11-09 Vladimir Ivanchenko (hadr-deex-V11-03-25)
@@ -104,7 +133,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4VEmissionProbability, G4EvaporationChannel, G4GEMChannelVI - use optimazed
     parameters for G4VSIntegrator - initial step 0.15 MeV for neutrons, 0.2 MeV
     for charged, tolerance from 1.05 to 1.25. Avoid precision
-    loss for computation of minimal energy of emitted fragment. 
+    loss for computation of minimal energy of emitted fragment.
 
 ## 2025-07-04 Vladimir Ivanchenko (hadr-deex-V11-03-15)
 - G4ExcitationHandler - moved multi-fragmentation model to be called before
@@ -141,7 +170,7 @@ It must **not** be used as a substitute for writing good git commit messages!
     used G4DeexPrecoUtility
 
 ## 2025-05-01 Vladimir Ivanchenko (hadr-deex-V11-03-10)
-- G4DeexPrecoParameters - added forgotten method 
+- G4DeexPrecoParameters - added forgotten method
 - G4VFermiFragmentAN, G4FermiBreakUpAN - fix Coverity warnings
 
 ## 2025-04-25 Vladimir Ivanchenko (hadr-deex-V11-03-09)
@@ -150,7 +179,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2025-04-04 Vladimir Ivanchenko (hadr-deex-V11-03-08)
 - G4FermiBreakUpAN - new alternative FermiBreakUp model and supported classes
   provided in github PR #84 by A. Novikov, Yandex and MIPT (January 2025) under
-  supervision of A. Svetlichnyi, INR RAS and MIPT. The model is based on 
+  supervision of A. Svetlichnyi, INR RAS and MIPT. The model is based on
   J.P. Bondorf et al., Physics Reports, 257(3):133–221.
 - G4ExcitationHandler, G4DeexPrecoParameters - updated initialisation
   to switch between different FermiBreakUp models
@@ -180,7 +209,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2025-01-26 Vladimir Ivanchenko (hadr-deex-V11-03-02)
 - G4DeexPrecoParameters - added extra enumerator to choose variant of the
   pre-compound model.
-  
+
 ## 2025-01-14 Vladimir Ivanchenko (hadr-deex-V11-03-01)
 - G4NucLevel, G4PhotonEvaporation - use explicit type conversion from double
     to float; use const arguments where possible.
@@ -251,7 +280,7 @@ It must **not** be used as a substitute for writing good git commit messages!
     inverse cross section type
 - G4EvaporationProbability, G4VEmissionProbability - added use of G4XSectionXS
     as an alternative option
-- G4CompetitiveFission - added normalisation factor if G4XSectionXS is used 
+- G4CompetitiveFission - added normalisation factor if G4XSectionXS is used
 - G4ShellCorrection, G4CookShellCorrections - technical clean-up
 
 ## 2024-07-10 Vladimir Ivanchenko (hadr-deex-V11-02-07)
@@ -266,7 +295,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2024-05-30 Vladimir Ivanchenko (hadr-deex-V11-02-05)
 - G4ExcitationHandler, G4NeutronRadCapture - correct model ID for IC electrons
 - G4VCoulombBarrier, G4CoulombBarrier, G4GEMCoulombBarrier,
-  G4FermiBreakUpUtil - clean-up Coulomb barrier classes, removed unused 
+  G4FermiBreakUpUtil - clean-up Coulomb barrier classes, removed unused
     headers and variables
 - G4GEMChannelVI, G4GEMProbabilityVI - updated interfaces and simplified
     algorithm of computation of probability
@@ -284,16 +313,16 @@ It must **not** be used as a substitute for writing good git commit messages!
     for selection of final excitation in a decay of an excited state
 - G4VEmissionProbability - use the new width parameter
 - G4EvaporationChannel - fixed computation of minimal kinetic energy of a
-    fragment for odd-even residual nucleaus 
+    fragment for odd-even residual nucleaus
 
 ## 2024-01-29 Vladimir Ivanchenko (hadr-deex-V11-02-02)
-- G4StatMFChannel - fixed compilation warnings at alma9-gcc131 seen in CMSSW 
-    by substitution of C-arrays by std::vector 
+- G4StatMFChannel - fixed compilation warnings at alma9-gcc131 seen in CMSSW
+    by substitution of C-arrays by std::vector
 
 ## 2024-01-25 Vladimir Ivanchenko (hadr-deex-V11-02-01)
 - G4FermiBreakUpVI, G4FermiFragmentsPoolVI - fixed problem 2584 (production
     of fake excited isomeres) by moving the check on lifetime limit from the
-    pull (initialized once as a static object) to the Initialise() method of 
+    pull (initialized once as a static object) to the Initialise() method of
     the model allowing to change this limit in an application, do not consider
     decay chains with no final state.
 - G4VEmissionProbability - substitute local variable "g" by "gg" to avoid
@@ -313,15 +342,15 @@ It must **not** be used as a substitute for writing good git commit messages!
     case of nuclear level without information (restoring to 11.2beta)
 
 ## 2023-11-07 Vladimir Ivanchenko (hadr-deex-V11-01-09)
-- G4LevelReader, G4PhotonEvaporation - completed fix of problem reports #2566 
+- G4LevelReader, G4PhotonEvaporation - completed fix of problem reports #2566
     for the case if data on internal conversion (IC) are not available, if IC
     is disabled, it is assumed that all IC transitions are performed from the
-    K-shell, which means that independently on IC flag the probability of 
+    K-shell, which means that independently on IC flag the probability of
     gamma transition is unchanged.
 
 ## 2023-10-30 Vladimir Ivanchenko (hadr-deex-V11-01-08)
 - G4PhotonEvaporation - attempt to fix problem reports #2566 and #1986, which
-    is achieved by substitution of gamma transition by internal conversion if 
+    is achieved by substitution of gamma transition by internal conversion if
     there is no data on transitions from the given level.
 
 ## 2023-10-25 Jonas Hahnfeld (hadr-deex-V11-01-07)
@@ -344,16 +373,16 @@ It must **not** be used as a substitute for writing good git commit messages!
     left undefined spin 99 and do not set it to zero
 - G4ExcitationHandler - instantiate FermiBreakUp, MultiFragmentation, and
     PhotonEvaporation in constructor; class format
-- fermi_breakup model has been reviewed and updated in view of #2263, 
+- fermi_breakup model has been reviewed and updated in view of #2263,
   few obsolete classes are removed, G4FermiBreakUpUtil is added
 - G4VEvaporation, G4Evaporation, G4VEvaporationFactory, G4EvaporationFactory,
     G4EvaporationGEMFactory, G4EvaporationGEMFactoryVI,
-    G4EvaporationDefaultGEMFactory - class format with more accurate 
+    G4EvaporationDefaultGEMFactory - class format with more accurate
     instantiation/destruction of components
 
 
 ## 2023-04-21 Vladimir Ivanchenko (hadr-deex-V11-01-03)
-- G4LevelManager - added extra public access method allowing users to check 
+- G4LevelManager - added extra public access method allowing users to check
     level energies and other parameters
 - G4DeexPrecoParameters - moved part of initialisation to header; do not use
     autolock, instead use internal flag allowing only one dump of paramenters;
@@ -365,7 +394,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2023-03-27 Vladimir Ivanchenko (hadr-deex-V11-01-01)
 - class clean-up in management and handler sub-directories: improved debug
-  and exceptions printouts, improve comments; removed unused methods 
+  and exceptions printouts, improve comments; removed unused methods
   and class members
 
 ## 2023-03-25 Vladimir Ivanchenko (hadr-deex-V11-01-00)
@@ -378,7 +407,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2022-11-24 Alberto Ribon (hadr-deex-V11-00-20)
 - G4ExcitationHandler : added protections that prevents crashes and
   large energy non-conservations in the case of hypernuclei and, even more,
-  for anti-hypernuclei projectiles. 
+  for anti-hypernuclei projectiles.
   Note: there are still cases of off-shell masses and few GeV energy
         non-conservations that need further investigations.
 
@@ -393,11 +422,11 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4VCoulombBarrier, G4CoulombBarrier, G4GEMCoulombBarrier - cleanup
 
 ## 2022-11-07 Vladimir Ivanchenko (hadr-deex-V11-00-17)
-- G4ExcitationHandler - introduced de-excitation of fragments with 
+- G4ExcitationHandler - introduced de-excitation of fragments with
     lambda inside
 
 ## 2022-11-03 Vladimir Ivanchenko (hadr-deex-V11-00-16)
-- G4AtomicTransition - extended upper limit of atomic de-excitation 
+- G4AtomicTransition - extended upper limit of atomic de-excitation
   from Z=100 to Z=104 by R. Chakma
 
 ## 2022-09-05 Ben Morgan (hadr-deex-V11-00-15)
@@ -419,14 +448,14 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4PhotonEvaporation - fix Coverity warning
 
 ## 2022-04-29 Vladimir Ivanchenko (hadr-deex-V11-00-10)
-- G4VEvaporationChannel, G4EvaporationChannel, 
+- G4VEvaporationChannel, G4EvaporationChannel,
   G4VEmissionProbability, G4EvaporationProbability - improved
     inverse cross section parameterisation at threshold; code
     cleanup;
 
 ## 2022-04-27 Vladimir Ivanchenko (hadr-deex-V11-00-09)
 - G4VEvaporationChannel, G4EvaporationChannel, G4VEvaporation,
-  G4EvaporationProbability, G4PhotonEvaporation - added extra 
+  G4EvaporationProbability, G4PhotonEvaporation - added extra
     public interfaces to be used in unit tests
 - G4NuclearLevelData - use G4AutoLock
 
@@ -445,7 +474,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2022-04-04 Vladimir Ivanchenko (hadr-deex-V11-00-06)
 - G4EvaporationChannel, G4EvaporationProbability,
   G4VEmissionProbability, G4VCoulombBarrier, G4CoulombBarrier
-    code/headers clean-up; use new method from G4Fragment 
+    code/headers clean-up; use new method from G4Fragment
 
 ## 2022-03-27 Vladimir Ivanchenko (hadr-deex-V11-00-05)
 - G4VEmissionProbability - more strong limit on accuracy of integrated
@@ -455,7 +484,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4PhotonEvaporation - for floating levels check if levels with the same
     energy can be used for sampling transitions, code clean-up
 - G4LevelManger, G4NuclLevel - removed verbose printouts, code clean-up
-- G4VEmissionProbability - fixed sampling of tail of distribution, added 
+- G4VEmissionProbability - fixed sampling of tail of distribution, added
     numerical protections
 - G4CoulombBarrier - tune parameters
 
@@ -465,17 +494,17 @@ It must **not** be used as a substitute for writing good git commit messages!
     needed due to analysis of Alexsandr Svetlichny and colleagues (#2443)
 
 ## 2022-02-15 Vladimir Ivanchenko (hadr-deex-V11-00-02)
-- G4PhotonEvaporation - fixed situation when excited fragments is created with 
+- G4PhotonEvaporation - fixed situation when excited fragments is created with
     excitation energy does not corresponding to level energies from Geant4
     G4LEVELGAMMADATA, which fixes #2434, it is also fix non-reproducibility for
-    the case, when radioactive decay is enabled on top of any physics list. 
+    the case, when radioactive decay is enabled on top of any physics list.
 
 ## 2021-12-13 Vladimir Ivanchenko (hadr-deex-V11-00-01)
-- G4Evaporation, G4UnstableFragmentBreakUp complete fix of production 
+- G4Evaporation, G4UnstableFragmentBreakUp complete fix of production
     of unphysical fragments (bug #2355); improved debug printout
 - G4ExcitationHandler - use IsLongLived() flag from G4Fragment to decide
     if de-excitation of the fragment should be stopped
-- G4VEmissionProbability - limit number of bins for numerical 
+- G4VEmissionProbability - limit number of bins for numerical
     integration to 50
 
 ## 2021-12-10 Ben Morgan (hadr-deex-V11-00-00)
@@ -487,12 +516,12 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 02 November 2021 Vladimir Ivanchenko  (hadr-deex-V10-07-08)
 - G4PhotonEvaporation - changed logic de-excitation from levels, which
-    has no data on transitions: instead of transition to closest level 
+    has no data on transitions: instead of transition to closest level
     continues transition is performed. This should fix #2434 reducing
     production of fragments with high excitation and high angular
     momentum
 - G4DeexPrecoParameters - fixed propagation of verbosity level between
-    components of the de-excitation module 
+    components of the de-excitation module
 
 30 September 2021 Vladimir Ivanchenko  (hadr-deex-V10-07-07)
 - G4PhotonEvaporation - fixed Coverity warning
@@ -3009,4 +3038,3 @@ and includes helium (previously excluded)
 
 - fermi_breakup (tag hadr-deex-fermi-V07-01-00 by Aatos Heikkinen)
    <sstream> migration for G4FermiSplitter.cc
-

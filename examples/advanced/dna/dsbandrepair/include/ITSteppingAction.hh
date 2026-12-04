@@ -27,20 +27,19 @@
 /// \file ITSteppingAction.hh
 /// \brief Definition of the ITSteppingAction class
 
-#ifndef ChemITSteppingAction_h
-#define ChemITSteppingAction_h 1
+#ifndef CHEMITSTEPPINGACTION_H
+#define CHEMITSTEPPINGACTION_H
 
-#include "G4UserSteppingAction.hh"
 #include "G4Step.hh"
+#include "G4UserSteppingAction.hh"
 
 class ITSteppingAction : public G4UserSteppingAction
 {
-public:
-	ITSteppingAction() = default;
-	~ITSteppingAction() override = default;
+  public:
+    ITSteppingAction() = default;
+    ~ITSteppingAction() override = default;
 
-	void UserSteppingAction(const G4Step*) override;
-	
+    void UserSteppingAction(const G4Step*) override;
 };
 
 #endif

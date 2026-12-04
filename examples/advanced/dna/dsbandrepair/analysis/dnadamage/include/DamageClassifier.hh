@@ -31,48 +31,49 @@
 #ifndef DAMAGECLASSIFIER_HH
 #define DAMAGECLASSIFIER_HH
 
+#include "ClassifiedDamage.hh"
+#include "Damage.hh"
+
 #include <map>
 #include <vector>
-#include "Damage.hh"
-#include "ClassifiedDamage.hh"
 
 /// \brief defines the tool to make cluster of damage
 class DamageClassifier
 {
-public:
-  /// \brief constructor
-  DamageClassifier() = default;
-  /// \brief destructor
-  ~DamageClassifier() = default;
+  public:
+    /// \brief constructor
+    DamageClassifier() = default;
+    /// \brief destructor
+    ~DamageClassifier() = default;
 
-  // Make a cluster of damage
-  std::vector<ClassifiedDamage> MakeCluster(std::vector<Damage>&,unsigned int pDSBLength,bool pBase);
+    // Make a cluster of damage
+    std::vector<ClassifiedDamage> MakeCluster(std::vector<Damage>&, unsigned int pDSBLength,
+                                              bool pBase);
 
-  // Return the number of SSB inside a list of classified damage
-  unsigned int GetNumSSB(const std::vector<ClassifiedDamage>&) const;
-  // Return the number of DSB (simple + complex) inside a list of classified damage
-  unsigned int GetNumDSB(const std::vector<ClassifiedDamage>&) const;
-  // Return the number of complex DSB inside a list of classified damage
-  unsigned int GetNumComplexDSB(const std::vector<ClassifiedDamage>&) const;
+    // Return the number of SSB inside a list of classified damage
+    unsigned int GetNumSSB(const std::vector<ClassifiedDamage>&) const;
+    // Return the number of DSB (simple + complex) inside a list of classified damage
+    unsigned int GetNumDSB(const std::vector<ClassifiedDamage>&) const;
+    // Return the number of complex DSB inside a list of classified damage
+    unsigned int GetNumComplexDSB(const std::vector<ClassifiedDamage>&) const;
 
-  // Le Tuan Anh: Return the number of DSB (simple + complex) with the contribution 
-  //of at least 1 direct damage inside a list of classified damage
-  unsigned int GetNumDSBwithDirectDamage(const std::vector<ClassifiedDamage>&) const; 
-  // Le Tuan Anh: Return the number of DSB (simple + complex) with the contribution 
-  //of at least 1 indirect damage inside a list of classified damage
-  unsigned int GetNumDSBwithIndirectDamage(const std::vector<ClassifiedDamage>&) const; 
-  // Le Tuan Anh: Return the number of DSB (simple + complex) with the contribution of 
-  //both direct and indirect damage inside a list of classified damage
-  unsigned int GetNumDSBwithBothDirectIndirectDamage(const std::vector<ClassifiedDamage>&) const; 
+    // Le Tuan Anh: Return the number of DSB (simple + complex) with the contribution
+    // of at least 1 direct damage inside a list of classified damage
+    unsigned int GetNumDSBwithDirectDamage(const std::vector<ClassifiedDamage>&) const;
+    // Le Tuan Anh: Return the number of DSB (simple + complex) with the contribution
+    // of at least 1 indirect damage inside a list of classified damage
+    unsigned int GetNumDSBwithIndirectDamage(const std::vector<ClassifiedDamage>&) const;
+    // Le Tuan Anh: Return the number of DSB (simple + complex) with the contribution of
+    // both direct and indirect damage inside a list of classified damage
+    unsigned int GetNumDSBwithBothDirectIndirectDamage(const std::vector<ClassifiedDamage>&) const;
 
-// Utils to sort a vector of damage in maps to easily have access by event or by chromosome ID
-// First key is event, second is chromosome ID
-std::map<unsigned int,std::map<unsigned int,std::vector<Damage>>> 
-SortDamageByEvent(const std::vector<Damage>&);
-// First key is chromosome ID, second is event
-std::map<unsigned int,std::map<unsigned int,std::vector<Damage>>> 
-SortDamageByChromo(const std::vector<Damage>&);
-
+    // Utils to sort a vector of damage in maps to easily have access by event or by chromosome ID
+    // First key is event, second is chromosome ID
+    std::map<unsigned int, std::map<unsigned int, std::vector<Damage>>>
+    SortDamageByEvent(const std::vector<Damage>&);
+    // First key is chromosome ID, second is event
+    std::map<unsigned int, std::map<unsigned int, std::vector<Damage>>>
+    SortDamageByChromo(const std::vector<Damage>&);
 };
 
-#endif //
+#endif  //

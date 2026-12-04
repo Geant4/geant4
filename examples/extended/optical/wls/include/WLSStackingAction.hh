@@ -26,8 +26,8 @@
 /// \file WLSStackingAction.hh
 /// \brief Definition of the WLSStackingAction class
 
-#ifndef WLSStackingAction_h
-#define WLSStackingAction_h 1
+#ifndef WLSSTACKINGACTION_H
+#define WLSSTACKINGACTION_H
 
 #include "G4Types.hh"
 #include "G4UserStackingAction.hh"

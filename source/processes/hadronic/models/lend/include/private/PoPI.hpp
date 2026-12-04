@@ -42,6 +42,12 @@ class PQ_double;
 #define PoPI_symbolChars "symbol"
 #define PoPI_chemicalElementsChars "chemicalElements"
 #define PoPI_chemicalElementChars "chemicalElement"
+#define PoPI_atomicChars "atomic"
+#define PoPI_configurationsChars "configurations"
+#define PoPI_configurationChars "configuration"
+#define PoPI_subshellChars "subshell"
+#define PoPI_electronNumberChars "electronNumber"
+#define PoPI_bindingEnergyChars "bindingEnergy"
 #define PoPI_isotopesChars "isotopes"
 #define PoPI_isotopeChars "isotope"
 #define PoPI_gaugeBosonChars "gaugeBoson"
@@ -1070,12 +1076,29 @@ class Isotope : public SymbolBase {
 ============================================================
 */
 
+class AtomicConfiguration {
+
+    private:
+        std::string m_subshell;
+        double m_electronNumber;
+        double m_bindingEnergy_eV;
+
+    public:
+        AtomicConfiguration( HAPI::Node const &a_node, ChemicalElement *a_parent );
+        ~AtomicConfiguration( ) { }
+
+        std::string const &subshell( ) const { return( m_subshell ); }
+        double electronNumber( ) const { return( m_electronNumber ); }
+        double bindingEnergy_eV( ) const { return( m_bindingEnergy_eV ); }
+};
+
 class ChemicalElement : public SymbolBase {
 
     private:
         int m_Z;                                        /**< A atomic number for all isotopes in *thie* chemical element. */
         std::string m_name;                             /**< The name of the chemical element. */
         Suite<Isotope, ChemicalElement> m_isotopes;     /**< The suite of isotopes for this chemical element. */
+        Suite<AtomicConfiguration, ChemicalElement> m_atomicConfigurations; /**< Optional atomic subshell configuration data. */
 
     public:
        ChemicalElement( HAPI::Node const &a_node, Database *a_DB, Database *a_parent );
@@ -1085,6 +1108,8 @@ class ChemicalElement : public SymbolBase {
         std::string const &name( void ) const { return( m_name ); }     /**< Returns the value of the *m_name* member. */
 
         Suite<Isotope, ChemicalElement> const &isotopes( ) const { return( m_isotopes ); }  /**< Returns a *const* reference to the *m_isotopes* member. */
+        Suite<AtomicConfiguration, ChemicalElement> const &atomicConfigurations( ) const { return( m_atomicConfigurations ); }
+                                                                                            /**< Returns a *const* reference to the optional atomic configuration suite. */
 
         void calculateNuclideGammaBranchStateInfos( PoPI::Database const &a_pops, NuclideGammaBranchStateInfos &a_nuclideGammaBranchStateInfos ) const ;
         void toXMLList( std::vector<std::string> &a_XMLList, std::string const &a_indent1 ) const ;

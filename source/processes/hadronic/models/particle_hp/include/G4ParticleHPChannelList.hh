@@ -60,6 +60,7 @@ class G4ParticleHPChannelList
 
     void Init(G4Element* anElement, const G4String& dirName, G4ParticleDefinition* projectile);
 
+    // Takes ownership of the prototype and deletes it after isotope cloning.
     void Register(G4ParticleHPFinalState* theFS, const G4String& aName);
 
     G4double GetXsec(G4double anEnergy)

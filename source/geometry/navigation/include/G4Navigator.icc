@@ -208,7 +208,17 @@ inline G4RotationMatrix G4Navigator::NetRotation() const
 //
 inline G4TouchableHistory* G4Navigator::CreateTouchableHistory() const
 {
-  return new G4TouchableHistory(fHistory);
+  G4TouchableHistory* theTouchable = nullptr;
+  if (fLocatedOutsideWorld)  // We are outside the world volume
+  {
+    // Ensures fhistory.SetFirstEntry(nullptr) is called
+    theTouchable = new G4TouchableHistory();
+  }
+  else
+  {
+    theTouchable = new G4TouchableHistory(fHistory);
+  }
+  return theTouchable;
 }
 
 // ********************************************************************
@@ -231,18 +241,10 @@ inline void G4Navigator::LocateGlobalPointAndUpdateTouchableHandle(
   const G4ThreeVector& position, const G4ThreeVector& direction,
   G4TouchableHandle& oldTouchableToUpdate, const G4bool RelativeSearch)
 {
-  G4VPhysicalVolume* pPhysVol;
-  pPhysVol = LocateGlobalPointAndSetup(position, &direction, RelativeSearch);
+  LocateGlobalPointAndSetup(position, &direction, RelativeSearch);
   if (fEnteredDaughter || fExitedMother)
   {
     oldTouchableToUpdate = CreateTouchableHistory();
-    if (pPhysVol == nullptr)
-    {
-      // We want to ensure that the touchable is correct in this case.
-      // The method below should do this and recalculate a lot more ....
-      //
-      oldTouchableToUpdate->UpdateYourself(pPhysVol, &fHistory);
-    }
   }
   return;
 }

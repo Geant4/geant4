@@ -22,7 +22,7 @@ variable G4VIS_BUILD_RAYTRACER_DRIVER.
  $ setenv G4VIS_USE_RAYTRACER 1
 
 Also, G4RayTracer has to be registored to the user's concrete VisManager.
-Refer an example given in 
+Refer an example given in
   geant4/source/visualization/management/include/MyVisManager.cc.
 
 4. Notes
@@ -30,14 +30,14 @@ Refer an example given in
 a) G4RayTracer generates JPEG file(s). To visualize these files, use your
 local program such as NetScape or xview, etc.
 
-b) The eye position must be inside of the defined world volume. If you want 
+b) The eye position must be inside of the defined world volume. If you want
 to draw your detector setup from very far position, you need to enlarge
 your world volume.
 
 c) G4RayTracer ignores volumes without G4VisAttributes, volumes which are
 set as "forced wire frame", and volumes which are set as "invisible".
 
-d) In case you get unexpected figure, check 
+d) In case you get unexpected figure, check
  d.1) eye position and target position are properly set,
  d.2) light direction is properly set (note light direction is from
      illumination light source to the objects),
@@ -73,10 +73,6 @@ f) /vis/rayTracer/span angle unit
 
 g) /vis/rayTracer/trace fileName
     execution of G4RayTracer
-    "fileName" is the out put JPEG file name 
+    "fileName" is the out put JPEG file name
     in default "g4RayTracer.jpeg"
     NOTE THAT THIS COMMAND IS AVAILABLE ONLY AT IDLE STATE
-
-
-
-

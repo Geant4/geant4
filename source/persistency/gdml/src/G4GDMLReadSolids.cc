@@ -1736,80 +1736,75 @@ void G4GDMLReadSolids::DisplacedSolidRead(const xercesc::DOMElement* const displ
   G4ThreeVector position;
   G4ThreeVector rotation;
 
-  const xercesc::DOMNamedNodeMap* const attributes =
-    displacedSolidElement->getAttributes();
+  const xercesc::DOMNamedNodeMap* const attributes = displacedSolidElement->getAttributes();
   XMLSize_t attributeCount = attributes->getLength();
 
-  for(XMLSize_t attribute_index = 0; attribute_index < attributeCount;
-      ++attribute_index)
+  for (XMLSize_t attribute_index = 0; attribute_index < attributeCount; ++attribute_index)
   {
     xercesc::DOMNode* attribute_node = attributes->item(attribute_index);
 
-    if(attribute_node->getNodeType() != xercesc::DOMNode::ATTRIBUTE_NODE)
+    if (attribute_node->getNodeType() != xercesc::DOMNode::ATTRIBUTE_NODE)
     {
       continue;
     }
 
-    const xercesc::DOMAttr* const attribute =
-      dynamic_cast<xercesc::DOMAttr*>(attribute_node);
-    if(attribute == nullptr)
+    const xercesc::DOMAttr* const attribute = dynamic_cast<xercesc::DOMAttr*>(attribute_node);
+    if (attribute == nullptr)
     {
-      G4Exception("G4GDMLReadSolids::DisplacedSolidRead()", "InvalidRead",
-                  FatalException, "No attribute found!");
+      G4Exception("G4GDMLReadSolids::DisplacedSolidRead()", "InvalidRead", FatalException,
+                  "No attribute found!");
       return;
     }
-    const G4String attName  = Transcode(attribute->getName());
+    const G4String attName = Transcode(attribute->getName());
     const G4String attValue = Transcode(attribute->getValue());
 
-    if(attName == "name")
+    if (attName == "name")
     {
       name = GenerateName(attValue);
     }
   }
 
-  for(xercesc::DOMNode* iter = displacedSolidElement->getFirstChild();
-                        iter != nullptr; iter = iter->getNextSibling())
+  for (xercesc::DOMNode* iter = displacedSolidElement->getFirstChild(); iter != nullptr;
+       iter = iter->getNextSibling())
   {
-    if(iter->getNodeType() != xercesc::DOMNode::ELEMENT_NODE)
+    if (iter->getNodeType() != xercesc::DOMNode::ELEMENT_NODE)
     {
       continue;
     }
 
-    const xercesc::DOMElement* const child =
-      dynamic_cast<xercesc::DOMElement*>(iter);
-    if(child == nullptr)
+    const xercesc::DOMElement* const child = dynamic_cast<xercesc::DOMElement*>(iter);
+    if (child == nullptr)
     {
-      G4Exception("G4GDMLReadSolids::DisplacedSolidRead()", "InvalidRead",
-                  FatalException, "No child found!");
+      G4Exception("G4GDMLReadSolids::DisplacedSolidRead()", "InvalidRead", FatalException,
+                  "No child found!");
       return;
     }
     const G4String tag = Transcode(child->getTagName());
 
-    if(tag == "solidref")
+    if (tag == "solidref")
     {
       solid = GetSolid(GenerateName(RefRead(child)));
     }
-    else if(tag == "position")
+    else if (tag == "position")
     {
       VectorRead(child, position);
     }
-    else if(tag == "positionref")
+    else if (tag == "positionref")
     {
       position = GetPosition(GenerateName(RefRead(child)));
     }
-    else if(tag == "rotation")
+    else if (tag == "rotation")
     {
       VectorRead(child, rotation);
     }
-    else if(tag == "rotationref")
+    else if (tag == "rotationref")
     {
       rotation = GetRotation(GenerateName(RefRead(child)));
     }
     else
     {
       G4String error_msg = "Unknown tag in displaced solid: " + tag;
-      G4Exception("G4GDMLReadSolids::DisplacedSolidRead()", "ReadError",
-                  FatalException, error_msg);
+      G4Exception("G4GDMLReadSolids::DisplacedSolidRead()", "ReadError", FatalException, error_msg);
       return;
     }
   }

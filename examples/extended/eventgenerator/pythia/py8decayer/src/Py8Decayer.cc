@@ -97,12 +97,14 @@ G4DecayProducts* Py8Decayer::ImportDecayProducts(const G4Track& track)
 
   // check if pdgid is consistent with Pythia8 particle table
   //
-  if (!fDecayer->particleData.findParticle(pdgid)) {
+  if (!fDecayer->particleData.findParticle(pdgid))
+  {
     G4cout << " can NOT find pdgid = " << pdgid << " in Pythia8::ParticleData" << G4endl;
     return dproducts;
   }
 
-  if (!fDecayer->particleData.canDecay(pdgid)) {
+  if (!fDecayer->particleData.canDecay(pdgid))
+  {
     G4cout << " Particle of pdgid = " << pdgid << " can NOT be decayed by Pythia8" << G4endl;
     return dproducts;
   }
@@ -137,7 +139,8 @@ G4DecayProducts* Py8Decayer::ImportDecayProducts(const G4Track& track)
   // create G4DynamicParticle out of each fDecayer->event entry (except the 1st one)
   // and push into dproducts
 
-  for (int ip = npart_before_decay; ip < npart_after_decay; ++ip) {
+  for (int ip = npart_before_decay; ip < npart_after_decay; ++ip)
+  {
     // only select final state decay products (direct or via subsequent decays);
     // skip all others
     //

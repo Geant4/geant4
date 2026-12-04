@@ -27,35 +27,36 @@
 //
 // file STCyclotronPrimaryGeneratorAction.hh
 //
-#ifndef STCyclotronPrimaryGeneratorAction_h
-#define STCyclotronPrimaryGeneratorAction_h 1
+#ifndef STCYCLOTRONPRIMARYGENERATORACTION_H
+#define STCYCLOTRONPRIMARYGENERATORACTION_H
 
-#include "G4VUserPrimaryGeneratorAction.hh"
-#include "G4ThreeVector.hh"
-#include "globals.hh"
-#include "STCyclotronPrimaryGeneratorActionMessenger.hh"
 #include "STCyclotronDetectorConstruction.hh"
+#include "STCyclotronPrimaryGeneratorActionMessenger.hh"
+
+#include "G4ThreeVector.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
+#include "globals.hh"
 
 class G4GeneralParticleSource;
 class G4Event;
 
 class STCyclotronPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-public:
-  STCyclotronPrimaryGeneratorAction();    
-  virtual ~STCyclotronPrimaryGeneratorAction();
+  public:
+    STCyclotronPrimaryGeneratorAction();
+    virtual ~STCyclotronPrimaryGeneratorAction();
 
-  // methods
-  virtual void GeneratePrimaries(G4Event*);
-  virtual void SetBeamCurrent(G4double );
-  G4GeneralParticleSource* GetParticleGun(){return fParticleBeam;};
-  G4double GetBeamCurrent(){return fBeamCurrent;};
-  
-private:
-  // data members
-  G4GeneralParticleSource*  fParticleBeam; 
-  G4double fBeamCurrent;
-  STCyclotronPrimaryGeneratorActionMessenger* fMessenger;
+    // methods
+    virtual void GeneratePrimaries(G4Event*);
+    virtual void SetBeamCurrent(G4double);
+    G4GeneralParticleSource* GetParticleGun() { return fParticleBeam; };
+    G4double GetBeamCurrent() { return fBeamCurrent; };
+
+  private:
+    // data members
+    G4GeneralParticleSource* fParticleBeam;
+    G4double fBeamCurrent;
+    STCyclotronPrimaryGeneratorActionMessenger* fMessenger;
 };
 
 #endif

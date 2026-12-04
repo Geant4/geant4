@@ -31,7 +31,7 @@
 #ifndef G4TRNTUPLEDESCRIPTION_HH
 #define G4TRNTUPLEDESCRIPTION_HH
 
-#include "tools/ntuple_binding"
+#include "tools/ntuple_binding.hh"
 
 #include <map>
 #include <vector>

@@ -34,31 +34,30 @@
 //
 #include "RunAction.hh"
 
-#include "G4UImanager.hh"
 #include "G4AnalysisManager.hh"
+#include "G4UImanager.hh"
 #include "Randomize.hh"
 
-RunAction::RunAction(const DetectorConstruction* det)
-:fDetector(det)
+RunAction::RunAction(const DetectorConstruction* det) : fDetector(det)
 {
   fSaveRndm = 0;
   fDose3DDose = nullptr;
-  fMapVoxels =  nullptr;
+  fMapVoxels = nullptr;
 
   auto man = G4AnalysisManager::Instance();
   man->SetFirstNtupleId(1);
   man->SetDefaultFileType("root");
   man->SetNtupleMerging(true);
 
-  //Declare ntuples
+  // Declare ntuples
   //
-  // Create 1st ntuple (id = 1)
+  //  Create 1st ntuple (id = 1)
   //
   man->CreateNtuple("ntuple0", "Stopping power");
   man->CreateNtupleDColumn("e");
   man->CreateNtupleDColumn("sp");
   man->FinishNtuple();
-  //G4cout << "Ntuple-1 created" << G4endl;
+  // G4cout << "Ntuple-1 created" << G4endl;
 
   //
   // Create 2nd ntuple (id = 2)
@@ -67,7 +66,7 @@ RunAction::RunAction(const DetectorConstruction* det)
   man->CreateNtupleDColumn("x");
   man->CreateNtupleDColumn("y");
   man->FinishNtuple();
-  //G4cout << "Ntuple-2 created" << G4endl;
+  // G4cout << "Ntuple-2 created" << G4endl;
 
   //
   // Create 3rd ntuple (id = 3)
@@ -77,7 +76,7 @@ RunAction::RunAction(const DetectorConstruction* det)
   man->CreateNtupleDColumn("y");
   man->CreateNtupleDColumn("z");
   man->FinishNtuple();
-  //G4cout << "Ntuple-3 created" << G4endl;
+  // G4cout << "Ntuple-3 created" << G4endl;
 
   //
   // Create 4th ntuple (id = 4)
@@ -86,7 +85,7 @@ RunAction::RunAction(const DetectorConstruction* det)
   man->CreateNtupleDColumn("doseN");
   man->CreateNtupleDColumn("doseC");
   man->FinishNtuple();
-  //G4cout << "Ntuple-4 created" << G4endl;
+  // G4cout << "Ntuple-4 created" << G4endl;
 
   //
   // Create 5th ntuple (id = 5)
@@ -97,11 +96,9 @@ RunAction::RunAction(const DetectorConstruction* det)
   man->CreateNtupleDColumn("z");
   man->CreateNtupleDColumn("doseV");
   man->FinishNtuple();
-  //G4cout << "Ntuple-3 created" << G4endl;
+  // G4cout << "Ntuple-3 created" << G4endl;
 
   G4cout << "All Ntuples have been created " << G4endl;
-
-
 }
 
 RunAction::~RunAction()
@@ -134,16 +131,16 @@ void RunAction::BeginOfRunAction(const G4Run*)
   fDoseC = 0;
 
   fMassCytoplasm = fDetector->GetMassCytoplasm();
-  fMassNucleus   = fDetector->GetMassNucleus();
+  fMassNucleus = fDetector->GetMassNucleus();
   fNbOfPixels = fDetector->GetNbOfPixelsInPhantom();
 
   fMapVoxels = new G4ThreeVector[fNbOfPixels];
   fDose3DDose = new G4double[fNbOfPixels];
 
-  for (G4int i=0; i<fNbOfPixels; i++)
+  for (G4int i = 0; i < fNbOfPixels; i++)
   {
-    fMapVoxels [i]=fMyCellParameterisation->GetVoxelThreeVector(i);
-    fDose3DDose[i]=0;
+    fMapVoxels[i] = fMyCellParameterisation->GetVoxelThreeVector(i);
+    fDose3DDose[i] = 0;
   }
 }
 
@@ -158,24 +155,25 @@ void RunAction::EndOfRunAction(const G4Run* /*aRun*/)
     CLHEP::HepRandom::saveEngineStatus("endOfRun.rndm");
   }
 
-  for (G4int i=0; i<fNbOfPixels; i++)
+  for (G4int i = 0; i < fNbOfPixels; i++)
   {
-    if (fDose3DDose[i]>0)
+    if (fDose3DDose[i] > 0)
     {
       G4ThreeVector v;
       v = fMapVoxels[i];
-      man->FillNtupleDColumn(5,0,v.x());
-      man->FillNtupleDColumn(5,1,v.y());
-      man->FillNtupleDColumn(5,2,v.z());
-      man->FillNtupleDColumn(5,3,fDose3DDose[i]);
+      man->FillNtupleDColumn(5, 0, v.x());
+      man->FillNtupleDColumn(5, 1, v.y());
+      man->FillNtupleDColumn(5, 2, v.z());
+      man->FillNtupleDColumn(5, 3, fDose3DDose[i]);
       man->AddNtupleRow(5);
     }
   }
 
-  G4cout << "-> Total number of particles detected by the gas detector : " << GetNbOfHitsGas() << G4endl;
+  G4cout << "-> Total number of particles detected by the gas detector : " << GetNbOfHitsGas()
+         << G4endl;
   G4cout << G4endl;
 
-  //save histograms
+  // save histograms
   man->Write();
   man->CloseFile();
 

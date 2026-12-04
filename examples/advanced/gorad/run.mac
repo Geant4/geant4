@@ -25,7 +25,7 @@
 #######################################################
 # Define geometry importance biasing
 #######################################################
-/gorad/bias/geomImportance 5 
+/gorad/bias/geomImportance 5
 
 #######################################################
 # Physics of the simulation
@@ -43,13 +43,14 @@
 /gorad/initialize
 
 # Set a very high time threshold to allow all decays to happen
-/process/had/rdm/thresholdForVeryLongDecayTime 1.0e+60 year
+/control/doif {GoradUseRDM} == 1 \
+  /process/had/rdm/thresholdForVeryLongDecayTime 1.0e+60 year
 
 #######################################################
 # Selection of primary particle source
 #######################################################
-/gorad/source/define proton King.spec LW 
-##/gorad/source/define proton Trap.spec LW 
+/gorad/source/define proton King.spec LW
+##/gorad/source/define proton Trap.spec LW
 ##/control/execute gps_point.mac
 ##/control/execute gps_focus.mac
 

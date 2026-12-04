@@ -17,13 +17,13 @@ be used as a substitute for writing good git commit messages!
 
 ## 2024-09-25 A. Sytov (channelingExamples-V11-02-01)
   -added the ch2 example; readme of channeling folder updated
-  -small updates in ch1 example: README updated, deletion of some comments 
+  -small updates in ch1 example: README updated, deletion of some comments
    in DetectorConstruction, {nullptr} added in PrimaryGeneratorAction.
 
 ## 2024-09-02 A. Sytov (channelingExamples-V11-02-00)
   -moved the channeling example into channeling/ch0
   -added the ch1 example
-  -updated tests/ctests_examples/CMakeLists.txt 
+  -updated tests/ctests_examples/CMakeLists.txt
   (added new test for ch1 and updated a test for ch0)
 
 ## 2022-11-02 Vladimir Ivanchenko (channelingExample-V11-00-01)

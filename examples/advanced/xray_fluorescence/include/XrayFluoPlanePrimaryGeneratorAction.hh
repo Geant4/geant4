@@ -33,9 +33,8 @@
 //
 // -------------------------------------------------------------------
 
-
-#ifndef XrayFluoPlanePrimaryGeneratorAction_h
-#define XrayFluoPlanePrimaryGeneratorAction_h 1
+#ifndef XRAYFLUOPLANEPRIMARYGENERATORACTION_H
+#define XRAYFLUOPLANEPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
@@ -51,50 +50,47 @@ class XrayFluoRunAction;
 class XrayFluoPlanePrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
   public:
+    XrayFluoPlanePrimaryGeneratorAction(const XrayFluoPlaneDetectorConstruction*);
 
-    XrayFluoPlanePrimaryGeneratorAction(const XrayFluoPlaneDetectorConstruction*); 
-   
-   ~XrayFluoPlanePrimaryGeneratorAction();
+    ~XrayFluoPlanePrimaryGeneratorAction();
 
   public:
-  void GeneratePrimaries(G4Event*);
+    void GeneratePrimaries(G4Event*);
 
-  //method to set a random impact point on the sample
-  void SetRndmFlag(G4String val) { rndmFlag = val;}
+    // method to set a random impact point on the sample
+    void SetRndmFlag(G4String val) { rndmFlag = val; }
 
-  //method to choose a circular non-point source
-  void SetRndmVert (G4String val) { beam = val;}
+    // method to choose a circular non-point source
+    void SetRndmVert(G4String val) { beam = val; }
 
-  //set the flag for shooting particles according to certain spectra 
-  void SetSpectrum (G4String val) { spectrum= val  ;}
+    // set the flag for shooting particles according to certain spectra
+    void SetSpectrum(G4String val) { spectrum = val; }
 
- //set the flag for shooting particles from an isotropic source
-  void SetIsoVert  (G4String val) { isoVert = val  ;}
+    // set the flag for shooting particles from an isotropic source
+    void SetIsoVert(G4String val) { isoVert = val; }
 
-private:
-//pointer a to G4 service class
-  G4ParticleGun*                particleGun;	  
+  private:
+    // pointer a to G4 service class
+    G4ParticleGun* particleGun;
 
-  //pointer to the geometry
-  const XrayFluoPlaneDetectorConstruction*    XrayFluoDetector;  
-  
-  //messenger of this class
-  XrayFluoPlanePrimaryGeneratorMessenger* gunMessenger; 
-  XrayFluoRunAction*  runManager;
-  
-  //flag for a random impact point 
-  G4String                      rndmFlag;   
-  
-  //flag for a circular non-point source
-  G4String                      beam;
+    // pointer to the geometry
+    const XrayFluoPlaneDetectorConstruction* XrayFluoDetector;
 
- //flag  for shooting particles according to certain spectra 
-  G4String                      spectrum;
+    // messenger of this class
+    XrayFluoPlanePrimaryGeneratorMessenger* gunMessenger;
+    XrayFluoRunAction* runManager;
 
- //flag  for shooting particles from an isotropic source
-  G4String                      isoVert;
+    // flag for a random impact point
+    G4String rndmFlag;
+
+    // flag for a circular non-point source
+    G4String beam;
+
+    // flag  for shooting particles according to certain spectra
+    G4String spectrum;
+
+    // flag  for shooting particles from an isotropic source
+    G4String isoVert;
 };
 
 #endif
-
-

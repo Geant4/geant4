@@ -9,7 +9,7 @@ if (USE_MPI)
   find_package(G4mpi REQUIRED)
 endif()
 #----------------------------------------------------------------------------
-if (DOWNLOAD_GEOMETRY) 
+if (DOWNLOAD_GEOMETRY)
   include(ExternalProject)
   ExternalProject_Add(dnafabric_geometries
   SOURCE_DIR ${PROJECT_BINARY_DIR}/dnafabric_geometries
@@ -46,7 +46,7 @@ if (USE_MPI)
 endif()
 #----------------------------------------------------------------------------
 # Setup Geant4 include directories and compile definitions
-# 
+#
 target_include_directories(${PROJECT_NAME} PUBLIC
                     ${PROJECT_SOURCE_DIR}/include
                     ${Geant4_INCLUDE_DIR}

@@ -26,8 +26,8 @@
 /// \file RunAction.hh
 /// \brief Definition of the RunAction class
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
@@ -45,10 +45,9 @@ class RunAction : public G4UserRunAction
     ~RunAction() override;
 
     void BeginOfRunAction(const G4Run*) override;
-    void   EndOfRunAction(const G4Run*) override;
+    void EndOfRunAction(const G4Run*) override;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

@@ -609,6 +609,11 @@ G4double G4EmBiasingManager::ApplyDirectionalSplitting(std::vector<G4DynamicPart
       }
       for (std::size_t kk = 0; kk < tmpSecondaries.size(); ++kk)
       {
+        // Models may leave null entries after rejecting atomic relaxation secondaries.
+        if (tmpSecondaries[kk] == nullptr)
+        {
+          continue;
+        }
         if (tmpSecondaries[kk]->GetParticleDefinition() == theGamma)
         {
           if (CheckDirection(pos, tmpSecondaries[kk]->GetMomentumDirection()))
@@ -755,6 +760,11 @@ G4double G4EmBiasingManager::ApplyDirectionalSplitting(std::vector<G4DynamicPart
       // for (auto sec : tmpSecondaries) {
       for (std::size_t kk = 0; kk < tmpSecondaries.size(); ++kk)
       {
+        // Models may leave null entries after rejecting atomic relaxation secondaries.
+        if (tmpSecondaries[kk] == nullptr)
+        {
+          continue;
+        }
         if (CheckDirection(pos, tmpSecondaries[kk]->GetMomentumDirection()))
         {
           vd.push_back(tmpSecondaries[kk]);

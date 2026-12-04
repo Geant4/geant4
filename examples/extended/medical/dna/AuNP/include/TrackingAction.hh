@@ -26,8 +26,8 @@
 /// \file TrackingAction.hh
 /// \brief Definition of the TrackingAction class
 
-#ifndef TrackingAction_h
-#define TrackingAction_h 1
+#ifndef TRACKINGACTION_H
+#define TRACKINGACTION_H
 
 #include "G4UserTrackingAction.hh"
 #include "globals.hh"
@@ -36,14 +36,16 @@ class DetectorConstruction;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class TrackingAction final : public G4UserTrackingAction {
-public:
-  TrackingAction();
-  ~TrackingAction() override = default;
-  void PreUserTrackingAction(const G4Track *) override;
-private:
-  G4double fTrackLength = 0;
-  const DetectorConstruction *fpDetector = nullptr;
+class TrackingAction final : public G4UserTrackingAction
+{
+  public:
+    TrackingAction();
+    ~TrackingAction() override = default;
+    void PreUserTrackingAction(const G4Track*) override;
+
+  private:
+    G4double fTrackLength = 0;
+    const DetectorConstruction* fpDetector = nullptr;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

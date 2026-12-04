@@ -10,11 +10,11 @@ in Geant4
 
 The example simulates the channeling of 400 GeV/c protons in bent
 Si crystal. Channeling occurs when particles enter a crystal aligned
-with atomic planes or axes. In bent crystals, the particles are 
-trapped between atomic planes and follow the crystal curvature 
+with atomic planes or axes. In bent crystals, the particles are
+trapped between atomic planes and follow the crystal curvature
 being deflected. If the particle direction is tangent to a bent
 crystal plane is reflected to the opposite direction with respect
-to channeling, i.e., it suffer ‘volume reflection’. The example 
+to channeling, i.e., it suffer ‘volume reflection’. The example
 provides the physical model for planar channeling and volume
 reflection in bent crystals.
 
@@ -34,9 +34,9 @@ crystal with 13.36 microrad x 11.25 microrad divergence.
 ## PHYSICS
 
 In the example the physics of channeling and volume reflection
-has been added to the standard Geant4 physics. The description 
-of the used model can be found in the paper ‘A model for the 
-interaction of high-energy particles in straight and bent 
+has been added to the standard Geant4 physics. The description
+of the used model can be found in the paper ‘A model for the
+interaction of high-energy particles in straight and bent
 crystals implemented in Geant4’ by E. Bagli et al., available
 online at http://arxiv.org/abs/1403.5819
 

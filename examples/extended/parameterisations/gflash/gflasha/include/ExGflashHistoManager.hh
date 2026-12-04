@@ -26,8 +26,8 @@
 /// \file ExGflashHistoManager.hh
 /// \brief Definition of the ExGflashHistoManager class
 
-#ifndef ExGflashHistoManager_h
-#define ExGflashHistoManager_h 1
+#ifndef EXGFLASHHISTOMANAGER_H
+#define EXGFLASHHISTOMANAGER_H
 
 #include "G4AnalysisManager.hh"
 

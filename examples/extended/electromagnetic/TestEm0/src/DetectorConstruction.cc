@@ -37,6 +37,7 @@
 #include "G4Material.hh"
 #include "G4NistManager.hh"
 #include "G4PVPlacement.hh"
+#include "G4PhysicalConstants.hh"
 #include "G4PhysicalVolumeStore.hh"
 #include "G4SolidStore.hh"
 #include "G4SystemOfUnits.hh"
@@ -142,12 +143,12 @@ void DetectorConstruction::DefineMaterials()
   // XenonGas0 (NTP)
   G4double temperature0 = 293.15 * kelvin;
   G4double pressure0 = 1 * atmosphere;
-  G4double density0 = 2.953 * mg / cm3;
+  G4double density0 = pressure0 * Xe->GetA() / (Avogadro * k_Boltzmann * temperature0);
   G4Material* matXe0 =
     new G4Material("XenonGas0", density0, ncomponents = 1, kStateGas, temperature0, pressure0);
   matXe0->AddElement(Xe, natoms = 1);
 
-  // XenonGas1
+  // XenonGas1: retain the ideal-gas approximation also at 50 atmospheres.
   G4double temperature1 = 293.15 * kelvin;
   G4double pressure1 = 50 * atmosphere;
   G4double density1 = density0 * (pressure1 / pressure0) * (temperature0 / temperature1);
@@ -163,7 +164,8 @@ void DetectorConstruction::DefineMaterials()
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
   // the geometry is created once
-  if (fBox) {
+  if (fBox)
+  {
     return fBox;
   }
 
@@ -204,15 +206,18 @@ void DetectorConstruction::SetMaterial(const G4String& materialChoice)
   // search the material by its name, or build it from nist data base
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fMaterial = pttoMaterial;
-    if (fBox) {
+    if (fBox)
+    {
       fBox->GetLogicalVolume()->SetMaterial(fMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     G4cout << "\n " << fMaterial << G4endl;
   }
-  else {
+  else
+  {
     G4cout << "\n--> warning from DetectorConstruction::SetMaterial : " << materialChoice
            << " not found" << G4endl;
   }

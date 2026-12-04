@@ -85,15 +85,18 @@ ScoreStrandBreaks::~ScoreStrandBreaks()
 
 void ScoreStrandBreaks::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpOutputFileUI) {
+  if (command == fpOutputFileUI)
+  {
     fOutputName = newValue;
   }
 
-  if (command == fpBreakEnergyUI) {
+  if (command == fpBreakEnergyUI)
+  {
     fBreakEnergy = fpBreakEnergyUI->GetNewDoubleValue(newValue);
   }
 
-  if (command == fpOutputTypeUI) {
+  if (command == fpOutputTypeUI)
+  {
     fOutputType = newValue;
     G4StrUtil::to_lower(fOutputType);
   }
@@ -104,7 +107,8 @@ void ScoreStrandBreaks::SetNewValue(G4UIcommand* command, G4String newValue)
 G4bool ScoreStrandBreaks::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 {
   G4double edep = aStep->GetTotalEnergyDeposit();
-  if (edep <= 0) {
+  if (edep <= 0)
+  {
     return FALSE;
   }
   fEnergyDeposit += edep;
@@ -132,14 +136,16 @@ G4bool ScoreStrandBreaks::ProcessHits(G4Step* aStep, G4TouchableHistory*)
     return TRUE;
   }
 
-  if (!fDNAInserted) {
+  if (!fDNAInserted)
+  {
     // Insert DNA molecules
     std::vector<std::vector<G4int>> DNADetails = fpDetector->GetDNADetails();
     std::vector<G4ThreeVector> DNAPositions = fpDetector->GetDNAPositions();
     std::vector<G4String> DNAMolecules = fpDetector->GetDNANames();
 
     fpGun->Clean();
-    for (size_t i = 0; i < DNAPositions.size(); i++) {
+    for (size_t i = 0; i < DNAPositions.size(); i++)
+    {
       fpGun->AddMolecule(DNAMolecules[i], DNAPositions[i], 1.0 * ps);
     }
     fpGun->DefineTracks();
@@ -168,13 +174,17 @@ void ScoreStrandBreaks::EndOfEvent(G4HCofThisEvent*)
   fDoseArray[EventID] = Dose / gray;
 
   // Direct Strand Breaks
-  for (auto EventAndElse : fEnergyDepositMap) {
+  for (auto EventAndElse : fEnergyDepositMap)
+  {
     G4int event = EventAndElse.first;
-    for (auto PlasmidAndElse : EventAndElse.second) {
+    for (auto PlasmidAndElse : EventAndElse.second)
+    {
       G4int plasmid = PlasmidAndElse.first;
-      for (auto BaseAndElse : PlasmidAndElse.second) {
+      for (auto BaseAndElse : PlasmidAndElse.second)
+      {
         G4int base = BaseAndElse.first;
-        for (auto StrandAndEdep : BaseAndElse.second) {
+        for (auto StrandAndEdep : BaseAndElse.second)
+        {
           G4int strand = StrandAndEdep.first;
           G4double edep = StrandAndEdep.second;
           if (edep > fBreakEnergy) fDirectDamageMap[event].push_back({plasmid, base, strand});
@@ -189,12 +199,14 @@ void ScoreStrandBreaks::EndOfEvent(G4HCofThisEvent*)
   std::vector<G4Track*> InsertedTracks = fpGun->GetInsertedTracks();
   std::vector<std::vector<G4int>> IndirectBreaks;
 
-  for (size_t i = 0; i < InsertedTracks.size(); i++) {
+  for (size_t i = 0; i < InsertedTracks.size(); i++)
+  {
     if (InsertedTracks[i]->GetTrackStatus() == fStopAndKill)
       IndirectBreaks.push_back(DNADetails[i]);
   }
 
-  for (size_t i = 0; i < IndirectBreaks.size(); i++) {
+  for (size_t i = 0; i < IndirectBreaks.size(); i++)
+  {
     fIndirectDamageMap[EventID].push_back(IndirectBreaks[i]);
   }
 
@@ -217,23 +229,28 @@ void ScoreStrandBreaks::AbsorbResultsFromWorkerScorer(G4VPrimitiveScorer* worker
   DamageMap WorkerIndirectDamageMap = right->fIndirectDamageMap;
   std::map<G4int, G4double> WorkerDose = right->fDoseArray;
 
-  for (auto EventAndBreaks : WorkerDirectDamageMap) {
+  for (auto EventAndBreaks : WorkerDirectDamageMap)
+  {
     G4int EventID = EventAndBreaks.first;
     std::vector<std::vector<G4int>> Breaks = EventAndBreaks.second;
-    for (size_t i = 0; i < Breaks.size(); i++) {
+    for (size_t i = 0; i < Breaks.size(); i++)
+    {
       fDirectDamageMap[EventID].push_back(Breaks[i]);
     }
   }
 
-  for (auto EventAndBreaks : WorkerIndirectDamageMap) {
+  for (auto EventAndBreaks : WorkerIndirectDamageMap)
+  {
     G4int EventID = EventAndBreaks.first;
     std::vector<std::vector<G4int>> Breaks = EventAndBreaks.second;
-    for (size_t i = 0; i < Breaks.size(); i++) {
+    for (size_t i = 0; i < Breaks.size(); i++)
+    {
       fIndirectDamageMap[EventID].push_back(Breaks[i]);
     }
   }
 
-  for (auto EventAndDose : WorkerDose) {
+  for (auto EventAndDose : WorkerDose)
+  {
     G4int EventID = EventAndDose.first;
     G4double dose = EventAndDose.second;
     fDoseArray[EventID] = dose;
@@ -270,7 +287,8 @@ void ScoreStrandBreaks::OutputAndClear(G4double LET, G4double LET_STD)
 {
   if (G4Threading::IsWorkerThread()) return;
 
-  if (fOutputType != "ascii") {
+  if (fOutputType != "ascii")
+  {
     G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
     if (fOutputType == "csv")
@@ -305,9 +323,12 @@ void ScoreStrandBreaks::WriteWithAnalysisManager(G4VAnalysisManager* analysisMan
   analysisManager->CreateNtupleIColumn(fNtupleID, "BreakID");
   analysisManager->FinishNtuple(fNtupleID);
 
-  for (G4int i = 0; i < fnbOfEvents; i++) {
-    if (fDirectDamageMap.find(i) != fDirectDamageMap.end()) {
-      for (size_t j = 0; j < fDirectDamageMap[i].size(); j++) {
+  for (G4int i = 0; i < fnbOfEvents; i++)
+  {
+    if (fDirectDamageMap.find(i) != fDirectDamageMap.end())
+    {
+      for (size_t j = 0; j < fDirectDamageMap[i].size(); j++)
+      {
         std::vector<G4int> Break = fDirectDamageMap[i][j];
         analysisManager->FillNtupleIColumn(fNtupleID, 0, i);
         analysisManager->FillNtupleIColumn(fNtupleID, 1, Break[0]);
@@ -318,8 +339,10 @@ void ScoreStrandBreaks::WriteWithAnalysisManager(G4VAnalysisManager* analysisMan
       }
     }
 
-    if (fIndirectDamageMap.find(i) != fIndirectDamageMap.end()) {
-      for (size_t j = 0; j < fIndirectDamageMap[i].size(); j++) {
+    if (fIndirectDamageMap.find(i) != fIndirectDamageMap.end())
+    {
+      for (size_t j = 0; j < fIndirectDamageMap[i].size(); j++)
+      {
         std::vector<G4int> Break = fIndirectDamageMap[i][j];
         analysisManager->FillNtupleIColumn(fNtupleID, 0, i);
         analysisManager->FillNtupleIColumn(fNtupleID, 1, Break[0]);
@@ -347,9 +370,12 @@ void ScoreStrandBreaks::ASCII(G4double LET, G4double LET_STD)
       << "BP-ID" << std::setw(12) << "Strand-ID" << std::setw(10) << "Break-ID" << std::setw(12)
       << "Dose (Gy) " << G4endl;
 
-  for (G4int i = 0; i < fnbOfEvents; i++) {
-    if (fDirectDamageMap.find(i) != fDirectDamageMap.end()) {
-      for (size_t j = 0; j < fDirectDamageMap[i].size(); j++) {
+  for (G4int i = 0; i < fnbOfEvents; i++)
+  {
+    if (fDirectDamageMap.find(i) != fDirectDamageMap.end())
+    {
+      for (size_t j = 0; j < fDirectDamageMap[i].size(); j++)
+      {
         std::vector<G4int> Break = fDirectDamageMap[i][j];
         dna << std::setw(12) << i << std::setw(12) << Break[0] << std::setw(12) << Break[1]
             << std::setw(12) << Break[2] << std::setw(10) << 1 << std::setw(12) << fDoseArray[i]
@@ -357,8 +383,10 @@ void ScoreStrandBreaks::ASCII(G4double LET, G4double LET_STD)
       }
     }
 
-    if (fIndirectDamageMap.find(i) != fIndirectDamageMap.end()) {
-      for (size_t j = 0; j < fIndirectDamageMap[i].size(); j++) {
+    if (fIndirectDamageMap.find(i) != fIndirectDamageMap.end())
+    {
+      for (size_t j = 0; j < fIndirectDamageMap[i].size(); j++)
+      {
         std::vector<G4int> Break = fIndirectDamageMap[i][j];
         dna << std::setw(12) << i << std::setw(12) << Break[0] << std::setw(12) << Break[1]
             << std::setw(12) << Break[2] << std::setw(10) << 2 << std::setw(12) << fDoseArray[i]

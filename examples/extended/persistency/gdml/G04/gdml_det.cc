@@ -50,7 +50,8 @@ int main(int argc, char** argv)
   G4cout << "Usage: gdml_det <intput_gdml_file:mandatory>" << G4endl;
   G4cout << G4endl;
 
-  if (argc < 2) {
+  if (argc < 2)
+  {
     G4cout << "Error! Mandatory input file is not specified!" << G4endl;
     G4cout << G4endl;
     return -1;
@@ -59,7 +60,8 @@ int main(int argc, char** argv)
   // Detect interactive mode (if only one argument) and define UI session
   //
   G4UIExecutive* ui = 0;
-  if (argc == 2) {
+  if (argc == 2)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 

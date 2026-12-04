@@ -14,9 +14,9 @@ be used as a substitute for writing good git commit messages!
 
 ## 2022-11-11 Alberto Ribon (had-theo-HE-V11-00-02)
 - G4TheoFSGenerator: simplified treatment for low-energy inelastic nuclear
-  reactions of light hypernuclei (because Bertini and Binary intra-nuclear 
+  reactions of light hypernuclei (because Bertini and Binary intra-nuclear
   cascade models are not applicable for these projectiles).
-  Note that for light anti-hypernuclei, FTF works fine down to zero 
+  Note that for light anti-hypernuclei, FTF works fine down to zero
   kinetic energy.
 
 ## 2022-05-25 Alberto Ribon (had-theo-HE-V11-00-01)
@@ -31,7 +31,7 @@ be used as a substitute for writing good git commit messages!
 # History entries prior to 11.0
 
 04-Aug-2021, Alberto Ribon              (had-theo-HE-V10-07-03)
-- G4TheoFSGenerator, G4QuasiElasticChannel, G4CRCoalescence : 
+- G4TheoFSGenerator, G4QuasiElasticChannel, G4CRCoalescence :
   set creator model ID for the secondaries, using the new version of
   G4PhysicsModelCatalog
 
@@ -39,7 +39,7 @@ be used as a substitute for writing good git commit messages!
 - G4TheoFSGenerator : added accessor (i.e. "Get") methods for the
   corresponding setter methods (i.e. "Set", already existing).
   This can be useful for users to access at run-time some information
-  available from a hadronic final-state model.  
+  available from a hadronic final-state model.
 
 16-Apr-2021, Ben Morgan                 (had-theo-HE-V10-07-01)
 - Migrate build to modular CMake API

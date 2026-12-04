@@ -10,7 +10,7 @@
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -18,7 +18,7 @@
                              WWW : http://geant4.org/
 **************************************************************
 
- creating G4RunManagerKernel 0x1a53b20
+ creating G4RunManagerKernel 0x1715800
  G4ChordFinder: stepperDriverId: 2
 
 The materials defined are : 
@@ -94,15 +94,15 @@ G4Transportation:  Current values for thresholds related to  the killing of loop
     Important Energy = 250  ( above this tracks are given multiple chances ) 
     Extra Trials     = 10 'important' tracks, i.e. those above 'important' energy 
  G4Transportation constructor> set fShortStepOptimisation to false
-0x1d0e170G4ErrorPhysicsList:: particle process manager e+ = 0x1d12b00
-0x1d0dfd0G4ErrorPhysicsList:: particle process manager e- = 0x1d135e0
-0x1d0de30G4ErrorPhysicsList:: particle process manager gamma = 0x1d137f0
-0x1d0f530G4ErrorPhysicsList:: particle process manager geantino = 0x1d16c20
-0x1d0e350G4ErrorPhysicsList:: particle process manager mu+ = 0x1d16e70
-0x1d0e6a0G4ErrorPhysicsList:: particle process manager mu- = 0x1d11e70
-0x1d0ea80G4ErrorPhysicsList:: particle process manager pi+ = 0x1d16fe0
-0x1d0eee0G4ErrorPhysicsList:: particle process manager pi- = 0x1d17210
-0x1d0f300G4ErrorPhysicsList:: particle process manager proton = 0x1d17460
+0x19ccdd0G4ErrorPhysicsList:: particle process manager e+ = 0x19d1700
+0x19ccc30G4ErrorPhysicsList:: particle process manager e- = 0x19d21e0
+0x19cca90G4ErrorPhysicsList:: particle process manager gamma = 0x19d23f0
+0x19ce130G4ErrorPhysicsList:: particle process manager geantino = 0x19d5820
+0x19ccfb0G4ErrorPhysicsList:: particle process manager mu+ = 0x19d5a70
+0x19cd300G4ErrorPhysicsList:: particle process manager mu- = 0x19d5cc0
+0x19cd6e0G4ErrorPhysicsList:: particle process manager pi+ = 0x19d5f10
+0x19cdaf0G4ErrorPhysicsList:: particle process manager pi- = 0x19d6160
+0x19cdf00G4ErrorPhysicsList:: particle process manager proton = 0x19d63b0
 physicsList->CheckParticleList() start.
 physicsList->setCut() start.
  G4ChordFinder: stepperDriverId: 2
@@ -122,7 +122,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -268,7 +267,7 @@ G4VoxelisationHelper::ReportVoxelStats -- Voxel Statistics
 /geant4e/limits/stepLength 100 mm
 Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
     0        0        0        0  1.99e+04        0        0         0        BEAM initStep
-### G4EnergyLossForExtrapolator::Initialisation tables= 0x1d18d30  initializer:1  ThreadID=-2
+### G4EnergyLossForExtrapolator::Initialisation tables= 0x19d7a30  initializer:1  ThreadID=-2
 ### G4TablesForExtrapolator::Initialisation for 4 couples.
 G4TablesForExtrapolator::ComputeElectronDEDX for e- Ncouples=4
 G4TablesForExtrapolator::ComputeElectronDEDX for e+ Ncouples=4
@@ -287,7 +286,7 @@ G4TablesForExtrapolator::ComputeTransportXS for e-
     9      550     2.26        0  2.04e+04      183      100       550        DVEC G4ErrorStepLengthLimit
    10      550     2.26        0  2.04e+04  0.00509  0.00278       550        DVEC Transportation
    11      650     3.15        0  2.06e+04      183      100       650        DVEC G4ErrorStepLengthLimit
-   12      650     3.15        0  2.06e+04  0.00726  0.00396       650        SOLN Transportation
+   12      650     3.15        0  2.06e+04  0.00727  0.00396       650        SOLN Transportation
    13      750     4.18        0  2.07e+04     59.6      100       750        SOLN G4ErrorStepLengthLimit
    14      750     4.18        0  2.07e+04  0.00319  0.00535       750        DVEH Transportation
    15      850     5.36        0  2.09e+04      165      100       850        DVEH G4ErrorStepLengthLimit
@@ -316,14 +315,14 @@ G4TablesForExtrapolator::ComputeTransportXS for e-
    38 2.15e+03     33.3        0  2.23e+04   0.0336      100  2.15e+03        MUON G4ErrorStepLengthLimit
    39 2.21e+03     35.1        0  2.23e+04   0.0202     60.2  2.21e+03        MUON Transportation
  $$$ PROPAGATION ENDED 
- Position: (2210,35.10139863744025,0)
- Momentum: (22433.60210485377,696.187614657504,0)
+ Position: (2210,35.10134103703911,0)
+ Momentum: (22433.70312107119,696.1889753558927,0)
  Error: 
-  9.873458087747871e-08                       0   3.726996929504522e-08   2.667675513640633e-06                       0 
-                      0   3.518771209654503e-05                       0                       0    0.004070113856853834 
-  3.726996929504522e-08                       0   3.519238636947503e-05    0.004422018358407395                       0 
-  2.667675513640633e-06                       0    0.004422018358407395       0.625876327620946                       0 
-                      0    0.004070113856853834                       0                       0      0.5409589013525661 
+   9.87329796186981e-08                       0   3.726946525342551e-08   2.667645643729912e-06                       0 
+                      0   3.518754725736798e-05                       0                       0    0.004421932850986713 
+  3.726946525342551e-08                       0   3.519222148196901e-05    0.004422001644952255                       0 
+  2.667645643729912e-06                       0    0.004422001644952255      0.6258743853977777                       0 
+                      0    0.004421932850986713                       0                       0      0.6258703671283607 
 
 Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
     0        0        0        0  1.99e+04        0        0         0        BEAM initStep
@@ -338,7 +337,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
     9      550     2.26        0  2.04e+04      183      100       550        DVEC G4ErrorStepLengthLimit
    10      550     2.26        0  2.04e+04  0.00509  0.00278       550        DVEC Transportation
    11      650     3.15        0  2.06e+04      183      100       650        DVEC G4ErrorStepLengthLimit
-   12      650     3.15        0  2.06e+04  0.00726  0.00396       650        SOLN Transportation
+   12      650     3.15        0  2.06e+04  0.00727  0.00396       650        SOLN Transportation
    13      750     4.18        0  2.07e+04     59.6      100       750        SOLN G4ErrorStepLengthLimit
    14      750     4.18        0  2.07e+04  0.00319  0.00535       750        DVEH Transportation
    15      850     5.36        0  2.09e+04      165      100       850        DVEH G4ErrorStepLengthLimit
@@ -367,14 +366,14 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
    38 2.15e+03     33.3        0  2.23e+04   0.0336      100  2.15e+03        MUON G4ErrorStepLengthLimit
    39 2.21e+03     35.1        0  2.23e+04   0.0202     60.2  2.21e+03        MUON Transportation
  $$$ PROPAGATION ENDED 
- Position: (2210,35.10139863744025,0)
- Momentum: (22433.60210485377,696.187614657504,0)
+ Position: (2210,35.10134103703911,0)
+ Momentum: (22433.70312107119,696.1889753558927,0)
  Error: 
-  9.873458087747871e-08                       0   3.726996929504522e-08   2.667675513640633e-06                       0 
-                      0   3.518771209654503e-05                       0                       0    0.004070113856853834 
-  3.726996929504522e-08                       0   3.519238636947503e-05    0.004422018358407395                       0 
-  2.667675513640633e-06                       0    0.004422018358407395       0.625876327620946                       0 
-                      0    0.004070113856853834                       0                       0      0.5409589013525661 
+   9.87329796186981e-08                       0   3.726946525342551e-08   2.667645643729912e-06                       0 
+                      0   3.518754725736798e-05                       0                       0    0.004421932850986713 
+  3.726946525342551e-08                       0   3.519222148196901e-05    0.004422001644952255                       0 
+  2.667645643729912e-06                       0    0.004422001644952255      0.6258743853977777                       0 
+                      0    0.004421932850986713                       0                       0      0.6258703671283607 
 
 Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolume ProcName
     0        0        0        0  1.99e+04        0        0         0        BEAM initStep
@@ -389,7 +388,7 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
     9      550     2.26        0  2.04e+04      183      100       550        DVEC G4ErrorStepLengthLimit
    10      550     2.26        0  2.04e+04  0.00509  0.00278       550        DVEC Transportation
    11      650     3.15        0  2.06e+04      183      100       650        DVEC G4ErrorStepLengthLimit
-   12      650     3.15        0  2.06e+04  0.00726  0.00396       650        SOLN Transportation
+   12      650     3.15        0  2.06e+04  0.00727  0.00396       650        SOLN Transportation
    13      750     4.18        0  2.07e+04     59.6      100       750        SOLN G4ErrorStepLengthLimit
    14      750     4.18        0  2.07e+04  0.00319  0.00535       750        DVEH Transportation
    15      850     5.36        0  2.09e+04      165      100       850        DVEH G4ErrorStepLengthLimit
@@ -418,12 +417,12 @@ Step#    X(mm)    Y(mm)    Z(mm) KinE(MeV)  dE(MeV) StepLeng TrackLeng  NextVolu
    38 2.15e+03     33.3        0  2.23e+04   0.0336      100  2.15e+03        MUON G4ErrorStepLengthLimit
    39 2.21e+03     35.1        0  2.23e+04   0.0202     60.2  2.21e+03        MUON Transportation
  $$$ PROPAGATION ENDED 
- Position: (2210,35.10139863744025,0)
- Momentum: (22433.60210485377,696.187614657504,0)
+ Position: (2210,35.10134103703911,0)
+ Momentum: (22433.70312107119,696.1889753558927,0)
  Error: 
-  9.873458087747871e-08                       0   3.726996929504522e-08   2.667675513640633e-06                       0 
-                      0   3.518771209654503e-05                       0                       0    0.004070113856853834 
-  3.726996929504522e-08                       0   3.519238636947503e-05    0.004422018358407395                       0 
-  2.667675513640633e-06                       0    0.004422018358407395       0.625876327620946                       0 
-                      0    0.004070113856853834                       0                       0      0.5409589013525661 
+   9.87329796186981e-08                       0   3.726946525342551e-08   2.667645643729912e-06                       0 
+                      0   3.518754725736798e-05                       0                       0    0.004421932850986713 
+  3.726946525342551e-08                       0   3.519222148196901e-05    0.004422001644952255                       0 
+  2.667645643729912e-06                       0    0.004422001644952255      0.6258743853977777                       0 
+                      0    0.004421932850986713                       0                       0      0.6258703671283607 
 

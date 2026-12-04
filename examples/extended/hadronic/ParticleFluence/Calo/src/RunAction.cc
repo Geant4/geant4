@@ -56,11 +56,13 @@ void RunAction::BeginOfRunAction(const G4Run* aRun)
   G4cout << "### Run " << aRun->GetRunID() << " starts." << G4endl;
   Run* run = const_cast<Run*>(static_cast<const Run*>(aRun));
   if (run == nullptr) return;
-  if (fSteppingAction != nullptr) {
+  if (fSteppingAction != nullptr)
+  {
     fSteppingAction->Initialize();
     fSteppingAction->SetRunPointer(run);
   }
-  if (fTrackingAction != nullptr) {
+  if (fTrackingAction != nullptr)
+  {
     fTrackingAction->Initialize();
     fTrackingAction->SetRunPointer(run);
   }

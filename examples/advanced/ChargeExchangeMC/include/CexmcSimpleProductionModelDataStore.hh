@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,78 +46,74 @@
 
 #ifdef CEXMC_USE_PERSISTENCY
 
-#include <boost/serialization/access.hpp>
-#include "CexmcSimpleLorentzVectorStore.hh"
+#  include "CexmcSimpleLorentzVectorStore.hh"
 
-class  CexmcProductionModelData;
+#  include <boost/serialization/access.hpp>
 
+class CexmcProductionModelData;
 
-class  CexmcSimpleProductionModelDataStore
+class CexmcSimpleProductionModelDataStore
 {
-    friend class  boost::serialization::access;
-#ifdef CEXMC_USE_CUSTOM_FILTER
-    friend class  CexmcASTEval;
-#endif
+    friend class boost::serialization::access;
+#  ifdef CEXMC_USE_CUSTOM_FILTER
+    friend class CexmcASTEval;
+#  endif
 
-    public:
-        CexmcSimpleProductionModelDataStore();
+  public:
+    CexmcSimpleProductionModelDataStore();
 
-        CexmcSimpleProductionModelDataStore(
-                                    const CexmcProductionModelData &  pmData );
+    CexmcSimpleProductionModelDataStore(const CexmcProductionModelData& pmData);
 
-    public:
-        operator CexmcProductionModelData() const;
+  public:
+    operator CexmcProductionModelData() const;
 
-    private:
-        template  < typename  Archive >
-        void  serialize( Archive &  archive, const unsigned int  version );
+  private:
+    template<typename Archive>
+    void serialize(Archive& archive, const unsigned int version);
 
-    private:
-        CexmcSimpleLorentzVectorStore  incidentParticleSCM;
+  private:
+    CexmcSimpleLorentzVectorStore incidentParticleSCM;
 
-        CexmcSimpleLorentzVectorStore  incidentParticleLAB;
+    CexmcSimpleLorentzVectorStore incidentParticleLAB;
 
-        CexmcSimpleLorentzVectorStore  nucleusParticleSCM;
+    CexmcSimpleLorentzVectorStore nucleusParticleSCM;
 
-        CexmcSimpleLorentzVectorStore  nucleusParticleLAB;
+    CexmcSimpleLorentzVectorStore nucleusParticleLAB;
 
-        CexmcSimpleLorentzVectorStore  outputParticleSCM;
+    CexmcSimpleLorentzVectorStore outputParticleSCM;
 
-        CexmcSimpleLorentzVectorStore  outputParticleLAB;
+    CexmcSimpleLorentzVectorStore outputParticleLAB;
 
-        CexmcSimpleLorentzVectorStore  nucleusOutputParticleSCM;
+    CexmcSimpleLorentzVectorStore nucleusOutputParticleSCM;
 
-        CexmcSimpleLorentzVectorStore  nucleusOutputParticleLAB;
+    CexmcSimpleLorentzVectorStore nucleusOutputParticleLAB;
 
-        G4int                          incidentParticle;
+    G4int incidentParticle;
 
-        G4int                          nucleusParticle;
+    G4int nucleusParticle;
 
-        G4int                          outputParticle;
+    G4int outputParticle;
 
-        G4int                          nucleusOutputParticle;
+    G4int nucleusOutputParticle;
 };
 
-
-template  < typename  Archive >
-void  CexmcSimpleProductionModelDataStore::serialize( Archive &  archive,
-                                                      const unsigned int )
+template<typename Archive>
+void CexmcSimpleProductionModelDataStore::serialize(Archive& archive, const unsigned int)
 {
-    archive & incidentParticleSCM;
-    archive & incidentParticleLAB;
-    archive & nucleusParticleSCM;
-    archive & nucleusParticleLAB;
-    archive & outputParticleSCM;
-    archive & outputParticleLAB;
-    archive & nucleusOutputParticleSCM;
-    archive & nucleusOutputParticleLAB;
-    archive & incidentParticle;
-    archive & nucleusParticle;
-    archive & outputParticle;
-    archive & nucleusOutputParticle;
+  archive & incidentParticleSCM;
+  archive & incidentParticleLAB;
+  archive & nucleusParticleSCM;
+  archive & nucleusParticleLAB;
+  archive & outputParticleSCM;
+  archive & outputParticleLAB;
+  archive & nucleusOutputParticleSCM;
+  archive & nucleusOutputParticleLAB;
+  archive & incidentParticle;
+  archive & nucleusParticle;
+  archive & outputParticle;
+  archive & nucleusOutputParticle;
 }
 
 #endif
 
 #endif
-

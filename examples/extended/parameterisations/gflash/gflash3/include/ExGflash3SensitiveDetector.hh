@@ -44,7 +44,6 @@ class G4TouchableHistory;
 class ExGflash3SensitiveDetector : public G4VSensitiveDetector, public G4VGFlashSensitiveDetector
 {
   public:
-
     ExGflash3SensitiveDetector(G4String);
     ~ExGflash3SensitiveDetector() override;
 
@@ -54,7 +53,6 @@ class ExGflash3SensitiveDetector : public G4VSensitiveDetector, public G4VGFlash
     void EndOfEvent(G4HCofThisEvent*) override;
 
   private:
-
     ExGflashHitsCollection* fCaloHitsCollection;
     G4int fHCID{-1};
 };

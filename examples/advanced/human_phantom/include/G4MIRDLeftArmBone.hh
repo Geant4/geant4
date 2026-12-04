@@ -28,21 +28,22 @@
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
 
-#ifndef G4MIRDLeftArmBone_h
-#define G4MIRDLeftArmBone_h 1
+#ifndef G4MIRDLEFTARMBONE_H
+#define G4MIRDLEFTARMBONE_H
 
-#include "G4VPhysicalVolume.hh"
 #include "G4VOrgan.hh"
+#include "G4VPhysicalVolume.hh"
 
 class G4VPhysicalVolume;
 class G4LogicalVolume;
 
-class G4MIRDLeftArmBone: public G4VOrgan
+class G4MIRDLeftArmBone : public G4VOrgan
 {
-public:
-  G4MIRDLeftArmBone()=default;
-  ~G4MIRDLeftArmBone() override = default;
+  public:
+    G4MIRDLeftArmBone() = default;
+    ~G4MIRDLeftArmBone() override = default;
 
-  G4VPhysicalVolume* Construct(const G4String&,G4VPhysicalVolume*, const G4String&, G4bool, G4bool) override;
+    G4VPhysicalVolume* Construct(const G4String&, G4VPhysicalVolume*, const G4String&, G4bool,
+                                 G4bool) override;
 };
 #endif

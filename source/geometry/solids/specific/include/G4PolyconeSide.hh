@@ -283,6 +283,8 @@ class G4PolyconeSide : public G4VCSGface
       deltaPhi;  // Delta phi (0 to 2pi), if phiIsOpen
     G4bool phiIsOpen = false;  // True if there is a phi slice
     G4bool allBehind = false;  // True if the entire solid is "behind" this face
+    G4bool fConcaveStart = false, fConcaveEnd = false;
+    G4bool fEdgeUseZ = false, fEdgeForward = false;
 
     G4IntersectingCone* cone = nullptr;  // Our intersecting utility class
 
@@ -303,6 +305,7 @@ class G4PolyconeSide : public G4VCSGface
 
     G4double kCarTolerance;  // Geometrical surface thickness
     G4double fSurfaceArea = 0.0;  // Used for surface calculation
+    G4double fEdgeStartLimit = 0., fEdgeEndLimit = 0.;
 
     G4int instanceID;
     // This field is used as instance ID.

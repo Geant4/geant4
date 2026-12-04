@@ -45,8 +45,17 @@ class G4ParticleHPVector;
 class G4ParticleHPIsoProbabilityTable;
 class G4PhysicsTable;
 
+#include "G4HadronicException.hh"
+
 struct E_isoAng;
 struct E_P_E_isoAng;
+
+enum G4HPMultiMethod
+{
+  G4HPMultiPoisson,
+  G4HPMultiBetweenInts,
+  G4HPMultiBernoulli
+};
 
 class G4ParticleHPManager
 {
@@ -76,7 +85,7 @@ class G4ParticleHPManager
     G4bool GetUseDBRC() const { return USE_DBRC; }
     G4bool GetCheckHPNames() const { return CHECK_HP_NAMES; }
     G4bool GetPHPCheck() const { return PHP_CHECK; }
-    G4bool GetPHCUsePoisson() const { return PHP_USE_POISSON; }
+    G4HPMultiMethod GetMultiplicityMethod() const { return theMultiplicityMethod; }
     G4bool GetDEBUG() const { return DEBUG; }
 
     const G4String& GetNeutronHPPath() const { return fDataPath[0]; };
@@ -222,6 +231,28 @@ class G4ParticleHPManager
     void SetMaxEnergyDBRC(G4double val) { theMaxEnergyDBRC = val; }
     void SetMaxEnergyDoppler(G4double val) { theMaxEnergyDoppler = val; }
 
+    void SetMultiplicityMethod(G4String method)
+    {
+      if (method == "Poisson")
+      {
+        theMultiplicityMethod = G4HPMultiPoisson;
+      }
+      else if (method == "BetweenInts")
+      {
+        theMultiplicityMethod = G4HPMultiBetweenInts;
+      }
+      else if (method == "Bernoulli")
+      {
+        theMultiplicityMethod = G4HPMultiBernoulli;
+      }
+      else
+      {
+        throw G4HadronicException(
+          __FILE__, __LINE__,
+          ("multiplicity method unknown to G4ParticleHPManager" + G4String(method)).c_str());
+      }
+    }
+
     G4ParticleHPManager(G4ParticleHPManager&) = delete;
     G4ParticleHPManager& operator=(const G4ParticleHPManager& right) = delete;
 
@@ -247,7 +278,7 @@ class G4ParticleHPManager
     G4bool USE_DBRC{false};
     G4bool CHECK_HP_NAMES{false};
     G4bool PHP_CHECK{true};
-    G4bool PHP_USE_POISSON{false};
+
     G4bool DEBUG{false};
     G4bool isPrinted{false};
 
@@ -279,6 +310,7 @@ class G4ParticleHPManager
     G4double theMaxEnergyDoppler;
 
     G4String fDataPath[6]{""};
+    G4HPMultiMethod theMultiplicityMethod;
 
     std::vector<std::map<G4int, G4ParticleHPIsoProbabilityTable*>>* theProbabilityTables{nullptr};
     std::vector<std::pair<G4double, G4double>>* theURRlimits{nullptr};

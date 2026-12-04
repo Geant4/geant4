@@ -32,27 +32,24 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+#ifndef XRAYTESDETDETECTORMESSENGER_H
+#define XRAYTESDETDETECTORMESSENGER_H
 
-#ifndef XrayTESdetDetectorMessenger_h
-#define XrayTESdetDetectorMessenger_h 1
-
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class XrayTESdetDetectorConstruction;
 class G4UIcommand;
 class G4UIcmdWithAString;
 
-class XrayTESdetDetectorMessenger: public G4UImessenger
+class XrayTESdetDetectorMessenger : public G4UImessenger
 {
   public:
-
     explicit XrayTESdetDetectorMessenger(XrayTESdetDetectorConstruction*);
     ~XrayTESdetDetectorMessenger() override;
     void SetNewValue(G4UIcommand*, G4String) override;
 
   private:
-
     XrayTESdetDetectorConstruction* fpDetector;
     G4UIcmdWithAString* fTheReadCommand;
 };

@@ -26,8 +26,8 @@
 /// \file HistoManager.hh
 /// \brief Definition of the HistoManager class
 
-#ifndef HistoManager_h
-#define HistoManager_h 1
+#ifndef HISTOMANAGER_H
+#define HISTOMANAGER_H
 
 #include "G4AnalysisManager.hh"
 #include "globals.hh"
@@ -36,14 +36,16 @@ class DetectorConstruction;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class HistoManager {
-public:
-  HistoManager();
-  ~HistoManager() = default;
-private:
-  void Book() const;
-  G4String fFileName = "";
-  const DetectorConstruction *fpDetector = nullptr;
+class HistoManager
+{
+  public:
+    HistoManager();
+    ~HistoManager() = default;
+
+  private:
+    void Book() const;
+    G4String fFileName = "";
+    const DetectorConstruction* fpDetector = nullptr;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -89,7 +89,8 @@ DicomDetectorConstruction::~DicomDetectorConstruction() {}
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 G4VPhysicalVolume* DicomDetectorConstruction::Construct()
 {
-  if (!fConstructed || fWorld_phys == 0) {
+  if (!fConstructed || fWorld_phys == 0)
+  {
     fConstructed = true;
     InitialisationOfMaterials();
 
@@ -400,10 +401,12 @@ void DicomDetectorConstruction::ReadPhantomDataNew()
   fin >> nMaterials;
   G4String mateName;
   G4int nmate;
-  for (G4int ii = 0; ii < nMaterials; ++ii) {
+  for (G4int ii = 0; ii < nMaterials; ++ii)
+  {
     fin >> nmate;
     fin >> mateName;
-    if (mateName[0] == '"' && mateName[mateName.length() - 1] == '"') {
+    if (mateName[0] == '"' && mateName[mateName.length() - 1] == '"')
+    {
       mateName = mateName.substr(1, mateName.length() - 2);
     }
     G4cout << "GmReadPhantomG4Geometry::ReadPhantomData reading nmate " << ii << " = " << nmate
@@ -415,12 +418,15 @@ void DicomDetectorConstruction::ReadPhantomDataNew()
 
     G4Material* mate = 0;
     const G4MaterialTable* matTab = G4Material::GetMaterialTable();
-    for (auto matite = matTab->cbegin(); matite != matTab->cend(); ++matite) {
-      if ((*matite)->GetName() == mateName) {
+    for (auto matite = matTab->cbegin(); matite != matTab->cend(); ++matite)
+    {
+      if ((*matite)->GetName() == mateName)
+      {
         mate = *matite;
       }
     }
-    if (mate == 0) {
+    if (mate == 0)
+    {
       mate = G4NistManager::Instance()->FindOrBuildMaterial(mateName);
     }
     if (!mate)
@@ -444,13 +450,17 @@ void DicomDetectorConstruction::ReadPhantomDataNew()
 #  endif
 
   fMateIDs = new size_t[fNoVoxelsX * fNoVoxelsY * fNoVoxelsZ];
-  for (G4int iz = 0; iz < fNoVoxelsZ; ++iz) {
-    for (G4int iy = 0; iy < fNoVoxelsY; ++iy) {
-      for (G4int ix = 0; ix < fNoVoxelsX; ++ix) {
+  for (G4int iz = 0; iz < fNoVoxelsZ; ++iz)
+  {
+    for (G4int iy = 0; iy < fNoVoxelsY; ++iy)
+    {
+      for (G4int ix = 0; ix < fNoVoxelsX; ++ix)
+      {
         G4int mateID;
         fin >> mateID;
         G4int nnew = ix + (iy)*fNoVoxelsX + (iz)*fNoVoxelsX * fNoVoxelsY;
-        if (mateID < 0 || mateID >= nMaterials) {
+        if (mateID < 0 || mateID >= nMaterials)
+        {
           G4Exception("GmReadPhantomG4Geometry::ReadPhantomData", "Wrong index in phantom file",
                       FatalException,
                       G4String("It should be between 0 and "
@@ -475,7 +485,8 @@ void DicomDetectorConstruction::ReadVoxelDensities(std::ifstream& fin)
   G4String stemp;
   std::map<G4int, std::pair<G4double, G4double>> densiMinMax;
   std::map<G4int, std::pair<G4double, G4double>>::iterator mpite;
-  for (G4int ii = 0; ii < G4int(fPhantomMaterialsOriginal.size()); ++ii) {
+  for (G4int ii = 0; ii < G4int(fPhantomMaterialsOriginal.size()); ++ii)
+  {
     densiMinMax[ii] = std::pair<G4double, G4double>(DBL_MAX, -DBL_MAX);
   }
 
@@ -484,7 +495,8 @@ void DicomDetectorConstruction::ReadVoxelDensities(std::ifstream& fin)
   if (part) densityDiff = G4UIcommand::ConvertToDouble(part);
 
   std::map<G4int, G4double> densityDiffs;
-  for (G4int ii = 0; ii < G4int(fPhantomMaterialsOriginal.size()); ++ii) {
+  for (G4int ii = 0; ii < G4int(fPhantomMaterialsOriginal.size()); ++ii)
+  {
     densityDiffs[ii] = densityDiff;  // currently all materials with same step
   }
   //  densityDiffs[0] = 0.0001; //air
@@ -494,9 +506,12 @@ void DicomDetectorConstruction::ReadVoxelDensities(std::ifstream& fin)
 
   //---- Read the material densities
   G4double dens;
-  for (G4int iz = 0; iz < fNoVoxelsZ; ++iz) {
-    for (G4int iy = 0; iy < fNoVoxelsY; ++iy) {
-      for (G4int ix = 0; ix < fNoVoxelsX; ++ix) {
+  for (G4int iz = 0; iz < fNoVoxelsZ; ++iz)
+  {
+    for (G4int iy = 0; iy < fNoVoxelsY; ++iy)
+    {
+      for (G4int ix = 0; ix < fNoVoxelsX; ++ix)
+      {
         fin >> dens;
         G4int copyNo = ix + (iy)*fNoVoxelsX + (iz)*fNoVoxelsX * fNoVoxelsY;
 
@@ -522,13 +537,15 @@ void DicomDetectorConstruction::ReadVoxelDensities(std::ifstream& fin)
         std::pair<G4Material*, G4int> matdens((*imite).second, densityBin);
 
         auto mppite = newMateDens.find(matdens);
-        if (mppite != newMateDens.cend()) {
+        if (mppite != newMateDens.cend())
+        {
           matInfo* mi = (*mppite).second;
           mi->fSumdens += dens;
           mi->fNvoxels++;
           fMateIDs[copyNo] = fPhantomMaterialsOriginal.size() - 1 + mi->fId;
         }
-        else {
+        else
+        {
           matInfo* mi = new matInfo;
           mi->fSumdens = dens;
           mi->fNvoxels = 1;
@@ -540,8 +557,10 @@ void DicomDetectorConstruction::ReadVoxelDensities(std::ifstream& fin)
     }
   }
 
-  if (densityDiff != -1.) {
-    for (mpite = densiMinMax.begin(); mpite != densiMinMax.end(); ++mpite) {
+  if (densityDiff != -1.)
+  {
+    for (mpite = densiMinMax.begin(); mpite != densiMinMax.end(); ++mpite)
+    {
 #ifdef G4VERBOSE
       G4cout << "DicomDetectorConstruction::ReadVoxelDensities"
              << " ORIG MATERIALS DENSITY " << (*mpite).first << " MIN " << (*mpite).second.first
@@ -559,7 +578,8 @@ void DicomDetectorConstruction::ReadVoxelDensities(std::ifstream& fin)
   }
   //
   //---- Build and add new materials
-  for (auto mppite = newMateDens.cbegin(); mppite != newMateDens.cend(); ++mppite) {
+  for (auto mppite = newMateDens.cbegin(); mppite != newMateDens.cend(); ++mppite)
+  {
     G4double averdens = (*mppite).second->fSumdens / (*mppite).second->fNvoxels;
     G4double saverdens = G4int(1000.001 * averdens) / 1000.;
 #ifndef G4VERBOSE
@@ -582,7 +602,8 @@ void DicomDetectorConstruction::ReadPhantomData()
   std::ifstream finDF(dataFile.c_str());
   G4String fname;
 
-  if (finDF.good() != 1) {
+  if (finDF.good() != 1)
+  {
     G4String descript = "Problem reading data file: " + dataFile;
     G4Exception(" DicomDetectorConstruction::ReadPhantomData", " ", FatalException, descript);
   }
@@ -591,7 +612,8 @@ void DicomDetectorConstruction::ReadPhantomData()
   finDF >> compression;  // not used here
   finDF >> fNoFiles;
 
-  for (G4int i = 0; i < fNoFiles; ++i) {
+  for (G4int i = 0; i < fNoFiles; ++i)
+  {
     finDF >> fname;
 
     //--- Read one data file
@@ -616,7 +638,8 @@ void DicomDetectorConstruction::ReadPhantomDataFile(const G4String& fname)
 #endif
 
   std::ifstream fin(fname.c_str(), std::ios_base::in);
-  if (!fin.is_open()) {
+  if (!fin.is_open())
+  {
     G4Exception("DicomDetectorConstruction::ReadPhantomDataFile", "", FatalErrorInArgument,
                 G4String("File not found " + fname).c_str());
   }
@@ -625,15 +648,20 @@ void DicomDetectorConstruction::ReadPhantomDataFile(const G4String& fname)
   char* part = std::getenv("DICOM_CHANGE_MATERIAL_DENSITY");
   G4double densityDiff = -1.;
   if (part) densityDiff = G4UIcommand::ConvertToDouble(part);
-  if (densityDiff != -1.) {
-    for (unsigned int ii = 0; ii < fOriginalMaterials.size(); ++ii) {
+  if (densityDiff != -1.)
+  {
+    for (unsigned int ii = 0; ii < fOriginalMaterials.size(); ++ii)
+    {
       fDensityDiffs[ii] = densityDiff;  // currently all materials with
       // same difference
     }
   }
-  else {
-    if (fMaterials.size() == 0) {  // do it only for first slice
-      for (unsigned int ii = 0; ii < fOriginalMaterials.size(); ++ii) {
+  else
+  {
+    if (fMaterials.size() == 0)
+    {  // do it only for first slice
+      for (unsigned int ii = 0; ii < fOriginalMaterials.size(); ++ii)
+      {
         fMaterials.push_back(fOriginalMaterials[ii]);
       }
     }
@@ -647,7 +675,8 @@ void DicomDetectorConstruction::ReadPhantomDataFile(const G4String& fname)
   G4int nVoxels = sliceHeader->GetNoVoxels();
 
   //--- If first slice, initiliaze fMateIDs
-  if (fZSliceHeaders.size() == 1) {
+  if (fZSliceHeaders.size() == 1)
+  {
     // fMateIDs = new unsigned int[fNoFiles*nVoxels];
     fMateIDs = new size_t[fNoFiles * nVoxels];
   }
@@ -655,7 +684,8 @@ void DicomDetectorConstruction::ReadPhantomDataFile(const G4String& fname)
   unsigned int mateID;
   // number of voxels from previously read slices
   G4int voxelCopyNo = G4int((fZSliceHeaders.size() - 1) * nVoxels);
-  for (G4int ii = 0; ii < nVoxels; ++ii, voxelCopyNo++) {
+  for (G4int ii = 0; ii < nVoxels; ++ii, voxelCopyNo++)
+  {
     fin >> mateID;
     fMateIDs[voxelCopyNo] = mateID;
   }
@@ -666,7 +696,8 @@ void DicomDetectorConstruction::ReadPhantomDataFile(const G4String& fname)
   G4double density;
   // number of voxels from previously read slices
   voxelCopyNo = G4int((fZSliceHeaders.size() - 1) * nVoxels);
-  for (G4int ii = 0; ii < nVoxels; ++ii, voxelCopyNo++) {
+  for (G4int ii = 0; ii < nVoxels; ++ii, voxelCopyNo++)
+  {
     fin >> density;
 
     //-- Get material from list of original materials
@@ -677,7 +708,8 @@ void DicomDetectorConstruction::ReadPhantomDataFile(const G4String& fname)
     // density is included
     G4String newMateName = mateOrig->GetName();
     G4float densityBin = 0.;
-    if (densityDiff != -1.) {
+    if (densityDiff != -1.)
+    {
       densityBin = G4float(fDensityDiffs[mateID]) * (G4int(density / fDensityDiffs[mateID]) + 0.5);
       //-- Build the new material name
       newMateName += G4UIcommand::ConvertToString(densityBin);
@@ -686,22 +718,28 @@ void DicomDetectorConstruction::ReadPhantomDataFile(const G4String& fname)
     //-- Look if a material with this name is already created
     //  (because a previous voxel was already in this density bin)
     unsigned int im;
-    for (im = 0; im < fMaterials.size(); ++im) {
-      if (fMaterials[im]->GetName() == newMateName) {
+    for (im = 0; im < fMaterials.size(); ++im)
+    {
+      if (fMaterials[im]->GetName() == newMateName)
+      {
         break;
       }
     }
     //-- If material is already created use index of this material
-    if (im != fMaterials.size()) {
+    if (im != fMaterials.size())
+    {
       fMateIDs[voxelCopyNo] = im;
       //-- else, create the material
     }
-    else {
-      if (densityDiff != -1.) {
+    else
+    {
+      if (densityDiff != -1.)
+      {
         fMaterials.push_back(BuildMaterialWithChangingDensity(mateOrig, densityBin, newMateName));
         fMateIDs[voxelCopyNo] = fMaterials.size() - 1;
       }
-      else {
+      else
+      {
         G4cerr << " im " << im << " < " << fMaterials.size() << " name " << newMateName << G4endl;
         G4Exception("DicomDetectorConstruction::ReadPhantomDataFile", "", FatalErrorInArgument,
                     "Wrong index in material");  // it should never reach here
@@ -715,7 +753,8 @@ void DicomDetectorConstruction::MergeZSliceHeaders()
 {
   //----- Images must have the same dimension ...
   fZSliceHeaderMerged = new DicomPhantomZSliceHeader(*fZSliceHeaders[0]);
-  for (unsigned int ii = 1; ii < fZSliceHeaders.size(); ++ii) {
+  for (unsigned int ii = 1; ii < fZSliceHeaders.size(); ++ii)
+  {
     *fZSliceHeaderMerged += *fZSliceHeaders[ii];
   }
 }
@@ -730,7 +769,8 @@ G4Material* DicomDetectorConstruction::BuildMaterialWithChangingDensity(const G4
   G4Material* mate =
     new G4Material(newMateName, density * g / cm3, nelem, kStateUndefined, STP_Temperature);
 
-  for (G4int ii = 0; ii < nelem; ++ii) {
+  for (G4int ii = 0; ii < nelem; ++ii)
+  {
     G4double frac = origMate->GetFractionVector()[ii];
     G4Element* elem = const_cast<G4Element*>(origMate->GetElement(ii));
     mate->AddElement(elem, frac);
@@ -856,18 +896,21 @@ void DicomDetectorConstruction::ConstructSDandField()
   G4MultiFunctionalDetector* MFDet = new G4MultiFunctionalDetector(concreteSDname);
   G4SDManager::GetSDMpointer()->AddNewDetector(MFDet);
   char* nest = std::getenv("DICOM_NESTED_PARAM");
-  if (nest && G4String(nest) == "1") {
+  if (nest && G4String(nest) == "1")
+  {
     G4VPrimitiveScorer* dosedep = new G4PSDoseDeposit3D(
       "DoseDeposit", fNoVoxelsZ, fNoVoxelsY, fNoVoxelsX, 0, 2, 1);  // nested param replica indexing
     // - the last 3 arguments correspond to the replica depth for Z, Y and X respectively
     MFDet->RegisterPrimitive(dosedep);
   }
-  else {
+  else
+  {
     G4VPrimitiveScorer* dosedep = new G4PSDoseDeposit("DoseDeposit");  // regular geometry
     MFDet->RegisterPrimitive(dosedep);
   }
 
-  for (auto ite = fScorers.cbegin(); ite != fScorers.cend(); ++ite) {
+  for (auto ite = fScorers.cbegin(); ite != fScorers.cend(); ++ite)
+  {
     SetSensitiveDetector(*ite, MFDet);
   }
 }

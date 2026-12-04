@@ -5,9 +5,27 @@ which **must** added in reverse chronological order (newest at the top). It must
 be used as a substitute for writing good git commit messages!
 
 
+## 2026-10-08 I. Hrivnacova (electromagnetic-V11-04-00)
+- Reviewed TestEm0–TestEm7, TestEm10-14, TestEm18 for Geant4 usage and
+  simulation correctness; no actionable issues found in TestEm4.
+- Corrected geometry and material updates, default source positioning,
+  volume containment and geometry reconstruction.
+- Corrected energy deposition, flow and leakage accounting, statistical
+  weights, positron annihilation energy and event-level uncertainties.
+- Fixed cross-section and stopping-power references, production-cut usage,
+  gas properties, screened-recoil configuration and XTR attenuation.
+- Corrected step limits, secondary-particle retrieval, hit identifiers,
+  range interpolation, angular correlations and synchrotron-photon scoring.
+- Fixed multithreaded shared-state handling, physics configuration commands,
+  analysis-file lifecycle, histogram units and empty-sample safeguards.
+- Updated affected macros, documentation and individual History files;
+  released application-owned helper objects.
+- Validated corrections with builds, supplied macros and targeted checks.
+Developed with assistance from OpenAI Codex (GPT-6).
+
 ## 2025-07-28 I. Hrivnacova (electromagnetic-V11-03-00)
 - Migration of README pages to Markdown:
-  - .README.txt replaced with README.md and removed README 
+  - .README.txt replaced with README.md and removed README
   - Reviewed and fixed external links, references to code,
     removed references to non existing claseses or files,
     improved formatting

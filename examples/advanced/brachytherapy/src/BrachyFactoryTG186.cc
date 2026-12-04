@@ -33,35 +33,37 @@
 //    *******************************
 //
 //
-#include "BrachyDetectorMessenger.hh"
-#include "BrachyDetectorConstructionTG186.hh"
-#include "globals.hh"
 #include "BrachyFactoryTG186.hh"
-#include "G4ParticleTable.hh"
-#include "Randomize.hh"  
-#include "G4Event.hh"
-#include "G4ParticleGun.hh"
-#include "G4IonTable.hh"
-#include "G4UImanager.hh"
-#include "G4RunManager.hh" 
 
-BrachyFactoryTG186:: BrachyFactoryTG186()
+#include "BrachyDetectorConstructionTG186.hh"
+#include "BrachyDetectorMessenger.hh"
+
+#include "G4Event.hh"
+#include "G4IonTable.hh"
+#include "G4ParticleGun.hh"
+#include "G4ParticleTable.hh"
+#include "G4RunManager.hh"
+#include "G4UImanager.hh"
+#include "Randomize.hh"
+#include "globals.hh"
+
+BrachyFactoryTG186::BrachyFactoryTG186()
 {
-  fTG186iridiumSource = new  BrachyDetectorConstructionTG186(); 
+  fTG186iridiumSource = new BrachyDetectorConstructionTG186();
 }
 
-BrachyFactoryTG186:: ~BrachyFactoryTG186()
+BrachyFactoryTG186::~BrachyFactoryTG186()
 {
   delete fTG186iridiumSource;
 }
- 
+
 void BrachyFactoryTG186::CreateSource(G4VPhysicalVolume* mother)
 {
-  fTG186iridiumSource -> ConstructTG186(mother);
+  fTG186iridiumSource->ConstructTG186(mother);
 }
 
 void BrachyFactoryTG186::CleanSource()
 {
-  fTG186iridiumSource -> CleanTG186();
+  fTG186iridiumSource->CleanTG186();
   fTG186iridiumSource = nullptr;
 }

@@ -50,7 +50,7 @@ target_link_libraries(Ultra ${Geant4_LIBRARIES})
 #
 set(air_shower_SCRIPTS
     UltraMacro.mac OpenVis.mac VisDirect.mac Direct.mac Mirror.mac Ground.mac Source.mac
-    do_plots.C README
+    do_plots.C README.md
   )
 
 foreach(_script ${air_shower_SCRIPTS})
@@ -71,4 +71,3 @@ add_custom_target(air_shower DEPENDS Ultra)
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS Ultra DESTINATION bin)
-

@@ -26,8 +26,8 @@
 /// \file PrimaryGeneratorAction3.hh
 /// \brief Definition of the PrimaryGeneratorAction3 class
 
-#ifndef PrimaryGeneratorAction3_h
-#define PrimaryGeneratorAction3_h 1
+#ifndef PRIMARYGENERATORACTION3_H
+#define PRIMARYGENERATORACTION3_H
 
 #include "G4ThreeVector.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"

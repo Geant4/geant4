@@ -73,11 +73,13 @@ DetectorMessenger::~DetectorMessenger()
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
   // Geometry
-  if (command == fpWorldSideLength) {
+  if (command == fpWorldSideLength)
+  {
     fpDetectorConstruction->SetWorldSideLength(
       ((G4UIcmdWithADoubleAndUnit*)command)->GetNewDoubleValue(newValue));
   }
-  else if (command == fpCellRadius) {
+  else if (command == fpCellRadius)
+  {
     fpDetectorConstruction->SetCellRadius(
       ((G4UIcmdWith3VectorAndUnit*)command)->GetNew3VectorValue(newValue));
   }

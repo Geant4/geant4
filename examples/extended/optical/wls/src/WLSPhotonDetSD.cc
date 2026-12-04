@@ -53,7 +53,8 @@ void WLSPhotonDetSD::Initialize(G4HCofThisEvent* HCE)
   fPhotonDetHitCollection =
     new WLSPhotonDetHitsCollection(SensitiveDetectorName, collectionName[0]);
 
-  if (fHCID < 0) {
+  if (fHCID < 0)
+  {
     fHCID = G4SDManager::GetSDMpointer()->GetCollectionID(fPhotonDetHitCollection);
   }
   HCE->AddHitsCollection(fHCID, fPhotonDetHitCollection);
@@ -67,7 +68,8 @@ G4bool WLSPhotonDetSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
   G4Track* theTrack = aStep->GetTrack();
 
   // Need to know if this is an optical photon
-  if (theTrack->GetDefinition() != G4OpticalPhoton::OpticalPhotonDefinition()) {
+  if (theTrack->GetDefinition() != G4OpticalPhoton::OpticalPhotonDefinition())
+  {
     return false;
   }
 
@@ -96,7 +98,8 @@ G4bool WLSPhotonDetSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 
 void WLSPhotonDetSD::EndOfEvent(G4HCofThisEvent*)
 {
-  if (verboseLevel > 1) {
+  if (verboseLevel > 1)
+  {
     G4int nofHits = fPhotonDetHitCollection->entries();
     G4cout << G4endl << "-------->Hits Collection: in this event there are " << nofHits
            << " hits in the photon detector: " << G4endl;

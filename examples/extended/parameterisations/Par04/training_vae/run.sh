@@ -12,4 +12,3 @@ export WANDB_API_KEY=<WANDB-API-KEY>
 
 mkdir -p validation checkpoint conversion generation
 python /afs/cern.ch/user/p/praikwar/public/par04/training/train.py --run-name $1 --study-name $2 --gpu-ids $3
-

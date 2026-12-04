@@ -30,6 +30,8 @@
 
 #include "DetectorConstruction.hh"
 
+#include "DetectorMessenger.hh"
+
 #include "G4AutoDelete.hh"
 #include "G4Box.hh"
 #include "G4Colour.hh"
@@ -49,8 +51,6 @@
 #include "G4UnitsTable.hh"
 #include "G4UserLimits.hh"
 #include "G4VisAttributes.hh"
-
-#include "DetectorMessenger.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -98,7 +98,8 @@ DetectorConstruction::DetectorConstruction()
 
   DefineMaterials();
 
-  if (phantom_type == 1) {
+  if (phantom_type == 1)
+  {
     // default parameter values of the box
     fAbsorberThickness = 40. * um;
     fAbsorberSizeYZ = 40. * um;
@@ -307,24 +308,29 @@ void DetectorConstruction::DefineMaterials()
 
 void DetectorConstruction::ComputeGeomParameters()
 {
-  if (phantom_type == 1) {
+  if (phantom_type == 1)
+  {
     // Compute derived parameters of the box
     fXstartAbs = fXposAbs - 0.5 * fAbsorberThickness;
     fXendAbs = fXposAbs + 0.5 * fAbsorberThickness;
 
     G4double xmax = std::max(std::abs(fXstartAbs), std::abs(fXendAbs));
-    fWorldSizeX = 4 * xmax;
-    fWorldSizeYZ = 2 * fAbsorberSizeYZ;
+    G4double maxDim = std::max(xmax, fAbsorberSizeYZ);
+    fWorldSizeX = 4 * maxDim;
+    fWorldSizeYZ = 4 * maxDim;
 
-    if (nullptr != fPhysiWorld) {
+    if (nullptr != fPhysiWorld)
+    {
       ChangeGeometry();
     }
   }
-  else if (phantom_type == 2) {
+  else if (phantom_type == 2)
+  {
     fWorldSizeX = 1 * mm;
     fWorldSizeYZ = 1 * mm;
   }
-  else if (phantom_type == 3) {
+  else if (phantom_type == 3)
+  {
     fWorldSizeX = 1.5 * mm;
     fWorldSizeYZ = 1.5 * mm;
   }
@@ -334,7 +340,8 @@ void DetectorConstruction::ComputeGeomParameters()
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
-  if (nullptr != fPhysiWorld) {
+  if (nullptr != fPhysiWorld)
+  {
     return fPhysiWorld;
   }
   // World
@@ -353,13 +360,16 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
                                   nullptr,  // its mother  volume
                                   false,  // no boolean operation
                                   0);  // copy number
-  if (phantom_type == 1) {
+  if (phantom_type == 1)
+  {
     Construct_Phantom1();
   }
-  else if (phantom_type == 2) {
+  else if (phantom_type == 2)
+  {
     Construct_Phantom2();
   }
-  else if (phantom_type == 3) {
+  else if (phantom_type == 3)
+  {
     Construct_Phantom3();
   }
 
@@ -374,7 +384,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
 void DetectorConstruction::PrintGeomParameters()
 {
-  if (phantom_type == 1) {
+  if (phantom_type == 1)
+  {
     G4cout << "\n" << fWorldMaterial << G4endl;
     G4cout << "\n" << fAbsorberMaterial << G4endl;
 
@@ -388,10 +399,12 @@ void DetectorConstruction::PrintGeomParameters()
     G4cout << " X position of the middle of the absorber " << G4BestUnit(fXposAbs, "Length");
     G4cout << G4endl;
   }
-  else if (phantom_type == 2) {
+  else if (phantom_type == 2)
+  {
     G4cout << "The upper part of C.elegans is made of 6 ellipsoids" << G4endl;
   }
-  else if (phantom_type == 3) {
+  else if (phantom_type == 3)
+  {
     G4cout << "A microsphere inertial confinement fusion target is contructed, made of: " << G4endl;
     G4cout << "\n" << material_GDP << G4endl;
   }
@@ -404,9 +417,11 @@ void DetectorConstruction::SetAbsorberMaterial(const G4String& materialChoice)
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial && fAbsorberMaterial != pttoMaterial) {
+  if (pttoMaterial && fAbsorberMaterial != pttoMaterial)
+  {
     fAbsorberMaterial = pttoMaterial;
-    if (fLogicAbsorber) {
+    if (fLogicAbsorber)
+    {
       fLogicAbsorber->SetMaterial(fAbsorberMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -420,9 +435,11 @@ void DetectorConstruction::SetWorldMaterial(const G4String& materialChoice)
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial && fWorldMaterial != pttoMaterial) {
+  if (pttoMaterial && fWorldMaterial != pttoMaterial)
+  {
     fWorldMaterial = pttoMaterial;
-    if (fLogicWorld) {
+    if (fLogicWorld)
+    {
       fLogicWorld->SetMaterial(fWorldMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -472,7 +489,8 @@ void DetectorConstruction::SetAbsorberXpos(G4double val)
 
 void DetectorConstruction::ConstructSDandField()
 {
-  if (fFieldMessenger.Get() == nullptr) {
+  if (fFieldMessenger.Get() == nullptr)
+  {
     // Create global magnetic field messenger.
     // Uniform magnetic field is then created automatically if
     // the field value is not zero.
@@ -488,7 +506,8 @@ void DetectorConstruction::ConstructSDandField()
 
 void DetectorConstruction::ChangeGeometry()
 {
-  if (phantom_type == 1) {
+  if (phantom_type == 1)
+  {
     fSolidWorld->SetXHalfLength(fWorldSizeX * 0.5);
     fSolidWorld->SetYHalfLength(fWorldSizeYZ * 0.5);
     fSolidWorld->SetZHalfLength(fWorldSizeYZ * 0.5);

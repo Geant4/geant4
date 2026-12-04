@@ -32,31 +32,27 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+#ifndef XRAYTESDETPRIMARYGENERATORACTION_H
+#define XRAYTESDETPRIMARYGENERATORACTION_H
 
-#ifndef XrayTESdetPrimaryGeneratorAction_h
-#define XrayTESdetPrimaryGeneratorAction_h 1
-
-#include "G4VUserPrimaryGeneratorAction.hh"
 #include "G4ParticleGun.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
 
 class G4Event;
 
 class XrayTESdetPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
- public:
-
+  public:
     explicit XrayTESdetPrimaryGeneratorAction();
     ~XrayTESdetPrimaryGeneratorAction() override;
     void GeneratePrimaries(G4Event* anEvent) override;
-    void SetRndmFlag(G4String val) { fRndmFlag = val;}
-    G4ParticleGun* GetParticleGun()  {return fParticleGun;}
+    void SetRndmFlag(G4String val) { fRndmFlag = val; }
+    G4ParticleGun* GetParticleGun() { return fParticleGun; }
 
   private:
-
     G4String fRndmFlag;
     G4ParticleGun* fParticleGun;
-
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -30,7 +30,7 @@
 //
 // History:
 // -----------
-//  16 Sept 2001 EG  Modified according to a design iteration in the 
+//  16 Sept 2001 EG  Modified according to a design iteration in the
 //                   LowEnergy category
 //
 // -------------------------------------------------------------------
@@ -41,18 +41,16 @@ G4RDAtomicShell::G4RDAtomicShell(G4int id, G4double energy)
 {
   identifier = id;
   bindingEnergy = energy;
-} 
+}
 
-G4RDAtomicShell::~G4RDAtomicShell()
-{ }
+G4RDAtomicShell::~G4RDAtomicShell() {}
 
-G4double G4RDAtomicShell::BindingEnergy() const {
-
+G4double G4RDAtomicShell::BindingEnergy() const
+{
   return bindingEnergy;
 }
 
-
-G4int G4RDAtomicShell::ShellId() const{
-
+G4int G4RDAtomicShell::ShellId() const
+{
   return identifier;
 }

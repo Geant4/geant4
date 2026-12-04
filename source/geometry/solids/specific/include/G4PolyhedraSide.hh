@@ -46,6 +46,8 @@
 
 #include "G4VCSGface.hh"
 
+#include <vector>
+
 class G4IntersectingCone;
 
 struct G4PolyhedraSideRZ
@@ -296,6 +298,13 @@ class G4PolyhedraSide : public G4VCSGface
     G4int PhiSegment(G4double phi);
 
     /**
+     * Decides which phi segment an X/Y point belongs to without computing
+     * the angle. Ambiguous boundary and axis points are resolved through
+     * PhiSegment() to preserve the historical convention.
+     */
+    G4int PhiSegment(const G4double x, const G4double y);
+
+    /**
      * Decides which phi segment is closest in phi to the point.
      * The result is the same as PhiSegment() if there is no phi opening.
      */
@@ -347,11 +356,14 @@ class G4PolyhedraSide : public G4VCSGface
       endPhi;  // End phi (>startPhi), if phiIsOpen
     G4bool phiIsOpen = false;  // True if there is a phi slice
     G4bool allBehind = false;  // True if the entire solid is "behind" this face
+    G4bool concaveStart = false, concaveEnd = false;  // Reentrant RZ joins
 
     G4IntersectingCone* cone = nullptr;  // Our intersecting cone
 
     G4PolyhedraSideVec* vecs = nullptr;  // Vector set for each facet of our face
     G4PolyhedraSideEdge* edges = nullptr;  // The edges belong to vecs
+    std::vector<G4double> phiBoundaryCos;
+    std::vector<G4double> phiBoundarySin;
     G4double lenRZ,  // RZ length of each side
       lenPhi[2];  // Phi dimensions of each side
     G4double edgeNorm;  // Normal in RZ/Phi space to each side

@@ -149,37 +149,48 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fFieldCommand) {
+  if (command == fFieldCommand)
+  {
     fDetector->SetMagField(fFieldCommand->GetNewDoubleValue(newValue));
   }
-  if (command == fAbsorberMaterial) {
+  if (command == fAbsorberMaterial)
+  {
     fDetector->SetAbsorberMaterial(newValue);
   }
-  if (command == fActiveMaterial) {
+  if (command == fActiveMaterial)
+  {
     fDetector->SetActiveMaterial(newValue);
   }
-  if (command == fIsCalHomogeneous) {
+  if (command == fIsCalHomogeneous)
+  {
     fDetector->SetIsCalHomogeneous(fIsCalHomogeneous->GetNewBoolValue(newValue));
   }
-  if (command == fIsUnitInLambda) {
+  if (command == fIsUnitInLambda)
+  {
     fDetector->SetIsUnitInLambda(fIsUnitInLambda->GetNewBoolValue(newValue));
   }
-  if (command == fAbsorberTotalLength) {
+  if (command == fAbsorberTotalLength)
+  {
     fDetector->SetAbsorberTotalLength(fAbsorberTotalLength->GetNewDoubleValue(newValue));
   }
-  if (command == fCalorimeterRadius) {
+  if (command == fCalorimeterRadius)
+  {
     fDetector->SetCalorimeterRadius(fCalorimeterRadius->GetNewDoubleValue(newValue));
   }
-  if (command == fActiveLayerNumber) {
+  if (command == fActiveLayerNumber)
+  {
     fDetector->SetActiveLayerNumber(fActiveLayerNumber->GetNewIntValue(newValue));
   }
-  if (command == fActiveLayerSize) {
+  if (command == fActiveLayerSize)
+  {
     fDetector->SetActiveLayerSize(fActiveLayerSize->GetNewDoubleValue(newValue));
   }
-  if (command == fIsRadiusUnitInLambda) {
+  if (command == fIsRadiusUnitInLambda)
+  {
     fDetector->SetIsRadiusUnitInLambda(fIsRadiusUnitInLambda->GetNewBoolValue(newValue));
   }
-  if (command == fUpdateCommand) {
+  if (command == fUpdateCommand)
+  {
     fDetector->UpdateGeometry();
   }
 }

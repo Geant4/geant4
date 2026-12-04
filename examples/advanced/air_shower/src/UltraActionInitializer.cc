@@ -28,36 +28,38 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "UltraActionInitializer.hh"
+
+#include "UltraEventAction.hh"
 #include "UltraPrimaryGeneratorAction.hh"
 #include "UltraRunAction.hh"
-#include "UltraEventAction.hh"
 
 #include "G4GeneralParticleSource.hh"
-#include "G4ParticleTable.hh"
 #include "G4ParticleDefinition.hh"
+#include "G4ParticleTable.hh"
 #include "G4SystemOfUnits.hh"
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-UltraActionInitializer::UltraActionInitializer() :
-  G4VUserActionInitialization()
-{;}
+UltraActionInitializer::UltraActionInitializer() : G4VUserActionInitialization()
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 UltraActionInitializer::~UltraActionInitializer()
-{;}
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void UltraActionInitializer::Build() const
 {
-
   // primary generator
   SetUserAction(new UltraPrimaryGeneratorAction());
 
-  //Thread-local RunAction: same class, but code controlled by IsMaster()
+  // Thread-local RunAction: same class, but code controlled by IsMaster()
   SetUserAction(new UltraRunAction());
   SetUserAction(new UltraEventAction());
 }
@@ -66,6 +68,6 @@ void UltraActionInitializer::Build() const
 
 void UltraActionInitializer::BuildForMaster() const
 {
-  //Thread-local RunAction: same class, but code controlled by IsMaster()
+  // Thread-local RunAction: same class, but code controlled by IsMaster()
   SetUserAction(new UltraRunAction());
 }

@@ -36,8 +36,8 @@
 //
 //----------------------------------------------------------------------------
 //
-#ifndef UrQMDPiKBuilder_h
-#define UrQMDPiKBuilder_h 1
+#ifndef URQMDPIKBUILDER_H
+#define URQMDPIKBUILDER_H
 
 #include "G4HadronElasticProcess.hh"
 #include "G4HadronInelasticProcess.hh"

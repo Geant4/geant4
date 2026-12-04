@@ -62,7 +62,6 @@ foreach(modfile
     hadronic/util/sources.cmake
     management/sources.cmake
     optical/sources.cmake
-    solidstate/phonon/sources.cmake
     solidstate/channeling/sources.cmake
     parameterisation/sources.cmake
     scoring/sources.cmake
@@ -96,7 +95,6 @@ geant4_add_category(G4processes_core
     G4xrays
     G4procman
     G4optical
-    G4solidstate_phonon
     G4solidstate_channeling
     G4parameterisation
     G4scoring

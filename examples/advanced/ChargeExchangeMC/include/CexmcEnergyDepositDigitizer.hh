@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,545 +44,458 @@
 #ifndef CEXMC_ENERGY_DEPOSIT_DIGITIZER_HH
 #define CEXMC_ENERGY_DEPOSIT_DIGITIZER_HH
 
-#include <iosfwd>
-#include <G4VDigitizerModule.hh>
-#include <G4SystemOfUnits.hh>
-#include "CexmcEnergyDepositStore.hh"
-#include "CexmcSimpleRangeWithValue.hh"
-#include "CexmcException.hh"
 #include "CexmcCommon.hh"
+#include "CexmcEnergyDepositStore.hh"
+#include "CexmcException.hh"
+#include "CexmcSimpleRangeWithValue.hh"
 
-class  G4String;
-class  CexmcEnergyDepositDigitizerMessenger;
+#include <G4SystemOfUnits.hh>
+#include <G4VDigitizerModule.hh>
+#include <iosfwd>
 
+class G4String;
+class CexmcEnergyDepositDigitizerMessenger;
 
-class  CexmcEnergyDepositDigitizer : public G4VDigitizerModule
+class CexmcEnergyDepositDigitizer : public G4VDigitizerModule
 {
-    public:
-        explicit CexmcEnergyDepositDigitizer( const G4String &  name );
+  public:
+    explicit CexmcEnergyDepositDigitizer(const G4String& name);
 
-        ~CexmcEnergyDepositDigitizer();
+    ~CexmcEnergyDepositDigitizer();
 
-    public:
-        void      Digitize( void );
+  public:
+    void Digitize(void);
 
-    public:
-        G4double  GetMonitorED( void ) const;
+  public:
+    G4double GetMonitorED(void) const;
 
-        G4double  GetVetoCounterEDLeft( void ) const;
+    G4double GetVetoCounterEDLeft(void) const;
 
-        G4double  GetVetoCounterEDRight( void ) const;
+    G4double GetVetoCounterEDRight(void) const;
 
-        G4double  GetCalorimeterEDLeft( void ) const;
+    G4double GetCalorimeterEDLeft(void) const;
 
-        G4double  GetCalorimeterEDRight( void ) const;
+    G4double GetCalorimeterEDRight(void) const;
 
-        G4int     GetCalorimeterEDLeftMaxX( void ) const;
+    G4int GetCalorimeterEDLeftMaxX(void) const;
 
-        G4int     GetCalorimeterEDLeftMaxY( void ) const;
+    G4int GetCalorimeterEDLeftMaxY(void) const;
 
-        G4int     GetCalorimeterEDRightMaxX( void ) const;
+    G4int GetCalorimeterEDRightMaxX(void) const;
 
-        G4int     GetCalorimeterEDRightMaxY( void ) const;
+    G4int GetCalorimeterEDRightMaxY(void) const;
 
-        const CexmcEnergyDepositCalorimeterCollection &
-                                GetCalorimeterEDLeftCollection( void ) const;
+    const CexmcEnergyDepositCalorimeterCollection& GetCalorimeterEDLeftCollection(void) const;
 
-        const CexmcEnergyDepositCalorimeterCollection &
-                                GetCalorimeterEDRightCollection( void ) const;
+    const CexmcEnergyDepositCalorimeterCollection& GetCalorimeterEDRightCollection(void) const;
 
-    public:
-        G4bool    MonitorHasTriggered( void ) const;
+  public:
+    G4bool MonitorHasTriggered(void) const;
 
-        G4bool    HasTriggered( void ) const;
+    G4bool HasTriggered(void) const;
 
-    public:
-        void      SetMonitorThreshold( G4double  value,
-                                       G4bool  fromMessenger = true );
+  public:
+    void SetMonitorThreshold(G4double value, G4bool fromMessenger = true);
 
-        void      SetVetoCounterLeftThreshold( G4double  value,
-                                               G4bool  fromMessenger = true );
+    void SetVetoCounterLeftThreshold(G4double value, G4bool fromMessenger = true);
 
-        void      SetVetoCounterRightThreshold( G4double  value,
-                                                G4bool  fromMessenger = true );
+    void SetVetoCounterRightThreshold(G4double value, G4bool fromMessenger = true);
 
-        void      SetVetoCountersThreshold( G4double  value );
+    void SetVetoCountersThreshold(G4double value);
 
-        void      SetCalorimeterLeftThreshold( G4double  value,
-                                               G4bool  fromMessenger = true );
+    void SetCalorimeterLeftThreshold(G4double value, G4bool fromMessenger = true);
 
-        void      SetCalorimeterRightThreshold( G4double  value,
-                                                G4bool  fromMessenger = true );
+    void SetCalorimeterRightThreshold(G4double value, G4bool fromMessenger = true);
 
-        void      SetCalorimetersThreshold( G4double  value );
+    void SetCalorimetersThreshold(G4double value);
 
-        void      SetCalorimeterTriggerAlgorithm(
-                                    CexmcCalorimeterTriggerAlgorithm  value,
-                                    G4bool  fromMessenger = true );
+    void SetCalorimeterTriggerAlgorithm(CexmcCalorimeterTriggerAlgorithm value,
+                                        G4bool fromMessenger = true);
 
-        void      SetOuterCrystalsVetoAlgorithm(
-                                    CexmcOuterCrystalsVetoAlgorithm  value,
-                                    G4bool  fromMessenger = true );
+    void SetOuterCrystalsVetoAlgorithm(CexmcOuterCrystalsVetoAlgorithm value,
+                                       G4bool fromMessenger = true);
 
-        void      SetOuterCrystalsVetoFraction( G4double  value,
-                                                G4bool  fromMessenger = true );
+    void SetOuterCrystalsVetoFraction(G4double value, G4bool fromMessenger = true);
 
-        void      ApplyFiniteCrystalResolution( G4bool  value,
-                                                G4bool  fromMessenger = true );
+    void ApplyFiniteCrystalResolution(G4bool value, G4bool fromMessenger = true);
 
-        void      AddCrystalResolutionRange( G4double  bottom, G4double  top,
-                                             G4double  value,
-                                             G4bool  fromMessenger = true );
+    void AddCrystalResolutionRange(G4double bottom, G4double top, G4double value,
+                                   G4bool fromMessenger = true);
 
-        void      ClearCrystalResolutionData( G4bool  fromMessenger = true );
+    void ClearCrystalResolutionData(G4bool fromMessenger = true);
 
-        void      SetCrystalResolutionData(
-                            const CexmcEnergyRangeWithDoubleValueList &  data );
+    void SetCrystalResolutionData(const CexmcEnergyRangeWithDoubleValueList& data);
 
-        G4double  GetMonitorThreshold( void ) const;
+    G4double GetMonitorThreshold(void) const;
 
-        G4double  GetVetoCounterLeftThreshold( void ) const;
+    G4double GetVetoCounterLeftThreshold(void) const;
 
-        G4double  GetVetoCounterRightThreshold( void ) const;
+    G4double GetVetoCounterRightThreshold(void) const;
 
-        G4double  GetCalorimeterLeftThreshold( void ) const;
+    G4double GetCalorimeterLeftThreshold(void) const;
 
-        G4double  GetCalorimeterRightThreshold( void ) const;
+    G4double GetCalorimeterRightThreshold(void) const;
 
-        CexmcCalorimeterTriggerAlgorithm
-                  GetCalorimeterTriggerAlgorithm( void ) const;
+    CexmcCalorimeterTriggerAlgorithm GetCalorimeterTriggerAlgorithm(void) const;
 
-        CexmcOuterCrystalsVetoAlgorithm
-                  GetOuterCrystalsVetoAlgorithm( void ) const;
+    CexmcOuterCrystalsVetoAlgorithm GetOuterCrystalsVetoAlgorithm(void) const;
 
-        G4double  GetOuterCrystalsVetoFraction( void ) const;
+    G4double GetOuterCrystalsVetoFraction(void) const;
 
-        G4bool    IsFiniteCrystalResolutionApplied( void ) const;
+    G4bool IsFiniteCrystalResolutionApplied(void) const;
 
-        const CexmcEnergyRangeWithDoubleValueList &
-                  GetCrystalResolutionData( void ) const;
+    const CexmcEnergyRangeWithDoubleValueList& GetCrystalResolutionData(void) const;
 
-    public:
-        G4bool    IsOuterCrystal( G4int  column, G4int  row ) const;
+  public:
+    G4bool IsOuterCrystal(G4int column, G4int row) const;
 
-    private:
-        void      InitializeData( void );
+  private:
+    void InitializeData(void);
 
-    private:
-        G4double                                 monitorED;
+  private:
+    G4double monitorED;
 
-        G4double                                 vetoCounterEDLeft;
+    G4double vetoCounterEDLeft;
 
-        G4double                                 vetoCounterEDRight;
+    G4double vetoCounterEDRight;
 
-        CexmcEnergyDepositCalorimeterCollection  calorimeterEDLeftCollection;
+    CexmcEnergyDepositCalorimeterCollection calorimeterEDLeftCollection;
 
-        CexmcEnergyDepositCalorimeterCollection  calorimeterEDRightCollection;
+    CexmcEnergyDepositCalorimeterCollection calorimeterEDRightCollection;
 
-        G4double                                 calorimeterEDLeft;
+    G4double calorimeterEDLeft;
 
-        G4double                                 calorimeterEDRight;
+    G4double calorimeterEDRight;
 
-        G4int                                    calorimeterEDLeftMaxX;
+    G4int calorimeterEDLeftMaxX;
 
-        G4int                                    calorimeterEDLeftMaxY;
+    G4int calorimeterEDLeftMaxY;
 
-        G4int                                    calorimeterEDRightMaxX;
+    G4int calorimeterEDRightMaxX;
 
-        G4int                                    calorimeterEDRightMaxY;
+    G4int calorimeterEDRightMaxY;
 
-        G4bool                                   monitorHasTriggered;
+    G4bool monitorHasTriggered;
 
-        G4bool                                   hasTriggered;
+    G4bool hasTriggered;
 
-    private:
-        G4double                                 monitorEDThreshold;
+  private:
+    G4double monitorEDThreshold;
 
-        G4double                                 vetoCounterEDLeftThreshold;
+    G4double vetoCounterEDLeftThreshold;
 
-        G4double                                 vetoCounterEDRightThreshold;
+    G4double vetoCounterEDRightThreshold;
 
-        G4double                                 calorimeterEDLeftThreshold;
+    G4double calorimeterEDLeftThreshold;
 
-        G4double                                 calorimeterEDRightThreshold;
+    G4double calorimeterEDRightThreshold;
 
-        CexmcCalorimeterTriggerAlgorithm         calorimeterTriggerAlgorithm;
+    CexmcCalorimeterTriggerAlgorithm calorimeterTriggerAlgorithm;
 
-        CexmcOuterCrystalsVetoAlgorithm          outerCrystalsVetoAlgorithm;
+    CexmcOuterCrystalsVetoAlgorithm outerCrystalsVetoAlgorithm;
 
-        G4double                                 outerCrystalsVetoFraction;
+    G4double outerCrystalsVetoFraction;
 
-        G4double                                 monitorEDThresholdRef;
+    G4double monitorEDThresholdRef;
 
-        G4double                                 vetoCounterEDLeftThresholdRef;
+    G4double vetoCounterEDLeftThresholdRef;
 
-        G4double                                 vetoCounterEDRightThresholdRef;
+    G4double vetoCounterEDRightThresholdRef;
 
-        G4double                                 calorimeterEDLeftThresholdRef;
+    G4double calorimeterEDLeftThresholdRef;
 
-        G4double                                 calorimeterEDRightThresholdRef;
+    G4double calorimeterEDRightThresholdRef;
 
-        CexmcCalorimeterTriggerAlgorithm         calorimeterTriggerAlgorithmRef;
+    CexmcCalorimeterTriggerAlgorithm calorimeterTriggerAlgorithmRef;
 
-        CexmcOuterCrystalsVetoAlgorithm          outerCrystalsVetoAlgorithmRef;
+    CexmcOuterCrystalsVetoAlgorithm outerCrystalsVetoAlgorithmRef;
 
-        G4double                                 outerCrystalsVetoFractionRef;
+    G4double outerCrystalsVetoFractionRef;
 
-    private:
-        G4int                                    nCrystalsInColumn;
+  private:
+    G4int nCrystalsInColumn;
 
-        G4int                                    nCrystalsInRow;
+    G4int nCrystalsInRow;
 
-    private:
-        G4bool                                   applyFiniteCrystalResolution;
+  private:
+    G4bool applyFiniteCrystalResolution;
 
-        CexmcEnergyRangeWithDoubleValueList      crystalResolutionData;
+    CexmcEnergyRangeWithDoubleValueList crystalResolutionData;
 
-    private:
-        CexmcEnergyDepositDigitizerMessenger *   messenger;
+  private:
+    CexmcEnergyDepositDigitizerMessenger* messenger;
 };
 
-
-inline G4double  CexmcEnergyDepositDigitizer::GetMonitorED( void ) const
+inline G4double CexmcEnergyDepositDigitizer::GetMonitorED(void) const
 {
-    return monitorED;
+  return monitorED;
 }
 
-
-inline G4double  CexmcEnergyDepositDigitizer::GetVetoCounterEDLeft( void ) const
+inline G4double CexmcEnergyDepositDigitizer::GetVetoCounterEDLeft(void) const
 {
-    return vetoCounterEDLeft;
+  return vetoCounterEDLeft;
 }
 
-
-inline G4double  CexmcEnergyDepositDigitizer::GetVetoCounterEDRight( void )
-                                                                        const
+inline G4double CexmcEnergyDepositDigitizer::GetVetoCounterEDRight(void) const
 {
-    return vetoCounterEDRight;
+  return vetoCounterEDRight;
 }
 
-
-inline G4double  CexmcEnergyDepositDigitizer::GetCalorimeterEDLeft( void ) const
+inline G4double CexmcEnergyDepositDigitizer::GetCalorimeterEDLeft(void) const
 {
-    return calorimeterEDLeft;
+  return calorimeterEDLeft;
 }
 
-
-inline G4double  CexmcEnergyDepositDigitizer::GetCalorimeterEDRight( void )
-                                                                        const
+inline G4double CexmcEnergyDepositDigitizer::GetCalorimeterEDRight(void) const
 {
-    return calorimeterEDRight;
+  return calorimeterEDRight;
 }
 
-
-inline G4int  CexmcEnergyDepositDigitizer::GetCalorimeterEDLeftMaxX( void )
-                                                                        const
+inline G4int CexmcEnergyDepositDigitizer::GetCalorimeterEDLeftMaxX(void) const
 {
-    return calorimeterEDLeftMaxX;
+  return calorimeterEDLeftMaxX;
 }
 
-
-inline G4int  CexmcEnergyDepositDigitizer::GetCalorimeterEDLeftMaxY( void )
-                                                                        const
+inline G4int CexmcEnergyDepositDigitizer::GetCalorimeterEDLeftMaxY(void) const
 {
-    return calorimeterEDLeftMaxY;
+  return calorimeterEDLeftMaxY;
 }
 
-
-inline G4int  CexmcEnergyDepositDigitizer::GetCalorimeterEDRightMaxX( void )
-                                                                        const
+inline G4int CexmcEnergyDepositDigitizer::GetCalorimeterEDRightMaxX(void) const
 {
-    return calorimeterEDRightMaxX;
+  return calorimeterEDRightMaxX;
 }
 
-
-inline G4int  CexmcEnergyDepositDigitizer::GetCalorimeterEDRightMaxY( void )
-                                                                        const
+inline G4int CexmcEnergyDepositDigitizer::GetCalorimeterEDRightMaxY(void) const
 {
-    return calorimeterEDRightMaxY;
+  return calorimeterEDRightMaxY;
 }
 
-
-inline const CexmcEnergyDepositCalorimeterCollection &
-    CexmcEnergyDepositDigitizer::GetCalorimeterEDLeftCollection( void ) const
+inline const CexmcEnergyDepositCalorimeterCollection&
+CexmcEnergyDepositDigitizer::GetCalorimeterEDLeftCollection(void) const
 {
-    return calorimeterEDLeftCollection;
+  return calorimeterEDLeftCollection;
 }
 
-
-inline const CexmcEnergyDepositCalorimeterCollection &
-    CexmcEnergyDepositDigitizer::GetCalorimeterEDRightCollection( void ) const
+inline const CexmcEnergyDepositCalorimeterCollection&
+CexmcEnergyDepositDigitizer::GetCalorimeterEDRightCollection(void) const
 {
-    return calorimeterEDRightCollection;
+  return calorimeterEDRightCollection;
 }
 
-
-inline G4bool  CexmcEnergyDepositDigitizer::MonitorHasTriggered( void ) const
+inline G4bool CexmcEnergyDepositDigitizer::MonitorHasTriggered(void) const
 {
-    return monitorHasTriggered;
+  return monitorHasTriggered;
 }
 
-
-inline G4bool  CexmcEnergyDepositDigitizer::HasTriggered( void ) const
+inline G4bool CexmcEnergyDepositDigitizer::HasTriggered(void) const
 {
-    return hasTriggered;
+  return hasTriggered;
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::SetMonitorThreshold(
-                                      G4double  value, G4bool  fromMessenger )
+inline void CexmcEnergyDepositDigitizer::SetMonitorThreshold(G4double value, G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcBadThreshold,
-                                       value < monitorEDThresholdRef );
-    else
-        monitorEDThresholdRef = value;
+  if (fromMessenger)
+    ThrowExceptionIfProjectIsRead(CexmcBadThreshold, value < monitorEDThresholdRef);
+  else
+    monitorEDThresholdRef = value;
 
-    monitorEDThreshold = value;
+  monitorEDThreshold = value;
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::SetVetoCounterLeftThreshold(
-                                      G4double  value, G4bool  fromMessenger )
+inline void CexmcEnergyDepositDigitizer::SetVetoCounterLeftThreshold(G4double value,
+                                                                     G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcBadThreshold,
-                                       value > vetoCounterEDLeftThresholdRef );
-    else
-        vetoCounterEDLeftThresholdRef = value;
+  if (fromMessenger)
+    ThrowExceptionIfProjectIsRead(CexmcBadThreshold, value > vetoCounterEDLeftThresholdRef);
+  else
+    vetoCounterEDLeftThresholdRef = value;
 
-    vetoCounterEDLeftThreshold = value;
+  vetoCounterEDLeftThreshold = value;
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::SetVetoCounterRightThreshold(
-                                      G4double  value, G4bool  fromMessenger )
+inline void CexmcEnergyDepositDigitizer::SetVetoCounterRightThreshold(G4double value,
+                                                                      G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcBadThreshold,
-                                       value > vetoCounterEDRightThresholdRef );
-    else
-        vetoCounterEDRightThresholdRef = value;
+  if (fromMessenger)
+    ThrowExceptionIfProjectIsRead(CexmcBadThreshold, value > vetoCounterEDRightThresholdRef);
+  else
+    vetoCounterEDRightThresholdRef = value;
 
-    vetoCounterEDRightThreshold = value;
+  vetoCounterEDRightThreshold = value;
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::SetVetoCountersThreshold(
-                                                            G4double  value )
+inline void CexmcEnergyDepositDigitizer::SetVetoCountersThreshold(G4double value)
 {
-    ThrowExceptionIfProjectIsRead( CexmcBadThreshold,
-                                   value > vetoCounterEDLeftThresholdRef ||
-                                   value > vetoCounterEDRightThresholdRef );
+  ThrowExceptionIfProjectIsRead(CexmcBadThreshold, value > vetoCounterEDLeftThresholdRef
+                                                     || value > vetoCounterEDRightThresholdRef);
 
-    vetoCounterEDLeftThreshold = value;
-    vetoCounterEDRightThreshold = value;
+  vetoCounterEDLeftThreshold = value;
+  vetoCounterEDRightThreshold = value;
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::SetCalorimeterLeftThreshold(
-                                      G4double  value, G4bool  fromMessenger )
+inline void CexmcEnergyDepositDigitizer::SetCalorimeterLeftThreshold(G4double value,
+                                                                     G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcBadThreshold,
-                                       value < calorimeterEDLeftThresholdRef );
-    else
-        calorimeterEDLeftThresholdRef = value;
+  if (fromMessenger)
+    ThrowExceptionIfProjectIsRead(CexmcBadThreshold, value < calorimeterEDLeftThresholdRef);
+  else
+    calorimeterEDLeftThresholdRef = value;
 
-    calorimeterEDLeftThreshold = value;
+  calorimeterEDLeftThreshold = value;
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::SetCalorimeterRightThreshold(
-                                      G4double  value, G4bool  fromMessenger )
+inline void CexmcEnergyDepositDigitizer::SetCalorimeterRightThreshold(G4double value,
+                                                                      G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcBadThreshold,
-                                       value < calorimeterEDRightThresholdRef );
-    else
-        calorimeterEDRightThresholdRef = value;
+  if (fromMessenger)
+    ThrowExceptionIfProjectIsRead(CexmcBadThreshold, value < calorimeterEDRightThresholdRef);
+  else
+    calorimeterEDRightThresholdRef = value;
 
-    calorimeterEDRightThreshold = value;
+  calorimeterEDRightThreshold = value;
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::SetCalorimetersThreshold(
-                                                            G4double  value )
+inline void CexmcEnergyDepositDigitizer::SetCalorimetersThreshold(G4double value)
 {
-    ThrowExceptionIfProjectIsRead( CexmcBadThreshold,
-                                   value < calorimeterEDLeftThresholdRef ||
-                                   value < calorimeterEDRightThresholdRef );
+  ThrowExceptionIfProjectIsRead(CexmcBadThreshold, value < calorimeterEDLeftThresholdRef
+                                                     || value < calorimeterEDRightThresholdRef);
 
-    calorimeterEDLeftThreshold = value;
-    calorimeterEDRightThreshold = value;
+  calorimeterEDLeftThreshold = value;
+  calorimeterEDRightThreshold = value;
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::SetCalorimeterTriggerAlgorithm(
-                CexmcCalorimeterTriggerAlgorithm  value, G4bool  fromMessenger )
+inline void
+CexmcEnergyDepositDigitizer::SetCalorimeterTriggerAlgorithm(CexmcCalorimeterTriggerAlgorithm value,
+                                                            G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcBadCalorimeterTriggerAlgorithm,
-            ! ( calorimeterTriggerAlgorithmRef ==
-                                       CexmcAllCrystalsMakeEDTriggerThreshold ||
-                value == calorimeterTriggerAlgorithmRef ) );
-    else
-        calorimeterTriggerAlgorithmRef = value;
+  if (fromMessenger)
+    ThrowExceptionIfProjectIsRead(
+      CexmcBadCalorimeterTriggerAlgorithm,
+      !(calorimeterTriggerAlgorithmRef == CexmcAllCrystalsMakeEDTriggerThreshold
+        || value == calorimeterTriggerAlgorithmRef));
+  else
+    calorimeterTriggerAlgorithmRef = value;
 
-    calorimeterTriggerAlgorithm = value;
+  calorimeterTriggerAlgorithm = value;
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::SetOuterCrystalsVetoAlgorithm(
-                CexmcOuterCrystalsVetoAlgorithm  value, G4bool  fromMessenger )
+inline void
+CexmcEnergyDepositDigitizer::SetOuterCrystalsVetoAlgorithm(CexmcOuterCrystalsVetoAlgorithm value,
+                                                           G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcBadOCVetoAlgorithm,
-            ! ( outerCrystalsVetoAlgorithmRef == CexmcNoOuterCrystalsVeto ||
-                value == outerCrystalsVetoAlgorithmRef ) );
-    else
-        outerCrystalsVetoAlgorithmRef = value;
+  if (fromMessenger)
+    ThrowExceptionIfProjectIsRead(CexmcBadOCVetoAlgorithm,
+                                  !(outerCrystalsVetoAlgorithmRef == CexmcNoOuterCrystalsVeto
+                                    || value == outerCrystalsVetoAlgorithmRef));
+  else
+    outerCrystalsVetoAlgorithmRef = value;
 
-    outerCrystalsVetoAlgorithm = value;
+  outerCrystalsVetoAlgorithm = value;
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::SetOuterCrystalsVetoFraction(
-                                      G4double  value, G4bool  fromMessenger )
+inline void CexmcEnergyDepositDigitizer::SetOuterCrystalsVetoFraction(G4double value,
+                                                                      G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcBadOCVetoFraction,
-                                       value > outerCrystalsVetoFractionRef );
-    else
-        outerCrystalsVetoFractionRef = value;
+  if (fromMessenger)
+    ThrowExceptionIfProjectIsRead(CexmcBadOCVetoFraction, value > outerCrystalsVetoFractionRef);
+  else
+    outerCrystalsVetoFractionRef = value;
 
-    outerCrystalsVetoFraction = value;
+  outerCrystalsVetoFraction = value;
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::ApplyFiniteCrystalResolution(
-                                      G4bool  value, G4bool  fromMessenger )
+inline void CexmcEnergyDepositDigitizer::ApplyFiniteCrystalResolution(G4bool value,
+                                                                      G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcCmdIsNotAllowed );
+  if (fromMessenger) ThrowExceptionIfProjectIsRead(CexmcCmdIsNotAllowed);
 
-    applyFiniteCrystalResolution = value;
+  applyFiniteCrystalResolution = value;
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::AddCrystalResolutionRange(
-                                      G4double  bottom, G4double  top,
-                                      G4double  value, G4bool  fromMessenger )
+inline void CexmcEnergyDepositDigitizer::AddCrystalResolutionRange(G4double bottom, G4double top,
+                                                                   G4double value,
+                                                                   G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcCmdIsNotAllowed );
+  if (fromMessenger) ThrowExceptionIfProjectIsRead(CexmcCmdIsNotAllowed);
 
-    /* range boundaries are given in GeV */
-    crystalResolutionData.push_back( CexmcEnergyRangeWithDoubleValue(
-                                            bottom * GeV, top * GeV, value ) );
+  /* range boundaries are given in GeV */
+  crystalResolutionData.push_back(CexmcEnergyRangeWithDoubleValue(bottom * GeV, top * GeV, value));
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::ClearCrystalResolutionData(
-                                                G4bool  fromMessenger )
+inline void CexmcEnergyDepositDigitizer::ClearCrystalResolutionData(G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcCmdIsNotAllowed );
+  if (fromMessenger) ThrowExceptionIfProjectIsRead(CexmcCmdIsNotAllowed);
 
-    crystalResolutionData.clear();
+  crystalResolutionData.clear();
 }
 
-
-inline void  CexmcEnergyDepositDigitizer::SetCrystalResolutionData(
-                            const CexmcEnergyRangeWithDoubleValueList &  data )
+inline void CexmcEnergyDepositDigitizer::SetCrystalResolutionData(
+  const CexmcEnergyRangeWithDoubleValueList& data)
 {
-    ClearCrystalResolutionData( false );
-    crystalResolutionData = data;
+  ClearCrystalResolutionData(false);
+  crystalResolutionData = data;
 }
 
-
-inline G4bool  CexmcEnergyDepositDigitizer::IsOuterCrystal( G4int  column,
-                                                            G4int  row ) const
+inline G4bool CexmcEnergyDepositDigitizer::IsOuterCrystal(G4int column, G4int row) const
 {
-    return column == 0 || column == nCrystalsInRow - 1 ||
-           row == 0 || row == nCrystalsInColumn - 1;
+  return column == 0 || column == nCrystalsInRow - 1 || row == 0 || row == nCrystalsInColumn - 1;
 }
 
-
-inline G4double  CexmcEnergyDepositDigitizer::GetMonitorThreshold( void ) const
+inline G4double CexmcEnergyDepositDigitizer::GetMonitorThreshold(void) const
 {
-    return monitorEDThreshold;
+  return monitorEDThreshold;
 }
 
-
-inline G4double  CexmcEnergyDepositDigitizer::GetVetoCounterLeftThreshold(
-                                                                    void ) const
+inline G4double CexmcEnergyDepositDigitizer::GetVetoCounterLeftThreshold(void) const
 {
-    return vetoCounterEDLeftThreshold;
+  return vetoCounterEDLeftThreshold;
 }
 
-
-inline G4double  CexmcEnergyDepositDigitizer::GetVetoCounterRightThreshold(
-                                                                    void ) const
+inline G4double CexmcEnergyDepositDigitizer::GetVetoCounterRightThreshold(void) const
 {
-    return vetoCounterEDRightThreshold;
+  return vetoCounterEDRightThreshold;
 }
 
-
-inline G4double  CexmcEnergyDepositDigitizer::GetCalorimeterLeftThreshold(
-                                                                    void ) const
+inline G4double CexmcEnergyDepositDigitizer::GetCalorimeterLeftThreshold(void) const
 {
-    return calorimeterEDLeftThreshold;
+  return calorimeterEDLeftThreshold;
 }
 
-
-inline G4double  CexmcEnergyDepositDigitizer::GetCalorimeterRightThreshold(
-                                                                    void ) const
+inline G4double CexmcEnergyDepositDigitizer::GetCalorimeterRightThreshold(void) const
 {
-    return calorimeterEDRightThreshold;
+  return calorimeterEDRightThreshold;
 }
 
-
-inline  CexmcCalorimeterTriggerAlgorithm
-                CexmcEnergyDepositDigitizer::GetCalorimeterTriggerAlgorithm(
-                                                                    void ) const
+inline CexmcCalorimeterTriggerAlgorithm
+CexmcEnergyDepositDigitizer::GetCalorimeterTriggerAlgorithm(void) const
 {
-    return calorimeterTriggerAlgorithm;
+  return calorimeterTriggerAlgorithm;
 }
 
-
-inline  CexmcOuterCrystalsVetoAlgorithm
-                CexmcEnergyDepositDigitizer::GetOuterCrystalsVetoAlgorithm(
-                                                                    void ) const
+inline CexmcOuterCrystalsVetoAlgorithm
+CexmcEnergyDepositDigitizer::GetOuterCrystalsVetoAlgorithm(void) const
 {
-    return outerCrystalsVetoAlgorithm;
+  return outerCrystalsVetoAlgorithm;
 }
 
-
-inline G4double  CexmcEnergyDepositDigitizer::GetOuterCrystalsVetoFraction(
-                                                                    void ) const
+inline G4double CexmcEnergyDepositDigitizer::GetOuterCrystalsVetoFraction(void) const
 {
-    return outerCrystalsVetoFraction;
+  return outerCrystalsVetoFraction;
 }
 
-
-inline G4bool  CexmcEnergyDepositDigitizer::IsFiniteCrystalResolutionApplied(
-                                                                    void ) const
+inline G4bool CexmcEnergyDepositDigitizer::IsFiniteCrystalResolutionApplied(void) const
 {
-    return applyFiniteCrystalResolution;
+  return applyFiniteCrystalResolution;
 }
 
-
-inline const CexmcEnergyRangeWithDoubleValueList &
-            CexmcEnergyDepositDigitizer::GetCrystalResolutionData( void ) const
+inline const CexmcEnergyRangeWithDoubleValueList&
+CexmcEnergyDepositDigitizer::GetCrystalResolutionData(void) const
 {
-    return crystalResolutionData;
+  return crystalResolutionData;
 }
 
-
-std::ostream &  operator<<( std::ostream &  out,
-                const CexmcEnergyDepositCalorimeterCollection &  edCollection );
-
+std::ostream& operator<<(std::ostream& out,
+                         const CexmcEnergyDepositCalorimeterCollection& edCollection);
 
 #endif
-

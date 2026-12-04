@@ -5,8 +5,8 @@
 /tracking/verbose 0
 #
 # Selection of Geant4-DNA physics constructor
-/microprox/phys/addPhysics  dna_opt2
-#/microprox/phys/addPhysics  dna_opt4
+#/microprox/phys/addPhysics  dna_opt2
+/microprox/phys/addPhysics  dna_opt4
 #/microprox/phys/addPhysics  dna_opt6
 #/microprox/phys/addPhysics  dna_opt8
 #

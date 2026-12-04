@@ -82,14 +82,17 @@ G4bool ClusteringAlgo::IsInSensitiveArea()
 // Random sampling in energy
 G4bool ClusteringAlgo::IsEdepSufficient(G4double pEdep)
 {
-  if (pEdep < fEMinDamage) {
+  if (pEdep < fEMinDamage)
+  {
     return false;
   }
 
-  else if (pEdep > fEMaxDamage) {
+  else if (pEdep > fEMaxDamage)
+  {
     return true;
   }
-  else {
+  else
+  {
     G4double proba = (pEdep / eV - fEMinDamage / eV) / (fEMaxDamage / eV - fEMinDamage / eV);
     return (proba > G4UniformRand());
   }
@@ -103,8 +106,10 @@ G4bool ClusteringAlgo::IsEdepSufficient(G4double pEdep)
 
 void ClusteringAlgo::RegisterDamage(G4ThreeVector pPos, G4double pEdep)
 {
-  if (IsEdepSufficient(pEdep)) {
-    if (IsInSensitiveArea()) {
+  if (IsEdepSufficient(pEdep))
+  {
+    if (IsInSensitiveArea())
+    {
       fpSetOfPoints.push_back(new SBPoint(fNextSBPointID++, pPos, pEdep));
     }
   }
@@ -117,17 +122,21 @@ map<G4int, G4int> ClusteringAlgo::RunClustering()
   // quick sort style
   // create cluster
   std::vector<SBPoint*>::iterator itVisitorPt, itObservedPt;
-  for (itVisitorPt = fpSetOfPoints.begin(); itVisitorPt != fpSetOfPoints.end(); ++itVisitorPt) {
+  for (itVisitorPt = fpSetOfPoints.begin(); itVisitorPt != fpSetOfPoints.end(); ++itVisitorPt)
+  {
     itObservedPt = itVisitorPt;
     itObservedPt++;
-    while (itObservedPt != fpSetOfPoints.end()) {
+    while (itObservedPt != fpSetOfPoints.end())
+    {
       // if at least one of the two points has not a cluster
-      if (!((*itObservedPt)->HasCluster() && (*itVisitorPt)->HasCluster())) {
+      if (!((*itObservedPt)->HasCluster() && (*itVisitorPt)->HasCluster()))
+      {
         if (AreOnTheSameCluster((*itObservedPt)->GetPosition(), (*itVisitorPt)->GetPosition(),
                                 fEps))
         {
           // if none has a cluster. Create a new one
-          if (!(*itObservedPt)->HasCluster() && !(*itVisitorPt)->HasCluster()) {
+          if (!(*itObservedPt)->HasCluster() && !(*itVisitorPt)->HasCluster())
+          {
             // create the new cluster
             set<SBPoint*> clusterPoints;
             clusterPoints.insert((*itObservedPt));
@@ -142,14 +151,17 @@ map<G4int, G4int> ClusteringAlgo::RunClustering()
             assert(lCluster);
             (*itVisitorPt)->SetCluster(lCluster);
           }
-          else {
+          else
+          {
             // add the point to the existing cluster
-            if ((*itObservedPt)->HasCluster()) {
+            if ((*itObservedPt)->HasCluster())
+            {
               (*itObservedPt)->GetCluster()->AddSBPoint((*itVisitorPt));
               (*itVisitorPt)->SetCluster((*itObservedPt)->GetCluster());
             }
 
-            if ((*itVisitorPt)->HasCluster()) {
+            if ((*itVisitorPt)->HasCluster())
+            {
               (*itVisitorPt)->GetCluster()->AddSBPoint((*itObservedPt));
               (*itObservedPt)->SetCluster((*itVisitorPt)->GetCluster());
             }
@@ -174,20 +186,24 @@ map<G4int, G4int> ClusteringAlgo::RunClustering()
 void ClusteringAlgo::MergeClusters()
 {
   std::vector<ClusterSBPoints*>::iterator itCluster1, itCluster2;
-  for (itCluster1 = fpClusters.begin(); itCluster1 != fpClusters.end(); ++itCluster1) {
+  for (itCluster1 = fpClusters.begin(); itCluster1 != fpClusters.end(); ++itCluster1)
+  {
     G4ThreeVector baryCenterClust1 = (*itCluster1)->GetBarycenter();
     itCluster2 = itCluster1;
     itCluster2++;
-    while (itCluster2 != fpClusters.end()) {
+    while (itCluster2 != fpClusters.end())
+    {
       G4ThreeVector baryCenterClust2 = (*itCluster2)->GetBarycenter();
       // if we can merge both cluster
-      if (AreOnTheSameCluster(baryCenterClust1, baryCenterClust2, fEps)) {
+      if (AreOnTheSameCluster(baryCenterClust1, baryCenterClust2, fEps))
+      {
         (*itCluster1)->MergeWith(*itCluster2);
         delete *itCluster2;
         fpClusters.erase(itCluster2);
         return MergeClusters();
       }
-      else {
+      else
+      {
         itCluster2++;
       }
     }
@@ -200,8 +216,10 @@ void ClusteringAlgo::IncludeUnassociatedPoints()
 {
   std::vector<SBPoint*>::iterator itVisitorPt;
   // Associate all point not in a cluster if possible ( to the first found cluster)
-  for (itVisitorPt = fpSetOfPoints.begin(); itVisitorPt != fpSetOfPoints.end(); ++itVisitorPt) {
-    if (!(*itVisitorPt)->HasCluster()) {
+  for (itVisitorPt = fpSetOfPoints.begin(); itVisitorPt != fpSetOfPoints.end(); ++itVisitorPt)
+  {
+    if (!(*itVisitorPt)->HasCluster())
+    {
       FindCluster(*itVisitorPt);
     }
   }
@@ -213,9 +231,11 @@ bool ClusteringAlgo::FindCluster(SBPoint* pPt)
 {
   assert(!pPt->HasCluster());
   std::vector<ClusterSBPoints*>::iterator itCluster;
-  for (itCluster = fpClusters.begin(); itCluster != fpClusters.end(); ++itCluster) {
+  for (itCluster = fpClusters.begin(); itCluster != fpClusters.end(); ++itCluster)
+  {
     // if((*itCluster)->hasIn(pPt, fEps))
-    if ((*itCluster)->HasInBarycenter(pPt, fEps)) {
+    if ((*itCluster)->HasInBarycenter(pPt, fEps))
+    {
       (*itCluster)->AddSBPoint(pPt);
       return true;
     }
@@ -241,7 +261,8 @@ bool ClusteringAlgo::AreOnTheSameCluster(G4ThreeVector pPt1, G4ThreeVector pPt2,
   {
     return true;
   }
-  else {
+  else
+  {
     return false;
   }
 }
@@ -252,8 +273,10 @@ G4int ClusteringAlgo::GetSSB() const
 {
   G4int nbSSB = 0;
   std::vector<SBPoint*>::const_iterator itSDSPt;
-  for (itSDSPt = fpSetOfPoints.begin(); itSDSPt != fpSetOfPoints.end(); ++itSDSPt) {
-    if (!(*itSDSPt)->HasCluster()) {
+  for (itSDSPt = fpSetOfPoints.begin(); itSDSPt != fpSetOfPoints.end(); ++itSDSPt)
+  {
+    if (!(*itSDSPt)->HasCluster())
+    {
       nbSSB++;
     }
   }
@@ -266,8 +289,10 @@ G4int ClusteringAlgo::GetComplexSSB() const
 {
   G4int nbSSB = 0;
   std::vector<ClusterSBPoints*>::const_iterator itCluster;
-  for (itCluster = fpClusters.begin(); itCluster != fpClusters.end(); ++itCluster) {
-    if ((*itCluster)->IsSSB()) {
+  for (itCluster = fpClusters.begin(); itCluster != fpClusters.end(); ++itCluster)
+  {
+    if ((*itCluster)->IsSSB())
+    {
       nbSSB++;
     }
   }
@@ -280,8 +305,10 @@ G4int ClusteringAlgo::GetDSB() const
 {
   G4int nbDSB = 0;
   std::vector<ClusterSBPoints*>::const_iterator itCluster;
-  for (itCluster = fpClusters.begin(); itCluster != fpClusters.end(); ++itCluster) {
-    if ((*itCluster)->IsDSB()) {
+  for (itCluster = fpClusters.begin(); itCluster != fpClusters.end(); ++itCluster)
+  {
+    if ((*itCluster)->IsDSB())
+    {
       nbDSB++;
     }
   }
@@ -295,7 +322,8 @@ map<G4int, G4int> ClusteringAlgo::GetClusterSizeDistribution()
   std::map<G4int, G4int> sizeDistribution;
   sizeDistribution[1] = GetSSB();
   std::vector<ClusterSBPoints*>::const_iterator itCluster;
-  for (itCluster = fpClusters.begin(); itCluster != fpClusters.end(); itCluster++) {
+  for (itCluster = fpClusters.begin(); itCluster != fpClusters.end(); itCluster++)
+  {
     sizeDistribution[(*itCluster)->GetSize()]++;
   }
   return sizeDistribution;
@@ -307,13 +335,15 @@ void ClusteringAlgo::Purge()
 {
   fNextSBPointID = 0;
   std::vector<ClusterSBPoints*>::iterator itCluster;
-  for (itCluster = fpClusters.begin(); itCluster != fpClusters.end(); ++itCluster) {
+  for (itCluster = fpClusters.begin(); itCluster != fpClusters.end(); ++itCluster)
+  {
     delete *itCluster;
     *itCluster = NULL;
   }
   fpClusters.clear();
   std::vector<SBPoint*>::iterator itPt;
-  for (itPt = fpSetOfPoints.begin(); itPt != fpSetOfPoints.end(); ++itPt) {
+  for (itPt = fpSetOfPoints.begin(); itPt != fpSetOfPoints.end(); ++itPt)
+  {
     delete *itPt;
     *itPt = NULL;
   }

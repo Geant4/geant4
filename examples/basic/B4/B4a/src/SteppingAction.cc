@@ -60,15 +60,18 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   // step length
   G4double stepLength = 0.;
-  if (step->GetTrack()->GetDefinition()->GetPDGCharge() != 0.) {
+  if (step->GetTrack()->GetDefinition()->GetPDGCharge() != 0.)
+  {
     stepLength = step->GetStepLength();
   }
 
-  if (volume == fDetConstruction->GetAbsorberPV()) {
+  if (volume == fDetConstruction->GetAbsorberPV())
+  {
     fEventAction->AddAbs(edep, stepLength);
   }
 
-  if (volume == fDetConstruction->GetGapPV()) {
+  if (volume == fDetConstruction->GetGapPV())
+  {
     fEventAction->AddGap(edep, stepLength);
   }
 }

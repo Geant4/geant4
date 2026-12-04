@@ -35,62 +35,51 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
  */
 
-#include <G4VParticleChange.hh>
 #include "CexmcStudiedProcess.hh"
-#include "CexmcPhysicsManager.hh"
-#include "CexmcIncidentParticleTrackInfo.hh"
+
 #include "CexmcCommon.hh"
+#include "CexmcIncidentParticleTrackInfo.hh"
+#include "CexmcPhysicsManager.hh"
 
+#include <G4VParticleChange.hh>
 
-CexmcStudiedProcess::CexmcStudiedProcess(
-        CexmcPhysicsManager *  physicsManager_, G4ProcessType  processType ) :
-    G4WrapperProcess( CexmcStudiedProcessFirstName, processType ),
-    physicsManager( physicsManager_ )
+CexmcStudiedProcess::CexmcStudiedProcess(CexmcPhysicsManager* physicsManager_,
+                                         G4ProcessType processType)
+  : G4WrapperProcess(CexmcStudiedProcessFirstName, processType), physicsManager(physicsManager_)
+{}
+
+G4double CexmcStudiedProcess::PostStepGetPhysicalInteractionLength(const G4Track& track, G4double,
+                                                                   G4ForceCondition* condition)
 {
+  *condition = NotForced;
+
+  if (!physicsManager->IsStudiedProcessAllowed()) return CexmcDblMax;
+
+  CexmcTrackInfo* trackInfo(static_cast<CexmcTrackInfo*>(track.GetUserInformation()));
+
+  if (!trackInfo || trackInfo->GetTypeInfo() != CexmcIncidentParticleTrackType) return CexmcDblMax;
+
+  CexmcIncidentParticleTrackInfo* theTrackInfo(
+    static_cast<CexmcIncidentParticleTrackInfo*>(trackInfo));
+
+  if (!theTrackInfo->IsStudiedProcessActivated()) return CexmcDblMax;
+
+  return theTrackInfo->GetFinalTrackLengthInTarget()
+         - theTrackInfo->GetCurrentTrackLengthInTarget();
 }
 
-
-G4double  CexmcStudiedProcess::PostStepGetPhysicalInteractionLength(
-            const G4Track &  track, G4double , G4ForceCondition *  condition )
+G4VParticleChange* CexmcStudiedProcess::PostStepDoIt(const G4Track& track, const G4Step& step)
 {
-    *condition = NotForced;
+  G4VParticleChange* particleChange(pRegProcess->PostStepDoIt(track, step));
 
-    if ( ! physicsManager->IsStudiedProcessAllowed() )
-        return CexmcDblMax;
+  if (particleChange && particleChange->GetTrackStatus() == fStopAndKill)
+    physicsManager->IncrementNumberOfTriggeredStudiedInteractions();
 
-    CexmcTrackInfo *  trackInfo( static_cast< CexmcTrackInfo * >(
-                                                track.GetUserInformation() ) );
-
-    if ( ! trackInfo ||
-         trackInfo->GetTypeInfo() != CexmcIncidentParticleTrackType )
-        return CexmcDblMax;
-
-    CexmcIncidentParticleTrackInfo *  theTrackInfo(
-                static_cast< CexmcIncidentParticleTrackInfo * >( trackInfo ) );
-
-    if ( ! theTrackInfo->IsStudiedProcessActivated() )
-        return CexmcDblMax;
-
-    return theTrackInfo->GetFinalTrackLengthInTarget() -
-            theTrackInfo->GetCurrentTrackLengthInTarget();
+  return particleChange;
 }
-
-
-G4VParticleChange *  CexmcStudiedProcess::PostStepDoIt( const G4Track &  track,
-                                                        const G4Step &  step )
-{
-    G4VParticleChange *  particleChange( pRegProcess->PostStepDoIt( track,
-                                                                    step ) );
-
-    if ( particleChange && particleChange->GetTrackStatus() == fStopAndKill )
-        physicsManager->IncrementNumberOfTriggeredStudiedInteractions();
-
-    return particleChange;
-}
-

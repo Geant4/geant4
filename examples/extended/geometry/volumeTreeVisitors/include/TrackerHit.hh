@@ -26,15 +26,14 @@
 /// \file TrackerHit.hh
 /// \brief Definition of the volumeTreeVisitor::TrackerHit class
 
-#ifndef volumeTreeVisitorTrackerHit_h
-#define volumeTreeVisitorTrackerHit_h 1
+#ifndef VOLUMETREEVISITORTRACKERHIT_H
+#define VOLUMETREEVISITORTRACKERHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"
 #include "G4Threading.hh"
 #include "G4ThreeVector.hh"
 #include "G4VHit.hh"
-
 
 namespace volumeTreeVisitor
 {

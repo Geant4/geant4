@@ -35,28 +35,30 @@
 // -------------------------------------------------------------------
 
 #include "G4RDRangeTest.hh"
-#include "G4ParticleDefinition.hh"
-#include "G4MaterialCutsCouple.hh"
-#include "G4EnergyLossTables.hh"
+
 #include "G4Electron.hh"
+#include "G4EnergyLossTables.hh"
+#include "G4MaterialCutsCouple.hh"
+#include "G4ParticleDefinition.hh"
 #include "G4Positron.hh"
 
-G4RDRangeTest::~G4RDRangeTest()
-{ }
+G4RDRangeTest::~G4RDRangeTest() {}
 
 G4bool G4RDRangeTest::Escape(const G4ParticleDefinition* particle,
-			   const G4MaterialCutsCouple* couple,
-			   G4double energy,
-			   G4double safety) const
+                             const G4MaterialCutsCouple* couple, G4double energy,
+                             G4double safety) const
 {
   G4bool value = true;
   size_t idx = 0;
-  if(particle == G4Electron::Electron()) idx = 1;
-  else if(particle == G4Positron::Positron()) idx = 2;
-  if(idx>0) {
-    G4double range = G4EnergyLossTables::GetRange(particle,energy,couple);
+  if (particle == G4Electron::Electron())
+    idx = 1;
+  else if (particle == G4Positron::Positron())
+    idx = 2;
+  if (idx > 0)
+  {
+    G4double range = G4EnergyLossTables::GetRange(particle, energy, couple);
     G4double cut = couple->GetProductionCuts()->GetProductionCut(idx);
-    G4double rMin = std::min(cut,safety);
+    G4double rMin = std::min(cut, safety);
     value = (range > rMin);
   }
   return value;

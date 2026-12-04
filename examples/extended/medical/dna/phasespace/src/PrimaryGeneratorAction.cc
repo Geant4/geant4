@@ -44,8 +44,8 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PrimaryGeneratorAction::PrimaryGeneratorAction() 
-: G4VUserPrimaryGeneratorAction(), fpParticleSource(0)
+PrimaryGeneratorAction::PrimaryGeneratorAction()
+  : G4VUserPrimaryGeneratorAction(), fpParticleSource(0)
 {
   fpParticleSource = new G4GeneralParticleSource();
 }

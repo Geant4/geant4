@@ -43,26 +43,28 @@
 
 #pragma once
 
+#include "MscHit.hh"
+
+#include "G4VSensitiveDetector.hh"
+
 #include <G4String.hh>
 #include <G4Types.hh>
-#include "G4VSensitiveDetector.hh"
-#include "MscHit.hh"
 class G4HCofThisEvent;
 class G4Step;
 class G4TouchableHistory;
 
 class MscSD : public G4VSensitiveDetector
 {
- public:
-  MscSD(G4String);
-  ~MscSD() = default;
-  void Initialize(G4HCofThisEvent*) final;
-  G4bool ProcessHits(G4Step*, G4TouchableHistory*) final;
-  void EndOfEvent(G4HCofThisEvent* hitCollection) final;
+  public:
+    MscSD(G4String);
+    ~MscSD() = default;
+    void Initialize(G4HCofThisEvent*) final;
+    G4bool ProcessHits(G4Step*, G4TouchableHistory*) final;
+    void EndOfEvent(G4HCofThisEvent* hitCollection) final;
 
- private:
-  MscHitsCollection* fMscHitsCollection{ nullptr };
-  G4int fHCID{ 0 };
-  G4bool verbose{ false };
-  G4bool done{ false };
+  private:
+    MscHitsCollection* fMscHitsCollection{nullptr};
+    G4int fHCID{0};
+    G4bool verbose{false};
+    G4bool done{false};
 };

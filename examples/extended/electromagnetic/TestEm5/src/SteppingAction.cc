@@ -51,11 +51,13 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   fEventAction->AddEnergy(aStep->GetTotalEnergyDeposit());
 
   G4double charge = aStep->GetTrack()->GetDefinition()->GetPDGCharge();
-  if (charge != 0.) {
+  if (charge != 0.)
+  {
     fEventAction->AddTrakLenCharg(aStep->GetStepLength());
     fEventAction->CountStepsCharg();
   }
-  else {
+  else
+  {
     fEventAction->AddTrakLenNeutr(aStep->GetStepLength());
     fEventAction->CountStepsNeutr(aStep->GetPostStepPoint()->GetProcessDefinedStep());
   }

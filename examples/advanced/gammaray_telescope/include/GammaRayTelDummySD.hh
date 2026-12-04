@@ -38,37 +38,31 @@
 // in cells of RO geometry.
 //
 
-#ifndef GammaRayTelDummySD_h
-#define GammaRayTelDummySD_h 1
+#ifndef GAMMARAYTELDUMMYSD_H
+#define GAMMARAYTELDUMMYSD_H
 
 #include "G4VSensitiveDetector.hh"
 #include "globals.hh"
 
 class G4Step;
 
-class [[deprecated]] GammaRayTelDummySD: public G4VSensitiveDetector {
-public:
-    explicit GammaRayTelDummySD(G4String name) : G4VSensitiveDetector(name) {
-	}
+class [[deprecated]] GammaRayTelDummySD : public G4VSensitiveDetector
+{
+  public:
+    explicit GammaRayTelDummySD(G4String name) : G4VSensitiveDetector(name) {}
 
-	~GammaRayTelDummySD() override;
+    ~GammaRayTelDummySD() override;
 
-	void Initialize(G4HCofThisEvent *collection);
+    void Initialize(G4HCofThisEvent* collection);
 
-	auto ProcessHits(G4Step *step, G4TouchableHistory *history) -> G4bool {
-		return false;
-	}
+    auto ProcessHits(G4Step* step, G4TouchableHistory* history) -> G4bool { return false; }
 
-	void EndOfEvent(G4HCofThisEvent *collection) {
-	}
+    void EndOfEvent(G4HCofThisEvent* collection) {}
 
-	void clear() {
-	}
+    void clear() {}
 
-	void DrawAll() {
-	}
+    void DrawAll() {}
 
-	void PrintAll() {
-	}
+    void PrintAll() {}
 };
 #endif

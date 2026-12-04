@@ -75,15 +75,18 @@ void TimeStepAction::UserPreTimeStepAction()
 {
   G4int Steps = G4Scheduler::Instance()->GetNbSteps();
 
-  if (Steps == 1) {
+  if (Steps == 1)
+  {
     G4TrackManyList* trackList = G4ITTrackHolder::Instance()->GetMainList();
     G4ManyFastLists<G4Track>::iterator it_begin = trackList->begin();
     G4ManyFastLists<G4Track>::iterator it_end = trackList->end();
 
-    for (; it_begin != it_end; ++it_begin) {
+    for (; it_begin != it_end; ++it_begin)
+    {
       G4String Material = it_begin->GetStep()->GetPreStepPoint()->GetMaterial()->GetName();
       G4String MoleculeName = GetMolecule(*it_begin)->GetName();
-      if (Material != "G4_WATER" && !G4StrUtil::contains(MoleculeName, "DNA")) {
+      if (Material != "G4_WATER" && !G4StrUtil::contains(MoleculeName, "DNA"))
+      {
         it_begin->SetTrackStatus(fStopAndKill);
       }
     }

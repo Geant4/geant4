@@ -67,7 +67,8 @@ G4int SteppingAction::GetIndex(const G4int iScoringVolume, const G4int iKinemati
     index = iScoringVolume * fkNumberKinematicRegions * fkNumberParticleTypes
             + iKinematicRegion * fkNumberParticleTypes + iParticleType;
   }
-  if (index < 0 || index >= fkNumberCombinations) {
+  if (index < 0 || index >= fkNumberCombinations)
+  {
     G4cerr << "SteppingAction::GetIndex : WRONG index=" << index << "  set it to 0 !" << G4endl;
     index = 0;
   }
@@ -96,7 +97,8 @@ void SteppingAction::Initialize()
   fIsFirstStepInScoringSide = true;
   fCubicVolumeScoringUpDown = 1.0;
   fCubicVolumeScoringSide = 1.0;
-  for (G4int i = 0; i < fkNumberCombinations; ++i) {
+  for (G4int i = 0; i < fkNumberCombinations; ++i)
+  {
     fArraySumStepLengths[i] = 0.0;
   }
   /*
@@ -124,12 +126,15 @@ void SteppingAction::Initialize()
 void SteppingAction::UserSteppingAction(const G4Step* theStep)
 {
   // Get information on the primary particle
-  if (fIsFirstStepOfTheEvent) {
-    if (theStep->GetTrack()->GetParentID() == 0) {
+  if (fIsFirstStepOfTheEvent)
+  {
+    if (theStep->GetTrack()->GetParentID() == 0)
+    {
       fPrimaryParticleId = theStep->GetTrack()->GetDefinition()->GetPDGEncoding();
       fPrimaryParticleEnergy = theStep->GetPreStepPoint()->GetKineticEnergy();
       fPrimaryParticleDirection = theStep->GetPreStepPoint()->GetMomentumDirection();
-      if (fRunPtr) {
+      if (fRunPtr)
+      {
         fRunPtr->SetPrimaryParticleId(fPrimaryParticleId);
         fRunPtr->SetPrimaryParticleEnergy(fPrimaryParticleEnergy);
         fRunPtr->SetPrimaryParticleDirection(fPrimaryParticleDirection);
@@ -147,34 +152,41 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
   }
   // Get information on step lengths in the scoring volumes
   G4int iScoringVolume = -1;
-  if (theStep->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "physiScoringDownstream") {
+  if (theStep->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "physiScoringDownstream")
+  {
     iScoringVolume = 0;
-    if (fIsFirstStepInScoringUpDown) {
+    if (fIsFirstStepInScoringUpDown)
+    {
       fCubicVolumeScoringUpDown =
         theStep->GetTrack()->GetVolume()->GetLogicalVolume()->GetSolid()->GetCubicVolume();
       if (fRunPtr) fRunPtr->SetCubicVolumeScoringUpDown(fCubicVolumeScoringUpDown);
       fIsFirstStepInScoringUpDown = false;
     }
   }
-  else if (theStep->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "physiScoringSide") {
+  else if (theStep->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "physiScoringSide")
+  {
     iScoringVolume = 1;
-    if (fIsFirstStepInScoringSide) {
+    if (fIsFirstStepInScoringSide)
+    {
       fCubicVolumeScoringSide =
         theStep->GetTrack()->GetVolume()->GetLogicalVolume()->GetSolid()->GetCubicVolume();
       if (fRunPtr) fRunPtr->SetCubicVolumeScoringSide(fCubicVolumeScoringSide);
       fIsFirstStepInScoringSide = false;
     }
   }
-  else if (theStep->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "physiScoringUpstream") {
+  else if (theStep->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "physiScoringUpstream")
+  {
     iScoringVolume = 2;
-    if (fIsFirstStepInScoringUpDown) {
+    if (fIsFirstStepInScoringUpDown)
+    {
       fCubicVolumeScoringUpDown =
         theStep->GetTrack()->GetVolume()->GetLogicalVolume()->GetSolid()->GetCubicVolume();
       if (fRunPtr) fRunPtr->SetCubicVolumeScoringUpDown(fCubicVolumeScoringUpDown);
       fIsFirstStepInScoringUpDown = false;
     }
   }
-  if (iScoringVolume >= 0) {
+  if (iScoringVolume >= 0)
+  {
     // In the case of the upstream scoring volume, consider only particles whose direction
     // is opposite with respect to the primary particle (this is needed, in particular,
     // for avoiding to account the incoming, primary beam particle in the "upstream" fluence).

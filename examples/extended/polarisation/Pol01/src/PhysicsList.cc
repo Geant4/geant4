@@ -87,23 +87,27 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
 
   if (name == fEmName) return;
 
-  if (name == "standard") {
+  if (name == "standard")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics();
   }
-  else if (name == "polarized") {
+  else if (name == "polarized")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new PhysListEmPolarized();
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
            << " is not defined" << G4endl;
   }
@@ -118,7 +122,8 @@ void PhysicsList::AddStepMax()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 

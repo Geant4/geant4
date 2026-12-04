@@ -54,7 +54,8 @@ int main(int argc, char** argv)
   // pick physics list
   std::string physListName = "FTFP_BERT+PY8DK";
 
-  for (G4int i = 1; i < argc; i = i + 2) {
+  for (G4int i = 1; i < argc; i = i + 2)
+  {
     G4String g4argv(argv[i]);  // convert only once
     if (g4argv == "-p") physListName = argv[i + 1];
   }
@@ -92,7 +93,8 @@ int main(int argc, char** argv)
 
   physicsList = plFactory.GetReferencePhysList(physListName);
 
-  if (!physicsList) {
+  if (!physicsList)
+  {
     PrintAvailable(1);
 
     // if we can't get what the user asked for...
@@ -140,7 +142,8 @@ void PrintAvailable(G4int verbosity)
   factory.PrintAvailablePhysLists();
 
   // if user asked for extra verbosity then print physics ctors as well
-  if (verbosity > 1) {
+  if (verbosity > 1)
+  {
     G4cout << G4endl;
     G4cout << "extensibleFactory: "
            << "here are the available physics ctors that can be added:" << G4endl;

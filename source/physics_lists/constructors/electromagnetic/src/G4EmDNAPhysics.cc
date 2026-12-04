@@ -56,6 +56,7 @@ G4EmDNAPhysics::G4EmDNAPhysics(G4int ver, const G4String& name) : G4VPhysicsCons
   G4PhysListUtil::InitialiseParameters();
 
   // parameters for DNA and for option3 EM physics
+  // _optionX derivatives may change some or all of these parameters
   SetVerboseLevel(ver);
   G4EmParameters* param = G4EmParameters::Instance();
   param->SetDefaults();
@@ -95,6 +96,14 @@ void G4EmDNAPhysics::ConstructParticle()
 
 void G4EmDNAPhysics::ConstructProcess()
 {
+  // This is the "option0" ctor, which has been deprecated and should not be used anymore.
+  // Short of removing this implementation for ConstructProcess(), we post a JustWarning
+  // exception, but may remove this impl. in the future, turning G4EmDNAPhysics into a
+  // bona fide abstract class, requiring all downstream classes to implement ConstructProcess().
+  G4Exception("G4EmDNAPhysics::ConstructProcess()", "G4EMDNA_CTOR", JustWarning,
+              "G4EmDNAPhysics (opt0) should not be instantiated on its own and it may be "
+              "deprecated/obsolete in a future release!");
+
   // parameters
   G4EmParameters* param = G4EmParameters::Instance();
   const G4double emaxElectronDNA = param->MaxDNAElectronEnergy();

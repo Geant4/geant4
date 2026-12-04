@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,89 +44,76 @@
 #ifndef CEXMC_TRACK_POINT_INFO_HH
 #define CEXMC_TRACK_POINT_INFO_HH
 
-#include <iosfwd>
-#include <G4ThreeVector.hh>
-#include <G4ParticleDefinition.hh>
-#include <G4Allocator.hh>
-#include <G4UnitsTable.hh>
-#include <G4Types.hh>
 #include "CexmcCommon.hh"
 
+#include <G4Allocator.hh>
+#include <G4ParticleDefinition.hh>
+#include <G4ThreeVector.hh>
+#include <G4Types.hh>
+#include <G4UnitsTable.hh>
+#include <iosfwd>
 
-struct  CexmcTrackPointInfo
+struct CexmcTrackPointInfo
 {
-  // explicit argument is only needed by G4THitsMap template,
-  // it has no actual use here
-  explicit CexmcTrackPointInfo( G4double  unused = 0. ) :
-    momentumAmp ( unused ), trackId( CexmcInvalidTrackId )		       
-  {}
-
-    CexmcTrackPointInfo( const G4ThreeVector &  positionLocal_,
-                         const G4ThreeVector &  positionWorld_,
-                         const G4ThreeVector &  directionLocal_,
-                         const G4ThreeVector &  directionWorld_,
-                         G4double  momentumAmp_,
-                         const G4ParticleDefinition *  particle_,
-                         G4int  trackId_, CexmcTrackType  trackType_ ) :
-        positionLocal( positionLocal_ ), positionWorld( positionWorld_ ),
-        directionLocal( directionLocal_ ), directionWorld( directionWorld_ ),
-        momentumAmp( momentumAmp_ ), particle( particle_ ), trackId( trackId_ ),
-        trackType( trackType_ )
+    // explicit argument is only needed by G4THitsMap template,
+    // it has no actual use here
+    explicit CexmcTrackPointInfo(G4double unused = 0.)
+      : momentumAmp(unused), trackId(CexmcInvalidTrackId)
     {}
 
-    G4bool  IsValid( void ) const
-    {
-        return trackId != CexmcInvalidTrackId;
-    }
+    CexmcTrackPointInfo(const G4ThreeVector& positionLocal_, const G4ThreeVector& positionWorld_,
+                        const G4ThreeVector& directionLocal_, const G4ThreeVector& directionWorld_,
+                        G4double momentumAmp_, const G4ParticleDefinition* particle_,
+                        G4int trackId_, CexmcTrackType trackType_)
+      : positionLocal(positionLocal_),
+        positionWorld(positionWorld_),
+        directionLocal(directionLocal_),
+        directionWorld(directionWorld_),
+        momentumAmp(momentumAmp_),
+        particle(particle_),
+        trackId(trackId_),
+        trackType(trackType_)
+    {}
 
-    void *  operator new( size_t  size );
+    G4bool IsValid(void) const { return trackId != CexmcInvalidTrackId; }
 
-    void    operator delete( void *  obj );
+    void* operator new(size_t size);
 
-    G4ThreeVector                 positionLocal;
+    void operator delete(void* obj);
 
-    G4ThreeVector                 positionWorld;
+    G4ThreeVector positionLocal;
 
-    G4ThreeVector                 directionLocal;
+    G4ThreeVector positionWorld;
 
-    G4ThreeVector                 directionWorld;
+    G4ThreeVector directionLocal;
 
-    G4double                      momentumAmp;
+    G4ThreeVector directionWorld;
 
-    const G4ParticleDefinition *  particle;
+    G4double momentumAmp;
 
-    G4int                         trackId;
+    const G4ParticleDefinition* particle;
 
-    CexmcTrackType                trackType;
+    G4int trackId;
+
+    CexmcTrackType trackType;
 
     // following type cast operator is only needed by G4THitsMap template
     // (in PrintAll()), it has no actual use here
-    operator G4double()
-    {
-        return 0;
-    }
+    operator G4double() { return 0; }
 };
 
+extern G4Allocator<CexmcTrackPointInfo> trackPointInfoAllocator;
 
-extern G4Allocator< CexmcTrackPointInfo >  trackPointInfoAllocator;
-
-
-inline void *  CexmcTrackPointInfo::operator new( size_t )
+inline void* CexmcTrackPointInfo::operator new(size_t)
 {
-    return trackPointInfoAllocator.MallocSingle();
+  return trackPointInfoAllocator.MallocSingle();
 }
 
-
-inline void  CexmcTrackPointInfo::operator delete( void *  obj )
+inline void CexmcTrackPointInfo::operator delete(void* obj)
 {
-    trackPointInfoAllocator.FreeSingle(
-                            reinterpret_cast< CexmcTrackPointInfo * >( obj ) );
+  trackPointInfoAllocator.FreeSingle(reinterpret_cast<CexmcTrackPointInfo*>(obj));
 }
 
-
-std::ostream &  operator<<( std::ostream &  out,
-                            const CexmcTrackPointInfo &  trackPointInfo );
-
+std::ostream& operator<<(std::ostream& out, const CexmcTrackPointInfo& trackPointInfo);
 
 #endif
-

@@ -48,6 +48,7 @@ inline G4ThreeVector G4QuadrangularFacet::GetCircumcentre() const
 
 inline void G4QuadrangularFacet::SetVertex(G4int i, const G4ThreeVector& val)
 {
+  fPlanarCacheValid = false;
   switch (i)
   {
     case 0:

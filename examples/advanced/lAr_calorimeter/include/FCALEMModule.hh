@@ -34,57 +34,51 @@
 //
 //----------------------------------------------------------------------------
 
-#ifndef FCALEMModule_h
-#define FCALEMModule_h 1
+#ifndef FCALEMMODULE_H
+#define FCALEMMODULE_H
 
-#include "globals.hh"
-#include "G4LogicalVolume.hh"
 #include "FCALEMModuleSD.hh"
 
+#include "G4LogicalVolume.hh"
+#include "globals.hh"
 
 class FCALEMModule
 {
-public:
+  public:
+    FCALEMModule();
+    ~FCALEMModule();
 
-  FCALEMModule();
-  ~FCALEMModule();
+  public:
+    G4LogicalVolume* Construct();
 
-public:
+    void InitializeGeometry();
+    G4int GetF1TileID(G4int);
+    G4double GetF1LArGapPosX(G4int);
 
-  G4LogicalVolume * Construct();
-  
-  void InitializeGeometry();
-  G4int GetF1TileID(G4int);
-  G4double GetF1LArGapPosX(G4int);
+  private:
+    G4int NF1LarGap;
+    G4int* F1LArGapID;
+    G4int* F1LArIX;
+    G4int* F1LArJY;
+    G4int* F1LArITile;
+    G4double* F1LArGapPosX;
+    G4double* F1LArGapPosY;
 
-private:
-  G4int NF1LarGap;
-  G4int* F1LArGapID;
-  G4int* F1LArIX;
-  G4int* F1LArJY;
-  G4int* F1LArITile;
-  G4double* F1LArGapPosX;
-  G4double* F1LArGapPosY;
+  private:
+    G4double EmModuleRMin, EmModuleRMax, EmModuleLenght, EmModuleStartPhi, EmModuleDPhi;
+    G4double FCALEmSmart;
 
-private:
+    G4int NCableTroff;
+    G4double F1CableTroffRMin, F1CableTroffRMax, F1CableTroffLenght, F1CableTroffStartPhi,
+      F1CableTroffDPhi;
+    G4double F1CableTroffRotZ;
 
-  G4double EmModuleRMin, EmModuleRMax, EmModuleLenght,
-           EmModuleStartPhi, EmModuleDPhi;
-  G4double FCALEmSmart;
+    G4double F1LArGapRmin, F1LArGapRmax, F1LArGapLenght, F1LArGapStartPhi, F1LArGapDPhi;
 
-  G4int NCableTroff;
-  G4double F1CableTroffRMin, F1CableTroffRMax, F1CableTroffLenght, F1CableTroffStartPhi, 
-           F1CableTroffDPhi;
-  G4double F1CableTroffRotZ;
+    FCALEMModuleSD* FcalEmModuleSD;
 
-  G4double F1LArGapRmin, F1LArGapRmax, F1LArGapLenght, F1LArGapStartPhi, F1LArGapDPhi;
-
-  FCALEMModuleSD* FcalEmModuleSD;
-
-  //  G4double GapPosX, GapPosY;
-  //G4int GapID, IX, IY, ITile;
-
+    //  G4double GapPosX, GapPosY;
+    // G4int GapID, IX, IY, ITile;
 };
 
-#endif  /* FCALEMModule.hh */
-
+#endif /* FCALEMModule.hh */

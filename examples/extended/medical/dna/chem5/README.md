@@ -7,13 +7,13 @@ P. Piersimoni (b), M. Karamitros (c)       \n
 This example is provided by the Geant4-DNA collaboration.
 (http://geant4-dna.org)
 
-Any report or published results obtained using the Geant4-DNA software shall 
+Any report or published results obtained using the Geant4-DNA software shall
 cite the following Geant4-DNA collaboration publications: \n
 Phys. Med. 31 (2015) 861-874    \n
 Med. Phys. 37 (2010) 4692-4708  \n
 Phys. Med. Biol. 63(10) (2018) 105014-12pp\n
 
-The example is a variation of the chem4 example, it shows how to activate 
+The example is a variation of the chem4 example, it shows how to activate
 the chemistry code and score the radiochemical yield G using the constructors
 G4EmDNAPhysics_option8 and G4EmDNAChemistry_option1\n
 
@@ -78,35 +78,35 @@ The default geometry is constructed in DetectorConstruction class.
 
   The information about G-value as a function of the time for each
   molecular specie is scored in ASCII format.
-  
+
 ### Primary Killer
-  The G-values are computing for a range of deposited energy. 
-  An infinite volume is assumed as the geometrical scenario. Therefore the energy lost by the 
+  The G-values are computing for a range of deposited energy.
+  An infinite volume is assumed as the geometrical scenario. Therefore the energy lost by the
   primary particle equals the deposited energy from all secondary particles.
 
-  The primary is killed once it has deposited more energy than a 
-  minimum threshold. 
-  IMPORTANT: However, when the primary particle looses more energy in 
-  few interaction steps than the maximum allowed thresold, the event is 
+  The primary is killed once it has deposited more energy than a
+  minimum threshold.
+  IMPORTANT: However, when the primary particle looses more energy in
+  few interaction steps than the maximum allowed thresold, the event is
   disregarded (=aborted). \n
-  
+
   These two macro commands can be used to control the energy loss by the primary:
-  
+
 ```
-/primaryKiller/eLossMin 10 keV 
+/primaryKiller/eLossMin 10 keV
 # after 10 keV of energy loss by the primary particle, the primary is killed
 
-/primaryKiller/eLossMax 10.1 keV 
+/primaryKiller/eLossMax 10.1 keV
 # if the primary particle losses more than 10.1 keV, the event is aborted
 ```
 
   The G-values are then computed for a deposited energy in the range [10 keV;10.1 keV].
 
-  Note that if the upper boundary of the energy lost by the primary is not set, the chemistry may 
+  Note that if the upper boundary of the energy lost by the primary is not set, the chemistry may
   take a lot of time to compute as the number of secondaries may be huge.
   This set of macros is embedded in the PrimaryKiller class.
   The species scorer must check whether the event was aborted before taking it or not into
-  account for the computation of the results. 
+  account for the computation of the results.
 
 ## STACKING ACTION
 
@@ -132,21 +132,21 @@ The default geometry is constructed in DetectorConstruction class.
   Chemical reactions are printed.
     The molecular reaction as a function of the elapsed time can be displayed
    setting the macro command /scheduler/verbose 1
-   
+
 ## RELEVANT MACRO COMMANDS
 ```
 /primaryKiller/eLossMax 10 keV   # after 10 keV of energy loss by the primary particle, the primary is killed
 /scheduler/verbose 1             # set the verbose level of the G4Scheduler class (time steps, reactions ...)
 /scheduler/endTime 1 microsecond # set the time at which the simulation stops
-/scheduler/whyDoYouStop          # for advanced users: print information at the end of the chemical stage 
+/scheduler/whyDoYouStop          # for advanced users: print information at the end of the chemical stage
                                  # to know why the simulation has stopped
 ```
 
 ## PLOT
- The information about all the molecular species is scored in a ASCII 
+ The information about all the molecular species is scored in a ASCII
  tuple, each value corresponding to the G-value per time. This format is friendly
- with a wide variety of plotting software. 
- Experimental data of G-values for solvated electron and hydroxil radical (as a function of the time) 
+ with a wide variety of plotting software.
+ Experimental data of G-values for solvated electron and hydroxil radical (as a function of the time)
  from the literature is available in data subdirectory, the references are provided
  in the header of each file. Further information is available in Phys. Med. Biol. 63(10) (2018) 105014-12pp.
 

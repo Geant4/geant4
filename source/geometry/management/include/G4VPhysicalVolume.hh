@@ -38,6 +38,7 @@
 #define G4VPHYSICALVOLUME_HH
 
 #include "G4GeomSplitter.hh"
+#include "G4PVData.hh"
 #include "G4RotationMatrix.hh"
 #include "G4String.hh"
 #include "G4ThreeVector.hh"
@@ -47,34 +48,6 @@
 
 class G4LogicalVolume;
 class G4VPVParameterisation;
-
-/**
- * @brief G4PVData encapsulates the fields associated to G4VPhysicalVolume
- * that are not read-only - they will change during simulation and must have
- * a per-thread state.
- * @ingroup geometry_management
- */
-
-class G4PVData
-{
-  public:
-
-    G4PVData() = default;
-
-    void initialize()
-    {
-      frot = nullptr;
-      tx = 0.;
-      ty = 0.;
-      tz = 0.;
-    }
-
-    G4RotationMatrix* frot = nullptr;
-    G4double tx = 0., ty = 0., tz = 0.;
-};
-
-/** Type defined for use of G4PVData objects. */
-using G4PVManager = G4GeomSplitter<G4PVData>;
 
 /**
  * @brief G4VPhysicalVolume is an abstract base class for the representation
@@ -337,24 +310,9 @@ class G4VPhysicalVolume
     G4PVData* pvdata = nullptr;
 };
 
-// NOTE:
-// The type G4PVManager is introduced to encapsulate the methods used by
-// both the master thread and worker threads to allocate memory space for
-// the fields encapsulated by the class G4PVData. When each thread
-// initializes the value for these fields, it refers to them using a macro
-// definition defined below. For every G4VPhysicalVolume instance, there is
-// a corresponding G4PVData instance. All G4PVData instances are organized
-// by the class G4PVManager as an array.
-// The field "int instanceID" is added to the class G4VPhysicalVolume.
-// The value of this field in each G4VPhysicalVolume instance is the subscript
-// of the corresponding G4PVData instance.
-// In order to use the class G4PVManager, we add a static member in the class
-// G4VPhysicalVolume as follows: "static G4PVManager subInstanceManager;".
-// For the master thread, the array for G4PVData instances grows dynamically
-// along with G4VPhysicalVolume instances are created. For each worker thread,
-// it copies the array of G4PVData instances from the master thread.
-// In addition, it invokes a method similiar to the constructor explicitly
-// to achieve the partial effect for each instance in the array.
+// NOTE: "instanceID" is the subscript, for this instance, into the array of
+// G4PVData objects (one per thread) managed by "subInstanceManager". See
+// G4PVData.hh for the full split-class mechanism.
 
 #include "G4VPhysicalVolume.icc"
 

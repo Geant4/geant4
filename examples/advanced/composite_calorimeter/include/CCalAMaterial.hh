@@ -28,8 +28,8 @@
 // Description: CCalAMaterial holds the basic information needed to make a
 //              G4Material from atomic proportions.
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalAMaterial_h
-#define CCalAMaterial_h 1
+#ifndef CCALAMATERIAL_H
+#define CCALAMATERIAL_H
 
 #include "CCalMaterial.hh"
 
@@ -37,29 +37,27 @@
 
 class CCalAMaterial : public CCalMaterial
 {
-  friend std::ostream& operator<<(std::ostream&, const CCalAMaterial&);
+    friend std::ostream& operator<<(std::ostream&, const CCalAMaterial&);
 
-public:
-  //Construct from list of constituents
-  CCalAMaterial(G4String mat, G4double dens, G4int nelem, 
-                CCalAMaterial** constituents, G4double* weights);
-  //Construct from one element
-  CCalAMaterial(G4String elemat, G4double Aeff, G4double dens);
-  //Copy constructor
-  CCalAMaterial(const CCalAMaterial&);
-  virtual ~CCalAMaterial();
+  public:
+    // Construct from list of constituents
+    CCalAMaterial(G4String mat, G4double dens, G4int nelem, CCalAMaterial** constituents,
+                  G4double* weights);
+    // Construct from one element
+    CCalAMaterial(G4String elemat, G4double Aeff, G4double dens);
+    // Copy constructor
+    CCalAMaterial(const CCalAMaterial&);
+    virtual ~CCalAMaterial();
 
-  G4double Aeff() const {return aEff;}
+    G4double Aeff() const { return aEff; }
 
-  CCalAMaterial& operator= (const CCalAMaterial&);       //Assignment
+    CCalAMaterial& operator=(const CCalAMaterial&);  // Assignment
 
-protected:
-  void computeAeff(G4int nconst, CCalAMaterial** constituents,
-                   G4double* weights);
+  protected:
+    void computeAeff(G4int nconst, CCalAMaterial** constituents, G4double* weights);
 
-protected:
-  double aEff;  //Effective mass
-
+  protected:
+    double aEff;  // Effective mass
 };
 
 #endif

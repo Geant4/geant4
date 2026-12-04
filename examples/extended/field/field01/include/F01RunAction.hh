@@ -26,8 +26,8 @@
 /// \file F01RunAction.hh
 /// \brief Definition of the F01RunAction class
 
-#ifndef F01RunAction_h
-#define F01RunAction_h
+#ifndef F01RUNACTION_H
+#define F01RUNACTION_H
 
 #include "CLHEP/Units/SystemOfUnits.h"
 

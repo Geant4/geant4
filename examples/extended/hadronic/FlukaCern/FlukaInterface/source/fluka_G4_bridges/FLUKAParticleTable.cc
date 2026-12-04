@@ -158,7 +158,8 @@ void initialize()
   const auto particleTable = G4ParticleTable::GetParticleTable();
 
   // Loop on all particles
-  for (const auto& particleIt : fFlukaIdtoFlukaName) {
+  for (const auto& particleIt : fFlukaIdtoFlukaName)
+  {
     const G4int flukaId = particleIt.first;
     const G4String& flukaName = particleIt.second;
 
@@ -167,15 +168,18 @@ void initialize()
 
     // If particle was not found in G4 table (via its name),
     // try to find it via the PDG id
-    if (!particle) {
+    if (!particle)
+    {
       const auto& found = fFlukaIdToPdgId.find(flukaId);
-      if (found != fFlukaIdToPdgId.end()) {
+      if (found != fFlukaIdToPdgId.end())
+      {
         const G4int pdgId = found->second;
         particle = particleTable->FindParticle(pdgId);
       }
     }
 
-    if (particle) {
+    if (particle)
+    {
       fFlukaIdToG4Particle.insert(std::make_pair(flukaId, particle));
       fFlukaNameToG4Particle[flukaName] = particle;
       fG4ParticleToFlukaId.insert(std::make_pair(particle, flukaId));
@@ -183,7 +187,8 @@ void initialize()
       // G4cout << "Fluka2Geant: " << flukaId << ' ' << flukaName << ' ' << geantName
       //        << " particle " << particle->GetParticleName() << G4endl;
     }
-    else {
+    else
+    {
       G4cout << "" << G4endl;
       G4cout << "INFO: fluka_particle_table::initialize():" << G4endl;
       G4cout << "FLUKA particle, or category, named = " << flukaName

@@ -120,6 +120,11 @@ G4VDecayChannel* G4DecayTable::SelectADecayChannel(G4double parentMass)
 
 void G4DecayTable::DumpInfo() const
 {
+  if (parent == nullptr)
+  {
+    G4cout << "G4DecayTable: empty" << G4endl;
+    return;
+  }
   G4cout << "G4DecayTable:  " << parent->GetParticleName() << G4endl;
   G4int index = 0;
   for (const auto channel : *channels)

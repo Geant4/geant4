@@ -217,12 +217,16 @@ void HadronPhysicsHIJING::ConstructProcess()
 G4HadronicProcess* HadronPhysicsHIJING::FindInelasticProcess(const G4ParticleDefinition* p)
 {
   G4HadronicProcess* had = 0;
-  if (p) {
+  if (p)
+  {
     G4ProcessVector* pvec = p->GetProcessManager()->GetProcessList();
     size_t n = pvec->size();
-    if (0 < n) {
-      for (size_t i = 0; i < n; ++i) {
-        if (fHadronInelastic == ((*pvec)[i])->GetProcessSubType()) {
+    if (0 < n)
+    {
+      for (size_t i = 0; i < n; ++i)
+      {
+        if (fHadronInelastic == ((*pvec)[i])->GetProcessSubType())
+        {
           had = static_cast<G4HadronicProcess*>((*pvec)[i]);
 
           break;

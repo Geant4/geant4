@@ -27,7 +27,7 @@
 /// \brief Definition of the PrimaryGeneratorMessenger class
 
 #ifndef PRIMARYGENERATORMESSENGER_HH
-#define PRIMARYGENERATORMESSENGER_HH 1
+#define PRIMARYGENERATORMESSENGER_HH
 
 #include "G4UImessenger.hh"
 
@@ -40,9 +40,11 @@ class G4UIcmdWithAString;
 
 class G4UIcmdWithADoubleAndUnit;
 
+class G4UIcommand;
+
 class PrimaryGeneratorAction;
 
-class PrimaryGeneratorMessenger : public G4UImessenger
+class PrimaryGeneratorMessenger final : public G4UImessenger
 {
   public:
     explicit PrimaryGeneratorMessenger(PrimaryGeneratorAction*);
@@ -55,6 +57,8 @@ class PrimaryGeneratorMessenger : public G4UImessenger
     PrimaryGeneratorAction* fpPrimaryGenerator = nullptr;
     std::unique_ptr<G4UIcmdWithAString> fparticle;
     std::unique_ptr<G4UIcmdWithADoubleAndUnit> fenergy;
+    std::unique_ptr<G4UIcmdWithADoubleAndUnit> fenergyPerNucleon;
+    std::unique_ptr<G4UIcommand> fion;
 };
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 

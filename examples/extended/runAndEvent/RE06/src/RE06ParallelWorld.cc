@@ -56,7 +56,8 @@ RE06ParallelWorld::RE06ParallelWorld(G4String worldName)
     fTotalThickness(2.0 * m),
     fNumberOfLayers(20)
 {
-  for (size_t i = 0; i < 3; i++) {
+  for (size_t i = 0; i < 3; i++)
+  {
     fCalorLogical[i] = 0;
     fLayerLogical[i] = 0;
     fCalorPhysical[i] = 0;
@@ -78,7 +79,8 @@ RE06ParallelWorld::~RE06ParallelWorld()
 
 void RE06ParallelWorld::Construct()
 {
-  if (!fConstructed) {
+  if (!fConstructed)
+  {
     fConstructed = true;
     SetupGeometry();
   }
@@ -88,7 +90,8 @@ void RE06ParallelWorld::Construct()
 
 void RE06ParallelWorld::ConstructSD()
 {
-  if (!fSDConstructed) {
+  if (!fSDConstructed)
+  {
     fSDConstructed = true;
     SetupDetectors();
   }
@@ -108,14 +111,17 @@ void RE06ParallelWorld::SetupGeometry()
   //
   G4VSolid* calorSolid = new G4Tubs("Calor", 0.0, 0.5 * m, fTotalThickness / 2., 0.0, 360. * deg);
   G4int i;
-  for (i = 0; i < 3; i++) {
+  for (i = 0; i < 3; i++)
+  {
     fCalorLogical[i] = new G4LogicalVolume(calorSolid, 0, fCalName[i]);
-    if (fSerial) {
+    if (fSerial)
+    {
       fCalorPhysical[i] =
         new G4PVPlacement(0, G4ThreeVector(0., 0., G4double(i - 1) * fTotalThickness),
                           fCalorLogical[i], fCalName[i], worldLogical, false, i);
     }
-    else {
+    else
+    {
       fCalorPhysical[i] = new G4PVPlacement(0, G4ThreeVector(0., G4double(i - 1) * m, 0.),
                                             fCalorLogical[i], fCalName[i], worldLogical, false, i);
     }
@@ -125,7 +131,8 @@ void RE06ParallelWorld::SetupGeometry()
   // Layers --- as absorbers
   //
   G4VSolid* layerSolid = new G4Tubs("Layer", 0.0, 0.5 * m, fTotalThickness / 2., 0.0, 360. * deg);
-  for (i = 0; i < 3; i++) {
+  for (i = 0; i < 3; i++)
+  {
     fLayerLogical[i] = new G4LogicalVolume(layerSolid, 0, fCalName[i] + "_LayerLog");
     fLayerPhysical[i] = new G4PVReplica(fCalName[i] + "_Layer", fLayerLogical[i], fCalorLogical[i],
                                         kRho, fNumberOfLayers, 0.5 * m / fNumberOfLayers);
@@ -149,7 +156,8 @@ void RE06ParallelWorld::SetupDetectors()
   epFilter->add(particleName = "e-");
   epFilter->add(particleName = "e+");
 
-  for (G4int i = 0; i < 3; i++) {
+  for (G4int i = 0; i < 3; i++)
+  {
     G4String detName = fCalName[i] + "_para";
     G4MultiFunctionalDetector* det = new G4MultiFunctionalDetector(detName);
 
@@ -185,11 +193,14 @@ void RE06ParallelWorld::SetSerialGeometry(G4bool serial)
   if (fSerial == serial) return;
   fSerial = serial;
   if (!fConstructed) return;
-  for (G4int i = 0; i < 3; i++) {
-    if (fSerial) {
+  for (G4int i = 0; i < 3; i++)
+  {
+    if (fSerial)
+    {
       fCalorPhysical[i]->SetTranslation(G4ThreeVector(0., 0., G4double(i - 1) * 2. * m));
     }
-    else {
+    else
+    {
       fCalorPhysical[i]->SetTranslation(G4ThreeVector(0., G4double(i - 1) * m, 0.));
     }
   }

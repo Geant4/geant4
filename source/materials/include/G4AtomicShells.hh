@@ -47,20 +47,72 @@
 
 #include "globals.hh"
 
+/** Atomic subshell binding energies for first 100 elements
+ *
+ *The data were given from:
+ * I	from	Janni J.F. 1982 (I for F from estimation with formula).
+ *
+ * I(i)	from	T.A.Carlson, Photoelectron and Auger Spectroscopy,
+ *     Plenum, New York, 1976, p.337.
+ *
+ * a) CRC, Handbook of Chemistry and Physics, 73rd Edition,
+ *         	1992-1993
+ */
 class G4AtomicShells
 {
   public:  // with description
 
+    /**
+     * Get the number of atomic shells for a given element
+     * @param Z Atomic number
+     * @return Number of shells in the element
+     */
     static G4int GetNumberOfShells(G4int Z);
+    /**
+     * Get the number of electrons in a specific subshell
+     * @param Z Atomic number
+     * @param SubshellNb Subshell number
+     * @return Number of electrons in the specified subshell
+     */
     static G4int GetNumberOfElectrons(G4int Z, G4int SubshellNb);
+    /**
+     * Get the number of free electrons above a given threshold
+     * @param Z Atomic number
+     * @param th Energy threshold
+     * @return Number of free electrons above the threshold
+     */
     static G4int GetNumberOfFreeElectrons(G4int Z, G4double th);
+    /**
+     * Get the binding energy of a specific atomic subshell
+     * @param Z Atomic number
+     * @param SubshellNb Subshell number
+     * @return Binding energy of the specified subshell
+     */
     static G4double GetBindingEnergy(G4int Z, G4int SubshellNb);
+    /**
+     * Get the total binding energy for all shells of an element
+     * @param Z Atomic number
+     * @return Total binding energy of all shells
+     */
     static G4double GetTotalBindingEnergy(G4int Z);
 
   private:
 
 #ifdef G4VERBOSE
+    /**
+     * Print error message for invalid atomic number
+     * @param Z Atomic number
+     * @param msg Error message string
+     * @return Error code
+     */
     static G4int PrintErrorZ(G4int Z, const G4String&);
+    /**
+     * Print error message for invalid subshell number
+     * @param Z Atomic number
+     * @param SubshellNb Subshell number
+     * @param msg Error message string
+     * @return Error code
+     */
     static G4int PrintErrorShell(G4int Z, G4int SubshellNb, const G4String&);
 #endif
     static const G4int fNumberOfShells[105];

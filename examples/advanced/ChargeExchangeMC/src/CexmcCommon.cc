@@ -35,19 +35,18 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
  */
 
-#include <G4Allocator.hh>
-#include "CexmcTrackPointInfo.hh"
 #include "CexmcEnergyDepositStore.hh"
+#include "CexmcTrackPointInfo.hh"
 #include "CexmcTrackPointsStore.hh"
 
+#include <G4Allocator.hh>
 
-G4Allocator< CexmcTrackPointInfo >      trackPointInfoAllocator;
-G4Allocator< CexmcEnergyDepositStore >  energyDepositStoreAllocator;
-G4Allocator< CexmcTrackPointsStore >    trackPointsStoreAllocator;
-
+G4Allocator<CexmcTrackPointInfo> trackPointInfoAllocator;
+G4Allocator<CexmcEnergyDepositStore> energyDepositStoreAllocator;
+G4Allocator<CexmcTrackPointsStore> trackPointsStoreAllocator;

@@ -6,6 +6,20 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-26 John Allison (visman-V11-04-05)
+- Introduce additional /vis/set/...Colour commands to address a recent user request.
+  - This gives the user more control over the colour of items added to the scene
+    with /vis/scene/add/ commands.
+  - Additional implementations for: arrow, date, eventID, frame, and line.
+    - Note: /vis/set/textColour already exists for both 2D and 3D text.
+    - Note: The existing command, /vis/set/colour, sets a general colour that is
+      used by several other items added with /vis/scene/add/ commands.
+  - A generic class, G4VisCommandSetAColour, is implemented to facilitatefor all
+    the above, and make it easier for future extensions.
+
+## 2026-09-03 Ben Morgan (visman-V11-04-04)
+- Update use of G4tools headers to use .hh extension
+
 ## 2026-06-06 John Allison (visman-V11-04-03)
 - G4VisManager.cc: End-of-run bug fix.
   - Test of isValidViewForRun was preventing printing of number of kept events
@@ -45,12 +59,12 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2025-10-31 Andrea Barresi (visman-V11-03-20)
 - G4VViewer:
-  - Added UpdateGUIControlWidgets, UpdateGUIDrawingStyle, UpdateGUIProjectionStyle, 
+  - Added UpdateGUIControlWidgets, UpdateGUIDrawingStyle, UpdateGUIProjectionStyle,
     and UpdateGUITransparencySlider methods to update the GUI control widgets
 -G4VisCommandsViewer:
-  - Added UpdateGUIControlWidgets to G4VisCommandViewerSelect::SetNewValue to 
+  - Added UpdateGUIControlWidgets to G4VisCommandViewerSelect::SetNewValue to
     update the control widget when the viewer is changed
-  
+
 ## 2025-10-24 Guy Barrand (visman-V11-03-19)
 - G4VisExecutive.icc: Vtk: remove "#undef G4VIS_USE_TOOLSSG_QT_GLES" within the
   first "#ifdef G4VIS_USE_VTK" block, since ToolsSG-GLES compiles now with OpenGL-3.2
@@ -125,7 +139,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   - Added ZoomFromMouseWheel function to control mouse wheel behavior
   - Added virtual methods to get window size, render area size and scene near width
   - Implemented ZoomToCursor algorithm to zoom toward the mouse cursor.
-  - General optimization of zoom behavior with mouse wheel. Added Shift key modifier 
+  - General optimization of zoom behavior with mouse wheel. Added Shift key modifier
     to change zoom mode in perspective projection from Dolly (default) to zoomFactor.
 
 ## 2025-06-08 John Allison (visman-V11-03-12)
@@ -315,7 +329,7 @@ It must **not** be used as a substitute for writing good git commit messages!
     requested to be kept are cleanly deleted at the end of each run.
     Kept events are deleted at the beginning of the next run or when the
     program terminates.
-  - Use G4Run::GetNumberOfKeptEvent() to properly display the number of kept 
+  - Use G4Run::GetNumberOfKeptEvent() to properly display the number of kept
     events.
   - Co-working with run-V11-02-18
 
@@ -383,7 +397,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   - Replace method `G4bool Relinquishable` (used only if false) by its logical
     opposite, `G4bool RequiredToBeKeptForVis` - clearer.
   - Move `void EventReadyForVis` (invoked by G4SubEvtRunManager) to improve
-    readability of code. 
+    readability of code.
   - Improve some messaging.
 
 ## 2024-07-21 John Allison (visman-V11-02-17)
@@ -443,13 +457,13 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4VViewer.cc: Coverity fix.
   - A previous tag changed class G4VViewer::SceneTreeScene to require a
     G4PhysicalVolumeModel*. Previous to that, it was programmed for a
-    general G4VModel*, which required a check on the type. That check 
+    general G4VModel*, which required a check on the type. That check
     inadvertently remained, even though now not necessary. It seems to
     confuse Coverity - something to do with the fact that it is called
     in a virtual function, which has already involved a de-referencing,
     whereas my checks implied the pointer could be null. It now *must*
     be valid by construction, so I have removed the checks, and, just
-    to be sure, added a G4Exception on null pointer in the constructor.  
+    to be sure, added a G4Exception on null pointer in the constructor.
 
 ## 2024-02-02 John Allison (visman-V11-02-06)
 - G4VSceneHandler.cc:
@@ -734,7 +748,7 @@ G4VisCommandsSceneHandler.cc: /vis/sceneHandler/create:
     request after these tests and other checks have been added. Hopefully
     this update is now well tested and robust.
   - It means that clips, sections and cutaways will now be available to *all*
-    viewers.   
+    viewers.
 - G4VSceneHandler.cc:
   - RequestPrimitives: Improve test for invalid Boolean solid.
     - Algorithm by Evgueni Tcherniaev.
@@ -829,7 +843,7 @@ void G4VViewer::UpdateGUISceneTree()
 - Introduce scene tree in G4VViewer.
   - The scene tree is a tree of G4SceneTreeItem objects (see graphics-reps).
   - Its root is a data member fSceneTree of all viewers by virtue of
-    G4VViewer inheritance, 
+    G4VViewer inheritance,
   - G4SceneTreeItem is an aggregate of data members that represent
     properties of objects in the scene (G4Scene). Its data members are
     low-level types - G4String, G4VisAttributes and G4AttDef/Value - so
@@ -1106,13 +1120,13 @@ void G4VViewer::UpdateGUISceneTree()
   - This is the first part of a programme to facilitate the drawing of
     plots (if any have been registered with the analysis manager) at the
     end of run. At the moment only the ToolsSG vis driver can offer this,
-    so the vis manager issues appropriate messages, such as: 
+    so the vis manager issues appropriate messages, such as:
 ```
 WARNING: Current viewer not able to draw plots.
   Try "/vis/open TSG", then "/vis/plot h1 0" again.
 ```
     If there are no registered plots, or the user makes a request for a
-    non-existent plot, the following message appears (vis_toolssg-V11-00-03): 
+    non-existent plot, the following message appears (vis_toolssg-V11-00-03):
 ```
 G4ToolsSGSceneHandler::SetPlotterHistograms: cannot get histogram - maybe doesn't exist?
   Maybe this app does not do analysis at all?
@@ -1254,7 +1268,7 @@ G4ToolsSGSceneHandler::SetPlotterHistograms: cannot get histogram - maybe doesn'
 - G4VisCommandsPlotter, G4VisManager.cc: have now the commands:
     /vis/plotter/add/h1
     /vis/plotter/add/h2
-  managed here (and no more in G4VisPlotMessenger).    
+  managed here (and no more in G4VisPlotMessenger).
 
 03 November 2021  Guy Barrand (visman-V10-07-25)
 - G4PlotterManager: have:
@@ -1296,7 +1310,7 @@ G4ToolsSGSceneHandler::SetPlotterHistograms: cannot get histogram - maybe doesn'
       be intercepted by Sort(false) on the subdirectory.
   - Protect against nullptr in SetCurrentViewer().
   - Fix a bug which prevented the number of events to be kept being set
-    to zero. 
+    to zero.
 - G4VSceneHandler.hh:
   - Remove redundant forward declarations.
   - Tidy AddPrimitive section.

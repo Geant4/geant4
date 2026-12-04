@@ -69,29 +69,28 @@ G4AdjointPositron* G4AdjointPositron::Definition()
     //         are used to back-trace
     // clang-format off
    anInstance = new G4ParticleDefinition(
-                 name,  electron_mass_c2,       0.0*MeV,    -1.*eplus, 
-		    1,                 0,             0,          
-		    0,                 0,             0,             
+                 name,  electron_mass_c2,       0.0*MeV,    -1.*eplus,
+		    1,                 0,             0,
+		    0,                 0,             0,
 	     "adjoint",               -1,             0,    -10000011,
 	 	  true,             -1.0,          nullptr,
                  false,           "adj_lepton"
               );
-   // clang-format on 
-   // Bohr Magnetron
-   G4double muB =  -0.5*eplus*hbar_Planck/(electron_mass_c2/c_squared) ;
-   anInstance->SetPDGMagneticMoment( muB * 2.* 1.0011596521859 );
-
+    // clang-format on
+    // Bohr Magnetron
+    G4double muB = -0.5 * eplus * hbar_Planck / (electron_mass_c2 / c_squared);
+    anInstance->SetPDGMagneticMoment(muB * 2. * 1.0011596521859);
   }
   theInstance = static_cast<G4AdjointPositron*>(anInstance);
   return theInstance;
 }
 
-G4AdjointPositron*  G4AdjointPositron::AdjointPositronDefinition()
+G4AdjointPositron* G4AdjointPositron::AdjointPositronDefinition()
 {
   return Definition();
 }
 
-G4AdjointPositron*  G4AdjointPositron::AdjointPositron()
+G4AdjointPositron* G4AdjointPositron::AdjointPositron()
 {
   return Definition();
 }

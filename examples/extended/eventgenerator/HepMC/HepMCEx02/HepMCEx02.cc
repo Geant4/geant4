@@ -46,7 +46,8 @@ int main(int argc, char** argv)
 {
   // Instantiate G4UIExecutive if there are no arguments (interactive mode)
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -80,13 +81,15 @@ int main(int argc, char** argv)
   // get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (!ui) {  // batch mode
+  if (!ui)
+  {  // batch mode
     visManager->SetVerboseLevel("quiet");
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
     UImanager->ApplyCommand(command + fileName);
   }
-  else {  // interactive mode : define UI session
+  else
+  {  // interactive mode : define UI session
     ui->SessionStart();
     delete ui;
   }

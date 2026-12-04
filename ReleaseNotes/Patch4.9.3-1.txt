@@ -8,7 +8,7 @@ List of fixes included in this public patch since the public release 9.3:
 
   o Configuration:
     -------------
-    + Configure script: 
+    + Configure script:
       o Corrected settings of LD_LYBRARY_PATH for CLHEP for the case of static
         libraries build selection (path was set only for the dynamic libraries
         case...).
@@ -31,7 +31,7 @@ List of fixes included in this public patch since the public release 9.3:
       o Fixed initialisation of min/max extent for mother and target volumes
         in method BuildNodes() of G4SmartVoxelHeader.
     + navigation:
-      o Avoid unnecessary creation of debug string in G4PropagatorInField. 
+      o Avoid unnecessary creation of debug string in G4PropagatorInField.
         Also printout reformatting.
     + solids/specific:
       o Adopt caching of Phi in G4PolyconeSide and G4PolyhedraSide to avoid
@@ -121,7 +121,7 @@ List of fixes included in this public patch since the public release 9.3:
         allow for porting on C++0x Standard.
     + models/CHIPS:
       o Correction of mass in G4Quasmon, and fix of memory corruption in mass
-        calculation; 
+        calculation;
       o Tuning of parameters and fixed bug in CHIPS fragmentation.
     + models/de_excitation:
       o G4ExcitationHandler: activated Fermi-BreakUp by setting limits to the
@@ -223,7 +223,7 @@ List of fixes included in this public patch since the public release 9.3:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of relese 9.3.
   o  Technical notes distributed for release 9.3 are also applicable and

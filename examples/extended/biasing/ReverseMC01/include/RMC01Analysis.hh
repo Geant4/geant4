@@ -23,12 +23,12 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-#ifndef RMC01Analysis_h
-#define RMC01Analysis_h 1
+#ifndef RMC01ANALYSIS_H
+#define RMC01ANALYSIS_H
 
-#include"g4hntools_defs.hh"
-//#include "g4xml.hh"
-//#include "g4csv.hh"
-//#include "g4hdf5.hh"
+#include "g4hntools_defs.hh"
+// #include "g4xml.hh"
+// #include "g4csv.hh"
+// #include "g4hdf5.hh"
 
 #endif

@@ -26,8 +26,8 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyPrimaryGeneratorMessenger_h
-#define HadrontherapyPrimaryGeneratorMessenger_h 1
+#ifndef HADRONTHERAPYPRIMARYGENERATORMESSENGER_H
+#define HADRONTHERAPYPRIMARYGENERATORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -37,29 +37,24 @@ class G4UIdirectory;
 class G4UIcmdWithAnInteger;
 class G4UIcmdWithAString;
 class G4UIcmdWithABool;
-class HadrontherapyPrimaryGeneratorMessenger:
+class HadrontherapyPrimaryGeneratorMessenger :
 
-public G4UImessenger
+  public G4UImessenger
 {
-public:
-    
+  public:
     HadrontherapyPrimaryGeneratorMessenger(HadrontherapyPrimaryGeneratorAction*);
     ~HadrontherapyPrimaryGeneratorMessenger();
-    
-    
+
     HadrontherapyPrimaryGeneratorAction* HadrontherapyAction;
-    
+
     void SetNewValue(G4UIcommand*, G4String);
-    
-    
-    G4UIcmdWithABool *NewSource;
-    G4UIcmdWithAString  *calculatedPhaseSpaceFileIN;
+
+    G4UIcmdWithABool* NewSource;
+    G4UIcmdWithAString* calculatedPhaseSpaceFileIN;
     G4UIdirectory* changeTheSource;
-    G4bool *BoolRead;
-    
-private:
-    
+    G4bool* BoolRead;
+
+  private:
 };
 
 #endif
-

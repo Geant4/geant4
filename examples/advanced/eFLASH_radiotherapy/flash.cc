@@ -28,33 +28,30 @@
 // Authors: J.Pensavalle, G.Milluzzo, F. Romano
 // jake.pensavalle@pi.infn.it, giuliana.milluzzo@ct.infn.it, francesco.romano@ct.infn.it
 
-#include "G4Types.hh"
+#include "FlashActionInitialization.hh"
+#include "FlashApplicator.hh"
+#include "FlashDetectorConstruction.hh"
+#include "FlashPhysicsList.hh"
 
 #include "G4RunManagerFactory.hh"
-
+#include "G4ScoringManager.hh"
+#include "G4Types.hh"
 #include "G4UIExecutive.hh"
 #include "G4UImanager.hh"
 #include "G4VisExecutive.hh"
-
-#include "FlashApplicator.hh"
-#include "FlashActionInitialization.hh"
-#include "FlashDetectorConstruction.hh"
-#include "FlashPhysicsList.hh"
-#include "G4ScoringManager.hh"
-
 #include "Randomize.hh"
 
-int main(int argc, char **argv) {
-
-  
-
+int main(int argc, char** argv)
+{
   //  G4Random::setTheEngine(new CLHEP::MTwistEngine);
 
-   auto *runManager=G4RunManagerFactory::CreateRunManager();
+  auto* runManager = G4RunManagerFactory::CreateRunManager();
   G4int nThreads = 4;
   runManager->SetNumberOfThreads(nThreads);
- 
-  G4Random::setTheSeed(45698);
+
+  // G4Random::setTheSeed(45698);
+  G4long seed = time(nullptr);
+  G4Random::setTheSeed(seed);
 
   runManager->SetUserInitialization(new FlashDetectorConstruction);
 
@@ -62,27 +59,27 @@ int main(int argc, char **argv) {
 
   runManager->SetUserInitialization(new FlashActionInitialization);
 
-  G4VisManager *visManager = new G4VisExecutive;
+  G4VisManager* visManager = new G4VisExecutive;
 
   visManager->Initialize();
 
-  G4UImanager *UImanager = G4UImanager::GetUIpointer();
+  G4UImanager* UImanager = G4UImanager::GetUIpointer();
   G4ScoringManager::GetScoringManager();
-  
-G4UIExecutive *ui = 0;
-  if (argc == 1) {
+
+  G4UIExecutive* ui = 0;
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
     UImanager->ApplyCommand("/control/execute init_vis.mac");
     ui->SessionStart();
     delete ui;
   }
   else
-     {
+  {
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
     UImanager->ApplyCommand(command + fileName);
-
-       }
+  }
 
   delete visManager;
   delete runManager;

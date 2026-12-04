@@ -30,8 +30,8 @@
 
 #include "G4TwistTrapParallelSide.hh"
 
-#include "G4JTPolynomialSolver.hh"
 #include "G4PhysicalConstants.hh"
+#include "G4VTwistSurfaceWorkspace.hh"
 
 #include <cmath>
 
@@ -157,13 +157,20 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
                                                  G4int areacode[], G4bool isvalid[],
                                                  EValidate validate)
 {
+  ExactQueryWorkspace workspace;
+  return DistanceToSurfaceWithWorkspace(gp, gv, gxx, distance, areacode, isvalid, workspace,
+                                        validate);
+}
+
+G4int G4TwistTrapParallelSide::DistanceToSurfaceWithWorkspace(
+  const G4ThreeVector& gp, const G4ThreeVector& gv, G4ThreeVector gxx[], G4double distance[],
+  G4int areacode[], G4bool isvalid[], ExactQueryWorkspace& workspace, EValidate validate)
+{
   static const G4double pihalf = pi / 2;
   const G4double ctol = 0.5 * kCarTolerance;
 
   G4bool IsParallel = false;
   G4bool IsConverged = false;
-
-  G4int nxx = 0;  // number of physical solutions
 
   // initialize
   for (G4int i = 0; i < G4VSURFACENXX; ++i)
@@ -191,8 +198,19 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
   G4int tmpareacode = sOutside;
   G4bool tmpisvalid = false;
 
-  std::vector<Intersection> xbuf;
+  auto& xbuf = workspace.intersections;
+  std::size_t nxbuf = 0;
   Intersection xbuftmp;
+
+  const auto appendIntersection = [&xbuf, &nxbuf](const Intersection& isect) {
+    if (nxbuf >= xbuf.size())
+    {
+      G4Exception("G4TwistTrapParallelSide::DistanceToSurface()", "GeomSolids0003", FatalException,
+                  "Intersection buffer capacity exceeded.");
+      return;
+    }
+    xbuf[nxbuf++] = isect;
+  };
 
   // prepare some variables for the intersection finder
 
@@ -222,7 +240,7 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
       xbuftmp.distance = kInfinity;
       xbuftmp.isvalid = false;
 
-      xbuf.push_back(xbuftmp);  // store it to xbuf
+      appendIntersection(xbuftmp);
     }
     else  // no intersection possible
     {
@@ -236,7 +254,9 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
   }  // end v.z() == 0
   else  // general solution for non-zero vz
   {
-    G4double c[9], srd[8], si[8];
+    auto& c = workspace.coefficients;
+    auto& srd = workspace.realRoots;
+    auto& si = workspace.imaginaryRoots;
 
     c[8] = -3600 * (-2 * phiyz + fDy2plus1 * fPhiTwist * v.z());
     c[7] = -7200 * (phixz - 2 * fDz * v.y() + (fdeltaY + fDy2minus1) * v.z());
@@ -257,8 +277,7 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
            << c[5] << " " << c[6] << " " << c[7] << " " << c[8] << G4endl;
 #endif
 
-    G4JTPolynomialSolver trapEq;
-    G4int num = trapEq.FindRoots(c, 8, srd, si);
+    G4int num = workspace.polynomialSolver.FindRoots(c.data(), 8, srd.data(), si.data());
 
     for (G4int i = 0; i < num; ++i)  // loop over all mathematical solutions
     {
@@ -279,7 +298,7 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
         xbuftmp.distance = kInfinity;
         xbuftmp.isvalid = false;
 
-        xbuf.push_back(xbuftmp);  // store it to xbuf
+        appendIntersection(xbuftmp);
 
 #ifdef G4TWISTDEBUG
         G4cout << "solution " << i << " = " << phi << " , " << u << G4endl;
@@ -289,20 +308,17 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
     }  // end loop i
   }  // end general case
 
-  nxx = (G4int)xbuf.size();  // save the number of  solutions
-
   G4ThreeVector xxonsurface;  // point on surface
   G4ThreeVector surfacenormal;  // normal vector
-  G4double deltaX;  // distance between intersection point and point on surface
-  G4double theta;  // angle between track and surfacenormal
   G4double factor;  // a scaling factor
   G4int maxint = 30;  // number of iterations
 
-  for (auto& k : xbuf)
+  for (std::size_t index = 0; index < nxbuf; ++index)
   {
+    auto& k = xbuf[index];
 #ifdef G4TWISTDEBUG
-    G4cout << "Solution " << k << " : "
-           << "reconstructed phiR = " << xbuf[k].phi << ", uR = " << xbuf[k].u << G4endl;
+    G4cout << "Solution " << index << " : "
+           << "reconstructed phiR = " << k.phi << ", uR = " << k.u << G4endl;
 #endif
 
     phi = k.phi;  // get the stored values for phi and u
@@ -312,12 +328,10 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
 
     for (G4int i = 1; i < maxint; ++i)
     {
-      xxonsurface = SurfacePoint(phi, u);
-      surfacenormal = NormAng(phi, u);
+      SurfacePointAndNormal(phi, u, xxonsurface, surfacenormal);
       tmpdist = DistanceToPlaneWithV(p, v, xxonsurface, surfacenormal, tmpxx);
-      deltaX = (tmpxx - xxonsurface).mag();
-      theta = std::fabs(std::acos(v * surfacenormal) - pihalf);
-      if (theta < 0.001)
+      const G4ThreeVector delta = tmpxx - xxonsurface;
+      if (IsNearlyParallel(v * surfacenormal, pihalf))
       {
         factor = 50;
         IsParallel = true;
@@ -328,6 +342,7 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
       }
 
 #ifdef G4TWISTDEBUG
+      const G4double deltaX = delta.mag();
       G4cout << "Step i = " << i << ", distance = " << tmpdist << ", " << deltaX << G4endl;
       G4cout << "X = " << tmpxx << G4endl;
 #endif
@@ -338,7 +353,7 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
       G4cout << "approximated phi = " << phi << ", u = " << u << G4endl;
 #endif
 
-      if (deltaX <= factor * ctol)
+      if (IsWithinTolerance(delta, factor * ctol))
       {
         IsConverged = true;
         break;
@@ -401,7 +416,7 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
     k.isvalid = tmpisvalid;
   }  // end loop over physical solutions (variable k)
 
-  std::sort(xbuf.begin(), xbuf.end(), DistanceSort);  // sorting
+  std::sort(xbuf.begin(), xbuf.begin() + nxbuf, DistanceSort);  // sorting
 
 #ifdef G4TWISTDEBUG
   G4cout << G4endl << "list xbuf after sorting : " << G4endl;
@@ -409,11 +424,11 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
 #endif
 
   // erase identical intersection (within kCarTolerance)
-  xbuf.erase(std::unique(xbuf.begin(), xbuf.end(), EqualIntersection), xbuf.end());
+  nxbuf = std::unique(xbuf.begin(), xbuf.begin() + nxbuf, EqualIntersection) - xbuf.begin();
 
   // add guesses
 
-  auto nxxtmp = (G4int)xbuf.size();
+  auto nxxtmp = nxbuf;
 
   if (nxxtmp < 2 || IsParallel)
   {
@@ -431,7 +446,7 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
     xbuftmp.distance = kInfinity;
     xbuftmp.isvalid = false;
 
-    xbuf.push_back(xbuftmp);  // store it to xbuf
+    appendIntersection(xbuftmp);
 
 #ifdef G4TWISTDEBUG
     G4cout << "add guess at -z/2 .. " << G4endl;
@@ -446,9 +461,9 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
     xbuftmp.distance = kInfinity;
     xbuftmp.isvalid = false;
 
-    xbuf.push_back(xbuftmp);  // store it to xbuf
+    appendIntersection(xbuftmp);
 
-    for (std::size_t k = nxxtmp; k < xbuf.size(); ++k)
+    for (std::size_t k = nxxtmp; k < nxbuf; ++k)
     {
 #ifdef G4TWISTDEBUG
       G4cout << "Solution " << k << " : "
@@ -462,12 +477,10 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
 
       for (G4int i = 1; i < maxint; ++i)
       {
-        xxonsurface = SurfacePoint(phi, u);
-        surfacenormal = NormAng(phi, u);
+        SurfacePointAndNormal(phi, u, xxonsurface, surfacenormal);
         tmpdist = DistanceToPlaneWithV(p, v, xxonsurface, surfacenormal, tmpxx);
-        deltaX = (tmpxx - xxonsurface).mag();
-        theta = std::fabs(std::acos(v * surfacenormal) - pihalf);
-        if (theta < 0.001)
+        const G4ThreeVector delta = tmpxx - xxonsurface;
+        if (IsNearlyParallel(v * surfacenormal, pihalf))
         {
           factor = 50;
         }
@@ -477,6 +490,7 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
         }
 
 #ifdef G4TWISTDEBUG
+        const G4double deltaX = delta.mag();
         G4cout << "Step i = " << i << ", distance = " << tmpdist << ", " << deltaX << G4endl;
         G4cout << "X = " << tmpxx << G4endl;
 #endif
@@ -487,7 +501,7 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
         G4cout << "approximated phi = " << phi << ", u = " << u << G4endl;
 #endif
 
-        if (deltaX <= factor * ctol)
+        if (IsWithinTolerance(delta, factor * ctol))
         {
           IsConverged = true;
           break;
@@ -552,20 +566,20 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, const 
     }  // end loop over physical solutions
   }  // end less than 2 solutions
 
-  // sort again
-  std::sort(xbuf.begin(), xbuf.end(), DistanceSort);  // sorting
-
-  // erase identical intersection (within kCarTolerance)
-  xbuf.erase(std::unique(xbuf.begin(), xbuf.end(), EqualIntersection), xbuf.end());
+  if (nxbuf != nxxtmp)
+  {
+    std::sort(xbuf.begin(), xbuf.begin() + nxbuf, DistanceSort);
+    nxbuf = std::unique(xbuf.begin(), xbuf.begin() + nxbuf, EqualIntersection) - xbuf.begin();
+  }
 
 #ifdef G4TWISTDEBUG
   G4cout << G4endl << "list xbuf after sorting : " << G4endl;
   G4cout << G4endl << G4endl;
 #endif
 
-  nxx = (G4int)xbuf.size();  // determine number of solutions again.
+  const auto nxx = (G4int)nxbuf;
 
-  for (G4int i = 0; i < (G4int)xbuf.size(); ++i)
+  for (G4int i = 0; i < nxx; ++i)
   {
     distance[i] = xbuf[i].distance;
     gxx[i] = ComputeGlobalPoint(xbuf[i].xx);
@@ -617,18 +631,16 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, G4Thre
   G4double uR = 0;
 
   G4ThreeVector surfacenormal;
-  G4double deltaX;
-
   G4int maxint = 20;
 
   for (G4int i = 1; i < maxint; ++i)
   {
-    xxonsurface = SurfacePoint(phiR, uR);
-    surfacenormal = NormAng(phiR, uR);
+    SurfacePointAndNormal(phiR, uR, xxonsurface, surfacenormal);
     distance[0] = DistanceToPlane(p, xxonsurface, surfacenormal, xx);  // new XX
-    deltaX = (xx - xxonsurface).mag();
+    const G4ThreeVector delta = xx - xxonsurface;
 
 #ifdef G4TWISTDEBUG
+    const G4double deltaX = delta.mag();
     G4cout << "i = " << i << ", distance = " << distance[0] << ", " << deltaX << G4endl;
     G4cout << "X = " << xx << G4endl;
 #endif
@@ -636,7 +648,7 @@ G4int G4TwistTrapParallelSide::DistanceToSurface(const G4ThreeVector& gp, G4Thre
     // the new point xx is accepted and phi/psi replaced
     GetPhiUAtX(xx, phiR, uR);
 
-    if (deltaX <= ctol)
+    if (IsWithinTolerance(delta, ctol))
     {
       break;
     }

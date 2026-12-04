@@ -26,8 +26,8 @@
 /// \file RE05CalorimeterParametrisation.hh
 /// \brief Definition of the RE05CalorimeterParametrisation class
 
-#ifndef RE05CalorimeterParametrisation_H
-#define RE05CalorimeterParametrisation_H 1
+#ifndef RE05CALORIMETERPARAMETRISATION_H
+#define RE05CALORIMETERPARAMETRISATION_H
 
 #include "G4VPVParameterisation.hh"
 #include "globals.hh"

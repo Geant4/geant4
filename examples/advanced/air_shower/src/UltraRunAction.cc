@@ -38,27 +38,29 @@
 //    RunAction class for Ultra; it has also a Messenger Class
 //
 #include "UltraRunAction.hh"
+
+#include "G4AnalysisManager.hh"
 #include "G4Run.hh"
 #include "G4RunManager.hh"
-#include "G4AnalysisManager.hh"
-#include "Randomize.hh"
-#include <ctime>
 #include "Randomize.hh"
 
+#include <ctime>
 
 // //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 UltraRunAction::UltraRunAction()
 {
-   seed = -1;      // RANLUX seed
-   luxury = 3;     // RANLUX luxury level (3 is default)
-   saveRndm = 1;
+  seed = -1;  // RANLUX seed
+  luxury = 3;  // RANLUX luxury level (3 is default)
+  saveRndm = 1;
 }
 
 // //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 UltraRunAction::~UltraRunAction()
-{;}
+{
+  ;
+}
 
 // //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -73,29 +75,28 @@ void UltraRunAction::BeginOfRunAction(const G4Run* aRun)
   man->SetFirstHistoId(1);
 
   // Create histogram(s)
-  man->CreateH1("PhotonEnergy","Optical photons energy (eV)", //histoID,histo name
-		500,0.,5.); //bins' number, xmin, xmax
-  man->CreateH1("NumberDetectedPhotons","Number of Detected Photons",
-		10,0.,10.); //bins' number, xmin, xmax
+  man->CreateH1("PhotonEnergy", "Optical photons energy (eV)",  // histoID,histo name
+                500, 0., 5.);  // bins' number, xmin, xmax
+  man->CreateH1("NumberDetectedPhotons", "Number of Detected Photons", 10, 0.,
+                10.);  // bins' number, xmin, xmax
 
-  if (!IsMaster()) //it is a slave, do nothing else
-    {
-      G4cout << "ooo Run " << aRun->GetRunID() << " starts on slave." << G4endl;
-      return;
-    }
+  if (!IsMaster())  // it is a slave, do nothing else
+  {
+    G4cout << "ooo Run " << aRun->GetRunID() << " starts on slave." << G4endl;
+    return;
+  }
 
-  //Master or sequential
+  // Master or sequential
   G4cout << "ooo Run " << aRun->GetRunID() << " starts (global)." << G4endl;
-  if (seed<0) //not initialized by anybody else
-    {
-      seed=time(0);
-      G4Random::setTheSeed(seed,luxury);
-      G4Random::showEngineStatus();
-    }
+  if (seed < 0)  // not initialized by anybody else
+  {
+    seed = time(0);
+    G4Random::setTheSeed(seed, luxury);
+    G4Random::showEngineStatus();
+  }
 
   // save Rndm status
-  if (saveRndm > 0)
-    G4Random::saveEngineStatus("beginOfRun.rndm");
+  if (saveRndm > 0) G4Random::saveEngineStatus("beginOfRun.rndm");
 
   return;
 }
@@ -113,14 +114,13 @@ void UltraRunAction::EndOfRunAction(const G4Run* aRun)
   man->Clear();
 
   if (!IsMaster())
-    {
-      G4cout << "### Run " << aRun->GetRunID() << " (slave) ended." << G4endl;
-      return;
-    }
+  {
+    G4cout << "### Run " << aRun->GetRunID() << " (slave) ended." << G4endl;
+    return;
+  }
 
   G4cout << "### Run " << aRun->GetRunID() << " (global) ended." << G4endl;
   // save Rndm status
-  if (saveRndm == 1)
-    G4Random::saveEngineStatus("endOfRun.rndm");
+  if (saveRndm == 1) G4Random::saveEngineStatus("endOfRun.rndm");
   return;
 }

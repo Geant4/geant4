@@ -147,138 +147,184 @@ G4HadFinalState* G4BinaryLightIonReaction::ApplyYourself(const G4HadProjectile& 
   }
   else
   {
-    result = Interact(mom, toBreit);
-
-    if (!result)
+    // Restoring a bound spectator as an on-shell free nucleon can exhaust the
+    // energy available to the remaining products. Regenerate kinematically
+    // impossible final states, with a bounded number of attempts.
+    const G4int maxFinalStateAttempts = 20;
+    for (G4int finalStateAttempt = 0; finalStateAttempt < maxFinalStateAttempts;
+         ++finalStateAttempt)
     {
-      // abort!!
+      result = Interact(mom, toBreit);
 
-      G4cerr << "G4BinaryLightIonReaction no final state for: " << G4endl;
-      G4cerr << " Primary " << aTrack.GetDefinition() << ", (A,Z)=("
-             << aTrack.GetDefinition()->GetBaryonNumber() << ","
-             << aTrack.GetDefinition()->GetPDGCharge() / eplus << ") "
-             << ", kinetic energy " << aTrack.GetKineticEnergy() << G4endl;
-      G4cerr << " Target nucleus (A,Z)=(" << (swapped ? pA : tA) << "," << (swapped ? pZ : tZ)
-             << ")" << G4endl;
-      G4cerr << " if frequent, please submit above information as bug report" << G4endl << G4endl;
-
-      theResult.Clear();
-      theResult.SetStatusChange(isAlive);
-      theResult.SetEnergyChange(aTrack.GetKineticEnergy());
-      theResult.SetMomentumChange(aTrack.Get4Momentum().vect().unit());
-      return &theResult;
-    }
-
-    // Calculate excitation energy,
-    G4double theStatisticalExEnergy = GetProjectileExcitation();
-
-    pInitialState = mom;
-    // G4cout << "BLIC: pInitialState from aTrack : " << pInitialState;
-    pInitialState.setT(pInitialState.getT()
-                       + G4ParticleTable::GetParticleTable()->GetIonTable()->GetIonMass(tZ, tA));
-    // G4cout << "BLIC: target nucleus added : " << pInitialState << G4endl;
-
-    delete target3dNucleus;
-    target3dNucleus = 0;
-    delete projectile3dNucleus;
-    projectile3dNucleus = 0;
-
-    G4ReactionProductVector* spectators = new G4ReactionProductVector;
-
-    cascaders = new G4ReactionProductVector;
-
-    G4LorentzVector pspectators = SortResult(result, spectators, cascaders);
-    // this also sets spectatorA and spectatorZ
-
-    //      pFinalState=std::accumulate(cascaders->begin(),cascaders->end(),pFinalState,ReactionProduct4Mom);
-
-    std::vector<G4ReactionProduct*>::iterator iter;
-
-    // G4cout << "pInitialState, pFinalState / pspectators"<< pInitialState << " / " << pFinalState
-    // << " / " << pspectators << G4endl;
-    //      if ( spectA-spectatorA !=0 || spectZ-spectatorZ !=0)
-    //      {
-    //          G4cout << "spect Nucl != spectators: nucl a,z; spect a,z" <<
-    //	      spectatorA <<" "<< spectatorZ <<" ; " << spectA <<" "<< spectZ << G4endl;
-    //      }
-    delete result;
-    result = 0;
-    G4LorentzVector momentum(pInitialState - pFinalState);
-    G4int loopcount(0);
-    // G4cout << "BLIC: momentum, pspectators : " << momentum << " / " << pspectators << G4endl;
-    while (std::abs(momentum.e() - pspectators.e())
-           > 10 * MeV) /* Loop checking, 31.08.2015, G.Folger */
-    // see if on loopcount
-    {
-      G4LorentzVector pCorrect(pInitialState - pspectators);
-      // G4cout << "BLIC:: BIC nonconservation? (pInitialState-pFinalState) / spectators :" <<
-      // momentum << " / " << pspectators << "pCorrect "<< pCorrect<< G4endl;
-      // Correct outgoing casacde particles.... to have momentum of (initial state - spectators)
-      G4bool EnergyIsCorrect = EnergyAndMomentumCorrector(cascaders, pCorrect);
-      if (!EnergyIsCorrect && debug_G4BinaryLightIonReactionResults)
+      if (!result)
       {
-        G4cout << "Warning - G4BinaryLightIonReaction E/P correction for cascaders failed"
-               << G4endl;
-      }
-      pFinalState = G4LorentzVector(0, 0, 0, 0);
-      for (iter = cascaders->begin(); iter != cascaders->end(); iter++)
-      {
-        pFinalState += G4LorentzVector((*iter)->GetMomentum(), (*iter)->GetTotalEnergy());
-      }
-      momentum = pInitialState - pFinalState;
-      if (++loopcount > 10)
-      {
-        break;
-      }
-    }
+        // abort!!
 
-    //      Check if Energy/Momemtum is now ok, if not return initial state
-    if (std::abs(momentum.e() - pspectators.e()) > 10 * MeV)
-    {
-      for (iter = spectators->begin(); iter != spectators->end(); iter++)
-      {
-        delete *iter;
-      }
-      delete spectators;
-      for (iter = cascaders->begin(); iter != cascaders->end(); iter++)
-      {
-        delete *iter;
-      }
-      delete cascaders;
+        G4cerr << "G4BinaryLightIonReaction no final state for: " << G4endl;
+        G4cerr << " Primary " << aTrack.GetDefinition() << ", (A,Z)=("
+               << aTrack.GetDefinition()->GetBaryonNumber() << ","
+               << aTrack.GetDefinition()->GetPDGCharge() / eplus << ") "
+               << ", kinetic energy " << aTrack.GetKineticEnergy() << G4endl;
+        G4cerr << " Target nucleus (A,Z)=(" << (swapped ? pA : tA) << "," << (swapped ? pZ : tZ)
+               << ")" << G4endl;
+        G4cerr << " if frequent, please submit above information as bug report" << G4endl << G4endl;
 
-      G4cout << "G4BinaryLightIonReaction.cc: mom check: " << G4endl << " initial - final "
-             << momentum << " 3.mag " << momentum.vect().mag() << G4endl
-             << " .. pInitialState/pFinalState/spectators " << G4endl << pInitialState << G4endl
-             << pFinalState << G4endl << pspectators << G4endl << " .. A,Z " << spectatorA << " "
-             << spectatorZ << G4endl;
-      G4cout << "G4BinaryLightIonReaction invalid final state for: " << G4endl;
-      G4cout << " Primary " << aTrack.GetDefinition() << ", (A,Z)=("
-             << aTrack.GetDefinition()->GetBaryonNumber() << ","
-             << aTrack.GetDefinition()->GetPDGCharge() / eplus << ") "
-             << ", kinetic energy " << aTrack.GetKineticEnergy() << G4endl;
-      G4cout << " Target nucleus (A,Z)=(" << targetNucleus.GetA_asInt() << ","
-             << targetNucleus.GetZ_asInt() << ")" << G4endl;
-      G4cout << " if frequent, please submit above information as bug report" << G4endl << G4endl;
+        theResult.Clear();
+        theResult.SetStatusChange(isAlive);
+        theResult.SetEnergyChange(aTrack.GetKineticEnergy());
+        theResult.SetMomentumChange(aTrack.Get4Momentum().vect().unit());
+        return &theResult;
+      }
+
+      // Calculate excitation energy,
+      G4double theStatisticalExEnergy = GetProjectileExcitation();
+
+      pInitialState = mom;
+      // G4cout << "BLIC: pInitialState from aTrack : " << pInitialState;
+      pInitialState.setT(pInitialState.getT()
+                         + G4ParticleTable::GetParticleTable()->GetIonTable()->GetIonMass(tZ, tA));
+      // G4cout << "BLIC: target nucleus added : " << pInitialState << G4endl;
+
+      delete target3dNucleus;
+      target3dNucleus = 0;
+      delete projectile3dNucleus;
+      projectile3dNucleus = 0;
+
+      G4ReactionProductVector* spectators = new G4ReactionProductVector;
+
+      cascaders = new G4ReactionProductVector;
+
+      G4LorentzVector pspectators = SortResult(result, spectators, cascaders);
+      // this also sets spectatorA and spectatorZ
+      const G4bool freeSpectators = spectatorA > 0 && (spectatorA == 1 || spectatorZ == 0);
+      const G4bool validSpectators =
+        !freeSpectators || RestoreFreeSpectatorMomenta(spectators, mom, pspectators);
+
+      //      pFinalState=std::accumulate(cascaders->begin(),cascaders->end(),pFinalState,ReactionProduct4Mom);
+
+      std::vector<G4ReactionProduct*>::iterator iter;
+
+      // G4cout << "pInitialState, pFinalState / pspectators"<< pInitialState << " / " <<
+      // pFinalState
+      // << " / " << pspectators << G4endl;
+      //      if ( spectA-spectatorA !=0 || spectZ-spectatorZ !=0)
+      //      {
+      //          G4cout << "spect Nucl != spectators: nucl a,z; spect a,z" <<
+      //	      spectatorA <<" "<< spectatorZ <<" ; " << spectA <<" "<< spectZ << G4endl;
+      //      }
+      delete result;
+      result = 0;
+      G4LorentzVector momentum(pInitialState - pFinalState);
+      G4int loopcount(0);
+      G4bool momentumCorrected = spectatorA > 0 && !freeSpectators;
+      // G4cout << "BLIC: momentum, pspectators : " << momentum << " / " << pspectators << G4endl;
+      while (validSpectators
+             && (!momentumCorrected || std::abs(momentum.e() - pspectators.e()) > 10 * MeV))
+      /* Loop checking, 31.08.2015, G.Folger */
+      // see if on loopcount
+      {
+        G4LorentzVector pCorrect(pInitialState - pspectators);
+        // G4cout << "BLIC:: BIC nonconservation? (pInitialState-pFinalState) / spectators :" <<
+        // momentum << " / " << pspectators << "pCorrect "<< pCorrect<< G4endl;
+        // Correct outgoing casacde particles.... to have momentum of (initial state - spectators)
+        G4bool EnergyIsCorrect = EnergyAndMomentumCorrector(cascaders, pCorrect);
+        if (freeSpectators || spectatorA == 0)
+        {
+          momentumCorrected = EnergyIsCorrect;
+          if (!EnergyIsCorrect) break;
+        }
+        if (!EnergyIsCorrect && debug_G4BinaryLightIonReactionResults)
+        {
+          G4cout << "Warning - G4BinaryLightIonReaction E/P correction for cascaders failed"
+                 << G4endl;
+        }
+        pFinalState = G4LorentzVector(0, 0, 0, 0);
+        for (iter = cascaders->begin(); iter != cascaders->end(); iter++)
+        {
+          pFinalState += G4LorentzVector((*iter)->GetMomentum(), (*iter)->GetTotalEnergy());
+        }
+        momentum = pInitialState - pFinalState;
+        if (++loopcount > 10)
+        {
+          break;
+        }
+      }
+
+      //      Check if Energy/Momemtum is now ok, if not return initial state
+      if (!validSpectators || !momentumCorrected
+          || std::abs(momentum.e() - pspectators.e()) > 10 * MeV
+          || ((freeSpectators || spectatorA == 0)
+              && (momentum - pspectators).vect().mag() > 1.e-6 * pInitialState.e()))
+      {
+        for (iter = spectators->begin(); iter != spectators->end(); iter++)
+        {
+          delete *iter;
+        }
+        delete spectators;
+        for (iter = cascaders->begin(); iter != cascaders->end(); iter++)
+        {
+          delete *iter;
+        }
+        delete cascaders;
+        if (finalStateAttempt + 1 < maxFinalStateAttempts) continue;
+
+        G4cout << "G4BinaryLightIonReaction.cc: mom check: " << G4endl << " initial - final "
+               << momentum << " 3.mag " << momentum.vect().mag() << G4endl
+               << " .. pInitialState/pFinalState/spectators " << G4endl << pInitialState << G4endl
+               << pFinalState << G4endl << pspectators << G4endl << " .. A,Z " << spectatorA << " "
+               << spectatorZ << G4endl;
+        G4cout << "G4BinaryLightIonReaction invalid final state for: " << G4endl;
+        G4cout << " Primary " << aTrack.GetDefinition() << ", (A,Z)=("
+               << aTrack.GetDefinition()->GetBaryonNumber() << ","
+               << aTrack.GetDefinition()->GetPDGCharge() / eplus << ") "
+               << ", kinetic energy " << aTrack.GetKineticEnergy() << G4endl;
+        G4cout << " Target nucleus (A,Z)=(" << targetNucleus.GetA_asInt() << ","
+               << targetNucleus.GetZ_asInt() << ")" << G4endl;
+        G4cout << " if frequent, please submit above information as bug report" << G4endl << G4endl;
 #ifdef debug_G4BinaryLightIonReaction
-      G4ExceptionDescription ed;
-      ed << "G4BinaryLightIonreaction: Terminate for above error" << G4endl;
-      G4Exception("G4BinaryLightIonreaction::ApplyYourSelf()", "BLIC001", FatalException, ed);
+        G4ExceptionDescription ed;
+        ed << "G4BinaryLightIonreaction: Terminate for above error" << G4endl;
+        G4Exception("G4BinaryLightIonreaction::ApplyYourSelf()", "BLIC001", FatalException, ed);
 
 #endif
-      theResult.Clear();
-      theResult.SetStatusChange(isAlive);
-      theResult.SetEnergyChange(aTrack.GetKineticEnergy());
-      theResult.SetMomentumChange(aTrack.Get4Momentum().vect().unit());
-      return &theResult;
-    }
-    if (spectatorA > 0)
-    {
-      // DeExciteSpectatorNucleus() also handles also case of A=1, Z=0,1
-      DeExciteSpectatorNucleus(spectators, cascaders, theStatisticalExEnergy, momentum);
-    }
-    else
-    {  // no spectators
-      delete spectators;
+        theResult.Clear();
+        theResult.SetStatusChange(isAlive);
+        theResult.SetEnergyChange(aTrack.GetKineticEnergy());
+        theResult.SetMomentumChange(aTrack.Get4Momentum().vect().unit());
+        return &theResult;
+      }
+      if (freeSpectators)
+      {
+        // The other products have already been balanced against these on-shell spectators.
+        // Do not include the spectators in another global momentum rescaling.
+        for (auto* spectator : *spectators)
+        {
+          spectator->SetNewlyAdded(true);
+          cascaders->push_back(spectator);
+        }
+        delete spectators;
+      }
+      else if (spectatorA > 0)
+      {
+        // Break up the composite charged projectile remnant.
+        if (!DeExciteSpectatorNucleus(spectators, cascaders, theStatisticalExEnergy, momentum))
+        {
+          for (auto* product : *cascaders)
+            delete product;
+          delete cascaders;
+          if (finalStateAttempt + 1 < maxFinalStateAttempts) continue;
+          theResult.Clear();
+          theResult.SetStatusChange(isAlive);
+          theResult.SetEnergyChange(aTrack.GetKineticEnergy());
+          theResult.SetMomentumChange(aTrack.Get4Momentum().vect().unit());
+          return &theResult;
+        }
+      }
+      else
+      {  // no spectators
+        delete spectators;
+      }
+      break;
     }
   }
   // Rotate to lab
@@ -363,8 +409,10 @@ G4bool G4BinaryLightIonReaction::EnergyAndMomentumCorrector(G4ReactionProductVec
 //****************************************************************************
 {
   const int nAttemptScale = 2500;
-  const double ErrLimit = 1.E-6;
-  if (Output->empty()) return TRUE;
+  const double ErrLimit = 1.E-8;
+  if (Output->empty())
+    return std::abs(TotalCollisionMom.e()) < eV && TotalCollisionMom.vect().mag() < eV;
+  if (TotalCollisionMom.e() <= 0. || TotalCollisionMom.m2() <= 0.) return FALSE;
   G4LorentzVector SumMom(0, 0, 0, 0);
   G4double SumMass = 0;
   G4double TotalCollisionMass = TotalCollisionMom.m();
@@ -381,9 +429,20 @@ G4bool G4BinaryLightIonReaction::EnergyAndMomentumCorrector(G4ReactionProductVec
   SumMass = SumMom.m2();
   if (SumMass < 0) return FALSE;
   SumMass = std::sqrt(SumMass);
+  if (SumMass == 0.) return FALSE;
+  if (Output->size() == 1)
+  {
+    const G4double mass = (*Output)[0]->GetDefinition()->GetPDGMass();
+    if (std::abs(TotalCollisionMass - mass) > ErrLimit * TotalCollisionMass) return FALSE;
+    (*Output)[0]->SetMomentum(TotalCollisionMom.vect());
+    (*Output)[0]->SetTotalEnergy(std::sqrt(sqr(mass) + TotalCollisionMom.vect().mag2()));
+    return TRUE;
+  }
 
   // Compute c.m.s. hadron velocity and boost KTV to hadron c.m.s.
   G4ThreeVector Beta = -SumMom.boostVector();
+  std::vector<G4LorentzVector> initialCMS;
+  initialCMS.reserve(Output->size());
   // G4cout << " == pre boost 2 "<< SumMom.e()<< " "<< SumMom.mag()<<" "<< Beta <<G4endl;
   //--old    Output->Boost(Beta);
   for (i = 0; i < Output->size(); i++)
@@ -391,6 +450,7 @@ G4bool G4BinaryLightIonReaction::EnergyAndMomentumCorrector(G4ReactionProductVec
     G4LorentzVector mom =
       G4LorentzVector((*Output)[i]->GetMomentum(), (*Output)[i]->GetTotalEnergy());
     mom *= Beta;
+    initialCMS.push_back(mom);
     (*Output)[i]->SetMomentum(mom.vect());
     (*Output)[i]->SetTotalEnergy(mom.e());
   }
@@ -424,7 +484,7 @@ G4bool G4BinaryLightIonReaction::EnergyAndMomentumCorrector(G4ReactionProductVec
                                                            // by 0 in calculating new factor below
     {
       if (debug_G4BinaryLightIonReactionResults) G4cout << "E/p corrector: " << cAttempt << G4endl;
-      success = true;
+      success = std::abs(Scale) <= ErrLimit;
       break;
     }
     if (cAttempt > 10)
@@ -435,12 +495,67 @@ G4bool G4BinaryLightIonReaction::EnergyAndMomentumCorrector(G4ReactionProductVec
     }
   }
 
+  const G4bool usedFallback = !success;
+  if (usedFallback)
+  {
+    // Near threshold the relative-energy iteration can stall even though a
+    // common momentum scale exists. Solve the monotone energy equation using
+    // the original CM momenta: the iteration may have lost their magnitudes.
+    const auto energyAtScale = [&](G4double scale) {
+      G4double energy = 0.;
+      for (std::size_t j = 0; j < Output->size(); ++j)
+      {
+        const G4ThreeVector p = scale * initialCMS[j].vect();
+        energy += std::sqrt(sqr((*Output)[j]->GetDefinition()->GetPDGMass()) + p.mag2());
+      }
+      return energy;
+    };
+    G4double sumP = 0.;
+    for (const auto& p : initialCMS)
+      sumP += p.vect().mag();
+    G4double scale = 0.;
+    const G4double tolerance = ErrLimit * TotalCollisionMass;
+    success = std::abs(energyAtScale(0.) - TotalCollisionMass) <= tolerance;
+    if (!success && sumP > 0.)
+    {
+      G4double lower = 0.;
+      // E(scale) >= scale * sum |p_i|, so this brackets the root.
+      G4double upper = std::max(1., TotalCollisionMass / sumP);
+      if (std::isfinite(upper) && energyAtScale(upper) >= TotalCollisionMass)
+      {
+        for (G4int attempt = 0; attempt < 128; ++attempt)
+        {
+          scale = lower + 0.5 * (upper - lower);
+          const G4double energy = energyAtScale(scale);
+          if (std::abs(energy - TotalCollisionMass) <= tolerance)
+          {
+            success = true;
+            break;
+          }
+          if (scale == lower || scale == upper) break;
+          if (energy < TotalCollisionMass)
+            lower = scale;
+          else
+            upper = scale;
+        }
+      }
+    }
+    for (std::size_t j = 0; j < Output->size(); ++j)
+    {
+      const G4ThreeVector p = success ? scale * initialCMS[j].vect() : initialCMS[j].vect();
+      (*Output)[j]->SetMomentum(p);
+      (*Output)[j]->SetTotalEnergy(
+        success ? std::sqrt(sqr((*Output)[j]->GetDefinition()->GetPDGMass()) + p.mag2())
+                : initialCMS[j].e());
+    }
+  }
+
   if ((!success) && debug_G4BinaryLightIonReactionResults)
   {
     G4cout << "G4G4BinaryLightIonReaction::EnergyAndMomentumCorrector - Warning" << G4endl;
     G4cout << "   Scale not unity at end of iteration loop: " << TotalCollisionMass << " " << Sum
            << " " << Scale << G4endl;
-    G4cout << "   Increase number of attempts or increase ERRLIMIT" << G4endl;
+    G4cout << "   Bracketed fallback could not satisfy the required tolerance" << G4endl;
   }
 
   // Compute c.m.s. interaction velocity and KTV back boost
@@ -454,7 +569,17 @@ G4bool G4BinaryLightIonReaction::EnergyAndMomentumCorrector(G4ReactionProductVec
     (*Output)[i]->SetMomentum(mom.vect());
     (*Output)[i]->SetTotalEnergy(mom.e());
   }
-  return TRUE;
+  if (usedFallback && success)
+  {
+    G4LorentzVector corrected;
+    for (const auto* product : *Output)
+      corrected += G4LorentzVector(product->GetMomentum(), product->GetTotalEnergy());
+    const G4LorentzVector residual = corrected - TotalCollisionMom;
+    const G4double tolerance = ErrLimit * TotalCollisionMom.e();
+    success = std::isfinite(residual.e()) && std::isfinite(residual.vect().mag2())
+              && std::abs(residual.e()) <= tolerance && residual.vect().mag() <= tolerance;
+  }
+  return success;
 }
 G4bool G4BinaryLightIonReaction::SetLighterAsProjectile(G4LorentzVector& mom,
                                                         const G4LorentzRotation& toBreit)
@@ -638,6 +763,36 @@ G4double G4BinaryLightIonReaction::GetProjectileExcitation()
   return theStatisticalExEnergy;
 }
 
+G4bool
+G4BinaryLightIonReaction::RestoreFreeSpectatorMomenta(G4ReactionProductVector* spectators,
+                                                      const G4LorentzVector& projectileMomentum,
+                                                      G4LorentzVector& spectatorMomentum)
+{
+  // Transport uses a common projectile momentum, with the projectile along +z.
+  // Restore the original correlated Fermi samples only when the remnant is emitted
+  // as free nucleons. The bound-nucleon energies must not be used for free particles.
+  const G4ThreeVector beta(0., 0., projectileMomentum.vect().mag() / projectileMomentum.e());
+  spectatorMomentum = G4LorentzVector();
+  for (auto* spectator : *spectators)
+  {
+    const auto* initial = theModel->GetProjectileSpectatorMomentum(spectator);
+    if (!initial) return false;
+    const G4double mass = spectator->GetDefinition()->GetPDGMass();
+    G4LorentzVector withFermi(initial->vect(), std::sqrt(sqr(mass) + initial->vect().mag2()));
+    G4LorentzVector withoutFermi(G4ThreeVector(), mass);
+    withFermi.boost(beta);
+    withoutFermi.boost(beta);
+    // Add the Fermi contribution to the transported momentum, retaining field kicks
+    // and the beam-momentum prescription used by the cascade.
+    const G4ThreeVector momentum = spectator->GetMomentum() + (withFermi - withoutFermi).vect();
+    const G4double energy = std::sqrt(sqr(mass) + momentum.mag2());
+    spectator->SetMomentum(momentum);
+    spectator->SetTotalEnergy(energy);
+    spectatorMomentum += G4LorentzVector(momentum, energy);
+  }
+  return true;
+}
+
 G4LorentzVector G4BinaryLightIonReaction::SortResult(G4ReactionProductVector* result,
                                                      G4ReactionProductVector* spectators,
                                                      G4ReactionProductVector* cascaders)
@@ -673,10 +828,10 @@ G4LorentzVector G4BinaryLightIonReaction::SortResult(G4ReactionProductVector* re
   return pspectators;
 }
 
-void G4BinaryLightIonReaction::DeExciteSpectatorNucleus(G4ReactionProductVector* spectators,
-                                                        G4ReactionProductVector* cascaders,
-                                                        G4double theStatisticalExEnergy,
-                                                        G4LorentzVector& pSpectators)
+G4bool G4BinaryLightIonReaction::DeExciteSpectatorNucleus(G4ReactionProductVector* spectators,
+                                                          G4ReactionProductVector* cascaders,
+                                                          G4double theStatisticalExEnergy,
+                                                          G4LorentzVector& pSpectators)
 {
   // call precompound model
   G4ReactionProductVector* proFrag = 0;
@@ -779,10 +934,12 @@ void G4BinaryLightIonReaction::DeExciteSpectatorNucleus(G4ReactionProductVector*
   if (!EnergyIsCorrect)
   {
     // G4cout <<" ! EnergyIsCorrect " << pFinalState << " to " << pInitialState << G4endl;
-    if (!EnergyAndMomentumCorrector(cascaders, pInitialState))
+    EnergyIsCorrect = EnergyAndMomentumCorrector(cascaders, pInitialState);
+    if (!EnergyIsCorrect)
     {
       if (debug_G4BinaryLightIonReactionResults)
         G4cout << "G4BinaryLightIonReaction E/P corrections failed" << G4endl;
     }
   }
+  return EnergyIsCorrect;
 }

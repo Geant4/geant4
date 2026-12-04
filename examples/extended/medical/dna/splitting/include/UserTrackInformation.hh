@@ -26,8 +26,8 @@
 /// \file UserTrackInformation.hh
 /// \brief Definition of the UserTrackInformation class
 
-#ifndef UserTrackInformation_h
-#define UserTrackInformation_h 1
+#ifndef USERTRACKINFORMATION_H
+#define USERTRACKINFORMATION_H
 
 #include "G4VUserTrackInformation.hh"
 #include "globals.hh"

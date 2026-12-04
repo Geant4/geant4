@@ -28,14 +28,13 @@
 ///
 /// Definition of the plasmid load methods for the geometry
 
-
 // Authors: S. Meylan and C. Villagrasa (IRSN, France)
 // Update: H. Tran (IRSN, France) :20/12/2018
 //         J. Naoki D. Kondo (UCSF, US): 10/10/2021
 //
 
-#ifndef DNADAMAGE2_GeoImport_h
-#define DNADAMAGE2_GeoImport_h 1
+#ifndef DNADAMAGE2_GEOIMPORT_H
+#define DNADAMAGE2_GEOIMPORT_H
 
 #include "G4Box.hh"
 #include "G4Electron_aq.hh"

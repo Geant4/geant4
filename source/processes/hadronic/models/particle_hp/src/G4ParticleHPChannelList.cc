@@ -43,6 +43,8 @@
 #include "G4ParticleHPManager.hh"
 #include "G4ParticleHPThermalBoost.hh"
 
+#include <memory>
+
 G4ParticleHPChannelList::G4ParticleHPChannelList(G4int n, G4ParticleDefinition* p)
 {
   nChannels = n;
@@ -249,9 +251,11 @@ void G4ParticleHPChannelList::Init(G4Element* anElement, const G4String& dirName
 
 void G4ParticleHPChannelList::Register(G4ParticleHPFinalState* theFS, const G4String& aName)
 {
+  // G4ParticleHPChannel::Register() clones the prototype without retaining it.
+  std::unique_ptr<G4ParticleHPFinalState> prototype(theFS);
   theChannels[idx] = new G4ParticleHPChannel(theProjectile);
   theChannels[idx]->Init(theElement, theDir, aName);
-  theChannels[idx]->Register(theFS);
+  theChannels[idx]->Register(prototype.get());
   ++idx;
 }
 

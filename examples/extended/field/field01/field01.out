@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -30,8 +30,7 @@ field01: Using G4TransportationParameters to set looper parameters.
  The ABSORBER is made of 1mm of Air, the transverse size (R) is 20000 mm. 
  Z position of the (middle of the) absorber 21990  mm.
 
-Global field created with stepper DormandPrince745
- G4ChordFinder: stepperDriverId: 2
+Global field created with stepper DormandPrince745 and driver Default
 ### Adding tracking cuts for neutron  TimeCut(ns)= 10000  KinEnergyCut(MeV)= 0
 #/control/cout/ignoreThreadsExcept 0
 #
@@ -109,6 +108,7 @@ Magnetic field parameters:
   field type = Magnetic
   equation type = EqMagnetic
   stepper type = DormandPrince745
+  driver type = Default
   minStep = 0.01 mm
   constDistance = 0 mm
   deltaChord = 0.25 mm
@@ -207,7 +207,7 @@ Step#          X             Y             Z    Direction x      dir y      dir 
  Run terminated.
 Run Summary
   Number of events processed : 1
-  User=0.000000s Real=0.000823s Sys=0.000000s
+  User=0.000000s Real=0.001104s Sys=0.000000s
 #
 /gun/energy 250.0 MeV
 /run/beamOn 1
@@ -231,7 +231,7 @@ Index : 0     used in the geometry : Yes
 
 Step#          X             Y             Z    Direction x      dir y      dir z      KineE     dEStep   StepLeng  TrakLeng    Volume     Process
     0          0 fm          0 fm    21.9895 m           0          0         -1      250 MeV     0 eV          0 fm          0 fm      World    initStep
-    1          0 fm          0 fm    17.5806 m           0          0         -1      250 MeV    10.1442 meV    4.40895 m      4.40895 m        World  Transportation
+    1          0 fm          0 fm    17.5805 m           0          0         -1      250 MeV    10.1442 meV    4.40895 m      4.40895 m        World  Transportation
     2          0 fm          0 fm    13.6125 m           0          0         -1      250 MeV    9.12977 meV    3.96806 m      8.37701 m        World  Transportation
     3          0 fm          0 fm    10.0412 m           0          0         -1      250 MeV    8.21679 meV    3.57125 m      11.9483 m        World  Transportation
     4          0 fm          0 fm    6.82712 m           0          0         -1      250 MeV    7.39511 meV    3.21412 m      15.1624 m        World  Transportation
@@ -292,7 +292,7 @@ Step#          X             Y             Z    Direction x      dir y      dir 
  Run terminated.
 Run Summary
   Number of events processed : 1
-  User=0.000000s Real=0.000383s Sys=0.000000s
+  User=0.000000s Real=0.000563s Sys=0.000000s
 #
 /gun/energy 200.0 MeV
 /run/beamOn 1
@@ -377,7 +377,7 @@ Step#          X             Y             Z    Direction x      dir y      dir 
  Run terminated.
 Run Summary
   Number of events processed : 1
-  User=0.000000s Real=0.000332s Sys=0.000000s
+  User=0.000000s Real=0.000425s Sys=0.000000s
 #
 /gun/energy 100.0 MeV
 /run/beamOn 1
@@ -404,65 +404,65 @@ Step#          X             Y             Z    Direction x      dir y      dir 
     1    1.49449 cm    1.32492 cm    17.5806 m  1.62449e-08 6.10975e-08         -1      100 MeV    9.34671 meV    4.40903 m      4.40903 m        World  Transportation
     2    1.49529 cm     1.3257 cm    13.6125 m  -7.69473e-05 7.86455e-05         -1      100 MeV    8.41188 meV    3.96806 m      8.37709 m        World  Transportation
     3    1.49295 cm    1.32275 cm    10.0412 m  0.000213946 -0.000152227         -1      100 MeV    7.57069 meV    3.57125 m      11.9483 m        World  Transportation
-    4    1.79878 cm    3.64224 mm    6.82712 m  0.000299614 -0.000113612         -1      100 MeV    6.81368 meV    3.21415 m      15.1625 m        World  Transportation
-    5    1.80056 cm    3.71703 mm    3.93441 m  -0.000436615 6.15956e-05         -1      100 MeV    6.13226 meV    2.89271 m      18.0552 m        World  Transportation
-    6    1.79767 cm    3.71955 mm    1.33097 m  -0.000461417 -0.000223022         -1      100 MeV    5.51903 meV    2.60344 m      20.6586 m        World  Transportation
-    7    1.87503 cm   -9.49339 mm   -1.01214 m  -3.55095e-05 0.000616652         -1      100 MeV    4.96728 meV    2.34317 m      23.0018 m        World  Transportation
-    8    1.86481 cm   -9.42454 mm   -3.12092 m  -0.000713223 -0.000388932         -1      100 MeV    4.47044 meV     2.1088 m      25.1106 m        World  Transportation
-    9     1.8646 cm   -9.40147 mm   -5.01883 m  -0.000940286 -0.000409557  -0.999999      100 MeV    4.02354 meV    1.89799 m      27.0086 m        World  Transportation
-   10    1.88054 cm   -9.49568 mm   -6.72695 m  -1.29335e-05 0.00115926  -0.999999      100 MeV    3.62104 meV    1.70812 m      28.7167 m        World  Transportation
-   11    1.85766 cm   -9.43437 mm   -8.26425 m  -0.000616409 -0.00109307  -0.999999      100 MeV    3.25893 meV    1.53731 m       30.254 m        World  Transportation
-   12    1.85747 cm   -9.57153 mm   -9.64783 m  0.000733663 -0.0011116  -0.999999      100 MeV    2.93304 meV    1.38358 m      31.6376 m        World  Transportation
-   13    1.85506 cm   -9.54212 mm    -10.893 m  0.000444124 -0.00134898  -0.999999      100 MeV    2.63974 meV    1.24522 m      32.8828 m        World  Transportation
-   14    2.22865 cm   -6.78564 mm   -12.0137 m  -0.00140242 -0.000586597  -0.999999      100 MeV     2.3758 meV    1.12071 m      34.0035 m        World  Transportation
-   15    2.95179 cm   -4.85622 mm   -13.0224 m  0.000944656 0.00127523  -0.999999      100 MeV    2.13829 meV    1.00868 m      35.0122 m        World  Transportation
-   16    2.93121 cm   -4.61135 mm   -13.9301 m  -0.00146564 -0.000751179  -0.999999      100 MeV    1.92446 meV    90.7809 cm       35.92 m        World  Transportation
-   17    2.61297 cm     2.5729 mm   -14.7471 m  0.00108621 -0.0013205  -0.999999      100 MeV    1.73209 meV    81.7063 cm     36.7371 m        World  Transportation
-   18    2.62814 cm    2.50412 mm   -15.4824 m  0.00176323 0.000173009  -0.999998      100 MeV    1.55874 meV    73.5288 cm     37.4724 m        World  Transportation
-   19    2.63277 cm     2.5095 mm   -16.1442 m  0.00171034 0.000628381  -0.999998      100 MeV    1.40286 meV    66.1759 cm     38.1341 m        World  Transportation
-   20     2.3928 cm   -684.694 um   -16.7398 m  0.00186229 -9.29357e-05  -0.999998      100 MeV    1.26263 meV    59.5608 cm     38.7297 m        World  Transportation
-   21    2.53155 cm   -6.94406 mm   -17.2758 m  0.000983365 -0.00165646  -0.999998      100 MeV    1.13648 meV      53.61 cm     39.2658 m        World  Transportation
-   22    2.53735 cm   -6.67839 mm   -17.7582 m  -0.00163172 -0.00108641  -0.999998      100 MeV    1.02269 meV    48.2424 cm     39.7483 m        World  Transportation
-   23    2.66821 cm   -6.00429 mm   -18.1924 m  -0.00031811 0.00196121  -0.999998      100 MeV   0.920428 meV    43.4185 cm     40.1824 m        World  Transportation
-   24    2.63522 cm   -6.19348 mm   -18.5831 m  0.00154407 -0.00128596  -0.999998      100 MeV   0.828379 meV    39.0763 cm     40.5732 m        World  Transportation
-   25    2.65563 cm   -5.84393 mm   -18.9348 m  -0.00189662 0.000722774  -0.999998      100 MeV   0.745541 meV    35.1687 cm     40.9249 m        World  Transportation
-   26    2.89309 cm   -9.24002 mm   -19.2513 m   0.0019018 -0.00076052  -0.999998      100 MeV   0.671084 meV    31.6564 cm     41.2415 m        World  Transportation
-   27    2.91447 cm    -8.8886 mm   -19.5362 m  -0.00155726 0.00134397  -0.999998      100 MeV   0.603889 meV    28.4867 cm     41.5263 m        World  Transportation
-   28    2.88045 cm   -9.09803 mm   -19.7926 m  0.000504215 -0.00200497  -0.999998      100 MeV   0.543501 meV     25.638 cm     41.7827 m        World  Transportation
-   29    2.91806 cm   -9.16928 mm   -20.0233 m  0.00120552 0.00169693  -0.999998      100 MeV    0.48915 meV    23.0742 cm     42.0134 m        World  Transportation
-   30    2.90118 cm   -8.45895 mm    -20.231 m  -0.00208048 0.000287129  -0.999998      100 MeV   0.440237 meV    20.7669 cm     42.2211 m        World  Transportation
-   31    2.87595 cm   -9.03623 mm   -20.4179 m   0.0003009 -0.00211411  -0.999998      100 MeV   0.396213 meV    18.6902 cm      42.408 m        World  Transportation
-   32    3.05852 cm   -8.33907 mm   -20.5861 m  0.00209266 0.000496072  -0.999998      100 MeV   0.356629 meV    16.8229 cm     42.5762 m        World  Transportation
-   33    3.14008 cm   -4.43395 mm   -20.7375 m  -0.000335001 0.00213067  -0.999998      100 MeV   0.321114 meV    15.1476 cm     42.7277 m        World  Transportation
-   34    3.35492 cm   -3.55359 mm   -20.8737 m  -0.00215356 0.000154359  -0.999998      100 MeV   0.288929 meV    13.6294 cm      42.864 m        World  Transportation
-   35    3.60042 cm    -3.9648 mm   -20.9964 m  -0.000908448 -0.00195935  -0.999998      100 MeV   0.260073 meV    12.2682 cm     42.9867 m        World  Transportation
-   36     3.6029 cm   -4.19038 mm   -21.1067 m  0.00131188 -0.0017158  -0.999998      100 MeV    0.23396 meV    11.0364 cm     43.0971 m        World  Transportation
-   37    3.62164 cm   -4.27613 mm   -21.2061 m  0.00215598 0.000129415  -0.999998      100 MeV   0.210564 meV    9.93273 cm     43.1964 m        World  Transportation
-   38    3.63805 cm   -4.18651 mm   -21.2955 m  0.00127378 0.00174416  -0.999998      100 MeV   0.189507 meV    8.93946 cm     43.2858 m        World  Transportation
-   39    3.64198 cm   -4.02188 mm   -21.3759 m  -0.000346748 0.00213174  -0.999998      100 MeV   0.170557 meV    8.04551 cm     43.3662 m        World  Transportation
-   40    3.64075 cm    -4.8772 mm   -21.4483 m  -0.00165631 0.00138596  -0.999998      100 MeV   0.153528 meV    7.24223 cm     43.4387 m        World  Transportation
-   41    3.62788 cm   -4.82639 mm   -21.5135 m  -0.00215639 0.000119331  -0.999998      100 MeV   0.138151 meV    6.51685 cm     43.5038 m        World  Transportation
-   42    3.61573 cm   -4.85529 mm   -21.5721 m   -0.001872 -0.00107689  -0.999998      100 MeV   0.124336 meV    5.86516 cm     43.5625 m        World  Transportation
-   43    3.60773 cm   -4.93471 mm   -21.6249 m  -0.00109027 -0.00186424  -0.999998      100 MeV   0.111902 meV    5.27865 cm     43.6153 m        World  Transportation
-   44    3.60477 cm   -5.03197 mm   -21.6724 m  -0.000132869 -0.00215554  -0.999998      100 MeV   0.100712 meV    4.75078 cm     43.6628 m        World  Transportation
-   45    3.60613 cm   -5.12262 mm   -21.7152 m  0.000759369 -0.00202173  -0.999998      100 MeV  0.0906406 meV     4.2757 cm     43.7055 m        World  Transportation
-   46    3.43943 cm   -4.42152 mm   -21.7537 m  0.00145311 -0.00159762  -0.999998      100 MeV  0.0817583 meV    3.85671 cm     43.7441 m        World  Transportation
-   47     3.4453 cm   -4.46729 mm   -21.7883 m  0.00190363 -0.00101983  -0.999998      100 MeV  0.0734181 meV    3.46328 cm     43.7787 m        World  Transportation
-   48    3.45163 cm   -4.48955 mm   -21.8195 m  0.00212274 -0.000397287  -0.999998      100 MeV  0.0662205 meV    3.12376 cm       43.81 m        World  Transportation
-   49    3.34348 cm   -4.41632 mm   -21.8475 m  0.00215062 0.000196498  -0.999998      100 MeV  0.0595614 meV    2.80964 cm     43.8381 m        World  Transportation
-   50    3.30105 cm    -5.5492 mm   -21.8728 m   0.0020362 0.000719392  -0.999998      100 MeV  0.0536423 meV    2.53042 cm     43.8634 m        World  Transportation
-   51    3.30545 cm   -5.52784 mm   -21.8955 m  0.00182597 0.00115308  -0.999998      100 MeV  0.0481688 meV    2.27222 cm     43.8861 m        World  Transportation
-   52    3.30893 cm   -5.50067 mm    -21.916 m  0.00155855 0.00149486  -0.999998      100 MeV  0.0433519 meV      2.045 cm     43.9065 m        World  Transportation
-   53    3.31153 cm   -5.47072 mm   -21.9344 m  0.00126374 0.00175121  -0.999998      100 MeV  0.0390167 meV     1.8405 cm      43.925 m        World  Transportation
-   54    3.33583 cm   -5.88607 mm   -21.9509 m  0.000962725 0.00193308  -0.999998      100 MeV   0.035145 meV    1.65786 cm     43.9415 m        World  Transportation
-   55    3.33705 cm   -5.85631 mm   -21.9658 m  0.000669745 0.00205304  -0.999998      100 MeV  0.0316034 meV     1.4908 cm     43.9564 m        World  Transportation
-   56    3.34213 cm   -6.36434 mm   -21.9792 m  0.000393575 0.00212325  -0.999998      100 MeV  0.0284859 meV    1.34374 cm     43.9699 m        World  Transportation
-   57    3.34245 cm   -6.33848 mm   -21.9913 m  0.000139003 0.00215492  -0.999998      100 MeV  0.0255985 meV    1.20753 cm     43.9819 m        World  Transportation
-   58    3.34247 cm   -6.31975 mm        -22 m  -4.53529e-05 0.00215893  -0.999998      100 MeV  0.0184973 meV    8.72558 mm     43.9907 m   OutOfWorld  Transportation
+    4    1.79878 cm    3.64223 mm    6.82712 m  0.000299614 -0.000113613         -1      100 MeV    6.81368 meV    3.21415 m      15.1625 m        World  Transportation
+    5    1.80056 cm    3.71703 mm    3.93441 m  -0.000436612 6.15961e-05         -1      100 MeV    6.13226 meV    2.89271 m      18.0552 m        World  Transportation
+    6    1.79767 cm    3.71953 mm    1.33097 m  -0.000461175 -0.000222923         -1      100 MeV    5.51903 meV    2.60344 m      20.6586 m        World  Transportation
+    7    1.87533 cm   -9.49324 mm   -1.01214 m  -3.55997e-05 0.000615673         -1      100 MeV    4.96728 meV    2.34317 m      23.0018 m        World  Transportation
+    8    1.86513 cm   -9.42469 mm   -3.12092 m  -0.000710413 -0.00038794         -1      100 MeV    4.47044 meV     2.1088 m      25.1106 m        World  Transportation
+    9    1.86492 cm   -9.40168 mm   -5.01883 m  -0.000936873 -0.00040887  -0.999999      100 MeV    4.02354 meV    1.89799 m      27.0086 m        World  Transportation
+   10    1.88083 cm   -9.49545 mm   -6.72695 m  -1.38585e-05 0.00115694  -0.999999      100 MeV    3.62104 meV    1.70812 m      28.7167 m        World  Transportation
+   11    1.85798 cm   -9.43449 mm   -8.26425 m  -0.000613925 -0.0010925  -0.999999      100 MeV    3.25893 meV    1.53731 m       30.254 m        World  Transportation
+   12    1.85781 cm   -9.57144 mm   -9.64783 m  0.000734104 -0.00110878  -0.999999      100 MeV    2.93304 meV    1.38358 m      31.6376 m        World  Transportation
+   13    1.85541 cm   -9.54199 mm    -10.893 m  0.000444231 -0.00134504  -0.999999      100 MeV    2.63974 meV    1.24522 m      32.8828 m        World  Transportation
+   14    2.22875 cm   -6.78181 mm   -12.0137 m  -0.00139855 -0.000586666  -0.999999      100 MeV     2.3758 meV    1.12071 m      34.0035 m        World  Transportation
+   15    2.95148 cm   -4.83605 mm   -13.0224 m  0.000944911 0.00128163  -0.999999      100 MeV    2.13829 meV    1.00868 m      35.0122 m        World  Transportation
+   16     2.9308 cm   -4.59112 mm   -13.9301 m  -0.00146598 -0.000753469  -0.999999      100 MeV    1.92446 meV    90.7809 cm       35.92 m        World  Transportation
+   17    2.61244 cm    2.59205 mm   -14.7471 m  0.00108664 -0.00132045  -0.999999      100 MeV    1.73209 meV    81.7063 cm     36.7371 m        World  Transportation
+   18    2.62762 cm    2.52328 mm   -15.4824 m  0.00176354 0.000173537  -0.999998      100 MeV    1.55874 meV    73.5288 cm     37.4724 m        World  Transportation
+   19    2.63225 cm    2.52868 mm   -16.1442 m  0.00171048 0.000628957  -0.999998      100 MeV    1.40286 meV    66.1759 cm     38.1341 m        World  Transportation
+   20    2.39238 cm   -665.903 um   -16.7398 m  0.00186265 -9.24536e-05  -0.999998      100 MeV    1.26263 meV    59.5608 cm     38.7297 m        World  Transportation
+   21     2.5313 cm   -6.92473 mm   -17.2758 m  0.000984024 -0.00165654  -0.999998      100 MeV    1.13648 meV      53.61 cm     39.2658 m        World  Transportation
+   22    2.53708 cm   -6.65898 mm   -17.7582 m  -0.00163176 -0.00108709  -0.999998      100 MeV    1.02269 meV    48.2424 cm     39.7483 m        World  Transportation
+   23    2.66789 cm    -5.9849 mm   -18.1924 m  -0.000318703  0.0019615  -0.999998      100 MeV   0.920428 meV    43.4185 cm     40.1824 m        World  Transportation
+   24     2.6349 cm   -6.17422 mm   -18.5831 m  0.00154469 -0.00128578  -0.999998      100 MeV   0.828379 meV    39.0763 cm     40.5732 m        World  Transportation
+   25     2.6553 cm   -5.82455 mm   -18.9348 m  -0.00189714 0.000722401  -0.999998      100 MeV   0.745541 meV    35.1687 cm     40.9249 m        World  Transportation
+   26    2.89285 cm   -9.22003 mm   -19.2513 m   0.0019023 -0.000760154  -0.999998      100 MeV   0.671084 meV    31.6564 cm     41.2415 m        World  Transportation
+   27    2.91422 cm   -8.86849 mm   -19.5362 m  -0.00155785 0.00134378  -0.999998      100 MeV   0.603889 meV    28.4867 cm     41.5263 m        World  Transportation
+   28     2.8802 cm   -9.07804 mm   -19.7926 m  0.000504809 -0.00200516  -0.999998      100 MeV   0.543501 meV     25.638 cm     41.7827 m        World  Transportation
+   29    2.91781 cm   -9.14921 mm   -20.0233 m  0.00120527 0.00169751  -0.999998      100 MeV    0.48915 meV    23.0742 cm     42.0134 m        World  Transportation
+   30    2.90092 cm   -8.43931 mm    -20.231 m  -0.00208087 0.000286645  -0.999998      100 MeV   0.440237 meV    20.7669 cm     42.2211 m        World  Transportation
+   31    2.87571 cm   -9.01629 mm   -20.4179 m  0.000301483 -0.00211436  -0.999998      100 MeV   0.396213 meV    18.6902 cm      42.408 m        World  Transportation
+   32    3.05826 cm   -8.31872 mm   -20.5861 m  0.00209285 0.000496679  -0.999998      100 MeV   0.356629 meV    16.8229 cm     42.5762 m        World  Transportation
+   33    3.13971 cm   -4.41339 mm   -20.7375 m  -0.000335593 0.00213091  -0.999998      100 MeV   0.321114 meV    15.1476 cm     42.7277 m        World  Transportation
+   34    3.35453 cm   -3.53246 mm   -20.8737 m  -0.00215393 0.000153837  -0.999998      100 MeV   0.288929 meV    13.6294 cm      42.864 m        World  Transportation
+   35    3.60004 cm   -3.94307 mm   -20.9964 m  -0.000908091 -0.00195988  -0.999998      100 MeV   0.260073 meV    12.2682 cm     42.9867 m        World  Transportation
+   36    3.60252 cm   -4.16867 mm   -21.1067 m  0.00131252 -0.00171574  -0.999998      100 MeV    0.23396 meV    11.0364 cm     43.0971 m        World  Transportation
+   37    3.62127 cm   -4.25439 mm   -21.2061 m  0.00215628 0.000129982  -0.999998      100 MeV   0.210564 meV    9.93273 cm     43.1964 m        World  Transportation
+   38    3.63767 cm   -4.16471 mm   -21.2955 m  0.00127353 0.00174476  -0.999998      100 MeV   0.189507 meV    8.93946 cm     43.2858 m        World  Transportation
+   39    3.64161 cm   -4.00004 mm   -21.3759 m  -0.000347342 0.00213198  -0.999998      100 MeV   0.170557 meV    8.04551 cm     43.3662 m        World  Transportation
+   40    3.64039 cm   -4.85533 mm   -21.4483 m  -0.00165692 0.00138575  -0.999998      100 MeV   0.153528 meV    7.24223 cm     43.4387 m        World  Transportation
+   41    3.62752 cm   -4.80455 mm   -21.5135 m  -0.00215675 0.000118802  -0.999998      100 MeV   0.138151 meV    6.51685 cm     43.5038 m        World  Transportation
+   42    3.61536 cm   -4.83348 mm   -21.5721 m  -0.00187201 -0.00107753  -0.999998      100 MeV   0.124336 meV    5.86516 cm     43.5625 m        World  Transportation
+   43    3.60736 cm   -4.91293 mm   -21.6249 m  -0.00108997 -0.0018648  -0.999998      100 MeV   0.111902 meV    5.27865 cm     43.6153 m        World  Transportation
+   44    3.60441 cm   -5.01022 mm   -21.6724 m  -0.000132343 -0.0021559  -0.999998      100 MeV   0.100712 meV    4.75078 cm     43.6628 m        World  Transportation
+   45    3.60577 cm   -5.10087 mm   -21.7152 m  0.000759999 -0.00202184  -0.999998      100 MeV  0.0906406 meV     4.2757 cm     43.7055 m        World  Transportation
+   46    3.43906 cm   -4.40022 mm   -21.7537 m  0.00145374 -0.0015975  -0.999998      100 MeV  0.0817583 meV    3.85671 cm     43.7441 m        World  Transportation
+   47    3.44493 cm   -4.44598 mm   -21.7883 m  0.00190418 -0.0010195  -0.999998      100 MeV  0.0734181 meV    3.46328 cm     43.7787 m        World  Transportation
+   48    3.45126 cm   -4.46823 mm   -21.8195 m  0.00212316 -0.00039681  -0.999998      100 MeV  0.0662205 meV    3.12376 cm       43.81 m        World  Transportation
+   49     3.3431 cm   -4.39526 mm   -21.8475 m   0.0021509 0.000197074  -0.999998      100 MeV  0.0595614 meV    2.80964 cm     43.8381 m        World  Transportation
+   50    3.30071 cm   -5.52826 mm   -21.8728 m  0.00203633 0.000720019  -0.999998      100 MeV  0.0536423 meV    2.53042 cm     43.8634 m        World  Transportation
+   51    3.30511 cm   -5.50688 mm   -21.8955 m  0.00182596 0.00115372  -0.999998      100 MeV  0.0481688 meV    2.27222 cm     43.8861 m        World  Transportation
+   52    3.30858 cm    -5.4797 mm    -21.916 m  0.00155841 0.00149548  -0.999998      100 MeV  0.0433519 meV      2.045 cm     43.9065 m        World  Transportation
+   53    3.31119 cm   -5.44973 mm   -21.9344 m  0.00126349  0.0017518  -0.999998      100 MeV  0.0390167 meV     1.8405 cm      43.925 m        World  Transportation
+   54     3.3355 cm   -5.86502 mm   -21.9509 m  0.000962383 0.00193363  -0.999998      100 MeV   0.035145 meV    1.65786 cm     43.9415 m        World  Transportation
+   55    3.33672 cm   -5.83524 mm   -21.9658 m  0.000669327 0.00205353  -0.999998      100 MeV  0.0316034 meV     1.4908 cm     43.9564 m        World  Transportation
+   56    3.34181 cm   -6.34326 mm   -21.9792 m  0.000393096 0.00212368  -0.999998      100 MeV  0.0284859 meV    1.34374 cm     43.9699 m        World  Transportation
+   57    3.34213 cm   -6.31739 mm   -21.9913 m  0.000138478 0.00215528  -0.999998      100 MeV  0.0255985 meV    1.20753 cm     43.9819 m        World  Transportation
+   58    3.34215 cm   -6.29866 mm        -22 m  -4.59076e-05 0.00215925  -0.999998      100 MeV  0.0184973 meV    8.72558 mm     43.9907 m   OutOfWorld  Transportation
  Run terminated.
 Run Summary
   Number of events processed : 1
-  User=0.010000s Real=0.000512s Sys=0.000000s
+  User=0.000000s Real=0.000651s Sys=0.000000s
 #
 /gun/energy 50.0 MeV
 /run/beamOn 1
@@ -491,68 +491,67 @@ Step#          X             Y             Z    Direction x      dir y      dir 
     3    5.79568 mm     3.6562 mm    10.0412 m  0.000146631 -0.000104853         -1       50 MeV    7.08437 meV    3.57125 m      11.9483 m        World  Transportation
     4    5.79218 mm    3.65227 mm    6.82712 m  0.000223524 -0.000173586         -1       50 MeV    6.37593 meV    3.21412 m      15.1624 m        World  Transportation
     5    5.79199 mm    3.64836 mm    3.93441 m  0.000300128 -0.000177267         -1       50 MeV    5.73834 meV    2.89271 m      18.0551 m        World  Transportation
-    6    5.80569 mm    3.64149 mm    1.33097 m  0.000434671 9.1049e-05         -1       50 MeV    5.16451 meV    2.60344 m      20.6585 m        World  Transportation
-    7    691.985 um    1.79482 mm   -1.01213 m  -0.000322871 0.00047979         -1       50 MeV    4.64808 meV    2.34311 m      23.0017 m        World  Transportation
-    8    652.248 um    1.74715 mm   -3.12092 m  0.000610746 -0.000298557         -1       50 MeV    4.18325 meV    2.10879 m      25.1104 m        World  Transportation
-    9    635.652 um    1.75349 mm   -5.01882 m  0.000486582 -0.000623628         -1       50 MeV    3.76493 meV    1.89791 m      27.0084 m        World  Transportation
-   10    709.571 um    1.76323 mm   -6.72694 m  0.000295966 0.00082423         -1       50 MeV    3.38845 meV    1.70813 m      28.7165 m        World  Transportation
-   11    668.666 um    1.72882 mm   -8.26425 m  0.000969872 2.30349e-05         -1       50 MeV    3.04959 meV    1.53731 m      30.2538 m        World  Transportation
-   12    716.708 um    1.80753 mm   -9.64782 m  -0.000571891 0.000964009  -0.999999       50 MeV    2.74463 meV    1.38358 m      31.6374 m        World  Transportation
-   13    741.556 um    1.77247 mm    -10.893 m  0.000114894 0.00145069  -0.999999       50 MeV    2.47017 meV    1.24522 m      32.8826 m        World  Transportation
-   14    1.72558 mm    2.22187 mm   -12.0137 m  -5.91166e-05 -0.0016396  -0.999999       50 MeV    2.22316 meV     1.1207 m      34.0033 m        World  Transportation
-   15    1.75527 mm    2.14545 mm   -13.0224 m   0.0014378 -0.00105819  -0.999998       50 MeV    2.00084 meV    1.00863 m      35.0119 m        World  Transportation
-   16    1.98413 mm   -1.71877 mm   -13.9301 m  -0.000151194 -0.00189795  -0.999998       50 MeV    1.80079 meV    90.7781 cm     35.9197 m        World  Transportation
-   17    2.17959 mm   -1.70044 mm   -14.7471 m  -0.000510162  0.0019304  -0.999998       50 MeV    1.62068 meV    81.6989 cm     36.7367 m        World  Transportation
-   18    2.02534 mm   -1.63705 mm   -15.4824 m  -0.00175185 -0.00109088  -0.999998       50 MeV    1.45861 meV    73.5291 cm      37.472 m        World  Transportation
-   19   -783.603 um   -1.00012 mm   -16.1442 m  -0.00117543 -0.0017866  -0.999998       50 MeV    1.31277 meV    66.1773 cm     38.1337 m        World  Transportation
-   20    206.211 um    713.154 um   -16.7397 m  -0.00218081 -0.000258586  -0.999998       50 MeV    1.18149 meV    59.5591 cm     38.7293 m        World  Transportation
-   21    327.287 um    562.346 um   -17.2758 m  0.000773068 0.00211298  -0.999997       50 MeV    1.06333 meV    53.6027 cm     39.2654 m        World  Transportation
-   22    -1.8933 mm    -539.06 um   -17.7582 m  -0.000688431 -0.00218785  -0.999997       50 MeV   0.957017 meV    48.2435 cm     39.7478 m        World  Transportation
-   23   -1.73882 mm   -685.702 um   -18.1924 m  0.00218394 0.000837898  -0.999997       50 MeV   0.861298 meV    43.4182 cm      40.182 m        World  Transportation
-   24   -1.66254 mm   -552.048 um   -18.5831 m  -0.000434016 0.00233191  -0.999997       50 MeV   0.775168 meV    39.0764 cm     40.5727 m        World  Transportation
-   25   -1.69625 mm   -484.756 um   -18.9348 m  -0.00175207 0.00167161  -0.999997       50 MeV   0.697651 meV    35.1688 cm     40.9244 m        World  Transportation
-   26   -513.421 um    1.66607 mm   -19.2513 m  -0.00165382 0.00181343  -0.999997       50 MeV   0.627922 meV    31.6537 cm      41.241 m        World  Transportation
-   27   -479.988 um    1.58757 mm   -19.5362 m  -0.000116318 0.00246832  -0.999997       50 MeV   0.565098 meV    28.4867 cm     41.5258 m        World  Transportation
-   28   -775.287 um    77.9707 um   -19.7926 m  0.00232982 0.00090233  -0.999997       50 MeV   0.508602 meV    25.6388 cm     41.7822 m        World  Transportation
-   29   -238.659 um    1.23558 mm   -20.0233 m  0.000467794 -0.00247873  -0.999997       50 MeV   0.457742 meV    23.0749 cm      42.013 m        World  Transportation
-   30   -1.87427 mm    1.20891 mm    -20.231 m  -0.00229302 0.00110572  -0.999997       50 MeV   0.411986 meV    20.7683 cm     42.2207 m        World  Transportation
-   31    35.7815 um    210.836 um   -20.4179 m  0.00256361 0.000203912  -0.999997       50 MeV   0.370805 meV    18.6924 cm     42.4076 m        World  Transportation
-   32   -6.68169 um    470.738 um   -20.5861 m  -0.00252712 -0.000627645  -0.999997       50 MeV   0.333686 meV    16.8212 cm     42.5758 m        World  Transportation
-   33    503.494 um   -185.931 um   -20.7375 m  0.00261104 0.000195454  -0.999997       50 MeV   0.300322 meV    15.1393 cm     42.7272 m        World  Transportation
-   34   -941.395 um    173.918 um   -20.8737 m  -0.00243421  0.0010057  -0.999997       50 MeV   0.270316 meV    13.6267 cm     42.8634 m        World  Transportation
-   35   -1.11518 mm    -9.0451 um   -20.9964 m  0.00114952 -0.00239825  -0.999996       50 MeV   0.243258 meV    12.2627 cm     42.9861 m        World  Transportation
-   36   -873.298 um   -19.3015 um   -21.1067 m   0.0013503 0.00233951  -0.999996       50 MeV   0.218932 meV    11.0364 cm     43.0964 m        World  Transportation
-   37   -973.318 um    189.771 um   -21.2061 m  -0.00274483 0.000380478  -0.999996       50 MeV   0.197039 meV    9.93278 cm     43.1958 m        World  Transportation
-   38   -1.13563 mm    42.3997 um   -21.2954 m  0.000141791 -0.00279881  -0.999996       50 MeV   0.177335 meV     8.9395 cm     43.2852 m        World  Transportation
-   39   -491.664 um   -847.259 um   -21.3759 m  0.00281029 0.000171152  -0.999996       50 MeV    0.15962 meV    8.04649 cm     43.3656 m        World  Transportation
-   40   -356.967 um   -716.539 um   -21.4483 m  0.000249897 0.00280941  -0.999996       50 MeV   0.143642 meV    7.24101 cm      43.438 m        World  Transportation
-   41   -446.764 um   -570.047 um   -21.5135 m  -0.00261928 0.00105032  -0.999996       50 MeV   0.129277 meV    6.51691 cm     43.5032 m        World  Transportation
-   42   -600.527 um   -600.152 um   -21.5721 m  -0.00202969 -0.00196143  -0.999996       50 MeV    0.11635 meV    5.86522 cm     43.5619 m        World  Transportation
-   43   -640.637 um   -736.894 um   -21.6249 m  0.000648702 -0.0027471  -0.999996       50 MeV   0.104715 meV    5.27869 cm     43.6146 m        World  Transportation
-   44    -557.58 um   -836.044 um   -21.6724 m  0.00259078 -0.00112029  -0.999996       50 MeV  0.0942432 meV    4.75082 cm     43.6622 m        World  Transportation
-   45   -762.686 um   -1.06497 mm   -21.7152 m  0.00256617 0.00117533  -0.999996       50 MeV  0.0848257 meV    4.27609 cm     43.7049 m        World  Transportation
-   46   -84.7484 um   -1.69129 mm   -21.7537 m  0.00106654 0.00261315  -0.999996       50 MeV  0.0763784 meV    3.85025 cm     43.7434 m        World  Transportation
-   47    511.757 um   -1.44494 mm   -21.7883 m  -0.000809431 0.00270384  -0.999996       50 MeV  0.0687229 meV    3.46434 cm     43.7781 m        World  Transportation
-   48   -128.682 um   -1.68876 mm   -21.8195 m  -0.0022134 0.00175126  -0.999996       50 MeV  0.0618594 meV    3.11835 cm     43.8092 m        World  Transportation
-   49   -200.859 um    -1.6587 mm   -21.8475 m  -0.0028022 0.000337481  -0.999996       50 MeV  0.0556495 meV     2.8053 cm     43.8373 m        World  Transportation
-   50   -270.824 um   -1.66767 mm   -21.8728 m  -0.00262648 -0.0010331  -0.999996       50 MeV  0.0500845 meV    2.52477 cm     43.8625 m        World  Transportation
-   51   -323.416 um   -1.70344 mm   -21.8955 m  -0.00192592 -0.00206357  -0.999996       50 MeV  0.0450761 meV     2.2723 cm     43.8853 m        World  Transportation
-   52   -353.418 um    -1.7523 mm   -21.9159 m  -0.000968743 -0.00265121  -0.999996       50 MeV  0.0405685 meV    2.04507 cm     43.9057 m        World  Transportation
-   53   -593.384 um    -1.8557 mm   -21.9343 m  2.86735e-05 -0.00282249  -0.999996       50 MeV  0.0365173 meV    1.84085 cm     43.9241 m        World  Transportation
-   54   -585.399 um   -1.90157 mm   -21.9509 m  0.000926967 -0.00266614  -0.999996       50 MeV  0.0328605 meV    1.65651 cm     43.9407 m        World  Transportation
-   55   -566.012 um   -1.93875 mm   -21.9658 m  0.00165533 -0.00228657  -0.999996       50 MeV  0.0295744 meV    1.49085 cm     43.9556 m        World  Transportation
-   56   -540.048 um   -1.96617 mm   -21.9792 m  0.00219252 -0.00177801  -0.999996       50 MeV   0.026617 meV    1.34177 cm      43.969 m        World  Transportation
-   57    -511.29 um   -1.98433 mm   -21.9913 m  0.00254809 -0.00121468  -0.999996       50 MeV  0.0239553 meV    1.20759 cm     43.9811 m        World  Transportation
-   58   -488.212 um   -1.99245 mm        -22 m  0.00271686 -0.000765886  -0.999996       50 MeV  0.0172467 meV    8.69412 mm     43.9898 m   OutOfWorld  Transportation
+    6    5.80569 mm    3.64149 mm    1.33097 m  0.00043467 9.10494e-05         -1       50 MeV    5.16451 meV    2.60344 m      20.6585 m        World  Transportation
+    7    691.986 um    1.79481 mm   -1.01213 m  -0.000322853 0.000479761         -1       50 MeV    4.64808 meV    2.34311 m      23.0017 m        World  Transportation
+    8    652.261 um    1.74714 mm   -3.12092 m  0.000610816 -0.000298372         -1       50 MeV    4.18325 meV    2.10879 m      25.1104 m        World  Transportation
+    9    635.601 um    1.75349 mm   -5.01882 m  0.000486443 -0.000624694         -1       50 MeV    3.76493 meV    1.89791 m      27.0084 m        World  Transportation
+   10    709.612 um    1.76316 mm   -6.72694 m  0.000296982 0.000824973         -1       50 MeV    3.38845 meV    1.70813 m      28.7165 m        World  Transportation
+   11    668.674 um    1.72852 mm   -8.26425 m  0.000975466 2.31275e-05         -1       50 MeV    3.04959 meV    1.53731 m      30.2538 m        World  Transportation
+   12    716.881 um    1.80759 mm   -9.64782 m  -0.000573099 0.00096733  -0.999999       50 MeV    2.74463 meV    1.38358 m      31.6374 m        World  Transportation
+   13    740.813 um    1.77239 mm    -10.893 m  0.000116367 0.00143607  -0.999999       50 MeV    2.47017 meV    1.24522 m      32.8826 m        World  Transportation
+   14    1.73592 mm    2.22341 mm   -12.0137 m  -6.1416e-05 -0.00162555  -0.999999       50 MeV    2.22316 meV     1.1207 m      34.0033 m        World  Transportation
+   15    1.76511 mm    2.14731 mm   -13.0224 m  0.00142917 -0.00105385  -0.999998       50 MeV    2.00084 meV    1.00863 m      35.0119 m        World  Transportation
+   16    1.99566 mm   -1.71868 mm   -13.9301 m  -0.000150521 -0.00190161  -0.999998       50 MeV    1.80079 meV    90.7781 cm     35.9197 m        World  Transportation
+   17    2.19255 mm    -1.6997 mm   -14.7471 m  -0.000522126 0.00195502  -0.999998       50 MeV    1.62068 meV    81.6989 cm     36.7367 m        World  Transportation
+   18    2.03618 mm   -1.63596 mm   -15.4824 m  -0.00177071 -0.0011079  -0.999998       50 MeV    1.45861 meV    73.5291 cm      37.472 m        World  Transportation
+   19   -772.756 um   -1.01226 mm   -16.1442 m  -0.00119243 -0.00182983  -0.999998       50 MeV    1.31277 meV    66.1773 cm     38.1337 m        World  Transportation
+   20    210.579 um    695.649 um   -16.7397 m  -0.00222379 -0.000268419  -0.999997       50 MeV    1.18149 meV    59.5591 cm     38.7293 m        World  Transportation
+   21    333.993 um    542.027 um   -17.2758 m  0.000785211 0.00214895  -0.999997       50 MeV    1.06333 meV    53.6027 cm     39.2654 m        World  Transportation
+   22   -1.88235 mm    -565.16 um   -17.7582 m  -0.000695319 -0.00224482  -0.999997       50 MeV   0.957017 meV    48.2435 cm     39.7478 m        World  Transportation
+   23   -1.72347 mm   -714.699 um   -18.1924 m  0.00223378 0.000867212  -0.999997       50 MeV   0.861298 meV    43.4182 cm      40.182 m        World  Transportation
+   24   -1.64552 mm   -577.106 um   -18.5831 m  -0.000461326 0.00239381  -0.999997       50 MeV   0.775168 meV    39.0764 cm     40.5727 m        World  Transportation
+   25   -1.68064 mm   -508.299 um   -18.9348 m  -0.00180905 0.00170587  -0.999997       50 MeV   0.697651 meV    35.1688 cm     40.9244 m        World  Transportation
+   26    -511.25 um    1.64592 mm   -19.2513 m  -0.00170797 0.00185195  -0.999997       50 MeV   0.627922 meV    31.6537 cm      41.241 m        World  Transportation
+   27   -475.623 um      1.566 mm   -19.5362 m  -0.000142571 0.00254979  -0.999997       50 MeV   0.565098 meV    28.4867 cm     41.5258 m        World  Transportation
+   28   -756.147 um    53.7832 um   -19.7926 m  0.00240832 0.000963066  -0.999997       50 MeV   0.508602 meV    25.6388 cm     41.7822 m        World  Transportation
+   29   -240.009 um    1.21661 mm   -20.0233 m  0.000510704 -0.00256608  -0.999997       50 MeV   0.457742 meV    23.0749 cm      42.013 m        World  Transportation
+   30   -1.86663 mm    1.17964 mm    -20.231 m  -0.00238773 0.00112317  -0.999997       50 MeV   0.411986 meV    20.7683 cm     42.2207 m        World  Transportation
+   31    49.1682 um    191.127 um   -20.4179 m   0.0026536 0.000236001  -0.999996       50 MeV   0.370805 meV    18.6924 cm     42.4076 m        World  Transportation
+   32    2.74184 um    459.858 um   -20.5861 m  -0.00261006 -0.000673183  -0.999996       50 MeV   0.333686 meV    16.8212 cm     42.5758 m        World  Transportation
+   33    515.225 um   -197.185 um   -20.7375 m  0.00270079 0.000226521  -0.999996       50 MeV   0.300322 meV    15.1393 cm     42.7272 m        World  Transportation
+   34    -929.11 um    158.838 um   -20.8737 m  -0.0025277 0.00101846  -0.999996       50 MeV   0.270316 meV    13.6267 cm     42.8634 m        World  Transportation
+   35   -1.10719 mm   -31.9697 um   -20.9964 m  0.00120969 -0.00246962  -0.999996       50 MeV   0.243258 meV    12.2627 cm     42.9861 m        World  Transportation
+   36   -857.139 um   -40.4058 um   -21.1067 m  0.00137483 0.00242814  -0.999996       50 MeV   0.218932 meV    11.0364 cm     43.0964 m        World  Transportation
+   37   -962.241 um    174.703 um   -21.2061 m  -0.00283853 0.000369575  -0.999996       50 MeV   0.197039 meV    9.93278 cm     43.1958 m        World  Transportation
+   38   -1.12864 mm    21.0885 um   -21.2954 m  0.000170367 -0.00288983  -0.999996       50 MeV   0.177335 meV     8.9395 cm     43.2852 m        World  Transportation
+   39   -473.244 um   -866.255 um   -21.3759 m  0.00290144 0.000200797  -0.999996       50 MeV    0.15962 meV    8.04649 cm     43.3656 m        World  Transportation
+   40   -335.224 um   -730.077 um   -21.4483 m  0.000234131 0.00290413  -0.999996       50 MeV   0.143642 meV    7.24101 cm      43.438 m        World  Transportation
+   41   -429.232 um   -579.524 um   -21.5135 m  -0.00271457 0.00106256  -0.999996       50 MeV   0.129277 meV    6.51691 cm     43.5032 m        World  Transportation
+   42   -587.806 um   -611.935 um   -21.5721 m  -0.00207983 -0.00204342  -0.999996       50 MeV    0.11635 meV    5.86522 cm     43.5619 m        World  Transportation
+   43    -628.07 um   -753.526 um   -21.6249 m  0.000693553 -0.0028321  -0.999996       50 MeV   0.104715 meV     5.2787 cm     43.6146 m        World  Transportation
+   44   -541.429 um   -855.234 um   -21.6724 m  0.00268574 -0.00113507  -0.999996       50 MeV  0.0942433 meV    4.75083 cm     43.6622 m        World  Transportation
+   45   -739.788 um   -1.08506 mm   -21.7152 m   0.0026407 0.00123599  -0.999996       50 MeV  0.0848257 meV    4.27609 cm     43.7049 m        World  Transportation
+   46   -54.5193 um   -1.70295 mm   -21.7537 m  0.00107936 0.00270838  -0.999996       50 MeV  0.0763784 meV    3.85025 cm     43.7434 m        World  Transportation
+   47    539.757 um   -1.44859 mm   -21.7883 m  -0.000859215 0.00278604  -0.999996       50 MeV  0.0687229 meV    3.46434 cm     43.7781 m        World  Transportation
+   48   -100.073 um   -1.69524 mm   -21.8195 m  -0.00230131 0.00179006  -0.999996       50 MeV  0.0618594 meV    3.11835 cm     43.8092 m        World  Transportation
+   49   -174.885 um   -1.66481 mm   -21.8475 m  -0.00289743 0.000324658  -0.999996       50 MeV  0.0556495 meV     2.8053 cm     43.8373 m        World  Transportation
+   50    -247.08 um   -1.67467 mm   -21.8728 m  -0.00270421 -0.00108958  -0.999996       50 MeV  0.0500845 meV    2.52477 cm     43.8625 m        World  Transportation
+   51   -301.099 um   -1.71207 mm   -21.8955 m  -0.00197176 -0.00214802  -0.999996       50 MeV  0.0450761 meV     2.2723 cm     43.8853 m        World  Transportation
+   52   -331.672 um    -1.7628 mm   -21.9159 m  -0.000978023 -0.00274685  -0.999996       50 MeV  0.0405685 meV    2.04507 cm     43.9057 m        World  Transportation
+   53   -570.773 um    -1.8698 mm   -21.9343 m  5.37279e-05 -0.00291526  -0.999996       50 MeV  0.0365173 meV    1.84085 cm     43.9241 m        World  Transportation
+   54   -562.132 um    -1.9171 mm   -21.9509 m  0.000980288 -0.00274607  -0.999996       50 MeV  0.0328605 meV    1.65651 cm     43.9407 m        World  Transportation
+   55   -541.789 um   -1.95535 mm   -21.9658 m  0.00172941 -0.00234777  -0.999996       50 MeV  0.0295744 meV    1.49086 cm     43.9556 m        World  Transportation
+   56   -514.735 um   -1.98345 mm   -21.9792 m  0.00227995 -0.00181787  -0.999996       50 MeV   0.026617 meV    1.34177 cm      43.969 m        World  Transportation
+   57   -484.874 um   -2.00196 mm   -21.9913 m  0.00264243 -0.00123294  -0.999996       50 MeV  0.0239553 meV    1.20759 cm     43.9811 m        World  Transportation
+   58   -460.967 um   -2.01015 mm        -22 m  0.00281293 -0.00076791  -0.999996       50 MeV  0.0172467 meV    8.69412 mm     43.9898 m   OutOfWorld  Transportation
  Run terminated.
 Run Summary
   Number of events processed : 1
-  User=0.000000s Real=0.000613s Sys=0.000000s
+  User=0.000000s Real=0.000826s Sys=0.000000s
 #
 # Change the value of the B-field
 #
 /field01/setField 0.1 0 0 tesla
- G4ChordFinder: stepperDriverId: 2
 /run/beamOn 1
 
 ========= Table of registered couples ============================
@@ -601,7 +600,7 @@ Step#          X             Y             Z    Direction x      dir y      dir 
  Run terminated.
 Run Summary
   Number of events processed : 1
-  User=0.000000s Real=0.000316s Sys=0.000000s
+  User=0.000000s Real=0.000230s Sys=0.000000s
 #
 /gun/energy 500.0 MeV
 /tracking/verbose 0
@@ -633,7 +632,7 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=0.000000s Real=0.008653s Sys=0.000000s
+  User=0.010000s Real=0.009922s Sys=0.000000s
 #
 # Test commands defined in this example
 /control/verbose 2
@@ -656,7 +655,6 @@ Run Summary
 -- Calorimeter Absorber z-coords:  Start= 20989.6 End= 20990.4
 /run/geometryModified
 /field01/setField 0 0 1.0 kG
- G4ChordFinder: stepperDriverId: 2
 #
 /gun/random on
 /gun/xvertex 100 mm
@@ -696,7 +694,7 @@ Index : 2     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1
-  User=0.000000s Real=0.002621s Sys=0.000000s
+  User=0.000000s Real=0.002970s Sys=0.000000s
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 12 of which, static: 0
 Dynamic pools deleted: 12 / Total memory freed: 0.27 MB

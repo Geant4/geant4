@@ -13,17 +13,17 @@
 /run/setCut 100 um
 #
 /process/em/verbose 0
-/process/em/printParameters 
+/process/em/printParameters
 #
 /run/initialize
 #
-/gun/particle e- 
+/gun/particle e-
 /gun/energy 10 MeV
 #
 /analysis/setFileName electron
 #
 /analysis/h1/set 1 100 0 10 mm	  #step size
-/analysis/h1/set 2 100 0 10 MeV	  #continuous Edeposited 
+/analysis/h1/set 2 100 0 10 MeV	  #continuous Edeposited
 /analysis/h1/set 3 100 0 10 MeV	  #Etransfered by ionisation
 /analysis/h1/set 4 100 0 10 MeV	  #Etransfered by brems
 /analysis/h1/set 6 100 0 10 MeV	  #total Etransfered
@@ -34,4 +34,3 @@
 #
 /run/printProgress 10000
 /run/beamOn 100000
-

@@ -34,7 +34,7 @@
 #include "G4TNtupleManager.hh"
 #include "globals.hh"
 
-#include "tools/wcsv_ntuple"
+#include "tools/wcsv_ntuple.hh"
 
 #include <memory>
 #include <string_view>

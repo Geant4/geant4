@@ -32,12 +32,11 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+#ifndef XRAYSPOPRIMARYGENERATORACTION_H
+#define XRAYSPOPRIMARYGENERATORACTION_H
 
-#ifndef XraySPOPrimaryGeneratorAction_h
-#define XraySPOPrimaryGeneratorAction_h 1
-
-#include "G4VUserPrimaryGeneratorAction.hh"
 #include "G4ParticleGun.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
 
 class G4Event;
@@ -48,14 +47,12 @@ class G4GeneralParticleSource;
 class XraySPOPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
   public:
-
     explicit XraySPOPrimaryGeneratorAction();
     ~XraySPOPrimaryGeneratorAction() override = default;
     void GeneratePrimaries(G4Event*) override;
-    G4GeneralParticleSource* GetParticleGun() {return fParticleGun;};
+    G4GeneralParticleSource* GetParticleGun() { return fParticleGun; };
 
   private:
-
     G4GeneralParticleSource* fParticleGun;
 };
 

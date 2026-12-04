@@ -40,21 +40,23 @@
 //
 
 #ifndef G4MOLECULEREACTIONCOUNTERSCORER_HH
-#define G4MOLECULEREACTIONCOUNTERSCORER_HH 1
+#define G4MOLECULEREACTIONCOUNTERSCORER_HH
 
 #include "G4MoleculeReactionCounter.hh"
 #include "G4VPrimitiveMoleculeScorer.hh"
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 class G4MoleculeReactionCounterScorer
-  : public G4VPrimitiveMoleculeScorer<G4MoleculeReactionCounter, G4MoleculeReactionCounterIndex, G4String>
+  : public G4VPrimitiveMoleculeScorer<G4MoleculeReactionCounter, G4MoleculeReactionCounterIndex,
+                                      G4String>
 {
   public:
     G4MoleculeReactionCounterScorer(G4String, G4String, G4int = 0);
     ~G4MoleculeReactionCounterScorer() override = default;
 
-    std::tuple<G4String> ConvertCounterIndexToKey(const G4MoleculeReactionCounterIndex&) const override;
+    std::tuple<G4String>
+    ConvertCounterIndexToKey(const G4MoleculeReactionCounterIndex&) const override;
     void WriteWithAnalysisManager() const override;
 };
 

@@ -140,6 +140,99 @@ class G4GeometryManager
      */
     G4bool IsParallelOptimisationFinished();
 
+    /**
+     * Reports verbose parallel voxel statistics once optimisation is complete.
+     * To be called by the master after synchronising with the workers.
+     */
+    void ReportParallelOptimisationStats();
+
+    /**
+     * Forces G4LogicalVolume::GetMass() daughter traversal to run serially.
+     */
+    void ForceSerialGetMass(G4bool val = true);
+
+    /**
+     * Reports whether serial G4LogicalVolume::GetMass() traversal is forced.
+     */
+    G4bool IsSerialGetMassForced();
+
+    /**
+     * Forces GetPointOnSurface()-related on-demand solid estimates to run
+     * serially.
+     */
+    void ForceSerialGetPointOnSurface(G4bool val = true);
+
+    /**
+     * Reports whether serial GetPointOnSurface() processing is forced.
+     */
+    G4bool IsSerialGetPointOnSurfaceForced();
+
+    /**
+     * Forces geometry overlap checks to run serially.
+     */
+    void ForceSerialOverlapsCheck(G4bool val = true);
+
+    /**
+     * Reports whether serial overlap checking is forced.
+     */
+    G4bool IsSerialOverlapsCheckForced();
+
+    /**
+     * Controls the consistency pass at the start of CloseGeometry() that
+     * detects (and repairs) 'unorthodox' parameterisations which reassign
+     * the logical volume of their physical volume, via
+     * G4VPhysicalVolume::SetLogicalVolume(), to logical volumes that were not
+     * marked mutable at construction. On by default (as of the introduction
+     * of UseNestedParameterisationCheckAtClose(), below); call with val=false
+     * to disable, e.g. for performance-sensitive geometries known not to use
+     * such parameterisations. See G4ParameterisationChecker.
+     */
+    void CheckParameterisedReassignmentAtClose(G4bool val = true);
+
+    /**
+     * Reports whether the parameterisation-reassignment consistency pass has
+     * been requested.
+     */
+    G4bool IsParameterisedReassignmentCheckRequested() const;
+
+    /**
+     * Selects the stronger, nested-aware consistency pass
+     * (G4ParameterisationCheckVisitor, in the navigation module) in place of
+     * the flat G4ParameterisationChecker used by default. The nested-aware
+     * pass visits every leaf of the geometry tree with a live parent
+     * touchable, so it also properly exercises parameterisations nested
+     * inside one or two levels of replica (G4VNestedParameterisation),
+     * which the flat checker cannot. Off by default, since it is more
+     * costly (a full tree walk rather than a flat pass over declared
+     * multiplicities). Has no effect unless the navigation module has
+     * registered itself (see RegisterNestedParameterisationChecker()) and
+     * the basic check above is also enabled; otherwise CloseGeometry() falls
+     * back to the flat checker and issues a warning.
+     */
+    void UseNestedParameterisationCheckAtClose(G4bool val = true);
+
+    /**
+     * Reports whether the nested-aware parameterisation check has been
+     * requested.
+     */
+    G4bool IsNestedParameterisationCheckRequested() const;
+
+    /**
+     * Signature of the nested-aware parameterisation checker entry point
+     * (G4ParameterisationCheckVisitor::CheckGeometry), matched by
+     * RegisterNestedParameterisationChecker() below.
+     */
+    using NestedParamCheckCallback = G4int (*)(G4VPhysicalVolume*, G4bool, G4bool);
+
+    /**
+     * Registers the nested-aware parameterisation checker implemented in the
+     * navigation module. The management module must not depend on
+     * navigation headers, so navigation registers its entry point here
+     * instead, mirroring the pattern used by
+     * G4GeomTaskHelper::RegisterWorkspaceCallbacks().
+     */
+    static void RegisterNestedParameterisationChecker(NestedParamCheckCallback checker);
+
   private:
 
     /**
@@ -184,10 +277,33 @@ class G4GeometryManager
 
     // Flags for parallel initialization
     // ---------------------------------
+
+    /** Request parallel optimisation. */
     static G4bool fParallelVoxelOptimisationRequested;
 
     /** Not just requested, but adopted (i.e. also in MT/tasking mode). */
     static G4bool fOptimiseInParallelConfigured;
+
+    // Flags for forced serial processing tasks
+    // ----------------------------------------
+
+    /** Force serial processing of mass computation. */
+    static G4bool fForceSerialGetMass;
+
+    /** Force serial processing of point-on-surface related estimates. */
+    static G4bool fForceSerialGetPointOnSurface;
+
+    /** Force serial processing of overlaps checking. */
+    static G4bool fForceSerialOverlapsCheck;
+
+    /** Request the parameterisation-reassignment consistency pass at close. */
+    static G4bool fCheckParamReassignment;
+
+    /** Request the stronger, nested-aware variant of that pass. */
+    static G4bool fUseNestedParamChecker;
+
+    /** Nested-aware checker entry point, registered by the navigation module. */
+    static NestedParamCheckCallback fNestedParamChecker;
 };
 
 #endif

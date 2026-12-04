@@ -38,7 +38,7 @@
 
 namespace fluka_cpp_wrapper {
 
-	void oauxf(const std::string& FILE, const int& IONUMB, 
+	void oauxf(const std::string& FILE, const int& IONUMB,
 		   const std::string& CHSTTS, int& IERR);
 
 }

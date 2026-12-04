@@ -32,9 +32,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
-#ifndef XrayTESdetPhysicsListMessenger_h
-#define XrayTESdetPhysicsListMessenger_h 1
+#ifndef XRAYTESDETPHYSICSLISTMESSENGER_H
+#define XRAYTESDETPHYSICSLISTMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -46,19 +45,17 @@ class G4UIcmdWithADoubleAndUnit;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class XrayTESdetPhysicsListMessenger: public G4UImessenger
+class XrayTESdetPhysicsListMessenger : public G4UImessenger
 {
-public:
+  public:
+    explicit XrayTESdetPhysicsListMessenger(XrayTESdetPhysicsList*);
+    ~XrayTESdetPhysicsListMessenger() override;
+    void SetNewValue(G4UIcommand*, G4String) override;
 
-  explicit XrayTESdetPhysicsListMessenger(XrayTESdetPhysicsList*);
-  ~XrayTESdetPhysicsListMessenger() override;
-  void SetNewValue(G4UIcommand*, G4String) override;
-
-private:
-
-  XrayTESdetPhysicsList* fPhysicsList;
-  G4UIdirectory* fPhysDir;
-  G4UIcmdWithAString* fListCmd;
+  private:
+    XrayTESdetPhysicsList* fPhysicsList;
+    G4UIdirectory* fPhysDir;
+    G4UIcmdWithAString* fListCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

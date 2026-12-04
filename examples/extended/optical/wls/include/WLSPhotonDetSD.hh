@@ -26,8 +26,8 @@
 /// \file WLSPhotonDetSD.hh
 /// \brief Definition of the WLSPhotonDetSD class
 
-#ifndef WLSPhotonDetSD_h
-#define WLSPhotonDetSD_h 1
+#ifndef WLSPHOTONDETSD_H
+#define WLSPHOTONDETSD_H
 
 #include "WLSPhotonDetHit.hh"
 

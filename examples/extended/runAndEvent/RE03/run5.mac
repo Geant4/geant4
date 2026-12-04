@@ -30,14 +30,14 @@
 /score/probe/locate -40 -40 0 cm
 /score/probe/locate -60 -60 0 cm
 /score/probe/locate -80 -80 0 cm
-/score/quantity/doseDeposit dose 
+/score/quantity/doseDeposit dose
 /score/quantity/volumeFlux volFlx
 /score/close
 #
 /score/list
 #
 /control/doifInteractive /vis/disable
-/gun/particle e-
+/gun/particle mu-
 /run/beamOn 2000
 /control/doifInteractive /vis/enable
 #

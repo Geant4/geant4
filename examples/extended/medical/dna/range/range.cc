@@ -54,14 +54,16 @@ int main(int argc, char** argv)
 
   // Detect interactive mode (if no arguments) and define UI session
   G4UIExecutive* ui = 0;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
   // Construct the run manager
   auto runManager = G4RunManagerFactory::CreateRunManager();
 
-  if (argc == 3) {
+  if (argc == 3)
+  {
     G4int nThreads = G4UIcommand::ConvertToInt(argv[2]);
     runManager->SetNumberOfThreads(nThreads);
   }

@@ -35,4 +35,3 @@ geant4_add_module(G4geombias
 geant4_module_link_libraries(G4geombias
   PUBLIC G4navigation G4globman
   PRIVATE G4geometrymng G4heprandom)
-

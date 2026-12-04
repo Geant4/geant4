@@ -45,14 +45,6 @@ G4VParameterisationPolycone::G4VParameterisationPolycone(EAxis axis, G4int nDiv,
                                                          DivisionType divType)
   : G4VDivisionParameterisation(axis, nDiv, width, offset, divType, msolid)
 {
-  /*#ifdef G4MULTITHREADED
-   std::ostringstream message;
-   message << "Divisions for G4Polycone currently NOT supported in MT-mode."
-           << G4endl
-           << "Sorry! Solid: " << msolid->GetName();
-   G4Exception("G4VParameterisationPolycone::G4VParameterisationPolycone()",
-               "GeomDiv0001", FatalException, message);
-         #endif */
   auto msol = (G4Polycone*)(msolid);
   if (msolid->GetEntityType() == "G4ReflectedSolid")
   {

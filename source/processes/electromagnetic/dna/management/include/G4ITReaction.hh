@@ -181,12 +181,7 @@ class G4ITReactionSet
       fReactionPerTime.clear();
     }
 
-    static G4ITReactionSet* Instance()
-    {
-      if (fpInstance == nullptr) new G4ITReactionSet();
-
-      return fpInstance;
-    }
+    static G4ITReactionSet* Instance();
 
     //------------------------------------------------------------------------------------
 

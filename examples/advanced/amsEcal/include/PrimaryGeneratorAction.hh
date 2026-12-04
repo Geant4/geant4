@@ -27,11 +27,11 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef PrimaryGeneratorAction_h
-#define PrimaryGeneratorAction_h 1
+#ifndef PRIMARYGENERATORACTION_H
+#define PRIMARYGENERATORACTION_H
 
-#include "G4VUserPrimaryGeneratorAction.hh"
 #include "G4ParticleGun.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
 
 class DetectorConstruction;
@@ -42,25 +42,23 @@ class PrimaryGeneratorMessenger;
 class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
   public:
-    PrimaryGeneratorAction(DetectorConstruction*);    
-   ~PrimaryGeneratorAction();
+    PrimaryGeneratorAction(DetectorConstruction*);
+    ~PrimaryGeneratorAction();
 
   public:
     void SetDefaultKinematic();
-    void SetRndmBeam(G4double val) { beam = val;} 
+    void SetRndmBeam(G4double val) { beam = val; }
     void GeneratePrimaries(G4Event*);
-    G4ParticleGun* GetParticleGun() {return particleGun;};
-    
+    G4ParticleGun* GetParticleGun() { return particleGun; };
+
   private:
-    G4ParticleGun*         particleGun;
-    DetectorConstruction*  Detector;
-    G4double               beam;          //lateral beam extension
-    
-    PrimaryGeneratorMessenger* gunMessenger; 
+    G4ParticleGun* particleGun;
+    DetectorConstruction* Detector;
+    G4double beam;  // lateral beam extension
+
+    PrimaryGeneratorMessenger* gunMessenger;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-
-

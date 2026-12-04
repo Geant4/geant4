@@ -96,23 +96,28 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fWallMater) {
+  if (command == fWallMater)
+  {
     fDetector->SetWallMaterial(newValue);
   }
 
-  if (command == fWallThick) {
+  if (command == fWallThick)
+  {
     fDetector->SetWallThickness(fWallThick->GetNewDoubleValue(newValue));
   }
 
-  if (command == fCavMater) {
+  if (command == fCavMater)
+  {
     fDetector->SetCavityMaterial(newValue);
   }
 
-  if (command == fCavThick) {
+  if (command == fCavThick)
+  {
     fDetector->SetCavityThickness(fCavThick->GetNewDoubleValue(newValue));
   }
 
-  if (command == fCavRadius) {
+  if (command == fCavRadius)
+  {
     fDetector->SetCavityRadius(fCavRadius->GetNewDoubleValue(newValue));
   }
 }

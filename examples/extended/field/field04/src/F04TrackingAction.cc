@@ -44,10 +44,12 @@ void F04TrackingAction::PreUserTrackingAction(const G4Track* aTrack)
 
   fpTrackingManager->SetUserTrackInformation(trackInformation);
 
-  if (aTrack->GetMomentumDirection().z() > 0.0) {
+  if (aTrack->GetMomentumDirection().z() > 0.0)
+  {
     trackInformation->SetTrackStatusFlag(right);
   }
-  else {
+  else
+  {
     trackInformation->SetTrackStatusFlag(left);
   }
 }
@@ -61,7 +63,8 @@ void F04TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
   if (aTrack->GetDefinition() == G4MuonPlus::MuonPlusDefinition()
       || aTrack->GetDefinition() == G4PionPlus::PionPlusDefinition())
   {
-    if (trackInformation->GetTrackStatusFlag() == reverse) {
+    if (trackInformation->GetTrackStatusFlag() == reverse)
+    {
       //       G4RunManager::GetRunManager()->rndmSaveThisEvent();
     }
   }

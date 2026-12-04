@@ -1,13 +1,13 @@
 \page Examples_parameterisations Category "parameterisations"
 
- Examples in this directory demonstrate use of parameterisation libraries. 
+ Examples in this directory demonstrate use of parameterisation libraries.
  Currently, two examples are provided:
 
 \ref ExamplePar01
 
 This example demonstrates the use of parameterisation facilities.
 It was moved in extended examples from novice/N05 with removal of
-novice examples. 
+novice examples.
 
 \ref ExamplePar02
 
@@ -30,4 +30,3 @@ either ONNX Runtime, or LWTNN.
 \ref Examples_gflash
 
 Set of examples demonstrating the use of the GFLASH parameterisation library.
-

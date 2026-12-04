@@ -6,6 +6,13 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-19 Juan Miguel Carceller (expar04-V11-04-04)
+- Fix ONNX Runtime build warnings in CPU-only builds of Par04.
+
+## 2026-08-28 Ben Morgan (expar04-V11-04-03)
+- Bump keras from 3.13.2 to 3.15.0.
+  - Addresses security vulnerability tagged by GitHub's dependabot.
+
 ## 2026-06-19 Gabriele Cosmo (expar04-V11-04-02)
 - Bump keras from 3.12.1 to 3.13.2.
   - Addresses security vulnerability tagged by GitHub's dependabot.
@@ -73,7 +80,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   - Fixes [GitHub PR 60](https://github.com/Geant4/geant4/pull/60)
 
 ## 2022-11-08 D. Salamani (expar04-V11-00-05)
-- Add updated version of the training code (PEP 8 style guide, formatting with YAPF, 
+- Add updated version of the training code (PEP 8 style guide, formatting with YAPF,
 annotation with types, code upgrade to TF2.9, logic for GPU usage management)
 
 ## 2022-11-08 A. Zaborowska (expar04-V11-00-04)

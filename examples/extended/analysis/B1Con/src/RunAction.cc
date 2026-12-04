@@ -39,6 +39,8 @@
 #include "G4SystemOfUnits.hh"
 #include "G4UnitsTable.hh"
 
+#include <algorithm>
+
 namespace B1Con
 {
 
@@ -76,9 +78,10 @@ void RunAction::BeginOfRunAction(const G4Run*)
   G4AccumulableManager* accumulableManager = G4AccumulableManager::Instance();
   accumulableManager->Reset();
 
-  if (IsMaster()) {
+  if (IsMaster())
+  {
+    delete fDoseTally;
     fDoseTally = new G4ConvergenceTester("DOSE_TALLY");
-    // fDoseTally = new G4ConvergenceTester();
   }
 }
 
@@ -87,7 +90,12 @@ void RunAction::BeginOfRunAction(const G4Run*)
 void RunAction::EndOfRunAction(const G4Run* run)
 {
   G4int nofEvents = run->GetNumberOfEvent();
-  if (nofEvents == 0) return;
+  if (nofEvents == 0)
+  {
+    delete fDoseTally;
+    fDoseTally = nullptr;
+    return;
+  }
 
   // Merge accumulables
   G4AccumulableManager* accumulableManager = G4AccumulableManager::Instance();
@@ -116,7 +124,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
   const auto generatorAction = static_cast<const B1::PrimaryGeneratorAction*>(
     G4RunManager::GetRunManager()->GetUserPrimaryGeneratorAction());
   G4String runCondition;
-  if (generatorAction) {
+  if (generatorAction)
+  {
     const G4ParticleGun* particleGun = generatorAction->GetParticleGun();
     runCondition += particleGun->GetParticleDefinition()->GetParticleName();
     runCondition += " of ";
@@ -126,9 +135,14 @@ void RunAction::EndOfRunAction(const G4Run* run)
 
   // Print
   //
-  if (IsMaster()) {
-    for (auto edepPerEvent : fEdepPerEvent.GetVector()) {
-      G4double dosePerEvent = edepPerEvent / mass / gray;
+  if (IsMaster())
+  {
+    auto scores = fEdepPerEvent.GetVector();
+    std::sort(scores.begin(), scores.end(),
+              [](const auto& lhs, const auto& rhs) { return lhs.first < rhs.first; });
+    for (const auto& score : scores)
+    {
+      G4double dosePerEvent = score.second / mass / gray;
       fDoseTally->AddScore(dosePerEvent);
     }
 
@@ -139,7 +153,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
 
     G4cout << G4endl << "--------------------End of Global Run-----------------------";
   }
-  else {
+  else
+  {
     G4cout << G4endl << "--------------------End of Local Run------------------------";
   }
 
@@ -151,11 +166,11 @@ void RunAction::EndOfRunAction(const G4Run* run)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void RunAction::AddEdep(G4double edep)
+void RunAction::AddEdep(G4int eventId, G4double edep)
 {
   fEdep += edep;
   fEdep2 += edep * edep;
-  fEdepPerEvent.AddValue(edep);
+  fEdepPerEvent.AddValue({eventId, edep});
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

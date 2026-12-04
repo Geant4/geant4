@@ -18,7 +18,7 @@
 /process/em/AddPAIRegion all GasDetector pai
 #
 /testem/phys/setNbinsE  100
-/testem/phys/setMaxE    0.01  MeV  
+/testem/phys/setMaxE    0.01  MeV
 /testem/phys/setNbinsCl 150
 /testem/phys/setMaxCl   1500
 #
@@ -31,7 +31,7 @@
 #
 /run/particle/dumpCutValues
 #
-/testem/stepmax     3.75 mm
+/testem/stepMax     3.75 mm
 #
 /gun/particle proton
 #

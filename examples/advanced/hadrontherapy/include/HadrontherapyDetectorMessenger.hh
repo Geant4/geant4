@@ -26,11 +26,11 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyDetectorMessenger_h
-#define HadrontherapyDetectorMessenger_h 1
+#ifndef HADRONTHERAPYDETECTORMESSENGER_H
+#define HADRONTHERAPYDETECTORMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class HadrontherapyDetectorConstruction;
 class G4UIdirectory;
@@ -39,39 +39,28 @@ class G4UIcmdWithoutParameter;
 class G4UIcmdWithAString;
 class G4UIcmdWithABool;
 
-class HadrontherapyDetectorMessenger: public G4UImessenger
+class HadrontherapyDetectorMessenger : public G4UImessenger
 {
-public:
-    HadrontherapyDetectorMessenger(HadrontherapyDetectorConstruction* );
+  public:
+    HadrontherapyDetectorMessenger(HadrontherapyDetectorConstruction*);
     ~HadrontherapyDetectorMessenger();
-    
+
     void SetNewValue(G4UIcommand*, G4String);
-    
-private:
-    
+
+  private:
     // Pointer to the phantom/detector
     HadrontherapyDetectorConstruction* hadrontherapyDetector;
-    
-    G4UIdirectory *changeThePhantomDir,  *changeTheDetectorDir;
-    
-    G4UIcmdWithoutParameter   *updateCmd;
-    G4UIcmdWithAString        *changeThePhantomMaterialCmd;
-    G4UIcmdWith3VectorAndUnit *changeThePhantomSizeCmd,
-    *changeThePhantomPositionCmd,
-    *changeTheDetectorSizeCmd,
-    *changeTheDetectorToPhantomPositionCmd,
-    *changeTheDetectorVoxelCmd,
-    *VirtualLayerPosition;
-    
-    G4UIcmdWithABool *VirtualLayer;
+
+    G4UIdirectory *changeThePhantomDir, *changeTheDetectorDir;
+
+    G4UIcmdWithoutParameter* updateCmd;
+    G4UIcmdWithAString* changeThePhantomMaterialCmd;
+    G4UIcmdWith3VectorAndUnit *changeThePhantomSizeCmd, *changeThePhantomPositionCmd,
+      *changeTheDetectorSizeCmd, *changeTheDetectorToPhantomPositionCmd, *changeTheDetectorVoxelCmd,
+      *VirtualLayerPosition;
+
+    G4UIcmdWithABool* VirtualLayer;
     G4UIdirectory* changeTheSource;
-    
-    
 };
 
-
-
-
-
 #endif
-

@@ -36,8 +36,8 @@
 //
 //----------------------------------------------------------------------------
 //
-#ifndef HIJINGNeutronBuilder_h
-#define HIJINGNeutronBuilder_h 1
+#ifndef HIJINGNEUTRONBUILDER_H
+#define HIJINGNEUTRONBUILDER_H
 
 #include "G4HIJING_Model.hh"
 #include "G4HadronElasticProcess.hh"

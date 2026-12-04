@@ -1,8 +1,15 @@
 # Example doiPET History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-10-16 John Apostolakis (doiPET-V11-04-00)
+- doiPETRun::FindInteractingCrystal(): use multimap::lower_bound() instead of
+  find() to start at the first interaction of a block; fixes crash with recent
+  libc++. Also clear per-block vectors when a block's deposit is zero.
 
 ## 2023-11-15 I. Hrivnacova (doiPET-V11-01-01)
 - Updated vis.mac:
@@ -33,10 +40,10 @@ be used as a substitute for writing good git commit messages!
 16.10.2021 - S. Guatelli;doiPET-V10-07-02
            - Migration to the G4RunManagerFactory
            - Analysis now done with G4Analysis (no dependency towards external ROOT libraries)
-           - Link to reference data and analysis scripts provided to 
+           - Link to reference data and analysis scripts provided to
              let users compare simulatilesion results to reference data
-           - Some controls to prepare DOI-look-up table is added. 
-             If DOI look-up table is provided as a file, then it will use it. 
+           - Some controls to prepare DOI-look-up table is added.
+             If DOI look-up table is provided as a file, then it will use it.
              If look-up table is not provided, the program will prepare the look-up table
               based on the information provided by the user (number of crystals, etc).
            - In performing Anger Logic calculation, the interaction position is mapped to the center
@@ -65,5 +72,3 @@ be used as a substitute for writing good git commit messages!
 
 25.10.2018 - S. Guatelli;doiPET-V10-04-00
              PET example introduced for the first time
-
-

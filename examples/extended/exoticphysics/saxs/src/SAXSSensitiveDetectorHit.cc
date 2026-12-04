@@ -101,7 +101,8 @@ int SAXSSensitiveDetectorHit::operator==(const SAXSSensitiveDetectorHit&) const
 void SAXSSensitiveDetectorHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Circle circle(fPos);
     circle.SetScreenSize(2);
     circle.SetFillStyle(G4Circle::filled);

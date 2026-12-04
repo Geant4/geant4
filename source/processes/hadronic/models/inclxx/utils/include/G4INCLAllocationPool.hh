@@ -50,15 +50,43 @@
 #include <stack>
 #include <new>
 #include <cstddef>
+#include <memory>
+#include <vector>
+#include <utility>
 
 namespace G4INCL {
 
+  class AllocationPoolBase {
+    public:
+      virtual ~AllocationPoolBase() = default;
+  };
+
+  // Own all pools together so model owners can establish their teardown order.
+  class AllocationPoolRegistry {
+    public:
+      static AllocationPoolRegistry &getInstance() {
+        static G4ThreadLocal AllocationPoolRegistry theRegistry;
+        return theRegistry;
+      }
+
+      void registerPool(std::unique_ptr<AllocationPoolBase> pool) {
+        pools.push_back(std::move(pool));
+      }
+
+    private:
+      std::vector<std::unique_ptr<AllocationPoolBase>> pools;
+  };
+
   template<typename T>
-    class AllocationPool {
+    class AllocationPool : public AllocationPoolBase {
       public:
         static AllocationPool &getInstance() {
-          if(!theInstance)
-            theInstance = new AllocationPool<T>;
+          if(!theInstance) {
+            auto *pool = new AllocationPool<T>;
+            AllocationPoolRegistry::getInstance().registerPool(
+              std::unique_ptr<AllocationPoolBase>(pool));
+            theInstance = pool;
+          }
           return *theInstance;
         }
 
@@ -85,18 +113,18 @@ namespace G4INCL {
 
       protected:
         AllocationPool() {}
-        virtual ~AllocationPool() {
+        ~AllocationPool() override {
           clear();
         }
 
-        static G4ThreadLocal AllocationPool *theInstance;
+        static G4ThreadLocal AllocationPool<T> *theInstance;
 
         std::stack<T*> theStack;
 
     };
 
   template<typename T>
-    G4ThreadLocal AllocationPool<T> *AllocationPool<T>::theInstance = 0;
+    G4ThreadLocal AllocationPool<T> *AllocationPool<T>::theInstance = nullptr;
 
 }
 

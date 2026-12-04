@@ -38,8 +38,8 @@
 //                 17-11-2009 creation by L. Desorgher
 //
 //-------------------------------------------------------------
-#ifndef RMC01EventAction_h
-#define RMC01EventAction_h 1
+#ifndef RMC01EVENTACTION_H
+#define RMC01EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"

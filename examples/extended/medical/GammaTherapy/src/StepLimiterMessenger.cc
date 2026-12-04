@@ -56,7 +56,8 @@ StepLimiterMessenger::~StepLimiterMessenger()
 
 void StepLimiterMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fStepMaxCmd) {
+  if (command == fStepMaxCmd)
+  {
     fStepLimiter->SetMaxStep(fStepMaxCmd->GetNewDoubleValue(newValue));
   }
 }

@@ -35,33 +35,34 @@
 //
 // ************************************************************
 
-#ifndef GammaRayTelRunAction_h
-#define GammaRayTelRunAction_h 1
+#ifndef GAMMARAYTELRUNACTION_H
+#define GAMMARAYTELRUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
 
 class G4Run;
 
-class GammaRayTelRunAction: public G4UserRunAction {
-public:
-	explicit GammaRayTelRunAction();
+class GammaRayTelRunAction : public G4UserRunAction
+{
+  public:
+    explicit GammaRayTelRunAction();
 
-	~GammaRayTelRunAction() override;
+    ~GammaRayTelRunAction() override;
 
-	void BeginOfRunAction(const G4Run *run) override;
+    void BeginOfRunAction(const G4Run* run) override;
 
-	void EndOfRunAction(const G4Run *run) override;
+    void EndOfRunAction(const G4Run* run) override;
 
-	auto GetOutputFile() -> std::ofstream*;
+    auto GetOutputFile() -> std::ofstream*;
 
-private:
-	std::ofstream *outFile{nullptr};
+  private:
+    std::ofstream* outFile{nullptr};
 
-	G4String fileName{"NULL"};
+    G4String fileName{"NULL"};
 
-	G4int fRunID{-1};
+    G4int fRunID{-1};
 
-	void OpenFile();
+    void OpenFile();
 };
 #endif

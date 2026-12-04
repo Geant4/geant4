@@ -26,8 +26,8 @@
 /// \file DicomFilePET.hh
 /// \brief Definition of the DicomFilePET class
 
-#ifndef DicomFilePET__HH
-#define DicomFilePET__HH
+#ifndef DICOMFILEPET__HH
+#define DICOMFILEPET__HH
 
 #include "DicomVFileImage.hh"
 

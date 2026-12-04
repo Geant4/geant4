@@ -175,7 +175,8 @@ void DetectorConstruction::SetWorldMaterial(const G4String& materialChoice)
   // Search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial && pttoMaterial != fWorldMaterial) {
+  if (pttoMaterial && pttoMaterial != fWorldMaterial)
+  {
     fWorldMaterial = pttoMaterial;
     if (fLogicalWorld) fLogicalWorld->SetMaterial(pttoMaterial);
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -189,7 +190,8 @@ void DetectorConstruction::SetCytoMaterial(const G4String& materialChoice)
   // Search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial && pttoMaterial != fCytoMaterial) {
+  if (pttoMaterial && pttoMaterial != fCytoMaterial)
+  {
     fCytoMaterial = pttoMaterial;
     if (fLogicalCyto) fLogicalCyto->SetMaterial(pttoMaterial);
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -203,7 +205,8 @@ void DetectorConstruction::SetNuclMaterial(const G4String& materialChoice)
   // Search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial && pttoMaterial != fNuclMaterial) {
+  if (pttoMaterial && pttoMaterial != fNuclMaterial)
+  {
     fNuclMaterial = pttoMaterial;
     if (fLogicalNucl) fLogicalNucl->SetMaterial(pttoMaterial);
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();

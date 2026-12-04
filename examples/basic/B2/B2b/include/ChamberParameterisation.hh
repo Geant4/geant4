@@ -26,8 +26,8 @@
 /// \file ChamberParameterisation.hh
 /// \brief Definition of the B2b::ChamberParameterisation class
 
-#ifndef B2bChamberParameterisation_h
-#define B2bChamberParameterisation_h 1
+#ifndef B2BCHAMBERPARAMETERISATION_H
+#define B2BCHAMBERPARAMETERISATION_H
 
 #include "G4VPVParameterisation.hh"
 #include "globals.hh"

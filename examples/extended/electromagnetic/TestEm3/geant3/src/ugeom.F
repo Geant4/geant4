@@ -13,40 +13,40 @@
       DIMENSION AH2O(2),ZH2O(2),WH2O(2)
       DIMENSION AG10(4),ZG10(4),WG10(4)
       DIMENSION Asci(2),Zsci(2),Wsci(2)
-      DIMENSION ACsI(2),ZCsI(2),WCsI(2)                                                    
+      DIMENSION ACsI(2),ZCsI(2),WCsI(2)
 *
       CHARACTER*4  volnam
       CHARACTER*20 matnam
-*      
-* *** Air compound parameters          
+*
+* *** Air compound parameters
       DATA Aair/14.01, 16.00/
       DATA Zair/ 7.  ,  8.  /
       DATA Wair/ 0.7 ,  0.3 /
-*                                                                               
+*
 * *** CO2 compound parameters
       DATA ACO2/12.01, 16.00/
       DATA ZCO2/ 6.  ,  8.  /
       DATA WCO2/ 1.  ,  2.  /
-*                                                                               
+*
 * *** Water compound parameters
       DATA AH2O/ 1.01, 16.00/
       DATA ZH2O/ 1.  ,  8.  /
       DATA WH2O/ 2.  ,  1.  /
-*                                                                               
+*
 * *** G10 compound parameters
       DATA AG10/ 1.01, 12.00, 16.00, 28.00/
       DATA ZG10/ 1.  ,  6.  ,  8.  , 14.  /
-      DATA WG10/ 3.  ,  3.  ,  2.  ,  1.  /      
-*                                                                               
+      DATA WG10/ 3.  ,  3.  ,  2.  ,  1.  /
+*
 * *** Scintillator compound parameters
       DATA Asci/12.01,  1.01/
       DATA Zsci/ 6.  ,  1.  /
-      DATA Wsci/ 9.  , 10.  /                                                                               
-*                                                                               
+      DATA Wsci/ 9.  , 10.  /
+*
 * *** CsI compound parameters
       DATA ACsI/ 126.90, 132.90/
       DATA ZCsI/ 53.   , 55.   /
-      DATA WCsI/ 1.    , 1.    /     
+      DATA WCsI/ 1.    , 1.    /
 *
 * *** Defines USER perticular materials
       CALL GSMIXT( 1,'Air'      , Aair ,Zair, 1.29E-3, 2   , Wair)
@@ -64,39 +64,39 @@
       CALL GSMATE(13,'Copper   ', 63.55, 29., 8.96   , 1.43, 15.0, 0,0)
       CALL GSMIXT(14,'Scintilla', Asci ,Zsci, 1.032  ,-2   , Wsci)
       CALL GSMATE(15,'Gold     ',196.97, 79., 19.32  , 0.33,  9.6, 0,0)
-      CALL GSMIXT(16,'CsI      ', ACsI ,ZCsI, 4.534  ,-2   , WCsI)            
-* 
+      CALL GSMIXT(16,'CsI      ', ACsI ,ZCsI, 4.534  ,-2   , WCsI)
+*
 * *** overwrite the computed radlength of some mixture
       JMA = LQ(JMATE-14)
-      Q(JMA+9) = 42.549            
-*                                               
-*                                                                               
+      Q(JMA+9) = 42.549
+*
+*
 * *** Defines USER tracking media parameters
-      IFIELD = 0                                                             
+      IFIELD = 0
       IF (Field.GT.0.) IFIELD = 3
       FIELDM = 10*Field
-      TMAXFD = 10.0                                                             
+      TMAXFD = 10.0
       STEMAX = 1000.
       IF (stepmax.gt.0.) STEMAX = stepmax
-      DEEMAX = 0.20                                                            
-      EPSIL  = 0.001                                                           
-      STMIN  = 0.010                                                           
+      DEEMAX = 0.20
+      EPSIL  = 0.001
+      STMIN  = 0.010
 *
       do k=1,NbAbsor
         CALL GSTMED( k,'absorber',materAbs(k), 0 ,IFIELD,FIELDM,TMAXFD,
      *                 STEMAX,DEEMAX,EPSIL,STMIN, 0 , 0 )
       enddo
-* 
-* *** set specific bcute/dcute (if any)     
+*
+* *** set specific bcute/dcute (if any)
       do k=1,4*NbAbsor,4
          itm = prodcut(k) + 0.01
 	if(itm.ge.1) then
 	   call GSTPAR(itm,'BCUTE' ,prodcut(k+1))
-           call GSTPAR(itm,'BCUTM' ,prodcut(k+1))	   
+           call GSTPAR(itm,'BCUTM' ,prodcut(k+1))
 	   call GSTPAR(itm,'DCUTE' ,prodcut(k+2))
            call GSTPAR(itm,'DCUTM' ,prodcut(k+2))
 	   call GSTPAR(itm,'PPCUTM',prodcut(k+3))
-	endif   
+	endif
       enddo
 *
       nudef = NbAbsor+1
@@ -141,23 +141,23 @@
         xcenter = xfront + 0.5*thickAbs(k)
         CALL GSPOS (volnam,1,'layr',xcenter,0.,0.,0,'ONLY')
 	xfront = xfront + thickAbs(k)
-      enddo                                      
-*                                                                               
+      enddo
+*
 * *** Close geometry banks. (mandatory system routine)
       CALL GGCLOS
 *
 * *** print geometry
       PRINT 749
-      PRINT 751,NbLayer 
+      PRINT 751,NbLayer
       do k=1,NbAbsor
-        call GFMATE (materAbs(k),matnam,dua,duz,dud,dur,dui,udu,idu)      
+        call GFMATE (materAbs(k),matnam,dua,duz,dud,dur,dui,udu,idu)
         PRINT 752,matnam,thickAbs(k)
       enddo
-      PRINT 749                                                             
-*      
-  749 FORMAT(/ ,60(1H-),/)            
+      PRINT 749
+*
+  749 FORMAT(/ ,60(1H-),/)
   751 FORMAT(1X,'The calorimeter is ',I2,' layers of:')
-  752 FORMAT(5X,A10,': ',F8.4,' cm')     
+  752 FORMAT(5X,A10,': ',F8.4,' cm')
 *
 * *** dessin
       CALL GSATT ('*'   ,'SEEN',1)
@@ -174,4 +174,4 @@ CCC        CALL GDAXIS (PAXIS,PAXIS,PAXIS,SAXIS)
         CALL GDCLOS
       END DO
 *
-      END                                                                       
+      END

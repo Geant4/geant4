@@ -7,7 +7,7 @@
 
  This example demonstrates how to define a layered mass
 geometry in parallel world. In the mass (tracking) world,
-there are two boxes only. One is the world volume and the 
+there are two boxes only. One is the world volume and the
 other is a box in the world. They both are made of air.
 Thus, if tracks do not see materials (water and lead)
 defined in the parallel world, they rarely interact.
@@ -57,8 +57,8 @@ in Geant4.
  The macro file score.mac defines a scoring mesh which covers
 the "Phantom" and scores energy deposition. It shoots 1000
 primary particles (by default 10 GeV muon-). Though the mass
-world has only air, given tracks, both primary muons and 
-secondary particles see water and lead defined in the parallel 
+world has only air, given tracks, both primary muons and
+secondary particles see water and lead defined in the parallel
 world, you will see the energy deposition is not evenly
 distributed.
 
@@ -78,4 +78,3 @@ see a material name which a track sees for each step.
 By using RE04EventAction and RE04TrackingAction, you will
 see the similar information for all trajectories of one
 event.
-

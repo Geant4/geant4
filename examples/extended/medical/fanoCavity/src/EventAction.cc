@@ -47,7 +47,8 @@ EventAction::~EventAction() {}
 
 void EventAction::BeginOfEventAction(const G4Event* evt)
 {
-  if (!G4Threading::IsMultithreadedApplication()) {
+  if (!G4Threading::IsMultithreadedApplication())
+  {
     G4int evtNb = evt->GetEventID();
     G4int printProgress = G4RunManager::GetRunManager()->GetPrintProgress();
     // survey convergence

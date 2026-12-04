@@ -25,6 +25,7 @@
 //
 #include "G4NeutronPHPBuilder.hh"
 
+#include "G4HadronicParameters.hh"
 #include "G4ParticleDefinition.hh"
 #include "G4ParticleTable.hh"
 #include "G4ProcessManager.hh"
@@ -39,6 +40,7 @@ G4NeutronPHPBuilder::G4NeutronPHPBuilder()
   theHPFissionData = 0;
 
   theHPCapture = 0;
+  theHPNuDEX = 0;
   theHPCaptureData = 0;
 
   theHPInelastic = 0;
@@ -72,12 +74,23 @@ void G4NeutronPHPBuilder::Build(G4NeutronFissionProcess* aP)
 
 void G4NeutronPHPBuilder::Build(G4NeutronCaptureProcess* aP)
 {
-  if (theHPCapture == nullptr) theHPCapture = new G4NeutronRadCaptureHP;
-  theHPCapture->SetMinEnergy(theMin);
-  theHPCapture->SetMaxEnergy(theMax);
+  if (G4HadronicParameters::Instance()->EnableNUDEX())
+  {
+    if (theHPNuDEX == nullptr) theHPNuDEX = new G4NuDEXNeutronCaptureModel;
+    theHPNuDEX->SetMinEnergy(theMin);
+    theHPNuDEX->SetMaxEnergy(theMax);
+    aP->RegisterMe(theHPNuDEX);
+  }
+  else
+  {
+    if (theHPCapture == nullptr) theHPCapture = new G4NeutronRadCaptureHP;
+    theHPCapture->SetMinEnergy(theMin);
+    theHPCapture->SetMaxEnergy(theMax);
+    aP->RegisterMe(theHPCapture);
+  }
+
   if (theHPCaptureData == 0) theHPCaptureData = new G4NeutronHPCaptureData;
   aP->AddDataSet(theHPCaptureData);
-  aP->RegisterMe(theHPCapture);
 }
 
 void G4NeutronPHPBuilder::Build(G4HadronInelasticProcess* aP)

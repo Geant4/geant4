@@ -33,41 +33,38 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // SteppingActionMessenger header
 // --------------------------------------------------------------
 
-#ifndef DMXSteppingActionMessenger_h
-#define DMXSteppingActionMessenger_h 1
+#ifndef DMXSTEPPINGACTIONMESSENGER_H
+#define DMXSTEPPINGACTIONMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class DMXSteppingAction;
 class G4UIdirectory;
 class G4UIcmdWithAString;
 
-
-class DMXSteppingActionMessenger: public G4UImessenger {
-
+class DMXSteppingActionMessenger : public G4UImessenger
+{
   public:
     DMXSteppingActionMessenger(DMXSteppingAction*);
-   ~DMXSteppingActionMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
+    ~DMXSteppingActionMessenger();
+
+    void SetNewValue(G4UIcommand*, G4String);
 
   private:
-    DMXSteppingAction*  steppingAction;   
-  
-    G4UIcmdWithAString*   colourNeutronCmd;
-    G4UIcmdWithAString*   colourGammaCmd;
-    G4UIcmdWithAString*   colourOpticalCmd;
-    G4UIcmdWithAString*   colourChargedPlusCmd;
-    G4UIcmdWithAString*   colourChargedMinusCmd;
+    DMXSteppingAction* steppingAction;
 
+    G4UIcmdWithAString* colourNeutronCmd;
+    G4UIcmdWithAString* colourGammaCmd;
+    G4UIcmdWithAString* colourOpticalCmd;
+    G4UIcmdWithAString* colourChargedPlusCmd;
+    G4UIcmdWithAString* colourChargedMinusCmd;
 };
 
 #endif
-

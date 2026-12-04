@@ -35,8 +35,8 @@
 //
 //
 
-#ifndef CHEM5_PrimaryKiller_h
-#define CHEM5_PrimaryKiller_h 1
+#ifndef CHEM5_PRIMARYKILLER_H
+#define CHEM5_PRIMARYKILLER_H
 
 #include <G4THitsMap.hh>
 #include <G4UImessenger.hh>
@@ -89,6 +89,6 @@ class PrimaryKiller : public G4VPrimitiveScorer, public G4UImessenger
 
   public:
     void Initialize(G4HCofThisEvent*) override;
-    inline void Clear(){ fELoss = 0;}
+    inline void Clear() { fELoss = 0; }
 };
 #endif

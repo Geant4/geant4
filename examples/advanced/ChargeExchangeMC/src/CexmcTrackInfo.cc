@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
@@ -43,21 +43,13 @@
 
 #include "CexmcTrackInfo.hh"
 
+CexmcTrackInfo::CexmcTrackInfo(CexmcTrackType trackType_, G4int copyNumber_)
+  : trackType(trackType_), copyNumber(copyNumber_)
+{}
 
-CexmcTrackInfo::CexmcTrackInfo( CexmcTrackType  trackType_,
-                                G4int  copyNumber_ ) :
-    trackType( trackType_ ), copyNumber( copyNumber_ )
+void CexmcTrackInfo::Print(void) const {}
+
+G4int CexmcTrackInfo::GetTypeInfo(void) const
 {
+  return CexmcBasicTrackType;
 }
-
-
-void  CexmcTrackInfo::Print( void ) const
-{
-}
-
-
-G4int  CexmcTrackInfo::GetTypeInfo( void ) const
-{
-    return CexmcBasicTrackType;
-}
-

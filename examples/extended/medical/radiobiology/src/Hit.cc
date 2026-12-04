@@ -23,7 +23,8 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file Hit.cc
+//
+/// \file radiobiology/src/Hit.cc
 /// \brief Implementation of the RadioBio::Hit class
 
 #include "Hit.hh"
@@ -44,7 +45,9 @@ namespace RadioBio
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4ThreadLocal G4Allocator<Hit>* RadioBioHitAllocator = 0;
+G4ThreadLocal G4Allocator<Hit>* RadioBioHitAllocator = nullptr;
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 Hit::Hit() : G4VHit() {}
 
@@ -53,11 +56,14 @@ Hit::Hit() : G4VHit() {}
 Hit::Hit(const Hit& right) : G4VHit()
 {
   fTrackID = right.fTrackID;
+  fParentID = right.fParentID;
+  fVoxelEntry = right.fVoxelEntry;
   fParticleType = right.fParticleType;
   fEkinMean = right.fEkinMean;
   fDeltaE = right.fDeltaE;
   fEinit = right.fEinit;
   fTrackLength = right.fTrackLength;
+  fElectronEnergy = right.fElectronEnergy;
   fPhysicalVolume = right.fPhysicalVolume;
   fxIndex = right.fxIndex;
   fyIndex = right.fyIndex;
@@ -69,11 +75,14 @@ Hit::Hit(const Hit& right) : G4VHit()
 const Hit& Hit::operator=(const Hit& right)
 {
   fTrackID = right.fTrackID;
+  fParentID = right.fParentID;
+  fVoxelEntry = right.fVoxelEntry;
   fParticleType = right.fParticleType;
   fEkinMean = right.fEkinMean;
   fDeltaE = right.fDeltaE;
   fEinit = right.fEinit;
   fTrackLength = right.fTrackLength;
+  fElectronEnergy = right.fElectronEnergy;
   fPhysicalVolume = right.fPhysicalVolume;
   fxIndex = right.fxIndex;
   fyIndex = right.fyIndex;
@@ -105,12 +114,12 @@ void Hit::Print()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void Hit::SetVoxelIndexes(const G4TouchableHandle& TH)
+void Hit::SetVoxelIndexes(const G4TouchableHandle& touchable)
 {
   // Calculation of voxel number
-  fxIndex = TH->GetReplicaNumber(2);
-  fyIndex = TH->GetReplicaNumber(1);
-  fzIndex = TH->GetReplicaNumber();
+  fxIndex = touchable->GetReplicaNumber(2);
+  fyIndex = touchable->GetReplicaNumber(1);
+  fzIndex = touchable->GetReplicaNumber();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

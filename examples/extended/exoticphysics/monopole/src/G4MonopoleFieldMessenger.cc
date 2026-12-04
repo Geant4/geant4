@@ -65,7 +65,8 @@ G4MonopoleFieldMessenger::~G4MonopoleFieldMessenger()
 
 void G4MonopoleFieldMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fSetFieldCmd) {
+  if (command == fSetFieldCmd)
+  {
     fField->SetZMagFieldValue(fSetFieldCmd->GetNewDoubleValue(newValue));
   }
 }

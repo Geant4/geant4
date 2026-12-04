@@ -31,56 +31,10 @@
 #include "G4PVPlacement.hh"
 
 #include "G4AffineTransform.hh"
+#include "G4GeomTaskHelper.hh"
 #include "G4LogicalVolume.hh"
-#include "G4QuickRand.hh"
 #include "G4UnitsTable.hh"
 #include "G4VSolid.hh"
-#include "Randomize.hh"
-
-#include <memory>
-
-namespace
-{
-class ScopedOverlapRandomEngine
-{
-  public:
-
-    explicit ScopedOverlapRandomEngine(std::uint64_t seed)
-    {
-      if (seed == 0)
-      {
-        return;
-      }
-
-      fPrevious = G4Random::getTheEngine();
-      auto engineSeed = static_cast<long>(seed & 0x7fffffffU);
-      if (engineSeed == 0)
-      {
-        engineSeed = 1;
-      }
-      fEngine = std::make_unique<CLHEP::HepJamesRandom>(engineSeed);
-      G4Random::setTheEngine(fEngine.get());
-      auto quickSeed = static_cast<std::uint32_t>(seed);
-      G4QuickRand((quickSeed == 0) ? 1 : quickSeed);
-    }
-
-    ~ScopedOverlapRandomEngine()
-    {
-      if (fPrevious != nullptr)
-      {
-        G4Random::setTheEngine(fPrevious);
-      }
-    }
-
-    ScopedOverlapRandomEngine(const ScopedOverlapRandomEngine&) = delete;
-    ScopedOverlapRandomEngine& operator=(const ScopedOverlapRandomEngine&) = delete;
-
-  private:
-
-    std::unique_ptr<CLHEP::HepJamesRandom> fEngine;
-    CLHEP::HepRandomEngine* fPrevious = nullptr;
-};
-}  // namespace
 
 // ----------------------------------------------------------------------
 // Constructor
@@ -321,7 +275,7 @@ G4bool G4PVPlacement::ComputeOverlaps(G4int res, G4double tol, G4int maxErr, std
   }
   checked = true;
 
-  ScopedOverlapRandomEngine randomEngine(seed);
+  G4GeomTaskHelper::SeedQuickRand(seed);
   G4int trials = 0;
 
   // Check that random points are generated correctly

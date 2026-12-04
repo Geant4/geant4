@@ -96,7 +96,8 @@ void Run::RecordEvent(const G4Event* event)
 
   G4int nOftotal = fTotalLET->entries();
 
-  for (G4int i = 0; i < nOfMap; i++) {
+  for (G4int i = 0; i < nOfMap; i++)
+  {
     G4double* LET = (*evtLET)[i];
     if (!LET) continue;
     fTotalLET->add(nOftotal + i, *LET);
@@ -104,7 +105,8 @@ void Run::RecordEvent(const G4Event* event)
 
   std::map<G4int, G4double*>::iterator itr;
 
-  for (itr = evtMap->GetMap()->begin(); itr != evtMap->GetMap()->end(); itr++) {
+  for (itr = evtMap->GetMap()->begin(); itr != evtMap->GetMap()->end(); itr++)
+  {
     G4double edep = *(itr->second);
     fSumEne += edep;
   }
@@ -116,7 +118,8 @@ void Run::RecordEvent(const G4Event* event)
 
 void Run::Merge(const G4Run* aRun)
 {
-  if (aRun == this) {
+  if (aRun == this)
+  {
     return;
   }
 
@@ -125,7 +128,8 @@ void Run::Merge(const G4Run* aRun)
 
   G4int nOfMaster = fTotalLET->entries();
   G4int nOfLocal = localRun->fTotalLET->entries();
-  for (G4int i = 0; i < nOfLocal; i++) {
+  for (G4int i = 0; i < nOfLocal; i++)
+  {
     G4double* LET = (*localRun->fTotalLET)[i];
     if (!LET) continue;
     fTotalLET->add(nOfMaster + i, *LET);

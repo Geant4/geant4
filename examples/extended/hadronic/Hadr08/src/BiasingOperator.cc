@@ -47,7 +47,8 @@ void BiasingOperator::AddParticle(G4String particleName)
 {
   const G4ParticleDefinition* particle =
     G4ParticleTable::GetParticleTable()->FindParticle(particleName);
-  if (particle == 0) {
+  if (particle == 0)
+  {
     G4ExceptionDescription ed;
     ed << "Particle `" << particleName << "' not found !" << G4endl;
     G4Exception("BiasingOperator::AddParticle(...)", "BiasError", JustWarning, ed);
@@ -72,7 +73,8 @@ BiasingOperator::ProposeFinalStateBiasingOperation(const G4Track*,
   {
     return fBiasingOperation;
   }
-  else {
+  else
+  {
     return 0;
   }
 }

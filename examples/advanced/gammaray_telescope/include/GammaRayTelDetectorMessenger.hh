@@ -34,8 +34,8 @@
 //
 // ************************************************************
 
-#ifndef GammaRayTelDetectorMessenger_h
-#define GammaRayTelDetectorMessenger_h 1
+#ifndef GAMMARAYTELDETECTORMESSENGER_H
+#define GAMMARAYTELDETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -49,50 +49,51 @@ class G4UIcmdWithAnInteger;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithoutParameter;
 
-class GammaRayTelDetectorMessenger: public G4UImessenger {
-public:
-	explicit GammaRayTelDetectorMessenger(GammaRayTelDetectorConstruction*);
+class GammaRayTelDetectorMessenger : public G4UImessenger
+{
+  public:
+    explicit GammaRayTelDetectorMessenger(GammaRayTelDetectorConstruction*);
 
-	~GammaRayTelDetectorMessenger() override;
+    ~GammaRayTelDetectorMessenger() override;
 
-	void SetNewValue(G4UIcommand *command, G4String newValue) override;
+    void SetNewValue(G4UIcommand* command, G4String newValue) override;
 
-private:
-	GammaRayTelDetectorConstruction *detector;
+  private:
+    GammaRayTelDetectorConstruction* detector;
 
-	G4UIdirectory *directory;
+    G4UIdirectory* directory;
 
-	// Converter
+    // Converter
 
-	G4UIcmdWithAString *converterMaterialCmd;
-	G4UIcmdWithADoubleAndUnit *converterThicknessCmd;
+    G4UIcmdWithAString* converterMaterialCmd;
+    G4UIcmdWithADoubleAndUnit* converterThicknessCmd;
 
-	// Silicon Tile
+    // Silicon Tile
 
-	G4UIcmdWithADoubleAndUnit *siliconThicknessCmd;
-	G4UIcmdWithADoubleAndUnit *siliconTileXYCmd;
-	G4UIcmdWithAnInteger *numberOfSiTilesCmd;
-	G4UIcmdWithADoubleAndUnit *siliconPitchCmd;
+    G4UIcmdWithADoubleAndUnit* siliconThicknessCmd;
+    G4UIcmdWithADoubleAndUnit* siliconTileXYCmd;
+    G4UIcmdWithAnInteger* numberOfSiTilesCmd;
+    G4UIcmdWithADoubleAndUnit* siliconPitchCmd;
 
-	// Tracker (TKR)
+    // Tracker (TKR)
 
-	G4UIcmdWithAnInteger *numberOfTKRLayersCmd;
-	G4UIcmdWithADoubleAndUnit *layerDistanceCmd;
-	G4UIcmdWithADoubleAndUnit *viewsDistanceCmd;
+    G4UIcmdWithAnInteger* numberOfTKRLayersCmd;
+    G4UIcmdWithADoubleAndUnit* layerDistanceCmd;
+    G4UIcmdWithADoubleAndUnit* viewsDistanceCmd;
 
-	// Calorimeter (CAL)
+    // Calorimeter (CAL)
 
-	G4UIcmdWithADoubleAndUnit *calThicknessCmd;
-	G4UIcmdWithAnInteger *numberOfCALBarsCmd;
-	G4UIcmdWithAnInteger *numberOfCALLayersCmd;
+    G4UIcmdWithADoubleAndUnit* calThicknessCmd;
+    G4UIcmdWithAnInteger* numberOfCALBarsCmd;
+    G4UIcmdWithAnInteger* numberOfCALLayersCmd;
 
-	// Anticoincidence (ACD)
+    // Anticoincidence (ACD)
 
-	G4UIcmdWithADoubleAndUnit *acdThicknessCmd;
+    G4UIcmdWithADoubleAndUnit* acdThicknessCmd;
 
-	// Total
+    // Total
 
-	G4UIcmdWithADoubleAndUnit *magneticFieldCmd;
-	G4UIcmdWithoutParameter *updateCmd;
+    G4UIcmdWithADoubleAndUnit* magneticFieldCmd;
+    G4UIcmdWithoutParameter* updateCmd;
 };
 #endif

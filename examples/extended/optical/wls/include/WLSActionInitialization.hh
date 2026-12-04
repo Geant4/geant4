@@ -26,8 +26,8 @@
 /// \file WLSActionInitialization.hh
 /// \brief Definition of the WLSActionInitialization class
 
-#ifndef WLSActionInitialization_h
-#define WLSActionInitialization_h 1
+#ifndef WLSACTIONINITIALIZATION_H
+#define WLSACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

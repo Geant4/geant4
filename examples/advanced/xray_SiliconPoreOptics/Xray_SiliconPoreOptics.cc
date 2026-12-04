@@ -30,36 +30,34 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#include "G4Types.hh"
-
-#include "G4RunManagerFactory.hh"
-#include "G4UImanager.hh"
-#include "G4SteppingVerbose.hh"
-#include "Randomize.hh"
-#include "G4VisExecutive.hh"
-
+#include "XraySPOActionInitialization.hh"
 #include "XraySPODetectorConstruction.hh"
 #include "XraySPOPhysicsList.hh"
-#include "XraySPOActionInitialization.hh"
 
+#include "G4RunManagerFactory.hh"
+#include "G4SteppingVerbose.hh"
+#include "G4Types.hh"
 #include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4VisExecutive.hh"
+#include "Randomize.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-int main(int argc,char** argv) {
-
-  //detect interactive mode (if no arguments) and define UI session
+int main(int argc, char** argv)
+{
+  // detect interactive mode (if no arguments) and define UI session
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) ui = new G4UIExecutive(argc,argv);
+  if (argc == 1) ui = new G4UIExecutive(argc, argv);
 
-  //Creating run manager
+  // Creating run manager
   auto runManager = G4RunManagerFactory::CreateRunManager();
   runManager->SetNumberOfThreads(8);
 
-  //set mandatory initialization classes
+  // set mandatory initialization classes
   runManager->SetUserInitialization(new XraySPODetectorConstruction);
 
-  auto *phys = new XraySPOPhysicsList;
+  auto* phys = new XraySPOPhysicsList;
   runManager->SetUserInitialization(phys);
 
   runManager->SetUserInitialization(new XraySPOActionInitialization());
@@ -71,12 +69,12 @@ int main(int argc,char** argv) {
   // Get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if(!ui)
+  if (!ui)
   {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
-    UImanager->ApplyCommand(command+fileName);
+    UImanager->ApplyCommand(command + fileName);
   }
   else
   {
@@ -86,8 +84,7 @@ int main(int argc,char** argv) {
     delete ui;
   }
 
-
-  //job termination
+  // job termination
   delete visManager;
   delete runManager;
 

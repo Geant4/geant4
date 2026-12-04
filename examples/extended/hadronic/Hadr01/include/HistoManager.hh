@@ -47,8 +47,8 @@
 //----------------------------------------------------------------------------
 //
 
-#ifndef HistoManager_h
-#define HistoManager_h 1
+#ifndef HISTOMANAGER_H
+#define HISTOMANAGER_H
 
 #include "G4Element.hh"
 #include "G4Material.hh"

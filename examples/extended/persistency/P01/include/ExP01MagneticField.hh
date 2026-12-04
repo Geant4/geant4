@@ -32,8 +32,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef ExP01MagneticField_H
-#define ExP01MagneticField_H
+#ifndef EXP01MAGNETICFIELD_H
+#define EXP01MAGNETICFIELD_H
 
 #include "G4UniformMagField.hh"
 

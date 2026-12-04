@@ -27,8 +27,8 @@
 /// \file RunAction.hh
 /// \brief Definition of the RunAction class
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
@@ -42,15 +42,14 @@ class G4Run;
 
 class RunAction : public G4UserRunAction
 {
-public:
-
+  public:
     RunAction();
     ~RunAction() override = default;
 
     void BeginOfRunAction(const G4Run*) override;
     void EndOfRunAction(const G4Run*) override;
 
-private:
+  private:
     void WriteNtuple();
 };
 

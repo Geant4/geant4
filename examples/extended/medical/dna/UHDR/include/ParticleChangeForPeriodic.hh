@@ -47,8 +47,8 @@
  *
  *
  */
-#ifndef ParticleChangeForPeriodic_hh
-#define ParticleChangeForPeriodic_hh 1
+#ifndef PARTICLECHANGEFORPERIODIC_HH
+#define PARTICLECHANGEFORPERIODIC_HH
 
 #include "G4VParticleChange.hh"
 #include "globals.hh"

@@ -42,11 +42,11 @@
 #include "PrimaryGeneratorAction.hh"
 #include "Run.hh"
 
+#include "G4DNAChemistryManager.hh"
 #include "G4Run.hh"
 #include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4UnitsTable.hh"
-#include "G4DNAChemistryManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -88,7 +88,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
 
   // print
   //
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     G4cout << G4endl << "--------------------End of Global Run-----------------------" << G4endl
            << "  The run has " << nofEvents << " events " << G4endl;
 
@@ -99,7 +100,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
 
     masterScorer->OutputAndClear();
   }
-  else {
+  else
+  {
     G4cout << G4endl << "--------------------End of Local Run------------------------" << G4endl
            << "  The run has " << nofEvents << " events" << G4endl;
   }

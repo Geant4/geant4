@@ -82,17 +82,21 @@ NeuronLoadDataFile::NeuronLoadDataFile()
   fNeuronFileNameDATA = "NeuralNETWORK.dat";
 
   // Load/change SWC or DAT as "CommandLineParser" class
-  if ((commandLine = CommandLineParser::GetParser()->GetCommandIfActive("-swc"))) {
+  if ((commandLine = CommandLineParser::GetParser()->GetCommandIfActive("-swc")))
+  {
     fNeuronFileNameSWC = G4String(commandLine->GetOption());
   }
-  if ((commandLine = CommandLineParser::GetParser()->GetCommandIfActive("-network"))) {
+  if ((commandLine = CommandLineParser::GetParser()->GetCommandIfActive("-network")))
+  {
     auto ss = G4String(commandLine->GetOption());
-    if ("" != ss) {
+    if ("" != ss)
+    {
       fNeuronFileNameDATA = ss;
     }
     NeuralNetworkDATAfile(fNeuronFileNameDATA);
   }
-  else {
+  else
+  {
     SingleNeuronSWCfile(fNeuronFileNameSWC);
   }
 }
@@ -116,7 +120,8 @@ void NeuronLoadDataFile::SingleNeuronSWCfile(const G4String& filename)
   G4String sLine = "";
   std::ifstream infile;
   infile.open(filename.c_str());
-  if (!infile.is_open()) {
+  if (!infile.is_open())
+  {
     G4ExceptionDescription ed;
     ed << "Datafile " << filename << " is not opened!";
     G4Exception("NeuronLoadDataFile::SingleNeuronSWCfile()", "dna014", FatalException, ed,
@@ -126,9 +131,11 @@ void NeuronLoadDataFile::SingleNeuronSWCfile(const G4String& filename)
   G4int nrows, nlines;
   nrows = 0;
   nlines = 0;
-  for (;;) {
+  for (;;)
+  {
     getline(infile, sLine);
-    if (infile.eof()) {
+    if (infile.eof())
+    {
       break;
     }
     ++nrows;
@@ -189,12 +196,15 @@ void NeuronLoadDataFile::SingleNeuronSWCfile(const G4String& filename)
   G4ThreeVector base;
 
   // to read datafile containing numbers, alphabets and symbols..,
-  for (;;) {
+  for (;;)
+  {
     getline(infile, sLine);
-    if (infile.eof()) {
+    if (infile.eof())
+    {
       break;
     }
-    if ("#" == sLine.substr(0, 1)) {
+    if ("#" == sLine.substr(0, 1))
+    {
       continue;
     };
 
@@ -219,7 +229,8 @@ void NeuronLoadDataFile::SingleNeuronSWCfile(const G4String& filename)
 
     // =======================================================================
     // Soma compartments represented as Sphere or Ellipsoid solid
-    if (typeNcomp == 1) {
+    if (typeNcomp == 1)
+    {
       //  Sphere volume and surface area
       G4double VolSomacomp = Piconst * pow(radius * um, 3);
       TotVolSoma = TotVolSoma + VolSomacomp;
@@ -230,7 +241,8 @@ void NeuronLoadDataFile::SingleNeuronSWCfile(const G4String& filename)
       G4ThreeVector vSoma(x, y, z);
       fPosSomacomp[fnbSomacomp] = vSoma;
       fRadSomacomp[fnbSomacomp] = radius;
-      if (0 == fnbSomacomp) {
+      if (0 == fnbSomacomp)
+      {
         base = G4ThreeVector(fRadSomacomp[0], fRadSomacomp[0], fRadSomacomp[0]);
       }
       ++fnbSomacomp;
@@ -238,7 +250,8 @@ void NeuronLoadDataFile::SingleNeuronSWCfile(const G4String& filename)
 
     // =======================================================================
     // Apical and basal dendritic compartments represented as cylinderical solid
-    if (typeNcomp == 3 || typeNcomp == 4) {
+    if (typeNcomp == 3 || typeNcomp == 4)
+    {
       G4ThreeVector vDend(x, y, z);
       // Position and Radius of compartments
       PosDendcomp[fnbDendritecomp] = vDend;
@@ -249,10 +262,12 @@ void NeuronLoadDataFile::SingleNeuronSWCfile(const G4String& filename)
       // delta of position A and position B of cylinder
       G4ThreeVector dend;
       // primary dendritic branch should be connect with Soma
-      if (0 == fnbDendritecomp) {
+      if (0 == fnbDendritecomp)
+      {
         dend = PosDendcomp[fnbDendritecomp] - fPosSomacomp[0] - base;
       }
-      else {
+      else
+      {
         dend = PosDendcomp[fnbDendritecomp] - PosDendcomp[fnbDendritecomp - 1];
       }
       // Height of compartment
@@ -288,7 +303,8 @@ void NeuronLoadDataFile::SingleNeuronSWCfile(const G4String& filename)
 
     // =======================================================================
     // Axon compartments represented as cylinderical solid
-    if (typeNcomp == 2 || typeNcomp == 7) {
+    if (typeNcomp == 2 || typeNcomp == 7)
+    {
       G4ThreeVector vAxon(x, y, z);
       // Position and Radius of compartments
       PosAxoncomp[fnbAxoncomp] = vAxon;
@@ -299,10 +315,12 @@ void NeuronLoadDataFile::SingleNeuronSWCfile(const G4String& filename)
       // delta of position A and position B of cylinder
       G4ThreeVector Axon;
       // primary axon point should be connect with Soma
-      if (0 == fnbAxoncomp) {
+      if (0 == fnbAxoncomp)
+      {
         Axon = PosAxoncomp[fnbAxoncomp] - fPosSomacomp[0] - base;
       }
-      else {
+      else
+      {
         Axon = PosAxoncomp[fnbAxoncomp] - PosAxoncomp[fnbAxoncomp - 1];
       }
       G4double lengthAxoncomp = Axon.mag();
@@ -336,7 +354,8 @@ void NeuronLoadDataFile::SingleNeuronSWCfile(const G4String& filename)
     }
     // =======================================================================
     // checking additional types
-    if (typeNcomp != 1 && typeNcomp != 2 && typeNcomp != 3 && typeNcomp != 4) {
+    if (typeNcomp != 1 && typeNcomp != 2 && typeNcomp != 3 && typeNcomp != 4)
+    {
       G4cout << " Additional types:-->  " << typeNcomp << G4endl;
     }
 
@@ -344,7 +363,8 @@ void NeuronLoadDataFile::SingleNeuronSWCfile(const G4String& filename)
     // including stubby, mushroom, thin, long thin, filopodia and
     // branched with heads and necks!
 
-    if (typeNcomp == 5) {
+    if (typeNcomp == 5)
+    {
       //  Sphere volume and surface area
       G4double VolSpinecomp = Piconst * pow(radius * um, 3.);
       TotVolSpine = TotVolSpine + VolSpinecomp;
@@ -405,7 +425,8 @@ void NeuronLoadDataFile::NeuralNetworkDATAfile(const G4String& filename)
   G4String sLine = "";
   std::ifstream infile;
   infile.open(filename.c_str());
-  if (!infile.is_open()) {
+  if (!infile.is_open())
+  {
     G4ExceptionDescription ed;
     ed << "Datafile " << filename << " is not opened!";
     G4Exception("NeuronLoadDataFile::NeuralNetworkDATAfile()", "dna014", FatalException, ed,
@@ -432,13 +453,16 @@ void NeuronLoadDataFile::NeuralNetworkDATAfile(const G4String& filename)
   G4double density = 1.0 * (g / cm3);  // water medium
   G4double Piconst = (4.0 / 3.0) * pi;
 
-  for (;;) {
+  for (;;)
+  {
     getline(infile, sLine);
-    if (infile.eof()) {
+    if (infile.eof())
+    {
       break;
     }
     std::istringstream form(sLine);
-    if (nlines == 0) {
+    if (nlines == 0)
+    {
       // to read total number of compartments
       form >> fnbNeuroncomp >> nbSoma >> nbDendrite;
       fMassSomacomp.resize(nbSoma, 0);
@@ -454,7 +478,8 @@ void NeuronLoadDataFile::NeuralNetworkDATAfile(const G4String& filename)
     }
     // =======================================================================
     // Soma compartments represented as Sphere or Ellipsoid solid
-    if (nlines > 0 && nlines <= nbSoma) {
+    if (nlines > 0 && nlines <= nbSoma)
+    {
       form >> typeNcomp >> x1 >> y1 >> z1 >> radius;
       if (typeNcomp != 1) break;
       // max diameter of compartments
@@ -474,7 +499,8 @@ void NeuronLoadDataFile::NeuralNetworkDATAfile(const G4String& filename)
     }
     // =======================================================================
     // Apical and basal dendritic compartments represented as cylinderical solid
-    if (nlines > nbSoma && nlines <= fnbNeuroncomp) {
+    if (nlines > nbSoma && nlines <= fnbNeuroncomp)
+    {
       form >> typeNcomp >> x1 >> y1 >> z1 >> x2 >> y2 >> z2 >> radius >> height;
       if (typeNcomp != 3) break;  // || typeNcomp != 4
 
@@ -565,12 +591,14 @@ void NeuronLoadDataFile::ComputeTransformation(const G4int copyNo, G4VPhysicalVo
   G4RotationMatrix rotmNeuron = G4RotationMatrix(fRotNeuroncomp[copyNo]);
   G4double cosX = std::sqrt(rotmNeuron.xx() * rotmNeuron.xx() + rotmNeuron.yx() * rotmNeuron.yx());
   G4double euX, euY, euZ;
-  if (cosX > 16 * FLT_EPSILON) {
+  if (cosX > 16 * FLT_EPSILON)
+  {
     euX = std::atan2(rotmNeuron.zy(), rotmNeuron.zz());
     euY = std::atan2(-rotmNeuron.zx(), cosX);
     euZ = std::atan2(rotmNeuron.yx(), rotmNeuron.xx());
   }
-  else {
+  else
+  {
     euX = std::atan2(-rotmNeuron.yz(), rotmNeuron.yy());
     euY = std::atan2(-rotmNeuron.zx(), cosX);
     euZ = 0.;

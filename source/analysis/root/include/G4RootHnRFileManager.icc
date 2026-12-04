@@ -29,9 +29,9 @@
 #include "G4AnalysisUtilities.hh"
 #include "G4RootRFileDef.hh"
 
-#include "tools/rroot/file"
-#include "tools/rroot/rall"
-#include "tools/rroot/streamers"
+#include "tools/rroot/file.hh"
+#include "tools/rroot/rall.hh"
+#include "tools/rroot/streamers.hh"
 
 //_____________________________________________________________________________
 template<typename HT>

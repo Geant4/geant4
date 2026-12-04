@@ -38,42 +38,26 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDLINLOGINTERPOLATION_HH
-#define G4RDLINLOGINTERPOLATION_HH 1
+#define G4RDLINLOGINTERPOLATION_HH
 
-#include "globals.hh"
-#include "G4RDVDataSetAlgorithm.hh"
 #include "G4DataVector.hh"
+#include "G4RDVDataSetAlgorithm.hh"
+#include "globals.hh"
 
-class G4RDLinLogInterpolation : public G4RDVDataSetAlgorithm {
- 
-public:
+class G4RDLinLogInterpolation : public G4RDVDataSetAlgorithm
+{
+  public:
+    G4RDLinLogInterpolation();
 
-  G4RDLinLogInterpolation();
+    ~G4RDLinLogInterpolation();
 
-  ~G4RDLinLogInterpolation();
- 
-  G4double Calculate(G4double point, G4int bin, 
-		     const G4DataVector& energies, 
-		     const G4DataVector& data) const;
+    G4double Calculate(G4double point, G4int bin, const G4DataVector& energies,
+                       const G4DataVector& data) const;
 
-  virtual G4RDVDataSetAlgorithm* Clone() const { return new G4RDLinLogInterpolation; }
+    virtual G4RDVDataSetAlgorithm* Clone() const { return new G4RDLinLogInterpolation; }
 
-private:
-
-  
-  // Hide copy constructor and assignment operator
-
+  private:
+    // Hide copy constructor and assignment operator
 };
- 
+
 #endif
- 
-
-
-
-
-
-
-
-
-
-

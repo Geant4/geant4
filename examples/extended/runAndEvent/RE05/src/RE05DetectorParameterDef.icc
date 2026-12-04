@@ -24,56 +24,55 @@
 // ********************************************************************
 //
 
-  fExpHall_x = 600.*cm;
-  fExpHall_y = 600.*cm;
-  fExpHall_z = 600.*cm;
+fExpHall_x = 600. * cm;
+fExpHall_y = 600. * cm;
+fExpHall_z = 600. * cm;
 
-  fTrkTubs_rmax =  50.*cm;
-  fTrkTubs_rmin =  20.*cm;
-  fTrkTubs_dz   = 100.*cm;
-  fTrkTubs_sphi =   0.*deg;
-  fTrkTubs_dphi = 360.*deg;
+fTrkTubs_rmax = 50. * cm;
+fTrkTubs_rmin = 20. * cm;
+fTrkTubs_dz = 100. * cm;
+fTrkTubs_sphi = 0. * deg;
+fTrkTubs_dphi = 360. * deg;
 
-  fNotrkLayers = 5;
-  fTracker_radius[0] = 25.*cm;
-  fTracker_radius[1] = 30.*cm;
-  fTracker_radius[2] = 35.*cm;
-  fTracker_radius[3] = 40.*cm;
-  fTracker_radius[4] = 45.*cm;
+fNotrkLayers = 5;
+fTracker_radius[0] = 25. * cm;
+fTracker_radius[1] = 30. * cm;
+fTracker_radius[2] = 35. * cm;
+fTracker_radius[3] = 40. * cm;
+fTracker_radius[4] = 45. * cm;
 
-  fTracker_thick     =  0.5*cm;
-  for(int il=0;il<5;il++)
-  {
-    fTracker_length[il] = fTracker_radius[il];
-  }
+fTracker_thick = 0.5 * cm;
+for (int il = 0; il < 5; il++)
+{
+  fTracker_length[il] = fTracker_radius[il];
+}
 
-  fCaloTubs_rmax = 300.*cm;
-  fCaloTubs_rmin =  50.*cm;
-  fCaloTubs_dz   = 200.*cm;
-  fCaloTubs_sphi =   0.*deg;
-  fCaloTubs_dphi = 360.*deg;
+fCaloTubs_rmax = 300. * cm;
+fCaloTubs_rmin = 50. * cm;
+fCaloTubs_dz = 200. * cm;
+fCaloTubs_sphi = 0. * deg;
+fCaloTubs_dphi = 360. * deg;
 
-  fAbsorber_thick = 3.*cm;
-  fScinti_thick = 2.*cm;
-  fNocaloLayers = int((fCaloTubs_rmax-fCaloTubs_rmin)/(fAbsorber_thick+fScinti_thick));
+fAbsorber_thick = 3. * cm;
+fScinti_thick = 2. * cm;
+fNocaloLayers = int((fCaloTubs_rmax - fCaloTubs_rmin) / (fAbsorber_thick + fScinti_thick));
 
-  fSegmentsinPhi = 48;
-  fCaloCell_rmax = fCaloTubs_rmax;
-  fCaloCell_rmin = fCaloTubs_rmin;
-  fCaloCell_dz   = fCaloTubs_dz;
-  fCaloCell_sphi = fCaloTubs_sphi;
-  fCaloCell_dphi = fCaloTubs_dphi/fSegmentsinPhi;
+fSegmentsinPhi = 48;
+fCaloCell_rmax = fCaloTubs_rmax;
+fCaloCell_rmin = fCaloTubs_rmin;
+fCaloCell_dz = fCaloTubs_dz;
+fCaloCell_sphi = fCaloTubs_sphi;
+fCaloCell_dphi = fCaloTubs_dphi / fSegmentsinPhi;
 
-  fSegmentsinZ = 20;
-  fCaloRing_rmax = fCaloCell_rmax;
-  fCaloRing_rmin = fCaloCell_rmin;
-  fCaloRing_dz   = fCaloCell_dz/fSegmentsinZ ;
-  fCaloRing_sphi = fCaloCell_sphi;
-  fCaloRing_dphi = fCaloCell_dphi;
+fSegmentsinZ = 20;
+fCaloRing_rmax = fCaloCell_rmax;
+fCaloRing_rmin = fCaloCell_rmin;
+fCaloRing_dz = fCaloCell_dz / fSegmentsinZ;
+fCaloRing_sphi = fCaloCell_sphi;
+fCaloRing_dphi = fCaloCell_dphi;
 
-  fNomucounter = 4;
-  fMuBox_radius = 350.*cm;
-  fMuBox_width  = fMuBox_radius - 5.*cm;
-  fMuBox_thick  = 1.*cm;
-  fMuBox_length = fExpHall_z - 10.*cm;
-
+fNomucounter = 4;
+fMuBox_radius = 350. * cm;
+fMuBox_width = fMuBox_radius - 5. * cm;
+fMuBox_thick = 1. * cm;
+fMuBox_length = fExpHall_z - 10. * cm;

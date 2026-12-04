@@ -25,59 +25,52 @@
 //
 // Previous authors: G. Guerrieri, S. Guatelli and M. G. Pia, INFN Genova, Italy
 // Authors (since 2007): S. Guatelli, University of Wollongong, Australia
-// 
+//
 //
 //
 #include "G4MIRDSpleen.hh"
 
-#include "globals.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4SDManager.hh"
-#include "G4VisAttributes.hh"
-#include "G4ThreeVector.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4RotationMatrix.hh"
-#include "G4Material.hh"
-#include "G4LogicalVolume.hh"
-#include "G4HumanPhantomMaterial.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4PVPlacement.hh"
 #include "G4Ellipsoid.hh"
 #include "G4HumanPhantomColour.hh"
+#include "G4HumanPhantomMaterial.hh"
+#include "G4LogicalVolume.hh"
+#include "G4Material.hh"
+#include "G4PVPlacement.hh"
+#include "G4RotationMatrix.hh"
+#include "G4SDManager.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "G4VPhysicalVolume.hh"
+#include "G4VisAttributes.hh"
+#include "globals.hh"
 
-G4VPhysicalVolume* G4MIRDSpleen::Construct(const G4String& volumeName,G4VPhysicalVolume* mother,
-					   const G4String& colourName, G4bool wireFrame, G4bool)
+G4VPhysicalVolume* G4MIRDSpleen::Construct(const G4String& volumeName, G4VPhysicalVolume* mother,
+                                           const G4String& colourName, G4bool wireFrame, G4bool)
 {
-  G4cout<<"Construct "<<volumeName<<" with mother volume "<<mother->GetName()<<G4endl;
+  G4cout << "Construct " << volumeName << " with mother volume " << mother->GetName() << G4endl;
 
   auto* material = new G4HumanPhantomMaterial();
-  auto* soft = material -> GetMaterial("soft_tissue");
+  auto* soft = material->GetMaterial("soft_tissue");
   delete material;
 
-  G4double ax= 3.5 *cm;
-  G4double by= 2. *cm;
-  G4double cz= 6. * cm; 
+  G4double ax = 3.5 * cm;
+  G4double by = 2. * cm;
+  G4double cz = 6. * cm;
 
   auto* spleen = new G4Ellipsoid("spleen", ax, by, cz);
 
+  auto* logicSpleen =
+    new G4LogicalVolume(spleen, soft, "logical" + volumeName, nullptr, nullptr, nullptr);
 
-  auto* logicSpleen = new G4LogicalVolume(spleen, soft,
-						     "logical" + volumeName,
-						     nullptr, nullptr, nullptr);
-  
   // Define rotation and position here!
-  G4VPhysicalVolume* physSpleen = new G4PVPlacement(nullptr,
-						    G4ThreeVector(11. *cm, 3. *cm, 2.*cm), // ztrans = half trunk lenght - z0
-						    "physicalSpleen",
-						    logicSpleen,
-						    mother,
-						    false,
-						    0, true);
+  G4VPhysicalVolume* physSpleen = new G4PVPlacement(
+    nullptr, G4ThreeVector(11. * cm, 3. * cm, 2. * cm),  // ztrans = half trunk lenght - z0
+    "physicalSpleen", logicSpleen, mother, false, 0, true);
 
   // Visualization Attributes
   // G4VisAttributes* SpleenVisAtt = new G4VisAttributes(G4Colour(0.41,0.41,0.41));
   auto* colourPointer = new G4HumanPhantomColour();
-  G4Colour colour = colourPointer -> GetColour(colourName);
+  G4Colour colour = colourPointer->GetColour(colourName);
   auto* SpleenVisAtt = new G4VisAttributes(colour);
   SpleenVisAtt->SetForceSolid(wireFrame);
   logicSpleen->SetVisAttributes(SpleenVisAtt);
@@ -86,19 +79,19 @@ G4VPhysicalVolume* G4MIRDSpleen::Construct(const G4String& volumeName,G4VPhysica
 
   // Testing Spleen Volume
   G4double SpleenVol = logicSpleen->GetSolid()->GetCubicVolume();
-  G4cout << "Volume of Spleen = " << SpleenVol/cm3 << " cm^3" << G4endl;
-  
+  G4cout << "Volume of Spleen = " << SpleenVol / cm3 << " cm^3" << G4endl;
+
   // Testing Spleen Material
   G4String SpleenMat = logicSpleen->GetMaterial()->GetName();
   G4cout << "Material of Spleen = " << SpleenMat << G4endl;
-  
+
   // Testing Density
   G4double SpleenDensity = logicSpleen->GetMaterial()->GetDensity();
-  G4cout << "Density of Material = " << SpleenDensity*cm3/g << " g/cm^3" << G4endl;
+  G4cout << "Density of Material = " << SpleenDensity * cm3 / g << " g/cm^3" << G4endl;
 
   // Testing Mass
   G4double SpleenMass = (SpleenVol)*SpleenDensity;
-  G4cout << "Mass of Spleen = " << SpleenMass/gram << " g" << G4endl;
- 
+  G4cout << "Mass of Spleen = " << SpleenMass / gram << " g" << G4endl;
+
   return physSpleen;
 }

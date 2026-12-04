@@ -5,6 +5,16 @@ which **must** added in reverse chronological order (newest at the top).
 It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
+## 2026-10-26 G. Milluzzo (exp_microdosimetry-V11-04-01)
+- Detector construction: added new geometry with array/matrix of silicon microdosimeters
+- Sensitive detector: when the Silicon array is selected, each detector is an independent sensitive detector with energy deposited scored (copyNo used for identification)
+- Detector messenger: added macro commands to set size, distance and number of detector for Silicon array configuration
+- Water phantom set as default configuration in the macro file
+
+## 2026-09-02 J. Apostolakis (exp_microdosimetry-V11-04-00)
+- Detector construction: enlarged vacuum world to enclose 0.2 m GPS sphere.
+  (Also allows position of primary particles to be contained in world volume.)
+
 ## 2025-11-03 G. Milluzzo (exp_microdosimetry-V11-03-00)
 - Added the mini tissue equivalent proportional counter (mini TEPC) in Detector Construction
 - Added a new macro implementing a parallel monoenergetic 100 MeV proton beam
@@ -28,7 +38,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2022-11-16 F. Romano, J.Magini, G.Parisi, G. Milluzzo (radioprotection-V11-00-02)
 -  Updating the READMEfile.
-   
+
 ## 2022-11-09 Francesco Romano (radioprotection-V11-00-01)
 -  Added the diamondTelescope detector. Messengers modified accordingly.
    Added python scripts to analyze the spectra files and calculate microdosimetric
@@ -41,8 +51,8 @@ It must **not** be used as a substitute for writing good git commit messages!
 28.10.2021,  S.Guatelli tag radioprotection-V10-07-04
              Added the Bridge silicon microdosimeter and a
              macro to perform microdosimetric calculations.
-             The ROOT macros run with ROOT version 6. 
-             
+             The ROOT macros run with ROOT version 6.
+
 07.10.2021,  I. Hrivnacova tag radioprotection-V10-07-03
              Migration to new G4AnalysisManager.hh header.
 
@@ -233,4 +243,3 @@ external files
 
 01.2004 - S.Guatelli
           First implementation
-

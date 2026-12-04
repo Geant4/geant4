@@ -62,7 +62,8 @@ Par01EnergySpot::~Par01EnergySpot()
 void Par01EnergySpot::Draw(G4Colour* color)
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Polyline polyline;
     G4Colour colour(1., .5, .5);
     if (color != nullptr) colour = *color;

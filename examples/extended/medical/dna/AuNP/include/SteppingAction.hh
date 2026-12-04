@@ -26,8 +26,8 @@
 /// \file SteppingAction.hh
 /// \brief Definition of the SteppingAction class
 
-#ifndef SteppingAction_h
-#define SteppingAction_h 1
+#ifndef STEPPINGACTION_H
+#define STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"
@@ -36,16 +36,18 @@ class DetectorConstruction;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class SteppingAction final : public G4UserSteppingAction {
-public:
-  SteppingAction();
-  ~SteppingAction() override = default;
-  void UserSteppingAction(const G4Step *) override;
-private:
-  const DetectorConstruction *fpDetector = nullptr;
-  G4double fRNP = 0;
-  G4double fRAbs = 0;
-  G4double fTrackCut = 0;
+class SteppingAction final : public G4UserSteppingAction
+{
+  public:
+    SteppingAction();
+    ~SteppingAction() override = default;
+    void UserSteppingAction(const G4Step*) override;
+
+  private:
+    const DetectorConstruction* fpDetector = nullptr;
+    G4double fRNP = 0;
+    G4double fRAbs = 0;
+    G4double fTrackCut = 0;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -38,75 +38,78 @@
 /// \brief defines a classified DNA damage
 class ClassifiedDamage
 {
-public:
+  public:
+    // DNA Classified Damage type
+    //   Defines the type of damage ollowing SDD formalism
+    enum ClassifiedDamageType
+    {
+      fNA = -1,
+      fSSB = 0,
+      fDSB = 1
+    };
 
-// DNA Classified Damage type
-//   Defines the type of damage ollowing SDD formalism 
-  enum ClassifiedDamageType{
-    fNA = -1,
-    fSSB = 0,
-    fDSB = 1
-  };
+    /// \brief constructor
+    ClassifiedDamage();
+    /// \brief destructor
+    ~ClassifiedDamage() = default;
 
-  /// \brief constructor
-  ClassifiedDamage();
-  /// \brief destructor
-  ~ClassifiedDamage() = default;
+    // Compute the type of classified damage i.e. SSB or DSB
+    void ComputeType();
+    ClassifiedDamageType GetClassifiedDamageType() const { return fType; };
 
-  // Compute the type of classified damage i.e. SSB or DSB
-  void ComputeType();
-  ClassifiedDamageType GetClassifiedDamageType() const {return fType;};
+    const int GetNumDamage() const { return fDamage.size(); };
+    // Add a damage to the lst of damage
+    void AddDamage(Damage);
 
-  const int GetNumDamage() const {return fDamage.size();};
-  // Add a damage to the lst of damage
-  void AddDamage(Damage);
+    // Compute the position in terms of bp of the classified damage
+    void ComputeBp();
+    unsigned long int GetBpBegin() const { return fBp_begin; };
+    unsigned long int GetBpEnd() const { return fBp_end; };
+    unsigned long int GetBpBarycenter() const { return fBp_barycenter; };
 
-  // Compute the position in terms of bp of the classified damage
-  void ComputeBp();
-  unsigned long int GetBpBegin() const{return fBp_begin;};
-  unsigned long int GetBpEnd() const{return fBp_end;};
-  unsigned long int GetBpBarycenter() const{return fBp_barycenter;};
+    // TODO
+    // Compute the coordinates of the classified damage
+    void ComputePosition();
+    /*
+    Point GetPosBegin(){return fPos_begin;};
+    Point GetPosEnd(){return fPos_end;};
+    Point GetPosBarycenter(){return fPos_barycenter;};
+    */
 
-  // TODO
-  // Compute the coordinates of the classified damage
-  void ComputePosition();
-  /*
-  Point GetPosBegin(){return fPos_begin;};
-  Point GetPosEnd(){return fPos_end;};
-  Point GetPosBarycenter(){return fPos_barycenter;};
-  */
+    // Compute the complexity of the classified damage
+    void ComputeComplexity();
+    int GetComplexity() const { return fComplexity; };
 
-  // Compute the complexity of the classified damage
-  void ComputeComplexity();
-  int GetComplexity() const{return fComplexity;};
+    // Reset the classified damage
+    void Reset();
 
-  // Reset the classified damage
-  void Reset();
+    // Tell if base damages have to be taken into account
+    void SetIncludeBase(bool pVal) { fIncludeBase = pVal; };
+    bool GetIncludeBase() const { return fIncludeBase; };
 
-  // Tell if base damages have to be taken into account
-  void SetIncludeBase(bool pVal) {fIncludeBase =  pVal;};
-  bool GetIncludeBase() const {return fIncludeBase;};
+    // Le Tuan Anh:
+    bool GetIsThereDirectComponentContribution() const
+    {
+      return fIsThereDirectContribution;
+    }  // Return true if there is at least 1 direct SB in this cluster
+    bool GetIsThereIndirectComponentContribution() const
+    {
+      return fIsThereIndirectContribution;
+    }  // Return true if there is at least 1 indirect SB in this cluster
 
-  // Le Tuan Anh:
-  bool GetIsThereDirectComponentContribution() const 
-  {return fIsThereDirectContribution;} // Return true if there is at least 1 direct SB in this cluster
-  bool GetIsThereIndirectComponentContribution() const 
-  {return fIsThereIndirectContribution;} // Return true if there is at least 1 indirect SB in this cluster
+  private:
+    // CLASSIFIED DAMAGE MEMBERS
 
-private:
+    std::vector<Damage> fDamage;  // List of damage
+    ClassifiedDamageType fType;  // SSB or DSB or other?
+    unsigned long int fBp_begin{0};  // Position
+    unsigned long int fBp_end{0};
+    unsigned long int fBp_barycenter{0};
+    int fComplexity{0};  // Complexity
+    bool fIncludeBase{false};  // Base inclusion in the complexity
+    bool fIsThereDirectContribution = false;  // check if Direct damage appears in cluster a not?
+    bool fIsThereIndirectContribution =
+      false;  // check if Indirect damage appears in cluster a not?
+};
 
-  // CLASSIFIED DAMAGE MEMBERS
-
-  std::vector<Damage>   fDamage;              // List of damage
-  ClassifiedDamageType  fType;                // SSB or DSB or other?
-  unsigned long int     fBp_begin{0};            // Position
-  unsigned long int     fBp_end{0};
-  unsigned long int     fBp_barycenter{0};
-  int                   fComplexity{0};          // Complexity
-  bool                  fIncludeBase{false};        // Base inclusion in the complexity
-  bool fIsThereDirectContribution = false; // check if Direct damage appears in cluster a not?
-  bool fIsThereIndirectContribution = false; // check if Indirect damage appears in cluster a not?
-
-  };
-
-#endif // CLASSIFIEDDAMAGE_HH
+#endif  // CLASSIFIEDDAMAGE_HH

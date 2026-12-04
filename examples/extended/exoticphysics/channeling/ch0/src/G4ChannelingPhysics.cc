@@ -88,12 +88,14 @@ void G4ChannelingPhysics::ConstructProcess()
     G4ParticleTable::GetParticleTable()->GetIterator();
   aParticleIterator->reset();
 
-  while ((*aParticleIterator)()) {
+  while ((*aParticleIterator)())
+  {
     G4ParticleDefinition* particle = aParticleIterator->value();
     G4double particleCharge = particle->GetPDGCharge();
     G4ProcessManager* pManager = particle->GetProcessManager();
 
-    if (particleCharge != 0) {
+    if (particleCharge != 0)
+    {
       pManager->AddDiscreteProcess(channeling);
     }
   }

@@ -26,52 +26,53 @@
 //////////////////////////////////////////////////////////////////////////////
 // File: CCalMaterial.hh
 // Description: CCalMaterial holds the basic information needed to make a
-//              G4Material. 
+//              G4Material.
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalMaterial_h
-#define CCalMaterial_h 1
-#include <iostream>
+#ifndef CCALMATERIAL_H
+#define CCALMATERIAL_H
 #include "globals.hh"
+
+#include <iostream>
 
 class CCalMaterial
 {
+    friend std::ostream& operator<<(std::ostream&, const CCalMaterial&);
 
-friend std::ostream& operator<<(std::ostream&, const CCalMaterial&);
-  
-public:
-  enum FractionType {FTWeight, FTVolume};
+  public:
+    enum FractionType
+    {
+      FTWeight,
+      FTVolume
+    };
 
-  //Constructors and destructors
-  CCalMaterial(G4String mat, G4double dens, G4int nelem, 
-               CCalMaterial** constituents, G4double* weights,
-               FractionType=FTWeight);
-  CCalMaterial(const CCalMaterial&);
-  virtual ~CCalMaterial();
+    // Constructors and destructors
+    CCalMaterial(G4String mat, G4double dens, G4int nelem, CCalMaterial** constituents,
+                 G4double* weights, FractionType = FTWeight);
+    CCalMaterial(const CCalMaterial&);
+    virtual ~CCalMaterial();
 
-  //Get methods
-  G4String Name() const         {return name;}           //Material name
-  G4double Density() const      {return density;}        //Density in g/cm3
-  G4int    NElements() const    {return nElem;}          //Number of Elements
-  G4String Element(G4int i) const {return theElements[i];} //Should be protected
-  G4double Weight(G4int i) const {return theWeights[i];} //Should be protected
+    // Get methods
+    G4String Name() const { return name; }  // Material name
+    G4double Density() const { return density; }  // Density in g/cm3
+    G4int NElements() const { return nElem; }  // Number of Elements
+    G4String Element(G4int i) const { return theElements[i]; }  // Should be protected
+    G4double Weight(G4int i) const { return theWeights[i]; }  // Should be protected
 
-  //Operators
-  G4bool        operator==(const CCalMaterial&) const; //Compares ONLY names
-  G4bool        operator!=(const CCalMaterial&) const; //Compares ONLY names
-  CCalMaterial& operator= (const CCalMaterial&);       //Assignment
+    // Operators
+    G4bool operator==(const CCalMaterial&) const;  // Compares ONLY names
+    G4bool operator!=(const CCalMaterial&) const;  // Compares ONLY names
+    CCalMaterial& operator=(const CCalMaterial&);  // Assignment
 
-protected:
-  CCalMaterial(){} //Default constructor
-  void computeDensity(int nconst,
-                      CCalMaterial** constituents, double* weights,
-                      FractionType ft);
-  void closeMaterial(); //Closes material construction.
+  protected:
+    CCalMaterial() {}  // Default constructor
+    void computeDensity(int nconst, CCalMaterial** constituents, double* weights, FractionType ft);
+    void closeMaterial();  // Closes material construction.
 
-protected:
-  G4String  name;            //Material name
-  G4double    density;       //Density in g/cm3
-  G4int       nElem;         //Number of constituents.
-  G4String* theElements;     //Basic constituents
-  G4double*   theWeights;    //Elements' weight fractions
+  protected:
+    G4String name;  // Material name
+    G4double density;  // Density in g/cm3
+    G4int nElem;  // Number of constituents.
+    G4String* theElements;  // Basic constituents
+    G4double* theWeights;  // Elements' weight fractions
 };
 #endif

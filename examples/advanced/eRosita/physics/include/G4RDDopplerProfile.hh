@@ -40,60 +40,49 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDDOPPLERPROFILE_HH
-#define G4RDDOPPLERPROFILE_HH 1
+#define G4RDDOPPLERPROFILE_HH
 
 #include "globals.hh"
-#include <vector>
+
 #include <map>
+#include <vector>
 
 class G4RDVEMDataSet;
 
-class G4RDDopplerProfile 
-{ 
-public:
+class G4RDDopplerProfile
+{
+  public:
+    G4RDDopplerProfile(G4int minZ = 1, G4int maxZ = 100);
 
-  G4RDDopplerProfile(G4int minZ = 1, G4int maxZ = 100);
+    ~G4RDDopplerProfile();
 
-  ~G4RDDopplerProfile();
- 
-  size_t NumberOfProfiles(G4int Z) const;
+    size_t NumberOfProfiles(G4int Z) const;
 
-  const G4RDVEMDataSet* Profiles(G4int Z) const;
-  const G4RDVEMDataSet* Profile(G4int Z, G4int ShellIndex) const;
+    const G4RDVEMDataSet* Profiles(G4int Z) const;
+    const G4RDVEMDataSet* Profile(G4int Z, G4int ShellIndex) const;
 
-   void PrintData() const;
+    void PrintData() const;
 
-  // Random select a momentum value based on Doppler profiles
-  G4double RandomSelectMomentum(G4int Z, G4int shellIndex) const;
- 
-private:
+    // Random select a momentum value based on Doppler profiles
+    G4double RandomSelectMomentum(G4int Z, G4int shellIndex) const;
 
-  // Hide copy constructor and assignment operator 
-  G4RDDopplerProfile& operator=(const G4RDDopplerProfile& right);
-  G4RDDopplerProfile(const G4RDDopplerProfile&);
+  private:
+    // Hide copy constructor and assignment operator
+    G4RDDopplerProfile& operator=(const G4RDDopplerProfile& right);
+    G4RDDopplerProfile(const G4RDDopplerProfile&);
 
-  std::map<G4int,G4RDVEMDataSet*,std::less<G4int> > profileMap;
-  std::vector<G4int> nShells;
+    std::map<G4int, G4RDVEMDataSet*, std::less<G4int>> profileMap;
+    std::vector<G4int> nShells;
 
-  G4int zMin;
-  G4int zMax; 
-  
-  size_t nBiggs;
+    G4int zMin;
+    G4int zMax;
 
-  std::vector<G4double> biggsP;
+    size_t nBiggs;
 
-  void LoadBiggsP(const G4String& fileName);
-  void LoadProfile(const G4String& fileName, G4int Z);
+    std::vector<G4double> biggsP;
 
+    void LoadBiggsP(const G4String& fileName);
+    void LoadProfile(const G4String& fileName, G4int Z);
 };
- 
+
 #endif
-
-
-
-
-
-
-
-
-

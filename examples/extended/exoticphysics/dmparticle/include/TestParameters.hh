@@ -42,8 +42,8 @@
 //----------------------------------------------------------------------------
 //
 
-#ifndef TestParameters_h
-#define TestParameters_h 1
+#ifndef TESTPARAMETERS_H
+#define TESTPARAMETERS_H
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 

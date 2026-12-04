@@ -34,8 +34,8 @@
 //
 //
 
-#ifndef EventAction_h
-#define EventAction_h 1
+#ifndef EVENTACTION_H
+#define EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"

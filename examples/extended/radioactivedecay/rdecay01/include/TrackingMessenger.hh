@@ -26,8 +26,8 @@
 /// \file TrackingMessenger.hh
 /// \brief Definition of the TrackingMessenger class
 
-#ifndef TrackingMessenger_h
-#define TrackingMessenger_h 1
+#ifndef TRACKINGMESSENGER_H
+#define TRACKINGMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

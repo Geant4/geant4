@@ -26,8 +26,8 @@
 /// \file G4MonopolePhysics.hh
 /// \brief Definition of the G4MonopolePhysics class
 
-#ifndef G4MonopolePhysics_h
-#define G4MonopolePhysics_h 1
+#ifndef G4MONOPOLEPHYSICS_H
+#define G4MONOPOLEPHYSICS_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

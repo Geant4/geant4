@@ -36,7 +36,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -50,99 +50,102 @@ Correlated gamma emission flag                      0
 Max 2J for sampling of angular correlations         10
 =======================================================================
 
-	 --> #secondaries=41  impactParameter[fm]=2.20708  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=10  #NNcollisions=2
+	 --> #secondaries=44  impactParameter[fm]=2.20708  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=10  #NNcollisions=2
 	 	 List of produced secondaries: 
-	 	 	 j=0	pi0	 p=(-278.058,-54.2447,249604249604) MeV
-	 	 	 j=1	pi+	 p=(230.03,220.461,171304171305) MeV
-	 	 	 j=2	pi0	 p=(-469.825,62.0591,83597.883599.2) MeV
-	 	 	 j=3	kaon0L	 p=(-807.187,-630.876,7481.197567.39) MeV
-	 	 	 j=4	pi+	 p=(-18.2835,94.3916,4761.184764.19) MeV
-	 	 	 j=5	pi-	 p=(-65.5255,38.2805,2121421214.6) MeV
-	 	 	 j=6	kaon+	 p=(902.75,526.476,225355225358) MeV
-	 	 	 j=7	pi-	 p=(-25.0616,-160.698,62327.562327.9) MeV
-	 	 	 j=8	proton	 p=(457.794,307.541,357.4451145.55) MeV
-	 	 	 j=9	pi+	 p=(187.069,258.12,13774.713779.1) MeV
-	 	 	 j=10	eta_prime	 p=(407.601,161.833,29439.129458) MeV
-	 	 	 j=11	pi-	 p=(129.971,-141.876,4209.984216.68) MeV
-	 	 	 j=12	pi0	 p=(71.0308,453.814,6627.796645.06) MeV
+	 	 	 j=0	pi0	 p=(196.362,52.8724,176344176344) MeV
+	 	 	 j=1	pi+	 p=(-357.519,-251.101,269005269005) MeV
+	 	 	 j=2	pi0	 p=(37.0148,-111.774,11261.111262.5) MeV
+	 	 	 j=3	kaon0L	 p=(-777.383,-667.604,7483.697569.89) MeV
+	 	 	 j=4	pi+	 p=(-22.5066,93.4028,4760.244763.26) MeV
+	 	 	 j=5	pi-	 p=(-67.1065,35.1035,21213.421214) MeV
+	 	 	 j=6	kaon+	 p=(878.875,565.024,225354225357) MeV
+	 	 	 j=7	pi-	 p=(-17.5164,-162.158,62328.962329.3) MeV
+	 	 	 j=8	proton	 p=(442.98,323.299,355.2921143.39) MeV
+	 	 	 j=9	pi+	 p=(171.067,268.658,13771.813776.2) MeV
+	 	 	 j=10	eta_prime	 p=(397.368,185.428,29438.829457.7) MeV
+	 	 	 j=11	pi-	 p=(138.524,-133.852,4212.834219.54) MeV
+	 	 	 j=12	pi0	 p=(43.2358,456.873,6621.266638.52) MeV
 	 	 	 j=13	neutron	 p=(-16.4191,129.542,309.995997.963) MeV
-	 	 	 j=14	proton	 p=(135.378,-168.251,28.0684963.212) MeV
-	 	 	 j=15	pi0	 p=(124.056,-385.893,1.52753e+061.52753e+06) MeV
-	 	 	 j=16	neutron	 p=(-254.248,68.6241,3.55606e+063.55606e+06) MeV
-	 	 	 j=17	pi0	 p=(117.21,-60.3051,-34.7261191.832) MeV
-	 	 	 j=18	neutron	 p=(446.727,-171.832,1382.091738.41) MeV
-	 	 	 j=19	pi-	 p=(210.497,175.307,1032.121076.94) MeV
-	 	 	 j=20	kaon+	 p=(690.164,73.5822,9055.49095.37) MeV
-	 	 	 j=21	pi-	 p=(177.16,-219.676,3483.773497.96) MeV
-	 	 	 j=22	pi0	 p=(-53.4315,65.671,2601.32606.17) MeV
-	 	 	 j=23	pi+	 p=(-144.559,198.653,3722.023732.73) MeV
-	 	 	 j=24	pi-	 p=(429.198,308.328,52681.852684.6) MeV
-	 	 	 j=25	pi+	 p=(-15.0435,-415.515,91322.191323.1) MeV
-	 	 	 j=26	pi-	 p=(-35.5783,175.965,45452.945453.5) MeV
-	 	 	 j=27	pi+	 p=(-361.017,-259.158,2125021255.2) MeV
-	 	 	 j=28	pi-	 p=(-1222.39,64.7204,89624.689633) MeV
-	 	 	 j=29	pi0	 p=(-295.902,103.055,2749627498.1) MeV
-	 	 	 j=30	pi+	 p=(-308.892,130.212,53713.953715.1) MeV
-	 	 	 j=31	pi0	 p=(-106.13,119.136,43774.143774.6) MeV
-	 	 	 j=32	kaon0S	 p=(810.076,-3.24364,165783165786) MeV
-	 	 	 j=33	pi0	 p=(-114.974,-174.31,1449.331470.5) MeV
-	 	 	 j=34	pi-	 p=(291.516,444.933,3609.533651.18) MeV
-	 	 	 j=35	pi+	 p=(71.6089,35.5883,17301.117301.9) MeV
-	 	 	 j=36	anti_proton	 p=(-816.511,-1044.39,300613300617) MeV
-	 	 	 j=37	pi0	 p=(11.332,-190.307,20858.320859.6) MeV
-	 	 	 j=38	proton	 p=(-249.18,60.3354,80840.880846.7) MeV
-	 	 	 j=39	alpha	 p=(951.981,187.052,189.7443856.24) MeV
-	 	 	 j=40	alpha	 p=(-1194.93,-383.103,-218.5173939) MeV
+	 	 	 j=14	proton	 p=(135.378,-168.251,28.0683963.212) MeV
+	 	 	 j=15	pi0	 p=(5.77276,-224.163,1.54176e+061.54176e+06) MeV
+	 	 	 j=16	neutron	 p=(-529.676,445.171,3.58973e+063.58973e+06) MeV
+	 	 	 j=17	pi0	 p=(118.935,-57.2614,-34.3308191.89) MeV
+	 	 	 j=18	neutron	 p=(457.531,-154.324,1386.121742.77) MeV
+	 	 	 j=19	pi-	 p=(209.389,180.497,1036.771082.04) MeV
+	 	 	 j=20	kaon+	 p=(679.494,108.082,9052.119091.63) MeV
+	 	 	 j=21	pi-	 p=(176.499,-220.159,3483.563497.76) MeV
+	 	 	 j=22	pi0	 p=(-53.9083,65.3225,2601.192606.06) MeV
+	 	 	 j=23	pi+	 p=(-145.248,198.149,3721.843732.55) MeV
+	 	 	 j=24	pi-	 p=(431.052,314.825,52690.452693.3) MeV
+	 	 	 j=25	pi+	 p=(-11.9037,-404.284,9131691317) MeV
+	 	 	 j=26	pi-	 p=(-32.5254,163.442,45448.145448.7) MeV
+	 	 	 j=27	pi+	 p=(-359.611,-265.079,2125421259.1) MeV
+	 	 	 j=28	pi-	 p=(-1228.25,20.4609,89632.989641.4) MeV
+	 	 	 j=29	pi0	 p=(-297.594,89.4409,27488.427490.5) MeV
+	 	 	 j=30	pi+	 p=(-312.241,103.612,5370353704.2) MeV
+	 	 	 j=31	pi0	 p=(-107.193,125.445,4377943779.5) MeV
+	 	 	 j=32	kaon0S	 p=(805.996,20.5382,165780165783) MeV
+	 	 	 j=33	pi0	 p=(-120.126,-171.389,1448.811470.06) MeV
+	 	 	 j=34	pi-	 p=(280.188,451.24,3606.823648.39) MeV
+	 	 	 j=35	pi+	 p=(75.3077,32.6647,17303.917304.6) MeV
+	 	 	 j=36	anti_proton	 p=(-753.123,-1094.31,300621300626) MeV
+	 	 	 j=37	pi0	 p=(13.3101,-193.869,20861.320862.6) MeV
+	 	 	 j=38	proton	 p=(-241.473,46.5321,80838.680844.4) MeV
+	 	 	 j=39	neutron	 p=(154.985,-211.814,9.796975.584) MeV
+	 	 	 j=40	proton	 p=(239.25,-53.8637,359.931034.43) MeV
+	 	 	 j=41	deuteron	 p=(-224.23,32.7629,-76.06121890.78) MeV
+	 	 	 j=42	deuteron	 p=(-414.975,283.018,7.211761941.72) MeV
+	 	 	 j=43	deuteron	 p=(2.01742,-246.155,-357.2321925.13) MeV
 	 Collision 1  projectile=proton  Ekin[MeV]=7e+06  direction=(0,0,1)  material=G4_C
-	 --> #secondaries=44  impactParameter[fm]=2.06817  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=10  #NNcollisions=2
+	 --> #secondaries=39  impactParameter[fm]=2.60398  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=11  #NNcollisions=1
 	 Collision 2  projectile=proton  Ekin[MeV]=7e+06  direction=(0,0,1)  material=G4_C
-	 --> #secondaries=25  impactParameter[fm]=2.71982  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=11  #NNcollisions=1
+	 --> #secondaries=39  impactParameter[fm]=1.31347  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=11  #NNcollisions=1
 	 Collision 3  projectile=proton  Ekin[MeV]=7e+06  direction=(0,0,1)  material=G4_C
-	 --> #secondaries=38  impactParameter[fm]=1.42328  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=9  #NNcollisions=2
+	 --> #secondaries=52  impactParameter[fm]=0.623977  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=6  #NNcollisions=6
 	 Collision 4  projectile=proton  Ekin[MeV]=7e+06  direction=(0,0,1)  material=G4_C
-	 --> #secondaries=47  impactParameter[fm]=2.07984  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=10  #NNcollisions=2
+	 --> #secondaries=43  impactParameter[fm]=3.24882  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=10  #NNcollisions=1
 	 Collision 5  projectile=proton  Ekin[MeV]=7e+06  direction=(0,0,1)  material=G4_C
-	 --> #secondaries=31  impactParameter[fm]=1.18361  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=11  #NNcollisions=1
+	 --> #secondaries=58  impactParameter[fm]=2.40834  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=10  #NNcollisions=2
 	 Collision 6  projectile=proton  Ekin[MeV]=7e+06  direction=(0,0,1)  material=G4_C
-	 --> #secondaries=21  impactParameter[fm]=3.84395  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=11  #NNcollisions=1
+	 --> #secondaries=8  impactParameter[fm]=1.96439  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=11  #NNcollisions=0
 	 Collision 7  projectile=proton  Ekin[MeV]=7e+06  direction=(0,0,1)  material=G4_C
-	 --> #secondaries=51  impactParameter[fm]=1.5554  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=9  #NNcollisions=3
+	 --> #secondaries=8  impactParameter[fm]=2.95317  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=11  #NNcollisions=0
 	 Collision 8  projectile=proton  Ekin[MeV]=7e+06  direction=(0,0,1)  material=G4_C
-	 --> #secondaries=87  impactParameter[fm]=0.441442  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=7  #NNcollisions=5
+	 --> #secondaries=71  impactParameter[fm]=0.826326  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=6  #NNcollisions=5
 	 Collision 9  projectile=proton  Ekin[MeV]=7e+06  direction=(0,0,1)  material=G4_C
-	 --> #secondaries=27  impactParameter[fm]=2.43871  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=11  #NNcollisions=1
+	 --> #secondaries=10  impactParameter[fm]=2.37523  #projectileSpectatorNucleons=0  #targetSpectatorNucleons=11  #NNcollisions=0
 ========================================================
 Number of events                     10
 
-Average (per event) number of C11              0.1
-Average (per event) number of He6              0.1
-Average (per event) number of alpha              1.2
-Average (per event) number of anti_lambda              0.1
-Average (per event) number of anti_neutron              0.2
-Average (per event) number of anti_proton              0.2
-Average (per event) number of deuteron              0.3
-Average (per event) number of eta              0.8
-Average (per event) number of eta_prime              0.8
-Average (per event) number of gamma              0.3
-Average (per event) number of kaon+              1
-Average (per event) number of kaon-              0.7
-Average (per event) number of kaon0L              0.5
+Average (per event) number of Be7              0.1
+Average (per event) number of He3              0.1
+Average (per event) number of alpha              0.3
+Average (per event) number of anti_neutron              0.1
+Average (per event) number of anti_proton              0.3
+Average (per event) number of anti_sigma+              0.1
+Average (per event) number of deuteron              1.4
+Average (per event) number of eta              0.3
+Average (per event) number of eta_prime              0.3
+Average (per event) number of gamma              0.4
+Average (per event) number of kaon+              0.9
+Average (per event) number of kaon-              0.6
+Average (per event) number of kaon0L              0.6
 Average (per event) number of kaon0S              0.6
 Average (per event) number of lambda              0.1
-Average (per event) number of neutron              2.7
-Average (per event) number of pi+              9.8
-Average (per event) number of pi-              9.3
+Average (per event) number of neutron              3.8
+Average (per event) number of pi+              7
+Average (per event) number of pi-              6.7
 Average (per event) number of pi0              9.3
-Average (per event) number of proton              2.6
-Average (per event) number of sigma0              0.2
-Average (per event) number of triton              0.3
+Average (per event) number of proton              3.9
+Average (per event) number of sigma+              0.1
+Average (per event) number of triton              0.2
 ========================================================
 
 ### All histograms saved to all_secondaries.root
 ### All histograms saved to all_secondaries.hist
 
- Final random number = 0.855538
+ Final random number = 0.106787
 
-Processed 10 events (collisions) in 7.148810e-01 seconds. Average: 71.4881 ms / event.
+Processed 10 events (collisions) in 6.738200e-02 seconds. Average: 6.7382 ms / event.
 
 === End of test ===

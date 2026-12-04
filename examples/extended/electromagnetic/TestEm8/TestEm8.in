@@ -1,7 +1,7 @@
 #
 # Macro file for the initialization phase of "TestEm8.cc"
 #
-# It creates the default geometry (simple absorber cylinder )        
+# It creates the default geometry (simple absorber cylinder )
 #
 /control/verbose 2
 /control/cout/ignoreThreadsExcept 0
@@ -17,7 +17,7 @@
 #/testem/stepMax         10 mm
 #
 /testem/phys/setNbinsE 20
-/testem/phys/setMaxE 0.060  MeV  
+/testem/phys/setMaxE 0.060  MeV
 #
 /process/em/lowestElectronEnergy 0.0 MeV
 /process/em/lowestMuHadEnergy    0.0 MeV
@@ -35,7 +35,7 @@
 /gun/particle proton
 #
 #/gun/particle mu-
-# 
+#
 /gun/energy 200000.00 MeV
 #
 /run/beamOn 1000

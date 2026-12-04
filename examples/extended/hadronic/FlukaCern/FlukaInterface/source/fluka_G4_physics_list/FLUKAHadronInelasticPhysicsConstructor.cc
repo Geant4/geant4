@@ -73,7 +73,8 @@ FLUKAHadronInelasticPhysicsConstructor::FLUKAHadronInelasticPhysicsConstructor(G
     // fNeutronFLUKAMinE(19.9*CLHEP::MeV),
     fNeutronFLUKAMinE(20 * CLHEP::MeV)
 {
-  if (verbose > 1) {
+  if (verbose > 1)
+  {
     G4cout << "### FLUKA Hadron Inelastic Physics" << G4endl;
   }
 
@@ -218,7 +219,8 @@ void FLUKAHadronInelasticPhysicsConstructor::ConstructProcess()
     G4HadParticles::GetKaons(), helper, flukaInelasticScatteringXS, flukaModel);
 
   const auto param = G4HadronicParameters::Instance();
-  if (param->GetMaxEnergy() > param->EnergyThresholdForHeavyHadrons()) {
+  if (param->GetMaxEnergy() > param->EnergyThresholdForHeavyHadrons())
+  {
     // HYPERONS, ANTI-HYPERONS
     build_G4_process_helpers::buildInelasticProcessForEachParticle(
       G4HadParticles::GetHyperons(), helper, flukaInelasticScatteringXS, flukaModel);
@@ -230,7 +232,8 @@ void FLUKAHadronInelasticPhysicsConstructor::ConstructProcess()
       G4HadParticles::GetLightAntiIons(), helper, flukaInelasticScatteringXS, flukaModel);
 
     // B-, C- BARYONS AND MESONS
-    if (G4HadronicParameters::Instance()->EnableBCParticles()) {
+    if (G4HadronicParameters::Instance()->EnableBCParticles())
+    {
       build_G4_process_helpers::buildInelasticProcessForEachParticle(
         G4HadParticles::GetBCHadrons(), helper, flukaInelasticScatteringXS, flukaModel);
     }

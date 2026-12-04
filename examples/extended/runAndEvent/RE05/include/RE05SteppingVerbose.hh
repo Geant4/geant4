@@ -28,8 +28,8 @@
 
 class RE05SteppingVerbose;
 
-#ifndef RE05SteppingVerbose_h
-#define RE05SteppingVerbose_h 1
+#ifndef RE05STEPPINGVERBOSE_H
+#define RE05STEPPINGVERBOSE_H
 
 #include "G4SteppingVerbose.hh"
 

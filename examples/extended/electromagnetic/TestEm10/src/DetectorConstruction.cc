@@ -67,37 +67,44 @@ DetectorConstruction::~DetectorConstruction()
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
   G4VPhysicalVolume* world = nullptr;
-  if (fSetUp == "simpleALICE") {
+  if (fSetUp == "simpleALICE")
+  {
     DetectorSimpleALICE simpleALICE;
     world = simpleALICE.Construct();
     fRadiatorDescription = simpleALICE.GetRadiatorDescription();
   }
-  else if (fSetUp == "alice06") {
+  else if (fSetUp == "alice06")
+  {
     DetectorALICE06 alice06;
     world = alice06.Construct();
     fRadiatorDescription = alice06.GetRadiatorDescription();
   }
-  else if (fSetUp == "bari05") {
+  else if (fSetUp == "bari05")
+  {
     DetectorBari05 bari05;
     world = bari05.Construct();
     fRadiatorDescription = bari05.GetRadiatorDescription();
   }
-  else if (fSetUp == "harris73") {
+  else if (fSetUp == "harris73")
+  {
     DetectorHarris73 harris73;
     world = harris73.Construct();
     fRadiatorDescription = harris73.GetRadiatorDescription();
   }
-  else if (fSetUp == "watase86") {
+  else if (fSetUp == "watase86")
+  {
     DetectorWatase86 watase86;
     world = watase86.Construct();
     fRadiatorDescription = watase86.GetRadiatorDescription();
   }
-  else if (fSetUp == "barr90") {
+  else if (fSetUp == "barr90")
+  {
     DetectorBarr90 barr90;
     world = barr90.Construct();
     fRadiatorDescription = barr90.GetRadiatorDescription();
   }
-  else {
+  else
+  {
     G4cout << "Experimental setup is unsupported. Check /XTRdetector/setup " << G4endl;
     G4cout << "Run default: simpleALICE" << G4endl;
 
@@ -108,9 +115,11 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   G4RegionStore* regionStore = G4RegionStore::GetInstance();
   size_t nRegions = regionStore->size();
   G4double cut = 1. * CLHEP::mm;
-  for (size_t i = 0; i < nRegions; ++i) {
+  for (size_t i = 0; i < nRegions; ++i)
+  {
     G4Region* reg = (*regionStore)[i];
-    if (!reg->GetProductionCuts()) {
+    if (!reg->GetProductionCuts())
+    {
       G4ProductionCuts* cuts = new G4ProductionCuts();
       cuts->SetProductionCut(cut, "gamma");
       cuts->SetProductionCut(cut, "e-");
@@ -126,7 +135,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
 RadiatorDescription* DetectorConstruction::GetRadiatorDescription() const
 {
-  if (!fRadiatorDescription) {
+  if (!fRadiatorDescription)
+  {
     G4cout << "RadiatorDescription is not defined" << G4endl;
   }
   return fRadiatorDescription;
@@ -138,7 +148,8 @@ G4Material* DetectorConstruction::GetAbsorberMaterial() const
 {
   G4LogicalVolume* lv = G4LogicalVolumeStore::GetInstance()->GetVolume("Absorber");
 
-  if (!lv) {
+  if (!lv)
+  {
     G4cerr << "Absorber logical volume is not defined." << G4endl;
     return 0;
   }

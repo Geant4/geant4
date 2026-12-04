@@ -265,6 +265,19 @@ fi
 have_vtk="@G4_BUILTWITH_VTK@"
 feature_list="${feature_list} vtk[${have_vtk}]"
 
+if test "x${have_vtk}" = "xyes" ; then
+  vis_cflags="${vis_cflags} -DG4VIS_USE_VTK"
+  if test "x${have_qt}" = "xyes" ; then
+    vis_cflags="${vis_cflags} -DG4VIS_USE_VTK_QT"
+  fi
+  vis_libs="-lG4visVtk ${vis_libs}"
+fi
+
+# External libraries follow the Geant4 libraries that use them.
+cflags="${cflags} @G4_EXTERNAL_CFLAGS@"
+external_libs="@G4_EXTERNAL_LIBS@"
+vis_cflags="${vis_cflags} @G4_GUI_CFLAGS@"
+gui_libs="@G4_GUI_LIBS@"
 
 # - If we have any OpenGL based feature, then we need to add in the
 # OpenGL global define and the G4OpenGL libraries.
@@ -288,6 +301,7 @@ fi
 # returning number of elements.
 dataset_url="@GEANT4_DATASETS_URL@"
 dataset_timeout="@GEANT4_INSTALL_DATA_TIMEOUT@"
+datasets_missing="no"
 dataset_list=$(awk 'BEGIN { n = split( "@GEANT4_CONFIG_DATASET_DESCRIPTIONS@", array, ";"); for (i=1;i<=n;i++) { print array[i]; } }')
 
 #-----------------------------------------------------------------------
@@ -337,18 +351,39 @@ print_datasets_csh()
 }
 
 #-----------------------------------------------------------------------
+# function dataset_effective_path
+#          Print the directory Geant4 will actually use for a dataset. Geant4
+#          reads the dataset environment variables at runtime and only falls
+#          back to the configured location, so honour the same order here.
+#
+dataset_effective_path()
+{
+  ds_envvar=$(echo $1 | cut -d "|" -f2)
+  ds_path=$(echo $1 | cut -d "|" -f3)
+  eval ds_envvar_value=\"\${${ds_envvar}:-}\"
+  if test "x${ds_envvar_value}" != "x" ; then
+    ds_path=${ds_envvar_value}
+  fi
+  echo ${ds_path}
+}
+
+#-----------------------------------------------------------------------
 # function check_datasets
 #          Check whether datasets exist as directories at the expected
-#          location. Print dataset name, path and install status
+#          location. Print dataset name, path and install status.
+#          Record whether any dataset is missing so the script can exit
+#          with a non-zero status
 #
 check_datasets()
 {
   for ds in ${dataset_list} ; do
     dataset_name=$(echo $ds | cut -d "|" -f1)
-    dataset_path=$(echo $ds | cut -d "|" -f3)
+    dataset_path=$(dataset_effective_path "$ds")
     dataset_status="NOTFOUND"
     if test -d ${dataset_path} ; then
       dataset_status="INSTALLED"
+    else
+      datasets_missing="yes"
     fi
     echo ${dataset_name} ${dataset_status} ${dataset_path}
   done
@@ -387,7 +422,7 @@ install_datasets()
 
   datasets_to_install=''
   for ds in ${dataset_list} ; do
-    dataset_path=$(echo $ds | cut -d "|" -f3)
+    dataset_path=$(dataset_effective_path "$ds")
     if test ! -d ${dataset_path} ; then
       datasets_to_install="${datasets_to_install} ${ds}"
     fi
@@ -534,7 +569,8 @@ Usage: geant4-config [OPTION...]
 
   --check-datasets        output dataset name, installation status and
                           expected installation location, with one line
-                          per dataset
+                          per dataset. Exits with a non-zero status if any
+                          dataset is not found
 
   --install-datasets      download and install any missing datasets,
                           requires a network connection and for the dataset
@@ -605,7 +641,7 @@ while test $# -gt 0 ; do
       ;;
 
     --libs)
-      echo "-L${libdir}" ${vis_libs} ${libs}
+      echo "-L${libdir}" ${vis_libs} ${libs} ${gui_libs} ${external_libs}
       ;;
 
     --cflags)
@@ -613,7 +649,7 @@ while test $# -gt 0 ; do
       ;;
 
     --libs-without-gui)
-      echo "-L${libdir}" ${libs}
+      echo "-L${libdir}" ${libs} ${external_libs}
       ;;
 
     --cflags-without-gui)
@@ -737,4 +773,7 @@ while test $# -gt 0 ; do
 done
 
 # Finally...
+if test "x${datasets_missing}" = "xyes" ; then
+  exit 1
+fi
 exit 0

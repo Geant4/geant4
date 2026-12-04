@@ -3,7 +3,7 @@
  Example RE05 has a simplified collider detector geometry. This example
 demonstrates the following features. \n
  It was moved in extended examples from novice/N04 with removal of
-novice examples. 
+novice examples.
 
 ## PYTHIA primary events
 
@@ -19,14 +19,14 @@ geometry, a tracker made of cylindrical tubes, a calorimeter made of
 cylindrical tubes, and muon trackers made of planes.
 
  The cylindrical calorimeter is made of tubes of lead and a scintillator.
-Energy deposition in the scintillator is accumulated by RE05CalorimeterSD 
+Energy deposition in the scintillator is accumulated by RE05CalorimeterSD
 sensitive detector, which is assigned to a dedicated parallel world,
 RE05CalorimeterParallelWorld, which defines the phi-z cell.
 
 ## Physics processes
 
- The example uses the QBBC physics list, which includes electromagnetic 
-and hadronic interactions. 
+ The example uses the QBBC physics list, which includes electromagnetic
+and hadronic interactions.
 
 ## Event filtering by the stacking mechanism
 
@@ -39,10 +39,10 @@ tracking area and the isolation of the primary muons are examined.
 At the third stage, all particles in the RoI (Region of Interest) along
 the isolated muons are tracked. All these examinations are applied in
 RE05StackingAction.
-  	
+
 ## Input macro files
 
-- exampleRE05.in: 
+- exampleRE05.in:
 
   Read "pythia_event.data" and run 10 events. This macro file
   demonstrates the feature described in the previous section.
@@ -57,12 +57,12 @@ RE05StackingAction.
   Alternative macros with shooting muons for checking EM physics.
 
 ## How to start
- 
+
 - Execute RE05 in 'batch' mode from macro files
 ```
 % ./exampleRE05   exampleRE05.in
 ```
- 		
+
 - Execute RE05 in 'interactive mode' with visualization
 ```
 % ./exampleRE05

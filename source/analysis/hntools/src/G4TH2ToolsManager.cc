@@ -28,7 +28,7 @@
 
 #include "G4THnToolsManager.hh"
 
-#include "tools/histo/h2d"
+#include "tools/histo/h2d.hh"
 
 using namespace G4Analysis;
 

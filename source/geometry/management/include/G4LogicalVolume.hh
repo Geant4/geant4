@@ -97,11 +97,14 @@
 #define G4LOGICALVOLUME_HH
 
 #include "G4GeomSplitter.hh"  // Needed for MT RW data splitting
+#include "G4LVData.hh"  // Split-class MT storage for SD/field manager
+#include "G4LVMutableData.hh"  // Split-class MT storage for solid/material/mass/cuts
 #include "G4Region.hh"  // Required by inline methods
 #include "G4Threading.hh"
 #include "G4Types.hh"
 #include "G4VPhysicalVolume.hh"  // Need operator == for vector fdaughters
 
+#include <atomic>
 #include <memory>
 #include <vector>
 
@@ -116,48 +119,6 @@ class G4SmartVoxelHeader;
 class G4FastSimulationManager;
 class G4MaterialCutsCouple;
 class G4VisAttributes;
-
-/**
- * @brief G4LVData encapsulates the fields associated to the class
- * G4LogicalVolume that may not be read-only.
- * @ingroup geometry_management
- */
-
-class G4LVData
-{
-  public:
-
-    G4LVData();
-    void initialize()
-    {
-      fSolid = nullptr;
-      fSensitiveDetector = nullptr;
-      fFieldManager = nullptr;
-      fMaterial = nullptr;
-      fMass = 0.0;
-      fCutsCouple = nullptr;
-    }
-
-  public:
-
-    G4VSolid* fSolid = nullptr;
-    // Pointer to solid.
-    G4VSensitiveDetector* fSensitiveDetector = nullptr;
-    // Pointer to sensitive detector.
-    G4FieldManager* fFieldManager = nullptr;
-    // Pointer (possibly nullptr) to (magnetic or other) field manager object.
-    G4Material* fMaterial = nullptr;
-    // Pointer to material at this node.
-    G4double fMass = 0.0;
-    // Mass of the logical volume tree.
-    G4MaterialCutsCouple* fCutsCouple = nullptr;
-    // Pointer (possibly nullptr) to associated production cuts.
-};
-
-/** G4LVManager encapsulates the methods used by both the master thread and
-    worker threads to allocate memory space for the fields encapsulated by the
-    class G4LVData. */
-using G4LVManager = G4GeomSplitter<G4LVData>;
 
 /**
  * @brief G4LogicalVolume represents a leaf node or unpositioned subtree in the
@@ -273,13 +234,13 @@ class G4LogicalVolume
     /**
      * Gets and sets the current solid.
      */
-    G4VSolid* GetSolid() const;
+    inline G4VSolid* GetSolid() const;
     void SetSolid(G4VSolid* pSolid);
 
     /**
      * Gets and sets the current material.
      */
-    G4Material* GetMaterial() const;
+    inline G4Material* GetMaterial() const;
     void SetMaterial(G4Material* pMaterial);
 
     /**
@@ -317,7 +278,7 @@ class G4LogicalVolume
      * solid, change of the type of solid, or the addition/deletion of a
      * daughter volume.
      */
-    void ResetMass();
+    inline void ResetMass();
 
     /**
      * Gets current Field Manager pointer.
@@ -335,6 +296,11 @@ class G4LogicalVolume
 
     /**
      * Gets and sets the current sensitive detector (can be a null pointer).
+     * Out-of-line (defined in G4LogicalVolume.cc, not the .icc): it always
+     * dereferences the per-thread split-class storage, and that dereference
+     * must stay inside the geometry management DLL/library that owns it
+     * (see the "no split-class offset access in headers" note above
+     * SolidSlot() below).
      */
     G4VSensitiveDetector* GetSensitiveDetector() const;
     void SetSensitiveDetector(G4VSensitiveDetector* pSDetector);
@@ -404,7 +370,7 @@ class G4LogicalVolume
     /**
      * Accessor and modifier for production cuts.
      */
-    const G4MaterialCutsCouple* GetMaterialCutsCouple() const;
+    inline const G4MaterialCutsCouple* GetMaterialCutsCouple() const;
     void SetMaterialCutsCouple(G4MaterialCutsCouple* cuts);
 
     /**
@@ -459,12 +425,44 @@ class G4LogicalVolume
     inline G4int GetInstanceID() const;
 
     /**
+     * Returns whether this volume's split-data entry is allocated in the
+     * current thread. Kept out-of-line to access splitter static data only
+     * within the geometry library in Windows DLL builds.
+     */
+    G4bool HasSubInstance() const;
+
+    /**
      * Returns the private data instance manager.
      */
     static const G4LVManager& GetSubInstanceManager();
 
     /**
-     * Clears memory allocated by sub-instance manager.
+     * Returns the private data instance manager for the mutable
+     * (solid/material/mass/cuts-couple) per-thread data.
+     */
+    static const G4LVMutableManager& GetMutableSubInstanceManager();
+
+    /**
+     * Marks this logical volume's solid, material, mass and cuts-couple as
+     * needing a per-thread copy, instead of being shared across all
+     * threads. Called automatically when the volume is used as the
+     * daughter of a G4PVParameterised, G4PVDivision or G4ReplicatedSlice
+     * (i.e. VolumeType() == kParameterised); not needed, and not to be
+     * called, for plain placements or replicas. Idempotent. Must be called
+     * only during initial detector construction, before the geometry is
+     * first closed.
+     */
+    void MarkMaterialMutable();
+
+    /**
+     * Returns true if this logical volume's solid/material/mass/cuts-couple
+     * are stored per-thread (mutable), false if they are shared across all
+     * threads. See MarkMaterialMutable().
+     */
+    inline G4bool IsMaterialMutable() const;
+
+    /**
+     * Clears memory allocated by sub-instance managers.
      */
     static void Clean();
 
@@ -492,12 +490,6 @@ class G4LogicalVolume
     void AssignFieldManager(G4FieldManager* fldMgr);
 
     /**
-     * Optimised methods, passing thread instance of worker data.
-     */
-    static G4VSolid* GetSolid(G4LVData& instLVdata);
-    static void SetSolid(G4LVData& instLVdata, G4VSolid* pSolid);
-
-    /**
      * Changes the type of the daughters volume to be of type 'atype'.
      * Meant for the user adopting an external navigator for the contents
      * of a volume.
@@ -514,10 +506,93 @@ class G4LogicalVolume
 
   private:
 
+    /**
+     * Out-of-line: dereferences subInstanceManager.offset, a dllimport
+     * thread_local on Windows outside this class's owning DLL. Must stay
+     * out-of-line (defined in G4LogicalVolume.cc) so that dereference never
+     * appears in a header seen by other modules. See the note above
+     * SolidSlot() below for the general rule this follows.
+     */
+    G4LVData& GetLVData() const;
+
+    /**
+     * Returns the mass of a daughter logical volume tree computed from the
+     * estimated geometrical volume of each associated solid and material.
+     *  @param[in] physDaughter Pointer to the daughter physical volume.
+     *  @param[in] motherDensity Density value of the mother volume.
+     *  @param[in] propagate Flag to limit or not computation to daughters.
+     */
+    G4double ComputeDaughterMassContribution(G4VPhysicalVolume* physDaughter,
+                                             G4double motherDensity, G4bool propagate);
+
+    /**
+     * Computes mass without reading or publishing the cached value. Used for
+     * recursive daughter contributions, including parameterised material cases.
+     */
+    G4double ComputeMassNoCache(G4bool propagate, G4Material* parMaterial);
+
+    /**
+     * Accessors which isolate, in one place, the storage difference between
+     * - a "mutable" logical volume (per-thread G4LVMutableData, chosen for
+     *   volumes used inside a parameterised/division-type placement) and
+     * - a "shared" one (fields of this object, identical on every thread)
+     *   for the solid, material and cuts-couple, decided at runtime by
+     * fInstanceIDifMutable. See MarkMaterialMutable().
+     *
+     * Used by Get/Set Solid, Get/Set Material, UpdateMaterial,
+     * and Get/Set MaterialCutsCouple, so that each method has a single
+     * implementation valid regardless of whether the volume is mutable or
+     * shared.
+     */
+
+    G4VSolid*& SolidSlot() const;
+    G4Material*& MaterialSlot() const;
+    G4MaterialCutsCouple*& CutsCoupleSlot() const;
+
+    /** Out-of-line mutable-branch bodies for GetSolid/GetMaterial/
+     *  GetMaterialCutsCouple/GetCachedMass/SetCachedMass. See the note
+     *  above SolidSlot() for why these must not be inlined. */
+    G4VSolid* GetSolidMutable() const;
+    G4Material* GetMaterialMutable() const;
+    G4MaterialCutsCouple* GetCutsCoupleMutable() const;
+    G4double GetCachedMassMutable() const;
+    void SetCachedMassMutable(G4double m);
+
+    /**
+     * Accessor/modifier for the cached mass value, isolating the storage
+     * difference between a mutable (per-thread plain double, in
+     * G4LVMutableData) and a shared (this object's atomic) logical volume.
+     * Inline only for the shared (fImmutable) fast path; see the note
+     * above SolidSlot().
+     */
+    inline G4double GetCachedMass() const;
+    inline void SetCachedMass(G4double m);
+
+    /**
+     * A logical volume's solid/material/cuts-couple are either "shared" (this
+     * object's own fields, identical on every thread — the common case) or
+     * "mutable" (a per-thread G4LVMutableData slot, for volumes used inside a
+     * parameterised/division-type placement; see MarkMaterialMutable()).
+     * Setters on a *shared* volume are forbidden from worker threads (they
+     * would silently corrupt the single field read by every other thread);
+     * setters on a *mutable* volume are expected to be called from worker
+     * threads routinely (that's what the navigator does for every
+     * parameterised-volume entry).
+     */
+    void CheckGeometryConfiguration(const char* methodName, const G4String& volName,
+                                    G4bool isMutable);
+
+  private:
+
     using G4PhysicalVolumeList = std::vector<G4VPhysicalVolume*>;
 
     /** This field helps in the use of the class G4LVManager. */
     G4GEOM_DLL static G4LVManager subInstanceManager;
+
+    /** This field helps in the use of the class G4LVMutableManager, used
+     *  only for logical volumes marked mutable (see below.)
+     */
+    G4GEOM_DLL static G4LVMutableManager subInstanceManagerMutable;
 
     /** Vector of daughters. Given initial size of 0. */
     G4PhysicalVolumeList fDaughters;
@@ -543,17 +618,41 @@ class G4LogicalVolume
     /** Pointer to visualization attributes. */
     std::shared_ptr<const G4VisAttributes> fVisAttributes;
 
-    // Shadow of master pointers.
-    // Each worker thread can access this field from the master thread
-    // through these pointers.
-    //
+    /** Originally shadow of master pointers.
+     *  * Each worker thread can access this field from the master thread
+     *    through these pointers.
+     *  If attributes are immutable, they also used in threads!
+     */
     G4VSolid* fSolid = nullptr;
     G4VSensitiveDetector* fSensitiveDetector = nullptr;
     G4FieldManager* fFieldManager = nullptr;
-    G4LVData* lvdata = nullptr;  // For use of object persistency
+
+    /**
+     * 'Master' values for attributes: for solid/material/cuts-couple/mass.
+     * Also used as common, shared storage whenever all its uses are
+     * unchanging - ie typically placements or replica
+     *
+     * For a *mutable* volume, fSolid/fMaterial/fCutsCouple instead act as a
+     * master-thread shadow:
+     */
+    G4Material* fMaterial = nullptr;
+    G4MaterialCutsCouple* fCutsCouple = nullptr;
+    std::atomic<G4double> fMass{0.0};
 
     /** This new field is used as instance ID. */
     G4int instanceID;
+
+    /**
+     *  Index for per-thread G4LVMutableData slots, or -1 if immutable.
+     */
+    G4int fInstanceIDifMutable = -1;
+
+    /**
+     *  Mark volume's attributes as 'unchangeable' - ie Placement / Replica
+     *  Mirrors (fInstanceIDifMutable == -1) -- it is kept up-to-date.
+     *  Only an optimisation for 'hot' accessors.
+     */
+    G4bool fImmutable = true;
 
     /** Are contents of volume placements, replica, parameterised or external? */
     EVolume fDaughtersVolumeType;
@@ -570,24 +669,8 @@ class G4LogicalVolume
 
 #include "G4LogicalVolume.icc"
 
-// NOTE:
-//
-// The type G4LVManager is introduced to encapsulate the methods used by
-// both the master thread and worker threads to allocate memory space for
-// the fields encapsulated by the class G4LVData. When each thread
-// initializes the value for these fields, it refers to them using a macro
-// definition defined below. For every G4LogicalVolume instance, there is
-// a corresponding G4LVData instance. All G4LVData instances are organized
-// by the class G4LVManager as an array.
-// The field "int instanceID" is added to the class G4LogicalVolume.
-// The value of this field in each G4LogicalVolume instance is the subscript
-// of the corresponding G4LVData instance.
-// In order to use the class G4LVManager, we add a static member in the class
-// G4LogicalVolume as follows: "static G4LVManager subInstanceManager".
-// For the master thread, the array for G4LVData instances grows dynamically
-// along with G4LogicalVolume instances are created. For each worker thread,
-// it copies the array of G4LVData instances from the master thread.
-// In addition, it invokes a method similiar to the constructor explicitly
-// to achieve the partial effect for each instance in the array.
+// NOTE: "instanceID" is the subscript, for this instance, into the array of
+// G4LVData objects (one per thread) managed by "subInstanceManager". See
+// G4LVData.hh for the full split-class mechanism.
 
 #endif

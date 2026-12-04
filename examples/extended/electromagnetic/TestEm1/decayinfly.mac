@@ -4,7 +4,7 @@
 /control/verbose 2
 /run/verbose 1
 #
-/testem/det/setMat Galactic 
+/testem/det/setMat Galactic
 /testem/det/setSize 10000 km
 #
 /testem/phys/addPhysics  local

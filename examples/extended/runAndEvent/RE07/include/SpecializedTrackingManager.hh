@@ -26,8 +26,8 @@
 /// \file SpecializedTrackingManager.hh
 /// \brief Definition of the SpecializedTrackingManager class
 
-#ifndef SpecializedTrackingManager_h
-#define SpecializedTrackingManager_h 1
+#ifndef SPECIALIZEDTRACKINGMANAGER_H
+#define SPECIALIZEDTRACKINGMANAGER_H
 
 #include "G4VTrackingManager.hh"
 

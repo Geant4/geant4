@@ -189,4 +189,3 @@ Nov 26th, 2004 H.P.Wellisch
 - New 'gflash' submodule, contribution of CMS and ATLAS.
 - Moved original TRD classes to 'trd_models' submodule.
 - Created History file
-

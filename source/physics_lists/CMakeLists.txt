@@ -28,5 +28,5 @@ geant4_add_category(G4physicslists
     G4phys_ctor_limiters
     G4phys_ctor_stopping
     G4phys_lists
-    G4physlist_util 
+    G4physlist_util
 )

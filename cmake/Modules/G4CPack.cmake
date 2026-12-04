@@ -6,7 +6,7 @@
 #-----------------------------------------------------------------------
 # Package up needed system libraries - only for WIN32?
 #
-# for Intel icc suppress warnings about icc libraries not existing for 19. 
+# for Intel icc suppress warnings about icc libraries not existing for 19.
 if(CMAKE_CXX_COMPILER_ID MATCHES "Intel")
    set(CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS_NO_WARNINGS True)
 endif()
@@ -28,7 +28,7 @@ the Geant4 website (https://cern.ch/geant4)
 
 There are three main reference papers for Geant4:
 
-- Nuclear Instruments and Methods in Physics Research A 835 (2016) 186-225 
+- Nuclear Instruments and Methods in Physics Research A 835 (2016) 186-225
   - http://www.sciencedirect.com/science/article/pii/S0168900216306957
 - IEEE Transactions on Nuclear Science 53 No. 1 (2006) 270-278
   - https://ieeexplore.ieee.org/xpls/abs_all.jsp?isnumber=33833&amp;arnumber=1610988&amp;count=33&amp;index=7
@@ -85,7 +85,7 @@ set(CPACK_SOURCE_IGNORE_FILES
   "CONTRIBUTING.*"
   "CODING_GUIDELINES.*"
   "RELEASE_MANAGEMENT.rst"
-  "SHIFTERS.rst" 
+  "SHIFTERS.rst"
   "/GitUtilities/"
   "/tests/"
   "/ReleaseNotes/development"
@@ -192,4 +192,3 @@ cpack_add_component(Data
   DESCRIPTION "Install all Geant4 data files"
   INSTALL_TYPES full
   )
-

@@ -48,13 +48,14 @@
 #include "G4TwoVector.hh"
 #include "G4VCSGface.hh"
 
+#include <vector>
+
 class G4ReduciblePolygon;
 
 struct G4PolyPhiFaceVertex
 {
     G4double x, y, r, z;  // position
-    G4double rNorm,
-      zNorm;  // r/z normal
+    G4double rNorm, zNorm;  // r/z normal
     G4ThreeVector norm3D;  // 3D normal
 
     // Needed for Triangulation Algorithm
@@ -248,6 +249,18 @@ class G4PolyPhiFace : public G4VCSGface
      */
     void CopyStuff(const G4PolyPhiFace& source);
 
+    /**
+     * Handling of edges.
+     */
+    struct EdgeNode
+    {
+        G4double rMin = 0., rMax = 0., zMin = 0., zMax = 0.;
+        G4int begin = 0, count = 0, left = -1, right = -1;
+    };
+    void BuildEdgeIndex();
+    G4int BuildEdgeNode(G4int begin, G4int end);
+    inline G4double EdgeNodeDistance2(const EdgeNode& node, G4double r, G4double z) const;
+
     // Functions used for Triangulation in Case of generic Polygone.
     // The triangulation is used for GetPointOnFace()
 
@@ -332,6 +345,8 @@ class G4PolyPhiFace : public G4VCSGface
                                // is behind the place of this face
     G4double kCarTolerance;  // Surface thickness
     G4double fSurfaceArea = 0.0;  // Surface Area of PolyPhiFace
+    std::vector<G4int> fEdgeOrder;
+    std::vector<EdgeNode> fEdgeNode;
 
     /** Auxiliary pointer to 'corners' used for triangulation.
         Copy structure, changing the structure of 'corners' (ear removal). */

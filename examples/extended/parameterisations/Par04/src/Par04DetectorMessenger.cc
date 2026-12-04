@@ -176,19 +176,24 @@ Par04DetectorMessenger::~Par04DetectorMessenger()
 
 void Par04DetectorMessenger::SetNewValue(G4UIcommand* aCommand, G4String aNewValue)
 {
-  if (aCommand == fPrintCmd) {
+  if (aCommand == fPrintCmd)
+  {
     fDetector->Print();
   }
-  else if (aCommand == fDetectorInnerRadiusCmd) {
+  else if (aCommand == fDetectorInnerRadiusCmd)
+  {
     fDetector->SetInnerRadius(fDetectorInnerRadiusCmd->GetNewDoubleValue(aNewValue));
   }
-  else if (aCommand == fDetectorLengthCmd) {
+  else if (aCommand == fDetectorLengthCmd)
+  {
     fDetector->SetLength(fDetectorInnerRadiusCmd->GetNewDoubleValue(aNewValue));
   }
-  else if (aCommand == fNbLayersCmd) {
+  else if (aCommand == fNbLayersCmd)
+  {
     fDetector->SetNbOfLayers(fNbLayersCmd->GetNewIntValue(aNewValue));
   }
-  else if (aCommand == fAbsorCmd) {
+  else if (aCommand == fAbsorCmd)
+  {
     G4int num;
     G4double thick;
     G4String unt, mat;
@@ -201,21 +206,26 @@ void Par04DetectorMessenger::SetNewValue(G4UIcommand* aCommand, G4String aNewVal
     fDetector->SetAbsorberThickness(num, thick);
     fDetector->SetAbsorberSensitivity(num, sensitive);
   }
-  else if (aCommand == fMeshNbRhoCellsCmd) {
+  else if (aCommand == fMeshNbRhoCellsCmd)
+  {
     fDetector->SetMeshNbOfCells(0, fMeshNbRhoCellsCmd->GetNewIntValue(aNewValue));
   }
-  else if (aCommand == fMeshNbPhiCellsCmd) {
+  else if (aCommand == fMeshNbPhiCellsCmd)
+  {
     fDetector->SetMeshNbOfCells(1, fMeshNbPhiCellsCmd->GetNewIntValue(aNewValue));
     fDetector->SetMeshSizeOfCells(1,
                                   2. * CLHEP::pi / fMeshNbPhiCellsCmd->GetNewIntValue(aNewValue));
   }
-  else if (aCommand == fMeshNbZCellsCmd) {
+  else if (aCommand == fMeshNbZCellsCmd)
+  {
     fDetector->SetMeshNbOfCells(2, fMeshNbZCellsCmd->GetNewIntValue(aNewValue));
   }
-  else if (aCommand == fMeshSizeRhoCellsCmd) {
+  else if (aCommand == fMeshSizeRhoCellsCmd)
+  {
     fDetector->SetMeshSizeOfCells(0, fMeshSizeRhoCellsCmd->GetNewDoubleValue(aNewValue));
   }
-  else if (aCommand == fMeshSizeZCellsCmd) {
+  else if (aCommand == fMeshSizeZCellsCmd)
+  {
     fDetector->SetMeshSizeOfCells(2, fMeshSizeZCellsCmd->GetNewDoubleValue(aNewValue));
   }
 }
@@ -226,28 +236,36 @@ G4String Par04DetectorMessenger::GetCurrentValue(G4UIcommand* aCommand)
 {
   G4String cv;
 
-  if (aCommand == fDetectorInnerRadiusCmd) {
+  if (aCommand == fDetectorInnerRadiusCmd)
+  {
     cv = fDetectorInnerRadiusCmd->ConvertToString(fDetector->GetInnerRadius(), "mm");
   }
-  else if (aCommand == fDetectorLengthCmd) {
+  else if (aCommand == fDetectorLengthCmd)
+  {
     cv = fDetectorLengthCmd->ConvertToString(fDetector->GetLength(), "mm");
   }
-  else if (aCommand == fNbLayersCmd) {
+  else if (aCommand == fNbLayersCmd)
+  {
     cv = fNbLayersCmd->ConvertToString(fDetector->GetNbOfLayers());
   }
-  else if (aCommand == fMeshNbRhoCellsCmd) {
+  else if (aCommand == fMeshNbRhoCellsCmd)
+  {
     cv = fMeshNbRhoCellsCmd->ConvertToString(fDetector->GetMeshNbOfCells()[0]);
   }
-  else if (aCommand == fMeshNbPhiCellsCmd) {
+  else if (aCommand == fMeshNbPhiCellsCmd)
+  {
     cv = fMeshNbPhiCellsCmd->ConvertToString(fDetector->GetMeshNbOfCells()[1]);
   }
-  else if (aCommand == fMeshNbZCellsCmd) {
+  else if (aCommand == fMeshNbZCellsCmd)
+  {
     cv = fMeshNbZCellsCmd->ConvertToString(fDetector->GetMeshNbOfCells()[2]);
   }
-  else if (aCommand == fMeshSizeRhoCellsCmd) {
+  else if (aCommand == fMeshSizeRhoCellsCmd)
+  {
     cv = fMeshSizeRhoCellsCmd->ConvertToString(fDetector->GetMeshSizeOfCells()[0]);
   }
-  else if (aCommand == fMeshSizeZCellsCmd) {
+  else if (aCommand == fMeshSizeZCellsCmd)
+  {
     cv = fMeshSizeZCellsCmd->ConvertToString(fDetector->GetMeshSizeOfCells()[2]);
   }
   return cv;

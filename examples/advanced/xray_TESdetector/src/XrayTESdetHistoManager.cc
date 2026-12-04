@@ -32,14 +32,13 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "XrayTESdetHistoManager.hh"
+
 #include "G4AnalysisManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-XrayTESdetHistoManager::XrayTESdetHistoManager()
-  : fFileName("example")
+XrayTESdetHistoManager::XrayTESdetHistoManager() : fFileName("example")
 {
   fBook();
 }

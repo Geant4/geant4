@@ -1,9 +1,9 @@
 {
   gROOT->Reset();
-  
-  // Draw histos filled by Geant4 simulation 
-  //   
-  TFile f("allproc.root");  
+
+  // Draw histos filled by Geant4 simulation
+  //
+  TFile f("allproc.root");
   TCanvas* c1 = new TCanvas("c1", "  ");
 
   c1->Divide(3,1);
@@ -21,7 +21,7 @@
   // c1->SetLogy(1);
   TH1D* hist2 = (TH1D*)f.Get("h2");
   hist2->Draw("HIST");
-  
+
   TH1D* hist12 = (TH1D*)f.Get("h12");
   hist12->SetLineColor(2);
   hist12->Draw("HIST SAME");
@@ -30,11 +30,11 @@
   // c1->SetLogy(1);
   TH1D* hist3 = (TH1D*)f.Get("h3");
   hist3->Draw("HIST");
-    
+
   TH1D* hist13 = (TH1D*)f.Get("h13");
   hist13->SetLineColor(2);
-  hist13->Draw("HIST SAME");          
+  hist13->Draw("HIST SAME");
 
   c1->Print("allproc.gif");
   c1->Close();
-}  
+}

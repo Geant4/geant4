@@ -39,4 +39,3 @@ foreach(_script ${exMPI02_SCRIPTS})
     COPYONLY
     )
 endforeach()
-

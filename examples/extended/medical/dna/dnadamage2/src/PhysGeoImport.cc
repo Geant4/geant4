@@ -126,7 +126,8 @@ G4LogicalVolume* PhysGeoImport::CreateLogicVolumeXYZ(G4String fileName)
   G4int index = 0;
   G4double cAngle = 0;
   G4double pi = CLHEP::pi;
-  for (int vertex = 0; vertex < nVertex - 1; vertex++) {
+  for (int vertex = 0; vertex < nVertex - 1; vertex++)
+  {
     xin = fVertexes[vertex][0] - fOffsetX;
     yin = fVertexes[vertex][1] - fOffsetY;
     zin = fVertexes[vertex][2] - fOffsetZ;
@@ -142,7 +143,8 @@ G4LogicalVolume* PhysGeoImport::CreateLogicVolumeXYZ(G4String fileName)
     G4double dl = 1.0 / (lenght / (3.4 * angstrom));
     G4int nChain = (fVertexes[vertex] - fVertexes[vertex + 1]).mag() / (0.34 * nm);
 
-    for (G4int nseg = 0; nseg < nChain; nseg++) {
+    for (G4int nseg = 0; nseg < nChain; nseg++)
+    {
       cAngle += ang;
 
       G4double theta = cAngle;
@@ -289,7 +291,8 @@ void PhysGeoImport::ReadFile(G4String fileName)
   fXMin = 1 * mm, fYMin = 1 * mm, fZMin = 1 * mm;
   fXMax = -1 * mm, fYMax = -1 * mm, fZMax = -1 * mm;
   std::ifstream plasmidFile(fileName);
-  while (true) {
+  while (true)
+  {
     plasmidFile >> x >> y >> z;
     if (!plasmidFile.good()) break;
     x *= nm;
@@ -309,7 +312,8 @@ void PhysGeoImport::ReadFile(G4String fileName)
   fOffsetZ = (fZMin + fZMax) * 0.5;
 
   std::vector<G4ThreeVector> VertRed;
-  for (size_t i = 0; i < fVertexes.size(); i++) {
+  for (size_t i = 0; i < fVertexes.size(); i++)
+  {
     if (i % 15 == 0) VertRed.push_back(fVertexes[i]);
   }
 

@@ -33,43 +33,36 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // MaxTimeCuts header
 // --------------------------------------------------------------
 
-#ifndef DMXMaxTimeCuts_h
-#define DMXMaxTimeCuts_h 1
+#ifndef DMXMAXTIMECUTS_H
+#define DMXMAXTIMECUTS_H
+
+#include "DMXSpecialCuts.hh"
 
 #include "G4ios.hh"
 #include "globals.hh"
-#include "DMXSpecialCuts.hh"
-
 
 class DMXMaxTimeCuts : public DMXSpecialCuts
 {
-  public:     
+  public:
+    DMXMaxTimeCuts(const G4String& processName = "DMXMaxTimeCuts");
 
-     DMXMaxTimeCuts(const G4String& processName ="DMXMaxTimeCuts" );
+    virtual ~DMXMaxTimeCuts();
 
-     virtual ~DMXMaxTimeCuts();
+    // PostStep GPIL
+    virtual G4double PostStepGetPhysicalInteractionLength(const G4Track& track,
+                                                          G4double previousStepSize,
+                                                          G4ForceCondition* condition);
 
-     // PostStep GPIL
-     virtual G4double PostStepGetPhysicalInteractionLength(
-                             const G4Track& track,
-			     G4double   previousStepSize,
-			     G4ForceCondition* condition
-			    );
-            
-			    
   private:
-  
-  // hide assignment operator as private 
-      DMXMaxTimeCuts(DMXMaxTimeCuts&);
-      DMXMaxTimeCuts& operator=(const DMXMaxTimeCuts& right);
-
+    // hide assignment operator as private
+    DMXMaxTimeCuts(DMXMaxTimeCuts&);
+    DMXMaxTimeCuts& operator=(const DMXMaxTimeCuts& right);
 };
 
 #endif
-

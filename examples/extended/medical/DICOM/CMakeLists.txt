@@ -26,7 +26,7 @@ if(G4DICOM_USE_HEAD)
   include(DownloadDICOMData)
 endif()
 
-# If we choose to use DCMTK, we must find it, then build the interface to it 
+# If we choose to use DCMTK, we must find it, then build the interface to it
 # TODO: Make this work with DCMTK 3
 if(G4DICOM_USE_DCMTK)
   add_subdirectory(G4DicomReader)
@@ -38,5 +38,3 @@ add_subdirectory(G4DicomCore)
 # Build the example applications
 add_subdirectory(DICOM1)
 add_subdirectory(DICOM2)
-
-

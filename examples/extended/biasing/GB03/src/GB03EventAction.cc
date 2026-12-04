@@ -62,16 +62,19 @@ void GB03EventAction::EndOfEventAction(const G4Event* event)
   auto* hodoCollection =
     static_cast<GB03HodoHitsCollection*>(event->GetHCofThisEvent()->GetHC(hodoCID));
 
-  for (std::size_t i = 0; i < hodoCollection->entries(); i++) {
+  for (std::size_t i = 0; i < hodoCollection->entries(); i++)
+  {
     auto id = (*hodoCollection)[i]->GetId();
     auto w = (*hodoCollection)[i]->GetWeight();
     auto Ek = (*hodoCollection)[i]->GetEkin();
     auto xpos = (*hodoCollection)[i]->GetPos().x();
-    if (id == 2112) {  // neutron
+    if (id == 2112)
+    {  // neutron
       analysisManager->FillH1(0, Ek, w);  // Ekin (Mev)
       analysisManager->FillH1(2, xpos / cm, w);  // n hits - x pos
     }
-    else if (id == 22) {  // gamma
+    else if (id == 22)
+    {  // gamma
       analysisManager->FillH1(1, Ek, w);  // Ekin (Mev)
       analysisManager->FillH1(3, xpos / cm, w);  // gamma hits - x pos
     }

@@ -64,7 +64,8 @@ void PhantomSD::Initialize(G4HCofThisEvent*)
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
   ++fCounter;
-  if (run->GetVerbose()) {
+  if (run->GetVerbose())
+  {
     G4cout << "PhantomSD: Begin Of Event # " << fCounter << G4endl;
   }
 }
@@ -78,7 +79,8 @@ G4bool PhantomSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
   G4double edep = aStep->GetTotalEnergyDeposit();
 
   // only if there is energy deposition
-  if (0.0 < edep) {
+  if (0.0 < edep)
+  {
     G4ThreeVector p1 = aStep->GetPreStepPoint()->GetPosition();
     G4ThreeVector p2 = aStep->GetPostStepPoint()->GetPosition();
     G4double x1 = p1.x();
@@ -96,7 +98,8 @@ G4bool PhantomSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 
     run->AddPhantomStep(edep, r1, z1, r2, z2, r0, z0);
 
-    if (run->GetVerbose()) {
+    if (run->GetVerbose())
+    {
       G4cout << "PhantomSD: energy = " << edep / MeV
              << " MeV is deposited at the step at r1,z1= " << r1 << " " << z1 << "; r2,z2= " << r2
              << " " << z2 << G4endl;

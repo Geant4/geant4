@@ -48,7 +48,7 @@ G4ParticleChangeForMSC::G4ParticleChangeForMSC()
 G4Step* G4ParticleChangeForMSC::UpdateStepForAlongStep(G4Step* pStep)
 {
   // update the G4Step specific attributes
-  pStep->SetStepLength(theTrueStepLength);
+  UpdateStepLengthAndTime(pStep);
 
   // multiple scattering calculates the final state of the particle
   G4StepPoint* pPostStepPoint = pStep->GetPostStepPoint();

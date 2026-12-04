@@ -26,8 +26,8 @@
 /// \file RE05CalorimeterHit.hh
 /// \brief Definition of the RE05CalorimeterHit class
 
-#ifndef RE05CalorimeterHit_h
-#define RE05CalorimeterHit_h 1
+#ifndef RE05CALORIMETERHIT_H
+#define RE05CALORIMETERHIT_H
 
 #include "G4Allocator.hh"
 #include "G4LogicalVolume.hh"

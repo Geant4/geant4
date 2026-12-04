@@ -99,7 +99,8 @@ void NeutronHPphysics::ConstructProcess()
   process1->AddDataSet(new G4ParticleHPElasticData());
   //
   // model1b
-  if (fThermal) {
+  if (fThermal)
+  {
     model1a->SetMinEnergy(4 * eV);
     G4ParticleHPThermalScattering* model1b = new G4ParticleHPThermalScattering();
     process1->RegisterMe(model1b);

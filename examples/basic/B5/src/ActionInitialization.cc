@@ -39,8 +39,7 @@ namespace B5
 
 void ActionInitialization::BuildForMaster() const
 {
-  auto eventAction = new EventAction;
-  SetUserAction(new RunAction(eventAction));
+  SetUserAction(new RunAction(nullptr));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

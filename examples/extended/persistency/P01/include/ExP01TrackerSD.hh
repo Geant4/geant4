@@ -26,8 +26,8 @@
 /// \file ExP01TrackerSD.hh
 /// \brief Definition of the ExP01TrackerSD class
 
-#ifndef ExP01TrackerSD_h
-#define ExP01TrackerSD_h 1
+#ifndef EXP01TRACKERSD_H
+#define EXP01TRACKERSD_H
 
 #include "ExP01TrackerHit.hh"
 

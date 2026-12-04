@@ -32,9 +32,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
-#ifndef XrayTESdetRunAction_h
-#define XrayTESdetRunAction_h 1
+#ifndef XRAYTESDETRUNACTION_H
+#define XRAYTESDETRUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
@@ -46,14 +45,12 @@ class XrayTESdetHistoManager;
 class XrayTESdetRunAction : public G4UserRunAction
 {
   public:
-
     explicit XrayTESdetRunAction();
     ~XrayTESdetRunAction() override;
     void BeginOfRunAction(const G4Run*) override;
     void EndOfRunAction(const G4Run*) override;
 
   private:
-
     XrayTESdetHistoManager* fHistoManager;
 };
 

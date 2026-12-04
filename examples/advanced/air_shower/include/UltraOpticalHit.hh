@@ -29,76 +29,71 @@
 // --------------------------------------------------------------
 //
 // Code developed by:
-// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues 
+// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues
 //
 //   **********************************************
 //   *        UltraOpticalHit.hh
 //   **********************************************
-//    
-//    Classe defining an optical photon hit in the photomultiplier
-//    Data members are the photon energy and incidence position 
 //
-#ifndef UltraOpticalHit_h
-#define UltraOpticalHit_h 1
+//    Classe defining an optical photon hit in the photomultiplier
+//    Data members are the photon energy and incidence position
+//
+#ifndef ULTRAOPTICALHIT_H
+#define ULTRAOPTICALHIT_H
 
-#include "G4VHit.hh"
-#include "G4THitsCollection.hh"
 #include "G4Allocator.hh"
+#include "G4THitsCollection.hh"
 #include "G4ThreeVector.hh"
+#include "G4VHit.hh"
 
 class UltraOpticalHit : public G4VHit
 {
-public:
-  
-  UltraOpticalHit();
-  ~UltraOpticalHit();
-  UltraOpticalHit(const UltraOpticalHit&);
-  const UltraOpticalHit& operator=(const UltraOpticalHit&);
-  G4bool operator==(const UltraOpticalHit&) const;
-  
-  inline void* operator new(size_t);
-  inline void  operator delete(void*);
-  
-  void Draw();
-  void Print();
+  public:
+    UltraOpticalHit();
+    ~UltraOpticalHit();
+    UltraOpticalHit(const UltraOpticalHit&);
+    const UltraOpticalHit& operator=(const UltraOpticalHit&);
+    G4bool operator==(const UltraOpticalHit&) const;
 
-private:
-  
-  G4double      fPhotEne;            // Photon energy energy 
-  G4ThreeVector fPhotPos;            // Position of the hit
+    inline void* operator new(size_t);
+    inline void operator delete(void*);
 
-public:
+    void Draw();
+    void Print();
 
-  // Set functions to store information on hits  
-  inline void SetEnergy(G4double fEn)   {fPhotEne= fEn;}
-  inline void SetPosition(G4ThreeVector xyz) {fPhotPos = xyz;}
+  private:
+    G4double fPhotEne;  // Photon energy energy
+    G4ThreeVector fPhotPos;  // Position of the hit
 
-  // Get functions to acess information on hits
-  inline G4double      GetEnergy()    {return fPhotEne; }
-  inline G4ThreeVector GetPosition()  {return fPhotPos; } 
+  public:
+    // Set functions to store information on hits
+    inline void SetEnergy(G4double fEn) { fPhotEne = fEn; }
+    inline void SetPosition(G4ThreeVector xyz) { fPhotPos = xyz; }
 
+    // Get functions to acess information on hits
+    inline G4double GetEnergy() { return fPhotEne; }
+    inline G4ThreeVector GetPosition() { return fPhotPos; }
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 typedef G4THitsCollection<UltraOpticalHit> UltraOpticalHitsCollection;
 
-extern G4ThreadLocal G4Allocator<UltraOpticalHit> *UltraOpticalHitAllocator;
+extern G4ThreadLocal G4Allocator<UltraOpticalHit>* UltraOpticalHitAllocator;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 inline void* UltraOpticalHit::operator new(size_t)
 {
-  if (!UltraOpticalHitAllocator)
-    UltraOpticalHitAllocator = new G4Allocator<UltraOpticalHit>;
-  return (void*) UltraOpticalHitAllocator->MallocSingle();  
+  if (!UltraOpticalHitAllocator) UltraOpticalHitAllocator = new G4Allocator<UltraOpticalHit>;
+  return (void*)UltraOpticalHitAllocator->MallocSingle();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 inline void UltraOpticalHit::operator delete(void* aHit)
 {
-  UltraOpticalHitAllocator->FreeSingle((UltraOpticalHit*) aHit);
+  UltraOpticalHitAllocator->FreeSingle((UltraOpticalHit*)aHit);
 }
 
 #endif

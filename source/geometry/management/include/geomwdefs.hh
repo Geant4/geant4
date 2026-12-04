@@ -45,4 +45,16 @@
 #  define G4GEOM_DLL
 #endif /* WIN32 */
 
+// Explicit import/export for data required by multithreaded DLL clients.
+// G4DLLEXPORT and G4DLLIMPORT are intentionally empty in MT configurations.
+#if defined(WIN32) && defined(G4LIB_BUILD_DLL)
+#  if defined G4GEOM_ALLOC_EXPORT
+#    define G4MTGEOM_DLL __declspec(dllexport)
+#  else
+#    define G4MTGEOM_DLL __declspec(dllimport)
+#  endif
+#else
+#  define G4MTGEOM_DLL
+#endif
+
 #endif /* G4GEOMWDEFS_HH */

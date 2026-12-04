@@ -33,8 +33,10 @@
 
 #include "G4EmCalculator.hh"
 #include "G4Gamma.hh"
+#include "G4ProcessManager.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4UnitsTable.hh"
+#include "G4VProcess.hh"
 
 #include <iomanip>
 
@@ -54,10 +56,12 @@ void Run::SetPrimary(G4ParticleDefinition* particle, G4double energy)
 void Run::CountProcesses(G4String procName)
 {
   std::map<G4String, G4int>::iterator it = fProcCounter.find(procName);
-  if (it == fProcCounter.end()) {
+  if (it == fProcCounter.end())
+  {
     fProcCounter[procName] = 1;
   }
-  else {
+  else
+  {
     fProcCounter[procName]++;
   }
 }
@@ -74,13 +78,16 @@ void Run::Merge(const G4Run* run)
 
   // map: processes count
   std::map<G4String, G4int>::const_iterator it;
-  for (it = localRun->fProcCounter.begin(); it != localRun->fProcCounter.end(); ++it) {
+  for (it = localRun->fProcCounter.begin(); it != localRun->fProcCounter.end(); ++it)
+  {
     G4String procName = it->first;
     G4int localCount = it->second;
-    if (fProcCounter.find(procName) == fProcCounter.end()) {
+    if (fProcCounter.find(procName) == fProcCounter.end())
+    {
       fProcCounter[procName] = localCount;
     }
-    else {
+    else
+    {
       fProcCounter[procName] += localCount;
     }
   }
@@ -113,7 +120,8 @@ void Run::EndOfRun()
   G4int survive = 0;
   G4cout << "\n Process calls frequency --->";
   std::map<G4String, G4int>::iterator it;
-  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++) {
+  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++)
+  {
     G4String procName = it->first;
     G4int count = it->second;
     totalCount += count;
@@ -122,7 +130,8 @@ void Run::EndOfRun()
   }
   G4cout << G4endl;
 
-  if (totalCount == 0) {
+  if (totalCount == 0)
+  {
     G4cout.precision(dfprec);
     return;
   };
@@ -148,8 +157,16 @@ void Run::EndOfRun()
   G4cout << "\n Verification from G4EmCalculator: \n";
   G4EmCalculator emCalculator;
   G4double sumc = 0.0;
-  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++) {
-    G4String procName = it->first;
+  // Include every active EM process, even if it was not sampled in this run.
+  auto processManager = fParticle->GetProcessManager();
+  auto processes = processManager->GetProcessList();
+  for (G4int i = 0; i < processManager->GetProcessListLength(); ++i)
+  {
+    auto process = (*processes)[i];
+    if (process->GetProcessType() != fElectromagnetic
+        || !processManager->GetProcessActivation(process))
+      continue;
+    G4String procName = process->GetProcessName();
     G4double massSigma =
       emCalculator.GetCrossSectionPerVolume(fEkin, fParticle, procName, material) / density;
     if (fParticle == G4Gamma::Gamma())

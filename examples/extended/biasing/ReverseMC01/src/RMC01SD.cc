@@ -120,7 +120,8 @@ G4bool RMC01SD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 
   G4StepPoint* preStepPoint = aStep->GetPreStepPoint();
 
-  if (preStepPoint->GetStepStatus() == fGeomBoundary) {
+  if (preStepPoint->GetStepStatus() == fGeomBoundary)
+  {
     // Entering the sensitive volume
     weight = preStepPoint->GetWeight();
     G4double eKin = preStepPoint->GetKineticEnergy();

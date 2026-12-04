@@ -45,15 +45,15 @@ It must **not** be used as a substitute for writing good git commit messages!
 20 October 21: V.Ivanchenko (emhighenergy-V10-07-06)
 - G4AnnihiToMuPair - added option of tau+tau- pair production;
     optimized computation of cross sections in compounds;
-    added process sub-type via enumerator 
+    added process sub-type via enumerator
 
 16 August 2021: J.Hahnfeld (emhighenergy-V10-07-05)
 - G4AnnihiToMuPair - return DBL_MAX if below threshold energy,
   remember G4LossTableManager for correct deregistration in MT mode
 
 18 July 21: V.Ivanchenko  (emhighenergy-V10-07-04)
-- G4mplIonisationModel, G4mplIonisationWithDeltaModel - updated 
-    according to change of G4VEmFluctuationModel signature 
+- G4mplIonisationModel, G4mplIonisationWithDeltaModel - updated
+    according to change of G4VEmFluctuationModel signature
 
 15 May 21: V.Ivanchenko  (emhighenergy-V10-07-03)
 - G4eeToHadrons - updated integral type
@@ -376,4 +376,3 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 29 Nov 04: V.Ivant (highenergy-V06-02-00)
 - Created
-

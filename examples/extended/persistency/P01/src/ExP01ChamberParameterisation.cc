@@ -48,10 +48,12 @@ ExP01ChamberParameterisation::ExP01ChamberParameterisation(
   fHalfLengthFirst = 0.5 * lengthInitial;
   // fHalfLengthLast = lengthFinal;
   fHalfLengthIncr = 0;
-  if (NoChambers > 0) {
+  if (NoChambers > 0)
+  {
     fHalfLengthIncr = 0.5 * (lengthFinal - lengthInitial) / NoChambers;
 
-    if (spacingZ < widthChamber) {
+    if (spacingZ < widthChamber)
+    {
       G4Exception("ExN02ChamberParameterisation::ExN02ChamberParameterisation()", "InvalidSetup",
                   FatalException, "Width>Spacing");
     }

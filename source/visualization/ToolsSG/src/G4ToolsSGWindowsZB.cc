@@ -29,7 +29,7 @@
 
 #include "G4ToolsSGViewer.hh"
 
-#include <toolx/Windows/zb_viewer>
+#include <toolx/Windows/zb_viewer.hh>
 
 G4ToolsSGWindowsZB::G4ToolsSGWindowsZB()
   : parent(

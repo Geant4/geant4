@@ -43,6 +43,7 @@
 #  define G4NAVIGATOR_HH
 
 #  include "G4AffineTransform.hh"
+#  include "G4Exception.hh"
 #  include "G4LogicalVolume.hh"  // Used in inline methods
 #  include "G4NavigationHistory.hh"
 #  include "G4NormalNavigation.hh"
@@ -443,6 +444,27 @@ class G4Navigator
      * => Locate with use direction rather than simple, fast logic.
      */
     void InformLastStep(G4double lastStep, G4bool entersDaughtVol, G4bool exitsMotherVol);
+
+    /**
+     * Validates and refreshes a touchable handle if relocation indicates the
+     * tracked volume hierarchy is stale or the point has moved outside the
+     * world. The returned handle is guaranteed to be a usable navigator state.
+     */
+    G4TouchableHandle CheckAndConfirmTouchable(const G4TouchableHandle& candidateTouchableHandle,
+                                               const G4ThreeVector& position = G4ThreeVector(),
+                                               const G4ThreeVector& direction = G4ThreeVector(),
+                                               G4bool reportOutsideWorld = false);
+
+    /**
+     * Produce a diagnostic description for a point that is found to be
+     * outside the world after relocation. The returned text collects the
+     * location, previous volume, relocation result and world-volume checks.
+     */
+    std::ostringstream ReportOutsidePoint(const G4ThreeVector& position,
+                                          const G4ThreeVector& direction,
+                                          const G4VPhysicalVolume* expectedPhysicalVolume,
+                                          G4int originalDepth,
+                                          const G4VPhysicalVolume* foundPhysicalVolume) const;
 
   protected:
 

@@ -23,7 +23,7 @@ include(${Geant4_USE_FILE})
 #----------------------------------------------------------------------------
 # Locate sources and headers for this project
 #
-include_directories(${PROJECT_SOURCE_DIR}/include 
+include_directories(${PROJECT_SOURCE_DIR}/include
                     ${Geant4_INCLUDE_DIR})
 file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
 file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
@@ -41,8 +41,8 @@ target_link_libraries(electronScattering2 ${Geant4_LIBRARIES} )
 #
 file(GLOB_RECURSE electronScattering2_SCRIPTS RELATIVE ${PROJECT_SOURCE_DIR} electronScattering2.in macros/*.mac)
 foreach(_script ${electronScattering2_SCRIPTS})
-  configure_file(${PROJECT_SOURCE_DIR}/${_script} 
-                 ${PROJECT_BINARY_DIR}/${_script} 
+  configure_file(${PROJECT_SOURCE_DIR}/${_script}
+                 ${PROJECT_BINARY_DIR}/${_script}
                  COPYONLY)
 endforeach()
 
@@ -50,4 +50,3 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS electronScattering2 DESTINATION bin)
-

@@ -15,4 +15,3 @@ for FILE in `ls $DIRNAME/src`; do
 done
 
 echo "... clean_files.sh from $1 finished"
-

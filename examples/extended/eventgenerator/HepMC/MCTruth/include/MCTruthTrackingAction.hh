@@ -35,7 +35,7 @@
 //
 // --------------------------------------------------------------
 #ifndef INCLUDE_MCTRUTHTRACKINGACTION_H
-#define INCLUDE_MCTRUTHTRACKINGACTION_H 1
+#define INCLUDE_MCTRUTHTRACKINGACTION_H
 
 #include "MCTruthManager.hh"
 

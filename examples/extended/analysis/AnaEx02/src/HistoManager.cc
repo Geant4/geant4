@@ -51,9 +51,12 @@ void HistoManager::Book()
   //
   G4String fileName = "AnaEx02.root";
   fRootFile = new TFile(fileName, "RECREATE");
-  if (fRootFile == nullptr) {
-    G4cout << " HistoManager::Book :"
-           << " problem creating the ROOT TFile " << G4endl;
+  if (fRootFile->IsZombie() || !fRootFile->IsWritable())
+  {
+    delete fRootFile;
+    fRootFile = nullptr;
+    G4Exception("HistoManager::Book", "AnaEx02File001", FatalException,
+                "Cannot create writable output file AnaEx02.root.");
     return;
   }
 
@@ -66,8 +69,10 @@ void HistoManager::Book()
   // id = 3
   fHisto[3] = new TH1D("LGap", "trackL in gap (mm)", 100, 0., 50 * CLHEP::cm);
 
-  for (G4int i = 0; i < kMaxHisto; ++i) {
-    if (fHisto[i] == nullptr) {
+  for (G4int i = 0; i < kMaxHisto; ++i)
+  {
+    if (fHisto[i] == nullptr)
+    {
       G4cout << "\n can't create histo " << i << G4endl;
     }
   }
@@ -89,12 +94,17 @@ void HistoManager::Book()
 
 void HistoManager::Save()
 {
-  if (fRootFile == nullptr) {
+  if (fRootFile == nullptr)
+  {
     return;
   }
 
   fRootFile->Write();  // Writing the histograms to the file
   fRootFile->Close();  // and closing the tree (and the file)
+  delete fRootFile;
+  fRootFile = nullptr;
+  fHisto.fill(nullptr);
+  fNtuple1 = fNtuple2 = nullptr;
 
   G4cout << "\n----> Histograms and ntuples are saved\n" << G4endl;
 }
@@ -103,12 +113,14 @@ void HistoManager::Save()
 
 void HistoManager::FillHisto(G4int ih, G4double xbin, G4double weight)
 {
-  if (ih >= kMaxHisto) {
+  if (ih >= kMaxHisto)
+  {
     G4cerr << "---> warning from HistoManager::FillHisto() : histo " << ih
            << " does not exist. (xbin=" << xbin << " weight=" << weight << ")" << G4endl;
     return;
   }
-  if (fHisto[ih] != nullptr) {
+  if (fHisto[ih] != nullptr)
+  {
     fHisto[ih]->Fill(xbin, weight);
   }
 }
@@ -117,12 +129,14 @@ void HistoManager::FillHisto(G4int ih, G4double xbin, G4double weight)
 
 void HistoManager::Normalize(G4int ih, G4double fac)
 {
-  if (ih >= kMaxHisto) {
+  if (ih >= kMaxHisto)
+  {
     G4cout << "---> warning from HistoManager::Normalize() : histo " << ih
            << " does not exist. (fac=" << fac << ")" << G4endl;
     return;
   }
-  if (fHisto[ih] != nullptr) {
+  if (fHisto[ih] != nullptr)
+  {
     fHisto[ih]->Scale(fac);
   }
 }
@@ -137,10 +151,12 @@ void HistoManager::FillNtuple(G4double energyAbs, G4double energyGap, G4double t
   fLabs = trackLAbs;
   fLgap = trackLGap;
 
-  if (fNtuple1 != nullptr) {
+  if (fNtuple1 != nullptr)
+  {
     fNtuple1->Fill();
   }
-  if (fNtuple2 != nullptr) {
+  if (fNtuple2 != nullptr)
+  {
     fNtuple2->Fill();
   }
 }
@@ -150,14 +166,17 @@ void HistoManager::FillNtuple(G4double energyAbs, G4double energyGap, G4double t
 void HistoManager::PrintStatistic()
 {
   G4cout << "\n ----> print histograms statistic \n" << G4endl;
-  for (auto h1 : fHisto) {
+  for (auto h1 : fHisto)
+  {
     const G4String name = h1->GetName();
 
     G4String unitCategory;
-    if (name[0] == 'E') {
+    if (name[0] == 'E')
+    {
       unitCategory = "Energy";
     }
-    if (name[0] == 'L') {
+    if (name[0] == 'L')
+    {
       unitCategory = "Length";
     }
 

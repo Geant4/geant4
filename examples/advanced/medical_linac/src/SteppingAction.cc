@@ -30,8 +30,9 @@
 // (1) Istituto Superiore di Sanita' and INFN Roma, Italy
 // (2) Univ. La Sapienza and INFN Roma, Italy
 
-#include "DetectorConstruction.hh"
 #include "SteppingAction.hh"
+
+#include "DetectorConstruction.hh"
 
 #include <G4RunManager.hh>
 #include <G4Step.hh>
@@ -39,46 +40,46 @@
 
 void SteppingAction::UserSteppingAction(const G4Step* aStep)
 {
-  DetectorConstruction* detector = (DetectorConstruction*)
-    G4RunManager::GetRunManager() -> GetUserDetectorConstruction();
-  
-  G4double fFilterZ = detector -> GetFFilterZ();
-  G4double fFilterRadius = detector -> GetFFilterRadius();
-  
+  DetectorConstruction* detector =
+    (DetectorConstruction*)G4RunManager::GetRunManager()->GetUserDetectorConstruction();
+
+  G4double fFilterZ = detector->GetFFilterZ();
+  G4double fFilterRadius = detector->GetFFilterRadius();
+
   G4String particleName;
-  
-  G4VPhysicalVolume* volume = aStep -> GetPostStepPoint() -> GetTouchable() -> GetVolume();
-  
-  const G4ThreeVector momentumDir = aStep -> GetTrack()->  GetMomentumDirection();
+
+  G4VPhysicalVolume* volume = aStep->GetPostStepPoint()->GetTouchable()->GetVolume();
+
+  const G4ThreeVector momentumDir = aStep->GetTrack()->GetMomentumDirection();
   if (momentumDir.z() < 0)
+  {
+    aStep->GetTrack()->SetTrackStatus(fStopAndKill);
+  }
+
+  if (volume != nullptr)
+  {
+    G4String volumeName = volume->GetName();
+
+    if (volumeName == "Jaw1XPV" || volumeName == "Jaw2XPV" || volumeName == "Jaw1YPV"
+        || volumeName == "Jaw2YPV")
     {
-		aStep->GetTrack()->SetTrackStatus(fStopAndKill);
+      aStep->GetTrack()->SetTrackStatus(fStopAndKill);
     }
-  
-  if ( volume != nullptr )
+  }
+
+  if (aStep->GetPreStepPoint()->GetTouchable()->GetVolume() != nullptr)
+  {
+    if (aStep->GetPreStepPoint()->GetTouchable()->GetVolume()->GetName() == "TargetPV"
+        || aStep->GetPreStepPoint()->GetTouchable()->GetVolume()->GetName() == "PriCollUpperPV"
+        || aStep->GetPreStepPoint()->GetTouchable()->GetVolume()->GetName() == "PriCollMiddlePV"
+        || aStep->GetPreStepPoint()->GetTouchable()->GetVolume()->GetName() == "PriCollLowererPV"
+        || aStep->GetPreStepPoint()->GetTouchable()->GetVolume()->GetName() == "ffPV")
     {
-      G4String volumeName = volume -> GetName();
-      
-      if (volumeName == "Jaw1XPV" || volumeName == "Jaw2XPV"
-	  || volumeName == "Jaw1YPV" || volumeName == "Jaw2YPV" )
-	{
-	  aStep->GetTrack()->SetTrackStatus(fStopAndKill);
-	}
+      if (std::abs(momentumDir.getX() / momentumDir.getZ()) > fFilterRadius / fFilterZ
+          || std::abs(momentumDir.getY() / momentumDir.getZ()) > fFilterRadius / fFilterZ)
+      {
+        aStep->GetTrack()->SetTrackStatus(fStopAndKill);
+      }
     }
-  
-  if (aStep -> GetPreStepPoint() -> GetTouchable() -> GetVolume() != nullptr )
-    {
-      if (aStep -> GetPreStepPoint() -> GetTouchable() -> GetVolume() -> GetName() == "TargetPV" ||
-	  aStep -> GetPreStepPoint() -> GetTouchable() -> GetVolume() -> GetName() == "PriCollUpperPV" ||
-	  aStep -> GetPreStepPoint() -> GetTouchable() -> GetVolume() -> GetName() == "PriCollMiddlePV" ||
-	  aStep -> GetPreStepPoint() -> GetTouchable() -> GetVolume() -> GetName() == "PriCollLowererPV" ||
-	  aStep -> GetPreStepPoint() -> GetTouchable() -> GetVolume() -> GetName() ==  "ffPV")
-	{
-	  if (std::abs(momentumDir.getX()/momentumDir.getZ()) > fFilterRadius/fFilterZ ||
-	      std::abs(momentumDir.getY()/momentumDir.getZ()) > fFilterRadius/fFilterZ )
-	    {
-	      aStep->GetTrack()->SetTrackStatus(fStopAndKill);
-	    }
-	}
-    }
+  }
 }

@@ -70,16 +70,20 @@ PrimaryGeneratorMessenger::~PrimaryGeneratorMessenger()
 
 void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fPolarCmd) {
+  if (command == fPolarCmd)
+  {
     G4double angle = fPolarCmd->GetNewDoubleValue(newValue);
-    if (angle == -360.0 * deg) {
+    if (angle == -360.0 * deg)
+    {
       fPrimaryAction->SetOptPhotonPolar();
     }
-    else {
+    else
+    {
       fPrimaryAction->SetOptPhotonPolar(angle);
     }
   }
-  else if (command == fRandomDirectionCmd) {
+  else if (command == fRandomDirectionCmd)
+  {
     fPrimaryAction->SetRandomDirection(true);
   }
 }

@@ -28,27 +28,23 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 #include "XrayTelActionInitializer.hh"
 
+#include "XrayTelPrimaryGeneratorAction.hh"
 #include "XrayTelRunAction.hh"
 #include "XrayTelSteppingAction.hh"
-#include "XrayTelPrimaryGeneratorAction.hh"
+
 #include "G4GeneralParticleSource.hh"
 
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+XrayTelActionInitializer::XrayTelActionInitializer() : G4VUserActionInitialization() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-XrayTelActionInitializer::XrayTelActionInitializer() : 
-  G4VUserActionInitialization()
-{
-}
+XrayTelActionInitializer::~XrayTelActionInitializer() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-XrayTelActionInitializer::~XrayTelActionInitializer() {
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-void XrayTelActionInitializer::Build() const 
+void XrayTelActionInitializer::Build() const
 {
   SetUserAction(new XrayTelPrimaryGeneratorAction());
   SetUserAction(new XrayTelRunAction());
@@ -63,5 +59,3 @@ void XrayTelActionInitializer::BuildForMaster() const
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-

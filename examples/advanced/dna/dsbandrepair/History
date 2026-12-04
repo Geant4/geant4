@@ -4,6 +4,18 @@ See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
 which **must** added in reverse chronological order (newest at the top). It must **not**
 be used as a substitute for writing good git commit messages!
 
+## 2026-07-21 John Apostolakis (dsbandrepair-V11-04-01)
+
+- Adjusted to revision of split-class design in G4LogicalVolume (to reduce memory
+  and cache use.)
+
+  Because (VoxelParameterisation reassigns the physical volume's logical volume,
+  DetectorConstruction needs to request, on the master thread, the (optional) consistency
+  pass to runs at geometry close:
+    G4GeometryManager::GetInstance()->CheckParameterisedReassignmentAtClose(true);
+  This discovers every logical volume bound by each parameterisation and provides them
+  per-thread storage before voxelisation or navigation, which avoid a crash.
+
 ## 2026-04-20 Sebastien Incerti (dsbandrepair-V11-04-00)
 - Reduction of the number of DNA physics constructors in the perspective of Geant4 12
 
@@ -25,4 +37,3 @@ be used as a substitute for writing good git commit messages!
 
 ## 2023-10-26 LE TUAN ANH (dsbandrepair-V11-01-00)
 - First introduction of dsbandrepair.
-

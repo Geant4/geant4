@@ -30,11 +30,12 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef Run_h
-#define Run_h 1
+#ifndef RUN_H
+#define RUN_H
 
 #include "G4Run.hh"
 #include "globals.hh"
+
 #include <map>
 
 class DetectorConstruction;
@@ -46,34 +47,33 @@ class Run : public G4Run
 {
   public:
     Run(DetectorConstruction*);
-   ~Run();
+    ~Run();
 
   public:
     void SetPrimary(G4ParticleDefinition* particle, G4double energy);
-	
-    void SumEvents_1(G4int,G4double,G4double);
-    void SumEvents_2(G4double,G4double,G4double);  
-    void DetailedLeakage(G4int,G4double);
-                
+
+    void SumEvents_1(G4int, G4double, G4double);
+    void SumEvents_2(G4double, G4double, G4double);
+    void DetailedLeakage(G4int, G4double);
+
     virtual void Merge(const G4Run*);
     void EndOfRun();
-     
+
   private:
-    DetectorConstruction*  fDetector;
-    G4ParticleDefinition*  fParticle;
-    G4double  fEkin;
-	
-    G4int nbOfModules, nbOfLayers, kLayerMax;     
-    std::vector<G4double>   EtotLayer, Etot2Layer;
-    std::vector<G4double>   EvisLayer, Evis2Layer;
-  
+    DetectorConstruction* fDetector;
+    G4ParticleDefinition* fParticle;
+    G4double fEkin;
+
+    G4int nbOfModules, nbOfLayers, kLayerMax;
+    std::vector<G4double> EtotLayer, Etot2Layer;
+    std::vector<G4double> EvisLayer, Evis2Layer;
+
     G4double EtotCalor, Etot2Calor;
     G4double EvisCalor, Evis2Calor;
-    G4double Eleak,     Eleak2;
+    G4double Eleak, Eleak2;
     G4double EdLeak[3];
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

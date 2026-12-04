@@ -31,13 +31,14 @@
 // (2) Univ. La Sapienza and INFN Roma, Italy
 
 #include "StackingAction.hh"
+
 #include <G4Track.hh>
 
-G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack (const G4Track*  aTrack)
-{  
-  if ( (aTrack -> GetMomentumDirection()).getZ() < 0  )
-    {
-      return fKill;
-    } 
+G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* aTrack)
+{
+  if ((aTrack->GetMomentumDirection()).getZ() < 0)
+  {
+    return fKill;
+  }
   return G4UserStackingAction::ClassifyNewTrack(aTrack);
 }

@@ -34,8 +34,8 @@
 ###/tracking/verbose 0
 #
 /analysis/setFileName atomicDeexc
-/analysis/h1/set 3 50000 0.001 50. keV	#energy  of e-  
-/analysis/h1/set 5 50000 0.001 50. keV	#energy  of gamma  
+/analysis/h1/set 3 50000 0.001 50. keV	#energy  of e-
+/analysis/h1/set 5 50000 0.001 50. keV	#energy  of gamma
 #
 /run/printProgress 100000
 /run/beamOn 1000000

@@ -29,7 +29,7 @@
 // author: hoang tran
 
 #ifndef PULSEACTIONMESSENGER_H
-#define PULSEACTIONMESSENGER_H 1
+#define PULSEACTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 

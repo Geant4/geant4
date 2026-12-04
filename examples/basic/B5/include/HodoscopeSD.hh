@@ -26,13 +26,12 @@
 /// \file HodoscopeSD.hh
 /// \brief Definition of the B5::HodoscopeSD class
 
-#ifndef B5HodoscopeSD_h
-#define B5HodoscopeSD_h 1
-
-#include "G4VSensitiveDetector.hh"
+#ifndef B5HODOSCOPESD_H
+#define B5HODOSCOPESD_H
 
 #include "HodoscopeHit.hh"
 
+#include "G4VSensitiveDetector.hh"
 #include "globals.hh"
 
 class G4Step;

@@ -75,7 +75,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
     G4cout << "End of Local Run with nEvents = " << nofEvents << G4endl;
 
   // dump molecule counters to G4cout
-  if (G4Threading::IsMasterThread()) {
+  if (G4Threading::IsMasterThread())
+  {
     G4MoleculeCounterManager::Instance()->DumpWorkerCounters();
     G4MoleculeCounterManager::Instance()->DumpMasterCounters();
   }

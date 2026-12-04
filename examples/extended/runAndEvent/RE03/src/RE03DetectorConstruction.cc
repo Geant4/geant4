@@ -66,7 +66,8 @@ RE03DetectorConstruction::~RE03DetectorConstruction()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 G4VPhysicalVolume* RE03DetectorConstruction::Construct()
 {
-  if (!fConstructed) {
+  if (!fConstructed)
+  {
     fConstructed = true;
     DefineMaterials();
     SetupGeometry();

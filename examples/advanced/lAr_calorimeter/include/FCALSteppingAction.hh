@@ -24,16 +24,16 @@
 // ********************************************************************
 //
 //
-// 
+//
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef FCALSteppingAction_h
-#define FCALSteppingAction_h 1
+#ifndef FCALSTEPPINGACTION_H
+#define FCALSTEPPINGACTION_H
 
-#include "G4UserSteppingAction.hh"
 #include "G4ThreeVector.hh"
+#include "G4UserSteppingAction.hh"
 #include "globals.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
@@ -47,24 +47,22 @@ class FCALSteppingAction : public G4UserSteppingAction
     virtual void UserSteppingAction(const G4Step*);
 
   private:
-  G4int EventNo;
-  G4int IDnow, IDold, IDout;
-  G4int NTracks, NSecondaries;
-  G4double OutOfWorldTracksData[6000][11], Secondaries[6000][11];
-  G4double EdepFCALEm, EdepFCALHad;
+    G4int EventNo;
+    G4int IDnow, IDold, IDout;
+    G4int NTracks, NSecondaries;
+    G4double OutOfWorldTracksData[6000][11], Secondaries[6000][11];
+    G4double EdepFCALEm, EdepFCALHad;
 
-  G4ThreeVector PrimaryVertex, PrimaryDirection;
-  G4ThreeVector SecondaryVertex, SecondaryDirection;
-  G4ThreeVector Distance, VectorProduct, VectorProductNorm;
-  G4double VectorProductMagnitude, DistOfClosestApproach;
+    G4ThreeVector PrimaryVertex, PrimaryDirection;
+    G4ThreeVector SecondaryVertex, SecondaryDirection;
+    G4ThreeVector Distance, VectorProduct, VectorProductNorm;
+    G4double VectorProductMagnitude, DistOfClosestApproach;
 
   public:
-  void initialize(G4int);
-  G4double GetOutOfWorldTracks(G4int, G4int);
-  G4double GetSecondaries(G4int, G4int);
-  G4double GetEdepFCAL(G4String);
-
+    void initialize(G4int);
+    G4double GetOutOfWorldTracks(G4int, G4int);
+    G4double GetSecondaries(G4int, G4int);
+    G4double GetEdepFCAL(G4String);
 };
 
 #endif
-

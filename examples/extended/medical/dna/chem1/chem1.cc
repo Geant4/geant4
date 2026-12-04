@@ -75,12 +75,15 @@ int main(int argc, char** argv)
   Command* commandLine(nullptr);
 
   auto* runManager = G4RunManagerFactory::CreateRunManager();
-  if ((commandLine = parser->GetCommandIfActive("-mt"))) {
+  if ((commandLine = parser->GetCommandIfActive("-mt")))
+  {
     int nThreads = 2;
-    if (commandLine->GetOption() == "NMAX") {
+    if (commandLine->GetOption() == "NMAX")
+    {
       nThreads = G4Threading::G4GetNumberOfCores();
     }
-    else {
+    else
+    {
       nThreads = G4UIcommand::ConvertToInt(commandLine->GetOption());
     }
     runManager->SetNumberOfThreads(nThreads);
@@ -104,30 +107,36 @@ int main(int argc, char** argv)
   G4UIExecutive* ui(nullptr);
 
   // interactive mode : define UI session
-  if ((commandLine = parser->GetCommandIfActive("-gui"))) {
+  if ((commandLine = parser->GetCommandIfActive("-gui")))
+  {
     visManager = new G4VisExecutive;
     visManager->Initialize();
 
     ui = new G4UIExecutive(argc, argv, commandLine->GetOption());
 
-    if (parser->GetCommandIfActive("-novis") == 0) {
+    if (parser->GetCommandIfActive("-novis") == 0)
+    {
       // visualization is used by default
-      if ((commandLine = parser->GetCommandIfActive("-vis"))) {
+      if ((commandLine = parser->GetCommandIfActive("-vis")))
+      {
         // select a visualization driver if needed (e.g. HepFile)
         UImanager->ApplyCommand(G4String("/vis/open ") + commandLine->GetOption());
       }
-      else {
+      else
+      {
         // by default OGL is used
         UImanager->ApplyCommand("/vis/open OGL 800x600-0+0");
       }
       UImanager->ApplyCommand("/control/execute vis.mac");
     }
 
-    if (ui->IsGUI()) {
+    if (ui->IsGUI())
+    {
       UImanager->ApplyCommand("/control/execute gui.mac");
     }
   }
-  else if ((commandLine = parser->GetCommandIfActive("-vis"))) {
+  else if ((commandLine = parser->GetCommandIfActive("-vis")))
+  {
     // to be use visualization file (= store the visualization into
     // an external file:
     // ASCIITree ;  DAWNFILE ; HepRepFile ; VRML(1,2)FILE ; gMocrenFile ...
@@ -139,15 +148,18 @@ int main(int argc, char** argv)
     UImanager->ApplyCommand("/control/execute vis.mac");
   }
 
-  if ((commandLine = parser->GetCommandIfActive("-mac"))) {
+  if ((commandLine = parser->GetCommandIfActive("-mac")))
+  {
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + commandLine->GetOption());
   }
-  else {
+  else
+  {
     UImanager->ApplyCommand("/control/execute beam.in");
   }
 
-  if (ui) {
+  if (ui)
+  {
     ui->SessionStart();
     delete ui;
   }
@@ -209,7 +221,8 @@ void Parse(int& argc, char** argv)
   ///////////
   // Kill application if wrong argument in command line
   //
-  if (parser->CheckIfNotHandledOptionsExists(argc, argv)) {
+  if (parser->CheckIfNotHandledOptionsExists(argc, argv))
+  {
     // if you are using ROOT, you should initialise your TApplication
     // before this condition
     abort();

@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,30 +44,26 @@
 #ifndef CEXMC_STUDIED_PROCESS_HH
 #define CEXMC_STUDIED_PROCESS_HH
 
-#include <G4WrapperProcess.hh>
 #include <G4ProcessType.hh>
+#include <G4WrapperProcess.hh>
 
-class  G4VParticleChange;
-class  CexmcPhysicsManager;
+class G4VParticleChange;
+class CexmcPhysicsManager;
 
-
-class  CexmcStudiedProcess : public G4WrapperProcess
+class CexmcStudiedProcess : public G4WrapperProcess
 {
-    public:
-        explicit  CexmcStudiedProcess( CexmcPhysicsManager *  physicsManager,
-                                   G4ProcessType  processType = fUserDefined );
+  public:
+    explicit CexmcStudiedProcess(CexmcPhysicsManager* physicsManager,
+                                 G4ProcessType processType = fUserDefined);
 
-    public:
-        G4double  PostStepGetPhysicalInteractionLength( const G4Track &  track,
-                    G4double  previousStepSize, G4ForceCondition *  condition );
+  public:
+    G4double PostStepGetPhysicalInteractionLength(const G4Track& track, G4double previousStepSize,
+                                                  G4ForceCondition* condition);
 
-        G4VParticleChange *  PostStepDoIt( const G4Track &  track,
-                                           const G4Step &  step );
+    G4VParticleChange* PostStepDoIt(const G4Track& track, const G4Step& step);
 
-    private:
-        CexmcPhysicsManager *  physicsManager;
+  private:
+    CexmcPhysicsManager* physicsManager;
 };
 
-
 #endif
-

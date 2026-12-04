@@ -26,8 +26,8 @@
 /// \file LXeScintSD.hh
 /// \brief Definition of the LXeScintSD class
 
-#ifndef LXeScintSD_h
-#define LXeScintSD_h 1
+#ifndef LXESCINTSD_H
+#define LXESCINTSD_H
 
 #include "LXeScintHit.hh"
 

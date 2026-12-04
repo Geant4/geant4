@@ -52,7 +52,8 @@ void ExN04TrackerSD::Initialize(G4HCofThisEvent* HCE)
 {
   static int HCID = -1;
   fTrackerCollection = new ExN04TrackerHitsCollection(SensitiveDetectorName, collectionName[0]);
-  if (HCID < 0) {
+  if (HCID < 0)
+  {
     HCID = GetCollectionID(0);
   }
   HCE->AddHitsCollection(HCID, fTrackerCollection);

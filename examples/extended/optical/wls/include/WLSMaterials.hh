@@ -26,8 +26,8 @@
 /// \file WLSMaterials.hh
 /// \brief Definition of the WLSMaterials class
 
-#ifndef WLSMaterials_h
-#define WLSMaterials_h 1
+#ifndef WLSMATERIALS_H
+#define WLSMATERIALS_H
 
 #include "globals.hh"
 

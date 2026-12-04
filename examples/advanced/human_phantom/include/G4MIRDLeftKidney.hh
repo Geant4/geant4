@@ -28,21 +28,20 @@
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
 //
-#ifndef G4MIRDLeftKidney_h
-#define G4MIRDLeftKidney_h 1
+#ifndef G4MIRDLEFTKIDNEY_H
+#define G4MIRDLEFTKIDNEY_H
 
-#include "G4VPhysicalVolume.hh"
 #include "G4VOrgan.hh"
+#include "G4VPhysicalVolume.hh"
 class G4VPhysicalVolume;
 class G4LogicalVolume;
 
-class G4MIRDLeftKidney: public G4VOrgan
+class G4MIRDLeftKidney : public G4VOrgan
 {
-public:
-
-  G4MIRDLeftKidney() = default;
-  ~G4MIRDLeftKidney() override = default;
-  G4VPhysicalVolume* Construct(const G4String&,G4VPhysicalVolume*, 
-				    const G4String&,G4bool, G4bool) override;
+  public:
+    G4MIRDLeftKidney() = default;
+    ~G4MIRDLeftKidney() override = default;
+    G4VPhysicalVolume* Construct(const G4String&, G4VPhysicalVolume*, const G4String&, G4bool,
+                                 G4bool) override;
 };
 #endif

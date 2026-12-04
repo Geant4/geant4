@@ -75,20 +75,6 @@ endif()
 
 # - Vtk
 option(GEANT4_USE_VTK "Build Geant4 with VTK visualisation" OFF)
-if(GEANT4_USE_VTK)
-  find_package(VTK 9 REQUIRED COMPONENTS
-    CommonColor
-    InteractionStyle
-    IOExport
-    IOGeometry
-    IOLegacy
-    IOPLY
-    GUISupportQt
-    RenderingVolumeOpenGL2
-    )
-  geant4_save_package_variables(VTK VTK_DIR)
-endif()
-geant4_add_feature(GEANT4_USE_VTK "Using VTK for visualisation")
 
 # - Unix only
 if(UNIX)
@@ -125,6 +111,50 @@ endif()
 # Prefer Legacy GL when using CMake >= 3.10
 set(OpenGL_GL_PREFERENCE "LEGACY")
 
+# - Qt5/6
+# Load Qt before SoQt and VTK so its find modules are available to their
+# dependency lookups. VTK restores CMAKE_MODULE_PATH after finding Qt, which
+# otherwise leaves SoQt unable to find Qt's optional WrapVulkanHeaders module.
+if(GEANT4_USE_QT)
+  # Use versioned targets to support Qt5 < 5.15
+  # 5.9 is selected as the min version to support based on the system version on CentOS7
+  # Once 5.15 is the minimum version, the "Qt${QT_VERSION_MAJOR}_..." variables can be dropped
+  # - https://doc.qt.io/qt-6/cmake-manual.html
+  # TODO:
+  # - Because VTK and SoQt use Qt themselves, we may want to consider checking that we
+  #   have a consistent link to the same Qt version
+  if(GEANT4_USE_QT_QT5)
+    find_package(QT 5.9 NAMES Qt5 COMPONENTS Core REQUIRED)
+  else()
+    find_package(QT NAMES Qt6 COMPONENTS Core REQUIRED)
+  endif()
+
+  find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Core Gui Widgets OpenGL REQUIRED)
+
+  geant4_save_package_variables(Qt${QT_VERSION_MAJOR}
+    Qt${QT_VERSION_MAJOR}_DIR
+    Qt${QT_VERSION_MAJOR}Core_DIR
+    Qt${QT_VERSION_MAJOR}Gui_DIR
+    Qt${QT_VERSION_MAJOR}Widgets_DIR
+    Qt${QT_VERSION_MAJOR}OpenGL_DIR)
+
+  # RayTracerQT
+  set(GEANT4_USE_RAYTRACER_QT ON)
+
+  # G4OpenGL and G4ToolsSG also require OpenGLWidgets in Qt6
+  if(QT_VERSION_MAJOR GREATER 5)
+    find_package(Qt${QT_VERSION_MAJOR}OpenGLWidgets REQUIRED)
+    geant4_save_package_variables(Qt${QT_VERSION_MAJOR} Qt${QT_VERSION_MAJOR}OpenGLWidgets_DIR)
+  endif()
+
+  get_target_property(QT_QMAKE_EXECUTABLE Qt${QT_VERSION_MAJOR}::qmake IMPORTED_LOCATION)
+  geant4_add_feature(GEANT4_USE_QT "Build Geant4 with Qt${QT_VERSION_MAJOR} support")
+
+  # Variables for export to GNUmake
+  execute_process(COMMAND ${QT_QMAKE_EXECUTABLE} -query QT_INSTALL_PREFIX OUTPUT_VARIABLE G4QTHOME OUTPUT_STRIP_TRAILING_WHITESPACE)
+  execute_process(COMMAND ${QT_QMAKE_EXECUTABLE} -query QT_INSTALL_LIBS OUTPUT_VARIABLE G4QTLIBPATH OUTPUT_STRIP_TRAILING_WHITESPACE)
+endif()
+
 # - Coin plus So{Xt,Qt,Win}
 if(GEANT4_USE_INVENTOR)
   find_package(Coin 4.0.0 REQUIRED)
@@ -158,46 +188,21 @@ if(GEANT4_USE_INVENTOR)
   endif()
 endif()
 
-# - Qt5/6
-if(GEANT4_USE_QT)
-  # Use versioned targets to support Qt5 < 5.15
-  # 5.9 is selected as the min version to support based on the system version on CentOS7
-  # Once 5.15 is the minimum version, the "Qt${QT_VERSION_MAJOR}_..." variables can be dropped
-  # - https://doc.qt.io/qt-6/cmake-manual.html
-  # TODO:
-  # - Because VTK and SoQt use Qt themselves, we may want to consider checking that we
-  #   have a consistent link to the same Qt version 
-  if(GEANT4_USE_QT_QT5)
-    find_package(QT 5.9 NAMES Qt5 COMPONENTS Core REQUIRED)
-  else()
-    find_package(QT NAMES Qt6 COMPONENTS Core REQUIRED)
-  endif()
-  
-  find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Core Gui Widgets OpenGL REQUIRED)
-
-  geant4_save_package_variables(Qt${QT_VERSION_MAJOR}
-    Qt${QT_VERSION_MAJOR}_DIR
-    Qt${QT_VERSION_MAJOR}Core_DIR
-    Qt${QT_VERSION_MAJOR}Gui_DIR
-    Qt${QT_VERSION_MAJOR}Widgets_DIR
-    Qt${QT_VERSION_MAJOR}OpenGL_DIR)
-
-  # RayTracerQT
-  set(GEANT4_USE_RAYTRACER_QT ON)
-
-  # G4OpenGL and G4ToolsSG also require OpenGLWidgets in Qt6
-  if(QT_VERSION_MAJOR GREATER 5)
-    find_package(Qt${QT_VERSION_MAJOR}OpenGLWidgets REQUIRED)
-    geant4_save_package_variables(Qt${QT_VERSION_MAJOR} Qt${QT_VERSION_MAJOR}OpenGLWidgets_DIR)
-  endif()
-
-  get_target_property(QT_QMAKE_EXECUTABLE Qt${QT_VERSION_MAJOR}::qmake IMPORTED_LOCATION)
-  geant4_add_feature(GEANT4_USE_QT "Build Geant4 with Qt${QT_VERSION_MAJOR} support")
-
-  # Variables for export to GNUmake
-  execute_process(COMMAND ${QT_QMAKE_EXECUTABLE} -query QT_INSTALL_PREFIX OUTPUT_VARIABLE G4QTHOME OUTPUT_STRIP_TRAILING_WHITESPACE)
-  execute_process(COMMAND ${QT_QMAKE_EXECUTABLE} -query QT_INSTALL_LIBS OUTPUT_VARIABLE G4QTLIBPATH OUTPUT_STRIP_TRAILING_WHITESPACE)
+# - VTK
+if(GEANT4_USE_VTK)
+  find_package(VTK 9 REQUIRED COMPONENTS
+    CommonColor
+    InteractionStyle
+    IOExport
+    IOGeometry
+    IOLegacy
+    IOPLY
+    GUISupportQt
+    RenderingVolumeOpenGL2
+    )
+  geant4_save_package_variables(VTK VTK_DIR)
 endif()
+geant4_add_feature(GEANT4_USE_VTK "Using VTK for visualisation")
 
 # - OpenGL
 if(GEANT4_USE_INVENTOR

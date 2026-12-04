@@ -26,8 +26,8 @@
 /// \file Dicom2ActionInitialization.hh
 /// \brief Definition of the Dicom2ActionInitialization class
 
-#ifndef Dicom2ActionInitialization_h
-#define Dicom2ActionInitialization_h 1
+#ifndef DICOM2ACTIONINITIALIZATION_H
+#define DICOM2ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

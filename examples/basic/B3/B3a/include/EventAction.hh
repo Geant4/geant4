@@ -26,8 +26,8 @@
 /// \file EventAction.hh
 /// \brief Definition of the B3a::EventAction class
 
-#ifndef B3aEventAction_h
-#define B3aEventAction_h 1
+#ifndef B3AEVENTACTION_H
+#define B3AEVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
@@ -54,8 +54,8 @@ class EventAction : public G4UserEventAction
 
   private:
     RunAction* fRunAction = nullptr;
-    G4int fCollID_cryst = -1;
-    G4int fCollID_patient = -1;
+    G4int fCrystalHCID = -1;
+    G4int fPatientHCID = -1;
 };
 
 }  // namespace B3a

@@ -70,7 +70,7 @@
 
  In interactive mode, visualization manager is set in the main().
  Initialisation of the drawing is done via the commands
- `/vis/..`` in the macro vis.mac.
+ `/vis/..` in the macro vis.mac.
 
 ## How to start ?
 
@@ -95,4 +95,3 @@ Idle> /control/execute reflections.mac
 ```
 % transforms transforms.in
 ```
-

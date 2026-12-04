@@ -35,7 +35,7 @@
 #include "G4ToolsAnalysisReader.hh"
 #include "globals.hh"
 
-#include "tools/rcsv_ntuple"
+#include "tools/rcsv_ntuple.hh"
 
 #include <memory>
 #include <string_view>

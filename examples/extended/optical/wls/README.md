@@ -22,7 +22,7 @@ Wave Length Shifting (WLS) fiber.
 
   There are several materials that the user can use for the fiber core,
   world and coupling.
-  
+
 They are:
 
 - Vacuum (G4_Galactic)
@@ -36,7 +36,7 @@ They are:
 
 ## Photon Source
 
-  This program uses the General Particle Source (G4GeneralParticleSource) 
+  This program uses the General Particle Source (G4GeneralParticleSource)
   provided by Geant4 for generating particles. The energy of a primary
   optical photon must be within the range 2.00 eV to 3.47 eV.
 
@@ -71,11 +71,11 @@ They are:
 ## main()
 
  - Execute wls in 'batch' mode from macro files; \n
-   you can enter an optional integer seed for batch mode 
+   you can enter an optional integer seed for batch mode
 ```
 % ./wls electron.mac (optional: enter an integer seed here)
 ```
-                 
+
  - wls in 'interactive mode' with visualization
 ```
 % ./wls

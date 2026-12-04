@@ -88,9 +88,9 @@ void G4ExcitedBaryonConstructor::ConstructParticle(G4int idx)
     name = GetName(iIso3, idx);
 
     // clang-format off
-    particle = new G4ExcitedBaryons(            
-	         name, GetMass(idx,iIso3), GetWidth(idx,iIso3), GetCharge(iIso3), 
-	GetiSpin(idx), GetiParity(idx),  iConjugation,       
+    particle = new G4ExcitedBaryons(
+	         name, GetMass(idx,iIso3), GetWidth(idx,iIso3), GetCharge(iIso3),
+	GetiSpin(idx), GetiParity(idx),  iConjugation,
 	     iIsoSpin,           iIso3,      iGParity,
                  type,    leptonNumber,  baryonNumber, GetEncoding( iIso3,idx),
                 false,             0.0,   nullptr
@@ -123,12 +123,12 @@ void G4ExcitedBaryonConstructor::ConstructAntiParticle(G4int idx)
     name = "anti_" + name;
 
     // clang-format off
-    particle = new G4ExcitedBaryons(            
-	name, GetMass(idx,iIso3), GetWidth(idx,iIso3), -1.0*GetCharge(iIso3), 
-	GetiSpin(idx), GetiParity(idx),  iConjugation,       
+    particle = new G4ExcitedBaryons(
+	name, GetMass(idx,iIso3), GetWidth(idx,iIso3), -1.0*GetCharge(iIso3),
+	GetiSpin(idx), GetiParity(idx),  iConjugation,
 	     iIsoSpin,        -1*iIso3,      iGParity,
-                 type,    leptonNumber, 
-				       -1*baryonNumber, 
+                 type,    leptonNumber,
+				       -1*baryonNumber,
 				                   -1*GetEncoding( iIso3,idx),
                 false,         0.0,   nullptr
 				    );
@@ -143,7 +143,7 @@ G4double G4ExcitedBaryonConstructor::GetCharge(G4int iIsoSpin3)
 {
   G4double charge = 0.0;
   // clang-format off
-  static const G4double quark_charge[7] = 
+  static const G4double quark_charge[7] =
   {
     0., -1./3., +2./3., -1./3., +2./3., -1./3., +2./3.
   };

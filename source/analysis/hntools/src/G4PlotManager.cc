@@ -33,12 +33,12 @@
 #include "G4ios.hh"
 
 #if defined(TOOLS_USE_FREETYPE)
-#  include "tools/xml/wrap_viewplot_fonts_google_style"
-#  include "toolx/sg/text_freetype"
-#  include "toolx/xml/xml_style"
+#  include "tools/xml/wrap_viewplot_fonts_google_style.hh"
+#  include "toolx/sg/text_freetype.hh"
+#  include "toolx/xml/xml_style.hh"
 // inlib/xml/viewplot.style file embeded in an inline function.
-#  include "tools/font/lato_regular_ttf"
-#  include "tools/font/roboto_bold_ttf"
+#  include "tools/font/lato_regular_ttf.hh"
+#  include "tools/font/roboto_bold_ttf.hh"
 
 namespace
 {

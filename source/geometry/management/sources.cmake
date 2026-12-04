@@ -19,6 +19,7 @@ geant4_add_module(G4geometrymng
     G4ErrorTanPlaneTarget.hh
     G4ErrorTarget.hh
     G4GeomSplitter.hh
+    G4GeomTaskHelper.hh
     G4GeomTools.hh
     G4GeomTypes.hh
     G4GeometryManager.hh
@@ -29,6 +30,8 @@ geant4_add_module(G4geometrymng
     G4LogicalVolume.hh
     G4LogicalVolume.icc
     G4LogicalVolumeStore.hh
+    G4LVData.hh
+    G4LVMutableData.hh
     G4NavigationHistory.hh
     G4NavigationHistory.icc
     G4NavigationHistoryPool.hh
@@ -36,7 +39,9 @@ geant4_add_module(G4geometrymng
     G4NavigationLevel.icc
     G4NavigationLevelRep.hh
     G4NavigationLevelRep.icc
+    G4ParameterisationChecker.hh
     G4PhysicalVolumeStore.hh
+    G4PVData.hh
     G4ReflectedSolid.hh
     G4Region.hh
     G4Region.icc
@@ -81,6 +86,7 @@ geant4_add_module(G4geometrymng
     G4ErrorCylSurfaceTarget.cc
     G4ErrorPlaneSurfaceTarget.cc
     G4ErrorTarget.cc
+    G4GeomTaskHelper.cc
     G4GeomTools.cc
     G4GeometryManager.cc
     G4IdentityTrajectoryFilter.cc
@@ -92,6 +98,7 @@ geant4_add_module(G4geometrymng
     G4NavigationHistoryPool.cc
     G4NavigationLevel.cc
     G4NavigationLevelRep.cc
+    G4ParameterisationChecker.cc
     G4PhysicalVolumeStore.cc
     G4ReflectedSolid.cc
     G4Region.cc
@@ -116,8 +123,8 @@ geant4_module_include_directories(G4geometrymng
 
 # - Link to modules/deps
 geant4_module_link_libraries(G4geometrymng
-  PUBLIC G4globman G4hepgeometry G4graphics_reps ${VECGEOM_LIBRARIES}
-  PRIVATE G4materials G4heprandom)
+  PUBLIC G4globman G4hepgeometry G4heprandom G4graphics_reps ${VECGEOM_LIBRARIES}
+  PRIVATE G4materials)
 
 # WORKAROUND: When building/testing examples uing ROOT, ROOT's
 # dictionary generation is not smart enough to handle target usage
@@ -125,4 +132,3 @@ geant4_module_link_libraries(G4geometrymng
 # generated header into build time include paths...
 set_property(GLOBAL APPEND
   PROPERTY GEANT4_BUILDTREE_INCLUDE_DIRS "${CMAKE_CURRENT_BINARY_DIR}/include")
-

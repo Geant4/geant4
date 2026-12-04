@@ -36,6 +36,7 @@
 #include "G4NuclideTable.hh"
 #include "G4PhysicsListHelper.hh"
 #include "G4Radioactivation.hh"
+#include "G4Triton.hh"
 #include "G4UAtomicDeexcitation.hh"
 #include "G4VAtomDeexcitation.hh"
 #include "globals.hh"
@@ -68,15 +69,20 @@ void BiasedRDPhysics::ConstructProcess()
 {
   G4LossTableManager* man = G4LossTableManager::Instance();
   G4VAtomDeexcitation* ad = man->AtomDeexcitation();
-  if (!ad) {
+  if (!ad)
+  {
     G4EmParameters::Instance()->SetAugerCascade(true);
     ad = new G4UAtomicDeexcitation();
     man->SetAtomDeexcitation(ad);
     ad->InitialiseAtomicDeexcitation();
   }
+  G4Radioactivation* radioactiveDecay = new G4Radioactivation();
 
-  G4PhysicsListHelper::GetPhysicsListHelper()->RegisterProcess(new G4Radioactivation(),
+  G4PhysicsListHelper::GetPhysicsListHelper()->RegisterProcess(radioactiveDecay,
                                                                G4GenericIon::GenericIon());
+
+  G4PhysicsListHelper::GetPhysicsListHelper()->RegisterProcess(radioactiveDecay,
+                                                               G4Triton::Triton());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

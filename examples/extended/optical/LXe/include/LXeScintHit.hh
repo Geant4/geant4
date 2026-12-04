@@ -26,8 +26,8 @@
 /// \file LXeScintHit.hh
 /// \brief Definition of the LXeScintHit class
 
-#ifndef LXeScintHit_h
-#define LXeScintHit_h 1
+#ifndef LXESCINTHIT_H
+#define LXESCINTHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"

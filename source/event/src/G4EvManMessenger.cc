@@ -31,6 +31,7 @@
 #include "G4EvManMessenger.hh"
 
 #include "G4EventManager.hh"
+#include "G4UIcmdWithABool.hh"
 #include "G4UIcmdWithAnInteger.hh"
 #include "G4UIcmdWithoutParameter.hh"
 #include "G4UIdirectory.hh"
@@ -52,6 +53,14 @@ G4EvManMessenger::G4EvManMessenger(G4EventManager* fEvMan) : fEvManager(fEvMan)
   verboseCmd->SetParameterName("level", false);
   verboseCmd->SetRange("level>=0");
 
+  checkPrimaryMassCmd = new G4UIcmdWithABool("/event/checkPrimaryMass", this);
+  checkPrimaryMassCmd->SetGuidance("Enable checking primary particle masses against PDG masses.");
+  checkPrimaryMassCmd->SetGuidance("The check is enabled by default. Set false to suppress it.");
+  checkPrimaryMassCmd->SetGuidance(
+    "The tolerance and exception severity are set with G4PrimaryTransformer::SetKETolerance().");
+  checkPrimaryMassCmd->SetParameterName("check", false);
+  checkPrimaryMassCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
   storeEvtCmd = new G4UIcmdWithoutParameter("/event/keepCurrentEvent", this);
   storeEvtCmd->SetGuidance(
     "Store the current event to G4Run object instead of deleting it at the end of event.");
@@ -69,6 +78,7 @@ G4EvManMessenger::~G4EvManMessenger()
 {
   delete abortCmd;
   delete verboseCmd;
+  delete checkPrimaryMassCmd;
   delete storeEvtCmd;
   delete eventDirectory;
 }
@@ -83,6 +93,11 @@ void G4EvManMessenger::SetNewValue(G4UIcommand* command, G4String newValues)
   {
     fEvManager->AbortCurrentEvent();
   }
+  if (command == checkPrimaryMassCmd)
+  {
+    fEvManager->GetPrimaryTransformer()->SetCheckPrimaryMass(
+      checkPrimaryMassCmd->GetNewBoolValue(newValues));
+  }
   if (command == storeEvtCmd)
   {
     fEvManager->KeepTheCurrentEvent();
@@ -95,6 +110,11 @@ G4String G4EvManMessenger::GetCurrentValue(G4UIcommand* command)
   if (command == verboseCmd)
   {
     cv = verboseCmd->ConvertToString(fEvManager->GetVerboseLevel());
+  }
+  if (command == checkPrimaryMassCmd)
+  {
+    cv = checkPrimaryMassCmd->ConvertToString(
+      fEvManager->GetPrimaryTransformer()->GetCheckPrimaryMass());
   }
   return cv;
 }

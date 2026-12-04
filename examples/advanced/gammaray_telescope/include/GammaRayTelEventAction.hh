@@ -36,36 +36,36 @@
 //  20.11.01 G.Santin: new analysis management, modified according to GammaRayTelAnalysis
 // ************************************************************
 
-#ifndef GammaRayTelEventAction_h
-#define GammaRayTelEventAction_h 1
+#ifndef GAMMARAYTELEVENTACTION_H
+#define GAMMARAYTELEVENTACTION_H
+
+#include "GammaRayTelRunAction.hh"
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
-#include "GammaRayTelRunAction.hh"
 
-class GammaRayTelEventAction: public G4UserEventAction {
-public:
-	explicit GammaRayTelEventAction(GammaRayTelRunAction *runAction = nullptr);
+class GammaRayTelEventAction : public G4UserEventAction
+{
+  public:
+    explicit GammaRayTelEventAction(GammaRayTelRunAction* runAction = nullptr);
 
-	~GammaRayTelEventAction() override;
+    ~GammaRayTelEventAction() override;
 
-	void BeginOfEventAction(const G4Event *event) override;
+    void BeginOfEventAction(const G4Event* event) override;
 
-	void EndOfEventAction(const G4Event *event) override;
+    void EndOfEventAction(const G4Event* event) override;
 
-	void SetDrawFlag(G4String value) {
-		drawFlag = value;
-	};
+    void SetDrawFlag(G4String value) { drawFlag = value; };
 
-private:
+  private:
     G4int anticoincidenceCollectionID{-1};
 
     G4int calorimeterCollectionID{-1};
 
-	G4int trackerCollectionID{-1};
+    G4int trackerCollectionID{-1};
 
-	G4String drawFlag{"all"};
+    G4String drawFlag{"all"};
 
-	GammaRayTelRunAction *theRunAction;
+    GammaRayTelRunAction* theRunAction;
 };
 #endif

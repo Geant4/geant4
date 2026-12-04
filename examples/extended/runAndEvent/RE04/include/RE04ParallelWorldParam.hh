@@ -26,8 +26,8 @@
 /// \file RE04ParallelWorldParam.hh
 /// \brief Definition of the RE04ParallelWorldParam class
 
-#ifndef RE04ParallelWorldParam_h
-#define RE04ParallelWorldParam_h 1
+#ifndef RE04PARALLELWORLDPARAM_H
+#define RE04PARALLELWORLDPARAM_H
 
 #include "G4VPVParameterisation.hh"
 #include "globals.hh"

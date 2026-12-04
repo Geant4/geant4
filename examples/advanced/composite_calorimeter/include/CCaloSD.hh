@@ -27,7 +27,7 @@
 // File: CCaloSD.hh
 // Description: Stores hits of calorimetric type in appropriate container
 //
-// Use in your geometry routine: 
+// Use in your geometry routine:
 //    CCaloSD* caloSD = new CCaloSD(SDname, new CalorimeterOrganization);
 //    G4SDManager::GetSDMpointer()->AddNewDetector(caloSD);
 //  and then for every Logical Volume to be declared as sensitive
@@ -35,89 +35,84 @@
 //
 ///////////////////////////////////////////////////////////////////////////////
 
-#ifndef CCaloSD_h
-#define CCaloSD_h 1
+#ifndef CCALOSD_H
+#define CCALOSD_H
 
-#include "CCalG4HitCollection.hh"
 #include "CCalG4Hit.hh"
+#include "CCalG4HitCollection.hh"
 
-#include "G4VPhysicalVolume.hh"
 #include "G4LogicalVolume.hh"
-#include "G4Track.hh"
 #include "G4ParticleDefinition.hh"
 #include "G4Step.hh"
+#include "G4Track.hh"
 #include "G4TransportationManager.hh"
+#include "G4VPhysicalVolume.hh"
 #include "G4VSensitiveDetector.hh"
 
-#include <iostream>
 #include <fstream>
+#include <iostream>
 
 class CCalVOrganization;
 
-//#define debug
- 
+// #define debug
+
 class CCaloSD : public G4VSensitiveDetector
 {
+  public:
+    CCaloSD(G4String aSDname, CCalVOrganization* numberingScheme);
+    virtual ~CCaloSD();
 
-public:
+    void Initialize(G4HCofThisEvent* HCE);
+    G4bool ProcessHits(G4Step* aStep, G4TouchableHistory* ROhist);
+    void EndOfEvent(G4HCofThisEvent* HCE);
+    void clear();
+    void DrawAll();
+    void PrintAll();
 
-  CCaloSD(G4String aSDname, CCalVOrganization* numberingScheme);
-  virtual ~CCaloSD();
+  public:
+    void SetPrimaryID(G4int i) { PrimaryID = i; }
+    G4int GetPrimaryID() { return PrimaryID; }
+    void SetOrganization(CCalVOrganization* org);
 
-  void Initialize(G4HCofThisEvent*HCE);
-  G4bool ProcessHits(G4Step*aStep,G4TouchableHistory*ROhist);
-  void EndOfEvent(G4HCofThisEvent*HCE);
-  void clear();
-  void DrawAll();
-  void PrintAll();
+  private:
+    G4ThreeVector SetToLocal(const G4ThreeVector& globalPoint) const;
+    void getStepInfo(const G4Step* aStep);
+    G4bool hitExists();
+    void createNewHit();
+    void updateHit();
+    void StoreHit(CCalG4Hit* ahit);
+    void ResetForNewPrimary();
+    void summarize();
+    G4double curve_LY(const G4StepPoint* stepPoint);
 
-public:
-  
-  void SetPrimaryID(G4int i) {PrimaryID = i;}
-  G4int  GetPrimaryID( )     {return PrimaryID;}
-  void SetOrganization(CCalVOrganization* org);
+    // Data relative to primary particle (the one which triggers a shower)
+    // These data are common to all Hits of a given shower.
+    // One shower is made of several hits which differ by the
+    // unit ID (cristal/fiber/scintillator) and the Time slice ID.
 
-private:
+    G4ThreeVector EntrancePoint;
+    G4float IncidentEnergy;
+    G4int PrimID;  //@@ ID of the primary particle.
 
-  G4ThreeVector SetToLocal(const G4ThreeVector& globalPoint) const;
-  void getStepInfo(const G4Step* aStep);
-  G4bool hitExists();
-  void createNewHit();
-  void updateHit();
-  void StoreHit(CCalG4Hit* ahit);
-  void ResetForNewPrimary();
-  void summarize();
-  G4double curve_LY(const G4StepPoint* stepPoint);
-        
-  // Data relative to primary particle (the one which triggers a shower)
-  // These data are common to all Hits of a given shower.
-  // One shower is made of several hits which differ by the
-  // unit ID (cristal/fiber/scintillator) and the Time slice ID.
+    G4int HCID;
+    G4String SDname;
+    CCalG4HitCollection* theHC;
 
-  G4ThreeVector EntrancePoint;
-  G4float IncidentEnergy;
-  G4int PrimID  ; //@@ ID of the primary particle.
+    G4int TSID;
+    CCalG4Hit* CurrentHit;
+    const G4Track* theTrack;
+    G4VPhysicalVolume* CurrentPV;
+    G4VPhysicalVolume* PreviousPV;
+    unsigned int UnitID, PreviousUnitID;
+    G4int PrimaryID, TSliceID;
+    G4double TSlice;
 
-  G4int                HCID;
-  G4String             SDname;
-  CCalG4HitCollection* theHC; 
+    const G4StepPoint* PreStepPoint;
+    const G4StepPoint* PostStepPoint;
+    G4float EdepositEM, EdepositEHAD;
+    G4ThreeVector HitPoint;
 
-  G4int              TSID; 
-  CCalG4Hit*         CurrentHit;
-  const G4Track*     theTrack;
-  G4VPhysicalVolume* CurrentPV;
-  G4VPhysicalVolume* PreviousPV;
-  unsigned int       UnitID, PreviousUnitID;
-  G4int              PrimaryID, TSliceID;  
-  G4double           TSlice;
-
-  const G4StepPoint*   PreStepPoint; 
-  const G4StepPoint*   PostStepPoint; 
-  G4float          EdepositEM, EdepositEHAD;
-  G4ThreeVector  HitPoint;
-
-  CCalVOrganization* theDescription;
-
+    CCalVOrganization* theDescription;
 };
 
 #endif

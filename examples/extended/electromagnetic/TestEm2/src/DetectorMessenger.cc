@@ -84,15 +84,18 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fMaterCmd) {
+  if (command == fMaterCmd)
+  {
     fDetector->SetMaterial(newValue);
   }
 
-  if (command == fLBinCmd) {
+  if (command == fLBinCmd)
+  {
     fDetector->SetLBining(fLBinCmd->GetNew3VectorValue(newValue));
   }
 
-  if (command == fRBinCmd) {
+  if (command == fRBinCmd)
+  {
     fDetector->SetRBining(fRBinCmd->GetNew3VectorValue(newValue));
   }
 }

@@ -50,7 +50,7 @@ List of fixes included in this public patch to release 5.1:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 5.1.
   o  Technical notes distributed for release 5.1 are also applicable and

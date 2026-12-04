@@ -152,7 +152,7 @@ plt.ylabel(plt_ylabel2, fontsize=fs)
 if save_fig:
     plt.savefig(fig_path + filename2)
     plt.close()
-        
+
 ################################################################################################
 # Plot spectrum
 

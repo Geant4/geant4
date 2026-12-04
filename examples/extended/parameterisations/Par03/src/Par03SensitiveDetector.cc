@@ -58,7 +58,8 @@ Par03SensitiveDetector::~Par03SensitiveDetector() = default;
 void Par03SensitiveDetector::Initialize(G4HCofThisEvent* aHCE)
 {
   fHitsCollection = new Par03HitsCollection(SensitiveDetectorName, collectionName[0]);
-  if (fHitCollectionID < 0) {
+  if (fHitCollectionID < 0)
+  {
     fHitCollectionID = G4SDManager::GetSDMpointer()->GetCollectionID(fHitsCollection);
   }
   aHCE->AddHitsCollection(fHitCollectionID, fHitsCollection);
@@ -66,7 +67,8 @@ void Par03SensitiveDetector::Initialize(G4HCofThisEvent* aHCE)
   // fill calorimeter hits with zero energy deposition
   for (G4int iphi = 0; iphi < fCellNoPhi; iphi++)
     for (G4int irho = 0; irho < fCellNoRho; irho++)
-      for (G4int iz = 0; iz < fCellNoZ; iz++) {
+      for (G4int iz = 0; iz < fCellNoZ; iz++)
+      {
         auto hit = new Par03Hit();
         fHitsCollection->insert(hit);
       }
@@ -113,7 +115,8 @@ G4bool Par03SensitiveDetector::ProcessHits(const G4FastHit* aHit, const G4FastTr
 
   // Fill time information from G4FastTrack
   // If it's already filled, choose hit with earliest global time
-  if (hit->GetTime() == -1 || hit->GetTime() > aTrack->GetPrimaryTrack()->GetGlobalTime()) {
+  if (hit->GetTime() == -1 || hit->GetTime() > aTrack->GetPrimaryTrack()->GetGlobalTime())
+  {
     hit->SetTime(aTrack->GetPrimaryTrack()->GetGlobalTime());
   }
 
@@ -134,14 +137,16 @@ Par03Hit* Par03SensitiveDetector::RetrieveAndSetupHit(G4TouchableHistory* aTouch
 
   std::size_t hitID = fCellNoRho * fCellNoZ * phiNo + fCellNoZ * rhoNo + zNo;
 
-  if (hitID >= fHitsCollection->entries()) {
+  if (hitID >= fHitsCollection->entries())
+  {
     G4Exception("Par03SensitiveDetector::RetrieveAndSetupHit()", "InvalidSetup", FatalException,
                 "Size of hit collection in Par03SensitiveDetector is smaller than the "
                 "number of cells created in Par03DetectorConstruction!");
   }
   Par03Hit* hit = (*fHitsCollection)[hitID];
 
-  if (hit->GetRhoId() < 0) {
+  if (hit->GetRhoId() < 0)
+  {
     hit->SetRhoId(rhoNo);
     hit->SetPhiId(phiNo);
     hit->SetZid(zNo);

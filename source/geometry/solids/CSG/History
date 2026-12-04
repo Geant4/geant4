@@ -6,6 +6,109 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-22 Gabriele Cosmo (geom-csg-V11-04-13)
+- G4Cons: stabilise the positive quadratic root in DistanceToIn(p,v), avoiding
+  spurious zero-length entries from cancellation at stave boundaries.
+- G4Trap: cache a separate outward-entry rejection tolerance, offset from
+  Inside's inner surface threshold by the local roundoff allowance. Prevents
+  rounded departures from being accepted again as zero-distance entries;
+  retain classification, inward entries and ordinary exits. Copy the new cache.
+  Resolves a zero-step cycle detected in CMS geometry.
+- Assisted by Codex (GPT-6).
+
+## 2026-10-06 Evgueni Tcherniaev (geom-csg-V11-04-12)
+- G4Trd.cc: refactored DistanceToIn(p,v) and DistanceToOut(p,v,n).
+- testG4Box.cc: can be adopted for checking G4Para, G4Trd and G4Trap.
+
+## 2026-09-25 Gabriele Cosmo (geom-csg-V11-04-11)
+- G4Tubs: accept tolerated outward entries at the inner cylinder, avoiding
+  potential missed cut boundaries in subtraction exits.
+
+## 2026-09-23 Gabriele Cosmo (geom-csg-V11-04-10)
+- G4Tubs, G4Cons, G4CutTubs: account for angular tolerance in phi exits
+  and code refactoring.
+- G4Cons: clamp tolerated outward departures before checking intersections
+  and retain shallow exits. Handle rounded outer-surface tangencies.
+  Fixed case of spurious entry on axial ray thorugh cone apex.
+  Stabilise distant tube/cone entries before evaluating radial roots.
+  Corrected tube exits through the axis and phi normals at the axis.
+- Fixes regressions detected in CMS/D110 geometry.
+- Assisted by Codex (GPT-6).
+
+## 2026-09-18 Gabriele Cosmo (geom-csg-V11-04-09)
+- Fixed DCLP thread-safety in G4CSGSolid::GetPolyhedron() by holding the shared
+  recursive mutex across cache checks, rebuilding and pointer retrieval.
+
+## 2026-09-17 Andrei Gheata (geom-csg-V11-04-08)
+- G4UTrap: fixed the Right Angular Wedge constructor passing an
+  already-computed slope where VecGeom's UnplacedTrapezoid expects an
+  angle and applies its own tangent, shearing the wedge incorrectly
+
+## 2026-09-16 Gabriele Cosmo (geom-csg-V11-04-07)
+- G4Tubs, G4Cons and G4CutTubs: corrected near-axis and corner ray intersections
+  and classification of nearly full phi spans. Corrected the inner-cone exit
+  side and normal validity in G4Cons, and oblique phi-face areas in G4CutTubs.
+- G4Tubs: corrected grazing departures from tolerated phi surfaces and
+  distant cylinder entries when cancellation erases the discriminant.
+- G4Sphere: fixed negative distances in DistanceToOut() for cone-parallel rays
+  by rejecting backward and wrong-half-cone theta intersections.
+  Based on [GitHub PR#116](https://github.com/Geant4/geant4/pull/116).
+- G4Torus: condition distant ray entries at the bounding box to avoid missed
+  intersections and inaccurate entry distances for thin tori.
+- Assisted by Codex (GPT-6).
+
+## 2026-09-15 Andrei Gheata (geom-csg-V11-04-06)
+- G4Sphere: fixed DistanceToOut for a wide-phi (>pi) sphere starting on a
+  phi cut plane, which could report the outer-sphere distance for a ray
+  that immediately leaves the valid wedge
+- Assisted by Codex (GPT-6).
+
+## 2026-09-03 Evgueni Tcherniaev (geom-csg-V11-04-05)
+- G4Box: little optimisation in DistanceToIn(p,v) and DistanceToOut(p,v)
+- New comprehensive testG4Box.cc
+
+## 2026-08-31 Gabriele Cosmo (geom-csg-V11-04-04)
+- Reworked G4Para directional distance queries in its oblique box frame,
+  replacing repeated side-plane clipping with three slab intersections and
+  direct exit-face selection. Shared the exit traversal between normal and
+  no-normal queries to avoid duplicated code.
+- Extended G4Para, G4Trd and G4Trap regression coverage in unit tests.
+- Assisted by Codex (GPT-5.6).
+
+## 2026-08-26 Gabriele Cosmo (geom-csg-V11-04-03)
+- G4Sphere and G4Torus: replaced atan2-based phi checks with cached predicates
+  in Inside() and surface-normal queries; also use the predicate when filtering
+  exact G4Torus intersections. Removed the remaining atan2-based angular checks
+  using cached cone/wedge predicates and monotonic polar-angle comparisons.
+- In G4Sphere, avoid computing the point theta angle in DistanceToIn() for
+  solids without theta cuts.
+- In G4Torus, use a scale-normalised analytical quartic with Newton polishing
+  and residual validation for exact-distance queries, retaining Jenkins-Traub
+  as a fallback. Use fixed-size root buffers and cached phi trigonometry
+  throughout.
+- In G4Torus, fixed selection of the VecGeom wrapper by removing the obsolete
+  G4GEOM_USE_SYS_USOLIDS guard. In G4UTorus wrapper, rebuild all VecGeom
+  derived state when setters are used, preserving phi wedges and bounds for
+  parameterised solids.
+- Code cleanup, removed obsolete branches, redundant temporary arrays,
+  repeated phi trigonometry and verbose safety calculations. Expressed theta
+  safeties directly as cone-plane distances.
+- Speedup mean over all benchmarked queries improved by 2.26x for G4Sphere
+  and 5.00x for G4Torus.
+- Assisted by Codex (GPT-5.6).
+
+## 2026-08-24 Gabriele Cosmo (geom-csg-V11-04-02)
+- G4Tubs, G4CutTubs and G4Cons: replaced atan2-based phi checks with cached
+  phi-plane predicates in Inside(), surface-normal and DistanceToOut() queries.
+  Simplified code overall in those queries.
+- Navigation benchmark averages improved by 1.8x for G4Tubs, 1.7x for
+  G4CutTubs and 1.6x for G4Cons, using different topology configurations.
+- Assisted by Codex (GPT-5.6).
+
+## 2026-06-30 Gabriele Cosmo (geom-csg-V11-04-01)
+- G4Cons::GetPointOnSurface() now uses G4QuickRand instead of CLHEP
+  RandFlat, keeping surface sampling on the geometry quick-random stream.
+
 ## 2026-06-01 Evgueni Tcherniaev (geom-csg-V11-04-00)
 - G4Tubs, G4CutTubs, G4Cons, G4Torus: fixed defects (DIVIDE_BY_ZERO) reported by
   Coverity in ApproxSurfaceNormal().

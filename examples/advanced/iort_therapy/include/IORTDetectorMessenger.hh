@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -38,43 +38,44 @@
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
 
-#ifndef IORTDetectorMessenger_h
-#define IORTDetectorMessenger_h 1
+#ifndef IORTDETECTORMESSENGER_H
+#define IORTDETECTORMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class IORTDetectorConstruction;
 class G4UIdirectory;
 class G4UIcmdWith3VectorAndUnit;
-class G4UIcmdWithoutParameter; 
+class G4UIcmdWithoutParameter;
 class G4UIcmdWithAString;
-class G4UIcmdWithADoubleAndUnit;        
+class G4UIcmdWithADoubleAndUnit;
 
-class IORTDetectorMessenger: public G4UImessenger
+class IORTDetectorMessenger : public G4UImessenger
 {
-public:
-  IORTDetectorMessenger(IORTDetectorConstruction* );
-  ~IORTDetectorMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-private:
+  public:
+    IORTDetectorMessenger(IORTDetectorConstruction*);
+    ~IORTDetectorMessenger();
 
-  // Pointer to the phantom/detector 
-  IORTDetectorConstruction* iortDetector;
+    void SetNewValue(G4UIcommand*, G4String);
 
-  G4UIdirectory *changeThePhantomDir,  *changeTheDetectorDir, *changeTheDisc1Dir, *changeTheDisc2Dir, *deleteTheDiscDir, *insertTheDiscDir, *changeTheAnglediscDir;
+  private:
+    // Pointer to the phantom/detector
+    IORTDetectorConstruction* iortDetector;
 
-  G4UIcmdWithoutParameter   *updateCmd, *deletediscCmd, *insertdiscCmd;
-  G4UIcmdWithAString        *changeThePhantomMaterialCmd, *changeTheDisc1MaterialCmd, *changeTheDisc2MaterialCmd; 
-  G4UIcmdWith3VectorAndUnit *changeThePhantomSizeCmd,
-    *changeThePhantomPositionCmd, 
-    *changeTheDetectorSizeCmd, 
-    *changeTheDetectorToPhantomPositionCmd,
-    *changeTheDetectorVoxelCmd;
+    G4UIdirectory *changeThePhantomDir, *changeTheDetectorDir, *changeTheDisc1Dir,
+      *changeTheDisc2Dir, *deleteTheDiscDir, *insertTheDiscDir, *changeTheAnglediscDir;
 
-  G4UIcmdWithADoubleAndUnit   *changeOuterRadiusDiscoIORTCmd, *changeinnerRadiusDiscoIORTCmd, *changeheightDiscoIORTCmd,*changeDiscoXPositionIORTCmd, *changeDiscoYPositionIORTCmd, *changeDiscoZPositionIORTCmd, *changeOuterRadiusDisco1IORTCmd, *changeinnerRadiusDisco1IORTCmd, *changeheightDisco1IORTCmd,*changeDisco1XPositionIORTCmd, *changeTheAnglediscCmd;
+    G4UIcmdWithoutParameter *updateCmd, *deletediscCmd, *insertdiscCmd;
+    G4UIcmdWithAString *changeThePhantomMaterialCmd, *changeTheDisc1MaterialCmd,
+      *changeTheDisc2MaterialCmd;
+    G4UIcmdWith3VectorAndUnit *changeThePhantomSizeCmd, *changeThePhantomPositionCmd,
+      *changeTheDetectorSizeCmd, *changeTheDetectorToPhantomPositionCmd, *changeTheDetectorVoxelCmd;
+
+    G4UIcmdWithADoubleAndUnit *changeOuterRadiusDiscoIORTCmd, *changeinnerRadiusDiscoIORTCmd,
+      *changeheightDiscoIORTCmd, *changeDiscoXPositionIORTCmd, *changeDiscoYPositionIORTCmd,
+      *changeDiscoZPositionIORTCmd, *changeOuterRadiusDisco1IORTCmd,
+      *changeinnerRadiusDisco1IORTCmd, *changeheightDisco1IORTCmd, *changeDisco1XPositionIORTCmd,
+      *changeTheAnglediscCmd;
 };
 #endif
-

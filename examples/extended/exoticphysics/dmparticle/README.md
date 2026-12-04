@@ -3,27 +3,27 @@
 Geant4 application for testing of dark matter particles and processes
 (based on TestEm8 and monopole examples)
 
-This is very preliminary and simplified Geant4 example for light dark matter (LDM) particles. 
-It consists of LDM bremsstrahlung process (in G4LDMPhysics constructor) 
-for protons creating G4LDMPhotons. 
-The latter decays creating G4LDMHi and G4LDMHiBar LDM scalar particles. They 
-can scatter on nucleons and electrons. 
+This is very preliminary and simplified Geant4 example for light dark matter (LDM) particles.
+It consists of LDM bremsstrahlung process (in G4LDMPhysics constructor)
+for protons creating G4LDMPhotons.
+The latter decays creating G4LDMHi and G4LDMHiBar LDM scalar particles. They
+can scatter on nucleons and electrons.
 
-The first version has electromagnetic processes only. Hadron constructors can be added similarly 
+The first version has electromagnetic processes only. Hadron constructors can be added similarly
 to HadrN examples.
 
 More LDM processes will be added according to experiment requirements
 
-	
+
 ## GEOMETRY DEFINITION
- 
+
  The geometry consists of a single block of a homogenous material,
  placed in a world.
 
  Parameters define the geometry :
- - the material of the box 
- - the thickness of the box 
- - the tranverse dimension of the box 
+ - the material of the box
+ - the thickness of the box
+ - the tranverse dimension of the box
 
  The default is 130 cm of tungsten.
  Equivalent UI commands are following:
@@ -35,12 +35,12 @@ More LDM processes will be added according to experiment requirements
 
  The default geometry is constructed in DetectorConstruction class,
  but all of the above parameters can be changed interactively via
- the commands defined in the DetectorMessenger class. 
+ the commands defined in the DetectorMessenger class.
 
 ## PHYSICS LIST
- 
 
- Physics Lists include EM standard physics and decay physics, additional 
+
+ Physics Lists include EM standard physics and decay physics, additional
  dark matter particle physics imlemented inside PhysicsList method. By
  default DMLPhoton is defined with the mass 0.5 GeV.
  To define different mass of this photon or enable DMLHi, DMLHiBar
@@ -56,7 +56,7 @@ More LDM processes will be added according to experiment requirements
  The default is proton 100 GeV
 
 ## HOW TO START ?
- 
+
 
  Execute Test  in 'batch' mode from macro files
 

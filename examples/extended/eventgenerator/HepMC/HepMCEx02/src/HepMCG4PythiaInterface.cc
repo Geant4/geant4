@@ -120,10 +120,12 @@ void HepMCG4PythiaInterface::CallPyrset(G4int lun, G4int move)
 void HepMCG4PythiaInterface::PrintRandomStatus(std::ostream& ostr) const
 {
   ostr << "# Pythia random numbers status" << G4endl;
-  for (G4int j = 0; j < 6; j++) {
+  for (G4int j = 0; j < 6; j++)
+  {
     ostr << "pydatr.mrpy[" << j << "]= " << pydatr.mrpy[j] << G4endl;
   }
-  for (G4int k = 0; k < 100; k++) {
+  for (G4int k = 0; k < 100; k++)
+  {
     ostr << "pydatr.rrpy[" << k << "]= " << pydatr.rrpy[k] << G4endl;
   }
 }

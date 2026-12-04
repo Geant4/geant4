@@ -25,63 +25,63 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
 //
 // ********************************************************************
 //
-// GRPrimaryGeneratorAction.cc
-//   Gorad primary generator action class
-//
 // History
-//   September 8th, 2020 : first implementation
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 
 #include "GRPrimaryGeneratorAction.hh"
 
 #include "G4Event.hh"
-#include "G4ParticleGun.hh"
 #include "G4GeneralParticleSource.hh"
-#include "G4ParticleTable.hh"
 #include "G4ParticleDefinition.hh"
+#include "G4ParticleGun.hh"
+#include "G4ParticleTable.hh"
 #include "G4SystemOfUnits.hh"
 #include "Randomize.hh"
 
-GRPrimaryGeneratorAction::GRPrimaryGeneratorAction(
-             G4bool useParticleGun, G4bool useParticleSource)
-: G4VUserPrimaryGeneratorAction(),
-  fParticleGun(nullptr), fParticleSource(nullptr)     
+GRPrimaryGeneratorAction::GRPrimaryGeneratorAction(G4bool useParticleGun, G4bool useParticleSource)
+  : G4VUserPrimaryGeneratorAction(), fParticleGun(nullptr), fParticleSource(nullptr)
 {
-  if(useParticleGun)
+  if (useParticleGun)
   {
-    fParticleGun  = new G4ParticleGun(1);
-  
+    fParticleGun = new G4ParticleGun(1);
+
     auto particleTable = G4ParticleTable::GetParticleTable();
     auto fPion = particleTable->FindParticle("pi+");
     fParticleGun->SetParticleDefinition(fPion);
-  
+
     // default particle kinematics
-    fParticleGun->SetParticlePosition(G4ThreeVector(0.,0.,0.));
-    fParticleGun->SetParticleMomentumDirection(G4ThreeVector(1.,0.,0.));
-    fParticleGun->SetParticleEnergy(1.*GeV);
+    fParticleGun->SetParticlePosition(G4ThreeVector(0., 0., 0.));
+    fParticleGun->SetParticleMomentumDirection(G4ThreeVector(1., 0., 0.));
+    fParticleGun->SetParticleEnergy(1. * GeV);
   }
 
-  if(useParticleSource)
-  { fParticleSource = new G4GeneralParticleSource(); }
+  if (useParticleSource)
+  {
+    fParticleSource = new G4GeneralParticleSource();
+  }
 }
 
 GRPrimaryGeneratorAction::~GRPrimaryGeneratorAction()
 {
-  if(fParticleGun) delete fParticleGun;
-  if(fParticleSource) delete fParticleSource;
+  if (fParticleGun) delete fParticleGun;
+  if (fParticleSource) delete fParticleSource;
 }
 
 void GRPrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
 {
-  if(fParticleGun) fParticleGun->GeneratePrimaryVertex(event);
-  if(fParticleSource) fParticleSource->GeneratePrimaryVertex(event);
+  if (fParticleGun) fParticleGun->GeneratePrimaryVertex(event);
+  if (fParticleSource) fParticleSource->GeneratePrimaryVertex(event);
 }
-

@@ -30,8 +30,8 @@
 // M. Brigida et al, NIM A550 (2005) 157-168
 // Runs by : TestEm10 bari05.mac
 
-#ifndef DetectorBari05_h
-#define DetectorBari05_h 1
+#ifndef DETECTORBARI05_H
+#define DETECTORBARI05_H
 
 #include "RadiatorDescription.hh"
 

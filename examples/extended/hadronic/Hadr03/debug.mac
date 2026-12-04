@@ -3,7 +3,7 @@
 /run/verbose 2
 /tracking/verbose 2
 #
-/testhadr/det/setMat Molybdenum98 
+/testhadr/det/setMat Molybdenum98
 /testhadr/det/setSize 1 m
 #
 /run/initialize

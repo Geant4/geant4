@@ -25,8 +25,8 @@
 //
 /// \file DetectorMessenger.hh
 /// \brief
-#ifndef MolecularIRTDamageReactionModel_hh
-#define MolecularIRTDamageReactionModel_hh
+#ifndef MOLECULARIRTDAMAGEREACTIONMODEL_HH
+#define MOLECULARIRTDAMAGEREACTIONMODEL_HH
 
 #include "G4LogicalVolume.hh"
 #include "G4String.hh"

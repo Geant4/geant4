@@ -23,13 +23,13 @@
 *     * acceptance of all terms of the Geant4 Software license.          *
 *     ********************************************************************
 *    
-*    
-*    
+*
+*
 #define CALL_GEANT
 
 #ifndef CALL_GEANT
       subroutine gsvolu(name, shape, nmed, par, npar, ivol)
-#else 
+#else
       subroutine Ksvolu(name, shape, nmed, par, npar, ivol)
 #endif
 ************************************************************************
@@ -41,13 +41,13 @@
       character rname*6
 #include "G3toG4.inc"
       data rname /'GSVOLU'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsvolu(name, shape, nmed, par, npar, ivol)
 #endif
       if (npar.ne.0) call checkshape(name, shape, par, npar)
-*     
+*
       if (lunlist.ne.0) then
 *        write(lunlist,
 *     +    '(a4,1x,a6,1x,a4,1x,a4,2i5,<npar>e15.8)')
@@ -66,12 +66,12 @@
      +        ',par,npar=',i4,');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gspos(name, num, moth, x, y, z, irot, only)
-#else 
+#else
       subroutine Kspos(name, num, moth, x, y, z, irot, only)
 #endif
 ************************************************************************
@@ -83,7 +83,7 @@
       character rname*6
 #include "G3toG4.inc"
       data rname /'GSPOS '/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gspos(name, num, moth, x, y, z, irot, only)
@@ -103,12 +103,12 @@
      +        '",x,y,z,irot=',i5,',only="',a,'");')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsposp(name, num, moth, x, y, z, irot, only, par, npar)
-#else 
+#else
       subroutine Ksposp(name, num, moth, x, y, z, irot, only, par, npar)
 #endif
 ************************************************************************
@@ -120,7 +120,7 @@
       character rname*6, fmt*150
 #include "G3toG4.inc"
       data rname /'GSPOSP'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsposp(name, num, moth, x, y, z, irot, only,
@@ -141,7 +141,7 @@
 *     +    npar,
 *     +    (par(k),k=1,npar)
          write(fmt,'(A,A,I2,A)')
-     >        '(a4,1x,a6,1x,a4,i5,1x,a4,3(1x,e16.8),',       
+     >        '(a4,1x,a6,1x,a4,i5,1x,a4,3(1x,e16.8),',
      +        'i5,1x,a4,i5,',max(npar,1),'(1x,e16.8))'
          write(lunlist,fmt)
      +        context, rname, name, num, moth, x, y, z, irot, only,
@@ -159,12 +159,12 @@
      +        '",x,y,z,irot=',i5,',only="',a,'",par,npar=',i4,');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsatt(name, attr, ival)
-#else 
+#else
       subroutine Ksatt(name, attr, ival)
 #endif
 ************************************************************************
@@ -175,7 +175,7 @@
       character rname*6
 #include "G3toG4.inc"
       data rname /'GSATT '/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsatt(name, attr, ival)
@@ -191,13 +191,13 @@
  1000    format('G4gsatt(name="',a,'",attr="',a,'",ival=',i10,');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsrotm(irot, theta1, phi1, theta2, phi2,
      +     theta3, phi3)
-#else 
+#else
       subroutine Ksrotm(irot, theta1, phi1, theta2, phi2,
      +     theta3, phi3)
 #endif
@@ -209,7 +209,7 @@
       character rname*6
 #include "G3toG4.inc"
       data rname /'GSROTM'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsrotm(irot, theta1, phi1, theta2, phi2,
@@ -234,12 +234,12 @@
      +        ',theta1,phi1,theta2,phi2,theta3,phi3);')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsdvn(name, moth, ndiv, iaxis)
-#else 
+#else
       subroutine Ksdvn(name, moth, ndiv, iaxis)
 #endif
 ************************************************************************
@@ -250,7 +250,7 @@
       character rname*6
 #include "G3toG4.inc"
       data rname /'GSDVN '/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsdvn(name, moth, ndiv, iaxis)
@@ -267,12 +267,12 @@
      +        ',iaxis=',i1,');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsdvt(name, moth, step, iaxis, numed, ndvmx)
-#else 
+#else
       subroutine Ksdvt(name, moth, step, iaxis, numed, ndvmx)
 #endif
 ************************************************************************
@@ -284,7 +284,7 @@
       character rname*6
 #include "G3toG4.inc"
       data rname /'GSDVT '/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsdvt(name, moth, step, iaxis, numed, ndvmx)
@@ -302,12 +302,12 @@
      +        i1,',numed=',i4,',ndvmx=',i4,');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsdvx(name, moth, ndiv, iaxis, step, c0, numed, ndvmx)
-#else 
+#else
       subroutine Ksdvx(name, moth, ndiv, iaxis, step, c0, numed, ndvmx)
 #endif
 ************************************************************************
@@ -319,7 +319,7 @@
       character rname*6
 #include "G3toG4.inc"
       data rname /'GSDVX '/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsdvx(name, moth, ndiv, iaxis, step, c0, numed,
@@ -340,12 +340,12 @@
      +        i1,',step,c0,numed=',i4,',ndvmx=',i4,');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsdvn2(name, moth, ndiv, iaxis, c0, numed)
-#else 
+#else
       subroutine Ksdvn2(name, moth, ndiv, iaxis, c0, numed)
 #endif
 ************************************************************************
@@ -357,7 +357,7 @@
       character rname*6
 #include "G3toG4.inc"
       data rname /'GSDVN2'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsdvn2(name, moth, ndiv, iaxis, c0, numed)
@@ -375,12 +375,12 @@
      +        i1,',c0,numed=',i4,');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsdvt2(name, moth, step, iaxis, c0, numed, ndvmx)
-#else 
+#else
       subroutine Ksdvt2(name, moth, step, iaxis, c0, numed, ndvmx)
 #endif
 ************************************************************************
@@ -392,7 +392,7 @@
       character rname*6
 #include "G3toG4.inc"
       data rname /'GSDVT2'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsdvt2(name, moth, step, iaxis, c0, numed, ndvmx)
@@ -411,12 +411,12 @@
      +        i1,',c0,numed=',i4,',ndvmx=',i4,');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsmate(imate, name, a, z, dens, radl, absl, ubf, nwbf)
-#else 
+#else
       subroutine Ksmate(imate, name, a, z, dens, radl, absl, ubf, nwbf)
 #endif
 ************************************************************************
@@ -428,7 +428,7 @@
       character rname*6, fmt*150
 #include "G3toG4.inc"
       data rname /'GSMATE'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsmate
@@ -454,12 +454,12 @@
      +        '",a,z,dens,radl,npar=',i4,',par);')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsmixt(imate, name, a, z, dens, nlmat, wmat)
-#else 
+#else
       subroutine Ksmixt(imate, name, a, z, dens, nlmat, wmat)
 #endif
 ************************************************************************
@@ -471,7 +471,7 @@
       character rname*6, fmt*150
 #include "G3toG4.inc"
       data rname /'GSMIXT'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsmixt
@@ -486,7 +486,7 @@
      >        max(nlmata,1),'(1x,e16.8))'
          write(lunlist,fmt)
      +        context, rname, imate, name, dens,
-     +        nlmat, 
+     +        nlmat,
      +        (a(k), k=1,abs(nlmat)),
      +        (z(k), k=1,abs(nlmat)),
      +        (wmat(k), k=1,abs(nlmat))
@@ -502,14 +502,14 @@
      +        '",aa,zz,dens,nlmat=',i3,',wmat);')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gstmed(
      +     itmed, name, nmat, isvol, ifield, fieldm,
      +     tmaxfd, stemax, deemax, epsil, stmin, ubuf, nwbuf)
-#else 
+#else
       subroutine Kstmed(
      +     itmed, name, nmat, isvol, ifield, fieldm,
      +     tmaxfd, stemax, deemax, epsil, stmin, ubuf, nwbuf)
@@ -523,7 +523,7 @@
       character rname*6, fmt*150
 #include "G3toG4.inc"
       data rname /'GSTMED'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gstmed(
@@ -536,7 +536,7 @@
 *     +        context, rname, itmed, name, nmat, isvol, ifield, fieldm,
 *     +        tmaxfd, stemax, deemax, epsil, stmin,
 *     +        nwbuf, (ubuf(k),k=1,nwbuf)
-         write(fmt,'(A,I3,A)') 
+         write(fmt,'(A,I3,A)')
      >        '(a4,1x,a6,i5,1x,''"'',a,''"'',3i3,6(1x,e16.8),i3,',
      >        max(nwbuf,1),'(1x,e16.8))'
          write(lunlist,fmt)
@@ -560,12 +560,12 @@
      +        i4,');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gstpar(itmed, chpar, parval)
-#else 
+#else
       subroutine Kstpar(itmed, chpar, parval)
 #endif
 ************************************************************************
@@ -577,7 +577,7 @@
       character rname*6
 #include "G3toG4.inc"
       data rname /'GSTPAR'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gstpar (itmed, chpar, parval)
@@ -594,13 +594,13 @@
      +        (1x,e16.8),');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gspart(
      +     ipart, chpar, itrtyp, amass, charge, tlife, ub, nwb)
-#else 
+#else
       subroutine Kspart(
      +     ipart, chpar, itrtyp, amass, charge, tlife, ub, nwb)
 #endif
@@ -613,7 +613,7 @@
       character rname*6, fmt*150
 #include "G3toG4.inc"
       data rname /'GSPART'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gspart(
@@ -624,11 +624,11 @@
 *     +        '(a4,1x,a6,i5,1x,''"'',a,''"'',i3,3e15.8,i3,<nwb>e15.8)')
 *     +        context, rname, ipart, chpar, itrtyp, amass, charge, tlife,
 *     +        nwb, (ub(k), k=1,nwb)
-         write(fmt,'(A,I3,A)') 
-     >        '(a4,1x,a6,i5,1x,''"'',a,''"'',i3,3(1x,e16.8),i3,',        
+         write(fmt,'(A,I3,A)')
+     >        '(a4,1x,a6,i5,1x,''"'',a,''"'',i3,3(1x,e16.8),i3,',
      >        max(nwb,1),'(1x,e16.8))'
          write(lunlist,fmt)
-     +        context, rname, ipart, chpar, itrtyp, amass, charge, 
+     +        context, rname, ipart, chpar, itrtyp, amass, charge,
      >        tlife,
      +        nwb, (ub(k), k=1,nwb)
       endif
@@ -643,12 +643,12 @@
      +        ',amass,charge,'/'         tlife,par,npar=',i4,');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsdk(ipart, bratio, mode)
-#else 
+#else
       subroutine Ksdk(ipart, bratio, mode)
 #endif
 ************************************************************************
@@ -659,7 +659,7 @@
       character rname*6
 #include "G3toG4.inc"
       data rname /'GSDK  '/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsdk(ipart, bratio, mode)
@@ -679,13 +679,13 @@
  1000    format('G4gsdk(ipart=',i8,',bratio,mode);')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsdet(chset, chdet, nv, chnam, nbits, idtyp, nwhi,
      +     nwdi, iset, idet)
-#else 
+#else
       subroutine Ksdet(chset, chdet, nv, chnam, nbits, idtyp, nwhi,
      +     nwdi, iset, idet)
 #endif
@@ -696,7 +696,7 @@
       character rname*6, chset*4, chdet*4, chnam(nv)*4, fmt*150
 #include "G3toG4.inc"
       data rname /'GSDET '/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsdet(chset, chdet, nv, chnam, nbits, idtyp,
@@ -723,12 +723,12 @@
      +        '        nwhi=',i8,',nwdi=',i8,');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsdetv(chset, chdet, idtyp, nwhi, nwdi, iset, idet)
-#else 
+#else
       subroutine Ksdetv(chset, chdet, idtyp, nwhi, nwdi, iset, idet)
 #endif
 ************************************************************************
@@ -738,7 +738,7 @@
       character rname*6, chset*4, chdet*4
 #include "G3toG4.inc"
       data rname /'GSDETV'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsdetv(chset, chdet, idtyp,
@@ -756,12 +756,12 @@
      +        ',nwhi=',i8,',nwdi=',i8,');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsdeta(chset, chdet, chali, nwhi, nwdi, iali)
-#else 
+#else
       subroutine Ksdeta(chset, chdet, chali, nwhi, nwdi, iali)
 #endif
 ************************************************************************
@@ -771,7 +771,7 @@
       character rname*6, chset*4, chdet*4, chali*4
 #include "G3toG4.inc"
       data rname /'GSDETA'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsdeta(chset, chdet, chali, nwhi, nwdi, iali)
@@ -788,12 +788,12 @@
      +        '",nwhi=',i8,',nwdi=',i8,');')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsdeth(chset, chdet, nh, chnam, nbits, orig, fact)
-#else 
+#else
       subroutine Ksdeth(chset, chdet, nh, chnam, nbits, orig, fact)
 #endif
 ************************************************************************
@@ -804,7 +804,7 @@
       character rname*6, chset*4, chdet*4, chnam(nh)*4, fmt*150
 #include "G3toG4.inc"
       data rname /'GSDETH'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsdeth(chset, chdet, nh, chnam, nbits,
@@ -835,12 +835,12 @@
      +        ',chnam,nbits,orig,fact);')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsdetd(chset, chdet, nd, chnam, nbits)
-#else 
+#else
       subroutine Ksdetd(chset, chdet, nd, chnam, nbits)
 #endif
 ************************************************************************
@@ -850,7 +850,7 @@
       character rname*6, chset*4, chdet*4, chnam(nd)*4, fmt*150
 #include "G3toG4.inc"
       data rname /'GSDETD'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsdetd(chset, chdet, nd, chnam, nbits)
@@ -876,12 +876,12 @@
      +        ',chnam,nbits);')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine gsdetu(chset, chdet, nupar, upar)
-#else 
+#else
       subroutine Ksdetu(chset, chdet, nupar, upar)
 #endif
 ************************************************************************
@@ -892,7 +892,7 @@
       character rname*6, chset*4, chdet*4, fmt*150
 #include "G3toG4.inc"
       data rname /'GSDETU'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call gsdetu(chset, chdet, nupar, upar)
@@ -914,12 +914,12 @@
      +        i4,',par);')
          write(luncode,'(''}'')')
       endif
-*     
+*
       end
-*     
+*
 #ifndef CALL_GEANT
       subroutine ggclos
-#else 
+#else
       subroutine kgclos
 #endif
 ************************************************************************
@@ -928,7 +928,7 @@
       character rname*6
 #include "G3toG4.inc"
       data rname /'GGCLOS'/
-*     
+*
       call check_lines
 #ifdef CALL_GEANT
       if (dogeom) call ggclos
@@ -943,7 +943,7 @@
          call g3main
          close(luncode)
       endif
-*     
+*
       end
 
       subroutine checkshape(name, shape, par, npar)
@@ -954,7 +954,7 @@
       character name*4, shape*4
       real ph, par(*), tt, raddeg
       integer npar
-      
+
       raddeg = 180./3.1415926
 
       if (shape(1:3).eq.'BOX'.and.npar.ne.3) then

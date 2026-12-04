@@ -3,28 +3,49 @@
 
 #/geometrySetup/selectDetector Diamond
 #/geometrySetup/selectDetector MicroDiamond
-#/geometrySetup/selectDetector Silicon
+/geometrySetup/selectDetector Silicon
+#/geometrySetup/selectDetector SiliconArray
 #/geometrySetup/selectDetector SiliconBridge
 #/geometrySetup/selectDetector DiamondTelescope
 #/geometrySetup/selectDetector SiCDetector
 #/geometrySetup/selectDetector TEPC
 
+#------------------------- DETECTOR SIZE -------------------------------
 # Uncomment to change the detector's width and/or thickness
 # Otherwise default values are used
 #/geometrySetup/detectorDimension/setWidth 30 um
 #/geometrySetup/detectorDimension/setThickness 10 um
 
+#------------------------- DIAMOND TELESCOPE CONFIG CONFIG -------------
 # If DiamondTelescope is selected, uncomment to change the telescope's width and/or thickness
 # Otherwise default values are used
 #/geometrySetup/detectorDimension/secondStage/setWidth 500 um
 #/geometrySetup/detectorDimension/secondStage/setThickness 800 um
 
-# Uncomment the following line to place the detector in a water phantom,
-# or leave it commented out to place it in vacuum
-#/geometrySetup/enableWaterPhantom true
+#------------------------- SILICON ARRAY CONFIG ------------------------
+# If SiliconArray is selected, configure the silicon detector array
+# Detector counts are specified per PMMA block
+#/geometrySetup/siliconArray/setNumSV_X 6
+#/geometrySetup/siliconArray/setNumSV_Y 7
+
+# Number of PMMA blocks along X and Y
+#/geometrySetup/siliconArray/setNumPMMABlocksX 2
+#/geometrySetup/siliconArray/setNumPMMABlocksY 3
+
+# Centre-to-centre pitch between silicon detectors
+#/geometrySetup/siliconArray/setSV_Xspacing 60 um
+#/geometrySetup/siliconArray/setSV_Yspacing 60 um
+
+# Edge-to-edge gap between adjacent PMMA blocks
+#/geometrySetup/siliconArray/setBlockGapX 100 um
+#/geometrySetup/siliconArray/setBlockGapY 100 um
+#---------------------------WATER PHANTOM------------------------------
+#The following line places the detector in a water phantom,
+# commented it out to place it in vacuum
+/geometrySetup/enableWaterPhantom true
 
 # If the water phantom is used, uncomment the following line to set a custom depth in water
 #/geometrySetup/detectorPosition/setDepth 50 mm
 
 # The above commands are only applied if the following line is uncommented
-#/geometrySetup/applyChanges
+/geometrySetup/applyChanges

@@ -67,7 +67,8 @@ G4int SteppingAction::GetIndex(const G4int iKinematicRegion, const G4int iScorin
     index = iKinematicRegion * fkNumberScoringPositions * fkNumberParticleTypes
             + iScoringPosition * fkNumberParticleTypes + iParticleType;
   }
-  if (index < 0 || index >= fkNumberCombinations) {
+  if (index < 0 || index >= fkNumberCombinations)
+  {
     G4cerr << "SteppingAction::GetIndex : WRONG index=" << index << "  set it to 0 !" << G4endl;
     index = 0;
   }
@@ -94,7 +95,8 @@ void SteppingAction::Initialize()
   fIsFirstStepInTarget = true;
   fIsFirstStepInScoringShell = true;
   fCubicVolumeScoringShell = 1.0;
-  for (G4int i = 0; i < fkNumberCombinations; ++i) {
+  for (G4int i = 0; i < fkNumberCombinations; ++i)
+  {
     fArraySumStepLengths[i] = 0.0;
   }
   /*
@@ -122,12 +124,15 @@ void SteppingAction::Initialize()
 void SteppingAction::UserSteppingAction(const G4Step* theStep)
 {
   // Get information on the primary particle
-  if (fIsFirstStepOfTheEvent) {
-    if (theStep->GetTrack()->GetParentID() == 0) {
+  if (fIsFirstStepOfTheEvent)
+  {
+    if (theStep->GetTrack()->GetParentID() == 0)
+    {
       fPrimaryParticleId = theStep->GetTrack()->GetDefinition()->GetPDGEncoding();
       fPrimaryParticleEnergy = theStep->GetPreStepPoint()->GetKineticEnergy();
       fPrimaryParticleDirection = theStep->GetPreStepPoint()->GetMomentumDirection();
-      if (fRunPtr) {
+      if (fRunPtr)
+      {
         fRunPtr->SetPrimaryParticleId(fPrimaryParticleId);
         fRunPtr->SetPrimaryParticleEnergy(fPrimaryParticleEnergy);
         fRunPtr->SetPrimaryParticleDirection(fPrimaryParticleDirection);
@@ -144,8 +149,10 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
     fIsFirstStepInTarget = false;
   }
   // Get information on step lengths in the scoring shell
-  if (theStep->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "physiScoringShell") {
-    if (fIsFirstStepInScoringShell) {
+  if (theStep->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "physiScoringShell")
+  {
+    if (fIsFirstStepInScoringShell)
+    {
       fCubicVolumeScoringShell =
         theStep->GetTrack()->GetVolume()->GetLogicalVolume()->GetSolid()->GetCubicVolume();
       if (fRunPtr) fRunPtr->SetCubicVolumeScoringShell(fCubicVolumeScoringShell);

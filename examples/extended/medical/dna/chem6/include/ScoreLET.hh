@@ -40,8 +40,8 @@
 //
 // Authors: W. G. Shin and S. Incerti (CENBG, France)
 
-#ifndef CHEM6_ScoreLET_h
-#define CHEM6_ScoreLET_h 1
+#ifndef CHEM6_SCORELET_H
+#define CHEM6_SCORELET_H
 
 #include "G4THitsMap.hh"
 #include "G4UIcmdWithADoubleAndUnit.hh"
@@ -49,12 +49,13 @@
 #include "G4UIdirectory.hh"
 #include "G4UImessenger.hh"
 #include "G4VPrimitiveScorer.hh"
+
 #include <memory>
 
 class ScoreLET final : public G4VPrimitiveScorer, public G4UImessenger
 {
   public:  // with description
-  explicit ScoreLET(G4String name);
+    explicit ScoreLET(G4String name);
     ~ScoreLET() override = default;
     void Initialize(G4HCofThisEvent*) override;
     void EndOfEvent(G4HCofThisEvent*) override;

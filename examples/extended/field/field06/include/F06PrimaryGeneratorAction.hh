@@ -26,8 +26,8 @@
 /// \file F06PrimaryGeneratorAction.hh
 /// \brief Definition of the F06PrimaryGeneratorAction class
 
-#ifndef F06PrimaryGeneratorAction_h
-#define F06PrimaryGeneratorAction_h 1
+#ifndef F06PRIMARYGENERATORACTION_H
+#define F06PRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"

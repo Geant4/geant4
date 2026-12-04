@@ -25,7 +25,7 @@
 //
 //    Code developed by:
 //    S.Guatelli, D. Cutajar, A. Le
-// 
+//
 //
 //    *******************************************
 //    *                                          *
@@ -36,11 +36,11 @@
 //    Management of the iodine source
 //
 
-#ifndef BrachyDetectorConstruction6711_H
-#define BrachyDetectorConstruction6711_H 1
+#ifndef BRACHYDETECTORCONSTRUCTION6711_H
+#define BRACHYDETECTORCONSTRUCTION6711_H
 
-#include "globals.hh"
 #include "G4VUserDetectorConstruction.hh"
+#include "globals.hh"
 
 class G4LogicalVolume;
 class G4Tubs;
@@ -51,42 +51,34 @@ class G4VisAttributes;
 
 class BrachyDetectorConstructionOncura6711
 {
-public:
-  explicit BrachyDetectorConstructionOncura6711();
-  ~BrachyDetectorConstructionOncura6711()=default;
+  public:
+    explicit BrachyDetectorConstructionOncura6711();
+    ~BrachyDetectorConstructionOncura6711() = default;
 
-  void  ConstructOncura6711(G4VPhysicalVolume*);
-  // Model the Oncura 6711 reference source
+    void ConstructOncura6711(G4VPhysicalVolume*);
+    // Model the Oncura 6711 reference source
 
-  void  CleanOncura6711(); 
-  // Destroy the Oncura6711 reference source in the experimental set-up
+    void CleanOncura6711();
+    // Destroy the Oncura6711 reference source in the experimental set-up
 
-private:   
-  G4Tubs* fOncuraCapsule ;
-  G4LogicalVolume*  fOncuraCapsuleLog;    
-  G4VPhysicalVolume* fOncuraCapsulePhys;
-  G4Sphere* fOncuraCapsuleTip1;
-  G4LogicalVolume* fOncuraCapsuleTip1Log;
-  G4VPhysicalVolume* fOncuraCapsuleTip1Phys;
-  G4Sphere* fOncuraCapsuleTip2;
-  G4LogicalVolume* fOncuraCapsuleTip2Log;
-  G4VPhysicalVolume* fOncuraCapsuleTip2Phys;
-  G4Tubs* fOncuraAirGap;
-  G4LogicalVolume* fOncuraAirGapLog;
-  G4VPhysicalVolume* fOncuraAirGapPhys;
-  G4Tubs* fOncuraSilverCore;
-  G4LogicalVolume* fOncuraSilverCoreLog;
-  G4VPhysicalVolume* fOncuraSilverCorePhys;
-  G4VisAttributes* fOncuraCapsuleShellVisAtt;
-  G4VisAttributes* fOncuraCapsuleTipVisAtt;
-  G4VisAttributes* fOncuraSilverCoreVisAtt;
+  private:
+    G4Tubs* fOncuraCapsule;
+    G4LogicalVolume* fOncuraCapsuleLog;
+    G4VPhysicalVolume* fOncuraCapsulePhys;
+    G4Sphere* fOncuraCapsuleTip1;
+    G4LogicalVolume* fOncuraCapsuleTip1Log;
+    G4VPhysicalVolume* fOncuraCapsuleTip1Phys;
+    G4Sphere* fOncuraCapsuleTip2;
+    G4LogicalVolume* fOncuraCapsuleTip2Log;
+    G4VPhysicalVolume* fOncuraCapsuleTip2Phys;
+    G4Tubs* fOncuraAirGap;
+    G4LogicalVolume* fOncuraAirGapLog;
+    G4VPhysicalVolume* fOncuraAirGapPhys;
+    G4Tubs* fOncuraSilverCore;
+    G4LogicalVolume* fOncuraSilverCoreLog;
+    G4VPhysicalVolume* fOncuraSilverCorePhys;
+    G4VisAttributes* fOncuraCapsuleShellVisAtt;
+    G4VisAttributes* fOncuraCapsuleTipVisAtt;
+    G4VisAttributes* fOncuraSilverCoreVisAtt;
 };
 #endif
-
-
-
-
-
-
-
-

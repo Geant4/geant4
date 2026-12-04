@@ -20,7 +20,7 @@
 #
 /score/close
 #
-/score/list  
+/score/list
 /run/beamOn  1000
 #
 # Dump scores to a file

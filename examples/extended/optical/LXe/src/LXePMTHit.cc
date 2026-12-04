@@ -69,10 +69,12 @@ G4bool LXePMTHit::operator==(const LXePMTHit& right) const
 
 void LXePMTHit::Draw()
 {
-  if (fDrawit && fPhysVol) {  // Redraw only the PMTs that have hit counts > 0
+  if (fDrawit && fPhysVol)
+  {  // Redraw only the PMTs that have hit counts > 0
     // Also need a physical volume to be able to draw anything
     G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-    if (pVVisManager) {  // Make sure that the VisManager exists
+    if (pVVisManager)
+    {  // Make sure that the VisManager exists
       G4VisAttributes attribs(G4Colour(1., 0., 0.));
       attribs.SetForceSolid(true);
       G4RotationMatrix rot;

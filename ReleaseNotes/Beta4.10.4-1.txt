@@ -44,7 +44,7 @@
     thermal neutron scattering below 4 eV.
   o Fixed significant memory usage in Bertini coalescence, observed with
     high-energy applications.
-  o G4UniversalFluctuation: correction in order to get better E_mp and 
+  o G4UniversalFluctuation: correction in order to get better E_mp and
     FWHM in the case of small steps.
   o Fixed schema for replicas along angular axis. Updated GDML schema
     to version 3.1.5.
@@ -66,7 +66,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Tested platforms:
     + Linux, gcc-4.8.4.
@@ -186,13 +186,13 @@ List of features and fixes included in this Beta release since 10.3.p01:
     + magneticfield:
       o G4FieldManager: revised behaviour of SetDetector(); it now passes the
         Field to the Equation, as is the natural user expectation.
-        The previous behaviour is possible, using extra argument 'failMode' 
-        flag. Values: 0           = silent ; 
-                      1 (default) = warning; 
+        The previous behaviour is possible, using extra argument 'failMode'
+        flag. Values: 0           = silent ;
+                      1 (default) = warning;
                       2 or other  = fatal exception.
         If the field is changed for an existing, working stepper it must be
         propagated to the equation of motion.
-        Note: Error reporting behaviour of SetDetector is 'soft'. It does not 
+        Note: Error reporting behaviour of SetDetector is 'soft'. It does not
         complain by default if G4ChordFinder is not (yet) set (the default
         values of failMode is 0, i.e. quiet); if a chord-finder exists, it
         will still warn for other errors.
@@ -218,7 +218,7 @@ List of features and fixes included in this Beta release since 10.3.p01:
         Define IsGeometryClosed() as a static method, to avoid call to
         GetInstance(). Made related Boolean flag thread-local.
       o Enabled deletion of solids in G4SolidsStore destructor also for MT mode.
-      o Added methods TriangelAreaNormal(), QuadAreaNormal(), 
+      o Added methods TriangelAreaNormal(), QuadAreaNormal(),
         PolygonAreaNormal(), ClosestPointOnSegment(), EllipsePerimeter(),
         EllipticConeLateralArea(), comp_ellint_2() and
         ClosestPointOnTriangle() to G4GeomTools.
@@ -296,7 +296,7 @@ List of features and fixes included in this Beta release since 10.3.p01:
   o Global:
     ------
     + New structure for G4coutDestination functionality with division
-      between sink and filter. 
+      between sink and filter.
     + Removed obsolete internal definition of abs() in templates.hh.
     + Corrected TLS setup in tls.hh for gcc compiler.
     + Added function G4RandomDirection(G4double cosTheta) to
@@ -327,13 +327,13 @@ List of features and fixes included in this Beta release since 10.3.p01:
     ---------
     + Added DAVIS model for optical surfaces. Use the new model with reflection
       and the capability of transmitting photons based on LUTs.
-    + G4Material: improved printout; always print temperature and pressure 
+    + G4Material: improved printout; always print temperature and pressure
       independently on the state of the material.
 
   o Particles:
     ---------
     + Updated particle properties according to PDG-2016.
-    + Fixed inconsistency between enum definition of G4FloatLevelBase 
+    + Fixed inconsistency between enum definition of G4FloatLevelBase
       and initialization of G4Ions::G4FloatLevelBase data.
       Addressing problem report #1968.
     + Fixed leak at construction for data allocated through G4ParticleDefinition
@@ -383,7 +383,7 @@ List of features and fixes included in this Beta release since 10.3.p01:
           corrections.
         - G4EmStandardPhysics: use RayleighScattering and
           LivermorePhotoElectricModel.
-        - G4EmStandardPhysicsSS: use G4hCoulombScatteringModel to take into 
+        - G4EmStandardPhysicsSS: use G4hCoulombScatteringModel to take into
           account relativistic corrections.
           Apply single scattering to all particles.
           Addressing problem report #1966.
@@ -424,7 +424,7 @@ List of features and fixes included in this Beta release since 10.3.p01:
       o G4DNAMolecularMaterial: removed newly introduced methods; added fatal
         exception if used. Added doxygen documentation.
       o Added new G4DNADummyModel and allow the combination of G4VEmModel and
-        G4VDNAModel in G4DNAModelInterface.      
+        G4VDNAModel in G4DNAModelInterface.
       o Updated G4DNAModelInterface to correctly use G4DNAMolecularMaterial.
       o Requires data-set >= G4EMLOW-6.52.
       o Fixed compilation warnings on gcc-7.1.
@@ -465,7 +465,7 @@ List of features and fixes included in this Beta release since 10.3.p01:
       o G4BetheHeitlerModel, G4PairProductionRelModel: minor change in angular
         sampling.
       o G4WentzelVIRelModel: fixed typo responsible for numerical crash.
-      o G4BetheHeitlerModel, G4PairProductionRelModel: code cleanup and 
+      o G4BetheHeitlerModel, G4PairProductionRelModel: code cleanup and
         optimisations; replaced remaining use of log, exp with G4Log and G4Exp.
       o G4eBremsstrahlungRelModel: use new interface to triplet model.
         Added class members and cross-sections for sampling of electron recoil.
@@ -474,7 +474,7 @@ List of features and fixes included in this Beta release since 10.3.p01:
         G4WentzelVIRelModel: use inheritance from G4WentzelVIModel.
         G4WentzelVIRelXSection: use inheritance from G4WentzelOKandVIxSection.
    + Utils:
-      o G4EmParameters: added method with more correct name AddPhysics() 
+      o G4EmParameters: added method with more correct name AddPhysics()
         in order to replace AddMsc in future (no change in functionality).
         G4EmSaturation may be created at any moment (added mutex).
       o G4EmParametersMessenger, G4EmParameters: added parameter
@@ -560,14 +560,14 @@ List of features and fixes included in this Beta release since 10.3.p01:
         responsible for cases of zero scattering angle and no elastically
         scattered target particle. Addressing problem report #1979.
     + models/de_excitation
-      o G4LevelReader, G4LevelManager, G4PhotonEvaporation: for stable states 
-        (ground state isotopes) life time is set to "-1"; changed all checks 
+      o G4LevelReader, G4LevelManager, G4PhotonEvaporation: for stable states
+        (ground state isotopes) life time is set to "-1"; changed all checks
         accordingly.
-      o G4LevelReader, G4NuclearLevelData: removed code for reading of old 
+      o G4LevelReader, G4NuclearLevelData: removed code for reading of old
         data structure
       o G4LevelReader, G4LevelManager, G4NucLevel, G4PhotonEvaporation: use
         G4double for energy and life time.
-        Addressing problem report #1964. 
+        Addressing problem report #1964.
       o G4LevelReader: by default issue G4Exception only for Z<6,
         Fixed fill of 'mpRatio' parameter of a transition (was always zero
         before). Read updated data structure where "correlated_gamma"
@@ -586,7 +586,7 @@ List of features and fixes included in this Beta release since 10.3.p01:
         the first file in the dataset cannot be read.
         Disabled parameter change in G4_Idle state, now only allowed in
         G4_PreInit state. Disabled correlated gamma.
-      o G4ExcitationHandler, fermi_breakup, photon_evaporation modules: 
+      o G4ExcitationHandler, fermi_breakup, photon_evaporation modules:
         removed obsolete FermiBreakUp model and corresponding classes
       o G4ExcitationHandler, G4DeexPrecoParameters: define index of e- internal
         conversion and propagate it to reaction products
@@ -594,8 +594,8 @@ List of features and fixes included in this Beta release since 10.3.p01:
         conversion to base class G4HadronicProcess.
       o G4ExcitationHandler: added protection from incomplete initialisation
         when external evaporation instance is defined; improved debug printout.
-      o G4NuclearLevelData: synchronise the list of isotopes with the 
-        current set of data files; extra rare isotopes are allowed; 
+      o G4NuclearLevelData: synchronise the list of isotopes with the
+        current set of data files; extra rare isotopes are allowed;
         Z max is extended from 102 to 117.
       o G4PhotonEvaporation: perform transition to the ground state of an
         isotope if the floating level has zero excitation energy.
@@ -605,7 +605,7 @@ List of features and fixes included in this Beta release since 10.3.p01:
       o G4PhotonEvaporation, G4ExcitationHandler: extended local debug printout
       o G4FermiFragmentsPoolVI: fixed selection of decay chains for
         unphysical fragments, which happens when used by INCL++.
-      o G4VEmissionProbability: added private method for general treatment 
+      o G4VEmissionProbability: added private method for general treatment
         of PDF functions
       o G4EvaporationProbability, G4CompetitiveFission, G4CompetitiveFission,
         G4GEMProbability: modified according to updated base class.
@@ -685,7 +685,7 @@ List of features and fixes included in this Beta release since 10.3.p01:
       o Fix to address the baryon puzzle of NA49 data; <Pt> of baryons 1/2 at a
         string fragmentation setting up at 435 MeV/c, and <Pt> for barion 3/2
         production st 900 MeV/c.
-      o Fine tuning of G4LundStringFragmentation. <Pt> of mesons created at 
+      o Fine tuning of G4LundStringFragmentation. <Pt> of mesons created at
         quark fragmentation is decreased. <Pt> of baryons created at quark and
         di-quark is increased. Corrected fragmentation functions of qq-> B(1/2)
         and B(3/2).
@@ -860,7 +860,7 @@ List of features and fixes included in this Beta release since 10.3.p01:
     + extended/biasing/B02
       o Removed unnecessary clearing of sampling.
     + extended/biasing/B03
-      o B03PhysicsList: removed obsolete unnececssary instantiation of 
+      o B03PhysicsList: removed obsolete unnececssary instantiation of
         de-excitation sub-models.
       o Removed unnecessary clearing of sampling.
     + extended/electromagnetic
@@ -885,10 +885,10 @@ List of features and fixes included in this Beta release since 10.3.p01:
       o Added support for G4Crystal.
       o Added support for G4Channeling process.
     + extended/exoticphysics/dmparticle
-      o Simplified example for light dark matter (LDM) particles. 
+      o Simplified example for light dark matter (LDM) particles.
         It consists of LDM Bremsstrahlung process for protons creating
         G4LDMPhotons. The latter decays creating G4LDMHi and G4LDMHiBar LDM
-        scalar particles. They can scatter on nucleons and electrons. 
+        scalar particles. They can scatter on nucleons and electrons.
         The first version has electromagnetic processes only.
         Hadron constructors can be added similarly to hadronic examples.
     + extended/exoticphysics/monopole
@@ -952,7 +952,7 @@ List of features and fixes included in this Beta release since 10.3.p01:
       o New example showing how to simulate slowing down spectra for electrons
         in liquid water using the Geant4-DNA physics processes and models.
     + extended/medical/dna/spower
-      o New example showing how to calculate stopping power of particles 
+      o New example showing how to calculate stopping power of particles
         in liquid water using the Geant4-DNA physics processes and models.
     + extended/medical/dna/svalue
       o Updated plot.C.
@@ -1019,4 +1019,3 @@ List of features and fixes included in this Beta release since 10.3.p01:
         /run/initialize is in the new run1.mac and run2.mac.
 
  ----------------------------------------------------------------------------
- 

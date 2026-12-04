@@ -84,7 +84,8 @@ Dicom2Run::Dicom2Run(const std::vector<G4String> mfdName) : DicomRun()
 Dicom2Run::~Dicom2Run()
 {
   //--- Clear HitsVector for RUN
-  for (std::size_t i = 0; i < fRunMap.size(); ++i) {
+  for (std::size_t i = 0; i < fRunMap.size(); ++i)
+  {
     if (fRunMap[i]) fRunMap[i]->clear();
   }
   fCollName.clear();
@@ -105,16 +106,19 @@ void Dicom2Run::ConstructMFD(const std::vector<G4String>& mfdName)
   //  Initalize RunMaps for accumulation.
   //  Get CollectionIDs for HitCollections.
   //=================================================
-  for (std::size_t idet = 0; idet < mfdName.size(); ++idet) {
+  for (std::size_t idet = 0; idet < mfdName.size(); ++idet)
+  {
     // Loop for all MFD.
     G4String detName = mfdName[idet];
     //--- Seek and Obtain MFD objects from SDmanager.
     G4MultiFunctionalDetector* mfd =
       (G4MultiFunctionalDetector*)(SDman->FindSensitiveDetector(detName));
     //
-    if (mfd) {
+    if (mfd)
+    {
       //--- Loop over the registered primitive scorers.
-      for (G4int icol = 0; icol < mfd->GetNumberOfPrimitives(); ++icol) {
+      for (G4int icol = 0; icol < mfd->GetNumberOfPrimitives(); ++icol)
+      {
         // Get Primitive Scorer object.
         G4VPrimitiveScorer* scorer = mfd->GetPrimitive(icol);
         // collection name and collectionID for HitsCollection,
@@ -126,7 +130,8 @@ void Dicom2Run::ConstructMFD(const std::vector<G4String>& mfdName)
         G4String fullCollectionName = detName + "/" + collectionName;
         G4int collectionID = SDman->GetCollectionID(fullCollectionName);
         //
-        if (collectionID >= 0) {
+        if (collectionID >= 0)
+        {
           G4cout << "++ " << fullCollectionName << " id " << collectionID << G4endl;
           // Store obtained HitsCollection information into data
           // members. qnd creates new G4THitsVector for accumulating
@@ -135,7 +140,8 @@ void Dicom2Run::ConstructMFD(const std::vector<G4String>& mfdName)
           fCollID.push_back(collectionID);
           fRunMap.push_back(new Dicom2RunVector(detName, collectionName));
         }
-        else {
+        else
+        {
           G4cout << "** collection " << fullCollectionName << " not found. " << G4endl;
         }
       }
@@ -163,19 +169,23 @@ void Dicom2Run::RecordEvent(const G4Event* aEvent)
   //=======================================================
   // Sum up HitsVector of this Event  into HitsVector of this RUN
   //=======================================================
-  for (std::size_t i = 0; i < fCollID.size(); ++i) {
+  for (std::size_t i = 0; i < fCollID.size(); ++i)
+  {
     // Loop over HitsCollection
     G4THitsMap<G4double>* EvtMap = nullptr;
-    if (fCollID[i] >= 0) {
+    if (fCollID[i] >= 0)
+    {
       // Collection is attached to HCE
       EvtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(fCollID[i]));
     }
-    else {
+    else
+    {
       G4cout << " Error EvtMap Not Found " << i << G4endl;
     }
 
     // if valid pointer, add the pointer
-    if (EvtMap) {
+    if (EvtMap)
+    {
       // for(auto itr = EvtMap->begin(); itr != EvtMap->end(); ++itr)
       //     G4cout << "adding " << *EvtMap->GetObject(itr) << G4endl;
       //=== Sum up HitsVector of this event to HitsVector of RUN.===
@@ -222,8 +232,10 @@ Dicom2Run::Dicom2RunVector* Dicom2Run::GetHitsVector(const G4String& detName,
 Dicom2Run::Dicom2RunVector* Dicom2Run::GetHitsVector(const G4String& fullName) const
 {
   std::size_t Ncol = fCollName.size();
-  for (std::size_t i = 0; i < Ncol; ++i) {
-    if (fCollName[i] == fullName) {
+  for (std::size_t i = 0; i < Ncol; ++i)
+  {
+    if (fCollName[i] == fullName)
+    {
       return fRunMap[i];
     }
   }

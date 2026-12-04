@@ -35,8 +35,8 @@
 //
 //---------------------------------------------------------------------
 
-#ifndef B02Run_h
-#define B02Run_h 1
+#ifndef B02RUN_H
+#define B02RUN_H
 
 #include "G4Event.hh"
 #include "G4Run.hh"

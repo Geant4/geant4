@@ -26,90 +26,87 @@
 // This is the *BASIC* version of Hadrontherapy, a Geant4-based application
 // See more at: http://g4advancedexamples.lngs.infn.it/Examples/hadrontherapy
 //
-// Visit the Hadrontherapy web site (http://www.lns.infn.it/link/Hadrontherapy) to request 
+// Visit the Hadrontherapy web site (http://www.lns.infn.it/link/Hadrontherapy) to request
 // the *COMPLETE* version of this program, together with its documentation;
 // Hadrontherapy (both basic and full version) are supported by the Italian INFN
 // Institute in the framework of the MC-INFN Group
 //
 
-#ifndef HadrontherapyModulator_H
-#define HadrontherapyModulator_H 1
+#ifndef HADRONTHERAPYMODULATOR_H
+#define HADRONTHERAPYMODULATOR_H
 
-#include "globals.hh"
-#include <fstream>
-#include "G4Material.hh"
-#include "G4ThreeVector.hh"
-#include "G4RotationMatrix.hh"
 #include "HadrontherapyModulatorMessenger.hh"
+
+#include "G4Material.hh"
+#include "G4RotationMatrix.hh"
+#include "G4ThreeVector.hh"
+#include "globals.hh"
+
+#include <fstream>
 
 class G4Tubs;
 class G4LogicalVolume;
 class G4VPhysicalVolume;
 
-
 class HadrontherapyModulator
 {
-public:
+  public:
+    HadrontherapyModulator();
+    ~HadrontherapyModulator();
 
-  HadrontherapyModulator();
-  ~HadrontherapyModulator();
+    void BuildModulator(G4VPhysicalVolume*);
+    void SetModulatorAngle(G4double);
+    void SetModulatorMaterial(G4String);
+    void SetModulatorPosition(G4ThreeVector);
+    void SetModulatorInnerRadius(G4double);
+    void SetModulatorOuterRadius(G4double);
+    void ModulatorDefaultProperties();
+    void ModulatorPropertiesFromFile(G4String);
+    void GetDataFromFile(G4String value);
+    void GetStepInformation();
+    void BuildSteps();
 
-  void BuildModulator(G4VPhysicalVolume*);  
-  void SetModulatorAngle(G4double);
-  void SetModulatorMaterial(G4String);
-  void SetModulatorPosition(G4ThreeVector);
-  void SetModulatorInnerRadius(G4double);
-  void SetModulatorOuterRadius(G4double);
-  void  ModulatorDefaultProperties();
-  void ModulatorPropertiesFromFile(G4String);
-  void GetDataFromFile(G4String value);
-  void  GetStepInformation();
-  void BuildSteps();
+  private:
+    std::ifstream File;
 
-private:
-  std::ifstream File;
-   
-   G4LogicalVolume * logicMotherMod ;
-   G4VPhysicalVolume* physiMotherMod;
-   
-   G4Material* Mod0Mater;
-  G4Material* ModMater;
+    G4LogicalVolume* logicMotherMod;
+    G4VPhysicalVolume* physiMotherMod;
 
-  G4Tubs*           solidMod1;    
-  G4LogicalVolume*  logicMod1;   
-  G4VPhysicalVolume* physiMod1;
-  
-  G4Tubs*            solidMod2;   
-  G4LogicalVolume*   logicMod2;   
-  G4VPhysicalVolume* physiMod2;
-  
-  G4Tubs*            solidMod3;   
-  G4LogicalVolume*   logicMod3;   
-  G4VPhysicalVolume* physiMod3;
-  
-  G4Tubs*            solidMod4;  
-  G4LogicalVolume*   logicMod4;  
-  G4VPhysicalVolume* physiMod4;
-  
-  G4double pi;
-  G4int StepNumbers;
-  G4double* Weight;
-  G4double* StepThickness;
-  G4double* StartingAngle;
-  G4double* SpanningAngle;
-  G4ThreeVector* PositionMod;
-  G4Tubs** solidMod;
-  G4LogicalVolume**	logicMod;
-  G4VPhysicalVolume**	physiMod;
+    G4Material* Mod0Mater;
+    G4Material* ModMater;
 
-  G4RotationMatrix* rm;
-  
-  G4String FileName;
-  HadrontherapyModulatorMessenger* ModulatorMessenger;
-  G4double innerRadiusOfTheTube ;
-  G4double outerRadiusOfTheTube ;
- 
+    G4Tubs* solidMod1;
+    G4LogicalVolume* logicMod1;
+    G4VPhysicalVolume* physiMod1;
 
-   
+    G4Tubs* solidMod2;
+    G4LogicalVolume* logicMod2;
+    G4VPhysicalVolume* physiMod2;
+
+    G4Tubs* solidMod3;
+    G4LogicalVolume* logicMod3;
+    G4VPhysicalVolume* physiMod3;
+
+    G4Tubs* solidMod4;
+    G4LogicalVolume* logicMod4;
+    G4VPhysicalVolume* physiMod4;
+
+    G4double pi;
+    G4int StepNumbers;
+    G4double* Weight;
+    G4double* StepThickness;
+    G4double* StartingAngle;
+    G4double* SpanningAngle;
+    G4ThreeVector* PositionMod;
+    G4Tubs** solidMod;
+    G4LogicalVolume** logicMod;
+    G4VPhysicalVolume** physiMod;
+
+    G4RotationMatrix* rm;
+
+    G4String FileName;
+    HadrontherapyModulatorMessenger* ModulatorMessenger;
+    G4double innerRadiusOfTheTube;
+    G4double outerRadiusOfTheTube;
 };
 #endif

@@ -10,7 +10,7 @@ Hotel-Dieu de Quebec, departement de Radio-oncologie
 11 cote du palais. Quebec, QC, Canada, G1R 2J6
 tel (418) 525-4444 #6720
 fax (418) 691 5268
-web : thomson.phy.ulaval.ca/phys_med 
+web : thomson.phy.ulaval.ca/phys_med
 - (2) Université Laval, Québec (QC) Canada
 
 
@@ -23,11 +23,11 @@ Alexander Howard, Dec 2023: updated scorer to give correct voxel index for both 
 
 ## Introduction
 
-This example serves first to convert a DICOM file to a simple ASCII file, where the Hounsfield numbers are converted to materials and densities so that it can be used by GEANT4. It serves also to create a GEANT4 geometry based on the DICOM file information using the G4PhantomParameterisation. 
+This example serves first to convert a DICOM file to a simple ASCII file, where the Hounsfield numbers are converted to materials and densities so that it can be used by GEANT4. It serves also to create a GEANT4 geometry based on the DICOM file information using the G4PhantomParameterisation.
 
 You can find the phantom reproduced in the image PhantomCT.jpg.
 In the application the phantom is placed on a table.
- 
+
 ## Run the example:
 
  - batch mode:
@@ -39,7 +39,7 @@ In the application the phantom is placed on a table.
    ./dicom1
    ```
    the file vis.mac is read in order to visualise the phantom with OpenGL, DAWN or VRML
- 
+
 ## Metadata file:
 
 The old version of "Data.dat" is found in "Data.dat.old", when the project is configured with DICOM_USE_DCMTK=OFF,
@@ -54,7 +54,7 @@ The new version of "Data.dat" is found in "Data.dat.new", when the project is co
 
  The file Data.dat has the following information
   - A line with the compression value (used only to create the .g4dcm and .g4dcmb, not to read it)
-  - A line with the number of files 
+  - A line with the number of files
   - A line for each file name (to these names it will be added the suffix .dcm to read the DICOM files in their original format, and the suffix .g4dcm to read the text files that contain the DICOM information where the Hounsfield numbers have been converted to material and densities)
 
 In case you want to convert DICOM files to text files, it must have the following lines:
@@ -66,7 +66,7 @@ In case you want to convert DICOM files to text files, it must have the followin
 As for the previous version, a Data.dat file has to be defined to manage the conversion options. The format of this file is though quite different from the previous version. The format of this file is based on tags (similary to the ASCII geometry files).
 The following tags should be used:
 
-:COMPRESSION level 
+:COMPRESSION level
 
 Where "level" is the number of voxels that will be merged into one in the X and Y dimen-
 sions. The Hounsfield numbers of the voxels merged are averaged to give the
@@ -86,10 +86,10 @@ Example:
 :CT2D  Hounsfield_number density
 These sets of value pairs build the calibration curve (linearly interpolating between them). In other words, each Hounsfield number is given a material density using a function that is built interpolating between this list of value pairs.
 Example:
-:CT2D -5000 0. 
-:CT2D -1000 0.01 
-:CT2D -400 0.602 
-:CT2D  300 1.145 
+:CT2D -5000 0.
+:CT2D -1000 0.01
+:CT2D -400 0.602
+:CT2D  300 1.145
 :CT2D 2000 1.856
 
 :MATE material_name upper_bound_of_material_Hounsfield_number_interval
@@ -117,10 +117,10 @@ Name of output file containing the DICOM information in ASCII format
 
 ## Conversion of Hounsfield numbers to materials:
 
-After reading the name of files from Data.dat, if a file .dcm is found, then it looks for the corresponding .g4dcm file and if not found creates it. 
+After reading the name of files from Data.dat, if a file .dcm is found, then it looks for the corresponding .g4dcm file and if not found creates it.
 Each file corresponds to a Z slice. The Z slices will be merged at runtime to form a unique patient volume; therefore the different slices have to be contiguous in Z.
 
-The DICOM images pixel values represent CT (Hounsfield) numbers and they should be converted, first, to a given density and then to a material type.  The relation between CT number and density is more or less linear. 
+The DICOM images pixel values represent CT (Hounsfield) numbers and they should be converted, first, to a given density and then to a material type.  The relation between CT number and density is more or less linear.
 The file CT2Density.dat contains the calibration curve to convert CT (Hounsfield) number to physical density
 The assignment of material densities to materials is done following the information from the file Data.dat (see below). In this case we have used:
 
@@ -200,7 +200,7 @@ You can select amongst the four options in the following way:
   G4PVParameterised * patient_phys = new G4PVParameterised("Patient",voxel_logic,container_logic,
 			kUndefined, nVoxelX*nVoxelY*nVoxelZ, param);
   ```
-by 
+by
   ```cpp
   G4PVParameterised * patient_phys = new G4PVParameterised("Patient",voxel_logic,container_logic,
 			kXAxis, nVoxelX*nVoxelY*nVoxelZ, param);
@@ -212,11 +212,11 @@ by
 
 As mentioned above the regular navigation has the option to keip voxel frontiers when two voxels share the same material, what can make the CPU time several times smaller. But this option makes that all energy deposited is computed in the last voxel, instead of distributing it along the voxels traversed. To properly calculate the dose in each voxel the G4PSDoseDeposit scorer can be used.
 
-It takes into account the fact that,  when the particle travels through the voxels it looses energy and therefore the energy lost per length (dEdx) is bigger and also the effect of the multiple scattering is bigger. 
+It takes into account the fact that,  when the particle travels through the voxels it looses energy and therefore the energy lost per length (dEdx) is bigger and also the effect of the multiple scattering is bigger.
 The algorithm to make this correction is an iterative one, as the step length increase due multiple scattering (that converts the geometrical step length in what we will call the true step length) and the energy loss are correlated.
 It works in the folloing way: first the total true step length is distributed among the voxels proportionally to their geometrical step length; with these values it is calculated one voxel after another the value of dEdx and then the value of the kinetic energy at the entrance of each voxel; with these values it is calculated the geometrical to true step corrections due to multiple scattering for each voxel; finally these new values are used to recalculate the energy lost in each voxel. It has been demonstrated for dose in a water phantom and in a real phantom that the two-step iteration described is enough to reproduce the dose calcualted when no skipping of voxel frontiers is done.
 
-This scorer is implemented in this examples if the regular navigation option is 
+This scorer is implemented in this examples if the regular navigation option is
 chosen. It is triggered at the method RegularDicomDetectorConstruction::ConstructPhantom() by the call
 ```cpp
 SetScorer(voxel_logic);
@@ -227,13 +227,13 @@ For the nested parameterisation the geometry comprises replicas in X and Y which
 of voxels in each axes and the associated replica depth. G4PSDoseDeposit3D("DoseDeposit", fNoVoxelsZ, fNoVoxelsY, fNoVoxelsX, 0, 2, 1) contains the number of voxels at the top level (0) and then two daughter levels down for the Y-voxels and one depth down for X.
 
 ## Output
-dicom.out is produced running the macro file run.mac. It has 2 columns: the first is the number of 
+dicom.out is produced running the macro file run.mac. It has 2 columns: the first is the number of
 voxel (ordered in x,y,z) and the second the dose there deposited (in Gy)
 It is produced, as an example, with a compression value of 32
 
 
-## Partial phantom 
-It is possible to create a partial phantom, that is the intersection of a phantom with a volume. You may define the volume with the command 
+## Partial phantom
+It is possible to create a partial phantom, that is the intersection of a phantom with a volume. You may define the volume with the command
 ```
 /dicom/intersectWithUserVolume 0. 0. 0. 45.*deg 0. 0. TUBE 0. 150. 100.
 ```
@@ -250,5 +250,11 @@ The job will create an ASCII file names "phantom.g4pdcm" containing the partial 
 The Geant4 drivers are not meant for visualizing millions of voxel and visualising the DICOM geometries can be very computationally demanding.
 The users may want to visualise each DICOM slice separately or use higher compression values when visualising a part of DICOM project.
 
+Additional batch macros:
 
+- `run_DICOM_HEAD.mac`: Initialise the configured DICOM head phantom, save random-engine
+  states in the current directory and simulate 100 events. Select the head dataset
+  through the DICOM configuration.
 
+The supplied `1.g4`, `2.g4` and `3.g4` files are binary data files,
+not executable Geant4 command macros.

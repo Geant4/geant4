@@ -32,6 +32,7 @@
 #include "G4ParticleHPDataPoint.hh"
 #include "globals.hh"
 
+#include <utility>
 #include <vector>
 
 class G4ParticleHPHash
@@ -65,16 +66,11 @@ class G4ParticleHPHash
     {
       if (&aHash != this)
       {
-        theIndex = aHash.theIndex;
-        theData = aHash.theData;
-        if (aHash.theUpper != nullptr)
-        {
-          theUpper = new G4ParticleHPHash(*(aHash.theUpper));
-        }
-        else
-        {
-          theUpper = nullptr;
-        }
+        G4ParticleHPHash copy(aHash);
+        std::swap(prepared, copy.prepared);
+        std::swap(theUpper, copy.theUpper);
+        theIndex.swap(copy.theIndex);
+        theData.swap(copy.theData);
       }
       return *this;
     }

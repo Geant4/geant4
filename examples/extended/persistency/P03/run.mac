@@ -1,4 +1,4 @@
-# 
+#
 # can be run in batch, without graphic
 # or interactively: Idle> /control/execute run.mac
 #
@@ -74,4 +74,3 @@
 /gun/energy 10 MeV
 /tracking/verbose 0
 /run/beamOn 10
-

@@ -254,7 +254,7 @@ void G4VisCommandSceneHandlerCreate::SetNewValue(G4UIcommand* command, G4String 
   {
     if (graphicsSystem == "NO_UI_SESSION")
     {
-      G4Exception("G4VisCommandSceneHandlerCreate::SetNewValue", "visman1001", JustWarning,
+      G4Exception("G4VisCommandSceneHandlerCreate::SetNewValue", "visman1002", JustWarning,
                   "This looks like an attempt to use run-time vis driver selection."
                   "\nYou have issued \"/vis/open\" or \"/vis/sceneHandler/create\" without"
                   "\na parameter for the vis driver. This is allowed only if you instantiate"
@@ -312,7 +312,7 @@ void G4VisCommandSceneHandlerCreate::SetNewValue(G4UIcommand* command, G4String 
          << "\" is not compatible with the session,"
             "\nand no fallback system found. Make sure your session is"
             "\ninstantiated _before_ you create a graphics system.";
-      G4Exception("G4VisCommandSceneHandlerCreate::SetNewValue", "visman1002", JustWarning, ed);
+      G4Exception("G4VisCommandSceneHandlerCreate::SetNewValue", "visman1003", JustWarning, ed);
       return;
     }
     //  A fallback system found...but go back and check this too.

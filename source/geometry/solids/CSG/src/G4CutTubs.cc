@@ -45,6 +45,8 @@
 #  include "G4VPVParameterisation.hh"
 #  include "G4VoxelLimits.hh"
 
+#  include <type_traits>
+
 namespace
 {
 G4Mutex ctubsMutex = G4MUTEX_INITIALIZER;
@@ -467,6 +469,28 @@ G4bool G4CutTubs::CalculateExtent(const EAxis pAxis, const G4VoxelLimits& pVoxel
 
 EInside G4CutTubs::Inside(const G4ThreeVector& p) const
 {
+  auto insidePhi = [&](G4double rho2) {
+    if (cosHDPhiIT >= 0.)
+    {
+      G4double projection = p.x() * cosCPhi + p.y() * sinCPhi;
+      G4double rho = std::sqrt(rho2);
+      return projection >= rho * cosHDPhiIT   ? kInside
+             : projection >= rho * cosHDPhiOT ? kSurface
+                                              : kOutside;
+    }
+
+    // Signed phi planes retain resolution for nearly full angular spans.
+    //
+    if (p.x() * cosCPhi + p.y() * sinCPhi >= 0.)
+    {
+      return kInside;
+    }
+    G4double ds = p.x() * sinSPhi - p.y() * cosSPhi;
+    G4double de = p.y() * cosEPhi - p.x() * sinEPhi;
+    G4double d = std::min(ds, de);
+    G4double tol2 = 0.25 * kAngTolerance * kAngTolerance * rho2;
+    return d * d <= tol2 ? kSurface : d > 0. ? kOutside : kInside;
+  };
   G4ThreeVector vZ = G4ThreeVector(0, 0, fDz);
   EInside in = kInside;
 
@@ -512,33 +536,10 @@ EInside G4CutTubs::Inside(const G4ThreeVector& p) const
       return kSurface;
     }
 
-    G4double phi0 = std::atan2(p.y(), p.x());
-    G4double phi1 = phi0 - twopi;
-    G4double phi2 = phi0 + twopi;
-
-    in = kOutside;
-    G4double sphi = fSPhi - halfAngTolerance;
-    G4double ephi = sphi + fDPhi + kAngTolerance;
-    if ((phi0 >= sphi && phi0 <= ephi) || (phi1 >= sphi && phi1 <= ephi)
-        || (phi2 >= sphi && phi2 <= ephi))
+    EInside phi = insidePhi(r2);
+    if (phi != kInside)
     {
-      in = kSurface;
-    }
-    if (in == kOutside)
-    {
-      return kOutside;
-    }
-
-    sphi += kAngTolerance;
-    ephi -= kAngTolerance;
-    if ((phi0 >= sphi && phi0 <= ephi) || (phi1 >= sphi && phi1 <= ephi)
-        || (phi2 >= sphi && phi2 <= ephi))
-    {
-      in = kInside;
-    }
-    if (in == kSurface)
-    {
-      return kSurface;
+      return phi;
     }
   }
 
@@ -578,7 +579,7 @@ EInside G4CutTubs::Inside(const G4ThreeVector& p) const
 G4ThreeVector G4CutTubs::SurfaceNormal(const G4ThreeVector& p) const
 {
   G4int noSurfaces = 0;
-  G4double rho, pPhi;
+  G4double rho;
   G4double distZLow, distZHigh, distRMin, distRMax;
   G4double distSPhi = kInfinity, distEPhi = kInfinity;
   G4ThreeVector vZ = G4ThreeVector(0, 0, fDz);
@@ -604,19 +605,14 @@ G4ThreeVector G4CutTubs::SurfaceNormal(const G4ThreeVector& p) const
   {
     if (rho > halfCarTolerance)
     {
-      pPhi = std::atan2(p.y(), p.x());
-
-      if (pPhi < fSPhi - halfCarTolerance)
+      if (p.x() * cosSPhi + p.y() * sinSPhi >= 0.)
       {
-        pPhi += twopi;
+        distSPhi = std::fabs(p.x() * sinSPhi - p.y() * cosSPhi) / rho;
       }
-      else if (pPhi > fSPhi + fDPhi + halfCarTolerance)
+      if (p.x() * cosEPhi + p.y() * sinEPhi >= 0.)
       {
-        pPhi -= twopi;
+        distEPhi = std::fabs(p.x() * sinEPhi - p.y() * cosEPhi) / rho;
       }
-
-      distSPhi = std::fabs(pPhi - fSPhi);
-      distEPhi = std::fabs(pPhi - fSPhi - fDPhi);
     }
     else if (fRMin == 0.0)
     {
@@ -706,7 +702,7 @@ G4ThreeVector G4CutTubs::ApproxSurfaceNormal(const G4ThreeVector& p) const
 
   ENorm side;
   G4ThreeVector norm(1, 0, 0);
-  G4double rho, phi;
+  G4double rho;
   G4double distZLow, distZHigh, distZ;
   G4double distRMin, distRMax, distSPhi, distEPhi, distMin;
   G4ThreeVector vZ = G4ThreeVector(0, 0, fDz);
@@ -753,22 +749,10 @@ G4ThreeVector G4CutTubs::ApproxSurfaceNormal(const G4ThreeVector& p) const
   }
   if (!fPhiFullCutTube && (rho != 0.0))  // Protected against (0,0,z)
   {
-    phi = std::atan2(p.y(), p.x());
-
-    if (phi < 0)
-    {
-      phi += twopi;
-    }
-
-    if (fSPhi < 0)
-    {
-      distSPhi = std::fabs(phi - (fSPhi + twopi)) * rho;
-    }
-    else
-    {
-      distSPhi = std::fabs(phi - fSPhi) * rho;
-    }
-    distEPhi = std::fabs(phi - fSPhi - fDPhi) * rho;
+    distSPhi =
+      p.x() * cosSPhi + p.y() * sinSPhi >= 0. ? std::fabs(p.x() * sinSPhi - p.y() * cosSPhi) : rho;
+    distEPhi =
+      p.x() * cosEPhi + p.y() * sinEPhi >= 0. ? std::fabs(p.x() * sinEPhi - p.y() * cosEPhi) : rho;
 
     if (distSPhi < distEPhi)  // Find new minimum
     {
@@ -869,6 +853,52 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
   G4double Dist, sd = 0, xi, yi, zi, rho2, inum, iden, cosPsi, Comp, calf;
   G4double t1, t2, t3, b, c, d;  // Quadratic solver variables
   G4double distZLow, distZHigh;
+
+  // Reject zero-length re-entry through an outgoing phi surface.
+  //
+  auto inPhi = [&](G4double x, G4double y, G4double cosine, G4double distance = 0.) {
+    if (cosHDPhiIT >= -0.5)
+    {
+      if (distance > halfCarTolerance)
+      {
+        return cosine >= cosHDPhiOT;
+      }
+      if (cosine >= cosHDPhiIT)
+      {
+        return true;
+      }
+      if (cosine < cosHDPhiOT)
+      {
+        return false;
+      }
+    }
+    const G4double ds = x * sinSPhi - y * cosSPhi, de = y * cosEPhi - x * sinEPhi;
+    const G4double tol = 0.5 * kAngTolerance * std::sqrt(x * x + y * y);
+    if (distance > halfCarTolerance)
+    {
+      return std::min(ds, de) <= tol;
+    }
+    const G4bool start = ds < -tol || (ds <= tol && v.x() * sinSPhi - v.y() * cosSPhi < 0.);
+    const G4bool end = de < -tol || (de <= tol && v.y() * cosEPhi - v.x() * sinEPhi < 0.);
+    return fDPhi <= pi ? start && end : start || end;
+  };
+
+  // Intersection with ZCut surfaces
+
+  // dist to Low Cut
+  //
+  distZLow = (p + vZ).dot(fLowNorm);
+
+  // dist to High Cut
+  //
+  distZHigh = (p - vZ).dot(fHighNorm);
+
+  if ((distZLow >= -halfCarTolerance && v.dot(fLowNorm) >= 0.)
+      || (distZHigh >= -halfCarTolerance && v.dot(fHighNorm) >= 0.))
+  {
+    return kInfinity;
+  }
+
   // Calculate tolerant rmin and rmax
 
   if (fRMin > kRadTolerance)
@@ -884,114 +914,123 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
   tolORMax2 = (fRMax + halfRadTolerance) * (fRMax + halfRadTolerance);
   tolIRMax2 = (fRMax - halfRadTolerance) * (fRMax - halfRadTolerance);
 
-  // Intersection with ZCut surfaces
-
-  // dist to Low Cut
-  //
-  distZLow = (p + vZ).dot(fLowNorm);
-
-  // dist to High Cut
-  //
-  distZHigh = (p - vZ).dot(fHighNorm);
-
   if (distZLow >= -halfCarTolerance)
   {
     calf = v.dot(fLowNorm);
-    if (calf < 0)
+    sd = -distZLow / calf;
+    if (sd < 0.0)
     {
-      sd = -distZLow / calf;
-      if (sd < 0.0)
+      sd = 0.0;
+    }
+
+    xi = p.x() + sd * v.x();  // Intersection coords
+    yi = p.y() + sd * v.y();
+    rho2 = xi * xi + yi * yi;
+
+    // Check validity of intersection
+
+    if (((tolIRMin2 <= rho2) && (rho2 <= tolIRMax2))
+        || ((tolORMin2 <= rho2) && (rho2 <= tolORMax2)
+            && (rho2 >= tolIRMin2 || xi * v.x() + yi * v.y() >= -kAngTolerance * fRMin)
+            && (rho2 <= tolIRMax2 || xi * v.x() + yi * v.y() < 0.)))
+    {
+      if (!fPhiFullCutTube)
       {
-        sd = 0.0;
-      }
-
-      xi = p.x() + sd * v.x();  // Intersection coords
-      yi = p.y() + sd * v.y();
-      rho2 = xi * xi + yi * yi;
-
-      // Check validity of intersection
-
-      if ((tolIRMin2 <= rho2) && (rho2 <= tolIRMax2))
-      {
-        if (!fPhiFullCutTube && (rho2 != 0.0))
+        if (rho2 == 0.)
         {
-          // Psi = angle made with central (average) phi of shape
-          //
-          inum = xi * cosCPhi + yi * sinCPhi;
-          iden = std::sqrt(rho2);
-          cosPsi = inum / iden;
-          if (cosPsi >= cosHDPhiIT)
+          xi = v.x();
+          yi = v.y();
+          rho2 = xi * xi + yi * yi;
+          if (rho2 == 0.)
           {
             return sd;
           }
         }
-        else
+
+        // Psi = angle made with central (average) phi of shape
+        //
+        inum = xi * cosCPhi + yi * sinCPhi;
+        iden = std::sqrt(rho2);
+        cosPsi = inum / iden;
+        if ((cosHDPhiIT >= -0.5 && cosPsi >= cosHDPhiIT) || inPhi(xi, yi, cosPsi, sd))
         {
           return sd;
         }
       }
-    }
-    else
-    {
-      if (sd < halfCarTolerance)
+      else
       {
-        if (calf >= 0)
-        {
-          sd = kInfinity;
-        }
-        return sd;  // On/outside extent, and heading away
-      }  // -> cannot intersect
+        return sd;
+      }
+    }
+
+    if (sd > dRmax)
+    {
+      // Recompute near the cap before testing its radial and phi edges.
+      //
+      G4double shift = sd - std::min(fDz, fRMax);
+      G4ThreeVector q(std::fma(shift, v.x(), p.x()), std::fma(shift, v.y(), p.y()),
+                      std::fma(shift, v.z(), p.z()));
+      return shift + DistanceToIn(q, v);
     }
   }
 
   if (distZHigh >= -halfCarTolerance)
   {
     calf = v.dot(fHighNorm);
-    if (calf < 0)
+    sd = -distZHigh / calf;
+
+    if (sd < 0.0)
     {
-      sd = -distZHigh / calf;
+      sd = 0.0;
+    }
 
-      if (sd < 0.0)
+    xi = p.x() + sd * v.x();  // Intersection coords
+    yi = p.y() + sd * v.y();
+    rho2 = xi * xi + yi * yi;
+
+    // Check validity of intersection
+
+    if (((tolIRMin2 <= rho2) && (rho2 <= tolIRMax2))
+        || ((tolORMin2 <= rho2) && (rho2 <= tolORMax2)
+            && (rho2 >= tolIRMin2 || xi * v.x() + yi * v.y() >= -kAngTolerance * fRMin)
+            && (rho2 <= tolIRMax2 || xi * v.x() + yi * v.y() < 0.)))
+    {
+      if (!fPhiFullCutTube)
       {
-        sd = 0.0;
-      }
-
-      xi = p.x() + sd * v.x();  // Intersection coords
-      yi = p.y() + sd * v.y();
-      rho2 = xi * xi + yi * yi;
-
-      // Check validity of intersection
-
-      if ((tolIRMin2 <= rho2) && (rho2 <= tolIRMax2))
-      {
-        if (!fPhiFullCutTube && (rho2 != 0.0))
+        if (rho2 == 0.)
         {
-          // Psi = angle made with central (average) phi of shape
-          //
-          inum = xi * cosCPhi + yi * sinCPhi;
-          iden = std::sqrt(rho2);
-          cosPsi = inum / iden;
-          if (cosPsi >= cosHDPhiIT)
+          xi = v.x();
+          yi = v.y();
+          rho2 = xi * xi + yi * yi;
+          if (rho2 == 0.)
           {
             return sd;
           }
         }
-        else
+        // Psi = angle made with central (average) phi of shape
+        //
+        inum = xi * cosCPhi + yi * sinCPhi;
+        iden = std::sqrt(rho2);
+        cosPsi = inum / iden;
+        if ((cosHDPhiIT >= -0.5 && cosPsi >= cosHDPhiIT) || inPhi(xi, yi, cosPsi, sd))
         {
           return sd;
         }
       }
-    }
-    else
-    {
-      if (sd < halfCarTolerance)
+      else
       {
-        if (calf >= 0)
-        {
-          sd = kInfinity;
-        }
-        return sd;  // On/outside extent, and heading away
-      }  // -> cannot intersect
+        return sd;
+      }
+    }
+
+    if (sd > dRmax)
+    {
+      // Recompute near the cap before testing its radial and phi edges.
+      //
+      G4double shift = sd - std::min(fDz, fRMax);
+      G4ThreeVector q(std::fma(shift, v.x(), p.x()), std::fma(shift, v.y(), p.y()),
+                      std::fma(shift, v.z(), p.z()));
+      return shift + DistanceToIn(q, v);
     }
   }
 
@@ -1006,7 +1045,7 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
   // Hence (v.x^2+v.y^2)t^2+ 2t(p.x*v.x+p.y*v.y)+p.x^2+p.y^2-R^2=0
   //            t1                t2                t3
 
-  t1 = 1.0 - v.z() * v.z();
+  t1 = v.x() * v.x() + v.y() * v.y();
   t2 = p.x() * v.x() + p.y() * v.y();
   t3 = p.x() * p.x() + p.y() * p.y();
   if (t1 > 0)  // Check not || to z axis
@@ -1018,10 +1057,20 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
     {
       // Try outer cylinder intersection, c=(t3-fRMax*fRMax)/t1;
 
+      // Condition distant rays before cancellation can erase the roots.
+      //
+      if (t2 * t2 > dRmax * dRmax * t1)
+      {
+        const G4double shift = -b - fRMax / std::sqrt(t1);
+        G4ThreeVector q(std::fma(shift, v.x(), p.x()), std::fma(shift, v.y(), p.y()),
+                        std::fma(shift, v.z(), p.z()));
+        return shift + DistanceToIn(q, v);
+      }
+
       c /= t1;
       d = b * b - c;
 
-      if (d >= 0)  // If real root
+      if (d > 0)  // If real root
       {
         sd = c / (-b + std::sqrt(d));
         if (sd >= 0)  // If 'forwards'
@@ -1029,7 +1078,9 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
           if (sd > dRmax)  // Avoid rounding errors due to precision issues on
           {  // 64 bits systems. Split long distances and recompute
             G4double fTerm = sd - std::fmod(sd, dRmax);
-            sd = fTerm + DistanceToIn(p + fTerm * v, v);
+            G4ThreeVector q(std::fma(fTerm, v.x(), p.x()), std::fma(fTerm, v.y(), p.y()),
+                            std::fma(fTerm, v.z(), p.z()));
+            return fTerm + DistanceToIn(q, v);
           }
           // Check z intersection
           //
@@ -1052,7 +1103,7 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
               xi = p.x() + sd * v.x();
               yi = p.y() + sd * v.y();
               cosPsi = (xi * cosCPhi + yi * sinCPhi) / fRMax;
-              if (cosPsi >= cosHDPhiIT)
+              if ((cosHDPhiIT >= -0.5 && cosPsi >= cosHDPhiIT) || inPhi(xi, yi, cosPsi, sd))
               {
                 return sd;
               }
@@ -1066,7 +1117,7 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
       // Inside outer radius :
       // check not inside, and heading through tubs (-> 0 to in)
       if ((t3 > tolIRMin2) && (t2 < 0)
-          && (std::fabs(p.z()) <= std::fabs(GetCutZ(p)) - halfCarTolerance))
+          && (distZLow <= -halfCarTolerance && distZHigh <= -halfCarTolerance))
       {
         // Inside both radii, delta r -ve, inside z extent
 
@@ -1075,7 +1126,7 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
           inum = p.x() * cosCPhi + p.y() * sinCPhi;
           iden = std::sqrt(t3);
           cosPsi = inum / iden;
-          if (cosPsi >= cosHDPhiIT)
+          if ((cosHDPhiIT >= -0.5 && cosPsi >= cosHDPhiIT) || inPhi(p.x(), p.y(), cosPsi))
           {
             // In the old version, the small negative tangent for the point
             // on surface was not taken in account, and returning 0.0 ...
@@ -1099,7 +1150,10 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
               {
                 snxt = 0;
               }
-              return snxt;
+              return ((p + snxt * v + vZ).dot(fLowNorm) <= halfCarTolerance
+                      && (p + snxt * v - vZ).dot(fHighNorm) <= halfCarTolerance)
+                       ? snxt
+                       : kInfinity;
             }
 
             return kInfinity;
@@ -1129,7 +1183,10 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
             {
               snxt = 0;
             }
-            return snxt;
+            return ((p + snxt * v + vZ).dot(fLowNorm) <= halfCarTolerance
+                    && (p + snxt * v - vZ).dot(fHighNorm) <= halfCarTolerance)
+                     ? snxt
+                     : kInfinity;
           }
 
           return kInfinity;
@@ -1141,12 +1198,15 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
     {
       c = (t3 - fRMin * fRMin) / t1;
       d = b * b - c;
-      if (d >= 0.0)  // If real root
-      {
-        // Always want 2nd root - we are outside and know rmax Hit was bad
-        // - If on surface of rmin also need farthest root
 
-        sd = (b > 0.) ? c / (-b - std::sqrt(d)) : (-b + std::sqrt(d));
+      // A tolerant inner-surface point whose ray misses the hole is
+      // already in the material, including rounded tangencies.
+      //
+      if (d >= 0.0 || c <= kRadTolerance * fRMin / t1)
+      {
+        // Otherwise take the second root, leaving the central hole.
+        //
+        sd = d < 0. ? 0. : (b > 0. ? c / (-b - std::sqrt(d)) : -b + std::sqrt(d));
         if (sd >= -10 * halfCarTolerance)  // check forwards
         {
           // Check z intersection
@@ -1158,7 +1218,9 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
           if (sd > dRmax)  // Avoid rounding errors due to precision issues seen
           {  // 64 bits systems. Split long distances and recompute
             G4double fTerm = sd - std::fmod(sd, dRmax);
-            sd = fTerm + DistanceToIn(p + fTerm * v, v);
+            G4ThreeVector q(std::fma(fTerm, v.x(), p.x()), std::fma(fTerm, v.y(), p.y()),
+                            std::fma(fTerm, v.z(), p.z()));
+            sd = fTerm + DistanceToIn(q, v);
           }
           zi = p.z() + sd * v.z();
           xi = p.x() + sd * v.x();
@@ -1177,7 +1239,7 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
               }
 
               cosPsi = (xi * cosCPhi + yi * sinCPhi) / fRMin;
-              if (cosPsi >= cosHDPhiIT)
+              if ((cosHDPhiIT >= -0.5 && cosPsi >= cosHDPhiIT) || inPhi(xi, yi, cosPsi, sd))
               {
                 // Good inner radius isect
                 // - but earlier phi isect still possible
@@ -1202,6 +1264,11 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
   //
   if (!fPhiFullCutTube)
   {
+    // Match the angular surface band accepted by Inside().
+    //
+    const G4double phiTolerance =
+      halfCarTolerance + halfAngTolerance * (std::fabs(p.x()) + std::fabs(p.y()));
+
     // First phi surface (Starting phi)
     //
     Comp = v.x() * sinSPhi - v.y() * cosSPhi;
@@ -1210,7 +1277,7 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
     {
       Dist = (p.y() * cosSPhi - p.x() * sinSPhi);
 
-      if (Dist < halfCarTolerance)
+      if (Dist < phiTolerance)
       {
         sd = Dist / Comp;
 
@@ -1233,7 +1300,7 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
               if (((rho2 >= tolIRMin2) && (rho2 <= tolIRMax2))
                   || ((rho2 > tolORMin2) && (rho2 < tolIRMin2)
                       && (v.y() * cosSPhi - v.x() * sinSPhi > 0)
-                      && (v.x() * cosSPhi + v.y() * sinSPhi >= 0))
+                      && (v.x() * cosSPhi + v.y() * sinSPhi >= -kAngTolerance))
                   || ((rho2 > tolIRMax2) && (rho2 < tolORMax2)
                       && (v.y() * cosSPhi - v.x() * sinSPhi > 0)
                       && (v.x() * cosSPhi + v.y() * sinSPhi < 0)))
@@ -1260,7 +1327,7 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
     {
       Dist = -(p.y() * cosEPhi - p.x() * sinEPhi);
 
-      if (Dist < halfCarTolerance)
+      if (Dist < phiTolerance)
       {
         sd = Dist / Comp;
 
@@ -1285,7 +1352,7 @@ G4double G4CutTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
               if (((rho2 >= tolIRMin2) && (rho2 <= tolIRMax2))
                   || ((rho2 > tolORMin2) && (rho2 < tolIRMin2)
                       && (v.x() * sinEPhi - v.y() * cosEPhi > 0)
-                      && (v.x() * cosEPhi + v.y() * sinEPhi >= 0))
+                      && (v.x() * cosEPhi + v.y() * sinEPhi >= -kAngTolerance))
                   || ((rho2 > tolIRMax2) && (rho2 < tolORMax2)
                       && (v.x() * sinEPhi - v.y() * cosEPhi > 0)
                       && (v.x() * cosEPhi + v.y() * sinEPhi < 0)))
@@ -1424,7 +1491,7 @@ G4double G4CutTubs::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v
     kMZ
   };
 
-  ESide side = kNull, sider = kNull, sidephi = kNull;
+  ESide side = kNull, sider = kNull;
   G4double snxt = kInfinity, srd = kInfinity, sz = kInfinity, sphi = kInfinity;
   G4double deltaR, t1, t2, t3, b, c, d2, roMin2;
   G4double distZLow, distZHigh, calfH, calfL;
@@ -1432,7 +1499,7 @@ G4double G4CutTubs::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v
 
   // Vars for phi intersection:
   //
-  G4double pDistS, compS, pDistE, compE, sphi2, xi, yi, vphi, roi2;
+  G4double xi, yi, roi2;
 
   // Z plane intersection
   // Distances to ZCut(Low/High)
@@ -1502,7 +1569,7 @@ G4double G4CutTubs::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v
   //
   //            t1                t2                    t3
 
-  t1 = 1.0 - v.z() * v.z();  // since v normalised
+  t1 = v.x() * v.x() + v.y() * v.y();
   t2 = p.x() * v.x() + p.y() * v.y();
   t3 = p.x() * p.x() + p.y() * p.y();
 
@@ -1636,151 +1703,63 @@ G4double G4CutTubs::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v
 
     if (!fPhiFullCutTube)
     {
-      // add angle calculation with correction
-      // of the difference in domain of atan2 and Sphi
+      const G4double phiTolerance =
+        halfCarTolerance + halfAngTolerance * (std::fabs(p.x()) + std::fabs(p.y()));
+      ESide sidephi = kNull;
+
+      // Compile-time face selection keeps the shared check inline.
       //
-      vphi = std::atan2(v.y(), v.x());
-
-      if (vphi < fSPhi - halfAngTolerance)
-      {
-        vphi += twopi;
-      }
-      else if (vphi > fSPhi + fDPhi + halfAngTolerance)
-      {
-        vphi -= twopi;
-      }
-
-      if ((p.x() != 0.0) || (p.y() != 0.0))  // Check if on z axis (rho not needed later)
-      {
-        // pDist -ve when inside
-
-        pDistS = p.x() * sinSPhi - p.y() * cosSPhi;
-        pDistE = -p.x() * sinEPhi + p.y() * cosEPhi;
-
-        // Comp -ve when in direction of outwards normal
-
-        compS = -sinSPhi * v.x() + cosSPhi * v.y();
-        compE = sinEPhi * v.x() - cosEPhi * v.y();
-
-        sidephi = kNull;
-
-        if (((fDPhi <= pi) && ((pDistS <= halfCarTolerance) && (pDistE <= halfCarTolerance)))
-            || ((fDPhi > pi) && ((pDistS <= halfCarTolerance) || (pDistE <= halfCarTolerance))))
+      const auto check = [&](G4double pDist, G4double comp, auto first) {
+        // Preserve shallow exits from the interior and round-off tangencies.
+        //
+        if (comp >= 0. || (pDist > -halfCarTolerance && comp >= -4 * DBL_EPSILON * std::sqrt(t1)))
         {
-          // Inside both phi *full* planes
-
-          if (compS < 0)
+          return;
+        }
+        const G4double candidate = pDist > -halfCarTolerance ? 0. : pDist / comp;
+        if (candidate >= sphi)
+        {
+          return;
+        }
+        const G4double x = p.x() + candidate * v.x();
+        const G4double y = p.y() + candidate * v.y();
+        if (std::fabs(x) <= kCarTolerance && std::fabs(y) <= kCarTolerance)
+        {
+          if (IsExitDirectionInPhi(v))
           {
-            sphi = pDistS / compS;
-
-            if (sphi >= -halfCarTolerance)
-            {
-              xi = p.x() + sphi * v.x();
-              yi = p.y() + sphi * v.y();
-
-              // Check intersecting with correct half-plane
-              // (if not -> no intersect)
-              //
-              if ((std::fabs(xi) <= kCarTolerance) && (std::fabs(yi) <= kCarTolerance))
-              {
-                sidephi = kSPhi;
-                if (((fSPhi - halfAngTolerance) <= vphi)
-                    && ((fSPhi + fDPhi + halfAngTolerance) >= vphi))
-                {
-                  sphi = kInfinity;
-                }
-              }
-              else if (yi * cosCPhi - xi * sinCPhi >= 0)
-              {
-                sphi = kInfinity;
-              }
-              else
-              {
-                sidephi = kSPhi;
-                if (pDistS > -halfCarTolerance)
-                {
-                  sphi = 0.0;  // Leave by sphi immediately
-                }
-              }
-            }
-            else
-            {
-              sphi = kInfinity;
-            }
-          }
-          else
-          {
-            sphi = kInfinity;
-          }
-
-          if (compE < 0)
-          {
-            sphi2 = pDistE / compE;
-
-            // Only check further if < starting phi intersection
-            //
-            if ((sphi2 > -halfCarTolerance) && (sphi2 < sphi))
-            {
-              xi = p.x() + sphi2 * v.x();
-              yi = p.y() + sphi2 * v.y();
-
-              if ((std::fabs(xi) <= kCarTolerance) && (std::fabs(yi) <= kCarTolerance))
-              {
-                // Leaving via ending phi
-                //
-                if ((fSPhi - halfAngTolerance > vphi) || (fSPhi + fDPhi + halfAngTolerance < vphi))
-                {
-                  sidephi = kEPhi;
-                  if (pDistE <= -halfCarTolerance)
-                  {
-                    sphi = sphi2;
-                  }
-                  else
-                  {
-                    sphi = 0.0;
-                  }
-                }
-              }
-              else  // Check intersecting with correct half-plane
-
-                if ((yi * cosCPhi - xi * sinCPhi) >= 0)
-                {
-                  // Leaving via ending phi
-                  //
-                  sidephi = kEPhi;
-                  if (pDistE <= -halfCarTolerance)
-                  {
-                    sphi = sphi2;
-                  }
-                  else
-                  {
-                    sphi = 0.0;
-                  }
-                }
-            }
+            return;
           }
         }
         else
         {
-          sphi = kInfinity;
+          const G4double cross = y * cosCPhi - x * sinCPhi;
+          if (first ? cross >= 0. : cross < 0.)
+          {
+            return;
+          }
         }
-      }
-      else
-      {
-        // On z axis + travel not || to z axis -> if phi of vector direction
-        // within phi of shape, Step limited by rmax, else Step =0
+        sphi = candidate;
+        sidephi = first ? kSPhi : kEPhi;
+      };
 
-        if ((fSPhi - halfAngTolerance <= vphi) && (vphi <= fSPhi + fDPhi + halfAngTolerance))
+      if (p.x() != 0. || p.y() != 0.)
+      {
+        const G4double pDistS = p.x() * sinSPhi - p.y() * cosSPhi;
+        const G4double pDistE = -p.x() * sinEPhi + p.y() * cosEPhi;
+        if (fDPhi <= pi ? (pDistS <= phiTolerance && pDistE <= phiTolerance)
+                        : (pDistS <= phiTolerance || pDistE <= phiTolerance))
         {
-          sphi = kInfinity;
-        }
-        else
-        {
-          sidephi = kSPhi;  // arbitrary
-          sphi = 0.0;
+          check(pDistS, -sinSPhi * v.x() + cosSPhi * v.y(), std::true_type{});
+          check(pDistE, sinEPhi * v.x() - cosEPhi * v.y(), std::false_type{});
         }
       }
-      if (sphi < snxt)  // Order intersecttions
+      else if (!IsExitDirectionInPhi(v))
+      {
+        sidephi = v.x() * sinSPhi - v.y() * cosSPhi > 0. ? kSPhi : kEPhi;
+        sphi = 0.;
+      }
+
+      if (sphi < snxt)
       {
         snxt = sphi;
         side = sidephi;
@@ -1845,19 +1824,7 @@ G4double G4CutTubs::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v
         break;
 
       default:
-        G4cout << G4endl;
-        DumpInfo();
-        std::ostringstream message;
-        G4long oldprc = message.precision(16);
-        message << "Undefined side for valid surface normal to solid." << G4endl
-                << "Position:" << G4endl << G4endl << "p.x() = " << p.x() / mm << " mm" << G4endl
-                << "p.y() = " << p.y() / mm << " mm" << G4endl << "p.z() = " << p.z() / mm << " mm"
-                << G4endl << G4endl << "Direction:" << G4endl << G4endl << "v.x() = " << v.x()
-                << G4endl << "v.y() = " << v.y() << G4endl << "v.z() = " << v.z() << G4endl
-                << G4endl << "Proposed distance :" << G4endl << G4endl << "snxt = " << snxt / mm
-                << " mm" << G4endl;
-        message.precision(oldprc);
-        G4Exception("G4CutTubs::DistanceToOut(p,v,..)", "GeomSolids1002", JustWarning, message);
+        ReportUndefinedExitNormal(p, v, snxt);
         break;
     }
   }
@@ -1866,6 +1833,42 @@ G4double G4CutTubs::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v
     snxt = 0;
   }
   return snxt;
+}
+
+//////////////////////////////////////////////////////////////////////////
+//
+// Direction membership is needed only for intersections on the axis.
+
+G4bool G4CutTubs::IsExitDirectionInPhi(const G4ThreeVector& v) const
+{
+  const G4double vrho2 = v.x() * v.x() + v.y() * v.y();
+  if (cosHDPhiIT >= -0.5)
+  {
+    return vrho2 == 0. || (v.x() * cosCPhi + v.y() * sinCPhi) >= cosHDPhiOT * std::sqrt(vrho2);
+  }
+  const G4double d = std::min(v.x() * sinSPhi - v.y() * cosSPhi, v.y() * cosEPhi - v.x() * sinEPhi);
+  return d <= 0. || d * d <= 0.25 * kAngTolerance * kAngTolerance * vrho2;
+}
+
+//////////////////////////////////////////////////////////////////////////
+//
+// Keep diagnostic stream construction off the ordinary navigation stack.
+
+void G4CutTubs::ReportUndefinedExitNormal(const G4ThreeVector& p, const G4ThreeVector& v,
+                                          G4double snxt) const
+{
+  G4cout << G4endl;
+  DumpInfo();
+  std::ostringstream message;
+  G4long oldprc = message.precision(16);
+  message << "Undefined side for valid surface normal to solid." << G4endl << "Position:" << G4endl
+          << G4endl << "p.x() = " << p.x() / mm << " mm" << G4endl << "p.y() = " << p.y() / mm
+          << " mm" << G4endl << "p.z() = " << p.z() / mm << " mm" << G4endl << G4endl
+          << "Direction:" << G4endl << G4endl << "v.x() = " << v.x() << G4endl
+          << "v.y() = " << v.y() << G4endl << "v.z() = " << v.z() << G4endl << G4endl
+          << "Proposed distance :" << G4endl << G4endl << "snxt = " << snxt / mm << " mm" << G4endl;
+  message.precision(oldprc);
+  G4Exception("G4CutTubs::DistanceToOut(p,v,..)", "GeomSolids1002", JustWarning, message);
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -2153,8 +2156,6 @@ G4double G4CutTubs::GetCubicVolume()
 
 G4double G4CutTubs::GetSurfaceArea()
 {
-  constexpr G4int nphi = 400;
-
   if (fSurfaceArea == 0)
   {
     G4AutoLock l(&ctubsMutex);
@@ -2162,7 +2163,6 @@ G4double G4CutTubs::GetSurfaceArea()
     G4double rmin = GetInnerRadius();
     G4double rmax = GetOuterRadius();
     G4double dz = GetZHalfLength();
-    G4double sphi = GetStartPhiAngle();
     G4double dphi = GetDeltaPhiAngle();
     G4ThreeVector nbot = GetLowNorm();
     G4ThreeVector ntop = GetHighNorm();
@@ -2170,6 +2170,7 @@ G4double G4CutTubs::GetSurfaceArea()
     // calculate lateral surface area
     G4double sinner = 2. * dz * dphi * rmin;
     G4double souter = 2. * dz * dphi * rmax;
+    G4double scut = 0.;
     if (dphi < twopi)  // make recalculation
     {
       // set values for calculation of h - distance between
@@ -2177,27 +2178,19 @@ G4double G4CutTubs::GetSurfaceArea()
       G4double nx = nbot.x() / nbot.z() - ntop.x() / ntop.z();
       G4double ny = nbot.y() / nbot.z() - ntop.y() / ntop.z();
 
-      // compute lateral surface area by integration
-      G4double delphi = dphi / nphi;
-      sinner = 0.;
-      souter = 0.;
-      for (G4int iphi = 0; iphi < nphi; ++iphi)
-      {
-        G4double phi = sphi + delphi * (iphi + 0.5);
-        G4double cosphi = std::cos(phi);
-        G4double sinphi = std::sin(phi);
-        sinner += rmin * (nx * cosphi + ny * sinphi) + 2. * dz;
-        souter += rmax * (nx * cosphi + ny * sinphi) + 2. * dz;
-      }
-      sinner *= delphi * rmin;
-      souter *= delphi * rmax;
+      // Integrate the varying height on the cylinders and both phi faces.
+      G4double integral = nx * (sinEPhi - sinSPhi) + ny * (cosSPhi - cosEPhi);
+      sinner += rmin * rmin * integral;
+      souter += rmax * rmax * integral;
+      scut =
+        (rmax - rmin)
+        * (4. * dz + 0.5 * (rmax + rmin) * (nx * (cosSPhi + cosEPhi) + ny * (sinSPhi + sinEPhi)));
     }
     // set surface area
-    G4double scut = (dphi == twopi) ? 0. : 2. * dz * (rmax - rmin);
     G4double szero = 0.5 * dphi * (rmax * rmax - rmin * rmin);
     G4double slow = szero / std::abs(nbot.z());
     G4double shigh = szero / std::abs(ntop.z());
-    fSurfaceArea = sinner + souter + 2. * scut + slow + shigh;
+    fSurfaceArea = sinner + souter + scut + slow + shigh;
     l.unlock();
   }
   return fSurfaceArea;

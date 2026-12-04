@@ -26,12 +26,12 @@
 /// \file RunAction.hh
 /// \brief Definition of the RunAction class
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
-#include "G4UserRunAction.hh"
-#include "G4ThreeVector.hh"
 #include "G4AnalysisManager.hh"
+#include "G4ThreeVector.hh"
+#include "G4UserRunAction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 

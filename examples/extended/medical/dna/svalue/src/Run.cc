@@ -172,7 +172,8 @@ void Run::EndOfRun()
   G4cout << "\n The run is " << numberOfEvent << " " << partName << " of "
          << G4BestUnit(fEkin, "Energy") << G4endl;
 
-  if (numberOfEvent == 0) {
+  if (numberOfEvent == 0)
+  {
     G4cout.setf(mode, std::ios::floatfield);
     G4cout.precision(prec);
     return;

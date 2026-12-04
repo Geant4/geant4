@@ -26,8 +26,8 @@
 /// \file WLSEventAction.hh
 /// \brief Definition of the WLSEventAction class
 
-#ifndef WLSEventAction_h
-#define WLSEventAction_h 1
+#ifndef WLSEVENTACTION_H
+#define WLSEVENTACTION_H
 
 #include "G4Types.hh"
 #include "G4UserEventAction.hh"

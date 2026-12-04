@@ -26,8 +26,8 @@
 /// \file GeantinoPhysicsList.hh
 /// \brief Definition of the Common::GeantinoPhysicsList class
 
-#ifndef GeantinoPhysicsList_h
-#define GeantinoPhysicsList_h 1
+#ifndef GEANTINOPHYSICSLIST_H
+#define GEANTINOPHYSICSLIST_H
 
 #include "G4VUserPhysicsList.hh"
 

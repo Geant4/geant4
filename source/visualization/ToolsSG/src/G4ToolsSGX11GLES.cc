@@ -29,7 +29,7 @@
 
 #include "G4ToolsSGViewer.hh"
 
-#include <toolx/X11/sg_viewer>
+#include <toolx/X11/sg_viewer.hh>
 
 G4ToolsSGX11GLES::G4ToolsSGX11GLES()
   : parent(

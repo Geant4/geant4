@@ -65,11 +65,11 @@ List of main features and fixes included in this Beta release since 9.2.p01:
         the 'LocalExitNormal' in cases when DistanceToOut() returns non-valid
         normal for optical photons in rotated solids.
         Addresses problem report #1059.
-      o Fix in G4PathFinder: a geometry is at a boundary if its step is within 
+      o Fix in G4PathFinder: a geometry is at a boundary if its step is within
         tolerance of the minimum step for any defined geometry.
       o Fix in G4PropagatorInField::SetNavigator() to forward new navigator to
         G4VIntersectionLocator. Corrects handling of parallel geometries.
-      o Enhanced algorithm to speed up Brent intersection locator for propagation 
+      o Enhanced algorithm to speed up Brent intersection locator for propagation
         in field.
       o Fix in the usage of the geometrical tolerance in G4VIntersectionLocator
         in method AdjustementOfFoundIntersection().
@@ -88,8 +88,8 @@ List of main features and fixes included in this Beta release since 9.2.p01:
       o G4Tubs, G4Cons: rationalised usage of modifiers for Phi angles and
         simplified constructors.
     + solids/specific:
-      o Corrected implementation of GetSurfaceArea() in base class G4VCSGFaceted, 
-        which was erroneously returning cubic volume estimation. Addresses 
+      o Corrected implementation of GetSurfaceArea() in base class G4VCSGFaceted,
+        which was erroneously returning cubic volume estimation. Addresses
         problem report #1062.
       o Relaxed error condition in G4TessellatedSolid::Inside(p) to warning,
         for excess of max trials and anomalous conditions in distance
@@ -99,8 +99,8 @@ List of main features and fixes included in this Beta release since 9.2.p01:
   o Global:
     ------
     + G4PhysicsVector: added method ComputeSecondDerivatives() for the case
-      when user provides first derivative at end-points (4 bins minimum); 
-      use "Not-a-Knot" algorithm for computing second derivatives 
+      when user provides first derivative at end-points (4 bins minimum);
+      use "Not-a-Knot" algorithm for computing second derivatives
       in default method FillSecondDerivatives() (5 bins minimum);
       for smaller number of bins the linear interpolation is used.
     + Added G4ErrorStage enum to G4ErrorPropagatorData class.
@@ -116,8 +116,8 @@ List of main features and fixes included in this Beta release since 9.2.p01:
 
   o Intercoms:
     ---------
-    + G4UIcommandTree: improved completion of commands for GUIs by sharing 
-      code of X and Xm drivers with the Qt driver.  
+    + G4UIcommandTree: improved completion of commands for GUIs by sharing
+      code of X and Xm drivers with the Qt driver.
 
   o Interfaces:
     ----------
@@ -159,8 +159,8 @@ List of main features and fixes included in this Beta release since 9.2.p01:
   o Particles:
     ---------
     + Added method GetNuclearMass(A,Z) in G4NuclearProperty.
-    + Use new class G4NucleiPropertiesTableAME03 for atomic masses. Including 
-      data updated to the Ame-2003 atomic mass evaluation (II) by G.Audi, 
+    + Use new class G4NucleiPropertiesTableAME03 for atomic masses. Including
+      data updated to the Ame-2003 atomic mass evaluation (II) by G.Audi,
       A.H.Wapstra and C.Thibault, Nuclear Physics A729, 2003.
     + Ensure that the boost beta value is less than 1 in
       G4MuonRadiativeDecayChannelWithSpin.
@@ -220,7 +220,7 @@ List of main features and fixes included in this Beta release since 9.2.p01:
       o Obsolete:
           FTFC, LHEP_BERT, LHEP_BERT_HP, LHEP_PRECO_HP
           QGSP_BERT_DIF, QGSP_BERT_NQE, QGSP_DIF, QGSP_EMV, QGSP_EMV_NQE,
-          QGSP_NQE, QGSP_QEL  
+          QGSP_NQE, QGSP_QEL
     + G4PhysicsListFactory: updated list of supported PhysLists.
     + G4EmStandardPhysics, G4EmStandardPhysics_option1: use 9.2 msc model
       for e+-.
@@ -242,7 +242,7 @@ List of main features and fixes included in this Beta release since 9.2.p01:
       o Some code cleanup: improved comments, avoid inlined virtual methods.
     + Low Energy:
       o Added G4PenelopeBremsstrahlungModel, namely Bremsstrahlung according
-        to Penelope model, inheriting from G4VEmModel. Completes migration 
+        to Penelope model, inheriting from G4VEmModel. Completes migration
         to common 'Standard' design for all Penelope processes.
       o Added G4RayleighScattering process to describe Rayleigh scattering
         and removed G4Rayleigh class to avoid duplication.
@@ -258,7 +258,7 @@ List of main features and fixes included in this Beta release since 9.2.p01:
       o Added new scaling algorithm, G4IonDEDXScalingICRU73, to obtain heavy
         ion stopping powers for ions not covered by ICRU 73 report (scaled
         from existing ICRU 73 data). Included algorithm in ion model,
-        G4IonParametrisedLossModel, extending its applicability to very heavy 
+        G4IonParametrisedLossModel, extending its applicability to very heavy
         ions.
       o Added protections in G4eIonisationSpectrum and G4eIonisationParameters,
         addressing problem report #1042.
@@ -349,13 +349,13 @@ List of main features and fixes included in this Beta release since 9.2.p01:
         of G4EmConfigurator.
       o G4LossTableBuilder: added protection in BuildRangeTable() against
         zero dEdx.
-      o G4EmCalculator: extended use to DNA low-energy processes; take into 
+      o G4EmCalculator: extended use to DNA low-energy processes; take into
         account special DNA particles.
-      o Ability to obtain pointer to G4EmConfigurator from G4LossTableManager 
+      o Ability to obtain pointer to G4EmConfigurator from G4LossTableManager
         simplifies user code for adding models per region.
-      o G4EmModelManager: fixed the algorithm for selection of model by its 
-        energy range for the case of a small intersection of model energy 
-        intervals. Used for potential small overlap of energy regions of 
+      o G4EmModelManager: fixed the algorithm for selection of model by its
+        energy range for the case of a small intersection of model energy
+        intervals. Used for potential small overlap of energy regions of
         standard and low-energy models.
       o G4EmElementSelector: added protection for zero cross section at first
         and last bins of physics vector; do not use Spline interpolation.
@@ -386,7 +386,7 @@ List of main features and fixes included in this Beta release since 9.2.p01:
         reactions.
       o Added safety check of 'nDelta' in the hadronization probability
         calculations in G4Quasmon.
-      o Adapted to new signature of GetNuclearMass(A,Z) with integer 
+      o Adapted to new signature of GetNuclearMass(A,Z) with integer
         arguments.
       o Improved readability of the CHIPS code (get rid of tab's) and
         code improvements.
@@ -410,7 +410,7 @@ List of main features and fixes included in this Beta release since 9.2.p01:
         energy.
     - models/parton_string/qgsm
       o Fix in G4SPBaryon for anti-baryon: a diquark & quark was given instead
-        of  anti-diquark & antiquark; note the reverse order, too. 
+        of  anti-diquark & antiquark; note the reverse order, too.
         Fixes problems with incident anti-baryons, e.g. anti-proton,
         manifesting in problems with forming hadrons.
       o Modifications in G4GammaParticipants and G4QGSParticipants for
@@ -469,10 +469,10 @@ List of main features and fixes included in this Beta release since 9.2.p01:
     + advanced/amsEcal
       o New example implementing the AMS Ecal calorimeter.
     + advanced/hadrontherapy:
-      o Reviewed physics implementation. Now Hadrontherapy can be launched 
+      o Reviewed physics implementation. Now Hadrontherapy can be launched
         with physics-lists, packages and built-in physics models.
         All models can be activated via macro command.
-      o Enabled use of new implementation of low-energy Livermore and 
+      o Enabled use of new implementation of low-energy Livermore and
         Penelope models
       o Improved HadrontherapyModulator.
       o Corrected stepMax value in each macro in order to avoid wrong dose
@@ -529,7 +529,7 @@ List of main features and fixes included in this Beta release since 9.2.p01:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Official platforms:
     + Linux, gcc-4.1.2, gcc-4.3.2.

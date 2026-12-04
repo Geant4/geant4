@@ -27,8 +27,8 @@
 /// \file FCALActionInitialization.hh
 /// \brief Definition of the FCALActionInitialization class
 
-#ifndef FCALActionInitialization_h
-#define FCALActionInitialization_h 1
+#ifndef FCALACTIONINITIALIZATION_H
+#define FCALACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
@@ -43,11 +43,8 @@ class FCALActionInitialization : public G4VUserActionInitialization
     virtual void BuildForMaster() const;
     virtual void Build() const;
     virtual G4VSteppingVerbose* InitializeSteppingVerbose() const;
-
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-
-    

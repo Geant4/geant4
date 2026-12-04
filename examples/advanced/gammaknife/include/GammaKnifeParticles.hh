@@ -24,30 +24,22 @@
 // ********************************************************************
 //
 
-#ifndef GammaKnifePARTICLES_HH
-#define GammaKnifePARTICLES_HH 1
+#ifndef GAMMAKNIFEPARTICLES_HH
+#define GAMMAKNIFEPARTICLES_HH
 
-#include "globals.hh"
 #include "G4VPhysicsConstructor.hh"
+#include "globals.hh"
 
-class GammaKnifeParticles : public G4VPhysicsConstructor {
-public: 
+class GammaKnifeParticles : public G4VPhysicsConstructor
+{
+  public:
+    GammaKnifeParticles(const G4String& name = "particles");
 
-  GammaKnifeParticles(const G4String& name = "particles");
-  
-  virtual ~GammaKnifeParticles();
-  
-  virtual void ConstructParticle();
-  
-  // This method is dummy
-  virtual void ConstructProcess() {};  
+    virtual ~GammaKnifeParticles();
+
+    virtual void ConstructParticle();
+
+    // This method is dummy
+    virtual void ConstructProcess() {};
 };
 #endif
-
-
-
-
-
-
-
-

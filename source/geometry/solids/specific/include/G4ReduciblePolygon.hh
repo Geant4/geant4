@@ -154,6 +154,11 @@ class G4ReduciblePolygon
      */
     G4bool BisectedBy(G4double a1, G4double b1, G4double a2, G4double b2, G4double tolerance);
 
+    /** Returns true when every non-collinear turn has the same orientation.
+        Construction validates that the polygon is simple, so this is a
+        linear-time convexity test. */
+    G4bool IsConvex() const;
+
     /**
      * Print function for debugging.
      */

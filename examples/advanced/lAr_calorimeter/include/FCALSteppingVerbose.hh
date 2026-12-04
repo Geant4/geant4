@@ -24,36 +24,34 @@
 // ********************************************************************
 //
 //
-//  
+//
 //---------------------------------------------------------------
 //
 // FCALSteppingVerbose.hh
 //
 // Description:
-//   This class manages the verbose outputs in G4SteppingManager. 
-//   It inherits from G4SteppingVerbose   
+//   This class manages the verbose outputs in G4SteppingManager.
+//   It inherits from G4SteppingVerbose
 //
 //---------------------------------------------------------------
 
 class FCALSteppingVerbose;
 
-#ifndef FCALSteppingVerbose_h
-#define FCALSteppingVerbose_h 1
+#ifndef FCALSTEPPINGVERBOSE_H
+#define FCALSTEPPINGVERBOSE_H
 
 #include "G4SteppingVerbose.hh"
 
-class FCALSteppingVerbose : public G4SteppingVerbose {
-public:   
-// Constructor/Destructor
-  FCALSteppingVerbose();
- ~FCALSteppingVerbose();
-//
-  void StepInfo();
-  void TrackingStarted();
-//
-
-
+class FCALSteppingVerbose : public G4SteppingVerbose
+{
+  public:
+    // Constructor/Destructor
+    FCALSteppingVerbose();
+    ~FCALSteppingVerbose();
+    //
+    void StepInfo();
+    void TrackingStarted();
+    //
 };
 
 #endif
-

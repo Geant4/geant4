@@ -26,8 +26,8 @@
 /// \file GB07PrimaryGeneratorAction.hh
 /// \brief Definition of the GB07PrimaryGeneratorAction class
 
-#ifndef GB07PrimaryGeneratorAction_h
-#define GB07PrimaryGeneratorAction_h 1
+#ifndef GB07PRIMARYGENERATORACTION_H
+#define GB07PRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"

@@ -42,7 +42,8 @@ std::vector<G4String>& Split(const G4String& str, char delim, std::vector<G4Stri
 {
   std::stringstream ss(str);
   std::string item;
-  while (std::getline(ss, item, delim)) {
+  while (std::getline(ss, item, delim))
+  {
     if (!item.empty()) elems.push_back((G4String)item);
   }
   return elems;
@@ -60,14 +61,18 @@ G4String Get_seperated_element(const G4String& str, char delim, G4int ii)
 {
   G4int delims = 0;
   G4String ss;
-  for (char c : str) {
-    if (delims > ii) {
+  for (char c : str)
+  {
+    if (delims > ii)
+    {
       return ss;
     }
-    if (c == delim) {
+    if (c == delim)
+    {
       delims++;
     }
-    else if (delims == ii) {
+    else if (delims == ii)
+    {
       ss += c;
     }
   }
@@ -79,7 +84,8 @@ std::array<G4String, 4> Get_four_elements(const G4String& str, char delim)
 {
   G4int delims = 0;
   std::array<G4String, 4> arr;
-  for (char c : str) {
+  for (char c : str)
+  {
     if (delims >= 4) return arr;
     if (c == delim)
       delims++;
@@ -92,7 +98,8 @@ std::array<G4String, 4> Get_four_elements(const G4String& str, char delim)
 G4bool Path_exists(const G4String& fname)
 {
   G4bool bool_val = false;
-  if (FILE* file = std::fopen(fname, "r")) {
+  if (FILE* file = std::fopen(fname, "r"))
+  {
     fclose(file);
     bool_val = true;
   }
@@ -108,19 +115,22 @@ G4String Getcwd()
 
   char stackBuffer[chunkSize];  // Stack buffer for the "normal" case
   if (::getcwd(stackBuffer, sizeof(stackBuffer)) != nullptr) return stackBuffer;
-  if (errno != ERANGE) {
+  if (errno != ERANGE)
+  {
     // It's not ERANGE, so we don't know how to handle it
     throw std::runtime_error("Cannot determine the current path.");
     // Of course you may choose a different error reporting method
   }
   // Ok, the stack buffer isn't long enough; fallback to heap allocation
-  for (int chunks = 2; chunks < maxChunks; chunks++) {
+  for (int chunks = 2; chunks < maxChunks; chunks++)
+  {
     // With boost use scoped_ptr; in C++0x, use unique_ptr
     // If you want to be less C++ but more efficient
     // you may want to use realloc
     std::unique_ptr<char[]> cwd(new char[chunkSize * chunks]);
     if (::getcwd(cwd.get(), chunkSize * chunks) != nullptr) return cwd.get();
-    if (errno != ERANGE) {
+    if (errno != ERANGE)
+    {
       // It's not ERANGE, so we don't know how to handle it
       throw std::runtime_error("Cannot determine the current path.");
       // Of course you may choose a different error reporting method

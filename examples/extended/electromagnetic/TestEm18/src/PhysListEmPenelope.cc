@@ -101,7 +101,8 @@ void PhysListEmPenelope::ConstructProcess()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4String particleName = particle->GetParticleName();
 
@@ -109,7 +110,8 @@ void PhysListEmPenelope::ConstructProcess()
     // for higher energies, the Standard models are used
     G4double highEnergyLimit = 1 * GeV;
 
-    if (particleName == "gamma") {
+    if (particleName == "gamma")
+    {
       // gamma
 
       G4PhotoElectricEffect* phot = new G4PhotoElectricEffect();
@@ -136,7 +138,8 @@ void PhysListEmPenelope::ConstructProcess()
       rayl->AddEmModel(0, raylModel);
       list->RegisterProcess(rayl, particle);
     }
-    else if (particleName == "e-") {
+    else if (particleName == "e-")
+    {
       // electron
 
       G4eIonisation* eIoni = new G4eIonisation();
@@ -151,7 +154,8 @@ void PhysListEmPenelope::ConstructProcess()
       eBrem->AddEmModel(0, eBremModel);
       list->RegisterProcess(eBrem, particle);
     }
-    else if (particleName == "e+") {
+    else if (particleName == "e+")
+    {
       // positron
       G4eIonisation* eIoni = new G4eIonisation();
       G4PenelopeIonisationModel* eIoniModel = new G4PenelopeIonisationModel();
@@ -171,13 +175,15 @@ void PhysListEmPenelope::ConstructProcess()
       eAnni->AddEmModel(0, eAnniModel);
       list->RegisterProcess(eAnni, particle);
     }
-    else if (particleName == "mu+" || particleName == "mu-") {
+    else if (particleName == "mu+" || particleName == "mu-")
+    {
       // muon
       list->RegisterProcess(new G4MuIonisation, particle);
       list->RegisterProcess(new G4MuBremsstrahlung, particle);
       list->RegisterProcess(new G4MuPairProduction, particle);
     }
-    else if (particleName == "alpha" || particleName == "GenericIon") {
+    else if (particleName == "alpha" || particleName == "GenericIon")
+    {
       list->RegisterProcess(new G4ionIonisation, particle);
     }
     else if ((!particle->IsShortLived()) && (particle->GetPDGCharge() != 0.0)

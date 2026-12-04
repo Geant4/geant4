@@ -59,7 +59,8 @@ void Run::Merge(const G4Run* run)
 
 void Run::EndOfRun()
 {
-  if (f_n_gam_sync > 0) {
+  if (f_n_gam_sync > 0)
+  {
     G4double Emean = f_e_gam_sync / f_n_gam_sync;
     G4double E_rms = std::sqrt(f_e_gam_sync2 / f_n_gam_sync - Emean * Emean);
     G4cout << "Summary for synchrotron radiation :" << '\n'
@@ -72,7 +73,8 @@ void Run::EndOfRun()
            << G4endl;
   }
 
-  if (f_n_Xray_Refl > 0) {
+  if (f_n_Xray_Refl > 0)
+  {
     G4cout << "Summary for XrayReflection f_n_Xray_Refl=" << f_n_Xray_Refl
            << " reflection probability = " << f_n_Xray_Refl / GetNumberOfEventToBeProcessed()
            << G4endl;

@@ -40,8 +40,8 @@
 // -------------------------------------------------------------------
 //
 
-#ifndef Run_h
-#define Run_h 1
+#ifndef RUN_H
+#define RUN_H
 
 #include "G4Molecule.hh"
 #include "G4Run.hh"

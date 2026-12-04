@@ -32,6 +32,7 @@
 #include "G4NeutronFissionProcess.hh"
 #include "G4NeutronHPCaptureData.hh"
 #include "G4NeutronRadCaptureHP.hh"
+#include "G4NuDEXNeutronCaptureModel.hh"
 #include "G4ParticleHPElastic.hh"
 #include "G4ParticleHPElasticData.hh"
 #include "G4ParticleHPFission.hh"
@@ -84,6 +85,7 @@ class G4NeutronPHPBuilder : public G4VNeutronBuilder
     G4ParticleHPFission* theHPFission;
     G4ParticleHPFissionData* theHPFissionData;
     G4NeutronRadCaptureHP* theHPCapture;
+    G4NuDEXNeutronCaptureModel* theHPNuDEX;
     G4NeutronHPCaptureData* theHPCaptureData;
 };
 

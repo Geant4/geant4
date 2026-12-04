@@ -33,19 +33,18 @@
 // Rad. Prot. Dos. 133 (2009) 2-11
 
 #include "ActionInitialization.hh"
+
+#include "DetectorConstruction.hh"
+#include "EventAction.hh"
 #include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
-#include "EventAction.hh"
 #include "SteppingAction.hh"
-#include "DetectorConstruction.hh"
 
 ActionInitialization::ActionInitialization(DetectorConstruction* detConstruction)
- : G4VUserActionInitialization(),
-   fDetectorConstruction(detConstruction)
+  : G4VUserActionInitialization(), fDetectorConstruction(detConstruction)
 {}
 
-ActionInitialization::~ActionInitialization()
-{}
+ActionInitialization::~ActionInitialization() {}
 
 void ActionInitialization::BuildForMaster() const
 {
@@ -62,5 +61,5 @@ void ActionInitialization::Build() const
 
   SetUserAction(new EventAction(runAction));
 
-  SetUserAction(new SteppingAction(runAction,fDetectorConstruction));
+  SetUserAction(new SteppingAction(runAction, fDetectorConstruction));
 }

@@ -52,9 +52,8 @@
 #include "G4INCLConfig.hh"
 #include "G4AblaInterface.hh"
 #include "G4HadronicParameters.hh"
+#include "G4INCLAllocationPool.hh"
 #include <vector>
-
-G4ThreadLocal G4INCLXXInterfaceStore *G4INCLXXInterfaceStore::theInstance = NULL;
 
 G4INCLXXInterfaceStore::G4INCLXXInterfaceStore() :
   accurateProjectile(true),
@@ -66,6 +65,8 @@ G4INCLXXInterfaceStore::G4INCLXXInterfaceStore() :
   nWarnings(0),
   maxWarnings(50)
 {
+  // Construct the pool owner first so it outlives the thread-local store.
+  G4INCL::AllocationPoolRegistry::getInstance();
   constructINCLXXVersionName();
   theINCLXXInterfaceMessenger = new G4INCLXXInterfaceMessenger(this);
 }
@@ -80,14 +81,8 @@ void G4INCLXXInterfaceStore::DeleteModel() {
 }
 
 G4INCLXXInterfaceStore *G4INCLXXInterfaceStore::GetInstance() {
-  if(!theInstance)
-    theInstance = new G4INCLXXInterfaceStore;
-  return theInstance;
-}
-
-void G4INCLXXInterfaceStore::DeleteInstance() {
-  delete theInstance;
-  theInstance = NULL;
+  static G4ThreadLocal G4INCLXXInterfaceStore theInstance;
+  return &theInstance;
 }
 
 G4INCL::INCL *G4INCLXXInterfaceStore::GetINCLModel() {

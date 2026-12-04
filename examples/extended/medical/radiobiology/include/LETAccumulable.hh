@@ -26,8 +26,8 @@
 /// \file LETAccumulable.hh
 /// \brief Definition of the RadioBio::LETAccumulable class
 
-#ifndef RadiobiologyLETACCUMULABLE_HH
-#define RadiobiologyLETACCUMULABLE_HH
+#ifndef RADIOBIOLOGYLETACCUMULABLE_HH
+#define RADIOBIOLOGYLETACCUMULABLE_HH
 
 #include "IonLet.hh"
 #include "VRadiobiologicalAccumulable.hh"
@@ -39,7 +39,7 @@
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
+// Forward declaration of other radiobiology classes
 class Hit;
 class VoxelizedSensitiveDetector;
 
@@ -59,6 +59,7 @@ class VoxelizedSensitiveDetector;
  * @note std::valarray is used (instead of C arrays or std::vectors)
  *    to accumulate data for its logical simplicity.
  */
+/// Accumulates LET numerators and denominators per worker thread.
 class LETAccumulable : public VRadiobiologicalAccumulable
 {
   public:
@@ -76,12 +77,12 @@ class LETAccumulable : public VRadiobiologicalAccumulable
     using array_type = std::valarray<G4double>;
 
     // Access to stored data (to be called on the merged data)
-    const array_type GetTotalLETT() const { return fTotalLETT; }
-    const array_type GetTotalLETD() const { return fTotalLETD; }
-    const array_type GetDTotalLETT() const { return fDTotalLETT; }
-    const array_type GetDTotalLETD() const { return fDTotalLETD; }
+    const array_type& GetTotalLETT() const { return fTotalLETT; }
+    const array_type& GetTotalLETD() const { return fTotalLETD; }
+    const array_type& GetDTotalLETT() const { return fDTotalLETT; }
+    const array_type& GetDTotalLETD() const { return fDTotalLETD; }
 
-    const std::vector<IonLet> GetIonLetStore() const { return fIonLetStore; }
+    const std::vector<IonLet>& GetIonLetStore() const { return fIonLetStore; }
 
     // Verbosity, shared with LET
     G4int GetVerboseLevel() const;
@@ -89,7 +90,6 @@ class LETAccumulable : public VRadiobiologicalAccumulable
   private:
     // Apply configuration from the LET class and prepare matrices
     void Initialize();
-    G4bool fInitialized{false};
 
     array_type fTotalLETT = {};
     array_type fTotalLETD = {};

@@ -113,13 +113,13 @@ List of fixes included in this public patch since the public release 10.4.p02:
         Not a complete fix because gamma data comes from ENSDF and does not
         necessarily match excitations in ENDF.
         Addressing problem report #1789.
-      o Fixed memory leaks in G4ParticleHPContEnergyAngular::Sample() and 
+      o Fixed memory leaks in G4ParticleHPContEnergyAngular::Sample() and
         G4ParticleHPContAngularPar::cacheInit().
         Addressing problem report #2026.
       o G4ParticleHPElasticFS::ApplyYourself(): use correct reference frames for
         calculation of projectile and target momenta. Correction made for cases
         when cos(Theta) is given in lab frame and in center of momentum frame.
-        Partial fix of momentum non-conservation for problem report #1918. 
+        Partial fix of momentum non-conservation for problem report #1918.
       o Fixed potential leaks in G4ParticleHPPhotonDist, G4ParticleHPContAngularPar
         and G4ParticleHPFinalState for use of pointers cached in G4Cache.
       o G4ENDFTapeRead, G4FissionProductYieldDist: fixed compilation warnings
@@ -155,7 +155,7 @@ List of fixes included in this public patch since the public release 10.4.p02:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.4 or 10.4.p01 or p02.
   o  Technical notes distributed for release 10.4 are also applicable and

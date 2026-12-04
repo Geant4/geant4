@@ -47,17 +47,13 @@
 
 class ParticleChange : public G4VParticleChange
 {
- public:
-  ParticleChange()
-    : fIsFirstInter(false)
-  {}
-  ParticleChange(G4bool isFirst)
-    : fIsFirstInter(isFirst)
-  {}
-  virtual ~ParticleChange() {}
+  public:
+    ParticleChange() : fIsFirstInter(false) {}
+    ParticleChange(G4bool isFirst) : fIsFirstInter(isFirst) {}
+    virtual ~ParticleChange() {}
 
-  G4bool IsFisrtInteraction() const { return fIsFirstInter; }
+    G4bool IsFisrtInteraction() const { return fIsFirstInter; }
 
- private:
-  G4bool fIsFirstInter;
+  private:
+    G4bool fIsFirstInter;
 };

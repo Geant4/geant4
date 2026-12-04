@@ -33,56 +33,51 @@
 // G.A.P. Cirrone (a), G.Russo (d), M.Russo (a)
 //
 // (a) Laboratori Nazionali del Sud - INFN, Catania, Italy
-// (b) Faculty of Nuclear Sciences and Physical Engineering, Czech Technical University, Czech Republic
-// (c) Dipartimento di Immagini, Ospedale Cannizzaro, Catania, Italy
-// (d) Fondazione Istituto San Raffaele G.Giglio, Cefalù (Palermo), Italy
+// (b) Faculty of Nuclear Sciences and Physical Engineering, Czech Technical University, Czech
+// Republic (c) Dipartimento di Immagini, Ospedale Cannizzaro, Catania, Italy (d) Fondazione
+// Istituto San Raffaele G.Giglio, Cefalù (Palermo), Italy
 //
 //
 // *Corresponding author, email to francesco.romano@lns.infn.it
 // ----------------------------------------------------------------------------
 
-#include "G4Types.hh"
-#include "G4RunManagerFactory.hh"
-
-#include "G4UImanager.hh"
-#include "G4UIterminal.hh"
-#include "G4UItcsh.hh"
-
-#include "G4VisExecutive.hh"
-
-#include "G4UIExecutive.hh"
-
+#include "GammaKnifeActionInitialization.hh"
+#include "GammaKnifeController.hh"
 #include "GammaKnifeDetectorConstruction.hh"
 #include "GammaKnifePhysicsList.hh"
 #include "GammaKnifePrimaryGeneratorAction.hh"
 #include "GammaKnifeRunAction.hh"
-#include "GammaKnifeActionInitialization.hh"
 
-#include "Randomize.hh"
-#include "G4RunManager.hh"
-#include "G4UImessenger.hh"
-#include "G4ScoringManager.hh"
-#include "globals.hh"
-#include "GammaKnifeController.hh"
 #include "G4PhysListFactory.hh"
+#include "G4RunManager.hh"
+#include "G4RunManagerFactory.hh"
+#include "G4ScoringManager.hh"
+#include "G4Types.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4UImessenger.hh"
+#include "G4UItcsh.hh"
+#include "G4UIterminal.hh"
+#include "G4VisExecutive.hh"
+#include "Randomize.hh"
+#include "globals.hh"
 
 #include <ctime>
 
-int main(int argc ,char ** argv)
+int main(int argc, char** argv)
 {
-
-  G4int seconds =  time(NULL);
+  G4int seconds = time(NULL);
   G4Random::setTheSeed(seconds);
 
   auto* runManager = G4RunManagerFactory::CreateRunManager();
   G4int nThreads = 4;
   runManager->SetNumberOfThreads(nThreads);
 
-  G4ScoringManager::GetScoringManager(); // This enables scoring
+  G4ScoringManager::GetScoringManager();  // This enables scoring
 
   // Initialize the geometry
   GammaKnifeDetectorConstruction* detector = new GammaKnifeDetectorConstruction();
-  runManager -> SetUserInitialization(detector);
+  runManager->SetUserInitialization(detector);
 
   // Initialize the physics
   G4PhysListFactory factory;
@@ -91,23 +86,28 @@ int main(int argc ,char ** argv)
 
   // Physics List name defined via environment variable
   char* path = std::getenv("PHYSLIST");
-  if (path) { physName = G4String(path); }
+  if (path)
+  {
+    physName = G4String(path);
+  }
 
-  if(physName != "" && factory.IsReferencePhysList(physName))
-    {
-      phys = factory.GetReferencePhysList(physName);
-    }
+  if (physName != "" && factory.IsReferencePhysList(physName))
+  {
+    phys = factory.GetReferencePhysList(physName);
+  }
 
-  if(!phys) { phys = new GammaKnifePhysicsList(); }
+  if (!phys)
+  {
+    phys = new GammaKnifePhysicsList();
+  }
 
   runManager->SetUserInitialization(phys);
 
-
-  GammaKnifeActionInitialization* actionInitialization= new GammaKnifeActionInitialization();
+  GammaKnifeActionInitialization* actionInitialization = new GammaKnifeActionInitialization();
   runManager->SetUserInitialization(actionInitialization);
 
-  GammaKnifeController* controller = new GammaKnifeController( detector );
-  controller->ReadFile("MachineAngle.in"); // pre-load default
+  GammaKnifeController* controller = new GammaKnifeController(detector);
+  controller->ReadFile("MachineAngle.in");  // pre-load default
 
   // Initialize G4 kernel
   //
@@ -115,18 +115,20 @@ int main(int argc ,char ** argv)
 
   // Visualization manager
   G4VisManager* visManager = new G4VisExecutive;
-  visManager -> Initialize();
+  visManager->Initialize();
 
   // Get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (argc!=1) {
+  if (argc != 1)
+  {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
-    UImanager->ApplyCommand(command+fileName);
+    UImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     // interactive mode : define UI session
 
     G4UIExecutive* ui = new G4UIExecutive(argc, argv);
@@ -135,12 +137,10 @@ int main(int argc ,char ** argv)
 
     ui->SessionStart();
     delete ui;
-
   }
   delete controller;
   delete visManager;
   delete runManager;
- 
 
   return 0;
 }

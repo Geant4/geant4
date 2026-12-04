@@ -79,7 +79,7 @@
 #  define G4GEOM_USE_UTORUS 1
 #endif
 
-#if (defined(G4GEOM_USE_UTORUS) && defined(G4GEOM_USE_SYS_USOLIDS))
+#if defined(G4GEOM_USE_UTORUS)
 #  define G4UTorus G4Torus
 #  include "G4UTorus.hh"
 #else
@@ -87,6 +87,8 @@
 #  include "G4CSGSolid.hh"
 
 #  include <CLHEP/Units/PhysicalConstants.h>
+
+#  include <array>
 
 /**
  * @brief G4Torus represents a torus or torus segment with curved sides
@@ -237,17 +239,20 @@ class G4Torus : public G4CSGSolid
      * Calculates the real roots to the torus surface, using the
      * G4JTPolynomialSolver class. Returns negative solutions as well.
      */
-    void TorusRootsJT(const G4ThreeVector& p, const G4ThreeVector& v, G4double r,
-                      std::vector<G4double>& roots) const;
+    G4int TorusRootsJT(const G4ThreeVector& p, const G4ThreeVector& v, G4double r,
+                       std::array<G4double, 4>& roots) const;
+
+    /** Fast analytical quartic solution with validation and JT fallback. */
+    G4int TorusRoots(const G4ThreeVector& p, const G4ThreeVector& v, G4double r,
+                     std::array<G4double, 4>& roots) const;
 
     /**
      * Interface method for DistanceToIn() and DistanceToOut().
-     * Calls TorusRootsJT() using the Jenkins-Traub algorithm for real
-     * polynomial root finding.
+     * Calls TorusRoots() using the validated analytical fast path.
      *  @returns The smalles possible distance to the surface.
      */
-    G4double SolveNumericJT(const G4ThreeVector& p, const G4ThreeVector& v, G4double r,
-                            G4bool IsDistanceToIn) const;
+    G4double SolveNumeric(const G4ThreeVector& p, const G4ThreeVector& v, G4double r,
+                          G4bool IsDistanceToIn) const;
 
     /**
      * Algorithm for SurfaceNormal() following the original specification
@@ -265,10 +270,14 @@ class G4Torus : public G4CSGSolid
 
     /** Cached half tolerance values. */
     G4double halfCarTolerance, halfAngTolerance;
+
+    /** Cached trigonometry for the phi segment. */
+    G4double sinSPhi, cosSPhi, sinEPhi, cosEPhi;
+    G4double sinCPhi, cosCPhi, cosHDPhi, cosHDPhiIT, cosHDPhiOT;
 };
 
 #  include "G4Torus.icc"
 
-#endif  // defined(G4GEOM_USE_UTORUS) && defined(G4GEOM_USE_SYS_USOLIDS)
+#endif  // defined(G4GEOM_USE_UTORUS)
 
 #endif  // G4TORUS_HH

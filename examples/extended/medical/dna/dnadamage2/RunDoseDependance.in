@@ -10,7 +10,7 @@
 /chem/scavenger/Oxygen 0.27e-3
 
 # Register Physics and Chemistries
-/physics/SetPhysics   G4EmDNAPhysics_option2
+/physics/SetPhysics   G4EmDNAPhysics_option4
 /physics/SetChemistry G4EmDNAChemistryForPlasmids
 
 # Plasmid DNA Settings (Befor Initialize)
@@ -34,7 +34,7 @@
 /scorer/species/addTimeToRecord 10 microsecond
 
 # GValues: Output Options
-/scorer/species/OutputFormat ASCII 
+/scorer/species/OutputFormat ASCII
 
 # SB: Output Options
 /scorer/StrandBreak/OutputFormat ASCII

@@ -139,6 +139,8 @@ enum class FormType { generic, lazyParsingHelperForm, group, groups, transportab
                 crossSectionSum, multiplicitySum, summands,
                     // ACE style URR stuff currently in the applicationData node.
                 ACE_URR_probabilityTable, ACE_URR_incidentEnergy,
+                    // Thick target Bremsstrahlung stored in the LLNL::thickTargetBremsstrahlung applicationData node.
+                thickTargetBremsstrahlung,
                     // Table stuff.
                 table, columnHeaders, column,
                     // Non-GNDS compliant GRIN forms.
@@ -187,6 +189,7 @@ enum class FileType { XML, HDF };
 #define GIDI_ACE_URR_probabilityTablesChars "probabilityTables"
 #define GIDI_ACE_URR_probabilityTableChars "probabilityTable"
 #define GIDI_LLNL_photoAtomicIncoherentDoppler_Chars "LLNL::photoAtomicIncoherentDoppler"
+#define GIDI_LLNL_thickTargetBremsstrahlung_Chars "LLNL::thickTargetBremsstrahlung"
 
 #define GIDI_tableChars "table"
 #define GIDI_rowsChars "rows"
@@ -546,7 +549,7 @@ class Settings {
         PhotoMode m_photoMode;                                      /**< Determines whether photo-nuclear and/or photo-atomic are included a Protare when the projectile is photon. */
         int m_useSystem_strtod;                                     /**< Flag passed to the function nfu_stringToListOfDoubles of the numericalFunctions library. */
         bool m_lazyParsing;                                         /**< It **true**, **Component** suites are lazy parsed. */
-        bool m_decayPositronium;                                    /**< If **true**, whenever a positron is created, it is assumed to immediately form positronium and decay into 2 511 KeV photons. Ergo, the photons are produced in the reaction and not a positron. */
+        bool m_decayPositronium;                                    /**< If **true**, positrons immediately recombine with electrons and emit 2 511 keV photons instead of e- / e+. */
         bool m_usePhotoAtomicIncoherentDoppler;
         FissionResiduals m_fissionResiduals;                        /**< This member specifies what fission redisual products will be added to the list of products produced in a fission reaction. */
         bool m_GRIN_continuumGammas;                                /**< If true and institution/LLNL::GRIN_continuumGammas are loaded and used in MCGIDI. */
@@ -666,7 +669,7 @@ class Form : public GUPI::Ancestry {
         virtual void setKeyValue( std::string const &a_keyName ) const ;
 
         FormType type( ) const { return( m_type ); }                                            /**< Returns the value of the *m_type* member. */
-        Form const *sibling( std::string a_label ) const ;
+        Form const *sibling( std::string const &a_label ) const ;
 
         GUPI::Ancestry *findInAncestry3( LUPI_maybeUnused std::string const &a_item ) { return( nullptr ); }
         GUPI::Ancestry const *findInAncestry3( LUPI_maybeUnused std::string const &a_item ) const { return( nullptr ); }
@@ -719,12 +722,17 @@ class PhysicalQuantity : public Form {
     public:
         PhysicalQuantity( HAPI::Node const &a_node, SetupInfo &a_setupInfo );
         PhysicalQuantity( double a_value, std::string const &a_unit );
-        PhysicalQuantity( PhysicalQuantity const &a_physicalQuantity ) : 
+        PhysicalQuantity( PhysicalQuantity const &a_physicalQuantity ) :
                 Form( FormType::physicalQuantity ),
                 m_value( a_physicalQuantity.value( ) ),
                 m_unit( a_physicalQuantity.unit( ) ) { }
+        PhysicalQuantity( PhysicalQuantity &&a_physicalQuantity ) noexcept :
+                Form( std::move( a_physicalQuantity ) ),
+                m_value( a_physicalQuantity.m_value ),
+                m_unit( std::move( a_physicalQuantity.m_unit ) ) { }
         ~PhysicalQuantity( );
         PhysicalQuantity &operator=( PhysicalQuantity const &a_rhs );
+        PhysicalQuantity &operator=( PhysicalQuantity &&a_rhs ) noexcept;
 
         double value( ) const { return( m_value ); }                    /**< Returns the value of the *m_value* member. */
         std::string const &unit( ) const { return( m_unit ); }          /**< Returns the value of the *m_unit* member. */
@@ -867,8 +875,10 @@ class Axes : public Form {
         Axes( );
         Axes( HAPI::Node const &a_node, SetupInfo &a_setupInfo, int a_useSystem_strtod );
         Axes( Axes const &a_axes );
+        Axes( Axes &&a_axes ) noexcept;
         ~Axes( );
         Axes &operator=( Axes const &a_rhs );
+        Axes &operator=( Axes &&a_rhs ) noexcept;
 
         std::size_t size( ) const { return( m_axes.size( ) ); }                     /**< Returns the number of *Axis* instances in *this*. */
         Axis const *operator[]( std::size_t a_index ) const { return( (m_axes[a_index]) ); }    /**< Returns m_axes[a_index]. */
@@ -1002,8 +1012,10 @@ class FunctionForm : public Form {
         FunctionForm( std::string const &a_moniker, FormType a_type, int a_dimension, Axes const &a_axes, ptwXY_interpolation a_interpolation, int a_index, double a_outerDomainValue );
         FunctionForm( Construction::Settings const &a_construction, HAPI::Node const &a_node, SetupInfo &a_setupInfo, FormType a_type, int a_dimension, Suite *a_suite = nullptr );
         FunctionForm( FunctionForm const &a_form );
+        FunctionForm( FunctionForm &&a_form ) noexcept;
         ~FunctionForm( );
         FunctionForm &operator=( FunctionForm const &a_rhs );
+        FunctionForm &operator=( FunctionForm &&a_rhs ) noexcept;
 
         int dimension( ) const { return( m_dimension ); }                                       /**< Returns the value of the *m_dimension* member. */
 
@@ -1036,8 +1048,10 @@ class Function1dForm : public FunctionForm {
         Function1dForm( std::string const &a_moniker, FormType a_type, Axes const &a_axes, ptwXY_interpolation a_interpolation, int a_index, double a_outerDomainValue );
         Function1dForm( Construction::Settings const &a_construction, HAPI::Node const &a_node, SetupInfo &a_setupInfo, FormType a_type, Suite *a_suite = nullptr );
         Function1dForm( Function1dForm const &a_form );
+        Function1dForm( Function1dForm &&a_form ) noexcept;
         ~Function1dForm( );
         Function1dForm &operator=( Function1dForm const &a_rhs );
+        Function1dForm &operator=( Function1dForm &&a_rhs ) noexcept;
 
         virtual double evaluate( double a_x1 ) const = 0;
         virtual void mapToXsAndAdd( std::size_t a_offset, std::vector<double> const &a_Xs, std::vector<double> &a_results, double a_scaleFactor ) const ;
@@ -1095,8 +1109,10 @@ class XYs1d : public Function1dForm {
         XYs1d( Axes const &a_axes, ptwXYPoints *a_ptwXY, int a_index = 0, double a_outerDomainValue = 0.0 );
         XYs1d( Construction::Settings const &a_construction, HAPI::Node const &a_node, SetupInfo &a_setupInfo, Suite *a_parent );
         XYs1d( XYs1d const &a_XYs1d );
+        XYs1d( XYs1d &&a_XYs1d ) noexcept;
         ~XYs1d( );
         XYs1d &operator=( XYs1d const &a_rhs );
+        XYs1d &operator=( XYs1d &&a_rhs ) noexcept;
 
         std::size_t size( ) const { return( static_cast<std::size_t>( ptwXY_length( nullptr, m_ptwXY ) ) ); }   /**< Returns the number of points (i.e., x,y pairs) in this. */
         ptwXYPoints const *ptwXY( ) const { return( m_ptwXY ); }                    /**< Returns the value of the *m_ptwXY* member. */
@@ -3740,6 +3756,7 @@ class Settings {
     private:
         std::string m_projectileID;                                 /**< The PoPs id of the projectile. */
         DelayedNeutrons m_delayedNeutrons;                          /**< If **true**, include delayed neutrons when returning or setting up data. */
+        bool m_decayPositronium;                                    /**< If **true**, whenever a positron is created, it is assumed to immediately form positronium and decay into 2 511 KeV photons. Ergo, the photons are produced in the reaction and not a positron. */
         bool m_nuclearPlusCoulombInterferenceOnly;                  /**< If **true**, for charge particle as projectile and elastic scattering, the Rutherford term is excluded from the elastic reaction. */
         bool m_throwOnError;                                        /**< For methods that have an argument of type *LUPI:StatusMessageReporting**, if this member is true, an error will cause a thorw; otherwise, the error will be ignored and reported to the *LUPI:StatusMessageReporting** instance. */
         bool m_zeroDepositionIfAllProductsTracked;                  /**< For a reaction, if **true* and all products are tracked, then the deposition energy will be set to zero, independent of that the data may yield. Otherwise, the data results are returned. */
@@ -3752,6 +3769,8 @@ class Settings {
 
         DelayedNeutrons delayedNeutrons( ) const { return( m_delayedNeutrons ); }                                   /**< Returns the value of the *m_delayedNeutrons* member. */
         void setDelayedNeutrons( DelayedNeutrons a_delayedNeutrons ) { m_delayedNeutrons = a_delayedNeutrons; }     /**< Sets the *m_delayedNeutrons* member to *a_delayedNeutrons*. */
+        bool decayPositronium( ) const { return( m_decayPositronium ); }                                            /**< Returns the value of the *m_decayPositronium* member. */
+        void setDecayPositronium( bool a_decayPositronium ) { m_decayPositronium = a_decayPositronium; }           /**< Sets the *m_decayPositronium* member to *a_decayPositronium*. */
 
         bool nuclearPlusCoulombInterferenceOnly( ) const { return( m_nuclearPlusCoulombInterferenceOnly ); }        /**< Returns the value of the *m_nuclearPlusCoulombInterferenceOnly* member. */
         void setNuclearPlusCoulombInterferenceOnly( bool a_nuclearPlusCoulombInterferenceOnly )
@@ -3792,7 +3811,7 @@ class MG : public Settings {
                                                                 /**< Sets the *m_useMultiGroupSummedData* member to *a_useMultiGroupSummedData*. */
 
         Form const *form( LUPI::StatusMessageReporting &a_smr, GIDI::Suite const &a_suite, Styles::TemperatureInfo const &a_temperatureInfo,
-                std::string a_dataType, std::string const &a_label = "" ) const ;
+                std::string const &a_dataType, std::string const &a_label = "" ) const ;
 };
 
 }           // End of namespace Transporting.
@@ -4265,6 +4284,56 @@ class ProbabilityTable : public Form {
 
 /*
 ============================================================
+======================== ThickTargetBremsstrahlung =========
+============================================================
+*/
+
+/* *********************************************************************************************************//**
+ * Stores and provides access to thick target Bremsstrahlung data parsed from the GNDS applicationData node.
+ ***********************************************************************************************************/
+class ThickTargetBremsstrahlung : public Form {
+
+    private:
+        double m_meanExcitationEnergy;                             /**< Mean excitation energy for the material. */
+        double m_screeningRadius;                                  /**< Reduced screening radius for pair production, dimensionless. */
+        std::vector<double> m_electronsPerSubshell;                /**< Electrons per subshell. */
+        std::vector<double> m_subshellIonizationEnergies;          /**< Subshell ionization energies. */
+
+        std::vector<double> m_srad;                                /**< Radiative stopping power as a function of energy. */
+
+        std::vector<double> m_egrid;                               /**< Incident electron energy grid for the differential cross section. */
+        std::vector<double> m_pgrid;                               /**< Scaled outgoing photon energy grid for the differential cross section. */
+        std::vector<double> m_dcs;                                 /**< Flattened differential cross section values. */
+
+    public:
+        ThickTargetBremsstrahlung( );
+        ThickTargetBremsstrahlung( Construction::Settings const &a_construction,
+				       HAPI::Node const &a_node, SetupInfo &a_setupInfo,
+				       Suite *a_parent );
+        ~ThickTargetBremsstrahlung( );
+
+    private:
+        bool m_hasData;                                            /**< True if thick target Bremsstrahlung data were successfully parsed. */
+
+    public:
+        void parse( Construction::Settings const &a_construction,
+		    HAPI::Node const &a_node,
+		    SetupInfo &a_setupInfo, Suite *a_parent );                /**< Parses the GNDS node into this instance. */
+
+        bool hasData( ) const { return( m_hasData ); }             /**< Returns true if data are present. */
+
+        double meanExcitationEnergy( ) const { return( m_meanExcitationEnergy ); } /**< Returns the mean excitation energy. */
+        double screeningRadius( ) const { return( m_screeningRadius ); } /**< Returns reduced screening radius, or 0.0 if not present. */
+        std::vector<double> const &electronsPerSubshell( ) const { return( m_electronsPerSubshell ); } /**< Returns electrons per subshell. */
+        std::vector<double> const &ionizationEnergies( ) const { return( m_subshellIonizationEnergies ); } /**< Returns ionization energies. */
+        std::vector<double> const &radiativeStoppingPower( ) const { return( m_srad ); } /**< Returns the radiative stopping power. */
+        std::vector<double> const &electronGrid( ) const { return( m_egrid ); } /**< Returns the incident electron energy grid. */
+        std::vector<double> const &photonGrid( ) const { return( m_pgrid ); } /**< Returns the outgoing photon energy grid. */
+        std::vector<double> const &differentialCrossSection( ) const { return( m_dcs ); } /**< Returns the flattened differential cross section. */
+};
+
+/*
+============================================================
 ========================= Reaction =========================
 ============================================================
 */
@@ -4284,6 +4353,8 @@ class Reaction : public Form {
         double m_twoBodyThreshold;                      /**< This is the T_1 value needed by MCGIDI to do two-body kinematics (i.e., in the equation (K_{com,3_4} = m_2 * (K_1 - T_1) / (m_1 + m_2)). */
         bool m_isPairProduction;                        /**< Kludge! Currently needed because GNDS specification unclear about how to specify photo-atomic pair production reaction. */
         bool m_isPhotoAtomicIncoherentScattering;       /**< **true** if the reaction is photo-atomic incoherent scattering and **false** otherwise. Helpful for MCGIDI. */
+        bool m_isPhotoAtomicIncoherentDopplerScattering;
+        bool m_isPhotoelectric;
         bool m_RutherfordScatteringPresent;             /**> For charged particle elastic scattering, this member is *true* if Rutherford scattering is present and *false* otherwise. */
         bool m_onlyRutherfordScatteringPresent;         /**> For charged particle elastic scattering, this member is *true* if only Rutherford scattering is present and *false* otherwise. */
         bool m_nuclearPlusInterferencePresent;          /**> For charged particle elastic scattering, this member is *true* if nuclear plus interference is present and *false* otherwise. */
@@ -4315,6 +4386,8 @@ class Reaction : public Form {
         std::string const &fissionGenre( ) const { return( m_fissionGenre ); }
         bool isPairProduction( ) const { return( m_isPairProduction ); }                /**< Returns the value of the *m_isPairProduction* member. */
         bool isPhotoAtomicIncoherentScattering( ) const { return( m_isPhotoAtomicIncoherentScattering ); }                /**< Returns the value of the *m_isPhotoAtomicIncoherentScattering* member. */
+        bool isPhotoAtomicIncoherentDopplerScattering( ) const { return( m_isPhotoAtomicIncoherentDopplerScattering ); }
+        bool isPhotoelectric( ) const { return( m_isPhotoelectric ); }
         bool RutherfordScatteringPresent( ) const { return( m_RutherfordScatteringPresent ); }
                                                                                         /**< Returns the value of *m_RutherfordScatteringPresent* member. */
         bool onlyRutherfordScatteringPresent( ) const { return( m_onlyRutherfordScatteringPresent ); }
@@ -4580,6 +4653,8 @@ class Protare : public GUPI::Ancestry {
         virtual ProtareSingle *protare( std::size_t a_index ) = 0;                  /**< Returns the *a_index* - 1 Protare contained in *this*. */
         virtual ProtareSingle const *protare( std::size_t a_index ) const = 0;      /**< Returns the *a_index* - 1 Protare contained in *this*. */
 
+        virtual ThickTargetBremsstrahlung const &thickTargetBremsstrahlung() const { throw std::runtime_error("Thick target Bremsstrahlung not implemented for this Protare type"); }
+
         virtual LUPI::FormatVersion const &formatVersion( std::size_t a_index = 0 ) const = 0;
         virtual std::string const &fileName( std::size_t a_index = 0 ) const = 0;
         virtual std::string const &realFileName( std::size_t a_index = 0 ) const = 0;
@@ -4602,7 +4677,8 @@ class Protare : public GUPI::Ancestry {
         virtual int maximumLegendreOrder( LUPI::StatusMessageReporting &a_smr, Transporting::MG const &a_settings, 
                         Styles::TemperatureInfo const &a_temperatureInfo, std::string const &a_productID ) const = 0;
 
-        virtual Styles::TemperatureInfos temperatures( ) const  = 0;
+        virtual Styles::TemperatureInfos temperatures( ) const = 0;
+        virtual std::vector<GIDI::Suite const *> listOfTransportableSuites( ) const = 0;
 
         virtual std::size_t numberOfReactions( ) const = 0;
         virtual Reaction *reaction( std::size_t a_index ) = 0;
@@ -4737,6 +4813,7 @@ class ProtareSingle : public Protare {
         Suite m_photoAtomicIncoherentDoppler;                       /**< This suite stores the data for the impulse approximation photon doppler broadening reaction (MT 1534-1572) */
         Component m_pointwiseAverageProductEnergy;                  /**< This suite stores upscatter model B pointwise energy deposition data for the outgoing neutron. */
         GRIN::GRIN_continuumGammas *m_GRIN_continuumGammas;         /**< This stores continuum gamma information from the GRIN project. */
+        ThickTargetBremsstrahlung m_thickTargetBremsstrahlung;
 
         void initialize( );
         void initialize( Construction::Settings const &a_construction, HAPI::Node const &a_node, SetupInfo &a_setupInfo, PoPI::Database const &a_pops,
@@ -4798,6 +4875,7 @@ class ProtareSingle : public Protare {
         Suite const &ACE_URR_probabilityTables( ) const { return( m_ACE_URR_probabilityTables ); }      /**< Returns a *const* reference to the *m_ACE_URR_probabilityTables* member. */
         Suite const &photoAtomicIncoherentDoppler( ) const { return( m_photoAtomicIncoherentDoppler ); }
         GRIN::GRIN_continuumGammas const *GRIN_continuumGammas2( ) const { return( m_GRIN_continuumGammas ); }    /**< Returns a *const* pointer to the *m_GRIN_continuumGammas* member. */
+        ThickTargetBremsstrahlung const &thickTargetBremsstrahlung( ) const { return( m_thickTargetBremsstrahlung ); }
 
 // The rest are virtual methods defined in the Protare class.
 
@@ -4839,6 +4917,7 @@ class ProtareSingle : public Protare {
                         Styles::TemperatureInfo const &a_temperatureInfo, std::string const &a_productID ) const ;
 
         Styles::TemperatureInfos temperatures( ) const ;
+        std::vector<GIDI::Suite const *> listOfTransportableSuites( ) const ;
 
         std::size_t numberOfReactions( ) const { return( m_reactions.size( ) ); }                                   /**< Returns the number of reactions in the **Protare**. */
         Reaction *reaction( std::size_t a_index ) { return( m_reactions.get<Reaction>( a_index ) ); }               /**< Returns the *a_index* - 1 reaction. */
@@ -4972,6 +5051,7 @@ class ProtareComposite : public Protare {
                         Styles::TemperatureInfo const &a_temperatureInfo, std::string const &a_productID ) const ;
 
         Styles::TemperatureInfos temperatures( ) const ;
+        std::vector<GIDI::Suite const *> listOfTransportableSuites( ) const ;
 
         std::size_t numberOfReactions( ) const ;
         Reaction *reaction( std::size_t a_index );
@@ -5104,6 +5184,7 @@ class ProtareTNSL : public Protare {
                         Styles::TemperatureInfo const &a_temperatureInfo, std::string const &a_productID ) const ;
 
         Styles::TemperatureInfos temperatures( ) const ;
+        std::vector<GIDI::Suite const *> listOfTransportableSuites( ) const ;
 
         std::size_t numberOfReactions( ) const ;
         Reaction *reaction( std::size_t a_index );
@@ -5621,7 +5702,8 @@ GNDS_FileType GNDS_fileType( std::string const &a_fileName, GNDS_FileTypeInfo &a
 
 ProtareSingle *createMiniProtareSingle( GIDI::Construction::Settings const &a_construction, PoPI::Database const &a_pops,   
         std::string const &a_pid, std::string const &a_tid, std::string const &a_interaction,
-        GIDI::Transporting::Particles const &a_particles, double a_crossSection );
+        GIDI::Transporting::Particles const &a_particles, double a_crossSection,
+        std::string a_outputPath = "" );
 
 /*
 *   The following are in the file GIDI_misc.cpp.

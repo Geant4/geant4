@@ -1,7 +1,7 @@
 #==========================- Pre-initialisation parameters -=========================
 
 #choose the type of phantom
-/changePhantom/setPhantom Phantom_sensitivity 
+/changePhantom/setPhantom Phantom_sensitivity
 
 
 #set the activity in the phantom
@@ -19,7 +19,7 @@
 #Change the size of the phantom
 /changePhantom/Length 216 mm
 
-#Remember to change the source position along with the phantom position 
+#Remember to change the source position along with the phantom position
 /changePhantom/position 0 0 0 mm
 
 /run/initialize
@@ -34,13 +34,11 @@
 /gps/energy 0
 /gps/pos/type Volume
 /gps/pos/shape Cylinder
-/gps/pos/centre 0 0 0 mm 
-/gps/pos/radius 0.5 mm 
+/gps/pos/centre 0 0 0 mm
+/gps/pos/radius 0.5 mm
 /gps/pos/halfz  108 mm
 /gps/ang/type iso
 
 #/random/setSeeds  1 2
 
 /run/beamOn 1000000
-
-

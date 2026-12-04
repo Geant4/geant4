@@ -26,16 +26,15 @@
 /// \file HadCalorimeterHit.hh
 /// \brief Definition of the B5::HadCalorimeterHit class
 
-#ifndef B5HadCalorimeterHit_h
-#define B5HadCalorimeterHit_h 1
-
-#include "G4VHit.hh"
+#ifndef B5HADCALORIMETERHIT_H
+#define B5HADCALORIMETERHIT_H
 
 #include "G4Allocator.hh"
 #include "G4RotationMatrix.hh"
 #include "G4THitsCollection.hh"
 #include "G4Threading.hh"
 #include "G4ThreeVector.hh"
+#include "G4VHit.hh"
 #include "globals.hh"
 
 #include <map>
@@ -103,7 +102,8 @@ extern G4ThreadLocal G4Allocator<HadCalorimeterHit>* HadCalorimeterHitAllocator;
 
 inline void* HadCalorimeterHit::operator new(size_t)
 {
-  if (!HadCalorimeterHitAllocator) {
+  if (!HadCalorimeterHitAllocator)
+  {
     HadCalorimeterHitAllocator = new G4Allocator<HadCalorimeterHit>;
   }
   return (void*)HadCalorimeterHitAllocator->MallocSingle();

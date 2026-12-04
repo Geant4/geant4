@@ -80,7 +80,8 @@ void H02MuonHit::Draw()
   const G4double pt_min = 20. * GeV;
 
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Circle circle(fPosition);
     circle.SetScreenSize(5.);
     circle.SetFillStyle(G4Circle::filled);
@@ -102,7 +103,8 @@ void H02MuonHit::Print()
 {
   G4int id = fModuleID;
   G4String tag = "B";
-  if (fModuleID >= 10) {
+  if (fModuleID >= 10)
+  {
     id -= 10;
     tag = "E";
   }

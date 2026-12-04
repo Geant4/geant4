@@ -65,12 +65,12 @@ G4GenericMuonicAtom* G4GenericMuonicAtom::Definition()
     // clang-format off
    anInstance = new G4MuonicAtom(
                  name,   0.9382723*GeV,       0.0*MeV,       eplus,
-                    1,              +1,             0,          
-                    1,              +1,             0,             
+                    1,              +1,             0,
+                    1,              +1,             0,
 	 "MuonicAtom",               0,            +1,           0,
 		 true,            -1.0,          nullptr,
-                false,       "generic",             nullptr,         
-                  0.0 
+                false,       "generic",             nullptr,
+                  0.0
               );
     // clang-format on
   }

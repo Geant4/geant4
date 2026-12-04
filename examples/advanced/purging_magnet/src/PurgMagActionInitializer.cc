@@ -28,36 +28,37 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "PurgMagActionInitializer.hh"
+
 #include "PurgMagDetectorConstruction.hh"
+#include "PurgMagEventAction.hh"
 #include "PurgMagPrimaryGeneratorAction.hh"
 #include "PurgMagRunAction.hh"
-#include "PurgMagEventAction.hh"
-#include "PurgMagTrackingAction.hh"
 #include "PurgMagSteppingAction.hh"
 #include "PurgMagSteppingVerbose.hh"
+#include "PurgMagTrackingAction.hh"
 
 #include "G4RunManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PurgMagActionInitializer::PurgMagActionInitializer() : 
-  G4VUserActionInitialization()
-{;}
+PurgMagActionInitializer::PurgMagActionInitializer() : G4VUserActionInitialization()
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void PurgMagActionInitializer::Build() const 
+void PurgMagActionInitializer::Build() const
 {
-  const PurgMagDetectorConstruction* detector = 
-        static_cast<const PurgMagDetectorConstruction*>
-        (G4RunManager::GetRunManager()->GetUserDetectorConstruction()); 
+  const PurgMagDetectorConstruction* detector = static_cast<const PurgMagDetectorConstruction*>(
+    G4RunManager::GetRunManager()->GetUserDetectorConstruction());
 
   SetUserAction(new PurgMagPrimaryGeneratorAction());
 
-  //Optional user classes
+  // Optional user classes
   SetUserAction(new PurgMagRunAction());
   SetUserAction(new PurgMagEventAction());
-  SetUserAction(new PurgMagTrackingAction()); 
+  SetUserAction(new PurgMagTrackingAction());
   SetUserAction(new PurgMagSteppingAction(detector));
 }
 
@@ -74,4 +75,3 @@ G4VSteppingVerbose* PurgMagActionInitializer::InitializeSteppingVerbose() const
   // Verbose output class
   return new PurgMagSteppingVerbose();
 }
-

@@ -26,8 +26,8 @@
 /// \file RE05StackingActionMessenger.hh
 /// \brief Definition of the RE05StackingActionMessenger class
 
-#ifndef RE05StackingActionMessenger_h
-#define RE05StackingActionMessenger_h 1
+#ifndef RE05STACKINGACTIONMESSENGER_H
+#define RE05STACKINGACTIONMESSENGER_H
 
 class RE05StackingAction;
 class G4UIcmdWithAnInteger;

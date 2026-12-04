@@ -14,7 +14,7 @@
   Some of these capabilities are available via interactive commands,
   implemented in F01FieldMessenger.
 
-  The magnetic field is defined in the F01DetectorConstruction::ConstructSDandField() 
+  The magnetic field is defined in the F01DetectorConstruction::ConstructSDandField()
   method in the F01DetectorConstruction class using the G4FieldBuilder class.
 
   The interactive commands, under the /field directory, are created with
@@ -269,3 +269,8 @@ killing loopers will be shared by all particle types in this case.
 Idle> /run/beamOn 1
 ....
 ```
+
+Additional batch macros:
+
+- `boris.in`: Exercise electron transport at energies from 50 to 500 MeV, change the
+  magnetic field, and test absorber, world and primary-vertex settings.

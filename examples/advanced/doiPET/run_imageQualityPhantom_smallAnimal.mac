@@ -26,8 +26,8 @@
 /gps/pos/type Volume
 /gps/pos/shape Cylinder
 /gps/pos/centre 7 0 -15 mm
-/gps/pos/radius 0.5 mm 
-/gps/pos/halfz 10 mm 
+/gps/pos/radius 0.5 mm
+/gps/pos/halfz 10 mm
 /gps/ang/type iso
 
 
@@ -37,8 +37,8 @@
 /gps/energy 0 keV
 /gps/pos/type Volume
 /gps/pos/shape Cylinder
-/gps/pos/centre 2.16312 6.6574 -15 mm 
-/gps/pos/radius 1 mm 
+/gps/pos/centre 2.16312 6.6574 -15 mm
+/gps/pos/radius 1 mm
 /gps/pos/halfz 10 mm
 /gps/ang/type iso
 
@@ -49,51 +49,48 @@
 /gps/energy 0 keV
 /gps/pos/type Volume
 /gps/pos/shape Cylinder
-/gps/pos/centre -5.66312 4.1145 -15 mm 
-/gps/pos/radius 1.5 mm 
+/gps/pos/centre -5.66312 4.1145 -15 mm
+/gps/pos/radius 1.5 mm
 /gps/pos/halfz 10 mm
 /gps/ang/type iso
 
 
-#hotsphere4, diameter = 4 mm 
+#hotsphere4, diameter = 4 mm
 /gps/source/add 16
 /gps/ion 9 18 0 0 # F-18
 /gps/energy 0 keV
 /gps/pos/type Volume
 /gps/pos/shape Cylinder
-/gps/pos/radius 2 mm 
+/gps/pos/radius 2 mm
 /gps/pos/halfz 10 mm
-/gps/pos/centre -5.66312 -4.1145 -15 mm 
+/gps/pos/centre -5.66312 -4.1145 -15 mm
 /gps/ang/type iso
 
-#hotsphere4, diameter = 5 mm 
+#hotsphere4, diameter = 5 mm
 /gps/source/add 25
 /gps/ion 9 18 0 0 # F-18
 /gps/energy 0 keV
 /gps/pos/type Volume
-/gps/pos/centre 2.16312 -6.6574 -15 mm 
+/gps/pos/centre 2.16312 -6.6574 -15 mm
 /gps/pos/shape Cylinder
-/gps/pos/radius 2.5 mm 
+/gps/pos/radius 2.5 mm
 /gps/pos/halfz 10 mm
 /gps/ang/type iso
 
-#hotsphere4, diameter = 30 mm 
+#hotsphere4, diameter = 30 mm
 /gps/source/add 1350
 /gps/ion 9 18 0 0 # F-18
 /gps/energy 0 keV
 /gps/pos/type Volume
-/gps/pos/centre 0 0 10 mm 
+/gps/pos/centre 0 0 10 mm
 /gps/pos/shape Cylinder
-/gps/pos/radius 15 mm 
+/gps/pos/radius 15 mm
 /gps/pos/halfz 15 mm
 /gps/ang/type iso
 
 
 
 
-#/random/setSeeds  1 2 
+#/random/setSeeds  1 2
 
 /run/beamOn 800000000 #15 minuts scan
-
-
-

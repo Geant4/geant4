@@ -77,7 +77,8 @@ Par04SensitiveDetector::~Par04SensitiveDetector() = default;
 void Par04SensitiveDetector::Initialize(G4HCofThisEvent* aHCE)
 {
   fHitsCollection = new Par04HitsCollection(SensitiveDetectorName, collectionName[0]);
-  if (fHitCollectionID < 0) {
+  if (fHitCollectionID < 0)
+  {
     fHitCollectionID = G4SDManager::GetSDMpointer()->GetCollectionID(fHitsCollection);
   }
   aHCE->AddHitsCollection(fHitCollectionID, fHitsCollection);
@@ -132,7 +133,8 @@ G4bool Par04SensitiveDetector::ProcessHits(const G4FastHit* aHit, const G4FastTr
 
   // Fill time information from G4FastTrack
   // If it's already filled, choose hit with earliest global time
-  if (hit->GetTime() == -1 || hit->GetTime() > aTrack->GetPrimaryTrack()->GetGlobalTime()) {
+  if (hit->GetTime() == -1 || hit->GetTime() > aTrack->GetPrimaryTrack()->GetGlobalTime())
+  {
     hit->SetTime(aTrack->GetPrimaryTrack()->GetGlobalTime());
   }
 
@@ -147,7 +149,8 @@ G4bool Par04SensitiveDetector::ProcessHits(const G4FastHit* aHit, const G4FastTr
 
 Par04Hit* Par04SensitiveDetector::RetrieveAndSetupHit(G4ThreeVector aGlobalPosition)
 {
-  if (fEntrancePosition.x() == -1) {
+  if (fEntrancePosition.x() == -1)
+  {
     auto info = dynamic_cast<Par04EventInformation*>(
       G4EventManager::GetEventManager()->GetConstCurrentEvent()->GetUserInformation());
     if (info == nullptr) return nullptr;
@@ -175,12 +178,14 @@ Par04Hit* Par04SensitiveDetector::RetrieveAndSetupHit(G4ThreeVector aGlobalPosit
   std::size_t hitID =
     fMeshNbOfCells.x() * fMeshNbOfCells.z() * phiNo + fMeshNbOfCells.z() * rhoNo + zNo;
 
-  if (zNo >= fMeshNbOfCells.z() || rhoNo >= fMeshNbOfCells.x() || zNo < 0) {
+  if (zNo >= fMeshNbOfCells.z() || rhoNo >= fMeshNbOfCells.x() || zNo < 0)
+  {
     return nullptr;
   }
 
   auto hit = fHitsMap[hitID].get();
-  if (hit == nullptr) {
+  if (hit == nullptr)
+  {
     fHitsMap[hitID] = std::unique_ptr<Par04Hit>(new Par04Hit());
     hit = fHitsMap[hitID].get();
     hit->SetPhiId(phiNo);
@@ -197,7 +202,8 @@ Par04Hit* Par04SensitiveDetector::RetrieveAndSetupHit(G4ThreeVector aGlobalPosit
 
 void Par04SensitiveDetector::EndOfEvent(G4HCofThisEvent*)
 {
-  for (const auto& hits : fHitsMap) {
+  for (const auto& hits : fHitsMap)
+  {
     fHitsCollection->insert(new Par04Hit(*hits.second.get()));
   }
   fHitsMap.clear();

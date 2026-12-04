@@ -37,8 +37,8 @@
 //
 //
 
-#ifndef G4LDMBremModel_h
-#define G4LDMBremModel_h 1
+#ifndef G4LDMBREMMODEL_H
+#define G4LDMBREMMODEL_H
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 

@@ -35,7 +35,7 @@
 #include "G4TRNtupleManager.hh"
 #include "globals.hh"
 
-#include "tools/rcsv_ntuple"
+#include "tools/rcsv_ntuple.hh"
 
 #include <string_view>
 #include <utility>

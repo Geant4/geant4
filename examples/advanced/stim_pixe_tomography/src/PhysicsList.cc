@@ -30,6 +30,9 @@
 
 #include "PhysicsList.hh"
 
+#include "PhysListEmStandard.hh"
+#include "PhysicsListMessenger.hh"
+
 #include "G4DecayPhysics.hh"
 #include "G4EmLivermorePhysics.hh"
 #include "G4EmLowEPPhysics.hh"
@@ -51,9 +54,6 @@
 #include "G4ProcessManager.hh"
 #include "G4StepLimiter.hh"
 #include "G4SystemOfUnits.hh"
-
-#include "PhysListEmStandard.hh"
-#include "PhysicsListMessenger.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -86,7 +86,8 @@ PhysicsList::~PhysicsList()
   delete fMessenger;
   delete fEmPhysics;
   delete fDecayPhysics;
-  for (size_t i = 0; i < fHadronPhysics.size(); i++) {
+  for (size_t i = 0; i < fHadronPhysics.size(); i++)
+  {
     delete fHadronPhysics[i];
   }
 }
@@ -115,7 +116,8 @@ void PhysicsList::ConstructProcess()
   fDecayPhysics->ConstructProcess();
 
   // hadronic physics
-  for (size_t i = 0; i < fHadronPhysics.size(); i++) {
+  for (size_t i = 0; i < fHadronPhysics.size(); i++)
+  {
     fHadronPhysics[i]->ConstructProcess();
   }
 
@@ -134,11 +136,13 @@ void PhysicsList::AddStepMax()
 
   particleIterator->reset();
 
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
-    if (fStepMaxProcess->IsApplicable(*particle)) {
+    if (fStepMaxProcess->IsApplicable(*particle))
+    {
       pmanager->AddDiscreteProcess(fStepMaxProcess);
     }
   }
@@ -148,93 +152,112 @@ void PhysicsList::AddStepMax()
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel > -1) {
+  if (verboseLevel > -1)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
 
   if (name == fEmName) return;
 
-  if (name == "local") {
+  if (name == "local")
+  {
     fEmName = name;
     delete fEmPhysics;
     fEmPhysics = new PhysListEmStandard(name);
   }
-  else if (name == "emstandard_opt0") {
+  else if (name == "emstandard_opt0")
+  {
     fEmName = name;
     delete fEmPhysics;
     fEmPhysics = new G4EmStandardPhysics();
   }
-  else if (name == "emstandard_opt1") {
+  else if (name == "emstandard_opt1")
+  {
     fEmName = name;
     delete fEmPhysics;
     fEmPhysics = new G4EmStandardPhysics_option1();
   }
-  else if (name == "emstandard_opt2") {
+  else if (name == "emstandard_opt2")
+  {
     fEmName = name;
     delete fEmPhysics;
     fEmPhysics = new G4EmStandardPhysics_option2();
   }
-  else if (name == "emstandard_opt3") {
+  else if (name == "emstandard_opt3")
+  {
     fEmName = name;
     delete fEmPhysics;
     fEmPhysics = new G4EmStandardPhysics_option3();
   }
-  else if (name == "emstandard_opt4") {
+  else if (name == "emstandard_opt4")
+  {
     fEmName = name;
     delete fEmPhysics;
     fEmPhysics = new G4EmStandardPhysics_option4();
   }
-  else if (name == "emstandardSS") {
+  else if (name == "emstandardSS")
+  {
     fEmName = name;
     delete fEmPhysics;
     fEmPhysics = new G4EmStandardPhysicsSS();
   }
-  else if (name == "emstandardWVI") {
+  else if (name == "emstandardWVI")
+  {
     fEmName = name;
     delete fEmPhysics;
     fEmPhysics = new G4EmStandardPhysicsWVI();
   }
-  else if (name == "emstandardGS") {
+  else if (name == "emstandardGS")
+  {
     fEmName = name;
     delete fEmPhysics;
     fEmPhysics = new G4EmStandardPhysicsGS(verboseLevel);
   }
-  else if (name == "empenelope") {
+  else if (name == "empenelope")
+  {
     fEmName = name;
     delete fEmPhysics;
     fEmPhysics = new G4EmPenelopePhysics();
   }
-  else if (name == "emlowenergy") {
+  else if (name == "emlowenergy")
+  {
     fEmName = name;
     delete fEmPhysics;
     fEmPhysics = new G4EmLowEPPhysics();
   }
-  else if (name == "emlivermore") {
+  else if (name == "emlivermore")
+  {
     fEmName = name;
     delete fEmPhysics;
     fEmPhysics = new G4EmLivermorePhysics();
   }
-  else if (name == "elastic" && !fHelIsRegisted) {
+  else if (name == "elastic" && !fHelIsRegisted)
+  {
     fHadronPhysics.push_back(new G4HadronElasticPhysics(verboseLevel));
     fHelIsRegisted = true;
   }
-  else if (name == "DElastic" && !fHelIsRegisted) {
+  else if (name == "DElastic" && !fHelIsRegisted)
+  {
     fHadronPhysics.push_back(new G4HadronDElasticPhysics(verboseLevel));
     fHelIsRegisted = true;
   }
-  else if (name == "HElastic" && !fHelIsRegisted) {
+  else if (name == "HElastic" && !fHelIsRegisted)
+  {
     fHadronPhysics.push_back(new G4HadronHElasticPhysics(verboseLevel));
     fHelIsRegisted = true;
   }
-  else if (name == "binary" && !fBicIsRegisted) {
+  else if (name == "binary" && !fBicIsRegisted)
+  {
     fHadronPhysics.push_back(new G4HadronInelasticQBBC(verboseLevel));
     fBicIsRegisted = true;
   }
-  else if (name == "binary_ion" && !fBiciIsRegisted) {
+  else if (name == "binary_ion" && !fBiciIsRegisted)
+  {
     fHadronPhysics.push_back(new G4IonPhysics(verboseLevel));
     fBiciIsRegisted = true;
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
            << " is not defined" << G4endl;
   }

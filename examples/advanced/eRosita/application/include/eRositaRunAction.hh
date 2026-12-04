@@ -24,26 +24,27 @@
 // ********************************************************************
 //
 
-#ifndef eRositaRunAction_h
-#define eRositaRunAction_h 1
+#ifndef EROSITARUNACTION_H
+#define EROSITARUNACTION_H
 
-#include "globals.hh"
 #include "G4Timer.hh"
 #include "G4UserRunAction.hh"
+#include "globals.hh"
 
 class G4Run;
 
-class eRositaRunAction : public G4UserRunAction {
-public:
+class eRositaRunAction : public G4UserRunAction
+{
+  public:
     explicit eRositaRunAction();
-    
+
     ~eRositaRunAction() override;
 
     void BeginOfRunAction(const G4Run* run) override;
-    
+
     void EndOfRunAction(const G4Run* run) override;
 
-private:
+  private:
     G4Timer timerRun;
 };
 #endif

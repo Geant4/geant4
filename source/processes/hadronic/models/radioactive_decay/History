@@ -6,6 +6,34 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-16 Gabriele Cosmo (radioactive_decay-V11-04-03)
+- Delete process-owned G4RadioactivityTable objects in G4RadioactiveDecay
+  destruction and before SetDecayBias() replaces the observation windows,
+  fixing observed leak.
+
+## 2026-10-27 Gabriele Cosmo (radioactive_decay-V11-04-02)
+- G4VRadioactiveDecay: exclude negative-Q transitions when loading decay tables,
+  before constructing channels or normalising branching ratios. Negative-Q alpha
+  transitions cause a square root of a negative value in G4AlphaDecay::DecayIt(),
+  consistent with the FPE reported in sequential test15 on AlmaLinux 10 with
+  GCC 14. Apply the check to all implemented spontaneous modes: beta decay,
+  electron capture, alpha/proton/neutron/triton emission and spontaneous fission.
+  Issue a JustWarning for each discarded transition, identifying the mode,
+  parent, daughter excitation and negative Q value. Preserve the total branching
+  ratio of each mode over its remaining valid branches. If a positive-probability
+  mode loses all usable branches, report a fatal data error and require corrected
+  data before caching or using the scheme, including sole-mode schemes. This
+  avoids silently killing the parent or assigning the missing probability to
+  other modes, and keeps analog yields, biased weights and chain rates consistent.
+  Added regression coverage for rejection, mode normalisation and zero Q values
+  across all eleven implemented modes.
+- Assisted by Codex GPT-6.1 Sol.
+
+## 2026-08-04 Laurent Desorgher, Dmitri Konstantinov (radioactive_decay-V11-04-01)
+- G4BetaMinusDecay, G4BetaPlusDecay: fixed low-energy step artifacts at Q/100
+  boundaries, a regression from radioactive_decay-V11-01-04, by including the
+  non-zero lower-endpoint density when constructing the CDF.
+
 ## 2026-05-04 Gabriele Cosmo (radioactive_decay-V11-04-00)
 - In G4VRadioactiveDecay, fixed MT data race in GetDecayTable(), adding a mutex.
   Removed mutex from LoadDecayTable(), only called from GetDecayTable() and
@@ -48,8 +76,8 @@ It must **not** be used as a substitute for writing good git commit messages!
   of class constructor, the threshold for the time beyond which radioactive
   decays are ignored. This is meant for custom physics lists.
   Moreover, the constructor of these classes have been modified to offer
-  also a C++ interface - via the singleton G4HadronicParameters - to set 
-  the same time threshold for radioactive decays. This is meant for 
+  also a C++ interface - via the singleton G4HadronicParameters - to set
+  the same time threshold for radioactive decays. This is meant for
   reference physics lists.
   Note that, in the unlikely and weird scenario that two time thresholds
   are specified - one via G4HadronicParameters, and one via the constructor
@@ -83,9 +111,9 @@ It must **not** be used as a substitute for writing good git commit messages!
     after the check if the table is already downloaded, added explicit
     unlock in this method; removed counter of instances of the class;
     all virtual methods maked override and implementations are moved to
-    the source; DecayIt(..) method is declaired virtual, removed unused 
+    the source; DecayIt(..) method is declaired virtual, removed unused
     methods; use reference instead of values in method signatures for
-    complex objects; added G4ITDecay object local for each thread to perform 
+    complex objects; added G4ITDecay object local for each thread to perform
     sampling of radioactive decays with a possibility to sample correlated
     gamma emission
 - G4Radioactivation - all virtual methods marked as
@@ -110,13 +138,13 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2023-03-24 Dennis Wright (radioactive_decay-V11-01-01)
 - Fix coverity bug 104867: uninitialized integers in G4BetaSpectrumSampler.cc
   Do initialization in ctor.
-  
+
 ## 2023-03-24 Dennis Wright (radioactive_decay-V11-01-00)
 - Fix of bug #2367: stairstep beta decay spectrum
   Create new class G4BetaSpectrumSampler to sample a sloped distribution
   instead of a flat one. Add this to sources.cmake.
   Change G4BetaMinusDecay and G4BetaPlusDecay to use the above sampler.
-  Add protection against very large arguments in std::exp within 
+  Add protection against very large arguments in std::exp within
     G4BetaDecayCorrections::ModSquared
 
 ## 2022-11-26 Gabriele Cosmo (radioactive_decay-V11-00-10)
@@ -126,19 +154,19 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4RadioactiveDecay - added printout of the flag of atomic relaxation
 
 ## 2022-11-03 Vladimir Ivanchenko (radioactive_decay-V11-00-08)
-- G4ECDecay, G4ITDecay - extended upper limit of atomic de-excitation 
+- G4ECDecay, G4ITDecay - extended upper limit of atomic de-excitation
   from Z=100 to Z=104 by R. Chakma
 
 ## 2022-10-20 Dennis Wright (radioactive_decay-V11-00-07)
-- G4RadioactiveDecay - remove SetICM() method.  Has been deprecated 
-  for some time and is no longer used.  ICM now set exclusively in 
+- G4RadioactiveDecay - remove SetICM() method.  Has been deprecated
+  for some time and is no longer used.  ICM now set exclusively in
   G4PhotonEvaporation.
 - G4RadioactiveDecayMessenger - remove icmCmd corresponding to SetICM
-  above 
+  above
 
 ## 2022-10-13 Dennis Wright (radioactive_decay-V11-00-06)
-- G4ECDecay - remove negative neutrino energy warning but keep 
-  protection against negative values. Negative values are due to 
+- G4ECDecay - remove negative neutrino energy warning but keep
+  protection against negative values. Negative values are due to
   negative Q values from ENSDF for only four nuclides.
 
 ## 2022-10-05 Vladimir Ivanchenko (radioactive_decay-V11-00-05)
@@ -154,7 +182,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2022-04-08 Alberto Ribon (radioactive_decay-V11-00-02)
 - G4RadioactiveDecay : fixed memory leak (due to decay products
-  that were not deleted) in the case of a radioactive decay 
+  that were not deleted) in the case of a radioactive decay
   happening later than the time threshold.
 
 ## 2022-04-04 Michel Maire (radioactive_decay-V11-00-01)
@@ -183,7 +211,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 7 October 2021 Dennis Wright radioactive_decay-V10-07-11
 --------------------------------------------------------
-- remove obsolete classes G4RadioactiveDecayBase and 
+- remove obsolete classes G4RadioactiveDecayBase and
   G4RadioactiveDecayBaseMessenger
 
 1 October 2021 Ben Morgan radioactive_decay-V10-07-10
@@ -195,9 +223,9 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Next to last step in RadioactiveDecay code migration
    create G4RadioactiveDecay.hh, .cc, G4RadioactiveDecayMessenger.hh, .cc
    to eventually replace G4RadioactiveDecayBase.hh, .cc,
-   G4RadioactiveDecayBaseMessenger.hh, .cc 
+   G4RadioactiveDecayBaseMessenger.hh, .cc
    Code in new files is identical except for class name changes
-  
+
    G4Radioactivation.hh, .cc: replace base class G4RadioactiveDecayBase
    with G4RadioactiveDecay
 
@@ -212,7 +240,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 -----------------------------------------------------
 - remove G4RadioactiveDecay.hh, .cc
 - remove G4RadioactiveDecaymessenger.hh, .cc
-- source.cmake: remove above filenames from list 
+- source.cmake: remove above filenames from list
 - G4ITDecay.cc: remove #include G4RadioactiveDecay.hh
 
 16 April 2021 Ben Morgan radioactive_decay-V10-07-06

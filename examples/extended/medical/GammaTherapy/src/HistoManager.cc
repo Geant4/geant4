@@ -119,20 +119,23 @@ void HistoManager::Update(DetectorConstruction* det, bool bForceActivation)
 {
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
-  if (bForceActivation) {
+  if (bForceActivation)
+  {
     for (int i = 0; i < (int)fHisto.size(); i++)
       analysisManager->SetH1Activation(fHisto[i], true);
     analysisManager->SetActivation(true);
   }
 
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     // Check nBinsR / fAbsorberR histograms
     if (det->GetNumberDivR() != fNBinsR || std::fabs(det->GetAbsorberR() - fAbsorberR) > 0.01 * mm)
     {
       fNBinsR = det->GetNumberDivR();
       fAbsorberR = det->GetAbsorberR();
       std::vector<G4int> histoId{0, 1, 2, 9};
-      for (auto v : histoId) {
+      for (auto v : histoId)
+      {
         analysisManager->SetH1(fHisto[v], fNBinsR, 0., fAbsorberR / mm);
       }
     }
@@ -143,17 +146,20 @@ void HistoManager::Update(DetectorConstruction* det, bool bForceActivation)
       fNBinsZ = det->GetNumberDivZ();
       fAbsorberZ = det->GetAbsorberZ();
       std::vector<G4int> histoId{3, 4};
-      for (auto v : histoId) {
+      for (auto v : histoId)
+      {
         analysisManager->SetH1(fHisto[v], fNBinsZ, 0., fAbsorberZ / mm);
       }
     }
 
     // Check nBinsE / fAbsorberE histograms
-    if (det->GetNumberDivE() != fNBinsE || std::fabs(det->GetMaxEnergy() - fMaxEnergy) > 0.01) {
+    if (det->GetNumberDivE() != fNBinsE || std::fabs(det->GetMaxEnergy() - fMaxEnergy) > 0.01)
+    {
       fNBinsE = det->GetNumberDivE();
       fMaxEnergy = det->GetMaxEnergy();
       std::vector<G4int> histoId{5, 6, 7, 8};
-      for (auto v : histoId) {
+      for (auto v : histoId)
+      {
         analysisManager->SetH1(fHisto[v], fNBinsE, 0., fMaxEnergy / MeV);
       }
     }
@@ -166,7 +172,8 @@ void HistoManager::DumpHistoParameters()
 {
   if (!G4AnalysisManager::Instance()->IsActive()) return;
 
-  for (int i = 0; i < (int)fHisto.size(); i++) {
+  for (int i = 0; i < (int)fHisto.size(); i++)
+  {
     G4int histoId = fHisto[i];
     G4String title = G4AnalysisManager::Instance()->GetH1Title(histoId);
     G4int nbins = G4AnalysisManager::Instance()->GetH1Nbins(histoId);

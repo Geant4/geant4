@@ -47,6 +47,8 @@ G4LocalThreadCoutMessenger::G4LocalThreadCoutMessenger()
 
   coutFileNameCmd = new G4UIcommand("/control/cout/setCoutFile", this);
   coutFileNameCmd->SetGuidance("Send G4cout stream to a file dedicated to a thread. ");
+  coutFileNameCmd->SetGuidance("In sequential mode, use the file name as given.");
+  coutFileNameCmd->SetGuidance("This command does not change the G4cerr destination.");
   coutFileNameCmd->SetGuidance("To have a display output, use special keyword \"**Screen**\".");
   coutFileNameCmd->SetGuidance("If append flag is true output is appended to file,");
   coutFileNameCmd->SetGuidance("otherwise file output is overwritten.");
@@ -60,6 +62,8 @@ G4LocalThreadCoutMessenger::G4LocalThreadCoutMessenger()
 
   cerrFileNameCmd = new G4UIcommand("/control/cout/setCerrFile", this);
   cerrFileNameCmd->SetGuidance("Send G4cerr stream to a file dedicated to a thread. ");
+  cerrFileNameCmd->SetGuidance("In sequential mode, use the file name as given.");
+  cerrFileNameCmd->SetGuidance("This command does not change the G4cout destination.");
   cerrFileNameCmd->SetGuidance("To have a display output, use special keyword \"**Screen**\".");
   cerrFileNameCmd->SetGuidance("If append flag is true output is appended to file,");
   cerrFileNameCmd->SetGuidance("otherwise file output is overwritten.");

@@ -41,8 +41,8 @@
 // + Université Laval, Québec (QC) Canada
 //*******************************************************
 
-#ifndef DicomEventAction_h
-#define DicomEventAction_h 1
+#ifndef DICOMEVENTACTION_H
+#define DICOMEVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"

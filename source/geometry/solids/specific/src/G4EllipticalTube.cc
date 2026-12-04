@@ -31,7 +31,7 @@
 
 #include "G4EllipticalTube.hh"
 
-#if !(defined(G4GEOM_USE_UELLIPTICALTUBE) && defined(G4GEOM_USE_SYS_USOLIDS))
+#if !defined(G4GEOM_USE_UELLIPTICALTUBE)
 
 #  include "G4AffineTransform.hh"
 #  include "G4AutoLock.hh"
@@ -44,7 +44,6 @@
 
 namespace
 {
-G4Mutex polyhedronMutex = G4MUTEX_INITIALIZER;
 G4Mutex eltubeMutex = G4MUTEX_INITIALIZER;
 }  // namespace
 
@@ -373,15 +372,13 @@ G4double G4EllipticalTube::DistanceToIn(const G4ThreeVector& p, const G4ThreeVec
   G4double safey = std::abs(pcur.y()) - fDy;
   G4double safez = std::abs(pcur.z()) - fDz;
 
-  if (safez >= -halfTolerance && pcur.z() * v.z() >= 0.)
+  // Evaluate the rejection tests together to avoid short-circuit branches.
+  if ((G4int)(safez >= -halfTolerance) & (G4int)(pcur.z() * v.z() >= 0.))
   {
     return kInfinity;
   }
-  if (safey >= -halfTolerance && pcur.y() * v.y() >= 0.)
-  {
-    return kInfinity;
-  }
-  if (safex >= -halfTolerance && pcur.x() * v.x() >= 0.)
+  if (((G4int)(safey >= -halfTolerance) & (G4int)(pcur.y() * v.y() >= 0.))
+      | ((G4int)(safex >= -halfTolerance) & (G4int)(pcur.x() * v.x() >= 0.)))
   {
     return kInfinity;
   }
@@ -406,6 +403,13 @@ G4double G4EllipticalTube::DistanceToIn(const G4ThreeVector& p, const G4ThreeVec
   G4double vy = v.y() * fSy;
   G4double vz = v.z();
 
+  // Find intersection with Z planes
+  //
+  G4double invz = (vz == 0) ? DBL_MAX : -1. / vz;
+  G4double dz = std::copysign(fDz, invz);
+  G4double tzmin = (pz - dz) * invz;
+  G4double tzmax = (pz + dz) * invz;
+
   // Set coefficients of quadratic equation: A t^2 + 2B t + C = 0
   //
   G4double rr = px * px + py * py;
@@ -417,18 +421,11 @@ G4double G4EllipticalTube::DistanceToIn(const G4ThreeVector& p, const G4ThreeVec
   // Check if point is flying away relative to lateral surface
   //
   G4double distR = fQ1 * rr - fQ2;
-  G4bool parallelToZ = (A < DBL_EPSILON || std::abs(vz) >= 1.);
-  if (distR >= -halfTolerance && (B >= 0. || parallelToZ))
+  G4bool parallelToZ = (A == 0.);
+  if ((G4int)(distR >= -halfTolerance) & ((G4int)(B >= 0.) | (G4int)parallelToZ))
   {
     return kInfinity;
   }
-
-  // Find intersection with Z planes
-  //
-  G4double invz = (vz == 0) ? DBL_MAX : -1. / vz;
-  G4double dz = std::copysign(fDz, invz);
-  G4double tzmin = (pz - dz) * invz;
-  G4double tzmax = (pz + dz) * invz;
 
   // Solve qudratic equation. There are two cases special where D <= 0:
   //   1) trajectory parallel to Z axis (A = 0, B = 0, C - any, D = 0)
@@ -529,7 +526,8 @@ G4double G4EllipticalTube::DistanceToOut(const G4ThreeVector& p, const G4ThreeVe
     if (calcNorm)
     {
       *validNorm = true;
-      *n = G4ThreeVector(px * fDDy, py * fDDx, 0.).unit();
+      // Use the original ellipse coordinates, not the scaled cylinder.
+      *n = G4ThreeVector(p.x() * fDDy, p.y() * fDDx, 0.).unit();
     }
     return 0.;
   }
@@ -567,7 +565,7 @@ G4double G4EllipticalTube::DistanceToOut(const G4ThreeVector& p, const G4ThreeVe
   //   1) trajectory parallel to Z axis (A = 0, B = 0, C - any, D = 0)
   //   2) touch (D = 0) or no intersection (D < 0) with lateral surface
   //
-  G4bool parallelToZ = (A < DBL_EPSILON || std::abs(vz) >= 1.);
+  G4bool parallelToZ = (A == 0.);
   if (parallelToZ)  // 1)
   {
     if (calcNorm)
@@ -582,7 +580,7 @@ G4double G4EllipticalTube::DistanceToOut(const G4ThreeVector& p, const G4ThreeVe
     if (calcNorm)
     {
       *validNorm = true;
-      *n = G4ThreeVector(px * fDDy, py * fDDx, 0.).unit();
+      *n = G4ThreeVector(p.x() * fDDy, p.y() * fDDx, 0.).unit();
     }
     return 0.;
   }
@@ -799,15 +797,14 @@ G4Polyhedron* G4EllipticalTube::CreatePolyhedron() const
 
 G4Polyhedron* G4EllipticalTube::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if (fpPolyhedron == nullptr || fRebuildPolyhedron
       || fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
            != fpPolyhedron->GetNumberOfRotationSteps())
   {
-    G4AutoLock l(&polyhedronMutex);
     delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
-    l.unlock();
   }
   return fpPolyhedron;
 }
@@ -830,4 +827,4 @@ G4VisExtent G4EllipticalTube::GetExtent() const
   return {-fDx, fDx, -fDy, fDy, -fDz, fDz};
 }
 
-#endif  // !defined(G4GEOM_USE_UELLIPTICALTUBE) || !defined(G4GEOM_USE_SYS_USOLIDS)
+#endif  // !defined(G4GEOM_USE_UELLIPTICALTUBE)

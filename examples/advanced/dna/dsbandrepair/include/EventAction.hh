@@ -35,7 +35,7 @@
 
 class EventAction : public G4UserEventAction
 {
-public:
+  public:
     EventAction() = default;
     ~EventAction() override = default;
 
@@ -43,12 +43,12 @@ public:
 
     void BeginOfEventAction(const G4Event* anEvent) override;
     void EndOfEventAction(const G4Event* anEvent) override;
-    void AddEdep(G4double e){fEdep=fEdep+e;};
+    void AddEdep(G4double e) { fEdep = fEdep + e; };
 
-private:
+  private:
     G4double fEdep{0.};
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#endif // EVENTACTION_HH
+#endif  // EVENTACTION_HH

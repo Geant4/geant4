@@ -29,7 +29,7 @@ library build to generate script.
 
 
 2nd December 2010 Ben Morgan
-- Geant4ConfigureConfigScript.cmake - New script file to create a 
+- Geant4ConfigureConfigScript.cmake - New script file to create a
 'geant4-config' script for providing compiler and library flags and paths.
 
 1st December 2010 Ben Morgan
@@ -58,10 +58,10 @@ for easy adding of compile definitions to one or more source files.
 
 
 30th September 2010 Ben Morgan
-- Geant4MacroLibraryTargets.cmake - Used new variable name for global sources 
+- Geant4MacroLibraryTargets.cmake - Used new variable name for global sources
 and headers to prevent duplication of source names in global target.
 
-- FindXercesC.cmake - Fixed case of NAME argument to 
+- FindXercesC.cmake - Fixed case of NAME argument to
 FindPackagHandleStandardArgs.
 
 
@@ -73,4 +73,3 @@ allowed global library macro to take one component for mixed libraries.
 
 21st September 2010 Ben Morgan
 - Initial copy of cmake module files into ref-07 tag.
-

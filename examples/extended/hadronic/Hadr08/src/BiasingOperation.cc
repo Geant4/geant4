@@ -129,31 +129,36 @@ G4VParticleChange* BiasingOperation::ApplyFinalStateBiasing(const G4BiasingProce
                                                             const G4Track* track,
                                                             const G4Step* step, G4bool&)
 {
-  if (track->GetParticleDefinition() == G4Proton::Definition()) {
+  if (track->GetParticleDefinition() == G4Proton::Definition())
+  {
     auto particle = track->GetDynamicParticle();
     auto material = track->GetMaterial();
     fProtonInelasticProcess->GetCrossSectionDataStore()->ComputeCrossSection(particle, material);
     return fProtonInelasticProcess->PostStepDoIt(*track, *step);
   }
-  else if (track->GetParticleDefinition() == G4Neutron::Definition()) {
+  else if (track->GetParticleDefinition() == G4Neutron::Definition())
+  {
     auto particle = track->GetDynamicParticle();
     auto material = track->GetMaterial();
     fNeutronInelasticProcess->GetCrossSectionDataStore()->ComputeCrossSection(particle, material);
     return fNeutronInelasticProcess->PostStepDoIt(*track, *step);
   }
-  else if (track->GetParticleDefinition() == G4PionPlus::Definition()) {
+  else if (track->GetParticleDefinition() == G4PionPlus::Definition())
+  {
     auto particle = track->GetDynamicParticle();
     auto material = track->GetMaterial();
     fPionPlusInelasticProcess->GetCrossSectionDataStore()->ComputeCrossSection(particle, material);
     return fPionPlusInelasticProcess->PostStepDoIt(*track, *step);
   }
-  else if (track->GetParticleDefinition() == G4PionMinus::Definition()) {
+  else if (track->GetParticleDefinition() == G4PionMinus::Definition())
+  {
     auto particle = track->GetDynamicParticle();
     auto material = track->GetMaterial();
     fPionMinusInelasticProcess->GetCrossSectionDataStore()->ComputeCrossSection(particle, material);
     return fPionMinusInelasticProcess->PostStepDoIt(*track, *step);
   }
-  else {
+  else
+  {
     G4cerr << "ERROR in BiasingOperation::ApplyFinalStateBiasing : unexpected particle = "
            << track->GetParticleDefinition()->GetParticleName() << G4endl;
     return 0;

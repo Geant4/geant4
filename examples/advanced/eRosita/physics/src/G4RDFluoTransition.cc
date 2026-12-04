@@ -29,29 +29,26 @@
 //
 // History:
 // -----------
-// 16 Sept 2001  EG  Modified according to a design iteration in the 
+// 16 Sept 2001  EG  Modified according to a design iteration in the
 //                   LowEnergy category
 //
 // -------------------------------------------------------------------
 
 #include "G4RDFluoTransition.hh"
 
-G4RDFluoTransition::G4RDFluoTransition(G4int finalShell,
-				       const std::vector<G4int>& ids,
-				       const G4DataVector& energies,
-				       const G4DataVector& prob)
-  :finalShellId(finalShell),
-   originatingShellIds(ids),
-   transitionEnergies(energies),
-   transitionProbabilities(prob)
-{ }
+G4RDFluoTransition::G4RDFluoTransition(G4int finalShell, const std::vector<G4int>& ids,
+                                       const G4DataVector& energies, const G4DataVector& prob)
+  : finalShellId(finalShell),
+    originatingShellIds(ids),
+    transitionEnergies(energies),
+    transitionProbabilities(prob)
+{}
 
-G4RDFluoTransition::~G4RDFluoTransition()
-{ }
+G4RDFluoTransition::~G4RDFluoTransition() {}
 
 const std::vector<G4int>& G4RDFluoTransition::OriginatingShellIds() const
 {
-  return  originatingShellIds;
+  return originatingShellIds;
 }
 
 const G4DataVector& G4RDFluoTransition::TransitionEnergies() const
@@ -65,7 +62,7 @@ const G4DataVector& G4RDFluoTransition::TransitionProbabilities() const
 }
 
 G4int G4RDFluoTransition::FinalShellId() const
-{ 
+{
   return finalShellId;
 }
 
@@ -75,10 +72,9 @@ G4int G4RDFluoTransition::OriginatingShellId(G4int index) const
 }
 G4double G4RDFluoTransition::TransitionEnergy(G4int index) const
 {
-  return  transitionEnergies[index];
+  return transitionEnergies[index];
 }
 G4double G4RDFluoTransition::TransitionProbability(G4int index) const
 {
-  return  transitionProbabilities[index];
+  return transitionProbabilities[index];
 }
-

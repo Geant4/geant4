@@ -26,8 +26,8 @@
 /// \file SAXSRunActionMessenger.hh
 /// \brief Definition of the SAXSRunActionMessenger class
 
-#ifndef SAXSRunActionMessenger_h
-#define SAXSRunActionMessenger_h 1
+#ifndef SAXSRUNACTIONMESSENGER_H
+#define SAXSRUNACTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

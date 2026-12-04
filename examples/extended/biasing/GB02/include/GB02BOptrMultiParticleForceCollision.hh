@@ -26,8 +26,8 @@
 /// \file GB02BOptrMultiParticleForceCollision.hh
 /// \brief Definition of the GB02BOptrMultiParticleForceCollision class
 
-#ifndef GB02BOptrMultiParticleForceCollision_hh
-#define GB02BOptrMultiParticleForceCollision_hh 1
+#ifndef GB02BOPTRMULTIPARTICLEFORCECOLLISION_HH
+#define GB02BOPTRMULTIPARTICLEFORCECOLLISION_HH
 
 #include "G4VBiasingOperator.hh"
 class G4BOptrForceCollision;

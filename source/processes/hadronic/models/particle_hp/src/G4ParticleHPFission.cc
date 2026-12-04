@@ -169,7 +169,8 @@ void G4ParticleHPFission::BuildPhysicsTable(const G4ParticleDefinition&)
       if ((*(G4Element::GetElementTable()))[i]->GetZ() > 87)
       {  // TK modified for ENDF-VII
         ((*theFission)[i])->Init((*(G4Element::GetElementTable()))[i], dirName);
-        ((*theFission)[i])->Register(new G4ParticleHPFissionFS);
+        G4ParticleHPFissionFS prototype;
+        ((*theFission)[i])->Register(&prototype);
       }
     }
     hpmanager->RegisterFissionFinalStates(theFission);

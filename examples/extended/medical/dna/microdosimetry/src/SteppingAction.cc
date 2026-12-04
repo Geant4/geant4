@@ -85,6 +85,10 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   G4DNAGenericIonsManager* instance;
   instance = G4DNAGenericIonsManager::Instance();
+  // Look the ions up once: GetIon searches a map by name.
+  static const G4ParticleDefinition* hydrogenDef = instance->GetIon("hydrogen");
+  static const G4ParticleDefinition* alphaPlusDef = instance->GetIon("alpha+");
+  static const G4ParticleDefinition* heliumDef = instance->GetIon("helium");
 
   // Usage example
   /*
@@ -95,11 +99,11 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   G4ParticleDefinition* heliumDef = instance->GetIon("helium");
   */
 
-  if (partDef == instance->GetIon("hydrogen")) flagParticle = 3;
+  if (partDef == hydrogenDef) flagParticle = 3;
 
-  if (partDef == instance->GetIon("alpha+")) flagParticle = 5;
+  if (partDef == alphaPlusDef) flagParticle = 5;
 
-  if (partDef == instance->GetIon("helium")) flagParticle = 6;
+  if (partDef == heliumDef) flagParticle = 6;
 
   // Alternative method (based on string comparison)
 
@@ -130,7 +134,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   if (processName == "Capture") flagProcess = 1;
   // (no subType and procID exists at the moment for this process)
 
-  else if (flagParticle == 0) {
+  else if (flagParticle == 0)
+  {
     if (procID == 12)
       flagProcess = 81;
     else if (procID == 13)
@@ -141,7 +146,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
       flagProcess = 84;
   }
 
-  else if (flagParticle == 1) {
+  else if (flagParticle == 1)
+  {
     if (procID == 58)
       flagProcess = 10;
     else if (procID == 51)
@@ -162,7 +168,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
       flagProcess = 130;
   }
 
-  else if (flagParticle == 2) {
+  else if (flagParticle == 2)
+  {
     if (procID == 51)
       flagProcess = 21;
     else if (procID == 52)
@@ -181,7 +188,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
       flagProcess = 240;
   }
 
-  else if (flagParticle == 3) {
+  else if (flagParticle == 3)
+  {
     if (procID == 51)
       flagProcess = 31;
     else if (procID == 52)
@@ -192,7 +200,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
       flagProcess = 35;
   }
 
-  else if (flagParticle == 4) {
+  else if (flagParticle == 4)
+  {
     if (procID == 51)
       flagProcess = 41;
     else if (procID == 52)
@@ -211,7 +220,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
       flagProcess = 440;
   }
 
-  else if (flagParticle == 5) {
+  else if (flagParticle == 5)
+  {
     if (procID == 51)
       flagProcess = 51;
     else if (procID == 52)
@@ -232,7 +242,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
       flagProcess = 540;
   }
 
-  else if (flagParticle == 6) {
+  else if (flagParticle == 6)
+  {
     if (procID == 51)
       flagProcess = 61;
     else if (procID == 52)
@@ -295,7 +306,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   */
 
-  if (processName != "Transportation") {
+  if (processName != "Transportation")
+  {
     x = preStep->GetPosition().x() / nanometer;
     y = preStep->GetPosition().y() / nanometer;
     z = preStep->GetPosition().z() / nanometer;

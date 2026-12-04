@@ -194,7 +194,7 @@ Handle OpenGL-3.2:
 - gl2ps: gl2psPrintPostScriptPixmap(): pass greyscale, nbit in arguments to avoid a "Logically dead code" issue.
 - gl2ps: gl2psPDFgroupListInit(): have a gl2psPDFgroupObjectInit(&gro) to avoid an "Uninitialized pointer read" issue.
 - gl2ps: remove commented out code about a "class gl2ps" at end.
-- sg/text: corrections in update_sg() about "Copy-paste error". 
+- sg/text: corrections in update_sg() about "Copy-paste error".
 
 5.7.0: have a thread safe gl2ps.
 - gl2ps, gl2ps_def.h, sg/gl2ps_action: have a thread safe version of gl2ps-1.4.2.
@@ -1414,5 +1414,3 @@ Handle OpenGL-3.2:
      cd test/cpp
      ./build -clang
  - add this history file.
-
-

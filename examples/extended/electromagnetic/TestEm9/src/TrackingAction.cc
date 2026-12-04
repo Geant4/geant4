@@ -57,9 +57,11 @@ TrackingAction::TrackingAction() : G4UserTrackingAction(), fHisto(HistoManager::
 
 void TrackingAction::PreUserTrackingAction(const G4Track* aTrack)
 {
-  if (1 < fHisto->GetVerbose()) {
+  if (1 < fHisto->GetVerbose())
+  {
     G4int pid = aTrack->GetParentID();
-    if (fHisto->GetMaxEnergy() < aTrack->GetKineticEnergy() && pid > 0) {
+    if (fHisto->GetMaxEnergy() < aTrack->GetKineticEnergy() && pid > 0)
+    {
       const G4String name = aTrack->GetDefinition()->GetParticleName();
       G4cout << "Track #" << aTrack->GetTrackID() << " of " << name
              << " Emax(MeV)= " << fHisto->GetMaxEnergy() / MeV

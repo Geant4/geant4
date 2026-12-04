@@ -83,11 +83,13 @@ TrackingMessenger::~TrackingMessenger()
 
 void TrackingMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fTrackingCmd) {
+  if (command == fTrackingCmd)
+  {
     fTrackingAction->SetFullChain(fTrackingCmd->GetNewBoolValue(newValue));
   }
 
-  if (command == fTimeWindowCmd) {
+  if (command == fTimeWindowCmd)
+  {
     G4double t1;
     G4double dt;
     G4String unt1, unt2;

@@ -39,8 +39,8 @@
 // Author: Christian Velten (2025)
 //
 
-#ifndef ChemistrySteppingAction_hh
-#define ChemistrySteppingAction_hh 1
+#ifndef CHEMISTRYSTEPPINGACTION_HH
+#define CHEMISTRYSTEPPINGACTION_HH
 
 #include "G4Types.hh"
 #include "G4UserSteppingAction.hh"

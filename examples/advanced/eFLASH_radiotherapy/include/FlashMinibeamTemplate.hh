@@ -26,10 +26,11 @@
 //
 //
 
-#ifndef FlashMinibeamTemplate_H
-#define FlashMinibeamTemplate_H 1
+#ifndef FLASHMINIBEAMTEMPLATE_H
+#define FLASHMINIBEAMTEMPLATE_H
 
 #include "FlashDetectorConstruction.hh"
+
 #include "G4Box.hh"
 #include "G4Cons.hh"
 #include "G4LogicalVolume.hh"
@@ -42,34 +43,36 @@
 class G4VPhysicalVolume;
 class G4Region;
 class G4UserLimits;
-class FlashMinibeamTemplate {
-public:
-  FlashMinibeamTemplate(G4VPhysicalVolume *, G4double, G4double);
-  ~FlashMinibeamTemplate();
-  void ConstructCollimator();
-  G4double hight;
-private:
-G4double maxStep;
-G4Region *TemplateRegion;
-G4UserLimits* fStepLimit;
-  G4VPhysicalVolume *motherPhys;
-  G4double X_center;
-   G4double y_center;
-    G4double z_center;
-     G4double d_between_holes; 
-  G4double hole_side ;
-  G4double radius;
-  G4double field_side;
-  G4Material * TEFLON;
-    G4Material * TUNGSTEN;
-  void SetMaterial();
-  void ConstructColl_full();
-  void ConstructColl_template();
-  void Construct_hole();
-void ConstructColl_template_planar();
-  G4VisAttributes *blue;
-    G4VisAttributes *red;
+class FlashMinibeamTemplate
+{
+  public:
+    FlashMinibeamTemplate(G4VPhysicalVolume*, G4double, G4double);
+    ~FlashMinibeamTemplate();
+    void ConstructCollimator();
+    G4double hight;
 
-  // G4LogicalVolume * LeafLV;
+  private:
+    G4double maxStep;
+    G4Region* TemplateRegion;
+    G4UserLimits* fStepLimit;
+    G4VPhysicalVolume* motherPhys;
+    G4double X_center;
+    G4double y_center;
+    G4double z_center;
+    G4double d_between_holes;
+    G4double hole_side;
+    G4double radius;
+    G4double field_side;
+    G4Material* TEFLON;
+    G4Material* TUNGSTEN;
+    void SetMaterial();
+    void ConstructColl_full();
+    void ConstructColl_template();
+    void Construct_hole();
+    void ConstructColl_template_planar();
+    G4VisAttributes* blue;
+    G4VisAttributes* red;
+
+    // G4LogicalVolume * LeafLV;
 };
 #endif

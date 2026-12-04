@@ -1,7 +1,7 @@
 # Only run for source packaging
 if(CPACK_SOURCE_INSTALLED_DIRECTORIES)
   # Copy any additional files needed in source package that we need to generate
-  # or otherwise aren't present directly in the source directory. 
+  # or otherwise aren't present directly in the source directory.
   set(GEANT4_CPACK_SOURCE_EXTRAS "@PROJECT_BINARY_DIR@/_source_extras")
   file(INSTALL "${GEANT4_CPACK_SOURCE_EXTRAS}/" DESTINATION "${CMAKE_INSTALL_PREFIX}")
 

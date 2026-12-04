@@ -34,8 +34,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 //
-#ifndef CHEM4_ScoreSpecies_h
-#define CHEM4_ScoreSpecies_h 1
+#ifndef CHEM4_SCORESPECIES_H
+#define CHEM4_SCORESPECIES_H
 
 #include "G4THitsMap.hh"
 #include "G4VPrimitiveScorer.hh"

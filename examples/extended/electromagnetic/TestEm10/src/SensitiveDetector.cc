@@ -56,7 +56,8 @@ G4bool SensitiveDetector::ProcessHits(G4Step* step, G4TouchableHistory*)
   fEdep += edep;
 
   // verbose level can be set via /hits/verbose command
-  if (verboseLevel > 1) {
+  if (verboseLevel > 1)
+  {
     G4cout << " Energy added to the hit: " << G4BestUnit(edep, "Energy") << G4endl;
   }
 
@@ -72,7 +73,8 @@ void SensitiveDetector::EndOfEvent(G4HCofThisEvent*)
   analysisManager->FillH1(5, fEdep);
 
   // verbose level can be set via /hits/verbose command
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << " Absorber: total energy:  " << G4BestUnit(fEdep, "Energy") << G4endl;
   }
 }

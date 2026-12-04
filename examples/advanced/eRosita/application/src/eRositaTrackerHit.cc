@@ -24,97 +24,94 @@
 // ********************************************************************
 //
 
-#include "AnalysisManager.hh"
 #include "eRositaTrackerHit.hh"
+
+#include "AnalysisManager.hh"
 
 #include "G4Circle.hh"
 #include "G4Colour.hh"
-#include "G4ios.hh"
 #include "G4UnitsTable.hh"
-#include "G4VisAttributes.hh"
 #include "G4VVisManager.hh"
+#include "G4VisAttributes.hh"
+#include "G4ios.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-G4ThreadLocal G4Allocator<eRositaTrackerHit> *trackerHitAllocator{nullptr};
+G4ThreadLocal G4Allocator<eRositaTrackerHit>* trackerHitAllocator{nullptr};
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-eRositaTrackerHit::eRositaTrackerHit()
-{
-}
+eRositaTrackerHit::eRositaTrackerHit() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-eRositaTrackerHit::~eRositaTrackerHit()
-{
-}
+eRositaTrackerHit::~eRositaTrackerHit() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-eRositaTrackerHit::eRositaTrackerHit(const eRositaTrackerHit& right) :
-    trackIdentifier(right.trackIdentifier),
+eRositaTrackerHit::eRositaTrackerHit(const eRositaTrackerHit& right)
+  : trackIdentifier(right.trackIdentifier),
     chamberNumber(right.chamberNumber),
     depositedEnergy(right.depositedEnergy),
     position(right.position)
-{
-}
+{}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 auto eRositaTrackerHit::operator=(const eRositaTrackerHit& right) -> const eRositaTrackerHit&
 {
-    trackIdentifier = right.trackIdentifier;
-    chamberNumber = right.chamberNumber;
-    depositedEnergy = right.depositedEnergy;
-    position = right.position;
+  trackIdentifier = right.trackIdentifier;
+  chamberNumber = right.chamberNumber;
+  depositedEnergy = right.depositedEnergy;
+  position = right.position;
 
-    return *this;
+  return *this;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 auto eRositaTrackerHit::operator==(const eRositaTrackerHit& right) const -> G4bool
 {
-    return this == &right;
+  return this == &right;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void eRositaTrackerHit::Draw()
 {
-    auto *visualizationManager = G4VVisManager::GetConcreteInstance();
-    if (visualizationManager != nullptr) {
-        constexpr auto CIRCLE_SCREEN_SIZE = 2.;
+  auto* visualizationManager = G4VVisManager::GetConcreteInstance();
+  if (visualizationManager != nullptr)
+  {
+    constexpr auto CIRCLE_SCREEN_SIZE = 2.;
 
-        G4Circle circle(position);
-        circle.SetScreenSize(CIRCLE_SCREEN_SIZE);
-        circle.SetFillStyle(G4Circle::filled);
-        G4Colour colour(1., 0., 0.);
-        G4VisAttributes attributes(colour);
-        circle.SetVisAttributes(attributes);
-        visualizationManager->Draw(circle);
-    }
+    G4Circle circle(position);
+    circle.SetScreenSize(CIRCLE_SCREEN_SIZE);
+    circle.SetFillStyle(G4Circle::filled);
+    G4Colour colour(1., 0., 0.);
+    G4VisAttributes attributes(colour);
+    circle.SetVisAttributes(attributes);
+    visualizationManager->Draw(circle);
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void eRositaTrackerHit::Print()
 {
-    G4cout << "  track identifier: " << trackIdentifier
-           << "  deposited energy: " << G4BestUnit(depositedEnergy, "Energy")
-           << "  position: " << G4BestUnit(position, "Length") << G4endl;
+  G4cout << "  track identifier: " << trackIdentifier
+         << "  deposited energy: " << G4BestUnit(depositedEnergy, "Energy")
+         << "  position: " << G4BestUnit(position, "Length") << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void eRositaTrackerHit::PrintToFile() const
 {
-    // dataFile << trackIdentifier
-        // << " " << depositedEnergy
-        // << " " << position.x()
-        // << " " << position.y()
-        // << " " << position.z()
-        // << std::endl;
-    AnalysisManager::Instance()->Score(depositedEnergy);
+  // dataFile << trackIdentifier
+  // << " " << depositedEnergy
+  // << " " << position.x()
+  // << " " << position.y()
+  // << " " << position.z()
+  // << std::endl;
+  AnalysisManager::Instance()->Score(depositedEnergy);
 }

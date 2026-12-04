@@ -40,7 +40,8 @@ StackingAction::StackingAction() : G4UserStackingAction() {}
 
 void StackingAction::NewStage()
 {
-  if (stackManager->GetNTotalTrack() == 0) {
+  if (stackManager->GetNTotalTrack() == 0)
+  {
     G4cout << "Physics stage ends" << G4endl;
     G4ITTransportationManager::GetTransportationManager()->SetWorldForTracking(
       G4ITTransportationManager::GetTransportationManager()->GetParallelWorld("ChemistryWorld"));

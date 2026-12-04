@@ -26,8 +26,8 @@
 /// \file StepMaxBuilder.hh
 /// \brief Definition of the StepMaxBuilder class
 
-#ifndef StepMaxBuilder_h
-#define StepMaxBuilder_h 1
+#ifndef STEPMAXBUILDER_H
+#define STEPMAXBUILDER_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

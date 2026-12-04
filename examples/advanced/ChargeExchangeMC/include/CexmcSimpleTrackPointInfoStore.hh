@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,66 +46,63 @@
 
 #ifdef CEXMC_USE_PERSISTENCY
 
-#include <boost/serialization/access.hpp>
-#include "CexmcSimpleThreeVectorStore.hh"
-#include "CexmcCommon.hh"
+#  include "CexmcCommon.hh"
+#  include "CexmcSimpleThreeVectorStore.hh"
 
-class  CexmcTrackPointInfo;
+#  include <boost/serialization/access.hpp>
 
+class CexmcTrackPointInfo;
 
-class  CexmcSimpleTrackPointInfoStore
+class CexmcSimpleTrackPointInfoStore
 {
-    friend class  boost::serialization::access;
-#ifdef CEXMC_USE_CUSTOM_FILTER
-    friend class  CexmcASTEval;
-#endif
+    friend class boost::serialization::access;
+#  ifdef CEXMC_USE_CUSTOM_FILTER
+    friend class CexmcASTEval;
+#  endif
 
-    public:
-        CexmcSimpleTrackPointInfoStore();
+  public:
+    CexmcSimpleTrackPointInfoStore();
 
-        CexmcSimpleTrackPointInfoStore( const CexmcTrackPointInfo &  tpInfo );
+    CexmcSimpleTrackPointInfoStore(const CexmcTrackPointInfo& tpInfo);
 
-    public:
-        operator CexmcTrackPointInfo() const;
+  public:
+    operator CexmcTrackPointInfo() const;
 
-    private:
-        template  < typename  Archive >
-        void  serialize( Archive &  archive, const unsigned int  version );
+  private:
+    template<typename Archive>
+    void serialize(Archive& archive, const unsigned int version);
 
-    private:
-        CexmcSimpleThreeVectorStore  positionLocal;
+  private:
+    CexmcSimpleThreeVectorStore positionLocal;
 
-        CexmcSimpleThreeVectorStore  positionWorld;
+    CexmcSimpleThreeVectorStore positionWorld;
 
-        CexmcSimpleThreeVectorStore  directionLocal;
+    CexmcSimpleThreeVectorStore directionLocal;
 
-        CexmcSimpleThreeVectorStore  directionWorld;
+    CexmcSimpleThreeVectorStore directionWorld;
 
-        G4double                     momentumAmp;
+    G4double momentumAmp;
 
-        G4int                        particlePDGEncoding;
+    G4int particlePDGEncoding;
 
-        G4int                        trackId;
+    G4int trackId;
 
-        CexmcTrackType               trackType;
+    CexmcTrackType trackType;
 };
 
-
-template  < typename  Archive >
-void  CexmcSimpleTrackPointInfoStore::serialize( Archive &  archive,
-                                                 const unsigned int )
+template<typename Archive>
+void CexmcSimpleTrackPointInfoStore::serialize(Archive& archive, const unsigned int)
 {
-    archive & positionLocal;
-    archive & positionWorld;
-    archive & directionLocal;
-    archive & directionWorld;
-    archive & momentumAmp;
-    archive & particlePDGEncoding;
-    archive & trackId;
-    archive & trackType;
+  archive & positionLocal;
+  archive & positionWorld;
+  archive & directionLocal;
+  archive & directionWorld;
+  archive & momentumAmp;
+  archive & particlePDGEncoding;
+  archive & trackId;
+  archive & trackType;
 }
 
 #endif
 
 #endif
-

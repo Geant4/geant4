@@ -75,13 +75,15 @@ F04PrimaryGeneratorAction::~F04PrimaryGeneratorAction()
 
 void F04PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  if (!fFirst) {
+  if (!fFirst)
+  {
     fFirst = true;
     G4ThreeVector direction(0.0, 0.0, 1.0);
 
     G4Navigator* theNavigator =
       G4TransportationManager::GetTransportationManager()->GetNavigatorForTracking();
-    if (theNavigator->GetWorldVolume()) {
+    if (theNavigator->GetWorldVolume())
+    {
       auto aNavigator = new G4Navigator();
       aNavigator->SetWorldVolume(theNavigator->GetWorldVolume());
 
@@ -102,12 +104,14 @@ void F04PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
   G4double x0, y0, z0;
 
-  if (fVertexDefined) {
+  if (fVertexDefined)
+  {
     x0 = fXvertex;
     y0 = fYvertex;
     z0 = fZvertex;
   }
-  else {
+  else
+  {
     x0 = 0.;
     y0 = 0.;
     z0 = -0.5 * (fDetector->GetTargetThickness());
@@ -115,7 +119,8 @@ void F04PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
   G4double r0, phi0;
 
-  if (fRndmFlag == "on") {
+  if (fRndmFlag == "on")
+  {
     r0 = (fDetector->GetTargetRadius()) * std::sqrt(G4UniformRand());
     phi0 = twopi * G4UniformRand();
     x0 = r0 * std::cos(phi0);

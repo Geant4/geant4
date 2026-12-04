@@ -167,8 +167,6 @@ class G4VDivisionParameterisation : public G4VPVParameterisation
     G4bool fReflectedSolid = false;  // Specifies if solid is reflected
     G4bool fDeleteSolid = false;  // Specifies if delete solid to divide
 
-    static G4ThreadLocal G4RotationMatrix* fRot;  // Rotation transformation
-
     static const G4int verbose;  // Verbosity level
 
     G4double kCarTolerance;  // Cached surface tolerance

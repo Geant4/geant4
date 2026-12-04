@@ -59,7 +59,8 @@ int main(int argc, char** argv)
   // Evaluate arguments
   //
   G4cout << "argc " << argc << G4endl;
-  if (argc < 2 || argc > 8) {
+  if (argc < 2 || argc > 8)
+  {
     PrintUsage();
     return 1;
   }
@@ -73,22 +74,26 @@ int main(int argc, char** argv)
   inFile = argv[1];
   G4cout << "Geometry data file: " << inFile << G4endl;
   std::ifstream in(inFile);
-  if (!in) {
+  if (!in)
+  {
     G4cerr << "Cannot open input file \"" << inFile << "\"" << G4endl;
     return EXIT_FAILURE;
   }
 
   // Optional arguments
-  for (G4int i = 2; i < argc; i = i + 2) {
+  for (G4int i = 2; i < argc; i = i + 2)
+  {
     G4cout << "evaluating " << argv[i] << G4endl;
     if (G4String(argv[i]) == "-m")
       macro = argv[i + 1];
     else if (G4String(argv[i]) == "-u")
       session = argv[i + 1];
-    else if (G4String(argv[i]) == "-t") {
+    else if (G4String(argv[i]) == "-t")
+    {
       nofThreads = G4UIcommand::ConvertToInt(argv[i + 1]);
     }
-    else {
+    else
+    {
       PrintUsage();
       return 1;
     }
@@ -97,7 +102,8 @@ int main(int argc, char** argv)
   // Detect interactive mode (if no macro provided) and define UI session
   //
   G4UIExecutive* ui = nullptr;
-  if (!macro.size()) {
+  if (!macro.size())
+  {
     ui = new G4UIExecutive(argc, argv, session);
   }
 
@@ -128,12 +134,14 @@ int main(int argc, char** argv)
 
   // Process macro or start UI session
   //
-  if (macro.size()) {
+  if (macro.size())
+  {
     // batch mode
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + macro);
   }
-  else {
+  else
+  {
     // interactive mode : define UI session
     UImanager->ApplyCommand("/control/execute init_vis.mac");
     ui->SessionStart();

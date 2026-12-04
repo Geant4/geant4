@@ -26,8 +26,8 @@
 /// \file DetectorMessenger.hh
 /// \brief Definition of the volumeTreeVisitor::DetectorMessenger class
 
-#ifndef volumeTreeVisitorsDetectorMessenger_h
-#define volumeTreeVisitorsDetectorMessenger_h 1
+#ifndef VOLUMETREEVISITORSDETECTORMESSENGER_H
+#define VOLUMETREEVISITORSDETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 

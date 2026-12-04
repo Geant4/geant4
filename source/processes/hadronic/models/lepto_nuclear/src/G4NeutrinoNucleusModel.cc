@@ -39,6 +39,9 @@
 #include "G4SystemOfUnits.hh"
 #include "Randomize.hh"
 
+#include <algorithm>
+#include <cmath>
+
 // #include "G4Integrator.hh"
 #include "G4CascadeInterface.hh"
 #include "G4DataVector.hh"
@@ -712,12 +715,62 @@ void G4NeutrinoNucleusModel::CoherentPion(G4LorentzVector& lvP, G4int pdgP,
   return;
 }
 
+// Discard all products of a failed attempt before restoring the incident neutrino.
+G4HadFinalState* G4NeutrinoNucleusModel::NoInteraction(const G4HadProjectile& aTrack)
+{
+  for (std::size_t i = 0; i < theParticleChange.GetNumberOfSecondaries(); ++i)
+  {
+    delete theParticleChange.GetSecondary(i)->GetParticle();
+  }
+  theParticleChange.Clear();
+  theParticleChange.SetEnergyChange(aTrack.GetKineticEnergy());
+  theParticleChange.SetMomentumChange(aTrack.Get4Momentum().vect().unit());
+  return &theParticleChange;
+}
+
 ////////////////////////////////////////////////////////////
 //
 // Excited barion decay to meson and barion,
 // mass distributions and charge exchange are free parameters
 
-void G4NeutrinoNucleusModel::ClusterDecay(G4LorentzVector& lvX, G4int qX)
+// Charges +2 and -1 require a charged pion in addition to the final nucleon.
+// Keep an allowed N-pion state even below the first baryon resonance.
+G4bool G4NeutrinoNucleusModel::DecayLowMassCluster(G4LorentzVector& lvX, G4int qX)
+{
+  if (qX == 0 || qX == 1)
+  {
+    FinalBarion(lvX, qX, qX == 1 ? 2212 : 2112);
+    return true;
+  }
+  if (qX != 2 && qX != -1) return false;
+
+  auto table = G4ParticleTable::GetParticleTable();
+  auto nucleon = table->FindParticle(qX == 2 ? 2212 : 2112);
+  auto pion = table->FindParticle(qX == 2 ? 211 : -211);
+  const G4double mN = nucleon->GetPDGMass();
+  const G4double mPi = pion->GetPDGMass();
+  const G4double mass = lvX.m();
+  if (mass < mN + mPi) return false;
+
+  const G4double momentum = std::sqrt(std::max(0., (mass - mN - mPi) * (mass + mN + mPi)
+                                                     * (mass - mN + mPi) * (mass + mN - mPi)))
+                            / (2. * mass);
+  const G4ThreeVector boost = lvX.boostVector();
+  // Sample isotropically in the cluster rest frame before boosting to the lab.
+  const G4ThreeVector direction = G4RandomDirection();
+  G4LorentzVector lvPi(momentum * direction, std::hypot(mPi, momentum));
+  G4LorentzVector lvN(-momentum * direction, std::hypot(mN, momentum));
+  lvPi.boost(boost);
+  lvN.boost(boost);
+  theParticleChange.AddSecondary(new G4DynamicParticle(pion, lvPi), fSecID);
+  if (fRecoil)
+    FinalBarion(lvN, qX == 2 ? 1 : 0, nucleon->GetPDGEncoding());
+  else
+    theParticleChange.AddSecondary(new G4DynamicParticle(nucleon, lvN), fSecID);
+  return true;
+}
+
+G4bool G4NeutrinoNucleusModel::ClusterDecay(G4LorentzVector& lvX, G4int qX)
 {
   G4bool finB = false;
   G4int pdgB(0), i(0), qM(0), qB(0);  //   pdgM(0),
@@ -746,21 +799,9 @@ void G4NeutrinoNucleusModel::ClusterDecay(G4LorentzVector& lvX, G4int qX)
       break;
     }
   }
-  if (i == fClustNumber || i == fClustNumber - 1)  // low mass, p || n
+  if (i == fClustNumber || i == fClustNumber - 1)  // below the first resonance
   {
-    if (qX == 2 || qX == 0)
-    {
-      pdgB = 2212;
-      qB = 1;
-    }  // p for 2, 0
-
-    else if (qX == 1 || qX == -1)
-    {
-      pdgB = 2112;
-      qB = 0;
-    }  // n for 1, -1
-
-    return FinalBarion(lvX, qB, pdgB);
+    return DecayLowMassCluster(lvX, qX);
   }
   else if (mX < fBarMass[i] + deltaMr[i] || mX < mN + mPi)
   {
@@ -772,30 +813,26 @@ void G4NeutrinoNucleusModel::ClusterDecay(G4LorentzVector& lvX, G4int qX)
       pdgB = pdgB - 110;
     else if (qX == 0 && pdgB == 2212)
       pdgB = pdgB - 100;
+    else if (qX == -1)
+      pdgB = pdgB - 1110;
 
-    if (finB) return FinalBarion(lvX, qX, pdgB);  // out
+    if (finB)
+    {
+      FinalBarion(lvX, qX, pdgB);
+      return true;
+    }
   }
   // no barion resonance, try 1->2 decay in COM frame
 
   // try meson mass
 
-  mm1 = mPi + 1. * MeV;  // pi+
-  mm22 = mX - mN;  // mX-n
+  M1 = mN + 2. * MeV;  // minimum sampled baryon-cluster mass
+  mm1 = mPi + 1. * MeV;
+  mm22 = mX - M1;  // leave a nonempty baryon-mass interval
 
-  if (mm22 <= mm1)  // out with p or n
+  if (mm22 <= mm1)
   {
-    if (qX == 2 || qX == 0)
-    {
-      pdgB = 2212;
-      qB = 1;
-    }  // p
-    else if (qX == 1 || qX == -1)
-    {
-      pdgB = 2112;
-      qB = 0;
-    }  // n
-
-    return FinalBarion(lvX, qB, pdgB);
+    return DecayLowMassCluster(lvX, qX);
   }
   else  // try decay -> meson(cluster) + barion(cluster)
   {
@@ -816,23 +853,11 @@ void G4NeutrinoNucleusModel::ClusterDecay(G4LorentzVector& lvX, G4int qX)
         break;
       }
     }
-    M1 = G4ParticleTable::GetParticleTable()->FindParticle(2112)->GetPDGMass() + 2. * MeV;  // n
     M2 = mX - mM;
 
-    if (M2 <= M1)  //
+    if (M2 <= M1)
     {
-      if (qX == 2 || qX == 0)
-      {
-        pdgB = 2212;
-        qB = 1;
-      }  // p
-      else if (qX == 1 || qX == -1)
-      {
-        pdgB = 2112;
-        qB = 0;
-      }  // n
-
-      return FinalBarion(lvX, qB, pdgB);
+      return DecayLowMassCluster(lvX, qX);
     }
     mB = M1 + G4UniformRand() * (M2 - M1);
     // mB = -sigmaM*log( (1.- rand)*exp(-M2/sigmaM) + rand*exp(-M1/sigmaM) );
@@ -888,7 +913,7 @@ void G4NeutrinoNucleusModel::ClusterDecay(G4LorentzVector& lvX, G4int qX)
     MesonDecay(lvM, qM);  // pdgM ); //
 
     // else
-    ClusterDecay(lvB, qB);  // continue
+    return ClusterDecay(lvB, qB);  // continue
   }
 }
 
@@ -908,7 +933,7 @@ void G4NeutrinoNucleusModel::MesonDecay(G4LorentzVector& lvX, G4int qX)
   Tkin = lvX.e() - mX;
 
   // if( mX < 1120*MeV && mX > 1020*MeV ) // phi(1020)->K+K-
-  if (mX < 1080 * MeV && mX > 990 * MeV && Tkin < 600 * MeV)  // phi(1020)->K+K-
+  if (qX == 0 && mX < 1080 * MeV && mX > 990 * MeV && Tkin < 600 * MeV)  // phi(1020)->K+K-
   {
     return FinalMeson(lvX, qB, 333);
   }

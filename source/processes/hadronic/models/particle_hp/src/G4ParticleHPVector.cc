@@ -37,6 +37,34 @@
 #include "G4SystemOfUnits.hh"
 #include "G4Threading.hh"
 
+#include <charconv>
+#include <system_error>
+
+void G4ParticleHPVector::ReadNumber(std::istream& aDataFile, std::string& token, G4double& value)
+{
+  // Where std::from_chars supports double, use it: reading a number with
+  // operator>> makes a heap allocation for each number with libstdc++.
+  // std::from_chars does not depend on the locale.
+#if defined(__cpp_lib_to_chars)
+  if (!(aDataFile >> token)) return;
+
+  G4double result = 0.;
+  const char* last = token.data() + token.size();
+  auto [ptr, ec] = std::from_chars(token.data(), last, result);
+  if (ec == std::errc() && ptr == last && std::isfinite(result))
+  {
+    value = result;
+    return;
+  }
+
+  // Anything else is read again by the stream, so the behaviour does not change
+  aDataFile.seekg(-static_cast<std::streamoff>(token.size()), std::ios::cur);
+#else
+  (void)token;
+#endif
+  aDataFile >> value;
+}
+
 // if the ranges do not match, constant extrapolation is used.
 G4ParticleHPVector& operator+(G4ParticleHPVector& left, G4ParticleHPVector& right)
 {

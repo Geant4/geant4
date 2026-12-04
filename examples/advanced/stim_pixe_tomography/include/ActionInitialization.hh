@@ -25,26 +25,27 @@
 //
 //
 
-#ifndef ActionInitialization_h
-#define ActionInitialization_h 1
+#ifndef ACTIONINITIALIZATION_H
+#define ACTIONINITIALIZATION_H
+
+#include "G4VUserActionInitialization.hh"
 
 #include <pwdefs.hh>
-#include "G4VUserActionInitialization.hh"
 
 /// Action initialization class.
 ///
 
 class ActionInitialization : public G4VUserActionInitialization
 {
- public:
-  ActionInitialization(G4bool isP);
-  ~ActionInitialization() override;
+  public:
+    ActionInitialization(G4bool isP);
+    ~ActionInitialization() override;
 
-  void BuildForMaster() const override;
-  void Build() const override;
+    void BuildForMaster() const override;
+    void Build() const override;
 
- private:
-  G4bool isPIXE;
+  private:
+    G4bool isPIXE;
 };
 
 #endif

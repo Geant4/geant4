@@ -26,8 +26,8 @@
 /// \file WLSDetectorMessenger.hh
 /// \brief Definition of the WLSDetectorMessenger class
 
-#ifndef WLSDetectorMessenger_h
-#define WLSDetectorMessenger_h 1
+#ifndef WLSDETECTORMESSENGER_H
+#define WLSDETECTORMESSENGER_H
 
 #include "WLSDetectorConstruction.hh"
 

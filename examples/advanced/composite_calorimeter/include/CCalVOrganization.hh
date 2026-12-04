@@ -27,24 +27,25 @@
 // File: CCalVOrganization.hh
 // Description: Base class for definition of sensitive unit numbering schema
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalVOrganization_h
-#define CCalVOrganization_h 1
+#ifndef CCALVORGANIZATION_H
+#define CCALVORGANIZATION_H
+
+#include "CCaloOrganization.hh"
 
 #include "G4Step.hh"
-#include "CCaloOrganization.hh"
 
 class CCalVOrganization
 {
-public:
-  CCalVOrganization(){}
-  virtual ~CCalVOrganization(){}
- 
-  virtual unsigned int GetUnitID(const G4Step* aStep) const = 0;
-  virtual G4int  Levels(const G4Step*) const;
-  virtual void DetectorLevel(const G4Step*, G4int&, G4int*, G4String*) const;
-     
-protected:
-  CCaloOrganization theOrg;
+  public:
+    CCalVOrganization() {}
+    virtual ~CCalVOrganization() {}
+
+    virtual unsigned int GetUnitID(const G4Step* aStep) const = 0;
+    virtual G4int Levels(const G4Step*) const;
+    virtual void DetectorLevel(const G4Step*, G4int&, G4int*, G4String*) const;
+
+  protected:
+    CCaloOrganization theOrg;
 };
 
 #endif

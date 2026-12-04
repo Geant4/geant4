@@ -26,8 +26,8 @@
 /// \file StepLimiterBuilder.hh
 /// \brief Definition of the StepLimiterBuilder class
 
-#ifndef StepLimiterBuilder_h
-#define StepLimiterBuilder_h 1
+#ifndef STEPLIMITERBUILDER_H
+#define STEPLIMITERBUILDER_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

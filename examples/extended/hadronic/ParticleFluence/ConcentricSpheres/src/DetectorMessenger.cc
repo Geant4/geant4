@@ -128,34 +128,44 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fMaterialTracker) {
+  if (command == fMaterialTracker)
+  {
     fDetector->SetMaterialTracker(newValue);
   }
-  if (command == fMaterialEmCalo) {
+  if (command == fMaterialEmCalo)
+  {
     fDetector->SetMaterialEmCalo(newValue);
   }
-  if (command == fMaterialHadCalo) {
+  if (command == fMaterialHadCalo)
+  {
     fDetector->SetMaterialHadCalo(newValue);
   }
-  if (command == fInnerRadiusTracker) {
+  if (command == fInnerRadiusTracker)
+  {
     fDetector->SetInnerRadiusTracker(fInnerRadiusTracker->GetNewDoubleValue(newValue));
   }
-  if (command == fOuterRadiusTracker) {
+  if (command == fOuterRadiusTracker)
+  {
     fDetector->SetOuterRadiusTracker(fOuterRadiusTracker->GetNewDoubleValue(newValue));
   }
-  if (command == fInnerRadiusEmCalo) {
+  if (command == fInnerRadiusEmCalo)
+  {
     fDetector->SetInnerRadiusEmCalo(fInnerRadiusEmCalo->GetNewDoubleValue(newValue));
   }
-  if (command == fOuterRadiusEmCalo) {
+  if (command == fOuterRadiusEmCalo)
+  {
     fDetector->SetOuterRadiusEmCalo(fOuterRadiusEmCalo->GetNewDoubleValue(newValue));
   }
-  if (command == fInnerRadiusHadCalo) {
+  if (command == fInnerRadiusHadCalo)
+  {
     fDetector->SetInnerRadiusHadCalo(fInnerRadiusHadCalo->GetNewDoubleValue(newValue));
   }
-  if (command == fOuterRadiusHadCalo) {
+  if (command == fOuterRadiusHadCalo)
+  {
     fDetector->SetOuterRadiusHadCalo(fOuterRadiusHadCalo->GetNewDoubleValue(newValue));
   }
-  if (command == fUpdateCommand) {
+  if (command == fUpdateCommand)
+  {
     fDetector->UpdateGeometry();
   }
 }

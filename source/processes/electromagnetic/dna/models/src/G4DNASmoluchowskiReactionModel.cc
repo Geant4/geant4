@@ -79,6 +79,7 @@ G4bool G4DNASmoluchowskiReactionModel::FindReaction(const G4Track& __trackA,
     if (postStepSeparation > R2)
     {
       do_break = true;
+      ++k;
       break;
     }
   }

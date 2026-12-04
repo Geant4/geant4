@@ -63,12 +63,15 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   G4double Eplus(0), Eminus(0);
   G4ThreeVector Pplus, Pminus;
   const G4TrackVector* secondary = fpSteppingManager->GetSecondary();
-  for (size_t lp = 0; lp < (*secondary).size(); lp++) {
-    if ((*secondary)[lp]->GetDefinition() == G4MuonPlus::MuonPlusDefinition()) {
+  for (size_t lp = 0; lp < (*secondary).size(); lp++)
+  {
+    if ((*secondary)[lp]->GetDefinition() == G4MuonPlus::MuonPlusDefinition())
+    {
       Eplus = (*secondary)[lp]->GetTotalEnergy();
       Pplus = (*secondary)[lp]->GetMomentum();
     }
-    else {
+    else
+    {
       Eminus = (*secondary)[lp]->GetTotalEnergy();
       Pminus = (*secondary)[lp]->GetMomentum();
     }
@@ -81,7 +84,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
 
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
-  if (0.0 == thetaPlus || 0.0 == thetaMinus) {
+  if (0.0 == thetaPlus || 0.0 == thetaMinus)
+  {
     G4cout << "SteppingAction: "
            << "thetaPlus= " << thetaPlus << " thetaMinus= " << thetaMinus
            << " gamPlus= " << GammaPlus << " gamMinus= " << GammaMinus << "  "

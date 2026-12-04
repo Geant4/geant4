@@ -28,16 +28,17 @@
 /// \file ScanDamage.hh
 /// \brief Definition of the ScanDamage class
 
-#ifndef ScanDamage_h
-#define ScanDamage_h
+#ifndef SCANDAMAGE_H
+#define SCANDAMAGE_H
 
+#include "Damage.hh"
+
+#include <filesystem>
 #include <map>
-#include <vector>
+#include <set>
 #include <string>
 #include <tuple>
-#include <set>
-#include "Damage.hh"
-#include <filesystem>
+#include <vector>
 namespace fs = std::filesystem;
 class TFile;
 using ullint = unsigned long long int;
@@ -47,9 +48,9 @@ struct VoxelData
 {
     VoxelData(int chromo, int domain, ullint firstBpCN)
     {
-        fChromosome = chromo;
-        fDomain = domain;
-        fFirstBpCopyNum = firstBpCN;
+      fChromosome = chromo;
+      fDomain = domain;
+      fFirstBpCopyNum = firstBpCN;
     }
 
     ~VoxelData() {}
@@ -61,17 +62,18 @@ struct VoxelData
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-typedef std::vector<std::vector<ullint> > Table;
+typedef std::vector<std::vector<ullint>> Table;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-class Trier {
-public:
+class Trier
+{
+  public:
     bool operator()(const std::vector<ullint>& a, const std::vector<ullint>& b)
     {
-        bool bb = false;
-        if(a[0] < b[0]) bb = true;
-        return bb;
+      bool bb = false;
+      if (a[0] < b[0]) bb = true;
+      return bb;
     }
 };
 
@@ -79,25 +81,26 @@ public:
 
 class ScanDamage
 {
-public:
+  public:
     ScanDamage();
-    ~ScanDamage() = default;  
-    std::map<unsigned int,std::map<unsigned int,std::vector<Damage> > > ExtractDamage();
-    void SetThresholdEnergy(double e) {fThresholdEnergy = e;}
-    void SetProbabilityForIndirectSBSelection(double p) {fProbabilityForIndirectSB = p;}
-    double GetThresholdEnergy() {return fThresholdEnergy;}
-    double GetProbabilityForIndirectSBSelection() {return fProbabilityForIndirectSB;}
-    std::map<int, Table> GetMergedSBData() {return fMergedTables;}
-    double GetEdepSumInNucleus() {return fEdepSumInNucleus;} //eV
-    double GetTotalNbBpPlacedInGeo() {return fTotalNbBpPlacedInGeo;}
-    double GetTotalNbHistonePlacedInGeo() {return fTotalNbHistonePlacedInGeo;}
-    double GetNucleusVolume() {return fNucleusVolume;} 
-    double GetNucleusMassDensity() {return fNucleusMassDensity;}
-    double GetNucleusMass() {return fNucleusMass;}
-    std::map<int,ullint> GetChromosomeBpSizesMap() {return fChromosomeBpMap;}
-    void SkipScanningIndirectDamage() {fSkipScanningIndirectDamage = true;}
-    bool SkippedScanningIndirectDamage() {return fSkipScanningIndirectDamage;}
-private:
+    ~ScanDamage() = default;
+    std::map<unsigned int, std::map<unsigned int, std::vector<Damage>>> ExtractDamage();
+    void SetThresholdEnergy(double e) { fThresholdEnergy = e; }
+    void SetProbabilityForIndirectSBSelection(double p) { fProbabilityForIndirectSB = p; }
+    double GetThresholdEnergy() { return fThresholdEnergy; }
+    double GetProbabilityForIndirectSBSelection() { return fProbabilityForIndirectSB; }
+    std::map<int, Table> GetMergedSBData() { return fMergedTables; }
+    double GetEdepSumInNucleus() { return fEdepSumInNucleus; }  // eV
+    double GetTotalNbBpPlacedInGeo() { return fTotalNbBpPlacedInGeo; }
+    double GetTotalNbHistonePlacedInGeo() { return fTotalNbHistonePlacedInGeo; }
+    double GetNucleusVolume() { return fNucleusVolume; }
+    double GetNucleusMassDensity() { return fNucleusMassDensity; }
+    double GetNucleusMass() { return fNucleusMass; }
+    std::map<int, ullint> GetChromosomeBpSizesMap() { return fChromosomeBpMap; }
+    void SkipScanningIndirectDamage() { fSkipScanningIndirectDamage = true; }
+    bool SkippedScanningIndirectDamage() { return fSkipScanningIndirectDamage; }
+
+  private:
     void ScanDamageFromPhys();
     void ScanDamageFromChem();
     void RetrieveVoxelBp();
@@ -110,15 +113,17 @@ private:
     void SortChemTableWithSelection();
     void ReadCellandVoxelDefFilePaths();
     void MergeDamageFromPhysChem();
-    std::tuple<unsigned int, unsigned int> GetEventNberAndVoxelNberFromChemRoot(const std::string fileNam);
-    double fThresholdEnergy{17.5};//eV
+    std::tuple<unsigned int, unsigned int>
+    GetEventNberAndVoxelNberFromChemRoot(const std::string fileNam);
+    double fThresholdEnergy{17.5};  // eV
     std::string fCellDefFilePath{""};
     std::set<std::string> fVoxelDefFilesList;
     std::map<std::string, int> fBpPerVoxel;
     std::vector<VoxelData> fVoxels;
-    std::map<int, Table> fphysTables, fphysSlectedTables, fchemTables, fchemSlectedTables,fMergedTables;
-    std::map<unsigned int,std::map<unsigned int,std::vector<Damage> > > fDamage;
-    double fEdepSumInNucleus{0}; //eV
+    std::map<int, Table> fphysTables, fphysSlectedTables, fchemTables, fchemSlectedTables,
+      fMergedTables;
+    std::map<unsigned int, std::map<unsigned int, std::vector<Damage>>> fDamage;
+    double fEdepSumInNucleus{0};  // eV
     int corruptedFiles = 0;
     double fTotalNbBpPlacedInGeo{0};
     double fTotalNbHistonePlacedInGeo{0};
@@ -126,12 +131,10 @@ private:
     double fNucleusMassDensity{0};
     double fNucleusMass{0};
     double fProbabilityForIndirectSB{0.4};
-    std::map<int,ullint> fChromosomeBpMap; //Store number of Bp in each Chomosomes;
+    std::map<int, ullint> fChromosomeBpMap;  // Store number of Bp in each Chomosomes;
     bool fSkipScanningIndirectDamage{false};
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 #endif
-
-

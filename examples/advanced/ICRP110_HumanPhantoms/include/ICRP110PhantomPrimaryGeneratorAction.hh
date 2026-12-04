@@ -26,8 +26,8 @@
 // Code developed by:
 // S.Guatelli, M. Large and A. Malaroda, University of Wollongong
 //
-#ifndef ICRP110PhantomPrimaryGeneratorAction_h
-#define ICRP110PhantomPrimaryGeneratorAction_h 1
+#ifndef ICRP110PHANTOMPRIMARYGENERATORACTION_H
+#define ICRP110PHANTOMPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
@@ -48,5 +48,3 @@ class ICRP110PhantomPrimaryGeneratorAction : public G4VUserPrimaryGeneratorActio
     G4GeneralParticleSource* fParticleGun;
 };
 #endif
-
-

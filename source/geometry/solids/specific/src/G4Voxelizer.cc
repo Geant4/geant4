@@ -26,6 +26,8 @@
 // G4Voxelizer implementation
 //
 // Author: Marek Gayer (CERN), 19.10.2012 - Created
+//         Gabriele Cosmo (CERN), 08.07.2026 - Extended to axes voxelisation
+//         Gabriele Cosmo (CERN), 11.09.2026 - Optimised voxelisation for solids
 // --------------------------------------------------------------------
 
 #include "G4Voxelizer.hh"
@@ -38,10 +40,13 @@
 #include "G4VSolid.hh"
 
 #include <algorithm>
+#include <array>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <set>
 #include <sstream>
+#include <unordered_map>
 
 using namespace std;
 
@@ -60,49 +65,243 @@ G4Voxelizer::G4Voxelizer() : fBoundingBox("VoxBBox", 1, 1, 1)
 }
 
 //______________________________________________________________________________
+void G4Voxelizer::Clear()
+{
+  std::vector<std::vector<G4int>>().swap(fCandidates);
+  std::vector<G4int>().swap(fCandidateIndices);
+  std::vector<G4VoxelBox>().swap(fVoxelBoxes);
+  std::vector<std::vector<G4int>>().swap(fVoxelBoxesCandidates);
+  std::vector<G4VoxelBox>().swap(fBoxes);
+  for (G4int axis = 0; axis < 3; ++axis)
+  {
+    std::vector<G4double>().swap(fBoundaries[axis]);
+    std::vector<G4int>().swap(fCandidatesCounts[axis]);
+    fBitmasks[axis].Clear();
+  }
+  fEmpty.Clear();
+  fCountOfVoxels = fNPerSlice = fTotalCandidates = 0;
+}
+
+//______________________________________________________________________________
+unsigned int G4Voxelizer::GetCandidateMaskWord(G4int word, G4int totalCandidates) const
+{
+  constexpr G4int bitsPerWord = 8 * sizeof(unsigned int);
+  G4int remaining = totalCandidates - word * bitsPerWord;
+  if (remaining >= bitsPerWord)
+  {
+    return ~0u;
+  }
+  if (remaining <= 0)
+  {
+    return 0u;
+  }
+  return (1u << remaining) - 1u;
+}
+
+//______________________________________________________________________________
 void G4Voxelizer::BuildEmpty()
 {
-  // by reserving the size of candidates, we would avoid reallocation of
-  // the vector which could cause fragmentation
-  //
-  std::vector<G4int> xyz(3), max(3), candidates(fTotalCandidates);
-  const std::vector<G4int> empty(0);
-
-  for (auto i = 0; i <= 2; ++i)
+  std::vector<G4int> xyz(3), max(3), candidates;
+  candidates.reserve(fTotalCandidates);
+  for (G4int axis = 0; axis < 3; ++axis)
   {
-    max[i] = (G4int)fBoundaries[i].size();
+    max[axis] = static_cast<G4int>(fBoundaries[axis].size());
   }
-  unsigned int size = max[0] * max[1] * max[2];
-
+  const auto size = max[0] * max[1] * max[2];
   fEmpty.Clear();
   fEmpty.ResetBitNumber(size - 1);
   fEmpty.ResetAllBits(true);
+  fCandidateIndices.assign(size, -1);
+  fCandidates.clear();
+  std::unordered_multimap<std::size_t, G4int> lists;
 
-  for (xyz[2] = 0; xyz[2] < max[2]; ++xyz[2])
+  // The final boundary is not a slice. Leave its padded index empty rather
+  // than reading a mask beyond the last slice.
+  for (xyz[2] = 0; xyz[2] < max[2] - 1; ++xyz[2])
   {
-    for (xyz[1] = 0; xyz[1] < max[1]; ++xyz[1])
+    for (xyz[1] = 0; xyz[1] < max[1] - 1; ++xyz[1])
     {
-      for (xyz[0] = 0; xyz[0] < max[0]; ++xyz[0])
+      for (xyz[0] = 0; xyz[0] < max[0] - 1; ++xyz[0])
       {
-        if (GetCandidatesVoxelArray(xyz, candidates) != 0)
+        if (GetCandidatesVoxelArray(xyz, candidates) == 0)
         {
-          G4int index = GetVoxelsIndex(xyz);
-          fEmpty.SetBitNumber(index, false);
-
-          // rather than assigning directly with:
-          // "fCandidates[index] = candidates;", in an effort to ensure that
-          // capacity would be just exact, we rather use following 3 lines
-          //
-          std::vector<G4int>& c = (fCandidates[index] = empty);
-          c.reserve(candidates.size());
-          c.assign(candidates.begin(), candidates.end());
+          continue;
         }
+        std::size_t hash = 0;
+        for (const auto candidate : candidates)
+        {
+          hash = hash * 1099511628211ULL + static_cast<std::size_t>(candidate + 1);
+        }
+        const auto range = lists.equal_range(hash);
+        G4int list = -1;
+        for (auto it = range.first; it != range.second; ++it)
+        {
+          if (fCandidates[it->second] == candidates)
+          {
+            list = it->second;
+            break;
+          }
+        }
+        if (list < 0)
+        {
+          list = static_cast<G4int>(fCandidates.size());
+          fCandidates.emplace_back(candidates);
+          lists.emplace(hash, list);
+        }
+        const auto index = GetVoxelsIndex(xyz);
+        fEmpty.SetBitNumber(index, false);
+        fCandidateIndices[index] = list;
       }
     }
   }
-#ifdef G4SPECSDEBUG
-  G4cout << "Non-empty voxels count: " << fCandidates.size() << G4endl;
-#endif
+}
+
+//______________________________________________________________________________
+void G4Voxelizer::BuildSolidCandidates()
+{
+  // Rasterise component ranges directly into candidate lists. Unlike the
+  // facet voxeliser, solids do not need dense N-bit masks for every slice.
+  // Bound both cell metadata and candidate references per component. If a
+  // geometry exceeds either budget, merge slices conservatively and retry.
+
+  const std::size_t count = fBoxes.size();
+  const std::size_t cellBudget =
+    std::min<std::size_t>(std::numeric_limits<G4int>::max(), std::max<std::size_t>(64, 32 * count));
+  const std::size_t referenceBudget = 64 * count;
+  std::vector<std::array<G4int, 6>> ranges(count);
+  std::size_t cells = 0, references = 0;
+  for (;;)
+  {
+    cells = 1;
+    for (G4int axis = 0; axis < 3; ++axis)
+    {
+      if (fBoundaries[axis].size() > cellBudget / cells)
+      {
+        cells = cellBudget + 1;
+        break;
+      }
+      cells *= fBoundaries[axis].size();
+    }
+    references = 0;
+    if (cells <= cellBudget)
+    {
+      for (std::size_t component = 0; component < count; ++component)
+      {
+        std::size_t covered = 1;
+        for (G4int axis = 0; axis < 3; ++axis)
+        {
+          const auto& boundary = fBoundaries[axis];
+          const auto& box = fBoxes[component];
+          const G4double low = box.pos[axis] - box.hlen[axis];
+          const G4double high = box.pos[axis] + box.hlen[axis];
+          const G4int begin = std::max(0, BinarySearch(boundary, low));
+          const G4int end = std::min(
+            static_cast<G4int>(boundary.size()) - 1,
+            std::max(begin + 1,
+                     static_cast<G4int>(std::lower_bound(boundary.begin(), boundary.end(), high)
+                                        - boundary.begin())));
+          ranges[component][2 * axis] = begin;
+          ranges[component][2 * axis + 1] = end;
+          covered *= end - begin;
+        }
+        references += covered;
+        if (references > referenceBudget)
+        {
+          break;
+        }
+      }
+      if (references <= referenceBudget)
+      {
+        break;
+      }
+    }
+    G4int axis = 0;
+    for (G4int i = 1; i < 3; ++i)
+    {
+      if (fBoundaries[i].size() > fBoundaries[axis].size())
+      {
+        axis = i;
+      }
+    }
+    auto& boundary = fBoundaries[axis];
+    std::vector<G4double> reduced;
+    reduced.reserve(boundary.size() / 2 + 1);
+    for (std::size_t i = 0; i < boundary.size(); i += 2)
+    {
+      reduced.push_back(boundary[i]);
+    }
+    if (reduced.back() != boundary.back())
+    {
+      reduced.push_back(boundary.back());
+    }
+    boundary.swap(reduced);
+  }
+  fCountOfVoxels = CountVoxels(fBoundaries);
+  const std::size_t sx = fBoundaries[0].size(), sy = fBoundaries[1].size();
+  auto visitCells = [&](const std::array<G4int, 6>& range, auto visit) {
+    for (G4int z = range[4]; z < range[5]; ++z)
+    {
+      for (G4int y = range[2]; y < range[3]; ++y)
+      {
+        for (G4int x = range[0]; x < range[1]; ++x)
+        {
+          visit(x + sx * (y + sy * z));
+        }
+      }
+    }
+  };
+  std::vector<std::size_t> offsets(cells + 1, 0);
+  for (const auto& range : ranges)
+    visitCells(range, [&](std::size_t cell) { ++offsets[cell + 1]; });
+  for (std::size_t i = 1; i <= cells; ++i)
+  {
+    offsets[i] += offsets[i - 1];
+  }
+  std::vector<G4int> entries(references);
+  auto cursor = offsets;
+  for (std::size_t component = 0; component < count; ++component)
+  {
+    visitCells(ranges[component],
+               [&](std::size_t cell) { entries[cursor[cell]++] = (G4int)component; });
+  }
+
+  fCandidateIndices.assign((G4int)cells, -1);
+  fEmpty.ResetBitNumber((G4int)cells - 1);
+  fEmpty.ResetAllBits(true);
+  std::unordered_multimap<std::size_t, G4int> lists;
+  for (std::size_t cell = 0; cell < cells; ++cell)
+  {
+    if (offsets[cell] == offsets[cell + 1])
+    {
+      continue;
+    }
+    const auto begin = entries.begin() + offsets[cell], end = entries.begin() + offsets[cell + 1];
+    std::size_t hash = 0;
+    for (auto it = begin; it != end; ++it)
+    {
+      hash = hash * 1099511628211ULL + *it;
+    }
+    const auto range = lists.equal_range(hash);
+    G4int list = -1;
+    for (auto it = range.first; it != range.second; ++it)
+    {
+      const auto& candidates = fCandidates[it->second];
+      if (candidates.size() == static_cast<std::size_t>(end - begin)
+          && std::equal(begin, end, candidates.begin()))
+      {
+        list = it->second;
+        break;
+      }
+    }
+    if (list < 0)
+    {
+      list = static_cast<G4int>(fCandidates.size());
+      fCandidates.emplace_back(begin, end);
+      lists.emplace(hash, list);
+    }
+    fEmpty.SetBitNumber((G4int)cell, false);
+    fCandidateIndices[cell] = list;
+  }
 }
 
 //______________________________________________________________________________
@@ -348,10 +547,9 @@ void G4Voxelizer::BuildBitmasks(std::vector<G4double> boundaries[], G4SurfBits b
   {
     std::vector<G4double>& boundary = boundaries[k];
     G4int voxelsCount = (G4int)boundary.size() - 1;
-    G4SurfBits& bitmask = bitmasks[k];
-
     if (!countsOnly)
     {
+      G4SurfBits& bitmask = bitmasks[k];
       bitmask.Clear();
 #ifdef G4SPECSDEBUG
       G4cout << "Allocating bitmask..." << G4endl;
@@ -390,7 +588,7 @@ void G4Voxelizer::BuildBitmasks(std::vector<G4double> boundaries[], G4SurfBits b
       {
         if (!countsOnly)
         {
-          bitmask.SetBitNumber(i * bitsPerSlice + (G4int)j);
+          bitmasks[k].SetBitNumber(i * bitsPerSlice + (G4int)j);
         }
         candidatesCount[i]++;
         ++i;
@@ -437,7 +635,24 @@ void G4Voxelizer::DisplayListNodes() const
     {
       G4cout << "    Slice #" << i + 1 << ": [" << fBoundaries[j][i] << " ; "
              << fBoundaries[j][i + 1] << "] -> ";
-      bits.set(size, (const char*)fBitmasks[j].fAllBits + i * fNPerSlice * sizeof(G4int));
+      if (fBitmasks[j].GetNbits() != 0)
+      {
+        bits.set(size, (const char*)fBitmasks[j].fAllBits + i * fNPerSlice * sizeof(G4int));
+      }
+      else
+      {
+        // Solid voxelization retains boxes and candidate lists instead of masks.
+        bits.ResetAllBits();
+        for (std::size_t node = 0; node < fBoxes.size(); ++node)
+        {
+          const auto& box = fBoxes[node];
+          const G4int begin = std::max(0, BinarySearch(fBoundaries[j], box.pos[j] - box.hlen[j]));
+          if (i >= begin && (i == begin || fBoundaries[j][i] < box.pos[j] + box.hlen[j]))
+          {
+            bits.SetBitNumber((G4int)node);
+          }
+        }
+      }
       G4String result = GetCandidatesAsString(bits);
       G4cout << "[ " << result.c_str() << "]  " << G4endl;
     }
@@ -505,13 +720,12 @@ void G4Voxelizer::BuildReduceVoxels(std::vector<G4double> boundaries[],
 {
   for (auto k = 0; k <= 2; ++k)
   {
+    std::vector<G4int> mergings;
     std::vector<G4int>& candidatesCount = fCandidatesCounts[k];
     auto max = (G4int)candidatesCount.size();
     std::vector<G4VoxelInfo> voxels(max);
     G4VoxelComparator comp(voxels);
     std::set<G4int, G4VoxelComparator> voxelSet(comp);
-    std::vector<G4int> mergings;
-
     for (G4int j = 0; j < max; ++j)
     {
       G4VoxelInfo& voxel = voxels[j];
@@ -622,7 +836,15 @@ void G4Voxelizer::BuildReduceVoxels2(std::vector<G4double> boundaries[],
     G4double reduction = reductionRatio[k];
     if (reduction == 0)
     {
-      break;
+      std::vector<G4double>& boundary = boundaries[k];
+      if (boundary.size() > 2)
+      {
+        std::vector<G4double> reducedBoundary(2);
+        reducedBoundary[0] = boundary.front();
+        reducedBoundary[1] = boundary.back();
+        boundary = std::move(reducedBoundary);
+      }
+      continue;
     }
 
     G4int destination = (G4int)(reduction * max) + 1;
@@ -636,27 +858,28 @@ void G4Voxelizer::BuildReduceVoxels2(std::vector<G4double> boundaries[],
     }
     G4double average = ((G4double)total / max) / reduction;
 
-    std::vector<G4int> mergings;
-
     std::vector<G4double>& boundary = boundaries[k];
-    std::vector<G4double> reducedBoundary(destination);
+    std::vector<G4double> reducedBoundary;
+    reducedBoundary.reserve(destination);
 
-    G4int sum = 0, cur = 0;
+    G4int sum = 0;
     for (G4int i = 0; i < max; ++i)
     {
       sum += candidatesCount[i];
-      if (sum > average * (cur + 1) || i == 0)
+      if (sum > average * (reducedBoundary.size() + 1) || i == 0)
       {
-        G4double val = boundary[i];
-        reducedBoundary[cur] = val;
-        ++cur;
-        if (cur == destination)
+        // Keep room for the upper endpoint. The count-weighted selection can
+        // produce fewer boundaries than requested; never leave zero-filled
+        // entries between the selected boundaries and the upper endpoint.
+        //
+        if (reducedBoundary.size() == static_cast<std::size_t>(destination - 1))
         {
           break;
         }
+        reducedBoundary.push_back(boundary[i]);
       }
     }
-    reducedBoundary[destination - 1] = boundary[max];
+    reducedBoundary.push_back(boundary[max]);
     boundaries[k] = std::move(reducedBoundary);
   }
 }
@@ -664,13 +887,11 @@ void G4Voxelizer::BuildReduceVoxels2(std::vector<G4double> boundaries[],
 //______________________________________________________________________________
 void G4Voxelizer::Voxelize(std::vector<G4VSolid*>& solids, std::vector<G4Transform3D>& transforms)
 {
+  Clear();
   BuildVoxelLimits(solids, transforms);
   BuildBoundaries();
-  BuildBitmasks(fBoundaries, fBitmasks);
   BuildBoundingBox();
-  BuildEmpty();  // this does not work well for multi-union,
-                 // actually only makes performance slower,
-                 // these are only pre-calculated but not used by multi-union
+  BuildSolidCandidates();
 
   for (auto& fCandidatesCount : fCandidatesCounts)
   {
@@ -717,8 +938,9 @@ void G4Voxelizer::CreateMiniVoxels(std::vector<G4double> boundaries[], G4SurfBit
 }
 
 //______________________________________________________________________________
-void G4Voxelizer::Voxelize(std::vector<G4VFacet*>& facets)
+void G4Voxelizer::Voxelize(std::vector<G4VFacet*>& facets, G4bool buildSafetyVoxels)
 {
+  Clear();
   G4int maxVoxels = fMaxVoxels;
   G4ThreeVector reductionRatio = fReductionRatio;
 
@@ -785,45 +1007,48 @@ void G4Voxelizer::Voxelize(std::vector<G4VFacet*>& facets)
 
     BuildBitmasks(fBoundaries, fBitmasks);
 
-    G4ThreeVector reductionRatioMini;
-
-    G4SurfBits bitmasksMini[3];
-
-    // section for building mini voxels
-
-    std::vector<G4double> miniBoundaries[3];
-
-    for (auto i = 0; i <= 2; ++i)
+    if (buildSafetyVoxels)
     {
-      miniBoundaries[i] = fBoundaries[i];
+      G4ThreeVector reductionRatioMini;
+
+      G4SurfBits bitmasksMini[3];
+
+      // section for building mini voxels
+
+      std::vector<G4double> miniBoundaries[3];
+
+      for (auto i = 0; i <= 2; ++i)
+      {
+        miniBoundaries[i] = fBoundaries[i];
+      }
+
+      G4int voxelsCountMini = (fCountOfVoxels >= 1000) ? 100 : G4int(fCountOfVoxels / 10);
+
+      SetReductionRatio(voxelsCountMini, reductionRatioMini);
+
+#ifdef G4SPECSDEBUG
+      G4cout << "Building reduced voxels..." << G4endl;
+#endif
+
+      BuildReduceVoxels(miniBoundaries, reductionRatioMini);
+
+#ifdef G4SPECSDEBUG
+      G4int total = CountVoxels(miniBoundaries);
+      G4cout << "Total number of mini voxels: " << total << G4endl;
+#endif
+
+#ifdef G4SPECSDEBUG
+      G4cout << "Building mini bitmasks..." << G4endl;
+#endif
+
+      BuildBitmasks(miniBoundaries, bitmasksMini);
+
+#ifdef G4SPECSDEBUG
+      G4cout << "Creating Mini Voxels..." << G4endl;
+#endif
+
+      CreateMiniVoxels(miniBoundaries, bitmasksMini);
     }
-
-    G4int voxelsCountMini = (fCountOfVoxels >= 1000) ? 100 : G4int(fCountOfVoxels / 10);
-
-    SetReductionRatio(voxelsCountMini, reductionRatioMini);
-
-#ifdef G4SPECSDEBUG
-    G4cout << "Building reduced voxels..." << G4endl;
-#endif
-
-    BuildReduceVoxels(miniBoundaries, reductionRatioMini);
-
-#ifdef G4SPECSDEBUG
-    G4int total = CountVoxels(miniBoundaries);
-    G4cout << "Total number of mini voxels: " << total << G4endl;
-#endif
-
-#ifdef G4SPECSDEBUG
-    G4cout << "Building mini bitmasks..." << G4endl;
-#endif
-
-    BuildBitmasks(miniBoundaries, bitmasksMini);
-
-#ifdef G4SPECSDEBUG
-    G4cout << "Creating Mini Voxels..." << G4endl;
-#endif
-
-    CreateMiniVoxels(miniBoundaries, bitmasksMini);
 
 #ifdef G4SPECSDEBUG
     G4cout << "Building bounding box..." << G4endl;
@@ -842,10 +1067,10 @@ void G4Voxelizer::Voxelize(std::vector<G4VFacet*>& facets)
 #endif
     // deallocate fields unnecessary during runtime
     //
-    fBoxes.resize(0);
+    std::vector<G4VoxelBox>().swap(fBoxes);
     for (auto i = 0; i < 3; ++i)
     {
-      fCandidatesCounts[i].resize(0);
+      std::vector<G4int>().swap(fCandidatesCounts[i]);
       fBitmasks[i].Clear();
     }
   }
@@ -955,6 +1180,18 @@ G4int G4Voxelizer::GetCandidatesVoxelArray(const G4ThreeVector& point, std::vect
 {
   // Method returning the candidates corresponding to the passed point
 
+  if (fBitmasks[0].GetNbits() == 0 && !fCandidateIndices.empty())
+  {
+    list.clear();
+    for (const auto candidate : GetCandidates(point))
+    {
+      if (crossed == nullptr || !crossed->TestBitNumber(candidate))
+      {
+        list.push_back(candidate);
+      }
+    }
+    return static_cast<G4int>(list.size());
+  }
   list.clear();
 
   for (auto i = 0; i <= 2; ++i)
@@ -973,12 +1210,12 @@ G4int G4Voxelizer::GetCandidatesVoxelArray(const G4ThreeVector& point, std::vect
 
   if (fNPerSlice == 1)
   {
-    unsigned int mask = 0xFFffFFff;
+    unsigned int mask = GetCandidateMaskWord(0, fTotalCandidates);
     G4int slice;
     if (fBoundaries[0].size() > 2)
     {
       slice = BinarySearch(fBoundaries[0], point.x());
-      if ((mask = ((unsigned int*)fBitmasks[0].fAllBits)[slice]) == 0u)
+      if ((mask &= ((unsigned int*)fBitmasks[0].fAllBits)[slice]) == 0u)
       {
         return 0;
       }
@@ -1007,11 +1244,14 @@ G4int G4Voxelizer::GetCandidatesVoxelArray(const G4ThreeVector& point, std::vect
   }
   else
   {
-    unsigned int *masks[3], mask;  // masks for X,Y,Z axis
+    unsigned int* masks[3] = {};  // masks for X,Y,Z axis
     for (auto i = 0; i <= 2; ++i)
     {
-      G4int slice = BinarySearch(fBoundaries[i], point[i]);
-      masks[i] = ((unsigned int*)fBitmasks[i].fAllBits) + slice * fNPerSlice;
+      if (fBoundaries[i].size() > 2)
+      {
+        G4int slice = BinarySearch(fBoundaries[i], point[i]);
+        masks[i] = ((unsigned int*)fBitmasks[i].fAllBits) + slice * fNPerSlice;
+      }
     }
     unsigned int* maskCrossed = crossed != nullptr ? (unsigned int*)crossed->fAllBits : nullptr;
 
@@ -1020,15 +1260,15 @@ G4int G4Voxelizer::GetCandidatesVoxelArray(const G4ThreeVector& point, std::vect
       // Logic "and" of the masks along the 3 axes x, y, z:
       // removing "if (!" and ") continue" => slightly slower
       //
-      if ((mask = masks[0][i]) == 0u)
+      unsigned int mask = GetCandidateMaskWord(i, fTotalCandidates);
+      for (auto axis = 0; axis <= 2; ++axis)
       {
-        continue;
+        if ((masks[axis] != nullptr) && ((mask &= masks[axis][i]) == 0u))
+        {
+          break;
+        }
       }
-      if ((mask &= masks[1][i]) == 0u)
-      {
-        continue;
-      }
-      if ((mask &= masks[2][i]) == 0u)
+      if (mask == 0u)
       {
         continue;
       }
@@ -1057,16 +1297,16 @@ G4int G4Voxelizer::GetCandidatesVoxelArray(const std::vector<G4int>& voxels,
 
   if (fNPerSlice == 1)
   {
-    unsigned int mask;
-    if ((mask = ((unsigned int*)bitmasks[0].fAllBits)[voxels[0]]) == 0u)
+    unsigned int mask = GetCandidateMaskWord(0, fTotalCandidates);
+    for (auto axis = 0; axis <= 2; ++axis)
     {
-      return 0;
+      if ((fBoundaries[axis].size() > 2)
+          && ((mask &= ((unsigned int*)bitmasks[axis].fAllBits)[voxels[axis]]) == 0u))
+      {
+        return 0;
+      }
     }
-    if ((mask &= ((unsigned int*)bitmasks[1].fAllBits)[voxels[1]]) == 0u)
-    {
-      return 0;
-    }
-    if ((mask &= ((unsigned int*)bitmasks[2].fAllBits)[voxels[2]]) == 0u)
+    if (mask == 0u)
     {
       return 0;
     }
@@ -1078,10 +1318,13 @@ G4int G4Voxelizer::GetCandidatesVoxelArray(const std::vector<G4int>& voxels,
   }
   else
   {
-    unsigned int *masks[3], mask;  // masks for X,Y,Z axis
+    unsigned int* masks[3] = {};  // masks for X,Y,Z axis
     for (auto i = 0; i <= 2; ++i)
     {
-      masks[i] = ((unsigned int*)bitmasks[i].fAllBits) + voxels[i] * fNPerSlice;
+      if (fBoundaries[i].size() > 2)
+      {
+        masks[i] = ((unsigned int*)bitmasks[i].fAllBits) + voxels[i] * fNPerSlice;
+      }
     }
     unsigned int* maskCrossed = crossed != nullptr ? (unsigned int*)crossed->fAllBits : nullptr;
 
@@ -1090,15 +1333,15 @@ G4int G4Voxelizer::GetCandidatesVoxelArray(const std::vector<G4int>& voxels,
       // Logic "and" of the masks along the 3 axes x, y, z:
       // removing "if (!" and ") continue" => slightly slower
       //
-      if ((mask = masks[0][i]) == 0u)
+      unsigned int mask = GetCandidateMaskWord(i, fTotalCandidates);
+      for (auto axis = 0; axis <= 2; ++axis)
       {
-        continue;
+        if ((masks[axis] != nullptr) && ((mask &= masks[axis][i]) == 0u))
+        {
+          break;
+        }
       }
-      if ((mask &= masks[1][i]) == 0u)
-      {
-        continue;
-      }
-      if ((mask &= masks[2][i]) == 0u)
+      if (mask == 0u)
       {
         continue;
       }
@@ -1118,6 +1361,29 @@ G4int G4Voxelizer::GetCandidatesVoxelArray(const std::vector<G4int>& voxels,
 {
   // Method returning the candidates corresponding to the passed point
 
+  if (fBitmasks[0].GetNbits() == 0 && !fCandidateIndices.empty())
+  {
+    list.clear();
+
+    // This overload accepts a const voxel vector; compute the existing flat index.
+    //
+    const G4int index = GetVoxelsIndex(voxels);
+    if (index >= 0 && static_cast<std::size_t>(index) < fCandidateIndices.size())
+    {
+      const G4int entry = fCandidateIndices[index];
+      if (entry >= 0)
+      {
+        for (const auto candidate : fCandidates[entry])
+        {
+          if (crossed == nullptr || !crossed->TestBitNumber(candidate))
+          {
+            list.push_back(candidate);
+          }
+        }
+      }
+    }
+    return static_cast<G4int>(list.size());
+  }
   return GetCandidatesVoxelArray(voxels, fBitmasks, list, crossed);
 }
 
@@ -1331,10 +1597,17 @@ G4int G4Voxelizer::AllocatedMemory()
              + fCandidatesCounts[2].capacity());
   size += fBitmasks[0].GetNbytes() + fBitmasks[1].GetNbytes() + fBitmasks[2].GetNbytes();
 
-  auto csize = (G4int)fCandidates.size();
-  for (G4int i = 0; i < csize; ++i)
+  size += fCandidateIndices.capacity() * sizeof(G4int);
+  size += fCandidates.capacity() * sizeof(std::vector<G4int>);
+  for (const auto& candidates : fCandidates)
   {
-    size += sizeof(vector<G4int>) + fCandidates[i].capacity() * sizeof(G4int);
+    size += candidates.capacity() * sizeof(G4int);
+  }
+  size += fVoxelBoxes.capacity() * sizeof(G4VoxelBox);
+  size += fVoxelBoxesCandidates.capacity() * sizeof(std::vector<G4int>);
+  for (const auto& candidates : fVoxelBoxesCandidates)
+  {
+    size += candidates.capacity() * sizeof(G4int);
   }
 
   return size;

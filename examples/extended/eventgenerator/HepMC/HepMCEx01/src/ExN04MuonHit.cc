@@ -66,7 +66,8 @@ G4bool ExN04MuonHit::operator==(const ExN04MuonHit& right) const
 void ExN04MuonHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Circle circle(fpos);
     circle.SetScreenSize(0.04);
     circle.SetFillStyle(G4Circle::filled);

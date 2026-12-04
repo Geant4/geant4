@@ -81,5 +81,4 @@ void OpticksHitHandler::CollectHits()
   sphotons.shrink_to_fit();
   G4CXOpticks::Get()->reset(eventID);
   QSim::Get()->reset(eventID);
-
 }

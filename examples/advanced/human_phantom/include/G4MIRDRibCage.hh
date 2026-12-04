@@ -28,36 +28,35 @@
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
 //
-#ifndef G4MIRDRibCage_h
-#define G4MIRDRibCage_h 1
+#ifndef G4MIRDRIBCAGE_H
+#define G4MIRDRIBCAGE_H
 
-#include "G4VPhysicalVolume.hh"
 #include "G4VOrgan.hh"
+#include "G4VPhysicalVolume.hh"
 
 class G4VPhysicalVolume;
 class G4LogicalVolume;
 
-class G4MIRDRibCage: public G4VOrgan
+class G4MIRDRibCage : public G4VOrgan
 {
-public:
+  public:
+    G4MIRDRibCage();
+    ~G4MIRDRibCage() override = default;
+    G4VPhysicalVolume* Construct(const G4String&, G4VPhysicalVolume*, const G4String&, G4bool,
+                                 G4bool) override;
 
-  G4MIRDRibCage();
-  ~G4MIRDRibCage() override = default;
-  G4VPhysicalVolume* Construct(const G4String&,G4VPhysicalVolume*,  
-				    const G4String&, G4bool, G4bool) override;
-
-private:
-  G4VPhysicalVolume* fPhysRib1;
-  G4VPhysicalVolume* fPhysRib2;
-  G4VPhysicalVolume* fPhysRib3;
-  G4VPhysicalVolume* fPhysRib4;
-  G4VPhysicalVolume* fPhysRib5;
-  G4VPhysicalVolume* fPhysRib6;
-  G4VPhysicalVolume* fPhysRib7;
-  G4VPhysicalVolume* fPhysRib8;
-  G4VPhysicalVolume* fPhysRib9;
-  G4VPhysicalVolume* fPhysRib10;
-  G4VPhysicalVolume* fPhysRib11;
-  G4VPhysicalVolume* fPhysRib12;
+  private:
+    G4VPhysicalVolume* fPhysRib1;
+    G4VPhysicalVolume* fPhysRib2;
+    G4VPhysicalVolume* fPhysRib3;
+    G4VPhysicalVolume* fPhysRib4;
+    G4VPhysicalVolume* fPhysRib5;
+    G4VPhysicalVolume* fPhysRib6;
+    G4VPhysicalVolume* fPhysRib7;
+    G4VPhysicalVolume* fPhysRib8;
+    G4VPhysicalVolume* fPhysRib9;
+    G4VPhysicalVolume* fPhysRib10;
+    G4VPhysicalVolume* fPhysRib11;
+    G4VPhysicalVolume* fPhysRib12;
 };
 #endif

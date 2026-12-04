@@ -16,7 +16,7 @@
    types and for e+/e-
 
  It was moved in extended examples from novice/N07 with removal of
- novice examples. 
+ novice examples.
 
  <i> Note: Since this example utilizes its own RE06SteppingVerbose for the
  timing measurement, the user cannot get the ordinary verbosity with
@@ -42,7 +42,7 @@
  is the class which instantiating RE06Run class object.  In
  RE06RunAction::EndOfRunAction(const G4Run*) method, RE06Run object
  is analized to output the run summary.
-         
+
 ## Changing calorimeter geometries without re-building a world volume
 
  In RE06DetectorConstruction, all solids, logical and physical volumes
@@ -53,7 +53,7 @@
  for changing the number of parameterized volumes, and also
  RE06DetectorConstruction::SetSerialGeometry(G4bool) for changing the
  position of placed volumes.
- 
+
 ## Defining geometrical regions and setting production thresholds for each region
 
   Setting production thresholds (so-called production cuts) to individual
@@ -65,7 +65,7 @@
    a) who is simulating most complex geometry such as an LHC detector,
    b) and who has enough experience of simulating EM showers in matter.
   We strongly recommend to compare the simulated results of this new
-  feature with the results of the same geometry but having uniform 
+  feature with the results of the same geometry but having uniform
   production thresholds. Setting completely different cut values for
   individual region may break the coherent and comprehensive accuracy
   of the simulation. Thus such cut values should be carefully optimized
@@ -99,7 +99,7 @@
  (and scorers) defined in the parallel world "ParallelScoringWorld", the
  name of the parallel world which is defined in main() as
  an argument of RE06ParallelWorld constructor.
- 
+
  As implemented in RE06ParallelWorld::SetupGeometry(), the world volume of
  the parallel world is obtained by GetWorld() method as a clone copy of the
  world volume of the mass geometry. The user should not create the world volume.
@@ -116,7 +116,7 @@
  RE06SteppingVerbose class has two G4SliceTimer class objects for each
  detector region. One G4SliceTimer is measuring the time spent by a step
  in a region for all types of particles, and another is measuring for
- e+/e- only. 
+ e+/e- only.
 
  RE06SteppingVerbose::InitializeTimers() is invoked by RE06RunAction::
  BeginOfRunAction(), and checks the number of regions appear in the
@@ -144,11 +144,26 @@
     when "Idle>" prompt appears.
 
  - vis.mac \n
-    Setting visualization parameters. This macro file will be called 
+    Setting visualization parameters. This macro file will be called
     automatically when interactive execution starts.
 
+ - `exampleRE06.MIC.in`: Run 300 events with the default setup and print region and
+   material-cuts-couple information.
+ - `exampleRE06.fileIO.in`: Store and retrieve physics tables in binary and ASCII formats
+   with different regional production cuts, run ten events per configuration and remove
+   the temporary table directories.
+ - `exampleRE06.large_N.in`: Run four sets of 1000 events while varying regional
+   production cuts and changing the absorber and gap materials to aluminium and water.
+ - `retrieve.mac`: Retrieve binary physics tables from physTable, then test changed
+   production cuts and absorber/gap materials in three ten-event runs.
+ - `retrieve_org.mac`: Retrieve binary physics tables from physTable with the original
+   regional cuts, print region and material-cuts-couple information, and run one event
+   followed by ten events.
+ - `store.mac`: Set regional production cuts, run one event and save binary physics
+   tables in physTable for the retrieval macros.
+
 ## UI commands defined in this example
- 
+
 - Select Material of the Absorber, Gap, add materials:
 ```
 /RE06/setAbsMat matName

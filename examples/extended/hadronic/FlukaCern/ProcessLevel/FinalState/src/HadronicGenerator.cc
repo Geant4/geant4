@@ -192,7 +192,8 @@ HadronicGenerator::HadronicGenerator(const G4String physicsCase)
   ions->CreateAllIsomer();
 
   // FLUKA ADAPTATION
-  if (fPhysicsCase == "CFLUKAHI") {
+  if (fPhysicsCase == "CFLUKAHI")
+  {
 #ifdef G4_USE_FLUKA
 
     // IMPORTANT: Initialize the FLUKA interface here.
@@ -244,7 +245,8 @@ HadronicGenerator::HadronicGenerator(const G4String physicsCase)
   G4INCLXXInterface* theINCLmodel = new G4INCLXXInterface;
   const G4bool useAblaDeExcitation = false;  // By default INCL uses Preco: set "true" to use
                                              // ABLA DeExcitation
-  if (theINCLmodel && useAblaDeExcitation) {
+  if (theINCLmodel && useAblaDeExcitation)
+  {
     G4AblaInterface* theAblaInterface = new G4AblaInterface;
     theINCLmodel->SetDeExcitation(theAblaInterface);
   }
@@ -320,22 +322,26 @@ HadronicGenerator::HadronicGenerator(const G4String physicsCase)
     const G4double qgspMinE = G4HadronicParameters::Instance()->GetMinEnergyTransitionQGS_FTF();
     theFTFPmodel->SetMinEnergy(0.0);
     theFTFPmodel_belowThreshold->SetMinEnergy(0.0);
-    if (fPhysicsCase == "FTFP_BERT_ATL") {
+    if (fPhysicsCase == "FTFP_BERT_ATL")
+    {
       theBERTmodel->SetMaxEnergy(bertMaxE_ATL);
       theIonBICmodel->SetMaxEnergy(bertMaxE_ATL);
       theFTFPmodel_aboveThreshold->SetMinEnergy(ftfpMinE_ATL);
       theFTFPmodel_constrained->SetMinEnergy(ftfpMinE_ATL);
     }
-    else {
+    else
+    {
       theBERTmodel->SetMaxEnergy(bertMaxE);
       theIonBICmodel->SetMaxEnergy(bertMaxE);
       theFTFPmodel_aboveThreshold->SetMinEnergy(ftfpMinE);
       theFTFPmodel_constrained->SetMinEnergy(ftfpMinE);
     }
-    if (fPhysicsCase == "FTFP_INCLXX") {
+    if (fPhysicsCase == "FTFP_INCLXX")
+    {
       theINCLmodel->SetMaxEnergy(bertMaxE);
     }
-    if (fPhysicsCase == "QGSP_BERT" || fPhysicsCase == "QGSP_BIC") {
+    if (fPhysicsCase == "QGSP_BERT" || fPhysicsCase == "QGSP_BIC")
+    {
       theFTFPmodel_constrained->SetMaxEnergy(ftfpMaxE);
       theFTFPmodel_belowThreshold->SetMaxEnergy(ftfpMaxE);
       theQGSPmodel->SetMinEnergy(qgspMinE);
@@ -562,7 +568,8 @@ HadronicGenerator::HadronicGenerator(const G4String physicsCase)
     ProcessPair(G4AntiOmegabMinus::Definition(), theAntiOmegabMinusInelasticProcess));
 
   // FLUKA ADAPTATION
-  if (fPhysicsCase == "CFLUKAHI") {
+  if (fPhysicsCase == "CFLUKAHI")
+  {
 #ifdef G4_USE_FLUKA
     fPhysicsCaseIsSupported = true;
 
@@ -647,7 +654,8 @@ HadronicGenerator::HadronicGenerator(const G4String physicsCase)
 #endif
   }
   // G4 XS
-  else {
+  else
+  {
     // Add the cross sections to the corresponding hadronic processes
     thePionMinusInelasticProcess->AddDataSet(thePionMinusXSdata);
     thePionPlusInelasticProcess->AddDataSet(thePionPlusXSdata);
@@ -714,7 +722,8 @@ HadronicGenerator::HadronicGenerator(const G4String physicsCase)
   }
 
   // FLUKA HADRON - NUCLEUS INELASTIC MODEL
-  if (fPhysicsCase == "CFLUKAHI") {
+  if (fPhysicsCase == "CFLUKAHI")
+  {
 #ifdef G4_USE_FLUKA
 
     // FLUKA HADRON - NUCLEUS INELASTIC MODEL
@@ -808,22 +817,26 @@ HadronicGenerator::HadronicGenerator(const G4String physicsCase)
   //       "QGSP_BIC", "FTFP_INCLXX"), all hadron types and all energies are covered
   //       by combining different hadronic models - similarly (but not identically)
   //       to the corresponding physics lists.
-  if (fPhysicsCase == "BIC" || fPhysicsCase == "QGSP_BIC") {
+  if (fPhysicsCase == "BIC" || fPhysicsCase == "QGSP_BIC")
+  {
     // The BIC model is applicable to nucleons and pions,
     // whereas in the physics list QGSP_BIC it is used only for nucleons
     fPhysicsCaseIsSupported = true;
     theProtonInelasticProcess->RegisterMe(theBICmodel);
     theNeutronInelasticProcess->RegisterMe(theBICmodel);
-    if (fPhysicsCase == "BIC") {
+    if (fPhysicsCase == "BIC")
+    {
       thePionMinusInelasticProcess->RegisterMe(theBICmodel);
       thePionPlusInelasticProcess->RegisterMe(theBICmodel);
     }
-    else {
+    else
+    {
       thePionMinusInelasticProcess->RegisterMe(theBERTmodel);
       thePionPlusInelasticProcess->RegisterMe(theBERTmodel);
     }
   }
-  else if (fPhysicsCase == "INCL" || fPhysicsCase == "FTFP_INCLXX") {
+  else if (fPhysicsCase == "INCL" || fPhysicsCase == "FTFP_INCLXX")
+  {
     // We consider here for simplicity only nucleons and pions
     // (although recent versions of INCL can handle others particles as well)
     fPhysicsCaseIsSupported = true;
@@ -843,7 +856,8 @@ HadronicGenerator::HadronicGenerator(const G4String physicsCase)
     theAlphaInelasticProcess->RegisterMe(theIonBICmodel);
     theIonInelasticProcess->RegisterMe(theIonBICmodel);
   }
-  if (fPhysicsCase == "QGSP" || fPhysicsCase == "QGSP_BERT" || fPhysicsCase == "QGSP_BIC") {
+  if (fPhysicsCase == "QGSP" || fPhysicsCase == "QGSP_BERT" || fPhysicsCase == "QGSP_BIC")
+  {
     fPhysicsCaseIsSupported = true;
     thePionMinusInelasticProcess->RegisterMe(theQGSPmodel);
     thePionPlusInelasticProcess->RegisterMe(theQGSPmodel);
@@ -935,10 +949,12 @@ HadronicGenerator::HadronicGenerator(const G4String physicsCase)
     theAntiHe3InelasticProcess->RegisterMe(theFTFPmodel);
     theAntiAlphaInelasticProcess->RegisterMe(theFTFPmodel);
     G4TheoFSGenerator* theFTFPmodelToBeUsed = theFTFPmodel_aboveThreshold;
-    if (fPhysicsCase == "FTFP") {
+    if (fPhysicsCase == "FTFP")
+    {
       theFTFPmodelToBeUsed = theFTFPmodel;
     }
-    else if (fPhysicsCase == "QGSP_BERT" || fPhysicsCase == "QGSP_BIC") {
+    else if (fPhysicsCase == "QGSP_BERT" || fPhysicsCase == "QGSP_BIC")
+    {
       theFTFPmodelToBeUsed = theFTFPmodel_constrained;
     }
     thePionMinusInelasticProcess->RegisterMe(theFTFPmodelToBeUsed);
@@ -1002,7 +1018,8 @@ HadronicGenerator::HadronicGenerator(const G4String physicsCase)
     theIonInelasticProcess->RegisterMe(theFTFPmodelToBeUsed);
   }
 
-  if (!fPhysicsCaseIsSupported) {
+  if (!fPhysicsCaseIsSupported)
+  {
     G4cerr << "ERROR: Not supported final-state hadronic inelastic physics case !" << fPhysicsCase
            << G4endl << "\t Re-try by choosing one of the following:" << G4endl
            << "\t - Hadronic models : BERT, BIC, IonBIC, INCL, FTFP, QGSP" << G4endl
@@ -1037,7 +1054,8 @@ G4bool HadronicGenerator::IsApplicable(G4ParticleDefinition* projectileDefinitio
   G4bool isApplicable = true;
   // No restrictions for "physics list proxies" because they cover all hadron types and energies.
   // For the individual models, instead, we need to consider their limitations.
-  if (fPhysicsCase == "BERT") {
+  if (fPhysicsCase == "BERT")
+  {
     // We consider BERT model below 15 GeV
     if (((projectileDefinition != G4PionMinus::Definition())
          && (projectileDefinition != G4PionPlus::Definition())
@@ -1054,7 +1072,8 @@ G4bool HadronicGenerator::IsApplicable(G4ParticleDefinition* projectileDefinitio
       isApplicable = false;
     }
   }
-  else if (fPhysicsCase == "QGSP") {
+  else if (fPhysicsCase == "QGSP")
+  {
     // We consider QGSP above 2 GeV and not for ions or anti-ions
     if (projectileEnergy < 2.0 * CLHEP::GeV || projectileDefinition == G4Deuteron::Definition()
         || projectileDefinition == G4Triton::Definition()
@@ -1069,7 +1088,8 @@ G4bool HadronicGenerator::IsApplicable(G4ParticleDefinition* projectileDefinitio
       isApplicable = false;
     }
   }
-  else if (fPhysicsCase == "BIC" || fPhysicsCase == "INCL") {
+  else if (fPhysicsCase == "BIC" || fPhysicsCase == "INCL")
+  {
     // We consider BIC and INCL models only for pions and nucleons below 10 GeV
     // (although in recent versions INCL is capable of handling more hadrons
     // and up to higher energies)
@@ -1082,7 +1102,8 @@ G4bool HadronicGenerator::IsApplicable(G4ParticleDefinition* projectileDefinitio
       isApplicable = false;
     }
   }
-  else if (fPhysicsCase == "IonBIC") {
+  else if (fPhysicsCase == "IonBIC")
+  {
     // We consider IonBIC models only for deuteron, triton, He3, alpha
     // with energies below 10 GeV / nucleon
     if (!((projectileDefinition == G4Deuteron::Definition()
@@ -1128,7 +1149,8 @@ G4VParticleChange* HadronicGenerator::GenerateInteraction(
   // the target material) - was already done by the constructor of the class.
   G4VParticleChange* aChange = nullptr;
 
-  if (projectileDefinition == nullptr) {
+  if (projectileDefinition == nullptr)
+  {
     G4cerr << "ERROR: projectileDefinition is NULL !" << G4endl;
     return aChange;
   }
@@ -1138,7 +1160,8 @@ G4VParticleChange* HadronicGenerator::GenerateInteraction(
   //       << "\t" << projectileEnergy/CLHEP::GeV
   //       << " GeV \t" << projectileDirection
   //       << "\t" << ( targetMaterial ? targetMaterial->GetName() : "NULL" );
-  if (!IsApplicable(projectileDefinition, projectileEnergy)) {
+  if (!IsApplicable(projectileDefinition, projectileEnergy))
+  {
     // G4cout << " -> NOT applicable !" ; //<< G4endl;  // Debugging print-out
     return aChange;
   }
@@ -1187,19 +1210,23 @@ G4VParticleChange* HadronicGenerator::GenerateInteraction(
   // need to be treated slightly differently
   G4HadronicProcess* theProcess = nullptr;
   G4ParticleDefinition* theProjectileDef = nullptr;
-  if (projectileDefinition->IsGeneralIon()) {
+  if (projectileDefinition->IsGeneralIon())
+  {
     theProjectileDef = G4GenericIon::Definition();
   }
-  else {
+  else
+  {
     theProjectileDef = projectileDefinition;
   }
   auto mapIndex = fProcessMap.find(theProjectileDef);
   if (mapIndex != fProcessMap.end()) theProcess = mapIndex->second;
-  if (theProcess != nullptr) {
+  if (theProcess != nullptr)
+  {
     aChange = theProcess->PostStepDoIt(*gTrack, *step);
     //**************************************************
   }
-  else {
+  else
+  {
     G4cerr << "ERROR: theProcess is nullptr !" << G4endl;
   }
   fLastHadronicProcess = theProcess;
@@ -1219,13 +1246,16 @@ G4double HadronicGenerator::GetImpactParameter() const
   G4HadronicInteraction* hadInteraction = GetHadronicInteraction();
   G4HadronicInteraction* wantedHadInteraction =
     const_cast<G4HadronicProcess*>(hadProcess)->GetHadronicModel("FTFP");
-  if (hadInteraction != nullptr && hadInteraction == wantedHadInteraction) {
+  if (hadInteraction != nullptr && hadInteraction == wantedHadInteraction)
+  {
     // FTFP has handled the inelastic hadronic interaction.
     G4TheoFSGenerator* theoFSGenerator = dynamic_cast<G4TheoFSGenerator*>(hadInteraction);
-    if (theoFSGenerator != nullptr) {
+    if (theoFSGenerator != nullptr)
+    {
       const G4FTFModel* ftfModel =
         dynamic_cast<const G4FTFModel*>(theoFSGenerator->GetHighEnergyGenerator());
-      if (ftfModel != nullptr) {
+      if (ftfModel != nullptr)
+      {
         // ftfModel points to the G4FTFModel object instance that handled the
         // inelastic hadronic interaction.
         impactParameter = ftfModel->GetImpactParameter();
@@ -1245,12 +1275,15 @@ G4int HadronicGenerator::GetNumberOfProjectileSpectatorNucleons() const
   G4HadronicInteraction* hadInteraction = GetHadronicInteraction();
   G4HadronicInteraction* wantedHadInteraction =
     const_cast<G4HadronicProcess*>(hadProcess)->GetHadronicModel("FTFP");
-  if (hadInteraction != nullptr && hadInteraction == wantedHadInteraction) {
+  if (hadInteraction != nullptr && hadInteraction == wantedHadInteraction)
+  {
     G4TheoFSGenerator* theoFSGenerator = dynamic_cast<G4TheoFSGenerator*>(hadInteraction);
-    if (theoFSGenerator != nullptr) {
+    if (theoFSGenerator != nullptr)
+    {
       const G4FTFModel* ftfModel =
         dynamic_cast<const G4FTFModel*>(theoFSGenerator->GetHighEnergyGenerator());
-      if (ftfModel != nullptr) {
+      if (ftfModel != nullptr)
+      {
         numProjectileSpectatorNucleons = ftfModel->GetNumberOfProjectileSpectatorNucleons();
         // G4cout << "\t numProjectileSpectatorNucleons = "
         //  << numProjectileSpectatorNucleons << G4endl;
@@ -1269,12 +1302,15 @@ G4int HadronicGenerator::GetNumberOfTargetSpectatorNucleons() const
   G4HadronicInteraction* hadInteraction = GetHadronicInteraction();
   G4HadronicInteraction* wantedHadInteraction =
     const_cast<G4HadronicProcess*>(hadProcess)->GetHadronicModel("FTFP");
-  if (hadInteraction != nullptr && hadInteraction == wantedHadInteraction) {
+  if (hadInteraction != nullptr && hadInteraction == wantedHadInteraction)
+  {
     G4TheoFSGenerator* theoFSGenerator = dynamic_cast<G4TheoFSGenerator*>(hadInteraction);
-    if (theoFSGenerator != nullptr) {
+    if (theoFSGenerator != nullptr)
+    {
       const G4FTFModel* ftfModel =
         dynamic_cast<const G4FTFModel*>(theoFSGenerator->GetHighEnergyGenerator());
-      if (ftfModel != nullptr) {
+      if (ftfModel != nullptr)
+      {
         numTargetSpectatorNucleons = ftfModel->GetNumberOfTargetSpectatorNucleons();
         // G4cout << "\t numTargetSpectatorNucleons = " << numTargetSpectatorNucleons << G4endl;
       }
@@ -1292,12 +1328,15 @@ G4int HadronicGenerator::GetNumberOfNNcollisions() const
   G4HadronicInteraction* hadInteraction = GetHadronicInteraction();
   G4HadronicInteraction* wantedHadInteraction =
     const_cast<G4HadronicProcess*>(hadProcess)->GetHadronicModel("FTFP");
-  if (hadInteraction != nullptr && hadInteraction == wantedHadInteraction) {
+  if (hadInteraction != nullptr && hadInteraction == wantedHadInteraction)
+  {
     G4TheoFSGenerator* theoFSGenerator = dynamic_cast<G4TheoFSGenerator*>(hadInteraction);
-    if (theoFSGenerator != nullptr) {
+    if (theoFSGenerator != nullptr)
+    {
       const G4FTFModel* ftfModel =
         dynamic_cast<const G4FTFModel*>(theoFSGenerator->GetHighEnergyGenerator());
-      if (ftfModel != nullptr) {
+      if (ftfModel != nullptr)
+      {
         numNNcollisions = ftfModel->GetNumberOfNNcollisions();
         // G4cout << "\t numNNcollisions = " << numNNcollisions << G4endl;
       }

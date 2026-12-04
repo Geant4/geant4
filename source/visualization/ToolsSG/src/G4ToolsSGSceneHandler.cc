@@ -38,40 +38,40 @@
 #include "G4ToolsSGNode.hh"
 #include "G4TransportationManager.hh"
 
-#include <tools/sg/markers>
-#include <tools/sg/matrix>
-#include <tools/sg/rgba>
-#include <tools/sg/separator>
+#include <tools/sg/markers.hh>
+#include <tools/sg/matrix.hh>
+#include <tools/sg/rgba.hh>
+#include <tools/sg/separator.hh>
 
-#include <tools/sg/atb_vertices>
-#include <tools/sg/draw_style>
+#include <tools/sg/atb_vertices.hh>
+#include <tools/sg/draw_style.hh>
 #ifdef TOOLS_USE_FREETYPE
-#  include <tools/sg/strings>
+#  include <tools/sg/strings.hh>
 
-#  include <tools/font/lato_regular_ttf>
-#  include <tools/font/roboto_bold_ttf>
-#  include <toolx/sg/text_freetype>
-#  include <toolx/sg/text_freetype_marker>
+#  include <tools/font/lato_regular_ttf.hh>
+#  include <tools/font/roboto_bold_ttf.hh>
+#  include <toolx/sg/text_freetype.hh>
+#  include <toolx/sg/text_freetype_marker.hh>
 #else
-#  include <tools/sg/dummy_freetype>
-#  include <tools/sg/text_hershey_marker>
+#  include <tools/sg/dummy_freetype.hh>
+#  include <tools/sg/text_hershey_marker.hh>
 #endif
 
 // for plotting:
-#include <tools/histo/h1d>
-#include <tools/histo/h2d>
-#include <tools/sg/path>
-#include <tools/sg/plots>
-#include <tools/sg/search>
+#include <tools/histo/h1d.hh>
+#include <tools/histo/h2d.hh>
+#include <tools/sg/path.hh>
+#include <tools/sg/plots.hh>
+#include <tools/sg/search.hh>
 
 #include <utility>
 
-#include <tools/sg/dummy_freetype>
-#include <tools/sg/event_dispatcher>
-#include <tools/sg/h2plot_cp>
-#include <tools/sg/light_off>
-#include <tools/sg/plotter_some_styles>
-#include <tools/sg/plotter_style>
+#include <tools/sg/dummy_freetype.hh>
+#include <tools/sg/event_dispatcher.hh>
+#include <tools/sg/h2plot_cp.hh>
+#include <tools/sg/light_off.hh>
+#include <tools/sg/plotter_some_styles.hh>
+#include <tools/sg/plotter_style.hh>
 
 G4int G4ToolsSGSceneHandler::fSceneIdCount = 0;
 

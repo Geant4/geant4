@@ -69,11 +69,13 @@ G4VParticleChange* GB03BOptnSplitOrKillOnBoundary::GenerateBiasingFinalState(con
     // -- the technique or not:
     G4double trial = G4UniformRand();  // -- Note: G4UniformRand() is thread-safe
                                        // -- engine for random numbers
-    if (trial <= fApplyProbability) {
+    if (trial <= fApplyProbability)
+    {
       // -- Get z component of track, to see if it moves forward or backward:
       G4double pz = track->GetMomentum().z();
 
-      if (pz > 0.0) {
+      if (pz > 0.0)
+      {
         // -------------------------------------------------
         // Here, we are moving "forward". We do "splitting":
         // -------------------------------------------------
@@ -95,7 +97,8 @@ G4VParticleChange* GB03BOptnSplitOrKillOnBoundary::GenerateBiasingFinalState(con
         // we will then have the primary and N-1 clones of it, hence the
         // splitting by a factor N:
         fParticleChange.SetNumberOfSecondaries(fSplittingFactor - 1);
-        for (G4int iSplit = 1; iSplit < fSplittingFactor; iSplit++) {
+        for (G4int iSplit = 1; iSplit < fSplittingFactor; iSplit++)
+        {
           auto clone = new G4Track(*track);
           clone->SetWeight(weightOfTrack);
           fParticleChange.AddSecondary(clone);
@@ -107,7 +110,8 @@ G4VParticleChange* GB03BOptnSplitOrKillOnBoundary::GenerateBiasingFinalState(con
         return &fParticleChange;
       }
 
-      else {
+      else
+      {
         // --------------------------------------------------------------
         // Here, we are moving backward. We do killing, playing a russian
         // roulette, killing 1/fSplittingFactor of the tracks in average:
@@ -126,11 +130,13 @@ G4VParticleChange* GB03BOptnSplitOrKillOnBoundary::GenerateBiasingFinalState(con
 
         // Decide to kill, keeping 1/fSplittingFactor of tracks:
         G4double survivingProbability = 1.0 / fSplittingFactor;
-        if (random > survivingProbability) {
+        if (random > survivingProbability)
+        {
           // We ask for the the track to be killed:
           fParticleChange.ProposeTrackStatus(fStopAndKill);
         }
-        else {
+        else
+        {
           // In this case, the track survives. We change its weight
           // to conserve weight among killed and survival tracks:
           fParticleChange.ProposeParentWeight(initialWeight * fSplittingFactor);

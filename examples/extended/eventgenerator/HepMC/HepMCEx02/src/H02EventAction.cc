@@ -49,7 +49,8 @@ void H02EventAction::BeginOfEventAction(const G4Event* anEvent)
   G4cout << "Print out primary information" << G4endl;
   G4int nVtx = anEvent->GetNumberOfPrimaryVertex();
   G4int i;
-  for (i = 0; i < nVtx; i++) {
+  for (i = 0; i < nVtx; i++)
+  {
     const G4PrimaryVertex* primaryVertex = anEvent->GetPrimaryVertex(i);
     primaryVertex->Print();
   }

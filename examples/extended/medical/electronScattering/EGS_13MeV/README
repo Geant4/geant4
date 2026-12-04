@@ -3,9 +3,9 @@ EGSnrc Simulations
 ------------------
 
 These results were computed with EGSnrc using tutorial codes.
-For each geometry, 20E6 primaries were simulated and a phase 
+For each geometry, 20E6 primaries were simulated and a phase
 space was scored after the exit window.
-Data analysis was performed using the beamdp program 
+Data analysis was performed using the beamdp program
 by Ma and Rogers included in BEAMnrc distribution.
 
 
@@ -18,7 +18,7 @@ Electron Stepping Algorithm : PRESTA-II
 Boundary Crossing Algoritm : EXACT with skin parameter=3
 Electron tracking cut : 10keV
 Photon tracking cut : 10keV
-					
+
 
 References:
 ----------

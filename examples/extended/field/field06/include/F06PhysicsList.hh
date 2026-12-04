@@ -26,8 +26,8 @@
 /// \file F06PhysicsList.hh
 /// \brief Definition of the F06PhysicsList class
 
-#ifndef F06PhysicsList_h
-#define F06PhysicsList_h 1
+#ifndef F06PHYSICSLIST_H
+#define F06PHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"

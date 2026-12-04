@@ -12,7 +12,7 @@
 /testem/det/setSizeYZ 10 cm
 #
 /testem/phys/addPhysics  local	# em physics
-###/testem/phys/addPhysics  emstandard_opt3  	# em physics 
+###/testem/phys/addPhysics  emstandard_opt3  	# em physics
 #
 /run/initialize
 #

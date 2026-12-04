@@ -26,8 +26,8 @@
 /// \file LXeEventMessenger.hh
 /// \brief Definition of the LXeEventMessenger class
 
-#ifndef LXeEventMessenger_h
-#define LXeEventMessenger_h 1
+#ifndef LXEEVENTMESSENGER_H
+#define LXEEVENTMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

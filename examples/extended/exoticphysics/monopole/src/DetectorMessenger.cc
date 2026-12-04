@@ -93,19 +93,23 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fMaterCmd) {
+  if (command == fMaterCmd)
+  {
     fDetector->SetMaterial(newValue);
   }
 
-  if (command == fSizeXCmd) {
+  if (command == fSizeXCmd)
+  {
     fDetector->SetSizeX(fSizeXCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fSizeYZCmd) {
+  if (command == fSizeYZCmd)
+  {
     fDetector->SetSizeYZ(fSizeYZCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fStepSizeCmd) {
+  if (command == fStepSizeCmd)
+  {
     fDetector->SetMaxStepSize(fStepSizeCmd->GetNewDoubleValue(newValue));
   }
 }

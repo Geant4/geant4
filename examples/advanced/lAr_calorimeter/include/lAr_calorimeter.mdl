@@ -1797,10 +1797,10 @@
 			    default_color 	TRUE)
 			nlines     	1
 			max_width  	653
-			label      	
+			label
 |
 |lAr_calorimeter advanded
-|example. 
+|example.
 |Second repository (February 03)
 |
 |
@@ -1819,7 +1819,7 @@
 			    default_color 	TRUE)
 			nlines     	1
 			max_width  	1137
-			label      	
+			label
 |
 |
 |
@@ -1838,7 +1838,7 @@
 			    default_color 	TRUE)
 			nlines     	8
 			max_width  	1087
-			label      	
+			label
 |
 |
 			)
@@ -2965,7 +2965,7 @@
 			    default_color 	TRUE)
 			nlines     	11
 			max_width  	938
-			label      	
+			label
 |
 |
 			)))))
@@ -2985,7 +2985,7 @@
 		    (object Attribute
 			tool       	"Cplusplus"
 			name       	"FilesEncoding"
-			value      	(value Text 
+			value      	(value Text
 |v1:WFCALAnalysisManager.hh,3e4d010a
 |YFCALAnalysisMessenger.hh,3e4d010a
 |PFCALCalorHit.hh,3e4d0109
@@ -3014,7 +3014,7 @@
 		    (object Attribute
 			tool       	"Cplusplus"
 			name       	"CodeItemsEncoding"
-			value      	(value Text 
+			value      	(value Text
 |v3:FCALAnalysisManager,t,B,,A,308,778
 |FCALAnalysisMessenger,t,C,,A,25f,3bd
 |FCALCalorHit,t,D,,A,816,ba6

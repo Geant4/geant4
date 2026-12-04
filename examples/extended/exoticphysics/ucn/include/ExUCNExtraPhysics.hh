@@ -26,8 +26,8 @@
 /// \file ExUCNExtraPhysics.hh
 /// \brief Definition of the ExUCNExtraPhysics class
 
-#ifndef ExUCNExtraPhysics_h
-#define ExUCNExtraPhysics_h 1
+#ifndef EXUCNEXTRAPHYSICS_H
+#define EXUCNEXTRAPHYSICS_H
 
 #include "G4VPhysicsConstructor.hh"
 

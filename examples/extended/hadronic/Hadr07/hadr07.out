@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -97,7 +97,7 @@ NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use 
  Use WendtFissionModel           0
  Use NRESP71Model                1
  Use DBRC                        0
- PHP use Poisson                 0
+ Multiplicity (Poisson/BetweenInts/Bernoulli) 2
  PHP check                       1
  CHECK HP NAMES                  0
  Enable DEBUG                    0
@@ -105,6 +105,8 @@ NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use 
 =======================================================
 
 @@@ G4ParticleHPInelastic instantiated for particle neutron/n    data directory is /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Inelastic
+NeutronHP: /Capture file for Z = 18, A = 36 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Capture/CrossSection/18_37_Argon
+NeutronHP: /Capture file for Z = 18, A = 38 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Capture/CrossSection/18_39_Argon
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -337,7 +339,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -388,7 +390,7 @@ Index : 1     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=2.430000s Real=2.706686s Sys=0.000000s
+  User=2.540000s Real=2.563470s Sys=0.000000s
 
  ======================== run summary =====================
 
@@ -396,47 +398,47 @@ Run Summary
     1        30 cm  of Li7 (density: 1.85 g/cm3 )
 
  Process calls frequency :
-                Decay=     18             NoProcess=  99383      RadioactiveDecay=    186
-                 Rayl=   1526        Transportation=  58532               annihil=    132
-                compt=  52116                  conv=    139                 eBrem=    734
-                eIoni= 107423                 hIoni=    209            hadElastic=  86061
-              ionIoni= 171843                   msc=     70            nCaptureHP=      4
-     neutronInelastic=  14197                  phot=    763         photonNuclear=     18
+                Decay=     18             NoProcess=  99536      RadioactiveDecay=    162
+                 Rayl=   1514        Transportation=  58630               annihil=    124
+                compt=  52417                  conv=    133                 eBrem=    716
+                eIoni= 107664                 hIoni=    193            hadElastic=  86181
+              ionIoni= 171657                   msc=     59            nCaptureHP=      2
+     neutronInelastic=  14240                  phot=    751         photonNuclear=     18
 
 
- Edep in absorber 1 = 6.92 MeV	(15.8 keV-->22.2 MeV)
- Energy leakage     = 4.61 MeV	(157 eV -->15.7 MeV)
+ Edep in absorber 1 = 6.89 MeV	(15.8 keV-->16.5 MeV)
+ Energy leakage     = 4.65 MeV	(157 eV -->15.7 MeV)
  Energy total       = 11.5 MeV	(347 keV-->32.2 MeV)
 
  List of created particles in absorber 1:
-  Be8[3030.00000]:       4  Emean =    7.63 keV	( 3.18 keV --> 10.8 keV)	mean life = 0 ps 
-            He6:     178  Emean =    1.28 MeV	( 866 keV --> 1.34 MeV)	mean life = 1.16 s  
-            Li6:     178  Emean =     761 eV 	( 27.1 eV  --> 1.4 keV)	stable
-            Li7:   99205  Emean =     563 keV	( 1.79 meV --> 6.22 MeV)	stable
-            Li8:       4  Emean =     245 keV	( 3.85 keV --> 488 keV)	mean life = 1.21 s  
-          alpha:     334  Emean =    1.16 MeV	( 55.2 keV --> 4.02 MeV)	stable
-      anti_nu_e:     182  Emean =    2.06 MeV	( 233 keV --> 9.81 MeV)	stable
-       deuteron:     178  Emean =     426 keV	( 290 keV --> 447 keV)	stable
-             e+:     139  Emean =    1.74 MeV	( 153 keV --> 3.54 MeV)	stable
-             e-:   52826  Emean =     248 keV	( 100 eV  --> 9.4 MeV)	stable
-          gamma:   14124  Emean =    2.49 MeV	( 1.51 keV --> 4.89 MeV)	stable
-        neutron:   14894  Emean =    3.64 MeV	( 3.91 keV --> 13.6 MeV)	mean life = 14.7 min
-         triton:      18  Emean =    1.24 MeV	( 1.18 MeV --> 1.29 MeV)	mean life = 17.8 y  
+  Be8[3030.00000]:       2  Emean =       7 keV	( 3.18 keV --> 10.8 keV)	mean life = 0 ps 
+            He6:     158  Emean =    1.28 MeV	( 866 keV --> 1.34 MeV)	mean life = 1.16 s  
+            Li6:     158  Emean =     753 eV 	( 13.1 eV  --> 1.4 keV)	stable
+            Li7:   99378  Emean =     559 keV	( 1.79 meV --> 6.22 MeV)	stable
+            Li8:       2  Emean =     355 keV	( 222 keV --> 488 keV)	mean life = 1.21 s  
+          alpha:     330  Emean =    1.17 MeV	( 136 keV --> 3.41 MeV)	stable
+      anti_nu_e:     160  Emean =    2.02 MeV	( 233 keV --> 9.81 MeV)	stable
+       deuteron:     158  Emean =     426 keV	( 290 keV --> 447 keV)	stable
+             e+:     133  Emean =    1.78 MeV	( 206 keV --> 3.53 MeV)	stable
+             e-:   53102  Emean =     248 keV	( 100 eV  --> 4.67 MeV)	stable
+          gamma:   14137  Emean =    2.51 MeV	( 1.51 keV --> 4.89 MeV)	stable
+        neutron:   14967  Emean =    3.62 MeV	( 3.91 keV --> 13.6 MeV)	mean life = 14.7 min
+         triton:      18  Emean =    1.22 MeV	( 1.18 MeV --> 1.28 MeV)	mean life = 17.8 y  
 
  List of particles emerging from absorbers :
-      anti_nu_e:     182  Emean =    2.06 MeV	( 233 keV --> 9.81 MeV)
-             e+:       7  Emean =    1.72 MeV	( 794 keV --> 3.25 MeV)
-             e-:     179  Emean =     1.8 MeV	( 13.3 keV --> 4.31 MeV)
-          gamma:   13204  Emean =    1.68 MeV	( 4.43 keV --> 4.63 MeV)
-        neutron:   10693  Emean =    2.18 MeV	( 13.8 eV  --> 14.1 MeV)
+      anti_nu_e:     160  Emean =    2.02 MeV	( 233 keV --> 9.81 MeV)
+             e+:       9  Emean =    1.69 MeV	( 794 keV --> 3.25 MeV)
+             e-:     186  Emean =    1.83 MeV	( 13.3 keV --> 4.31 MeV)
+          gamma:   13235  Emean =    1.69 MeV	( 4.43 keV --> 4.63 MeV)
+        neutron:   10725  Emean =    2.18 MeV	( 13.8 eV  --> 14.1 MeV)
 
- Nb of events with primary absorbed = 87 %,   transmit = 6.8 %,   reflected = 6.3 %
+ Nb of events with primary absorbed = 87 %,   transmit = 6.8 %,   reflected = 6 %
 
 --------- Ranecu engine status ---------
  Initial seed (index) = 0
- Current couple of seeds = 1300300343, 877972569
+ Current couple of seeds = 1081472142, 1126557362
 ----------------------------------------
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 11 of which, static: 0
-Dynamic pools deleted: 11 / Total memory freed: 0.041 MB
+Dynamic pools deleted: 11 / Total memory freed: 0.043 MB
 ============================================================

@@ -27,60 +27,59 @@
 /// \brief Implementation of the SteppingAction class
 
 #include "SteppingAction.hh"
+
 #include "DetectorConstruction.hh"
 
-#include "G4Step.hh"
-#include "G4Event.hh"
-#include "G4RunManager.hh"
-#include "G4LogicalVolume.hh"
-#include <CLHEP/Units/SystemOfUnits.h>
-
 #include "G4AnalysisManager.hh"
+#include "G4Event.hh"
+#include "G4LogicalVolume.hh"
+#include "G4RunManager.hh"
+#include "G4Step.hh"
+
+#include <CLHEP/Units/SystemOfUnits.h>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void SteppingAction::UserSteppingAction(const G4Step* step)
 {
+  G4String volumeName = step->GetPreStepPoint()->GetTouchableHandle()->GetVolume()->GetName();
 
-    G4String volumeName = step->GetPreStepPoint()->GetTouchableHandle()
-                            ->GetVolume()->GetName();
+  // if a particle enters the detector volume
+  if (step->GetPreStepPoint()->GetStepStatus() == G4StepStatus::fGeomBoundary
+      && volumeName == "Detector")
+  {
+    G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
-    //if a particle enters the detector volume
-    if (step->GetPreStepPoint()-> GetStepStatus()==G4StepStatus::fGeomBoundary&&
-        volumeName=="Detector")
+    // e- spectrum
+    if (step->GetTrack()->GetDefinition()->GetParticleName() == "e-")
     {
-        G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
+      // coordinate in the horizontal plane
+      G4double eElectron = step->GetPreStepPoint()->GetTotalEnergy() / CLHEP::GeV;
 
-        //e- spectrum
-        if(step->GetTrack()->GetDefinition()->GetParticleName()=="e-")
-        {
-            //coordinate in the horizontal plane
-            G4double eElectron = step->GetPreStepPoint()->GetTotalEnergy()/CLHEP::GeV;
-
-            //filling histogram
-            analysisManager->FillH1(0, eElectron);
-        }
-
-        //e+ spectrum
-        if(step->GetTrack()->GetDefinition()->GetParticleName()=="e+")
-        {
-            //coordinate in the horizontal plane
-            G4double ePositron = step->GetPreStepPoint()->GetTotalEnergy()/CLHEP::GeV;
-
-            //filling histogram
-            analysisManager->FillH1(1, ePositron);
-        }
-
-        //gamma spectrum
-        if(step->GetTrack()->GetDefinition()->GetParticleName()=="gamma")
-        {
-            //coordinate in the horizontal plane
-            G4double eGamma = step->GetPreStepPoint()->GetTotalEnergy()/CLHEP::GeV;
-
-            //filling histogram
-            analysisManager->FillH1(2, eGamma);
-        }
+      // filling histogram
+      analysisManager->FillH1(0, eElectron);
     }
+
+    // e+ spectrum
+    if (step->GetTrack()->GetDefinition()->GetParticleName() == "e+")
+    {
+      // coordinate in the horizontal plane
+      G4double ePositron = step->GetPreStepPoint()->GetTotalEnergy() / CLHEP::GeV;
+
+      // filling histogram
+      analysisManager->FillH1(1, ePositron);
+    }
+
+    // gamma spectrum
+    if (step->GetTrack()->GetDefinition()->GetParticleName() == "gamma")
+    {
+      // coordinate in the horizontal plane
+      G4double eGamma = step->GetPreStepPoint()->GetTotalEnergy() / CLHEP::GeV;
+
+      // filling histogram
+      analysisManager->FillH1(2, eGamma);
+    }
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -83,7 +83,8 @@ Par04ParallelFullSensitiveDetector::~Par04ParallelFullSensitiveDetector() = defa
 void Par04ParallelFullSensitiveDetector::Initialize(G4HCofThisEvent* aHCE)
 {
   fHitsCollection = new Par04HitsCollection(SensitiveDetectorName, collectionName[0]);
-  if (fHitCollectionID < 0) {
+  if (fHitCollectionID < 0)
+  {
     fHitCollectionID = G4SDManager::GetSDMpointer()->GetCollectionID(fHitsCollection);
   }
   aHCE->AddHitsCollection(fHitCollectionID, fHitsCollection);
@@ -103,20 +104,24 @@ G4bool Par04ParallelFullSensitiveDetector::ProcessHits(G4Step* aStep, G4Touchabl
   G4int rowNo = touchable->GetCopyNumber(2);
 
   G4int hitID = fNbOfLayers * fNbOfSlices * rowNo + fNbOfLayers * sliceNo + layerNo;
-  if (layerNo >= fNbOfLayers) {
+  if (layerNo >= fNbOfLayers)
+  {
     G4cout << "ERROR, problem with  Layer IDs: " << layerNo << " > " << fNbOfLayers << G4endl;
     return false;
   }
-  if (sliceNo >= fNbOfSlices) {
+  if (sliceNo >= fNbOfSlices)
+  {
     G4cout << "ERROR, problem with Slice IDs: " << sliceNo << " >= " << fNbOfSlices << G4endl;
     return false;
   }
-  if (rowNo >= fNbOfRows) {
+  if (rowNo >= fNbOfRows)
+  {
     G4cout << "ERROR, problem with Row  IDs: " << rowNo << " >= " << fNbOfRows << G4endl;
     return false;
   }
   auto hit = fHitsMap[hitID].get();
-  if (hit == nullptr) {
+  if (hit == nullptr)
+  {
     fHitsMap[hitID] = std::unique_ptr<Par04Hit>(new Par04Hit());
     hit = fHitsMap[hitID].get();
     hit->SetPhiId(sliceNo);
@@ -143,7 +148,8 @@ G4bool Par04ParallelFullSensitiveDetector::ProcessHits(G4Step* aStep, G4Touchabl
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void Par04ParallelFullSensitiveDetector::EndOfEvent(G4HCofThisEvent*)
 {
-  for (const auto& hits : fHitsMap) {
+  for (const auto& hits : fHitsMap)
+  {
     fHitsCollection->insert(new Par04Hit(*hits.second.get()));
   }
   fHitsMap.clear();

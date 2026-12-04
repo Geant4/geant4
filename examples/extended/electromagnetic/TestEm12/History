@@ -1,8 +1,19 @@
 # Example TestEm12 History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-10-07 I. Hrivnacova (testem12-V11-04-01)
+- Clear geometry stores and cached volume/solid pointers when reconstructing
+  the detector, preventing stale-pointer access after geometry reinitialization.
+- Open geometry and notify the run manager when scaling the sphere radii;
+  update the layer thickness as well.
+- Include zero-energy-deposit steps in primary and charged-secondary step-size
+  histograms.
+Developed with assistance from OpenAI Codex.
 
 ## 2026-04-17 Sebastien Incerti (testem12-V11-04-00)
 - Reduction of the number of DNA physics constructors in the perspective of Geant4 12

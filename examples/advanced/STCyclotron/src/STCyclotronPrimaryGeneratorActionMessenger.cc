@@ -27,43 +27,44 @@
 //
 
 #include "STCyclotronPrimaryGeneratorActionMessenger.hh"
+
 #include "STCyclotronPrimaryGeneratorAction.hh"
-#include "G4UIdirectory.hh"
-#include "G4UIcmdWithADouble.hh"
+
 #include "G4SystemOfUnits.hh"
+#include "G4UIcmdWithADouble.hh"
+#include "G4UIdirectory.hh"
 #include "G4UnitsTable.hh"
 
-STCyclotronPrimaryGeneratorActionMessenger::STCyclotronPrimaryGeneratorActionMessenger(STCyclotronPrimaryGeneratorAction* primary)
-  :fG4Primary(primary)
+STCyclotronPrimaryGeneratorActionMessenger::STCyclotronPrimaryGeneratorActionMessenger(
+  STCyclotronPrimaryGeneratorAction* primary)
+  : fG4Primary(primary)
 {
-    // Change beam current
-    fBeamCurrent = new G4UIdirectory("/setBeamCurrent/");
-    fBeamCurrent -> SetGuidance("Change the beam current of the cyclotron");
+  // Change beam current
+  fBeamCurrent = new G4UIdirectory("/setBeamCurrent/");
+  fBeamCurrent->SetGuidance("Change the beam current of the cyclotron");
 
-    fChangeBeamCurrentCmd = new G4UIcmdWithADouble("/setBeamCurrent/beamCurrent", this);
-    fChangeBeamCurrentCmd -> SetGuidance("Change the value of the current (in ampere)."
-	                                   "\nThe default value is 30E-6 ampere.");
-    fChangeBeamCurrentCmd -> SetParameterName("BeamCurrent", true);
-    fChangeBeamCurrentCmd -> SetRange("BeamCurrent > 0.");
-    fChangeBeamCurrentCmd -> SetDefaultValue(30.E-6);
-    fChangeBeamCurrentCmd -> AvailableForStates(G4State_Idle);
-    
-   }
+  fChangeBeamCurrentCmd = new G4UIcmdWithADouble("/setBeamCurrent/beamCurrent", this);
+  fChangeBeamCurrentCmd->SetGuidance(
+    "Change the value of the current (in ampere)."
+    "\nThe default value is 30E-6 ampere.");
+  fChangeBeamCurrentCmd->SetParameterName("BeamCurrent", true);
+  fChangeBeamCurrentCmd->SetRange("BeamCurrent > 0.");
+  fChangeBeamCurrentCmd->SetDefaultValue(30.E-6);
+  fChangeBeamCurrentCmd->AvailableForStates(G4State_Idle);
+}
 
 STCyclotronPrimaryGeneratorActionMessenger::~STCyclotronPrimaryGeneratorActionMessenger()
 {
-    delete fBeamCurrent; 
-    delete fChangeBeamCurrentCmd; 
-    
+  delete fBeamCurrent;
+  delete fChangeBeamCurrentCmd;
 }
 
-void STCyclotronPrimaryGeneratorActionMessenger::SetNewValue(G4UIcommand* command,G4String newValue)
+void STCyclotronPrimaryGeneratorActionMessenger::SetNewValue(G4UIcommand* command,
+                                                             G4String newValue)
 {
-  
-  if( command == fChangeBeamCurrentCmd)
-    {
-      G4double updatedValue  = fChangeBeamCurrentCmd -> GetNewDoubleValue(newValue);
-      fG4Primary -> SetBeamCurrent(updatedValue);
-    }
-  
+  if (command == fChangeBeamCurrentCmd)
+  {
+    G4double updatedValue = fChangeBeamCurrentCmd->GetNewDoubleValue(newValue);
+    fG4Primary->SetBeamCurrent(updatedValue);
+  }
 }

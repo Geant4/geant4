@@ -20,7 +20,7 @@
 /analysis/setFileName mu+
 #
 /analysis/h1/set  1 100 0    30 cm  #step size
-/analysis/h1/set  2 100 0    2 GeV  #continuous Edeposited 
+/analysis/h1/set  2 100 0    2 GeV  #continuous Edeposited
 /analysis/h1/set  3 100 0 1000 GeV  #Etransfered by ionisation
 /analysis/h1/set  4 100 0 1000 GeV  #Etransfered by brems
 /analysis/h1/set  5 100 0 1000 GeV  #Etransfered by (e+,e-) prod

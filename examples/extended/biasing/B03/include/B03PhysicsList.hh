@@ -26,8 +26,8 @@
 /// \file B03PhysicsList.hh
 /// \brief Definition of the B03PhysicsList class
 
-#ifndef B03PhysicsList_h
-#define B03PhysicsList_h 1
+#ifndef B03PHYSICSLIST_H
+#define B03PHYSICSLIST_H
 
 #include "G4GeometrySampler.hh"
 #include "G4VUserPhysicsList.hh"

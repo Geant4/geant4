@@ -27,7 +27,7 @@ List of fixes included in this public patch since the public release 9.4.p03:
         protection against big scattering angles for e+- (E > 20 MeV); the
         protection cuts tail of scattering angles to avoid artificial
         scattering of high energy e+-.
-      o G4WentzelVIModel: fixed algorithm for sampling of single scattering 
+      o G4WentzelVIModel: fixed algorithm for sampling of single scattering
         along step.
       o G4WentzelOKandVIxSection: fixed incorrect angular limit for protons.
         Fixed screening function for low Z materials.
@@ -52,7 +52,7 @@ List of fixes included in this public patch since the public release 9.4.p03:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 9.4 or 9.4.p03.
   o  Technical notes distributed for release 9.4 are also applicable and

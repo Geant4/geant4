@@ -71,40 +71,41 @@ class PrimaryGeneratorAction;
  *
  */
 
-class PrimaryGeneratorMessenger : public G4UImessenger {
-public:
-  explicit PrimaryGeneratorMessenger(PrimaryGeneratorAction *aPrimaryGeneratorAction);
-  ~PrimaryGeneratorMessenger();
+class PrimaryGeneratorMessenger : public G4UImessenger
+{
+  public:
+    explicit PrimaryGeneratorMessenger(PrimaryGeneratorAction* aPrimaryGeneratorAction);
+    ~PrimaryGeneratorMessenger();
 
-public:
-  void SetNewValue(G4UIcommand *command, G4String newValues);
-  G4String GetCurrentValue(G4UIcommand *command);
+  public:
+    void SetNewValue(G4UIcommand* command, G4String newValues);
+    G4String GetCurrentValue(G4UIcommand* command);
 
-private:
-  /// Pointer to the primmary generator
-  PrimaryGeneratorAction *fPrimaryGenerator;
+  private:
+    /// Pointer to the primmary generator
+    PrimaryGeneratorAction* fPrimaryGenerator;
 
-private:
-  /// Directory for UI commands
-  G4UIdirectory *fDirectory;
+  private:
+    /// Directory for UI commands
+    G4UIdirectory* fDirectory;
 #ifdef WITHROOT
-  /// Command specyfing if primary event should be read from file
-  G4UIcmdWithABool *fReadInputCmd;
-  /// Command to set the path to the input file
-  G4UIcmdWithAString *fPathInputCmd;
-  /// Command to set ID of the first event to be read from the file
-  G4UIcmdWithAnInteger *fStartFromEventCmd;
+    /// Command specyfing if primary event should be read from file
+    G4UIcmdWithABool* fReadInputCmd;
+    /// Command to set the path to the input file
+    G4UIcmdWithAString* fPathInputCmd;
+    /// Command to set ID of the first event to be read from the file
+    G4UIcmdWithAnInteger* fStartFromEventCmd;
 #endif
-  /// Command to set the sigma of the Gaussian momentum spread
-  G4UIcmdWithADouble *fMomentumSpreadCmd;
-  /// Command to set the type of transverse beam position spread
-  G4UIcmdWithAString *fBeamSpreadTypeCmd;
-  /// Command to set the size of beam position spread along X axis
-  G4UIcmdWithADoubleAndUnit *fBeamSpreadXCmd;
-  /// Command to set the size of beam position spread along Y axis
-  G4UIcmdWithADoubleAndUnit *fBeamSpreadYCmd;
-  /// Command to set the initial beam position size along Z axis
-  G4UIcmdWithADoubleAndUnit *fBeamZ0Cmd;
+    /// Command to set the sigma of the Gaussian momentum spread
+    G4UIcmdWithADouble* fMomentumSpreadCmd;
+    /// Command to set the type of transverse beam position spread
+    G4UIcmdWithAString* fBeamSpreadTypeCmd;
+    /// Command to set the size of beam position spread along X axis
+    G4UIcmdWithADoubleAndUnit* fBeamSpreadXCmd;
+    /// Command to set the size of beam position spread along Y axis
+    G4UIcmdWithADoubleAndUnit* fBeamSpreadYCmd;
+    /// Command to set the initial beam position size along Z axis
+    G4UIcmdWithADoubleAndUnit* fBeamZ0Cmd;
 };
 
 #endif /*PRIMARYGENERATORMMESSENGER_HH */

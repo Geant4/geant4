@@ -34,12 +34,48 @@
 #include "G4VSolid.hh"
 
 #include "G4AffineTransform.hh"
+#include "G4GeomTaskHelper.hh"
+#include "G4GeometryManager.hh"
 #include "G4GeometryTolerance.hh"
 #include "G4QuickRand.hh"
 #include "G4SolidStore.hh"
 #include "G4VisExtent.hh"
 #include "G4VoxelLimits.hh"
 #include "globals.hh"
+
+#include <algorithm>
+#include <cstdint>
+#include <utility>
+#include <vector>
+
+namespace
+{
+template<typename F>
+G4bool ParallelFor(std::size_t count, std::size_t grain, F&& task)
+{
+#ifdef G4MULTITHREADED
+  G4GeometryManager* geomManager = G4GeometryManager::GetInstance();
+  if (count < 2 * grain || geomManager->IsSerialGetMassForced()
+      || geomManager->IsSerialGetPointOnSurfaceForced())
+  {
+    return false;
+  }
+
+  auto workerContext = [](std::size_t, const auto& run) {
+    G4GeomTaskHelper::ScopedGeometryWorkspaces workspaces;
+    run();
+  };
+
+  return G4GeomTaskHelper::ParallelForWithWorkerContext(count, grain, std::forward<F>(task),
+                                                        workerContext);
+#else
+  (void)count;
+  (void)grain;
+  (void)task;
+  return false;
+#endif
+}
+}  // namespace
 
 //////////////////////////////////////////////////////////////////////////
 //
@@ -220,11 +256,9 @@ G4double G4VSolid::GetCubicVolume()
 
 G4double G4VSolid::EstimateCubicVolume(G4int nStat, G4double epsilon) const
 {
-  G4int iInside = 0;
-  G4double px, py, pz, volume, halfepsilon;
+  std::atomic<G4int> iInside = 0;
+  G4double volume, halfepsilon;
   G4double minX = 0., maxX = 0., minY = 0., maxY = 0., minZ = 0., maxZ = 0.;
-  G4ThreeVector p;
-  EInside in;
 
   // values needed for CalculateExtent signature
   G4VoxelLimits limit;  // unlimited
@@ -246,21 +280,33 @@ G4double G4VSolid::EstimateCubicVolume(G4int nStat, G4double epsilon) const
   }
   halfepsilon = 0.5 * epsilon;
 
-  G4QuickRand(1234567890);  // set seed
-  for (auto i = 0; i < nStat; ++i)
-  {
-    px = minX - halfepsilon + (maxX - minX + epsilon) * G4QuickRand();
-    py = minY - halfepsilon + (maxY - minY + epsilon) * G4QuickRand();
-    pz = minZ - halfepsilon + (maxZ - minZ + epsilon) * G4QuickRand();
-    p = G4ThreeVector(px, py, pz);
-    in = Inside(p);
-    if (in != kOutside)
+  auto sample = [&](std::size_t begin, std::size_t end, std::size_t worker) {
+    (void)worker;
+    G4int localInside = 0;
+    std::uint64_t rng = G4GeomTaskHelper::MixSeed(1234567890ULL + begin);
+    for (auto i = begin; i < end; ++i)
     {
-      ++iInside;
+      (void)i;
+      G4double px = minX - halfepsilon + (maxX - minX + epsilon) * G4GeomTaskHelper::UnitRand(rng);
+      G4double py = minY - halfepsilon + (maxY - minY + epsilon) * G4GeomTaskHelper::UnitRand(rng);
+      G4double pz = minZ - halfepsilon + (maxZ - minZ + epsilon) * G4GeomTaskHelper::UnitRand(rng);
+      G4ThreeVector p = G4ThreeVector(px, py, pz);
+      EInside in = Inside(p);
+      if (in != kOutside)
+      {
+        ++localInside;
+      }
     }
+    iInside.fetch_add(localInside, std::memory_order_relaxed);
+  };
+
+  if (!ParallelFor(static_cast<std::size_t>(nStat), 16384, sample))
+  {
+    sample(0, static_cast<std::size_t>(nStat), 0);
   }
-  volume =
-    (maxX - minX + epsilon) * (maxY - minY + epsilon) * (maxZ - minZ + epsilon) * iInside / nStat;
+  volume = (maxX - minX + epsilon) * (maxY - minY + epsilon) * (maxZ - minZ + epsilon)
+           * iInside.load(std::memory_order_relaxed) / nStat;
+
   return volume;
 }
 
@@ -359,106 +405,117 @@ G4double G4VSolid::EstimateSurfaceArea(G4int nstat, G4double ell) const
 
   // Calculate surface area
   //
-  G4QuickRand(1234567890);  // set seed
-  G4int icount = 0;
-  for (auto i = 0; i < npoints; ++i)
+  std::atomic<G4int> icount{0};
+  auto sample = [&](std::size_t begin, std::size_t end, std::size_t worker) {
+    (void)worker;
+    G4int localCount = 0;
+    std::uint64_t rng = G4GeomTaskHelper::MixSeed(1234567890ULL + begin);
+    for (auto i = begin; i < end; ++i)
+    {
+      (void)i;
+      G4double px = minX + dX * G4GeomTaskHelper::UnitRand(rng);
+      G4double py = minY + dY * G4GeomTaskHelper::UnitRand(rng);
+      G4double pz = minZ + dZ * G4GeomTaskHelper::UnitRand(rng);
+      G4ThreeVector p = G4ThreeVector(px, py, pz);
+      EInside in = Inside(p);
+      G4double dist = 0;
+      if (in == kInside)
+      {
+        if (DistanceToOut(p) >= eps)
+        {
+          continue;
+        }
+        G4int icase = 0;
+        if (Inside(G4ThreeVector(px - del, py, pz)) != kInside)
+        {
+          icase += 1;
+        }
+        if (Inside(G4ThreeVector(px + del, py, pz)) != kInside)
+        {
+          icase += 2;
+        }
+        if (Inside(G4ThreeVector(px, py - del, pz)) != kInside)
+        {
+          icase += 4;
+        }
+        if (Inside(G4ThreeVector(px, py + del, pz)) != kInside)
+        {
+          icase += 8;
+        }
+        if (Inside(G4ThreeVector(px, py, pz - del)) != kInside)
+        {
+          icase += 16;
+        }
+        if (Inside(G4ThreeVector(px, py, pz + del)) != kInside)
+        {
+          icase += 32;
+        }
+        if (icase == 0)
+        {
+          continue;
+        }
+        G4ThreeVector v = directions[icase];
+        dist = DistanceToOut(p, v);
+        G4ThreeVector n = SurfaceNormal(p + v * dist);
+        dist *= v.dot(n);
+      }
+      else if (in == kOutside)
+      {
+        if (DistanceToIn(p) >= eps)
+        {
+          continue;
+        }
+        G4int icase = 0;
+        if (Inside(G4ThreeVector(px - del, py, pz)) != kOutside)
+        {
+          icase += 1;
+        }
+        if (Inside(G4ThreeVector(px + del, py, pz)) != kOutside)
+        {
+          icase += 2;
+        }
+        if (Inside(G4ThreeVector(px, py - del, pz)) != kOutside)
+        {
+          icase += 4;
+        }
+        if (Inside(G4ThreeVector(px, py + del, pz)) != kOutside)
+        {
+          icase += 8;
+        }
+        if (Inside(G4ThreeVector(px, py, pz - del)) != kOutside)
+        {
+          icase += 16;
+        }
+        if (Inside(G4ThreeVector(px, py, pz + del)) != kOutside)
+        {
+          icase += 32;
+        }
+        if (icase == 0)
+        {
+          continue;
+        }
+        G4ThreeVector v = directions[icase];
+        dist = DistanceToIn(p, v);
+        if (dist == kInfinity)
+        {
+          continue;
+        }
+        G4ThreeVector n = SurfaceNormal(p + v * dist);
+        dist *= -(v.dot(n));
+      }
+      if (dist < eps)
+      {
+        ++localCount;
+      }
+    }
+    icount.fetch_add(localCount, std::memory_order_relaxed);
+  };
+
+  if (!ParallelFor(static_cast<std::size_t>(npoints), 8192, sample))
   {
-    G4double px = minX + dX * G4QuickRand();
-    G4double py = minY + dY * G4QuickRand();
-    G4double pz = minZ + dZ * G4QuickRand();
-    G4ThreeVector p = G4ThreeVector(px, py, pz);
-    EInside in = Inside(p);
-    G4double dist = 0;
-    if (in == kInside)
-    {
-      if (DistanceToOut(p) >= eps)
-      {
-        continue;
-      }
-      G4int icase = 0;
-      if (Inside(G4ThreeVector(px - del, py, pz)) != kInside)
-      {
-        icase += 1;
-      }
-      if (Inside(G4ThreeVector(px + del, py, pz)) != kInside)
-      {
-        icase += 2;
-      }
-      if (Inside(G4ThreeVector(px, py - del, pz)) != kInside)
-      {
-        icase += 4;
-      }
-      if (Inside(G4ThreeVector(px, py + del, pz)) != kInside)
-      {
-        icase += 8;
-      }
-      if (Inside(G4ThreeVector(px, py, pz - del)) != kInside)
-      {
-        icase += 16;
-      }
-      if (Inside(G4ThreeVector(px, py, pz + del)) != kInside)
-      {
-        icase += 32;
-      }
-      if (icase == 0)
-      {
-        continue;
-      }
-      G4ThreeVector v = directions[icase];
-      dist = DistanceToOut(p, v);
-      G4ThreeVector n = SurfaceNormal(p + v * dist);
-      dist *= v.dot(n);
-    }
-    else if (in == kOutside)
-    {
-      if (DistanceToIn(p) >= eps)
-      {
-        continue;
-      }
-      G4int icase = 0;
-      if (Inside(G4ThreeVector(px - del, py, pz)) != kOutside)
-      {
-        icase += 1;
-      }
-      if (Inside(G4ThreeVector(px + del, py, pz)) != kOutside)
-      {
-        icase += 2;
-      }
-      if (Inside(G4ThreeVector(px, py - del, pz)) != kOutside)
-      {
-        icase += 4;
-      }
-      if (Inside(G4ThreeVector(px, py + del, pz)) != kOutside)
-      {
-        icase += 8;
-      }
-      if (Inside(G4ThreeVector(px, py, pz - del)) != kOutside)
-      {
-        icase += 16;
-      }
-      if (Inside(G4ThreeVector(px, py, pz + del)) != kOutside)
-      {
-        icase += 32;
-      }
-      if (icase == 0)
-      {
-        continue;
-      }
-      G4ThreeVector v = directions[icase];
-      dist = DistanceToIn(p, v);
-      if (dist == kInfinity)
-      {
-        continue;
-      }
-      G4ThreeVector n = SurfaceNormal(p + v * dist);
-      dist *= -(v.dot(n));
-    }
-    if (dist < eps)
-    {
-      ++icount;
-    }
+    sample(0, static_cast<std::size_t>(npoints), 0);
   }
-  return dX * dY * dZ * icount / npoints / dd;
+  return dX * dY * dZ * icount.load(std::memory_order_relaxed) / npoints / dd;
 }
 
 ///////////////////////////////////////////////////////////////////////////
@@ -792,4 +849,10 @@ G4Polyhedron* G4VSolid::CreatePolyhedron() const
 G4Polyhedron* G4VSolid::GetPolyhedron() const
 {
   return nullptr;
+}
+
+G4RecursiveMutex& G4VSolid::GetPolyhedronMutex()
+{
+  static G4RecursiveMutex mutex;
+  return mutex;
 }

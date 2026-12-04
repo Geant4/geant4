@@ -42,8 +42,8 @@
 // Author: J. Naoki D. Kondo (UCSF, US)
 //
 
-#ifndef DNADAMAGE2_PhysicsList_h
-#define DNADAMAGE2_PhysicsList_h 1
+#ifndef DNADAMAGE2_PHYSICSLIST_H
+#define DNADAMAGE2_PHYSICSLIST_H
 
 #include "G4UIcmdWithADouble.hh"
 #include "G4UIcmdWithAString.hh"

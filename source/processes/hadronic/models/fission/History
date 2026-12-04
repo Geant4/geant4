@@ -25,7 +25,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2022-07-01 Alberto Ribon (hadr-fission-V11-00-01)
 - G4FissLib.cc, G4LFission.cc : use consistent thresholds for relative
-  (10% instead of 5%) and absolute (350 GeV instead of 250 GeV) energy 
+  (10% instead of 5%) and absolute (350 GeV instead of 250 GeV) energy
   non-conservation check.
 
 ## 2021-12-10 Ben Morgan (hadr-fission-V11-00-00)
@@ -37,7 +37,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 4 August 2021 Alberto Ribon (hadr-fission-V10-07-03)
 ----------------------------------------------------
-- G4LFission, G4FissionLibrary : set creator model ID for the 
+- G4LFission, G4FissionLibrary : set creator model ID for the
   secondaries, using the new version of G4PhysicsModelCatalog
 
 16 April 2021 Ben Morgan (hadr-fission-V10-07-02)
@@ -249,4 +249,3 @@ It must **not** be used as a substitute for writing good git commit messages!
 - new directory created for LLNL spontaneous fission model.
   Livermore code given Geant4 license headers and .h files were
   converted to .hh
-

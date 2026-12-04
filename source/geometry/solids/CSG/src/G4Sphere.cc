@@ -179,6 +179,10 @@ G4Sphere& G4Sphere::operator=(const G4Sphere& rhs)
   tanSTheta2 = rhs.tanSTheta2;
   tanETheta = rhs.tanETheta;
   tanETheta2 = rhs.tanETheta2;
+  cosSThetaIT = rhs.cosSThetaIT;
+  cosSThetaOT = rhs.cosSThetaOT;
+  cosEThetaIT = rhs.cosEThetaIT;
+  cosEThetaOT = rhs.cosEThetaOT;
   eTheta = rhs.eTheta;
   fFullPhiSphere = rhs.fFullPhiSphere;
   fFullThetaSphere = rhs.fFullThetaSphere;
@@ -284,8 +288,7 @@ G4bool G4Sphere::CalculateExtent(const EAxis pAxis, const G4VoxelLimits& pVoxelL
 
 EInside G4Sphere::Inside(const G4ThreeVector& p) const
 {
-  G4double rho, rho2, rad2, tolRMin, tolRMax;
-  G4double pPhi, pTheta;
+  G4double rho2, rad2, tolRMin, tolRMax;
   EInside in = kOutside;
 
   const G4double halfRmaxTolerance = fRmaxTolerance * 0.5;
@@ -337,45 +340,34 @@ EInside G4Sphere::Inside(const G4ThreeVector& p) const
 
   if (!fFullPhiSphere && (rho2 != 0.0))  // [fDPhi < twopi] and [p.x or p.y]
   {
-    pPhi = std::atan2(p.y(), p.x());
-
-    if (pPhi < fSPhi - halfAngTolerance)
-    {
-      pPhi += twopi;
-    }
-    else if (pPhi > ePhi + halfAngTolerance)
-    {
-      pPhi -= twopi;
-    }
-
-    if ((pPhi < fSPhi - halfAngTolerance) || (pPhi > ePhi + halfAngTolerance))
+    const G4double cosPsi = (p.x() * cosCPhi + p.y() * sinCPhi) / std::sqrt(rho2);
+    if (cosPsi < cosHDPhiOT)
     {
       return in = kOutside;
     }
 
     if (in == kInside)  // else it's kSurface anyway already
     {
-      if ((pPhi < fSPhi + halfAngTolerance) || (pPhi > ePhi - halfAngTolerance))
+      if (cosPsi < cosHDPhiIT)
       {
         in = kSurface;
       }
     }
   }
 
-  // Theta bondaries
+  // Theta boundaries
 
   if (((rho2 != 0.0) || (p.z() != 0.0)) && (!fFullThetaSphere))
   {
-    rho = std::sqrt(rho2);
-    pTheta = std::atan2(rho, p.z());
+    const G4double cosTheta = p.z() / std::sqrt(rad2);
 
     if (in == kInside)
     {
-      if (((fSTheta > 0.0) && (pTheta < fSTheta + halfAngTolerance))
-          || ((eTheta < pi) && (pTheta > eTheta - halfAngTolerance)))
+      if (((fSTheta > 0.0) && (cosTheta > cosSThetaIT))
+          || ((eTheta < pi) && (cosTheta < cosEThetaIT)))
       {
-        if ((((fSTheta > 0.0) && (pTheta >= fSTheta - halfAngTolerance)) || (fSTheta == 0.0))
-            && ((eTheta == pi) || (pTheta <= eTheta + halfAngTolerance)))
+        if ((((fSTheta > 0.0) && (cosTheta <= cosSThetaOT)) || (fSTheta == 0.0))
+            && ((eTheta == pi) || (cosTheta >= cosEThetaOT)))
         {
           in = kSurface;
         }
@@ -387,8 +379,8 @@ EInside G4Sphere::Inside(const G4ThreeVector& p) const
     }
     else
     {
-      if (((fSTheta > 0.0) && (pTheta < fSTheta - halfAngTolerance))
-          || ((eTheta < pi) && (pTheta > eTheta + halfAngTolerance)))
+      if (((fSTheta > 0.0) && (cosTheta > cosSThetaOT))
+          || ((eTheta < pi) && (cosTheta < cosEThetaOT)))
       {
         in = kOutside;
       }
@@ -406,7 +398,7 @@ EInside G4Sphere::Inside(const G4ThreeVector& p) const
 G4ThreeVector G4Sphere::SurfaceNormal(const G4ThreeVector& p) const
 {
   G4int noSurfaces = 0;
-  G4double rho, rho2, radius, pTheta, pPhi = 0.;
+  G4double rho, rho2, radius;
   G4double distRMin = kInfinity;
   G4double distSPhi = kInfinity, distEPhi = kInfinity;
   G4double distSTheta = kInfinity, distETheta = kInfinity;
@@ -423,25 +415,18 @@ G4ThreeVector G4Sphere::SurfaceNormal(const G4ThreeVector& p) const
     distRMin = std::fabs(radius - fRmin);
   }
 
-  if ((rho != 0.0) && !fFullSphere)
-  {
-    pPhi = std::atan2(p.y(), p.x());
-
-    if (pPhi < fSPhi - halfAngTolerance)
-    {
-      pPhi += twopi;
-    }
-    else if (pPhi > ePhi + halfAngTolerance)
-    {
-      pPhi -= twopi;
-    }
-  }
   if (!fFullPhiSphere)
   {
     if (rho != 0.0)
     {
-      distSPhi = std::fabs(pPhi - fSPhi);
-      distEPhi = std::fabs(pPhi - ePhi);
+      if (p.x() * cosSPhi + p.y() * sinSPhi >= 0.)
+      {
+        distSPhi = std::fabs(p.x() * sinSPhi - p.y() * cosSPhi) / rho;
+      }
+      if (p.x() * cosEPhi + p.y() * sinEPhi >= 0.)
+      {
+        distEPhi = std::fabs(p.x() * sinEPhi - p.y() * cosEPhi) / rho;
+      }
     }
     else if (fRmin == 0.0)
     {
@@ -455,9 +440,8 @@ G4ThreeVector G4Sphere::SurfaceNormal(const G4ThreeVector& p) const
   {
     if (rho != 0.0)
     {
-      pTheta = std::atan2(rho, p.z());
-      distSTheta = std::fabs(pTheta - fSTheta);
-      distETheta = std::fabs(pTheta - eTheta);
+      distSTheta = std::fabs(rho * cosSTheta - p.z() * sinSTheta) / radius;
+      distETheta = std::fabs(rho * cosETheta - p.z() * sinETheta) / radius;
 
       nTs = G4ThreeVector(-cosSTheta * p.x() / rho, -cosSTheta * p.y() / rho, sinSTheta);
 
@@ -564,8 +548,9 @@ G4ThreeVector G4Sphere::ApproxSurfaceNormal(const G4ThreeVector& p) const
 {
   ENorm side;
   G4ThreeVector norm;
-  G4double rho, rho2, radius, pPhi, pTheta;
-  G4double distRMin, distRMax, distSPhi, distEPhi, distSTheta, distETheta, distMin;
+  G4double rho, rho2, radius;
+  G4double distRMin, distRMax, distSPhi = kInfinity, distEPhi = kInfinity, distSTheta, distETheta,
+                               distMin;
 
   rho2 = p.x() * p.x() + p.y() * p.y();
   radius = std::sqrt(rho2 + p.z() * p.z());
@@ -602,24 +587,16 @@ G4ThreeVector G4Sphere::ApproxSurfaceNormal(const G4ThreeVector& p) const
   //
   // Protected against (0,0,z)
 
-  pPhi = std::atan2(p.y(), p.x());
-  if (pPhi < 0)
-  {
-    pPhi += twopi;
-  }
-
   if (!fFullPhiSphere && (rho != 0.0))
   {
-    if (fSPhi < 0)
+    if (p.x() * cosSPhi + p.y() * sinSPhi >= 0.)
     {
-      distSPhi = std::fabs(pPhi - (fSPhi + twopi)) * rho;
+      distSPhi = std::fabs(p.x() * sinSPhi - p.y() * cosSPhi);
     }
-    else
+    if (p.x() * cosEPhi + p.y() * sinEPhi >= 0.)
     {
-      distSPhi = std::fabs(pPhi - fSPhi) * rho;
+      distEPhi = std::fabs(p.x() * sinEPhi - p.y() * cosEPhi);
     }
-
-    distEPhi = std::fabs(pPhi - fSPhi - fDPhi) * rho;
 
     // Find new minimum
     //
@@ -647,9 +624,8 @@ G4ThreeVector G4Sphere::ApproxSurfaceNormal(const G4ThreeVector& p) const
 
   if (!fFullThetaSphere && (radius != 0.0))
   {
-    pTheta = std::atan2(rho, p.z());
-    distSTheta = std::fabs(pTheta - fSTheta) * radius;
-    distETheta = std::fabs(pTheta - fSTheta - fDTheta) * radius;
+    distSTheta = std::fabs(rho * cosSTheta - p.z() * sinSTheta);
+    distETheta = std::fabs(rho * cosETheta - p.z() * sinETheta);
 
     // Find new minimum
     //
@@ -686,10 +662,12 @@ G4ThreeVector G4Sphere::ApproxSurfaceNormal(const G4ThreeVector& p) const
       norm = G4ThreeVector(-sinEPhi, cosEPhi, 0);
       break;
     case kNSTheta:
-      norm = G4ThreeVector(-cosSTheta * std::cos(pPhi), -cosSTheta * std::sin(pPhi), sinSTheta);
+      norm = G4ThreeVector(-cosSTheta * (rho != 0. ? p.x() / rho : 1.),
+                           -cosSTheta * (rho != 0. ? p.y() / rho : 0.), sinSTheta);
       break;
     case kNETheta:
-      norm = G4ThreeVector(cosETheta * std::cos(pPhi), cosETheta * std::sin(pPhi), -sinETheta);
+      norm = G4ThreeVector(cosETheta * (rho != 0. ? p.x() / rho : 1.),
+                           cosETheta * (rho != 0. ? p.y() / rho : 0.), -sinETheta);
       break;
     default:  // Should never reach this case ...
       DumpInfo();
@@ -728,12 +706,10 @@ G4ThreeVector G4Sphere::ApproxSurfaceNormal(const G4ThreeVector& p) const
 // OPT:
 // Move tolIO/ORmin/RMax2 precalcs to where they are needed -
 // not required for most cases.
-// Avoid atan2 for non theta cut G4Sphere.
-
 G4double G4Sphere::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) const
 {
   G4double snxt = kInfinity;  // snxt = default return value
-  G4double rho2, rad2, pDotV2d, pDotV3d, pTheta;
+  G4double rho2, rad2, pDotV2d, pDotV3d, pTheta = 0.;
   G4double tolSTheta = 0., tolETheta = 0.;
   const G4double dRmax = 100. * fRmax;
 
@@ -766,8 +742,6 @@ G4double G4Sphere::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) 
   //
   rho2 = p.x() * p.x() + p.y() * p.y();
   rad2 = rho2 + p.z() * p.z();
-  pTheta = std::atan2(std::sqrt(rho2), p.z());
-
   pDotV2d = p.x() * v.x() + p.y() * v.y();
   pDotV3d = pDotV2d + p.z() * v.z();
 
@@ -775,6 +749,7 @@ G4double G4Sphere::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) 
   //
   if (!fFullThetaSphere)
   {
+    if (rad2 != 0.) pTheta = std::acos(std::clamp(p.z() / std::sqrt(rad2), -1., 1.));
     tolSTheta = fSTheta - halfAngTolerance;
     tolETheta = eTheta + halfAngTolerance;
 
@@ -786,7 +761,7 @@ G4double G4Sphere::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) 
     }
     else  // Positioned on the sphere's origin
     {
-      G4double vTheta = std::atan2(std::sqrt(v.x() * v.x() + v.y() * v.y()), v.z());
+      const G4double vTheta = std::acos(std::clamp(v.z(), -1., 1.));
       if ((vTheta < tolSTheta) || (vTheta > tolETheta))
       {
         return snxt;  // kInfinity
@@ -846,7 +821,7 @@ G4double G4Sphere::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) 
               // rhoi & zi can never both be 0
               // (=>intersect at origin =>fRmax=0)
               //
-              iTheta = std::atan2(rhoi, zi);
+              iTheta = std::acos(std::clamp(zi / std::sqrt(rhoi * rhoi + zi * zi), -1., 1.));
               if ((iTheta >= tolSTheta) && (iTheta <= tolETheta))
               {
                 return snxt = sd;
@@ -867,7 +842,7 @@ G4double G4Sphere::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) 
             // rhoi & zi can never both be 0
             // (=>intersect at origin => fRmax=0 !)
             //
-            iTheta = std::atan2(rhoi, zi);
+            iTheta = std::acos(std::clamp(zi / std::sqrt(rhoi * rhoi + zi * zi), -1., 1.));
             if ((iTheta >= tolSTheta) && (iTheta <= tolETheta))
             {
               return snxt = sd;
@@ -1013,7 +988,7 @@ G4double G4Sphere::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) 
                 // rhoi & zi can never both be 0
                 // (=>intersect at origin =>fRmax=0)
                 //
-                iTheta = std::atan2(rhoi, zi);
+                iTheta = std::acos(std::clamp(zi / std::sqrt(rhoi * rhoi + zi * zi), -1., 1.));
                 if ((iTheta >= tolSTheta) && (iTheta <= tolETheta))
                 {
                   snxt = sd;
@@ -1034,7 +1009,7 @@ G4double G4Sphere::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) 
               // rhoi & zi can never both be 0
               // (=>intersect at origin => fRmax=0 !)
               //
-              iTheta = std::atan2(rhoi, zi);
+              iTheta = std::acos(std::clamp(zi / std::sqrt(rhoi * rhoi + zi * zi), -1., 1.));
               if ((iTheta >= tolSTheta) && (iTheta <= tolETheta))
               {
                 snxt = sd;
@@ -1101,7 +1076,7 @@ G4double G4Sphere::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) 
             //
             if (!fFullThetaSphere)
             {
-              iTheta = std::atan2(std::sqrt(rhoi2), zi);
+              iTheta = std::acos(std::clamp(zi / std::sqrt(rhoi2 + zi * zi), -1., 1.));
               if ((iTheta >= tolSTheta) && (iTheta <= tolETheta))
               {
                 // r and theta intersections good
@@ -1161,7 +1136,7 @@ G4double G4Sphere::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) 
             //
             if (!fFullThetaSphere)
             {
-              iTheta = std::atan2(std::sqrt(rhoi2), zi);
+              iTheta = std::acos(std::clamp(zi / std::sqrt(rhoi2 + zi * zi), -1., 1.));
               if ((iTheta >= tolSTheta) && (iTheta <= tolETheta))
               {
                 // r and theta intersections good
@@ -1645,34 +1620,13 @@ G4double G4Sphere::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) 
 
 G4double G4Sphere::DistanceToIn(const G4ThreeVector& p) const
 {
-  G4double safe = 0.0, safeRMin, safeRMax, safePhi, safeTheta;
-  G4double rho2, rds, rho;
-  G4double cosPsi;
-  G4double pTheta, dTheta1, dTheta2;
-  rho2 = p.x() * p.x() + p.y() * p.y();
-  rds = std::sqrt(rho2 + p.z() * p.z());
-  rho = std::sqrt(rho2);
+  const G4double rho = std::hypot(p.x(), p.y());
+  const G4double rds = std::hypot(rho, p.z());
 
   //
   // Distance to r shells
   //
-  if (fRmin != 0.0)
-  {
-    safeRMin = fRmin - rds;
-    safeRMax = rds - fRmax;
-    if (safeRMin > safeRMax)
-    {
-      safe = safeRMin;
-    }
-    else
-    {
-      safe = safeRMax;
-    }
-  }
-  else
-  {
-    safe = rds - fRmax;
-  }
+  G4double safe = (fRmin != 0.0) ? std::max(fRmin - rds, rds - fRmax) : rds - fRmax;
 
   //
   // Distance to phi extent
@@ -1681,22 +1635,18 @@ G4double G4Sphere::DistanceToIn(const G4ThreeVector& p) const
   {
     // Psi=angle from central phi to point
     //
-    cosPsi = (p.x() * cosCPhi + p.y() * sinCPhi) / rho;
+    const G4double cosPsi = (p.x() * cosCPhi + p.y() * sinCPhi) / rho;
     if (cosPsi < cosHDPhi)
     {
       // Point lies outside phi range
       //
       if ((p.y() * cosCPhi - p.x() * sinCPhi) <= 0)
       {
-        safePhi = std::fabs(p.x() * sinSPhi - p.y() * cosSPhi);
+        safe = std::max(safe, std::fabs(p.x() * sinSPhi - p.y() * cosSPhi));
       }
       else
       {
-        safePhi = std::fabs(p.x() * sinEPhi - p.y() * cosEPhi);
-      }
-      if (safePhi > safe)
-      {
-        safe = safePhi;
+        safe = std::max(safe, std::fabs(p.x() * sinEPhi - p.y() * cosEPhi));
       }
     }
   }
@@ -1705,35 +1655,9 @@ G4double G4Sphere::DistanceToIn(const G4ThreeVector& p) const
   //
   if ((rds != 0.0) && (!fFullThetaSphere))
   {
-    pTheta = std::acos(p.z() / rds);
-    if (pTheta < 0)
-    {
-      pTheta += pi;
-    }
-    dTheta1 = fSTheta - pTheta;
-    dTheta2 = pTheta - eTheta;
-    if (dTheta1 > dTheta2)
-    {
-      if (dTheta1 >= 0)  // WHY ???????????
-      {
-        safeTheta = rds * std::sin(dTheta1);
-        if (safe <= safeTheta)
-        {
-          safe = safeTheta;
-        }
-      }
-    }
-    else
-    {
-      if (dTheta2 >= 0)
-      {
-        safeTheta = rds * std::sin(dTheta2);
-        if (safe <= safeTheta)
-        {
-          safe = safeTheta;
-        }
-      }
-    }
+    const G4double safeStartTheta = p.z() * sinSTheta - rho * cosSTheta;
+    const G4double safeEndTheta = rho * cosETheta - p.z() * sinETheta;
+    safe = std::max({safe, safeStartTheta, safeEndTheta});
   }
 
   if (safe < 0)
@@ -1764,7 +1688,7 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
 
   // Variables for phi intersection:
 
-  G4double pDistS, compS, pDistE, compE, sphi2, vphi;
+  G4double pDistS, compS, pDistE, compE, sphi2;
 
   G4double rho2, rad2, pDotV2d, pDotV3d;
 
@@ -1945,7 +1869,7 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
                   {
                     rhoSecTheta = std::sqrt(rho2 * (1 + tanSTheta2));
 
-                    *n = G4ThreeVector(p.x() / rhoSecTheta, p.y() / rhoSecTheta, std::sin(fSTheta));
+                    *n = G4ThreeVector(p.x() / rhoSecTheta, p.y() / rhoSecTheta, sinSTheta);
                   }
                   else
                   {
@@ -1955,8 +1879,18 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
                 return snxt = 0.;
               }
             }
-            stheta = -0.5 * dist2STheta / t2;
-            sidetheta = kSTheta;
+            sd = -0.5 * dist2STheta / t2;
+
+            // Accept only forward intersections on the selected half-cone
+            // and reject false exit for the wrong side of the cone.
+            //
+            if ((sd >= 0.)
+                && ((fSTheta < halfpi && p.z() + sd * v.z() >= 0.)
+                    || (fSTheta > halfpi && p.z() + sd * v.z() <= 0.)))
+            {
+              stheta = sd;
+              sidetheta = kSTheta;
+            }
           }
         }  // 2nd order equation, 1st root of fSTheta cone,
         else  // 2nd if 1st root -ve
@@ -1972,7 +1906,7 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
                 {
                   rhoSecTheta = std::sqrt(rho2 * (1 + tanSTheta2));
 
-                  *n = G4ThreeVector(p.x() / rhoSecTheta, p.y() / rhoSecTheta, std::sin(fSTheta));
+                  *n = G4ThreeVector(p.x() / rhoSecTheta, p.y() / rhoSecTheta, sinSTheta);
                 }
                 else
                 {
@@ -2098,7 +2032,12 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
             }
             sd = -0.5 * dist2ETheta / t2;
 
-            if (sd < stheta)
+            // Accept only forward intersections on the selected half-cone
+            // and reject false exit for the wrong side of the cone.
+            //
+            if ((sd >= 0.) && (sd < stheta)
+                && ((eTheta < halfpi && p.z() + sd * v.z() >= 0.)
+                    || (eTheta > halfpi && p.z() + sd * v.z() <= 0.)))
             {
               stheta = sd;
               sidetheta = kETheta;
@@ -2192,6 +2131,9 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
 
   if (!fFullPhiSphere)
   {
+    const G4double vRho = std::hypot(v.x(), v.y());
+    const G4bool directionInPhi =
+      (vRho == 0.) || ((v.x() * cosCPhi + v.y() * sinCPhi) / vRho >= cosHDPhiOT);
     if ((p.x() != 0.0) || (p.y() != 0.0))  // Check if on z axis (rho not needed later)
     {
       // pDist -ve when inside
@@ -2219,9 +2161,8 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
           //
           if ((std::fabs(xi) <= kCarTolerance) && (std::fabs(yi) <= kCarTolerance))
           {
-            vphi = std::atan2(v.y(), v.x());
             sidephi = kSPhi;
-            if (((fSPhi - halfAngTolerance) <= vphi) && ((ePhi + halfAngTolerance) >= vphi))
+            if (directionInPhi)
             {
               sphi = kInfinity;
             }
@@ -2258,9 +2199,7 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
             {
               // Leaving via ending phi
               //
-              vphi = std::atan2(v.y(), v.x());
-
-              if ((fSPhi - halfAngTolerance > vphi) || (fSPhi + fDPhi + halfAngTolerance < vphi))
+              if (!directionInPhi)
               {
                 sidephi = kEPhi;
                 if (pDistE <= -halfCarTolerance)
@@ -2300,7 +2239,14 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
         }
         if (fDPhi > pi)
         {
-          if ((compS < 0) && (compE < 0))
+          // Being outside both full planes at once, for a wide (>pi) valid
+          // union, is only reached in practice as a tolerance-level touch of
+          // whichever plane is nearer (sidephi, just selected above); the far
+          // plane's pDist is not near zero and its motion is not relevant to
+          // an immediate transition here. Gating on both comp signs at once
+          // wrongly reports no exit for a ray leaving only through the near
+          // plane, since the far plane's comp then need not be negative.
+          if ((sidephi == kSPhi) ? (compS < 0) : (compE < 0))
           {
             sphi = 0;
           }
@@ -2341,9 +2287,8 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
             //
             if ((std::fabs(xi) <= kCarTolerance) && (std::fabs(yi) <= kCarTolerance))
             {
-              vphi = std::atan2(v.y(), v.x());
               sidephi = kSPhi;
-              if (((fSPhi - halfAngTolerance) <= vphi) && ((ePhi + halfAngTolerance) >= vphi))
+              if (directionInPhi)
               {
                 sphi = kInfinity;
               }
@@ -2381,9 +2326,8 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
               //
               if ((std::fabs(xi) <= kCarTolerance) && (std::fabs(yi) <= kCarTolerance))
               {
-                vphi = std::atan2(v.y(), v.x());
                 sidephi = kSPhi;
-                if (((fSPhi - halfAngTolerance) <= vphi) && ((ePhi + halfAngTolerance) >= vphi))
+                if (directionInPhi)
                 {
                   sphi = kInfinity;
                 }
@@ -2427,9 +2371,8 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
             //
             if ((std::fabs(xi) <= kCarTolerance) && (std::fabs(yi) <= kCarTolerance))
             {
-              vphi = std::atan2(v.y(), v.x());
               sidephi = kSPhi;
-              if (((fSPhi - halfAngTolerance) <= vphi) && ((ePhi + halfAngTolerance) >= vphi))
+              if (directionInPhi)
               {
                 sphi = kInfinity;
               }
@@ -2467,9 +2410,8 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
               //
               if ((std::fabs(xi) <= kCarTolerance) && (std::fabs(yi) <= kCarTolerance))
               {
-                vphi = std::atan2(v.y(), v.x());
                 sidephi = kSPhi;
-                if (((fSPhi - halfAngTolerance) <= vphi) && ((ePhi + halfAngTolerance) >= vphi))
+                if (directionInPhi)
                 {
                   sphi = kInfinity;
                 }
@@ -2503,8 +2445,7 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
 
       if ((v.x() != 0.0) || (v.y() != 0.0))
       {
-        vphi = std::atan2(v.y(), v.x());
-        if ((fSPhi - halfAngTolerance < vphi) && (vphi < ePhi + halfAngTolerance))
+        if (directionInPhi)
         {
           sphi = kInfinity;
         }
@@ -2519,7 +2460,7 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
         sphi = kInfinity;
       }
     }
-    if (sphi < snxt)  // Order intersecttions
+    if (sphi < snxt)  // Order intersections
     {
       snxt = sphi;
       side = sidephi;
@@ -2673,12 +2614,8 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
 
 G4double G4Sphere::DistanceToOut(const G4ThreeVector& p) const
 {
-  G4double safe = 0.0, safeRMin, safeRMax, safePhi, safeTheta;
-  G4double rho2, rds, rho;
-  G4double pTheta, dTheta1 = kInfinity, dTheta2 = kInfinity;
-  rho2 = p.x() * p.x() + p.y() * p.y();
-  rds = std::sqrt(rho2 + p.z() * p.z());
-  rho = std::sqrt(rho2);
+  const G4double rho = std::hypot(p.x(), p.y());
+  const G4double rds = std::hypot(rho, p.z());
 
 #  ifdef G4CSGDEBUG
   if (Inside(p) == kOutside)
@@ -2698,18 +2635,14 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p) const
 
   // Distance to r shells
   //
-  safeRMax = fRmax - rds;
-  safe = safeRMax;
-  if (fRmin != 0.0)
-  {
-    safeRMin = rds - fRmin;
-    safe = std::min(safeRMin, safeRMax);
-  }
+  const G4double safeRMax = fRmax - rds;
+  G4double safe = (fRmin != 0.0) ? std::min(rds - fRmin, safeRMax) : safeRMax;
 
   // Distance to phi extent
   //
   if (!fFullPhiSphere)
   {
+    G4double safePhi;
     if (rho > 0.0)
     {
       if ((p.y() * cosCPhi - p.x() * sinCPhi) <= 0)
@@ -2737,37 +2670,25 @@ G4double G4Sphere::DistanceToOut(const G4ThreeVector& p) const
   {
     if (rds > 0.0)
     {
-      pTheta = std::acos(p.z() / rds);
-      if (pTheta < 0)
-      {
-        pTheta += pi;
-      }
+      G4double safeStartTheta = kInfinity;
+      G4double safeEndTheta = kInfinity;
       if (fSTheta > 0.)
       {
-        dTheta1 = pTheta - fSTheta;
+        safeStartTheta = rho * cosSTheta - p.z() * sinSTheta;
       }
       if (eTheta < pi)
       {
-        dTheta2 = eTheta - pTheta;
+        safeEndTheta = p.z() * sinETheta - rho * cosETheta;
       }
-
-      safeTheta = rds * std::sin(std::min(dTheta1, dTheta2));
+      safe = std::min({safe, safeStartTheta, safeEndTheta});
     }
     else
     {
-      safeTheta = 0.0;
-      // An improvement will be to return negative answer if outside (TODO)
+      safe = 0.0;
     }
-    safe = std::min(safe, safeTheta);
   }
 
-  if (safe < 0.0)
-  {
-    safe = 0;
-  }
-  // An improvement to return negative answer if outside (TODO)
-
-  return safe;
+  return std::max(0., safe);
 }
 
 //////////////////////////////////////////////////////////////////////////

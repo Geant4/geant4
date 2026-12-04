@@ -49,6 +49,7 @@ namespace LUPI {
 #define GNDS_formatVersion_2_0Chars "2.0"
 #define GNDS_formatVersion_2_0_LLNL_4Chars "2.0.LLNL_4"
 #define GNDS_formatVersion_2_1Chars "2.1"
+#define GNDS_formatVersion_2_2Chars "2.2"
 
 void deprecatedFunction( std::string const &a_functionName, std::string const &a_replacementName, std::string const &a_asOf );
 
@@ -115,7 +116,7 @@ class StatusMessageReporting {
         bool isWarning( ) { return( smr_isWarning( &m_smr ) ); }
         bool isError( ) { return( smr_isError( &m_smr ) ); }
         void clear( ) { smr_release( &m_smr ); }
-        std::string constructMessage( std::string a_prefix, int a_reports = 1, bool a_clear = false );
+        std::string constructMessage( std::string const &a_prefix, int a_reports = 1, bool a_clear = false );
         std::string constructFullMessage( std::string const &a_prefix, int a_reports = 1, bool a_clear = false );
 };
 
@@ -155,7 +156,7 @@ class ArgumentParser {
         template<typename T> T *get( std::size_t a_name );
         void help( ) const ;
         void usage( ) const ;
-        virtual void printStatus( std::string a_indent ) const ;
+        virtual void printStatus( std::string const &a_indent ) const ;
 };
 
 /* *********************************************************************************************************//**
@@ -220,7 +221,7 @@ class ArgumentBase {
         virtual bool requiresAValue( ) const { return( false ); }
         virtual int parse( ArgumentParser const &a_argumentParser, int a_index, int a_argc, char **a_argv );
         std::string usage( bool a_requiredOption ) const ;
-        void printStatus( std::string a_indent ) const ;
+        void printStatus( std::string const &a_indent ) const ;
 };
 
 /*
@@ -363,8 +364,8 @@ class DeltaTime {
         double wallTime( ) const { return( m_wallTime ); }
         double CPU_timeIncremental( ) const { return( m_CPU_timeIncremental ); }
         double wallTimeIncremental( ) const { return( m_wallTimeIncremental ); }
-        std::string toString( std::string a_formatIncremental = LUPI_DeltaTime_toStringFormatIncremental,
-                std::string a_format = LUPI_DeltaTime_toStringFormatTotal, std::string a_sep = "; " );
+        std::string toString( std::string const &a_formatIncremental = LUPI_DeltaTime_toStringFormatIncremental,
+                std::string const &a_format = LUPI_DeltaTime_toStringFormatTotal, std::string const &a_sep = "; " );
 };
 
 /*

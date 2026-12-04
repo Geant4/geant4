@@ -42,15 +42,27 @@
 #ifndef G4LIGHTIONQMDREACTION_HH
 #define G4LIGHTIONQMDREACTION_HH
 
-#include "G4Evaporation.hh"
-#include "G4ExcitationHandler.hh"
-#include "G4HadronicInteraction.hh"
 #include "G4LightIonQMDCollision.hh"
 #include "G4LightIonQMDMeanField.hh"
 #include "G4QMDParticipant.hh"
 #include "G4QMDSystem.hh"
 
-class G4VCrossSectionDataSet;
+// #include "G4IonsShenCrossSection.hh"
+// #include "G4GeneralSpaceNNCrossSection.hh"
+// #include "G4PiNuclearCrossSection.hh"
+// #include "G4CrossSectionInelastic.hh"
+
+#include "G4ComponentGGNuclNuclXsc.hh"
+// #include "G4ComponentBarNucleonNucleusXsc.hh"
+
+#include "G4ExcitationHandler.hh"
+#include "G4HadronicInteraction.hh"
+// #include "G4PreCompoundModel.hh"
+#include "G4LightIonQMDParameters.hh"
+
+// For rapid simulation
+#include "G4Scatterer.hh"
+
 class G4BGGPionElasticXS;
 class G4BGGPionInelasticXS;
 
@@ -61,48 +73,47 @@ class G4LightIonQMDReaction : public G4HadronicInteraction
     G4LightIonQMDReaction();
     ~G4LightIonQMDReaction() override;
 
-    std::vector<G4QMDSystem*> GetFinalStates();
-
     G4HadFinalState* ApplyYourself(const G4HadProjectile& aTrack,
                                    G4Nucleus& targetNucleus) override;
 
-    G4ExcitationHandler* GetExcitationHandler() { return excitationHandler; };
+    G4ExcitationHandler* GetExcitationHandler() { return excitationHandler; }
 
     void UnUseGEM()
     {
       gem = false;
       setEvaporationCh();
-    };
-    void UseFRAG() { frag = true; };
+    }
+    void UseFRAG() { frag = true; }
 
-    void SetTMAX(G4int i) { maxTime = i; };
-    void SetDT(G4double t) { deltaT = t; };
-    void SetEF(G4double x) { envelopF = x; };
+    void SetTMAX(G4int i) { maxTime = i; }
+    void SetDT(G4double t) { deltaT = t; }
+    void SetEF(G4double x) { envelopF = x; }
 
     void ModelDescription(std::ostream& outFile) const override;
 
-    // copy is unexpected
-    G4LightIonQMDReaction(const G4LightIonQMDReaction& right) = delete;
-    const G4LightIonQMDReaction& operator=(const G4LightIonQMDReaction& right) = delete;
-
   private:
 
+    G4LightIonQMDReaction(const G4LightIonQMDReaction&) = delete;
+    G4LightIonQMDReaction& operator=(const G4LightIonQMDReaction&) = delete;
+
     void setEvaporationCh();
-    void setHighEnergyModel();
 
     G4LightIonQMDMeanField* meanField;
 
     G4LightIonQMDCollision* collision;
 
-    void doCollision();
-    std::vector<G4QMDSystem*> doClusterJudgment();
-
     G4QMDSystem* system;
+    G4double maxT_parameter;
+    G4double delT_parameter;
+    G4double env_parameter;
+
     G4double deltaT;
     G4int maxTime;
     G4double envelopF;
 
     G4ExcitationHandler* excitationHandler;
+
+    //      G4VPreCompoundModel* preco;
 
     //                            b        pd_proj                pd_targ                  z_p a_p
     //                            z_t     a_t      plab       elab
@@ -110,10 +121,8 @@ class G4LightIonQMDReaction : public G4HadronicInteraction
     //      G4int , G4int , G4int , G4int , G4double , G4double  );
     //                           b          pd_proj                 pd_targ                 plab
     //                           elab      bmax boostToCM
-
     void calcOffSetOfCollision(G4double, const G4ParticleDefinition*, const G4ParticleDefinition*,
-                               G4double, G4double, G4double, G4ThreeVector);
-
+                               G4double, G4double, G4double, G4ThreeVector, G4double);
     G4double coulomb_collision_gamma_proj;
     G4double coulomb_collision_rx_proj;
     G4double coulomb_collision_rz_proj;
@@ -126,7 +135,15 @@ class G4LightIonQMDReaction : public G4HadronicInteraction
     G4double coulomb_collision_px_targ;
     G4double coulomb_collision_pz_targ;
 
-    G4VCrossSectionDataSet* theXS;
+    // 090331
+    // G4IonsShenCrossSection* shenXS;
+    // G4VCrossSectionDataSet* shenXS; //yoshi GG ver. 20230105
+    // G4VCrossSectionDataSet* theXS;
+    // G4VCrossSectionDataSet* barXS; // A.H. Barashenkov 20260215
+    // G4GeneralSpaceNNCrossSection* genspaXS;
+    G4ComponentGGNuclNuclXsc* nnXsc;
+
+    // G4PiNuclearCrossSection* piNucXS;
 
     G4BGGPionElasticXS* pipElNucXS;
     G4BGGPionElasticXS* pimElNucXS;
@@ -136,6 +153,8 @@ class G4LightIonQMDReaction : public G4HadronicInteraction
     G4bool gem;
     G4bool frag;
     G4int secID;  // Creator model ID for the secondaries
+
+    G4Scatterer* thescatterer;
 };
 
 #endif

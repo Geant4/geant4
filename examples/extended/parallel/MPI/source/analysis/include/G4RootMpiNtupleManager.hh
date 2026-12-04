@@ -31,8 +31,8 @@
 //
 // Author: Ivana Hrivnacova, 21/11/2018 (ivana@ipno.in2p3.fr)
 
-#ifndef G4RootMpiNtupleManager_h
-#define G4RootMpiNtupleManager_h 1
+#ifndef G4ROOTMPINTUPLEMANAGER_H
+#define G4ROOTMPINTUPLEMANAGER_H
 
 #include "G4RootNtupleManager.hh"
 

@@ -24,8 +24,8 @@
 // ********************************************************************
 //
 // This allows to flush the I/O buffers:
-// the fortran and C++ buffers are distinct, 
-// leading to meaningless printout ordering (race condition) 
+// the fortran and C++ buffers are distinct,
+// leading to meaningless printout ordering (race condition)
 // if this function is not used.
 //
 // Author: G.Hugo, 01 August 2022

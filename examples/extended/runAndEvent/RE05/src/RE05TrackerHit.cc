@@ -77,7 +77,8 @@ G4bool RE05TrackerHit::operator==(const RE05TrackerHit& right) const
 void RE05TrackerHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Circle circle(fPos);
     circle.SetScreenSize(0.04);
     circle.SetFillStyle(G4Circle::filled);
@@ -93,7 +94,8 @@ void RE05TrackerHit::Draw()
 const std::map<G4String, G4AttDef>* RE05TrackerHit::GetAttDefs() const
 {
   // G4AttDefs have to have long life.  Use static member...
-  if (fAttDefs.empty()) {
+  if (fAttDefs.empty())
+  {
     fAttDefs["HitType"] = G4AttDef("HitType", "Type of hit", "Physics", "", "G4String");
   }
   return &fAttDefs;

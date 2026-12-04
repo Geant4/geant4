@@ -26,7 +26,7 @@
 // Author: Christian Velten (2026)
 
 #ifndef G4VPRIMITIVEMOLECULESCORER_HH
-#define G4VPRIMITIVEMOLECULESCORER_HH 1
+#define G4VPRIMITIVEMOLECULESCORER_HH
 
 #include "G4EventManager.hh"
 #include "G4MoleculeCounterManager.hh"
@@ -41,7 +41,7 @@
 
 class G4HCofThisEvent;
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 // T    : G4VMoleculeCounter | G4VMoleculeReactionCounter
 // U    : G4VMoleculeCounter::G4VMoleculeCounterIndex |
@@ -86,12 +86,14 @@ class G4VPrimitiveMoleculeScorer : public G4VPrimitiveScorer, public G4UImesseng
     G4int GetNumberOfRecordedEvents() const;
 
     // G4VPrimitiveScorer
+
   public:
     G4bool ProcessHits(G4Step*, G4TouchableHistory*) override;
     void EndOfEvent(G4HCofThisEvent*) override;
     void clear() override;
 
     // G4UImessenger
+
   public:
     void SetNewValue(G4UIcommand*, G4String) override;
 
@@ -101,12 +103,12 @@ class G4VPrimitiveMoleculeScorer : public G4VPrimitiveScorer, public G4UImesseng
     std::unique_ptr<G4UIcmdWithAnInteger> fCmdSetNbOfTimeBins;
 };
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 template<typename T, typename U, typename... V>
 G4VPrimitiveMoleculeScorer<T, U, V...>::G4VPrimitiveMoleculeScorer(G4String scorerName,
-                                                                     G4String counterName,
-                                                                     G4int depth)
+                                                                   G4String counterName,
+                                                                   G4int depth)
   : G4VPrimitiveScorer(scorerName, depth), fCounterName(counterName)
 {
   fCmdAddTimeToRecord =
@@ -115,7 +117,7 @@ G4VPrimitiveMoleculeScorer<T, U, V...>::G4VPrimitiveMoleculeScorer(G4String scor
     std::make_unique<G4UIcmdWithAnInteger>(ScorerCommand("setNbOfTimeBins"), this);
 }
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 template<typename T, typename U, typename... V>
 void G4VPrimitiveMoleculeScorer<T, U, V...>::AbsorbResultsFromWorkerScorer(
@@ -148,8 +150,7 @@ void G4VPrimitiveMoleculeScorer<T, U, V...>::AbsorbResultsFromWorkerScorer(
 
   for (auto const& worker_it : worker->GetCountMap())
   {
-    auto [master_it, indexIsNew] =
-      fCountPerIndexPerTime.emplace(worker_it.first, worker_it.second);
+    auto [master_it, indexIsNew] = fCountPerIndexPerTime.emplace(worker_it.first, worker_it.second);
 
     if (!indexIsNew)
     {  // worker_it.first already exists, emplacedPair.first == it
@@ -164,7 +165,7 @@ void G4VPrimitiveMoleculeScorer<T, U, V...>::AbsorbResultsFromWorkerScorer(
   worker->clear();
 }
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 template<typename T, typename U, typename... V>
 G4bool G4VPrimitiveMoleculeScorer<T, U, V...>::ProcessHits(G4Step*, G4TouchableHistory*)
@@ -172,7 +173,7 @@ G4bool G4VPrimitiveMoleculeScorer<T, U, V...>::ProcessHits(G4Step*, G4TouchableH
   return true;
 }
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 template<typename T, typename U, typename... V>
 void G4VPrimitiveMoleculeScorer<T, U, V...>::EndOfEvent(G4HCofThisEvent*)
@@ -191,8 +192,10 @@ void G4VPrimitiveMoleculeScorer<T, U, V...>::EndOfEvent(G4HCofThisEvent*)
   }
   if (counter == nullptr)  // fCounterName is not a molecule counter
   {
-    auto reactionCounters = G4MoleculeCounterManager::Instance()->GetMoleculeReactionCounters(fCounterName);
-    if (reactionCounters.rbegin() != reactionCounters.rend()) {
+    auto reactionCounters =
+      G4MoleculeCounterManager::Instance()->GetMoleculeReactionCounters(fCounterName);
+    if (reactionCounters.rbegin() != reactionCounters.rend())
+    {
       counter = const_cast<T*>(dynamic_cast<const T*>(*reactionCounters.begin()));
       if (counter == nullptr)
         G4Exception("G4VPrimitiveMoleculeScorer<T>::EndOfEvent", "SCOREMOLCOUNT", FatalException,
@@ -218,7 +221,7 @@ void G4VPrimitiveMoleculeScorer<T, U, V...>::EndOfEvent(G4HCofThisEvent*)
   ++fNbOfScoredEvents;
 }
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 template<typename T, typename U, typename... V>
 void G4VPrimitiveMoleculeScorer<T, U, V...>::clear()
@@ -229,7 +232,7 @@ void G4VPrimitiveMoleculeScorer<T, U, V...>::clear()
   G4VPrimitiveScorer::clear();
 }
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 template<typename T, typename U, typename... V>
 inline G4String G4VPrimitiveMoleculeScorer<T, U, V...>::GetCounterName() const
@@ -262,7 +265,7 @@ inline G4int G4VPrimitiveMoleculeScorer<T, U, V...>::GetNumberOfRecordedEvents()
   return fNbOfScoredEvents;
 }
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 template<typename T, typename U, typename... V>
 void G4VPrimitiveMoleculeScorer<T, U, V...>::SetNewValue(G4UIcommand* command, G4String newValue)
@@ -294,6 +297,6 @@ const char* G4VPrimitiveMoleculeScorer<T, U, V...>::ScorerCommand(G4String comma
   return command.c_str();
 }
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 #endif

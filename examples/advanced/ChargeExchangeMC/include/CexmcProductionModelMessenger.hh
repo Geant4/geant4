@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,33 +46,29 @@
 
 #include <G4UImessenger.hh>
 
-class  G4UIcommand;
-class  G4UIcmdWithABool;
-class  G4UIcmdWith3Vector;
-class  CexmcProductionModel;
+class G4UIcommand;
+class G4UIcmdWithABool;
+class G4UIcmdWith3Vector;
+class CexmcProductionModel;
 
-
-class  CexmcProductionModelMessenger : public G4UImessenger
+class CexmcProductionModelMessenger : public G4UImessenger
 {
-    public:
-        explicit CexmcProductionModelMessenger( CexmcProductionModel *
-                                                productionModel );
+  public:
+    explicit CexmcProductionModelMessenger(CexmcProductionModel* productionModel);
 
-        ~CexmcProductionModelMessenger();
+    ~CexmcProductionModelMessenger();
 
-    public:
-        void  SetNewValue( G4UIcommand *  cmd, G4String  value );
+  public:
+    void SetNewValue(G4UIcommand* cmd, G4String value);
 
-    private:
-        CexmcProductionModel *  productionModel;
+  private:
+    CexmcProductionModel* productionModel;
 
-        G4UIcmdWithABool *      applyFermiMotion;
+    G4UIcmdWithABool* applyFermiMotion;
 
-        G4UIcmdWith3Vector *    setAngularRange;
+    G4UIcmdWith3Vector* setAngularRange;
 
-        G4UIcmdWith3Vector *    addAngularRange;
+    G4UIcmdWith3Vector* addAngularRange;
 };
 
-
 #endif
-

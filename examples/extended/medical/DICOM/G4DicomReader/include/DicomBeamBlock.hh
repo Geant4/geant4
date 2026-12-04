@@ -26,8 +26,8 @@
 /// \file DicomBeamBlock.hh
 /// \brief Definition of the DicomBeamBlock class
 
-#ifndef DicomBeamBlock__HH
-#define DicomBeamBlock__HH
+#ifndef DICOMBEAMBLOCK__HH
+#define DICOMBEAMBLOCK__HH
 
 #include "dcmtk/dcmrt/seq/drtbl2.h"
 

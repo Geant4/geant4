@@ -65,13 +65,13 @@ G4Proton* G4Proton::Definition()
 
     // clang-format off
    anInstance = new G4Ions(
-                 name,  proton_mass_c2,       0.0*MeV,       eplus, 
-		    1,              +1,             0,          
-		    1,              +1,             0,             
+                 name,  proton_mass_c2,       0.0*MeV,       eplus,
+		    1,              +1,             0,
+		    1,              +1,             0,
 	     "baryon",               0,            +1,        2212,
 		 true,            -1.0,          nullptr,
 		false,       "nucleon",         -2212,
-		 0.0,                0 
+		 0.0,                0
              );
     // clang-format on
 

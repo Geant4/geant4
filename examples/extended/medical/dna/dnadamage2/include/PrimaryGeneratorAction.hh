@@ -37,8 +37,8 @@
 //          J. Ramos-Mendez and B. Faddegon (UCSF, US)
 //
 
-#ifndef DNADAMAGE2_PrimaryGeneratorAction_h
-#define DNADAMAGE2_PrimaryGeneratorAction_h 1
+#ifndef DNADAMAGE2_PRIMARYGENERATORACTION_H
+#define DNADAMAGE2_PRIMARYGENERATORACTION_H
 
 #include "G4ParticleGun.hh"
 #include "G4UIcmdWithADoubleAndUnit.hh"

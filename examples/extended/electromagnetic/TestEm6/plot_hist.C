@@ -1,16 +1,16 @@
 {
   gROOT->Reset();
 
-  // Draw histos filled by Geant4 simulation 
-  //   
+  // Draw histos filled by Geant4 simulation
+  //
 
   double minE  = 40;
-  double maxE  = 10000; 
+  double maxE  = 10000;
   double minY  = 1e-2; //c1
   double maxY  = 1e+2; //c1
   double minY1 = 1e-8; //c2
   double maxY1 = 1;    //c2
- 
+
   //file open
   //
   TFile f("testem6_0.root");
@@ -35,7 +35,7 @@
 
   //c1
   //
-  TCanvas* c1 = new TCanvas("c1", "  "); 
+  TCanvas* c1 = new TCanvas("c1", "  ");
   gPad->SetLogy();
   h7->SetMinimum(minY);
   h7->SetMaximum(maxY);
@@ -44,13 +44,13 @@
   h7->GetXaxis()->SetTickLength(0);
   h7->GetXaxis()->SetLabelOffset(999);
   h7->GetYaxis()->SetTitle("microbarn");
-  
+
   h7->SetLineColor(kRed);
   h9->SetLineColor(kBlue);
   h11->SetMarkerColor(kRed);
   h11->SetMarkerStyle(22);
   h10->SetMarkerStyle(22);
-   
+
   c1->cd();
   h7->Draw("HIST");
   h8->Draw("HIST SAME");
@@ -108,5 +108,5 @@
   leg1->AddEntry(h16,"to Hadrons","l");
   leg1->AddEntry(h12,"Bremsstrahlung","l");
   leg1->AddEntry(h13,"Ionization","l");
-  leg1->Draw(); 
-}  
+  leg1->Draw();
+}

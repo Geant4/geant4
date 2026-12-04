@@ -70,7 +70,7 @@ PhysicsList::PhysicsList() : G4VModularPhysicsList()
   SetDefaultCutValue(currentDefaultCut);
   SetVerboseLevel(1);
 
-  RegisterPhysicsConstructor("G4EmDNAPhysics_option2");
+  RegisterPhysicsConstructor("G4EmDNAPhysics_option4");
   RegisterChemistryConstructor("G4EmDNAChemistryForPlasmids");
 
   fpPhysicsUI = new G4UIcmdWithAString("/physics/SetPhysics", this);
@@ -90,10 +90,12 @@ PhysicsList::PhysicsList() : G4VModularPhysicsList()
 
 void PhysicsList::ConstructParticle()
 {
-  if (fEmDNAPhysicsList != nullptr) {
+  if (fEmDNAPhysicsList != nullptr)
+  {
     fEmDNAPhysicsList->ConstructParticle();
   }
-  if (fEmDNAChemistryList != nullptr) {
+  if (fEmDNAChemistryList != nullptr)
+  {
     fEmDNAChemistryList->ConstructParticle();
   }
 }
@@ -103,10 +105,12 @@ void PhysicsList::ConstructParticle()
 void PhysicsList::ConstructProcess()
 {
   AddTransportation();
-  if (fEmDNAPhysicsList != nullptr) {
+  if (fEmDNAPhysicsList != nullptr)
+  {
     fEmDNAPhysicsList->ConstructProcess();
   }
-  if (fEmDNAChemistryList != nullptr) {
+  if (fEmDNAChemistryList != nullptr)
+  {
     fEmDNAChemistryList->ConstructProcess();
   }
 }
@@ -115,33 +119,40 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::RegisterPhysicsConstructor(const G4String& name)
 {
-  if (name == fPhysDNAName) {
+  if (name == fPhysDNAName)
+  {
     return;
   }
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "===== Register Physics constructor   ==== " << name << G4endl;
   }
-  if (name == "G4EmDNAPhysics_option2") {
+  if (name == "G4EmDNAPhysics_option2")
+  {
     delete fEmDNAPhysicsList;
     fEmDNAPhysicsList = new G4EmDNAPhysics_option2(verboseLevel);
     fPhysDNAName = name;
   }
-  else if (name == "G4EmDNAPhysics_option4") {
+  else if (name == "G4EmDNAPhysics_option4")
+  {
     delete fEmDNAPhysicsList;
     fEmDNAPhysicsList = new G4EmDNAPhysics_option4(verboseLevel);
     fPhysDNAName = name;
   }
-  else if (name == "G4EmDNAPhysics_option6") {
+  else if (name == "G4EmDNAPhysics_option6")
+  {
     delete fEmDNAPhysicsList;
     fEmDNAPhysicsList = new G4EmDNAPhysics_option6(verboseLevel);
     fPhysDNAName = name;
   }
-  else if (name == "G4EmDNAPhysics_option8") {
+  else if (name == "G4EmDNAPhysics_option8")
+  {
     delete fEmDNAPhysicsList;
     fEmDNAPhysicsList = new G4EmDNAPhysics_option8(verboseLevel);
     fPhysDNAName = name;
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::RegisterPhysicsConstructor: <" << name << ">"
            << " fails - name is not defined" << G4endl;
   }
@@ -151,40 +162,47 @@ void PhysicsList::RegisterPhysicsConstructor(const G4String& name)
 
 void PhysicsList::RegisterChemistryConstructor(const G4String& name)
 {
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "===== Register Chemistry constructor ==== " << name << G4endl;
   }
-  if (name == "G4EmDNAChemistry") {
+  if (name == "G4EmDNAChemistry")
+  {
     delete fEmDNAChemistryList;
     fEmDNAChemistryList = new G4EmDNAChemistry();
     fEmDNAChemistryList->SetVerboseLevel(verboseLevel);
     fChemDNAName = name;
   }
-  else if (name == "G4EmDNAChemistry_option1") {
+  else if (name == "G4EmDNAChemistry_option1")
+  {
     delete fEmDNAChemistryList;
     fEmDNAChemistryList = new G4EmDNAChemistry_option1();
     fEmDNAChemistryList->SetVerboseLevel(verboseLevel);
     fChemDNAName = name;
   }
-  else if (name == "G4EmDNAChemistry_option2") {
+  else if (name == "G4EmDNAChemistry_option2")
+  {
     delete fEmDNAChemistryList;
     fEmDNAChemistryList = new G4EmDNAChemistry_option2();
     fEmDNAChemistryList->SetVerboseLevel(verboseLevel);
     fChemDNAName = name;
   }
-  else if (name == "G4EmDNAChemistry_option3") {
+  else if (name == "G4EmDNAChemistry_option3")
+  {
     delete fEmDNAChemistryList;
     fEmDNAChemistryList = new G4EmDNAChemistry_option3();
     fEmDNAChemistryList->SetVerboseLevel(verboseLevel);
     fChemDNAName = name;
   }
-  else if (name == "G4EmDNAChemistryForPlasmids") {
+  else if (name == "G4EmDNAChemistryForPlasmids")
+  {
     delete fEmDNAChemistryList;
     fEmDNAChemistryList = new G4EmDNAChemistryForPlasmids(fDMSO, fOxygen);
     fEmDNAChemistryList->SetVerboseLevel(verboseLevel);
     fChemDNAName = name;
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::RegisterChemistryConstructor: <" << name << ">"
            << " fails - name is not defined" << G4endl;
   }
@@ -194,19 +212,23 @@ void PhysicsList::RegisterChemistryConstructor(const G4String& name)
 
 void PhysicsList::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpPhysicsUI) {
+  if (command == fpPhysicsUI)
+  {
     RegisterPhysicsConstructor(newValue);
   }
 
-  if (command == fpChemistryUI) {
+  if (command == fpChemistryUI)
+  {
     RegisterChemistryConstructor(newValue);
   }
 
-  if (command == fpDMSOUI) {
+  if (command == fpDMSOUI)
+  {
     fDMSO = fpDMSOUI->GetNewDoubleValue(newValue);
   }
 
-  else if (command == fpOxygenUI) {
+  else if (command == fpOxygenUI)
+  {
     fOxygen = fpOxygenUI->GetNewDoubleValue(newValue);
   }
 }

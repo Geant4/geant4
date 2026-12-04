@@ -28,21 +28,20 @@
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
 //
-#ifndef G4MIRDLeftTeste_h
-#define G4MIRDLeftTeste_h 1
+#ifndef G4MIRDLEFTTESTE_H
+#define G4MIRDLEFTTESTE_H
 
-#include "G4VPhysicalVolume.hh"
 #include "G4VOrgan.hh"
+#include "G4VPhysicalVolume.hh"
 
 class G4VPhysicalVolume;
 
-class G4MIRDLeftTeste: public G4VOrgan
+class G4MIRDLeftTeste : public G4VOrgan
 {
-public:
-
-  G4MIRDLeftTeste() = default;
-  ~G4MIRDLeftTeste() override = default;
-  G4VPhysicalVolume* Construct(const G4String&, G4VPhysicalVolume*,
-				    const G4String&, G4bool, G4bool) override;
+  public:
+    G4MIRDLeftTeste() = default;
+    ~G4MIRDLeftTeste() override = default;
+    G4VPhysicalVolume* Construct(const G4String&, G4VPhysicalVolume*, const G4String&, G4bool,
+                                 G4bool) override;
 };
 #endif

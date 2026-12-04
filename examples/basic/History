@@ -1,13 +1,40 @@
 # Example basic History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
 
+-------------------------------------------------------------------------------
+
+## 2026-11-17 I. Hrivnacova (exbasic-V11-04-04)
+- Correct obsolete documentation links and the B5 reference to the B2 user
+  interfaces section.
+- Fix Markdown fences in the B1-B5 visualization instructions to remove
+  Doxygen warnings.
+- Developed with assistance from OpenAI Codex (GPT 6.1 Sol).
+
+## 2026-10-29 I. Hrivnacova (exbasic-V11-04-03)
+- Rename local and data member variables containing underscores to camelCase
+  in B1, B2a/B2b and B3a/B3b.
+- Naming cleanup assisted by OpenAI Codex (GPT-6.1).
+
+## 2026-10-29 I. Hrivnacova (exbasic-V11-04-02)
+- Correct geometry and material initialization, sensitive-detector hit handling,
+  crystal scoring, command-line parsing and object ownership in examples B1–B5.
+- Clarify B3 detector segmentation and the simplified good-event criterion.
+- See individual example History files for details.
+- Review and corrections assisted by OpenAI Codex (GPT-6.1).
+
+## 2026-07-22 Ben Morgan (exbasic-V11-04-01)
+- Apply clang-format to all examples code.
+
+## 2026-07-14 Ben Morgan (exbasic-V11-04-00)
+- Update header guards to all upper case without a value for the `#define`.
+  - Follows rest of toolkit, and prevents issues with applying clang-format.
 
 ## 2025-11-06 Ivana Hrivnacova (exbasic-V11-03-01)
-- Updated examples macros and READMEs for removal of HepRep[File] 
-  vis drivers (thanks to John Allison) 
+- Updated examples macros and READMEs for removal of HepRep[File]
+  vis drivers (thanks to John Allison)
 
 ## 2025-07-22 I. Hrivnacova (exbasic-V11-03-00)
 - Migration of basic examples README files to Markdown:
@@ -171,4 +198,3 @@ be used as a substitute for writing good git commit messages!
 
 14/11/11 I. Hrivnacova (exbasic-V09-04-00)
 - The first tagged version of the new basic examples.
-

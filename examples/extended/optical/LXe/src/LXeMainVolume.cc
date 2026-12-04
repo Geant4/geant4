@@ -180,10 +180,12 @@ void LXeMainVolume::PlacePMTs(G4LogicalVolume* pmt_log, G4RotationMatrix* rot, G
    *  sd = sensitive detector for pmts
    */
   a = amin;
-  for (G4int j = 1; j <= na; ++j) {
+  for (G4int j = 1; j <= na; ++j)
+  {
     a += da;
     b = bmin;
-    for (G4int i = 1; i <= nb; ++i) {
+    for (G4int i = 1; i <= nb; ++i)
+    {
       b += db;
       new G4PVPlacement(rot, G4ThreeVector(x, y, z), pmt_log, "pmt", fHousing_log, false, k);
       fPmtPositions.push_back(G4ThreeVector(x, y, z));

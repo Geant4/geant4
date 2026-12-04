@@ -70,12 +70,14 @@ void ExUCNExtraPhysics::ConstructProcess()
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
 
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
     G4String particleName = particle->GetParticleName();
 
-    if (!pmanager) {
+    if (!pmanager)
+    {
       std::ostringstream o;
       o << "Particle " << particleName << "without a Process Manager";
       G4Exception("ExUCNExtraPhysics::ConstructProcess()", "", FatalException, o.str().c_str());
@@ -99,18 +101,21 @@ void ExUCNExtraPhysics::ConstructUCN()
   particleIterator->reset();
   G4ProcessManager* pmanager = NULL;
 
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     pmanager = particle->GetProcessManager();
     G4String particleName = particle->GetParticleName();
 
-    if (!pmanager) {
+    if (!pmanager)
+    {
       std::ostringstream o;
       o << "Particle " << particleName << "without a Process Manager";
       G4Exception("ExUCNExtraPhysics::ConstructProcess()", "", FatalException, o.str().c_str());
     }
 
-    if (particleName == "neutron") {
+    if (particleName == "neutron")
+    {
       pmanager->AddDiscreteProcess(new G4UCNLoss());
       pmanager->AddDiscreteProcess(new G4UCNAbsorption());
       pmanager->AddDiscreteProcess(new G4UCNMultiScattering());

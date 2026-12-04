@@ -26,13 +26,12 @@
 /// \file DetectorConstruction.hh
 /// \brief Definition of the B5::DetectorConstruction class
 
-#ifndef B5DetectorConstruction_h
-#define B5DetectorConstruction_h 1
-
-#include "G4VUserDetectorConstruction.hh"
+#ifndef B5DETECTORCONSTRUCTION_H
+#define B5DETECTORCONSTRUCTION_H
 
 #include "G4RotationMatrix.hh"
 #include "G4Threading.hh"
+#include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
 
 #include <CLHEP/Units/SystemOfUnits.h>
@@ -40,6 +39,7 @@
 class G4FieldManager;
 class G4VPhysicalVolume;
 class G4GenericMessenger;
+class G4UserLimits;
 
 namespace B5
 {
@@ -79,7 +79,9 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     G4LogicalVolume* fMagneticLogical = nullptr;
 
     G4double fArmAngle = 30. * CLHEP::deg;
-    G4RotationMatrix* fArmRotation = nullptr;
+    G4RotationMatrix fArmRotation;
+    G4RotationMatrix fFieldRotation;
+    G4UserLimits* fStepLimit = nullptr;
     G4VPhysicalVolume* fSecondArmPhys = nullptr;
 };
 

@@ -49,7 +49,7 @@
 #  define G4GEOM_USE_UHYPE 1
 #endif
 
-#if (defined(G4GEOM_USE_UHYPE) && defined(G4GEOM_USE_SYS_USOLIDS))
+#if defined(G4GEOM_USE_UHYPE)
 #  define G4UHype G4Hype
 #  include "G4UHype.hh"
 #else
@@ -269,6 +269,6 @@ class G4Hype : public G4VSolid
 
 #  include "G4Hype.icc"
 
-#endif  // defined(G4GEOM_USE_UHYPE) && defined(G4GEOM_USE_SYS_USOLIDS)
+#endif  // defined(G4GEOM_USE_UHYPE)
 
 #endif  // G4HYPE_HH

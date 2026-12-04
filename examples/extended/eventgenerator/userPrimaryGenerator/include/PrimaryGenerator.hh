@@ -26,8 +26,8 @@
 /// \file PrimaryGenerator.hh
 /// \brief Definition of the PrimaryGenerator class
 
-#ifndef PrimaryGenerator_h
-#define PrimaryGenerator_h 1
+#ifndef PRIMARYGENERATOR_H
+#define PRIMARYGENERATOR_H
 
 #include "G4VPrimaryGenerator.hh"
 

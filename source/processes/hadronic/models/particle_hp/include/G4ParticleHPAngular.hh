@@ -32,7 +32,7 @@
 #ifndef G4PARTICLEHPANGULAR_HH
 #define G4PARTICLEHPANGULAR_HH
 
-#include "G4Cache.hh"
+#include "G4ParticleHPCache.hh"
 #include "G4ParticleHPLegendreStore.hh"
 #include "G4ParticleHPPartial.hh"
 #include "G4ReactionProduct.hh"
@@ -105,7 +105,7 @@ class G4ParticleHPAngular
 
     G4double targetMass;
 
-    G4Cache<toBeCached> fCache;
+    G4ParticleHPCache<toBeCached> fCache;
 };
 
 #endif

@@ -32,12 +32,11 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+#ifndef XRAYSPODETECTORMESSENGER_H
+#define XRAYSPODETECTORMESSENGER_H
 
-#ifndef XraySPODetectorMessenger_h
-#define XraySPODetectorMessenger_h 1
-
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class XraySPODetectorConstruction;
 class G4UIcommand;
@@ -45,19 +44,16 @@ class G4UIcmdWithAString;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class XraySPODetectorMessenger: public G4UImessenger
+class XraySPODetectorMessenger : public G4UImessenger
 {
   public:
-
     explicit XraySPODetectorMessenger(XraySPODetectorConstruction*);
     ~XraySPODetectorMessenger() override = default;
     void SetNewValue(G4UIcommand*, G4String) override;
 
   private:
-
     XraySPODetectorConstruction* fDetector;
     G4UIcmdWithAString* fTheReadCommand;
-
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

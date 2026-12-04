@@ -9,7 +9,7 @@
 #  - in sub-event parallel mode, to visualize trajectories
 #    generated in worker threads, un-comment the specified
 #    line in the vis.mac macro file.
-#  
+#
 #########################################################
 #
 # define scoring mesh

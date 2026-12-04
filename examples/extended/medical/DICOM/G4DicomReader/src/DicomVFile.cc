@@ -42,17 +42,21 @@ std::vector<G4double> DicomVFile::Read1Data(DcmDataset* dset, DcmTagKey tagKey, 
 {
   std::vector<G4double> dataV;
 
-  for (int ii = 0; ii < nData; ++ii) {
+  for (int ii = 0; ii < nData; ++ii)
+  {
     G4double data;
     Uint16 datai;
     // see  http://support.dcmtk.org/docs/classDcmItem.html for types
-    if (dset->findAndGetFloat64(tagKey, data, ii).good()) {
+    if (dset->findAndGetFloat64(tagKey, data, ii).good())
+    {
       dataV.push_back(data);
     }
-    else if (dset->findAndGetUint16(tagKey, datai, ii).good()) {
+    else if (dset->findAndGetUint16(tagKey, datai, ii).good())
+    {
       dataV.push_back(datai);
     }
-    else {
+    else
+    {
       G4cout << "ERROR  (" << std::showbase  // show the 0x prefix
              << std::internal  // fill between the prefix and the number
              << std::setfill('0') << std::hex << std::setw(4) << tagKey.getGroup() << ","
@@ -74,9 +78,10 @@ OFString DicomVFile::Read1DataStr(DcmDataset* dset, DcmTagKey tagKey)
   //  const char* data = "";
   OFString data;
   // see  http://support.dcmtk.org/docs/classDcmItem.html for types
-  if (dset->findAndGetOFString(tagKey, data).good()) {
-  }
-  else {
+  if (dset->findAndGetOFString(tagKey, data).good())
+  {}
+  else
+  {
     G4cout << "ERROR  (" << std::showbase  // show the 0x prefix
            << std::internal  // fill between the prefix and the number
            << std::setfill('0') << std::hex << std::setw(4) << tagKey.getGroup() << ","

@@ -47,7 +47,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   G4double dEStep = step->GetTotalEnergyDeposit();
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
   run->AddStep(step->GetTrack()->GetDefinition()->GetPDGCharge());
-  if (dEStep > 0.) {
+  if (dEStep > 0.)
+  {
     G4ThreeVector prePoint = step->GetPreStepPoint()->GetPosition();
     G4ThreeVector delta = step->GetPostStepPoint()->GetPosition() - prePoint;
     prePoint += G4UniformRand() * delta;

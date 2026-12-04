@@ -37,8 +37,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"

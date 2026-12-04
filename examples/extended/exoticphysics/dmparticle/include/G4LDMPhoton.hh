@@ -35,8 +35,8 @@
 //
 ///////////////////////////////////////////
 
-#ifndef G4LDMPhoton_h
-#define G4LDMPhoton_h 1
+#ifndef G4LDMPHOTON_H
+#define G4LDMPHOTON_H
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 

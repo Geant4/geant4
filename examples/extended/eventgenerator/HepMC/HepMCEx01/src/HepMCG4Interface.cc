@@ -74,7 +74,8 @@ void HepMCG4Interface::HepMC2G4(const HepMC::GenEvent* hepmcevt, G4Event* g4even
     for (HepMC::GenVertex::particle_iterator pitr = (*vitr)->particles_begin(HepMC::children);
          pitr != (*vitr)->particles_end(HepMC::children); ++pitr)
     {
-      if (!(*pitr)->end_vertex() && (*pitr)->status() == 1) {
+      if (!(*pitr)->end_vertex() && (*pitr)->status() == 1)
+      {
         qvtx = true;
         break;
       }
@@ -122,7 +123,8 @@ void HepMCG4Interface::GeneratePrimaryVertex(G4Event* anEvent)
 
   // generate next event
   hepmcEvent = GenerateHepMCEvent();
-  if (!hepmcEvent) {
+  if (!hepmcEvent)
+  {
     G4cout << "HepMCInterface: no generated particles. run terminated..." << G4endl;
     G4RunManager::GetRunManager()->AbortRun();
     return;

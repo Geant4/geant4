@@ -120,14 +120,14 @@ add_custom_target(validate_sources
 find_package(Python3 3.9 QUIET COMPONENTS Interpreter)
 if(Python3_FOUND)
   set(G4MODULE_VALIDATION_CMD Python3::Interpreter
-    ${PROJECT_SOURCE_DIR}/cmake/Modules/geant4_module_check.py 
+    ${PROJECT_SOURCE_DIR}/cmake/Modules/geant4_module_check.py
     -db ${PROJECT_BINARY_DIR}/G4ModuleInterfaceMap.csv)
 
   add_custom_target(validate_no_module_cycles
     COMMAND ${G4MODULE_VALIDATION_CMD} --find-cycles
     COMMENT "Checking for cycles in declared source module dependencies"
     )
-  
+
   add_custom_target(validate_module_consistency
     COMMAND ${G4MODULE_VALIDATION_CMD} --find-inconsistencies
     COMMENT "Checking for inconsistencies in declared source module dependencies"
@@ -190,4 +190,3 @@ set(CMAKE_INSTALL_MESSAGE LAZY)
 # latter.
 #
 include(CMakeUninstallTarget)
-

@@ -57,10 +57,12 @@ F04TrajectoryPoint::F04TrajectoryPoint(const G4Step* aStep)
   fTime = aStep->GetPostStepPoint()->GetGlobalTime();
   fMomentum = aStep->GetPostStepPoint()->GetMomentum();
   fStepStatus = aStep->GetPostStepPoint()->GetStepStatus();
-  if (aStep->GetPostStepPoint()->GetPhysicalVolume()) {
+  if (aStep->GetPostStepPoint()->GetPhysicalVolume())
+  {
     fVolumeName = aStep->GetPostStepPoint()->GetPhysicalVolume()->GetName();
   }
-  else {
+  else
+  {
     fVolumeName = G4String(" ");
   }
 }
@@ -92,7 +94,8 @@ const std::map<G4String, G4AttDef>* F04TrajectoryPoint::GetAttDefs() const
 {
   G4bool isNew;
   std::map<G4String, G4AttDef>* store = G4AttDefStore::GetInstance("TrajectoryPoint", isNew);
-  if (isNew) {
+  if (isNew)
+  {
     G4String Pos("Pos");
     (*store)[Pos] = G4AttDef(Pos, "Position", "Physics", "G4BestUnit", "G4ThreeVector");
 

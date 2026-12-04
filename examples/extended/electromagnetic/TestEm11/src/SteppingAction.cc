@@ -47,10 +47,19 @@ SteppingAction::SteppingAction(DetectorConstruction* det, EventAction* event)
 
 void SteppingAction::UserSteppingAction(const G4Step* step)
 {
+  G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
+
+  // step size of primary particle or charged secondaries
+  //
+  G4double steplen = step->GetStepLength();
+  const G4Track* track = step->GetTrack();
+  if (track->GetTrackID() == 1)
+    analysisManager->FillH1(4, steplen);
+  else if (track->GetDefinition()->GetPDGCharge() != 0.)
+    analysisManager->FillH1(7, steplen);
+
   G4double edep = step->GetTotalEnergyDeposit();
   if (edep <= 0.) return;
-
-  G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
   // longitudinal profile of deposited energy
   // randomize point of energy deposotion
@@ -70,7 +79,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
   G4int iabs = prePoint->GetTouchableHandle()->GetCopyNumber(1);
   G4double csdaRange = run->GetCsdaRange(iabs);
-  if (csdaRange > 0.) {
+  if (csdaRange > 0.)
+  {
     G4double density = fDetector->GetAbsorMaterial(iabs)->GetDensity();
     G4double xfront = fDetector->GetXfront(iabs);
     G4double xfrontNorm = run->GetXfrontNorm(iabs);
@@ -81,15 +91,6 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   // total energy deposit in absorber
   //
   fEventAction->AddEdep(iabs, edep);
-
-  // step size of primary particle or charged secondaries
-  //
-  G4double steplen = step->GetStepLength();
-  const G4Track* track = step->GetTrack();
-  if (track->GetTrackID() == 1)
-    analysisManager->FillH1(4, steplen);
-  else if (track->GetDefinition()->GetPDGCharge() != 0.)
-    analysisManager->FillH1(7, steplen);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

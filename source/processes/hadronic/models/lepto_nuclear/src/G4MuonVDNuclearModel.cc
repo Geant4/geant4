@@ -55,6 +55,8 @@
 #include "G4TheoFSGenerator.hh"
 #include "Randomize.hh"
 
+#include <mutex>
+
 const G4int G4MuonVDNuclearModel::zdat[] = {1, 4, 13, 29, 92};
 const G4double G4MuonVDNuclearModel::adat[] = {1.01, 9.01, 26.98, 63.55, 238.03};
 const G4double G4MuonVDNuclearModel::tdat[] = {
@@ -66,6 +68,13 @@ const G4double G4MuonVDNuclearModel::tdat[] = {
 
 G4ElementData* G4MuonVDNuclearModel::fElementData = nullptr;
 
+// To guarantee exactly-once initialization of fElementData with full ordering
+//
+namespace
+{
+std::once_flag fElementDataOnce;
+}
+
 G4MuonVDNuclearModel::G4MuonVDNuclearModel() : G4HadronicInteraction("G4MuonVDNuclearModel")
 {
   muNucXS =
@@ -76,11 +85,10 @@ G4MuonVDNuclearModel::G4MuonVDNuclearModel() : G4HadronicInteraction("G4MuonVDNu
   SetMaxEnergy(1 * CLHEP::PeV);
   CutFixed = 0.2 * CLHEP::GeV;
 
-  if (nullptr == fElementData)
-  {
+  std::call_once(fElementDataOnce, [this]() {
     fElementData = new G4ElementData(93);
     MakeSamplingTable();
-  }
+  });
 
   // reuse existing pre-compound model
   G4GeneratorPrecompoundInterface* precoInterface = new G4GeneratorPrecompoundInterface();
@@ -132,8 +140,12 @@ G4HadFinalState* G4MuonVDNuclearModel::ApplyYourself(const G4HadProjectile& aTra
   // Produce recoil muon and transferred photon
   G4DynamicParticle* transferredPhoton = CalculateEMVertex(aTrack, targetNucleus);
 
-  // Interact the gamma with the nucleus
-  CalculateHadronicVertex(transferredPhoton, targetNucleus);
+  if (transferredPhoton)
+  {
+    // Interact the gamma with the nucleus
+    CalculateHadronicVertex(transferredPhoton, targetNucleus);
+  }
+
   return &theParticleChange;
 }
 
@@ -245,19 +257,18 @@ G4DynamicParticle* G4MuonVDNuclearModel::CalculateEMVertex(const G4HadProjectile
     rej = (1. - t / tmax) * (y1 * (1. - tmin / t) + y2) / (y3 * (1. - t / t2));
   } while (G4UniformRand() > rej); /* Loop checking, 01.09.2015, D.Wright */
 
-  // compute angle from t
+  // Compute angle from t.
+  // Note that the muon is treated as if it were flying along the z-axis :
+  // the method G4HadronicProcess::FillResult takes care of rotating the
+  // final-state secondaries to take into account the original direction
+  // of the muon.
   G4double sinth2 =
     0.5 * (t - tmin) / (2. * (TotalEnergy * (TotalEnergy - ep) - Mass * Mass) - tmin);
   G4double theta = std::acos(1. - 2. * sinth2);
-
   G4double phi = twopi * G4UniformRand();
-  G4double sinth = std::sin(theta);
-  G4double dirx = sinth * std::cos(phi);
-  G4double diry = sinth * std::sin(phi);
-  G4double dirz = std::cos(theta);
-  G4ThreeVector finalDirection(dirx, diry, dirz);
+  G4ThreeVector finalDirection(std::sin(theta) * std::cos(phi), std::sin(theta) * std::sin(phi),
+                               std::cos(theta));
   G4ThreeVector ParticleDirection(aTrack.Get4Momentum().vect().unit());
-  finalDirection.rotateUz(ParticleDirection);
 
   G4double NewKinEnergy = KineticEnergy - ep;
   G4double finalMomentum = std::sqrt(NewKinEnergy * (NewKinEnergy + 2. * Mass));
@@ -281,10 +292,10 @@ G4DynamicParticle* G4MuonVDNuclearModel::CalculateEMVertex(const G4HadProjectile
 
 void G4MuonVDNuclearModel::CalculateHadronicVertex(G4DynamicParticle* incident, G4Nucleus& target)
 {
-  G4HadFinalState* hfs = 0;
+  G4HadFinalState* hfs = nullptr;
   G4double gammaE = incident->GetTotalEnergy();
 
-  if (gammaE < 10 * GeV)
+  if (gammaE < 10.0 * GeV)
   {
     G4HadProjectile projectile(*incident);
     hfs = bert->ApplyYourself(projectile, target);
@@ -302,16 +313,29 @@ void G4MuonVDNuclearModel::CalculateHadronicVertex(G4DynamicParticle* incident, 
     hfs = ftfp->ApplyYourself(projectile, target);
   }
 
-  delete incident;
-
-  // Assign the creator model ID to the secondaries
-  for (size_t i = 0; i < hfs->GetNumberOfSecondaries(); ++i)
+  if (hfs != nullptr)
   {
-    hfs->GetSecondary(i)->SetCreatorModelID(secID);
+    const G4ThreeVector& dir = incident->GetMomentumDirection();
+    for (size_t i = 0; i < hfs->GetNumberOfSecondaries(); ++i)
+    {
+      // Rotate direction of the final-state secondaries : the real-gamma/pi0
+      // that undergoes the inelastic nuclear interaction was assumed to be
+      // along the z-axis by the BERT/FTFP ApplyYourself, but this cannot be
+      // because the muon (that emitted the virtual gamma from which the
+      // real-gamma/pi0 derives from) was already assumed to be along the
+      // z-axis by the method G4MuonVDNuclearModel::ApplyYourself.
+      G4DynamicParticle* secondaryDynamicParticle = hfs->GetSecondary(i)->GetParticle();
+      G4ThreeVector newDir = secondaryDynamicParticle->GetMomentumDirection();
+      newDir.rotateUz(dir);
+      secondaryDynamicParticle->SetMomentumDirection(newDir);
+      // Assign the creator model ID to the secondaries
+      hfs->GetSecondary(i)->SetCreatorModelID(secID);
+    }
+    // Copy secondaries from sub-model to model
+    theParticleChange.AddSecondaries(hfs);
   }
 
-  // Copy secondaries from sub-model to model
-  theParticleChange.AddSecondaries(hfs);
+  delete incident;
 }
 
 void G4MuonVDNuclearModel::MakeSamplingTable()

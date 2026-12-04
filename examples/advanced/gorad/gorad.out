@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -50,7 +50,7 @@ G4PhysListFactory::GetReferencePhysList <FTFP_BERT>
 
 Creating FTFP_BERT physics list ################ 1
 Adding G4GenericBiasingPhysics for GeomBias ################ 
-Using 
+Using csv
 G4GDML: Reading 'simpleCone.gdml'...
 G4GDML: Reading definitions...
 G4GDML: Reading materials...
@@ -64,7 +64,7 @@ Stripping off GDML names of materials, solids and volumes ...
 ### Adding tracking cuts for neutron  TimeCut(ns)= 10000  KinEnergyCut(MeV)= 0
 # If you use radioactive decay, then uncomment the following UI command,
 # in order to set a very high time threshold to allow all decays to happen
-#/process/had/rdm/thresholdForVeryLongDecayTime 1.0e+60 year
+/control/doif 0 == 1 /process/had/rdm/thresholdForVeryLongDecayTime 1.0e+60 year
 #######################################################
 # Selection of primary particle source
 #######################################################
@@ -220,19 +220,19 @@ Index : 3     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=69.550000s Real=71.905246s Sys=0.020000s
+  User=72.550000s Real=73.779057s Sys=0.010000s
 /control/doifBatch /score/dumpAllQuantitiesToFile Probes Probes.csv
 /score/dumpAllQuantitiesToFile Probes Probes.csv
 # Mesh or volume name: Probes  -- # Primitive scorer name: dose
-  bin 0,0,0 : statistical error 26.093(%)
-   to reduce the statistical error below 10%, increase number of events approximately 6.80843 times.
+  bin 0,0,0 : statistical error 28.8566(%)
+   to reduce the statistical error below 10%, increase number of events approximately 8.32702 times.
 # Mesh or volume name: Probes  -- # Primitive scorer name: protonFlux
-  bin 0,0,0 : statistical error 27.0167(%)
-   to reduce the statistical error below 10%, increase number of events approximately 7.29905 times.
+  bin 0,0,0 : statistical error 25.6728(%)
+   to reduce the statistical error below 10%, increase number of events approximately 6.59093 times.
 # Mesh or volume name: Probes  -- # Primitive scorer name: volFlx
-  bin 0,0,0 : statistical error 23.7807(%)
-   to reduce the statistical error below 10%, increase number of events approximately 5.65522 times.
+  bin 0,0,0 : statistical error 22.3932(%)
+   to reduce the statistical error below 10%, increase number of events approximately 5.01453 times.
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 12 of which, static: 0
-Dynamic pools deleted: 12 / Total memory freed: 1.3 MB
+Dynamic pools deleted: 12 / Total memory freed: 1.4 MB
 ============================================================

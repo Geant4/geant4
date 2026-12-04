@@ -117,7 +117,8 @@ PhysicsList::~PhysicsList()
   delete fDecayPhysicsList;
   delete fEmPhysicsList;
   delete fStepMaxProcess;
-  for (size_t i = 0; i < fHadronPhys.size(); i++) {
+  for (size_t i = 0; i < fHadronPhys.size(); i++)
+  {
     delete fHadronPhys[i];
   }
 }
@@ -136,7 +137,8 @@ void PhysicsList::ConstructProcess()
   AddTransportation();
   fEmPhysicsList->ConstructProcess();
   fDecayPhysicsList->ConstructProcess();
-  for (size_t i = 0; i < fHadronPhys.size(); ++i) {
+  for (size_t i = 0; i < fHadronPhys.size(); ++i)
+  {
     fHadronPhys[i]->ConstructProcess();
   }
   AddStepMax();
@@ -150,95 +152,112 @@ void PhysicsList::AddPhysicsList(const G4String& name)
 
   if (name == fEmName) return;
 
-  if (name == "emstandard") {
+  if (name == "emstandard")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics(verboseLevel);
     if (verboseLevel > 0) G4cout << "PhysicsList::Set " << name << " EM physics" << G4endl;
   }
-  else if (name == "emstandard_opt1") {
+  else if (name == "emstandard_opt1")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option1(verboseLevel);
     if (verboseLevel > 0) G4cout << "PhysicsList::Set " << name << " EM physics" << G4endl;
   }
-  else if (name == "emstandard_opt2") {
+  else if (name == "emstandard_opt2")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option2(verboseLevel);
     if (verboseLevel > 0) G4cout << "PhysicsList::Set " << name << " EM physics" << G4endl;
   }
-  else if (name == "emstandard_opt3") {
+  else if (name == "emstandard_opt3")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option3(verboseLevel);
     if (verboseLevel > 0) G4cout << "PhysicsList::Set " << name << " EM physics" << G4endl;
   }
-  else if (name == "emstandard_opt4") {
+  else if (name == "emstandard_opt4")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option4(verboseLevel);
     if (verboseLevel > 0) G4cout << "PhysicsList::Set " << name << " EM physics" << G4endl;
   }
-  else if (name == "local") {
+  else if (name == "local")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new PhysListEmStandard(verboseLevel);
     if (verboseLevel > 0) G4cout << "PhysicsList::Set " << name << " EM physics" << G4endl;
   }
-  else if (name == "emlivermore") {
+  else if (name == "emlivermore")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmLivermorePhysics(verboseLevel);
   }
-  else if (name == "empenelope") {
+  else if (name == "empenelope")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmPenelopePhysics(verboseLevel);
   }
-  else if (name == "emlowenergy") {
+  else if (name == "emlowenergy")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmLowEPPhysics(verboseLevel);
   }
-  else if (name == "emstandardGS") {
+  else if (name == "emstandardGS")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysicsGS(verboseLevel);
   }
-  else if (name == "emstandardSS") {
+  else if (name == "emstandardSS")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysicsSS(verboseLevel);
   }
-  else if (name == "emstandardWVI") {
+  else if (name == "emstandardWVI")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysicsWVI();
   }
-  else if (name == "elastic" && !fHelIsRegisted) {
+  else if (name == "elastic" && !fHelIsRegisted)
+  {
     fHadronPhys.push_back(new G4HadronElasticPhysics());
     fHelIsRegisted = true;
     if (verboseLevel > 0) G4cout << "PhysicsList::Add hadron elastic physics" << G4endl;
   }
-  else if (name == "binary" && !fBicIsRegisted) {
+  else if (name == "binary" && !fBicIsRegisted)
+  {
     fHadronPhys.push_back(new G4HadronInelasticQBBC());
     fHadronPhys.push_back(new G4IonPhysics());
     fBicIsRegisted = true;
     if (verboseLevel > 0)
       G4cout << "PhysicsList::Add hadron inelastic physics from <QBBC>" << G4endl;
   }
-  else if (name == "gamma_nuc" && !fGnucIsRegisted) {
+  else if (name == "gamma_nuc" && !fGnucIsRegisted)
+  {
     fHadronPhys.push_back(new G4EmExtraPhysics());
     fGnucIsRegisted = true;
     if (verboseLevel > 0) G4cout << "PhysicsList::Add gamma- and electro-nuclear physics" << G4endl;
   }
-  else if (name == "stopping" && !fStopIsRegisted) {
+  else if (name == "stopping" && !fStopIsRegisted)
+  {
     fHadronPhys.push_back(new G4StoppingPhysics());
     fStopIsRegisted = true;
     if (verboseLevel > 0) G4cout << "PhysicsList::Add stopping physics" << G4endl;
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
            << " is not defined" << G4endl;
   }
@@ -252,11 +271,13 @@ void PhysicsList::AddStepMax()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
-    if (fStepMaxProcess->IsApplicable(*particle) && !particle->IsShortLived()) {
+    if (fStepMaxProcess->IsApplicable(*particle) && !particle->IsShortLived())
+    {
       pmanager->AddDiscreteProcess(fStepMaxProcess);
     }
   }

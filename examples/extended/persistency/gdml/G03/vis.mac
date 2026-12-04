@@ -1,5 +1,5 @@
 ###################################################
-# Visualization of detector geometry and events  
+# Visualization of detector geometry and events
 ###################################################
 
 /run/initialize
@@ -71,4 +71,3 @@
 #/tracking/verbose 1
 /run/beamOn 10
 #
-

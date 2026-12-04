@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,125 +46,112 @@
 
 #ifdef CEXMC_USE_CUSTOM_FILTER
 
-#include <vector>
-#include <boost/variant/recursive_variant.hpp>
+#  include <vector>
 
+#  include <boost/variant/recursive_variant.hpp>
 
-namespace  CexmcAST
+namespace CexmcAST
 {
-    using boost::variant;
-    using boost::recursive_wrapper;
+using boost::recursive_wrapper;
+using boost::variant;
 
-    enum  OperatorType
-    {
-        Uninitialized,
-        Top,
-        UMinus,
-        Not,
-        Mult,
-        Div,
-        Plus,
-        Minus,
-        Less,
-        LessEq,
-        More,
-        MoreEq,
-        Eq,
-        NotEq,
-        And,
-        Or
-    };
+enum OperatorType
+{
+  Uninitialized,
+  Top,
+  UMinus,
+  Not,
+  Mult,
+  Div,
+  Plus,
+  Minus,
+  Less,
+  LessEq,
+  More,
+  MoreEq,
+  Eq,
+  NotEq,
+  And,
+  Or
+};
 
+struct Operator
+{
+    Operator(OperatorType type_ = Uninitialized, int priority_ = 0, bool hasRLAssoc_ = false)
+      : type(type_), priority(priority_), hasRLAssoc(hasRLAssoc_)
+    {}
 
-    struct  Operator
-    {
-        Operator( OperatorType  type_ = Uninitialized, int  priority_ = 0,
-                  bool  hasRLAssoc_ = false ) :
-            type( type_ ), priority( priority_ ), hasRLAssoc( hasRLAssoc_ )
-        {}
+    OperatorType type;
 
-        OperatorType  type;
+    int priority;
 
-        int           priority;
+    bool hasRLAssoc;
+};
 
-        bool          hasRLAssoc;
-    };
+struct Variable
+{
+    Variable() : index1(0), index2(0), addr((const int*)NULL) {}
 
+    std::string name;
 
-    struct  Variable
-    {
-        Variable() : index1( 0 ), index2( 0 ), addr( ( const int * ) NULL )
-        {}
+    int index1;
 
-        std::string                             name;
+    int index2;
 
-        int                                     index1;
+    variant<const int*, const double*> addr;
+};
 
-        int                                     index2;
+struct Subtree;
 
-        variant< const int *, const double * >  addr;
-    };
+typedef std::string Function;
 
+typedef variant<int, double> Constant;
 
-    struct  Subtree;
+typedef variant<Variable, Constant> Leaf;
 
-    typedef std::string                    Function;
+typedef recursive_wrapper<Subtree> Tree;
 
-    typedef variant< int, double >         Constant;
+typedef variant<Tree, Leaf> Node;
 
-    typedef variant< Variable, Constant >  Leaf;
+typedef variant<Operator, Function> NodeType;
 
-    typedef recursive_wrapper< Subtree >   Tree;
+struct Subtree
+{
+    Subtree() : type(Operator(Uninitialized)) {}
 
-    typedef variant< Tree, Leaf >          Node;
+    void Print(int level = 0) const;
 
-    typedef variant< Operator, Function >  NodeType;
+    void PrintLeaf(const Leaf* leaf, int level = 0) const;
 
+    std::vector<Node> children;
 
-    struct  Subtree
-    {
-        Subtree() : type( Operator( Uninitialized ) )
-        {}
+    NodeType type;
 
-        void  Print( int  level = 0 ) const;
+    static const int printIndent = 4;
+};
 
-        void  PrintLeaf( const Leaf *  leaf, int  level = 0 ) const;
+class BasicEval
+{
+  protected:
+    typedef variant<int, double> ScalarValueType;
 
-        std::vector< Node >  children;
+  protected:
+    virtual ~BasicEval();
 
-        NodeType             type;
+  public:
+    bool operator()(const Subtree& ast) const;
 
-        static const int     printIndent = 4;
-    };
+  protected:
+    ScalarValueType GetScalarValue(const Node& node) const;
 
+    virtual ScalarValueType GetFunScalarValue(const Subtree& ast) const;
 
-    class  BasicEval
-    {
-        protected:
-            typedef variant< int, double >  ScalarValueType;
+    virtual ScalarValueType GetVarScalarValue(const Variable& var) const;
 
-        protected:
-            virtual ~BasicEval();
-
-        public:
-            bool  operator()( const Subtree &  ast ) const;
-
-        protected:
-            ScalarValueType          GetScalarValue( const Node &  node ) const;
-
-            virtual ScalarValueType  GetFunScalarValue( const Subtree &  ast )
-                                                                        const;
-
-            virtual ScalarValueType  GetVarScalarValue( const Variable &  var )
-                                                                        const;
-
-            ScalarValueType          GetBasicFunScalarValue(
-                                        const Subtree &  ast, bool &  result )
-                                                                        const;
-    };
-}
+    ScalarValueType GetBasicFunScalarValue(const Subtree& ast, bool& result) const;
+};
+}  // namespace CexmcAST
 
 #endif
 
 #endif
-

@@ -26,8 +26,8 @@
 /// \file TrackerSD.hh
 /// \brief Definition of the volumeTreeVisitor::TrackerSD class
 
-#ifndef volumeTreeVisitorTrackerSD_h
-#define volumeTreeVisitorTrackerSD_h 1
+#ifndef VOLUMETREEVISITORTRACKERSD_H
+#define VOLUMETREEVISITORTRACKERSD_H
 
 #include "TrackerHit.hh"
 
@@ -37,7 +37,6 @@
 
 class G4Step;
 class G4HCofThisEvent;
-
 
 namespace volumeTreeVisitor
 {

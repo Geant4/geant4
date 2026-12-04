@@ -43,8 +43,8 @@ namespace B1
 
 PrimaryGeneratorAction::PrimaryGeneratorAction()
 {
-  G4int n_particle = 1;
-  fParticleGun = new G4ParticleGun(n_particle);
+  G4int nofParticles = 1;
+  fParticleGun = new G4ParticleGun(nofParticles);
 
   // default particle kinematic
   G4ParticleTable* particleTable = G4ParticleTable::GetParticleTable();
@@ -76,16 +76,16 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
   G4double envSizeXY = 0;
   G4double envSizeZ = 0;
 
-  if (!fEnvelopeBox) {
-    G4LogicalVolume* envLV = G4LogicalVolumeStore::GetInstance()->GetVolume("Envelope");
-    if (envLV) fEnvelopeBox = dynamic_cast<G4Box*>(envLV->GetSolid());
-  }
+  G4LogicalVolume* envLV = G4LogicalVolumeStore::GetInstance()->GetVolume("Envelope", false, true);
+  auto envelopeBox = envLV ? dynamic_cast<G4Box*>(envLV->GetSolid()) : nullptr;
 
-  if (fEnvelopeBox) {
-    envSizeXY = fEnvelopeBox->GetXHalfLength() * 2.;
-    envSizeZ = fEnvelopeBox->GetZHalfLength() * 2.;
+  if (envelopeBox)
+  {
+    envSizeXY = envelopeBox->GetXHalfLength() * 2.;
+    envSizeZ = envelopeBox->GetZHalfLength() * 2.;
   }
-  else {
+  else
+  {
     G4ExceptionDescription msg;
     msg << "Envelope volume of box shape not found.\n";
     msg << "Perhaps you have changed geometry.\n";

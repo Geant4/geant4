@@ -15,7 +15,7 @@ be used as a substitute for writing good git commit messages!
 - apply coding rules: HistoManager.cc, Run.cc, TrackingAction.cc,
                       GammaNuclearPhysics.cc, GammaNuclearPhysicsLEND.cc
 - document hadr07.in, multilayers.mac
- 
+
 ## 2023-11-12 Alberto Ribon (exhadr07-V11-01-03)
 - Na22.mac : introduced the UI command
 /process/had/rdm/thresholdForVeryLongDecayTime 1.0e+60 year
@@ -46,17 +46,17 @@ threshold above which the decays are ignored.
 
 13-10-21 mma (exhadr07-V10-07-12)
 - HadronElasticPhysicsHP : use G4GenericMessenger instead of NeutronHPMessenger
-- RadioactiveDecayPhysics : do not change ThresholdOfHalfLife     
+- RadioactiveDecayPhysics : do not change ThresholdOfHalfLife
 
 07-10-21 I. Hrivnacova (exhadr07-V10-07-11)
 - Migration to new G4AnalysisManager.hh header;
   define the default output file type (root).
-     
+
 05-08-21 mma (exhadr07-V10-07-10)
 - ElectromagneticPhysics : update EM parameters
 - RadioactiveDecayPhysics : new constructor, include G4Radioactivation process,
                             inactivate atomic deexcitation
-			         
+
 27-07-21 mma (exhadr07-V10-07-09)
 - RunAction::CountProcesses() : add a protection if (process == nullptr)
 - TrackingAction, RunAction : add a comment for excited states
@@ -72,7 +72,7 @@ threshold above which the decays are ignored.
 
 13-04-21 mma (exhadr07-V10-07-06)
 - main : set true few env variables for ParticleHP
-     
+
 24-03-21 mma (exhadr07-V10-07-05)
 - main : migration to G4RunManagerFactory
          and G4SteppingVerbose::UseBestUnit() classes.
@@ -87,16 +87,16 @@ threshold above which the decays are ignored.
 28-01-21 mma (exhadr07-V10-07-03)
 - TrackingAction, Run: print meanLife
 - PhysicsList: add new units for time
-     
+
 15-01-21 mma (exhadr07-V10-07-02)
 - TrackingAction: count secondary particles with meanLife > 0.
 
 05-01-21 mma (exhadr07-V10-07-01)
 - PhysicsList: add GammaNuclearPhysicsLEND
-     
+
 30-12-20 mma (exhadr07-V10-07-00)
 - update ElectromagneticPhysics
-     
+
 25-10-20 mma (exhadr07-V10-06-02)
 - README : add macros descrption
 
@@ -143,7 +143,7 @@ threshold above which the decays are ignored.
 14-10-16 G.Folger (exhadr07-V10-02-06)
 - remove direct use of aParticleIterator, use GetParticleTableIterator().
     fix required by clang39 on Linux and MAC
-	 
+
 09-09-16 mma  (exhadr07-V10-02-05)
 - rename GammaPhysics --> GammaNuclearPhysics
          EmStandardPhysics --> ElectromagneticPhysics

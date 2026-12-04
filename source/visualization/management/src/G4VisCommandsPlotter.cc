@@ -30,7 +30,7 @@
 
 #include "G4PlotterManager.hh"
 
-#include <tools/tokenize>
+#include <tools/tokenize.hh>
 
 #include <sstream>
 

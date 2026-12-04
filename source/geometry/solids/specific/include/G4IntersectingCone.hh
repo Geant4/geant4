@@ -66,13 +66,14 @@ class G4IntersectingCone
      * Calculates the intersection of a line with the conical surface,
      * ignoring any Phi division.
      */
-    G4int LineHitsCone(const G4ThreeVector& p, const G4ThreeVector& v, G4double* s1, G4double* s2);
+    G4int LineHitsCone(const G4ThreeVector& p, const G4ThreeVector& v, G4double* s1,
+                       G4double* s2) const;
 
     /**
      * Checks r or z extent, as appropriate, to see if the point is
      * possibly on the cone.
      */
-    G4bool HitOn(const G4double r, const G4double z);
+    G4bool HitOn(const G4double r, const G4double z) const;
 
     /**
      * Accessors for R and Z bounds of side.
@@ -95,8 +96,12 @@ class G4IntersectingCone
      * Calculating the intersection of a line with the conical surface.
      * Internal methods used by LineHitsCone().
      */
-    G4int LineHitsCone1(const G4ThreeVector& p, const G4ThreeVector& v, G4double* s1, G4double* s2);
-    G4int LineHitsCone2(const G4ThreeVector& p, const G4ThreeVector& v, G4double* s1, G4double* s2);
+    G4int LineHitsCone1(const G4ThreeVector& p, const G4ThreeVector& v, G4double* s1,
+                        G4double* s2) const;
+    G4int LineHitsCone2(const G4ThreeVector& p, const G4ThreeVector& v, G4double* s1,
+                        G4double* s2) const;
+    G4int LineHitsCylinder(const G4ThreeVector& p, const G4ThreeVector& v, G4double* s1,
+                           G4double* s2) const;
 
   private:
 
@@ -108,6 +113,7 @@ class G4IntersectingCone
 
     /** Cone radius parameters - type 1: r = A + B*z; type 2: z = A + B*r. */
     G4double A, B;
+    G4double B2 = 0.;
 };
 
 #endif

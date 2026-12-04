@@ -23,8 +23,8 @@
 *     * acceptance of all terms of the Geant4 Software license.          *
 *     ********************************************************************
 *    
-*    
-*    
+*
+*
 *
 *       G3toG4
 *
@@ -42,7 +42,7 @@
 *       cpp flag. If these routines are compiled with this flag,
 *       the routine names begin with K rather than G. eg. GSVOLU
 *       becomes KSVOLU. Routine names in your source code must be so
-*       converted; a perl script is provided to do this. 
+*       converted; a perl script is provided to do this.
 *         $$$ provide the script
 *       Under normal circumstances it should *not* be necessary to go
 *       through this; it is only necessary if during the geometry
@@ -176,7 +176,7 @@ c      dogeom = index(chopt,'G') + index(chopt,'g') .ne. 0
       call ctocp('G4double stmin=0.,par[100],fact[100],orig[100];')
       call ctocp('G4double bratio[6],aa[100],zz[100],wmat[100];')
       call ctocp('nbits[0]=mode[0]=0;chnam[0]="";par[0]=0.;')
-      call ctocp('fact[0]=orig[0]=bratio[0]=aa[0]=zz[0]=wmat[0]=0.;')      
+      call ctocp('fact[0]=orig[0]=bratio[0]=aa[0]=zz[0]=wmat[0]=0.;')
       call ctocp(' ')
       if (nfile.eq.1) then
 *     call ctocp('G3G4init();')

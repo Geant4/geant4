@@ -28,34 +28,37 @@
 /// \brief Main program of the Analysis module
 
 #include "AnalysisHandler.hh"
-#include <iostream>
 #include "ParametersParser.hh"
 #include "SDDData.hh"
-int main(int argc,char** argv)
+
+#include <iostream>
+int main(int argc, char** argv)
 {
-    std::cout  <<"#####################################################################\n"
-            <<"#                            dsbandrepair                           #\n"
-            <<"#                Welcome to \"Analysis Module\" v.1.0                 #\n"
-            <<"#####################################################################\n"
-            <<"\n"
-            <<"--------------------------> Start running <--------------------------"<<std::endl;
-    ParametersParser *parParser = ParametersParser::Instance();
-    std::string macrofile="analysis.in";
-    if (argc > 1) {
-        macrofile = argv[1];
-    }
-    parParser->LoadParameters(macrofile);
-    
-    AnalysisHandler aAna;
-    if (parParser->GetBpForDSB() > 0) aAna.SetBpForDSB(parParser->GetBpForDSB());
-    aAna.GiveMeSBs();
-    if (!parParser->WannaLoadDamagesFromSDD()) {
-        aAna.CreateSDD(("SDDformat_"+parParser->GetOutputName()));
-    }
-    
-    if (parParser->UseTLK()) aAna.ApplyDNAModel("TLK");
-    if (parParser->UseLEMIV()) aAna.ApplyDNAModel("LEMIV");
-    if (parParser->UseBelov()) aAna.ApplyDNAModel("BELOV");
-    std::cout  <<"----------------------> Finish!!! Good bye :) <----------------------"<<std::endl;
-    return 0;
+  std::cout << "#####################################################################\n"
+            << "#                            dsbandrepair                           #\n"
+            << "#                Welcome to \"Analysis Module\" v.1.0                 #\n"
+            << "#####################################################################\n"
+            << "\n"
+            << "--------------------------> Start running <--------------------------" << std::endl;
+  ParametersParser* parParser = ParametersParser::Instance();
+  std::string macrofile = "analysis.in";
+  if (argc > 1)
+  {
+    macrofile = argv[1];
+  }
+  parParser->LoadParameters(macrofile);
+
+  AnalysisHandler aAna;
+  if (parParser->GetBpForDSB() > 0) aAna.SetBpForDSB(parParser->GetBpForDSB());
+  aAna.GiveMeSBs();
+  if (!parParser->WannaLoadDamagesFromSDD())
+  {
+    aAna.CreateSDD(("SDDformat_" + parParser->GetOutputName()));
+  }
+
+  if (parParser->UseTLK()) aAna.ApplyDNAModel("TLK");
+  if (parParser->UseLEMIV()) aAna.ApplyDNAModel("LEMIV");
+  if (parParser->UseBelov()) aAna.ApplyDNAModel("BELOV");
+  std::cout << "----------------------> Finish!!! Good bye :) <----------------------" << std::endl;
+  return 0;
 }

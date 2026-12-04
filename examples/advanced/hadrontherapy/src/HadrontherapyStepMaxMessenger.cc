@@ -27,17 +27,19 @@
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
 #include "HadrontherapyStepMaxMessenger.hh"
+
 #include "HadrontherapyStepMax.hh"
-#include "G4UIcmdWithADoubleAndUnit.hh"
+
 #include "G4SystemOfUnits.hh"
+#include "G4UIcmdWithADoubleAndUnit.hh"
 
 /////////////////////////////////////////////////////////////////////////////
 HadrontherapyStepMaxMessenger::HadrontherapyStepMaxMessenger(HadrontherapyStepMax* stepM)
-:stepMax(stepM)
-{ 
-  StepMaxCmd = new G4UIcmdWithADoubleAndUnit("/Step/waterPhantomStepMax",this);
+  : stepMax(stepM)
+{
+  StepMaxCmd = new G4UIcmdWithADoubleAndUnit("/Step/waterPhantomStepMax", this);
   StepMaxCmd->SetGuidance("Set max allowed step length");
-  StepMaxCmd->SetParameterName("mxStep",false);
+  StepMaxCmd->SetParameterName("mxStep", false);
   StepMaxCmd->SetRange("mxStep>0.");
   StepMaxCmd->SetUnitCategory("Length");
 }
@@ -50,8 +52,9 @@ HadrontherapyStepMaxMessenger::~HadrontherapyStepMaxMessenger()
 
 /////////////////////////////////////////////////////////////////////////////
 void HadrontherapyStepMaxMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
-{ 
+{
   if (command == StepMaxCmd)
-    { stepMax->SetMaxStep(StepMaxCmd->GetNewDoubleValue(newValue));}
+  {
+    stepMax->SetMaxStep(StepMaxCmd->GetNewDoubleValue(newValue));
+  }
 }
-

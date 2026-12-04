@@ -30,8 +30,8 @@
 //
 // Author: Ivana Hrivnacova, 21/11/2018 (ivana@ipno.in2p3.fr)
 
-#ifndef G4RootMpiAnalysisManager_h
-#define G4RootMpiAnalysisManager_h 1
+#ifndef G4ROOTMPIANALYSISMANAGER_H
+#define G4ROOTMPIANALYSISMANAGER_H
 
 #include "G4RootAnalysisManager.hh"
 

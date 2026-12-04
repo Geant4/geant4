@@ -33,38 +33,38 @@
 #ifndef PRIMARY_GENERATOR_ACTION_HH
 #define PRIMARY_GENERATOR_ACTION_HH
 
-#include <G4VUserPrimaryGeneratorAction.hh>
-#include <G4ParticleDefinition.hh>
-
 #include "PrimaryGeneratorMessenger.hh"
 #include "RunAction.hh"
+
+#include <G4ParticleDefinition.hh>
+#include <G4ThreeVector.hh>
+#include <G4VUserPrimaryGeneratorAction.hh>
 
 class G4ParticleGun;
 class PrimaryGeneratorMessenger;
 
 class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-public:
-	PrimaryGeneratorAction();
-	~PrimaryGeneratorAction();
-	void GeneratePrimaries(G4Event* anEvent) override;
-	void GenerateFromRandom();
+  public:
+    PrimaryGeneratorAction();
+    ~PrimaryGeneratorAction();
+    void GeneratePrimaries(G4Event* anEvent) override;
+    void GenerateFromRandom();
 
-	void SetGunRadius(G4double value);
-	void SetGunMeanEnergy(G4double value);
-	void SetGunStdEnergy(G4double value);
-	void SetSource(G4String value);
+    void SetGunRadius(G4double value);
+    void SetGunMeanEnergy(G4double value);
+    void SetGunStdEnergy(G4double value);
+    void SetSource(G4String value);
 
-private:
+  private:
+    G4ParticleGun* fGun;
 
-	G4ParticleGun* fGun;
+    G4double gunRadius, gunMeanEnergy, gunStdEnergy;
+    G4double energy;
 
-	G4double gunRadius, gunMeanEnergy, gunStdEnergy;
-	G4double energy;
-
-	G4ParticleDefinition* particle;
-	PrimaryGeneratorMessenger* priGenMessenger;
-	G4ThreeVector position, direction;
+    G4ParticleDefinition* particle;
+    PrimaryGeneratorMessenger* priGenMessenger;
+    G4ThreeVector position, direction;
 };
 
 #endif

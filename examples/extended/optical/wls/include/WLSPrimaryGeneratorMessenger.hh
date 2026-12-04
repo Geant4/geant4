@@ -26,8 +26,8 @@
 /// \file WLSPrimaryGeneratorMessenger.hh
 /// \brief Definition of the WLSPrimaryGeneratorMessenger class
 
-#ifndef WLSPrimaryGeneratorMessenger_h
-#define WLSPrimaryGeneratorMessenger_h 1
+#ifndef WLSPRIMARYGENERATORMESSENGER_H
+#define WLSPRIMARYGENERATORMESSENGER_H
 
 #include "G4UImessenger.hh"
 

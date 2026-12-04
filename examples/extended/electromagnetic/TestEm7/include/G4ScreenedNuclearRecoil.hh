@@ -54,8 +54,8 @@
 //
 // Class Description - End
 
-#ifndef G4ScreenedNuclearRecoil_h
-#define G4ScreenedNuclearRecoil_h 1
+#ifndef G4SCREENEDNUCLEARRECOIL_H
+#define G4SCREENEDNUCLEARRECOIL_H
 
 #include "c2_function.hh"
 
@@ -325,7 +325,6 @@ class G4ScreenedNuclearRecoil : public G4ScreenedCoulombCrossSectionInfo, public
     }
 
     G4double GetPhysicsCutoff() const { return physicsCutoff; }
-
 
     void SetNIELPartitionFunction(const G4VNIELPartition* part);
 

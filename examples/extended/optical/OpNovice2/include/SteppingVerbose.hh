@@ -28,8 +28,8 @@
 
 class SteppingVerbose;
 
-#ifndef SteppingVerbose_h
-#define SteppingVerbose_h 1
+#ifndef STEPPINGVERBOSE_H
+#define STEPPINGVERBOSE_H
 
 #include "G4SteppingVerbose.hh"
 

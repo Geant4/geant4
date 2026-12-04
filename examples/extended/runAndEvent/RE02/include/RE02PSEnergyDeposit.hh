@@ -26,8 +26,8 @@
 /// \file RE02PSEnergyDeposit.hh
 /// \brief Definition of the RE02PSEnergyDeposit class
 
-#ifndef RE02PSEnergyDeposit_h
-#define RE02PSEnergyDeposit_h 1
+#ifndef RE02PSENERGYDEPOSIT_H
+#define RE02PSENERGYDEPOSIT_H
 
 #include "G4PSEnergyDeposit.hh"
 ///////////////////////////////////////////////////////////////////////////////

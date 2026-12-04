@@ -24,7 +24,7 @@
 // ********************************************************************
 //
 //
-// 
+//
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
@@ -37,30 +37,37 @@ G4ThreadLocal G4Allocator<FCALCalorHit>* FCALCalorHitAllocator = 0;
 
 FCALCalorHit::FCALCalorHit()
 {
-   EdepAbs = 0.; TrackLengthAbs = 0.;
-   EdepGap = 0.; TrackLengthGap = 0.;
+  EdepAbs = 0.;
+  TrackLengthAbs = 0.;
+  EdepGap = 0.;
+  TrackLengthGap = 0.;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 FCALCalorHit::~FCALCalorHit()
-{;}
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-FCALCalorHit::FCALCalorHit(const FCALCalorHit& right)
-  : G4VHit(right)
+FCALCalorHit::FCALCalorHit(const FCALCalorHit& right) : G4VHit(right)
 {
-  EdepAbs = right.EdepAbs; TrackLengthAbs = right.TrackLengthAbs;
-  EdepGap = right.EdepGap; TrackLengthGap = right.TrackLengthGap;
+  EdepAbs = right.EdepAbs;
+  TrackLengthAbs = right.TrackLengthAbs;
+  EdepGap = right.EdepGap;
+  TrackLengthGap = right.TrackLengthGap;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 const FCALCalorHit& FCALCalorHit::operator=(const FCALCalorHit& right)
 {
-  EdepAbs = right.EdepAbs; TrackLengthAbs = right.TrackLengthAbs;
-  EdepGap = right.EdepGap; TrackLengthGap = right.TrackLengthGap;
+  EdepAbs = right.EdepAbs;
+  TrackLengthAbs = right.TrackLengthAbs;
+  EdepGap = right.EdepGap;
+  TrackLengthGap = right.TrackLengthGap;
   return *this;
 }
 
@@ -68,18 +75,21 @@ const FCALCalorHit& FCALCalorHit::operator=(const FCALCalorHit& right)
 
 G4bool FCALCalorHit::operator==(const FCALCalorHit& right) const
 {
-  return (this==&right) ? true : false;
+  return (this == &right) ? true : false;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void FCALCalorHit::Draw()
-{;}
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void FCALCalorHit::Print()
-{;}
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-

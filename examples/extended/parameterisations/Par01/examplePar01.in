@@ -16,7 +16,7 @@
 /run/beamOn 5
 #
 /gun/direction 0 -.6 1.
-/run/beamOn 5 
+/run/beamOn 5
 #
 # trigger ghost fast simulation:
 /gun/particle pi-
@@ -38,11 +38,3 @@
 /run/beamOn 5
 #
 exit
-
-
-
-
-
-
-
-

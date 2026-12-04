@@ -25,39 +25,41 @@
 //
 ///////////////////////////////////////////////////////////////////////////////
 // File: CCalSensitiveConfiguration.h
-// Description: This singleton holds the information given in the file 
-//              g4geometry.conf 
+// Description: This singleton holds the information given in the file
+//              g4geometry.conf
 //              Use getInstance to retrieve it.
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalSensitiveConfiguration_h
-#define CCalSensitiveConfiguration_h 1
+#ifndef CCALSENSITIVECONFIGURATION_H
+#define CCALSENSITIVECONFIGURATION_H
+
+#include "CCalutils.hh"
 
 #include <map>
-#include "CCalutils.hh"
 
 class CCalSensitiveConfiguration
 {
-  struct GCInfo { 
-    G4String FileName;
-    G4int    SensitiveFlag;
-  };
+    struct GCInfo
+    {
+        G4String FileName;
+        G4int SensitiveFlag;
+    };
 
-  typedef std::map<G4String, GCInfo, std::less<G4String> > CCalSensitiveConfTable;
-  
-public:
-  ~CCalSensitiveConfiguration() {}
+    typedef std::map<G4String, GCInfo, std::less<G4String>> CCalSensitiveConfTable;
 
-  static CCalSensitiveConfiguration* getInstance();
+  public:
+    ~CCalSensitiveConfiguration() {}
 
-  G4int    getSensitiveFlag(const G4String& n) /*const*/;
-  G4String getFileName(const G4String& n) /*const*/;
+    static CCalSensitiveConfiguration* getInstance();
 
-private:
-  CCalSensitiveConfiguration();
+    G4int getSensitiveFlag(const G4String& n) /*const*/;
+    G4String getFileName(const G4String& n) /*const*/;
 
-private:
-  static CCalSensitiveConfiguration* instance;
-  CCalSensitiveConfTable theConfiguration;
+  private:
+    CCalSensitiveConfiguration();
+
+  private:
+    static CCalSensitiveConfiguration* instance;
+    CCalSensitiveConfTable theConfiguration;
 };
 
 #endif

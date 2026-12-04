@@ -42,26 +42,27 @@
 
 #pragma once
 
+#include "G4UserStackingAction.hh"
+
 #include <G4ClassificationOfNewTrack.hh>
 #include <G4Types.hh>
-#include "G4UserStackingAction.hh"
 class G4Track;
 class G4GenericMessenger;
 
 class StackingAction : public G4UserStackingAction
 {
- public:
-  StackingAction();
-  ~StackingAction();
-  G4ClassificationOfNewTrack ClassifyNewTrack(const G4Track* aTrack) final;
-  void Print();
+  public:
+    StackingAction();
+    ~StackingAction();
+    G4ClassificationOfNewTrack ClassifyNewTrack(const G4Track* aTrack) final;
+    void Print();
 
- private:
-  /// Define UI commands:
-  void DefineCommands();
-  G4bool fkillPi0{ false };
-  G4bool fkilleta{ false };
-  G4bool fkillGammafromnCapture{ false };
-  /// Pointer to the messenger for UI commands
-  G4GenericMessenger* fMessenger = nullptr;
+  private:
+    /// Define UI commands:
+    void DefineCommands();
+    G4bool fkillPi0{false};
+    G4bool fkilleta{false};
+    G4bool fkillGammafromnCapture{false};
+    /// Pointer to the messenger for UI commands
+    G4GenericMessenger* fMessenger = nullptr;
 };

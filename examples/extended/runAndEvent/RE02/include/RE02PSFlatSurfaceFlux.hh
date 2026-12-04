@@ -26,8 +26,8 @@
 /// \file RE02PSFlatSurfaceFlux.hh
 /// \brief Definition of the RE02PSFlatSurfaceFlux class
 
-#ifndef RE02PSFlatSurfaceFlux_h
-#define RE02PSFlatSurfaceFlux_h 1
+#ifndef RE02PSFLATSURFACEFLUX_H
+#define RE02PSFLATSURFACEFLUX_H
 
 #include "G4PSFlatSurfaceFlux.hh"
 ///////////////////////////////////////////////////////////////////////////////

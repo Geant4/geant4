@@ -1,12 +1,12 @@
 \page ExampleuserPrimaryGenerator Example userPrimaryGenerator
 
- The example shows how to create a primary event including several vertices and 
+ The example shows how to create a primary event including several vertices and
  several primary particles per vertex
 
 ## Geometry construction
 
  It is a simple box which represents an 'infinite' homogeneous medium.
-  
+
 ## Physics list
 
  PhysicsList defines only geantino and transportation process.
@@ -20,7 +20,7 @@
 
  Visualization Manager is set in the main().
  Initialisation of the drawing is done via the commands
- `/vis/..`` in the macro vis.mac. This macro is automatically read from the main 
+ `/vis/..` in the macro vis.mac. This macro is automatically read from the main
  in case of interactive running mode.
 
 ## How to start ?

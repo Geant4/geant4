@@ -153,7 +153,7 @@ G4bool G4Colour::GetColour(const G4String& key, G4Colour& result)
   G4String myKey = G4StrUtil::to_lower_copy(key);
 
   // NOLINTNEXTLINE(modernize-use-auto): Explicitly want a const_iterator
-  std::map<G4String, G4Colour>::const_iterator iter = fColourMap.find(myKey); 
+  std::map<G4String, G4Colour>::const_iterator iter = fColourMap.find(myKey);
 
   // Don't modify "result" if colour was not found in map
   if (iter == fColourMap.cend()) {
@@ -172,7 +172,7 @@ const std::map<G4String, G4Colour>& G4Colour::GetMap()
 {
   // Add standard colours to map
   InitialiseColourMap();  // Initialises if not already initialised
- 
+
   return fColourMap;
 }
 

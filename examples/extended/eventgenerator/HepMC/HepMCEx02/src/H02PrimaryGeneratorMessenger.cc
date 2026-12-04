@@ -70,19 +70,21 @@ H02PrimaryGeneratorMessenger::~H02PrimaryGeneratorMessenger()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void H02PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValues)
 {
-  if (command == fSelect) {
+  if (command == fSelect)
+  {
     fPrimaryAction->SetGenerator(newValues);
     G4cout << "current generator type: " << fPrimaryAction->GetGeneratorName() << G4endl;
   }
-  else {
-  }
+  else
+  {}
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 G4String H02PrimaryGeneratorMessenger::GetCurrentValue(G4UIcommand* command)
 {
   G4String cv, st;
-  if (command == fSelect) {
+  if (command == fSelect)
+  {
     cv = fPrimaryAction->GetGeneratorName();
   }
 

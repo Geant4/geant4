@@ -421,6 +421,16 @@ std::unique_ptr<G4ITReactionChange> G4DNAIRT::MakeReaction(const G4Track& trackA
   std::unique_ptr<G4ITReactionChange> pChanges(new G4ITReactionChange());
   pChanges->Initialize(trackA, trackB);
 
+  // The reactants are killed: the later samplings must not see them. (Their
+  // positions are still the ones used to fill the bins.)
+  for (const G4Track* reactant : {&trackA, &trackB})
+  {
+    const G4ThreeVector& position = reactant->GetPosition();
+    auto& bin = spaceBinned[FindBin(fNx, fXMin, fXMax, position.x())][FindBin(
+      fNy, fYMin, fYMax, position.y())][FindBin(fNz, fZMin, fZMax, position.z())];
+    bin.erase(std::remove(bin.begin(), bin.end(), reactant), bin.end());
+  }
+
   const auto pMoleculeA = GetMolecule(trackA)->GetMolecularConfiguration();
   const auto pMoleculeB = GetMolecule(trackB)->GetMolecularConfiguration();
   const auto pReactionData = fMolReactionTable->GetReactionData(pMoleculeA, pMoleculeB);
@@ -479,8 +489,10 @@ std::unique_ptr<G4ITReactionChange> G4DNAIRT::MakeReaction(const G4Track& trackA
     }
   }
 
-  auto pTrackA = const_cast<G4Track*>(pChanges->GetTrackA());
-  auto pTrackB = const_cast<G4Track*>(pChanges->GetTrackB());
+  // r1 and r2 belong to trackA and trackB; G4ITReactionChange::GetTrackA/B()
+  // are ordered by the addresses of the tracks
+  auto pTrackA = const_cast<G4Track*>(&trackA);
+  auto pTrackB = const_cast<G4Track*>(&trackB);
 
   pTrackA->SetPosition(r1);
   pTrackB->SetPosition(r2);

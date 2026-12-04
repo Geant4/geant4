@@ -26,8 +26,8 @@
 /// \file F04EventAction.hh
 /// \brief Definition of the F04EventAction class
 
-#ifndef F04EventAction_h
-#define F04EventAction_h 1
+#ifndef F04EVENTACTION_H
+#define F04EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"

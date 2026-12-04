@@ -549,9 +549,11 @@ ThreadPool::destroy_threadpool()
         auto _tid = m_main_threads[i];
 
         //--------------------------------------------------------------------//
-        // erase thread from thread ID list
-        if(f_thread_ids().find(_tid) != f_thread_ids().end())
-            f_thread_ids().erase(f_thread_ids().find(_tid));
+        // Other workers may still access the global thread ID map.
+        {
+            AutoLock lock(TypeMutex<ThreadPool>());
+            f_thread_ids().erase(_tid);
+        }
 
         //--------------------------------------------------------------------//
         // it's joined

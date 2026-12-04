@@ -66,9 +66,9 @@ G4AntiProton* G4AntiProton::Definition()
 
     // clang-format off
    anInstance = new G4ParticleDefinition(
-                 name,  proton_mass_c2,       0.0*MeV,  -1.0*eplus, 
-		    1,              +1,             0,         
-		    1,              -1,             0,             
+                 name,  proton_mass_c2,       0.0*MeV,  -1.0*eplus,
+		    1,              +1,             0,
+		    1,              -1,             0,
 	     "baryon",               0,            -1,       -2212,
 		 true,            -1.0,          nullptr,
 		 false,      "nucleon",          2212

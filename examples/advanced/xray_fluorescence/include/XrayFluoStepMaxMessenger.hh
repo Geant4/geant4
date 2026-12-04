@@ -29,8 +29,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef XrayFluoStepMaxMessenger_h
-#define XrayFluoStepMaxMessenger_h 1
+#ifndef XRAYFLUOSTEPMAXMESSENGER_H
+#define XRAYFLUOSTEPMAXMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -40,14 +40,14 @@ class G4UIcmdWithADoubleAndUnit;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class XrayFluoStepMaxMessenger: public G4UImessenger
+class XrayFluoStepMaxMessenger : public G4UImessenger
 {
   public:
     XrayFluoStepMaxMessenger(XrayFluoStepMax*);
-   ~XrayFluoStepMaxMessenger();
-  
+    ~XrayFluoStepMaxMessenger();
+
     void SetNewValue(G4UIcommand*, G4String);
-    
+
   private:
     XrayFluoStepMax* pStepMax;
     G4UIcmdWithADoubleAndUnit* StepMaxCmd;

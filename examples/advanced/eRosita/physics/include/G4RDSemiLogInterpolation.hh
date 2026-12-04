@@ -40,42 +40,26 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDSEMILOGINTERPOLATION_HH
-#define G4RDSEMILOGINTERPOLATION_HH 1
+#define G4RDSEMILOGINTERPOLATION_HH
 
-#include "globals.hh"
-#include "G4RDVDataSetAlgorithm.hh"
 #include "G4DataVector.hh"
+#include "G4RDVDataSetAlgorithm.hh"
+#include "globals.hh"
 
-class G4RDSemiLogInterpolation : public G4RDVDataSetAlgorithm {
- 
-public:
+class G4RDSemiLogInterpolation : public G4RDVDataSetAlgorithm
+{
+  public:
+    G4RDSemiLogInterpolation();
 
-  G4RDSemiLogInterpolation();
+    ~G4RDSemiLogInterpolation();
 
-  ~G4RDSemiLogInterpolation();
- 
-  G4double Calculate(G4double point, G4int bin, 
-		     const G4DataVector& energies, 
-		     const G4DataVector& data) const;
+    G4double Calculate(G4double point, G4int bin, const G4DataVector& energies,
+                       const G4DataVector& data) const;
 
-  virtual G4RDVDataSetAlgorithm* Clone() const;
+    virtual G4RDVDataSetAlgorithm* Clone() const;
 
-private:
-
-  
-  // Hide copy constructor and assignment operator
-
+  private:
+    // Hide copy constructor and assignment operator
 };
- 
+
 #endif
- 
-
-
-
-
-
-
-
-
-
-

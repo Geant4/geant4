@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,32 +46,20 @@
 
 #include <G4VCrossSectionDataSet.hh>
 
-class  G4DynamicParticle;
-class  G4Element;
-class  G4ParticleDefinition;
+class G4DynamicParticle;
+class G4Element;
+class G4ParticleDefinition;
 
-
-class  CexmcFakeCrossSectionData : public G4VCrossSectionDataSet
+class CexmcFakeCrossSectionData : public G4VCrossSectionDataSet
 {
-    public:
-        G4bool    IsApplicable( const G4DynamicParticle *, const G4Element * )
-        {
-            return false;
-        }
+  public:
+    G4bool IsApplicable(const G4DynamicParticle*, const G4Element*) { return false; }
 
-        G4double  GetCrossSection( const G4DynamicParticle *,
-                                   const G4Element *, G4double )
-        {
-            return 0;
-        }
+    G4double GetCrossSection(const G4DynamicParticle*, const G4Element*, G4double) { return 0; }
 
-        void      BuildPhysicsTable( const G4ParticleDefinition & )
-        {}
+    void BuildPhysicsTable(const G4ParticleDefinition&) {}
 
-        void      DumpPhysicsTable( const G4ParticleDefinition & )
-        {}
+    void DumpPhysicsTable(const G4ParticleDefinition&) {}
 };
 
-
 #endif
-

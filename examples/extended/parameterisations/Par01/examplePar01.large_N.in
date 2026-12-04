@@ -16,7 +16,7 @@
 /run/beamOn 250
 #
 /gun/direction 0 -.6 1.
-/run/beamOn 250 
+/run/beamOn 250
 #
 /gun/particle pi-
 /gun/energy 1 GeV
@@ -49,11 +49,3 @@
 
 
 exit
-
-
-
-
-
-
-
-

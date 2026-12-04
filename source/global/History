@@ -6,6 +6,63 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-25 Gabriele Cosmo (global-V11-04-29)
+- Updated tag IDs for geant4-11-05-ref-00.
+
+## 2026-11-18 Gabriele Cosmo (global-V11-04-28)
+- Updated tag IDs for geant4-11-05-cand-01.
+
+## 2026-11-16 Gabriele Cosmo (global-V11-04-27)
+- Removed the legacy __thread fallback for Intel compilers older than
+  version 15 in tls.hh; Intel builds now use standard C++ thread_local storage.
+
+## 2026-11-13 Gabriele Cosmo (global-V11-04-26)
+- In G4CacheDetails, added internal G4CacheReference::ClearThreadCache()
+  helpers for value and double caches, allowing subsystem cleanup after a
+  thread's cache users stop. Existing G4Cache ownership and destruction
+  behaviour is unchanged.
+
+## 2026-11-06 Gabriele Cosmo (global-V11-04-25)
+- Updated tag IDs for geant4-11-05-cand-00.
+
+## 2026-11-02 Gabriele Cosmo (global-V11-04-24)
+- Fixed G4ReferenceCountedHandle null-pointer assignment to avoid allocating
+  a zero-count wrapper that leaks on release. Guard reference-count increments
+  when copying or assigning an empty handle to prevent null-pointer access.
+
+## 2026-10-28 Gabriele Cosmo (global-V11-04-23)
+- Updated tag IDs for geant4-11-04-ref-10.
+
+## 2026-10-13 Gabriele Cosmo (global-V11-04-22)
+- Keep G4cout and G4cerr file destinations independent in G4MTcoutDestination,
+  preserving the other stream's files when replacing or restoring a destination.
+  Preserve file redirection when buffering is requested.
+  Honour G4cerr transformer filters to prevent errors entering G4cout files.
+  Addressing problem reports #2720 and #2736.
+- Assisted by Codex GPT-6.1 Sol.
+
+## 2026-09-28 Gabriele Cosmo (global-V11-04-21)
+- Updated tag IDs for geant4-11-04-ref-09.
+
+## 2026-09-03 Gabriele Cosmo (global-V11-04-20)
+- Optimised G4JTPolynomialSolver work buffers with inline storage for
+  polynomials through degree eight and a generic heap fallback for higher
+  degrees, avoiding allocations in geometry navigation queries.
+
+## 2026-08-26 Gabriele Cosmo (global-V11-04-19)
+- Updated tag IDs for geant4-11-04-ref-08.
+
+## 2026-07-22 Gabriele Cosmo (global-V11-04-18)
+- Updated tag IDs for geant4-11-04-ref-07.
+
+## 2026-07-13 Vladimir Ivanchenko (global-V11-04-17)
+- G4VSIntegration - class clean-up. The modifications include use of random
+  array with 3 random values instead of 2 random values; removal all divisions
+  inside this method; make logic more clean keeping algorithm basically
+  unchanged; moved computation of possible second peak height to the
+  ComputeIntegral() method; make integration less dependent on shape of the
+  probability function; improved and reorganized comments to the code.
+
 ## 2026-06-19 Ben Morgan (global-V11-04-16)
 - Apply clang-format to all C++ files.
 
@@ -103,7 +160,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4ExtendedPhysicsVector - a new data structure, which includes partial cross
   sections, and methods for randon selection of a partial cross section channel.
   The total cross section is included via pointer to the G4PhysicsVector.
-  
+
 ## 2025-08-27 Gabriele Cosmo (global-V11-03-21)
 - Updated tag IDs for geant4-11-03-ref-08.
 
@@ -127,7 +184,7 @@ It must **not** be used as a substitute for writing good git commit messages!
     Exclude usage of G4Log and G4Exp, which makes code faster.
     Improved comments to the code. Set limit number of iterations 100000
     instead of 1000, which allowing correct sampling of tails but still
-    prevent from infinite loop 
+    prevent from infinite loop
 
 ## 2025-06-26 Gabriele Cosmo (global-V11-03-16)
 - Updated tag IDs for geant4-11-03-ref-06.
@@ -175,13 +232,13 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4VSIntegration - added new utility class for integration of probability
   density function and sampling of final state dynamically. This is useful
   for the case, when sampling tables  cannot be prepared and stored, instead
-  computations are performed for each case again and again. 
+  computations are performed for each case again and again.
 
 ## 2025-02-28 Gabriele Cosmo (global-V11-03-03)
 - Updated tag IDs for geant4-11-03-ref-02.
 
 ## 2025-01-31 Ben Morgan (global-V11-03-02)
-- Migrate `tests/` to `tests/ctests_source` for use in CI and Nightly. 
+- Migrate `tests/` to `tests/ctests_source` for use in CI and Nightly.
 - Correct logic error in G4PhysicsTable when reading data in binary
   mode on Windows platforms, identified by migrated unit tests.
 
@@ -189,7 +246,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Updated tag IDs for geant4-11-03-ref-01.
 
 ## 2025-01-10 Ben Morgan (global-V11-03-00)
-- Factor common ieee754 union and helper functions out of G4Log and G4Exp to 
+- Factor common ieee754 union and helper functions out of G4Log and G4Exp to
   remove duplication.
 
 ## 2024-11-22 Gabriele Cosmo (global-V11-02-26)
@@ -251,7 +308,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2024-05-29 Alberto Ribon (global-V11-02-11)
 - G4PhysicsModelCatalog : added ID for the NuDEX nuclear de-excitation model;
-  removed unnecessary ID (24110) for internal conversion. 
+  removed unnecessary ID (24110) for internal conversion.
 
 ## 2024-05-03 Ben Morgan (global-V11-02-10)
 - Remove use of no longer supported TiMemory.
@@ -265,7 +322,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2024-04-25 Pere Mato (global-V11-02-07)
 - Changed Windows.h to windows.h since for MinGW always seems to be lower case, not relevant for native builds.
-- _MSC_VER is only available for VC compiler, the os one is _WIN32 
+- _MSC_VER is only available for VC compiler, the os one is _WIN32
 
 ## 2024-04-20 Gabriele Cosmo (global-V11-02-06)
 - Fixed compilation error in G4PhysicsModelCatalog on Windows VC++ with
@@ -347,7 +404,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   and cycle of the latter.
 
 ## 2023-05-31 Alberto Ribon (global-V11-01-11)
-- G4PhysicsModelCatalog.cc: added the new INCLXX model of antiproton 
+- G4PhysicsModelCatalog.cc: added the new INCLXX model of antiproton
   annihilation at rest.
 
 ## 2023-05-31 Gabriele Cosmo (global-V11-01-10)
@@ -384,7 +441,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Remove public interface to G4strstreambuf
   - G4strstreambuf becomes a private implementation detail of G4ios
   - Minimized G4cout/G4strstreambuf/G4coutDestination coupling
- 
+
 ## 2022-12-12 Ben Morgan (global-V11-01-00)
 - Remove obsolete GNUmakefile scripts
 
@@ -556,9 +613,9 @@ September 16, 2021 Vladimir Ivanchenko (global-V10-07-25)
 
 September 10, 2021 Guilherme Amadio (global-V10-07-24)
 - Optimize G4PhysicsVector::Interpolation.
-     
+
 September 8, 2021 Michel Maire (global-V10-07-23)
-- G4BestUnit : modify previous feature: 
+- G4BestUnit : modify previous feature:
                for energy = 0, print "eV" instead of "meV"
 
 August 31, 2021 Gabriele Cosmo (global-V10-07-22)
@@ -586,12 +643,12 @@ August 4, 2021 Alberto Ribon (global-V10-07-18)
   (the position in a vector) and the name (string) of the physics model.
   The main difference with respect to the previous version is that
   the three identifiers of each physics model - modelID, index and
-  name - must stay constant and the same for all applications, 
+  name - must stay constant and the same for all applications,
   physics lists and future versions of Geant4, starting with 11.0.
 
 July 18, 2021 Vladimir Ivanchenko (global-V10-07-17)
-- G4PhysicsVector, G4PhysicsTable, G4PhysicsFreeVector - removed 
-    obsolete methods SetSpline(); T_G4PhysicsFreeVector type set 
+- G4PhysicsVector, G4PhysicsTable, G4PhysicsFreeVector - removed
+    obsolete methods SetSpline(); T_G4PhysicsFreeVector type set
     to be default;  improved comments and printouts
 
 June 21, 2021 Gabriele Cosmo (global-V10-07-16)

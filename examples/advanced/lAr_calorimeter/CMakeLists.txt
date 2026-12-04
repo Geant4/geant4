@@ -79,5 +79,3 @@ add_custom_target(ExamplelArCal DEPENDS lArCal)
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS lArCal DESTINATION bin)
-
-

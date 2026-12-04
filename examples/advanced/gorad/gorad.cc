@@ -25,10 +25,13 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
 //
 // ********************************************************************
 //
@@ -36,21 +39,20 @@
 //   Main function of Gorad
 //
 // History
-//   September 8th, 2020 : first implementation
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 
-#include "G4Types.hh"
-
-#include "G4RunManagerFactory.hh"
-
-#include "G4VisExecutive.hh"
-#include "G4UImanager.hh"
-#include "G4UIExecutive.hh"
-
 #include "GRInitialization.hh"
 
-int main(int argc,char** argv)
+#include "G4RunManagerFactory.hh"
+#include "G4Types.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4VisExecutive.hh"
+
+int main(int argc, char** argv)
 {
   // Construct Run Manager
   auto runManager = G4RunManagerFactory::CreateRunManager();
@@ -62,16 +64,18 @@ int main(int argc,char** argv)
   auto visManager = new G4VisExecutive("Quiet");
   visManager->Initialize();
 
-  if ( argc == 2 ) {
-    // execute an argument macro file 
+  if (argc == 2)
+  {
+    // execute an argument macro file
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
     auto UImanager = G4UImanager::GetUIpointer();
-    UImanager->ApplyCommand(command+fileName);
+    UImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     // start interactive session
-    auto ui = new G4UIExecutive(argc, argv); 
+    auto ui = new G4UIExecutive(argc, argv);
     goradInitialization->SetWindowText(ui);
     ui->SessionStart();
     delete ui;
@@ -82,4 +86,3 @@ int main(int argc,char** argv)
   delete visManager;
   delete runManager;
 }
-

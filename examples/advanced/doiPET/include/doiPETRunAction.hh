@@ -23,11 +23,12 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-//GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example 
+// GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example
 
-//Authors and contributors
+// Authors and contributors
 
-// Author list to be updated, with names of co-authors and contributors from National Institute of Radiological Sciences (NIRS)
+// Author list to be updated, with names of co-authors and contributors from National Institute of
+// Radiological Sciences (NIRS)
 
 // Abdella M. Ahmed (1, 2), Andrew Chacon (1, 2), Harley Rutherford (1, 2),
 // Hideaki Tashima (3), Go Akamatsu (3), Akram Mohammadi (3), Eiji Yoshida (3), Taiga Yamaya (3)
@@ -37,44 +38,41 @@
 // (2) University of Wollongong, Australia
 // (3) National Institute of Radiological Sciences, Japan
 
+#ifndef DOIPETRUNACTION_H
+#define DOIPETRUNACTION_H
 
-#ifndef doiPETRunAction_h
-#define doiPETRunAction_h 1
+#include "doiPETAnalysis.hh"
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
-#include "doiPETAnalysis.hh"
 
 class doiPETDetectorConstruction;
 class doiPETRun;
 class doiPETPrimaryGeneratorAction;
-//class HistoManager;
+// class HistoManager;
 
 /// doiPETRun action class
 
 class doiPETRunAction : public G4UserRunAction
 {
-public:
+  public:
 #ifdef ANALYSIS_USE
     doiPETRunAction(doiPETAnalysis* analysis);
 #else
     doiPETRunAction();
 #endif
-	//doiPETRunAction();
-	//doiPETRunAction(/*doiPETDetectorConstruction*, doiPETPrimaryGeneratorAction**/);
-	virtual ~doiPETRunAction();
-	virtual G4Run* GenerateRun();  
+    // doiPETRunAction();
+    // doiPETRunAction(/*doiPETDetectorConstruction*, doiPETPrimaryGeneratorAction**/);
+    virtual ~doiPETRunAction();
+    virtual G4Run* GenerateRun();
 
-	virtual void BeginOfRunAction(const G4Run*);
-	virtual void   EndOfRunAction(const G4Run*);
+    virtual void BeginOfRunAction(const G4Run*);
+    virtual void EndOfRunAction(const G4Run*);
 
-private:
-	doiPETRun* fRun;    
+  private:
+    doiPETRun* fRun;
 #ifdef ANALYSIS_USE
-	doiPETAnalysis* analysisMan;
+    doiPETAnalysis* analysisMan;
 #endif
-
 };
 #endif
-
-

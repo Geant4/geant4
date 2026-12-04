@@ -69,6 +69,7 @@
 #include "QBBC.hh"
 #include "QGSP_BERT.hh"
 #include "QGSP_BERT_HP.hh"
+#include "QGSP_BERT_HP_VI.hh"
 #include "QGSP_BIC.hh"
 #include "QGSP_BIC_AllHP.hh"
 #include "QGSP_BIC_HP.hh"
@@ -83,8 +84,8 @@
 G4PhysListFactory::G4PhysListFactory(G4int ver)
   : defName("FTFP_BERT"), verbose(ver), theMessenger(nullptr)
 {
-  nlists_hadr = 36;
-  G4String ss[36] = {"FTFP_BERT",
+  nlists_hadr = 37;
+  G4String ss[37] = {"FTFP_BERT",
                      "FTFP_BERT_TRV",
                      "FTFP_BERT_ATL",
                      "FTFP_BERT_HP",
@@ -96,6 +97,7 @@ G4PhysListFactory::G4PhysListFactory(G4int ver)
                      "QBBC",
                      "QGSP_BERT",
                      "QGSP_BERT_HP",
+                     "QGSP_BERT_HP_VI",
                      "QGSP_BIC",
                      "QGSP_BIC_HP",
                      "QGSP_BIC_AllHP",
@@ -243,6 +245,10 @@ G4VModularPhysicsList* G4PhysListFactory::GetReferencePhysList(const G4String& n
   else if (had_name == "QGSP_BERT_HP")
   {
     p = new QGSP_BERT_HP(verbose);
+  }
+  else if (had_name == "QGSP_BERT_HP_VI")
+  {
+    p = new QGSP_BERT_HP_VI(verbose);
   }
   else if (had_name == "QGSP_BIC")
   {

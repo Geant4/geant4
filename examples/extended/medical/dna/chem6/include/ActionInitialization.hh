@@ -40,8 +40,8 @@
 //
 // Authors: W. G. Shin and S. Incerti (CENBG, France)
 
-#ifndef CHEM6_ActionInitialization_h
-#define CHEM6_ActionInitialization_h 1
+#ifndef CHEM6_ACTIONINITIALIZATION_H
+#define CHEM6_ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
@@ -51,17 +51,18 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 class DetectorConstruction;
 
-class ActionInitialization final : public G4VUserActionInitialization {
-public:
-  ActionInitialization() = default;
+class ActionInitialization final : public G4VUserActionInitialization
+{
+  public:
+    ActionInitialization() = default;
 
-  ~ActionInitialization() override = default;
+    ~ActionInitialization() override = default;
 
-  static void BuildMoleculeCounters();
+    static void BuildMoleculeCounters();
 
-  void BuildForMaster() const override;
+    void BuildForMaster() const override;
 
-  void Build() const override;
+    void Build() const override;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

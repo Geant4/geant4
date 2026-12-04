@@ -48,13 +48,15 @@
 //
 // Root headers
 #include "TFile.h"
+#include "TH1.h"
 #include "TSystem.h"
 #include "TTree.h"
-#include "TH1.h"
+
 #include <string>
 // project headers
 #include "Event.hh"
 #include "MscHit.hh"
+
 #include "G4ThreeVector.hh"
 
 int main(int argc, char** argv)
@@ -62,7 +64,7 @@ int main(int argc, char** argv)
   // initialize ROOT
   TSystem ts;
   gSystem->Load("libCaTSClassesDict");
-  if(argc < 4)
+  if (argc < 4)
   {
     G4cout << "Program requires 3 arguments: name of input file, name of "
               "output file, Volume that sensitive detector is attached to"
@@ -72,34 +74,32 @@ int main(int argc, char** argv)
   TFile* outfile = new TFile(argv[2], "RECREATE");
   TFile fo(argv[1]);
   Event* event = new Event();
-  TTree* Tevt  = (TTree*) fo.Get("Events");
+  TTree* Tevt = (TTree*)fo.Get("Events");
   Tevt->SetBranchAddress("event.", &event);
   TBranch* fevtbranch = Tevt->GetBranch("event.");
-  Int_t nevent        = fevtbranch->GetEntries();
+  Int_t nevent = fevtbranch->GetEntries();
   outfile->cd();
-  TH1F* theta                = new TH1F("angle", "angle", 100, 0.0, 0.15);
+  TH1F* theta = new TH1F("angle", "angle", 100, 0.0, 0.15);
   std::string CollectionName = argv[3];
-  CollectionName             = CollectionName + "_Msc_HC";
-  for(Int_t i = 0; i < nevent; i++)
+  CollectionName = CollectionName + "_Msc_HC";
+  for (Int_t i = 0; i < nevent; i++)
   {
     fevtbranch->GetEntry(i);
     auto* hcmap = event->GetHCMap();
-    for(const auto& ele : *hcmap)
+    for (const auto& ele : *hcmap)
     {
-      if(ele.first.compare(CollectionName) == 0)
+      if (ele.first.compare(CollectionName) == 0)
       {
-        auto hits    = ele.second;
+        auto hits = ele.second;
         G4int NbHits = hits.size();
-        for(G4int ii = 0; ii < NbHits; ii++)
+        for (G4int ii = 0; ii < NbHits; ii++)
         {
           MscHit* mscHit = dynamic_cast<MscHit*>(hits.at(ii));
           G4ThreeVector invec(0, 0, 1.);
-          std::cout << std::setprecision(12) << mscHit->GetKinE() << " "
-                    << std::setprecision(12) << mscHit->GetMomentum().getX()
-                    << " " << std::setprecision(12)
-                    << mscHit->GetMomentum().getY() << " "
-                    << std::setprecision(12) << mscHit->GetMomentum().getZ()
-                    << std::endl;
+          std::cout << std::setprecision(12) << mscHit->GetKinE() << " " << std::setprecision(12)
+                    << mscHit->GetMomentum().getX() << " " << std::setprecision(12)
+                    << mscHit->GetMomentum().getY() << " " << std::setprecision(12)
+                    << mscHit->GetMomentum().getZ() << std::endl;
           theta->Fill(invec.angle(mscHit->GetMomentum()) * 57.3);
         }
       }

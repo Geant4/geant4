@@ -30,55 +30,57 @@
 
 #include "CCalDetector.hh"
 
-#include <fstream>
 #include "CCalGeometryConfiguration.hh"
 #include "CCalutils.hh"
 
-//Comment/Uncomment to hide/show some debug information
-//#define debug
-//Comment/Uncomment to hide/show some more debug information
-//#define ddebug
+#include <fstream>
 
-CCalDetector::CCalDetector(const G4String &name): detectorName(name) 
+// Comment/Uncomment to hide/show some debug information
+// #define debug
+// Comment/Uncomment to hide/show some more debug information
+// #define ddebug
+
+CCalDetector::CCalDetector(const G4String& name) : detectorName(name)
 {
-  if (std::getenv("CCAL_GEOMPATH"))    
-      pathName = std::getenv("CCAL_GEOMPATH");
+  if (std::getenv("CCAL_GEOMPATH"))
+    pathName = std::getenv("CCAL_GEOMPATH");
   else
-    G4Exception("CCalDetector::CCalDetector","ccal001",
-                FatalException,
+    G4Exception("CCalDetector::CCalDetector", "ccal001", FatalException,
                 "Environment variable CCAL_GEOMPATH not defined");
-      
+
 #ifdef debug
-    G4cout << "CCAL_GEOMPATH=" << pathName << G4endl;
+  G4cout << "CCAL_GEOMPATH=" << pathName << G4endl;
 #endif
-    fileName      = 
-      CCalGeometryConfiguration::getInstance()->getFileName(name);
-    constructFlag = 
-      CCalGeometryConfiguration::getInstance()->getConstructFlag(name);
+  fileName = CCalGeometryConfiguration::getInstance()->getFileName(name);
+  constructFlag = CCalGeometryConfiguration::getInstance()->getConstructFlag(name);
 }
 
-CCalDetector::~CCalDetector() {
-  for (auto ite=theDetectorsInside.begin(); ite !=theDetectorsInside.end(); ++ite) {
+CCalDetector::~CCalDetector()
+{
+  for (auto ite = theDetectorsInside.begin(); ite != theDetectorsInside.end(); ++ite)
+  {
     delete *ite;
   }
   theDetectorsInside.clear();
 }
 
-void CCalDetector::construct() {
+void CCalDetector::construct()
+{
 #ifdef debug
   G4cout << "===> Entering CCalDetector::construct() for " << Name() << G4endl;
 #endif
   G4int isgood = 0;
 
-  //If constructFlag is unset we don't go into all this bussines
-  if (constructFlag!=0) {
-    
-    if (!isgood)
-      isgood = buildFromFile();
-    
-    if (isgood) {
+  // If constructFlag is unset we don't go into all this bussines
+  if (constructFlag != 0)
+  {
+    if (!isgood) isgood = buildFromFile();
+
+    if (isgood)
+    {
       constructDaughters();
-      for (std::size_t i=0; i < theDetectorsInside.size(); ++i) {
+      for (std::size_t i = 0; i < theDetectorsInside.size(); ++i)
+      {
         theDetectorsInside[i]->constructHierarchy();
       }
     }
@@ -88,26 +90,27 @@ void CCalDetector::construct() {
 #endif
 }
 
-void CCalDetector::addDetector(CCalDetector* det) {
+void CCalDetector::addDetector(CCalDetector* det)
+{
   theDetectorsInside.push_back(det);
 }
 
 //========================================================================
-//Protected and private methods.
-G4int CCalDetector::buildFromFile() {
+// Protected and private methods.
+G4int CCalDetector::buildFromFile()
+{
   return readFile();
 }
 
 //========================================================================
-//Global operators
-std::ostream& operator<<(std::ostream& os, const CCalDetector& det) {
-  os << "Detector \"" << det.detectorName 
-     << "\" read from " << det.fileName << "." << G4endl;
+// Global operators
+std::ostream& operator<<(std::ostream& os, const CCalDetector& det)
+{
+  os << "Detector \"" << det.detectorName << "\" read from " << det.fileName << "." << G4endl;
 
-  os << "With " << det.theDetectorsInside.size() 
-     << " detectors inside { "<< G4endl;
+  os << "With " << det.theDetectorsInside.size() << " detectors inside { " << G4endl;
 
-  for (std::size_t i=0; i<det.theDetectorsInside.size(); ++i)
+  for (std::size_t i = 0; i < det.theDetectorsInside.size(); ++i)
     os << det.theDetectorsInside[i] << G4endl;
 
   os << "}" << G4endl;

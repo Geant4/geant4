@@ -1,5 +1,5 @@
 #This macro, which includes all the commands to set the geometry reported
-#also in rum.mac, is automatically called when running ch5 in interactive mode. 
+#also in rum.mac, is automatically called when running ch5 in interactive mode.
 #It can therefore be used to check the correctness of the set parameters.
 
 #/random/setSeeds 19577793 424238335        #uncomment this to have reproducibility
@@ -37,4 +37,3 @@
 #/det/setRadiatorCollimatorSepDistance 5 cm
 
 #/crystal/setVirtualDetectorSize 40 40 0.001 cm
-

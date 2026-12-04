@@ -1,8 +1,8 @@
-/det/setPhantomMaterial 1					
+/det/setPhantomMaterial 1
 /det/setPhantomDiameter 20. mm
 /det/setPhantomHeight 20. mm
 /det/setPhantomZ 500. mm                	#default is 0
-	
+
 /det/setThetaSetup 0.192					#[rad] (default is 0)
 
 /det/setSlits true							#default is false

@@ -26,14 +26,13 @@
 /// \file RunAction.hh
 /// \brief Definition of the volumeTreeVisitor::RunAction class
 
-#ifndef volumeTreeVisitorsRunAction_h
-#define volumeTreeVisitorsRunAction_h 1
+#ifndef VOLUMETREEVISITORSRUNACTION_H
+#define VOLUMETREEVISITORSRUNACTION_H
 
 #include "G4UserRunAction.hh"
 
 class G4Run;
 class G4LogicalVolume;
-
 
 namespace volumeTreeVisitor
 {
@@ -53,7 +52,6 @@ class RunAction : public G4UserRunAction
      * Find all touchables in the volume tree and report their names.
      */
     G4int FindTouchablesAndReport(const G4LogicalVolume* seekingLogVol, G4bool verbose = false);
-
 };
 
 }  // namespace volumeTreeVisitor

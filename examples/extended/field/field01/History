@@ -6,6 +6,9 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-09-28 I. Hrivnacova (fieldex01-V11-04-00)
+- README.md: documented boris.in.
+
 ## 2024-09-30 Gabriele Cosmo (fieldex01-V11-02-02)
 - Use GeometryHasBeenModified() in place of ReinitializeGeometry() in
   DetectorCostruction UI commands implementation, for thread safety.

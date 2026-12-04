@@ -108,7 +108,8 @@ void Run::EndOfRun()
          << G4BestUnit(fDetector->GetAbsorRadius(), "Length") << "of " << material->GetName()
          << " (density: " << G4BestUnit(density, "Volumic Mass") << ")" << G4endl;
 
-  if (numberOfEvent == 0) {
+  if (numberOfEvent == 0)
+  {
     G4cout.setf(mode, std::ios::floatfield);
     G4cout.precision(prec);
     return;

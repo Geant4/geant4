@@ -105,7 +105,8 @@ void ScoreSpecies::Initialize(G4HCofThisEvent* HCE)
 {
   fEvtMap = new G4THitsMap<G4double>(GetMultiFunctionalDetector()->GetName(), GetName());
 
-  if (fHCID < 0) {
+  if (fHCID < 0)
+  {
     fHCID = GetCollectionID(0);
   }
 
@@ -116,21 +117,24 @@ void ScoreSpecies::Initialize(G4HCofThisEvent* HCE)
 
 void ScoreSpecies::EndOfEvent(G4HCofThisEvent*)
 {
-  if (G4EventManager::GetEventManager()->GetConstCurrentEvent()->IsAborted()) {
+  if (G4EventManager::GetEventManager()->GetConstCurrentEvent()->IsAborted())
+  {
     fEdep = 0.;
     return;
   }
 
   // get the first, and in this case only, counter
   auto counter = G4MoleculeCounterManager::Instance()->GetMoleculeCounter<G4MoleculeCounter>(0);
-  if (counter == nullptr) {
+  if (counter == nullptr)
+  {
     G4Exception("ScoreSpecies::EndOfEvent", "BAD_REFERENCE", FatalException,
                 "The molecule counter could not be received!");
   }
 
   auto indices = counter->GetMapIndices();
 
-  if (indices.empty()) {
+  if (indices.empty())
+  {
     G4cout << "No molecule recorded, energy deposited= " << G4BestUnit(fEdep, "Energy") << G4endl;
     ++fNEvent;
     fEdep = 0.;
@@ -145,11 +149,14 @@ void ScoreSpecies::EndOfEvent(G4HCofThisEvent*)
   int eventID = G4EventManager::GetEventManager()->GetConstCurrentEvent()->GetEventID();
 #endif
 
-  for (auto idx : indices) {
-    for (auto time_mol : fTimeToRecord) {
+  for (auto idx : indices)
+  {
+    for (auto time_mol : fTimeToRecord)
+    {
       double n_mol = counter->GetNbMoleculesAtTime(idx, time_mol);
 
-      if (n_mol < 0) {
+      if (n_mol < 0)
+      {
         G4cerr << "N molecules not valid < 0 " << G4endl;
         G4Exception("", "N<0", FatalException, "");
       }
@@ -189,10 +196,12 @@ void ScoreSpecies::AbsorbResultsFromWorkerScorer(G4VPrimitiveScorer* workerScore
   ScoreSpecies* right =
     dynamic_cast<ScoreSpecies*>(dynamic_cast<G4VPrimitiveScorer*>(workerScorer));
 
-  if (right == 0) {
+  if (right == 0)
+  {
     return;
   }
-  if (right == this) {
+  if (right == this)
+  {
     return;
   }
 
@@ -201,12 +210,14 @@ void ScoreSpecies::AbsorbResultsFromWorkerScorer(G4VPrimitiveScorer* workerScore
     SpeciesMap::iterator it_map1 = right->fSpeciesInfoPerTime.begin();
     SpeciesMap::iterator end_map1 = right->fSpeciesInfoPerTime.end();
 
-    for (; it_map1 != end_map1; ++it_map1) {
+    for (; it_map1 != end_map1; ++it_map1)
+    {
       InnerSpeciesMap& map2 = it_map1->second;
       InnerSpeciesMap::iterator it_map2 = map2.begin();
       InnerSpeciesMap::iterator end_map2 = map2.end();
 
-      for (; it_map2 != end_map2; ++it_map2) {
+      for (; it_map2 != end_map2; ++it_map2)
+      {
         SpeciesInfo& molInfo = fSpeciesInfoPerTime[it_map1->first][it_map2->first];
         molInfo.fNumber += it_map2->second.fNumber;
         molInfo.fG += it_map2->second.fG;
@@ -226,12 +237,14 @@ void ScoreSpecies::AbsorbResultsFromWorkerScorer(G4VPrimitiveScorer* workerScore
     SpeciesMapPerEvent::iterator it_map1 = right->fSpeciesInfoPerEvent.begin();
     SpeciesMapPerEvent::iterator end_map1 = right->fSpeciesInfoPerEvent.end();
 
-    for (; it_map1 != end_map1; ++it_map1) {
+    for (; it_map1 != end_map1; ++it_map1)
+    {
       auto& map2 = it_map1->second;
       InnerSpeciesMapPerEvent::iterator it_map2 = map2.begin();
       InnerSpeciesMapPerEvent::iterator end_map2 = map2.end();
 
-      for (; it_map2 != end_map2; ++it_map2) {
+      for (; it_map2 != end_map2; ++it_map2)
+      {
         SpeciesInfoSOA& molInfo = fSpeciesInfoPerEvent[it_map1->first][it_map2->first];
         molInfo.fNumber.insert(molInfo.fNumber.end(), it_map2->second.fNumber.begin(),
                                it_map2->second.fNumber.end());
@@ -272,7 +285,8 @@ void ScoreSpecies::PrintAll()
   G4cout << " Number of events " << fNEvent << G4endl;
   G4cout << " Number of energy deposition recorded " << fEvtMap->entries() << G4endl;
 
-  for (auto itr : *fEvtMap->GetMap()) {
+  for (auto itr : *fEvtMap->GetMap())
+  {
     G4cout << "  copy no.: " << itr.first << "  energy deposit: " << *(itr.second) / GetUnitValue()
            << " [" << GetUnit() << "]" << G4endl;
   }
@@ -287,12 +301,14 @@ void ScoreSpecies::ASCII()
 
   out << "Time is in ns" << G4endl;
 
-  for (auto it_map1 : fSpeciesInfoPerTime) {
+  for (auto it_map1 : fSpeciesInfoPerTime)
+  {
     InnerSpeciesMap& map2 = it_map1.second;
 
     out << it_map1.first << G4endl;
 
-    for (auto it_map2 : map2) {
+    for (auto it_map2 : map2)
+    {
       out << it_map2.first->GetName() << " " << it_map2.second.fNumber << G4endl;
     }
   }
@@ -312,7 +328,8 @@ void ScoreSpecies::OutputAndClear()
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
   analysisManager->SetDefaultFileType(fOutputType);
 
-  if (analysisManager) {
+  if (analysisManager)
+  {
     this->WriteWithAnalysisManager(analysisManager);
   }
 
@@ -336,10 +353,12 @@ void ScoreSpecies::WriteWithAnalysisManager(G4VAnalysisManager* analysisManager)
   analysisManager->CreateNtupleDColumn(fNtupleID, "sumG2");
   analysisManager->FinishNtuple(fNtupleID);
 
-  for (auto it_map1 : fSpeciesInfoPerTime) {
+  for (auto it_map1 : fSpeciesInfoPerTime)
+  {
     InnerSpeciesMap& map2 = it_map1.second;
 
-    for (auto it_map2 : map2) {
+    for (auto it_map2 : map2)
+    {
       double time = it_map1.first;
       auto species = it_map2.first;
       const G4String& name = species->GetName();
@@ -373,10 +392,12 @@ void ScoreSpecies::WriteWithAnalysisManager(G4VAnalysisManager* analysisManager)
   analysisManager->CreateNtupleIColumn(fNtupleID, "eventID");
   analysisManager->FinishNtuple(fNtupleID);
 
-  for (auto it_map1 : fSpeciesInfoPerEvent) {
+  for (auto it_map1 : fSpeciesInfoPerEvent)
+  {
     InnerSpeciesMapPerEvent& map2 = it_map1.second;
 
-    for (auto it_map2 : map2) {
+    for (auto it_map2 : map2)
+    {
       double time = it_map1.first;
       const Species& species = it_map2.first;
       const G4String& name = species->GetName();
@@ -384,7 +405,8 @@ void ScoreSpecies::WriteWithAnalysisManager(G4VAnalysisManager* analysisManager)
 
       size_t nG = it_map2.second.fG.size();
 
-      for (size_t i = 0; i < nG; ++i) {
+      for (size_t i = 0; i < nG; ++i)
+      {
         int number = it_map2.second.fNumber[i];
         double G = it_map2.second.fG[i];
         double G2 = it_map2.second.fG2[i];

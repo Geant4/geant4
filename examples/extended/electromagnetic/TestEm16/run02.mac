@@ -30,7 +30,6 @@
 #
 /testem/det/setSize 200 km
 /testem/det/setMat Vacuum
-/testem/det/update
 # very weak magnetic field, increase step length
 /globalField/setValue 0 0 0.5 gauss
 /testem/tracking/setMaxStepLength 100 km

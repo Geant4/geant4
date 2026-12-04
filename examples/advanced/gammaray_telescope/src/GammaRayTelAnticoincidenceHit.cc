@@ -38,55 +38,52 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-G4ThreadLocal G4Allocator<GammaRayTelAnticoincidenceHit> *anticoincidenceHitAllocator{nullptr};
+G4ThreadLocal G4Allocator<GammaRayTelAnticoincidenceHit>* anticoincidenceHitAllocator{nullptr};
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelAnticoincidenceHit::GammaRayTelAnticoincidenceHit() {
-}
+GammaRayTelAnticoincidenceHit::GammaRayTelAnticoincidenceHit() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelAnticoincidenceHit::~GammaRayTelAnticoincidenceHit() {
-}
+GammaRayTelAnticoincidenceHit::~GammaRayTelAnticoincidenceHit() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelAnticoincidenceHit::GammaRayTelAnticoincidenceHit(const GammaRayTelAnticoincidenceHit &right) :
-    acdTileNumber(right.acdTileNumber),
+GammaRayTelAnticoincidenceHit::GammaRayTelAnticoincidenceHit(
+  const GammaRayTelAnticoincidenceHit& right)
+  : acdTileNumber(right.acdTileNumber),
     isACDPlane(right.isACDPlane),
     acdDepositedEnergy(right.acdDepositedEnergy),
-    position(right.position) {
+    position(right.position)
+{}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
+
+auto GammaRayTelAnticoincidenceHit::operator=(const GammaRayTelAnticoincidenceHit& right)
+  -> const GammaRayTelAnticoincidenceHit&
+{
+  acdTileNumber = right.acdTileNumber;
+  isACDPlane = right.isACDPlane;
+  acdDepositedEnergy = right.acdDepositedEnergy;
+  position = right.position;
+
+  return *this;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-auto GammaRayTelAnticoincidenceHit::operator=(const GammaRayTelAnticoincidenceHit &right) -> const GammaRayTelAnticoincidenceHit& {
-	acdTileNumber = right.acdTileNumber;
-	isACDPlane = right.isACDPlane;
-    acdDepositedEnergy = right.acdDepositedEnergy;
-	position = right.position;
-
-	return *this;
+auto GammaRayTelAnticoincidenceHit::operator==(const GammaRayTelAnticoincidenceHit& right) const
+  -> G4bool
+{
+  return ((acdTileNumber == right.acdTileNumber) && (isACDPlane == right.isACDPlane)
+          && (acdDepositedEnergy == right.acdDepositedEnergy) && (position == right.position));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-auto GammaRayTelAnticoincidenceHit::operator==(const GammaRayTelAnticoincidenceHit &right) const -> G4bool {
-	return (
-		(acdTileNumber == right.acdTileNumber) &&
-		(isACDPlane == right.isACDPlane) &&
-        (acdDepositedEnergy == right.acdDepositedEnergy) &&
-		(position == right.position)
-	);
-}
+void GammaRayTelAnticoincidenceHit::Draw() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void GammaRayTelAnticoincidenceHit::Draw() {
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-void GammaRayTelAnticoincidenceHit::Print() {
-}
+void GammaRayTelAnticoincidenceHit::Print() {}

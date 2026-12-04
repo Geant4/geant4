@@ -64,9 +64,13 @@ G4ParticleHPManager::G4ParticleHPManager()
     PHP_CHECK = false;
   }
   ss = G4FindDataDir("G4PHP_MULTIPLICITY_METHOD");
-  if (nullptr != ss && "BetweenInts" == G4String(ss))
+  if (nullptr == ss)
   {
-    PHP_USE_POISSON = false;
+    theMultiplicityMethod = G4HPMultiBernoulli;
+  }
+  else
+  {
+    SetMultiplicityMethod(G4String(ss));
   }
   ss = G4FindDataDir("G4ParticleHPDebug");
   if (nullptr != ss)
@@ -328,7 +332,7 @@ void G4ParticleHPManager::DumpSetting()
          << " Use WendtFissionModel           " << USE_WENDT_FISSION_MODEL << G4endl
          << " Use NRESP71Model                " << USE_NRESP71_MODEL << G4endl
          << " Use DBRC                        " << USE_DBRC << G4endl
-         << " PHP use Poisson                 " << PHP_USE_POISSON << G4endl
+         << " Multiplicity (Poisson/BetweenInts/Bernoulli) " << theMultiplicityMethod << G4endl
          << " PHP check                       " << PHP_CHECK << G4endl
          << " CHECK HP NAMES                  " << CHECK_HP_NAMES << G4endl
          << " Enable DEBUG                    " << DEBUG << G4endl

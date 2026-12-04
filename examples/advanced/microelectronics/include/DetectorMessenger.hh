@@ -30,8 +30,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef DetectorMessenger_h
-#define DetectorMessenger_h 1
+#ifndef DETECTORMESSENGER_H
+#define DETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -44,26 +44,23 @@ class G4UIcmdWithoutParameter;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class DetectorMessenger: public G4UImessenger
+class DetectorMessenger : public G4UImessenger
 {
   public:
-  
-    DetectorMessenger(DetectorConstruction* );
-   ~DetectorMessenger();
-    
+    DetectorMessenger(DetectorConstruction*);
+    ~DetectorMessenger();
+
     virtual void SetNewValue(G4UIcommand*, G4String);
-    
+
   private:
-  
-    DetectorConstruction*      fDetector;
-    
-    G4UIdirectory*             fmicroelectronicsDir;
-    G4UIdirectory*             fDetDir;
-    G4UIcmdWithAString*        fMaterCmd;
+    DetectorConstruction* fDetector;
+
+    G4UIdirectory* fmicroelectronicsDir;
+    G4UIdirectory* fDetDir;
+    G4UIcmdWithAString* fMaterCmd;
     G4UIcmdWithADoubleAndUnit* fSizeCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

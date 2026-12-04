@@ -56,8 +56,10 @@ void ExN04CalorimeterSD::Initialize(G4HCofThisEvent*)
 {
   fCalCollection = new ExN04CalorimeterHitsCollection(SensitiveDetectorName, collectionName[0]);
 
-  for (G4int j = 0; j < fnumberOfCellsInZ; j++) {
-    for (G4int k = 0; k < fnumberOfCellsInPhi; k++) {
+  for (G4int j = 0; j < fnumberOfCellsInZ; j++)
+  {
+    for (G4int k = 0; k < fnumberOfCellsInPhi; k++)
+    {
       fCellID[j][k] = -1;
     }
   }
@@ -79,7 +81,8 @@ G4bool ExN04CalorimeterSD::ProcessHits(G4Step* aStep, G4TouchableHistory* ROhist
   G4int copyIDinZ = ROhist->GetReplicaNumber();
   G4int copyIDinPhi = ROhist->GetReplicaNumber(1);
 
-  if (fCellID[copyIDinZ][copyIDinPhi] == -1) {
+  if (fCellID[copyIDinZ][copyIDinPhi] == -1)
+  {
     ExN04CalorimeterHit* calHit =
       new ExN04CalorimeterHit(physVol->GetLogicalVolume(), copyIDinZ, copyIDinPhi);
     calHit->SetEdep(edep);
@@ -89,13 +92,16 @@ G4bool ExN04CalorimeterSD::ProcessHits(G4Step* aStep, G4TouchableHistory* ROhist
     calHit->SetRot(aTrans.NetRotation());
     G4int icell = fCalCollection->insert(calHit);
     fCellID[copyIDinZ][copyIDinPhi] = icell - 1;
-    if (verboseLevel > 0) {
+    if (verboseLevel > 0)
+    {
       G4cout << " New Calorimeter Hit on CellID " << copyIDinZ << " " << copyIDinPhi << G4endl;
     }
   }
-  else {
+  else
+  {
     (*fCalCollection)[fCellID[copyIDinZ][copyIDinPhi]]->AddEdep(edep);
-    if (verboseLevel > 0) {
+    if (verboseLevel > 0)
+    {
       G4cout << " Energy added to CellID " << copyIDinZ << " " << copyIDinPhi << G4endl;
     }
   }
@@ -107,7 +113,8 @@ G4bool ExN04CalorimeterSD::ProcessHits(G4Step* aStep, G4TouchableHistory* ROhist
 void ExN04CalorimeterSD::EndOfEvent(G4HCofThisEvent* HCE)
 {
   static G4int HCID = -1;
-  if (HCID < 0) {
+  if (HCID < 0)
+  {
     HCID = GetCollectionID(0);
   }
   HCE->AddHitsCollection(HCID, fCalCollection);

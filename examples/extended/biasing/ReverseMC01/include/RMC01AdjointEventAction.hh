@@ -42,8 +42,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef RMC01AdjointEventAction_h
-#define RMC01AdjointEventAction_h 1
+#ifndef RMC01ADJOINTEVENTACTION_H
+#define RMC01ADJOINTEVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"

@@ -1,9 +1,14 @@
 # Example Par02 History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
 
+-------------------------------------------------------------------------------
+
+## 2026-11-13 Severin Diederichs (expar02-V11-04-00)
+- Par02FastSimModelTracker: prepare the G4PathFinder before using it, as
+  G4FastSimulationManagerProcess no longer does it for the mass geometry.
 
 ## 2022-11-04  I. Hrivnacova (expar02-V11-00-01)
 - Fixed Doxygen file descriptions
@@ -68,4 +73,3 @@ be used as a substitute for writing good git commit messages!
 - Created and first commit.
   Based on the Future Circular Collider (FCC) fast simulation application
   developed by Anna Zaborowska.
-

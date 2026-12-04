@@ -26,8 +26,8 @@
 /// \file SteppingAction.hh
 /// \brief Definition of the B4b::SteppingAction class
 
-#ifndef B4bSteppingAction_h
-#define B4bSteppingAction_h 1
+#ifndef B4BSTEPPINGACTION_H
+#define B4BSTEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 

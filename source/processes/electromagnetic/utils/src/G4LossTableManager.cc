@@ -72,6 +72,7 @@
 #include "G4Proton.hh"
 #include "G4Region.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4Threading.hh"
 #include "G4VAtomDeexcitation.hh"
 #include "G4VEmProcess.hh"
 #include "G4VMultipleScattering.hh"
@@ -155,6 +156,8 @@ G4LossTableManager::G4LossTableManager()
 {
   theParameters = G4EmParameters::Instance();
   theRegistry = G4EmDataRegistry::Instance();
+  threadID = G4Threading::G4GetThreadId();
+  theRegistry->Register(this);
   emCorrections = new G4EmCorrections(verbose);
 
   // only one thread is the master
@@ -227,26 +230,18 @@ void G4LossTableManager::ResetParameters()
   }
   resetParam = false;
   startInitialisation = true;
-  if (0 <= run)
-  {
-    theParameters->SetIsPrintedFlag(true);
-  }
+  ++run;
+  verbose = theParameters->Verbose();
   if (isMaster)
   {
-    verbose = theParameters->Verbose();
-
     // defined base material flag
     theRegistry->CheckBaseMaterials();
 
     // dump EM parameters only once
-    if (verbose > 0 && -1 == run)
+    if (verbose > 0 && 0 == run)
     {
       theParameters->Dump();
     }
-  }
-  else
-  {
-    verbose = theParameters->WorkerVerbose();
   }
   emCorrections->SetVerbose(verbose);
 
@@ -604,7 +599,8 @@ void G4LossTableManager::PreparePhysicsTable(const G4ParticleDefinition* particl
   }
 
   // start initialisation for the first run
-  if (-1 == run)
+  ResetParameters();
+  if (0 == run)
   {
     if (nullptr != emConfigurator)
     {
@@ -634,7 +630,6 @@ void G4LossTableManager::PreparePhysicsTable(const G4ParticleDefinition* particl
       }
     }
   }
-  ResetParameters();
   if (isMaster)
   {
     for (auto& ptr : loss_vector)
@@ -653,14 +648,13 @@ void G4LossTableManager::PreparePhysicsTable(const G4ParticleDefinition* particl
     G4cout << "G4LossTableManager::PreparePhysicsTable for " << particle->GetParticleName()
            << " and " << p->GetProcessName() << " run=" << run << " master=" << isMaster << G4endl;
   }
+  ResetParameters();
 
   // start initialisation for the first run
-  if (-1 == run && nullptr != emConfigurator)
+  if (0 == run && nullptr != emConfigurator)
   {
     emConfigurator->PrepareModels(particle, p);
   }
-
-  ResetParameters();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
@@ -673,14 +667,13 @@ void G4LossTableManager::PreparePhysicsTable(const G4ParticleDefinition* part,
     G4cout << "G4LossTableManager::PreparePhysicsTable for " << part->GetParticleName() << " and "
            << p->GetProcessName() << " run=" << run << " master=" << isMaster << G4endl;
   }
+  ResetParameters();
 
   // start initialisation for the first run
-  if (-1 == run && nullptr != emConfigurator)
+  if (0 == run && nullptr != emConfigurator)
   {
     emConfigurator->PrepareModels(part, p);
   }
-
-  ResetParameters();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
@@ -705,12 +698,12 @@ void G4LossTableManager::LocalPhysicsTables(const G4ParticleDefinition* aParticl
   if (1 < verbose)
   {
     G4cout << "### G4LossTableManager::LocalPhysicsTable() for " << aParticle->GetParticleName()
-           << " and process " << p->GetProcessName() << " worker thread" << G4endl;
+           << " and process " << p->GetProcessName() << " threadID=" << threadID << G4endl;
   }
   currentParticle = nullptr;
   if (startInitialisation)
   {
-    if (-1 == run)
+    if (0 == run)
     {
       if (nullptr != emConfigurator)
       {
@@ -718,7 +711,6 @@ void G4LossTableManager::LocalPhysicsTables(const G4ParticleDefinition* aParticl
       }
       firstParticle = aParticle;
     }
-    ++run;
     if (1 < verbose)
     {
       G4cout << "===== G4LossTableManager::LocalPhysicsTable() for run " << run
@@ -768,7 +760,7 @@ void G4LossTableManager::BuildPhysicsTable(const G4ParticleDefinition* aParticle
   // initialisation of tables is performed once for all dedx processes
   if (startInitialisation)
   {
-    if (-1 == run)
+    if (0 == run)
     {
       if (nullptr != emConfigurator)
       {
@@ -776,7 +768,6 @@ void G4LossTableManager::BuildPhysicsTable(const G4ParticleDefinition* aParticle
       }
       firstParticle = aParticle;
     }
-    ++run;
     startInitialisation = false;
     resetParam = true;
     if (1 < verbose)
@@ -794,7 +785,7 @@ void G4LossTableManager::BuildPhysicsTable(const G4ParticleDefinition* aParticle
       }
       part_vector[i] = el->Particle();
       base_part_vector[i] = el->BaseParticle();
-      if (1 < verbose)
+      if (1 < verbose && nullptr != part_vector[i])
       {
         G4cout << i << ".  " << el->GetProcessName() << " for " << el->Particle()->GetParticleName()
                << "  isIonisation= " << el->IsIonisationProcess();
@@ -821,7 +812,8 @@ void G4LossTableManager::BuildPhysicsTable(const G4ParticleDefinition* aParticle
     // build all dedx, range, inverse range tables
     for (G4int i = 0; i < n_loss; ++i)
     {
-      if (!loss_vector[i]->TablesAreBuilt() && nullptr == base_part_vector[i])
+      if (nullptr != part_vector[i] && !loss_vector[i]->TablesAreBuilt()
+          && nullptr == base_part_vector[i])
       {
         G4int idx =
           G4EmUtility::BuildTables(part_vector[i], part_vector, loss_vector, verbose, buildCSDA);

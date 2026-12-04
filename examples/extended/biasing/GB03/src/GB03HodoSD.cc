@@ -80,7 +80,8 @@ G4bool GB03HodoSD::ProcessHits(G4Step* step, G4TouchableHistory*)
   hodoHit->Set(pid, Ekin, weight, pos);
   fHitsCollection->insert(hodoHit);
 
-  if (fVerbose > 1) {
+  if (fVerbose > 1)
+  {
     G4cout << std::setw(7) << pid << std::setw(14) << pname
            << ", kinetic energy (MeV) = " << std::setw(12) << Ekin
            << ", position (cm) = " << pos / cm << std::setw(10) << "weight = " << std::setw(10)

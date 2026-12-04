@@ -36,21 +36,22 @@
 // Comments: Main program for the Purgin Magnet example.
 //
 
-#include "G4Types.hh"
-#include "G4RunManagerFactory.hh"
-#include "G4UImanager.hh"
-#include "Randomize.hh"
-#include "G4VisExecutive.hh"
-#include "G4UIExecutive.hh"
-#include "G4AnalysisManager.hh"
+#include "PurgMagActionInitializer.hh"
 #include "PurgMagDetectorConstruction.hh"
 #include "PurgMagPhysicsList.hh"
-#include "PurgMagActionInitializer.hh"
 
-int main(int argc,char** argv) 
+#include "G4AnalysisManager.hh"
+#include "G4RunManagerFactory.hh"
+#include "G4Types.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4VisExecutive.hh"
+#include "Randomize.hh"
+
+int main(int argc, char** argv)
 {
- // Construct the default run manager
- //
+  // Construct the default run manager
+  //
   auto* runManager = G4RunManagerFactory::CreateRunManager();
   G4int nThreads = 4;
   runManager->SetNumberOfThreads(nThreads);
@@ -64,26 +65,25 @@ int main(int argc,char** argv)
   G4VisManager* visManager = new G4VisExecutive;
   visManager->Initialize();
 
-  //Initialize G4 kernel
+  // Initialize G4 kernel
   runManager->Initialize();
 
   // get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-
-  if (argc==1)   // Define UI session for interactive mode.
-    {
-      G4UIExecutive* ui = new G4UIExecutive(argc, argv);
-      UImanager->ApplyCommand("/control/execute vis.mac");
-      ui->SessionStart();
-      delete ui;
-    }
-  else           // Batch mode
-    {
-      G4String command = "/control/execute ";
-      G4String fileName = argv[1];
-      UImanager->ApplyCommand(command+fileName);
-    }
+  if (argc == 1)  // Define UI session for interactive mode.
+  {
+    G4UIExecutive* ui = new G4UIExecutive(argc, argv);
+    UImanager->ApplyCommand("/control/execute vis.mac");
+    ui->SessionStart();
+    delete ui;
+  }
+  else  // Batch mode
+  {
+    G4String command = "/control/execute ";
+    G4String fileName = argv[1];
+    UImanager->ApplyCommand(command + fileName);
+  }
 
   // Save histograms
   G4AnalysisManager* man = G4AnalysisManager::Instance();
@@ -97,4 +97,3 @@ int main(int argc,char** argv)
 
   return 0;
 }
-

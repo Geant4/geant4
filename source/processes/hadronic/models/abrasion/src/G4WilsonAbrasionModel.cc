@@ -111,6 +111,8 @@
 #include "Randomize.hh"
 #include "globals.hh"
 
+#include <cmath>
+
 G4WilsonAbrasionModel::G4WilsonAbrasionModel(G4bool useAblation1)
   : G4HadronicInteraction("G4WilsonAbrasion"), secID(-1)
 {
@@ -701,7 +703,8 @@ G4Fragment* G4WilsonAbrasionModel::GetAbradedNucleons(G4int Dabr, G4double A, G4
   G4double C2 = 0.03;
   G4double C3 = 0.0002;
   G4double gamma = 90.0 * MeV;
-  G4double maxn = C1 + C2 + C3;
+  // Each Gaussian is bounded by its coefficient, and x/sinh(x) by 1.
+  G4double maxn = C1 + C2 + C3 + 1.0;
   //
   //
   // initialise the number of secondary nucleons abraded to zero, and initially set
@@ -721,8 +724,7 @@ G4Fragment* G4WilsonAbrasionModel::GetAbradedNucleons(G4int Dabr, G4double A, G4
   {
     //
     //
-    // Sample the nucleon momentum distribution by simple rejection techniques.  We
-    // reject values of p == 0.0 since this causes bad behaviour in the sinh term.
+    // Sample the nucleon momentum distribution by simple rejection techniques.
     //
     G4double p = 0.0;
     G4bool found = false;
@@ -730,13 +732,13 @@ G4Fragment* G4WilsonAbrasionModel::GetAbradedNucleons(G4int Dabr, G4double A, G4
     G4int loopCounter = -1;
     while (!found && ++loopCounter < maxNumberOfLoops) /* Loop checking, 07.08.2015, A.Ribon */
     {
-      while (p <= 0.0)
-        p = npK * pK * G4UniformRand(); /* Loop checking, 07.08.2015, A.Ribon */
+      p = npK * pK * G4UniformRand();
       G4double psq = p * p;
-      found =
-        maxn * G4UniformRand() < C1 * G4Exp(-psq / p1sq / 2.0) + C2 * G4Exp(-psq / p2sq / 2.0)
-                                   + C3 * G4Exp(-psq / p3sq / 2.0)
-                                   + p / gamma / (0.5 * (G4Exp(p / gamma) - G4Exp(-p / gamma)));
+      G4double x = p / gamma;
+      // std::sinh avoids cancellation near zero; use the limiting ratio at zero.
+      G4double sinhRatio = (x == 0.0) ? 1.0 : x / std::sinh(x);
+      found = maxn * G4UniformRand() < C1 * G4Exp(-psq / p1sq / 2.0) + C2 * G4Exp(-psq / p2sq / 2.0)
+                                         + C3 * G4Exp(-psq / p3sq / 2.0) + sinhRatio;
     }
     if (loopCounter >= maxNumberOfLoops)
     {

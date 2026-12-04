@@ -40,8 +40,8 @@
 // doi: 110.1088/0031-9155/57/8/2189
 // -----------------------------------------------------------------------------
 
-#ifndef DetectorMessenger_h
-#define DetectorMessenger_h 1
+#ifndef DETECTORMESSENGER_H
+#define DETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 
@@ -53,24 +53,22 @@ class G4UIcmdWithADoubleAndUnit;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class DetectorMessenger: public G4UImessenger
+class DetectorMessenger : public G4UImessenger
 {
   public:
-
     explicit DetectorMessenger(DetectorConstruction*);
     ~DetectorMessenger() override;
 
     void SetNewValue(G4UIcommand*, G4String) override;
 
   private:
+    DetectorConstruction* fDetector = nullptr;
 
-    DetectorConstruction*      fDetector = nullptr;
+    G4UIdirectory* fPhantomDir = nullptr;
+    G4UIdirectory* fWorldDir = nullptr;
 
-    G4UIdirectory*             fPhantomDir = nullptr;
-    G4UIdirectory*             fWorldDir = nullptr;
-
-    G4UIcmdWithAString*        fNameCmd = nullptr;
-    G4UIcmdWithAString*        fMatCmd = nullptr;
+    G4UIcmdWithAString* fNameCmd = nullptr;
+    G4UIcmdWithAString* fMatCmd = nullptr;
 
     G4UIcmdWithADoubleAndUnit* fDenRedCmd = nullptr;
     G4UIcmdWithADoubleAndUnit* fDenGreenCmd = nullptr;

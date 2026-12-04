@@ -24,15 +24,16 @@
 // ********************************************************************
 //
 
-#ifndef eRositaActionInitialization_h
-#define eRositaActionInitialization_h 1
+#ifndef EROSITAACTIONINITIALIZATION_H
+#define EROSITAACTIONINITIALIZATION_H
 
-#include "globals.hh"
 #include "G4VSteppingVerbose.hh"
 #include "G4VUserActionInitialization.hh"
+#include "globals.hh"
 
-class eRositaActionInitialization : public G4VUserActionInitialization {
-public:
+class eRositaActionInitialization : public G4VUserActionInitialization
+{
+  public:
     explicit eRositaActionInitialization();
 
     ~eRositaActionInitialization() override;

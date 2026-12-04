@@ -122,8 +122,8 @@ List of fixes included in this public patch since the public release 10.6:
     + models/radioactive_decay:
       o In G4Radioactivation::AddDeexcitationSpectrumForBiasMode(), fixed
         memory leak. Addressing problem report #2164.
-      o G4RadioactiveDecay, G4RadioactiveDecayBase: changed default verbosity 
-        from 0 to 1, and remove G4cerr wherever it occurs and replace it with 
+      o G4RadioactiveDecay, G4RadioactiveDecayBase: changed default verbosity
+        from 0 to 1, and remove G4cerr wherever it occurs and replace it with
         G4Exception or G4cout.
         Increased verbosity thresholds in order to reduce printout size.
       o G4BetaPlusDecay: changed sign of daughterZ argument in
@@ -161,7 +161,7 @@ List of fixes included in this public patch since the public release 10.6:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.6.
   o  Technical notes distributed for release 10.6 are also applicable and

@@ -38,13 +38,13 @@
 // clang-format off
 enum G4MaterialPropertyIndex   {
   kNullPropertyIndex = -1,     // the number of G4MaterialPropertyIndex
-  kRINDEX,                     // index of refraction                  
-  kREFLECTIVITY,               // reflectivity         
+  kRINDEX,                     // index of refraction
+  kREFLECTIVITY,               // reflectivity
   kREALRINDEX,                 // real part of the refractive index
   kIMAGINARYRINDEX,            // imaginary part of the refractive index
-  kEFFICIENCY,                 // efficiency 
+  kEFFICIENCY,                 // efficiency
   kTRANSMITTANCE,              // transmittance of a dielectric surface
-  kSPECULARLOBECONSTANT,       // reflection probability about the normal of a micro facet. 
+  kSPECULARLOBECONSTANT,       // reflection probability about the normal of a micro facet.
   kSPECULARSPIKECONSTANT,      // reflection probability about the average surface normal
   kBACKSCATTERCONSTANT,        // for the case of several reflections within a deep groove
   kGROUPVEL,                   // group velocity
@@ -55,13 +55,13 @@ enum G4MaterialPropertyIndex   {
   kWLSCOMPONENT2,               // the relative emission spectrum of the material as a function of the photon's momentum
   kWLSABSLENGTH2,               // the absorption length of the material as a function of the photon's momentum
   kABSLENGTH,                  // the absorption length
-  kPROTONSCINTILLATIONYIELD,   // scintillation light yield by protons  
+  kPROTONSCINTILLATIONYIELD,   // scintillation light yield by protons
   kDEUTERONSCINTILLATIONYIELD, // scintillation light yield by deuterons
   kTRITONSCINTILLATIONYIELD,   // scintillation light yield by tritons
   kALPHASCINTILLATIONYIELD,    // scintillation light yield by alphas
   kIONSCINTILLATIONYIELD,      // scintillation light yield by ions
   kELECTRONSCINTILLATIONYIELD, // scintillation light yield by electrons
-  kSCINTILLATIONCOMPONENT1,    // scintillation light yield vectors for 
+  kSCINTILLATIONCOMPONENT1,    // scintillation light yield vectors for
   kSCINTILLATIONCOMPONENT2,    //   3 channels
   kSCINTILLATIONCOMPONENT3,    // "
   kCOATEDRINDEX,               // real part of the refractive index of the thin layer in case of coated surface
@@ -71,7 +71,7 @@ enum G4MaterialPropertyIndex   {
 enum G4MaterialConstPropertyIndex
 {
   kNullConstPropertyIndex = -1, // the number of G4MaterialPropertyIndex
-  kSURFACEROUGHNESS,            // surface microroughness      
+  kSURFACEROUGHNESS,            // surface microroughness
   kISOTHERMAL_COMPRESSIBILITY,  // isothermal compressibility
   kRS_SCALE_FACTOR,             // Rayleigh scattering scale factor
   kWLSMEANNUMBERPHOTONS,        // WLS mean number of photons
@@ -80,7 +80,7 @@ enum G4MaterialConstPropertyIndex
   kWLSTIMECONSTANT2,             // any time delay which may occur between absorption and re-emission of the photon
   kMIEHG_FORWARD,               // forward angle of Mie scattering based on Henyey-Greenstein phase function
   kMIEHG_BACKWARD,              // backward angle of Mie scattering based on Henyey-Greenstein phase function
-  kMIEHG_FORWARD_RATIO,	        // ratio of the MIEHG forward scattering 
+  kMIEHG_FORWARD_RATIO,	        // ratio of the MIEHG forward scattering
   kSCINTILLATIONYIELD,	        // scintillation light yield
   kRESOLUTIONSCALE,	            // resolution scale
   kFERMIPOT,                    // the Fermi potential (in neV)
@@ -91,7 +91,7 @@ enum G4MaterialConstPropertyIndex
   kABSCS,		                    // 1/v energy dependent absorption cross section
   kSCATCS,                      // incoherent elastic scattering cross-section
   kMR_NBTHETA,                  // number of theta bins of microroughness (MR)
-  kMR_NBE,                      // number of energy bins 
+  kMR_NBE,                      // number of energy bins
   kMR_RRMS,                     // RMS of roughness
   kMR_CORRLEN,                  // correlation length
   kMR_THETAMIN,                 // minimum value of theta
@@ -110,7 +110,7 @@ enum G4MaterialConstPropertyIndex
   kSCINTILLATIONYIELD1,         // relative yields for 3 scintillation channels
   kSCINTILLATIONYIELD2,         // "
   kSCINTILLATIONYIELD3,         // "
-  kPROTONSCINTILLATIONYIELD1,   // scintillation light yield by protons  
+  kPROTONSCINTILLATIONYIELD1,   // scintillation light yield by protons
   kPROTONSCINTILLATIONYIELD2,   //   for 3 channels
   kPROTONSCINTILLATIONYIELD3,   // "
   kDEUTERONSCINTILLATIONYIELD1, // scintillation light yield by deuterons

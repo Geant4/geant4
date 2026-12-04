@@ -140,7 +140,7 @@ void G4PrimaryTransformer::GenerateSingleTrack(G4PrimaryParticle* primaryParticl
 #endif
     // Check the mass of the "real" particle
     // N.B. PDG code 0 is used for artificial particle such as geantino
-    if (primaryParticle->GetPDGcode() != 0 && kETSeverity != IgnoreTheIssue)
+    if (checkPrimaryMass && primaryParticle->GetPDGcode() != 0 && kETSeverity != IgnoreTheIssue)
     {
       G4double pmas = partDef->GetPDGMass();
       if (std::abs(pmas - primaryParticle->GetMass()) > kETolerance)
@@ -152,8 +152,9 @@ void G4PrimaryTransformer::GenerateSingleTrack(G4PrimaryParticle* primaryParticl
            << "\n Specified mass(MeV)=" << (primaryParticle->GetMass()) / CLHEP::MeV
            << " while PDG mass(MEV)=" << pmas / CLHEP::MeV
            << "\n To change the tolerance or the exception severity,"
-           << " use G4PrimaryTransformer::SetKETolerance() method.";
-        G4Exception("G4PrimaryParticle::Set4Momentum", "part0005", kETSeverity, ed);
+           << " use G4PrimaryTransformer::SetKETolerance() method."
+           << "\n To disable this check, use /event/checkPrimaryMass false.";
+        G4Exception("G4PrimaryTransformer::GenerateSingleTrack()", "part0005", kETSeverity, ed);
       }
     }
     auto* DP = new G4DynamicParticle(partDef, primaryParticle->GetMomentumDirection(),
@@ -163,7 +164,7 @@ void G4PrimaryTransformer::GenerateSingleTrack(G4PrimaryParticle* primaryParticl
     {
       if (nWarn < 10)
       {
-        G4Exception("G4PrimaryTransformer::GenerateSingleTrack", "ZeroPolarization", JustWarning,
+        G4Exception("G4PrimaryTransformer::GenerateSingleTrack()", "ZeroPolarization", JustWarning,
                     "Polarization of the optical photon is null.\
                      Random polarization is assumed.");
         G4cerr << "This warning message is issued up to 10 times." << G4endl;
@@ -368,7 +369,7 @@ G4bool G4PrimaryTransformer::CheckDynamicParticle(G4DynamicParticle* DP)
   if (decayProducts != nullptr && decayProducts->entries() > 0) return true;
   G4cerr << G4endl << "G4PrimaryTransformer: a shortlived primary particle is found" << G4endl
          << " without any valid decay table nor pre-assigned decay mode." << G4endl;
-  G4Exception("G4PrimaryTransformer", "InvalidPrimary", JustWarning,
+  G4Exception("G4PrimaryTransformer::CheckDynamicParticle()", "InvalidPrimary", JustWarning,
               "This primary particle will be ignored.");
   return false;
 }

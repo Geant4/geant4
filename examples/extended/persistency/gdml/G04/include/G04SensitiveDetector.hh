@@ -26,8 +26,8 @@
 /// \file G04SensitiveDetector.hh
 /// \brief Definition of the G04SensitiveDetector class
 
-#ifndef G04SensitiveDetector_h
-#define G04SensitiveDetector_h 1
+#ifndef G04SENSITIVEDETECTOR_H
+#define G04SENSITIVEDETECTOR_H
 
 #include "G4VSensitiveDetector.hh"
 

@@ -2,7 +2,7 @@
 #
 #=======================  PATHS FOR INPUTS          ======================
 #
-## if don't set semi-lengths for world Box, code will use the sizes 
+## if don't set semi-lengths for world Box, code will use the sizes
 ## of cell nucleus for calculating: WorldSemiXY = 2*SemiXY, WorldSemiZ = SemiZ.
 /dsbandrepair/det/worldBoxSizes 100 100 5 um  # Set SemiX, SemiY, SemiZ for world box;
 
@@ -29,7 +29,7 @@
 /run/initialize
 #
 #=======================  BEAM SPATIAL DISTRIBUTION ======================
-# beam profile: Parallel, Ellipse; 
+# beam profile: Parallel, Ellipse;
 # See cell-definition file for setting dimensions below:
 /gps/pos/type Plane
 /gps/pos/shape Ellipse
@@ -40,7 +40,7 @@
 
 #
 #=======================  SET PARTICLE'S INFO       ======================
-# 
+#
 /gps/particle proton
 /gps/energy 1. MeV
 #
@@ -48,4 +48,3 @@
 #
 /run/printProgress 10  # Print progress for each mpi process
 /run/beamOn 2
-

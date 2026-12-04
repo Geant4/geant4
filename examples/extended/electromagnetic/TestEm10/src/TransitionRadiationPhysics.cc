@@ -59,58 +59,69 @@ TransitionRadiationPhysics::~TransitionRadiationPhysics() {}
 
 void TransitionRadiationPhysics::ConstructProcess()
 {
-  if ("dummy" == fXTRModel) {
+  if ("dummy" == fXTRModel)
+  {
     return;
   }
-  if (0 < fVerbose) {
+  if (0 < fVerbose)
+  {
     G4cout << "TransitionRadiationPhysics: XTR model <" << fXTRModel << ">" << G4endl;
   }
   RadiatorDescription* rDescription = fDetector->GetRadiatorDescription();
 
-  if (fXTRModel == "gammaR") {
+  if (fXTRModel == "gammaR")
+  {
     fXTRProcess = new G4GammaXTRadiator(rDescription->fLogicalVolume, 100., 100.,
                                         rDescription->fFoilMaterial, rDescription->fGasMaterial,
                                         rDescription->fFoilThickness, rDescription->fGasThickness,
                                         rDescription->fFoilNumber, "GammaXTRadiator");
   }
-  else if (fXTRModel == "gammaM") {
+  else if (fXTRModel == "gammaM")
+  {
     fXTRProcess = new G4XTRGammaRadModel(rDescription->fLogicalVolume, 100., 100.,
                                          rDescription->fFoilMaterial, rDescription->fGasMaterial,
                                          rDescription->fFoilThickness, rDescription->fGasThickness,
                                          rDescription->fFoilNumber, "GammaXTRadiator");
   }
-  else if (fXTRModel == "strawR") {
+  else if (fXTRModel == "strawR")
+  {
     fXTRProcess = new G4StrawTubeXTRadiator(
       rDescription->fLogicalVolume, rDescription->fFoilMaterial, rDescription->fGasMaterial, 0.53,
       3.14159, fDetector->GetAbsorberMaterial(), true, "strawXTRadiator");
   }
-  else if (fXTRModel == "regR") {
+  else if (fXTRModel == "regR")
+  {
     fXTRProcess = new G4RegularXTRadiator(rDescription->fLogicalVolume, rDescription->fFoilMaterial,
                                           rDescription->fGasMaterial, rDescription->fFoilThickness,
                                           rDescription->fGasThickness, rDescription->fFoilNumber,
                                           "RegularXTRadiator");
   }
-  else if (fXTRModel == "transpR") {
+  else if (fXTRModel == "transpR")
+  {
     // G4TransparentRegXTRadiator*
     fXTRProcess = new G4TransparentRegXTRadiator(
       rDescription->fLogicalVolume, rDescription->fFoilMaterial, rDescription->fGasMaterial,
       rDescription->fFoilThickness, rDescription->fGasThickness, rDescription->fFoilNumber,
       "RegularXTRadiator");
   }
-  else if (fXTRModel == "regM") {
+  else if (fXTRModel == "regM")
+  {
     fXTRProcess = new G4XTRRegularRadModel(
       rDescription->fLogicalVolume, rDescription->fFoilMaterial, rDescription->fGasMaterial,
       rDescription->fFoilThickness, rDescription->fGasThickness, rDescription->fFoilNumber,
       "RegularXTRadiator");
   }
-  else if (fXTRModel == "transpM") {
+  else if (fXTRModel == "transpM")
+  {
     fXTRProcess = new XTRTransparentRegRadModel(
       rDescription->fLogicalVolume, rDescription->fFoilMaterial, rDescription->fGasMaterial,
       rDescription->fFoilThickness, rDescription->fGasThickness, rDescription->fFoilNumber,
       "RegularXTRadiator");
   }
-  if (!fXTRProcess) {
-    if (0 < fVerbose) {
+  if (!fXTRProcess)
+  {
+    if (0 < fVerbose)
+    {
       G4cout << "TransitionRadiationPhysics: XTR model <" << fXTRModel
              << "> is not known - no XTR process defined" << G4endl;
     }

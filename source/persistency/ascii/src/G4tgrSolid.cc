@@ -147,6 +147,10 @@ void G4tgrSolid::FillSolidParams(const std::vector<G4String>& wl)
   apar.insert(0);
   apar.insert(4);
   angleParams["TWISTED_TUBS"] = std::move(apar);
+  apar.clear();
+  apar.insert(3);
+  apar.insert(4);
+  angleParams["CUTTUBS"] = apar;
 
   std::vector<G4double>* vd = new std::vector<G4double>;
   theSolidParams.push_back(vd);

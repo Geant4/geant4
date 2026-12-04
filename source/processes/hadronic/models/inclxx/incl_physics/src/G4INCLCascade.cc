@@ -451,7 +451,7 @@ namespace G4INCL {
 
       // File names
 #ifdef INCLXX_IN_GEANT4_MODE
-      if (!G4FindDataDir("G4INCLDATA") ) {
+      if (!G4FindDataDir("G4INCLDATA")) {
         G4ExceptionDescription ed;
         ed << " Data missing: set environment variable G4INCLDATA\n"
            << " to point to the directory containing data files needed\n"
@@ -464,8 +464,8 @@ namespace G4INCL {
       const G4String& dataPathppbark(dataPath0 + "/rawppbarFSkaonic.dat");
       const G4String& dataPathnpbark(dataPath0 + "/rawnpbarFSkaonic.dat");  
 
-      const G4String dataPathnbarp(dataPath0 + "/rawnbarpFS.dat");
-      const G4String dataPathnbarn(dataPath0 + "/rawnbarnFS.dat");
+      const G4String& dataPathnbarp(dataPath0 + "/rawnbarpFS.dat");
+      const G4String& dataPathnbarn(dataPath0 + "/rawnbarnFS.dat");
 #else
       std::string path;
       if (theConfig) path = theConfig->getINCLXXDataFilePath();
@@ -478,7 +478,7 @@ namespace G4INCL {
       const std::string& dataPathnpbark(path + "/rawnpbarFSkaonic.dat");
       INCL_DEBUG("Reading https://doi.org/10.1007/BF02818764 and https://link.springer.com/article/10.1007/BF02754930 npbar kaonic final states" << dataPathnpbark << '\n');
 
-      const std::string& dataPathnbarp(path + "/rawnnbarpFS.dat ");
+      const std::string& dataPathnbarp(path + "/rawnbarpFS.dat");
       INCL_DEBUG("Reading nbarp final states" << dataPathnbarp << '\n');
       const std::string& dataPathnbarpk(path + "/rawnbarpFSkaonic.dat");
       INCL_DEBUG("Reading nbarp kaonic final states");
@@ -611,7 +611,9 @@ namespace G4INCL {
       }
 
       //compute energies of mesons with a phase-space model
-      G4double energyOfMesonStar=ParticleTable::getRealMass(Proton)+ParticleTable::getRealMass(antiProton)+kineticEnergy;
+      G4double energyOfMesonStar=0.;
+      if (targetA==1 || theEventInfo.annihilationP) energyOfMesonStar=ParticleTable::getRealMass(Proton)+ParticleTable::getRealMass(antiProton);
+      if (theEventInfo.annihilationN) energyOfMesonStar=ParticleTable::getRealMass(Neutron)+ParticleTable::getRealMass(antiProton);
       if (starlist.size() < 2) {
         INCL_ERROR("should never happen, at least 2 final state particles!" << '\n');
       } else if (starlist.size() == 2) {
@@ -630,8 +632,8 @@ namespace G4INCL {
         PhaseSpaceGenerator::generate(energyOfMesonStar, starlist);
       }
 
-      if (targetA==1) postCascade_pbarH1(starlist);
-      else            postCascade_pbarH2(starlist,starlistH2);
+      if (targetA==1) postCascade_pbarH1(kineticEnergy, starlist);
+      else            postCascade_pbarH2(kineticEnergy, starlist,starlistH2);
 
       theGlobalInfo.nShots++;
       return theEventInfo;
@@ -672,21 +674,21 @@ namespace G4INCL {
            << " by the INCL++ model" << G4endl;
         G4Exception("G4INCLDataFile::readData()","rawpnbarFS.dat, ...", FatalException, ed);
       }
-      G4String dataPath0{G4FindDataDir("G4INCLDATA")};
-      G4String dataPathnbarp(dataPath0 + "/rawnbarpFS.dat");
-      G4String dataPathnbarn(dataPath0 + "/rawnbarnFS.dat");
-      G4String dataPathnbarnk(dataPath0 + "/rawppbarFSkaonic.dat");
-      G4String dataPathnbarpk(dataPath0 + "/rawnbarpFSkaonic.dat");
+      const G4String& dataPath0{G4FindDataDir("G4INCLDATA")};
+      const G4String& dataPathnbarp(dataPath0 + "/rawnbarpFS.dat");
+      const G4String& dataPathnbarn(dataPath0 + "/rawnbarnFS.dat");
+      const G4String& dataPathnbarnk(dataPath0 + "/rawppbarFSkaonic.dat");
+      const G4String& dataPathnbarpk(dataPath0 + "/rawnbarpFSkaonic.dat");
 #else
       G4String path;
       if (theConfig) path = theConfig->getINCLXXDataFilePath();
-      std::string dataPathnbarn(path + "/rawnbarnFS.dat");
+      const std::string& dataPathnbarn(path + "/rawnbarnFS.dat");
       INCL_DEBUG("Reading nbarn final states" << dataPathnbarn << '\n');
-      std::string dataPathnbarp(path + "/rawnbarpFS.dat");
+      const std::string& dataPathnbarp(path + "/rawnbarpFS.dat");
       INCL_DEBUG("Reading nbarp final states" << dataPathnbarp << '\n');
-      std::string dataPathnbarnk(path + "/rawppbarFSkaonic.dat");
+      const std::string& dataPathnbarnk(path + "/rawppbarFSkaonic.dat");
       INCL_DEBUG("Reading nbarn kaonic final states" << dataPathnbarnk << '\n');
-      std::string dataPathnbarpk(path + "/rawnbarpFSkaonic.dat");
+      const std::string& dataPathnbarpk(path + "/rawnbarpFSkaonic.dat");
       INCL_DEBUG("Reading nbarp kaonic final states" << dataPathnbarpk << '\n');
 #endif
       //read probabilities and particle types from file
@@ -814,7 +816,9 @@ namespace G4INCL {
       }
 
       //compute energies of mesons with a phase-space model
-      G4double energyOfMesonStar=ParticleTable::getRealMass(Proton)+ParticleTable::getRealMass(antiProton)+kineticEnergy;
+      G4double energyOfMesonStar=0.;
+      if (targetA==1 || theEventInfo.annihilationP) energyOfMesonStar=ParticleTable::getRealMass(Proton)+ParticleTable::getRealMass(antiNeutron);
+      if (theEventInfo.annihilationN) energyOfMesonStar=ParticleTable::getRealMass(Neutron)+ParticleTable::getRealMass(antiNeutron);
       if (starlist.size() < 2) {
         INCL_ERROR("should never happen, at least 2 final state particles!" << '\n');
       } else if (starlist.size() == 2) {
@@ -833,12 +837,353 @@ namespace G4INCL {
         PhaseSpaceGenerator::generate(energyOfMesonStar, starlist);
       }
 
-      if (targetA==1) postCascade_pbarH1(starlist);
-      else            postCascade_pbarH2(starlist,starlistH2);
+      if (targetA==1) postCascade_nbarH1(kineticEnergy, starlist);
+      else            postCascade_nbarH2(kineticEnergy, starlist,starlistH2);
 
       theGlobalInfo.nShots++;
       return theEventInfo;
     }  // nbar on H1/H2
+
+    if (projectileSpecies.getPDGCode()==-1002 && (targetA==1 || targetA==2) && targetZ==1 && targetS==0) {
+
+      ThreeVector dummy(0.,0.,0.);
+      Particle *pspec = new Particle(antiNeutron, dummy, dummy);
+      G4double SpOverSn = 1.331;  //from experiments with deuteron (E.Klempt)
+
+      if (targetA==1) {
+        preCascade_dbarH1(projectileSpecies, kineticEnergy);
+        G4double rndm = Random::shoot()*(SpOverSn+1);
+        if (rndm <= SpOverSn) {  //antiproton is annihilated
+          //Particle *pspec = new Particle(antiNeutron, momspec, dummy);
+          starlistH2.push_back(pspec);
+        } 
+        else {                 //antineutron is annihilated
+          //Particle *pspec = new Particle(antiProton, momspec, dummy);
+          pspec->setType(antiProton);
+          starlistH2.push_back(pspec);
+        }
+      } 
+      else {
+        preCascade_dbarH2(projectileSpecies, kineticEnergy);
+      }
+
+      // File names
+#ifdef INCLXX_IN_GEANT4_MODE
+       if(!G4FindDataDir("G4INCLDATA")) {
+        G4ExceptionDescription ed;
+        ed << " Data missing: set environment variable G4INCLDATA\n"
+           << " to point to the directory containing data files needed\n"
+           << " by the INCL++ model" << G4endl;
+           G4Exception("G4INCLDataFile::readData()","rawppbarFS.dat, ...", FatalException, ed);
+      }
+      const G4String& dataPath0{G4FindDataDir("G4INCLDATA")};
+      const G4String& dataPathppbar(dataPath0 + "/rawppbarFS.dat");
+      const G4String& dataPathnpbar(dataPath0 + "/rawnpbarFS.dat");
+      const G4String& dataPathppbark(dataPath0 + "/rawppbarFSkaonic.dat");
+      const G4String& dataPathnpbark(dataPath0 + "/rawnpbarFSkaonic.dat");  
+
+      const G4String& dataPathnbarp(dataPath0 + "/rawnbarpFS.dat");
+      const G4String& dataPathnbarpk(dataPath0 + "/rawnbarpFSkaonic.dat");
+      const G4String& dataPathnbarn(dataPath0 + "/rawnbarnFS.dat");
+#else
+      std::string path;
+      if (theConfig) path = theConfig->getINCLXXDataFilePath();
+      const std::string& dataPathppbar(path + "/rawppbarFS.dat");
+      INCL_DEBUG("Reading https://doi.org/10.1016/0375-9474(92)90362-N ppbar final states" << dataPathppbar << '\n');
+      const std::string& dataPathnpbar(path + "/rawnpbarFS.dat");
+      INCL_DEBUG("Reading https://doi.org/10.1016/0375-9474(92)90362-N npbar final states" << dataPathnpbar << '\n');
+      const std::string& dataPathppbark(path + "/rawppbarFSkaonic.dat");
+      INCL_DEBUG("Reading https://doi.org/10.1016/j.physrep.2005.03.002 ppbar kaonic final states" << dataPathppbark << '\n');
+      const std::string& dataPathnpbark(path + "/rawnpbarFSkaonic.dat");
+      INCL_DEBUG("Reading https://doi.org/10.1007/BF02818764 and https://link.springer.com/article/10.1007/BF02754930 npbar kaonic final states" << dataPathnpbark << '\n');
+
+      const std::string& dataPathnbarp(path + "/rawnbarpFS.dat");
+      INCL_DEBUG("Reading nbarp final states" << dataPathnbarp << '\n');
+      const std::string& dataPathnbarpk(path + "/rawnbarpFSkaonic.dat");
+      INCL_DEBUG("Reading nbarp kaonic final states" << dataPathnbarpk << '\n');
+      const std::string& dataPathnbarn(path + "/rawnbarnFS.dat");
+      INCL_DEBUG("Reading nbarn final states" << dataPathnbarn << '\n');
+#endif
+
+      //read probabilities and particle types from file
+      std::vector<G4double> probabilities;  //will store each FS yield
+      std::vector<std::vector<G4String>> particle_types;  //will store particle names
+      G4double sum = 0.0;  //will contain a sum of probabilities of all FS in the file
+      G4double kaonicFSprob=0.05;  //probability to kave kaonic FS
+
+      ParticleList starlist;
+      ThreeVector mommy;  //momentum to be assigned later
+
+      G4double rdm = Random::shoot();
+      ThreeVector annihilationPosition(0.,0.,0.);
+      if (rdm < (1.-kaonicFSprob)) {  // pionic FS was chosen
+        INCL_DEBUG("pionic pp final state chosen" << '\n');
+        if ((targetA==1 && (*pspec).getType()==antiNeutron) || (targetA==2)) 
+          {sum = read_file(dataPathppbar, probabilities, particle_types);}
+        else
+          {sum = read_file(dataPathnbarp, probabilities, particle_types);}
+        rdm = (rdm/(1.-kaonicFSprob))*sum;  //99.88 normalize by the sum of probabilities in the file
+        //now get the line number in the file where the FS particles are stored:
+        G4int n = findStringNumber(rdm, std::move(probabilities))-1;
+        if ( n < 0 ) return theEventInfo;
+        for (G4int j = 0; j < static_cast<G4int>(particle_types[n].size()); j++) {
+          if (particle_types[n][j] == "pi0") {
+            Particle *p = new Particle(PiZero, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else if (particle_types[n][j] == "pi-") {
+            Particle *p = new Particle(PiMinus, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else if (particle_types[n][j] == "pi+") {
+            Particle *p = new Particle(PiPlus, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else if (particle_types[n][j] == "omega") {
+            Particle *p = new Particle(Omega, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else if (particle_types[n][j] == "eta") {
+            Particle *p = new Particle(Eta, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else if (particle_types[n][j] == "rho-") {
+            Particle *p = new Particle(PiMinus, mommy, annihilationPosition);
+            starlist.push_back(p);
+            Particle *pp = new Particle(PiZero, mommy, annihilationPosition);
+            starlist.push_back(pp);
+          } else if (particle_types[n][j] == "rho+") {
+            Particle *p = new Particle(PiPlus, mommy, annihilationPosition);
+            starlist.push_back(p);
+            Particle *pp = new Particle(PiZero, mommy, annihilationPosition);
+            starlist.push_back(pp);
+          } else if (particle_types[n][j] == "rho0") {
+            Particle *p = new Particle(PiMinus, mommy, annihilationPosition);
+            starlist.push_back(p);
+            Particle *pp = new Particle(PiPlus, mommy, annihilationPosition);
+            starlist.push_back(pp);
+          } else {
+            INCL_ERROR("Some non-existing FS particle detected when reading pbar FS files");
+            for (G4int jj = 0; jj < static_cast<G4int>(particle_types[n].size()); jj++) {
+#ifdef INCLXX_IN_GEANT4_MODE
+              G4cout << "gotcha! " << particle_types[n][jj] << G4endl;
+#else
+              std::cout << "gotcha! " << particle_types[n][jj] << std::endl;
+#endif              
+            }
+#ifdef INCLXX_IN_GEANT4_MODE
+            G4cout << "Some non-existing FS particle detected when reading pbar FS files" << G4endl;
+#else
+            std::cout << "Some non-existing FS particle detected when reading pbar FS files" << std::endl;
+#endif              
+          }
+        }
+      } 
+      else {
+        INCL_DEBUG("kaonic pp final state chosen" << '\n');
+        if ((targetA==1 && (*pspec).getType()==antiNeutron) || (targetA==2)) 
+          {sum = read_file(dataPathppbark, probabilities, particle_types);}
+        else
+          {sum = read_file(dataPathnbarpk, probabilities, particle_types);}
+        rdm = ((1.-rdm)/kaonicFSprob)*sum;  //2670 normalize by the sum of probabilities in the file
+        //now get the line number in the file where the FS particles are stored:
+        G4int n = findStringNumber(rdm, std::move(probabilities))-1;
+        if ( n < 0 ) return theEventInfo;
+        for (G4int j = 0; j < static_cast<G4int>(particle_types[n].size()); j++) {
+          if (particle_types[n][j] == "pi0") {
+            Particle *p = new Particle(PiZero, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else if (particle_types[n][j] == "pi-") {
+            Particle *p = new Particle(PiMinus, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else if (particle_types[n][j] == "pi+") {
+            Particle *p = new Particle(PiPlus, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else if (particle_types[n][j] == "omega") {
+            Particle *p = new Particle(Omega, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else if (particle_types[n][j] == "eta") {
+            Particle *p = new Particle(Eta, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else if (particle_types[n][j] == "K-") {
+            Particle *p = new Particle(KMinus, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else if (particle_types[n][j] == "K+") {
+            Particle *p = new Particle(KPlus, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else if (particle_types[n][j] == "K0") {
+            Particle *p = new Particle(KZero, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else if (particle_types[n][j] == "K0b") {
+            Particle *p = new Particle(KZeroBar, mommy, annihilationPosition);
+            starlist.push_back(p);
+          } else {
+            INCL_ERROR("Some non-existing FS particle detected when reading pbar FS files");
+            for (G4int jj = 0; jj < static_cast<G4int>(particle_types[n].size()); jj++) {
+#ifdef INCLXX_IN_GEANT4_MODE
+              G4cout << "gotcha! " << particle_types[n][jj] << G4endl;
+#else
+              std::cout << "gotcha! " << particle_types[n][jj] << std::endl;
+#endif              
+            }
+#ifdef INCLXX_IN_GEANT4_MODE
+            G4cout << "Some non-existing FS particle detected when reading pbar FS files" << G4endl;
+#else
+            std::cout << "Some non-existing FS particle detected when reading pbar FS files" << std::endl;
+#endif              
+          }
+        }
+      }
+
+
+      // case dbar-H2
+      //read probabilities and particle types from file
+      if (targetA==2) { 
+      std::vector<G4double> probabilities2;  //will store each FS yield
+      std::vector<std::vector<G4String>> particle_types2;  //will store particle names
+
+      sum = 0.0;  //will contain a sum of probabilities of all FS in the file
+
+      G4double rdm2 = Random::shoot();
+      if (rdm2 < (1.-kaonicFSprob)) {  // pionic FS was chosen
+        INCL_DEBUG("pionic pp final state chosen" << '\n');
+        sum = read_file(dataPathppbar, probabilities2, particle_types2); 
+        rdm2 = (rdm2/(1.-kaonicFSprob))*sum;  //99.88 normalize by the sum of probabilities in the file
+        //now get the line number in the file where the FS particles are stored:
+        G4int n2 = findStringNumber(rdm2, std::move(probabilities2))-1;
+        if ( n2 < 0 ) return theEventInfo;
+        for (G4int j2 = 0; j2 < static_cast<G4int>(particle_types2[n2].size()); j2++) {
+          if (particle_types2[n2][j2] == "pi0") {
+            Particle *p2 = new Particle(PiZero, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else if (particle_types2[n2][j2] == "pi-") {
+            Particle *p2 = new Particle(PiMinus, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else if (particle_types2[n2][j2] == "pi+") {
+            Particle *p2 = new Particle(PiPlus, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else if (particle_types2[n2][j2] == "omega") {
+            Particle *p2 = new Particle(Omega, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else if (particle_types2[n2][j2] == "eta") {
+            Particle *p2 = new Particle(Eta, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else if (particle_types2[n2][j2] == "rho-") {
+            Particle *p2 = new Particle(PiMinus, mommy, annihilationPosition);
+            starlist.push_back(p2);
+            Particle *pp2 = new Particle(PiZero, mommy, annihilationPosition);
+            starlist.push_back(pp2);
+          } else if (particle_types2[n2][j2] == "rho+") {
+            Particle *p2 = new Particle(PiPlus, mommy, annihilationPosition);
+            starlist.push_back(p2);
+            Particle *pp2 = new Particle(PiZero, mommy, annihilationPosition);
+            starlist.push_back(pp2);
+          } else if (particle_types2[n2][j2] == "rho0") {
+            Particle *p2 = new Particle(PiMinus, mommy, annihilationPosition);
+            starlist.push_back(p2);
+            Particle *pp2 = new Particle(PiPlus, mommy, annihilationPosition);
+            starlist.push_back(pp2);
+          } else {
+            INCL_ERROR("Some non-existing FS particle detected when reading pbar FS files");
+            for (G4int jj2 = 0; jj2 < static_cast<G4int>(particle_types2[n2].size()); jj2++) {
+#ifdef INCLXX_IN_GEANT4_MODE
+              G4cout << "gotcha! " << particle_types2[n2][jj2] << G4endl;
+#else
+              std::cout << "gotcha! " << particle_types2[n2][jj2] << std::endl;
+#endif              
+            }
+#ifdef INCLXX_IN_GEANT4_MODE
+            G4cout << "Some non-existing FS particle detected when reading pbar FS files" << G4endl;
+#else
+            std::cout << "Some non-existing FS particle detected when reading pbar FS files" << std::endl;
+#endif              
+          }
+        }
+      } 
+      else {
+        INCL_DEBUG("kaonic pp final state chosen" << '\n');
+        sum = read_file(dataPathppbark, probabilities2, particle_types2);
+        rdm2 = ((1.-rdm2)/kaonicFSprob)*sum;  //2670 normalize by the sum of probabilities in the file
+        //now get the line number in the file where the FS particles are stored:
+        G4int n2 = findStringNumber(rdm2, std::move(probabilities2))-1; 
+        if ( n2 < 0 ) return theEventInfo;
+        for (G4int j2 = 0; j2 < static_cast<G4int>(particle_types2[n2].size()); j2++) {
+          if (particle_types2[n2][j2] == "pi0") {
+            Particle *p2 = new Particle(PiZero, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else if (particle_types2[n2][j2] == "pi-") {
+            Particle *p2 = new Particle(PiMinus, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else if (particle_types2[n2][j2] == "pi+") {
+            Particle *p2 = new Particle(PiPlus, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else if (particle_types2[n2][j2] == "omega") {
+            Particle *p2 = new Particle(Omega, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else if (particle_types2[n2][j2] == "eta") {
+            Particle *p2 = new Particle(Eta, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else if (particle_types2[n2][j2] == "K-") {
+            Particle *p2 = new Particle(KMinus, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else if (particle_types2[n2][j2] == "K+") {
+            Particle *p2 = new Particle(KPlus, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else if (particle_types2[n2][j2] == "K0") {
+            Particle *p2 = new Particle(KZero, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else if (particle_types2[n2][j2] == "K0b") {
+            Particle *p2 = new Particle(KZeroBar, mommy, annihilationPosition);
+            starlist.push_back(p2);
+          } else {
+            INCL_ERROR("Some non-existing FS particle detected when reading pbar FS files");
+            for (G4int jj2 = 0; jj2 < static_cast<G4int>(particle_types[n2].size()); jj2++) {
+#ifdef INCLXX_IN_GEANT4_MODE
+              G4cout << "gotcha! " << particle_types2[n2][jj2] << G4endl;
+#else
+              std::cout << "gotcha! " << particle_types2[n2][jj2] << std::endl;
+#endif              
+            }
+#ifdef INCLXX_IN_GEANT4_MODE
+            G4cout << "Some non-existing FS particle detected when reading pbar FS files" << G4endl;
+#else
+            std::cout << "Some non-existing FS particle detected when reading pbar FS files" << std::endl;
+#endif              
+          }
+        }
+      }
+      } //end of case dbar-H2
+
+
+
+      //compute energies of mesons with a phase-space model
+      G4double energyOfMesonStar=0.;
+      if (targetA==1) {  
+        if ((*pspec).getType()==antiNeutron) energyOfMesonStar=ParticleTable::getRealMass(Proton)+ParticleTable::getRealMass(antiProton);
+        if ((*pspec).getType()==antiProton) energyOfMesonStar=ParticleTable::getRealMass(Proton)+ParticleTable::getRealMass(antiNeutron);
+      }
+      else {
+        energyOfMesonStar=ParticleTable::getRealMass(Proton)+ParticleTable::getRealMass(antiProton)+ParticleTable::getRealMass(Neutron)+ParticleTable::getRealMass(antiNeutron);
+      }
+      if (starlist.size() < 2) {
+        INCL_ERROR("should never happen, at least 2 final state particles!" << '\n');
+      } else if (starlist.size() == 2) {
+        ParticleIter first = starlist.begin();
+        ParticleIter last = std::next(first, 1);
+        G4double m1 = (*first)->getMass();
+        G4double m2 = (*last)->getMass();
+        G4double s = energyOfMesonStar*energyOfMesonStar;
+        G4double mom1 = std::sqrt(s/4. - (std::pow(m1,2) + std::pow(m2,2))/2. - std::pow(m1,2)*std::pow(m2,2)/s + (std::pow(m1,4) + 2.*std::pow(m1*m2,2) + std::pow(m2,4))/(4.*s));
+        ThreeVector momentello = Random::normVector(mom1);
+        (*first)->setMomentum(momentello);
+        (*first)->adjustEnergyFromMomentum();
+        (*last)->setMomentum(-momentello);
+        (*last)->adjustEnergyFromMomentum();
+      } else {
+        PhaseSpaceGenerator::generate(energyOfMesonStar, starlist);
+      }
+
+      if (targetA==1) postCascade_dbarH1(kineticEnergy, starlist,starlistH2);
+      else            postCascade_dbarH2(kineticEnergy, starlist);
+
+      theGlobalInfo.nShots++;
+      return theEventInfo;
+    } // dbar on H1/H2
 
     // ReInitialize the bias vector
     Particle::INCLBiasVector.clear();
@@ -1671,9 +2016,10 @@ namespace G4INCL {
     theEventInfo.Zt = 1;
   }
 
-  void INCL::postCascade_pbarH1(ParticleList const &outgoingParticles) {
+  void INCL::postCascade_pbarH1(const G4double kineticEnergy, ParticleList const &outgoingParticles) {
     theEventInfo.nParticles = 0;
     ParticleList outgoingParticles2;
+    ThreeVector ppbar(0.,0.,kineticEnergy*std::sqrt(1+2*G4INCL::ParticleTable::getRealMass(antiProton)/kineticEnergy));
     // Reset the remnant counter
     theEventInfo.nRemnants = 0;
     theEventInfo.history.clear();
@@ -1718,6 +2064,9 @@ namespace G4INCL {
                 theModifiedParticle->adjustEnergyFromMomentum();
                 theModifiedParticle->boost(beta);
                 
+                theCreatedParticle1->boost(-ppbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiProton)));        
+                theModifiedParticle->boost(-ppbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiProton)));        
+                
                 outgoingParticles2.push_back(theCreatedParticle1);
                 outgoingParticles2.push_back(theModifiedParticle);
             }
@@ -1732,6 +2081,10 @@ namespace G4INCL {
                 theCreatedParticle2->setEmissionTime((*i)->getEmissionTime());
                 theModifiedParticle->boost(beta);
                 
+                theCreatedParticle1->boost(-ppbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiProton)));        
+                theCreatedParticle2->boost(-ppbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiProton)));        
+                theModifiedParticle->boost(-ppbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiProton)));        
+                
                 outgoingParticles2.push_back(theCreatedParticle1);
                 outgoingParticles2.push_back(theCreatedParticle2);
                 outgoingParticles2.push_back(theModifiedParticle);
@@ -1743,6 +2096,119 @@ namespace G4INCL {
             delete decay;
          }
          else {
+            (*i)->boost(-ppbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiProton))); 
+
+            outgoingParticles2.push_back(*i);
+         }
+      }// End of Decay eta and omega
+
+    for(ParticleIter i=outgoingParticles2.begin(), e=outgoingParticles2.end(); i!=e; ++i ) {
+      theEventInfo.A[theEventInfo.nParticles] = (Short_t)(*i)->getA();
+      theEventInfo.Z[theEventInfo.nParticles] = (Short_t)(*i)->getZ();
+      theEventInfo.S[theEventInfo.nParticles] = (Short_t)(*i)->getS();
+      theEventInfo.EKin[theEventInfo.nParticles] = (*i)->getKineticEnergy();
+      ThreeVector mom = (*i)->getMomentum();
+      theEventInfo.px[theEventInfo.nParticles] = mom.getX();
+      theEventInfo.py[theEventInfo.nParticles] = mom.getY();
+      theEventInfo.pz[theEventInfo.nParticles] = mom.getZ();
+      theEventInfo.theta[theEventInfo.nParticles] = Math::toDegrees(mom.theta());
+      theEventInfo.phi[theEventInfo.nParticles] = Math::toDegrees(mom.phi());
+      theEventInfo.origin[theEventInfo.nParticles] = -1;
+#ifdef INCLXX_IN_GEANT4_MODE
+      theEventInfo.parentResonancePDGCode[theEventInfo.nParticles] = (*i)->getParentResonancePDGCode();
+      theEventInfo.parentResonanceID[theEventInfo.nParticles] = (*i)->getParentResonanceID();
+#endif
+      theEventInfo.history.push_back("");
+      ParticleSpecies pt((*i)->getType());
+      theEventInfo.PDGCode[theEventInfo.nParticles] = pt.getPDGCode();
+      theEventInfo.nParticles++;
+    }
+    theEventInfo.nCascadeParticles = theEventInfo.nParticles;
+  }
+
+
+  void INCL::postCascade_nbarH1(const G4double kineticEnergy, ParticleList const &outgoingParticles) {
+    theEventInfo.nParticles = 0;
+    ParticleList outgoingParticles2;
+    ThreeVector pnbar(0.,0.,kineticEnergy*std::sqrt(1+2*G4INCL::ParticleTable::getRealMass(antiNeutron)/kineticEnergy));
+    // Reset the remnant counter
+    theEventInfo.nRemnants = 0;
+    theEventInfo.history.clear();
+    
+    // Decay eta and omega
+        for(ParticleIter i=outgoingParticles.begin(), e=outgoingParticles.end(); i!=e; ++i) {
+          if( (*i)->isEta() || (*i)->isOmega() ) {
+            INCL_DEBUG("Decay outgoing eta/omega particle:" << '\n'
+                       << (*i)->print() << '\n');
+            const ThreeVector beta = -(*i)->boostVector();
+            const G4double pionResonanceMass = (*i)->getMass();
+            
+            // Set the pionResonance momentum to zero and sample the decay in the CM frame.
+            // This makes life simpler if we are using real particle masses.
+            (*i)->setMomentum(ThreeVector());
+            (*i)->setEnergy((*i)->getMass());
+            
+            // Use a DecayAvatar
+            IAvatar *decay = new DecayAvatar((*i), 0.0, NULL);
+            FinalState *fs = decay->getFinalState();
+            
+            Particle * const theModifiedParticle = fs->getModifiedParticles().front();
+            ParticleList const &created = fs->getCreatedParticles();
+            Particle * const theCreatedParticle1 = created.front();
+                            
+            if (created.size() == 1) {
+                
+                // Adjust the decay momentum if we are using the real masses
+                const G4double decayMomentum = KinematicsUtils::momentumInCM(pionResonanceMass,theModifiedParticle->getTableMass(),theCreatedParticle1->getTableMass());
+                ThreeVector newMomentum = theCreatedParticle1->getMomentum();
+                newMomentum *= decayMomentum / newMomentum.mag();
+                
+                theCreatedParticle1->setTableMass();
+                theCreatedParticle1->setMomentum(newMomentum);
+                theCreatedParticle1->adjustEnergyFromMomentum();
+                theCreatedParticle1->setEmissionTime((*i)->getEmissionTime());
+                theCreatedParticle1->boost(beta);
+                theCreatedParticle1->setBiasCollisionVector(theModifiedParticle->getBiasCollisionVector());
+                
+                theModifiedParticle->setTableMass();
+                theModifiedParticle->setMomentum(-newMomentum);
+                theModifiedParticle->adjustEnergyFromMomentum();
+                theModifiedParticle->boost(beta);
+                
+                theCreatedParticle1->boost(-pnbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiNeutron)));        
+                theModifiedParticle->boost(-pnbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiNeutron)));        
+                
+                outgoingParticles2.push_back(theCreatedParticle1);
+                outgoingParticles2.push_back(theModifiedParticle);
+            }
+            else if (created.size() == 2) {
+                Particle * const theCreatedParticle2 = created.back();
+                
+                theCreatedParticle1->boost(beta);
+                theCreatedParticle1->setBiasCollisionVector(theModifiedParticle->getBiasCollisionVector());
+                theCreatedParticle1->setEmissionTime((*i)->getEmissionTime());
+                theCreatedParticle2->boost(beta);
+                theCreatedParticle2->setBiasCollisionVector(theModifiedParticle->getBiasCollisionVector());
+                theCreatedParticle2->setEmissionTime((*i)->getEmissionTime());
+                theModifiedParticle->boost(beta);
+                
+                theCreatedParticle1->boost(-pnbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiNeutron)));        
+                theCreatedParticle2->boost(-pnbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiNeutron)));        
+                theModifiedParticle->boost(-pnbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiNeutron)));        
+                
+                outgoingParticles2.push_back(theCreatedParticle1);
+                outgoingParticles2.push_back(theCreatedParticle2);
+                outgoingParticles2.push_back(theModifiedParticle);
+            }
+            else {
+                INCL_ERROR("Wrong number (< 2) of created particles during the decay of a pion resonance");
+            }
+            delete fs;
+            delete decay;
+         }
+         else {
+            (*i)->boost(-pnbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiNeutron))); 
+
             outgoingParticles2.push_back(*i);
          }
       }// End of Decay eta and omega
@@ -1806,9 +2272,10 @@ namespace G4INCL {
     theEventInfo.Zt = 1;
   }
 
-  void INCL::postCascade_pbarH2(ParticleList const &outgoingParticles, ParticleList const &H2Particles) {
+  void INCL::postCascade_pbarH2(const G4double kineticEnergy, ParticleList const &outgoingParticles, ParticleList const &H2Particles) {
     theEventInfo.nParticles = 0;
     ParticleList outgoingParticles2;
+    ThreeVector dpbar(0.,0.,kineticEnergy*std::sqrt(1+2*G4INCL::ParticleTable::getRealMass(antiProton)/kineticEnergy));
 
     // Reset the remnant counter
     theEventInfo.nRemnants = 0;
@@ -1854,6 +2321,9 @@ namespace G4INCL {
                 theModifiedParticle->adjustEnergyFromMomentum();
                 theModifiedParticle->boost(beta);
                 
+                theCreatedParticle1->boost(-dpbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiProton)));        
+                theModifiedParticle->boost(-dpbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiProton)));        
+                
                 outgoingParticles2.push_back(theCreatedParticle1);
                 outgoingParticles2.push_back(theModifiedParticle);
             }
@@ -1868,6 +2338,10 @@ namespace G4INCL {
                 theCreatedParticle2->setEmissionTime((*i)->getEmissionTime());
                 theModifiedParticle->boost(beta);
                 
+                theCreatedParticle1->boost(-dpbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiProton)));        
+                theCreatedParticle2->boost(-dpbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiProton)));        
+                theModifiedParticle->boost(-dpbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiProton)));        
+                
                 outgoingParticles2.push_back(theCreatedParticle1);
                 outgoingParticles2.push_back(theCreatedParticle2);
                 outgoingParticles2.push_back(theModifiedParticle);
@@ -1879,6 +2353,8 @@ namespace G4INCL {
             delete decay;
          }
          else {
+            (*i)->boost(-dpbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiProton))); 
+
             outgoingParticles2.push_back(*i);
          }
       }// End of Decay eta and omega
@@ -1906,6 +2382,7 @@ namespace G4INCL {
     }
 
     for(ParticleIter i=H2Particles.begin(), e=H2Particles.end(); i!=e; ++i ) {
+      (*i)->boost(-dpbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiProton))); 
       theEventInfo.A[theEventInfo.nParticles] = (Short_t)(*i)->getA();
       theEventInfo.Z[theEventInfo.nParticles] = (Short_t)(*i)->getZ();
       theEventInfo.S[theEventInfo.nParticles] = (Short_t)(*i)->getS();
@@ -1928,5 +2405,427 @@ namespace G4INCL {
     }
     theEventInfo.nCascadeParticles = theEventInfo.nParticles;
   }
+
+  void INCL::postCascade_nbarH2(const G4double kineticEnergy, ParticleList const &outgoingParticles, ParticleList const &H2Particles) {
+    theEventInfo.nParticles = 0;
+    ParticleList outgoingParticles2;
+    ThreeVector dnbar(0.,0.,kineticEnergy*std::sqrt(1+2*G4INCL::ParticleTable::getRealMass(antiNeutron)/kineticEnergy));
+
+    // Reset the remnant counter
+    theEventInfo.nRemnants = 0;
+    theEventInfo.history.clear();
+    
+    // Decay eta and omega
+        for(ParticleIter i=outgoingParticles.begin(), e=outgoingParticles.end(); i!=e; ++i) {
+          if( (*i)->isEta() || (*i)->isOmega() ) {
+            INCL_DEBUG("Decay outgoing eta/omega particle:" << '\n'
+                       << (*i)->print() << '\n');
+            const ThreeVector beta = -(*i)->boostVector();
+            const G4double pionResonanceMass = (*i)->getMass();
+            
+            // Set the pionResonance momentum to zero and sample the decay in the CM frame.
+            // This makes life simpler if we are using real particle masses.
+            (*i)->setMomentum(ThreeVector());
+            (*i)->setEnergy((*i)->getMass());
+            
+            // Use a DecayAvatar
+            IAvatar *decay = new DecayAvatar((*i), 0.0, NULL);
+            FinalState *fs = decay->getFinalState();
+            
+            Particle * const theModifiedParticle = fs->getModifiedParticles().front();
+            ParticleList const &created = fs->getCreatedParticles();
+            Particle * const theCreatedParticle1 = created.front();
+                            
+            if (created.size() == 1) {
+                
+                // Adjust the decay momentum if we are using the real masses
+                const G4double decayMomentum = KinematicsUtils::momentumInCM(pionResonanceMass,theModifiedParticle->getTableMass(),theCreatedParticle1->getTableMass());
+                ThreeVector newMomentum = theCreatedParticle1->getMomentum();
+                newMomentum *= decayMomentum / newMomentum.mag();
+                
+                theCreatedParticle1->setTableMass();
+                theCreatedParticle1->setMomentum(newMomentum);
+                theCreatedParticle1->adjustEnergyFromMomentum();
+                theCreatedParticle1->setEmissionTime((*i)->getEmissionTime());
+                theCreatedParticle1->boost(beta);
+                theCreatedParticle1->setBiasCollisionVector(theModifiedParticle->getBiasCollisionVector());
+                
+                theModifiedParticle->setTableMass();
+                theModifiedParticle->setMomentum(-newMomentum);
+                theModifiedParticle->adjustEnergyFromMomentum();
+                theModifiedParticle->boost(beta);
+                
+                theCreatedParticle1->boost(-dnbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiNeutron)));        
+                theModifiedParticle->boost(-dnbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiNeutron)));        
+                
+                outgoingParticles2.push_back(theCreatedParticle1);
+                outgoingParticles2.push_back(theModifiedParticle);
+            }
+            else if (created.size() == 2) {
+                Particle * const theCreatedParticle2 = created.back();
+                
+                theCreatedParticle1->boost(beta);
+                theCreatedParticle1->setBiasCollisionVector(theModifiedParticle->getBiasCollisionVector());
+                theCreatedParticle1->setEmissionTime((*i)->getEmissionTime());
+                theCreatedParticle2->boost(beta);
+                theCreatedParticle2->setBiasCollisionVector(theModifiedParticle->getBiasCollisionVector());
+                theCreatedParticle2->setEmissionTime((*i)->getEmissionTime());
+                theModifiedParticle->boost(beta);
+                
+                theCreatedParticle1->boost(-dnbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiNeutron)));                        
+                theCreatedParticle2->boost(-dnbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiNeutron)));        
+                theModifiedParticle->boost(-dnbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiNeutron)));        
+                
+                outgoingParticles2.push_back(theCreatedParticle1);
+                outgoingParticles2.push_back(theCreatedParticle2);
+                outgoingParticles2.push_back(theModifiedParticle);
+            }
+            else {
+                INCL_ERROR("Wrong number (< 2) of created particles during the decay of a pion resonance");
+            }
+            delete fs;
+            delete decay;
+         }
+         else {
+            (*i)->boost(-dnbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiNeutron))); 
+
+            outgoingParticles2.push_back(*i);
+         }
+      }// End of Decay eta and omega
+
+
+    for(ParticleIter i=outgoingParticles2.begin(), e=outgoingParticles2.end(); i!=e; ++i ) {
+      theEventInfo.A[theEventInfo.nParticles] = (Short_t)(*i)->getA();
+      theEventInfo.Z[theEventInfo.nParticles] = (Short_t)(*i)->getZ();
+      theEventInfo.S[theEventInfo.nParticles] = (Short_t)(*i)->getS();
+      theEventInfo.EKin[theEventInfo.nParticles] = (*i)->getKineticEnergy();
+      ThreeVector mom = (*i)->getMomentum();
+      theEventInfo.px[theEventInfo.nParticles] = mom.getX();
+      theEventInfo.py[theEventInfo.nParticles] = mom.getY();
+      theEventInfo.pz[theEventInfo.nParticles] = mom.getZ();
+      theEventInfo.theta[theEventInfo.nParticles] = Math::toDegrees(mom.theta());
+      theEventInfo.phi[theEventInfo.nParticles] = Math::toDegrees(mom.phi());
+      theEventInfo.origin[theEventInfo.nParticles] = -1;
+#ifdef INCLXX_IN_GEANT4_MODE
+      theEventInfo.parentResonancePDGCode[theEventInfo.nParticles] = (*i)->getParentResonancePDGCode();
+      theEventInfo.parentResonanceID[theEventInfo.nParticles] = (*i)->getParentResonanceID();
+#endif
+      theEventInfo.history.push_back("");
+      ParticleSpecies pt((*i)->getType());
+      theEventInfo.PDGCode[theEventInfo.nParticles] = pt.getPDGCode();
+      theEventInfo.nParticles++;
+    }
+
+    for(ParticleIter i=H2Particles.begin(), e=H2Particles.end(); i!=e; ++i ) {
+      (*i)->boost(-dnbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(antiNeutron))); 
+      theEventInfo.A[theEventInfo.nParticles] = (Short_t)(*i)->getA();
+      theEventInfo.Z[theEventInfo.nParticles] = (Short_t)(*i)->getZ();
+      theEventInfo.S[theEventInfo.nParticles] = (Short_t)(*i)->getS();
+      theEventInfo.EKin[theEventInfo.nParticles] = (*i)->getKineticEnergy();
+      ThreeVector mom = (*i)->getMomentum();
+      theEventInfo.px[theEventInfo.nParticles] = mom.getX();
+      theEventInfo.py[theEventInfo.nParticles] = mom.getY();
+      theEventInfo.pz[theEventInfo.nParticles] = mom.getZ();
+      theEventInfo.theta[theEventInfo.nParticles] = Math::toDegrees(mom.theta());
+      theEventInfo.phi[theEventInfo.nParticles] = Math::toDegrees(mom.phi());
+      theEventInfo.origin[theEventInfo.nParticles] = -1;
+#ifdef INCLXX_IN_GEANT4_MODE
+      theEventInfo.parentResonancePDGCode[theEventInfo.nParticles] = (*i)->getParentResonancePDGCode();
+      theEventInfo.parentResonanceID[theEventInfo.nParticles] = (*i)->getParentResonanceID();
+#endif
+      theEventInfo.history.push_back("");
+      ParticleSpecies pt((*i)->getType());
+      theEventInfo.PDGCode[theEventInfo.nParticles] = pt.getPDGCode();
+      theEventInfo.nParticles++;
+    }
+    theEventInfo.nCascadeParticles = theEventInfo.nParticles;
+  }
+
+  void INCL::preCascade_dbarH1(ParticleSpecies const &projectileSpecies, const G4double kineticEnergy) {
+    // Reset theEventInfo
+    theEventInfo.reset();
+
+    EventInfo::eventNumber++;
+
+    // Fill in the event information
+    theEventInfo.projectileType = projectileSpecies.theType;
+    theEventInfo.Ap = -2;
+    theEventInfo.Zp = -1;
+    theEventInfo.Sp = 0;
+    theEventInfo.Ep = kineticEnergy;
+    theEventInfo.St = 0;
+    theEventInfo.At = 1;
+    theEventInfo.Zt = 1;
+  }
+
+
+
+  void INCL::postCascade_dbarH1(const G4double kineticEnergy, ParticleList const &outgoingParticles, ParticleList const &H2Particles) {
+    theEventInfo.nParticles = 0;
+    ParticleList outgoingParticles2;
+    ThreeVector pdbar(0.,0.,kineticEnergy*std::sqrt(1+2*G4INCL::ParticleTable::getRealMass(2,1,0)/kineticEnergy));
+
+    // Reset the remnant counter
+    theEventInfo.nRemnants = 0;
+    theEventInfo.history.clear();
+    
+    // Decay eta and omega
+        for(ParticleIter i=outgoingParticles.begin(), e=outgoingParticles.end(); i!=e; ++i) {
+          if( (*i)->isEta() || (*i)->isOmega() ) {
+            INCL_DEBUG("Decay outgoing eta/omega particle:" << '\n'
+                       << (*i)->print() << '\n');
+            const ThreeVector beta = -(*i)->boostVector();
+            const G4double pionResonanceMass = (*i)->getMass();
+            
+            // Set the pionResonance momentum to zero and sample the decay in the CM frame.
+            // This makes life simpler if we are using real particle masses.
+            (*i)->setMomentum(ThreeVector());
+            (*i)->setEnergy((*i)->getMass());
+            
+            // Use a DecayAvatar
+            IAvatar *decay = new DecayAvatar((*i), 0.0, NULL);
+            FinalState *fs = decay->getFinalState();
+            
+            Particle * const theModifiedParticle = fs->getModifiedParticles().front();
+            ParticleList const &created = fs->getCreatedParticles();
+            Particle * const theCreatedParticle1 = created.front();
+                            
+            if (created.size() == 1) {
+                
+                // Adjust the decay momentum if we are using the real masses
+                const G4double decayMomentum = KinematicsUtils::momentumInCM(pionResonanceMass,theModifiedParticle->getTableMass(),theCreatedParticle1->getTableMass());
+                ThreeVector newMomentum = theCreatedParticle1->getMomentum();
+                newMomentum *= decayMomentum / newMomentum.mag();
+                
+                theCreatedParticle1->setTableMass();
+                theCreatedParticle1->setMomentum(newMomentum);
+                theCreatedParticle1->adjustEnergyFromMomentum();
+                theCreatedParticle1->setEmissionTime((*i)->getEmissionTime());
+                theCreatedParticle1->boost(beta);
+                theCreatedParticle1->setBiasCollisionVector(theModifiedParticle->getBiasCollisionVector());
+                
+                theModifiedParticle->setTableMass();
+                theModifiedParticle->setMomentum(-newMomentum);
+                theModifiedParticle->adjustEnergyFromMomentum();
+                theModifiedParticle->boost(beta);
+                
+                theCreatedParticle1->boost(-pdbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(2,1,0)));        
+                theModifiedParticle->boost(-pdbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(2,1,0)));        
+                
+                outgoingParticles2.push_back(theCreatedParticle1);
+                outgoingParticles2.push_back(theModifiedParticle);
+            }
+            else if (created.size() == 2) {
+                Particle * const theCreatedParticle2 = created.back();
+                
+                theCreatedParticle1->boost(beta);
+                theCreatedParticle1->setBiasCollisionVector(theModifiedParticle->getBiasCollisionVector());
+                theCreatedParticle1->setEmissionTime((*i)->getEmissionTime());
+                theCreatedParticle2->boost(beta);
+                theCreatedParticle2->setBiasCollisionVector(theModifiedParticle->getBiasCollisionVector());
+                theCreatedParticle2->setEmissionTime((*i)->getEmissionTime());
+                theModifiedParticle->boost(beta);
+                
+                theCreatedParticle1->boost(-pdbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(2,1,0)));        
+                theCreatedParticle2->boost(-pdbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(2,1,0)));        
+                theModifiedParticle->boost(-pdbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(2,1,0)));        
+     
+                outgoingParticles2.push_back(theCreatedParticle1);
+                outgoingParticles2.push_back(theCreatedParticle2);
+                outgoingParticles2.push_back(theModifiedParticle);
+            }
+            else {
+                INCL_ERROR("Wrong number (< 2) of created particles during the decay of a pion resonance");
+            }
+            delete fs;
+            delete decay;
+         }
+         else {
+            (*i)->boost(-pdbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(2,1,0))); 
+
+            outgoingParticles2.push_back(*i);
+         }
+      }// End of Decay eta and omega
+
+
+    for(ParticleIter i=outgoingParticles2.begin(), e=outgoingParticles2.end(); i!=e; ++i ) {
+      theEventInfo.A[theEventInfo.nParticles] = (Short_t)(*i)->getA();
+      theEventInfo.Z[theEventInfo.nParticles] = (Short_t)(*i)->getZ();
+      theEventInfo.S[theEventInfo.nParticles] = (Short_t)(*i)->getS();
+      theEventInfo.EKin[theEventInfo.nParticles] = (*i)->getKineticEnergy();
+      ThreeVector mom = (*i)->getMomentum();
+      theEventInfo.px[theEventInfo.nParticles] = mom.getX();
+      theEventInfo.py[theEventInfo.nParticles] = mom.getY();
+      theEventInfo.pz[theEventInfo.nParticles] = mom.getZ();
+      theEventInfo.theta[theEventInfo.nParticles] = Math::toDegrees(mom.theta());
+      theEventInfo.phi[theEventInfo.nParticles] = Math::toDegrees(mom.phi());
+      theEventInfo.origin[theEventInfo.nParticles] = -1;
+#ifdef INCLXX_IN_GEANT4_MODE
+      theEventInfo.parentResonancePDGCode[theEventInfo.nParticles] = (*i)->getParentResonancePDGCode();
+      theEventInfo.parentResonanceID[theEventInfo.nParticles] = (*i)->getParentResonanceID();
+#endif
+      theEventInfo.history.push_back("");
+      ParticleSpecies pt((*i)->getType());
+      theEventInfo.PDGCode[theEventInfo.nParticles] = pt.getPDGCode();
+      theEventInfo.nParticles++;
+    }
+
+    for(ParticleIter i=H2Particles.begin(), e=H2Particles.end(); i!=e; ++i ) {
+      (*i)->boost(-pdbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(2,1,0))); 
+      theEventInfo.A[theEventInfo.nParticles] = (Short_t)(*i)->getA();
+      theEventInfo.Z[theEventInfo.nParticles] = (Short_t)(*i)->getZ();
+      theEventInfo.S[theEventInfo.nParticles] = (Short_t)(*i)->getS();
+      theEventInfo.EKin[theEventInfo.nParticles] = (*i)->getKineticEnergy();
+      ThreeVector mom = (*i)->getMomentum();
+      theEventInfo.px[theEventInfo.nParticles] = mom.getX();
+      theEventInfo.py[theEventInfo.nParticles] = mom.getY();
+      theEventInfo.pz[theEventInfo.nParticles] = mom.getZ();
+      theEventInfo.theta[theEventInfo.nParticles] = Math::toDegrees(mom.theta());
+      theEventInfo.phi[theEventInfo.nParticles] = Math::toDegrees(mom.phi());
+      theEventInfo.origin[theEventInfo.nParticles] = -1;
+#ifdef INCLXX_IN_GEANT4_MODE
+      theEventInfo.parentResonancePDGCode[theEventInfo.nParticles] = (*i)->getParentResonancePDGCode();
+      theEventInfo.parentResonanceID[theEventInfo.nParticles] = (*i)->getParentResonanceID();
+#endif
+      theEventInfo.history.push_back("");
+      ParticleSpecies pt((*i)->getType());
+      theEventInfo.PDGCode[theEventInfo.nParticles] = pt.getPDGCode();
+      theEventInfo.nParticles++;
+    }
+    theEventInfo.nCascadeParticles = theEventInfo.nParticles;
+  }
+
+
+
+
+  void INCL::preCascade_dbarH2(ParticleSpecies const &projectileSpecies, const G4double kineticEnergy) {
+    // Reset theEventInfo
+    theEventInfo.reset();
+
+    EventInfo::eventNumber++;
+
+    // Fill in the event information
+    theEventInfo.projectileType = projectileSpecies.theType;
+    theEventInfo.Ap = -2;
+    theEventInfo.Zp = -1;
+    theEventInfo.Sp = 0;
+    theEventInfo.Ep = kineticEnergy;
+    theEventInfo.St = 0;
+    theEventInfo.At = 2;
+    theEventInfo.Zt = 1;
+  }
+
+
+  void INCL::postCascade_dbarH2(const G4double kineticEnergy, ParticleList const &outgoingParticles) {
+    theEventInfo.nParticles = 0;
+    ParticleList outgoingParticles2;
+    ThreeVector ddbar(0.,0.,kineticEnergy*std::sqrt(1+2*G4INCL::ParticleTable::getRealMass(2,1,0)/kineticEnergy));
+
+    // Reset the remnant counter
+    theEventInfo.nRemnants = 0;
+    theEventInfo.history.clear();
+    
+    // Decay eta and omega
+        for(ParticleIter i=outgoingParticles.begin(), e=outgoingParticles.end(); i!=e; ++i) {
+          if( (*i)->isEta() || (*i)->isOmega() ) {
+            INCL_DEBUG("Decay outgoing eta/omega particle:" << '\n'
+                       << (*i)->print() << '\n');
+            const ThreeVector beta = -(*i)->boostVector();
+            const G4double pionResonanceMass = (*i)->getMass();
+            
+            // Set the pionResonance momentum to zero and sample the decay in the CM frame.
+            // This makes life simpler if we are using real particle masses.
+            (*i)->setMomentum(ThreeVector());
+            (*i)->setEnergy((*i)->getMass());
+            
+            // Use a DecayAvatar
+            IAvatar *decay = new DecayAvatar((*i), 0.0, NULL);
+            FinalState *fs = decay->getFinalState();
+            
+            Particle * const theModifiedParticle = fs->getModifiedParticles().front();
+            ParticleList const &created = fs->getCreatedParticles();
+            Particle * const theCreatedParticle1 = created.front();
+                            
+            if (created.size() == 1) {
+                
+                // Adjust the decay momentum if we are using the real masses
+                const G4double decayMomentum = KinematicsUtils::momentumInCM(pionResonanceMass,theModifiedParticle->getTableMass(),theCreatedParticle1->getTableMass());
+                ThreeVector newMomentum = theCreatedParticle1->getMomentum();
+                newMomentum *= decayMomentum / newMomentum.mag();
+                
+                theCreatedParticle1->setTableMass();
+                theCreatedParticle1->setMomentum(newMomentum);
+                theCreatedParticle1->adjustEnergyFromMomentum();
+                theCreatedParticle1->setEmissionTime((*i)->getEmissionTime());
+                theCreatedParticle1->boost(beta);
+                theCreatedParticle1->setBiasCollisionVector(theModifiedParticle->getBiasCollisionVector());
+                
+                theModifiedParticle->setTableMass();
+                theModifiedParticle->setMomentum(-newMomentum);
+                theModifiedParticle->adjustEnergyFromMomentum();
+                theModifiedParticle->boost(beta);
+
+                theCreatedParticle1->boost(-ddbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(2,1,0)));        
+                theModifiedParticle->boost(-ddbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(2,1,0)));        
+                
+                outgoingParticles2.push_back(theCreatedParticle1);
+                outgoingParticles2.push_back(theModifiedParticle);
+            }
+            else if (created.size() == 2) {
+                Particle * const theCreatedParticle2 = created.back();
+                
+                theCreatedParticle1->boost(beta);
+                theCreatedParticle1->setBiasCollisionVector(theModifiedParticle->getBiasCollisionVector());
+                theCreatedParticle1->setEmissionTime((*i)->getEmissionTime());
+                theCreatedParticle2->boost(beta);
+                theCreatedParticle2->setBiasCollisionVector(theModifiedParticle->getBiasCollisionVector());
+                theCreatedParticle2->setEmissionTime((*i)->getEmissionTime());
+                theModifiedParticle->boost(beta);
+
+                theCreatedParticle1->boost(-ddbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(2,1,0)));        
+                theCreatedParticle2->boost(-ddbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(2,1,0)));        
+                theModifiedParticle->boost(-ddbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(2,1,0)));        
+                
+                outgoingParticles2.push_back(theCreatedParticle1);
+                outgoingParticles2.push_back(theCreatedParticle2);
+                outgoingParticles2.push_back(theModifiedParticle);
+            }
+            else {
+                INCL_ERROR("Wrong number (< 2) of created particles during the decay of a pion resonance");
+            }
+            delete fs;
+            delete decay;
+         }
+         else {
+            (*i)->boost(-ddbar/(kineticEnergy+G4INCL::ParticleTable::getRealMass(2,1,0))); 
+
+            outgoingParticles2.push_back(*i);
+         }
+      }// End of Decay eta and omega
+
+    for(ParticleIter i=outgoingParticles2.begin(), e=outgoingParticles2.end(); i!=e; ++i ) {
+      theEventInfo.A[theEventInfo.nParticles] = (Short_t)(*i)->getA();
+      theEventInfo.Z[theEventInfo.nParticles] = (Short_t)(*i)->getZ();
+      theEventInfo.S[theEventInfo.nParticles] = (Short_t)(*i)->getS();
+      theEventInfo.EKin[theEventInfo.nParticles] = (*i)->getKineticEnergy();
+      ThreeVector mom = (*i)->getMomentum();
+      theEventInfo.px[theEventInfo.nParticles] = mom.getX();
+      theEventInfo.py[theEventInfo.nParticles] = mom.getY();
+      theEventInfo.pz[theEventInfo.nParticles] = mom.getZ();
+      theEventInfo.theta[theEventInfo.nParticles] = Math::toDegrees(mom.theta());
+      theEventInfo.phi[theEventInfo.nParticles] = Math::toDegrees(mom.phi());
+      theEventInfo.origin[theEventInfo.nParticles] = -1;
+#ifdef INCLXX_IN_GEANT4_MODE
+      theEventInfo.parentResonancePDGCode[theEventInfo.nParticles] = (*i)->getParentResonancePDGCode();
+      theEventInfo.parentResonanceID[theEventInfo.nParticles] = (*i)->getParentResonanceID();
+#endif
+      theEventInfo.history.push_back("");
+      ParticleSpecies pt((*i)->getType());
+      theEventInfo.PDGCode[theEventInfo.nParticles] = pt.getPDGCode();
+      theEventInfo.nParticles++;
+    }
+    theEventInfo.nCascadeParticles = theEventInfo.nParticles;
+  }
+
 
 }

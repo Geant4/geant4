@@ -169,49 +169,64 @@ LXeDetectorMessenger::~LXeDetectorMessenger()
 
 void LXeDetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fDimensionsCmd) {
+  if (command == fDimensionsCmd)
+  {
     fLXeDetector->SetDimensions(fDimensionsCmd->GetNew3VectorValue(newValue));
   }
-  else if (command == fHousingThicknessCmd) {
+  else if (command == fHousingThicknessCmd)
+  {
     fLXeDetector->SetHousingThickness(fHousingThicknessCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fPmtRadiusCmd) {
+  else if (command == fPmtRadiusCmd)
+  {
     fLXeDetector->SetPMTRadius(fPmtRadiusCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fNxCmd) {
+  else if (command == fNxCmd)
+  {
     fLXeDetector->SetNX(fNxCmd->GetNewIntValue(newValue));
   }
-  else if (command == fNyCmd) {
+  else if (command == fNyCmd)
+  {
     fLXeDetector->SetNY(fNyCmd->GetNewIntValue(newValue));
   }
-  else if (command == fNzCmd) {
+  else if (command == fNzCmd)
+  {
     fLXeDetector->SetNZ(fNzCmd->GetNewIntValue(newValue));
   }
-  else if (command == fSphereCmd) {
+  else if (command == fSphereCmd)
+  {
     fLXeDetector->SetSphereOn(fSphereCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fReflectivityCmd) {
+  else if (command == fReflectivityCmd)
+  {
     fLXeDetector->SetHousingReflectivity(fReflectivityCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fWlsCmd) {
+  else if (command == fWlsCmd)
+  {
     fLXeDetector->SetWLSSlabOn(fWlsCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fLxeCmd) {
+  else if (command == fLxeCmd)
+  {
     fLXeDetector->SetMainVolumeOn(fLxeCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fNFibersCmd) {
+  else if (command == fNFibersCmd)
+  {
     fLXeDetector->SetNFibers(fNFibersCmd->GetNewIntValue(newValue));
   }
-  else if (command == fMainScintYield) {
+  else if (command == fMainScintYield)
+  {
     fLXeDetector->SetMainScintYield(fMainScintYield->GetNewDoubleValue(newValue));
   }
-  else if (command == fWLSScintYield) {
+  else if (command == fWLSScintYield)
+  {
     fLXeDetector->SetWLSScintYield(fWLSScintYield->GetNewDoubleValue(newValue));
   }
-  else if (command == fSaveThresholdCmd) {
+  else if (command == fSaveThresholdCmd)
+  {
     fLXeDetector->SetSaveThreshold(fSaveThresholdCmd->GetNewIntValue(newValue));
   }
-  else if (command == fDefaultsCmd) {
+  else if (command == fDefaultsCmd)
+  {
     fLXeDetector->SetDefaults();
     G4RunManager::GetRunManager()->ReinitializeGeometry();
   }

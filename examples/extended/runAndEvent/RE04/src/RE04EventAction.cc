@@ -67,7 +67,8 @@ void RE04EventAction::EndOfEventAction(const G4Event* evt)
   if (trajectoryContainer) n_trajectories = trajectoryContainer->entries();
   // extract the trajectories and print them out
   G4cout << G4endl;
-  for (G4int i = 0; i < n_trajectories; i++) {
+  for (G4int i = 0; i < n_trajectories; i++)
+  {
     RE04Trajectory* trj = (RE04Trajectory*)((*(evt->GetTrajectoryContainer()))[i]);
     trj->ShowTrajectory();
   }

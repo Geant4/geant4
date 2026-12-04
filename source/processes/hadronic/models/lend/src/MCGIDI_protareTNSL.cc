@@ -277,13 +277,13 @@ LUPI_HOST_DEVICE double ProtareTNSL::crossSection( URR_protareInfos const &a_URR
  ***********************************************************************************************************/
 
 LUPI_HOST_DEVICE void ProtareTNSL::crossSectionVector( double a_temperature, double a_userFactor, std::size_t a_numberAllocated, 
-                double *a_crossSectionVector ) const {
+                double *a_crossSectionVector, bool a_sampling ) const {
 
     if( a_temperature <= m_TNSL_maximumTemperature ) {
-        m_TNSL->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
-        m_protareWithoutElastic->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector ); }
+        m_TNSL->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
+        m_protareWithoutElastic->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling ); }
     else {
-        m_protareWithElastic->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+        m_protareWithElastic->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
     }
 }
 
@@ -297,13 +297,13 @@ LUPI_HOST_DEVICE void ProtareTNSL::crossSectionVector( double a_temperature, dou
  ***********************************************************************************************************/
 
 LUPI_HOST_DEVICE void ProtareTNSL::crossSectionVector( double a_temperature, double a_userFactor, std::size_t a_numberAllocated, 
-                float *a_crossSectionVector ) const {
+                float *a_crossSectionVector, bool a_sampling ) const {
 
     if( a_temperature <= m_TNSL_maximumTemperature ) {
-        m_TNSL->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
-        m_protareWithoutElastic->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector ); }
+        m_TNSL->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
+        m_protareWithoutElastic->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling ); }
     else {
-        m_protareWithElastic->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+        m_protareWithElastic->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
     }
 }
 

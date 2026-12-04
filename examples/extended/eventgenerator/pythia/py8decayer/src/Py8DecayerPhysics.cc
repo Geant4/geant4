@@ -80,15 +80,18 @@ void Py8DecayerPhysics::ConstructProcess()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
 
     // remove native/existing decay table for
     // a)tau's
     // b) B+/-
     // so that G4Decay will use the external decayer
-    if (std::abs(particle->GetPDGEncoding()) == 15 || std::abs(particle->GetPDGEncoding()) == 521) {
-      if (particle->GetDecayTable()) {
+    if (std::abs(particle->GetPDGEncoding()) == 15 || std::abs(particle->GetPDGEncoding()) == 521)
+    {
+      if (particle->GetDecayTable())
+      {
         delete particle->GetDecayTable();
         particle->SetDecayTable(nullptr);
         /*
@@ -107,9 +110,11 @@ void Py8DecayerPhysics::ConstructProcess()
     {
       G4ProcessManager* pmanager = particle->GetProcessManager();
       G4ProcessVector* processVector = pmanager->GetProcessList();
-      for (size_t i = 0; i < processVector->length(); ++i) {
+      for (size_t i = 0; i < processVector->length(); ++i)
+      {
         G4Decay* decay = dynamic_cast<G4Decay*>((*processVector)[i]);
-        if (decay) {
+        if (decay)
+        {
           decay->SetExtDecayer(extDecayer);
           setOnce = false;
         }

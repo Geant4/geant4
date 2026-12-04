@@ -61,7 +61,8 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fSetMethodCmd) {
+  if (command == fSetMethodCmd)
+  {
     DetectorConstruction::EMethod method;
     if (newValue == "WithDirectMatrix")
       method = DetectorConstruction::kWithDirectMatrix;

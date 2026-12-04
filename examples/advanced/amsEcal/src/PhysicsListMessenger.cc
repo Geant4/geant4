@@ -30,25 +30,25 @@
 #include "PhysicsListMessenger.hh"
 
 #include "PhysicsList.hh"
-#include "G4UIdirectory.hh"
+
 #include "G4UIcmdWithAString.hh"
+#include "G4UIdirectory.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PhysicsListMessenger::PhysicsListMessenger(PhysicsList* pPhys)
-:pPhysicsList(pPhys)
+PhysicsListMessenger::PhysicsListMessenger(PhysicsList* pPhys) : pPhysicsList(pPhys)
 {
   amsDir = new G4UIdirectory("/ams/");
   amsDir->SetGuidance("UI commands specific to this example");
-  	
+
   physDir = new G4UIdirectory("/ams/phys/");
   physDir->SetGuidance("physics list commands");
 
-  pListCmd = new G4UIcmdWithAString("/ams/phys/addPhysics",this);  
+  pListCmd = new G4UIcmdWithAString("/ams/phys/addPhysics", this);
   pListCmd->SetGuidance("Add modula physics list.");
-  pListCmd->SetParameterName("PList",false);
+  pListCmd->SetParameterName("PList", false);
   pListCmd->AvailableForStates(G4State_PreInit);
-  pListCmd->SetToBeBroadcasted(false);    
+  pListCmd->SetToBeBroadcasted(false);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -57,15 +57,17 @@ PhysicsListMessenger::~PhysicsListMessenger()
 {
   delete pListCmd;
   delete physDir;
-  delete amsDir;      
+  delete amsDir;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
-{       
-  if( command == pListCmd )
-   { pPhysicsList->AddPhysicsList(newValue);}
+{
+  if (command == pListCmd)
+  {
+    pPhysicsList->AddPhysicsList(newValue);
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

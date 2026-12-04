@@ -43,10 +43,12 @@ PlacementVolumeInfo::PlacementVolumeInfo(OctreeNode* octree, OctreeNode* histone
 int64_t PlacementVolumeInfo::GetPairsOnChain(G4int idx) const
 {
   int64_t val = 0;
-  if (fBasePairsInChain.find(idx) == fBasePairsInChain.end()) {
+  if (fBasePairsInChain.find(idx) == fBasePairsInChain.end())
+  {
     val = 0;
   }
-  else {
+  else
+  {
     val = fBasePairsInChain.at(idx);
   }
   return val;
@@ -57,7 +59,8 @@ int64_t PlacementVolumeInfo::GetPairsOnChain(G4int idx) const
 int64_t PlacementVolumeInfo::GetTotalBasePairs() const
 {
   int64_t count = 0;
-  for (auto it : fBasePairsInChain) {
+  for (auto it : fBasePairsInChain)
+  {
     count += it.second;
   }
   return count;

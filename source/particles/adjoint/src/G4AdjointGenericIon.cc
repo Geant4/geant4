@@ -57,12 +57,12 @@ G4AdjointGenericIon* G4AdjointGenericIon::Definition()
     // clang-format off
    anInstance = new G4AdjointIons(
                  name,   0.9382723*GeV,       0.0*MeV,       -eplus,
-                    1,              +1,             0,          
-                    1,              +1,             0,             
+                    1,              +1,             0,
+                    1,              +1,             0,
 	    "adjoint_nucleus",               0,            +1,           0,
 		 true,            -1.0,          nullptr,
 		 false,      "adjoint_generic",             0,
-		 0.0 
+		 0.0
               );
     // clang-format on
   }

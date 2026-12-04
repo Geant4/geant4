@@ -26,11 +26,12 @@
 /// \file RunAction.hh
 /// \brief Definition of the RunAction class
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
+
 #include <memory>
 
 class Run;
@@ -40,16 +41,18 @@ class HistoManager;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class RunAction final : public G4UserRunAction {
-public:
-  RunAction();
-  ~RunAction() override;
-  void BeginOfRunAction(const G4Run *) override;
-  void EndOfRunAction(const G4Run *) override;
-  G4Run *GenerateRun() override;
-private:
-  Run *fpRun = nullptr;
-  std::unique_ptr<HistoManager> fpHistoManager;
+class RunAction final : public G4UserRunAction
+{
+  public:
+    RunAction();
+    ~RunAction() override;
+    void BeginOfRunAction(const G4Run*) override;
+    void EndOfRunAction(const G4Run*) override;
+    G4Run* GenerateRun() override;
+
+  private:
+    Run* fpRun = nullptr;
+    std::unique_ptr<HistoManager> fpHistoManager;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

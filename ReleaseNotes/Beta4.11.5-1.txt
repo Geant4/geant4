@@ -20,7 +20,7 @@
     store.
   o Optimised computation of mass ratio for ions in G4VEnergyLossProcess.
   o Updated G4UrbanMscModel with final optimisation of the step limit
-    algorithm, used in EM physics option3.    
+    algorithm, used in EM physics option3.
   o Added G4MesoscopicMoleculeCounter and added hooks for
     G4MoleculeCounterManager into G4DNAEventScheduler to record snapshots.
   o Added a new material "G4_BlackBody" in G4NistMaterialBuilder, needed for
@@ -60,7 +60,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Tested platforms:
     + Linux, gcc-16.1.0.
@@ -355,7 +355,7 @@ List of features and fixes included in this Beta release since 11.4.p02:
         on energy.
       o G4LossTableBuilder: in order to avoid data race in backward propagator,
         added extra logical parameter to public methods; should not affect any
-        existing application. 
+        existing application.
       o G4EmDataRegistry, G4VMultipleScattering: added new methods for use in
         parallel initialisation of EM physics.
       o G4VEnergyLossProcess: optimised computation of mass ratio for ions.
@@ -608,4 +608,3 @@ List of features and fixes included in this Beta release since 11.4.p02:
       o Updated macro files to draw various scoring meshes and probes.
 
  ----------------------------------------------------------------------------
- 

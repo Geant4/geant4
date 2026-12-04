@@ -133,6 +133,9 @@ class G4ChordFinderDelegate
     G4double fFractionNextEstimate = 0.98;
     G4double fLastStepEstimate_Unconstrained = DBL_MAX;
 
+    // These counters overlap G4FieldPropagationStats, but remain active for
+    // the public GetNo*() accessors and StreamInfo(). They can be removed only
+    // together with those legacy interfaces.
     G4int fTotalNoTrials = 0;
     G4int fNoCalls = 0;
     G4int fmaxTrials = 0;

@@ -80,7 +80,8 @@ void RunAction::BookHisto()
 
   // Create all histograms as inactivated
   // as we have not yet set nbins, vmin, vmax
-  for (G4int k = 0; k < kMaxHisto; k++) {
+  for (G4int k = 0; k < kMaxHisto; k++)
+  {
     G4int ih = analysisManager->CreateH1(id[k], title[k], nbins, vmin, vmax);
     analysisManager->SetH1Activation(ih, false);
   }
@@ -93,14 +94,16 @@ void RunAction::BeginOfRunAction(const G4Run* aRun)
   G4cout << "### Run " << aRun->GetRunID() << " start." << G4endl;
 
   // save Rndm status
-  if (fRndmFreq > 0) {
+  if (fRndmFreq > 0)
+  {
     CLHEP::HepRandom::showEngineStatus();
     CLHEP::HepRandom::saveEngineStatus("beginOfRun.rndm");
   }
 
   //  histograms
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->OpenFile();
   }
 }
@@ -115,25 +118,32 @@ void RunAction::EndOfRunAction(const G4Run* run)
   G4cout << " End of Run TotNbofEvents = " << nofEvents << G4endl;
 
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->GetH1(1)) {
-    G4cout << " Mean energy deposit in absorber = " << analysisManager->GetH1(1)->mean() / MeV
-           << " +-" << analysisManager->GetH1(1)->rms() / MeV << "  MeV " << G4endl;
+  if (analysisManager->GetH1(1))
+  {
+    G4double unit = analysisManager->GetH1Unit(1);
+    G4cout << " Mean energy deposit in absorber = "
+           << analysisManager->GetH1(1)->mean() * unit / MeV << " +-"
+           << analysisManager->GetH1(1)->rms() * unit / MeV << "  MeV " << G4endl;
   }
-  if (analysisManager->GetH1(2)) {
+  if (analysisManager->GetH1(2))
+  {
     G4cout << " Total number of XTR gammas = " << analysisManager->GetH1(2)->entries() << G4endl;
   }
-  if (analysisManager->GetH1(3)) {
+  if (analysisManager->GetH1(3))
+  {
     G4cout << " Total number of all gammas = " << analysisManager->GetH1(3)->entries() << G4endl;
   }
 
   // save Rndm status
-  if (fRndmFreq == 1) {
+  if (fRndmFreq == 1)
+  {
     CLHEP::HepRandom::showEngineStatus();
     CLHEP::HepRandom::saveEngineStatus("endOfRun.rndm");
   }
 
   // save histograms
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->Write();
     analysisManager->CloseFile();
   }

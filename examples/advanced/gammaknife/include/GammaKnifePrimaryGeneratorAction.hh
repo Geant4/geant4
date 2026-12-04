@@ -24,8 +24,8 @@
 // ********************************************************************
 //
 
-#ifndef GammaKnifePrimaryGeneratorAction_h
-#define GammaKnifePrimaryGeneratorAction_h 1
+#ifndef GAMMAKNIFEPRIMARYGENERATORACTION_H
+#define GAMMAKNIFEPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
@@ -35,17 +35,15 @@ class G4Event;
 
 class GammaKnifePrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-public:
-  GammaKnifePrimaryGeneratorAction();    
-  ~GammaKnifePrimaryGeneratorAction();
-  
-public:
-  void GeneratePrimaries(G4Event*);
+  public:
+    GammaKnifePrimaryGeneratorAction();
+    ~GammaKnifePrimaryGeneratorAction();
 
-private:
-  G4GeneralParticleSource* particleSource;
+  public:
+    void GeneratePrimaries(G4Event*);
+
+  private:
+    G4GeneralParticleSource* particleSource;
 };
 
 #endif
-
-

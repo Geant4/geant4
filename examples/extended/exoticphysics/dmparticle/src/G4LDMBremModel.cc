@@ -108,7 +108,8 @@ G4double G4LDMBremModel::ComputeDMicroscopicCrossSection(G4double tkin, G4double
 
   G4double x = 1.0 - v;
 
-  if (particle->GetPDGSpin() != 0) {
+  if (particle->GetPDGSpin() != 0)
+  {
     x += 0.75 * v * v;
   }
 
@@ -134,7 +135,8 @@ G4double G4LDMBremModel::ComputeCrossSectionPerAtom(const G4ParticleDefinition*,
 
   cross = ComputeMicroscopicCrossSection(kineticEnergy, Z, cut);
 
-  if (tmax < kineticEnergy) {
+  if (tmax < kineticEnergy)
+  {
     cross -= ComputeMicroscopicCrossSection(kineticEnergy, Z, tmax);
   }
   cross *= fEpsilon * fEpsilon;
@@ -175,7 +177,8 @@ void G4LDMBremModel::SampleSecondaries(std::vector<G4DynamicParticle*>* vdp,
   G4double xmin = G4Log(tmin / MeV);
   G4double xmax = G4Log(tmax / tmin);
 
-  do {
+  do
+  {
     lnepksi = xmin + G4UniformRand() * xmax;
     epksi = MeV * G4Exp(lnepksi);
     func2 = epksi * ComputeDMicroscopicCrossSection(kineticEnergy, Z, epksi);

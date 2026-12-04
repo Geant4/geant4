@@ -77,7 +77,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
 
   // get cuts
   GetCuts();
-  if (charge != 0.) {
+  if (charge != 0.)
+  {
     G4cout << "\n  Range cuts: \t gamma " << std::setw(12) << G4BestUnit(fRangeCut[0], "Length")
            << "\t e- " << std::setw(12) << G4BestUnit(fRangeCut[1], "Length");
     G4cout << "\n Energy cuts: \t gamma " << std::setw(12) << G4BestUnit(fEnergyCut[0], "Energy")
@@ -85,15 +86,18 @@ void RunAction::BeginOfRunAction(const G4Run*)
   }
 
   // max energy transfert
-  if (charge != 0.) {
+  if (charge != 0.)
+  {
     G4double Mass_c2 = particle->GetPDGMass();
     G4double moverM = electron_mass_c2 / Mass_c2;
     G4double gamM1 = energy / Mass_c2, gam = gamM1 + 1., gamP1 = gam + 1.;
     G4double Tmax = energy;
-    if (particle == G4Electron::Electron()) {
+    if (particle == G4Electron::Electron())
+    {
       Tmax *= 0.5;
     }
-    else if (particle != G4Positron::Positron()) {
+    else if (particle != G4Positron::Positron())
+    {
       Tmax = (2 * electron_mass_c2 * gamM1 * gamP1) / (1. + 2 * gam * moverM + moverM * moverM);
     }
     G4double range = emCal.GetCSDARange(Tmax, G4Electron::Electron(), material);
@@ -109,11 +113,14 @@ void RunAction::BeginOfRunAction(const G4Run*)
   std::vector<G4String> emName;
   std::vector<G4double> enerCut;
   size_t length = plist->size();
-  for (size_t j = 0; j < length; j++) {
+  for (size_t j = 0; j < length; j++)
+  {
     procName = (*plist)[j]->GetProcessName();
     cut = fEnergyCut[1];
-    if ((procName == "eBrem") || (procName == "muBrems")) cut = fEnergyCut[0];
-    if (((*plist)[j]->GetProcessType() == fElectromagnetic) && (procName != "msc")) {
+    if ((procName == "eBrem") || (procName == "muBrems") || (procName == "hBrems"))
+      cut = fEnergyCut[0];
+    if (((*plist)[j]->GetProcessType() == fElectromagnetic) && (procName != "msc"))
+    {
       emName.push_back(procName);
       enerCut.push_back(cut);
     }
@@ -122,26 +129,30 @@ void RunAction::BeginOfRunAction(const G4Run*)
   // write html documentation, if requested
   char* htmlDocName = std::getenv("G4PhysListName");  // file name
   char* htmlDocDir = std::getenv("G4PhysListDocDir");  // directory
-  if (htmlDocName && htmlDocDir) {
+  if (htmlDocName && htmlDocDir)
+  {
     G4LossTableManager::Instance()->DumpHtml();
   }
 
   // print list of processes
   G4cout << "\n  processes :                ";
-  for (size_t j = 0; j < emName.size(); ++j) {
+  for (size_t j = 0; j < emName.size(); ++j)
+  {
     G4cout << "\t" << std::setw(14) << emName[j] << "\t";
   }
   G4cout << "\t" << std::setw(14) << "total";
 
   // compute cross section per atom (only for single material)
-  if (material->GetNumberOfElements() == 1) {
+  if (material->GetNumberOfElements() == 1)
+  {
     G4double Z = material->GetZ();
     G4double A = material->GetA();
 
     std::vector<G4double> sigma0;
     G4double sig, sigtot = 0.;
 
-    for (size_t j = 0; j < emName.size(); j++) {
+    for (size_t j = 0; j < emName.size(); j++)
+    {
       sig = emCal.ComputeCrossSectionPerAtom(energy, particle, emName[j], Z, A, enerCut[j]);
       sigtot += sig;
       sigma0.push_back(sig);
@@ -149,7 +160,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
     sigma0.push_back(sigtot);
 
     G4cout << "\n \n  cross section per atom   : ";
-    for (size_t j = 0; j < sigma0.size(); ++j) {
+    for (size_t j = 0; j < sigma0.size(); ++j)
+    {
       G4cout << "\t" << std::setw(9) << G4BestUnit(sigma0[j], "Surface");
     }
     G4cout << G4endl;
@@ -161,7 +173,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
   std::vector<G4double> sigma2;
   G4double Sig, SigtotComp = 0., Sigtot = 0.;
 
-  for (size_t j = 0; j < emName.size(); ++j) {
+  for (size_t j = 0; j < emName.size(); ++j)
+  {
     Sig = emCal.ComputeCrossSectionPerVolume(energy, particle, emName[j], material, enerCut[j]);
     SigtotComp += Sig;
     sigma0.push_back(Sig);
@@ -176,16 +189,19 @@ void RunAction::BeginOfRunAction(const G4Run*)
 
   // print cross sections
   G4cout << "\n  compCrossSectionPerVolume: ";
-  for (size_t j = 0; j < sigma0.size(); ++j) {
+  for (size_t j = 0; j < sigma0.size(); ++j)
+  {
     G4cout << "\t" << std::setw(9) << sigma0[j] * cm << " cm^-1\t";
   }
   G4cout << "\n  cross section per volume : ";
-  for (size_t j = 0; j < sigma1.size(); ++j) {
+  for (size_t j = 0; j < sigma1.size(); ++j)
+  {
     G4cout << "\t" << std::setw(9) << sigma1[j] * cm << " cm^-1\t";
   }
 
   G4cout << "\n  cross section per mass   : ";
-  for (size_t j = 0; j < sigma2.size(); ++j) {
+  for (size_t j = 0; j < sigma2.size(); ++j)
+  {
     G4cout << "\t" << std::setw(9) << G4BestUnit(sigma2[j], "Surface/Mass");
   }
 
@@ -194,7 +210,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
   G4double lambda;
 
   G4cout << "\n \n  mean free path           : ";
-  for (size_t j = 0; j < sigma1.size(); ++j) {
+  for (size_t j = 0; j < sigma1.size(); ++j)
+  {
     lambda = DBL_MAX;
     if (sigma1[j] > 0.) lambda = 1 / sigma1[j];
     G4cout << "\t" << std::setw(9) << G4BestUnit(lambda, "Length") << "   ";
@@ -202,14 +219,16 @@ void RunAction::BeginOfRunAction(const G4Run*)
 
   // mean free path (g/cm2)
   G4cout << "\n        (g/cm2)            : ";
-  for (size_t j = 0; j < sigma2.size(); ++j) {
+  for (size_t j = 0; j < sigma2.size(); ++j)
+  {
     lambda = DBL_MAX;
     if (sigma2[j] > 0.) lambda = 1 / sigma2[j];
     G4cout << "\t" << std::setw(9) << G4BestUnit(lambda, "Mass/Surface");
   }
   G4cout << G4endl;
 
-  if (charge == 0.) {
+  if (charge == 0.)
+  {
     G4cout.precision(prec);
     G4cout << "\n-----------------------------------------------------------\n" << G4endl;
     return;
@@ -221,7 +240,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
   G4double dedx, dedxtot = 0.;
   size_t nproc = emName.size();
 
-  for (size_t j = 0; j < nproc; ++j) {
+  for (size_t j = 0; j < nproc; ++j)
+  {
     dedx = emCal.ComputeDEDX(energy, particle, emName[j], material, enerCut[j]);
     dedxtot += dedx;
     dedx1.push_back(dedx);
@@ -232,20 +252,23 @@ void RunAction::BeginOfRunAction(const G4Run*)
 
   // print stopping power
   G4cout << "\n  restricted dE/dx         : ";
-  for (size_t j = 0; j <= nproc; ++j) {
+  for (size_t j = 0; j <= nproc; ++j)
+  {
     G4cout << "\t" << std::setw(9) << G4BestUnit(dedx1[j], "Energy/Length");
   }
   G4cout << G4endl;
 
   G4cout << "\n      (MeV/g/cm2)          : ";
-  for (size_t j = 0; j <= nproc; ++j) {
+  for (size_t j = 0; j <= nproc; ++j)
+  {
     G4cout << "\t" << std::setw(9) << G4BestUnit(dedx2[j], "Energy*Surface/Mass");
   }
   G4cout << G4endl;
 
   dedxtot = 0.;
 
-  for (size_t j = 0; j < nproc; ++j) {
+  for (size_t j = 0; j < nproc; ++j)
+  {
     dedx = emCal.ComputeDEDX(energy, particle, emName[j], material, energy);
     dedxtot += dedx;
     dedx1[j] = dedx;
@@ -256,13 +279,15 @@ void RunAction::BeginOfRunAction(const G4Run*)
 
   // print stopping power
   G4cout << "\n  unrestricted dE/dx       : ";
-  for (size_t j = 0; j <= nproc; ++j) {
+  for (size_t j = 0; j <= nproc; ++j)
+  {
     G4cout << "\t" << std::setw(9) << G4BestUnit(dedx1[j], "Energy/Length");
   }
   G4cout << G4endl;
 
   G4cout << "      (MeV/g/cm2)          : ";
-  for (size_t j = 0; j <= nproc; ++j) {
+  for (size_t j = 0; j <= nproc; ++j)
+  {
     G4cout << "\t" << std::setw(9) << G4BestUnit(dedx2[j], "Energy*Surface/Mass");
   }
   G4cout << G4endl;
@@ -278,7 +303,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
 
   // get range from full dedx
   G4double EmaxTable = G4EmParameters::Instance()->MaxEnergyForCSDARange();
-  if (energy < EmaxTable) {
+  if (energy < EmaxTable)
+  {
     G4double Range1 = emCal.GetCSDARange(energy, particle, material);
     G4double Range2 = Range1 * density;
 
@@ -322,9 +348,11 @@ void RunAction::GetCuts()
   size_t numOfCouples = theCoupleTable->GetTableSize();
   const G4MaterialCutsCouple* couple = 0;
   G4int index = 0;
-  for (size_t i = 0; i < numOfCouples; i++) {
+  for (size_t i = 0; i < numOfCouples; i++)
+  {
     couple = theCoupleTable->GetMaterialCutsCouple(i);
-    if (couple->GetMaterial() == fDetector->GetMaterial()) {
+    if (couple->GetMaterial() == fDetector->GetMaterial())
+    {
       index = i;
       break;
     }
@@ -354,7 +382,8 @@ void RunAction::CriticalEnergy()
   G4double deioni;
   G4double err = 1., errmax = 0.001;
   G4int iter = 0, itermax = 10;
-  while (err > errmax && iter < itermax) {
+  while (err > errmax && iter < itermax)
+  {
     iter++;
     deioni = radl * emCal.ComputeDEDX(ekin, G4Electron::Electron(), "eIoni", material);
     err = std::abs(deioni - ekin) / ekin;
@@ -368,7 +397,8 @@ void RunAction::CriticalEnergy()
   G4double pdgb[2] = {1.24, 0.92};
   G4double EcPdg = 0.;
 
-  if (material->GetNumberOfElements() == 1) {
+  if (material->GetNumberOfElements() == 1)
+  {
     G4int istat = 0;
     if (material->GetState() == kStateGas) istat = 1;
     G4double Zeff = material->GetZ() + pdgb[istat];
@@ -382,7 +412,8 @@ void RunAction::CriticalEnergy()
          << "\t" << std::setw(8) << rMolier1 << " X0 "
          << "= " << std::setw(8) << G4BestUnit(rMolier2, "Length");
 
-  if (material->GetNumberOfElements() == 1) {
+  if (material->GetNumberOfElements() == 1)
+  {
     G4double rMPdg = radl * Es / EcPdg;
     G4cout << "\t (from Pdg formula : " << std::setw(8) << G4BestUnit(rMPdg, "Length") << ")";
   }

@@ -238,7 +238,7 @@ void G4HadronicBuilder::BuildINCLXX(const std::vector<G4int>& partList, G4bool b
     }
 
     auto hadi = new G4HadronInelasticProcess(part->GetParticleName() + "Inelastic", part);
-    if (pdg == -2212 || pdg == -2112)
+    if (pdg == -2212 || pdg == -2112 || pdg == -1000010020)
     {  // pbar and nbar use INCLXX
       hadi->AddDataSet(xsinel);
       hadi->RegisterMe(theModelINCLXX);

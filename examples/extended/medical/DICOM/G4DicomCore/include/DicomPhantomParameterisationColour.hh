@@ -26,8 +26,8 @@
 /// \file DicomPhantomParameterisationColour.hh
 /// \brief Definition of the DicomPhantomParameterisationColour class
 
-#ifndef DicomPhantomParameterisationColour_HH
-#define DicomPhantomParameterisationColour_HH
+#ifndef DICOMPHANTOMPARAMETERISATIONCOLOUR_HH
+#define DICOMPHANTOMPARAMETERISATIONCOLOUR_HH
 
 #include "G4PhantomParameterisation.hh"
 

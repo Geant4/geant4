@@ -29,18 +29,18 @@
 //    21/10/2021 DLa  update to manage the change of material
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef DetectorConstruction_h
-#define DetectorConstruction_h 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
-#include "G4VUserDetectorConstruction.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4LogicalVolume.hh"
 #include "G4Box.hh"
-#include "G4Sphere.hh"
+#include "G4LogicalVolume.hh"
 #include "G4Material.hh"
 #include "G4NistManager.hh"
 #include "G4PVPlacement.hh"
+#include "G4Sphere.hh"
 #include "G4UserLimits.hh"
+#include "G4VPhysicalVolume.hh"
+#include "G4VUserDetectorConstruction.hh"
 #include "G4VisAttributes.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
@@ -50,47 +50,44 @@ class DetectorMessenger;
 
 class DetectorConstruction : public G4VUserDetectorConstruction
 {
-public:
+  public:
+    DetectorConstruction();
 
-  DetectorConstruction();
+    ~DetectorConstruction();
 
-  ~DetectorConstruction();
+    G4VPhysicalVolume* Construct();
 
-  G4VPhysicalVolume* Construct();
+    void SetSize(G4double);
+    void SetMaterial(const G4String&);
 
-  void SetSize     (G4double);              
-  void SetMaterial (const G4String&);
+    inline const G4VPhysicalVolume* GetWorld() const { return fPhysiWorld; };
+    inline G4double GetSize() const { return fBoxSize; };
+    inline const G4Material* GetMaterial() const { return fMaterial; };
 
-  inline const G4VPhysicalVolume* GetWorld() const {return fPhysiWorld;};
-  inline G4double GetSize() const                  {return fBoxSize;};      
-  inline const G4Material* GetMaterial() const     {return fMaterial;};
-    
-  void   PrintParameters();
-  void   DefineMaterials(); 
+    void PrintParameters();
+    void DefineMaterials();
 
-  G4Region* GetTargetRegion()  {return fRegion;}
-                         
-private:
-   
-  G4double           fWorldSizeX;
-  G4double           fWorldSizeY;
-  G4double           fWorldSizeZ;
+    G4Region* GetTargetRegion() { return fRegion; }
 
-  G4VPhysicalVolume* fPhysiWorld;
-  G4LogicalVolume*   fLogicWorld;  
-  G4Box*             fSolidWorld;
+  private:
+    G4double fWorldSizeX;
+    G4double fWorldSizeY;
+    G4double fWorldSizeZ;
 
-  G4Material*        fWorldMaterial;
-  G4LogicalVolume*   flogicTarget;
-  G4Box*             ftargetSolid;
-  
+    G4VPhysicalVolume* fPhysiWorld;
+    G4LogicalVolume* fLogicWorld;
+    G4Box* fSolidWorld;
 
-  G4double           fBoxSize;  
-  G4Material*        fMaterial; 
-  G4Region*          fRegion;
+    G4Material* fWorldMaterial;
+    G4LogicalVolume* flogicTarget;
+    G4Box* ftargetSolid;
 
-  DetectorMessenger* fDetectorMessenger;
+    G4double fBoxSize;
+    G4Material* fMaterial;
+    G4Region* fRegion;
 
-  G4VPhysicalVolume* ConstructDetector();     
+    DetectorMessenger* fDetectorMessenger;
+
+    G4VPhysicalVolume* ConstructDetector();
 };
 #endif

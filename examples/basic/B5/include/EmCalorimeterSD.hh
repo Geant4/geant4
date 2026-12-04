@@ -26,13 +26,12 @@
 /// \file EmCalorimeterSD.hh
 /// \brief Definition of the B5::EmCalorimeterSD class
 
-#ifndef B5EmCalorimeterSD_h
-#define B5EmCalorimeterSD_h 1
-
-#include "G4VSensitiveDetector.hh"
+#ifndef B5EMCALORIMETERSD_H
+#define B5EMCALORIMETERSD_H
 
 #include "EmCalorimeterHit.hh"
 
+#include "G4VSensitiveDetector.hh"
 #include "globals.hh"
 
 class G4Step;

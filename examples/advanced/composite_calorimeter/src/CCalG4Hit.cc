@@ -29,60 +29,65 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "CCalG4Hit.hh"
+
 #include <iostream>
 
-
-CCalG4Hit::CCalG4Hit() : CCalHit(), 
-  elem(0.0), hadr(0.0) 
-{}
-
+CCalG4Hit::CCalG4Hit() : CCalHit(), elem(0.0), hadr(0.0) {}
 
 CCalG4Hit::~CCalG4Hit() {}
 
-
-CCalG4Hit::CCalG4Hit(const CCalG4Hit &right) : 
-  G4VHit(right), CCalHit(right),
-  elem(right.elem), hadr(right.hadr) 
+CCalG4Hit::CCalG4Hit(const CCalG4Hit& right)
+  : G4VHit(right), CCalHit(right), elem(right.elem), hadr(right.hadr)
 {}
 
-
-const CCalG4Hit& CCalG4Hit::operator=(const CCalG4Hit &right) {  
+const CCalG4Hit& CCalG4Hit::operator=(const CCalG4Hit& right)
+{
   CCalHit::operator=(right);
-  elem  = right.elem;
-  hadr  = right.hadr;
+  elem = right.elem;
+  hadr = right.hadr;
   return *this;
 }
 
-
-G4double CCalG4Hit::getEM() const      { return elem; }
-void   CCalG4Hit::setEM (G4double e)   { elem = e; }
-      
-G4double CCalG4Hit::getHadr() const    { return hadr; }
-void   CCalG4Hit::setHadr (G4double e) { hadr = e; }
-      
-void CCalG4Hit::addEnergyDeposit(const CCalG4Hit& aHit) {
-  addEnergyDeposit( aHit.getEM(), aHit.getHadr() );
+G4double CCalG4Hit::getEM() const
+{
+  return elem;
+}
+void CCalG4Hit::setEM(G4double e)
+{
+  elem = e;
 }
 
-void CCalG4Hit::addEnergyDeposit(G4double em, G4double hd) {
-  elem  += em; 
+G4double CCalG4Hit::getHadr() const
+{
+  return hadr;
+}
+void CCalG4Hit::setHadr(G4double e)
+{
+  hadr = e;
+}
+
+void CCalG4Hit::addEnergyDeposit(const CCalG4Hit& aHit)
+{
+  addEnergyDeposit(aHit.getEM(), aHit.getHadr());
+}
+
+void CCalG4Hit::addEnergyDeposit(G4double em, G4double hd)
+{
+  elem += em;
   hadr += hd;
-  CCalHit::addEnergyDeposit(em+hd);
+  CCalHit::addEnergyDeposit(em + hd);
 }
 
-
-void CCalG4Hit::Print() {
+void CCalG4Hit::Print()
+{
   G4cout << (*this);
 }
 
-
-std::ostream& operator<< (std::ostream& os, const CCalG4Hit& hit) {
+std::ostream& operator<<(std::ostream& os, const CCalG4Hit& hit)
+{
   os << static_cast<CCalHit>(hit);
   os << " Data specific of this CCalG4Hit are:" << G4endl
-     << " \t EnergyDeposit of EM particles = " << hit.getEM() 
-     << " (MeV)" << G4endl
-     << " \t EnergyDeposit of HD particles = " << hit.getHadr() 
-     << " (MeV)" << G4endl;
+     << " \t EnergyDeposit of EM particles = " << hit.getEM() << " (MeV)" << G4endl
+     << " \t EnergyDeposit of HD particles = " << hit.getHadr() << " (MeV)" << G4endl;
   return os;
 }
-

@@ -62,7 +62,7 @@ using namespace CLHEP;
 G4Trap::G4Trap(const G4String& pName, G4double pDz, G4double pTheta, G4double pPhi, G4double pDy1,
                G4double pDx1, G4double pDx2, G4double pAlp1, G4double pDy2, G4double pDx3,
                G4double pDx4, G4double pAlp2)
-  : G4CSGSolid(pName), halfCarTolerance(0.5 * kCarTolerance)
+  : G4CSGSolid(pName), halfCarTolerance(0.5 * kCarTolerance), fEntryTolerance(0.)
 {
   fDz = pDz;
   fTthetaCphi = std::tan(pTheta) * std::cos(pPhi);
@@ -88,7 +88,7 @@ G4Trap::G4Trap(const G4String& pName, G4double pDz, G4double pTheta, G4double pP
 // fPlanes[] and than calculation of other members
 
 G4Trap::G4Trap(const G4String& pName, const G4ThreeVector pt[8])
-  : G4CSGSolid(pName), halfCarTolerance(0.5 * kCarTolerance)
+  : G4CSGSolid(pName), halfCarTolerance(0.5 * kCarTolerance), fEntryTolerance(0.)
 {
   // Start with check of centering - the center of gravity trap line
   // should cross the origin of frame
@@ -139,7 +139,7 @@ G4Trap::G4Trap(const G4String& pName, const G4ThreeVector pt[8])
 // Constructor for Right Angular Wedge from STEP
 
 G4Trap::G4Trap(const G4String& pName, G4double pZ, G4double pY, G4double pX, G4double pLTX)
-  : G4CSGSolid(pName), halfCarTolerance(0.5 * kCarTolerance)
+  : G4CSGSolid(pName), halfCarTolerance(0.5 * kCarTolerance), fEntryTolerance(0.)
 {
   fDz = 0.5 * pZ;
   fTthetaCphi = 0;
@@ -163,7 +163,7 @@ G4Trap::G4Trap(const G4String& pName, G4double pZ, G4double pY, G4double pX, G4d
 
 G4Trap::G4Trap(const G4String& pName, G4double pDx1, G4double pDx2, G4double pDy1, G4double pDy2,
                G4double pDz)
-  : G4CSGSolid(pName), halfCarTolerance(0.5 * kCarTolerance), fTrapType(0)
+  : G4CSGSolid(pName), halfCarTolerance(0.5 * kCarTolerance), fEntryTolerance(0.), fTrapType(0)
 {
   fDz = pDz;
   fTthetaCphi = 0;
@@ -187,7 +187,7 @@ G4Trap::G4Trap(const G4String& pName, G4double pDx1, G4double pDx2, G4double pDy
 
 G4Trap::G4Trap(const G4String& pName, G4double pDx, G4double pDy, G4double pDz, G4double pAlpha,
                G4double pTheta, G4double pPhi)
-  : G4CSGSolid(pName), halfCarTolerance(0.5 * kCarTolerance)
+  : G4CSGSolid(pName), halfCarTolerance(0.5 * kCarTolerance), fEntryTolerance(0.)
 {
   fDz = pDz;
   fTthetaCphi = std::tan(pTheta) * std::cos(pPhi);
@@ -215,6 +215,7 @@ G4Trap::G4Trap(const G4String& pName, G4double pDx, G4double pDy, G4double pDz, 
 G4Trap::G4Trap(const G4String& pName)
   : G4CSGSolid(pName),
     halfCarTolerance(0.5 * kCarTolerance),
+    fEntryTolerance(0.),
     fDz(1.),
     fTthetaCphi(0.),
     fTthetaSphi(0.),
@@ -238,6 +239,7 @@ G4Trap::G4Trap(const G4String& pName)
 G4Trap::G4Trap(__void__& a)
   : G4CSGSolid(a),
     halfCarTolerance(0.5 * kCarTolerance),
+    fEntryTolerance(0.),
     fDz(1.),
     fTthetaCphi(0.),
     fTthetaSphi(0.),
@@ -260,6 +262,7 @@ G4Trap::G4Trap(__void__& a)
 G4Trap::G4Trap(const G4Trap& rhs)
   : G4CSGSolid(rhs),
     halfCarTolerance(rhs.halfCarTolerance),
+    fEntryTolerance(rhs.fEntryTolerance),
     fDz(rhs.fDz),
     fTthetaCphi(rhs.fTthetaCphi),
     fTthetaSphi(rhs.fTthetaSphi),
@@ -303,6 +306,7 @@ G4Trap& G4Trap::operator=(const G4Trap& rhs)
   // Copy data
   //
   halfCarTolerance = rhs.halfCarTolerance;
+  fEntryTolerance = rhs.fEntryTolerance;
   fDz = rhs.fDz;
   fTthetaCphi = rhs.fTthetaCphi;
   fTthetaSphi = rhs.fTthetaSphi;
@@ -491,6 +495,20 @@ void G4Trap::SetCachedValues()
   // Get vertices
   G4ThreeVector pt[8];
   GetVertices(pt);
+
+  // Include floating-point roundoff at the scale of the trap in the
+  // cached surface band. No extra work is needed by the query methods.
+  G4double scale = 0.;
+  for (const auto& vertex : pt)
+  {
+    scale = std::max(scale, std::abs(vertex.x()) + std::abs(vertex.y()) + std::abs(vertex.z()));
+  }
+  const G4double roundoff = 4. * DBL_EPSILON * scale;
+  halfCarTolerance = 0.5 * kCarTolerance + roundoff;
+
+  // Separate outward entry rejection from Inside's inner threshold, so a
+  // rounded departure cannot be accepted again as a zero-distance entry.
+  fEntryTolerance = halfCarTolerance + roundoff;
 
   // Set face areas
   for (G4int i = 0; i < 6; ++i)
@@ -847,7 +865,7 @@ G4double G4Trap::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) co
 {
   // Z intersections
   //
-  if ((std::abs(p.z()) - fDz) >= -halfCarTolerance && p.z() * v.z() >= 0)
+  if ((std::abs(p.z()) - fDz) >= -fEntryTolerance && p.z() * v.z() >= 0)
   {
     return kInfinity;
   }
@@ -864,7 +882,7 @@ G4double G4Trap::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) co
   {
     G4double cosa = fPlanes[i].b * v.y() + fPlanes[i].c * v.z();
     G4double dist = fPlanes[i].b * p.y() + fPlanes[i].c * p.z() + fPlanes[i].d;
-    if (dist >= -halfCarTolerance)
+    if (dist >= -fEntryTolerance)
     {
       if (cosa >= 0)
       {
@@ -894,7 +912,7 @@ G4double G4Trap::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) co
     G4double cosa = fPlanes[i].a * v.x() + fPlanes[i].b * v.y() + fPlanes[i].c * v.z();
     G4double dist =
       fPlanes[i].a * p.x() + fPlanes[i].b * p.y() + fPlanes[i].c * p.z() + fPlanes[i].d;
-    if (dist >= -halfCarTolerance)
+    if (dist >= -fEntryTolerance)
     {
       if (cosa >= 0)
       {

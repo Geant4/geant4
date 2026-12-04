@@ -54,7 +54,8 @@ void RE03UserScoreWriter::DumpQuantityToFile(const G4String& psName, const G4Str
 {
   using MeshScoreMap = G4VScoringMesh::MeshScoreMap;
   //
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "User-defined DumpQuantityToFile() method is invoked." << G4endl;
     G4cout << "  -- to obtain a projection of the quantity <" << psName << "> onto the x-y plane --"
            << G4endl;
@@ -69,7 +70,8 @@ void RE03UserScoreWriter::DumpQuantityToFile(const G4String& psName, const G4Str
 
   // open the file
   std::ofstream ofile(fileName);
-  if (!ofile) {
+  if (!ofile)
+  {
     G4cerr << "ERROR : DumpToFile : File open error -> " << fileName << G4endl;
     return;
   }
@@ -79,7 +81,8 @@ void RE03UserScoreWriter::DumpQuantityToFile(const G4String& psName, const G4Str
   MeshScoreMap scMap = fScoringMesh->GetScoreMap();
 
   MeshScoreMap::const_iterator msMapItr = scMap.find(psName);
-  if (msMapItr == scMap.end()) {
+  if (msMapItr == scMap.end())
+  {
     G4cerr << "ERROR : DumpToFile : Unknown quantity, \"" << psName << "\"." << G4endl;
     return;
   }
@@ -99,9 +102,12 @@ void RE03UserScoreWriter::DumpQuantityToFile(const G4String& psName, const G4Str
     projxy.push_back(projy);
   // accumulate
   ofile << std::setprecision(16);  // for double value with 8 bytes
-  for (int x = 0; x < fNMeshSegments[0]; x++) {
-    for (int y = 0; y < fNMeshSegments[1]; y++) {
-      for (int z = 0; z < fNMeshSegments[2]; z++) {
+  for (int x = 0; x < fNMeshSegments[0]; x++)
+  {
+    for (int y = 0; y < fNMeshSegments[1]; y++)
+    {
+      for (int z = 0; z < fNMeshSegments[2]; z++)
+      {
         G4int idx = GetIndex(x, y, z);
 
         std::map<G4int, G4StatDouble*>::iterator value = score->find(idx);
@@ -113,8 +119,10 @@ void RE03UserScoreWriter::DumpQuantityToFile(const G4String& psName, const G4Str
 
   // write quantity
   ofile << std::setprecision(16);  // for double value with 8 bytes
-  for (int x = 0; x < fNMeshSegments[0]; x++) {
-    for (int y = 0; y < fNMeshSegments[1]; y++) {
+  for (int x = 0; x < fNMeshSegments[0]; x++)
+  {
+    for (int y = 0; y < fNMeshSegments[1]; y++)
+    {
       ofile << x << "," << y << ",";
       ofile << projxy[x][y] << G4endl;
 

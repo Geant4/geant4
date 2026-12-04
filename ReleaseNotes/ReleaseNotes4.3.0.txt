@@ -14,7 +14,7 @@ detailed list of fixes/additions, please refer to the related History files):
 
   o Configuration:
     -------------
-    - Added unsupported configuration WIN32-g++ 
+    - Added unsupported configuration WIN32-g++
       for Windows/NT/9X and Cygwin with g++ compiler.
     - Introduced changes to handle analysis module.
     - Incorporated building of shared libraries into .gmk files
@@ -26,50 +26,50 @@ detailed list of fixes/additions, please refer to the related History files):
       o Introduced new variable (G4LIB_USE_GRANULAR) to force using of
         granular libraries.
     - Added rules for "includes" gmake target, to copy all header files
-      in a single location specified by $G4INCLUDE path. 
-    - Introduced SUN-CC5 G4SYSTEM architecture for SUN CC 5.1 compiler. 
+      in a single location specified by $G4INCLUDE path.
+    - Introduced SUN-CC5 G4SYSTEM architecture for SUN CC 5.1 compiler.
 
   o Event:
     -----
-    - Added new Set methods to G4PrimaryVertex and G4PrimaryParticle. 
+    - Added new Set methods to G4PrimaryVertex and G4PrimaryParticle.
     - Introduced ParticleGun for Ions and weights for primary vertex
       and particle:
-      o G4ParticleGun: added Set/GetParticleCharge methods for ions. 
+      o G4ParticleGun: added Set/GetParticleCharge methods for ions.
       o G4ParticleGunMessenger: added new command of /gun/ion;
         modified command of /gun/particle.
       o G4PrimaryParticle: add Set/GetCharge methods, added weight.
       o G4PrimaryVertex: added weight.
       o G4PrimaryTransformer: use G4PrimaryParticle::GetCharge to give
         dynamic charge in G4DynamicParticle; set weight of G4Track.
-    - Introduced G4GeneralParticleSource and related classes. 
-      G4GeneralParticleSource is an alternative primary source 
-      generator to G4ParticleGun. It has all the functions of 
-      G4ParticleGun plus many options for specifying the primary 
+    - Introduced G4GeneralParticleSource and related classes.
+      G4GeneralParticleSource is an alternative primary source
+      generator to G4ParticleGun. It has all the functions of
+      G4ParticleGun plus many options for specifying the primary
       event particle and vertex.
 
   o Electromagnetic Processes (Low-energy):
     --------------------------------------
-    - Bug fix to G4hLowEnergyIonisation, relevant for particles 
+    - Bug fix to G4hLowEnergyIonisation, relevant for particles
       with absolute charge value greater than 1.
     - Bug fix on electron energy loss fluctuations.
     - New features on antiproton ionisation, extending the model for
-      application to generic materials. 
+      application to generic materials.
     - Modifications in hadron classes (renaming of classes).
     - Bug fix related to the charge dependence of ion fluctuations.
     - Fixes to G4LowEnergyUtilities to replace the obsolete HepString
       with G4String.
     - Bug fixes for problems found on setting cuts.
-    - Bug fix for nuclear stopping table name, improvements in 
+    - Bug fix for nuclear stopping table name, improvements in
       code quality and added comments for the Software Reference Manual.
 
   o Electromagnetic Processes (Standard):
     ------------------------------------
     - G4eBremsstrahlung : new cross section and energy-loss parametrisation.
-    - Update to G4VhEnergyLoss.cc, G4VhEnergyLoss.hh, G4hIonisation.cc 
+    - Update to G4VhEnergyLoss.cc, G4VhEnergyLoss.hh, G4hIonisation.cc
       in order to simulate energy losses of ions; correction to cross
       section for particles with spin 1.
     - Removed class G4ionIonisation.
-    - Fix in G4VhEnergyLoss and G4ionIonisation in AlongStepDoIt 
+    - Fix in G4VhEnergyLoss and G4ionIonisation in AlongStepDoIt
       for particles with Charge^2 > 1.
     - Stopped very low energy photons in photo electric effect.
     - Moved ElossMessenger to G4VEnergyLoss.
@@ -77,7 +77,7 @@ detailed list of fixes/additions, please refer to the related History files):
       the 'step length' to position the origins of secondaries.
     - Corrections on Polarized Compton:
       o Sampling of Phi
-      o Depolarization probability 
+      o Depolarization probability
     - G4IeBremsstrahlung:
       o new cross section/en.loss parametrisation, LPM flag.
       o corrections in the LPM implementation.
@@ -85,14 +85,14 @@ detailed list of fixes/additions, please refer to the related History files):
     - G4EnergyLossMessenger: created subdirectory /process/eLoss.
       Added class description for Software Reference Manual.
     - EnergyLossTable: use "const G4Material*" where required.
-    - Introduced correction to G4Cerenkov to fix a problem when 
+    - Introduced correction to G4Cerenkov to fix a problem when
       an optical medium has refraction indices all equal to 1.
 
   o General Processes, Parameterisation, Decay, Optical:
     ---------------------------------------------------
     - Bug fix in G4Decay to avoid direct modification of G4Track by
       the Decay process.
-    - Fixed bugs in G4ProcTblElement::operator= 
+    - Fixed bugs in G4ProcTblElement::operator=
     - Removed destruction of processes in G4ProcessTable destructor.
     - Implemented full STL migration in G4ProcessVector.
     - Added thePILfactor and GPIL methods in G4VProcess.
@@ -103,9 +103,9 @@ detailed list of fixes/additions, please refer to the related History files):
     QA code cleanup. Cleanup warnings issued by "-Wall -ansi -pedantic"
     g++ compiler options.
     - Boolean solids:
-      o G4SubtractionSolid.cc: relaxed behavior in SurfaceNormal(p), 
-        where it is now allowed for a point to be inside the solid. 
-        A message is thrown to cerr instead of a G4Exception. 
+      o G4SubtractionSolid.cc: relaxed behavior in SurfaceNormal(p),
+        where it is now allowed for a point to be inside the solid.
+        A message is thrown to cerr instead of a G4Exception.
       o Added new set methods for matrix/vectors to G4DisplacedSolid:
         SetTransform(G4AffineTransform&),
         SetDirectTransform(G4AffineTransform&),
@@ -126,7 +126,7 @@ detailed list of fixes/additions, please refer to the related History files):
         and updated classes making use of it.
       o G4ThreeMat:removed unused overloaded operators =, +, -, +=, -=, *.
     - CSG solids
-      o Fix to G4Tubs and G4Cons in DistanceToIn/DistanceToOut: 
+      o Fix to G4Tubs and G4Cons in DistanceToIn/DistanceToOut:
         + fixes to DistanceToOut(p,v,...) to make roots of quadratic
           equations more stable.
         + added check against negative distance returned.
@@ -139,7 +139,7 @@ detailed list of fixes/additions, please refer to the related History files):
           to avoid degenerated cones.
       o G4Torus: introduced Newton-based numerical method for computing
         roots of equations in DistanceToIn() and DistanceToOut().
-      o Bug fixed in G4Tubs::Inside(p) for analysis of phi positioning 
+      o Bug fixed in G4Tubs::Inside(p) for analysis of phi positioning
         when on +-fDz surface.
       o Fix in G4Tubs::DistanceToOut(p,v,...): initialised sr and sphi to
         kInfinity and re-introduced additional condition on check for
@@ -159,11 +159,11 @@ detailed list of fixes/additions, please refer to the related History files):
     - Magnetic Field
       o Fix in G4FieldManager: added check on existence of allocated
         fChordFinder in CreateChordFinder(G4MagneticField*) method.
-      o Changed return value to be "const" pointer to functions: 
-        + G4EquationOfMotion::GetFieldObj() 
-        + G4FieldManager::GetDetectorField() 
-        + G4MagIntegratorDriver::GetStepper() 
-      o Fixed and corrected signature to G4MagIntegratorDriver::SetHmin(). 
+      o Changed return value to be "const" pointer to functions:
+        + G4EquationOfMotion::GetFieldObj()
+        + G4FieldManager::GetDetectorField()
+        + G4MagIntegratorDriver::GetStepper()
+      o Fixed and corrected signature to G4MagIntegratorDriver::SetHmin().
     - Management
       o Fixed bug in destructor of G4SolidStore. Memory corruption at
         application exit was occuring when Boolean solids were involved.
@@ -179,14 +179,14 @@ detailed list of fixes/additions, please refer to the related History files):
   o Global:
     ------
     - Moved G4VStateDependent and G4StateManager classes into
-      global/management from intercoms. 
-    - Added "Abort" state is added G4ApplicationState. 
-    - Modified G4Exception to change Geant4 status to "Abort". 
+      global/management from intercoms.
+    - Added "Abort" state is added G4ApplicationState.
+    - Modified G4Exception to change Geant4 status to "Abort".
     - Bug fix of "double deleting" in the destructor of G4StateManager.
-    - Defined G4RandGauss to invoke CLHEP's RandGaussQ, 
-      needed to fix general events' reproducibility problem. 
+    - Defined G4RandGauss to invoke CLHEP's RandGaussQ,
+      needed to fix general events' reproducibility problem.
     - Added STL wrapper for in management/include/g4std.
-    - QA code cleanup from Code-Wizard and warnings issued by 
+    - QA code cleanup from Code-Wizard and warnings issued by
       "-Wall -ansi -pedantic" g++ compiler options.
 
   o Hadronic Processes:
@@ -208,7 +208,7 @@ detailed list of fixes/additions, please refer to the related History files):
       o Removed 'const' in GetXsec(G4int i) of G4NeutronHPVector to work
         around compiler inconsistencies.
       o Introduced self-hashing has table to optimize initialization and
-        run-time performance (factor 4 in init, 2 at run-time)          
+        run-time performance (factor 4 in init, 2 at run-time)
       o Introduced correct treatment of compound cross-sections
         full event by event correlations in Capture below 100 keV regardless
         the data quality
@@ -280,16 +280,16 @@ detailed list of fixes/additions, please refer to the related History files):
 
   o Run and Intercoms:
     -----------------
-    - Modified G4RunManager and G4RunMessenger: eliminated 
+    - Modified G4RunManager and G4RunMessenger: eliminated
       G4StateManager::Pause().
     - Made G4UImanager state dependent.
     - Added Retrieve/StorePhysicsTable() and related methods in
-      G4VUserPhysicsList and modified BuildPhysicsTable() method. 
+      G4VUserPhysicsList and modified BuildPhysicsTable() method.
     - Added store/retreivePhysicsTable command in
       G4UserPhysicsListMessenger.
     - Moved default place for storing random number status out of main
       directory.
-    - Added G4VModularPhysicsList and G4VPhysicsConstructor 
+    - Added G4VModularPhysicsList and G4VPhysicsConstructor
       to modularize UserPhysicsList.
     - Fixed bug in G4VUserPhysicsList::StorePhysicsTable().
 
@@ -298,12 +298,12 @@ detailed list of fixes/additions, please refer to the related History files):
     - Added protection when PiMinusAbsorptionAtRest and Decay processes
       are deactivated.
     - Bug fixes in copy constructor of G4ParticleChange.
-    - Added "const" to G4DynamicParticle pointer of returned value of 
-      G4Track::GetDynamicParticle 
+    - Added "const" to G4DynamicParticle pointer of returned value of
+      G4Track::GetDynamicParticle
 
   o Visualization:
     -------------
-    - Fixed bug in /vis/lights/direction to not refresh view. 
+    - Fixed bug in /vis/lights/direction to not refresh view.
     - G4PhysicalVolumeModel: added protection against volumes without
       material.
     - Removed /vis/viewer/update from compound commands /vis/drawVolume
@@ -318,11 +318,11 @@ detailed list of fixes/additions, please refer to the related History files):
     - Fixed initialisation of pDPhi for CONS in G3toG4MakeSolid.cc.
     - G4PhysicalVolumeModel: added protection against volumes without
       material.
-    - Added protection against multiple positiong of the same physical 
-      volume and added methods ClearG3PosCopy(G4int) and ClearDivision() 
-      in G3VolTableEntry . 
-    - Removed useless G3toG4Debug global method and file. 
-      Replaced verbosity by G3G4DEBUG flag. 
+    - Added protection against multiple positiong of the same physical
+      volume and added methods ClearG3PosCopy(G4int) and ClearDivision()
+      in G3VolTableEntry .
+    - Removed useless G3toG4Debug global method and file.
+      Replaced verbosity by G3G4DEBUG flag.
     - Removed obsolete class/files G3CalcParams[.hh.cc].
 
   - Examples:
@@ -330,7 +330,7 @@ detailed list of fixes/additions, please refer to the related History files):
     o New "advanced" examples for specific applications:
       xray_telescope, brachyterapy and gammaray_telescope.
 
-Notes: 
+Notes:
 
   o  Geant4 3.0 is based on STL and can be installed with strict
      ISO/ANSI C++ compliant setup or not. See notes below.
@@ -383,7 +383,7 @@ Platforms configured but not tested and not supported:
 2. ANAPHE and CLHEP
 -------------------
 
-Geant4 3.0 requires the installation of CLHEP. 
+Geant4 3.0 requires the installation of CLHEP.
 
 See CLHEP (http://cern.ch/clhep/INSTALLATION/clhep.html).
 Tests have been performed with CLHEP 1.6.0.0.
@@ -393,7 +393,7 @@ if the compiler is capable. You need to explicitly disable CLHEP settings in
 case you wish non-ISO/ANSI setup on specific compilers (for example, DEC).
 
 Geant4 3.0 coworks with ANAPHE 3.2.0 and components included therein:
-  Objectivity 5.2.1 
+  Objectivity 5.2.1
   ObjectSpace 2.1
   HepODBMS 0.3.1.4
   CLHEP 1.6.0.0
@@ -477,7 +477,7 @@ on correct behaviour, rather than performance.
    looking into the header file generated by ooddlx, and then locate the
    source of the problem by looking into the ddl file.
    A patch to the compiler is expected from Sun.
-   
+
 
 5. Compiler Specific Problems
 -----------------------------
@@ -523,7 +523,7 @@ on reducing them.
 The following messages can be written to error output while tracking.  We
 believe none give rise to incorrect behaviour.
 
-  o G4PropagateInField: Warning: Particle is looping 
-    -  tracking in field will be stopped. 
+  o G4PropagateInField: Warning: Particle is looping
+    -  tracking in field will be stopped.
        It has performed 10000 steps in Field  while a maximum of 10000
-       are allowed. 
+       are allowed.

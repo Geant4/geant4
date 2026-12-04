@@ -26,8 +26,8 @@
 /// \file MyMollerBhabhaModel.hh
 /// \brief Definition of the MyMollerBhabhaModel class
 
-#ifndef MyMollerBhabhaModel_h
-#define MyMollerBhabhaModel_h 1
+#ifndef MYMOLLERBHABHAMODEL_H
+#define MYMOLLERBHABHAMODEL_H
 
 #include "G4MollerBhabhaModel.hh"
 

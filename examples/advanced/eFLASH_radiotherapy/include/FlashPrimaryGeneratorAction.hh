@@ -26,8 +26,8 @@
 //
 //
 
-#ifndef FlashPrimaryGeneratorAction_h
-#define FlashPrimaryGeneratorAction_h 1
+#ifndef FLASHPRIMARYGENERATORACTION_H
+#define FLASHPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
@@ -35,27 +35,28 @@
 class G4GeneralParticleSource;
 class G4Event;
 
-class FlashPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction {
-public:
-  FlashPrimaryGeneratorAction();
-  ~FlashPrimaryGeneratorAction();
+class FlashPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
+{
+  public:
+    FlashPrimaryGeneratorAction();
+    ~FlashPrimaryGeneratorAction();
 
-public:
-  void GeneratePrimaries(G4Event *);
+  public:
+    void GeneratePrimaries(G4Event*);
 
-private:
-  void SetDefaultPrimaryParticle();
+  private:
+    void SetDefaultPrimaryParticle();
 
-  G4double X0;
-  G4double Y0;
-  G4double Z0;
-  G4double sigmaY;
-  G4double sigmaZ;
+    G4double X0;
+    G4double Y0;
+    G4double Z0;
+    G4double sigmaY;
+    G4double sigmaZ;
 
-  G4double Theta;
+    G4double Theta;
 
-private:
-  G4GeneralParticleSource *particleGun;
+  private:
+    G4GeneralParticleSource* particleGun;
 };
 
 #endif

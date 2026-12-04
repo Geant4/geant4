@@ -29,25 +29,25 @@
 // --------------------------------------------------------------
 //
 // Code developed by:
-// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues 
+// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues
 //
 //   **********************************************
 //   *        UltraEventAction.hh
 //   **********************************************
 //
 //    Ultra EventAction class. The UltraAnalysisManager class is used for histogram
-//    filling 
+//    filling
 //
-#ifndef UltraEventAction_h
-#define UltraEventAction_h 1
+#ifndef ULTRAEVENTACTION_H
+#define ULTRAEVENTACTION_H
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-  
+
 #include "UltraRunAction.hh"
 
+#include "G4ThreeVector.hh"
 #include "G4UserEventAction.hh"
 #include "globals.hh"
-#include "G4ThreeVector.hh"
 
 class UltraRunAction;
 class UltraPrimaryGeneratorAction;
@@ -57,20 +57,19 @@ class UltraEventAction : public G4UserEventAction
 {
   public:
     UltraEventAction();
-   ~UltraEventAction();
+    ~UltraEventAction();
 
   public:
     void BeginOfEventAction(const G4Event*);
     void EndOfEventAction(const G4Event*);
-    
-    G4int GetEvtNumb(){return evtNb ;} ;
+
+    G4int GetEvtNumb() { return evtNb; };
 
   private:
-    G4int    evtNb ;
+    G4int evtNb;
 
-  private: 
-
-    G4int OpticalHitsCollID ; 
+  private:
+    G4int OpticalHitsCollID;
 };
-    
+
 #endif

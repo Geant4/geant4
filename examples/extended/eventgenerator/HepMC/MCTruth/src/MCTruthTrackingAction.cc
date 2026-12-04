@@ -60,7 +60,8 @@ void MCTruthTrackingAction::PreUserTrackingAction(const G4Track* track)
 {
   fmom = G4LorentzVector(track->GetMomentum(), track->GetTotalEnergy());
 
-  if (!track->GetUserInformation()) {
+  if (!track->GetUserInformation())
+  {
     G4VUserTrackInformation* mcinf = new MCTruthTrackInformation;
     fpTrackingManager->SetUserTrackInformation(mcinf);
   }
@@ -76,20 +77,23 @@ void MCTruthTrackingAction::PostUserTrackingAction(const G4Track* track)
 
   // here (?) make all different checks to decide whether to store the particle
   //
-  if (TrackToBeStored(track)) {
+  if (TrackToBeStored(track))
+  {
     MCTruthTrackInformation* mcinf = (MCTruthTrackInformation*)track->GetUserInformation();
 
     MCTruthManager::GetInstance()->AddParticle(
       fmom, prodpos, endpos, track->GetDefinition()->GetPDGEncoding(), track->GetTrackID(),
       track->GetParentID(), mcinf->GetDirectParent());
   }
-  else {
+  else
+  {
     // If track is not to be stored, propagate it's parent ID (stored)
     // to its secondaries
     //
     G4TrackVector* childrens = fpTrackingManager->GimmeSecondaries();
 
-    for (unsigned int index = 0; index < childrens->size(); ++index) {
+    for (unsigned int index = 0; index < childrens->size(); ++index)
+    {
       G4Track* tr = (*childrens)[index];
       tr->SetParentID(track->GetParentID());
 

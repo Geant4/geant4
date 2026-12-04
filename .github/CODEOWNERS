@@ -33,6 +33,7 @@
 /source/parameterisations/gflash/   @marcverderi
 /source/processes/biasing/          @marcverderi @civanch
 /source/processes/parameterisation/ @marcverderi @civanch
+/source/processes/solidstate          @ebagli @pandola
 
 # Electromagnetic Standard Physics
 /source/processes/electromagnetic/              @civanch @dsawkey
@@ -58,12 +59,12 @@
 
 # User and Category Interfaces
 /source/intercoms/  @koichi-murakami @makotoasai
-/source/interfaces/ @koichi-murakami @laurent-garnier
+/source/interfaces/ @koichi-murakami @laurent-garnier-cnrs
 /environments/      @drbenmorgan @koichi-murakami
 
 # Visualization
-/source/graphics_reps/ @laurent-garnier @jiperl @johna1941
-/source/visualization/ @laurent-garnier @jiperl @johna1941
+/source/graphics_reps/ @laurent-garnier-cnrs @jiperl @johna1941
+/source/visualization/ @laurent-garnier-cnrs @jiperl @johna1941
 
 # Physics Lists
 /source/physics_lists/ @gunterfolger @AlbertoRibon

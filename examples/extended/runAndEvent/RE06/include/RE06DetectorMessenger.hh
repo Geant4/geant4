@@ -26,8 +26,8 @@
 /// \file RE06DetectorMessenger.hh
 /// \brief Definition of the RE06DetectorMessenger class
 
-#ifndef RE06DetectorMessenger_h
-#define RE06DetectorMessenger_h 1
+#ifndef RE06DETECTORMESSENGER_H
+#define RE06DETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

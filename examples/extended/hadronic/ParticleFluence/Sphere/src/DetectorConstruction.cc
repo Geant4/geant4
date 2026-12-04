@@ -181,7 +181,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructSphere()
 void DetectorConstruction::SetMaterial(const G4String name)
 {
   fMaterial = G4NistManager::Instance()->FindOrBuildMaterial(name);
-  if (fMaterial == nullptr) {
+  if (fMaterial == nullptr)
+  {
     G4cout << G4endl << G4endl << "WARNING: the name of the material has not been recognized!"
            << G4endl << "     ===> the default  * G4_Fe *  will be used." << G4endl << G4endl;
     fMaterial = G4NistManager::Instance()->FindOrBuildMaterial("G4_Fe");

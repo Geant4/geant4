@@ -26,8 +26,8 @@
 /// \file DetectorConstruction.hh
 /// \brief Definition of the DetectorConstruction class
 
-#ifndef DetectorConstruction_h
-#define DetectorConstruction_h 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "G4Cache.hh"
 #include "G4LogicalVolume.hh"
@@ -95,6 +95,8 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     G4Material* fWorldMaterial = nullptr;
     G4double fWorldSizeX = 0.;
     G4double fWorldSizeYZ = 0.;
+    G4bool fWorldSizeXSet = false;
+    G4bool fWorldSizeYZSet = false;
 
     G4Box* fSolidWorld = nullptr;
     G4LogicalVolume* fLogicWorld = nullptr;

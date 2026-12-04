@@ -69,7 +69,7 @@ List of fixes included in this public patch since the public release 11.0.3:
         a bug was causing undefined values for, respectively, the total and
         inelastic cross-sections of anti-proton interactions with light target
         nuclei (d, H3, He3 and He4).
-      o G4NeutronInelasticXS, G4ParticleInelasticXS: fixed computation of 
+      o G4NeutronInelasticXS, G4ParticleInelasticXS: fixed computation of
         isotope cross-sections. Addressing problem report #2498.
     + models/cascade
       o G4NumIntTwoBodyAngDst: corrected incomplete initialization of a vector.
@@ -98,7 +98,7 @@ List of fixes included in this public patch since the public release 11.0.3:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 11.0 series.
   o  Technical notes distributed for release 11.0 are also applicable and

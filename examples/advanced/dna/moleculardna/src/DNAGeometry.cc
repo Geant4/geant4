@@ -109,13 +109,16 @@ void DNAGeometry::BuildDNA(G4LogicalVolume* vol)
   auto* volAsBox = dynamic_cast<G4Box*>(vol->GetSolid());
 
   G4VSolid* cloneSolid;
-  if (volAsEllipsoid != nullptr) {
+  if (volAsEllipsoid != nullptr)
+  {
     cloneSolid = new G4Ellipsoid(*((G4Ellipsoid*)vol->GetSolid()));
   }
-  else if (volAsBox != nullptr) {
+  else if (volAsBox != nullptr)
+  {
     cloneSolid = new G4Box(*((G4Box*)vol->GetSolid()));
   }
-  else {
+  else
+  {
     G4ExceptionDescription errmsg;
     errmsg << "An invalid physical volume shape has been used to hold the DNA volume" << G4endl;
     G4Exception("MolecularDnaGeometry", "ERR_INVALID_DNA_SHAPE", FatalException, errmsg);
@@ -140,7 +143,8 @@ void DNAGeometry::FillParameterisedSpace()
 
   // read in and create the LV's specified in the macro
   std::map<G4String, G4LogicalVolume*> namesToLVs;
-  for (const auto& it : fVoxelNames) {
+  for (const auto& it : fVoxelNames)
+  {
     G4String thisVoxelName = it.first;
     G4String thisVoxelFile = it.second;
 
@@ -150,14 +154,16 @@ void DNAGeometry::FillParameterisedSpace()
     namesToLVs[thisVoxelName] = lv;
     currentCopyNumber[lv] = 0;
     numberOfChains = this->GetPVInfo(lv)->GetNumberOfChains();
-    if (!(numberOfChains == 1 || numberOfChains == 4 || numberOfChains == 8)) {
+    if (!(numberOfChains == 1 || numberOfChains == 4 || numberOfChains == 8))
+    {
       G4cout << "Geometry contains volumes with none of 1/4/8"
              << " chains. This can cause errors" << G4endl;
     }
   }
 
   // Go through the voxel types to build a placement vector
-  for (unsigned ii = 0; ii < fVoxelTypes.size(); ii++) {
+  for (unsigned ii = 0; ii < fVoxelTypes.size(); ii++)
+  {
     G4LogicalVolume* lv = namesToLVs[fVoxelTypes[ii]];
 
     placement thisPlacement = std::make_tuple(lv, fVoxelIndices[ii], currentCopyNumber[lv]++,
@@ -169,9 +175,11 @@ void DNAGeometry::FillParameterisedSpace()
   std::map<G4String, int64_t> histonesPerChromosome;  // dousatsu
   std::map<G4String, int64_t> basePairsPerChromosome;  // dousatsu
   // std::map<G4String, long long> basePairsPerChromosome;//ORG
-  for (auto it = placementVector.begin(); it != placementVector.end(); it++) {
+  for (auto it = placementVector.begin(); it != placementVector.end(); it++)
+  {
     G4LogicalVolume* thisLogical = std::get<0>(*it);
-    if (thisLogical == nullptr) {
+    if (thisLogical == nullptr)
+    {
       G4Exception("DNAGeometry::FillParameterisedSpace", "ERR_LOG_VOL_EXISTS_FALSE", FatalException,
                   "At least one of the placement names"
                   " specified doesn't exist");
@@ -193,7 +201,8 @@ void DNAGeometry::FillParameterisedSpace()
 
     G4bool isPhysicallyPlaced = false;
     VirtualChromosome* thisChromosome = this->GetChromosomeMapper()->GetChromosome(thisPosition);
-    if (thisChromosome != nullptr) {
+    if (thisChromosome != nullptr)
+    {
       isPhysicallyPlaced = true;
       // Place for Physics
       new G4PVPlacement(pRot, thisPosition, thisLogical, ss.str(), fpDNAVolumePhys, false,
@@ -203,14 +212,16 @@ void DNAGeometry::FillParameterisedSpace()
                         fpDNAVolumeChem, false, thisCopyNo, this->GetOverlaps());
 
       // dousatsu==============
-      if (histonesPerChromosome.find(thisChromosome->GetName()) == histonesPerChromosome.end()) {
+      if (histonesPerChromosome.find(thisChromosome->GetName()) == histonesPerChromosome.end())
+      {
         histonesPerChromosome[thisChromosome->GetName()] = 0;
       }
       histonesPerChromosome[thisChromosome->GetName()] +=
         this->GetPVInfo(thisLogical)->GetTotalHistones();
       // dousatsu==============
 
-      if (basePairsPerChromosome.find(thisChromosome->GetName()) == basePairsPerChromosome.end()) {
+      if (basePairsPerChromosome.find(thisChromosome->GetName()) == basePairsPerChromosome.end())
+      {
         basePairsPerChromosome[thisChromosome->GetName()] = 0;
       }
       basePairsPerChromosome[thisChromosome->GetName()] +=
@@ -219,13 +230,16 @@ void DNAGeometry::FillParameterisedSpace()
 
     // add the placement to the local register, even if it isn't in a
     // chromosome, as this tracks base pair index number.
-    if (numberOfChains == 4 || numberOfChains == 8) {
+    if (numberOfChains == 4 || numberOfChains == 8)
+    {
       AddFourChainPlacement(it, placementVector.begin(), isPhysicallyPlaced);
     }
-    else if (numberOfChains == 1) {
+    else if (numberOfChains == 1)
+    {
       AddSingleChainPlacement(it, placementVector.begin(), isPhysicallyPlaced);
     }
-    else {
+    else
+    {
       G4ExceptionDescription errmsg;
       errmsg << "Having none of 1/4/8 chains in a placement is not "
              << "supported, the application will crash" << G4endl;
@@ -238,7 +252,8 @@ void DNAGeometry::FillParameterisedSpace()
   G4cout << "Histones placed per chromosome:" << G4endl;
   G4cout << "Chromosome               Histones" << G4endl;
   G4cout << "-----------------------------------" << G4endl;
-  for (auto& it : histonesPerChromosome) {
+  for (auto& it : histonesPerChromosome)
+  {
     G4cout << it.first.c_str() << " : " << it.second << G4endl;
   }
   // dousatsu------------------------------
@@ -246,12 +261,14 @@ void DNAGeometry::FillParameterisedSpace()
   G4cout << "Base Pairs placed per chromosome:" << G4endl;
   G4cout << "Chromosome               Base Pairs" << G4endl;
   G4cout << "-----------------------------------" << G4endl;
-  for (auto& it : basePairsPerChromosome) {
+  for (auto& it : basePairsPerChromosome)
+  {
     G4cout << it.first.c_str() << " : " << it.second << G4endl;
   }
   G4cout << "-------------------------------" << G4endl;
 
-  if (this->GetVerbosity() > 0) {
+  if (this->GetVerbosity() > 0)
+  {
     this->PrintOctreeStats();
   }
 }
@@ -278,10 +295,12 @@ void DNAGeometry::AddFourChainPlacement(const std::vector<placement>::iterator i
   // Use info to build the placement transforms.
   std::array<int, 8> global_chain{};
   G4bool twist = fVoxelTwist[thisLogical->GetName()];
-  if (it == begin) {
+  if (it == begin)
+  {
     global_chain = {{0, 1, 2, 3, 4, 5, 6, 7}};
   }
-  else {
+  else
+  {
     // work out global chain
     placement previous = *(it - 1);
     G4ThreeVector oldRotation = std::get<4>(previous);
@@ -300,7 +319,8 @@ void DNAGeometry::AddFourChainPlacement(const std::vector<placement>::iterator i
     rotold.rotateZ(oldRotation.getZ());
 
     G4ThreeVector zdiff = rotold.colZ() - rotnew.colZ();
-    if (zdiff.mag2() > 0.1) {
+    if (zdiff.mag2() > 0.1)
+    {
       rotold = rotold.rotate(halfpi, rotold.colY());
     }
     rotold.rectify();
@@ -313,7 +333,8 @@ void DNAGeometry::AddFourChainPlacement(const std::vector<placement>::iterator i
     G4double angle = relative.getDelta();
     // get the sign of the rotation, and correct for quadrant.
     G4int sign = (axis.dot(rotnew.colZ()) >= 0) ? 1 : -1;
-    if (sign < 0) {
+    if (sign < 0)
+    {
       angle = 2 * pi - angle;
     }
     G4int zrots = ((G4int)(2.05 * angle / pi)) % 4;  // ORG
@@ -341,20 +362,23 @@ void DNAGeometry::AddNewPlacement(const G4LogicalVolume* lv, std::array<int, 8> 
   std::array<int64_t, 8> end{};  // dousatsu
   // std::array<long long, 8> start;//ORG
   // std::array<long long, 8> end;//ORG
-  if (fPlacementTransformations.empty()) {
+  if (fPlacementTransformations.empty())
+  {
     start = {{0, 0, 0, 0, 0, 0, 0, 0}};
     end = {{this->GetPVInfo(lv)->GetPairsOnChain(global_chain[0]),
             this->GetPVInfo(lv)->GetPairsOnChain(global_chain[1]),
             this->GetPVInfo(lv)->GetPairsOnChain(global_chain[2]),
             this->GetPVInfo(lv)->GetPairsOnChain(global_chain[3])}};
   }
-  else {
+  else
+  {
     placement_transform previous = fPlacementTransformations.back();
     std::array<int64_t, 8> previousEnd = std::get<2>(previous);  // dousatsu
     // std::array<long long, 8> previousEnd = std::get<2>(previous);//ORG
     start = {{previousEnd[0], previousEnd[1], previousEnd[2], previousEnd[3], previousEnd[4],
               previousEnd[5], previousEnd[6], previousEnd[7]}};
-    if(isPhysicallyPlaced){
+    if (isPhysicallyPlaced)
+    {
       end = {{previousEnd[0] + this->GetPVInfo(lv)->GetPairsOnChain(global_chain[0]),
               previousEnd[1] + this->GetPVInfo(lv)->GetPairsOnChain(global_chain[1]),
               previousEnd[2] + this->GetPVInfo(lv)->GetPairsOnChain(global_chain[2]),
@@ -363,15 +387,11 @@ void DNAGeometry::AddNewPlacement(const G4LogicalVolume* lv, std::array<int, 8> 
               previousEnd[5] + this->GetPVInfo(lv)->GetPairsOnChain(global_chain[5]),
               previousEnd[6] + this->GetPVInfo(lv)->GetPairsOnChain(global_chain[6]),
               previousEnd[7] + this->GetPVInfo(lv)->GetPairsOnChain(global_chain[7])}};
-    }else{
-      end = {{previousEnd[0],
-              previousEnd[1],
-              previousEnd[2],
-              previousEnd[3],
-              previousEnd[4],
-              previousEnd[5],
-              previousEnd[6],
-              previousEnd[7]}};
+    }
+    else
+    {
+      end = {{previousEnd[0], previousEnd[1], previousEnd[2], previousEnd[3], previousEnd[4],
+              previousEnd[5], previousEnd[6], previousEnd[7]}};
     }
   }
   pt = std::make_tuple(global_chain, start, end, twist, isPhysicallyPlaced);
@@ -382,7 +402,8 @@ void DNAGeometry::AddNewPlacement(const G4LogicalVolume* lv, std::array<int, 8> 
 std::pair<G4LogicalVolume*, PlacementVolumeInfo*>
 DNAGeometry::LoadVoxelVolume(const G4String& volumeName, const G4String& filename)
 {
-  if (this->GetVerbosity() > 0) {
+  if (this->GetVerbosity() > 0)
+  {
     G4cout << "Loading Voxel: " << volumeName << G4endl;
   }
 
@@ -398,7 +419,8 @@ DNAGeometry::LoadVoxelVolume(const G4String& volumeName, const G4String& filenam
   auto chemPhysical = new G4Box(volumeName, vxdim, vydim, vzdim);
   auto chemLogical = new G4LogicalVolume(chemPhysical, fpMediumMaterial, volumeName);
 
-  if (this->GetDrawCellVolumes()) {
+  if (this->GetDrawCellVolumes())
+  {
     chemLogical->SetVisAttributes(fpDrawCellAttrs);
   }
 
@@ -412,7 +434,8 @@ DNAGeometry::LoadVoxelVolume(const G4String& volumeName, const G4String& filenam
     new OctreeNode(G4ThreeVector(0, 0, 0), G4ThreeVector(vxdim, vydim, vzdim), 1);
 
   // open and load file
-  if (!utility::Path_exists(filename)) {
+  if (!utility::Path_exists(filename))
+  {
     G4ExceptionDescription errmsg;
     errmsg << "The file: " << filename << " could not be found." << G4endl;
     G4Exception("DNAGeometry::LoadVoxelVolume", "File Not Found", FatalException, errmsg);
@@ -430,22 +453,28 @@ DNAGeometry::LoadVoxelVolume(const G4String& volumeName, const G4String& filenam
   G4int line_number = 0;
   G4int uncommented_line_number = 0;
 
-  if (infile.is_open()) {
-    while (getline(infile, currentline)) {
-      if (currentline[0] != '#') {
+  if (infile.is_open())
+  {
+    while (getline(infile, currentline))
+    {
+      if (currentline[0] != '#')
+      {
         std::vector<G4String> line = utility::Split(currentline, ' ');
         // validation
-        if (uncommented_line_number == 0) {
+        if (uncommented_line_number == 0)
+        {
           line_fields = line.size();
           file_contains_size = (line_fields == 14);
         }
-        if ((line_fields != 10) && (line_fields != 14)) {
+        if ((line_fields != 10) && (line_fields != 14))
+        {
           G4ExceptionDescription errmsg;
           errmsg << filename << " should have 10 or 14 fields, only got " << line_fields << G4endl;
           G4Exception("DNAGeometry::LoadVoxelVolume", "BadFileFormat", FatalErrorInArgument,
                       errmsg);
         }
-        if (line_fields != (G4int)line.size()) {
+        if (line_fields != (G4int)line.size())
+        {
           G4ExceptionDescription errmsg;
           errmsg << "Unexpected number of fields on line " << line_number << " of file " << filename
                  << G4endl << "Expected " << line_fields << " fields, but got " << line.size()
@@ -466,13 +495,16 @@ DNAGeometry::LoadVoxelVolume(const G4String& volumeName, const G4String& filenam
         // lower_name.toLower();
 
         G4int size_offset = (file_contains_size) ? 3 : 0;
-        if (file_contains_size) {
+        if (file_contains_size)
+        {
           mol_size =
             G4ThreeVector(std::stod(line.at(5)) * angstrom, std::stod(line.at(6)) * angstrom,
                           std::stod(line.at(7)) * angstrom);
         }
-        else {
-          if (fMoleculeSizes.count(lower_name) == 0) {
+        else
+        {
+          if (fMoleculeSizes.count(lower_name) == 0)
+          {
             G4ExceptionDescription errmsg;
             errmsg << "A molecule size has not been defined for " << lower_name << G4endl;
             G4Exception("DNAGeometry::LoadVoxelVolume", "MoleculeNotDefined", FatalErrorInArgument,
@@ -492,10 +524,12 @@ DNAGeometry::LoadVoxelVolume(const G4String& volumeName, const G4String& filenam
         thisMolecule.fposition = pos;
         thisMolecule.frotation = rot;
 
-        if (lower_name == "histone") {
+        if (lower_name == "histone")
+        {
           histones.push_back(thisMolecule);
         }
-        else {
+        else
+        {
           molecules.push_back(thisMolecule);
         }
         uncommented_line_number++;
@@ -504,7 +538,8 @@ DNAGeometry::LoadVoxelVolume(const G4String& volumeName, const G4String& filenam
     }
     infile.close();
   }
-  else {
+  else
+  {
     G4ExceptionDescription errmsg;
     errmsg << "Voxel Position file read error" << G4endl << "Name: " << volumeName << G4endl
            << "Filename: " << filename << G4endl << "Format should be: "
@@ -526,9 +561,11 @@ DNAGeometry::LoadVoxelVolume(const G4String& volumeName, const G4String& filenam
 
   // Place Histones
   G4int his_arr_size = histones.size();
-  for (G4int ii = 0; ii != his_arr_size; ++ii) {
+  for (G4int ii = 0; ii != his_arr_size; ++ii)
+  {
     molecule_t thisMolecule = histones[ii];
-    if (this->GetVerbosity() > 4) {
+    if (this->GetVerbosity() > 4)
+    {
       G4cout << "Placing molecule " << ii << ": " << thisMolecule.fname << G4endl;
     }
     // Identify number of histones in voxel volume
@@ -540,48 +577,59 @@ DNAGeometry::LoadVoxelVolume(const G4String& volumeName, const G4String& filenam
 
   // Place Molecules
   G4int mol_arr_size = molecules.size();
-  for (G4int ii = 0; ii != mol_arr_size; ii++) {
+  for (G4int ii = 0; ii != mol_arr_size; ii++)
+  {
     molecule_t thisMolecule = molecules[ii];
-    if (this->GetVerbosity() > 4) {
+    if (this->GetVerbosity() > 4)
+    {
       G4cout << "Placing molecule " << ii << ": " << thisMolecule.fname << G4endl;
     }
     // Identify number of molecules on chain
-    if (thisInfo->GetPairsOnChain(thisMolecule.fchain_id) < (thisMolecule.fbase_idx + 1)) {
+    if (thisInfo->GetPairsOnChain(thisMolecule.fchain_id) < (thisMolecule.fbase_idx + 1))
+    {
       thisInfo->SetPairsOnChain(thisMolecule.fchain_id, thisMolecule.fbase_idx + 1);
     }
 
     // Place Volume
-    if (thisMolecule.fname == "Sugar") {
+    if (thisMolecule.fname == "Sugar")
+    {
       molecule_t phosphate = molecules[ii - 1];
       // G4int phosph_idx = (thisMolecule.strand_id == 0) ? ii - 1 : ii - 1;
       G4int phosph_idx = ii - 1;
-      if ((phosph_idx >= 0) && (phosph_idx < (G4int)mol_arr_size)) {
+      if ((phosph_idx >= 0) && (phosph_idx < (G4int)mol_arr_size))
+      {
         phosphate = molecules[phosph_idx];
-        if (phosphate.fchain_id != thisMolecule.fchain_id) {
+        if (phosphate.fchain_id != thisMolecule.fchain_id)
+        {
           // There is no next sugar, just the voxel wall
           phosphate = molecule_t();
           phosphate.fname = "wall";
         }
       }
-      else {
+      else
+      {
         // There is no next sugar, just the voxel wall
         phosphate = molecule_t();
         phosphate.fname = "wall";
       }
       pv_placement = PlaceSugar(physicsLogical, thisMolecule, phosphate);
     }
-    else if (thisMolecule.fname == "Phosphate") {
+    else if (thisMolecule.fname == "Phosphate")
+    {
       molecule_t sugar;
       G4int sugar_idx = (thisMolecule.fstrand_id == 0) ? ii + 7 : ii - 5;
-      if ((sugar_idx >= 0) && (sugar_idx < mol_arr_size)) {
+      if ((sugar_idx >= 0) && (sugar_idx < mol_arr_size))
+      {
         sugar = molecules[sugar_idx];
-        if (sugar.fchain_id != thisMolecule.fchain_id) {
+        if (sugar.fchain_id != thisMolecule.fchain_id)
+        {
           // There is no next sugar, just the voxel wall
           sugar = molecule_t();
           sugar.fname = "wall";
         }
       }
-      else {
+      else
+      {
         // There is no next sugar, just the voxel wall
         sugar = molecule_t();
         sugar.fname = "wall";
@@ -598,18 +646,22 @@ DNAGeometry::LoadVoxelVolume(const G4String& volumeName, const G4String& filenam
       G4int nextBPidx;
       G4bool endOfChain = false;
       G4bool nextBPexists;
-      if (thisMolecule.fstrand_id == 0) {
+      if (thisMolecule.fstrand_id == 0)
+      {
         oppBasePair = molecules[ii + 3];
         nextBPexists = (ii + 6 < mol_arr_size);
-        if (nextBPexists) {
+        if (nextBPexists)
+        {
           endOfChain = (thisMolecule.fchain_id != molecules[ii + 6].fchain_id);
         }
         nextBPidx = (nextBPexists && !endOfChain) ? ii + 6 : ii - 6;
       }
-      else {
+      else
+      {
         oppBasePair = molecules[ii - 3];
         nextBPexists = (ii - 6 >= 0);
-        if (nextBPexists) {
+        if (nextBPexists)
+        {
           endOfChain = (thisMolecule.fchain_id != molecules[ii - 6].fchain_id);
         }
         nextBPidx = (nextBPexists && !endOfChain) ? ii - 6 : ii + 6;
@@ -617,14 +669,17 @@ DNAGeometry::LoadVoxelVolume(const G4String& volumeName, const G4String& filenam
       nextBasePair = molecules[nextBPidx];
       pv_placement = PlaceBase(physicsLogical, thisMolecule, oppBasePair, nextBasePair, sugar);
     }
-    else {
+    else
+    {
       G4ExceptionDescription errmsg;
       errmsg << "Molecule name: " << thisMolecule.fname << " is invalid." << G4endl << "Aborting"
              << G4endl;
       G4Exception("DNAGeometry::LoadVoxelVolume", "Invalid molecule name", FatalException, errmsg);
     }
-    if (this->GetOverlaps()) {
-      if (pv_placement->CheckOverlaps()) {
+    if (this->GetOverlaps())
+    {
+      if (pv_placement->CheckOverlaps())
+      {
         // NOTE: if there are overlaps, the simulation will probably
         // crash. This is the desired behaviour (Fail Loud)
         G4cout << "Overlap, translation: " << pv_placement->GetFrameTranslation() << G4endl;
@@ -633,7 +688,8 @@ DNAGeometry::LoadVoxelVolume(const G4String& volumeName, const G4String& filenam
         G4cout << "Overlap, rotationZ: " << pv_placement->GetFrameRotation()->colZ() << G4endl;
       }
     }
-    if (this->GetDrawCellVolumes()) {
+    if (this->GetDrawCellVolumes())
+    {
       // do not draw DNA, as we are drawing the cell volume
       pv_placement->GetLogicalVolume()->SetVisAttributes(G4VisAttributes::GetInvisible());
     }
@@ -646,7 +702,8 @@ DNAGeometry::LoadVoxelVolume(const G4String& volumeName, const G4String& filenam
 void DNAGeometry::FillVoxelVectors()
 {
   G4String filename = fFractalCurveFile;
-  if (!utility::Path_exists(filename)) {
+  if (!utility::Path_exists(filename))
+  {
     G4ExceptionDescription errmsg;
     errmsg << "The file: " << filename << " could not be found." << G4endl;
     G4Exception("DNAGeometry::FillVoxelVectors", "File Not Found", FatalException, errmsg);
@@ -661,10 +718,14 @@ void DNAGeometry::FillVoxelVectors()
   fVoxelPositions.clear();
   fVoxelRotations.clear();
 
-  if (infile.is_open()) {
-    while (getline(infile, currentline)) {
-      if (currentline[0] != '#') {
-        try {
+  if (infile.is_open())
+  {
+    while (getline(infile, currentline))
+    {
+      if (currentline[0] != '#')
+      {
+        try
+        {
           G4int pi_or_one = fAnglesAsPi ? pi : 1;
           std::vector<G4String> line = utility::Split(currentline, ' ');
           fVoxelIndices.push_back(std::stoi(line.at(0)));
@@ -676,7 +737,8 @@ void DNAGeometry::FillVoxelVectors()
           fVoxelPositions.push_back(pos);
           fVoxelRotations.push_back(rot * pi_or_one);
         }
-        catch (int exception) {
+        catch (int exception)
+        {
           G4cout << "Voxel Position file read error" << G4endl;
           G4cout << "Got Line: " << currentline << G4endl;
           G4cout << "Format should be: "
@@ -690,7 +752,8 @@ void DNAGeometry::FillVoxelVectors()
     }
     infile.close();
   }
-  else {
+  else
+  {
     G4cout << "Voxel Position file read error on open" << G4endl;
     G4cout << "Format should be: "
            << "IDX KIND POS_X POS_Y POS_Z EUL_PSI EUL_THETA EUL_PHI" << G4endl;
@@ -707,13 +770,16 @@ OctreeNode* DNAGeometry::GetTopOctreeNode(G4LogicalVolume* lv) const
 
 const PlacementVolumeInfo* DNAGeometry::GetPVInfo(const G4LogicalVolume* lv) const
 {
-  if (fInfoMap.find(lv) != fInfoMap.end()) {
+  if (fInfoMap.find(lv) != fInfoMap.end())
+  {
     return fInfoMap.at(lv);
   }
-  else if (fChemToPhys.find(lv) != fChemToPhys.end()) {
+  else if (fChemToPhys.find(lv) != fChemToPhys.end())
+  {
     return fInfoMap.at(fChemToPhys.at(lv));
   }
-  else {
+  else
+  {
     return nullptr;
   }
 }
@@ -723,7 +789,8 @@ void DNAGeometry::PrintOctreeStats()
   G4cout << "Name         Vols     EndNodes  Max(vols/node)" << G4endl;
   G4cout << "----------------------------------------------" << G4endl;
   OctreeNode* currentOctree;
-  for (auto& it : fInfoMap) {
+  for (auto& it : fInfoMap)
+  {
     char buffer[80];
     currentOctree = it.second->GetOctree();
     G4int vols = currentOctree->GetContents().size();
@@ -760,8 +827,10 @@ G4VPhysicalVolume* DNAGeometry::PlacePhosphate(G4LogicalVolume* physicsLogical,
 
   G4VPhysicalVolume* pv_placement;
   G4RotationMatrix* rot_pointer;
-  if (sugar.fname == "wall") {
-    if (this->GetVerbosity() >= 2) {
+  if (sugar.fname == "wall")
+  {
+    if (this->GetVerbosity() >= 2)
+    {
       G4cout << "Wall placement" << G4endl;
     }
     G4ThreeVector abspos(std::abs(thisMolecule.fposition.getX()),
@@ -791,7 +860,8 @@ G4VPhysicalVolume* DNAGeometry::PlacePhosphate(G4LogicalVolume* physicsLogical,
     pv_placement = new G4PVPlacement(rot_pointer, thisMolecule.fposition, molLogic, name,
                                      physicsLogical, false, 0, this->GetOverlaps());
   }
-  else {
+  else
+  {
     // Case where there is a sugar molecule that we would intersect with
     G4ThreeVector z_direction = sugar.fposition - thisMolecule.fposition;
     G4double separation = z_direction.mag();
@@ -841,8 +911,10 @@ G4VPhysicalVolume* DNAGeometry::PlaceSugar(G4LogicalVolume* physicsLogical,
 
   G4VPhysicalVolume* pv_placement;
   G4RotationMatrix* rot_pointer;
-  if (phosphate.fname == "wall") {
-    if (this->GetVerbosity() >= 2) {
+  if (phosphate.fname == "wall")
+  {
+    if (this->GetVerbosity() >= 2)
+    {
       G4cout << "Wall placement" << G4endl;
     }
     G4ThreeVector abspos(std::abs(thisMolecule.fposition.getX()),
@@ -872,7 +944,8 @@ G4VPhysicalVolume* DNAGeometry::PlaceSugar(G4LogicalVolume* physicsLogical,
     pv_placement = new G4PVPlacement(rot_pointer, thisMolecule.fposition, molLogic, name,
                                      physicsLogical, false, 0, this->GetOverlaps());
   }
-  else {
+  else
+  {
     // Get information about the phsophate
     G4ThreeVector z_direction = phosphate.fposition - thisMolecule.fposition;
     G4double separation = z_direction.mag();
@@ -947,19 +1020,24 @@ G4VPhysicalVolume* DNAGeometry::PlaceBase(G4LogicalVolume* physicsLogical,
   G4RotationMatrix first_rot_3(ortho, angle + pi);
   G4RotationMatrix first_rot_4(ortho, angle + 3 * halfpi);
 
-  if (first_rot_1(z_old).dot(z_new) > 0.99) {
+  if (first_rot_1(z_old).dot(z_new) > 0.99)
+  {
     first_rot = first_rot_1;
   }
-  else if (first_rot_2(z_old).dot(z_new) > 0.99) {
+  else if (first_rot_2(z_old).dot(z_new) > 0.99)
+  {
     first_rot = first_rot_2;
   }
-  else if (first_rot_3(z_old).dot(z_new) > 0.99) {
+  else if (first_rot_3(z_old).dot(z_new) > 0.99)
+  {
     first_rot = first_rot_3;
   }
-  else if (first_rot_4(z_old).dot(z_new) > 0.99) {
+  else if (first_rot_4(z_old).dot(z_new) > 0.99)
+  {
     first_rot = first_rot_4;
   }
-  else {
+  else
+  {
     G4cout << "Could not identify first rotation" << G4endl;
   }
 
@@ -975,13 +1053,15 @@ G4VPhysicalVolume* DNAGeometry::PlaceBase(G4LogicalVolume* physicsLogical,
   G4double prev2 = -DBL_MAX;
   G4double val = -DBL_MAX;
   G4RotationMatrix z_rotation(z_new, theta);
-  while (theta <= twopi + interval) {
+  while (theta <= twopi + interval)
+  {
     prev2 = prev1;
     prev1 = val;
     theta += interval;
     z_rotation.rotate(interval, z_new);
     val = z_rotation(y).dot(up);
-    if ((prev1 < val) && (prev1 < prev2)) {
+    if ((prev1 < val) && (prev1 < prev2))
+    {
       // prev1 contains a local minimum
       theta -= interval;
       break;
@@ -994,23 +1074,28 @@ G4VPhysicalVolume* DNAGeometry::PlaceBase(G4LogicalVolume* physicsLogical,
 
   G4LogicalVolume* molLogic = nullptr;
   G4Color color;
-  if (thisMolecule.fname == "Guanine") {
+  if (thisMolecule.fname == "Guanine")
+  {
     color = G4Color::Green();
     molLogic = new G4LogicalVolume(mol, fpGuanineMaterial, name);
   }
-  else if (thisMolecule.fname == "Adenine") {
+  else if (thisMolecule.fname == "Adenine")
+  {
     color = G4Color::Blue();
     molLogic = new G4LogicalVolume(mol, fpAdenineMaterial, name);
   }
-  else if (thisMolecule.fname == "Cytosine") {
+  else if (thisMolecule.fname == "Cytosine")
+  {
     color = G4Color::Cyan();
     molLogic = new G4LogicalVolume(mol, fpCytosineMaterial, name);
   }
-  else if (thisMolecule.fname == "Thymine") {
+  else if (thisMolecule.fname == "Thymine")
+  {
     color = G4Color::Magenta();
     molLogic = new G4LogicalVolume(mol, fpThymineMaterial, name);
   }
-  else {
+  else
+  {
     G4ExceptionDescription errmsg;
     errmsg << "Molecule name: " << thisMolecule.fname << " is invalid." << G4endl << "Aborting"
            << G4endl;
@@ -1091,7 +1176,8 @@ void DNAGeometry::FindNearbyMolecules(const G4LogicalVolume* lv, const G4ThreeVe
                                       double searchRange)
 {
   const PlacementVolumeInfo* pvInfo = GetPVInfo(lv);
-  if (pvInfo == nullptr) {
+  if (pvInfo == nullptr)
+  {
     return;
   }
   // never search more than the radical kill distance
@@ -1117,12 +1203,14 @@ G4bool DNAGeometry::IsInsideHistone(const G4LogicalVolume* lv,
                                     const G4ThreeVector& localPosition) const
 {
   const PlacementVolumeInfo* pvInfo = GetPVInfo(lv);
-  if (pvInfo == nullptr) {
+  if (pvInfo == nullptr)
+  {
     G4cout << " Warning : no PV for IsInsideHistone " << G4endl;
     return false;
   }
 
-  if (!fUseHistoneScav) {
+  if (!fUseHistoneScav)
+  {
     return false;
   }
 
@@ -1139,25 +1227,30 @@ void DNAGeometry::BasePairIndexTest()
   G4cout << "------------------------" << G4endl;
   G4cout << "Begin BasePairIndexTest" << G4endl;
   G4bool pass = true;
-  for (G4int ii = 0; ii != GetNumberOfChains(); ii++) {
+  for (G4int ii = 0; ii != GetNumberOfChains(); ii++)
+  {
     G4cout << "Testing Chain " << ii << G4endl;
     std::vector<int64_t> test_vector;  // dousatsu
     // std::vector<long long> test_vector;//ORG
     int64_t start_idx;
     int64_t end_idx;  // dousatsu
     // long long start_idx, end_idx;//ORG
-    for (G4int jj = 0; jj != (G4int)fPlacementTransformations.size(); jj++) {
+    for (G4int jj = 0; jj != (G4int)fPlacementTransformations.size(); jj++)
+    {
       start_idx = GetStartIdx(jj, ii);
       end_idx = GetEndIdx(jj, ii);
 
       test_vector.push_back(start_idx);
       test_vector.push_back(end_idx);
     }
-    for (auto it = test_vector.begin(); it != test_vector.end(); it++) {
+    for (auto it = test_vector.begin(); it != test_vector.end(); it++)
+    {
       if (it == test_vector.begin())  // exception because start of vector
       {
-        if (it + 1 != test_vector.end()) {
-          if (*it > *(it + 1)) {
+        if (it + 1 != test_vector.end())
+        {
+          if (*it > *(it + 1))
+          {
             G4ExceptionDescription errmsg;
             errmsg << "BasePairIndexTest fails at start of test. "
                    << "The index " << *(it + 1) << " occurs after " << (*it) << "." << G4endl;
@@ -1167,7 +1260,8 @@ void DNAGeometry::BasePairIndexTest()
       }
       else if (it == test_vector.end() - 1)  // exception because vec end
       {
-        if (*it < *(it - 1)) {
+        if (*it < *(it - 1))
+        {
           G4ExceptionDescription errmsg;
           errmsg << "BasePairIndexTest fails. "
                  << "The index " << *(it - 1) << " occurs before " << (*it) << "." << G4endl;
@@ -1176,13 +1270,15 @@ void DNAGeometry::BasePairIndexTest()
       }
       else  // default case
       {
-        if (*it < *(it - 1)) {
+        if (*it < *(it - 1))
+        {
           G4ExceptionDescription errmsg;
           errmsg << "BasePairIndexTest fails. "
                  << "The index " << *(it - 1) << " occurs before " << (*it) << "." << G4endl;
           G4Exception("DNAGeometry::BasePairIndexTest", "ERR_TEST_FAIL", FatalException, errmsg);
         }
-        if (*it > *(it + 1)) {
+        if (*it > *(it + 1))
+        {
           G4ExceptionDescription errmsg;
           errmsg << "BasePairIndexTest fails. "
                  << "The index " << *(it + 1) << " occurs after " << (*it) << "." << G4endl;
@@ -1191,7 +1287,8 @@ void DNAGeometry::BasePairIndexTest()
       }
     }
   }
-  if (pass) {
+  if (pass)
+  {
     G4cout << "BasePairIndexTest passed" << G4endl;
     G4cout << "------------------------" << G4endl;
   }
@@ -1229,7 +1326,8 @@ int64_t DNAGeometry::GetGlobalUniqueID(G4VPhysicalVolume* dnavol, const G4VTouch
 
   chainIdx = this->GetGlobalChain(placeIdx, chainIdx);
   // long long globalPair = baseIdx + this->GetStartIdx(placeIdx, chainIdx);
-  if (this->GetStrandsFlipped(placeIdx)) {
+  if (this->GetStrandsFlipped(placeIdx))
+  {
     strandIdx = (strandIdx + 1) % 2;
   }
 
@@ -1239,7 +1337,8 @@ int64_t DNAGeometry::GetGlobalUniqueID(G4VPhysicalVolume* dnavol, const G4VTouch
   int64_t val4 = molecules * placements * 2 * chainIdx;
   int64_t val5 = molecules * placements * 2 * chains * baseIdx;
   int64_t sum = val1 + val2 + val3 + val4 + val5;
-  if (sum < 0) {
+  if (sum < 0)
+  {
     G4ExceptionDescription errmsg;
     errmsg << "v1: " << val1 << G4endl << "v2: " << val2 << G4endl << "v3: " << val3 << G4endl
            << "v4: " << val4 << G4endl << "v5: " << val5 << G4endl << "sum: " << sum << G4endl
@@ -1266,7 +1365,8 @@ int64_t DNAGeometry::GetGlobalUniqueIDTest(int64_t mol, int64_t placeIdx, int64_
   // long long molecules  = ::molecule::Count;//ORG
 
   chainIdx = this->GetGlobalChain(placeIdx, chainIdx);
-  if (this->GetStrandsFlipped(placeIdx)) {
+  if (this->GetStrandsFlipped(placeIdx))
+  {
     strandIdx = (strandIdx + 1) % 2;
   }
 
@@ -1276,7 +1376,8 @@ int64_t DNAGeometry::GetGlobalUniqueIDTest(int64_t mol, int64_t placeIdx, int64_
   int64_t val4 = molecules * placements * 2 * chainIdx;
   int64_t val5 = molecules * placements * 2 * chains * baseIdx;
   int64_t sum = val1 + val2 + val3 + val4 + val5;
-  if (sum < 0) {
+  if (sum < 0)
+  {
     G4ExceptionDescription errmsg;
     errmsg << "v1: " << val1 << G4endl << "v2: " << val2 << G4endl << "v3: " << val3 << G4endl
            << "v4: " << val4 << G4endl << "v5: " << val5 << G4endl << "sum: " << sum << G4endl
@@ -1301,11 +1402,15 @@ void DNAGeometry::UniqueIDTest()
 
   G4bool pass = true;
   G4int counter = 0;
-  for (G4int pment = 0; pment != (placements); ++pment) {
-    for (G4int chain = 0; chain != (chains); ++chain) {
-      for (G4int mol = 0; mol != (molecules); ++mol) {
+  for (G4int pment = 0; pment != (placements); ++pment)
+  {
+    for (G4int chain = 0; chain != (chains); ++chain)
+    {
+      for (G4int mol = 0; mol != (molecules); ++mol)
+      {
         // repeat 10 times along the strand/chain/molecule
-        for (int64_t ii = 0; ii != 10; ++ii) {
+        for (int64_t ii = 0; ii != 10; ++ii)
+        {
           counter++;
           G4int strand = G4UniformRand() > 0.5 ? 0 : 1;
           G4int basepair = (G4int)basepairs * G4UniformRand();  // dousatsu
@@ -1344,7 +1449,8 @@ void DNAGeometry::UniqueIDTest()
       }
     }
   }
-  if (!pass) {
+  if (!pass)
+  {
     G4Exception("DNAGeometry::UniqueIDTest", "ERR_TEST_FAIL", FatalException,
                 "Algorithm to generate unique ID's failed");
   }
@@ -1356,7 +1462,8 @@ void DNAGeometry::UniqueIDTest()
 G4Material* DNAGeometry::GetMaterialFromUniqueID(int64_t idx) const
 {
   molecule mol = GetMoleculeFromUniqueID(idx);
-  switch (mol) {
+  switch (mol)
+  {
     case ::molecule::SUGAR:
       return fpSugarMaterial;
     case ::molecule::PHOSPHATE:
@@ -1465,8 +1572,10 @@ int64_t DNAGeometry::GetBasePairFromUniqueID(int64_t idx) const
 int64_t DNAGeometry::GetMaxBPIdx() const  // dousatsu
 {
   int64_t mx = 0;  // dousatsu
-  for (auto val : std::get<2>(*fPlacementTransformations.end())) {
-    if (val > mx) {
+  for (auto val : std::get<2>(*fPlacementTransformations.end()))
+  {
+    if (val > mx)
+    {
       mx = val;
     }
   }
@@ -1479,8 +1588,10 @@ G4int DNAGeometry::GetLocalChain(G4int vol_idx, G4int global_chain) const
 {
   auto chains = std::get<0>(fPlacementTransformations[vol_idx]);
   G4int local = 0;
-  for (auto chain : chains) {
-    if (global_chain == chain) {
+  for (auto chain : chains)
+  {
+    if (global_chain == chain)
+    {
       return local;
     }
     local++;
@@ -1493,14 +1604,17 @@ G4int DNAGeometry::GetLocalChain(G4int vol_idx, G4int global_chain) const
 G4LogicalVolume* DNAGeometry::GetMatchingPhysVolume(G4LogicalVolume* chem) const
 {
   auto it = fChemToPhys.find(chem);
-  if (it != fChemToPhys.end()) {
+  if (it != fChemToPhys.end())
+  {
     return it->second;
   }
-  else if (fPhysToChem.find(chem) != fPhysToChem.end()) {
+  else if (fPhysToChem.find(chem) != fPhysToChem.end())
+  {
     G4cout << "A phyics volume was used to find a chem volume" << G4endl;
     return chem;
   }
-  else {
+  else
+  {
     return nullptr;
   }
 }
@@ -1510,14 +1624,17 @@ G4LogicalVolume* DNAGeometry::GetMatchingPhysVolume(G4LogicalVolume* chem) const
 G4LogicalVolume* DNAGeometry::GetMatchingChemVolume(G4LogicalVolume* physics) const
 {
   auto it = fPhysToChem.find(physics);
-  if (it != fPhysToChem.end()) {
+  if (it != fPhysToChem.end())
+  {
     return it->second;
   }
-  else if (fChemToPhys.find(physics) != fChemToPhys.end()) {
+  else if (fChemToPhys.find(physics) != fChemToPhys.end())
+  {
     G4cout << "A chem volume was used to find a physics volume" << G4endl;
     return physics;
   }
-  else {
+  else
+  {
     return nullptr;
   }
 }
@@ -1534,15 +1651,19 @@ void DNAGeometry::AddChangeMoleculeSize(const G4String& name, const G4ThreeVecto
   G4String lower_name = name;
   // lower_name.toLower();
   G4StrUtil::to_lower(lower_name);
-  if (!(fEnableCustomMoleculeSizes)) {
+  if (!(fEnableCustomMoleculeSizes))
+  {
     G4cerr << "Custom Molecule Sizes need to be enabled first" << G4endl;
   }
-  else {
-    if (fMoleculeSizes.count(lower_name) == 0) {
+  else
+  {
+    if (fMoleculeSizes.count(lower_name) == 0)
+    {
       // add molecule
       fMoleculeSizes[lower_name] = size;
     }
-    else {
+    else
+    {
       // error message for replacement
       G4cout << lower_name << " is already defined in molecule size, I will update" << G4endl
              << " this molecule's size from" << fMoleculeSizes[lower_name] << G4endl << " to "

@@ -62,7 +62,8 @@ RE05PrimaryGeneratorMessenger::~RE05PrimaryGeneratorMessenger()
 
 void RE05PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fGenCmd) {
+  if (command == fGenCmd)
+  {
     fMyAction->SetHEPEvtGenerator(newValue == "PYTHIA");
   }
 }
@@ -73,11 +74,14 @@ G4String RE05PrimaryGeneratorMessenger::GetCurrentValue(G4UIcommand* command)
 {
   G4String cv;
 
-  if (command == fGenCmd) {
-    if (fMyAction->GetHEPEvtGenerator()) {
+  if (command == fGenCmd)
+  {
+    if (fMyAction->GetHEPEvtGenerator())
+    {
       cv = "PYTHIA";
     }
-    else {
+    else
+    {
       cv = "particleGun";
     }
   }

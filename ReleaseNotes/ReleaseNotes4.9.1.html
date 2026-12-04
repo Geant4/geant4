@@ -152,7 +152,7 @@ to:
 <P> </P>
 <B>Hadronic physics</B>
 <P> </P>
-Gamma level file warnings in <TT>G4NuclearLevelManager</TT> have been 
+Gamma level file warnings in <TT>G4NuclearLevelManager</TT> have been
 suppressed, so if an isotope has no data, no warning will be issued.
 To turn them on again, set the pre-compiler flag <TT>GAMMAFILEWARNING</TT>
 as follows:
@@ -254,7 +254,7 @@ Please see the last section for the corresponding details.
     aimed for expert use currently, as validation is starting.<br>
     The binary cascade can now be used for pions, benefiting from a bug fix for
     incident pions; validation is in progress.</LI>
-<LI>The first,  alpha release of  the new   INCL (Liege) cascade module is included. This will be an alternative to the 
+<LI>The first,  alpha release of  the new   INCL (Liege) cascade module is included. This will be an alternative to the
     Binary and Bertini cascades,  are already offered in Geant4, and valid up
     to <TT>3 GeV</TT>. It has been converted from the Fortran implementation and its  validation is ongoing.</LI>
 <LI>First, alpha release of new QMD (quantum molecular dynamics) nucleus-nucleus
@@ -285,7 +285,7 @@ The new physics lists are:
 
 <B>Command-based scoring</B>
 <UL>
-<LI>The user can 
+<LI>The user can
     use this new ability to score on an arbitrary three-dimensional scoring mesh, using only new user commands. No user code needs be
     written to apply the scoring. It utilises a parallel world making the mesh geometry
     can be independent of the mass geometry. An arbitrary number of physics
@@ -293,7 +293,7 @@ The new physics lists are:
     to the mesh. After scoring has been applied (i.e. after the run), the user
     can visualize the score map and also dump scores into a file. Relevant
     UI commands are listed in the Application Developers Guide, and the new
-    <TT>extended/runAndEvent/RE03</TT> example demonstrates their usage.</LI> 
+    <TT>extended/runAndEvent/RE03</TT> example demonstrates their usage.</LI>
 <LI>Command-based scoring is in Beta release; commands and methods are subject
     to modification in future releases. Feedback will be greatly appreciated.</LI>
 </UL>
@@ -329,14 +329,14 @@ The new physics lists are:
 <LI>Correct time is now set for secondaries, instead of global time. This will
     primarily affect neutron times for users of the HP neutron package.</LI>
 <LI>An angular distribution bug in Bertini cascade has been fixed. Previously,
-    double differential cross sections showed an excess of events at high 
+    double differential cross sections showed an excess of events at high
     energy and small to medium scattering angles. The fix removes this by
     using an <TT>exp(t)</TT> distribution for nucleon-nucleon scattering above
     <TT>2.8 GeV</TT>. This will result in only a small reduction of average
     particle energy in the secondaries.</LI>
-<LI>Bug fix in quasi-elastic scattering may cause shower shapes to be a bit 
+<LI>Bug fix in quasi-elastic scattering may cause shower shapes to be a bit
     shorter and wider when using QGSC/QGSP physics lists.</LI>
-</UL>  
+</UL>
 
 <P> </P>
 <A NAME="6."></A>
@@ -372,9 +372,9 @@ that any of these lead to incorrect run-time behaviour.
 
 The following message can be written to standard output at the end of a program:
 <PRE>
-    G4Transportation: Statistics for looping particles 
-       Sum of energy of loopers killed: 
-       Max energy of loopers killed: 
+    G4Transportation: Statistics for looping particles
+       Sum of energy of loopers killed:
+       Max energy of loopers killed:
 </PRE>
 It provides the total energy (in <TT>MeV</TT>) of tracks  killed due to
 excessive number of steps ('looping') during the simulation, and the maximum
@@ -528,7 +528,7 @@ please refer to the corresponding History files provided in most packages):
             particles.</LI>
         <LI>Fixed old bug in <TT>SampleCosineTheta()</TT>: now the value of
             <TT>prob</TT> is always between <TT>[0,1]</TT>.</LI>
-        <LI>Compare new value of safety with zero after sampling of 
+        <LI>Compare new value of safety with zero after sampling of
             lateral displacement to identify if track is on boundary.</LI>
         <LI>Changed initialisation for ions: protecting parameters from
             modification.</LI>
@@ -636,7 +636,7 @@ please refer to the corresponding History files provided in most packages):
     <LI><TT>G4VMultipleScattering</TT>:
         <UL>
         <LI>Use <TT>SampleScattering()</TT> method in <TT>PostStep</TT>.</LI>
-        <LI>Added vector of cuts for electrons (needed for combined multiple 
+        <LI>Added vector of cuts for electrons (needed for combined multiple
             scattering processes).</LI>
         </UL></LI>
     <LI><TT>G4EmCalculator</TT>: fixed default region name.</LI>
@@ -736,24 +736,24 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
 <LI><B>Transportation</B>
     <UL>
- 
+
     <LI><TT>G4Transportation</TT>:
         <UL>
         <LI>Modified behaviour of  <TT>G4Navigator</TT>
-            for small straight steps - when a track does less than the safety. 
-			Before only a simple, quick estimation of the starting point's safety was done, using the 
-			last available value of the isotropic safety (from the Navigator). 
-			Now the navigator is called to compute this safety. This  improves the value 
-			and avoids roundoff issues. It gives better stability in comparisons with 
-			CoupledTransportation. The costs are additional calls to the Navigator. 
-			A new  method  <TT>EnableShortStepOptimisation</TT> controls this. 
+            for small straight steps - when a track does less than the safety.
+			Before only a simple, quick estimation of the starting point's safety was done, using the
+			last available value of the isotropic safety (from the Navigator).
+			Now the navigator is called to compute this safety. This  improves the value
+			and avoids roundoff issues. It gives better stability in comparisons with
+			CoupledTransportation. The costs are additional calls to the Navigator.
+			A new  method  <TT>EnableShortStepOptimisation</TT> controls this.
 			Note:  this only affects  neutral particles and charged particles when no field is present.  </LI>
         <LI>Fixed <TT>StartTracking()</TT> to reset number of looping steps
             and to clear propagator state ( issue with caching of safety, which is multi-valued in case of
             overlaps, is now addressed.)</LI>
         <LI> Change to enable a user to switch on a global field (off was already
-            possible), when a track goes between volume (or regions) of a setup. Was response 
-			to requirement of ATLAS. Done by moving the call to <tt>ConfigureForTrack()</tt> 
+            possible), when a track goes between volume (or regions) of a setup. Was response
+			to requirement of ATLAS. Done by moving the call to <tt>ConfigureForTrack()</tt>
 		    before the check for zero field, in <tt>AlongStepGPIL()</tt>.</LI>
         </UL></LI>
 	<LI><TT>G4CoupledTransportation</TT>:
@@ -837,7 +837,7 @@ please refer to the corresponding History files provided in most packages):
         </UL></LI>
     <LI><TT>G4Navigator</TT>:
         <UL>
-        <LI>Corrected calculation of <TT>fStepEndPoint</TT> in 
+        <LI>Corrected calculation of <TT>fStepEndPoint</TT> in
             <TT>ComputeStep()</TT> for case of step not limited by geometry.</LI>
         <LI>Replaced call to <TT>LocateGlobalPointWithinVolume()</TT> with
             calls to sub-navigators.</LI>
@@ -860,7 +860,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>Reuse <TT>fVerbose</TT> from <TT>G4Navigator</TT> in
         <TT>G4MultipleNavigator</TT> and some cleanup.</LI>
     <LI><TT>G4SafetyHelper</TT>: Improved <TT>ComputeSafety()</TT> not to
-        call <TT>G4Navigator</TT> if exactly on safety 'center'.</LI>  
+        call <TT>G4Navigator</TT> if exactly on safety 'center'.</LI>
     <LI>Fix in <TT>G4ReplicaNavigation::DistanceToOut()</TT> for exact
         classification of the linear step for Cartesian case.</LI>
     <LI>Made <TT>IdentifyAndPlaceSolid()</TT> method inlined in
@@ -1070,7 +1070,7 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
 <LI><B>Re-Parameterized Gheisha</B>
     <UL>
-    <LI>First version of a 'Re-Parameterized Gheisha-style' model. This 
+    <LI>First version of a 'Re-Parameterized Gheisha-style' model. This
         version is essentially a re-factored copy of the low energy
         parameterized model which also contains several bug fixes and
         physics improvements.</LI>
@@ -1089,7 +1089,7 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
 <LI><B>Utils</B>
     <UL>
-    <LI>Removed initialization by random number of angular momentum vector 
+    <LI>Removed initialization by random number of angular momentum vector
         from <TT>G4Fragment</TT> constructors which could cause change of
         random sequence after physics initialisation.</LI>
     <LI>Use production version of G4Fancy3DNucleus.</LI>
@@ -1169,7 +1169,7 @@ please refer to the corresponding History files provided in most packages):
 <LI>New physics list QGSC_BERT; use QGSC down in energy to overlap with BERT. LEP is not
     used for proton, neutron, pions, kaons, except for neutron capture and
     neutron induced fission.</LI>
-<LI>New physics list FTFP_BERT: FTFP with Bertini cascade.The energy ranges of FTFP and BERT 
+<LI>New physics list FTFP_BERT: FTFP with Bertini cascade.The energy ranges of FTFP and BERT
     overlap, so LEP is not used for proton, neutron, pions, kaons, except for neutron capture and
     neutron induced fission.</LI>
 <LI>New physics list QGS_BIC, equivalent to QGSP_BIC, but using binary also for

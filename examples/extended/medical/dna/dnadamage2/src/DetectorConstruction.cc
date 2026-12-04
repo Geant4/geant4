@@ -94,25 +94,30 @@ DetectorConstruction::~DetectorConstruction()
 
 void DetectorConstruction::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fSizeCmd) {
+  if (command == fSizeCmd)
+  {
     G4double size = fSizeCmd->GetNewDoubleValue(newValue);
     SetSize(size);
   }
 
-  if (command == fpPlasmidNbUI) {
+  if (command == fpPlasmidNbUI)
+  {
     fNbOfPlasmids = fpPlasmidNbUI->GetNewIntValue(newValue);
   }
 
-  if (command == fpOffSetFileUI) {
+  if (command == fpOffSetFileUI)
+  {
     G4String File = newValue;
     ReadOffsetFile(File);
   }
 
-  if (command == fpPlasmidFile) {
+  if (command == fpPlasmidFile)
+  {
     fPlasmidFile = newValue;
   }
 
-  if (command == fpUseDNA) {
+  if (command == fpUseDNA)
+  {
     fUseDNAVolumes = fpUseDNA->GetNewBoolValue(newValue);
   }
 }
@@ -173,7 +178,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   fSampleDNAPositions = GeoImport.GetMoleculesPositions();
   fSampleDNADetails = GeoImport.GetMoleculesDetails();
 
-  for (int i = 0; i < fNbOfPlasmids; i++) {
+  for (int i = 0; i < fNbOfPlasmids; i++)
+  {
     if (fUseDNAVolumes)
       new G4PVPlacement(0, fVOffset[i], logicStraightVoxel, "VoxelStraight", logicWorld, true, i);
     AddDNAInformation(i, fVOffset[i]);
@@ -215,9 +221,11 @@ void DetectorConstruction::ConstructSDandField()
 
   // Attach Detectors to Plasmid Volumes
   G4LogicalVolumeStore* theLogicalVolumes = G4LogicalVolumeStore::GetInstance();
-  for (size_t t = 0; t < theLogicalVolumes->size(); t++) {
+  for (size_t t = 0; t < theLogicalVolumes->size(); t++)
+  {
     G4String lVolumeName = (*theLogicalVolumes)[t]->GetName();
-    if (lVolumeName != "LWorld") {
+    if (lVolumeName != "LWorld")
+    {
       (*theLogicalVolumes)[t]->SetSensitiveDetector(mfDetector);
     }
   }
@@ -234,13 +242,16 @@ void DetectorConstruction::ReadOffsetFile(G4String file)
   OffSetFile.open(file);
   G4double x, y, z;
 
-  if (!OffSetFile) {
+  if (!OffSetFile)
+  {
     G4cout << "Plasmid Offset positions file not found!!!" << G4endl;
     exit(1);
   }
 
-  else {
-    while (OffSetFile >> x >> y >> z) {
+  else
+  {
+    while (OffSetFile >> x >> y >> z)
+    {
       fVOffset.push_back(G4ThreeVector(x * nm, y * nm, z * nm));
     }
   }
@@ -250,7 +261,8 @@ void DetectorConstruction::ReadOffsetFile(G4String file)
 
 void DetectorConstruction::AddDNAInformation(G4int copy, G4ThreeVector offset)
 {
-  for (size_t i = 0; i < fSampleDNANames.size(); i++) {
+  for (size_t i = 0; i < fSampleDNANames.size(); i++)
+  {
     fDNANames.push_back(fSampleDNANames[i]);
     fDNAPositions.push_back(fSampleDNAPositions[i] + offset);
 

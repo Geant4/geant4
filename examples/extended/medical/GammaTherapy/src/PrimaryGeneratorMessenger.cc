@@ -146,38 +146,49 @@ void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newVa
 {
   if (fVerbose) G4cout << "PrimaryGeneratorMessenger: Next command value = " << newValue << G4endl;
 
-  if (command == fBeamXCmd) {
+  if (command == fBeamXCmd)
+  {
     fGen->SetBeamX(fBeamXCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fBeamYCmd) {
+  if (command == fBeamYCmd)
+  {
     fGen->SetBeamY(fBeamYCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fBeamZCmd) {
+  if (command == fBeamZCmd)
+  {
     fGen->SetBeamZ(fBeamZCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fSigmaXCmd) {
+  if (command == fSigmaXCmd)
+  {
     fGen->SetBeamSigmaX(fSigmaXCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fSigmaYCmd) {
+  if (command == fSigmaYCmd)
+  {
     fGen->SetBeamSigmaY(fSigmaYCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fSigmaZCmd) {
+  if (command == fSigmaZCmd)
+  {
     fGen->SetBeamSigmaZ(fSigmaZCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fSigmaECmd) {
+  if (command == fSigmaECmd)
+  {
     fGen->SetBeamSigmaE(fSigmaECmd->GetNewDoubleValue(newValue));
   }
-  if (command == fBeamECmd) {
+  if (command == fBeamECmd)
+  {
     G4double e = fBeamECmd->GetNewDoubleValue(newValue);
     fGen->SetBeamEnergy(e);
   }
-  if (command == fMaxThetaCmd) {
+  if (command == fMaxThetaCmd)
+  {
     fGen->SetBeamMinCosTheta(std::cos(fMaxThetaCmd->GetNewDoubleValue(newValue)));
   }
-  if (command == fThetaCmd) {
+  if (command == fThetaCmd)
+  {
     fGen->SetSigmaTheta(fThetaCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fRandCmd) {
+  if (command == fRandCmd)
+  {
     fGen->SetRandom(newValue);
   }
 

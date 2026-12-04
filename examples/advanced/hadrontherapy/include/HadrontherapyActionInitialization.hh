@@ -26,8 +26,8 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyActionInitialization_h
-#define HadrontherapyActionInitialization_h 1
+#ifndef HADRONTHERAPYACTIONINITIALIZATION_H
+#define HADRONTHERAPYACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
@@ -44,13 +44,8 @@ class HadrontherapyActionInitialization : public G4VUserActionInitialization
     virtual void Build() const;
 
   private:
-   // G4VUserDetectorConstruction* fDetectorConstruction;
-  //  G4GeneralParticleSource *masterGPS;
-
-    
-    
+    // G4VUserDetectorConstruction* fDetectorConstruction;
+    //  G4GeneralParticleSource *masterGPS;
 };
 
 #endif
-
-    

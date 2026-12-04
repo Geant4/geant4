@@ -132,7 +132,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
   G4double z = sliceZ - targetZ;
 
-  for (G4int i = 0; i < nSlices; i++) {
+  for (G4int i = 0; i < nSlices; i++)
+  {
     // physC =
     new G4PVPlacement(0, G4ThreeVector(0.0, 0.0, z), fLogicTarget, "Target", logicCheck, false, i);
     z += 2.0 * sliceZ;
@@ -163,10 +164,12 @@ void DetectorConstruction::SetTargetMaterial(const G4String& mat)
   // search the material by its name
   G4Material* material = G4NistManager::Instance()->FindOrBuildMaterial(mat);
 
-  if (material && material != fTargetMaterial) {
+  if (material && material != fTargetMaterial)
+  {
     HistoManager::GetPointer()->SetTargetMaterial(material);
     fTargetMaterial = material;
-    if (fLogicTarget) {
+    if (fLogicTarget)
+    {
       fLogicTarget->SetMaterial(fTargetMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -180,9 +183,11 @@ void DetectorConstruction::SetWorldMaterial(const G4String& mat)
   // search the material by its name
   G4Material* material = G4NistManager::Instance()->FindOrBuildMaterial(mat);
 
-  if (material && material != fWorldMaterial) {
+  if (material && material != fWorldMaterial)
+  {
     fWorldMaterial = material;
-    if (fLogicWorld) {
+    if (fLogicWorld)
+    {
       fLogicWorld->SetMaterial(fWorldMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -193,7 +198,8 @@ void DetectorConstruction::SetWorldMaterial(const G4String& mat)
 
 void DetectorConstruction::SetTargetRadius(G4double val)
 {
-  if (val > 0.0) {
+  if (val > 0.0)
+  {
     fRadius = val;
     G4RunManager::GetRunManager()->GeometryHasBeenModified();
   }

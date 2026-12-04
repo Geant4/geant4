@@ -65,7 +65,7 @@ G4CascadeSampler<NBINS, NMULT>::findFinalStateIndex(G4int mult, G4double ke, con
 {
   G4int start = index[mult - 2];
   G4int stop = index[mult - 1];
-  if (stop - start <= 1) return start;  // Avoid unnecessary work
+  if (stop - start <= 1) return 0;  // Avoid unnecessary work; index is relative to start
 
   fillSigmaBuffer(ke, xsec, start, stop);
   return sampleFlat();

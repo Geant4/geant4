@@ -65,7 +65,8 @@ LXeWLSSlab::LXeWLSSlab(G4RotationMatrix* pRot, const G4ThreeVector& tlate,
   rm->rotateY(90. * deg);
 
   // Place fibers
-  for (G4int i = 0; i < fNfibers; ++i) {
+  for (G4int i = 0; i < fNfibers; ++i)
+  {
     G4double Y = -(spacing) * (fNfibers - 1) * 0.5 + i * spacing;
     new LXeWLSFiber(rm, G4ThreeVector(0., Y, 0.), fScintSlab_log, false, 0, fConstructor);
   }

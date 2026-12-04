@@ -12,8 +12,8 @@ detailed list of fixes/additions, please refer to the related History files):
     - internal reorganisation of the EnergyLoss classes.
       Introduced one level of abstraction through the G4VEnergyLoss class
       for muons, electrons and hadrons.
-    - introduced new functionalities for the energy loss fluctuation model, 
-      and bug fixes.  
+    - introduced new functionalities for the energy loss fluctuation model,
+      and bug fixes.
     - removed *Plus* process classes and merged to standard processes:
       optimized generation of delta rays near the geometrical boudaries is
       now performed as the default.
@@ -21,7 +21,7 @@ detailed list of fixes/additions, please refer to the related History files):
     - bugs fixed in G4eIonisation and G4hIonisation.
     - absolute min gamma energy fixed to 10 keV in G4eBremsstrahlung.
     - bugs fixed in G4MuIonisation and G4MuPairProduction.
-      Updated Physics Reference Manual for muon processes. 
+      Updated Physics Reference Manual for muon processes.
     - Added new models of Transition Radiation radiators
       in processes/parametrisation.
 
@@ -46,7 +46,7 @@ detailed list of fixes/additions, please refer to the related History files):
   - magneticfield:
     o corrected helical steppers.
     o fix in G4LineSection to prevent divisions by 0 and sqrt(<0).
-    o modified method for finding new trial step in G4ChordFinder. 
+    o modified method for finding new trial step in G4ChordFinder.
   - management:
     o design change in G4VSolid for visualization utilities: changed pure
       virtual method G4VSolid::GetExtent() to virtual. Added default
@@ -92,7 +92,7 @@ detailed list of fixes/additions, please refer to the related History files):
     o Implemented temporary solution for association of placements
       with manifolded solids for advanced BREP shape representations.
   - volumes:
-    o introduced kCarTolerance for check over taken step length and 
+    o introduced kCarTolerance for check over taken step length and
       TruePathLength in G4PropagatorInField::ComputeStep().
     o fixes in G4ReplicaNavigation::ComputeStep() for zero-step length
       loops observed when point is on boundary.
@@ -107,7 +107,7 @@ detailed list of fixes/additions, please refer to the related History files):
       vector in default constructor of vector collections.
     - Changed implementation of G4Integrator to a template class.
     - Config: implemented modular setup. Now system specific configurations
-      are grouped in separated files $G4SYSTEM.gmk and placed in the new 
+      are grouped in separated files $G4SYSTEM.gmk and placed in the new
       directory config/sys.
 
   o Graphics Representations:
@@ -154,7 +154,7 @@ detailed list of fixes/additions, please refer to the related History files):
     ----------
     - Introduced new G4UITerminal (G4UItcsh) with UNIX-like shell
       (currently fully tested only on Linux-g++ and SUN-CC systems).
-    
+
   o Particles:
     ---------
     - Full migration to STL performed.
@@ -194,7 +194,7 @@ detailed list of fixes/additions, please refer to the related History files):
     - Bug fix in G4PhysicalVolumeModel for replicas.
 
 
-Notes: 
+Notes:
 
   o  Geant4 2.0 is based on STL and can be installed with strict
      ISO/ANSI C++ compliant setup or not. See notes below.
@@ -251,7 +251,7 @@ Platforms configured but not tested and not supported:
 2. LHC++ and CLHEP 1.5
 ----------------------
 
-Geant4 2.0 requires the installation of CLHEP 1.5. 
+Geant4 2.0 requires the installation of CLHEP 1.5.
 
 See CLHEP 1.5 (http://cern.ch/clhep/INSTALLATION/clhep.html).
 
@@ -264,11 +264,11 @@ package, you need to edit the CLHEP installation scripts and add the
 corresponding entry.
 
 Geant4 2.0 coworks with LHC++ 2.0.0 and components included therein:
-  Objectivity 5.2.1 
+  Objectivity 5.2.1
   ObjectSpace 2.1
-  HepODBMS 0.3.1.3 
+  HepODBMS 0.3.1.3
   CLHEP 1.5.0.0
- 
+
 3. The Standard Template Library
 --------------------------------
 
@@ -323,7 +323,7 @@ has remained on correct behaviour, rather than performance.
   installation of the libraries and the compilation of the examples.
   Most of them can be safely ignored.  It is annoying but hard to get
   rid of them due to various reasons.
-  
+
   For the detail of the warning messages, please refer to the release
   note of Geant4 1.0.
 
@@ -346,7 +346,7 @@ has remained on correct behaviour, rather than performance.
       behavior when running in interactive-mode on DEC-cxx 6.1 in
       ISO/ANSI mode. We tested the bug has been fixed in more recent
       versions of the compiler.
-      
+
   o SUN Solaris 5.6, C++ 5.0 patches 107357-07, 107311-09.
 
       Due to a compiler bug, some code in Geant4 cannot be compiled in
@@ -382,7 +382,7 @@ on reducing them.
 The following messages can be written to error output while tracking.  We
 believe none give rise to incorrect behaviour.
 
-  o G4PropagateInField: Warning: Particle is looping 
-    -  tracking in field will be stopped. 
+  o G4PropagateInField: Warning: Particle is looping
+    -  tracking in field will be stopped.
        It has performed 10000 steps in Field  while a maximum of 10000
-       are allowed. 
+       are allowed.

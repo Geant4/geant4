@@ -173,7 +173,7 @@ xercesc::DOMAttr* G4GDMLWrite::NewAttribute(const G4String& name, const G4double
   xercesc::XMLString::release(&tempStr);
 
   std::ostringstream ostream;
-  ostream.precision(15);
+  ostream.precision(highPrecisionExport ? 18 : 15);
   ostream << value;
   G4String str = ostream.str();
 
@@ -393,6 +393,12 @@ void G4GDMLWrite::AddAuxiliary(G4GDMLAuxStructType myaux)
 void G4GDMLWrite::SetOutputFileOverwrite(G4bool flag)
 {
   overwriteOutputFile = flag;
+}
+
+// --------------------------------------------------------------------
+void G4GDMLWrite::SetHighPrecisionExport(G4bool flag)
+{
+  highPrecisionExport = flag;
 }
 
 // --------------------------------------------------------------------

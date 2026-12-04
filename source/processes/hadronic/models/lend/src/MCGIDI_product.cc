@@ -86,6 +86,7 @@ LUPI_HOST Product::Product( PoPI::Database const &a_pops, std::string const &a_I
         m_index( MCGIDI_popsIndex( a_pops, a_ID ) ),
         m_userParticleIndex( -1 ),
         m_label( a_label.c_str( ) ),
+        m_isCompleteParticle( false ),
         m_mass( 0.0 ),                                  // FIXME, good for photon but nothing else. Still need to implement.
         m_excitationEnergy( 0.0 ),
         m_twoBodyOrder( TwoBodyOrder::notApplicable ),

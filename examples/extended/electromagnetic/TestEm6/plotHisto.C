@@ -1,8 +1,8 @@
 {
   gROOT->Reset();
-  
+
   // Draw histos 1-6 filled by Geant4 simulation with run02.mac
-  //   
+  //
   TFile f0("testem6_0.root");
   TCanvas* c1 = new TCanvas("c1", "  ");
   c1->Divide(2,3);

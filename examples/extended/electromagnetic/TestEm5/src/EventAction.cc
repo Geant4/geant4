@@ -41,6 +41,8 @@ void EventAction::BeginOfEventAction(const G4Event*)
 {
   // initialisation per event
   fEnergyDeposit = fTrakLenCharged = fTrakLenNeutral = 0.;
+  fEnergyTransmitted = fEnergyReflected = 0.;
+  fEnergyLeak[0] = fEnergyLeak[1] = 0.;
   fNbStepsCharged = fNbStepsNeutral = fTransmitFlag = fReflectFlag = 0;
   fTypes[0] = fTypes[1] = fTypes[2] = fTypes[3] = 0;
 }
@@ -52,6 +54,10 @@ void EventAction::EndOfEventAction(const G4Event*)
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
   run->AddEnergy(fEnergyDeposit);
+  run->AddEnergyLeak(fEnergyLeak[0], 0);
+  run->AddEnergyLeak(fEnergyLeak[1], 1);
+  run->AddEnergyTransmitted(fEnergyTransmitted);
+  run->AddEnergyReflected(fEnergyReflected);
   run->AddTrakLenCharg(fTrakLenCharged);
   run->AddTrakLenNeutr(fTrakLenNeutral);
 
@@ -70,18 +76,23 @@ void EventAction::EndOfEventAction(const G4Event*)
 void EventAction::CountStepsNeutr(const G4VProcess* ptr)
 {
   ++fNbStepsNeutral;
-  if (nullptr != ptr) {
+  if (nullptr != ptr)
+  {
     G4int type = ptr->GetProcessSubType();
-    if (type == 11) {
+    if (type == 11)
+    {
       ++fTypes[3];
     }
-    else if (type == 12) {
+    else if (type == 12)
+    {
       ++fTypes[0];
     }
-    else if (type == 13) {
+    else if (type == 13)
+    {
       ++fTypes[1];
     }
-    else if (type == 14) {
+    else if (type == 14)
+    {
       ++fTypes[2];
     }
   }

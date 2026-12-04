@@ -69,7 +69,7 @@ Reference path navigation controls:
    element on the path (with wraparound).
 
    L and R: rotate 90 degrees around the vertical axis
-   
+
    U and D: rotate 90 degrees around the path
 
    Ctrl-L and Ctrl-R: rotate 90 degrees around the horizontal axis
@@ -155,7 +155,7 @@ Convenience feature
    Escape from viewer without using the mouse:
    In addition to the File / Escape menu item, pressing the "e"
    key on the keyboard will exit from the viewer's X event loop.
-   The viewer becomes inactive and control returns to the 
+   The viewer becomes inactive and control returns to the
    Geant4 UI prompt.
 
 Prototype only:

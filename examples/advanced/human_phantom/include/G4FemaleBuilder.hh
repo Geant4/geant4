@@ -28,23 +28,23 @@
 //
 //
 
-#ifndef G4FemaleBuilder_h
-#define G4FemaleBuilder_h 1
+#ifndef G4FEMALEBUILDER_H
+#define G4FEMALEBUILDER_H
 
-//#include "G4VPhysicalVolume.hh"
+// #include "G4VPhysicalVolume.hh"
 
 #include "G4PhantomBuilder.hh"
 
-class G4FemaleBuilder: public G4PhantomBuilder
+class G4FemaleBuilder : public G4PhantomBuilder
 {
-public:
-  G4FemaleBuilder() = default;
-  ~G4FemaleBuilder();
+  public:
+    G4FemaleBuilder() = default;
+    ~G4FemaleBuilder();
 
-  void BuildLeftBreast(const G4String&, G4bool, G4bool) override;
-  void BuildRightBreast(const G4String&, G4bool, G4bool) override;
-  void BuildLeftOvary(const G4String&, G4bool, G4bool) override;
-  void BuildRightOvary(const G4String&, G4bool, G4bool) override;
-  void BuildUterus(const G4String&, G4bool, G4bool) override;
+    void BuildLeftBreast(const G4String&, G4bool, G4bool) override;
+    void BuildRightBreast(const G4String&, G4bool, G4bool) override;
+    void BuildLeftOvary(const G4String&, G4bool, G4bool) override;
+    void BuildRightOvary(const G4String&, G4bool, G4bool) override;
+    void BuildUterus(const G4String&, G4bool, G4bool) override;
 };
 #endif

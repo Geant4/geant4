@@ -26,8 +26,8 @@
 /// \file OpNoviceDetectorConstruction.hh
 /// \brief Definition of the OpNoviceDetectorConstruction class
 
-#ifndef OpNoviceDetectorConstruction_h
-#define OpNoviceDetectorConstruction_h 1
+#ifndef OPNOVICEDETECTORCONSTRUCTION_H
+#define OPNOVICEDETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"

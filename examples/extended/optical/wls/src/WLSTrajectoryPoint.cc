@@ -49,10 +49,12 @@ WLSTrajectoryPoint::WLSTrajectoryPoint(const G4Step* aStep)
   fTime = postStepPoint->GetGlobalTime();
   fMomentum = postStepPoint->GetMomentum();
   fStepStatus = postStepPoint->GetStepStatus();
-  if (postStepPoint->GetPhysicalVolume()) {
+  if (postStepPoint->GetPhysicalVolume())
+  {
     fVolumeName = postStepPoint->GetPhysicalVolume()->GetName();
   }
-  else {
+  else
+  {
     fVolumeName = G4String(" ");
   }
 }
@@ -84,7 +86,8 @@ const std::map<G4String, G4AttDef>* WLSTrajectoryPoint::GetAttDefs() const
 {
   G4bool isNew;
   std::map<G4String, G4AttDef>* store = G4AttDefStore::GetInstance("TrajectoryPoint", isNew);
-  if (isNew) {
+  if (isNew)
+  {
     G4String Pos("Pos");
     (*store)[Pos] = G4AttDef(Pos, "Position", "Physics", "G4BestUnit", "G4ThreeVector");
 

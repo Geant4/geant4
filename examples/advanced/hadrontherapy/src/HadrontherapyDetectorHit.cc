@@ -28,40 +28,36 @@
 
 #include "HadrontherapyDetectorHit.hh"
 
-
 //**********************MT
-G4ThreadLocal G4Allocator<HadrontherapyDetectorHit>* HadrontherapyDetectorHitAllocator=0;
+G4ThreadLocal G4Allocator<HadrontherapyDetectorHit>* HadrontherapyDetectorHitAllocator = 0;
 //**********************MT
 
-HadrontherapyDetectorHit::HadrontherapyDetectorHit()
-: G4VHit()
+HadrontherapyDetectorHit::HadrontherapyDetectorHit() : G4VHit()
 {
- energyDeposit = 0;
+  energyDeposit = 0;
 }
 
-HadrontherapyDetectorHit::~HadrontherapyDetectorHit()
+HadrontherapyDetectorHit::~HadrontherapyDetectorHit() {}
+
+HadrontherapyDetectorHit::HadrontherapyDetectorHit(const HadrontherapyDetectorHit& right) : G4VHit()
 {
+  xHitID = right.xHitID;
+  zHitID = right.zHitID;
+  yHitID = right.yHitID;
+  energyDeposit = right.energyDeposit;
 }
 
-HadrontherapyDetectorHit::HadrontherapyDetectorHit(const HadrontherapyDetectorHit& right)
-  : G4VHit()
+const HadrontherapyDetectorHit&
+HadrontherapyDetectorHit::operator=(const HadrontherapyDetectorHit& right)
 {
- xHitID = right.xHitID;
- zHitID = right.zHitID;
- yHitID = right.yHitID;
- energyDeposit = right.energyDeposit;
-}
-
-const HadrontherapyDetectorHit& HadrontherapyDetectorHit::operator=(const HadrontherapyDetectorHit& right)
-{
- xHitID = right.xHitID;
- zHitID = right.zHitID;
- yHitID = right.yHitID;
- energyDeposit = right.energyDeposit;
- return *this;
+  xHitID = right.xHitID;
+  zHitID = right.zHitID;
+  yHitID = right.yHitID;
+  energyDeposit = right.energyDeposit;
+  return *this;
 }
 
 G4bool HadrontherapyDetectorHit::operator==(const HadrontherapyDetectorHit& right) const
 {
- return((xHitID==right.xHitID)&&(zHitID==right.zHitID)&&(yHitID==right.yHitID));
+  return ((xHitID == right.xHitID) && (zHitID == right.zHitID) && (yHitID == right.yHitID));
 }

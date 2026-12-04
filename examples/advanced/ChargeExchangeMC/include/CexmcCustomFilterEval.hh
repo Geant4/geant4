@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,45 +46,43 @@
 
 #ifdef CEXMC_USE_CUSTOM_FILTER
 
-#include <vector>
-#include <string>
-#include "CexmcASTEval.hh"
-#include "CexmcCustomFilter.hh"
+#  include "CexmcASTEval.hh"
+#  include "CexmcCustomFilter.hh"
 
-class  CexmcEventFastSObject;
-class  CexmcEventSObject;
+#  include <string>
+#  include <vector>
 
+class CexmcEventFastSObject;
+class CexmcEventSObject;
 
-class  CexmcCustomFilterEval
+class CexmcCustomFilterEval
 {
-    private:
-        typedef std::vector< CexmcCustomFilter::ParseResult >
-                                                        ParseResultVector;
+  private:
+    typedef std::vector<CexmcCustomFilter::ParseResult> ParseResultVector;
 
-    public:
-        explicit CexmcCustomFilterEval( const G4String &  sourceFileName,
-                            const CexmcEventFastSObject *  evFastSObject = NULL,
-                            const CexmcEventSObject *  evSObject = NULL );
+  public:
+    explicit CexmcCustomFilterEval(const G4String& sourceFileName,
+                                   const CexmcEventFastSObject* evFastSObject = NULL,
+                                   const CexmcEventSObject* evSObject = NULL);
 
-    public:
-        void  SetAddressedData( const CexmcEventFastSObject *  evFastSObject,
-                                const CexmcEventSObject *  evSObject );
+  public:
+    void SetAddressedData(const CexmcEventFastSObject* evFastSObject,
+                          const CexmcEventSObject* evSObject);
 
-        bool  EvalTPT( void ) const;
+    bool EvalTPT(void) const;
 
-        bool  EvalEDT( void ) const;
+    bool EvalEDT(void) const;
 
-    private:
-        CexmcASTEval       astEval;
+  private:
+    CexmcASTEval astEval;
 
-        ParseResultVector  parseResultTPT;
+    ParseResultVector parseResultTPT;
 
-        ParseResultVector  parseResultEDT;
+    ParseResultVector parseResultEDT;
 
-        CexmcCustomFilter::Grammar< std::string::const_iterator >  grammar;
+    CexmcCustomFilter::Grammar<std::string::const_iterator> grammar;
 };
 
 #endif
 
 #endif
-

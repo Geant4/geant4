@@ -45,8 +45,8 @@
 // Prog. Nucl. Sci. Tec. 2 (2011) 503-508
 //
 
-#ifndef DNADAMAGE2_ScavengerMolecules_h
-#define DNADAMAGE2_ScavengerMolecules_h 1
+#ifndef DNADAMAGE2_SCAVENGERMOLECULES_H
+#define DNADAMAGE2_SCAVENGERMOLECULES_H
 
 #include "G4MoleculeDefinition.hh"
 #include "G4ParticleDefinition.hh"

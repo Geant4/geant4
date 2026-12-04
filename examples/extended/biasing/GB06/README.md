@@ -8,7 +8,7 @@ on a classical shield problem, using geometry-based importance biasing.
 
 ### Geometry and activation of navigation in parallel world:
 
-   
+
 The geometry is made of two parts:
 - the mass (standard) geometry, which is made of a single block of
   concrete ; this is implemented in GB06DetectorConstuction ;
@@ -52,7 +52,7 @@ Finally, the volume (ie the slice) importances are defined in a simple
 "importance map" that is created in the GB06ParallelWorldForSlices class, this
 map associating a replica number to a volume importance. The map is hold by the
 biasing operator.
-	      
+
 
 ### Biasing classes:
 
@@ -60,7 +60,7 @@ As usual, with the generic biasing scheme, a biasing operator and a biasing
 operation are defined, these are, respectively the
 - GB06BOptrSplitAndKillByImportance and
 - GB06BOptnSplitAndKillByImportance
-	
+
 classes. The operator here only handles one particle type. In the StartRun()
 method, it configures the biasing operation GB06BOptnSplitAndKillByImportance
 passing it the information related to the parallel geometry, and passing it the

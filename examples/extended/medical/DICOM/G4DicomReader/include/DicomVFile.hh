@@ -26,8 +26,8 @@
 /// \file DicomVFile.hh
 /// \brief Definition of the DicomVFile class
 
-#ifndef DicomVFile__HH
-#define DicomVFile__HH
+#ifndef DICOMVFILE__HH
+#define DICOMVFILE__HH
 #include "dcmtk/dcmdata/dcfilefo.h"
 
 #include "globals.hh"

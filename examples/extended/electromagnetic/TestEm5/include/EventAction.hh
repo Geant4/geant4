@@ -26,8 +26,8 @@
 /// \file EventAction.hh
 /// \brief Definition of the EventAction class
 
-#ifndef EventAction_h
-#define EventAction_h 1
+#ifndef EVENTACTION_H
+#define EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
@@ -46,6 +46,9 @@ class EventAction : public G4UserEventAction
     void EndOfEventAction(const G4Event*) override;
 
     void AddEnergy(G4double edep) { fEnergyDeposit += edep; };
+    void AddEnergyLeak(G4double eleak, G4int index) { fEnergyLeak[index] += eleak; };
+    void AddEnergyTransmitted(G4double etrans) { fEnergyTransmitted += etrans; };
+    void AddEnergyReflected(G4double erefl) { fEnergyReflected += erefl; };
     void AddTrakLenCharg(G4double length) { fTrakLenCharged += length; };
     void AddTrakLenNeutr(G4double length) { fTrakLenNeutral += length; };
 
@@ -63,6 +66,9 @@ class EventAction : public G4UserEventAction
 
   private:
     G4double fEnergyDeposit = 0.;
+    G4double fEnergyLeak[2] = {0., 0.};
+    G4double fEnergyTransmitted = 0.;
+    G4double fEnergyReflected = 0.;
     G4double fTrakLenCharged = 0., fTrakLenNeutral = 0.;
     G4int fNbStepsCharged = 0, fNbStepsNeutral = 0;
     G4int fTransmitFlag = 0, fReflectFlag = 0;

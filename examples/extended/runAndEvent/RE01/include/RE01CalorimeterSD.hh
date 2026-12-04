@@ -26,8 +26,8 @@
 /// \file RE01CalorimeterSD.hh
 /// \brief Definition of the RE01CalorimeterSD class
 
-#ifndef RE01CalorimeterSD_h
-#define RE01CalorimeterSD_h 1
+#ifndef RE01CALORIMETERSD_H
+#define RE01CALORIMETERSD_H
 
 #include "RE01CalorimeterHit.hh"
 

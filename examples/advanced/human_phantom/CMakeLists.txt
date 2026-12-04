@@ -69,4 +69,3 @@ add_custom_target(human_phantom DEPENDS phantom)
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS phantom DESTINATION bin)
-

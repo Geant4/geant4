@@ -27,8 +27,8 @@
 /// \brief Definition of the PhysicsListMessenger class
 //
 //
-#ifndef PhysicsListMessenger_h
-#define PhysicsListMessenger_h 1
+#ifndef PHYSICSLISTMESSENGER_H
+#define PHYSICSLISTMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -38,25 +38,22 @@ class G4UIdirectory;
 class G4UIcmdWithAString;
 class G4UIcmdWithADoubleAndUnit;
 
-class PhysicsListMessenger: public G4UImessenger
+class PhysicsListMessenger : public G4UImessenger
 {
-public:
-  
-  explicit PhysicsListMessenger(PhysicsList* );
- ~PhysicsListMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String) override;
+  public:
+    explicit PhysicsListMessenger(PhysicsList*);
+    ~PhysicsListMessenger();
 
-  inline G4double GetMaxChargedStep() const { return fMaxChargedStep; }
-    
-private:
-  
-  PhysicsList*               fPhysicsList;
-    
-  G4UIdirectory*             fPhysDir;    
-  G4UIcmdWithAString*        fListCmd;    
-  G4UIcmdWithADoubleAndUnit* fStepMaxCmd;
-  G4double                   fMaxChargedStep;
+    void SetNewValue(G4UIcommand*, G4String) override;
+
+    inline G4double GetMaxChargedStep() const { return fMaxChargedStep; }
+
+  private:
+    PhysicsList* fPhysicsList;
+
+    G4UIdirectory* fPhysDir;
+    G4UIcmdWithAString* fListCmd;
+    G4UIcmdWithADoubleAndUnit* fStepMaxCmd;
+    G4double fMaxChargedStep;
 };
 #endif
-

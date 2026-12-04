@@ -26,8 +26,8 @@
 /// \file ExP02DetectorConstruction.hh
 /// \brief Definition of the ExP02DetectorConstruction class
 
-#ifndef ExP02DetectorConstruction_H
-#define ExP02DetectorConstruction_H 1
+#ifndef EXP02DETECTORCONSTRUCTION_H
+#define EXP02DETECTORCONSTRUCTION_H
 
 class G4LogicalVolume;
 class G4VPhysicalVolume;

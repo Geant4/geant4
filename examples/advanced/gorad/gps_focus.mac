@@ -12,7 +12,6 @@
 /gps/number  1
 /gps/particle proton
 /gps/ene/type Mono
-/gps/ene/mono  100.0 MeV 
+/gps/ene/mono  100.0 MeV
 /gps/ang/type focused
 /gps/ang/focuspoint 0. 0. 0. m
-

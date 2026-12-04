@@ -27,15 +27,15 @@
 // Authors (since 2007): S. Guatelli, University of Wollongong, Australia
 //
 #include "G4HumanPhantomPrimaryGeneratorAction.hh"
-#include "globals.hh"
-#include "G4SystemOfUnits.hh"
+
 #include "G4Event.hh"
 #include "G4GeneralParticleSource.hh"
-#include "G4ParticleTable.hh"
 #include "G4ParticleDefinition.hh"
-
+#include "G4ParticleTable.hh"
 #include "G4RunManager.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4ios.hh"
+#include "globals.hh"
 
 G4HumanPhantomPrimaryGeneratorAction::G4HumanPhantomPrimaryGeneratorAction()
 {
@@ -49,6 +49,5 @@ G4HumanPhantomPrimaryGeneratorAction::~G4HumanPhantomPrimaryGeneratorAction()
 
 void G4HumanPhantomPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  particleGun -> GeneratePrimaryVertex(anEvent);
+  particleGun->GeneratePrimaryVertex(anEvent);
 }
-

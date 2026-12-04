@@ -26,8 +26,8 @@
 /// \file ExGflashPrimaryGeneratorAction.hh
 /// \brief Definition of the ExGflashPrimaryGeneratorAction class
 
-#ifndef ExGflashPrimaryGeneratorAction_h
-#define ExGflashPrimaryGeneratorAction_h
+#ifndef EXGFLASHPRIMARYGENERATORACTION_H
+#define EXGFLASHPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 
@@ -37,14 +37,12 @@ class G4GeneralParticleSource;
 class ExGflashPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
   public:
-
     ExGflashPrimaryGeneratorAction();
     ~ExGflashPrimaryGeneratorAction() override;
 
     void GeneratePrimaries(G4Event* anEvent) override;
 
   private:
-
     G4GeneralParticleSource* fParticleGun{nullptr};
 };
 

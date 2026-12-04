@@ -79,7 +79,8 @@ extern G4ThreadLocal G4Allocator<ChromosomeHit>* MolecularChromosomeHitAllocator
 
 inline void* ChromosomeHit::operator new(size_t)
 {
-  if (MolecularChromosomeHitAllocator == nullptr) {
+  if (MolecularChromosomeHitAllocator == nullptr)
+  {
     MolecularChromosomeHitAllocator = new G4Allocator<ChromosomeHit>;
   }
   return (void*)MolecularChromosomeHitAllocator->MallocSingle();

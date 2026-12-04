@@ -1,15 +1,23 @@
 # Example dna History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-10-18 Christian Velten (exdna-V11-04-01)
+- Replaced G4EmDNAPhysics option2 with option4 as default (opt6 in spower)
+
+## 2026-10-15 Christian Velten (exdna-V11-04-00)
+- Removed usage of G4EmDNAPhysics (option0), replaced with option4
 
 ## 2025-11-03 Miguel A. Cortes-Giraldo (exdna-V11-03-04)
 - added dna microtrack example
 
 ## 2025-07-28 I. Hrivnacova (exdna-V11-03-03)
 - Migration of README pages to Markdown:
-  - .README.txt replaced with README.md and removed README 
+  - .README.txt replaced with README.md and removed README
   - Reviewed and fixed references to code, improved formatting
 
 ## 2025-07-18 Sebastien Incerti (exdna-V11-03-02)

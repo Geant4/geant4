@@ -26,26 +26,25 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyDummySD_h
-#define HadrontherapyDummySD_h 1
+#ifndef HADRONTHERAPYDUMMYSD_H
+#define HADRONTHERAPYDUMMYSD_H
 
 #include "G4VSensitiveDetector.hh"
 class G4Step;
 
 class HadrontherapyDummySD : public G4VSensitiveDetector
 {
-public:
-  HadrontherapyDummySD();
-  ~HadrontherapyDummySD() {};
-  
-  void Initialize(G4HCofThisEvent* ) {};
-  G4bool ProcessHits(G4Step* ,G4TouchableHistory*) {return false;}
-  void EndOfEvent(G4HCofThisEvent*) {};
-  void clear() {};
-  void DrawAll() {};
-  void PrintAll() {};
+  public:
+    HadrontherapyDummySD();
+    ~HadrontherapyDummySD() {};
+
+    void Initialize(G4HCofThisEvent*) {};
+    G4bool ProcessHits(G4Step*, G4TouchableHistory*) { return false; }
+    void EndOfEvent(G4HCofThisEvent*) {};
+    void clear() {};
+    void DrawAll() {};
+    void PrintAll() {};
 };
 
-HadrontherapyDummySD::HadrontherapyDummySD() : G4VSensitiveDetector("dummySD")
-{}
+HadrontherapyDummySD::HadrontherapyDummySD() : G4VSensitiveDetector("dummySD") {}
 #endif

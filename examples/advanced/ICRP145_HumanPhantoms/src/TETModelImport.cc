@@ -23,7 +23,7 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-// 
+//
 // Author: Haegin Han
 // Reference: ICRP Publication 145. Ann. ICRP 49(3), 2020.
 // Geant4 Contributors: J. Allison and S. Guatelli
@@ -35,11 +35,12 @@ TETModelImport::TETModelImport(G4bool isAF, G4UIExecutive* ui)
 {
   // set path for phantom data
   char* pPATH = std::getenv("PHANTOM_PATH");
-  if( pPATH == nullptr )
+  if (pPATH == nullptr)
   {
     // exception for the case when PHANTOM_PATH environment variable was not set
-    G4Exception("TETModelImport::TETModelImport","",JustWarning,
-                G4String("PHANTOM_PATH environment variable was not set. Using ./ICRP145data.").c_str());
+    G4Exception(
+      "TETModelImport::TETModelImport", "", JustWarning,
+      G4String("PHANTOM_PATH environment variable was not set. Using ./ICRP145data.").c_str());
     // default path for phantom data
     fPhantomDataPath = "./ICRP145data";
   }
@@ -50,23 +51,27 @@ TETModelImport::TETModelImport(G4bool isAF, G4UIExecutive* ui)
   }
 
   // set phantom name
-  if(!isAF) fPhantomName = "MRCP_AM";
-  else      fPhantomName = "MRCP_AF";
+  if (!isAF)
+    fPhantomName = "MRCP_AM";
+  else
+    fPhantomName = "MRCP_AF";
 
-  G4cout << "================================================================================"<<G4endl;
-  G4cout << "\t" << fPhantomName << " was implemented in this CODE!!   "<< G4endl;
-  G4cout << "================================================================================"<<G4endl;
+  G4cout << "================================================================================"
+         << G4endl;
+  G4cout << "\t" << fPhantomName << " was implemented in this CODE!!   " << G4endl;
+  G4cout << "================================================================================"
+         << G4endl;
 
-  G4String eleFile      =  fPhantomName + ".ele";
-  G4String nodeFile     =  fPhantomName + ".node";
-  G4String materialFile =  fPhantomName + ".material";
+  G4String eleFile = fPhantomName + ".ele";
+  G4String nodeFile = fPhantomName + ".node";
+  G4String materialFile = fPhantomName + ".material";
 
   // read phantom data files (*. ele, *.node)
   DataRead(eleFile, nodeFile);
   // read material file (*.material)
   MaterialRead(materialFile);
   // read colour data file (colour.dat) if this is interactive mode
-  if(ui) ColourRead();
+  if (ui) ColourRead();
   // print the summary of phantom information
   PrintMaterialInfomation();
 }
@@ -81,14 +86,13 @@ void TETModelImport::DataRead(G4String eleFile, G4String nodeFile)
   std::ifstream ifpNode;
 
   ifpNode.open((fPhantomDataPath + "/" + nodeFile).c_str());
-  if(!ifpNode.is_open())
+  if (!ifpNode.is_open())
   {
     // exception for the case when there is no *.node file
-    G4Exception("TETModelImport::DataRead","",FatalErrorInArgument,
-                G4String("      There is no " + nodeFile ).c_str());
+    G4Exception("TETModelImport::DataRead", "", FatalErrorInArgument,
+                G4String("      There is no " + nodeFile).c_str());
   }
-  G4cout << "  Opening TETGEN node (vertex points: x y z) file '"
-         << nodeFile << "'" <<G4endl;
+  G4cout << "  Opening TETGEN node (vertex points: x y z) file '" << nodeFile << "'" << G4endl;
 
   G4int numVertex;
   G4double xPos, yPos, zPos;
@@ -97,14 +101,14 @@ void TETModelImport::DataRead(G4String eleFile, G4String nodeFile)
 
   ifpNode >> numVertex >> tempInt >> tempInt >> tempInt;
 
-  for(G4int i=0; i<numVertex; ++i)
+  for (G4int i = 0; i < numVertex; ++i)
   {
     ifpNode >> tempInt >> xPos >> yPos >> zPos;
- 
+
     // set the unit
-    xPos*=cm;
-    yPos*=cm;
-    zPos*=cm;
+    xPos *= cm;
+    yPos *= cm;
+    zPos *= cm;
 
     // save the node data as the form of std::vector<G4ThreeVector>
     fVertexVector.push_back(G4ThreeVector(xPos, yPos, zPos));
@@ -119,9 +123,9 @@ void TETModelImport::DataRead(G4String eleFile, G4String nodeFile)
   }
 
   // set the variables for the bounding box and phantom size
-  fBoundingBox_Min = G4ThreeVector(xMin,yMin,zMin);
-  fBoundingBox_Max = G4ThreeVector(xMax,yMax,zMax);
-  fPhantomSize = G4ThreeVector(xMax-xMin,yMax-yMin,zMax-zMin);
+  fBoundingBox_Min = G4ThreeVector(xMin, yMin, zMin);
+  fBoundingBox_Max = G4ThreeVector(xMax, yMax, zMax);
+  fPhantomSize = G4ThreeVector(xMax - xMin, yMax - yMin, zMax - zMin);
 
   ifpNode.close();
 
@@ -130,43 +134,40 @@ void TETModelImport::DataRead(G4String eleFile, G4String nodeFile)
   std::ifstream ifpEle;
 
   ifpEle.open((fPhantomDataPath + "/" + eleFile).c_str());
-  if(!ifpEle.is_open())
+  if (!ifpEle.is_open())
   {
     // exception for the case when there is no *.ele file
-    G4Exception("TETModelImport::DataRead","",FatalErrorInArgument,
-                G4String("      There is no " + eleFile ).c_str());
+    G4Exception("TETModelImport::DataRead", "", FatalErrorInArgument,
+                G4String("      There is no " + eleFile).c_str());
   }
-  G4cout << "  Opening TETGEN elements (tetrahedron with node No.) file '"
-         << eleFile << "'" <<G4endl;
+  G4cout << "  Opening TETGEN elements (tetrahedron with node No.) file '" << eleFile << "'"
+         << G4endl;
 
   G4int numEle;
-  ifpEle >> numEle  >> tempInt >> tempInt;
+  ifpEle >> numEle >> tempInt >> tempInt;
 
-  for(G4int i=0; i<numEle; ++i)
+  for (G4int i = 0; i < numEle; ++i)
   {
     ifpEle >> tempInt;
     auto* ele = new G4int[4];
-    for(G4int j=0;j<4;j++)
+    for (G4int j = 0; j < 4; j++)
     {
       ifpEle >> tempInt;
-      ele[j]=tempInt;
+      ele[j] = tempInt;
     }
     fEleVector.push_back(ele);
     ifpEle >> tempInt;
     fMaterialVector.push_back(tempInt);
 
     // save the element (tetrahedron) data as the form of std::vector<G4Tet*>
-    fTetVector.push_back(new G4Tet("Tet_Solid",
-                                   fVertexVector[ele[0]],
-                                   fVertexVector[ele[1]],
-                                   fVertexVector[ele[2]],
-                                   fVertexVector[ele[3]]));
+    fTetVector.push_back(new G4Tet("Tet_Solid", fVertexVector[ele[0]], fVertexVector[ele[1]],
+                                   fVertexVector[ele[2]], fVertexVector[ele[3]]));
 
     // calculate the total volume and the number of tetrahedrons for each organ
-    //std::map<G4int, G4double>::iterator FindIter = fVolumeMap.find(fMaterialVector[i]);
+    // std::map<G4int, G4double>::iterator FindIter = fVolumeMap.find(fMaterialVector[i]);
     auto FindIter = fVolumeMap.find(fMaterialVector[i]);
- 
-    if(FindIter!=fVolumeMap.end())
+
+    if (FindIter != fVolumeMap.end())
     {
       FindIter->second += fTetVector[i]->GetCubicVolume();
       fNumTetMap[fMaterialVector[i]]++;
@@ -187,14 +188,14 @@ void TETModelImport::MaterialRead(G4String materialFile)
   std::ifstream ifpMat;
 
   ifpMat.open((fPhantomDataPath + "/" + materialFile).c_str());
-  if(!ifpMat.is_open())
+  if (!ifpMat.is_open())
   {
     // exception for the case when there is no *.material file
-    G4Exception("TETModelImport::DataRead","",FatalErrorInArgument,
-    G4String("      There is no " + materialFile ).c_str());
+    G4Exception("TETModelImport::DataRead", "", FatalErrorInArgument,
+                G4String("      There is no " + materialFile).c_str());
   }
 
-  G4cout << "  Opening material file '" << materialFile << "'" <<G4endl;
+  G4cout << "  Opening material file '" << materialFile << "'" << G4endl;
 
   char read_data[50];
   char* token;
@@ -202,28 +203,28 @@ void TETModelImport::MaterialRead(G4String materialFile)
   G4double fraction;
   G4String MaterialName;
   G4double density;
-  G4int i=0;
+  G4int i = 0;
 
-  while(!ifpMat.eof())
+  while (!ifpMat.eof())
   {
-    ifpMat >> read_data;                   //ex) 'C' RBM
-    ifpMat >> MaterialName;                //ex)  C 'RBM'
+    ifpMat >> read_data;  // ex) 'C' RBM
+    ifpMat >> MaterialName;  // ex)  C 'RBM'
     ifpMat >> read_data;
-    density = std::atof(read_data);        //ex) 1.30
-    ifpMat >> read_data;                   //ex) g/cm3
+    density = std::atof(read_data);  // ex) 1.30
+    ifpMat >> read_data;  // ex) g/cm3
     ifpMat >> read_data;
-    token = std::strtok(read_data,"m");
-    G4int matID = std::atoi(token);        //ex) m'10'
+    token = std::strtok(read_data, "m");
+    G4int matID = std::atoi(token);  // ex) m'10'
     fMaterialIndex.push_back(matID);
-    fOrganNameMap[matID]= MaterialName;
-    fDensityMap[matID] = density*g/cm3;
+    fOrganNameMap[matID] = MaterialName;
+    fDensityMap[matID] = density * g / cm3;
 
-    for(i=0 ;  ; ++i)
+    for (i = 0;; ++i)
     {
       ifpMat >> read_data;
-      if(std::strcmp(read_data, "C")==0 || ifpMat.eof()) break;
+      if (std::strcmp(read_data, "C") == 0 || ifpMat.eof()) break;
 
-      zaid = (G4int)(std::atoi(read_data)/1000);
+      zaid = (G4int)(std::atoi(read_data) / 1000);
       ifpMat >> read_data;
       fraction = -1.0 * std::atof(read_data);
       fMaterialIndexMap[matID].push_back(std::make_pair(G4int(zaid), fraction));
@@ -235,19 +236,19 @@ void TETModelImport::MaterialRead(G4String materialFile)
   //
   G4NistManager* nistManager = G4NistManager::Instance();
 
-  for(i=0;i<(G4int)fMaterialIndex.size();++i)
+  for (i = 0; i < (G4int)fMaterialIndex.size(); ++i)
   {
     G4int idx = fMaterialIndex[i];
-    auto* mat = new G4Material(fOrganNameMap[idx], fDensityMap[idx],
-                               G4int(fMaterialIndexMap[idx].size()),
-                               kStateSolid, NTP_Temperature, STP_Pressure);
-    for(G4int j=0;j<G4int(fMaterialIndexMap[idx].size());++j)
+    auto* mat =
+      new G4Material(fOrganNameMap[idx], fDensityMap[idx], G4int(fMaterialIndexMap[idx].size()),
+                     kStateSolid, NTP_Temperature, STP_Pressure);
+    for (G4int j = 0; j < G4int(fMaterialIndexMap[idx].size()); ++j)
     {
       mat->AddElement(nistManager->FindOrBuildElement(fMaterialIndexMap[idx][j].first),
-                                                      fMaterialIndexMap[idx][j].second);
+                      fMaterialIndexMap[idx][j].second);
     }
-    fMaterialMap[idx]=mat;
-    fMassMap[idx]=fDensityMap[idx]*fVolumeMap[idx];
+    fMaterialMap[idx] = mat;
+    fMassMap[idx] = fDensityMap[idx] * fVolumeMap[idx];
   }
 }
 
@@ -258,18 +259,18 @@ void TETModelImport::ColourRead()
   std::ifstream ifpColour;
 
   ifpColour.open((fPhantomDataPath + "/" + "colour.dat").c_str());
-  if(!ifpColour.is_open())
+  if (!ifpColour.is_open())
   {
     // exception for the case when there is no colour.dat file
-    G4Exception("TETModelImport::DataRead","",FatalErrorInArgument,
+    G4Exception("TETModelImport::DataRead", "", FatalErrorInArgument,
                 G4String("Colour data file was not found ").c_str());
   }
 
-  G4cout << "  Opening colour data file 'colour.dat'" <<G4endl;
+  G4cout << "  Opening colour data file 'colour.dat'" << G4endl;
 
   G4int organID;
   G4double red, green, blue, alpha;
-  while( ifpColour >> organID >> red >> green >> blue >> alpha )
+  while (ifpColour >> organID >> red >> green >> blue >> alpha)
   {
     fColourMap[organID] = G4Colour(red, green, blue, alpha);
   }
@@ -281,27 +282,24 @@ void TETModelImport::PrintMaterialInfomation()
 {
   // Print the overall information for each organ
   //
-  G4cout << G4endl
-         << std::setw(9)  << "Organ ID"
-         << std::setw(11) << "# of Tet"
-         << std::setw(11) << "vol [cm3]"
-         << std::setw(11) << "d [g/cm3]"
-         << std::setw(11) << "mass [g]"
-         << "\t" << "organ/tissue"<< G4endl ;
+  G4cout << G4endl << std::setw(9) << "Organ ID" << std::setw(11) << "# of Tet" << std::setw(11)
+         << "vol [cm3]" << std::setw(11) << "d [g/cm3]" << std::setw(11) << "mass [g]"
+         << "\t" << "organ/tissue" << G4endl;
 
-  G4cout << "--------------------------------------------------------------------------------"<<G4endl;
+  G4cout << "--------------------------------------------------------------------------------"
+         << G4endl;
 
   std::map<G4int, G4Material*>::const_iterator matIter;
-  G4cout<<std::setiosflags(std::ios::fixed);
+  G4cout << std::setiosflags(std::ios::fixed);
   G4cout.precision(3);
-  for(matIter=fMaterialMap.cbegin(); matIter!=fMaterialMap.cend(); ++matIter)
+  for (matIter = fMaterialMap.cbegin(); matIter != fMaterialMap.cend(); ++matIter)
   {
     G4int idx = matIter->first;
-    G4cout << std::setw(9)  << idx                          // organ ID
-           << std::setw(11) << fNumTetMap[idx]              // # of tetrahedrons
-           << std::setw(11) << fVolumeMap[idx]/cm3          // organ volume
-           << std::setw(11) << fMaterialMap[idx] ->GetDensity()/(g/cm3)     // organ density
-           << std::setw(11) << fMassMap[idx]/g              // organ mass
-           << "\t"<<fMaterialMap[idx]->GetName() << G4endl; // organ name
+    G4cout << std::setw(9) << idx  // organ ID
+           << std::setw(11) << fNumTetMap[idx]  // # of tetrahedrons
+           << std::setw(11) << fVolumeMap[idx] / cm3  // organ volume
+           << std::setw(11) << fMaterialMap[idx]->GetDensity() / (g / cm3)  // organ density
+           << std::setw(11) << fMassMap[idx] / g  // organ mass
+           << "\t" << fMaterialMap[idx]->GetName() << G4endl;  // organ name
   }
 }

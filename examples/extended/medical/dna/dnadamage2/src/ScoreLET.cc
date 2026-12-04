@@ -80,7 +80,8 @@ G4bool ScoreLET::ProcessHits(G4Step* aStep, G4TouchableHistory* /*TH*/)
       && aStep->GetTrack()->GetParticleDefinition()->GetPDGEncoding() != 11)
   {
     G4int subType = aStep->GetTrack()->GetCreatorProcess()->GetProcessSubType();
-    if (subType == 56 || subType == 57) {
+    if (subType == 56 || subType == 57)
+    {
       fTrackID = aStep->GetTrack()->GetTrackID();
     }
   }
@@ -88,7 +89,8 @@ G4bool ScoreLET::ProcessHits(G4Step* aStep, G4TouchableHistory* /*TH*/)
   // Ignore the step if it is not primary.
   if (aStep->GetTrack()->GetTrackID() != fTrackID)
     return false;
-  else {
+  else
+  {
     fStepL += aStep->GetStepLength() / um;
     fEdep += aStep->GetTotalEnergyDeposit() / keV;
 
@@ -101,11 +103,14 @@ G4bool ScoreLET::ProcessHits(G4Step* aStep, G4TouchableHistory* /*TH*/)
 
     size_t nbtrk = (*secondary).size();
 
-    if (nbtrk) {
-      for (size_t lp = 0; lp < nbtrk; lp++) {
+    if (nbtrk)
+    {
+      for (size_t lp = 0; lp < nbtrk; lp++)
+      {
         // Store the kinetic energy of secondaries
         // which less than cutoff energy.
-        if ((*secondary)[lp]->GetKineticEnergy() / eV < fCutoff) {
+        if ((*secondary)[lp]->GetKineticEnergy() / eV < fCutoff)
+        {
           fEdep += (*secondary)[lp]->GetKineticEnergy() / keV;
         }
       }
@@ -123,7 +128,8 @@ void ScoreLET::Initialize(G4HCofThisEvent* HCE)
   fEvtMap->clear();
   fNEvent = 0;
   static G4int HCID = -1;
-  if (HCID < 0) {
+  if (HCID < 0)
+  {
     HCID = GetCollectionID(0);
   }
   HCE->AddHitsCollection(HCID, (G4VHitsCollection*)fEvtMap);
@@ -133,9 +139,11 @@ void ScoreLET::Initialize(G4HCofThisEvent* HCE)
 
 void ScoreLET::EndOfEvent(G4HCofThisEvent*)
 {
-  if (fStepL > 0) {
+  if (fStepL > 0)
+  {
     fLET = fEdep / fStepL;
-    if (!G4RunManager::GetRunManager()->GetCurrentEvent()->IsAborted()) {
+    if (!G4RunManager::GetRunManager()->GetCurrentEvent()->IsAborted())
+    {
       fEvtMap->add(fNEvent, fLET);
       fNEvent++;
     }

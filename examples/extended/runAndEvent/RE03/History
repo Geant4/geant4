@@ -6,6 +6,18 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-02 Makoto Asai (exampleRE03-V11-04-02)
+- RE03ActionInitialization.cc: Make sure analysis UI commands be available in
+  both master and worker threads.
+- run6.mac: New macro file to demonstrate plotting histograms directly from
+  primitive scorers.
+- run4.mac, run5.mac: Shoot muons instead of electrons for better demonstration.
+- CMakeLists.txt, README.md: Updated accordingly
+
+## 2026-09-28 I. Hrivnacova (exampleRE03-V11-04-01)
+- README.md: documented run5.mac probe scoring and dose output, and
+  included it in the list of macros to run independently.
+
 ## 2026-04-30 Makoto Asai (exampleRE03-V11-04-00)
 - Update macro files to draw various scoring meshes and probes.
 - Co-working with detutil-V11-04-01.
@@ -72,9 +84,9 @@ Feb 15, 2013 I. Hrivnacova
 Oct 15, 2012 I.Hrivnacova (exampleRE03-V09-05-01)
 - Replaced tabulators with space characters
 
-Oct 14, 2012 T.Aso 
+Oct 14, 2012 T.Aso
 - revised all codes according to the coding guideline for extended examples
- 
+
 May. 25, 2012 G.Cosmo (exampleRE03-V09-05-00)
 - Corrected signature of RE03UserScoreWriter::DumpQuantityToFile() to adopt
   'const G4String&' according to changes done in digits_hits module.
@@ -90,4 +102,3 @@ Nov. 23, 08 M.Asai (exampleRE03-V09-01-00)
 
 Nov. 14, 07 M.Asai (exampleRE03-V09-00-00)
 - Introducing this example.
-

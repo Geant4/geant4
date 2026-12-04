@@ -31,7 +31,6 @@
             <property name="RINDEX" ref="RINDEXLAR" />
             <property name="ABSLENGTH" ref="ABSLENGTHLAR" />
             <property name="RAYLEIGH" ref="RAYLEIGHLAR" />
-            <!--
             <property name="SCINTILLATIONYIELD" ref="SY" />
             <property name="SCINTILLATIONYIELD1" ref="RY1" />
             <property name="SCINTILLATIONYIELD2" ref="RY2" />
@@ -40,7 +39,6 @@
             <property name="RESOLUTIONSCALE" ref="RS" />
             <property name="SCINTILLATIONTIMECONSTANT1" ref="FTC" />
             <property name="SCINTILLATIONTIMECONSTANT2" ref="STC" />
-            -->
             <property name="FASTCOMPONENT" ref="SCINTLAR"/>
             <property name="SLOWCOMPONENT" ref="SCINTLAR"/>
             <property name="REEMISSIONPROB" ref="SCINTLAR"/>

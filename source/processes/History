@@ -1,8 +1,13 @@
 # Category processes History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-10-14 Michael Kelsey (processes-V11-04-02)
+- Remove solidstate/phonon module (G4solidstate_phonon), vestiges of 2013 G4CMP
 
 ## 2026-06-19 Ben Morgan (processes-V11-04-01)
 - Apply clang-format to all C++ files.

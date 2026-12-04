@@ -58,7 +58,7 @@ G4AnalysisMessenger::G4AnalysisMessenger(G4VAnalysisManager* manager) : fManager
   fCloseFileCmd = CreateCommand<G4UIcmdWithABool>(
     "closeFile", "Close analysis file and (optionally) reset data.", "IsReset", true);
   fCloseFileCmd->SetDefaultValue(true);
-  fCloseFileCmd->SetToBeBroadcasted(false);
+  fCloseFileCmd->SetToBeBroadcasted(true);
 
   fListCmd = CreateCommand<G4UIcmdWithABool>("list", "List all/activate analysis objects.",
                                              "OnlyIfActive", true);

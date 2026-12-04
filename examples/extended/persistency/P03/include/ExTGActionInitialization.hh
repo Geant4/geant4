@@ -26,8 +26,8 @@
 /// \file ExTGActionInitialization.hh
 /// \brief Definition of the ExTGActionInitialization class
 
-#ifndef ExTGActionInitialization_h
-#define ExTGActionInitialization_h 1
+#ifndef EXTGACTIONINITIALIZATION_H
+#define EXTGACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -37,51 +37,49 @@
 //
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
-#ifndef IORTPhysicsList_h
-#define IORTPhysicsList_h 1
+#ifndef IORTPHYSICSLIST_H
+#define IORTPHYSICSLIST_H
 
-#include "G4VModularPhysicsList.hh"
 #include "G4EmConfigurator.hh"
+#include "G4VModularPhysicsList.hh"
 #include "globals.hh"
 
 class G4VPhysicsConstructor;
 class IORTStepMax;
 class IORTPhysicsListMessenger;
 
-class IORTPhysicsList: public G4VModularPhysicsList
+class IORTPhysicsList : public G4VModularPhysicsList
 {
-public:
+  public:
+    IORTPhysicsList();
+    virtual ~IORTPhysicsList();
 
-  IORTPhysicsList();
-  virtual ~IORTPhysicsList();
+    void ConstructParticle();
 
-  void ConstructParticle();
+    void SetCutForGamma(G4double);
+    void SetCutForElectron(G4double);
+    void SetCutForPositron(G4double);
+    void SetDetectorCut(G4double cut);
+    void AddPhysicsList(const G4String& name);
+    void ConstructProcess();
 
-  void SetCutForGamma(G4double);
-  void SetCutForElectron(G4double);
-  void SetCutForPositron(G4double);
-  void SetDetectorCut(G4double cut);
-  void AddPhysicsList(const G4String& name);
-  void ConstructProcess();
+    void AddStepMax();
+    IORTStepMax* GetStepMaxProcess() { return stepMaxProcess; };
+    void AddPackage(const G4String& name);
 
-  void AddStepMax();
-  IORTStepMax* GetStepMaxProcess() {return stepMaxProcess;};
-  void AddPackage(const G4String& name);
+  private:
+    G4EmConfigurator em_config;
 
-private:
+    G4double cutForGamma;
+    G4double cutForElectron;
+    G4double cutForPositron;
 
-  G4EmConfigurator em_config;
+    G4String emName;
+    G4VPhysicsConstructor* emPhysicsList;
+    G4VPhysicsConstructor* decPhysicsList;
+    IORTStepMax* stepMaxProcess;
 
-  G4double cutForGamma;
-  G4double cutForElectron;
-  G4double cutForPositron;
-
-  G4String emName;
-  G4VPhysicsConstructor* emPhysicsList;
-  G4VPhysicsConstructor* decPhysicsList;
-  IORTStepMax* stepMaxProcess;
-
-  IORTPhysicsListMessenger* pMessenger;
+    IORTPhysicsListMessenger* pMessenger;
 };
 
 #endif

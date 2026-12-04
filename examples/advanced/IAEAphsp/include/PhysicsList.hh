@@ -36,8 +36,8 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"
@@ -46,28 +46,23 @@ class PhysicsListMessenger;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class PhysicsList: public G4VModularPhysicsList
+class PhysicsList : public G4VModularPhysicsList
 {
+  public:
+    PhysicsList();
+    virtual ~PhysicsList() override;
 
-public:
+    void ConstructParticle() override;
+    void ConstructProcess() override;
 
-  PhysicsList();
-  virtual ~PhysicsList() override;
+    void SetPhysicsList(const G4String&);
 
-  void ConstructParticle() override;
-  void ConstructProcess() override;
+    inline void SetVerbose(G4int val) { fVerbose = val; }
 
-  void SetPhysicsList(const G4String&);
-
-  inline void SetVerbose(G4int val)   { fVerbose = val; }
-
-
-private:
-
-  G4int    fVerbose;
-  G4bool   fPhysListIsSet;   // Reference physics list
-  PhysicsListMessenger* fMessenger;
+  private:
+    G4int fVerbose;
+    G4bool fPhysListIsSet;  // Reference physics list
+    PhysicsListMessenger* fMessenger;
 };
 
 #endif
-

@@ -133,37 +133,48 @@ DamageModelMessenger::~DamageModelMessenger()
 
 void DamageModelMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpIntEnergyUpper) {
+  if (command == fpIntEnergyUpper)
+  {
     fpDamageModel->SetDirectDamageUpper(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(newValue));
   }
-  else if (command == fpIntEnergyLower) {
+  else if (command == fpIntEnergyLower)
+  {
     fpDamageModel->SetDirectDamageLower(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(newValue));
   }
-  else if (command == fpOHBaseChance) {
+  else if (command == fpOHBaseChance)
+  {
     fpDamageModel->SetIndirectOHBaseChance(G4UIcmdWithADouble::GetNewDoubleValue(newValue));
   }
-  else if (command == fpOHStrandChance) {
+  else if (command == fpOHStrandChance)
+  {
     fpDamageModel->SetIndirectOHStrandChance(G4UIcmdWithADouble::GetNewDoubleValue(newValue));
   }
-  else if (command == fpOHInductionChance) {
+  else if (command == fpOHInductionChance)
+  {
     fpDamageModel->SetInductionOHChance(G4UIcmdWithADouble::GetNewDoubleValue(newValue));
   }
-  else if (command == fpHBaseChance) {
+  else if (command == fpHBaseChance)
+  {
     fpDamageModel->SetIndirectHBaseChance(G4UIcmdWithADouble::GetNewDoubleValue(newValue));
   }
-  else if (command == fpHStrandChance) {
+  else if (command == fpHStrandChance)
+  {
     fpDamageModel->SetIndirectHStrandChance(G4UIcmdWithADouble::GetNewDoubleValue(newValue));
   }
-  else if (command == fpHInductionChance) {
+  else if (command == fpHInductionChance)
+  {
     fpDamageModel->SetInductionHChance(G4UIcmdWithADouble::GetNewDoubleValue(newValue));
   }
-  else if (command == fpEaqBaseChance) {
+  else if (command == fpEaqBaseChance)
+  {
     fpDamageModel->SetIndirectEaqBaseChance(G4UIcmdWithADouble::GetNewDoubleValue(newValue));
   }
-  else if (command == fpEaqStrandChance) {
+  else if (command == fpEaqStrandChance)
+  {
     fpDamageModel->SetIndirectEaqStrandChance(G4UIcmdWithADouble::GetNewDoubleValue(newValue));
   }
-  else if (command == fpEaqInductionChance) {
+  else if (command == fpEaqInductionChance)
+  {
     fpDamageModel->SetInductionEaqChance(G4UIcmdWithADouble::GetNewDoubleValue(newValue));
   }
 }

@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -33,6 +33,9 @@ Command is ignored.
 PhysicsList::AddPhysicsList: <emstandard_opt3>
 /process/em/verbose 1
 /process/em/workerVerbose 0
+### G4EmParameters::WorkerVerbose() is obsolete and has no effect. 
+    This method and UI command will be removed in the next majot release. 
+    Currently WorkerVerbose() return Verbose() value.
 #
 /run/setCut 7 um
 #
@@ -83,7 +86,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -282,6 +284,23 @@ nuclearStopping:  for GenericIon SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+nuclearStopping:  for He3 SubType=8 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -298,6 +317,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
 nuclearStopping:  for alpha SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV  deltaVI
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -324,6 +382,32 @@ hPairProd:  for anti_proton  XStype:1  SubType=4
       Sampling table 17x1001, from 7.50618 GeV to 100 TeV 
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
            hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -481,6 +565,32 @@ hPairProd:  for pi-  XStype:1  SubType=4
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
            hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
 
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV  deltaVI
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV  deltaVI
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
+
 ========= Table of registered couples ============================
 
 Index : 0     used in the geometry : Yes
@@ -519,7 +629,7 @@ N=17 V[N]={906770732717044781, 629165745432651234, 1235682547346241386, 68420008
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=0.440000s Real=0.552978s Sys=0.000000s
+  User=0.450000s Real=0.497982s Sys=0.000000s
 
  ======================== run summary ======================
 
@@ -527,14 +637,24 @@ Run Summary
 
  Total energy deposit in absorber per event = 6.354 keV +- 16.33 eV 
 
+ Total energy transmitted per event = 5 GeV +- 25.2 eV 
+
+ Total energy reflected per event = 62.12 eV  +- 6.722 eV 
+
+ Energy deposit + energy transmitted + energy reflected = 5 GeV
+
+ Energy transmitted in % of the primary energy = 100 +- 5.041e-07
+
+ Energy reflected   in % of the primary energy = 1.242e-06 +- 1.344e-07
+
  -----> Mean dE/dx = 3.177 MeV/cm	(1.364 MeV*cm2/g)
 
  From formulas :
    restricted dEdx = 2.96 MeV/cm	(1.27 MeV*cm2/g)
    full dEdx       = 4.726 MeV/cm	(2.028 MeV*cm2/g)
 
- Leakage :  primary = 5 GeV +- 725.3 eV    secondaries = 2.673 keV +- 724.6 eV 
- Energy balance :  edep + eleak = 5 GeV
+ Leakage :  primary = 5 GeV +- 725.3 eV    secondaries = 2.82 keV +- 724.9 eV 
+ Energy balance : Etot = edep + eleak = 5 GeV   1 - Etot/Ebeam = 5.551e-16
 
  Total track length (charged) in absorber per event = 20.26 um  +- 7.778 nm 
  Total track length (neutral) in absorber per event = 7.453e+04 fm  +- 7.453e+04 fm 
@@ -569,7 +689,9 @@ N=17 V[N]={886589202658846319, 62615003870212312, 1420803680119587982, 160733668
 #
 /testem/det/setAbsMat Gold
 /testem/det/setAbsThick 9.658 um
+/run/geometryModified
 /testem/det/setAbsYZ 1 mm
+/run/geometryModified
 /testem/gun/setDefault
 # Field Should be issued after /run/initialize
 #/testem/det/setField 1 tesla
@@ -619,7 +741,7 @@ N=17 V[N]={886589202658846319, 62615003870212312, 1420803680119587982, 160733668
  Run terminated.
 Run Summary
   Number of events processed : 50000
-  User=0.320000s Real=0.326997s Sys=0.000000s
+  User=0.310000s Real=0.307756s Sys=0.000000s
 
  ======================== run summary ======================
 
@@ -627,14 +749,24 @@ Run Summary
 
  Total energy deposit in absorber per event = 18.39 keV +- 64.27 eV 
 
+ Total energy transmitted per event = 15.68 MeV +- 943.8 eV 
+
+ Total energy reflected per event = 3.341 keV +- 933.8 eV 
+
+ Energy deposit + energy transmitted + energy reflected = 15.7 MeV
+
+ Energy transmitted in % of the primary energy = 99.86 +- 0.006011
+
+ Energy reflected   in % of the primary energy = 0.02128 +- 0.005948
+
  -----> Mean dE/dx = 19.05 MeV/cm	(0.9858 MeV*cm2/g)
 
  From formulas :
    restricted dEdx = 17.91 MeV/cm	(0.927 MeV*cm2/g)
    full dEdx       = 61.41 MeV/cm	(3.179 MeV*cm2/g)
 
- Leakage :  primary = 15.64 MeV +- 2.068 keV   secondaries = 36.79 keV +- 2.054 keV
- Energy balance :  edep + eleak = 15.7 MeV
+ Leakage :  primary = 15.64 MeV +- 2.068 keV   secondaries = 36.8 keV +- 2.065 keV
+ Energy balance : Etot = edep + eleak = 15.7 MeV   1 - Etot/Ebeam = 7.661e-15
 
  Total track length (charged) in absorber per event = 9.915 um  +- 11.29 nm 
  Total track length (neutral) in absorber per event = 140.4 nm  +- 13.23 nm 
@@ -671,7 +803,9 @@ N=17 V[N]={367816950800835088, 373325060154984196, 1507226702758585023, 35267312
 #
 /testem/det/setAbsMat G4_POLYETHYLENE
 /testem/det/setAbsThick 4.74 mm
+/run/geometryModified
 /testem/det/setAbsYZ 50 mm
+/run/geometryModified
 /testem/gun/setDefault
 /gun/particle mu+
 /gun/energy 96.2 MeV
@@ -724,7 +858,7 @@ N=17 V[N]={367816950800835088, 373325060154984196, 1507226702758585023, 35267312
  Run terminated.
 Run Summary
   Number of events processed : 50000
-  User=0.970000s Real=0.999177s Sys=0.000000s
+  User=0.960000s Real=0.977769s Sys=0.000000s
 
  ======================== run summary ======================
 
@@ -732,14 +866,24 @@ Run Summary
 
  Total energy deposit in absorber per event = 1.048 MeV +- 993.8 eV 
 
+ Total energy transmitted per event = 95.15 MeV +- 997.1 eV 
+
+ Total energy reflected per event = 348.3 eV  +- 47.94 eV 
+
+ Energy deposit + energy transmitted + energy reflected = 96.2 MeV
+
+ Energy transmitted in % of the primary energy = 98.91 +- 0.001037
+
+ Energy reflected   in % of the primary energy = 0.0003621 +- 4.983e-05
+
  -----> Mean dE/dx = 2.21 MeV/cm	(2.351 MeV*cm2/g)
 
  From formulas :
    restricted dEdx = 1.749 MeV/cm	(1.861 MeV*cm2/g)
    full dEdx       = 2.265 MeV/cm	(2.409 MeV*cm2/g)
 
- Leakage :  primary = 95.13 MeV +- 1.332 keV   secondaries = 26.04 keV +- 701.6 eV 
- Energy balance :  edep + eleak = 96.2 MeV
+ Leakage :  primary = 95.13 MeV +- 1.332 keV   secondaries = 26.04 keV +- 710.2 eV 
+ Energy balance : Etot = edep + eleak = 96.2 MeV   1 - Etot/Ebeam = -5.995e-15
 
  Total track length (charged) in absorber per event = 5.17 mm  +- 3.775 um 
  Total track length (neutral) in absorber per event = 22.35 um  +- 2.273 um 
@@ -778,6 +922,7 @@ N=17 V[N]={1685398004832614251, 1612674287300551319, 1548362229955202086, 809397
 #
 /testem/det/setAbsMat Aluminium
 /testem/det/setAbsThick 8.004 mm
+/run/geometryModified
 /testem/gun/setDefault
 /gun/particle proton
 /gun/energy 174.664 GeV
@@ -835,22 +980,32 @@ N=17 V[N]={1685398004832614251, 1612674287300551319, 1548362229955202086, 809397
  Run terminated.
 Run Summary
   Number of events processed : 50000
-  User=0.230000s Real=0.236520s Sys=0.000000s
+  User=0.230000s Real=0.231523s Sys=0.000000s
 
  ======================== run summary ======================
 
  The run was 50000 proton of 175 GeV through 8 mm  of Aluminium (density: 2.7 g/cm3 )
 
- Total energy deposit in absorber per event = 5.36 MeV +- 381.9 keV
+ Total energy deposit in absorber per event = 5.357 MeV +- 381.9 keV
 
- -----> Mean dE/dx = 6.697 MeV/cm	(2.48 MeV*cm2/g)
+ Total energy transmitted per event = 174.7 GeV +- 381.9 keV
+
+ Total energy reflected per event = 0 eV  +- 0 eV 
+
+ Energy deposit + energy transmitted + energy reflected = 174.7 GeV
+
+ Energy transmitted in % of the primary energy = 100 +- 0.0002186
+
+ Energy reflected   in % of the primary energy = 0 +- 0
+
+ -----> Mean dE/dx = 6.693 MeV/cm	(2.479 MeV*cm2/g)
 
  From formulas :
    restricted dEdx = 4.024 MeV/cm	(1.49 MeV*cm2/g)
-   full dEdx       = 6.049 MeV/cm	(2.24 MeV*cm2/g)
+   full dEdx       = 6.048 MeV/cm	(2.24 MeV*cm2/g)
 
  Leakage :  primary = 174.7 GeV +- 381.9 keV   secondaries = 0 eV  +- 0 eV 
- Energy balance :  edep + eleak = 174.7 GeV
+ Energy balance : Etot = edep + eleak = 174.7 GeV   1 - Etot/Ebeam = 5.266e-09
 
  Total track length (charged) in absorber per event = 8.004 mm  +- 0 fm 
  Total track length (neutral) in absorber per event = 0 fm  +- 0 fm 
@@ -858,7 +1013,7 @@ Run Summary
  Number of steps (charged) in absorber per event = 1.268 +- 0.002315
  Number of steps (neutral) in absorber per event = 0 +- 0
 
- Number of secondaries per event : Gammas = 0   electrons = 0.2679   positrons = 0.0009
+ Number of secondaries per event : Gammas = 0   electrons = 0.2678   positrons = 0.0009
 
  Number of events with the primary particle transmitted = 100 %
  Number of events with at least  1 particle transmitted (same charge as primary) = 100 %
@@ -869,7 +1024,7 @@ Run Summary
  MultipleScattering:
   rms proj angle of transmit primary particle = 0.02062 mrad (central part only)
   computed theta0 (Highland formula)          = 0.02111 mrad
-  central part defined as +- 0.06333 mrad   Tail ratio = 1.326 %
+  central part defined as +- 0.06333 mrad   Tail ratio = 1.33 %
 
  Gamma process counts:
    Photoeffect 0
@@ -880,11 +1035,12 @@ Run Summary
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={2100667368802703687, 1470343380493707136, 61161333147268140, 934893976963626681, 2125043056574639718, 1308837644292739958, 1913017956734956878, 45644756770901656, 606820931306633549, 1756146907524934647, 216769033899851605, 885331573643983440, 2204109186648997905, 331009688570203210, 1918110166724555762, 1484204409897387371, 1536495597998315976} counter= 9sumtot= 146019887072161760
+N=17 V[N]={864565743560750641, 1328950955180581751, 803723192280576621, 1511917954568939714, 916697130285363863, 417780417852419149, 325831836605151027, 2007697455567897732, 1002347779002797581, 1048639406954791029, 2111159146929308375, 1134098122458298027, 898337284359058438, 2240047407492606256, 2062133659702716082, 1324361126918615775, 309653735033893558} counter= 12sumtot= 1861198281044214011
 ---------------------------------------
 #
 /testem/det/setAbsMat Iron
 /testem/det/setAbsThick 1 m
+/run/geometryModified
 /testem/gun/setDefault
 /gun/particle mu+
 /gun/energy 100 GeV
@@ -937,7 +1093,7 @@ Index : 5     used in the geometry : Yes
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={2100667368802703687, 1470343380493707136, 61161333147268140, 934893976963626681, 2125043056574639718, 1308837644292739958, 1913017956734956878, 45644756770901656, 606820931306633549, 1756146907524934647, 216769033899851605, 885331573643983440, 2204109186648997905, 331009688570203210, 1918110166724555762, 1484204409897387371, 1536495597998315976} counter= 9sumtot= 146019887072161760
+N=17 V[N]={864565743560750641, 1328950955180581751, 803723192280576621, 1511917954568939714, 916697130285363863, 417780417852419149, 325831836605151027, 2007697455567897732, 1002347779002797581, 1048639406954791029, 2111159146929308375, 1134098122458298027, 898337284359058438, 2240047407492606256, 2062133659702716082, 1324361126918615775, 309653735033893558} counter= 12sumtot= 1861198281044214011
 ---------------------------------------
 --> Event 0 starts.
 --> Event 10000 starts.
@@ -947,30 +1103,40 @@ N=17 V[N]={2100667368802703687, 1470343380493707136, 61161333147268140, 93489397
  Run terminated.
 Run Summary
   Number of events processed : 50000
-  User=4.170000s Real=4.265906s Sys=0.000000s
+  User=4.060000s Real=4.101061s Sys=0.000000s
 
  ======================== run summary ======================
 
  The run was 50000 mu+ of 100 GeV through 1 m   of Iron (density: 7.87 g/cm3 )
 
- Total energy deposit in absorber per event = 2.163 GeV +- 15.06 MeV
+ Total energy deposit in absorber per event = 2.158 GeV +- 14.42 MeV
 
- -----> Mean dE/dx = 21.63 MeV/cm	(2.748 MeV*cm2/g)
+ Total energy transmitted per event = 97.84 GeV +- 14.42 MeV
+
+ Total energy reflected per event = 0 eV  +- 0 eV 
+
+ Energy deposit + energy transmitted + energy reflected = 100 GeV
+
+ Energy transmitted in % of the primary energy = 97.84 +- 0.01442
+
+ Energy reflected   in % of the primary energy = 0 +- 0
+
+ -----> Mean dE/dx = 21.58 MeV/cm	(2.743 MeV*cm2/g)
 
  From formulas :
    restricted dEdx = 11.21 MeV/cm	(1.425 MeV*cm2/g)
-   full dEdx       = 21.61 MeV/cm	(2.746 MeV*cm2/g)
+   full dEdx       = 21.61 MeV/cm	(2.745 MeV*cm2/g)
 
- Leakage :  primary = 97.84 GeV +- 15.06 MeV   secondaries = 0 eV  +- 0 eV 
- Energy balance :  edep + eleak = 100 GeV
+ Leakage :  primary = 97.84 GeV +- 14.42 MeV   secondaries = 0 eV  +- 0 eV 
+ Energy balance : Etot = edep + eleak = 100 GeV   1 - Etot/Ebeam = 1.287e-05
 
- Total track length (charged) in absorber per event = 1 m   +- 7.06 nm 
+ Total track length (charged) in absorber per event = 1 m   +- 4.62 nm 
  Total track length (neutral) in absorber per event = 0 fm  +- 0 fm 
 
- Number of steps (charged) in absorber per event = 47.58 +- 0.03044
+ Number of steps (charged) in absorber per event = 47.61 +- 0.03055
  Number of steps (neutral) in absorber per event = 0 +- 0
 
- Number of secondaries per event : Gammas = 0.05044   electrons = 46.53   positrons = 1.254
+ Number of secondaries per event : Gammas = 0.04996   electrons = 46.55   positrons = 1.259
 
  Number of events with the primary particle transmitted = 100 %
  Number of events with at least  1 particle transmitted (same charge as primary) = 100 %
@@ -979,9 +1145,9 @@ Run Summary
  Number of events with at least  1 particle reflected (same charge as primary) = 0 %
 
  MultipleScattering:
-  rms proj angle of transmit primary particle = 1.178 mrad (central part only)
+  rms proj angle of transmit primary particle = 1.183 mrad (central part only)
   computed theta0 (Highland formula)          = 1.182 mrad
-  central part defined as +- 3.546 mrad   Tail ratio = 0.579 %
+  central part defined as +- 3.546 mrad   Tail ratio = 0.578 %
 
  Gamma process counts:
    Photoeffect 0
@@ -992,10 +1158,10 @@ Run Summary
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={1387106789572808779, 1207688421699769565, 1287739199628718119, 153978792041637269, 930955307994986262, 1808016463188689849, 2181055841416900788, 2015022714195132386, 1705048031772837047, 25230835777695867, 1834630334569768002, 606219335441995841, 2122621871630059680, 1543250882561257515, 1370756180250293286, 2148891671866922446, 421044689788145395} counter= 6sumtot= 1996670280474372537
+N=17 V[N]={781735700453249118, 2282901062695033322, 2302113351814457388, 91261628524389991, 1041298482409549391, 1684544881085631009, 496313885641028867, 2179441611732567938, 1250247384318811485, 807625027086523741, 407034562701884034, 964916446718391764, 1782102698830390895, 1065515052756413713, 82201470094825185, 179481843111379089, 2273919103158073018} counter= 3sumtot= 1225910119423048340
 ---------------------------------------
 #
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 9 of which, static: 0
-Dynamic pools deleted: 9 / Total memory freed: 0.056 MB
+Dynamic pools deleted: 9 / Total memory freed: 0.052 MB
 ============================================================

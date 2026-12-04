@@ -49,23 +49,23 @@
 
 #/gun/UseGPS true                            #default false.
 #/control/execute macros/beam.mac            #it works if UseGPS is true
-/control/execute macros/setPrimaryBeam.mac  #new custom ParticleGun commands  
+/control/execute macros/setPrimaryBeam.mac  #new custom ParticleGun commands
 
-/score/create/boxMesh boxMesh1                
+/score/create/boxMesh boxMesh1
 /score/mesh/boxSize 50 50 4.0 mm            #semi-quantities
-/score/mesh/nBin 401 401 33                
+/score/mesh/nBin 401 401 33
 /score/mesh/translate/xyz 0 0 504.03 mm     #CHECK ALWAYS!
-/score/quantity/energyDeposit Edep          #[MeV]       
+/score/quantity/energyDeposit Edep          #[MeV]
 /score/close
 /score/list
 
-/score/create/boxMesh boxMesh2                
+/score/create/boxMesh boxMesh2
 /score/mesh/boxSize 10 10 1.0 mm            #semi-quantities
-/score/mesh/nBin 81 81 9                
+/score/mesh/nBin 81 81 9
 /score/mesh/translate/xyz 0 0 -1.0 mm
-/score/quantity/energyDeposit Edep          #[MeV]        
+/score/quantity/energyDeposit Edep          #[MeV]
 /score/close
-/score/list                
+/score/list
 
 #statistics
 /run/printProgress 10
@@ -73,4 +73,3 @@
 
 /score/dumpQuantityToFile boxMesh1 Edep output/Edep_6GeV_W2.0mm_conv8.0mm_D50cm.txt
 /score/dumpQuantityToFile boxMesh2 Edep output/Edep_6GeV_W2.0mm_conv8.0mm_D50cm_rad.txt
-

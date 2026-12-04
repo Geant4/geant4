@@ -82,8 +82,10 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
   G4int ix, iz;
   G4int index = 0;
-  for (iz = 0; iz < 5; iz++) {
-    for (ix = -7; ix <= 7; ix++) {
+  for (iz = 0; iz < 5; iz++)
+  {
+    for (ix = -7; ix <= 7; ix++)
+    {
       G4double x0 = (2. * ix) * cm;
       G4double z0 = (-13. + 2. * iz) * cm;
       new G4PVPlacement(0, G4ThreeVector(x0, 0., z0), lvoxel, "voxel", areaLV, false, index);
@@ -113,7 +115,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   lcal->SetVisAttributes(va);
 
   index = 0;
-  for (ix = -2; ix <= 2; ix++) {
+  for (ix = -2; ix <= 2; ix++)
+  {
     G4double x0 = (5. * ix) * cm;
     new G4PVPlacement(0, G4ThreeVector(x0, 0., 2. * cm), lcal, "cal", areaLV, false, index);
     index++;

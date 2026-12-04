@@ -28,8 +28,8 @@
 ///
 /// Class holding detector geometry
 
-#ifndef DetectorConstruction_H
-#define DetectorConstruction_H 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 

@@ -17,4 +17,3 @@
 
  Compute and plot time evolution of each nuclide in an hadronic cascade.
  Compute and plot activity of emerging particles.
- 

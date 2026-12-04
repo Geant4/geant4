@@ -49,7 +49,6 @@
 
 namespace
 {
-G4Mutex polyhedronMutex = G4MUTEX_INITIALIZER;
 G4Mutex twtubsMutex = G4MUTEX_INITIALIZER;
 }  // namespace
 
@@ -58,14 +57,7 @@ G4Mutex twtubsMutex = G4MUTEX_INITIALIZER;
 
 G4TwistedTubs::G4TwistedTubs(const G4String& pname, G4double twistedangle, G4double endinnerrad,
                              G4double endouterrad, G4double halfzlen, G4double dphi)
-  : G4VSolid(pname),
-    fDPhi(dphi),
-    fLowerEndcap(nullptr),
-    fUpperEndcap(nullptr),
-    fLatterTwisted(nullptr),
-    fFormerTwisted(nullptr),
-    fInnerHype(nullptr),
-    fOuterHype(nullptr)
+  : G4VSolid(pname), fDPhi(dphi)
 {
   if (endinnerrad < DBL_MIN)
   {
@@ -88,13 +80,7 @@ G4TwistedTubs::G4TwistedTubs(const G4String& pname, G4double twistedangle, G4dou
 
 G4TwistedTubs::G4TwistedTubs(const G4String& pname, G4double twistedangle, G4double endinnerrad,
                              G4double endouterrad, G4double halfzlen, G4int nseg, G4double totphi)
-  : G4VSolid(pname),
-    fLowerEndcap(nullptr),
-    fUpperEndcap(nullptr),
-    fLatterTwisted(nullptr),
-    fFormerTwisted(nullptr),
-    fInnerHype(nullptr),
-    fOuterHype(nullptr)
+  : G4VSolid(pname)
 {
   if (nseg == 0)
   {
@@ -125,14 +111,7 @@ G4TwistedTubs::G4TwistedTubs(const G4String& pname, G4double twistedangle, G4dou
 G4TwistedTubs::G4TwistedTubs(const G4String& pname, G4double twistedangle, G4double innerrad,
                              G4double outerrad, G4double negativeEndz, G4double positiveEndz,
                              G4double dphi)
-  : G4VSolid(pname),
-    fDPhi(dphi),
-    fLowerEndcap(nullptr),
-    fUpperEndcap(nullptr),
-    fLatterTwisted(nullptr),
-    fFormerTwisted(nullptr),
-    fInnerHype(nullptr),
-    fOuterHype(nullptr)
+  : G4VSolid(pname), fDPhi(dphi)
 {
   if (innerrad < DBL_MIN)
   {
@@ -147,13 +126,7 @@ G4TwistedTubs::G4TwistedTubs(const G4String& pname, G4double twistedangle, G4dou
 G4TwistedTubs::G4TwistedTubs(const G4String& pname, G4double twistedangle, G4double innerrad,
                              G4double outerrad, G4double negativeEndz, G4double positiveEndz,
                              G4int nseg, G4double totphi)
-  : G4VSolid(pname),
-    fLowerEndcap(nullptr),
-    fUpperEndcap(nullptr),
-    fLatterTwisted(nullptr),
-    fFormerTwisted(nullptr),
-    fInnerHype(nullptr),
-    fOuterHype(nullptr)
+  : G4VSolid(pname)
 {
   if (nseg == 0)
   {
@@ -175,27 +148,14 @@ G4TwistedTubs::G4TwistedTubs(const G4String& pname, G4double twistedangle, G4dou
 //=====================================================================
 //* Fake default constructor ------------------------------------------
 
-G4TwistedTubs::G4TwistedTubs(__void__& a)
-  : G4VSolid(a),
-    fLowerEndcap(nullptr),
-    fUpperEndcap(nullptr),
-    fLatterTwisted(nullptr),
-    fFormerTwisted(nullptr),
-    fInnerHype(nullptr),
-    fOuterHype(nullptr)
-{}
+G4TwistedTubs::G4TwistedTubs(__void__& a) : G4VSolid(a) {}
 
 //=====================================================================
 //* destructor --------------------------------------------------------
 
 G4TwistedTubs::~G4TwistedTubs()
 {
-  delete fLowerEndcap;
-  delete fUpperEndcap;
-  delete fLatterTwisted;
-  delete fFormerTwisted;
-  delete fInnerHype;
-  delete fOuterHype;
+  DeleteSurfaces();
   delete fpPolyhedron;
   fpPolyhedron = nullptr;
 }
@@ -219,12 +179,6 @@ G4TwistedTubs::G4TwistedTubs(const G4TwistedTubs& rhs)
     fOuterRadius2(rhs.fOuterRadius2),
     fTanInnerStereo2(rhs.fTanInnerStereo2),
     fTanOuterStereo2(rhs.fTanOuterStereo2),
-    fLowerEndcap(nullptr),
-    fUpperEndcap(nullptr),
-    fLatterTwisted(nullptr),
-    fFormerTwisted(nullptr),
-    fInnerHype(nullptr),
-    fOuterHype(nullptr),
     fCubicVolume(rhs.fCubicVolume),
     fSurfaceArea(rhs.fSurfaceArea)
 {
@@ -255,6 +209,11 @@ G4TwistedTubs& G4TwistedTubs::operator=(const G4TwistedTubs& rhs)
   //
   G4VSolid::operator=(rhs);
 
+  // Release the old constituent surfaces before replacing the geometry.
+  // CreateSurfaces() requires null pointers and creates a fresh, mutually
+  // linked set of surfaces from the copied dimensions.
+  DeleteSurfaces();
+
   // Copy data
   //
   fPhiTwist = rhs.fPhiTwist;
@@ -271,8 +230,6 @@ G4TwistedTubs& G4TwistedTubs::operator=(const G4TwistedTubs& rhs)
   fOuterRadius2 = rhs.fOuterRadius2;
   fTanInnerStereo2 = rhs.fTanInnerStereo2;
   fTanOuterStereo2 = rhs.fTanOuterStereo2;
-  fLowerEndcap = fUpperEndcap = fLatterTwisted = fFormerTwisted = nullptr;
-  fInnerHype = fOuterHype = nullptr;
   fCubicVolume = rhs.fCubicVolume;
   fSurfaceArea = rhs.fSurfaceArea;
 
@@ -291,6 +248,26 @@ G4TwistedTubs& G4TwistedTubs::operator=(const G4TwistedTubs& rhs)
   fpPolyhedron = nullptr;
 
   return *this;
+}
+
+//=====================================================================
+//* DeleteSurfaces ----------------------------------------------------
+
+void G4TwistedTubs::DeleteSurfaces()
+{
+  delete fLowerEndcap;
+  delete fUpperEndcap;
+  delete fLatterTwisted;
+  delete fFormerTwisted;
+  delete fInnerHype;
+  delete fOuterHype;
+
+  fLowerEndcap = nullptr;
+  fUpperEndcap = nullptr;
+  fLatterTwisted = nullptr;
+  fFormerTwisted = nullptr;
+  fInnerHype = nullptr;
+  fOuterHype = nullptr;
 }
 
 //=====================================================================
@@ -359,35 +336,136 @@ G4bool G4TwistedTubs::CalculateExtent(const EAxis pAxis, const G4VoxelLimits& pV
 EInside G4TwistedTubs::Inside(const G4ThreeVector& p) const
 {
   const G4double halftol = 0.5 * G4GeometryTolerance::GetInstance()->GetRadialTolerance();
-  // static G4int timerid = -1;
-  // G4Timer timer(timerid, "G4TwistedTubs", "Inside");
-  // timer.Start();
 
-  EInside outerhypearea = ((G4TwistTubsHypeSide*)fOuterHype)->Inside(p);
-  G4double innerhyperho = ((G4TwistTubsHypeSide*)fInnerHype)->GetRhoAtPZ(p);
-  G4double distanceToOut = p.getRho() - innerhyperho;  // +ve: inside
-  EInside tmpinside;
-  if ((outerhypearea == kOutside) || (distanceToOut < -halftol))
+  // Follow the same arithmetic and tolerance comparisons as the outer
+  // hyperbolic surface, avoiding virtual dispatch and generic area-code
+  // construction. The boundary lines and tolerance rotations are immutable
+  // properties cached when the constituent surfaces are created.
+  if (p.mag() < DBL_MIN)
   {
-    tmpinside = kOutside;
+    return kOutside;
   }
-  else if (outerhypearea == kSurface)
+
+  auto* outerHype = static_cast<G4TwistTubsHypeSide*>(fOuterHype);
+  const G4double outerRho = outerHype->GetRhoAtPZ(p);
+  const G4double pointRho = p.getRho();
+  const G4double outerDistance = outerRho - pointRho;
+  if (outerDistance < -halftol)
   {
-    tmpinside = kSurface;
+    return kOutside;
+  }
+
+  EInside outerState = kInside;
+  // A direct-object persistency reader can restore a legacy object without
+  // calling CreateSurfaces(), leaving the newly introduced derived caches at
+  // their in-class defaults. Use the established surface implementation in
+  // that case. This fallback is deliberately read-only so shared queries stay
+  // thread-safe.
+  const G4bool cacheReady = fInsideHalfCarTolerance != 0. && fPhiBoundaryDirection[0].z() != 0.
+                            && fPhiBoundaryDirection[1].z() != 0.;
+  if (!cacheReady)
+  {
+    outerState = outerHype->Inside(p);
   }
   else
   {
-    if (distanceToOut <= halftol)
+    const G4ThreeVector pointXY = G4ThreeVector(p.x(), p.y(), 0.).unit();
+    const auto boundaryAtZ = [&p](const G4ThreeVector& direction, const G4ThreeVector& origin) {
+      return ((p.z() - origin.z()) / direction.z()) * direction + origin;
+    };
+    const auto sideOfBoundary = [this, &pointXY](const G4ThreeVector& boundary) {
+      const G4ThreeVector boundaryXY = G4ThreeVector(boundary.x(), boundary.y(), 0.).unit();
+      const G4ThreeVector inverseBoundary = fPhiToleranceRotation[0] * boundaryXY;
+      const G4ThreeVector rotatedBoundary = fPhiToleranceRotation[1] * boundaryXY;
+      const G4double cross = pointXY.x() * boundaryXY.y() - pointXY.y() * boundaryXY.x();
+      if (pointXY.x() * inverseBoundary.y() - pointXY.y() * inverseBoundary.x() > 0. && cross >= 0.)
+      {
+        return 1;
+      }
+      if (pointXY.x() * rotatedBoundary.y() - pointXY.y() * rotatedBoundary.x() < 0. && cross <= 0.)
+      {
+        return -1;
+      }
+      return 0;
+    };
+
+    G4bool areaBoundary = false;
+    G4bool areaOutside = false;
+    const G4ThreeVector lowerBoundary =
+      boundaryAtZ(fPhiBoundaryDirection[0], fPhiBoundaryOrigin[0]);
+    const G4int lowerSide = sideOfBoundary(lowerBoundary);
+    if (lowerSide >= 0)
     {
-      tmpinside = kSurface;
+      areaBoundary = true;
+      if (lowerSide > 0)
+      {
+        areaOutside = true;
+      }
     }
     else
     {
-      tmpinside = kInside;
+      const G4ThreeVector upperBoundary =
+        boundaryAtZ(fPhiBoundaryDirection[1], fPhiBoundaryOrigin[1]);
+      const G4int upperSide = sideOfBoundary(upperBoundary);
+      if (upperSide <= 0)
+      {
+        areaBoundary = true;
+        if (upperSide < 0)
+        {
+          areaOutside = true;
+        }
+      }
+    }
+
+    if (p.z() < fEndZ[0] + fInsideHalfCarTolerance)
+    {
+      areaBoundary = true;
+      if (p.z() <= fEndZ[0] - fInsideHalfCarTolerance)
+      {
+        areaOutside = true;
+      }
+    }
+    else if (p.z() > fEndZ[1] - fInsideHalfCarTolerance)
+    {
+      areaBoundary = true;
+      if (p.z() >= fEndZ[1] + fInsideHalfCarTolerance)
+      {
+        areaOutside = true;
+      }
+    }
+
+    if (areaOutside)
+    {
+      outerState = kOutside;
+    }
+    else if (areaBoundary || outerDistance <= halftol)
+    {
+      outerState = kSurface;
     }
   }
 
-  return tmpinside;
+  if (outerState == kOutside)
+  {
+    return kOutside;
+  }
+
+  const auto* innerHype = static_cast<G4TwistTubsHypeSide*>(fInnerHype);
+  const G4double innerRho = innerHype->GetRhoAtPZ(p);
+  const G4double innerDistance = pointRho - innerRho;  // +ve: inside
+  if (innerDistance < -halftol)
+  {
+    return kOutside;
+  }
+  if (outerState == kSurface)
+  {
+    return kSurface;
+  }
+  if (innerDistance <= halftol)
+  {
+    return kSurface;
+  }
+
+  return kInside;
 }
 
 //=====================================================================
@@ -404,13 +482,8 @@ G4ThreeVector G4TwistedTubs::SurfaceNormal(const G4ThreeVector& p) const
 
   G4double distance = kInfinity;
 
-  G4VTwistSurface* surfaces[6];
-  surfaces[0] = fLatterTwisted;
-  surfaces[1] = fFormerTwisted;
-  surfaces[2] = fInnerHype;
-  surfaces[3] = fOuterHype;
-  surfaces[4] = fLowerEndcap;
-  surfaces[5] = fUpperEndcap;
+  G4VTwistSurface* surfaces[] = {fLatterTwisted, fFormerTwisted, fInnerHype,
+                                 fOuterHype,     fLowerEndcap,   fUpperEndcap};
 
   G4ThreeVector xx;
   G4ThreeVector bestxx;
@@ -420,6 +493,10 @@ G4ThreeVector G4TwistedTubs::SurfaceNormal(const G4ThreeVector& p) const
     G4double tmpdistance = surfaces[i]->DistanceTo(p, xx);
     if (tmpdistance < distance)
     {
+      if (tmpdistance == 0.)
+      {
+        return surfaces[i]->GetNormal(xx, true);
+      }
       distance = tmpdistance;
       bestxx = xx;
       besti = i;
@@ -444,22 +521,16 @@ G4double G4TwistedTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector
   // Calculate DistanceToIn(p,v)
   //
 
-  EInside currentside = Inside(p);
-
-  if (currentside == kInside)
-  {}
-  else
+  const EInside currentside = Inside(p);
+  if (currentside == kSurface)
   {
-    if (currentside == kSurface)
+    // particle is just on a boundary.
+    // If the particle is entering to the volume, return 0.
+    //
+    G4ThreeVector normal = SurfaceNormal(p);
+    if (normal * v < 0)
     {
-      // particle is just on a boundary.
-      // If the particle is entering to the volume, return 0.
-      //
-      G4ThreeVector normal = SurfaceNormal(p);
-      if (normal * v < 0)
-      {
-        return 0;
-      }
+      return 0;
     }
   }
 
@@ -471,23 +542,16 @@ G4double G4TwistedTubs::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector
 
   // find intersections and choose nearest one.
   //
-  G4VTwistSurface* surfaces[6];
-  surfaces[0] = fLowerEndcap;
-  surfaces[1] = fUpperEndcap;
-  surfaces[2] = fLatterTwisted;
-  surfaces[3] = fFormerTwisted;
-  surfaces[4] = fInnerHype;
-  surfaces[5] = fOuterHype;
+  G4VTwistSurface* surfaces[] = {fLowerEndcap,   fUpperEndcap, fLatterTwisted,
+                                 fFormerTwisted, fInnerHype,   fOuterHype};
 
   G4ThreeVector xx;
-  G4ThreeVector bestxx;
   for (const auto& surface : surfaces)
   {
     G4double tmpdistance = surface->DistanceToIn(p, v, xx);
     if (tmpdistance < distance)
     {
       distance = tmpdistance;
-      bestxx = xx;
     }
   }
   return distance;
@@ -520,23 +584,16 @@ G4double G4TwistedTubs::DistanceToIn(const G4ThreeVector& p) const
       G4double distance = kInfinity;
 
       // find intersections and choose nearest one.
-      G4VTwistSurface* surfaces[6];
-      surfaces[0] = fLowerEndcap;
-      surfaces[1] = fUpperEndcap;
-      surfaces[2] = fLatterTwisted;
-      surfaces[3] = fFormerTwisted;
-      surfaces[4] = fInnerHype;
-      surfaces[5] = fOuterHype;
+      G4VTwistSurface* surfaces[] = {fLowerEndcap,   fUpperEndcap, fLatterTwisted,
+                                     fFormerTwisted, fInnerHype,   fOuterHype};
 
       G4ThreeVector xx;
-      G4ThreeVector bestxx;
       for (const auto& surface : surfaces)
       {
         G4double tmpdistance = surface->DistanceTo(p, xx);
         if (tmpdistance < distance)
         {
           distance = tmpdistance;
-          bestxx = xx;
         }
       }
       return distance;
@@ -567,26 +624,21 @@ G4double G4TwistedTubs::DistanceToOut(const G4ThreeVector& p, const G4ThreeVecto
   // Calculate DistanceToOut(p,v)
   //
 
-  EInside currentside = Inside(p);
-  if (currentside == kOutside)
-  {}
-  else
+  const EInside currentside = Inside(p);
+  if (currentside == kSurface)
   {
-    if (currentside == kSurface)
+    // particle is just on a boundary.
+    // If the particle is exiting from the volume, return 0.
+    //
+    G4ThreeVector normal = SurfaceNormal(p);
+    if (normal * v > 0)
     {
-      // particle is just on a boundary.
-      // If the particle is exiting from the volume, return 0.
-      //
-      G4ThreeVector normal = SurfaceNormal(p);
-      if (normal * v > 0)
+      if (calcNorm)
       {
-        if (calcNorm)
-        {
-          *norm = normal;
-          *validNorm = true;
-        }
-        return 0;
+        *norm = normal;
+        *validNorm = true;
       }
+      return 0;
     }
   }
 
@@ -598,13 +650,8 @@ G4double G4TwistedTubs::DistanceToOut(const G4ThreeVector& p, const G4ThreeVecto
 
   // find intersections and choose nearest one.
   //
-  G4VTwistSurface* surfaces[6];
-  surfaces[0] = fLatterTwisted;
-  surfaces[1] = fFormerTwisted;
-  surfaces[2] = fInnerHype;
-  surfaces[3] = fOuterHype;
-  surfaces[4] = fLowerEndcap;
-  surfaces[5] = fUpperEndcap;
+  G4VTwistSurface* surfaces[] = {fLatterTwisted, fFormerTwisted, fInnerHype,
+                                 fOuterHype,     fLowerEndcap,   fUpperEndcap};
 
   G4int besti = -1;
   G4ThreeVector xx;
@@ -624,7 +671,7 @@ G4double G4TwistedTubs::DistanceToOut(const G4ThreeVector& p, const G4ThreeVecto
   {
     if (besti != -1)
     {
-      *norm = (surfaces[besti]->GetNormal(p, true));
+      *norm = surfaces[besti]->GetNormal(bestxx, true);
       *validNorm = surfaces[besti]->IsValidNorm();
     }
   }
@@ -659,23 +706,16 @@ G4double G4TwistedTubs::DistanceToOut(const G4ThreeVector& p) const
       G4double distance = kInfinity;
 
       // find intersections and choose nearest one.
-      G4VTwistSurface* surfaces[6];
-      surfaces[0] = fLatterTwisted;
-      surfaces[1] = fFormerTwisted;
-      surfaces[2] = fInnerHype;
-      surfaces[3] = fOuterHype;
-      surfaces[4] = fLowerEndcap;
-      surfaces[5] = fUpperEndcap;
+      G4VTwistSurface* surfaces[] = {fLatterTwisted, fFormerTwisted, fInnerHype,
+                                     fOuterHype,     fLowerEndcap,   fUpperEndcap};
 
       G4ThreeVector xx;
-      G4ThreeVector bestxx;
       for (const auto& surface : surfaces)
       {
         G4double tmpdistance = surface->DistanceTo(p, xx);
         if (tmpdistance < distance)
         {
           distance = tmpdistance;
-          bestxx = xx;
         }
       }
       return distance;
@@ -781,15 +821,14 @@ G4Polyhedron* G4TwistedTubs::CreatePolyhedron() const
 
 G4Polyhedron* G4TwistedTubs::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if (fpPolyhedron == nullptr || fRebuildPolyhedron
       || fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
            != fpPolyhedron->GetNumberOfRotationSteps())
   {
-    G4AutoLock l(&polyhedronMutex);
     delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
-    l.unlock();
   }
   return fpPolyhedron;
 }
@@ -801,17 +840,11 @@ void G4TwistedTubs::CreateSurfaces()
 {
   // create 6 surfaces of TwistedTub
 
-  G4ThreeVector x0(0, 0, fEndZ[0]);
-  G4ThreeVector n(0, 0, -1);
-
   fLowerEndcap = new G4TwistTubsFlatSide("LowerEndcap", fEndInnerRadius, fEndOuterRadius, fDPhi,
                                          fEndPhi, fEndZ, -1);
 
   fUpperEndcap = new G4TwistTubsFlatSide("UpperEndcap", fEndInnerRadius, fEndOuterRadius, fDPhi,
                                          fEndPhi, fEndZ, 1);
-
-  G4RotationMatrix rotHalfDPhi;
-  rotHalfDPhi.rotateZ(0.5 * fDPhi);
 
   fLatterTwisted = new G4TwistTubsSide("LatterTwisted", fEndInnerRadius, fEndOuterRadius, fDPhi,
                                        fEndPhi, fEndZ, fInnerRadius, fOuterRadius, fKappa, 1);
@@ -824,6 +857,18 @@ void G4TwistedTubs::CreateSurfaces()
   fOuterHype = new G4TwistTubsHypeSide("OuterHype", fEndInnerRadius, fEndOuterRadius, fDPhi,
                                        fEndPhi, fEndZ, fInnerRadius, fOuterRadius, fKappa,
                                        fTanInnerStereo, fTanOuterStereo, 1);
+
+  G4int boundaryType = 0;
+  fOuterHype->GetBoundaryParameters(G4VTwistSurface::sAxis0 & G4VTwistSurface::sAxisMin,
+                                    fPhiBoundaryDirection[0], fPhiBoundaryOrigin[0], boundaryType);
+  fOuterHype->GetBoundaryParameters(G4VTwistSurface::sAxis0 & G4VTwistSurface::sAxisMax,
+                                    fPhiBoundaryDirection[1], fPhiBoundaryOrigin[1], boundaryType);
+
+  const G4double angularTolerance = G4GeometryTolerance::GetInstance()->GetAngularTolerance();
+  fInsideHalfCarTolerance = 0.5 * G4GeometryTolerance::GetInstance()->GetSurfaceTolerance();
+  G4RotationMatrix toleranceRotation;
+  fPhiToleranceRotation[1] = toleranceRotation.rotateZ(0.5 * angularTolerance);
+  fPhiToleranceRotation[0] = toleranceRotation.rotateZ(-angularTolerance);
 
   // set neighbour surfaces
   //

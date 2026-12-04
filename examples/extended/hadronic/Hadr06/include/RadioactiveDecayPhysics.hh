@@ -26,8 +26,8 @@
 /// \file RadioactiveDecayPhysics.hh
 /// \brief Definition of the RadioactiveDecayPhysics class
 
-#ifndef RadioactiveDecayPhysics_h
-#define RadioactiveDecayPhysics_h 1
+#ifndef RADIOACTIVEDECAYPHYSICS_H
+#define RADIOACTIVEDECAYPHYSICS_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

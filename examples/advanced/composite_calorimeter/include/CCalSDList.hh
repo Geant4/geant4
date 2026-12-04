@@ -29,44 +29,44 @@
 //              CALO and Tracker SD
 //              Singleton class
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalSDList_h
-#define CCalSDList_h 1
+#ifndef CCALSDLIST_H
+#define CCALSDLIST_H
+
+#include "G4ThreadLocalSingleton.hh"
+#include "globals.hh"
 
 #include <vector>
-#include "globals.hh"
-#include "G4ThreadLocalSingleton.hh"
 
 typedef G4String nameType;
 
 class CCalSDList
 {
-friend class G4ThreadLocalSingleton< CCalSDList >;
-private: 
-  CCalSDList();
-  ~CCalSDList();
+    friend class G4ThreadLocalSingleton<CCalSDList>;
 
-public:
-  static CCalSDList* getInstance();
-      
-public:
-     
-  void addCalo(nameType name);
-  void addTracker(nameType name);
-  
-  nameType getCaloSDName(G4int i);
-  nameType getTrackerSDName(G4int i);
-      
-  G4int getNumberOfCaloSD();
-  G4int getNumberOfTrackerSD();
-  
-private:
-  static G4ThreadLocal CCalSDList* theList;
-  std::vector<nameType> caloSD;
-  std::vector<nameType> trackerSD;
-  
-private:
-  CCalSDList& operator=(CCalSDList&);   
+  private:
+    CCalSDList();
+    ~CCalSDList();
 
+  public:
+    static CCalSDList* getInstance();
+
+  public:
+    void addCalo(nameType name);
+    void addTracker(nameType name);
+
+    nameType getCaloSDName(G4int i);
+    nameType getTrackerSDName(G4int i);
+
+    G4int getNumberOfCaloSD();
+    G4int getNumberOfTrackerSD();
+
+  private:
+    static G4ThreadLocal CCalSDList* theList;
+    std::vector<nameType> caloSD;
+    std::vector<nameType> trackerSD;
+
+  private:
+    CCalSDList& operator=(CCalSDList&);
 };
 
 #endif

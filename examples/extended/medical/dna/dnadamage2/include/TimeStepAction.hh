@@ -44,8 +44,8 @@
 //
 //
 
-#ifndef DNADAMAGE2_TimeStepAction_h
-#define DNADAMAGE2_TimeStepAction_h 1
+#ifndef DNADAMAGE2_TIMESTEPACTION_H
+#define DNADAMAGE2_TIMESTEPACTION_H
 
 #include "G4UserTimeStepAction.hh"
 

@@ -76,7 +76,8 @@ G4LDMHi::~G4LDMHi() {}
 
 G4LDMHi* G4LDMHi::LDMHiDefinition(G4double mass)
 {
-  if (!theLDMHi) {
+  if (!theLDMHi)
+  {
     theLDMHi = new G4LDMHi("ldmhi", mass, 0.0 * MeV, 0, 0, -1, -1, 0, 0, 0, "boson", 0, 0, 51, true,
                            -1.0, 0);
 

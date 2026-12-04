@@ -26,8 +26,8 @@
 /// \file GammaNuclearPhysics.hh
 /// \brief Definition of the GammaNuclearPhysics class
 
-#ifndef GammaNuclearPhysics_h
-#define GammaNuclearPhysics_h 1
+#ifndef GAMMANUCLEARPHYSICS_H
+#define GAMMANUCLEARPHYSICS_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

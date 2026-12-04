@@ -32,62 +32,59 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
-#include "G4VUserPhysicsList.hh"
 #include "XrayTESdetPhysicsList.hh"
+
 #include "XrayTESdetPhysicsListMessenger.hh"
 
-#include "G4RadioactiveDecayPhysics.hh"
+#include "G4ChargeExchangePhysics.hh"
 #include "G4DecayPhysics.hh"
+#include "G4Electron.hh"
+#include "G4EmExtraPhysics.hh"
+#include "G4EmLivermorePhysics.hh"
+#include "G4EmPenelopePhysics.hh"
 #include "G4EmStandardPhysics.hh"
+#include "G4EmStandardPhysicsSS.hh"
+#include "G4EmStandardPhysics_SpacePhysics.hh"
 #include "G4EmStandardPhysics_option1.hh"
 #include "G4EmStandardPhysics_option2.hh"
 #include "G4EmStandardPhysics_option3.hh"
 #include "G4EmStandardPhysics_option4.hh"
-#include "G4EmStandardPhysicsSS.hh"
-
-#include "G4EmStandardPhysics_SpacePhysics.hh"
-#include "G4EmLivermorePhysics.hh"
-#include "G4EmPenelopePhysics.hh"
+#include "G4Gamma.hh"
 #include "G4HadronElasticPhysics.hh"
-#include "G4HadronElasticPhysicsXS.hh"
 #include "G4HadronElasticPhysicsHP.hh"
-#include "G4ChargeExchangePhysics.hh"
-#include "G4NeutronTrackingCut.hh"
-#include "G4NeutronCrossSectionXS.hh"
-#include "G4StoppingPhysics.hh"
-#include "G4IonBinaryCascadePhysics.hh"
-#include "G4IonPhysics.hh"
-#include "G4EmExtraPhysics.hh"
-
+#include "G4HadronElasticPhysicsXS.hh"
+#include "G4HadronInelasticQBBC.hh"
 #include "G4HadronPhysicsFTFP_BERT.hh"
 #include "G4HadronPhysicsFTFP_BERT_HP.hh"
 #include "G4HadronPhysicsFTF_BIC.hh"
-#include "G4HadronInelasticQBBC.hh"
 #include "G4HadronPhysicsQGSP_BERT.hh"
 #include "G4HadronPhysicsQGSP_BERT_HP.hh"
 #include "G4HadronPhysicsQGSP_BIC.hh"
 #include "G4HadronPhysicsQGSP_BIC_HP.hh"
 #include "G4HadronPhysicsQGSP_FTFP_BERT.hh"
 #include "G4HadronPhysicsQGS_BIC.hh"
-
+#include "G4IonBinaryCascadePhysics.hh"
+#include "G4IonPhysics.hh"
 #include "G4LossTableManager.hh"
-#include "G4ProcessManager.hh"
-#include "G4ParticleTypes.hh"
+#include "G4NeutronCrossSectionXS.hh"
+#include "G4NeutronTrackingCut.hh"
 #include "G4ParticleTable.hh"
-#include "G4Gamma.hh"
-#include "G4Electron.hh"
+#include "G4ParticleTypes.hh"
+#include "G4PhysicalConstants.hh"
 #include "G4Positron.hh"
+#include "G4ProcessManager.hh"
 #include "G4Proton.hh"
-
+#include "G4RadioactiveDecayPhysics.hh"
 #include "G4Region.hh"
 #include "G4RegionStore.hh"
+#include "G4StoppingPhysics.hh"
 #include "G4SystemOfUnits.hh"
-#include "G4PhysicalConstants.hh"
+#include "G4VUserPhysicsList.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-XrayTESdetPhysicsList::XrayTESdetPhysicsList() : fMessenger(nullptr), fEmPhysicsList(nullptr), fParticleList(nullptr)
+XrayTESdetPhysicsList::XrayTESdetPhysicsList()
+  : fMessenger(nullptr), fEmPhysicsList(nullptr), fParticleList(nullptr)
 {
   fMessenger = new XrayTESdetPhysicsListMessenger(this);
   G4LossTableManager::Instance();
@@ -104,7 +101,7 @@ XrayTESdetPhysicsList::XrayTESdetPhysicsList() : fMessenger(nullptr), fEmPhysics
   // EM physics
   G4cout << "3 - Defining Standard em" << G4endl;
   fEmName = G4String("local");
-  //fEmPhysicsList = new PhysListEmStandard(fEmName);
+  // fEmPhysicsList = new PhysListEmStandard(fEmName);
   fEmPhysicsList = new G4EmStandardPhysics();
 }
 
@@ -115,7 +112,7 @@ XrayTESdetPhysicsList::~XrayTESdetPhysicsList()
   delete fParticleList;
   delete fEmPhysicsList;
   delete fMessenger;
-  for(size_t i=0; i<fHadronPhys.size(); i++)
+  for (size_t i = 0; i < fHadronPhys.size(); i++)
   {
     delete fHadronPhys[i];
   }
@@ -135,7 +132,7 @@ void XrayTESdetPhysicsList::ConstructProcess()
   AddTransportation();
   fEmPhysicsList->ConstructProcess();
   fParticleList->ConstructProcess();
-  for(size_t i=0; i<fHadronPhys.size(); i++)
+  for (size_t i = 0; i < fHadronPhys.size(); i++)
   {
     fHadronPhys[i]->ConstructProcess();
   }
@@ -152,7 +149,7 @@ void XrayTESdetPhysicsList::ConstructProcess()
   param->SetDeexcitationIgnoreCut(false);
 
   param->SetMuHadLateralDisplacement(false);
-  param->SetBremsstrahlungTh(10*TeV);
+  param->SetBremsstrahlungTh(10 * TeV);
   param->Dump();
 }
 
@@ -160,7 +157,7 @@ void XrayTESdetPhysicsList::ConstructProcess()
 
 void XrayTESdetPhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel>0)
+  if (verboseLevel > 0)
   {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
@@ -193,7 +190,7 @@ void XrayTESdetPhysicsList::AddPhysicsList(const G4String& name)
     G4cout << "X - Defining opt4+QGSP no HP physics" << G4endl;
     fEmPhysicsList = new G4EmStandardPhysics_option4();
     fSetBuilderList1(false);
-    fHadronPhys.push_back( new G4HadronPhysicsQGSP_BERT_HP());
+    fHadronPhys.push_back(new G4HadronPhysicsQGSP_BERT_HP());
   }
   else if (name == "opt4_QBBC")
   {
@@ -209,20 +206,19 @@ void XrayTESdetPhysicsList::AddPhysicsList(const G4String& name)
     delete fEmPhysicsList;
     G4cout << "X - Defining opt4" << G4endl;
     fEmName = name;
-    fEmPhysicsList  = new G4EmStandardPhysics_option4();
+    fEmPhysicsList = new G4EmStandardPhysics_option4();
   }
   else if (name == "emstandardSS")
   {
     delete fEmPhysicsList;
     G4cout << "X - Defining SS" << G4endl;
     fEmName = name;
-    fEmPhysicsList  = new G4EmStandardPhysicsSS();
+    fEmPhysicsList = new G4EmStandardPhysicsSS();
   }
   else
   {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
-           << " is not defined"
-           << G4endl;
+           << " is not defined" << G4endl;
   }
 }
 
@@ -230,14 +226,14 @@ void XrayTESdetPhysicsList::AddPhysicsList(const G4String& name)
 
 void XrayTESdetPhysicsList::fSetBuilderList1(G4bool flagHP)
 {
-  fHadronPhys.push_back( new G4EmExtraPhysics(verboseLevel));
-  if(flagHP)
+  fHadronPhys.push_back(new G4EmExtraPhysics(verboseLevel));
+  if (flagHP)
   {
-    fHadronPhys.push_back( new G4HadronElasticPhysicsHP(verboseLevel));
+    fHadronPhys.push_back(new G4HadronElasticPhysicsHP(verboseLevel));
   }
   else
   {
-    fHadronPhys.push_back( new G4HadronElasticPhysics(verboseLevel));
+    fHadronPhys.push_back(new G4HadronElasticPhysics(verboseLevel));
   }
   fHadronPhys.push_back(new G4StoppingPhysics(verboseLevel));
   fHadronPhys.push_back(new G4IonPhysics(verboseLevel));

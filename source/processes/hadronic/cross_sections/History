@@ -6,6 +6,27 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-12-03 Gabriele Cosmo (hadr-cross-V11-04-09)
+- In G4CrossSectionDataStore, use G4endl in DumpPhysicsTable() in printout
+  of data-set entries. Addressing problem report #2811.
+
+## 2026-11-19 Stewart boogert (hadr-cross-V11-04-08)
+- For EM dissociation cross sections calculate beta from the dynamic
+  particle four momentum opposed to GetBeta which sets beta to 1
+  for LHC heavy ion energies.
+
+## 2026-10-02 Soon Yung Jun (hadr-cross-V11-04-07)
+- Make low-energy limit configurable in G4ElectroNuclearCrossSection while
+  preserving the original default value as sLowEnergyLimitDefault.
+
+## 2026-09-18 Gabriele Cosmo (hadr-cross-V11-04-06)
+- Get rid of unnecessary static instance pointer in G4HadronXSDataTable.
+
+## 2026-08-28 Ben Morgan (hadr-cross-V11-04-05)
+- G4NeutrinoElectronCCXsc.cc - Correct calculation of neutrino-electron energy threshold
+  - Applies [GitHub PR 114](https://github.com/Geant4/geant4/pull/114)
+  - Fixes [Bugzilla 2761](https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2761)
+
 ## 2026-04-29 Dmitri Konstantinov (hadr-cross-V11-04-04)
 - G4GammaNuclearXS - protect initialisation of the shared static element data
     table with G4AutoLock.
@@ -55,7 +76,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2025-04-15 Vladimir Ivanchenko (hadr-cross-V11-03-03)
 - G4ChargeExchangeXS - fixed selection of reaction for compound materials,
-  for that extra public and private methods are added. 
+  for that extra public and private methods are added.
 
 ## 2025-03-31 Vladimir Ivanchenko (hadr-cross-V11-03-02)
 - G4ParticleInelasticXS - fixed trivial Coverity warning.
@@ -128,7 +149,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2024-07-03 Vladimir Ivanchenko (hadr-cross-V11-02-07)
 - Fixed Coverity warnings in CHIPS inelastic x-sections and inside
-  G4EMDissociationCrossSection 
+  G4EMDissociationCrossSection
 
 ## 2024-06-18 Vladimir Ivanchenko (hadr-cross-V11-02-06)
 - G4BGGNucleonInelasticXS - fixed proton x-section below 14 MeV
@@ -163,11 +184,11 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2024-02-22 Vladimir Ivanchenko (hadr-cross-V11-02-01)
 - G4NeutronCapture - lowest energy limit is set to 10^-5 eV, below this
-    energy no computations to avoid numerical problems, improved comments to 
+    energy no computations to avoid numerical problems, improved comments to
     the code
 - G4NeutronInelastic - implement 1/v cross section dependence below low-energy
     limit of a cross section vector if cross section does not start from null
-- G4IsotopeList.hh - moved to util sublibrary 
+- G4IsotopeList.hh - moved to util sublibrary
 
 ## 2023-12-09 Vladimir Ivanchenko (hadr-cross-V11-02-00)
 - G4KokoulinMuonNuclearXS - use faster interface to G4PhysicsVector
@@ -178,7 +199,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2023-10-25 Vladimir Ivanchenko (hadr-cross-V11-01-15)
 - G4ChargeExchangeXS - added Set method for the factor multiplying the cross
-    section (NA64 request). 
+    section (NA64 request).
 
 ## 2023-10-23 Vladimir Ivanchenko (hadr-cross-V11-01-14)
 - G4ChargeExchangeXS - added parameterisation of cross section of eta_prime,
@@ -191,9 +212,9 @@ It must **not** be used as a substitute for writing good git commit messages!
     in FTFP_BERT
 
 ## 2023-09-14 Vladimir Ivanchenko (hadr-cross-V11-01-12)
-- G4NeutronCaptureXS, G4NeutronInelasticXS, G4ParticleInelasticXS - use 
+- G4NeutronCaptureXS, G4NeutronInelasticXS, G4ParticleInelasticXS - use
     GetComponentByID(...) instead of GetComponentByIndex(...) allowing to reduce
-    memory for isotope data 
+    memory for isotope data
 - G4GammaNuclearXS - removed debug printout
 - G4IsotopeList - extended arrays to be applicable both for G4PARTICLEXSDATA
     and G4PARTICLEHPDATA
@@ -203,7 +224,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2023-09-04 Vladimir Ivanchenko (hadr-cross-V11-01-10)
 - G4NeutronCaptureXS, G4NeutronInelasticXS, G4GammaNuclearXS,
-  G4ParticleInelasticXS - use std <thread> method to initialize static data 
+  G4ParticleInelasticXS - use std <thread> method to initialize static data
 
 ## 2023-08-14 Michel Maire (hadr-cross-V11-01-09)
 - G4CrossSectionDataStore::DumpPhysicsTable(): fix a printing problem
@@ -265,7 +286,7 @@ It must **not** be used as a substitute for writing good git commit messages!
      Note: most of the considered light anti-hypernuclei projectiles have
            baryon number equal to -4 : it is assumed that their properties
      are similar to anti-He4, therefore their total and inelastic
-     cross sections are set-up as for anti-He4 nuclear scattering. 
+     cross sections are set-up as for anti-He4 nuclear scattering.
      These properties can be improved in the future if theoretical estimations
      will be available.
 
@@ -285,7 +306,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4ParticleInelasticXS - fixed computation of isotope x-section #2498
 
 ## 2022-08-18 Vladimir Ivanchenko (hadr-cross-V11-00-07)
-- G4CrossSectionDataStore - added extra public method needed 
+- G4CrossSectionDataStore - added extra public method needed
     for G4NeutronGeneralProcess
 - G4NeutronElasticXS, G4NeutronInelasticXS, G4NeutronCaptureXS -
     code cleanup, use G4AutoLock
@@ -332,7 +353,7 @@ It must **not** be used as a substitute for writing good git commit messages!
     for his nucleus-nucleus validation of NA61/SHINE experimental data
 
 06 October 2021 - Vladimir Grichine (hadr-cross-V10-07-20)
-- G4ElNuclearSFcs - e-A XS according to structure function approach by corrections of CHIPS CS 
+- G4ElNuclearSFcs - e-A XS according to structure function approach by corrections of CHIPS CS
 
 30 September 2021 - Vladimir Ivanchenko (hadr-cross-V10-07-19)
 - G4GammaNuclearXS - fixed Coverity warnings
@@ -347,16 +368,16 @@ It must **not** be used as a substitute for writing good git commit messages!
   G4CrossSectionDataSetRegistry, G4PhotoNuclearCrossSection - clean-up
 
 13 August 2021 - Vladimir Ivanchenko (hadr-cross-V10-07-16)
-- G4IsotopeList - extended list of isotopes to cover all data for 
+- G4IsotopeList - extended list of isotopes to cover all data for
     neutrons, protons, and gamma.
 - G4GammaNuclearXS - new version of the code (Bogdan Kutsenko, BINP,
     CERN summer student program), which is based on IAEA/PD-2019.
-- G4CrossSectionDataSetRegistry - improved debug printout and not use 
+- G4CrossSectionDataSetRegistry - improved debug printout and not use
     CrossSectionFactory for XS.
 - G4NeutronInelasticXS, G4NeutronElasticXS, G4NeutronCaptureXS - cleanup
 
 29 July 2021 - Vladimir Ivanchenko (hadr-cross-V10-07-15)
-- G4IsotopeList - extended from Zmax=92 to Zmax=94; do not use zero 
+- G4IsotopeList - extended from Zmax=92 to Zmax=94; do not use zero
     values for amin and amax for all Z; this is needed for
     migration to the new dataset G4PARTICLEXS4.0
 - G4NeutronInelasticXS, G4NeutronElasticXS, G4NeutronCaptureXS,

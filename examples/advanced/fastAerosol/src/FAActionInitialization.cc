@@ -26,14 +26,13 @@
 // (copied from B1ActionInitialization)
 
 #include "FAActionInitialization.hh"
+
+#include "FAEventAction.hh"
 #include "FAPrimaryGeneratorAction.hh"
 #include "FARunAction.hh"
-#include "FAEventAction.hh"
 #include "FASteppingAction.hh"
 
-ActionInitialization::ActionInitialization()
- : G4VUserActionInitialization()
-{}
+ActionInitialization::ActionInitialization() : G4VUserActionInitialization() {}
 
 void ActionInitialization::BuildForMaster() const
 {
@@ -47,9 +46,9 @@ void ActionInitialization::Build() const
 
   auto* runAction = new RunAction;
   SetUserAction(runAction);
-  
+
   auto* eventAction = new EventAction(runAction);
   SetUserAction(eventAction);
-  
+
   SetUserAction(new SteppingAction(eventAction));
-}  
+}

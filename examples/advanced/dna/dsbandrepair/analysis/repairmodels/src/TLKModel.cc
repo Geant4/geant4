@@ -33,112 +33,111 @@
 #include "Damage.hh"
 #include "DamageClassifier.hh"
 #include "ODESolver.hh"
+
 #include <cmath>
-#include <iostream>
 #include <fstream>
 #include <functional>
+#include <iostream>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-TLKModel::TLKModel(double pLambda1,double pLambda2, double pBeta1, double pBeta2,double pEta):
-fLambda1(pLambda1),
-fLambda2(pLambda2),
-fBeta1(pBeta1),
-fBeta2(pBeta2),
-fEta(pEta)
+TLKModel::TLKModel(double pLambda1, double pLambda2, double pBeta1, double pBeta2, double pEta)
+  : fLambda1(pLambda1), fLambda2(pLambda2), fBeta1(pBeta1), fBeta2(pBeta2), fEta(pEta)
 {
-	fSingleDSBYield = 0;
-	fComplexDSBYield = 0;
-	fBpForDSB = 10;
-	fStartTime = 0.0;
-	fStopTime = 480.0;
-	fStepTime = 0.048;
+  fSingleDSBYield = 0;
+  fComplexDSBYield = 0;
+  fBpForDSB = 10;
+  fStartTime = 0.0;
+  fStopTime = 480.0;
+  fStepTime = 0.048;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-std::vector<double> TLKModel::TLK_odes_system(double t,std::vector<double> y){
-
-	std::vector<double> dxdt;
-	double dxdt1 = -fLambda1*y[0]-fEta*y[0]*(y[0]+y[1]);
-	double dxdt2 = -fLambda2*y[1]-fEta*y[1]*(y[0]+y[1]);
-	double dxdt3 = fBeta1*fLambda1*y[0]+fBeta2*fLambda2*y[1]+0.25*fEta*(y[0]+y[1])*(y[0]+y[1]);
-	dxdt.push_back(dxdt1);
-	dxdt.push_back(dxdt2);
-	dxdt.push_back(dxdt3);
-	return dxdt;
+std::vector<double> TLKModel::TLK_odes_system(double t, std::vector<double> y)
+{
+  std::vector<double> dxdt;
+  double dxdt1 = -fLambda1 * y[0] - fEta * y[0] * (y[0] + y[1]);
+  double dxdt2 = -fLambda2 * y[1] - fEta * y[1] * (y[0] + y[1]);
+  double dxdt3 = fBeta1 * fLambda1 * y[0] + fBeta2 * fLambda2 * y[1]
+                 + 0.25 * fEta * (y[0] + y[1]) * (y[0] + y[1]);
+  dxdt.push_back(dxdt1);
+  dxdt.push_back(dxdt2);
+  dxdt.push_back(dxdt3);
+  return dxdt;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void TLKModel::ComputeAndSetDamageInput(std::vector<Damage> vecDamage)
 {
-	DamageClassifier damClass;
-	auto classifiedDamage = damClass.MakeCluster(vecDamage,fBpForDSB,false);
+  DamageClassifier damClass;
+  auto classifiedDamage = damClass.MakeCluster(vecDamage, fBpForDSB, false);
 
-	fComplexDSBYield = damClass.GetNumComplexDSB(classifiedDamage);
-	fSingleDSBYield = damClass.GetNumDSB(classifiedDamage)-fComplexDSBYield;
+  fComplexDSBYield = damClass.GetNumComplexDSB(classifiedDamage);
+  fSingleDSBYield = damClass.GetNumDSB(classifiedDamage) - fComplexDSBYield;
 
-
-	fComplexDSBYield = fComplexDSBYield/fDose;
-	fSingleDSBYield = fSingleDSBYield/fDose;
-
+  fComplexDSBYield = fComplexDSBYield / fDose;
+  fSingleDSBYield = fSingleDSBYield / fDose;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 double TLKModel::ComputeSF(double pDose)
 {
-	std::vector<double> y( 3 );
+  std::vector<double> y(3);
 
-	y[0] = fSingleDSBYield*pDose;
-	y[1] = fComplexDSBYield*pDose;
-	y[2] = 0;
-	std::function<std::vector<double>(double,std::vector<double>)> 
-	func = [this] (double t,std::vector<double> y) -> std::vector<double> {
-		return TLK_odes_system(t,y);
-	};
-	ODESolver odeSolver;
-	odeSolver.RungeKutta4(func,y,fStartTime,fStopTime,fStepTime);
-	return std::exp(-y[2]);
+  y[0] = fSingleDSBYield * pDose;
+  y[1] = fComplexDSBYield * pDose;
+  y[2] = 0;
+  std::function<std::vector<double>(double, std::vector<double>)> func =
+    [this](double t, std::vector<double> y) -> std::vector<double> {
+    return TLK_odes_system(t, y);
+  };
+  ODESolver odeSolver;
+  odeSolver.RungeKutta4(func, y, fStartTime, fStopTime, fStepTime);
+  return std::exp(-y[2]);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void TLKModel::CalculateRepair(double pDoseMax, double pDeltaDose)
 {
-	fSFCurve.clear();
+  fSFCurve.clear();
 
-	for(double dose=0.;dose<=pDoseMax;dose+=pDeltaDose)
-	{
-		fSFCurve.push_back(std::make_pair(dose,ComputeSF(dose)));
-	}
-
+  for (double dose = 0.; dose <= pDoseMax; dose += pDeltaDose)
+  {
+    fSFCurve.push_back(std::make_pair(dose, ComputeSF(dose)));
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void TLKModel::WriteOutput(std::string pFileName)
 {
-	std::fstream file;
-	file.open(pFileName.c_str(), std::ios_base::out);
-	//Header part
-	file <<"#============================================= TLK  MODEL =============================================#\n";
-	file << "                                  TLK Model, CalculateRepair with:\n";
-	file << "#Single DSB  = " << fSingleDSBYield   << " (DSB/Gy)                     " << "#Complex DSB    = " << fComplexDSBYield << " (DSB/Gy)\n";
-	file << "#Lambda1  = " << fLambda1     << "                     " << "#Lambda2    = " << fLambda2 << "\n";
-	file << "#Beta1    = " << fBeta1       << "                  " << "#Beta2      = " << fBeta2 << "\n";
-	file << "#Eta	  = " << fEta         << "\n";
-	file <<"#========================================================================================================#\n";
-	
-	file << "Dose (Gy)\tSF\n";
-	//End Header part
-	for(int i=0;i<fSFCurve.size();i++)
-	{
-		file << fSFCurve[i].first << "\t" << fSFCurve[i].second << "\n";
-	}
+  std::fstream file;
+  file.open(pFileName.c_str(), std::ios_base::out);
+  // Header part
+  file << "#============================================= TLK  MODEL "
+          "=============================================#\n";
+  file << "                                  TLK Model, CalculateRepair with:\n";
+  file << "#Single DSB  = " << fSingleDSBYield << " (DSB/Gy)                     "
+       << "#Complex DSB    = " << fComplexDSBYield << " (DSB/Gy)\n";
+  file << "#Lambda1  = " << fLambda1 << "                     " << "#Lambda2    = " << fLambda2
+       << "\n";
+  file << "#Beta1    = " << fBeta1 << "                  " << "#Beta2      = " << fBeta2 << "\n";
+  file << "#Eta	  = " << fEta << "\n";
+  file << "#======================================================================================="
+          "=================#\n";
 
-	file.close();
+  file << "Dose (Gy)\tSF\n";
+  // End Header part
+  for (int i = 0; i < fSFCurve.size(); i++)
+  {
+    file << fSFCurve[i].first << "\t" << fSFCurve[i].second << "\n";
+  }
+
+  file.close();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -91,7 +91,8 @@ G4VPhysicalVolume* Par04DetectorConstruction::Construct()
   G4double worldSizeZ = fDetectorLength * 2;
   // check number of materials: (1 = homogeneous calo, 2 = sampling calo)
   G4int nbOfMaterials = 0;
-  for (const auto material : fAbsorberMaterial) {
+  for (const auto material : fAbsorberMaterial)
+  {
     if (material != nullptr) nbOfMaterials++;
   }
 
@@ -144,8 +145,10 @@ G4VPhysicalVolume* Par04DetectorConstruction::Construct()
   attribs[1].SetForceSolid(true);
   /// useful variable
   G4double innerRadius = fDetectorInnerRadius;
-  for (G4int iLayer = 0; iLayer < fNbOfLayers; iLayer++) {
-    for (G4int iMaterial = 0; iMaterial < nbOfMaterials; iMaterial++) {
+  for (G4int iLayer = 0; iLayer < fNbOfLayers; iLayer++)
+  {
+    for (G4int iMaterial = 0; iMaterial < nbOfMaterials; iMaterial++)
+    {
       auto fSolidLayer = new G4Tubs("Layer",  // name
                                     innerRadius,  // inner radius
                                     innerRadius + fAbsorberThickness[iMaterial],  // outer radius
@@ -165,7 +168,8 @@ G4VPhysicalVolume* Par04DetectorConstruction::Construct()
                         false);  // check overlaps
       logical->SetVisAttributes(attribs[iMaterial]);
       innerRadius += fAbsorberThickness[iMaterial];
-      if (fAbsorberSensitivity[iMaterial]) {
+      if (fAbsorberSensitivity[iMaterial])
+      {
         fLayerLogical.push_back(logical);
       }
     }
@@ -182,7 +186,8 @@ void Par04DetectorConstruction::ConstructSDandField()
   Par04SensitiveDetector* caloSD =
     new Par04SensitiveDetector("sensitiveDetector", fMeshNbOfCells, fMeshSizeOfCells);
   G4SDManager::GetSDMpointer()->AddNewDetector(caloSD);
-  for (const auto logical : fLayerLogical) {
+  for (const auto logical : fLayerLogical)
+  {
     SetSensitiveDetector(logical, caloSD);
   }
 

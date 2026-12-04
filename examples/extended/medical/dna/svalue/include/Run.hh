@@ -37,8 +37,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef Run_h
-#define Run_h 1
+#ifndef RUN_H
+#define RUN_H
 
 #include "DetectorConstruction.hh"
 

@@ -35,10 +35,10 @@
 #include "RadioactiveDecayPhysics.hh"
 
 #include "G4DecayPhysics.hh"
+#include "G4EmExtraPhysics.hh"
 #include "G4EmStandardPhysics.hh"
 #include "G4EmStandardPhysics_option3.hh"
 #include "G4EmStandardPhysics_option4.hh"
-#include "G4EmExtraPhysics.hh"
 #include "G4HadronElasticPhysicsXS.hh"
 #include "G4HadronInelasticQBBC.hh"
 #include "G4HadronPhysicsFTFP_BERT_HP.hh"
@@ -108,7 +108,7 @@ PhysicsList::PhysicsList()
   RegisterPhysics(fGammaNuclear);
 
   // EM physics
-  ////fElectromagnetic = new ElectromagneticPhysics();  
+  ////fElectromagnetic = new ElectromagneticPhysics();
   fElectromagnetic = new G4EmStandardPhysics_option3();
   RegisterPhysics(fElectromagnetic);
 

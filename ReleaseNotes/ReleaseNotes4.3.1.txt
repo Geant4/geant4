@@ -46,7 +46,7 @@ related History files):
     - Bug fixed in G4MuBremstrahlung::PostStepDoIt() in sampling energy
       of generated photons. Fixes the problem sometimes occuring of
       negative interaction length detected.
-    - Fix at small cut value for error in loss fluctuations 
+    - Fix at small cut value for error in loss fluctuations
       (for example in Al 100 microns).
     - Suppressed protection in PhotoElectric process.
     - Adopt fStopButAlive in eplusAnnihilation process.
@@ -56,11 +56,11 @@ related History files):
   o General Processes, Parameterisation, Decay, Optical:
     ---------------------------------------------------
     - Modified G4OpRayleigh to allow for Rayleigh scattering length to
-      be defined for arbitrary material through the use of 
+      be defined for arbitrary material through the use of
       G4MaterialPropertyTable. This deals with bug report #199.
     - Fixes in the DoIt of G4OpRayleigh: to allow for positive and negative
       CosTheta and to force the new momentum direction of the photon after
-      scattering to be in the same plane as the new and old polarization 
+      scattering to be in the same plane as the new and old polarization
       vectors. Deals with bug report #207.
     - Added abstract class G4VExtDecayer for external decayer and modified
       G4Decay accordingly.
@@ -71,26 +71,26 @@ related History files):
     --------
     - Boolean solids:
       o Minor fix to labels in G4Exception calls.
-        Fixes problem report #200. 
+        Fixes problem report #200.
       o G4IntersectionSolid:
         - Fix in CalculateExtent() for computation of 'pMin'
           and 'pMax', to avoid assignment in case CalculateExtent() of
-          one component solid fails. 
+          one component solid fails.
         - Fix in Inside() to return 'kOutside' in case first component
-          solid's Inside() returns 'kOutside'. 
+          solid's Inside() returns 'kOutside'.
       o G4UnionSolid:
         - Fix in DistanceToOut(p,v,...) for assignment of argument *n to
-          happen only if calcNorm is false. 
+          happen only if calcNorm is false.
         - Fix in CalculateExtent() for computation of 'pMin' and 'pMax'.
 
     - CSG solids
       o G4Tubs:
-        - Corrections in phi-section algorithm of Inside(p). 
-        - Fixed condition from (pPhi<0) to (pPhi<-0.5*kAngleTolerance) 
+        - Corrections in phi-section algorithm of Inside(p).
+        - Fixed condition from (pPhi<0) to (pPhi<-0.5*kAngleTolerance)
           in Inside(p). Fixes problem report #198.
-        - Fixed bug in function Inside(p) in computation of pPhi 
+        - Fixed bug in function Inside(p) in computation of pPhi
           for points at phi = 0 if the (start phi)+(delta phi) is
-	  at phi = 0. 
+	  at phi = 0.
         - Temporarly modified CalculateExtent(...), now simply based
           on G4Box::CalculateExtent(...).
       o G4Box:
@@ -98,27 +98,27 @@ related History files):
           dimensions in methods SetXHalfLength(), SetYHalfLength() and
           SetZHalfLength().
         - Fixes to algorithm for computation of rotated vertices in
-	  CalculateExtent(). 
+	  CalculateExtent().
       o G4Torus:
         - Extracted logic for G4PolynomialSolver now included
-          in global/HEPNumerics. 
+          in global/HEPNumerics.
 
     - Specific solids:
       o Fix in G4Hype::DistanceToOut(p,v,...): added protection against
         zero v.z.
       o G4IntersectingCone: make small adjustment to help with roundoff
-        error in LineHitsCone1() and LineHitsCone2(). 
+        error in LineHitsCone1() and LineHitsCone2().
 
     - Magnetic Field
       o Minor fix to G4MagneticField.hh: added explicit call to G4Field()
         in copy constructor. Fixes problem report #205.
       o Fixed G4MagHelicalStepper::AdvanceHelix for momentum, allowing
-        the possibility of (correct) use of all Helical Steppers. 
-      o Corrected field components in G4UniformElectricField. 
+        the possibility of (correct) use of all Helical Steppers.
+      o Corrected field components in G4UniformElectricField.
 
     - Management
       o Introduced G4AssemblyVolume: helper class to combine
-        volumes together in an arbitrary way in the 3D space. 
+        volumes together in an arbitrary way in the 3D space.
 
     - Volumes
       o Fix in G4ReplicaNavigation::ComputeTransformation() to consider
@@ -132,30 +132,30 @@ related History files):
       to use STL <vector> instead of RW wrappers.
     - Fix to G4Allocator destructor: bug report #181.
     - Added generic class G4PolynomialSolver in HEPNumerics module.
-    - Removed from G4PhysicsVector dependency over G4PhysicsTable. 
-      Removed methods: LinkPhysicsTable(), IsLinkedTableExist() and 
-      GetNextTable(). Removed data-member ptrNextTable. 
-    - Added new unit 'parsec' to SystemOfUnits.h 
+    - Removed from G4PhysicsVector dependency over G4PhysicsTable.
+      Removed methods: LinkPhysicsTable(), IsLinkedTableExist() and
+      GetNextTable(). Removed data-member ptrNextTable.
+    - Added new unit 'parsec' to SystemOfUnits.h
     - Fixed bug in constructor of G4PhysicsLnVector: initialised
-      'dataVector' to zero. 
-    - Added Store/RetrievePhysicsTable methods in G4PhysicsTable. 
+      'dataVector' to zero.
+    - Added Store/RetrievePhysicsTable methods in G4PhysicsTable.
     - Added Store/Retrieve and GetType methods in G4PhysicsVector and
-      related. 
-    - Introduced G4PhysicsVectorType class (enumeration). 
+      related.
+    - Introduced G4PhysicsVectorType class (enumeration).
     - G4UnitsTable: resolved ambiguity of old/new style iostream for
-      formatting in operator<<. 
+      formatting in operator<<.
 
   o Graphics Representations:
     ------------------------
     - Tidying for CodeWizard. Added virtual destructors to
-      HepPolyhedronBox, etc. Also made all constructors non-inline. 
+      HepPolyhedronBox, etc. Also made all constructors non-inline.
     - Removed G4Circle.icc and G4VVisPrim.icc.
 
   o Hadronic Processes:
     ------------------
     - Bug fix for very low energy ion cross-sections; should have no
       visible effect.
-    - Moved inline implementation of G4Solver to G4Solver.icc. 
+    - Moved inline implementation of G4Solver to G4Solver.icc.
 
   o Materials:
     ---------
@@ -167,12 +167,12 @@ related History files):
     - Bug fix concerning units in G4SandiaTable::GetSandiaCofPerAtom().
       Reimplemented G4SandiaTable::ComputeMatSandiaMatrix().
     - Added protection in GetSandiaCofForMaterial().
-    - fnulcof added as data member in G4SandiaTable. 
-    - Revision of destructor, copy constructor, assignement operator in 
+    - fnulcof added as data member in G4SandiaTable.
+    - Revision of destructor, copy constructor, assignement operator in
       G4IonisParam, G4Isotope, G4Element and G4Material, according to
       problem report #106.
-    - Removed warning to cerr in GetIsotope(name), GetElement(name), 
-      and GetMaterial(name). 
+    - Removed warning to cerr in GetIsotope(name), GetElement(name),
+      and GetMaterial(name).
 
   o Particles:
     ---------
@@ -185,7 +185,7 @@ related History files):
 
   o Persistency:
     -----------
-    - G4PDCofThisEvent.ddl: fixed a bug in GetNumberOfCollections(). 
+    - G4PDCofThisEvent.ddl: fixed a bug in GetNumberOfCollections().
 
   o Readout:
     -------
@@ -199,7 +199,7 @@ related History files):
     ----------------
     - Changes for STL migration of G4OrderedTable and G4DataVector.
     - Migrated classes to use STL <vector> instead of RW wrappers.
-    - Added comments to headers for the Software Reference Manual. 
+    - Added comments to headers for the Software Reference Manual.
     - Added copy constructor for G4Track.
     - Fix in G4Track::GetVelocity() for Gamma
     - Fixes to G4StepPoint::GetVelocity() for problem report #208
@@ -214,60 +214,60 @@ related History files):
     - Improved calculation of energy at the end of the field.
     - G4Transportation modified to use new FieldTrack, and get Kinetic
       Energy from it. This implements integration in Momentum (*c-light)
-      instead of velocity. 
+      instead of velocity.
 
   o Visualization:
     -------------
     - Changed rotation of phi-replicas in G4PhysicalVolumeModel.cc to
-      ensure correspondence with rule that phi=0 bisects the replica. 
+      ensure correspondence with rule that phi=0 bisects the replica.
 
       WARNING: Prior to this fix the graphics did NOT correspond to the
       replica navigation. If you have been relying on the graphics to
       position daughter volumes in a phi-replica, navigation will have
       been incorrect, possibly without causing a crash. The above fix
       will change the apparent position as shown by the graphics and you
-      will have to correct the positioning of daughters. Make sure the 
-      daughters are all properly enclosed within the replica. Graphics 
-      and navigation now correspond. 
-    - Added auto-refresh facility for OpenGL. 
-    - Bug fixes for problems: 
+      will have to correct the positioning of daughters. Make sure the
+      daughters are all properly enclosed within the replica. Graphics
+      and navigation now correspond.
+    - Added auto-refresh facility for OpenGL.
+    - Bug fixes for problems:
       #120: improved up vector calculation to avoid view "flipping"
-            at (90, 90). 
-      #157: fixed crash when viewer was defined before scene. 
-      #204: fixed failure to change number of sides per circle. 
-    - Fixed problem when requested physical volume was at depth 2 or more. 
+            at (90, 90).
+      #157: fixed crash when viewer was defined before scene.
+      #204: fixed failure to change number of sides per circle.
+    - Fixed problem when requested physical volume was at depth 2 or more.
     - Migrated classes to use STL <vector> instead of RW wrappers.
     - Introduced many new commands (listed below). Old commands print a
-      DEPRECATED warning. 
-      o New compound command: 
-        /vis/drawView [<theta-deg>] [<phi-deg>] 
-                      [<pan-right>] [<pan-up>] [<pan-unit>] 
+      DEPRECATED warning.
+      o New compound command:
+        /vis/drawView [<theta-deg>] [<phi-deg>]
+                      [<pan-right>] [<pan-up>] [<pan-unit>]
                       [<zoom-factor>] [<dolly>] [<dolly-unit>]
-      o New primitive commands: 
-        /vis/enable [true|false] 
-        /vis/disable 
-        /vis/verbose [] 
-        /vis/viewer/set/lineSegmentsPerCircle [] 
-        /vis/viewer/set/sectionPlane ... 
-        /vis/viewer/set/autoRefresh 
-        /vis/viewer/set/projection 
-        /vis/viewer/dolly 
-        /vis/viewer/dollyTo 
-        /vis/viewer/lightsThetaPhi 
-        /vis/viewer/lightsVector 
-        /vis/viewer/pan 
-        /vis/viewer/panTo 
-        /vis/viewer/viewpointThetaPhi 
-        /vis/viewer/viewpointVector 
-        /vis/viewer/zoom 
-        /vis/viewer/zoomTo 
-        /vis/viewer/set/hiddenMarker 
+      o New primitive commands:
+        /vis/enable [true|false]
+        /vis/disable
+        /vis/verbose []
+        /vis/viewer/set/lineSegmentsPerCircle []
+        /vis/viewer/set/sectionPlane ...
+        /vis/viewer/set/autoRefresh
+        /vis/viewer/set/projection
+        /vis/viewer/dolly
+        /vis/viewer/dollyTo
+        /vis/viewer/lightsThetaPhi
+        /vis/viewer/lightsVector
+        /vis/viewer/pan
+        /vis/viewer/panTo
+        /vis/viewer/viewpointThetaPhi
+        /vis/viewer/viewpointVector
+        /vis/viewer/zoom
+        /vis/viewer/zoomTo
+        /vis/viewer/set/hiddenMarker
         /vis/viewer/set/lightsMove
 
   o G4toG4 Tool:
     -----------
-    - Fixed bug in G3toG4BuildTree(G3VolTableEntry*, G3VolTableEntry*) 
-      when positioning volume copies. Index is now decremented. 
+    - Fixed bug in G3toG4BuildTree(G3VolTableEntry*, G3VolTableEntry*)
+      when positioning volume copies. Index is now decremented.
       Added -DG3G4DEBUG to CPPFLAGS in GNUmakefile.
       Fixes bug report #188.
     - Added support for replicated "PARA" shapes in
@@ -275,7 +275,7 @@ related History files):
       G4PVPlacement instead of G4PVReplica for this particular case.
     - G3toG4MakeSolid.cc: fixed bug in construction of G4Sphere where
       'theta' and 'phi' parameters were reversed according to G4Sphere
-      constructor. Fixes problem report #230. 
+      constructor. Fixes problem report #230.
 
   o Examples:
     --------
@@ -285,7 +285,7 @@ related History files):
     - Added G4MuonMinusCaptureAtRest in physics list of ExampleN04.
 
 
-Notes: 
+Notes:
 
   o  Geant4 3.1 is based on STL and can be installed with strict
      ISO/ANSI C++ compliant setup or not. See notes below.
@@ -338,7 +338,7 @@ Platforms configured but not tested and not supported:
 2. ANAPHE and CLHEP
 -------------------
 
-Geant4 3.1 requires the installation of CLHEP. 
+Geant4 3.1 requires the installation of CLHEP.
 
 See CLHEP (http://cern.ch/clhep/INSTALLATION/clhep.html).
 Tests have been performed with CLHEP 1.6.0.0.
@@ -348,7 +348,7 @@ if the compiler is capable. You need to explicitly disable CLHEP settings in
 case you wish non-ISO/ANSI setup on specific compilers.
 
 Geant4 3.1 coworks with ANAPHE 3.2.0 and components included therein:
-  Objectivity 5.2.1 
+  Objectivity 5.2.1
   ObjectSpace 2.1
   HepODBMS 0.3.1.4
   CLHEP 1.6.0.0
@@ -393,7 +393,7 @@ on correct behaviour, rather than performance.
 4. Persistency
 --------------
 
-  See release notes for Geant4 3.0.   
+  See release notes for Geant4 3.0.
 
 5. Compiler Specific Problems
 -----------------------------
@@ -439,7 +439,7 @@ on reducing them.
 The following messages can be written to error output while tracking.  We
 believe none give rise to incorrect behaviour.
 
-  o G4PropagateInField: Warning: Particle is looping 
-    -  tracking in field will be stopped. 
+  o G4PropagateInField: Warning: Particle is looping
+    -  tracking in field will be stopped.
        It has performed 10000 steps in Field  while a maximum of 10000
-       are allowed. 
+       are allowed.

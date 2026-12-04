@@ -62,6 +62,5 @@
 #
 # For file-based drivers, use this to create an empty detector view:
 #/vis/viewer/flush
-# Flexi Ir source is the default 
+# Flexi Ir source is the default
 /control/execute iridium_source_primary.mac
-

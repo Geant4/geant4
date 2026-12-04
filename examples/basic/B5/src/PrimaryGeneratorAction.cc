@@ -74,9 +74,11 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
 {
   G4ParticleDefinition* particle;
-  if (fRandomizePrimary) {
+  if (fRandomizePrimary)
+  {
     auto i = (int)(5. * G4UniformRand());
-    switch (i) {
+    switch (i)
+    {
       case 0:
         particle = fPositron;
         break;
@@ -95,7 +97,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
     }
     fParticleGun->SetParticleDefinition(particle);
   }
-  else {
+  else
+  {
     particle = fParticleGun->GetParticleDefinition();
   }
 

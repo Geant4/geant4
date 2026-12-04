@@ -72,7 +72,8 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  if (anEvent->GetEventID() == 0) {
+  if (anEvent->GetEventID() == 0)
+  {
     G4double zVertex = -(fDetector->GetWorldSizeZ());
     fParticleGun->SetParticlePosition(G4ThreeVector(0., 0., zVertex));
     (HistoManager::GetPointer())->SetBeamEnergy(fParticleGun->GetParticleEnergy());

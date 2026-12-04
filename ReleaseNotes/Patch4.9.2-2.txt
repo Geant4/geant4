@@ -8,7 +8,7 @@ List of fixes included in this public patch since the public release 9.2.p01:
 
   o Configuration:
     -------------
-    + Configure script: 
+    + Configure script:
       o Rewritten check on make/gmake on WIN32-VC systems to avoid problems
         with cygwin and Matlab.
       o Added check to build Qt driver only when Qt UI module is built;
@@ -238,7 +238,7 @@ List of fixes included in this public patch since the public release 9.2.p01:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This is a cumulative patch and can be applied on top of relese 9.2
      or 9.2.p01.

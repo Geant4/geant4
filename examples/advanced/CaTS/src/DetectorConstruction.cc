@@ -35,26 +35,27 @@
 /// \brief Implementation of the CaTS::DetectorConstruction class
 
 // Geant4 headers
-#include "G4RunManager.hh"
-#include "G4PhysicalVolumeStore.hh"
-#include "G4LogicalVolumeStore.hh"
-#include "G4VisAttributes.hh"
-#include "G4UserLimits.hh"
-#include "G4ios.hh"
 #include "G4GDMLParser.hh"
+#include "G4LogicalVolumeStore.hh"
+#include "G4MaterialPropertiesTable.hh"
+#include "G4OpticalSurface.hh"
+#include "G4PhysicalVolumeStore.hh"
+#include "G4RunManager.hh"
 #include "G4SDManager.hh"
+#include "G4SurfaceProperty.hh"
+#include "G4UserLimits.hh"
+#include "G4VisAttributes.hh"
+#include "G4ios.hh"
 // project headers
+#include "ColorReader.hh"
 #include "ConfigurationManager.hh"
 #include "DetectorConstruction.hh"
-#include "ColorReader.hh"
 // c++ headers
 #include <iostream>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 DetectorConstruction::DetectorConstruction(G4String fname)
-  : G4VUserDetectorConstruction()
-  , gdmlFile(fname)
-  , fDetectIds {}
+  : G4VUserDetectorConstruction(), gdmlFile(fname), fDetectIds{}
 {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -65,28 +66,25 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
   const G4GDMLAuxMapType* auxmap = parser->GetAuxMap();
   verbose = ConfigurationManager::getInstance()->isEnable_verbose();
-  if(verbose)
+  if (verbose)
   {
-    G4cout << "Found " << auxmap->size()
-	   << " volume(s) with auxiliary information." << G4endl;
+    G4cout << "Found " << auxmap->size() << " volume(s) with auxiliary information." << G4endl;
   }
-  for(G4GDMLAuxMapType::const_iterator iter = auxmap->begin();
-      iter != auxmap->end(); iter++)
+  for (G4GDMLAuxMapType::const_iterator iter = auxmap->begin(); iter != auxmap->end(); iter++)
   {
-    if(verbose)
+    if (verbose)
     {
       G4cout << "Volume " << ((*iter).first)->GetName()
              << " has the following list of auxiliary information: " << G4endl;
     }
-    for(G4GDMLAuxListType::const_iterator vit = (*iter).second.begin();
-        vit != (*iter).second.end(); vit++)
+    for (G4GDMLAuxListType::const_iterator vit = (*iter).second.begin();
+         vit != (*iter).second.end(); vit++)
     {
-      if(verbose)
+      if (verbose)
       {
-        G4cout << "Type: " << (*vit).type << " Value: " << (*vit).value
-	       << G4endl;
+        G4cout << "Type: " << (*vit).type << " Value: " << (*vit).value << G4endl;
       }
-      if((*vit).type == "StepLimit")
+      if ((*vit).type == "StepLimit")
       {
         G4UserLimits* fStepLimit = new G4UserLimits(atof((*vit).value));
         ((*iter).first)->SetUserLimits(fStepLimit);
@@ -94,12 +92,12 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
     }
   }
   G4VPhysicalVolume* worldPhysVol = parser->GetWorldVolume();
-  if(ConfigurationManager::getInstance()->isDumpgdml())
+  if (ConfigurationManager::getInstance()->isDumpgdml())
   {
     std::ifstream ifile;
     G4String fileName = ConfigurationManager::getInstance()->getGDMLFileName();
     ifile.open(fileName);
-    if(ifile)
+    if (ifile)
     {
       G4cout << "**************************************************" << G4endl;
       G4cout << fileName << " already exists!!!" << G4endl;
@@ -119,37 +117,35 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 void DetectorConstruction::ConstructSDandField()
 {
   const G4GDMLAuxMapType* auxmap = parser->GetAuxMap();
-  if(verbose)
+  if (verbose)
   {
-    G4cout << "Found " << auxmap->size()
-           << " volume(s) with auxiliary information." << G4endl;
+    G4cout << "Found " << auxmap->size() << " volume(s) with auxiliary information." << G4endl;
   }
 
   // Add a sensitive detector into the SD manager
-  for(G4GDMLAuxMapType::const_iterator iter = auxmap->begin();
-      iter != auxmap->end(); iter++)
+  for (G4GDMLAuxMapType::const_iterator iter = auxmap->begin(); iter != auxmap->end(); iter++)
   {
     G4LogicalVolume* volume = (*iter).first;
     G4String volName = volume->GetName();
 
-    if(verbose)
+    if (verbose)
     {
       G4cout << "Volume " << volName
              << " has the following list of auxiliary information: " << G4endl;
     }
-    for(G4GDMLAuxListType::const_iterator vit = (*iter).second.begin();
-        vit != (*iter).second.end(); vit++)
+    for (G4GDMLAuxListType::const_iterator vit = (*iter).second.begin();
+         vit != (*iter).second.end(); vit++)
     {
       G4String auxType = (*vit).type;
       G4String auxValue = (*vit).value;
 
-      if(verbose)
+      if (verbose)
       {
         G4cout << "Aux Type: " << auxType << " Value: " << auxValue << G4endl;
       }
-      if(auxType == "SensDet")
+      if (auxType == "SensDet")
       {
-        if(verbose)
+        if (verbose)
         {
           G4cout << "Found sensitive Detector: " << auxValue << G4endl;
           G4cout << "Attaching it to Volume:  " << volName << G4endl;
@@ -159,7 +155,7 @@ void DetectorConstruction::ConstructSDandField()
 
         if (auto it = sdMap.find(auxValue); it != sdMap.end())
         {
-	  // construct SD with given name
+          // construct SD with given name
           auto sd = it->second(volume->GetName() + "_" + auxValue);
           G4SDManager::GetSDMpointer()->AddNewDetector(sd.get());
           volume->SetSensitiveDetector(sd.release());
@@ -169,12 +165,11 @@ void DetectorConstruction::ConstructSDandField()
           G4cerr << "Unknown sensitive detector type: " << auxValue << G4endl;
         }
       }
-      else if(auxType == "Solid" && auxValue == "True")
+      else if (auxType == "Solid" && auxValue == "True")
       {
         G4VisAttributes* visibility = new G4VisAttributes();
         visibility->SetForceSolid(true);
-        G4VisAttributes* visatt = new G4VisAttributes(
-          volume->GetVisAttributes()->GetColour());
+        G4VisAttributes* visatt = new G4VisAttributes(volume->GetVisAttributes()->GetColour());
         visatt->SetVisibility(true);
         visatt->SetForceSolid(true);
         visatt->SetForceAuxEdgeVisible(true);
@@ -182,13 +177,41 @@ void DetectorConstruction::ConstructSDandField()
       }
     }
   }
+
+#if defined(WITH_CELERITAS)
+  {
+    // Celeritas maps a dielectric_metal GLISUR surface with REFLECTIVITY=1
+    // (ScintWrap in the GDML) to an always-interacting surface, so optical
+    // photons refract/absorb at the boundary instead of transmitting into the
+    // PhotonDetector.  Convert it to a dielectric_dielectric surface with no
+    // grid properties so Fresnel reflection is used and photons enter Glass.
+    const G4SurfacePropertyTable* spTable = G4SurfaceProperty::GetSurfacePropertyTable();
+    for (G4SurfaceProperty* sp : *spTable)
+    {
+      G4OpticalSurface* os = dynamic_cast<G4OpticalSurface*>(sp);
+      if (!os)
+      {
+        continue;
+      }
+      G4MaterialPropertiesTable* mpt = os->GetMaterialPropertiesTable();
+      if (mpt && mpt->GetProperty("REFLECTIVITY"))
+      {
+        os->SetType(dielectric_dielectric);
+        mpt->RemoveProperty("REFLECTIVITY");
+        mpt->RemoveProperty("EFFICIENCY");
+        G4cout << "Converted optical surface '" << os->GetName()
+               << "' to dielectric_dielectric (Fresnel) for Celeritas." << G4endl;
+      }
+    }
+  }
+#endif
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void DetectorConstruction::ReadGDML()
 {
   fReader = new ColorReader;
-  parser  = new G4GDMLParser(fReader);
+  parser = new G4GDMLParser(fReader);
   parser->Read(gdmlFile, false);
 
   G4VPhysicalVolume* World = parser->GetWorldVolume();
@@ -199,14 +222,14 @@ void DetectorConstruction::ReadGDML()
   pWorldLogical->SetVisAttributes(0);
   G4cout << World->GetTranslation() << G4endl << G4endl;
 
-  if(verbose)
+  if (verbose)
   {
     G4cout << "Found World:  " << World->GetName() << G4endl;
     G4cout << "World LV:  " << World->GetLogicalVolume()->GetName() << G4endl;
-    G4cout << "Found " << G4LogicalVolumeStore::GetInstance()->size()
-	   << " logical volumes." << G4endl;
-    G4cout << "Found " << G4PhysicalVolumeStore::GetInstance()->size()
-	   << " physical volumes." << G4endl;
+    G4cout << "Found " << G4LogicalVolumeStore::GetInstance()->size() << " logical volumes."
+           << G4endl;
+    G4cout << "Found " << G4PhysicalVolumeStore::GetInstance()->size() << " physical volumes."
+           << G4endl;
   }
 }
 

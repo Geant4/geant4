@@ -47,7 +47,8 @@ RE06SteppingVerbose::RE06SteppingVerbose()
 
 RE06SteppingVerbose::~RE06SteppingVerbose()
 {
-  for (G4int j = 0; j < fNofTimers; j++) {
+  for (G4int j = 0; j < fNofTimers; j++)
+  {
     delete fTimers[j];
   }
   fTimers.clear();
@@ -61,12 +62,15 @@ void RE06SteppingVerbose::InitializeTimers()
   fNofRegions = regionStore->size();
   fNofTimers = 2 * fNofRegions;
   G4int nEnt = fTimers.size();
-  if (nEnt < fNofTimers) {
-    for (G4int i = nEnt; i < fNofTimers; i++) {
+  if (nEnt < fNofTimers)
+  {
+    for (G4int i = nEnt; i < fNofTimers; i++)
+    {
       fTimers.push_back(new G4SliceTimer);
     }
   }
-  for (G4int j = 0; j < fNofTimers; j++) {
+  for (G4int j = 0; j < fNofTimers; j++)
+  {
     fTimers[j]->Clear();
   }
   fRegIdx = -1;
@@ -83,7 +87,8 @@ void RE06SteppingVerbose::InitializeTimers()
 
 void RE06SteppingVerbose::Report()
 {
-  for (G4int i = 0; i < fNofRegions; i++) {
+  for (G4int i = 0; i < fNofRegions; i++)
+  {
     G4cout << G4endl;
     G4cout << "Region <" << (*G4RegionStore::GetInstance())[i]->GetName() << ">" << G4endl;
     G4cout << " All particles : User=" << fTimers[i]->GetUserElapsed()
@@ -115,7 +120,8 @@ void RE06SteppingVerbose::NewStep()
 void RE06SteppingVerbose::StepInfo()
 {
   fTimers[fRegIdx]->Stop();
-  if (fEp) {
+  if (fEp)
+  {
     fTimers[fNofRegions + fRegIdx]->Stop();
     fEp = false;
   }
@@ -128,7 +134,8 @@ G4int RE06SteppingVerbose::FindRegion(G4Region* rgn)
 {
   G4RegionStore* regionStore = G4RegionStore::GetInstance();
   G4int sz = regionStore->size();
-  for (G4int i = 0; i < sz; i++) {
+  for (G4int i = 0; i < sz; i++)
+  {
     if (rgn == (*regionStore)[i]) return i;
   }
   return -1;

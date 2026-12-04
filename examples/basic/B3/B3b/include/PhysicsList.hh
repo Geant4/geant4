@@ -26,8 +26,8 @@
 /// \file PhysicsList.hh
 /// \brief Definition of the B3::PhysicsList class
 
-#ifndef B3PhysicsList_h
-#define B3PhysicsList_h 1
+#ifndef B3PHYSICSLIST_H
+#define B3PHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 

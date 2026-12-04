@@ -69,7 +69,7 @@ DeltaTime::DeltaTime( DeltaTime const &deltaTime ) :
  * @return                                  A string representation of the delta times.
  ***********************************************************************************************************/
 
-std::string DeltaTime::toString( std::string a_formatIncremental, std::string a_formatTotal, std::string a_sep ) {
+std::string DeltaTime::toString( std::string const &a_formatIncremental, std::string const &a_formatTotal, std::string const &a_sep ) {
 
     std::string deltaTimeStr;
     char buffer[bufferSize+1];

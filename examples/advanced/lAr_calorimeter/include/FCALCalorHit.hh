@@ -24,51 +24,55 @@
 // ********************************************************************
 //
 //
-// 
+//
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef FCALCalorHit_h
-#define FCALCalorHit_h 1
+#ifndef FCALCALORHIT_H
+#define FCALCALORHIT_H
 
-#include "G4VHit.hh"
-#include "G4THitsCollection.hh"
 #include "G4Allocator.hh"
+#include "G4THitsCollection.hh"
 #include "G4Threading.hh"
+#include "G4VHit.hh"
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 class FCALCalorHit : public G4VHit
 {
   public:
+    FCALCalorHit();
+    ~FCALCalorHit();
+    FCALCalorHit(const FCALCalorHit&);
+    const FCALCalorHit& operator=(const FCALCalorHit&);
+    G4bool operator==(const FCALCalorHit&) const;
 
-      FCALCalorHit();
-     ~FCALCalorHit();
-      FCALCalorHit(const FCALCalorHit&);
-      const FCALCalorHit& operator=(const FCALCalorHit&);
-      G4bool operator==(const FCALCalorHit&) const;
+    inline void* operator new(size_t);
+    inline void operator delete(void*);
 
-      inline void* operator new(size_t);
-      inline void  operator delete(void*);
+    void Draw();
+    void Print();
 
-      void Draw();
-      void Print();
-      
   public:
-  
-      void AddAbs(G4double de, G4double dl) {EdepAbs += de; TrackLengthAbs += dl;};
-      void AddGap(G4double de, G4double dl) {EdepGap += de; TrackLengthGap += dl;};      
-                 
-      G4double GetEdepAbs()     { return EdepAbs; };
-      G4double GetTrakAbs()     { return TrackLengthAbs; };
-      G4double GetEdepGap()     { return EdepGap; };
-      G4double GetTrakGap()     { return TrackLengthGap; };
-     
+    void AddAbs(G4double de, G4double dl)
+    {
+      EdepAbs += de;
+      TrackLengthAbs += dl;
+    };
+    void AddGap(G4double de, G4double dl)
+    {
+      EdepGap += de;
+      TrackLengthGap += dl;
+    };
+
+    G4double GetEdepAbs() { return EdepAbs; };
+    G4double GetTrakAbs() { return TrackLengthAbs; };
+    G4double GetEdepGap() { return EdepGap; };
+    G4double GetTrakGap() { return TrackLengthGap; };
+
   private:
-  
-      G4double EdepAbs, TrackLengthAbs;
-      G4double EdepGap, TrackLengthGap;
-      
+    G4double EdepAbs, TrackLengthAbs;
+    G4double EdepGap, TrackLengthGap;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
@@ -81,9 +85,9 @@ extern G4ThreadLocal G4Allocator<FCALCalorHit>* FCALCalorHitAllocator;
 
 inline void* FCALCalorHit::operator new(size_t)
 {
-  if ( FCALCalorHitAllocator == 0 ) FCALCalorHitAllocator = new G4Allocator<FCALCalorHit>;
+  if (FCALCalorHitAllocator == 0) FCALCalorHitAllocator = new G4Allocator<FCALCalorHit>;
   void* aHit;
-  aHit = (void*) FCALCalorHitAllocator->MallocSingle();
+  aHit = (void*)FCALCalorHitAllocator->MallocSingle();
   return aHit;
 }
 
@@ -91,9 +95,7 @@ inline void* FCALCalorHit::operator new(size_t)
 
 inline void FCALCalorHit::operator delete(void* aHit)
 {
-  FCALCalorHitAllocator->FreeSingle((FCALCalorHit*) aHit);
+  FCALCalorHitAllocator->FreeSingle((FCALCalorHit*)aHit);
 }
 
 #endif
-
-

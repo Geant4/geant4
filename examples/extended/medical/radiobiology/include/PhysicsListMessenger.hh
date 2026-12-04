@@ -26,8 +26,8 @@
 /// \file PhysicsListMessenger.hh
 /// \brief Definition of the RadioBio::PhysicsListMessenger class
 
-#ifndef RadiobiologyPhysicsListMessenger_h
-#define RadiobiologyPhysicsListMessenger_h 1
+#ifndef RADIOBIOLOGYPHYSICSLISTMESSENGER_H
+#define RADIOBIOLOGYPHYSICSLISTMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -39,16 +39,16 @@ class G4UIcmdWithAString;
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
 class PhysicsList;
 
+/// Defines UI commands used to configure the example physics list.
 class PhysicsListMessenger : public G4UImessenger
 {
   public:
-    PhysicsListMessenger(PhysicsList*);
-    ~PhysicsListMessenger();
+    explicit PhysicsListMessenger(PhysicsList*);
+    ~PhysicsListMessenger() override;
 
-    void SetNewValue(G4UIcommand*, G4String);
+    void SetNewValue(G4UIcommand*, G4String) override;
 
   private:
     PhysicsList* fPhysicsList = nullptr;
@@ -59,4 +59,4 @@ class PhysicsListMessenger : public G4UImessenger
 
 }  // namespace RadioBio
 
-#endif  // PhysicsListMessenger_h
+#endif  // RADIOBIOLOGYPHYSICSLISTMESSENGER_H

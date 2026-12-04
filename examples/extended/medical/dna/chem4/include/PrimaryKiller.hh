@@ -35,8 +35,8 @@
 //
 //
 
-#ifndef CHEM4_PrimaryKiller_h
-#define CHEM4_PrimaryKiller_h 1
+#ifndef CHEM4_PRIMARYKILLER_H
+#define CHEM4_PRIMARYKILLER_H
 
 #include <G4THitsMap.hh>
 #include <G4UImessenger.hh>

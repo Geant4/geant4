@@ -42,12 +42,11 @@
 
 #include "DetectorConstruction.hh"
 
-#include "G4MoleculeCounterScorer.hh"
-#include "G4MoleculeReactionCounterScorer.hh"
-
 #include "G4Box.hh"
 #include "G4Ellipsoid.hh"
 #include "G4LogicalVolume.hh"
+#include "G4MoleculeCounterScorer.hh"
+#include "G4MoleculeReactionCounterScorer.hh"
 #include "G4MultiFunctionalDetector.hh"
 #include "G4NistManager.hh"
 #include "G4Orb.hh"
@@ -71,11 +70,10 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   //
   const G4double worldXYZ = 1 * m;
 
-  auto solidWorld = new G4Box("World", 0.5 * worldXYZ,
-                                       0.5 * worldXYZ, 0.5 * worldXYZ);
+  auto solidWorld = new G4Box("World", 0.5 * worldXYZ, 0.5 * worldXYZ, 0.5 * worldXYZ);
   auto lvWorld = new G4LogicalVolume(solidWorld, water, "World");
-  auto pvWorld = new G4PVPlacement(nullptr, G4ThreeVector(), lvWorld,
-                                   "World", nullptr, false, 0, true);
+  auto pvWorld =
+    new G4PVPlacement(nullptr, G4ThreeVector(), lvWorld, "World", nullptr, false, 0, true);
 
   //
   // Cell
@@ -96,25 +94,26 @@ void DetectorConstruction::ConstructCell(G4VPhysicalVolume* pvWorld)
   const G4double mitoC = 0.90 * micrometer;
 
   auto solidCell = new G4Orb("Cell", cellRadius);
-  auto lvCell = new G4LogicalVolume(solidCell,
-    G4NistManager::Instance()->FindOrBuildMaterial("G4_WATER"), "Cell");
-  auto pvCell = new G4PVPlacement(nullptr, G4ThreeVector(),
-                                  "Cell", lvCell, pvWorld, false, 0, true);
+  auto lvCell = new G4LogicalVolume(
+    solidCell, G4NistManager::Instance()->FindOrBuildMaterial("G4_WATER"), "Cell");
+  auto pvCell =
+    new G4PVPlacement(nullptr, G4ThreeVector(), "Cell", lvCell, pvWorld, false, 0, true);
 
   auto solidNucleus = new G4Orb("Nucleus", nucleusRadius);
-  auto lvNucleus = new G4LogicalVolume(solidNucleus,
-    G4NistManager::Instance()->FindOrBuildMaterial("G4_WATER"), "Nucleus");
+  auto lvNucleus = new G4LogicalVolume(
+    solidNucleus, G4NistManager::Instance()->FindOrBuildMaterial("G4_WATER"), "Nucleus");
 
-  new G4PVPlacement(nullptr, G4ThreeVector(), "Nucleus",
-                    lvNucleus, pvCell, false, 0, true);
+  new G4PVPlacement(nullptr, G4ThreeVector(), "Nucleus", lvNucleus, pvCell, false, 0, true);
 
   auto solidMito = new G4Ellipsoid("Mitochondria", mitoA, mitoB, mitoC);
-  auto lvMito = new G4LogicalVolume(solidMito,
-    G4NistManager::Instance()->FindOrBuildMaterial("G4_WATER"), "Mitochondria");
+  auto lvMito = new G4LogicalVolume(
+    solidMito, G4NistManager::Instance()->FindOrBuildMaterial("G4_WATER"), "Mitochondria");
 
-  for (auto i = 0; i < nMitochondria; ++i) {
+  for (auto i = 0; i < nMitochondria; ++i)
+  {
     G4bool overlap = true;
-    do {
+    do
+    {
       auto u = twopi * G4UniformRand();
       auto v = std::acos(2 * G4UniformRand() - 1);
       auto dr = G4UniformRand() * cellRadius;
@@ -129,11 +128,11 @@ void DetectorConstruction::ConstructCell(G4VPhysicalVolume* pvWorld)
       rot->rotateX(psi);
       rot->rotateY(phi);
 
-      auto pvMito = new G4PVPlacement(rot, pos, "Mitochondria",
-                                      lvMito, pvCell, false, i, false);
+      auto pvMito = new G4PVPlacement(rot, pos, "Mitochondria", lvMito, pvCell, false, i, false);
 
       overlap = pvMito->CheckOverlaps(1000, 0, false);
-      if (overlap) {
+      if (overlap)
+      {
         G4PhysicalVolumeStore::DeRegister(pvMito);
       }
     } while (overlap);
@@ -150,11 +149,9 @@ void DetectorConstruction::ConstructSDandField()
     new G4MoleculeCounterScorer("BasicMoleculeCounts", "BasicCounter");
   mfDetector->RegisterPrimitive(primitivSpecies);
   primitivSpecies =
-    new G4MoleculeCounterScorer("BasicCounter_VariablePrecision",
-                                 "BasicCounter_VariablePrecision");
+    new G4MoleculeCounterScorer("BasicCounter_VariablePrecision", "BasicCounter_VariablePrecision");
   mfDetector->RegisterPrimitive(primitivSpecies);
-  primitivSpecies =
-    new G4MoleculeReactionCounterScorer("BasicReactionCounts", "Reactions");
+  primitivSpecies = new G4MoleculeReactionCounterScorer("BasicReactionCounts", "Reactions");
   mfDetector->RegisterPrimitive(primitivSpecies);
 
   G4SDManager::GetSDMpointer()->AddNewDetector(mfDetector);

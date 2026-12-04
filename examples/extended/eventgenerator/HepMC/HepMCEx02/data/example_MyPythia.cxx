@@ -29,17 +29,17 @@
 // Matt.Dobbs@Cern.CH, December 1999
 // November 2000, updated to use Pythia 6.1
 // example of generating events with Pythia
-// using HepMC/PythiaWrapper.h 
-// Events are read into the HepMC event record from the FORTRAN HEPEVT 
+// using HepMC/PythiaWrapper.h
+// Events are read into the HepMC event record from the FORTRAN HEPEVT
 // common block using the IO_HEPEVT strategy and then output to file in
 // ascii format using the IO_Ascii strategy.
 //////////////////////////////////////////////////////////////////////////
 // To Compile: go to the HepMC directory and type:
 // gmake examples/example_MyPythia.exe
 //
-// In this example the precision and number of entries for the HEPEVT 
-// fortran common block are explicitly defined to correspond to those 
-// used in the Pythia version of the HEPEVT common block. 
+// In this example the precision and number of entries for the HEPEVT
+// fortran common block are explicitly defined to correspond to those
+// used in the Pythia version of the HEPEVT common block.
 //
 // If you get funny output from HEPEVT in your own code, probably you have
 // set these values incorrectly!
@@ -50,25 +50,25 @@
 #include "HepMC/IO_HEPEVT.h"
 #include "HepMC/IO_GenEvent.h"
 #include "HepMC/GenEvent.h"
-    
-int main() { 
+
+int main() {
     //
     //........................................HEPEVT
     // Pythia 6.1 uses HEPEVT with 4000 entries and 8-byte floating point
-    //  numbers. We need to explicitly pass this information to the 
+    //  numbers. We need to explicitly pass this information to the
     //  HEPEVT_Wrapper.
     //
     HepMC::HEPEVT_Wrapper::set_max_number_entries(4000);
     HepMC::HEPEVT_Wrapper::set_sizeof_real(8);
     //
     //........................................PYTHIA INITIALIZATIONS
-    // (Some platforms may require the initialization of pythia PYDATA block 
-    //  data as external - if you get pythia initialization errors try 
+    // (Some platforms may require the initialization of pythia PYDATA block
+    //  data as external - if you get pythia initialization errors try
     //  commenting in/out the below call to initpydata() )
     // initpydata();
     //
-    // Select W+gamma process (process number 20) 
-    // (here we have to be careful of C/F77 differences: arrays in C 
+    // Select W+gamma process (process number 20)
+    // (here we have to be careful of C/F77 differences: arrays in C
     //  start at 0, F77 at 1, so we need to subtract 1 from the process #)
     pysubs.msel=0;
     pysubs.msub[20-1] = 1;
@@ -76,8 +76,8 @@ int main() {
     pydatr.mrpy[0]=55122 ;
     // Tell Pythia not to write multiple copies of particles in event record.
     pypars.mstp[128-1] = 2;
-    // Example of setting a Pythia parameter: set the top mass 
-    pydat2.pmas[1-1][6-1]= 175;  
+    // Example of setting a Pythia parameter: set the top mass
+    pydat2.pmas[1-1][6-1]= 175;
     //
     // Call pythia initialization
     call_pyinit( "CMS", "p", "p", 14000. );
@@ -87,13 +87,13 @@ int main() {
     // Instantiate an IO strategy for reading from HEPEVT.
     HepMC::IO_HEPEVT hepevtio;
     //
-    // Instantial an IO strategy to write the data to file - it uses the 
+    // Instantial an IO strategy to write the data to file - it uses the
     //  same ParticleDataTable
     HepMC::IO_GenEvent ascii_io("example_MyPythia.dat",std::ios::out);
     //
     //........................................EVENT LOOP
     for ( int i = 1; i <= 10; i++ ) {
-	if ( i%50==1 ) std::cout << "Processing Event Number " 
+	if ( i%50==1 ) std::cout << "Processing Event Number "
 				 << i << std::endl;
 	call_pyevnt();      // generate one event with Pythia
 	// pythia pyhepc routine converts common PYJETS in common HEPEVT
@@ -109,7 +109,7 @@ int main() {
     }
     //........................................TERMINATION
     // write out some information from Pythia to the screen
-    call_pystat( 1 );    
+    call_pystat( 1 );
 
     return 0;
 }

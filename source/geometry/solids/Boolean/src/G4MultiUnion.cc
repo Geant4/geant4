@@ -27,6 +27,7 @@
 //
 // 19.10.12 M.Gayer - Original implementation from USolids module
 // 06.04.17 G.Cosmo - Adapted implementation in Geant4 for VecGeom migration
+// 11.09.26 G.Cosmo - Improved scaling on components and optimised
 // --------------------------------------------------------------------
 
 #include "G4MultiUnion.hh"
@@ -44,7 +45,11 @@
 
 #include "HepPolyhedronProcessor.h"
 
+#include <algorithm>
 #include <iostream>
+#include <limits>
+#include <memory>
+#include <numeric>
 #include <sstream>
 
 namespace
@@ -67,6 +72,9 @@ G4MultiUnion::G4MultiUnion(const G4String& name) : G4VSolid(name)
 //______________________________________________________________________________
 void G4MultiUnion::AddNode(G4VSolid& solid, const G4Transform3D& trans)
 {
+  fBoundingLimitsValid = false;
+  fSafetyNodes.clear();
+  fSafetyIndices.clear();
   fSolids.push_back(&solid);
   fTransformObjs.push_back(trans);  // Store a local copy of transformations
 }
@@ -74,6 +82,9 @@ void G4MultiUnion::AddNode(G4VSolid& solid, const G4Transform3D& trans)
 //______________________________________________________________________________
 void G4MultiUnion::AddNode(G4VSolid* solid, const G4Transform3D& trans)
 {
+  fBoundingLimitsValid = false;
+  fSafetyNodes.clear();
+  fSafetyIndices.clear();
   fSolids.push_back(solid);
   fTransformObjs.push_back(trans);  // Store a local copy of transformations
 }
@@ -145,8 +156,8 @@ G4double G4MultiUnion::DistanceToInNoVoxels(const G4ThreeVector& aPoint,
 //______________________________________________________________________________
 G4double G4MultiUnion::DistanceToInCandidates(const G4ThreeVector& aPoint,
                                               const G4ThreeVector& direction,
-                                              std::vector<G4int>& candidates,
-                                              G4SurfBits& bits) const
+                                              const std::vector<G4int>& candidates,
+                                              G4SurfBits& bits, std::vector<G4int>& checked) const
 {
   std::size_t candidatesCount = candidates.size();
   G4ThreeVector localPoint, localDirection;
@@ -155,6 +166,7 @@ G4double G4MultiUnion::DistanceToInCandidates(const G4ThreeVector& aPoint,
   for (std::size_t i = 0; i < candidatesCount; ++i)
   {
     G4int candidate = candidates[i];
+    if (bits.TestBitNumber(candidate)) continue;
     G4VSolid& solid = *fSolids[candidate];
     const G4Transform3D& transform = fTransformObjs[candidate];
 
@@ -165,6 +177,7 @@ G4double G4MultiUnion::DistanceToInCandidates(const G4ThreeVector& aPoint,
     {
       minDistance = distance;
     }
+    checked.push_back(candidate);
     bits.SetBitNumber(candidate);
     if (minDistance == 0)
     {
@@ -202,16 +215,19 @@ G4double G4MultiUnion::DistanceToIn(const G4ThreeVector& aPoint,
     currentPoint += direction * shift;
   }
 
-  G4SurfBits exclusion(fVoxels.GetBitsPerSlice());
-  std::vector<G4int> candidates, curVoxel(3);
+  MultiUnionEntryScope scope;
+  auto& exclusion = scope.frame->excluded;
+  auto& curVoxel = scope.frame->voxel;
   fVoxels.GetVoxel(curVoxel, currentPoint);
 
   do
   {
     {
-      if (fVoxels.GetCandidatesVoxelArray(curVoxel, candidates, &exclusion) != 0)
+      const auto& candidates = fVoxels.GetCandidates(curVoxel);
+      if (!candidates.empty())
       {
-        G4double distance = DistanceToInCandidates(aPoint, direction, candidates, exclusion);
+        G4double distance =
+          DistanceToInCandidates(aPoint, direction, candidates, exclusion, scope.frame->checked);
         if (minDistance > distance)
         {
           minDistance = distance;
@@ -309,17 +325,17 @@ G4double G4MultiUnion::DistanceToOutVoxels(const G4ThreeVector& aPoint,
   //      - processing of the normal
 
   G4ThreeVector direction = aDirection.unit();
-  std::vector<G4int> candidates;
+  const auto* candidates = &fVoxels.GetCandidates(aPoint);
+  G4int excluded = -1;
   G4double distance = 0;
   std::size_t numNodes = 2 * fSolids.size();
   std::size_t count = 0;
 
-  if (fVoxels.GetCandidatesVoxelArray(aPoint, candidates) != 0)
+  if (!candidates->empty())
   {
     // For normal case for which we presume the point is inside
     G4ThreeVector localPoint, localDirection, localNormal;
     G4ThreeVector currentPoint = aPoint;
-    G4SurfBits exclusion(fVoxels.GetBitsPerSlice());
     G4bool notOutside;
     G4ThreeVector maxNormal;
 
@@ -331,10 +347,14 @@ G4double G4MultiUnion::DistanceToOutVoxels(const G4ThreeVector& aPoint,
       G4int maxCandidate = 0;
       G4ThreeVector maxLocalPoint;
 
-      std::size_t limit = candidates.size();
+      std::size_t limit = candidates->size();
       for (std::size_t i = 0; i < limit; ++i)
       {
-        G4int candidate = candidates[i];
+        G4int candidate = (*candidates)[i];
+        if (candidate == excluded)
+        {
+          continue;
+        }
         // ignore the current component (that you just got out of) since
         // numerically the propagated point will be on its surface
 
@@ -386,8 +406,9 @@ G4double G4MultiUnion::DistanceToOutVoxels(const G4ThreeVector& aPoint,
         }
 
         // the current component will be ignored
-        exclusion.SetBitNumber(maxCandidate);
-        EInside location = InsideWithExclusion(currentPoint, &exclusion);
+        excluded = maxCandidate;
+        candidates = &fVoxels.GetCandidates(currentPoint);
+        EInside location = InsideCandidates(currentPoint, *candidates, excluded);
 
         // perform a Inside
         // it should be excluded current solid from checking
@@ -402,13 +423,6 @@ G4double G4MultiUnion::DistanceToOutVoxels(const G4ThreeVector& aPoint,
         }
         // if inside another component, redo 1 to 3 but add the next
         // DistanceToOut on top of the previous.
-
-        // and fill the candidates for the corresponding voxel (just
-        // exiting current component along direction)
-        candidates.clear();
-
-        fVoxels.GetCandidatesVoxelArray(currentPoint, candidates, &exclusion);
-        exclusion.ResetBitNumber(maxCandidate);
       }
     } while ((notOutside) && (count < numNodes));
   }
@@ -417,85 +431,76 @@ G4double G4MultiUnion::DistanceToOutVoxels(const G4ThreeVector& aPoint,
 }
 
 //______________________________________________________________________________
-EInside G4MultiUnion::InsideWithExclusion(const G4ThreeVector& aPoint, G4SurfBits* exclusion) const
+EInside G4MultiUnion::InsideWithExclusion(const G4ThreeVector& aPoint, G4int excluded) const
 {
-  // Classify point location with respect to solid:
-  //  o eInside       - inside the solid
-  //  o eSurface      - close to surface within tolerance
-  //  o eOutside      - outside the solid
+  return InsideCandidates(aPoint, fVoxels.GetCandidates(aPoint), excluded);
+}
 
-  // Hitherto, it is considered that only parallelepipedic nodes
-  // can be added to the container
-
-  // Implementation using voxelisation techniques:
-  // ---------------------------------------------
-
-  G4ThreeVector localPoint;
-  EInside location = EInside::kOutside;
-
-  std::vector<G4int> candidates;
-  std::vector<G4MultiUnionSurface> surfaces;
-
-  // TODO: test if it works well and if so measure performance
-  // TODO: getPointIndex should not be used, instead GetVoxel + GetVoxelsIndex
-  //       should be used
-  // TODO: than pass result to GetVoxel further to GetCandidatesVoxelArray
-  // TODO: eventually GetVoxel should be inlined here, early exit if any
-  //       binary search is -1
-
-  G4int limit = fVoxels.GetCandidatesVoxelArray(aPoint, candidates, exclusion);
-  for (G4int i = 0; i < limit; ++i)
+//______________________________________________________________________________
+EInside G4MultiUnion::InsideCandidates(const G4ThreeVector& aPoint,
+                                       const std::vector<G4int>& candidates, G4int excluded) const
+{
+  std::size_t surfaces = 0;
+  for (const auto candidate : candidates)
   {
-    G4int candidate = candidates[i];
-    G4VSolid& solid = *fSolids[candidate];
-    const G4Transform3D& transform = fTransformObjs[candidate];
-
-    // The coordinates of the point are modified so as to fit the intrinsic
-    // solid local frame:
-    localPoint = GetLocalPoint(transform, aPoint);
-    location = solid.Inside(localPoint);
-    if (location == EInside::kInside)
+    if (candidate == excluded)
     {
-      return EInside::kInside;
+      continue;
     }
-    if (location == EInside::kSurface)
+    const auto local = GetLocalPoint(fTransformObjs[candidate], aPoint);
+    const auto location = fSolids[candidate]->Inside(local);
+    if (location == kInside)
     {
-      G4MultiUnionSurface surface;
-      surface.point = localPoint;
-      surface.solid = &solid;
-      surfaces.push_back(surface);
+      return kInside;
+    }
+    if (location == kSurface)
+    {
+      ++surfaces;
     }
   }
-
-  ///////////////////////////////////////////////////////////////////////////
-  // Important comment: When two solids touch each other along a flat
-  // surface, the surface points will be considered as kSurface, while points
-  // located around will correspond to kInside (cf. G4UnionSolid)
-
-  std::size_t size = surfaces.size();
-
-  if (size == 0)
+  if (surfaces == 0)
   {
-    return EInside::kOutside;
+    return kOutside;
+  }
+  if (surfaces == 1)
+  {
+    return kSurface;
   }
 
-  for (std::size_t i = 0; i < size - 1; ++i)
+  // Preserve the existing touching-surface classification without allocating
+  // a surface buffer. Most queries return in the first pass above.
+  for (std::size_t i = 0; i + 1 < candidates.size(); ++i)
   {
-    G4MultiUnionSurface& left = surfaces[i];
-    for (std::size_t j = i + 1; j < size; ++j)
+    const auto left = candidates[i];
+    if (left == excluded)
     {
-      G4MultiUnionSurface& right = surfaces[j];
-      G4ThreeVector n, n2;
-      n = left.solid->SurfaceNormal(left.point);
-      n2 = right.solid->SurfaceNormal(right.point);
-      if ((n + n2).mag2() < 1000 * kRadTolerance)
+      continue;
+    }
+    const auto leftPoint = GetLocalPoint(fTransformObjs[left], aPoint);
+    if (fSolids[left]->Inside(leftPoint) != kSurface)
+    {
+      continue;
+    }
+    const auto normal = fSolids[left]->SurfaceNormal(leftPoint);
+    for (std::size_t j = i + 1; j < candidates.size(); ++j)
+    {
+      const auto right = candidates[j];
+      if (right == excluded)
       {
-        return EInside::kInside;
+        continue;
+      }
+      const auto rightPoint = GetLocalPoint(fTransformObjs[right], aPoint);
+      if (fSolids[right]->Inside(rightPoint) != kSurface)
+      {
+        continue;
+      }
+      if ((normal + fSolids[right]->SurfaceNormal(rightPoint)).mag2() < 1000 * kRadTolerance)
+      {
+        return kInside;
       }
     }
   }
-
-  return EInside::kSurface;
+  return kSurface;
 }
 
 //______________________________________________________________________________
@@ -545,6 +550,12 @@ void G4MultiUnion::Extent(EAxis aAxis, G4double& aMin, G4double& aMax) const
 {
   // Determines the bounding box for the considered instance of G4MultiUnion
 
+  if (fBoundingLimitsValid && aAxis >= kXAxis && aAxis <= kZAxis)
+  {
+    aMin = fBoundingMinimum[aAxis];
+    aMax = fBoundingMaximum[aAxis];
+    return;
+  }
   G4ThreeVector min, max;
 
   auto numNodes = (G4int)fSolids.size();
@@ -652,7 +663,7 @@ G4ThreeVector G4MultiUnion::SurfaceNormal(const G4ThreeVector& aPoint) const
   //   NOTE: the tolerance value used in here is not yet the global surface
   //         tolerance - we will have to revise this value - TODO
 
-  std::vector<G4int> candidates;
+  const auto& candidates = fVoxels.GetCandidates(aPoint);
   G4ThreeVector localPoint, normal, localNormal;
   G4double safety = kInfinity;
   G4int node = 0;
@@ -662,7 +673,7 @@ G4ThreeVector G4MultiUnion::SurfaceNormal(const G4ThreeVector& aPoint) const
   // on a vertice remain to be treated
 
   // determine weather we are in voxel area
-  if (fVoxels.GetCandidatesVoxelArray(aPoint, candidates) != 0)
+  if (!candidates.empty())
   {
     std::size_t limit = candidates.size();
     for (std::size_t i = 0; i < limit; ++i)
@@ -725,13 +736,12 @@ G4double G4MultiUnion::DistanceToOut(const G4ThreeVector& point) const
   // Two modes: - default/fast mode, sacrificing accuracy for speed
   //            - "precise" mode,  requests accurate value if available.
 
-  std::vector<G4int> candidates;
+  const auto& candidates = fVoxels.GetCandidates(point);
   G4ThreeVector localPoint;
   G4double safetyMin = kInfinity;
 
   // In general, the value return by DistanceToIn(p) will not be the exact
   // but only an undervalue (cf. overlaps)
-  fVoxels.GetCandidatesVoxelArray(point, candidates);
 
   std::size_t limit = candidates.size();
   for (std::size_t i = 0; i < limit; ++i)
@@ -770,6 +780,13 @@ G4double G4MultiUnion::DistanceToIn(const G4ThreeVector& point) const
   if (!fAccurate)
   {
     return fVoxels.DistanceToBoundingBox(point);
+  }
+
+  if (!fSafetyNodes.empty())
+  {
+    G4double safety = kInfinity;
+    SafetyFromNode(point, 0, safety);
+    return safety;
   }
 
   const std::vector<G4VoxelBox>& boxes = fVoxels.GetBoxes();
@@ -856,7 +873,145 @@ G4bool G4MultiUnion::IsFaceted() const
 //______________________________________________________________________________
 void G4MultiUnion::Voxelize()
 {
+  fBoundingLimitsValid = false;
+  fSafetyNodes.clear();
+  fSafetyIndices.clear();
   fVoxels.Voxelize(fSolids, fTransformObjs);
+  BuildSafetyHierarchy();
+  BoundingLimits(fBoundingMinimum, fBoundingMaximum);
+  fBoundingLimitsValid = true;
+}
+
+//______________________________________________________________________________
+void G4MultiUnion::BuildSafetyHierarchy()
+{
+  const auto size = static_cast<G4int>(fSolids.size());
+
+  // Keep the existing scan for small unions, where tree traversal costs more.
+  //
+  if (size <= 64)
+  {
+    return;
+  }
+
+  fSafetyIndices.resize(size);
+  std::iota(fSafetyIndices.begin(), fSafetyIndices.end(), 0);
+
+  // Median splits and at most four components per leaf bound both the node
+  // storage and recursive traversal depth. Queries need no heap allocation.
+  //
+  std::size_t leaves = 1;
+  while ((fSolids.size() + leaves - 1) / leaves > 4)
+  {
+    leaves *= 2;
+  }
+  fSafetyNodes.reserve(2 * leaves - 1);
+  BuildSafetyNode(0, size);
+}
+
+//______________________________________________________________________________
+G4int G4MultiUnion::BuildSafetyNode(G4int begin, G4int end)
+{
+  const auto& boxes = fVoxels.GetBoxes();
+  const auto index = static_cast<G4int>(fSafetyNodes.size());
+  SafetyNode node;
+  node.begin = begin;
+  node.end = end;
+  node.minimum = G4ThreeVector(kInfinity, kInfinity, kInfinity);
+  node.maximum = -node.minimum;
+  G4ThreeVector centreMin = node.minimum, centreMax = node.maximum;
+
+  for (G4int i = begin; i < end; ++i)
+  {
+    const auto& box = boxes[fSafetyIndices[i]];
+    for (G4int axis = 0; axis < 3; ++axis)
+    {
+      // Voxel bounds already include geometric tolerance. Also allow for
+      // rounding when reconstructing endpoints from centre and half-length.
+      //
+      const G4double padding =
+        4 * std::numeric_limits<G4double>::epsilon() * (std::abs(box.pos[axis]) + box.hlen[axis]);
+      node.minimum[axis] = std::min(node.minimum[axis], box.pos[axis] - box.hlen[axis] - padding);
+      node.maximum[axis] = std::max(node.maximum[axis], box.pos[axis] + box.hlen[axis] + padding);
+      centreMin[axis] = std::min(centreMin[axis], box.pos[axis]);
+      centreMax[axis] = std::max(centreMax[axis], box.pos[axis]);
+    }
+  }
+  fSafetyNodes.push_back(node);
+  if (end - begin > 4)
+  {
+    const auto spread = centreMax - centreMin;
+    G4int axis = spread.y() > spread.x() ? 1 : 0;
+    if (spread.z() > spread[axis])
+    {
+      axis = 2;
+    }
+    const G4int middle = begin + (end - begin) / 2;
+    std::nth_element(fSafetyIndices.begin() + begin, fSafetyIndices.begin() + middle,
+                     fSafetyIndices.begin() + end,
+                     [&](G4int a, G4int b) { return boxes[a].pos[axis] < boxes[b].pos[axis]; });
+    BuildSafetyNode(begin, middle);
+    const G4int right = BuildSafetyNode(middle, end);
+    fSafetyNodes[index].right = right;
+  }
+  return index;
+}
+
+//______________________________________________________________________________
+G4double G4MultiUnion::SafetyNodeDistanceSquared(const G4ThreeVector& point, G4int index) const
+{
+  const auto& node = fSafetyNodes[index];
+  G4double distance = 0.;
+  for (G4int axis = 0; axis < 3; ++axis)
+  {
+    const G4double delta =
+      std::max({node.minimum[axis] - point[axis], point[axis] - node.maximum[axis], 0.});
+    distance += delta * delta;
+  }
+  return distance;
+}
+
+//______________________________________________________________________________
+void G4MultiUnion::SafetyFromNode(const G4ThreeVector& point, G4int index, G4double& safety) const
+{
+  const auto& node = fSafetyNodes[index];
+  if (node.right < 0)
+  {
+    for (G4int i = node.begin; i < node.end; ++i)
+    {
+      const G4int component = fSafetyIndices[i];
+      const auto local = GetLocalPoint(fTransformObjs[component], point);
+      safety = std::min(safety, fSolids[component]->DistanceToIn(local));
+      if (safety <= 0.)
+      {
+        return;
+      }
+    }
+    return;
+  }
+
+  G4int nearNode = index + 1, farNode = node.right;
+  G4double nearDistance = SafetyNodeDistanceSquared(point, nearNode);
+  G4double farDistance = SafetyNodeDistanceSquared(point, farNode);
+  if (farDistance < nearDistance)
+  {
+    std::swap(nearNode, farNode);
+    std::swap(nearDistance, farDistance);
+  }
+
+  // A subtree can be skipped only when its geometric distance lower bound
+  // is at least the current safe step. Component safeties may underestimate the
+  // exact distance, so visiting components in a different order can return a
+  // different (but still conservative) safety from the linear scan.
+  //
+  if (nearDistance < safety * safety)
+  {
+    SafetyFromNode(point, nearNode, safety);
+  }
+  if (safety > 0. && farDistance < safety * safety)
+  {
+    SafetyFromNode(point, farNode, safety);
+  }
 }
 
 //______________________________________________________________________________
@@ -912,9 +1067,7 @@ G4int G4MultiUnion::SafetyFromOutsideNumberNode(const G4ThreeVector& aPoint,
     G4VSolid& solid = *fSolids[i];
     const G4Transform3D& transform = fTransformObjs[i];
     localPoint = GetLocalPoint(transform, aPoint);
-    fAccurate = true;
     G4double safety = solid.DistanceToIn(localPoint);
-    fAccurate = false;
     if (safetyMin > safety)
     {
       safetyMin = safety;
@@ -1030,7 +1183,10 @@ G4double G4MultiUnion::GetCubicVolume()
   if (fCubicVolume == 0)
   {
     G4AutoLock l(&munionMutex);
-    fCubicVolume = EstimateCubicVolume(1000000, 0.001);
+    if (fCubicVolume == 0)
+    {
+      fCubicVolume = EstimateCubicVolume(1000000, 0.001);
+    }
     l.unlock();
   }
   return fCubicVolume;
@@ -1042,7 +1198,10 @@ G4double G4MultiUnion::GetSurfaceArea()
   if (fSurfaceArea == 0)
   {
     G4AutoLock l(&munionMutex);
-    fSurfaceArea = EstimateSurfaceArea(1000000, -1.);
+    if (fSurfaceArea == 0)
+    {
+      fSurfaceArea = EstimateSurfaceArea(1000000, -1.);
+    }
     l.unlock();
   }
   return fSurfaceArea;
@@ -1092,15 +1251,14 @@ G4Polyhedron* G4MultiUnion::CreatePolyhedron() const
 //______________________________________________________________________________
 G4Polyhedron* G4MultiUnion::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if (fpPolyhedron == nullptr || fRebuildPolyhedron
       || fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
            != fpPolyhedron->GetNumberOfRotationSteps())
   {
-    G4AutoLock l(&munionMutex);
     delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
-    l.unlock();
   }
   return fpPolyhedron;
 }

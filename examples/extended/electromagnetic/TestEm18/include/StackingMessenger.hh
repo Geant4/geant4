@@ -26,8 +26,8 @@
 /// \file StackingMessenger.hh
 /// \brief Definition of the StackingMessenger class
 
-#ifndef StackingMessenger_h
-#define StackingMessenger_h 1
+#ifndef STACKINGMESSENGER_H
+#define STACKINGMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

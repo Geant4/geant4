@@ -49,7 +49,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   ComputeNucleusProperties, before calling either G4HyperNucleiProperties
   or G4IonTable to get the mass of the residual, check if the residual
   is a single nucleon (or lambda) or a pair of nucleons (or lambdas);
-  moreover, in the same two methods, the absolute value of the nuclear 
+  moreover, in the same two methods, the absolute value of the nuclear
   residual charge is used, to take into account the case of anti-nuclei
   projectiles.
 
@@ -92,7 +92,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4FTFTuningsMessenger : created new messenger class for G4FTFTunings.
   This allows to avoid the use of G4FTFTunings in G4HadronicParametersMessenger,
   which created a circular dependency between G4hadronic_util and G4had_string_diff.
-- G4FTFTunings : updated to use G4FTFTuningsMessenger instead of 
+- G4FTFTunings : updated to use G4FTFTuningsMessenger instead of
   G4HadronicParameterMessenger.
 
 ## 2022-07-28 Alberto Ribon (hadr-string-diff-V11-00-03)
@@ -117,10 +117,10 @@ Fixes made by Vladimir Uzhinsky to get isotropic distributions in
 annihilations at rest:
 - G4DiffractiveSplitableHadron : set proper parton index.
 - G4DiffractiveExcitation : in the CreateStrings method, take into account
-  that strings are created in G4FTFAnnihilation; by default, the method 
-  CreateStrings creates a string from a wounded nucleon/hadron, but this 
+  that strings are created in G4FTFAnnihilation; by default, the method
+  CreateStrings creates a string from a wounded nucleon/hadron, but this
   is not needed in the case of annihilation.
-- G4FTFAnnihilation : splitting of hadron is removed; fixed bugs in the 
+- G4FTFAnnihilation : splitting of hadron is removed; fixed bugs in the
   calculations of kinematical properties; set quark momenta at string ends
   to properly account for string order on rapidity.
 

@@ -142,8 +142,10 @@ G4VPhysicalVolume* ExGflash2DetectorConstruction::Construct()
                                     pbWO4,  // its material
                                     "CrystalLog");  // its name
 
-  for (G4int i = 0; i < nbOfCrystals; i++) {
-    for (G4int j = 0; j < nbOfCrystals; j++) {
+  for (G4int i = 0; i < nbOfCrystals; i++)
+  {
+    for (G4int j = 0; j < nbOfCrystals; j++)
+    {
       G4int n = i * 10 + j;
       G4ThreeVector crystalPos((i * crystalWidth) - 135, (j * crystalWidth) - 135, 0);
       fCrystalPhys[n] = new G4PVPlacement(nullptr,  // no rotation

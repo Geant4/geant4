@@ -31,12 +31,35 @@
 #include "G4GeometryWorkspace.hh"
 
 #include "G4AutoLock.hh"
+#include "G4GeomTaskHelper.hh"
 #include "G4PhysicalVolumeStore.hh"
 
 namespace
 {
 G4Mutex mutex_init = G4MUTEX_INITIALIZER;
 G4GeometryWorkspace::pool_type thePool;
+
+G4bool CreateTaskGeometryWorkspace()
+{
+  auto* geometryPool = G4GeometryWorkspace::GetPool();
+  if (geometryPool->GetWorkspace() == nullptr)
+  {
+    geometryPool->CreateAndUseWorkspace();
+    return true;
+  }
+  return false;
+}
+
+void CleanupTaskGeometryWorkspace()
+{
+  G4GeometryWorkspace::GetPool()->CleanUpAndDestroyAllWorkspaces();
+}
+
+const G4bool registeredGeometryWorkspaceCallbacks = [] {
+  G4GeomTaskHelper::RegisterWorkspaceCallbacks(0, CreateTaskGeometryWorkspace,
+                                               CleanupTaskGeometryWorkspace);
+  return true;
+}();
 }  // namespace
 
 // ----------------------------------------------------------------------
@@ -51,6 +74,8 @@ G4GeometryWorkspace::pool_type* G4GeometryWorkspace::GetPool()
 G4GeometryWorkspace::G4GeometryWorkspace()
 {
   fpLogicalVolumeSIM = &const_cast<G4LVManager&>(G4LogicalVolume::GetSubInstanceManager());
+  fpLogicalVolumeMutableSIM =
+    &const_cast<G4LVMutableManager&>(G4LogicalVolume::GetMutableSubInstanceManager());
   fpPhysicalVolumeSIM = &const_cast<G4PVManager&>(G4VPhysicalVolume::GetSubInstanceManager());
   fpReplicaSIM = &const_cast<G4PVRManager&>(G4PVReplica::GetSubInstanceManager());
   fpRegionSIM = &const_cast<G4RegionManager&>(G4Region::GetSubInstanceManager());
@@ -61,6 +86,7 @@ G4GeometryWorkspace::G4GeometryWorkspace()
   InitialiseWorkspace();
 
   fLogicalVolumeOffset = fpLogicalVolumeSIM->GetOffset();
+  fLogicalVolumeMutableOffset = fpLogicalVolumeMutableSIM->GetOffset();
 
   fPhysicalVolumeOffset = fpPhysicalVolumeSIM->GetOffset();
 
@@ -77,6 +103,7 @@ void G4GeometryWorkspace::UseWorkspace()
   // for this thread
   //
   fpLogicalVolumeSIM->UseWorkArea(fLogicalVolumeOffset);
+  fpLogicalVolumeMutableSIM->UseWorkArea(fLogicalVolumeMutableOffset);
   fpPhysicalVolumeSIM->UseWorkArea(fPhysicalVolumeOffset);
 
   fpReplicaSIM->UseWorkArea(fReplicaOffset);
@@ -93,6 +120,7 @@ void G4GeometryWorkspace::UseWorkspace()
 void G4GeometryWorkspace::ReleaseWorkspace()
 {
   fpLogicalVolumeSIM->UseWorkArea(nullptr);
+  fpLogicalVolumeMutableSIM->UseWorkArea(nullptr);
   fpPhysicalVolumeSIM->UseWorkArea(nullptr);
 
   fpReplicaSIM->UseWorkArea(nullptr);
@@ -123,10 +151,15 @@ void G4GeometryWorkspace::InitialisePhysicalVolumes()
       g4PVReplica->InitialiseWorker(g4PVReplica);
       logicalVol->InitialiseWorker(logicalVol, solid, nullptr);
 
-      // If the replica's solid (in LV) is changed during navigation,
-      // it must be thread-private
-      //
-      CloneReplicaSolid(g4PVReplica);
+      // If the daughter LV's solid is changed during navigation (true only
+      // for parameterised/division-type placements — see
+      // G4LogicalVolume::MarkMaterialMutable()), it must be thread-private.
+      // A plain replica's LV keeps its solid shared (identical on every
+      // thread), so cloning it here would just leak the clone.
+      if (logicalVol->IsMaterialMutable())
+      {
+        CloneReplicaSolid(g4PVReplica);
+      }
     }
   }
 }
@@ -172,6 +205,7 @@ void G4GeometryWorkspace::InitialiseWorkspace()
   // Do *NOT* instantiate sub-instance for this thread, just copy the contents!
   //
   fpLogicalVolumeSIM->SlaveCopySubInstanceArray();
+  fpLogicalVolumeMutableSIM->SlaveCopySubInstanceArray();
   fpPhysicalVolumeSIM->SlaveCopySubInstanceArray();
   fpReplicaSIM->SlaveCopySubInstanceArray();
   fpRegionSIM->SlaveInitializeSubInstance();
@@ -200,6 +234,7 @@ void G4GeometryWorkspace::DestroyWorkspace()
   //
   G4AutoLock aLock(&mutex_init);
   fpLogicalVolumeSIM->FreeSlave();
+  fpLogicalVolumeMutableSIM->FreeSlave();
   fpPhysicalVolumeSIM->FreeSlave();
   fpReplicaSIM->FreeSlave();
   fpRegionSIM->FreeSlave();

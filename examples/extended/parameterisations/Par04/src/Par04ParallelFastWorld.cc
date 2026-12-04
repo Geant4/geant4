@@ -123,10 +123,12 @@ void Par04ParallelFastWorld::Construct()
   auto solidSlice =
     new G4Tubs("Slice", detectorInnerRadius, detectorOuterRadius, rowThickness / 2, 0, cellPhi);
   auto logicSlice = new G4LogicalVolume(solidSlice, dummy, "Slice");
-  if (fNbOfSlices > 1) {
+  if (fNbOfSlices > 1)
+  {
     new G4PVReplica("Slice", logicSlice, logicRow, kPhi, fNbOfSlices, cellPhi, -cellPhi);
   }
-  else {
+  else
+  {
     new G4PVPlacement(0, G4ThreeVector(), logicSlice, "Slice", logicRow, false, 0);
   }
 
@@ -134,14 +136,16 @@ void Par04ParallelFastWorld::Construct()
   G4VisAttributes attribs;
   attribs.SetColour(G4Colour(0, 1, 0, 0.1));
   attribs.SetForceSolid(true);
-  if (fNbOfLayers > 1) {
+  if (fNbOfLayers > 1)
+  {
     auto solidCell = new G4Tubs("Cell", detectorInnerRadius, detectorInnerRadius + fLayerThickness,
                                 rowThickness / 2, 0, cellPhi);
     fLogicalCell.push_back(new G4LogicalVolume(solidCell, dummy, "Cell_0"));
     new G4PVReplica("Cell", fLogicalCell.back(), logicSlice, kRho, fNbOfLayers, fLayerThickness,
                     detectorInnerRadius);
   }
-  else {
+  else
+  {
     auto solidCell = new G4Tubs("Cell", detectorInnerRadius, detectorInnerRadius + fLayerThickness,
                                 rowThickness / 2, 0, cellPhi);
     fLogicalCell.push_back(new G4LogicalVolume(solidCell, dummy, "Cell"));

@@ -39,8 +39,8 @@
 // Author: Christian Velten (2025)
 //
 
-#ifndef ChemistryTrackingManager_hh
-#define ChemistryTrackingManager_hh 1
+#ifndef CHEMISTRYTRACKINGMANAGER_HH
+#define CHEMISTRYTRACKINGMANAGER_HH
 
 #include "G4ITTrackingInteractivity.hh"
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -75,7 +75,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
   // beam width
   //
-  if (fRBeam > 0.) {
+  if (fRBeam > 0.)
+  {
     G4double beam = fRBeam * (fDetector->GetWallRadius());
     G4double r = beam * std::sqrt(G4UniformRand());
     G4double theta = twopi * G4UniformRand();

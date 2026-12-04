@@ -24,35 +24,33 @@
 // ********************************************************************
 //
 // This example is provided by the Geant4-DNA collaboration
-// Any report or published results obtained using the Geant4-DNA software 
+// Any report or published results obtained using the Geant4-DNA software
 // shall cite the following Geant4-DNA collaboration publication:
 // Med. Phys. 37 (2010) 4692-4708
 // The Geant4-DNA web site is available at http://geant4-dna.org
-// 
+//
 // If you use this example, please cite the following publication:
 // Rad. Prot. Dos. 133 (2009) 2-11
 
-#ifndef SteppingAction_h
-#define SteppingAction_h 1
+#ifndef STEPPINGACTION_H
+#define STEPPINGACTION_H
+
+#include "DetectorConstruction.hh"
+#include "RunAction.hh"
 
 #include "G4UserSteppingAction.hh"
-
-#include "RunAction.hh"
-#include "DetectorConstruction.hh"
 
 class SteppingAction : public G4UserSteppingAction
 {
   public:
-    explicit SteppingAction(RunAction* ,const DetectorConstruction*);
+    explicit SteppingAction(RunAction*, const DetectorConstruction*);
     ~SteppingAction() override;
-  
-    void UserSteppingAction(const G4Step*)override;
-  
+
+    void UserSteppingAction(const G4Step*) override;
+
   private:
-    RunAction*             fRun;
-    const DetectorConstruction*  fDetector;
-    const CellParameterisation * fMyCellParameterisation;  
+    RunAction* fRun;
+    const DetectorConstruction* fDetector;
+    const CellParameterisation* fMyCellParameterisation;
 };
 #endif
-
-

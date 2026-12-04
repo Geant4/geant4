@@ -34,8 +34,8 @@
 // Date  : 2006-02-28
 //
 // --------------------------------------------------------------
-#ifndef DetectorConstruction_H
-#define DetectorConstruction_H 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"

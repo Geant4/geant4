@@ -29,39 +29,32 @@
 
 // Author: Patricia Mendez  (patricia.mendez@cern.ch)
 
+#ifndef FCALTBEVENTACTIONMESSENGER_H
+#define FCALTBEVENTACTIONMESSENGER_H
 
-#ifndef FCALTBEventActionMessenger_h
-#define FCALTBEventActionMessenger_h 1
-
-
-
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class FCALTBEventAction;
 class G4UIcmdWithAString;
 class G4UIcmdWithAnInteger;
 
-
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class FCALTBEventActionMessenger: public G4UImessenger
+class FCALTBEventActionMessenger : public G4UImessenger
 {
   public:
     FCALTBEventActionMessenger(FCALTBEventAction*);
-   ~FCALTBEventActionMessenger();
-    
+    ~FCALTBEventActionMessenger();
+
     void SetNewValue(G4UIcommand*, G4String);
-    
+
   private:
-    FCALTBEventAction* eventAction;   
+    FCALTBEventAction* eventAction;
     G4UIcmdWithAString* DrawCmd;
-    G4UIcmdWithAnInteger* PrintCmd;    
+    G4UIcmdWithAnInteger* PrintCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-
-

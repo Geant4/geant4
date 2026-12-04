@@ -52,7 +52,8 @@ ElectronRun::~ElectronRun()
   // Important to clean up the map
   std::map<G4int, G4THitsMap<G4double>*>::iterator iter = fMap.begin();
 
-  while (iter != fMap.end()) {
+  while (iter != fMap.end())
+  {
     delete iter->second;
     iter++;
   }
@@ -70,7 +71,8 @@ void ElectronRun::RecordEvent(const G4Event* anEvent)
   // Update our private fMap
   std::map<G4int, G4THitsMap<G4double>*>::iterator iter = fMap.begin();
 
-  while (iter != fMap.end()) {
+  while (iter != fMap.end())
+  {
     G4int id = iter->first;
 
     // Get the hit collection corresponding to "id"
@@ -108,8 +110,10 @@ void ElectronRun::DumpData(G4String& outputFileSpec) const
   G4int i(0), j(0);
 
   // Initialise current to 0 in all bins
-  for (i = 0; i < nThetaBins; i++) {
-    for (j = 0; j < nEnergyBins; j++) {
+  for (i = 0; i < nThetaBins; i++)
+  {
+    for (j = 0; j < nEnergyBins; j++)
+    {
       output[i].push_back(0);
     }
   }
@@ -119,14 +123,16 @@ void ElectronRun::DumpData(G4String& outputFileSpec) const
   // Fill the output map
   std::map<G4int, G4THitsMap<G4double>*>::const_iterator iter = fMap.begin();
 
-  while (iter != fMap.end()) {
+  while (iter != fMap.end())
+  {
     G4THitsMap<G4double>* hitMap = iter->second;
 
     title.push_back(hitMap->GetName());
 
     std::map<G4int, G4double*>* myMap = hitMap->GetMap();
 
-    for (j = 0; j < nThetaBins; j++) {
+    for (j = 0; j < nThetaBins; j++)
+    {
       G4double* current = (*myMap)[j];
       if (0 != current) output[j][i] = (*current);
     }
@@ -150,7 +156,8 @@ void ElectronRun::Print(const std::vector<G4String>& title,
   // Print title vector
   std::vector<G4String>::const_iterator titleIter = title.begin();
 
-  while (titleIter != title.end()) {
+  while (titleIter != title.end())
+  {
     G4cout << std::setw(8) << *titleIter << " ";
     titleIter++;
   }
@@ -160,7 +167,8 @@ void ElectronRun::Print(const std::vector<G4String>& title,
   // Print current data
   std::map<G4int, std::vector<G4double>>::const_iterator iter = myMap.begin();
 
-  while (iter != myMap.end()) {
+  while (iter != myMap.end())
+  {
     G4cout << std::setw(8) << std::setprecision(3) << iter->first << " ";
 
     std::vector<G4double>::const_iterator energyBinIter = iter->second.begin();
@@ -176,7 +184,8 @@ void ElectronRun::Print(const std::vector<G4String>& title,
     G4double areaCorrection = 233. * 233. / ((ringNum + 1) * (ringNum + 1) - ringNum * ringNum);
     G4int counter = 0;
 
-    while (energyBinIter != iter->second.end()) {
+    while (energyBinIter != iter->second.end())
+    {
       G4double value = *energyBinIter;
       if (counter < 2) value = value * areaCorrection;
       G4cout << std::setw(10) << std::setprecision(5) << value * mm * mm << " ";

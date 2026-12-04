@@ -26,10 +26,12 @@
 /// \file RunAction.hh
 /// \brief Definition of the B5::RunAction class
 
-#ifndef B5RunAction_h
-#define B5RunAction_h 1
+#ifndef B5RUNACTION_H
+#define B5RUNACTION_H
 
 #include "G4UserRunAction.hh"
+
+#include <vector>
 
 class G4Run;
 
@@ -51,6 +53,9 @@ class RunAction : public G4UserRunAction
 
   private:
     EventAction* fEventAction = nullptr;
+    // Master ntuple booking needs vector columns with the same schema.
+    std::vector<G4double> fEmCalEdep;
+    std::vector<G4double> fHadCalEdep;
 };
 
 }  // namespace B5

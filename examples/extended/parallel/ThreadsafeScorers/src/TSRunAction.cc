@@ -69,7 +69,8 @@ void TSRunAction::BeginOfRunAction(const G4Run* aRun)
 
 void TSRunAction::EndOfRunAction(const G4Run* aRun)
 {
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     G4cout << " ###### EndOfTSRunAction ###### " << G4endl;
 
     aRun->GetNumberOfEvent();
@@ -114,7 +115,8 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
       auto psecond = (*stat);
       fsecond /= unit1;
       psecond /= unit2;
-      if (fout) {
+      if (fout)
+      {
         fout << first << "     " << fsecond << G4endl;
         conv->ShowResult(fout);
       }
@@ -126,8 +128,10 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
     };
     //----------------------------------------------------------------------//
 
-    for (unsigned i = 0; i < primScorerNames.size(); ++i) {
-      for (unsigned j = 0; j < fnames.size(); ++j) {
+    for (unsigned i = 0; i < primScorerNames.size(); ++i)
+    {
+      for (unsigned j = 0; j < fnames.size(); ++j)
+      {
         fname = fnames.at(j) + "_" + primScorerNames.at(i) + ".out";
         fileout.open(fname);
         G4cout << separator.str() << G4endl;
@@ -135,15 +139,18 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
         G4cout << separator.str() << G4endl;
 
         G4bool valid = true;
-        if (j == 0) {
+        if (j == 0)
+        {
           G4THitsMap<G4double>* hitmap = tsRun->GetHitsMap(fName + "/" + primScorerNames.at(i));
           G4StatContainer<G4StatAnalysis>* statmap =
             tsRun->GetStatMap(fName + "/" + primScorerNames.at(i));
           G4StatContainer<G4ConvergenceTester>* convmap =
             tsRun->GetConvMap(fName + "/" + primScorerNames.at(i));
 
-          if (hitmap && hitmap->size() != 0) {
-            for (auto itr = hitmap->begin(); itr != hitmap->end(); itr++) {
+          if (hitmap && hitmap->size() != 0)
+          {
+            for (auto itr = hitmap->begin(); itr != hitmap->end(); itr++)
+            {
               if (!hitmap->GetObject(itr)) continue;
               IDs.insert(itr->first);
               std::get<0>(fTypeCompare[primScorerNames.at(i)][itr->first]) =
@@ -151,15 +158,18 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
               print(fileout, itr->first, *itr->second, units.at(i), units.at(i + 1), unitstr.at(i));
             }
           }
-          else {
+          else
+          {
             valid = false;
           }
 
-          if (statmap && statmap->size() != 0 && convmap && convmap->size() != 0) {
+          if (statmap && statmap->size() != 0 && convmap && convmap->size() != 0)
+          {
             auto stat_fname = "stat_" + fname;
             std::ofstream statout;
             statout.open(stat_fname);
-            for (auto itr = statmap->begin(); itr != statmap->end(); itr++) {
+            for (auto itr = statmap->begin(); itr != statmap->end(); itr++)
+            {
               G4int _f = statmap->GetIndex(itr);
               G4StatAnalysis* _s = statmap->GetObject(itr);
               G4ConvergenceTester* _c = convmap->GetObject(_f);
@@ -167,7 +177,8 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
             }
             statout.close();
           }
-          else {
+          else
+          {
             std::stringstream ss;
             ss << " StatMap/ConvMap is either not "
                << "created or the StatMap/ConvMap was empty";
@@ -178,7 +189,8 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
                         G4String(primScorerNames.at(i) + ss.str()).c_str());
           }
 
-          if (!valid) {
+          if (!valid)
+          {
             G4Exception("TSRunAction", "000", JustWarning,
                         G4String(primScorerNames.at(i)
                                  + " HitsMap is either not "
@@ -186,22 +198,27 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
                           .c_str());
           }
         }
-        else {
+        else
+        {
           G4TAtomicHitsMap<G4double>* hitmap =
             tsRun->GetAtomicHitsMap(fName + "/" + primScorerNames.at(i));
-          if (hitmap && hitmap->size() != 0) {
-            for (auto itr = hitmap->begin(); itr != hitmap->end(); itr++) {
+          if (hitmap && hitmap->size() != 0)
+          {
+            for (auto itr = hitmap->begin(); itr != hitmap->end(); itr++)
+            {
               IDs.insert(itr->first);
               std::get<1>(fTypeCompare[primScorerNames.at(i)][itr->first]) =
                 *itr->second / units.at(i);
               print(fileout, itr->first, *itr->second, units.at(i), units.at(i + 1), unitstr.at(i));
             }
           }
-          else {
+          else
+          {
             valid = false;
           }
 
-          if (!valid) {
+          if (!valid)
+          {
             G4Exception("TSRunAction", "001", JustWarning,
                         G4String(primScorerNames.at(i)
                                  + " HitsMap is either not "
@@ -216,8 +233,10 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
       }
       // add the mutex data
       TSRun::MutexHitsMap_t* hitmap = tsRun->GetMutexHitsMap(fName + "/" + primScorerNames.at(i));
-      if (hitmap && hitmap->size() != 0) {
-        for (auto itr = hitmap->begin(); itr != hitmap->end(); itr++) {
+      if (hitmap && hitmap->size() != 0)
+      {
+        for (auto itr = hitmap->begin(); itr != hitmap->end(); itr++)
+        {
           IDs.insert(itr->first);
           std::get<2>(fTypeCompare[primScorerNames.at(i)][itr->first]) = itr->second / units.at(i);
         }
@@ -299,7 +318,8 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
 
       std::stringstream streamout;
       streamout << "\n\nType = " << id << "\n" << G4endl;
-      if (tp) {
+      if (tp)
+      {
         // create a task group (nested inside the 'report_type_comparison' task)
         G4TaskGroup<std::string> tg(join_output, tp);
         // create the tasks in the task-group
@@ -310,7 +330,8 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
         // tasks have been completed
         streamout << tg.join();
       }
-      else {
+      else
+      {
         // if there isn't a tasking thread-pool then we make traditional
         // function call on this thread
         for (auto titr = comp.begin(); titr != comp.end(); ++titr)
@@ -321,7 +342,8 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
     };
 
     G4String tasking_result = "";
-    if (tp) {
+    if (tp)
+    {
       G4cout << "\n\nGenerating diff output via tasking... ";
       // create a task group to
       G4TaskGroup<std::string> tg(join_output, tp);
@@ -333,7 +355,8 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
 
     // if thread-pool was available, lets validate that tasking did what was
     // expected
-    if (tp) {
+    if (tp)
+    {
       // generate the output serially
       G4String serial_result = "";
       for (auto itr = fTypeCompare.begin(); itr != fTypeCompare.end(); ++itr)
@@ -343,7 +366,8 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
       fileout << tasking_result;
 
       // compare the strings -- should be the same
-      if (serial_result != tasking_result) {
+      if (serial_result != tasking_result)
+      {
         G4Exception("TSRunAction", "003", JustWarning,
                     "Output written via tasking did not match output written "
                     "serially. Appending serial result to output file");
@@ -351,7 +375,8 @@ void TSRunAction::EndOfRunAction(const G4Run* aRun)
         fileout << serial_result;
       }
     }
-    else {
+    else
+    {
       // if thread-pool was not available, then just write serially
       for (auto itr = fTypeCompare.begin(); itr != fTypeCompare.end(); ++itr)
         fileout << report_type_comparison(itr->first, itr->second);

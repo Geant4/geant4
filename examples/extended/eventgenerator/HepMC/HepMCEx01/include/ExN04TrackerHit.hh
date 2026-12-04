@@ -26,8 +26,8 @@
 /// \file ExN04TrackerHit.hh
 /// \brief Definition of the ExN04TrackerHit class
 
-#ifndef ExN04TrackerHit_h
-#define ExN04TrackerHit_h 1
+#ifndef EXN04TRACKERHIT_H
+#define EXN04TRACKERHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"

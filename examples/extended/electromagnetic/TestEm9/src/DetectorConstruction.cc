@@ -150,7 +150,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
   if (G4NistManager::Instance()->GetVerbose() > 0)
     G4cout << *(G4Material::GetMaterialTable()) << G4endl;
 
-  if (fVertexRegion) {
+  if (fVertexRegion)
+  {
     delete fVertexRegion;
     delete fMuonRegion;
   }
@@ -209,9 +210,11 @@ G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
   G4int k = 0;
   G4int i, j;
 
-  for (i = 0; i < 5; i++) {
+  for (i = 0; i < 5; i++)
+  {
     x = x0;
-    for (j = 0; j < 5; j++) {
+    for (j = 0; j < 5; j++)
+    {
       new G4PVPlacement(0, G4ThreeVector(x, y, 0.), "Ecal", fLogicCal, physE, false, k);
       k++;
       x += fEcalWidth + gap;
@@ -265,8 +268,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
   //          << " npads= " << npads << G4endl;
   //  insure beam to hit a middle of central pad
   npads = (npads / 2) * 2 + 1;
-  x0 = -0.5 * (fPadWidth + vertWidth);
-  G4double x1 = 0.5 * vertWidth + gap;
+  x0 = -0.5 * (npads - 1) * fPadWidth;
+  G4double x1 = 0.5 * npads * fPadWidth + gap;
   G4double z = -(fVertexLength + fAbsLength);
 
   G4Box* solidVD = new G4Box("VertDet", x1, fEcalWidth * 0.5 + gap, fPadLength * 0.5);
@@ -276,14 +279,16 @@ G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
   G4Box* solidV = new G4Box("Vert", fPadWidth * 0.5, fEcalWidth * 0.5, fPadLength * 0.5);
   G4LogicalVolume* logicV = new G4LogicalVolume(solidV, fVertMaterial, "Vert");
 
-  for (i = 0; i < 3; i++) {
+  for (i = 0; i < 3; i++)
+  {
     new G4PVPlacement(0, G4ThreeVector(0., 0., z), "VertDet", logicVD, physVV, false, i);
     z += fVertexLength;
   }
   x = x0;
 
-  for (j = 0; j < npads; j++) {
-    new G4PVPlacement(0, G4ThreeVector(x, 0., 0.), logicV, "Vert", logicVD, false, k);
+  for (j = 0; j < npads; j++)
+  {
+    new G4PVPlacement(0, G4ThreeVector(x, 0., 0.), logicV, "Vert", logicVD, false, j);
     x += fPadWidth;
   }
 
@@ -333,9 +338,11 @@ void DetectorConstruction::SetEcalMaterial(const G4String& mat)
 {
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(mat);
-  if (pttoMaterial && pttoMaterial != fCalMaterial) {
+  if (pttoMaterial && pttoMaterial != fCalMaterial)
+  {
     fCalMaterial = pttoMaterial;
-    if (fLogicCal) {
+    if (fLogicCal)
+    {
       fLogicCal->SetMaterial(fCalMaterial);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
@@ -348,9 +355,11 @@ void DetectorConstruction::SetAbsMaterial(const G4String& mat)
 {
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(mat);
-  if (pttoMaterial && pttoMaterial != fAbsMaterial) {
+  if (pttoMaterial && pttoMaterial != fAbsMaterial)
+  {
     fAbsMaterial = pttoMaterial;
-    if (fLogicA1) {
+    if (fLogicA1)
+    {
       fLogicA1->SetMaterial(fAbsMaterial);
       fLogicA2->SetMaterial(fAbsMaterial);
       fLogicA3->SetMaterial(fAbsMaterial);
@@ -372,7 +381,8 @@ void DetectorConstruction::UpdateGeometry()
 
 void DetectorConstruction::SetEcalLength(G4double val)
 {
-  if (val > 0.0) {
+  if (val > 0.0)
+  {
     fEcalLength = val;
     G4RunManager::GetRunManager()->GeometryHasBeenModified();
   }
@@ -382,7 +392,8 @@ void DetectorConstruction::SetEcalLength(G4double val)
 
 void DetectorConstruction::SetEcalWidth(G4double val)
 {
-  if (val > 0.0) {
+  if (val > 0.0)
+  {
     fEcalWidth = val;
     G4RunManager::GetRunManager()->GeometryHasBeenModified();
   }
@@ -392,7 +403,8 @@ void DetectorConstruction::SetEcalWidth(G4double val)
 
 void DetectorConstruction::SetVertexLength(G4double val)
 {
-  if (val > 0.0) {
+  if (val > 0.0)
+  {
     fVertexLength = val;
     G4RunManager::GetRunManager()->GeometryHasBeenModified();
   }
@@ -402,7 +414,8 @@ void DetectorConstruction::SetVertexLength(G4double val)
 
 void DetectorConstruction::SetPadLength(G4double val)
 {
-  if (val > 0.0) {
+  if (val > 0.0)
+  {
     fPadLength = val;
     G4RunManager::GetRunManager()->GeometryHasBeenModified();
   }
@@ -412,7 +425,8 @@ void DetectorConstruction::SetPadLength(G4double val)
 
 void DetectorConstruction::SetPadWidth(G4double val)
 {
-  if (val > 0.0) {
+  if (val > 0.0)
+  {
     fPadWidth = val;
     G4RunManager::GetRunManager()->GeometryHasBeenModified();
   }
@@ -422,7 +436,8 @@ void DetectorConstruction::SetPadWidth(G4double val)
 
 void DetectorConstruction::SetAbsLength(G4double val)
 {
-  if (val > 0.0) {
+  if (val > 0.0)
+  {
     fAbsLength = val;
     G4RunManager::GetRunManager()->GeometryHasBeenModified();
   }

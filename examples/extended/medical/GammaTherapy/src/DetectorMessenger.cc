@@ -169,59 +169,73 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fAbsMaterCmd) {
+  if (command == fAbsMaterCmd)
+  {
     fDetector->SetTarget1Material(newValue);
   }
 
-  if (command == fWorldMaterCmd) {
+  if (command == fWorldMaterCmd)
+  {
     fDetector->SetTarget2Material(newValue);
   }
 
-  if (command == fAbsThickCmd) {
+  if (command == fAbsThickCmd)
+  {
     fDetector->SetMylarZ(fAbsThickCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAbsGapCmd) {
+  if (command == fAbsGapCmd)
+  {
     fDetector->SetGap(fAbsGapCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAbsSizYZCmd) {
+  if (command == fAbsSizYZCmd)
+  {
     fDetector->SetTarget1Z(fAbsSizYZCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fWorldXCmd) {
+  if (command == fWorldXCmd)
+  {
     fDetector->SetTarget2Z(fWorldXCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fXMagFieldCmd) {
+  if (command == fXMagFieldCmd)
+  {
     fDetector->SetCheckShiftZ(fXMagFieldCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fYMagFieldCmd) {
+  if (command == fYMagFieldCmd)
+  {
     G4double x = fYMagFieldCmd->GetNewDoubleValue(newValue);
     fDetector->SetAbsorberZ(x);
   }
 
-  if (command == fZMagFieldCmd) {
+  if (command == fZMagFieldCmd)
+  {
     fDetector->SetAbsorberShiftZ(fZMagFieldCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fNumOfAbsCmd) {
+  if (command == fNumOfAbsCmd)
+  {
     fDetector->SetNumberDivR(fNumOfAbsCmd->GetNewIntValue(newValue));
   }
 
-  if (command == fNumOfEvt) {
+  if (command == fNumOfEvt)
+  {
     fDetector->SetNumberDivZ(fNumOfEvt->GetNewIntValue(newValue));
   }
 
-  if (command == fIntCmd) {
+  if (command == fIntCmd)
+  {
     fDetector->SetNumberDivE(fIntCmd->GetNewIntValue(newValue));
   }
-  if (command == fDeltaECmd) {
+  if (command == fDeltaECmd)
+  {
     fDetector->SetMaxEnergy(fDeltaECmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fVerbCmd) {
+  if (command == fVerbCmd)
+  {
     G4int ver = fVerbCmd->GetNewIntValue(newValue);
     fDetector->SetVerbose(ver);
   }

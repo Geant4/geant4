@@ -32,9 +32,9 @@
 #include "G4AnalysisUtilities.hh"
 #include "G4Hdf5HnRFileManager.hh"
 
-#include "toolx/hdf5/group_exists"
-#include "toolx/hdf5/h2file"
-#include "toolx/zlib"
+#include "toolx/hdf5/group_exists.hh"
+#include "toolx/hdf5/h2file.hh"
+#include "toolx/zlib.hh"
 
 using namespace G4Analysis;
 using namespace tools;

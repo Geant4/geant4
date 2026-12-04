@@ -987,6 +987,56 @@ LUPI_HOST_DEVICE void IncoherentPhotoAtomicScattering::serialize( LUPI::DataBuff
     DATA_MEMBER_VECTOR_DOUBLE( m_a, a_buffer, a_mode );
 }
 
+/*
+======================================================================================================
+========== IncoherentPhotoAtomicScatteringElectron                                          ==========
+======================================================================================================
+*/
+
+/*! \class IncoherentPhotoAtomicScatteringElectron
+ * Represents the distribution for the outgoing electron produced by incoherent photo-atomic scattering.
+ */
+
+/* *********************************************************************************************************//**
+ * Plain constructor.
+ ***********************************************************************************************************/
+
+LUPI_HOST_DEVICE IncoherentPhotoAtomicScatteringElectron::IncoherentPhotoAtomicScatteringElectron( ) {
+
+}
+
+/* *********************************************************************************************************//**
+ * Constructor.
+ *
+ * @param a_setupInfo                           [in]    Used internally when constructing a Protare to pass information to other constructors.
+ ***********************************************************************************************************/
+
+LUPI_HOST IncoherentPhotoAtomicScatteringElectron::IncoherentPhotoAtomicScatteringElectron( SetupInfo &a_setupInfo ) :
+        Distribution( Type::incoherentPhotoAtomicScatteringElectron, GIDI::Frame::lab, a_setupInfo ) {
+
+}
+
+/* *********************************************************************************************************//**
+ * Destructor.
+ ***********************************************************************************************************/
+
+LUPI_HOST_DEVICE IncoherentPhotoAtomicScatteringElectron::~IncoherentPhotoAtomicScatteringElectron( ) {
+
+}
+
+/* *********************************************************************************************************//**
+ * This method serializes *this* for broadcasting as needed for MPI and GPUs. The method can count the number of required
+ * bytes, pack *this* or unpack *this* depending on *a_mode*.
+ *
+ * @param a_buffer              [in]    The buffer to read or write data to depending on *a_mode*.
+ * @param a_mode                [in]    Specifies the action of this method.
+ ***********************************************************************************************************/
+
+LUPI_HOST_DEVICE void IncoherentPhotoAtomicScatteringElectron::serialize( LUPI::DataBuffer &a_buffer, LUPI::DataBuffer::Mode a_mode ) {
+
+    Distribution::serialize( a_buffer, a_mode );
+}
+
 /*! \class IncoherentBoundToFreePhotoAtomicScattering
  * This class represents the distribution for an outgoing photon via incoherent photo-atomic elastic scattering.
  */
@@ -1132,19 +1182,19 @@ LUPI_HOST_DEVICE void IncoherentBoundToFreePhotoAtomicScattering::serialize( LUP
 
 /*
 ======================================================================================================
-========== IncoherentPhotoAtomicScatteringElectron                                          ==========
+========== IncoherentBoundToFreePhotoAtomicScatteringElectron                               ==========
 ======================================================================================================
 */
 
-/*! \class IncoherentPhotoAtomicScatteringElectron
- * This class represents the distribution for the outgoing electron for incoherent photo-atomic scattering.
+/*! \class IncoherentBoundToFreePhotoAtomicScatteringElectron
+ * Represents the distribution for the outgoing electron produced by incoherent Doppler-broadened photo-atomic scattering.
  */
 
 /* *********************************************************************************************************//**
  * Plain constructor.
  ***********************************************************************************************************/
 
-LUPI_HOST_DEVICE IncoherentPhotoAtomicScatteringElectron::IncoherentPhotoAtomicScatteringElectron( ) {
+LUPI_HOST_DEVICE IncoherentBoundToFreePhotoAtomicScatteringElectron::IncoherentBoundToFreePhotoAtomicScatteringElectron( ) {
 
 }
 
@@ -1154,8 +1204,12 @@ LUPI_HOST_DEVICE IncoherentPhotoAtomicScatteringElectron::IncoherentPhotoAtomicS
  * @param a_setupInfo                           [in]    Used internally when constructing a Protare to pass information to other constructors.
  ***********************************************************************************************************/
 
-LUPI_HOST IncoherentPhotoAtomicScatteringElectron::IncoherentPhotoAtomicScatteringElectron( SetupInfo &a_setupInfo ) :
-        Distribution( Type::incoherentPhotoAtomicScatteringElectron, GIDI::Frame::lab, a_setupInfo ) {
+LUPI_HOST IncoherentBoundToFreePhotoAtomicScatteringElectron::IncoherentBoundToFreePhotoAtomicScatteringElectron( SetupInfo &a_setupInfo ) :
+        Distribution( Type::incoherentBoundToFreePhotoAtomicScatteringElectron, GIDI::Frame::lab, a_setupInfo ),
+        m_bindingEnergy( 0.0 ) {
+
+        
+    m_bindingEnergy = -a_setupInfo.m_Q;
 
 }
 
@@ -1163,7 +1217,7 @@ LUPI_HOST IncoherentPhotoAtomicScatteringElectron::IncoherentPhotoAtomicScatteri
  * Destructor.
  ***********************************************************************************************************/
 
-LUPI_HOST_DEVICE IncoherentPhotoAtomicScatteringElectron::~IncoherentPhotoAtomicScatteringElectron( ) {
+LUPI_HOST_DEVICE IncoherentBoundToFreePhotoAtomicScatteringElectron::~IncoherentBoundToFreePhotoAtomicScatteringElectron( ) {
 
 }
 
@@ -1175,9 +1229,11 @@ LUPI_HOST_DEVICE IncoherentPhotoAtomicScatteringElectron::~IncoherentPhotoAtomic
  * @param a_mode                [in]    Specifies the action of this method.
  ***********************************************************************************************************/
 
-LUPI_HOST_DEVICE void IncoherentPhotoAtomicScatteringElectron::serialize( LUPI::DataBuffer &a_buffer, LUPI::DataBuffer::Mode a_mode ) {
+LUPI_HOST_DEVICE void IncoherentBoundToFreePhotoAtomicScatteringElectron::serialize( LUPI::DataBuffer &a_buffer, LUPI::DataBuffer::Mode a_mode ) {
 
     Distribution::serialize( a_buffer, a_mode );
+
+    DATA_MEMBER_DOUBLE( m_bindingEnergy, a_buffer, a_mode );
 }
 
 /*
@@ -1231,6 +1287,139 @@ LUPI_HOST_DEVICE void PairProductionGamma::serialize( LUPI::DataBuffer &a_buffer
     Distribution::serialize( a_buffer, a_mode );
 
     DATA_MEMBER_INT( m_firstSampled, a_buffer, a_mode );
+}
+
+/*
+======================================================================================================
+========== PairProductionElectron                                                           ==========
+======================================================================================================
+*/
+
+/*! \class PairProductionElectron
+ * This class represents the distribution for the outgoing electron and positron from pair production.
+ */
+
+/* *********************************************************************************************************//**
+ * Plain constructor.
+ ***********************************************************************************************************/
+
+LUPI_HOST_DEVICE PairProductionElectron::PairProductionElectron( ) {
+
+}
+
+/* *********************************************************************************************************//**
+ * Constructor.
+ *
+ * @param a_setupInfo                           [in]    Used internally when constructing a Protare to pass information to other constructors.
+ ***********************************************************************************************************/
+
+LUPI_HOST PairProductionElectron::PairProductionElectron( SetupInfo &a_setupInfo ) :
+        Distribution( Type::pairProductionElectron, GIDI::Frame::lab, a_setupInfo ),
+        m_Z( 0 ),
+        m_screeningRadius( 0.0 ) {
+        
+    std::string const targetID( a_setupInfo.m_protare.targetID( ).c_str( ) );
+    std::string elementSymbol = a_setupInfo.m_pops.chemicalElementSymbol( targetID );
+    if( elementSymbol.empty( ) ) {
+        for( std::size_t i1 = 0; i1 < targetID.size( ); ++i1 ) {
+            unsigned char c = static_cast<unsigned char>( targetID[i1] );
+            if( std::isalpha( c ) == 0 ) break;
+            elementSymbol += targetID[i1];
+        }
+    }
+    if( elementSymbol.empty( ) ) elementSymbol = targetID;
+
+    m_Z = PoPI::Z_FromChemicalElementSymbol( elementSymbol );
+
+    m_screeningRadius = a_setupInfo.m_GIDI_protare.thickTargetBremsstrahlung( ).screeningRadius( );
+
+    if( m_Z == 0 ) {
+        throw std::runtime_error( "PairProductionElectron: unable to determine Z for target '" + targetID +
+                        "' (chemical element symbol '" + elementSymbol + "')." );
+    }
+    if( m_screeningRadius <= 0.0 ) {
+        throw std::runtime_error( "PairProductionElectron: missing screeningRadius in applicationData (LLNL::thickTargetBremsstrahlung/thickTargetBremsstrahlungModel/screeningRadius) for target '" +
+                        targetID + "'." );
+    }
+
+}
+
+/* *********************************************************************************************************//**
+ * Destructor.
+ ***********************************************************************************************************/
+
+LUPI_HOST_DEVICE PairProductionElectron::~PairProductionElectron( ) {
+
+}
+
+/* *********************************************************************************************************//**
+ * This method serializes *this* for broadcasting as needed for MPI and GPUs. The method can count the number of required
+ * bytes, pack *this* or unpack *this* depending on *a_mode*.
+ *
+ * @param a_buffer              [in]    The buffer to read or write data to depending on *a_mode*.
+ * @param a_mode                [in]    Specifies the action of this method.
+ ***********************************************************************************************************/
+
+LUPI_HOST_DEVICE void PairProductionElectron::serialize( LUPI::DataBuffer &a_buffer, LUPI::DataBuffer::Mode a_mode ) {
+
+    Distribution::serialize( a_buffer, a_mode );
+
+    DATA_MEMBER_DOUBLE( m_screeningRadius, a_buffer, a_mode );
+    DATA_MEMBER_INT( m_Z, a_buffer, a_mode );
+}
+
+/*
+======================================================================================================
+========== PhotoelectricElectron                                                            ==========
+======================================================================================================
+*/
+
+/*! \class PhotoelectricElectron
+ * Represents the distribution for the outgoing electron produced by the photoelectric effect.
+ */
+
+/* *********************************************************************************************************//**
+ * Plain constructor.
+ ***********************************************************************************************************/
+
+LUPI_HOST_DEVICE PhotoelectricElectron::PhotoelectricElectron( ) {
+
+}
+
+/* *********************************************************************************************************//**
+ * Constructor.
+ *
+ * @param a_setupInfo                           [in]    Used internally when constructing a Protare to pass information to other constructors.
+ ***********************************************************************************************************/
+
+LUPI_HOST PhotoelectricElectron::PhotoelectricElectron( SetupInfo &a_setupInfo ) :
+        Distribution( Type::photoelectricElectron, GIDI::Frame::lab, a_setupInfo ),
+        m_bindingEnergy( 0.0 ) {
+
+    m_bindingEnergy = -a_setupInfo.m_Q;
+}
+
+/* *********************************************************************************************************//**
+ * Destructor.
+ ***********************************************************************************************************/
+
+LUPI_HOST_DEVICE PhotoelectricElectron::~PhotoelectricElectron( ) {
+
+}
+
+/* *********************************************************************************************************//**
+ * This method serializes *this* for broadcasting as needed for MPI and GPUs. The method can count the number of required
+ * bytes, pack *this* or unpack *this* depending on *a_mode*.
+ *
+ * @param a_buffer              [in]    The buffer to read or write data to depending on *a_mode*.
+ * @param a_mode                [in]    Specifies the action of this method.
+ ***********************************************************************************************************/
+
+LUPI_HOST_DEVICE void PhotoelectricElectron::serialize( LUPI::DataBuffer &a_buffer, LUPI::DataBuffer::Mode a_mode ) {
+
+    Distribution::serialize( a_buffer, a_mode );
+
+    DATA_MEMBER_DOUBLE( m_bindingEnergy, a_buffer, a_mode );
 }
 
 /*! \class CoherentElasticTNSL
@@ -1597,8 +1786,17 @@ LUPI_HOST_DEVICE Distributions::Distribution *deleteDistribution( Distributions:
     case Distributions::Type::incoherentPhotoAtomicScatteringElectron:
         delete static_cast<Distributions::IncoherentPhotoAtomicScatteringElectron *>( a_distribution );
         break;
+    case Distributions::Type::incoherentBoundToFreePhotoAtomicScatteringElectron:
+        delete static_cast<Distributions::IncoherentBoundToFreePhotoAtomicScatteringElectron *>( a_distribution );
+        break;
     case Distributions::Type::pairProductionGamma:
         delete static_cast<Distributions::PairProductionGamma *>( a_distribution );
+        break;
+    case Distributions::Type::pairProductionElectron:
+        delete static_cast<Distributions::PairProductionElectron *>( a_distribution );
+        break;
+    case Distributions::Type::photoelectricElectron:
+        delete static_cast<Distributions::PhotoelectricElectron *>( a_distribution );
         break;
     case Distributions::Type::coherentElasticTNSL:
         delete static_cast<Distributions::CoherentElasticTNSL *>( a_distribution );
@@ -1745,6 +1943,30 @@ LUPI_HOST_DEVICE Distributions::Distribution *serializeDistribution( LUPI::DataB
                  a_distribution = new Distributions::IncoherentPhotoAtomicScatteringElectron;
              }
              break;
+        case Distributions::Type::incoherentBoundToFreePhotoAtomicScatteringElectron :
+            if( a_buffer.m_placement != nullptr ) {
+                 a_distribution = new(a_buffer.m_placement) Distributions::IncoherentBoundToFreePhotoAtomicScatteringElectron;
+                 a_buffer.incrementPlacement( sizeof( Distributions::IncoherentBoundToFreePhotoAtomicScatteringElectron ) ); }
+             else {
+                 a_distribution = new Distributions::IncoherentBoundToFreePhotoAtomicScatteringElectron;
+             }
+             break;
+        case Distributions::Type::pairProductionElectron :
+            if( a_buffer.m_placement != nullptr ) {
+                 a_distribution = new(a_buffer.m_placement) Distributions::PairProductionElectron;
+                 a_buffer.incrementPlacement( sizeof( Distributions::PairProductionElectron ) ); }
+             else {
+                 a_distribution = new Distributions::PairProductionElectron;
+             }
+             break;
+        case Distributions::Type::photoelectricElectron :
+            if( a_buffer.m_placement != nullptr ) {
+                 a_distribution = new(a_buffer.m_placement) Distributions::PhotoelectricElectron;
+                 a_buffer.incrementPlacement( sizeof( Distributions::PhotoelectricElectron ) ); }
+             else {
+                 a_distribution = new Distributions::PhotoelectricElectron;
+             }
+             break;
         }
     }
 
@@ -1794,6 +2016,15 @@ LUPI_HOST_DEVICE Distributions::Distribution *serializeDistribution( LUPI::DataB
         case Distributions::Type::incoherentPhotoAtomicScatteringElectron :
              a_buffer.incrementPlacement( sizeof( Distributions::IncoherentPhotoAtomicScatteringElectron ) );
              break;
+        case Distributions::Type::incoherentBoundToFreePhotoAtomicScatteringElectron :
+             a_buffer.incrementPlacement( sizeof( Distributions::IncoherentBoundToFreePhotoAtomicScatteringElectron ) );
+             break;
+        case Distributions::Type::pairProductionElectron :
+             a_buffer.incrementPlacement( sizeof( Distributions::PairProductionElectron ) );
+             break;
+        case Distributions::Type::photoelectricElectron :
+             a_buffer.incrementPlacement( sizeof( Distributions::PhotoelectricElectron) );
+             break;
         }
     }
 
@@ -1841,6 +2072,15 @@ LUPI_HOST_DEVICE Distributions::Distribution *serializeDistribution( LUPI::DataB
          break;
     case Distributions::Type::incoherentPhotoAtomicScatteringElectron :
         static_cast<Distributions::IncoherentPhotoAtomicScatteringElectron *>( a_distribution )->serialize( a_buffer, a_mode );
+         break;
+    case Distributions::Type::incoherentBoundToFreePhotoAtomicScatteringElectron :
+        static_cast<Distributions::IncoherentBoundToFreePhotoAtomicScatteringElectron *>( a_distribution )->serialize( a_buffer, a_mode );
+         break;
+    case Distributions::Type::pairProductionElectron :
+        static_cast<Distributions::PairProductionElectron *>( a_distribution )->serialize( a_buffer, a_mode );
+         break;
+    case Distributions::Type::photoelectricElectron :
+        static_cast<Distributions::PhotoelectricElectron *>( a_distribution )->serialize( a_buffer, a_mode );
          break;
     }
 

@@ -40,16 +40,20 @@ void DicomROI::AddContour(DicomROIContour* cont)
   // check if it already exists a contour with same Z
   G4bool bOK = false;
   size_t ii;
-  for (ii = 0; ii < theContours.size(); ii++) {
-    if (cont->GetZ() == theContours[ii]->GetZ()) {
+  for (ii = 0; ii < theContours.size(); ii++)
+  {
+    if (cont->GetZ() == theContours[ii]->GetZ())
+    {
       bOK = true;
       break;
     }
   }
-  if (!bOK) {
+  if (!bOK)
+  {
     theContours.push_back(cont);
   }
-  else {
+  else
+  {
     theContours[ii]->AddPoints(cont->GetPoints());
     delete cont;
   }
@@ -61,7 +65,8 @@ void DicomROI::Print(std::ostream& out)
   out << "@@@@@ ROI: " << theNumber << " " << theName << G4endl;
 
   out << "@@@@ NUMBER OF ContourSequences " << theContours.size() << G4endl;
-  for (size_t ii = 0; ii < theContours.size(); ii++) {
+  for (size_t ii = 0; ii < theContours.size(); ii++)
+  {
     out << "@@@@ CONTOUR " << ii << G4endl;
     theContours[ii]->Print(out);
   }

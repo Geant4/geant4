@@ -37,7 +37,7 @@ class SoDrawStyle;
 class SoLightModel;
 class SoResetTransform;
 class SbColor;
- 
+
 #define SoStyleCache Geant4_SoStyleCache
 
 class SoStyleCache : public SoGroup {
@@ -46,12 +46,12 @@ public:
 protected:
   ~SoStyleCache();
 public:
-  SoMaterial* getMaterial(const SbColor&,float = 0); 
-  SoMaterial* getMaterial(float,float,float,float = 0); 
-  //SoDrawStyle* getLineStyle(SbLineStyle,float = 0); 
-  SoDrawStyle* getLineStyle(unsigned short = 0xFFFF,float = 0); 
-  SoLightModel* getLightModelPhong(); 
-  SoLightModel* getLightModelBaseColor(); 
+  SoMaterial* getMaterial(const SbColor&,float = 0);
+  SoMaterial* getMaterial(float,float,float,float = 0);
+  //SoDrawStyle* getLineStyle(SbLineStyle,float = 0);
+  SoDrawStyle* getLineStyle(unsigned short = 0xFFFF,float = 0);
+  SoLightModel* getLightModelPhong();
+  SoLightModel* getLightModelBaseColor();
   SoResetTransform* getResetTransform();
 private:
   SoGroup* fMaterials;

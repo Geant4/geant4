@@ -79,12 +79,15 @@ int main(int argc, char** argv)
 
 #ifdef G4MULTITHREADED
   G4MTRunManager* runManager = new G4MTRunManager;
-  if ((commandLine = parser->GetCommandIfActive("-mt"))) {
+  if ((commandLine = parser->GetCommandIfActive("-mt")))
+  {
     int nThreads = 2;
-    if (commandLine->GetOption() == "NMAX") {
+    if (commandLine->GetOption() == "NMAX")
+    {
       nThreads = G4Threading::G4GetNumberOfCores();
     }
-    else {
+    else
+    {
       nThreads = G4UIcommand::ConvertToInt(commandLine->GetOption());
     }
     G4cout << "===== PDB4DNA is started with " << runManager->GetNumberOfThreads()
@@ -115,7 +118,8 @@ int main(int argc, char** argv)
   G4UIExecutive* ui(0);
 
   // interactive mode : define UI session
-  if ((commandLine = parser->GetCommandIfActive("-gui"))) {
+  if ((commandLine = parser->GetCommandIfActive("-gui")))
+  {
     ui = new G4UIExecutive(argc, argv, commandLine->GetOption());
 
     if (parser->GetCommandIfActive("-novis") == 0)
@@ -140,24 +144,29 @@ int main(int argc, char** argv)
   // an external file:
   // ASCIITree ;  DAWNFILE ; HepRepFile ; VRML(1,2)FILE ; gMocrenFile ...
   {
-    if ((commandLine = parser->GetCommandIfActive("-vis"))) {
+    if ((commandLine = parser->GetCommandIfActive("-vis")))
+    {
       UImanager->ApplyCommand(G4String("/vis/open ") + commandLine->GetOption());
       UImanager->ApplyCommand("/control/execute vis.mac");
     }
   }
 
-  if ((commandLine = parser->GetCommandIfActive("-mac"))) {
+  if ((commandLine = parser->GetCommandIfActive("-mac")))
+  {
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + commandLine->GetOption());
   }
-  else {
+  else
+  {
     UImanager->ApplyCommand("/control/execute init.mac");
   }
 
-  if ((commandLine = parser->GetCommandIfActive("-gui"))) {
+  if ((commandLine = parser->GetCommandIfActive("-gui")))
+  {
 #ifdef G4UI_USE_QT
     G4UIQt* UIQt = static_cast<G4UIQt*>(UImanager->GetG4UIWindow());
-    if (UIQt) {
+    if (UIQt)
+    {
       UIQt->AddViewerTabFromFile("README", "README from " + G4String(argv[0]));
     }
 #endif
@@ -216,7 +225,8 @@ void Parse(int& argc, char** argv)
   ///////////
   // Kill application if wrong argument in command line
   //
-  if (parser->CheckIfNotHandledOptionsExists(argc, argv)) {
+  if (parser->CheckIfNotHandledOptionsExists(argc, argv))
+  {
     // if you are using ROOT, you should initialise your TApplication
     // before this condition
     abort();

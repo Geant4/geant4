@@ -23,7 +23,8 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file RunAction.cc
+//
+/// \file radiobiology/src/RunAction.cc
 /// \brief Implementation of the RadioBio::RunAction class
 
 #include "RunAction.hh"
@@ -32,6 +33,7 @@
 #include "G4Run.hh"
 #include "G4RunManager.hh"
 
+#include "BeamFluenceAccumulable.hh"
 #include "DoseAccumulable.hh"
 #include "LETAccumulable.hh"
 #include "Manager.hh"
@@ -47,13 +49,15 @@ RunAction::RunAction() : G4UserRunAction()
   // Set printing event number per each 10000 events
   G4RunManager::GetRunManager()->SetPrintProgress(10000);
 
-  // Create rabiobiological accumulables
+  // Create radiobiological/scoring accumulables
+  fBeamFluenceAccumulable = new BeamFluenceAccumulable();
   fDoseAccumulable = new DoseAccumulable();
   fLETAccumulable = new LETAccumulable();
   fRBEAccumulable = new RBEAccumulable();
 
   // Register accumulables to the manager
   G4AccumulableManager* accumulableManager = G4AccumulableManager::Instance();
+  accumulableManager->Register(fBeamFluenceAccumulable);
   accumulableManager->Register(fDoseAccumulable);
   accumulableManager->Register(fLETAccumulable);
   accumulableManager->Register(fRBEAccumulable);
@@ -65,8 +69,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
 {
   G4AccumulableManager* accumulableManager = G4AccumulableManager::Instance();
   accumulableManager->Reset();
-  Manager* RBman = Manager::GetInstance();
-  RBman->InitializeAll();
+  Manager* radioBioManager = Manager::GetInstance();
+  radioBioManager->InitializeAll();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

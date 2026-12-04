@@ -43,13 +43,15 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 RMC01RunAction::RMC01RunAction() : G4UserRunAction()
-{RMC01AnalysisManager::GetInstance();
+{
+  RMC01AnalysisManager::GetInstance();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 RMC01RunAction::~RMC01RunAction()
-{;
+{
+  ;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -58,13 +60,13 @@ void RMC01RunAction::BeginOfRunAction(const G4Run* aRun)
 {
   G4cout << "### Run " << aRun->GetRunID() << " start." << G4endl;
   RMC01AnalysisManager::GetInstance()->BeginOfRun(aRun);
-
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void RMC01RunAction::EndOfRunAction(const G4Run* aRun)
-{ RMC01AnalysisManager::GetInstance()->EndOfRun(aRun); 
+{
+  RMC01AnalysisManager::GetInstance()->EndOfRun(aRun);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

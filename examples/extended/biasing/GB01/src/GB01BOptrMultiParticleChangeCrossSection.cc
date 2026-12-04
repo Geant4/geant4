@@ -48,7 +48,8 @@ void GB01BOptrMultiParticleChangeCrossSection::AddParticle(G4String particleName
   const G4ParticleDefinition* particle =
     G4ParticleTable::GetParticleTable()->FindParticle(particleName);
 
-  if (particle == nullptr) {
+  if (particle == nullptr)
+  {
     G4ExceptionDescription ed;
     ed << "Particle `" << particleName << "' not found !" << G4endl;
     G4Exception("GB01BOptrMultiParticleChangeCrossSection::AddParticle(...)", "exGB01.02",

@@ -26,8 +26,8 @@
 /// \file RE01TrackerSD.hh
 /// \brief Definition of the RE01TrackerSD class
 
-#ifndef RE01TrackerSD_h
-#define RE01TrackerSD_h 1
+#ifndef RE01TRACKERSD_H
+#define RE01TRACKERSD_H
 
 #include "RE01TrackerHit.hh"
 

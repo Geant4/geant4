@@ -26,8 +26,8 @@
 /// \file G4HIJING_Interface.hh
 /// \brief Definition of the G4HIJING_Interface class
 
-#ifndef G4HIJING_Interface_hh
-#define G4HIJING_Interface_hh
+#ifndef G4HIJING_INTERFACE_HH
+#define G4HIJING_INTERFACE_HH
 
 //
 // MODULE:           G4HIJING_Model.hh

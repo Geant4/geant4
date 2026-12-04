@@ -26,8 +26,8 @@
 /// \file WLSSteppingActionMessenger.hh
 /// \brief Definition of the WLSSteppingActionMessenger class
 
-#ifndef WLSSteppingActionMessenger_h
-#define WLSSteppingActionMessenger_h 1
+#ifndef WLSSTEPPINGACTIONMESSENGER_H
+#define WLSSTEPPINGACTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 

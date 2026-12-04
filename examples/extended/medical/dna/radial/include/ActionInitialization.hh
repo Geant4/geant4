@@ -38,8 +38,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef ActionInitialization_h
-#define ActionInitialization_h 1
+#ifndef ACTIONINITIALIZATION_H
+#define ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
@@ -48,7 +48,7 @@ class DetectorConstruction;
 class ActionInitialization : public G4VUserActionInitialization
 {
   public:
-    ActionInitialization(DetectorConstruction *);
+    ActionInitialization(DetectorConstruction*);
     ~ActionInitialization() override = default;
 
     void BuildForMaster() const override;

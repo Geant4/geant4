@@ -29,9 +29,9 @@
 #ifndef G4PARTICLEHPFISSIONBASEFS_HH
 #define G4PARTICLEHPFISSIONBASEFS_HH
 
-#include "G4Cache.hh"
 #include "G4DynamicParticleVector.hh"
 #include "G4ParticleHPAngular.hh"
+#include "G4ParticleHPCache.hh"
 #include "G4ParticleHPEnergyDistribution.hh"
 #include "G4ParticleHPFinalState.hh"
 #include "G4ParticleHPNames.hh"
@@ -90,7 +90,7 @@ class G4ParticleHPFissionBaseFS : public G4ParticleHPFinalState
     G4ParticleHPEnergyDistribution theEnergyDistribution;
     G4ParticleHPAngular theAngularDistribution;
 
-    G4Cache<toBeCached> fCache;
+    G4ParticleHPCache<toBeCached> fCache;
 };
 
 #endif

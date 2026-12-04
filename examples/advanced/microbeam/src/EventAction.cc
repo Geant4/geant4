@@ -24,52 +24,52 @@
 // ********************************************************************
 //
 // This example is provided by the Geant4-DNA collaboration
-// Any report or published results obtained using the Geant4-DNA software 
+// Any report or published results obtained using the Geant4-DNA software
 // shall cite the following Geant4-DNA collaboration publication:
 // Med. Phys. 37 (2010) 4692-4708
 // The Geant4-DNA web site is available at http://geant4-dna.org
-// 
+//
 // If you use this example, please cite the following publication:
 // Rad. Prot. Dos. 133 (2009) 2-11
 
-#include "G4Event.hh"
-#include "G4AnalysisManager.hh"
-#include "Randomize.hh"
-
 #include "EventAction.hh"
+
 #include "RunAction.hh"
 
-EventAction::EventAction(RunAction* run)
-:fRun(run)
-{}
+#include "G4AnalysisManager.hh"
+#include "G4Event.hh"
+#include "Randomize.hh"
 
-EventAction::~EventAction()
-{}
+EventAction::EventAction(RunAction* run) : fRun(run) {}
+
+EventAction::~EventAction() {}
 
 void EventAction::BeginOfEventAction(const G4Event* evt)
-{  
+{
   G4int evtNb = evt->GetEventID();
   fRun->SetNumEvent(evtNb);
   fRun->SetDoseN(0);
   fRun->SetDoseC(0);
 }
 
-void EventAction::EndOfEventAction(const G4Event* )
-{  
+void EventAction::EndOfEventAction(const G4Event*)
+{
   G4AnalysisManager* man = G4AnalysisManager::Instance();
 
   // Save total absorbed dose in phantom
 
-  if (fRun->GetDoseN()>0 || fRun->GetDoseC()>0) 
+  if (fRun->GetDoseN() > 0 || fRun->GetDoseC() > 0)
   {
     // Fill ntuple #4
-    man->FillNtupleDColumn(4,0,fRun->GetDoseN());
-    man->FillNtupleDColumn(4,1,fRun->GetDoseC());
+    man->FillNtupleDColumn(4, 0, fRun->GetDoseN());
+    man->FillNtupleDColumn(4, 1, fRun->GetDoseC());
     man->AddNtupleRow(4);
 
     G4cout << "   ===> The incident alpha particle has reached the targeted cell :" << G4endl;
-    G4cout << "   -----> total absorbed dose within Nucleus   is (Gy) = " << fRun->GetDoseN() << G4endl;
-    G4cout << "   -----> total absorbed dose within Cytoplasm is (Gy) = " << fRun->GetDoseC() << G4endl;
+    G4cout << "   -----> total absorbed dose within Nucleus   is (Gy) = " << fRun->GetDoseN()
+           << G4endl;
+    G4cout << "   -----> total absorbed dose within Cytoplasm is (Gy) = " << fRun->GetDoseC()
+           << G4endl;
     G4cout << G4endl;
   }
   else

@@ -43,7 +43,8 @@ GB05BOptrSplitAndKillByCrossSection::GB05BOptrSplitAndKillByCrossSection(G4Strin
 {
   fParticleToBias = G4ParticleTable::GetParticleTable()->FindParticle(particleName);
 
-  if (fParticleToBias == nullptr) {
+  if (fParticleToBias == nullptr)
+  {
     G4ExceptionDescription ed;
     ed << "Particle `" << particleName << "' not found !" << G4endl;
     G4Exception("GB05BOptrSplitAndKillByCrossSection(...)", "exGB05.01", JustWarning, ed);
@@ -71,25 +72,32 @@ void GB05BOptrSplitAndKillByCrossSection::StartRun()
   // -- considered for the splitting by cross-sections. Doing so,
   // -- this also verifies that these physics processes are each
   // -- under control of a G4BiasingProcessInterface wrapper.
-  if (fSetup) {
+  if (fSetup)
+  {
     const G4ProcessManager* processManager = fParticleToBias->GetProcessManager();
     const G4BiasingProcessSharedData* sharedData =
       G4BiasingProcessInterface::GetSharedData(processManager);
-    if (sharedData) {
-      for (size_t i = 0; i < fProcessesToEquipoise.size(); i++) {
+    if (sharedData)
+    {
+      for (size_t i = 0; i < fProcessesToEquipoise.size(); i++)
+      {
         G4bool processFound(false);
-        for (size_t j = 0; j < (sharedData->GetPhysicsBiasingProcessInterfaces()).size(); j++) {
+        for (size_t j = 0; j < (sharedData->GetPhysicsBiasingProcessInterfaces()).size(); j++)
+        {
           const G4BiasingProcessInterface* wrapperProcess =
             (sharedData->GetPhysicsBiasingProcessInterfaces())[j];
-          if (fProcessesToEquipoise[i] == wrapperProcess->GetWrappedProcess()->GetProcessName()) {
+          if (fProcessesToEquipoise[i] == wrapperProcess->GetWrappedProcess()->GetProcessName())
+          {
             fProcesses.push_back(wrapperProcess->GetWrappedProcess());
             processFound = true;
             break;
           }
         }
-        if (!processFound) {
+        if (!processFound)
+        {
           G4String particleName = "(unknown)";
-          if (fParticleToBias != nullptr) {
+          if (fParticleToBias != nullptr)
+          {
             particleName = fParticleToBias->GetParticleName();
           }
           G4ExceptionDescription ed;
@@ -103,7 +111,8 @@ void GB05BOptrSplitAndKillByCrossSection::StartRun()
     fSetup = false;
   }
 
-  if (fProcessesToEquipoise.size() == 0 || fProcesses.size() == 0) {
+  if (fProcessesToEquipoise.size() == 0 || fProcesses.size() == 0)
+  {
     G4ExceptionDescription ed;
     ed << "No processes to counterbalance for defined or found ! "
        << "Biasing will do nothing." << G4endl;
@@ -129,7 +138,8 @@ G4VBiasingOperation* GB05BOptrSplitAndKillByCrossSection::ProposeNonPhysicsBiasi
   // -- the cross-sections/mean free pathes are hence usable.
   // --------------------------------------------------------------------
   G4double totalCrossSection(0.0);
-  for (size_t i = 0; i < fProcesses.size(); i++) {
+  for (size_t i = 0; i < fProcesses.size(); i++)
+  {
     G4double interactionLength = fProcesses[i]->GetCurrentInteractionLength();
     if (interactionLength < DBL_MAX / 10.) totalCrossSection += 1. / interactionLength;
   }

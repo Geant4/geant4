@@ -35,34 +35,40 @@
 //                Pedro Rodrigues  (psilva@lip.pt)
 //                Luis Peralta     (luis@lip.pt)
 //                Maria Grazia Pia (MariaGrazia.Pia@ge.infn.it)
-// 
+//
 // Creation date: 21 March 2003
 //
-// Modifications: 
+// Modifications:
 //
-// Class Description: 
+// Class Description:
 //
 // Abstract base class for Bremsstrahlung Angular Distribution Generation
 //
-// Class Description: End 
+// Class Description: End
 
 // -------------------------------------------------------------------
 //
-//    
+//
 
 #include "G4RDVBremAngularDistribution.hh"
 
-//    
+//
 
-G4RDVBremAngularDistribution::G4RDVBremAngularDistribution(const G4String& ) // name
-{;}
+G4RDVBremAngularDistribution::G4RDVBremAngularDistribution(const G4String&)  // name
+{
+  ;
+}
 
-//    
+//
 
-G4RDVBremAngularDistribution::~G4RDVBremAngularDistribution() 
-{;}
+G4RDVBremAngularDistribution::~G4RDVBremAngularDistribution()
+{
+  ;
+}
 
 void G4RDVBremAngularDistribution::PrintGeneratorInformation() const
-{;}
+{
+  ;
+}
 
-//    
+//

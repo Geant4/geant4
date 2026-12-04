@@ -112,6 +112,12 @@ void G4GenericFileManager::CreateFileManager(G4AnalysisOutput output)
       return;
   }
 
+  // Pass the compression level to the newly created manager
+  if (fFileManagers[outputId])
+  {
+    fFileManagers[outputId]->SetCompressionLevel(GetCompressionLevel());
+  }
+
   // Pass directory names (only if set)
   if (!GetHistoDirectoryName().empty())
   {

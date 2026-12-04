@@ -26,15 +26,15 @@
 /// \file DetectorConstruction.hh
 /// \brief Definition of the DetectorConstruction class
 
-#ifndef DetectorConstruction_h
-#define DetectorConstruction_h 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "G4Material.hh"
+#include "G4Threading.hh"
 #include "G4ThreeVector.hh"
 #include "G4VPhysicalVolume.hh"
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
-#include "G4Threading.hh"
 
 class G4Tubs;
 class G4LogicalVolume;
@@ -94,7 +94,6 @@ class DetectorConstruction : public G4VUserDetectorConstruction
 
     // global field manager
     static G4ThreadLocal G4GlobalMagFieldMessenger* fMagFieldMessenger;
-
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

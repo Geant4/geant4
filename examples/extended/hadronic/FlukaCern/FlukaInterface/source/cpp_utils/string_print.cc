@@ -41,7 +41,8 @@ std::string sformat(const char* fmt, ...)
 {
   std::unique_ptr<char[]> formatted;
   int n = (int)strlen(fmt) * 2;  // Reserve two times as much as the length of the fmt_str
-  while (true) {
+  while (true)
+  {
     // Wrap the plain char array into the unique_ptr
     formatted.reset(new char[n]);
     strcpy(&formatted[0], fmt);
@@ -49,10 +50,12 @@ std::string sformat(const char* fmt, ...)
     va_start(ap, fmt);
     int final_n = vsnprintf(&formatted[0], n, fmt, ap);
     va_end(ap);
-    if (final_n < 0 || final_n >= n) {
+    if (final_n < 0 || final_n >= n)
+    {
       n += std::abs(final_n - n + 1);
     }
-    else {
+    else
+    {
       break;
     }
   }

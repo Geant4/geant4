@@ -69,6 +69,8 @@
 #include "G4DoubleHyperDoubleNeutron.hh"
 #include "G4HyperHe5.hh"
 
+#include <utility>
+
 G4INCLXXInterface::G4INCLXXInterface(G4VPreCompoundModel * const aPreCompound) :
   G4VIntraNuclearTransportModel(G4INCLXXInterfaceStore::GetInstance()->getINCLXXVersionName()),
   theINCLModel(NULL),
@@ -199,7 +201,7 @@ G4HadFinalState* G4INCLXXInterface::ApplyYourself(const G4HadProjectile& aTrack,
   // For reactions on nucleons, use the backup model (without complaining),
   // except for anti_proton and anti_neutron projectile (in this case, INCLXX is used).
   if(trackA<=1 && nucleusA<=1 && (trackPDG!=-2212 && trackPDG!=-2112)) {
-    return theBackupModelNucleon->ApplyYourself(aTrack, theNucleus);
+     return theBackupModelNucleon->ApplyYourself(aTrack, theNucleus);
   }
  
   // For systems heavier than theMaxProjMassINCL, use another model (typically
@@ -465,11 +467,11 @@ G4HadFinalState* G4INCLXXInterface::ApplyYourself(const G4HadProjectile& aTrack,
         theResult.SetStatusChange(stopAndKill);
         remnants.clear();
       } else {
- /*       // Check four-momentum conservation
-        G4INCL::Config  *theConfig;
-        theConfig=&theInterfaceStore->GetINCLConfig(); 
-        G4double nbatrestThreshold=theConfig->getnbAtrestThreshold(); 
-        G4double pbatrestThreshold=theConfig->getAtrestThreshold();
+        // Check four-momentum conservation
+        // read-only access: the non-const GetINCLConfig() deletes the model
+        const G4INCL::Config &theConfig = std::as_const(*theInterfaceStore).GetINCLConfig();
+        G4double nbatrestThreshold=theConfig.getnbAtrestThreshold();
+        G4double pbatrestThreshold=theConfig.getAtrestThreshold();
         if (((trackDefinition->GetParticleName() == "anti_neutron") && // in INCL antinucleon at rest is considered with 0 kinetic energy
              (aTrack.GetKineticEnergy() <= nbatrestThreshold)) ||
             ((trackDefinition->GetParticleName() == "anti_proton") && 
@@ -479,9 +481,9 @@ G4HadFinalState* G4INCLXXInterface::ApplyYourself(const G4HadProjectile& aTrack,
             ((trackDefinition->GetParticleName() == "anti_proton") &&
              ((theTargetNucleus->GetA_asInt()==1 || theTargetNucleus->GetA_asInt()==2) && theTargetNucleus->GetZ_asInt()==1)))
         {
-          fourMomentumIn.setE(theNucleusMass + theTrackMass);
+          fourMomentumIn.setE(theNucleusMass + theTrackMass + kineticEnergy);
           fourMomentumIn.setVect(theTrackMomentum-theTrackMomentum);
-        }*/
+        }
         const G4LorentzVector violation4Momentum = fourMomentumOut - fourMomentumIn;
         const G4double energyViolation = std::abs(violation4Momentum.e());
         const G4double momentumViolation = violation4Momentum.rho();
@@ -594,6 +596,7 @@ G4INCL::ParticleType G4INCLXXInterface::toINCLParticleType(G4ParticleDefinition 
   else if(pdef == G4Alpha::Alpha())                 return G4INCL::Composite;
   else if(pdef == G4AntiProton::AntiProton())       return G4INCL::antiProton;
   else if(pdef == G4AntiNeutron::AntiNeutron())     return G4INCL::antiNeutron;
+  else if(pdef == G4AntiDeuteron::AntiDeuteron())   return G4INCL::antiComposite;
   else if(pdef->GetParticleType() == G4GenericIon::GenericIon()->GetParticleType()) return G4INCL::Composite;
   else                                              return G4INCL::UnknownParticle;
 }
@@ -601,13 +604,21 @@ G4INCL::ParticleType G4INCLXXInterface::toINCLParticleType(G4ParticleDefinition 
 G4INCL::ParticleSpecies G4INCLXXInterface::toINCLParticleSpecies(G4HadProjectile const &aTrack) const {
   const G4ParticleDefinition *pdef = aTrack.GetDefinition();
   const G4INCL::ParticleType theType = toINCLParticleType(pdef);
-  if(theType!=G4INCL::Composite)
+  if(theType!=G4INCL::Composite && theType!=G4INCL::antiComposite)
     return G4INCL::ParticleSpecies(theType);
   else {
     G4INCL::ParticleSpecies theSpecies;
     theSpecies.theType=theType;
-    theSpecies.theA=pdef->GetAtomicMass();
-    theSpecies.theZ=pdef->GetAtomicNumber();
+    if (theType==G4INCL::Composite) 
+    {
+      theSpecies.theA=pdef->GetAtomicMass();
+      theSpecies.theZ=pdef->GetAtomicNumber();
+    }
+    else
+    {
+      theSpecies.theA=-pdef->GetAtomicMass();
+      theSpecies.theZ=-pdef->GetAtomicNumber();
+    }
     return theSpecies;
   }
 }
@@ -645,6 +656,7 @@ G4ParticleDefinition *G4INCLXXInterface::toG4ParticleDefinition(G4int A, G4int Z
 
   } else if(PDGCode == -2212) { return G4AntiProton::AntiProton();
   } else if(PDGCode == -2112) { return G4AntiNeutron::AntiNeutron();
+  } else if(PDGCode == -1002) { return G4AntiDeuteron::AntiDeuteron();
   } else if(S != 0) {  // Assumed that -S gives the number of Lambdas
     if (A == 3 && Z == 1 && S == -1 ) return G4HyperTriton::Definition();
     if (A == 4 && Z == 1 && S == -1 ) return G4HyperH4::Definition();

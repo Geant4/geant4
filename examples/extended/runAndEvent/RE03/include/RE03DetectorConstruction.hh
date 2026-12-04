@@ -26,8 +26,8 @@
 /// \file RE03DetectorConstruction.hh
 /// \brief Definition of the RE03DetectorConstruction class
 
-#ifndef RE03DetectorConstruction_h
-#define RE03DetectorConstruction_h 1
+#ifndef RE03DETECTORCONSTRUCTION_H
+#define RE03DETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"

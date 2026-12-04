@@ -26,8 +26,8 @@
 /// \file LXeStackingAction.hh
 /// \brief Definition of the LXeStackingAction class
 
-#ifndef LXeStackingAction_h
-#define LXeStackingAction_h 1
+#ifndef LXESTACKINGACTION_H
+#define LXESTACKINGACTION_H
 
 #include "G4UserStackingAction.hh"
 

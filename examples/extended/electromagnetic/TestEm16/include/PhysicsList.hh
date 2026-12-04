@@ -26,8 +26,8 @@
 /// \file PhysicsList.hh
 /// \brief Definition of the PhysicsList class
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 
 #include "G4VUserPhysicsList.hh"
 #include "globals.hh"
@@ -41,7 +41,7 @@ class PhysicsList : public G4VUserPhysicsList
 {
   public:
     PhysicsList();
-    ~PhysicsList() override = default;
+    ~PhysicsList() override;
 
     // Construct particles
     void ConstructParticle() override;
@@ -55,6 +55,7 @@ class PhysicsList : public G4VUserPhysicsList
   private:
     void ConstructEM();
 
+    G4double fSurfaceRoughness = 0.;
     G4bool fSRType;
     PhysicsListMessenger* fMess;
     G4DecayPhysics* fDecayPhysics;

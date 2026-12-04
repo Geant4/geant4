@@ -26,16 +26,16 @@
 //
 /// \file FlashDetectorConstruction.hh
 
-#ifndef FlashDetectorConstruction_h
-#define FlashDetectorConstruction_h 1
+#ifndef FLASHDETECTORCONSTRUCTION_H
+#define FLASHDETECTORCONSTRUCTION_H
 
-#include "G4VUserDetectorConstruction.hh"
-#include "globals.hh"
+#include "tls.hh"
 
 #include "G4Material.hh"
-#include "tls.hh"
 #include "G4ThreeVector.hh"
 #include "G4UserLimits.hh"
+#include "G4VUserDetectorConstruction.hh"
+#include "globals.hh"
 
 class G4VPhysicalVolume;
 class G4LogicalVolume;
@@ -48,94 +48,117 @@ class G4Element;
 class G4VisAttributes;
 class FlashMinibeamTemplate;
 
-
 class FlashDetectorMessenger;
 
+class FlashDetectorConstruction : public G4VUserDetectorConstruction
+{
+  public:
+    G4VPhysicalVolume* physicalTreatmentRoom;
+    G4LogicalVolume* logicTreatmentRoom;
+    G4VPhysicalVolume* ConstructPhantom(G4double CollPos);
+    // G4VPhysicalVolume *ConstructDetector();
+    void ConstructDetector();
 
-class FlashDetectorConstruction : public G4VUserDetectorConstruction {
-public:
-  G4VPhysicalVolume *physicalTreatmentRoom;
-  G4LogicalVolume *logicTreatmentRoom;
-  G4VPhysicalVolume *ConstructPhantom(G4double CollPos);
-  // G4VPhysicalVolume *ConstructDetector();
-  void ConstructDetector();
+    FlashDetectorConstruction();
+    virtual ~FlashDetectorConstruction();
 
-  FlashDetectorConstruction();
-  virtual ~FlashDetectorConstruction();
+    virtual G4VPhysicalVolume* Construct();
+    virtual void ConstructSDandField();
 
-  virtual G4VPhysicalVolume *Construct();
-  virtual void ConstructSDandField();
+    G4bool SetPhantomMaterial(G4String material);
+    G4bool SetDetectorMaterial(G4String material);
+    void SetAirGap(G4double position);
+    void SetPhantomSize(G4double sizeX, G4double sizeY, G4double sizeZ);
 
-   G4bool  SetPhantomMaterial(G4String material);
-  G4bool  SetDetectorMaterial(G4String material);
-  void SetAirGap(G4double position);
-  void SetPhantomSize(G4double sizeX, G4double sizeY, G4double sizeZ);
+    void SetDetectorThickness(G4double thickness);
+    void SetDetector_subThickness(G4double thickness_sub);
+    void SetDetectorWidth(G4double width);
+    void SetDetectorPosition(G4double position);
+    void ActivateDetArray(G4bool);
+    void ActivateCalorimeter(G4bool);
 
-  void SetDetectorThickness(G4double thickness);
-   void SetDetector_subThickness(G4double thickness_sub);
-  void SetDetectorWidth(G4double width);
-   void SetDetectorPosition(G4double position);
- void ActivateDetArray(G4bool);
+    G4bool GetActivateCalorimeter() const;
+    G4double GetCoreMass() const;
 
-  G4VisAttributes *skyBlue;
-  G4VisAttributes *red;
-  G4VisAttributes *blue;
-  G4VisAttributes *green;
+    G4VisAttributes* skyBlue;
+    G4VisAttributes* red;
+    G4VisAttributes* blue;
+    G4VisAttributes* green;
 
-  
-private:
+    G4VisAttributes* black;
+    G4VisAttributes* white;
+    G4VisAttributes* grey;
 
-  FlashDetectorMessenger* fDetectorMessenger;
-  
-  G4Material *airNist;
-  G4Material *fPhantomMaterial;
-  FlashApplicator *Collimator;
+  private:
+    FlashDetectorMessenger* fDetectorMessenger;
 
-  G4double fAirGap;
-  G4double fPhantomSizeX, fPhantomSizeY, fPhantomSizeZ, fPhantom_coordinateX,fPosition_coefficient;
-  G4ThreeVector fPhantomPosition;
-  G4double fDet_thickness,fDet_width,fDet_sub_thickness,fDetectorPosition;
-  G4int nDet;
-  G4double fDet_ctc; 
-  G4Element *Si;
-  G4Element *C;
-  G4Material *SiC;
-  G4Material *fDetectorMaterial;
+    G4Material* airNist;
+    G4Material* fPhantomMaterial;
+    FlashApplicator* Collimator;
 
-  G4Box *fPhantom;
+    G4double fAirGap;
+    G4double fPhantomSizeX, fPhantomSizeY, fPhantomSizeZ, fPhantom_coordinateX,
+      fPosition_coefficient;
+    G4ThreeVector fPhantomPosition;
+    G4double fDet_thickness, fDet_width, fDet_sub_thickness, fDetectorPosition;
+    G4int nDet;
+    G4double fDet_ctc;
+    G4Element* Si;
+    G4Element* C;
+    G4Material* SiC;
+    G4Material* fDetectorMaterial;
+    G4Material* water;
+    G4Element* H;
+    G4Element* O;
+    G4Element* N;
+    G4Element* Cl;
+    G4Element* Ca;
+    G4Material* PMMA;
+    G4Material* fGraphiteMaterial;
+    G4double fCoreMass;
+    G4Box* fPhantom;
 
+    G4Box* fDet_box;
+    G4LogicalVolume* fDetLogicalVolume;
+    // G4VPhysicalVolume *fDet_phys;
+    std::vector<G4VPhysicalVolume*> fDet_phys;
+    std::vector<G4VPhysicalVolume*> fDet_sub_phys;
 
-  G4Box *fDet_box;
-  G4LogicalVolume *fDetLogicalVolume;
-  // G4VPhysicalVolume *fDet_phys;
-  std::vector<G4VPhysicalVolume *> fDet_phys;
-    std::vector<G4VPhysicalVolume *> fDet_sub_phys;
+    G4Box* fDet_sub;
+    G4LogicalVolume* fDet_sub_LogicalVolume;
+    // G4VPhysicalVolume *fDet_sub_phys;
 
-  G4Box *fDet_sub;
-  G4LogicalVolume *fDet_sub_LogicalVolume;
-  //G4VPhysicalVolume *fDet_sub_phys;
+    void DefineMaterials();
 
-  
-  void DefineMaterials();
+    // Calorimeter
 
+    G4Tubs* fCalorimeterPMMA;
+    G4Tubs* fCalorimeterAir;
+    G4Tubs* fCalorimeterCore;
 
-  G4LogicalVolume *fPhantomLogicalVolume;
-  G4VPhysicalVolume *fPhant_phys;
-  G4VPhysicalVolume *fPhantom_physical;
-    
-  G4UserLimits *fStepLimit;
-  G4bool fCheckOverlaps, fActivateDet;
- 
-  G4NistManager *nist;
+    G4LogicalVolume* fPMMALogicalVolume;
+    G4LogicalVolume* fAirLogicalVolume;
+    G4LogicalVolume* fCoreLogicalVolume;
 
-  //minibeam
+    G4VPhysicalVolume* fPMMAPhysicalVolume;
+    G4VPhysicalVolume* fAirPhysicalVolume;
+    G4VPhysicalVolume* fCorePhysicalVolume;
 
-  FlashMinibeamTemplate * fTemp_;
-  //G4LogicalVolume *AirBox;
+    G4double fPMMADiameter, fAirInnerDiameter, fAirOuterDiameter, fCoreDiameter, fPMMAHeight,
+      fAirHeight, fCoreHeight, fAirThickness, fPMMAThickness;
 
-  //G4Material *TEFLON;
- 
+    G4LogicalVolume* fPhantomLogicalVolume;
+    G4VPhysicalVolume* fPhant_phys;
+    G4VPhysicalVolume* fPhantom_physical;
 
+    G4UserLimits* fStepLimit;
+    G4bool fCheckOverlaps, fActivateDet, fActivateCalorimeter;
+
+    G4NistManager* nist;
+
+    // minibeam
+
+    FlashMinibeamTemplate* fTemp_;
 };
 
 #endif

@@ -30,8 +30,8 @@
 //
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef Run_h
-#define Run_h 1
+#ifndef RUN_H
+#define RUN_H
 
 #include "G4Run.hh"
 #include "globals.hh"
@@ -42,18 +42,18 @@
 
 class Run : public G4Run
 {
-public:
+  public:
     Run() = default;
     ~Run() override = default;
 
     void RecordEvent(const G4Event*) override;
     void Merge(const G4Run*) override;
-    
-    G4double GetEdep() const {return fEdep;}
-    G4double GetEdep2() const {return fEdep2;}
-    G4double GoodEvents() const {return fGoodEvents;}
-     
-private:
+
+    G4double GetEdep() const { return fEdep; }
+    G4double GetEdep2() const { return fEdep2; }
+    G4double GoodEvents() const { return fGoodEvents; }
+
+  private:
     G4int fCollID_edep = -1;
     G4double fEdep = 0.;
     G4double fEdep2 = 0.;
@@ -63,4 +63,3 @@ private:
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-  

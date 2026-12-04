@@ -66,7 +66,7 @@ G4AntiHyperH4* G4AntiHyperH4::Definition()
                                      0,               0,             0,
                         "anti_nucleus",               0,            -4,  -1010010040,
                                  false,       0.2631*ns,       nullptr,
-		                 false,        "static",    1010010040, 
+		                 false,        "static",    1010010040,
 		                   0.0,                0                             );
     // clang-format on
 

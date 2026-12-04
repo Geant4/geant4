@@ -20,7 +20,7 @@
 /svalue/det/setTrackingCut 12 eV
 #
 # Physics
-/svalue/phys/addPhysics dna_opt2
+/svalue/phys/addPhysics dna_opt4
 #
 # Atomic deexcitation activation
 /process/em/deexcitationIgnoreCut true

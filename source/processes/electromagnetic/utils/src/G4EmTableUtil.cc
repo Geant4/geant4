@@ -52,7 +52,7 @@ const G4DataVector*
 G4EmTableUtil::PrepareEmProcess(G4VEmProcess* proc, const G4ParticleDefinition* part,
                                 const G4ParticleDefinition* secPart, G4EmModelManager* modelManager,
                                 const G4double& maxKinEnergy, G4int& secID, G4int& tripletID,
-                                G4int& mainSec, const G4int& verb, const G4bool& master)
+                                G4int& mainSec, const G4int& verb, const G4bool& /*master*/)
 {
   G4EmParameters* param = G4EmParameters::Instance();
 
@@ -98,14 +98,6 @@ G4EmTableUtil::PrepareEmProcess(G4VEmProcess* proc, const G4ParticleDefinition* 
   {
     secID = fDNAUnknownModel;
   }
-  if (master)
-  {
-    proc->SetVerboseLevel(param->Verbose());
-  }
-  else
-  {
-    proc->SetVerboseLevel(param->WorkerVerbose());
-  }
 
   // model initialisation
   const G4DataVector* cuts = modelManager->Initialise(part, secPart, verb);
@@ -123,7 +115,7 @@ G4EmTableUtil::PrepareEmProcess(G4VEmProcess* proc, const G4ParticleDefinition* 
 void G4EmTableUtil::BuildEmProcess(G4VEmProcess* proc, const G4VEmProcess* masterProc,
                                    const G4ParticleDefinition* firstPart,
                                    const G4ParticleDefinition* part, const G4int nModels,
-                                   const G4int verb, const G4bool master, const G4bool isLocked,
+                                   const G4int verb, const G4bool master, const G4bool toPrint,
                                    const G4bool toBuild, G4bool& baseMat)
 {
   G4String num = part->GetParticleName();
@@ -185,27 +177,17 @@ void G4EmTableUtil::BuildEmProcess(G4VEmProcess* proc, const G4VEmProcess* maste
       proc->SetEnergyOfCrossSectionMax(v);
     }
   }
-  // protection against double printout
-  if (isLocked)
-  {
-    return;
-  }
-
-  // explicitly defined printout by particle name
-  if (1 < verb
-      || (0 < verb
-          && (num == "gamma" || num == "e-" || num == "e+" || num == "mu+" || num == "mu-"
-              || num == "proton" || num == "pi+" || num == "pi-" || num == "kaon+" || num == "kaon-"
-              || num == "alpha" || num == "anti_proton" || num == "GenericIon" || num == "alpha+"
-              || num == "helium" || num == "hydrogen")))
-  {
-    proc->StreamInfo(G4cout, *part);
-  }
-
   if (1 < verb)
   {
     G4cout << "### G4EmTableUtil::BuildPhysicsTable() done for " << proc->GetProcessName()
-           << " and particle " << num << " baseMat=" << baseMat << G4endl;
+           << " and particle " << part->GetParticleName() << " baseMat=" << baseMat
+           << "\n   verb=" << verb << " toPrint=" << toPrint << "  isOK=" << IsForPrinting(*part)
+           << G4endl;
+  }
+  // protection against double printout
+  if (1 < verb || (toPrint && 1 == verb && IsForPrinting(*part)))
+  {
+    proc->StreamInfo(G4cout, *part);
   }
 }
 
@@ -388,6 +370,24 @@ G4bool G4EmTableUtil::IsIon(const G4ParticleDefinition* part)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
+G4bool G4EmTableUtil::IsForPrinting(const G4ParticleDefinition& part)
+{
+  G4bool ok{false};
+  auto nm = part.GetParticleName();
+  if (nm == "gamma" || nm == "e-" || nm == "e+" || nm == "mu+" || nm == "mu-" || nm == "proton"
+      || nm == "pi+" || nm == "pi-" || nm == "kaon+" || nm == "kaon-" || nm == "anti_proton"
+      || nm == "deuteron" || nm == "alpha" || nm == "GenericIon" || nm == "alpha+"
+      || nm == "hydrogen" || nm == "helium" || nm == "triton" || nm == "He3"
+      || nm == "anti_deuteron" || nm == "sigma-" || nm == "D-" || nm == "B-" || nm == "anti_triton"
+      || nm == "anti_He3" || nm == "anti_alpha" || nm == "hypertriton" || nm == "anti_hypertriton")
+  {
+    ok = true;
+  }
+  return ok;
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
+
 void G4EmTableUtil::UpdateModels(G4VEnergyLossProcess* proc, G4EmModelManager* modelManager,
                                  const G4double maxKinEnergy, const G4int nModels, G4int& secID,
                                  G4int& biasID, G4int& mainSec, const G4bool baseMat, const G4bool,
@@ -565,73 +565,48 @@ void G4EmTableUtil::PrepareMscProcess(G4VMultipleScattering* proc, const G4Parti
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-void G4EmTableUtil::BuildMscProcess(G4VMultipleScattering* proc,
-                                    const G4VMultipleScattering* masterProc,
-                                    const G4ParticleDefinition& part,
-                                    const G4ParticleDefinition* firstPart, const G4int nModels,
-                                    const G4int verb, const G4bool master)
+void G4EmTableUtil::BuildMscProcess(G4EmModelManager* models, const G4ParticleDefinition& part,
+                                    const G4EmModelManager* masterModels)
 {
   auto param = G4EmParameters::Instance();
 
-  if (firstPart == &part)
+  G4EmDataRegistry* theRegistry = G4EmDataRegistry::Instance();
+  auto bld = theRegistry->GetLossTableBuilder();
+  const G4bool baseMat = theRegistry->GetBaseMaterialFlag();
+  const G4int nModels = models->NumberOfModels();
+  if (masterModels == nullptr)
   {
-    G4EmDataRegistry* theRegistry = G4EmDataRegistry::Instance();
-    auto bld = theRegistry->GetLossTableBuilder();
-    G4bool baseMat = theRegistry->GetBaseMaterialFlag();
-    if (master)
+    for (G4int i = 0; i < nModels; ++i)
     {
-      for (G4int i = 0; i < nModels; ++i)
+      G4VMscModel* msc = static_cast<G4VMscModel*>(models->GetModel(i));
+      msc->SetUseBaseMaterials(baseMat);
+      // table is always built for low mass particles
+      if (part.GetParticleName() != "GenericIon"
+          && (part.GetPDGMass() < CLHEP::GeV || msc->ForceBuildTableFlag()))
       {
-        G4VMscModel* msc = proc->GetModelByIndex(i);
-        msc->SetUseBaseMaterials(baseMat);
-        // table is always built for low mass particles
-        if (part.GetParticleName() != "GenericIon"
-            && (part.GetPDGMass() < CLHEP::GeV || msc->ForceBuildTableFlag()))
+        G4double emin = std::max(msc->LowEnergyLimit(), msc->LowEnergyActivationLimit());
+        G4double emax = std::min(msc->HighEnergyLimit(), msc->HighEnergyActivationLimit());
+        emin = std::max(emin, param->MinKinEnergy());
+        emax = std::min(emax, param->MaxKinEnergy());
+        if (emin < emax)
         {
-          G4double emin = std::max(msc->LowEnergyLimit(), msc->LowEnergyActivationLimit());
-          G4double emax = std::min(msc->HighEnergyLimit(), msc->HighEnergyActivationLimit());
-          emin = std::max(emin, param->MinKinEnergy());
-          emax = std::min(emax, param->MaxKinEnergy());
-          if (emin < emax)
-          {
-            auto table =
-              bld->BuildTableForModel(msc->GetCrossSectionTable(), msc, &part, emin, emax, true);
-            msc->SetCrossSectionTable(table, true);
-          }
+          auto table =
+            bld->BuildTableForModel(msc->GetCrossSectionTable(), msc, &part, emin, emax, true);
+          msc->SetCrossSectionTable(table, true);
         }
       }
     }
-    else
-    {
-      for (G4int i = 0; i < nModels; ++i)
-      {
-        G4VMscModel* msc = proc->GetModelByIndex(i);
-        G4VMscModel* msc0 = masterProc->GetModelByIndex(i);
-        msc->SetUseBaseMaterials(baseMat);
-        msc->SetCrossSectionTable(msc0->GetCrossSectionTable(), false);
-        msc->InitialiseLocal(&part, msc0);
-      }
-    }
   }
-  if (!param->IsPrintLocked())
+  else
   {
-    const G4String& num = part.GetParticleName();
-
-    // explicitly defined printout by particle name
-    if (1 < verb
-        || (0 < verb
-            && (num == "e-" || num == "e+" || num == "mu+" || num == "mu-" || num == "proton"
-                || num == "pi+" || num == "pi-" || num == "kaon+" || num == "kaon-"
-                || num == "alpha" || num == "anti_proton" || num == "GenericIon" || num == "alpha+"
-                || num == "alpha")))
+    for (G4int i = 0; i < nModels; ++i)
     {
-      proc->StreamInfo(G4cout, part);
+      G4VMscModel* msc = static_cast<G4VMscModel*>(models->GetModel(i));
+      G4VMscModel* msc0 = static_cast<G4VMscModel*>(masterModels->GetModel(i));
+      msc->SetUseBaseMaterials(baseMat);
+      msc->SetCrossSectionTable(msc0->GetCrossSectionTable(), false);
+      msc->InitialiseLocal(&part, msc0);
     }
-  }
-  if (1 < verb)
-  {
-    G4cout << "### G4EmTableUtil::BuildPhysicsTable() done for " << proc->GetProcessName()
-           << " and particle " << part.GetParticleName() << G4endl;
   }
 }
 

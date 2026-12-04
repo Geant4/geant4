@@ -95,4 +95,3 @@ if(GEANT4_USE_QT)
   geant4_module_compile_definitions(G4visVtk PUBLIC G4VIS_USE_VTK_QT)
   geant4_module_link_libraries(G4visVtk PRIVATE G4UIimplementation)
 endif()
-

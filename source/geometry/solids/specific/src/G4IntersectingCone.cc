@@ -46,13 +46,14 @@ G4IntersectingCone::G4IntersectingCone(const G4double r[2], const G4double z[2])
   if (type1)  // tube like
   {
     B = (r[1] - r[0]) / (z[1] - z[0]);
-    A = (r[0] * z[1] - r[1] * z[0]) / (z[1] - z[0]);
+    A = B == 0. ? r[0] : (r[0] * z[1] - r[1] * z[0]) / (z[1] - z[0]);
   }
   else  // disk like
   {
     B = (z[1] - z[0]) / (r[1] - r[0]);
-    A = (z[0] * r[1] - z[1] * r[0]) / (r[1] - r[0]);
+    A = B == 0. ? z[0] : (z[0] * r[1] - z[1] * r[0]) / (r[1] - r[0]);
   }
+  B2 = B * B;
 
   // Calculate extent
   //
@@ -73,7 +74,7 @@ G4IntersectingCone::G4IntersectingCone(__void__&) : zLo(0.), zHi(0.), rLo(0.), r
 // Check r or z extent, as appropriate, to see if the point is possibly
 // on the cone.
 //
-G4bool G4IntersectingCone::HitOn(const G4double r, const G4double z)
+G4bool G4IntersectingCone::HitOn(const G4double r, const G4double z) const
 {
   //
   // Be careful! The inequalities cannot be "<=" and ">=" here without
@@ -103,13 +104,69 @@ G4bool G4IntersectingCone::HitOn(const G4double r, const G4double z)
 // any phi division
 //
 G4int G4IntersectingCone::LineHitsCone(const G4ThreeVector& p, const G4ThreeVector& v, G4double* s1,
-                                       G4double* s2)
+                                       G4double* s2) const
 {
   if (type1)
   {
     return LineHitsCone1(p, v, s1, s2);
   }
   return LineHitsCone2(p, v, s1, s2);
+}
+
+G4int G4IntersectingCone::LineHitsCylinder(const G4ThreeVector& p, const G4ThreeVector& v,
+                                           G4double* s1, G4double* s2) const
+{
+  static const G4double EPS = DBL_EPSILON;
+  const G4double x0 = p.x(), y0 = p.y();
+  const G4double tx = v.x(), ty = v.y();
+  const G4double a = tx * tx + ty * ty;
+  if (a < 1 / kInfinity)
+  {
+    return 0;
+  }
+
+  const G4double b = x0 * tx + y0 * ty;
+  const G4double c = x0 * x0 + y0 * y0 - A * A;
+  const G4double cross = x0 * ty - y0 * tx;
+  G4double radical = a * A * A - cross * cross;
+  if (radical < -0.5 * EPS * std::fabs(b))
+  {
+    return 0;
+  }
+  if (radical < 0.5 * EPS * std::fabs(b))
+  {
+    *s1 = -b / a;
+    return 1;
+  }
+
+  radical = std::sqrt(radical);
+  const G4double q = -(b + (b < 0. ? -radical : radical));
+  const G4double sa = q / a;
+  const G4double sb = c / q;
+  if (sa < sb)
+  {
+    *s1 = sa;
+    *s2 = sb;
+  }
+  else
+  {
+    *s1 = sb;
+    *s2 = sa;
+  }
+
+  // A tolerated surface departure/entry can have its exact root behind
+  // the finite cylinder. Keep the origin available to the face normal test.
+  //
+  static const G4double tolerance = G4GeometryTolerance::GetInstance()->GetSurfaceTolerance();
+  if (std::abs(c) <= tolerance * A && p.z() >= zLo && p.z() <= zHi)
+  {
+    G4double& near = std::abs(*s1) < std::abs(*s2) ? *s1 : *s2;
+    if (near < 0.)
+    {
+      near = 0.;
+    }
+  }
+  return 2;
 }
 
 // LineHitsCone1
@@ -171,39 +228,36 @@ G4int G4IntersectingCone::LineHitsCone(const G4ThreeVector& p, const G4ThreeVect
 //             Delta = epsilon/2/B
 //
 G4int G4IntersectingCone::LineHitsCone1(const G4ThreeVector& p, const G4ThreeVector& v,
-                                        G4double* s1, G4double* s2)
+                                        G4double* s1, G4double* s2) const
 {
   static const G4double EPS = DBL_EPSILON;  // Precision constant,
                                             // originally it was 1E-6
   G4double x0 = p.x(), y0 = p.y(), z0 = p.z();
   G4double tx = v.x(), ty = v.y(), tz = v.z();
 
-  // Value of radical can be inaccurate due to loss of precision
-  // if to calculate the coefficiets a,b,c like the following:
-  //     G4double a = tx*tx + ty*ty - sqr(B*tz);
-  //     G4double b = 2*( x0*tx + y0*ty - B*(A + B*z0)*tz);
-  //     G4double c = x0*x0 + y0*y0 - sqr(A + B*z0);
-  //
-  // For more accurate calculation of radical the coefficients
-  // are splitted in two components, radial and along z-axis
-  //
-  G4double ar = tx * tx + ty * ty;
-  G4double az = sqr(B * tz);
-  G4double br = 2 * (x0 * tx + y0 * ty);
-  G4double bz = 2 * B * (A + B * z0) * tz;
-  G4double cr = x0 * x0 + y0 * y0;
-  G4double cz = sqr(A + B * z0);
+  if (B == 0.)
+  {
+    return LineHitsCylinder(p, v, s1, s2);
+  }
 
-  // Instead radical = b*b - 4*a*c
-  G4double arcz = 4 * ar * cz;
-  G4double azcr = 4 * az * cr;
-  G4double radical =
-    (br * br - 4 * ar * cr) + ((std::max(arcz, azcr) - 2 * bz * br) + std::min(arcz, azcr));
+  const G4double radius = A + B * z0;
+  const G4double vzRadius = B * tz;
+  G4double a = tx * tx + ty * ty - vzRadius * vzRadius;
+  G4double b = 2. * (x0 * tx + y0 * ty - radius * vzRadius);
+  G4double c = x0 * x0 + y0 * y0 - radius * radius;
 
-  // Find the coefficients
-  G4double a = ar - az;
-  G4double b = br - bz;
-  G4double c = cr - cz;
+  // Evaluate the discriminant geometrically to retain shallow crossings.
+  //
+  const G4double cross = x0 * ty - y0 * tx;
+  const G4double dx = radius * tx - vzRadius * x0;
+  const G4double dy = radius * ty - vzRadius * y0;
+  G4double radical = 4. * (dx * dx + dy * dy - cross * cross);
+  // Near a generator, keep the discriminant consistent with the rounded
+  // coefficients to avoid manufacturing a finite intersection.
+  if (std::fabs(a) <= 32. * EPS * (tx * tx + ty * ty + vzRadius * vzRadius))
+  {
+    radical = std::fma(-4. * a, c, b * b);
+  }
 
   if (radical < -EPS * std::fabs(b))
   {
@@ -251,7 +305,10 @@ G4int G4IntersectingCone::LineHitsCone1(const G4ThreeVector& p, const G4ThreeVec
     }
     if (A + B * (z0 + (*s1) * tz) < 0)
     {
-      return 0;
+      // Roundoff near the apex can put only the first root on the other cone.
+      //
+      *s1 = *s2;
+      return A + B * (z0 + (*s1) * tz) < 0 ? 0 : 1;
     }
     return 2;
   }
@@ -261,6 +318,23 @@ G4int G4IntersectingCone::LineHitsCone1(const G4ThreeVector& p, const G4ThreeVec
     sa = q / a;
     sb = c / q;
     *s1 = (B * tz > 0) ^ (sa > sb) ? sb : sa;
+
+    const G4double hitZ = z0 + *s1 * tz;
+    const G4double hitR = A + B * hitZ;
+    if (*s1 > 0. && (hitZ < zLo || hitZ > zHi) && hitR >= rLo && hitR <= rHi)
+    {
+      // A grazing axial ray can meet a shallow cone just beyond its end.
+      // Snap to the end plane only within radial surface tolerance.
+      //
+      static const G4double tolerance =
+        0.5 * G4GeometryTolerance::GetInstance()->GetSurfaceTolerance();
+      const G4double endZ = hitZ < zLo ? zLo + tolerance : zHi - tolerance;
+      const G4double endS = (endZ - z0) / tz;
+      if (std::abs((p + endS * v).perp() - (A + B * endZ)) <= tolerance)
+      {
+        *s1 = endS;
+      }
+    }
     return 1;
   }
 
@@ -301,7 +375,7 @@ G4int G4IntersectingCone::LineHitsCone1(const G4ThreeVector& p, const G4ThreeVec
 // thus, same as in case 1 ( since sign(tz/B) = sign(tz*B) )
 //
 G4int G4IntersectingCone::LineHitsCone2(const G4ThreeVector& p, const G4ThreeVector& v,
-                                        G4double* s1, G4double* s2)
+                                        G4double* s1, G4double* s2) const
 {
   static const G4double EPS = DBL_EPSILON;  // Precision constant,
                                             // originally it was 1E-6
@@ -321,34 +395,34 @@ G4int G4IntersectingCone::LineHitsCone2(const G4ThreeVector& p, const G4ThreeVec
     return 1;
   }
 
-  // Value of radical can be inaccurate due to loss of precision
-  // if to calculate the coefficiets a,b,c like the following:
-  //   G4double a = tz*tz - B2*(tx*tx + ty*ty);
-  //   G4double b = 2*( (z0-A)*tz - B2*(x0*tx + y0*ty) );
-  //   G4double c = sqr(z0-A) - B2*( x0*x0 + y0*y0 );
+  const G4double z = z0 - A;
+  G4double a = tz * tz - B2 * (tx * tx + ty * ty);
+  G4double b = 2. * (z * tz - B2 * (x0 * tx + y0 * ty));
+  G4double c = z * z - B2 * (x0 * x0 + y0 * y0);
+
+  // Evaluate the discriminant geometrically to retain shallow crossings.
   //
-  // For more accurate calculation of radical the coefficients
-  // are splitted in two components, radial and along z-axis
-  //
-  G4double B2 = B * B;
-
-  G4double az = tz * tz;
-  G4double ar = B2 * (tx * tx + ty * ty);
-  G4double bz = 2 * (z0 - A) * tz;
-  G4double br = 2 * B2 * (x0 * tx + y0 * ty);
-  G4double cz = sqr(z0 - A);
-  G4double cr = B2 * (x0 * x0 + y0 * y0);
-
-  // Instead radical = b*b - 4*a*c
-  G4double arcz = 4 * ar * cz;
-  G4double azcr = 4 * az * cr;
-  G4double radical =
-    (br * br - 4 * ar * cr) + ((std::max(arcz, azcr) - 2 * bz * br) + std::min(arcz, azcr));
-
-  // Find the coefficients
-  G4double a = az - ar;
-  G4double b = bz - br;
-  G4double c = cz - cr;
+  const G4double cross = x0 * ty - y0 * tx;
+  const G4double dx = z * tx - tz * x0;
+  const G4double dy = z * ty - tz * y0;
+  G4double radical = 4. * B2 * (dx * dx + dy * dy - B2 * cross * cross);
+  if (std::fabs(a) <= 32. * EPS * (tz * tz + B2 * (tx * tx + ty * ty)))
+  {
+    // Near a generator, factor the coefficients as well as the discriminant.
+    // Subtracting squared coordinates loses the entry point near the apex.
+    const G4double r = p.perp();
+    const G4double vt = std::sqrt(tx * tx + ty * ty);
+    // Keep the radial speed consistent with vt for meridional rays.
+    const G4double vr =
+      r > 0. ? std::copysign(std::sqrt(std::max(0., tx * tx + ty * ty - (cross / r) * (cross / r))),
+                             x0 * tx + y0 * ty)
+             : 0.;
+    const G4double dr = std::fma(-B, r, z);
+    a = std::fma(-B, vt, tz) * std::fma(B, vt, tz);
+    b = dr * std::fma(B, vr, tz) + std::fma(B, r, z) * std::fma(-B, vr, tz);
+    c = dr * std::fma(B, r, z);
+    radical = std::fma(-4. * a, c, b * b);
+  }
 
   if (radical < -EPS * std::fabs(b))
   {
@@ -392,7 +466,10 @@ G4int G4IntersectingCone::LineHitsCone2(const G4ThreeVector& p, const G4ThreeVec
     }
     if ((z0 + (*s1) * tz - A) / B < 0)
     {
-      return 0;
+      // Roundoff near the apex can put only the first root on the other cone.
+      //
+      *s1 = *s2;
+      return (z0 + (*s1) * tz - A) / B < 0 ? 0 : 1;
     }
     return 2;
   }

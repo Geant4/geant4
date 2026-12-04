@@ -1,9 +1,17 @@
 # Example B1Con History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
 
+-------------------------------------------------------------------------------
+
+## 2026-10-28 I. Hrivnacova (B1Con-V11-04-00)
+- Retain event identifiers when accumulating energy deposits and restore event
+  order after worker merging before calculating convergence histories.
+- Refresh envelope and scoring-volume pointers after geometry reconstruction.
+- Release the convergence tester on empty-run exit.
+- Developed with assistance from OpenAI Codex (GPT-6).
 
 ## 2023-11-14 I. Hrivnacova (B1Con-V11-01-02)
 - Fixes for Doxygen:

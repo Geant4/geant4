@@ -25,23 +25,29 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
 // GRScoreWriter.hh
 //   Defines the printout format of primitive scorer
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#ifndef GRScoreWriter_h
-#define GRScoreWriter_h 1
+#ifndef GRSCOREWRITER_H
+#define GRSCOREWRITER_H
 
 #include "G4Types.hh"
 #include "G4VScoreWriter.hh"
@@ -54,13 +60,10 @@ class GRScoreWriter : public G4VScoreWriter
 
   public:
     // store a quantity into a file
-    virtual void DumpQuantityToFile(const G4String& psName,
-                                    const G4String& fileName,
+    virtual void DumpQuantityToFile(const G4String& psName, const G4String& fileName,
                                     const G4String& option);
     // store all quantities into a file
-    virtual void DumpAllQuantitiesToFile(const G4String& fileName,
-                                       const G4String& option);
-
+    virtual void DumpAllQuantitiesToFile(const G4String& fileName, const G4String& option);
 };
 
 #endif

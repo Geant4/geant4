@@ -24,8 +24,8 @@
 // ********************************************************************
 //
 
-#ifndef MolecularChemistryList_hh
-#define MolecularChemistryList_hh 1
+#ifndef MOLECULARCHEMISTRYLIST_HH
+#define MOLECULARCHEMISTRYLIST_HH
 
 #include "G4VPhysicsConstructor.hh"
 #include "G4VUserChemistryList.hh"

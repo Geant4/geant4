@@ -64,34 +64,43 @@ class G4GeomSplitter
      */
     T* Reallocate(G4int size)
     {
-      G4int oldspace = totalspace;
-      totalspace = size;
-      T* newoffset = (T*)std::realloc(offset, totalspace * sizeof(T));
-      if (newoffset != nullptr && totalspace > oldspace)
+      G4int oldspace = workertotalspace;
+      workertotalspace = size;
+      T* newoffset = (T*)std::realloc(offset, workertotalspace * sizeof(T));
+      if (newoffset != nullptr && workertotalspace > oldspace)
       {
-        std::uninitialized_value_construct(newoffset + oldspace, newoffset + totalspace);
+        std::uninitialized_value_construct(newoffset + oldspace, newoffset + workertotalspace);
       }
       return newoffset;
     }
 
     /**
-     * Invoked by the master or work thread to create a new subinstance
+     * Invoked by the master or worker thread to create a new subinstance
      * whenever a new split class instance is created.
      */
     G4int CreateSubInstance()
     {
       G4AutoLock l(&mutex);
       ++totalobj;
-      if (totalobj > totalspace)
+      if (totalobj > workertotalspace)
       {
-        offset = Reallocate(totalspace + 512);
+        const G4bool copyShared = (offset == nullptr && sharedOffset != nullptr);
+        T* previousSharedOffset = sharedOffset;
+        const G4int previousSharedSpace = totalspace;
+
+        offset = Reallocate(totalobj + 512);
         if (offset == nullptr)
         {
           G4Exception("G4GeomSPlitter::CreateSubInstance()", "OutOfMemory", FatalException,
                       "Cannot malloc space!");
         }
-        sharedOffset = offset;
+        if (copyShared)
+        {
+          std::memcpy(offset, previousSharedOffset, previousSharedSpace * sizeof(T));
+        }
       }
+      totalspace = workertotalspace;
+      sharedOffset = offset;
       return (totalobj - 1);
     }
 
@@ -179,6 +188,7 @@ class G4GeomSplitter
       }
       std::free(offset);
       offset = nullptr;
+      workertotalspace = 0;
     }
 
     // Extension - to allow sharing of workspaces
@@ -216,6 +226,9 @@ class G4GeomSplitter
 
     G4GEOM_DLL static G4ThreadLocal T* offset;
 
+    /** Capacity of the subinstance array owned by the current thread. */
+    G4GEOM_DLL static G4ThreadLocal G4int workertotalspace;
+
   private:
 
     G4int totalobj{0};
@@ -226,5 +239,8 @@ class G4GeomSplitter
 
 template<typename T>
 G4ThreadLocal T* G4GeomSplitter<T>::offset = nullptr;
+
+template<typename T>
+G4ThreadLocal G4int G4GeomSplitter<T>::workertotalspace = 0;
 
 #endif

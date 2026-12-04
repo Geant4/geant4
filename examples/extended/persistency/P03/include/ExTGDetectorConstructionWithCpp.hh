@@ -26,8 +26,8 @@
 /// \file ExTGDetectorConstructionWithCpp.hh
 /// \brief Definition of the ExTGDetectorConstructionWithCpp class
 
-#ifndef ExTGDetectorConstructionWithCpp_HH
-#define ExTGDetectorConstructionWithCpp_HH
+#ifndef EXTGDETECTORCONSTRUCTIONWITHCPP_HH
+#define EXTGDETECTORCONSTRUCTIONWITHCPP_HH
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"

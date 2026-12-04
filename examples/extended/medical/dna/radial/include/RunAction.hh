@@ -38,15 +38,15 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
 #include "DetectorConstruction.hh"
 #include "Run.hh"
 
 #include "G4UserRunAction.hh"
-
 #include "globals.hh"
+
 #include <iostream>
 
 class G4Run;
@@ -61,13 +61,13 @@ class RunAction : public G4UserRunAction
     void EndOfRunAction(const G4Run*) override;
     G4Run* GenerateRun() override;
 
-    void AddDoseCyl(G4int i, G4double x) {fCylDose[i] +=x;}
-    G4double GetDoseCyl(G4int i) {return fCylDose[i];}
+    void AddDoseCyl(G4int i, G4double x) { fCylDose[i] += x; }
+    G4double GetDoseCyl(G4int i) { return fCylDose[i]; }
 
   private:
     DetectorConstruction* fMyDetectorConstruction = nullptr;
     Run* fRun = nullptr;
 
-    G4double * fCylDose = nullptr;
+    G4double* fCylDose = nullptr;
 };
 #endif

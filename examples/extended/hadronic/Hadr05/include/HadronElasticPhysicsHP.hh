@@ -26,8 +26,8 @@
 /// \file HadronElasticPhysicsHP.hh
 /// \brief Definition of the HadronElasticPhysicsHP class
 
-#ifndef HadronElasticPhysicsHP_h
-#define HadronElasticPhysicsHP_h 1
+#ifndef HADRONELASTICPHYSICSHP_H
+#define HADRONELASTICPHYSICSHP_H
 
 #include "G4HadronElasticPhysics.hh"
 #include "globals.hh"

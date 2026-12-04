@@ -10,7 +10,7 @@
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -156,7 +156,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -355,6 +354,23 @@ nuclearStopping:  for GenericIon SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+nuclearStopping:  for He3 SubType=8 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -371,6 +387,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
 nuclearStopping:  for alpha SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV  deltaVI
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -397,6 +452,32 @@ hPairProd:  for anti_proton  XStype:1  SubType=4
       Sampling table 17x1001, from 7.50618 GeV to 100 TeV 
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
            hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -554,6 +635,32 @@ hPairProd:  for pi-  XStype:1  SubType=4
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
            hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
 
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV  deltaVI
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV  deltaVI
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
+
 ========= Table of registered couples ============================
 
 Index : 0     used in the geometry : Yes
@@ -593,21 +700,21 @@ N=17 V[N]={906770732717044781, 629165745432651234, 1235682547346241386, 68420008
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=2.910000s Real=2.921678s Sys=0.000000s
+  User=2.760000s Real=2.762820s Sys=0.000000s
 
  The run consists of 10000 proton of 160 MeV through 20 cm  of G4_WATER (density: 1 g/cm3 )
 
- Projected Range= 17.7732 cm    rms= 1.90601 mm 
- Mean number of primary steps = 188.689
+ Projected Range= 17.7719 cm    rms= 2.09899 mm 
+ Mean number of primary steps = 187.68
  Total energy deposit= 160 MeV
- niel energy deposit = 202.575 eV 
+ niel energy deposit = 202.855 eV 
 
 ---------------------------------------------------------
  Cumulated Doses : 	Edep      	Edep/Ebeam 	Dose
- tally 0: 	 	4.67581 GeV	0.292238 % 	9.36434e-05 Gy
- tally 1: 	 	4.89458 GeV	0.305911 % 	9.80248e-05 Gy
- tally 2: 	 	3.19262 GeV	0.199538 % 	6.39392e-05 Gy
- tally 3: 	 	1.91512 GeV	0.119695 % 	3.83544e-05 Gy
+ tally 0: 	 	4.61374 GeV	0.288359 % 	9.24003e-05 Gy
+ tally 1: 	 	4.87748 GeV	0.304843 % 	9.76824e-05 Gy
+ tally 2: 	 	3.24511 GeV	0.202819 % 	6.49904e-05 Gy
+ tally 3: 	 	1.86634 GeV	0.116646 % 	3.73776e-05 Gy
 
 ---------------------------------------------------------
 
@@ -615,7 +722,7 @@ Run Summary
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={1977530328374545297, 1729316680333847506, 599154966894188554, 2117744743875538681, 1041887352444310456, 776146559772282207, 1517926034054799034, 2057218192226586885, 366228137294982488, 1796781446965429271, 1425476409199349512, 1465238025581534622, 1715937155393347713, 898022979437554705, 759906721412583870, 1412493231101560075, 1001387414217591879} counter= 7sumtot= 1905809295656787196
+N=17 V[N]={963079300867600365, 815486891809765565, 1607854559818954547, 2012824344952844240, 685350350163593681, 265564978435852352, 755573679770563319, 240800997828177761, 2294516270773795231, 1657408143380288168, 1785898629695782321, 581825126687631673, 245656729920824363, 1267512674681510997, 509598033028492581, 1856137782881918399, 727332912942650037} counter= 14sumtot= 2131520343144387943
 ---------------------------------------
 /gun/particle ion
 /gun/ion 6 12 6
@@ -647,27 +754,27 @@ Index : 1     used in the geometry : Yes
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={1977530328374545297, 1729316680333847506, 599154966894188554, 2117744743875538681, 1041887352444310456, 776146559772282207, 1517926034054799034, 2057218192226586885, 366228137294982488, 1796781446965429271, 1425476409199349512, 1465238025581534622, 1715937155393347713, 898022979437554705, 759906721412583870, 1412493231101560075, 1001387414217591879} counter= 7sumtot= 1905809295656787196
+N=17 V[N]={963079300867600365, 815486891809765565, 1607854559818954547, 2012824344952844240, 685350350163593681, 265564978435852352, 755573679770563319, 240800997828177761, 2294516270773795231, 1657408143380288168, 1785898629695782321, 581825126687631673, 245656729920824363, 1267512674681510997, 509598033028492581, 1856137782881918399, 727332912942650037} counter= 14sumtot= 2131520343144387943
 ---------------------------------------
 --> Event 0 starts.
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=1.100000s Real=1.101629s Sys=0.000000s
+  User=1.080000s Real=1.076818s Sys=0.000000s
 
  The run consists of 1000 C12 of 3.5 GeV through 20 cm  of G4_WATER (density: 1 g/cm3 )
 
- Projected Range= 16.5406 cm    rms= 544.392 um 
- Mean number of primary steps = 154.482
- Total energy deposit= 3.49999 GeV
- niel energy deposit = 293.092 keV
+ Projected Range= 16.5407 cm    rms= 517.852 um 
+ Mean number of primary steps = 154.035
+ Total energy deposit= 3.49998 GeV
+ niel energy deposit = 292.611 keV
 
 ---------------------------------------------------------
  Cumulated Doses : 	Edep      	Edep/Ebeam 	Dose
- tally 0: 	 	11.2285 GeV	0.320815 % 	0.000224876 Gy
- tally 1: 	 	12.5309 GeV	0.358026 % 	0.000250959 Gy
- tally 2: 	 	14.6846 GeV	0.419561 % 	0.000294092 Gy
- tally 3: 	 	22.4118 GeV	0.640337 % 	0.000448845 Gy
+ tally 0: 	 	10.69 GeV	0.305427 % 	0.00021409 Gy
+ tally 1: 	 	12.6345 GeV	0.360986 % 	0.000253034 Gy
+ tally 2: 	 	15.348 GeV	0.438514 % 	0.000307377 Gy
+ tally 3: 	 	24.1339 GeV	0.689539 % 	0.000483334 Gy
 
 ---------------------------------------------------------
 
@@ -675,7 +782,7 @@ Run Summary
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={1134735856628873927, 1702827393095681930, 967394262669171591, 1364617224472394647, 297577369889067204, 2135528106829755522, 1121389829743587467, 197205725448520735, 1216869144434551553, 1604776397220606748, 236382309530914068, 2064020914277077750, 1816602856592428759, 1025191117901252202, 291333781692357522, 2174998253260930642, 443203755220717233} counter= 15sumtot= 1347910225198337892
+N=17 V[N]={1225680878074460767, 760360348347313488, 994382289285004837, 511465848061204206, 1122841963324591721, 2233255752018243735, 2163337977911192573, 1521813307269829789, 329862861357607233, 216026743246357559, 879291625814227582, 2241387958233714645, 301016260595749408, 651887239501731852, 1571173022221347841, 748984213460197444, 1177338255534159235} counter= 17sumtot= 203362470547382307
 ---------------------------------------
 /testem/det/tallyNumber 0
 /testem/det/setMat G4_Cu
@@ -696,12 +803,10 @@ Index : 0     used in the geometry : Yes
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
-Index : 1     used in the geometry : Yes
+Index : 1     used in the geometry : No 
  Material : G4_WATER
  Range cuts        :  gamma  1 mm     e-  1 mm     e+  1 mm  proton 1 mm 
  Energy thresholds :  gamma  2.93547 keV    e-  351.353 keV    e+  341.657 keV proton 100 keV
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
 
 Index : 2     used in the geometry : Yes
  Material : G4_Cu
@@ -718,25 +823,25 @@ Index : 2     used in the geometry : Yes
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={1134735856628873927, 1702827393095681930, 967394262669171591, 1364617224472394647, 297577369889067204, 2135528106829755522, 1121389829743587467, 197205725448520735, 1216869144434551553, 1604776397220606748, 236382309530914068, 2064020914277077750, 1816602856592428759, 1025191117901252202, 291333781692357522, 2174998253260930642, 443203755220717233} counter= 15sumtot= 1347910225198337892
+N=17 V[N]={1225680878074460767, 760360348347313488, 994382289285004837, 511465848061204206, 1122841963324591721, 2233255752018243735, 2163337977911192573, 1521813307269829789, 329862861357607233, 216026743246357559, 879291625814227582, 2241387958233714645, 301016260595749408, 651887239501731852, 1571173022221347841, 748984213460197444, 1177338255534159235} counter= 17sumtot= 203362470547382307
 ---------------------------------------
 --> Event 0 starts.
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.550000s Real=0.545892s Sys=0.000000s
+  User=0.510000s Real=0.508681s Sys=0.000000s
 
  The run consists of 1000 kaon+ of 100 MeV through 20 cm  of G4_Cu (density: 8.96 g/cm3 )
 
- Projected Range= 2.14952 cm    rms= 1.70774 mm 
- Mean number of primary steps = 20.142
- Total energy deposit= 287.802 MeV
+ Projected Range= 2.07202 cm    rms= 1.56563 mm 
+ Mean number of primary steps = 18.941
+ Total energy deposit= 284.193 MeV
  niel energy deposit = 0 eV 
 
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={498793982906757158, 1333325794366927706, 1859275236912479414, 2214273714205339024, 1978123925828255890, 2287454490558163640, 1293270405994658654, 1549050764113981716, 731644666391020088, 633042433144586411, 1154733537702752069, 1248172723100099615, 786837095204673681, 1823164425892143525, 74000615309688355, 945427122674033277, 1020202241957735496} counter= 8sumtot= 678206093340050160
+N=17 V[N]={2167721345280858547, 2149386943420737198, 2193489788644483001, 304196546776966105, 284255105312650126, 2188985691697330434, 2098806981620388347, 1442705072636781963, 1593350375174477324, 378851357500126246, 972424256543645924, 2214312767457500142, 1412649302171461639, 998931071144095661, 1441628770751446972, 827740137065377030, 167069087413177510} counter= 11sumtot= 2083917517688258610
 ---------------------------------------
 /testem/det/setMat TechVacuum
 /gun/particle alpha
@@ -756,12 +861,10 @@ Index : 0     used in the geometry : Yes
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
-Index : 1     used in the geometry : Yes
+Index : 1     used in the geometry : No 
  Material : G4_WATER
  Range cuts        :  gamma  1 mm     e-  1 mm     e+  1 mm  proton 1 mm 
  Energy thresholds :  gamma  2.93547 keV    e-  351.353 keV    e+  341.657 keV proton 100 keV
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
 
 Index : 2     used in the geometry : No 
  Material : G4_Cu
@@ -783,25 +886,25 @@ Index : 3     used in the geometry : Yes
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={498793982906757158, 1333325794366927706, 1859275236912479414, 2214273714205339024, 1978123925828255890, 2287454490558163640, 1293270405994658654, 1549050764113981716, 731644666391020088, 633042433144586411, 1154733537702752069, 1248172723100099615, 786837095204673681, 1823164425892143525, 74000615309688355, 945427122674033277, 1020202241957735496} counter= 8sumtot= 678206093340050160
+N=17 V[N]={2167721345280858547, 2149386943420737198, 2193489788644483001, 304196546776966105, 284255105312650126, 2188985691697330434, 2098806981620388347, 1442705072636781963, 1593350375174477324, 378851357500126246, 972424256543645924, 2214312767457500142, 1412649302171461639, 998931071144095661, 1441628770751446972, 827740137065377030, 167069087413177510} counter= 11sumtot= 2083917517688258610
 ---------------------------------------
 --> Event 0 starts.
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=0.000000s Real=0.000216s Sys=0.000000s
+  User=0.000000s Real=0.000204s Sys=0.000000s
 
  The run consists of 100 alpha of 265 eV  through 20 cm  of TechVacuum (density: 0.01 mg/cm3)
 
  Projected Range= 0 fm    rms= 0 fm 
- Mean number of primary steps = 1
- Total energy deposit= 265 eV 
+ Mean number of primary steps = 0
+ Total energy deposit= 0 eV 
  niel energy deposit = 0 eV 
 
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={72757265141181008, 1241562195926530674, 1903224814593747837, 695014525939476892, 1019811483776361975, 373097475586006343, 2185547019848260287, 162909441854931540, 2212705336736772692, 1978482413253916738, 1375561734913359227, 1674495284634676669, 453756941200804336, 1435445314295159592, 1883160187364398314, 1220867336824578289, 1460317297198728179} counter= 16sumtot= 596128986165645033
+N=17 V[N]={476197147906477746, 1593806694371965563, 1387788221722922164, 246248075959790895, 1522024126892599406, 1054913654155786273, 83957588952650187, 1592700475277866029, 1171024201452991476, 1693805475594494538, 1417908573471396635, 179544392796647731, 761849642028729500, 2116697354099376706, 318331361312743684, 2025222323022695624, 612667479506221586} counter= 3sumtot= 2113785724029498086
 ---------------------------------------
 /testem/det/setMat G4_WATER
 /gun/particle alpha
@@ -846,25 +949,25 @@ Index : 3     used in the geometry : No
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={72757265141181008, 1241562195926530674, 1903224814593747837, 695014525939476892, 1019811483776361975, 373097475586006343, 2185547019848260287, 162909441854931540, 2212705336736772692, 1978482413253916738, 1375561734913359227, 1674495284634676669, 453756941200804336, 1435445314295159592, 1883160187364398314, 1220867336824578289, 1460317297198728179} counter= 16sumtot= 596128986165645033
+N=17 V[N]={476197147906477746, 1593806694371965563, 1387788221722922164, 246248075959790895, 1522024126892599406, 1054913654155786273, 83957588952650187, 1592700475277866029, 1171024201452991476, 1693805475594494538, 1417908573471396635, 179544392796647731, 761849642028729500, 2116697354099376706, 318331361312743684, 2025222323022695624, 612667479506221586} counter= 3sumtot= 2113785724029498086
 ---------------------------------------
 --> Event 0 starts.
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=0.000000s Real=0.004828s Sys=0.000000s
+  User=0.000000s Real=0.005151s Sys=0.000000s
 
  The run consists of 100 alpha of 100 MeV through 20 cm  of G4_WATER (density: 1 g/cm3 )
 
- Projected Range= 6.45225 mm    rms= 43.6087 um 
- Mean number of primary steps = 30.49
+ Projected Range= 6.45309 mm    rms= 46.6653 um 
+ Mean number of primary steps = 29.46
  Total energy deposit= 100 MeV
- niel energy deposit = 10.6804 keV
+ niel energy deposit = 10.4958 keV
 
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={1628029761425640360, 458958458027641327, 390347704765403447, 580788072767103151, 749368868450807000, 1756205226767200979, 1042794989195220695, 790179057820854349, 2240853795350832385, 1071287123439402651, 1974317974779724704, 1346749469220761713, 638623485416211141, 1250726678537376746, 331600532886013052, 2153982981544156303, 470891157421483377} counter= 14sumtot= 428961264106281772
+N=17 V[N]={318512423590810422, 1982005854024065121, 569643987465012661, 856382246947924106, 947235768709934586, 2101939687448541866, 2003390291065000032, 1102744554864811187, 938866573664595316, 1773744285529400436, 1662249985754513049, 1769206107340352275, 901197010149405932, 1133957888101713261, 398335071318083767, 1177535471908145641, 1351787726462184393} counter= 3sumtot= 236147851421248492
 ---------------------------------------
 /testem/det/setMat G4_Si
 /gun/particle ion
@@ -886,12 +989,10 @@ Index : 0     used in the geometry : Yes
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
-Index : 1     used in the geometry : Yes
+Index : 1     used in the geometry : No 
  Material : G4_WATER
  Range cuts        :  gamma  2 um     e-  2 um     e+  2 um  proton 2 um 
  Energy thresholds :  gamma  990 eV     e-  990 eV     e+  990 eV  proton 200 eV 
- Region(s) which use this couple : 
-    DefaultRegionForTheWorld
 
 Index : 2     used in the geometry : No 
  Material : G4_Cu
@@ -918,25 +1019,25 @@ Index : 4     used in the geometry : Yes
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={1628029761425640360, 458958458027641327, 390347704765403447, 580788072767103151, 749368868450807000, 1756205226767200979, 1042794989195220695, 790179057820854349, 2240853795350832385, 1071287123439402651, 1974317974779724704, 1346749469220761713, 638623485416211141, 1250726678537376746, 331600532886013052, 2153982981544156303, 470891157421483377} counter= 14sumtot= 428961264106281772
+N=17 V[N]={318512423590810422, 1982005854024065121, 569643987465012661, 856382246947924106, 947235768709934586, 2101939687448541866, 2003390291065000032, 1102744554864811187, 938866573664595316, 1773744285529400436, 1662249985754513049, 1769206107340352275, 901197010149405932, 1133957888101713261, 398335071318083767, 1177535471908145641, 1351787726462184393} counter= 3sumtot= 236147851421248492
 ---------------------------------------
 --> Event 0 starts.
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=2.770000s Real=2.803301s Sys=0.030000s
+  User=1.160000s Real=1.168795s Sys=0.000000s
 
  The run consists of 10 Xe131 of 1.217 GeV through 20 cm  of G4_Si (density: 2.33 g/cm3 )
 
- Projected Range= 126.279 um    rms= 39.827 um 
- Mean number of primary steps = 77346.6
- Total energy deposit= 1.21813 GeV
- niel energy deposit = 7.41176 MeV
+ Projected Range= 93.647 um    rms= 624.308 nm 
+ Mean number of primary steps = 34412.4
+ Total energy deposit= 1.21809 GeV
+ niel energy deposit = 7.70131 MeV
 
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={224863171027888083, 731470446984944522, 1386982938065036441, 1371771521050525663, 1418811582367184087, 1570125696269264451, 31101136242617130, 495306696482745278, 932184571572923750, 591694442679677641, 1363136017208714502, 1363117246172088371, 466843937612339099, 2065217716087262063, 1406988387603927103, 2265304986500808707, 84391634908402289} counter= 11sumtot= 1628411064340491523
+N=17 V[N]={2228939322956629001, 1204073323726957263, 683379464595636488, 1108031890881169591, 546417818833860176, 1544998790426765667, 1643932289366087966, 782057374229253575, 424674417896658942, 849743017326371196, 526414552689932944, 1952062308571485875, 1242749143142334130, 244614878468270444, 824027388494328678, 937145837972677150, 1607798717529320023} counter= 4sumtot= 2210159472611881452
 ---------------------------------------
 /testem/det/setMat Water_1.05
 /gun/particle proton
@@ -996,27 +1097,27 @@ Index : 5     used in the geometry : Yes
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={224863171027888083, 731470446984944522, 1386982938065036441, 1371771521050525663, 1418811582367184087, 1570125696269264451, 31101136242617130, 495306696482745278, 932184571572923750, 591694442679677641, 1363136017208714502, 1363117246172088371, 466843937612339099, 2065217716087262063, 1406988387603927103, 2265304986500808707, 84391634908402289} counter= 11sumtot= 1628411064340491523
+N=17 V[N]={2228939322956629001, 1204073323726957263, 683379464595636488, 1108031890881169591, 546417818833860176, 1544998790426765667, 1643932289366087966, 782057374229253575, 424674417896658942, 849743017326371196, 526414552689932944, 1952062308571485875, 1242749143142334130, 244614878468270444, 824027388494328678, 937145837972677150, 1607798717529320023} counter= 4sumtot= 2210159472611881452
 ---------------------------------------
 --> Event 0 starts.
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.280000s Real=0.282566s Sys=0.000000s
+  User=0.280000s Real=0.277986s Sys=0.000000s
 
  The run consists of 1000 proton of 160 MeV through 20 cm  of Water_1.05 (density: 1.05 g/cm3 )
 
- Projected Range= 16.9313 cm    rms= 1.80453 mm 
- Mean number of primary steps = 180.287
+ Projected Range= 16.9217 cm    rms= 1.84623 mm 
+ Mean number of primary steps = 179.153
  Total energy deposit= 160 MeV
- niel energy deposit = 171.711 eV 
+ niel energy deposit = 190.578 eV 
 
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={583076060096008886, 230131812071297605, 1472736758568585386, 207472065217666568, 1037915918419427932, 1968928110411836608, 1005973619846998279, 1724831012801756590, 1288597958803817934, 805602872158292749, 1069171905108183147, 1744284754140659879, 701890051413350998, 506807524626980284, 1565023649828892066, 472679626166642772, 397528717891501238} counter= 4sumtot= 641751353076041264
+N=17 V[N]={745551477725069266, 1035921861176321669, 1567405046736467176, 222880746511518973, 1452241225719139706, 1345617765195478133, 351669120256778288, 1167002409648206378, 691681963730014108, 170726928933738253, 1532764259860513222, 598659919201929705, 1227698301722223182, 61063134358245251, 416982716743816087, 1801546544229293198, 886685990291427903} counter= 5sumtot= 1441041356758016792
 ---------------------------------------
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 10 of which, static: 0
-Dynamic pools deleted: 10 / Total memory freed: 58 MB
+Dynamic pools deleted: 10 / Total memory freed: 15 MB
 ============================================================

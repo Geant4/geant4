@@ -140,7 +140,8 @@ void PhysicsList::ConstructProcess()
 
   // example of Get process
   auto process = GetProcess("RadioactiveDecay");
-  if (process != nullptr) {
+  if (process != nullptr)
+  {
     G4cout << "\n  GetProcess : " << process->GetProcessName() << G4endl;
   }
 }
@@ -149,73 +150,87 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
 
   if (name == fEmName) return;
 
-  if (name == "local") {
+  if (name == "local")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new PhysListEmStandard(name);
   }
-  else if (name == "emstandard_opt0") {
+  else if (name == "emstandard_opt0")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics();
   }
-  else if (name == "emstandard_opt1") {
+  else if (name == "emstandard_opt1")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option1();
   }
-  else if (name == "emstandard_opt2") {
+  else if (name == "emstandard_opt2")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option2();
   }
-  else if (name == "emstandard_opt3") {
+  else if (name == "emstandard_opt3")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option3();
   }
-  else if (name == "emstandard_opt4") {
+  else if (name == "emstandard_opt4")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option4();
   }
-  else if (name == "emstandardSS") {
+  else if (name == "emstandardSS")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysicsSS();
   }
-  else if (name == "emstandardGS") {
+  else if (name == "emstandardGS")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysicsGS();
   }
-  else if (name == "emstandardWVI") {
+  else if (name == "emstandardWVI")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysicsWVI();
   }
-  else if (name == "emlivermore") {
+  else if (name == "emlivermore")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmLivermorePhysics();
   }
-  else if (name == "empenelope") {
+  else if (name == "empenelope")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmPenelopePhysics();
   }
-  else if (name == "emlowenergy") {
+  else if (name == "emlowenergy")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmLowEPPhysics();
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
            << " is not defined" << G4endl;
   }
@@ -238,7 +253,8 @@ void PhysicsList::AddDecay()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     if (fDecayProcess->IsApplicable(*particle) && !particle->IsShortLived())
       ph->RegisterProcess(fDecayProcess, particle);
@@ -255,7 +271,8 @@ void PhysicsList::AddRadioactiveDecay()
   radioactiveDecay->SetARM(armFlag);  // Atomic Rearangement
 
   // atomic de-excitation module
-  if (armFlag) {
+  if (armFlag)
+  {
     G4EmParameters::Instance()->SetAuger(true);
     G4EmParameters::Instance()->SetDeexcitationIgnoreCut(true);
   }
@@ -278,7 +295,8 @@ void PhysicsList::AddStepMax()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
@@ -312,7 +330,8 @@ G4VProcess* PhysicsList::GetProcess(const G4String& processName) const
   G4ParticleDefinition* particle = G4GenericIon::GenericIon();
   G4ProcessVector* procList = particle->GetProcessManager()->GetProcessList();
   G4int nbProc = particle->GetProcessManager()->GetProcessListLength();
-  for (G4int k = 0; k < nbProc; k++) {
+  for (G4int k = 0; k < nbProc; k++)
+  {
     G4VProcess* process = (*procList)[k];
     if (process->GetProcessName() == processName) return process;
   }

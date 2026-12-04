@@ -19,7 +19,7 @@
 /run/initialize
 #
 /testem/gun/setDefault
-/gun/particle pi+ 
+/gun/particle pi+
 /gun/energy 5 GeV
 #
 /run/printProgress 10000

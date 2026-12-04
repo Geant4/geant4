@@ -197,6 +197,60 @@ class G4VTwistedFaceted : public G4VSolid
 
   private:
 
+    // A lateral face is planar in the coordinates obtained by undoing the
+    // z-dependent translation and rotation.  Along a ray its signed plane
+    // function therefore has this form.  Interior points have value <= 0.
+    struct RayFaceFunction
+    {
+        G4double a0 = 0.;
+        G4double a1 = 0.;
+        G4double b0 = 0.;
+        G4double b1 = 0.;
+        G4double c0 = 0.;
+        G4double c1 = 0.;
+        G4double phi0 = 0.;
+        G4double omega = 0.;
+    };
+
+    struct FaceRange
+    {
+        G4double lower = 0.;
+        G4double upper = 0.;
+        G4double derivativeLower = 0.;
+        G4double derivativeUpper = 0.;
+    };
+
+    struct PointRange
+    {
+        G4double lower = 0.;
+        G4double upper = 0.;
+    };
+
+    enum class TransitionSearchStatus
+    {
+      kNoTransition,
+      kSelected,
+      kFallback
+    };
+
+    struct SelectedTransition
+    {
+        G4int face = -1;
+        G4double lower = 0.;
+        G4double upper = 0.;
+        G4double slopeLower = 0.;
+    };
+
+    struct UntwistedFaceData
+    {
+        G4ThreeVector normal{};
+        G4double offset = 0.;
+        G4double qJMin = 0.;
+        G4double qJMax = 0.;
+    };
+
+  private:
+
     /**
      * Utility used for computing the surface area.
      */
@@ -207,6 +261,103 @@ class G4VTwistedFaceted : public G4VSolid
      * Utility used in constructor for creating the surfaces.
      */
     void CreateSurfaces();
+
+    /**
+     * Releases all constituent surfaces.
+     */
+    void DeleteSurfaces();
+
+    /**
+     * Builds immutable data used by navigation queries.  The cache is
+     * deliberately unavailable to objects made with the persistency-only
+     * constructor, for which queries retain their established fallback.
+     */
+    void CreateQueryCache();
+
+    /**
+     * Returns whether a lateral face can have the orientation required by
+     * an entering or exiting ray anywhere on its bounded twisted patch.
+     */
+    G4bool MayCrossLateralFace(G4int surfaceIndex, const G4ThreeVector& v, G4bool entering) const;
+
+    /**
+     * Attempts to certify the first face crossed by a ray.  On success the
+     * returned face index is accompanied by an interval containing its
+     * crossing parameter.  Ambiguous, tangent, near-parallel and edge/corner
+     * cases return a negative index and retain the general all-surface query.
+     */
+    G4int SelectFirstTransition(const G4ThreeVector& p, const G4ThreeVector& v, G4bool entering,
+                                G4double& lower, G4double& upper, G4double& slopeLower) const;
+
+    /**
+     * Refines an already certified, monotonic lateral-face crossing.  The
+     * method succeeds only when the floating-point root and the solid's
+     * classification independently certify the same transition.
+     */
+    G4bool RefineFirstTransition(const G4ThreeVector& p, const G4ThreeVector& v, G4int surfaceIndex,
+                                 G4bool entering, G4double lower, G4double upper,
+                                 G4double slopeLower, G4double& distance,
+                                 G4ThreeVector& normal) const;
+
+    /**
+     * Runs the general exact surface query when the direct first-root path
+     * cannot certify a result. Keeping its sizeable workspace here leaves the
+     * common direct path with a small stack frame.
+     */
+    G4double DistanceToBoundaryFallback(const G4ThreeVector& p, const G4ThreeVector& v,
+                                        G4bool entering, G4bool finitePoint, G4int selectedFace,
+                                        G4double selectedLower, G4double selectedUpper,
+                                        G4bool calcNorm, G4bool* validNorm,
+                                        G4ThreeVector* norm) const;
+
+    /**
+     * Utility for probing ray intersection with a box.
+     */
+    G4bool RayIntersectsBox(const G4ThreeVector& p, const G4ThreeVector& v,
+                            const G4ThreeVector& min, const G4ThreeVector& max) const;
+
+    /**
+     * Utility for computing distance to a box.
+     */
+    G4double DistanceToBox(const G4ThreeVector& p, const G4ThreeVector& min,
+                           const G4ThreeVector& max) const;
+
+    /**
+     * When a point is unambiguously coincident with one constituent face,
+     * returns that face's index in the established surface order. The index
+     * remains negative for tolerance-only, multi-face and off-patch cases,
+     * which require the general closest-surface search.
+     */
+    G4int FindBoundarySurface(const G4ThreeVector& p) const;
+
+    /**
+     * Returns a constituent surface by its established ordering.
+     */
+    G4VTwistSurface* GetSurface(G4int surfaceIndex) const;
+
+    /**
+     * General closest-surface implementation used when direct face
+     * identification is not possible.
+     */
+    G4ThreeVector LegacySurfaceNormal(const G4ThreeVector& p) const;
+
+    /**
+     * Utility methods.
+     */
+    inline G4bool IsFinite(const G4ThreeVector& vector) const;
+    PointRange EvaluatePoint(const RayFaceFunction& face, G4double t, G4double sine,
+                             G4double cosine, G4double evaluationGuard) const;
+    G4bool EvaluatePointWithCentral(const RayFaceFunction& face, G4double t,
+                                    G4double evaluationGuard, PointRange& range, G4double& value,
+                                    G4double& derivative) const;
+    G4bool EvaluateInterval(const RayFaceFunction& face, G4double midpoint, G4double radius,
+                            G4double sine, G4double cosine, G4double evaluationGuard,
+                            FaceRange& result) const;
+    TransitionSearchStatus SearchFirstTransition(
+      const std::array<RayFaceFunction, 6>& faces, G4int faceCount, G4bool entering, G4double lower,
+      G4double upper, G4double faceGuard, G4double lateralParallelGuard, G4double evaluationGuard,
+      G4double minimumWidth, G4double lateralUpperLimit, G4int depth, G4int& nodeCount,
+      std::array<FaceRange, 6>& ranges, SelectedTransition& selected) const;
 
   private:
 
@@ -234,36 +385,31 @@ class G4VTwistedFaceted : public G4VSolid
 
     G4double fPhiTwist;  // twist angle ( dphi in surface equation)
 
-    G4VTwistSurface* fLowerEndcap;  // surface of -ve z
-    G4VTwistSurface* fUpperEndcap;  // surface of +ve z
+    G4VTwistSurface* fLowerEndcap = nullptr;  // surface of -ve z
+    G4VTwistSurface* fUpperEndcap = nullptr;  // surface of +ve z
 
-    G4VTwistSurface* fSide0;  // Twisted Side at phi = 0 deg
-    G4VTwistSurface* fSide90;  // Twisted Side at phi = 90 deg
-    G4VTwistSurface* fSide180;  // Twisted Side at phi = 180 deg
-    G4VTwistSurface* fSide270;  // Twisted Side at phi = 270 deg
+    G4VTwistSurface* fSide0 = nullptr;  // Twisted Side at phi = 0 deg
+    G4VTwistSurface* fSide90 = nullptr;  // Twisted Side at phi = 90 deg
+    G4VTwistSurface* fSide180 = nullptr;  // Twisted Side at phi = 180 deg
+    G4VTwistSurface* fSide270 = nullptr;  // Twisted Side at phi = 270 deg
+
+    /** Immutable navigation cache. It is fully constructed before the solid
+     * is published and is only ever read by const query methods. */
+    UntwistedFaceData fUntwistedFaces[4]{};
+    G4ThreeVector fQueryBoxMin{};
+    G4ThreeVector fQueryBoxMax{};
+    G4double fUntwistRate = 0.;
+    G4double fUntwistShiftX = 0.;
+    G4double fUntwistShiftY = 0.;
+    G4double fSinHalfTwist = 0.;
+    G4double fCosHalfTwist = 1.;
+    G4double fUntwistInvLipschitz = 0.;
+    G4double fUntwistSafetyRoundoff = 0.;
+    G4bool fQueryCacheReady = false;
 };
 
 //=====================================================================
 
-inline G4double G4VTwistedFaceted::GetValueA(G4double phi) const
-{
-  return (fDx4 + fDx2 + (fDx4 - fDx2) * (2 * phi) / fPhiTwist);
-}
-
-inline G4double G4VTwistedFaceted::GetValueD(G4double phi) const
-{
-  return (fDx3 + fDx1 + (fDx3 - fDx1) * (2 * phi) / fPhiTwist);
-}
-
-inline G4double G4VTwistedFaceted::GetValueB(G4double phi) const
-{
-  return (fDy2 + fDy1 + (fDy2 - fDy1) * (2 * phi) / fPhiTwist);
-}
-
-inline G4double G4VTwistedFaceted::Xcoef(G4double u, G4double phi, G4double ftg) const
-{
-  return GetValueA(phi) / 2. + (GetValueD(phi) - GetValueA(phi)) / 4.
-         - u * ((GetValueD(phi) - GetValueA(phi)) / (2 * GetValueB(phi)) - ftg);
-}
+#include "G4VTwistedFaceted.icc"
 
 #endif

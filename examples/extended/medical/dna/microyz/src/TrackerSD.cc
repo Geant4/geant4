@@ -42,7 +42,7 @@
 #include "G4SDManager.hh"
 #include "G4SystemOfUnits.hh"
 #include "Randomize.hh"
-//#include <cmath>
+// #include <cmath>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -84,7 +84,8 @@ G4bool TrackerSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
   newHit->SetEdep(edep);
   newHit->SetPos(aStep->GetPostStepPoint()->GetPosition());
 
-  if (aStep->GetTrack()->GetTrackID() == 1 && aStep->GetTrack()->GetParentID() == 0) {
+  if (aStep->GetTrack()->GetTrackID() == 1 && aStep->GetTrack()->GetParentID() == 0)
+  {
     newHit->SetIncidentEnergy(aStep->GetTrack()->GetVertexKineticEnergy());
   }
   fHitsCollection->insert(newHit);
@@ -163,7 +164,8 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
   G4double yRand = 1.01 * radius;
   G4double zRand = 1.01 * radius;
   G4double randRad = 1.01 * radius;
-  do {
+  do
+  {
     xRand = (2 * G4UniformRand() - 1) * radius;
     yRand = (2 * G4UniformRand() - 1) * radius;
     zRand = (2 * G4UniformRand() - 1) * radius;
@@ -177,7 +179,8 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
   G4double epsilon = 0;
   G4int nbEdep = 0;
 
-  for (G4int i = 0; i < nofHits; i++) {
+  for (G4int i = 0; i < nofHits; i++)
+  {
     if ((*fHitsCollection)[i]->GetIncidentEnergy() > 0)
       Einc = (*fHitsCollection)[i]->GetIncidentEnergy();
 

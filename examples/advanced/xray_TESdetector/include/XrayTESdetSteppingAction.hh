@@ -32,12 +32,12 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+#ifndef XRAYTESDETSTEPPINGACTION_H
+#define XRAYTESDETSTEPPINGACTION_H
 
-#ifndef XrayTESdetSteppingAction_h
-#define XrayTESdetSteppingAction_h 1
-
-#include "globals.hh"
 #include "G4UserSteppingAction.hh"
+#include "globals.hh"
+
 #include <map>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -49,18 +49,15 @@ class XrayTESdetEventAction;
 class XrayTESdetSteppingAction : public G4UserSteppingAction
 {
   public:
-
     explicit XrayTESdetSteppingAction() = default;
     ~XrayTESdetSteppingAction() override = default;
     void UserSteppingAction(const G4Step*) override;
 
   private:
-
     G4int fPrev_eventID = 0;
     G4int fPrev_trackID = 0;
     std::map<G4int, G4double> fInit_energy;
     std::map<G4int, G4String> fCreator_proc;
-
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

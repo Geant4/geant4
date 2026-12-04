@@ -30,6 +30,8 @@
 
 #include "StepMaxMessenger.hh"
 
+#include "G4LogicalVolume.hh"
+#include "G4UserLimits.hh"
 #include "G4VPhysicalVolume.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -63,12 +65,17 @@ void StepMax::SetMaxStep(G4double step)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4double StepMax::PostStepGetPhysicalInteractionLength(const G4Track&, G4double,
+G4double StepMax::PostStepGetPhysicalInteractionLength(const G4Track& track, G4double,
                                                        G4ForceCondition* condition)
 {
   // condition is set to "Not Forced"
   *condition = NotForced;
   fProposedStep = fMaxChargedStep;
+  auto* limits = track.GetVolume()->GetLogicalVolume()->GetUserLimits();
+  if (limits)
+  {
+    fProposedStep = std::min(fProposedStep, limits->GetMaxAllowedStep(track));
+  }
 
   return fProposedStep;
 }

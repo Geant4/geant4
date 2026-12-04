@@ -523,6 +523,12 @@ void G4Material::AddElementByMassFraction(const G4Element* elm, G4double fractio
 // composition by fraction of mass
 void G4Material::AddMaterial(G4Material* material, G4double fraction)
 {
+  if (material == this)
+  {
+    G4ExceptionDescription ed;
+    ed << "Cannot add material " << fName << " recursively to itself!";
+    G4Exception("G4Material::AddMaterial()", "mat031", FatalException, ed, "");
+  }
   if (fraction < 0.0 || fraction > 1.0)
   {
     G4ExceptionDescription ed;

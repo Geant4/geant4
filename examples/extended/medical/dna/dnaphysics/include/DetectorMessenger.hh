@@ -37,8 +37,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef DetectorMessenger_h
-#define DetectorMessenger_h 1
+#ifndef DETECTORMESSENGER_H
+#define DETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

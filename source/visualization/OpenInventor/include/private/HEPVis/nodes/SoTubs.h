@@ -45,13 +45,13 @@ class SoSFNode;
 //! SoTubs - Inventor version of the G4Tubs Geant Geometry entity
 /*!
  * Node:	     SoTubs
- * 
+ *
  * Description:      The Inventor version of the G4Tubs Geant Geometry entity
- * 
+ *
  * Author:	     Joe Boudreau Nov 11 1996
- * 
+ *
  * class G4Tubs
- * 
+ *
  * A tube or tube segment with curved sides parallel to
  * the z-axis. The tube has a specified half-length along
  * the z axis, about which it is centred, and a given
@@ -72,13 +72,13 @@ class SoTubs:public SoShape {
 
   // The following is required:
   SO_NODE_HEADER(SoTubs);
- 
+
 public:
 
   //
   //! Inside radius of the tube
   //
-  SoSFFloat pRMin;   
+  SoSFFloat pRMin;
   //
   //! Outside radius of the tube
   //
@@ -94,7 +94,7 @@ public:
   //
   //! Delta-angle, in radians
   //
-  SoSFFloat pDPhi;             
+  SoSFFloat pDPhi;
   //
   //! Alternate rep - required
   //
@@ -113,9 +113,9 @@ public:
   //
   //! Generate AlternateRep, required.  Generating an alternate representation
   //! must be done upon users request.  It allows an Inventor program to read
-  //! back the file without requiring *this* code to be dynamically linked. 
+  //! back the file without requiring *this* code to be dynamically linked.
   //! If the users expects that *this* code will be dynamically linked, he
-  //! need not invoke this method.  
+  //! need not invoke this method.
   //
   virtual void generateAlternateRep();
 
@@ -148,22 +148,22 @@ protected:
   //
   virtual ~SoTubs();
 
-private: 
+private:
 
   //
   //! Generate Children. Used to create the hidden children. Required whenever
-  //! the node has hidden children.  
+  //! the node has hidden children.
   //
-  void generateChildren();  
+  void generateChildren();
 
   //
-  //! Used to modify hidden children when a data field is changed. Required 
-  //! whenever the class has hidden children. 
+  //! Used to modify hidden children when a data field is changed. Required
+  //! whenever the class has hidden children.
   //
   void updateChildren();
 
   //
-  //! ChildList. Required whenever the class has hidden children.  
+  //! ChildList. Required whenever the class has hidden children.
   //
   SoChildList *children;
 
@@ -173,7 +173,7 @@ private:
   void inc(double & sinPhi, double & cosPhi, double sinDeltaPhi, double cosDeltaPhi) const {
     double oldSin=sinPhi,oldCos=cosPhi;
     sinPhi = oldSin*cosDeltaPhi+oldCos*sinDeltaPhi;
-    cosPhi = oldCos*cosDeltaPhi-oldSin*sinDeltaPhi;    
+    cosPhi = oldCos*cosDeltaPhi-oldSin*sinDeltaPhi;
   }
 
 };

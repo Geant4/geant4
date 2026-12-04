@@ -1,40 +1,40 @@
 
-      SUBROUTINE UGIMAT                                                          
-*                                                                               
-* *** Define user materials                                               
+      SUBROUTINE UGIMAT
 *
-#include "geant321/gcbank.inc"                                                                                                                                                                                                                       
+* *** Define user materials
+*
+#include "geant321/gcbank.inc"
 *
       DIMENSION Aair(2),Zair(2),Wair(2)
       DIMENSION ACO2(2),ZCO2(2),WCO2(2)
       DIMENSION AH2O(2),ZH2O(2),WH2O(2)
       DIMENSION AG10(4),ZG10(4),WG10(4)
-      DIMENSION Asci(2),Zsci(2),Wsci(2)                                              
-*      
-* *** Air compound parameters          
+      DIMENSION Asci(2),Zsci(2),Wsci(2)
+*
+* *** Air compound parameters
       DATA Aair/14.01, 16.00/
       DATA Zair/ 7.  ,  8.  /
       DATA Wair/ 0.7 ,  0.3 /
-*                                                                               
+*
 * *** CO2 compound parameters
       DATA ACO2/12.01, 16.00/
       DATA ZCO2/ 6.  ,  8.  /
       DATA WCO2/ 1.  ,  2.  /
-*                                                                               
+*
 * *** Water compound parameters
       DATA AH2O/ 1.01, 16.00/
       DATA ZH2O/ 1.  ,  8.  /
       DATA WH2O/ 2.  ,  1.  /
-*                                                                               
+*
 * *** G10 compound parameters
       DATA AG10/ 1.01, 12.00, 16.00, 28.00/
       DATA ZG10/ 1.  ,  6.  ,  8.  , 14.  /
-      DATA WG10/ 3.  ,  3.  ,  2.  ,  1.  /      
-*                                                                               
+      DATA WG10/ 3.  ,  3.  ,  2.  ,  1.  /
+*
 * *** Scintillator compound parameters
       DATA Asci/12.01,  1.01/
       DATA Zsci/ 6.  ,  1.  /
-      DATA Wsci/ 9.  , 10.  /                                                                               
+      DATA Wsci/ 9.  , 10.  /
 
 *
 * *** Defines  materials
@@ -55,25 +55,25 @@
       CALL GSMATE(15,'Gold     ',196.97, 79., 19.32  , 0.33,  9.6, 0,0)
 *
 *     total number of materals
-      mtot = 15            
-* 
+      mtot = 15
+*
 * *** overwrite the computed radlength of some mixture
       JMA = LQ(JMATE-14)
-      Q(JMA+9) = 42.549            
-*                                               
-*                                                                               
+      Q(JMA+9) = 42.549
+*
+*
 * *** Defines USER tracking media parameters
-      IFIELD = 0                                                             
-      FIELDM = 0.                                                           
-      TMAXFD = 10.0                                                             
-      STEMAX = 1000.                                                            
-      DEEMAX = 0.20                                                            
-      EPSIL  = 0.001                                                           
-      STMIN  = 0.010                                                           
+      IFIELD = 0
+      FIELDM = 0.
+      TMAXFD = 10.0
+      STEMAX = 1000.
+      DEEMAX = 0.20
+      EPSIL  = 0.001
+      STMIN  = 0.010
 *
-      do im =1,mtot                                                                               
-        CALL GSTMED(im,'tracking medium',im, 0 ,IFIELD,FIELDM,TMAXFD,                
+      do im =1,mtot
+        CALL GSTMED(im,'tracking medium',im, 0 ,IFIELD,FIELDM,TMAXFD,
      *                 STEMAX,DEEMAX,EPSIL,STMIN, 0 , 0 )
-      enddo        
+      enddo
 *
-      END                                                                       
+      END

@@ -39,6 +39,10 @@
 #include "G4SolidExtentList.hh"
 #include "G4TwoVector.hh"
 
+#include <algorithm>
+#include <array>
+#include <numeric>
+
 // Constructor
 //
 // Points r,z should be supplied in clockwise order in r,z. For example:
@@ -251,6 +255,7 @@ G4PolyPhiFace::G4PolyPhiFace(const G4ReduciblePolygon* rz, G4double phi, G4doubl
   //
   G4double rAve = 0.5 * (rMax - rMin), zAve = 0.5 * (zMax - zMin);
   surface = G4ThreeVector(rAve * radial.x(), rAve * radial.y(), zAve);
+  BuildEdgeIndex();
 }
 
 // Diagnose
@@ -364,6 +369,62 @@ void G4PolyPhiFace::CopyStuff(const G4PolyPhiFace& source)
     edge->v0 = prev;
     edge->v1 = here;
   } while (++sourceEdge, ++edge, prev = here, ++here < corners + maxEdges);
+  BuildEdgeIndex();
+}
+
+// BuildEdgeIndex
+//
+void G4PolyPhiFace::BuildEdgeIndex()
+{
+  fEdgeOrder.clear();
+  fEdgeNode.clear();
+  if (numEdges >= 16)
+  {
+    fEdgeOrder.resize(numEdges);
+    std::iota(fEdgeOrder.begin(), fEdgeOrder.end(), 0);
+    fEdgeNode.reserve(2 * numEdges);
+    BuildEdgeNode(0, numEdges);
+  }
+}
+
+G4int G4PolyPhiFace::BuildEdgeNode(G4int begin, G4int end)
+{
+  EdgeNode node;
+  node.rMin = node.zMin = kInfinity;
+  node.rMax = node.zMax = -kInfinity;
+  for (G4int pos = begin; pos < end; ++pos)
+  {
+    const auto& edge = edges[fEdgeOrder[pos]];
+    node.rMin = std::min(node.rMin, std::min(edge.v0->r, edge.v1->r));
+    node.rMax = std::max(node.rMax, std::max(edge.v0->r, edge.v1->r));
+    node.zMin = std::min(node.zMin, std::min(edge.v0->z, edge.v1->z));
+    node.zMax = std::max(node.zMax, std::max(edge.v0->z, edge.v1->z));
+  }
+  const G4int index = G4int(fEdgeNode.size());
+  fEdgeNode.push_back(node);
+  const G4int count = end - begin;
+  if (count <= 4)
+  {
+    fEdgeNode[index].begin = begin;
+    fEdgeNode[index].count = count;
+    return index;
+  }
+
+  const G4bool splitR = node.rMax - node.rMin > node.zMax - node.zMin;
+  const G4int middle = begin + count / 2;
+  std::nth_element(fEdgeOrder.begin() + begin, fEdgeOrder.begin() + middle,
+                   fEdgeOrder.begin() + end, [&](G4int lhs, G4int rhs) {
+                     const auto& a = edges[lhs];
+                     const auto& b = edges[rhs];
+                     const G4double ca = splitR ? a.v0->r + a.v1->r : a.v0->z + a.v1->z;
+                     const G4double cb = splitR ? b.v0->r + b.v1->r : b.v0->z + b.v1->z;
+                     return ca < cb;
+                   });
+  const G4int left = BuildEdgeNode(begin, middle);
+  const G4int right = BuildEdgeNode(middle, end);
+  fEdgeNode[index].left = left;
+  fEdgeNode[index].right = right;
+  return index;
 }
 
 // Intersect
@@ -834,11 +895,11 @@ G4bool G4PolyPhiFace::InsideEdges(G4double r, G4double z, G4double* bestDist2,
                                   G4PolyPhiFaceVertex** base3Dnorm, G4ThreeVector** head3Dnorm)
 {
   G4double bestDistance2 = kInfinity;
+  G4int bestEdge = numEdges;
   G4bool answer = false;
 
-  G4PolyPhiFaceEdge* edge = edges;
-  do  // Loop checking, 13.08.2015, G.Cosmo
-  {
+  auto checkEdge = [&](G4int edgeIndex) {
+    G4PolyPhiFaceEdge* edge = edges + edgeIndex;
     G4PolyPhiFaceVertex* testMe = nullptr;
     G4PolyPhiFaceVertex* v0_vertex = edge->v0;
     G4PolyPhiFaceVertex* v1_vertex = edge->v1;
@@ -851,7 +912,7 @@ G4bool G4PolyPhiFace::InsideEdges(G4double r, G4double z, G4double* bestDist2,
     G4double distance2 = distOut * distOut;
     if (distance2 > bestDistance2)
     {
-      continue;
+      return;
     }  // No hope!
 
     //
@@ -877,9 +938,10 @@ G4bool G4PolyPhiFace::InsideEdges(G4double r, G4double z, G4double* bestDist2,
     //
     // Closest edge so far?
     //
-    if (distance2 < bestDistance2)
+    if (distance2 < bestDistance2 || (distance2 == bestDistance2 && edgeIndex < bestEdge))
     {
       bestDistance2 = distance2;
+      bestEdge = edgeIndex;
       if (testMe != nullptr)
       {
         G4double distNorm = dr * testMe->rNorm + dz * testMe->zNorm;
@@ -900,7 +962,51 @@ G4bool G4PolyPhiFace::InsideEdges(G4double r, G4double z, G4double* bestDist2,
         }
       }
     }
-  } while (++edge < edges + numEdges);
+  };
+
+  if (fEdgeNode.empty())
+  {
+    G4PolyPhiFaceEdge* edge = edges;
+    do  // Loop checking, 13.08.2015, G.Cosmo
+    {
+      checkEdge(G4int(edge - edges));
+    } while (++edge < edges + numEdges);
+  }
+  else
+  {
+    // Exact branch-and-bound nearest-edge search.  Node boxes are
+    // conservative, so an edge is skipped only when it cannot improve the
+    // distance selected by the original edge kernel.
+    std::array<G4int, 64> stack;
+    std::size_t stackSize = 0;
+    stack[stackSize++] = 0;
+    while (stackSize != 0)
+    {
+      const G4int inode = stack[--stackSize];
+      const auto& node = fEdgeNode[inode];
+      if (EdgeNodeDistance2(node, r, z) > bestDistance2) continue;
+      if (node.count != 0)
+      {
+        for (G4int pos = node.begin; pos < node.begin + node.count; ++pos)
+        {
+          checkEdge(fEdgeOrder[pos]);
+        }
+        continue;
+      }
+      const G4double leftDistance = EdgeNodeDistance2(fEdgeNode[node.left], r, z);
+      const G4double rightDistance = EdgeNodeDistance2(fEdgeNode[node.right], r, z);
+      if (leftDistance < rightDistance)
+      {
+        if (rightDistance <= bestDistance2) stack[stackSize++] = node.right;
+        if (leftDistance <= bestDistance2) stack[stackSize++] = node.left;
+      }
+      else
+      {
+        if (leftDistance <= bestDistance2) stack[stackSize++] = node.left;
+        if (rightDistance <= bestDistance2) stack[stackSize++] = node.right;
+      }
+    }
+  }
 
   *bestDist2 = bestDistance2;
   return answer;

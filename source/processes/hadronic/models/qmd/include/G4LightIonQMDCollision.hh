@@ -36,8 +36,8 @@
 //
 // 081120 Add deltaT in signature of CalKinematicsOfBinaryCollisions
 
-#ifndef G4LIGHTIONQMDCOLLISION_HH
-#define G4LIGHTIONQMDCOLLISION_HH
+#ifndef G4LightIonQMDCollision_hh
+#define G4LightIonQMDCollision_hh
 
 #include "G4LightIonQMDMeanField.hh"
 #include "G4QMDSystem.hh"
@@ -88,6 +88,7 @@ class G4LightIonQMDCollision
     G4double fepse;
 
     G4Scatterer* theScatterer;
+    G4int omp_num;
 };
 
 #endif

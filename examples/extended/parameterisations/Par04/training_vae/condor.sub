@@ -9,4 +9,3 @@ request_gpus = 1
 request_cpus = 16
 requirements = TARGET.GPUs_DeviceName =?= "NVIDIA A100-PCIE-40GB"
 queue 1
-

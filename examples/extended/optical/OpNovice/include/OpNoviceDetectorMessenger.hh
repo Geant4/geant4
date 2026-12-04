@@ -26,8 +26,8 @@
 /// \file OpNoviceDetectorMessenger.hh
 /// \brief Definition of the OpNoviceDetectorMessenger class
 
-#ifndef OpNoviceDetectorMessenger_h
-#define OpNoviceDetectorMessenger_h 1
+#ifndef OPNOVICEDETECTORMESSENGER_H
+#define OPNOVICEDETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

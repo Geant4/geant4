@@ -52,7 +52,8 @@ void EventAction::BeginOfEventAction(const G4Event*)
   //
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
   G4int printProgress = G4RunManager::GetRunManager()->GetPrintProgress();
-  if (fEventNumber % printProgress == 0) {
+  if (fEventNumber % printProgress == 0)
+  {
     run->SurveyConvergence(fEventNumber);
   }
 

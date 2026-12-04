@@ -43,7 +43,6 @@
 
 namespace
 {
-G4RecursiveMutex polyhedronMutex = G4MUTEX_INITIALIZER;
 G4Mutex boolMutex = G4MUTEX_INITIALIZER;
 }  // namespace
 
@@ -109,7 +108,9 @@ G4BooleanSolid::~G4BooleanSolid()
 G4BooleanSolid::G4BooleanSolid(const G4BooleanSolid& rhs)
   : G4VSolid(rhs),
     fPtrSolidA(rhs.fPtrSolidA),
-    fPtrSolidB(rhs.fPtrSolidB),
+    fPtrSolidB(rhs.createdDisplacedSolid
+                 ? new G4DisplacedSolid(*static_cast<G4DisplacedSolid*>(rhs.fPtrSolidB))
+                 : rhs.fPtrSolidB),
     fCubicVolume(rhs.fCubicVolume),
     fSurfaceArea(rhs.fSurfaceArea),
     fCubVolStatistics(rhs.fCubVolStatistics),
@@ -141,8 +142,15 @@ G4BooleanSolid& G4BooleanSolid::operator=(const G4BooleanSolid& rhs)
 
   // Copy data
   //
+  G4VSolid* solidB = rhs.createdDisplacedSolid
+                       ? new G4DisplacedSolid(*static_cast<G4DisplacedSolid*>(rhs.fPtrSolidB))
+                       : rhs.fPtrSolidB;
+  if (createdDisplacedSolid)
+  {
+    static_cast<G4DisplacedSolid*>(fPtrSolidB)->CleanTransformations();
+  }
   fPtrSolidA = rhs.fPtrSolidA;
-  fPtrSolidB = rhs.fPtrSolidB;
+  fPtrSolidB = solidB;
   fCubicVolume = rhs.fCubicVolume;
   fSurfaceArea = rhs.fSurfaceArea;
   fCubVolStatistics = rhs.fCubVolStatistics;
@@ -452,20 +460,44 @@ void G4BooleanSolid::GetListOfPrimitives(
 
 G4ThreeVector G4BooleanSolid::GetPointOnSurface() const
 {
-  std::size_t nprims = fPrimitives.size();
-  std::pair<G4VSolid*, G4Transform3D> prim;
-
-  // Get list of primitives and find the total area of their surfaces
+  // Get list of primitives and total primitive surface area once. The
+  // primitive list is immutable after publication, so random draws need
+  // no locking.
   //
-  if (nprims == 0)
+  G4bool initialized = false;
+
+  G4AutoLock lk1(&boolMutex);
+  initialized = !fPrimitives.empty();
+  lk1.unlock();
+
+  if (!initialized)
   {
-    GetListOfPrimitives(fPrimitives, G4Transform3D());
-    nprims = fPrimitives.size();
-    fPrimitivesSurfaceArea = 0.;
-    for (std::size_t i = 0; i < nprims; ++i)
+    std::vector<std::pair<G4VSolid*, G4Transform3D>> newPrimitives;
+    G4double newSurfaceArea = 0.;
+
+    GetListOfPrimitives(newPrimitives, G4Transform3D());
+    for (const auto& primitive : newPrimitives)
     {
-      fPrimitivesSurfaceArea += fPrimitives[i].first->GetSurfaceArea();
+      newSurfaceArea += primitive.first->GetSurfaceArea();
     }
+
+    G4AutoLock lk2(&boolMutex);
+    if (fPrimitives.empty() && !newPrimitives.empty() && newSurfaceArea > 0.)
+    {
+      fPrimitives = newPrimitives;
+      fPrimitivesSurfaceArea = newSurfaceArea;
+    }
+    lk2.unlock();
+  }
+
+  if (fPrimitives.empty() || fPrimitivesSurfaceArea <= 0.)
+  {
+    std::ostringstream message;
+    message << "Solid - " << GetName() << "\n"
+            << "No primitive surface candidates available for point generation!\n"
+            << "The solid created may be an invalid Boolean construct!";
+    G4Exception("G4BooleanSolid::GetPointOnSurface()", "GeomSolids1001", JustWarning, message);
+    return {};
   }
 
   // Select random primitive, get random point on its surface and
@@ -476,9 +508,10 @@ G4ThreeVector G4BooleanSolid::GetPointOnSurface() const
   {
     G4double rand = fPrimitivesSurfaceArea * G4QuickRand();
     G4double area = 0.;
-    for (std::size_t i = 0; i < nprims; ++i)
+    auto prim = fPrimitives.front();
+    for (const auto& candidate : fPrimitives)
     {
-      prim = fPrimitives[i];
+      prim = candidate;
       area += prim.first->GetSurfaceArea();
       if (rand < area)
       {
@@ -524,15 +557,14 @@ G4bool G4BooleanSolid::IsFaceted() const
 
 G4Polyhedron* G4BooleanSolid::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if (fpPolyhedron == nullptr || fRebuildPolyhedron
       || fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
            != fpPolyhedron->GetNumberOfRotationSteps())
   {
-    G4RecursiveAutoLock l(&polyhedronMutex);
     delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
-    l.unlock();
   }
   return fpPolyhedron;
 }
@@ -603,7 +635,10 @@ G4double G4BooleanSolid::GetCubicVolume()
   if (fCubicVolume < 0.)
   {
     G4AutoLock l(&boolMutex);
-    fCubicVolume = EstimateCubicVolume(fCubVolStatistics, fCubVolEpsilon);
+    if (fCubicVolume < 0.)
+    {
+      fCubicVolume = EstimateCubicVolume(fCubVolStatistics, fCubVolEpsilon);
+    }
     l.unlock();
   }
   return fCubicVolume;
@@ -618,7 +653,10 @@ G4double G4BooleanSolid::GetSurfaceArea()
   if (fSurfaceArea < 0.)
   {
     G4AutoLock l(&boolMutex);
-    fSurfaceArea = EstimateSurfaceArea(fAreaStatistics, fAreaAccuracy);
+    if (fSurfaceArea < 0.)
+    {
+      fSurfaceArea = EstimateSurfaceArea(fAreaStatistics, fAreaAccuracy);
+    }
     l.unlock();
   }
   return fSurfaceArea;
@@ -640,4 +678,39 @@ void G4BooleanSolid::SetExternalBooleanProcessor(G4VBooleanProcessor* extProcess
 G4VBooleanProcessor* G4BooleanSolid::GetExternalBooleanProcessor()
 {
   return fExternalBoolProcessor;
+}
+
+//////////////////////////////////////////////////////////////////////////
+//
+// Move before the earliest possible bounding-box entry to preserve precision
+// when Boolean traversal repeatedly reconstructs operand boundary points.
+
+G4double G4BooleanSolid::DistanceToInFar(const G4ThreeVector& p, const G4ThreeVector& v) const
+{
+  G4ThreeVector lo, hi;
+  BoundingLimits(lo, hi);
+  G4double shift = 0.;
+  for (G4int i = 0; i < 3; ++i)
+  {
+    if (v[i] != 0.)
+    {
+      shift = std::max(shift, ((v[i] > 0. ? lo[i] : hi[i]) - p[i]) / v[i]);
+    }
+    else if (p[i] < lo[i] || p[i] > hi[i])
+    {
+      return kInfinity;
+    }
+  }
+  if (shift < 1.e5)
+  {
+    return -1.;
+  }
+  if (shift >= kInfinity)
+  {
+    return kInfinity;
+  }
+  shift -= 1.;
+  G4ThreeVector q(std::fma(shift, v.x(), p.x()), std::fma(shift, v.y(), p.y()),
+                  std::fma(shift, v.z(), p.z()));
+  return shift + DistanceToIn(q, v);
 }

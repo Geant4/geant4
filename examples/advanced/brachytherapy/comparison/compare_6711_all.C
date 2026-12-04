@@ -30,13 +30,13 @@ while(1)
 	if (ncols_geant4<0) break;
 	x2[nlines2] = x;
 	y2[nlines2] = y;
-   
+
  for (int i=0; i<n_points_dolan; i++)
    {
    if (x1[i]==x2[nlines2])
-   { 
+   {
    ratio_liv[i]= y2[nlines2]/y1[i];
-  // std::cout << "dolan: " <<  x1[i] << "," << y1[i] 
+  // std::cout << "dolan: " <<  x1[i] << "," << y1[i]
    //          << ", livermore: "<< x2[nlines2] << "," << y2[nlines2]
    //          << " ratio:" << ratio_liv[i] << std::endl;
   }
@@ -58,13 +58,13 @@ while(1)
  // std::cout << "x " << x << std::endl;
   x3[nlines3]=x;
   y3[nlines3]=y;
- 
+
   for (int i=0; i<n_points_dolan; i++)
    {
    if (x1[i]==x3[nlines3])
-   { 
+   {
    ratio_pen[i]= y3[nlines3]/y1[i];
- //  std::cout << "dolan: " <<  x1[i] << "," << y1[i] 
+ //  std::cout << "dolan: " <<  x1[i] << "," << y1[i]
   //           << ", penelope: "<< x3[nlines3] << "," << y3[nlines3]
    //          << " ratio:" << ratio_pen[i] << std::endl;
   }
@@ -90,9 +90,9 @@ while(1)
    for (int i=0; i<n_points_dolan; i++)
    {
    if (x1[i]==x4[nlines4])
-   { 
+   {
    ratio_opt0[i]= y4[nlines4]/y1[i];
-  // std::cout << "dolan: " <<  x1[i] << "," << y1[i] 
+  // std::cout << "dolan: " <<  x1[i] << "," << y1[i]
    //          << ", opt0: "<< x4[nlines4] << "," << y4[nlines4]
     //         << " ratio:" << ratio_opt0[i] << std::endl;
   }
@@ -119,9 +119,9 @@ while(1)
  for (int i=0; i<n_points_dolan; i++)
    {
    if (x1[i]==x5[nlines5])
-   { 
+   {
    ratio_opt3[i]= y5[nlines5]/y1[i];
-   std::cout << "dolan: " <<  x1[i] << "," << y1[i] 
+   std::cout << "dolan: " <<  x1[i] << "," << y1[i]
              << ", opt3: "<< x5[nlines5] << "," << y5[nlines5]
             << " ratio:" << ratio_opt3[i] << std::endl;
   }
@@ -143,13 +143,13 @@ while(1)
  // std::cout << "x " << x << std::endl;
   x6[nlines6]=x;
   y6[nlines6]=y;
- 
+
  for (int i=0; i<n_points_dolan; i++)
    {
    if (x1[i]==x6[nlines6])
-   { 
+   {
    ratio_opt4[i]= y6[nlines6]/y1[i];
- //  std::cout << "dolan: " <<  x1[i] << "," << y1[i] 
+ //  std::cout << "dolan: " <<  x1[i] << "," << y1[i]
  //            << ", opt4: "<< x6[nlines6] << "," << y6[nlines6]
  //           << " ratio:" << ratio_opt4[i] << std::endl;
   }
@@ -170,29 +170,29 @@ std::cout<< "Livermore" << std::endl;
 for (Int_t j=0; j < nlines1; j++)
 {
  std::cout << x1[j] << ", " << ratio_liv[j] << std::endl;
-} 
+}
 std::cout<< "penelope" << std::endl;
 for (Int_t j=0; j < nlines1; j++)
  {
  std::cout << x1[j] << ", " << ratio_pen[j] << std::endl;
-} 
+}
 
 std::cout<< "opt0" << std::endl;
 for (Int_t j=0; j < nlines1; j++)
  {
  std::cout << x1[j] << ", " << ratio_opt0[j] << std::endl;
-} 
+}
 
 std::cout<< "opt3" << std::endl;
 for (Int_t j=0; j < nlines1; j++)
  {
  std::cout << x1[j] << ", " << ratio_opt3[j] << std::endl;
-} 
+}
 std::cout<< "opt4" << std::endl;
 for (Int_t j=0; j < nlines1; j++)
  {
  std::cout << x1[j] << ", " << ratio_opt4[j] << std::endl;
-} 
+}
 
 TCanvas *c1 = new TCanvas("c1", "Graph Draw Options", 200, 10, 600, 400);
 
@@ -254,5 +254,3 @@ leg->AddEntry(gr6, "Geant4 - Standard opt4", "lp");
 leg->Draw();
 
 }
-
-

@@ -26,16 +26,14 @@
 /// \file field03.cc
 /// \brief Main program of the field/field03 example
 
-#include "G4Types.hh"
-
-#include "G4RunManagerFactory.hh"
-#include "F03SteppingVerbose.hh"
-
 #include "F03ActionInitialization.hh"
 #include "F03DetectorConstruction.hh"
+#include "F03SteppingVerbose.hh"
 #include "FTFP_BERT.hh"
 
+#include "G4RunManagerFactory.hh"
 #include "G4StepLimiterPhysics.hh"
+#include "G4Types.hh"
 #include "G4UIExecutive.hh"
 #include "G4UImanager.hh"
 #include "G4VisExecutive.hh"
@@ -47,7 +45,8 @@ int main(int argc, char** argv)
   // Instantiate G4UIExecutive if there are no arguments (interactive mode)
   //
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -92,7 +91,8 @@ int main(int argc, char** argv)
     G4String fileName = argv[1];
     UImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     UImanager->ApplyCommand("/control/execute init_vis.mac");
     if (ui->IsGUI()) UImanager->ApplyCommand("/control/execute gui.mac");
     ui->SessionStart();

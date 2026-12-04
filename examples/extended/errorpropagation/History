@@ -11,5 +11,5 @@ be used as a substitute for writing good git commit messages!
 - Improved formatting
 
 ## 2022-13-09 I. Hrivnacova (exErrorpropagation-V11-00-00)
-- Introduced 'errorpropagation' category to avoid having the errProp 
+- Introduced 'errorpropagation' category to avoid having the errProp
   example directly in 'extended' category

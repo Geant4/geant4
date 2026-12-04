@@ -25,30 +25,36 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
 // GRPhysicsList.hh
 //   Header file of the Gorad Physics List
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#ifndef GRPhysicsList_H
-#define GRPhysicsList_H 1
+#ifndef GRPHYSICSLIST_H
+#define GRPHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 class G4PhysListFactory;
 class GRPhysicsListMessenger;
 class G4Region;
 class G4ProductionCuts;
- 
+
 #include <map>
 
 class GRPhysicsList : public G4VModularPhysicsList
@@ -67,20 +73,19 @@ class GRPhysicsList : public G4VModularPhysicsList
     GRPhysicsListMessenger* messenger;
 
   public:
-    const G4String& GetPLName()
-    { return PLName; }
+    const G4String& GetPLName() { return PLName; }
 
   private:
-    G4String EM_opt;   // EM physics option
+    G4String EM_opt;  // EM physics option
     G4String Had_opt;  // Hadronic physics option
-    G4bool addHP;      // add Neutron_HP
-    G4bool addRDM;     // add Radioactive Decay Module
-    G4bool addRMC;      // add Reverse Monte Calro
-    G4bool addOptical; // add optical physics
-    G4int stepLimit_opt; // Step limiter option (0:charged, 1:neutral, 2:all, 3:e+/e-)
-    std::map<G4Region*,G4double> localStepLimits; // map of region name and limit value
+    G4bool addHP;  // add Neutron_HP
+    G4bool addRDM;  // add Radioactive Decay Module
+    G4bool addRMC;  // add Reverse Monte Calro
+    G4bool addOptical;  // add optical physics
+    G4int stepLimit_opt;  // Step limiter option (0:charged, 1:neutral, 2:all, 3:e+/e-)
+    std::map<G4Region*, G4double> localStepLimits;  // map of region name and limit value
     G4double globalCuts[4];  // for e-, e+ gamma, proton
-    std::map<G4Region*,G4ProductionCuts*> localCuts; // map of region name and cuts
+    std::map<G4Region*, G4ProductionCuts*> localCuts;  // map of region name and cuts
 
   public:
     void SetEM(G4String& val) { EM_opt = val; }
@@ -99,25 +104,25 @@ class GRPhysicsList : public G4VModularPhysicsList
     G4int IfStepLimit() const { return stepLimit_opt; }
     void SetGlobalStepLimit(G4double);
     G4double GetGlobalStepLimit() const;
-    G4Region* SetLocalStepLimit(const G4String&,G4double);
+    G4Region* SetLocalStepLimit(const G4String&, G4double);
     G4double GetLocalStepLimit(const G4String&) const;
     void SetGlobalCuts(G4double);
     G4double GetGlobalCuts() const { return GetGlobalCut(0); }
-    void SetGlobalCut(G4int, G4double); 
+    void SetGlobalCut(G4int, G4double);
     G4double GetGlobalCut(G4int i) const { return globalCuts[i]; }
-    G4Region* SetLocalCuts(const G4String& reg,G4double val)
+    G4Region* SetLocalCuts(const G4String& reg, G4double val)
     {
       G4Region* regPtr = nullptr;
-      for(G4int i=0; i<4; i++)
+      for (G4int i = 0; i < 4; i++)
       {
-        regPtr = SetLocalCut(reg,i,val);
-        if(!regPtr) return regPtr;
+        regPtr = SetLocalCut(reg, i, val);
+        if (!regPtr) return regPtr;
       }
       return regPtr;
     }
-    G4double GetLocalCuts(const G4String& reg) const { return GetLocalCut(reg,0); }
-    G4Region* SetLocalCut(const G4String&,G4int,G4double);
-    G4double GetLocalCut(const G4String&,G4int) const;
+    G4double GetLocalCuts(const G4String& reg) const { return GetLocalCut(reg, 0); }
+    G4Region* SetLocalCut(const G4String&, G4int, G4double);
+    G4double GetLocalCut(const G4String&, G4int) const;
 
   private:
     void GeneratePLName();
@@ -128,9 +133,7 @@ class GRPhysicsList : public G4VModularPhysicsList
     G4bool applyGeomImpBias = false;
 
   public:
-    void ApplyGeomImpBias(G4bool val = true)
-    { applyGeomImpBias = val; }
+    void ApplyGeomImpBias(G4bool val = true) { applyGeomImpBias = val; }
 };
 
 #endif
-

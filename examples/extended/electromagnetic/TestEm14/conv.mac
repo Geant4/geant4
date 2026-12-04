@@ -13,13 +13,14 @@
 #
 /process/inactivate phot
 /process/inactivate compt
+/process/inactivate Rayl
 /process/inactivate GammaToMuPair
 #
 /gun/particle gamma
 /gun/energy 20 MeV
 #
 /analysis/setFileName conv
-/analysis/h1/set 3  200 0. 20. MeV	#energy  of ch. secondaries  
+/analysis/h1/set 3  200 0. 20. MeV	#energy  of ch. secondaries
 /analysis/h1/set 4  200 0. +1.  none 	#costeta of ch. secondaries
 #
 ##/tracking/verbose 2

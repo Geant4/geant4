@@ -26,8 +26,8 @@
 /// \file OpNoviceSteppingAction.hh
 /// \brief Definition of the OpNoviceSteppingAction class
 
-#ifndef OpNoviceSteppingAction_h
-#define OpNoviceSteppingAction_h 1
+#ifndef OPNOVICESTEPPINGACTION_H
+#define OPNOVICESTEPPINGACTION_H
 
 #include "OpNoviceEventAction.hh"
 

@@ -68,4 +68,3 @@ add_custom_target(xray_fluorescence DEPENDS XrayFluo)
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS XrayFluo DESTINATION bin)
-

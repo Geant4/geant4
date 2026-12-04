@@ -52,4 +52,3 @@ for job in $jobnames ; do
     echo $job:  $msgperc,    fdb: $fdbsize, edb: $edbsize
     (( ++i ))
 done
-

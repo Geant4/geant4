@@ -26,21 +26,24 @@
 /// \file PhysicsList.hh
 /// \brief Definition of the RadioBio::PhysicsList class
 
-#ifndef RadiobiologyPhysicsList_h
-#define RadiobiologyPhysicsList_h 1
+#ifndef RADIOBIOLOGYPHYSICSLIST_H
+#define RADIOBIOLOGYPHYSICSLIST_H
 
 #include "G4EmConfigurator.hh"
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"
+
+#include <vector>
 
 class G4VPhysicsConstructor;
 
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
+// Forward declaration of other radiobiology classes
 class PhysicsListMessenger;
 
+/// Configures the electromagnetic and hadronic physics constructors.
 class PhysicsList : public G4VModularPhysicsList
 {
   public:
@@ -60,7 +63,7 @@ class PhysicsList : public G4VModularPhysicsList
     G4double fCutForGamma = -1.;
     G4double fCutForElectron = -1.;
     G4double fCutForPositron = -1.;
-    G4String fEmName;
+    G4String fEmName{};
     G4VPhysicsConstructor* fEmPhysicsList = nullptr;
     G4VPhysicsConstructor* fDecayPhysicsList = nullptr;
 
@@ -71,4 +74,4 @@ class PhysicsList : public G4VModularPhysicsList
 
 }  // namespace RadioBio
 
-#endif  // PhysicsList_h
+#endif  // RADIOBIOLOGYPHYSICSLIST_H

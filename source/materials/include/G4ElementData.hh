@@ -55,47 +55,107 @@
 
 class G4ElementDataRegistry;
 
+/**
+ * @class G4ElementData
+ * Data structure for managing cross sections and isotope/shell data.
+ *
+ * Provides storage and access for cross sections, shell cross sections, and
+ * isotope cross sections indexed by atomic number Z and optional component IDs.
+ */
 class G4ElementData
 {
   public:
 
+    /**
+     * Constructor for G4ElementData.
+     * @param length Maximum number of elements (default 99 for all periodic table elements).
+     */
     explicit G4ElementData(G4int length = 99);
 
+    /** Destructor. */
     ~G4ElementData();
 
-    // Assignment operator and copy constructor
+    /** Assignment operator (deleted). */
     G4ElementData& operator=(const G4ElementData& right) = delete;
+    /** Copy constructor (deleted). */
     G4ElementData(const G4ElementData&) = delete;
 
-    // reservation of memory for better data layout
-    void Reserve1D(std::size_t);
-    void Reserve2D(std::size_t);
+    /**
+     * Reserve memory for 1D data storage.
+     * @param size Number of elements to reserve.
+     */
+    void Reserve1D(std::size_t size);
+    /**
+     * Reserve memory for 2D data storage.
+     * @param size Number of elements to reserve.
+     */
+    void Reserve2D(std::size_t size);
 
-    // add cross section for the element
+    /**
+     * Initialize cross section data for an element.
+     * @param Z Atomic number.
+     * @param v Pointer to the physics vector containing cross section data.
+     */
     void InitialiseForElement(G4int Z, G4PhysicsVector* v);
 
-    // add 2D cross section for the element
+    /**
+     * Initialize 2D cross section data for an element.
+     * @param Z Atomic number.
+     * @param v Pointer to the 2D physics vector containing cross section data.
+     */
     void InitialiseForElement(G4int Z, G4Physics2DVector* v);
 
-    // reserve vector of components
+    /**
+     * Reserve vector of components for an element.
+     * @param Z Atomic number.
+     * @param nComponents Number of components to reserve.
+     */
     void InitialiseForComponent(G4int Z, G4int nComponents = 0);
 
-    // reserve vector of 2D components
+    /**
+     * Reserve vector of 2D components for an element.
+     * @param Z Atomic number.
+     * @param nComponents Number of 2D components to reserve.
+     */
     void InitialiseFor2DComponent(G4int Z, G4int nComponents = 0);
 
-    // prepare vector of components
+    /**
+     * Add a component to the component vector for an element.
+     * @param Z Atomic number.
+     * @param id Component ID, used to look it up
+     * @param v Pointer to the physics vector containing component data.
+     */
     void AddComponent(G4int Z, G4int id, G4PhysicsVector* v);
 
-    // prepare vector of 2D components
+    /**
+     * Add a 2D component to the component vector for an element.
+     * @param Z Atomic number.
+     * @param id Component ID, used to look it up
+     * @param v Pointer to the 2D physics vector containing component data.
+     */
     void Add2DComponent(G4int Z, G4int id, G4Physics2DVector* v);
 
-    // make new 1D free vector
+    /**
+     * Create a new 1D physics vector.
+     * @param Z Atomic number.
+     * @param ne Number of energy points.
+     * @return Pointer to the newly created 1D physics vector.
+     */
     G4PhysicsVector* New1DVector(G4int Z, G4int ne);
 
-    // make new 2D vector
+    /**
+     * Create a new 2D physics vector.
+     * @param Z Atomic number.
+     * @param ny Number of Y points.
+     * @param ne Number of energy points.
+     * @return Pointer to the newly created 2D physics vector.
+     */
     G4Physics2DVector* New2DVector(G4int Z, G4int ny, G4int ne);
 
-    // set name of the dataset (optional)
+    /**
+     * Set the name of the dataset.
+     * @param nam Name string for the dataset.
+     */
     inline void SetName(const G4String& nam);
 
     //--------------------------------------------------------------
@@ -103,62 +163,127 @@ class G4ElementData
     // it is a responsibility of the consume code to check the input
     //--------------------------------------------------------------
 
-    // get name of the dataset
+    /**
+     * Get the name of the dataset.
+     * @return Const reference to the dataset name string.
+     */
     inline const G4String& GetName() const;
 
-    // get vector for the element
+    /**
+     * Get the 1D physics vector for an element.
+     * @param Z Atomic number.
+     * @return Pointer to the physics vector (no bounds check).
+     */
     inline G4PhysicsVector* GetElementData(G4int Z) const;
 
-    // get 2-D vector for the element
+    /**
+     * Get the 2D physics vector for an element.
+     * @param Z Atomic number.
+     * @return Pointer to the 2D physics vector (no bounds check).
+     */
     inline G4Physics2DVector* GetElement2DData(G4int Z) const;
 
-    // get vector per shell or per isotope
+    /**
+     * Get a component vector by component ID.
+     * @param Z Atomic number.
+     * @param id Component ID to search for.
+     * @return Pointer to the physics vector, or nullptr if not found (no bounds check).
+     */
     inline G4PhysicsVector* GetComponentDataByID(G4int Z, G4int id) const;
 
-    // get vector per shell or per isotope
+    /**
+     * Get a 2D component vector by component ID.
+     * @param Z Atomic number.
+     * @param id Component ID to search for.
+     * @return Pointer to the 2D physics vector, or nullptr if not found (no bounds check).
+     */
     inline G4Physics2DVector* Get2DComponentDataByID(G4int Z, G4int id) const;
 
-    // return cross section per element
+    /**
+     * Get the cross section value for an element at a given kinetic energy.
+     * @param Z Atomic number.
+     * @param kinEnergy Kinetic energy value.
+     * @return Cross section value (no bounds check).
+     */
     inline G4double GetValueForElement(G4int Z, G4double kinEnergy) const;
 
     //--------------------------------------------------------------
     // run time const methods with input parameters control
     //--------------------------------------------------------------
 
-    // get number of components for the element
+    /**
+     * Get the number of components for an element.
+     * @param Z Atomic number.
+     * @return Number of components, or 0 if element has no components.
+     */
     inline std::size_t GetNumberOfComponents(G4int Z) const;
 
-    // get number of 2D components for the element
+    /**
+     * Get the number of 2D components for an element.
+     * @param Z Atomic number.
+     * @return Number of 2D components, or 0 if element has no 2D components.
+     */
     inline std::size_t GetNumberOf2DComponents(G4int Z) const;
 
-    // get component ID which may be number of nucleons,
-    // or shell number, or any other integer
+    /**
+     * Get the component ID at a given index.
+     * @param Z Atomic number.
+     * @param idx Index of the component.
+     * @return Component ID (e.g., nucleon number or shell number), or 0 if index is out of bounds.
+     */
     inline G4int GetComponentID(G4int Z, std::size_t idx) const;
 
-    // get vector per shell or per isotope
+    /**
+     * Get a component vector by index.
+     * @param Z Atomic number.
+     * @param idx Component index.
+     * @return Pointer to the physics vector, or nullptr if index is out of bounds.
+     */
     inline G4PhysicsVector* GetComponentDataByIndex(G4int Z, std::size_t idx) const;
 
-    // get vector per shell or per isotope
+    /**
+     * Get a 2D component vector by index.
+     * @param Z Atomic number.
+     * @param idx Component index.
+     * @return Pointer to the 2D physics vector, or nullptr if index is out of bounds.
+     */
     inline G4Physics2DVector* Get2DComponentDataByIndex(G4int Z, std::size_t idx) const;
 
-    // return cross section per element
-    // if not available return zero
+    /**
+     * Get the cross section value for a component at a given kinetic energy.
+     * @param Z Atomic number.
+     * @param idx Component index.
+     * @param kinEnergy Kinetic energy value.
+     * @return Cross section value, or 0.0 if index is out of bounds.
+     */
     inline G4double GetValueForComponent(G4int Z, std::size_t idx, G4double kinEnergy) const;
 
   private:
 
+    /**
+     * Internal error handling method.
+     * @param Z Atomic number.
+     * @param text Error message text.
+     */
     void DataError(G4int Z, const G4String&);
 
+    /** Maximum number of elements in the periodic table. */
     const G4int maxNumElm;
 
+    /** Pointer to the element data registry. */
     G4ElementDataRegistry* fRegistry{nullptr};
 
+    /** 1D element cross section data indexed by atomic number. */
     std::vector<G4PhysicsVector*> elmData;
+    /** Component-wise 1D cross section data indexed by atomic number. */
     std::vector<std::vector<std::pair<G4int, G4PhysicsVector*>>*> compData;
 
+    /** 2D element cross section data indexed by atomic number. */
     std::vector<G4Physics2DVector*> elm2Data;
+    /** Component-wise 2D cross section data indexed by atomic number. */
     std::vector<std::vector<std::pair<G4int, G4Physics2DVector*>>*> comp2D;
 
+    /** Name of the dataset. */
     G4String name{""};
 };
 

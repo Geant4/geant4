@@ -42,6 +42,7 @@
 //
 
 #include "PhysicsList.hh"
+
 #include "PhysicsListMessenger.hh"
 
 #include "G4EmDNAChemistry.hh"
@@ -53,14 +54,16 @@
 #include "G4EmDNAPhysics_option6.hh"
 #include "G4EmDNAPhysics_option8.hh"
 #include "G4EmParameters.hh"
-#include "G4SystemOfUnits.hh"
 #include "G4ProductionCutsTable.hh"
-#include <map>
+#include "G4SystemOfUnits.hh"
+
 #include <functional>
+#include <map>
 #include <string>
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PhysicsList::PhysicsList() : G4VModularPhysicsList() {
+PhysicsList::PhysicsList() : G4VModularPhysicsList()
+{
   constexpr G4double currentDefaultCut = 0.001 * mm;
   G4ProductionCutsTable::GetProductionCutsTable()->SetEnergyRange(100 * eV, 1 * GeV);
   SetDefaultCutValue(currentDefaultCut);
@@ -68,10 +71,10 @@ PhysicsList::PhysicsList() : G4VModularPhysicsList() {
 
   fMessenger = std::make_unique<PhysicsListMessenger>(this);
 
-  fEmDNAPhysicsList = std::make_unique<G4EmDNAPhysics_option2>();
+  fEmDNAPhysicsList = std::make_unique<G4EmDNAPhysics_option4>();
   fEmDNAChemistryList = std::make_unique<G4EmDNAChemistry_option3>();
   fChemDNAName = "G4EmDNAChemistry_option3";
-  fPhysDNAName = "G4EmDNAPhysics_option2";
+  fPhysDNAName = "G4EmDNAPhysics_option4";
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -80,23 +83,29 @@ PhysicsList::~PhysicsList() = default;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void PhysicsList::ConstructParticle() {
-  if (fEmDNAPhysicsList != nullptr) {
+void PhysicsList::ConstructParticle()
+{
+  if (fEmDNAPhysicsList != nullptr)
+  {
     fEmDNAPhysicsList->ConstructParticle();
   }
-  if (fEmDNAChemistryList != nullptr) {
+  if (fEmDNAChemistryList != nullptr)
+  {
     fEmDNAChemistryList->ConstructParticle();
   }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void PhysicsList::ConstructProcess() {
+void PhysicsList::ConstructProcess()
+{
   AddTransportation();
-  if (fEmDNAPhysicsList != nullptr) {
+  if (fEmDNAPhysicsList != nullptr)
+  {
     fEmDNAPhysicsList->ConstructProcess();
   }
-  if (fEmDNAChemistryList != nullptr) {
+  if (fEmDNAChemistryList != nullptr)
+  {
     fEmDNAChemistryList->SetVerboseLevel(GetVerboseLevel());
     fEmDNAChemistryList->ConstructProcess();
   }
@@ -104,7 +113,8 @@ void PhysicsList::ConstructProcess() {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void PhysicsList::RegisterConstructor(const G4String &name) {
+void PhysicsList::RegisterConstructor(const G4String& name)
+{
   // Factory maps to reduce long if-else chains and centralize constructor bindings
   using PhysFactory = std::function<std::unique_ptr<G4VPhysicsConstructor>(G4int)>;
   using ChemFactory = std::function<std::unique_ptr<G4VPhysicsConstructor>()>;
@@ -114,26 +124,29 @@ void PhysicsList::RegisterConstructor(const G4String &name) {
     {"G4EmDNAPhysics_option2", [](G4int v) { return std::make_unique<G4EmDNAPhysics_option2>(v); }},
     {"G4EmDNAPhysics_option4", [](G4int v) { return std::make_unique<G4EmDNAPhysics_option4>(v); }},
     {"G4EmDNAPhysics_option6", [](G4int v) { return std::make_unique<G4EmDNAPhysics_option6>(v); }},
-    {"G4EmDNAPhysics_option8", [](G4int v) { return std::make_unique<G4EmDNAPhysics_option8>(v); }}
-  };
+    {"G4EmDNAPhysics_option8",
+     [](G4int v) { return std::make_unique<G4EmDNAPhysics_option8>(v); }}};
 
   static const std::map<std::string, ChemFactory> chemFactories = {
     {"G4EmDNAChemistry", [] { return std::make_unique<G4EmDNAChemistry>(); }},
     {"G4EmDNAChemistry_option1", [] { return std::make_unique<G4EmDNAChemistry_option1>(); }},
     {"G4EmDNAChemistry_option2", [] { return std::make_unique<G4EmDNAChemistry_option2>(); }},
-    {"G4EmDNAChemistry_option3", [] { return std::make_unique<G4EmDNAChemistry_option3>(); }}
-  };
+    {"G4EmDNAChemistry_option3", [] { return std::make_unique<G4EmDNAChemistry_option3>(); }}};
 
   // Try EM physics first
-  if (const auto it = physFactories.find(name); it != physFactories.end()) {
-    if (name == fPhysDNAName) {
-      if (verboseLevel > 0) {
-        G4cout << "PhysicsList: EM constructor '" << name << "' already active, no change" <<
-            G4endl;
+  if (const auto it = physFactories.find(name); it != physFactories.end())
+  {
+    if (name == fPhysDNAName)
+    {
+      if (verboseLevel > 0)
+      {
+        G4cout << "PhysicsList: EM constructor '" << name << "' already active, no change"
+               << G4endl;
       }
       return;
     }
-    if (verboseLevel > 0) {
+    if (verboseLevel > 0)
+    {
       G4cout << "===== Register EM constructor ==== '" << name << "'" << G4endl;
     }
     fEmDNAPhysicsList = it->second(verboseLevel);
@@ -142,19 +155,24 @@ void PhysicsList::RegisterConstructor(const G4String &name) {
   }
 
   // Then chemistry
-  if (const auto it = chemFactories.find(name); it != chemFactories.end()) {
-    if (name == fChemDNAName) {
-      if (verboseLevel > 0) {
-        G4cout << "PhysicsList: Chemistry constructor '" << name << "' already active, no change" <<
-            G4endl;
+  if (const auto it = chemFactories.find(name); it != chemFactories.end())
+  {
+    if (name == fChemDNAName)
+    {
+      if (verboseLevel > 0)
+      {
+        G4cout << "PhysicsList: Chemistry constructor '" << name << "' already active, no change"
+               << G4endl;
       }
       return;
     }
-    if (verboseLevel > 0) {
+    if (verboseLevel > 0)
+    {
       G4cout << "===== Register Chemistry constructor ==== '" << name << "'" << G4endl;
     }
     fEmDNAChemistryList = it->second();
-    if (fEmDNAChemistryList) {
+    if (fEmDNAChemistryList)
+    {
       fEmDNAChemistryList->SetVerboseLevel(verboseLevel);
     }
     fChemDNAName = name;
@@ -162,8 +180,8 @@ void PhysicsList::RegisterConstructor(const G4String &name) {
   }
 
   // Unknown name
-  G4cout << "PhysicsList::RegisterConstructor: <" << name << "> fails - name is not defined" <<
-      G4endl;
+  G4cout << "PhysicsList::RegisterConstructor: <" << name << "> fails - name is not defined"
+         << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

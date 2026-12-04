@@ -33,8 +33,10 @@
 
 #include "G4EmCalculator.hh"
 #include "G4Gamma.hh"
+#include "G4ProcessManager.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4UnitsTable.hh"
+#include "G4VProcess.hh"
 
 #include <iomanip>
 
@@ -54,10 +56,12 @@ void Run::SetPrimary(G4ParticleDefinition* particle, G4double energy)
 void Run::CountProcesses(G4String procName)
 {
   std::map<G4String, G4int>::iterator it = fProcCounter.find(procName);
-  if (it == fProcCounter.end()) {
+  if (it == fProcCounter.end())
+  {
     fProcCounter[procName] = 1;
   }
-  else {
+  else
+  {
     fProcCounter[procName]++;
   }
 }
@@ -90,13 +94,16 @@ void Run::Merge(const G4Run* run)
 
   // map: processes count
   std::map<G4String, G4int>::const_iterator it;
-  for (it = localRun->fProcCounter.begin(); it != localRun->fProcCounter.end(); ++it) {
+  for (it = localRun->fProcCounter.begin(); it != localRun->fProcCounter.end(); ++it)
+  {
     G4String procName = it->first;
     G4int localCount = it->second;
-    if (fProcCounter.find(procName) == fProcCounter.end()) {
+    if (fProcCounter.find(procName) == fProcCounter.end())
+    {
       fProcCounter[procName] = localCount;
     }
-    else {
+    else
+    {
       fProcCounter[procName] += localCount;
     }
   }
@@ -133,43 +140,51 @@ void Run::EndOfRun()
   G4int survive = 0;
   G4cout << "\n Process calls frequency --->";
   std::map<G4String, G4int>::iterator it;
-  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++) {
+  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++)
+  {
     G4String procName = it->first;
     G4int count = it->second;
     G4cout << "\t" << procName << " = " << count;
     if (procName == "Transportation") survive = count;
   }
 
-  if (survive > 0) {
+  if (survive > 0)
+  {
     G4cout << "\n\n Nb of incident particles surviving after "
            << G4BestUnit(fDetector->GetSize(), "Length") << " of " << material->GetName() << " : "
            << survive << G4endl;
   }
 
-  if (fTotalCount == 0) fTotalCount = 1;  // force printing anyway
+  if (fTotalCount > 0)
+  {
+    // compute mean free path and related quantities
+    //
+    G4double MeanFreePath = fSumTrack / fTotalCount;
+    G4double MeanTrack2 = fSumTrack2 / fTotalCount;
+    G4double rms = std::sqrt(std::fabs(MeanTrack2 - MeanFreePath * MeanFreePath));
+    G4double CrossSection = 1. / MeanFreePath;
+    G4double massicMFP = MeanFreePath * density;
+    G4double massicCS = 1. / massicMFP;
 
-  // compute mean free path and related quantities
-  //
-  G4double MeanFreePath = fSumTrack / fTotalCount;
-  G4double MeanTrack2 = fSumTrack2 / fTotalCount;
-  G4double rms = std::sqrt(std::fabs(MeanTrack2 - MeanFreePath * MeanFreePath));
-  G4double CrossSection = 1. / MeanFreePath;
-  G4double massicMFP = MeanFreePath * density;
-  G4double massicCS = 1. / massicMFP;
+    G4cout << "\n\n MeanFreePath:\t" << G4BestUnit(MeanFreePath, "Length") << " +- "
+           << G4BestUnit(rms, "Length") << "\tmassic: " << G4BestUnit(massicMFP, "Mass/Surface")
+           << "\n CrossSection:\t" << CrossSection * cm << " cm^-1 "
+           << "\t\t\tmassic: " << G4BestUnit(massicCS, "Surface/Mass") << G4endl;
 
-  G4cout << "\n\n MeanFreePath:\t" << G4BestUnit(MeanFreePath, "Length") << " +- "
-         << G4BestUnit(rms, "Length") << "\tmassic: " << G4BestUnit(massicMFP, "Mass/Surface")
-         << "\n CrossSection:\t" << CrossSection * cm << " cm^-1 "
-         << "\t\t\tmassic: " << G4BestUnit(massicCS, "Surface/Mass") << G4endl;
+    // compute energy transfer coefficient
+    //
+    G4double MeanTransfer = fEnTransfer / fTotalCount;
+    G4double massTransfCoef = massicCS * MeanTransfer / fEkin;
 
-  // compute energy transfer coefficient
-  //
-  G4double MeanTransfer = fEnTransfer / fTotalCount;
-  G4double massTransfCoef = massicCS * MeanTransfer / fEkin;
-
-  G4cout << "\n mean energy of charged secondaries: " << G4BestUnit(MeanTransfer, "Energy")
-         << "\n     ---> mass_energy_transfer coef: " << G4BestUnit(massTransfCoef, "Surface/Mass")
-         << G4endl;
+    G4cout << "\n mean energy of charged secondaries: " << G4BestUnit(MeanTransfer, "Energy")
+           << "\n     ---> mass_energy_transfer coef: "
+           << G4BestUnit(massTransfCoef, "Surface/Mass") << G4endl;
+  }
+  else
+  {
+    G4cout << "\n No interactions sampled; mean free path and energy-transfer coefficient"
+           << " cannot be estimated." << G4endl;
+  }
 
   // check cross section from G4EmCalculator
   //
@@ -178,8 +193,15 @@ void Run::EndOfRun()
 
   G4EmCalculator emCalculator;
   G4double sumc = 0.0;
-  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++) {
-    G4String procName = it->first;
+  auto processManager = fParticle->GetProcessManager();
+  auto processes = processManager->GetProcessList();
+  for (G4int i = 0; i < processManager->GetProcessListLength(); ++i)
+  {
+    auto process = (*processes)[i];
+    if (process->GetProcessType() != fElectromagnetic
+        || !processManager->GetProcessActivation(process))
+      continue;
+    G4String procName = process->GetProcessName();
     G4double massSigma =
       emCalculator.GetCrossSectionPerVolume(fEkin, fParticle, procName, material) / density;
     if (fParticle == G4Gamma::Gamma())

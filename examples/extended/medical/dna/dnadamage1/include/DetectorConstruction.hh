@@ -29,8 +29,8 @@
 #pragma once
 #include "DNAParser.hh"
 
-#include "G4VUserDetectorConstruction.hh"
 #include "G4MoleculeGun.hh"
+#include "G4VUserDetectorConstruction.hh"
 
 #include <memory>
 

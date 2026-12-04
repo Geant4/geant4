@@ -35,7 +35,7 @@
 #include "G4VTFileManager.hh"
 #include "globals.hh"
 
-#include "tools/wcsv_ntuple"
+#include "tools/wcsv_ntuple.hh"
 
 #include <string_view>
 

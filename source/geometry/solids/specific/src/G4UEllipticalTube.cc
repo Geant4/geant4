@@ -102,16 +102,19 @@ G4double G4UEllipticalTube::GetDz() const
 void G4UEllipticalTube::SetDx(G4double dx)
 {
   Base_t::SetDx(dx);
+  fRebuildPolyhedron = true;
 }
 
 void G4UEllipticalTube::SetDy(G4double dy)
 {
   Base_t::SetDy(dy);
+  fRebuildPolyhedron = true;
 }
 
 void G4UEllipticalTube::SetDz(G4double dz)
 {
   Base_t::SetDz(dz);
+  fRebuildPolyhedron = true;
 }
 
 //////////////////////////////////////////////////////////////////////////

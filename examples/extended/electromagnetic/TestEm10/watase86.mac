@@ -19,7 +19,7 @@
 #
 #
 # Change and choice of experimental setups. Can be
-# simpleALICE., 
+# simpleALICE.,
 #
 #
 /XTRdetector/setup watase86
@@ -42,8 +42,8 @@
 #/emphyslist/setXTRModel  regM
 /emphyslist/setXTRModel  regR
 #
-#/emphyslist/eMinEnergy 100.  
-#/emphyslist/gMinEnergy 100.  
+#/emphyslist/eMinEnergy 100.
+#/emphyslist/gMinEnergy 100.
 #
 #
 /run/particle/applyCuts
@@ -53,15 +53,15 @@
 # set cuts
 #
 /run/setCut 1.
-/run/setCutForRegion Radiator 1.
-/run/setCutForRegion Absorber 1.
+/run/setCutForRegion XTRradiator 1.
+/run/setCutForRegion XTRdEdxDetector 1.
 #
 #/hits/verbose 1
 #
 #/XTRdetector/update
 #
 #Innactivate some processes: msc eIoni eBrem RegularXTRadiator
-#                            hIoni 
+#                            hIoni
 #
 # (switch off dEdx and msc always together!)
 #
@@ -96,13 +96,3 @@
 /run/printProgress 1000
 /run/beamOn 10000
 #
-
-
-
-
-
-
-
-
-
-

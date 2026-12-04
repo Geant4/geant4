@@ -168,43 +168,56 @@ DetectorMessenger::~DetectorMessenger()
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
   HistoManager* h = HistoManager::GetPointer();
-  if (command == fMatCmd) {
+  if (command == fMatCmd)
+  {
     fDetector->SetTargetMaterial(newValue);
   }
-  else if (command == fMat1Cmd) {
+  else if (command == fMat1Cmd)
+  {
     fDetector->SetWorldMaterial(newValue);
   }
-  else if (command == fRCmd) {
+  else if (command == fRCmd)
+  {
     h->SetTargetRadius(fRCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fLCmd) {
+  else if (command == fLCmd)
+  {
     h->SetTargetLength(fLCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fNOfAbsCmd) {
+  else if (command == fNOfAbsCmd)
+  {
     h->SetNumberOfSlices(fNOfAbsCmd->GetNewIntValue(newValue));
   }
-  else if (command == fBinCmd) {
+  else if (command == fBinCmd)
+  {
     h->SetNumberOfBinsE(fBinCmd->GetNewIntValue(newValue));
   }
-  else if (command == fVerbCmd) {
+  else if (command == fVerbCmd)
+  {
     h->SetVerbose(fVerbCmd->GetNewIntValue(newValue));
   }
-  else if (command == fBertCmd) {
+  else if (command == fBertCmd)
+  {
     h->SetPrintBertiniXS(fBertCmd->GetNewIntValue(newValue));
   }
-  else if (command == fBeamCmd) {
+  else if (command == fBeamCmd)
+  {
     h->SetDefaultBeamPositionFlag(fBeamCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fEdepCmd) {
+  else if (command == fEdepCmd)
+  {
     h->SetMaxEnergyDeposit(fEdepCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fBCCmd) {
+  else if (command == fBCCmd)
+  {
     G4HadronicParameters::Instance()->SetEnableBCParticles(fBCCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fHNCmd) {
+  else if (command == fHNCmd)
+  {
     G4HadronicParameters::Instance()->SetEnableHyperNuclei(fHNCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fNGPCmd) {
+  else if (command == fNGPCmd)
+  {
     G4HadronicParameters::Instance()->SetEnableNeutronGeneralProcess(
       fNGPCmd->GetNewBoolValue(newValue));
   }

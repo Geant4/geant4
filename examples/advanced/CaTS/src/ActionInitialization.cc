@@ -49,9 +49,7 @@
 #include "StackingAction.hh"
 #include "SteppingAction.hh"
 
-ActionInitialization::ActionInitialization()
-  : G4VUserActionInitialization()
-{}
+ActionInitialization::ActionInitialization() : G4VUserActionInitialization() {}
 
 void ActionInitialization::BuildForMaster() const
 {
@@ -64,4 +62,5 @@ void ActionInitialization::Build() const
   SetUserAction(new StackingAction());
   SetUserAction(new EventAction());
   SetUserAction(new SteppingAction());
+  SetUserAction(new RunAction());
 }

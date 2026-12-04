@@ -5,7 +5,7 @@
                                                             30 June 2011
 
                             Migration Notes
-                            --------------- 
+                            ---------------
 
   o The CMake system for installation has been now extended to cover all
     features. The old Configure script is still kept for this Beta release
@@ -28,7 +28,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Official platforms:
     + Linux, gcc-4.1.2, gcc-4.3.x.
@@ -128,7 +128,7 @@ List of main features and fixes included in this Beta release since 9.4.p02:
     + G4Material: added new "Base-material" approach allowing to share
       internal tables for dedx, ranges, cross section between similar
       materials; a pointer to the base material (NULL by default) and
-      corresponding methods have been added; added also extra protections 
+      corresponding methods have been added; added also extra protections
       against incorrect mass fraction during material construction.
     + G4NistMaterial: added constructor of a material using base material;
       reduced size of internal vectors. Cleanup in methods to build materials
@@ -182,7 +182,7 @@ List of main features and fixes included in this Beta release since 9.4.p02:
       process.
     + G4DecayPhysics, G4RadioactiveDecayPhysics: use G4PhysicsListHelper.
     + G4HadronElasticPhysics: added light anti-nuclei using LHEP model below
-      100 MeV and above using G4AntiNuclElastic model and 
+      100 MeV and above using G4AntiNuclElastic model and
       G4ComponentAntiNuclNuclearXS.
     + G4HadronElasticPhysicsXS, G4HadronElasticPhysicsHP,
       G4HadronElasticPhysicsLEND: use G4HadronElasticPhysics for all
@@ -543,7 +543,7 @@ List of main features and fixes included in this Beta release since 9.4.p02:
         Set process subtype (fRadioactiveDecay = 210).
       o Added check for maximum shell number in G4NuclearDecayChannel.
     + models/theo_high_energy
-      o Added GetEnergyMomentumCheckLevel() method to G4TheoFSGenerator. 
+      o Added GetEnergyMomentumCheckLevel() method to G4TheoFSGenerator.
       o Store primary particle, so that cascade in Propagate() has access.
     + models/util
       o Added new methods in G4Nucleon for creation of anti-nucleus.
@@ -593,7 +593,7 @@ List of main features and fixes included in this Beta release since 9.4.p02:
     + DAWN, gMocren, VRML:
       o Replaced G4cerr with G4cout and added verbosity control.
     + HepRep:
-      o 
+      o
     + OpenGL:
       o Fixed conflict with qgl.h and GL/gh.h in include files.
       o Coverity warning fixes and Qt developments.
@@ -649,7 +649,7 @@ List of main features and fixes included in this Beta release since 9.4.p02:
     + extended/analysis/AnaEx02
       o New example showing the usage of histogram and ntuple manipulations
         using the Root analysis tool. All analysis manipulations (histo booking,
-        filling, saving histos in a file, etc...) are located the class 
+        filling, saving histos in a file, etc...) are located the class
         HistoManager.
     + extended/electromagnetic/TestEm1
       o PhysicsList: set back default lowest production cut (990 eV).
@@ -681,7 +681,7 @@ List of main features and fixes included in this Beta release since 9.4.p02:
       o Updated PhysListEmStandard for deexcitation and multiple-scattering-95.
       o Updated PhysListEmStandard for de-excitation.
         Set lowest production cut to 100 eV in PhysicsList.
-      o Removed calls to obsolete methods and cleaned up options in 
+      o Removed calls to obsolete methods and cleaned up options in
         PhysListEmStandardNR and PhysListEmStandardSS.
       o Added compiler depended selection of the math library to c2_function.
       o Allow tallies of different materials and sizes.
@@ -744,4 +744,3 @@ List of main features and fixes included in this Beta release since 9.4.p02:
       o Get pointers to UserAction classes via G4RunManager.
 
  ----------------------------------------------------------------------------
- 

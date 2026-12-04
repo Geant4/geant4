@@ -10,7 +10,7 @@ def parse_args():
     argument_parser.add_argument("--max-gpu-memory-allocation", type=int, default=MAX_GPU_MEMORY_ALLOCATION)
     argument_parser.add_argument("--gpu-ids", type=str, default=GPU_IDS)
     argument_parser.add_argument("--study-name", type=str, default="default_study_name")
-    argument_parser.add_argument("--run-name", type=str, default=None)  # randomly chosen by wandb   
+    argument_parser.add_argument("--run-name", type=str, default=None)  # randomly chosen by wandb
     args = argument_parser.parse_args()
     return args
 

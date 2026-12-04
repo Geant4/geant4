@@ -133,6 +133,10 @@ inline void G4Sphere::InitializeThetaTrigonometry()
   tanSTheta2 = tanSTheta * tanSTheta;
   tanETheta = sinETheta / cosETheta;
   tanETheta2 = tanETheta * tanETheta;
+  cosSThetaIT = std::cos(std::min(CLHEP::pi, fSTheta + halfAngTolerance));
+  cosSThetaOT = std::cos(std::max(0., fSTheta - halfAngTolerance));
+  cosEThetaIT = std::cos(std::max(0., eTheta - halfAngTolerance));
+  cosEThetaOT = std::cos(std::min(CLHEP::pi, eTheta + halfAngTolerance));
 }
 
 inline void G4Sphere::CheckThetaAngles(G4double sTheta, G4double dTheta)

@@ -32,36 +32,34 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "DetectorMessenger.hh"
-#include "G4UIcmdWithoutParameter.hh"
+
 #include "DetectorConstruction.hh"
-#include "G4UIdirectory.hh"
-#include "G4UIcmdWithAString.hh"
-#include "G4UIcmdWithADoubleAndUnit.hh"
-#include "G4UIcmdWithADouble.hh"
-#include "G4UIcmdWithAnInteger.hh"
+
 #include "G4UIcmdWith3Vector.hh"
 #include "G4UIcmdWithABool.hh"
+#include "G4UIcmdWithADouble.hh"
+#include "G4UIcmdWithADoubleAndUnit.hh"
+#include "G4UIcmdWithAString.hh"
+#include "G4UIcmdWithAnInteger.hh"
+#include "G4UIcmdWithoutParameter.hh"
+#include "G4UIdirectory.hh"
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-DetectorMessenger::DetectorMessenger(DetectorConstruction * Det)
-:G4UImessenger(),fDetector(Det),
- fTestemDir(0),
- fDetDir(0),    
- fMaterCmd(0),
- fSizeCmd(0)
-{ 
+DetectorMessenger::DetectorMessenger(DetectorConstruction* Det)
+  : G4UImessenger(), fDetector(Det), fTestemDir(0), fDetDir(0), fMaterCmd(0), fSizeCmd(0)
+{
   fTestemDir = new G4UIdirectory("/testem/");
   fTestemDir->SetGuidance("commands specific to this example");
-  
+
   fDetDir = new G4UIdirectory("/testem/det/");
   fDetDir->SetGuidance("detector construction");
-  
-  fMaterCmd = new G4UIcmdWithAString("/testem/det/setMat",this);
+
+  fMaterCmd = new G4UIcmdWithAString("/testem/det/setMat", this);
   fMaterCmd->SetGuidance("Select material of the box.");
-  fMaterCmd->SetParameterName("choice",false);
-  fMaterCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fMaterCmd->SetParameterName("choice", false);
+  fMaterCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
   fMaterCmd->SetToBeBroadcasted(false);
-  
+
   fMaterSurfCmd = new G4UIcmdWithAString("/testem/det/setMatSurf", this);
   fMaterSurfCmd->SetGuidance("Select material of the box.");
   fMaterSurfCmd->SetParameterName("choice", false);
@@ -92,12 +90,12 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction * Det)
   fMaterLayer4Cmd->AvailableForStates(G4State_PreInit, G4State_Idle);
   fMaterLayer4Cmd->SetToBeBroadcasted(false);
 
-  fSizeCmd = new G4UIcmdWithADoubleAndUnit("/testem/det/setSize",this);
+  fSizeCmd = new G4UIcmdWithADoubleAndUnit("/testem/det/setSize", this);
   fSizeCmd->SetGuidance("Set size of the box");
-  fSizeCmd->SetParameterName("Size",false);
+  fSizeCmd->SetParameterName("Size", false);
   fSizeCmd->SetRange("Size>0.");
   fSizeCmd->SetUnitCategory("Length");
-  fSizeCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fSizeCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
   fSizeCmd->SetToBeBroadcasted(false);
 
   fWidthCmd = new G4UIcmdWithADoubleAndUnit("/testem/det/setWidth", this);
@@ -107,7 +105,6 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction * Det)
   fWidthCmd->SetUnitCategory("Length");
   fWidthCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
   fWidthCmd->SetToBeBroadcasted(false);
-
 
   fSizeSurfCmd = new G4UIcmdWithADoubleAndUnit("/testem/det/setSizeSurf", this);
   fSizeSurfCmd->SetGuidance("Set size of the box");
@@ -149,14 +146,11 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction * Det)
   fSizeLayer4Cmd->AvailableForStates(G4State_PreInit, G4State_Idle);
   fSizeLayer4Cmd->SetToBeBroadcasted(false);
 
-
   UpdateCmd = new G4UIcmdWithoutParameter("/testem/det/update", this);
   UpdateCmd->SetGuidance("Update calorimeter geometry.");
   UpdateCmd->SetGuidance("This command MUST be applied before \"beamOn\" ");
   UpdateCmd->SetGuidance("if you changed geometrical value(s).");
   UpdateCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
-
-
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -166,75 +160,74 @@ DetectorMessenger::~DetectorMessenger()
   delete fMaterCmd;
   delete fSizeCmd;
   delete fWidthCmd;
-  delete fDetDir;  
+  delete fDetDir;
   delete fTestemDir;
-  delete  UpdateCmd;
- 
-
+  delete UpdateCmd;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
-{ 
-  if( command == fMaterCmd )
-   { fDetector->SetMaterial(newValue);}
+{
+  if (command == fMaterCmd)
+  {
+    fDetector->SetMaterial(newValue);
+  }
 
   if (command == fMaterSurfCmd)
   {
-	  fDetector->SetMaterialSurface(newValue);
+    fDetector->SetMaterialSurface(newValue);
   }
   if (command == fMaterLayer1Cmd)
   {
-	  fDetector->SetMaterialLayer1(newValue);
+    fDetector->SetMaterialLayer1(newValue);
   }
   if (command == fMaterLayer2Cmd)
   {
-	  fDetector->SetMaterialLayer2(newValue);
+    fDetector->SetMaterialLayer2(newValue);
   }
   if (command == fMaterLayer3Cmd)
   {
-	  fDetector->SetMaterialLayer3(newValue);
+    fDetector->SetMaterialLayer3(newValue);
   }
   if (command == fMaterLayer4Cmd)
   {
-	  fDetector->SetMaterialLayer4(newValue);
+    fDetector->SetMaterialLayer4(newValue);
   }
 
-
-  if( command == fSizeCmd )
-   { 
-	  fDetector->SetSize(fSizeCmd->GetNewDoubleValue(newValue));
+  if (command == fSizeCmd)
+  {
+    fDetector->SetSize(fSizeCmd->GetNewDoubleValue(newValue));
   }
   if (command == fWidthCmd)
   {
-	  fDetector->SetWidth(fWidthCmd->GetNewDoubleValue(newValue));
+    fDetector->SetWidth(fWidthCmd->GetNewDoubleValue(newValue));
   }
   if (command == fSizeSurfCmd)
   {
-	  fDetector->SetSizeSurface(fSizeSurfCmd->GetNewDoubleValue(newValue));
+    fDetector->SetSizeSurface(fSizeSurfCmd->GetNewDoubleValue(newValue));
   }
   if (command == fSizeLayer1Cmd)
   {
-	  fDetector->SetSizeLayer1(fSizeLayer1Cmd->GetNewDoubleValue(newValue));
+    fDetector->SetSizeLayer1(fSizeLayer1Cmd->GetNewDoubleValue(newValue));
   }
   if (command == fSizeLayer2Cmd)
   {
-	  fDetector->SetSizeLayer2(fSizeLayer2Cmd->GetNewDoubleValue(newValue));
+    fDetector->SetSizeLayer2(fSizeLayer2Cmd->GetNewDoubleValue(newValue));
   }
   if (command == fSizeLayer3Cmd)
   {
-	  fDetector->SetSizeLayer3(fSizeLayer3Cmd->GetNewDoubleValue(newValue));
+    fDetector->SetSizeLayer3(fSizeLayer3Cmd->GetNewDoubleValue(newValue));
   }
   if (command == fSizeLayer4Cmd)
   {
-	  fDetector->SetSizeLayer4(fSizeLayer4Cmd->GetNewDoubleValue(newValue));
+    fDetector->SetSizeLayer4(fSizeLayer4Cmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == UpdateCmd) {
-	  fDetector->UpdateGeometry();
+  if (command == UpdateCmd)
+  {
+    fDetector->UpdateGeometry();
   }
- 
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

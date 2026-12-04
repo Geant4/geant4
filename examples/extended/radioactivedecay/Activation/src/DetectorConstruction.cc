@@ -209,14 +209,17 @@ void DetectorConstruction::SetAbsorMaterial(G4String materialChoice)
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fAbsorMaterial = pttoMaterial;
-    if (fLAbsor) {
+    if (fLAbsor)
+    {
       fLAbsor->SetMaterial(fAbsorMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
   }
-  else {
+  else
+  {
     G4cout << "\n--> warning from DetectorConstruction::SetMaterial : " << materialChoice
            << " not found" << G4endl;
   }

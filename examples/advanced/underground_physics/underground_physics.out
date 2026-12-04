@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -33,16 +33,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -119,7 +115,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 GeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -283,6 +278,34 @@ hBrems:  for proton  XStype:1  SubType=3
       Lambda tables from threshold to 100 GeV, 20 bins/decade, spline: 1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
                hBrem : Emin=    0 eV  Emax=  100 GeV  ModifiedMephi
+      ===== Limit on energy threshold has been applied 
+
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 GeV in 180 bins
+      Lambda tables from threshold to 100 GeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV
+          BetheBloch : Emin=11.2532 MeV Emax=  100 GeV
+      ===== Limit on energy threshold has been applied 
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 GeV in 180 bins
+      Lambda tables from threshold to 100 GeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV
+          BetheBloch : Emin=3.98516 MeV Emax=  100 GeV
       ===== Limit on energy threshold has been applied 
 
 msc:  for GenericIon  SubType= 10
@@ -457,7 +480,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -470,6 +493,24 @@ Store e- internal conversion data                   1
 Correlated gamma emission flag                      0
 Max 2J for sampling of angular correlations         10
 =======================================================================
+
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 GeV in 180 bins
+      Lambda tables from threshold to 100 GeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.001 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 GeV
+      ===== Limit on energy threshold has been applied 
+
+nuclearStopping:  for He3 SubType=8 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   ICRU49NucStopping : Emin=    0 eV  Emax=   10 GeV
 
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -489,6 +530,62 @@ nuclearStopping:  for alpha SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=   10 GeV
 
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 GeV in 180 bins
+      Lambda tables from threshold to 100 GeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.001 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 GeV
+      ===== Limit on energy threshold has been applied 
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 GeV in 180 bins
+      Lambda tables from threshold to 100 GeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.001 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 GeV
+      ===== Limit on energy threshold has been applied 
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 GeV in 180 bins
+      Lambda tables from threshold to 100 GeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.001 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 GeV
+      ===== Limit on energy threshold has been applied 
+
+msc:  for anti_hypertriton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_hypertriton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 GeV in 180 bins
+      Lambda tables from threshold to 100 GeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.001 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=6.37591 MeV
+          BetheBloch : Emin=6.37591 MeV Emax=  100 GeV
+      ===== Limit on energy threshold has been applied 
+
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 GeV Nbins=180 100 eV  - 100 GeV
@@ -501,6 +598,52 @@ hIoni:  for anti_proton  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             ICRU73QO : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 GeV
+      ===== Limit on energy threshold has been applied 
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 GeV in 180 bins
+      Lambda tables from threshold to 100 GeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.001 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 GeV
+      ===== Limit on energy threshold has been applied 
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 GeV in 180 bins
+      Lambda tables from threshold to 100 GeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.001 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 GeV
+      ===== Limit on energy threshold has been applied 
+
+nuclearStopping:  for deuteron SubType=8 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   ICRU49NucStopping : Emin=    0 eV  Emax=   10 GeV
+
+msc:  for hypertriton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for hypertriton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 GeV in 180 bins
+      Lambda tables from threshold to 100 GeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.001 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=6.37591 MeV
+          BetheBloch : Emin=6.37591 MeV Emax=  100 GeV
       ===== Limit on energy threshold has been applied 
 
 msc:  for kaon+  SubType= 10
@@ -598,7 +741,7 @@ muPairProd:  for mu-  XStype:1  SubType=4
  Use WendtFissionModel           0
  Use NRESP71Model                0
  Use DBRC                        0
- PHP use Poisson                 0
+ Multiplicity (Poisson/BetweenInts/Bernoulli) 2
  PHP check                       1
  CHECK HP NAMES                  0
  Enable DEBUG                    0
@@ -648,6 +791,38 @@ hBrems:  for pi-  XStype:1  SubType=3
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
                hBrem : Emin=    0 eV  Emax=  100 GeV  ModifiedMephi
       ===== Limit on energy threshold has been applied 
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 GeV in 180 bins
+      Lambda tables from threshold to 100 GeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 GeV
+      ===== Limit on energy threshold has been applied 
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 GeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 GeV in 180 bins
+      Lambda tables from threshold to 100 GeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.001 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 GeV
+      ===== Limit on energy threshold has been applied 
+
+nuclearStopping:  for triton SubType=8 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   ICRU49NucStopping : Emin=    0 eV  Emax=   10 GeV
 
 ========= Table of registered couples ============================
 
@@ -783,10 +958,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 25
-     Total energy in LXe: 30.2187 keV
-     Average light collection time: 56.1399 ns 
-     Number of PMT hits (photoelectron equivalent): 31
+     Number of hits in LXe: 70
+     Total energy in LXe: 60 keV
+     Average light collection time: 40.9902 ns 
+     Number of PMT hits (photoelectron equivalent): 74
      Event summary in file gamma_1000.out
 
 ---> End of event: 30
@@ -795,7 +970,12 @@ Setting was ignored.
 ---> Begin of event: 40
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 58
+     Total energy in LXe: 60 keV
+     Average light collection time: 35.6034 ns 
+     Number of PMT hits (photoelectron equivalent): 84
+     Event summary in file gamma_1000.out
 
 ---> End of event: 40
 
@@ -811,12 +991,7 @@ Setting was ignored.
 ---> Begin of event: 60
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 85
-     Total energy in LXe: 60 keV
-     Average light collection time: 48.7528 ns 
-     Number of PMT hits (photoelectron equivalent): 58
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 60
 
@@ -824,12 +999,7 @@ Setting was ignored.
 ---> Begin of event: 70
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 55
-     Total energy in LXe: 60 keV
-     Average light collection time: 45.2381 ns 
-     Number of PMT hits (photoelectron equivalent): 59
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 70
 
@@ -838,10 +1008,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 90
+     Number of hits in LXe: 66
      Total energy in LXe: 60 keV
-     Average light collection time: 39.5232 ns 
-     Number of PMT hits (photoelectron equivalent): 71
+     Average light collection time: 50.8854 ns 
+     Number of PMT hits (photoelectron equivalent): 58
      Event summary in file gamma_1000.out
 
 ---> End of event: 80
@@ -851,10 +1021,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 63
+     Number of hits in LXe: 64
      Total energy in LXe: 60 keV
-     Average light collection time: 44.8195 ns 
-     Number of PMT hits (photoelectron equivalent): 97
+     Average light collection time: 47.2453 ns 
+     Number of PMT hits (photoelectron equivalent): 56
      Event summary in file gamma_1000.out
 
 ---> End of event: 90
@@ -880,10 +1050,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 65
-     Total energy in LXe: 60 keV
-     Average light collection time: 56.3459 ns 
-     Number of PMT hits (photoelectron equivalent): 70
+     Number of hits in LXe: 24
+     Total energy in LXe: 30.2187 keV
+     Average light collection time: 36.266 ns 
+     Number of PMT hits (photoelectron equivalent): 12
      Event summary in file gamma_1000.out
 
 ---> End of event: 120
@@ -893,10 +1063,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 28
-     Total energy in LXe: 30.2187 keV
-     Average light collection time: 41.0553 ns 
-     Number of PMT hits (photoelectron equivalent): 31
+     Number of hits in LXe: 71
+     Total energy in LXe: 60 keV
+     Average light collection time: 49.9052 ns 
+     Number of PMT hits (photoelectron equivalent): 64
      Event summary in file gamma_1000.out
 
 ---> End of event: 130
@@ -905,7 +1075,12 @@ Setting was ignored.
 ---> Begin of event: 140
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 46
+     Total energy in LXe: 60 keV
+     Average light collection time: 38.5536 ns 
+     Number of PMT hits (photoelectron equivalent): 56
+     Event summary in file gamma_1000.out
 
 ---> End of event: 140
 
@@ -913,7 +1088,12 @@ Setting was ignored.
 ---> Begin of event: 150
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 44
+     Total energy in LXe: 60 keV
+     Average light collection time: 43.2859 ns 
+     Number of PMT hits (photoelectron equivalent): 55
+     Event summary in file gamma_1000.out
 
 ---> End of event: 150
 
@@ -937,12 +1117,7 @@ Setting was ignored.
 ---> Begin of event: 180
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 73
-     Total energy in LXe: 60 keV
-     Average light collection time: 34.0377 ns 
-     Number of PMT hits (photoelectron equivalent): 45
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 180
 
@@ -958,7 +1133,12 @@ Setting was ignored.
 ---> Begin of event: 200
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 24
+     Total energy in LXe: 25.6047 keV
+     Average light collection time: 33.6457 ns 
+     Number of PMT hits (photoelectron equivalent): 24
+     Event summary in file gamma_1000.out
 
 ---> End of event: 200
 
@@ -967,10 +1147,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 66
+     Number of hits in LXe: 67
      Total energy in LXe: 60 keV
-     Average light collection time: 45.5785 ns 
-     Number of PMT hits (photoelectron equivalent): 52
+     Average light collection time: 37.0918 ns 
+     Number of PMT hits (photoelectron equivalent): 69
      Event summary in file gamma_1000.out
 
 ---> End of event: 210
@@ -979,12 +1159,7 @@ Setting was ignored.
 ---> Begin of event: 220
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 54
-     Total energy in LXe: 60 keV
-     Average light collection time: 52.4227 ns 
-     Number of PMT hits (photoelectron equivalent): 56
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 220
 
@@ -993,10 +1168,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 55
+     Number of hits in LXe: 63
      Total energy in LXe: 60 keV
-     Average light collection time: 48.6193 ns 
-     Number of PMT hits (photoelectron equivalent): 56
+     Average light collection time: 37.1397 ns 
+     Number of PMT hits (photoelectron equivalent): 51
      Event summary in file gamma_1000.out
 
 ---> End of event: 230
@@ -1005,12 +1180,7 @@ Setting was ignored.
 ---> Begin of event: 240
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 51
-     Total energy in LXe: 60 keV
-     Average light collection time: 48.7863 ns 
-     Number of PMT hits (photoelectron equivalent): 38
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 240
 
@@ -1018,12 +1188,7 @@ Setting was ignored.
 ---> Begin of event: 250
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 53
-     Total energy in LXe: 60 keV
-     Average light collection time: 39.1383 ns 
-     Number of PMT hits (photoelectron equivalent): 59
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 250
 
@@ -1047,12 +1212,7 @@ Setting was ignored.
 ---> Begin of event: 280
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 58
-     Total energy in LXe: 60 keV
-     Average light collection time: 38.7548 ns 
-     Number of PMT hits (photoelectron equivalent): 62
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 280
 
@@ -1069,10 +1229,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 57
+     Number of hits in LXe: 56
      Total energy in LXe: 60 keV
-     Average light collection time: 48.5147 ns 
-     Number of PMT hits (photoelectron equivalent): 63
+     Average light collection time: 41.2987 ns 
+     Number of PMT hits (photoelectron equivalent): 48
      Event summary in file gamma_1000.out
 
 ---> End of event: 300
@@ -1081,7 +1241,12 @@ Setting was ignored.
 ---> Begin of event: 310
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 39
+     Total energy in LXe: 30.2187 keV
+     Average light collection time: 45.7316 ns 
+     Number of PMT hits (photoelectron equivalent): 31
+     Event summary in file gamma_1000.out
 
 ---> End of event: 310
 
@@ -1089,7 +1254,12 @@ Setting was ignored.
 ---> Begin of event: 320
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 48
+     Total energy in LXe: 60 keV
+     Average light collection time: 56.3137 ns 
+     Number of PMT hits (photoelectron equivalent): 98
+     Event summary in file gamma_1000.out
 
 ---> End of event: 320
 
@@ -1097,12 +1267,7 @@ Setting was ignored.
 ---> Begin of event: 330
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 25
-     Total energy in LXe: 30.5479 keV
-     Average light collection time: 41.5376 ns 
-     Number of PMT hits (photoelectron equivalent): 29
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 330
 
@@ -1110,12 +1275,7 @@ Setting was ignored.
 ---> Begin of event: 340
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 40
-     Total energy in LXe: 60 keV
-     Average light collection time: 48.4973 ns 
-     Number of PMT hits (photoelectron equivalent): 67
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 340
 
@@ -1139,12 +1299,7 @@ Setting was ignored.
 ---> Begin of event: 370
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 12
-     Total energy in LXe: 12.7924 keV
-     Average light collection time: 66.8482 ns 
-     Number of PMT hits (photoelectron equivalent): 12
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 370
 
@@ -1161,10 +1316,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 80
-     Total energy in LXe: 60 keV
-     Average light collection time: 47.8485 ns 
-     Number of PMT hits (photoelectron equivalent): 67
+     Number of hits in LXe: 43
+     Total energy in LXe: 30.2187 keV
+     Average light collection time: 52.7646 ns 
+     Number of PMT hits (photoelectron equivalent): 30
      Event summary in file gamma_1000.out
 
 ---> End of event: 390
@@ -1173,11 +1328,11 @@ Setting was ignored.
 ---> Begin of event: 400
 
      Primary Energy: 60 keV
-     First hit in LXe: e-
-     Number of hits in LXe: 58
-     Total energy in LXe: 37.5363 keV
-     Average light collection time: 40.2265 ns 
-     Number of PMT hits (photoelectron equivalent): 33
+     First hit in LXe: gamma
+     Number of hits in LXe: 26
+     Total energy in LXe: 30.5479 keV
+     Average light collection time: 56.8439 ns 
+     Number of PMT hits (photoelectron equivalent): 34
      Event summary in file gamma_1000.out
 
 ---> End of event: 400
@@ -1187,10 +1342,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 57
+     Number of hits in LXe: 60
      Total energy in LXe: 60 keV
-     Average light collection time: 54.1334 ns 
-     Number of PMT hits (photoelectron equivalent): 52
+     Average light collection time: 48.9922 ns 
+     Number of PMT hits (photoelectron equivalent): 41
      Event summary in file gamma_1000.out
 
 ---> End of event: 410
@@ -1207,12 +1362,7 @@ Setting was ignored.
 ---> Begin of event: 430
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 74
-     Total energy in LXe: 60 keV
-     Average light collection time: 47.6925 ns 
-     Number of PMT hits (photoelectron equivalent): 154
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 430
 
@@ -1244,7 +1394,12 @@ Setting was ignored.
 ---> Begin of event: 470
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 22
+     Total energy in LXe: 26.3706 keV
+     Average light collection time: 50.293 ns 
+     Number of PMT hits (photoelectron equivalent): 26
+     Event summary in file gamma_1000.out
 
 ---> End of event: 470
 
@@ -1252,7 +1407,12 @@ Setting was ignored.
 ---> Begin of event: 480
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 19
+     Total energy in LXe: 10.3809 keV
+     Average light collection time: 49.5239 ns 
+     Number of PMT hits (photoelectron equivalent): 12
+     Event summary in file gamma_1000.out
 
 ---> End of event: 480
 
@@ -1260,12 +1420,7 @@ Setting was ignored.
 ---> Begin of event: 490
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 60
-     Total energy in LXe: 60 keV
-     Average light collection time: 41.6123 ns 
-     Number of PMT hits (photoelectron equivalent): 60
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 490
 
@@ -1273,7 +1428,12 @@ Setting was ignored.
 ---> Begin of event: 500
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 58
+     Total energy in LXe: 60 keV
+     Average light collection time: 44.3552 ns 
+     Number of PMT hits (photoelectron equivalent): 72
+     Event summary in file gamma_1000.out
 
 ---> End of event: 500
 
@@ -1281,12 +1441,7 @@ Setting was ignored.
 ---> Begin of event: 510
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 45
-     Total energy in LXe: 60 keV
-     Average light collection time: 40.859 ns 
-     Number of PMT hits (photoelectron equivalent): 47
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 510
 
@@ -1302,12 +1457,7 @@ Setting was ignored.
 ---> Begin of event: 530
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 64
-     Total energy in LXe: 60 keV
-     Average light collection time: 46.6614 ns 
-     Number of PMT hits (photoelectron equivalent): 59
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 530
 
@@ -1323,7 +1473,12 @@ Setting was ignored.
 ---> Begin of event: 550
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 43
+     Total energy in LXe: 60 keV
+     Average light collection time: 40.2835 ns 
+     Number of PMT hits (photoelectron equivalent): 73
+     Event summary in file gamma_1000.out
 
 ---> End of event: 550
 
@@ -1331,7 +1486,12 @@ Setting was ignored.
 ---> Begin of event: 560
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 54
+     Total energy in LXe: 60 keV
+     Average light collection time: 44.7435 ns 
+     Number of PMT hits (photoelectron equivalent): 69
+     Event summary in file gamma_1000.out
 
 ---> End of event: 560
 
@@ -1339,7 +1499,12 @@ Setting was ignored.
 ---> Begin of event: 570
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 66
+     Total energy in LXe: 60 keV
+     Average light collection time: 44.329 ns 
+     Number of PMT hits (photoelectron equivalent): 41
+     Event summary in file gamma_1000.out
 
 ---> End of event: 570
 
@@ -1363,7 +1528,12 @@ Setting was ignored.
 ---> Begin of event: 600
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 63
+     Total energy in LXe: 60 keV
+     Average light collection time: 59.6921 ns 
+     Number of PMT hits (photoelectron equivalent): 63
+     Event summary in file gamma_1000.out
 
 ---> End of event: 600
 
@@ -1371,12 +1541,7 @@ Setting was ignored.
 ---> Begin of event: 610
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 17
-     Total energy in LXe: 8.4805 keV
-     Average light collection time: 55.3404 ns 
-     Number of PMT hits (photoelectron equivalent): 8
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 610
 
@@ -1393,10 +1558,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 34
-     Total energy in LXe: 30.2187 keV
-     Average light collection time: 66.4174 ns 
-     Number of PMT hits (photoelectron equivalent): 29
+     Number of hits in LXe: 70
+     Total energy in LXe: 60 keV
+     Average light collection time: 44.1197 ns 
+     Number of PMT hits (photoelectron equivalent): 62
      Event summary in file gamma_1000.out
 
 ---> End of event: 630
@@ -1421,12 +1586,7 @@ Setting was ignored.
 ---> Begin of event: 660
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 49
-     Total energy in LXe: 60 keV
-     Average light collection time: 63.2134 ns 
-     Number of PMT hits (photoelectron equivalent): 74
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 660
 
@@ -1434,7 +1594,12 @@ Setting was ignored.
 ---> Begin of event: 670
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 51
+     Total energy in LXe: 60 keV
+     Average light collection time: 49.9443 ns 
+     Number of PMT hits (photoelectron equivalent): 64
+     Event summary in file gamma_1000.out
 
 ---> End of event: 670
 
@@ -1443,10 +1608,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 61
+     Number of hits in LXe: 57
      Total energy in LXe: 60 keV
-     Average light collection time: 40.6947 ns 
-     Number of PMT hits (photoelectron equivalent): 37
+     Average light collection time: 43.7595 ns 
+     Number of PMT hits (photoelectron equivalent): 64
      Event summary in file gamma_1000.out
 
 ---> End of event: 680
@@ -1471,7 +1636,12 @@ Setting was ignored.
 ---> Begin of event: 710
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 24
+     Total energy in LXe: 30.2187 keV
+     Average light collection time: 38.0938 ns 
+     Number of PMT hits (photoelectron equivalent): 23
+     Event summary in file gamma_1000.out
 
 ---> End of event: 710
 
@@ -1479,12 +1649,7 @@ Setting was ignored.
 ---> Begin of event: 720
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 52
-     Total energy in LXe: 30.2187 keV
-     Average light collection time: 53.3686 ns 
-     Number of PMT hits (photoelectron equivalent): 34
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 720
 
@@ -1524,7 +1689,12 @@ Setting was ignored.
 ---> Begin of event: 770
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 28
+     Total energy in LXe: 30.2187 keV
+     Average light collection time: 42.2931 ns 
+     Number of PMT hits (photoelectron equivalent): 32
+     Event summary in file gamma_1000.out
 
 ---> End of event: 770
 
@@ -1532,12 +1702,7 @@ Setting was ignored.
 ---> Begin of event: 780
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 22
-     Total energy in LXe: 30.2187 keV
-     Average light collection time: 46.2931 ns 
-     Number of PMT hits (photoelectron equivalent): 40
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 780
 
@@ -1545,12 +1710,7 @@ Setting was ignored.
 ---> Begin of event: 790
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 55
-     Total energy in LXe: 60 keV
-     Average light collection time: 43.031 ns 
-     Number of PMT hits (photoelectron equivalent): 58
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 790
 
@@ -1558,12 +1718,7 @@ Setting was ignored.
 ---> Begin of event: 800
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 28
-     Total energy in LXe: 30.2187 keV
-     Average light collection time: 54.9541 ns 
-     Number of PMT hits (photoelectron equivalent): 160
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 800
 
@@ -1572,10 +1727,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 27
-     Total energy in LXe: 30.2187 keV
-     Average light collection time: 41.5834 ns 
-     Number of PMT hits (photoelectron equivalent): 31
+     Number of hits in LXe: 67
+     Total energy in LXe: 43.3403 keV
+     Average light collection time: 41.2887 ns 
+     Number of PMT hits (photoelectron equivalent): 43
      Event summary in file gamma_1000.out
 
 ---> End of event: 810
@@ -1585,10 +1740,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 45
-     Total energy in LXe: 30.2187 keV
-     Average light collection time: 65.1644 ns 
-     Number of PMT hits (photoelectron equivalent): 10
+     Number of hits in LXe: 51
+     Total energy in LXe: 60 keV
+     Average light collection time: 42.4424 ns 
+     Number of PMT hits (photoelectron equivalent): 62
      Event summary in file gamma_1000.out
 
 ---> End of event: 820
@@ -1597,12 +1752,7 @@ Setting was ignored.
 ---> Begin of event: 830
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 32
-     Total energy in LXe: 40.7697 keV
-     Average light collection time: 44.3192 ns 
-     Number of PMT hits (photoelectron equivalent): 31
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 830
 
@@ -1618,12 +1768,9 @@ Setting was ignored.
 ---> Begin of event: 850
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 51
-     Total energy in LXe: 60 keV
-     Average light collection time: 47.9904 ns 
-     Number of PMT hits (photoelectron equivalent): 80
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
+     Average light collection time: 47.5512 ns 
+     Number of PMT hits (photoelectron equivalent): 135
 
 ---> End of event: 850
 
@@ -1631,12 +1778,7 @@ Setting was ignored.
 ---> Begin of event: 860
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 27
-     Total energy in LXe: 30.5479 keV
-     Average light collection time: 43.4686 ns 
-     Number of PMT hits (photoelectron equivalent): 25
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 860
 
@@ -1645,10 +1787,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 22
-     Total energy in LXe: 30.5479 keV
-     Average light collection time: 41.7426 ns 
-     Number of PMT hits (photoelectron equivalent): 38
+     Number of hits in LXe: 65
+     Total energy in LXe: 60 keV
+     Average light collection time: 47.2732 ns 
+     Number of PMT hits (photoelectron equivalent): 57
      Event summary in file gamma_1000.out
 
 ---> End of event: 870
@@ -1657,12 +1799,7 @@ Setting was ignored.
 ---> Begin of event: 880
 
      Primary Energy: 60 keV
-     First hit in LXe: e-
-     Number of hits in LXe: 70
-     Total energy in LXe: 42.3216 keV
-     Average light collection time: 40.0616 ns 
-     Number of PMT hits (photoelectron equivalent): 39
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 880
 
@@ -1670,12 +1807,7 @@ Setting was ignored.
 ---> Begin of event: 890
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 65
-     Total energy in LXe: 60 keV
-     Average light collection time: 42.6484 ns 
-     Number of PMT hits (photoelectron equivalent): 111
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 890
 
@@ -1699,7 +1831,12 @@ Setting was ignored.
 ---> Begin of event: 920
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 31
+     Total energy in LXe: 30.5479 keV
+     Average light collection time: 55.3694 ns 
+     Number of PMT hits (photoelectron equivalent): 20
+     Event summary in file gamma_1000.out
 
 ---> End of event: 920
 
@@ -1708,10 +1845,10 @@ Setting was ignored.
 
      Primary Energy: 60 keV
      First hit in LXe: gamma
-     Number of hits in LXe: 53
+     Number of hits in LXe: 56
      Total energy in LXe: 60 keV
-     Average light collection time: 48.1482 ns 
-     Number of PMT hits (photoelectron equivalent): 51
+     Average light collection time: 49.5038 ns 
+     Number of PMT hits (photoelectron equivalent): 62
      Event summary in file gamma_1000.out
 
 ---> End of event: 930
@@ -1720,7 +1857,12 @@ Setting was ignored.
 ---> Begin of event: 940
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 59
+     Total energy in LXe: 60 keV
+     Average light collection time: 51.0629 ns 
+     Number of PMT hits (photoelectron equivalent): 70
+     Event summary in file gamma_1000.out
 
 ---> End of event: 940
 
@@ -1744,12 +1886,7 @@ Setting was ignored.
 ---> Begin of event: 970
 
      Primary Energy: 60 keV
-     First hit in LXe: gamma
-     Number of hits in LXe: 53
-     Total energy in LXe: 60 keV
-     Average light collection time: 42.2942 ns 
-     Number of PMT hits (photoelectron equivalent): 70
-     Event summary in file gamma_1000.out
+     Total energy in LXe: 0 eV 
 
 ---> End of event: 970
 
@@ -1757,7 +1894,12 @@ Setting was ignored.
 ---> Begin of event: 980
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: gamma
+     Number of hits in LXe: 26
+     Total energy in LXe: 30.2187 keV
+     Average light collection time: 57.8804 ns 
+     Number of PMT hits (photoelectron equivalent): 18
+     Event summary in file gamma_1000.out
 
 ---> End of event: 980
 
@@ -1765,7 +1907,12 @@ Setting was ignored.
 ---> Begin of event: 990
 
      Primary Energy: 60 keV
-     Total energy in LXe: 0 eV 
+     First hit in LXe: e-
+     Number of hits in LXe: 59
+     Total energy in LXe: 24.8104 keV
+     Average light collection time: 34.6664 ns 
+     Number of PMT hits (photoelectron equivalent): 20
+     Event summary in file gamma_1000.out
 
 ---> End of event: 990
 

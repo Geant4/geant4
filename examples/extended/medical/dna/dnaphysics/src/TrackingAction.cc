@@ -72,12 +72,16 @@ void TrackingAction::PreUserTrackingAction(const G4Track* aTrack)
 
   G4DNAGenericIonsManager* instance;
   instance = G4DNAGenericIonsManager::Instance();
+  // Look the ions up once: GetIon searches a map by name.
+  static const G4ParticleDefinition* hydrogenDef = instance->GetIon("hydrogen");
+  static const G4ParticleDefinition* alphaPlusDef = instance->GetIon("alpha+");
+  static const G4ParticleDefinition* heliumDef = instance->GetIon("helium");
 
-  if (partDef == instance->GetIon("hydrogen")) flagParticle = 3;
+  if (partDef == hydrogenDef) flagParticle = 3;
 
-  if (partDef == instance->GetIon("alpha+")) flagParticle = 5;
+  if (partDef == alphaPlusDef) flagParticle = 5;
 
-  if (partDef == instance->GetIon("helium")) flagParticle = 6;
+  if (partDef == heliumDef) flagParticle = 6;
 
   //
 

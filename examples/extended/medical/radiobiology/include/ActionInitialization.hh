@@ -26,18 +26,18 @@
 /// \file ActionInitialization.hh
 /// \brief Definition of the RadioBio::ActionInitialization class
 
-#ifndef RadiobiologyActionInitialization_h
-#define RadiobiologyActionInitialization_h 1
+#ifndef RADIOBIOLOGYACTIONINITIALIZATION_H
+#define RADIOBIOLOGYACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
+// Forward declaration of other radiobiology classes
 class DetectorConstruction;
 
-/// Action initialization class.
+/// Initializes user actions for master and worker threads.
 class ActionInitialization : public G4VUserActionInitialization
 {
   public:
@@ -55,4 +55,4 @@ class ActionInitialization : public G4VUserActionInitialization
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#endif  // ActionInitialization_h
+#endif  // RADIOBIOLOGYACTIONINITIALIZATION_H

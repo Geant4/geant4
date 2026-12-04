@@ -83,7 +83,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
   // Histograms
 
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->OpenFile();
   }
 
@@ -110,7 +111,8 @@ void RunAction::EndOfRunAction(const G4Run*)
   // Save histograms
 
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->Write();
     analysisManager->CloseFile();
   }

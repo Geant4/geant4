@@ -45,27 +45,21 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-PurgMagEventAction::PurgMagEventAction()
-  :drawFlag("all"),printModulo(10000)
-{}
+PurgMagEventAction::PurgMagEventAction() : drawFlag("all"), printModulo(10000) {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-PurgMagEventAction::~PurgMagEventAction()
-{}
+PurgMagEventAction::~PurgMagEventAction() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void PurgMagEventAction::BeginOfEventAction(const G4Event* evt)
-{  
+{
   G4int evtNb = evt->GetEventID();
- if (evtNb%printModulo == 0) 
-   G4cout << "\n---> Begin Of Event: " << evtNb << G4endl;
+  if (evtNb % printModulo == 0) G4cout << "\n---> Begin Of Event: " << evtNb << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void PurgMagEventAction::EndOfEventAction(const G4Event*)
-{  
-}
+void PurgMagEventAction::EndOfEventAction(const G4Event*) {}
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....

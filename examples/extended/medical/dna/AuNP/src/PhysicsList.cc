@@ -31,10 +31,6 @@
 #include "DetectorConstruction.hh"
 #include "PhysicsListMessenger.hh"
 
-#include "G4PhysicsConstructorRegistry.hh"
-#include "G4RunManager.hh"
-#include "G4SystemOfUnits.hh"
-
 #include "G4ComptonScattering.hh"
 #include "G4DNAAttachment.hh"
 #include "G4DNABornExcitationModel.hh"
@@ -56,8 +52,10 @@
 #include "G4DNAVibExcitation.hh"
 #include "G4DummyModel.hh"
 #include "G4EmConfigurator.hh"
+#include "G4EmDNAChemistry_option3.hh"
 #include "G4Gamma.hh"
 #include "G4GammaConversion.hh"
+#include "G4GenericIon.hh"
 #include "G4GoudsmitSaundersonMscModel.hh"
 #include "G4IonFluctuations.hh"
 #include "G4LivermoreBremsstrahlungModel.hh"
@@ -69,9 +67,13 @@
 #include "G4PenelopeBremsstrahlungModel.hh"
 #include "G4PenelopeIonisationModel.hh"
 #include "G4PhotoElectricEffect.hh"
+#include "G4PhysicsConstructorRegistry.hh"
+#include "G4ProcessTable.hh"
 #include "G4RayleighScattering.hh"
+#include "G4RunManager.hh"
 #include "G4SeltzerBergerModel.hh"
 #include "G4StepLimiter.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4UAtomicDeexcitation.hh"
 #include "G4UniversalFluctuation.hh"
 #include "G4UrbanMscModel.hh"
@@ -80,31 +82,30 @@
 #include "G4eIonisation.hh"
 #include "G4eMultipleScattering.hh"
 #include "G4hMultipleScattering.hh"
-
-#include "G4ProcessTable.hh"
-#include "G4EmDNAChemistry_option3.hh"
-#include "G4GenericIon.hh"
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-PhysicsList::PhysicsList() {
-  fpDetector = dynamic_cast<const DetectorConstruction *>(
+PhysicsList::PhysicsList()
+{
+  fpDetector = dynamic_cast<const DetectorConstruction*>(
     G4RunManager::GetRunManager()->GetUserDetectorConstruction());
   defaultCutValue = 0.1 * CLHEP::nanometer;
   fPhysMessenger = std::make_unique<PhysicsListMessenger>(this);
   SetVerboseLevel(1);
   fEmDNAChemistryList = std::make_unique<G4EmDNAChemistry_option3>();
-  G4EmParameters *param = G4EmParameters::Instance();
+  G4EmParameters* param = G4EmParameters::Instance();
   param->SetMinEnergy(100 * eV);
   param->SetMaxEnergy(1 * GeV);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void PhysicsList::ConstructParticle() {
+void PhysicsList::ConstructParticle()
+{
   ConstructBosons();
   ConstructLeptons();
   ConstructBarions();
-  if (fEmDNAChemistryList != nullptr) {
+  if (fEmDNAChemistryList != nullptr)
+  {
     fEmDNAChemistryList->ConstructParticle();
   }
   G4VModularPhysicsList::ConstructParticle();
@@ -112,24 +113,27 @@ void PhysicsList::ConstructParticle() {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void PhysicsList::ConstructBosons() {
+void PhysicsList::ConstructBosons()
+{
   G4Gamma::GammaDefinition();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void PhysicsList::ConstructLeptons() {
+void PhysicsList::ConstructLeptons()
+{
   G4Electron::ElectronDefinition();
   G4Positron::PositronDefinition();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void PhysicsList::ConstructBarions() {
+void PhysicsList::ConstructBarions()
+{
   G4Proton::ProtonDefinition();
   G4GenericIon::GenericIonDefinition();
 
-  auto *genericIonsManager = G4DNAGenericIonsManager::Instance();
+  auto* genericIonsManager = G4DNAGenericIonsManager::Instance();
   genericIonsManager->GetIon("alpha++");
   genericIonsManager->GetIon("alpha+");
   genericIonsManager->GetIon("helium");
@@ -138,10 +142,12 @@ void PhysicsList::ConstructBarions() {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void PhysicsList::ConstructProcess() {
+void PhysicsList::ConstructProcess()
+{
   ConstructEM();
   ConstructGeneral();
-  if (fEmDNAChemistryList != nullptr) {
+  if (fEmDNAChemistryList != nullptr)
+  {
     fEmDNAChemistryList->ConstructProcess();
   }
   // Contruct processes of the chemistry list
@@ -150,11 +156,12 @@ void PhysicsList::ConstructProcess() {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void PhysicsList::ConstructEM() {
+void PhysicsList::ConstructEM()
+{
   G4bool isGNP = false;
   if (fphysname == "") fphysname = "DNA";
 
-  const G4Material *NPMaterial = fpDetector->GetNPMaterial();
+  const G4Material* NPMaterial = fpDetector->GetNPMaterial();
   const G4String npname = NPMaterial->GetName();
 
   if (npname == "G4_Au") isGNP = true;
@@ -162,14 +169,16 @@ void PhysicsList::ConstructEM() {
   const auto theParticleIterator = GetParticleIterator();
   theParticleIterator->reset();
 
-  while ((*theParticleIterator)()) {
-    const G4ParticleDefinition *particle = theParticleIterator->value();
+  while ((*theParticleIterator)())
+  {
+    const G4ParticleDefinition* particle = theParticleIterator->value();
 
-    G4ProcessManager *pm = particle->GetProcessManager();
+    G4ProcessManager* pm = particle->GetProcessManager();
 
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "e-") {
+    if (particleName == "e-")
+    {
       const auto theDNAElasticProcess = new G4DNAElastic("e-_G4DNAElastic");
       theDNAElasticProcess->SetEmModel(new G4DNAChampionElasticModel(), 1);
       pm->AddDiscreteProcess(theDNAElasticProcess);
@@ -191,29 +200,30 @@ void PhysicsList::ConstructEM() {
       const auto theDNABremProcess = new G4eBremsstrahlung("e-_G4DNABremsstrahlung");
       pm->AddDiscreteProcess(theDNABremProcess);
 
-      if (isGNP) {
-        if (fphysname == "DNA") {
+      if (isGNP)
+      {
+        if (fphysname == "DNA")
+        {
           const auto theDNAELSEPAElasticProcess = new G4DNAElastic("e-_G4DNAELSEPAElastic");
           theDNAELSEPAElasticProcess->SetEmModel(new G4DummyModel(), 1);
           pm->AddDiscreteProcess(theDNAELSEPAElasticProcess);
-          const auto theDNADRMExcitationProcess =
-              new G4DNAExcitation("e-_G4DNADRMExcitation");
+          const auto theDNADRMExcitationProcess = new G4DNAExcitation("e-_G4DNADRMExcitation");
           theDNADRMExcitationProcess->SetEmModel(new G4DummyModel(), 1);
           pm->AddDiscreteProcess(theDNADRMExcitationProcess);
           const auto theDNARelativisticIonizationProcess =
-              new G4DNAIonisation("e-_G4DNARelativisticIonisation");
+            new G4DNAIonisation("e-_G4DNARelativisticIonisation");
           theDNARelativisticIonizationProcess->SetEmModel(new G4DummyModel(), 1);
           pm->AddDiscreteProcess(theDNARelativisticIonizationProcess);
           const auto theDNAPExcitationProcess =
-              new G4DNAPlasmonExcitation("e-_G4DNAPlasmonExcitation");
+            new G4DNAPlasmonExcitation("e-_G4DNAPlasmonExcitation");
           theDNAPExcitationProcess->SetEmModel(new G4DummyModel(), 1);
           pm->AddDiscreteProcess(theDNAPExcitationProcess);
-          const auto theDNAeBremProcess =
-              new G4eBremsstrahlung("e-_G4DNABremsstrahlung_GNP");
+          const auto theDNAeBremProcess = new G4eBremsstrahlung("e-_G4DNABremsstrahlung_GNP");
           theDNAeBremProcess->SetEmModel(new G4DummyModel(), 1);
           pm->AddDiscreteProcess(theDNAeBremProcess);
         }
-        if (fphysname == "Livermore") {
+        if (fphysname == "Livermore")
+        {
           const auto msc = new G4eMultipleScattering();
           msc->SetEmModel(new G4DummyModel(), 1);
           pm->AddDiscreteProcess(msc);
@@ -227,7 +237,8 @@ void PhysicsList::ConstructEM() {
           const auto steplimit = new G4StepLimiter();
           pm->AddDiscreteProcess(steplimit);
         }
-        if (fphysname == "Penelope") {
+        if (fphysname == "Penelope")
+        {
           const auto msc = new G4eMultipleScattering();
           msc->SetEmModel(new G4DummyModel(), 1);
           pm->AddDiscreteProcess(msc);
@@ -245,29 +256,34 @@ void PhysicsList::ConstructEM() {
       //// Capture of low-energy e-
       // G4ElectronCapture* ecap = new G4ElectronCapture("NP",10.*eV);
       // pm->AddDiscreteProcess(ecap);
-    } else if (particleName == "proton") {
-    } else if (particleName == "hydrogen") {
-    } else if (particleName == "gamma") {
-      G4PhotoElectricEffect *thePhotoElectricEffect = new G4PhotoElectricEffect();
+    }
+    else if (particleName == "proton")
+    {}
+    else if (particleName == "hydrogen")
+    {}
+    else if (particleName == "gamma")
+    {
+      G4PhotoElectricEffect* thePhotoElectricEffect = new G4PhotoElectricEffect();
       thePhotoElectricEffect->SetEmModel(new G4LivermorePhotoElectricModel(), 1);
       pm->AddDiscreteProcess(thePhotoElectricEffect);
 
-      G4ComptonScattering *theComptonScattering = new G4ComptonScattering();
+      G4ComptonScattering* theComptonScattering = new G4ComptonScattering();
       theComptonScattering->SetEmModel(new G4LivermoreComptonModel(), 1);
       pm->AddDiscreteProcess(theComptonScattering);
 
-      G4GammaConversion *theGammaConversion = new G4GammaConversion();
+      G4GammaConversion* theGammaConversion = new G4GammaConversion();
       theGammaConversion->SetEmModel(new G4LivermoreGammaConversionModel(), 1);
       pm->AddDiscreteProcess(theGammaConversion);
 
-      G4RayleighScattering *theRayleigh = new G4RayleighScattering();
+      G4RayleighScattering* theRayleigh = new G4RayleighScattering();
       pm->AddDiscreteProcess(theRayleigh);
     }
   }
 
-  if (isGNP) {
-    G4EmConfigurator *em_config = G4LossTableManager::Instance()->EmConfigurator();
-    G4VEmModel *mod;
+  if (isGNP)
+  {
+    G4EmConfigurator* em_config = G4LossTableManager::Instance()->EmConfigurator();
+    G4VEmModel* mod;
     mod = new G4DNAChampionElasticModel();
     mod->SetActivationLowEnergyLimit(1 * GeV);
     em_config->SetExtraEmModel("e-", "e-_G4DNAElastic", mod, "NP");
@@ -287,7 +303,8 @@ void PhysicsList::ConstructEM() {
     mod->SetActivationLowEnergyLimit(1 * GeV);
     em_config->SetExtraEmModel("e-", "e-_G4DNABremsstrahlung", mod, "NP");
 
-    if (fphysname == "DNA") {
+    if (fphysname == "DNA")
+    {
       mod = new G4DNAELSEPAElasticModel();
       em_config->SetExtraEmModel("e-", "e-_G4DNAELSEPAElastic", mod, "NP", 10 * eV, 1 * GeV);
       mod = new G4DNADiracRMatrixExcitationModel();
@@ -300,7 +317,8 @@ void PhysicsList::ConstructEM() {
       mod = new G4SeltzerBergerModel();
       em_config->SetExtraEmModel("e-", "e-_G4DNABremsstrahlung_GNP", mod, "NP", 10 * eV, 1 * GeV);
     }
-    if (fphysname == "Livermore") {
+    if (fphysname == "Livermore")
+    {
       mod = new G4UrbanMscModel();
       // mod = new G4GoudsmitSaundersonMscModel();
       em_config->SetExtraEmModel("e-", "msc", mod, "NP", 0 * eV, 100 * MeV,
@@ -312,7 +330,8 @@ void PhysicsList::ConstructEM() {
       em_config->SetExtraEmModel("e-", "e-_G4LivermoreBrem", mod, "NP", 0 * eV, 1 * GeV,
                                  new G4UniversalFluctuation());
     }
-    if (fphysname == "Penelope") {
+    if (fphysname == "Penelope")
+    {
       mod = new G4UrbanMscModel();
       // mod = new G4GoudsmitSaundersonMscModel();
       em_config->SetExtraEmModel("e-", "msc", mod, "NP", 0 * eV, 100 * MeV,
@@ -326,7 +345,7 @@ void PhysicsList::ConstructEM() {
     }
   }
 
-  G4VAtomDeexcitation *de = new G4UAtomicDeexcitation();
+  G4VAtomDeexcitation* de = new G4UAtomicDeexcitation();
   G4LossTableManager::Instance()->SetAtomDeexcitation(de);
   de->SetFluo(true);
   de->SetPIXE(true);
@@ -336,8 +355,10 @@ void PhysicsList::ConstructEM() {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void PhysicsList::SetCuts() {
-  if (verboseLevel > 0) {
+void PhysicsList::SetCuts()
+{
+  if (verboseLevel > 0)
+  {
     G4cout << "PhysicsList::SetCuts:";
     G4cout << "CutLength : " << G4BestUnit(defaultCutValue, "Length") << G4endl;
   }
@@ -346,11 +367,13 @@ void PhysicsList::SetCuts() {
   SetCutValue(fcutForElectron, "e-");
   SetCutValue(fcutForPositron, "e+");
 
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     DumpCutValuesTable();
   }
 }
 
-void PhysicsList::SetPhysics4NP(const G4String &name) {
+void PhysicsList::SetPhysics4NP(const G4String& name)
+{
   fphysname = name;
 }

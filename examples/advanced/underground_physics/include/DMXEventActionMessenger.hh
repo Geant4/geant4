@@ -33,17 +33,17 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // EventActionMessenger header
 // --------------------------------------------------------------
 
-#ifndef DMXEventActionMessenger_h
-#define DMXEventActionMessenger_h 1
+#ifndef DMXEVENTACTIONMESSENGER_H
+#define DMXEVENTACTIONMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class DMXEventAction;
 class G4UIdirectory;
@@ -51,27 +51,25 @@ class G4UIcmdWithAString;
 class G4UIcmdWithAnInteger;
 class G4UIcmdWithABool;
 
-
-class DMXEventActionMessenger: public G4UImessenger {
-
+class DMXEventActionMessenger : public G4UImessenger
+{
   public:
     DMXEventActionMessenger(DMXEventAction*);
-   ~DMXEventActionMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-  private:
-    DMXEventAction*     eventAction;   
-  
-    G4UIdirectory*        dmxDirectory;
-    G4UIdirectory*        drawDirectory;
-    G4UIcmdWithAString*   DrawTrksCmd;
-    G4UIcmdWithAString*   DrawColsCmd;
-    G4UIcmdWithABool*     DrawHitsCmd;    
-    G4UIcmdWithABool*     SavePmtCmd;    
-    G4UIcmdWithABool*     SaveHitsCmd;    
-    G4UIcmdWithAnInteger* PrintCmd;    
+    ~DMXEventActionMessenger();
 
+    void SetNewValue(G4UIcommand*, G4String);
+
+  private:
+    DMXEventAction* eventAction;
+
+    G4UIdirectory* dmxDirectory;
+    G4UIdirectory* drawDirectory;
+    G4UIcmdWithAString* DrawTrksCmd;
+    G4UIcmdWithAString* DrawColsCmd;
+    G4UIcmdWithABool* DrawHitsCmd;
+    G4UIcmdWithABool* SavePmtCmd;
+    G4UIcmdWithABool* SaveHitsCmd;
+    G4UIcmdWithAnInteger* PrintCmd;
 };
 
 #endif

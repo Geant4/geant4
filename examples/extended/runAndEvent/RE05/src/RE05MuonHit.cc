@@ -78,7 +78,8 @@ std::map<G4String, G4AttDef> RE05MuonHit::fAttDefs;
 void RE05MuonHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Circle circle(fPos);
     circle.SetScreenSize(0.04);
     circle.SetFillStyle(G4Circle::filled);
@@ -94,7 +95,8 @@ void RE05MuonHit::Draw()
 const std::map<G4String, G4AttDef>* RE05MuonHit::GetAttDefs() const
 {
   // G4AttDefs have to have long life.  Use static member...
-  if (fAttDefs.empty()) {
+  if (fAttDefs.empty())
+  {
     fAttDefs["HitType"] = G4AttDef("HitType", "Type of hit", "Physics", "", "G4String");
   }
   return &fAttDefs;

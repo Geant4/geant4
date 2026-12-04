@@ -33,17 +33,17 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // RunActionMessenger header
 // --------------------------------------------------------------
 
-#ifndef DMXRunActionMessenger_h
-#define DMXRunActionMessenger_h 1
+#ifndef DMXRUNACTIONMESSENGER_H
+#define DMXRUNACTIONMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class DMXRunAction;
 class G4UIcmdWithAString;
@@ -51,21 +51,20 @@ class G4UIcmdWithABool;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class DMXRunActionMessenger: public G4UImessenger
+class DMXRunActionMessenger : public G4UImessenger
 {
   public:
     DMXRunActionMessenger(DMXRunAction*);
-   ~DMXRunActionMessenger();
-    
-    void SetNewValue(G4UIcommand*, G4String);
-    
-  private:
-    DMXRunAction*   DMXRun;
+    ~DMXRunActionMessenger();
 
-    G4UIcmdWithAString*   SaveHitsCmd;
-    G4UIcmdWithAString*   SavePmtCmd;
-    G4UIcmdWithAString*   SaveHistFileCmd;
+    void SetNewValue(G4UIcommand*, G4String);
+
+  private:
+    DMXRunAction* DMXRun;
+
+    G4UIcmdWithAString* SaveHitsCmd;
+    G4UIcmdWithAString* SavePmtCmd;
+    G4UIcmdWithAString* SaveHistFileCmd;
 };
 
 #endif
-

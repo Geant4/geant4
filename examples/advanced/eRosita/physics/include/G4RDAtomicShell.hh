@@ -30,8 +30,8 @@
 //
 // History:
 // -----------
-//  
-//  16 Sept 2001 Modofied according to a design iteration in the 
+//
+//  16 Sept 2001 Modofied according to a design iteration in the
 //              LowEnergy category
 //
 // -------------------------------------------------------------------
@@ -42,35 +42,29 @@
 
 // -------------------------------------------------------------------
 
+#ifndef G4RDATOMICSHELL_H
+#  define G4RDATOMICSHELL_H 1
+#  include "globals.hh"
 
-#ifndef G4RDAtomicShell_h 
-#define G4RDAtomicShell_h 1
-#include "globals.hh"
+class G4RDAtomicShell
+{
+  public:
+    // The data and the methods of this class are relative to
+    // a given shell
 
-class G4RDAtomicShell {
+    G4RDAtomicShell(G4int, G4double);
 
-public:
+    ~G4RDAtomicShell();
 
-  // The data and the methods of this class are relative to
-  // a given shell
- 
-  G4RDAtomicShell(G4int,G4double);
- 
-  ~G4RDAtomicShell();
+    // Returns the binding energy of the shell
+    G4double BindingEnergy() const;
 
-  // Returns the binding energy of the shell
-  G4double BindingEnergy() const; 
+    // Returns the id of the shell
+    G4int ShellId() const;
 
-  // Returns the id of the shell
-  G4int ShellId() const;
-
-private:
-  
-  G4int identifier;
-  G4double bindingEnergy;
-
+  private:
+    G4int identifier;
+    G4double bindingEnergy;
 };
 
 #endif
-
-

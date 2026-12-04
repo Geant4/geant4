@@ -23,7 +23,7 @@ include(${Geant4_USE_FILE})
 #----------------------------------------------------------------------------
 # Locate sources and headers for this project
 #
-include_directories(${PROJECT_SOURCE_DIR}/include 
+include_directories(${PROJECT_SOURCE_DIR}/include
                     ${Geant4_INCLUDE_DIR})
 file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
 file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
@@ -42,10 +42,10 @@ target_link_libraries(Hadr04 ${Geant4_LIBRARIES} )
 set(Hadr04_SCRIPTS
     debug.mac
     envHadronic.csh
-    envHadronic.sh 
-    graphite.mac 
-    hadr04.in 
-    run01.mac 
+    envHadronic.sh
+    graphite.mac
+    hadr04.in
+    run01.mac
     vis.mac
   )
 
@@ -61,4 +61,3 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS Hadr04 DESTINATION bin)
-

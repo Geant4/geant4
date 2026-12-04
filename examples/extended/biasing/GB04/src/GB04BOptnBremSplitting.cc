@@ -102,18 +102,21 @@ GB04BOptnBremSplitting::ApplyFinalStateBiasing(const G4BiasingProcessInterface* 
   // -- now start the fSplittingFactor-1 calls to the brem. process to store each
   // -- related gamma:
   G4int nCalls = 1;
-  while (nCalls < fSplittingFactor) {
+  while (nCalls < fSplittingFactor)
+  {
     // ( note: we don't need to cast to actual type here, as methods for accessing
     //   secondary particles are from base class G4VParticleChange )
     processFinalState = callingProcess->GetWrappedProcess()->PostStepDoIt(*track, *step);
-    if (processFinalState->GetNumberOfSecondaries() == 1) {
+    if (processFinalState->GetNumberOfSecondaries() == 1)
+    {
       gammaTrack = processFinalState->GetSecondary(0);
       gammaTrack->SetWeight(gammaWeight);
       fParticleChange.AddSecondary(gammaTrack);
       nCalls++;
     }
     // -- very rare special case: we ignore for now.
-    else if (processFinalState->GetNumberOfSecondaries() > 1) {
+    else if (processFinalState->GetNumberOfSecondaries() > 1)
+    {
       for (G4int i = 0; i < processFinalState->GetNumberOfSecondaries(); i++)
         delete processFinalState->GetSecondary(i);
     }

@@ -69,5 +69,3 @@ add_custom_target(B1Con DEPENDS exampleB1Con)
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS exampleB1Con DESTINATION bin)
-
-

@@ -25,7 +25,6 @@
 //
 //
 
-
 // ********************************************************************
 //
 //  CaTS (Calorimetry and Tracking Simulation)
@@ -60,4 +59,4 @@
 #endif
 // as variables
 static const std::string CaTSVersion = "CaTS_1_0";
-static const std::string CaTSDate    = "(14-October-2021)";
+static const std::string CaTSDate = "(14-October-2021)";

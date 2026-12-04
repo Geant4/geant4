@@ -48,7 +48,6 @@
 #include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
 #include "StackingAction.hh"
-#include "G4SystemOfUnits.hh"
 
 #include "G4DNAChemistryManager.hh"
 #include "G4H2O.hh"
@@ -56,6 +55,7 @@
 #include "G4MoleculeCounterManager.hh"
 #include "G4MoleculeReactionCounter.hh"
 #include "G4Scheduler.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4UserTimeStepAction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -77,7 +77,8 @@ void ActionInitialization::Build() const
   SetUserAction(new EventAction);
   SetUserAction(new StackingAction);
 
-  if (G4DNAChemistryManager::IsActivated()) {
+  if (G4DNAChemistryManager::IsActivated())
+  {
     G4Scheduler::Instance()->SetUserAction(new G4UserTimeStepAction);
 
     auto chemTrackingManager = new ChemistryTrackingManager();

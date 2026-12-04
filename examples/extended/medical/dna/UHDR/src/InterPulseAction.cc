@@ -48,20 +48,24 @@ InterPulseAction::InterPulseAction(const G4String& pulse, G4bool useHisto, G4dou
 
 void InterPulseAction::PreUserTrackingAction(const G4Track* atrk)
 {
-  if (IsActivedPulse() && GetPulseFileName().empty()) {
+  if (IsActivedPulse() && GetPulseFileName().empty())
+  {
     return;
   }
-  if (atrk->GetParentID() == 0) {
+  if (atrk->GetParentID() == 0)
+  {
     G4double DelayedTimeInPulse = RandomizeInPulse();
 
     G4int activePulse = WhichPulse();
     fDelayedTime = DelayedTimeInPulse + G4double(activePulse - 1) * fPulsePeriod;
 
-    if (GetVerbose() > 1) {
+    if (GetVerbose() > 1)
+    {
       G4cout << "Particle comes at : " << G4BestUnit(fDelayedTime, "Time")
              << " in Pulse : " << activePulse << G4endl;
     }
-    if (GetLonggestDelayedTime() < fDelayedTime) {
+    if (GetLonggestDelayedTime() < fDelayedTime)
+    {
       SetLonggestDelayedTime(fDelayedTime);
     }
   }

@@ -9,7 +9,7 @@ be used as a substitute for writing good git commit messages!
   - .README.txt replaced with README.md and removed README
   - Reviewed and fixed external links, references to code,
     removed references to non existing claseses or files
-    (if present)  
+    (if present)
 
 ## 2023-11-15 I. Hrivnacova (exMedical-V11-01-02)
 - Updated vis*.mac macros:
@@ -22,8 +22,8 @@ be used as a substitute for writing good git commit messages!
 - Added new radiobiology example in the top README and CMake files
 
 ## 2023-01-09 Ben Morgan (exMedical-V11-01-00)
-- Use PROJECT_ scoped _SOURCE/BINARY_DIR variables in place of CMAKE_ 
-  scope version to ease use of Geant4 as a CMake subproject. 
+- Use PROJECT_ scoped _SOURCE/BINARY_DIR variables in place of CMAKE_
+  scope version to ease use of Geant4 as a CMake subproject.
   - Fixes [GitHub PR #52](https://github.com/Geant4/geant4/pull/52)
 
 ## 2021-12-10 Ben Morgan (exMedical-V11-00-00)

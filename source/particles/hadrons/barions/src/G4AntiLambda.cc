@@ -66,9 +66,9 @@ G4AntiLambda* G4AntiLambda::Definition()
 
     // clang-format off
     anInstance = new G4ParticleDefinition(
-                 name,    1.115683*GeV,  2.501e-12*MeV,         0.0, 
-		    1,              +1,             0,          
-		    0,               0,             0,             
+                 name,    1.115683*GeV,  2.501e-12*MeV,         0.0,
+		    1,              +1,             0,
+		    0,               0,             0,
 	     "baryon",               0,            -1,       -3122,
 		false,       0.2631*ns,          nullptr,
                 false,       "lambda");

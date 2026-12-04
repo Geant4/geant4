@@ -44,103 +44,97 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDVCROSSSECTIONHANDLER_HH
-#define G4RDVCROSSSECTIONHANDLER_HH 1
+#define G4RDVCROSSSECTIONHANDLER_HH
 
-#include <map>
-#include <vector>
-#include <CLHEP/Units/SystemOfUnits.h>
-
-#include "globals.hh"
 #include "G4DataVector.hh"
 #include "G4MaterialCutsCouple.hh"
+#include "globals.hh"
+
+#include <CLHEP/Units/SystemOfUnits.h>
+#include <map>
+#include <vector>
 
 class G4RDVDataSetAlgorithm;
 class G4RDVEMDataSet;
 class G4Material;
 class G4Element;
 
-class G4RDVCrossSectionHandler {
+class G4RDVCrossSectionHandler
+{
+  public:
+    G4RDVCrossSectionHandler();
 
-public:
+    G4RDVCrossSectionHandler(G4RDVDataSetAlgorithm* interpolation, G4double minE = 250 * CLHEP::eV,
+                             G4double maxE = 100 * CLHEP::GeV, G4int nBins = 200,
+                             G4double unitE = CLHEP::MeV, G4double unitData = CLHEP::barn,
+                             G4int minZ = 1, G4int maxZ = 99);
 
-  G4RDVCrossSectionHandler();
+    virtual ~G4RDVCrossSectionHandler();
 
-  G4RDVCrossSectionHandler(G4RDVDataSetAlgorithm* interpolation,
-			 G4double minE = 250*CLHEP::eV, G4double maxE = 100*CLHEP::GeV,
-			 G4int nBins = 200,
-			 G4double unitE = CLHEP::MeV, G4double unitData = CLHEP::barn,
-			 G4int minZ = 1, G4int maxZ = 99);
+    void Initialise(G4RDVDataSetAlgorithm* interpolation = 0, G4double minE = 250 * CLHEP::eV,
+                    G4double maxE = 100 * CLHEP::GeV, G4int numberOfBins = 200,
+                    G4double unitE = CLHEP::MeV, G4double unitData = CLHEP::barn, G4int minZ = 1,
+                    G4int maxZ = 99);
 
-  virtual ~G4RDVCrossSectionHandler();
+    G4int SelectRandomAtom(const G4MaterialCutsCouple* couple, G4double e) const;
 
-  void Initialise(G4RDVDataSetAlgorithm* interpolation = 0,
-		  G4double minE = 250*CLHEP::eV, G4double maxE = 100*CLHEP::GeV,
-		  G4int numberOfBins = 200,
-		  G4double unitE = CLHEP::MeV, G4double unitData = CLHEP::barn,
-		  G4int minZ = 1, G4int maxZ = 99);
+    const G4Element* SelectRandomElement(const G4MaterialCutsCouple* material, G4double e) const;
 
-  G4int SelectRandomAtom(const G4MaterialCutsCouple* couple, G4double e) const;
+    G4int SelectRandomShell(G4int Z, G4double e) const;
 
-  const G4Element* SelectRandomElement(const G4MaterialCutsCouple* material,
-				             G4double e) const;
+    G4RDVEMDataSet* BuildMeanFreePathForMaterials(const G4DataVector* energyCuts = 0);
 
-  G4int SelectRandomShell(G4int Z, G4double e) const;
+    G4double FindValue(G4int Z, G4double e) const;
 
-  G4RDVEMDataSet* BuildMeanFreePathForMaterials(const G4DataVector* energyCuts = 0);
+    G4double FindValue(G4int Z, G4double e, G4int shellIndex) const;
 
-  G4double FindValue(G4int Z, G4double e) const;
+    G4double ValueForMaterial(const G4Material* material, G4double e) const;
 
-  G4double FindValue(G4int Z, G4double e, G4int shellIndex) const;
+    void LoadData(const G4String& dataFile);
 
-  G4double ValueForMaterial(const G4Material* material, G4double e) const;
+    void LoadShellData(const G4String& dataFile);
 
-  void LoadData(const G4String& dataFile);
+    void PrintData() const;
 
-  void LoadShellData(const G4String& dataFile);
+    void Clear();
 
-  void PrintData() const;
+  protected:
+    G4int NumberOfComponents(G4int Z) const;
 
-  void Clear();
+    void ActiveElements();
 
-protected:
+    // Factory method
+    virtual std::vector<G4RDVEMDataSet*>*
+    BuildCrossSectionsForMaterials(const G4DataVector& energyVector,
+                                   const G4DataVector* energyCuts = 0) = 0;
 
-  G4int NumberOfComponents(G4int Z) const;
+    // Factory method
+    virtual G4RDVDataSetAlgorithm* CreateInterpolation();
 
-  void ActiveElements();
+    const G4RDVDataSetAlgorithm* GetInterpolation() const { return interpolation; }
 
-  // Factory method
-  virtual std::vector<G4RDVEMDataSet*>* BuildCrossSectionsForMaterials(const G4DataVector& energyVector,
-								       const G4DataVector* energyCuts = 0) = 0;
+  private:
+    // Hide copy constructor and assignment operator
+    G4RDVCrossSectionHandler(const G4RDVCrossSectionHandler&);
+    G4RDVCrossSectionHandler& operator=(const G4RDVCrossSectionHandler& right);
 
-  // Factory method
-  virtual G4RDVDataSetAlgorithm* CreateInterpolation();
+    G4RDVDataSetAlgorithm* interpolation;
 
-  const G4RDVDataSetAlgorithm* GetInterpolation() const { return interpolation; }
+    G4double eMin;
+    G4double eMax;
+    G4int nBins;
 
+    G4double unit1;
+    G4double unit2;
 
-private:
+    G4int zMin;
+    G4int zMax;
 
-  // Hide copy constructor and assignment operator
-  G4RDVCrossSectionHandler(const G4RDVCrossSectionHandler&);
-  G4RDVCrossSectionHandler & operator=(const G4RDVCrossSectionHandler &right);
+    G4DataVector activeZ;
 
-  G4RDVDataSetAlgorithm* interpolation;
+    std::map<G4int, G4RDVEMDataSet*, std::less<G4int>> dataMap;
 
-  G4double eMin;
-  G4double eMax;
-  G4int nBins;
-
-  G4double unit1;
-  G4double unit2;
-
-  G4int zMin;
-  G4int zMax;
-
-  G4DataVector activeZ;
-
-  std::map<G4int,G4RDVEMDataSet*,std::less<G4int> > dataMap;
-
-  std::vector<G4RDVEMDataSet*>* crossSections;
+    std::vector<G4RDVEMDataSet*>* crossSections;
 };
 
 #endif

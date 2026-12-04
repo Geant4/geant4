@@ -27,7 +27,7 @@
 /// \brief Definition of the RootIO class
 
 #ifndef INCLUDE_ROOTIO_HH
-#define INCLUDE_ROOTIO_HH 1
+#define INCLUDE_ROOTIO_HH
 
 // Include files
 #include "ExP01TrackerHit.hh"

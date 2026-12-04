@@ -51,17 +51,17 @@ class G4Ions : public G4ParticleDefinition
     // clang-format off
     G4Ions(
        const G4String&     aName,        G4double            mass,
-       G4double            width,        G4double            charge,   
-       G4int               iSpin,        G4int               iParity,    
-       G4int               iConjugation, G4int               iIsospin,   
+       G4double            width,        G4double            charge,
+       G4int               iSpin,        G4int               iParity,
+       G4int               iConjugation, G4int               iIsospin,
        G4int               iIsospin3,    G4int               gParity,
-       const G4String&     pType,        G4int               lepton,      
+       const G4String&     pType,        G4int               lepton,
        G4int               baryon,       G4int               encoding,
        G4bool              stable,       G4double            lifetime,
        G4DecayTable*       decaytable,   G4bool              shortlived,
        const G4String&     subType ="",
        G4int               anti_encoding =0,
-       G4double            excitation = 0.0, 
+       G4double            excitation = 0.0,
        G4int               isomer = 0
     );
     // clang-format on

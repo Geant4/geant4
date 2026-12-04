@@ -61,7 +61,8 @@ WLSSteppingActionMessenger::~WLSSteppingActionMessenger()
 
 void WLSSteppingActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fSetBounceLimitCmd) {
+  if (command == fSetBounceLimitCmd)
+  {
     fSteppingAction->SetBounceLimit(G4UIcmdWithAnInteger::GetNewIntValue(newValue));
   }
 }

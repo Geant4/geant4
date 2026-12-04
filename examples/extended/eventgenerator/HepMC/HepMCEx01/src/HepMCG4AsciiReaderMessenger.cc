@@ -63,11 +63,13 @@ HepMCG4AsciiReaderMessenger::~HepMCG4AsciiReaderMessenger()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void HepMCG4AsciiReaderMessenger::SetNewValue(G4UIcommand* command, G4String newValues)
 {
-  if (command == verbose) {
+  if (command == verbose)
+  {
     int level = verbose->GetNewIntValue(newValues);
     gen->SetVerboseLevel(level);
   }
-  else if (command == open) {
+  else if (command == open)
+  {
     gen->SetFileName(newValues);
     G4cout << "HepMC Ascii inputfile: " << gen->GetFileName() << G4endl;
     gen->Initialize();
@@ -79,10 +81,12 @@ G4String HepMCG4AsciiReaderMessenger::GetCurrentValue(G4UIcommand* command)
 {
   G4String cv;
 
-  if (command == verbose) {
+  if (command == verbose)
+  {
     cv = verbose->ConvertToString(gen->GetVerboseLevel());
   }
-  else if (command == open) {
+  else if (command == open)
+  {
     cv = gen->GetFileName();
   }
   return cv;

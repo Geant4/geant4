@@ -26,8 +26,8 @@
 /// \file ExGflashRunAction.hh
 /// \brief Definition of the ExGflashRunAction class
 
-#ifndef ExGflashRunAction_h
-#define ExGflashRunAction_h
+#ifndef EXGFLASHRUNACTION_H
+#define EXGFLASHRUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"

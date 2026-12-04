@@ -26,8 +26,8 @@
 /// \file WLSEventActionMessenger.hh
 /// \brief Definition of the WLSEventActionMessenger class
 
-#ifndef WLSEventActionMessenger_h
-#define WLSEventActionMessenger_h 1
+#ifndef WLSEVENTACTIONMESSENGER_H
+#define WLSEVENTACTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 

@@ -29,10 +29,10 @@
 #ifndef G4PARTICLEHPFSFISSIONFS_HH
 #define G4PARTICLEHPFSFISSIONFS_HH
 
-#include "G4Cache.hh"
 #include "G4DynamicParticleVector.hh"
 #include "G4HadProjectile.hh"
 #include "G4ParticleHPAngular.hh"
+#include "G4ParticleHPCache.hh"
 #include "G4ParticleHPEnergyDistribution.hh"
 #include "G4ParticleHPFinalState.hh"
 #include "G4ParticleHPFissionERelease.hh"
@@ -99,7 +99,7 @@ class G4ParticleHPFSFissionFS : public G4ParticleHPFinalState
     G4ParticleHPPhotonDist theFinalStatePhotons;
     G4ParticleHPFissionERelease theEnergyRelease;
 
-    G4Cache<toBeCached> fCache;
+    G4ParticleHPCache<toBeCached> fCache;
     G4ParticleHPNames theNames;
 };
 

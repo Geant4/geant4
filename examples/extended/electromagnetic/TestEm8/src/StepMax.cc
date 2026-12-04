@@ -59,11 +59,13 @@ void StepMax::PreparePhysicsTable(const G4ParticleDefinition&)
 
 void StepMax::BuildPhysicsTable(const G4ParticleDefinition&)
 {
-  if (!fIsInitialised) {
+  if (!fIsInitialised)
+  {
     fMaxChargedStep = fDetector->GetMaxChargedStep();
     fWorld = fDetector->GetWorldPhysVol();
     fIsInitialised = true;
-    if (fMaxChargedStep < DBL_MAX) {
+    if (fMaxChargedStep < DBL_MAX)
+    {
       G4cout << GetProcessName() << ":  SubType= " << GetProcessSubType()
              << "  Step limit(mm)= " << fMaxChargedStep << G4endl;
     }
@@ -81,7 +83,7 @@ G4double StepMax::PostStepGetPhysicalInteractionLength(const G4Track& aTrack, G4
 {
   // condition is set to "Not Forced"
   *condition = NotForced;
-  return (aTrack.GetVolume() != fWorld) ? fMaxChargedStep : DBL_MAX;
+  return (aTrack.GetVolume() != fWorld) ? fDetector->GetMaxChargedStep() : DBL_MAX;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -28,8 +28,8 @@
 ///
 /// \author J. Yarba; FNAL
 
-#ifndef Py8Decayer_H
-#define Py8Decayer_H
+#ifndef PY8DECAYER_H
+#define PY8DECAYER_H
 
 #include "Pythia8/Pythia.h"
 

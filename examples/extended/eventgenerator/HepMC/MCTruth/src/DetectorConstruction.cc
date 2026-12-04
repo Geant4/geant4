@@ -212,10 +212,12 @@ void DetectorConstruction::PrintParameters()
 {
   G4cout << G4endl << G4endl << " ------  DetectorConstruction::PrintParameters() ------ " << G4endl
          << " Absorber Material = ";
-  if (fAbsorberMaterial) {
+  if (fAbsorberMaterial)
+  {
     G4cout << fAbsorberMaterial->GetName();
   }
-  else {
+  else
+  {
     G4cout << " UNDEFINED ";
   }
   G4cout << G4endl << " -------------------------------------------------------- " << G4endl

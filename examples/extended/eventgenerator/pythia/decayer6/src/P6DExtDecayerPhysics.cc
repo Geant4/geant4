@@ -79,28 +79,33 @@ void P6DExtDecayerPhysics::ConstructProcess()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     if (isSet) break;
 
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
-    if (verboseLevel > 1) {
+    if (verboseLevel > 1)
+    {
       G4cout << "Setting ext decayer for: " << particleIterator->value()->GetParticleName()
              << G4endl;
     }
 
     G4ProcessVector* processVector = pmanager->GetProcessList();
-    for (std::size_t i = 0; i < processVector->length(); i++) {
+    for (std::size_t i = 0; i < processVector->length(); i++)
+    {
       G4Decay* decay = dynamic_cast<G4Decay*>((*processVector)[i]);
-      if (decay) {
+      if (decay)
+      {
         decay->SetExtDecayer(extDecayer);
         isSet = true;
       }
     }
   }
 
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "External decayer physics constructed." << G4endl;
   }
 }

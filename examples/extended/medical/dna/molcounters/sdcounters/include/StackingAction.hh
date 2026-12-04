@@ -39,8 +39,8 @@
 // Author: Christian Velten (2025)
 //
 
-#ifndef StackingAction_hh
-#define StackingAction_hh 1
+#ifndef STACKINGACTION_HH
+#define STACKINGACTION_HH
 
 #include "G4UserStackingAction.hh"
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

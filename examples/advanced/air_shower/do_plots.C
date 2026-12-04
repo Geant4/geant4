@@ -3,7 +3,7 @@
 gROOT -> Reset();
 
 TFile f("ultra.root");
-  
+
 TCanvas *c1 = new TCanvas("Photons energy");
 PhotonEnergy->Draw();
 

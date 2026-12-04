@@ -360,6 +360,12 @@ void G4ElementaryParticleCollider::generateOutgoingPartTypes(G4int is, G4int mul
   return;
 }
 
+void G4ElementaryParticleCollider::setVerboseLevel(G4int verbose)
+{
+  G4CascadeColliderBase::setVerboseLevel(verbose);
+  fsGenerator.SetVerboseLevel(verbose);
+}
+
 void G4ElementaryParticleCollider::generateSCMfinalState(G4double ekin, G4double etot_scm,
                                                          G4InuclElementaryParticle* particle1,
                                                          G4InuclElementaryParticle* particle2)
@@ -368,8 +374,6 @@ void G4ElementaryParticleCollider::generateSCMfinalState(G4double ekin, G4double
   {
     G4cout << " >>> G4ElementaryParticleCollider::generateSCMfinalState" << G4endl;
   }
-
-  fsGenerator.SetVerboseLevel(verboseLevel);
 
   const G4int itry_max = 10;
 

@@ -49,7 +49,8 @@ G4VUserMPIrunMerger::G4VUserMPIrunMerger(const G4Run* aRun, G4int destination, G
 
 #define DMSG(LVL, MSG)         \
   {                            \
-    if (verbose > LVL) {       \
+    if (verbose > LVL)         \
+    {                          \
       G4cout << MSG << G4endl; \
     }                          \
   }
@@ -66,7 +67,8 @@ void G4VUserMPIrunMerger::Send(const unsigned int destination)
 
   DestroyBuffer();
   G4int newbuffsize = 0;
-  for (const const_registered_data& el : input_userdata) {
+  for (const const_registered_data& el : input_userdata)
+  {
     // Assumes type size small enough to be held in int. Use MPI_Type_size_x if not true
     int sz;
     MPI_Type_size(el.dt, &sz);
@@ -81,7 +83,8 @@ void G4VUserMPIrunMerger::Send(const unsigned int destination)
   DMSG(3, "Buffer size: " << newbuffsize << " bytes at: " << (void*)outputBuffer);
 
   // Now userdata contains all data to be send, do the real packing
-  for (const const_registered_data& el : input_userdata) {
+  for (const const_registered_data& el : input_userdata)
+  {
 #ifdef G4MPI_USE_MPI_PACK_NOT_CONST
     MPI_Pack(const_cast<void*>(el.p_data), el.count, el.dt,
 #else
@@ -115,7 +118,8 @@ void G4VUserMPIrunMerger::Receive(const unsigned int source)
   const G4int newbuffsize = nbs;
   DMSG(2, "Preparing to receive buffer of size: " << newbuffsize);
   char* buffer = outputBuffer;
-  if (newbuffsize > outputBufferSize) {
+  if (newbuffsize > outputBufferSize)
+  {
     DMSG(3, "New larger buffer expected, resize");
     // New larger buffer incoming, recreate buffer
     delete[] outputBuffer;
@@ -137,7 +141,8 @@ void G4VUserMPIrunMerger::Receive(const unsigned int source)
   G4int nevets = 0;
   OutputUserData(&nevets, MPI_INT, 1);
   // now userdata contains all data references, do the real unpacking
-  for (const registered_data& el : output_userdata) {
+  for (const registered_data& el : output_userdata)
+  {
     MPI_Unpack(outputBuffer, outputBufferSize, &outputBufferPosition, el.p_data, el.count, el.dt,
                COMM_G4COMMAND_);
   }
@@ -163,7 +168,8 @@ void G4VUserMPIrunMerger::Merge()
   commSize = G4MPImanager::GetManager()->GetActiveSize();
   // do not include extra worker in this communication
 
-  if (commSize == 1) {
+  if (commSize == 1)
+  {
     DMSG(1, "Comm world size is 1, nothing to do");
     return;
   }
@@ -199,7 +205,8 @@ void G4VUserMPIrunMerger::Merge()
   const G4double elapsed = MPI_Wtime() - sttime;
   long total = 0;
   MPI_Reduce(&bytesSent, &total, 1, MPI_LONG, MPI_SUM, destinationRank, COMM_G4COMMAND_);
-  if (verbose > 0 && myrank == destinationRank) {
+  if (verbose > 0 && myrank == destinationRank)
+  {
     // Collect from ranks how much data was sent around
     G4cout << "G4VUserMPIrunMerger::Merge() - data transfer performances: "
            << double(total) / 1000. / elapsed << " kB/s"

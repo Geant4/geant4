@@ -67,7 +67,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Tested platforms:
     + Linux, gcc-15.2.0.
@@ -201,7 +201,7 @@ List of features and fixes included in this Beta release since 11.3.p02:
     + G4VSIntegration: added new utility class for integration of probability
       density function and dynamically sampling of final state. This is useful
       for the case when sampling tables  cannot be prepared and stored, instead
-      computations are performed for each case again and again. 
+      computations are performed for each case again and again.
     + G4QuickRand: Added a possibility to set a seed.
     + Changed date for release 11.4-beta.
 
@@ -260,7 +260,7 @@ List of features and fixes included in this Beta release since 11.3.p02:
           it is set to 100 MeV; for ionisation of hydrogen it is set to 100 MeV.
         - G4EmDNAPhysics_option6: disabled "fast" flag in order to have
           comparisons with Opt4 in the same set of general DNA parameters.
-        - G4EmDNAPhysics_stationary_X constructors: added deprecation warning, 
+        - G4EmDNAPhysics_stationary_X constructors: added deprecation warning,
           indicating that these constructors are now obsolete.
         - G4EmDNABuilder, G4EmDNAPhysicsActivator: introduced usage of the
           new ion ionisation model in DNA Opt8 physics configuration.
@@ -363,7 +363,7 @@ List of features and fixes included in this Beta release since 11.3.p02:
         of scattering angle; updated parameterisation using new fit to data.
       o Fixed minor memory leaks in classes G4CrossSectionFactory,
         G4CrossSectionFactoryRegistry, G4CrossSectionFactory,
-        G4ElectroNuclearCrossSection and G4ChipsAntiBaryonElasticXS. 
+        G4ElectroNuclearCrossSection and G4ChipsAntiBaryonElasticXS.
       o G4EMDissociationCrossSection: fixed several technical inaccuracies
         in the code, addressing reported Coverity defects and to correctly
         use G4Pow.
@@ -799,4 +799,3 @@ List of features and fixes included in this Beta release since 11.3.p02:
       o In main(), added SetUseNRESP71Model(true).
 
  ----------------------------------------------------------------------------
- 

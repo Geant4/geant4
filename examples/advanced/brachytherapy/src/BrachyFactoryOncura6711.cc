@@ -33,35 +33,37 @@
 //    ********************************
 //
 
-#include "BrachyDetectorMessenger.hh"
-#include "BrachyDetectorConstructionOncura6711.hh"
-#include "globals.hh"
 #include "BrachyFactoryOncura6711.hh"
-#include "G4ParticleTable.hh"
-#include "Randomize.hh"  
-#include "G4Event.hh"
-#include "G4ParticleGun.hh"
-#include "G4IonTable.hh"
-#include "G4UImanager.hh"
-#include "G4RunManager.hh" 
 
-BrachyFactoryOncura6711:: BrachyFactoryOncura6711()
+#include "BrachyDetectorConstructionOncura6711.hh"
+#include "BrachyDetectorMessenger.hh"
+
+#include "G4Event.hh"
+#include "G4IonTable.hh"
+#include "G4ParticleGun.hh"
+#include "G4ParticleTable.hh"
+#include "G4RunManager.hh"
+#include "G4UImanager.hh"
+#include "Randomize.hh"
+#include "globals.hh"
+
+BrachyFactoryOncura6711::BrachyFactoryOncura6711()
 {
-  fOncura6711IodineSource = new  BrachyDetectorConstructionOncura6711(); 
+  fOncura6711IodineSource = new BrachyDetectorConstructionOncura6711();
 }
 
-BrachyFactoryOncura6711:: ~BrachyFactoryOncura6711()
+BrachyFactoryOncura6711::~BrachyFactoryOncura6711()
 {
   delete fOncura6711IodineSource;
 }
- 
+
 void BrachyFactoryOncura6711::CreateSource(G4VPhysicalVolume* mother)
 {
-  fOncura6711IodineSource -> ConstructOncura6711(mother);
+  fOncura6711IodineSource->ConstructOncura6711(mother);
 }
 
 void BrachyFactoryOncura6711::CleanSource()
 {
-  fOncura6711IodineSource -> CleanOncura6711();
+  fOncura6711IodineSource->CleanOncura6711();
   fOncura6711IodineSource = nullptr;
 }

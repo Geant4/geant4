@@ -62,7 +62,8 @@ void G04PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
   G4int i = anEvent->GetEventID() % 3;
   G4ThreeVector v(1.0, 0.0, 0.0);
-  switch (i) {
+  switch (i)
+  {
     case 0:
       break;
     case 1:

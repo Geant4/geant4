@@ -6,6 +6,14 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-03 Gabriele Cosmo (hadr-abrasion-V11-04-00)
+- In G4WilsonAbrasionModel::GetAbradedNucleons(), fixed momentum rejection
+  sampling to resample the momentum on each attempt and include the hyperbolic
+  term in the rejection envelope. Use std::sinh for stable evaluation near zero
+  and the limiting ratio at zero.
+  Addressing problem report #2616.
+- Assisted by Codex (GPT-6.1 Sol).
+
 ## 2022-11-26 Gabriele Cosmo (hadr-abrasion-V11-00-01)
 - Fixed compilation warnings for implicit type conversions on macOS/XCode 14.1.
 

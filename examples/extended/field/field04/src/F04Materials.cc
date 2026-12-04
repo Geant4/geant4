@@ -57,7 +57,8 @@ F04Materials* F04Materials::fInstance = nullptr;
 
 F04Materials* F04Materials::GetInstance()
 {
-  if (fInstance == nullptr) {
+  if (fInstance == nullptr)
+  {
     fInstance = new F04Materials();
   }
   return fInstance;
@@ -70,7 +71,8 @@ G4Material* F04Materials::GetMaterial(const G4String material)
   G4Material* mat = fNistMan->FindOrBuildMaterial(material);
 
   if (!mat) mat = G4Material::GetMaterial(material);
-  if (!mat) {
+  if (!mat)
+  {
     G4cout << material << "Not Found, Please Retry" << G4endl;
   }
 

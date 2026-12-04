@@ -54,7 +54,9 @@
 #include "G4UIdirectory.hh"
 #include "G4UImessenger.hh"
 
+#include <iomanip>
 #include <iostream>
+#include <sstream>
 
 class G4InvalidUICommand : public std::bad_cast
 {
@@ -253,11 +255,17 @@ void G4GenericMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
   // Check if there are units on this commands
   if (typeid(*command) == typeid(G4UIcmdWithADoubleAndUnit))
   {
-    newValue = G4UIcommand::ConvertToString(G4UIcommand::ConvertToDimensionedDouble(newValue));
+    // This string is parsed again, so preserve precision independently of UI formatting.
+    std::ostringstream os;
+    os << std::setprecision(17) << G4UIcommand::ConvertToDimensionedDouble(newValue);
+    newValue = os.str();
   }
   else if (typeid(*command) == typeid(G4UIcmdWith3VectorAndUnit))
   {
-    newValue = G4UIcommand::ConvertToString(G4UIcommand::ConvertToDimensioned3Vector(newValue));
+    const auto value = G4UIcommand::ConvertToDimensioned3Vector(newValue);
+    std::ostringstream os;
+    os << std::setprecision(17) << value.x() << " " << value.y() << " " << value.z();
+    newValue = os.str();
   }
   else if (typeid(*command) == typeid(G4UIcmdWithABool))
   {

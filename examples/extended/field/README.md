@@ -37,4 +37,3 @@ The BlineTracer module allows to trace and visualise magnetic field
 lines in a Geant4 application where particle are tracked through the
 magnetic field (in future, these functionalities may be integrated in
 the Geant4 kernel).
-

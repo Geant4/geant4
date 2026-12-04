@@ -1,0 +1,30 @@
+#########################
+# Set of the verboses
+#
+/control/verbose 1
+/tracking/verbose 0
+/run/verbose 1
+/event/verbose 0
+
+#########################
+# Activate detector arrays
+/changeDetector/activateArray false
+# Activate Calorimeter
+/changeDetector/activateCalorimeter true
+
+##########################
+# Initialisation procedure
+#
+/run/initialize
+
+# Set a very high time threshold to allow all decays to happen
+/process/had/rdm/thresholdForVeryLongDecayTime 1.0e+60 year
+
+###########BEAM##############
+
+##Custom Histogram (ElectronFlash)########################
+/control/execute 9MeVEF.mac
+#/control/execute 7MeVEF.mac
+#########################
+
+/run/beamOn	100000

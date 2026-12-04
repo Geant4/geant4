@@ -37,8 +37,8 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-DetectorMessenger::DetectorMessenger(DetectorConstruction *Det)
-  : G4UImessenger(), fDetector(Det) {
+DetectorMessenger::DetectorMessenger(DetectorConstruction* Det) : G4UImessenger(), fDetector(Det)
+{
   fTestemDir = std::make_unique<G4UIdirectory>("/AuNP/");
   fTestemDir->SetGuidance("Detector control.");
 
@@ -96,28 +96,35 @@ DetectorMessenger::~DetectorMessenger() = default;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void DetectorMessenger::SetNewValue(G4UIcommand *command, G4String newValue) {
-  if (command == fNPMaterCmd.get()) {
+void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
+  if (command == fNPMaterCmd.get())
+  {
     fDetector->SetNPMaterial(newValue);
   }
 
-  if (command == fNReplicaRCmd.get()) {
+  if (command == fNReplicaRCmd.get())
+  {
     fDetector->SetNReplicaR(fNReplicaRCmd->GetNewIntValue(newValue));
   }
 
-  if (command == fNReplicaAzmCmd.get()) {
+  if (command == fNReplicaAzmCmd.get())
+  {
     fDetector->SetNReplicaAzm(fNReplicaAzmCmd->GetNewIntValue(newValue));
   }
 
-  if (command == fAbsRadiusCmd.get()) {
+  if (command == fAbsRadiusCmd.get())
+  {
     fDetector->SetAbsRadius(fAbsRadiusCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fNPRadiusCmd.get()) {
+  if (command == fNPRadiusCmd.get())
+  {
     fDetector->SetNPRadius(fNPRadiusCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fTrackingCutCmd.get()) {
+  if (command == fTrackingCutCmd.get())
+  {
     fDetector->SetTrackingCut(fTrackingCutCmd->GetNewDoubleValue(newValue));
   }
 }

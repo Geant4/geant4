@@ -98,7 +98,8 @@ G4bool RodChromosome::PointInChromosome(G4ThreeVector const& pos)
 G4ThreeVector RodChromosome::RandomPointInChromosome()
 {
   G4ThreeVector point;
-  if (G4UniformRand() < 0.5) {
+  if (G4UniformRand() < 0.5)
+  {
     // in cylinder
     G4double z = 2 * (G4UniformRand() - 0.5) * fHeight;
     G4double theta = twopi * G4UniformRand();
@@ -107,14 +108,17 @@ G4ThreeVector RodChromosome::RandomPointInChromosome()
     G4double y = r * std::sin(theta);
     point = G4ThreeVector(x, y, z);
   }
-  else {
+  else
+  {
     // in spheres
     point = fRadius * std::pow(G4UniformRand(), 0.5) * G4RandomDirection();
-    if (point.getZ() < 0) {
+    if (point.getZ() < 0)
+    {
       // bottom half
       point.setZ(point.getZ() - fHeight);
     }
-    else {
+    else
+    {
       // top half
       point.setZ(point.getZ() + fHeight);
     }

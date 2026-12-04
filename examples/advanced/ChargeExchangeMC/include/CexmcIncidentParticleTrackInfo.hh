@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,108 +46,86 @@
 
 #include "CexmcTrackInfo.hh"
 
-
-class  CexmcIncidentParticleTrackInfo : public CexmcTrackInfo
+class CexmcIncidentParticleTrackInfo : public CexmcTrackInfo
 {
-    public:
-        explicit CexmcIncidentParticleTrackInfo( CexmcTrackType  trackType =
-                                                            CexmcInsipidTrack );
+  public:
+    explicit CexmcIncidentParticleTrackInfo(CexmcTrackType trackType = CexmcInsipidTrack);
 
-    public:
-        G4int     GetTypeInfo( void ) const;
+  public:
+    G4int GetTypeInfo(void) const;
 
-    public:
-        G4double  GetCurrentTrackLengthInTarget( void ) const;
+  public:
+    G4double GetCurrentTrackLengthInTarget(void) const;
 
-        void      AddTrackLengthInTarget( G4double  value );
+    void AddTrackLengthInTarget(G4double value);
 
-        void      SetNeedsTrackLengthResampling( G4bool  on = true );
+    void SetNeedsTrackLengthResampling(G4bool on = true);
 
-        G4double  GetFinalTrackLengthInTarget( void ) const;
+    G4double GetFinalTrackLengthInTarget(void) const;
 
-        void      SetFinalTrackLengthInTarget( G4double  value );
+    void SetFinalTrackLengthInTarget(G4double value);
 
-        void      ResetCurrentTrackLengthInTarget( void );
+    void ResetCurrentTrackLengthInTarget(void);
 
-        G4bool    NeedsTrackLengthResampling( void ) const;
+    G4bool NeedsTrackLengthResampling(void) const;
 
-        G4bool    IsStudiedProcessActivated( void ) const;
+    G4bool IsStudiedProcessActivated(void) const;
 
-        void      ActivateStudiedProcess( G4bool  on = true );
+    void ActivateStudiedProcess(G4bool on = true);
 
-    private:
-        G4double  currentTrackLengthInTarget;
+  private:
+    G4double currentTrackLengthInTarget;
 
-        G4double  finalTrackLengthInTarget;
+    G4double finalTrackLengthInTarget;
 
-        G4bool    isStudiedProcessActivated;
+    G4bool isStudiedProcessActivated;
 
-        G4bool    needsTrackLengthResampling;
+    G4bool needsTrackLengthResampling;
 };
 
-
-inline G4double  CexmcIncidentParticleTrackInfo::GetCurrentTrackLengthInTarget(
-                                                                    void ) const
+inline G4double CexmcIncidentParticleTrackInfo::GetCurrentTrackLengthInTarget(void) const
 {
-    return currentTrackLengthInTarget;
+  return currentTrackLengthInTarget;
 }
 
-
-inline void  CexmcIncidentParticleTrackInfo::AddTrackLengthInTarget(
-                                                            G4double  value )
+inline void CexmcIncidentParticleTrackInfo::AddTrackLengthInTarget(G4double value)
 {
-    currentTrackLengthInTarget += value;
+  currentTrackLengthInTarget += value;
 }
 
-
-inline void  CexmcIncidentParticleTrackInfo::SetNeedsTrackLengthResampling(
-                                                                    G4bool  on )
+inline void CexmcIncidentParticleTrackInfo::SetNeedsTrackLengthResampling(G4bool on)
 {
-    needsTrackLengthResampling = on;
+  needsTrackLengthResampling = on;
 }
 
-
-inline G4double  CexmcIncidentParticleTrackInfo::GetFinalTrackLengthInTarget(
-                                                                    void ) const
+inline G4double CexmcIncidentParticleTrackInfo::GetFinalTrackLengthInTarget(void) const
 {
-    return finalTrackLengthInTarget;
+  return finalTrackLengthInTarget;
 }
 
-
-inline void  CexmcIncidentParticleTrackInfo::SetFinalTrackLengthInTarget(
-                                                            G4double  value )
+inline void CexmcIncidentParticleTrackInfo::SetFinalTrackLengthInTarget(G4double value)
 {
-    finalTrackLengthInTarget = value;
+  finalTrackLengthInTarget = value;
 }
 
-
-inline void  CexmcIncidentParticleTrackInfo::ResetCurrentTrackLengthInTarget(
-                                                                        void )
+inline void CexmcIncidentParticleTrackInfo::ResetCurrentTrackLengthInTarget(void)
 {
-    currentTrackLengthInTarget = 0.;
+  currentTrackLengthInTarget = 0.;
 }
 
-
-inline G4bool  CexmcIncidentParticleTrackInfo::NeedsTrackLengthResampling(
-                                                                    void ) const
+inline G4bool CexmcIncidentParticleTrackInfo::NeedsTrackLengthResampling(void) const
 {
-    return needsTrackLengthResampling;
+  return needsTrackLengthResampling;
 }
 
-
-inline G4bool  CexmcIncidentParticleTrackInfo::IsStudiedProcessActivated(
-                                                                    void ) const
+inline G4bool CexmcIncidentParticleTrackInfo::IsStudiedProcessActivated(void) const
 {
-    return isStudiedProcessActivated;
+  return isStudiedProcessActivated;
 }
 
-
-inline void  CexmcIncidentParticleTrackInfo::ActivateStudiedProcess(
-                                                                G4bool  on )
+inline void CexmcIncidentParticleTrackInfo::ActivateStudiedProcess(G4bool on)
 {
-    isStudiedProcessActivated = on;
+  isStudiedProcessActivated = on;
 }
-
 
 #endif
-

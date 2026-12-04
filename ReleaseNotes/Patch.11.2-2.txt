@@ -22,7 +22,7 @@ List of fixes included in this public patch since the public release 11.2.1:
       o Disabled use of FindPythia6 outside of internal Geant4 examples.
       o Updated FindPythia8 module to reduce capability to only that required by
         py8decayer example and emit error if used in project outside Geant4 or
-        py8decayer. Applies GitHub PR#68 (https://github.com/Geant4/geant4/pull/68). 
+        py8decayer. Applies GitHub PR#68 (https://github.com/Geant4/geant4/pull/68).
       o Fixed escaping of regex in geant4_module_check to satisfy latest Python3.
       o Updated dataset: G4NDL-4.7.1.
 
@@ -192,7 +192,7 @@ List of fixes included in this public patch since the public release 11.2.1:
       specified. Previously, if transmission of X% was specified, there would be
       transmission of X% as expected, but the ratio of Fresnel refraction to
       Fresnel reflection would be set to X%. Addressing problem report #2578.
-  
+
   o Track
     -----
     + Fixed compilation error in G4VParticleChange on Windows VC++ with
@@ -218,7 +218,7 @@ List of fixes included in this public patch since the public release 11.2.1:
         from those of ENDF/B-VIII.0.
       o Reprocessed thermal scattering files after fixing a problem in NJOY.
         Addressing problem report #2552.
- 
+
   o Examples
     --------
     + advanced/ChargeExchangeMC
@@ -248,7 +248,7 @@ List of fixes included in this public patch since the public release 11.2.1:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 11.2 series.
   o  Technical notes distributed for release 11.2 are also applicable and

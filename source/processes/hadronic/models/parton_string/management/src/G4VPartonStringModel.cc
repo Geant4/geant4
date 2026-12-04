@@ -47,6 +47,9 @@
 #include "G4ShortLivedConstructor.hh"
 #include "G4ios.hh"
 
+#include <algorithm>
+#include <memory>
+
 G4VPartonStringModel::G4VPartonStringModel(const G4String& modelName)
   : G4VHighEnergyGenerator(modelName), stringFragmentationModel(nullptr)
 {
@@ -63,7 +66,6 @@ G4VPartonStringModel::~G4VPartonStringModel() {}
 G4KineticTrackVector* G4VPartonStringModel::Scatter(const G4Nucleus& theNucleus,
                                                     const G4DynamicParticle& aPrimary)
 {
-  G4ExcitedStringVector* strings = nullptr;
   G4DynamicParticle thePrimary = aPrimary;
   G4LorentzVector SumStringMom(0., 0., 0., 0.);
   G4KineticTrackVector* theResult = 0;
@@ -150,7 +152,12 @@ G4KineticTrackVector* G4VPartonStringModel::Scatter(const G4Nucleus& theNucleus,
 
     Init(theNucleus, thePrimary);
 
-    strings = GetStrings();
+    auto deleteStrings = [](G4ExcitedStringVector* stringVector) {
+      std::for_each(stringVector->begin(), stringVector->end(), DeleteString());
+      delete stringVector;
+    };
+    std::unique_ptr<G4ExcitedStringVector, decltype(deleteStrings)> strings(GetStrings(),
+                                                                            deleteStrings);
 
     if (strings->empty())
     {
@@ -444,7 +451,7 @@ G4KineticTrackVector* G4VPartonStringModel::Scatter(const G4Nucleus& theNucleus,
       delete theResult;
     }
 
-    theResult = stringFragmentationModel->FragmentStrings(strings);
+    theResult = stringFragmentationModel->FragmentStrings(strings.get());
 
 #ifdef debug_PartonStringModel
     G4cout << "String fragmentation success (OK - #0, Not OK - 0) : " << theResult << G4endl;
@@ -572,9 +579,6 @@ G4KineticTrackVector* G4VPartonStringModel::Scatter(const G4Nucleus& theNucleus,
     {
       Success = false;
     }
-    std::for_each(strings->begin(), strings->end(), DeleteString());
-    delete strings;
-
   } while (!Success);
 
 #ifdef debug_PartonStringModel

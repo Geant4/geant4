@@ -26,8 +26,8 @@
 /// \file DicomROIContour.hh
 /// \brief Definition of the DicomROIContour class
 
-#ifndef DicomROIContour__HH
-#define DicomROIContour__HH
+#ifndef DICOMROICONTOUR__HH
+#define DICOMROICONTOUR__HH
 
 #include "dcmtk/dcmdata/dcfilefo.h"
 

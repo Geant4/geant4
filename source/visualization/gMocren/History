@@ -6,6 +6,11 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-16 Gabriele Cosmo (gMocren-V11-04-01)
+- Delete the list command in G4GMocrenMessenger destruction to release its
+  storage and remove the UI command pointing to the destroyed messenger.
+  Delete the gMocren directory after all its commands.
+
 ## 2026-02-19 Gabriele Cosmo (gMocren-V11-04-00)
 - Fixed reported Coverity defect for unnecessary string copy in G4GMocrenIO.
 

@@ -25,11 +25,11 @@ in this example.
 
 ```
 python3 setup.py
-``` 
+```
 
 ## Full simulation dataset
 
-The full simulation dataset can be downloaded from/linked to [Zenodo](https://zenodo.org/record/6082201#.Ypo5UeDRaL4).
+The full simulation dataset can be downloaded from/linked to [Zenodo](https://doi.org/10.5281/zenodo.6082201).
 
 If custom simulation is used, the output of full simulation must be translated to h5 files using `root2h5_for_vae.py` script. This file is recommended for use with the provided VAE model. For all other usecases script `root2h5.py` is recommended, as it does not assume that simulation is run with discrete energies (e.g. GPS can be used within Geant4 simulation instead of the particle gun).
 
@@ -39,7 +39,7 @@ In order to launch the training:
 
 ```
 python3 train.py
-``` 
+```
 
 You may specify those three following flags. If you do not, then default values will be used.
 
@@ -53,7 +53,7 @@ training.
 ```--study-name``` specifies a study name. This name is used as an experiment name in W&B dashboard and as a name of
 directory for saving models.
 
-See ```run.sh``` and ```condor.sub``` for training on HTCondor.  
+See ```run.sh``` and ```condor.sub``` for training on HTCondor.
 Note: wandb api key is hardcoded and needs to be added manually in order to log stats to weights and biases.
 
 ## Hyperparameters tuning
@@ -84,7 +84,7 @@ specified (by default is set to 10.000):
 
 ```
 python3 generate.py --geometry=SiW --energy=64 --angle=90 --epoch=1000 --study-name=YOUR_STUDY_NAME
-``` 
+```
 
 If you do not specify an epoch number the based model (saved as ```VAEbest```) will be used for shower generation.
 
@@ -94,8 +94,8 @@ In order to validate the MLFastSim and the full simulation, use `validate.py` sc
 geometry, energy and angle of the particle:
 
 ```
-python3 validate.py --geometry=SiW --energye=64 --angle=90 
-``` 
+python3 validate.py --geometry=SiW --energye=64 --angle=90
+```
 
 ## Conversion
 

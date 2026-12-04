@@ -85,7 +85,8 @@ RunActionMessenger::~RunActionMessenger()
 
 void RunActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fAccCmd) {
+  if (command == fAccCmd)
+  {
     G4int num;
     G4double edep, rms, lim;
     std::istringstream is(newValue);
@@ -93,7 +94,8 @@ void RunActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
     fRunAction->SetEdepAndRMS(num, edep, rms, lim);
   }
 
-  if (command == fLimCmd) {
+  if (command == fLimCmd)
+  {
     fRunAction->SetApplyLimit(fLimCmd->GetNewBoolValue(newValue));
   }
 }

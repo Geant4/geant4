@@ -40,8 +40,8 @@
 //
 // Authors: W. G. Shin and S. Incerti (CENBG, France)
 
-#ifndef CHEM6_Run_h
-#define CHEM6_Run_h 1
+#ifndef CHEM6_RUN_H
+#define CHEM6_RUN_H
 
 #include "ScoreSpecies.hh"
 
@@ -54,25 +54,26 @@
 /// from Hits Collections, and accumulated statistic for the run
 class G4VPrimitiveScorer;
 
-class Run final : public G4Run {
-public:
-  Run();
+class Run final : public G4Run
+{
+  public:
+    Run();
 
-  ~Run() override = default;
+    ~Run() override = default;
 
-  void RecordEvent(const G4Event *) override;
+    void RecordEvent(const G4Event*) override;
 
-  void Merge(const G4Run *) override;
+    void Merge(const G4Run*) override;
 
-  G4double GetSumDose() const { return fSumEne; }
-  G4VPrimitiveScorer *GetPrimitiveScorer() const { return fScorerRun; }
-  G4THitsMap<G4double> *GetLET() const { return fTotalLET; }
+    G4double GetSumDose() const { return fSumEne; }
+    G4VPrimitiveScorer* GetPrimitiveScorer() const { return fScorerRun; }
+    G4THitsMap<G4double>* GetLET() const { return fTotalLET; }
 
-private:
-  G4double fSumEne = 0;
-  G4VPrimitiveScorer *fScorerRun = nullptr;
-  G4VPrimitiveScorer *fLETScorerRun = nullptr;
-  G4THitsMap<G4double> *fTotalLET = nullptr;
+  private:
+    G4double fSumEne = 0;
+    G4VPrimitiveScorer* fScorerRun = nullptr;
+    G4VPrimitiveScorer* fLETScorerRun = nullptr;
+    G4THitsMap<G4double>* fTotalLET = nullptr;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

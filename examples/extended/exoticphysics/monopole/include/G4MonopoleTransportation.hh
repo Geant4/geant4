@@ -41,8 +41,8 @@
 // Created:  3 May 2010, J. Apostolakis, B. Bozsogi
 // =======================================================================
 
-#ifndef G4MonopoleTransportation_hh
-#define G4MonopoleTransportation_hh 1
+#ifndef G4MONOPOLETRANSPORTATION_HH
+#define G4MONOPOLETRANSPORTATION_HH
 
 #include "G4FieldManager.hh"
 #include "G4MonopoleFieldSetup.hh"

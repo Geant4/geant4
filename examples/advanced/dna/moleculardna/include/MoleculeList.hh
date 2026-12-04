@@ -92,7 +92,8 @@ inline ::molecule GetMoleculeEnum(const G4String& mol)
   DEFINE_HASHER
   size_t mol_h = RT_HASHER(std::string(_mol));
 
-  switch (mol_h) {
+  switch (mol_h)
+  {
     case fSugar_h:
       //          G4cout << "RETURN SUGAR FOR : " << mol << G4endl;
       return SUGAR;
@@ -122,7 +123,8 @@ inline ::molecule GetMoleculeEnum(const G4String& mol)
 
 inline G4String GetMoleculeEnumString(::molecule mol)
 {
-  switch (mol) {
+  switch (mol)
+  {
     case PHOSPHATE:
       return "Phosphate";
     case SUGAR:

@@ -26,8 +26,8 @@
 /// \file MuNuclearBuilder.hh
 /// \brief Definition of the MuNuclearBuilder class
 
-#ifndef MuNuclearBuilder_h
-#define MuNuclearBuilder_h 1
+#ifndef MUNUCLEARBUILDER_H
+#define MUNUCLEARBUILDER_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

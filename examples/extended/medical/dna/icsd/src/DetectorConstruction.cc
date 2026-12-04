@@ -122,7 +122,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
   G4Material* targetMaterial;
   G4Material* worldMaterial;
 
-  if (fGeomType == "dna") {
+  if (fGeomType == "dna")
+  {
     // nanometric geometry
     fWorldSize = 20. * nm;
     diameter = 2.3 * nm;
@@ -130,7 +131,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
     targetMaterial = fpTHFMaterial;
     worldMaterial = fpWaterMaterial;
   }
-  else {
+  else
+  {
     // macrometric geometry (experimental target in nanodosimetry)
     fWorldSize = 2 * cm;
     diameter = 1 * cm;

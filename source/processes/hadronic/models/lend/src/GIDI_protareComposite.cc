@@ -345,6 +345,18 @@ Styles::TemperatureInfos ProtareComposite::temperatures( ) const {
 }
 
 /* *********************************************************************************************************//**
+ * This method returns a list of pointers, with each pointer being a **Suite** to a list of **Transportable**
+ * instances.
+ *
+ * @return                  A std::vector of GIDI::Suite const pointers.
+ ***********************************************************************************************************/
+
+std::vector<GIDI::Suite const *> ProtareComposite::listOfTransportableSuites( ) const {
+
+    return( m_protares[0]->listOfTransportableSuites( ) );     // FIXME: This should be a loop over each protare and a that each protare has the same list as the others.
+}
+
+/* *********************************************************************************************************//**
  * Returns the number of reactions for all Protares contained in *this*.
  *  
  * @return              The total number of reactions.

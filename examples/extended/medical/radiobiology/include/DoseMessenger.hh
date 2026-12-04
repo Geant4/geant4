@@ -26,8 +26,8 @@
 /// \file DoseMessenger.hh
 /// \brief Definition of the RadioBio::DoseMessenger class
 
-#ifndef RadiobiologyDoseMessenger_h
-#define RadiobiologyDoseMessenger_h 1
+#ifndef RADIOBIOLOGYDOSEMESSENGER_H
+#define RADIOBIOLOGYDOSEMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -42,9 +42,10 @@ class G4UIcmdWithADouble;
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
+// Forward declaration of other radiobiology classes
 class Dose;
 
+/// Defines UI commands used to configure dose scoring.
 class DoseMessenger : public G4UImessenger
 {
   public:
@@ -66,4 +67,4 @@ class DoseMessenger : public G4UImessenger
 
 }  // namespace RadioBio
 
-#endif  // DoseMessenger_h
+#endif  // RADIOBIOLOGYDOSEMESSENGER_H

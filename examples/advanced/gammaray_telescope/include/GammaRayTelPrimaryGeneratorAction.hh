@@ -34,8 +34,8 @@
 //
 // ************************************************************
 
-#ifndef GammaRayTelPrimaryGeneratorAction_h
-#define GammaRayTelPrimaryGeneratorAction_h 1
+#ifndef GAMMARAYTELPRIMARYGENERATORACTION_H
+#define GAMMARAYTELPRIMARYGENERATORACTION_H
 
 #include "G4SystemOfUnits.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"
@@ -47,51 +47,42 @@ class GammaRayTelDetectorConstruction;
 class GammaRayTelPrimaryGeneratorMessenger;
 class G4GeneralParticleSource;
 
-class GammaRayTelPrimaryGeneratorAction: public G4VUserPrimaryGeneratorAction {
-public:
-	explicit GammaRayTelPrimaryGeneratorAction();
+class GammaRayTelPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
+{
+  public:
+    explicit GammaRayTelPrimaryGeneratorAction();
 
-	~GammaRayTelPrimaryGeneratorAction() override;
+    ~GammaRayTelPrimaryGeneratorAction() override;
 
-	void GeneratePrimaries(G4Event *event) override;
+    void GeneratePrimaries(G4Event* event) override;
 
-	void SetRndmFlag(G4String value) {
-		rndmFlag = value;
-	}
+    void SetRndmFlag(G4String value) { rndmFlag = value; }
 
-	void SetSourceType(G4int value) {
-		sourceType = value;
-	}
+    void SetSourceType(G4int value) { sourceType = value; }
 
-	void SetSpectrumType(G4int value) {
-		spectrumType = value;
-	}
+    void SetSpectrumType(G4int value) { spectrumType = value; }
 
-	void SetVertexRadius(G4double value) {
-		vertexRadius = value;
-	}
+    void SetVertexRadius(G4double value) { vertexRadius = value; }
 
-	void SetSourceGen(G4bool value) {
-		sourceGun = value;
-	}
+    void SetSourceGen(G4bool value) { sourceGun = value; }
 
-private:
-	G4ParticleGun *particleGun;
+  private:
+    G4ParticleGun* particleGun;
 
-	G4GeneralParticleSource *particleSource;
+    G4GeneralParticleSource* particleSource;
 
-	const GammaRayTelDetectorConstruction *detector;
+    const GammaRayTelDetectorConstruction* detector;
 
-	GammaRayTelPrimaryGeneratorMessenger *gunMessenger;
+    GammaRayTelPrimaryGeneratorMessenger* gunMessenger;
 
-	G4String rndmFlag{"off"}; // flag for a random impact point
+    G4String rndmFlag{"off"};  // flag for a random impact point
 
-	G4int sourceType{0};
+    G4int sourceType{0};
 
-	G4double vertexRadius{15. * cm};
+    G4double vertexRadius{15. * cm};
 
-	G4int spectrumType{0};
+    G4int spectrumType{0};
 
-	G4bool sourceGun{false}; // false for GeneralParticleSource
+    G4bool sourceGun{false};  // false for GeneralParticleSource
 };
 #endif

@@ -32,103 +32,89 @@
 // File name:     G4RDeIonisationSpectrum
 //
 // Author:        V.Ivanchenko (Vladimir.Ivantchenko@cern.ch)
-// 
+//
 // Creation date: 27 September 2001
 //
-// Modifications: 
-// 10.10.01 MGP             Revision to improve code quality and 
+// Modifications:
+// 10.10.01 MGP             Revision to improve code quality and
 //                          consistency with design
 // 29.11.01  V.Ivanchenko   Parametrisation is updated
 // 30.05.02  VI             Add inline functions
 //
 // -------------------------------------------------------------------
 
-// Class Description: 
-// Provides various integration over delta-electron spectrum for e- 
-// ionisation process. Spectrum is parametrised accourding to 
+// Class Description:
+// Provides various integration over delta-electron spectrum for e-
+// ionisation process. Spectrum is parametrised accourding to
 // EEDL database, details are described in the Physics Reference Manual
 // Further documentation available from http://www.ge.infn.it/geant4/lowE
 
 // -------------------------------------------------------------------
 
 #ifndef G4RDEIONISATIONSPECTRUM_HH
-#define G4RDEIONISATIONSPECTRUM_HH 1
+#define G4RDEIONISATIONSPECTRUM_HH
 
 #include "G4RDVEnergySpectrum.hh"
 #include "G4RDeIonisationParameters.hh"
- 
-//class G4RDeIonisationParameters;
+
+// class G4RDeIonisationParameters;
 class G4DataVector;
 
 class G4RDeIonisationSpectrum : public G4RDVEnergySpectrum
 {
+  public:
+    G4RDeIonisationSpectrum();
 
-public:
+    ~G4RDeIonisationSpectrum();
 
-  G4RDeIonisationSpectrum();
+    G4double Probability(G4int Z, G4double tMin, G4double tMax, G4double kineticEnergy, G4int shell,
+                         const G4ParticleDefinition* pd = 0) const;
 
-  ~G4RDeIonisationSpectrum();
+    G4double AverageEnergy(G4int Z, G4double tMin, G4double tMax, G4double kineticEnergy,
+                           G4int shell, const G4ParticleDefinition* pd = 0) const;
 
-  G4double Probability(G4int Z, G4double tMin, G4double tMax, 
-		       G4double kineticEnergy, G4int shell,
-		       const G4ParticleDefinition* pd=0) const;
+    G4double SampleEnergy(G4int Z, G4double tMin, G4double tMax, G4double kineticEnergy,
+                          G4int shell, const G4ParticleDefinition* pd = 0) const;
 
-  G4double AverageEnergy(G4int Z, G4double tMin, G4double tMax,
-			 G4double kineticEnergy, G4int shell,
-			 const G4ParticleDefinition* pd=0) const;
+    G4double MaxEnergyOfSecondaries(G4double kineticEnergy, G4int Z = 0,
+                                    const G4ParticleDefinition* pd = 0) const;
 
-  G4double SampleEnergy(G4int Z, G4double tMin, G4double tMax,
-			G4double kineticEnergy, G4int shell,
-			const G4ParticleDefinition* pd=0) const;
+    G4double Excitation(G4int Z, G4double e) const;
 
-  G4double MaxEnergyOfSecondaries(G4double kineticEnergy,
-                                  G4int Z = 0,
-				  const G4ParticleDefinition* pd=0) const;
+    void PrintData() const;
 
-  G4double Excitation(G4int Z, G4double e) const;
-  
-  void PrintData() const;
+  protected:
 
-protected:
+  private:
+    G4double IntSpectrum(G4double xMin, G4double xMax, const G4DataVector& p) const;
 
-private:
+    G4double AverageValue(G4double xMin, G4double xMax, const G4DataVector& p) const;
 
-  G4double IntSpectrum(G4double xMin, G4double xMax,
-                         const G4DataVector& p) const; 
-  
-  G4double AverageValue(G4double xMin, G4double xMax,
-			const G4DataVector& p) const; 
-  
-  G4double Function(G4double x, const G4DataVector& p) const; 
-  
-  // Hide copy constructor and assignment operator 
-  G4RDeIonisationSpectrum(const  G4RDeIonisationSpectrum&);
-  G4RDeIonisationSpectrum & operator = (const G4RDeIonisationSpectrum &right);
-  
-private:
-  
-  G4RDeIonisationParameters* theParam;
-  G4double                 lowestE;
-  G4double                 factor;
-  G4int                    iMax;            
-  G4int                    verbose;
+    G4double Function(G4double x, const G4DataVector& p) const;
+
+    // Hide copy constructor and assignment operator
+    G4RDeIonisationSpectrum(const G4RDeIonisationSpectrum&);
+    G4RDeIonisationSpectrum& operator=(const G4RDeIonisationSpectrum& right);
+
+  private:
+    G4RDeIonisationParameters* theParam;
+    G4double lowestE;
+    G4double factor;
+    G4int iMax;
+    G4int verbose;
 };
 
-
-inline G4double G4RDeIonisationSpectrum::Function(G4double x, 
-				          const G4DataVector& p) const
+inline G4double G4RDeIonisationSpectrum::Function(G4double x, const G4DataVector& p) const
 {
-  G4double f = 1.0 - p[0] - p[iMax]*x 
-             + x*x*(1.0 - p[iMax] + (1.0/(1.0 - x) - p[iMax])/(1.0 - x))
-             + 0.5*p[0]/x;
+  G4double f = 1.0 - p[0] - p[iMax] * x
+               + x * x * (1.0 - p[iMax] + (1.0 / (1.0 - x) - p[iMax]) / (1.0 - x)) + 0.5 * p[0] / x;
 
   return f;
-} 
+}
 
-inline G4double G4RDeIonisationSpectrum::Excitation(G4int Z, G4double e) const 
+inline G4double G4RDeIonisationSpectrum::Excitation(G4int Z, G4double e) const
 {
   return theParam->Excitation(Z, e);
 }
-
 
 #endif

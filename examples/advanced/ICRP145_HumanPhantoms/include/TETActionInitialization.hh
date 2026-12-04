@@ -24,19 +24,20 @@
 // ********************************************************************
 //
 // TETActionInitialization.hh
-// 
+//
 // Author: Haegin Han
 // Reference: ICRP Publication 145. Ann. ICRP 49(3), 2020.
 // Geant4 Contributors: J. Allison and S. Guatelli
 //
-#ifndef TETActionInitialization_h
-#define TETActionInitialization_h 1
+#ifndef TETACTIONINITIALIZATION_H
+#define TETACTIONINITIALIZATION_H
 
-#include "G4VUserActionInitialization.hh"
-#include "G4String.hh"
+#include "TETPrimaryGeneratorAction.hh"
 #include "TETRunAction.hh"
 #include "TETSteppingAction.hh"
-#include "TETPrimaryGeneratorAction.hh"
+
+#include "G4String.hh"
+#include "G4VUserActionInitialization.hh"
 
 class TETModelImport;
 
@@ -51,19 +52,16 @@ class TETModelImport;
 
 class TETActionInitialization : public G4VUserActionInitialization
 {
-public:
- explicit TETActionInitialization(TETModelImport* tetData,
-			           G4String outputFileName);
+  public:
+    explicit TETActionInitialization(TETModelImport* tetData, G4String outputFileName);
 
- virtual ~TETActionInitialization() = default;
+    virtual ~TETActionInitialization() = default;
 
- virtual void BuildForMaster() const;
- virtual void Build() const;
+    virtual void BuildForMaster() const;
+    virtual void Build() const;
 
-private:
- TETModelImport* fTetData;
- G4String fOutput;
+  private:
+    TETModelImport* fTetData;
+    G4String fOutput;
 };
 #endif
-
-    

@@ -8,6 +8,7 @@
 */
 
 #include <limits.h>
+#include <mutex>
 
 #include "LUPI.hpp"
 
@@ -114,6 +115,15 @@ bool FormatVersion::supported( ) const {
     if( m_format == GNDS_formatVersion_2_0Chars ) return( true );
     if( m_format == GNDS_formatVersion_2_0_LLNL_4Chars ) return( true );
     if( m_format == GNDS_formatVersion_2_1Chars ) return( true );
+    if( m_format == GNDS_formatVersion_2_2Chars )
+    {
+        static std::once_flag warningOnce;
+
+        std::call_once( warningOnce, []() {
+            std::cout << "\n*** WARNING: encountered experimental GNDS format version 2.2 ***\n\n";
+        } );
+        return( true );
+    }
 
     return( false );
 }

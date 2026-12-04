@@ -293,7 +293,8 @@ void DetectorConstruction::DefineMaterials()
 
 G4VPhysicalVolume* DetectorConstruction::ConstructCalorimeter()
 {
-  if (!AreParametersOK()) {
+  if (!AreParametersOK())
+  {
     G4cout << " DetectorConstruction::ConstructCalorimeter() : ***ERROR*** " << G4endl
            << "\t PARAMETERS NOT WELL-DEFINED! GEOMETRY UNCHANGED." << G4endl;
     return fExperimentalHall_phys;
@@ -306,32 +307,42 @@ G4VPhysicalVolume* DetectorConstruction::ConstructCalorimeter()
   G4SolidStore::GetInstance()->Clean();
 
   G4double lambda = 0.0;  // G4double X0 = 0.0;
-  if (fIsUnitInLambda) {
-    if (fAbsorberMaterial == fIron) {
+  if (fIsUnitInLambda)
+  {
+    if (fAbsorberMaterial == fIron)
+    {
       lambda = 16.760 * cm;  // X0     = 1.7585*cm;
     }
-    else if (fAbsorberMaterial == fCopper) {
+    else if (fAbsorberMaterial == fCopper)
+    {
       lambda = 15.056 * cm;  // X0     = 1.4353*cm;
     }
-    else if (fAbsorberMaterial == fBrass) {
+    else if (fAbsorberMaterial == fBrass)
+    {
       lambda = 15.056 * cm;  // Lack of PDG data: I am assuming the same as Copper.  // X0=1.4353*cm
     }
-    else if (fAbsorberMaterial == fTungsten) {
+    else if (fAbsorberMaterial == fTungsten)
+    {
       lambda = 9.5855 * cm;  // X0     = 0.35*cm;
     }
-    else if (fAbsorberMaterial == fLead) {
+    else if (fAbsorberMaterial == fLead)
+    {
       lambda = 17.092 * cm;  // X0     = 0.56120*cm;
     }
-    else if (fAbsorberMaterial == fPbWO4) {
+    else if (fAbsorberMaterial == fPbWO4)
+    {
       lambda = 22.4 * cm;  // X0     = 0.89*cm;
     }
-    else if (fAbsorberMaterial == fUranium) {
+    else if (fAbsorberMaterial == fUranium)
+    {
       lambda = 10.501 * cm;  // X0     = 0.31662*cm;
     }
-    else if (fAbsorberMaterial == fGraphite) {
+    else if (fAbsorberMaterial == fGraphite)
+    {
       lambda = 38.82 * cm;  // X0     = 19.32*cm;
     }
-    else {
+    else
+    {
       std::cout << "ERROR: absorber material not recognized" << std::endl;
     }
   }
@@ -340,7 +351,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructCalorimeter()
 
   G4double absorberTotalLength = fAbsorberTotalLength;
   G4double calorimeterRadius = fCalorimeterRadius;
-  if (fIsUnitInLambda) {
+  if (fIsUnitInLambda)
+  {
     absorberTotalLength *= lambda;
     calorimeterRadius *= lambda;
   }
@@ -381,7 +393,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructCalorimeter()
   // subtracted because it is made of the same material
   // (the material of the "active" part is set to be the same as
   //  the aborber).
-  if (fIsCalHomogeneous) {
+  if (fIsCalHomogeneous)
+  {
     fActiveMaterial = fAbsorberMaterial;
     zAbsorber -= fActiveLayerSize;
   }
@@ -544,30 +557,36 @@ G4VPhysicalVolume* DetectorConstruction::ConstructCalorimeter()
 G4bool DetectorConstruction::AreParametersOK()
 {
   bool isOk = true;
-  if (!fAbsorberMaterial) {
+  if (!fAbsorberMaterial)
+  {
     isOk = false;
     G4cout << " DetectorConstruction::AreParametersOK() : UNDEFINED absorber material" << G4endl;
   }
-  if (!fActiveMaterial) {
+  if (!fActiveMaterial)
+  {
     isOk = false;
     G4cout << " DetectorConstruction::AreParametersOK() : UNDEFINED active material" << G4endl;
   }
-  if (fAbsorberTotalLength <= 0.0) {
+  if (fAbsorberTotalLength <= 0.0)
+  {
     isOk = false;
     G4cout << " DetectorConstruction::AreParametersOK() : fAbsorberTotalLength = "
            << fAbsorberTotalLength << G4endl;
   }
-  if (fCalorimeterRadius <= 0.0) {
+  if (fCalorimeterRadius <= 0.0)
+  {
     isOk = false;
     G4cout << " DetectorConstruction::AreParametersOK() : fCalorimeterRadius = "
            << fCalorimeterRadius << G4endl;
   }
-  if (fActiveLayerNumber <= 0) {
+  if (fActiveLayerNumber <= 0)
+  {
     isOk = false;
     G4cout << " DetectorConstruction::AreParametersOK() : fActiveLayerNumber = "
            << fActiveLayerNumber << G4endl;
   }
-  if (fActiveLayerSize <= 0.0) {
+  if (fActiveLayerSize <= 0.0)
+  {
     isOk = false;
     G4cout << " DetectorConstruction::AreParametersOK() : fActiveLayerSize = " << fActiveLayerSize
            << G4endl;
@@ -579,10 +598,12 @@ G4bool DetectorConstruction::AreParametersOK()
 
 void DetectorConstruction::SetMagField(const G4double fieldValue)
 {
-  if (fUniformMagField) {
+  if (fUniformMagField)
+  {
     delete fUniformMagField;
   }
-  if (std::abs(fieldValue) > 0.0) {
+  if (std::abs(fieldValue) > 0.0)
+  {
     // Apply a global uniform magnetic field along the Y axis.
     // Notice that only if the magnetic field is not zero, the Geant4
     // transportion in field gets activated.
@@ -596,31 +617,40 @@ void DetectorConstruction::SetMagField(const G4double fieldValue)
 
 void DetectorConstruction::SetAbsorberMaterial(const G4String name)
 {
-  if (name == "Fe" || name == "Iron" || name == "iron") {
+  if (name == "Fe" || name == "Iron" || name == "iron")
+  {
     fAbsorberMaterial = fIron;
   }
-  else if (name == "Cu" || name == "Copper" || name == "copper") {
+  else if (name == "Cu" || name == "Copper" || name == "copper")
+  {
     fAbsorberMaterial = fCopper;
   }
-  else if (name == "Brass" || name == "brass") {
+  else if (name == "Brass" || name == "brass")
+  {
     fAbsorberMaterial = fBrass;
   }
-  else if (name == "Pb" || name == "Lead" || name == "lead") {
+  else if (name == "Pb" || name == "Lead" || name == "lead")
+  {
     fAbsorberMaterial = fLead;
   }
-  else if (name == "PbWO4") {
+  else if (name == "PbWO4")
+  {
     fAbsorberMaterial = fPbWO4;
   }
-  else if (name == "W" || name == "Tungsten" || name == "tungsten") {
+  else if (name == "W" || name == "Tungsten" || name == "tungsten")
+  {
     fAbsorberMaterial = fTungsten;
   }
-  else if (name == "U" || name == "Uranium" || name == "uranium") {
+  else if (name == "U" || name == "Uranium" || name == "uranium")
+  {
     fAbsorberMaterial = fUranium;
   }
-  else if (name == "C" || name == "Graphite" || name == "graphite") {
+  else if (name == "C" || name == "Graphite" || name == "graphite")
+  {
     fAbsorberMaterial = fGraphite;
   }
-  else {
+  else
+  {
     G4cout << G4endl << G4endl << "WARNING: the name of the material has not been recognized!"
            << G4endl << "     ===> the default  * Iron *  will be used." << G4endl << G4endl;
     fAbsorberMaterial = fIron;
@@ -632,25 +662,32 @@ void DetectorConstruction::SetAbsorberMaterial(const G4String name)
 
 void DetectorConstruction::SetActiveMaterial(const G4String name)
 {
-  if (name == "Scintillator" || name == "scintillator") {
+  if (name == "Scintillator" || name == "scintillator")
+  {
     fActiveMaterial = fPolystyrene;
   }
-  else if (name == "LAr" || name == "LiquidArgon" || name == "liquidArgon") {
+  else if (name == "LAr" || name == "LiquidArgon" || name == "liquidArgon")
+  {
     fActiveMaterial = fLiquidArgon;
   }
-  else if (name == "PbWO4") {
+  else if (name == "PbWO4")
+  {
     fActiveMaterial = fPbWO4;
   }
-  else if (name == "Si" || name == "Silicon" || name == "silicon") {
+  else if (name == "Si" || name == "Silicon" || name == "silicon")
+  {
     fActiveMaterial = fSilicon;
   }
-  else if (name == "Quartz" || name == "quartz") {
+  else if (name == "Quartz" || name == "quartz")
+  {
     fActiveMaterial = fQuartz;
   }
-  else if (name == "C" || name == "Graphite" || name == "graphite") {
+  else if (name == "C" || name == "Graphite" || name == "graphite")
+  {
     fActiveMaterial = fGraphite;
   }
-  else {
+  else
+  {
     G4cout << G4endl << G4endl << "WARNING: the name of the material has not been recognized!"
            << G4endl << "     ===> the default  * Scintillator *  will be used." << G4endl
            << G4endl;
@@ -678,33 +715,41 @@ void DetectorConstruction::PrintParameters()
 {
   G4cout << G4endl << G4endl << " ------  DetectorConstruction::PrintParameters() ------ " << G4endl
          << " Absorber Material = ";
-  if (fAbsorberMaterial) {
+  if (fAbsorberMaterial)
+  {
     G4cout << fAbsorberMaterial->GetName();
   }
-  else {
+  else
+  {
     G4cout << " UNDEFINED ";
   }
   G4cout << G4endl << " Active Material   = ";
-  if (fActiveMaterial) {
+  if (fActiveMaterial)
+  {
     G4cout << fActiveMaterial->GetName();
   }
-  else {
+  else
+  {
     G4cout << " UNDEFINED ";
   }
   G4cout << G4endl << " Is the Calorimeter Homogeneous ? " << fIsCalHomogeneous;
   G4cout << G4endl << " Is the Unit in Lambda ? " << fIsUnitInLambda;
   G4cout << G4endl << " Absorber Total Length = ";
-  if (fIsUnitInLambda) {
+  if (fIsUnitInLambda)
+  {
     G4cout << fAbsorberTotalLength << "  lambdas";
   }
-  else {
+  else
+  {
     G4cout << fAbsorberTotalLength / m << " m";
   }
   G4cout << G4endl << " Calorimeter Radius = ";
-  if (fIsUnitInLambda) {
+  if (fIsUnitInLambda)
+  {
     G4cout << fCalorimeterRadius << "  lambdas";
   }
-  else {
+  else
+  {
     G4cout << fCalorimeterRadius / m << " m";
   }
   G4cout << G4endl << " Active Layer Number   = " << fActiveLayerNumber;
@@ -712,10 +757,12 @@ void DetectorConstruction::PrintParameters()
   G4cout << G4endl << " Is the Radius Unit in Lambda ? " << fIsRadiusUnitInLambda;
   G4cout << G4endl << " Radius Bin Size       = ";
   G4cout << G4endl << " Magnetic field [T]    = ";
-  if (fUniformMagField) {
+  if (fUniformMagField)
+  {
     G4cout << fUniformMagField->GetConstantFieldValue() / tesla;
   }
-  else {
+  else
+  {
     G4cout << "(0,0,0)";
   }
 

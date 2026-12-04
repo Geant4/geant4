@@ -68,9 +68,12 @@ void EventAction::BeginOfEventAction(const G4Event* evt)
   // New event
   G4int nEvt = evt->GetEventID();
 
-  if (!fSelectedEvents.empty()) {
-    for (auto const& n : fSelectedEvents) {
-      if (nEvt == n) {
+  if (!fSelectedEvents.empty())
+  {
+    for (auto const& n : fSelectedEvents)
+    {
+      if (nEvt == n)
+      {
         fUI->ApplyCommand("/random/saveThisEvent");
         fUI->ApplyCommand("/tracking/verbose 2");
         fDebugStarted = true;
@@ -80,7 +83,8 @@ void EventAction::BeginOfEventAction(const G4Event* evt)
   }
 
   // Initialize user actions
-  if (G4int(nEvt / fPrintModulo) * fPrintModulo == nEvt) {
+  if (G4int(nEvt / fPrintModulo) * fPrintModulo == nEvt)
+  {
     G4cout << "EventAction: Event #" << nEvt << " started" << G4endl;
   }
   HistoManager::GetPointer()->BeginOfEvent();
@@ -90,14 +94,16 @@ void EventAction::BeginOfEventAction(const G4Event* evt)
 
 void EventAction::EndOfEventAction(const G4Event* evt)
 {
-  if (fDebugStarted) {
+  if (fDebugStarted)
+  {
     fUI->ApplyCommand("/tracking/verbose 0");
     fDebugStarted = false;
     G4cout << "EventAction: Event #" << evt->GetEventID() << " ended" << G4endl;
   }
   HistoManager* man = HistoManager::GetPointer();
   man->EndOfEvent();
-  if (man->GetVerbose() > 1) {
+  if (man->GetVerbose() > 1)
+  {
     G4cout << "EventAction: Event #" << evt->GetEventID() << " ended" << G4endl;
   }
 }

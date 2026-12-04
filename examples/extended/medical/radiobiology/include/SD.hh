@@ -26,13 +26,15 @@
 /// \file SD.hh
 /// \brief Definition of the RadioBio::SD class
 
-#ifndef RadiobiologySD_h
-#define RadiobiologySD_h 1
+#ifndef RADIOBIOLOGYSD_H
+#define RADIOBIOLOGYSD_H
 
 #include "G4VSensitiveDetector.hh"
 
 #include "Hit.hh"
 
+#include <set>
+#include <tuple>
 #include <vector>
 
 class G4Step;
@@ -41,12 +43,7 @@ class G4HCofThisEvent;
 namespace RadioBio
 {
 
-/// RadioBio sensitive detector class
-///
-/// The hits are accounted in hits in ProcessHits() function which is called
-/// by Geant4 kernel at each step. A hit is created with each step with non zero
-/// energy deposit.
-
+/// Creates hits and dispatches them to enabled accumulables.
 class SD : public G4VSensitiveDetector
 {
   public:
@@ -60,8 +57,14 @@ class SD : public G4VSensitiveDetector
 
   private:
     RadioBioHitsCollection* fHitsCollection = nullptr;
+
+    // Track IDs are unique only within one event. This set is therefore
+    // cleared in Initialize() and prevents multiple counting of the same
+    // track in the same voxel after backscattering or re-entry.
+    // Key: (trackID, xIndex, yIndex, zIndex).
+    std::set<std::tuple<G4int, G4int, G4int, G4int>> fCountedVoxelEntries{};
 };
 
 }  // namespace RadioBio
 
-#endif  // RadiobiologySD
+#endif  // RADIOBIOLOGYSD_H

@@ -36,11 +36,6 @@
 
 #include <cmath>
 
-namespace
-{
-G4Mutex polyhedronMutex = G4MUTEX_INITIALIZER;
-}
-
 //////////////////////////////////////////////////////////////////////////
 //
 // Constructor
@@ -124,15 +119,14 @@ std::ostream& G4CSGSolid::StreamInfo(std::ostream& os) const
 
 G4Polyhedron* G4CSGSolid::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if (fpPolyhedron == nullptr || fRebuildPolyhedron
       || fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
            != fpPolyhedron->GetNumberOfRotationSteps())
   {
-    G4AutoLock l(&polyhedronMutex);
     delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
-    l.unlock();
   }
   return fpPolyhedron;
 }

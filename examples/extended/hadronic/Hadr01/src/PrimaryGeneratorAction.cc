@@ -66,7 +66,8 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  if (fHisto->DefaultBeamPosition()) {
+  if (fHisto->DefaultBeamPosition())
+  {
     static const G4double offset = 2 * CLHEP::mm;
     G4double zVertex = -(offset + 0.5 * fHisto->Length());
     fParticleGun->SetParticlePosition(G4ThreeVector(0., 0., zVertex));

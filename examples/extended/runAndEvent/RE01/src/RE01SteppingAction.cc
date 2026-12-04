@@ -59,7 +59,8 @@ void RE01SteppingAction::UserSteppingAction(const G4Step* theStep)
 
   // check if it is alive
   G4Track* theTrack = theStep->GetTrack();
-  if (theTrack->GetTrackStatus() != fAlive) {
+  if (theTrack->GetTrackStatus() != fAlive)
+  {
     return;
   }
 
@@ -74,17 +75,21 @@ void RE01SteppingAction::UserSteppingAction(const G4Step* theStep)
     (RE01RegionInformation*)(thePostLV->GetRegion()->GetUserInformation());
 
   // check if it is entering to the calorimeter volume
-  if (!(thePreRInfo->IsCalorimeter()) && (thePostRInfo->IsCalorimeter())) {
+  if (!(thePreRInfo->IsCalorimeter()) && (thePostRInfo->IsCalorimeter()))
+  {
     // if the track had already been suspended at the previous step, let it go.
     RE01TrackInformation* trackInfo =
       static_cast<RE01TrackInformation*>(theTrack->GetUserInformation());
-    if (trackInfo->GetSuspendedStepID() > -1) {
-      if (fpSteppingManager->GetverboseLevel() > 0) {
+    if (trackInfo->GetSuspendedStepID() > -1)
+    {
+      if (fpSteppingManager->GetverboseLevel() > 0)
+      {
         G4cout << "++++ This track had already been suspended at step #"
                << trackInfo->GetSuspendedStepID() << ". Tracking resumed." << G4endl;
       }
     }
-    else {
+    else
+    {
       trackInfo->SetSuspendedStepID(theTrack->GetCurrentStepNumber());
       theTrack->SetTrackStatus(fSuspend);
     }

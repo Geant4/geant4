@@ -34,7 +34,7 @@
  *   Iwan Kawrakow, PhD
  *   e-mail iwan@irs.phy.nrc.ca
  *   Ionizing Radiation Standards
- *   Institute for National Measurement Standards 
+ *   Institute for National Measurement Standards
  *   National Research Council of Canada Ottawa, ON, K1A 0R6 Canada
  *   Phone: +1-613-993 2197, ext.241; Fax: +1-613-952 9865
  *

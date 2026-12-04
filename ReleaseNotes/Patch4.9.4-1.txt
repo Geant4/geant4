@@ -8,7 +8,7 @@ List of fixes included in this public patch since the public release 9.4:
 
   o Configuration:
     -------------
-    + Configure script: 
+    + Configure script:
       o Fixed restoring of default settings for XercesC.
         Corrected duplication of text in setup dump.
         Addressing problem reports #1159 and #1160.
@@ -85,7 +85,7 @@ List of fixes included in this public patch since the public release 9.4:
       o G4GoudsmitSaundersonMscModel, G4UrbanMscModel90, G4UrbanMscModel92,
         G4UrbanMscModel93: use recommended method Value() to access transport
         cross section instead of obsolete GetValue().
-      o G4IonCoulombScatteringModel, G4GoudsmitSaundersonMscModel, 
+      o G4IonCoulombScatteringModel, G4GoudsmitSaundersonMscModel,
         G4GoudsmitSaundersonTable: fixed Coverity warnings for data
         initialisation.
       o G4PEEffectFluoModel: fixed K-shell selection (was off by mistake).
@@ -168,7 +168,7 @@ List of fixes included in this public patch since the public release 9.4:
       o Added protection for unitialised mean&error in
         RMC01AnalysisManager::ComputeMeanEdepAndError().
     + extended/electromagnetic/TestEm5, TestEm7, TestEm11, TestEm12:
-      o Minor cleanup of SS physics constructor. 
+      o Minor cleanup of SS physics constructor.
     + extended/electromagnetic/TestEm9:
       o Added extra run with 20 GeV mu- into input macro TestEm9.in.
     + extended/eventgenerator/particleGun:
@@ -200,7 +200,7 @@ List of fixes included in this public patch since the public release 9.4:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of relese 9.4.
   o  Technical notes distributed for release 9.4 are also applicable and

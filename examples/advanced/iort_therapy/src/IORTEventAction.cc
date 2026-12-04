@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -38,37 +38,33 @@
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "G4SystemOfUnits.hh"
-#include "G4Event.hh"
-#include "G4EventManager.hh"
-#include "G4SDManager.hh"
-#include "G4VVisManager.hh"
-
 #include "IORTEventAction.hh"
+
 #include "IORTDetectorConstruction.hh"
 #include "IORTEventActionMessenger.hh"
 
-IORTEventAction::IORTEventAction() :
-  drawFlag("all" ),printModulo(1000), pointerEventMessenger(0)
-{ 
+#include "G4Event.hh"
+#include "G4EventManager.hh"
+#include "G4SDManager.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4VVisManager.hh"
+
+IORTEventAction::IORTEventAction() : drawFlag("all"), printModulo(1000), pointerEventMessenger(0)
+{
   pointerEventMessenger = new IORTEventActionMessenger(this);
 }
 
 IORTEventAction::~IORTEventAction()
 {
- delete pointerEventMessenger;
+  delete pointerEventMessenger;
 }
 
 void IORTEventAction::BeginOfEventAction(const G4Event* evt)
-{ 
+{
   G4int evtNb = evt->GetEventID();
-  
-  //printing survey
-  if (evtNb%printModulo == 0)
-     G4cout << "\n---> Begin of Event: " << evtNb << G4endl;
- 
+
+  // printing survey
+  if (evtNb % printModulo == 0) G4cout << "\n---> Begin of Event: " << evtNb << G4endl;
 }
 
-void IORTEventAction::EndOfEventAction(const G4Event*)
-{}
-
+void IORTEventAction::EndOfEventAction(const G4Event*) {}

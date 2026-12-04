@@ -58,7 +58,8 @@ Barycenter::Barycenter()
     fCenterPhosphateZ(0),
     fpNext(0)
 {
-  for (int i = 0; i < 33; ++i) {
+  for (int i = 0; i < 33; ++i)
+  {
     fDistanceTab[i] = 0.;  // initialization
   }
 }
@@ -75,7 +76,8 @@ Barycenter::Barycenter(int bNum, double x, double y, double z, double Bx, double
   fCenterX = x;
   fCenterY = y;
   fCenterZ = z;
-  for (int i = 0; i < 33; ++i) {
+  for (int i = 0; i < 33; ++i)
+  {
     fDistanceTab[i] = 0.;  // initialization
   }
   fCenterBaseX = Bx;  //!< "X coordinate" of this Base Barycenter

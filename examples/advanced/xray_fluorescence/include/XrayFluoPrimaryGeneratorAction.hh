@@ -33,14 +33,14 @@
 //
 // -------------------------------------------------------------------
 
+#ifndef XRAYFLUOPRIMARYGENERATORACTION_H
+#define XRAYFLUOPRIMARYGENERATORACTION_H
 
-#ifndef XrayFluoPrimaryGeneratorAction_h
-#define XrayFluoPrimaryGeneratorAction_h 1
-
-#include "G4VUserPrimaryGeneratorAction.hh"
-#include "globals.hh"
 #include "G4DataVector.hh"
 #include "G4ThreeVector.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
+#include "globals.hh"
+
 #include <vector>
 
 class G4ParticleGun;
@@ -54,70 +54,63 @@ class XrayFluoRunAction;
 class XrayFluoPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
   public:
+    XrayFluoPrimaryGeneratorAction(const XrayFluoDetectorConstruction*);
 
-    XrayFluoPrimaryGeneratorAction(const XrayFluoDetectorConstruction*); 
-   
-   ~XrayFluoPrimaryGeneratorAction();
+    ~XrayFluoPrimaryGeneratorAction();
 
   public:
-  void GeneratePrimaries(G4Event*);
+    void GeneratePrimaries(G4Event*);
 
-  //method to set a random impact point on the sample
-  void SetRndmFlag(G4String val) { rndmFlag = val;}
+    // method to set a random impact point on the sample
+    void SetRndmFlag(G4String val) { rndmFlag = val; }
 
-  //method to choose a circular non-point source
-  void SetRndmVert (G4String val) { beam = val;}
+    // method to choose a circular non-point source
+    void SetRndmVert(G4String val) { beam = val; }
 
-  //set the flag for shooting particles according to certain spectra 
-  void SetSpectrum (G4String val) { spectrum= val  ;}
+    // set the flag for shooting particles according to certain spectra
+    void SetSpectrum(G4String val) { spectrum = val; }
 
- //set the flag for shooting particles from an isotropic source
-  void SetIsoVert  (G4String val) { isoVert = val  ;}
+    // set the flag for shooting particles from an isotropic source
+    void SetIsoVert(G4String val) { isoVert = val; }
 
-  //load data created in previous runs 
-  void ActivatePhaseSpace(G4String);
+    // load data created in previous runs
+    void ActivatePhaseSpace(G4String);
 
-  //load Raileigh scattered photon from previously loaded data
-  void SetRayleighFlag (G4bool);
+    // load Raileigh scattered photon from previously loaded data
+    void SetRayleighFlag(G4bool);
 
+  private:
+    // pointer a to G4 service class
+    G4ParticleGun* particleGun;
 
-private:
-//pointer a to G4 service class
-  G4ParticleGun*                particleGun;	  
+    // pointer to the geometry
+    const XrayFluoDetectorConstruction* XrayFluoDetector;
 
-  //pointer to the geometry
-  const XrayFluoDetectorConstruction*    XrayFluoDetector;  
-  
-  //pointer to the run manager (master)
-  const XrayFluoRunAction* runAction;
+    // pointer to the run manager (master)
+    const XrayFluoRunAction* runAction;
 
-  //messenger of this class
-  XrayFluoPrimaryGeneratorMessenger* gunMessenger; 
-  
-  //flag for a random impact point 
-  G4String                      rndmFlag;   
-  
-  //flag for a circular non-point source
-  G4String                      beam;
+    // messenger of this class
+    XrayFluoPrimaryGeneratorMessenger* gunMessenger;
 
- //flag  for shooting particles according to certain spectra 
-  G4String                      spectrum;
+    // flag for a random impact point
+    G4String rndmFlag;
 
- //flag  for shooting particles from an isotropic source
-  G4String                      isoVert;
+    // flag for a circular non-point source
+    G4String beam;
 
-  //flag for the use of phase-space created with a previous run
-  G4bool phaseSpaceGunFlag;
+    // flag  for shooting particles according to certain spectra
+    G4String spectrum;
 
-  // the flag to load  particle coming from Rayleigh scattering
-  G4bool rayleighFlag; 
+    // flag  for shooting particles from an isotropic source
+    G4String isoVert;
 
-  G4ThreeVector detectorPosition;
+    // flag for the use of phase-space created with a previous run
+    G4bool phaseSpaceGunFlag;
 
+    // the flag to load  particle coming from Rayleigh scattering
+    G4bool rayleighFlag;
 
-
+    G4ThreeVector detectorPosition;
 };
 
 #endif
-
-

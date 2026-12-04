@@ -29,8 +29,8 @@
 #ifndef ChemOxygenWaterBuilder_hh
 #  define ChemOxygenWaterBuilder_hh 1
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+#  include "G4ChemTimeStepModel.hh"
 #  include "G4VUserChemistryList.hh"
-#include "G4ChemTimeStepModel.hh"
 
 class G4DNAMolecularReactionTable;
 class G4DNAMolecularReactionData;

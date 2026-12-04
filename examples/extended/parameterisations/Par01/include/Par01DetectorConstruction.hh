@@ -26,8 +26,8 @@
 /// \file Par01DetectorConstruction.hh
 /// \brief Definition of the Par01DetectorConstruction class
 
-#ifndef Par01DetectorConstruction_h
-#define Par01DetectorConstruction_h 1
+#ifndef PAR01DETECTORCONSTRUCTION_H
+#define PAR01DETECTORCONSTRUCTION_H
 
 #include "G4LogicalVolume.hh"
 #include "G4VUserDetectorConstruction.hh"

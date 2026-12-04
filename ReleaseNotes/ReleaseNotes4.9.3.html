@@ -136,7 +136,7 @@ recompilation) and a recompilation of user applications is required.
     process is simulated... A fatal exception will be thrown if any particle
     type mandatory for the simulation is missing.<BR>
     It is possible to skip this check, by making use of the method
-    <TT>DisableCheckParticleList()</TT> from <TT>G4VUserPhysicsList</TT>.</LI> 
+    <TT>DisableCheckParticleList()</TT> from <TT>G4VUserPhysicsList</TT>.</LI>
 </UL>
 
 <P> </P>
@@ -307,25 +307,25 @@ Please see the corresponding details in
     in <TT>G4NeutronInelasticCrossSections</TT> and
     <TT>G4ProtonInelasticCrossSections</TT> has been extended to <TT>100 TeV,</TT>
     by assuming a constant cross-section at very high energies.</LI>
-<LI>Glauber-Gribov cross-sections for ion-ion collisions are now available in 
+<LI>Glauber-Gribov cross-sections for ion-ion collisions are now available in
     the class <TT>G4GGNuclNuclCrossSection</TT>,
     spanning from <TT>0.1 MeV</TT> to <TT>100 TeV</TT>.</LI>
-<LI>The nucleon-nucleon and pion-nucleon partial cross-sections used in the 
+<LI>The nucleon-nucleon and pion-nucleon partial cross-sections used in the
     Bertini cascade were reviewed and the incorrect cross-sections found below
     <TT>1 GeV</TT> were fixed. This results in slightly improved agreement
     with data below <TT>1 GeV</TT>.</LI>
-<LI>The CHIPS model has been extended with hadronic interactions covering all energies for all hadronic particles; in addition    hadron- and 
-    lepton-nuclear reactions  are extended to high energies (~TeV). 
+<LI>The CHIPS model has been extended with hadronic interactions covering all energies for all hadronic particles; in addition    hadron- and
+    lepton-nuclear reactions  are extended to high energies (~TeV).
     It can be used by choosing the new <TT>CHIPS</TT> physics-list.
     CHIPS ion-ion elastic scattering model is also now available.</LI>
-<LI>An option was added to allow models for elastic scattering  to be treated in a similar way to inelastic models. Models can now be assigned to the 
-    process class <TT>G4WHadronElasticProcess</TT>.</LI>    
+<LI>An option was added to allow models for elastic scattering  to be treated in a similar way to inelastic models. Models can now be assigned to the
+    process class <TT>G4WHadronElasticProcess</TT>.</LI>
 <LI><TT>G4NeutronRadCapture</TT> is a simplified new model which produces a
     single photon after neutron capture. 4-momentum is conserved in the
-    reaction.</LI>    
+    reaction.</LI>
 <LI>Improved probabilities and channels in the <TT>G4GEM</TT> model bring it
     into closer agreement with data.</LI>
-<LI>Unit conversion errors were corrected in fission and Fermi break-up models.</LI>   
+<LI>Unit conversion errors were corrected in fission and Fermi break-up models.</LI>
 </UL>
 
 <B>Optical physics</B>
@@ -344,7 +344,7 @@ Please see the corresponding details in
 <LI>New default builder for optical photon physics has been added:
     <TT>G4OpticalPhysics</TT> together with its messenger,
     <TT>G4OpticalPhysicsMessenger</TT>.</LI>
-<LI>All lists based on <TT>FTF</TT> and <TT>CHIPS</TT> modelling 
+<LI>All lists based on <TT>FTF</TT> and <TT>CHIPS</TT> modelling
     use the improved versions of <TT>FTF</TT> and <TT>CHIPS</TT>.</LI>
 <LI>Newly added physics lists:
     <UL>
@@ -400,7 +400,7 @@ Please see the corresponding details in
     <A HREF="http://geant4.kek.jp/gMocren/">gMocren web site</A>.</LI>
 <LI><TT>G4UIExecutive</TT>: a new utility class for automatic instantiation of
     a user session selected according to defined environment variables
-    <TT>G4UI_USE_*</TT>.</LI> 
+    <TT>G4UI_USE_*</TT>.</LI>
 <LI><B>Qt</B>: Continued improvements to this new driver. The <TT>Qt</TT>
     visualization driver and the associated <TT>Qt</TT> User Interface now work
     well on almost all platforms and with both Qt3 and Qt4 (but still considered
@@ -461,12 +461,12 @@ Please see the corresponding details in
     <TT>G4FermiBreakup</TT>, etc.) produce better agreement with IAEA benchmark
     data below <TT>200 MeV</TT>.</LI>
 <LI>Bug-fixes in <TT>G4GEM</TT> evaporation code remove odd-even <TT>A</TT>
-    (in fragment mass) discrepancies with triple differential benchmark data.</LI>   
+    (in fragment mass) discrepancies with triple differential benchmark data.</LI>
 <LI>Bertini cascade now generates 10% less memory churn (creation and deletion
     of objects) and is about 6% faster as a result.</LI>
-<LI>Improved low energy partial cross-sections in Bertini cascade give slightly 
-    better agreement with low energy benchmark data (<TT>< 1 GeV</TT>).</LI> 
-<LI>Improvements in INCL/ABLA code allow <TT>QGSP_INCL_ABLA</TT> physics list to 
+<LI>Improved low energy partial cross-sections in Bertini cascade give slightly
+    better agreement with low energy benchmark data (<TT>< 1 GeV</TT>).</LI>
+<LI>Improvements in INCL/ABLA code allow <TT>QGSP_INCL_ABLA</TT> physics list to
     run much longer (several thousand events) without crashing.</LI>
 <LI>Improvements in the <TT>FTF</TT> high energy model, allow the model to be
     used successfully down to <TT>3-5 GeV</TT> incident particle energy.</LI>
@@ -505,7 +505,7 @@ Please see the corresponding details in
     </UL></LI>
 </UL>
 For a complete list of outstanding run-time problems and to submit any
-problem you may find while running this version of Geant4, please refer 
+problem you may find while running this version of Geant4, please refer
 to the
 <A TARGET="ext" HREF="http://cern.ch/geant4/problemreport">Geant4 Problem
 Reporting System</A>.
@@ -531,9 +531,9 @@ We do not believe that any of these lead to incorrect run-time behaviour.
 
 The following message may be written to standard output at the end of a program:
 <PRE>
-    G4Transportation: Statistics for looping particles 
-       Sum of energy of loopers killed: 
-       Max energy of loopers killed: 
+    G4Transportation: Statistics for looping particles
+       Sum of energy of loopers killed:
+       Max energy of loopers killed:
 </PRE>
 It provides the total energy (in <TT>MeV</TT>) of tracks  killed due to
 excessive number of steps ('looping') during the simulation, and the maximum
@@ -595,7 +595,7 @@ please refer to the corresponding History files provided in most packages):
           explicitely by the user, if necessary.</LI>
       <LI>Added force build of <TT>zlib</TT> when WIN32 GL or Inventor vis drivers
           are built.</LI>
-      </UL></LI> 
+      </UL></LI>
   <LI>Added <TT>G4OPTDEBUG</TT> option for hybrid optimized-debug build also to
       <TT>Darwin-g++</TT> and <TT>WIN32-g++</TT> configurations.</LI>
   <LI>Corrected inclusion of -lz for zlib in architecture.gmk; corrected also
@@ -823,7 +823,7 @@ please refer to the corresponding History files provided in most packages):
         <LI>Added warning in obsolete multiple-scattering classes
             <TT>G4MultipleScattering, G4UrbanMscModel, G4UrbanMscModel2,
             G4MscModel71</TT>.</LI>
-        <LI><TT>G4hMultipleScattering</TT>: removed unused obsolete methods.</LI>   
+        <LI><TT>G4hMultipleScattering</TT>: removed unused obsolete methods.</LI>
         <LI><TT>G4eCoulombScatteringModel</TT>: added relativistic factor to
             Rutherford cross section; added cut per recoil using proton production
             threshold (<TT>1 mm</TT> cut in range corresponding to <TT>100 KeV</TT>);
@@ -846,7 +846,7 @@ please refer to the corresponding History files provided in most packages):
         <LI>Insure definition of pointers to the current <TT>G4Element</TT> and
             <TT>G4MaterialCutsCouple</TT> objects both at initialisation and at
             run time.</LI>
-        </UL></LI> 
+        </UL></LI>
     <LI><TT>G4VMscModel</TT>:
         <UL>
         <LI>Added generic methods used by all multiple-scattering models
@@ -1347,7 +1347,7 @@ please refer to the corresponding History files provided in most packages):
         <LI>Introduction of new classes <TT>G4GEMCoulombBarrier,
             G4AlphaGEMCoulombBarrier, G4DeuteronGEMCoulombBarrier,
             G4He3GEMCoulombBarrier, G4ProtonGEMCoulombBarrier,
-            G4TritonGEMCoulombBarrier</TT> and corresponding 
+            G4TritonGEMCoulombBarrier</TT> and corresponding
             changes in other classes of the sub-package.</LI>
         </UL></LI>
     <LI>Added a <TT>G4NeutronRadCapture</TT> model, a simple 1-gamma emission
@@ -1361,7 +1361,7 @@ please refer to the corresponding History files provided in most packages):
     <LI><TT>G4FermiFragmentsPool</TT>: fixed units (<TT>keV -> MeV</TT>),
         removed wrong levels, added new levels according to Broohaven data
         (see <A href="http://www.nndc.bnl.gov/chart">chart of nuclides</A>).</LI>
-    <LI>Fixed <TT>G4ExitationHandler</TT> for the case when Fermi-BreakUp 
+    <LI>Fixed <TT>G4ExitationHandler</TT> for the case when Fermi-BreakUp
         and multi-fragmentation model are activated.</LI>
     <LI>Improved implementation of Gamma function computation in configuration
         weight inside <TT>G4FermiConfiguration</TT>.</LI>
@@ -1702,7 +1702,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>StepFunction <TT>(0.1, 0.02*mm)</TT> for ions inside <TT>Opt2</TT>.</LI>
     <LI><TT>G4EmStandardPhysics_option3, G4EmLivermorePhysics,
         G4EmPenelopePhysics, G4EmLivermorePolarizedPhysics</TT>:
-        added <TT>G4NuclearStopping</TT> process for 
+        added <TT>G4NuclearStopping</TT> process for
         GenericIon, He3, alpha particles. Set <TT>finalRange=10um</TT>
         for ions.</LI>
     </UL></LI>
@@ -1933,7 +1933,7 @@ please refer to the corresponding History files provided in most packages):
         </UL></LI>
     <LI>hadrontherapy
         <UL>
-        <LI>Reviewed physics implementation. Now Hadrontherapy can be launched 
+        <LI>Reviewed physics implementation. Now Hadrontherapy can be launched
             with physics-lists, packages and built-in physic models.
             All models can be activated via macro command.</LI>
         <LI>Implemented new low-energy models Livermore and Penelope.</LI>

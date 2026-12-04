@@ -283,4 +283,3 @@ install(DIRECTORY
   DESTINATION ${GEANT4_CMAKE_DIR}
   COMPONENT Development
   )
-

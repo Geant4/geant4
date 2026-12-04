@@ -54,10 +54,12 @@ PulseAction::PulseAction(const G4String& pulse, G4bool useHisto)
 {
   fpPulseInfo = std::make_unique<PulseInfo>(0);
   fpMessenger = std::make_unique<PulseActionMessenger>(this);
-  if (fUseHistoInput) {
+  if (fUseHistoInput)
+  {
     InitializeForHistoInput();
   }
-  else {
+  else
+  {
     Initialize();
   }
 }
@@ -85,24 +87,30 @@ PulseAction::~PulseAction() = default;
 
 void PulseAction::PreUserTrackingAction(const G4Track* pTrack)
 {
-  if (!fActivePulse || fFileName == "") {
+  if (!fActivePulse || fFileName == "")
+  {
     return;
   }
-  if (fActivePulse && fFileName == "") {
+  if (fActivePulse && fFileName == "")
+  {
     return;
   }
-  if (fFileName != "" && !fActivePulse) {
+  if (fFileName != "" && !fActivePulse)
+  {
     return;
   }
 
-  if (pTrack->GetParentID() == 0) {
+  if (pTrack->GetParentID() == 0)
+  {
     fDelayedTime = RandomizeInPulse();
     fpPulseInfo = std::make_unique<PulseInfo>(fDelayedTime);
-    if (fVerbose > 1) {
+    if (fVerbose > 1)
+    {
       G4cout << "Particle comes at : " << G4BestUnit(fpPulseInfo->GetDelayedTime(), "Time")
              << G4endl;
     }
-    if (fLonggestDelayedTime < fDelayedTime) {
+    if (fLonggestDelayedTime < fDelayedTime)
+    {
       fLonggestDelayedTime = fDelayedTime;
     }
   }
@@ -121,7 +129,8 @@ G4double PulseAction::Interpolate(const std::array<G4double, 5>& data)
   G4double xs2 = data[4];
   G4double value = 0.;
 
-  if ((e2 - e1) != 0) {
+  if ((e2 - e1) != 0)
+  {
     G4double d1 = xs1;
     G4double d2 = xs2;
     value = (d1 + (d2 - d1) * (e - e1) / (e2 - e1));
@@ -133,7 +142,8 @@ G4double PulseAction::Interpolate(const std::array<G4double, 5>& data)
 
 void PulseAction::Initialize()
 {
-  if (fFileName.empty()) {
+  if (fFileName.empty())
+  {
     return;
   }
 
@@ -143,20 +153,24 @@ void PulseAction::Initialize()
   G4MUTEXLOCK(&gUHDRMutex);  // Le Tuan Anh: for autolock in MT mode
 
   std::ifstream inputFile(fFileName);
-  if (!inputFile) {
+  if (!inputFile)
+  {
     G4ExceptionDescription exception;
     exception << "pulse Shape file not found. Please, provide : " << fFileName;
     G4Exception("PulseAction::Initialize()", "PulseAction01", FatalException, exception);
   }
 
   G4double time, pulseAmplitude;
-  while (inputFile >> time) {
+  while (inputFile >> time)
+  {
     time *= CLHEP::us;  // Conversion en unités
 
-    if (!(inputFile >> pulseAmplitude)) {
+    if (!(inputFile >> pulseAmplitude))
+    {
       break;
     }
-    if (time != fPulseVector.back()) {
+    if (time != fPulseVector.back())
+    {
       fPulseVector.push_back(time);
     }
     fPulseData[time] = pulseAmplitude;
@@ -171,7 +185,8 @@ void PulseAction::InitializeForHistoInput()
   // L.T. Anh: read histogram for Randomizing pulse using CLHEP::RandGeneral
   std::ostringstream FileName;
   FileName << fFileName;
-  if (fFileName == "") {
+  if (fFileName == "")
+  {
     return;
   }
   fPulseVector.clear();
@@ -179,7 +194,8 @@ void PulseAction::InitializeForHistoInput()
   G4double Tmin = 0, Tmax = 0, pdata;
   G4MUTEXLOCK(&gUHDRMutex);
   std::ifstream input(FileName.str().c_str());
-  if (!input.is_open()) {
+  if (!input.is_open())
+  {
     G4ExceptionDescription exception;
     exception << "pulse Shape file " << fFileName
               << " not found. Please, provide correct file name!!!";
@@ -188,33 +204,39 @@ void PulseAction::InitializeForHistoInput()
   }
 
   G4String aline;
-  while (std::getline(input, aline)) {
+  while (std::getline(input, aline))
+  {
     if (aline.empty()) continue;
     std::istringstream issLine(aline);
     G4String firstWord;
     issLine >> firstWord;
     if (firstWord == "#") continue;
-    if (firstWord == "nbins") {
+    if (firstWord == "nbins")
+    {
       issLine >> nbins;
     }
-    else if (firstWord == "Tmin") {
+    else if (firstWord == "Tmin")
+    {
       G4String units = "";
       issLine >> Tmin >> units;
       fTmin = Tmin * G4UIcommand::ValueOf(units);
     }
-    else if (firstWord == "Tmax") {
+    else if (firstWord == "Tmax")
+    {
       G4String units = "";
       issLine >> Tmax >> units;
       fTmax = Tmax * G4UIcommand::ValueOf(units);
     }
-    else {
+    else
+    {
       pdata = std::stod(firstWord);
       fPulseVector.push_back(pdata);
     }
   }
   input.close();
   G4MUTEXUNLOCK(&gUHDRMutex);
-  if (nbins != (G4int)fPulseVector.size() || nbins == 0) {
+  if (nbins != (G4int)fPulseVector.size() || nbins == 0)
+  {
     G4ExceptionDescription exception;
     exception << "Nbins =  " << nbins;
     if (nbins != 0) exception << " not equal to data-size = " << fPulseVector.size();
@@ -228,13 +250,15 @@ void PulseAction::InitializeForHistoInput()
 
 G4double PulseAction::RandomizeInPulse()
 {
-  if (fUseHistoInput) {
+  if (fUseHistoInput)
+  {
     // L.T. Anh: Randomizing pulse using CLHEP::RandGeneral
     G4double r = fRandGeneral->shoot();
     G4double tp = (fTmax - fTmin) * r + fTmin;
     return tp;
   }
-  else {
+  else
+  {
     const G4double minTime = 0.;
     const G4double maxTime = fPulseLarger;  // us
 
@@ -242,16 +266,19 @@ G4double PulseAction::RandomizeInPulse()
     G4int nSteps = 50;
     G4double value(minTime);
 
-    for (G4int i = 0; i < nSteps; i++) {
+    for (G4int i = 0; i < nSteps; i++)
+    {
       G4double PulseNumber = PulseSpectrum(value);
-      if (PulseNumber >= MaximumPulse) {
+      if (PulseNumber >= MaximumPulse)
+      {
         MaximumPulse = PulseNumber;
       }
       value += maxTime / nSteps;
     }
 
     G4double selectedPulse;
-    do {
+    do
+    {
       selectedPulse = G4UniformRand() * (maxTime - minTime);
     } while (G4UniformRand() * MaximumPulse > PulseSpectrum(selectedPulse));
 
@@ -272,7 +299,8 @@ double PulseAction::PulseSpectrum(G4double time)
   xs1 = fPulseData[valueT1];
   xs2 = fPulseData[valueT2];
   auto xsProduct = xs1 * xs2;
-  if (xsProduct != 0.) {
+  if (xsProduct != 0.)
+  {
     std::array<G4double, 5> a = {valueT1, valueT2, time, xs1, xs2};
     pulse = Interpolate(a);
   }

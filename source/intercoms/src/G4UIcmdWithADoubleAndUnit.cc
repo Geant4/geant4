@@ -34,6 +34,7 @@
 #include "G4UIcommandStatus.hh"
 #include "G4UnitsTable.hh"
 
+#include <iomanip>
 #include <sstream>
 #include <vector>
 
@@ -74,7 +75,10 @@ G4int G4UIcmdWithADoubleAndUnit::DoIt(const G4String& parameterList)
     G4double value_default = ValueOf(default_unit);
     G4double value = ConvertToDouble(token_vector[0]) * value_given / value_default;
     // reconstruct parameter list
-    converted_parameter += ConvertToString(value);
+    // Preserve precision when reconstructing input, independently of UI formatting.
+    std::ostringstream os;
+    os << std::setprecision(17) << value;
+    converted_parameter += os.str();
     converted_parameter += " ";
     converted_parameter += default_unit;
     for (std::size_t i = 2; i < token_vector.size(); ++i)

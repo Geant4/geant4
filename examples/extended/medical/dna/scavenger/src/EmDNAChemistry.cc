@@ -57,9 +57,8 @@
 #include "G4ProcessTable.hh"
 /****/
 // factory
+#include "G4ChemDissociationChannels_option1.hh"
 #include "G4PhysicsConstructorFactory.hh"
-#include "G4ChemDissociationChannels_option1.hh"
-#include "G4ChemDissociationChannels_option1.hh"
 namespace scavenger
 {
 
@@ -82,7 +81,8 @@ EmDNAChemistry::EmDNAChemistry()
 
 void EmDNAChemistry::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpReactionTableNameCmd.get()) {
+  if (command == fpReactionTableNameCmd.get())
+  {
     fReactionTableName = newValue;
   }
 }
@@ -127,7 +127,6 @@ void EmDNAChemistry::ConstructMolecule()
                                                    G4NO3,
                                                    -1,  // charge
                                                    0 * (m2 / s));
-
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -391,8 +390,10 @@ void EmDNAChemistry::ConstructReactionTable(G4DNAMolecularReactionTable* theReac
   auto ListRate = parser.GetListRate();
 
   const G4int Ntype = 5;
-  for (size_t i = 0; i < Ntype; i++) {
-    for (size_t j = 0; j < ListReactant1[i].size(); j++) {
+  for (size_t i = 0; i < Ntype; i++)
+  {
+    for (size_t j = 0; j < ListReactant1[i].size(); j++)
+    {
       G4MolecularConfiguration* Reactant1 =
         G4MoleculeTable::Instance()->GetConfiguration(ListReactant1[i][j]);
       G4MolecularConfiguration* Reactant2 =
@@ -400,13 +401,15 @@ void EmDNAChemistry::ConstructReactionTable(G4DNAMolecularReactionTable* theReac
 
       auto pReactionData = new G4DNAMolecularReactionData(ListRate[i][j], Reactant1, Reactant2);
 
-      for (size_t k = 0; k < ListProduct[i][j].size(); k++) {
+      for (size_t k = 0; k < ListProduct[i][j].size(); k++)
+      {
         G4MolecularConfiguration* Product =
           G4MoleculeTable::Instance()->GetConfiguration(ListProduct[i][j][k]);
         pReactionData->AddProduct(Product);
       }
       // Reaction type II and IV
-      if (i == 1 || i == 3) {
+      if (i == 1 || i == 3)
+      {
         pReactionData->SetReactionType(1);
       }
 
@@ -422,26 +425,31 @@ void EmDNAChemistry::ConstructProcess()
   auto ph = G4PhysicsListHelper::GetPhysicsListHelper();
   G4VProcess* process =
     G4ProcessTable::GetProcessTable()->FindProcess("e-_G4DNAVibExcitation", "e-");
-  if (process) {
+  if (process)
+  {
     auto vibExcitation = (G4DNAVibExcitation*)process;
     G4VEmModel* model = vibExcitation->EmModel();
     auto sancheExcitationMod = dynamic_cast<G4DNASancheExcitationModel*>(model);
-    if (sancheExcitationMod) {
+    if (sancheExcitationMod)
+    {
       sancheExcitationMod->ExtendLowEnergyLimit(0.025 * eV);
     }
   }
   process = G4ProcessTable::GetProcessTable()->FindProcess("e-_G4DNAElectronSolvation", "e-");
 
-  if (process == nullptr) {
+  if (process == nullptr)
+  {
     ph->RegisterProcess(new G4DNAElectronSolvation("e-_G4DNAElectronSolvation"),
                         G4Electron::Definition());
   }
   auto* theMoleculeTable = G4MoleculeTable::Instance();
   G4MoleculeDefinitionIterator iterator = theMoleculeTable->GetDefintionIterator();
   iterator.reset();
-  while (iterator()) {
+  while (iterator())
+  {
     G4MoleculeDefinition* moleculeDef = iterator.value();
-    if (moleculeDef == G4H2O::Definition()) {
+    if (moleculeDef == G4H2O::Definition())
+    {
       moleculeDef->GetProcessManager()->AddRestProcess(new G4DNAElectronHoleRecombination(), 2);
 
       auto dissociationProcess = new G4DNAMolecularDissociation("H2O_DNAMolecularDecay");

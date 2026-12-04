@@ -33,6 +33,7 @@
 #include "G4Run.hh"
 #include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4Threading.hh"
 #include "G4UnitsTable.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -43,10 +44,11 @@ RunAction::RunAction()
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
   analysisManager->SetDefaultFileType("root");
   analysisManager->SetVerboseLevel(1);
-// Only merge in MT mode to avoid warning when running in Sequential mode
-#ifdef G4MULTITHREADED
-  analysisManager->SetNtupleMerging(true);
-#endif
+  // Only merge when the application actually uses a multithreaded run manager.
+  if (G4Threading::IsMultithreadedApplication())
+  {
+    analysisManager->SetNtupleMerging(true);
+  }
 
   // Create directories
   analysisManager->SetHistoDirectoryName("histo");
@@ -89,7 +91,10 @@ RunAction::RunAction()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-RunAction::~RunAction() = default;
+RunAction::~RunAction()
+{
+  delete fMessenger;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -109,17 +114,20 @@ void RunAction::PrintStatistic()
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
   G4cout << "\n ----> print histograms statistic \n" << G4endl;
-  for (G4int i = 0; i < analysisManager->GetNofH1s(); ++i) {
+  for (G4int i = 0; i < analysisManager->GetNofH1s(); ++i)
+  {
     auto h1 = analysisManager->GetH1(i);
     // skip if histogram was deleted
     if (h1 == nullptr) continue;
 
     G4String name = analysisManager->GetH1Name(i);
     G4String unitCategory;
-    if (name[0U] == 'E') {
+    if (name[0U] == 'E')
+    {
       unitCategory = "Energy";
     }
-    if (name[0U] == 'L') {
+    if (name[0U] == 'L')
+    {
       unitCategory = "Length";
     }
     // we use an explicit unsigned int type for operator [] argument

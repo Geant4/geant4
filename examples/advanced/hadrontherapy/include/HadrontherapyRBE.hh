@@ -26,14 +26,15 @@
 // HadrontherapyRBE.hh;
 //
 
-#ifndef HadrontherapyRBE_H
-#define HadrontherapyRBE_H 1
+#ifndef HADRONTHERAPYRBE_H
+#define HADRONTHERAPYRBE_H
 
-#include "globals.hh"
-#include <vector>
-#include <valarray>
-#include <map>
 #include "G4Pow.hh"
+#include "globals.hh"
+
+#include <map>
+#include <valarray>
+#include <vector>
 
 class G4GenericMessenger;
 
@@ -55,7 +56,7 @@ class G4GenericMessenger;
  */
 class HadrontherapyRBE
 {
-public:
+  public:
     virtual ~HadrontherapyRBE();
 
     // Make a new & get instance pointer
@@ -85,7 +86,7 @@ public:
     // Verbosity for output
     void SetVerboseLevel(G4int level) { fVerboseLevel = level; }
     G4int GetVerboseLevel() const { return fVerboseLevel; }
-    
+
     // Alias for matrix type
     using array_type = std::valarray<G4double>;
 
@@ -99,13 +100,13 @@ public:
     void SetBetaNumerator(const array_type beta);
     void SetEnergyDeposit(const array_type eDep);
     void SetDenominator(const array_type denom);
-    
+
     // Accumulation variants necessary for multi-run sumation
     void AddAlphaNumerator(const array_type alpha);
     void AddBetaNumerator(const array_type beta);
     void AddEnergyDeposit(const array_type eDep);
     void AddDenominator(const array_type denom);
-    
+
     // Clear accumulated data
     void Reset();
 
@@ -121,54 +122,58 @@ public:
     // Some basic output to the screen
     void PrintParameters();
 
-protected:
-    inline G4int Index(G4int i, G4int j, G4int k) {return (i * fNumberOfVoxelsAlongY + j) * fNumberOfVoxelsAlongZ + k;}
+  protected:
+    inline G4int Index(G4int i, G4int j, G4int k)
+    {
+      return (i * fNumberOfVoxelsAlongY + j) * fNumberOfVoxelsAlongZ + k;
+    }
 
     // Interpolation
     // G4int GetRowVecEnergy();
     // G4bool NearLookup(G4double E, G4double DE);
     // G4bool LinearLookup(G4double E, G4double DE, G4int Z);
     // void interpolation_onE(G4int k,G4int m, G4int indexE, G4double E, G4int Z);
-    // G4bool interpolation_onLET1_onLET2_onE(G4int k,G4int m, G4int indexE, G4double E, G4double LET);
-    // void InitDynamicVec(std::vector<G4double> &vecEnergy, G4int matrix_energy);
+    // G4bool interpolation_onLET1_onLET2_onE(G4int k,G4int m, G4int indexE, G4double E, G4double
+    // LET); void InitDynamicVec(std::vector<G4double> &vecEnergy, G4int matrix_energy);
 
     // Messenger initialization
     void CreateMessenger();
 
-private:
-    HadrontherapyRBE(G4int numberOfVoxelX, G4int numberOfVoxelY, G4int numberOfVoxelZ, G4double massOfVoxel);
+  private:
+    HadrontherapyRBE(G4int numberOfVoxelX, G4int numberOfVoxelY, G4int numberOfVoxelZ,
+                     G4double massOfVoxel);
 
     G4GenericMessenger* fMessenger;
     G4Pow* g4pow = G4Pow::GetInstance();
 
     static HadrontherapyRBE* instance;
-    G4int fVerboseLevel { 1 };
+    G4int fVerboseLevel{1};
 
     // Parameters for calculation
-    G4double fAlphaX { 0.0 };
-    G4double fBetaX { 0.0 };
-    G4double fDoseCut { 0.0 };
-    G4double fDoseScale { 1.0 };
+    G4double fAlphaX{0.0};
+    G4double fBetaX{0.0};
+    G4double fDoseCut{0.0};
+    G4double fDoseScale{1.0};
 
     // Output paths (TODO: Change to analysis tools)
-    G4String fAlphaBetaPath { "AlphaAndBeta.out" };
-    G4String fRBEPath { "RBE.out" };
+    G4String fAlphaBetaPath{"AlphaAndBeta.out"};
+    G4String fRBEPath{"RBE.out"};
 
     // Voxelization
     G4int fNumberOfVoxelsAlongX, fNumberOfVoxelsAlongY, fNumberOfVoxelsAlongZ;
     G4int fNumberOfVoxels;
     G4double fMassOfVoxel;
 
-    G4double* x; // TODO: Currently not used (that much)
+    G4double* x;  // TODO: Currently not used (that much)
 
-    G4bool fCalculationEnabled { false };
-    G4bool fAccumulate { false };
+    G4bool fCalculationEnabled{false};
+    G4bool fAccumulate{false};
 
     // Matrices to be set when accumulated
     array_type fAlpha;
     array_type fBeta;
-    array_type fDose; // Note: this is calculated from energyDeposit, massOfVoxel and doseScale
-    
+    array_type fDose;  // Note: this is calculated from energyDeposit, massOfVoxel and doseScale
+
     array_type fAlphaNumerator;
     array_type fBetaNumerator;
     array_type fDenominator;
@@ -192,14 +197,13 @@ private:
     // Selected tables and associated values.
     // (changed when the cell line is set)
     G4String fActiveCellLine = "";
-    vector_type* fActiveTableEnergy { nullptr };
+    vector_type* fActiveTableEnergy{nullptr};
     // vector_type* fActiveTableLet { nullptr };
-    vector_type* fActiveTableAlpha { nullptr };
-    vector_type* fActiveTableBeta { nullptr };
+    vector_type* fActiveTableAlpha{nullptr};
+    vector_type* fActiveTableBeta{nullptr};
     std::map<G4int, G4double> fMaxEnergies;
     std::map<G4int, G4double> fMinEnergies;
     G4int fMinZ;
     G4int fMaxZ;
 };
 #endif
-

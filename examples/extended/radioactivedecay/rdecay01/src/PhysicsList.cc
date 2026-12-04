@@ -102,7 +102,8 @@ void PhysicsList::ConstructProcess()
   //
   G4LossTableManager* man = G4LossTableManager::Instance();
   G4VAtomDeexcitation* deex = man->AtomDeexcitation();
-  if (nullptr == deex) {
+  if (nullptr == deex)
+  {
     deex = new G4UAtomicDeexcitation();
     man->SetAtomDeexcitation(deex);
   }

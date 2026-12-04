@@ -27,7 +27,7 @@
 // History:
 // 20.10.2009 G.Barrand : creation.
 //
-  
+
 #include "HepPolyhedronProcessor.h"
 
 #include "globals.hh"
@@ -105,7 +105,7 @@ namespace HEPVis
           }
           else {
             a_is.push_back(index);
-            m_is[a_level] = index; 
+            m_is[a_level] = index;
             if(a_level==m_number-1) {
               if(!visit(m_is)) return false;
             } else {
@@ -164,7 +164,7 @@ class HepPolyhedron_exec : public HEPVis::bijection_visitor
 bool HepPolyhedronProcessor::execute(HepPolyhedron& a_poly)
 {
   //{for(unsigned int index=0; index<5; ++index) {
-  //  printf("debug : bijection : %d\n",index);  
+  //  printf("debug : bijection : %d\n",index);
   //  HEPVis::bijection_dump bd(index);
   //  bd.visitx();
   //}}
@@ -200,7 +200,7 @@ bool HepPolyhedronProcessor::execute1(HepPolyhedron& a_poly,
     }
     if(done) {
       a_poly = std::move(result);
-      return true;      
+      return true;
     }
   }
 

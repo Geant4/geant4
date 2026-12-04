@@ -35,8 +35,8 @@
 #include "G4HnInformation.hh"
 #include "G4ios.hh"
 
-#include "tools/histo/hmpi"
-#include "tools/impi_world"
+#include "tools/histo/hmpi.hh"
+#include "tools/impi_world.hh"
 
 #include <string_view>
 #include <vector>

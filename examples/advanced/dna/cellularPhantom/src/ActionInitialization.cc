@@ -41,16 +41,15 @@
 // -----------------------------------------------------------------------------
 
 #include "ActionInitialization.hh"
+
+#include "EventAction.hh"
 #include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
-#include "EventAction.hh"
 #include "SteppingAction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-ActionInitialization::ActionInitialization()
-:G4VUserActionInitialization()
-{}
+ActionInitialization::ActionInitialization() : G4VUserActionInitialization() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -66,7 +65,7 @@ void ActionInitialization::Build() const
 {
   SetUserAction(new PrimaryGeneratorAction());
 
-  auto runAction= new RunAction();
+  auto runAction = new RunAction();
   SetUserAction(runAction);
 
   SetUserAction(new EventAction());

@@ -28,25 +28,26 @@
 // Authors (since 2007): S. Guatelli,University of Wollongong, Australia
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
-#ifndef G4MIRDBodyFactory_h
-#define G4MIRDBodyFactory_h 1
+#ifndef G4MIRDBODYFACTORY_H
+#define G4MIRDBODYFACTORY_H
 
 #include "G4VBodyFactory.hh"
 #include "G4VOrgan.hh"
+
 #include <map>
 class G4VBodyFactory;
 class G4VPhysicalVolume;
 class G4VOrgan;
 
-class G4MIRDBodyFactory: public G4VBodyFactory
+class G4MIRDBodyFactory : public G4VBodyFactory
 {
-public:
-  G4MIRDBodyFactory();
- ~G4MIRDBodyFactory();
-  G4VPhysicalVolume* CreateOrgan(const G4String&, G4VPhysicalVolume*, 
-				 const G4String&,G4bool,G4bool);
+  public:
+    G4MIRDBodyFactory();
+    ~G4MIRDBodyFactory();
+    G4VPhysicalVolume* CreateOrgan(const G4String&, G4VPhysicalVolume*, const G4String&, G4bool,
+                                   G4bool);
 
-private:
-  std::map<std::string,G4VOrgan*> fOrgan; 
+  private:
+    std::map<std::string, G4VOrgan*> fOrgan;
 };
 #endif

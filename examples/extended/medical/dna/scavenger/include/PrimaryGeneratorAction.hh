@@ -26,8 +26,8 @@
 /// \file PrimaryGeneratorAction.hh
 /// \brief Definition of the scavenger::PrimaryGeneratorAction class
 
-#ifndef SCAVENGER_PrimaryGeneratorAction_h
-#define SCAVENGER_PrimaryGeneratorAction_h 1
+#ifndef SCAVENGER_PRIMARYGENERATORACTION_H
+#define SCAVENGER_PRIMARYGENERATORACTION_H
 
 #include "G4GeneralParticleSource.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"

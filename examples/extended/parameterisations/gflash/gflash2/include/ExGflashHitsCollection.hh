@@ -26,8 +26,8 @@
 /// \file ExGflashHitsCollection.hh
 /// \brief Definition of the ExGflashHitsCollection class
 
-#ifndef ExGflashHitsCollection_h
-#define ExGflashHitsCollection_h
+#ifndef EXGFLASHHITSCOLLECTION_H
+#define EXGFLASHHITSCOLLECTION_H
 #include "G4THitsCollection.hh"
 class ExGflashHit;
 using ExGflashHitsCollection = G4THitsCollection<ExGflashHit>;

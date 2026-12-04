@@ -29,8 +29,8 @@
 //----------------------------------------------
 // Parameterisation for pi+/pi- producing hits.
 //----------------------------------------------
-#ifndef Par01PionShowerModel_h
-#define Par01PionShowerModel_h 1
+#ifndef PAR01PIONSHOWERMODEL_H
+#define PAR01PIONSHOWERMODEL_H
 
 #include "Par01EnergySpot.hh"
 

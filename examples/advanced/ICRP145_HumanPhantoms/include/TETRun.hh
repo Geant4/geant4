@@ -30,13 +30,13 @@
 // Geant4 Contributors: J. Allison and S. Guatelli
 //
 
-#ifndef TETRun_h
-#define TETRun_h 1
+#ifndef TETRUN_H
+#define TETRUN_H
 
-#include "G4Run.hh"
 #include "G4Event.hh"
-#include "G4THitsMap.hh"
+#include "G4Run.hh"
 #include "G4SDManager.hh"
+#include "G4THitsMap.hh"
 
 typedef std::map<G4int, std::pair<G4double, G4double>> EDEPMAP;
 
@@ -50,20 +50,20 @@ typedef std::map<G4int, std::pair<G4double, G4double>> EDEPMAP;
 // -- Merge: Merge the data calculated in each thread.
 // *********************************************************************
 
-class TETRun : public G4Run 
+class TETRun : public G4Run
 {
-public:
- explicit TETRun();
- virtual ~TETRun();
+  public:
+    explicit TETRun();
+    virtual ~TETRun();
 
- virtual void RecordEvent(const G4Event*);
- void ConstructMFD(const G4String& mfdName);
- virtual void Merge(const G4Run*);
+    virtual void RecordEvent(const G4Event*);
+    void ConstructMFD(const G4String& mfdName);
+    virtual void Merge(const G4Run*);
 
- EDEPMAP* GetEdepMap() {return &fEdepMap;};
+    EDEPMAP* GetEdepMap() { return &fEdepMap; };
 
-private:
- EDEPMAP fEdepMap;
- G4int fCollID;
+  private:
+    EDEPMAP fEdepMap;
+    G4int fCollID;
 };
 #endif

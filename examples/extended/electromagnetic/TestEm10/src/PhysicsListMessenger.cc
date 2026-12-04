@@ -39,7 +39,8 @@ PhysicsListMessenger::PhysicsListMessenger(PhysicsList* aList) : G4UImessenger()
   fXTRModelCmd = new G4UIcmdWithAString("/emphyslist/setXTRModel", this);
   fXTRModelCmd->SetGuidance("Set XTR model");
   fXTRModelCmd->SetParameterName("XTRModel", false);
-  fXTRModelCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+  fXTRModelCmd->SetCandidates("dummy gammaR gammaM strawR regR transpR regM transpM");
+  fXTRModelCmd->AvailableForStates(G4State_PreInit);
 
   fListCmd = new G4UIcmdWithAString("/testem/phys/addPhysics", this);
   fListCmd->SetGuidance("Add modula physics list.");
@@ -59,10 +60,12 @@ PhysicsListMessenger::~PhysicsListMessenger()
 
 void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fXTRModelCmd) {
+  if (command == fXTRModelCmd)
+  {
     fList->SetXTRModel(newValue);
   }
-  else if (command == fListCmd) {
+  else if (command == fListCmd)
+  {
     fList->AddPhysicsList(newValue);
   }
 }

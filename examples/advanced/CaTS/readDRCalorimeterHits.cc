@@ -48,19 +48,19 @@
 //
 // Root headers
 #include "TFile.h"
+#include "TH1.h"
 #include "TSystem.h"
 #include "TTree.h"
-#include "TH1.h"
 // project headers
-#include "Event.hh"
 #include "DRCalorimeterHit.hh"
+#include "Event.hh"
 
 int main(int argc, char** argv)
 {
   // initialize ROOT
   TSystem ts;
   gSystem->Load("libCaTSClassesDict");
-  if(argc < 4)
+  if (argc < 4)
   {
     G4cout << "Program requires 3 arguments: name of input file, name of "
               "output file, Volume that sensitive detector is attached to"
@@ -72,62 +72,56 @@ int main(int argc, char** argv)
   TFile fo(argv[1]);
   fo.GetListOfKeys()->Print();
   Event* event = new Event();
-  TTree* Tevt  = (TTree*) fo.Get("Events");
+  TTree* Tevt = (TTree*)fo.Get("Events");
   Tevt->SetBranchAddress("event.", &event);
   TBranch* fevtbranch = Tevt->GetBranch("event.");
-  Int_t nevent        = fevtbranch->GetEntries();
+  Int_t nevent = fevtbranch->GetEntries();
   G4cout << " Nr. of Events:  " << nevent << G4endl;
-  double max                 = 0.;
-  double min                 = 1000000;
-  double nmax                = 0.;
-  double nmin                = 1000000000;
+  double max = 0.;
+  double min = 1000000;
+  double nmax = 0.;
+  double nmin = 1000000000;
   std::string CollectionName = argv[3];
-  CollectionName             = CollectionName + "_DRCalorimeter_HC";
-  for(Int_t i = 0; i < nevent; i++)
+  CollectionName = CollectionName + "_DRCalorimeter_HC";
+  for (Int_t i = 0; i < nevent; i++)
   {
     fevtbranch->GetEntry(i);
     auto* hcmap = event->GetHCMap();
-    for(const auto& ele : *hcmap)
+    for (const auto& ele : *hcmap)
     {
-      if(ele.first.compare(CollectionName) == 0)
+      if (ele.first.compare(CollectionName) == 0)
       {
-        auto hits    = ele.second;
+        auto hits = ele.second;
         G4int NbHits = hits.size();
-        for(G4int ii = 0; ii < NbHits; ii++)
+        for (G4int ii = 0; ii < NbHits; ii++)
         {
-          DRCalorimeterHit* drcaloHit =
-            dynamic_cast<DRCalorimeterHit*>(hits.at(ii));
+          DRCalorimeterHit* drcaloHit = dynamic_cast<DRCalorimeterHit*>(hits.at(ii));
           const double ed = drcaloHit->GetEdep();
-          if(ed > max)
-            max = ed;
-          if(ed < min)
-            min = ed;
+          if (ed > max) max = ed;
+          if (ed < min) min = ed;
           const unsigned int nceren = drcaloHit->GetNceren();
-          if(nceren > nmax)
-            nmax = nceren;
-          if(nceren < nmin)
-            nmin = nceren;
+          if (nceren > nmax) nmax = nceren;
+          if (nceren < nmin) nmin = nceren;
         }
       }
     }
   }
   outfile->cd();
-  TH1F* hedep   = new TH1F("energy", "edep", 100, min, max);
+  TH1F* hedep = new TH1F("energy", "edep", 100, min, max);
   TH1F* hnceren = new TH1F("nceren", "nceren", 100, nmin, nmax);
-  for(Int_t i = 0; i < nevent; i++)
+  for (Int_t i = 0; i < nevent; i++)
   {
     fevtbranch->GetEntry(i);
     auto* hcmap = event->GetHCMap();
-    for(const auto& ele : *hcmap)
+    for (const auto& ele : *hcmap)
     {
-      if(ele.first.compare(CollectionName) == 0)
+      if (ele.first.compare(CollectionName) == 0)
       {
-        auto hits    = ele.second;
+        auto hits = ele.second;
         G4int NbHits = hits.size();
-        for(G4int ii = 0; ii < NbHits; ii++)
+        for (G4int ii = 0; ii < NbHits; ii++)
         {
-          DRCalorimeterHit* drcaloHit =
-            dynamic_cast<DRCalorimeterHit*>(hits.at(ii));
+          DRCalorimeterHit* drcaloHit = dynamic_cast<DRCalorimeterHit*>(hits.at(ii));
           hedep->Fill(drcaloHit->GetEdep());
           hnceren->Fill(drcaloHit->GetNceren());
         }

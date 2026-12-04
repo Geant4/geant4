@@ -1,8 +1,19 @@
 # Example FissionFragment History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-09-24 Gabriele Cosmo (exExtHadFissFrag-V11-04-00)
+- FFDetectorConstruction: fixed overlaps between plates by avoiding duplicate
+  fuel plate placements at y = 0; it removes four coincident overlaps and
+  reduces the plate count to 308.
+- Removed unnecessary threads setting control in main() and enabled MT.
+- NOTE: Tank_H2O material is currently set to aluminum instead of water.
+  If setting to water, a growing fission cascade will be generated,
+  increasing run-time considerably.
 
 ## 2023-10-26 Alberto Ribon (exExtHadFissFrag-V11-01-00)
 - README : documented macro batch.in

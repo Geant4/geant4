@@ -26,8 +26,8 @@
 /// \file LETMessenger.hh
 /// \brief Definition of the RadioBio::LETMessenger class
 
-#ifndef RadiobiologyLETMessenger_h
-#define RadiobiologyLETMessenger_h 1
+#ifndef RADIOBIOLOGYLETMESSENGER_H
+#define RADIOBIOLOGYLETMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -41,9 +41,10 @@ class G4UIcmdWithAString;
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
+// Forward declaration of other radiobiology classes
 class LET;
 
+/// Defines UI commands used to configure LET scoring.
 class LETMessenger : public G4UImessenger
 {
   public:
@@ -66,4 +67,4 @@ class LETMessenger : public G4UImessenger
 }  // namespace RadioBio
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#endif  // LETMessenger_h
+#endif  // RADIOBIOLOGYLETMESSENGER_H

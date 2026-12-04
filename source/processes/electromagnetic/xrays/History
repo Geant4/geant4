@@ -6,6 +6,20 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-16 Helmut Burkhardt (xrays-V11-04-03)
+- G4XrayReflection minor update of surface attenuation
+
+## 2026-09-29 Soon Yung Jun (xrays-V11-04-02)
+- G4Scintillation, G4QuasiScintillation: Remove the crash on empty integrals
+  and the fatal error on missing constants for components that are skipped.
+  Add a warning when scintillation components are empty.
+- Address the bugzilla report #2768 - G4Scintillation crashes when some
+  components are missing.
+
+## 2026-09-18 Soon Yung Jun (xrays-V11-04-01)
+- Revert exclusion of optical photons from G4Scintillation applicability which
+  was introduced in xrays-V11-03-04.
+
 ## 2026-05-04 Makoto Asai (xrays-V11-04-00)
 - G4QuasiScintillation: Skip generating real optical photons if quasi
   optical photon is created, following the same logic used in G4QuasiCerenkov.
@@ -59,7 +73,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   non-empty material property tables
 
 ##2024-09-03 Dmitri Konstantinov (xrays-V11-02-04)
-- G4VTRModel: Added empty implementation {} to GenerateSecondaries method 
+- G4VTRModel: Added empty implementation {} to GenerateSecondaries method
   to resolve linker error encountered when compiling against Geant4 with clang
 
 ## 2024-07-18 Vladimir Ivanchenko (xrays-V11-02-03)
@@ -129,7 +143,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   Addressing problem report [#2456](https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2456).
 
 ## 2021-12-15 Ben Morgan (xrays-V11-00-01)
-- Minor code formatting 
+- Minor code formatting
 
 ## 2021-12-10 Ben Morgan (xrays-V11-00-00)
 - Change to new Markdown History format

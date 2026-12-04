@@ -33,10 +33,11 @@
 //
 // Author: D. Cutajar, A. Le
 //
-#ifndef BrachyFactoryOncura6711_h
-#define BrachyFactoryOncura6711_h 1
+#ifndef BRACHYFACTORYONCURA6711_H
+#define BRACHYFACTORYONCURA6711_H
 
 #include "BrachyFactory.hh"
+
 #include "G4RunManager.hh"
 
 class BrachyFactory;
@@ -49,13 +50,13 @@ class G4Event;
 // brachytherapy ...
 class BrachyFactoryOncura6711 : public BrachyFactory
 {
-public:
-  explicit BrachyFactoryOncura6711();
-  ~BrachyFactoryOncura6711();
-  void CreateSource(G4VPhysicalVolume*) override;
-  void CleanSource() override;
+  public:
+    explicit BrachyFactoryOncura6711();
+    ~BrachyFactoryOncura6711();
+    void CreateSource(G4VPhysicalVolume*) override;
+    void CleanSource() override;
 
-private:
-  BrachyDetectorConstructionOncura6711* fOncura6711IodineSource;
+  private:
+    BrachyDetectorConstructionOncura6711* fOncura6711IodineSource;
 };
 #endif

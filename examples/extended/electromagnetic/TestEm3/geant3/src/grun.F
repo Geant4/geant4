@@ -34,7 +34,7 @@
 *             Initialises event partition
 *
          CALL GTRIGI
-*	 
+*
 *             Process one event (trigger)
 *
          CALL GTRIG

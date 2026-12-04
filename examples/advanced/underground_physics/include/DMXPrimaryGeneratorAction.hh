@@ -33,14 +33,14 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // PrimaryGeneratorAction header
 // --------------------------------------------------------------
 
-#ifndef DMXPrimaryGeneratorMessenger_h
-#define DMXPrimaryGeneratorMessenger_h 1
+#ifndef DMXPRIMARYGENERATORMESSENGER_H
+#define DMXPRIMARYGENERATORMESSENGER_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
@@ -54,33 +54,30 @@ class DMXAnalysisManager;
 
 class G4Event;
 
-class DMXPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction {
+class DMXPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
+{
+  public:
+    DMXPrimaryGeneratorAction();
+    ~DMXPrimaryGeneratorAction();
 
-   public:
-      DMXPrimaryGeneratorAction();
-      ~DMXPrimaryGeneratorAction();
-  
-   public:
-      void GeneratePrimaries(G4Event* anEvent);
+  public:
+    void GeneratePrimaries(G4Event* anEvent);
 
-   private:
+  private:
 #ifdef DMXENV_GPS_USE
-  G4GeneralParticleSource* particleGun;
+    G4GeneralParticleSource* particleGun;
 #else
-  DMXParticleSource* particleGun;
+    DMXParticleSource* particleGun;
 #endif
 
-   private:
-  //      const long* seeds;
-  long seeds[2];
-  G4double energy_pri;
+  private:
+    //      const long* seeds;
+    long seeds[2];
+    G4double energy_pri;
 
-   public:
-  const long* GetEventSeeds() const       {return seeds;};
-  G4double GetEnergyPrimary() const  {return energy_pri;};
-
-
+  public:
+    const long* GetEventSeeds() const { return seeds; };
+    G4double GetEnergyPrimary() const { return energy_pri; };
 };
 
 #endif
-

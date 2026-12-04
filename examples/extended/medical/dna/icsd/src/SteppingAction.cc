@@ -79,7 +79,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   process_name = step->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName();
 
   // only ionizations in the target will be recorded
-  if (step->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "Target") {
+  if (step->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "Target")
+  {
     if (process_name == "e-_G4DNAElastic")
       flagProcess = 1;
     else if (process_name == "e-_G4DNAExcitation")
@@ -90,7 +91,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
     // Energy deposited and position of the interaction are saved
     dE = step->GetTotalEnergyDeposit() / eV;
 
-    if (dE != 0) {
+    if (dE != 0)
+    {
       x = step->GetPostStepPoint()->GetPosition().x() / nanometer;
       y = step->GetPostStepPoint()->GetPosition().y() / nanometer;
       z = step->GetPostStepPoint()->GetPosition().z() / nanometer;

@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,134 +44,121 @@
 #ifndef CEXMC_SCENE_PRIMITIVES_HH
 #define CEXMC_SCENE_PRIMITIVES_HH
 
-#include <vector>
-#include <map>
 #include <G4Colour.hh>
 #include <G4ThreeVector.hh>
 #include <G4VModel.hh>
 #include <G4VVisManager.hh>
+#include <map>
+#include <vector>
 
-class  G4VGraphicsScene;
-class  CexmcSetup;
-class  CexmcScenePrimitivesMessenger;
+class G4VGraphicsScene;
+class CexmcSetup;
+class CexmcScenePrimitivesMessenger;
 
-
-enum  CexmcSPType
+enum CexmcSPType
 {
-    CexmcTargetCenterMark_SP,
-    CexmcRadialLine_SP,
-    CexmcInnerCrystalsHl_SP
+  CexmcTargetCenterMark_SP,
+  CexmcRadialLine_SP,
+  CexmcInnerCrystalsHl_SP
 };
 
-
-class  CexmcScenePrimitives : public G4VModel
+class CexmcScenePrimitives : public G4VModel
 {
-    private:
-        struct  CexmcRadialLine
-        {
-            CexmcRadialLine( const G4ThreeVector &  line ) :
-                theta( line.x() ), phi( line.y() ), length( line.z() )
-            {}
+  private:
+    struct CexmcRadialLine
+    {
+        CexmcRadialLine(const G4ThreeVector& line)
+          : theta(line.x()), phi(line.y()), length(line.z())
+        {}
 
-            G4double  theta;
+        G4double theta;
 
-            G4double  phi;
+        G4double phi;
 
-            G4double  length;
-        };
+        G4double length;
+    };
 
-        typedef std::vector< CexmcRadialLine >      CexmcRadialLines;
+    typedef std::vector<CexmcRadialLine> CexmcRadialLines;
 
-        typedef std::map< CexmcSPType, G4Colour >   CexmcSPColourMap;
+    typedef std::map<CexmcSPType, G4Colour> CexmcSPColourMap;
 
-    public:
-        explicit CexmcScenePrimitives( CexmcSetup *  setup );
+  public:
+    explicit CexmcScenePrimitives(CexmcSetup* setup);
 
-        ~CexmcScenePrimitives();
+    ~CexmcScenePrimitives();
 
-    public:
-        void  DescribeYourselfTo( G4VGraphicsScene &  scene );
+  public:
+    void DescribeYourselfTo(G4VGraphicsScene& scene);
 
-    public:
-        void  MarkTargetCenter( G4bool  on = true );
+  public:
+    void MarkTargetCenter(G4bool on = true);
 
-        void  DrawRadialLine( const G4ThreeVector &  line );
+    void DrawRadialLine(const G4ThreeVector& line);
 
-        void  HighlightInnerCrystals( G4bool = true );
+    void HighlightInnerCrystals(G4bool = true);
 
-        void  ClearRadialLines( void );
+    void ClearRadialLines(void);
 
-        void  SetColour( CexmcSPType  primitive, const G4Colour &  colour );
+    void SetColour(CexmcSPType primitive, const G4Colour& colour);
 
-    private:
-        void  DrawRadialLine( G4VGraphicsScene &  scene,
-                              const CexmcRadialLine *  rLine );
+  private:
+    void DrawRadialLine(G4VGraphicsScene& scene, const CexmcRadialLine* rLine);
 
-        void  MarkTargetCenter( G4VGraphicsScene &  scene );
+    void MarkTargetCenter(G4VGraphicsScene& scene);
 
-        void  HighlightInnerCrystals( G4VGraphicsScene &  scene );
+    void HighlightInnerCrystals(G4VGraphicsScene& scene);
 
-    private:
-        void  UpdateScene( void );
+  private:
+    void UpdateScene(void);
 
-    private:
-        CexmcSetup *                     setup;
+  private:
+    CexmcSetup* setup;
 
-        G4bool                           markTargetCenter;
+    G4bool markTargetCenter;
 
-        G4bool                           highlightInnerCrystals;
+    G4bool highlightInnerCrystals;
 
-        CexmcRadialLines                 radialLines;
+    CexmcRadialLines radialLines;
 
-        CexmcSPColourMap                 spColours;
+    CexmcSPColourMap spColours;
 
-    private:
-        CexmcScenePrimitivesMessenger *  messenger;
+  private:
+    CexmcScenePrimitivesMessenger* messenger;
 };
 
-
-inline void  CexmcScenePrimitives::SetColour( CexmcSPType  primitive,
-                                              const G4Colour &  colour )
+inline void CexmcScenePrimitives::SetColour(CexmcSPType primitive, const G4Colour& colour)
 {
-    spColours[ primitive ] = colour;
+  spColours[primitive] = colour;
 }
 
-
-inline void  CexmcScenePrimitives::DrawRadialLine( const G4ThreeVector &  line )
+inline void CexmcScenePrimitives::DrawRadialLine(const G4ThreeVector& line)
 {
-    radialLines.push_back( line );
-    UpdateScene();
+  radialLines.push_back(line);
+  UpdateScene();
 }
 
-
-inline void  CexmcScenePrimitives::MarkTargetCenter( G4bool  on )
+inline void CexmcScenePrimitives::MarkTargetCenter(G4bool on)
 {
-    markTargetCenter = on;
-    UpdateScene();
+  markTargetCenter = on;
+  UpdateScene();
 }
 
-
-inline void  CexmcScenePrimitives::HighlightInnerCrystals( G4bool  on )
+inline void CexmcScenePrimitives::HighlightInnerCrystals(G4bool on)
 {
-    highlightInnerCrystals = on;
-    UpdateScene();
+  highlightInnerCrystals = on;
+  UpdateScene();
 }
 
-
-inline void  CexmcScenePrimitives::ClearRadialLines( void )
+inline void CexmcScenePrimitives::ClearRadialLines(void)
 {
-    radialLines.clear();
-    UpdateScene();
+  radialLines.clear();
+  UpdateScene();
 }
 
-
-inline void CexmcScenePrimitives::UpdateScene( void )
+inline void CexmcScenePrimitives::UpdateScene(void)
 {
-    G4VVisManager *  visManager( G4VVisManager::GetConcreteInstance() );
-    if ( visManager )
-        visManager->NotifyHandlers();
+  G4VVisManager* visManager(G4VVisManager::GetConcreteInstance());
+  if (visManager) visManager->NotifyHandlers();
 }
-
 
 #endif
-

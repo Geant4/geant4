@@ -25,11 +25,15 @@
 //
 // Previous authors: G. Guerrieri, S. Guatelli and M. G. Pia, INFN Genova, Italy
 // Authors (since 2007): S. Guatelli, University of Wollongong, Australia
-// 
 //
-#include"G4BasePhantomBuilder.hh"
+//
+#include "G4BasePhantomBuilder.hh"
 G4BasePhantomBuilder::G4BasePhantomBuilder()
-{;}
+{
+  ;
+}
 
 G4BasePhantomBuilder::~G4BasePhantomBuilder()
-{;}
+{
+  ;
+}

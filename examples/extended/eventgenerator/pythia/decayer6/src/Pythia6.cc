@@ -140,7 +140,8 @@ Pythia6::Pythia6() : fParticles(0), fPyjets(0), fPydat1(0), fPydat3(0)
 
   // Protect against multiple objects.   All access should be via the
   // Instance member function.
-  if (fgInstance) {
+  if (fgInstance)
+  {
     std::cerr << "There's already an instance of Pythia6" << std::endl;
     exit(1);
   }
@@ -166,7 +167,8 @@ Pythia6::~Pythia6()
   /// Destroy the object, delete and dispose all Pythia6Particles currently on
   /// list.
 
-  if (fParticles) {
+  if (fParticles)
+  {
     ParticleVector::const_iterator it;
     for (it = fParticles->begin(); it != fParticles->end(); it++)
       delete *it;
@@ -231,9 +233,12 @@ int Pythia6::ImportParticles(ParticleVector* particles, const char* option)
 
   int numpart = fPyjets->N;
   int nparts = 0;
-  if (!strcmp(option, "") || !strcmp(option, "Final")) {
-    for (int i = 0; i < numpart; i++) {
-      if (fPyjets->K[0][i] == 1) {
+  if (!strcmp(option, "") || !strcmp(option, "Final"))
+  {
+    for (int i = 0; i < numpart; i++)
+    {
+      if (fPyjets->K[0][i] == 1)
+      {
         //
         //  Use the common block values for the TParticle constructor
         //
@@ -248,8 +253,10 @@ int Pythia6::ImportParticles(ParticleVector* particles, const char* option)
       }
     }
   }
-  else if (!strcmp(option, "All")) {
-    for (int i = 0; i < numpart; i++) {
+  else if (!strcmp(option, "All"))
+  {
+    for (int i = 0; i < numpart; i++)
+    {
       particles->push_back(new Pythia6Particle(
         fPyjets->K[0][i], fPyjets->K[1][i], fPyjets->K[2][i], fPyjets->K[3][i], fPyjets->K[4][i],
         fPyjets->P[0][i], fPyjets->P[1][i], fPyjets->P[2][i], fPyjets->P[3][i], fPyjets->P[4][i],

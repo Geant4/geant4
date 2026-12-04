@@ -43,13 +43,13 @@
 #define G4VOXELISATIONHELPER_HH
 
 #include "G4SmartVoxelStat.hh"
+#include "G4Timer.hh"
 #include "G4Types.hh"
 #include "G4ios.hh"
 
 #include <vector>
 
 class G4VPhysicalVolume;
-class G4Timer;
 
 /**
  * @brief G4VoxelisationHelper is a helper class to undertake voxelisation
@@ -62,10 +62,10 @@ class G4VoxelisationHelper
   public:
 
     /**
-     * Constructor & Destructor.
+     * Constructor & default destructor.
      */
     G4VoxelisationHelper();
-    ~G4VoxelisationHelper();
+    ~G4VoxelisationHelper() = default;
 
     /**
      * Key method that creates a list of volumes and resets the state
@@ -90,9 +90,15 @@ class G4VoxelisationHelper
     void ReportVoxelInfo(G4LogicalVolume* logVolume, std::ostream& os);
 
     /**
-     * Sets verbosity mode.
+     * Prints collected statistics once, if verbose optimisation is complete.
+     * To be called by the master after synchronising with the workers.
      */
-    inline void SetVerbosity(G4bool verbose) { fVerboseParallel = verbose; }
+    void ReportParallelOptimisationStats();
+
+    /**
+     * Sets voxel statistics verbosity, also retained for subsequent preparations.
+     */
+    inline void SetVerbosity(G4bool verbose);
 
     /**
      * Returns true if all workers are finished (or all work is done).
@@ -134,13 +140,13 @@ class G4VoxelisationHelper
     /**
      * Thread-safe method for a worker to report it's finished its work.
      * It counts the number of workers that finished, and returns count.
-     * It counts the number of volumes optimised; if all workers have
-     * reported, it results in a 'Finished' state.
+     * It counts the number of volumes optimised and records completion
+     * once all volumes have been optimised.
      */
     G4int ReportWorkerIsDoneOptimising(unsigned int numVolumesOptimised);
 
     /**
-     * Method called when all work is done -- all workers are finished.
+     * Method called once when all volumes are optimised, under the results lock.
      */
     void RecordOptimisationIsFinished(G4bool verbose);
 
@@ -163,7 +169,11 @@ class G4VoxelisationHelper
     // Flags for parallel initialization
     // ---------------------------------
 
+    /** Explicit verbosity request, independent of each geometry closure. */
+    G4bool fRequestedVerboseParallel = false;
     G4bool fVerboseParallel = false;
+    G4bool fVoxelStatsReported = false;
+
     G4bool fParallelVoxelOptimisationUnderway = false;  // It has started
     G4bool fParallelVoxelOptimisationFinished = false;  // It is done
 
@@ -175,9 +185,16 @@ class G4VoxelisationHelper
     G4int fNumberThreadsReporting = -99999;  // Must be set correctly later
     unsigned long fTotalNumberVolumesOptimised = -9999999;
 
-    /** For Wall Clock time in parallel mode ... */
-    G4Timer* fWallClockTimer = nullptr;
-    G4bool fWallClockStarted = false;
+    /** Global voxelisation timer, started and stopped under the results lock. */
+    G4Timer fWallClockTimer;
 };
+
+// Inline methods
+
+inline void G4VoxelisationHelper::SetVerbosity(G4bool verbose)
+{
+  fRequestedVerboseParallel = verbose;
+  fVerboseParallel = verbose;
+}
 
 #endif

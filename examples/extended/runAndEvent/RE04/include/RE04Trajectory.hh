@@ -26,8 +26,8 @@
 /// \file RE04Trajectory.hh
 /// \brief Definition of the RE04Trajectory class
 
-#ifndef RE04Trajectory_h
-#define RE04Trajectory_h 1
+#ifndef RE04TRAJECTORY_H
+#define RE04TRAJECTORY_H
 
 #include "RE04TrajectoryPoint.hh"  // Include from 'tracking'
 
@@ -91,6 +91,7 @@ class RE04Trajectory : public G4VTrajectory
 ///////////////////
 {
     //--------
+
   public:
     //--------
 
@@ -131,6 +132,7 @@ class RE04Trajectory : public G4VTrajectory
     virtual std::vector<G4AttValue>* CreateAttValues() const;
 
     //---------
+
   private:
     //---------
 

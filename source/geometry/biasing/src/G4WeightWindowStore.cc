@@ -57,25 +57,20 @@ G4WeightWindowStore::G4WeightWindowStore(const G4String& ParallelWorldName)
 G4double G4WeightWindowStore::GetLowerWeight(const G4GeometryCell& gCell, G4double partEnergy) const
 {
   SetInternalIterator(gCell);
-  auto gCellIterator = fCurrentIterator;
-  if (gCellIterator == fCellToUpEnBoundLoWePairsMap.cend())
+  if (fCurrentIterator == fCellToUpEnBoundLoWePairsMap.cend())
   {
     Error("GetLowerWitgh() - Cell does not exist!");
     return 0.;
   }
-  G4UpperEnergyToLowerWeightMap upEnLoWeiPairs = fCurrentIterator->second;
+  const G4UpperEnergyToLowerWeightMap& upEnLoWeiPairs = fCurrentIterator->second;
+  const auto weightIterator = upEnLoWeiPairs.upper_bound(partEnergy);
   G4double lowerWeight = -1;
-  G4bool found = false;
-  for (const auto& upEnLoWeiPair : upEnLoWeiPairs)
+  // Retain the strict comparison so NaN energies follow the error path.
+  if (weightIterator != upEnLoWeiPairs.cend() && partEnergy < weightIterator->first)
   {
-    if (partEnergy < upEnLoWeiPair.first)
-    {
-      lowerWeight = upEnLoWeiPair.second;
-      found = true;
-      break;
-    }
+    lowerWeight = weightIterator->second;
   }
-  if (!found)
+  else
   {
     std::ostringstream err_mess;
     err_mess << "GetLowerWitgh() - Couldn't find lower weight bound." << G4endl

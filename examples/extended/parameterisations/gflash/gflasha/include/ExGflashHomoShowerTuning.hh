@@ -56,8 +56,8 @@
 // Author: J.P. Wellisch - October 2004
 //---------------------------------------------------------------
 
-#ifndef ExGflashHomoShowerTuning_hh
-#define ExGflashHomoShowerTuning_hh
+#ifndef EXGFLASHHOMOSHOWERTUNING_HH
+#define EXGFLASHHOMOSHOWERTUNING_HH
 
 #include "GVFlashHomoShowerTuning.hh"
 

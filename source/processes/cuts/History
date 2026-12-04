@@ -6,6 +6,16 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-09-25 Gabriele Cosmo (proccuts-V11-04-05)
+- G4VRangeToEnergyConverter: store the shared energy vector by value to prevent
+  converter destruction from invalidating it for surviving or new converters.
+- Removed unnecessary lock in FillEnergyVector() and documented serial use
+  of constructor and setters.
+
+## 2026-08-28 David Lange (proccuts-V11-04-04)
+- Refactored G4ProductionCutsTable::ScanAndSetCouple() to avoid re-visiting
+  shared logical volumes reachable via multiple paths in the volume hierarchy.
+
 ## 2026-05-21 Gabriele Cosmo (proccuts-V11-04-03)
 - Fixed MT data race in G4ProductionCuts, which can be caused in MT mode by
   workers replaying broadcast UI commands in G4WorkerRunManager, so that
@@ -23,9 +33,9 @@ It must **not** be used as a substitute for writing good git commit messages!
   unless it is requested to rebuild by methods such as SetEnergyRange().
   This fix enables the use of UI command such as /cuts/setLowEdge at the
   Pre_Init state before initializing the run manager (#285).
-  
+
 ## 2026-04-21 Makoto Asai on behalf of Vladimir Ivantchenko (proccuts-V11-04-01)
-- G4VRangeToEnergyConverter - restore low energy cut limit as it was from the 
+- G4VRangeToEnergyConverter - restore low energy cut limit as it was from the
   1st day of Geant4, i.e. 990 eV instead of 1 keV. It was an overlooked
   leftover since version 11.0. This fix is now needed to control numerical
   stability in many tests affected by the previous tag proccuts-V11-04-00.
@@ -86,7 +96,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 October. 12th, 2021 - V.Ivanchenko (proccuts-V10-07-05)
 - G4PhysicsTableHelper - fixed Coverity warning due to index type,
-    removed G4ThreadLocal variable, substitute old cerr by 
+    removed G4ThreadLocal variable, substitute old cerr by
     G4Exception (old printouts are kept), removed unused headers
 - G4MCCIndexConversionTable - changed inline functions -only one
     return is left instead of two
@@ -94,8 +104,8 @@ October. 12th, 2021 - V.Ivanchenko (proccuts-V10-07-05)
 September. 1th, 2021 - V.Ivanchenko (proccuts-V10-07-04)
 - G4VRangeToEnergyConverter, G4RToEConvForPositron,
   G4RToEConvForElectron, G4RToEConvForGamma, G4RToEConvForProton
-    Simplified the design - do not use G4PhysicsTable and 
-    G4PhysicsVector but convert range cut to production threshold 
+    Simplified the design - do not use G4PhysicsTable and
+    G4PhysicsVector but convert range cut to production threshold
     directly; expected memory reduction for big detectors and
     some speed-up of initialisation
 

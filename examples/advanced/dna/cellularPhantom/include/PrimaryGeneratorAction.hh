@@ -40,8 +40,8 @@
 // doi: 110.1088/0031-9155/57/8/2189
 // -----------------------------------------------------------------------------
 
-#ifndef PrimaryGeneratorAction_h
-#define PrimaryGeneratorAction_h 1
+#ifndef PRIMARYGENERATORACTION_H
+#define PRIMARYGENERATORACTION_H
 
 #include "CellParameterisation.hh"
 
@@ -57,7 +57,7 @@ class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
   public:
     explicit PrimaryGeneratorAction();
-   ~PrimaryGeneratorAction() override;
+    ~PrimaryGeneratorAction() override;
 
     void GeneratePrimaries(G4Event*) override;
 

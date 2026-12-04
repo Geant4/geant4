@@ -2071,10 +2071,10 @@ namespace G4INCL {
 
         const ThreeVector mom_pion(0.0, 0.0, pLab_pion);
         const ThreeVector pos(0.0, 0.0, 0.0);
-        Particle *pion = new Particle(PiZero, mom_pion, pos); 
+        Particle pion(PiZero, mom_pion, pos);
 
-        if (particle1->isNucleon()) sigma = NpiToLK(pion, particle1) * (pCM_pion/pCM_omega);  
-        if (particle2->isNucleon()) sigma = NpiToLK(pion, particle2) * (pCM_pion/pCM_omega);  
+        if (particle1->isNucleon()) sigma = NpiToLK(&pion, particle1) * (pCM_pion/pCM_omega);
+        if (particle2->isNucleon()) sigma = NpiToLK(&pion, particle2) * (pCM_pion/pCM_omega);
 
         //if (sigma > omegaNInelastic(particle1, particle2) || (pLab_omega < 200.)) {
         if (sigma > omegaNInelastic(particle1, particle2)) {
@@ -2152,10 +2152,10 @@ namespace G4INCL {
 
         const ThreeVector mom_pion(0.0, 0.0, pLab_pion);
         const ThreeVector pos(0.0, 0.0, 0.0);
-        Particle *pion = new Particle(PiZero, mom_pion, pos); 
+        Particle pion(PiZero, mom_pion, pos);
 
-        if (particle1->isNucleon()) sigma = 2* NpiToSK(pion, particle1) * (pCM_pion/pCM_omega);  // "2*" due to "Sigma_0/+ + K+/0" (omega p) AND "Sigma_0/- K0/+" (omega n)
-        if (particle2->isNucleon()) sigma = 2* NpiToSK(pion, particle2) * (pCM_pion/pCM_omega);  
+        if (particle1->isNucleon()) sigma = 2* NpiToSK(&pion, particle1) * (pCM_pion/pCM_omega);  // "2*" due to "Sigma_0/+ + K+/0" (omega p) AND "Sigma_0/- K0/+" (omega n)
+        if (particle2->isNucleon()) sigma = 2* NpiToSK(&pion, particle2) * (pCM_pion/pCM_omega);
 
         //if (sigma > omegaNInelastic(particle1, particle2) || (pLab_omega < 200.)) {
         if (sigma > omegaNInelastic(particle1, particle2)) {

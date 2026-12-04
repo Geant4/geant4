@@ -36,8 +36,9 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PhysicsListMessenger::PhysicsListMessenger(PhysicsList *pPhys)
-  : G4UImessenger(), fPhysicsList(pPhys) {
+PhysicsListMessenger::PhysicsListMessenger(PhysicsList* pPhys)
+  : G4UImessenger(), fPhysicsList(pPhys)
+{
   fPhysDir = std::make_unique<G4UIdirectory>("/AuNP/phys/");
   fPhysDir->SetGuidance("physics list commands");
 
@@ -54,8 +55,10 @@ PhysicsListMessenger::~PhysicsListMessenger() = default;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void PhysicsListMessenger::SetNewValue(G4UIcommand *command, const G4String newValue) {
-  if (command == fListCmd.get()) {
+void PhysicsListMessenger::SetNewValue(G4UIcommand* command, const G4String newValue)
+{
+  if (command == fListCmd.get())
+  {
     fPhysicsList->SetPhysics4NP(newValue);
   }
 }

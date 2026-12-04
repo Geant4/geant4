@@ -35,7 +35,7 @@
 #include "G4HnInformation.hh"
 #include "G4PlotParameters.hh"
 
-#include "tools/viewplot"
+#include "tools/viewplot.hh"
 
 #include <memory>
 #include <string_view>

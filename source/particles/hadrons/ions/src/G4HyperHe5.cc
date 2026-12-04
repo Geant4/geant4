@@ -66,7 +66,7 @@ G4HyperHe5* G4HyperHe5::Definition()
                                      0,               0,             0,
                              "nucleus",               0,            +5,   1010020050,
                                  false,       0.2631*ns,       nullptr,
-		                 false,        "static",   -1010020050, 
+		                 false,        "static",   -1010020050,
 		                   0.0,                0                             );
     // clang-format on
 

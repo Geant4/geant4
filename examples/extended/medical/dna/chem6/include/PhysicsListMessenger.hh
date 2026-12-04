@@ -38,31 +38,32 @@
 // Int. J. Model. Simul. Sci. Comput. 1 (2010) 157-178
 // The Geant4-DNA web site is available at http://geant4-dna.org
 
-#ifndef CHEM6_PhysicsListMessenger_h
-#define CHEM6_PhysicsListMessenger_h 1
+#ifndef CHEM6_PHYSICSLISTMESSENGER_H
+#define CHEM6_PHYSICSLISTMESSENGER_H
 
-#include "G4UImessenger.hh"
 #include "G4UIcmdWithAString.hh"
 #include "G4UIcmdWithAnInteger.hh"
+#include "G4UImessenger.hh"
+
 #include <memory>
 
 class PhysicsList;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class PhysicsListMessenger final : public G4UImessenger {
-public:
-  explicit PhysicsListMessenger(PhysicsList *);
+class PhysicsListMessenger final : public G4UImessenger
+{
+  public:
+    explicit PhysicsListMessenger(PhysicsList*);
 
-  ~PhysicsListMessenger() override = default;
+    ~PhysicsListMessenger() override = default;
 
-  void SetNewValue(G4UIcommand *, G4String) override;
+    void SetNewValue(G4UIcommand*, G4String) override;
 
-private:
-  PhysicsList* fPhysicsList = nullptr; // non-owning; owned by RunManager via PhysicsList
-  std::unique_ptr<G4UIcmdWithAString> fListCmd;
-  std::unique_ptr<G4UIcmdWithAnInteger> fVerbosePhysicsCoChem;
-
+  private:
+    PhysicsList* fPhysicsList = nullptr;  // non-owning; owned by RunManager via PhysicsList
+    std::unique_ptr<G4UIcmdWithAString> fListCmd;
+    std::unique_ptr<G4UIcmdWithAnInteger> fVerbosePhysicsCoChem;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

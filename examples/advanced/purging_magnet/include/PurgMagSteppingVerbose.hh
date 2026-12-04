@@ -37,22 +37,20 @@
 
 class PurgMagSteppingVerbose;
 
-#ifndef PurgMagSteppingVerbose_h
-#define PurgMagSteppingVerbose_h 1
+#ifndef PURGMAGSTEPPINGVERBOSE_H
+#define PURGMAGSTEPPINGVERBOSE_H
 
 #include "G4SteppingVerbose.hh"
 
-class PurgMagSteppingVerbose : public G4SteppingVerbose {
+class PurgMagSteppingVerbose : public G4SteppingVerbose
+{
+  public:
+    // Constructor/Destructor
+    PurgMagSteppingVerbose();
+    ~PurgMagSteppingVerbose();
 
-public:   
-  
-  //Constructor/Destructor
-  PurgMagSteppingVerbose();
-  ~PurgMagSteppingVerbose();
-  
-  void StepInfo();
-  void TrackingStarted();
-
+    void StepInfo();
+    void TrackingStarted();
 };
 
 #endif

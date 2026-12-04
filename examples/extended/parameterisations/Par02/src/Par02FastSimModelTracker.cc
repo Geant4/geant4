@@ -107,11 +107,15 @@ void Par02FastSimModelTracker::DoIt(const G4FastTrack& aFastTrack, G4FastStep& a
   G4FieldTrack endTrack('a');
   G4double currentMinimumStep = 10.0 * m;  // Temporary: change that to sth connected
                                            // to particle momentum.
+  // The path finder is not prepared for envelopes in the mass geometry: prepare it
+  // for this propagation and disable the parallel navigation again afterwards.
   G4PathFinder* fPathFinder = G4PathFinder::GetInstance();
+  fPathFinder->PrepareNewTrack(track.GetPosition(), track.GetMomentumDirection());
   /*G4double lengthAlongCurve = */
   fPathFinder->ComputeStep(aFieldTrack, currentMinimumStep, 0,
                            aFastTrack.GetPrimaryTrack()->GetCurrentStepNumber(), retSafety,
                            retStepLimited, endTrack, aFastTrack.GetPrimaryTrack()->GetVolume());
+  fPathFinder->EndTrack();
 
   // Place the particle at the tracking detector exit
   // (at the place it would reach without the change of its momentum).
@@ -119,9 +123,11 @@ void Par02FastSimModelTracker::DoIt(const G4FastTrack& aFastTrack, G4FastStep& a
 
   // Consider only primary tracks (do nothing else for secondary charged particles)
   G4ThreeVector Porg = aFastTrack.GetPrimaryTrack()->GetMomentum();
-  if (!aFastTrack.GetPrimaryTrack()->GetParentID()) {
+  if (!aFastTrack.GetPrimaryTrack()->GetParentID())
+  {
     auto info = (Par02EventInformation*)G4EventManager::GetEventManager()->GetUserInformation();
-    if (info->GetDoSmearing()) {
+    if (info->GetDoSmearing())
+    {
       // Smearing according to the tracking detector resolution
       G4double res = fCalculateParametrisation->GetResolution(
         Par02DetectorParametrisation::eTRACKER, fParametrisation, Porg.mag());
@@ -150,7 +156,8 @@ void Par02FastSimModelTracker::DoIt(const G4FastTrack& aFastTrack, G4FastStep& a
                                             ->GetUserInformation()))
         ->SetTrackerEfficiency(eff);
     }
-    else {
+    else
+    {
       // No smearing: simply setting the value of Porg
       ((Par02PrimaryParticleInformation*)(const_cast<G4PrimaryParticle*>(
                                             aFastTrack.GetPrimaryTrack()

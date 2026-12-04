@@ -54,7 +54,8 @@ void RE01TrackerSD::Initialize(G4HCofThisEvent* HCE)
 {
   static int HCID = -1;
   fTrackerCollection = new RE01TrackerHitsCollection(SensitiveDetectorName, collectionName[0]);
-  if (HCID < 0) {
+  if (HCID < 0)
+  {
     HCID = GetCollectionID(0);
   }
   HCE->AddHitsCollection(HCID, fTrackerCollection);
@@ -71,10 +72,12 @@ G4bool RE01TrackerSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
   newHit->SetPos(aStep->GetPreStepPoint()->GetPosition());
   RE01TrackInformation* trackInfo =
     (RE01TrackInformation*)(aStep->GetTrack()->GetUserInformation());
-  if (trackInfo->GetTrackingStatus() > 0) {
+  if (trackInfo->GetTrackingStatus() > 0)
+  {
     newHit->SetTrackID(aStep->GetTrack()->GetTrackID());
   }
-  else {
+  else
+  {
     newHit->SetTrackID(-1);
   }
   fTrackerCollection->insert(newHit);

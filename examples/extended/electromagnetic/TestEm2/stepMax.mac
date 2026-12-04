@@ -5,10 +5,10 @@
 /run/verbose 1
 #
 /process/em/verbose 0
-#    
+#
 /run/initialize
 #l
-/gun/particle chargedgeantino 
+/gun/particle chargedgeantino
 #
 /tracking/verbose 1
 #
@@ -17,4 +17,3 @@
 #
 /testem/stepMax 3 cm
 /run/beamOn 1
-

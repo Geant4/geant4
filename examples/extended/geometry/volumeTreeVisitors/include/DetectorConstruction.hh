@@ -26,11 +26,11 @@
 /// \file DetectorConstruction.hh
 /// \brief Definition of the volumeTreeVisitor::DetectorConstruction class
 
-#ifndef volumeTreeVisitorDetectorConstruction_h
-#define volumeTreeVisitorDetectorConstruction_h 1
+#ifndef VOLUMETREEVISITORDETECTORCONSTRUCTION_H
+#define VOLUMETREEVISITORDETECTORCONSTRUCTION_H
 
-#include "G4VUserDetectorConstruction.hh"
 #include "G4Threading.hh"
+#include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
 
 class G4VPhysicalVolume;
@@ -63,19 +63,19 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     void SetMaxStep(G4double);
     void SetCheckOverlaps(G4bool);
 
-    const G4LogicalVolume* GetTargetLogical()  const{ return fLogicTarget; }
-    G4LogicalVolume* GetTargetLogical()  { return fLogicTarget; }
+    const G4LogicalVolume* GetTargetLogical() const { return fLogicTarget; }
+    G4LogicalVolume* GetTargetLogical() { return fLogicTarget; }
 
-    const G4LogicalVolume* GetChamberLogical(int i) const{ return fLogicChamber[i]; }
+    const G4LogicalVolume* GetChamberLogical(int i) const { return fLogicChamber[i]; }
     G4LogicalVolume* GetChamberLogical(int i) { return fLogicChamber[i]; }
 
-    const G4Material* GetTargetMaterial() const{ return fTargetMaterial; }
+    const G4Material* GetTargetMaterial() const { return fTargetMaterial; }
     G4Material* GetTargetMaterial() { return fTargetMaterial; }
 
-    const G4Material* GetChamberMaterial() const{ return fChamberMaterial; }
+    const G4Material* GetChamberMaterial() const { return fChamberMaterial; }
     G4Material* GetChamberMaterial() { return fChamberMaterial; }
 
-    G4int GetNChambers() const{ return fNbOfChambers; }
+    G4int GetNChambers() const { return fNbOfChambers; }
 
   private:
     // methods
@@ -88,10 +88,10 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     // data members
     G4int fNbOfChambers = 0;
 
-    G4LogicalVolume*  fLogicTarget  = nullptr;  // pointer to the logical Target
+    G4LogicalVolume* fLogicTarget = nullptr;  // pointer to the logical Target
     G4LogicalVolume** fLogicChamber = nullptr;  // pointer to the logical Chamber
 
-    G4Material* fTargetMaterial  = nullptr;  // pointer to the target  material
+    G4Material* fTargetMaterial = nullptr;  // pointer to the target  material
     G4Material* fChamberMaterial = nullptr;  // pointer to the chamber material
 
     G4UserLimits* fStepLimit = nullptr;  // pointer to user step limits

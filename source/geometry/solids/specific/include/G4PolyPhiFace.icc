@@ -59,3 +59,10 @@ inline G4double G4PolyPhiFace::ExactZOrder(G4double z, G4double qx, G4double qy,
 
   return answer;
 }
+
+inline G4double G4PolyPhiFace::EdgeNodeDistance2(const EdgeNode& node, G4double r, G4double z) const
+{
+  const G4double dr = r < node.rMin ? node.rMin - r : (r > node.rMax ? r - node.rMax : 0.);
+  const G4double dz = z < node.zMin ? node.zMin - z : (z > node.zMax ? z - node.zMax : 0.);
+  return dr * dr + dz * dz;
+}

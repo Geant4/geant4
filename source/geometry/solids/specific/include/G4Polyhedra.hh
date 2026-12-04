@@ -68,6 +68,9 @@
 #  include "G4Polyhedron.hh"
 #  include "G4VCSGfaceted.hh"
 
+#  include <memory>
+#  include <vector>
+
 class G4EnclosingCylinder;
 class G4ReduciblePolygon;
 
@@ -157,8 +160,13 @@ class G4Polyhedra : public G4VCSGfaceted
      * defined in the base class G4VCSGfaceted.
      */
     EInside Inside(const G4ThreeVector& p) const override;
+    G4ThreeVector SurfaceNormal(const G4ThreeVector& p) const override;
     G4double DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) const override;
     G4double DistanceToIn(const G4ThreeVector& p) const override;
+    G4double DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
+                           const G4bool calcNorm = false, G4bool* validNorm = nullptr,
+                           G4ThreeVector* n = nullptr) const override;
+    G4double DistanceToOut(const G4ThreeVector& p) const override;
 
     /**
      * Computes the bounding limits of the solid.
@@ -274,18 +282,51 @@ class G4Polyhedra : public G4VCSGfaceted
      */
     void SetSurfaceElements() const;
 
+    /**
+     * RZ section auxiliary methods for fast retrieval.
+     */
+    void BuildRZIndex(G4bool profileIsConvex = false);
+    inline G4bool HasRZQueryFastPath() const;
+    EInside InsideFacetedIndexed(const G4ThreeVector& p) const;
+    G4ThreeVector SurfaceNormalFacetedIndexed(const G4ThreeVector& p) const;
+    G4double DistanceToFacetedIndexed(const G4ThreeVector& p, G4bool outgoing) const;
+    G4double DistanceToOpenRZ(const G4ThreeVector& p, G4bool outgoing) const;
+    G4double PhiFacePlaneDistance(G4int faceIndex, const G4ThreeVector& p) const;
+    EInside PhiState(const G4ThreeVector& p) const;
+    G4double DistanceToPhiBoundary(const G4ThreeVector& p, G4ThreeVector* normal = nullptr) const;
+    inline G4double ProjectToRZRadius(const G4ThreeVector& p, G4double* midCos = nullptr,
+                                      G4double* midSin = nullptr) const;
+    EInside InsideRZOnly(const G4ThreeVector& p) const;
+    inline EInside InsideRZ(const G4ThreeVector& p) const;
+    inline G4double DistanceToRZ(const G4ThreeVector& p, G4bool outgoing) const;
+    G4ThreeVector SurfaceNormalRZ(const G4ThreeVector& p) const;
+
   private:
+
+    using RZSection = G4RZSection;
 
     G4int numSide = 0;  // Number of sides
     G4double startPhi;  // Starting phi value (0 < phiStart < 2pi)
     G4double endPhi;  // end phi value (0 < endPhi-phiStart < 2pi)
     G4bool phiIsOpen = false;  // true if there is a phi segment
+    G4double fSinStartPhi = 0.;
+    G4double fCosStartPhi = 1.;
+    G4double fSinEndPhi = 0.;
+    G4double fCosEndPhi = 1.;
+    G4bool fZPlanesMonotonic = false;
     G4bool genericPgon = false;  // true if created through 2nd generic ctor
     G4int numCorner = 0;  // number RZ points
     G4PolyhedraSideRZ* corners = nullptr;  // our corners
     G4PolyhedraHistorical* original_parameters = nullptr;  // original input pars
 
     G4EnclosingCylinder* enclosingCylinder = nullptr;
+    G4bool fRZConvex = false;
+    std::vector<RZSection> fRZSection;
+    std::unique_ptr<G4ZCandidateData> fRZVoxel;
+    std::vector<G4double> fRZMidCos;
+    std::vector<G4double> fRZMidSin;
+    G4double fRZDeltaPhi = 0.;
+    G4double fRZCosHalfPhi = 1.;
 
     struct surface_element
     {

@@ -26,8 +26,8 @@
 /// \file WLSTrajectory.hh
 /// \brief Definition of the WLSTrajectory class
 
-#ifndef WLSTrajectory_h
-#define WLSTrajectory_h 1
+#ifndef WLSTRAJECTORY_H
+#define WLSTRAJECTORY_H
 
 #include "G4Allocator.hh"
 #include "G4ParticleDefinition.hh"

@@ -9,8 +9,8 @@
 #
 # Physics constructor
 #/mfp/phys/addPhysics  G4EmDNAPhysics
-/mfp/phys/addPhysics  G4EmDNAPhysics_option2
-#/mfp/phys/addPhysics  G4EmDNAPhysics_option4
+#/mfp/phys/addPhysics  G4EmDNAPhysics_option2
+/mfp/phys/addPhysics  G4EmDNAPhysics_option4
 #/mfp/phys/addPhysics  G4EmDNAPhysics_option6
 #
 # Run initialization

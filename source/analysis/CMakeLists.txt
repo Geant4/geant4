@@ -17,4 +17,3 @@ if(GEANT4_USE_HDF5)
   include(hdf5/sources.cmake)
   geant4_category_modules(G4analysis G4hdf5)
 endif()
-

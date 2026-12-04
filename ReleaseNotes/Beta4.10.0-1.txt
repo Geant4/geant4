@@ -8,7 +8,7 @@
                  -----------------------------------
 
   o Multi-threading:
-    + A guide for beta-testers to migrate applications to multi-threading is 
+    + A guide for beta-testers to migrate applications to multi-threading is
       available at this TWiki page:
       https://twiki.cern.ch/twiki/bin/view/Geant4/Geant4MTForApplicationDevelopers
     + Migrated examples for demonstrating use of multi-threading are:
@@ -36,7 +36,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Official platforms:
     + Linux, gcc-4.4.7, gcc-4.3.x.
@@ -121,7 +121,7 @@ List of features and fixes included in this Beta release since 9.6.p02:
   o Digits & Hits:
     -------------
     + Added Merge() methods to G4ScoringManager and G4VScoringMesh, needed
-      for multi-threading. 
+      for multi-threading.
     + Changed method names in G4VScoringMesh and derived classes.
     + Added missing options in command-based scorers in G4ScoreQuantityMessenger
       and G4ScoreQuantityMessengerQCmd.
@@ -230,7 +230,7 @@ List of features and fixes included in this Beta release since 9.6.p02:
     + Added first version of stack backtrace in G4FPEDetection when FPE
       exception is detected (Linux only).
     + Generalised flags for MacOS multi-threaded mode.
-    + Added new cout streaming for MT: on file and with header at each line 
+    + Added new cout streaming for MT: on file and with header at each line
       with optional buffering.
     + Code cleanup for HEPRandom module and new introduced MT classes.
       Added G4heprandom sub-library to the build system.
@@ -329,7 +329,7 @@ List of features and fixes included in this Beta release since 9.6.p02:
     + Builders:
       o Added new builders: G4FTFPPionBuilder, G4FTFPKaonBuilder,
         G4QGSBinaryPionBuilder and G4QGSBinaryKaonBuilder.
-      o Added a new method to builders: G4FTFBinaryNeutronBuilder, 
+      o Added a new method to builders: G4FTFBinaryNeutronBuilder,
         G4FTFBinaryProtonBuilder, G4FTFBinaryPionBuilder and
         G4FTFBinaryKaonBuilder.
       o Removed LHEPStopping* builders and G4StoppingHadronBuilder in LHEP
@@ -371,7 +371,7 @@ List of features and fixes included in this Beta release since 9.6.p02:
         G4DNAGenericIonManager, G4DNAMolecularMaterial and
         G4DNAMolecularReactionTable.
       o G4DNASmoluchowskiReactionModel: enhanced exception description.
-      o G4ITTrackingInteractivity: added Initialize() method to simplify 
+      o G4ITTrackingInteractivity: added Initialize() method to simplify
         initialization of daughter classes.
       o G4DNAChemistryManager: added AddEmptyLineInOuputFile() method.
       o Added G4KDMap utility class.
@@ -566,7 +566,7 @@ List of features and fixes included in this Beta release since 9.6.p02:
         shared resource to get the cross-sections. Cross-sections data sets
         can be created now per-thread or shared.
       o Fixed access to ions via the G4IonTable class and GetIon() method.
-      o G4BGGNucleonInelasticXS: reduced number of operation in the 
+      o G4BGGNucleonInelasticXS: reduced number of operation in the
         CoulombFactor method. Use G4Pow to compute Coulomb correction factor
         (some CPU improvement).
       o Made verbose level modifiers in G4VCrossSectionDataSet into virtual
@@ -579,7 +579,7 @@ List of features and fixes included in this Beta release since 9.6.p02:
         Improved dump text in processes summary.
       o Added dump method in G4EnergyRangeManager.
     + models/binary_cascade
-      o Implemented interface to Precompound model for nucleus-nucleus 
+      o Implemented interface to Precompound model for nucleus-nucleus
         interactions at high (> 2GeV/N).
       o Use of simplified G4GeneratorPrecompoundInterface::Propagate() for
         hadron-nucleus interactions and adoption of PropagateNuclNucl() for
@@ -679,7 +679,7 @@ List of features and fixes included in this Beta release since 9.6.p02:
       o Reduced limit for "fatal" energy non-conservation from (10% && 5 GeV)
         to (2% && 1 GeV).
       o Made verbose level modifiers in G4HadronicInteraction into virtual
-        functions. 
+        functions.
       o Removed obsolete classes G4VIsotopeProduction and G4IsoParticleChange.
     + models/neutron_hp
       o Requires new data set G4NDL-4.3.
@@ -870,7 +870,7 @@ List of features and fixes included in this Beta release since 9.6.p02:
     + advanced/human_phantom
       o G4HumanPhantomPhysicsList is derived from G4VModularPhysics.
       o Substituted G4ParticleGun with G4GeneralParticleSource.
-      o Migrated analysis to g4tools. 
+      o Migrated analysis to g4tools.
         Updated README and build scripts accondingly.
       o General cleanup in macro files.
     + advanced/iort_therapy
@@ -881,20 +881,20 @@ List of features and fixes included in this Beta release since 9.6.p02:
     + advanced/medical_linac
       o Removed obsolete G4HadronQElasticPhysics.
     + advanced/microbeam
-      o Migrated analysis to g4tools. 
+      o Migrated analysis to g4tools.
         Updated README and build scripts accondingly.
       o Removed comparisons of strings in MicrobeamSteppingAction.
     + advanced/microdosimetry
       o Migrated to enable use of multi-threading.
       o Updated multiple-scattering model.
     + advanced/nanobeam
-      o Updated CMake script to make explicit required use of external CLHEP. 
+      o Updated CMake script to make explicit required use of external CLHEP.
     + advanced/purging_magnet
       o Migrated analysis to g4tools. Some code clean-up
     + advanced/underground_physics
       o In DMXMinEkineCuts, migrated calculation of the range from
         G4EnergyLossTable (obsolete class) to G4LossTableManager.
-      o Migrated analysis to g4tools. 
+      o Migrated analysis to g4tools.
         Updated README and build scripts accondingly.
     + advanced/xray_fluorescence
       o Fixed compilation warnings with most recent clang compiler.
@@ -1034,4 +1034,3 @@ List of features and fixes included in this Beta release since 9.6.p02:
         - N07 - extended/runAndEvent/RE06
 
  ----------------------------------------------------------------------------
- 

@@ -26,13 +26,12 @@
 /// \file EventAction.hh
 /// \brief Definition of the B4c::EventAction class
 
-#ifndef B4cEventAction_h
-#define B4cEventAction_h 1
-
-#include "G4UserEventAction.hh"
+#ifndef B4CEVENTACTION_H
+#define B4CEVENTACTION_H
 
 #include "CalorHit.hh"
 
+#include "G4UserEventAction.hh"
 #include "globals.hh"
 
 class G4Event;

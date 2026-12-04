@@ -19,11 +19,11 @@
     Geant4 track is killed as soon as it is created).
  -  Any primary charged particle is smeared in the tracker as follows:
     its momentum is smeared according to a gaussian, with mean equal to 1.0
-    and sigma taken from the momentum resolution of the CMS tracker 
+    and sigma taken from the momentum resolution of the CMS tracker
     (with ALEPH or ATLAS tracker as a possible alternative), and then placed
     at the end of the tracker, at the position that it would reach if
     normally transported (i.e. without smearing).
- -  Any primary electron, or positron, or gamma is smeared in the 
+ -  Any primary electron, or positron, or gamma is smeared in the
     electromagnetic calorimeter as follows: it is killed at the entrance
     of the electromagnetic calorimeter, with a deposited energy equal to
     the gaussian smearing (with mean equal to 1.0 and sigma taken from the
@@ -33,17 +33,17 @@
  -  Any primary hadron is smeared in the hadronic calorimeter as follows:
     it is killed at the entrance of the hadronic calorimeter, with a
     deposited energy equal to the gaussian smearing (with mean equal to 1.0
-    and sigma taken from the energy resolution of the CMS hadronic 
+    and sigma taken from the energy resolution of the CMS hadronic
     calorimeter - with ALEPH or ATLAS hadronic calorimeter as a possible
     alternative) of its kinetic energy (at the entrance of the hadronic
     calorimeter).
  -  The only competing physical processes with respect to the above physics
     parametrisations are the decays.
     Note: no electromagnetic processes;
-          no momentum smearing in the tracker for secondary particles; 
-          secondary electrons, positrons, gammas in the electromagnetic 
+          no momentum smearing in the tracker for secondary particles;
+          secondary electrons, positrons, gammas in the electromagnetic
           calorimeter are killed (at the entrance) but without any
-          energy deposition; 
+          energy deposition;
           secondary hadrons in the hadronic calorimeter are killed (at the
           entrance) but without any energy deposition.
 
@@ -57,7 +57,7 @@
 
  The geometry is a simplified collider detector set-up used for the
  first FCC studies, inspired by ALEPH/ATLAS/CMS detectors.
- It is made of 4 main parts: 
+ It is made of 4 main parts:
  - Tracker
  - Electromagnetic calorimeter
  - Hadronic calorimeter
@@ -73,12 +73,12 @@
  in the method: Par02DetectorConstruction::Construct() .
 
  Three configurations are possible for those parametrisation models:
- CMS-like, ALEPH-like, ATLAS-like. 
+ CMS-like, ALEPH-like, ATLAS-like.
  By default, the CMS configuration is used.
 
 
 ## Primary generation
- 
+
  In this example we use a very simple primary generation action,
  Par02PrimaryGeneratorAction, that uses the G4ParticleGun.
  One single particle type, with a well defined energy, and in one fixed
@@ -94,17 +94,17 @@
  A special, ad-hoc physics list is used in this example, in order to have
  an ultra-fast parametrised simulation: for all particles, the only two
  physics processes that are assigned are the decay process and the fast
- simulation process. 
+ simulation process.
  The following three fast simulation models are defined:
 
- - Par02FastSimModelTracker : 
+ - Par02FastSimModelTracker :
    - bound to the tracker
      (see the method Par02DetectorConstruction::Construct )
    - applicable to all charged particles
      (see the method Par02FastSimModelTracker::IsApplicable )
    - triggered in all cases (i.e. no kinematic constraints)
      (see the method Par02FastSimModelTracker::ModelTrigger )
-   - does the following: place the particle at the tracking detector exit 
+   - does the following: place the particle at the tracking detector exit
      (at the place the particle would reach without smearing), and, only
      if the particle is a primary, it smears the momentum of the particle
      according to a gaussian, with mean equal to 1.0 and sigma taken from
@@ -112,7 +112,7 @@
      as a possible alternative)
      (see the method Par02FastSimModelTracker::DoIt )
 
- - Par02FastSimModelEMCal : 
+ - Par02FastSimModelEMCal :
    - bound to the electromagnetic calorimeter
      (see the method Par02DetectorConstruction::Construct )
    - applicable to electrons, positrons, gammas
@@ -129,7 +129,7 @@
      calorimeter)
      (see the method Par02FastSimModelEMCal::DoIt )
 
- - Par02FastSimModelHCal : 
+ - Par02FastSimModelHCal :
    - bound to the hadronic calorimeter
      (see the method Par02DetectorConstruction::Construct )
    - applicable to all hadrons (i.e. particles made of quarks)
@@ -156,7 +156,7 @@
                       of the event.
 
  - Par02TrackingAction : tracking action used for killing particles with
-                         transverse momentum less than 1 MeV or 
+                         transverse momentum less than 1 MeV or
                          pseudorapidity larger (in module) than 5.5
                          (see method Par02TrackingAction::PreUserTrackingAction )
                          and to store the information about the track at
@@ -167,7 +167,7 @@
                                and all user-defined actions (i.e. the three
                                classes above).
 
- - Par02PrimaryParticleInformation : utility class to store information 
+ - Par02PrimaryParticleInformation : utility class to store information
                                      associated with a primary particle.
 
  - Par02EventInformation : utility class to store information associated
@@ -179,7 +179,7 @@
                                   calorimeter, hadronic calorimeter.
                                   There are 3 choices: CMS-like (default),
                                   ALEPH-like and ATLAS-like.
-                                  The efficiency is currently set to 1.0 in 
+                                  The efficiency is currently set to 1.0 in
                                   all cases and not used.
 
  - Par02Smearer : a simple class that does the gaussian smearing, either
@@ -227,10 +227,10 @@
 ## How to build and run the example
 
 - You need to have built the Geant4 persistency/gdml module by having set
-  the  -DGEANT4_USE_GDML=ON  flag during the CMAKE configuration step, 
+  the  -DGEANT4_USE_GDML=ON  flag during the CMAKE configuration step,
   as well as the  -DXERCESC_ROOT_DIR=path_to_xercesc  flag pointing to
   the path where the XercesC XML parser package is installed in your system.
- 
+
 - Compile and link to generate the executable (in your CMAKE build directory):
 ```
   %  make

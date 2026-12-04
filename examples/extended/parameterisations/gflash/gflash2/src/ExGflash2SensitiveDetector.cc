@@ -40,8 +40,7 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-ExGflash2SensitiveDetector::ExGflash2SensitiveDetector(G4String name)
-  : G4VSensitiveDetector(name)
+ExGflash2SensitiveDetector::ExGflash2SensitiveDetector(G4String name) : G4VSensitiveDetector(name)
 {
   G4String caloname = "ExGflashCollection";
   collectionName.insert(caloname);
@@ -55,7 +54,8 @@ ExGflash2SensitiveDetector::~ExGflash2SensitiveDetector() = default;
 
 void ExGflash2SensitiveDetector::Initialize(G4HCofThisEvent* HCE)
 {
-  if (fHCID < 0) {
+  if (fHCID < 0)
+  {
     fHCID = GetCollectionID(0);
   }
   fCaloHitsCollection =
@@ -93,7 +93,8 @@ G4bool ExGflash2SensitiveDetector::ProcessHits(G4Step* aStep, G4TouchableHistory
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 // Separate GFLASH interface
-G4bool ExGflash2SensitiveDetector::ProcessHits(G4GFlashSpot* aSpot, G4TouchableHistory* /* ROhist */)
+G4bool ExGflash2SensitiveDetector::ProcessHits(G4GFlashSpot* aSpot,
+                                               G4TouchableHistory* /* ROhist */)
 {  // cout<<"This is ProcessHits GFLASH"<<endl;
   G4double e = aSpot->GetEnergySpot()->GetEnergy();
   if (e <= 0.) return false;

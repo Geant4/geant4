@@ -36,13 +36,12 @@
 #include "G4ParticleDefinition.hh"
 #include "G4ParticleGun.hh"
 #include "G4ParticleTable.hh"
-#include "G4SystemOfUnits.hh"
 #include "G4RunManager.hh"
+#include "G4SystemOfUnits.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-PrimaryGeneratorAction::PrimaryGeneratorAction()
-  : G4VUserPrimaryGeneratorAction()
+PrimaryGeneratorAction::PrimaryGeneratorAction() : G4VUserPrimaryGeneratorAction()
 {
   fpMessenger = std::make_unique<PrimaryGeneratorMessenger>(this);
   fParticleGun = std::make_unique<G4SingleParticleSource>();
@@ -54,7 +53,7 @@ PrimaryGeneratorAction::PrimaryGeneratorAction()
   pPosDist->SetPosDisType("Plane");
   pPosDist->SetPosDisShape("Square");
   const auto* fpDetector = dynamic_cast<const DetectorConstruction*>(
-  G4RunManager::GetRunManager()->GetUserDetectorConstruction());
+    G4RunManager::GetRunManager()->GetUserDetectorConstruction());
   auto faceSiez = fpDetector->GetChemistryWorld()->GetChemistryBoundary()->halfSideLengthInY();
   pPosDist->SetCentreCoords(G4ThreeVector(0, 0, -faceSiez));
   pPosDist->SetHalfX(faceSiez);
@@ -79,7 +78,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   auto rnd = fParticleGun->GetBiasRndm();
   auto charge = particle->GetPDGCharge();
 
-  for (G4int i = 0; i < NumberOfParticlesToBeGenerated; i++) {
+  for (G4int i = 0; i < NumberOfParticlesToBeGenerated; i++)
+  {
     auto angle = pAngleDist->GenerateOne();
     auto energy = pEnDist->GenerateOne(particle);
     auto pos = pPosDist->GenerateOne();

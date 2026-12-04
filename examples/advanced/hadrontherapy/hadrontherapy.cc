@@ -58,166 +58,166 @@
 //
 // ----------------------------------------------------------------------------
 
-#include "G4RunManager.hh"
-#include "G4UImanager.hh"
-#include "G4PhysListFactory.hh"
-#include "G4VModularPhysicsList.hh"
-#include "HadrontherapyEventAction.hh"
-#include "HadrontherapyPhysicsList.hh"
+#include "HadrontherapyActionInitialization.hh"
 #include "HadrontherapyDetectorSD.hh"
-#include "HadrontherapyPrimaryGeneratorAction.hh"
-#include "HadrontherapyRunAction.hh"
-#include "HadrontherapyMatrix.hh"
-#include "Randomize.hh"
-
-#include "G4UImessenger.hh"
-#include "globals.hh"
-#include "HadrontherapySteppingAction.hh"
+#include "HadrontherapyEventAction.hh"
 #include "HadrontherapyGeometryController.hh"
 #include "HadrontherapyGeometryMessenger.hh"
 #include "HadrontherapyInteractionParameters.hh"
 #include "HadrontherapyLet.hh"
-
-#include "G4ScoringManager.hh"
-#include "G4ParallelWorldPhysics.hh"
-#include <time.h>
-#include "G4Timer.hh"
-#include "G4RunManagerFactory.hh"
-#include "HadrontherapyActionInitialization.hh"
-
-#include "G4VisExecutive.hh"
-#include "G4UIExecutive.hh"
-
+#include "HadrontherapyMatrix.hh"
+#include "HadrontherapyPhysicsList.hh"
+#include "HadrontherapyPrimaryGeneratorAction.hh"
+#include "HadrontherapyRunAction.hh"
+#include "HadrontherapySteppingAction.hh"
 #include "QBBC.hh"
 
+#include "G4ParallelWorldPhysics.hh"
+#include "G4PhysListFactory.hh"
+#include "G4RunManager.hh"
+#include "G4RunManagerFactory.hh"
+#include "G4ScoringManager.hh"
+#include "G4Timer.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4UImessenger.hh"
+#include "G4VModularPhysicsList.hh"
+#include "G4VisExecutive.hh"
+#include "Randomize.hh"
+#include "globals.hh"
+
+#include <time.h>
+
 //////////////////////////////////////////////////////////////////////////////////////////////
-int main(int argc ,char ** argv)
+int main(int argc, char** argv)
 {
-    // Detect interactive mode (if no arguments) and define UI session
-    //
-    G4UIExecutive* ui = nullptr;
-    if ( argc == 1 ) { ui = new G4UIExecutive(argc, argv); }
+  // Detect interactive mode (if no arguments) and define UI session
+  //
+  G4UIExecutive* ui = nullptr;
+  if (argc == 1)
+  {
+    ui = new G4UIExecutive(argc, argv);
+  }
 
-    //Instantiate the G4Timer object, to monitor the CPU time spent for
-    //the entire execution
-    G4Timer* theTimer = new G4Timer();
-    //Start the benchmark
-    theTimer->Start();
-    
-    // Set the Random engine
-    // The following guarantees random generation also for different runs
-    // in multithread
-    CLHEP::RanluxEngine defaultEngine( 1234567, 4 );
-    G4Random::setTheEngine( &defaultEngine );
-    G4int seed = (G4int) time( NULL );
-    G4Random::setTheSeed( seed );
-    
-    // Construct the default run manager
-    //
-    auto* runManager = G4RunManagerFactory::CreateRunManager(G4RunManagerType::Default);
-    
-    // Define the number of threads for the simulation runs
-    G4int nThreads = 4;
-    runManager->SetNumberOfThreads(nThreads);
+  // Instantiate the G4Timer object, to monitor the CPU time spent for
+  // the entire execution
+  G4Timer* theTimer = new G4Timer();
+  // Start the benchmark
+  theTimer->Start();
 
-    // Geometry controller is responsible for instantiating the geometries.
-    //
-    HadrontherapyGeometryController *geometryController = new HadrontherapyGeometryController();
-    
-    // Connect the geometry controller to the G4 user interface
-    //
-    HadrontherapyGeometryMessenger *geometryMessenger = new HadrontherapyGeometryMessenger(geometryController);
-    
-    G4ScoringManager *scoringManager = G4ScoringManager::GetScoringManager();
-    scoringManager->SetVerboseLevel(1);
-    
-    // Initialize the default Hadrontherapy geometry
-    geometryController->SetGeometry("default");
-    
-    // Initialize the physics
-    G4PhysListFactory factory;
-    G4VModularPhysicsList* physicsList = 0;
-    physicsList = new HadrontherapyPhysicsList();
-    
-    if (physicsList)
+  // Set the Random engine
+  // The following guarantees random generation also for different runs
+  // in multithread
+  CLHEP::RanluxEngine defaultEngine(1234567, 4);
+  G4Random::setTheEngine(&defaultEngine);
+  G4int seed = (G4int)time(NULL);
+  G4Random::setTheSeed(seed);
+
+  // Construct the default run manager
+  //
+  auto* runManager = G4RunManagerFactory::CreateRunManager(G4RunManagerType::Default);
+
+  // Define the number of threads for the simulation runs
+  G4int nThreads = 4;
+  runManager->SetNumberOfThreads(nThreads);
+
+  // Geometry controller is responsible for instantiating the geometries.
+  //
+  HadrontherapyGeometryController* geometryController = new HadrontherapyGeometryController();
+
+  // Connect the geometry controller to the G4 user interface
+  //
+  HadrontherapyGeometryMessenger* geometryMessenger =
+    new HadrontherapyGeometryMessenger(geometryController);
+
+  G4ScoringManager* scoringManager = G4ScoringManager::GetScoringManager();
+  scoringManager->SetVerboseLevel(1);
+
+  // Initialize the default Hadrontherapy geometry
+  geometryController->SetGeometry("default");
+
+  // Initialize the physics
+  G4PhysListFactory factory;
+  G4VModularPhysicsList* physicsList = 0;
+  physicsList = new HadrontherapyPhysicsList();
+
+  if (physicsList)
+  {
+    G4cout << "Going to register G4ParallelWorldPhysics" << G4endl;
+    physicsList->RegisterPhysics(new G4ParallelWorldPhysics("DetectorROGeometry"));
+  }
+
+  // Initialisations of physics
+  runManager->SetUserInitialization(physicsList);
+
+  // Initialisation of the Actions
+  runManager->SetUserInitialization(new HadrontherapyActionInitialization);
+
+  // Initialize command based scoring
+  G4ScoringManager::GetScoringManager();
+
+  // Interaction data: stopping powers
+  //
+  HadrontherapyInteractionParameters* pInteraction = new HadrontherapyInteractionParameters(true);
+
+  // Initialize analysis
+  //
+  HadrontherapyAnalysis* analysis = HadrontherapyAnalysis::GetInstance();
+
+  // Initialise the Visualisation
+  //
+  auto visManager = new G4VisExecutive(argc, argv);
+  visManager->Initialize();
+
+  //** Get the pointer to the User Interface manager
+  //
+  auto UImanager = G4UImanager::GetUIpointer();
+
+  if (!ui)
+  {
+    // batch mode
+    G4String command = "/control/execute ";
+    G4String fileName = argv[1];
+    UImanager->ApplyCommand(command + fileName);
+  }
+
+  else
+  {
+    UImanager->ApplyCommand("/control/macroPath macro");
+    UImanager->ApplyCommand("/control/execute macro/defaultMacro.mac");
+    ui->SessionStart();
+    delete ui;
+  }
+  delete visManager;
+
+  // Stop the benchmark here
+  theTimer->Stop();
+
+  G4cout << "The simulation took: " << theTimer->GetRealElapsed() << " s to run (real time)"
+         << G4endl;
+
+  // Job termination
+  // Free the store: user actions, physics_list and detector_description are
+  // owned and deleted by the run manager, so they should not be deleted
+  // in the main() program !
+
+  if (HadrontherapyMatrix* pMatrix = HadrontherapyMatrix::GetInstance())
+  {
+    // pMatrix -> TotalEnergyDeposit();
+    pMatrix->StoreDoseFluenceAscii();
+  }
+
+  if (HadrontherapyLet* let = HadrontherapyLet::GetInstance())
+    if (let->doCalculation)
     {
-        G4cout << "Going to register G4ParallelWorldPhysics" << G4endl;
-        physicsList -> RegisterPhysics(new G4ParallelWorldPhysics("DetectorROGeometry"));
+      let->LetOutput();  // Calculate let
+      let->StoreLetAscii();  // Store it
     }
-    
-    // Initialisations of physics
-    runManager->SetUserInitialization(physicsList);
-    
-    // Initialisation of the Actions
-    runManager->SetUserInitialization(new HadrontherapyActionInitialization);
-    
-    // Initialize command based scoring
-    G4ScoringManager::GetScoringManager();
-    
-    // Interaction data: stopping powers
-    //
-    HadrontherapyInteractionParameters* pInteraction = new HadrontherapyInteractionParameters(true);
-    
-    // Initialize analysis
-    //
-    HadrontherapyAnalysis* analysis = HadrontherapyAnalysis::GetInstance();
-    
 
-    // Initialise the Visualisation
-    //
-    auto visManager = new G4VisExecutive(argc, argv);
-    visManager -> Initialize();
-    
-    //** Get the pointer to the User Interface manager
-    //
-    auto UImanager = G4UImanager::GetUIpointer();
-    
-    if ( !ui ) {
-        // batch mode
-        G4String command = "/control/execute ";
-        G4String fileName = argv[1];
-        UImanager->ApplyCommand(command+fileName);
-    }
-    
-    else {
-        UImanager -> ApplyCommand("/control/macroPath macro");
-        UImanager -> ApplyCommand("/control/execute macro/defaultMacro.mac");
-        ui -> SessionStart();
-        delete ui;
-    }
-    delete visManager;
- 
-    //Stop the benchmark here
-    theTimer->Stop();
-    
-    G4cout << "The simulation took: " << theTimer->GetRealElapsed() << " s to run (real time)"
-    << G4endl;
-    
-    // Job termination
-    // Free the store: user actions, physics_list and detector_description are
-    // owned and deleted by the run manager, so they should not be deleted
-    // in the main() program !
-    
-    
-        if ( HadrontherapyMatrix * pMatrix = HadrontherapyMatrix::GetInstance() )
-    {
-        // pMatrix -> TotalEnergyDeposit();
-        pMatrix -> StoreDoseFluenceAscii();
-        
-    }
-    
-    if (HadrontherapyLet *let = HadrontherapyLet::GetInstance())
-        if(let -> doCalculation)
-        {
-            let -> LetOutput(); 	// Calculate let
-            let -> StoreLetAscii(); // Store it
-        }
-    
-    delete geometryMessenger;
-    delete geometryController;
-    delete pInteraction;
-    delete runManager;
-    delete analysis;
-    return 0;
-    
+  delete geometryMessenger;
+  delete geometryController;
+  delete pInteraction;
+  delete runManager;
+  delete analysis;
+  return 0;
 }

@@ -40,8 +40,8 @@
 //
 //----------------------------------------------------------------------------
 //
-#ifndef CRMCPiKBuilder_h
-#define CRMCPiKBuilder_h 1
+#ifndef CRMCPIKBUILDER_H
+#define CRMCPIKBUILDER_H
 
 #include "G4SystemOfUnits.hh"
 #include "G4VPiKBuilder.hh"
@@ -59,6 +59,7 @@ class CRMCPiKBuilder : public G4VPiKBuilder
     inline void SetMinEnergy(G4double aM) final override { fMin = aM; }
     inline void SetMaxEnergy(G4double aM) final override { fMax = aM; }
     using G4VPiKBuilder::Build;  // Prevent compiler warning
+
   private:
     HadronicInelasticModelCRMC* fModel;
     G4double fMin;

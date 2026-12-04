@@ -262,26 +262,25 @@ namespace G4INCL{
         ed << " Data missing: set environment variable G4INCLDATA\n"
            << " to point to the directory containing data files needed\n"
            << " by the INCL++ model" << G4endl;
-           G4Exception("G4INCLDataFile::readData()","rawppbarFS.dat, ...",
-                FatalException, ed);
+           G4Exception("G4INCLDataFile::readData()","rawppbarFS.dat, ...",FatalException, ed);
       }
-      G4String dataPath0{G4FindDataDir("G4INCLDATA")};
-      G4String dataPathnbarp(dataPath0 + "/rawnbarpFS.dat");
-      G4String dataPathnbarn(dataPath0 + "/rawnbarnFS.dat");
-      G4String dataPathnbarnk(dataPath0 + "/rawppbarFSkaonic.dat");
-      G4String dataPathnbarpk(dataPath0 + "/rawnbarpFSkaonic.dat");
+      const G4String& dataPath0{G4FindDataDir("G4INCLDATA")};
+      const G4String& dataPathnbarp(dataPath0 + "/rawnbarpFS.dat");
+      const G4String& dataPathnbarn(dataPath0 + "/rawnbarnFS.dat");
+      const G4String& dataPathnbarnk(dataPath0 + "/rawppbarFSkaonic.dat");
+      const G4String& dataPathnbarpk(dataPath0 + "/rawnbarpFSkaonic.dat");
     #else
       Config const *theConfig=theNucleus->getStore()->getConfig();
       std::string path;
       if(theConfig)
         path = theConfig->getINCLXXDataFilePath();
-      std::string dataPathnbarn(path + "/rawnbarnFS.dat");
+      const std::string& dataPathnbarn(path + "/rawnbarnFS.dat");
       INCL_DEBUG("Reading nbarn final states" << dataPathnbarn << '\n');
-      std::string dataPathnbarp(path + "/rawnbarpFS.dat");
+      const std::string& dataPathnbarp(path + "/rawnbarpFS.dat");
       INCL_DEBUG("Reading nbarp final states" << dataPathnbarp << '\n');
-      std::string dataPathnbarnk(path + "/rawppbarFSkaonic.dat");
+      const std::string& dataPathnbarnk(path + "/rawppbarFSkaonic.dat");
       INCL_DEBUG("Reading nbarn kaonic final states" << dataPathnbarnk << '\n');
-      std::string dataPathnbarpk(path + "/rawnbarpFSkaonic.dat");
+      const std::string& dataPathnbarpk(path + "/rawnbarpFSkaonic.dat");
       INCL_DEBUG("Reading nbarp kaonic final states" << dataPathnbarpk << '\n');
    #endif
     //read probabilities and particle types from file

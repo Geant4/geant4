@@ -1,10 +1,10 @@
-# 									
+#
 # Demonstrate that isotopes produced in hadronic processes
-# can be treated by RadioactiveDecay.  
+# can be treated by RadioactiveDecay.
 #
 # To register hadronic processes, uncomment corresponding lines
 # in PhysicsList.cc
-#                                                                         
+#
 /control/verbose 2
 /run/verbose 1
 #
@@ -22,18 +22,10 @@
 /process/had/rdm/noVolumes
 /process/had/rdm/selectVolume Target
 
-/gun/particle proton 
+/gun/particle proton
 /gun/energy 1 GeV
 /gun/position 0. 0. -2.4 cm
 #
 /analysis/setFileName proton
 /run/printProgress 1000
 /run/beamOn 10000
-
-
- 
-
-
-
-
-

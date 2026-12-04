@@ -52,7 +52,6 @@
 
 namespace
 {
-G4Mutex polyhedronMutex = G4MUTEX_INITIALIZER;
 G4Mutex lateralareaMutex = G4MUTEX_INITIALIZER;
 G4Mutex gentrapMutex = G4MUTEX_INITIALIZER;
 }  // namespace
@@ -148,10 +147,6 @@ G4GenericTrap& G4GenericTrap::operator=(const G4GenericTrap& rhs)
   fSurfaceArea = rhs.fSurfaceArea;
   fCubicVolume = rhs.fCubicVolume;
 
-  for (auto i = 0; i < 8; ++i)
-  {
-    fVertices[i] = rhs.fVertices[i];
-  }
   for (auto i = 0; i < 5; ++i)
   {
     fTwist[i] = rhs.fTwist[i];
@@ -523,6 +518,20 @@ G4double G4GenericTrap::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector
     G4double A = ABC * vz;
     G4double B = 0.5 * (fSurf[i].D * vx + fSurf[i].E * vy + ABCF * vz + ABC * z0);
     G4double C = fSurf[i].D * x0 + fSurf[i].E * y0 + ABCF * z0 + fSurf[i].G;
+
+    // Use Inside()'s transverse surface band for outward rays. Convex ray
+    // profiles cannot be entered later; concave profiles can have a second entry.
+    G4bool onOutgoingFace = false;
+    if (t0 == 0. && B > 0.)
+    {
+      G4double nx = fSurf[i].A * pz + fSurf[i].D;
+      G4double ny = fSurf[i].B * pz + fSurf[i].E;
+      onOutgoingFace = C * C <= halfTolerance * halfTolerance * (nx * nx + ny * ny);
+      if (onOutgoingFace && A >= 0.)
+      {
+        return kInfinity;
+      }
+    }
     if (std::abs(A) <= EPSILON)
     {
       // case 1: track is parallel to the surface
@@ -632,6 +641,12 @@ G4double G4GenericTrap::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector
     if (A < 0)
     {
       std::swap(tsurfin, tsurfout);
+    }
+
+    // Do not accept the preceding entry again after a surface exit.
+    if (onOutgoingFace && tsurfout > 0.)
+    {
+      tsurfout = 0.;
     }
 
     if (tsurfin >= tminimal && tsurfin <= tmaximal)
@@ -1694,15 +1709,14 @@ void G4GenericTrap::ComputeScratchLength()
 //
 G4Polyhedron* G4GenericTrap::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if ((fpPolyhedron == nullptr) || fRebuildPolyhedron
       || (fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
           != fpPolyhedron->GetNumberOfRotationSteps()))
   {
-    G4AutoLock l(&polyhedronMutex);
     delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
-    l.unlock();
   }
   return fpPolyhedron;
 }

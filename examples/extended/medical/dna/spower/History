@@ -1,8 +1,14 @@
 # Example spower History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+## 2026-11-11 Dmitri Konstantinov (spower-V11-04-02)
+- SteppingAction, TrackingAction: look up the G4DNAGenericIonsManager ions
+  once (static pointers) instead of calling GetIon(name), a search of a map by
+  name, at every step and track. No change of results.
 
 ## 2026-04-16 Sebastien Incerti (spower-V11-04-01)
 - removed Physics constructors

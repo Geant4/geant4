@@ -43,16 +43,23 @@
 
 #include "G4AnalysisManager.hh"
 
-G4MoleculeReactionCounterScorer::G4MoleculeReactionCounterScorer(G4String name, G4String counterName, G4int depth)
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+G4MoleculeReactionCounterScorer::G4MoleculeReactionCounterScorer(G4String name,
+                                                                 G4String counterName, G4int depth)
   : G4VPrimitiveMoleculeScorer<G4MoleculeReactionCounter, G4MoleculeReactionCounterIndex, G4String>(
       name, counterName, depth)
 {}
 
-std::tuple<G4String>
-G4MoleculeReactionCounterScorer::ConvertCounterIndexToKey(const G4MoleculeReactionCounterIndex& idx) const
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+std::tuple<G4String> G4MoleculeReactionCounterScorer::ConvertCounterIndexToKey(
+  const G4MoleculeReactionCounterIndex& idx) const
 {
   return std::make_tuple(idx.GetInfo());
 }
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void G4MoleculeReactionCounterScorer::WriteWithAnalysisManager() const
 {
@@ -84,3 +91,5 @@ void G4MoleculeReactionCounterScorer::WriteWithAnalysisManager() const
     }
   }
 }
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

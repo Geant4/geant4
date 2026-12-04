@@ -48,7 +48,7 @@ char** parsedir(char *directory,int *argc)
 {
   DIR *actualdir;
   FILE *actualfile;
-  struct dirent *entry; 
+  struct dirent *entry;
   char *buffer=0;
   struct stat status;
   char **targv=0,**ptr,**phelp;
@@ -121,8 +121,8 @@ char** parsedir(char *directory,int *argc)
 
   return targv;
 }
-		
- 
+
+
 int main (int argc, char** argv) {
 
   char static buffer[BUFSIZE],*bufferPtr,workbuf[256];
@@ -134,7 +134,7 @@ int main (int argc, char** argv) {
 
 #if defined ( _WIN32 ) || defined ( __CYGWIN__ ) || defined ( __CYGWIN32__ )
   char *ntg4tmp=0,*ntg4tmp1=0;
-  int nti; 
+  int nti;
 #endif
 
   struct libmap_
@@ -165,7 +165,7 @@ int main (int argc, char** argv) {
           break;
 	}
     }
-	  
+
   /*Adjust parameters after parsing options */
 
   if(optind<argc)
@@ -207,8 +207,8 @@ int main (int argc, char** argv) {
 	 exit(1);
       }
 	       /* discarded trailing \n, as gets() was doing */
-      if ( buffer[strlen(buffer)-1] == '\n') 
-        {   buffer[strlen(buffer)-1]='\0'; }  
+      if ( buffer[strlen(buffer)-1] == '\n')
+        {   buffer[strlen(buffer)-1]='\0'; }
 
       ptr=strtok(buffer,":\n");
 
@@ -236,7 +236,7 @@ int main (int argc, char** argv) {
 	  libmap=(struct libmap_*) malloc(sizeof(struct libmap_));
 	  libmapPtr=libmap;
 	}
-      libmapPtr->next=0;      
+      libmapPtr->next=0;
       libmapPtr->lib=strdup(ptr);
       libmapPtr->used=0;
       libmapPtr->uses=(char**)calloc(NLIBMAX,sizeof(char*));
@@ -268,8 +268,8 @@ int main (int argc, char** argv) {
 	     exit(1);
 	  }
 	       /* discarded trailing \n, as gets() was doing */
-          if ( buffer[strlen(buffer)-1] == '\n') 
-             {   buffer[strlen(buffer)-1]='\0'; }  
+          if ( buffer[strlen(buffer)-1] == '\n')
+             {   buffer[strlen(buffer)-1]='\0'; }
 
           ptr=strtok(buffer,"/");
           if(!ptr)
@@ -312,7 +312,7 @@ int main (int argc, char** argv) {
 
 #if defined ( _WIN32 ) || defined ( __CYGWIN__ ) || defined ( __CYGWIN32__ )
       ntg4tmp=getenv("G4TMP");
-      if ( ! ntg4tmp ) 
+      if ( ! ntg4tmp )
         {
            fprintf(stderr,"  ERROR: Cannot find environment variable G4TMP\n");
            exit(1);
@@ -329,16 +329,16 @@ int main (int argc, char** argv) {
       ptr=strchr(ntg4tmp1,':');
 
       while ( ptr=strchr(buffer,'\\') ) *ptr='/';
- 
+
       while (ntg4tmp1!=NULL &&  (ptr=strstr(buffer,ntg4tmp1))!=NULL )
         {
           for(nti=0;nti<strlen(ntg4tmp1);nti++) ptr[nti]=' ';
         }
 #endif
-     
+
       /* Clip target out of dependency file... */
       ptr=strtok(buffer,":");
-      
+
       /* Look for a "user" library... */
       for(libmapPtr=libmap;libmapPtr;libmapPtr=libmapPtr->next)
 	{
@@ -365,7 +365,7 @@ int main (int argc, char** argv) {
 	{
 	  /* Look for a "used" library and add it to the "user" uses list... */
 	  bufferPtr=strtok(NULL,"\n");  /* Start *after* ":". */
-	  if (!bufferPtr) 
+	  if (!bufferPtr)
 	    {
 	      fprintf(stderr,"  WARNING: It seems there is nothing after \':\' in dependency file %s.\n", rargv[i]);
 	    }
@@ -470,7 +470,7 @@ int main (int argc, char** argv) {
 			     libmapPtr1->lib);
 			}
 		    }
-		  else 
+		  else
 		    {
 		      /* Not right yet...
 		      for(pp1=libmapPtr1->uses;*pp1;pp1++)
@@ -575,11 +575,11 @@ int main (int argc, char** argv) {
     }
   else if (optm)
     {
-      /* create tmp. string libname */ 
+      /* create tmp. string libname */
       int libname_usable_size=24;
       if ( ! libname ) libname=malloc(libname_usable_size+16);
 
-      /* Write out full library list... */      
+      /* Write out full library list... */
       for(libmapPtr=libmap;libmapPtr;libmapPtr=libmapPtr->next)
       {
 	if ( strlen(libpath)+strlen(libmapPtr->lib) > libname_usable_size ) {
@@ -588,8 +588,8 @@ int main (int argc, char** argv) {
 	  libname=malloc(libname_usable_size+16);
 	}
         /* Check existance of libraries and print out only installed ones */
-	  
-	
+
+
 	snprintf(libname, libname_usable_size+16, "%s/lib%s.a", libpath, libmapPtr->lib);
         if (access(libname,R_OK))
 	{
@@ -630,7 +630,7 @@ int main (int argc, char** argv) {
 			  libmapPtr1->used=1;
 			}
 		    }
-		}	      
+		}
 	    }
 	}
 
@@ -643,7 +643,7 @@ int main (int argc, char** argv) {
 	    }
 	}
     }
-      
+
   exit(0);
-  
+
 }

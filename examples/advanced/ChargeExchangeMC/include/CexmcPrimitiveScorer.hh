@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,26 +46,23 @@
 
 #include <G4VPrimitiveScorer.hh>
 
-class  CexmcSensitiveDetectorMessenger;
+class CexmcSensitiveDetectorMessenger;
 
-
-class  CexmcPrimitiveScorer : public G4VPrimitiveScorer
+class CexmcPrimitiveScorer : public G4VPrimitiveScorer
 {
-    public:
-        explicit CexmcPrimitiveScorer( const G4String &  name );
+  public:
+    explicit CexmcPrimitiveScorer(const G4String& name);
 
-        virtual ~CexmcPrimitiveScorer();
+    virtual ~CexmcPrimitiveScorer();
 
-    public:
-        void  InitializeMessenger( void );
+  public:
+    void InitializeMessenger(void);
 
-    protected:
-        void  PrintHeader( G4int  nmbOfEntries ) const;
+  protected:
+    void PrintHeader(G4int nmbOfEntries) const;
 
-    private:
-        CexmcSensitiveDetectorMessenger *  messenger;
+  private:
+    CexmcSensitiveDetectorMessenger* messenger;
 };
 
-
 #endif
-

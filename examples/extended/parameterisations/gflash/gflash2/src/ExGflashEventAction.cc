@@ -45,7 +45,8 @@ ExGflashEventAction::ExGflashEventAction() = default;
 
 ExGflashEventAction::~ExGflashEventAction()
 {
-  if (fNevent > 0) {
+  if (fNevent > 0)
+  {
     G4cout << "Internal Real Elapsed Time /event is: " << fDtime / fNevent << G4endl;
   }
 }
@@ -87,7 +88,8 @@ void ExGflashEventAction::EndOfEventAction(const G4Event* evt)
   G4double totE = 0;
   // Read out of the crysta ECAL
   THC = (ExGflashHitsCollection*)(HCE->GetHC(fCalorimeterCollectionId));
-  if (THC) {
+  if (THC)
+  {
     /// Hits in sensitive Detector
     int n_hit = THC->entries();
     G4cout << "  " << n_hit << " hits are stored in ExGflashHitsCollection " << G4endl;
@@ -102,9 +104,11 @@ void ExGflashEventAction::EndOfEventAction(const G4Event* evt)
 
     //@@@ ExGflashEventAction: Magicnumber
     /// For all Hits in sensitive detector
-    for (int i = 0; i < n_hit; i++) {
+    for (int i = 0; i < n_hit; i++)
+    {
       G4double estep = (*THC)[i]->GetEdep() / GeV;
-      if (estep > 0.0) {
+      if (estep > 0.0)
+      {
         totE += (*THC)[i]->GetEdep() / GeV;
         G4int num = (*THC)[i]->GetCrystalNum();
 
@@ -115,9 +119,11 @@ void ExGflashEventAction::EndOfEventAction(const G4Event* evt)
     G4double max = 0;
     G4int index = 0;
     // Find crystal with maximum energy
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < 100; i++)
+    {
       // G4cout << i <<"  " << energyincrystal[i] << G4endl;
-      if (max < energyincrystal[i]) {
+      if (max < energyincrystal[i])
+      {
         max = energyincrystal[i];
         index = i;
       }
@@ -162,7 +168,8 @@ void ExGflashEventAction::EndOfEventAction(const G4Event* evt)
   G4cout << " Total energy deposited in the calorimeter: " << totE << " (GeV)" << G4endl;
   G4TrajectoryContainer* trajectoryContainer = evt->GetTrajectoryContainer();
   G4int n_trajectories = 0;
-  if (trajectoryContainer) {
+  if (trajectoryContainer)
+  {
     n_trajectories = trajectoryContainer->entries();
   }
   G4cout << "    " << n_trajectories << " trajectories stored in this event." << G4endl;

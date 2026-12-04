@@ -32,15 +32,15 @@
 //    *                                              *
 //    ************************************************
 //
-// Management and modelling of Leipzig applicator 
+// Management and modelling of Leipzig applicator
 //
 // Code by S. Guatelli
 //
-#ifndef BrachyDetectorConstructionLeipzig_H
-#define BrachyDetectorConstructionLeipzig_H 1
+#ifndef BRACHYDETECTORCONSTRUCTIONLEIPZIG_H
+#define BRACHYDETECTORCONSTRUCTIONLEIPZIG_H
 
-#include "globals.hh"
 #include "G4VUserDetectorConstruction.hh"
+#include "globals.hh"
 
 class G4VPhysicalVolume;
 class G4Sphere;
@@ -50,33 +50,33 @@ class G4VisAttributes;
 
 class BrachyDetectorConstructionLeipzig
 {
-public:
-  BrachyDetectorConstructionLeipzig();
-  ~BrachyDetectorConstructionLeipzig()=default; 
-  void ConstructLeipzig(G4VPhysicalVolume*);
-  void CleanLeipzigApplicator();
+  public:
+    BrachyDetectorConstructionLeipzig();
+    ~BrachyDetectorConstructionLeipzig() = default;
+    void ConstructLeipzig(G4VPhysicalVolume*);
+    void CleanLeipzigApplicator();
 
-private:
-  G4Tubs* fCapsule;
-  G4Sphere* fCapsuleTip;
-  G4Tubs* fIridiumCore;   
-  G4Tubs* fApplicator1;
-  G4Tubs* fApplicator2;
-  
-  G4LogicalVolume* fCapsuleLog;
-  G4LogicalVolume* fCapsuleTipLog;
-  G4LogicalVolume* fIridiumCoreLog;
-  G4LogicalVolume* fApplicator1Log;
-  G4LogicalVolume* fApplicator2Log;
- 
-  G4VPhysicalVolume* fCapsulePhys;
-  G4VPhysicalVolume* fCapsuleTipPhys;
-  G4VPhysicalVolume* fIridiumCorePhys;
-  G4VPhysicalVolume* fApplicator1Phys;
-  G4VPhysicalVolume* fApplicator2Phys;
+  private:
+    G4Tubs* fCapsule;
+    G4Sphere* fCapsuleTip;
+    G4Tubs* fIridiumCore;
+    G4Tubs* fApplicator1;
+    G4Tubs* fApplicator2;
 
-  G4VisAttributes* fSimpleCapsuleVisAtt;
-  G4VisAttributes* fSimpleCapsuleTipVisAtt;
-  G4VisAttributes* fApplicatorVisAtt;
+    G4LogicalVolume* fCapsuleLog;
+    G4LogicalVolume* fCapsuleTipLog;
+    G4LogicalVolume* fIridiumCoreLog;
+    G4LogicalVolume* fApplicator1Log;
+    G4LogicalVolume* fApplicator2Log;
+
+    G4VPhysicalVolume* fCapsulePhys;
+    G4VPhysicalVolume* fCapsuleTipPhys;
+    G4VPhysicalVolume* fIridiumCorePhys;
+    G4VPhysicalVolume* fApplicator1Phys;
+    G4VPhysicalVolume* fApplicator2Phys;
+
+    G4VisAttributes* fSimpleCapsuleVisAtt;
+    G4VisAttributes* fSimpleCapsuleTipVisAtt;
+    G4VisAttributes* fApplicatorVisAtt;
 };
 #endif

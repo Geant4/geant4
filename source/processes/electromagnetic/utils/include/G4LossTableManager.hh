@@ -182,6 +182,10 @@ class G4LossTableManager
 
     inline G4bool IsMaster() const;
 
+    inline G4int ThreadID() const;
+
+    inline G4int RunNumber() const;
+
     G4VEnergyLossProcess* GetEnergyLossProcess(const G4ParticleDefinition*);
 
     const std::vector<G4VEnergyLossProcess*>& GetEnergyLossProcessVector();
@@ -270,6 +274,7 @@ class G4LossTableManager
     G4int verbose{1};
     G4int n_loss{0};
     G4int run{-1};
+    G4int threadID{-2};
 
     G4bool all_tables_are_built{false};
     G4bool startInitialisation{false};
@@ -372,6 +377,20 @@ inline G4double G4LossTableManager::GetDEDXDispersion(const G4MaterialCutsCouple
 inline G4bool G4LossTableManager::IsMaster() const
 {
   return isMaster;
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
+
+inline G4int G4LossTableManager::ThreadID() const
+{
+  return threadID;
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
+
+inline G4int G4LossTableManager::RunNumber() const
+{
+  return run;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....

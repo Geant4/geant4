@@ -22,7 +22,7 @@ The enviromnet variable, *ROOTSYS*, is set to the root path of the ROOT package.
 - Score dose distribution in a water phantom.
 - Learn how to paralleized your applications.
 - Create a ROOT file containing histograms/trees in each node.
-  Each slave node generate a ROOT file, whose file name is different 
+  Each slave node generate a ROOT file, whose file name is different
   from each other.
 
 

@@ -251,6 +251,15 @@ G4ThreeVector G4IntersectionSolid::SurfaceNormal(const G4ThreeVector& p) const
 
 G4double G4IntersectionSolid::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) const
 {
+  if (p.mag2() > 1.e12)
+  {
+    G4double distance = DistanceToInFar(p, v);
+    if (distance >= 0.)
+    {
+      return distance;
+    }
+  }
+
   G4double dist = 0.0;
   if (Inside(p) == kInside)
   {
@@ -298,9 +307,9 @@ G4double G4IntersectionSolid::DistanceToIn(const G4ThreeVector& p, const G4Three
           pA += dA1 * v;
         }
         dA2 = dA1 + fPtrSolidA->DistanceToOut(pA, v);
+        dA1 += dA;
+        dA2 += dA;
       }
-      dA1 += dA;
-      dA2 += dA;
 
       if (doB)
       {
@@ -319,9 +328,9 @@ G4double G4IntersectionSolid::DistanceToIn(const G4ThreeVector& p, const G4Three
           pB += dB1 * v;
         }
         dB2 = dB1 + fPtrSolidB->DistanceToOut(pB, v);
+        dB1 += dB;
+        dB2 += dB;
       }
-      dB1 += dB;
-      dB2 += dB;
 
       // check if they overlap
 
@@ -332,9 +341,9 @@ G4double G4IntersectionSolid::DistanceToIn(const G4ThreeVector& p, const G4Three
           return dB1;
         }
 
-        dA = dA2;
+        dA = std::max(dA2, dB1);
         pA = p + dA * v;  // continue from here
-        wA = kSurface;
+        wA = fPtrSolidA->Inside(pA);
         doA = true;
         doB = false;
       }
@@ -345,17 +354,18 @@ G4double G4IntersectionSolid::DistanceToIn(const G4ThreeVector& p, const G4Three
           return dA1;
         }
 
-        dB = dB2;
+        dB = std::max(dB2, dA1);
         pB = p + dB * v;  // continue from here
-        wB = kSurface;
+        wB = fPtrSolidB->Inside(pB);
         doB = true;
         doA = false;
       }
     }
+    dist = kInfinity;
   }
 #ifdef G4BOOLDEBUG
   G4Exception("G4IntersectionSolid::DistanceToIn(p,v)", "GeomSolids0001", JustWarning,
-              "Reached maximum number of iterations! Returning zero.");
+              "Reached maximum number of iterations! Returning kInfinity.");
 #endif
   return dist;
 }

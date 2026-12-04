@@ -26,8 +26,8 @@
 /// \file ExGflashActionInitialization.hh
 /// \brief Definition of the ExGflashActionInitialization class
 
-#ifndef ExGflashActionInitialization_h
-#define ExGflashActionInitialization_h 1
+#ifndef EXGFLASHACTIONINITIALIZATION_H
+#define EXGFLASHACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
@@ -37,7 +37,6 @@
 class ExGflashActionInitialization : public G4VUserActionInitialization
 {
   public:
-
     ExGflashActionInitialization();
     ~ExGflashActionInitialization() override;
 

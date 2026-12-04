@@ -4,8 +4,8 @@
 # In[1]:
 
 
-# To run, change the links and definitions in this script and 
-# type in the terminal containing the file 
+# To run, change the links and definitions in this script and
+# type in the terminal containing the file
 # $python3 createSDD.py
 
 # Author contact, Konstantinos Chatzipapas, chatzipa@cenbg.in2p3.fr, 14/03/2022
@@ -50,10 +50,10 @@ dnaDensity = 1.2*1e07
 # Define cell cycle phase (use G0 (1), G1 (2), S (3), G2 (4) and M (5), together with percentage, e.g [3,0.7] indicates a cell 70% of the way through S phase)
 cellCyclePhase = "0, 0.0"
 
-# Define DNA structure :  whole nucleus (0), a heterochromatin region (1), 
-                        # euchromatin region (2), 
-                        # a mixed (heterochromatin and euchromatin) region (3), 
-                        # single DNA fiber (4), DNA wrapped around a single histone (5), 
+# Define DNA structure :  whole nucleus (0), a heterochromatin region (1),
+                        # euchromatin region (2),
+                        # a mixed (heterochromatin and euchromatin) region (3),
+                        # single DNA fiber (4), DNA wrapped around a single histone (5),
                         # DNA plasmid (6) or a simple circular (7) or straight (8) DNA section.
 dnaStructure = 4
 nakedWet = 1            # naked (0), wet (1)
@@ -185,7 +185,7 @@ with open(iMacFile, 'r') as infile:
         if spl[0] =="/dnadamage/directDamageUpper":
             directDamageU = spl[1]
             #print(directDamageU)
-        if spl[0] =="/scheduler/endTime": 
+        if spl[0] =="/scheduler/endTime":
             time = spl[1]
             spl2 = spl[2].split("\n")
             timeUnit = spl2[0]
@@ -197,7 +197,7 @@ with open(iMacFile, 'r') as infile:
 
 # Creating SDD file
 with open(outputFile, 'w') as ofile:
-# Starting with header part of SDD file    
+# Starting with header part of SDD file
     ofile.write("\nSDD version, SDDv1.0;\n")
     ofile.write("Software, MolecularDNA;\n")
     ofile.write("Author contact, Konstantinos Chatzipapas, chatzipa@cenbg.in2p3.fr, "
@@ -212,16 +212,16 @@ with open(outputFile, 'w') as ofile:
     ofile.write("Source, Monoenergetic "+sourceShape+" "+particle+" "+sourceTropus+"tropic,")
     ofile.write(" centered at "+sourceX+" "+sourceY+" "+sourceZ+" "+sourceUnits)
     ofile.write(" of a cell nucleus, containing a free DNA segment. Energy: ")
-    ofile.write(str(energy)+" "+energyUnits+";\n") 
+    ofile.write(str(energy)+" "+energyUnits+";\n")
     ######
     ofile.write("Source type, "+str(sourceType)+";\n")   # Needs improvement
     ofile.write("Incident particles, "+str(incidentParticles)+";\n")
     ofile.write("Mean particle energy, "+str(energy)+" MeV;\n")
     ofile.write("Energy distribution, "+energyDistribution+";\n")   # Needs improvement
     ofile.write("Particle fraction, "+str(particleFraction)+";\n")   # Needs improvement
-    
+
     f = root.TFile(iRootFile)
-    
+
     eVtoJ = 1.60218e-19
 
     mass = 997 * 4 * 3.141592 * r3 / 3     # density * 4/3 * pi * r3
@@ -237,9 +237,9 @@ with open(outputFile, 'w') as ofile:
 
     # Calculate the absorbed dose
     amountDoseFluence = acc_edep * eVtoJ / mass    # Dose in Gy
-    
-    
-    
+
+
+
     ofile.write("Dose or fluence, "+str(doseFluence)+", "+str(amountDoseFluence)+";\n")   # Needs improvement
     ofile.write("Dose rate, "+str(doseRate)+";\n")
     ofile.write("Irradiation target, Simple free DNA fragment in a "+targetShape+" with ")
@@ -267,20 +267,20 @@ with open(outputFile, 'w') as ofile:
     number = 0
     gTree = f.Get("tuples/primary_source")
     number += gTree.GetEntries()
-    
+
     nEntries = 0
     fTree = f.Get("tuples/damage")
     nEntries += fTree.GetEntries()
     #print (nEntries)
-    
+
     ofile.write("Damage and primary count, "+str(nEntries)+", "+str(number)+";\n")
     ofile.write("Data entries, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0;\n")
     ofile.write("Data was generated in minimal output format and used as an example. ")
     ofile.write("Please modify description to match different conditions;\n")
     ofile.write("\n***EndOfHeader***;\n\n")
 
-#############################################################################################    
-# Writing the data part of SDD file    
+#############################################################################################
+# Writing the data part of SDD file
     currentEvent = 0
     Primaryflag = True
     Eventflag = False
@@ -307,7 +307,7 @@ with open(outputFile, 'w') as ofile:
                 #print (entry.TypeClassification, entry.SourceClassification)
         else:
             DSB = 0
-            
+
         #print(DSB)
         if Primaryflag:
             #print("True")
@@ -331,6 +331,3 @@ with open(outputFile, 'w') as ofile:
 # In[8]:
 
 print("Output file: ", outputFile)
-
-
-

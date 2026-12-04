@@ -26,8 +26,8 @@
 /// \file ExTGRunAction.hh
 /// \brief Definition of the ExTGRunAction class
 
-#ifndef ExTGRunAction_h
-#define ExTGRunAction_h 1
+#ifndef EXTGRUNACTION_H
+#define EXTGRUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"

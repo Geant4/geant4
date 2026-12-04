@@ -50,7 +50,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Tested platforms:
     + Linux, gcc-4.8.5.
@@ -115,7 +115,7 @@ List of features and fixes included in this Beta release since 10.5.p01:
 
   o Event:
     -----
-    + G4SPSPosDistribution: added accessor methods for volume confinement 
+    + G4SPSPosDistribution: added accessor methods for volume confinement
       Addressing GitHub PR #7.
 
   o Externals:
@@ -333,7 +333,7 @@ List of features and fixes included in this Beta release since 10.5.p01:
       to source file. Added some consts qualifiers.
     + cross_sections
       o G4NeutrinoElectronNcXsc, G4NeutrinoElectronTotXsc: high energy
-        extension of neutrino-electron cross sections, for both 
+        extension of neutrino-electron cross sections, for both
         charged-current and neutral-current interactions (M_W and M_Z
         propagator factors and Glashow resonance), for all neutrino and
         anti-neutrino flavours.
@@ -344,7 +344,7 @@ List of features and fixes included in this Beta release since 10.5.p01:
         already known value of the log-kinetic energy in the cross-sections
         table log-vector accesses.
       o G4NeutronCaptureXS, G4NeutronElasticXS, G4NeutronInelasticXS
-        G4ParticleInelasticXS: code clean-up, assuming usage of the new 
+        G4ParticleInelasticXS: code clean-up, assuming usage of the new
         data-set G4PARTICLEXSDATA2.0; removed unused variables and methods;
         use only methods with logarithm of energy.
       o G4ParticleInelasticXS: set verbosity to 0.
@@ -429,7 +429,7 @@ List of features and fixes included in this Beta release since 10.5.p01:
       o Fixed in G4NuMuNucelusCc(Nc)Model for kinematics of quasi-elastic
         neutrino scattering.
     + models/management
-      o G4HadronicInteractionRegistry: fixed typo in comments, removed unused 
+      o G4HadronicInteractionRegistry: fixed typo in comments, removed unused
         Boolean flag.
     + models/particle_hp
       o Fix to deal with incorrect excitation energy when charged particles are
@@ -597,7 +597,7 @@ List of features and fixes included in this Beta release since 10.5.p01:
     + advanced/nanobeam
       o Include G4Types.hh header in main(), before use of G4MULTITHREADED.
     + advanced/underground_physics
-      o DMXPhysicsList: added Glauber-Gribov cross-section for all elastic 
+      o DMXPhysicsList: added Glauber-Gribov cross-section for all elastic
         processes.
     + extended/biasing/B03
       o B03PhysicsList: explicitly define hadronic cross-sections.
@@ -682,4 +682,3 @@ List of features and fixes included in this Beta release since 10.5.p01:
       o In Run, replaced G4RadioactiveDecay with G4Radioactivation.
 
  ----------------------------------------------------------------------------
- 

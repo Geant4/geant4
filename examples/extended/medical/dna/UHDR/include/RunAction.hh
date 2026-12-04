@@ -33,8 +33,8 @@
 // J. Comput. Phys. 274 (2014) 841-882
 // The Geant4-DNA web site is available at http://geant4-dna.org
 
-#ifndef _RunAction_h
-#define _RunAction_h 1
+#ifndef _RUNACTION_H
+#define _RUNACTION_H
 
 #include "G4THitsMap.hh"
 #include "G4UserRunAction.hh"

@@ -55,51 +55,61 @@ G4VPhysicalVolume* Par02DetectorConstruction::Construct()
   // information regarding which Geant4 volumes have a fast simulation model.
 
   const G4GDMLAuxMapType* aAuxMap = parser.GetAuxMap();
-  for (G4GDMLAuxMapType::const_iterator iter = aAuxMap->begin(); iter != aAuxMap->end(); ++iter) {
+  for (G4GDMLAuxMapType::const_iterator iter = aAuxMap->begin(); iter != aAuxMap->end(); ++iter)
+  {
     for (G4GDMLAuxListType::const_iterator vit = (*iter).second.begin();
          vit != (*iter).second.end(); ++vit)
     {
-      if ((*vit).type == "FastSimModel") {
+      if ((*vit).type == "FastSimModel")
+      {
         G4LogicalVolume* myvol = (*iter).first;
-        if ((myvol->GetName()).find("Tracker") != std::string::npos) {
+        if ((myvol->GetName()).find("Tracker") != std::string::npos)
+        {
           fTrackerList.push_back(new G4Region(myvol->GetName()));
           fTrackerList.back()->AddRootLogicalVolume(myvol);
           G4cout << G4endl << "tracker !!!" << G4endl;
         }
-        else if ((myvol->GetName()).find("HCal") != std::string::npos) {
+        else if ((myvol->GetName()).find("HCal") != std::string::npos)
+        {
           fHCalList.push_back(new G4Region(myvol->GetName()));
           fHCalList.back()->AddRootLogicalVolume(myvol);
           G4cout << G4endl << "hcal !!!" << G4endl;
         }
-        else if ((myvol->GetName()).find("ECal") != std::string::npos) {
+        else if ((myvol->GetName()).find("ECal") != std::string::npos)
+        {
           fECalList.push_back(new G4Region(myvol->GetName()));
           fECalList.back()->AddRootLogicalVolume(myvol);
           G4cout << G4endl << "ecal !!!" << G4endl;
         }
-        else if ((myvol->GetName()).find("Muon") != std::string::npos) {
+        else if ((myvol->GetName()).find("Muon") != std::string::npos)
+        {
           fMuonList.push_back(new G4Region(myvol->GetName()));
           fMuonList.back()->AddRootLogicalVolume(myvol);
         }
-        else {
+        else
+        {
           G4cout << G4endl << "NOT A KNOWN DETECTOR !!!" << G4endl;
         }
       }
     }
   }
-  for (G4int iterTracker = 0; iterTracker < G4int(fTrackerList.size()); iterTracker++) {
+  for (G4int iterTracker = 0; iterTracker < G4int(fTrackerList.size()); iterTracker++)
+  {
     fTrackerList[iterTracker]->SetProductionCuts(new G4ProductionCuts());
     fTrackerList[iterTracker]->GetProductionCuts()->SetProductionCut(
       1.0
       * ((*fTrackerList[iterTracker]->GetRootLogicalVolumeIterator())->GetMaterial()->GetRadlen()));
     fTrackerList[iterTracker]->GetProductionCuts()->SetProductionCut(1.0 * m, idxG4GammaCut);
   }
-  for (G4int iterECal = 0; iterECal < G4int(fECalList.size()); iterECal++) {
+  for (G4int iterECal = 0; iterECal < G4int(fECalList.size()); iterECal++)
+  {
     fECalList[iterECal]->SetProductionCuts(new G4ProductionCuts());
     fECalList[iterECal]->GetProductionCuts()->SetProductionCut(
       0.5 * ((*fECalList[iterECal]->GetRootLogicalVolumeIterator())->GetMaterial()->GetRadlen()));
     fECalList[iterECal]->GetProductionCuts()->SetProductionCut(0.1 * m, idxG4GammaCut);
   }
-  for (G4int iterHCal = 0; iterHCal < G4int(fHCalList.size()); iterHCal++) {
+  for (G4int iterHCal = 0; iterHCal < G4int(fHCalList.size()); iterHCal++)
+  {
     fHCalList[iterHCal]->SetProductionCuts(new G4ProductionCuts());
     fHCalList[iterHCal]->GetProductionCuts()->SetProductionCut(
       0.5 * ((*fHCalList[iterHCal]->GetRootLogicalVolumeIterator())->GetMaterial()->GetRadlen()));
@@ -114,7 +124,8 @@ G4VPhysicalVolume* Par02DetectorConstruction::Construct()
 
 void Par02DetectorConstruction::ConstructSDandField()
 {
-  for (G4int iterTracker = 0; iterTracker < G4int(fTrackerList.size()); iterTracker++) {
+  for (G4int iterTracker = 0; iterTracker < G4int(fTrackerList.size()); iterTracker++)
+  {
     // Bound the fast simulation model for the tracker subdetector
     // to all the corresponding Geant4 regions
     Par02FastSimModelTracker* fastSimModelTracker = new Par02FastSimModelTracker(
@@ -123,7 +134,8 @@ void Par02DetectorConstruction::ConstructSDandField()
     // Register the fast simulation model for deleting
     G4AutoDelete::Register(fastSimModelTracker);
   }
-  for (G4int iterECal = 0; iterECal < G4int(fECalList.size()); iterECal++) {
+  for (G4int iterECal = 0; iterECal < G4int(fECalList.size()); iterECal++)
+  {
     // Bound the fast simulation model for the electromagnetic calorimeter
     // to all the corresponding Geant4 regions
     Par02FastSimModelEMCal* fastSimModelEMCal = new Par02FastSimModelEMCal(
@@ -132,7 +144,8 @@ void Par02DetectorConstruction::ConstructSDandField()
     // Register the fast simulation model for deleting
     G4AutoDelete::Register(fastSimModelEMCal);
   }
-  for (G4int iterHCal = 0; iterHCal < G4int(fHCalList.size()); iterHCal++) {
+  for (G4int iterHCal = 0; iterHCal < G4int(fHCalList.size()); iterHCal++)
+  {
     // Bound the fast simulation model for the hadronic calorimeter
     // to all the corresponding Geant4 regions
     Par02FastSimModelHCal* fastSimModelHCal = new Par02FastSimModelHCal(

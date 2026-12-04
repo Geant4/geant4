@@ -23,11 +23,12 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-//GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example 
+// GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example
 
-//Authors and contributors
+// Authors and contributors
 
-// Author list to be updated, with names of co-authors and contributors from National Institute of Radiological Sciences (NIRS)
+// Author list to be updated, with names of co-authors and contributors from National Institute of
+// Radiological Sciences (NIRS)
 
 // Abdella M. Ahmed (1, 2), Andrew Chacon (1, 2), Harley Rutherford (1, 2),
 // Hideaki Tashima (3), Go Akamatsu (3), Akram Mohammadi (3), Eiji Yoshida (3), Taiga Yamaya (3)
@@ -37,36 +38,35 @@
 // (2) University of Wollongong, Australia
 // (3) National Institute of Radiological Sciences, Japan
 
-//The header file consists of specification if the scanner geometry
+// The header file consists of specification if the scanner geometry
 
-//Number of crystals (scintillators) in the DOI (x), tangential (y) and axial (z) direction. 
+// Number of crystals (scintillators) in the DOI (x), tangential (y) and axial (z) direction.
 #define numberOfCrystal_DOI 4
 #define numberOfCrystal_tangential 16
 #define numberOfCrystal_axial 16
 
-//size of the crystals in the DOI (x), tangential (y) and axial (z) direction. 
-#define sizeOfCrystal_DOI 7.5*mm
-#define sizeOfCrystal_tangential 2.8*mm
-#define sizeOfCrystal_axial 2.8*mm
+// size of the crystals in the DOI (x), tangential (y) and axial (z) direction.
+#define sizeOfCrystal_DOI 7.5 * mm
+#define sizeOfCrystal_tangential 2.8 * mm
+#define sizeOfCrystal_axial 2.8 * mm
 
-//Inter crystal gap between crystals. 
-#define crystalGap_DOI 0.0*mm
-#define crystalGap_tangential 0.08*mm
-#define crystalGap_axial 0.08*mm
+// Inter crystal gap between crystals.
+#define crystalGap_DOI 0.0 * mm
+#define crystalGap_tangential 0.08 * mm
+#define crystalGap_axial 0.08 * mm
 
-
-
-//Define Aluminum thickness cover for the detector
+// Define Aluminum thickness cover for the detector
 #define AluminumCoverThickness 0.3 * mm
 
-//Number of PET detectors per ring
+// Number of PET detectors per ring
 #define numberOfDetector_perRing 40
 
-//Number of rings in the PET system 
+// Number of rings in the PET system
 #define numberOfRings 4
 
-//Radius of the PET system. Note that the radius is defined between to opposing sensitive detectors (It does not include detector block cover).
+// Radius of the PET system. Note that the radius is defined between to opposing sensitive detectors
+// (It does not include detector block cover).
 #define scannerRadius 330 * mm
 
-//Gap between two adjacent rings. There are three gaps in four ring PET system
+// Gap between two adjacent rings. There are three gaps in four ring PET system
 #define ringGap 10.4 * mm

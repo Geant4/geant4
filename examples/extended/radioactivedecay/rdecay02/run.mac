@@ -19,7 +19,11 @@
 #
 /analysis/setFileName rdecay02
 /analysis/h1/set 6 100 0. 2. MeV
-###/analysis/ntuple/setActivation 3 true
+#Uncomment all the next 4 lines if ntuple analysis is needed, generate large file
+#/analysis/ntuple/setActivation 0 true
+#/analysis/ntuple/setActivation 1 true
+#/analysis/ntuple/setActivation 2 true
+#/analysis/ntuple/setActivation 3 true
 #
 /run/printProgress 1000
 /run/beamOn 10000

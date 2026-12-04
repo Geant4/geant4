@@ -70,6 +70,8 @@ G4EnclosingCylinder::G4EnclosingCylinder(const G4ReduciblePolygon* rz, G4bool th
   // Add safety
   //
   radius += 10 * kCarTolerance;
+  // Preserve the rejection of degenerate profiles with a negative radius.
+  radius2 = radius * std::abs(radius);
   zLo -= 10 * kCarTolerance;
   zHi += 10 * kCarTolerance;
 }
@@ -89,7 +91,7 @@ G4EnclosingCylinder::G4EnclosingCylinder(__void__&)
 //
 G4bool G4EnclosingCylinder::MustBeOutside(const G4ThreeVector& p) const
 {
-  if (p.perp() > radius)
+  if (p.perp2() > radius2)
   {
     return true;
   }
@@ -150,7 +152,7 @@ G4bool G4EnclosingCylinder::ShouldMiss(const G4ThreeVector& p, const G4ThreeVect
     return true;
   }
 
-  if (p.perp() > radius)
+  if (p.perp2() > radius2)
   {
     G4double dot = p.x() * v.x() + p.y() * v.y();
     if (dot > 0)

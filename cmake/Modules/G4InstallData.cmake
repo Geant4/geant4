@@ -403,7 +403,7 @@ function(geant4_install_dataset _name _destination _timeout)
 
   message(STATUS "Configuring download of missing dataset ${_name} (${_ds_version})")
 
-  # - Dispatch to ExternalProject 
+  # - Dispatch to ExternalProject
   include(ExternalProject)
 
   # - We want to retain timestamps in extracted archives as the data files
@@ -495,4 +495,3 @@ geant4_configure_datasets(
   DOWNLOAD    ${GEANT4_INSTALL_DATA}
   TIMEOUT     ${GEANT4_INSTALL_DATA_TIMEOUT}
   )
-

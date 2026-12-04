@@ -101,10 +101,10 @@ std::ostream& operator<<(std::ostream& flux, const G4Isotope* isotope)
 
   // clang-format off
   flux
-    << " Isotope: " << std::setw(5) << isotope->fName 
-    << "   Z = " << std::setw(2)    << isotope->fZ 
+    << " Isotope: " << std::setw(5) << isotope->fName
+    << "   Z = " << std::setw(2)    << isotope->fZ
     << "   N = " << std::setw(3)    << isotope->fN
-    << "   A = " << std::setw(6) << std::setprecision(2) 
+    << "   A = " << std::setw(6) << std::setprecision(2)
     << (isotope->fA)/(g/mole) << " g/mole";
   // clang-format on
 

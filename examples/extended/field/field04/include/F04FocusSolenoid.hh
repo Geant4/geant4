@@ -26,8 +26,8 @@
 /// \file F04FocusSolenoid.hh
 /// \brief Definition of the F04FocusSolenoid class
 
-#ifndef F04FocusSolenoid_h
-#define F04FocusSolenoid_h 1
+#ifndef F04FOCUSSOLENOID_H
+#define F04FOCUSSOLENOID_H
 
 #include "F04SimpleSolenoid.hh"
 

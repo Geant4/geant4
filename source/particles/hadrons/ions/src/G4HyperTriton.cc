@@ -66,7 +66,7 @@ G4HyperTriton* G4HyperTriton::Definition()
                                      0,               0,             0,
                              "nucleus",               0,            +3,   1010010030,
                                  false,       0.2631*ns,       nullptr,
-		                 false,        "static",   -1010010030, 
+		                 false,        "static",   -1010010030,
 		                   0.0,                0                             );
     // clang-format on
 

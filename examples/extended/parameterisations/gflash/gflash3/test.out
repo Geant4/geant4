@@ -16,7 +16,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -43,16 +43,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -140,7 +136,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -313,6 +308,32 @@ CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -326,6 +347,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 TeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -338,6 +372,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -370,6 +443,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -562,6 +661,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -822,7 +947,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -841,9 +966,9 @@ Max 2J for sampling of angular correlations         10
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.00663834
+Internal Real Elapsed Time is: 0.00683977
 Internal System Elapsed Time: 0
-Internal GetUserElapsed Time: 0
+Internal GetUserElapsed Time: 0.01
 ******************************************
  ------ ExGflashEventAction::End of event nr. 0  -----
   12606 hits are stored in ExGflashHitsCollection 
@@ -856,9 +981,9 @@ Internal GetUserElapsed Time: 0
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.00314791
+Internal Real Elapsed Time is: 0.00382867
 Internal System Elapsed Time: 0
-Internal GetUserElapsed Time: 0.01
+Internal GetUserElapsed Time: 0
 ******************************************
  ------ ExGflashEventAction::End of event nr. 1  -----
   11977 hits are stored in ExGflashHitsCollection 
@@ -871,7 +996,7 @@ Internal GetUserElapsed Time: 0.01
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.00305871
+Internal Real Elapsed Time is: 0.00296368
 Internal System Elapsed Time: 0
 Internal GetUserElapsed Time: 0
 ******************************************
@@ -886,9 +1011,9 @@ Internal GetUserElapsed Time: 0
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.00322456
+Internal Real Elapsed Time is: 0.00307908
 Internal System Elapsed Time: 0
-Internal GetUserElapsed Time: 0
+Internal GetUserElapsed Time: 0.01
 ******************************************
  ------ ExGflashEventAction::End of event nr. 3  -----
   11960 hits are stored in ExGflashHitsCollection 
@@ -901,9 +1026,9 @@ Internal GetUserElapsed Time: 0
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.00314629
+Internal Real Elapsed Time is: 0.00306091
 Internal System Elapsed Time: 0
-Internal GetUserElapsed Time: 0.01
+Internal GetUserElapsed Time: 0
 ******************************************
  ------ ExGflashEventAction::End of event nr. 4  -----
   11898 hits are stored in ExGflashHitsCollection 
@@ -916,7 +1041,7 @@ Internal GetUserElapsed Time: 0.01
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.00305431
+Internal Real Elapsed Time is: 0.00290615
 Internal System Elapsed Time: 0
 Internal GetUserElapsed Time: 0
 ******************************************
@@ -931,9 +1056,9 @@ Internal GetUserElapsed Time: 0
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.00309699
+Internal Real Elapsed Time is: 0.00293908
 Internal System Elapsed Time: 0
-Internal GetUserElapsed Time: 0
+Internal GetUserElapsed Time: 0.01
 ******************************************
  ------ ExGflashEventAction::End of event nr. 6  -----
   11912 hits are stored in ExGflashHitsCollection 
@@ -946,9 +1071,9 @@ Internal GetUserElapsed Time: 0
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.00319892
+Internal Real Elapsed Time is: 0.00306178
 Internal System Elapsed Time: 0
-Internal GetUserElapsed Time: 0.01
+Internal GetUserElapsed Time: 0
 ******************************************
  ------ ExGflashEventAction::End of event nr. 7  -----
   11962 hits are stored in ExGflashHitsCollection 
@@ -961,7 +1086,7 @@ Internal GetUserElapsed Time: 0.01
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.00310566
+Internal Real Elapsed Time is: 0.00329732
 Internal System Elapsed Time: 0
 Internal GetUserElapsed Time: 0
 ******************************************
@@ -976,9 +1101,9 @@ Internal GetUserElapsed Time: 0
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.00340676
+Internal Real Elapsed Time is: 0.00356281
 Internal System Elapsed Time: 0
-Internal GetUserElapsed Time: 0
+Internal GetUserElapsed Time: 0.01
 ******************************************
  ------ ExGflashEventAction::End of event nr. 9  -----
   11904 hits are stored in ExGflashHitsCollection 
@@ -993,158 +1118,158 @@ number of event = 10
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.470362
+Internal Real Elapsed Time is: 0.46724
 Internal System Elapsed Time: 0.02
-Internal GetUserElapsed Time: 0.45
+Internal GetUserElapsed Time: 0.44
 ******************************************
  ------ ExGflashEventAction::End of event nr. 0  -----
-  188054 hits are stored in ExGflashHitsCollection 
-   e1  12.6135   e3x3  47.2683    e5x5  47.9735 (GeV)
-   num1  47144   num3x3  178744    num5x5  181744
- Total energy deposited in the calorimeter: 49.3584 (GeV)
+  194569 hits are stored in ExGflashHitsCollection 
+   e1  12.168   e3x3  47.5712    e5x5  48.2306 (GeV)
+   num1  46053   num3x3  185797    num5x5  188673
+ Total energy deposited in the calorimeter: 49.5789 (GeV)
     0 trajectories stored in this event.
  ------ Start ExGflashEventAction ----- 
  Start generating event Nr 1
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.479514
+Internal Real Elapsed Time is: 0.461056
 Internal System Elapsed Time: 0
-Internal GetUserElapsed Time: 0.48
+Internal GetUserElapsed Time: 0.46
 ******************************************
  ------ ExGflashEventAction::End of event nr. 1  -----
-  192457 hits are stored in ExGflashHitsCollection 
-   e1  13.187   e3x3  47.7808    e5x5  48.3825 (GeV)
-   num1  49689   num3x3  184435    num5x5  187121
- Total energy deposited in the calorimeter: 49.5982 (GeV)
+  196789 hits are stored in ExGflashHitsCollection 
+   e1  12.1764   e3x3  47.6158    e5x5  48.328 (GeV)
+   num1  46403   num3x3  187911    num5x5  190907
+ Total energy deposited in the calorimeter: 49.5933 (GeV)
     0 trajectories stored in this event.
  ------ Start ExGflashEventAction ----- 
  Start generating event Nr 2
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.463257
+Internal Real Elapsed Time is: 0.47604
 Internal System Elapsed Time: 0
-Internal GetUserElapsed Time: 0.46
+Internal GetUserElapsed Time: 0.45
 ******************************************
  ------ ExGflashEventAction::End of event nr. 2  -----
-  192344 hits are stored in ExGflashHitsCollection 
-   e1  12.8346   e3x3  47.6928    e5x5  48.3222 (GeV)
-   num1  47752   num3x3  183969    num5x5  186650
- Total energy deposited in the calorimeter: 49.6017 (GeV)
+  195844 hits are stored in ExGflashHitsCollection 
+   e1  12.9206   e3x3  47.7277    e5x5  48.4278 (GeV)
+   num1  49145   num3x3  187389    num5x5  190303
+ Total energy deposited in the calorimeter: 49.7225 (GeV)
     0 trajectories stored in this event.
  ------ Start ExGflashEventAction ----- 
  Start generating event Nr 3
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.466937
+Internal Real Elapsed Time is: 0.454407
 Internal System Elapsed Time: 0
-Internal GetUserElapsed Time: 0.46
+Internal GetUserElapsed Time: 0.45
 ******************************************
  ------ ExGflashEventAction::End of event nr. 3  -----
-  194516 hits are stored in ExGflashHitsCollection 
-   e1  12.6138   e3x3  47.5896    e5x5  48.2904 (GeV)
-   num1  47271   num3x3  185039    num5x5  188075
- Total energy deposited in the calorimeter: 49.7352 (GeV)
+  190922 hits are stored in ExGflashHitsCollection 
+   e1  13.3922   e3x3  47.7005    e5x5  48.39 (GeV)
+   num1  49803   num3x3  182520    num5x5  185474
+ Total energy deposited in the calorimeter: 49.6902 (GeV)
     0 trajectories stored in this event.
  ------ Start ExGflashEventAction ----- 
  Start generating event Nr 4
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.464569
-Internal System Elapsed Time: 0
-Internal GetUserElapsed Time: 0.46
+Internal Real Elapsed Time is: 0.4744
+Internal System Elapsed Time: 0.01
+Internal GetUserElapsed Time: 0.47
 ******************************************
  ------ ExGflashEventAction::End of event nr. 4  -----
-  195413 hits are stored in ExGflashHitsCollection 
-   e1  12.8172   e3x3  47.7436    e5x5  48.4328 (GeV)
-   num1  48678   num3x3  186892    num5x5  189918
- Total energy deposited in the calorimeter: 49.6761 (GeV)
+  192644 hits are stored in ExGflashHitsCollection 
+   e1  12.4181   e3x3  47.381    e5x5  48.0599 (GeV)
+   num1  47743   num3x3  184082    num5x5  186996
+ Total energy deposited in the calorimeter: 49.4191 (GeV)
     0 trajectories stored in this event.
  ------ Start ExGflashEventAction ----- 
  Start generating event Nr 5
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.477561
+Internal Real Elapsed Time is: 0.48034
 Internal System Elapsed Time: 0
 Internal GetUserElapsed Time: 0.48
 ******************************************
  ------ ExGflashEventAction::End of event nr. 5  -----
-  194920 hits are stored in ExGflashHitsCollection 
-   e1  13.0253   e3x3  47.7154    e5x5  48.4788 (GeV)
-   num1  49387   num3x3  186298    num5x5  189561
- Total energy deposited in the calorimeter: 49.7544 (GeV)
+  194908 hits are stored in ExGflashHitsCollection 
+   e1  12.1909   e3x3  47.6597    e5x5  48.3525 (GeV)
+   num1  47159   num3x3  185774    num5x5  188885
+ Total energy deposited in the calorimeter: 49.5967 (GeV)
     0 trajectories stored in this event.
  ------ Start ExGflashEventAction ----- 
  Start generating event Nr 6
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.45837
+Internal Real Elapsed Time is: 0.45196
 Internal System Elapsed Time: 0
 Internal GetUserElapsed Time: 0.45
 ******************************************
  ------ ExGflashEventAction::End of event nr. 6  -----
-  194320 hits are stored in ExGflashHitsCollection 
-   e1  12.2056   e3x3  47.351    e5x5  48.0915 (GeV)
-   num1  46420   num3x3  185154    num5x5  188301
- Total energy deposited in the calorimeter: 49.5286 (GeV)
+  193565 hits are stored in ExGflashHitsCollection 
+   e1  12.4395   e3x3  47.1715    e5x5  47.8564 (GeV)
+   num1  47746   num3x3  184689    num5x5  187795
+ Total energy deposited in the calorimeter: 49.1198 (GeV)
     0 trajectories stored in this event.
  ------ Start ExGflashEventAction ----- 
  Start generating event Nr 7
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.467404
-Internal System Elapsed Time: 0.01
+Internal Real Elapsed Time is: 0.460008
+Internal System Elapsed Time: 0
 Internal GetUserElapsed Time: 0.46
 ******************************************
  ------ ExGflashEventAction::End of event nr. 7  -----
-  189338 hits are stored in ExGflashHitsCollection 
-   e1  12.485   e3x3  47.6436    e5x5  48.4085 (GeV)
-   num1  45995   num3x3  180206    num5x5  183630
- Total energy deposited in the calorimeter: 49.7244 (GeV)
+  192702 hits are stored in ExGflashHitsCollection 
+   e1  12.9865   e3x3  47.5062    e5x5  48.2879 (GeV)
+   num1  48598   num3x3  183108    num5x5  186387
+ Total energy deposited in the calorimeter: 49.7047 (GeV)
     0 trajectories stored in this event.
  ------ Start ExGflashEventAction ----- 
  Start generating event Nr 8
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.458184
-Internal System Elapsed Time: 0
+Internal Real Elapsed Time is: 0.462003
+Internal System Elapsed Time: 0.01
 Internal GetUserElapsed Time: 0.45
 ******************************************
  ------ ExGflashEventAction::End of event nr. 8  -----
-  192440 hits are stored in ExGflashHitsCollection 
-   e1  12.821   e3x3  47.6565    e5x5  48.3417 (GeV)
-   num1  47123   num3x3  183183    num5x5  186331
- Total energy deposited in the calorimeter: 49.6775 (GeV)
+  197427 hits are stored in ExGflashHitsCollection 
+   e1  12.7345   e3x3  47.591    e5x5  48.2558 (GeV)
+   num1  50128   num3x3  188134    num5x5  191002
+ Total energy deposited in the calorimeter: 49.6501 (GeV)
     0 trajectories stored in this event.
  ------ Start ExGflashEventAction ----- 
  Start generating event Nr 9
 
 
 ******************************************
-Internal Real Elapsed Time is: 0.47065
+Internal Real Elapsed Time is: 0.47374
 Internal System Elapsed Time: 0
 Internal GetUserElapsed Time: 0.47
 ******************************************
  ------ ExGflashEventAction::End of event nr. 9  -----
-  190518 hits are stored in ExGflashHitsCollection 
-   e1  12.1217   e3x3  47.6318    e5x5  48.3319 (GeV)
-   num1  46061   num3x3  181807    num5x5  185034
- Total energy deposited in the calorimeter: 49.5903 (GeV)
+  192749 hits are stored in ExGflashHitsCollection 
+   e1  11.9108   e3x3  47.616    e5x5  48.3304 (GeV)
+   num1  46293   num3x3  183534    num5x5  186642
+ Total energy deposited in the calorimeter: 49.6745 (GeV)
     0 trajectories stored in this event.
 number of event = 10
 Graphics systems deleted.
 Visualization Manager deleting...
-Internal Real Elapsed Time /event is: 0.523543
+Internal Real Elapsed Time /event is: 0.521859
 
 ******************************************
-Total Real Elapsed Time is: 6.48394
-Total System Elapsed Time: 0.13
-Total GetUserElapsed Time: 5.96
+Total Real Elapsed Time is: 6.40008
+Total System Elapsed Time: 0.17
+Total GetUserElapsed Time: 5.82
 ******************************************

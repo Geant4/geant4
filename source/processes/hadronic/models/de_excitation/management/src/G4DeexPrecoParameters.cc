@@ -95,7 +95,7 @@ void G4DeexPrecoParameters::Initialise()
 
   fDeexChannelType = fCombined;
   fPreCompoundType = eDefault;
-  fFermiBreakUpType = bModelVI;
+  fFermiBreakUpType = bModelAN;
   fDeexType = 3;
   fTwoJMAX = 10;
 

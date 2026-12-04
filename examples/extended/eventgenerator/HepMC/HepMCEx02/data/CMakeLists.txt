@@ -11,7 +11,7 @@ include(${Geant4_USE_FILE})
 #
 find_package(HepMC QUIET)
 if(NOT HEPMC_FOUND)
-  message(STATUS "G4 Examples: HepMC package not found. --> example_MyPythia example disabled")  
+  message(STATUS "G4 Examples: HepMC package not found. --> example_MyPythia example disabled")
   return()
 endif()
 
@@ -20,7 +20,7 @@ endif()
 #
 find_package(Pythia6 QUIET)
 if(Pythia6_FOUND)
-  message(STATUS "G4 Examples: Pythia6 found. --> example_MyPythia with Pythia6 enabled.") 
+  message(STATUS "G4 Examples: Pythia6 found. --> example_MyPythia with Pythia6 enabled.")
 endif()
 
 #----------------------------------------------------------------------------
@@ -44,4 +44,3 @@ target_link_libraries(example_MyPythia
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS example_MyPythia DESTINATION bin)
-

@@ -1,6 +1,6 @@
 #
 # Macro file for "Hadr06.cc"
-#  
+#
 /run/verbose 2
 #
 /testhadr/det/setIsotopeMat U235 92 235 19.05 g/cm3

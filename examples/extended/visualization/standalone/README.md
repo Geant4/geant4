@@ -23,12 +23,12 @@ can call it and re-call it as appropriate.
    - DrawGeometryVisAction:
      - Shows how to visualise your geometry alone, i.e., without the
        run manager and the physics stuff.
-      
+
 2) In the main() program, the vis actions must be instantiated and
    registered with the visualization manager. You may (optionally)
    specify an extent to assist the viewers to locate the objects.
 
-3) To visualise, you need: 
+3) To visualise, you need:
    - `/vis/scene/add/userAction`
 
 4) Use the usual Geant4 vis commands to create a scene

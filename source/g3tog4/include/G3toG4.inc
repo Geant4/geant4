@@ -23,8 +23,8 @@
 *     * acceptance of all terms of the Geant4 Software license.          *
 *     ********************************************************************
 *    
-*    
-*    
+*
+*
       integer maxlines
       parameter (maxlines = 750) ! max no. of cmd lines per C++ source file
 

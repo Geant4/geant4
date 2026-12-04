@@ -24,7 +24,7 @@
 // ********************************************************************
 //
 #ifndef HEPVis_SoMarkerSet_h
-#define HEPVis_SoMarkerSet_h 
+#define HEPVis_SoMarkerSet_h
 
 #include <Inventor/nodes/SoPointSet.h>
 

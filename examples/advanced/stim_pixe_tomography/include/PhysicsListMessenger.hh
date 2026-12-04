@@ -28,8 +28,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef PhysicsListMessenger_h
-#define PhysicsListMessenger_h 1
+#ifndef PHYSICSLISTMESSENGER_H
+#define PHYSICSLISTMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -43,17 +43,17 @@ class G4UIcmdWithADoubleAndUnit;
 
 class PhysicsListMessenger : public G4UImessenger
 {
- public:
-  PhysicsListMessenger(PhysicsList*);
-  ~PhysicsListMessenger() override;
+  public:
+    PhysicsListMessenger(PhysicsList*);
+    ~PhysicsListMessenger() override;
 
-  void SetNewValue(G4UIcommand*, G4String) override;
+    void SetNewValue(G4UIcommand*, G4String) override;
 
- private:
-  PhysicsList* fPhysicsList;
+  private:
+    PhysicsList* fPhysicsList;
 
-  G4UIdirectory* fPhysDir;
-  G4UIcmdWithAString* fListCmd;
+    G4UIdirectory* fPhysDir;
+    G4UIcmdWithAString* fListCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

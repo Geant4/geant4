@@ -6,28 +6,35 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-23 Gabriele Cosmo (qmd-V11-04-01)
+- Fixed compilation warnings in G4LightIonQMDReaction for implicit
+  type conversions on macOS.
+
+## 2026-10-26 A. Haga (qmd-V11-04-00)
+- Model parameters of Light-ion QMD model are reoptimized.
+
 ## 2025-11-06 L.G. Sarmiento (qmd-V11-03-00)
 - Resolving Coverity 105675 Division or modulo by float zero
 
 ## 2025-07-15 Yoshihide Sato (hadr-qmd-V11-03-00)
-- G4QMDReaction.cc and G4LightIonQMDReaction.cc: Random rotation of the momentum 
-  around the z-axis is added to solve the directional bias of the momentum 
+- G4QMDReaction.cc and G4LightIonQMDReaction.cc: Random rotation of the momentum
+  around the z-axis is added to solve the directional bias of the momentum
   of the secondary particles.
 
 ## 2024-08-21 Gabriele Cosmo (hadr-qmd-V11-02-02, 01)
 - Fixed reported Coverity defects for use of std::move() and const std::string&.
 
 ## 2023-12-21 Yoshihide Sato (hadr-qmd-V11-02-00)
-- G4LightIonQMDReaction.cc: Fix model ID (model_LightIonQMDModel). 
+- G4LightIonQMDReaction.cc: Fix model ID (model_LightIonQMDModel).
 
 ## 2023-10-27 Yoshihide Sato (hadr-qmd-V11-01-03)
-- Add files for the Light Ion QMD which is qmd optimized for light ion. 
+- Add files for the Light Ion QMD which is qmd optimized for light ion.
   The name of the added files start with G4LightIonQMD.
 
 ## 2023-07-07 Vladimir Ivanchenko (hadr-qmd-V11-01-02)
 - G4QMDMeanField: attempt to fix compilation warning on alma9/gcc-13.1
     by removing unused map
-- G4QMDReaction - do not create local G4Evaporation class, only define 
+- G4QMDReaction - do not create local G4Evaporation class, only define
     type of evaporation for local G4ExcitationHandler
 
 ## 2023-06-23 Gabriele Cosmo (hadr-qmd-V11-01-01)
@@ -57,9 +64,9 @@ It must **not** be used as a substitute for writing good git commit messages!
 21 July 2021 Dennis Wright (hadr-qmd-V10-07-02)
 -----------------------------------------------
 - two fixes found by Jeonghyeok Park:
-  G4QMDNucleus::CalEnergyAndAngularMomentumInCM : move constant hbc 
+  G4QMDNucleus::CalEnergyAndAngularMomentumInCM : move constant hbc
    outside of sqrt in angular momentum calculation
- 
+
   G4QMDReaction::ApplyYourself : remove creator process ID
 
 16 April 2021 Ben Morgan (hadr-qmd-V10-07-01)

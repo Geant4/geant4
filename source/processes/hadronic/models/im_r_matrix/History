@@ -6,6 +6,11 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-20 Juan Miguel Carceller (had-im_r-V11-04-00)
+- Give G4VCrossSectionComposite.hh a unique header guard. Including it together
+  with G4CrossSectionComposite.hh now reports their conflicting definitions of
+  G4CrossSectionComposite instead of silently suppressing one declaration.
+
 ## 2024-08-21 Gabriele Cosmo (had-im_r-V11-02-01, 00)
 - Fixed reported Coverity defects for use of std::move().
 
@@ -242,6 +247,3 @@ It must **not** be used as a substitute for writing good git commit messages!
   leave all files named G4CollisionN... at HEAD but not tagged
 
 - create History file
-
-
-

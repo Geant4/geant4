@@ -204,6 +204,17 @@ class G4QuadrangularFacet : public G4VFacet
 
   private:
 
+    /** Inward edge planes relative to vertex 0, valid after construction. */
+    struct EdgePlane
+    {
+        G4ThreeVector normal;
+        G4double offset = 0.;
+    };
+    std::array<EdgePlane, 4> fEdgePlanes;
+    G4bool fPlanarCacheValid = false;
+    G4double fIntersectionMargin = 0.;
+    G4bool ProjectionInside(const G4ThreeVector& relative, G4double margin) const;
+
     G4double fRadius = 0.0;
 
     G4ThreeVector fCircumcentre;

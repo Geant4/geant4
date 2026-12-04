@@ -73,6 +73,13 @@ class G4UEllipsoid : public G4UAdapter<vecgeom::UnplacedEllipsoid>
     ~G4UEllipsoid() override = default;
 
     /**
+     * Dispatch method for parameterisation replication mechanism and
+     * dimension computation.
+     */
+    void ComputeDimensions(G4VPVParameterisation* p, const G4int n,
+                           const G4VPhysicalVolume* pRep) override;
+
+    /**
      * Makes a clone of the object for use in multi-treading.
      *  @returns A pointer to the new cloned allocated solid.
      */

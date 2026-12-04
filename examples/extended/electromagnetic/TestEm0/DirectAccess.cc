@@ -103,7 +103,8 @@ int main()
   G4cout << "\n Energy \t PhotoElec \t Compton \t Conversion \t";
   G4cout << "\t PhotoElec \t Compton \t Conversion" << G4endl;
 
-  for (G4double Energy = Emin; Energy <= Emax; Energy += dE) {
+  for (G4double Energy = Emin; Energy <= Emax; Energy += dE)
+  {
     G4cout << "\n " << G4BestUnit(Energy, "Energy") << "\t"
            << G4BestUnit(phot->ComputeCrossSectionPerAtom(gamma, Energy, Z), "Surface") << "\t"
            << G4BestUnit(comp->ComputeCrossSectionPerAtom(gamma, Energy, Z), "Surface") << "\t"
@@ -131,7 +132,8 @@ int main()
   G4cout << "\n Energy \t e+ annihil \t";
   G4cout << "\t e+ annihil" << G4endl;
 
-  for (G4double Energy = Emin; Energy <= Emax; Energy += dE) {
+  for (G4double Energy = Emin; Energy <= Emax; Energy += dE)
+  {
     G4cout << "\n " << G4BestUnit(Energy, "Energy") << "\t"
            << G4BestUnit(anni->ComputeCrossSectionPerAtom(posit, Energy, Z), "Surface") << "\t \t"
            << G4BestUnit(anni->ComputeMeanFreePath(posit, Energy, material), "Length");
@@ -161,7 +163,8 @@ int main()
   G4cout << "\t ionization \t bremsstra \t";
   G4cout << "\t ionization \t bremsstra" << G4endl;
 
-  for (G4double Energy = Emin; Energy <= Emax; Energy += dE) {
+  for (G4double Energy = Emin; Energy <= Emax; Energy += dE)
+  {
     G4cout << "\n " << G4BestUnit(Energy, "Energy") << "\t"
            << G4BestUnit(ioni->ComputeCrossSectionPerAtom(elec, Energy, Z, A, Ecut), "Surface")
            << "\t"
@@ -197,7 +200,8 @@ int main()
   G4cout << "\t ionization \t";
   G4cout << "\t ionization" << G4endl;
 
-  for (G4double Energy = Emin; Energy <= Emax; Energy += dE) {
+  for (G4double Energy = Emin; Energy <= Emax; Energy += dE)
+  {
     G4cout << "\n " << G4BestUnit(Energy, "Energy") << "\t"
            << G4BestUnit(ioni->ComputeCrossSectionPerAtom(prot, Energy, Z, A, Ecut), "Surface")
            << "\t \t"
@@ -226,7 +230,8 @@ int main()
   G4cout << "\t ionization \t";
   G4cout << "\t ionization" << G4endl;
 
-  for (G4double Energy = Emin; Energy <= Emax; Energy += dE) {
+  for (G4double Energy = Emin; Energy <= Emax; Energy += dE)
+  {
     G4cout << "\n " << G4BestUnit(Energy, "Energy") << "\t"
            << G4BestUnit(ioni->ComputeCrossSectionPerAtom(prot, Energy, Z, A, Ecut), "Surface")
            << "\t \t"
@@ -259,7 +264,8 @@ int main()
   G4cout << "\n Energy \t ionization \t bremsstra \t pair_prod \t";
   G4cout << "\t ionization \t bremsstra \t pair_prod" << G4endl;
 
-  for (G4double Energy = Emin; Energy <= Emax; Energy += dE) {
+  for (G4double Energy = Emin; Energy <= Emax; Energy += dE)
+  {
     G4cout << "\n " << G4BestUnit(Energy, "Energy") << "\t"
            << G4BestUnit(ioni->ComputeCrossSectionPerAtom(muon, Energy, Z, A, Ecut), "Surface")
            << "\t"
@@ -279,7 +285,8 @@ int main()
 
   G4cout << "\n Energy \t ionization \t bremsstra \t pair_prod \t" << G4endl;
 
-  for (G4double Energy = Emin; Energy <= Emax; Energy += dE) {
+  for (G4double Energy = Emin; Energy <= Emax; Energy += dE)
+  {
     G4cout << "\n " << G4BestUnit(Energy, "Energy") << "\t"
            << G4BestUnit(ioni->ComputeDEDXPerVolume(material, muon, Energy, Ecut), "Energy/Length")
            << "\t"

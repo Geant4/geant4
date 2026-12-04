@@ -95,7 +95,8 @@ void DicomPartialDetectorConstruction::ReadPhantomData()
   G4String dataFile = "Data.dat";
   std::ifstream finDF(dataFile.c_str());
   G4String fname;
-  if (finDF.good() != 1) {
+  if (finDF.good() != 1)
+  {
     G4Exception(" DicomPartialDetectorConstruction::ReadPhantomData", "", FatalErrorInArgument,
                 " Problem reading data file: Data.dat");
   }
@@ -105,11 +106,13 @@ void DicomPartialDetectorConstruction::ReadPhantomData()
 
   G4int numFiles;
   finDF >> numFiles;  // only 1 file supported for the moment
-  if (numFiles != 1) {
+  if (numFiles != 1)
+  {
     G4Exception("DicomPartialDetectorConstruction::ReadPhantomData", "", FatalErrorInArgument,
                 "More than 1 DICOM file is not supported");
   }
-  for (G4int i = 0; i < numFiles; i++) {
+  for (G4int i = 0; i < numFiles; i++)
+  {
     finDF >> fname;
     //--- Read one data file
     fname += ".g4pdcm";
@@ -127,7 +130,8 @@ void DicomPartialDetectorConstruction::ReadPhantomDataFile(const G4String& fname
   G4cout << " DicomDetectorConstruction::ReadPhantomDataFile opening file " << fname << G4endl;
 #endif
   std::ifstream fin(fname.c_str(), std::ios_base::in);
-  if (!fin.is_open()) {
+  if (!fin.is_open())
+  {
     G4Exception("DicomPartialDetectorConstruction::ReadPhantomDataFile", "", FatalException,
                 G4String("File not found " + fname).c_str());
   }
@@ -135,7 +139,8 @@ void DicomPartialDetectorConstruction::ReadPhantomDataFile(const G4String& fname
   fin >> nMaterials;
   G4String stemp;
   G4int nmate;
-  for (G4int ii = 0; ii < nMaterials; ii++) {
+  for (G4int ii = 0; ii < nMaterials; ii++)
+  {
     fin >> nmate >> stemp;
     G4cout << "DicomPartialDetectorConstruction::ReadPhantomData reading nmate " << ii << " = "
            << nmate << " mate " << stemp << G4endl;
@@ -167,9 +172,11 @@ void DicomPartialDetectorConstruction::ReadPhantomDataFile(const G4String& fname
   //  fFilledIDs = new size_t[fNoVoxelsZ*fNoVoxelsY+1];
   //?  fFilledIDs.insert(0);
   G4int ifxmin1, ifxmax1;
-  for (G4int iz = 0; iz < fNoVoxelsZ; iz++) {
+  for (G4int iz = 0; iz < fNoVoxelsZ; iz++)
+  {
     std::map<G4int, G4int> ifmin, ifmax;
-    for (G4int iy = 0; iy < fNoVoxelsY; iy++) {
+    for (G4int iy = 0; iy < fNoVoxelsY; iy++)
+    {
       fin >> ifxmin1 >> ifxmax1;
       // check coherence ...
 
@@ -182,12 +189,14 @@ void DicomPartialDetectorConstruction::ReadPhantomDataFile(const G4String& fname
              << " FilledIDs " << ifxdiff + fNoVoxels - 1 << " min " << ifxmin1
              << " N= " << fFilledIDs.size() << G4endl;
       // filledIDs[iz*fNoVoxelsY+iy+1] = ifxmax1-ifxmin1+1;
-      for (G4int ix = 0; ix < fNoVoxelsX; ix++) {
-        if (ix >= G4int(ifxmin1) && ix <= G4int(ifxmax1)) {
+      for (G4int ix = 0; ix < fNoVoxelsX; ix++)
+      {
+        if (ix >= G4int(ifxmin1) && ix <= G4int(ifxmax1))
+        {
           fNoVoxels++;
         }
-        else {
-        }
+        else
+        {}
       }
     }
     fFilledMins[iz] = ifmin;
@@ -198,16 +207,21 @@ void DicomPartialDetectorConstruction::ReadPhantomDataFile(const G4String& fname
   G4int mateID1;
   fMateIDs = new size_t[fNoVoxelsX * fNoVoxelsY * fNoVoxelsZ];
   G4int copyNo = 0;
-  for (G4int iz = 0; iz < fNoVoxelsZ; iz++) {
+  for (G4int iz = 0; iz < fNoVoxelsZ; iz++)
+  {
     std::map<G4int, G4int> ifmin = fFilledMins[iz];
     std::map<G4int, G4int> ifmax = fFilledMaxs[iz];
-    for (G4int iy = 0; iy < fNoVoxelsY; iy++) {
+    for (G4int iy = 0; iy < fNoVoxelsY; iy++)
+    {
       ifxmin1 = ifmin[iy];
       ifxmax1 = ifmax[iy];
-      for (G4int ix = 0; ix < fNoVoxelsX; ix++) {
-        if (ix >= G4int(ifxmin1) && ix <= G4int(ifxmax1)) {
+      for (G4int ix = 0; ix < fNoVoxelsX; ix++)
+      {
+        if (ix >= G4int(ifxmin1) && ix <= G4int(ifxmax1))
+        {
           fin >> mateID1;
-          if (mateID1 < 0 || mateID1 >= nMaterials) {
+          if (mateID1 < 0 || mateID1 >= nMaterials)
+          {
             G4Exception("DicomPartialDetectorConstruction::ReadPhantomData", "", FatalException,
                         G4String("Wrong index in phantom file: It should be between 0 and "
                                  + G4UIcommand::ConvertToString(nMaterials - 1) + ", while it is "
@@ -231,7 +245,8 @@ void DicomPartialDetectorConstruction::ReadVoxelDensitiesPartial(std::ifstream& 
 {
   std::map<G4int, std::pair<G4double, G4double>> densiMinMax;
   std::map<G4int, std::pair<G4double, G4double>>::iterator mpite;
-  for (G4int ii = 0; ii < G4int(fOriginalMaterials.size()); ++ii) {
+  for (G4int ii = 0; ii < G4int(fOriginalMaterials.size()); ++ii)
+  {
     densiMinMax[ii] = std::pair<G4double, G4double>(DBL_MAX, -DBL_MAX);
   }
 
@@ -241,15 +256,20 @@ void DicomPartialDetectorConstruction::ReadVoxelDensitiesPartial(std::ifstream& 
   G4double densityDiff = -1.;
   if (part) densityDiff = G4UIcommand::ConvertToDouble(part);
   std::map<G4int, G4double> densityDiffs;
-  if (densityDiff != -1.) {
-    for (G4int ii = 0; ii < G4int(fOriginalMaterials.size()); ++ii) {
+  if (densityDiff != -1.)
+  {
+    for (G4int ii = 0; ii < G4int(fOriginalMaterials.size()); ++ii)
+    {
       densityDiffs[ii] = densityDiff;  // currently all materials
       // with same step
     }
   }
-  else {
-    if (fMaterials.size() == 0) {  // do it only for first slice
-      for (unsigned int ii = 0; ii < fOriginalMaterials.size(); ++ii) {
+  else
+  {
+    if (fMaterials.size() == 0)
+    {  // do it only for first slice
+      for (unsigned int ii = 0; ii < fOriginalMaterials.size(); ++ii)
+      {
         fMaterials.push_back(fOriginalMaterials[ii]);
       }
     }
@@ -264,14 +284,18 @@ void DicomPartialDetectorConstruction::ReadVoxelDensitiesPartial(std::ifstream& 
 
   //---- Read the material densities
   G4int copyNo = 0;
-  for (G4int iz = 0; iz < fNoVoxelsZ; ++iz) {
+  for (G4int iz = 0; iz < fNoVoxelsZ; ++iz)
+  {
     std::map<G4int, G4int> ifmin = fFilledMins[iz];
     std::map<G4int, G4int> ifmax = fFilledMaxs[iz];
-    for (G4int iy = 0; iy < fNoVoxelsY; ++iy) {
+    for (G4int iy = 0; iy < fNoVoxelsY; ++iy)
+    {
       ifxmin1 = ifmin[iy];
       ifxmax1 = ifmax[iy];
-      for (G4int ix = 0; ix < fNoVoxelsX; ++ix) {
-        if (ix >= G4int(ifxmin1) && ix <= G4int(ifxmax1)) {
+      for (G4int ix = 0; ix < fNoVoxelsX; ++ix)
+      {
+        if (ix >= G4int(ifxmin1) && ix <= G4int(ifxmax1))
+        {
           fin >> dens1;
           //--- store the minimum and maximum density for each material
           //(just for printing)
@@ -295,7 +319,8 @@ void DicomPartialDetectorConstruction::ReadVoxelDensitiesPartial(std::ifstream& 
           //        G4cout << " densityBin " << densityBin << " "
           //        << dens1 << " " <<densityDiffs[mateID] << G4endl;
 
-          if (densityDiff != -1.) {
+          if (densityDiff != -1.)
+          {
             densityBin = (G4int(dens1 / densityDiffs[mateID]));
             newMateName = mate->GetName() + G4UIcommand::ConvertToString(densityBin);
           }
@@ -304,7 +329,8 @@ void DicomPartialDetectorConstruction::ReadVoxelDensitiesPartial(std::ifstream& 
           std::pair<G4Material*, G4int> matdens(mate, densityBin);
 
           auto mppite = newMateDens.find(matdens);
-          if (mppite != newMateDens.cend()) {
+          if (mppite != newMateDens.cend())
+          {
             matInfo* mi = (*mppite).second;
             mi->fSumdens += dens1;
             mi->fNvoxels++;
@@ -312,7 +338,8 @@ void DicomPartialDetectorConstruction::ReadVoxelDensitiesPartial(std::ifstream& 
             //  G4cout << copyNo << " mat new again "
             //<< fOriginalMaterials.size()-1 + mi->id << " " << mi->id << G4endl;
           }
-          else {
+          else
+          {
             matInfo* mi = new matInfo;
             mi->fSumdens = dens1;
             mi->fNvoxels = 1;
@@ -333,12 +360,14 @@ void DicomPartialDetectorConstruction::ReadVoxelDensitiesPartial(std::ifstream& 
 
   //----- Build the list of phantom materials that go to Parameterisation
   //--- Add original materials
-  for (auto mimite = fOriginalMaterials.cbegin(); mimite != fOriginalMaterials.cend(); ++mimite) {
+  for (auto mimite = fOriginalMaterials.cbegin(); mimite != fOriginalMaterials.cend(); ++mimite)
+  {
     fPhantomMaterials.push_back((*mimite));
   }
   //
   //---- Build and add new materials
-  for (auto mppite = newMateDens.cbegin(); mppite != newMateDens.cend(); ++mppite) {
+  for (auto mppite = newMateDens.cbegin(); mppite != newMateDens.cend(); ++mppite)
+  {
     G4double averdens = (*mppite).second->fSumdens / (*mppite).second->fNvoxels;
     G4double saverdens = G4int(1000.001 * averdens) / 1000.;
     G4cout << "GmReadPhantomGeometry::ReadVoxelDensities AVER DENS " << averdens << " -> "
@@ -396,7 +425,8 @@ void DicomPartialDetectorConstruction::ConstructPhantom()
   G4Box* phantom_solid = new G4Box(voxelName, fDimX / 2., fDimY / 2., fDimZ / 2.);
   G4LogicalVolume* phantom_logic = new G4LogicalVolume(phantom_solid, fAir, voxelName, 0, 0, 0);
   G4bool pVis = 0;
-  if (!pVis) {
+  if (!pVis)
+  {
     G4VisAttributes* visAtt = new G4VisAttributes(FALSE);
     phantom_logic->SetVisAttributes(visAtt);
   }
@@ -422,17 +452,20 @@ void DicomPartialDetectorConstruction::ConstructPhantom()
   //  G4cout << " SetMaterialIndices(0) " << fMateIDs[0] << G4endl;
 
   G4PVParameterised* phantom_phys = 0;
-  if (OptimAxis == "kUndefined") {
+  if (OptimAxis == "kUndefined")
+  {
     phantom_phys = new G4PVParameterised(voxelName, phantom_logic, fContainer_logic, kUndefined,
                                          fNoVoxels, fPartialPhantomParam);
   }
-  else if (OptimAxis == "kXAxis") {
+  else if (OptimAxis == "kXAxis")
+  {
     //    G4cout << " optim kX " << G4endl;
     phantom_phys = new G4PVParameterised(voxelName, phantom_logic, fContainer_logic, kXAxis,
                                          fNoVoxels, fPartialPhantomParam);
     fPartialPhantomParam->SetSkipEqualMaterials(bSkipEqualMaterials);
   }
-  else {
+  else
+  {
     G4Exception("GmReadPhantomGeometry::ConstructPhantom", "", FatalErrorInArgument,
                 G4String("Wrong argument to parameter \
          GmReadPhantomGeometry:Phantom:OptimAxis: \

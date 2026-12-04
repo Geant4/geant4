@@ -26,8 +26,8 @@
 /// \file B02ImportanceDetectorConstruction.hh
 /// \brief Definition of the B02ImportanceDetectorConstruction class
 
-#ifndef B02ImportanceDetectorConstruction_hh
-#define B02ImportanceDetectorConstruction_hh B02ImportanceDetectorConstruction_hh
+#ifndef B02IMPORTANCEDETECTORCONSTRUCTION_HH
+#define B02IMPORTANCEDETECTORCONSTRUCTION_HH
 
 #include "B02PVolumeStore.hh"
 

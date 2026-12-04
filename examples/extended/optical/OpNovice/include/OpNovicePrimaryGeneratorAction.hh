@@ -26,8 +26,8 @@
 /// \file OpNovicePrimaryGeneratorAction.hh
 /// \brief Definition of the OpNovicePrimaryGeneratorAction class
 
-#ifndef OpNovicePrimaryGeneratorAction_h
-#define OpNovicePrimaryGeneratorAction_h 1
+#ifndef OPNOVICEPRIMARYGENERATORACTION_H
+#define OPNOVICEPRIMARYGENERATORACTION_H
 
 #include "G4ParticleGun.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"

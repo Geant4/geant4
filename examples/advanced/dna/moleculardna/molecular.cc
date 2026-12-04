@@ -29,10 +29,10 @@
 
 #include "ActionInitialization.hh"
 #include "DetectorConstruction.hh"
+#include "PSFReader.hh"
 #include "PhysicsList.hh"
 
 #include "G4DNAChemistryManager.hh"
-#include "G4MoleculeGun.hh"
 #include "G4RunManagerFactory.hh"
 #include "G4UIExecutive.hh"
 #include "G4UImanager.hh"
@@ -48,15 +48,16 @@ void PrintUsage()
 {
   G4cout << " Usage: " << G4endl;
   G4cout << " molecular [-m macro ] [-t nThreads] [-p PhysicsList] [-v vis]" << G4endl;
-  G4cout << "   -p is the G4DNA Physics List option. Default (2) is"
-         << " G4EmDNAPhysics_option2" << G4endl;
+  G4cout << "   -p is the G4DNA Physics List option. Default (0) is"
+         << " G4EmDNAPhysics" << G4endl;
   G4cout << "   note: -t option is available only for multi-threaded mode." << G4endl;
 }
 }  // namespace
 
 int main(int argc, char** argv)
 {
-  if (argc > 10) {
+  if (argc > 10)
+  {
     PrintUsage();
     return 1;
   }
@@ -66,27 +67,34 @@ int main(int argc, char** argv)
   G4int vis_option = 0;
 
   G4int nThreads = 2;
-  for (G4int ii = 1; ii < argc; ii = ii + 2) {
-    if (G4String(argv[ii]) == "-m") {
+  for (G4int ii = 1; ii < argc; ii = ii + 2)
+  {
+    if (G4String(argv[ii]) == "-m")
+    {
       macro = argv[ii + 1];
     }
-    else if (G4String(argv[ii]) == "-p") {
+    else if (G4String(argv[ii]) == "-p")
+    {
       phys_option = G4UIcommand::ConvertToInt(argv[ii + 1]);
     }
-    else if (G4String(argv[ii]) == "-t") {
+    else if (G4String(argv[ii]) == "-t")
+    {
       nThreads = G4UIcommand::ConvertToInt(argv[ii + 1]);
     }
-    else if (G4String(argv[ii]) == "-v") {
+    else if (G4String(argv[ii]) == "-v")
+    {
       vis_option = G4UIcommand::ConvertToInt(argv[ii + 1]);
     }
-    else {
+    else
+    {
       PrintUsage();
       return 1;
     }
   }
 
   G4UIExecutive* ui = nullptr;
-  if (!macro.size()) {
+  if (!macro.size())
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -98,7 +106,8 @@ int main(int argc, char** argv)
   */
 
   auto* runManager = G4RunManagerFactory::CreateRunManager();
-  if (nThreads > 0) {
+  if (nThreads > 0)
+  {
     runManager->SetNumberOfThreads(nThreads);
   }
 
@@ -112,12 +121,35 @@ int main(int argc, char** argv)
 
   // Get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
-  if (!macro.empty()) {
+  if (!macro.empty())
+  {
     // batch mode
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + macro);
+
+    // For PSF
+    // After the macro is executed, read PSF options from RunAction's messenger,
+    // then load PSF and issue /run/BeamOn automatically.
+    const G4String pattern = PSFReader::Instance().GetPhaseSpacePattern();
+
+    if (!pattern.empty() && !PSFReader::Instance().IsLoaded())
+    {  // if (we want to read a PSF  &&  /run/beamOn is not used)
+      PSFReader::Instance().InitializePhaseSpace();
+
+      size_t nEntries = PSFReader::Instance().GetNumberOfEntries();
+      if (nEntries == 0)
+      {
+        G4cerr << "[ERROR] No PSF entries loaded. Check /psf/pattern." << G4endl;
+        delete runManager;
+        return 1;
+      }
+      G4cout << "[INFO] Auto BeamOn with " << nEntries << " events (= phase-space size)" << G4endl;
+      UImanager->ApplyCommand("/run/beamOn " + std::to_string(nEntries));
+    }
+    // end PSF
   }
-  else {
+  else
+  {
     visManager = new G4VisExecutive;
     visManager->Initialize();
     UImanager->ApplyCommand("/control/execute vis.mac");

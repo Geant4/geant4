@@ -26,38 +26,39 @@
 //
 // Previous authors: G. Guerrieri, S. Guatelli and M. G. Pia, INFN Genova, Italy
 // Authors (since 2007): S. Guatelli, University of Wollongong, Australia
-// 
+//
 //
 //
 
 #include "G4MIRDRightLegBone.hh"
 
-#include "globals.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4SDManager.hh"
-#include "G4VisAttributes.hh"
-#include "G4HumanPhantomMaterial.hh"
-#include "G4EllipticalTube.hh"
-#include "G4RotationMatrix.hh"
-#include "G4ThreeVector.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4PVPlacement.hh"
 #include "G4Cons.hh"
-#include "G4UnionSolid.hh"
+#include "G4EllipticalTube.hh"
 #include "G4HumanPhantomColour.hh"
+#include "G4HumanPhantomMaterial.hh"
+#include "G4PVPlacement.hh"
+#include "G4RotationMatrix.hh"
+#include "G4SDManager.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "G4UnionSolid.hh"
+#include "G4VPhysicalVolume.hh"
+#include "G4VisAttributes.hh"
+#include "globals.hh"
 
-G4VPhysicalVolume* G4MIRDRightLegBone::Construct(const G4String& volumeName,G4VPhysicalVolume* mother,
-						 const G4String& colourName, G4bool wireFrame,G4bool)
+G4VPhysicalVolume* G4MIRDRightLegBone::Construct(const G4String& volumeName,
+                                                 G4VPhysicalVolume* mother,
+                                                 const G4String& colourName, G4bool wireFrame,
+                                                 G4bool)
 {
- 
   auto* material = new G4HumanPhantomMaterial();
-  
-  G4cout<<"Construct "<<volumeName<<" with mother volume "<<mother->GetName()<<G4endl;
-   
-  auto* skeleton = material -> GetMaterial("skeleton");
-  
+
+  G4cout << "Construct " << volumeName << " with mother volume " << mother->GetName() << G4endl;
+
+  auto* skeleton = material->GetMaterial("skeleton");
+
   delete material;
- 
+
   G4double dz = 79.8 * cm;
   G4double rmin1 = 0.0 * cm;
   G4double rmin2 = 0.0 * cm;
@@ -66,26 +67,20 @@ G4VPhysicalVolume* G4MIRDRightLegBone::Construct(const G4String& volumeName,G4VP
   G4double startphi = 0. * degree;
   G4double deltaphi = 360. * degree;
 
-  auto* leg_bone = new G4Cons("OneRightLegBone",  
-				rmin1, rmax1, 
-				rmin2, rmax2, dz/2., 
-				startphi, deltaphi);
+  auto* leg_bone =
+    new G4Cons("OneRightLegBone", rmin1, rmax1, rmin2, rmax2, dz / 2., startphi, deltaphi);
 
-  auto* logicRightLegBone = new G4LogicalVolume(leg_bone, skeleton,"logical" + volumeName,
-					          nullptr, nullptr, nullptr);
+  auto* logicRightLegBone =
+    new G4LogicalVolume(leg_bone, skeleton, "logical" + volumeName, nullptr, nullptr, nullptr);
 
   // Define rotation and position here!
-  G4VPhysicalVolume* physRightLegBone = new G4PVPlacement(nullptr,
-							  G4ThreeVector(0.0 * cm, 0.0, 0.1*cm),
-							  "physicalRightLegBone",
-							  logicRightLegBone,
-							  mother,
-							  false,
-							  0, true);
+  G4VPhysicalVolume* physRightLegBone =
+    new G4PVPlacement(nullptr, G4ThreeVector(0.0 * cm, 0.0, 0.1 * cm), "physicalRightLegBone",
+                      logicRightLegBone, mother, false, 0, true);
 
   // Visualization Attributes
   auto* colourPointer = new G4HumanPhantomColour();
-  G4Colour colour = colourPointer -> GetColour(colourName);
+  G4Colour colour = colourPointer->GetColour(colourName);
   auto* RightLegBoneVisAtt = new G4VisAttributes(colour);
 
   RightLegBoneVisAtt->SetForceSolid(wireFrame);
@@ -95,19 +90,19 @@ G4VPhysicalVolume* G4MIRDRightLegBone::Construct(const G4String& volumeName,G4VP
 
   // Testing RightLegBone Volume
   G4double RightLegBoneVol = logicRightLegBone->GetSolid()->GetCubicVolume();
-  G4cout << "Volume of RightLegBone = " << RightLegBoneVol/cm3 << " cm^3" << G4endl;
-  
+  G4cout << "Volume of RightLegBone = " << RightLegBoneVol / cm3 << " cm^3" << G4endl;
+
   // Testing RightLegBone Material
   G4String RightLegBoneMat = logicRightLegBone->GetMaterial()->GetName();
   G4cout << "Material of RightLegBone = " << RightLegBoneMat << G4endl;
-  
+
   // Testing Density
   G4double RightLegBoneDensity = logicRightLegBone->GetMaterial()->GetDensity();
-  G4cout << "Density of Material = " << RightLegBoneDensity*cm3/g << " g/cm^3" << G4endl;
+  G4cout << "Density of Material = " << RightLegBoneDensity * cm3 / g << " g/cm^3" << G4endl;
 
   // Testing Mass
   G4double RightLegBoneMass = (RightLegBoneVol)*RightLegBoneDensity;
-  G4cout << "Mass of RightLegBone = " << RightLegBoneMass/gram << " g" << G4endl;
- 
+  G4cout << "Mass of RightLegBone = " << RightLegBoneMass / gram << " g" << G4endl;
+
   return physRightLegBone;
 }

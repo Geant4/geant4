@@ -41,7 +41,8 @@ G4ClassificationOfNewTrack OpNoviceStackingAction::ClassifyNewTrack(const G4Trac
 {
   if (aTrack->GetDefinition() == G4OpticalPhoton::OpticalPhotonDefinition())
   {  // particle is optical photon
-    if (aTrack->GetParentID() > 0) {  // particle is secondary
+    if (aTrack->GetParentID() > 0)
+    {  // particle is secondary
       if (aTrack->GetCreatorProcess()->GetProcessName() == "Scintillation")
         ++fScintillationCounter;
       else if (aTrack->GetCreatorProcess()->GetProcessName() == "Cerenkov")

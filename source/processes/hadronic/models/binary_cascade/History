@@ -6,6 +6,53 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-18 Gabriele Cosmo (had-binary-V11-04-05)
+- Delete the remaining final-state tracks in the G4BinaryCascade destructor
+  to fix a memory leak at shutdown.
+
+## 2026-10-14 Gabriele Cosmo (had-binary-V11-04-04)
+- G4BinaryCascade: retain the original projectile-rest-frame momentum of
+  each incoming nucleon and transfer it to its outgoing spectator product.
+  Added GetProjectileSpectatorMomentum(); reset the metadata on each
+  Propagate() call. Preserve spectator identification also when the target
+  nucleus is destroyed.
+- G4BinaryLightIonReaction: restore the sampled Fermi momentum when a
+  neutron-only or single-nucleon projectile remnant is emitted as free
+  spectators, addressing the unphysical forward neutron energy peak seen
+  for light-ion beams around 135 MeV/nucleon. Use on-shell free-nucleon
+  energies and Lorentz boosts, retain transport field kicks, and preserve
+  the original momentum correlations without recentering the spectator
+  subset. Balance the other products against the restored spectators
+  before appending them, avoiding a subsequent global spectator rescaling.
+  In EnergyAndMomentumCorrector(), on iterative nonconvergence, fall back
+  to a bracketed scalar solve using the original centre-of-mass momenta.
+- Tighten the energy/momentum corrector's relative invariant-mass tolerance
+  to 1e-8; detect stalled iterations, invalid collision four-momenta and
+  impossible empty or single-particle final states. Propagate correction
+  failures from spectator de-excitation and correct events without
+  spectators instead of relying on the former 10 MeV energy-only gate.
+  Regenerate impossible final states up to 20 times, returning the
+  unchanged primary if the attempts are exhausted.
+- Direct-model validation: 200,000 events across ten beam/target/energy
+  cases passed conservation and mass-shell checks; the 135 MeV/nucleon
+  He4 + Al forward peak bin decreased from 342 to 39 counts. The change
+  also broadens spectra at 290 and 400 MeV/nucleon; experimental and full
+  thin-target benchmark validation remains outstanding.
+- Validated captured nonconvergent systems and low-CM-kinetic-energy
+  configurations in a temporary regression harness, including boosted frames
+  and kinematic rejection checks. Verified 1,000 successful corrections remain
+  byte-identical and compared neutron observables over three independent
+  seeds. Conservation checks alone do not establish unbiased channel sampling.
+- Addressing long-standing problem report #1446.
+- Assisted by Codex GPT-6.1 Sol.
+
+## 2026-07-29 Alberto Ribon (had-binary-V11-04-03)
+- G4GeneratorPrecompoundInterface: in the method Propagate, removed older
+  (and no longer working) check whether the string model is FTF or QGS;
+  moreover, the exciton's 4-momentum is now determined by imposing the
+  overall 4-momentum conservation of the hadronic interaction (rather than
+  by summing the residual and captured 4-momenta, as done before).
+
 ## 2026-05-12 Gabriele Cosmo (had-binary-V11-04-02)
 - In G4BinaryCascade, fixed compilation warning on gcc-16.1 for variable set
   but not used in FillVoidNucleusProducts().
@@ -22,7 +69,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   Minor code optimisation (use of nullptr, use of const iterators and pre-increment).
 
 ## 2024-05-22 Gunter Folger (had-binary-V11-02-00)
-- Address problem reported by Atlas of throwing execption if momentum cannot 
+- Address problem reported by Atlas of throwing execption if momentum cannot
    be corrected. Problem ocurrs for D + H around 1600 MeV
   - The exception is removed,in this rare case the initial state is kept
     unchanged instead.
@@ -537,4 +584,3 @@ G4BinaryCascade, G4BinaryLightIonReaction - added name of the model,
    Tag: binary_cascade_ion_baseline_01
    Can run >= 10k light ions, spectator peak clear. Requires generator/util with
    this tag.
-

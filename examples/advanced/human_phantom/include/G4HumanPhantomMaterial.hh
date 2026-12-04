@@ -29,29 +29,29 @@
 //
 // This class manages the elements and materials
 //
-#ifndef G4HumanPhantomMaterial_H
-#define G4HumanPhantomMaterial_H 1
+#ifndef G4HUMANPHANTOMMATERIAL_H
+#define G4HUMANPHANTOMMATERIAL_H
 
 #include "globals.hh"
 class G4Material;
 
 class G4HumanPhantomMaterial
-{ 
-public:
-  G4HumanPhantomMaterial();
-  ~ G4HumanPhantomMaterial();
+{
+  public:
+    G4HumanPhantomMaterial();
+    ~G4HumanPhantomMaterial();
 
-public:
-  void  DefineMaterials();
-  G4Material* GetMaterial(G4String); //returns the material
+  public:
+    void DefineMaterials();
+    G4Material* GetMaterial(G4String);  // returns the material
 
-private:
-  G4Material* fWater;
-  G4Material* fSoft;
-  G4Material* fSkeleton;
-  G4Material* fLung;
-  G4Material* fAdipose;
-  G4Material* fGlandular; 
-  G4Material* fAdipose_glandular;
+  private:
+    G4Material* fWater;
+    G4Material* fSoft;
+    G4Material* fSkeleton;
+    G4Material* fLung;
+    G4Material* fAdipose;
+    G4Material* fGlandular;
+    G4Material* fAdipose_glandular;
 };
 #endif

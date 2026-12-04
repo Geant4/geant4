@@ -71,9 +71,12 @@ void EventAction::BeginOfEventAction(const G4Event* evt)
   // New event
   G4int nEvt = evt->GetEventID();
 
-  if (fNSelected > 0) {
-    for (G4int i = 0; i < fNSelected; i++) {
-      if (nEvt == fSelectedEvents[i]) {
+  if (fNSelected > 0)
+  {
+    for (G4int i = 0; i < fNSelected; i++)
+    {
+      if (nEvt == fSelectedEvents[i])
+      {
         G4UImanager::GetUIpointer()->ApplyCommand("/random/saveThisEvent");
         G4UImanager::GetUIpointer()->ApplyCommand("/tracking/verbose  2");
         fDebugStarted = true;
@@ -85,7 +88,8 @@ void EventAction::BeginOfEventAction(const G4Event* evt)
   // Initialize user actions
   HistoManager* man = HistoManager::GetPointer();
   man->BeginOfEvent();
-  if (man->GetVerbose() > 0) {
+  if (man->GetVerbose() > 0)
+  {
     G4cout << "EventAction: Event # " << nEvt << " started" << G4endl;
   }
 }
@@ -94,7 +98,8 @@ void EventAction::BeginOfEventAction(const G4Event* evt)
 
 void EventAction::EndOfEventAction(const G4Event*)
 {
-  if (fDebugStarted) {
+  if (fDebugStarted)
+  {
     G4UImanager::GetUIpointer()->ApplyCommand("/tracking/verbose  0");
     fDebugStarted = false;
   }

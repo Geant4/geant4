@@ -110,15 +110,16 @@ G4int G4coutDestination::ReceiveG4cout_(const G4String& msg)
 // --------------------------------------------------------------------
 G4int G4coutDestination::ReceiveG4cerr_(const G4String& msg)
 {
-  if (!transformersCout.empty())
+  if (!transformersCerr.empty())
   {
     G4String m = msg;
-    std::for_each(transformersCerr.begin(), transformersCerr.end(),
-                  [&m](const Transformer& t) {
-                    t(m);
-                  }
-                  // Call transforming function on message
-    );
+    for (const auto& t : transformersCerr)
+    {
+      if (!t(m))
+      {
+        return 0;
+      }
+    }
     return ReceiveG4cerr(m);
   }
 

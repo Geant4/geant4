@@ -28,8 +28,8 @@
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
 //
-#ifndef G4VOrgan_h
-#define G4VOrgan_h 1
+#ifndef G4VORGAN_H
+#define G4VORGAN_H
 
 #include "G4VPhysicalVolume.hh"
 
@@ -38,11 +38,11 @@ class G4LogicalVolume;
 
 class G4VOrgan
 {
-public:
-  G4VOrgan();
-  virtual ~G4VOrgan();
-  virtual G4VPhysicalVolume* Construct(const G4String& volumeName,G4VPhysicalVolume* mother,  
-				       const G4String& colourName, G4bool wireFrame,G4bool sensitivity)=0;
-
+  public:
+    G4VOrgan();
+    virtual ~G4VOrgan();
+    virtual G4VPhysicalVolume* Construct(const G4String& volumeName, G4VPhysicalVolume* mother,
+                                         const G4String& colourName, G4bool wireFrame,
+                                         G4bool sensitivity) = 0;
 };
 #endif

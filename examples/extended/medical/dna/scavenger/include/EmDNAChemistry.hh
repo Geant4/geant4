@@ -26,8 +26,8 @@
 /// \file EmDNAChemistry.hh
 /// \brief Definition of the scavenger::EmDNAChemistry class
 
-#ifndef EmDNAChemistry_hh
-#define EmDNAChemistry_hh 1
+#ifndef EMDNACHEMISTRY_HH
+#define EMDNACHEMISTRY_HH
 
 #include "ParserChemReaction.hh"
 

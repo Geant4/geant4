@@ -43,11 +43,13 @@ void RunData::FillPerEvent()
   // accumulate statistic
   // in the order of the histograms, ntuple columns declarations
   G4int counter = 0;
-  for (auto edep : fEdep) {
+  for (auto edep : fEdep)
+  {
     analysisManager->FillH1(counter, edep);
     analysisManager->FillNtupleDColumn(counter++, edep);
   }
-  for (auto trackLength : fTrackLength) {
+  for (auto trackLength : fTrackLength)
+  {
     analysisManager->FillH1(counter, trackLength);
     analysisManager->FillNtupleDColumn(counter++, trackLength);
   }
@@ -59,10 +61,12 @@ void RunData::FillPerEvent()
 
 void RunData::Reset()
 {
-  for (auto& edep : fEdep) {
+  for (auto& edep : fEdep)
+  {
     edep = 0.;
   }
-  for (auto& trackLength : fTrackLength) {
+  for (auto& trackLength : fTrackLength)
+  {
     trackLength = 0.;
   }
 }

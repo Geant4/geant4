@@ -28,22 +28,23 @@
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
 //
-#ifndef G4MaleBuilder_h
-#define G4MaleBuilder_h 1
+#ifndef G4MALEBUILDER_H
+#define G4MALEBUILDER_H
 
-//#include "G4VPhysicalVolume.hh"
+// #include "G4VPhysicalVolume.hh"
 
 #include "G4PhantomBuilder.hh"
 
 class G4PhantomBuilder;
-class G4MaleBuilder: public G4PhantomBuilder
+class G4MaleBuilder : public G4PhantomBuilder
 {
-public:
-  G4MaleBuilder() = default;
-  ~G4MaleBuilder();
+  public:
+    G4MaleBuilder() = default;
+    ~G4MaleBuilder();
 
-  void BuildMaleGenitalia(const G4String& colourName, G4bool solidVis, G4bool sensitivity) override;
-  void BuildLeftTeste(const G4String& colourName, G4bool solidVis, G4bool sensitivity) override;
-  void BuildRightTeste(const G4String& colourName, G4bool solidVis, G4bool sensitivity) override;
+    void BuildMaleGenitalia(const G4String& colourName, G4bool solidVis,
+                            G4bool sensitivity) override;
+    void BuildLeftTeste(const G4String& colourName, G4bool solidVis, G4bool sensitivity) override;
+    void BuildRightTeste(const G4String& colourName, G4bool solidVis, G4bool sensitivity) override;
 };
 #endif

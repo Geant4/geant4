@@ -26,14 +26,13 @@
 /// \file PrimaryGeneratorAction.hh
 /// \brief Definition of the volumeTreeVisitors::PrimaryGeneratorAction class
 
-#ifndef volumeTreeVisitorsPrimaryGeneratorAction_h
-#define volumeTreeVisitorsPrimaryGeneratorAction_h 1
+#ifndef VOLUMETREEVISITORSPRIMARYGENERATORACTION_H
+#define VOLUMETREEVISITORSPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 
 class G4ParticleGun;
 class G4Event;
-
 
 namespace volumeTreeVisitor
 {

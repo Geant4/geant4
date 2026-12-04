@@ -26,8 +26,8 @@
 /// \file DetectorConstruction.hh
 /// \brief Definition of the B4d::DetectorConstruction class
 
-#ifndef B4dDetectorConstruction_h
-#define B4dDetectorConstruction_h 1
+#ifndef B4DDETECTORCONSTRUCTION_H
+#define B4DDETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"

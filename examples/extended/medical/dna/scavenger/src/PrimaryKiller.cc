@@ -54,13 +54,16 @@ PrimaryKiller::PrimaryKiller(const G4String& name, const G4int& depth)
 
 void PrimaryKiller::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpELossUI.get()) {
+  if (command == fpELossUI.get())
+  {
     fELossRange_Min = fpELossUI->GetNewDoubleValue(newValue);
   }
-  else if (command == fpAbortEventIfELossUpperThan.get()) {
+  else if (command == fpAbortEventIfELossUpperThan.get())
+  {
     fELossRange_Max = fpAbortEventIfELossUpperThan->GetNewDoubleValue(newValue);
   }
-  else if (command == fpSizeUI.get()) {
+  else if (command == fpSizeUI.get())
+  {
     fPhantomSize = fpSizeUI->GetNew3VectorValue(newValue);
   }
 }
@@ -77,19 +80,23 @@ G4bool PrimaryKiller::ProcessHits(G4Step* aStep, G4TouchableHistory*)
     ((G4Track*)track)->SetTrackStatus(fStopAndKill);
     return false;
   }
-  if (track->GetTrackID() != 1) {
+  if (track->GetTrackID() != 1)
+  {
     return FALSE;
   }
   G4double kineticE = aStep->GetPostStepPoint()->GetKineticEnergy();
   G4double eLoss = aStep->GetPreStepPoint()->GetKineticEnergy() - kineticE;
-  if (eLoss == 0.) {
+  if (eLoss == 0.)
+  {
     return FALSE;
   }
   fELoss += eLoss;
-  if (fELoss > fELossRange_Max) {
+  if (fELoss > fELossRange_Max)
+  {
     G4RunManager::GetRunManager()->AbortEvent();
   }
-  if (fELoss >= fELossRange_Min || kineticE <= fKineticE_Min) {
+  if (fELoss >= fELossRange_Min || kineticE <= fKineticE_Min)
+  {
     ((G4Track*)track)->SetTrackStatus(fStopAndKill);
   }
   return TRUE;

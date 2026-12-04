@@ -24,37 +24,37 @@
 // ********************************************************************
 //
 
-
 #include "GammaKnifeMessenger.hh"
+
 #include "G4SystemOfUnits.hh"
 
-GammaKnifeMessenger::GammaKnifeMessenger(GammaKnifeController * control)
+GammaKnifeMessenger::GammaKnifeMessenger(GammaKnifeController* control)
 {
-    controller = control;
+  controller = control;
 
-    gammaknifeDir = new G4UIdirectory( "/gammaknife/");
-    gammaknifeDir->SetGuidance("Commands related to the GammaKnife model");
+  gammaknifeDir = new G4UIdirectory("/gammaknife/");
+  gammaknifeDir->SetGuidance("Commands related to the GammaKnife model");
 
-    beamOnCommand = new G4UIcmdWithAnInteger( "/gammaknife/beamOn", this);
+  beamOnCommand = new G4UIcmdWithAnInteger("/gammaknife/beamOn", this);
 
-    loadAnglesCommand = new G4UIcmdWithAString( "/gammaknife/loadAngles", this);
+  loadAnglesCommand = new G4UIcmdWithAString("/gammaknife/loadAngles", this);
 }
 
 GammaKnifeMessenger::~GammaKnifeMessenger()
 {
-    delete beamOnCommand;
-    delete loadAnglesCommand;
-    delete gammaknifeDir;
+  delete beamOnCommand;
+  delete loadAnglesCommand;
+  delete gammaknifeDir;
 }
 
-void GammaKnifeMessenger::SetNewValue(G4UIcommand * cmd, G4String newValue)
+void GammaKnifeMessenger::SetNewValue(G4UIcommand* cmd, G4String newValue)
 {
-    if (cmd == beamOnCommand)
-    {
-        controller->BeamOn( beamOnCommand->GetNewIntValue( newValue ) );
-    }
-    else if (cmd == loadAnglesCommand)
-    {
-        controller->ReadFile( newValue );
-    }
+  if (cmd == beamOnCommand)
+  {
+    controller->BeamOn(beamOnCommand->GetNewIntValue(newValue));
+  }
+  else if (cmd == loadAnglesCommand)
+  {
+    controller->ReadFile(newValue);
+  }
 }

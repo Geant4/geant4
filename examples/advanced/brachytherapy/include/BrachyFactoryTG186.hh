@@ -33,10 +33,11 @@
 //
 // Author: D. Cutajar
 //
-#ifndef BrachyFactoryTG186_h
-#define BrachyFactoryTG186_h 1
+#ifndef BRACHYFACTORYTG186_H
+#define BRACHYFACTORYTG186_H
 
 #include "BrachyFactory.hh"
+
 #include "G4RunManager.hh"
 
 class BrachyFactory;
@@ -45,15 +46,15 @@ class G4ParticleGun;
 class G4Run;
 class G4Event;
 
-class BrachyFactoryTG186: public BrachyFactory
+class BrachyFactoryTG186 : public BrachyFactory
 {
-public:
-  explicit BrachyFactoryTG186();
-  ~BrachyFactoryTG186();
-  void CreateSource(G4VPhysicalVolume*) override;
-  void CleanSource() override;
+  public:
+    explicit BrachyFactoryTG186();
+    ~BrachyFactoryTG186();
+    void CreateSource(G4VPhysicalVolume*) override;
+    void CleanSource() override;
 
-private:
-  BrachyDetectorConstructionTG186* fTG186iridiumSource;
+  private:
+    BrachyDetectorConstructionTG186* fTG186iridiumSource;
 };
 #endif

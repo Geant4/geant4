@@ -32,11 +32,13 @@
 #include "HistoManager.hh"
 #include "PrimaryGeneratorAction.hh"
 #include "Run.hh"
+
 #include "G4RunManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-RunAction::RunAction() {
+RunAction::RunAction()
+{
   fpHistoManager = std::make_unique<HistoManager>();
 }
 
@@ -46,34 +48,42 @@ RunAction::~RunAction() = default;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4Run *RunAction::GenerateRun() {
+G4Run* RunAction::GenerateRun()
+{
   fpRun = new Run();
   return fpRun;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void RunAction::BeginOfRunAction(const G4Run *) {
-  G4AnalysisManager *analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+void RunAction::BeginOfRunAction(const G4Run*)
+{
+  G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
+  if (analysisManager->IsActive())
+  {
     analysisManager->OpenFile();
   }
 
-  const auto primary = dynamic_cast<const PrimaryGeneratorAction *>(
+  const auto primary = dynamic_cast<const PrimaryGeneratorAction*>(
     G4RunManager::GetRunManager()->GetUserPrimaryGeneratorAction());
 
-  if (!primary) { return; }
+  if (!primary)
+  {
+    return;
+  }
 
-  G4ParticleDefinition *particle = primary->GetParticleGun()->GetParticleDefinition();
+  G4ParticleDefinition* particle = primary->GetParticleGun()->GetParticleDefinition();
   const G4double energy = primary->GetParticleGun()->GetParticleEnergy();
   fpRun->SetPrimary(particle, energy);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void RunAction::EndOfRunAction(const G4Run *) {
+void RunAction::EndOfRunAction(const G4Run*)
+{
   auto analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->Write();
     analysisManager->CloseFile();
   }

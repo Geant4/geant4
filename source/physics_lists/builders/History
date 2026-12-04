@@ -6,6 +6,13 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-23 Jean-Christophe David (phys-builders-V11-04-01)
+- Extension of INCLXX for in-flight antideuteron interaction
+  Change in BuildINCLXX: INCLXX handles the antideuteron (pdg == -1000010020).
+
+## 2026-09-24 Soon Yung Jun (phys-builders-V11-04-00)
+- G4NeutronPHPBuilder - Add an option to enable the NuDEX model
+
 ## 2025-11-03 Vladimir Ivanchenko (phys-builders-V11-03-02)
 - G4AntiBarionBuilder, G4VAntiBarionBuilder - code clean-up
 
@@ -37,7 +44,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2022-11-11 Alberto Ribon (phys-builder-V11-00-01)
 - G4HadronicBuilder : added new methods to build hadronic physics
-  for light hypernuclei - with FTFP alone, or FTFP + INCLXX - and 
+  for light hypernuclei - with FTFP alone, or FTFP + INCLXX - and
   light anti-hypernuclei - with FTFP alone - projectiles.
 
 ## 2021-12-10 Ben Morgan (phys-builder-V11-00-00)

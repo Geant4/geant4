@@ -38,8 +38,8 @@
 ////////////////////////////////////////////////////////////////////////
 //
 
-#ifndef StackingAction_h
-#define StackingAction_h 1
+#ifndef STACKINGACTION_H
+#define STACKINGACTION_H
 
 #include "G4UserStackingAction.hh"
 #include "globals.hh"

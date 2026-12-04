@@ -26,8 +26,8 @@
 /// \file ExP01PrimaryGeneratorAction.hh
 /// \brief Definition of the ExP01PrimaryGeneratorAction class
 
-#ifndef ExP01PrimaryGeneratorAction_h
-#define ExP01PrimaryGeneratorAction_h 1
+#ifndef EXP01PRIMARYGENERATORACTION_H
+#define EXP01PRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 

@@ -88,6 +88,7 @@ G4ImportanceProcess::G4ImportanceProcess(const G4VImportanceAlgorithm& aImportan
 
 G4ImportanceProcess::~G4ImportanceProcess()
 {
+  delete fGhostStep;
   delete fPostStepAction;
   delete fParticleChange;
 }
@@ -164,6 +165,17 @@ void G4ImportanceProcess::StartTracking(G4Track* trk)
     fGhostSafety = -1.;
     fOnBoundary = false;
   }
+}
+
+void G4ImportanceProcess::EndTracking()
+{
+  // Touchables and their reference counters use thread-local allocators.
+  // Release all references in the tracking thread, before the configurator
+  // deletes the process (and its ghost step) in the master thread.
+  fGhostPreStepPoint->SetTouchableHandle(nullptr);
+  fGhostPostStepPoint->SetTouchableHandle(nullptr);
+  fOldGhostTouchable = nullptr;
+  fNewGhostTouchable = nullptr;
 }
 
 G4double G4ImportanceProcess::PostStepGetPhysicalInteractionLength(const G4Track&, G4double,

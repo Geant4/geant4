@@ -85,7 +85,8 @@ void F04RunActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
   if (command == fRndmSaveCmd) fRunAction->SetRndmFreq(fRndmSaveCmd->GetNewIntValue(newValue));
 
-  if (command == fRndmReadCmd) {
+  if (command == fRndmReadCmd)
+  {
     G4cout << "\n---> rndm status restored from file: " << newValue << G4endl;
     G4Random::restoreEngineStatus(newValue);
     G4Random::showEngineStatus();

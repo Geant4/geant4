@@ -26,36 +26,39 @@
 /// \file DetectorMessenger.hh
 /// \brief Definition of the DetectorMessenger class
 
-#ifndef DetectorMessenger_h
-#define DetectorMessenger_h 1
+#ifndef DETECTORMESSENGER_H
+#define DETECTORMESSENGER_H
 
-#include "G4UImessenger.hh"
-#include "globals.hh"
-#include <memory>
-#include "G4UIdirectory.hh"
+#include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
 #include "G4UIcmdWithAnInteger.hh"
-#include "G4UIcmdWithADoubleAndUnit.hh"
+#include "G4UIdirectory.hh"
+#include "G4UImessenger.hh"
+#include "globals.hh"
+
+#include <memory>
 
 class DetectorConstruction;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class DetectorMessenger final : public G4UImessenger {
-public:
-  explicit DetectorMessenger(DetectorConstruction *);
-  ~DetectorMessenger() override;
-  void SetNewValue(G4UIcommand *, G4String) override;
-private:
-  DetectorConstruction *fDetector = nullptr;
-  std::unique_ptr<G4UIdirectory> fTestemDir;
-  std::unique_ptr<G4UIdirectory> fDetDir;
-  std::unique_ptr<G4UIcmdWithAString> fNPMaterCmd;
-  std::unique_ptr<G4UIcmdWithAnInteger> fNReplicaRCmd;
-  std::unique_ptr<G4UIcmdWithAnInteger> fNReplicaAzmCmd;
-  std::unique_ptr<G4UIcmdWithADoubleAndUnit> fAbsRadiusCmd;
-  std::unique_ptr<G4UIcmdWithADoubleAndUnit> fNPRadiusCmd;
-  std::unique_ptr<G4UIcmdWithADoubleAndUnit> fTrackingCutCmd;
+class DetectorMessenger final : public G4UImessenger
+{
+  public:
+    explicit DetectorMessenger(DetectorConstruction*);
+    ~DetectorMessenger() override;
+    void SetNewValue(G4UIcommand*, G4String) override;
+
+  private:
+    DetectorConstruction* fDetector = nullptr;
+    std::unique_ptr<G4UIdirectory> fTestemDir;
+    std::unique_ptr<G4UIdirectory> fDetDir;
+    std::unique_ptr<G4UIcmdWithAString> fNPMaterCmd;
+    std::unique_ptr<G4UIcmdWithAnInteger> fNReplicaRCmd;
+    std::unique_ptr<G4UIcmdWithAnInteger> fNReplicaAzmCmd;
+    std::unique_ptr<G4UIcmdWithADoubleAndUnit> fAbsRadiusCmd;
+    std::unique_ptr<G4UIcmdWithADoubleAndUnit> fNPRadiusCmd;
+    std::unique_ptr<G4UIcmdWithADoubleAndUnit> fTrackingCutCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

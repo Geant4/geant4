@@ -26,8 +26,8 @@
 /// \file OpNovicePrimaryGeneratorMessenger.hh
 /// \brief Definition of the OpNovicePrimaryGeneratorMessenger class
 
-#ifndef OpNovicePrimaryGeneratorMessenger_h
-#define OpNovicePrimaryGeneratorMessenger_h 1
+#ifndef OPNOVICEPRIMARYGENERATORMESSENGER_H
+#define OPNOVICEPRIMARYGENERATORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

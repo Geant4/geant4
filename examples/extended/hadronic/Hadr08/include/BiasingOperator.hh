@@ -26,8 +26,8 @@
 /// \file BiasingOperator.hh
 /// \brief Definition of the BiasingOperator class
 
-#ifndef BiasingOperator_hh
-#define BiasingOperator_hh 1
+#ifndef BIASINGOPERATOR_HH
+#define BIASINGOPERATOR_HH
 
 #include "G4VBiasingOperator.hh"
 
@@ -45,6 +45,7 @@ class BiasingOperator : public G4VBiasingOperator
     // biasing operator has been attached to, this class uses the biasing "trick"
     // of calling FTFP+INCLXX instead of FTFP+BERT for determining the final-state.
     // Note that the weights of the produced secondaries are left to their default values, 1.0.
+
   public:
     BiasingOperator();
     virtual ~BiasingOperator() {}

@@ -23,11 +23,13 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file LET.cc
+//
+/// \file radiobiology/src/LET.cc
 /// \brief Implementation of the RadioBio::LET class
 
 #include "LET.hh"
 
+#include "G4AnalysisManager.hh"
 #include "G4EmCalculator.hh"
 #include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
@@ -38,7 +40,15 @@
 #include "LETMessenger.hh"
 #include "VoxelizedSensitiveDetector.hh"
 
+#include <algorithm>
 #include <cmath>
+#include <fstream>
+#include <iomanip>
+
+namespace
+{
+constexpr std::streamsize columnWidth = 15;
+}
 
 namespace RadioBio
 {
@@ -91,9 +101,11 @@ void LET::Compute()
   }
   if (fVerboseLevel > 0) G4cout << "LET::Compute()" << G4endl;
 
-  if (VoxelizedSensitiveDetector::GetInstance() == nullptr)
+  if (VoxelizedSensitiveDetector::GetInstance() == nullptr) {
     G4Exception("LET::ComputeLET", "PointerNotAvailable", FatalException,
                 "Computing LET without voxelized geometry pointer!");
+    return;
+  }
 
   G4int VoxelNumber = VoxelizedSensitiveDetector::GetInstance()->GetTotalVoxelNumber();
 
@@ -102,8 +114,6 @@ void LET::Compute()
 
     // Compute total LET
     if (fDTotalLETD[v] > 0.) fTotalLETD[v] = fNTotalLETD[v] / fDTotalLETD[v];
-    // G4cout << "ERASE ME. DEBUG: voxel = " << v << " fNTotalLETD[v] = " << fNTotalLETD[v]
-    //        << " fDTotalLETD[v] = " << fDTotalLETD[v] << G4endl;
     if (fDTotalLETT[v] > 0.) fTotalLETT[v] = fNTotalLETT[v] / fDTotalLETT[v];
   }
 
@@ -111,7 +121,7 @@ void LET::Compute()
   std::sort(fIonLetStore.begin(), fIonLetStore.end());
 
   // Compute LET Track and LET Dose for ions
-  for (size_t ion = 0; ion < fIonLetStore.size(); ion++) {
+  for (std::size_t ion = 0; ion < fIonLetStore.size(); ion++) {
     fIonLetStore[ion].Calculate();
   }
 
@@ -121,6 +131,9 @@ void LET::Compute()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 // save LET
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
 void LET::Store()
 {
   // Skip LET storing if calculation not enabled.
@@ -131,97 +144,101 @@ void LET::Store()
     return;
   }
 
-  if (fSaved == true)
+  if (fSaved) {
     G4Exception("LET::StoreLET", "NtuplesAlreadySaved", FatalException,
                 "Overwriting LET file. For multiple runs, change filename.");
+    return;
+  }
 
   Compute();
-#define width 15L
   if (fVerboseLevel > 0) G4cout << "LET::StoreLET" << G4endl;
 
   // If there is at least one ion
-  if (fIonLetStore.size()) {
+  if (!fIonLetStore.empty()) {
     std::ofstream ofs(fPath);
-    // ofs.open(fPath, std::ios::out);
-    if (ofs.is_open()) {
-      // Write the voxels index and total LETs and the list of particles/ions
-      ofs << std::setprecision(6) << std::left << "i\tj\tk\t";
-      ofs << std::setw(width) << "LDT";
-      ofs << std::setw(width) << "LTT";
-
-      for (size_t l = 0; l < fIonLetStore.size(); l++)  // Write ions name
-      {
-        G4String a = (fIonLetStore[l].IsPrimary()) ? "_1_D" : "_D";
-        ofs << std::setw(width) << fIonLetStore[l].GetName() + a;
-        G4String b = (fIonLetStore[l].IsPrimary()) ? "_1_T" : "_T";
-        ofs << std::setw(width) << fIonLetStore[l].GetName() + b;
-      }
-      ofs << G4endl;
-
-      // Write data
-      G4AnalysisManager* LETFragmentTuple = G4AnalysisManager::Instance();
-
-      LETFragmentTuple->SetVerboseLevel(1);
-      LETFragmentTuple->SetFirstHistoId(1);
-      LETFragmentTuple->SetFirstNtupleId(1);
-
-      LETFragmentTuple->SetDefaultFileType("xml");
-      LETFragmentTuple->OpenFile("LET");
-
-      LETFragmentTuple->CreateNtuple("coordinate", "LET");
-
-      LETFragmentTuple->CreateNtupleIColumn("i");  // 0
-      LETFragmentTuple->CreateNtupleIColumn("j");  // 1
-      LETFragmentTuple->CreateNtupleIColumn("k");  // 2
-      LETFragmentTuple->CreateNtupleDColumn("TotalLETD");  // 3
-      LETFragmentTuple->CreateNtupleDColumn("TotalLETT");  // 4
-      LETFragmentTuple->CreateNtupleIColumn("A");  // 5
-      LETFragmentTuple->CreateNtupleIColumn("Z");  // 6
-      LETFragmentTuple->CreateNtupleDColumn("IonLetD");  // 7
-      LETFragmentTuple->CreateNtupleDColumn("IonLetT");  // 8
-      LETFragmentTuple->FinishNtuple();
-
-      auto voxSensDet = VoxelizedSensitiveDetector::GetInstance();
-
-      for (G4int i = 0; i < voxSensDet->GetVoxelNumberAlongX(); i++)
-        for (G4int j = 0; j < voxSensDet->GetVoxelNumberAlongY(); j++)
-          for (G4int k = 0; k < voxSensDet->GetVoxelNumberAlongZ(); k++) {
-            LETFragmentTuple->FillNtupleIColumn(1, 0, i);
-            LETFragmentTuple->FillNtupleIColumn(1, 1, j);
-            LETFragmentTuple->FillNtupleIColumn(1, 2, k);
-
-            G4int v = voxSensDet->GetThisVoxelNumber(i, j, k);
-
-            // Write total LETs and voxels index
-            ofs << G4endl;
-            ofs << i << '\t' << j << '\t' << k << '\t';
-            ofs << std::setw(width) << fTotalLETD[v] / (keV / um);
-            ofs << std::setw(width) << fTotalLETT[v] / (keV / um);
-
-            // Write ions LETs
-            for (size_t l = 0; l < fIonLetStore.size(); l++) {
-              // Write ions LETs
-              ofs << std::setw(width) << fIonLetStore[l].GetLETD()[v] / (keV / um);
-              ofs << std::setw(width) << fIonLetStore[l].GetLETT()[v] / (keV / um);
-            }
-
-            LETFragmentTuple->FillNtupleDColumn(1, 3, fTotalLETD[v] / (keV / um));
-            LETFragmentTuple->FillNtupleDColumn(1, 4, fTotalLETT[v] / (keV / um));
-
-            for (size_t ll = 0; ll < fIonLetStore.size(); ll++) {
-              LETFragmentTuple->FillNtupleIColumn(1, 5, fIonLetStore[ll].GetA());
-              LETFragmentTuple->FillNtupleIColumn(1, 6, fIonLetStore[ll].GetZ());
-
-              LETFragmentTuple->FillNtupleDColumn(1, 7, fIonLetStore[ll].GetLETD()[v] / (keV / um));
-              LETFragmentTuple->FillNtupleDColumn(1, 8, fIonLetStore[ll].GetLETT()[v] / (keV / um));
-              LETFragmentTuple->AddNtupleRow(1);
-            }
-          }
-      ofs.close();
-
-      // LETFragmentTuple->Write();
-      LETFragmentTuple->CloseFile();
+    if (!ofs.is_open()) {
+      G4Exception("LET::StoreLET", "LETFileNotOpen", JustWarning,
+                  ("Cannot open LET output file: " + fPath).c_str());
+      return;
     }
+
+    // Write the voxels index and total LETs and the list of particles/ions
+    ofs << std::setprecision(6) << std::left << "i\tj\tk\t";
+    ofs << std::setw(columnWidth) << "LDT";
+    ofs << std::setw(columnWidth) << "LTT";
+
+    for (std::size_t l = 0; l < fIonLetStore.size(); l++)  // Write ions name
+    {
+      G4String a = (fIonLetStore[l].IsPrimary()) ? "_1_D" : "_D";
+      ofs << std::setw(columnWidth) << fIonLetStore[l].GetName() + a;
+      G4String b = (fIonLetStore[l].IsPrimary()) ? "_1_T" : "_T";
+      ofs << std::setw(columnWidth) << fIonLetStore[l].GetName() + b;
+    }
+    ofs << G4endl;
+
+    // Write data
+    G4AnalysisManager* LETFragmentTuple = G4AnalysisManager::Instance();
+
+    LETFragmentTuple->SetVerboseLevel(1);
+    LETFragmentTuple->SetFirstHistoId(1);
+    LETFragmentTuple->SetFirstNtupleId(1);
+
+    LETFragmentTuple->SetDefaultFileType("xml");
+    LETFragmentTuple->OpenFile("LET");
+
+    LETFragmentTuple->CreateNtuple("coordinate", "LET");
+
+    LETFragmentTuple->CreateNtupleIColumn("i");  // 0
+    LETFragmentTuple->CreateNtupleIColumn("j");  // 1
+    LETFragmentTuple->CreateNtupleIColumn("k");  // 2
+    LETFragmentTuple->CreateNtupleDColumn("TotalLETD");  // 3
+    LETFragmentTuple->CreateNtupleDColumn("TotalLETT");  // 4
+    LETFragmentTuple->CreateNtupleIColumn("A");  // 5
+    LETFragmentTuple->CreateNtupleIColumn("Z");  // 6
+    LETFragmentTuple->CreateNtupleDColumn("IonLetD");  // 7
+    LETFragmentTuple->CreateNtupleDColumn("IonLetT");  // 8
+    LETFragmentTuple->FinishNtuple();
+
+    auto voxSensDet = VoxelizedSensitiveDetector::GetInstance();
+
+    for (G4int i = 0; i < voxSensDet->GetVoxelNumberAlongX(); i++)
+      for (G4int j = 0; j < voxSensDet->GetVoxelNumberAlongY(); j++)
+        for (G4int k = 0; k < voxSensDet->GetVoxelNumberAlongZ(); k++) {
+          LETFragmentTuple->FillNtupleIColumn(1, 0, i);
+          LETFragmentTuple->FillNtupleIColumn(1, 1, j);
+          LETFragmentTuple->FillNtupleIColumn(1, 2, k);
+
+          G4int v = voxSensDet->GetThisVoxelNumber(i, j, k);
+
+          // Write total LETs and voxels index
+          ofs << G4endl;
+          ofs << i << '\t' << j << '\t' << k << '\t';
+          ofs << std::setw(columnWidth) << fTotalLETD[v] / (keV / um);
+          ofs << std::setw(columnWidth) << fTotalLETT[v] / (keV / um);
+
+          // Write ions LETs
+          for (std::size_t l = 0; l < fIonLetStore.size(); l++) {
+            // Write ions LETs
+            ofs << std::setw(columnWidth) << fIonLetStore[l].GetLETD()[v] / (keV / um);
+            ofs << std::setw(columnWidth) << fIonLetStore[l].GetLETT()[v] / (keV / um);
+          }
+
+          LETFragmentTuple->FillNtupleDColumn(1, 3, fTotalLETD[v] / (keV / um));
+          LETFragmentTuple->FillNtupleDColumn(1, 4, fTotalLETT[v] / (keV / um));
+
+          for (std::size_t ll = 0; ll < fIonLetStore.size(); ll++) {
+            LETFragmentTuple->FillNtupleIColumn(1, 5, fIonLetStore[ll].GetA());
+            LETFragmentTuple->FillNtupleIColumn(1, 6, fIonLetStore[ll].GetZ());
+
+            LETFragmentTuple->FillNtupleDColumn(1, 7, fIonLetStore[ll].GetLETD()[v] / (keV / um));
+            LETFragmentTuple->FillNtupleDColumn(1, 8, fIonLetStore[ll].GetLETT()[v] / (keV / um));
+            LETFragmentTuple->AddNtupleRow(1);
+          }
+        }
+    ofs.close();
+
+    // LETFragmentTuple->Write();
+    LETFragmentTuple->CloseFile();
   }
 
   fSaved = true;
@@ -244,37 +261,46 @@ void LET::Reset()
 
   fIonLetStore.clear();
   fCalculated = false;
+  fSaved = false;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 // Add data taken from accumulables
-void LET::AddFromAccumulable(G4VAccumulable* GenAcc)
-{
-  LETAccumulable* acc = (LETAccumulable*)GenAcc;
 
-  AddNTotalLETT(acc->GetTotalLETT());
-  AddDTotalLETT(acc->GetDTotalLETT());
-  AddNTotalLETD(acc->GetTotalLETD());
-  AddDTotalLETD(acc->GetDTotalLETD());
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+void LET::AddFromAccumulable(G4VAccumulable* genericAccumulable)
+{
+  auto* accumulable = dynamic_cast<LETAccumulable*>(genericAccumulable);
+  if (accumulable == nullptr) {
+    G4Exception("LET::AddFromAccumulable", "WrongAccumulable", FatalException,
+                "LET received an accumulable of the wrong type.");
+    return;
+  }
+
+  AddNTotalLETT(accumulable->GetTotalLETT());
+  AddDTotalLETT(accumulable->GetDTotalLETT());
+  AddNTotalLETD(accumulable->GetTotalLETD());
+  AddDTotalLETD(accumulable->GetDTotalLETD());
 
   // Merges ion counters
   // Loop over rhs ions
-  for (unsigned int l = 0; l < acc->GetIonLetStore().size(); l++) {
-    G4int PDGencoding = acc->GetIonLetStore()[l].GetPDGencoding();
-    size_t q;
+  for (std::size_t l = 0; l < accumulable->GetIonLetStore().size(); l++) {
+    G4int PDGencoding = accumulable->GetIonLetStore()[l].GetPDGencoding();
+    std::size_t q;
     // Loop over lhs ions to find the one
     for (q = 0; q < fIonLetStore.size(); q++) {
       // If he found it, sums values
       if (fIonLetStore[q].GetPDGencoding() == PDGencoding) {
-        if (acc->GetIonLetStore()[l].IsPrimary() == fIonLetStore[q].IsPrimary()) break;
+        if (accumulable->GetIonLetStore()[l].IsPrimary() == fIonLetStore[q].IsPrimary()) break;
       }
     }
     // If ion is missing, copy it
     if (q == fIonLetStore.size())
-      fIonLetStore.push_back(acc->GetIonLetStore()[l]);
+      fIonLetStore.push_back(accumulable->GetIonLetStore()[l]);
     else  // Merge rhs data with lhs ones
-      fIonLetStore[q].Merge(&(acc->GetIonLetStore()[l]));
+      fIonLetStore[q].Merge(&(accumulable->GetIonLetStore()[l]));
   }
   fCalculated = false;
 }

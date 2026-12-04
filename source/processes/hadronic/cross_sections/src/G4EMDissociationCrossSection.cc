@@ -133,7 +133,7 @@ G4EMDissociationCrossSection::GetElementCrossSection(const G4DynamicParticle* th
   const G4ParticleDefinition* definitionP = theDynamicParticle->GetDefinition();
   G4double AP = definitionP->GetBaryonNumber();
   G4double ZP = definitionP->GetPDGCharge();
-  G4double b = theDynamicParticle->GetBeta();
+  G4double b = theDynamicParticle->Get4Momentum().beta();
   if (b <= 0.0)
   {
     return 0.0;

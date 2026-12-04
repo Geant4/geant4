@@ -10,7 +10,7 @@
 /chem/scavenger/Oxygen 0.27e-3
 
 # Register Physics and Chemistries
-/physics/SetPhysics   G4EmDNAPhysics_option2
+/physics/SetPhysics   G4EmDNAPhysics_option4
 /physics/SetChemistry G4EmDNAChemistryForPlasmids
 
 # Plasmid DNA Settings (Befor Initialize)
@@ -27,7 +27,7 @@
 # Spectrum source settings
 /fpGun/SourceFile CaesiumSource.src
 
-# Number of primaries per event 
+# Number of primaries per event
 # Correlates with accumulated dose.
 /fpGun/PrimariesPerEvent 145
 
@@ -39,7 +39,7 @@
 
 # GValues: Output Options
 /scorer/species/OutputFile SpeciesInfo
-/scorer/species/OutputFormat ASCII 
+/scorer/species/OutputFormat ASCII
 
 # SB: Output Options
 /scorer/StrandBreak/OutputFile StrandBreakInfo
@@ -56,4 +56,3 @@
 # Run
 /run/printProgress 10
 /run/beamOn 10
-

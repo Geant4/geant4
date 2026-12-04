@@ -26,8 +26,8 @@
 /// \file MyKleinNishinaCompton.hh
 /// \brief Definition of the MyKleinNishinaCompton class
 
-#ifndef MyKleinNishinaCompton_h
-#define MyKleinNishinaCompton_h 1
+#ifndef MYKLEINNISHINACOMPTON_H
+#define MYKLEINNISHINACOMPTON_H
 
 #include "G4KleinNishinaCompton.hh"
 

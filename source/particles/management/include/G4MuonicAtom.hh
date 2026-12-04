@@ -51,7 +51,7 @@ class G4MuonicAtom : public G4Ions
                G4DecayTable        *decaytable,  G4bool              shortlived,
                const G4String&     subType,      G4Ions const*       baseion,
                G4int               anti_encoding  =0,
-               G4double            excitation = 0.0, 
+               G4double            excitation = 0.0,
                G4int               isomer = 0,
                G4double            DIOLifeTime = -1.0,
                G4double            NCLifeTime = -1.0

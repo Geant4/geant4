@@ -15,5 +15,3 @@ add_subdirectory(exMPI01)
 add_subdirectory(exMPI02)
 add_subdirectory(exMPI03)
 add_subdirectory(exMPI04)
-
-

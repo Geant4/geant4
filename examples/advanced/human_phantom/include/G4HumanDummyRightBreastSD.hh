@@ -30,33 +30,33 @@
 //    ********************************
 //
 // Authors: S. Guatelli , M. G. Pia, INFN Genova and F. Ambroglini INFN Perugia, Italy
-// 
-// Based on code developed by the undergraduate student G. Guerrieri 
-// Note: this is a preliminary beta-version of the code; an improved 
+//
+// Based on code developed by the undergraduate student G. Guerrieri
+// Note: this is a preliminary beta-version of the code; an improved
 // version will be distributed in the next Geant4 public release, compliant
-// with the design in a forthcoming publication, and subject to a 
+// with the design in a forthcoming publication, and subject to a
 // design and code review.
 //
 // Dummy sensitive used only to flag sensitivity in cells of RO geometry.
 
-#ifndef G4HumanDummyRightBreastSD_h
-#define G4HumanDummyRightBreastSD_h 1
+#ifndef G4HUMANDUMMYRIGHTBREASTSD_H
+#define G4HUMANDUMMYRIGHTBREASTSD_H
 
 #include "G4VSensitiveDetector.hh"
 class G4Step;
 
 class G4HumanDummyRightBreastSD : public G4VSensitiveDetector
 {
-public:
-  G4HumanDummyRightBreastSD();
-  ~G4HumanDummyRightBreastSD() {};
-  
-  void Initialize(G4HCofThisEvent* ) {};
-  G4bool ProcessHits(G4Step* ,G4TouchableHistory*) {return false;}
-  void EndOfEvent(G4HCofThisEvent*) {};
-  void clear() {};
-  void DrawAll() {};
-  void PrintAll() {};
+  public:
+    G4HumanDummyRightBreastSD();
+    ~G4HumanDummyRightBreastSD() {};
+
+    void Initialize(G4HCofThisEvent*) {};
+    G4bool ProcessHits(G4Step*, G4TouchableHistory*) { return false; }
+    void EndOfEvent(G4HCofThisEvent*) {};
+    void clear() {};
+    void DrawAll() {};
+    void PrintAll() {};
 };
 
 G4HumanDummyRightBreastSD::G4HumanDummyRightBreastSD() : G4VSensitiveDetector("dummyRightBreastSD")

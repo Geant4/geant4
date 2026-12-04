@@ -33,7 +33,7 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // ScintSD (scintillator sensitive detector definition) program
@@ -41,39 +41,36 @@
 
 #include "DMXScintSD.hh"
 
-#include "DMXScintHit.hh"
 #include "DMXDetectorConstruction.hh"
+#include "DMXScintHit.hh"
 
-#include "G4VPhysicalVolume.hh"
 #include "G4HCofThisEvent.hh"
-#include "G4Step.hh"
-#include "G4SDManager.hh"
+#include "G4Ions.hh"
+#include "G4OpticalPhoton.hh"
 #include "G4ParticleDefinition.hh"
 #include "G4ParticleTypes.hh"
-#include "G4Ions.hh"
+#include "G4SDManager.hh"
+#include "G4Step.hh"
+#include "G4VPhysicalVolume.hh"
 #include "G4ios.hh"
-
-#include "G4OpticalPhoton.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-DMXScintSD::DMXScintSD(G4String name) 
-  :G4VSensitiveDetector(name)
+DMXScintSD::DMXScintSD(G4String name) : G4VSensitiveDetector(name)
 {
-  G4String HCname="scintillatorCollection";
+  G4String HCname = "scintillatorCollection";
   collectionName.insert(HCname);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-DMXScintSD::~DMXScintSD(){ }
+DMXScintSD::~DMXScintSD() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void DMXScintSD::Initialize(G4HCofThisEvent*)
 {
-  scintillatorCollection = new DMXScintHitsCollection
-    (SensitiveDetectorName,collectionName[0]);
+  scintillatorCollection = new DMXScintHitsCollection(SensitiveDetectorName, collectionName[0]);
 
   HitID = -1;
 }
@@ -82,22 +79,18 @@ void DMXScintSD::Initialize(G4HCofThisEvent*)
 
 G4bool DMXScintSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 {
+  // need to know if this is an optical photon and exclude it:
+  if (aStep->GetTrack()->GetDefinition() == G4OpticalPhoton::OpticalPhotonDefinition())
+    return false;
 
-  //need to know if this is an optical photon and exclude it:
-  if(aStep->GetTrack()->GetDefinition()
-     == G4OpticalPhoton::OpticalPhotonDefinition()) return false;
-
-  
   G4double edep = aStep->GetTotalEnergyDeposit();
   G4ParticleDefinition* particleType = aStep->GetTrack()->GetDefinition();
   G4String particleName = particleType->GetParticleName();
 
   G4double stepl = 0.;
-  if (particleType->GetPDGCharge() != 0.)
-    stepl = aStep->GetStepLength();
-  
-  if ((edep==0.)&&(stepl==0.)) return false;      
+  if (particleType->GetPDGCharge() != 0.) stepl = aStep->GetStepLength();
 
+  if ((edep == 0.) && (stepl == 0.)) return false;
 
   // fill in hit
   DMXScintHit* newHit = new DMXScintHit();
@@ -105,47 +98,37 @@ G4bool DMXScintSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
   newHit->SetPos(aStep->GetPostStepPoint()->GetPosition());
   newHit->SetTime(aStep->GetPreStepPoint()->GetGlobalTime());
   newHit->SetParticle(particleName);
-  newHit->SetParticleEnergy(aStep->GetPreStepPoint()->GetKineticEnergy() );
+  newHit->SetParticleEnergy(aStep->GetPreStepPoint()->GetKineticEnergy());
 
   HitID = scintillatorCollection->insert(newHit);
-  
+
   return true;
 }
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void DMXScintSD::EndOfEvent(G4HCofThisEvent* HCE)
 {
-
   G4String HCname = collectionName[0];
   static G4int HCID = -1;
-  if(HCID<0)
-    HCID = G4SDManager::GetSDMpointer()->GetCollectionID(HCname);
-  HCE->AddHitsCollection(HCID,scintillatorCollection);
+  if (HCID < 0) HCID = G4SDManager::GetSDMpointer()->GetCollectionID(HCname);
+  HCE->AddHitsCollection(HCID, scintillatorCollection);
 
   G4int nHits = scintillatorCollection->entries();
-  if (verboseLevel>=1)
-    G4cout << "     LXe collection: " <<  nHits << " hits" << G4endl;
-  if (verboseLevel>=2)
-    scintillatorCollection->PrintAllHits();
-
+  if (verboseLevel >= 1) G4cout << "     LXe collection: " << nHits << " hits" << G4endl;
+  if (verboseLevel >= 2) scintillatorCollection->PrintAllHits();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void DMXScintSD::clear()
-{} 
+void DMXScintSD::clear() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void DMXScintSD::DrawAll()
-{} 
+void DMXScintSD::DrawAll() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void DMXScintSD::PrintAll()
-{} 
+void DMXScintSD::PrintAll() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-

@@ -26,8 +26,8 @@
 /// \file Par01EnergySpot.hh
 /// \brief Definition of the Par01EnergySpot class
 
-#ifndef Par01EnergySpot_h
-#define Par01EnergySpot_h
+#ifndef PAR01ENERGYSPOT_H
+#define PAR01ENERGYSPOT_H
 
 #include "G4ThreeVector.hh"
 class G4Colour;

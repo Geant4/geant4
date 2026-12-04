@@ -33,7 +33,7 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 //
@@ -43,59 +43,53 @@
 #include "DMXPrimaryGeneratorAction.hh"
 
 #ifdef DMXENV_GPS_USE
-#include "G4GeneralParticleSource.hh"
+#  include "G4GeneralParticleSource.hh"
 #else
-#include "DMXParticleSource.hh"
+#  include "DMXParticleSource.hh"
 #endif
 
 #include "G4AnalysisManager.hh"
 #include "G4Event.hh"
-
 #include "Randomize.hh"
-
 #include "globals.hh"
 
-
-DMXPrimaryGeneratorAction::DMXPrimaryGeneratorAction() {
-  
+DMXPrimaryGeneratorAction::DMXPrimaryGeneratorAction()
+{
 #ifdef DMXENV_GPS_USE
   particleGun = new G4GeneralParticleSource();
 #else
   particleGun = new DMXParticleSource();
 #endif
 
-  energy_pri=0;
+  energy_pri = 0;
   //  seeds=NULL;
-  seeds[0] =-1;
-  seeds[1] =-1;
-
+  seeds[0] = -1;
+  seeds[1] = -1;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-DMXPrimaryGeneratorAction::~DMXPrimaryGeneratorAction() {
-
+DMXPrimaryGeneratorAction::~DMXPrimaryGeneratorAction()
+{
   delete particleGun;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void DMXPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent) {
-
+void DMXPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
+{
   energy_pri = 0.;
 
   // seeds
   seeds[0] = *G4Random::getTheSeeds();
-  seeds[1] = *(G4Random::getTheSeeds()+1);
+  seeds[1] = *(G4Random::getTheSeeds() + 1);
 
   particleGun->GeneratePrimaryVertex(anEvent);
 
   energy_pri = particleGun->GetParticleEnergy();
 
-  //Fill ntuple #1
+  // Fill ntuple #1
   G4AnalysisManager* man = G4AnalysisManager::Instance();
-  man->FillNtupleDColumn(1,0,energy_pri);
+  man->FillNtupleDColumn(1, 0, energy_pri);
   man->AddNtupleRow(1);
 }
-
-

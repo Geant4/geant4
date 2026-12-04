@@ -42,9 +42,10 @@ G4double absoluteError(const G4double y[], const G4double yError[], G4double hst
   const G4double invMomentum2 = 1.0 / momentum2;
   const G4double positionError2 = getValue2(yError, Value3D::Position);
   const G4double momentumError2 = getValue2(yError, Value3D::Momentum);
-  const G4double relativeMomentumError2 = momentumError2 * invMomentum2;
+  const G4double momentumErrorLength2 =
+    hstep > 0.0 ? momentumError2 * invMomentum2 * hstep * hstep : 0.0;
 
-  return std::max(std::sqrt(positionError2), std::sqrt(relativeMomentumError2) * hstep);
+  return std::sqrt(std::max(positionError2, momentumErrorLength2));
 }
 
 G4double relativeError2(const G4double y[], const G4double yerr[], G4double h, G4double eps_rel_max)

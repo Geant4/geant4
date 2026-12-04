@@ -26,8 +26,8 @@
 /// \file SAXSDetectorConstructionMessenger.hh
 /// \brief Definition of the SAXSDetectorConstructionMessenger class
 
-#ifndef SAXSDetectorConstructionMessenger_h
-#define SAXSDetectorConstructionMessenger_h 1
+#ifndef SAXSDETECTORCONSTRUCTIONMESSENGER_H
+#define SAXSDETECTORCONSTRUCTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

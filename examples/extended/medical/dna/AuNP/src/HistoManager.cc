@@ -35,70 +35,66 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-HistoManager::HistoManager() : fFileName("AuNP") {
-  fpDetector = dynamic_cast<const DetectorConstruction *>(
+HistoManager::HistoManager() : fFileName("AuNP")
+{
+  fpDetector = dynamic_cast<const DetectorConstruction*>(
     G4RunManager::GetRunManager()->GetUserDetectorConstruction());
   Book();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void HistoManager::Book() const {
+void HistoManager::Book() const
+{
   // Create or get analysis manager
-  G4AnalysisManager *analysisManager = G4AnalysisManager::Instance();
+  G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
   analysisManager->SetDefaultFileType("root");
   analysisManager->SetFileName(fFileName);
   analysisManager->SetVerboseLevel(1);
   analysisManager->SetActivation(true);
 
   // Define histograms start values
-  const G4String nameh1[] = {
-    "h1Events",
-    "h1Edep",
-    "h1SecEnergyNP_charged",
-    "h1SecEnergyNP_nutral",
-    "h1SecEnergyNPSurf_charged",
-    "h1SecEnergyNPSurf_nutral",
-    "h1Sec_charged",
-    "h1Sec_nutral",
-    "h1Chem_0",
-    "h1Chem_1",
-    "h1Chem_2",
-    "h1Chem_3",
-    "h1Chem_4",
-    "h1Chem_5",
-    "h1Chem_6",
-    "h1Chem_7",
-    "h1IncEnergyNPSurf_Back",
-    "h1IncEnergyNPSurf_Fowared"
-  };
+  const G4String nameh1[] = {"h1Events",
+                             "h1Edep",
+                             "h1SecEnergyNP_charged",
+                             "h1SecEnergyNP_nutral",
+                             "h1SecEnergyNPSurf_charged",
+                             "h1SecEnergyNPSurf_nutral",
+                             "h1Sec_charged",
+                             "h1Sec_nutral",
+                             "h1Chem_0",
+                             "h1Chem_1",
+                             "h1Chem_2",
+                             "h1Chem_3",
+                             "h1Chem_4",
+                             "h1Chem_5",
+                             "h1Chem_6",
+                             "h1Chem_7",
+                             "h1IncEnergyNPSurf_Back",
+                             "h1IncEnergyNPSurf_Fowared"};
   const G4String nameh2[] = {"h2Edep", "h2SecEnergyAbs_charged", "h2SecEnergyAbs_nutral"};
 
-  const G4String titleh1[] = {
-    "Events",
-    "Energy Deposit Distribution",
-    "Secondary Energy in NP (charged)",
-    "Secondary Energy in NP (nutral)",
-    "Secondary Energy at NP Surface (charged)",
-    "Secondary Energy at NP Surface (nutral)",
-    "Number of Secondaries in Absorber (charged)",
-    "Number of Secondaries in Absorber (nutral)",
-    "Number of Chemical for ID=0 at 1 psec",
-    "Number of Chemical for ID=1 at 1 psec",
-    "Number of Chemical for ID=2 at 1 psec",
-    "Number of Chemical for ID=3 at 1 psec",
-    "Number of Chemical for ID=4 at 1 psec",
-    "Number of Chemical for ID=5 at 1 psec",
-    "Number of Chemical for ID=6 at 1 psec",
-    "Number of Chemical for ID=7 at 1 psec",
-    "Energy of Incident particle at backwared of GNP",
-    "Energy of Incident particle at forwared of GNP"
-  };
-  const G4String titleh2[] = {
-    "Energy Deposit Distribution",
-    "Secondary Energy vs distance (charged)",
-    "Secondary Energy vs distance (nutral)"
-  };
+  const G4String titleh1[] = {"Events",
+                              "Energy Deposit Distribution",
+                              "Secondary Energy in NP (charged)",
+                              "Secondary Energy in NP (nutral)",
+                              "Secondary Energy at NP Surface (charged)",
+                              "Secondary Energy at NP Surface (nutral)",
+                              "Number of Secondaries in Absorber (charged)",
+                              "Number of Secondaries in Absorber (nutral)",
+                              "Number of Chemical for ID=0 at 1 psec",
+                              "Number of Chemical for ID=1 at 1 psec",
+                              "Number of Chemical for ID=2 at 1 psec",
+                              "Number of Chemical for ID=3 at 1 psec",
+                              "Number of Chemical for ID=4 at 1 psec",
+                              "Number of Chemical for ID=5 at 1 psec",
+                              "Number of Chemical for ID=6 at 1 psec",
+                              "Number of Chemical for ID=7 at 1 psec",
+                              "Energy of Incident particle at backwared of GNP",
+                              "Energy of Incident particle at forwared of GNP"};
+  const G4String titleh2[] = {"Energy Deposit Distribution",
+                              "Secondary Energy vs distance (charged)",
+                              "Secondary Energy vs distance (nutral)"};
 
   // for event counting
   constexpr G4int nbin_eve = 1;

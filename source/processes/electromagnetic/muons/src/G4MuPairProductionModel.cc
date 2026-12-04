@@ -299,7 +299,7 @@ G4double G4MuPairProductionModel::ComputMuPairLoss(G4double Z, G4double tkin, G4
   G4double aaa = G4Log(minPairEnergy);
   G4double bbb = G4Log(cut);
 
-  G4int kkk = std::min(std::max(G4lrint((bbb - aaa) / ak1 + ak2), 8), 1);
+  G4int kkk = std::min(std::max(G4lrint((bbb - aaa) / ak1 + ak2), 1), 8);
   G4double hhh = (bbb - aaa) / kkk;
   G4double x = aaa;
 
@@ -332,7 +332,7 @@ G4double G4MuPairProductionModel::ComputeMicroscopicCrossSection(G4double tkin, 
 
   G4double aaa = G4Log(cut);
   G4double bbb = G4Log(tmax);
-  G4int kkk = std::min(std::max(G4lrint((bbb - aaa) / ak1 + ak2), 8), 1);
+  G4int kkk = std::min(std::max(G4lrint((bbb - aaa) / ak1 + ak2), 1), 8);
 
   G4double hhh = (bbb - aaa) / (kkk);
   G4double x = aaa;

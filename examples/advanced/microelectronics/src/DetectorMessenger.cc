@@ -33,39 +33,35 @@
 #include "DetectorMessenger.hh"
 
 #include "DetectorConstruction.hh"
-#include "G4UIdirectory.hh"
-#include "G4UIcmdWithAString.hh"
+
 #include "G4UIcmdWithADoubleAndUnit.hh"
+#include "G4UIcmdWithAString.hh"
 #include "G4UIcmdWithoutParameter.hh"
+#include "G4UIdirectory.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-DetectorMessenger::DetectorMessenger(DetectorConstruction * Det)
-:G4UImessenger(),fDetector(Det),
- fmicroelectronicsDir(0),
- fDetDir(0),
- fMaterCmd(0),
- fSizeCmd(0)
-{ 
-  
+DetectorMessenger::DetectorMessenger(DetectorConstruction* Det)
+  : G4UImessenger(), fDetector(Det), fmicroelectronicsDir(0), fDetDir(0), fMaterCmd(0), fSizeCmd(0)
+{
   fmicroelectronicsDir = new G4UIdirectory("/microelectronics/");
   fmicroelectronicsDir->SetGuidance("commands specific to this example");
-  
+
   fDetDir = new G4UIdirectory("/microelectronics/det/");
   fDetDir->SetGuidance("detector construction commands");
-        
-  fMaterCmd = new G4UIcmdWithAString("/microelectronics/det/setMat",this);
+
+  fMaterCmd = new G4UIcmdWithAString("/microelectronics/det/setMat", this);
   fMaterCmd->SetGuidance("Select material of the box.");
-  fMaterCmd->SetParameterName("choice",false);
-  fMaterCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fMaterCmd->SetParameterName("choice", false);
+  fMaterCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
   fMaterCmd->SetToBeBroadcasted(false);
-  
-  fSizeCmd = new G4UIcmdWithADoubleAndUnit("/microelectronics/det/setSize",this);
+
+  fSizeCmd = new G4UIcmdWithADoubleAndUnit("/microelectronics/det/setSize", this);
   fSizeCmd->SetGuidance("Set size of the box");
-  fSizeCmd->SetParameterName("Size",false);
+  fSizeCmd->SetParameterName("Size", false);
   fSizeCmd->SetRange("Size>0.");
   fSizeCmd->SetUnitCategory("Length");
-  fSizeCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fSizeCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
   fSizeCmd->SetToBeBroadcasted(false);
 }
 
@@ -74,21 +70,24 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction * Det)
 DetectorMessenger::~DetectorMessenger()
 {
   delete fMaterCmd;
-  delete fSizeCmd; 
+  delete fSizeCmd;
   delete fDetDir;
   delete fmicroelectronicsDir;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void DetectorMessenger::SetNewValue(G4UIcommand* command,G4String newValue)
-{ 
-  if( command == fMaterCmd )
-   { fDetector->SetMaterial(newValue);}
-   
-  if( command == fSizeCmd )
-   { fDetector->SetSize(fSizeCmd->GetNewDoubleValue(newValue));}
-   
+void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
+  if (command == fMaterCmd)
+  {
+    fDetector->SetMaterial(newValue);
+  }
+
+  if (command == fSizeCmd)
+  {
+    fDetector->SetSize(fSizeCmd->GetNewDoubleValue(newValue));
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

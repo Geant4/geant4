@@ -42,6 +42,11 @@ RunAction::RunAction() : G4UserRunAction()
   fHistoManager = new HistoManager();
 }
 
+RunAction::~RunAction()
+{
+  delete fHistoManager;
+}
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 G4Run* RunAction::GenerateRun()
@@ -61,7 +66,20 @@ void RunAction::BeginOfRunAction(const G4Run*)
   // histograms
   //
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
+    G4String FileName = analysisManager->GetFileName();
+    if (FileName.find("TestReflection") != std::string::npos)
+    {
+      std::ostringstream ostr;
+      ostr << std::setfill('0') << std::right << std::setw(2) << fRun->GetRunID();
+      // FileName="TestReflection"+ToString(fRun->GetRunID())+".root"; // add
+      // RunID to histogram name
+      FileName =
+        "TestReflection_" + ostr.str() + ".root";  // add them later,  can be done using hadd  see
+                                                   // https://www.mankier.com/1/hadd
+      analysisManager->SetFileName(FileName);
+    }
     analysisManager->OpenFile();
   }
 }
@@ -78,18 +96,8 @@ void RunAction::EndOfRunAction(const G4Run*)
 
   // save histograms
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
-    G4String FileName = analysisManager->GetFileName();
-    if (FileName.find("TestReflection") != std::string::npos) {
-      std::ostringstream ostr;
-      ostr << std::setfill('0') << std::right << std::setw(2) << fRun->GetRunID();
-      // FileName="TestReflection"+ToString(fRun->GetRunID())+".root"; // add
-      // RunID to histogram name
-      FileName =
-        "TestReflection_" + ostr.str() + ".root";  // add them later,  can be done using hadd  see
-                                                   // https://www.mankier.com/1/hadd
-      analysisManager->SetFileName(FileName);
-    }
+  if (analysisManager->IsActive())
+  {
     analysisManager->Write();
     analysisManager->CloseFile();
   }

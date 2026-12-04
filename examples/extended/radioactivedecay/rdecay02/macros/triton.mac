@@ -1,0 +1,42 @@
+#
+# Decay of triton in analog mode
+# Daughters are not decayed
+#
+#
+#
+/control/verbose 2
+/run/verbose 1
+#
+# set the target/detector geometry
+/rdecay02/det/setTargetRadius 10 um
+/rdecay02/det/setTargetLength 10 um
+/rdecay02/det/setDetectorThickness 20 cm
+/rdecay02/det/setDetectorLength 40 cm
+#
+/run/initialize
+#
+# Set a very high time threshold to allow all decays to happen
+/process/had/rdm/thresholdForVeryLongDecayTime 1.0e+60 year
+#
+/process/list
+#
+# rdm is applied only to the target volume
+/process/had/rdm/noVolumes
+/process/had/rdm/selectVolume Target
+#
+/analysis/h1/set 6 500 0. 20. keV
+#Uncomment all the next 3 lines if ntuple analysis is needed
+#/analysis/ntuple/setActivation 0 true
+#/analysis/ntuple/setActivation 1 true
+#/analysis/ntuple/setActivation 2 true
+#
+/gun/particle ion
+/gun/ion 1 3
+/process/had/rdm/nucleusLimits 3 3 1 1
+/analysis/setFileName triton
+/run/printProgress 1000
+/tracking/verbose 1
+/run/beamOn 10
+#
+/tracking/verbose 0
+/run/beamOn 10000

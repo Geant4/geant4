@@ -33,18 +33,19 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // ScintSD (sensitive detector) header
 // --------------------------------------------------------------
 
-#ifndef DMXScintSD_h
-#define DMXScintSD_h 1
+#ifndef DMXSCINTSD_H
+#define DMXSCINTSD_H
+
+#include "DMXScintHit.hh"
 
 #include "G4VSensitiveDetector.hh"
 #include "globals.hh"
-#include "DMXScintHit.hh"
 
 class G4Step;
 class G4HCofThisEvent;
@@ -54,22 +55,19 @@ class G4HCofThisEvent;
 class DMXScintSD : public G4VSensitiveDetector
 {
   public:
-  
-     DMXScintSD(G4String);
-     ~DMXScintSD();
+    DMXScintSD(G4String);
+    ~DMXScintSD();
 
-      void Initialize(G4HCofThisEvent*);
-      G4bool ProcessHits(G4Step*, G4TouchableHistory*);
-      void EndOfEvent(G4HCofThisEvent*);
-        void clear();
-        void DrawAll();
-        void PrintAll();
-  
-private:
-  
-  DMXScintHitsCollection*  scintillatorCollection;      
-  G4int HitID;
+    void Initialize(G4HCofThisEvent*);
+    G4bool ProcessHits(G4Step*, G4TouchableHistory*);
+    void EndOfEvent(G4HCofThisEvent*);
+    void clear();
+    void DrawAll();
+    void PrintAll();
+
+  private:
+    DMXScintHitsCollection* scintillatorCollection;
+    G4int HitID;
 };
 
 #endif
-

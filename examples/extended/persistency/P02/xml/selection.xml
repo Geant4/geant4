@@ -39,9 +39,9 @@
       <field name="fShellCorrectionVector" transient="true"/>
 </class>
 
- 
-<class name="G4SandiaTable"> 
-    <field name="fPhotoAbsorptionCof" transient="true"/> 
+
+<class name="G4SandiaTable">
+    <field name="fPhotoAbsorptionCof" transient="true"/>
 </class>
 
 
@@ -51,7 +51,7 @@
 <class name="std::map< G4int, G4double, std::less<G4int> >" />
 
 
-<class name="std::map<G4String, G4MaterialPropertyVector*>" /> 
+<class name="std::map<G4String, G4MaterialPropertyVector*>" />
 <class name="std::map<G4String, double>" />
 
 <class name="G4VSolid"/>
@@ -97,9 +97,9 @@
 <class name="G4PolyhedraSide::sG4PolyhedraSideEdge"/>
 
 <class name="G4PolyhedraHistorical">
-    <field name="Z_values" comment="[Num_z_planes]" />    
-    <field name="Rmin" comment="[Num_z_planes]" />    
-    <field name="Rmax" comment="[Num_z_planes]" />    
+    <field name="Z_values" comment="[Num_z_planes]" />
+    <field name="Rmin" comment="[Num_z_planes]" />
+    <field name="Rmax" comment="[Num_z_planes]" />
 </class>
 
 <class name="G4Polycone">
@@ -119,14 +119,14 @@
 </class>
 
 <class name="G4PolyPhiFaceEdge"/>
-<class name="G4PolyPhiFaceVertex"/> 
+<class name="G4PolyPhiFaceVertex"/>
 <class name="std::vector<G4PolyPhiFaceEdge>"/>
 <class name="std::vector<G4PolyPhiFaceVertex>"/>
 
 <class name="G4PolyconeHistorical">
-    <field name="Z_values" comment="[Num_z_planes]" />    
-    <field name="Rmin" comment="[Num_z_planes]" />    
-    <field name="Rmax" comment="[Num_z_planes]" />    
+    <field name="Z_values" comment="[Num_z_planes]" />
+    <field name="Rmin" comment="[Num_z_planes]" />
+    <field name="Rmax" comment="[Num_z_planes]" />
 </class>
 
 <class name="G4IntersectingCone"/>

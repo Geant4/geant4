@@ -26,15 +26,14 @@
 /// \file EmCalorimeterHit.hh
 /// \brief Definition of the B5::EmCalorimeterHit class
 
-#ifndef B5EmCalorimeterHit_h
-#define B5EmCalorimeterHit_h 1
-
-#include "G4VHit.hh"
+#ifndef B5EMCALORIMETERHIT_H
+#define B5EMCALORIMETERHIT_H
 
 #include "G4Allocator.hh"
 #include "G4RotationMatrix.hh"
 #include "G4THitsCollection.hh"
 #include "G4ThreeVector.hh"
+#include "G4VHit.hh"
 #include "globals.hh"
 
 class G4AttDef;
@@ -100,7 +99,8 @@ extern G4ThreadLocal G4Allocator<EmCalorimeterHit>* EmCalorimeterHitAllocator;
 
 inline void* EmCalorimeterHit::operator new(size_t)
 {
-  if (!EmCalorimeterHitAllocator) {
+  if (!EmCalorimeterHitAllocator)
+  {
     EmCalorimeterHitAllocator = new G4Allocator<EmCalorimeterHit>;
   }
   return (void*)EmCalorimeterHitAllocator->MallocSingle();

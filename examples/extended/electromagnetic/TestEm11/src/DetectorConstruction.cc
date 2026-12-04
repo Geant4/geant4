@@ -58,16 +58,23 @@ DetectorConstruction::DetectorConstruction()
   // default parameter values of the absorbers
   fNbOfAbsor = 1;
   fAbsorThickness[0] = 0. * mm;  // dummy, for initialization
-  fAbsorThickness[1] = 1. * mm;
+  for (G4int iAbs = 1; iAbs < kMaxAbsor; ++iAbs)
+  {
+    fAbsorThickness[iAbs] = 1. * mm;
+  }
   fAbsorSizeYZ = 1. * mm;
-  for (G4int iAbs = 0; iAbs < kMaxAbsor; iAbs++) {
+  for (G4int iAbs = 0; iAbs < kMaxAbsor; iAbs++)
+  {
     fNbOfDivisions[iAbs] = 1;
   }
   ComputeParameters();
 
   // materials
   DefineMaterials();
-  SetAbsorMaterial(1, "G4_Si");
+  for (G4int iAbs = 1; iAbs < kMaxAbsor; ++iAbs)
+  {
+    fAbsorMaterial[iAbs] = G4NistManager::Instance()->FindOrBuildMaterial("G4_Si");
+  }
 
   // create commands for interactive definition of the calorimeter
   fDetectorMessenger = new DetectorMessenger(this);
@@ -134,7 +141,8 @@ void DetectorConstruction::ComputeParameters()
 {
   // Compute total thickness of absorbers
   fAbsorSizeX = 0.;
-  for (G4int iAbs = 1; iAbs <= fNbOfAbsor; iAbs++) {
+  for (G4int iAbs = 1; iAbs <= fNbOfAbsor; iAbs++)
+  {
     fAbsorSizeX += fAbsorThickness[iAbs];
   }
 }
@@ -175,7 +183,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
   //
   fXfront[0] = -0.5 * fAbsorSizeX;
   //
-  for (G4int k = 1; k <= fNbOfAbsor; k++) {
+  for (G4int k = 1; k <= fNbOfAbsor; k++)
+  {
     G4Material* material = fAbsorMaterial[k];
     G4String matname = material->GetName();
 
@@ -228,7 +237,8 @@ void DetectorConstruction::PrintParameters()
 {
   G4cout << "\n-------------------------------------------------------------"
          << "\n ---> The Absorber is " << fNbOfAbsor << " layers of:";
-  for (G4int i = 1; i <= fNbOfAbsor; i++) {
+  for (G4int i = 1; i <= fNbOfAbsor; i++)
+  {
     G4cout << "\n \t" << std::setw(16) << fAbsorMaterial[i]->GetName() << ": " << std::setw(6)
            << G4BestUnit(fAbsorThickness[i], "Length") << "  divided in " << fNbOfDivisions[i]
            << " slices";
@@ -242,7 +252,8 @@ void DetectorConstruction::SetNbOfAbsor(G4int ival)
 {
   // set the number of Absorbers
   //
-  if (ival < 1 || ival > (kMaxAbsor - 1)) {
+  if (ival < 1 || ival > (kMaxAbsor - 1))
+  {
     G4cout << "\n ---> warning from SetfNbOfAbsor: " << ival << " must be at least 1 and and most "
            << kMaxAbsor - 1 << ". Command refused" << G4endl;
     return;
@@ -257,14 +268,16 @@ void DetectorConstruction::SetAbsorMaterial(G4int iabs, const G4String& material
 {
   // search the material by its name
   //
-  if (iabs > fNbOfAbsor || iabs <= 0) {
+  if (iabs > fNbOfAbsor || iabs <= 0)
+  {
     G4cout << "\n --->warning from SetfAbsorMaterial: absor number " << iabs
            << " out of range. Command refused" << G4endl;
     return;
   }
 
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(material);
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fAbsorMaterial[iabs] = pttoMaterial;
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     G4cout << "\n " << pttoMaterial << G4endl;
@@ -277,12 +290,14 @@ void DetectorConstruction::SetAbsorThickness(G4int iabs, G4double val)
 {
   // change Absorber thickness
   //
-  if (iabs > fNbOfAbsor || iabs <= 0) {
+  if (iabs > fNbOfAbsor || iabs <= 0)
+  {
     G4cout << "\n --->warning from SetfAbsorThickness: absor number " << iabs
            << " out of range. Command refused" << G4endl;
     return;
   }
-  if (val <= DBL_MIN) {
+  if (val <= DBL_MIN)
+  {
     G4cout << "\n --->warning from SetfAbsorThickness: thickness " << val
            << " out of range. Command refused" << G4endl;
     return;
@@ -297,7 +312,8 @@ void DetectorConstruction::SetAbsorSizeYZ(G4double val)
 {
   // change the transverse size
   //
-  if (val <= DBL_MIN) {
+  if (val <= DBL_MIN)
+  {
     G4cout << "\n --->warning from SetfAbsorSizeYZ: thickness " << val
            << " out of range. Command refused" << G4endl;
     return;
@@ -312,13 +328,15 @@ void DetectorConstruction::SetNbOfDivisions(G4int iabs, G4int ival)
 {
   // set the number of divisions
   //
-  if (iabs > fNbOfAbsor || iabs < 1) {
+  if (iabs > fNbOfAbsor || iabs < 1)
+  {
     G4cout << "\n --->warning from SetNbOfDivisions: absor number " << iabs
            << " out of range. Command refused" << G4endl;
     return;
   }
 
-  if (ival < 1) {
+  if (ival < 1)
+  {
     G4cout << "\n --->warning from SetNbOfDivisions: " << ival
            << " must be at least 1. Command refused" << G4endl;
     return;
@@ -331,7 +349,8 @@ void DetectorConstruction::SetNbOfDivisions(G4int iabs, G4int ival)
 
 void DetectorConstruction::ConstructSDandField()
 {
-  if (fFieldMessenger.Get() == 0) {
+  if (fFieldMessenger.Get() == 0)
+  {
     // Create global magnetic field messenger.
     // Uniform magnetic field is then created automatically if
     // the field value is not zero.

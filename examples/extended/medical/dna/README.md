@@ -13,7 +13,7 @@ This directory contains a set of Geant4-DNA examples.
 
    - \link Examplemfp mfp \endlink Simulation of mean free path in liquid water.
 
-   - \link ExampleMicrodosimetry  microdosimetry \endlink  Simulation of the track of a 5 MeV proton in liquid water. Geant4 standard EM models are used in the World volume while Geant4-DNA models are used in a Target volume, declared as a Region.
+   - \link Examplemicrodosimetry  microdosimetry \endlink  Simulation of the track of a 5 MeV proton in liquid water. Geant4 standard EM models are used in the World volume while Geant4-DNA models are used in a Target volume, declared as a Region.
 
    - \link Examplemicroprox microprox \endlink Computation of proximity functions in liquid water.
 
@@ -58,6 +58,6 @@ This directory contains a set of Geant4-DNA examples.
 
 ## Molecular counters
 
-  - \ref Examples_molcounters 
+  - \ref Examples_molcounters
 
 See the README page inside each example for more detail.

@@ -51,7 +51,8 @@ PulseActionMessenger::~PulseActionMessenger() = default;
 
 void PulseActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fListCmd.get()) {
+  if (command == fListCmd.get())
+  {
     fpPulse->SetPulse(fListCmd->GetNewBoolValue(newValue));
   }
 }

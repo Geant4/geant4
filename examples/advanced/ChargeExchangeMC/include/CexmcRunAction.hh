@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,38 +44,33 @@
 #ifndef CEXMC_RUN_ACTION_HH
 #define CEXMC_RUN_ACTION_HH
 
-#include <G4UserRunAction.hh>
-#include <CexmcRun.hh>
 #include <CexmcAngularRange.hh>
+#include <CexmcRun.hh>
+#include <G4UserRunAction.hh>
 
-class  CexmcPhysicsManager;
+class CexmcPhysicsManager;
 
-
-class  CexmcRunAction : public G4UserRunAction
+class CexmcRunAction : public G4UserRunAction
 {
-    public:
-        explicit CexmcRunAction( CexmcPhysicsManager *  physicsManager );
+  public:
+    explicit CexmcRunAction(CexmcPhysicsManager* physicsManager);
 
-    public:
-        G4Run *  GenerateRun( void );
+  public:
+    G4Run* GenerateRun(void);
 
-        void     EndOfRunAction( const G4Run *  run );
+    void EndOfRunAction(const G4Run* run);
 
-    public:
-        static void  PrintResults(
-                    const CexmcNmbOfHitsInRanges &  nmbOfHitsSampled,
-                    const CexmcNmbOfHitsInRanges &  nmbOfHitsSampledFull,
-                    const CexmcNmbOfHitsInRanges &  nmbOfHitsTriggeredRealRange,
-                    const CexmcNmbOfHitsInRanges &  nmbOfHitsTriggeredRecRange,
-                    const CexmcNmbOfHitsInRanges &  nmbOfOrphanHits,
-                    const CexmcAngularRangeList &  angularRanges,
-                    G4int  nmbOfFalseHitsTriggeredEDT,
-                    G4int  nmbOfFalseHitsTriggeredRec );
+  public:
+    static void PrintResults(const CexmcNmbOfHitsInRanges& nmbOfHitsSampled,
+                             const CexmcNmbOfHitsInRanges& nmbOfHitsSampledFull,
+                             const CexmcNmbOfHitsInRanges& nmbOfHitsTriggeredRealRange,
+                             const CexmcNmbOfHitsInRanges& nmbOfHitsTriggeredRecRange,
+                             const CexmcNmbOfHitsInRanges& nmbOfOrphanHits,
+                             const CexmcAngularRangeList& angularRanges,
+                             G4int nmbOfFalseHitsTriggeredEDT, G4int nmbOfFalseHitsTriggeredRec);
 
-    private:
-        CexmcPhysicsManager *  physicsManager;
+  private:
+    CexmcPhysicsManager* physicsManager;
 };
 
-
 #endif
-

@@ -26,20 +26,21 @@
 /// \file ActionInitialization.hh
 /// \brief Definition of the ActionInitialization class
 
-#ifndef ActionInitialization_h
-#define ActionInitialization_h 1
+#ifndef ACTIONINITIALIZATION_H
+#define ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
 class DetectorConstruction;
 class G4VSteppingVerbose;
 
-class ActionInitialization final : public G4VUserActionInitialization {
-public:
-  ActionInitialization() = default;
-  ~ActionInitialization() override = default;
-  void BuildForMaster() const override;
-  void Build() const override;
+class ActionInitialization final : public G4VUserActionInitialization
+{
+  public:
+    ActionInitialization() = default;
+    ~ActionInitialization() override = default;
+    void BuildForMaster() const override;
+    void Build() const override;
 };
 
 #endif

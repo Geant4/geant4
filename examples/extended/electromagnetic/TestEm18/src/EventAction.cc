@@ -43,6 +43,7 @@ void EventAction::BeginOfEventAction(const G4Event*)
 {
   // initialisation per event
   fEdepPrimary = fEdepSecondary = 0.;
+  fRestEnergyReleased = 0.;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -61,10 +62,12 @@ void EventAction::SumEnergyTransfered(const G4VProcess* process, G4double energy
 {
   G4String procName = process->GetProcessName();
   std::map<G4String, G4double>::iterator it = fEnergyTransfered.find(procName);
-  if (it == fEnergyTransfered.end()) {
+  if (it == fEnergyTransfered.end())
+  {
     fEnergyTransfered[procName] = energy;
   }
-  else {
+  else
+  {
     fEnergyTransfered[procName] += energy;
   }
 
@@ -80,7 +83,8 @@ void EventAction::EndOfEventAction(const G4Event*)
 
   G4double EtransferedTotal = 0.;
   std::map<G4String, G4double>::iterator it;
-  for (it = fEnergyTransfered.begin(); it != fEnergyTransfered.end(); it++) {
+  for (it = fEnergyTransfered.begin(); it != fEnergyTransfered.end(); it++)
+  {
     G4String procName = it->first;
     G4double energy = it->second;
     fRunAction->EnergyTransferedByProcess(procName, energy);
@@ -97,8 +101,9 @@ void EventAction::EndOfEventAction(const G4Event*)
   }
 
   fRunAction->EnergyDeposited(fEdepPrimary, fEdepSecondary);
-  if (EtransferedTotal > 0.) fRunAction->EnergyTransfered(EtransferedTotal);
-  G4double energyLostTotal = fEdepPrimary + EtransferedTotal;
+  fRunAction->EnergyTransfered(EtransferedTotal);
+  fRunAction->RestEnergyReleased(fRestEnergyReleased);
+  G4double energyLostTotal = fEdepPrimary + EtransferedTotal - fRestEnergyReleased;
   fRunAction->TotalEnergyLost(energyLostTotal);
   G4double energyDepositTotal = fEdepPrimary + fEdepSecondary;
   fRunAction->TotalEnergyDeposit(energyDepositTotal);

@@ -25,58 +25,53 @@
 //
 ///////////////////////////////////////////////////////////////////////////////
 // File: CCalDetectorConstruction.cc
-// Description: CCalDetectorConstruction user action class to construct 
+// Description: CCalDetectorConstruction user action class to construct
 //              detector geometry
 ///////////////////////////////////////////////////////////////////////////////
 #include "CCalDetectorConstruction.hh"
 
-//#define debug
+// #define debug
 
 #ifdef debug
-#include "G4Timer.hh"
+#  include "G4Timer.hh"
 #endif
 
+#include "CCalEcalOrganization.hh"
+#include "CCalG4Hall.hh"
+#include "CCalHcalOrganization.hh"
+#include "CCalMagneticField.hh"
 #include "CCalMaterialFactory.hh"
 #include "CCalRotationMatrixFactory.hh"
 #include "CCalSensAssign.hh"
-#include "CCalMagneticField.hh"
-#include "CCalG4Hall.hh"
+#include "CCalSensitiveConfiguration.hh"
 #include "CCalutils.hh"
 
-#include "CCalSensitiveConfiguration.hh"
-#include "CCalEcalOrganization.hh"
-#include "CCalHcalOrganization.hh"
-
-#include "G4SystemOfUnits.hh"
-#include "G4SDManager.hh"
-#include "G4FieldManager.hh"
+#include "G4CashKarpRKF45.hh"
 #include "G4ChordFinder.hh"
-#include "G4Mag_UsualEqRhs.hh"
-#include "G4PropagatorInField.hh"
-#include "G4TransportationManager.hh"
-
 #include "G4ClassicalRK4.hh"
-#include "G4SimpleRunge.hh"
 #include "G4ExplicitEuler.hh"
-#include "G4ImplicitEuler.hh"
-#include "G4SimpleHeum.hh"
+#include "G4FieldManager.hh"
 #include "G4HelixExplicitEuler.hh"
 #include "G4HelixImplicitEuler.hh"
 #include "G4HelixSimpleRunge.hh"
-#include "G4CashKarpRKF45.hh"
+#include "G4ImplicitEuler.hh"
+#include "G4Mag_UsualEqRhs.hh"
+#include "G4PropagatorInField.hh"
 #include "G4RKG3_Stepper.hh"
+#include "G4SDManager.hh"
+#include "G4SimpleHeum.hh"
+#include "G4SimpleRunge.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4TransportationManager.hh"
 
-
-CCalDetectorConstruction::CCalDetectorConstruction() : testBeamHCal96( nullptr ) {}
-
+CCalDetectorConstruction::CCalDetectorConstruction() : testBeamHCal96(nullptr) {}
 
 CCalDetectorConstruction::~CCalDetectorConstruction() {}
 
-
-G4VPhysicalVolume* CCalDetectorConstruction::Construct() {
-
+G4VPhysicalVolume* CCalDetectorConstruction::Construct()
+{
   /////////
-  //Instantiate for the first time the materials and rotations
+  // Instantiate for the first time the materials and rotations
 #ifdef debug
   G4cout << "Retrieving materials...." << G4endl;
 #endif
@@ -88,27 +83,26 @@ G4VPhysicalVolume* CCalDetectorConstruction::Construct() {
   CCalRotationMatrixFactory::getInstance("rotation.cms");
 
 #ifdef debug
-  G4cout << tab << "CCalDetectorConstruction: Starting timer!!!" 
-         << G4endl;
+  G4cout << tab << "CCalDetectorConstruction: Starting timer!!!" << G4endl;
   G4Timer timer;
   timer.Start();
 #endif
 
-  //HCAL Test Beam 96
+  // HCAL Test Beam 96
   testBeamHCal96 = new CCalG4Hall("HcalTB96");
   testBeamHCal96->constructHierarchy();
 #ifdef debug
   timer.Stop();
   G4cout << tab << "CCalDetectorConstruction: Total time to "
          << "construct the geometry: " << timer << G4endl;
-#endif //debug
+#endif  // debug
   G4VPhysicalVolume* volume = testBeamHCal96->PhysicalVolume(0);
-  
+
   return volume;
 }
 
-
-void CCalDetectorConstruction::ConstructSDandField() {
+void CCalDetectorConstruction::ConstructSDandField()
+{
   // Create global magnetic field messenger.
 
   //-------------------------------------------------------------------------
@@ -116,63 +110,64 @@ void CCalDetectorConstruction::ConstructSDandField() {
   //-------------------------------------------------------------------------
 
   static G4bool fieldIsInitialized = false;
-  //And finally that it was not initialized previously
-  if (!fieldIsInitialized) {
-    CCalMagneticField* ccalField=new CCalMagneticField("fmap.tb96");
+  // And finally that it was not initialized previously
+  if (!fieldIsInitialized)
+  {
+    CCalMagneticField* ccalField = new CCalMagneticField("fmap.tb96");
     G4double field = ccalField->GetConstantFieldvalue();
-    if (field == 0) {
+    if (field == 0)
+    {
       ccalField = NULL;
-      G4cout << "***************************" << G4endl
-             << "*                         *" << G4endl
-             << "*  Magnetic Field is off  *" << G4endl
-             << "*                         *" << G4endl
+      G4cout << "***************************" << G4endl << "*                         *" << G4endl
+             << "*  Magnetic Field is off  *" << G4endl << "*                         *" << G4endl
              << "***************************" << G4endl;
-    } else {
-      G4cout << "***************************" << G4endl
-             << "*                         *" << G4endl
-             << "*  Magnetic Field is on   *" << G4endl
-             << "*                         *" << G4endl
-             << "***************************" << G4endl << G4endl
-             << " Field Value " << tab << field << G4endl;
     }
-    G4FieldManager* fieldMgr
-      = G4TransportationManager::GetTransportationManager()->GetFieldManager();
+    else
+    {
+      G4cout << "***************************" << G4endl << "*                         *" << G4endl
+             << "*  Magnetic Field is on   *" << G4endl << "*                         *" << G4endl
+             << "***************************" << G4endl << G4endl << " Field Value " << tab << field
+             << G4endl;
+    }
+    G4FieldManager* fieldMgr =
+      G4TransportationManager::GetTransportationManager()->GetFieldManager();
     fieldMgr->SetDetectorField(ccalField);
-    G4Mag_UsualEqRhs *fEquation = new G4Mag_UsualEqRhs(ccalField); 
+    G4Mag_UsualEqRhs* fEquation = new G4Mag_UsualEqRhs(ccalField);
 
-    G4MagIntegratorStepper *pStepper = new G4ClassicalRK4 (fEquation);
-    //pStepper = new G4ExplicitEuler( fEquation );
-    //pStepper = new G4ImplicitEuler( fEquation );      
-    //pStepper = new G4SimpleRunge( fEquation );        
-    //pStepper = new G4SimpleHeum( fEquation );         
-    //pStepper = new G4HelixExplicitEuler( fEquation ); 
-    //pStepper = new G4HelixImplicitEuler( fEquation ); 
-    //pStepper = new G4HelixSimpleRunge( fEquation );   
-    //pStepper = new G4CashKarpRKF45( fEquation );      
-    //pStepper = new G4RKG3_Stepper( fEquation );       
+    G4MagIntegratorStepper* pStepper = new G4ClassicalRK4(fEquation);
+    // pStepper = new G4ExplicitEuler( fEquation );
+    // pStepper = new G4ImplicitEuler( fEquation );
+    // pStepper = new G4SimpleRunge( fEquation );
+    // pStepper = new G4SimpleHeum( fEquation );
+    // pStepper = new G4HelixExplicitEuler( fEquation );
+    // pStepper = new G4HelixImplicitEuler( fEquation );
+    // pStepper = new G4HelixSimpleRunge( fEquation );
+    // pStepper = new G4CashKarpRKF45( fEquation );
+    // pStepper = new G4RKG3_Stepper( fEquation );
 
-    G4ChordFinder *pChordFinder = new G4ChordFinder(ccalField,
-                                                    1.e-1*mm, pStepper);
-    pChordFinder->SetDeltaChord(1.0e-3*mm);
+    G4ChordFinder* pChordFinder = new G4ChordFinder(ccalField, 1.e-1 * mm, pStepper);
+    pChordFinder->SetDeltaChord(1.0e-3 * mm);
     fieldMgr->SetChordFinder(pChordFinder);
-    fieldMgr->SetDeltaOneStep(1.0e-3*mm);
-    fieldMgr->SetDeltaIntersection(1.0e-4*mm);
-    G4PropagatorInField* fieldPropagator
-      = G4TransportationManager::GetTransportationManager()
-      ->GetPropagatorInField();
-    fieldPropagator->SetMinimumEpsilonStep(1.e-5*mm);
-    fieldPropagator->SetMaximumEpsilonStep(1.e-2*mm);
+    fieldMgr->SetDeltaOneStep(1.0e-3 * mm);
+    fieldMgr->SetDeltaIntersection(1.0e-4 * mm);
+    G4PropagatorInField* fieldPropagator =
+      G4TransportationManager::GetTransportationManager()->GetPropagatorInField();
+    fieldPropagator->SetMinimumEpsilonStep(1.e-5 * mm);
+    fieldPropagator->SetMaximumEpsilonStep(1.e-2 * mm);
     fieldIsInitialized = true;
   }
 
-  //Add sensitive detector types
-  testBeamHCal96->sensitiveHandling();  
-  G4int sensitive = CCalSensitiveConfiguration::getInstance()->getSensitiveFlag("HadronCalorimeter");
-  if ( sensitive > 0 ) {
+  // Add sensitive detector types
+  testBeamHCal96->sensitiveHandling();
+  G4int sensitive =
+    CCalSensitiveConfiguration::getInstance()->getSensitiveFlag("HadronCalorimeter");
+  if (sensitive > 0)
+  {
     CCalSensAssign::getInstance()->addCaloSD("HadronCalorimeter", new CCalHcalOrganization);
   }
   sensitive = CCalSensitiveConfiguration::getInstance()->getSensitiveFlag("CrystalMatrixModule");
-  if ( sensitive > 0 ) {
+  if (sensitive > 0)
+  {
     CCalSensAssign::getInstance()->addCaloSD("CrystalMatrix", new CCalEcalOrganization);
   }
   // Assign the sensitive detectors

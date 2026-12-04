@@ -24,7 +24,7 @@
 // ********************************************************************
 //
 #ifndef HEPVis_SoAlternateRepAction_h
-#define HEPVis_SoAlternateRepAction_h 
+#define HEPVis_SoAlternateRepAction_h
 
 // Inheritance :
 #include <Inventor/actions/SoAction.h>
@@ -37,7 +37,7 @@ class SoAlternateRepAction : public SoAction {
   SO_ACTION_HEADER(SoAlternateRepAction);
 public:
   SoAlternateRepAction();
-  virtual ~SoAlternateRepAction();  
+  virtual ~SoAlternateRepAction();
   static void initClass(void);
   void setGenerate(SbBool);
   SbBool getGenerate() const;

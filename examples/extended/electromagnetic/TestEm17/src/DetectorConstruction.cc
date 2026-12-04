@@ -119,9 +119,10 @@ void DetectorConstruction::DefineMaterials()
 
 G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
 {
-  if (fPBox) {
-    return fPBox;
-  }
+  G4GeometryManager::GetInstance()->OpenGeometry();
+  G4PhysicalVolumeStore::GetInstance()->Clean();
+  G4LogicalVolumeStore::GetInstance()->Clean();
+  G4SolidStore::GetInstance()->Clean();
 
   G4Box* sBox = new G4Box("Container",  // its name
                           fBoxSize / 2, fBoxSize / 2, fBoxSize / 2);  // its dimensions
@@ -160,9 +161,11 @@ void DetectorConstruction::SetMaterial(const G4String& materialChoice)
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial && fMaterial != pttoMaterial) {
+  if (pttoMaterial && fMaterial != pttoMaterial)
+  {
     fMaterial = pttoMaterial;
-    if (fLBox) {
+    if (fLBox)
+    {
       fLBox->SetMaterial(fMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -174,13 +177,14 @@ void DetectorConstruction::SetMaterial(const G4String& materialChoice)
 void DetectorConstruction::SetSize(G4double value)
 {
   fBoxSize = value;
+  UpdateGeometry();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void DetectorConstruction::UpdateGeometry()
 {
-  G4RunManager::GetRunManager()->DefineWorldVolume(ConstructVolumes());
+  G4RunManager::GetRunManager()->ReinitializeGeometry();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

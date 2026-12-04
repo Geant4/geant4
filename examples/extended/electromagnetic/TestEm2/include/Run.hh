@@ -26,12 +26,13 @@
 /// \file Run.hh
 /// \brief Definition of the Run class
 
-#ifndef Run_h
-#define Run_h 1
+#ifndef RUN_H
+#define RUN_H
 
 #include "DetectorConstruction.hh"
-#include "G4Run.hh"
+
 #include "G4AnalysisManager.hh"
+#include "G4Run.hh"
 
 #include <vector>
 typedef std::vector<G4double> MyVector;
@@ -119,10 +120,12 @@ inline void Run::FillPerStep(G4double dEstep, G4int Lbin, G4int Rbin)
 
 inline void Run::AddStep(G4double q)
 {
-  if (q == 0.0) {
+  if (q == 0.0)
+  {
     fNeutralStep += 1.0;
   }
-  else {
+  else
+  {
     fChargedStep += 1.0;
   }
 }

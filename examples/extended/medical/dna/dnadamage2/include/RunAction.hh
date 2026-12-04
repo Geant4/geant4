@@ -44,8 +44,8 @@
 //
 //
 
-#ifndef DNADAMAGE2_RunAction_h
-#define DNADAMAGE2_RunAction_h 1
+#ifndef DNADAMAGE2_RUNACTION_H
+#define DNADAMAGE2_RUNACTION_H
 
 #include "G4THitsMap.hh"
 #include "G4UserRunAction.hh"

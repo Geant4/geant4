@@ -35,28 +35,28 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
  */
 
 #include "CexmcParticleGun.hh"
+
 #include "CexmcParticleGunMessenger.hh"
 
-
-CexmcParticleGun::CexmcParticleGun( CexmcPhysicsManager *  physicsManager_,
-                                    G4int  nmbOfParticles ) :
-    G4ParticleGun( nmbOfParticles ), physicsManager( physicsManager_ ),
-    origPos( 0, 0, 0 ), origDir( 0, 0, 0 ), origMomentumAmp( 0 ),
-    messenger( NULL )
+CexmcParticleGun::CexmcParticleGun(CexmcPhysicsManager* physicsManager_, G4int nmbOfParticles)
+  : G4ParticleGun(nmbOfParticles),
+    physicsManager(physicsManager_),
+    origPos(0, 0, 0),
+    origDir(0, 0, 0),
+    origMomentumAmp(0),
+    messenger(NULL)
 {
-    messenger = new CexmcParticleGunMessenger( this );
+  messenger = new CexmcParticleGunMessenger(this);
 }
-
 
 CexmcParticleGun::~CexmcParticleGun()
 {
-    delete messenger;
+  delete messenger;
 }
-

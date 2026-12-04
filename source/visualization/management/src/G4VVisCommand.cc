@@ -43,8 +43,7 @@
 #define G4warn G4cout
 
 G4int G4VVisCommand::fCurrentArrow3DLineSegmentsPerCircle = 6;
-G4Colour G4VVisCommand::fCurrentColour = G4Colour::White();
-G4Colour G4VVisCommand::fCurrentTextColour = G4Colour::Blue();
+std::map<const G4String, G4Colour> G4VVisCommand::fCurrentColourMap;  // Filled: /vis/set/ commands
 G4Text::Layout G4VVisCommand::fCurrentTextLayout = G4Text::left;
 G4double G4VVisCommand::fCurrentTextSize = 12.;  // pixels
 G4double G4VVisCommand::fCurrentLineWidth = 1.;  // pixels
@@ -77,7 +76,7 @@ void G4VVisCommand::SetVisManager(G4VisManager* pVisManager)
 
 const G4Colour& G4VVisCommand::GetCurrentTextColour()
 {
-  return fCurrentTextColour;
+  return fCurrentColourMap["text"];
 }
 
 G4String G4VVisCommand::ConvertToString(G4double x, G4double y, const char* unitName)

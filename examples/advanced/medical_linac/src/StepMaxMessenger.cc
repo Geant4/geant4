@@ -30,18 +30,18 @@
 // (1) Istituto Superiore di Sanita' and INFN Roma, Italy
 // (2) Univ. La Sapienza and INFN Roma, Italy
 
-#include "StepMax.hh"
 #include "StepMaxMessenger.hh"
+
+#include "StepMax.hh"
 
 #include <G4UIcmdWithADoubleAndUnit.hh>
 
 /////////////////////////////////////////////////////////////////////////////
-StepMaxMessenger::StepMaxMessenger(StepMax* stepM)
-:stepMax(stepM)
-{ 
-  StepMaxCmd = new G4UIcmdWithADoubleAndUnit("/Step/waterPhantomStepMax",this);
+StepMaxMessenger::StepMaxMessenger(StepMax* stepM) : stepMax(stepM)
+{
+  StepMaxCmd = new G4UIcmdWithADoubleAndUnit("/Step/waterPhantomStepMax", this);
   StepMaxCmd->SetGuidance("Set max allowed step length");
-  StepMaxCmd->SetParameterName("mxStep",false);
+  StepMaxCmd->SetParameterName("mxStep", false);
   StepMaxCmd->SetRange("mxStep>0.");
   StepMaxCmd->SetUnitCategory("Length");
 }
@@ -54,8 +54,9 @@ StepMaxMessenger::~StepMaxMessenger()
 
 /////////////////////////////////////////////////////////////////////////////
 void StepMaxMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
-{ 
+{
   if (command == StepMaxCmd)
-    { stepMax->SetMaxStep(StepMaxCmd->GetNewDoubleValue(newValue));}
+  {
+    stepMax->SetMaxStep(StepMaxCmd->GetNewDoubleValue(newValue));
+  }
 }
-

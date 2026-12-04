@@ -68,7 +68,8 @@ G4H1Wrapper::G4H1Wrapper(G4VAnalysisManager* const analysisManager, const G4int 
 // ***************************************************************************
 void G4H1Wrapper::Fill(const G4double abscissaValue, const G4double weight)
 {
-  if (!fIsSet) {
+  if (!fIsSet)
+  {
     fIsSet = true;
   }
 
@@ -76,16 +77,19 @@ void G4H1Wrapper::Fill(const G4double abscissaValue, const G4double weight)
 
   // underflow
   // See external/g4tools/include/tools/histo/axis.
-  if (binIndex == tools::histo::axis_UNDERFLOW_BIN) {
+  if (binIndex == tools::histo::axis_UNDERFLOW_BIN)
+  {
     fUnderflow += weight;
   }
   // overflow
   // See external/g4tools/include/tools/histo/axis.
-  else if (binIndex == tools::histo::axis_OVERFLOW_BIN) {
+  else if (binIndex == tools::histo::axis_OVERFLOW_BIN)
+  {
     fOverflow += weight;
   }
   // in range
-  else {
+  else
+  {
     fEventData[binIndex] += weight;
   }
 }
@@ -97,11 +101,14 @@ void G4H1Wrapper::Fill(const G4double abscissaValue, const G4double weight)
 void G4H1Wrapper::EndOfEvent()
 {
   // Only do the flush if there was at least one fill during the event.
-  if (fIsSet) {
+  if (fIsSet)
+  {
     G4double eventTotal = 0.;
     // FLUSH IN RANGE DATA.
-    for (G4int binIndex = 0; binIndex < fNumBins; ++binIndex) {
-      if (fEventData[binIndex] > 0.) {
+    for (G4int binIndex = 0; binIndex < fNumBins; ++binIndex)
+    {
+      if (fEventData[binIndex] > 0.)
+      {
         const G4double binKineticEnergy = fHisto->axis().bin_center(binIndex);
         const G4double binEventWeight = fEventData[binIndex];
         fAnalysisManager->FillH1(fHistoIndex, binKineticEnergy, binEventWeight);
@@ -116,14 +123,16 @@ void G4H1Wrapper::EndOfEvent()
     fSumSquaredEventTotals += squaredEventTotal;
 
     // FLUSH UNDERFLOW DATA.
-    if (fUnderflow > 0.) {
+    if (fUnderflow > 0.)
+    {
       fAnalysisManager->FillH1(fHistoIndex, fHisto->axis().lower_edge() - 1., fUnderflow);
       fSumSquaredEventTotals += fUnderflow;
       fUnderflow = 0.;
     }
 
     // FLUSH OVERFLOW DATA.
-    if (fOverflow > 0.) {
+    if (fOverflow > 0.)
+    {
       fAnalysisManager->FillH1(fHistoIndex, fHisto->axis().upper_edge() + 1., fOverflow);
       fSumSquaredEventTotals += fOverflow;
       fOverflow = 0.;

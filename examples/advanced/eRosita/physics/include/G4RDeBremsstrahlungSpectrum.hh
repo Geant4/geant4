@@ -53,72 +53,54 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDEBREMSSTRAHLUNGSPECTRUM_HH
-#define G4RDEBREMSSTRAHLUNGSPECTRUM_HH 1
+#define G4RDEBREMSSTRAHLUNGSPECTRUM_HH
 
-#include "globals.hh"
 #include "G4DataVector.hh"
 #include "G4RDVEnergySpectrum.hh"
+#include "globals.hh"
 
 class G4RDBremsstrahlungParameters;
 
 class G4RDeBremsstrahlungSpectrum : public G4RDVEnergySpectrum
 {
-public:
+  public:
+    G4RDeBremsstrahlungSpectrum(const G4DataVector& bins, const G4String& name);
 
-  G4RDeBremsstrahlungSpectrum(const G4DataVector& bins,const G4String& name);
+    ~G4RDeBremsstrahlungSpectrum();
 
-  ~G4RDeBremsstrahlungSpectrum();
+    G4double Probability(G4int Z, G4double tMin, G4double tMax, G4double kineticEnergy,
+                         G4int shell = 0, const G4ParticleDefinition* pd = 0) const;
 
-  G4double Probability(G4int Z,
-                       G4double tMin,
-                       G4double tMax,
-                       G4double kineticEnergy,
-                       G4int shell=0,
-		       const G4ParticleDefinition* pd=0) const;
+    G4double AverageEnergy(G4int Z, G4double tMin, G4double tMax, G4double kineticEnergy,
+                           G4int shell = 0, const G4ParticleDefinition* pd = 0) const;
 
-  G4double AverageEnergy(G4int Z,
-                         G4double tMin,
-                         G4double tMax,
-                         G4double kineticEnergy,
-                         G4int shell=0,
-			 const G4ParticleDefinition* pd=0) const;
+    G4double SampleEnergy(G4int Z, G4double tMin, G4double tMax, G4double kineticEnergy,
+                          G4int shell = 0, const G4ParticleDefinition* pd = 0) const;
 
-  G4double SampleEnergy(G4int Z,
-                        G4double tMin,
-                        G4double tMax,
-                        G4double kineticEnergy,
-                        G4int shell=0,
-			const G4ParticleDefinition* pd=0) const;
+    G4double MaxEnergyOfSecondaries(G4double kineticEnergy, G4int Z = 0,
+                                    const G4ParticleDefinition* pd = 0) const;
 
-  G4double MaxEnergyOfSecondaries(G4double kineticEnergy,
-                                  G4int Z = 0,
-				  const G4ParticleDefinition* pd=0) const;
+    G4double Excitation(G4int Z, G4double kineticEnergy) const;
 
-  G4double Excitation(G4int Z, G4double kineticEnergy) const;
+    void PrintData() const;
 
-  void PrintData() const;
+  private:
+    G4double IntSpectrum(G4double xMin, G4double xMax, const G4DataVector& p) const;
 
-private:
+    G4double AverageValue(G4double xMin, G4double xMax, const G4DataVector& p) const;
 
-  G4double IntSpectrum(G4double xMin, G4double xMax,
-                         const G4DataVector& p) const;
+    G4double Function(G4double x, const G4DataVector& p) const;
 
-  G4double AverageValue(G4double xMin, G4double xMax,
-			const G4DataVector& p) const;
+    // Hide copy constructor and assignment operator
+    G4RDeBremsstrahlungSpectrum(const G4RDeBremsstrahlungSpectrum&);
+    G4RDeBremsstrahlungSpectrum& operator=(const G4RDeBremsstrahlungSpectrum& right);
 
-  G4double Function(G4double x, const G4DataVector& p) const;
-
-
-  // Hide copy constructor and assignment operator
-  G4RDeBremsstrahlungSpectrum(const  G4RDeBremsstrahlungSpectrum&);
-  G4RDeBremsstrahlungSpectrum & operator = (const G4RDeBremsstrahlungSpectrum &right);
-
-  G4RDBremsstrahlungParameters* theBRparam;
-  G4double                    lowestE;
-  size_t                      length;
-  G4int                       verbose;
-  // const G4DataVector&         xp;
-  const G4DataVector          xp;
+    G4RDBremsstrahlungParameters* theBRparam;
+    G4double lowestE;
+    size_t length;
+    G4int verbose;
+    // const G4DataVector&         xp;
+    const G4DataVector xp;
 };
 
 #endif

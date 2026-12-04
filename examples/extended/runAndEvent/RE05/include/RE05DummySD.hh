@@ -30,8 +30,8 @@
 // in cells of RO geometry.
 //
 
-#ifndef RE05DummySD_h
-#define RE05DummySD_h 1
+#ifndef RE05DUMMYSD_H
+#define RE05DUMMYSD_H
 
 #include "G4VSensitiveDetector.hh"
 class G4Step;

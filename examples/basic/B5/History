@@ -1,8 +1,17 @@
 # Example B5 History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-10-28 I. Hrivnacova (exampleB5-V11-04-01)
+- Provide master ntuple vector storage without allocating an unowned EventAction.
+- Manage the magnetic field, placement rotation and user limits with explicit lifetimes.
+- Store both arm and field rotations as G4RotationMatrix value members.
+- Preserve arm-angle selections made before geometry construction and restrict the command to PreInit and Idle.
+- Review and corrections assisted by OpenAI Codex (GPT-6.1).
 
 ## 2026-02-26 John Allison (exampleB5-V11-04-00)
 - EventAction.cc, HadCalorimeterSD.cc, HodoscopeSD.cc:

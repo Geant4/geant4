@@ -13,7 +13,7 @@
 /gps/direction 0 0 1     #oriented along the Z axis
 /gps/ene/type Mono       #monoenergetic
 /gps/ene/mono 18. MeV    #at 18 MeV
-/gps/pos/type Beam       
+/gps/pos/type Beam
 /gps/pos/shape Circle    #the beam geometry is a circle
 /gps/pos/radius 3. mm    #of diameter of 3 mm
 #

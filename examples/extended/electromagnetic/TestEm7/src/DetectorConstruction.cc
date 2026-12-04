@@ -57,7 +57,8 @@ DetectorConstruction::DetectorConstruction()
   fWorldSizeX = fWorldSizeYZ = 1.2 * fAbsorSizeX;
 
   fTallyNumber = 0;
-  for (G4int j = 0; j < kMaxTally; j++) {
+  for (G4int j = 0; j < kMaxTally; j++)
+  {
     fTallySize[j] = fTallyPosition[j] = G4ThreeVector(0., 0., 0.);
     fTallyMass[j] = 0.;
     fLTally[j] = nullptr;
@@ -165,8 +166,10 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   //
   // Tallies (optional)
   //
-  if (fTallyNumber > 0) {
-    for (G4int j = 0; j < fTallyNumber; ++j) {
+  if (fTallyNumber > 0)
+  {
+    for (G4int j = 0; j < fTallyNumber; ++j)
+    {
       G4Box* sTally =
         new G4Box("Tally", fTallySize[j].x() / 2, fTallySize[j].y() / 2, fTallySize[j].z() / 2);
 
@@ -203,9 +206,11 @@ void DetectorConstruction::PrintParameters() const
          << fAbsorMaterial->GetName() << G4endl;
   G4cout << "\n---------------------------------------------------------\n";
 
-  if (fTallyNumber > 0) {
+  if (fTallyNumber > 0)
+  {
     G4cout << "---> There are " << fTallyNumber << " tallies : " << G4endl;
-    for (G4int j = 0; j < fTallyNumber; ++j) {
+    for (G4int j = 0; j < fTallyNumber; ++j)
+    {
       G4cout << "fTally " << j << ": " << fAbsorMaterial->GetName()
              << ",  mass = " << G4BestUnit(fTallyMass[j], "Mass")
              << " size = " << G4BestUnit(fTallySize[j], "Length")
@@ -237,17 +242,21 @@ void DetectorConstruction::SetMaterial(const G4String& materialChoice)
 {
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
-  if (pttoMaterial && pttoMaterial != fAbsorMaterial) {
+  if (pttoMaterial && pttoMaterial != fAbsorMaterial)
+  {
     // change target material everywhere
     fAbsorMaterial = pttoMaterial;
-    for (G4int j = 0; j < fTallyNumber; ++j) {
-      if (fLTally[j]) {
+    for (G4int j = 0; j < kMaxTally; ++j)
+    {
+      if (fLTally[j])
+      {
         fLTally[j]->SetMaterial(pttoMaterial);
         fTallyMass[j] =
           fTallySize[j].x() * fTallySize[j].y() * fTallySize[j].z() * (pttoMaterial->GetDensity());
       }
     }
-    if (fLAbsor) {
+    if (fLAbsor)
+    {
       fLAbsor->SetMaterial(fAbsorMaterial);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
@@ -260,9 +269,11 @@ void DetectorConstruction::SetWorldMaterial(const G4String& materialChoice)
 {
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
-  if (pttoMaterial && pttoMaterial != fWorldMaterial) {
+  if (pttoMaterial && pttoMaterial != fWorldMaterial)
+  {
     fWorldMaterial = pttoMaterial;
-    if (fLWorld) {
+    if (fLWorld)
+    {
       fLWorld->SetMaterial(fWorldMaterial);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
@@ -284,7 +295,8 @@ void DetectorConstruction::SetMagField(G4double fieldValue)
     fieldMgr->SetDetectorField(fMagField);
     fieldMgr->CreateChordFinder(fMagField);
   }
-  else {
+  else
+  {
     fMagField = nullptr;
     fieldMgr->SetDetectorField(fMagField);
   }
@@ -293,10 +305,20 @@ void DetectorConstruction::SetMagField(G4double fieldValue)
 
 void DetectorConstruction::SetTallyNumber(G4int value)
 {
-  if (value >= 0 && value < kMaxTally) {
+  if (value >= 0 && value < kMaxTally)
+  {
+    // Existing tallies may be disabled or re-enabled between runs, but new
+    // scoring volumes must be configured before geometry construction.
+    if (fLAbsor && value > 0 && !fLTally[value - 1])
+    {
+      G4cout << "### DetectorConstruction::SetTallyNumber WARNING: new tallies "
+             << "must be configured before initialization; command ignored" << G4endl;
+      return;
+    }
     fTallyNumber = value;
   }
-  else {
+  else
+  {
     G4cout << "### DetectorConstruction::SetTallyNumber WARNING: wrong tally "
            << "number " << value << " is ignored" << G4endl;
   }
@@ -306,10 +328,12 @@ void DetectorConstruction::SetTallyNumber(G4int value)
 
 void DetectorConstruction::SetTallySize(G4int j, const G4ThreeVector& value)
 {
-  if (j >= 0 && j < kMaxTally) {
+  if (j >= 0 && j < kMaxTally)
+  {
     fTallySize[j] = value;
   }
-  else {
+  else
+  {
     G4cout << "### DetectorConstruction::SetTallyNumber WARNING: wrong tally "
            << "number " << j << " is ignored" << G4endl;
   }
@@ -319,10 +343,12 @@ void DetectorConstruction::SetTallySize(G4int j, const G4ThreeVector& value)
 
 void DetectorConstruction::SetTallyPosition(G4int j, const G4ThreeVector& value)
 {
-  if (j >= 0 && j < kMaxTally) {
+  if (j >= 0 && j < kMaxTally)
+  {
     fTallyPosition[j] = value;
   }
-  else {
+  else
+  {
     G4cout << "### DetectorConstruction::SetTallyPosition WARNING: wrong tally "
            << "number " << j << " is ignored" << G4endl;
   }
@@ -330,10 +356,12 @@ void DetectorConstruction::SetTallyPosition(G4int j, const G4ThreeVector& value)
 
 G4double DetectorConstruction::GetTallyMass(G4int j) const
 {
-  if (j >= 0 && j < kMaxTally) {
+  if (j >= 0 && j < kMaxTally)
+  {
     return fTallyMass[j];
   }
-  else {
+  else
+  {
     G4cout << "### DetectorConstruction::GetTallyMass WARNING: wrong tally "
            << "number " << j << " is ignored" << G4endl;
     return 0.0;
@@ -342,10 +370,12 @@ G4double DetectorConstruction::GetTallyMass(G4int j) const
 
 const G4LogicalVolume* DetectorConstruction::GetLogicalTally(G4int j) const
 {
-  if (j >= 0 && j < kMaxTally) {
+  if (j >= 0 && j < kMaxTally)
+  {
     return fLTally[j];
   }
-  else {
+  else
+  {
     G4cout << "### DetectorConstruction::GetLOgicalTally WARNING: wrong tally "
            << "number " << j << " is ignored" << G4endl;
     return nullptr;

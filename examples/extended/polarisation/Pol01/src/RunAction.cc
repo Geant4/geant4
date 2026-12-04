@@ -100,28 +100,35 @@ void RunAction::FillData(const G4ParticleDefinition* particle, G4double kinEnerg
 {
   auto accManager = G4AccumulableManager::Instance();
   G4int id = -1;
-  if (particle == fGamma) {
+  if (particle == fGamma)
+  {
     dynamic_cast<ParticleStatistics*>(accManager->GetAccumulable("PhotonStats"))
       ->FillData(kinEnergy, costheta, longitudinalPolarization);
-    if (fAnalysisManager) {
+    if (fAnalysisManager)
+    {
       id = 1;
     }
   }
-  else if (particle == fElectron) {
+  else if (particle == fElectron)
+  {
     dynamic_cast<ParticleStatistics*>(accManager->GetAccumulable("ElectronStats"))
       ->FillData(kinEnergy, costheta, longitudinalPolarization);
-    if (fAnalysisManager) {
+    if (fAnalysisManager)
+    {
       id = 5;
     }
   }
-  else if (particle == fPositron) {
+  else if (particle == fPositron)
+  {
     dynamic_cast<ParticleStatistics*>(accManager->GetAccumulable("PositronStats"))
       ->FillData(kinEnergy, costheta, longitudinalPolarization);
-    if (fAnalysisManager) {
+    if (fAnalysisManager)
+    {
       id = 9;
     }
   }
-  if (id > 0) {
+  if (id > 0)
+  {
     fAnalysisManager->FillH1(id, kinEnergy, 1.0);
     fAnalysisManager->FillH1(id + 1, costheta, 1.0);
     fAnalysisManager->FillH1(id + 2, phi, 1.0);
@@ -162,21 +169,26 @@ void RunAction::BookHisto()
   };
   G4double vmin, vmax;
   G4int nbins = 120;
-  for (int i = 0; i < 12; ++i) {
+  for (int i = 0; i < 12; ++i)
+  {
     G4int j = i - i / 4 * 4;
-    if (0 == j) {
+    if (0 == j)
+    {
       vmin = 0.;
       vmax = 12. * MeV;
     }
-    else if (1 == j) {
+    else if (1 == j)
+    {
       vmin = -1.;
       vmax = 1.;
     }
-    else if (2 == j) {
+    else if (2 == j)
+    {
       vmin = 0.;
       vmax = pi;
     }
-    else {
+    else
+    {
       vmin = -1.5;
       vmax = 1.5;
     }
@@ -189,10 +201,13 @@ void RunAction::BookHisto()
 
 void RunAction::SaveHisto(G4int nevents)
 {
-  if (fAnalysisManager) {
-    if (IsMaster()) {
+  if (fAnalysisManager)
+  {
+    if (IsMaster())
+    {
       G4double norm = 1.0 / G4double(nevents);
-      for (int i = 0; i < 12; ++i) {
+      for (int i = 0; i < 12; ++i)
+      {
         fAnalysisManager->ScaleH1(i, norm);
       }
     }
@@ -224,7 +239,8 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   G4Material* material = fDetector->GetMaterial();
   G4double density = material->GetDensity();
 
-  if (fPrimary != nullptr) {
+  if (fPrimary != nullptr)
+  {
     G4ParticleDefinition* particle = fPrimary->GetParticleGun()->GetParticleDefinition();
     G4String Particle = particle->GetParticleName();
     G4double energy = fPrimary->GetParticleGun()->GetParticleEnergy();
@@ -240,7 +256,8 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   auto accManager = G4AccumulableManager::Instance();
   accManager->Merge();
 
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     // frequency of processes
     G4cout << "\n Process calls frequency --->\n";
     dynamic_cast<ProcessesCount*>(accManager->GetAccumulable("ProcCounter"))->Print();
@@ -262,7 +279,8 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   // write out histograms
   SaveHisto(NbOfEvents);
 
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     // show Rndm status
     CLHEP::HepRandom::showEngineStatus();
   }

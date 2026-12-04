@@ -42,7 +42,8 @@ G03ColorReader::G03ColorReader() : G4GDMLReadStructure() {}
 G03ColorReader::~G03ColorReader()
 {
   std::map<G4String, G4VisAttributes*>::iterator pos;
-  for (pos = fAttribs.begin(); pos != fAttribs.end(); pos++) {
+  for (pos = fAttribs.begin(); pos != fAttribs.end(); pos++)
+  {
     delete pos->second;
   }
 }
@@ -56,17 +57,20 @@ void G03ColorReader::ExtensionRead(const xercesc::DOMElement* const extElement)
   for (xercesc::DOMNode* iter = extElement->getFirstChild(); iter != 0;
        iter = iter->getNextSibling())
   {
-    if (iter->getNodeType() != xercesc::DOMNode::ELEMENT_NODE) {
+    if (iter->getNodeType() != xercesc::DOMNode::ELEMENT_NODE)
+    {
       continue;
     }
 
     const xercesc::DOMElement* const child = dynamic_cast<xercesc::DOMElement*>(iter);
     const G4String tag = Transcode(child->getTagName());
 
-    if (tag == "color") {
+    if (tag == "color")
+    {
       ColorRead(child);
     }
-    else {
+    else
+    {
       G4String error_msg = "Unknown tag in structure: " + tag;
       G4Exception("G03ColorReader::ExtensionRead()", "ReadError", FatalException, error_msg);
     }
@@ -89,23 +93,28 @@ void G03ColorReader::VolumeRead(const xercesc::DOMElement* const volumeElement)
   for (xercesc::DOMNode* iter = volumeElement->getFirstChild(); iter != 0;
        iter = iter->getNextSibling())
   {
-    if (iter->getNodeType() != xercesc::DOMNode::ELEMENT_NODE) {
+    if (iter->getNodeType() != xercesc::DOMNode::ELEMENT_NODE)
+    {
       continue;
     }
 
     const xercesc::DOMElement* const child = dynamic_cast<xercesc::DOMElement*>(iter);
     const G4String tag = Transcode(child->getTagName());
 
-    if (tag == "auxiliary") {
+    if (tag == "auxiliary")
+    {
       auxList.push_back(AuxiliaryRead(child));
     }
-    else if (tag == "materialref") {
+    else if (tag == "materialref")
+    {
       materialPtr = GetMaterial(GenerateName(RefRead(child), true));
     }
-    else if (tag == "solidref") {
+    else if (tag == "solidref")
+    {
       solidPtr = GetSolid(GenerateName(RefRead(child)));
     }
-    else if (tag == "colorref") {
+    else if (tag == "colorref")
+    {
       attrPtr = GetVisAttribute(GenerateName(RefRead(child)));
     }
   }
@@ -113,7 +122,8 @@ void G03ColorReader::VolumeRead(const xercesc::DOMElement* const volumeElement)
   pMotherLogical = new G4LogicalVolume(solidPtr, materialPtr, GenerateName(name), 0, 0, 0);
   pMotherLogical->SetVisAttributes(attrPtr);
 
-  if (!auxList.empty()) {
+  if (!auxList.empty())
+  {
     auxMap[pMotherLogical] = auxList;
   }
 
@@ -131,10 +141,12 @@ void G03ColorReader::ColorRead(const xercesc::DOMElement* const colorElement)
   const xercesc::DOMNamedNodeMap* const attributes = colorElement->getAttributes();
   XMLSize_t attributeCount = attributes->getLength();
 
-  for (XMLSize_t attribute_index = 0; attribute_index < attributeCount; attribute_index++) {
+  for (XMLSize_t attribute_index = 0; attribute_index < attributeCount; attribute_index++)
+  {
     xercesc::DOMNode* attribute_node = attributes->item(attribute_index);
 
-    if (attribute_node->getNodeType() != xercesc::DOMNode::ATTRIBUTE_NODE) {
+    if (attribute_node->getNodeType() != xercesc::DOMNode::ATTRIBUTE_NODE)
+    {
       continue;
     }
 
@@ -142,19 +154,24 @@ void G03ColorReader::ColorRead(const xercesc::DOMElement* const colorElement)
     const G4String attName = Transcode(attribute->getName());
     const G4String attValue = Transcode(attribute->getValue());
 
-    if (attName == "name") {
+    if (attName == "name")
+    {
       name = GenerateName(attValue);
     }
-    else if (attName == "R") {
+    else if (attName == "R")
+    {
       r = eval.Evaluate(attValue);
     }
-    else if (attName == "G") {
+    else if (attName == "G")
+    {
       g = eval.Evaluate(attValue);
     }
-    else if (attName == "B") {
+    else if (attName == "B")
+    {
       b = eval.Evaluate(attValue);
     }
-    else if (attName == "A") {
+    else if (attName == "A")
+    {
       a = eval.Evaluate(attValue);
     }
   }
@@ -172,10 +189,12 @@ G4VisAttributes* G03ColorReader::GetVisAttribute(const G4String& ref)
   G4VisAttributes* col = 0;
   std::map<G4String, G4VisAttributes*>::iterator pos = fAttribs.find(ref);
 
-  if (pos != fAttribs.end()) {
+  if (pos != fAttribs.end())
+  {
     col = pos->second;
   }
-  else {
+  else
+  {
     G4String err_mess = "Attribute: " + ref + " NOT found !";
     G4Exception("G03ColorReader::GetVisAttribute()", "ReadError", FatalException, err_mess);
   }

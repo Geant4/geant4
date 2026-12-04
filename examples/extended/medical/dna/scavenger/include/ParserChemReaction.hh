@@ -26,8 +26,8 @@
 /// \file ParserChemReaction.hh
 /// \brief Definition of the scavenger::ParserChemReaction class
 
-#ifndef SCAVENGER_ParserChemReaction_h
-#define SCAVENGER_ParserChemReaction_h 1
+#ifndef SCAVENGER_PARSERCHEMREACTION_H
+#define SCAVENGER_PARSERCHEMREACTION_H
 
 #include "globals.hh"
 

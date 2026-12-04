@@ -63,10 +63,14 @@
 #  include "G4UPolycone.hh"
 #else
 
+#  include "G4IntersectingCone.hh"
 #  include "G4PolyconeHistorical.hh"
 #  include "G4PolyconeSide.hh"
 #  include "G4Polyhedron.hh"
 #  include "G4VCSGfaceted.hh"
+
+#  include <memory>
+#  include <vector>
 
 class G4EnclosingCylinder;
 class G4ReduciblePolygon;
@@ -147,8 +151,13 @@ class G4Polycone : public G4VCSGfaceted
      * defined in the base class G4VCSGfaceted.
      */
     EInside Inside(const G4ThreeVector& p) const override;
+    G4ThreeVector SurfaceNormal(const G4ThreeVector& p) const override;
     G4double DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) const override;
     G4double DistanceToIn(const G4ThreeVector& p) const override;
+    G4double DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
+                           const G4bool calcNorm = false, G4bool* validNorm = nullptr,
+                           G4ThreeVector* n = nullptr) const override;
+    G4double DistanceToOut(const G4ThreeVector& p) const override;
 
     /**
      * Computes the bounding limits of the solid.
@@ -253,17 +262,68 @@ class G4Polycone : public G4VCSGfaceted
      */
     void SetSurfaceElements() const;
 
+    /**
+     * RZ section auxiliary methods for fast retrieval.
+     */
+    static constexpr G4int kSmallZPlaneFastPath = 10;
+
+    void BuildRZIndex(G4bool profileIsConvex = false);
+    EInside PhiState(const G4ThreeVector& p) const;
+    G4double DistanceToPhiBoundary(const G4ThreeVector& p, G4ThreeVector* normal = nullptr) const;
+    G4bool HasZPlaneInsideFastPath() const;
+    EInside InsideZPlane(const G4ThreeVector& p) const;
+    EInside InsideRZOnly(const G4ThreeVector& p) const;
+    inline EInside InsideRZ(const G4ThreeVector& p) const;
+    inline G4double DistanceToRZ(const G4ThreeVector& p, G4bool outgoing) const;
+    G4bool IntersectRZSection(G4int i, const G4ThreeVector& p, const G4ThreeVector& v,
+                              G4bool outgoing, G4double surfTolerance, G4double& distance,
+                              G4double& distFromSurface, G4ThreeVector* normal) const;
+    G4bool IntersectPhiPlane(const G4ThreeVector& p, const G4ThreeVector& v, G4bool outgoing,
+                             G4double surfTolerance, G4double& distance, G4double& distFromSurface,
+                             G4ThreeVector* normal) const;
+    G4double DistanceToFullPhiTwoPlaneNoNormal(const G4ThreeVector& p, const G4ThreeVector& v,
+                                               G4bool outgoing) const;
+    G4double DistanceToRZ(const G4ThreeVector& p, const G4ThreeVector& v, G4bool outgoing,
+                          G4bool calcNorm = false, G4ThreeVector* normal = nullptr,
+                          G4bool* validNorm = nullptr) const;
+    G4ThreeVector SurfaceNormalRZ(const G4ThreeVector& p) const;
+
   private:
+
+    /** Cached RZ sections. */
+    struct RZSection : G4RZSection
+    {
+        G4bool allBehind = false;
+    };
 
     /** The original parameters. */
     G4double startPhi;  // Starting phi value (0 < phiStart < 2pi)
     G4double endPhi;  // End phi value (0 < endPhi-phiStart < 2pi)
     G4bool phiIsOpen = false;  // True if there is a phi segment
+    G4bool fZPlanesMonotonic = false;
+    G4double fSinStartPhi = 0.;
+    G4double fCosStartPhi = 1.;
+    G4double fSinEndPhi = 0.;
+    G4double fCosEndPhi = 1.;
     G4int numCorner;  // Number RZ points
     G4PolyconeSideRZ* corners = nullptr;  // Corner r,z points
     G4PolyconeHistorical* original_parameters = nullptr;  // Original input pars
 
     G4EnclosingCylinder* enclosingCylinder = nullptr;  // Our quick test
+    G4bool fRZConvex = false;
+    std::vector<RZSection> fRZSection;
+    std::vector<G4IntersectingCone> fRZCone;
+
+    /** Cached Z-plane tolerance. */
+    struct ZPlaneTolerance
+    {
+        G4double z0, z1;
+        G4double innerRadius, innerSlope, inner;
+        G4double outerRadius, outerSlope, outer;
+    };
+    std::vector<ZPlaneTolerance> fZPlaneTolerance;
+
+    std::unique_ptr<G4ZCandidateData> fRZVoxel;
 
     struct surface_element
     {

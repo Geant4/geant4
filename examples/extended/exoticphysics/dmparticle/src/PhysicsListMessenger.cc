@@ -110,19 +110,24 @@ void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
   TestParameters* man = TestParameters::GetPointer();
 
-  if (command == fECmd) {
+  if (command == fECmd)
+  {
     man->SetMaxEnergy(fECmd->GetNewDoubleValue(newValue));
   }
-  if (command == fEBCmd) {
+  if (command == fEBCmd)
+  {
     man->SetNumberBins(fEBCmd->GetNewIntValue(newValue));
   }
-  if (command == fListCmd) {
+  if (command == fListCmd)
+  {
     fPhysicsList->AddPhysicsList(newValue);
   }
-  if (command == fPHCmd) {
+  if (command == fPHCmd)
+  {
     fPhysicsList->SetLDMPhotonMass(fPHCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fHCmd) {
+  if (command == fHCmd)
+  {
     fPhysicsList->SetLDMHiMass(fHCmd->GetNewDoubleValue(newValue));
   }
 }

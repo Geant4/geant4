@@ -94,13 +94,16 @@ void EventAction::EndOfEventAction(const G4Event*)
   //
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
-  if (fTotalEnergyDeposit > 0.) {
+  if (fTotalEnergyDeposit > 0.)
+  {
     analysisManager->FillH1(1, fTotalEnergyDeposit);
   }
-  if (sb[0] > 0) {
+  if (sb[0] > 0)
+  {
     analysisManager->FillH1(2, sb[0]);
   }
-  if (sb[1] > 0) {
+  if (sb[1] > 0)
+  {
     analysisManager->FillH1(3, sb[1]);
   }
 }
@@ -123,24 +126,29 @@ void EventAction::ComputeStrandBreaks(G4int* sb)
 
   // Read strand1
   //
-  while (!fEdepStrand1.empty()) {
+  while (!fEdepStrand1.empty())
+  {
     nucl1 = fEdepStrand1.begin()->first;
     edep1 = fEdepStrand1.begin()->second;
     fEdepStrand1.erase(fEdepStrand1.begin());
 
     // SSB in strand1
     //
-    if (edep1 >= fThresEdepForSSB / eV) {
+    if (edep1 >= fThresEdepForSSB / eV)
+    {
       ssb1++;
     }
 
     // Look at strand2
     //
-    if (!fEdepStrand2.empty()) {
-      do {
+    if (!fEdepStrand2.empty())
+    {
+      do
+      {
         nucl2 = fEdepStrand2.begin()->first;
         edep2 = fEdepStrand2.begin()->second;
-        if (edep2 >= fThresEdepForSSB / eV) {
+        if (edep2 >= fThresEdepForSSB / eV)
+        {
           ssb2++;
         }
         fEdepStrand2.erase(fEdepStrand2.begin());
@@ -148,17 +156,21 @@ void EventAction::ComputeStrandBreaks(G4int* sb)
 
       // no dsb
       //
-      if (nucl2 - nucl1 > fThresDistForDSB) {
+      if (nucl2 - nucl1 > fThresDistForDSB)
+      {
         fEdepStrand2[nucl2] = edep2;
-        if (edep2 >= fThresEdepForSSB / eV) {
+        if (edep2 >= fThresEdepForSSB / eV)
+        {
           ssb2--;
         }
       }
 
       // one dsb
       //
-      if (std::abs(nucl2 - nucl1) <= fThresDistForDSB) {
-        if ((edep2 >= fThresEdepForSSB / eV) && (edep1 >= fThresEdepForSSB / eV)) {
+      if (std::abs(nucl2 - nucl1) <= fThresDistForDSB)
+      {
+        if ((edep2 >= fThresEdepForSSB / eV) && (edep1 >= fThresEdepForSSB / eV))
+        {
           ssb1--;
           ssb2--;
           dsb++;
@@ -169,19 +181,23 @@ void EventAction::ComputeStrandBreaks(G4int* sb)
 
   // End with not processed data
   //
-  while (!fEdepStrand1.empty()) {
+  while (!fEdepStrand1.empty())
+  {
     nucl1 = fEdepStrand1.begin()->first;
     edep1 = fEdepStrand1.begin()->second;
-    if (edep1 >= fThresEdepForSSB / eV) {
+    if (edep1 >= fThresEdepForSSB / eV)
+    {
       ssb1++;
     }
     fEdepStrand1.erase(fEdepStrand1.begin());
   }
 
-  while (!fEdepStrand2.empty()) {
+  while (!fEdepStrand2.empty())
+  {
     nucl2 = fEdepStrand2.begin()->first;
     edep2 = fEdepStrand2.begin()->second;
-    if (edep2 >= fThresEdepForSSB / eV) {
+    if (edep2 >= fThresEdepForSSB / eV)
+    {
       ssb2++;
     }
     fEdepStrand2.erase(fEdepStrand2.begin());

@@ -412,14 +412,15 @@ G4double G4ProductionCutsTable::GetHighEdgeEnergy() const
 }
 
 // --------------------------------------------------------------------
+// Entry point: aLV is always a root of aRegion so the region check is skipped.
 void G4ProductionCutsTable::ScanAndSetCouple(G4LogicalVolume* aLV, G4MaterialCutsCouple* aCouple,
                                              G4Region* aRegion)
 {
-  // Check whether or not this logical volume belongs to the same region
-  if ((aRegion != nullptr) && aLV->GetRegion() != aRegion) return;
+  const G4Material* aMaterial = aCouple->GetMaterial();
+  std::unordered_set<G4LogicalVolume*> visited;
+  visited.insert(aLV);
 
-  // Check if this particular volume has a material matched to the couple
-  if (aLV->GetMaterial() == aCouple->GetMaterial())
+  if (aLV->GetMaterial() == aMaterial)
   {
     aLV->SetMaterialCutsCouple(aCouple);
   }
@@ -427,11 +428,36 @@ void G4ProductionCutsTable::ScanAndSetCouple(G4LogicalVolume* aLV, G4MaterialCut
   std::size_t noDaughters = aLV->GetNoDaughters();
   if (noDaughters == 0) return;
 
-  // Loop over daughters with same region
   for (std::size_t i = 0; i < noDaughters; ++i)
   {
-    G4LogicalVolume* daughterLVol = aLV->GetDaughter(i)->GetLogicalVolume();
-    ScanAndSetCouple(daughterLVol, aCouple, aRegion);
+    ScanAndSetCoupleInRegion(aLV->GetDaughter(i)->GetLogicalVolume(), aCouple, aMaterial, aRegion,
+                             visited);
+  }
+}
+
+// --------------------------------------------------------------------
+// Recursive helper: checks region then skips already-visited LVs to avoid
+// redundant traversal of shared logical volumes (e.g. repeated detector elements).
+void G4ProductionCutsTable::ScanAndSetCoupleInRegion(G4LogicalVolume* aLV,
+                                                     G4MaterialCutsCouple* aCouple,
+                                                     const G4Material* aMaterial, G4Region* aRegion,
+                                                     std::unordered_set<G4LogicalVolume*>& visited)
+{
+  if (aLV->GetRegion() != aRegion) return;
+  if (!visited.insert(aLV).second) return;
+
+  if (aLV->GetMaterial() == aMaterial)
+  {
+    aLV->SetMaterialCutsCouple(aCouple);
+  }
+
+  std::size_t noDaughters = aLV->GetNoDaughters();
+  if (noDaughters == 0) return;
+
+  for (std::size_t i = 0; i < noDaughters; ++i)
+  {
+    ScanAndSetCoupleInRegion(aLV->GetDaughter(i)->GetLogicalVolume(), aCouple, aMaterial, aRegion,
+                             visited);
   }
 }
 

@@ -161,7 +161,7 @@ List of fixes included in this public patch since the public release 9.5.p01:
       o Removed unnecessary assertions in G4ExcitedStringDecay and removed
         debug printouts.
       o Made copy ctor, =, == , and != operators private without
-        implementation in G4LundStringFragmentation and G4QGSMFragmentation, 
+        implementation in G4LundStringFragmentation and G4QGSMFragmentation,
         fixing coverity warnings.
     + models/qmd:
       o Fixed compilation warning on win64 in G4QMDMeanField.
@@ -235,7 +235,7 @@ List of fixes included in this public patch since the public release 9.5.p01:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 9.5 or 9.5.p01.
   o  Technical notes distributed for release 9.5 are also applicable and

@@ -26,8 +26,8 @@
 /// \file StepLimiterMessenger.hh
 /// \brief Definition of the StepLimiterMessenger class
 
-#ifndef StepLimiterMessenger_h
-#define StepLimiterMessenger_h 1
+#ifndef STEPLIMITERMESSENGER_H
+#define STEPLIMITERMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

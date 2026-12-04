@@ -26,8 +26,8 @@
 /// \file SAXSActionInitialization.hh
 /// \brief Definition of the SAXSActionInitialization class
 
-#ifndef SAXSActionInitialization_h
-#define SAXSActionInitialization_h 1
+#ifndef SAXSACTIONINITIALIZATION_H
+#define SAXSACTIONINITIALIZATION_H
 
 #include "G4GeneralParticleSource.hh"
 #include "G4VUserActionInitialization.hh"

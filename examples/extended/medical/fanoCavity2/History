@@ -17,7 +17,7 @@ be used as a substitute for writing good git commit messages!
 ---
 
 # History entries prior to 11.0
-     
+
 06-10-21 I. Hrivnacova (fano2-V10-07-03)
 - Migration to new G4AnalysisManager.hh header;
   define the default output file type (root).
@@ -31,15 +31,15 @@ be used as a substitute for writing good git commit messages!
 - Migration to G4RunManagerFactory and G4SteppingVerboseWithUnits.
 
 23-03-21 V. Ivanchenko (fano2-V10-07-00)
-- PhysListEmStandard_SS - updated for 11.0 
+- PhysListEmStandard_SS - updated for 11.0
 
 01-04-19 mma (fano2-V10-05-02)
 - DetectorConstruction : restore wallThickness = 5 cm; radius = 10 m;
 
 25-02-19 V. Ivanchenko (fano2-V10-05-01)
-- PhysListEmStandard_option4 - set RangeFactor=0.08 (as in the 
+- PhysListEmStandard_option4 - set RangeFactor=0.08 (as in the
     physics_list library)
-- PhysListEmStandard_option3 - set parameters as in the 
+- PhysListEmStandard_option3 - set parameters as in the
     physics_list library
 
 30-01-19 V. Ivanchenko (fano2-V10-05-00)
@@ -47,13 +47,13 @@ be used as a substitute for writing good git commit messages!
   materials and cleanup (should fix Opt4 EM physics results)
 
 20-11-18 V. Ivanchenko (fano2-V10-04-04)
-- PhysListEmStandard_option3 - use the same lateral displacement as in 
+- PhysListEmStandard_option3 - use the same lateral displacement as in
   physics_list library
 
 08-11-18 V. Ivanchenko (fano2-V10-04-03)
-- PhysListEmStandard_GS, PhysListEmStandard_SS, PhysListEmStandard_WVI, 
+- PhysListEmStandard_GS, PhysListEmStandard_SS, PhysListEmStandard_WVI,
   PhysListEmStandard_option0, PhysListEmStandard_option3,
-  PhysListEmStandard_option4 - use the same set of parameters as in 
+  PhysListEmStandard_option4 - use the same set of parameters as in
   physics_list library
 
 09-05-18 B. Morgan (fano2-V10-04-02)
@@ -103,34 +103,34 @@ be used as a substitute for writing good git commit messages!
 02-12-13 I.Hrivnacova
 - Minor fix in README
 
-12-11-13 V.Ivant 
-- PhysListEmStandard_WVI, PhysListEmStandard_SS - improvements for 
+12-11-13 V.Ivant
+- PhysListEmStandard_WVI, PhysListEmStandard_SS - improvements for
     single scattering configuration (not for 10.0 release) - can
     be picked up for any new tags
 
 21-08-13 V.Ivant (fano2-V09-06-08)
-- PhysListEmStandard_option3 - use G4UrbanMscModel instead of 
+- PhysListEmStandard_option3 - use G4UrbanMscModel instead of
     G4UrbanMscModel95
 
 29/31-07-13 P.Gumplinger (fano2-V09-06-06/07)
 - fic MAC/clang32 compilation warnings
 
-11-07-13 I.Hrivnacova (fano2-V09-06-05) 
-- In HistoManager: use new analysis manager method SetH1Activation()   
+11-07-13 I.Hrivnacova (fano2-V09-06-05)
+- In HistoManager: use new analysis manager method SetH1Activation()
 
 08-06-13 mma (fano2-V09-06-04)
 - Cosmetic in SteppingAction.
-     
+
 11-04-13 mma (fano2-V09-06-03)
 - HistoManager functionalities transfered to G4Analysis and its messenger.
     - userAction classes and all macros affected
-         
+
 01-04-13 A. Dotti (fano2-V09-06-02)
 - new API for physics list for MT
-     
+
 26-03-13 mma (fano2-V09-06-01)
 - more on coding conventions
-     
+
 15-03-13 mma (fano2-V09-06-00)
 - G4 coding conventions
 
@@ -143,38 +143,38 @@ be used as a substitute for writing good git commit messages!
 
 13-10-12 A. Dotti (fano2-V09-05-06)
 - Adding explicit use of system of units
-     
+
 04-09-12 I. Hrivnacova (fano2-V09-05-05)
 - Updated CMakeLists.txt:
-  adding visualization, copying macros, install target and comment lines 
-- Added .README  
-     
+  adding visualization, copying macros, install target and comment lines
+- Added .README
+
 21-04-12 mma (fano2-V09-05-04)
 - all classes : apply G4 coding conventions
-     
+
 23-02-12 mma (fano2-V09-05-03)
 - HistoManager : GetFileType()
-     
+
 14-02-12 mma (fano2-V09-05-02)
 - HistoManager : new handle namespace and fileName[2]
                  no subdirectory in histos file
 - HistoManager : add protections for histo file management
 
 09-02-12 V.Ivant (fano2-V09-05-01)
-- PhysListEmStandard_WVI - more safe initialisation method         
-     
-17-01-12 mma (fano2-V09-05-00)        
+- PhysListEmStandard_WVI - more safe initialisation method
+
+17-01-12 mma (fano2-V09-05-00)
 - HistoManager.hh and .cc : migrate to new g4tools histogramming system
   Do not need aida anymore, nor G4ANALYSIS_USE
 - HistoManager : histId and histPt
-- SetHisto() : simplification of Unit handling (HistoManager and HistoMessenger)  
+- SetHisto() : simplification of Unit handling (HistoManager and HistoMessenger)
 - HistoMessenger.hh and .cc : suppress fileType command
 - HistoManager and HistoMessenger : coding conventions
 - Update Readme and all macros accordingly
-         
+
 08-11-11 mma (fano2-V09-04-03)
 - modify SteppingVerbose for OutOfWorld
-          
+
 31-05-11 mma (fano2-V09-04-02)
 - DetectorConstruction : for Water, set I = 78 eV (instead of 75 eV)
 
@@ -196,56 +196,56 @@ be used as a substitute for writing good git commit messages!
 - Correct initialisation of directinIn in ctor; needed by clhep 2.1...
 
 06-06-10 J.Perl (fano2-V09-03-03)
-- Remove unused variable in EventAction 
+- Remove unused variable in EventAction
 
 04-06-10 J.Perl (fano2-V09-03-02)
-- Updated vis usage 
+- Updated vis usage
 
 20-01-10 mma (fano2-V09-03-00)
 - introduce PhysListEmStandard_option2 : UrbanMscModel93 without options
             PhysListEmStandard_WVI : WentzelVIModel
 - put in run01.mac all physics lists choice
-	         
+
 16-11-09 mma (fano2-V09-02-01)
 - PhysListEmStandard_option3 : use UrbanMscModel93
-     
+
 31-10-09 mma (fano2-V09-02-00)
 - splite PhysicsList in 2, as others TestEm examples.
 - local copy of PhysListEmStandard_option0, PhysListEmStandard_option3,
   PhysListEmStandard_SS
-- new PhysListEmStandard_GS for GoudsmitSaundersonMsc model  
+- new PhysListEmStandard_GS for GoudsmitSaundersonMsc model
 - PhysicsList: add cut for proton recoil in case of Single Scattering
-     
+
 16-11-08 mma (fano2-V09-01-06)
 - Em options: 20bins/decade  LinLossLimit=default=0.01
-     
+
 01-11-08 mma (fano2-V09-01-05)
 - PhysicsList : add comments for Em options
-     
+
 26-10-08 mma (fano2-V09-01-04)
 - PhysicsList : modified Em options
-     
+
 28-09-08 mma (fano2-V09-01-03)
 - HistoManager : root format by default
 
 11-06-08 V.Ivant (fano2-V09-01-02)
 - Remove AIDA from GNUmakefile
-     
+
 07-05-08 mma (fano2-V09-01-01)
-- README : update Aida informations     
-     
+- README : update Aida informations
+
  11-04-08 mma
 - HistoManager::Scale() : suppress warning
-    
+
 04-04-08 mma(fano2-V09-01-00)
 - PhysicsList : replace G4MultipleScattering by new G4eMultipleScattering
   --> allows to use MscUrbanModel2
-     
-12-11-07 mma (fano2-V09-00-01) 
+
+12-11-07 mma (fano2-V09-00-01)
 - HistoManager/HistoMessenger : print selected histos on ascii file
-     
+
 12-10-07 mma (fano2-V09-00-00)
 - compute error on ratio
-    
+
 12-10-07 michel maire
 - created from fanoCavity example

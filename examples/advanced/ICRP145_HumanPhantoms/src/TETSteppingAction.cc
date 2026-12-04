@@ -33,35 +33,36 @@
 #include "TETSteppingAction.hh"
 
 TETSteppingAction::TETSteppingAction()
-: G4UserSteppingAction(), fKCarTolerance(1.0000000000000002e-07), fStepCounter(0),
-  fCheckFlag(0)
+  : G4UserSteppingAction(), fKCarTolerance(1.0000000000000002e-07), fStepCounter(0), fCheckFlag(0)
 {}
 
 void TETSteppingAction::UserSteppingAction(const G4Step* step)
 {
- // Slightly move the particle when the step length of five continuous steps is
- // shorter than the tolerance (0.1 nm)
- //
- G4Track* theTrack = step->GetTrack();
- G4bool CheckingLength = (step->GetStepLength() < fKCarTolerance);
- if(CheckingLength)
- {
-  ++fStepCounter;
-  if( fCheckFlag && fStepCounter>=5 )
+  // Slightly move the particle when the step length of five continuous steps is
+  // shorter than the tolerance (0.1 nm)
+  //
+  G4Track* theTrack = step->GetTrack();
+  G4bool CheckingLength = (step->GetStepLength() < fKCarTolerance);
+  if (CheckingLength)
   {
-   // kill the track if the particle is stuck even after the slight move
-   // (this hardly occurs)
-   theTrack->SetTrackStatus(fStopAndKill);
-   fStepCounter=0;
-   fCheckFlag=0;
-}
- else if(fStepCounter>=5 )
-  {
-   // if a particle is at the same position (step length < 0.1 nm) for five consecutive steps,
-   // slightly move (0.1 nm) the stuck particle in the direction of momentum
-   theTrack->SetPosition(theTrack->GetPosition() + theTrack->GetMomentumDirection()*fKCarTolerance);
-   fCheckFlag=1;
+    ++fStepCounter;
+    if (fCheckFlag && fStepCounter >= 5)
+    {
+      // kill the track if the particle is stuck even after the slight move
+      // (this hardly occurs)
+      theTrack->SetTrackStatus(fStopAndKill);
+      fStepCounter = 0;
+      fCheckFlag = 0;
+    }
+    else if (fStepCounter >= 5)
+    {
+      // if a particle is at the same position (step length < 0.1 nm) for five consecutive steps,
+      // slightly move (0.1 nm) the stuck particle in the direction of momentum
+      theTrack->SetPosition(theTrack->GetPosition()
+                            + theTrack->GetMomentumDirection() * fKCarTolerance);
+      fCheckFlag = 1;
+    }
   }
- }
-else fStepCounter=0;
+  else
+    fStepCounter = 0;
 }

@@ -92,7 +92,8 @@ void PrimaryGeneratorAction1::GeneratePrimaries(G4Event* anEvent)
   G4double tmin = 0 * s, tmax = 10 * s;
   G4double t0 = tmin + (tmax - tmin) * G4UniformRand();
   G4PrimaryVertex* aVertex = anEvent->GetPrimaryVertex();
-  while (aVertex) {
+  while (aVertex)
+  {
     aVertex->SetT0(t0);
     aVertex = aVertex->GetNext();
   }

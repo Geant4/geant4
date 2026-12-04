@@ -167,6 +167,28 @@ G4String G4FieldParameters::StepperTypeName(G4StepperType stepper)
 }
 
 //_____________________________________________________________________________
+G4String G4FieldParameters::DriverTypeName(G4FieldDriverType driver)
+{
+  // Return the field integration driver type as a string
+
+  switch (driver)
+  {
+    case kDefaultDriver:
+      return {"Default"};
+    case kIntegrationDriver:
+      return {"Integration"};
+    case kFSALIntegrationDriver:
+      return {"FSAL"};
+    case kInterpolationDriver:
+      return {"Interpolation"};
+  }
+
+  G4Exception("G4FieldParameters::DriverTypeName:", "GeomFieldParameters0001", FatalErrorInArgument,
+              "Unknown field integration driver value.");
+  return {};
+}
+
+//_____________________________________________________________________________
 G4FieldType G4FieldParameters::GetFieldType(const G4String& name)
 {
   // Return the field type for given field type name
@@ -370,6 +392,25 @@ G4StepperType G4FieldParameters::GetStepperType(const G4String& name)
   return kClassicalRK4;
 }
 
+//_____________________________________________________________________________
+G4FieldDriverType G4FieldParameters::GetDriverType(const G4String& name)
+{
+  // Return the field integration driver type for given driver type name
+
+  for (G4int i = kDefaultDriver; i <= kInterpolationDriver; ++i)
+  {
+    auto driver = (G4FieldDriverType)i;
+    if (name == DriverTypeName(driver))
+    {
+      return driver;
+    }
+  }
+
+  G4Exception("G4FieldParameters::GetDriverType:", "GeomFieldParameters0001", FatalErrorInArgument,
+              "Unknown field integration driver name.");
+  return kDefaultDriver;
+}
+
 //
 // ctors, dtor
 //
@@ -407,6 +448,7 @@ void G4FieldParameters::PrintParameters() const
   G4cout << "  field type = " << FieldTypeName(fField) << G4endl
          << "  equation type = " << EquationTypeName(fEquation) << G4endl
          << "  stepper type = " << StepperTypeName(fStepper) << G4endl
+         << "  driver type = " << DriverTypeName(fDriver) << G4endl
          << "  minStep = " << fMinimumStep << " mm" << G4endl
          << "  constDistance = " << fConstDistance << " mm" << G4endl
          << "  deltaChord = " << fDeltaChord << " mm" << G4endl

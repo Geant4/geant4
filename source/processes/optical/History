@@ -5,6 +5,16 @@ which **must** added in reverse chronological order (newest at the top).
 It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
+## 2026-09-21 Soon Yung Jun (op-V11-04-01)
+- G4OpBoundaryProcess: Refresh fDichroicVector only when the current optical
+  surface differs from the one used on the previous call including when
+  fOpticalSurface becomes null (fix for the Bugzilla #2676).
+
+## 2026-09-18 Soon Yung Jun (op-V11-04-00)
+- Fix minimum primary energy check to use GetMinEnergy() in G4OpWLS(2).cc.
+  The condition validating the minimum primary energy incorrectly called
+  WLSIntegral->GetMinValue() instead of WLSIntegral->GetMinEnergy().
+
 ## 2025-09-16 Soon Yung Jun (op-V11-03-03)
 - G4OpBoundaryProcess: Refactor boundary handling at dielectric-dielectric
   interfaces by replacing goto with a do-while loop to improve readability.
@@ -28,7 +38,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   the primary photon's energy
 
 ## 2024-07-18 Hans Wenzel (op-V11-02-01)
-- G4OpWLS2.cc: change SetProcessSubType from fOpWLS to fOpWLS2 
+- G4OpWLS2.cc: change SetProcessSubType from fOpWLS to fOpWLS2
 
 ## 2024-05-24 Daren Sawkey (op-V11-02-00)
 - G4OpBoundaryProcess: Calculate Fresnel reflection/refraction correctly when
@@ -49,7 +59,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   Calculate reflection/refraction from thin film coating.
 
 ## 2022-10-18 Daren Sawkey (op-V11-00-06)
-- G4OpBoundaryProcess: issue warning when step size slightly larger than 
+- G4OpBoundaryProcess: issue warning when step size slightly larger than
   geometry tolerance, in which case boundary scattering may be incorrect.
   Addresses bug 2510.
 

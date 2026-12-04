@@ -28,51 +28,42 @@
 /// \brief Implementation of the FlashActionInitialization class
 
 #include "FlashActionInitialization.hh"
+
 #include "FlashEventAction.hh"
 #include "FlashPrimaryGeneratorAction.hh"
-#include "FlashSteppingAction.hh"
 #include "FlashRunAction.hh"
-
-
-
+#include "FlashSteppingAction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-FlashActionInitialization::FlashActionInitialization()
-    : G4VUserActionInitialization() {}
+FlashActionInitialization::FlashActionInitialization() : G4VUserActionInitialization() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-FlashActionInitialization::~FlashActionInitialization()
-
-{}
+FlashActionInitialization::~FlashActionInitialization() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void FlashActionInitialization::BuildForMaster() const {
-  FlashRunAction *runAction = new FlashRunAction;
+void FlashActionInitialization::BuildForMaster() const
+{
+  FlashRunAction* runAction = new FlashRunAction;
   SetUserAction(runAction);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void FlashActionInitialization::Build() const {
+void FlashActionInitialization::Build() const
+{
   SetUserAction(new FlashPrimaryGeneratorAction);
 
-  FlashRunAction *runAction = new FlashRunAction;
+  FlashRunAction* runAction = new FlashRunAction;
   SetUserAction(runAction);
 
-  FlashEventAction *eventAction = new FlashEventAction();
-  
-  SetUserAction(eventAction);
-   
-  
-  SetUserAction(new FlashSteppingAction(eventAction));
-    
+  auto* eventAction = new FlashEventAction(runAction);
 
-  
-  
-  
+  SetUserAction(eventAction);
+
+  SetUserAction(new FlashSteppingAction(eventAction));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

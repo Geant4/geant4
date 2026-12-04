@@ -173,7 +173,7 @@ List of main features and fixes included in this Beta release since 9.3.p01:
       ambigous signatures. Changed physics-lists to use the new constructor.
       Introduced new constructor for G4NeutronTrackingCut.
     + Replaced G4HadronQElasticPhysics with G4QElasticPhysics and G4IonPhysics
-      with G4QIonPhysics in the CHIPS physics-list 
+      with G4QIonPhysics in the CHIPS physics-list
       Bug fix for the virtual destructor in G4QElasticPhysics & G4QIonPhysics.
       Particles are restricted to SU(3) hadrons (no pi0 & eta) in
       G4QElasticPhysics.
@@ -186,7 +186,7 @@ List of main features and fixes included in this Beta release since 9.3.p01:
     + Revised QGSP_FTFP_BERT and FTFP_BERT lists to use CHIPS G4QInelastic for
       all "misc" particles, including anti-proton, anti-neutron  and hyperons,
       and use interface to CHIPS cross-sections G4QHadronInelasticDataSet for
-      kaons. Required changes to respective HadronPhysics* classes.     
+      kaons. Required changes to respective HadronPhysics* classes.
     + LBE: substituted obsolete G4MultipleScattering by particle wise processes.
     + QBBC: disabled multi-fragmentation model of deexcitation.
     + G4FTFPNeutronBuilder, G4FTFPPiKBuilder, G4FTFPProtonBuilder,
@@ -202,7 +202,7 @@ List of main features and fixes included in this Beta release since 9.3.p01:
       o New model G4ICRU73NoDeltaModel, derived from G4ICRU73QOModel.
     + Low Energy:
       o Added four new models (gamma ray models Compton, GammaConversion,
-        PhotoElectric, Rayleigh), upgrades of G4Penelope from version 2001 to 
+        PhotoElectric, Rayleigh), upgrades of G4Penelope from version 2001 to
         version 2008.
       o Added MinEnergyCut() method to G4PenelopeIonisationModel. Small (minor)
         changes to other Penelope models (mainly clean-up).
@@ -217,9 +217,9 @@ List of main features and fixes included in this Beta release since 9.3.p01:
       o Added dummy method ComputeCrossSectionPerAtom() in
         G4PenelopeRayleighModel, never inkoved in tracking and issuing a
         warning if users access it via G4EmCalculator.
-      o Clean-up in Penelope models; explicitely set Auger flag to false in 
+      o Clean-up in Penelope models; explicitely set Auger flag to false in
         constructor.
-      o Fixed initialisation order in some models' constructor to fix Valgrind 
+      o Fixed initialisation order in some models' constructor to fix Valgrind
         run-time errors reports.
       o Fixed bugs in G4AtomicDeexcitation and G4AugerTransition.
       o G4DNA processes:
@@ -368,9 +368,9 @@ List of main features and fixes included in this Beta release since 9.3.p01:
     + management
       o G4HadronicProcess: added methods CheckEnergyMomentumConservation(),
         SetEpReportLevel(), SetEnergyMomentumCheckLevels() and
-        GetEnergyMomentumCheckLevels(), which implement energy/momentum 
+        GetEnergyMomentumCheckLevels(), which implement energy/momentum
         checking. Some code cleanup.
-      o New G4HadronicEPTestMessenger class to provide energy/momentum test 
+      o New G4HadronicEPTestMessenger class to provide energy/momentum test
         commands available in UI.
     + models/cascade
       o Replaced all uses of bindingEnergy() (local Bertini method) with the
@@ -402,7 +402,7 @@ List of main features and fixes included in this Beta release since 9.3.p01:
       o Implemented anti-baryon elastic interactions.
       o Added pion elastic and fixed a bug in CHIPS fragmentation.
       o Implemented isotope wise CHIPS elastic for neutrons.
-      o Fix in G4QElasticCrossSection in parameter order for nH. 
+      o Fix in G4QElasticCrossSection in parameter order for nH.
       o Bug fix in G4QNeutronNuclearCrossSection for Ba isotopes.
       o Bug fix for K0 in G4QKaonMinusElasticCrossSection::GetExchangeT().
       o Bug fix in G4QNucleus::ChoosePosition() for looping.
@@ -440,7 +440,7 @@ List of main features and fixes included in this Beta release since 9.3.p01:
         Fix to take into account electron mass in the case of electron emission.
         Take into account bounding energy of electron in the case of electron
         emission; fixed kinematic.
-      o G4DiscreteGammaTransition, G4DiscreteGammaDeexcitation, 
+      o G4DiscreteGammaTransition, G4DiscreteGammaDeexcitation,
         G4ContinuumGammaDeexcitation: set energy tolerance 1 keV. More accurate
         Lorentz computations. Define destructors to be virtual.
       o G4DiscreteGammaTransition: removed unphysical corrections of gamma
@@ -478,7 +478,7 @@ List of main features and fixes included in this Beta release since 9.3.p01:
       o G4GEMProbability: fixed numerical problem (division by zero), code
         cleanup and optimisation by usage of G4Pow and integer Z,A.
       o Code cleanup. Moved constructors and destructors to source files for
-        virtual interfaces. 
+        virtual interfaces.
     + models/im_r_matrix
       o Removed empty source file for G4VScatterer.
         Synchronised developments to HEAD version.
@@ -506,7 +506,7 @@ List of main features and fixes included in this Beta release since 9.3.p01:
     + models/pre_equilibrium
       o G4PreCompoundModel: moved constructor and destructor to source.
       o Removed unused dummy classes G4VPreCompoundIon and
-        G4VPreCompoundNucleon. 
+        G4VPreCompoundNucleon.
       o G4PreCompoundProton, G4PreCompoundDeuteron, G4PreCompoundTriton,
         G4PreCompoundHe3, G4PreCompoundAlpha: return back to published variant
         OPT3 (Kalbach) parameterization of inverse cross section.
@@ -518,11 +518,11 @@ List of main features and fixes included in this Beta release since 9.3.p01:
           Kill the track if not to prevent infinite loop.
         - Insert a special treatment for K-40 beta decay; applied SetICM(),
           SetARM() and SetHLThreshold() to a decay channel.
-          Addresses problem report #1068.  
+          Addresses problem report #1068.
         - Make sure the propertime is positive; negative case occures when the
-          isomer is not in RDM database and its f-l is set to -1 by default.  
+          isomer is not in RDM database and its f-l is set to -1 by default.
         - Corrected typo in declaration.
-      o G4NuclearDecayChannel: added initialisation to all three constructors. 
+      o G4NuclearDecayChannel: added initialisation to all three constructors.
       o G4RadioactiveDecay, G4NuclearDecayChannel:
         - Limit the shell index to < 7, as required by the ARM. Changed to use
           BreakUp() rather than BreakItUp() so to limit to one transition per
@@ -677,7 +677,7 @@ List of main features and fixes included in this Beta release since 9.3.p01:
       o Added printout of mean number of gamma, e-, e+.
     + extended/electromagnetic/TestEm7
       o Added extra EM option "ionGasModels", which disables effective ion
-        charge and enables use of new models G4BraggIonGasModel, 
+        charge and enables use of new models G4BraggIonGasModel,
         G4BetheBlochIonGasModel.
       o Added extra macro ionGasC12.mac.
       o Fixed setup for histograms through JAIDA.
@@ -733,7 +733,7 @@ List of main features and fixes included in this Beta release since 9.3.p01:
         improved macro file parser (same parser as G4UIbatch; fixed unexpected
         behavior at the end of batch mode); changed "beamOn" behavior for better
         performance (thread-out for interactive, on-thread for batch).
-      o exMPI01: use G4UIcsh instead of G4UItcsh since OpenMPI is now default; 
+      o exMPI01: use G4UIcsh instead of G4UItcsh since OpenMPI is now default;
         use G4eMultipleScattering instead of obsolete G4MultipleScattering.
       o exMPI02: use G4UIcsh instead of G4UItcsh since OpenMPI is now default.
     + examples/extended/persistency/gdml/G01
@@ -746,7 +746,7 @@ List of main features and fixes included in this Beta release since 9.3.p01:
 
  ----------------------------------------------------------------------------
                              Migration Notes
-                             --------------- 
+                             ---------------
 
   o Obsolete classes G4MultipleScattering, G4UrbanMscModel and G4UrbanMscModel2
     are removed in this release; multiple-scattering particle-based processes,
@@ -766,7 +766,7 @@ List of main features and fixes included in this Beta release since 9.3.p01:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Official platforms:
     + Linux, gcc-4.1.2, gcc-4.3.2.

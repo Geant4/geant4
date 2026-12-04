@@ -32,71 +32,70 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "XrayFluoPhysicsList.hh"
+
 #include "XrayFluoPhysicsListMessenger.hh"
 
-#include "G4SystemOfUnits.hh"
-#include "G4LossTableManager.hh"
 #include "G4EmParameters.hh"
+#include "G4LossTableManager.hh"
 #include "G4ProcessManager.hh"
+#include "G4SystemOfUnits.hh"
 
-//#include "PhysListEmStandard.hh"
+// #include "PhysListEmStandard.hh"
 
 #include "G4EmStandardPhysics.hh"
 #include "G4EmStandardPhysics_option1.hh"
 #include "G4EmStandardPhysics_option2.hh"
 #include "G4EmStandardPhysics_option3.hh"
-//#include "XrayFluoPhysListEmStandardFLUO.hh"
+// #include "XrayFluoPhysListEmStandardFLUO.hh"
 #include "G4EmLivermorePhysics.hh"
 #include "G4EmPenelopePhysics.hh"
-//#include "G4UAtomicDeexcitation.hh"
+// #include "G4UAtomicDeexcitation.hh"
 
-#include "G4Decay.hh"
 #include "XrayFluoStepMax.hh"
 
-#include "G4UnitsTable.hh"
-
+#include "G4Decay.hh"
 #include "G4ParticleDefinition.hh"
 #include "G4ProcessManager.hh"
+#include "G4UnitsTable.hh"
 
 // Bosons
 #include "G4ChargedGeantino.hh"
-#include "G4Geantino.hh"
 #include "G4Gamma.hh"
+#include "G4Geantino.hh"
 #include "G4OpticalPhoton.hh"
 
 // leptons
-#include "G4MuonPlus.hh"
-#include "G4MuonMinus.hh"
-#include "G4NeutrinoMu.hh"
-#include "G4AntiNeutrinoMu.hh"
-
-#include "G4Electron.hh"
-#include "G4Positron.hh"
-#include "G4NeutrinoE.hh"
 #include "G4AntiNeutrinoE.hh"
+#include "G4AntiNeutrinoMu.hh"
+#include "G4Electron.hh"
+#include "G4MuonMinus.hh"
+#include "G4MuonPlus.hh"
+#include "G4NeutrinoE.hh"
+#include "G4NeutrinoMu.hh"
+#include "G4Positron.hh"
 
 // Hadrons
-#include "G4Proton.hh"
-#include "G4MesonConstructor.hh"
 #include "G4BaryonConstructor.hh"
 #include "G4IonConstructor.hh"
+#include "G4MesonConstructor.hh"
+#include "G4Proton.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 XrayFluoPhysicsList::XrayFluoPhysicsList() : G4VModularPhysicsList()
 {
-  pMessenger = new XrayFluoPhysicsListMessenger(this); 
-   
+  pMessenger = new XrayFluoPhysicsListMessenger(this);
+
   // EM physics
   G4LossTableManager::Instance()->SetVerbose(1);
-      
-  defaultCutValue = 1.*mm;
 
-  cutForGamma     = defaultCutValue;
-  cutForElectron  = defaultCutValue;
-  cutForPositron  = defaultCutValue;
-  cutForProton    = defaultCutValue;
- 
+  defaultCutValue = 1. * mm;
+
+  cutForGamma = defaultCutValue;
+  cutForElectron = defaultCutValue;
+  cutForPositron = defaultCutValue;
+  cutForProton = defaultCutValue;
+
   // set cut values for gamma at first and for e- second and next for e+,
   // because some processes for e+/e- need cut values for gamma
   SetCutValue(cutForGamma, "gamma");
@@ -116,7 +115,7 @@ XrayFluoPhysicsList::XrayFluoPhysicsList() : G4VModularPhysicsList()
 XrayFluoPhysicsList::~XrayFluoPhysicsList()
 {
   delete emPhysicsList;
-  delete pMessenger;  
+  delete pMessenger;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -126,10 +125,10 @@ void XrayFluoPhysicsList::ConstructParticle()
   // pseudo-particles
   G4Geantino::GeantinoDefinition();
   G4ChargedGeantino::ChargedGeantinoDefinition();
-  
+
   // gamma
   G4Gamma::GammaDefinition();
-  
+
   // leptons
   G4Electron::ElectronDefinition();
   G4Positron::PositronDefinition();
@@ -139,7 +138,7 @@ void XrayFluoPhysicsList::ConstructParticle()
   G4NeutrinoE::NeutrinoEDefinition();
   G4AntiNeutrinoE::AntiNeutrinoEDefinition();
   G4NeutrinoMu::NeutrinoMuDefinition();
-  G4AntiNeutrinoMu::AntiNeutrinoMuDefinition();  
+  G4AntiNeutrinoMu::AntiNeutrinoMuDefinition();
 
   // mesons
   G4MesonConstructor mConstructor;
@@ -160,7 +159,7 @@ void XrayFluoPhysicsList::ConstructProcess()
 {
   AddTransportation();
   emPhysicsList->ConstructProcess();
-  AddDecay();  
+  AddDecay();
   AddStepMax();
 
   // Em options
@@ -179,20 +178,20 @@ void XrayFluoPhysicsList::AddDecay()
 
   G4Decay* fDecayProcess = new G4Decay();
 
-  auto particleIterator=GetParticleIterator();
+  auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while( (*particleIterator)() ){
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
-    if (fDecayProcess->IsApplicable(*particle) && !particle->IsShortLived()) { 
-
-      pmanager ->AddProcess(fDecayProcess);
+    if (fDecayProcess->IsApplicable(*particle) && !particle->IsShortLived())
+    {
+      pmanager->AddProcess(fDecayProcess);
 
       // set ordering for PostStepDoIt and AtRestDoIt
-      pmanager ->SetProcessOrdering(fDecayProcess, idxPostStep);
-      pmanager ->SetProcessOrdering(fDecayProcess, idxAtRest);
-
+      pmanager->SetProcessOrdering(fDecayProcess, idxPostStep);
+      pmanager->SetProcessOrdering(fDecayProcess, idxAtRest);
     }
   }
 }
@@ -204,16 +203,17 @@ void XrayFluoPhysicsList::AddStepMax()
   // Step limitation seen as a process
   XrayFluoStepMax* stepMaxProcess = new XrayFluoStepMax();
 
-  auto particleIterator=GetParticleIterator();
+  auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()){
-      G4ParticleDefinition* particle = particleIterator->value();
-      G4ProcessManager* pmanager = particle->GetProcessManager();
+  while ((*particleIterator)())
+  {
+    G4ParticleDefinition* particle = particleIterator->value();
+    G4ProcessManager* pmanager = particle->GetProcessManager();
 
-      if (stepMaxProcess->IsApplicable(*particle) && !particle->IsShortLived())
-        {
-	  pmanager ->AddDiscreteProcess(stepMaxProcess);
-        }
+    if (stepMaxProcess->IsApplicable(*particle) && !particle->IsShortLived())
+    {
+      pmanager->AddDiscreteProcess(stepMaxProcess);
+    }
   }
 }
 
@@ -221,51 +221,53 @@ void XrayFluoPhysicsList::AddStepMax()
 
 void XrayFluoPhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel>-1) {
+  if (verboseLevel > -1)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
 
   if (name == emName) return;
 
-  if (name == "emlivermore") {
-
+  if (name == "emlivermore")
+  {
     emName = name;
     delete emPhysicsList;
     emPhysicsList = new G4EmLivermorePhysics;
-
-  } else if (name == "emstandard") {
+  }
+  else if (name == "emstandard")
+  {
     emName = name;
     delete emPhysicsList;
-    emPhysicsList = new G4EmStandardPhysics(); 
-
-  } else if (name == "emstandard_opt1") {
-
+    emPhysicsList = new G4EmStandardPhysics();
+  }
+  else if (name == "emstandard_opt1")
+  {
     emName = name;
     delete emPhysicsList;
     emPhysicsList = new G4EmStandardPhysics_option1();
-
-  } else if (name == "emstandard_opt2") {
-
+  }
+  else if (name == "emstandard_opt2")
+  {
     emName = name;
     delete emPhysicsList;
     emPhysicsList = new G4EmStandardPhysics_option2();
-
-  } else if (name == "emstandard_opt3") {
-
+  }
+  else if (name == "emstandard_opt3")
+  {
     emName = name;
     delete emPhysicsList;
     emPhysicsList = new G4EmStandardPhysics_option3();
-    
-  } else if (name == "empenelope"){
+  }
+  else if (name == "empenelope")
+  {
     emName = name;
     delete emPhysicsList;
     emPhysicsList = new G4EmPenelopePhysics();
-
-  } else {
-
+  }
+  else
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
-           << " is not defined"
-           << G4endl;
+           << " is not defined" << G4endl;
   }
 }
 
@@ -303,18 +305,18 @@ void XrayFluoPhysicsList::SetCutForProton(G4double cut)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-//void XrayFluoPhysicsList::SetFluorescence(G4bool value)
+// void XrayFluoPhysicsList::SetFluorescence(G4bool value)
 //{
-//  G4VAtomDeexcitation* de = G4LossTableManager::Instance()->AtomDeexcitation();
-//  if(de) { de->SetFluo(value); }
-//}
+//   G4VAtomDeexcitation* de = G4LossTableManager::Instance()->AtomDeexcitation();
+//   if(de) { de->SetFluo(value); }
+// }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-//void XrayFluoPhysicsList::SetPIXE(G4bool value)
+// void XrayFluoPhysicsList::SetPIXE(G4bool value)
 //{
-//  G4VAtomDeexcitation* de = G4LossTableManager::Instance()->AtomDeexcitation();
-//  if(de) { de->SetPIXE(value); }
-//}
+//   G4VAtomDeexcitation* de = G4LossTableManager::Instance()->AtomDeexcitation();
+//   if(de) { de->SetPIXE(value); }
+// }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

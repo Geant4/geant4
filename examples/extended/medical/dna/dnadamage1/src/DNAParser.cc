@@ -99,7 +99,8 @@ G4LogicalVolume* DNAParser::CreateLogicVolume()
 
   std::sort(fMolecules.begin(), fMolecules.end());
 
-  for (int i = 0, ie = fMolecules.size(); i < ie; ++i) {
+  for (int i = 0, ie = fMolecules.size(); i < ie; ++i)
+  {
     G4String name = fMolecules[i].fName;
     G4double radius = fMolecules[i].fRadius;
     G4double waterRadius = fMolecules[i].fRadiusWater;
@@ -114,7 +115,8 @@ G4LogicalVolume* DNAParser::CreateLogicVolume()
 
     G4double tolerence = 1e-4 * nm;
 
-    if (waterRadius > tolerence) {
+    if (waterRadius > tolerence)
+    {
       G4String nameWaterSolid = name + "_water_solid";
       pMoleculeWaterSolid = new G4Orb(nameWaterSolid, waterRadius);
       pMoleculeWaterCutSolid =
@@ -128,10 +130,12 @@ G4LogicalVolume* DNAParser::CreateLogicVolume()
                                                nameWaterPhys, pBoxLogic, false, copyNum);
 
       auto it = fEnumMap.find(nameWaterPhys);
-      if (it != fEnumMap.end()) {
+      if (it != fEnumMap.end())
+      {
         fGeometryMap.insert(std::make_pair(pPhysicalVolumeWater, it->second));
       }
-      else {
+      else
+      {
         G4ExceptionDescription exceptionDescription;
         exceptionDescription << nameWaterPhys << " could not be exsited";
         G4Exception("DNAParser::CreateLogicVolume()", "DNAParser001", FatalException,
@@ -153,24 +157,28 @@ G4LogicalVolume* DNAParser::CreateLogicVolume()
     G4String nameLogic = name + "_logic";
 
     pMoleculeLogic = new G4LogicalVolume(pMoleculeCutSolid, fpWater, nameLogic);
-    if (waterRadius > tolerence) {
+    if (waterRadius > tolerence)
+    {
       G4ThreeVector position(0, 0, 0);
       std::string namePhys = name;
       pPhysicalVolumeMolecule = new G4PVPlacement(0, position, pMoleculeLogic, namePhys,
                                                   pMoleculeWaterLogic, false, copyNum);
 
       auto it = fEnumMap.find(namePhys);
-      if (it != fEnumMap.end()) {
+      if (it != fEnumMap.end())
+      {
         fGeometryMap.insert(std::make_pair(pPhysicalVolumeMolecule, it->second));
       }
-      else {
+      else
+      {
         G4ExceptionDescription exceptionDescription;
         exceptionDescription << namePhys << " could not be exsited";
         G4Exception("DNAParser::CreateLogicVolume()", "DNAParser002", FatalException,
                     exceptionDescription);
       }
     }
-    else {
+    else
+    {
       G4ThreeVector position = moleculePosition;
       G4String namePhys = name;
       pPhysicalVolumeMolecule =
@@ -178,10 +186,12 @@ G4LogicalVolume* DNAParser::CreateLogicVolume()
 
       auto it = fEnumMap.find(namePhys);
 
-      if (it != fEnumMap.end()) {
+      if (it != fEnumMap.end())
+      {
         fGeometryMap.insert(std::make_pair(pPhysicalVolumeMolecule, it->second));
       }
-      else {
+      else
+      {
         G4ExceptionDescription exceptionDescription;
         exceptionDescription << namePhys << " could not be exsited";
         G4Exception("DNAParser::CreateLogicVolume()", "DNAParser003", FatalException,
@@ -205,30 +215,35 @@ void DNAParser::ParseFile(const std::string& fileName)
 
   std::ifstream file(fileName.c_str());
 
-  if (!file.is_open()) {
+  if (!file.is_open())
+  {
     G4ExceptionDescription exceptionDescription;
     exceptionDescription << fileName << "could not be opened";
     G4Exception("DNAParser::ParseFile()", "DNAParser002", FatalException, exceptionDescription);
   }
   std::string line;
-  while (std::getline(file, line)) {
+  while (std::getline(file, line))
+  {
     if (line.empty()) continue;
     std::istringstream issLine(line);
     std::string firstItem;
     issLine >> firstItem;
 
-    if (firstItem == "_Name") {
+    if (firstItem == "_Name")
+    {
       G4String name = "";
       issLine >> name;
       fGeoName = name;
     }
-    if (firstItem == "_Size") {
+    if (firstItem == "_Size")
+    {
       G4double size;
       issLine >> size;
       size *= nm;
       fSize = size;
     }
-    if (firstItem == "_Radius") {
+    if (firstItem == "_Radius")
+    {
       G4String name;
       issLine >> name;
       G4double radius;
@@ -240,7 +255,8 @@ void DNAParser::ParseFile(const std::string& fileName)
       fRadiusMap[name] = radius;
       fWaterRadiusMap[name] = waterRadius;
     }
-    if (firstItem == "_pl") {
+    if (firstItem == "_pl")
+    {
       std::string name;
       issLine >> name;
       G4String material;
@@ -270,33 +286,41 @@ void DNAParser::ParseFile(const std::string& fileName)
 
       auto itt = fEnumMap.find(name);
 
-      if (itt != fEnumMap.end()) {
-        if (itt->second != DNAVolumeType::phosphate1 && itt->second != DNAVolumeType::phosphate2) {
+      if (itt != fEnumMap.end())
+      {
+        if (itt->second != DNAVolumeType::phosphate1 && itt->second != DNAVolumeType::phosphate2)
+        {
           if (itt->second == DNAVolumeType::deoxyribose1
               || itt->second == DNAVolumeType::deoxyribose2)
           {
             name = "Deoxyribose";
           }
-          if (itt->second == DNAVolumeType::base_adenine) {
+          if (itt->second == DNAVolumeType::base_adenine)
+          {
             name = "Adenine";
           }
-          if (itt->second == DNAVolumeType::base_thymine) {
+          if (itt->second == DNAVolumeType::base_thymine)
+          {
             name = "Thymine";
           }
-          if (itt->second == DNAVolumeType::base_cytosine) {
+          if (itt->second == DNAVolumeType::base_cytosine)
+          {
             name = "Cytosine";
           }
-          if (itt->second == DNAVolumeType::base_guanine) {
+          if (itt->second == DNAVolumeType::base_guanine)
+          {
             name = "Guanine";
           }
-          if (itt->second == DNAVolumeType::histone) {
+          if (itt->second == DNAVolumeType::histone)
+          {
             name = "Histone";
           }
 
           fpGun->AddMolecule(name, G4ThreeVector(x, y, z), 1 * picosecond);
         }
       }
-      else {
+      else
+      {
         G4ExceptionDescription exceptionDescription;
         exceptionDescription << name << " could not be exsited";
         G4Exception("DNAParser::ParseFile()", "DNAParser005", FatalException, exceptionDescription);
@@ -323,10 +347,12 @@ G4VSolid* DNAParser::CreateCutSolid(G4Orb* pSolidOrbRef, Molecule& molRef,
   G4bool isOurVol = false;
   G4double radiusRef;
 
-  if (molRef.fRadiusWater == 0) {
+  if (molRef.fRadiusWater == 0)
+  {
     radiusRef = molRef.fRadius;
   }
-  else {
+  else
+  {
     radiusRef = molRef.fRadiusWater;
   }
 
@@ -341,123 +367,151 @@ G4VSolid* DNAParser::CreateCutSolid(G4Orb* pSolidOrbRef, Molecule& molRef,
     G4RotationMatrix rotMat;
     rotMat.rotate(0, G4ThreeVector(0, 0, 1));
 
-    if (std::abs(posRef.y() + radiusRef) > fSize / 2) {
+    if (std::abs(posRef.y() + radiusRef) > fSize / 2)
+    {
       posBox = -posRef + G4ThreeVector(0, fSize, 0);
-      if (!isCutted) {
+      if (!isCutted)
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidOrbRef, solidBox, &rotMat, posBox);
         isCutted = true;
       }
-      else {
+      else
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidCut, solidBox, &rotMat, posBox);
       }
     }
     // Down
-    if (std::abs(posRef.y() - radiusRef) > fSize / 2) {
+    if (std::abs(posRef.y() - radiusRef) > fSize / 2)
+    {
       posBox = -posRef + G4ThreeVector(0, -fSize, 0);
 
-      if (!isCutted) {
+      if (!isCutted)
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidOrbRef, solidBox, &rotMat, posBox);
         isCutted = true;
       }
-      else {
+      else
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidCut, solidBox, &rotMat, posBox);
       }
     }
     // Left
-    if (std::abs(posRef.x() + radiusRef) > fSize / 2) {
+    if (std::abs(posRef.x() + radiusRef) > fSize / 2)
+    {
       posBox = -posRef + G4ThreeVector(fSize, 0, 0);
-      if (!isCutted) {
+      if (!isCutted)
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidOrbRef, solidBox, &rotMat, posBox);
         isCutted = true;
       }
-      else {
+      else
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidCut, solidBox, &rotMat, posBox);
       }
     }
 
     // Right
-    if (std::abs(posRef.x() - radiusRef) > fSize / 2) {
+    if (std::abs(posRef.x() - radiusRef) > fSize / 2)
+    {
       posBox = -posRef + G4ThreeVector(-fSize, 0, 0);
-      if (!isCutted) {
+      if (!isCutted)
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidOrbRef, solidBox, &rotMat, posBox);
         isCutted = true;
       }
-      else {
+      else
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidCut, solidBox, &rotMat, posBox);
       }
     }
     // Forward
-    if (std::abs(posRef.z() + radiusRef) > fSize / 2) {
+    if (std::abs(posRef.z() + radiusRef) > fSize / 2)
+    {
       posBox = -posRef + G4ThreeVector(0, 0, fSize);
-      if (!isCutted) {
+      if (!isCutted)
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidOrbRef, solidBox, &rotMat, posBox);
         isCutted = true;
       }
-      else {
+      else
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidCut, solidBox, &rotMat, posBox);
       }
     }
 
     // Backward
-    if (std::abs(posRef.z() - radiusRef) > fSize / 2) {
+    if (std::abs(posRef.z() - radiusRef) > fSize / 2)
+    {
       posBox = -posRef + G4ThreeVector(0, 0, -fSize);
-      if (!isCutted) {
+      if (!isCutted)
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidOrbRef, solidBox, &rotMat, posBox);
         isCutted = true;
       }
-      else {
+      else
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidCut, solidBox, &rotMat, posBox);
       }
     }
   }
 
-  for (int i = 0, ie = molList.size(); i < ie; ++i) {
+  for (int i = 0, ie = molList.size(); i < ie; ++i)
+  {
     G4ThreeVector posTar = molList[i].fPosition;
     G4double rTar = posRef.z();
     G4double zTar = posTar.z();
 
-    if (zTar > rTar + 20 * nm) {
+    if (zTar > rTar + 20 * nm)
+    {
       break;
     }
-    else if (zTar < rTar - 20 * nm) {
+    else if (zTar < rTar - 20 * nm)
+    {
       continue;
     }
 
     G4double radiusTar;
-    if (molList[i].fRadiusWater == 0) {
+    if (molList[i].fRadiusWater == 0)
+    {
       radiusTar = molList[i].fRadius;
     }
-    else {
+    else
+    {
       radiusTar = molList[i].fRadiusWater;
     }
 
     G4double distance = std::abs((posRef - posTar).getR());
 
-    if (distance == 0 && !isOurVol) {
+    if (distance == 0 && !isOurVol)
+    {
       isOurVol = true;
       continue;
     }
-    else if (distance == 0 && isOurVol) {
+    else if (distance == 0 && isOurVol)
+    {
       G4ExceptionDescription exceptionDescription;
       exceptionDescription << "CreateCutSolid: Two volumes "
                            << "are placed at the same position.";
       G4Exception("DNAParser::CreateCutSolid()", "DNAParser004", FatalException,
                   exceptionDescription);
     }
-    else if (distance <= radiusRef + radiusTar) {
+    else if (distance <= radiusRef + radiusTar)
+    {
       G4Box* solidBox = new G4Box("solid_box_for_cut", 2 * radiusTar, 2 * radiusTar, 2 * radiusTar);
       G4ThreeVector diff = posTar - posRef;
       G4double d =
         (std::pow(radiusRef, 2) - std::pow(radiusTar, 2) + std::pow(distance, 2)) / (2 * distance)
         + solidBox->GetZHalfLength() - tinySpace;
-      if (in) {
+      if (in)
+      {
         d -= 2 * tinySpace;
       }
       G4ThreeVector pos = d * (diff / diff.getR());
       G4double phi = std::acos(pos.getZ() / pos.getR());
       G4double theta = std::acos(pos.getX() / (pos.getR() * std::cos(CLHEP::pi / 2. - phi)));
 
-      if (pos.getY() < 0) {
+      if (pos.getY() < 0)
+      {
         theta = -theta;
       }
 
@@ -470,20 +524,24 @@ G4VSolid* DNAParser::CreateCutSolid(G4Orb* pSolidOrbRef, Molecule& molRef,
       G4ThreeVector rotZAxis(0., 0., 1 * nm);
       rotMat->rotate(theta, rotZAxis);
 
-      if (!isCutted) {
+      if (!isCutted)
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidOrbRef, solidBox, rotMat, pos);
       }
-      else {
+      else
+      {
         pSolidCut = new G4SubtractionSolid("solidCut", pSolidCut, solidBox, rotMat, pos);
       }
       isCutted = true;
     }
   }
 
-  if (isCutted) {
+  if (isCutted)
+  {
     return pSolidCut;
   }
-  else {
+  else
+  {
     return pSolidOrbRef;
   }
 }

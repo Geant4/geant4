@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,143 +44,121 @@
 #ifndef CEXMC_EVENT_ACTION_HH
 #define CEXMC_EVENT_ACTION_HH
 
-#include <G4UserEventAction.hh>
 #include "CexmcAngularRange.hh"
 
-class  G4Event;
-class  CexmcPhysicsManager;
-class  CexmcEnergyDepositDigitizer;
-struct  CexmcEnergyDepositStore;
-class  CexmcTrackPointsDigitizer;
-struct  CexmcTrackPointsStore;
-class  CexmcEventActionMessenger;
-struct  CexmcProductionModelData;
-class  CexmcChargeExchangeReconstructor;
+#include <G4UserEventAction.hh>
 
+class G4Event;
+class CexmcPhysicsManager;
+class CexmcEnergyDepositDigitizer;
+struct CexmcEnergyDepositStore;
+class CexmcTrackPointsDigitizer;
+struct CexmcTrackPointsStore;
+class CexmcEventActionMessenger;
+struct CexmcProductionModelData;
+class CexmcChargeExchangeReconstructor;
 
-class  CexmcEventAction : public G4UserEventAction
+class CexmcEventAction : public G4UserEventAction
 {
-    public:
-        explicit CexmcEventAction( CexmcPhysicsManager *  physicsManager,
-                                   G4int  verbose = 0 );
+  public:
+    explicit CexmcEventAction(CexmcPhysicsManager* physicsManager, G4int verbose = 0);
 
-        virtual ~CexmcEventAction();
+    virtual ~CexmcEventAction();
 
-    public:
-        void      BeginOfEventAction( const G4Event *  event );
+  public:
+    void BeginOfEventAction(const G4Event* event);
 
-        void      EndOfEventAction( const G4Event *  event );
+    void EndOfEventAction(const G4Event* event);
 
-    public:
-        void      BeamParticleChangeHook( void );
+  public:
+    void BeamParticleChangeHook(void);
 
-        void      SetVerboseOnCexmcLevel( G4int  value );
+    void SetVerboseOnCexmcLevel(G4int value);
 
-        void      SetVerboseDrawLevel( G4int  value );
+    void SetVerboseDrawLevel(G4int value);
 
-        CexmcChargeExchangeReconstructor *  GetReconstructor( void );
+    CexmcChargeExchangeReconstructor* GetReconstructor(void);
 
-    private:
-        void  PrintReconstructedData(
-                        const CexmcAngularRangeList &  angularRanges,
-                        const CexmcAngularRange &  angularGap ) const;
+  private:
+    void PrintReconstructedData(const CexmcAngularRangeList& angularRanges,
+                                const CexmcAngularRange& angularGap) const;
 
 #ifdef CEXMC_USE_ROOT
-        void  FillEDTHistos( const CexmcEnergyDepositStore *  edStore,
-                const CexmcAngularRangeList &  triggeredAngularRanges ) const;
+    void FillEDTHistos(const CexmcEnergyDepositStore* edStore,
+                       const CexmcAngularRangeList& triggeredAngularRanges) const;
 
-        void  FillTPTHistos( const CexmcTrackPointsStore *  tpStore,
-                const CexmcProductionModelData &  pmData,
-                const CexmcAngularRangeList &  triggeredAngularRanges ) const;
+    void FillTPTHistos(const CexmcTrackPointsStore* tpStore, const CexmcProductionModelData& pmData,
+                       const CexmcAngularRangeList& triggeredAngularRanges) const;
 
-        void  FillRTHistos( G4bool  reconstructorHasFullTrigger,
-                const CexmcEnergyDepositStore *  edStore,
-                const CexmcTrackPointsStore *  tpStore,
-                const CexmcProductionModelData &  pmData,
-                const CexmcAngularRangeList &  triggeredAngularRanges ) const;
+    void FillRTHistos(G4bool reconstructorHasFullTrigger, const CexmcEnergyDepositStore* edStore,
+                      const CexmcTrackPointsStore* tpStore, const CexmcProductionModelData& pmData,
+                      const CexmcAngularRangeList& triggeredAngularRanges) const;
 #endif
 
-        void  DrawTrajectories( const G4Event *  event );
+    void DrawTrajectories(const G4Event* event);
 
-        void  DrawTrackPoints( const CexmcTrackPointsStore *  tpStore ) const;
+    void DrawTrackPoints(const CexmcTrackPointsStore* tpStore) const;
 
-        void  DrawReconstructionData( void );
+    void DrawReconstructionData(void);
 
-        void  UpdateRunHits( const CexmcAngularRangeList &  aRangesReal,
-                             const CexmcAngularRangeList &  aRangesRec,
-                             G4bool  tpDigitizerHasTriggered,
-                             G4bool  edDigitizerHasTriggered,
-                             G4bool  edDigitizerMonitorHasTriggered,
-                             G4bool  reconstructorHasTriggered,
-                             const CexmcAngularRange &  aGap );
+    void UpdateRunHits(const CexmcAngularRangeList& aRangesReal,
+                       const CexmcAngularRangeList& aRangesRec, G4bool tpDigitizerHasTriggered,
+                       G4bool edDigitizerHasTriggered, G4bool edDigitizerMonitorHasTriggered,
+                       G4bool reconstructorHasTriggered, const CexmcAngularRange& aGap);
 
 #ifdef CEXMC_USE_PERSISTENCY
-        void  SaveEvent( const G4Event *  event,
-                         G4bool  edDigitizerMonitorHasTriggered,
-                         const CexmcEnergyDepositStore *  edStore,
-                         const CexmcTrackPointsStore *  tpStore,
-                         const CexmcProductionModelData &  pmData );
+    void SaveEvent(const G4Event* event, G4bool edDigitizerMonitorHasTriggered,
+                   const CexmcEnergyDepositStore* edStore, const CexmcTrackPointsStore* tpStore,
+                   const CexmcProductionModelData& pmData);
 
-        void  SaveEventFast( const G4Event *  event,
-                             G4bool  tpDigitizerHasTriggered,
-                             G4bool  edDigitizerHasTriggered,
-                             G4bool  edDigitizerMonitorHasTriggered,
-                             G4double  opCosThetaSCM );
+    void SaveEventFast(const G4Event* event, G4bool tpDigitizerHasTriggered,
+                       G4bool edDigitizerHasTriggered, G4bool edDigitizerMonitorHasTriggered,
+                       G4double opCosThetaSCM);
 #endif
 
-    public:
-        static CexmcEnergyDepositStore *  MakeEnergyDepositStore(
-                            const CexmcEnergyDepositDigitizer *  digitizer );
+  public:
+    static CexmcEnergyDepositStore*
+    MakeEnergyDepositStore(const CexmcEnergyDepositDigitizer* digitizer);
 
-        static CexmcTrackPointsStore *  MakeTrackPointsStore(
-                            const CexmcTrackPointsDigitizer *  digitizer );
+    static CexmcTrackPointsStore* MakeTrackPointsStore(const CexmcTrackPointsDigitizer* digitizer);
 
-        static void  PrintEnergyDeposit(
-                            const CexmcEnergyDepositStore *  edStore );
+    static void PrintEnergyDeposit(const CexmcEnergyDepositStore* edStore);
 
-        static void  PrintTrackPoints(
-                            const CexmcTrackPointsStore *  tpStore );
+    static void PrintTrackPoints(const CexmcTrackPointsStore* tpStore);
 
-        static void  PrintProductionModelData(
-                            const CexmcAngularRangeList &  angularRanges,
-                            const CexmcProductionModelData &  pmData );
+    static void PrintProductionModelData(const CexmcAngularRangeList& angularRanges,
+                                         const CexmcProductionModelData& pmData);
 
-    private:
-        CexmcPhysicsManager *               physicsManager;
+  private:
+    CexmcPhysicsManager* physicsManager;
 
-        CexmcChargeExchangeReconstructor *  reconstructor;
+    CexmcChargeExchangeReconstructor* reconstructor;
 
 #ifdef CEXMC_USE_ROOT
-  G4double                            opKinEnergy;
+    G4double opKinEnergy;
 #endif
 
-    private:
-        G4int                               verbose;
+  private:
+    G4int verbose;
 
-        G4int                               verboseDraw;
+    G4int verboseDraw;
 
-        CexmcEventActionMessenger *         messenger;
+    CexmcEventActionMessenger* messenger;
 };
 
-
-inline void  CexmcEventAction::SetVerboseOnCexmcLevel( G4int  value )
+inline void CexmcEventAction::SetVerboseOnCexmcLevel(G4int value)
 {
-    verbose = value;
+  verbose = value;
 }
 
-
-inline void  CexmcEventAction::SetVerboseDrawLevel( G4int  value )
+inline void CexmcEventAction::SetVerboseDrawLevel(G4int value)
 {
-    verboseDraw = value;
+  verboseDraw = value;
 }
 
-
-inline CexmcChargeExchangeReconstructor *
-                                    CexmcEventAction::GetReconstructor( void )
+inline CexmcChargeExchangeReconstructor* CexmcEventAction::GetReconstructor(void)
 {
-    return reconstructor;
+  return reconstructor;
 }
-
 
 #endif
-

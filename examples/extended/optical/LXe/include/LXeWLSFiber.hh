@@ -26,8 +26,8 @@
 /// \file LXeWLSFiber.hh
 /// \brief Definition of the LXeWLSFiber class
 
-#ifndef LXeWLSFiber_h
-#define LXeWLSFiber_h 1
+#ifndef LXEWLSFIBER_H
+#define LXEWLSFIBER_H
 
 #include "LXeDetectorConstruction.hh"
 

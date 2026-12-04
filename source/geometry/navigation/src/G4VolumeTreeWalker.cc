@@ -30,7 +30,6 @@
 #include "G4VolumeTreeWalker.hh"
 
 #include "G4LogicalVolume.hh"
-#include "G4PVParameterised.hh"
 #include "G4PVPlacement.hh"
 #include "G4PVReplica.hh"
 #include "G4VPhysicalVolume.hh"
@@ -56,6 +55,14 @@ void G4VolumeTreeWalker::DescendPhysical(G4VPhysicalVolume* pv, G4int depth)
   // kParameterised must be tested before kReplica because
   // G4PVParameterised inherits G4PVReplica and both share kReplica/kParam.
   //
+  // kParameterised is reported by THREE independent, sibling subclasses of
+  // G4PVReplica: G4PVParameterised, G4PVDivision and G4ReplicatedSlice.
+  // G4PVReplica is the only type all three can be safely cast to (it is
+  // their real, common base) - VisitParameterised()/DepartParameterised()
+  // take G4PVReplica* for exactly this reason (see G4VVolumeVisitor.hh).
+  // A static_cast to G4PVParameterised* here would be undefined behaviour
+  // whenever 'pv' is actually a G4PVDivision or G4ReplicatedSlice.
+  //
   if (fVerbose)
   {
     G4cout << "Walker::DescendPhysical depth= " << depth << " - entering." << G4endl;
@@ -68,7 +75,7 @@ void G4VolumeTreeWalker::DescendPhysical(G4VPhysicalVolume* pv, G4int depth)
       break;
 
     case kParameterised:
-      fVisitor.VisitParameterised(static_cast<G4PVParameterised*>(pv), depth);
+      fVisitor.VisitParameterised(static_cast<G4PVReplica*>(pv), depth);
       break;
 
     case kReplica:
@@ -96,7 +103,7 @@ void G4VolumeTreeWalker::DescendPhysical(G4VPhysicalVolume* pv, G4int depth)
       break;
 
     case kParameterised:
-      fVisitor.DepartParameterised(static_cast<G4PVParameterised*>(pv), depth);
+      fVisitor.DepartParameterised(static_cast<G4PVReplica*>(pv), depth);
       break;
 
     case kReplica:

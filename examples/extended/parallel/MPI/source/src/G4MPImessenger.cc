@@ -136,46 +136,55 @@ G4MPImessenger::~G4MPImessenger()
 // --------------------------------------------------------------------------
 void G4MPImessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == verbose_) {  // /mpi/verbose
+  if (command == verbose_)
+  {  // /mpi/verbose
     G4int lv = verbose_->GetNewIntValue(newValue);
     g4mpi_->SetVerbose(lv);
   }
-  else if (command == status_) {  // /mpi/status
+  else if (command == status_)
+  {  // /mpi/status
     g4mpi_->ShowStatus();
   }
-  else if (command == execute_) {  // /mpi/execute
+  else if (command == execute_)
+  {  // /mpi/execute
     G4UImanager* UI = G4UImanager::GetUIpointer();
     g4mpi_->ExecuteMacroFile(UI->FindMacroPath(newValue));
   }
-  else if (command == beam_on_) {  // /mpi/beamOn
+  else if (command == beam_on_)
+  {  // /mpi/beamOn
     std::istringstream is(newValue);
     G4int nevent;
     G4bool qdivide;
     is >> nevent >> qdivide;
     g4mpi_->BeamOn(nevent, qdivide);
   }
-  else if (command == dot_beam_on_) {  // /mpi/.beamOn
+  else if (command == dot_beam_on_)
+  {  // /mpi/.beamOn
     std::istringstream is(newValue);
     G4int nevent;
     G4bool qdivide;
     is >> nevent >> qdivide;
     g4mpi_->BeamOn(nevent, qdivide);
   }
-  else if (command == master_weight_) {  // /mpi/masterWeight
+  else if (command == master_weight_)
+  {  // /mpi/masterWeight
     G4double weight = master_weight_->GetNewDoubleValue(newValue);
     g4mpi_->SetMasterWeight(weight);
   }
-  else if (command == show_seeds_) {  // /mpi/showSeeds
+  else if (command == show_seeds_)
+  {  // /mpi/showSeeds
     g4mpi_->ShowSeeds();
   }
-  else if (command == set_master_seed_) {  // /mpi/setMasterSeed
+  else if (command == set_master_seed_)
+  {  // /mpi/setMasterSeed
     std::istringstream is(newValue);
     G4long seed;
     is >> seed;
     g4mpi_->GetSeedGenerator()->SetMasterSeed(seed);
     g4mpi_->DistributeSeeds();
   }
-  else if (command == set_seed_) {  // /mpi/setSeed
+  else if (command == set_seed_)
+  {  // /mpi/setSeed
     std::istringstream is(newValue);
     G4int inode;
     G4long seed;
@@ -191,10 +200,12 @@ G4String G4MPImessenger::GetCurrentValue(G4UIcommand* command)
 {
   G4String cv;
 
-  if (command == verbose_) {
+  if (command == verbose_)
+  {
     cv = verbose_->ConvertToString(g4mpi_->GetVerbose());
   }
-  else if (command == master_weight_) {
+  else if (command == master_weight_)
+  {
     cv = master_weight_->ConvertToString(g4mpi_->GetMasterWeight());
   }
 

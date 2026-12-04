@@ -6,6 +6,15 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-16 Gabriele Cosmo (procscore-V11-04-01)
+- Replaced leaked thread-local scratch pointers in G4ParallelWorldProcess and
+  G4ParallelWorldScoringProcess with local static G4ThreadLocal G4FieldTrack
+  end-state objects and automatic ELimited step-limit values, scoped to the
+  navigation branch of AlongStepGetPhysicalInteractionLength().
+  Avoid scratch-storage allocation and retention, including when the safety
+  shortcut is taken.
+- Assisted by Codex GPT-6.1 Sol.
+
 ## 2026-06-03 Gabriele Cosmo, Dmitri Konstantinov (procscore-V11-04-00)
 - Fixed setting of parallel world navigator in G4ParallelWorldProcess to avoid
   reported cases of stale pointers when geometry gets rebuilt/reinitialised.
@@ -13,7 +22,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2025-02-12 Ben Morgan (procscore-V11-03-00)
 - Apply [GitHub PR 80](https://github.com/Geant4/geant4/pull/80)
-  - Changes to `G4EnergySplitter` to ensure that each call to `SplitEnergyInVolumes()` 
+  - Changes to `G4EnergySplitter` to ensure that each call to `SplitEnergyInVolumes()`
     utilizes the correct phantom parameterization.
   - Fixes [Bugzilla 2636](https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2636)
 
@@ -246,4 +255,3 @@ November 2nd  J.Allison
 July 6th, 2006  M.Asai
 - Directory processes/scoring created
 - History file Created
-

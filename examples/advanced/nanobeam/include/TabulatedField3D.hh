@@ -34,35 +34,29 @@
 class TabulatedField3D
 
 #ifndef STANDALONE
- : public G4MagneticField
+  : public G4MagneticField
 #endif
 
 {
-    
-public:
-  
-  TabulatedField3D(G4float gr1, G4float gr2, G4float gr3, G4float gr4, G4int quadModel);
-  
-  void  GetFieldValue( const  double Point[4],
-		       double *Bfield          ) const;
+  public:
+    TabulatedField3D(G4float gr1, G4float gr2, G4float gr3, G4float gr4, G4int quadModel);
 
-private:
-    
-  std::vector< std::vector< std::vector< double > > > fXField;
-  
-  std::vector< std::vector< std::vector< double > > > fYField;
-  
-  std::vector< std::vector< std::vector< double > > > fZField;
-  
-  G4int fNx,fNy,fNz; 
-  
-  G4double fMinix, fMaxix, fMiniy, fMaxiy, fMiniz, fMaxiz;
-  
-  G4double fDx, fDy, fDz;
-  
-  G4float fGradient1, fGradient2, fGradient3, fGradient4;
-  
-  G4int fModel;
+    void GetFieldValue(const double Point[4], double* Bfield) const;
 
+  private:
+    std::vector<std::vector<std::vector<double>>> fXField;
+
+    std::vector<std::vector<std::vector<double>>> fYField;
+
+    std::vector<std::vector<std::vector<double>>> fZField;
+
+    G4int fNx, fNy, fNz;
+
+    G4double fMinix, fMaxix, fMiniy, fMaxiy, fMiniz, fMaxiz;
+
+    G4double fDx, fDy, fDz;
+
+    G4float fGradient1, fGradient2, fGradient3, fGradient4;
+
+    G4int fModel;
 };
-

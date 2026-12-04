@@ -6,6 +6,45 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-18 Gabriele Cosmo (hadr-inclxx-V11-04-08)
+- G4INCLXXInterfaceStore: use a function-local thread-local singleton to
+  release the cached model and UI messenger automatically at thread exit.
+  Removed the unused DeleteInstance() method.
+- G4INCLAllocationPool: own pools in a thread-local registry initialized
+  before the interface store, releasing recycled storage after model teardown.
+- G4INCLCrossSectionsStrangeness: use local temporary pion objects in
+  omegaNToLK() and omegaNToSK() to avoid leaking a particle on each call.
+
+## 2026-11-17 Gabriele Cosmo (hadr-inclxx-V11-04-07)
+- G4INCLInteractionAvatar: removed the unused per-avatar EventInfo member
+  and accessed the static thread-local EventInfo::eventNumber directly in
+  debug messages. Reduces each interaction avatar by about 65 KB, avoiding
+  unnecessary event-data initialization and reducing allocation-pool memory
+  retention.
+- G4INCLHFB: use an owning smart pointer for the lazily allocated HFB tables,
+  releasing their storage at thread exit (or program exit in sequential and
+  standalone builds).
+
+## 2026-11-09 Sandro Wenzel (hadr-inclxx-V11-04-06)
+- G4INCLHFB: the four HFB tables (radius and diffuseness for protons and
+  neutrons, 120 x 290 doubles each) are now allocated per thread on first use
+  in HFB::initialize(), instead of being G4ThreadLocal arrays. This removes
+  1.1 MB of thread-local storage from every thread, also in applications that
+  do not use INCL++. Results are unchanged.
+
+## 2026-11-02 Dmitri Konstantinov (hadr-inclxx-V11-04-05)
+- G4INCLXXInterface: fixed CPU regression with INCLXX-based physics lists
+  (about 4 times slower since hadr-inclxx-V11-04-04). The four-momentum
+  conservation check called the non-const GetINCLConfig(), which deletes the
+  INCL model, so the model was rebuilt after every interaction. It now uses
+  the new read-only getter.
+- G4INCLXXInterfaceStore: added const GetINCLConfig(), which does not delete
+  the model.
+
+# 2026-10-23 Jean-Christophe David (hadr-inclxx-V11-04-04)
+- Extension of INCLXX for in-flight antideuteron interaction:
+  added new macros in test69: dbar_500MeV_Pb.in, dbar_10MeV_Pb.in.
+
 ## 2026-06-07 Gabriele Cosmo (hadr-inclxx-V11-04-03)
 - In G4INCLKinematicsUtils, added protections in function momentumInCM() to
   avoid potential square root of negative number leading to observed FPE in

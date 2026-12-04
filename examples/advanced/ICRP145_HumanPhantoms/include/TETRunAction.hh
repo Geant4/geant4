@@ -30,21 +30,21 @@
 // Geant4 Contributors: J. Allison and S. Guatelli
 //
 
-#ifndef TETRunAction_h
-#define TETRunAction_h 1
+#ifndef TETRUNACTION_H
+#define TETRUNACTION_H
 
-#include <ostream>
-#include <fstream>
-#include <map>
+#include "TETModelImport.hh"
+#include "TETPrimaryGeneratorAction.hh"
+#include "TETRun.hh"
 
 #include "G4RunManager.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4UnitsTable.hh"
 #include "G4UserRunAction.hh"
-#include "G4SystemOfUnits.hh"
 
-#include "TETRun.hh"
-#include "TETPrimaryGeneratorAction.hh"
-#include "TETModelImport.hh"
+#include <fstream>
+#include <map>
+#include <ostream>
 
 // *********************************************************************
 // The main function of this UserRunAction class is to produce the result
@@ -59,27 +59,22 @@
 
 class TETRunAction : public G4UserRunAction
 {
-public:
- explicit TETRunAction(TETModelImport* tetData, G4String output);
- virtual ~TETRunAction() = default;
+  public:
+    explicit TETRunAction(TETModelImport* tetData, G4String output);
+    virtual ~TETRunAction() = default;
 
-public:
- virtual G4Run* GenerateRun() override;
- virtual void BeginOfRunAction(const G4Run*) override;
- virtual void EndOfRunAction(const G4Run*) override;
+  public:
+    virtual G4Run* GenerateRun() override;
+    virtual void BeginOfRunAction(const G4Run*) override;
+    virtual void EndOfRunAction(const G4Run*) override;
 
- void PrintResult(std::ostream &out);
-  
-private:
- TETModelImport* fTetData;
- TETRun*         fRun;
- G4int           fNumOfEvent;
- G4int           fRunID;
- G4String        fOutputFile;
+    void PrintResult(std::ostream& out);
+
+  private:
+    TETModelImport* fTetData;
+    TETRun* fRun;
+    G4int fNumOfEvent;
+    G4int fRunID;
+    G4String fOutputFile;
 };
 #endif
-
-
-
-
-

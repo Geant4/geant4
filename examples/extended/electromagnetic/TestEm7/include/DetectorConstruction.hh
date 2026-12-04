@@ -26,8 +26,8 @@
 /// \file DetectorConstruction.hh
 /// \brief Definition of the DetectorConstruction class
 
-#ifndef DetectorConstruction_h
-#define DetectorConstruction_h 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "G4ThreeVector.hh"
 #include "G4VUserDetectorConstruction.hh"
@@ -68,6 +68,7 @@ class DetectorConstruction : public G4VUserDetectorConstruction
 
     inline const G4Material* GetWorldMaterial() const { return fWorldMaterial; };
     inline const G4Material* GetAbsorMaterial() const { return fAbsorMaterial; };
+    const G4LogicalVolume* GetLogicalWorld() const { return fLWorld; }
 
     G4double GetTallyMass(G4int n) const;
     const G4LogicalVolume* GetLogicalTally(G4int n) const;

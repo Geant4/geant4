@@ -43,7 +43,8 @@ int DicomFileMgr::verbose = 1;
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 DicomFileMgr* DicomFileMgr::GetInstance()
 {
-  if (!theInstance) {
+  if (!theInstance)
+  {
     theInstance = new DicomFileMgr;
   }
   return theInstance;
@@ -66,34 +67,42 @@ void DicomFileMgr::Convert(G4String fileName)
   // Read each file in file list
   theFileOutName = "test.g4dcm";
   int ii;
-  for (ii = 0;; ii++) {
+  for (ii = 0;; ii++)
+  {
     if (!fin.GetWordsInLine(wl)) break;
-    if (wl[0] == ":COMPRESSION") {
+    if (wl[0] == ":COMPRESSION")
+    {
       CheckNColumns(wl, 2);
       SetCompression(wl[1]);
     }
-    else if (wl[0] == ":FILE") {
+    else if (wl[0] == ":FILE")
+    {
       CheckNColumns(wl, 2);
       G4cout << "@@@@@@@ Reading FILE: " << wl[1] << G4endl;
       AddFile(wl[1]);
     }
-    else if (wl[0] == ":FILE_OUT") {
+    else if (wl[0] == ":FILE_OUT")
+    {
       CheckNColumns(wl, 2);
       theFileOutName = wl[1];
     }
-    else if (wl[0] == ":MATE_DENS") {
+    else if (wl[0] == ":MATE_DENS")
+    {
       CheckNColumns(wl, 3);
       AddMaterialDensity(wl);
     }
-    else if (wl[0] == ":MATE") {
+    else if (wl[0] == ":MATE")
+    {
       CheckNColumns(wl, 3);
       AddMaterial(wl);
     }
-    else if (wl[0] == ":CT2D") {
+    else if (wl[0] == ":CT2D")
+    {
       CheckNColumns(wl, 3);
       AddCT2Density(wl);
     }
-    else {
+    else
+    {
       G4Exception("DICOM2G4", "Wrong argument", FatalErrorInArgument,
                   G4String("UNKNOWN TAG IN FILE  " + wl[0]).c_str());
     }
@@ -106,9 +115,11 @@ void DicomFileMgr::Convert(G4String fileName)
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void DicomFileMgr::CheckNColumns(std::vector<G4String> wl, size_t vsizeTh)
 {
-  if (wl.size() != vsizeTh) {
+  if (wl.size() != vsizeTh)
+  {
     G4cerr << " Reading line " << G4endl;
-    for (size_t ii = 0; ii < wl.size(); ii++) {
+    for (size_t ii = 0; ii < wl.size(); ii++)
+    {
       G4cerr << wl[ii] << " ";
     }
     G4cerr << G4endl;
@@ -129,39 +140,45 @@ void DicomFileMgr::SetCompression(G4String fComp)
 void DicomFileMgr::AddFile(G4String fileName)
 {
   DcmFileFormat dfile;
-  if (!(dfile.loadFile(fileName.c_str())).good()) {
+  if (!(dfile.loadFile(fileName.c_str())).good())
+  {
     G4Exception("DicomHandler::ReadFile", "dfile.loadFile", FatalErrorInArgument,
                 ("Error reading file " + fileName).c_str());
   }
   DcmDataset* dset = dfile.getDataset();
 
   OFString dModality;
-  if (!dset->findAndGetOFString(DCM_Modality, dModality).good()) {
+  if (!dset->findAndGetOFString(DCM_Modality, dModality).good())
+  {
     G4Exception("DicomHandler::ReadData ", "", FatalException, " Have not read Modality");
   }
 
-  if (dModality == "CT") {
+  if (dModality == "CT")
+  {
     DicomFileCT* df = new DicomFileCT(dset);
     df->ReadData();
     df->SetFileName(fileName);
     // reorder by location
     theCTFiles[df->GetMaxZ()] = df;
   }
-  else if (dModality == "RTSTRUCT") {
+  else if (dModality == "RTSTRUCT")
+  {
     DicomFileStructure* df = new DicomFileStructure(dset);
     df->ReadData();
     df->SetFileName(fileName);
     //    theFiles.insert(msd::value_type(dModality,df));
     theStructFiles.push_back(df);
   }
-  else if (dModality == "RTPLAN") {
+  else if (dModality == "RTPLAN")
+  {
     DicomFilePlan* df = new DicomFilePlan(dset);
     df->ReadData();
     df->SetFileName(fileName);
     //    theFiles.insert(msd::value_type(dModality,df));
     thePlanFiles.push_back(df);
   }
-  else if (dModality == "PT") {
+  else if (dModality == "PT")
+  {
     DicomFilePET* df = new DicomFilePET(dset);
     df->ReadData();
     df->SetFileName(fileName);
@@ -169,7 +186,8 @@ void DicomFileMgr::AddFile(G4String fileName)
     thePETFiles[df->GetMaxZ()] = df;
     //    thePETFiles.push_back(df);
   }
-  else {
+  else
+  {
     G4Exception(
       "DicomFileMgr::AddFIle()", "DFM001", FatalErrorInArgument,
       (G4String("File is not of type CT or RTSTRUCT or RTPLAN, but: ") + dModality).c_str());
@@ -179,7 +197,8 @@ void DicomFileMgr::AddFile(G4String fileName)
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void DicomFileMgr::AddMaterial(std::vector<G4String> wl)
 {
-  if (theMaterials.size() > 0 && bMaterialsDensity) {
+  if (theMaterials.size() > 0 && bMaterialsDensity)
+  {
     G4Exception(
       "DicomFileMgr::AddMaterial", "DFM005", FatalException,
       "Trying to add a Material with :MATE and another with :MATE_DENS, check your input file");
@@ -191,7 +210,8 @@ void DicomFileMgr::AddMaterial(std::vector<G4String> wl)
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void DicomFileMgr::AddMaterialDensity(std::vector<G4String> wl)
 {
-  if (theMaterialsDensity.size() > 0 && !bMaterialsDensity) {
+  if (theMaterialsDensity.size() > 0 && !bMaterialsDensity)
+  {
     G4Exception(
       "DicomFileMgr::AddMaterial", "DFM005", FatalException,
       "Trying to add a Material with :MATE and another with :MATE_DENS, check your input file");
@@ -210,12 +230,14 @@ void DicomFileMgr::AddCT2Density(std::vector<G4String> wl)
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 G4double DicomFileMgr::Hounsfield2density(Uint32 Hval)
 {
-  if (theCT2Density.size() == 0) {
+  if (theCT2Density.size() == 0)
+  {
     G4Exception("Hounsfield2density", "DCM004", FatalException, "No :CT2D line in input file");
   }
   std::map<G4int, G4double>::const_iterator ite = theCT2Density.begin();
   G4int minHval = (*ite).first;
-  if (G4int(Hval) < minHval) {
+  if (G4int(Hval) < minHval)
+  {
     G4Exception("DicomHandler::Hounsfield2density", "", FatalException,
                 ("Hval value too small, change input file " + std::to_string(Hval) + " < "
                  + std::to_string(minHval))
@@ -225,7 +247,8 @@ G4double DicomFileMgr::Hounsfield2density(Uint32 Hval)
   ite = theCT2Density.end();
   ite--;
   G4int maxHval = (*ite).first;
-  if (G4int(Hval) > maxHval) {
+  if (G4int(Hval) > maxHval)
+  {
     G4Exception("DicomHandler::Hval2density", "", FatalException,
                 ("Hval value too big, change CT2Density.dat file " + std::to_string(Hval) + " > "
                  + std::to_string(maxHval))
@@ -246,7 +269,8 @@ G4double DicomFileMgr::Hounsfield2density(Uint32 Hval)
   // interpolating linearly
   density = (*ite).second - (((*ite).first - Hval) * deltaDensity / deltaCT);
 
-  if (density < 0.) {
+  if (density < 0.)
+  {
     G4Exception("DicomFileMgr::Hounsfiled2Density", "DFM002", FatalException,
                 G4String("@@@ Error negative density = " + std::to_string(density)
                          + " from HV = " + std::to_string(Hval))
@@ -261,7 +285,8 @@ G4double DicomFileMgr::Hounsfield2density(Uint32 Hval)
 size_t DicomFileMgr::GetMaterialIndex(G4double Hval)
 {
   std::map<G4double, G4String>::iterator ite = theMaterials.upper_bound(Hval);
-  if (ite == theMaterials.end()) {
+  if (ite == theMaterials.end())
+  {
     ite--;
     G4Exception("DicomFileMgr::GetMaterialIndex", "DFM004", FatalException,
                 ("Hounsfiled value too big, change input file " + std::to_string(Hval) + " > "
@@ -278,7 +303,8 @@ size_t DicomFileMgr::GetMaterialIndex(G4double Hval)
 size_t DicomFileMgr::GetMaterialIndexByDensity(G4double density)
 {
   std::map<G4double, G4String>::iterator ite = theMaterialsDensity.upper_bound(density);
-  if (ite == theMaterialsDensity.end()) {
+  if (ite == theMaterialsDensity.end())
+  {
     ite--;
     G4Exception("DicomFileMgr::GetMaterialIndexByDensity", "DFM003", FatalException,
                 ("Density too big, change input file " + std::to_string(density) + " > "
@@ -294,10 +320,12 @@ size_t DicomFileMgr::GetMaterialIndexByDensity(G4double density)
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void DicomFileMgr::ProcessFiles()
 {
-  if (theCTFiles.size() == 0) {
+  if (theCTFiles.size() == 0)
+  {
     G4Exception("CheckCTSlices", "DCM004", JustWarning, "No :FILE of type CT in input file");
   }
-  else {
+  else
+  {
     CheckCTSlices();
 
     BuildCTMaterials();
@@ -306,7 +334,8 @@ void DicomFileMgr::ProcessFiles()
   }
 
   G4cout << " PROCESSING PET FILES " << thePETFiles.size() << G4endl;  // GDEB
-  if (thePETFiles.size() != 0) {
+  if (thePETFiles.size() != 0)
+  {
     CheckPETSlices();
 
     BuildPETActivities();
@@ -325,8 +354,10 @@ void DicomFileMgr::CheckCTSlices()
 
   G4bool uniformSliceThickness = true;
 
-  if (nSlices > 1) {
-    if (nSlices == 2) {
+  if (nSlices > 1)
+  {
+    if (nSlices == 2)
+    {
       mdct::const_iterator ite = theCTFiles.begin();
       DicomFileCT* one = (*ite).second;
       ite++;
@@ -334,24 +365,28 @@ void DicomFileMgr::CheckCTSlices()
 
       G4double real_distance = (two->GetLocation() - one->GetLocation()) / 2.;
 
-      if (one->GetMaxZ() != two->GetMinZ()) {
+      if (one->GetMaxZ() != two->GetMinZ())
+      {
         one->SetMaxZ(one->GetLocation() + real_distance);
         two->SetMinZ(two->GetLocation() - real_distance);
         // one->SetMinZ(one->GetLocation()-real_distance);
         // two->SetMaxZ(two->GetLocation()+real_distance);
-        if (uniformSliceThickness) {
+        if (uniformSliceThickness)
+        {
           one->SetMinZ(one->GetLocation() - real_distance);
           two->SetMaxZ(two->GetLocation() + real_distance);
         }
       }
     }
-    else {
+    else
+    {
       mdct::iterator ite0 = theCTFiles.begin();
       mdct::iterator ite1 = ite0;
       ite1++;
       mdct::iterator ite2 = ite1;
       ite2++;
-      for (; ite2 != theCTFiles.end(); ++ite0, ++ite1, ++ite2) {
+      for (; ite2 != theCTFiles.end(); ++ite0, ++ite1, ++ite2)
+      {
         DicomFileCT* prev = (DicomFileCT*)((*ite0).second);
         DicomFileCT* slice = (DicomFileCT*)((*ite1).second);
         DicomFileCT* next = (DicomFileCT*)((*ite2).second);
@@ -360,7 +395,8 @@ void DicomFileMgr::CheckCTSlices()
         G4double real_distance = real_up_distance + real_down_distance;
         G4double stated_distance = slice->GetMaxZ() - slice->GetMinZ();
 
-        if (std::fabs(real_distance - stated_distance) > 1.E-9) {
+        if (std::fabs(real_distance - stated_distance) > 1.E-9)
+        {
           unsigned int sliceNum = std::distance(theCTFiles.begin(), ite1);
           G4cerr << "\tDicomFileMgr::CheckCTSlices - Slice Distance Error in slice [" << sliceNum
                  << "]: Distance between this slice and slices up and down = " << real_distance
@@ -374,19 +410,23 @@ void DicomFileMgr::CheckCTSlices()
           slice->SetMinZ(slice->GetLocation() - real_down_distance);
           slice->SetMaxZ(slice->GetLocation() + real_up_distance);
 
-          if (ite0 == theCTFiles.begin()) {
+          if (ite0 == theCTFiles.begin())
+          {
             prev->SetMaxZ(slice->GetMinZ());
             // Using below would make all slice same thickness
             // prev->SetMinZ(prev->GetLocation()-real_min_distance);
-            if (uniformSliceThickness) {
+            if (uniformSliceThickness)
+            {
               prev->SetMinZ(prev->GetLocation() - real_down_distance);
             }
           }
-          if (static_cast<unsigned int>(std::distance(theCTFiles.begin(), ite2) + 1) == nSlices) {
+          if (static_cast<unsigned int>(std::distance(theCTFiles.begin(), ite2) + 1) == nSlices)
+          {
             next->SetMinZ(slice->GetMaxZ());
             // Using below would make all slice same thickness
             // next->SetMaxZ(next->GetLocation()+real_max_distance);
-            if (uniformSliceThickness) {
+            if (uniformSliceThickness)
+            {
               next->SetMaxZ(next->GetLocation() + real_up_distance);
             }
           }
@@ -404,8 +444,10 @@ void DicomFileMgr::CheckPETSlices()
 
   G4bool uniformSliceThickness = true;
 
-  if (nSlices > 1) {
-    if (nSlices == 2) {
+  if (nSlices > 1)
+  {
+    if (nSlices == 2)
+    {
       mdpet::const_iterator ite = thePETFiles.begin();
       DicomFilePET* one = (*ite).second;
       ite++;
@@ -413,24 +455,28 @@ void DicomFileMgr::CheckPETSlices()
 
       G4double real_distance = (two->GetLocation() - one->GetLocation()) / 2.;
 
-      if (one->GetMaxZ() != two->GetMinZ()) {
+      if (one->GetMaxZ() != two->GetMinZ())
+      {
         one->SetMaxZ(one->GetLocation() + real_distance);
         two->SetMinZ(two->GetLocation() - real_distance);
         // one->SetMinZ(one->GetLocation()-real_distance);
         // two->SetMaxZ(two->GetLocation()+real_distance);
-        if (uniformSliceThickness) {
+        if (uniformSliceThickness)
+        {
           one->SetMinZ(one->GetLocation() - real_distance);
           two->SetMaxZ(two->GetLocation() + real_distance);
         }
       }
     }
-    else {
+    else
+    {
       mdpet::iterator ite0 = thePETFiles.begin();
       mdpet::iterator ite1 = ite0;
       ite1++;
       mdpet::iterator ite2 = ite1;
       ite2++;
-      for (; ite2 != thePETFiles.end(); ++ite0, ++ite1, ++ite2) {
+      for (; ite2 != thePETFiles.end(); ++ite0, ++ite1, ++ite2)
+      {
         DicomFilePET* prev = (DicomFilePET*)((*ite0).second);
         DicomFilePET* slice = (DicomFilePET*)((*ite1).second);
         DicomFilePET* next = (DicomFilePET*)((*ite2).second);
@@ -439,7 +485,8 @@ void DicomFileMgr::CheckPETSlices()
         G4double real_distance = real_up_distance + real_down_distance;
         G4double stated_distance = slice->GetMaxZ() - slice->GetMinZ();
 
-        if (std::fabs(real_distance - stated_distance) > 1.E-9) {
+        if (std::fabs(real_distance - stated_distance) > 1.E-9)
+        {
           unsigned int sliceNum = std::distance(thePETFiles.begin(), ite1);
           G4cerr << "\tDicomFileMgr::CheckPETSlices - Slice Distance Error in slice [" << sliceNum
                  << "]: Distance between this slice and slices up and down = " << real_distance
@@ -453,19 +500,23 @@ void DicomFileMgr::CheckPETSlices()
           slice->SetMinZ(slice->GetLocation() - real_down_distance);
           slice->SetMaxZ(slice->GetLocation() + real_up_distance);
 
-          if (ite0 == thePETFiles.begin()) {
+          if (ite0 == thePETFiles.begin())
+          {
             prev->SetMaxZ(slice->GetMinZ());
             // Using below would make all slice same thickness
             // prev->SetMinZ(prev->GetLocation()-real_min_distance);
-            if (uniformSliceThickness) {
+            if (uniformSliceThickness)
+            {
               prev->SetMinZ(prev->GetLocation() - real_down_distance);
             }
           }
-          if (static_cast<unsigned int>(std::distance(thePETFiles.begin(), ite2) + 1) == nSlices) {
+          if (static_cast<unsigned int>(std::distance(thePETFiles.begin(), ite2) + 1) == nSlices)
+          {
             next->SetMinZ(slice->GetMaxZ());
             // Using below would make all slice same thickness
             // next->SetMaxZ(next->GetLocation()+real_max_distance);
-            if (uniformSliceThickness) {
+            if (uniformSliceThickness)
+            {
               next->SetMaxZ(next->GetLocation() + real_up_distance);
             }
           }
@@ -480,7 +531,8 @@ void DicomFileMgr::BuildCTMaterials()
 {
   G4cout << " DicomFileMgr::Building Materials " << theCTFiles.size() << G4endl;  // GDEB
   mdct::const_iterator ite = theCTFiles.begin();
-  for (; ite != theCTFiles.end(); ite++) {
+  for (; ite != theCTFiles.end(); ite++)
+  {
     (*ite).second->BuildMaterials();
   }
 }
@@ -490,7 +542,8 @@ void DicomFileMgr::BuildPETActivities()
 {
   G4cout << " DicomFileMgr::Building PETData " << thePETFiles.size() << G4endl;  // GDEB
   mdpet::const_iterator ite = thePETFiles.begin();
-  for (; ite != thePETFiles.end(); ite++) {
+  for (; ite != thePETFiles.end(); ite++)
+  {
     (*ite).second->BuildActivities();
   }
 }
@@ -502,7 +555,8 @@ void DicomFileMgr::MergeCTFiles()
   mdct::const_iterator ite = theCTFiles.begin();
   theCTFileAll = new DicomFileCT(*((*ite).second));
   ite++;
-  for (; ite != theCTFiles.end(); ite++) {
+  for (; ite != theCTFiles.end(); ite++)
+  {
     (*theCTFileAll) += *((*ite).second);
   }
 }
@@ -514,7 +568,8 @@ void DicomFileMgr::MergePETFiles()
   mdpet::const_iterator ite = thePETFiles.begin();
   thePETFileAll = new DicomFilePET(*((*ite).second));
   ite++;
-  for (; ite != thePETFiles.end(); ite++) {
+  for (; ite != thePETFiles.end(); ite++)
+  {
     (*thePETFileAll) += *((*ite).second);
   }
 }
@@ -523,57 +578,70 @@ void DicomFileMgr::MergePETFiles()
 void DicomFileMgr::DumpToTextFile()
 {
   G4cout << " DicomFileMgr::Dumping To Text File " << G4endl;  // GDEB
-  if (theCTFiles.size() != 0) {
+  if (theCTFiles.size() != 0)
+  {
     std::ofstream fout(theFileOutName);
 
-    if (!bMaterialsDensity) {
+    if (!bMaterialsDensity)
+    {
       fout << theMaterials.size() << std::endl;
       std::map<G4double, G4String>::const_iterator ite;
       G4int ii = 0;
-      for (ite = theMaterials.begin(); ite != theMaterials.end(); ite++, ii++) {
+      for (ite = theMaterials.begin(); ite != theMaterials.end(); ite++, ii++)
+      {
         fout << ii << " \"" << (*ite).second << "\"" << std::endl;
       }
     }
-    else {
+    else
+    {
       fout << theMaterialsDensity.size() << std::endl;
       std::map<G4double, G4String>::const_iterator ite;
       G4int ii = 0;
-      for (ite = theMaterialsDensity.begin(); ite != theMaterialsDensity.end(); ite++, ii++) {
+      for (ite = theMaterialsDensity.begin(); ite != theMaterialsDensity.end(); ite++, ii++)
+      {
         fout << ii << " \"" << (*ite).second << "\"" << std::endl;
       }
     }
 
     theCTFileAll->DumpHeaderToTextFile(fout);
-    for (mdct::const_iterator itect = theCTFiles.begin(); itect != theCTFiles.end(); itect++) {
+    for (mdct::const_iterator itect = theCTFiles.begin(); itect != theCTFiles.end(); itect++)
+    {
       (*itect).second->DumpMateIDsToTextFile(fout);
     }
-    for (mdct::const_iterator itect = theCTFiles.begin(); itect != theCTFiles.end(); itect++) {
+    for (mdct::const_iterator itect = theCTFiles.begin(); itect != theCTFiles.end(); itect++)
+    {
       (*itect).second->DumpDensitiesToTextFile(fout);
     }
-    for (mdct::const_iterator itect = theCTFiles.begin(); itect != theCTFiles.end(); itect++) {
+    for (mdct::const_iterator itect = theCTFiles.begin(); itect != theCTFiles.end(); itect++)
+    {
       (*itect).second->BuildStructureIDs();
       (*itect).second->DumpStructureIDsToTextFile(fout);
     }
 
     std::vector<DicomFileStructure*> dfs = GetStructFiles();
-    for (size_t i1 = 0; i1 < dfs.size(); i1++) {
+    for (size_t i1 = 0; i1 < dfs.size(); i1++)
+    {
       std::vector<DicomROI*> rois = dfs[i1]->GetROIs();
-      for (size_t i2 = 0; i2 < rois.size(); i2++) {
+      for (size_t i2 = 0; i2 < rois.size(); i2++)
+      {
         fout << rois[i2]->GetNumber() + 1 << " \"" << rois[i2]->GetName() << "\"" << G4endl;
       }
     }
   }
 
-  if (thePETFiles.size() != 0) {
+  if (thePETFiles.size() != 0)
+  {
     std::ofstream fout(theFileOutName);
 
     thePETFileAll->DumpHeaderToTextFile(fout);
-    for (mdpet::const_iterator itect = thePETFiles.begin(); itect != thePETFiles.end(); itect++) {
+    for (mdpet::const_iterator itect = thePETFiles.begin(); itect != thePETFiles.end(); itect++)
+    {
       (*itect).second->DumpActivitiesToTextFile(fout);
     }
   }
 
-  for (size_t i1 = 0; i1 < thePlanFiles.size(); i1++) {
+  for (size_t i1 = 0; i1 < thePlanFiles.size(); i1++)
+  {
     thePlanFiles[i1]->DumpToFile();
   }
 }

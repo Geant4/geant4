@@ -189,7 +189,11 @@ G4DynamicParticle* G4ElectroVDNuclearModel::CalculateEMVertex(const G4HadProject
   // No gamma produced, return null ptr
   if (sigNu * G4UniformRand() > sigK * rndFraction) return 0;
 
-  // Scatter the lepton
+  // Scatter the electron.
+  // Note that the electron is treated as if it were flying along the z-axis :
+  // the method G4HadronicProcess::FillResult takes care of rotating the
+  // final-state secondaries to take into account the original direction
+  // of the electron.
   G4double mProj = aTrack.GetDefinition()->GetPDGMass();
   G4double mProj2 = mProj * mProj;
   G4double iniE = leptonKE + mProj;  // Total energy of incident lepton
@@ -201,17 +205,12 @@ G4DynamicParticle* G4ElectroVDNuclearModel::CalculateEMVertex(const G4HadProject
   if (cost > 1.) cost = 1.;
   if (cost < -1.) cost = -1.;
   G4double sint = std::sqrt(1. - cost * cost);
-
-  G4ThreeVector dir = aTrack.Get4Momentum().vect().unit();
-  G4ThreeVector ortx = dir.orthogonal().unit();  // Ortho-normal to scattering plane
-  G4ThreeVector orty = dir.cross(ortx);  // Third unit vector
   G4double phi = twopi * G4UniformRand();
-  G4double sinx = sint * std::sin(phi);
-  G4double siny = sint * std::cos(phi);
-  G4ThreeVector findir = cost * dir + sinx * ortx + siny * orty;
+  G4ThreeVector findir(sint * std::cos(phi), sint * std::sin(phi), cost);
   theParticleChange.SetMomentumChange(findir);  // change lepton direction
 
   // Create a gamma with momentum equal to momentum transfer
+  G4ThreeVector dir = aTrack.Get4Momentum().vect().unit();
   G4ThreeVector photonMomentum = iniP * dir - finP * findir;
   G4DynamicParticle* gamma = new G4DynamicParticle(G4Gamma::Gamma(), photonEnergy, photonMomentum);
   return gamma;
@@ -220,10 +219,10 @@ G4DynamicParticle* G4ElectroVDNuclearModel::CalculateEMVertex(const G4HadProject
 void G4ElectroVDNuclearModel::CalculateHadronicVertex(G4DynamicParticle* incident,
                                                       G4Nucleus& target)
 {
-  G4HadFinalState* hfs = 0;
+  G4HadFinalState* hfs = nullptr;
   G4double gammaE = incident->GetTotalEnergy();
 
-  if (gammaE < 10 * GeV)
+  if (gammaE < 10.0 * GeV)
   {
     G4HadProjectile projectile(*incident);
     hfs = bert->ApplyYourself(projectile, target);
@@ -240,14 +239,27 @@ void G4ElectroVDNuclearModel::CalculateHadronicVertex(G4DynamicParticle* inciden
     hfs = ftfp->ApplyYourself(projectile, target);
   }
 
-  delete incident;
-
-  // Assign the creator model ID to the secondaries
-  for (size_t i = 0; i < hfs->GetNumberOfSecondaries(); ++i)
+  if (hfs != nullptr)
   {
-    hfs->GetSecondary(i)->SetCreatorModelID(secID);
+    const G4ThreeVector& dir = incident->GetMomentumDirection();
+    for (size_t i = 0; i < hfs->GetNumberOfSecondaries(); ++i)
+    {
+      // Rotate direction of the final-state secondaries : the real-gamma/pi0
+      // that undergoes the inelastic nuclear interaction was assumed to be
+      // along the z-axis by the BERT/FTFP ApplyYourself, but this cannot be
+      // because the electron (that emitted the virtual gamma from which the
+      // real-gamma/pi0 derives from) was already assumed to be along the
+      // z-axis by the method G4ElectroVDNuclearModel::ApplyYourself.
+      G4DynamicParticle* secondaryDynamicParticle = hfs->GetSecondary(i)->GetParticle();
+      G4ThreeVector newDir = secondaryDynamicParticle->GetMomentumDirection();
+      newDir.rotateUz(dir);
+      secondaryDynamicParticle->SetMomentumDirection(newDir);
+      // Assign the creator model ID to the secondaries
+      hfs->GetSecondary(i)->SetCreatorModelID(secID);
+    }
+    // Copy secondaries from sub-model to model
+    theParticleChange.AddSecondaries(hfs);
   }
 
-  // Copy secondaries from sub-model to model
-  theParticleChange.AddSecondaries(hfs);
+  delete incident;
 }

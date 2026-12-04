@@ -32,6 +32,7 @@
 
 #include "G4DisplacedSolid.hh"
 
+#include "G4AutoLock.hh"
 #include "G4Polyhedron.hh"
 #include "G4VGraphicsScene.hh"
 #include "G4VPVParameterisation.hh"
@@ -544,10 +545,12 @@ G4Polyhedron* G4DisplacedSolid::CreatePolyhedron() const
 
 G4Polyhedron* G4DisplacedSolid::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if (fpPolyhedron == nullptr || fRebuildPolyhedron
       || fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
            != fpPolyhedron->GetNumberOfRotationSteps())
   {
+    delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
   }

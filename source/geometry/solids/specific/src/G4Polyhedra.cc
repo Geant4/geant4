@@ -273,6 +273,7 @@ void G4Polyhedra::Create(G4double phiStart, G4double phiTotal, G4int theNumSide,
   //
   G4PolyhedraSideRZ *corner = corners, *prev = corners + numCorner - 1, *nextNext;
   G4VCSGface** face = faces;
+  const G4bool profileIsConvex = rz->IsConvex();
   do  // Loop checking, 13.08.2015, G.Cosmo
   {
     next = corner + 1;
@@ -291,8 +292,16 @@ void G4Polyhedra::Create(G4double phiStart, G4double phiTotal, G4int theNumSide,
       continue;
     }
 
+    // As for G4Polycone, outward-facing segments support the whole solid
+    // when their line does not split the RZ profile. Inward-facing segments
+    // cannot support all azimuthal panels. Require panels narrower than pi.
+    //
+    const G4bool allBehind =
+      corner->z <= next->z && (endPhi - startPhi) / numSide < pi
+      && (profileIsConvex
+          || !rz->BisectedBy(corner->r, corner->z, next->r, next->z, kCarTolerance));
     *face++ = new G4PolyhedraSide(prev, corner, next, nextNext, numSide, startPhi,
-                                  endPhi - startPhi, phiIsOpen);
+                                  endPhi - startPhi, phiIsOpen, allBehind);
   } while (prev = corner, corner = next, corner > corners);
 
   if (phiIsOpen)
@@ -313,6 +322,9 @@ void G4Polyhedra::Create(G4double phiStart, G4double phiTotal, G4int theNumSide,
   // Make enclosingCylinder
   //
   enclosingCylinder = new G4EnclosingCylinder(rz, phiIsOpen, phiStart, phiTotal);
+
+  BuildZSectionIndex();
+  BuildRZIndex(profileIsConvex);
 }
 
 // Fake default constructor - sets only member data and allocates memory
@@ -374,7 +386,13 @@ void G4Polyhedra::CopyStuff(const G4Polyhedra& source)
   startPhi = source.startPhi;
   endPhi = source.endPhi;
   phiIsOpen = source.phiIsOpen;
+  fSinStartPhi = source.fSinStartPhi;
+  fCosStartPhi = source.fCosStartPhi;
+  fSinEndPhi = source.fSinEndPhi;
+  fCosEndPhi = source.fCosEndPhi;
+  fZPlanesMonotonic = source.fZPlanesMonotonic;
   numCorner = source.numCorner;
+  fRZConvex = source.fRZConvex;
   genericPgon = source.genericPgon;
 
   //
@@ -413,6 +431,13 @@ void G4Polyhedra::CopyStuff(const G4Polyhedra& source)
   fRebuildPolyhedron = false;
   delete fpPolyhedron;
   fpPolyhedron = nullptr;
+
+  fRZSection = source.fRZSection;
+  fRZVoxel = CopyZCandidateData(source.fRZVoxel);
+  fRZMidCos = source.fRZMidCos;
+  fRZMidSin = source.fRZMidSin;
+  fRZDeltaPhi = source.fRZDeltaPhi;
+  fRZCosHalfPhi = source.fRZCosHalfPhi;
 }
 
 // Reset
@@ -442,6 +467,10 @@ G4bool G4Polyhedra::Reset()
   corners = nullptr;
   fElements = nullptr;
   enclosingCylinder = nullptr;
+  fRZSection.clear();
+  fRZVoxel.reset();
+  fRZMidCos.clear();
+  fRZMidSin.clear();
 
   //
   // Rebuild polyhedra
@@ -456,11 +485,413 @@ G4bool G4Polyhedra::Reset()
   return false;
 }
 
+// BuildRZIndex
+//
+void G4Polyhedra::BuildRZIndex(G4bool profileIsConvex)
+{
+  fRZSection.clear();
+  fRZVoxel.reset();
+  fRZMidCos.clear();
+  fRZMidSin.clear();
+  fRZConvex = false;
+  fZPlanesMonotonic = false;
+  fSinStartPhi = std::sin(startPhi);
+  fCosStartPhi = std::cos(startPhi);
+  fSinEndPhi = phiIsOpen ? std::sin(endPhi) : 0.;
+  fCosEndPhi = phiIsOpen ? std::cos(endPhi) : 1.;
+  fRZDeltaPhi = (phiIsOpen ? endPhi - startPhi : twopi) / numSide;
+  fRZCosHalfPhi = std::cos(0.5 * fRZDeltaPhi);
+
+  fZPlanesMonotonic = original_parameters != nullptr && original_parameters->Num_z_planes >= 2;
+  if (fZPlanesMonotonic)
+  {
+    const auto* z = original_parameters->Z_values;
+    for (G4int i = 1; i < original_parameters->Num_z_planes; ++i)
+    {
+      if (z[i] <= z[i - 1])
+      {
+        fZPlanesMonotonic = false;
+        break;
+      }
+    }
+  }
+
+  if (numCorner < 3 || numSide <= 0 || fRZCosHalfPhi <= 0.)
+  {
+    return;
+  }
+
+  // Small solids are faster without an allocated candidate table.
+  fRZVoxel = MakeZCandidateData(numFace);
+
+  // Cache panel bisectors used to project XY points onto the RZ profile.
+  fRZMidCos.reserve(numSide);
+  fRZMidSin.reserve(numSide);
+  for (G4int i = 0; i < numSide; ++i)
+  {
+    const G4double mid = startPhi + (i + 0.5) * fRZDeltaPhi;
+    fRZMidCos.push_back(std::cos(mid));
+    fRZMidSin.push_back(std::sin(mid));
+  }
+
+  fRZSection.reserve(numCorner);
+  for (G4int i = 0; i < numCorner; ++i)
+  {
+    const auto& a = corners[i];
+    const auto& b = corners[(i + 1) % numCorner];
+    if (!HasRZEdge(a, b))
+    {
+      continue;
+    }
+    RZSection sec;
+    if (!InitRZSection(sec, a, b))
+    {
+      continue;
+    }
+    AddRZSectionCandidate(sec, fRZSection, fRZVoxel.get());
+  }
+
+  fRZConvex = (numSide >= 3) && !phiIsOpen && !fRZSection.empty();
+  for (const auto& sec : fRZSection)
+  {
+    G4bool hasPositive = false;
+    G4bool hasNegative = false;
+    for (G4int j = 0; !profileIsConvex && j < numCorner; ++j)
+    {
+      const auto& c = corners[j];
+      const G4double side = (c.r - sec.r0) * sec.rNorm + (c.z - sec.z0) * sec.zNorm;
+      if (side > kCarTolerance)
+      {
+        hasPositive = true;
+      }
+      else if (side < -kCarTolerance)
+      {
+        hasNegative = true;
+      }
+      if (hasPositive && hasNegative)
+      {
+        fRZConvex = false;
+        break;
+      }
+    }
+    if (!fRZConvex)
+    {
+      break;
+    }
+  }
+
+  BuildRZVoxel(fRZSection, fRZVoxel);
+}
+
+// InsideRZ
+//
+EInside G4Polyhedra::InsideRZOnly(const G4ThreeVector& p) const
+{
+  // Classify the finite profile, including its vertices and end-plane
+  // extensions. A nearest supporting-line sign is not a polygon test:
+  // it can report inside when no Z candidate contributes, or beyond an
+  // endpoint of a horizontal section.
+  //
+  return InsideRZSections(ProjectToRZRadius(p), p.z(), fRZSection, fRZVoxel);
+}
+
+// SurfaceNormalRZ
+//
+G4ThreeVector G4Polyhedra::SurfaceNormalRZ(const G4ThreeVector& p) const
+{
+  G4double cosMid = 1., sinMid = 0.;
+  const G4double rzRadius = ProjectToRZRadius(p, &cosMid, &sinMid);
+  const G4double z = p.z();
+  G4double best = kInfinity;
+  const RZSection* bestSection = nullptr;
+
+  // Find the closest profile edge, restricting the scan by its Z extent.
+  auto check = [&](G4int i) {
+    const auto& sec = fRZSection[i];
+    G4double dzBound = 0.;
+    if (z < sec.zMin)
+    {
+      dzBound = sec.zMin - z;
+    }
+    else if (z > sec.zMax)
+    {
+      dzBound = z - sec.zMax;
+    }
+    if (dzBound * dzBound > best + kCarTolerance)
+    {
+      return;
+    }
+    const G4double dr = rzRadius - sec.r0;
+    const G4double dz = z - sec.z0;
+    const G4double q = std::max(0., std::min(sec.length, dr * sec.rS + dz * sec.zS));
+    const G4double rr = dr - q * sec.rS;
+    const G4double zz = dz - q * sec.zS;
+    const G4double dist2 = rr * rr + zz * zz;
+    if (dist2 < best)
+    {
+      best = dist2;
+      bestSection = &sec;
+    }
+  };
+  if (fRZVoxel == nullptr || fRZVoxel->candidate.empty())
+  {
+    for (G4int i = 0; i < G4int(fRZSection.size()); ++i)
+    {
+      check(i);
+    }
+  }
+  else
+  {
+    for (auto i : fRZVoxel->global)
+    {
+      check(i);
+    }
+    for (auto i : FindZCandidates(fRZVoxel->boundary, fRZVoxel->candidate, z))
+    {
+      check(i);
+    }
+    if (bestSection == nullptr)
+    {
+      for (G4int i = 0; i < G4int(fRZSection.size()); ++i)
+      {
+        check(i);
+      }
+    }
+  }
+  if (bestSection == nullptr)
+  {
+    return G4VCSGfaceted::SurfaceNormal(p);
+  }
+  // The RZ profile is built from corner (vertex) radii, so the flat
+  // facet is less steep than the profile edge by cos(halfPhi): the
+  // foreshortening applies to the z component, not to the radial one
+  const G4double nmag =
+    std::sqrt(sqr(bestSection->rNorm) + sqr(bestSection->zNorm * fRZCosHalfPhi));
+  if (nmag <= 0.)
+  {
+    return G4VCSGfaceted::SurfaceNormal(p);
+  }
+  G4ThreeVector phiNormal;
+  const G4double phiDistance = DistanceToPhiBoundary(p, &phiNormal);
+  if (phiDistance * phiDistance < best)
+  {
+    return phiNormal;
+  }
+  return {bestSection->rNorm * cosMid / nmag, bestSection->rNorm * sinMid / nmag,
+          bestSection->zNorm * fRZCosHalfPhi / nmag};
+}
+
 // Inside
 //
 // This is an override of G4VCSGfaceted::Inside, created in order
 // to speed things up by first checking with G4EnclosingCylinder.
 //
+G4double G4Polyhedra::PhiFacePlaneDistance(G4int faceIndex, const G4ThreeVector& p) const
+{
+  if (!phiIsOpen || faceIndex < numFace - 2) return 0.;
+  return faceIndex == numFace - 2 ? std::fabs(p.y() * fCosStartPhi - p.x() * fSinStartPhi)
+                                  : std::fabs(p.x() * fSinEndPhi - p.y() * fCosEndPhi);
+}
+
+EInside G4Polyhedra::InsideFacetedIndexed(const G4ThreeVector& p) const
+{
+  const G4bool indexed = HasZSectionIndex();
+  if (!indexed && numSide != 1)
+  {
+    return G4VCSGfaceted::Inside(p);
+  }
+  const G4double roundoff =
+    indexed
+      ? 0.
+      : kCarTolerance
+          + 8. * DBL_EPSILON * std::max({std::fabs(p.x()), std::fabs(p.y()), std::fabs(p.z())});
+
+  const G4double tolerance = 0.5 * kCarTolerance;
+  G4double best = kInfinity;
+  EInside answer = kOutside;
+  auto check = [&](G4int i) {
+    if (PhiFacePlaneDistance(i, p) > best + roundoff)
+    {
+      return false;
+    }
+    G4double distance;
+    const EInside result = faces[i]->Inside(p, tolerance, &distance);
+    if (result == kSurface)
+    {
+      answer = kSurface;
+      return true;
+    }
+    if (distance < best)
+    {
+      best = distance;
+      answer = result;
+    }
+    return false;
+  };
+
+  if (!indexed)
+  {
+    for (G4int i = 0; i < numFace; ++i)
+    {
+      if (check(i))
+      {
+        return answer;
+      }
+    }
+    return answer;
+  }
+  const auto& candidates = GetZCandidates(p.z());
+  if (candidates.empty())
+  {
+    return G4VCSGfaceted::Inside(p);
+  }
+
+  // Establish a tight exact bound from the nearby side faces before the
+  // comparatively expensive finite phi-face classification.
+  for (auto i : candidates)
+  {
+    if (check(i))
+    {
+      return answer;
+    }
+  }
+  for (auto i : fZGlobalCandidate)
+  {
+    if (check(i))
+    {
+      return answer;
+    }
+  }
+  return answer;
+}
+
+G4ThreeVector G4Polyhedra::SurfaceNormalFacetedIndexed(const G4ThreeVector& p) const
+{
+  const G4bool indexed = HasZSectionIndex();
+  // Preserve finite-face comparisons at near-ties in the short scan.
+  const G4double tolerance =
+    indexed
+      ? 0.
+      : kCarTolerance
+          + 8. * DBL_EPSILON * std::max({std::fabs(p.x()), std::fabs(p.y()), std::fabs(p.z())});
+  G4double best = kInfinity;
+  G4ThreeVector answer;
+  auto check = [&](G4int i) {
+    if (PhiFacePlaneDistance(i, p) > best + tolerance)
+    {
+      return;
+    }
+    G4double distance;
+    const G4ThreeVector normal = faces[i]->Normal(p, &distance);
+    if (distance < best)
+    {
+      best = distance;
+      answer = normal;
+    }
+  };
+  if (!indexed)
+  {
+    for (G4int i = 0; i < numFace; ++i)
+    {
+      check(i);
+    }
+    return answer;
+  }
+  const auto& candidates = GetZCandidates(p.z());
+  if (candidates.empty())
+  {
+    return G4VCSGfaceted::SurfaceNormal(p);
+  }
+  for (auto i : candidates)
+  {
+    check(i);
+  }
+  for (auto i : fZGlobalCandidate)
+  {
+    check(i);
+  }
+  return answer;
+}
+
+G4double G4Polyhedra::DistanceToFacetedIndexed(const G4ThreeVector& p, G4bool outgoing) const
+{
+  if (numSide != 1 && !outgoing) return DistanceTo(p, false);
+  if (!HasZSectionIndex())
+  {
+    if (numSide != 1)
+    {
+      return DistanceTo(p, outgoing);
+    }
+    G4double best = kInfinity;
+    const G4double roundoff =
+      kCarTolerance
+      + 8. * DBL_EPSILON * std::max({std::fabs(p.x()), std::fabs(p.y()), std::fabs(p.z())});
+    for (G4int i = 0; i < numFace; ++i)
+    {
+      if (PhiFacePlaneDistance(i, p) > best + roundoff)
+      {
+        continue;
+      }
+      best = std::min(best, faces[i]->Distance(p, outgoing));
+    }
+    return best < 0.5 * kCarTolerance ? 0. : best;
+  }
+  // For incoming safety the phi faces often establish the strongest bound;
+  // the base traversal deliberately visits them first.
+  if (!outgoing)
+  {
+    return DistanceTo(p, false);
+  }
+  G4double best = kInfinity;
+  const G4double tolerance = 0.5 * kCarTolerance;
+  G4StackVisited visited(numFace);
+  auto check = [&](G4int i) {
+    if (visited.TestAndSet(i) || !FaceCanImprovePoint(i, p.z(), best, tolerance)
+        || PhiFacePlaneDistance(i, p) > best)
+    {
+      return;
+    }
+    const G4double distance = faces[i]->Distance(p, outgoing);
+    if (distance < best)
+    {
+      best = distance;
+    }
+  };
+
+  for (auto i : GetZCandidates(p.z()))
+  {
+    check(i);
+  }
+  if (best > 0.)
+  {
+    for (auto i : fZGlobalCandidate)
+    {
+      check(i);
+    }
+  }
+  VisitZSlabsBySafety(fZSlabBoundary, p.z(), best, tolerance, [&](std::size_t slab) {
+    for (auto i : fZSlabCandidate[slab])
+    {
+      check(i);
+    }
+    return best <= 0.;
+  });
+  return best < tolerance ? 0. : best;
+}
+
+G4double G4Polyhedra::DistanceToOpenRZ(const G4ThreeVector& p, G4bool outgoing) const
+{
+  G4double best = DistanceToRZ(p, outgoing);
+  for (G4int i = numFace - 2; i < numFace; ++i)
+  {
+    if (PhiFacePlaneDistance(i, p) <= best)
+    {
+      best = std::min(best, faces[i]->Distance(p, outgoing));
+    }
+  }
+  return best < 0.5 * kCarTolerance ? 0. : best;
+}
+
 EInside G4Polyhedra::Inside(const G4ThreeVector& p) const
 {
   //
@@ -474,7 +905,23 @@ EInside G4Polyhedra::Inside(const G4ThreeVector& p) const
   //
   // Long answer
   //
-  return G4VCSGfaceted::Inside(p);
+  if (!HasRZQueryFastPath())
+  {
+    if (numSide >= 3 && phiIsOpen && PhiState(p) == kInside)
+    {
+      return fRZConvex ? InsideRZOnly(p)
+                       : InsideRZSections(ProjectToRZRadius(p), p.z(), fRZSection, fRZVoxel);
+    }
+    return InsideFacetedIndexed(p);
+  }
+  if (fRZConvex || (!phiIsOpen && fZPlanesMonotonic)) return InsideRZ(p);
+  const EInside rz = InsideRZSections(ProjectToRZRadius(p), p.z(), fRZSection, fRZVoxel);
+  return CombineInside(rz, PhiState(p));
+}
+
+G4ThreeVector G4Polyhedra::SurfaceNormal(const G4ThreeVector& p) const
+{
+  return HasRZQueryFastPath() ? SurfaceNormalRZ(p) : SurfaceNormalFacetedIndexed(p);
 }
 
 // DistanceToIn
@@ -502,7 +949,60 @@ G4double G4Polyhedra::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& 
 //
 G4double G4Polyhedra::DistanceToIn(const G4ThreeVector& p) const
 {
-  return G4VCSGfaceted::DistanceToIn(p);
+  if (!HasRZQueryFastPath())
+  {
+    if (numSide >= 3 && phiIsOpen && PhiState(p) == kInside)
+    {
+      return DistanceToOpenRZ(p, false);
+    }
+    return DistanceToFacetedIndexed(p, false);
+  }
+  if (!phiIsOpen)
+  {
+    return DistanceToRZ(p, false);
+  }
+  const EInside phi = PhiState(p);
+  if (phi != kOutside)
+  {
+    return DistanceToRZ(p, false);
+  }
+  const G4double phiSafety = DistanceToPhiBoundary(p);
+  const EInside rz = fRZConvex
+                       ? InsideRZOnly(p)
+                       : InsideRZSections(ProjectToRZRadius(p), p.z(), fRZSection, fRZVoxel);
+  if (rz != kOutside)
+  {
+    return phiSafety;
+  }
+  return std::max(DistanceToRZ(p, false), phiSafety);
+}
+
+// DistanceToOut
+//
+G4double G4Polyhedra::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
+                                    const G4bool calcNorm, G4bool* validNorm,
+                                    G4ThreeVector* n) const
+{
+  return G4VCSGfaceted::DistanceToOut(p, v, calcNorm, validNorm, n);
+}
+
+// DistanceToOut
+//
+G4double G4Polyhedra::DistanceToOut(const G4ThreeVector& p) const
+{
+  if (!HasRZQueryFastPath())
+  {
+    if (numSide >= 3 && phiIsOpen && PhiState(p) == kInside)
+    {
+      return DistanceToOpenRZ(p, true);
+    }
+    return DistanceToFacetedIndexed(p, true);
+  }
+  if (!phiIsOpen)
+  {
+    return DistanceToRZ(p, true);
+  }
+  return std::min(DistanceToRZ(p, true), DistanceToPhiBoundary(p));
 }
 
 // Get bounding box
@@ -812,10 +1312,8 @@ std::ostream& G4Polyhedra::StreamInfo(std::ostream& os) const
   return os;
 }
 
-//////////////////////////////////////////////////////////////////////////
-//
 // Return volume
-
+//
 G4double G4Polyhedra::GetCubicVolume()
 {
   if (fCubicVolume == 0)
@@ -837,10 +1335,8 @@ G4double G4Polyhedra::GetCubicVolume()
   return fCubicVolume;
 }
 
-//////////////////////////////////////////////////////////////////////////
-//
 // Return surface area
-
+//
 G4double G4Polyhedra::GetSurfaceArea()
 {
   if (fSurfaceArea == 0)
@@ -879,11 +1375,9 @@ G4double G4Polyhedra::GetSurfaceArea()
   return fSurfaceArea;
 }
 
-//////////////////////////////////////////////////////////////////////////
-//
 // Set vector of surface elements, auxiliary method for sampling
 // random points on surface
-
+//
 void G4Polyhedra::SetSurfaceElements() const
 {
   fElements = new std::vector<G4Polyhedra::surface_element>;
@@ -960,17 +1454,18 @@ void G4Polyhedra::SetSurfaceElements() const
   }
 }
 
-//////////////////////////////////////////////////////////////////////////
-//
 // Generate random point on surface
-
+//
 G4ThreeVector G4Polyhedra::GetPointOnSurface() const
 {
   // Set surface elements
   if (fElements == nullptr)
   {
     G4AutoLock l(&surface_elementsMutex);
-    SetSurfaceElements();
+    if (fElements == nullptr)
+    {
+      SetSurfaceElements();
+    }
     l.unlock();
   }
 
@@ -1054,10 +1549,8 @@ G4ThreeVector G4Polyhedra::GetPointOnSurface() const
   return {x, y, z};
 }
 
-//////////////////////////////////////////////////////////////////////////
-//
 // CreatePolyhedron
-
+//
 G4Polyhedron* G4Polyhedra::CreatePolyhedron() const
 {
   std::vector<G4TwoVector> rz(numCorner);

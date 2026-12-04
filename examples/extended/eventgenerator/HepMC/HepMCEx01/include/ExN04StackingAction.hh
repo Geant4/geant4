@@ -26,8 +26,8 @@
 /// \file ExN04StackingAction.hh
 /// \brief Definition of the ExN04StackingAction class
 
-#ifndef ExN04StackingAction_H
-#define ExN04StackingAction_H 1
+#ifndef EXN04STACKINGACTION_H
+#define EXN04STACKINGACTION_H
 
 #include "ExN04MuonHit.hh"
 #include "ExN04TrackerHit.hh"

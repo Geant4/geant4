@@ -43,10 +43,12 @@ int main(int argc, char** argv)
   G4int seed(0);
   // Detect interactive mode (if no arguments) and define UI session
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
-  if (argc > 2) {
+  if (argc > 2)
+  {
     seed = std::stoi(argv[2]);
     long enterseed = seed;
     G4Random::setTheSeed(enterseed);
@@ -69,7 +71,8 @@ int main(int argc, char** argv)
   //
   G4String name = "Dose_" + std::to_string(seed);
   G4bool fileOpen = analysisManager->OpenFile(name);
-  if (!fileOpen) {
+  if (!fileOpen)
+  {
     G4cout << "\n---> HistoManager::book(): cannot open " << name << G4endl;
     return 0;
   }
@@ -79,13 +82,15 @@ int main(int argc, char** argv)
   G4VisExecutive* visManager = nullptr;
   // Get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
-  if (nullptr == ui) {
+  if (nullptr == ui)
+  {
     // Batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
     UImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     visManager = new G4VisExecutive;
     visManager->Initialize();
     UImanager->ApplyCommand("/control/execute vis.mac");

@@ -33,11 +33,12 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 
 #include "G4ProcessManager.hh"
 #include "G4VModularPhysicsList.hh"
+
 #include <memory>
 
 class DetectorConstruction;
@@ -45,26 +46,28 @@ class PhysicsListMessenger;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class PhysicsList final : public G4VModularPhysicsList {
-public:
-  PhysicsList();
-  ~PhysicsList() override = default;
-  void SetPhysics4NP(const G4String &name);
-  static void ConstructBosons();
-  static void ConstructLeptons();
-  static void ConstructBarions();
-  static void ConstructGeneral() {};
-  void ConstructEM();
-  void ConstructParticle() override;
-  void ConstructProcess() override;
-  void SetCuts() override;
-private:
-  std::unique_ptr<G4VPhysicsConstructor> fEmDNAChemistryList;
-  const DetectorConstruction *fpDetector = nullptr;
-  std::unique_ptr<PhysicsListMessenger> fPhysMessenger;
-  G4double fcutForGamma = 0.1 * CLHEP::nanometer;
-  G4double fcutForElectron = 0.1 * CLHEP::nanometer;
-  G4double fcutForPositron = 0.1 * CLHEP::nanometer;
-  G4String fphysname;
+class PhysicsList final : public G4VModularPhysicsList
+{
+  public:
+    PhysicsList();
+    ~PhysicsList() override = default;
+    void SetPhysics4NP(const G4String& name);
+    static void ConstructBosons();
+    static void ConstructLeptons();
+    static void ConstructBarions();
+    static void ConstructGeneral() {};
+    void ConstructEM();
+    void ConstructParticle() override;
+    void ConstructProcess() override;
+    void SetCuts() override;
+
+  private:
+    std::unique_ptr<G4VPhysicsConstructor> fEmDNAChemistryList;
+    const DetectorConstruction* fpDetector = nullptr;
+    std::unique_ptr<PhysicsListMessenger> fPhysMessenger;
+    G4double fcutForGamma = 0.1 * CLHEP::nanometer;
+    G4double fcutForElectron = 0.1 * CLHEP::nanometer;
+    G4double fcutForPositron = 0.1 * CLHEP::nanometer;
+    G4String fphysname;
 };
 #endif

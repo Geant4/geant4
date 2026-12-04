@@ -38,11 +38,11 @@ geant4_add_dataset(
 # - Radioisotopes
 geant4_add_dataset(
   NAME      RadioactiveDecay
-  VERSION   6.1.2
+  VERSION   6.1.4
   FILENAME  G4RadioactiveDecay
   EXTENSION tar.gz
   ENVVAR    G4RADIOACTIVEDATA
-  MD5SUM    20d494f73d4bddabd7fab5c06a58895c
+  MD5SUM    c1a07b01b6fbf073fb3e49daa7ccf841
   )
 
 # - Particle XS - replaces Neutron XS

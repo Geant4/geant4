@@ -30,13 +30,13 @@
 //
 // Author: Ivana Hrivnacova, 21/11/2018 (ivana@ipno.in2p3.fr)
 
-#ifndef G4RootMpiPNtupleDescription_h
-#define G4RootMpiPNtupleDescription_h 1
+#ifndef G4ROOTMPIPNTUPLEDESCRIPTION_H
+#define G4ROOTMPIPNTUPLEDESCRIPTION_H
 
-#include "tools/impi"
-#include "tools/ntuple_booking"
-#include "tools/wroot/impi_ntuple"
-#include "tools/wroot/ntuple"
+#include "tools/impi.hh"
+#include "tools/ntuple_booking.hh"
+#include "tools/wroot/impi_ntuple.hh"
+#include "tools/wroot/ntuple.hh"
 
 #include "G4RootFileDef.hh"
 #include "G4TNtupleDescription.hh"

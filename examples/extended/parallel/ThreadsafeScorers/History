@@ -4,6 +4,9 @@ See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
 which **must** added in reverse chronological order (newest at the top). It must **not**
 be used as a substitute for writing good git commit messages!
 
+## 2026-09-28 I. Hrivnacova (ThreadsafeScorers-V11-04-00)
+- README.md: documented restart.mac.
+
 ## 2024-05-03 Ben Morgan (ThreadsafeScorers-V11-02-00)
 - Remove use of no longer supported TiMemory
 
@@ -19,8 +22,8 @@ be used as a substitute for writing good git commit messages!
 
 13/02/2021 V. Ivantchenko (ThreadsafeScorers-V10-07-00)
 - TSPhysicsList - removed obsolete header G4EmProcessOptions; removed
-  method SetCuts(..) to avoid data race - use the one from the base class; 
-  removed singletone pattern from this class - it is not used and not needed. 
+  method SetCuts(..) to avoid data race - use the one from the base class;
+  removed singletone pattern from this class - it is not used and not needed.
 
 12/11/2020 Jonathan Madsen (ThreadsafeScorers-V10-06-03)
 - Replaced TIMEMORY_AUTO_TIMER usage with G4USER_SCOPED_PROFILE usage

@@ -39,40 +39,41 @@
 
 #ifdef WITH_ROOT
 // Project headers
-#include "RootIO.hh"
-#include "ConfigurationManager.hh"
-#include "Event.hh"
-#include "PhotonSD.hh"
-#include "PhotonHit.hh"
-#include "InteractionHit.hh"
-#include "lArTPCHit.hh"
-#include "TrackerHit.hh"
-#include "MscHit.hh"
-#include "CalorimeterHit.hh"
-#include "DRCalorimeterHit.hh"
+#  include "RootIO.hh"
+
+#  include "CalorimeterHit.hh"
+#  include "ConfigurationManager.hh"
+#  include "DRCalorimeterHit.hh"
+#  include "Event.hh"
+#  include "InteractionHit.hh"
+#  include "MscHit.hh"
+#  include "PhotonHit.hh"
+#  include "PhotonSD.hh"
+#  include "TrackerHit.hh"
+#  include "lArTPCHit.hh"
 // Geant4 headers
-#include "G4Event.hh"
-#include "G4ios.hh"
-#include "G4Threading.hh"
-#include "G4RunManager.hh"
-#include "G4HCofThisEvent.hh"
-#include "G4VHit.hh"
-#include "G4VHitsCollection.hh"
-#include "G4SDManager.hh"
+#  include "G4Event.hh"
+#  include "G4HCofThisEvent.hh"
+#  include "G4RunManager.hh"
+#  include "G4SDManager.hh"
+#  include "G4Threading.hh"
+#  include "G4VHit.hh"
+#  include "G4VHitsCollection.hh"
+#  include "G4ios.hh"
 // Root headers
-#include "TBranch.h"
-#include "TFile.h"
-#include "TObject.h"
-#include "TROOT.h"
-#include "TSystem.h"
-#include "TTree.h"
+#  include "TBranch.h"
+#  include "TFile.h"
+#  include "TObject.h"
+#  include "TROOT.h"
+#  include "TSystem.h"
+#  include "TTree.h"
 
 // G4Mutex in a file scope
 namespace
 {
-  // Mutex to lock RootIO constructor
-  G4Mutex RootIOMutex = G4MUTEX_INITIALIZER;
-} // namespace
+// Mutex to lock RootIO constructor
+G4Mutex RootIOMutex = G4MUTEX_INITIALIZER;
+}  // namespace
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 RootIO::RootIO()
@@ -89,8 +90,7 @@ RootIO::RootIO()
     fFileName += std::to_string(G4Threading::G4GetThreadId());
   }
 
-  if (G4Threading::IsWorkerThread() ||
-      !G4Threading::IsMultithreadedApplication())
+  if (G4Threading::IsWorkerThread() || !G4Threading::IsMultithreadedApplication())
   {
     G4cout << "RootIO:: Opening File: " << fFileName << G4endl;
     fFile = TFile::Open(fFileName.c_str(), "RECREATE");
@@ -122,8 +122,7 @@ void RootIO::Write(const G4Event* event)
 
   if (verbose)
   {
-    G4cout << "Number of collections:  " << HCE->GetNumberOfCollections()
-           << G4endl;
+    G4cout << "Number of collections:  " << HCE->GetNumberOfCollections() << G4endl;
   }
 
   for (int i = 0; i < HCE->GetNumberOfCollections(); i++)
@@ -134,8 +133,7 @@ void RootIO::Write(const G4Event* event)
 
     if (verbose)
     {
-      G4cout << "Classname: " << Classname << " Collection size: "
-	     <<  hc->GetSize() << G4endl;
+      G4cout << "Classname: " << Classname << " Collection size: " << hc->GetSize() << G4endl;
     }
 
     if (Classname == "lArTPC")
@@ -211,22 +209,22 @@ void RootIO::Merge()
     auto nthreads = G4RunManager::GetRunManager()->GetNumberOfThreads();
     G4cout << "RootIO::Merging: " << nthreads << " threads" << G4endl;
 
-    std::vector<TFile*> files;
+    std::vector<std::unique_ptr<TFile>> files;
     std::vector<TTree*> trees;
     TList* list = new TList;
 
     for (int i = 0; i < nthreads; i++)
     {
       G4String fileName = fFileName + std::to_string(i);
-      files.push_back(TFile::Open(fileName.c_str()));
-      trees.push_back((TTree*) (files[i]->Get("Events")));
+      files.emplace_back(TFile::Open(fileName.c_str()));
+      trees.push_back((TTree*)(files[i]->Get("Events")));
       list->Add(trees[i]);
 
       if (i == nthreads - 1)
       {
-        auto* file = TFile::Open(fFileName.c_str(), "RECREATE");
+        std::unique_ptr<TFile> outfile{TFile::Open(fFileName.c_str(), "RECREATE")};
 
-        auto tree = TTree::MergeTrees(list);
+        auto* tree = TTree::MergeTrees(list);
         tree->SetName("Events");
 
         Event* event = new Event();
@@ -235,30 +233,32 @@ void RootIO::Merge()
         int nevents = branch->GetEntries();
         G4cout << "Number of Events:  " << nevents << G4endl;
 
-        tree->Write();
-        file->Close();
+        outfile->Write();
       }
       // Delete the merged file
-      if(std::remove(fileName.c_str()) !=0)
+      if (std::remove(fileName.c_str()) != 0)
       {
-	G4cout << "Error deleting file: " << fileName << G4endl;
+        G4cout << "Error deleting file: " << fileName << G4endl;
       }
     }
+
+    delete list;
+    files.clear();
   }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 std::vector<G4String> RootIO::Split(const G4String& s, char delim)
 {
-    std::stringstream ss(s);
-    G4String item;
-    std::vector<G4String> elems;
+  std::stringstream ss(s);
+  G4String item;
+  std::vector<G4String> elems;
 
-    while (std::getline(ss, item, delim))
-    {
-        elems.push_back(item);
-    }
-    return elems;
+  while (std::getline(ss, item, delim))
+  {
+    elems.push_back(item);
+  }
+  return elems;
 }
 
 #endif

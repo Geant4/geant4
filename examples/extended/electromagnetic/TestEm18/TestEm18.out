@@ -10,7 +10,7 @@
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -35,7 +35,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      10 TeV
 Number of bins per decade of a table               10
 Verbose level                                      0
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -97,7 +96,7 @@ Screening factor                                   1
 #
 /testem/det/setMat Water
 /testem/det/setSize 1 cm
-/run/geometryModified
+/run/reinitializeGeometry
 #
 /testem/phys/addPhysics standard
 #
@@ -121,7 +120,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      10 TeV
 Number of bins per decade of a table               10
 Verbose level                                      0
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -223,7 +221,7 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=0.320000s Real=0.330577s Sys=0.000000s
+  User=0.290000s Real=0.293129s Sys=0.000000s
 
  ======================== run summary ======================
 
@@ -243,9 +241,9 @@ Run Summary
        due to eBrem:  dE2 =  2.324 MeV  (2.938 keV --> 98.4 MeV)
        due to eIoni:  dE2 =    446 keV  (351.3 keV --> 51.82 MeV)
 
- Total energy transfered to secondaries : dE3 = sum of dE2 = 2.77 MeV  (2.938 keV --> 98.4 MeV)
+ Total energy transfered to secondaries : dE3 = sum of dE2 = 2.77 MeV  (0 eV  --> 98.4 MeV)
 
- Total energy lost by incident particle : dE4 = dE1 + dE3 = 4.514 MeV  (1.329 MeV --> 100 MeV)
+ Total kinetic energy lost by incident particle : dE4 = dE1 + dE3 = 4.514 MeV  (1.329 MeV --> 100 MeV)
 
  calcul of dE4 from energy balance : dE4_bal = E_in - E_out = 4.514 MeV  (1.329 MeV --> 100 MeV)
 
@@ -262,5 +260,5 @@ Run Summary
 ----------------------------------------
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 9 of which, static: 0
-Dynamic pools deleted: 9 / Total memory freed: 0.017 MB
+Dynamic pools deleted: 9 / Total memory freed: 0.015 MB
 ============================================================

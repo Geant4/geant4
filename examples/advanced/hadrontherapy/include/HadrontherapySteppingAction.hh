@@ -26,18 +26,17 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapySteppingAction_h
-#define HadrontherapySteppingAction_h 1
+#ifndef HADRONTHERAPYSTEPPINGACTION_H
+#define HADRONTHERAPYSTEPPINGACTION_H
 
-#include "G4UserSteppingAction.hh"
 #include "G4Event.hh"
 #include "G4EventManager.hh"
+#include "G4UserSteppingAction.hh"
 #include "G4ios.hh"
 #include "globals.hh"
 
 class HadrontherapyRunAction;
 class HadrontherapySteppingMessenger;
-
 
 #ifndef G4NOHIST
 class HepTupleManager;
@@ -46,13 +45,13 @@ class HepHistogram;
 
 class HadrontherapySteppingAction : public G4UserSteppingAction
 {
-public:
-  HadrontherapySteppingAction(HadrontherapyRunAction*);
-  ~HadrontherapySteppingAction();
-  
-  void UserSteppingAction(const G4Step*);
+  public:
+    HadrontherapySteppingAction(HadrontherapyRunAction*);
+    ~HadrontherapySteppingAction();
 
-private:
-  HadrontherapyRunAction* runAction;
+    void UserSteppingAction(const G4Step*);
+
+  private:
+    HadrontherapyRunAction* runAction;
 };
 #endif

@@ -27,25 +27,25 @@
 // Nucl.Instrum.Meth.B260:20-27, 2007
 
 #include "PhysicsList.hh"
+
 #include "G4SystemOfUnits.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-PhysicsList::PhysicsList():  G4VUserPhysicsList()
+PhysicsList::PhysicsList() : G4VUserPhysicsList()
 {
-  defaultCutValue = 1*micrometer;
-  fCutForGamma     = defaultCutValue;
-  fCutForElectron  = defaultCutValue;
-  fCutForPositron  = defaultCutValue;
-  fCutForProton    = defaultCutValue;
-  
+  defaultCutValue = 1 * micrometer;
+  fCutForGamma = defaultCutValue;
+  fCutForElectron = defaultCutValue;
+  fCutForPositron = defaultCutValue;
+  fCutForProton = defaultCutValue;
+
   SetVerboseLevel(1);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-PhysicsList::~PhysicsList()
-{}
+PhysicsList::~PhysicsList() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -59,14 +59,14 @@ void PhysicsList::ConstructParticle()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void PhysicsList::ConstructBosons()
-{ 
+{
   // gamma
   G4Gamma::GammaDefinition();
 
   // optical photon
   G4OpticalPhoton::OpticalPhotonDefinition();
 }
- //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void PhysicsList::ConstructLeptons()
 {
@@ -96,74 +96,66 @@ void PhysicsList::ConstructProcess()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#include "G4PhotoElectricEffect.hh"
 #include "G4ComptonScattering.hh"
-#include "G4GammaConversion.hh"
-
-#include "G4eMultipleScattering.hh"
-#include "G4eIonisation.hh"
-#include "G4eBremsstrahlung.hh"
-#include "G4eplusAnnihilation.hh"
-
-#include "G4MuMultipleScattering.hh"
-#include "G4WentzelVIModel.hh"
-
-#include "G4MuIonisation.hh"
-#include "G4MuBremsstrahlung.hh"
-#include "G4MuPairProduction.hh"
 #include "G4CoulombScattering.hh"
-
-#include "G4hMultipleScattering.hh"
-#include "G4ionIonisation.hh"
-#include "G4hIonisation.hh"
-#include "G4hBremsstrahlung.hh"
-#include "G4hPairProduction.hh"
-
+#include "G4GammaConversion.hh"
+#include "G4MuBremsstrahlung.hh"
+#include "G4MuIonisation.hh"
+#include "G4MuMultipleScattering.hh"
+#include "G4MuPairProduction.hh"
+#include "G4PhotoElectricEffect.hh"
 #include "G4StepLimiter.hh"
+#include "G4WentzelVIModel.hh"
+#include "G4eBremsstrahlung.hh"
+#include "G4eIonisation.hh"
+#include "G4eMultipleScattering.hh"
+#include "G4eplusAnnihilation.hh"
+#include "G4hBremsstrahlung.hh"
+#include "G4hIonisation.hh"
+#include "G4hMultipleScattering.hh"
+#include "G4hPairProduction.hh"
+#include "G4ionIonisation.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void PhysicsList::ConstructEM()
 {
-
   G4PhysicsListHelper* ph = G4PhysicsListHelper::GetPhysicsListHelper();
 
-// ****************************************************************
-// Identical to G4EmStandardPhysics but added G4StepLimiter process
-// ****************************************************************
+  // ****************************************************************
+  // Identical to G4EmStandardPhysics but added G4StepLimiter process
+  // ****************************************************************
 
-
-  auto particleIterator=GetParticleIterator();
+  auto particleIterator = GetParticleIterator();
   particleIterator->reset();
 
-  while( (*particleIterator)() ){
-
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
 
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "gamma") {
-
+    if (particleName == "gamma")
+    {
       ph->RegisterProcess(new G4PhotoElectricEffect(), particle);
       ph->RegisterProcess(new G4ComptonScattering(), particle);
       ph->RegisterProcess(new G4GammaConversion(), particle);
-
-    } else if (particleName == "e-") {
-
+    }
+    else if (particleName == "e-")
+    {
       ph->RegisterProcess(new G4eMultipleScattering(), particle);
       ph->RegisterProcess(new G4eIonisation(), particle);
       ph->RegisterProcess(new G4eBremsstrahlung(), particle);
-
-    } else if (particleName == "e+") {
-
+    }
+    else if (particleName == "e+")
+    {
       ph->RegisterProcess(new G4eMultipleScattering(), particle);
       ph->RegisterProcess(new G4eIonisation(), particle);
       ph->RegisterProcess(new G4eBremsstrahlung(), particle);
       ph->RegisterProcess(new G4eplusAnnihilation(), particle);
-      
-    } else if( particleName == "mu+" || 
-               particleName == "mu-"    ) {
-
+    }
+    else if (particleName == "mu+" || particleName == "mu-")
+    {
       G4MuMultipleScattering* msc = new G4MuMultipleScattering();
       msc->AddEmModel(0, new G4WentzelVIModel());
 
@@ -172,51 +164,50 @@ void PhysicsList::ConstructEM()
       ph->RegisterProcess(new G4MuBremsstrahlung(), particle);
       ph->RegisterProcess(new G4MuPairProduction(), particle);
       ph->RegisterProcess(new G4CoulombScattering(), particle);
-
-    } else if (particleName == "alpha" ||
-               particleName == "He3") {
-
+    }
+    else if (particleName == "alpha" || particleName == "He3")
+    {
       ph->RegisterProcess(new G4hMultipleScattering(), particle);
       ph->RegisterProcess(new G4ionIonisation(), particle);
-
-    } else if (particleName == "GenericIon") {
-
+    }
+    else if (particleName == "GenericIon")
+    {
       ph->RegisterProcess(new G4hMultipleScattering(), particle);
       ph->RegisterProcess(new G4ionIonisation(), particle);
-     
-    } else if (particleName == "proton") {
+    }
+    else if (particleName == "proton")
+    {
       ph->RegisterProcess(new G4hMultipleScattering(), particle);
       ph->RegisterProcess(new G4hIonisation(), particle);
       ph->RegisterProcess(new G4hBremsstrahlung(), particle);
       ph->RegisterProcess(new G4hPairProduction(), particle);
 
       ph->RegisterProcess(new G4StepLimiter(), particle);
-            
     }
   }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void PhysicsList::ConstructGeneral()
-{ }
+void PhysicsList::ConstructGeneral() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void PhysicsList::SetCuts()
 {
-  if (verboseLevel >0){
+  if (verboseLevel > 0)
+  {
     G4cout << "PhysicsList::SetCuts:";
-    G4cout << "CutLength : " << G4BestUnit(defaultCutValue,"Length") << G4endl;
-  }  
-  
+    G4cout << "CutLength : " << G4BestUnit(defaultCutValue, "Length") << G4endl;
+  }
+
   SetCutValue(fCutForGamma, "gamma");
   SetCutValue(fCutForElectron, "e-");
   SetCutValue(fCutForPositron, "e+");
   SetCutValue(fCutForProton, "proton");
   SetCutValue(fCutForProton, "anti_proton");
-  
-  if (verboseLevel>0) DumpCutValuesTable();
+
+  if (verboseLevel > 0) DumpCutValuesTable();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....

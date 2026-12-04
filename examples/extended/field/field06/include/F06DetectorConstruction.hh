@@ -26,8 +26,8 @@
 /// \file F06DetectorConstruction.hh
 /// \brief Definition of the F06DetectorConstruction class
 
-#ifndef F06DetectorConstruction_h
-#define F06DetectorConstruction_h 1
+#ifndef F06DETECTORCONSTRUCTION_H
+#define F06DETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"

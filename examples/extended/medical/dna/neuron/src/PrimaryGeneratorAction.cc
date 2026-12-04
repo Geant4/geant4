@@ -107,11 +107,13 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   G4LogicalVolume* boundingLV = G4LogicalVolumeStore::GetInstance()->GetVolume("BoundingSlice");
   G4Orb* mediumSphere = 0;
   G4Box* boundingSlice = 0;
-  if (mediumLV && boundingLV) {
+  if (mediumLV && boundingLV)
+  {
     mediumSphere = dynamic_cast<G4Orb*>(mediumLV->GetSolid());
     boundingSlice = dynamic_cast<G4Box*>(boundingLV->GetSolid());
   }
-  if (mediumSphere && boundingSlice) {
+  if (mediumSphere && boundingSlice)
+  {
     mediumRadius = mediumSphere->GetRadius();
     boundingXHalfLength = boundingSlice->GetXHalfLength();
     boundingYHalfLength = boundingSlice->GetYHalfLength();
@@ -120,7 +122,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
     /// a) Partilces directed to "square" on the XY plane of bounding slice
     ///   (or YZ, XZ)
 
-    if (CommandLineParser::GetParser()->GetCommandIfActive("-sXY")) {
+    if (CommandLineParser::GetParser()->GetCommandIfActive("-sXY"))
+    {
       // INITIAL BEAM DIVERGENCE
       fpParticleGun->SetParticleMomentumDirection(G4ThreeVector(0., 0., 1.));
       // // INITIAL BEAM POSITION
@@ -132,13 +135,15 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
     /// b) Partilces directed to "disk" on the XY plane of
     ///    bounding slice (or YZ, XZ)
 
-    else if (CommandLineParser::GetParser()->GetCommandIfActive("-dXY")) {
+    else if (CommandLineParser::GetParser()->GetCommandIfActive("-dXY"))
+    {
       fpParticleGun->SetParticleMomentumDirection(G4ThreeVector(0., 0., 1.));
       G4double x0, y0, z0;
       x0 = 100. * mm;
       y0 = 100. * mm;
       z0 = -mediumRadius;  // mediumRadius;
-      while (!(std::sqrt(x0 * x0 + y0 * y0) <= mediumRadius)) {
+      while (!(std::sqrt(x0 * x0 + y0 * y0) <= mediumRadius))
+      {
         x0 = CLHEP::RandFlat::shoot(-mediumRadius, mediumRadius);
         y0 = CLHEP::RandFlat::shoot(-mediumRadius, mediumRadius);
       }
@@ -148,7 +153,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
     /// c) Partilces directed towards the bounding slice (default option!)
     // Select a starting position on a sphere including the
     // target volume and neuron morphology
-    else {
+    else
+    {
       G4double cosTheta = 2. * G4UniformRand() - 1;
       G4double sinTheta = std::sqrt(1. - cosTheta * cosTheta);
       G4double phi = twopi * G4UniformRand();
@@ -164,7 +170,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
       fGunArea = 4. * pi * mediumRadius * mediumRadius;
     }
   }
-  else {
+  else
+  {
     G4cerr << "Bounding slice volume not found!" << G4endl;
     G4cerr << "Default particle kinematic used" << G4endl;
   }

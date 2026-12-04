@@ -12,10 +12,10 @@
         <color name="purple"      R="0.5"  G="0.0"  B="0.5"  A="1.0" />
     </extension>
 <!--
-calculated using sellmeier coefficients from 
-Rémi Chipaux, 
+calculated using sellmeier coefficients from
+Rémi Chipaux,
 Numerical formulae for the refractive index of lead tungstate
-CMS TN / 95-184. December 1995. 
+CMS TN / 95-184. December 1995.
 -->
 
    <define>
@@ -580,7 +580,7 @@ CMS TN / 95-184. December 1995.
 	<composite n="1" ref="Lead"/>
 	<composite n="1" ref="Tungsten"/>
 	<composite n="4" ref="Oxygen"/>
-      </material>	      
+      </material>
    </materials>
    <solids>
        <box name="WorldBox" lunit="mm" x="cellsize*num+100" y="cellsize*num+100" z="cellsize*num+100"/>
@@ -594,7 +594,7 @@ CMS TN / 95-184. December 1995.
 	 <auxiliary auxtype="SensDet" auxvalue="DRCalorimeter"/>
          <colorref ref="green"/>
       </volume>
-    
+
       <volume name="TOP">
          <materialref ref="AIR"/>
          <solidref ref="WorldBox"/>
@@ -614,6 +614,4 @@ CMS TN / 95-184. December 1995.
    <setup version="1.0" name="Default">
       <world ref="TOP"/>
    </setup>
-</gdml_simple_extension> 
-
-
+</gdml_simple_extension>

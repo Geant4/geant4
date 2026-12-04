@@ -21,7 +21,7 @@
 #/testem/gun/setDefault
 #Bi209 at 879.6 MeV/u
 #/gun/particle ion
-#/gun/ion 83 209 
+#/gun/ion 83 209
 #/gun/energy 183836.4 MeV
 
 /gun/particle ion
@@ -40,14 +40,14 @@
 
 #Bi209 at 525.1 MeV/u
 /gun/particle ion
-/gun/ion 83 209 
+/gun/ion 83 209
 /gun/energy 109745.9 MeV
 #
 /run/beamOn 1000
 
 #Bi209 at 264 MeV/u
 /gun/particle ion
-/gun/ion 83 209 
+/gun/ion 83 209
 /gun/energy 55176.0 MeV
 #
 /run/beamOn 1000
@@ -167,4 +167,3 @@
 /analysis/h1/set 10 60000 1. 1000. MeV		#energy in absorber
 
 /run/beamOn 10000
-

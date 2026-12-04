@@ -31,9 +31,9 @@
 // -----------
 // 02 Mar 1999  A. Forti        1st implementation
 // 27 Sep 2001  V. Ivanchenko   Major revision according to a design iteration
-// 10 Oct 2001  M.G. Pia        Revision to improve code quality and 
+// 10 Oct 2001  M.G. Pia        Revision to improve code quality and
 //                              consistency with design
-// 18 Oct 2001  M.G. Pia        Revision to improve code quality and 
+// 18 Oct 2001  M.G. Pia        Revision to improve code quality and
 //                              consistency with design
 // 29 Nov 2001  V.Ivanchenko    New parametrisation of EEDL data
 // 31 May 2002  V.Ivanchenko    Add Auger flag
@@ -50,10 +50,10 @@
 // --------------------------------------------------------------
 
 #ifndef G4RDLOWENERGYIONISATION_HH
-#define G4RDLOWENERGYIONISATION_HH 1
+#define G4RDLOWENERGYIONISATION_HH
 
-#include "G4eLowEnergyLoss.hh"
 #include "G4RDAtomicDeexcitation.hh"
+#include "G4eLowEnergyLoss.hh"
 
 class G4Track;
 class G4Step;
@@ -67,70 +67,51 @@ class G4RDShellVacancy;
 class G4RDVEMDataSet;
 
 class G4LowEnergyIonisation : public G4eLowEnergyLoss
-{ 
-public:
- 
-  G4LowEnergyIonisation(const G4String& processName = "LowEnergyIoni");
-  
-  ~G4LowEnergyIonisation();
-  
-  G4bool IsApplicable(const G4ParticleDefinition&);
-  
-  void PrintInfoDefinition();
-  
-  void BuildPhysicsTable(const G4ParticleDefinition& ParticleType);
-  
-  G4VParticleChange* PostStepDoIt(const G4Track& track,         
-				  const G4Step& step);                 
- 
-  void SetCutForLowEnSecPhotons(G4double cut);
+{
+  public:
+    G4LowEnergyIonisation(const G4String& processName = "LowEnergyIoni");
 
-  void SetCutForLowEnSecElectrons(G4double cut);
+    ~G4LowEnergyIonisation();
 
-  void ActivateAuger(G4bool val);
-    
-protected:
- 
-  G4double GetMeanFreePath(const G4Track& track,
-			   G4double previousStepSize,
-			   G4ForceCondition* condition );
+    G4bool IsApplicable(const G4ParticleDefinition&);
 
-protected:
+    void PrintInfoDefinition();
 
-  virtual std::vector<G4DynamicParticle*>* DeexciteAtom(const G4MaterialCutsCouple* couple,
-							  G4double incidentEnergy,
-							  G4double eLoss);
+    void BuildPhysicsTable(const G4ParticleDefinition& ParticleType);
 
-private:
+    G4VParticleChange* PostStepDoIt(const G4Track& track, const G4Step& step);
 
-  // Hide copy constructor and assignment operator as private 
-  G4LowEnergyIonisation(const G4LowEnergyIonisation& );
-  G4LowEnergyIonisation& operator = (const G4LowEnergyIonisation& right);
-  
-  void BuildLossTable(const G4ParticleDefinition& ParticleType);
-  
-  G4RDVCrossSectionHandler* crossSectionHandler;
-  G4RDVEMDataSet* theMeanFreePath;
-  G4RDVEnergySpectrum* energySpectrum;
+    void SetCutForLowEnSecPhotons(G4double cut);
 
-  // Lower limit for generation of gamma in this model
-  G4DataVector cutForDelta;
-  G4double cutForPhotons;
-  G4double cutForElectrons;
-  G4RDAtomicDeexcitation deexcitationManager;
-  G4RDShellVacancy* shellVacancy;
-  
+    void SetCutForLowEnSecElectrons(G4double cut);
+
+    void ActivateAuger(G4bool val);
+
+  protected:
+    G4double GetMeanFreePath(const G4Track& track, G4double previousStepSize,
+                             G4ForceCondition* condition);
+
+  protected:
+    virtual std::vector<G4DynamicParticle*>* DeexciteAtom(const G4MaterialCutsCouple* couple,
+                                                          G4double incidentEnergy, G4double eLoss);
+
+  private:
+    // Hide copy constructor and assignment operator as private
+    G4LowEnergyIonisation(const G4LowEnergyIonisation&);
+    G4LowEnergyIonisation& operator=(const G4LowEnergyIonisation& right);
+
+    void BuildLossTable(const G4ParticleDefinition& ParticleType);
+
+    G4RDVCrossSectionHandler* crossSectionHandler;
+    G4RDVEMDataSet* theMeanFreePath;
+    G4RDVEnergySpectrum* energySpectrum;
+
+    // Lower limit for generation of gamma in this model
+    G4DataVector cutForDelta;
+    G4double cutForPhotons;
+    G4double cutForElectrons;
+    G4RDAtomicDeexcitation deexcitationManager;
+    G4RDShellVacancy* shellVacancy;
 };
 
 #endif
- 
-
-
-
-
-
-
-
-
-
-

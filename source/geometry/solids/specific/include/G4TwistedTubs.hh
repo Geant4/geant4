@@ -44,6 +44,7 @@
 #ifndef G4TWISTEDTUBS_HH
 #define G4TWISTEDTUBS_HH
 
+#include "G4RotationMatrix.hh"
 #include "G4TwistTubsFlatSide.hh"
 #include "G4TwistTubsHypeSide.hh"
 #include "G4TwistTubsSide.hh"
@@ -275,6 +276,11 @@ class G4TwistedTubs : public G4VSolid
     void CreateSurfaces();
 
     /**
+     * Deletes the constituent surfaces and clears their pointers.
+     */
+    void DeleteSurfaces();
+
+    /**
      * Utilities for area computation.
      */
     G4double GetLateralArea(G4double a, G4double r, G4double z) const;
@@ -304,12 +310,20 @@ class G4TwistedTubs : public G4VSolid
     G4double fTanOuterStereo2;  // fInnerRadius * fInnerRadius
     G4double fEndZ2[2];  // fEndZ * fEndZ
 
-    G4VTwistSurface* fLowerEndcap;  // Surface of -ve z
-    G4VTwistSurface* fUpperEndcap;  // Surface of +ve z
-    G4VTwistSurface* fLatterTwisted;  // Surface of -ve phi
-    G4VTwistSurface* fFormerTwisted;  // Surface of +ve phi
-    G4VTwistSurface* fInnerHype;  // Surface of -ve r
-    G4VTwistSurface* fOuterHype;  // Surface of +ve r
+    // Cached outer-hype phi boundaries and angular-tolerance rotations
+    // used by Inside(). Indices 0 and 1 denote the lower and upper
+    // boundaries; rotation indices 0 and 1 denote -ve and +ve tolerance.
+    G4ThreeVector fPhiBoundaryDirection[2]{};
+    G4ThreeVector fPhiBoundaryOrigin[2]{};
+    G4RotationMatrix fPhiToleranceRotation[2]{};
+    G4double fInsideHalfCarTolerance = 0.;
+
+    G4VTwistSurface* fLowerEndcap = nullptr;  // Surface of -ve z
+    G4VTwistSurface* fUpperEndcap = nullptr;  // Surface of +ve z
+    G4VTwistSurface* fLatterTwisted = nullptr;  // Surface of -ve phi
+    G4VTwistSurface* fFormerTwisted = nullptr;  // Surface of +ve phi
+    G4VTwistSurface* fInnerHype = nullptr;  // Surface of -ve r
+    G4VTwistSurface* fOuterHype = nullptr;  // Surface of +ve r
 
     G4double fCubicVolume = 0.0;  // Cached value for cubic volume
     G4double fSurfaceArea = 0.0;  // Cached value for surface area

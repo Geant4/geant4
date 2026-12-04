@@ -117,31 +117,38 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fAbsMaterCmd) {
+  if (command == fAbsMaterCmd)
+  {
     fDetector->SetAbsorberMaterial(newValue);
   }
 
-  if (command == fWorldMaterCmd) {
+  if (command == fWorldMaterCmd)
+  {
     fDetector->SetWorldMaterial(newValue);
   }
 
-  if (command == fAbsThickCmd) {
+  if (command == fAbsThickCmd)
+  {
     fDetector->SetAbsorberThickness(fAbsThickCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAbsSizYZCmd) {
+  if (command == fAbsSizYZCmd)
+  {
     fDetector->SetAbsorberSizeYZ(fAbsSizYZCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAbsXposCmd) {
+  if (command == fAbsXposCmd)
+  {
     fDetector->SetAbsorberXpos(fAbsXposCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fWorldXCmd) {
+  if (command == fWorldXCmd)
+  {
     fDetector->SetWorldSizeX(fWorldXCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fWorldYZCmd) {
+  if (command == fWorldYZCmd)
+  {
     fDetector->SetWorldSizeYZ(fWorldYZCmd->GetNewDoubleValue(newValue));
   }
 }

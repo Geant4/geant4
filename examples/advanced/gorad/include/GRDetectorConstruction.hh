@@ -25,27 +25,34 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
 // GRDetectorConstruction.hh
 //   Header file of the detector construction. It reads a GDML file.
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#ifndef GRDetectorConstruction_H
-#define GRDetectorConstruction_H 1
+#ifndef GRDETECTORCONSTRUCTION_H
+#define GRDETECTORCONSTRUCTION_H
 
+#include "G4ThreeVector.hh"
+#include "G4VScoringMesh.hh"
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
-#include "G4ThreeVector.hh"
 
 class G4GDMLParser;
 class GRDetectorConstructionMessenger;
@@ -53,7 +60,7 @@ class GRGeomImpBiasWorld;
 
 class GRDetectorConstruction : public G4VUserDetectorConstruction
 {
-  friend class GRGeomImpBiasWorld;
+    friend class GRGeomImpBiasWorld;
 
   public:
     GRDetectorConstruction();
@@ -63,20 +70,18 @@ class GRDetectorConstruction : public G4VUserDetectorConstruction
 
   private:
     GRDetectorConstructionMessenger* messenger;
-    G4GDMLParser* parser;
+    G4GDMLParser* parser = nullptr;
     G4String gdmlFile;
-    G4VPhysicalVolume* fWorld;
-    G4bool initialized;
+    G4VPhysicalVolume* fWorld = nullptr;
+    G4bool initialized = false;
 
     static G4double worldSize;
 
   public:
     G4bool SetGDMLFile(G4String&);
-    const G4String& GetGDMLFile() 
-    { return gdmlFile; }
+    const G4String& GetGDMLFile() { return gdmlFile; }
 
-    static G4double GetWorldSize()
-    { return worldSize; }
+    static G4double GetWorldSize() { return worldSize; }
 
   private:
     void Read();
@@ -86,8 +91,8 @@ class GRDetectorConstruction : public G4VUserDetectorConstruction
     void ListLogVols(G4int);
     void ListPhysVols(G4int);
     void ListRegions(G4int);
-    G4bool CreateRegion(G4String&,G4String&);
-    G4bool CheckOverlap(G4String&,G4int,G4int,G4double);
+    G4bool CreateRegion(G4String&, G4String&);
+    G4bool CheckOverlap(G4String&, G4int, G4int, G4double);
 
   public:
     void ListAllMaterial();
@@ -95,37 +100,65 @@ class GRDetectorConstruction : public G4VUserDetectorConstruction
     void DumpNistMaterials();
     G4bool CreateMaterial(G4String&);
     G4bool GetMaterial(G4String&);
-    G4int SetMaterial(G4String&,G4String&);
+    G4int SetMaterial(G4String&, G4String&);
 
   private:
     G4bool applyGeomImpBias = false;
     GRGeomImpBiasWorld* geomImpBiasWorld = nullptr;
     struct GeomImpParameters
     {
-      G4double radius = -1.;
-      G4ThreeVector pos0;
-      G4int nLayer = 0;
-      G4double radiusT = -1.;
-      G4ThreeVector posT;
-      G4int factor = 2;
-      G4double prob = 1.;
+        G4VScoringMesh::MeshShape geoShape = G4VScoringMesh::MeshShape::undefined;
+        G4double radius = -1.;
+        G4ThreeVector hsz;
+        G4ThreeVector pos0;
+        G4RotationMatrix* rot0 = nullptr;
+        G4int nLayer = 0;
+        G4double radiusT = -1.;
+        G4ThreeVector posT;
+        G4int factor = 2;
+        G4double prob = 1.;
+        G4bool rev = false;
     } geoImpP;
-      
+
   public:
-    void GeomImp(G4int n,G4double r)
+    G4VScoringMesh::MeshShape GeoShape() const { return geoImpP.geoShape; }
+    void GeomImp(G4int n, G4double r)
     {
+      geoImpP.geoShape = G4VScoringMesh::MeshShape::sphere;
       applyGeomImpBias = true;
       geoImpP.nLayer = n;
       geoImpP.radius = r;
     }
-    G4bool ApplyGeomImpBias() const
-    { return applyGeomImpBias; }
-    void GeomImpLocate(G4ThreeVector p0)
-    { geoImpP.pos0 = p0; }
+    void GeomLinImp(G4int n, G4ThreeVector hs)
+    {
+      geoImpP.geoShape = G4VScoringMesh::MeshShape::box;
+      applyGeomImpBias = true;
+      geoImpP.nLayer = n;
+      geoImpP.hsz = hs;
+    }
+    G4bool ApplyGeomImpBias() const { return applyGeomImpBias; }
+    void GeomImpLocate(G4ThreeVector p0) { geoImpP.pos0 = p0; }
+    void GeomImpRotateX(G4double dr)
+    {
+      if (geoImpP.rot0 == nullptr) geoImpP.rot0 = new G4RotationMatrix();
+      geoImpP.rot0->rotateX(dr);
+    }
+    void GeomImpRotateY(G4double dr)
+    {
+      if (geoImpP.rot0 == nullptr) geoImpP.rot0 = new G4RotationMatrix();
+      geoImpP.rot0->rotateY(dr);
+    }
+    void GeomImpRotateZ(G4double dr)
+    {
+      if (geoImpP.rot0 == nullptr) geoImpP.rot0 = new G4RotationMatrix();
+      geoImpP.rot0->rotateZ(dr);
+    }
     G4double GeomImpInnerRadius(G4double rt)
     {
-      if(rt>geoImpP.radius)
-      { return -rt; }
+      if (rt > geoImpP.radius)
+      {
+        return -rt;
+      }
       geoImpP.radiusT = rt;
       return rt;
     }
@@ -133,17 +166,20 @@ class GRDetectorConstruction : public G4VUserDetectorConstruction
     {
       G4ThreeVector dp = geoImpP.pos0 - pT;
       G4double rt = geoImpP.radiusT;
-      if(rt<0.)
-      { rt = geoImpP.radius / geoImpP.nLayer; }
-      if(dp.mag() >= (geoImpP.radius - rt))
-      { return (geoImpP.radius - rt); }
+      if (rt < 0.)
+      {
+        rt = geoImpP.radius / geoImpP.nLayer;
+      }
+      if (dp.mag() >= (geoImpP.radius - rt))
+      {
+        return (geoImpP.radius - rt);
+      }
       geoImpP.posT = pT;
       return 0.;
     }
-    void GeomImpFactor(G4int f)
-    { geoImpP.factor = f; }
-    void GeomImpProb(G4double p)
-    { geoImpP.prob = p; }
+    void GeomImpFactor(G4int f) { geoImpP.factor = f; }
+    void GeomImpProb(G4double p) { geoImpP.prob = p; }
+    void GeomImpReverse(G4bool v) { geoImpP.rev = v; }
 };
 
 #endif

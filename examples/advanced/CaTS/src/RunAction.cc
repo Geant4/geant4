@@ -39,97 +39,124 @@
 /// \file RunAction.cc
 /// \brief Implementation of the CaTS::RunAction class
 
-#include <G4UserRunAction.hh>
 #include "G4Run.hh"
-#ifdef WITH_G4OPTICKS
-#include "G4TransportationManager.hh"
-#include "G4CXOpticks.hh"
+
+#include <G4UserRunAction.hh>
+#if defined(WITH_G4OPTICKS)
+#  include "G4CXOpticks.hh"
+#  include "G4TransportationManager.hh"
 #endif
-#ifdef WITH_ROOT
-#include "G4AnalysisManager.hh"
-#include "RootIO.hh"
+#if defined(WITH_CELERITAS)
+#  include "CeleritasG4.hh"
+using UAI = celeritas::UserActionIntegration;
+#endif
+#if defined(WITH_ROOT)
+#  include "RootIO.hh"
+
+#  include "G4AnalysisManager.hh"
 #endif
 // project headers
-#include "RunAction.hh"
 #include "ConfigurationManager.hh"
+#include "RunAction.hh"
 
-RunAction::RunAction()
-: G4UserRunAction() {
+RunAction::RunAction() : G4UserRunAction() {}
+
+void RunAction::BeginOfRunAction(const G4Run* run)
+{
+  (void)run;  // avoid unused parameter warning
+#if defined(WITH_ROOT)
+  if (ConfigurationManager::getInstance()->isdoAnalysis())
+  {
+    // Create the generic analysis manager
+    auto analysisManager = G4AnalysisManager::Instance();
+    analysisManager->SetDefaultFileType("root");
+    G4cout << "Using " << analysisManager->GetType() << G4endl;
+    analysisManager->SetVerboseLevel(1);
+    G4String HistoFileName = ConfigurationManager::getInstance()->getHistoFileName();
+    G4cout << "Opening Analysis output File: " << HistoFileName << G4endl;
+    analysisManager->SetFileName(HistoFileName);
+    analysisManager->OpenFile();
+    //
+    // Book histograms, ntuple
+    //
+    // Creating 1D histograms
+    analysisManager->CreateH1("ENeutron", "Energy of created Neutrons", 200, 0, 100);
+    analysisManager->CreateH1("EProton", "Energy of created Protons", 200, 0, 100);
+  }
+#endif
+#if defined(WITH_G4OPTICKS)
+  if (ConfigurationManager::getInstance()->isEnable_opticks())
+  {
+    if (!geo_initialized)
+    {
+      G4cout << "\n\n###[ RunAction::BeginOfRunAction G4CXOpticks.setGeometry\n\n" << G4endl;
+      G4VPhysicalVolume* world = G4TransportationManager::GetTransportationManager()
+                                   ->GetNavigatorForTracking()
+                                   ->GetWorldVolume();
+      assert(world);
+      G4CXOpticks* g4cx = G4CXOpticks::Get();
+      g4cx->SetGeometry(world);
+
+      G4cout << "\n\n###] RunAction::BeginOfRunAction G4CXOpticks.setGeometry\n\n" << G4endl;
+      geo_initialized = true;
+    }
+  }
+#endif
+#if defined(WITH_CELERITAS)
+  // Configure Celeritas user action integration
+  if (ConfigurationManager::getInstance()->isEnable_celeritas())
+  {
+    UAI::Instance().BeginOfRunAction(run);
+  }
+  else
+  {
+    G4cout << "*** Celeritas is disabled" << G4endl;
+  }
+#endif
 }
 
-void RunAction::BeginOfRunAction(const G4Run*) {
-#ifdef WITH_ROOT
-    if (ConfigurationManager::getInstance()->isdoAnalysis()) {
-        // Create the generic analysis manager
-        auto analysisManager = G4AnalysisManager::Instance();
-        analysisManager->SetDefaultFileType("root");
-        G4cout << "Using " << analysisManager->GetType() << G4endl;
-        analysisManager->SetVerboseLevel(1);
-        G4String HistoFileName =
-                ConfigurationManager::getInstance()->getHistoFileName();
-        G4cout << "Opening Analysis output File: " << HistoFileName << G4endl;
-        analysisManager->SetFileName(HistoFileName);
-        analysisManager->OpenFile();
-        //
-        // Book histograms, ntuple
-        //
-        // Creating 1D histograms
-        analysisManager->CreateH1("ENeutron", "Energy of created Neutrons", 200, 0,
-                100);
-        analysisManager->CreateH1("EProton", "Energy of created Protons", 200, 0,
-                100);
-    }
+void RunAction::EndOfRunAction(const G4Run* run)
+{
+  (void)run;  // avoid unused parameter warning
+#if defined(WITH_CELERITAS)
+  // Celeritas user action finalization
+  UAI::Instance().EndOfRunAction(run);
 #endif
-#ifdef WITH_G4OPTICKS
-    if (ConfigurationManager::getInstance()->isEnable_opticks()) {
-        if (!geo_initialized) {
-            G4cout << "\n\n###[ RunAction::BeginOfRunAction G4CXOpticks.setGeometry\n\n"
-                    << G4endl;
-            G4VPhysicalVolume* world =
-                    G4TransportationManager::GetTransportationManager()
-                    ->GetNavigatorForTracking()
-                    ->GetWorldVolume();
-            assert(world);
-            G4CXOpticks* g4cx = G4CXOpticks::Get();
-            g4cx->SetGeometry(world);
-
-            G4cout << "\n\n###] RunAction::BeginOfRunAction G4CXOpticks.setGeometry\n\n"
-                    << G4endl;
-            geo_initialized = true;
-        }
+#if defined(WITH_G4OPTICKS)
+  if (ConfigurationManager::getInstance()->isEnable_opticks())
+  {
+    if (ConfigurationManager::getInstance()->isEnable_verbose())
+    {
+      G4cout << "\n\n###[ RunAction::EndOfRunAction G4CXOpticks.Finalize\n\n" << G4endl;
     }
+    G4CXOpticks::Finalize();
+    if (ConfigurationManager::getInstance()->isEnable_verbose())
+    {
+      G4cout << "\n\n###] RunAction::EndOfRunAction G4CXOpticks.Finalize\n\n" << G4endl;
+    }
+  }
 #endif
-}
-
-void RunAction::EndOfRunAction(const G4Run*) {
-#ifdef WITH_G4OPTICKS
-    if (ConfigurationManager::getInstance()->isEnable_opticks()) {
-        if (ConfigurationManager::getInstance()->isEnable_verbose()) {
-            G4cout << "\n\n###[ RunAction::EndOfRunAction G4CXOpticks.Finalize\n\n"
-                    << G4endl;
-        }
-        G4CXOpticks::Finalize();
-        if (ConfigurationManager::getInstance()->isEnable_verbose()) {
-            G4cout << "\n\n###] RunAction::EndOfRunAction G4CXOpticks.Finalize\n\n"
-                    << G4endl;
-        }
+#if defined(WITH_ROOT)
+  if (ConfigurationManager::getInstance()->isEnable_verbose())
+  {
+    G4cout << "##############RunAction::EndOfRunAction" << G4endl;
+  }
+  if (ConfigurationManager::getInstance()->isWriteHits())
+  {
+    if (G4Threading::IsMultithreadedApplication())
+    {
+      RootIO::GetInstance()->Merge();
     }
-#endif
-#ifdef WITH_ROOT
-    if (ConfigurationManager::getInstance()->isEnable_verbose()) {
-        G4cout << "##############RunAction::EndOfRunAction" << G4endl;
+    else
+    {
+      RootIO::GetInstance()->Close();
     }
-    if (ConfigurationManager::getInstance()->isWriteHits()) {
-        if (G4Threading::IsMultithreadedApplication()) {
-            RootIO::GetInstance()->Merge();
-        } else {
-            RootIO::GetInstance()->Close();
-        }
-    }
-    if (ConfigurationManager::getInstance()->isdoAnalysis()) {
-        auto analysisManager = G4AnalysisManager::Instance();
-        analysisManager->Write();
-        analysisManager->CloseFile();
-    }
+  }
+  if (ConfigurationManager::getInstance()->isdoAnalysis())
+  {
+    auto analysisManager = G4AnalysisManager::Instance();
+    analysisManager->Write();
+    analysisManager->CloseFile();
+  }
 #endif
 }

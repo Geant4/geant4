@@ -182,7 +182,8 @@ extern G4ThreadLocal G4Allocator<DNAHit>* MolecularDNAHitAllocator;
 
 inline void* DNAHit::operator new(size_t)
 {
-  if (MolecularDNAHitAllocator == nullptr) {
+  if (MolecularDNAHitAllocator == nullptr)
+  {
     MolecularDNAHitAllocator = new G4Allocator<DNAHit>;
   }
   return (void*)MolecularDNAHitAllocator->MallocSingle();

@@ -64,7 +64,8 @@ void HistoManager::Book()
 
   // Create all histograms as inactivated
   // as we have not yet set nbins, vmin, vmax
-  for (G4int k = 0; k < kMaxHisto; k++) {
+  for (G4int k = 0; k < kMaxHisto; k++)
+  {
     if (k < kMaxAbsor) title = "Edep in absorber " + id[k];
     if (k == kMaxAbsor) title = "total energy deposited";
     if (k > kMaxAbsor) title = "Edep longit. profile (MeV/event) in absorber " + id[k - kMaxAbsor];

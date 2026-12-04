@@ -34,8 +34,9 @@
 #include "G4UImanager.hh"
 
 #include <qmainwindow.h>
+#include <qthread.h>
 
-#include <toolx/Qt/zb_viewer>
+#include <toolx/Qt/zb_viewer.hh>
 
 class G4ToolsSGQtZBDestroyCallback : public QObject
 {
@@ -126,6 +127,14 @@ class G4ToolsSGQtZBViewer : public G4ToolsSGViewer<toolx::Qt::session, toolx::Qt
       }
 
       fSGViewer->enable_keyboard_focus();
+    }
+
+    virtual void FinishView()
+    {
+      // Defer painting from the vis sub-thread to the end-of-run refresh.
+      // Repainting here can deadlock with the GUI thread joining the vis sub-thread.
+      if (!fSGQWidget || QThread::currentThread() != fSGQWidget->thread()) return;
+      parent::FinishView();
     }
 
   protected:

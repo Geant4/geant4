@@ -26,8 +26,8 @@
 /// \file F04TrajectoryPoint.hh
 /// \brief Definition of the F04TrajectoryPoint class
 
-#ifndef F04TrajectoryPoint_h
-#define F04TrajectoryPoint_h 1
+#ifndef F04TRAJECTORYPOINT_H
+#define F04TRAJECTORYPOINT_H
 
 #include "G4Allocator.hh"
 #include "G4StepStatus.hh"
@@ -42,6 +42,7 @@ class G4VProcess;
 class F04TrajectoryPoint : public G4TrajectoryPoint
 {
     //--------
+
   public:  // without description
     //--------
 
@@ -72,6 +73,7 @@ class F04TrajectoryPoint : public G4TrajectoryPoint
     std::vector<G4AttValue>* CreateAttValues() const override;
 
     //---------
+
   private:
     //---------
 

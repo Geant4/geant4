@@ -75,21 +75,20 @@ static std::unordered_map<G4int, G4int> encounteredMaterials;
 // initialize the necessary FLUKA COMMONs,
 // set physics options as requested.
 // ***************************************************************************
-void initialize(G4bool activateCoalescence,
-                G4bool activateHeavyFragmentsEvaporation)
+void initialize(G4bool activateCoalescence, G4bool activateHeavyFragmentsEvaporation)
 {
   G4cout << "        !!!!!!!!!!!!! fluka_interface::initialize()" << G4endl;
 
   // CHECK THAT THE FLUKA-G4 INTERFACE ENV HAS BEEN SOURCED
-  if (std::getenv("FLUKA_PATH") == nullptr) {
-    G4Exception("fluka_interface", "FLUKA-G4 interface environment",
-                FatalException,
-     "FLUKA-G4 interface environment was not sourced.\n"
-     "NB: Do not forget to first compile the FLUKA interface itself.\n"
-     "For example: cd geant4/examples/extended/hadronic/FlukaCern/FlukaInterface/ "
-     "&& make interface && make env\n"
-     "FlukaInterface/env_FLUKA_G4_interface.sh then needs to be sourced\n"
-     "in whichever terminal you want to use the FLUKA interface.\n");
+  if (std::getenv("FLUKA_PATH") == nullptr)
+  {
+    G4Exception("fluka_interface", "FLUKA-G4 interface environment", FatalException,
+                "FLUKA-G4 interface environment was not sourced.\n"
+                "NB: Do not forget to first compile the FLUKA interface itself.\n"
+                "For example: cd geant4/examples/extended/hadronic/FlukaCern/FlukaInterface/ "
+                "&& make interface && make env\n"
+                "FlukaInterface/env_FLUKA_G4_interface.sh then needs to be sourced\n"
+                "in whichever terminal you want to use the FLUKA interface.\n");
   }
 
   // FLUKA ZEROING AND INITIALIZATION ROUTINES.
@@ -142,7 +141,8 @@ void initialize(G4bool activateCoalescence,
   // IMPORTANT
   // ACTIVATE COALESCENCE AND HEAVY FRAGMENTS EVAPORATION HERE!!
   // NB: THEY ARE NOT ACTIVATED BY DEFAULT IN G4!!
-  if (activateCoalescence) {
+  if (activateCoalescence)
+  {
     // ACTIVATE COALESCENCE
     what[0] = 1.;
     what[1] = 0.;
@@ -158,7 +158,8 @@ void initialize(G4bool activateCoalescence,
   // IMPORTANT
   // ACTIVATE HEAVY FRAGMENTS EVAPORATION
   // NB: THEY ARE NOT ACTIVATED BY DEFAULT IN G4!! (right?)
-  if (activateHeavyFragmentsEvaporation) {
+  if (activateHeavyFragmentsEvaporation)
+  {
     what[0] = 3.;
     what[1] = 0.;
     what[2] = 0.;
@@ -181,7 +182,8 @@ void initialize(G4bool activateCoalescence,
   // (it is a resonance anyway!!), but this was a hack inside FLUKA code
   // (not possible from an offical FLUKA release).
   const G4bool activateCharmedHadronTransport = false;
-  if (activateCharmedHadronTransport) {
+  if (activateCharmedHadronTransport)
+  {
     what[0] = 1.;
     what[1] = 0.;
     what[2] = 0.;
@@ -202,8 +204,7 @@ void initialize(G4bool activateCoalescence,
   // Hence synchronize them, in order to get a meaningful printout order.
   cpp_to_fortran::flush();
 
-  G4cout << "        !!!!!!!!!!!!! END OF fluka_interface::initialize()"
-         << G4endl;
+  G4cout << "        !!!!!!!!!!!!! END OF fluka_interface::initialize()" << G4endl;
 }
 
 // ***************************************************************************
@@ -213,15 +214,15 @@ void initialize(G4bool activateCoalescence,
 // In that case, FLUKA will loop on the element's natural isotopic composition,
 // (composition defined in FLUKA data).
 // ***************************************************************************
-G4double computeInelasticScatteringXS(const G4DynamicParticle* projectile,
-                                      const G4int targetZ, const G4int targetA)
+G4double computeInelasticScatteringXS(const G4DynamicParticle* projectile, const G4int targetZ,
+                                      const G4int targetA)
 {
   const G4ParticleDefinition* const projectileDefinition = projectile->GetDefinition();
 
   const G4bool projectileIsGenericHeavyIon =
     (projectileDefinition->IsGeneralIon() && projectileDefinition->GetAtomicNumber() > 2);
-  const G4int projectileFLUKAId = (projectileIsGenericHeavyIon ? -2
-                      : fluka_particle_table::geant2fluka(projectileDefinition));
+  const G4int projectileFLUKAId =
+    (projectileIsGenericHeavyIon ? -2 : fluka_particle_table::geant2fluka(projectileDefinition));
   const G4double projectileKineticEnergy = projectile->GetKineticEnergy() / GeV;
 
   // RENAME INTO FLUKA-WORLD VARIABLES
@@ -240,8 +241,7 @@ G4double computeInelasticScatteringXS(const G4DynamicParticle* projectile,
   // PRINTOUT INTERACTION INFO
 #  if DEBUG
   G4cout << "        !!!!!!!!!!!!! Call computeInelasticScatteringXS:"
-         << " kproj = " << kproj << ", ekproj [GeV] = " << ekproj
-         << ", pproj = " << pproj
+         << " kproj = " << kproj << ", ekproj [GeV] = " << ekproj << ", pproj = " << pproj
          << ", ibtar = " << ibtar << ", ichtar = " << ichtar << G4endl;
 #  endif
 
@@ -253,12 +253,14 @@ G4double computeInelasticScatteringXS(const G4DynamicParticle* projectile,
   G4double atmss = 0.;
 
   // proton or neutron target:
-  if (ibtar == 1) {
+  if (ibtar == 1)
+  {
     flkmat_.mssnum[mmat - 1] = ibtar;
     atmss = static_cast<G4double>(ibtar);
   }
   // single isotope:
-  else if (ibtar > 0) {
+  else if (ibtar > 0)
+  {
     flkmat_.mssnum[mmat - 1] = ibtar;
     G4double bbtar = ibtar;
 #  if DEBUG
@@ -266,17 +268,18 @@ G4double computeInelasticScatteringXS(const G4DynamicParticle* projectile,
 #  endif
     G4int izdumm;
     logical lncmss = false;
-    resnuc_.ammtar = bbtar * AMUGEV
-           + EMVGEV * exmsaz_(bbtar, flkmat_.ztar[mmat - 1], lncmss, izdumm);
+    resnuc_.ammtar =
+      bbtar * AMUGEV + EMVGEV * exmsaz_(bbtar, flkmat_.ztar[mmat - 1], lncmss, izdumm);
     atmss = resnuc_.ammtar / AMUGEV;
   }
   // element:
-  else {
+  else
+  {
     flkmat_.mssnum[mmat - 1] = 0;
     atmss = ZERZER;
     // Loop on the stable isotopes
-    for (G4int is = (isotop_.isondx[ichtar - 1][0] - 1);
-         is <= (isotop_.isondx[ichtar - 1][1] - 1); ++is)
+    for (G4int is = (isotop_.isondx[ichtar - 1][0] - 1); is <= (isotop_.isondx[ichtar - 1][1] - 1);
+         ++is)
     {
       G4double bbtar = isotop_.isomnm[is];
 #  if DEBUG
@@ -284,8 +287,8 @@ G4double computeInelasticScatteringXS(const G4DynamicParticle* projectile,
 #  endif
       G4int izdumm;
       logical lncmss = false;
-      resnuc_.ammtar = bbtar * AMUGEV
-            + EMVGEV * exmsaz_(bbtar, flkmat_.ztar[mmat - 1], lncmss, izdumm);
+      resnuc_.ammtar =
+        bbtar * AMUGEV + EMVGEV * exmsaz_(bbtar, flkmat_.ztar[mmat - 1], lncmss, izdumm);
       atmss = atmss + resnuc_.ammtar / AMUGEV * isotop_.abuiso[is];
     }
   }
@@ -294,29 +297,30 @@ G4double computeInelasticScatteringXS(const G4DynamicParticle* projectile,
 
 #  if DEBUG
   G4cout << "flkmat_.amss [mmat - 1] = " << flkmat_.amss[mmat - 1]
-         << ", flkmat_.msindx [mmat - 1] = " << flkmat_.msindx[mmat - 1]
-         << G4endl;
+         << ", flkmat_.msindx [mmat - 1] = " << flkmat_.msindx[mmat - 1] << G4endl;
 #  endif
 
   // COMPUTES XS
   G4double sigrea = 0.;
 
   // electron / positron
-  if (kproj == 3 || kproj == 4) {
+  if (kproj == 3 || kproj == 4)
+  {
     sigrea = ZERZER;
   }
   // photon
-  else if (kproj == 7) {
+  else if (kproj == 7)
+  {
 #  if DEBUG
     G4cout << "CALL PPHCHO" << G4endl;
 #  endif
     G4double pphnsg = ZERZER;
     pphcho_(ekin, mmat, pphnsg, false);
-    sigrea = pphnsg / flkmat_.rho[mmat - 1]
-           * flkmat_.amss[mmat - 1] / AVOGAD * 1.E+27;
+    sigrea = pphnsg / flkmat_.rho[mmat - 1] * flkmat_.amss[mmat - 1] / AVOGAD * 1.E+27;
   }
   // standard case
-  else {
+  else
+  {
 #  if DEBUG
     G4cout << "CALL SIGINM" << G4endl;
 #  endif
@@ -333,8 +337,7 @@ G4double computeInelasticScatteringXS(const G4DynamicParticle* projectile,
     // are set to 0 when kE/n < EKSIG0.
     // See SIGTAB->SGTINL (initialization) and the runtime calls
     // to SGTTOT (from KASKAD).
-    if (projectileKineticEnergyPerNucleon < EKSIG0 && kproj != 12
-        && kproj != 19 && kproj != 24
+    if (projectileKineticEnergyPerNucleon < EKSIG0 && kproj != 12 && kproj != 19 && kproj != 24
         && kproj != 25  // neutron kaons
         && kproj != 9  // antineutron
         && kproj != -3  // deuteron
@@ -342,15 +345,16 @@ G4double computeInelasticScatteringXS(const G4DynamicParticle* projectile,
     {
       sigrea = 0.;
     }
-    else {
+    else
+    {
       G4double zldum = ZERZER;
       siginm_(kproj, mmat, ekin, pproj, sigrea, zldum);
     }
   }
 
 #  if DEBUG
-  G4cout << " Adopted reaction sigma :" << cpp_utils::sformat("%#9.4f", sigrea)
-         << "[mb]." << G4endl;
+  G4cout << " Adopted reaction sigma :" << cpp_utils::sformat("%#9.4f", sigrea) << "[mb]."
+         << G4endl;
 #  endif
 
   // FLUKA returned XS in mb
@@ -370,8 +374,7 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
   const G4bool projectileIsGenericHeavyIon =
     (projectileDefinition->IsGeneralIon() && projectileDefinition->GetAtomicNumber() > 2);
   const G4int projectileFLUKAId =
-    (projectileIsGenericHeavyIon ? -2
-    : fluka_particle_table::geant2fluka(projectileDefinition));
+    (projectileIsGenericHeavyIon ? -2 : fluka_particle_table::geant2fluka(projectileDefinition));
   const G4int projectileA =
     (projectileIsGenericHeavyIon ? projectileDefinition->GetAtomicMass() : 0);
   const G4int projectileZ =
@@ -385,9 +388,9 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
   G4double tyy = projectileDirection.y();
   G4double tzz = projectileDirection.z();*/
   // Should NOT propagate the track/projectile's direction (dir) from Geant4:
-  // the FLUKA event generator should work in a local frame 
+  // the FLUKA event generator should work in a local frame
   // whose localZ is the projectile direction.
-  // Geant4 is in charge of transforming the final state 
+  // Geant4 is in charge of transforming the final state
   // from that local frame back to the lab (rotateUz), using the cached
   // projectile direction.
   G4double txx = 0.;
@@ -405,8 +408,7 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
 
   // PRINTOUT INTERACTION INFO
 #  if DEBUG
-  G4cout << std::setprecision(16)
-         << "        !!!!!!!!!!!!! Call setNuclearInelasticFinalState:"
+  G4cout << std::setprecision(16) << "        !!!!!!!!!!!!! Call setNuclearInelasticFinalState:"
          << " kproj = " << kproj << ", ekproj [GeV] = "
          << ekproj
          //<< ", pproj = " << pproj
@@ -414,18 +416,20 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
 #  endif
 
   // Some initialization magic directly taken from FLUKA
-  if (kproj == -1 || kproj == -8 || kproj == -9 || kproj == -13
-      || kproj == -14 || kproj == -23
-      || kproj == -15 || kproj == -16 || kproj == -24 || kproj == -25
-      || kproj == -11 || kproj == -7)
+  if (kproj == -1 || kproj == -8 || kproj == -9 || kproj == -13 || kproj == -14 || kproj == -23
+      || kproj == -15 || kproj == -16 || kproj == -24 || kproj == -25 || kproj == -11
+      || kproj == -7)
   {
-    if (-kproj != 7) {
+    if (-kproj != 7)
+    {
       parevt_.lpreex = false;
       parevt_.lhlfix = false;
     }
   }
-  else if (kproj >= 94 && kproj < 49999) {
-    if ((kproj - 100) != 7) {
+  else if (kproj >= 94 && kproj < 49999)
+  {
+    if ((kproj - 100) != 7)
+    {
       parevt_.lpreex = false;
       parevt_.lhlfix = false;
     }
@@ -433,7 +437,8 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
   updateFLUKAProjectileId(kproj);
 
   // ION CASE
-  if (kproj == -2) {
+  if (kproj == -2)
+  {
 #  if DEBUG
     G4cout << "iaproj = " << iaproj << ", izproj = " << izproj << G4endl;
 #  endif
@@ -449,7 +454,8 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
   beamcm_.pbeam = -ekmax;
 
   // ION CASE
-  if (kproj == -2) {
+  if (kproj == -2)
+  {
     beamcm_.ijhion = izproj * 1000 + iaproj;
     beamcm_.ijhion = beamcm_.ijhion * 100 + KXHEAV;
     G4int ionid = beamcm_.ijhion;
@@ -479,12 +485,14 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
   G4int mmat = -1;
   const G4int targetLinearizedIndex = targetZ * 100000 + targetA;
   const auto& foundMaterial = encounteredMaterials.find(targetLinearizedIndex);
-  if (foundMaterial == encounteredMaterials.end()) {
+  if (foundMaterial == encounteredMaterials.end())
+  {
     initializeMaterial = true;
     mmat = 4 + encounteredMaterials.size();
     encounteredMaterials.insert(std::make_pair(targetLinearizedIndex, mmat));
   }
-  else {
+  else
+  {
     initializeMaterial = false;
     mmat = foundMaterial->second;
   }
@@ -496,7 +504,8 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
 #  endif
 
   // INITIALIZE MATERIAL IF NEEDED.
-  if (initializeMaterial) {
+  if (initializeMaterial)
+  {
     // This was also placed in initialization (but for dummy mmat = 3)
     // FLuKa MATerial properties and atomic data
     flkmat_.icomp[mmat - 1] = 0;
@@ -508,11 +517,13 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
     flkmat_.ztar[mmat - 1] = std::abs(ichtar);
 
     //  No hole freezing:
-    if (ichtar > 0) {
+    if (ichtar > 0)
+    {
       parevt_.lhlfix = false;
     }
     // "Hole" freezing:
-    else {
+    else
+    {
       parevt_.lhlfix = true;
       ichtar = -ichtar;
     }
@@ -528,7 +539,8 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
 
     G4double atmss = 0.;
     //  Proton or neutron target:
-    if (ibtar == 1) {
+    if (ibtar == 1)
+    {
       flkmat_.mssnum[mmat - 1] = ibtar;
 
       atmss = static_cast<G4double>(ibtar);
@@ -540,8 +552,7 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
 #  endif
       G4int izdum;
       logical lncmss = true;
-      resnuc_.amnres = bbres * AMUC12
-                     + EMVGEV * exmsaz_(bbres, zzres, lncmss, izdum);
+      resnuc_.amnres = bbres * AMUC12 + EMVGEV * exmsaz_(bbres, zzres, lncmss, izdum);
 #  if DEBUG
       G4cout << "CALL amnama" << G4endl;
 #  endif
@@ -551,14 +562,14 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
 #  if DEBUG
       G4cout << "PROTON / NEUTRON CALL WSTOAP" << G4endl;
 #  endif
-      wstoap_(niso, iaiso.data(), iziso.data(), iiiso.data(),
-              lrmsch, lrd1o2, ltrasp, 0);  // 8
+      wstoap_(niso, iaiso.data(), iziso.data(), iiiso.data(), lrmsch, lrd1o2, ltrasp, 0);  // 8
 #  if DEBUG
       cpp_to_fortran::flush();
 #  endif
     }
     //  Single isotope:
-    else if (ibtar > 0) {
+    else if (ibtar > 0)
+    {
       logical setIsotope = false;
 
       flkmat_.mssnum[mmat - 1] = ibtar;
@@ -568,8 +579,8 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
 #  endif
       G4int izdumm;
       logical lncmss = false;
-      resnuc_.ammtar = bbtar * AMUGEV
-             + EMVGEV * exmsaz_(bbtar, flkmat_.ztar[mmat - 1], lncmss, izdumm);
+      resnuc_.ammtar =
+        bbtar * AMUGEV + EMVGEV * exmsaz_(bbtar, flkmat_.ztar[mmat - 1], lncmss, izdumm);
 
       atmss = resnuc_.ammtar / AMUGEV;
 
@@ -583,25 +594,29 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
       for (G4int is = (isotop_.isondx[ichtar - 1][0] - 1);
            is <= (isotop_.isondx[ichtar - 1][1] - 1); ++is)
       {
-        if (isotop_.isomnm[is] == ibtar) {
+        if (isotop_.isomnm[is] == ibtar)
+        {
           iiiso[0] = is + 1;
           setIsotope = true;
           break;
         }
       }
-      if (!setIsotope) {
+      if (!setIsotope)
+      {
         //  Loop on the "quasi" stable isotopes
         for (G4int iq = (isotop_.isqndx[ichtar - 1][0] - 1);
              iq <= (isotop_.isqndx[ichtar - 1][1] - 1); ++iq)
         {
-          if (isotop_.isqmnm[iq] == ibtar) {
+          if (isotop_.isqmnm[iq] == ibtar)
+          {
             iiiso[0] = NSTBIS + iq + 1;
             setIsotope = true;
             break;
           }
         }
       }
-      if (!setIsotope) {
+      if (!setIsotope)
+      {
         iiiso[0] = NTSTIS + 1;
       }
 
@@ -612,16 +627,17 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
       // WARNING: This call is extremely time-consuming
       // (hence the need to call it only the first time the material
       // is encountered).
-      if (nucgid_.rhotab[ibtar - 2] < 0.1) {
+      if (nucgid_.rhotab[ibtar - 2] < 0.1)
+      {
 #  if DEBUG
         G4cout << "ISOTOPE CALL WSTOAP" << G4endl;
 #  endif
-        wstoap_(niso, iaiso.data(), iziso.data(), iiiso.data(),
-                lrmsch, lrd1o2, ltrasp, 0);
+        wstoap_(niso, iaiso.data(), iziso.data(), iiiso.data(), lrmsch, lrd1o2, ltrasp, 0);
       }
     }
     // Element:
-    else {
+    else
+    {
       flkmat_.mssnum[mmat - 1] = 0;
 
       atmss = ZERZER;
@@ -638,29 +654,31 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
 #  endif
         G4int izdumm;
         logical lncmss = false;
-        resnuc_.ammtar = bbtar * AMUGEV
-              + EMVGEV * exmsaz_(bbtar, flkmat_.ztar[mmat - 1], lncmss, izdumm);
+        resnuc_.ammtar =
+          bbtar * AMUGEV + EMVGEV * exmsaz_(bbtar, flkmat_.ztar[mmat - 1], lncmss, izdumm);
 
         atmss = atmss + resnuc_.ammtar / AMUGEV * isotop_.abuiso[is];
 
-        if (isotop_.isomnm[is] > 1) {
+        if (isotop_.isomnm[is] > 1)
+        {
           nucgid_.rhotab[isotop_.isomnm[is] - 2] = ZERZER;
           niso = niso + 1;
           iaiso.emplace_back(isotop_.isomnm[is]);
           iziso.emplace_back(ichtar);
           iiiso.emplace_back(is + 1);
-          if (nucgid_.rhotab[isotop_.isomnm[is] - 2] < 0.1) {
+          if (nucgid_.rhotab[isotop_.isomnm[is] - 2] < 0.1)
+          {
             iwstop = iwstop + 1;
           }
         }
       }
       // Initialize nuclear geometry data
-      if (iwstop > 0) {
+      if (iwstop > 0)
+      {
 #  if DEBUG
         G4cout << "ELEMENT CALL WSTOAP" << G4endl;
 #  endif
-        wstoap_(niso, iaiso.data(), iziso.data(), iiiso.data(),
-                lrmsch, lrd1o2, ltrasp, 0);  // 8
+        wstoap_(niso, iaiso.data(), iziso.data(), iiiso.data(), lrmsch, lrd1o2, ltrasp, 0);  // 8
 #  if DEBUG
         cpp_to_fortran::flush();
 #  endif
@@ -672,73 +690,78 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
 
   // NUCLEON DECAY INITIALIZATION
   G4int kkproj = kproj;
-  if (kkproj >= 312500000) {
+  if (kkproj >= 312500000)
+  {
 #  if DEBUG
     G4cout << "CALL NCDCYI" << G4endl;
 #  endif
     ncdcyi_(kproj, kkproj, mmat);
 #  if DEBUG
     G4cout << G4endl;
-    G4cout << "   " << chpprp_.prname[ndnicm_.ndnitr + 6]
-           << " decay into:" << G4endl;
+    G4cout << "   " << chpprp_.prname[ndnicm_.ndnitr + 6] << " decay into:" << G4endl;
     G4cout << G4endl;
-    for (G4int is = 1; is <= ndnicm_.ncdcsc; ++is) {
-      G4cout << "             " << chpprp_.prname[ndnicm_.kncdcs[is] + 6]
-             << G4endl;
+    for (G4int is = 1; is <= ndnicm_.ncdcsc; ++is)
+    {
+      G4cout << "             " << chpprp_.prname[ndnicm_.kncdcs[is] + 6] << G4endl;
     }
     G4cout << G4endl;
     G4cout << "CALL NCDCYR" << G4endl;
 #  endif
     ncdcyr_();
   }
-  else if (kkproj >= 49999) {
+  else if (kkproj >= 49999)
+  {
     const G4double ahelp = kkproj;
     const G4int iahelp = std::round(ahelp * 1.E-04) * 10000;
     kproj = iahelp / 10000;
   }
-  else {
+  else
+  {
     ndnicm_.ndnitr = 0;
     ndnicm_.ncdcsc = 0;
   }
 
   // STATUS SUMMARY
 #  if DEBUG
-  if (parevt_.lpreex) {
-    G4cout << "    Most energetic intranuclear interactions treated explicitly"
-           << G4endl;
+  if (parevt_.lpreex)
+  {
+    G4cout << "    Most energetic intranuclear interactions treated explicitly" << G4endl;
   }
-  else {
-    G4cout << "    No explicit treatment of intranuclear interactions"
-           << G4endl;
+  else
+  {
+    G4cout << "    No explicit treatment of intranuclear interactions" << G4endl;
   }
 
-  if (parevt_.lhlfix) {
+  if (parevt_.lhlfix)
+  {
     G4cout << G4endl;
     G4cout << "    Explicitly treated holes frozen " << G4endl;
   }
-  if (parevt_.lparwv) {
+  if (parevt_.lparwv)
+  {
     G4cout << G4endl;
     G4cout << "    De Broglie w.l. applied " << G4endl;
   }
-  if (incpot_.lrhfl1[currpt_.iptcur - 1]) {
+  if (incpot_.lrhfl1[currpt_.iptcur - 1])
+  {
     G4cout << G4endl;
-    G4cout << "    Target nucleon center distribution unfolded and used"
-           << G4endl;
+    G4cout << "    Target nucleon center distribution unfolded and used" << G4endl;
   }
-  if (incpot_.lrhfl2[currpt_.iptcur - 1]) {
+  if (incpot_.lrhfl2[currpt_.iptcur - 1])
+  {
     G4cout << G4endl;
-    G4cout << "    Projectile RMS radius folded with the density distribution"
-           << G4endl;
+    G4cout << "    Projectile RMS radius folded with the density distribution" << G4endl;
   }
-  if (incpot_.lrhfl3[currpt_.iptcur - 1]) {
+  if (incpot_.lrhfl3[currpt_.iptcur - 1])
+  {
     G4cout << G4endl;
-    G4cout << "    Effective range for pion-nuc. G4int. folded in the pion pot."
-           << G4endl;
+    G4cout << "    Effective range for pion-nuc. G4int. folded in the pion pot." << G4endl;
   }
 #  endif
 
   // ELD
-  if (paprop_.ichrge[kproj + 6] == 0) {
+  if (paprop_.ichrge[kproj + 6] == 0)
+  {
     cmelds_.leldss = false;
   }
 
@@ -756,11 +779,9 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
 
 #  if DEBUG
   G4cout << G4endl;
-  const G4String particleName =
-        fortran_to_cpp::convertString(chpprp_.prname[kproj + 6], 8);
+  const G4String particleName = fortran_to_cpp::convertString(chpprp_.prname[kproj + 6], 8);
 
-  G4cout << "  Projectile: " << particleName << " E ="
-         << cpp_utils::sformat("%#9.4f", ekin)
+  G4cout << "  Projectile: " << particleName << " E =" << cpp_utils::sformat("%#9.4f", ekin)
          << " GeV" << G4endl;
 #  endif
 
@@ -782,7 +803,8 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
   cpp_to_fortran::flush();
 #  endif
 
-  if (resnuc_.lfkevt) {
+  if (resnuc_.lfkevt)
+  {
     nucge2_.opacty = AINFNT;
   }
 
@@ -796,13 +818,14 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
 #  if DEBUG
   G4cout << "Number of secondaries = " << genstk_.np << G4endl;
 #  endif
-  for (G4int secondaryIndex = 0; secondaryIndex < genstk_.np; ++secondaryIndex) {
+  for (G4int secondaryIndex = 0; secondaryIndex < genstk_.np; ++secondaryIndex)
+  {
     const G4int flukaId = genstk_.kpart[secondaryIndex];
 
     // Map FLUKA Id to G4 id.
-    const G4ParticleDefinition* const definition =
-          fluka_particle_table::fluka2geant(flukaId);
-    if (!definition) {
+    const G4ParticleDefinition* const definition = fluka_particle_table::fluka2geant(flukaId);
+    if (!definition)
+    {
       G4cout << "ERROR! FLUKA to G4 particle id conversion."
              << " Could not find FLUKA id = " << flukaId << G4endl;
     }
@@ -811,7 +834,7 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
     const G4double momentumX = genstk_.cxr[secondaryIndex];
     const G4double momentumY = genstk_.cyr[secondaryIndex];
     const G4double momentumZ = genstk_.czr[secondaryIndex];
-    const G4double kineticEnergy = genstk_.tki[secondaryIndex] * GeV; // GeV in FLUKA
+    const G4double kineticEnergy = genstk_.tki[secondaryIndex] * GeV;  // GeV in FLUKA
 
 #  if DEBUG
     G4cout << "FLUKA id = " << flukaId << G4endl;
@@ -822,8 +845,7 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
            << ", momentumZ = " << momentumZ << G4endl;
 #  endif
 
-    const G4ThreeVector momentumDirection =
-          G4ThreeVector(momentumX, momentumY, momentumZ);
+    const G4ThreeVector momentumDirection = G4ThreeVector(momentumX, momentumY, momentumZ);
 
     G4DynamicParticle* const secondaryParticle =
       new G4DynamicParticle(definition, momentumDirection, kineticEnergy);
@@ -835,24 +857,28 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
   G4cout << G4endl;
   G4cout << "Number of heavy fragments = " << fheavy_.npheav << G4endl;
 #  endif
-  for (G4int fragmentIndex = 0; fragmentIndex < fheavy_.npheav; ++fragmentIndex) {
+  for (G4int fragmentIndex = 0; fragmentIndex < fheavy_.npheav; ++fragmentIndex)
+  {
     const G4int flukaId = -fheavy_.kheavy[fragmentIndex];
 
     // Map FLUKA Id to G4 id.
     const G4ParticleDefinition* definition = nullptr;
-    if (flukaId >= -6 && flukaId <= -3) {
+    if (flukaId >= -6 && flukaId <= -3)
+    {
       definition = fluka_particle_table::fluka2geant(flukaId);
 #  if DEBUG
       G4cout << "fluka_particle_table::fluka2geant(flukaId) = "
              << fluka_particle_table::fluka2geant(flukaId) << G4endl;
 #  endif
     }
-    else {
+    else
+    {
       const G4int A = fheavy_.ibheav[-flukaId - 1];
       const G4int Z = fheavy_.icheav[-flukaId - 1];
       definition = G4IonTable::GetIonTable()->GetIon(Z, A);
     }
-    if (!definition) {
+    if (!definition)
+    {
       G4cout << "ERROR! FLUKA to G4 particle id conversion."
              << " Could not find FLUKA id = " << flukaId << G4endl;
     }
@@ -861,7 +887,7 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
     const G4double momentumX = fheavy_.cxheav[fragmentIndex];
     const G4double momentumY = fheavy_.cyheav[fragmentIndex];
     const G4double momentumZ = fheavy_.czheav[fragmentIndex];
-    const G4double kineticEnergy = fheavy_.tkheav[fragmentIndex] * GeV; // GeV in FLUKA
+    const G4double kineticEnergy = fheavy_.tkheav[fragmentIndex] * GeV;  // GeV in FLUKA
 
 #  if DEBUG
     G4cout << "FLUKA id = " << flukaId << G4endl;
@@ -872,8 +898,7 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
            << ", momentumZ = " << momentumZ << G4endl;
 #  endif
 
-    const G4ThreeVector momentumDirection =
-          G4ThreeVector(momentumX, momentumY, momentumZ);
+    const G4ThreeVector momentumDirection = G4ThreeVector(momentumX, momentumY, momentumZ);
 
     G4DynamicParticle* const heavyFragment =
       new G4DynamicParticle(definition, momentumDirection, kineticEnergy);
@@ -885,11 +910,13 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
   const G4int residualNucleusA = resnuc_.ibres;
   const G4int residualNucleusZ = resnuc_.icres;
 
-  if (residualNucleusA > 0 && residualNucleusZ != 0) {
+  if (residualNucleusA > 0 && residualNucleusZ != 0)
+  {
     // Map FLUKA Id to G4 id.
     const G4ParticleDefinition* const definition =
       G4IonTable::GetIonTable()->GetIon(residualNucleusZ, residualNucleusA);
-    if (!definition) {
+    if (!definition)
+    {
       G4cout << "ERROR! FLUKA to G4 particle id conversion."
              << " Could not find residual nucleus A = " << residualNucleusA
              << ", Z = " << residualNucleusZ << G4endl;
@@ -903,15 +930,13 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
 
 #  if DEBUG
     G4cout << G4endl;
-    G4cout << "Residual nucleus A = " << residualNucleusA
-           << ", Z = " << residualNucleusZ
-           << ", kineticEnergy [MeV] = " << resnuc_.ekres
-           << ", momentum [MeV] = " << resnuc_.ptres
+    G4cout << "Residual nucleus A = " << residualNucleusA << ", Z = " << residualNucleusZ
+           << ", kineticEnergy [MeV] = " << resnuc_.ekres << ", momentum [MeV] = " << resnuc_.ptres
            << G4endl;
 #  endif
 
     const G4ThreeVector momentumDirection =
-      G4ThreeVector(momentumX/momentum, momentumY/momentum, momentumZ/momentum);
+      G4ThreeVector(momentumX / momentum, momentumY / momentum, momentumZ / momentum);
 
     G4DynamicParticle* const residualNucleus =
       new G4DynamicParticle(definition, momentumDirection, kineticEnergy);
@@ -943,14 +968,14 @@ void setNuclearInelasticFinalState(G4HadFinalState* const finalState,
 // ***************************************************************************
 void updateFLUKAProjectileId(G4int& kproj)
 {
-  if (kproj == -1 || kproj == -8 || kproj == -9 || kproj == -13
-      || kproj == -14 || kproj == -23
-      || kproj == -15 || kproj == -16 || kproj == -24 || kproj == -25
-      || kproj == -11 || kproj == -7)
+  if (kproj == -1 || kproj == -8 || kproj == -9 || kproj == -13 || kproj == -14 || kproj == -23
+      || kproj == -15 || kproj == -16 || kproj == -24 || kproj == -25 || kproj == -11
+      || kproj == -7)
   {
     kproj = -kproj;
   }
-  else if (kproj >= 94 && kproj < 49999) {
+  else if (kproj >= 94 && kproj < 49999)
+  {
     kproj = kproj - 100;
   }
 }
@@ -962,24 +987,26 @@ void updateFLUKAProjectileId(G4int& kproj)
 void transformNonSupportedHadrons(G4int& kproj, G4double& ekproj)
 {
   // K0S or K0L -> K0 or K0bar
-  if (kproj == 12 || kproj == 19) {
-    if (G4UniformRand() > 0.5) {
+  if (kproj == 12 || kproj == 19)
+  {
+    if (G4UniformRand() > 0.5)
+    {
       kproj = 24;
     }
-    else {
+    else
+    {
       kproj = 25;
     }
     // NB: No need to modify kinetic energy / momentum here,
     // since the mass is unchanged.
   }
   // Special FLUKA K0 should be a K0
-  else if (kproj == 26) {
+  else if (kproj == 26)
+  {
     kproj = 23;
   }
-  else if (kproj == 17 || kproj == 18 || kproj == 20 || kproj == 21
-           || kproj == 22 || kproj == 30
-           || kproj == 31 || kproj == 32 || kproj == 33
-           || kproj == 34 || kproj == 35 || kproj == 36
+  else if (kproj == 17 || kproj == 18 || kproj == 20 || kproj == 21 || kproj == 22 || kproj == 30
+           || kproj == 31 || kproj == 32 || kproj == 33 || kproj == 34 || kproj == 35 || kproj == 36
            || kproj == 37 || kproj == 38 || kproj == 39)
   {
     // Boolean used to signal that we are changing particle id.
@@ -991,63 +1018,78 @@ void transformNonSupportedHadrons(G4int& kproj, G4double& ekproj)
     // change particle: see eventv
 
     // lambda -> neutron
-    if (kproj == 17) {
+    if (kproj == 17)
+    {
       kproj = 8;
     }
     // antilambda -> antineutron
-    else if (kproj == 18) {
+    else if (kproj == 18)
+    {
       kproj = 9;
     }
     // sigma- -> neutron
-    else if (kproj == 20) {
+    else if (kproj == 20)
+    {
       kproj = 8;
     }
     // sigma+ -> proton
-    else if (kproj == 21) {
+    else if (kproj == 21)
+    {
       kproj = 1;
     }
     // sigma0 -> neutron
-    else if (kproj == 22) {
+    else if (kproj == 22)
+    {
       kproj = 8;
     }
     // virtual vector meson -> pi0
-    else if (kproj == 30) {
+    else if (kproj == 30)
+    {
       kproj = 23;
     }
     // antisigma- -> antiproton
-    else if (kproj == 31) {
+    else if (kproj == 31)
+    {
       kproj = 2;
     }
     // antiSigma0 -> antineutron
-    else if (kproj == 32) {
+    else if (kproj == 32)
+    {
       kproj = 9;
     }
     // antiSigma+ -> antineutron
-    else if (kproj == 33) {
+    else if (kproj == 33)
+    {
       kproj = 9;
     }
     // xsi0 -> neutron
-    else if (kproj == 34) {
+    else if (kproj == 34)
+    {
       kproj = 8;
     }
     // antixsi0 -> antineutron
-    else if (kproj == 35) {
+    else if (kproj == 35)
+    {
       kproj = 9;
     }
     // xsi- -> proton
-    else if (kproj == 36) {
+    else if (kproj == 36)
+    {
       kproj = 1;
     }
     // antiXsi+ -> antiproton
-    else if (kproj == 37) {
+    else if (kproj == 37)
+    {
       kproj = 2;
     }
     // omega- -> proton
-    else if (kproj == 38) {
+    else if (kproj == 38)
+    {
       kproj = 1;
     }
     // antiomega+ -> antiproton
-    else if (kproj == 39) {
+    else if (kproj == 39)
+    {
       kproj = 2;
     }
 
@@ -1062,11 +1104,9 @@ void transformNonSupportedHadrons(G4int& kproj, G4double& ekproj)
 // ***************************************************************************
 // Kinetic energy and momentum utility from FLUKA.
 // ***************************************************************************
-std::pair<G4double, G4double>
-getKineticEnergyAndMomentum(const G4double ekproj, const G4int kproj)
+std::pair<G4double, G4double> getKineticEnergyAndMomentum(const G4double ekproj, const G4int kproj)
 {
-  const G4double ekin = ekproj
-                      * (kproj != -2 ? 1. : paprop_.am[-2 + 6] / AMUC12);
+  const G4double ekin = ekproj * (kproj != -2 ? 1. : paprop_.am[-2 + 6] / AMUC12);
   const G4double pproj = std::sqrt(ekin * (ekin + TWOTWO * paprop_.am[kproj + 6]));
   return {ekin, pproj};
 }

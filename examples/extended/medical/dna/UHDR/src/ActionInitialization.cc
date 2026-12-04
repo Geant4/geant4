@@ -43,12 +43,11 @@
 #include "G4H2O.hh"
 #include "G4Molecule.hh"
 #include "G4MoleculeGun.hh"
-#include "G4Scheduler.hh"
 #include "G4RunManager.hh"
+#include "G4Scheduler.hh"
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-ActionInitialization::ActionInitialization()
-  : G4VUserActionInitialization()
+ActionInitialization::ActionInitialization() : G4VUserActionInitialization()
 {
   DefineCommands();
 }
@@ -65,12 +64,15 @@ void ActionInitialization::BuildForMaster() const
 void ActionInitialization::Build() const
 {
   PulseAction* pPulseAction = nullptr;
-  if (fActivePulse) {  // Le Tuan Anh: define if fActivePulse
-    if (fUseInterPulse) {
+  if (fActivePulse)
+  {  // Le Tuan Anh: define if fActivePulse
+    if (fUseInterPulse)
+    {
       pPulseAction =
         new InterPulseAction(fPulseStructure, fUseHistoInput, fPulsePeriod, fNumberOfPulse);
     }
-    else {
+    else
+    {
       pPulseAction = new PulseAction(fPulseStructure, fUseHistoInput);
     }
 
@@ -82,10 +84,11 @@ void ActionInitialization::Build() const
   auto pRunAction = new RunAction();
   SetUserAction(pRunAction);
 
-  if (G4DNAChemistryManager::IsActivated()) {
+  if (G4DNAChemistryManager::IsActivated())
+  {
     SetUserAction(new StackingAction());
     const auto* fpDetector = dynamic_cast<const DetectorConstruction*>(
-    G4RunManager::GetRunManager()->GetUserDetectorConstruction());
+      G4RunManager::GetRunManager()->GetUserDetectorConstruction());
     auto pChemWorld = fpDetector->GetChemistryWorld();
     auto pScavenger = std::make_unique<G4DNAScavengerMaterial>(pChemWorld);
     // To counter Scavenger

@@ -25,33 +25,33 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
 //
 // ********************************************************************
 //
-// GRRun.cc
-//   Gorad Run class that handles filling histograms and profile plots
-//   with scores accumulated by scoeres for each event.
-//
 // History
-//   September 8th, 2020 : first implementation
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 
 #include "GRRun.hh"
+
 #include "GRRunAction.hh"
 
 #include "G4AnalysisManager.hh"
 #include "G4MultiFunctionalDetector.hh"
+#include "G4PrimaryParticle.hh"
+#include "G4PrimaryVertex.hh"
 #include "G4VPrimitiveScorer.hh"
 
-#include "G4PrimaryVertex.hh"
-#include "G4PrimaryParticle.hh"
-
-GRRun::GRRun(GRRunAction* ra) : G4Run(),pRA(ra)
+GRRun::GRRun(GRRunAction* ra) : G4Run(), pRA(ra)
 {
   ;
 }
@@ -63,80 +63,86 @@ GRRun::~GRRun()
 
 void GRRun::RecordEvent(const G4Event* anEvent)
 {
-  
   numberOfEvent++;  // This is an original line.
 
   G4HCofThisEvent* pHCE = anEvent->GetHCofThisEvent();
 
   auto analysisManager = G4AnalysisManager::Instance();
   auto map = pRA->IDMap;
-  for(auto itr : map)
+  for (auto itr : map)
   {
-    if(itr.second->pplotter!=nullptr) continue; // directly plotted by the PrimitivePlotter
+    if (itr.second->pplotter != nullptr) continue;  // directly plotted by the PrimitivePlotter
 
     auto cID = itr.second->collID;
     auto hID = itr.second->histID;
     auto hTyp = itr.second->histType;
 
-    if(hTyp==1) // 1D histogram
+    if (hTyp == 1)  // 1D histogram
     {
-      if(cID>=0) // scorer
+      if (cID >= 0)  // scorer
       {
-        if(!pHCE) continue;
+        if (!pHCE) continue;
         auto score = (G4THitsMap<G4double>*)(pHCE->GetHC(cID));
         G4double val = 0.;
-        for(auto hItr : *score)
+        for (auto hItr : *score)
         {
-          if(itr.second->idx==-1 || itr.second->idx==hItr.first)
-          { val += *(hItr.second); }
+          if (itr.second->idx == -1 || itr.second->idx == hItr.first)
+          {
+            val += *(hItr.second);
+          }
         }
-        analysisManager->FillH1(hID,val);
+        analysisManager->FillH1(hID, val);
       }
-      else // primary particle
+      else  // primary particle
       {
         auto pv = anEvent->GetPrimaryVertex();
-        while(pv)
+        while (pv)
         {
           auto pp = pv->GetPrimary();
-          while(pp)
+          while (pp)
           {
             auto primE = pp->GetKineticEnergy();
             G4double weight = 1.0;
-            if(itr.second->biasf) weight = pp->GetWeight();
-            analysisManager->FillH1(hID,primE,weight);
+            if (itr.second->biasf) weight = pp->GetWeight();
+            analysisManager->FillH1(hID, primE, weight);
             pp = pp->GetNext();
           }
           pv = pv->GetNext();
         }
-      }  
+      }
     }
 
-    else if(hTyp==2) // 1D profile plot
+    else if (hTyp == 2)  // 1D profile plot
     {
-      if(!pHCE) continue;
+      if (!pHCE) continue;
       auto score = (G4THitsMap<G4double>*)(pHCE->GetHC(cID));
-      for(auto hItr : *score)
-      { analysisManager->FillP1(hID,G4double(hItr.first),*(hItr.second)); }
+      for (auto hItr : *score)
+      {
+        analysisManager->FillP1(hID, G4double(hItr.first), *(hItr.second));
+      }
     }
-    
   }
 
   auto ntmap = pRA->NTMap;
-  if(ntmap.size()>0) 
+  if (ntmap.size() > 0)
   {
-    for(auto ntitr : ntmap)
+    G4int hID = -1;
+    for (auto ntitr : ntmap)
     {
       auto colID = ntitr.first;
+      hID = ntitr.second->histID;
       auto cID = ntitr.second->collID;
       G4double val = 0.;
-      if(cID>=0)
+      if (cID >= 0)
       {
-        if(!pHCE) continue;
+        if (!pHCE) continue;
         auto score = (G4THitsMap<G4double>*)(pHCE->GetHC(cID));
-        for(auto hItr : *score)
+        for (auto hItr : *score)
         {
-          if(ntitr.second->idx==-1 || ntitr.second->idx==hItr.first)
-          { val += *(hItr.second); }
+          if (ntitr.second->idx == -1 || ntitr.second->idx == hItr.first)
+          {
+            val += *(hItr.second);
+          }
         }
       }
       else
@@ -145,16 +151,13 @@ void GRRun::RecordEvent(const G4Event* anEvent)
         auto pp = pv->GetPrimary();
         val = pp->GetKineticEnergy();
       }
-      analysisManager->FillNtupleDColumn(colID,val*(ntitr.second->fuct));
+      analysisManager->FillNtupleDColumn(hID, colID, val * (ntitr.second->fuct));
     }
-    analysisManager->AddNtupleRow();
+    analysisManager->AddNtupleRow(hID);
   }
-
 }
 
-void GRRun::Merge(const G4Run * aRun) 
+void GRRun::Merge(const G4Run* aRun)
 {
   G4Run::Merge(aRun);
 }
-
-

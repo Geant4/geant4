@@ -26,10 +26,11 @@
 //
 //
 
-#ifndef FlashApplicator_H
-#define FlashApplicator_H 1
+#ifndef FLASHAPPLICATOR_H
+#define FLASHAPPLICATOR_H
 
 #include "FlashDetectorConstruction.hh"
+
 #include "G4Box.hh"
 #include "G4Cons.hh"
 #include "G4LogicalVolume.hh"
@@ -41,55 +42,55 @@
 
 class G4VPhysicalVolume;
 
-class FlashApplicator {
-public:
-  FlashApplicator(G4VPhysicalVolume *);
-  ~FlashApplicator();
+class FlashApplicator
+{
+  public:
+    FlashApplicator(G4VPhysicalVolume*);
+    ~FlashApplicator();
 
-  G4double fFinalApplicatorXPositionFlash;
-  G4double fHightFinalApplicatorFlash;
+    G4double fFinalApplicatorXPositionFlash;
+    G4double fHightFinalApplicatorFlash;
 
-  void SetOuterRadius(G4double radius);
-   void SetApplicatorLength(G4double length);
-  G4double fOuterRadiusFirstApplicatorFlash; ///// DA CAMBIARE
+    void SetOuterRadius(G4double radius);
+    void SetApplicatorLength(G4double length);
+    G4double fOuterRadiusFirstApplicatorFlash;  ///// DA CAMBIARE
 
-private:
-void ConstructCollimator(G4VPhysicalVolume *);
+  private:
+    void ConstructCollimator(G4VPhysicalVolume*);
 
-  void FlashBeamLineVacuumSource();
+    void FlashBeamLineVacuumSource();
 
-  void FlashBeamLineTitaniumWindows();
-  void FlashVWAlcover();
+    void FlashBeamLineTitaniumWindows();
+    void FlashVWAlcover();
     void FlashAlCover2();
-      void FlashExitBit();
-        void FlashToroid();
-          void OverCover();
-            void OverCover2();
-              void MonitorChamber();
-                void Flash_connector();
-                                void Bigconnector();
-                                                void Bigconnector2();
-                                                                void Bigconnector3();
-                                                                void FlashBeamLineApplicator();
+    void FlashExitBit();
+    void FlashToroid();
+    void OverCover();
+    void OverCover2();
+    void MonitorChamber();
+    void Flash_connector();
+    void Bigconnector();
+    void Bigconnector2();
+    void Bigconnector3();
+    void FlashBeamLineApplicator();
 
+    G4double fInitial_pos;
 
-  G4double fInitial_pos;
-  
-  G4double fInnerRadiusFirstApplicatorFlash;
-  // G4double fOuterRadiusFirstApplicatorFlash;
-  G4VPhysicalVolume *fMotherPhys;
+    G4double fInnerRadiusFirstApplicatorFlash;
+    // G4double fOuterRadiusFirstApplicatorFlash;
+    G4VPhysicalVolume* fMotherPhys;
 
-  G4Material* Fe;
-  G4Material* PVDF;
-  G4Material* FILM;
-  G4Material* aluminumNist;
-  G4Material* PMMA;
+    G4Material* Fe;
+    G4Material* PVDF;
+    G4Material* FILM;
+    G4Material* aluminumNist;
+    G4Material* PMMA;
 
-  G4double fOutRadiusVSFlash;
-  G4double fHightVSFlash;
-  G4double fXPositionVSFlash;
-  G4double fHightFTFlash;
-  
+    G4double fOutRadiusVSFlash;
+    G4double fHightVSFlash;
+    G4double fXPositionVSFlash;
+    G4double fHightFTFlash;
+
     G4double fOutRadiusFTFlash;
     G4double fOutRadius;
     G4double fToroid_outRadius;
@@ -98,37 +99,34 @@ void ConstructCollimator(G4VPhysicalVolume *);
     G4double fBigcover_hight;
     G4double fBigcover_XPosition;
     G4double fChamberpos;
-  
-  
-  void SetDefaultDimensions();
 
-  void ConstructApplicator();
+    void SetDefaultDimensions();
 
-  G4VisAttributes *blue;
-  G4VisAttributes *gray;
-  G4VisAttributes *white;
-  G4VisAttributes *red;
-  G4VisAttributes *yellow;
-  G4VisAttributes *green;
-  G4VisAttributes *darkGreen;
-  G4VisAttributes *darkOrange3;
-  G4VisAttributes *skyBlue;
-  G4VisAttributes *magenta;
+    void ConstructApplicator();
 
+    G4VisAttributes* blue;
+    G4VisAttributes* gray;
+    G4VisAttributes* white;
+    G4VisAttributes* red;
+    G4VisAttributes* yellow;
+    G4VisAttributes* green;
+    G4VisAttributes* darkGreen;
+    G4VisAttributes* darkOrange3;
+    G4VisAttributes* skyBlue;
+    G4VisAttributes* magenta;
 
-  G4Tubs *fSolidFirstApplicatorFlash;
-  G4VPhysicalVolume *fPhysiFirstApplicatorFlash;
-  G4Material *fFirstApplicatorMaterialFlash;
+    G4Tubs* fSolidFirstApplicatorFlash;
+    G4VPhysicalVolume* fPhysiFirstApplicatorFlash;
+    G4Material* fFirstApplicatorMaterialFlash;
 
-  
-  //  Titanium Window
-  G4Tubs *solidFTFlash;
-  G4VPhysicalVolume *physiFTFlash;
-  G4Material *FTFlashMaterialFlash;
+    //  Titanium Window
+    G4Tubs* solidFTFlash;
+    G4VPhysicalVolume* physiFTFlash;
+    G4Material* FTFlashMaterialFlash;
 
-  //  Vacuum Source
-  G4Tubs *solidVSFlash;
-  G4VPhysicalVolume *physiVSFlash;
-  G4Material *VSFlashMaterialFlash;
+    //  Vacuum Source
+    G4Tubs* solidVSFlash;
+    G4VPhysicalVolume* physiVSFlash;
+    G4Material* VSFlashMaterialFlash;
 };
 #endif

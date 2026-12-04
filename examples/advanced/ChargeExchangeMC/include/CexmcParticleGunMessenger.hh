@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,36 +46,33 @@
 
 #include <G4UImessenger.hh>
 
-class  G4UIcommand;
-class  G4UIcmdWithAString;
-class  G4UIcmdWithADoubleAndUnit;
-class  G4UIcmdWith3Vector;
-class  G4UIcmdWith3VectorAndUnit;
-class  CexmcParticleGun;
+class G4UIcommand;
+class G4UIcmdWithAString;
+class G4UIcmdWithADoubleAndUnit;
+class G4UIcmdWith3Vector;
+class G4UIcmdWith3VectorAndUnit;
+class CexmcParticleGun;
 
-
-class  CexmcParticleGunMessenger : public G4UImessenger
+class CexmcParticleGunMessenger : public G4UImessenger
 {
-    public:
-        explicit CexmcParticleGunMessenger( CexmcParticleGun *  particleGun );
+  public:
+    explicit CexmcParticleGunMessenger(CexmcParticleGun* particleGun);
 
-        ~CexmcParticleGunMessenger();
+    ~CexmcParticleGunMessenger();
 
-    public:
-        void  SetNewValue( G4UIcommand *  cmd, G4String  value );
+  public:
+    void SetNewValue(G4UIcommand* cmd, G4String value);
 
-    private:
-        CexmcParticleGun *           particleGun;
+  private:
+    CexmcParticleGun* particleGun;
 
-        G4UIcmdWithAString *         setParticle;
+    G4UIcmdWithAString* setParticle;
 
-        G4UIcmdWith3VectorAndUnit *  setOrigPosition;
+    G4UIcmdWith3VectorAndUnit* setOrigPosition;
 
-        G4UIcmdWith3Vector *         setOrigDirection;
+    G4UIcmdWith3Vector* setOrigDirection;
 
-        G4UIcmdWithADoubleAndUnit *  setOrigMomentumAmp;
+    G4UIcmdWithADoubleAndUnit* setOrigMomentumAmp;
 };
 
-
 #endif
-

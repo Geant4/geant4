@@ -26,8 +26,8 @@
 /// \file PhysListEmLivermore.hh
 /// \brief Definition of the PhysListEmLivermore class
 
-#ifndef PhysListEmLivermore_h
-#define PhysListEmLivermore_h 1
+#ifndef PHYSLISTEMLIVERMORE_H
+#define PHYSLISTEMLIVERMORE_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

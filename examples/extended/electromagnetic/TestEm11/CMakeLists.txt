@@ -23,10 +23,10 @@ include(${Geant4_USE_FILE})
 #----------------------------------------------------------------------------
 # Locate sources and headers for this project
 #
-include_directories(${PROJECT_SOURCE_DIR}/include 
+include_directories(${PROJECT_SOURCE_DIR}/include
                     ${Geant4_INCLUDE_DIR})
 file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
-file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)     
+file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
 
 #----------------------------------------------------------------------------
 # Add the executable, and link it to the Geant4 libraries
@@ -40,10 +40,10 @@ target_link_libraries(TestEm11 ${Geant4_LIBRARIES})
 # relies on these scripts being in the current working directory.
 #
 set(TestEm11_SCRIPTS
-    alpha.mac ionC12.mac multiLayers.mac radioactive.mac range.mac run01.mac 
+    alpha.mac ionC12.mac multiLayers.mac radioactive.mac range.mac run01.mac
     run02.mac sandia.mac TestEm11.in TestEm11.out vis.mac water.mac
   )
-  
+
 foreach(_script ${TestEm11_SCRIPTS})
   configure_file(
     ${PROJECT_SOURCE_DIR}/${_script}
@@ -56,4 +56,3 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS TestEm11 DESTINATION bin)
-

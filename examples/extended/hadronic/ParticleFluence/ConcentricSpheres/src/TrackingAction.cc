@@ -94,13 +94,16 @@ void TrackingAction::PreUserTrackingAction(const G4Track* aTrack)
       || aTrack->GetLogicalVolumeAtVertex() == nullptr)
     return;
   G4int iScoringVolume = -1;
-  if (aTrack->GetLogicalVolumeAtVertex()->GetName() == "logicTrackerShell") {
+  if (aTrack->GetLogicalVolumeAtVertex()->GetName() == "logicTrackerShell")
+  {
     iScoringVolume = 0;
   }
-  else if (aTrack->GetLogicalVolumeAtVertex()->GetName() == "logicEmCaloShell") {
+  else if (aTrack->GetLogicalVolumeAtVertex()->GetName() == "logicEmCaloShell")
+  {
     iScoringVolume = 1;
   }
-  else if (aTrack->GetLogicalVolumeAtVertex()->GetName() == "logicHadCaloShell") {
+  else if (aTrack->GetLogicalVolumeAtVertex()->GetName() == "logicHadCaloShell")
+  {
     iScoringVolume = 2;
   }
   if (iScoringVolume < 0) return;
@@ -149,7 +152,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* aTrack)
   index = GetIndex(iScoringVolume, 0, 0);
   ++fArrayMultiplicities[index];
   fArraySumKineticEnergies[index] += aTrack->GetKineticEnergy();
-  if (fRunPtr) {
+  if (fRunPtr)
+  {
     fRunPtr->SetTrackingArray1(fArrayMultiplicities);
     fRunPtr->SetTrackingArray2(fArraySumKineticEnergies);
   }

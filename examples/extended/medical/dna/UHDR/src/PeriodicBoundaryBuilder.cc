@@ -41,7 +41,8 @@ G4LogicalVolume* PeriodicBoundaryBuilder::Construct(G4LogicalVolume* logical_wor
 {
   auto world = dynamic_cast<G4Box*>(logical_world->GetSolid());
 
-  if (world == nullptr) {
+  if (world == nullptr)
+  {
     G4ExceptionDescription ed;
     ed << " PeriodicBoundaryBuilder::Construct: "
        << " Unsupported period boundary for this solid : " << logical_world->GetName() << G4endl;

@@ -180,7 +180,7 @@ List of fixes included in this public patch since the public release 10.2.p02:
         to absorption probability. Corrected calculation of refracted velocity
         after transmission.
     + util:
-      o Fix in G4Nucleus::GetThermalNucleus() in branch on total energy 
+      o Fix in G4Nucleus::GetThermalNucleus() in branch on total energy
         calculation using relativistic energy at higher energies.
         Addressing problem report #1911.
 
@@ -218,7 +218,7 @@ List of fixes included in this public patch since the public release 10.2.p02:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.2.
   o  Technical notes distributed for release 10.2 are also applicable and

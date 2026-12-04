@@ -80,13 +80,16 @@ int main(int argc, char** argv)
   //
   auto* runManager = G4RunManagerFactory::CreateRunManager();
 
-  if ((commandLine = parser->GetCommandIfActive("-mt"))) {
+  if ((commandLine = parser->GetCommandIfActive("-mt")))
+  {
     G4int nThreads;
-    if (commandLine->GetOption() == "NMAX") {
+    if (commandLine->GetOption() == "NMAX")
+    {
       nThreads = G4Threading::G4GetNumberOfCores();
-      G4cout<<"nThreads : "<<nThreads<<G4endl;
+      G4cout << "nThreads : " << nThreads << G4endl;
     }
-    else {
+    else
+    {
       nThreads = G4UIcommand::ConvertToInt(commandLine->GetOption());
     }
 
@@ -118,43 +121,52 @@ int main(int argc, char** argv)
   G4UIExecutive* ui = nullptr;
 
   // interactive mode : define UI session
-  if ((commandLine = parser->GetCommandIfActive("-gui"))) {
+  if ((commandLine = parser->GetCommandIfActive("-gui")))
+  {
     ui = new G4UIExecutive(argc, argv, commandLine->GetOption());
 
     if (ui->IsGUI()) UImanager->ApplyCommand("/control/execute gui.mac");
 
-    if (parser->GetCommandIfActive("-novis") == nullptr) {
+    if (parser->GetCommandIfActive("-novis") == nullptr)
+    {
       // visualization is used by default
-      if ((commandLine = parser->GetCommandIfActive("-vis"))) {
+      if ((commandLine = parser->GetCommandIfActive("-vis")))
+      {
         // select a visualization driver if needed (e.g. HepFile)
         UImanager->ApplyCommand(G4String("/vis/open ") + commandLine->GetOption());
       }
-      else {
+      else
+      {
         // by default OGL is used
         UImanager->ApplyCommand("/vis/open OGL 800x600-0+0");
       }
       UImanager->ApplyCommand("/control/execute vis.mac");
     }
   }
-  else {
+  else
+  {
     // to be use visualization file (= store the visualization into
     // an external file:
     // ASCIITree ;  DAWNFILE ; HepRepFile ; VRML(1,2)FILE ; gMocrenFile ...
-    if ((commandLine = parser->GetCommandIfActive("-vis"))) {
+    if ((commandLine = parser->GetCommandIfActive("-vis")))
+    {
       UImanager->ApplyCommand(G4String("/vis/open ") + commandLine->GetOption());
       UImanager->ApplyCommand("/control/execute vis.mac");
     }
   }
 
-  if ((commandLine = parser->GetCommandIfActive("-mac"))) {
+  if ((commandLine = parser->GetCommandIfActive("-mac")))
+  {
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + commandLine->GetOption());
   }
-  else {
+  else
+  {
     UImanager->ApplyCommand("/control/execute beam.in");
   }
 
-  if ((commandLine = parser->GetCommandIfActive("-gui"))) {
+  if ((commandLine = parser->GetCommandIfActive("-gui")))
+  {
     ui->SessionStart();
     delete ui;
   }
@@ -173,7 +185,8 @@ int main(int argc, char** argv)
 
 bool IsBracket(char c)
 {
-  switch (c) {
+  switch (c)
+  {
     case '[':
     case ']':
       return true;
@@ -188,7 +201,8 @@ void SetSeed()
 {
   Command* commandLine(nullptr);
 
-  if ((commandLine = parser->GetCommandIfActive("-seed"))) {
+  if ((commandLine = parser->GetCommandIfActive("-seed")))
+  {
     seed = atoi(commandLine->GetOption().c_str());
   }
 
@@ -199,19 +213,22 @@ void SetSeed()
 
     //____________________________________
     // In case on cluster
-    if ((commandLine = parser->GetCommandIfActive("-cluster"))) {
+    if ((commandLine = parser->GetCommandIfActive("-cluster")))
+    {
       noice = labs((long)noise());
 
       const char* env = std::getenv("PBS_JOBID");
 
-      if (env) {
+      if (env)
+      {
         G4String buffer(env);
         G4String jobID_string = buffer.substr(0, buffer.find("."));
         jobID_string.erase(std::remove_if(jobID_string.begin(), jobID_string.end(), &IsBracket),
                            jobID_string.end());
         jobID_int = atoi(jobID_string.c_str());
       }
-      else {
+      else
+      {
         env = std::getenv("SGE_TASK_ID");
         if (env) jobID_int = atoi(env);
       }
@@ -239,7 +256,8 @@ unsigned int noise()
 #else
   unsigned int random_seed, random_seed_a, random_seed_b;
   std::ifstream file("/dev/urandom", std::ios::binary);
-  if (file.is_open()) {
+  if (file.is_open())
+  {
     char* memblock;
     int size = sizeof(int);
     memblock = new char[size];
@@ -248,7 +266,8 @@ unsigned int noise()
     random_seed_a = *reinterpret_cast<int*>(memblock);
     delete[] memblock;
   }  // end if
-  else {
+  else
+  {
     random_seed_a = 0;
   }
   random_seed_b = std::time(nullptr);
@@ -305,7 +324,8 @@ void Parse(int& argc, char** argv)
   ///////////
   // Kill application if wrong argument in command line
   //
-  if (parser->CheckIfNotHandledOptionsExists(argc, argv)) {
+  if (parser->CheckIfNotHandledOptionsExists(argc, argv))
+  {
     // if you are using ROOT, you should initialise your TApplication
     // before this condition
     std::exit(0);

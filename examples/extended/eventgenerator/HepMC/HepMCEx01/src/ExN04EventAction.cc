@@ -53,7 +53,8 @@ ExN04EventAction::~ExN04EventAction() {}
 void ExN04EventAction::BeginOfEventAction(const G4Event*)
 {
   G4SDManager* SDman = G4SDManager::GetSDMpointer();
-  if (ftrackerCollID < 0 || fcalorimeterCollID < 0 || fmuonCollID < 0) {
+  if (ftrackerCollID < 0 || fcalorimeterCollID < 0 || fmuonCollID < 0)
+  {
     G4String colNam;
     ftrackerCollID = SDman->GetCollectionID(colNam = "trackerCollection");
     fcalorimeterCollID = SDman->GetCollectionID(colNam = "calCollection");
@@ -73,28 +74,33 @@ void ExN04EventAction::EndOfEventAction(const G4Event* evt)
   ExN04CalorimeterHitsCollection* CHC = NULL;
   ExN04MuonHitsCollection* MHC = NULL;
 
-  if (HCE) {
+  if (HCE)
+  {
     THC = (ExN04TrackerHitsCollection*)(HCE->GetHC(ftrackerCollID));
     CHC = (ExN04CalorimeterHitsCollection*)(HCE->GetHC(fcalorimeterCollID));
     MHC = (ExN04MuonHitsCollection*)(HCE->GetHC(fmuonCollID));
   }
 
-  if (THC) {
+  if (THC)
+  {
     G4int n_hit = THC->entries();
     G4cout << "     " << n_hit << " hits are stored in ExN04TrackerHitsCollection." << G4endl;
   }
 
-  if (CHC) {
+  if (CHC)
+  {
     G4int n_hit = CHC->entries();
     G4cout << "     " << n_hit << " hits are stored in ExN04CalorimeterHitsCollection." << G4endl;
     G4double totE = 0;
-    for (int i = 0; i < n_hit; i++) {
+    for (int i = 0; i < n_hit; i++)
+    {
       totE += (*CHC)[i]->GetEdep();
     }
     G4cout << "     Total energy deposition in calorimeter : " << totE / GeV << " (GeV)" << G4endl;
   }
 
-  if (MHC) {
+  if (MHC)
+  {
     G4int n_hit = MHC->entries();
     G4cout << "     " << n_hit << " hits are stored in ExN04MuonHitsCollection." << G4endl;
   }

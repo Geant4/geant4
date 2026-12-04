@@ -39,7 +39,8 @@ BoundedBrownianAction::BoundedBrownianAction() : G4VUserBrownianAction() {}
 
 G4double BoundedBrownianAction::GetDistanceToBoundary(const G4Track& track)
 {
-  if (!fpBoundingBox->contains(track.GetPosition())) {
+  if (!fpBoundingBox->contains(track.GetPosition()))
+  {
     G4ExceptionDescription errMsg;
     errMsg << "Point is out of box : " << *fpBoundingBox
            << " of particle : " << GetIT(track)->GetName() << "(" << track.GetTrackID()

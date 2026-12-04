@@ -26,8 +26,8 @@
 /// \file PhysicsListEmStandardTracking.hh
 /// \brief Definition of the PhysicsListEmStandardTracking class
 
-#ifndef PhysicsListEmStandardTracking_h
-#define PhysicsListEmStandardTracking_h 1
+#ifndef PHYSICSLISTEMSTANDARDTRACKING_H
+#define PHYSICSLISTEMSTANDARDTRACKING_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

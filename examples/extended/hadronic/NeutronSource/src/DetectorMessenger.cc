@@ -129,26 +129,32 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fMaterCmd1) {
+  if (command == fMaterCmd1)
+  {
     fDetector->SetAbsorMaterial(newValue);
   }
-  if (command == fMaterCmd2) {
+  if (command == fMaterCmd2)
+  {
     fDetector->SetContainMaterial(newValue);
   }
 
-  if (command == fSizeCmd1) {
+  if (command == fSizeCmd1)
+  {
     fDetector->SetAbsorRadius(fSizeCmd1->GetNewDoubleValue(newValue));
   }
 
-  if (command == fSizeCmd2) {
+  if (command == fSizeCmd2)
+  {
     fDetector->SetAbsorLength(fSizeCmd2->GetNewDoubleValue(newValue));
   }
 
-  if (command == fSizeCmd3) {
+  if (command == fSizeCmd3)
+  {
     fDetector->SetContainThickness(fSizeCmd3->GetNewDoubleValue(newValue));
   }
 
-  if (command == fIsotopeCmd) {
+  if (command == fIsotopeCmd)
+  {
     G4int Z;
     G4int A;
     G4double dens;

@@ -77,12 +77,14 @@ void TrackingAction::PreUserTrackingAction(const G4Track* aTrack)
 
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
-  if (aTrack->GetDefinition() == G4Electron::ElectronDefinition()) {
+  if (aTrack->GetDefinition() == G4Electron::ElectronDefinition())
+  {
     analysisManager->FillH1(0, aTrack->GetKineticEnergy());
     analysisManager->FillH1(1, aTrack->GetKineticEnergy());
   }
 
-  if (aTrack->GetDefinition() == G4Gamma::GammaDefinition()) {
+  if (aTrack->GetDefinition() == G4Gamma::GammaDefinition())
+  {
     analysisManager->FillH1(2, aTrack->GetKineticEnergy());
     analysisManager->FillH1(3, aTrack->GetKineticEnergy());
   }
@@ -103,7 +105,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
   // Track length of primary particle or charged secondaries
 
   G4double tracklen = track->GetTrackLength();
-  if (trackID == 1) {
+  if (trackID == 1)
+  {
     run->AddTrackLength(tracklen);
     analysisManager->FillH1(7, tracklen);
   }
@@ -112,7 +115,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
 
   // Projected range of primary particle
 
-  if (trackID == 1) {
+  if (trackID == 1)
+  {
     G4double pr =
       (track->GetPosition()) * (fPrimary->GetParticleGun()->GetParticleMomentumDirection());
     run->AddProjRange(pr);
@@ -121,7 +125,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
 
   // Mean step size of primary particle
 
-  if (trackID == 1) {
+  if (trackID == 1)
+  {
     G4int nbOfSteps = track->GetCurrentStepNumber();
     G4double stepSize = tracklen / nbOfSteps;
     run->AddStepSize(nbOfSteps, stepSize);

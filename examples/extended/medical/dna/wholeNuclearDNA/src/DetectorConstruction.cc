@@ -117,7 +117,8 @@ void DetectorConstruction::LoadChromosome(const char* filename, G4VPhysicalVolum
 
 G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
 {
-  if (fBuildBases == false && fBuildChromatineFiber == false) {
+  if (fBuildBases == false && fBuildChromatineFiber == false)
+  {
     G4cout << "======================================================" << G4endl;
     G4cout << "WARNING from DetectorConstruction::ConstructDetector:" << G4endl;
     G4cout << "As long as the flags fBuildBases and fBuildChromatineFiber are "
@@ -222,7 +223,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
 
   vector<G4VPhysicalVolume*> physiBox(48);
 
-  for (unsigned int i = 0; i < countof(chromosomePositionSizeRotation); i++) {
+  for (unsigned int i = 0; i < countof(chromosomePositionSizeRotation); i++)
+  {
     G4double* p = &chromosomePositionSizeRotation[i][0];
     G4double* size = &chromosomePositionSizeRotation[i][3];
     G4double rotation = chromosomePositionSizeRotation[i][6];
@@ -257,7 +259,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
 
   // Loading flower box position for each chromosome territory
 
-  for (int k = 0; k < 22; k++) {
+  for (int k = 0; k < 22; k++)
+  {
     ostringstream oss;
     oss << "chromo" << k + 1 << ".dat";
     name = oss.str();
@@ -272,7 +275,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
   LoadChromosome("chromoX.dat", physiBox[45], logicBoxros);
 
   /****************************************************************************/
-  if (fBuildChromatineFiber) {
+  if (fBuildChromatineFiber)
+  {
     // chromatin fiber envelope
     G4Tubs* solidEnv = new G4Tubs("chromatin fiber", 0, 15.4 * nanometer, 80.5 * nanometer,
                                   0 * degree, 360 * degree);
@@ -280,7 +284,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
     logicEnv->SetVisAttributes(&visInvPink);
 
     // Chromatin fiber position
-    for (G4int i = 0; i < 7; i++) {
+    for (G4int i = 0; i < 7; i++)
+    {
       G4RotationMatrix* rotFiber = new G4RotationMatrix;
       rotFiber->rotateX(90 * degree);
       rotFiber->rotateY(i * 25.72 * degree);
@@ -311,7 +316,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
       new G4PVPlacement(rotFiber, posFiber, logicEnv, "physi env", logicBoxros, false, 0);
     }
 
-    if (fBuildBases) {
+    if (fBuildBases)
+    {
       // Histones
       G4Tubs* solidHistone = new G4Tubs("solid histone", 0, 3.25 * nanometer, 2.85 * nanometer,
                                         0 * degree, 360 * degree);
@@ -340,7 +346,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
        Phosphodiester group Position
        ************************************************************************/
 
-      for (G4int n = 2; n < 200; n++) {
+      for (G4int n = 2; n < 200; n++)
+      {
         G4double SP1[2][3] = {
           {(-0.6 * nanometer) * cos(n * 0.26), 0, (0.6 * nanometer) * sin(n * 0.26)},
           {(0.6 * nanometer) * cos(n * 0.26), 0, (-0.6 * nanometer) * sin(0.26 * n)}};
@@ -348,10 +355,12 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
           {cos(n * 0.076), -sin(n * 0.076), 0}, {sin(n * 0.076), cos(n * 0.076), 0}, {0, 0, 1}};
         G4double matriceSP2[2][3];
 
-        for (G4int i = 0; i < 3; i++) {
+        for (G4int i = 0; i < 3; i++)
+        {
           G4double sumSP1 = 0;
           G4double sumSP2 = 0;
-          for (G4int j = 0; j < 3; j++) {
+          for (G4int j = 0; j < 3; j++)
+          {
             sumSP1 += matriceSP1[i][j] * SP1[0][j];
             sumSP2 += matriceSP1[i][j] * SP1[1][j];
           }
@@ -362,7 +371,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
         G4double heliceSP[3] = {(4.85 * nanometer) * cos(n * 0.076),
                                 (4.85 * nanometer) * sin(n * 0.076), (n * 0.026 * nanometer)};
 
-        for (G4int i = 0; i < 3; i++) {
+        for (G4int i = 0; i < 3; i++)
+        {
           matriceSP2[0][i] += heliceSP[i];
           matriceSP2[1][i] += heliceSP[i];
         }
@@ -394,7 +404,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
       /**************************************************************************
        Base pair Position
        **************************************************************************/
-      for (G4int n = 0; n < 200; n++) {
+      for (G4int n = 0; n < 200; n++)
+      {
         G4double bp1[2][3] = {
           {(-0.34 * nanometer) * cos(n * 0.26), 0, (0.34 * nanometer) * sin(n * 0.26)},
           {(0.34 * nanometer) * cos(n * 0.26), 0, (-0.34 * nanometer) * sin(0.26 * n)}};
@@ -402,10 +413,12 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
           {cos(n * 0.076), -sin(n * 0.076), 0}, {sin(n * 0.076), cos(n * 0.076), 0}, {0, 0, 1}};
         G4double matriceBP2[2][3];
 
-        for (G4int i = 0; i < 3; i++) {
+        for (G4int i = 0; i < 3; i++)
+        {
           G4double sumBP1 = 0;
           G4double sumBP2 = 0;
-          for (G4int j = 0; j < 3; j++) {
+          for (G4int j = 0; j < 3; j++)
+          {
             sumBP1 += matriceBP1[i][j] * bp1[0][j];
             sumBP2 += matriceBP1[i][j] * bp1[1][j];
           }
@@ -415,7 +428,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
         G4double heliceBP[3] = {(4.8 * nanometer) * cos(n * 0.076),
                                 (4.8 * nanometer) * sin(n * 0.076), n * 0.026 * nanometer};
 
-        for (G4int i = 0; i < 3; i++) {
+        for (G4int i = 0; i < 3; i++)
+        {
           matriceBP2[0][i] += heliceBP[i];
           matriceBP2[1][i] += heliceBP[i];
         }
@@ -432,7 +446,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
       //                 Initial position of different elements
       /****************************************************************************/
       // DNA and histone positions
-      for (int j = 0; j < 90; j++) {
+      for (int j = 0; j < 90; j++)
+      {
         // DNA (bp-SP)
         G4RotationMatrix* rotStrand1 = new G4RotationMatrix;
         rotStrand1->rotateZ(j * -51.43 * degree);

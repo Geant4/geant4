@@ -28,17 +28,16 @@
 /// \file ODESolver.hh
 /// \brief Definition of the ODESolver class
 
-#ifndef ODESolver_h
-#define ODESolver_h 1
+#ifndef ODESOLVER_H
+#define ODESOLVER_H
 
-#include <vector>
-#include <map>
 #include <functional>
-
+#include <map>
+#include <vector>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-using myODEs = std::vector<double>(*)(double ,std::vector<double>) ;
+using myODEs = std::vector<double> (*)(double, std::vector<double>);
 std::vector<double> operator*(const std::vector<double> v, double alfa);
 std::vector<double> operator+(const std::vector<double> v, double alfa);
 std::vector<double> operator+(const std::vector<double> v1, const std::vector<double> v2);
@@ -47,32 +46,36 @@ std::vector<double> operator+(const std::vector<double> v1, const std::vector<do
 
 class ODESolver
 {
-public:
+  public:
     ODESolver();
     ~ODESolver() = default;
-    void Embedded_RungeKutta_Fehlberg(  
-        std::function<std::vector<double>(double,std::vector<double>)>, std::vector<double> &y,
-        double start,double end,double stepsize=-1, double epsilon = 1e-3,
-        std::vector<double> *time_observer=nullptr,std::vector<std::vector<double>> *state_observer=nullptr);
-    void SetNstepsForObserver(unsigned int ndt) {fNstepsForObserver = ndt;}
-    void RungeKutta4(  
-        std::function<std::vector<double>(double,std::vector<double>)>, std::vector<double> &y,
-        double start,double end,double stepsize=-1, 
-        std::vector<double> *time_observer=nullptr,std::vector<std::vector<double>> *state_observer=nullptr);
-private:
-    double RungeKutta_Fehlberg(std::function<std::vector<double>(double,std::vector<double>)>, 
-            std::vector<double> &y,double t, double stepsize=-1);
-    void absValuesVector(std::vector<double> &vIn);
+    void
+    Embedded_RungeKutta_Fehlberg(std::function<std::vector<double>(double, std::vector<double>)>,
+                                 std::vector<double>& y, double start, double end,
+                                 double stepsize = -1, double epsilon = 1e-3,
+                                 std::vector<double>* time_observer = nullptr,
+                                 std::vector<std::vector<double>>* state_observer = nullptr);
+    void SetNstepsForObserver(unsigned int ndt) { fNstepsForObserver = ndt; }
+    void RungeKutta4(std::function<std::vector<double>(double, std::vector<double>)>,
+                     std::vector<double>& y, double start, double end, double stepsize = -1,
+                     std::vector<double>* time_observer = nullptr,
+                     std::vector<std::vector<double>>* state_observer = nullptr);
+
+  private:
+    double RungeKutta_Fehlberg(std::function<std::vector<double>(double, std::vector<double>)>,
+                               std::vector<double>& y, double t, double stepsize = -1);
+    void absValuesVector(std::vector<double>& vIn);
     unsigned int fNstepsForObserver{1};
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-inline void ODESolver::absValuesVector(std::vector<double> &vIn)
+inline void ODESolver::absValuesVector(std::vector<double>& vIn)
 {
-    for (double &val : vIn) {
-        if (val < 0) val *= -1.;
-    }
+  for (double& val : vIn)
+  {
+    if (val < 0) val *= -1.;
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....

@@ -26,8 +26,8 @@
 /// \file TrackerHit.hh
 /// \brief Definition of the TrackerHit class
 
-#ifndef TrackerHit_h
-#define TrackerHit_h 1
+#ifndef TRACKERHIT_H
+#define TRACKERHIT_H
 
 #include "G4ParticleDefinition.hh"
 #include "G4THitsCollection.hh"
@@ -58,10 +58,7 @@ class TrackerHit : public G4VHit
     inline void SetTrackID(const G4int& track) { fTrackID = track; }
     inline void SetPosition(const G4ThreeVector& pos) { fPos = pos; }
     inline void SetEdep(const G4double& edep) { fEdep = edep; }
-    inline void SetPartDef(const G4ParticleDefinition* partDef)
-    {
-      fPartDef = partDef;
-    }
+    inline void SetPartDef(const G4ParticleDefinition* partDef) { fPartDef = partDef; }
 
     // Get methods
     inline G4int GetTrackID() const { return fTrackID; }

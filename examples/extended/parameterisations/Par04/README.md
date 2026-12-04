@@ -35,8 +35,8 @@ to create energy deposits as a fast simulation model using
  ## 2. Sensitive detector
 
  - 2.1. Par04SensitiveDetector
- 
-   This SD scores energy originating from showers, in a cylinder around the particle 
+
+   This SD scores energy originating from showers, in a cylinder around the particle
    direction and position in the calorimeter.
     Sensitive detector inherits from both base classes:
     - G4VSensitiveDetector: for processing of detailed/non-fast simulation hits
@@ -314,7 +314,7 @@ UI commands defined in this example:
 
  ## 12. Public data
 
- Data generated with full simulation with this example has been published on 
+ Data generated with full simulation with this example has been published on
  <a href="https://doi.org/10.5281/zenodo.6082201">zenodo</a>.
  It was used (as well as VAE) for this publication:
   <a href="https://doi.org/10.1016/j.physletb.2023.138079">doi.org/10.1016/j.physletb.2023.138079</a>.

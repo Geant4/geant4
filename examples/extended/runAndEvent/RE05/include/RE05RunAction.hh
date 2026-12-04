@@ -26,8 +26,8 @@
 /// \file RE05RunAction.hh
 /// \brief Definition of the RE05RunAction class
 
-#ifndef RE05RunAction_h
-#define RE05RunAction_h 1
+#ifndef RE05RUNACTION_H
+#define RE05RUNACTION_H
 
 #include "G4UserRunAction.hh"
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 # coding: utf-8
 
-# To run, change the links and definitions in this script and 
-# type in the terminal containing the file 
+# To run, change the links and definitions in this script and
+# type in the terminal containing the file
 # $python3 molecularDNArepair.py
 
-# Authors: 
+# Authors:
 # K. Chatzipapas (*), D. Sakata, H. N. Tran, M. Dordevic, S. Incerti et al.
 # (*) contact: k.chatzipapas@yahoo.com
 
@@ -56,10 +56,10 @@ gTree = f.Get("tuples/classification")
 for e in gTree:
     repDSB += e.DSB
     irrDSB += e.DSBp + e.DSBpp  # 2*eDSBpp   could also be used
-    
+
 ffTree = f.Get("tuples/chromosome_hits")
 for ev in ffTree:
-    acc_edep += (ev.e_chromosome_kev + ev.e_dna_kev) *1e3  # eV    
+    acc_edep += (ev.e_chromosome_kev + ev.e_dna_kev) *1e3  # eV
 
 
 
@@ -172,67 +172,67 @@ R5 = 1.65*1e-01         # h-1
 XX1 = 9.19*1e-07 # M
 XX3 = 2.3 *1e-12 # M
 #
-# DIMENSIONLESS REACTION RATES 
+# DIMENSIONLESS REACTION RATES
 #
 #------------NHEJ--------------
 k1 = K1*XX1/K8
 kmin1 = Kmin1/K8
-k2 = K2*XX1/K8 
-kmin2 = Kmin2/K8     
-k3 = K3/K8               
-k4 = K4*XX1/K8         
-kmin4 = Kmin4/K8      
-k5 = K5*XX1/K8             
-kmin5 = Kmin5/K8            
-k6 = K6*XX1/K8              
-kmin6 = Kmin6/K8            
-k7 = K7*XX1/K8          
-kmin7 = Kmin7/K8           
-k8 = K8/K8         
-k9 = K9/K8         
-k10 = K10/XX1 
-k11 = K11/K8       
-k12 = K12/K8            
+k2 = K2*XX1/K8
+kmin2 = Kmin2/K8
+k3 = K3/K8
+k4 = K4*XX1/K8
+kmin4 = Kmin4/K8
+k5 = K5*XX1/K8
+kmin5 = Kmin5/K8
+k6 = K6*XX1/K8
+kmin6 = Kmin6/K8
+k7 = K7*XX1/K8
+kmin7 = Kmin7/K8
+k8 = K8/K8
+k9 = K9/K8
+k10 = K10/XX1
+k11 = K11/K8
+k12 = K12/K8
 #
 #------------HR--------------
-p1 = P1*XX1/K8       
-pmin1 = Pmin1/K8     
-p2 = P2/K8           
-pmin2 = Pmin2/K8  
-p3 = P3*XX1/K8          
-pmin3 = Pmin3/K8        
-p4 = P4/K8       
-p5 = P5*XX1/K8       
-pmin5 = Pmin5/K8       
-p6 = P6*XX1/K8        
-pmin6 = Pmin6/K8       
-p7 = P7/K8              
-p8 = P8*XX1/K8          
-pmin8 = Pmin8/K8      
-p9 = P9/K8          
-p10 = P10/K8        
-p11 = P11/K8        
-p12 = P12/K8       
+p1 = P1*XX1/K8
+pmin1 = Pmin1/K8
+p2 = P2/K8
+pmin2 = Pmin2/K8
+p3 = P3*XX1/K8
+pmin3 = Pmin3/K8
+p4 = P4/K8
+p5 = P5*XX1/K8
+pmin5 = Pmin5/K8
+p6 = P6*XX1/K8
+pmin6 = Pmin6/K8
+p7 = P7/K8
+p8 = P8*XX1/K8
+pmin8 = Pmin8/K8
+p9 = P9/K8
+p10 = P10/K8
+p11 = P11/K8
+p12 = P12/K8
 #
 #------------SSA--------------
-q1= Q1*XX1/K8       
-qmin1 = Qmin1/K8      
-q2 = Q2*XX1/K8       
-q3 = Q3*XX1/K8        
-qmin3 = Qmin3/K8     
-q4 = Q4/K8         
-q5 = Q5*XX1/K8          
-qmin5 = Qmin5/K8     
-q6 = Q6/K8             
+q1= Q1*XX1/K8
+qmin1 = Qmin1/K8
+q2 = Q2*XX1/K8
+q3 = Q3*XX1/K8
+qmin3 = Qmin3/K8
+q4 = Q4/K8
+q5 = Q5*XX1/K8
+qmin5 = Qmin5/K8
+q6 = Q6/K8
 #
 #-------alt-NHEJ (MMEJ)--------
-r1 = R1*XX1/K8         
-rmin1 = Rmin1/K8        
-r2 = R2*XX1/K8         
-r3 = R3/K8            
-r4 = R4*XX1/K8         
-rmin4 = Rmin4/K8           
-r5 = R5/K8        
+r1 = R1*XX1/K8
+rmin1 = Rmin1/K8
+r2 = R2*XX1/K8
+r3 = R3/K8
+r4 = R4*XX1/K8
+rmin4 = Rmin4/K8
+r5 = R5/K8
 #------------------------------------
 
 p = [ k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12,
@@ -249,21 +249,21 @@ p = [ k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12,
 # Model definition
 def DSBRepairPathways( Y , t , p ):
     # SYSTEM OF DIFFERENTIAL EQUATIONS
-    
+
     # Concentrations of repair enzymes set to be constant
     # X1  # [Ku]      # X2  # [DNAPKcsArt]   # X3  # [LigIV/XRCC4/XLF]
     # X4  # [PNKP]    # X5  # [Pol]          # X6  # [H2AX]
     # X7  # [MRN/CtIP/ExoI/Dna2]             # X8  # [ATM]
     # X9  # [RPA]     # X10 # [Rad51/Rad51par/BRCA2]
-    # X11 # [DNAinc]  # X12 # [Rad52]        # X13 # [ERCC1/XPF] 
+    # X11 # [DNAinc]  # X12 # [Rad52]        # X13 # [ERCC1/XPF]
     # X14 # [LigIII]  # X15 # [PARP1]        # X16 # [Pol]
     # X17 # [LigI]
 
-    X1= X2= X3= X4= X5= X6= X7= X8= X9= X10= X11= X12= X13= X14= X15= X16= X17=  400000. 
-    
+    X1= X2= X3= X4= X5= X6= X7= X8= X9= X10= X11= X12= X13= X14= X15= X16= X17=  400000.
+
     # ----- NHEJ ----------
     YP[0] = fNirrep - k1*Y[0]*X1 + kmin1*Y[1] - p1*Y[0]*X1 + pmin1*Y[10] # [DSB]
-    YP[1] = k1*Y[0]*X1 - kmin1*Y[1] - k2*Y[1]*X2 + kmin2*Y[2] # [DBS * Ku]   
+    YP[1] = k1*Y[0]*X1 - kmin1*Y[1] - k2*Y[1]*X2 + kmin2*Y[2] # [DBS * Ku]
     YP[2] = k2*Y[1]*X2 - k3*Y[2] - kmin2*Y[2] # [DSB * DNA-PK/Art]
     YP[3] = k3*Y[2] - k4*(Y[3]*Y[3]) + kmin4*Y[4] # [DSB * DNA-PK/ArtP]
     YP[4] = k4*(Y[3]*Y[3]) - kmin4*Y[4] - k5*Y[4]*X3 + kmin5*Y[5] # [Bridge]
@@ -273,7 +273,7 @@ def DSBRepairPathways( Y , t , p ):
     YP[8] = r5*Y[28] + k8*Y[7] + p12*Y[18] + p11*Y[19] + q6*Y[24] # [dsDNA]
     YP[9] = (k9* (Y[3]+Y[4]+Y[5]+Y[6]+Y[7]) * X6)/ (k10+ Y[3]+ Y[4]+ Y[5]+ Y[6]+ Y[7]) - k11*Y[8]- k12*Y[9] # [gH2AX foci]
 
-    # ----- HR ---------- 
+    # ----- HR ----------
     YP[10] = p1*Y[0]*X7 - pmin1*Y[10] - p3*Y[10]*Y[11] + pmin3*Y[12]     # [MRN/CtIP/ExoI/Dna2]
     YP[11] = p2*X8 - pmin2*Y[11] - p3*Y[10]*Y[11] + p4*Y[12] + pmin3*Y[12]     # [ATMP]
     YP[12] = p3*Y[10]*Y[11] - p4*Y[12] - pmin3*Y[12]     # [DSB * MRN/CtIP/ExoI/Dna2 * ATMP]
@@ -285,14 +285,14 @@ def DSBRepairPathways( Y , t , p ):
     YP[18] = p9*Y[17] - p10*Y[18] - p12*Y[18] # [D-loop]
     YP[19] = p10*Y[18] - p11*Y[19] # [dHJ]
 
-    # ----- SSA ---------- 
+    # ----- SSA ----------
     YP[20] = q1*Y[14]*X12 - qmin1*Y[20] -  q2*(Y[20]*Y[20])    # [ssDNA * RPA * Rad52]
     YP[21] = q2*(Y[20]*Y[20]) - q3*Y[21]*X13 + qmin3*Y[22] # [Flap]
     YP[22] = q3*Y[21]*X13 - q4*Y[22] - qmin3*Y[22] # [Flap * ERCC1/XPF]
     YP[23] = q4*Y[22] - q5*Y[23]*X14 + qmin5*Y[24] # [dsDNAnicks]
     YP[24] = q5*Y[23]*X14 - q6*Y[24] - qmin5*Y[24] # [dsDNAnicks * LigIII]
 
-    # ----- MMEJ ---------- 
+    # ----- MMEJ ----------
     YP[25] = -rmin1*Y[25] - r2*Y[25]*X16 + r1*X15*Y[13] # [ssDNA * PARP1]
     YP[26] = r2*Y[25]*X16 - r3*Y[26] # [ssDNA * Pol]
     YP[27] = r3*Y[26] - r4*Y[27]*X17 + rmin4*Y[28] # [MicroHomol]
@@ -316,12 +316,12 @@ gH2AX = []
 gH2AXnorm = []
 i = 0
 for i in range(len(t)):
-    KU.append(steps[i][1]) 
-    DNAPKcs.append(steps[i][3]+steps[i][4]+steps[i][5]+steps[i][6]+steps[i][7]) 
-    RPA.append(steps[i][14]+steps[i][15]+steps[i][20]) 
-    Rad51.append(steps[i][15]+steps[i][16]+steps[i][17]) 
-    gH2AX.append(steps[i][9]) 
-    gH2AXnorm.append(100*steps[i][9]/repDSB) 
+    KU.append(steps[i][1])
+    DNAPKcs.append(steps[i][3]+steps[i][4]+steps[i][5]+steps[i][6]+steps[i][7])
+    RPA.append(steps[i][14]+steps[i][15]+steps[i][20])
+    Rad51.append(steps[i][15]+steps[i][16]+steps[i][17])
+    gH2AX.append(steps[i][9])
+    gH2AXnorm.append(100*steps[i][9]/repDSB)
 
 
 plt.figure("KU")
@@ -351,7 +351,7 @@ plt.savefig("g-H2AX.pdf")
 
 with open(outputFile, 'w') as ofile:
     for m in range(len(gH2AX)):
-        ofile.write(str(t[m])+ "\t" + str(gH2AX[m])+"\n")  
+        ofile.write(str(t[m])+ "\t" + str(gH2AX[m])+"\n")
 
 plt.show()
 
@@ -375,7 +375,7 @@ ax1.scatter(xD, yD, s=20, c='r', marker="o", label='gH2AXnorm_dous')
 xA = [  0.5308219178082174, 2.0376712328767113, 4.006849315068493, 11.952054794520548, 23.869863013698634 ]
 yA = [ 99.99999999999997,  55.13888888888887,  30.27777777777777,  12.777777777777771,  1.6666666666666572 ]
 ax1.scatter(xA, yA, s=30, c='g', marker="+", label='gH2AXnorm_Asaithamby')
-plt.legend(loc='upper right');    
+plt.legend(loc='upper right');
 
 #plt.plot(t, gH2AXnorm)
 plt.savefig("g-H2AX_norm.pdf")
@@ -384,7 +384,7 @@ plt.show()
 
 with open(outputFile, 'w') as ofile:
     for m in range(len(gH2AX)):
-        ofile.write(str(t[m])+ "\t" + str(gH2AXnorm[m])+"\n") 
+        ofile.write(str(t[m])+ "\t" + str(gH2AXnorm[m])+"\n")
 
 #plt.xlim([1e1, 1e4])
 #plt.ylim([1e-15, 3e-11])

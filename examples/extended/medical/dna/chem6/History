@@ -5,6 +5,13 @@ which **must** added in reverse chronological order (newest at the top).
 It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
+## 2026-06-11 Hoang Tran (chem6-V11-04-06)
+- Fixed physics constructor name
+
+## 2026-09-28 I. Hrivnacova (chem6-V11-04-05)
+- Coding guidelines: wrapped the long command-construction line in
+  PhysicsListMessenger.cc.
+
 ## 2026-04-28 Hoang Tran (chem6-V11-04-04)
 - Fixed the FTE failure in messenger
 

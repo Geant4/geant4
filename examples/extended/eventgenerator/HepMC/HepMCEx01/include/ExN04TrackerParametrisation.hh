@@ -26,8 +26,8 @@
 /// \file ExN04TrackerParametrisation.hh
 /// \brief Definition of the ExN04TrackerParametrisation class
 
-#ifndef ExN04TrackerParametrisation_H
-#define ExN04TrackerParametrisation_H 1
+#ifndef EXN04TRACKERPARAMETRISATION_H
+#define EXN04TRACKERPARAMETRISATION_H
 
 #include "G4VPVParameterisation.hh"
 #include "globals.hh"

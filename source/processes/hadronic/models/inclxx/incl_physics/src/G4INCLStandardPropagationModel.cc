@@ -118,8 +118,7 @@ namespace G4INCL {
       PbarAtrestEntryChannel *obj = new PbarAtrestEntryChannel(theNucleus, pb); 
       ParticleList fslist = obj->makeMesonStar();
       const G4bool isProton = obj->ProtonIsTheVictim();
-      delete pb;
-
+ 
       //set Stopping time according to highest meson energy of the star
       G4double temfin;
       G4double TLab;
@@ -184,7 +183,6 @@ namespace G4INCL {
         NbarAtrestEntryChannel *obj = new NbarAtrestEntryChannel(theNucleus, pb);
         ParticleList fslist = obj->makeMesonStar();
         const bool isProton = obj->ProtonIsTheVictim();
-        delete pb;
 
         //set Stopping time according to highest meson energy of the star
         G4double temfin;
@@ -244,8 +242,8 @@ namespace G4INCL {
         delete obj;
         theNucleus->getStore()->addParticleEntryAvatars(theAvatarList);
         INCL_DEBUG("Avatars added" << '\n');
-      } 
-      
+      }
+      delete pb;
       return 99.;
     } 
        

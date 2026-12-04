@@ -26,90 +26,85 @@
 // (adapted from exampleB1)
 // Author: A.Knaian (ara@nklabs.com), N.MacFadden (natemacfadden@gmail.com)
 
+#include "FAActionInitialization.hh"
+#include "FADetectorConstruction.hh"
+#include "QGSP_BIC.hh"
 
 #include "G4MTRunManager.hh"
 #include "G4RunManagerFactory.hh"
-
-#include "G4UImanager.hh"
 #include "G4ScoringManager.hh"
-
-#include "G4VisExecutive.hh"
+#include "G4StepLimiterPhysics.hh"
 #include "G4UIExecutive.hh"
-
+#include "G4UImanager.hh"
+#include "G4VisExecutive.hh"
 #include "Randomize.hh"
 
-#include "QGSP_BIC.hh"
-#include "G4StepLimiterPhysics.hh"
-
-#include "FADetectorConstruction.hh"
-#include "FAActionInitialization.hh"
-
-int main(int argc,char** argv)
+int main(int argc, char** argv)
 {
-// Construct the default run manager
+  // Construct the default run manager
   auto* runManager = G4RunManagerFactory::CreateRunManager();
   G4int nThreads = 4;
   runManager->SetNumberOfThreads(nThreads);
 
-// Set mandatory initialization classes
-//
-//G4ScoringManager* scoringManager =
-G4ScoringManager::GetScoringManager();
+  // Set mandatory initialization classes
+  //
+  // G4ScoringManager* scoringManager =
+  G4ScoringManager::GetScoringManager();
 
-// Detector construction initialization
-runManager->SetUserInitialization(new DetectorConstruction());
+  // Detector construction initialization
+  runManager->SetUserInitialization(new DetectorConstruction());
 
-// Physics list
-G4VModularPhysicsList* physicsList = new QGSP_BIC;
-physicsList->SetVerboseLevel(1);
+  // Physics list
+  G4VModularPhysicsList* physicsList = new QGSP_BIC;
+  physicsList->SetVerboseLevel(1);
 
-// Physics list - step limiter
-auto* stepLimiter = new G4StepLimiterPhysics;
-stepLimiter->SetApplyToAll(true);	// apply step limit to all particles. Default we set limit to DBL_MAX
+  // Physics list - step limiter
+  auto* stepLimiter = new G4StepLimiterPhysics;
+  stepLimiter->SetApplyToAll(
+    true);  // apply step limit to all particles. Default we set limit to DBL_MAX
 
-physicsList->RegisterPhysics(stepLimiter);
+  physicsList->RegisterPhysics(stepLimiter);
 
-// Physics list initialization
-runManager->SetUserInitialization(physicsList);
-		
-// User action initialization
-runManager->SetUserInitialization(new ActionInitialization());
-	
-// Initialize visualization
-//
-auto* visManager = new G4VisExecutive;
-visManager->Initialize();
+  // Physics list initialization
+  runManager->SetUserInitialization(physicsList);
 
-// Get the pointer to the User Interface manager
-auto* UImanager = G4UImanager::GetUIpointer();
-// Detect interactive mode (if no arguments) and define UI session
-//
-G4UIExecutive* ui = nullptr;
-if ( argc == 1 ) ui = new G4UIExecutive(argc, argv);
-// Process macro or start UI session
-//
-if ( ! ui ) 
- { 
-  // batch mode
-  G4String command = "/control/execute ";
-  G4String fileName = argv[1];
-  UImanager->ApplyCommand(command+fileName);
- }
- else 
- { 
-  // interactive mode
-  UImanager->ApplyCommand("/control/execute init_vis.mac");
-  ui->SessionStart();
-  delete ui;
- }
+  // User action initialization
+  runManager->SetUserInitialization(new ActionInitialization());
 
-// Job termination
-// Free the store: user actions, physics_list and detector_description are
-// owned and deleted by the run manager, so they should not be deleted 
-// in the main() program !
-	
-delete visManager;
-delete runManager;
-return 0;
+  // Initialize visualization
+  //
+  auto* visManager = new G4VisExecutive;
+  visManager->Initialize();
+
+  // Get the pointer to the User Interface manager
+  auto* UImanager = G4UImanager::GetUIpointer();
+  // Detect interactive mode (if no arguments) and define UI session
+  //
+  G4UIExecutive* ui = nullptr;
+  if (argc == 1) ui = new G4UIExecutive(argc, argv);
+  // Process macro or start UI session
+  //
+  if (!ui)
+  {
+    // batch mode
+    G4String command = "/control/execute ";
+    G4String fileName = argv[1];
+    UImanager->ApplyCommand(command + fileName);
+  }
+  else
+  {
+    // interactive mode
+    UImanager->ApplyCommand("/control/execute init_vis.mac");
+    ui->SessionStart();
+    delete ui;
+  }
+
+  // Job termination
+  // Free the store: user actions, physics_list and detector_description are
+  // owned and deleted by the run manager, so they should not be deleted
+  // in the main() program !
+
+  delete visManager;
+  delete runManager;
+  return 0;
 }
-

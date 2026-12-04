@@ -59,7 +59,8 @@ PrimaryGeneratorMessenger::~PrimaryGeneratorMessenger()
 
 void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fBeam) {
+  if (command == fBeam)
+  {
     fAction->SetBeamRadius(fBeam->GetNewDoubleValue(newValue));
   }
 }

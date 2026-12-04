@@ -43,7 +43,7 @@ Platforms configured but not tested and not supported:
   o DEC V4.0, cxx C++ V6.1-027
   o HP 10.20, aCC C++ B3910B A.01.23
   o SGI V6.5.5, CC 7.2.1
-  o AIX 4.3.2, xlC 6.0 
+  o AIX 4.3.2, xlC 6.0
   o MacOS 10.2, gcc 2.95.2 / gcc-3.2
   o Windows/XP with CygWin Tools, .NET Visual Studio C++ 7
 
@@ -125,10 +125,10 @@ on reducing them.
 The following messages can be written to error output while tracking.
 We believe none give rise to incorrect behaviour.
 
-  o G4PropagateInField: Warning: Particle is looping 
-    -  tracking in field will be stopped. 
+  o G4PropagateInField: Warning: Particle is looping
+    -  tracking in field will be stopped.
        It has performed 1000 steps in Field while a maximum of 1000
-       are allowed. 
+       are allowed.
 
 
 8. Features at Run-Time
@@ -196,8 +196,8 @@ please refer to the related History files):
 
   o Electromagnetic Processes (Low-energy):
     --------------------------------------
-    - Requires a new version of the data-set: G4EMLOW2.2. 
-    - Improved design to allow for multiple models of Bremsstrahlung angular 
+    - Requires a new version of the data-set: G4EMLOW2.2.
+    - Improved design to allow for multiple models of Bremsstrahlung angular
       distribution; currently the model for modified Tsai is provided.
     - G4PenelopeCompton triggers atomic relaxation.
     - Removed two memory leaks in Penelope processes and design flaw in
@@ -229,7 +229,7 @@ please refer to the related History files):
         kind for e+/e-) --> small change in the width for low to
         medium energy (protons - 1 MeV - few hundred MeV) but change
         up to 20 -25 % for high energy.
-      + minor correction in the angle sampling algorithm, affects 
+      + minor correction in the angle sampling algorithm, affects
         e+/e- too --> small change for very small and very big
         stepsize/range values.
       + Fixed misprint at Tev energies.
@@ -333,9 +333,9 @@ please refer to the related History files):
       + Reimplementation of the registry to make it suitable for dynamic
         loading of libraries.
       + Fixed warning generated after migration from g4std.
-    - models/cascade/evaporation 
+    - models/cascade/evaporation
       + Fixed usage of arguments to pow() for porting on .NET 7.1 compiler.
-    - models/chiral_inv_phase_space 
+    - models/chiral_inv_phase_space
       + Fixed usage of arguments to pow() for porting on .NET 7.1 compiler.
     - models/generator/de_excitation
       + Reimplemented Coulomb barrier in the GEM emission probabilities.
@@ -360,7 +360,7 @@ please refer to the related History files):
         construction.
       + Fixed calculation of lower bound in sampling resonance masses
         for multiple resonance final states.
-    - models/generator/util 
+    - models/generator/util
       + Extended nucleon interface to allow tracing during the cascading.
       + Added fermi-momentum to G4Nucleon.
       + Enabled hit-counting in G4Nucleon.

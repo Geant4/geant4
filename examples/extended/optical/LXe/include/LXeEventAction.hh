@@ -26,8 +26,8 @@
 /// \file LXeEventAction.hh
 /// \brief Definition of the LXeEventAction class
 
-#ifndef LXeEventAction_h
-#define LXeEventAction_h 1
+#ifndef LXEEVENTACTION_H
+#define LXEEVENTACTION_H
 
 #include "LXeEventMessenger.hh"
 

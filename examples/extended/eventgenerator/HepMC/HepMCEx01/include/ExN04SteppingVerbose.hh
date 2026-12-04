@@ -30,8 +30,8 @@
 //   It inherits from G4SteppingVerbose.
 //   It shows how to extract informations during the tracking of a particle.
 //
-#ifndef ExN04SteppingVerbose_h
-#define ExN04SteppingVerbose_h 1
+#ifndef EXN04STEPPINGVERBOSE_H
+#define EXN04STEPPINGVERBOSE_H
 
 #include "G4SteppingVerbose.hh"
 

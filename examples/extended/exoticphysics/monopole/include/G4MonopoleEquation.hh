@@ -39,8 +39,8 @@
 //                B.Bozsogi, 15.06.10
 // -------------------------------------------------------------------
 
-#ifndef G4MONOPOLEEQUATION_hh
-#define G4MONOPOLEEQUATION_hh
+#ifndef G4MONOPOLEEQUATION_HH
+#define G4MONOPOLEEQUATION_HH
 
 #include "G4EquationOfMotion.hh"
 // #include "G4ElectroMagneticField.hh"

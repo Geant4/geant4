@@ -56,7 +56,8 @@ namespace
 G4VHitsCollection* GetHC(const G4Event* event, G4int collId)
 {
   auto hce = event->GetHCofThisEvent();
-  if (!hce) {
+  if (!hce)
+  {
     G4ExceptionDescription msg;
     msg << "No hits collection of this event found." << G4endl;
     G4Exception("EventAction::EndOfEventAction()", "Code001", JustWarning, msg);
@@ -64,7 +65,8 @@ G4VHitsCollection* GetHC(const G4Event* event, G4int collId)
   }
 
   auto hc = hce->GetHC(collId);
-  if (!hc) {
+  if (!hc)
+  {
     G4ExceptionDescription msg;
     msg << "Hits collection " << collId << " of this event not found." << G4endl;
     G4Exception("EventAction::EndOfEventAction()", "Code001", JustWarning, msg);
@@ -92,7 +94,8 @@ void EventAction::BeginOfEventAction(const G4Event*)
   // Find hit collections and histogram Ids by names (just once)
   // and save them in the data members of this class
 
-  if (fHodHCID[0] == -1) {
+  if (fHodHCID[0] == -1)
+  {
     auto sdManager = G4SDManager::GetSDMpointer();
     auto analysisManager = G4AnalysisManager::Instance();
 
@@ -106,7 +109,8 @@ void EventAction::BeginOfEventAction(const G4Event*)
     array<array<G4String, kDim>, kDim> histoName = {
       {{{"Chamber1", "Chamber2"}}, {{"Chamber1 XY", "Chamber2 XY"}}}};
 
-    for (G4int iDet = 0; iDet < kDim; ++iDet) {
+    for (G4int iDet = 0; iDet < kDim; ++iDet)
+    {
       // hit collections IDs
       fHodHCID[iDet] = sdManager->GetCollectionID(hHCName[iDet]);
       fDriftHCID[iDet] = sdManager->GetCollectionID(dHCName[iDet]);
@@ -130,7 +134,8 @@ void EventAction::EndOfEventAction(const G4Event* event)
   auto analysisManager = G4AnalysisManager::Instance();
 
   // Drift chambers hits
-  for (G4int iDet = 0; iDet < kDim; ++iDet) {
+  for (G4int iDet = 0; iDet < kDim; ++iDet)
+  {
     auto hc = GetHC(event, fDriftHCID[iDet]);
     if (!hc) return;
 
@@ -139,7 +144,8 @@ void EventAction::EndOfEventAction(const G4Event* event)
     // columns 0, 1
     analysisManager->FillNtupleIColumn(iDet, static_cast<G4int>(nhit));
 
-    for (unsigned long i = 0; i < nhit; ++i) {
+    for (unsigned long i = 0; i < nhit; ++i)
+    {
       auto hit = static_cast<DriftChamberHit*>(hc->GetHit(i));
       auto localPos = hit->GetLocalPos();
       analysisManager->FillH2(fDriftHistoID[kH2][iDet], localPos.x(), localPos.y());
@@ -150,24 +156,29 @@ void EventAction::EndOfEventAction(const G4Event* event)
   array<G4int, kDim> totalCalHit = {{0, 0}};
   array<G4double, kDim> totalCalEdep = {{0., 0.}};
 
-  for (G4int iDet = 0; iDet < kDim; ++iDet) {
+  for (G4int iDet = 0; iDet < kDim; ++iDet)
+  {
     auto hc = GetHC(event, fCalHCID[iDet]);
     if (!hc) return;
 
     totalCalHit[iDet] = 0;
     totalCalEdep[iDet] = 0.;
-    for (unsigned long i = 0; i < hc->GetSize(); ++i) {
+    for (unsigned long i = 0; i < hc->GetSize(); ++i)
+    {
       G4double edep = 0.;
       // The EM and Had calorimeter hits are of different types
-      if (iDet == 0) {
+      if (iDet == 0)
+      {
         auto hit = static_cast<EmCalorimeterHit*>(hc->GetHit(i));
         edep = hit->GetEdep();
       }
-      else {
+      else
+      {
         auto hit = static_cast<HadCalorimeterHit*>(hc->GetHit(i));
         edep = hit->GetEdep();
       }
-      if (edep > 0.) {
+      if (edep > 0.)
+      {
         totalCalHit[iDet]++;
         totalCalEdep[iDet] += edep;
       }
@@ -178,11 +189,13 @@ void EventAction::EndOfEventAction(const G4Event* event)
   }
 
   // Hodoscopes hits
-  for (G4int iDet = 0; iDet < kDim; ++iDet) {
+  for (G4int iDet = 0; iDet < kDim; ++iDet)
+  {
     auto hc = GetHC(event, fHodHCID[iDet]);
     if (!hc) return;
 
-    for (unsigned int i = 0; i < hc->GetSize(); ++i) {
+    for (unsigned int i = 0; i < hc->GetSize(); ++i)
+    {
       auto hit = static_cast<HodoscopeHit*>(hc->GetHit(i));
       // columns 4, 5
       analysisManager->FillNtupleDColumn(iDet + 4, hit->GetTime());
@@ -203,22 +216,27 @@ void EventAction::EndOfEventAction(const G4Event* event)
          << primary->GetMomentum() << G4endl;
 
   // Hodoscopes
-  for (G4int iDet = 0; iDet < kDim; ++iDet) {
+  for (G4int iDet = 0; iDet < kDim; ++iDet)
+  {
     auto hc = GetHC(event, fHodHCID[iDet]);
     if (!hc) return;
     G4cout << "Hodoscope " << iDet + 1 << " has " << hc->GetSize() << " hits." << G4endl;
-    for (unsigned int i = 0; i < hc->GetSize(); ++i) {
+    for (unsigned int i = 0; i < hc->GetSize(); ++i)
+    {
       hc->GetHit(i)->Print();
     }
   }
 
   // Drift chambers
-  for (G4int iDet = 0; iDet < kDim; ++iDet) {
+  for (G4int iDet = 0; iDet < kDim; ++iDet)
+  {
     auto hc = GetHC(event, fDriftHCID[iDet]);
     if (!hc) return;
     G4cout << "Drift Chamber " << iDet + 1 << " has " << hc->GetSize() << " hits." << G4endl;
-    for (auto layer = 0; layer < kNofChambers; ++layer) {
-      for (unsigned int i = 0; i < hc->GetSize(); i++) {
+    for (auto layer = 0; layer < kNofChambers; ++layer)
+    {
+      for (unsigned int i = 0; i < hc->GetSize(); i++)
+      {
         auto hit = static_cast<DriftChamberHit*>(hc->GetHit(i));
         if (hit->GetLayerID() == layer) hit->Print();
       }
@@ -227,7 +245,8 @@ void EventAction::EndOfEventAction(const G4Event* event)
 
   // Calorimeters
   array<G4String, kDim> calName = {{"EM", "Hadron"}};
-  for (G4int iDet = 0; iDet < kDim; ++iDet) {
+  for (G4int iDet = 0; iDet < kDim; ++iDet)
+  {
     G4cout << calName[iDet] << " Calorimeter has " << totalCalHit[iDet] << " hits."
            << " Total Edep is " << totalCalEdep[iDet] / MeV << " (MeV)" << G4endl;
   }

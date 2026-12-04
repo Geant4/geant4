@@ -103,6 +103,8 @@
 #include <map>
 #include <vector>
 
+/** State of matter
+ */
 enum G4State
 {
   kStateUndefined = 0,
@@ -111,13 +113,46 @@ enum G4State
   kStateGas
 };
 
+/** Normal temperature and pressure */
 static const G4double NTP_Temperature = 293.15 * CLHEP::kelvin;
 
+/** Material, consisting of G4Elements
+ *
+ * Materials have a name, list of composing G4Elements, material density, material state,
+ * temperature and pressure. Other parameters are optional and may be set by the user code or
+ * computed at initialisation.
+ *
+ * A G4Material can be constructed
+ *  - from single element;
+ *  - from a list of components (elements or other materials);
+ *  - from internal Geant4 database of materials
+ *
+ * A collection of constituent Elements/Materials should be defined with specified weights by
+ * fractional mass or atom counts (only for Elements).
+ *
+ * Quantities, with physical meaning or not, which are constant in a given material are computed and
+ * stored here as Derived data members.
+ *
+ * The class contains as a private static member the Table of defined
+ * materials (an ordered vector of materials).
+ *
+ * It is strongly not recommended to delete materials in user code. All materials will be deleted
+ * automatically at the end of Geant4 session.
+ */
 class G4Material
 {
   public:  // with description
 
-    // Constructor to create a material from single element
+    /** Constructor to create a material from a single element.
+     *
+     * @param name Material name identifier
+     * @param z Atomic number of the element
+     * @param a Atomic mass (mass of mole) in atomic mass units
+     * @param density Material density
+     * @param state Material state (solid, liquid, gas, or undefined). Defaults to kStateUndefined
+     * @param temp Temperature of the material. Defaults to NTP_Temperature (293.15 K)
+     * @param pressure Pressure of the material. Defaults to CLHEP::STP_Pressure
+     */
     G4Material(const G4String& name,  // its name
                G4double z,  // atomic number
                G4double a,  // mass of mole
@@ -126,8 +161,18 @@ class G4Material
                G4double temp = NTP_Temperature,  // temperature
                G4double pressure = CLHEP::STP_Pressure);  // pressure
 
-    // Constructor to create a material from a combination of elements
-    // and/or materials subsequently added via AddElement and/or AddMaterial
+    /**
+     * Constructor to create a material from a combination of elements and/or materials.
+     *
+     * Elements and/or materials are subsequently added via AddElement() and/or AddMaterial().
+     *
+     * @param name Material name identifier
+     * @param density Material density
+     * @param nComponents Expected number of components (elements or materials) to be added
+     * @param state Material state (solid, liquid, gas, or undefined). Defaults to kStateUndefined
+     * @param temp Temperature of the material. Defaults to NTP_Temperature (293.15 K)
+     * @param pressure Pressure of the material. Defaults to CLHEP::STP_Pressure
+     */
     G4Material(const G4String& name,  // its name
                G4double density,  // density
                G4int nComponents,  // nbOfComponents
@@ -135,7 +180,15 @@ class G4Material
                G4double temp = NTP_Temperature,  // temperature
                G4double pressure = CLHEP::STP_Pressure);  // pressure
 
-    // Constructor to create a material from the base material
+    /** Constructor to create a material derived from a base material.
+     *
+     * @param name Material name identifier
+     * @param density Material density
+     * @param baseMaterial Pointer to the base material from which this material is derived
+     * @param state Material state (solid, liquid, gas, or undefined). Defaults to kStateUndefined
+     * @param temp Temperature of the material. Defaults to NTP_Temperature (293.15 K)
+     * @param pressure Pressure of the material. Defaults to CLHEP::STP_Pressure
+     */
     G4Material(const G4String& name,  // its name
                G4double density,  // density
                const G4Material* baseMaterial,  // base material
@@ -150,20 +203,42 @@ class G4Material
     // is a conductor. Computation of density effect correction of fly
     // may be more accurate but require extra computations.
     void SetChemicalFormula(const G4String& chF);
+    /** Customise ionisation computation corrections: setting free electron density above zero makes
+     * material a conductor*/
     void SetFreeElectronDensity(G4double val);
+    /** Customise ionisation computation corrections: use a (potentially) more accurate density
+     * correction but note that this requires additional computation.*/
     void ComputeDensityEffectOnFly(G4bool val);
 
     G4Material(const G4Material&) = delete;
     const G4Material& operator=(const G4Material&) = delete;
 
-    // Add an element, giving number of atoms
+    /** Add an element to this material by specifying the number of atoms.
+     * @param elm Pointer to the element to add
+     * @param nAtoms Number of atoms of this element in the material
+     */
     void AddElementByNumberOfAtoms(const G4Element* elm, G4int nAtoms);
+    /** Add an element to this material by specifying the number of atoms.
+     * @param elm Pointer to the element to add
+     * @param nAtoms Number of atoms of this element in the material
+     */
     inline void AddElement(G4Element* elm, G4int nAtoms) { AddElementByNumberOfAtoms(elm, nAtoms); }
 
-    // Add an element or material, giving fraction of mass
+    /** Add an element to this material by specifying the mass fraction.
+     * @param elm Pointer to the element to add
+     * @param fraction Mass fraction of this element (must sum to 1.0 for all components)
+     */
     void AddElementByMassFraction(const G4Element* elm, G4double fraction);
+    /** Add an element to this material by specifying the mass fraction.
+     * @param elm Pointer to the element to add
+     * @param frac Mass fraction of this element (must sum to 1.0 for all components)
+     */
     inline void AddElement(G4Element* elm, G4double frac) { AddElementByMassFraction(elm, frac); }
 
+    /** Add another material as a component of this material.
+     * @param material Pointer to the material to add
+     * @param fraction Mass fraction of this material (must sum to 1.0 for all components)
+     */
     void AddMaterial(G4Material* material, G4double fraction);
 
     //

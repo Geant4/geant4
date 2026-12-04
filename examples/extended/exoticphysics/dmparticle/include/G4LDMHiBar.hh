@@ -26,8 +26,8 @@
 /// \file G4LDMHiBar.hh
 /// \brief Definition of the G4LDMHiBar class
 
-#ifndef G4LDMHiBar_h
-#define G4LDMHiBar_h 1
+#ifndef G4LDMHIBAR_H
+#define G4LDMHIBAR_H
 
 /////////////////////////////////////////////////
 //

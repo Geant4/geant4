@@ -25,43 +25,44 @@
 //
 
 #ifndef EROSITAPHYSICSLIST_HH
-#define EROSITAPHYSICSLIST_HH 1
+#define EROSITAPHYSICSLIST_HH
 
 #include "G4EmConfigurator.hh"
 #include "G4VUserPhysicsList.hh"
 #include "globals.hh"
 
-class eRositaPhysicsList : public G4VUserPhysicsList {
-public:
+class eRositaPhysicsList : public G4VUserPhysicsList
+{
+  public:
     explicit eRositaPhysicsList();
 
     ~eRositaPhysicsList() override;
 
-protected:
+  protected:
     // Construct particles
     void ConstructParticle() override;
-    
+
     // Construct processes
     void ConstructProcess() override;
 
     // Construct bosons
     void ConstructBosons();
-    
+
     // Construct leptons
     void ConstructLeptons();
-    
+
     // Construct mesons
     void ConstructMesons();
-    
+
     // Construct baryons
     void ConstructBaryons();
 
-    // Construct electromagnetic processes and register them    
+    // Construct electromagnetic processes and register them
     void ConstructEM();
-    
-    // Construct other physical processes and register them    
+
+    // Construct other physical processes and register them
     void ConstructGeneral();
-    
+
     //  void AddStepMax();
 
     // Set cuts

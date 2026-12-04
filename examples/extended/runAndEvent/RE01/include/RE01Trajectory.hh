@@ -26,8 +26,8 @@
 /// \file RE01Trajectory.hh
 /// \brief Definition of the RE01Trajectory class
 
-#ifndef RE01Trajectory_h
-#define RE01Trajectory_h 1
+#ifndef RE01TRAJECTORY_H
+#define RE01TRAJECTORY_H
 
 #include "G4Allocator.hh"
 #include "G4ParticleDefinition.hh"

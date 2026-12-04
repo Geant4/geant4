@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,38 +46,34 @@
 
 #include <G4UImessenger.hh>
 
-class  G4UIcommand;
-class  G4UIcmdWith3Vector;
-class  G4UIcmdWithABool;
-class  G4UIcmdWithoutParameter;
-class  CexmcScenePrimitives;
+class G4UIcommand;
+class G4UIcmdWith3Vector;
+class G4UIcmdWithABool;
+class G4UIcmdWithoutParameter;
+class CexmcScenePrimitives;
 
-
-class  CexmcScenePrimitivesMessenger : public G4UImessenger
+class CexmcScenePrimitivesMessenger : public G4UImessenger
 {
-    public:
-        explicit CexmcScenePrimitivesMessenger(
-                                    CexmcScenePrimitives *  scenePrimitives );
+  public:
+    explicit CexmcScenePrimitivesMessenger(CexmcScenePrimitives* scenePrimitives);
 
-        ~CexmcScenePrimitivesMessenger();
+    ~CexmcScenePrimitivesMessenger();
 
-    public:
-        void  SetNewValue( G4UIcommand *  cmd, G4String  value );
+  public:
+    void SetNewValue(G4UIcommand* cmd, G4String value);
 
-    private:
-        CexmcScenePrimitives *     scenePrimitives;
+  private:
+    CexmcScenePrimitives* scenePrimitives;
 
-        G4UIcmdWith3Vector *       drawRadialLine;
+    G4UIcmdWith3Vector* drawRadialLine;
 
-        G4UIcmdWithoutParameter *  clearRadialLines;
+    G4UIcmdWithoutParameter* clearRadialLines;
 
-        G4UIcmdWithABool *         markTargetCenter;
+    G4UIcmdWithABool* markTargetCenter;
 
-        G4UIcmdWithABool *         highlightInnerCrystals;
+    G4UIcmdWithABool* highlightInnerCrystals;
 
-        G4UIcommand *              setColour;
+    G4UIcommand* setColour;
 };
 
-
 #endif
-

@@ -30,20 +30,21 @@
 #include "FlashRunAction.hh"
 
 #include "FlashPrimaryGeneratorAction.hh"
+
+#include "G4AccumulableManager.hh"
+#include "G4AnalysisManager.hh"
 #include "G4LogicalVolume.hh"
 #include "G4Run.hh"
 #include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4UnitsTable.hh"
 
-#include "G4AnalysisManager.hh"
-
 FlashRunAction::FlashRunAction() : G4UserRunAction()
 {
   // Create analysis manager
   G4AnalysisManager* fAnalysisManager = G4AnalysisManager::Instance();
-  
-  // Merging ntuples from multiple root files due to multithreading 
+
+  // Merging ntuples from multiple root files due to multithreading
   // fAnalysisManager->SetNtupleMerging(true);
 
   // Creation of ntuple
@@ -58,49 +59,86 @@ FlashRunAction::FlashRunAction() : G4UserRunAction()
   fAnalysisManager->CreateNtupleSColumn("fParticle");
   fAnalysisManager->FinishNtuple(0);
 
+  // add new units for dose
 
+  const G4double milligray = 1.e-3 * gray;
+  const G4double microgray = 1.e-6 * gray;
+  const G4double nanogray = 1.e-9 * gray;
+  const G4double picogray = 1.e-12 * gray;
+
+  new G4UnitDefinition("milligray", "milliGy", "Dose", milligray);
+  new G4UnitDefinition("microgray", "microGy", "Dose", microgray);
+  new G4UnitDefinition("nanogray", "nanoGy", "Dose", nanogray);
+  new G4UnitDefinition("picogray", "picoGy", "Dose", picogray);
+
+  // Register accumulable to the accumulable manager
+  G4AccumulableManager* accumulableManager = G4AccumulableManager::Instance();
+  accumulableManager->Register(fSumDose);
 }
 
 FlashRunAction::~FlashRunAction() {}
 
-void FlashRunAction::BeginOfRunAction(const G4Run *run) {
+void FlashRunAction::BeginOfRunAction(const G4Run* run)
+{
   G4cout << "### Run " << run->GetRunID() << " start." << G4endl;
 
   // Create analysis manager
   G4AnalysisManager* fAnalysisManager = G4AnalysisManager::Instance();
-  
+
   // Merging ntuples from multiple root files due to multithreading
-  //fAnalysisManager->SetNtupleMerging(true); // uncomment this only for root files
+  // fAnalysisManager->SetNtupleMerging(true); // uncomment this only for root files
 
   // Open an output file
-  G4int runID = run -> GetRunID();
+  G4int runID = run->GetRunID();
   std::stringstream strRunID;
   strRunID << runID;
-  fAnalysisManager->OpenFile("output_"+strRunID.str()+".csv");
-  
+  fAnalysisManager->OpenFile("output_" + strRunID.str() + ".csv");
 
   G4RunManager::GetRunManager()->SetRandomNumberStore(false);
+
+  // reset accumulables to their initial values
+  G4AccumulableManager* accumulableManager = G4AccumulableManager::Instance();
+  accumulableManager->Reset();
 }
 
-void FlashRunAction::EndOfRunAction(const G4Run *run) {
+void FlashRunAction::EndOfRunAction(const G4Run* run)
+{
   G4int nofEvents = run->GetNumberOfEvent();
-  if (nofEvents == 0)
-    return;
+  if (nofEvents == 0) return;
 
   // close the output file
   G4AnalysisManager* fAnalysisManager = G4AnalysisManager::Instance();
   fAnalysisManager->Write();
   fAnalysisManager->CloseFile();
-  
 
-  if (IsMaster()) {
-    G4cout << G4endl
-           << "--------------------End of Global Run-----------------------"
-           << G4endl << "  The run was " << nofEvents << " events ";
-  } else {
-    G4cout << G4endl
-           << "--------------------End of Local Run------------------------"
-           << G4endl << "  The run was " << nofEvents << " events ";
+  if (IsMaster())
+  {
+    G4cout << G4endl << "--------------------End of Global Run-----------------------" << G4endl
+           << "  The run was " << nofEvents << " events ";
   }
-  
+  else
+  {
+    G4cout << G4endl << "--------------------End of Local Run------------------------" << G4endl
+           << "  The run was " << nofEvents << " events ";
+  }
+
+  // Merge accumulables
+  G4AccumulableManager* accumulableManager = G4AccumulableManager::Instance();
+  accumulableManager->Merge();
+
+  auto det = static_cast<const FlashDetectorConstruction*>(
+    G4RunManager::GetRunManager()->GetUserDetectorConstruction());
+
+  if (IsMaster() && det->GetActivateCalorimeter())
+  {
+    G4cout << "\n======================================" << G4endl;
+    G4cout << "Total dose in core (all threads) = " << G4BestUnit(fSumDose.GetValue(), "Dose")
+           << G4endl;
+    G4cout << "======================================\n" << G4endl;
+
+    std::ofstream outFile("doseCore.txt");
+
+    outFile << "Total dose in core (all threads) = " << G4BestUnit(fSumDose.GetValue(), "Dose")
+            << std::endl;
+  }
 }

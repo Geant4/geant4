@@ -54,13 +54,15 @@ void GammaNuclearPhysics::ConstructProcess()
   // to not register a model, set Emax=0; eg. Emax1 = 0.
   const G4double Emax1 = 200 * MeV, Emax2 = 10 * GeV;
 
-  if (Emax1 > 0.) {  // model 1
+  if (Emax1 > 0.)
+  {  // model 1
     G4LowEGammaNuclearModel* model1 = new G4LowEGammaNuclearModel();
     model1->SetMaxEnergy(Emax1);
     process->RegisterMe(model1);
   }
 
-  if (Emax2 > 0.) {  // model 2
+  if (Emax2 > 0.)
+  {  // model 2
     G4CascadeInterface* model2 = new G4CascadeInterface();
     G4double Emin2 = std::max(Emax1 - 1 * MeV, 0.);
     model2->SetMinEnergy(Emin2);

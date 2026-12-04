@@ -92,15 +92,18 @@ HistoMessenger::~HistoMessenger()
 
 void HistoMessenger::SetNewValue(G4UIcommand* command, G4String newValues)
 {
-  if (command == fFactoryCmd) {
+  if (command == fFactoryCmd)
+  {
     fHisto->SetFileName(newValues);
   }
 
-  if (command == fFileCmd) {
+  if (command == fFileCmd)
+  {
     fHisto->SetFileType(newValues);
   }
 
-  if (command == fHistoCmd) {
+  if (command == fHistoCmd)
+  {
     G4int ih, nbBins;
     G4double vmin, vmax;
     std::istringstream is(newValues);
@@ -108,10 +111,12 @@ void HistoMessenger::SetNewValue(G4UIcommand* command, G4String newValues)
     is >> ih >> nbBins >> vmin >> vmax >> unts;
     G4String unit = unts;
     G4double vUnit = 1.;
-    if (unit != "none") {
+    if (unit != "none")
+    {
       vUnit = G4UIcommand::ValueOf(unit);
     }
-    if (vUnit <= 0.0) {
+    if (vUnit <= 0.0)
+    {
       vUnit = 1.;
     }
     fHisto->SetHisto1D(ih, nbBins, vmin, vmax, vUnit);

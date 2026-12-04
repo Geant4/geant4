@@ -77,7 +77,8 @@ RE06DetectorConstruction::RE06DetectorConstruction()
 {
   fLayerThickness = fTotalThickness / fNumberOfLayers;
 
-  for (size_t i = 0; i < 3; i++) {
+  for (size_t i = 0; i < 3; i++)
+  {
     fCalorLogical[i] = 0;
     fLayerLogical[i] = 0;
     fGapLogical[i] = 0;
@@ -102,12 +103,14 @@ RE06DetectorConstruction::~RE06DetectorConstruction()
 
 G4VPhysicalVolume* RE06DetectorConstruction::Construct()
 {
-  if (!fConstructed) {
+  if (!fConstructed)
+  {
     fConstructed = true;
     DefineMaterials();
     SetupGeometry();
   }
-  if (GetVerboseLevel() > 0) {
+  if (GetVerboseLevel() > 0)
+  {
     PrintCalorParameters();
   }
   return fWorldPhysical;
@@ -115,7 +118,8 @@ G4VPhysicalVolume* RE06DetectorConstruction::Construct()
 
 void RE06DetectorConstruction::ConstructSDandField()
 {
-  if (!fConstructedSDandField) {
+  if (!fConstructedSDandField)
+  {
     fConstructedSDandField = true;
     SetupDetectors();
   }
@@ -212,7 +216,8 @@ void RE06DetectorConstruction::DefineMaterials()
   G4Material* Vacuum = new G4Material(name = "Galactic", z = 1., a = 1.01 * g / mole, density,
                                       kStateGas, temperature, pressure);
 
-  if (GetVerboseLevel() > 1) {
+  if (GetVerboseLevel() > 1)
+  {
     G4cout << *(G4Material::GetMaterialTable()) << G4endl;
   }
 
@@ -238,14 +243,17 @@ void RE06DetectorConstruction::SetupGeometry()
   //
   G4VSolid* calorSolid = new G4Box("Calor", 0.5 * m, 0.5 * m, fTotalThickness / 2.);
   G4int i;
-  for (i = 0; i < 3; i++) {
+  for (i = 0; i < 3; i++)
+  {
     fCalorLogical[i] = new G4LogicalVolume(calorSolid, fAbsorberMaterial, fCalName[i]);
-    if (fSerial) {
+    if (fSerial)
+    {
       fCalorPhysical[i] =
         new G4PVPlacement(0, G4ThreeVector(0., 0., G4double(i - 1) * fTotalThickness),
                           fCalorLogical[i], fCalName[i], fWorldLogical, false, i);
     }
-    else {
+    else
+    {
       fCalorPhysical[i] = new G4PVPlacement(0, G4ThreeVector(0., G4double(i - 1) * m, 0.),
                                             fCalorLogical[i], fCalName[i], fWorldLogical, false, i);
     }
@@ -255,7 +263,8 @@ void RE06DetectorConstruction::SetupGeometry()
   // Layers --- as absorbers
   //
   fLayerSolid = new G4Box("Layer", 0.5 * m, 0.5 * m, fLayerThickness / 2.);
-  for (i = 0; i < 3; i++) {
+  for (i = 0; i < 3; i++)
+  {
     fLayerLogical[i] =
       new G4LogicalVolume(fLayerSolid, fAbsorberMaterial, fCalName[i] + "_LayerLog");
     fLayerPhysical[i] = new G4PVReplica(fCalName[i] + "_Layer", fLayerLogical[i], fCalorLogical[i],
@@ -266,7 +275,8 @@ void RE06DetectorConstruction::SetupGeometry()
   // Gap
   //
   fGapSolid = new G4Box("Gap", 0.5 * m, 0.5 * m, fLayerThickness / 4.);
-  for (i = 0; i < 3; i++) {
+  for (i = 0; i < 3; i++)
+  {
     fGapLogical[i] = new G4LogicalVolume(fGapSolid, fGapMaterial, fCalName[i] + "_Gap");
     fGapPhysical[i] =
       new G4PVPlacement(0, G4ThreeVector(0., 0., fLayerThickness / 4.), fGapLogical[i],
@@ -276,7 +286,8 @@ void RE06DetectorConstruction::SetupGeometry()
   //
   // Regions
   //
-  for (i = 0; i < 3; i++) {
+  for (i = 0; i < 3; i++)
+  {
     G4Region* aRegion = new G4Region(fCalName[i]);
     fCalorLogical[i]->SetRegion(aRegion);
     aRegion->AddRootLogicalVolume(fCalorLogical[i]);
@@ -288,7 +299,8 @@ void RE06DetectorConstruction::SetupGeometry()
   fWorldLogical->SetVisAttributes(G4VisAttributes::GetInvisible());
   G4VisAttributes* simpleBoxVisAtt = new G4VisAttributes(G4Colour(1.0, 1.0, 1.0));
   simpleBoxVisAtt->SetVisibility(true);
-  for (i = 0; i < 3; i++) {
+  for (i = 0; i < 3; i++)
+  {
     fCalorLogical[i]->SetVisAttributes(simpleBoxVisAtt);
     fLayerLogical[i]->SetVisAttributes(simpleBoxVisAtt);
     fGapLogical[i]->SetVisAttributes(simpleBoxVisAtt);
@@ -312,15 +324,19 @@ void RE06DetectorConstruction::SetupDetectors()
   epFilter->add(particleName = "e-");
   epFilter->add(particleName = "e+");
 
-  for (G4int i = 0; i < 3; i++) {
-    for (G4int j = 0; j < 2; j++) {
+  for (G4int i = 0; i < 3; i++)
+  {
+    for (G4int j = 0; j < 2; j++)
+    {
       // Loop counter j = 0 : absorber
       //                = 1 : gap
       G4String detName = fCalName[i];
-      if (j == 0) {
+      if (j == 0)
+      {
         detName += "_abs";
       }
-      else {
+      else
+      {
         detName += "_gap";
       }
       G4MultiFunctionalDetector* det = new G4MultiFunctionalDetector(detName);
@@ -361,10 +377,12 @@ void RE06DetectorConstruction::SetupDetectors()
       primitive->SetFilter(epFilter);
       det->RegisterPrimitive(primitive);
 
-      if (j == 0) {
+      if (j == 0)
+      {
         SetSensitiveDetector(fLayerLogical[i], det);
       }
-      else {
+      else
+      {
         SetSensitiveDetector(fGapLogical[i], det);
       }
     }
@@ -375,10 +393,12 @@ void RE06DetectorConstruction::SetupDetectors()
 void RE06DetectorConstruction::PrintCalorParameters() const
 {
   G4cout << "--------------------------------------------------------" << G4endl;
-  if (fSerial) {
+  if (fSerial)
+  {
     G4cout << " Calorimeters are placed in serial." << G4endl;
   }
-  else {
+  else
+  {
     G4cout << " Calorimeters are placed in parallel." << G4endl;
   }
   G4cout << " Absorber is made of " << fAbsorberMaterial->GetName() << G4endl << " Gap is made of "
@@ -392,19 +412,23 @@ void RE06DetectorConstruction::SetAbsorberMaterial(G4String materialChoice)
 {
   // search the material by its name
   G4Material* pttoMaterial = G4Material::GetMaterial(materialChoice);
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fAbsorberMaterial = pttoMaterial;
     if (fConstructed)
-      for (size_t i = 0; i < 3; i++) {
+      for (size_t i = 0; i < 3; i++)
+      {
         fCalorLogical[i]->SetMaterial(fAbsorberMaterial);
         fLayerLogical[i]->SetMaterial(fAbsorberMaterial);
       }
     G4RunManager::GetRunManager()->GeometryHasBeenModified();
-    if (GetVerboseLevel() > 1) {
+    if (GetVerboseLevel() > 1)
+    {
       PrintCalorParameters();
     }
   }
-  else {
+  else
+  {
     G4cerr << materialChoice << " is not defined. - Command is ignored." << G4endl;
   }
 }
@@ -422,18 +446,22 @@ void RE06DetectorConstruction::SetGapMaterial(G4String materialChoice)
 {
   // search the material by its name
   G4Material* pttoMaterial = G4Material::GetMaterial(materialChoice);
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fGapMaterial = pttoMaterial;
     if (fConstructed)
-      for (size_t i = 0; i < 3; i++) {
+      for (size_t i = 0; i < 3; i++)
+      {
         fGapLogical[i]->SetMaterial(fGapMaterial);
       }
     G4RunManager::GetRunManager()->GeometryHasBeenModified();
-    if (GetVerboseLevel() > 1) {
+    if (GetVerboseLevel() > 1)
+    {
       PrintCalorParameters();
     }
   }
-  else {
+  else
+  {
     G4cerr << materialChoice << " is not defined. - Command is ignored." << G4endl;
   }
 }
@@ -453,11 +481,14 @@ void RE06DetectorConstruction::SetSerialGeometry(G4bool serial)
     (RE06PrimaryGeneratorAction*)(G4RunManager::GetRunManager()->GetUserPrimaryGeneratorAction());
   if (gen) gen->SetSerial(fSerial);
   if (!fConstructed) return;
-  for (G4int i = 0; i < 3; i++) {
-    if (fSerial) {
+  for (G4int i = 0; i < 3; i++)
+  {
+    if (fSerial)
+    {
       fCalorPhysical[i]->SetTranslation(G4ThreeVector(0., 0., G4double(i - 1) * 2. * m));
     }
-    else {
+    else
+    {
       fCalorPhysical[i]->SetTranslation(G4ThreeVector(0., G4double(i - 1) * m, 0.));
     }
   }
@@ -475,7 +506,8 @@ void RE06DetectorConstruction::SetNumberOfLayers(G4int nl)
 
   fLayerSolid->SetZHalfLength(fLayerThickness / 2.);
   fGapSolid->SetZHalfLength(fLayerThickness / 4.);
-  for (size_t i = 0; i < 3; i++) {
+  for (size_t i = 0; i < 3; i++)
+  {
     fCalorLogical[i]->RemoveDaughter(fLayerPhysical[i]);
     delete fLayerPhysical[i];
     fLayerPhysical[i] = new G4PVReplica(fCalName[i] + "_Layer", fLayerLogical[i], fCalorLogical[i],

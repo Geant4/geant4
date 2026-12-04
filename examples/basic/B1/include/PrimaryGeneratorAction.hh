@@ -26,14 +26,13 @@
 /// \file PrimaryGeneratorAction.hh
 /// \brief Definition of the B1::PrimaryGeneratorAction class
 
-#ifndef B1PrimaryGeneratorAction_h
-#define B1PrimaryGeneratorAction_h 1
+#ifndef B1PRIMARYGENERATORACTION_H
+#define B1PRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 
 class G4ParticleGun;
 class G4Event;
-class G4Box;
 
 namespace B1
 {
@@ -57,7 +56,6 @@ class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 
   private:
     G4ParticleGun* fParticleGun = nullptr;  // pointer a to G4 gun class
-    G4Box* fEnvelopeBox = nullptr;
 };
 
 }  // namespace B1

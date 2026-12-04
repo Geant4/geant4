@@ -76,13 +76,15 @@ void RE06RunAction::EndOfRunAction(const G4Run* aRun)
 
   const RE06Run* theRun = (const RE06Run*)aRun;
 
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     G4cout << "############################################################" << G4endl;
     G4cout << " Run Summary - Number of events : " << theRun->GetNumberOfEvent() << G4endl;
     G4cout << "############################################################" << G4endl;
 
     G4double nEvt = (G4double)(theRun->GetNumberOfEvent());
-    for (size_t i = 0; i < 3; i++) {
+    for (size_t i = 0; i < 3; i++)
+    {
       size_t ih1 = 2 * i;
       size_t ih2 = 2 * i + 1;
 
@@ -120,9 +122,11 @@ void RE06RunAction::EndOfRunAction(const G4Run* aRun)
       G4cout << "------------------------------------------------------------" << G4endl;
       G4cout << "Scores in parallel geometry" << G4endl;
       G4cout << "layer   eDep/evt  nGamma/evt nElec/evt  nPosi/evt  stpLen/evt nStep/evt" << G4endl;
-      for (size_t k = 0; k < 20; k++) {
+      for (size_t k = 0; k < 20; k++)
+      {
         G4cout << std::setw(8) << k;
-        for (size_t j = 0; j < 6; j++) {
+        for (size_t j = 0; j < 6; j++)
+        {
           G4cout << " " << std::setw(10) << (theRun->GetParaValue(i, j, k)) / nEvt;
         }
         G4cout << G4endl;
@@ -130,7 +134,8 @@ void RE06RunAction::EndOfRunAction(const G4Run* aRun)
       G4cout << "############################################################" << G4endl;
     }
   }
-  else {
+  else
+  {
     G4cout << "CPU Time spent by each region" << G4endl;
     RE06SteppingVerbose* sv = (RE06SteppingVerbose*)(G4VSteppingVerbose::GetInstance());
     sv->Report();

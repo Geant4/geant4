@@ -61,7 +61,8 @@ void ChemistryTrackingManager::AppendStep(G4Track* /*track*/, G4Step* step)
       && step->GetControlFlag() != AvoidHitInvocation)
   {
     auto sensitiveDetector = step->GetPreStepPoint()->GetSensitiveDetector();
-    if (sensitiveDetector != nullptr) {
+    if (sensitiveDetector != nullptr)
+    {
       sensitiveDetector->Hit(step);
     }
   }

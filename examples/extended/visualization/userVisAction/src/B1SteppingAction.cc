@@ -50,7 +50,8 @@ B1SteppingAction::~B1SteppingAction() {}
 
 void B1SteppingAction::UserSteppingAction(const G4Step* step)
 {
-  if (!fScoringVolume) {
+  if (!fScoringVolume)
+  {
     const B1DetectorConstruction* detectorConstruction = static_cast<const B1DetectorConstruction*>(
       G4RunManager::GetRunManager()->GetUserDetectorConstruction());
     fScoringVolume = detectorConstruction->GetScoringVolume();

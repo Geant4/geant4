@@ -34,12 +34,11 @@
 //
 // -------------------------------------------------------------------
 
+#ifndef XRAYFLUOMERCURYDETECTORMESSENGER_H
+#define XRAYFLUOMERCURYDETECTORMESSENGER_H
 
-#ifndef XrayFluoMercuryDetectorMessenger_h
-#define XrayFluoMercuryDetectorMessenger_h 1
-
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class XrayFluoMercuryDetectorConstruction;
 class G4UIdirectory;
@@ -51,30 +50,24 @@ class G4UIcmdWithADoubleAndUnit;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class XrayFluoMercuryDetectorMessenger: public G4UImessenger
+class XrayFluoMercuryDetectorMessenger : public G4UImessenger
 {
+  public:
+    XrayFluoMercuryDetectorMessenger(XrayFluoMercuryDetectorConstruction*);
+    ~XrayFluoMercuryDetectorMessenger();
 
-public:
-  XrayFluoMercuryDetectorMessenger(XrayFluoMercuryDetectorConstruction* );
-  ~XrayFluoMercuryDetectorMessenger();
-  
-  void SetNewValue(G4UIcommand*, G4String);
-  
-private:
-  XrayFluoMercuryDetectorConstruction*    Detector;
-  G4UIdirectory*             detDir;
-  
-  G4UIcmdWithoutParameter*   UpdateCmd;
-  G4UIcmdWithAString* sampleCmd;
-  G4UIcmdWithAString* detectorCmd;
-  //G4UIcmdWithABool* granularityFlagCmd;
-  G4UIcmdWithADoubleAndUnit* latitudeAngleCmd;
-  G4UIcmdWithADoubleAndUnit* orbitHeightCmd;
+    void SetNewValue(G4UIcommand*, G4String);
+
+  private:
+    XrayFluoMercuryDetectorConstruction* Detector;
+    G4UIdirectory* detDir;
+
+    G4UIcmdWithoutParameter* UpdateCmd;
+    G4UIcmdWithAString* sampleCmd;
+    G4UIcmdWithAString* detectorCmd;
+    // G4UIcmdWithABool* granularityFlagCmd;
+    G4UIcmdWithADoubleAndUnit* latitudeAngleCmd;
+    G4UIcmdWithADoubleAndUnit* orbitHeightCmd;
 };
 
 #endif
-
-
-
-
-

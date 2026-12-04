@@ -26,11 +26,11 @@
 // (adapted from B1PrimaryGeneratorAction)
 // Author: A.Knaian (ara@nklabs.com), N.MacFadden (natemacfadden@gmail.com)
 
-#ifndef PrimaryGeneratorAction_h
-#define PrimaryGeneratorAction_h 1
+#ifndef PRIMARYGENERATORACTION_H
+#define PRIMARYGENERATORACTION_H
 
-#include "G4VUserPrimaryGeneratorAction.hh"
 #include "G4ParticleGun.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
 
 class G4ParticleGun;
@@ -39,18 +39,18 @@ class G4Box;
 
 class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-public:
- explicit PrimaryGeneratorAction();    
- virtual ~PrimaryGeneratorAction();
+  public:
+    explicit PrimaryGeneratorAction();
+    virtual ~PrimaryGeneratorAction();
 
-// method from the base class
- virtual void GeneratePrimaries(G4Event*) override;         
+    // method from the base class
+    virtual void GeneratePrimaries(G4Event*) override;
 
-// method to access particle gun
- const G4ParticleGun* GetParticleGun() const { return fParticleGun; }
+    // method to access particle gun
+    const G4ParticleGun* GetParticleGun() const { return fParticleGun; }
 
-private:
- G4ParticleGun*  fParticleGun;
- G4Box* fWorldBox;
+  private:
+    G4ParticleGun* fParticleGun;
+    G4Box* fWorldBox;
 };
 #endif

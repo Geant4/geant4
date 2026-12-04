@@ -27,7 +27,7 @@
 // - 25/09/98, G.Barrand : creation.
 
 #ifndef HEPVis_SbPainterPS_h
-#define HEPVis_SbPainterPS_h 
+#define HEPVis_SbPainterPS_h
 
 // Inheritance :
 #include <HEPVis/SbPainter.h>
@@ -122,8 +122,3 @@ private:
 };
 
 #endif
-
-
-
-
-

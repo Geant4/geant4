@@ -125,7 +125,7 @@ re-compilation) and a re-compilation of user applications is required.
 <UL>
 <LI>The default integration method for field propagation in a pure magnetic
     field is changed to use a templated stepper G4TDormandPrince45.
-    A speedup is expected.    
+    A speedup is expected.
     Instead a slowdown can occur if a large fraction of 'long' steps
     propagating in a vacuum or gas volume with a strong-enough magnetic field.
     To restore the previous method used in Geant4 10.6. set <TT>nullptr</TT>
@@ -337,7 +337,7 @@ re-compilation) and a re-compilation of user applications is required.
 <LI>A new low-energy gamma-nuclear final-state model,
     <TT>G4LowEGammaNuclearModel</TT>, based on precompound de-excitation
     and providing isomer production and gamma transitions, is used in
-    <TT>G4EmExtraPhysics</TT>.</LI> 
+    <TT>G4EmExtraPhysics</TT>.</LI>
 <LI>Improved treatment of antibaryon interactions in QGS.</LI>
 <LI>Added handling of lepto-nuclear interactions for anti_nu_e, nu_e,
     anti_mu_nu and mu_nu.</LI>
@@ -663,7 +663,7 @@ please refer to the corresponding History files provided in most packages):
     <UL>
     <LI>G4hPairProductionModel: inherit ComputeDMicroscopicCrossSection()
         from G4MuPairProductionModel to avoid code duplication.</LI>
-    <LI>G4hPairProductionModel, G4hBremsstrahlungModel, G4hPairProduction, 
+    <LI>G4hPairProductionModel, G4hBremsstrahlungModel, G4hPairProduction,
         G4hBremsstrahlung: added definition of the energy threshold for
         creation of a vertex when energy transfer is above the threshold.</LI>
     </UL></LI>
@@ -728,7 +728,7 @@ please refer to the corresponding History files provided in most packages):
         methods.</LI>
     <LI>G4LindhardSorensenData: fixed few numbers in the data table.</LI>
     <LI>G4eeToTwoGammaModel: code cleanup; added static flag, which identifies
-        if electron motion is taken into account for sampling of acollinearity, 
+        if electron motion is taken into account for sampling of acollinearity,
         when annihilation happens at rest; ensuring that by default no extra
         computation is performed; also removed extra printout at initialisation
         and extra data structure.</LI>
@@ -759,7 +759,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4EmParameters, G4EmParametersMessenger: added new flag threshold for
         muon/hadron bremsstrahlung allowing to stop a track when high energy
         bremsstrahlung is emitted.</LI>
-    <LI>G4OpticalParameters, G4OpticalParametersMessenger: added new files to 
+    <LI>G4OpticalParameters, G4OpticalParametersMessenger: added new files to
         control optical parameters, as for G4EmParameters.</LI>
     <LI>G4EmLowEParametersMessenger: extended number of DNA PhysicsList
         options.</LI>
@@ -981,7 +981,7 @@ please refer to the corresponding History files provided in most packages):
         G4TDormandPrince45 provides an endpoint derivative (FSAL) and can be
         used with interpolation.</LI>
     <LI>The second type of templated steppers are non-embedded of 4<SUP>th</SUP>
-        and 3<SUP>rd</SUP> order: 
+        and 3<SUP>rd</SUP> order:
         <UL>
         <LI>G4TClassicalRK4: based on G4ClassicalRK4, 4<SUP>th</SUP> order;
             robust and the old default;</LI>
@@ -990,9 +990,9 @@ please refer to the corresponding History files provided in most packages):
         </UL>
         which break up a step into half steps to estimate error, meaning
         they need several additional field evaluation calls than embedded
-        steppers of the same order. 
+        steppers of the same order.
         The reliability of their error estimation has different properties; so
-        it may be more robust in some cases. 
+        it may be more robust in some cases.
         Primarily for comparison and cross-checking of results.</LI>
     <LI>The final available type of low order templated steppers are very low
         order:
@@ -1193,7 +1193,7 @@ please refer to the corresponding History files provided in most packages):
         optimisation of parameters.
     <LI>G4IonProtonCrossSection: added cross-sections for light ions.</LI>
     <LI>G4ParticleInelasticXS, G4NeutronCaptureXS, G4NeutronElasticXS,
-        G4NeutronInelasticXS: updates in support for G4PARTICLEXS-3.x data 
+        G4NeutronInelasticXS: updates in support for G4PARTICLEXS-3.x data
         structure - for capture and elastic applied low-energy parameterisation
         starting from second energy point of the data set (better agreement
         with HP cross-sections); exclude special treatments for Hydrogen and
@@ -1275,7 +1275,7 @@ please refer to the corresponding History files provided in most packages):
         <TT>G4HadronicParameters::Instance()->SetApplyFactorXS( true ); </TT></LI>
         <LI>Scaling up the nucleon inelastic cross sections by 10% :
         <TT>G4HadronicParameters::Instance()->SetXSFactorNucleonInelastic( 1.10 );</TT></LI>
-        <LI>Scaling down the pion elastic cross sections by 12% : 
+        <LI>Scaling down the pion elastic cross sections by 12% :
         <TT>G4HadronicParameters::Instance()->SetXSFactorPionElastic( 0.88 );</TT></LI>
         <LI>Scaling up all the other hadrons inelastic cross sections by 20% :
         <TT>G4HadronicParameters::Instance()->SetXSFactorHadronInelastic( 1.20 );</TT></LI>
@@ -1709,7 +1709,7 @@ please refer to the corresponding History files provided in most packages):
         writer) found in the code. Const material properties with the same name
         (in different materials) are now written out with the properties table
         address appended.</LI>
-    <LI>Added new method SetOutputFileOverwrite(G4bool) to the G4GDMLParser, 
+    <LI>Added new method SetOutputFileOverwrite(G4bool) to the G4GDMLParser,
         allowing to set the flag to enable overwriting of the output GDML file.
         Addressing problem report
         <A HREF="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2288">#2288</A>.
@@ -1770,7 +1770,7 @@ please refer to the corresponding History files provided in most packages):
         <LI>G4EmBuilder: new utility class to allow reducing code duplication
             for standard and low-energy EM physics constructors. Includes flag
             for allowing choice of multiple-scattering model.</LI>
-        <LI>G4OpticalPhysics, G4OpticalPhysicsMessenger, G4OpticalProcessIndex: 
+        <LI>G4OpticalPhysics, G4OpticalPhysicsMessenger, G4OpticalProcessIndex:
             moved optical physics parameters to new G4OpticalParameters class.
             Removed G4OpticalPhysicsMessenger class and replaced by
             G4OpticalParametersMessenger. Removed G4OpticalProcessIndex class,
@@ -1850,16 +1850,16 @@ please refer to the corresponding History files provided in most packages):
 	    G4HadronicBuilder. Fixed neutron and anti-baryon configurations.
             Added optional cross-section scaling factors for systematics
 	    studies. Applied the Binary cascade to pions below 1.5 GeV.</LI>
-        <LI>G4HadronInelasticQGSP_BIC, G4HadronInelasticQGSP_BIC_HP, 
+        <LI>G4HadronInelasticQGSP_BIC, G4HadronInelasticQGSP_BIC_HP,
             G4HadronInelasticQGSP_BIC_AllHP: added optional cross-section
             scaling factors for systematics studies; added charm and bottom
 	    hadron physics.
-        <LI>G4HadronInelasticQGSP_BERT, G4HadronInelasticQGSP_BERT_HP, 
+        <LI>G4HadronInelasticQGSP_BERT, G4HadronInelasticQGSP_BERT_HP,
             G4HadronInelasticQGSP_FTFP_BERT: added optional cross-section
             scaling factors for systematics studies; added charm and bottom
 	    hadron physics; implemented DumpBanner() method; added more c++11
 	    keywords.</LI>
-        <LI>G4HadronInelasticFTFP_BERT, G4HadronInelasticFTFP_BERT_HP, 
+        <LI>G4HadronInelasticFTFP_BERT, G4HadronInelasticFTFP_BERT_HP,
             G4HadronInelasticFTFP_BERT_ATL, G4HadronInelasticFTFP_BERT_TRV:
             added optional cross-section scaling factors for systematics
 	    studies; added charm and bottom hadron physics; c++11 code
@@ -1919,7 +1919,7 @@ please refer to the corresponding History files provided in most packages):
         and per hadronic process; by using this class it is possible to
         customise hadronic cross-sections.</LI>
     <LI>G4PhysListUtil: added method to access elastic cross-section.
-        Added utility method InitialiseParameters(). 
+        Added utility method InitialiseParameters().
         Updated dependencies on internal modules.</LI>
     </UL></LI>
 </UL>
@@ -1966,7 +1966,7 @@ please refer to the corresponding History files provided in most packages):
 <A NAME="track-notes">
 <H3><I>Track &amp; Tracking</I></H3></A>
 <UL>
-<LI>G4Track: use new G4OpticalPhoton PDG code; removed static thread local 
+<LI>G4Track: use new G4OpticalPhoton PDG code; removed static thread local
     variables; slightly simplified velocity computation; fixed Coverity
     warnings connected with unnecessary checks for valid pointers to G4Step
     and G4DynamicParticle; removed commented code.
@@ -2308,7 +2308,7 @@ please refer to the corresponding History files provided in most packages):
             <LI>Macro & commands review: added macro descriptions in README;
                 added geom.mac for testing remaining commands.
                 Removed obsolete fluo.mac macro.</LI>
-            <LI>StackingAction: log histograms, revert to previous version.</LI> 
+            <LI>StackingAction: log histograms, revert to previous version.</LI>
             </UL></LI>
         <LI><B>TestEm7</B>
             <UL>

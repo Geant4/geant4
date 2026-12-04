@@ -34,44 +34,49 @@
 // -------------------------------------------------------------------
 
 #include "XrayFluoSteppingAction.hh"
+
+#include "XrayFluoAnalysisManager.hh"
+
 #include "G4SteppingManager.hh"
 #include "G4TrackVector.hh"
-#include "XrayFluoAnalysisManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-XrayFluoSteppingAction::XrayFluoSteppingAction() 
-    :mercuryFlag(false)
-{;}
+XrayFluoSteppingAction::XrayFluoSteppingAction() : mercuryFlag(false)
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 XrayFluoSteppingAction::~XrayFluoSteppingAction()
-{;}
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void XrayFluoSteppingAction::UserSteppingAction(const G4Step* aStep)
 {
-  XrayFluoAnalysisManager* analysis  = XrayFluoAnalysisManager::getInstance();
+  XrayFluoAnalysisManager* analysis = XrayFluoAnalysisManager::getInstance();
   analysis->analyseStepping(aStep);
 
-  if (mercuryFlag){
-    const 
-      XrayFluoMercuryDetectorConstruction* detector = 
+  if (mercuryFlag)
+  {
+    const XrayFluoMercuryDetectorConstruction* detector =
       XrayFluoMercuryDetectorConstruction::GetInstance();
 
-    if(aStep->GetTrack()->GetNextVolume()) 
-      { 
-	if(aStep->GetTrack()->GetNextVolume()->GetName() == "DetectorOptic") {
-	  G4ThreeVector particlePosition = aStep->GetPostStepPoint()->GetPosition();
-	  G4ThreeVector detectorPosition = detector->GetOptic()->GetObjectTranslation();
-	  G4ThreeVector newDirection = detectorPosition - particlePosition;
-	  aStep->GetPostStepPoint()->SetMomentumDirection(newDirection);
-	}
+    if (aStep->GetTrack()->GetNextVolume())
+    {
+      if (aStep->GetTrack()->GetNextVolume()->GetName() == "DetectorOptic")
+      {
+        G4ThreeVector particlePosition = aStep->GetPostStepPoint()->GetPosition();
+        G4ThreeVector detectorPosition = detector->GetOptic()->GetObjectTranslation();
+        G4ThreeVector newDirection = detectorPosition - particlePosition;
+        aStep->GetPostStepPoint()->SetMomentumDirection(newDirection);
       }
+    }
   }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-

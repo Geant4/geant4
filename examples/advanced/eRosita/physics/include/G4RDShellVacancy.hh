@@ -42,9 +42,10 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDSHELLVACANCY_HH
-#define G4RDSHELLVACANCY_HH 1
+#define G4RDSHELLVACANCY_HH
 
 #include "globals.hh"
+
 #include <vector>
 
 class G4RDVEMDataSet;
@@ -52,30 +53,21 @@ class G4MaterialCutsCouple;
 class G4Element;
 class G4RDShellVacancy
 {
-public:
+  public:
+    G4RDShellVacancy();
 
-  G4RDShellVacancy();
+    ~G4RDShellVacancy();
 
-  ~G4RDShellVacancy();
+    std::vector<G4int> GenerateNumberOfIonisations(const G4MaterialCutsCouple* couple,
+                                                   G4double incidentEnergy, G4double eLoss) const;
 
-  std::vector<G4int> GenerateNumberOfIonisations(const G4MaterialCutsCouple* couple,
-						   G4double incidentEnergy,
-						   G4double eLoss) const;
+    void AddXsiTable(G4RDVEMDataSet* set);
 
-  void AddXsiTable(G4RDVEMDataSet* set);
+  private:
+    G4double AverageNOfIonisations(const G4MaterialCutsCouple* couple, G4int index, G4double energy,
+                                   G4double eLoss) const;
 
-private:
-
-  G4double AverageNOfIonisations(const G4MaterialCutsCouple* couple,
-			               G4int index, 
-			               G4double energy, 
-			               G4double eLoss) const;
-  
-  std::vector<G4RDVEMDataSet*> xsis;
+    std::vector<G4RDVEMDataSet*> xsis;
 };
 
 #endif
-
-
-
-

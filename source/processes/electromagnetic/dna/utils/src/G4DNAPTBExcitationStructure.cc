@@ -116,8 +116,8 @@ G4int G4DNAPTBExcitationStructure::NumberOfExcLevels(const size_t& matID)
 size_t G4DNAPTBExcitationStructure::ReplaceMaterial(const size_t& materialID)
 {
   auto output = materialID;
-  auto G4_N2 = G4Material::GetMaterial("G4_N2", false)->GetIndex();
-  if (materialID == G4_N2)
+  auto N2 = G4Material::GetMaterial("N2", false)->GetIndex();
+  if (materialID == N2)
   {
     output = fpN2->GetIndex();
   }

@@ -67,11 +67,6 @@
 // construction for the parallel geometry
 #include "B03ImportanceDetectorConstruction.hh"
 
-// Files specific for biasing and scoring
-// #include "G4Scorer.hh"
-// #include "G4GeometrySampler.hh"
-#include "G4IStore.hh"
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 int main(int, char**)
@@ -117,38 +112,6 @@ int main(int, char**)
   //   runManager->SetUserAction(new B03RunAction);
 
   runManager->Initialize();
-
-  G4VPhysicalVolume& aghostWorld = pdet->GetWorldVolumeAddress();
-  G4cout << " ghost world: " << pdet->GetName() << G4endl;
-
-  // create an importance
-  G4IStore* aIstore = G4IStore::GetInstance(pdet->GetName());
-
-  // create a geometry cell for the world volume replpicanumber is 0!
-  G4GeometryCell gWorldVolumeCell(aghostWorld, 0);
-  // set world volume importance to 1
-  aIstore->AddImportanceGeometryCell(1, gWorldVolumeCell);
-
-  // set importance values and create scorers
-  G4int cell(1);
-  for (cell = 1; cell <= 18; cell++) {
-    G4GeometryCell gCell = pdet->GetGeometryCell(cell);
-    G4cout << " adding cell: " << cell << " replica: " << gCell.GetReplicaNumber()
-           << " name: " << gCell.GetPhysicalVolume().GetName() << G4endl;
-    G4double imp = std::pow(2.0, cell - 1);
-    // x    aIstore.AddImportanceGeometryCell(imp, gCell);
-    aIstore->AddImportanceGeometryCell(imp, gCell.GetPhysicalVolume(), cell);
-  }
-
-  // creating the geometry cell and add both to the store
-  //  G4GeometryCell gCell = pdet->GetGeometryCell(18);
-
-  // create importance geometry cell pair for the "rest"cell
-  // with the same importance as the last concrete cell
-  G4GeometryCell gCell = pdet->GetGeometryCell(19);
-  //  G4double imp = std::pow(2.0,18);
-  G4double imp = std::pow(2.0, 17);
-  aIstore->AddImportanceGeometryCell(imp, gCell.GetPhysicalVolume(), 19);
 
   // temporary fix before runManager->BeamOn works...
   G4UImanager* UImanager = G4UImanager::GetUIpointer();

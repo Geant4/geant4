@@ -80,7 +80,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   // this function is called at the begining of event
   //
   // randomize the beam, if requested.
-  if (fRndmBeam > 0.) {
+  if (fRndmBeam > 0.)
+  {
     G4ThreeVector oldPosition = fParticleGun->GetParticlePosition();
     G4double rbeam = 0.5 * (fDetector->GetCalorSizeYZ()) * fRndmBeam;
     G4double x0 = oldPosition.x();

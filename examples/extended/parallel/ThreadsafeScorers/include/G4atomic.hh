@@ -63,8 +63,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef G4atomic_hh_
-#define G4atomic_hh_
+#ifndef G4ATOMIC_HH_
+#define G4ATOMIC_HH_
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 

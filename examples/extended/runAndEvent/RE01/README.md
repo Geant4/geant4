@@ -1,7 +1,7 @@
 \page ExampleRE01 Example RE01
 
 
- Contact : M.Asai (SLAC) 
+ Contact : M.Asai (SLAC)
 
 ## Introduction
 
@@ -22,7 +22,7 @@ its cells.
 
 ### Physics
 
- This example basically uses QGSP_BERT physics list. In addition 
+ This example basically uses QGSP_BERT physics list. In addition
 to this, G4UnknownDecayPhysics is used for adding decay process to
 G4UnknownParticle.
 
@@ -30,7 +30,7 @@ G4UnknownParticle.
 
  An event sample is attached. This event has a Higgs particle
 which decays into e+e- and mu+mu- pairs through two Z bosons.
-It uses G4HEPEvtInterface. 
+It uses G4HEPEvtInterface.
  In this example, by utilizing G4UnknownParticle, all particles
 appear in the primary event are converted to G4Track and then
 to RE01Trajectory. Relation between primary particles and track
@@ -62,3 +62,6 @@ cells are shown for each individual source track. With the trajectory
 information, energy deposition for each primary particle can also
 be gotten.
 
+Additional batch macros:
+
+- `sample.in`: Select the PYTHIA event source and process one event.

@@ -368,7 +368,8 @@ void RE02DetectorConstruction::ConstructSDandField()
   //  100 keV  to   1 MeV,        gammaSurfCurr002
   //    1 MeV  to  10 MeV.        gammaSurfCurr003
   //
-  for (G4int i = 0; i < 4; i++) {
+  for (G4int i = 0; i < 4; i++)
+  {
     std::ostringstream name;
     name << "gammaSurfCurr" << std::setfill('0') << std::setw(3) << i;
     G4String psgName = name.str();

@@ -351,9 +351,9 @@ void G4SPSAngDistribution::GenerateIsotropicFlux(G4ParticleMomentum& mom)
   sintheta = std::sqrt(1. - costheta * costheta);
 
   rndm2 = angRndm->GenRandPhi();
-  Phi = MinPhi + (MaxPhi - MinPhi) * rndm2;
-  sinphi = std::sin(Phi);
-  cosphi = std::cos(Phi);
+  G4double phi = MinPhi + (MaxPhi - MinPhi) * rndm2;
+  sinphi = std::sin(phi);
+  cosphi = std::cos(phi);
 
   px = -sintheta * cosphi;
   py = -sintheta * sinphi;
@@ -433,9 +433,9 @@ void G4SPSAngDistribution::GenerateCosineLawFlux(G4ParticleMomentum& mom)
   costheta = std::sqrt(1. - sintheta * sintheta);
 
   rndm2 = angRndm->GenRandPhi();
-  Phi = MinPhi + (MaxPhi - MinPhi) * rndm2;
-  sinphi = std::sin(Phi);
-  cosphi = std::cos(Phi);
+  G4double phi = MinPhi + (MaxPhi - MinPhi) * rndm2;
+  sinphi = std::sin(phi);
+  cosphi = std::cos(phi);
 
   px = -sintheta * cosphi;
   py = -sintheta * sinphi;
@@ -513,6 +513,7 @@ void G4SPSAngDistribution::GeneratePlanarFlux(G4ParticleMomentum& mom)
 void G4SPSAngDistribution::GenerateUserDefFlux(G4ParticleMomentum& mom)
 {
   G4double rndm, px, py, pz, pmag;
+  G4double theta = Theta, phi = Phi;
 
   if (UserDistType == "NULL")
   {
@@ -520,48 +521,48 @@ void G4SPSAngDistribution::GenerateUserDefFlux(G4ParticleMomentum& mom)
   }
   else if (UserDistType == "theta")
   {
-    Theta = 10.;
-    while (Theta > MaxTheta || Theta < MinTheta)
+    theta = 10.;
+    while (theta > MaxTheta || theta < MinTheta)
     {
-      Theta = GenerateUserDefTheta();
+      theta = GenerateUserDefTheta();
     }
-    Phi = 10.;
-    while (Phi > MaxPhi || Phi < MinPhi)
+    phi = 10.;
+    while (phi > MaxPhi || phi < MinPhi)
     {
       rndm = angRndm->GenRandPhi();
-      Phi = twopi * rndm;
+      phi = twopi * rndm;
     }
   }
   else if (UserDistType == "phi")
   {
-    Theta = 10.;
-    while (Theta > MaxTheta || Theta < MinTheta)
+    theta = 10.;
+    while (theta > MaxTheta || theta < MinTheta)
     {
       rndm = angRndm->GenRandTheta();
-      Theta = std::acos(1. - (2. * rndm));
+      theta = std::acos(1. - (2. * rndm));
     }
-    Phi = 10.;
-    while (Phi > MaxPhi || Phi < MinPhi)
+    phi = 10.;
+    while (phi > MaxPhi || phi < MinPhi)
     {
-      Phi = GenerateUserDefPhi();
+      phi = GenerateUserDefPhi();
     }
   }
   else if (UserDistType == "both")
   {
-    Theta = 10.;
-    while (Theta > MaxTheta || Theta < MinTheta)
+    theta = 10.;
+    while (theta > MaxTheta || theta < MinTheta)
     {
-      Theta = GenerateUserDefTheta();
+      theta = GenerateUserDefTheta();
     }
-    Phi = 10.;
-    while (Phi > MaxPhi || Phi < MinPhi)
+    phi = 10.;
+    while (phi > MaxPhi || phi < MinPhi)
     {
-      Phi = GenerateUserDefPhi();
+      phi = GenerateUserDefPhi();
     }
   }
-  px = -std::sin(Theta) * std::cos(Phi);
-  py = -std::sin(Theta) * std::sin(Phi);
-  pz = -std::cos(Theta);
+  px = -std::sin(theta) * std::cos(phi);
+  py = -std::sin(theta) * std::sin(phi);
+  pz = -std::cos(theta);
 
   pmag = std::sqrt((px * px) + (py * py) + (pz * pz));
 

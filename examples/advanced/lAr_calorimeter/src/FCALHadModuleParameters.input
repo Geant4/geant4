@@ -20,7 +20,7 @@ WAbsorberStartPhi = 0.;
 WAbsorberDPhi     = 90.*deg;
 
 //---------------------
-//   Copper Plates   
+//   Copper Plates
 //---------------------
 CuPlateLenght = 1.25*cm;
 CuPlateAPosZ  = 21.05*cm;
@@ -32,7 +32,7 @@ CuPlateBPosZ  = -21.05*cm;
 //-------------------------------
 NCableTroff       = 4;
 F2TroffRmin       = 44.16*cm;
-F2TroffRmax       = 45.15*cm;	
+F2TroffRmax       = 45.15*cm;
 F2TroffMainLenght = 19.8*cm;  // 22.3*cm;
 F2TroffABLenght   = 1.25*cm;
 F2TroffStartPhi   = 8.438*deg;
@@ -45,8 +45,8 @@ F2TroffABPosZ     = 21.05*cm;
 //  LArg Gaps  + F2 Rod
 //----------------------
 F2LArGapRmin     = 0.0*cm;
-F2LArGapRmax     = 0.284*cm; 
-F2LArGapLenght   = 22.3*cm; 
+F2LArGapRmax     = 0.284*cm;
+F2LArGapLenght   = 22.3*cm;
 F2LArGapStartPhi = 0.0*deg;
 F2LArGapDphi     = 2*pi;
 
@@ -68,12 +68,8 @@ LArgGapSPhi = 0.;
 LArgGapDPhi = 2*pi;
 
 CopperRodRMin = 0.;
-CopperRodRMax = 2.375*mm;  
+CopperRodRMax = 2.375*mm;
 CopperRodDZ = 223.*mm;
 CopperRodSPhi = 0.;
 CopperRodDPhi = 2*pi;
 */
-
-
-
-

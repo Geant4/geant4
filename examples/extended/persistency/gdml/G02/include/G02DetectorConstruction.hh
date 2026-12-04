@@ -32,8 +32,8 @@
 //
 // ----------------------------------------------------------------------------
 
-#ifndef G02DetectorConstruction_H
-#define G02DetectorConstruction_H 1
+#ifndef G02DETECTORCONSTRUCTION_H
+#define G02DETECTORCONSTRUCTION_H
 
 #include "G4GDMLParser.hh"
 #include "G4Material.hh"

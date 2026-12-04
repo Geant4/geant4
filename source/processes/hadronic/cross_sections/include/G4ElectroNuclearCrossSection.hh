@@ -81,6 +81,9 @@ class G4ElectroNuclearCrossSection : public G4VCrossSectionDataSet
     G4ElectroNuclearCrossSection& operator=(const G4ElectroNuclearCrossSection& right) = delete;
     G4ElectroNuclearCrossSection(const G4ElectroNuclearCrossSection&) = delete;
 
+    // Set the low-energy threshold.
+    inline void SetLowEnergyLimit(G4double value) { lowEnergyLimit = value; }
+
   private:
 
     G4int GetFunctions(G4double a, G4double* x, G4double* y, G4double* z);
@@ -115,6 +118,9 @@ class G4ElectroNuclearCrossSection : public G4VCrossSectionDataSet
 
     const G4double mNeut;
     const G4double mProt;
+
+    // Low-energy limit for the cross section in MeV
+    G4double lowEnergyLimit;
 };
 
 #endif

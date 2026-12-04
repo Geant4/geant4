@@ -127,31 +127,7 @@ void G4CoulombScattering::InitialiseProcess(const G4ParticleDefinition* p)
   {
     SetBuildTableFlag(false);
     ion = true;
-    if (name != "GenericIon")
-    {
-      SetVerboseLevel(0);
-    }
   }
-  else
-  {
-    if (name != "e-" && name != "e+" && name != "mu+" && name != "mu-" && name != "pi+"
-        && name != "kaon+" && name != "proton")
-    {
-      SetVerboseLevel(0);
-    }
-  }
-  /*
-  G4cout << "### G4CoulombScattering::InitialiseProcess: "
-     << p->GetParticleName()
-   << " Emin(MeV)= " << MinKinEnergy()/MeV
-   << " Emax(TeV)= " << MaxKinEnergy()/TeV
-   << " nbins= " << LambdaBinning()
-   << " theta= " << theta
-   << " mass(MeV)= " << mass
-   << " isCombined=" << isCombined
-   << " ion=" << ion
-   << G4endl;
-  */
   if (nullptr == EmModel(0))
   {
     if (ion)

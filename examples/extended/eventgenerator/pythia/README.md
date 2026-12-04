@@ -1,4 +1,4 @@
-\page Examples_pythia Category "eventgenerator/pythia"  
+\page Examples_pythia Category "eventgenerator/pythia"
 
 Examples for Pythia-Geant4 interface.
 

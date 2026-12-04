@@ -32,5 +32,3 @@ c
       EXTERNAL PYDATA
       return
       end
-
-

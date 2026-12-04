@@ -23,11 +23,12 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-//GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example 
+// GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example
 
-//Authors and contributors
+// Authors and contributors
 
-// Author list to be updated, with names of co-authors and contributors from National Institute of Radiological Sciences (NIRS)
+// Author list to be updated, with names of co-authors and contributors from National Institute of
+// Radiological Sciences (NIRS)
 
 // Abdella M. Ahmed (1, 2), Andrew Chacon (1, 2), Harley Rutherford (1, 2),
 // Hideaki Tashima (3), Go Akamatsu (3), Akram Mohammadi (3), Taiga Yamaya (3)
@@ -37,32 +38,30 @@
 // (2) University of Wollongong, Australia
 // (3) National Institute of Radiological Sciences, Japan
 
+#ifndef DOIPETACTIONINITIALIZATION_H
+#define DOIPETACTIONINITIALIZATION_H
 
-#ifndef doiPETActionInitialization_h
-#define doiPETActionInitialization_h 1
+#include "doiPETAnalysis.hh"
 
 #include "G4VUserActionInitialization.hh"
-#include "doiPETAnalysis.hh"
 //
 class doiPETAnalysis;
 class doiPETActionInitialization : public G4VUserActionInitialization
 {
-public:
-	doiPETActionInitialization(doiPETAnalysis* );
-	virtual ~doiPETActionInitialization();
+  public:
+    doiPETActionInitialization(doiPETAnalysis*);
+    virtual ~doiPETActionInitialization();
 
-	virtual void BuildForMaster() const;
-	virtual void Build() const;
+    virtual void BuildForMaster() const;
+    virtual void Build() const;
 
-	//virtual G4VSteppingVerbose* InitializeSteppingVerbose() const;
+    // virtual G4VSteppingVerbose* InitializeSteppingVerbose() const;
 
-private:
-	doiPETAnalysis* analysis;
-	// doiPETDetectorConstruction* fDetector;
+  private:
+    doiPETAnalysis* analysis;
+    // doiPETDetectorConstruction* fDetector;
 };
 //
 //////////////////////////////////////////////////////////////
 
 #endif
-
-

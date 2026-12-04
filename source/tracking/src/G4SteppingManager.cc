@@ -36,6 +36,7 @@
 #include "G4ForceCondition.hh"
 #include "G4GPILSelection.hh"
 #include "G4GeometryTolerance.hh"
+#include "G4LogicalVolume.hh"
 #include "G4ParticleTable.hh"
 #include "G4SteppingControl.hh"
 #include "G4SteppingVerbose.hh"
@@ -320,30 +321,22 @@ void G4SteppingManager::SetInitialStep(G4Track* valueTrack)
     fTrack->SetTrackStatus(fStopButAlive);
   }
 
-  // Set Touchable to track and a private attribute of G4SteppingManager
-
   if (!fTrack->GetTouchableHandle())
   {
-    G4ThreeVector direction = fTrack->GetMomentumDirection();
-    fNavigator->LocateGlobalPointAndSetup(fTrack->GetPosition(), &direction, false, false);
+    fCurrentVolume = fNavigator->LocateGlobalPointAndSetup(
+      fTrack->GetPosition(), &fTrack->GetMomentumDirection(), false, false);
     fTouchableHandle = fNavigator->CreateTouchableHistory();
-    fTrack->SetTouchableHandle(fTouchableHandle);
-    fTrack->SetNextTouchableHandle(fTouchableHandle);
   }
   else
   {
-    fTrack->SetNextTouchableHandle(fTouchableHandle = fTrack->GetTouchableHandle());
-    G4VPhysicalVolume* oldTopVolume = fTrack->GetTouchableHandle()->GetVolume();
-    G4VPhysicalVolume* newTopVolume =
-      fNavigator->ResetHierarchyAndLocate(fTrack->GetPosition(), fTrack->GetMomentumDirection(),
-                                          *((G4TouchableHistory*)fTrack->GetTouchableHandle()()));
-    if (newTopVolume != oldTopVolume || oldTopVolume->GetRegularStructureId() == 1)
-    {
-      fTouchableHandle = fNavigator->CreateTouchableHistory();
-      fTrack->SetTouchableHandle(fTouchableHandle);
-      fTrack->SetNextTouchableHandle(fTouchableHandle);
-    }
+    fTouchableHandle = fNavigator->CheckAndConfirmTouchable(
+      fTrack->GetTouchableHandle(), fTrack->GetPosition(), fTrack->GetMomentumDirection());
+    fCurrentVolume = fTouchableHandle->GetVolume();
   }
+
+  // Set Touchable to track and a private attribute of G4SteppingManager
+  fTrack->SetTouchableHandle(fTouchableHandle);
+  fTrack->SetNextTouchableHandle(fTouchableHandle);
 
   // Set OriginTouchableHandle for primary track
   //
@@ -359,22 +352,34 @@ void G4SteppingManager::SetInitialStep(G4Track* valueTrack)
     fTrack->SetVertexPosition(fTrack->GetPosition());
     fTrack->SetVertexMomentumDirection(fTrack->GetMomentumDirection());
     fTrack->SetVertexKineticEnergy(fTrack->GetKineticEnergy());
-    fTrack->SetLogicalVolumeAtVertex(fTrack->GetVolume()->GetLogicalVolume());
+    if (fTrack->GetVolume() != nullptr)
+    {
+      fTrack->SetLogicalVolumeAtVertex(fTrack->GetVolume()->GetLogicalVolume());
+    }
   }
-
-  // Initial set up for attributes of 'G4SteppingManager'
-  fCurrentVolume = fTouchableHandle->GetVolume();
 
   // If track is already outside the world boundary, kill it
   //
   if (fCurrentVolume == nullptr)
   {
+    G4VPhysicalVolume* worldPV = G4TransportationManager::GetTransportationManager()
+                                   ->GetNavigatorForTracking()
+                                   ->GetWorldVolume();
+    G4LogicalVolume* worldLogical = worldPV->GetLogicalVolume();
+    G4VSolid* worldSolid = worldLogical != nullptr ? worldLogical->GetSolid() : nullptr;
+    G4double safetyToIn;
+    safetyToIn = worldSolid != nullptr ? worldSolid->DistanceToIn(fTrack->GetPosition()) : -1.0;
     // If the track is a primary, stop processing
     if (fTrack->GetParentID() == 0)
     {
       G4cerr << "ERROR - G4SteppingManager::SetInitialStep()" << G4endl
              << "        Primary particle starting at - " << fTrack->GetPosition()
              << " - is outside of the world volume." << G4endl;
+      G4cerr << "   Safety to In =  " << safetyToIn << G4endl;
+      G4cerr << "   World physical Vol = " << worldPV->GetName() << G4endl
+             << "          logical  Vol = " << worldLogical->GetName() << G4endl
+             << "          solid        = " << worldSolid->GetName() << G4endl;
+      G4cerr << "   Solid " << worldSolid << G4endl;
       G4Exception("G4SteppingManager::SetInitialStep()", "Tracking0010", FatalException,
                   "Primary vertex outside of the world!");
     }

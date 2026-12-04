@@ -88,8 +88,8 @@
 #include "G4ProcessTable.hh"
 /****/
 // factory
-#include "G4PhysicsConstructorFactory.hh"
 #include "G4ChemDissociationChannels_option1.hh"
+#include "G4PhysicsConstructorFactory.hh"
 G4_DECLARE_PHYSCONSTR_FACTORY(G4EmDNAChemistryForPlasmids);
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
@@ -124,16 +124,14 @@ void G4EmDNAChemistryForPlasmids::ConstructMolecule()
 
   molTab->CreateConfiguration("O2", G4O2::Definition());
   molTab->GetConfiguration("O2")->SetVanDerVaalsRadius(0.17 * nm);
-  molTab->CreateConfiguration("Oxygen", G4OxygenB::Definition(), 0,
-                                                   0 * (m2 / s));
-  molTab->CreateConfiguration("Deoxyribose", G4DNA_Deoxyribose::Definition(),
-                                                   0, 1E-150 * (m2 / s));
-  molTab->CreateConfiguration(
-    "Damaged_DeoxyriboseOH", G4DNA_DamagedDeoxyriboseOH::Definition(), 0, 1E-150 * (m2 / s));
-  molTab->CreateConfiguration(
-    "Damaged_DeoxyriboseH", G4DNA_DamagedDeoxyriboseH::Definition(), 0, 1E-150 * (m2 / s));
-  molTab->CreateConfiguration(
-    "Damaged_DeoxyriboseEAQ", G4DNA_DamagedDeoxyriboseEAQ::Definition(), 0, 1E-150 * (m2 / s));
+  molTab->CreateConfiguration("Oxygen", G4OxygenB::Definition(), 0, 0 * (m2 / s));
+  molTab->CreateConfiguration("Deoxyribose", G4DNA_Deoxyribose::Definition(), 0, 1E-150 * (m2 / s));
+  molTab->CreateConfiguration("Damaged_DeoxyriboseOH", G4DNA_DamagedDeoxyriboseOH::Definition(), 0,
+                              1E-150 * (m2 / s));
+  molTab->CreateConfiguration("Damaged_DeoxyriboseH", G4DNA_DamagedDeoxyriboseH::Definition(), 0,
+                              1E-150 * (m2 / s));
+  molTab->CreateConfiguration("Damaged_DeoxyriboseEAQ", G4DNA_DamagedDeoxyriboseEAQ::Definition(),
+                              0, 1E-150 * (m2 / s));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -166,8 +164,7 @@ void G4EmDNAChemistryForPlasmids::ConstructReactionTable(
   // Type II                                                        //
   //----------------------------------------------------------------//
   // e_aq + *OH -> OH-    prob: 0.49
-  auto reactionData =
-    new G4DNAMolecularReactionData(2.95e10 * (1e-3 * m3 / (mole * s)), e_aq, OH);
+  auto reactionData = new G4DNAMolecularReactionData(2.95e10 * (1e-3 * m3 / (mole * s)), e_aq, OH);
   reactionData->AddProduct(OHm);
   reactionData->SetReactionType(1);
   theReactionTable->SetReaction(reactionData);
@@ -260,12 +257,14 @@ void G4EmDNAChemistryForPlasmids::ConstructProcess()
   G4VProcess* process =
     G4ProcessTable::GetProcessTable()->FindProcess("e-_G4DNAVibExcitation", "e-");
 
-  if (process) {
+  if (process)
+  {
     G4DNAVibExcitation* vibExcitation = (G4DNAVibExcitation*)process;
     G4VEmModel* model = vibExcitation->EmModel();
     G4DNASancheExcitationModel* sancheExcitationMod =
       dynamic_cast<G4DNASancheExcitationModel*>(model);
-    if (sancheExcitationMod) {
+    if (sancheExcitationMod)
+    {
       sancheExcitationMod->ExtendLowEnergyLimit(0.025 * eV);
     }
   }
@@ -275,7 +274,8 @@ void G4EmDNAChemistryForPlasmids::ConstructProcess()
   //
   process = G4ProcessTable::GetProcessTable()->FindProcess("e-_G4DNAElectronSolvation", "e-");
 
-  if (process == 0) {
+  if (process == 0)
+  {
     ph->RegisterProcess(new G4DNAElectronSolvation("e-_G4DNAElectronSolvation"),
                         G4Electron::Definition());
   }
@@ -286,15 +286,18 @@ void G4EmDNAChemistryForPlasmids::ConstructProcess()
   G4MoleculeTable* theMoleculeTable = G4MoleculeTable::Instance();
   G4MoleculeDefinitionIterator iterator = theMoleculeTable->GetDefintionIterator();
   iterator.reset();
-  while (iterator()) {
+  while (iterator())
+  {
     G4MoleculeDefinition* moleculeDef = iterator.value();
 
-    if (moleculeDef != G4H2O::Definition()) {
+    if (moleculeDef != G4H2O::Definition())
+    {
       // G4cout << "Brownian motion added for: "<< moleculeDef->GetName() << G4endl;
       //      G4DNABrownianTransportation* brown = new G4DNABrownianTransportation();
       //      ph->RegisterProcess(brown, moleculeDef);
     }
-    else {
+    else
+    {
       moleculeDef->GetProcessManager()->AddRestProcess(new G4DNAElectronHoleRecombination(), 2);
       G4DNAMolecularDissociation* dissociationProcess =
         new G4DNAMolecularDissociation("H2O_DNAMolecularDecay");
@@ -330,14 +333,10 @@ void G4EmDNAChemistryForPlasmids::DeclareDMSOAndDNAReactions(
   auto OH = molTab->GetConfiguration("°OH");
   auto H = molTab->GetConfiguration("H");
   auto e_aq = molTab->GetConfiguration("e_aq");
-  auto deoxyribose =
-      molTab->GetConfiguration("Deoxyribose");
-  auto damage_deoxyribose_OH =
-      molTab->GetConfiguration("Damaged_DeoxyriboseOH");
-  auto damage_deoxyribose_H =
-      molTab->GetConfiguration("Damaged_DeoxyriboseH");
-  auto damage_deoxyribose_eaq =
-      molTab->GetConfiguration("Damaged_DeoxyriboseEAQ");
+  auto deoxyribose = molTab->GetConfiguration("Deoxyribose");
+  auto damage_deoxyribose_OH = molTab->GetConfiguration("Damaged_DeoxyriboseOH");
+  auto damage_deoxyribose_H = molTab->GetConfiguration("Damaged_DeoxyriboseH");
+  auto damage_deoxyribose_eaq = molTab->GetConfiguration("Damaged_DeoxyriboseEAQ");
 
   G4double DNA_OH_Rate = 1.32E7 * std::pow(fDMSO * 7.1E9, 0.29);
 
@@ -393,8 +392,7 @@ void G4EmDNAChemistryForPlasmids::DeclareOxygenReactions(
 
   // Oxygen Reactions
   // e_aq + O2B
-  auto reactionData =
-    new G4DNAMolecularReactionData((fOxygen * 1.9E10) / s, e_aq, Oxygen);
+  auto reactionData = new G4DNAMolecularReactionData((fOxygen * 1.9E10) / s, e_aq, Oxygen);
   reactionData->AddProduct(O2m);
   theReactionTable->SetReaction(reactionData);
   //------------------------------------------------------------------

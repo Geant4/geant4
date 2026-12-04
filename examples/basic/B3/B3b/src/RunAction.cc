@@ -89,7 +89,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
   const auto generatorAction = static_cast<const PrimaryGeneratorAction*>(
     G4RunManager::GetRunManager()->GetUserPrimaryGeneratorAction());
   G4String partName;
-  if (generatorAction) {
+  if (generatorAction)
+  {
     G4ParticleDefinition* particle = generatorAction->GetParticleGun()->GetParticleDefinition();
     partName = particle->GetParticleName();
   }
@@ -103,11 +104,13 @@ void RunAction::EndOfRunAction(const G4Run* run)
 
   // print
   //
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     G4cout << G4endl << "--------------------End of Global Run-----------------------" << G4endl
            << "  The run was " << nofEvents << " events ";
   }
-  else {
+  else
+  {
     G4cout << G4endl << "--------------------End of Local Run------------------------" << G4endl
            << "  The run was " << nofEvents << " " << partName;
   }

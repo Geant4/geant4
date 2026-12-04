@@ -27,28 +27,28 @@
 /// \file SteppingAction.hh
 /// \brief Definition of the SteppingAction class
 
-#ifndef PhysSteppingAction_h
-#define PhysSteppingAction_h 1
-
-#include "G4UserSteppingAction.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4UnitsTable.hh"
+#ifndef PHYSSTEPPINGACTION_H
+#define PHYSSTEPPINGACTION_H
 
 #include "EventAction.hh"
+
+#include "G4SystemOfUnits.hh"
+#include "G4UnitsTable.hh"
+#include "G4UserSteppingAction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 class SteppingAction : public G4UserSteppingAction
 {
-public:
+  public:
     SteppingAction(EventAction* pEvent);
     ~SteppingAction() override = default;
 
-    void UserSteppingAction(const G4Step*step) override; 
+    void UserSteppingAction(const G4Step* step) override;
 
-    G4int SetupVolumeFlag(const G4String &volumeName);
+    G4int SetupVolumeFlag(const G4String& volumeName);
 
-private:
+  private:
     EventAction* fEventAction{nullptr};
     G4int fFlagProcess{0};
     G4int fFlagVolume{0};
@@ -56,12 +56,11 @@ private:
     G4int fFlagParentID{0};
     G4int fLastMetVoxelCopyNumber{-1};
 
-    void SetupFlags(const G4Step *step);
-    void SetupParticleAndProcessFlags(const G4Step *step);
+    void SetupFlags(const G4Step* step);
+    void SetupParticleAndProcessFlags(const G4Step* step);
     void SetupVoxelCopyNumber(const G4Step* step);
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 #endif
-

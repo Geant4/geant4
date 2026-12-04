@@ -40,18 +40,18 @@
 //
 // Authors: W. G. Shin and S. Incerti (CENBG, France)
 
-#ifndef CHEM6_ScoreSpecies_h
-#define CHEM6_ScoreSpecies_h 1
+#ifndef CHEM6_SCORESPECIES_H
+#define CHEM6_SCORESPECIES_H
 
 #include "G4THitsMap.hh"
 #include "G4UIcmdWithADoubleAndUnit.hh"
+#include "G4UIcmdWithAString.hh"
 #include "G4UIcmdWithAnInteger.hh"
 #include "G4UImessenger.hh"
 #include "G4VPrimitiveScorer.hh"
-#include "G4UIcmdWithAString.hh"
-#include <set>
-#include <memory>
 
+#include <memory>
+#include <set>
 
 class G4VAnalysisManager;
 class AnalysisMessenger;
@@ -68,55 +68,55 @@ class ScoreSpecies final : public G4VPrimitiveScorer, public G4UImessenger
 {
     struct SpeciesInfo
     {
-      SpeciesInfo()
-      {
-        fNumber = 0;
-        fG = 0.;
-        fG2 = 0.;
-      }
-      SpeciesInfo(const SpeciesInfo& right)  // Species A(B);
-      {
-        fNumber = right.fNumber;
-        fG = right.fG;
-        fG2 = right.fG2;
-      }
-      SpeciesInfo& operator=(const SpeciesInfo& right)  // A = B
-      {
-        if (&right == this) return *this;
-        fNumber = right.fNumber;
-        fG = right.fG;
-        fG2 = right.fG2;
-        return *this;
-      }
-      G4int fNumber;
-      G4double fG;
-      G4double fG2;
+        SpeciesInfo()
+        {
+          fNumber = 0;
+          fG = 0.;
+          fG2 = 0.;
+        }
+        SpeciesInfo(const SpeciesInfo& right)  // Species A(B);
+        {
+          fNumber = right.fNumber;
+          fG = right.fG;
+          fG2 = right.fG2;
+        }
+        SpeciesInfo& operator=(const SpeciesInfo& right)  // A = B
+        {
+          if (&right == this) return *this;
+          fNumber = right.fNumber;
+          fG = right.fG;
+          fG2 = right.fG2;
+          return *this;
+        }
+        G4int fNumber;
+        G4double fG;
+        G4double fG2;
     };
     using Species = const G4MolecularConfiguration;
     using InnerSpeciesMap = std::map<Species*, SpeciesInfo>;
-    using SpeciesMap =  std::map<G4double, InnerSpeciesMap>;
+    using SpeciesMap = std::map<G4double, InnerSpeciesMap>;
 
   public:
-    explicit ScoreSpecies(const G4String &name, G4int depth = 0);
+    explicit ScoreSpecies(const G4String& name, G4int depth = 0);
 
     ~ScoreSpecies() override = default;
 
-      /** Add a time at which the number of species should be recorded.
-          Default times are set up to 1 microsecond.*/
+    /** Add a time at which the number of species should be recorded.
+        Default times are set up to 1 microsecond.*/
     void AddTimeToRecord(const G4double time) { fTimeToRecord.insert(time); }
 
-      /**  Remove all times to record, must be reset by user.*/
+    /**  Remove all times to record, must be reset by user.*/
     void ClearTimeToRecord() { fTimeToRecord.clear(); }
 
-      /** Get number of recorded events*/
+    /** Get number of recorded events*/
     G4int GetNumberOfRecordedEvents() const { return fNEvent; }
 
-      /** Write results to whatever chosen file format*/
+    /** Write results to whatever chosen file format*/
     void WriteWithAnalysisManager(G4VAnalysisManager*);
 
     void Initialize(G4HCofThisEvent*) override;
     void EndOfEvent(G4HCofThisEvent*) override;
-    void DrawAll() override{};
+    void DrawAll() override {};
     void PrintAll() override;
     /** Method used in multithreading mode in order to merge
         the results*/
@@ -129,6 +129,7 @@ class ScoreSpecies final : public G4VPrimitiveScorer, public G4UImessenger
 
   protected:
     G4bool ProcessHits(G4Step*, G4TouchableHistory*) override;
+
   private:
     SpeciesMap fSpeciesInfoPerTime;
     std::set<G4double> fTimeToRecord;

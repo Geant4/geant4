@@ -22,11 +22,12 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-//GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example 
+// GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example
 
-//Authors and contributors
+// Authors and contributors
 
-// Author list to be updated, with names of co-authors and contributors from National Institute of Radiological Sciences (NIRS)
+// Author list to be updated, with names of co-authors and contributors from National Institute of
+// Radiological Sciences (NIRS)
 
 // Abdella M. Ahmed (1, 2), Andrew Chacon (1, 2), Harley Rutherford (1, 2),
 // Hideaki Tashima (3), Go Akamatsu (3), Akram Mohammadi (3), Eiji Yoshida (3), Taiga Yamaya (3)
@@ -36,85 +37,87 @@
 // (2) University of Wollongong, Australia
 // (3) National Institute of Radiological Sciences, Japan
 
+#include "doiPETActionInitialization.hh"
+#include "doiPETAnalysis.hh"
 #include "doiPETDetectorConstruction.hh"
 #include "doiPETPhysicsList.hh"
-#include "doiPETAnalysis.hh"
-#include "doiPETActionInitialization.hh"
-#include "Randomize.hh"
+
+#include "G4RunManagerFactory.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4UIExecutive.hh"
 #include "G4UImanager.hh"
 #include "G4VisExecutive.hh"
-#include "G4UIExecutive.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4RunManagerFactory.hh"
+#include "Randomize.hh"
 //
 //////////////////////////////////////////////////////////////////////////////
 
-int main(int argc,char** argv)
+int main(int argc, char** argv)
 {
   auto* runManager = G4RunManagerFactory::CreateRunManager();
   G4int nThreads = 4;
   runManager->SetNumberOfThreads(nThreads);
-   
-	G4UIExecutive* ui = 0;
-	if ( argc == 1 ) {
+
+  G4UIExecutive* ui = 0;
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
-	}
-	
-	//Initialize analysis
-	doiPETAnalysis* ptrAnalysis = doiPETAnalysis::GetInstance();
+  }
 
-	runManager->SetUserInitialization(new doiPETDetectorConstruction());
+  // Initialize analysis
+  doiPETAnalysis* ptrAnalysis = doiPETAnalysis::GetInstance();
 
-	runManager->SetUserInitialization(new doiPETPhysicsList());
+  runManager->SetUserInitialization(new doiPETDetectorConstruction());
 
-	// Set user action initialization
-	runManager->SetUserInitialization(new doiPETActionInitialization(ptrAnalysis));
+  runManager->SetUserInitialization(new doiPETPhysicsList());
 
-	G4double act  = 1000000 * becquerel;//Activity is set via run.mac file
-	ptrAnalysis->SetActivity(act);
+  // Set user action initialization
+  runManager->SetUserInitialization(new doiPETActionInitialization(ptrAnalysis));
 
-	G4double halfLife = 109.771 * 60 * s; //Halflife of F-18 as a default
-	ptrAnalysis -> SetIsotopeHalfLife(halfLife);
+  G4double act = 1000000 * becquerel;  // Activity is set via run.mac file
+  ptrAnalysis->SetActivity(act);
 
-	//Blurring specification of the scanner. see inputParameter.txt
-	ptrAnalysis -> BlurringParameters();
+  G4double halfLife = 109.771 * 60 * s;  // Halflife of F-18 as a default
+  ptrAnalysis->SetIsotopeHalfLife(halfLife);
 
-	//Open file to write the output of the simulation
-	ptrAnalysis->Open("result"); //file extention is affixed based on the type of the output (.root for root or .data for ascii)
+  // Blurring specification of the scanner. see inputParameter.txt
+  ptrAnalysis->BlurringParameters();
 
+  // Open file to write the output of the simulation
+  ptrAnalysis->Open("result");  // file extention is affixed based on the type of the output (.root
+                                // for root or .data for ascii)
 
-	//
-	ptrAnalysis -> PMTPosition();
-	//Read reflector pattern from the inputParameter.txt file
-	ptrAnalysis->ReadReflectorPattern();
+  //
+  ptrAnalysis->PMTPosition();
+  // Read reflector pattern from the inputParameter.txt file
+  ptrAnalysis->ReadReflectorPattern();
 
-	// Get the pointer to the User Interface manager
+  // Get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if ( ! ui ) { 
+  if (!ui)
+  {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
-    UImanager->ApplyCommand(command+fileName);
+    UImanager->ApplyCommand(command + fileName);
   }
-  else { 
+  else
+  {
     // interactive mode
-	G4VisManager* visManager = new G4VisExecutive;
+    G4VisManager* visManager = new G4VisExecutive;
     visManager->Initialize();
     UImanager->ApplyCommand("/control/execute init_vis.mac");
     ui->SessionStart();
     delete ui;
-	delete visManager;
+    delete visManager;
   }
 
-	//close the file
-	ptrAnalysis->Close();
-	ptrAnalysis->Delete();
-	
-	delete runManager;
-	return 0;
+  // close the file
+  ptrAnalysis->Close();
+  ptrAnalysis->Delete();
 
+  delete runManager;
+  return 0;
 }
 
 //////////////////////////////////////////////////////////////////////////////
-

@@ -41,6 +41,8 @@
 //                     | HelixExplicitEuler | HelixHeum | HelixImplicitEuler |
 //                     HelixMixedStepper | HelixSimpleRunge | NystromRK4 |
 //                     RKG3Stepper
+// - /field/driverType driverType
+//       driverType = Default | Integration | FSAL | Interpolation
 // - /field/setMinimumStep value
 // - /field/setDeltaChord  value
 // - /field/setDeltaOneStep value
@@ -125,6 +127,9 @@ class G4FieldParametersMessenger : public G4UImessenger
 
     /** Command: stepperType. */
     G4UIcmdWithAString* fStepperTypeCmd = nullptr;
+
+    /** Command: driverType. */
+    G4UIcmdWithAString* fDriverTypeCmd = nullptr;
 
     /** Command: setMinimumStep. */
     G4UIcmdWithADoubleAndUnit* fSetMinimumStepCmd = nullptr;

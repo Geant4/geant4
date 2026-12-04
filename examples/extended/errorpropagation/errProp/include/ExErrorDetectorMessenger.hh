@@ -26,8 +26,8 @@
 /// \file ExErrorDetectorMessenger.hh
 /// \brief Definition of the ExErrorDetectorMessenger class
 
-#ifndef ExErrorDetectorMessenger_hh
-#define ExErrorDetectorMessenger_hh 1
+#ifndef EXERRORDETECTORMESSENGER_HH
+#define EXERRORDETECTORMESSENGER_HH
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

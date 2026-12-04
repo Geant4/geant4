@@ -6,6 +6,56 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-12-01 Gabriele Cosmo (examples-V11-05-00)
+- Updated reference outputs according to reference tag geant4-11-05-ref-00.
+- Includes tags: doxygen-V11-04-00, exadvanced-V11-04-03, CaTS-V11-04-04,
+                 molecularDNA-V11-04-11, gammaknife-V11-04-00, gorad-V11-04-02
+                 ML_LWFA-V11-04-00, exbasic-V11-04-04, exampleB1-V11-04-03,
+                 exampleB2-V11-04-01, exampleB3-V11-04-01, exampleB4-V11-04-00,
+                 exampleB5-V11-04-01, exextended-V11-04-03, AnaEx01-V11-04-00,
+                 analysisExample-V11-04-00, AnaEx02-V11-04-00, B1Con-V11-04-00,
+                 AnaEx03-V11-04-00, testem15-V11-04-00, testem16-V11-04-00,
+                 testem17-V11-04-01, VecGeomNavigation-V11-04-01, MPI-V11-04-02,
+                 chem6-V11-04-06, dnaphysics-V11-04-02, microdosimetry-V11-04-01,
+                 microtrack-V11-04-01, molcounters-V11-04-01, radial-V11-04-01,
+                 spower-V11-04-02, expar02-V11-04-00, expar04-V11-04-04,
+                 rdecay02-V11-04-00, exampleRE03-V11-04-02.
+
+## 2026-10-30 Gabriele Cosmo (examples-V11-04-10)
+- Updated reference outputs according to reference tag geant4-11-04-ref-10.
+- Includes tags: exadvanced-V11-04-01, CaTS-V11-04-03, doiPET-V11-04-00,
+                 exp_microdosimetry-V11-04-01, VecGeomNavigation-V11-04-00,
+                 molecularDNA-V11-04-09, eFLASH_radiotherapy-V11-04-01,
+                 exbasic-V11-04-01, exextended-V11-04-02, B03-V11-04-00,
+                 electromagnetic-V11-04-00, testem0-V11-04-00, exdna-V11-04-01,
+                 testem1-V11-04-00, testem2-V11-04-02, testem3-V11-04-05,
+                 testem5-V11-04-05, testem6-V11-04-00, testem7-V11-04-01,
+                 testem8-V11-04-01, testem9-V11-04-01, testem10-V11-04-00,
+                 testem11-V11-04-00, testem12-V11-04-01, testem13-V11-04-00,
+                 testem14-V11-04-01, testem18-V11-04-00, p8decayer-V11-04-00,
+                 exExoticPhysics-V11-04-00, UHDR-V11-04-02, MPI-V11-04-01.
+
+## 2026-09-30 Gabriele Cosmo (examples-V11-04-09)
+- Updated reference outputs according to reference tag geant4-11-04-ref-09.
+- Includes tags: dsbandrepair-V11-04-01, exp_microdosimetry-V11-04-00,
+                 molecularDNA-V11-04-08, stim_pixe_tomography-V11-04-00,
+                 gorad-V11-04-00, exampleB1-V11-04-00, exextended-V11-04-01,
+                 testem2-V11-04-01, testem3-V11-04-03, testem5-V11-04-02,
+                 exGeomVolumeTreeVisitors-V11-04-01, exExtHadFissFrag-V11-04-00,
+                 exhadr02-V11-04-01, exhadrParticleFluenceLayer-V11-04-00,
+                 UHDR-V11-04-01, radiobiology-V11-04-00, expar04-V11-04-03,
+                 MPI-V11-04-00.
+
+## 2026-08-28 Gabriele Cosmo (examples-V11-04-08)
+- Updated reference outputs according to reference tag geant4-11-04-ref-08.
+- Includes tags: CaTS-V11-04-01, molecularDNA-V11-04-05, exhadr02-V11-04-00.
+
+## 2026-07-24 Gabriele Cosmo (examples-V11-04-07)
+- Updated reference outputs according to reference tag geant4-11-04-ref-07.
+- Includes tags: exadvanced-V11-04-00, fastAerosol-V11-04-00,
+                 exbasic-V11-04-00, exextended-V11-04-00, testem5-V11-04-01,
+                 AuNP-V11-04-00.
+
 ## 2026-06-26 Gabriele Cosmo (examples-V11-04-06)
 - Updated reference outputs according to reference tag geant4-11-04-ref-06.
 - Includes tags: exGeometry-V11-04-00, exGeomVolumeTreeVisitors-V11-04-00,
@@ -181,7 +231,7 @@ It must **not** be used as a substitute for writing good git commit messages!
                  exampleB1-V11-02-00, exampleB3-V11-02-00, GB06-V11-02-00,
                  analysisExample-V11-02-00, exam-ext-vis-vtk-V11-02-00,
                  molecularDNA-V11-02-02, radiobiology-V11-02-00,
-                 expol01-V11-02-00.     
+                 expol01-V11-02-00.
 
 ## 2024-06-28 Gabriele Cosmo (examples-V11-02-06)
 - Updated reference outputs according to reference tag geant4-11-02-ref-06.
@@ -309,7 +359,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Included tags: stim_pixe_tomography-V11-01-01, AnaEx03-V11-01-01,
                  exhadr01-V11-01-02, exhadr07-V11-01-02, exhadr08-V11-01-00,
                  exampleP01-V11-01-00, exampleP02-V11-01-00, rdecay02-V11-01-01,
-                 activation-V11-01-01.     
+                 activation-V11-01-01.
 
 ## 2023-07-20 Gabriele Cosmo (examples-V11-01-07)
 - Updated reference outputs according to reference tag geant4-11-01-ref-07.
@@ -535,7 +585,7 @@ It must **not** be used as a substitute for writing good git commit messages!
                  physicslistsShared-V10-07-01, exam-ext-vis-persp-V10-07-00,
                  expol01-V10-07-03, activation-V10-07-11, rdecay01-V10-07-03,
                  rdecay02-V10-07-04, exampleRE05-V10-07-01, MPI-V10-07-02.
-                 
+
 30th September 2021  Gabriele Cosmo (examples-V10-07-08)
 - Updated reference outputs according to reference tag geant4-10-07-ref-08.
 - Includes tags: brachy-V10-07-03, STCyclotron-V10-07-06, DMX-V10-07-08,
@@ -696,7 +746,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Updated reference outputs according to reference tag geant4-10-06-ref-08.
 - Includes tags: doxygen-V10-06-01, brachy-V10-06-01, iort_theraphy-V10-06-01,
                  testem1-V10-06-01, testem2-V10-06-00, exhadr03-V10-06-03,
-                 testem4-V10-06-01, exExtHadFissFrag-V10-06-00, DMX-V10-06-00, 
+                 testem4-V10-06-01, exExtHadFissFrag-V10-06-00, DMX-V10-06-00,
                  exhadr04-V10-06-00, exhadr06-V10-06-02, exhadr07-V10-06-01,
                  NeutronSource-V10-06-01, OpNovice-V10-06-00, WLS-V10-06-00,
                  OpNovice2-V10-06-05, activation-V10-06-02, rdecay01-V10-06-00,
@@ -1220,7 +1270,7 @@ It must **not** be used as a substitute for writing good git commit messages!
                  testem12-V10-02-02, testem13-V10-02-01, testem14-V10-02-01,
                  testem15-V10-02-00, testem18-V10-02-01, exhadr06-V10-02-01,
                  exHadronic-V10-02-00, exhadr07-V10-02-01, G01-V10-02-01,
-                 electronScattering-V10-02-01.            
+                 electronScattering-V10-02-01.
 
 31st March 2016  Gabriele Cosmo (examples-V10-02-03)
 - Updated reference outputs according to reference tag geant4-10-02-ref-03.
@@ -1394,7 +1444,7 @@ It must **not** be used as a substitute for writing good git commit messages!
                  testem11-V10-00-02, testem12-V10-00-03, ExUCN-V10-00-04,
                  particleGunExample-V10-00-02, exhadr03-V10-00-05,
                  exhadr04-V10-00-05, exhadr06-V10-00-06, rdecay01-V10-00-03,
-                 electronScattering-V10-00-02. 
+                 electronScattering-V10-00-02.
 
 27th August 2014  Gabriele Cosmo (examples-V10-00-07)
 - Updated reference outputs according to reference tag geant4-10-00-ref-07.
@@ -1751,7 +1801,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Updated reference outputs according to reference tag geant4-09-05-ref-06.
 - Included Doxygen documentation and comments.
 - Includes tags: doxygen-V09-05-00, air_shower-V09-05-03, XrayFluo-V09-05-02,
-                 hadrontherapy-V09-05-01, human_phantom-V09-05-01, 
+                 hadrontherapy-V09-05-01, human_phantom-V09-05-01,
                  iort_therapy-V09-05-02, medical_linac-V09-05-06,
                  analysisExample-V09-05-03, AnaEx02-V09-05-02, AnaEx03-V09-05-02,
                  excommon-V09-05-00, testem0-V09-05-01, p6decayer-V09-05-01,
@@ -1823,7 +1873,7 @@ It must **not** be used as a substitute for writing good git commit messages!
                  hadrontherapy-V09-04-08, iort_therapy-V09-04-08,
                  human_phantom-V09-04-04, medical_linac-V09-04-03,
                  nanobeam-V09-04-06, purtag-V09-04-01, XrayFluo-V09-04-05,
-                 radioprotection-V09-04-02, exbasic-V09-04-05, 
+                 radioprotection-V09-04-02, exbasic-V09-04-05,
                  exbiasing-V09-04-04, excommon-V09-04-01, testem1-V09-04-05,
                  testem2-V09-04-07, testem3-V09-04-08, testem4-V09-04-01,
                  testem5-V09-04-10, testem6-V09-04-00, testem7-V09-04-12,
@@ -1864,11 +1914,11 @@ It must **not** be used as a substitute for writing good git commit messages!
                  microdosimetry-V09-04-06, nanobeam-V09-04-04.
 
 12th September 2011  Pere Mato
-- Added CMakeLists.txt files for each example (novice, advade and externded) 
+- Added CMakeLists.txt files for each example (novice, advade and externded)
 - Fixed minor issues concetning the use of G4UI_USE macro in:
   extended/hadronic/Hadr00/hadr00.cc, Hadr01/hadr01.cc, Hadr02/hadr02.cc,
   extended/runAndEvent/RE01/exampleRE02.cc, extended/geometry/olap/olapex.cc,
-  extended/visualization/userVisAction/userVisAction.cc, 
+  extended/visualization/userVisAction/userVisAction.cc,
   extended/polarisation/Pol01/pol01.cc, advanced/gammaray_telescope/GammaRayTel.cc
 
 2nd August 2011  Gabriele Cosmo (examples-V09-04-07)
@@ -2645,10 +2695,10 @@ Nov 13th, 2003  John Allison (examples-V05-02-06)
 23-Oct-2001 Gabriele Cosmo (examples-V03-02-01)
 - Synchronised with HEAD revision. Removal of all occurences of RW wrappers.
 
-25-Jan-2001 Steve O'Neale (examples-V03-00-00) 
+25-Jan-2001 Steve O'Neale (examples-V03-00-00)
 - Updated all "small_N" test outputs
 
-18th Nov 2000 Steve O'Neale (examples-V02-00-05) 
+18th Nov 2000 Steve O'Neale (examples-V02-00-05)
 - Updated test 102,104,508 outputs
 
 9th August 2000 Steve O'Neale (examples-V02-00-00)
@@ -2665,7 +2715,7 @@ Nov 13th, 2003  John Allison (examples-V05-02-06)
 - geant4-01-01-ref-05 + exampleN03-V01-01-00 + exampleN03-V01-01-01 +
   exampleN04-V01-01-00 + PersistentEx01-V01-00-00 + PersistentEx01-V01-00-00.
 
-5th June 2000  Steve O'Neale (examples-V01-01-05) 
+5th June 2000  Steve O'Neale (examples-V01-01-05)
 - Updated N02 and N04.out for geant4-01-01-ref-05
 
 26th May 2000  John Allison  (examples-V01-01-04)
@@ -2765,7 +2815,7 @@ Nov 13th, 2003  John Allison (examples-V05-02-06)
 - novice/N03 is updated
 - prerunN03.mac        : /vis/viewer/update  is appended
 - src/ExN03RunAction.cc: /vis/scene/notifyHandlers  is in BeginOfRunAction()
-                         /vis/viewer/update  is in EndOfRunAction()          
+                         /vis/viewer/update  is in EndOfRunAction()
 
 29th September 1999  John Allison (examples-V00-01-09)
 - Updated .out files for geant4-00-01-ref-05, tags 11.

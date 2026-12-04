@@ -42,8 +42,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef RMC01PrimaryGeneratorAction_h
-#define RMC01PrimaryGeneratorAction_h 1
+#ifndef RMC01PRIMARYGENERATORACTION_H
+#define RMC01PRIMARYGENERATORACTION_H
 #include "G4GeneralParticleSource.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
@@ -57,7 +57,7 @@ class RMC01PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
     virtual ~RMC01PrimaryGeneratorAction();
 
     virtual void GeneratePrimaries(G4Event*);
-    inline G4GeneralParticleSource* GetParticleGun() const {return fParticleSource;}
+    inline G4GeneralParticleSource* GetParticleGun() const { return fParticleSource; }
 
   private:
     G4GeneralParticleSource* fParticleSource;

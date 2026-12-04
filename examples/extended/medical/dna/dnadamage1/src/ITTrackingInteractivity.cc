@@ -70,26 +70,31 @@ void ITTrackingInteractivity::Initialize()
 void ITTrackingInteractivity::StartTracking(G4Track* track)
 {
 #ifdef G4VERBOSE
-  if (fVerboseLevel) {
+  if (fVerboseLevel)
+  {
     TrackBanner(track, "G4ITTrackingManager::StartTracking : ");
   }
 #endif
 
-  if (fVerboseLevel > 0 && (G4VSteppingVerbose::GetSilent() != 1)) {
+  if (fVerboseLevel > 0 && (G4VSteppingVerbose::GetSilent() != 1))
+  {
     TrackBanner(track);
   }
-  if (fpUserTrackingAction != nullptr) {
+  if (fpUserTrackingAction != nullptr)
+  {
     fpUserTrackingAction->PreUserTrackingAction(track);
   }
 
   G4TrackingInformation* trackingInfo = GetIT(track)->GetTrackingInfo();
   G4Trajectory_Lock* trajectory_lock = trackingInfo->GetTrajectory_Lock();
 
-  if (fStoreTrajectory && (!trajectory_lock)) {
+  if (fStoreTrajectory && (!trajectory_lock))
+  {
     trajectory_lock = new G4Trajectory_Lock();
     trackingInfo->SetTrajectory_Lock(trajectory_lock);
     G4VTrajectory* trajectory = 0;
-    switch (fStoreTrajectory) {
+    switch (fStoreTrajectory)
+    {
       default:
       case 1:
         trajectory = new G4Trajectory(track);
@@ -109,11 +114,13 @@ void ITTrackingInteractivity::StartTracking(G4Track* track)
 
 void ITTrackingInteractivity::AppendStep(G4Track* track, G4Step* step)
 {
-  if (fpUserSteppingAction != nullptr) {
+  if (fpUserSteppingAction != nullptr)
+  {
     fpUserSteppingAction->UserSteppingAction(step);
   }
 
-  if (fStoreTrajectory) {
+  if (fStoreTrajectory)
+  {
     G4TrackingInformation* trackingInfo = GetIT(track)->GetTrackingInfo();
     G4Trajectory_Lock* trajectory_lock = trackingInfo->GetTrajectory_Lock();
     trajectory_lock->fpTrajectory->AppendStep(step);
@@ -125,43 +132,53 @@ void ITTrackingInteractivity::AppendStep(G4Track* track, G4Step* step)
 void ITTrackingInteractivity::EndTracking(G4Track* track)
 {
 #ifdef G4VERBOSE
-  if (fVerboseLevel) {
+  if (fVerboseLevel)
+  {
     TrackBanner(track, "G4ITTrackingManager::EndTracking : ");
   }
 #endif
-  if (fpUserTrackingAction != nullptr) {
+  if (fpUserTrackingAction != nullptr)
+  {
     fpUserTrackingAction->PostUserTrackingAction(track);
   }
   G4TrackingInformation* trackingInfo = GetIT(track)->GetTrackingInfo();
   G4Trajectory_Lock* trajectory_lock = trackingInfo->GetTrajectory_Lock();
 
-  if (trajectory_lock) {
+  if (trajectory_lock)
+  {
     G4VTrajectory*& trajectory = trajectory_lock->fpTrajectory;
 
-    if (fStoreTrajectory && trajectory) {
+    if (fStoreTrajectory && trajectory)
+    {
 #ifdef G4VERBOSE
-      if (fVerboseLevel > 10) {
+      if (fVerboseLevel > 10)
+      {
         trajectory->ShowTrajectory();
       }
 #endif
       G4TrackStatus istop = track->GetTrackStatus();
 
-      if (trajectory && (istop != fStopButAlive) && (istop != fSuspend)) {
+      if (trajectory && (istop != fStopButAlive) && (istop != fSuspend))
+      {
         G4Event* currentEvent = G4EventManager::GetEventManager()->GetNonconstCurrentEvent();
-        if (currentEvent != nullptr) {
+        if (currentEvent != nullptr)
+        {
           G4TrajectoryContainer* trajectoryContainer = currentEvent->GetTrajectoryContainer();
-          if (!trajectoryContainer) {
+          if (!trajectoryContainer)
+          {
             trajectoryContainer = new G4TrajectoryContainer;
             currentEvent->SetTrajectoryContainer(trajectoryContainer);
           }
           trajectoryContainer->insert(trajectory);
         }
-        else {
+        else
+        {
           fTrajectories.push_back(trajectory);
         }
       }
     }
-    else if ((!fStoreTrajectory) && trajectory) {
+    else if ((!fStoreTrajectory) && trajectory)
+    {
       delete trajectory;
       trajectory = nullptr;
     }

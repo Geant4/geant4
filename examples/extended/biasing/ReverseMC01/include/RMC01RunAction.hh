@@ -42,8 +42,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef RMC01RunAction_h
-#define RMC01RunAction_h 1
+#ifndef RMC01RUNACTION_H
+#define RMC01RUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
@@ -65,8 +65,6 @@ class RMC01RunAction : public G4UserRunAction
     // virtual method from G4UserRunAction.
     virtual void BeginOfRunAction(const G4Run*);
     virtual void EndOfRunAction(const G4Run*);
-
-
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

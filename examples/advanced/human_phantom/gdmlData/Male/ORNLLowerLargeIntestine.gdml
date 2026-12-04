@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://cern.ch/service-spi/app/releases/GDML/schema/gdml.xsd" >
- <define> 
+ <define>
   <constant name="PI" value="1.*pi" />
   <constant name="TWOPI" value="2.*pi"/>
   <constant name="HALFPI" value="0.5*pi"/>
@@ -11,7 +11,7 @@
   <rotation name="DescendingColonLowerLargeIntestineRelativeRot" unit="degree" x="-90" y="0" z="0" />
   <position name="OrganPos" unit="cm" x="7.86" y="-2.31" z="-16.79" />
   <rotation name="OrganRot" unit="degree" x="0" y="0" z="0" />
- </define> 
+ </define>
 
  <materials>
   <material name="sH_lowerlargeint" formula=" " Z="1."><D value="0.00009" /><atom value="1.008"/></material>
@@ -29,7 +29,7 @@
   <material name="sCa_lowerlargeint" formula=" " Z="20."><D value="0.00155" /><atom value="40.08"/></material>
   <material name="sFe_lowerlargeint" formula=" " Z="26."><D value="0.00786" /><atom value="55.847"/></material>
   <material name="sZn_lowerlargeint" formula=" " Z="30."><D value="0.00714" /><atom value="65.37"/></material>
-  <material name="sRb_lowerlargeint" formula=" " Z="37."><D value="0.00153" /><atom value="85.47"/></material> 
+  <material name="sRb_lowerlargeint" formula=" " Z="37."><D value="0.00153" /><atom value="85.47"/></material>
   <material name="sSr_lowerlargeint" formula=" " Z="38."><D value="0.00260" /><atom value="87.62"/></material>
   <material name="sZr_lowerlargeint" formula=" " Z="40."><D value="0.00649" /><atom value="91.22"/></material>
   <material name="sPb_lowerlargeint" formula=" " Z="82."><D value="0.01140" /><atom value="207.19"/></material>
@@ -55,7 +55,7 @@
  </materials>
 
  <solids>
- 
+
   <eltube lunit="cm" name="DescendingColonLowerLargeIntestine" dx="1.62" dy="2.09" dz="6.885" />
   <torus aunit="radian" lunit="cm" name="SigmoidColonUpLowerLargeIntestine" rmin="0.0" rmax="1.62" rtor="5.16" startphi="0" deltaphi="HALFPI" />
   <torus aunit="radian" lunit="cm" name="SigmoidColonDownLowerLargeIntestine" rmin="0.0" rmax="1.62" rtor="2.70" startphi="0" deltaphi="HALFPI" />

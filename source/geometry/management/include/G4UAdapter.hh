@@ -59,6 +59,10 @@
 #  include <VecGeom/base/Global.h>
 #  include <VecGeom/base/Vector3D.h>
 
+#  if defined(G4GEOM_USE_USOLIDS_EXIT_NORMAL)
+#    include <VecGeom/volumes/SurfaceHitView.h>
+#  endif
+
 class G4VPVParameterisation;
 
 /**
@@ -81,6 +85,9 @@ class G4UAdapter : public G4VSolid, protected UnplacedVolume_t
         and we need to make these functions public again. */
     using UnplacedVolume_t::operator delete;
     using UnplacedVolume_t::operator new;
+
+    /** Expose the Geant4 surface-area estimator unambiguously. */
+    using G4VSolid::EstimateSurfaceArea;
 
     /**
      * Constructor taking a name.
@@ -176,8 +183,8 @@ class G4UAdapter : public G4VSolid, protected UnplacedVolume_t
      *              behind or on the exiting surface. It is set false if the
      *              solid does not lie entirely behind or on the exiting surface.
      *              'calcNorm' must be true, otherwise it is unused.
-     *  @param[out] n The exiting outwards normal vector (undefined Magnitude).
-     *              'calcNorm' must be true, otherwise it is unused.
+     *  @param[out] n The exiting outwards unit normal, usable only when
+     *              'calcNorm' and 'validNorm' are true.
      *  @returns The distance to exit the shape.
      */
     virtual G4double DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,

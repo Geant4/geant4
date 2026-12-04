@@ -26,8 +26,8 @@
 /// \file LXePMTSD.hh
 /// \brief Definition of the LXePMTSD class
 
-#ifndef LXePMTSD_h
-#define LXePMTSD_h 1
+#ifndef LXEPMTSD_H
+#define LXEPMTSD_H
 
 #include "LXePMTHit.hh"
 

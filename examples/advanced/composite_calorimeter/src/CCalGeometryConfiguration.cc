@@ -32,95 +32,90 @@
 
 #include <fstream>
 
-//Comment/Uncomment next line to hide/show debug information
-//#define debug
+// Comment/Uncomment next line to hide/show debug information
+// #define debug
 
+CCalGeometryConfiguration* CCalGeometryConfiguration::instance = 0;
 
-CCalGeometryConfiguration * CCalGeometryConfiguration::instance = 0;
-
-CCalGeometryConfiguration* CCalGeometryConfiguration::getInstance(){
-  if (!instance) 
-    instance = new CCalGeometryConfiguration;
+CCalGeometryConfiguration* CCalGeometryConfiguration::getInstance()
+{
+  if (!instance) instance = new CCalGeometryConfiguration;
   return instance;
 }
 
-
-G4int CCalGeometryConfiguration::getConstructFlag(const G4String& n) /*const*/ {
+G4int CCalGeometryConfiguration::getConstructFlag(const G4String& n) /*const*/
+{
   G4int flag = -1;
   auto it = theConfiguration.find(n);
 
   if (it != theConfiguration.cend())
     flag = (*it).second.ConstructFlag;
-  else {
-    G4cerr << "ERROR: In CCalGeometryConfiguration::getConstructFlag(const G4String& n)" 
-         << G4endl 
-         << "       " << n << " not found in configuration file" << G4endl;
+  else
+  {
+    G4cerr << "ERROR: In CCalGeometryConfiguration::getConstructFlag(const G4String& n)" << G4endl
+           << "       " << n << " not found in configuration file" << G4endl;
   }
 
   return flag;
 }
 
-G4String CCalGeometryConfiguration::getFileName(const G4String& n) /*const*/ {
+G4String CCalGeometryConfiguration::getFileName(const G4String& n) /*const*/
+{
   G4String fn;
   auto it = theConfiguration.find(n);
 
   if (it != theConfiguration.cend())
     fn = (*it).second.FileName;
-  else {
-    G4cerr << "ERROR: In CCalGeometryConfiguration::getFileName(const G4String& n)" 
-         << G4endl 
-         << "       " << n << " not found in configuration file" << G4endl;
+  else
+  {
+    G4cerr << "ERROR: In CCalGeometryConfiguration::getFileName(const G4String& n)" << G4endl
+           << "       " << n << " not found in configuration file" << G4endl;
   }
 
   return fn;
 }
 
-CCalGeometryConfiguration::CCalGeometryConfiguration():
-  theConfiguration() {
-
+CCalGeometryConfiguration::CCalGeometryConfiguration() : theConfiguration()
+{
   ///////////////////////////////////////////////////////////////
   // Open the file
   G4String pathName = std::getenv("CCAL_CONFPATH");
-  G4String fileenv  = std::getenv("CCAL_GEOMETRYCONF");
-  if (!pathName || !fileenv) {
-     G4ExceptionDescription ed;
-     ed << "ERROR: CCAL_GEOMETRYCONF and/or CCAL_CONFPATH not set" << G4endl
-        << "       Set them to the geometry configuration file/path" << G4endl;
-     G4Exception("CCalGeometryConfiguration::CCalGeometryConfiguration()",
-                 "ccal003",
-                 FatalException,ed);
+  G4String fileenv = std::getenv("CCAL_GEOMETRYCONF");
+  if (!pathName || !fileenv)
+  {
+    G4ExceptionDescription ed;
+    ed << "ERROR: CCAL_GEOMETRYCONF and/or CCAL_CONFPATH not set" << G4endl
+       << "       Set them to the geometry configuration file/path" << G4endl;
+    G4Exception("CCalGeometryConfiguration::CCalGeometryConfiguration()", "ccal003", FatalException,
+                ed);
   }
 
   G4cout << " ==> Opening file " << fileenv << "..." << G4endl;
   std::ifstream is;
   G4bool ok = openGeomFile(is, pathName, fileenv);
   if (!ok)
-    {
-      G4Exception("CCalGeometryConfiguration::CCalGeometryConfiguration()",
-                 "ccal004",
-                 FatalException,"Unable to open input data file");
-    }
-
+  {
+    G4Exception("CCalGeometryConfiguration::CCalGeometryConfiguration()", "ccal004", FatalException,
+                "Unable to open input data file");
+  }
 
   G4String name;
   GCInfo gcinfo;
 
-  while (is) {
+  while (is)
+  {
     readName(is, name);
     readName(is, gcinfo.FileName);
     is >> gcinfo.ConstructFlag >> jump;
 #ifdef debug
-    G4cout << "CCalGeometryConfiguration constructor: Read \"" << name 
-         << " \"" << gcinfo.FileName << "\"" << tab << gcinfo.ConstructFlag 
-         << G4endl;
+    G4cout << "CCalGeometryConfiguration constructor: Read \"" << name << " \"" << gcinfo.FileName
+           << "\"" << tab << gcinfo.ConstructFlag << G4endl;
 #endif
     theConfiguration[name] = gcinfo;
   }
 
-  
-
   ///////////////////////////////////////////////////////////////
-  // Close the file  
+  // Close the file
   is.close();
   G4cout << " <== Closed file " << fileenv << G4endl;
 }

@@ -46,7 +46,7 @@ geant4_add_module(G4ions
     G4HyperAlpha.cc
     G4HyperHe5.cc
     G4HyperH4.cc
-    G4HyperTriton.cc    
+    G4HyperTriton.cc
     G4IonConstructor.cc
     G4Triton.cc
     G4GenericMuonicAtom.cc)

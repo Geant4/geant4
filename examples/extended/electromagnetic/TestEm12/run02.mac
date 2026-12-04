@@ -13,7 +13,7 @@
 #
 /testem/phys/addPhysics  local	# em physics
 ###/testem/phys/addPhysics  emlivermore  	# em physics
-###/testem/phys/addPhysics  empenelope  	# em physics 
+###/testem/phys/addPhysics  empenelope  	# em physics
 #
 /run/initialize
 #

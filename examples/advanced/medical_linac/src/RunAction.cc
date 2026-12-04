@@ -31,15 +31,15 @@
 // (2) Univ. La Sapienza and INFN Roma, Italy
 
 #include "RunAction.hh"
+
 #include "G4Run.hh"
 
 void RunAction::EndOfRunAction(const G4Run* run)
 {
   G4int nofEvents = run->GetNumberOfEvent();
   if (IsMaster())
-    {
-      G4cout
-	<< "\n--------------------End of Global Run-----------------------"
-		 << " \n The run was " << nofEvents << " events " << G4endl;
-    }
+  {
+    G4cout << "\n--------------------End of Global Run-----------------------"
+           << " \n The run was " << nofEvents << " events " << G4endl;
+  }
 }

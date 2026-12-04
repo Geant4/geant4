@@ -59,13 +59,13 @@ G4TsitourasRK45::G4TsitourasRK45(G4EquationOfMotion* EqRhs, G4int noIntegrationV
   yTemp = new G4double[numStateVars];
   yIn = new G4double[numStateVars];
 
-  fLastInitialVector = new G4double[numberOfVariables];
-  fLastFinalVector = new G4double[numberOfVariables];
+  fLastInitialVector = new G4double[numStateVars];
+  fLastFinalVector = new G4double[numStateVars];
 
   fLastDyDx = new G4double[numberOfVariables];
 
-  fMidVector = new G4double[numberOfVariables];
-  fMidError = new G4double[numberOfVariables];
+  fMidVector = new G4double[numStateVars];
+  fMidError = new G4double[numStateVars];
 
   if (primary)
   {
@@ -218,6 +218,10 @@ void G4TsitourasRK45::Stepper(const G4double yInput[], const G4double dydx[], G4
     fLastFinalVector[i] = yOut[i];
     fLastDyDx[i] = dydx[i];
   }
+
+  // Preserve time for the auxiliary step used by DistChord(), also when
+  // time is not one of the integration variables.
+  fLastInitialVector[7] = yIn[7];
 
   fLastStepLength = Step;
 

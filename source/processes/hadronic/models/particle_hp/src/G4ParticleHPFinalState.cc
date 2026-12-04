@@ -52,10 +52,7 @@ G4ParticleHPFinalState::G4ParticleHPFinalState()
   ionTable = G4IonTable::GetIonTable();
 }
 
-G4ParticleHPFinalState::~G4ParticleHPFinalState()
-{
-  delete theResult.Get();
-}
+G4ParticleHPFinalState::~G4ParticleHPFinalState() {}
 
 void G4ParticleHPFinalState::adjust_final_state(G4LorentzVector init_4p_lab)
 {

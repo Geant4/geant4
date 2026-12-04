@@ -6,6 +6,18 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-11 Gabriele Cosmo (ptl-V11-04-00)
+- Protect thread-ID map removal in ThreadPool::destroy_threadpool() with the
+  same mutex used for registration and lookup. Joining one worker does not
+  prevent other workers from accessing the global map; concurrent removal
+  could corrupt it and cause an invalid free during pool destruction, as
+  observed intermittently in test46 during geometry mass calculations.
+- Use acquire ordering when successfully claiming a TaskSubQueue, paired
+  with release ordering in ReleaseClaim(), to synchronize accesses to the
+  underlying task list. Relaxed ordering did not protect queue contents
+  between successive owners and caused data races during insertion/removal.
+- Assisted by Codex GPT-6.1 Sol.
+
 ## 2024-11-14 Ben Morgan (ptl-V11-02-03)
 - Add max CMake version in PTLConfig.cmake.in to suppress warnings in latest
   CMake versions about support for 3.10 being dropped.

@@ -17,6 +17,7 @@ geant4_add_module(G4phys_ctor_hinelastic
     G4HadronPhysicsQGS_BIC.hh
     G4HadronPhysicsQGSP_BERT.hh
     G4HadronPhysicsQGSP_BERT_HP.hh
+    G4HadronPhysicsQGSP_BERT_HP_VI.hh
     G4HadronPhysicsQGSP_BIC.hh
     G4HadronPhysicsQGSP_BIC_AllHP.hh
     G4HadronPhysicsQGSP_BIC_HP.hh
@@ -40,6 +41,7 @@ geant4_add_module(G4phys_ctor_hinelastic
     G4HadronPhysicsQGS_BIC.cc
     G4HadronPhysicsQGSP_BERT.cc
     G4HadronPhysicsQGSP_BERT_HP.cc
+    G4HadronPhysicsQGSP_BERT_HP_VI.cc
     G4HadronPhysicsQGSP_BIC.cc
     G4HadronPhysicsQGSP_BIC_AllHP.cc
     G4HadronPhysicsQGSP_BIC_HP.cc

@@ -26,33 +26,32 @@
 // Previous authors: G. Guerrieri, S. Guatelli and M. G. Pia, INFN Genova, Italy
 // Authors (since 2007): S. Guatelli,University of Wollongong, Australia
 // Contributions by F. Ambroglini INFN Perugia, Italy
-// 
-#ifndef G4HumanPhantomEventAction_h
-#define G4HumanPhantomEventAction_h 1
+//
+#ifndef G4HUMANPHANTOMEVENTACTION_H
+#define G4HUMANPHANTOMEVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
+
 #include <map>
 
 class G4Event;
 class G4HumanPhantomEventAction : public G4UserEventAction
 {
-public:
-  explicit G4HumanPhantomEventAction();
-  ~G4HumanPhantomEventAction() = default;
+  public:
+    explicit G4HumanPhantomEventAction();
+    ~G4HumanPhantomEventAction() = default;
 
-public:
-  void BeginOfEventAction(const G4Event*);
-  void EndOfEventAction(const G4Event*);
+  public:
+    void BeginOfEventAction(const G4Event*);
+    void EndOfEventAction(const G4Event*);
 
-private:
-  void Fill(G4String bodypartName, G4double energyDeposit);
-  void totalEventEnergyDeposit();
- 
-  G4int fHitCollectionID; 
-  std::map<std::string,G4double> fEnergyTotal;
- // G4String fBodypartName;
+  private:
+    void Fill(G4String bodypartName, G4double energyDeposit);
+    void totalEventEnergyDeposit();
+
+    G4int fHitCollectionID;
+    std::map<std::string, G4double> fEnergyTotal;
+    // G4String fBodypartName;
 };
 #endif
-
-    

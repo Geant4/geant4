@@ -65,10 +65,12 @@ G4ThreeVector MedicalBeam::GenerateBeamDirection() const
 {
   // uniform distribution in a limitted solid angle
   G4double dr;
-  if (ffieldShape == MedicalBeam::kSQUARE) {
+  if (ffieldShape == MedicalBeam::kSQUARE)
+  {
     dr = std::sqrt(sqr(ffieldXY[0] / 2.) + sqr(ffieldXY[1] / 2.));
   }
-  else {
+  else
+  {
     dr = ffieldR;
   }
 
@@ -82,15 +84,18 @@ G4ThreeVector MedicalBeam::GenerateBeamDirection() const
   G4double y = DBL_MAX;
 
   G4double xmax, ymax;
-  if (ffieldShape == MedicalBeam::kSQUARE) {
+  if (ffieldShape == MedicalBeam::kSQUARE)
+  {
     xmax = ffieldXY[0] / 2. / fSSD;
     ymax = ffieldXY[1] / 2. / fSSD;
   }
-  else {
+  else
+  {
     xmax = ymax = DBL_MAX - 1.;
   }
 
-  while (!(std::abs(x) < xmax && std::abs(y) < ymax)) {
+  while (!(std::abs(x) < xmax && std::abs(y) < ymax))
+  {
     dcos = G4RandFlat::shoot(cos0, 1.);
     dsin = std::sqrt(1. - sqr(dcos));
     dphi = G4RandFlat::shoot(0., twopi);

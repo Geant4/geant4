@@ -71,7 +71,8 @@ void EventAction::EndOfEventAction(const G4Event* event)
   //
   auto eventID = event->GetEventID();
   auto printModulo = G4RunManager::GetRunManager()->GetPrintProgress();
-  if ((printModulo > 0) && (eventID % printModulo == 0)) {
+  if ((printModulo > 0) && (eventID % printModulo == 0))
+  {
     PrintEventStatistics(runData->GetEdep(kAbs), runData->GetTrackLength(kAbs),
                          runData->GetEdep(kGap), runData->GetTrackLength(kGap));
     G4cout << "--> End of event " << eventID << "\n" << G4endl;

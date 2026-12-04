@@ -31,7 +31,7 @@
 
 #include "g4hntools_defs.hh"
 
-#include "tools/wcsv_ntuple"
+#include "tools/wcsv_ntuple.hh"
 
 // Csv output specific types
 using G4CsvNtuple = tools::wcsv::ntuple;

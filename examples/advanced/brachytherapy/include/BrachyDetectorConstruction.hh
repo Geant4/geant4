@@ -31,12 +31,12 @@
 //
 // S. Guatelli, A. Le, University of Wollongong
 
-#ifndef BrachyDetectorConstruction_H
-#define BrachyDetectorConstruction_H 1
+#ifndef BRACHYDETECTORCONSTRUCTION_H
+#define BRACHYDETECTORCONSTRUCTION_H
 
+#include "G4SystemOfUnits.hh"
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
-#include "G4SystemOfUnits.hh"
 
 class BrachyDetectorMessenger;
 class BrachyFactory;
@@ -49,38 +49,37 @@ class G4VPhysicalVolume;
 
 class BrachyDetectorConstruction : public G4VUserDetectorConstruction
 {
-public:
+  public:
+    explicit BrachyDetectorConstruction();
+    ~BrachyDetectorConstruction();
 
-  explicit BrachyDetectorConstruction();
-  ~BrachyDetectorConstruction();
+    G4VPhysicalVolume* Construct() override;
+    void SwitchBrachytherapicSeed();  // Change brachy source through GUI
+    void SelectBrachytherapicSeed(G4String val);
+    void ConstructPhantom();
+    void PrintDetectorParameters();
+    void SetPhantomMaterial(G4String);
 
-  G4VPhysicalVolume*   Construct() override;  
-  void SwitchBrachytherapicSeed(); //Change brachy source through GUI
-  void SelectBrachytherapicSeed(G4String val);
-  void ConstructPhantom(); 
-  void PrintDetectorParameters(); 
-  void SetPhantomMaterial(G4String); 
+  private:
+    BrachyFactory* fFactory;
+    BrachyDetectorMessenger* fDetectorMessenger;
 
-private:
-  BrachyFactory* fFactory;
-  BrachyDetectorMessenger* fDetectorMessenger;   
-  
-  G4Box*             fWorld;        //pointer to the solid World 
-  G4LogicalVolume*   fWorldLog;     //pointer to the logical World
-  G4VPhysicalVolume* fWorldPhys;    //pointer to the physical World
+    G4Box* fWorld;  // pointer to the solid World
+    G4LogicalVolume* fWorldLog;  // pointer to the logical World
+    G4VPhysicalVolume* fWorldPhys;  // pointer to the physical World
 
-  G4Box*              fPhantom;  //pointer to solid phantom
-  G4LogicalVolume*    fPhantomLog; //pointer to logic phantom
-  G4VPhysicalVolume*  fPhantomPhys; //pointer to physical phantom
- 
-  G4double fPhantomSizeX; //Phantom X Size
-  G4double fPhantomSizeY; //Phantom Y Size
-  G4double fPhantomSizeZ; //Phantom Z Size  
-  
-  G4double fWorldSizeX; //World X Size
-  G4double fWorldSizeY; //World Y Size
-  G4double fWorldSizeZ; //World X Size
-  
-  G4int fDetectorChoice; //Select brachytherapic seed
+    G4Box* fPhantom;  // pointer to solid phantom
+    G4LogicalVolume* fPhantomLog;  // pointer to logic phantom
+    G4VPhysicalVolume* fPhantomPhys;  // pointer to physical phantom
+
+    G4double fPhantomSizeX;  // Phantom X Size
+    G4double fPhantomSizeY;  // Phantom Y Size
+    G4double fPhantomSizeZ;  // Phantom Z Size
+
+    G4double fWorldSizeX;  // World X Size
+    G4double fWorldSizeY;  // World Y Size
+    G4double fWorldSizeZ;  // World X Size
+
+    G4int fDetectorChoice;  // Select brachytherapic seed
 };
 #endif

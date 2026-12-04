@@ -6,6 +6,53 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-25 Ivana Hrivnacova (analysis-V11-04-11)
+- Fix /analysis/ntuple/setActivationToAll incorrectly changing global activation
+  selection instead of ntuple activation.
+
+## 2026-11-11 Ivana Hrivnacova (analysis-V11-04-10)
+- Fix ntuple analysis issues reported in dnaphysics and microdosimetry.
+  - Pass the stored compression level to lazily created file managers so
+    /analysis/compression takes effect before the first OpenFile call.
+    Completes the fix for bug report #2625.
+  - Keep ntuple and description indices aligned when skipping inactive or
+    deleted ntuples in G4RootMainNtupleManager::Merge, preventing an MT crash.
+  - Read GetNtupleActivation from the booking manager so merging workers
+    return the configured activation before the first fill, without warnings
+    about missing ntuple descriptions.
+  - Replace per-value dynamic_cast checks with g4tools class-ID casts in
+    G4TNtupleManager, G4RootNtupleManager and G4RootPNtupleManager, preserving
+    type-mismatch diagnostics and return values.
+  - Borrow the ROOT file handle in G4RootPNtupleManager::AddNtupleRow and
+    Merge, avoiding shared-pointer copies and contended reference counts
+    on every row while retaining ownership in the ntuple description.
+- Broadcast /analysis/closeFile so workers created later replay queued
+  open/close commands consistently. Preserve workers-first closing on the
+  master and skip duplicate physical closes for non-merging workers.
+  Always close/reset merged-worker ntuples even when no physical file is open.
+- Developed with assistance from OpenAI Codex (GPT 6.1 Sol).
+
+## 2026-10-27 Ivana Hrivnacova (analysis-V11-04-09)
+- Fix redundant ntuple locking and analysis file error handling
+  - Use std::defer_lock in G4RootPNtupleManager::AddNtupleRow and Merge
+    to avoid unnecessary mutex acquisition and release before g4tools
+    performs its own locking.
+    Addressed bug report # 2789
+  - Return nullptr on ROOT and HDF5 file creation failures so callers
+    correctly detect failure instead of accepting invalid file tuples.
+  - Release HDF5 resources on initialization failures, invalidate groups
+    when attribute writing fails, and propagate file/group close errors
+    while attempting all close operations.
+- Developed with assistance from OpenAI Codex.
+
+## 2026-10-22 Makoto Asai (analysis-V11-04-08)
+- G4THnMessenger.icc:
+  - Define UI alias to the id of newly created histogram. Alias name is the
+    histogram name.
+
+## 2026-09-03 Ben Morgan (analysis-V11-04-07)
+- Update use of G4tools headers to use .hh extension
+
 ## 2026-06-19 Ben Morgan (analysis-V11-04-06)
 - Apply clang-format to all C++ files.
   - Add headers needed to address ordering changes created by formatting.
@@ -160,7 +207,7 @@ Added support for accumulable collections, and more:
 - Changed verbosity level for "merge" information from 1 to 2
 
 ## 2023-08-29  I. Hrivnacova (analysis-V11-01-07)
-- Fixed Coverity in G4RootHnFileManager 
+- Fixed Coverity in G4RootHnFileManager
 
 ## 2023-08-14  I. Hrivnacova (analysis-V11-01-06)
 - Updates & fixes in files handling:
@@ -206,7 +253,7 @@ Added support for accumulable collections, and more:
   - Moved 'kMaxDim' constant from G4THnMessenger in G4AnalysisUtilities
     as needed also at other places
   - Fix: Do not create 'setAxis*'' commands for idim = 4
-  - Added warnings about failure in *HnFileManager::WriteExtra where 
+  - Added warnings about failure in *HnFileManager::WriteExtra where
     missing
   - Use forward declarations for templated classes where suitable
 
@@ -342,12 +389,12 @@ Added support for accumulable collections, and more:
       where xy = h1, h2, h3, p1, p2, ntuple
 
 ## 2022-08-09 I. Hrivnacova (analysis-V11-00-09)
-- Refactored the of the analysis manager methods for file handlling from 
-  the output specific managers in the common implementation in G4ToolsAnalysisManger. 
-  Besides code simplification, this guaranties identical behavior with generic analysis 
+- Refactored the of the analysis manager methods for file handlling from
+  the output specific managers in the common implementation in G4ToolsAnalysisManger.
+  Besides code simplification, this guaranties identical behavior with generic analysis
   manager.
 - Reviewed/fixed resetting data when postponed after CloseFile (for plotting)
-- Fixes in deleting files: 
+- Fixes in deleting files:
   do not delete (not empty) main ntuple files with generic analysis manager,
   delete empty ntuple csv and xml files created on the main thread
 
@@ -378,7 +425,7 @@ Added support for accumulable collections, and more:
   for the second and further runs.
 
 ## 2022-02-23 I. Hrivnacova (analysis-V11-00-02)
-- Added "getVector" commands (for visualization): 
+- Added "getVector" commands (for visualization):
     /analysis/hn|pn/getVector
 
 ## 2022-01-28 Ben Morgan (analysis-V11-00-01)

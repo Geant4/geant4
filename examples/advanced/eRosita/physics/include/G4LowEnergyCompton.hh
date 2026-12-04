@@ -41,12 +41,12 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDLOWENERGYCOMPTON_HH
-#define G4RDLOWENERGYCOMPTON_HH 1
+#define G4RDLOWENERGYCOMPTON_HH
 
-#include "globals.hh"
-#include "G4VDiscreteProcess.hh"
-#include "G4RDShellData.hh"
 #include "G4RDDopplerProfile.hh"
+#include "G4RDShellData.hh"
+#include "G4VDiscreteProcess.hh"
+#include "globals.hh"
 
 class G4Track;
 class G4Step;
@@ -56,54 +56,50 @@ class G4RDVEMDataSet;
 class G4RDVCrossSectionHandler;
 class G4RDVRangeTest;
 
-class G4LowEnergyCompton : public G4VDiscreteProcess {
+class G4LowEnergyCompton : public G4VDiscreteProcess
+{
+  public:
+    G4LowEnergyCompton(const G4String& processName = "LowEnCompton");
 
-public:
-  
-  G4LowEnergyCompton(const G4String& processName ="LowEnCompton");
-  
-  ~G4LowEnergyCompton();
+    ~G4LowEnergyCompton();
 
-  G4bool IsApplicable(const G4ParticleDefinition& definition);
-  
-  void BuildPhysicsTable(const G4ParticleDefinition& definition);
- 
-  G4VParticleChange* PostStepDoIt(const G4Track& track, const G4Step& step);
- 
-  // For testing purpose only
-  G4double DumpMeanFreePath(const G4Track& track, 
-			    G4double previousStepSize, 
-			    G4ForceCondition* condition) 
-  { return GetMeanFreePath(track, previousStepSize, condition); }
+    G4bool IsApplicable(const G4ParticleDefinition& definition);
 
-protected:
+    void BuildPhysicsTable(const G4ParticleDefinition& definition);
 
-  G4double GetMeanFreePath(const G4Track& track, 
-			   G4double previousStepSize, 
-			   G4ForceCondition* condition);
+    G4VParticleChange* PostStepDoIt(const G4Track& track, const G4Step& step);
 
-private: 
+    // For testing purpose only
+    G4double DumpMeanFreePath(const G4Track& track, G4double previousStepSize,
+                              G4ForceCondition* condition)
+    {
+      return GetMeanFreePath(track, previousStepSize, condition);
+    }
 
-  // Hide copy constructor and assignment operator as private 
-  G4LowEnergyCompton& operator=(const G4LowEnergyCompton& right);
-  G4LowEnergyCompton(const G4LowEnergyCompton& );
+  protected:
+    G4double GetMeanFreePath(const G4Track& track, G4double previousStepSize,
+                             G4ForceCondition* condition);
 
-  G4double lowEnergyLimit;  // low energy limit  applied to the process
-  G4double highEnergyLimit; // high energy limit applied to the process
+  private:
+    // Hide copy constructor and assignment operator as private
+    G4LowEnergyCompton& operator=(const G4LowEnergyCompton& right);
+    G4LowEnergyCompton(const G4LowEnergyCompton&);
 
-  G4RDVEMDataSet* meanFreePathTable;
-  G4RDVEMDataSet* scatterFunctionData;
+    G4double lowEnergyLimit;  // low energy limit  applied to the process
+    G4double highEnergyLimit;  // high energy limit applied to the process
 
-  G4RDVCrossSectionHandler* crossSectionHandler;
+    G4RDVEMDataSet* meanFreePathTable;
+    G4RDVEMDataSet* scatterFunctionData;
 
-  G4RDVRangeTest* rangeTest;
+    G4RDVCrossSectionHandler* crossSectionHandler;
 
-  const G4double intrinsicLowEnergyLimit; // intrinsic validity range
-  const G4double intrinsicHighEnergyLimit;
+    G4RDVRangeTest* rangeTest;
 
-  G4RDShellData shellData;
-  G4RDDopplerProfile profileData;
+    const G4double intrinsicLowEnergyLimit;  // intrinsic validity range
+    const G4double intrinsicHighEnergyLimit;
+
+    G4RDShellData shellData;
+    G4RDDopplerProfile profileData;
 };
 
 #endif
-

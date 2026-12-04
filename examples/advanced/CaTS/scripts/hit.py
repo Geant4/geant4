@@ -1,12 +1,12 @@
 #!/usr/bin/env python
-# Python program explaining  
-# load() function  
-  
-import numpy as geek 
-import matplotlib.pyplot as plt 
-  
-b = geek.load('hits.npy') 
-  
+# Python program explaining
+# load() function
+
+import numpy as geek
+import matplotlib.pyplot as plt
+
+b = geek.load('hits.npy')
+
 print("size of b is:",b.size)
 print("shape of b is:",b.shape)
 print("ndim of b is:",b.ndim)

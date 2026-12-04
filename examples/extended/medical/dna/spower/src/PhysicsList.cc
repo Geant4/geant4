@@ -40,12 +40,12 @@
 #include "PhysicsList.hh"
 
 #include "PhysicsListMessenger.hh"
-#include "G4EmParameters.hh"
 
 #include "G4EmDNAPhysics_option2.hh"
 #include "G4EmDNAPhysics_option4.hh"
 #include "G4EmDNAPhysics_option6.hh"
 #include "G4EmDNAPhysics_option8.hh"
+#include "G4EmParameters.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -56,8 +56,8 @@ PhysicsList::PhysicsList()
   SetVerboseLevel(1);
 
   // EM physics
-  fEmName = "dna_opt2";
-  fEmPhysicsList = new G4EmDNAPhysics_option2();
+  fEmName = "dna_opt6";
+  fEmPhysicsList = new G4EmDNAPhysics_option6();
   G4EmParameters::Instance()->SetDNAStationary(true);
 }
 
@@ -91,37 +91,43 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
 
   if (name == fEmName) return;
 
-  if (name == "dna_opt2") {
+  if (name == "dna_opt2")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option2();
   }
-  else if (name == "dna_opt4") {
+  else if (name == "dna_opt4")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option4();
   }
-  else if (name == "dna_opt6") {
+  else if (name == "dna_opt6")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option6();
   }
-  else if (name == "dna_opt8") {
+  else if (name == "dna_opt8")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option8();
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
            << " is not defined" << G4endl;
   }
 
-  // Activate stationary mode 
+  // Activate stationary mode
   G4EmParameters::Instance()->SetDNAStationary(true);
 }

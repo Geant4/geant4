@@ -30,8 +30,8 @@
 //
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef ActionInitialization_h
-#define ActionInitialization_h 1
+#ifndef ACTIONINITIALIZATION_H
+#define ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

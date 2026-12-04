@@ -81,20 +81,24 @@ void Dicom2PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   // In order to avoid dependence of PrimaryGeneratorAction
   // on DetectorConstruction class we get phantomContainer volume
   // from G4LogicalVolumeStore.
-  if (!fEnvelopeBox) {
+  if (!fEnvelopeBox)
+  {
     G4LogicalVolume* envLV = G4LogicalVolumeStore::GetInstance()->GetVolume("phantomContainer");
     if (envLV) fEnvelopeBox = dynamic_cast<G4Box*>(envLV->GetSolid());
   }
 
-  if (!fEnvelopeVol) {
+  if (!fEnvelopeVol)
+  {
     fEnvelopeVol = G4PhysicalVolumeStore::GetInstance()->GetVolume("phantomContainer");
   }
 
   // get the center of the phantom
-  if (fEnvelopeVol) {
+  if (fEnvelopeVol)
+  {
     fPosCenter = fEnvelopeVol->GetObjectTranslation();
   }
-  else {
+  else
+  {
     G4ExceptionDescription msg;
     msg << "Envelope physical volume not found.\n";
     msg << "The gun will be place at the center.";
@@ -103,12 +107,14 @@ void Dicom2PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   }
 
   // get the size of the phantom
-  if (fEnvelopeBox) {
+  if (fEnvelopeBox)
+  {
     fPosDelta =
       G4ThreeVector(2.0 * fEnvelopeBox->GetXHalfLength(), 2.0 * fEnvelopeBox->GetYHalfLength(),
                     2.0 * fEnvelopeBox->GetZHalfLength());
   }
-  else {
+  else
+  {
     G4ExceptionDescription msg;
     msg << "Envelope volume of box shape not found.\n";
     msg << "The gun will be place at the center.";

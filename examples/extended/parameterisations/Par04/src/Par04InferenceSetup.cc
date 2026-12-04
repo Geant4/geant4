@@ -134,28 +134,30 @@ void Par04InferenceSetup::GetEnergies(std::vector<G4double>& aEnergies, G4double
   {
     genVector.assign(fSizeLatentVector + fSizeConditionVector, 0);
 
-  // randomly sample from a gaussian distribution in the latent space
-  for (int i = 0; i < fSizeLatentVector; ++i) {
-    genVector[i] = CLHEP::RandGauss::shoot(0., 1.);
-  }
+    // randomly sample from a gaussian distribution in the latent space
+    for (int i = 0; i < fSizeLatentVector; ++i)
+    {
+      genVector[i] = CLHEP::RandGauss::shoot(0., 1.);
+    }
 
-  // Vector of condition
-  // this is application specific it depdens on what the model was condition on
-  // and it depends on how the condition values were encoded at the training
-  // time in this example the energy of each particle is normlaized to the
-  // highest energy in the considered range (1GeV-500GeV) the angle is also is
-  // normlaized to the highest angle in the considered range (0-90 in dergrees)
-  // the model in this example was trained on two detector geometries PBW04
-  // and SiW  a one hot encoding vector is used to represent the geometry with
-  // [0,1] for PBW04 and [1,0] for SiW
-  // 1. energy
-  genVector[fSizeLatentVector] = aInitialEnergy / fMaxEnergy;
-  // 2. angle
-  genVector[fSizeLatentVector + 1] = (aTheta / (CLHEP::deg)) / fMaxAngle;
-  // 3. geometry
-  genVector[fSizeLatentVector + 2] = 0;
-  genVector[fSizeLatentVector + 3] = 1;
-  } else if (fModelType == "CaloDiT-2")
+    // Vector of condition
+    // this is application specific it depdens on what the model was condition on
+    // and it depends on how the condition values were encoded at the training
+    // time in this example the energy of each particle is normlaized to the
+    // highest energy in the considered range (1GeV-500GeV) the angle is also is
+    // normlaized to the highest angle in the considered range (0-90 in dergrees)
+    // the model in this example was trained on two detector geometries PBW04
+    // and SiW  a one hot encoding vector is used to represent the geometry with
+    // [0,1] for PBW04 and [1,0] for SiW
+    // 1. energy
+    genVector[fSizeLatentVector] = aInitialEnergy / fMaxEnergy;
+    // 2. angle
+    genVector[fSizeLatentVector + 1] = (aTheta / (CLHEP::deg)) / fMaxAngle;
+    // 3. geometry
+    genVector[fSizeLatentVector + 2] = 0;
+    genVector[fSizeLatentVector + 3] = 1;
+  }
+  else if (fModelType == "CaloDiT-2")
   {
     // fSizeLatentVector & fSizeConditionVector are ignored for CaloDiT-2
     // Conditions (dim) are energy (1), phi (1), theta (1) and geo (5)
@@ -175,7 +177,7 @@ void Par04InferenceSetup::GetEnergies(std::vector<G4double>& aEnergies, G4double
     genVector[0] = aInitialEnergy / 1000;  // convert to GeV
     genVector[1] = aPhi;
     genVector[2] = aTheta;
-    genVector[3] = 1.0;  //Par04SiW
+    genVector[3] = 1.0;  // Par04SiW
   }
   // Run the inference
   fInferenceInterface->RunInference(genVector, aEnergies, size);
@@ -185,13 +187,16 @@ void Par04InferenceSetup::GetEnergies(std::vector<G4double>& aEnergies, G4double
   if (fModelType == "VAE")
   // For VAE, energies of cells were normalized to the energy of the particle
   {
-  for (int i = 0; i < size; ++i) {
-    aEnergies[i] = aEnergies[i] * aInitialEnergy;
+    for (int i = 0; i < size; ++i)
+    {
+      aEnergies[i] = aEnergies[i] * aInitialEnergy;
     }
-  } else if (fModelType == "CaloDiT-2")
+  }
+  else if (fModelType == "CaloDiT-2")
   // For CaloDiT-2, energies were scaled by a factor of 1000
   {
-    for (int i = 0; i < size; ++i){
+    for (int i = 0; i < size; ++i)
+    {
       aEnergies[i] = aEnergies[i] * 1000;
     }
   }
@@ -214,9 +219,12 @@ void Par04InferenceSetup::GetPositions(std::vector<G4ThreeVector>& aPositions, G
   G4RotationMatrix rotMatrixInv = CLHEP::inverseOf(rotMatrix);
 
   int cpt = 0;
-  for (G4int iCellR = 0; iCellR < fMeshNumber.x(); iCellR++) {
-    for (G4int iCellPhi = 0; iCellPhi < fMeshNumber.y(); iCellPhi++) {
-      for (G4int iCellZ = 0; iCellZ < fMeshNumber.z(); iCellZ++) {
+  for (G4int iCellR = 0; iCellR < fMeshNumber.x(); iCellR++)
+  {
+    for (G4int iCellPhi = 0; iCellPhi < fMeshNumber.y(); iCellPhi++)
+    {
+      for (G4int iCellZ = 0; iCellZ < fMeshNumber.z(); iCellZ++)
+      {
         aPositions[cpt] =
           pos0
           + rotMatrixInv

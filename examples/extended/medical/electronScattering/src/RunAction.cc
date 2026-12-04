@@ -74,7 +74,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
   CLHEP::HepRandom::showEngineStatus();
 
   // keep run conductions
-  if (fPrimary) {
+  if (fPrimary)
+  {
     G4ParticleDefinition* particle = fPrimary->GetParticleGun()->GetParticleDefinition();
     G4double energy = fPrimary->GetParticleGun()->GetParticleEnergy();
     fRun->SetPrimary(particle, energy);
@@ -83,7 +84,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
   // histograms
   //
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->OpenFile();
   }
 }
@@ -93,20 +95,23 @@ void RunAction::BeginOfRunAction(const G4Run*)
 void RunAction::EndOfRunAction(const G4Run*)
 {
   // compute and print statistic
-  if (isMaster) {
+  if (isMaster)
+  {
     fRun->EndOfRun();
   }
 
   // save histograms
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->Write();
     analysisManager->CloseFile();
   }
 
   // show Rndm status
-  if (isMaster) {
+  if (isMaster)
+  {
     CLHEP::HepRandom::showEngineStatus();
   }
 }

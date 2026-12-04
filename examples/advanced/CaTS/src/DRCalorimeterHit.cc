@@ -40,50 +40,45 @@
 /// \brief Implementation of the CaTS::DRCalorimeterHit class
 
 // Geant4 headers
-#include "G4VVisManager.hh"
 #include "G4Circle.hh"
 #include "G4Colour.hh"
+#include "G4VVisManager.hh"
 #include "G4VisAttributes.hh"
 // project headers
 #include "DRCalorimeterHit.hh"
-G4ThreadLocal G4Allocator<DRCalorimeterHit>* DRCalorimeterHitAllocator =
-  nullptr;
+G4ThreadLocal G4Allocator<DRCalorimeterHit>* DRCalorimeterHitAllocator = nullptr;
 
-DRCalorimeterHit::DRCalorimeterHit()
-  : G4VHit()
-{}
+DRCalorimeterHit::DRCalorimeterHit() : G4VHit() {}
 
-DRCalorimeterHit::DRCalorimeterHit(unsigned int i, G4double e, G4double em,
-                                   unsigned int nc, G4double t, G4ThreeVector p)
+DRCalorimeterHit::DRCalorimeterHit(unsigned int i, G4double e, G4double em, unsigned int nc,
+                                   G4double t, G4ThreeVector p)
   : G4VHit()
 {
-  fid       = i;
-  fEdep     = e;
-  fem_Edep  = em;
-  fNceren   = nc;
-  ftime     = t;
+  fid = i;
+  fEdep = e;
+  fem_Edep = em;
+  fNceren = nc;
+  ftime = t;
   fposition = p;
 }
 
-DRCalorimeterHit::DRCalorimeterHit(const DRCalorimeterHit& right)
-  : G4VHit()
+DRCalorimeterHit::DRCalorimeterHit(const DRCalorimeterHit& right) : G4VHit()
 {
-  this->fid       = right.fid;
-  this->fEdep     = right.fEdep;
-  this->fem_Edep  = right.fem_Edep;
-  this->fNceren   = right.fNceren;
-  this->ftime     = right.ftime;
+  this->fid = right.fid;
+  this->fEdep = right.fEdep;
+  this->fem_Edep = right.fem_Edep;
+  this->fNceren = right.fNceren;
+  this->ftime = right.ftime;
   this->fposition = right.fposition;
 }
 
-const DRCalorimeterHit& DRCalorimeterHit::operator=(
-  const DRCalorimeterHit& right)
+const DRCalorimeterHit& DRCalorimeterHit::operator=(const DRCalorimeterHit& right)
 {
-  this->fid       = right.fid;
-  this->fEdep     = right.fEdep;
-  this->fem_Edep  = right.fem_Edep;
-  this->fNceren   = right.fNceren;
-  this->ftime     = right.ftime;
+  this->fid = right.fid;
+  this->fEdep = right.fEdep;
+  this->fem_Edep = right.fem_Edep;
+  this->fNceren = right.fNceren;
+  this->ftime = right.ftime;
   this->fposition = right.fposition;
   return *this;
 }
@@ -96,7 +91,7 @@ G4bool DRCalorimeterHit::operator==(const DRCalorimeterHit& right) const
 void DRCalorimeterHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if(pVVisManager)
+  if (pVVisManager)
   {
     G4Circle circle(fposition);
     circle.SetScreenSize(2.);

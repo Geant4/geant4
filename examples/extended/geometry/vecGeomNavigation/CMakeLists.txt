@@ -1,11 +1,15 @@
 cmake_minimum_required(VERSION 3.16...3.27)
 project(exampleVecGeomNav)
 
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE RelWithDebInfo CACHE STRING "Build type" FORCE)
+endif()
+
 option(WITH_ROOT "WITH ROOT SUPPORT" OFF)
 option(BUILTIN_G4VECGEOMNAV "Build G4VecGeomNav from source (requires VecGeom)" ON)
 
 find_package(Geant4 REQUIRED gdml)
-find_package(VecGeom 1.2.4 REQUIRED)
+find_package(VecGeom REQUIRED)
 if(WITH_ROOT)
   find_package(ROOT REQUIRED)
   find_package(TGeo2VecGeom REQUIRED)
@@ -26,8 +30,6 @@ if(BUILTIN_G4VECGEOMNAV)
     GIT_TAG master
   )
 
-  FetchContent_GetProperties(g4vecgeomnav)
-
   # G4VecGeomNav builds a shared lib by default. As this links to Geant4 libs, if Geant4 is
   # static-only, then we should also build G4VecGeomNav statically because:
   # - Geant4 static libs are not guaranteed to be PIC
@@ -36,11 +38,7 @@ if(BUILTIN_G4VECGEOMNAV)
     set(BUILD_STATIC_LIBS ON)
   endif()
 
-  if(NOT g4vecgeomnav_POPULATED)
-    FetchContent_Populate(g4vecgeomnav)
-    message(STATUS "${g4vecgeomnav_SOURCE_DIR}, ${g4vecgeomnav_BINARY_DIR}")
-    add_subdirectory(${g4vecgeomnav_SOURCE_DIR} ${g4vecgeomnav_BINARY_DIR})
-  endif()
+  FetchContent_MakeAvailable(g4vecgeomnav)
 else()
   find_package(G4VecGeomNav REQUIRED)  ## 'Glue' code bridging Geant4-VecGeom navigation
 endif()

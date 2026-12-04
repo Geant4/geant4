@@ -26,8 +26,8 @@
 /// \file ExGflashMessenger.hh
 /// \brief Definition of the ExGflashMessenger class
 
-#ifndef ExGflashMessenger_h
-#define ExGflashMessenger_h 1
+#ifndef EXGFLASHMESSENGER_H
+#define EXGFLASHMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

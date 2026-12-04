@@ -79,7 +79,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
   if (worldLV) worldBox = dynamic_cast<G4Box*>(worldLV->GetSolid());
   if (worldBox)
     worldZHalfLength = worldBox->GetZHalfLength();
-  else {
+  else
+  {
     G4cerr << "World volume of box not found." << G4endl;
     G4cerr << "Perhaps you have changed geometry." << G4endl;
     G4cerr << "The gun will be place in the center." << G4endl;

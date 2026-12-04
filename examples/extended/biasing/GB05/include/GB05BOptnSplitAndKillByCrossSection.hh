@@ -26,8 +26,8 @@
 /// \file GB05BOptnSplitAndKillByCrossSection.hh
 /// \brief Definition of the GB05BOptnSplitAndKillByCrossSection class
 
-#ifndef GB05BOptnSplitAndKillByCrossSection_hh
-#define GB05BOptnSplitAndKillByCrossSection_hh 1
+#ifndef GB05BOPTNSPLITANDKILLBYCROSSSECTION_HH
+#define GB05BOPTNSPLITANDKILLBYCROSSSECTION_HH
 
 #include "G4ParticleChange.hh"
 #include "G4VBiasingOperation.hh"

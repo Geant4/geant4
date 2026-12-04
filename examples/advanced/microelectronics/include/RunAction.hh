@@ -26,11 +26,12 @@
 // -------------------------------------------------------------------
 // -------------------------------------------------------------------
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
+
 #include <iostream>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
@@ -40,47 +41,44 @@ class TrackingAction;
 
 class RunAction : public G4UserRunAction
 {
-public:
-  
-  RunAction();
-  ~RunAction();
+  public:
+    RunAction();
+    ~RunAction();
 
-  void BeginOfRunAction(const G4Run*);
-  void EndOfRunAction(const G4Run*);
+    void BeginOfRunAction(const G4Run*);
+    void EndOfRunAction(const G4Run*);
 
-private:
+  private:
+    /////////////////
+    // Histogramming
+    //
+    void CreateHistogram();
+    void WriteHistogram();
 
-  /////////////////
-  // Histogramming
-  //
-  void CreateHistogram();
-  void WriteHistogram();
+    /////////////////
+    // Worker
+    //
+    void BeginMaster(const G4Run*);
+    void EndMaster(const G4Run*);
 
-  /////////////////
-  // Worker
-  //
-  void BeginMaster(const G4Run*);
-  void EndMaster(const G4Run*);
+    /////////////////
+    // Worker
+    //
+    void InitializeWorker(const G4Run*);
+    void BeginWorker(const G4Run*);
+    void EndWorker(const G4Run*);
 
-  /////////////////
-  // Worker
-  //
-  void InitializeWorker(const G4Run*);
-  void BeginWorker(const G4Run*);
-  void EndWorker(const G4Run*);
+    /////////////////
+    // Print Info
+    //
+    void PrintRunInfo(const G4Run* run);
 
-  /////////////////
-  // Print Info
-  //
-  void PrintRunInfo(const G4Run* run);
-
-  /////////////////
-  // Attributes
-  //
-  TrackingAction* fpTrackingAction;
-  G4String fFileName; 
-  bool fInitialized;
-  bool fDebug;
-  
+    /////////////////
+    // Attributes
+    //
+    TrackingAction* fpTrackingAction;
+    G4String fFileName;
+    bool fInitialized;
+    bool fDebug;
 };
 #endif

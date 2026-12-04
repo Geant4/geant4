@@ -26,11 +26,12 @@
 /// \file SteppingAction.hh
 /// \brief Definition of the SteppingAction class
 
-#ifndef B1SteppingAction_h
-#define B1SteppingAction_h 1
+#ifndef B1STEPPINGACTION_H
+#define B1STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"
+
 #include <CLHEP/Units/SystemOfUnits.h>
 #include <iostream>
 #include <vector>
@@ -53,9 +54,9 @@ class SteppingAction : public G4UserSteppingAction
     void UserSteppingAction(const G4Step*) override;
 
   private:
-    //remember the event id of a primary passed through the crystal
+    // remember the event id of a primary passed through the crystal
     G4int eventID_in = -1;
-    //remember the incoming angles of a primary passed through the crystal
+    // remember the incoming angles of a primary passed through the crystal
     G4double angle_x_in = 0.;
     G4double angle_y_in = 0.;
 };

@@ -28,13 +28,13 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
+
+#include "vector"
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
-
-#include "vector"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -45,27 +45,27 @@ class RunActionMessenger;
 
 class RunAction : public G4UserRunAction
 {
-public:
-  RunAction(G4bool isP);
-  ~RunAction() override;
+  public:
+    RunAction(G4bool isP);
+    ~RunAction() override;
 
-  G4Run* GenerateRun() override;
-  void BeginOfRunAction(const G4Run*) override;
-  void EndOfRunAction(const G4Run*) override;
-  void SetScanParameters(G4int, G4int, G4int);
-  void SetInterruptionFlag(G4bool);
-  void SetResumeProjectionIndex(G4int proj);
+    G4Run* GenerateRun() override;
+    void BeginOfRunAction(const G4Run*) override;
+    void EndOfRunAction(const G4Run*) override;
+    void SetScanParameters(G4int, G4int, G4int);
+    void SetInterruptionFlag(G4bool);
+    void SetResumeProjectionIndex(G4int proj);
 
-private:
-  Run* fRun;
-  G4bool isPIXE;
-  G4int fNbProjections;
-  G4int fNbSlices;
-  G4int fNbPixels;
-  G4bool fInterFlag;
-  G4int fInterruptedProjectionIndex;
+  private:
+    Run* fRun;
+    G4bool isPIXE;
+    G4int fNbProjections;
+    G4int fNbSlices;
+    G4int fNbPixels;
+    G4bool fInterFlag;
+    G4int fInterruptedProjectionIndex;
 
-  RunActionMessenger* fRunMessenger;
+    RunActionMessenger* fRunMessenger;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

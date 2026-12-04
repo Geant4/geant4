@@ -45,8 +45,8 @@
 //          J. Ramos-Mendez and B. Faddegon (UCSF, US)
 //
 
-#ifndef DNADAMAGE2_StackingAction_h
-#define DNADAMAGE2_StackingAction_h 1
+#ifndef DNADAMAGE2_STACKINGACTION_H
+#define DNADAMAGE2_STACKINGACTION_H
 
 #include "G4UserStackingAction.hh"
 

@@ -71,9 +71,12 @@ G4ParticleHPIsoProbabilityTable_CALENDF::G4ParticleHPIsoProbabilityTable_CALENDF
 ///--------------------------------------------------------------------------------------
 G4ParticleHPIsoProbabilityTable_CALENDF::~G4ParticleHPIsoProbabilityTable_CALENDF()
 {
-  for (auto it = theInelasticData->cbegin(); it != theInelasticData->cend(); ++it)
+  if (theInelasticData != nullptr)
   {
-    delete *it;
+    for (auto* data : *theInelasticData)
+    {
+      delete data;
+    }
   }
   delete theInelasticData;
 }

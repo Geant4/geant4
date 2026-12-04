@@ -30,6 +30,7 @@
 #include "G4Tokenizer.hh"
 #include "G4UIcommand.hh"
 #include "G4UIdirectory.hh"
+#include "G4UImanager.hh"
 #include "G4UIparameter.hh"
 
 #include <vector>
@@ -513,7 +514,9 @@ void G4THnMessenger<DIM, HT>::SetNewValue(G4UIcommand* command, G4String newValu
     const auto& name = parameters[counter++];
     const auto& title = parameters[counter++];
     GetData(counter, parameters, bins, info);
-    fManager->Create(name, title, bins, info);
+    auto hid = fManager->Create(name, title, bins, info);
+    G4String aliasStr = name + " " + ItoS(hid);
+    G4UImanager::GetUIpointer()->SetAlias(aliasStr);
     return;
   }
 

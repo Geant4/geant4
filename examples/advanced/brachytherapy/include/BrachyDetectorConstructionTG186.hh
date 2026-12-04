@@ -35,11 +35,11 @@
 // Author: Dean Cutajar, University of Wollongong
 // deanc@uow.edu.au
 
-#ifndef BrachyDetectorConstructionIr_H
-#define BrachyDetectorConstructionIr_H 1
+#ifndef BRACHYDETECTORCONSTRUCTIONIR_H
+#define BRACHYDETECTORCONSTRUCTIONIR_H
 
-#include "globals.hh"
 #include "G4VUserDetectorConstruction.hh"
+#include "globals.hh"
 
 class G4LogicalVolume;
 class G4Tubs;
@@ -50,40 +50,32 @@ class G4VisAttributes;
 
 class BrachyDetectorConstructionTG186
 {
-public:
-  explicit BrachyDetectorConstructionTG186();
-  ~BrachyDetectorConstructionTG186()=default;
+  public:
+    explicit BrachyDetectorConstructionTG186();
+    ~BrachyDetectorConstructionTG186() = default;
 
-  void  ConstructTG186(G4VPhysicalVolume*);
-  // Model the TG186 reference source
+    void ConstructTG186(G4VPhysicalVolume*);
+    // Model the TG186 reference source
 
-  void  CleanTG186(); 
-  // Clean the TG186 reference source 
+    void CleanTG186();
+    // Clean the TG186 reference source
 
-private:   
-  G4Tubs* fTG186capsule ;
-  G4LogicalVolume*  fTG186capsuleLog;    
-  G4VPhysicalVolume* fTG186capsulePhys;
-  G4Sphere* fTG186capsuleTip;
-  G4LogicalVolume* fTG186capsuleTipLog;
-  G4VPhysicalVolume* fTG186capsuleTipPhys;
-  G4Tubs* fTG186iridiumCore;
-  G4LogicalVolume* fTG186iridiumCoreLog;
-  G4VPhysicalVolume* fTG186iridiumCorePhys;
-  G4Tubs* fTG186cable;
-  G4LogicalVolume* fTG186cableLog;
-  G4VPhysicalVolume* fTG186cablePhys;
-  G4VisAttributes* fTG186simpleCapsuleVisAtt;
-  G4VisAttributes* fTG186simpleCapsuleTipVisAtt;
-  G4VisAttributes* fTG186simpleIridiumVisAtt;
-  G4VisAttributes* fTG186simpleCableVisAtt;
+  private:
+    G4Tubs* fTG186capsule;
+    G4LogicalVolume* fTG186capsuleLog;
+    G4VPhysicalVolume* fTG186capsulePhys;
+    G4Sphere* fTG186capsuleTip;
+    G4LogicalVolume* fTG186capsuleTipLog;
+    G4VPhysicalVolume* fTG186capsuleTipPhys;
+    G4Tubs* fTG186iridiumCore;
+    G4LogicalVolume* fTG186iridiumCoreLog;
+    G4VPhysicalVolume* fTG186iridiumCorePhys;
+    G4Tubs* fTG186cable;
+    G4LogicalVolume* fTG186cableLog;
+    G4VPhysicalVolume* fTG186cablePhys;
+    G4VisAttributes* fTG186simpleCapsuleVisAtt;
+    G4VisAttributes* fTG186simpleCapsuleTipVisAtt;
+    G4VisAttributes* fTG186simpleIridiumVisAtt;
+    G4VisAttributes* fTG186simpleCableVisAtt;
 };
 #endif
-
-
-
-
-
-
-
-

@@ -14,5 +14,5 @@
    "E_PbWO4"	7	232.0	0.5	10.25	11.90	10.25	11.90	115.0
 #. Support
 #. Material	dX	dY	dZ	dist
-   "Copper"	170.0	5.5	37.0	20.0	
+   "Copper"	170.0	5.5	37.0	20.0
 *ENDDO

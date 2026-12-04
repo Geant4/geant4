@@ -26,8 +26,8 @@
 /// \file RE01TrackInformation.hh
 /// \brief Definition of the RE01TrackInformation class
 
-#ifndef RE01TrackInformation_h
-#define RE01TrackInformation_h 1
+#ifndef RE01TRACKINFORMATION_H
+#define RE01TRACKINFORMATION_H
 
 #include "G4Allocator.hh"
 #include "G4ParticleDefinition.hh"

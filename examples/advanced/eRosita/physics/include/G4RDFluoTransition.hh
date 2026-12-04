@@ -29,7 +29,7 @@
 //
 // History:
 // -----------
-//  16 Sept 2001 Modofied according to a design iteration in the 
+//  16 Sept 2001 Modofied according to a design iteration in the
 //              LowEnergy category
 //
 // -------------------------------------------------------------------
@@ -40,58 +40,53 @@
 
 // -------------------------------------------------------------------
 
+#ifndef G4RDFLUOTRANSITION_H
+#  define G4RDFLUOTRANSITION_H 1
 
-#ifndef G4RDFluoTransition_h 
-#define G4RDFluoTransition_h 1
+#  include "G4DataVector.hh"
+#  include "globals.hh"
 
-#include "G4DataVector.hh"
-#include "globals.hh"
-#include <vector>
+#  include <vector>
 
-class G4RDFluoTransition {
+class G4RDFluoTransition
+{
+  public:
+    G4RDFluoTransition(G4int, const std::vector<G4int>&, const G4DataVector&, const G4DataVector&);
 
-public:
+    ~G4RDFluoTransition();
 
-  G4RDFluoTransition(G4int,const std::vector<G4int>&,const G4DataVector&,
-		     const G4DataVector&);
+    // All the data stored and provided by this class are relative to a
+    // given vacancy, whose identity is provided by the FinalShellId() method,
+    // in an atom of a given material
 
-  ~G4RDFluoTransition();
-  
-  // All the data stored and provided by this class are relative to a
-  // given vacancy, whose identity is provided by the FinalShellId() method,
-  // in an atom of a given material
+    // Returns the identities of the originating shells for the transitions
+    const std::vector<G4int>& OriginatingShellIds() const;
 
-  // Returns the identities of the originating shells for the transitions 
-  const std::vector<G4int>& OriginatingShellIds() const;
-  
-  // Return the energies of the transitions
-  const G4DataVector& TransitionEnergies() const;
+    // Return the energies of the transitions
+    const G4DataVector& TransitionEnergies() const;
 
-  // Return the probabilities of the transitions
-  const G4DataVector& TransitionProbabilities() const;
-  
-  // Return the identity if the vacancy
-  G4int FinalShellId() const;
+    // Return the probabilities of the transitions
+    const G4DataVector& TransitionProbabilities() const;
 
-  // Given the index of the originating shells returns its identity
-  G4int OriginatingShellId(G4int index) const;
+    // Return the identity if the vacancy
+    G4int FinalShellId() const;
 
-  // Given the index of the originating shells returns the energy
-  // of the transition starting from it
-  G4double TransitionEnergy(G4int index) const;
+    // Given the index of the originating shells returns its identity
+    G4int OriginatingShellId(G4int index) const;
 
-  // Given the index of the originating shells returns the probability
-  // of the transition starting from it
-  G4double TransitionProbability(G4int index) const;
+    // Given the index of the originating shells returns the energy
+    // of the transition starting from it
+    G4double TransitionEnergy(G4int index) const;
 
-private:
+    // Given the index of the originating shells returns the probability
+    // of the transition starting from it
+    G4double TransitionProbability(G4int index) const;
 
-  G4int finalShellId;
-  std::vector<G4int> originatingShellIds;
-  G4DataVector transitionEnergies;
-  G4DataVector transitionProbabilities;
-  
+  private:
+    G4int finalShellId;
+    std::vector<G4int> originatingShellIds;
+    G4DataVector transitionEnergies;
+    G4DataVector transitionProbabilities;
 };
 
 #endif
-

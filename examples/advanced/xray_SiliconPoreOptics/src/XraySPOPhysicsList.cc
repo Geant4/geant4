@@ -31,39 +31,37 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "XraySPOPhysicsList.hh"
+
 #include "XraySPOPhysicsListMessenger.hh"
 
-#include "G4EmStandardPhysics_SpacePhysics.hh"
+#include "G4EmLivermorePhysics.hh"
+#include "G4EmLowEPPhysics.hh"
+#include "G4EmPenelopePhysics.hh"
 #include "G4EmStandardPhysics.hh"
+#include "G4EmStandardPhysicsGS.hh"
+#include "G4EmStandardPhysicsSS.hh"
+#include "G4EmStandardPhysicsWVI.hh"
+#include "G4EmStandardPhysics_SpacePhysics.hh"
 #include "G4EmStandardPhysics_option1.hh"
 #include "G4EmStandardPhysics_option2.hh"
 #include "G4EmStandardPhysics_option3.hh"
 #include "G4EmStandardPhysics_option4.hh"
-#include "G4EmStandardPhysicsSS.hh"
-#include "G4EmStandardPhysicsGS.hh"
-#include "G4EmStandardPhysicsWVI.hh"
-#include "G4EmLivermorePhysics.hh"
-#include "G4EmPenelopePhysics.hh"
-#include "G4EmLowEPPhysics.hh"
-
 #include "G4LossTableManager.hh"
-#include "G4UnitsTable.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4UnitsTable.hh"
 
 // particles
+#include "G4BaryonConstructor.hh"
 #include "G4BosonConstructor.hh"
+#include "G4Decay.hh"
+#include "G4GenericIon.hh"
+#include "G4IonConstructor.hh"
 #include "G4LeptonConstructor.hh"
 #include "G4MesonConstructor.hh"
-#include "G4BosonConstructor.hh"
-#include "G4BaryonConstructor.hh"
-#include "G4IonConstructor.hh"
-#include "G4ShortLivedConstructor.hh"
-#include "G4Decay.hh"
 #include "G4PhysicsListHelper.hh"
 #include "G4RadioactiveDecay.hh"
-#include "G4GenericIon.hh"
+#include "G4ShortLivedConstructor.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -77,14 +75,14 @@ XraySPOPhysicsList::XraySPOPhysicsList()
   fEmPhysicsList = new G4EmStandardPhysics();
 
   G4LossTableManager::Instance();
-  SetDefaultCutValue(1.*mm);
+  SetDefaultCutValue(1. * mm);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void XraySPOPhysicsList::ConstructParticle()
 {
-  G4BosonConstructor  pBosonConstructor;
+  G4BosonConstructor pBosonConstructor;
   pBosonConstructor.ConstructParticle();
 
   G4LeptonConstructor pLeptonConstructor;
@@ -128,7 +126,7 @@ void XraySPOPhysicsList::ConstructProcess()
 
 void XraySPOPhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel>0)
+  if (verboseLevel > 0)
   {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
@@ -212,8 +210,7 @@ void XraySPOPhysicsList::AddPhysicsList(const G4String& name)
   else
   {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
-           << " is not defined"
-           << G4endl;
+           << " is not defined" << G4endl;
   }
 }
 
@@ -225,9 +222,9 @@ void XraySPOPhysicsList::AddDecay()
   G4Decay* decay = new G4Decay();
   G4PhysicsListHelper* ph = G4PhysicsListHelper::GetPhysicsListHelper();
 
-  auto particleIterator=GetParticleIterator();
+  auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while( (*particleIterator)() )
+  while ((*particleIterator)())
   {
     G4ParticleDefinition* particle = particleIterator->value();
     if (decay->IsApplicable(*particle) && !particle->IsShortLived())
@@ -243,11 +240,10 @@ void XraySPOPhysicsList::AddRadioactiveDecay()
 {
   G4RadioactiveDecay* radioactiveDecay = new G4RadioactiveDecay();
 
-  radioactiveDecay->SetARM(true);                //Atomic Rearangement
+  radioactiveDecay->SetARM(true);  // Atomic Rearangement
 
   G4PhysicsListHelper* ph = G4PhysicsListHelper::GetPhysicsListHelper();
   ph->RegisterProcess(radioactiveDecay, G4GenericIon::GenericIon());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-

@@ -51,13 +51,8 @@
 #      define G4ThreadLocalStatic static thread_local
 #      define G4ThreadLocal thread_local
 #    elif ((defined(__linux__) || defined(__MACH__)) && defined(__INTEL_COMPILER))
-#      if __INTEL_COMPILER >= 1500
-#        define G4ThreadLocalStatic static thread_local
-#        define G4ThreadLocal thread_local
-#      else
-#        define G4ThreadLocalStatic static __thread
-#        define G4ThreadLocal __thread
-#      endif
+#      define G4ThreadLocalStatic static thread_local
+#      define G4ThreadLocal thread_local
 #    elif defined(_AIX)
 #      define G4ThreadLocalStatic static thread_local
 #      define G4ThreadLocal thread_local

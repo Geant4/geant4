@@ -94,7 +94,8 @@ void RunAction::EndOfRunAction(const G4Run*)
 
   // save histograms
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->Write();
     analysisManager->CloseFile();
     analysisManager->Clear();
@@ -106,7 +107,8 @@ void RunAction::EndOfRunAction(const G4Run*)
 void RunAction::SetBinSize(G4double size)
 {
   fBinLength = size;
-  if (fBinLength > fDetector->GetMaxStepSize()) {
+  if (fBinLength > fDetector->GetMaxStepSize())
+  {
     fBinLength = fDetector->GetMaxStepSize();
   }
 }

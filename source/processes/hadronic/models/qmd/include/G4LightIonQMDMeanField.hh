@@ -34,10 +34,6 @@
 //      Creation date: 29 March 2007
 // -----------------------------------------------------------------------------
 // 081120 Add Update
-//
-// 230307 Skyrme-QMD parameters added by Y-H. Sato and A. Haga
-// 230307 "CalDensityProfile" and "CalChargeDensityProfile" functions added by Y-H. Sato and A. Haga
-// 230307 "GetSingleEnergy" and "GetTotalEnergy" functions added by Y-H. Sato and A. Haga
 
 #ifndef G4LIGHTIONQMDMEANFIELD_HH
 #define G4LIGHTIONQMDMEANFIELD_HH
@@ -52,9 +48,11 @@ class G4LightIonQMDMeanField
     G4LightIonQMDMeanField();
     ~G4LightIonQMDMeanField() = default;
 
+    void RefreshParameters();  // Initialize coefficients from current parameters.
+
     void SetSystem(G4QMDSystem* aSystem);
     void SetNucleus(G4LightIonQMDNucleus* aSystem);
-    inline G4QMDSystem* GetSystem() { return system; }
+    G4QMDSystem* GetSystem() { return system; }
 
     void Cal2BodyQuantities();
     void Cal2BodyQuantities(G4int);
@@ -66,51 +64,72 @@ class G4LightIonQMDMeanField
     G4double GetTotalPotential();
     G4double GetPotential(G4int);
 
+    G4double GetSelfPotential(G4int);  // RMF
+    G4double GetScalarPotential(G4int);  // RMF
+    G4LorentzVector GetVectorPotential(G4int);  // RMF
+    G4double GetCoulombPotential(G4int);  // RMF
+    G4double GetRhoMesonPotential(G4int);  // RMF
+
     void DoPropagation(G4double);
 
     std::vector<G4LightIonQMDNucleus*> DoClusterJudgment();
 
-    inline G4double GetRR2(G4int i, G4int j) { return rr2[i][j]; }
-    inline G4double GetRHA(G4int i, G4int j) { return rha[i][j]; }
-    inline G4double GetRHE(G4int i, G4int j) { return rhe[i][j]; }
-    inline G4ThreeVector GetFFr(G4int i) { return ffr[i]; }
-    inline G4ThreeVector GetFFp(G4int i) { return ffp[i]; }
+    G4double GetRR2(G4int i, G4int j) { return rr2[i][j]; }
+
+    G4double GetRHA(G4int i, G4int j) { return rha[i][j]; }
+    G4double GetRHE(G4int i, G4int j) { return rhe[i][j]; }
+    G4ThreeVector GetFFr(G4int i) { return ffr[i]; }
+    G4ThreeVector GetFFp(G4int i) { return ffp[i]; }
 
     std::vector<G4double> GetLocalDensity();
     std::vector<G4double> GetDepthOfPotential();
 
     void Update();
+    G4double CalDensityProfile();  // added by A.H.
+    G4double CalChargeDensityProfile();  // added by A.H.
 
-    G4double GetTotalEnergy();  // added by Y-H.S and A.H.
-    G4double GetSingleEnergy(G4int);  // added by Y-H.S and A.H.
+    G4double GetTotalEnergy();
+    G4double GetSingleEnergy(G4int);
 
   private:
 
     G4double calPauliBlockingFactor(G4int);
 
-  private:
-
     G4QMDSystem* system;
 
-    G4double rclds{3.99};  // distance for cluster judgement
+    G4double ep_s, ep_v, ep_r, ep;  // RMF
+    G4double rclds;
 
     G4double hbc, rho0;
-    G4double epsx{-20.0};  // gauss term
-    G4double epscl{0.0001};  // coulomb term
+    G4double epsx, epscl;
 
     G4double cpc;
+    G4double cdp;
 
     // G4int icoul, irelcr;
-    G4int irelcr{1};
+    G4int irelcr;
     G4double gamm, c0, c3, cs, cl, wl;
     G4double g0, g0iso, gtau0, eta, kappas;  // Skyrme-QMD
     // G4double c0w, c3w, clw, c0sw;
-    G4double c0w, clw, c0sw;
+    G4double c0w, clw, c0sw, c0w2;
 
     G4double c0g, c3g, csg, pag;
     G4double cg0, cgtau0, pag_tau;  // Skyrme-QMD
 
+    // as a sensitive parameter
+    // yoshi isoR ver 20230105
+    // G4double cluster_radius;
+    G4double cluster_radius_pn;
+    G4double cluster_radius_pp;
+    G4double cluster_radius_nn;
+
     G4double cpw, cph;
+
+    // RMF model
+    G4double cutoff_s, g_sigma, g_sigma2, g_sigma3, g_sigma_bar, m_sigma, cutoff_v, g_omega,
+      g_omega_bar, m_omega, cutoff_r, g_rho, g_rho_bar, m_rho;
+
+    G4bool RMF;
 
     // 2 Body Quantities
     std::vector<std::vector<G4double>> rr2;
@@ -119,6 +138,7 @@ class G4LightIonQMDMeanField
 
     // Gauss
     std::vector<std::vector<G4double>> rha;
+    std::vector<std::vector<G4double>> rha2;
 
     // Coulomb
     std::vector<std::vector<G4double>> rhe;
@@ -128,6 +148,11 @@ class G4LightIonQMDMeanField
     std::vector<G4ThreeVector> ffp;
     std::vector<G4double> rh3d;
     std::vector<G4double> rh3d_tau;  // Skyrme-QMD
+
+    std::vector<G4double> sigma;  // RMF-QMD
+    std::vector<G4double> scalar_potential;  // RMF-QMD
+    std::vector<G4LorentzVector> vector_potential;  // RMF-QMD
+    std::vector<G4double> coulomb_potential;  // RMF-QMD
 };
 
 #endif

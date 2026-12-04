@@ -34,7 +34,7 @@
 
 #include "G4Ellipsoid.hh"
 
-#if !(defined(G4GEOM_USE_UELLIPSOID) && defined(G4GEOM_USE_SYS_USOLIDS))
+#if !defined(G4GEOM_USE_UELLIPSOID)
 
 #  include "G4AffineTransform.hh"
 #  include "G4AutoLock.hh"
@@ -49,7 +49,6 @@
 
 namespace
 {
-G4Mutex polyhedronMutex = G4MUTEX_INITIALIZER;
 G4Mutex lateralareaMutex = G4MUTEX_INITIALIZER;
 G4Mutex ellipseMutex = G4MUTEX_INITIALIZER;
 }  // namespace
@@ -391,6 +390,7 @@ G4double G4Ellipsoid::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& 
   G4double offset = 0.;
   G4ThreeVector pcur = p;
 
+  // Evaluate the comparisons together to avoid short-circuit branches.
   // Check if point is flying away, relative to bounding box
   //
   G4double safex = std::abs(p.x()) - fXmax;
@@ -398,19 +398,13 @@ G4double G4Ellipsoid::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& 
   G4double safet = p.z() - fZTopCut;
   G4double safeb = fZBottomCut - p.z();
 
-  if (safex >= -halfTolerance && p.x() * v.x() >= 0.)
+  if (G4int((safet >= -halfTolerance) & (v.z() >= 0.))
+      | ((safeb >= -halfTolerance) & (v.z() <= 0.)))
   {
     return kInfinity;
   }
-  if (safey >= -halfTolerance && p.y() * v.y() >= 0.)
-  {
-    return kInfinity;
-  }
-  if (safet >= -halfTolerance && v.z() >= 0.)
-  {
-    return kInfinity;
-  }
-  if (safeb >= -halfTolerance && v.z() <= 0.)
+  if (G4int((safex >= -halfTolerance) & (p.x() * v.x() >= 0.))
+      | ((safey >= -halfTolerance) & (p.y() * v.y() >= 0.)))
   {
     return kInfinity;
   }
@@ -440,15 +434,11 @@ G4double G4Ellipsoid::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& 
   G4double dzcut = fZDimCut;
   G4double pzcut = pz - fZMidCut;
   G4double distZ = std::abs(pzcut) - dzcut;
-  if (distZ >= -halfTolerance && pzcut * vz >= 0.)
-  {
-    return kInfinity;
-  }
-
   G4double rr = px * px + py * py + pz * pz;
   G4double pv = px * vx + py * vy + pz * vz;
   G4double distR = fQ1 * rr - fQ2;
-  if (distR >= -halfTolerance && pv >= 0.)
+  if (G4int((distZ >= -halfTolerance) & (pzcut * vz >= 0.))
+      | ((distR >= -halfTolerance) & (pv >= 0.)))
   {
     return kInfinity;
   }
@@ -953,17 +943,16 @@ G4Polyhedron* G4Ellipsoid::CreatePolyhedron() const
 
 G4Polyhedron* G4Ellipsoid::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if (fpPolyhedron == nullptr || fRebuildPolyhedron
       || fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
            != fpPolyhedron->GetNumberOfRotationSteps())
   {
-    G4AutoLock l(&polyhedronMutex);
     delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
-    l.unlock();
   }
   return fpPolyhedron;
 }
 
-#endif  // !defined(G4GEOM_USE_UELLIPSOID) || !defined(G4GEOM_USE_SYS_USOLIDS)
+#endif  // !defined(G4GEOM_USE_UELLIPSOID)

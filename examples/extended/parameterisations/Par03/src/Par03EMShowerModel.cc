@@ -71,7 +71,8 @@ G4bool Par03EMShowerModel::IsApplicable(const G4ParticleDefinition& aParticleTyp
 G4bool Par03EMShowerModel::ModelTrigger(const G4FastTrack& aFastTrack)
 {
   // Check energy
-  if (aFastTrack.GetPrimaryTrack()->GetKineticEnergy() < 1 * GeV) {
+  if (aFastTrack.GetPrimaryTrack()->GetKineticEnergy() < 1 * GeV)
+  {
     return false;
   }
   // Check length of detector
@@ -85,7 +86,8 @@ G4bool Par03EMShowerModel::ModelTrigger(const G4FastTrack& aFastTrack)
     aFastTrack.GetEnvelopeSolid()->DistanceToOut(particlePosition, particleDirection);
   G4double detectorDepthInX0 = detectorDepthInMM / X0;
   // check if detector depth is sufficient to create showers
-  if (detectorDepthInX0 < fLongMaxDepth) {
+  if (detectorDepthInX0 < fLongMaxDepth)
+  {
     return false;
   }
   return true;
@@ -119,20 +121,24 @@ void Par03EMShowerModel::DoIt(const G4FastTrack& aFastTrack, G4FastStep& aFastSt
   // Estimate shower maximum and alpha parameter of Gamma distribution
   // that describes the longitudinal profile (PDG Eq. (33.35))
   // unless alpha is specified by UI command
-  if (fAlpha < 0) {
+  if (fAlpha < 0)
+  {
     // from PDG Eq. (33.36)
     G4double particleTmax = std::log(particleY);
-    if (aFastTrack.GetPrimaryTrack()->GetParticleDefinition() == G4Gamma::GammaDefinition()) {
+    if (aFastTrack.GetPrimaryTrack()->GetParticleDefinition() == G4Gamma::GammaDefinition())
+    {
       particleTmax += 0.5;
     }
-    else {
+    else
+    {
       particleTmax -= 0.5;
     }
     fAlpha = particleTmax * fBeta + 1;
   }
   // Unless sigma of Gaussian distribution describing the transverse profile
   // is specified by UI command, use value calculated from Moliere Radius
-  if (fSigma < 0) {
+  if (fSigma < 0)
+  {
     // 90% of shower is contained within 1 * R_M
     // 1.645 * std dev of Gaussian contains 90%
     fSigma = materialRM / 1.645;
@@ -156,10 +162,12 @@ void Par03EMShowerModel::DoIt(const G4FastTrack& aFastTrack, G4FastStep& aFastSt
   G4ThreeVector position;
   G4double gammaMax = Gamma((fAlpha - 1) / fBeta, fAlpha, fBeta);
   G4int generatedHits = 0;
-  while (generatedHits < fNbOfHits) {
+  while (generatedHits < fNbOfHits)
+  {
     G4double random1 = G4UniformRand() * fLongMaxDepth;
     G4double random2 = G4UniformRand() * gammaMax;
-    if (Gamma(random1, fAlpha, fBeta) >= random2) {
+    if (Gamma(random1, fAlpha, fBeta) >= random2)
+    {
       // Generate corresponding rho (phi) from Gaussian (flat) distribution
       G4double phiPosition = G4UniformRand() * 2 * CLHEP::pi;
       G4double rhoPosition = G4RandGauss::shoot(0, fSigma);

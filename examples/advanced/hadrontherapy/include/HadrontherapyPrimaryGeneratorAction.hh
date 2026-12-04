@@ -26,41 +26,38 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyPrimaryGeneratorAction_h
-#define HadrontherapyPrimaryGeneratorAction_h 1
+#ifndef HADRONTHERAPYPRIMARYGENERATORACTION_H
+#define HADRONTHERAPYPRIMARYGENERATORACTION_H
 
+#include "G4ParticleGun.hh"
+#include "G4RunManager.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
-#include "G4RunManager.hh"
-#include "G4ParticleGun.hh"
 
 class G4GeneralParticleSource;
 class HadrontherapyPrimaryGeneratorMessenger;
 
 class HadrontherapyPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-public:
-  HadrontherapyPrimaryGeneratorAction();
-  ~HadrontherapyPrimaryGeneratorAction();
-    
-public:
-  // Methods to change the parameters of primary particle generation
-  // interactively
-  void GeneratePrimaries(G4Event*);
-  inline void setNewSource(G4bool Varbool){fNewSource= Varbool;}; 
-  inline void setCalculatedPhaseSpaceFileIN(G4String val){calculatedPhaseSpaceFileIN=val;}
-    
-private:
-  //    void SetDefaultPrimaryParticle();
-  G4bool fNewSource;
-  G4String calculatedPhaseSpaceFileIN;
-  void setGunCalculatedPhaseSpace();
-  
-  HadrontherapyPrimaryGeneratorMessenger *PrimaryGeneratorMessenger;
-  G4GeneralParticleSource* particleGun;
-    
+  public:
+    HadrontherapyPrimaryGeneratorAction();
+    ~HadrontherapyPrimaryGeneratorAction();
+
+  public:
+    // Methods to change the parameters of primary particle generation
+    // interactively
+    void GeneratePrimaries(G4Event*);
+    inline void setNewSource(G4bool Varbool) { fNewSource = Varbool; };
+    inline void setCalculatedPhaseSpaceFileIN(G4String val) { calculatedPhaseSpaceFileIN = val; }
+
+  private:
+    //    void SetDefaultPrimaryParticle();
+    G4bool fNewSource;
+    G4String calculatedPhaseSpaceFileIN;
+    void setGunCalculatedPhaseSpace();
+
+    HadrontherapyPrimaryGeneratorMessenger* PrimaryGeneratorMessenger;
+    G4GeneralParticleSource* particleGun;
 };
 
 #endif
-
-

@@ -97,23 +97,27 @@ ScoreSpecies::~ScoreSpecies()
 
 void ScoreSpecies::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fAddTimeToRecordcmd) {
+  if (command == fAddTimeToRecordcmd)
+  {
     G4double cmdTime = fAddTimeToRecordcmd->GetNewDoubleValue(newValue);
     AddTimeToRecord(cmdTime);
   }
-  if (command == fTimeBincmd) {
+  if (command == fTimeBincmd)
+  {
     ClearTimeToRecord();
     G4int cmdBins = fTimeBincmd->GetNewIntValue(newValue);
     G4double timeMin = 1 * ps;
     G4double timeMax = G4Scheduler::Instance()->GetEndTime() - 1 * ps;
     G4double timeLogMin = std::log10(timeMin);
     G4double timeLogMax = std::log10(timeMax);
-    for (G4int i = 0; i < cmdBins; i++) {
+    for (G4int i = 0; i < cmdBins; i++)
+    {
       AddTimeToRecord(std::pow(10, timeLogMin + i * (timeLogMax - timeLogMin) / (cmdBins - 1)));
     }
   }
 
-  if (command == fOutputTypeUI) {
+  if (command == fOutputTypeUI)
+  {
     fOutputType = newValue;
     G4StrUtil::to_lower(fOutputType);
   }
@@ -143,7 +147,8 @@ void ScoreSpecies::Initialize(G4HCofThisEvent* HCE)
 {
   fEvtMap = new G4THitsMap<G4double>(GetMultiFunctionalDetector()->GetName(), GetName());
 
-  if (fHCID < 0) {
+  if (fHCID < 0)
+  {
     fHCID = GetCollectionID(0);
   }
 
@@ -154,32 +159,38 @@ void ScoreSpecies::Initialize(G4HCofThisEvent* HCE)
 
 void ScoreSpecies::EndOfEvent(G4HCofThisEvent*)
 {
-  if (G4EventManager::GetEventManager()->GetConstCurrentEvent()->IsAborted()) {
+  if (G4EventManager::GetEventManager()->GetConstCurrentEvent()->IsAborted())
+  {
     fEdep = 0.;
     return;
   }
 
   // get the first, and in this case only, counter
   auto counter = G4MoleculeCounterManager::Instance()->GetMoleculeCounter<G4MoleculeCounter>(0);
-  if (counter == nullptr) {
+  if (counter == nullptr)
+  {
     G4Exception("ScoreSpecies::EndOfEvent", "BAD_REFERENCE", FatalException,
                 "The molecule counter could not be received!");
   }
 
   auto indices = counter->GetMapIndices();
 
-  if (indices.empty()) {
+  if (indices.empty())
+  {
     G4cout << "No molecule recorded, energy deposited= " << G4BestUnit(fEdep, "Energy") << G4endl;
     ++fNEvent;
     fEdep = 0.;
     return;
   }
 
-  for (const auto& idx : indices) {
-    for (auto time_mol : fTimeToRecord) {
+  for (const auto& idx : indices)
+  {
+    for (auto time_mol : fTimeToRecord)
+    {
       double n_mol = counter->GetNbMoleculesAtTime(idx, time_mol);
 
-      if (n_mol < 0) {
+      if (n_mol < 0)
+      {
         G4cerr << "N molecules not valid < 0 " << G4endl;
         G4Exception("", "N<0", FatalException, "");
       }
@@ -203,22 +214,26 @@ void ScoreSpecies::AbsorbResultsFromWorkerScorer(G4VPrimitiveScorer* workerScore
 {
   ScoreSpecies* right = dynamic_cast<ScoreSpecies*>(workerScorer);
 
-  if (right == 0) {
+  if (right == 0)
+  {
     return;
   }
-  if (right == this) {
+  if (right == this)
+  {
     return;
   }
 
   SpeciesMap::iterator it_map1 = right->fSpeciesInfoPerTime.begin();
   SpeciesMap::iterator end_map1 = right->fSpeciesInfoPerTime.end();
 
-  for (; it_map1 != end_map1; ++it_map1) {
+  for (; it_map1 != end_map1; ++it_map1)
+  {
     InnerSpeciesMap& map2 = it_map1->second;
     InnerSpeciesMap::iterator it_map2 = map2.begin();
     InnerSpeciesMap::iterator end_map2 = map2.end();
 
-    for (; it_map2 != end_map2; ++it_map2) {
+    for (; it_map2 != end_map2; ++it_map2)
+    {
       SpeciesInfo& molInfo = fSpeciesInfoPerTime[it_map1->first][it_map2->first];
       molInfo.fNumber += it_map2->second.fNumber;
       molInfo.fNumber2 += it_map2->second.fNumber2;
@@ -246,7 +261,8 @@ void ScoreSpecies::PrintAll()
   G4cout << " Number of events " << fNEvent << G4endl;
   G4cout << " Number of energy deposition recorded " << fEvtMap->entries() << G4endl;
 
-  for (auto itr : *fEvtMap->GetMap()) {
+  for (auto itr : *fEvtMap->GetMap())
+  {
     G4cout << "  copy no.: " << itr.first << "  energy deposit: " << *(itr.second) / GetUnitValue()
            << " [" << GetUnit() << "]" << G4endl;
   }
@@ -261,11 +277,13 @@ void ScoreSpecies::OutputAndClear()
   //---------------------------------------------------------------------------
   // Save results
 
-  if (fOutputType != "ascii") {
+  if (fOutputType != "ascii")
+  {
     G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
     analysisManager->SetDefaultFileType(fOutputType);
 
-    if (analysisManager) {
+    if (analysisManager)
+    {
       this->WriteWithAnalysisManager(analysisManager);
     }
   }
@@ -291,10 +309,12 @@ void ScoreSpecies::WriteWithAnalysisManager(G4VAnalysisManager* analysisManager)
   analysisManager->CreateNtupleDColumn(fNtupleID, "sumG2");
   analysisManager->FinishNtuple(fNtupleID);
 
-  for (auto it_map1 : fSpeciesInfoPerTime) {
+  for (auto it_map1 : fSpeciesInfoPerTime)
+  {
     InnerSpeciesMap& map2 = it_map1.second;
 
-    for (auto it_map2 : map2) {
+    for (auto it_map2 : map2)
+    {
       double time = it_map1.first;
       auto species = it_map2.first;
       const G4String& name = species->GetName();
@@ -328,27 +348,32 @@ void ScoreSpecies::OutputToASCII()
 
   std::map<G4String, std::map<G4double, std::vector<G4double>>> mol;
 
-  for (auto it_map1 : fSpeciesInfoPerTime) {
+  for (auto it_map1 : fSpeciesInfoPerTime)
+  {
     InnerSpeciesMap& map2 = it_map1.second;
     G4double time = it_map1.first / ps;
 
-    for (auto it_map2 : map2) {
+    for (auto it_map2 : map2)
+    {
       G4double G = it_map2.second.fG;
       G4double G2 = it_map2.second.fG2;
       G4double Nb = it_map2.second.fNumber;
       G4double Nb2 = it_map2.second.fNumber2;
       G4double N = fNEvent;
-      if (N > 0) {
+      if (N > 0)
+      {
         G /= N;
         Nb /= N;
       }
 
-      if (N == 1) {
+      if (N == 1)
+      {
         G2 = 0.0;
         Nb2 = 0.0;
       }
 
-      else if (N > 0 && G2 > 0 && Nb2 > 0) {
+      else if (N > 0 && G2 > 0 && Nb2 > 0)
+      {
         G2 = std::sqrt(N / (N - 1) * (G2 / N - G * G));
         Nb2 = std::sqrt(N / (N - 1) * (Nb2 / N - Nb * Nb));
       }

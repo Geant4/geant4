@@ -1,9 +1,9 @@
 // Function for the computation of the channeling efficiency
 Double_t ComputeEfficiency(TH1D *h1,Double_t *fPar){
-    
+
     Double_t vXMin = fPar[1] - 3. * fPar[2];
     Double_t vXMax = fPar[1] + 3. * fPar[2];
-    
+
     Int_t vBinMin = h1->FindBin(vXMin);
     Int_t vBinMed = h1->FindBin(fPar[1]);
     Int_t vBinMax = h1->FindBin(vXMax);
@@ -13,7 +13,7 @@ Double_t ComputeEfficiency(TH1D *h1,Double_t *fPar){
     vEfficiency += h1->GetBinContent(vBinMax)*(-h1->GetBinLowEdge(vBinMax)+vXMax)/h1->GetBinWidth(vBinMax);
     vEfficiency /= h1->Integral(0,-1);
     vEfficiency *= 100.;
-    
+
     return vEfficiency;
 }
 
@@ -26,13 +26,13 @@ Int_t AnalyseChannelingEfficiency(TTree *fTree,Float_t fChannelingMinimum = 35.,
     vChanneling->SetLineStyle(2);
 
     TH2D *hChannelingPlot = new TH2D("hChannelingPlot","Deflection Angle vs. Incoming Angle;Horizontal Incoming Angle [#murad];Horizontal Deflection Angle [#murad]",21,-10.5,10.5,256,-127.5,128.5);
-    
+
     TH1F *hChannelingEfficiency = new TH1F("hChannelingEfficiency","G4Channeling;Horizontal Incoming Angle [#murad];Efficiency [%]",21,-10.5,10.5);
 
     fTree->Draw("(angXout-angXin):angXin>>hChannelingPlot");
-    
+
     Double_t vNormalizationToAmorphous = 0.965; // Normalization for channeling efficiency, see PRSTAB 11, 063501 (2008)
-    
+
     for(int i=2;i<=21;i++){
         TH1D* h1 = hChannelingPlot->ProjectionY("h1",i,i);
         h1->Fit(vChanneling,"QR");

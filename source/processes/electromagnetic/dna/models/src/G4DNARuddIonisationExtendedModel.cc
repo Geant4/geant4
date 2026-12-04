@@ -203,8 +203,6 @@ void G4DNARuddIonisationExtendedModel::Initialise(const G4ParticleDefinition* p,
     G4double eminI = param->MinDNAIonEnergy();
 
     const G4String& pname = p->GetParticleName();
-    fParticle = p;
-    fMass = p->GetPDGMass();
 
     if (pname == "proton")
     {
@@ -217,6 +215,7 @@ void G4DNARuddIonisationExtendedModel::Initialise(const G4ParticleDefinition* p,
       idx = 0;
       xscurrent = xsdata[0];
       fElow = fLowestEnergy;
+      isHydrogen = true;
     }
     else if (pname == "alpha")
     {
@@ -260,6 +259,7 @@ void G4DNARuddIonisationExtendedModel::Initialise(const G4ParticleDefinition* p,
       fElow = fLowestEnergy;
       fLowestEnergy = eminI;
     }
+    SetParticle(p);
 
     // defined stationary mode
     statCode = G4EmParameters::Instance()->DNAStationary();
@@ -663,7 +663,7 @@ G4double G4DNARuddIonisationExtendedModel::ProbabilityFunction(G4double kine, G4
 
   G4double res = (F1 + w * F2) / (fGpow->powN((1. + w) / u, 3) * y);
 
-  if (0 == idx)
+  if (isHydrogen)
   {
     res *= CorrectionFactor(kine);
   }

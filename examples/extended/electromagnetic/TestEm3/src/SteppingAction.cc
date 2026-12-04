@@ -69,15 +69,17 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
   // collect energy deposit taking into account track weight
-  G4double edep = aStep->GetTotalEnergyDeposit() * aStep->GetTrack()->GetWeight();
+  G4double edep = aStep->GetTotalEnergyDeposit() * prePoint->GetWeight();
 
   // collect step length of charged particles
   G4double stepl = 0.;
-  if (particle->GetPDGCharge() != 0.) {
+  if (particle->GetPDGCharge() != 0.)
+  {
     stepl = aStep->GetStepLength();
     run->AddChargedStep();
   }
-  else {
+  else
+  {
     run->AddNeutralStep();
   }
 
@@ -87,7 +89,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   fEventAct->SumEnergy(absorNum, edep, stepl);
 
   // longitudinal profile of edep per absorber
-  if (edep > 0.) {
+  if (edep > 0.)
+  {
     G4AnalysisManager::Instance()->FillH1(kMaxAbsor + absorNum, G4double(layerNum + 1), edep);
   }
   // energy flow
@@ -97,12 +100,17 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   G4int plane;
   //
   // leaving the absorber ?
-  if (endPoint->GetStepStatus() == fGeomBoundary) {
+  if (endPoint->GetStepStatus() == fGeomBoundary)
+  {
     G4ThreeVector position = endPoint->GetPosition();
     G4ThreeVector direction = endPoint->GetMomentumDirection();
     G4double sizeYZ = 0.5 * fDetector->GetCalorSizeYZ();
     G4double Eflow = endPoint->GetKineticEnergy();
+    // Retain the annihilation contribution in internal calorimeter flow,
+    // so flow differences account for deposited energy.
+    // World-boundary leakage is scored separately using kinetic energy only.
     if (particle == G4Positron::Positron()) Eflow += 2 * electron_mass_c2;
+    Eflow *= endPoint->GetWeight();
     if ((std::abs(position.y()) >= sizeYZ) || (std::abs(position.z()) >= sizeYZ))
       run->SumLateralEleak(Idnow, Eflow);
     else if (direction.x() >= 0.)
@@ -132,7 +140,8 @@ G4double SteppingAction::BirksAttenuation(const G4Step* aStep)
   G4double charge = aStep->GetTrack()->GetDefinition()->GetPDGCharge();
   //
   G4double response = destep;
-  if (birk1 * destep * stepl * charge != 0.) {
+  if (birk1 * destep * stepl * charge != 0.)
+  {
     response = destep / (1. + birk1 * destep / stepl);
   }
   return response;

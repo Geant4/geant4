@@ -1,6 +1,6 @@
 
 #########################
-# Set of the verboses 
+# Set of the verboses
 #
 /control/verbose 1
 /tracking/verbose 0

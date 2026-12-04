@@ -30,8 +30,8 @@
 // (1) Istituto Superiore di Sanita' and INFN Roma, Italy
 // (2) Univ. La Sapienza and INFN Roma, Italy
 
-#ifndef StepMaxMessenger_h
-#define StepMaxMessenger_h 1
+#ifndef STEPMAXMESSENGER_H
+#define STEPMAXMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -40,14 +40,14 @@ class StepMax;
 class G4UIcmdWithADoubleAndUnit;
 
 /////////////////////////////////////////////////////////////////////////////
-class StepMaxMessenger: public G4UImessenger
+class StepMaxMessenger : public G4UImessenger
 {
   public:
     StepMaxMessenger(StepMax*);
-   ~StepMaxMessenger();
-    
+    ~StepMaxMessenger();
+
     void SetNewValue(G4UIcommand*, G4String) override;
-    
+
   private:
     StepMax* stepMax;
     G4UIcmdWithADoubleAndUnit* StepMaxCmd;

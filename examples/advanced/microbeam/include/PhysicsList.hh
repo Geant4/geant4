@@ -24,16 +24,16 @@
 // ********************************************************************
 //
 // This example is provided by the Geant4-DNA collaboration
-// Any report or published results obtained using the Geant4-DNA software 
+// Any report or published results obtained using the Geant4-DNA software
 // shall cite the following Geant4-DNA collaboration publication:
 // Med. Phys. 37 (2010) 4692-4708
 // The Geant4-DNA web site is available at http://geant4-dna.org
-// 
+//
 // If you use this example, please cite the following publication:
 // Rad. Prot. Dos. 133 (2009) 2-11
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 
@@ -41,30 +41,28 @@ class PhysicsListMessenger;
 class G4VPhysicsConstructor;
 class G4StepLimiter;
 
-class PhysicsList: public G4VModularPhysicsList
+class PhysicsList : public G4VModularPhysicsList
 {
-public:
+  public:
+    explicit PhysicsList();
+    ~PhysicsList() override;
 
-  explicit PhysicsList();
-  ~PhysicsList() override;
+    void ConstructParticle() override;
 
-  void ConstructParticle()override;
+    void ConstructProcess() override;
 
-  void ConstructProcess()override;
-    
-  void AddPhysicsList(const G4String& name);
-    
-  void AddStepMax();       
-  G4StepLimiter* GetStepMaxProcess() {return fStepMaxProcess;};
+    void AddPhysicsList(const G4String& name);
 
-private:
-  G4String               fEmName;
-  G4VPhysicsConstructor* fEmPhysicsList;
-  G4VPhysicsConstructor* fDecPhysicsList;
-    
-  G4StepLimiter* fStepMaxProcess;
+    void AddStepMax();
+    G4StepLimiter* GetStepMaxProcess() { return fStepMaxProcess; };
 
-  PhysicsListMessenger* fMessenger;
+  private:
+    G4String fEmName;
+    G4VPhysicsConstructor* fEmPhysicsList;
+    G4VPhysicsConstructor* fDecPhysicsList;
+
+    G4StepLimiter* fStepMaxProcess;
+
+    PhysicsListMessenger* fMessenger;
 };
 #endif
-

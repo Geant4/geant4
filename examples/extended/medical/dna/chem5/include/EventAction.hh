@@ -34,8 +34,8 @@
 // Phys. Med. Biol. 63(10) (2018) 105014-12pp
 // The Geant4-DNA web site is available at http://geant4-dna.org
 
-#ifndef EventAction_hh
-#define EventAction_hh 1
+#ifndef EVENTACTION_HH
+#define EVENTACTION_HH
 
 #include "G4DNAChemistryManager.hh"
 #include "G4UserEventAction.hh"

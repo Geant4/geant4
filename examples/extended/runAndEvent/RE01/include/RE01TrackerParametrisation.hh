@@ -26,8 +26,8 @@
 /// \file RE01TrackerParametrisation.hh
 /// \brief Definition of the RE01TrackerParametrisation class
 
-#ifndef RE01TrackerParametrisation_H
-#define RE01TrackerParametrisation_H 1
+#ifndef RE01TRACKERPARAMETRISATION_H
+#define RE01TRACKERPARAMETRISATION_H
 
 #include "G4VPVParameterisation.hh"
 #include "globals.hh"

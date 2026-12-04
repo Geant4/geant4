@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -27,9 +27,9 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 /mygeom/hitSelRegZ 4. um
 /mygeom/hitSelRegXY 100. um
 /mygeom/siteRadius 0.5 um
-/physics/addPhysics dna_opt2
-PhysicsList::AddPhysicsList: <dna_opt2>
-G4EmDNAPhysics_option2 physics package has been activated.
+/physics/addPhysics dna_opt4
+PhysicsList::AddPhysicsList: <dna_opt4>
+G4EmDNAPhysics_option4 physics package has been activated.
 /run/setCutForAGivenParticle gamma 0.01 um
 /run/setCutForAGivenParticle e- 0.01 um
 /run/setCutForAGivenParticle e+ 0.01 um
@@ -99,7 +99,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      600 MeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -169,10 +168,10 @@ Type of PIXE cross section for e+-                 Livermore
 =======================================================================
 ======                 DNA Physics Parameters                  ========
 =======================================================================
-Min DNA electron energy                            7.4 eV
+Min DNA electron energy                            10 eV
 Min DNA proton energy                              100 eV
 Min DNA ion energy                                 1000 eV
-Max DNA electron energy                            1 MeV
+Max DNA electron energy                            10 MeV
 Max DNA proton energy                              3e+08 MeV
 Max DNA ion energy                                 100 MeV/u
 Use fast sampling in DNA models                    1
@@ -212,7 +211,7 @@ Rayl:  for gamma SubType=11 BuildTable=1
 
 msc:  for e-  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-  GoudsmitSaunderson : Emin=    1 MeV Emax=  600 MeV Nbins=60   1 MeV - 600 MeV
+  GoudsmitSaunderson : Emin=   10 MeV Emax=  600 MeV Nbins=40  10 MeV - 600 MeV
           StepLim=SafetyPlus Rfact=0.08 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
 
 eIoni:  for e-  XStype:3  SubType=2
@@ -220,49 +219,37 @@ eIoni:  for e-  XStype:3  SubType=2
       Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
       StepFunction=(0.2, 0.01 mm), integ: 3, fluct: 1, linLossLim= 0.01
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-        MollerBhabha : Emin=    1 MeV Emax=  600 MeV  deltaVI
+        MollerBhabha : Emin=   10 MeV Emax=  600 MeV  deltaVI
 
 eBrem:  for e-  XStype:4  SubType=3
       dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
       Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
       LPM flag: 1 for E > 0.6 GeV,  VertexHighEnergyTh(GeV)= 100000
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-             eBremSB : Emin=    1 MeV Emax=  600 MeV  AngularGen2BS
+             eBremSB : Emin=   10 MeV Emax=  600 MeV  AngularGen2BS
 
 e-_G4DNAElectronSolvation:  for e- SubType=58 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAOneStepThermalizationModel_Meesungnoen2002 : Emin=    0 eV  Emax=  7.4 eV 
-          DummyModel : Emin=  7.4 eV  Emax=  600 MeV
+DNAOneStepThermalizationModel_Meesungnoen2002 : Emin=    0 eV  Emax=   10 eV 
+          DummyModel : Emin=   10 eV  Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAElastic:  for e- SubType=51 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAChampionElasticModel : Emin=    0 eV  Emax=    1 MeV
-          DummyModel : Emin=    1 MeV Emax=  600 MeV
+DNAUeharaScreenedRutherfordElasticModel : Emin=    0 eV  Emax=   10 MeV
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAExcitation:  for e- SubType=52 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNABornExcitationModel : Emin=    0 eV  Emax=    1 MeV
-          DummyModel : Emin=    1 MeV Emax=  600 MeV
+DNAEmfietzoglouExcitationModel : Emin=    0 eV  Emax=   10 MeV
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAIonisation:  for e- SubType=53 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNABornIonisationModel : Emin=    0 eV  Emax=    1 MeV  deltaBorn Fluo
-          DummyModel : Emin=    1 MeV Emax=  600 MeV
-          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-
-e-_G4DNAVibExcitation:  for e- SubType=54 BuildTable=0
-      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNASancheExcitationModel : Emin=    0 eV  Emax=  100 eV 
-          DummyModel : Emin=  100 eV  Emax=  600 MeV
-          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-
-e-_G4DNAAttachment:  for e- SubType=55 BuildTable=0
-      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAMeltonAttachmentModel : Emin=    0 eV  Emax=   13 eV 
-          DummyModel : Emin=   13 eV  Emax=  600 MeV
+DNAEmfietzoglouIonisationModel : Emin=    0 eV  Emax=   10 MeV  deltaBorn Fluo
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 msc:  for e+  SubType= 10
@@ -349,6 +336,19 @@ DNAIonIonisationModel : Emin=    0 eV  Emax=  100 MeV
 nuclearStopping:  for GenericIon SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  600 MeV  deltaVI
 
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -440,6 +440,24 @@ hIoni:  for anti_proton  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             ICRU73QO : Emin=    0 eV  Emax=    2 MeV  deltaVI
           BetheBloch : Emin=    2 MeV Emax=  600 MeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    1 MeV Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          BetheBloch : Emin=199.901 MeV Emax=  600 MeV  deltaVI
+
+deuteron_G4DNAIonisation:  for deuteron SubType=53 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNARuddIonisationExtendedModel : Emin=    0 eV  Emax=199.901 MeV  deltaRudd Fluo
+          DummyModel : Emin=199.901 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 helium_G4DNAElastic:  for helium SubType=51 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -567,6 +585,19 @@ hIoni:  for pi-  XStype:3  SubType=2
             ICRU73QO : Emin=    0 eV  Emax=297.505 keV  deltaVI
           BetheBloch : Emin=297.505 keV Emax=  600 MeV  deltaVI
 
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  600 MeV  deltaVI
+
 ========= Table of registered couples ============================
 
 Index : 0     used in the geometry : Yes
@@ -646,47 +677,47 @@ Using
  Run terminated.
 Run Summary
   Number of events processed : 50
-  User=33.990000s Real=34.093258s Sys=0.000000s
+  User=10.480000s Real=10.523333s Sys=0.000000s
 
 ----> print histogram statistics for the entire run: 
 
   Single-event energy imparted:
   ----------------------------
 
-    Frequency-mean: \varepsilon_{1,F} = 1.58895 keV  (rms = 1.53633 keV)
-    Dose-mean: \varepsilon_{1,D} = 3.07441 keV  (rms = 1.952 keV)
-    Squared-weighted histogram: mean = 4.31377 keV  (rms = 1.83416 keV)
+    Frequency-mean: \varepsilon_{1,F} = 2.02554 keV  (rms = 1.34025 keV)
+    Dose-mean: \varepsilon_{1,D} = 2.91235 keV  (rms = 1.67297 keV)
+    Squared-weighted histogram: mean = 3.87337 keV  (rms = 1.82287 keV)
 
   Lineal energy:
   -------------
 
-    Frequency-mean: y_F = 2.38343 keV/um  (rms = 2.3045 keV/um)
-    Dose-mean: y_D = 4.61161 keV/um  (rms = 2.928 keV/um)
-    Squared-weighted histogram: mean = 6.47066 keV/um  (rms = 2.75125 keV/um)
+    Frequency-mean: y_F = 3.03831 keV/um  (rms = 2.01038 keV/um)
+    Dose-mean: y_D = 4.36853 keV/um  (rms = 2.50946 keV/um)
+    Squared-weighted histogram: mean = 5.81006 keV/um  (rms = 2.7343 keV/um)
 
   Single-event specific energy:
   ----------------------------
 
-    Frequency-mean: z_{1,F} = 0.486208 Gy  (rms = 0.470107 Gy)
-    Dose-mean: z_{1,D} = 0.940747 Gy  (rms = 0.5973 Gy)
-    Squared-weighted histogram: mean = 1.31999 Gy (rms = 0.561242 Gy)
+    Frequency-mean: z_{1,F} = 0.619802 Gy  (rms = 0.410108 Gy)
+    Dose-mean: z_{1,D} = 0.89116 Gy  (rms = 0.511918 Gy)
+    Squared-weighted histogram: mean = 1.18523 Gy (rms = 0.557785 Gy)
 
   Number of hits per event:
   ------------------------
 
-    Eligible for site random placement, N_{sel}: mean = 4078.48 (rms = 1871.23)
-    Within the site, N_{site}: mean = 977.08 (rms = 680.095)
-    Within the site and eligible for site random placement, N_{int}: mean = 934.9 (rms = 667.453)
+    Eligible for site random placement, N_{sel}: mean = 1274.06 (rms = 699.228)
+    Within the site, N_{site}: mean = 270.98 (rms = 165.534)
+    Within the site and eligible for site random placement, N_{int}: mean = 259 (rms = 155.594)
 
   Kinetic energy of the primary particle:
   --------------------------------------
 
-    At entrance of SDbox, T_{in}: mean = 20.0045 MeV (rms = 19.3827 keV)
-    At exit of SDbox, T_{out}: mean = 19.9891 MeV (rms = 19.3811 keV)
+    At entrance of SDbox, T_{in}: mean = 20.0019 MeV (rms = 23.4921 keV)
+    At exit of SDbox, T_{out}: mean = 19.9852 MeV (rms = 24.935 keV)
 
 ... write file : microtrack.root - done
 ... close file : microtrack.root - done
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 12 of which, static: 0
-Dynamic pools deleted: 12 / Total memory freed: 2.5 MB
+Dynamic pools deleted: 12 / Total memory freed: 2.1 MB
 ============================================================

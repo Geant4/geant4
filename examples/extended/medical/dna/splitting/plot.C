@@ -7,7 +7,7 @@ void plot() {
 
     // Re-normalization by the number of split to get absolute frequency histogram
     // Not necessary for energy deposit, as we scored edep * weight
-    clusterSize->Scale(1.0/numberOfSplit); 
+    clusterSize->Scale(1.0/numberOfSplit);
 
     TCanvas* c1 = new TCanvas("c1","",1200,550);
     c1->Divide(2,1);

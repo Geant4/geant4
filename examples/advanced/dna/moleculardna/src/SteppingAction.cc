@@ -61,7 +61,8 @@ SteppingAction::SteppingAction(EventAction* evt) : fEventAction(evt)
 void SteppingAction::UserSteppingAction(const G4Step* aStep)
 {
   G4double edep = aStep->GetTotalEnergyDeposit();
-  if (edep == 0) {
+  if (edep == 0)
+  {
     return;
   }
 
@@ -73,15 +74,19 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   G4int depth = touch->GetHistoryDepth();
   G4bool isInDNARegion = false;
 
-  if (depth >= 0) {
+  if (depth >= 0)
+  {
     fEventAction->AddCellEdep(edep);  // dousatsu
   }
 
-  while ((depth >= 0) && !isInDNARegion) {
-    if (touch->GetVolume(depth) != nullptr) {
+  while ((depth >= 0) && !isInDNARegion)
+  {
+    if (touch->GetVolume(depth) != nullptr)
+    {
       isInDNARegion = isInDNARegion || (touch->GetVolume(depth)->GetLogicalVolume() == dnaVol);
     }
-    else {
+    else
+    {
       G4cout << "Null pointer volume in mother with depth of " << touch->GetHistoryDepth()
              << " looking for volume at depth " << depth << G4endl;
       assert(depth < 0);
@@ -89,20 +94,24 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
     depth--;
   }
 
-  if (isInDNARegion) {
+  if (isInDNARegion)
+  {
     ProcessDNARegionHit(aStep);
   }
 
   G4ThreeVector prepos = aStep->GetPreStepPoint()->GetPosition();
-  if (fDNAGeometry->GetChromosomeMapper()->GetChromosome(prepos) != nullptr) {
+  if (fDNAGeometry->GetChromosomeMapper()->GetChromosome(prepos) != nullptr)
+  {
     DoChromosomeRegionHit(prepos, edep, false);
   }
 
-  if (aStep->GetTrack()->GetTrackID() == 1) {
+  if (aStep->GetTrack()->GetTrackID() == 1)
+  {
     fEventAction->SetPrimStopPos(prepos);
     G4double tl = aStep->GetStepLength();
     fEventAction->AddTrackLengthCell(tl);
-    if (fDNAGeometry->GetChromosomeMapper()->GetChromosome(prepos) != nullptr) {
+    if (fDNAGeometry->GetChromosomeMapper()->GetChromosome(prepos) != nullptr)
+    {
       fEventAction->AddTrackLengthChro(tl);
     }
   }
@@ -125,9 +134,11 @@ void SteppingAction::ProcessDNARegionHit(const G4Step* aStep)
   OctreeNode* parentNode;
   G4AffineTransform transform = touch->GetHistory()->GetTopTransform();
   parentNode = fDNAGeometry->GetTopOctreeNode(lv);
-  if (parentNode == nullptr) {  // See if parent has an octree.
+  if (parentNode == nullptr)
+  {  // See if parent has an octree.
     parentNode = fDNAGeometry->GetTopOctreeNode(pv->GetMotherLogical());
-    if (parentNode != nullptr) {  // If mother is a node, update it to be the PV also
+    if (parentNode != nullptr)
+    {  // If mother is a node, update it to be the PV also
       // These methods are unsafe if the pv is the top volume so they
       // need to be in this if statement.
       // lv = pv->GetMotherLogical();
@@ -138,24 +149,30 @@ void SteppingAction::ProcessDNARegionHit(const G4Step* aStep)
 
   G4ThreeVector localPos = transform.TransformPoint(pos);
 
-  if (parentNode != nullptr) {  // Get Molecule Vector
+  if (parentNode != nullptr)
+  {  // Get Molecule Vector
     molvec = parentNode->SearchOctree(localPos, fDNAGeometry->GetDirectInteractionRange());
   }
 
   // debug output for finding logical volumes.
-  if (fDNAGeometry->GetVerbosity() > 1) {
-    if (parentNode != nullptr) {
+  if (fDNAGeometry->GetVerbosity() > 1)
+  {
+    if (parentNode != nullptr)
+    {
       G4String lvname = pv->GetLogicalVolume()->GetName();
       G4cout << "Found octree for logical volume: " << lvname << G4endl;
     }
-    else {
+    else
+    {
       // Don't bother doing error printouts if the particle
       // is at the DNA mother volume level.
       // Remember the Chemistry Volume is the "real" world
-      if (pv->GetLogicalVolume() != fDNAGeometry->GetDNAChemVolumePointer()) {
+      if (pv->GetLogicalVolume() != fDNAGeometry->GetDNAChemVolumePointer())
+      {
         G4String lvname = pv->GetLogicalVolume()->GetName();
         G4String motherlvname;
-        if (lv != nullptr) {
+        if (lv != nullptr)
+        {
           motherlvname = lv->GetName();
         }
         G4cout << "Could not find octree for logical volume." << G4endl
@@ -164,22 +181,27 @@ void SteppingAction::ProcessDNARegionHit(const G4Step* aStep)
     }
   }
 
-  if (!molvec.empty()) {
+  if (!molvec.empty())
+  {
     // NOTE: This loop can be optimised to avoid checking pairs twice
     G4VPhysicalVolume* closest = molvec[0];
     G4double dist = (closest->GetTranslation() - localPos).mag();
-    if (molvec.size() > 1) {
+    if (molvec.size() > 1)
+    {
       G4double newdist;
-      for (auto it = molvec.begin() + 1; it != molvec.end(); it++) {
+      for (auto it = molvec.begin() + 1; it != molvec.end(); it++)
+      {
         newdist = ((*it)->GetTranslation() - localPos).mag();
-        if (newdist < dist) {
+        if (newdist < dist)
+        {
           dist = newdist;
           closest = (*it);
         }
       }
     }
     G4bool isDNAHit = (dist < fDNAGeometry->GetDirectInteractionRange());
-    if (isDNAHit) {
+    if (isDNAHit)
+    {
       DoChromosomeDNAHit(pos, localPos, edep, dist, closest->GetName(), pv->GetName());
       DoChromosomeRegionHit(pos, edep, true);
     }
@@ -194,7 +216,8 @@ void SteppingAction::DoChromosomeRegionHit(const G4ThreeVector& pos, const G4dou
   // TODO: chromosome should probably be based on position of center of
   //       parent volume, not of current pos
   G4String chromosome = fDNAGeometry->GetChromosomeMapper()->GetCurrentChromosomeKey(pos);
-  if (!(chromosome.empty())) {
+  if (!(chromosome.empty()))
+  {
     fEventAction->AddChromosomeEdep(chromosome, edep, dnahit);
   }
 }
@@ -216,7 +239,8 @@ void SteppingAction::DoChromosomeDNAHit(const G4ThreeVector& pos, const G4ThreeV
   chainIdx = fDNAGeometry->GetGlobalChain(placementIdx, chainIdx);
   baseIdx += fDNAGeometry->GetStartIdx(placementIdx, chainIdx);
 
-  if (fDNAGeometry->GetStrandsFlipped(placementIdx)) {
+  if (fDNAGeometry->GetStrandsFlipped(placementIdx))
+  {
     strandIdx = (strandIdx + 1) % 2;
   }
   G4String chromosome = fDNAGeometry->GetChromosomeMapper()->GetCurrentChromosomeKey(pos);

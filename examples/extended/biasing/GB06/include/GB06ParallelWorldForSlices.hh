@@ -26,8 +26,8 @@
 /// \file GB06ParallelWorldForSlices.hh
 /// \brief Definition of the GB06ParallelWorldForSlices class
 
-#ifndef GB06ParallelWorldForSlices_hh
-#define GB06ParallelWorldForSlices_hh
+#ifndef GB06PARALLELWORLDFORSLICES_HH
+#define GB06PARALLELWORLDFORSLICES_HH
 
 #include "G4VUserParallelWorld.hh"
 

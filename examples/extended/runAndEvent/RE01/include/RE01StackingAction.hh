@@ -26,8 +26,8 @@
 /// \file RE01StackingAction.hh
 /// \brief Definition of the RE01StackingAction class
 
-#ifndef RE01StackingAction_H
-#define RE01StackingAction_H 1
+#ifndef RE01STACKINGACTION_H
+#define RE01STACKINGACTION_H
 
 #include "G4UserStackingAction.hh"
 #include "globals.hh"

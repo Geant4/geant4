@@ -30,17 +30,18 @@
 //    *      BrachyFactoryLeipzig.hh   *
 //    *                                *
 //    **********************************
-//code developed by: Susanna Guatelli
+// code developed by: Susanna Guatelli
 //
 // This class manages the creation of iridum source used in superficial
 // brachytherapy ...
 
-#ifndef BrachyFactoryLeipzig_h
-#define BrachyFactoryLeipzig_h 1
+#ifndef BRACHYFACTORYLEIPZIG_H
+#define BRACHYFACTORYLEIPZIG_H
 
 #include "BrachyFactory.hh"
-#include "G4VUserPrimaryGeneratorAction.hh"
+
 #include "G4RunManager.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
 
 class BrachyDetectorConstructionLeipzig;
 class G4ParticleGun;
@@ -50,14 +51,14 @@ class BrachyFactory;
 
 class BrachyFactoryLeipzig : public BrachyFactory
 {
-public:
-  explicit BrachyFactoryLeipzig();
- ~BrachyFactoryLeipzig();
+  public:
+    explicit BrachyFactoryLeipzig();
+    ~BrachyFactoryLeipzig();
 
-  void CreateSource(G4VPhysicalVolume*)override;
-  void CleanSource()override;
+    void CreateSource(G4VPhysicalVolume*) override;
+    void CleanSource() override;
 
-private:
-  BrachyDetectorConstructionLeipzig* fLeipzigSource;
+  private:
+    BrachyDetectorConstructionLeipzig* fLeipzigSource;
 };
 #endif

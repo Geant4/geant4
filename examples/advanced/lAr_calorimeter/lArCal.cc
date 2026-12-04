@@ -35,18 +35,19 @@
 //
 // --------------------------------------------------------------
 
-#include "G4Types.hh"
-#include "G4RunManagerFactory.hh"
-#include "G4UImanager.hh"
-#include "Randomize.hh"
-#include "G4VisExecutive.hh"
-#include "G4UIExecutive.hh"
-#include "FCALTestbeamSetup.hh"
-#include "G4PhysListFactory.hh"
 #include "FCALActionInitialization.hh"
+#include "FCALTestbeamSetup.hh"
 
-int main(int argc,char** argv) {
+#include "G4PhysListFactory.hh"
+#include "G4RunManagerFactory.hh"
+#include "G4Types.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4VisExecutive.hh"
+#include "Randomize.hh"
 
+int main(int argc, char** argv)
+{
   auto* runManager = G4RunManagerFactory::CreateRunManager();
   G4int nThreads = 4;
   runManager->SetNumberOfThreads(nThreads);
@@ -67,21 +68,20 @@ int main(int argc,char** argv) {
   G4VisManager* visManager = new G4VisExecutive;
   visManager->Initialize();
 
-  if (argc==1)   // Define UI session for interactive mode.
-     {
-       G4UIExecutive* ui = new G4UIExecutive(argc, argv);
-       UImanager->ApplyCommand("/control/execute prerunlArcal.mac");
-       if (ui->IsGUI())
-	 UImanager->ApplyCommand("/control/execute gui.mac");
-       ui->SessionStart();
-       delete ui;
-    }
-  else           // Batch mode
-    {
-      G4String command = "/control/execute ";
-      G4String fileName = argv[1];
-      UImanager->ApplyCommand(command+fileName);
-    }
+  if (argc == 1)  // Define UI session for interactive mode.
+  {
+    G4UIExecutive* ui = new G4UIExecutive(argc, argv);
+    UImanager->ApplyCommand("/control/execute prerunlArcal.mac");
+    if (ui->IsGUI()) UImanager->ApplyCommand("/control/execute gui.mac");
+    ui->SessionStart();
+    delete ui;
+  }
+  else  // Batch mode
+  {
+    G4String command = "/control/execute ";
+    G4String fileName = argv[1];
+    UImanager->ApplyCommand(command + fileName);
+  }
 
   // job termination
   delete visManager;
@@ -89,4 +89,3 @@ int main(int argc,char** argv) {
 
   return 0;
 }
-

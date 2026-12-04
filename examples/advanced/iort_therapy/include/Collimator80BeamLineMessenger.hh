@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -38,48 +38,43 @@
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
 
-#ifndef Collimator80BeamLineMessenger_h
-#define Collimator80BeamLineMessenger_h 1
+#ifndef COLLIMATOR80BEAMLINEMESSENGER_H
+#define COLLIMATOR80BEAMLINEMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class Collimator80BeamLine;
 class G4UIdirectory;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithAString;
 
-class Collimator80BeamLineMessenger: public G4UImessenger
+class Collimator80BeamLineMessenger : public G4UImessenger
 {
   public:
-  Collimator80BeamLineMessenger(Collimator80BeamLine*);
-  ~Collimator80BeamLineMessenger();
-    
+    Collimator80BeamLineMessenger(Collimator80BeamLine*);
+    ~Collimator80BeamLineMessenger();
+
     void SetNewValue(G4UIcommand*, G4String);
-    
-private:
 
-  // Pointer to the detector component
-  Collimator80BeamLine* collimator80;
+  private:
+    // Pointer to the detector component
+    Collimator80BeamLine* collimator80;
 
- 
-   G4UIdirectory* beamLineDir;  // Control of the beam line
+    G4UIdirectory* beamLineDir;  // Control of the beam line
 
-   G4UIdirectory* FinalCollimatorIORTDir;  // Control of the finla collimator
+    G4UIdirectory* FinalCollimatorIORTDir;  // Control of the finla collimator
 
-  // G4UIcmdWithAString*   FinalCollimatorIORTMatCmd;
-  // UI command to set the material of the final collimator component of 
-  // the beam line 
- 
+    // G4UIcmdWithAString*   FinalCollimatorIORTMatCmd;
+    // UI command to set the material of the final collimator component of
+    // the beam line
+
     G4UIcmdWithADoubleAndUnit* innerRadiusFinalCollimatorIORTCmd;
-  // UI command to set the inner radius of the final collimator component of 
-  // the beam line 
+    // UI command to set the inner radius of the final collimator component of
+    // the beam line
 
     G4UIcmdWithADoubleAndUnit* OuterRadiusFinalCollimatorIORTCmd;
-  // UI command to set the outer radius of the final collimator component of 
-  // the beam line 
- 
-   
+    // UI command to set the outer radius of the final collimator component of
+    // the beam line
 };
 #endif
-

@@ -26,8 +26,8 @@
 /// \file RE04TrajectoryPoint.hh
 /// \brief Definition of the RE04TrajectoryPoint class
 
-#ifndef RE04TrajectoryPoint_h
-#define RE04TrajectoryPoint_h 1
+#ifndef RE04TRAJECTORYPOINT_H
+#define RE04TRAJECTORYPOINT_H
 
 #include "G4Allocator.hh"
 #include "G4ThreeVector.hh"
@@ -57,6 +57,7 @@ class RE04TrajectoryPoint : public G4VTrajectoryPoint
 ////////////////////////
 {
     //--------
+
   public:
     //--------
 
@@ -80,6 +81,7 @@ class RE04TrajectoryPoint : public G4VTrajectoryPoint
     virtual std::vector<G4AttValue>* CreateAttValues() const;
 
     //---------
+
   private:
     //---------
 

@@ -69,7 +69,8 @@ void F04EventAction::EndOfEventAction(const G4Event* evt)
 {
   if (fVerboseLevel > 0) G4cout << "<<< Event  " << evt->GetEventID() << " ended." << G4endl;
 
-  if (fRunaction->GetRndmFreq() == 2) {
+  if (fRunaction->GetRndmFreq() == 2)
+  {
     std::ostringstream os;
     os << "endOfEvent_" << G4Threading::G4GetThreadId() << ".rndm";
     G4Random::saveEngineStatus(os.str().c_str());

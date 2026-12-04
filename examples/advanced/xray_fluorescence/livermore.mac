@@ -9,7 +9,7 @@
 
 # activating livermore processes
 /phys/addPhysics emlivermore
-# Setting production edges 
+# Setting production edges
 /cuts/setLowEdge 250 eV
 
 /run/initialize
@@ -30,12 +30,12 @@
 /run/setCut  0.01 mm
 
 #if we want to have an M-Flare Spectrum (default)
-#/gun/spectrum on  
+#/gun/spectrum on
 
 #otherwise
 #setting 3 MeV protons as incident particles
 /gun/particle proton
-/gun/energy 3 MeV 
+/gun/energy 3 MeV
 
 #just one shot: put /tracking/verbose 0 for more particles
 /run/beamOn 10

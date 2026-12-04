@@ -47,6 +47,7 @@ PhysicsListMessenger::PhysicsListMessenger(PhysicsList* physL)
   fSRTypeCmd->SetGuidance("choose analytic synchrotron radiation");
   fSRTypeCmd->SetParameterName("SRType", true);
   fSRTypeCmd->SetDefaultValue(true);
+  fSRTypeCmd->AvailableForStates(G4State_PreInit);
 
   fXrayReflectionRoughnessCmd =
     new G4UIcmdWithADoubleAndUnit("/testem/phys/SetXrayReflectionRoughness", this);
@@ -56,6 +57,7 @@ PhysicsListMessenger::PhysicsListMessenger(PhysicsList* physL)
   fXrayReflectionRoughnessCmd->SetParameterName("XrayReflSurfRoughness", false);
   fXrayReflectionRoughnessCmd->SetRange("XrayReflSurfRoughness>=0");
   fXrayReflectionRoughnessCmd->SetUnitCategory("Length");
+  fXrayReflectionRoughnessCmd->SetToBeBroadcasted(false);
   fXrayReflectionRoughnessCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
@@ -63,11 +65,13 @@ PhysicsListMessenger::PhysicsListMessenger(PhysicsList* physL)
 
 void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fSRTypeCmd) {
+  if (command == fSRTypeCmd)
+  {
     fPhysList->SetAnalyticSR(fSRTypeCmd->GetNewBoolValue(newValue));
   }
 
-  if (command == fXrayReflectionRoughnessCmd) {
+  if (command == fXrayReflectionRoughnessCmd)
+  {
     fPhysList->SetXrayReflectionRoughness(fXrayReflectionRoughnessCmd->GetNewDoubleValue(newValue));
   }
 }

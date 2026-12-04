@@ -26,8 +26,8 @@
 /// \file NeutronHPphysics.hh
 /// \brief Definition of the NeutronHPphysics class
 
-#ifndef NeutronHPphysics_h
-#define NeutronHPphysics_h 1
+#ifndef NEUTRONHPPHYSICS_H
+#define NEUTRONHPPHYSICS_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

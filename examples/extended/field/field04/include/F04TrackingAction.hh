@@ -26,8 +26,8 @@
 /// \file F04TrackingAction.hh
 /// \brief Definition of the F04TrackingAction class
 
-#ifndef F04TrackingAction_h
-#define F04TrackingAction_h 1
+#ifndef F04TRACKINGACTION_H
+#define F04TRACKINGACTION_H
 
 #include "G4UserTrackingAction.hh"
 

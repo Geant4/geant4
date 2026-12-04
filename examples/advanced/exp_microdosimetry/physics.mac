@@ -5,4 +5,3 @@
 /physic/addPhysics binary                              # Hadronic inelastic model
 /physic/addPhysics binary_ion                          # Hadronic inelastic model for ions
 /physic/addPhysics radioactive_decay                   # Radioactive decay
-

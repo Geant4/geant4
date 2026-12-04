@@ -38,14 +38,14 @@ to the related History files):
     - STLinterface:
        + enforced bound-checking for [] access operators.
        + fixed bugs in G4String::toUpper() and G4String::toLower().
-       + fixed bounds overflow error in G4RWTPtrSortedVector::find().       
+       + fixed bounds overflow error in G4RWTPtrSortedVector::find().
 
   o Graphics Representations
     - fix for spheres with small dtheta.
 
   o Hadronic Processes:
     - fixed the 'no data' problem observed in the neutron transport tests.
-    
+
   o Persistency:
     - fixed typo in G4PersistentGeomMan class.
 
@@ -63,7 +63,7 @@ to the related History files):
     - introduced fixes to G3VolTable::GetVTE() and G3Division::CreateSolid().
     - avoid placement of top-level logical volume in G3toG4BuildTree.
     - removed obsolete files.
-   
+
   o Examples:
     - introduced stepping verbosity (N02, N03).
     - added 10 TeV mu- in macro exampleN04.EMtest.in.
@@ -72,7 +72,7 @@ to the related History files):
     - introduced 'large N' input macros.
     - updated reference outputs.
 
-Notes: 
+Notes:
 
   o  Geant4 1.1 is based on STL and the code has been upgraded to be
      ISO-ANSI C++ compliant. Code in this release include the ability to
@@ -127,7 +127,7 @@ Platforms configured but not tested and not supported:
 2. CLHEP 1.4
 ------------
 
-Geant4 1.0 requires the installation of CLHEP 1.4. 
+Geant4 1.0 requires the installation of CLHEP 1.4.
 
 See CLHEP 1.4 (http://cern.ch/clhep/INSTALLATION/clhep.html).
 
@@ -229,7 +229,7 @@ on correct behaviour, rather than performance.
           artifact of using g++ for this purpose.
       - Ignore linker warnings: "conflicts with use of other libs".
       - Ignore linker errors: "unresolved external symbol
-          __imp__MessageBoxA@16". 
+          __imp__MessageBoxA@16".
 
 6. Known Run-Time Problems
 --------------------------
@@ -241,7 +241,7 @@ on correct behaviour, rather than performance.
     behaviour has been observed on SUN and is under investigation.
   o On WindowsNT and DEC (ISO-ANSI setup), a problem can occur reading the data
     files associated with the environment variable $NeutronHPCrossSections.
-    The problem is being investigated. 
+    The problem is being investigated.
 
 
 7. Compilation Warnings
@@ -264,14 +264,14 @@ believe none give rise to incorrect behaviour.
       Dist = xxx curve length = yyy
   o Warning in G4Navigator::ComputeStep: The Step's starting point has
       moved...
-  o G4PropagateInField: Warning: Particle is looping 
-    -  tracking in field will be stopped. 
+  o G4PropagateInField: Warning: Particle is looping
+    -  tracking in field will be stopped.
        It has performed 10000 steps in Field  while a maximum of 10000
-       are allowed. 
+       are allowed.
 
 For very high energy muons (ex. 1 TeV) warnings of this kind might be
 generated:
 
   o G4ParticleChange::CheckIt  : the Momentum Change is not unit vector !!
     Difference:  1e-09
-    G4ParticleChange::CheckIt 
+    G4ParticleChange::CheckIt

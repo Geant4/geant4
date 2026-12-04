@@ -21,10 +21,10 @@
     algorithms in order to save few instructions; should not affect results.
   o New G4TransportationWithMsc specialised tranportation process combined with
     multiple-scattering, enabled by default with G4EmStandardPhysics_option1.
-    May be enabled for any EM physics via the new UI command. Added also 
+    May be enabled for any EM physics via the new UI command. Added also
     possibility to enable internal stepping.
   o In EM processes, updated methods to access cross-sections at run time.
-  o In G4EmStandardPhysics_option3, use options providing more accurate 
+  o In G4EmStandardPhysics_option3, use options providing more accurate
     simulation without loss of CPU performance; significantly improving
     fanoCavity results.
   o Use G4LinhardSorensenIonModel for GenericIon in physics-lists for
@@ -55,7 +55,7 @@
   o Improved FTF fragmentation to better describe the production of strange
     mesons and baryons in proton-proton interactions, as measured by the
     NA61/SHINE Collaboration.
-  o Added option to G4HadronicParameters to control the diffraction 
+  o Added option to G4HadronicParameters to control the diffraction
     dissociation for nucleon projectile on target nucleus with baryon number
     greater than 10: by default, both projectile and target diffraction are
     switched off (but they are both active in the case of target nucleus with
@@ -93,7 +93,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Tested platforms:
     + Linux, gcc-8.3.1.
@@ -131,7 +131,7 @@ List of features and fixes included in this Beta release since 11.0.p02:
       o Added support for Intel-icpx/icx compiler and updated compilation flags
         for all Intel compilers.
       o Enable ToolsSG and backends based on use of external libraries (Qt, X11,
-        Xm, Win32). Backends made non-mutally exclusive; removed 
+        Xm, Win32). Backends made non-mutally exclusive; removed
         GEANT4_USE_TOOLSSG public CMake option.
       o Avoid setting LD_LIBRARY_PATH configuration on MacOS; adding paths to
         DLL into PATH on Windows.
@@ -377,11 +377,11 @@ List of features and fixes included in this Beta release since 11.0.p02:
         - G4EmStandardPhysics, G4EmStandardPhysics_option3,
           G4EmStandardPhysics_option4: use G4GammaGeneralProcess by default.
         - G4GammaGeneralProcess: implemented new method GetCreatorProcess().
-        - G4EmStandardPhysics_option4: use Penelope ionisation model for e- 
+        - G4EmStandardPhysics_option4: use Penelope ionisation model for e-
           below 100 keV.
         - G4EmBuilder: use check on process sub-type, do not substitute
           G4CoupledTransportation with G4TransportationWithMsc.
-        - G4EmDNABuilder: new utility class, which provides instantiation of 
+        - G4EmDNABuilder: new utility class, which provides instantiation of
           standard and DNA processes/models; this reduces code duplication for
           DNA physics, energy intervals for DNA models are defined in one place.
           Added option2,3,4,6,8 configurations.
@@ -399,7 +399,7 @@ List of features and fixes included in this Beta release since 11.0.p02:
         - Added G4DNABrownianTransportation, SBS and IRT_syn models in
           G4EmDNAChemistry_option3.
       o gamma_lepto_nuclear:
-        - G4EmExtraPhysics, G4EmMessenger: use C++11 keywords; suppressed 
+        - G4EmExtraPhysics, G4EmMessenger: use C++11 keywords; suppressed
           broadcasting of UI commands.
       o limiters:
         - G4SpecialCuts: added setting of process type 'fGeneral' and sub type.
@@ -439,7 +439,7 @@ List of features and fixes included in this Beta release since 11.0.p02:
         involved in the radiolysis.
       o Modified the macro in G4Molecule and G4ITType for linker problems on
         Windows.
-      o Save local instances for recurrent access to particle definition in 
+      o Save local instances for recurrent access to particle definition in
         G4DNAMillerGreenExcitationModel, G4DNARuddIonisationExtendedModel and
         G4DNARuddIonisationModel.
       o Revised code to use G4Pow and G4Log consistently.
@@ -614,7 +614,7 @@ List of features and fixes included in this Beta release since 11.0.p02:
       o Fixed wrong comparison between two arrays in findCrossSection(..) for
         G4CascadePPChannel, G4CascadeNPChanneland G4CascadeNNChannel.
     + models/de_excitation
-      o G4Evaporation, G4UnstableFragmentBreakUp: completed fix about production 
+      o G4Evaporation, G4UnstableFragmentBreakUp: completed fix about production
         of unphysical fragments; improved debug printout.
         Addressing problem report #2355.
       o G4EvaporationChannel, G4Evaporation: added limitation (A < 30) on decay
@@ -657,7 +657,7 @@ List of features and fixes included in this Beta release since 11.0.p02:
         the case of charge exchange.
       o G4INCLPiNToDeltaChannel, G4INCLPiNToOmegaChannel, G4INCLPiNToEtaChannel,
         G4INCLPiNToMultiPionsChannel, G4INCLNpiToLKpiChannel,
-        G4INCLNpiToLK2piChannel, G4INCLNpiToNKKbChannel, G4INCLNpiToSK2piChannel,  
+        G4INCLNpiToLK2piChannel, G4INCLNpiToNKKbChannel, G4INCLNpiToSK2piChannel,
         G4INCLNpiToSKpiChannel, G4INCLNpiToSKChannel, G4INCLNpiToLKChannel,
         G4INCLNpiToMissingStrangenessChannel: erase the information on parent
         resonance in inelastic channels (where the nucleon and pion initial-state
@@ -682,7 +682,7 @@ List of features and fixes included in this Beta release since 11.0.p02:
         account that strings are created in G4FTFAnnihilation; by default, the
         method CreateStrings() creates a string from a wounded nucleon/hadron,
         but this is not needed in the case of annihilation.
-        In G4FTFAnnihilation, removed splitting of hadron; fixed bugs in the 
+        In G4FTFAnnihilation, removed splitting of hadron; fixed bugs in the
         calculations of kinematical properties; set quark momenta at string ends,
         to properly account for string order on rapidity.
       o G4HadronBuilder: added a new argument in constructor, and a new data
@@ -720,11 +720,11 @@ List of features and fixes included in this Beta release since 11.0.p02:
         and to check consistency of input; left inlined only simple methods;
         added new methods SetZAandMomentum(..) and RecomputeGroundStateMass();
         improved comments and warning messages.
-      o G4HadronicParameters: added flags for switching on/off the integral 
-        approach for hadron elastic and, independently, inelastic processes; 
-        by default, it is enabled for inelastic. 
+      o G4HadronicParameters: added flags for switching on/off the integral
+        approach for hadron elastic and, independently, inelastic processes;
+        by default, it is enabled for inelastic.
         Moved G4Threading header to source.
-      o Added option to G4HadronicParameters to control the diffraction 
+      o Added option to G4HadronicParameters to control the diffraction
         dissociation for nucleon projectile on target nucleus with baryon
         number greater than 10: by default, both projectile and target
         diffraction are switched off (but they are both active in the case
@@ -832,7 +832,7 @@ List of features and fixes included in this Beta release since 11.0.p02:
         This is the first part of a programme to facilitate the drawing of
         plots (if any have been registered with the analysis manager) at the
         end of a run. At the moment only the ToolsSG vis driver can offer this,
-        so the vis manager issues appropriate messages. 
+        so the vis manager issues appropriate messages.
         Later, we hope to introduce something like "/vis/reviewPlots", which
         will allow the user to view all available plots in sequence.
       o G4VisManager: added access method: IsEnabled(). Register the new
@@ -1080,4 +1080,3 @@ List of features and fixes included in this Beta release since 11.0.p02:
       o PhysicsList: added G4NuclideTable::SetThresholdOfHalfLife(1ns*log2).
 
  ----------------------------------------------------------------------------
- 

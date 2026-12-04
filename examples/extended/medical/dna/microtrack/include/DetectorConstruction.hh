@@ -26,8 +26,8 @@
 /// \file DetectorConstruction.hh
 /// \brief Definition of the DetectorConstruction class
 
-#ifndef DetectorConstruction_H
-#define DetectorConstruction_H 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "G4Material.hh"
 #include "G4SystemOfUnits.hh"
@@ -60,10 +60,7 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     void CheckConsistency();
 
     // GET Methods
-    G4String GetMaterial() const
-    {
-      return fMat ? fMat->GetName() : G4String("undefined");
-    }
+    G4String GetMaterial() const { return fMat ? fMat->GetName() : G4String("undefined"); }
     G4double GetMaxRange() const { return fMaxRange; }
     G4double GetHitSelRegZ() const { return fHitSelRegZ; }
     G4double GetHitSelRegXY() const { return fHitSelRegXY; }
@@ -78,7 +75,7 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     G4Material* fMat = nullptr;
     G4double fMaxRange = 8.25 * um;
     G4double fHitSelRegZ = 2. * um;
-    G4double fHitSelRegXY = 16.5* um;
+    G4double fHitSelRegXY = 16.5 * um;
     G4double fSiteRadius = 0.5 * um;
 };
 

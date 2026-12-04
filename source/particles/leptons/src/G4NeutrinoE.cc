@@ -62,9 +62,9 @@ G4NeutrinoE* G4NeutrinoE::Definition()
 
     // clang-format off
    anInstance = new G4ParticleDefinition(
-                 name,         0.0*MeV,       0.0*MeV,         0.0, 
-		    1,               0,             0,          
-		    0,               0,             0,             
+                 name,         0.0*MeV,       0.0*MeV,         0.0,
+		    1,               0,             0,
+		    0,               0,             0,
 	     "lepton",               1,             0,           12,
 		 true,            -1.0,          nullptr,
              false,           "e"

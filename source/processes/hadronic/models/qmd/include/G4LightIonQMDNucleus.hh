@@ -33,8 +33,7 @@
 //
 //      Creation date: 3 April 2007
 // -------------------------------------------------------------------
-// 230309 Skyrme-QMD parameters added by Y-H. Sato and A. Haga
-// 230309 Total energy evaluated by Lorentz covariant version by Y-H. Sato and A. Haga
+
 #ifndef G4LIGHTIONQMDNUCLEUS_HH
 #define G4LIGHTIONQMDNUCLEUS_HH
 
@@ -46,7 +45,7 @@ class G4LightIonQMDNucleus : public G4QMDSystem
   public:
 
     G4LightIonQMDNucleus();
-    // virtual ~G4LightIonQMDNucleus();
+    G4ThreeVector GetNucleusPosition();  // For energy conservation by A. H.
 
     G4LorentzVector Get4Momentum();
 
@@ -61,21 +60,31 @@ class G4LightIonQMDNucleus : public G4QMDSystem
     // rest mass from G4NucleiPropertiesTable
     G4double GetNuclearMass();
 
-    void SetTotalPotential(G4double x) { potentialEnergy = x; };
-    G4double GetExcitationEnergy() { return excitationEnergy; };
+    void SetTotalPotential(G4double x) { potentialEnergy = x; }
 
-    G4int GetAngularMomentum() { return jj; };
+    G4double GetExcitationEnergy() { return excitationEnergy; }
+
+    G4int GetAngularMomentum() { return jj; }
+
+    G4double GetSingleEnergy_CM(G4int);  // RMF-QMD
+
+    G4double GetSingleEnergy_withMomentum(G4int);  // For check energy conservation
+    G4double GetTotalEnergy_withMomentum();  // For check energy conservation
 
   private:
 
     G4double hbc;
 
     std::vector<G4ThreeVector> rcm, pcm;
-    std::vector<G4double> es;
+    std::vector<G4double> es, ecm;
     G4int jj;
 
     G4double potentialEnergy;
     G4double excitationEnergy;
+
+    // G4double ipotential; //R-JQMD
+    // std::vector < G4double > ipotential;
+
     // G4double bindingEnergy;
 
     // G4double kineticEnergyPerNucleon;
@@ -83,8 +92,6 @@ class G4LightIonQMDNucleus : public G4QMDSystem
     // G4double potentialEnergyPerNucleon;
 
     G4double GetNuclPotential(G4int);
-
-    // G4double rclds;
 
     G4double rho0;
     G4double epsx, epscl;
@@ -111,6 +118,14 @@ class G4LightIonQMDNucleus : public G4QMDSystem
     G4double pag_tau;
     G4double cg0;
     G4double cgtau0;
+
+    // RMF-QMD
+    G4double cutoff_s, g_sigma, g_sigma2, g_sigma3, g_sigma_bar, m_sigma, cutoff_v, g_omega,
+      g_omega_bar, m_omega, cutoff_r, g_rho, g_rho_bar, m_rho;
+
+    G4double cdp;
+
+    G4bool RMF;
 };
 
 #endif

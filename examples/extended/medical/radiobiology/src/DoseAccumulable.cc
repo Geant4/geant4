@@ -23,21 +23,16 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file DoseAccumulable.cc
+/// \file radiobiology/src/DoseAccumulable.cc
 /// \brief Implementation of the RadioBio::DoseAccumulable class
 
 #include "DoseAccumulable.hh"
 
-#include "G4EmCalculator.hh"
-#include "G4LogicalVolume.hh"
 #include "G4ParticleDefinition.hh"
 
 #include "Hit.hh"
 #include "Manager.hh"
 #include "VoxelizedSensitiveDetector.hh"
-#include <G4SystemOfUnits.hh>
-
-#include <tuple>
 
 namespace RadioBio
 {
@@ -50,62 +45,82 @@ DoseAccumulable::DoseAccumulable() : VRadiobiologicalAccumulable("Dose") {}
 
 void DoseAccumulable::Merge(const G4VAccumulable& rhs)
 {
-  if (GetVerboseLevel() > 1) {
-    G4cout << "DoseAccumulable::Merge()" << G4endl;
-  }
-  const DoseAccumulable& other = dynamic_cast<const DoseAccumulable&>(rhs);
+  if (GetVerboseLevel() > 1) G4cout << "DoseAccumulable::Merge()" << G4endl;
 
-  // Merges the counter
+  const auto& other = dynamic_cast<const DoseAccumulable&>(rhs);
+
   fEnDep += other.GetEnDeposit();
+  fPrimaryEnDep += other.GetPrimaryEnDeposit();
+  fSecondaryEnDep += other.GetSecondaryEnDeposit();
+
+  // Different worker threads may observe different secondary species.
+  for (const auto& entry : other.GetSecondaryEnDepositByParticle()) {
+    const G4String& particleName = entry.first;
+    const array_type& otherEnergy = entry.second;
+
+    auto found = fSecondaryEnDepByParticle.find(particleName);
+    if (found == fSecondaryEnDepByParticle.end()) {
+      fSecondaryEnDepByParticle.emplace(particleName, otherEnergy);
+    }
+    else {
+      found->second += otherEnergy;
+    }
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void DoseAccumulable::Reset()
 {
-  if (GetVerboseLevel() > 0) {
-    G4cout << "DoseAccumulable::Reset()" << G4endl;
-  }
-  if (fInitialized) {
-    fEnDep = 0.0;
-  }
-  else {
-    Initialize();
-  }
+  if (GetVerboseLevel() > 0) G4cout << "DoseAccumulable::Reset()" << G4endl;
+  Initialize();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-// To accumulate given the hit
 void DoseAccumulable::Accumulate(Hit* hit)
 {
-  // Calculation done only if energy is deposited
   if (hit->GetDeltaE() <= 0.) return;
 
-  if (GetVerboseLevel() > 1) {
-    G4cout << "DoseAccumulable::Accumulate()" << G4endl;
+  if (GetVerboseLevel() > 1) G4cout << "DoseAccumulable::Accumulate()" << G4endl;
+
+  auto* voxelizedDetector = VoxelizedSensitiveDetector::GetInstance();
+  const G4int voxel =
+    voxelizedDetector->GetThisVoxelNumber(hit->GetXindex(), hit->GetYindex(), hit->GetZindex());
+  if (voxel < 0 || voxel >= voxelizedDetector->GetTotalVoxelNumber()) {
+    G4Exception("DoseAccumulable::Accumulate", "InvalidVoxelIndex", JustWarning,
+                "Ignoring an energy deposit with an invalid voxel index.");
+    return;
   }
 
-  // Get voxel number
-  G4int xIndex = hit->GetXindex();
-  G4int yIndex = hit->GetYindex();
-  G4int zIndex = hit->GetZindex();
+  const G4double depositedEnergy = hit->GetDeltaE();
 
-  G4int voxel =
-    VoxelizedSensitiveDetector::GetInstance()->GetThisVoxelNumber(xIndex, yIndex, zIndex);
+  // The original total dose already contains energy deposited by every track.
+  fEnDep[voxel] += depositedEnergy;
 
-  // Get deposited energy
-  G4double DE = hit->GetDeltaE();
+  // In Geant4, primary tracks have ParentID == 0. Every descendant has ParentID > 0.
+  if (hit->GetParentID() == 0) {
+    fPrimaryEnDep[voxel] += depositedEnergy;
+    return;
+  }
 
-  // Update total dose
-  fEnDep[voxel] += DE;
+  fSecondaryEnDep[voxel] += depositedEnergy;
+
+  const G4ParticleDefinition* particle = hit->GetPartType();
+  const G4String particleName = particle ? particle->GetParticleName() : G4String("unknown");
+
+  auto found = fSecondaryEnDepByParticle.find(particleName);
+  if (found == fSecondaryEnDepByParticle.end()) {
+    const auto nVoxels = voxelizedDetector->GetTotalVoxelNumber();
+    found = fSecondaryEnDepByParticle.emplace(particleName, array_type(0.0, nVoxels)).first;
+  }
+  found->second[voxel] += depositedEnergy;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 G4int DoseAccumulable::GetVerboseLevel() const
 {
-  // Returns same verbosity of Dose class
   return Manager::GetInstance()->GetQuantity("Dose")->GetVerboseLevel();
 }
 
@@ -113,15 +128,13 @@ G4int DoseAccumulable::GetVerboseLevel() const
 
 void DoseAccumulable::Initialize()
 {
-  if (GetVerboseLevel() > 0) {
-    G4cout << "DoseAccumulable::Initialize(): " << G4endl;
-  }
+  if (GetVerboseLevel() > 0) G4cout << "DoseAccumulable::Initialize(): " << G4endl;
 
-  fEnDep = array_type(0.0, VoxelizedSensitiveDetector::GetInstance()->GetTotalVoxelNumber());
-
-  fInitialized = true;
+  const auto nVoxels = VoxelizedSensitiveDetector::GetInstance()->GetTotalVoxelNumber();
+  fEnDep = array_type(0.0, nVoxels);
+  fPrimaryEnDep = array_type(0.0, nVoxels);
+  fSecondaryEnDep = array_type(0.0, nVoxels);
+  fSecondaryEnDepByParticle.clear();
 }
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 }  // namespace RadioBio

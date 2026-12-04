@@ -122,7 +122,7 @@ List of fixes included in this public patch since the public release 8.2:
         Addressing problem report #926.
     + util:
       o G4HadFinalState: corrected initialisation of energy deposition.
-        Fix affects elastically scattered neutrons and probably most 
+        Fix affects elastically scattered neutrons and probably most
         hadronic models. Reduces the number of events in which the summed
         energy of final particles exceeds that of the incident particle.
 
@@ -188,7 +188,7 @@ List of fixes included in this public patch since the public release 8.2:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 8.2
   o  Technical notes distributed for release 8.2 are also applicable and

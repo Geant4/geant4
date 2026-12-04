@@ -3,7 +3,7 @@
 // -------------------------------------------------------------------
 //
 // *********************************************************************
-// To execute this macro under ROOT after your simulation ended, 
+// To execute this macro under ROOT after your simulation ended,
 //   1 - launch ROOT (usually type 'root' at your machine's prompt)
 //   2 - type '.X plot.C' at the ROOT session prompt
 // *********************************************************************
@@ -13,7 +13,7 @@
 #include "DNAVolumeType.hh"
 using namespace std;
 
-template<typename T>  
+template<typename T>
 class ThreeVector
 {
 private:
@@ -35,14 +35,14 @@ public:
     {
     return _z;
     }
-    
+
     bool operator ==(const ThreeVector<T>& right) const
     {
-        return (_x == right._x) && 
+        return (_x == right._x) &&
                (_y == right._y) &&
                (_z == right._z);
     }
-            
+
     ThreeVector<T>& operator =(const ThreeVector<T>& right) = default;
 
 ClassDef(ThreeVector,1)
@@ -56,9 +56,9 @@ class Molecule
 {
 public:
     Molecule(){}
-    Molecule(string name, 
-             int copyNumber, 
-             const ThreeVector<double>& position, 
+    Molecule(string name,
+             int copyNumber,
+             const ThreeVector<double>& position,
              int strand)
              : fName(name)
              , fCopyNumber(copyNumber)
@@ -99,11 +99,11 @@ std::vector<Molecule> molecule()
    string line;
     while(getline(file, line) )
     {
-        if(line.empty()) 
+        if(line.empty())
         {
             continue;
         }
-         
+
         istringstream issLine(line);
         string firstItem;
         issLine >> firstItem;
@@ -134,14 +134,14 @@ std::vector<Molecule> molecule()
             double z;
             issLine >> z;
 
-            Molecule molecule(name, 
-                              copyNumber, 
-                              ThreeVector<double>(x, y, z), 
+            Molecule molecule(name,
+                              copyNumber,
+                              ThreeVector<double>(x, y, z),
                               strand);
             fMolecules.push_back(molecule);
         }
     }
     file.close();
-    
+
     return fMolecules;
 }

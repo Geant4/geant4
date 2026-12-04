@@ -99,7 +99,8 @@ G4VPhysicalVolume* ExN04DetectorConstruction::Construct()
   //-------------------------------------------------------------------------
 
   static G4bool fieldIsInitialized = false;
-  if (!fieldIsInitialized) {
+  if (!fieldIsInitialized)
+  {
     ExN04Field* myField = new ExN04Field;
     G4FieldManager* fieldMgr =
       G4TransportationManager::GetTransportationManager()->GetFieldManager();
@@ -187,7 +188,8 @@ G4VPhysicalVolume* ExN04DetectorConstruction::Construct()
   G4LogicalVolume* muoncounter_log =
     new G4LogicalVolume(muoncounter_box, fScinti, "mucounter_L", 0, 0, 0);
   G4VPhysicalVolume* muoncounter_phys;
-  for (G4int i = 0; i < fnomucounter; i++) {
+  for (G4int i = 0; i < fnomucounter; i++)
+  {
     G4double phi, x, y, z;
     phi = 360. * deg / fnomucounter * i;
     x = fmuBox_radius * std::sin(phi);

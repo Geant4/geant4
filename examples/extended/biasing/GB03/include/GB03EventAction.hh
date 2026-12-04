@@ -26,8 +26,8 @@
 /// \file GB03EventAction.hh
 /// \brief Definition of the GB03EventAction class
 
-#ifndef GB03EventAction_h
-#define GB03EventAction_h 1
+#ifndef GB03EVENTACTION_H
+#define GB03EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"

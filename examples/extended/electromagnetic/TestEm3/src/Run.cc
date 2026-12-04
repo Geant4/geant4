@@ -50,7 +50,8 @@ Run::Run(DetectorConstruction* det) : fDetector(det)
 {
   // initialize cumulative quantities
   //
-  for (G4int k = 0; k < kMaxAbsor; k++) {
+  for (G4int k = 0; k < kMaxAbsor; k++)
+  {
     fSumEAbs[k] = fSum2EAbs[k] = fSumLAbs[k] = fSum2LAbs[k] = 0.;
     fEnergyDeposit[k].clear();
     fEdeptrue[k] = fRmstrue[k] = 1.;
@@ -66,7 +67,8 @@ Run::Run(DetectorConstruction* det) : fDetector(det)
   G4int nbPlanes = (fDetector->GetNbOfLayers()) * (fDetector->GetNbOfAbsor()) + 2;
   fEnergyFlow.resize(nbPlanes);
   fLateralEleak.resize(nbPlanes);
-  for (G4int k = 0; k < nbPlanes; k++) {
+  for (G4int k = 0; k < nbPlanes; k++)
+  {
     fEnergyFlow[k] = fLateralEleak[k] = 0.;
   }
 }
@@ -139,13 +141,16 @@ void Run::AddNeutralStep()
 void Run::AddSecondaryTrack(const G4Track* track)
 {
   const G4ParticleDefinition* d = track->GetDefinition();
-  if (d == G4Gamma::Gamma()) {
+  if (d == G4Gamma::Gamma())
+  {
     ++fN_gamma;
   }
-  else if (d == G4Electron::Electron()) {
+  else if (d == G4Electron::Electron())
+  {
     ++fN_elec;
   }
-  else if (d == G4Positron::Positron()) {
+  else if (d == G4Positron::Positron())
+  {
     ++fN_pos;
   }
 }
@@ -162,7 +167,8 @@ void Run::Merge(const G4Run* run)
 
   // accumulate sums
   //
-  for (G4int k = 0; k < kMaxAbsor; k++) {
+  for (G4int k = 0; k < kMaxAbsor; k++)
+  {
     fSumEAbs[k] += localRun->fSumEAbs[k];
     fSum2EAbs[k] += localRun->fSum2EAbs[k];
     fSumLAbs[k] += localRun->fSumLAbs[k];
@@ -179,15 +185,17 @@ void Run::Merge(const G4Run* run)
   fEtotal2 += localRun->fEtotal2;
 
   G4int nbPlanes = (fDetector->GetNbOfLayers()) * (fDetector->GetNbOfAbsor()) + 2;
-  for (G4int k = 0; k < nbPlanes; k++) {
+  for (G4int k = 0; k < nbPlanes; k++)
+  {
     fEnergyFlow[k] += localRun->fEnergyFlow[k];
     fLateralEleak[k] += localRun->fLateralEleak[k];
   }
 
-  for (G4int k=0; k<kMaxAbsor; k++) {
-    fEnergyDeposit[k].insert(fEnergyDeposit[k].end(),
-    localRun->fEnergyDeposit[k].begin(), localRun->fEnergyDeposit[k].end());
-  }  
+  for (G4int k = 0; k < kMaxAbsor; k++)
+  {
+    fEnergyDeposit[k].insert(fEnergyDeposit[k].end(), localRun->fEnergyDeposit[k].begin(),
+                             localRun->fEnergyDeposit[k].end());
+  }
 
   fChargedStep += localRun->fChargedStep;
   fNeutralStep += localRun->fNeutralStep;
@@ -198,7 +206,8 @@ void Run::Merge(const G4Run* run)
 
   fApplyLimit = localRun->fApplyLimit;
 
-  for (G4int k = 0; k < kMaxAbsor; k++) {
+  for (G4int k = 0; k < kMaxAbsor; k++)
+  {
     fEdeptrue[k] = localRun->fEdeptrue[k];
     fRmstrue[k] = localRun->fRmstrue[k];
     fLimittrue[k] = localRun->fLimittrue[k];
@@ -233,21 +242,25 @@ void Run::EndOfRun()
   G4cout << std::setw(14) << "material" << std::setw(17) << "Edep       RMS" << std::setw(33)
          << "sqrt(E0(GeV))*rmsE/Emean" << std::setw(23) << "total tracklen \n \n";
 
-  for (G4int k = 1; k <= fDetector->GetNbOfAbsor(); k++) {
+  for (G4int k = 1; k <= fDetector->GetNbOfAbsor(); k++)
+  {
     MeanEAbs = fSumEAbs[k] * norm;
     MeanEAbs2 = fSum2EAbs[k] * norm;
     rmsEAbs = std::sqrt(std::abs(MeanEAbs2 - MeanEAbs * MeanEAbs));
     // G4cout << "k= " << k << "  RMS= " <<  rmsEAbs
     //      << "  fApplyLimit: " << fApplyLimit << G4endl;
-    if (fApplyLimit) {
+    if (fApplyLimit)
+    {
       G4int nn = 0;
       G4double sume = 0.0;
       G4double sume2 = 0.0;
       // compute trancated means
       G4double lim = rmsEAbs * 2.5;
-      for (G4int i = 0; i < nEvt; i++) {
+      for (G4int i = 0; i < nEvt; i++)
+      {
         G4double e = (fEnergyDeposit[k])[i];
-        if (std::abs(e - MeanEAbs) < lim) {
+        if (std::abs(e - MeanEAbs) < lim)
+        {
           sume += e;
           sume2 += e * e;
           nn++;
@@ -304,9 +317,14 @@ void Run::EndOfRun()
   fEtotal *= norm;
   fEtotal2 *= norm;
   G4double rmsEtotal = std::sqrt(std::abs(fEtotal2 - fEtotal * fEtotal));
+  // Compare deposited energy plus kinetic-energy leakage with beam kinetic energy.
+  // Rest-mass conversion, such as positron annihilation, can give a nonzero
+  // residual with this convention; no rest-energy correction is applied.
+  G4double de = (beamEnergy > 0.) ? 1.0 - fEtotal / beamEnergy : 0.0;
 
-  G4cout << " Total energy :  Edep + Eleak = " << G4BestUnit(fEtotal, "Energy") << " +- "
-         << G4BestUnit(rmsEtotal, "Energy") << G4endl;
+  G4cout << " Total energy :  Edep + Eleak = " << G4BestUnit(fEtotal, "Energy")
+         << ";   1 - Etot/Ebeam = " << de << ";   rmsEtotal = " << G4BestUnit(rmsEtotal, "Energy")
+         << G4endl;
 
   G4cout << "------------------------------------------------------------\n";
 
@@ -323,7 +341,8 @@ void Run::EndOfRun()
   //
   G4AnalysisManager* analysis = G4AnalysisManager::Instance();
   G4int Idmax = (fDetector->GetNbOfLayers()) * (fDetector->GetNbOfAbsor());
-  for (G4int Id = 1; Id <= Idmax + 1; Id++) {
+  for (G4int Id = 1; Id <= Idmax + 1; Id++)
+  {
     analysis->FillH1(2 * kMaxAbsor + 1, (G4double)Id, fEnergyFlow[Id]);
     analysis->FillH1(2 * kMaxAbsor + 2, (G4double)Id, fLateralEleak[Id]);
   }
@@ -335,7 +354,8 @@ void Run::EndOfRun()
     EdepTot[k] = 0.;
 
   G4int nbOfAbsor = fDetector->GetNbOfAbsor();
-  for (G4int Id = 1; Id <= Idmax; Id++) {
+  for (G4int Id = 1; Id <= Idmax; Id++)
+  {
     G4int iAbsor = Id % nbOfAbsor;
     if (iAbsor == 0) iAbsor = nbOfAbsor;
     EdepTot[iAbsor] += (fEnergyFlow[Id] - fEnergyFlow[Id + 1] - fLateralEleak[Id]);
@@ -345,7 +365,8 @@ void Run::EndOfRun()
          << std::setw(10) << "  material \t Total Edep \n \n";
   G4cout.precision(6);
 
-  for (G4int k = 1; k <= nbOfAbsor; k++) {
+  for (G4int k = 1; k <= nbOfAbsor; k++)
+  {
     EdepTot[k] *= norm;
     G4cout << std::setw(10) << fDetector->GetAbsorMaterial(k)->GetName() << ":"
            << "\t " << G4BestUnit(EdepTot[k], "Energy") << "\n";
@@ -356,9 +377,12 @@ void Run::EndOfRun()
   // Acceptance
   EmAcceptance acc;
   G4bool isStarted = false;
-  for (G4int j = 1; j <= fDetector->GetNbOfAbsor(); j++) {
-    if (fLimittrue[j] < DBL_MAX) {
-      if (!isStarted) {
+  for (G4int j = 1; j <= fDetector->GetNbOfAbsor(); j++)
+  {
+    if (fLimittrue[j] < DBL_MAX)
+    {
+      if (!isStarted)
+      {
         acc.BeginOfAcceptance("Sampling Calorimeter", nEvt);
         isStarted = true;
       }
@@ -374,7 +398,8 @@ void Run::EndOfRun()
 
   // normalize histograms
   //
-  for (G4int ih = kMaxAbsor + 1; ih < kMaxHisto - 2; ih++) {
+  for (G4int ih = kMaxAbsor + 1; ih < kMaxHisto - 2; ih++)
+  {
     analysis->ScaleH1(ih, norm / MeV);
   }
 
@@ -386,7 +411,8 @@ void Run::EndOfRun()
 
 void Run::SetEdepAndRMS(G4int i, G4double edep, G4double rms, G4double lim)
 {
-  if (i >= 0 && i < kMaxAbsor) {
+  if (i >= 0 && i < kMaxAbsor)
+  {
     fEdeptrue[i] = edep;
     fRmstrue[i] = rms;
     fLimittrue[i] = lim;

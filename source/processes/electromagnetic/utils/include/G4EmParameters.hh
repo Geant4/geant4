@@ -62,7 +62,6 @@
 #include "G4ios.hh"
 #include "globals.hh"
 
-#include <atomic>
 #include <map>
 #include <vector>
 enum G4eSingleScatteringType
@@ -242,6 +241,8 @@ class G4EmParameters
     G4bool OnIsolated() const;
 
     void ActivateDNA();
+
+    // obsolete methods will be removed in the next major release
     void SetIsPrintedFlag(G4bool val);
     G4bool IsPrintLocked() const;
 
@@ -350,6 +351,7 @@ class G4EmParameters
     void SetVerbose(G4int val);
     G4int Verbose() const;
 
+    // obsolete methods to be removed in the next major release
     void SetWorkerVerbose(G4int val);
     G4int WorkerVerbose() const;
 
@@ -482,7 +484,7 @@ class G4EmParameters
     G4bool fParallelInitialisation;
     G4bool onIsolated;  // 5d model conversion on free ions
     G4bool fDNA;
-    std::atomic<G4bool> fIsPrinted;
+    G4bool fIsPrinted;
 
     G4double minKinEnergy;
     G4double maxKinEnergy;
@@ -509,7 +511,6 @@ class G4EmParameters
 
     G4int nbinsPerDecade;
     G4int verbose;
-    G4int workerVerbose;
     G4int nForFreeVector;
     G4int tripletConv;  // 5d model triplet generation type
 

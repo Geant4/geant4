@@ -57,7 +57,8 @@ CheckVolumeSD::CheckVolumeSD(const G4String& name)
 G4bool CheckVolumeSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 {
   const G4Track* track = aStep->GetTrack();
-  if (track->GetTrackID() > 1) {
+  if (track->GetTrackID() > 1)
+  {
     fHisto->AddLeakingParticle(track);
   }
   return true;

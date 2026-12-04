@@ -28,9 +28,9 @@
 
 #include "G4AnalysisUtilities.hh"
 
-#include "tools/wroot/file"
-#include "tools/wroot/to"
-#include "toolx/zlib"
+#include "tools/wroot/file.hh"
+#include "tools/wroot/to.hh"
+#include "toolx/zlib.hh"
 
 //_____________________________________________________________________________
 template<typename HT>

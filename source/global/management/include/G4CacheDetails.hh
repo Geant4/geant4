@@ -73,6 +73,14 @@ class G4CacheReference
 {
   public:
 
+    // Internal thread-exit cleanup, after all cache users on this thread stop.
+    static void ClearThreadCache()
+    {
+      auto* container = cache();
+      cache() = nullptr;
+      delete container;
+    }
+
     /**
      * @brief Initialize TLS storage
      * @param id Instance identifier
@@ -148,6 +156,14 @@ template<>
 class G4CacheReference<G4double>
 {
   public:
+
+    // Internal thread-exit cleanup, after all cache users on this thread stop.
+    static void ClearThreadCache()
+    {
+      auto* container = cache();
+      cache() = nullptr;
+      delete container;
+    }
 
     /**
      * @brief Initliaze TLS storage

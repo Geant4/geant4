@@ -8,7 +8,7 @@ Double_t GammaFunction(Double_t* t, Double_t* params ) {
   if (ROOT::TMath::Gamma(params[0]) != 0 ) {
    return  (100 * pow(params[1],params[0]) / ROOT::TMath::Gamma(params[0]))
            * pow(t[0],(params[0]-1)) * exp (-params[1]*t[0]);
-  } else {	 
+  } else {
    return 0;
   }
 }
@@ -16,8 +16,8 @@ Double_t GammaFunction(Double_t* t, Double_t* params ) {
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void GammaFit() {
- cout 
-  << "Try fit [100*pow(b,a)/ROOT::TMath::Gamma(a)] * pow(t,(a-1)) * exp(-b*t)"  
+ cout
+  << "Try fit [100*pow(b,a)/ROOT::TMath::Gamma(a)] * pow(t,(a-1)) * exp(-b*t)"
   << endl;
 TFile* f = new  TFile("93ref0.root");
 TH1D* h1 = (TH1D*) f->Get("4");
@@ -44,7 +44,7 @@ Double_t b = func->GetParameter(1);
 Double_t tmax = (a-1)/b;
 
 // Chi-square distribution
-double chisq=func->GetChisquare(); 
+double chisq=func->GetChisquare();
 double ndf=func->GetNDF();
 double chisqdf=chisq/ndf;
 

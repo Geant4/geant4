@@ -26,8 +26,8 @@
 /// \file RunAction.hh
 /// \brief Definition of the scavenger::RunAction class
 
-#ifndef SCAVENGER_RunAction_h
-#define SCAVENGER_RunAction_h 1
+#ifndef SCAVENGER_RUNACTION_H
+#define SCAVENGER_RUNACTION_H
 
 #include "G4UserRunAction.hh"
 

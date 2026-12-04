@@ -13,5 +13,5 @@
 ###/gun/ion 55 131
 #
 /tracking/verbose 2
-/run/printProgress 1   
+/run/printProgress 1
 /run/beamOn 5

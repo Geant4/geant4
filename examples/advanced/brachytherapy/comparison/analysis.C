@@ -10,7 +10,7 @@ ReadASCII("EnergyDeposition_Flexi_opt3.out", "brachytherapy_Flexi_opt3.root");
 ReadASCII("EnergyDeposition_Flexi_opt4.out", "brachytherapy_Flexi_opt4.root");
 */
 
-// g(r) is calculated from the root files 
+// g(r) is calculated from the root files
 gROOT->ProcessLine(".L TG43_relative_dose.C");
 Read("Flexi", "livermore");
 Read("Flexi", "penelope");
@@ -35,4 +35,3 @@ gROOT->ProcessLine(".x compare_6711.C");
 // gROOT->ProcessLine(".x compare_6711_all.C");
 */
 }
-

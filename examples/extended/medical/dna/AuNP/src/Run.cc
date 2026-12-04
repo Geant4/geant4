@@ -31,27 +31,32 @@
 #include "DetectorConstruction.hh"
 #include "HistoManager.hh"
 #include "PrimaryGeneratorAction.hh"
+
 #include "G4Material.hh"
 #include "G4MultiFunctionalDetector.hh"
 #include "G4SDManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void Run::RecordEvent(const G4Event * /*aEvent*/) {
-  numberOfEvent++; // This is an original line.
+void Run::RecordEvent(const G4Event* /*aEvent*/)
+{
+  numberOfEvent++;  // This is an original line.
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4THitsMap<G4double> *Run::GetHitsMap(const G4String &detName, const G4String &colName) const {
+G4THitsMap<G4double>* Run::GetHitsMap(const G4String& detName, const G4String& colName) const
+{
   const G4String fullName = detName + "/" + colName;
   return GetHitsMap(fullName);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4THitsMap<G4double> *Run::GetHitsMap(const G4String &fullName) const {
-  if (fCollName == fullName) {
+G4THitsMap<G4double>* Run::GetHitsMap(const G4String& fullName) const
+{
+  if (fCollName == fullName)
+  {
     return fRunMap;
   }
   return nullptr;
@@ -59,16 +64,19 @@ G4THitsMap<G4double> *Run::GetHitsMap(const G4String &fullName) const {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void Run::DumpAllScorer() const {
+void Run::DumpAllScorer() const
+{
   // - Number of HitsMap in this RUN.
   // - GetHitsMap and dump values.
 
-  G4THitsMap<G4double> *RunMap = GetHitsMap();
-  if (RunMap) {
+  G4THitsMap<G4double>* RunMap = GetHitsMap();
+  if (RunMap)
+  {
     G4cout << " PrimitiveScorer RUN " << RunMap->GetSDname() << "," << RunMap->GetName() << G4endl;
     G4cout << " Number of entries " << RunMap->entries() << G4endl;
-    std::map<G4int, G4double *>::iterator itr = RunMap->GetMap()->begin();
-    for (; itr != RunMap->GetMap()->end(); itr++) {
+    std::map<G4int, G4double*>::iterator itr = RunMap->GetMap()->begin();
+    for (; itr != RunMap->GetMap()->end(); itr++)
+    {
       G4cout << "  copy no.: " << itr->first << "  Run Value : " << *(itr->second) << G4endl;
     }
   }
@@ -76,15 +84,17 @@ void Run::DumpAllScorer() const {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void Run::SetPrimary(G4ParticleDefinition *particle, G4double energy) {
+void Run::SetPrimary(G4ParticleDefinition* particle, G4double energy)
+{
   fParticle = particle;
   fEkin = energy;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void Run::Merge(const G4Run *run) {
-  const auto localRun = static_cast<const Run *>(run);
+void Run::Merge(const G4Run* run)
+{
+  const auto localRun = static_cast<const Run*>(run);
 
   fParticle = localRun->fParticle;
   fEkin = localRun->fEkin;
@@ -94,7 +104,8 @@ void Run::Merge(const G4Run *run) {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void Run::EndOfRun() {
+void Run::EndOfRun()
+{
   const std::ios::fmtflags mode = G4cout.flags();
   G4cout.setf(std::ios::fixed, std::ios::floatfield);
   const G4int prec = G4cout.precision(2);

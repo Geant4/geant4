@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,37 +46,34 @@
 
 #include <G4UImessenger.hh>
 
-class  CexmcPrimaryGeneratorAction;
-class  G4UIcommand;
-class  G4UIcmdWithADouble;
-class  G4UIcmdWithADoubleAndUnit;
+class CexmcPrimaryGeneratorAction;
+class G4UIcommand;
+class G4UIcmdWithADouble;
+class G4UIcmdWithADoubleAndUnit;
 
-
-class  CexmcPrimaryGeneratorActionMessenger : public G4UImessenger
+class CexmcPrimaryGeneratorActionMessenger : public G4UImessenger
 {
-    public:
-        explicit CexmcPrimaryGeneratorActionMessenger(
-                        CexmcPrimaryGeneratorAction *  primaryGeneratorAction );
+  public:
+    explicit CexmcPrimaryGeneratorActionMessenger(
+      CexmcPrimaryGeneratorAction* primaryGeneratorAction);
 
-        ~CexmcPrimaryGeneratorActionMessenger();
+    ~CexmcPrimaryGeneratorActionMessenger();
 
-    public:
-        void  SetNewValue( G4UIcommand *  cmd, G4String  value );
+  public:
+    void SetNewValue(G4UIcommand* cmd, G4String value);
 
-    private:
-        CexmcPrimaryGeneratorAction *  primaryGeneratorAction;
+  private:
+    CexmcPrimaryGeneratorAction* primaryGeneratorAction;
 
-        G4UIcmdWithADoubleAndUnit *    fwhmPosX;
+    G4UIcmdWithADoubleAndUnit* fwhmPosX;
 
-        G4UIcmdWithADoubleAndUnit *    fwhmPosY;
+    G4UIcmdWithADoubleAndUnit* fwhmPosY;
 
-        G4UIcmdWithADoubleAndUnit *    fwhmDirX;
+    G4UIcmdWithADoubleAndUnit* fwhmDirX;
 
-        G4UIcmdWithADoubleAndUnit *    fwhmDirY;
+    G4UIcmdWithADoubleAndUnit* fwhmDirY;
 
-        G4UIcmdWithADouble *           fwhmMomentumAmp;
+    G4UIcmdWithADouble* fwhmMomentumAmp;
 };
 
-
 #endif
-

@@ -38,58 +38,53 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-G4ThreadLocal G4Allocator<GammaRayTelCalorimeterHit> *calorimeterHitAllocator{nullptr};
+G4ThreadLocal G4Allocator<GammaRayTelCalorimeterHit>* calorimeterHitAllocator{nullptr};
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelCalorimeterHit::GammaRayTelCalorimeterHit() {
-}
+GammaRayTelCalorimeterHit::GammaRayTelCalorimeterHit() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelCalorimeterHit::~GammaRayTelCalorimeterHit() {
-}
+GammaRayTelCalorimeterHit::~GammaRayTelCalorimeterHit() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelCalorimeterHit::GammaRayTelCalorimeterHit(const GammaRayTelCalorimeterHit &right) :
-    calBarNumber(right.calBarNumber),
+GammaRayTelCalorimeterHit::GammaRayTelCalorimeterHit(const GammaRayTelCalorimeterHit& right)
+  : calBarNumber(right.calBarNumber),
     calPlaneNumber(right.calPlaneNumber),
     isCALPlane(right.isCALPlane),
     calDepositedEnergy(right.calDepositedEnergy),
-    position(right.position) {
+    position(right.position)
+{}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
+
+auto GammaRayTelCalorimeterHit::operator=(const GammaRayTelCalorimeterHit& right)
+  -> const GammaRayTelCalorimeterHit&
+{
+  calBarNumber = right.calBarNumber;
+  calPlaneNumber = right.calPlaneNumber;
+  isCALPlane = right.isCALPlane;
+  calDepositedEnergy = right.calDepositedEnergy;
+  position = right.position;
+
+  return *this;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-auto GammaRayTelCalorimeterHit::operator=(const GammaRayTelCalorimeterHit &right) -> const GammaRayTelCalorimeterHit& {
-	calBarNumber = right.calBarNumber;
-	calPlaneNumber = right.calPlaneNumber;
-	isCALPlane = right.isCALPlane;
-    calDepositedEnergy = right.calDepositedEnergy;
-	position = right.position;
-
-	return *this;
+auto GammaRayTelCalorimeterHit::operator==(const GammaRayTelCalorimeterHit& right) const -> G4bool
+{
+  return ((calBarNumber == right.calBarNumber) && (calPlaneNumber == right.calPlaneNumber)
+          && (isCALPlane == right.isCALPlane) && (calDepositedEnergy == right.calDepositedEnergy)
+          && (position == right.position));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-auto GammaRayTelCalorimeterHit::operator==(const GammaRayTelCalorimeterHit &right) const -> G4bool {
-	return (
-		(calBarNumber == right.calBarNumber) &&
-		(calPlaneNumber == right.calPlaneNumber) &&
-		(isCALPlane == right.isCALPlane) &&
-        (calDepositedEnergy == right.calDepositedEnergy) &&
-		(position == right.position)
-	);
-}
+void GammaRayTelCalorimeterHit::Draw() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void GammaRayTelCalorimeterHit::Draw() {
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-void GammaRayTelCalorimeterHit::Print() {
-}
+void GammaRayTelCalorimeterHit::Print() {}

@@ -31,8 +31,8 @@
 #include "G4AnalysisUtilities.hh"
 #include "G4NtupleBookingManager.hh"
 
-#include "tools/wroot/file"
-#include "tools/wroot/ntuple"
+#include "tools/wroot/file.hh"
+#include "tools/wroot/ntuple.hh"
 
 using namespace G4Analysis;
 using std::to_string;
@@ -348,12 +348,13 @@ G4bool G4RootPNtupleManager::AddNtupleRow(G4int ntupleId)
   auto ntupleDescription = GetNtupleDescriptionInFunction(ntupleId, "AddNtupleRow");
   if (ntupleDescription == nullptr) return false;
 
-  auto rfile = std::get<0>(*ntupleDescription->GetDescription().GetFile());
+  // The description retains ownership throughout the row fill. Borrow both
+  // handles to avoid contended shared_ptr reference counts on every row.
+  auto& rfile = *std::get<0>(*ntupleDescription->GetDescription().GetFileReference());
 
-  G4AutoLock lock(&pntupleMutex);
-  lock.unlock();
+  G4AutoLock lock(&pntupleMutex, std::defer_lock);
   mutex toolsLock(lock);
-  auto result = ntupleDescription->GetNtuple()->add_row(toolsLock, *rfile);
+  auto result = ntupleDescription->GetNtuple()->add_row(toolsLock, rfile);
 
   if (!result)
   {
@@ -389,12 +390,11 @@ G4bool G4RootPNtupleManager::Merge()
               ntupleDescription->GetDescription().GetNtupleBooking().name());
     }
 
-    auto rfile = std::get<0>(*ntupleDescription->GetDescription().GetFile());
+    auto& rfile = *std::get<0>(*ntupleDescription->GetDescription().GetFileReference());
 
-    G4AutoLock lock(&pntupleMutex);
-    lock.unlock();
+    G4AutoLock lock(&pntupleMutex, std::defer_lock);
     mutex toolsLock(lock);
-    auto result = ntupleDescription->GetNtuple()->end_fill(toolsLock, *rfile);
+    auto result = ntupleDescription->GetNtuple()->end_fill(toolsLock, rfile);
 
     if (!result)
     {

@@ -26,45 +26,45 @@
 /// \file ch3.cc
 /// \brief Main program of the channeling/ch3 example
 
-#include "DetectorConstruction.hh"
 #include "ActionInitialization.hh"
+#include "DetectorConstruction.hh"
+#include "FTFP_BERT.hh"
 
+#include "G4CoherentPairProductionPhysics.hh"
+#include "G4FastSimulationPhysics.hh"
 #include "G4RunManagerFactory.hh"
 #include "G4SteppingVerbose.hh"
-#include "G4UImanager.hh"
-#include "FTFP_BERT.hh"
-#include "G4FastSimulationPhysics.hh"
-#include "G4CoherentPairProductionPhysics.hh"
-
-#include "G4VisExecutive.hh"
-#include "G4UIExecutive.hh"
-
-#include "Randomize.hh"
 #include "G4Timer.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4VisExecutive.hh"
+#include "Randomize.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-int main(int argc,char** argv)
+int main(int argc, char** argv)
 {
   // Get current time
   G4Timer* theTimer = new G4Timer();
   theTimer->Start();
-  
+
   // Choose the Random engine
   G4Random::setTheEngine(new CLHEP::RanecuEngine);
   CLHEP::HepRandom::setTheSeed(0.);
-  
-  //use G4SteppingVerboseWithUnits
+
+  // use G4SteppingVerboseWithUnits
   G4int precision = 4;
   G4SteppingVerbose::UseBestUnit(precision);
 
   // Detect interactive mode (if no arguments) and define UI session
   G4UIExecutive* ui = nullptr;
-  if ( argc == 1 ) { ui = new G4UIExecutive(argc, argv); }
-  
+  if (argc == 1)
+  {
+    ui = new G4UIExecutive(argc, argv);
+  }
+
   // Construct the default run manager
-  auto* runManager =
-    G4RunManagerFactory::CreateRunManager(G4RunManagerType::Default);
+  auto* runManager = G4RunManagerFactory::CreateRunManager(G4RunManagerType::Default);
 
   // Set mandatory initialization classes
   //
@@ -81,11 +81,11 @@ int main(int argc,char** argv)
   fastSimulationPhysics->ActivateFastSimulation("e-");
   fastSimulationPhysics->ActivateFastSimulation("e+");
   // -- Attach the fast simulation physics constructor to the physics list:
-  physicsList->RegisterPhysics( fastSimulationPhysics );
+  physicsList->RegisterPhysics(fastSimulationPhysics);
 
   // Create coherent pair production physics
   G4CoherentPairProductionPhysics* coherentPairProductionPhysics =
-      new G4CoherentPairProductionPhysics();
+    new G4CoherentPairProductionPhysics();
   // CAUTION: using default for channeling model name "ChannelingModel" and
   // the region name "Crystal" (see DetectorConstruction).
 
@@ -108,13 +108,15 @@ int main(int argc,char** argv)
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
   // Process macro or start UI session
-  if ( ! ui ) {
+  if (!ui)
+  {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
-    UImanager->ApplyCommand(command+fileName);
+    UImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     // interactive mode
     UImanager->ApplyCommand("/control/execute init_vis.mac");
     ui->SessionStart();
@@ -128,12 +130,11 @@ int main(int argc,char** argv)
 
   delete visManager;
   delete runManager;
-  
+
   theTimer->Stop();
   G4cout << "Execution terminated" << G4endl;
   G4cout << (*theTimer) << G4endl;
   delete theTimer;
-  
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....

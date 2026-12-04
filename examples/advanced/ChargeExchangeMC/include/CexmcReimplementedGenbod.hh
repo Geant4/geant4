@@ -36,7 +36,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -47,31 +47,28 @@
 
 #include "CexmcPhaseSpaceGenerator.hh"
 
-
-class  CexmcReimplementedGenbod : public CexmcPhaseSpaceGenerator
+class CexmcReimplementedGenbod : public CexmcPhaseSpaceGenerator
 {
-    public:
-        CexmcReimplementedGenbod();
+  public:
+    CexmcReimplementedGenbod();
 
-    public:
-        G4double  Generate( void );
+  public:
+    G4double Generate(void);
 
-    private:
-        void      ParticleChangeHook( void );
+  private:
+    void ParticleChangeHook(void);
 
-        void      FermiEnergyDepStatusChangeHook( void );
+    void FermiEnergyDepStatusChangeHook(void);
 
-        void      SetMaxWeight( void );
+    void SetMaxWeight(void);
 
-    private:
-        G4double  maxWeight;
+  private:
+    G4double maxWeight;
 
-        G4int     nmbOfOutputParticles;
+    G4int nmbOfOutputParticles;
 
-    private:
-        static const G4int  maxParticles = 18;
+  private:
+    static const G4int maxParticles = 18;
 };
 
-
 #endif
-

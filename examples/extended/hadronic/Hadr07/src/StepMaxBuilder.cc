@@ -48,7 +48,8 @@ void StepMaxBuilder::ConstructProcess()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
     if (process->IsApplicable(*particle)) pmanager->AddDiscreteProcess(process);

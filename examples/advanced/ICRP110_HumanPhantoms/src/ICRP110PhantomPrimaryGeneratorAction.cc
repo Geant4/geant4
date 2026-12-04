@@ -26,9 +26,10 @@
 // Code developed by:
 // S.Guatelli, M. Large and A. Malaroda, University of Wollongong
 //
-// 
+//
 //
 #include "ICRP110PhantomPrimaryGeneratorAction.hh"
+
 #include "G4Event.hh"
 #include "G4GeneralParticleSource.hh"
 
@@ -44,6 +45,5 @@ ICRP110PhantomPrimaryGeneratorAction::~ICRP110PhantomPrimaryGeneratorAction()
 
 void ICRP110PhantomPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  fParticleGun -> GeneratePrimaryVertex(anEvent);
+  fParticleGun->GeneratePrimaryVertex(anEvent);
 }
-

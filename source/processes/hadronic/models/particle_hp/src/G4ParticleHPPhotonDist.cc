@@ -289,7 +289,7 @@ G4ReactionProductVector* G4ParticleHPPhotonDist::GetPhotons(G4double anEnergy)
   // the partial cross-section case is not all in this yet.
   if (actualMult.Get() == nullptr)
   {
-    actualMult.Get() = new std::vector<G4int>(nDiscrete);
+    actualMult.Put(new std::vector<G4int>(nDiscrete));
   }
   G4int i, ii, iii;
   G4int nSecondaries = 0;

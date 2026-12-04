@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -37,12 +37,12 @@
 //
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
-#ifndef IORTGeometryController_hh
-#define IORTGeometryController_hh 1
+#ifndef IORTGEOMETRYCONTROLLER_HH
+#define IORTGEOMETRYCONTROLLER_HH
 
-#include "globals.hh"
 #include "G4String.hh"
 #include "G4VUserDetectorConstruction.hh"
+#include "globals.hh"
 
 /**
  * Controller for geometry selection
@@ -53,18 +53,18 @@
  */
 class IORTGeometryController
 {
-public:
-  IORTGeometryController();
-  ~IORTGeometryController();
+  public:
+    IORTGeometryController();
+    ~IORTGeometryController();
 
-  /**
-   * Select a geometry by name.
-   */
-  void SetGeometry(G4String);
-  void UpdateGeometry();
+    /**
+     * Select a geometry by name.
+     */
+    void SetGeometry(G4String);
+    void UpdateGeometry();
 
-private:
-  void registerGeometry(G4VUserDetectorConstruction *detector);
+  private:
+    void registerGeometry(G4VUserDetectorConstruction* detector);
 };
 
 #endif

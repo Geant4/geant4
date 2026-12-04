@@ -27,11 +27,12 @@
 #define ANALYSISMANAGER_HH
 
 #include "globals.hh"
+
 #include <fstream>
 
-class AnalysisManager {
-
-public:
+class AnalysisManager
+{
+  public:
     // The analysis class is designed to be a singleton (i.e. only one instance can exist).
     // A member function called Instance is defined, which allows the user to get
     // a pointer to the existing instance or to create it, if it does not yet exist.
@@ -47,7 +48,7 @@ public:
     // Member function used to dump hits
     void Score(G4double depositedEnergy);
 
-protected:
+  protected:
     // Constructor (protected)
     explicit AnalysisManager();
 
@@ -56,14 +57,14 @@ protected:
 
     // Prevent copying
     AnalysisManager(const AnalysisManager& only);
-    
+
     auto operator=(const AnalysisManager& only) -> const AnalysisManager&;
 
-private:    
-    static AnalysisManager* instance; // The static instance of the AnalysisManager class
-    
+  private:
+    static AnalysisManager* instance;  // The static instance of the AnalysisManager class
+
     std::ofstream dataFile1;
-    
+
     std::ofstream dataFile2;
 };
-#endif // ANALYSISMANAGER_HH
+#endif  // ANALYSISMANAGER_HH

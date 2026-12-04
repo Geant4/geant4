@@ -58,4 +58,3 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS nanobeam DESTINATION bin)
-

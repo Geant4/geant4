@@ -1,5 +1,8 @@
 # - Build of external packages, if required
 
+# Keep bundled dependencies in separate translation units, including after updates.
+set(CMAKE_UNITY_BUILD OFF)
+
 if(NOT GEANT4_USE_SYSTEM_CLHEP)
   add_subdirectory(clhep)
 endif()
@@ -31,7 +34,7 @@ if(NOT GEANT4_USE_SYSTEM_PTL)
   add_subdirectory(ptl)
 
   # Ensure include path is available from build dir in scripts
-  set_property(GLOBAL APPEND PROPERTY GEANT4_BUILDTREE_INCLUDE_DIRS 
+  set_property(GLOBAL APPEND PROPERTY GEANT4_BUILDTREE_INCLUDE_DIRS
     ${CMAKE_CURRENT_SOURCE_DIR}/ptl/include)
 
   # Adapt targets to G4 naming scheme, whether

@@ -25,8 +25,8 @@
 //
 // (copied from B1EventAction)
 
-#ifndef EventAction_h
-#define EventAction_h 1
+#ifndef EVENTACTION_H
+#define EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
@@ -38,19 +38,17 @@ class RunAction;
 
 class EventAction : public G4UserEventAction
 {
-public:
-  explicit EventAction(RunAction* runAction);
-  virtual ~EventAction()=default;
+  public:
+    explicit EventAction(RunAction* runAction);
+    virtual ~EventAction() = default;
 
-  virtual void BeginOfEventAction(const G4Event* event) override;
-  virtual void EndOfEventAction(const G4Event* event) override;
+    virtual void BeginOfEventAction(const G4Event* event) override;
+    virtual void EndOfEventAction(const G4Event* event) override;
 
-  void AddEdep(G4double edep) { fEdep += edep; }
+    void AddEdep(G4double edep) { fEdep += edep; }
 
-private:
-  RunAction* fRunAction;
-  G4double   fEdep;
+  private:
+    RunAction* fRunAction;
+    G4double fEdep;
 };
 #endif
-
-    

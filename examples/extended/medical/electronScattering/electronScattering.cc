@@ -53,7 +53,8 @@ int main(int argc, char** argv)
   // Creating run manager
   auto runManager = G4RunManagerFactory::CreateRunManager();
 
-  if (argc == 3) {
+  if (argc == 3)
+  {
     G4int nThreads = G4UIcommand::ConvertToInt(argv[2]);
     runManager->SetNumberOfThreads(nThreads);
   }
@@ -73,7 +74,8 @@ int main(int argc, char** argv)
   // get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (nullptr != ui) {
+  if (nullptr != ui)
+  {
     // interactive mode
     visManager = new G4VisExecutive;
     visManager->Initialize();
@@ -81,7 +83,8 @@ int main(int argc, char** argv)
     delete ui;
     delete visManager;
   }
-  else {
+  else
+  {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];

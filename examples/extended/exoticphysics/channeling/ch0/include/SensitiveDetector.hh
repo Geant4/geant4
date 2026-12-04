@@ -26,8 +26,8 @@
 /// \file SensitiveDetector.hh
 /// \brief Definition of the SensitiveDetector class
 
-#ifndef SensitiveDetector_h
-#define SensitiveDetector_h 1
+#ifndef SENSITIVEDETECTOR_H
+#define SENSITIVEDETECTOR_H
 
 #include "SensitiveDetectorHit.hh"
 

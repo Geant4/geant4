@@ -26,8 +26,8 @@
 /// \file ElectronBenchmarkDetector.hh
 /// \brief Definition of the ElectronBenchmarkDetector class
 
-#ifndef ElectronBenchmarkDetector_h
-#define ElectronBenchmarkDetector_h 1
+#ifndef ELECTRONBENCHMARKDETECTOR_H
+#define ELECTRONBENCHMARKDETECTOR_H
 
 #include "G4Cache.hh"
 #include "G4ThreeVector.hh"

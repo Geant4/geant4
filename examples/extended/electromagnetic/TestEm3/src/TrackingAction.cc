@@ -29,65 +29,76 @@
 #include "TrackingAction.hh"
 
 #include "DetectorConstruction.hh"
-#include "Run.hh"
 #include "EventAction.hh"
+#include "Run.hh"
 
-#include "G4RunManager.hh"
-#include "G4Positron.hh"
 #include "G4PhysicalConstants.hh"
+#include "G4Positron.hh"
+#include "G4RunManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-TrackingAction::TrackingAction(DetectorConstruction* det,EventAction* evt)
-:fDetector(det),fEventAct(evt)
-{ }
- 
+TrackingAction::TrackingAction(DetectorConstruction* det, EventAction* evt)
+  : fDetector(det), fEventAct(evt)
+{}
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void TrackingAction::PreUserTrackingAction(const G4Track* track )
+void TrackingAction::PreUserTrackingAction(const G4Track* track)
 {
-  //get Run
-  Run* run = static_cast<Run*>(
-             G4RunManager::GetRunManager()->GetNonConstCurrentRun());
-             
+  // get Run
+  Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
+
   // Energy flow initialisation for primary particle
   //
-  if (track->GetTrackID() == 1) {
+  if (track->GetTrackID() == 1)
+  {
     G4int Idnow = 1;
-    if (track->GetVolume() != fDetector->GetphysiWorld()) {
+    if (track->GetVolume() != fDetector->GetphysiWorld())
+    {
       // unique identificator of layer+absorber
       const G4VTouchable* touchable = track->GetTouchable();
       G4int absorNum = touchable->GetCopyNumber();
       G4int layerNum = touchable->GetReplicaNumber(1);
-      Idnow = (fDetector->GetNbOfAbsor())*layerNum + absorNum;
+      Idnow = (fDetector->GetNbOfAbsor()) * layerNum + absorNum;
     }
-    
+
     G4double Eflow = track->GetKineticEnergy();
-    if (track->GetDefinition() == G4Positron::Positron()) {
-      Eflow += 2*electron_mass_c2;
+    // Internal calorimeter flow includes the positron annihilation contribution,
+    // consistently with SteppingAction, to reconstruct deposited energy.
+    // This convention is separate from world-boundary kinetic-energy leakage.
+    if (track->GetDefinition() == G4Positron::Positron())
+    {
+      Eflow += 2 * electron_mass_c2;
     }
-         
-    //flux artefact, if primary vertex is inside the calorimeter   
-    for (G4int pl=1; pl<=Idnow; ++pl) {run->SumEnergyFlow(pl, Eflow);}
-  } else {
+    Eflow *= track->GetWeight();
+
+    // flux artefact, if primary vertex is inside the calorimeter
+    for (G4int pl = 1; pl <= Idnow; ++pl)
+    {
+      run->SumEnergyFlow(pl, Eflow);
+    }
+  }
+  else
+  {
     run->AddSecondaryTrack(track);
   }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void TrackingAction::PostUserTrackingAction(const G4Track* track )
+void TrackingAction::PostUserTrackingAction(const G4Track* track)
 {
- // energy leakage
- G4StepStatus status = track->GetStep()->GetPostStepPoint()->GetStepStatus();
- if (status == fWorldBoundary) {
+  // World-boundary leakage contains kinetic energy only.
+  // Rest energy is not added for escaping positrons; annihilation energy
+  // is included only through the actual deposits and secondary transport.
+  G4StepStatus status = track->GetStep()->GetPostStepPoint()->GetStepStatus();
+  if (status == fWorldBoundary)
+  {
     G4double eleak = track->GetKineticEnergy();
-    if (track->GetDefinition() == G4Positron::Positron()) {
-      eleak += 2*electron_mass_c2;
-    }
+    eleak *= track->GetWeight();
     fEventAct->SumEnergyLeak(eleak);
- }
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-

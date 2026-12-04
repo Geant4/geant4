@@ -57,7 +57,8 @@ G4double MyMollerBhabhaModel::ComputeDEDXPerVolume(const G4Material* material,
   G4double th = 0.25 * sqrt(Zeff) * keV;
   G4double tkin = kineticEnergy;
   G4bool lowEnergy = false;
-  if (kineticEnergy < th) {
+  if (kineticEnergy < th)
+  {
     tkin = th;
     lowEnergy = true;
   }
@@ -75,13 +76,15 @@ G4double MyMollerBhabhaModel::ComputeDEDXPerVolume(const G4Material* material,
   G4double dedx;
 
   // electron
-  if (isElectron) {
+  if (isElectron)
+  {
     dedx = log(2.0 * (tau + 2.0) / eexc2) - 1.0 - beta2 + log((tau - d) * d) + tau / (tau - d)
            + (0.5 * d * d + (2.0 * tau + 1.) * log(1. - d / tau)) / gamma2;
 
     // positron
   }
-  else {
+  else
+  {
     G4double d2 = d * d * 0.5;
     G4double d3 = d2 * d / 1.5;
     G4double d4 = d3 * d * 3.75;
@@ -110,7 +113,8 @@ G4double MyMollerBhabhaModel::ComputeDEDXPerVolume(const G4Material* material,
 
   // lowenergy extrapolation
 
-  if (lowEnergy) {
+  if (lowEnergy)
+  {
     if (kineticEnergy >= lowLimit)
       dedx *= sqrt(tkin / kineticEnergy);
     else

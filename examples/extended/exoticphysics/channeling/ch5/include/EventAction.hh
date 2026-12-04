@@ -30,60 +30,60 @@
 //
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef EventAction_h
-#define EventAction_h 1
-
-#include "G4UserEventAction.hh"
-
-#include "globals.hh"
-#include <iostream>
-#include <fstream>
-#include <map>
+#ifndef EVENTACTION_H
+#define EVENTACTION_H
 
 #include "Run.hh"
+
 #include "G4RunManager.hh"
+#include "G4UserEventAction.hh"
+#include "globals.hh"
+
+#include <fstream>
+#include <iostream>
+#include <map>
 
 class RunAction;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-/// Event action class. Used to score the energy deposited per event in some 
+/// Event action class. Used to score the energy deposited per event in some
 /// important volumes (radiator, converter and spheres of a granluar traget).
 
 class EventAction : public G4UserEventAction
 {
-public:
+  public:
     EventAction();
     ~EventAction() override = default;
 
     void BeginOfEventAction(const G4Event* event) override;
     void EndOfEventAction(const G4Event* event) override;
 
-    //custom methods 
-    inline void SetVerbose(G4int val) {fVerboseLevel = val;}
-    inline G4int GetVerbose() const {return fVerboseLevel;}
-    
-    G4int GetEventID() const {
-        return G4RunManager::GetRunManager()->GetCurrentEvent()->GetEventID();
+    // custom methods
+    inline void SetVerbose(G4int val) { fVerboseLevel = val; }
+    inline G4int GetVerbose() const { return fVerboseLevel; }
+
+    G4int GetEventID() const
+    {
+      return G4RunManager::GetRunManager()->GetCurrentEvent()->GetEventID();
     }
-    
-    void AddEdepRad(G4double val) {fEdepRad += val;}
-    void AddEdepConv(G4double val) {fEdepConv += val;}
-    
+
+    void AddEdepRad(G4double val) { fEdepRad += val; }
+    void AddEdepConv(G4double val) { fEdepConv += val; }
+
     void AddEdepInSpheres(G4int, G4double);
 
-private:
+  private:
     G4int fSensitiveDetector_ID = -1;
     G4int fVerboseLevel = 0;
-    
+
     G4double fEdepRad = 0.;
     G4double fEdepConv = 0.;
-    
+
     G4int fNSpheres = 0.;
-    std::map<G4int,G4double> fEdepSpheres;
+    std::map<G4int, G4double> fEdepSpheres;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

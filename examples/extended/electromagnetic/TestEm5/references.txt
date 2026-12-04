@@ -6,7 +6,7 @@
     angle distribution (with tails!)
  2. L.A.Kulchitsky, G.D.Latyshev Phys.Rev. 61, 254. (1942)
     2.25 MeV e-, different targets
-    theta0 of the angle distribution, no tails 
+    theta0 of the angle distribution, no tails
  3. H.Bichsel Phys.Rev. 112, 182. (1958)
     few MeV protons, diff. targets, theta0
  4. B.Gottschalk et al. NIM B74, 467 (1993)
@@ -25,7 +25,7 @@
     7.3 and 11.7 GeV/c muons, Cu target
     angle distr. (small angles)
  9. C.Michelet et al. NIM B181, 157 (2001)
-    2.5 MeV p and alpha, lateral distr. after mylar foils 
+    2.5 MeV p and alpha, lateral distr. after mylar foils
 
   Transmission, backscattering, dose, energy deposit etc.
 
@@ -35,7 +35,7 @@
     transmission coeff, angle and energy distr. of
     transmitted electrons, reflection coeff,
     angle distr. of reflected electrons,
-    energy deposit as a function of depth,    
+    energy deposit as a function of depth,
  10. D.H.Rester and J.H. Derrickson
      J.Appl.Phys. 12, 714 (1971)
      transmission of 1 MeV and 2.5 MeV e-,Al,Au
@@ -56,7 +56,7 @@
      e- backscatt. coeffs , 4-40 keV, Z=5-92 (numbers!)
  15. T.Tabata et al. NIM 94, 509 (1971)
      empirical formula for e- backscattering,
-     comparison with data+references 
+     comparison with data+references
  16. V.A.Kuzminikh et al. NIM 118, 269 (1974)
      empirical formula for e+ backscattering , comparison with data
      0.1-20 MeV, arbitrary Z
@@ -69,13 +69,13 @@
      and diff. targets
  19. P.G.Coleman et al. J.Phys: Condens.Matter 4,  10311(1992)
      1 - 50 keV e+ backscattering, diff. angles of incidence,
-     diff. targets , bs coeffs(numbers!). 
+     diff. targets , bs coeffs(numbers!).
  20. G.R.Massoumi et al. Phys.Rev. B 47, 11007(1993)
-     e-/e+ bs, T < 100 keV,very detailed MC calculation + data 
+     e-/e+ bs, T < 100 keV,very detailed MC calculation + data
  21. H.Bichsel
      Rev.Mod.Phys. 60, 663 (1988)
      Energy deposit in Si detectors (e+-,p,pi, diff.energies/
-     detector thicknesses)         
+     detector thicknesses)
  22. M.J.Berger et al. NIM 69, 181(1969).
      Energy deposit of 250 keV - 1 MeV e- in Si counters,
      energy deposit distributions

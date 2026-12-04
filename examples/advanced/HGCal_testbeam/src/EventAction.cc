@@ -28,14 +28,17 @@
 #include "SiPMHit.hh"
 #include "SiliconPixelHit.hh"
 
-#include "G4Event.hh"
-#include "G4SDManager.hh"
-#include "G4GenericMessenger.hh"
 #include "G4AnalysisManager.hh"
+#include "G4Event.hh"
+#include "G4GenericMessenger.hh"
+#include "G4SDManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-EventAction::EventAction() : G4UserEventAction() { DefineCommands(); }
+EventAction::EventAction() : G4UserEventAction()
+{
+  DefineCommands();
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -43,7 +46,8 @@ EventAction::~EventAction() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void EventAction::BeginOfEventAction(const G4Event *) {
+void EventAction::BeginOfEventAction(const G4Event*)
+{
   fPrimariesPDG.clear();
   fPrimariesEnergy.clear();
   fPrimariesX.clear();
@@ -72,22 +76,22 @@ void EventAction::BeginOfEventAction(const G4Event *) {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void EventAction::EndOfEventAction(const G4Event *event) {
+void EventAction::EndOfEventAction(const G4Event* event)
+{
   // sanity check
-  if (event->GetNumberOfPrimaryVertex() == 0)
-    return;
+  if (event->GetNumberOfPrimaryVertex() == 0) return;
 
   auto analysisManager = G4AnalysisManager::Instance();
   analysisManager->FillNtupleIColumn(0, event->GetEventID());
   // fill for all primary input particles
-  for (G4int iVertex = 0; iVertex < event->GetNumberOfPrimaryVertex();
-       iVertex++) {
+  for (G4int iVertex = 0; iVertex < event->GetNumberOfPrimaryVertex(); iVertex++)
+  {
     auto vertex = event->GetPrimaryVertex(iVertex);
     fPrimariesX.push_back(vertex->GetX0() / CLHEP::cm);
     fPrimariesY.push_back(vertex->GetY0() / CLHEP::cm);
     fPrimariesZ.push_back(vertex->GetZ0() / CLHEP::cm);
-    for (G4int iParticle = 0; iParticle < vertex->GetNumberOfParticle();
-         iParticle++) {
+    for (G4int iParticle = 0; iParticle < vertex->GetNumberOfParticle(); iParticle++)
+    {
       auto particle = vertex->GetPrimary(iParticle);
       fPrimariesPDG.push_back(particle->GetPDGcode());
       fPrimariesEnergy.push_back(particle->GetTotalEnergy() / CLHEP::GeV);
@@ -101,16 +105,17 @@ void EventAction::EndOfEventAction(const G4Event *event) {
   // HGCAL EE + FH
   collId = sdManager->GetCollectionID("SiliconPixelHitCollection");
   auto hc = hce->GetHC(collId);
-  if (!hc)
-    return;
+  if (!hc) return;
   double esumHGCAL = 0;
   double cogzHGCAL = 0;
   int NhitsHGCAL = 0;
-  for (unsigned int i = 0; i < hc->GetSize(); ++i) {
-    auto hit = static_cast<SiliconPixelHit *>(hc->GetHit(i));
+  for (unsigned int i = 0; i < hc->GetSize(); ++i)
+  {
+    auto hit = static_cast<SiliconPixelHit*>(hc->GetHit(i));
     hit->Digitise(fHitTimeCut / CLHEP::ns, fToaThreshold / CLHEP::keV);
 
-    if (hit->isValidHit()) {
+    if (hit->isValidHit())
+    {
       fSiHitsID.push_back(hit->ID());
       fSiHitsX.push_back(hit->GetX());
       fSiHitsY.push_back(hit->GetY());
@@ -126,8 +131,7 @@ void EventAction::EndOfEventAction(const G4Event *event) {
       cogzHGCAL += hit->GetZ() * hit->GetEdep();
     }
   }
-  if (esumHGCAL > 0)
-    cogzHGCAL /= esumHGCAL;
+  if (esumHGCAL > 0) cogzHGCAL /= esumHGCAL;
 
   analysisManager->FillNtupleDColumn(23, esumHGCAL / CLHEP::GeV);
   analysisManager->FillNtupleDColumn(24, cogzHGCAL);
@@ -136,16 +140,17 @@ void EventAction::EndOfEventAction(const G4Event *event) {
   // AHCAL
   collId = sdManager->GetCollectionID("SiPMHitCollection");
   hc = hce->GetHC(collId);
-  if (!hc)
-    return;
+  if (!hc) return;
   double esumAHCAL = 0;
   double cogzAHCAL = 0;
   int NhitsAHCAL = 0;
-  for (unsigned int i = 0; i < hc->GetSize(); ++i) {
-    auto hit = static_cast<SiPMHit *>(hc->GetHit(i));
+  for (unsigned int i = 0; i < hc->GetSize(); ++i)
+  {
+    auto hit = static_cast<SiPMHit*>(hc->GetHit(i));
     hit->Digitise(-1, 0);
 
-    if (hit->isValidHit()) {
+    if (hit->isValidHit())
+    {
       fSiPMhitsID.push_back(hit->ID());
       fSiPMhitsX.push_back(hit->GetX());
       fSiPMhitsY.push_back(hit->GetY());
@@ -160,8 +165,7 @@ void EventAction::EndOfEventAction(const G4Event *event) {
       cogzAHCAL += hit->GetZ() * hit->GetEdep();
     }
   }
-  if (esumAHCAL > 0)
-    cogzAHCAL /= esumAHCAL;
+  if (esumAHCAL > 0) cogzAHCAL /= esumAHCAL;
 
   analysisManager->FillNtupleDColumn(26, esumAHCAL / CLHEP::GeV);
   analysisManager->FillNtupleDColumn(27, cogzAHCAL);
@@ -172,22 +176,20 @@ void EventAction::EndOfEventAction(const G4Event *event) {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void EventAction::DefineCommands() {
-
-  fMessenger = new G4GenericMessenger(this, "/HGCalTestbeam/hits/",
-                                      "Primary generator control");
+void EventAction::DefineCommands()
+{
+  fMessenger = new G4GenericMessenger(this, "/HGCalTestbeam/hits/", "Primary generator control");
 
   // time cut command
-  auto &timeCutCmd = fMessenger->DeclarePropertyWithUnit(
-      "timeCut", "ns", fHitTimeCut,
-      "Size of time window for hit digitalisation");
+  auto& timeCutCmd = fMessenger->DeclarePropertyWithUnit(
+    "timeCut", "ns", fHitTimeCut, "Size of time window for hit digitalisation");
   timeCutCmd.SetParameterName("timeCut", true);
   timeCutCmd.SetRange("timeCut>=-1");
   timeCutCmd.SetDefaultValue("-1");
 
   // toa threshold command
-  auto &toaThresholdCmd = fMessenger->DeclarePropertyWithUnit(
-      "toaThreshold", "keV", fToaThreshold, "Threshold for TOA activation");
+  auto& toaThresholdCmd = fMessenger->DeclarePropertyWithUnit("toaThreshold", "keV", fToaThreshold,
+                                                              "Threshold for TOA activation");
   toaThresholdCmd.SetParameterName("toaThreshold", true);
   toaThresholdCmd.SetRange("toaThreshold>=0");
   toaThresholdCmd.SetDefaultValue("0");

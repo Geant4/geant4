@@ -1,7 +1,7 @@
-#!/bin/bash -l 
+#!/bin/bash -l
 msg="=== $BASH_SOURCE :"
 
-./check.sh 
+./check.sh
 [ $? -ne 0 ] && echo $msg check failed && exit 1
 
 extra_logging(){
@@ -35,7 +35,7 @@ genstep_skips
 export OPTICKS_EMBEDDED_COMMANDLINE="pro"
 
 # appends to the embedded commandline
-#export OPTICKS_EMBEDDED_COMMANDLINE_EXTRA="--rngmax 10 --trivial"   # trivial changes the generate.cu kernel 
+#export OPTICKS_EMBEDDED_COMMANDLINE_EXTRA="--rngmax 10 --trivial"   # trivial changes the generate.cu kernel
 export OPTICKS_EMBEDDED_COMMANDLINE_EXTRA="--rngmax 100"
 
 
@@ -49,4 +49,4 @@ cmd="CaTS $PWD/gdml/G4Opticks_$SY.gdml macros/muon_noIO.mac"
 #cmd="gdb -ex r --args $cmd"   # uncomment to run under debugger
 
 echo $cmd
-eval $cmd 
+eval $cmd

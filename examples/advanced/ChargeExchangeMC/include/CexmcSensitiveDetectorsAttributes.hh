@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,39 +46,27 @@
 
 #include <G4String.hh>
 
-
-enum  CexmcDetectorType
+enum CexmcDetectorType
 {
-    CexmcEDDetector,
-    CexmcTPDetector,
-    CexmcNumberOfDetectorTypes
+  CexmcEDDetector,
+  CexmcTPDetector,
+  CexmcNumberOfDetectorTypes
 };
 
-
-enum  CexmcDetectorRole
+enum CexmcDetectorRole
 {
-    CexmcMonitorDetectorRole,
-    CexmcVetoCounterDetectorRole,
-    CexmcCalorimeterDetectorRole,
-    CexmcTargetDetectorRole,
-    CexmcNumberOfDetectorRoles
+  CexmcMonitorDetectorRole,
+  CexmcVetoCounterDetectorRole,
+  CexmcCalorimeterDetectorRole,
+  CexmcTargetDetectorRole,
+  CexmcNumberOfDetectorRoles
 };
 
+const G4String CexmcDetectorTypeName[CexmcNumberOfDetectorTypes] = {"ED", "TP"};
 
-const G4String  CexmcDetectorTypeName[ CexmcNumberOfDetectorTypes ] =
-{
-    "ED", "TP"
-};
+const G4String CexmcDetectorRoleName[CexmcNumberOfDetectorRoles] = {"Monitor", "VetoCounter",
+                                                                    "Calorimeter", "Target"};
 
-
-const G4String  CexmcDetectorRoleName[ CexmcNumberOfDetectorRoles ] =
-{
-    "Monitor", "VetoCounter", "Calorimeter", "Target"
-};
-
-
-const G4String  CexmcCalorimeterRegionName( "Calorimeter" );
-
+const G4String CexmcCalorimeterRegionName("Calorimeter");
 
 #endif
-

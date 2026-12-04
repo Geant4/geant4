@@ -22,7 +22,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Also in packaging:
   - packaging/rpm/geant4.spec
 - There is a comment in tests/tools/ctest/g4-setup.sh:
-  - # skip system provided qt3: 
+  - # skip system provided qt3:
 
 ## 2025-08-28 Ben Morgan (config-V11-03-01)
 - Replace linking to G4processes library with linking to the two

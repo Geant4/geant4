@@ -29,6 +29,7 @@
 #include "TimeStepAction.hh"
 
 #include "DetectorConstruction.hh"
+
 #include "G4AnalysisManager.hh"
 #include "G4IT.hh"
 #include "G4ITTrackHolder.hh"
@@ -38,21 +39,21 @@
 
 TimeStepAction::TimeStepAction()
 {
-  fpDetector = dynamic_cast<const DetectorConstruction *>(
+  fpDetector = dynamic_cast<const DetectorConstruction*>(
     G4RunManager::GetRunManager()->GetUserDetectorConstruction());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void TimeStepAction::Save(const G4MolecularConfiguration *molconf)
+void TimeStepAction::Save(const G4MolecularConfiguration* molconf)
 {
   const G4int moleculeID = molconf->GetMoleculeID();
-  const G4String &moleculeName = molconf->GetFormatedName();
-  G4TrackList *trackList = G4ITTrackHolder::Instance()->GetMainList(moleculeID);
+  const G4String& moleculeName = molconf->GetFormatedName();
+  G4TrackList* trackList = G4ITTrackHolder::Instance()->GetMainList(moleculeID);
 
   if (trackList == nullptr) return;
 
-  for(const G4Track* track : *trackList)
+  for (const G4Track* track : *trackList)
   {
     SaveMoleculeInfo(track, moleculeID, moleculeName);
   }
@@ -60,16 +61,16 @@ void TimeStepAction::Save(const G4MolecularConfiguration *molconf)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void TimeStepAction::
-SaveMoleculeInfo(const G4Track *track, const G4int molID,
-                 const G4String & /*moleculeName*/)
+void TimeStepAction::SaveMoleculeInfo(const G4Track* track, const G4int molID,
+                                      const G4String& /*moleculeName*/)
 {
-  G4AnalysisManager *analysisManager = G4AnalysisManager::Instance();
-  if (!analysisManager->IsActive()) {
+  G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
+  if (!analysisManager->IsActive())
+  {
     return;
   }
 
-  const G4ThreeVector &position = track->GetPosition();
+  const G4ThreeVector& position = track->GetPosition();
   // H_{3}O^{1} ID = 0
   // OH^{-1}    ID = 1
   // OH^{0}     ID = 2
@@ -83,10 +84,13 @@ SaveMoleculeInfo(const G4Track *track, const G4int molID,
   const G4double yp = position.y();
   const G4double zp = position.z();
   const G4double R = std::sqrt(xp * xp + yp * yp + zp * zp) / nm;
-  if (molID < 7) {
+  if (molID < 7)
+  {
     constexpr G4int offset = 10;
     analysisManager->FillH1(molID + offset, R);
-  } else {
+  }
+  else
+  {
     analysisManager->FillH1(17, R);
   }
 }
@@ -96,14 +100,15 @@ SaveMoleculeInfo(const G4Track *track, const G4int molID,
 void TimeStepAction::UserPreTimeStepAction()
 {
   // Loop over defined molecules
-  G4ConfigurationIterator it =
-    G4MoleculeTable::Instance()->GetConfigurationIterator();
+  G4ConfigurationIterator it = G4MoleculeTable::Instance()->GetConfigurationIterator();
 
   const G4double time = G4Scheduler::Instance()->GetGlobalTime();
 
-  if (time == 1. * us) {
-    while (it()) {
-      const G4MolecularConfiguration *molconf = it.value();
+  if (time == 1. * us)
+  {
+    while (it())
+    {
+      const G4MolecularConfiguration* molconf = it.value();
       Save(molconf);
     }
   }

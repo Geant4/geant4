@@ -38,6 +38,7 @@
 //
 
 #include "SteppingMessenger.hh"
+
 #include "SteppingAction.hh"
 
 #include "G4UIcmdWithAnInteger.hh"
@@ -69,7 +70,8 @@ SteppingMessenger::~SteppingMessenger()
 
 void SteppingMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fKillCmd) {
+  if (command == fKillCmd)
+  {
     fSteppingAction->SetKillStatus(fKillCmd->GetNewIntValue(newValue));
   }
 }

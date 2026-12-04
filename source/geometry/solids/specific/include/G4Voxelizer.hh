@@ -28,9 +28,15 @@
 // Class description:
 //
 // Voxelizer for tessellated surfaces and solids positioning in 3D space,
-// used in G4TessellatedSolid and G4MultiUnion.
+// used in G4TessellatedSolid and G4MultiUnion. Can also be used in solids
+// requiring voxelisation along a subset of axes.
 
-// Author: Marek Gayer (CERN), 19.10.2012 - Created
+// Original author: Marek Gayer (CERN), 19.10.2012
+//
+// CHANGE HISTORY
+// --------------
+// 08.07.2026 G.Cosmo (CERN) - Extended to axes voxelisation
+// 11.09.2026 G.Cosmo (CERN) - Optimised voxelisation for solids
 // --------------------------------------------------------------------
 #ifndef G4VOXELIZER_HH
 #define G4VOXELIZER_HH
@@ -42,7 +48,6 @@
 #include "G4VFacet.hh"
 #include "G4VSolid.hh"
 
-#include <map>
 #include <string>
 #include <vector>
 
@@ -62,7 +67,9 @@ struct G4VoxelInfo
 /**
  * @brief G4Voxelizer is a tool for generating the optimisation structure
  * of tessellated surfaces and solids positioned in 3D space; it is used in
- * G4TessellatedSolid and G4MultiUnion.
+ * G4TessellatedSolid and G4MultiUnion. Can also be used in solids requiring
+ * voxelisation along a subset of axes.
+ *
  * @ingroup geometry_solids_specific
  */
 
@@ -78,6 +85,8 @@ class G4Voxelizer
 
     /**
      * Builds the voxelisation structure for solids positioned in space.
+     * Stores shared candidate lists directly, merging slices as needed to
+     * bound cell and candidate-reference storage linearly in the solid count.
      *  @param[in] solids The list of solids.
      *  @param[in] transforms The associated transformation in space.
      */
@@ -86,8 +95,14 @@ class G4Voxelizer
     /**
      * Builds the voxelisation structure for facets forming a shape.
      *  @param[in] facets The list of facets.
+     *  @param[in] buildSafetyVoxels Build coarse candidate lists for safety queries.
      */
-    void Voxelize(std::vector<G4VFacet*>& facets);
+    void Voxelize(std::vector<G4VFacet*>& facets, G4bool buildSafetyVoxels = true);
+
+    /**
+     * Discards navigation data, retaining voxelisation settings.
+     */
+    void Clear();
 
     /**
      * Displays the dX, dY, dZ, pX, pY and pZ for each node.
@@ -198,10 +213,12 @@ class G4Voxelizer
 
     /**
      * Setters/getter for the maximum number of voxels.
+     * A zero component in reductionRatio collapses the corresponding axis
+     * to one slice, allowing voxelisation along the remaining axis/axes.
      */
     void SetMaxVoxels(G4int max);
     void SetMaxVoxels(const G4ThreeVector& reductionRatio);
-    inline G4int GetMaxVoxels(G4ThreeVector& ratioOfReduction);
+    inline G4int GetMaxVoxels(G4ThreeVector& ratioOfReduction) const;
 
     /**
      * Logger returning the size of total allocated memory.
@@ -220,6 +237,12 @@ class G4Voxelizer
     inline G4int GetTotalCandidates() const;
     static void SetDefaultVoxelsCount(G4int count);
     static G4int GetDefaultVoxelsCount();
+
+    /**
+     * Returns an immutable candidate list for the voxel containing point.
+     * Empty outside the voxelised bounds; valid until Clear()/Voxelize().
+     */
+    inline const std::vector<G4int>& GetCandidates(const G4ThreeVector& point) const;
 
   private:
 
@@ -245,6 +268,7 @@ class G4Voxelizer
      * Build utilities.
      */
     void BuildEmpty();
+    void BuildSolidCandidates();
     void BuildBoundaries();
     void BuildReduceVoxels(std::vector<G4double> fBoundaries[], G4ThreeVector reductionRatio);
     void BuildReduceVoxels2(std::vector<G4double> fBoundaries[], G4ThreeVector reductionRatio);
@@ -256,6 +280,7 @@ class G4Voxelizer
     void BuildBoundingBox();
     void BuildBoundingBox(G4ThreeVector& amin, G4ThreeVector& amax, G4double tolerance = 0.0);
     void SetReductionRatio(G4int maxVoxels, G4ThreeVector& reductionRatio);
+    unsigned int GetCandidateMaskWord(G4int word, G4int totalCandidates) const;
 
   private:
 
@@ -285,19 +310,23 @@ class G4Voxelizer
 
     std::vector<G4VoxelBox> fVoxelBoxes;
     std::vector<std::vector<G4int>> fVoxelBoxesCandidates;
-    mutable std::map<G4int, std::vector<G4int>> fCandidates;
 
-    const std::vector<G4int> fNoCandidates;
+    /** Voxels refer to immutable, shared candidate lists. Equal lists occur
+        frequently in adjacent slices, especially around planar caps. */
+    std::vector<G4int> fCandidateIndices;
+    std::vector<std::vector<G4int>> fCandidates;
+
+    inline static const std::vector<G4int> fNoCandidates{};
 
     long long fCountOfVoxels;
 
     G4int fNPerSlice;
 
+    /** Array of box limits on the 3 cartesian axis. */
     std::vector<G4VoxelBox> fBoxes;
-    // Array of box limits on the 3 cartesian axis
 
+    /** Sorted and if need skimmed fBoundaries along X,Y,Z axis. */
     std::vector<G4double> fBoundaries[3];
-    // Sorted and if need skimmed fBoundaries along X,Y,Z axis
 
     std::vector<G4int> fCandidatesCounts[3];
 

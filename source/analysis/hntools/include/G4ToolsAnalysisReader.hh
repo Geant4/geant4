@@ -35,11 +35,11 @@
 #include "G4VAnalysisReader.hh"
 #include "globals.hh"
 
-#include "tools/histo/h1d"
-#include "tools/histo/h2d"
-#include "tools/histo/h3d"
-#include "tools/histo/p1d"
-#include "tools/histo/p2d"
+#include "tools/histo/h1d.hh"
+#include "tools/histo/h2d.hh"
+#include "tools/histo/h3d.hh"
+#include "tools/histo/p1d.hh"
+#include "tools/histo/p2d.hh"
 
 template<unsigned int DIM, typename HT>
 class G4THnToolsManager;

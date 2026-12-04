@@ -28,8 +28,8 @@
 
 // Setup from Y. Watase et al, NIM A248  (1986) 379-388 (fig.7; Li, e-, 2 Gev/c)
 
-#ifndef DetectorWatase86_h
-#define DetectorWatase86_h 1
+#ifndef DETECTORWATASE86_H
+#define DETECTORWATASE86_H
 
 #include "RadiatorDescription.hh"
 

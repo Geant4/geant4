@@ -563,6 +563,7 @@ G4DecayTable* G4VRadioactiveDecay::LoadDecayTable(const G4Ions* theIon)
     // Initialize variables used for reading in radioactive decay data
     G4bool floatMatch(false);
     const G4int nMode = G4RadioactiveDecayModeSize;
+    G4String rejectedModes[nMode];
     G4double modeTotalBR[nMode] = {0.0};
     G4double modeSumBR[nMode];
     for (G4int i = 0; i < nMode; ++i)
@@ -720,6 +721,23 @@ G4DecayTable* G4VRadioactiveDecay::LoadDecayTable(const G4Ions* theIon)
             b /= 100.;
             daughterFloatLevel = G4Ions::FloatLevelBase(daughterFloatFlag.back());
 
+            // Reject negative-Q transitions for all implemented spontaneous modes
+            // before constructing channels or normalising their branching ratios.
+            const G4bool spontaneousMode =
+              (theDecayMode >= BetaMinus && theDecayMode <= SpFission) || theDecayMode == Triton;
+            if (spontaneousMode && c < 0.0)
+            {
+              std::istringstream modeStream(inputLine);
+              modeStream >> rejectedModes[theDecayMode];
+              G4ExceptionDescription ed;
+              ed << "Discarding " << rejectedModes[theDecayMode] << " transition for "
+                 << theIon->GetParticleName() << " to daughter excitation energy " << a << " MeV"
+                 << " (floating level " << daughterFloatFlag << ") with negative Q value " << c
+                 << " MeV.";
+              G4Exception("G4VRadioactiveDecay::LoadDecayTable()", "HAD_RDM_101", JustWarning, ed);
+              continue;
+            }
+
             switch (theDecayMode)
             {
               case BetaMinus: {
@@ -873,6 +891,23 @@ G4DecayTable* G4VRadioactiveDecay::LoadDecayTable(const G4Ions* theIon)
         }  // if char == P
       }  // if char != #
     }  // While
+
+    for (G4int mode = 0; mode < nMode; ++mode)
+    {
+      if (!rejectedModes[mode].empty() && modeTotalBR[mode] > 0.0 && modeSumBR[mode] <= 0.0)
+      {
+        // Losing an entire mode would implicitly renormalise analog decays,
+        // while biased decays and chain rates would retain the incomplete BRs.
+        // Require corrected data rather than assign that probability to other modes.
+        G4ExceptionDescription ed;
+        ed << "No energetically allowed " << rejectedModes[mode] << " transition remains for "
+           << theIon->GetParticleName() << " with mode branching ratio " << modeTotalBR[mode]
+           << ". The decay scheme cannot be used without corrected decay data.";
+        delete theDecayTable;
+        G4Exception("G4VRadioactiveDecay::LoadDecayTable()", "HAD_RDM_102", FatalException, ed);
+        return nullptr;
+      }
+    }
 
     // Go through the decay table and make sure that the branching ratios are
     // correctly normalised.

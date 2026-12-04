@@ -26,8 +26,8 @@
 /// \file ExN04Field.hh
 /// \brief Definition of the ExN04Field class
 
-#ifndef ExN04Field_H
-#define ExN04Field_H 1
+#ifndef EXN04FIELD_H
+#define EXN04FIELD_H
 
 #include "G4MagneticField.hh"
 #include "globals.hh"

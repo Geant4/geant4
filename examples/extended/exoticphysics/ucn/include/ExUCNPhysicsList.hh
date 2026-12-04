@@ -26,8 +26,8 @@
 /// \file ExUCNPhysicsList.hh
 /// \brief Definition of the ExUCNPhysicsList class
 
-#ifndef ExUCNPhysicsList_h
-#define ExUCNPhysicsList_h 1
+#ifndef EXUCNPHYSICSLIST_H
+#define EXUCNPHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 

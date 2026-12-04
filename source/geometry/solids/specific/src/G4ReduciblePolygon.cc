@@ -34,6 +34,8 @@
 
 #include "globals.hh"
 
+#include <vector>
+
 // Constructor: with simple arrays
 //
 G4ReduciblePolygon::G4ReduciblePolygon(const G4double a[], const G4double b[], G4int n)
@@ -545,6 +547,41 @@ G4bool G4ReduciblePolygon::BisectedBy(G4double a1, G4double b1, G4double a2, G4d
   } while (curr != nullptr);
 
   return false;
+}
+
+// IsConvex
+//
+G4bool G4ReduciblePolygon::IsConvex() const
+{
+  if (numVertices < 3) return false;
+
+  std::vector<const ABVertex*> vertex;
+  vertex.reserve(numVertices);
+  for (const ABVertex* current = vertexHead; current != nullptr; current = current->next)
+  {
+    vertex.push_back(current);
+  }
+  if (vertex.size() < 3) return false;
+
+  G4int orientation = 0;
+  for (std::size_t i = 0; i < vertex.size(); ++i)
+  {
+    const auto* a = vertex[i];
+    const auto* b = vertex[(i + 1) % vertex.size()];
+    const auto* c = vertex[(i + 2) % vertex.size()];
+    const G4double abA = b->a - a->a;
+    const G4double abB = b->b - a->b;
+    const G4double bcA = c->a - b->a;
+    const G4double bcB = c->b - b->b;
+    const G4double scale = std::hypot(abA, abB) * std::hypot(bcA, bcB);
+    if (scale == 0.) continue;
+    const G4double turn = (abA * bcB - abB * bcA) / scale;
+    if (std::fabs(turn) <= 32. * DBL_EPSILON) continue;
+    const G4int sign = turn > 0. ? 1 : -1;
+    if (orientation != 0 && sign != orientation) return false;
+    orientation = sign;
+  }
+  return orientation != 0;
 }
 
 // Area

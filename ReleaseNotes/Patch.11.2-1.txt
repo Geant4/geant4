@@ -53,7 +53,7 @@ List of fixes included in this public patch since the public release 11.2.0:
       o G4IonICRU73Data: fix for the case when target material has an element
         with Z>92; improved debug printouts. In the Lindhard-Sorensen model to
         compute dEdx the first try is to take it from ICRU73 or ICRU90 data,
-        if this class returns zero, then dEdx is computed from G4GenericIon 
+        if this class returns zero, then dEdx is computed from G4GenericIon
         and effective charge. Addressing problem report #2586.
     + utils
       o G4VEmProcess, G4VEnergyLossProcess: minor CPU optimisation with
@@ -141,7 +141,7 @@ List of fixes included in this public patch since the public release 11.2.0:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 11.2 series.
   o  Technical notes distributed for release 11.2 are also applicable and

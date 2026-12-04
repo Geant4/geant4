@@ -31,7 +31,7 @@
 
 #include "G4MPIntupleMerger.hh"
 
-#include "toolx/mpi/wrmpi"
+#include "toolx/mpi/wrmpi.hh"
 
 #include "G4RootMpiAnalysisManager.hh"
 #include "G4ios.hh"

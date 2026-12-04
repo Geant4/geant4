@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,69 +44,63 @@
 #ifndef CEXMC_EXCEPTION_HH
 #define CEXMC_EXCEPTION_HH
 
-#include <stdexcept>
 #include <G4Types.hh>
+#include <stdexcept>
 
-
-enum  CexmcExceptionType
+enum CexmcExceptionType
 {
-    CexmcUnknownException,
-    CexmcSystemException,
-    CexmcEventActionIsNotInitialized,
-    CexmcCmdLineParseException,
-    CexmcPreinitException,
-    CexmcFileCompressException,
-    CexmcReadProjectIncomplete,
-    CexmcProjectExists,
-    CexmcCmdIsNotAllowed,
-    CexmcBadAngularRange,
-    CexmcBadThreshold,
-    CexmcBadCalorimeterTriggerAlgorithm,
-    CexmcBadOCVetoAlgorithm,
-    CexmcBadOCVetoFraction,
-    CexmcCalorimeterRegionNotInitialized,
-    CexmcCalorimeterGeometryDataNotInitialized,
-    CexmcMultipleDetectorRoles,
-    CexmcKinematicsException,
-    CexmcPoorEventData,
-    CexmcIncompatibleGeometry,
-    CexmcIncompleteProductionModel,
-    CexmcIncompatibleProductionModel,
-    CexmcBeamAndIncidentParticlesMismatch,
-    CexmcInvalidAngularRange,
+  CexmcUnknownException,
+  CexmcSystemException,
+  CexmcEventActionIsNotInitialized,
+  CexmcCmdLineParseException,
+  CexmcPreinitException,
+  CexmcFileCompressException,
+  CexmcReadProjectIncomplete,
+  CexmcProjectExists,
+  CexmcCmdIsNotAllowed,
+  CexmcBadAngularRange,
+  CexmcBadThreshold,
+  CexmcBadCalorimeterTriggerAlgorithm,
+  CexmcBadOCVetoAlgorithm,
+  CexmcBadOCVetoFraction,
+  CexmcCalorimeterRegionNotInitialized,
+  CexmcCalorimeterGeometryDataNotInitialized,
+  CexmcMultipleDetectorRoles,
+  CexmcKinematicsException,
+  CexmcPoorEventData,
+  CexmcIncompatibleGeometry,
+  CexmcIncompleteProductionModel,
+  CexmcIncompatibleProductionModel,
+  CexmcBeamAndIncidentParticlesMismatch,
+  CexmcInvalidAngularRange,
 #ifdef CEXMC_USE_CUSTOM_FILTER
-    CexmcCFBadSource,
-    CexmcCFParseError,
-    CexmcCFUninitialized,
-    CexmcCFUninitializedVector,
-    CexmcCFUnexpectedContext,
-    CexmcCFUnexpectedFunction,
-    CexmcCFUnexpectedVariable,
-    CexmcCFUnexpectedVariableUsage,
-    CexmcCFUnexpectedVectorIndex,
+  CexmcCFBadSource,
+  CexmcCFParseError,
+  CexmcCFUninitialized,
+  CexmcCFUninitializedVector,
+  CexmcCFUnexpectedContext,
+  CexmcCFUnexpectedFunction,
+  CexmcCFUnexpectedVariable,
+  CexmcCFUnexpectedVariableUsage,
+  CexmcCFUnexpectedVectorIndex,
 #endif
-    CexmcWeirdException
+  CexmcWeirdException
 };
 
-
-class  CexmcException : public std::exception
+class CexmcException : public std::exception
 {
-    public:
-        explicit CexmcException( CexmcExceptionType  type );
+  public:
+    explicit CexmcException(CexmcExceptionType type);
 
-        ~CexmcException() throw();
+    ~CexmcException() throw();
 
-    public:
-        const char *  what( void ) const throw();
+  public:
+    const char* what(void) const throw();
 
-    private:
-        CexmcExceptionType  type;
+  private:
+    CexmcExceptionType type;
 };
 
-
-void  ThrowExceptionIfProjectIsRead( CexmcExceptionType  type,
-                                     G4bool  extraCond = true );
-
+void ThrowExceptionIfProjectIsRead(CexmcExceptionType type, G4bool extraCond = true);
 
 #endif
-

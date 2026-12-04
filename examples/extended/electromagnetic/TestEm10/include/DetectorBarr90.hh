@@ -28,8 +28,8 @@
 
 // Setuo from G.D. Barr et al NIM A294 (1990) 465-472 (fig.11)
 
-#ifndef DetectorBarr90_h
-#define DetectorBarr90_h 1
+#ifndef DETECTORBARR90_H
+#define DETECTORBARR90_H
 
 #include "RadiatorDescription.hh"
 

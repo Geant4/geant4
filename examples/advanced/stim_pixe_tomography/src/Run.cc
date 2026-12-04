@@ -56,14 +56,17 @@ void Run::Merge(const G4Run* run)
   G4cout << "--------------Merge is called---------------" << G4endl;
   const Run* localRun = static_cast<const Run*>(run);
 
-  for (size_t i = 0; i != localRun->gammaAtExit.size(); i++) {
+  for (size_t i = 0; i != localRun->gammaAtExit.size(); i++)
+  {
     gammaAtExit.push_back(localRun->gammaAtExit[i]);
   }
-  for (size_t i = 0; i != localRun->gammaAtCreation.size(); i++) {
+  for (size_t i = 0; i != localRun->gammaAtCreation.size(); i++)
+  {
     gammaAtCreation.push_back(localRun->gammaAtCreation[i]);
   }
 
-  for (size_t i = 0; i != localRun->protonAtExit.size(); i++) {
+  for (size_t i = 0; i != localRun->protonAtExit.size(); i++)
+  {
     protonAtExit.push_back(localRun->protonAtExit[i]);
   }
 
@@ -82,14 +85,16 @@ void Run::EndOfRun()
 
   RunInfo runInfo((uint8_t)fProjectionIndex, (uint16_t)fSliceIndex, (uint16_t)fPixelIndex);
 
-  if (isPIXE) {
+  if (isPIXE)
+  {
     runInfo.nbParticle = (uint32_t)gammaAtCreation.size();
     WriteFile("GammaAtCreation.dat", runInfo, gammaAtCreation);
 
     runInfo.nbParticle = (uint32_t)gammaAtExit.size();
     WriteFile("GammaAtExit.dat", runInfo, gammaAtExit);
   }
-  else {
+  else
+  {
     runInfo.nbParticle = (uint32_t)protonAtExit.size();
     WriteFile("ProtonAtExit.dat", runInfo, protonAtExit);
   }
@@ -123,13 +128,16 @@ void Run::FillProtonAtExit(ParticleInfo protonInfo)
 
 void Run::ClearVecs()
 {
-  if (gammaAtExit.size()) {
+  if (gammaAtExit.size())
+  {
     gammaAtExit.clear();
   }
-  if (gammaAtCreation.size()) {
+  if (gammaAtCreation.size())
+  {
     gammaAtCreation.clear();
   }
-  if (protonAtExit.size()) {
+  if (protonAtExit.size())
+  {
     protonAtExit.clear();
   }
 }
@@ -137,16 +145,19 @@ void Run::ClearVecs()
 void Run::WriteFile(const std::string fName, RunInfo& runInfo, std::vector<ParticleInfo>& vec)
 {
   std::ofstream ofs;
-  if (runID) {
+  if (runID)
+  {
     ofs.open(fName.c_str(),
              std::ios::out | std::ios::app | std::ios::binary);  // appendix
   }
-  else {
+  else
+  {
     // if runId ==0, delete the existing file and create a new file
     ofs.open(fName.c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
   }
   ofs.write((const char*)&runInfo, sizeof(RunInfo));
-  if (vec.size()) {
+  if (vec.size())
+  {
     ofs.write((const char*)vec.data(), sizeof(ParticleInfo) * vec.size());
   }
 
@@ -154,7 +165,8 @@ void Run::WriteFile(const std::string fName, RunInfo& runInfo, std::vector<Parti
 }
 G4int Run::GetCurrentProjection()
 {
-  if (fResumeProjIndex > fNbProjections - 1) {
+  if (fResumeProjIndex > fNbProjections - 1)
+  {
     G4Exception("fResumeProjIndex", "Run::GetCurrentProjection()", FatalException,
                 "To resume a simulation, the start of index of projection must be lower than the "
                 "maximal index");

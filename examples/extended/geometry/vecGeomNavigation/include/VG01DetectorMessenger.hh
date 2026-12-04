@@ -26,8 +26,8 @@
 /// \file VG01DetectorMessenger.hh
 /// \brief Definition of the VG01DetectorMessenger class
 
-#ifndef VG01DetectorMessenger_hh
-#define VG01DetectorMessenger_hh 1
+#ifndef VG01DETECTORMESSENGER_HH
+#define VG01DETECTORMESSENGER_HH
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

@@ -108,6 +108,7 @@ class G4GeometryWorkspace
   private:  // Helper pointers - can be per instance or shared
 
     G4LVManager* fpLogicalVolumeSIM;
+    G4LVMutableManager* fpLogicalVolumeMutableSIM;
     G4PVManager* fpPhysicalVolumeSIM;
     G4PVRManager* fpReplicaSIM;
     G4RegionManager* fpRegionSIM;
@@ -117,6 +118,7 @@ class G4GeometryWorkspace
     // Store SubInstanceManager object pointers (SIM pointers)
 
     G4LVData* fLogicalVolumeOffset;
+    G4LVMutableData* fLogicalVolumeMutableOffset;
     G4PVData* fPhysicalVolumeOffset;
     G4ReplicaData* fReplicaOffset;
     G4RegionData* fRegionOffset;

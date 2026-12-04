@@ -160,12 +160,13 @@ std::vector<std::string> Particles::sortedIDs( bool a_orderIsAscending ) const {
 void Particles::print( ) const {
 
     std::cout << "particles:" << std::endl;
+    static const std::string indent( "  " );
 
     std::vector<std::string> IDs = sortedIDs( );
     for( std::vector<std::string>::const_iterator iter = IDs.begin( ); iter != IDs.end( ); ++iter ) {
         Particle const &particle = m_particles.at( *iter );
 
-        particle.print( "  " );
+        particle.print( indent );
     }
 }
 

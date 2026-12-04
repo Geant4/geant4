@@ -26,22 +26,21 @@
 /// \file Manager.hh
 /// \brief Definition of the RadioBio::Manager class
 
-#ifndef RadiobiologyManager_h
-#define RadiobiologyManager_h 1
+#ifndef RADIOBIOLOGYMANAGER_H
+#define RADIOBIOLOGYMANAGER_H
 
 #include "VRadiobiologicalQuantity.hh"
 
 #include <map>
+
 namespace RadioBio
 {
 
 class ManagerMessenger;
 
+/// Owns and coordinates all radiobiological quantities.
 class Manager
 {
-  private:
-    Manager() = default;
-
   public:
     // Singleton structure
     ~Manager();
@@ -67,12 +66,14 @@ class Manager
     void DigestAccumulables();
 
     // Register a Quantity
-    bool Register(VRadiobiologicalQuantity*, G4String);
+    G4bool Register(VRadiobiologicalQuantity*, const G4String&);
 
     // Hook for a quantity given the name
-    VRadiobiologicalQuantity* GetQuantity(G4String);
+    VRadiobiologicalQuantity* GetQuantity(const G4String&);
 
   private:
+    Manager() = default;
+
     // Map with all the radiobiological quantities.
     // The string is the key to access the proper class
     std::map<G4String, VRadiobiologicalQuantity*> fQuantities = {};
@@ -82,4 +83,4 @@ class Manager
 
 }  // namespace RadioBio
 
-#endif  // RadioBioManager_h
+#endif  // RADIOBIOLOGYMANAGER_H

@@ -18,5 +18,3 @@
 
 /control/loop zoom.loop theZoom 8 7 -0.01
 /control/loop zoom.loop theZoom 7 1.7 -0.1
-
-

@@ -46,7 +46,8 @@ TrackingAction::~TrackingAction() {}
 void TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
 {
   // extract Projected Range of primary particle
-  if (aTrack->GetTrackID() == 1) {
+  if (aTrack->GetTrackID() == 1)
+  {
     Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
     G4double x = aTrack->GetPosition().x() - run->GetOffsetX();
     run->AddProjRange(x);

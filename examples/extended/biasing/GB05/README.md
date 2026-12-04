@@ -1,4 +1,4 @@
-\page ExampleGB05 Example GB05 
+\page ExampleGB05 Example GB05
 
 ## Splitting by cross-section
 
@@ -30,7 +30,7 @@ biasing to apply) and a biasing operation (applying these decisions) are defined
 These are:
 	  GB05BOptrSplitAndKillByCrossSection for the operator,
 	  GB05BOptnSplitAndKillByCrossSection for the operation.
-	  
+
 The operator is created in the detector construction, and receives here the
 names of the absorbing/destroying processes to counterbalance for.
 At tracking time, it collects the up to date cross-section of these processes
@@ -42,7 +42,3 @@ distance to "interaction" with a classical exponential. If it wins the race
 (ie it proposes the smallest of the interaction distances among all processes)
 its GenerateBiasingFinalState(...) method is called, and it applies splitting
 or killing (Russian roulette) if the track moves forward or backward.
-
-
-    
-    

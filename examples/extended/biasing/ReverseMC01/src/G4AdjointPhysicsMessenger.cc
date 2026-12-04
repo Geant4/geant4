@@ -132,32 +132,41 @@ G4AdjointPhysicsMessenger::~G4AdjointPhysicsMessenger()
 
 void G4AdjointPhysicsMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fUsepIonisationCmd) {
+  if (command == fUsepIonisationCmd)
+  {
     fPhysicsList->SetUseProtonIonisation(fUsepIonisationCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fUseBremCmd) {
+  else if (command == fUseBremCmd)
+  {
     fPhysicsList->SetUseBrem(fUseBremCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fUseComptonCmd) {
+  else if (command == fUseComptonCmd)
+  {
     fPhysicsList->SetUseCompton(fUseComptonCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fUseMSCmd) {
+  else if (command == fUseMSCmd)
+  {
     fPhysicsList->SetUseMS(fUseMSCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fUsePEEffectCmd) {
+  else if (command == fUsePEEffectCmd)
+  {
     fPhysicsList->SetUsePEEffect(fUsePEEffectCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fUseGammaConversionCmd) {
+  else if (command == fUseGammaConversionCmd)
+  {
     fPhysicsList->SetUseGammaConversion(fUseGammaConversionCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fUseEgainFluctuationCmd) {
+  else if (command == fUseEgainFluctuationCmd)
+  {
     fPhysicsList->SetUseEgainFluctuation(fUseEgainFluctuationCmd->GetNewBoolValue(newValue));
   }
 
-  else if (command == fSetEminAdjModelsCmd) {
+  else if (command == fSetEminAdjModelsCmd)
+  {
     fPhysicsList->SetEminAdjModels(fSetEminAdjModelsCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fSetEmaxAdjModelsCmd) {
+  else if (command == fSetEmaxAdjModelsCmd)
+  {
     fPhysicsList->SetEmaxAdjModels(fSetEmaxAdjModelsCmd->GetNewDoubleValue(newValue));
   }
 }

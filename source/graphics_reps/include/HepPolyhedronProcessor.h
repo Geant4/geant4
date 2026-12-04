@@ -54,7 +54,7 @@ public:
 //private:
   bool execute1(HepPolyhedron&,const std::vector<unsigned int>&);
 private:
-  std::vector<op_t> m_ops; 
+  std::vector<op_t> m_ops;
 };
 
 #endif /* HEP_POLYHEDRONPROCESSOR_HH */

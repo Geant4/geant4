@@ -118,11 +118,13 @@ G4double G4UEllipticalCone::GetSemiAxisMin() const
 void G4UEllipticalCone::SetSemiAxis(G4double x, G4double y, G4double z)
 {
   Base_t::SetParameters(x, y, z, GetZTopCut());
+  fRebuildPolyhedron = true;
 }
 
 void G4UEllipticalCone::SetZCut(G4double newzTopCut)
 {
   Base_t::SetParameters(GetSemiAxisX(), GetSemiAxisY(), GetZMax(), newzTopCut);
+  fRebuildPolyhedron = true;
 }
 
 //////////////////////////////////////////////////////////////////////////

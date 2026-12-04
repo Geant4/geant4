@@ -45,7 +45,6 @@
 #include "TestParameters.hh"
 
 #include "G4Colour.hh"
-#include "G4GeometryManager.hh"
 #include "G4LogicalVolume.hh"
 #include "G4LogicalVolumeStore.hh"
 #include "G4Material.hh"
@@ -255,7 +254,8 @@ void DetectorConstruction::DefineMaterials()
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
-  if (nullptr != fPhysWorld) {
+  if (nullptr != fPhysWorld)
+  {
     return fPhysWorld;
   }
 
@@ -311,7 +311,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   G4VisAttributes* color2 = new G4VisAttributes(G4Colour(0.0, 0.3, 0.7));
   fLogicDetector->SetVisAttributes(color2);
 
-  if (0.0 == fGasMat->GetIonisation()->GetMeanEnergyPerIonPair()) {
+  if (0.0 == fGasMat->GetIonisation()->GetMeanEnergyPerIonPair())
+  {
     SetPairEnergy(20 * eV);
   }
   return fPhysWorld;
@@ -334,14 +335,17 @@ void DetectorConstruction::SetGasMaterial(const G4String& name)
   G4Material* mat = G4Material::GetMaterial(name, false);
 
   // create the material by its name
-  if (!mat) {
+  if (!mat)
+  {
     mat = G4NistManager::Instance()->FindOrBuildMaterial(name);
   }
 
-  if (mat && mat != fGasMat) {
+  if (mat && mat != fGasMat)
+  {
     G4cout << "### New target material: " << mat->GetName() << G4endl;
     fGasMat = mat;
-    if (fLogicDetector) {
+    if (fLogicDetector)
+    {
       fLogicDetector->SetMaterial(mat);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
@@ -356,14 +360,17 @@ void DetectorConstruction::SetContainerMaterial(const G4String& name)
   G4Material* mat = G4Material::GetMaterial(name, false);
 
   // create the material by its name
-  if (!mat) {
+  if (!mat)
+  {
     mat = G4NistManager::Instance()->FindOrBuildMaterial(name);
   }
 
-  if (mat && mat != fWindowMat) {
+  if (mat && mat != fWindowMat)
+  {
     G4cout << "### New material for container: " << mat->GetName() << G4endl;
     fWindowMat = mat;
-    if (fLogicContainer) {
+    if (fLogicContainer)
+    {
       fLogicContainer->SetMaterial(mat);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
@@ -378,14 +385,17 @@ void DetectorConstruction::SetWorldMaterial(const G4String& name)
   G4Material* mat = G4Material::GetMaterial(name, false);
 
   // create the material by its name
-  if (!mat) {
+  if (!mat)
+  {
     mat = G4NistManager::Instance()->FindOrBuildMaterial(name);
   }
 
-  if (mat && mat != fWorldMaterial) {
+  if (mat && mat != fWorldMaterial)
+  {
     G4cout << "### New World material: " << mat->GetName() << G4endl;
     fWorldMaterial = mat;
-    if (fLogicWorld) {
+    if (fLogicWorld)
+    {
       fLogicWorld->SetMaterial(mat);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
@@ -396,11 +406,13 @@ void DetectorConstruction::SetWorldMaterial(const G4String& name)
 
 void DetectorConstruction::SetGasThickness(G4double val)
 {
-  if (val <= 0.0) {
+  if (val <= 0.0)
+  {
     return;
   }
   fGasThickness = val;
-  if (nullptr != fPhysWorld) {
+  if (nullptr != fPhysWorld)
+  {
     ChangeGeometry();
   }
 }
@@ -409,11 +421,13 @@ void DetectorConstruction::SetGasThickness(G4double val)
 
 void DetectorConstruction::SetGasRadius(G4double val)
 {
-  if (val <= 0.0) {
+  if (val <= 0.0)
+  {
     return;
   }
   fGasRadius = val;
-  if (nullptr != fPhysWorld) {
+  if (nullptr != fPhysWorld)
+  {
     ChangeGeometry();
   }
 }
@@ -422,11 +436,13 @@ void DetectorConstruction::SetGasRadius(G4double val)
 
 void DetectorConstruction::SetContainerThickness(G4double val)
 {
-  if (val <= 0.0) {
+  if (val <= 0.0)
+  {
     return;
   }
   fWindowThick = val;
-  if (nullptr != fPhysWorld) {
+  if (nullptr != fPhysWorld)
+  {
     ChangeGeometry();
   }
 }
@@ -435,7 +451,8 @@ void DetectorConstruction::SetContainerThickness(G4double val)
 
 void DetectorConstruction::SetPairEnergy(G4double val)
 {
-  if (val > 0.0) {
+  if (val > 0.0)
+  {
     fGasMat->GetIonisation()->SetMeanEnergyPerIonPair(val);
   }
 }
@@ -460,6 +477,8 @@ void DetectorConstruction::ChangeGeometry()
 
   fSolidDetector->SetOuterRadius(fGasRadius);
   fSolidDetector->SetZHalfLength(fGasThickness * 0.5);
+
+  G4RunManager::GetRunManager()->GeometryHasBeenModified();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

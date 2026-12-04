@@ -1,5 +1,5 @@
 # Macro file for example B5
-# 
+#
 # To be run preferably in batch, without graphics:
 # % exampleB5 run2.mac
 #
@@ -8,10 +8,10 @@
 #
 /run/initialize
 #
-#  turn off randomization 
+#  turn off randomization
 #
 /B5/generator/randomizePrimary FALSE
-/B5/generator/sigmaMomentum 0. 
+/B5/generator/sigmaMomentum 0.
 /B5/generator/sigmaAngle 0.
 /run/verbose 1
 /run/printProgress 0
@@ -39,4 +39,3 @@
 /analysis/setFileName B5_e+
 /analysis/ntuple/setFileName 0 B5ntuple_e+
 /run/beamOn 30
-

@@ -26,8 +26,8 @@
 /// \file PrimaryGeneratorAction.hh
 /// \brief Definition of the RadioBio::PrimaryGeneratorAction class
 
-#ifndef RadiobiologyPrimaryGeneratorAction_h
-#define RadiobiologyPrimaryGeneratorAction_h 1
+#ifndef RADIOBIOLOGYPRIMARYGENERATORACTION_H
+#define RADIOBIOLOGYPRIMARYGENERATORACTION_H
 
 #include "G4GeneralParticleSource.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"
@@ -38,16 +38,16 @@ class G4Event;
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
+// Forward declaration of other radiobiology classes
 class DetectorConstruction;
 
+/// Generates primary particles using the general particle source.
 class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
   public:
     PrimaryGeneratorAction(DetectorConstruction* det);
     ~PrimaryGeneratorAction() override;
 
-  public:
     void GeneratePrimaries(G4Event*) override;
 
     G4GeneralParticleSource* GetGeneralParticleSource() { return fGPS; }
@@ -59,4 +59,4 @@ class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 
 }  // namespace RadioBio
 
-#endif  // PrimaryGeneratorAction_h
+#endif  // RADIOBIOLOGYPRIMARYGENERATORACTION_H

@@ -26,20 +26,19 @@
 /// \file TrackerSD.hh
 /// \brief Definition of the TrackerSD class
 
-#ifndef TrackerSD_h
-#define TrackerSD_h 1
-
-#include "G4VSensitiveDetector.hh"
+#ifndef TRACKERSD_H
+#define TRACKERSD_H
 
 #include "TrackerHit.hh"
+
+#include "G4VSensitiveDetector.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class TrackerSD : public G4VSensitiveDetector
 {
   public:
-    TrackerSD(const G4String& name, const G4String& hitsCollectionName,
-              G4int depthIdx = 0);
+    TrackerSD(const G4String& name, const G4String& hitsCollectionName, G4int depthIdx = 0);
     ~TrackerSD() override;
 
     // methods from base class

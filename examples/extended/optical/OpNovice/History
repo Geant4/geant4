@@ -69,8 +69,8 @@ October 29, 2019 D. Sawkey (OpNovice-V10-05-00)
 - remove unused surface parameters
 
 July 31, 2018 I. Hrivnacova (OpNovice-V10-04-02)
-- Macro review: 
-  - Added test for /OpNovice/phys/cerenkovMaxPhotons command at the end 
+- Macro review:
+  - Added test for /OpNovice/phys/cerenkovMaxPhotons command at the end
     of OpNovice.in macro
   - Updated README files
 
@@ -169,10 +169,10 @@ October 25, 2013 P. Gumplinger (OpNovice-V09-06-07)
 - make MultiThread (MT) capable
 
 27 May 2013, I.Hrivnacova (OpNovice-V09-06-04)
-- Updated .README file 
+- Updated .README file
 
 27 May 2013, I.Hrivnacova (OpNovice-V09-06-03)
-- Apply Examples Coding Guidelines 
+- Apply Examples Coding Guidelines
   (data members/base class initialization)
 
 13 May 2013 P. Gumplinger (OpNovice-V09-06-02)
@@ -184,7 +184,7 @@ October 25, 2013 P. Gumplinger (OpNovice-V09-06-07)
 18 Dec 2012 I. Hrivnacova (OpNovice-V09-06-00)
 - Fixed CMake build: removed add_custom_target(..)
 
-17 Dec 2012 P. Gumplinger 
+17 Dec 2012 P. Gumplinger
 - move the example to /extended/optical/novice (from /novice/N06) and
   rename N06 to OpNovice
 
@@ -228,7 +228,7 @@ October 25, 2013 P. Gumplinger (OpNovice-V09-06-07)
 
 07th May 2008 J.Allison (exampleN06-V09-01-00)
 - Protected "/control/execute vis.mac" with G4VIS_USE flag.
-     
+
 30 Sept 2007 Peter Gumplinger (exampleN06-V09-00-00)
 - adjust to the G4Cerenkov process now being a G4VDiscreteProcess
 
@@ -256,9 +256,9 @@ October 18th 2006 J.Allison  (exampleN06-V08-01-00)
 
 16 May 2005 Peter Gumplinger (exampleN06-V07-00-01)
 - use SetProcessOrdering for theDecayProces
-     
+
 11 May 2005 Michel Maire (exampleN06-V07-00-00)
-- UI command cerenkovMaxPhotons available in Idle state only 
+- UI command cerenkovMaxPhotons available in Idle state only
 
 3rd May 2005 John Allison  (examples-V07-00-03)
 - Replaced vis manager with G4VisExecutive.
@@ -282,17 +282,17 @@ November 13, 2003 John Allison
 
 October 24, 2003 Michel Maire (exampleN06-V05-02-01)
 - PhysicsList: AddProcess(Bremsstrahlung,-1,3,3) ..etc..
-     
+
 October 06, 2003 Michel Maire (exampleN06-V05-02-00)
 - Cosmetic cleanup of material definition
 
 April 17, 2003 Peter Gumplinger (exampleN06-V05-00-03)
 - Changed OpWaterSurface to dielectric_dielectric in class
   ExN06DetectorConstruction
-     
+
 March 26, 2003 Michel Maire (exampleN06-V05-00-02)
 - G4PVPlacement in logical mother
-     
+
 Febuary 11, 2003 Michel Maire (exampleN06-V05-00-01)
 - Added a blank in steppingVerbose !
 
@@ -303,7 +303,7 @@ January 23, 2003 Michel Maire (exampleN06-V05-00-00)
 
 November 21, 2002 Peter Gumplinger (exampleN06-V04-01-02)
 - exampleN06.out output changed because of small change in G4Scintillation
- 
+
 November 14, 2002 Peter Gumplinger (exampleN06-V04-01-01)
 - Reduced the scintillation photon yield to reduce the output size
 
@@ -327,7 +327,7 @@ June 17, 2000 John Allison  (exampleN06-V01-01-00)
 - Updated exampleN06.out for geant4-01-01-ref-06.
 
 16th April 1999 Hisaya Kurashige
-- Modified ExN06RunAction 
+- Modified ExN06RunAction
 - Modified ExN06PhysicsList::SetCuts
 
 21st August 1998 John Allison

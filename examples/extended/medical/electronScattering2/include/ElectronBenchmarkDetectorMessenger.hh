@@ -27,7 +27,7 @@
 /// \brief Definition of the ElectronBenchmarkDetectorMessenger class
 
 #ifndef ELECTRONBENCHMARKDETECTORMESSENGER_HH
-#define ELECTRONBENCHMARKDETECTORMESSENGER_HH 1
+#define ELECTRONBENCHMARKDETECTORMESSENGER_HH
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

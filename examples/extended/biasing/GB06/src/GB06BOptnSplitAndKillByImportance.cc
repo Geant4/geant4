@@ -86,7 +86,8 @@ GB06BOptnSplitAndKillByImportance::GenerateBiasingFinalState(const G4Track* trac
     fBiasingSharedData->GetParallelGeometriesLimiterProcess()->GetIsLimiting(fParallelWorldIndex);
 
   // -- if not limiting, we leave the track unchanged:
-  if (!isLimiting) {
+  if (!isLimiting)
+  {
     fDummyParticleChange.Initialize(*track);
     return &fDummyParticleChange;
   }
@@ -106,7 +107,8 @@ GB06BOptnSplitAndKillByImportance::GenerateBiasingFinalState(const G4Track* trac
   // -- by replica number. By checking we are in the same physical
   // -- volume, we verify the end step point has not reached the
   // -- world volume of the parallel geometry:
-  if (fPreStepTouchableHistory->GetVolume() != fPostStepTouchableHistory->GetVolume()) {
+  if (fPreStepTouchableHistory->GetVolume() != fPostStepTouchableHistory->GetVolume())
+  {
     // -- the track is leaving the volumes in which biasing is applied,
     // -- we leave this track unchanged:
     fDummyParticleChange.Initialize(*track);
@@ -135,7 +137,8 @@ GB06BOptnSplitAndKillByImportance::GenerateBiasingFinalState(const G4Track* trac
   // -- the tracking):
   fParticleChange.Initialize(*track);
 
-  if (postImportance > preImportance) {
+  if (postImportance > preImportance)
+  {
     // -- We split :
     G4int splittingFactor = postImportance / preImportance;
 
@@ -155,17 +158,20 @@ GB06BOptnSplitAndKillByImportance::GenerateBiasingFinalState(const G4Track* trac
     // -- Here this call is not mandatory as both tracks have same weights.
     fParticleChange.SetSecondaryWeightByProcess(true);
   }
-  else {
+  else
+  {
     // -- We apply Russian roulette:
     G4double survivingProbability = G4double(postImportance) / G4double(preImportance);
 
     // Shoot a random number (in ]0,1[ segment):
     G4double random = G4UniformRand();
-    if (random > survivingProbability) {
+    if (random > survivingProbability)
+    {
       // We ask for the the track to be killed:
       fParticleChange.ProposeTrackStatus(fStopAndKill);
     }
-    else {
+    else
+    {
       // In this case, the track survives. We change its weight
       // to conserve weight among killed and survival tracks:
       fParticleChange.ProposeParentWeight(initialWeight / survivingProbability);

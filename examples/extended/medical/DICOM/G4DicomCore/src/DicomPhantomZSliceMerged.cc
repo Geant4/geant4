@@ -59,25 +59,30 @@ void DicomPhantomZSliceMerged::CheckSlices()
 
   G4bool uniformSliceThickness = true;
 
-  if (fSlices.size() > 1) {
-    if (fSlices.size() == 2) {
+  if (fSlices.size() > 1)
+  {
+    if (fSlices.size() == 2)
+    {
       DicomPhantomZSliceHeader* one = fSlices.begin()->second;
       DicomPhantomZSliceHeader* two = fSlices.end()->second;
 
       G4double real_distance = (two->GetSliceLocation() - one->GetSliceLocation()) / 2.;
 
-      if (one->GetMaxZ() != two->GetMinZ()) {
+      if (one->GetMaxZ() != two->GetMinZ())
+      {
         one->SetMaxZ(one->GetSliceLocation() + real_distance);
         two->SetMinZ(two->GetSliceLocation() - real_distance);
         // one->SetMinZ(one->GetSliceLocation()-real_distance);
         // two->SetMaxZ(two->GetSliceLocation()+real_distance);
-        if (uniformSliceThickness) {
+        if (uniformSliceThickness)
+        {
           one->SetMinZ(one->GetSliceLocation() - real_distance);
           two->SetMaxZ(two->GetSliceLocation() + real_distance);
         }
       }
     }
-    else {
+    else
+    {
       auto ite0 = fSlices.begin();
       auto ite1 = fSlices.begin();
       auto ite2 = fSlices.begin();
@@ -85,7 +90,8 @@ void DicomPhantomZSliceMerged::CheckSlices()
       ++ite2;
       ++ite2;
 
-      for (; ite2 != fSlices.end(); ++ite0, ++ite1, ++ite2) {
+      for (; ite2 != fSlices.end(); ++ite0, ++ite1, ++ite2)
+      {
         DicomPhantomZSliceHeader* prev = ite0->second;
         DicomPhantomZSliceHeader* slice = ite1->second;
         DicomPhantomZSliceHeader* next = ite2->second;
@@ -93,7 +99,8 @@ void DicomPhantomZSliceMerged::CheckSlices()
         G4double real_min_distance = (slice->GetSliceLocation() - prev->GetSliceLocation()) / 2.;
         G4double real_distance = real_max_distance + real_min_distance;
         G4double stated_distance = slice->GetMaxZ() - slice->GetMinZ();
-        if (real_distance != stated_distance) {
+        if (real_distance != stated_distance)
+        {
           uintmax_t sliceNum = std::distance(fSlices.begin(), ite1);
           G4cout << "\tDicomPhantomZSliceMerged::CheckSlices - \
                     Slice Distance Error in slice ["
@@ -102,11 +109,13 @@ void DicomPhantomZSliceMerged::CheckSlices()
           slice->SetMinZ(slice->GetSliceLocation() - real_min_distance);
           slice->SetMaxZ(slice->GetSliceLocation() + real_max_distance);
 
-          if (ite0 == fSlices.begin()) {
+          if (ite0 == fSlices.begin())
+          {
             prev->SetMaxZ(slice->GetMinZ());
             // Using below would make all slice same thickness
             // prev->SetMinZ(prev->GetSliceLocation()-real_min_distance);
-            if (uniformSliceThickness) {
+            if (uniformSliceThickness)
+            {
               prev->SetMinZ(prev->GetSliceLocation() - real_min_distance);
             }
           }
@@ -115,7 +124,8 @@ void DicomPhantomZSliceMerged::CheckSlices()
             next->SetMinZ(slice->GetMaxZ());
             // Using below would make all slice same thickness
             // next->SetMaxZ(next->GetSliceLocation()+real_max_distance);
-            if (uniformSliceThickness) {
+            if (uniformSliceThickness)
+            {
               next->SetMaxZ(next->GetSliceLocation() + real_max_distance);
             }
           }
@@ -125,7 +135,8 @@ void DicomPhantomZSliceMerged::CheckSlices()
   }
   G4cout << G4endl;
 
-  for (auto ite = fSlices.cbegin(); ite != fSlices.cend(); ++ite) {
+  for (auto ite = fSlices.cbegin(); ite != fSlices.cend(); ++ite)
+  {
     ite->second->DumpToFile();
   }
 }

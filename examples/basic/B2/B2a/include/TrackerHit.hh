@@ -26,8 +26,8 @@
 /// \file TrackerHit.hh
 /// \brief Definition of the B2::TrackerHit class
 
-#ifndef B2TrackerHit_h
-#define B2TrackerHit_h 1
+#ifndef B2TRACKERHIT_H
+#define B2TRACKERHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"

@@ -30,8 +30,8 @@ be used as a substitute for writing good git commit messages!
   deleting in the end of run (removed on July 19)
 
 04 Nov 2021 - D. Lambert microelectronics-V10-07-04
-- Updated of the microelec example in order to 
-   chose the new microelec model (new materials) 
+- Updated of the microelec example in order to
+   chose the new microelec model (new materials)
     or the previous (only Si) model
 
 7 October 2021 - I. Hrivnacova microelectronics-V10-07-03
@@ -111,5 +111,3 @@ be used as a substitute for writing good git commit messages!
 
 29 October 2013 - M. Raine - microelectronics-V09-06-00
 	 Package created, based on microdosimetry.
-
-

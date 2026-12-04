@@ -40,7 +40,7 @@
 # as markers 2 pixels wide:
 /vis/scene/add/trajectories
 
-   
+
 #/vis/scene/add/trajectories smooth
 /vis/modeling/trajectories/create/drawByCharge
 #/vis/modeling/trajectories/drawByCharge-0/default/setDrawStepPts true

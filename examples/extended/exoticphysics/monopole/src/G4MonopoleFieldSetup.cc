@@ -124,7 +124,8 @@ void G4MonopoleFieldSetup::SetZMagFieldValue(G4double val)
 void G4MonopoleFieldSetup::ConstructMagField()
 {
   // apply a global uniform magnetic field along Z axis
-  if (fMagneticField) {
+  if (fMagneticField)
+  {
     delete fMagneticField;
   }  // delete the existing magn field
 
@@ -134,7 +135,8 @@ void G4MonopoleFieldSetup::ConstructMagField()
     fMagneticField = new G4UniformMagField(G4ThreeVector(0., 0., fZmagFieldValue));
     InitialiseAll();
   }
-  else {
+  else
+  {
     // G4cout << "Set field = 0 ..." << G4endl;
     fMagneticField = 0;
   }
@@ -164,11 +166,13 @@ void G4MonopoleFieldSetup::InitialiseAll()
 
 void G4MonopoleFieldSetup::SetStepperAndChordFinder(G4int val)
 {
-  if (fMagneticField) {
+  if (fMagneticField)
+  {
     fFieldManager->SetDetectorField(fMagneticField);
     //    if(fChordFinder) delete fChordFinder;
 
-    switch (val) {
+    switch (val)
+    {
         //       case 0:
         //         fChordFinder = new G4ChordFinder( fMagneticField, fMinStep, fStepper);
         //         break;

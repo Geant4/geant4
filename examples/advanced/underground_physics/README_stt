@@ -13,11 +13,11 @@ this should produce two output files:
 stt.out
 stt_pmt.out
 
-These should be compared with 
+These should be compared with
 stt_ref.out
 stt_pmt_ref.out
 
-The job should take 
+The job should take
 real	6m0.226s
 user	5m25.870s
 sys	0m2.410s

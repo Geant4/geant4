@@ -44,7 +44,7 @@ List of fixes included in this public patch since the public release 9.6.p03:
   o Hadronic Processes:
     ------------------
     + management:
-      o G4HadronicProcess::CheckResult(): added check for dynamic mass 
+      o G4HadronicProcess::CheckResult(): added check for dynamic mass
         to correspond to PDG mass within ~10%.
     + models/binary_cascade:
       o G4BinaryCasacde: improved calculation of mass, and of correction for
@@ -70,7 +70,7 @@ List of fixes included in this public patch since the public release 9.6.p03:
       o G4AntiProtonAnnihilationAtRest: fixed bug related to a wrong target
         sampling (always the last element of the element vector was sampled
         as target).
-      o G4HadronStoppingProcess, G4MuonMinusBoundDecay: fixed time of muon 
+      o G4HadronStoppingProcess, G4MuonMinusBoundDecay: fixed time of muon
         nuclear capture secondaries. Addressing problem report #1695.
       o Fix for Coverity defects in G4MuonMinusCaptureAtRest.
 
@@ -124,7 +124,7 @@ List of fixes included in this public patch since the public release 9.6.p03:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 9.6.
   o  Technical notes distributed for release 9.6 are also applicable and

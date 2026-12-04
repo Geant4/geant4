@@ -27,99 +27,99 @@
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
 #include "HadrontherapyRunAction.hh"
+
+#include "HadrontherapyDetectorConstruction.hh"
 #include "HadrontherapyEventAction.hh"
+#include "HadrontherapyMatrix.hh"
+#include "HadrontherapyRBE.hh"
+#include "HadrontherapyRunAction.hh"
+
 #include "G4AnalysisManager.hh"
 #include "G4Run.hh"
 #include "G4RunManager.hh"
-#include "G4UImanager.hh"
-#include "G4ios.hh"
-#include "HadrontherapyDetectorConstruction.hh"
 #include "G4SDManager.hh"
-#include "G4Timer.hh"
-#include "HadrontherapyRunAction.hh"
-#include "HadrontherapyMatrix.hh"
-#include "HadrontherapyRBE.hh"
-#include "G4UnitsTable.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4Timer.hh"
+#include "G4UImanager.hh"
+#include "G4UnitsTable.hh"
+#include "G4ios.hh"
 
 #include <G4AccumulableManager.hh>
 
 /////////////////////////////////////////////////////////////////////////////
 HadrontherapyRunAction::HadrontherapyRunAction()
 {
-    G4AccumulableManager* accumulableManager = G4AccumulableManager::Instance();
-    accumulableManager->Register(&fRBEAccumulable);
-    
+  G4AccumulableManager* accumulableManager = G4AccumulableManager::Instance();
+  accumulableManager->Register(&fRBEAccumulable);
 }
 
 /////////////////////////////////////////////////////////////////////////////
-HadrontherapyRunAction::~HadrontherapyRunAction()
-{
-}
+HadrontherapyRunAction::~HadrontherapyRunAction() {}
 
 /////////////////////////////////////////////////////////////////////////////
 void HadrontherapyRunAction::BeginOfRunAction(const G4Run* aRun)
-{   
-    G4AccumulableManager* accumulableManager = G4AccumulableManager::Instance();
-    accumulableManager->Reset();
+{
+  G4AccumulableManager* accumulableManager = G4AccumulableManager::Instance();
+  accumulableManager->Reset();
 
-    G4RunManager::GetRunManager()-> SetRandomNumberStore(true);
-    G4cout << "Run " << aRun -> GetRunID() << " starts ..." << G4endl;
+  G4RunManager::GetRunManager()->SetRandomNumberStore(true);
+  G4cout << "Run " << aRun->GetRunID() << " starts ..." << G4endl;
 
-    HadrontherapyRBE *rbe = HadrontherapyRBE::GetInstance();
-    if (rbe->IsCalculationEnabled() && IsMaster() && rbe->GetVerboseLevel() > 0)
-    {
-        rbe->PrintParameters();
-    }
-    
-    electromagnetic = 0;
-    hadronic = 0;
+  HadrontherapyRBE* rbe = HadrontherapyRBE::GetInstance();
+  if (rbe->IsCalculationEnabled() && IsMaster() && rbe->GetVerboseLevel() > 0)
+  {
+    rbe->PrintParameters();
+  }
+
+  electromagnetic = 0;
+  hadronic = 0;
 }
 
 /////////////////////////////////////////////////////////////////////////////
 void HadrontherapyRunAction::EndOfRunAction(const G4Run*)
 {
-    auto analysisManager = G4AnalysisManager::Instance();
+  auto analysisManager = G4AnalysisManager::Instance();
 
-    G4AccumulableManager* accumulableManager = G4AccumulableManager::Instance();
-    accumulableManager->Merge();
+  G4AccumulableManager* accumulableManager = G4AccumulableManager::Instance();
+  accumulableManager->Merge();
 
-    // Tell the RBE class what we have accumulated...
-    HadrontherapyRBE *rbe = HadrontherapyRBE::GetInstance();
-    if (rbe->IsCalculationEnabled() && IsMaster())
+  // Tell the RBE class what we have accumulated...
+  HadrontherapyRBE* rbe = HadrontherapyRBE::GetInstance();
+  if (rbe->IsCalculationEnabled() && IsMaster())
+  {
+    if (rbe->IsAccumulationEnabled())
     {
-        if (rbe->IsAccumulationEnabled())
-        {
-            rbe->AddAlphaNumerator(fRBEAccumulable.GetAlphaNumerator());
-            rbe->AddBetaNumerator(fRBEAccumulable.GetBetaNumerator());
-            rbe->AddDenominator(fRBEAccumulable.GetDenominator());
-            rbe->AddEnergyDeposit(fRBEAccumulable.GetEnergyDeposit());
-        }
-        else
-        {
-            rbe->SetAlphaNumerator(fRBEAccumulable.GetAlphaNumerator());
-            rbe->SetBetaNumerator(fRBEAccumulable.GetBetaNumerator());
-            rbe->SetDenominator(fRBEAccumulable.GetDenominator());
-            rbe->SetEnergyDeposit(fRBEAccumulable.GetEnergyDeposit());
-        }
+      rbe->AddAlphaNumerator(fRBEAccumulable.GetAlphaNumerator());
+      rbe->AddBetaNumerator(fRBEAccumulable.GetBetaNumerator());
+      rbe->AddDenominator(fRBEAccumulable.GetDenominator());
+      rbe->AddEnergyDeposit(fRBEAccumulable.GetEnergyDeposit());
+    }
+    else
+    {
+      rbe->SetAlphaNumerator(fRBEAccumulable.GetAlphaNumerator());
+      rbe->SetBetaNumerator(fRBEAccumulable.GetBetaNumerator());
+      rbe->SetDenominator(fRBEAccumulable.GetDenominator());
+      rbe->SetEnergyDeposit(fRBEAccumulable.GetEnergyDeposit());
+    }
 
-        rbe->StoreAlphaAndBeta();
-        rbe->StoreRBE();
-    }
-    
-    if (analysisManager->IsOpenFile()) {
-      analysisManager->Write();
-      analysisManager->CloseFile();
-    }
+    rbe->StoreAlphaAndBeta();
+    rbe->StoreRBE();
+  }
+
+  if (analysisManager->IsOpenFile())
+  {
+    analysisManager->Write();
+    analysisManager->CloseFile();
+  }
 }
 /////////////////////////////////////////////////////////////////////////////
 void HadrontherapyRunAction::AddEMProcess()
 {
-    electromagnetic += 1;
+  electromagnetic += 1;
 }
 
 /////////////////////////////////////////////////////////////////////////////
 void HadrontherapyRunAction::AddHadronicProcess()
 {
-    hadronic += 1;
+  hadronic += 1;
 }

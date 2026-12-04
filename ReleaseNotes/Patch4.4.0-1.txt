@@ -16,7 +16,7 @@ List of fixes included in this public patch to release 4.0:
   - Magnetic field:
     o Activated G4DEBUG_FIELD in GNUmakefile.
     o G4MagHelicalStepper.cc: renamed local variables "*Momentum*"
-      to "*Velocity*". 
+      to "*Velocity*".
   - Management:
     o G4AffineTransform.icc: fixed trivial compilation warning for gcc-2.95.2.
   - Volumes:
@@ -24,7 +24,7 @@ List of fixes included in this public patch to release 4.0:
       'ray' (Point,Direction) is on the surface (it was erroneously also
       checking for those inside volumes). This erroneous condition occurred
       frequently in the new usage of Locate with Direction to initialise a
-      step.  
+      step.
     o G4Navigator: reset blocked volume when locating 'within volume',
       after ensuring that it does not get called when ComputeSafety() is at
       a boundary. Fixes cases of longstanding 'Point P is Inside' errors.
@@ -63,7 +63,7 @@ List of fixes included in this public patch to release 4.0:
   o Materials:
     ---------
     - Fixed G4MaterialPropertyVector::AddElement() to consider ordering
-      of elements. 
+      of elements.
 
   o Track & Tracking:
     ----------------
@@ -87,7 +87,7 @@ List of fixes included in this public patch to release 4.0:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  Technical notes distributed for release 4.0 are also applicable and valid
      for this patch.

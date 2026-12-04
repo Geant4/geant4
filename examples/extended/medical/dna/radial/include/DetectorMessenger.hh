@@ -38,8 +38,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef DetectorMessenger_h
-#define DetectorMessenger_h 1
+#ifndef DETECTORMESSENGER_H
+#define DETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 
@@ -59,7 +59,7 @@ class DetectorMessenger : public G4UImessenger
     void SetNewValue(G4UIcommand*, G4String) override;
 
   private:
-    DetectorConstruction* fDetector  = nullptr;
+    DetectorConstruction* fDetector = nullptr;
     PhysicsList* fPhysList = nullptr;
 
     G4UIdirectory* fDetDir = nullptr;

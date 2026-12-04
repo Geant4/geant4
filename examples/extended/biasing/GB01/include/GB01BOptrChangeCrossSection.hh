@@ -43,8 +43,8 @@
 //---------------------------------------------------------------
 //
 
-#ifndef GB01BOptrChangeCrossSection_hh
-#define GB01BOptrChangeCrossSection_hh 1
+#ifndef GB01BOPTRCHANGECROSSSECTION_HH
+#define GB01BOPTRCHANGECROSSSECTION_HH
 
 #include "G4VBiasingOperator.hh"
 class G4BOptnChangeCrossSection;

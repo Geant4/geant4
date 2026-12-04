@@ -37,7 +37,7 @@
 // * Organisation:      ESA/ESTEC, Noordwijk, THe Netherlands           *
 // *                                                                    *
 // **********************************************************************
-// 
+//
 // CHANGE HISTORY
 // --------------
 //
@@ -48,31 +48,30 @@
 //
 // **********************************************************************
 
-#ifndef XrayTelDetectorConstruction_H
-#define XrayTelDetectorConstruction_H 1
+#ifndef XRAYTELDETECTORCONSTRUCTION_H
+#define XRAYTELDETECTORCONSTRUCTION_H
 
 class G4VPhysicalVolume;
 
-#include "G4VUserDetectorConstruction.hh"
 #include "G4LogicalVolume.hh"
+#include "G4VUserDetectorConstruction.hh"
 
 class XrayTelDetectorConstruction : public G4VUserDetectorConstruction
 {
-public:
-  XrayTelDetectorConstruction();
-  ~XrayTelDetectorConstruction();
+  public:
+    XrayTelDetectorConstruction();
+    ~XrayTelDetectorConstruction();
 
-public:
-  G4VPhysicalVolume* Construct();
+  public:
+    G4VPhysicalVolume* Construct();
 
-private:
-  G4double world_x;
-  G4double world_y;
-  G4double world_z;
-  void ConstructTelescope();
-  void ConstructFocalPlane();
-  G4VPhysicalVolume* physicalWorld;
+  private:
+    G4double world_x;
+    G4double world_y;
+    G4double world_z;
+    void ConstructTelescope();
+    void ConstructFocalPlane();
+    G4VPhysicalVolume* physicalWorld;
 };
 
 #endif
-

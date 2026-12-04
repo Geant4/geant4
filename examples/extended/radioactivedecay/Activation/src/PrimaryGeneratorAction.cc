@@ -76,7 +76,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
   // randomize the beam, if requested.
   //
-  if (fRndmBeam > 0.) {
+  if (fRndmBeam > 0.)
+  {
     G4ThreeVector oldPosition = fParticleGun->GetParticlePosition();
     if (fRndmBeam > fDetector->GetAbsorSizeYZ()) fRndmBeam = fDetector->GetAbsorSizeYZ();
     G4double rbeam = 0.5 * fRndmBeam;

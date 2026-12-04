@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -35,16 +35,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -252,7 +248,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -425,6 +420,32 @@ CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -438,6 +459,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 TeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -450,6 +484,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -482,6 +555,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -674,6 +773,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -934,7 +1059,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -965,62 +1090,82 @@ Setting was ignored.
 --> Event 0 starts.
 
 >>> Event 0 >>> Simulation truth : proton (0,0,100000)
-Hodoscope 1 has 2 hits.
-  Hodoscope[7] 4.9870027260872 (nsec)
-  Hodoscope[10] 43.079749026655 (nsec)
+Hodoscope 1 has 1 hits.
+  Hodoscope[7] 4.9870027260981 (nsec)
 Hodoscope 2 has 0 hits.
-Drift Chamber 1 has 51 hits.
-  Layer[0] : time 6.7003455022627 (nsec) --- local (x,y) 34.711898788203, 63.30673453331
-  Layer[0] : time 6.6722560005557 (nsec) --- local (x,y) -8.9755422921273, 7.5205317187763
-  Layer[0] : time 42.001555952922 (nsec) --- local (x,y) 847.97983545878, 168.89023516838
-  Layer[0] : time 6.6731244680017 (nsec) --- local (x,y) 13.131944448677, 4.2681365813641
-  Layer[0] : time 41.422457331855 (nsec) --- local (x,y) 275.749469482, 92.671220526616
-  Layer[0] : time 6.6768059237046 (nsec) --- local (x,y) -19.270812951366, -32.078428514142
-  Layer[0] : time 6.6729436023968 (nsec) --- local (x,y) -18.699856348266, 5.0971208829894
-  Layer[0] : time 6.9218559769075 (nsec) --- local (x,y) -147.56779341396, -140.16330784819
-  Layer[0] : time 6.6949527341162 (nsec) --- local (x,y) -17.375246550062, -62.709495599034
-  Layer[0] : time 6.6829582760473 (nsec) --- local (x,y) -3.0101576488507, 22.978779840326
-  Layer[0] : time 6.7464348996511 (nsec) --- local (x,y) -85.080272367489, -50.43253023332
-  Layer[1] : time 8.3971480216769 (nsec) --- local (x,y) 69.18030319821, 126.17980286494
-  Layer[1] : time 8.3411621924205 (nsec) --- local (x,y) -17.946457164877, 15.025150035117
-  Layer[1] : time 40.320657237604 (nsec) --- local (x,y) 787.27384895201, 161.1947969543
-  Layer[1] : time 8.3428876420879 (nsec) --- local (x,y) 26.12740051582, 8.6083055347666
-  Layer[1] : time 39.748776137069 (nsec) --- local (x,y) 239.07032308135, 88.510674803219
-  Layer[1] : time 8.3502084589133 (nsec) --- local (x,y) -38.362076609721, -63.895321857172
-  Layer[1] : time 8.3425365858019 (nsec) --- local (x,y) -37.347281171406, 10.164859581457
-  Layer[1] : time 8.8377933465701 (nsec) --- local (x,y) -293.32168893599, -279.21864911956
-  Layer[1] : time 8.3862961460311 (nsec) --- local (x,y) -34.575472704295, -124.77142684196
-  Layer[1] : time 8.3624771087642 (nsec) --- local (x,y) -5.9665328678743, 45.716013552072
-  Layer[1] : time 8.4886055004868 (nsec) --- local (x,y) -169.08715861926, -100.10412790581
-  Layer[2] : time 10.09396375314 (nsec) --- local (x,y) 103.66615403948, 189.07419718993
-  Layer[2] : time 10.01007341973 (nsec) --- local (x,y) -26.977119944472, 22.55813058507
-  Layer[2] : time 38.639773852165 (nsec) --- local (x,y) 726.60315301844, 153.52129984533
-  Layer[2] : time 10.01264887437 (nsec) --- local (x,y) 39.096203251344, 12.958121113804
-  Layer[2] : time 38.075097084546 (nsec) --- local (x,y) 202.39936551156, 84.347185371933
-  Layer[2] : time 10.023632030078 (nsec) --- local (x,y) -57.519199603263, -95.771654639838
-  Layer[2] : time 10.012135387026 (nsec) --- local (x,y) -56.035121997855, 15.255207862564
-  Layer[2] : time 10.077511312521 (nsec) --- local (x,y) -51.67928658591, -186.54542090278
-  Layer[2] : time 10.041998237208 (nsec) --- local (x,y) -8.9289661385936, 68.456251547825
-  Layer[2] : time 10.230837693971 (nsec) --- local (x,y) -253.09197810294, -149.92771456637
-  Layer[3] : time 11.790771688665 (nsec) --- local (x,y) 138.16938819015, 251.93973965719
-  Layer[3] : time 11.678985830017 (nsec) --- local (x,y) -36.033289543683, 30.083488101894
-  Layer[3] : time 36.958905415916 (nsec) --- local (x,y) 665.96979450085, 145.84619656855
-  Layer[3] : time 37.000462649364 (nsec) --- local (x,y) 672.46373614127, 153.3394741443
-  Layer[3] : time 11.682402727176 (nsec) --- local (x,y) 51.996154745684, 17.256577511251
-  Layer[3] : time 36.401409338915 (nsec) --- local (x,y) 165.69288565376, 80.177665396977
-  Layer[3] : time 11.697056134839 (nsec) --- local (x,y) -76.66327586597, -127.6581188411
-  Layer[3] : time 11.681730791601 (nsec) --- local (x,y) -74.694048130146, 20.350818061495
-  Layer[3] : time 11.768642496596 (nsec) --- local (x,y) -68.598462977587, -248.15657961546
-  Layer[3] : time 11.721523769535 (nsec) --- local (x,y) -12.263265555791, 91.163402240563
-  Layer[3] : time 11.973251158708 (nsec) --- local (x,y) -337.38658646065, -199.76386414542
-  Layer[4] : time 13.347897460662 (nsec) --- local (x,y) -45.080801682032, 37.603044534833
-  Layer[4] : time 35.27800398169 (nsec) --- local (x,y) 605.26875284939, 138.05656981488
-  Layer[4] : time 13.352151406974 (nsec) --- local (x,y) 64.8240796015, 21.587351932419
-  Layer[4] : time 34.727704034742 (nsec) --- local (x,y) 128.91012351373, 76.045043044816
-  Layer[4] : time 13.370496371669 (nsec) --- local (x,y) -95.826634997779, -159.60874867039
-  Layer[4] : time 13.351324079281 (nsec) --- local (x,y) -93.339380240673, 25.433228667709
-  Layer[4] : time 13.401087611274 (nsec) --- local (x,y) -15.560491167344, 114.11725585956
-  Layer[4] : time 13.715489581324 (nsec) --- local (x,y) -421.58483738226, -249.21077961586
+Drift Chamber 1 has 72 hits.
+  Layer[0] : time 7.6607673230133 (nsec) --- local (x,y) 147.60126551638, -46.266831546853
+  Layer[0] : time 7.2135289704113 (nsec) --- local (x,y) 106.18453142614, -210.71977456077
+  Layer[0] : time 6.7432869207787 (nsec) --- local (x,y) 105.29464617661, -75.606541368385
+  Layer[0] : time 6.7861622973198 (nsec) --- local (x,y) 120.86911879733, -26.076261814895
+  Layer[0] : time 6.671345920119 (nsec) --- local (x,y) 0.096780644884101, -7.3178647121978
+  Layer[0] : time 41.04707498881 (nsec) --- local (x,y) -935.01801851245, -162.03917665415
+  Layer[0] : time 6.6713600081258 (nsec) --- local (x,y) 0.21589641536965, -7.5996839162832
+  Layer[0] : time 40.806416687017 (nsec) --- local (x,y) 766.34619544563, -153.83226803654
+  Layer[0] : time 6.6727137909684 (nsec) --- local (x,y) -1.7785068612007, 11.268088662571
+  Layer[0] : time 6.6727213765885 (nsec) --- local (x,y) 0.24073133256133, -9.3708494098792
+  Layer[0] : time 6.6768255556019 (nsec) --- local (x,y) -3.8893399675436, 37.263351364996
+  Layer[0] : time 6.6732260955542 (nsec) --- local (x,y) 19.74567529672, 9.146763480091
+  Layer[0] : time 42.354878995143 (nsec) --- local (x,y) 293.57249325903, 198.04901469864
+  Layer[0] : time 6.9354580515888 (nsec) --- local (x,y) 59.975802891521, 197.7989458111
+  Layer[0] : time 6.6950470352977 (nsec) --- local (x,y) -9.5554420986821, 64.918402887668
+  Layer[1] : time 10.322857033615 (nsec) --- local (x,y) 294.84742174523, -92.746924757454
+  Layer[1] : time 8.4830892265793 (nsec) --- local (x,y) 210.03252182879, -151.2341493988
+  Layer[1] : time 8.569185752353 (nsec) --- local (x,y) 241.45478574657, -51.965202661592
+  Layer[1] : time 8.3393484675536 (nsec) --- local (x,y) 0.2381894616259, -14.703861318717
+  Layer[1] : time 39.359118041998 (nsec) --- local (x,y) -857.47969967502, -154.22917762281
+  Layer[1] : time 8.3393660658625 (nsec) --- local (x,y) 0.4638983705942, -15.053014188476
+  Layer[1] : time 39.124753501993 (nsec) --- local (x,y) 702.19576137398, -146.63129507814
+  Layer[1] : time 8.342067215156 (nsec) --- local (x,y) -3.5709944256998, 22.41764754689
+  Layer[1] : time 8.3420881528864 (nsec) --- local (x,y) 0.52744878876033, -18.742278214456
+  Layer[1] : time 8.350273868762 (nsec) --- local (x,y) -7.8752264186194, 74.2862166784
+  Layer[1] : time 8.3430939088678 (nsec) --- local (x,y) 39.3485628677, 18.278811394159
+  Layer[1] : time 40.678515762018 (nsec) --- local (x,y) 245.41860735187, 189.90190914202
+  Layer[1] : time 8.3866762128986 (nsec) --- local (x,y) -18.97041776913, 129.6066319923
+  Layer[2] : time 12.985365792316 (nsec) --- local (x,y) 442.12577717327, -139.02755686844
+  Layer[2] : time 10.222861554639 (nsec) --- local (x,y) 314.54141394937, -227.11111613881
+  Layer[2] : time 10.352168956957 (nsec) --- local (x,y) 361.99278037548, -77.816848406497
+  Layer[2] : time 10.007351830168 (nsec) --- local (x,y) 0.35265985199593, -22.106866442682
+  Layer[2] : time 37.671155165069 (nsec) --- local (x,y) -779.93471295374, -146.37045260644
+  Layer[2] : time 10.007365379175 (nsec) --- local (x,y) 0.62805408655305, -22.371931565191
+  Layer[2] : time 37.443066050016 (nsec) --- local (x,y) 637.9886619864, -139.42564704926
+  Layer[2] : time 10.011422840943 (nsec) --- local (x,y) -5.4077250864193, 33.58889315498
+  Layer[2] : time 10.011455438554 (nsec) --- local (x,y) 0.77364804379219, -28.121968393001
+  Layer[2] : time 10.023704459183 (nsec) --- local (x,y) -11.878674102123, 111.23501494921
+  Layer[2] : time 10.012963806236 (nsec) --- local (x,y) 58.973117056271, 27.3982844393
+  Layer[2] : time 39.002157551223 (nsec) --- local (x,y) 197.29090038075, 181.69262319561
+  Layer[2] : time 10.078287699205 (nsec) --- local (x,y) -28.431177363099, 194.24344102036
+  Layer[3] : time 15.648283531063 (nsec) --- local (x,y) 589.53509501435, -184.81573131376
+  Layer[3] : time 12.135175422548 (nsec) --- local (x,y) 482.53799055818, -103.74962121913
+  Layer[3] : time 11.675352978707 (nsec) --- local (x,y) 0.54219552982748, -29.463232277941
+  Layer[3] : time 35.98316412161 (nsec) --- local (x,y) -702.3204507504, -138.65284732384
+  Layer[3] : time 11.675361676056 (nsec) --- local (x,y) 0.85763677896397, -29.626660248596
+  Layer[3] : time 35.761361489197 (nsec) --- local (x,y) 573.74176048293, -132.21585088583
+  Layer[3] : time 11.680773676044 (nsec) --- local (x,y) -7.2256479150466, 44.697947514159
+  Layer[3] : time 36.665254628662 (nsec) --- local (x,y) 993.79821499835, 214.72554855701
+  Layer[3] : time 11.680825734744 (nsec) --- local (x,y) 1.0639929238449, -37.547133437117
+  Layer[3] : time 11.697137194947 (nsec) --- local (x,y) -15.898314619786, 148.19055290831
+  Layer[3] : time 11.682829333555 (nsec) --- local (x,y) 78.589343226169, 36.463320421126
+  Layer[3] : time 37.325816565371 (nsec) --- local (x,y) 149.21804283554, 173.4770630768
+  Layer[3] : time 11.769998606783 (nsec) --- local (x,y) -37.655126929661, 259.14082266447
+  Layer[4] : time 18.311100990255 (nsec) --- local (x,y) 736.42582002638, -230.79499941773
+  Layer[4] : time 13.918152975384 (nsec) --- local (x,y) 603.02623353293, -129.76293924927
+  Layer[4] : time 13.918672878313 (nsec) --- local (x,y) 603.06137974416, -129.77050723426
+  Layer[4] : time 13.918672878313 (nsec) --- local (x,y) 603.06137974416, -129.77050723426
+  Layer[4] : time 13.91970295768 (nsec) --- local (x,y) 603.05077808978, -129.74719139013
+  Layer[4] : time 13.920492046724 (nsec) --- local (x,y) 603.04442960283, -129.72820549233
+  Layer[4] : time 13.921377860834 (nsec) --- local (x,y) 603.03218289835, -129.72478142244
+  Layer[4] : time 13.343348282762 (nsec) --- local (x,y) 0.63003688097932, -36.701237452553
+  Layer[4] : time 34.295069723231 (nsec) --- local (x,y) -624.50087654631, -130.97142757105
+  Layer[4] : time 13.343355157492 (nsec) --- local (x,y) 1.0603704840627, -36.824216760508
+  Layer[4] : time 34.079636418017 (nsec) --- local (x,y) 509.44748471624, -124.99855956667
+  Layer[4] : time 13.35012435005 (nsec) --- local (x,y) -9.0302545313231, 55.806061684947
+  Layer[4] : time 34.957535816991 (nsec) --- local (x,y) 886.00820284924, 202.99644346753
+  Layer[4] : time 13.350198601562 (nsec) --- local (x,y) 1.3861729767323, -47.010972443228
+  Layer[4] : time 34.916996194031 (nsec) --- local (x,y) -944.94214113636, -170.58868412657
+  Layer[4] : time 13.370575333265 (nsec) --- local (x,y) -19.971319684417, 185.16197316868
+  Layer[4] : time 13.352685509161 (nsec) --- local (x,y) 98.152919848092, 45.487014137827
+  Layer[4] : time 35.649970036091 (nsec) --- local (x,y) 102.63979704154, 164.9413001156
 Drift Chamber 2 has 0 hits.
 EM Calorimeter has 0 hits. Total Edep is 0 (MeV)
 Hadron Calorimeter has 0 hits. Total Edep is 0 (MeV)
@@ -1037,28 +1182,23 @@ Hadron Calorimeter has 0 hits. Total Edep is 0 (MeV)
 
 >>> Event 0 >>> Simulation truth : pi+ (-0,0,100000)
 Hodoscope 1 has 1 hits.
-  Hodoscope[7] 4.9867880807682 (nsec)
-Hodoscope 2 has 6 hits.
-  Hodoscope[10] 42.693650431456 (nsec)
-  Hodoscope[24] 160.62178599195 (nsec)
-  Hodoscope[2] 159.46580635239 (nsec)
-  Hodoscope[14] 283.84698974979 (nsec)
-  Hodoscope[3] 475.18576911959 (nsec)
-  Hodoscope[8] 112.62440676318 (nsec)
+  Hodoscope[7] 4.9867880803854 (nsec)
+Hodoscope 2 has 1 hits.
+  Hodoscope[10] 42.694036300359 (nsec)
 Drift Chamber 1 has 5 hits.
-  Layer[0] : time 6.6709548384492 (nsec) --- local (x,y) -0.018092140975826, 0.021675919841051
-  Layer[1] : time 8.3387769394879 (nsec) --- local (x,y) -0.027662044222314, 0.029451716453785
-  Layer[2] : time 10.006599040634 (nsec) --- local (x,y) -0.037307050191539, 0.038901877656446
-  Layer[3] : time 11.674421141922 (nsec) --- local (x,y) -0.047454731660854, 0.049949456562563
-  Layer[4] : time 13.342243243147 (nsec) --- local (x,y) -0.05900775932557, 0.058412932010635
+  Layer[0] : time 6.6709548377349 (nsec) --- local (x,y) -0.00036569831287222, 0.0089164930243793
+  Layer[1] : time 8.3387769384972 (nsec) --- local (x,y) -0.0029020462793716, 0.017327924430432
+  Layer[2] : time 10.006599039227 (nsec) --- local (x,y) -0.0052038483192398, 0.025108451129392
+  Layer[3] : time 11.674421139922 (nsec) --- local (x,y) -0.0069135881973347, 0.032191643411053
+  Layer[4] : time 13.342243240629 (nsec) --- local (x,y) -0.0087797367616116, 0.039466575317791
 Drift Chamber 2 has 5 hits.
-  Layer[0] : time 34.36635026114 (nsec) --- local (x,y) -82.678494043045, 0.089958967417349
-  Layer[1] : time 36.035081218895 (nsec) --- local (x,y) -99.187354349194, 0.094641843455873
-  Layer[2] : time 37.703811966008 (nsec) --- local (x,y) -115.69430106978, 0.09852854658112
-  Layer[3] : time 39.372542320534 (nsec) --- local (x,y) -132.19768080632, 0.096796715011786
-  Layer[4] : time 41.041273052894 (nsec) --- local (x,y) -148.70449378667, 0.098462486713306
-EM Calorimeter has 58 hits. Total Edep is 43075.900735466 (MeV)
-Hadron Calorimeter has 17 hits. Total Edep is 2182.9001092015 (MeV)
+  Layer[0] : time 34.366718440889 (nsec) --- local (x,y) -82.71283356455, 0.094416814230211
+  Layer[1] : time 36.035452519445 (nsec) --- local (x,y) -99.250019658815, 0.10338565624314
+  Layer[2] : time 37.704186424211 (nsec) --- local (x,y) -115.78562865647, 0.11378050849852
+  Layer[3] : time 39.372920724878 (nsec) --- local (x,y) -132.32482860652, 0.12317069315432
+  Layer[4] : time 41.041655251409 (nsec) --- local (x,y) -148.86607663001, 0.13246561644357
+EM Calorimeter has 63 hits. Total Edep is 10105.893150443 (MeV)
+Hadron Calorimeter has 15 hits. Total Edep is 3771.2464529203 (MeV)
 ... write file : B5.root - done
 ... write file : B5ntuple.root - done
 ... close file : B5.root - done
@@ -1070,29 +1210,25 @@ Hadron Calorimeter has 17 hits. Total Edep is 2182.9001092015 (MeV)
 ... open analysis file : B5.root - done
 --> Event 0 starts.
 
->>> Event 0 >>> Simulation truth : e+ (0,0,100000)
+>>> Event 0 >>> Simulation truth : e+ (-0,0,100000)
 Hodoscope 1 has 1 hits.
-  Hodoscope[7] 4.9867832235447 (nsec)
-Hodoscope 2 has 3 hits.
-  Hodoscope[9] 43.186642288817 (nsec)
-  Hodoscope[10] 291.06203606846 (nsec)
-  Hodoscope[7] 57.359112752594 (nsec)
-Drift Chamber 1 has 7 hits.
-  Layer[0] : time 6.6709483407977 (nsec) --- local (x,y) 0.0033515344489968, 0.021267073393069
-  Layer[0] : time 7.3940195481869 (nsec) --- local (x,y) -476.5210739278, -50.900395274642
-  Layer[1] : time 8.3387688173439 (nsec) --- local (x,y) 0.012069630941618, 0.030331783292234
-  Layer[1] : time 9.4173704646685 (nsec) --- local (x,y) -698.71588730237, -255.9518425297
-  Layer[2] : time 10.006589294338 (nsec) --- local (x,y) 0.025156966957436, 0.041404330826642
-  Layer[3] : time 11.674409771199 (nsec) --- local (x,y) 0.037221098767127, 0.051754465016826
-  Layer[4] : time 13.34223024819 (nsec) --- local (x,y) 0.050650290791118, 0.062386815350041
+  Hodoscope[7] 4.9867832233221 (nsec)
+Hodoscope 2 has 1 hits.
+  Hodoscope[9] 43.187490940575 (nsec)
+Drift Chamber 1 has 5 hits.
+  Layer[0] : time 6.6709483403189 (nsec) --- local (x,y) -0.0072913436569275, -0.0039540750481114
+  Layer[1] : time 8.338768816672 (nsec) --- local (x,y) -0.016697850666657, -0.0074460723117334
+  Layer[2] : time 10.006589293025 (nsec) --- local (x,y) -0.025228300993686, -0.012760670574255
+  Layer[3] : time 11.674409769592 (nsec) --- local (x,y) -0.036815056287104, -0.01823798013703
+  Layer[4] : time 13.342230246292 (nsec) --- local (x,y) -0.050462596180609, -0.022499790410082
 Drift Chamber 2 has 5 hits.
-  Layer[0] : time 34.848728648239 (nsec) --- local (x,y) -150.76735992125, 0.20531100593863
-  Layer[1] : time 36.519586695267 (nsec) --- local (x,y) -180.95792295466, 0.21246976607709
-  Layer[2] : time 38.190444275077 (nsec) --- local (x,y) -211.14616220489, 0.21823778912293
-  Layer[3] : time 39.861301703757 (nsec) --- local (x,y) -241.33364881135, 0.22753916460468
-  Layer[4] : time 41.532159097889 (nsec) --- local (x,y) -271.52096359725, 0.2366759246465
-EM Calorimeter has 46 hits. Total Edep is 89742.225258562 (MeV)
-Hadron Calorimeter has 7 hits. Total Edep is 48.521686770153 (MeV)
+  Layer[0] : time 34.847698163892 (nsec) --- local (x,y) -160.16325134586, -0.0057752076411473
+  Layer[1] : time 36.51893153894 (nsec) --- local (x,y) -192.16650446085, 0.00048648694426343
+  Layer[2] : time 38.190165693736 (nsec) --- local (x,y) -224.17341684387, 0.0073182912037602
+  Layer[3] : time 39.861400155658 (nsec) --- local (x,y) -256.18177008863, 0.015952200004797
+  Layer[4] : time 41.532634165561 (nsec) --- local (x,y) -288.18800226747, 0.023920774069292
+EM Calorimeter has 47 hits. Total Edep is 88445.182037079 (MeV)
+Hadron Calorimeter has 7 hits. Total Edep is 83.074387986086 (MeV)
 ... write file : B5.root - done
 ... write file : B5ntuple.root - done
 ... close file : B5.root - done
@@ -1106,27 +1242,32 @@ Hadron Calorimeter has 7 hits. Total Edep is 48.521686770153 (MeV)
 
 >>> Event 0 >>> Simulation truth : proton (0,0,10000)
 Hodoscope 1 has 1 hits.
-  Hodoscope[7] 5.0086865475084 (nsec)
+  Hodoscope[7] 5.008686890163 (nsec)
 Hodoscope 2 has 1 hits.
-  Hodoscope[9] 43.372977616855 (nsec)
-Drift Chamber 1 has 5 hits.
-  Layer[0] : time 6.7002522230064 (nsec) --- local (x,y) -0.29653670101148, -0.033151052595254
-  Layer[1] : time 8.3754016249346 (nsec) --- local (x,y) -0.45865807420908, -0.077598524821182
-  Layer[2] : time 10.050551168972 (nsec) --- local (x,y) -0.6346953982129, -0.13288691153466
-  Layer[3] : time 11.725700883899 (nsec) --- local (x,y) -0.82464555507863, -0.1612285533633
-  Layer[4] : time 13.400850664117 (nsec) --- local (x,y) -0.98292411787703, -0.1918060603512
-Drift Chamber 2 has 9 hits.
-  Layer[0] : time 34.999050974893 (nsec) --- local (x,y) -149.12563352636, -0.13784767656806
-  Layer[1] : time 36.677118824622 (nsec) --- local (x,y) -178.64160378714, -0.097432305419745
-  Layer[2] : time 38.355189866578 (nsec) --- local (x,y) -208.17295489246, -0.056028508117586
-  Layer[2] : time 38.35564934561 (nsec) --- local (x,y) -208.1810458315, -0.056023568840148
-  Layer[2] : time 38.35564934561 (nsec) --- local (x,y) -208.1810458315, -0.056023568840148
-  Layer[2] : time 38.356730888542 (nsec) --- local (x,y) -208.1536190883, -0.033085567310368
-  Layer[2] : time 38.357778170362 (nsec) --- local (x,y) -208.18638982149, -0.024327856977445
-  Layer[3] : time 40.03326615268 (nsec) --- local (x,y) -237.73019329715, -0.024714691662117
-  Layer[4] : time 41.711344642038 (nsec) --- local (x,y) -267.29801095081, 0.0034824371012257
-EM Calorimeter has 26 hits. Total Edep is 610.55059684664 (MeV)
-Hadron Calorimeter has 11 hits. Total Edep is 310.68233732389 (MeV)
+  Hodoscope[9] 43.377524951867 (nsec)
+Drift Chamber 1 has 6 hits.
+  Layer[0] : time 6.7002539142413 (nsec) --- local (x,y) 0.12615957941075, -0.17283804093947
+  Layer[0] : time 9.4479656417696 (nsec) --- local (x,y) -865.83397032072, -32.2898489464
+  Layer[1] : time 8.3754046653367 (nsec) --- local (x,y) 0.26277683123211, -0.3210425088249
+  Layer[2] : time 10.050555552216 (nsec) --- local (x,y) 0.40091528118223, -0.45750358387338
+  Layer[3] : time 11.725706592528 (nsec) --- local (x,y) 0.49073056283773, -0.60455325911083
+  Layer[4] : time 13.400857744671 (nsec) --- local (x,y) 0.5735142891859, -0.7440475414926
+Drift Chamber 2 has 13 hits.
+  Layer[0] : time 35.00342184585 (nsec) --- local (x,y) -147.41100521598, -1.7875703350831
+  Layer[0] : time 35.003992139077 (nsec) --- local (x,y) -147.4210820413, -1.7875887360144
+  Layer[0] : time 35.003992139077 (nsec) --- local (x,y) -147.4210820413, -1.7875887360144
+  Layer[0] : time 35.004838673539 (nsec) --- local (x,y) -147.4393506217, -1.7690029222491
+  Layer[0] : time 35.005685208001 (nsec) --- local (x,y) -147.44625304346, -1.7427273481439
+  Layer[0] : time 35.006531742463 (nsec) --- local (x,y) -147.45217511689, -1.7165520195938
+  Layer[0] : time 35.007387067875 (nsec) --- local (x,y) -147.45804598863, -1.6912772276299
+  Layer[0] : time 35.008286534385 (nsec) --- local (x,y) -147.44645283814, -1.666263842062
+  Layer[0] : time 35.009403900873 (nsec) --- local (x,y) -147.43214004425, -1.6860937125082
+  Layer[1] : time 36.681520992402 (nsec) --- local (x,y) -177.07600705394, -1.8527732589078
+  Layer[2] : time 38.359625054367 (nsec) --- local (x,y) -206.76484002475, -1.9093868633389
+  Layer[3] : time 40.037737434399 (nsec) --- local (x,y) -236.49485670449, -1.9649525877223
+  Layer[4] : time 41.715853397204 (nsec) --- local (x,y) -266.24215481633, -2.0346089704953
+EM Calorimeter has 27 hits. Total Edep is 1252.7978283804 (MeV)
+Hadron Calorimeter has 13 hits. Total Edep is 355.77372881014 (MeV)
 ... write file : B5.root - done
 ... write file : B5ntuple.root - done
 ... close file : B5.root - done
@@ -1140,23 +1281,24 @@ Hadron Calorimeter has 11 hits. Total Edep is 310.68233732389 (MeV)
 
 >>> Event 0 >>> Simulation truth : pi+ (0,0,10000)
 Hodoscope 1 has 1 hits.
-  Hodoscope[7] 4.9872689618267 (nsec)
-Hodoscope 2 has 1 hits.
-  Hodoscope[10] 42.710079106902 (nsec)
+  Hodoscope[7] 4.9872689409304 (nsec)
+Hodoscope 2 has 2 hits.
+  Hodoscope[10] 42.698924678611 (nsec)
+  Hodoscope[24] 682.00052353641 (nsec)
 Drift Chamber 1 has 5 hits.
-  Layer[0] : time 6.6715985990062 (nsec) --- local (x,y) 0.43723084945325, -0.22957732158947
-  Layer[1] : time 8.339582032473 (nsec) --- local (x,y) 0.75268231812646, -0.4166539821978
-  Layer[2] : time 10.007565440074 (nsec) --- local (x,y) 1.080795456259, -0.55150080558915
-  Layer[3] : time 11.675548830558 (nsec) --- local (x,y) 1.3749175524208, -0.73343445779934
-  Layer[4] : time 13.343532263937 (nsec) --- local (x,y) 1.693922247759, -0.90507348762887
+  Layer[0] : time 6.6715982327535 (nsec) --- local (x,y) -0.033622680418919, 0.051871060734744
+  Layer[1] : time 8.3395812918096 (nsec) --- local (x,y) -0.053677423161037, 0.19203279019175
+  Layer[2] : time 10.007564364163 (nsec) --- local (x,y) -0.062791732739562, 0.34381965460172
+  Layer[3] : time 11.67554747613 (nsec) --- local (x,y) -0.052479423944434, 0.52754358676746
+  Layer[4] : time 13.34353060304 (nsec) --- local (x,y) -0.046238018502025, 0.72045891015458
 Drift Chamber 2 has 5 hits.
-  Layer[0] : time 34.381354452389 (nsec) --- local (x,y) -83.800947510248, -4.7632773305847
-  Layer[1] : time 36.050367042396 (nsec) --- local (x,y) -101.36935776578, -5.0077586388749
-  Layer[2] : time 37.719383414688 (nsec) --- local (x,y) -118.9702554576, -5.2318007236
-  Layer[3] : time 39.388401544798 (nsec) --- local (x,y) -136.58656377996, -5.4168688471578
-  Layer[4] : time 41.057418069656 (nsec) --- local (x,y) -154.18921913658, -5.5967511786561
-EM Calorimeter has 22 hits. Total Edep is 265.14475798715 (MeV)
-Hadron Calorimeter has 10 hits. Total Edep is 505.7177642119 (MeV)
+  Layer[0] : time 34.370711596917 (nsec) --- local (x,y) -83.10377597846, 2.9907892656819
+  Layer[1] : time 36.039624801884 (nsec) --- local (x,y) -99.802651123863, 3.2140489016973
+  Layer[2] : time 37.708538602563 (nsec) --- local (x,y) -116.50635615709, 3.4665152010687
+  Layer[3] : time 39.377451959828 (nsec) --- local (x,y) -133.20602034268, 3.7201991155277
+  Layer[4] : time 41.046367043403 (nsec) --- local (x,y) -149.92149649015, 3.9446891747409
+EM Calorimeter has 45 hits. Total Edep is 3927.5410977398 (MeV)
+Hadron Calorimeter has 11 hits. Total Edep is 289.11318620623 (MeV)
 ... write file : B5.root - done
 ... write file : B5ntuple.root - done
 ... close file : B5.root - done
@@ -1170,23 +1312,23 @@ Hadron Calorimeter has 10 hits. Total Edep is 505.7177642119 (MeV)
 
 >>> Event 0 >>> Simulation truth : e+ (-0,0,10000)
 Hodoscope 1 has 1 hits.
-  Hodoscope[7] 4.9867832386463 (nsec)
+  Hodoscope[7] 4.9867832402829 (nsec)
 Hodoscope 2 has 1 hits.
-  Hodoscope[9] 43.185114612135 (nsec)
+  Hodoscope[9] 43.187888116721 (nsec)
 Drift Chamber 1 has 5 hits.
-  Layer[0] : time 6.6709484164101 (nsec) --- local (x,y) 0.12490723388056, -0.064753786775731
-  Layer[1] : time 8.338768935471 (nsec) --- local (x,y) 0.14267842031455, -0.17276001475384
-  Layer[2] : time 10.006589480069 (nsec) --- local (x,y) 0.13429154362241, -0.31338452696341
-  Layer[3] : time 11.67441004101 (nsec) --- local (x,y) 0.1525471816239, -0.46970265057474
-  Layer[4] : time 13.342230613658 (nsec) --- local (x,y) 0.1497674246074, -0.63771129656863
+  Layer[0] : time 6.6709483774005 (nsec) --- local (x,y) 0.15719661403827, -0.0042667826024359
+  Layer[1] : time 8.3387688771338 (nsec) --- local (x,y) 0.23664480990266, -0.011833473233591
+  Layer[2] : time 10.006589395355 (nsec) --- local (x,y) 0.34461667618475, -0.0078082737732996
+  Layer[3] : time 11.674409915167 (nsec) --- local (x,y) 0.45013681379689, 0.027756467358674
+  Layer[4] : time 13.342230427425 (nsec) --- local (x,y) 0.54610177762935, 0.054119483739745
 Drift Chamber 2 has 5 hits.
-  Layer[0] : time 34.847697302212 (nsec) --- local (x,y) -149.05487598407, -1.6337929468825
-  Layer[1] : time 36.518457881396 (nsec) --- local (x,y) -178.75667547978, -1.6319812699986
-  Layer[2] : time 38.189220275191 (nsec) --- local (x,y) -208.46763743454, -1.6070457765255
-  Layer[3] : time 39.859977750069 (nsec) --- local (x,y) -238.15370442386, -1.5609805160422
-  Layer[4] : time 41.53073402877 (nsec) --- local (x,y) -267.83368990284, -1.499660907733
-EM Calorimeter has 16 hits. Total Edep is 9646.7063943243 (MeV)
-Hadron Calorimeter has 2 hits. Total Edep is 2.0501019526788 (MeV)
+  Layer[0] : time 34.850484198757 (nsec) --- local (x,y) -147.2377119371, -0.12180489340181
+  Layer[1] : time 36.521243171609 (nsec) --- local (x,y) -176.93138780384, -0.11143603656171
+  Layer[2] : time 38.191996732857 (nsec) --- local (x,y) -206.59767998228, -0.10873377524354
+  Layer[3] : time 39.862751016077 (nsec) --- local (x,y) -236.26762874657, -0.10071298950615
+  Layer[4] : time 41.53350717982 (nsec) --- local (x,y) -265.94709003653, -0.080125058056768
+EM Calorimeter has 18 hits. Total Edep is 9736.1039194582 (MeV)
+Hadron Calorimeter has 0 hits. Total Edep is 0 (MeV)
 ... write file : B5.root - done
 ... write file : B5ntuple.root - done
 ... close file : B5.root - done
@@ -1198,26 +1340,25 @@ Hadron Calorimeter has 2 hits. Total Edep is 2.0501019526788 (MeV)
 ... open analysis file : B5.root - done
 --> Event 0 starts.
 
->>> Event 0 >>> Simulation truth : proton (-0,0,1000)
+>>> Event 0 >>> Simulation truth : proton (0,0,1000)
 Hodoscope 1 has 1 hits.
-  Hodoscope[7] 6.8390879729031 (nsec)
+  Hodoscope[7] 6.7175880835932 (nsec)
 Hodoscope 2 has 1 hits.
-  Hodoscope[9] 59.3762705078 (nsec)
-Drift Chamber 1 has 6 hits.
-  Layer[0] : time 9.154280144346 (nsec) --- local (x,y) -1.0652333109237, 2.8125497123854
-  Layer[1] : time 11.447288150383 (nsec) --- local (x,y) -2.5199349330652, 4.8601377484416
-  Layer[1] : time 11.480731510097 (nsec) --- local (x,y) -10.612465293754, 1.5070194554939
-  Layer[2] : time 13.740712376981 (nsec) --- local (x,y) -3.7460489168833, 6.8614663821221
-  Layer[3] : time 16.034330394817 (nsec) --- local (x,y) -4.5729600463629, 8.7529030034449
-  Layer[4] : time 18.328122893073 (nsec) --- local (x,y) -5.4430427236735, 10.528189452313
+  Hodoscope[9] 59.391808222048 (nsec)
+Drift Chamber 1 has 5 hits.
+  Layer[0] : time 9.154917750772 (nsec) --- local (x,y) -0.54823212473579, -0.19488687272168
+  Layer[1] : time 11.448237108171 (nsec) --- local (x,y) -1.0118756858271, -0.39228257304095
+  Layer[2] : time 13.741750241416 (nsec) --- local (x,y) -1.5405849981987, -0.15568783777799
+  Layer[3] : time 16.035460540048 (nsec) --- local (x,y) -2.4080535977369, 0.5274465771406
+  Layer[4] : time 18.329370124211 (nsec) --- local (x,y) -3.2777530028399, 0.66899855450534
 Drift Chamber 2 has 5 hits.
-  Layer[0] : time 47.888102201862 (nsec) --- local (x,y) -174.11783572056, 41.196992997642
-  Layer[1] : time 50.18956123065 (nsec) --- local (x,y) -205.21812078284, 43.712065189463
-  Layer[2] : time 52.491294146426 (nsec) --- local (x,y) -236.23039627549, 46.027239181965
-  Layer[3] : time 54.793542369815 (nsec) --- local (x,y) -267.43426420332, 48.515022457626
-  Layer[4] : time 57.096108034996 (nsec) --- local (x,y) -298.86313669031, 50.887688442508
-EM Calorimeter has 1 hits. Total Edep is 287.03880435735 (MeV)
-Hadron Calorimeter has 0 hits. Total Edep is 0 (MeV)
+  Layer[0] : time 47.904202737602 (nsec) --- local (x,y) -169.30236100731, -6.4566401586315
+  Layer[1] : time 50.20568775603 (nsec) --- local (x,y) -201.34904952485, -7.398592803194
+  Layer[2] : time 52.507246282749 (nsec) --- local (x,y) -232.7073522525, -8.8380319511253
+  Layer[3] : time 54.80938180089 (nsec) --- local (x,y) -263.82765678454, -10.185511634774
+  Layer[4] : time 57.11182958635 (nsec) --- local (x,y) -294.83833191881, -11.496558012781
+EM Calorimeter has 7 hits. Total Edep is 356.47160107317 (MeV)
+Hadron Calorimeter has 1 hits. Total Edep is 0.1877635216249 (MeV)
 ... write file : B5.root - done
 ... write file : B5ntuple.root - done
 ... close file : B5.root - done
@@ -1231,23 +1372,23 @@ Hadron Calorimeter has 0 hits. Total Edep is 0 (MeV)
 
 >>> Event 0 >>> Simulation truth : pi+ (0,0,1000)
 Hodoscope 1 has 1 hits.
-  Hodoscope[7] 5.0351325394119 (nsec)
+  Hodoscope[7] 5.035134026292 (nsec)
 Hodoscope 2 has 1 hits.
-  Hodoscope[10] 43.150737518292 (nsec)
+  Hodoscope[10] 43.108347648632 (nsec)
 Drift Chamber 1 has 5 hits.
-  Layer[0] : time 6.7357045260034 (nsec) --- local (x,y) 0.30377401714043, -0.3796001854139
-  Layer[1] : time 8.4197767175537 (nsec) --- local (x,y) 0.38220953824892, -0.29819228141932
-  Layer[2] : time 10.1038659227 (nsec) --- local (x,y) 1.4521922443378, -1.4494173335397
-  Layer[3] : time 11.787967803848 (nsec) --- local (x,y) 3.1601845019011, -3.4602931443251
-  Layer[4] : time 13.472071017607 (nsec) --- local (x,y) 4.664385645841, -5.5676579257741
+  Layer[0] : time 6.7356872326973 (nsec) --- local (x,y) 1.0532303418494, 1.0995674779607
+  Layer[1] : time 8.4197475030507 (nsec) --- local (x,y) 0.69968767862592, 1.9214241486268
+  Layer[2] : time 10.103817498503 (nsec) --- local (x,y) 0.38694902602246, 2.7953923156264
+  Layer[3] : time 11.787889641744 (nsec) --- local (x,y) 0.25000934290167, 3.4707986179172
+  Layer[4] : time 13.47196410259 (nsec) --- local (x,y) 0.25126391069892, 4.0496014258685
 Drift Chamber 2 has 5 hits.
-  Layer[0] : time 34.739625999031 (nsec) --- local (x,y) -89.509036675291, -34.599311749583
-  Layer[1] : time 36.42509839616 (nsec) --- local (x,y) -109.35298608696, -37.022757282213
-  Layer[2] : time 38.110589100386 (nsec) --- local (x,y) -129.31624452777, -39.421242546726
-  Layer[3] : time 39.796144538316 (nsec) --- local (x,y) -149.74114064766, -41.723815754073
-  Layer[4] : time 41.48169305236 (nsec) --- local (x,y) -170.10518642954, -43.916094773513
-EM Calorimeter has 14 hits. Total Edep is 182.16188486994 (MeV)
-Hadron Calorimeter has 5 hits. Total Edep is 33.013217260839 (MeV)
+  Layer[0] : time 34.698756909713 (nsec) --- local (x,y) -90.217991684321, 9.0008211329108
+  Layer[1] : time 36.383952358183 (nsec) --- local (x,y) -108.13553536265, 8.5383766512423
+  Layer[2] : time 38.069147750017 (nsec) --- local (x,y) -125.99351897329, 7.971100987573
+  Layer[3] : time 39.754359219934 (nsec) --- local (x,y) -143.93255831341, 6.8497099259588
+  Layer[4] : time 41.439593751497 (nsec) --- local (x,y) -162.00878538272, 5.4147751529267
+EM Calorimeter has 23 hits. Total Edep is 775.08519241876 (MeV)
+Hadron Calorimeter has 2 hits. Total Edep is 0.35212214224498 (MeV)
 ... write file : B5.root - done
 ... write file : B5ntuple.root - done
 ... close file : B5.root - done
@@ -1261,22 +1402,22 @@ Hadron Calorimeter has 5 hits. Total Edep is 33.013217260839 (MeV)
 
 >>> Event 0 >>> Simulation truth : e+ (-0,0,1000)
 Hodoscope 1 has 1 hits.
-  Hodoscope[7] 4.9867848317978 (nsec)
+  Hodoscope[7] 4.9867850339483 (nsec)
 Hodoscope 2 has 1 hits.
-  Hodoscope[9] 43.162587097649 (nsec)
+  Hodoscope[9] 43.193352339918 (nsec)
 Drift Chamber 1 has 5 hits.
-  Layer[0] : time 6.6709572876243 (nsec) --- local (x,y) -0.96509265445469, 0.17472846019517
-  Layer[1] : time 8.3387858394815 (nsec) --- local (x,y) -2.3630673917659, -0.4521360094683
-  Layer[2] : time 10.006612933585 (nsec) --- local (x,y) -3.6449769867951, -0.97114541154258
-  Layer[3] : time 11.67444113039 (nsec) --- local (x,y) -4.9829115847487, -1.6378241438536
-  Layer[4] : time 13.342268104987 (nsec) --- local (x,y) -6.1186686580742, -2.4029476601788
+  Layer[0] : time 6.6709534843034 (nsec) --- local (x,y) 1.6363612970688, 0.50881114153766
+  Layer[1] : time 8.338777610531 (nsec) --- local (x,y) 2.4622542466816, 1.0759116826909
+  Layer[2] : time 10.006601575597 (nsec) --- local (x,y) 3.3406465106592, 1.5108492374063
+  Layer[3] : time 11.674425780433 (nsec) --- local (x,y) 4.1982705467586, 2.0556670656329
+  Layer[4] : time 13.342248835453 (nsec) --- local (x,y) 4.4027358746389, 2.8495076850116
 Drift Chamber 2 has 5 hits.
-  Layer[0] : time 34.824741022327 (nsec) --- local (x,y) -166.58352058417, -12.822125217032
-  Layer[1] : time 36.495597339097 (nsec) --- local (x,y) -196.74757305285, -13.824188418777
-  Layer[2] : time 38.166478119201 (nsec) --- local (x,y) -227.02928125684, -14.93216463824
-  Layer[3] : time 39.837350455912 (nsec) --- local (x,y) -257.25754533042, -16.321097688882
-  Layer[4] : time 41.50816810425 (nsec) --- local (x,y) -287.2116514699, -17.740059942609
-EM Calorimeter has 8 hits. Total Edep is 968.31953265491 (MeV)
+  Layer[0] : time 34.853441020406 (nsec) --- local (x,y) -157.10167951368, 15.550657662513
+  Layer[1] : time 36.524660800788 (nsec) --- local (x,y) -189.02929071899, 16.373349635543
+  Layer[2] : time 38.195875987382 (nsec) --- local (x,y) -220.93916692568, 17.025948847544
+  Layer[3] : time 39.867096229729 (nsec) --- local (x,y) -252.87062675167, 17.776696712653
+  Layer[4] : time 41.538360172523 (nsec) --- local (x,y) -284.99898309145, 18.813864292814
+EM Calorimeter has 8 hits. Total Edep is 990.05520878677 (MeV)
 Hadron Calorimeter has 0 hits. Total Edep is 0 (MeV)
 ... write file : B5.root - done
 ... write file : B5ntuple.root - done

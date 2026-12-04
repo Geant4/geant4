@@ -16,6 +16,6 @@
 
 /tracking/verbose 1
 
-# geantino 
+# geantino
 /gun/particle geantino
 /run/beamOn 1

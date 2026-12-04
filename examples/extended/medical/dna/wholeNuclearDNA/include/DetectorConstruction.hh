@@ -35,8 +35,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef DetectorConstruction_h
-#define DetectorConstruction_h 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "G4ThreeVector.hh"
 #include "G4VUserDetectorConstruction.hh"

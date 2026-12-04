@@ -40,24 +40,27 @@
 // doi: 110.1088/0031-9155/57/8/2189
 // -----------------------------------------------------------------------------
 
-#include "G4RunManagerFactory.hh"
-#include "G4UIExecutive.hh"
-#include "G4VisExecutive.hh"
-#include "G4UImanager.hh"
-
 #include "ActionInitialization.hh"
 #include "DetectorConstruction.hh"
 #include "PhysicsList.hh"
 
-int main(int argc,char** argv) {
+#include "G4RunManagerFactory.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4VisExecutive.hh"
 
+int main(int argc, char** argv)
+{
   // Detect interactive mode (if no arguments) and define UI session
   G4UIExecutive* ui = nullptr;
-  if ( argc == 1 ) { ui = new G4UIExecutive(argc, argv); }
+  if (argc == 1)
+  {
+    ui = new G4UIExecutive(argc, argv);
+  }
 
   // (Optionally) Choose the Random engine
-  //G4Random::setTheEngine(new CLHEP::RanecuEngine);
-  //G4Random::setTheSeed(1408);
+  // G4Random::setTheEngine(new CLHEP::RanecuEngine);
+  // G4Random::setTheSeed(1408);
 
   // Construct the default run manager
   auto* runManager = G4RunManagerFactory::CreateRunManager();
@@ -78,13 +81,15 @@ int main(int argc,char** argv) {
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
   // Process macro or start UI session
-  if ( ! ui ) {
+  if (!ui)
+  {
     // Batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
-    UImanager->ApplyCommand(command+fileName);
+    UImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     // Interactive mode
     UImanager->ApplyCommand("/control/execute vis.mac");
     ui->SessionStart();

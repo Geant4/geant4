@@ -154,10 +154,10 @@ up-to-date constants as used by Geant4.
     define the elastic process as follows:
     <PRE>
     typedef G4DNAProcess<G4CrossSectionElasticScreenedRutherfordHE,
-                         G4FinalStateElasticScreenedRutherford> 
+                         G4FinalStateElasticScreenedRutherford>
             ElasticScreenedRutherfordHE;
     typedef G4DNAProcess<G4CrossSectionElasticScreenedRutherfordLE,
-            G4FinalStateElasticBrennerZaider> 
+            G4FinalStateElasticBrennerZaider>
             ElasticScreenedRutherfordLE;
     </PRE>
     and register it as follows:
@@ -218,9 +218,9 @@ Please see the corresponding details in
 
 <B>Geometry & Field</B>
 <UL>
-<LI>New <I>locator</I> classes and options are available for identifying the 
-    intersection point of a charged particle in a field. These are Simple, Brent, 
-    and Multi-level and allow the user to investigate tradeoffs between increased 
+<LI>New <I>locator</I> classes and options are available for identifying the
+    intersection point of a charged particle in a field. These are Simple, Brent,
+    and Multi-level and allow the user to investigate tradeoffs between increased
     accuracy and CPU speed according to the use case.
     Multi-level is used by default to provide for robustness; the Brent method
     is introduced as an alternative.</LI>
@@ -287,7 +287,7 @@ Please see the corresponding details in
         <TT>G4CrossSectionElasticScreenedRutherfordHE</TT>;</LI>
     <LI>New alternative elastic scattering model for electrons in liquid water
         from C.Champion's model: <TT>G4CrossSectionElasticChampion</TT> and
-        <TT>G4FinalStateElasticChampion</TT>.</LI> 
+        <TT>G4FinalStateElasticChampion</TT>.</LI>
     </UL></LI>
 </UL>
 
@@ -304,17 +304,17 @@ Please see the corresponding details in
     improved sampling algorithm and has been retuned to experimental data.
     Several reference physics lists such as <TT>G4EmStandardPhysics</TT> now
     use this new <TT>G4eMultipleScattering</TT> process.</LI>
-<LI>A new class <TT>G4WentzelVIModel</TT> for multiple scattering of muons and 
+<LI>A new class <TT>G4WentzelVIModel</TT> for multiple scattering of muons and
     hadrons is available as a prototype for validation.</LI>
 <LI>New bremsstrahlung model class, <TT>G4eBremsstrahlungRelModel</TT>, includes
     advanced description of LPM effect; it can be applied for electrons and
     positrons with <TT>E > 1 GeV</TT> and provides gamma spectra which agree
     well with thin-target experimental data.<BR>
-    The density suppression effect in the old <TT>G4eBremsstrahlungModel</TT> 
+    The density suppression effect in the old <TT>G4eBremsstrahlungModel</TT>
     has been reviewed and improved.</LI>
-<LI>The <TT>G4IonFluctuations</TT> model has been updated: at high energy 
+<LI>The <TT>G4IonFluctuations</TT> model has been updated: at high energy
     it uses <TT>G4UniversalFluctuation</TT>, which provides Landau tail of
-    fluctuations. 
+    fluctuations.
     At low energies it uses Gaussian distribution based on experimental data.</LI>
 <LI>The <TT>G4Cerenkov</TT> process now enforces a step limitation at the
     Cerenkov threshold and a new user defined step limitation provides for
@@ -327,7 +327,7 @@ Please see the corresponding details in
 <LI>A new <TT>G4EmConfigurator</TT> class can be used for configuration of
     models in physics lists.</LI>
 <LI>Initialization of <TT>SubType</TT> has been added for all processes.</LI>
-<LI>The printout describing processes, models and their parameters 
+<LI>The printout describing processes, models and their parameters
     initialised for a run have been upgraded.</LI>
 </UL>
 
@@ -335,7 +335,7 @@ Please see the corresponding details in
 <UL>
 <LI>A new hadronic process subtype enumeration <TT>G4HadronicProcessType</TT>
     has been created in order to identify active hadronic processes:
-    <PRE> 
+    <PRE>
     enum G4HadronicProcessType
     {
       fHadronElastic =   111,
@@ -349,10 +349,10 @@ Please see the corresponding details in
 <LI>Bertini cascade:
     <UL>
     <LI>Barrier penetration has been added to the Coulomb barrier.</LI>
-    <LI>A bug in the final state multiplicity sampling has been fixed, thereby 
+    <LI>A bug in the final state multiplicity sampling has been fixed, thereby
         correcting the quasi-elastic peak which was too large.</LI>
     <LI>Very low values of two-body internal pion cross sections above
-        <TT>7 GeV</TT> have been brought up to PDG values.</LI> 
+        <TT>7 GeV</TT> have been brought up to PDG values.</LI>
     </UL></LI>
 <LI>Binary cascade: the cascade part remains unchanged, however, changes in
     the pre-compound and de-excitation code will affect results for low-energy
@@ -361,7 +361,7 @@ Please see the corresponding details in
     It can be used for incident <TT>p, n, d, t, 3He, alpha</TT> and
     <TT>pions</TT> from <TT>200 MeV</TT> up to <TT>3 GeV</TT>, on nuclei
     ranging from carbon to uranium.</LI>
-<LI>The quantum molecular dynamics (QMD) model for nucleus-nucleus collisions 
+<LI>The quantum molecular dynamics (QMD) model for nucleus-nucleus collisions
     is now in <I>Beta</I> release. It is valid from <TT>50 MeV</TT> to
     <TT>5 GeV</TT>.</LI>
 <LI>The class <TT>G4GlauberGribovCrossSection</TT> now provides a smooth
@@ -370,7 +370,7 @@ Please see the corresponding details in
     now ready to be used in physics lists; the low energy threshold is set to
     <TT>1.0 MeV</TT>. </LI>
 <LI>Several improvements have been made to the pre-compound model.
-    Missing pieces of theory were added and several code fixes 
+    Missing pieces of theory were added and several code fixes
     were made to <TT>G4PreCompoundModel</TT> and related classes.</LI>
 <LI>De-excitation and evaporation:
     <UL>
@@ -382,7 +382,7 @@ Please see the corresponding details in
     <LI>The pairing correction in excitation energy have been fixed in
         <TT>G4GEMChannel</TT>.</LI>
     </UL></LI>
-<LI>Nuclear mass tables: in order to use nuclear masses consistently throughout the 
+<LI>Nuclear mass tables: in order to use nuclear masses consistently throughout the
     the hadronic code, changes have been made for the usage of
     <TT>G4NucleiProperties</TT> methods to also conform to changes made in the
     particles module.</LI>
@@ -432,13 +432,13 @@ Please see the corresponding details in
 
 <B>Standard Electromagnetic physics</B>
 <UL>
-<LI>More precise multiple scattering model for electrons and positrons 
+<LI>More precise multiple scattering model for electrons and positrons
     provides wider shower (about 0.5% measured for the CMS calorimeter).</LI>
-<LI>New relativistic Bremsstrahlung model is applied for electrons and 
+<LI>New relativistic Bremsstrahlung model is applied for electrons and
     positrons; it provides gamma spectra which agree with thin-target CERN and
     SLAC data.</LI>
 <LI>The usage of the Spline approximation of <TT>dedx</TT> and cross section
-    tables provides a Bragg peak position which is stable within <TT>0.1 mm</TT> 
+    tables provides a Bragg peak position which is stable within <TT>0.1 mm</TT>
     versus variation of production cut or step limit.</LI>
 <LI>Visible energy in sampling calorimeters may increase on the order of 1%
     due to upgraded model of multiple-scattering and usage of Spline
@@ -472,7 +472,7 @@ Please see the corresponding details in
     <TT>QGSP_BERT</TT> for <TT>50 GeV pi-</TT>, show an improvement of about
     25% in CPU time. A slight degradation in performance of 1 to 3% is instead
     measured for <TT>QGSP_EMV</TT>.</LI>
-</UL>  
+</UL>
 
 <P> </P>
 <A NAME="6."></A>
@@ -502,7 +502,7 @@ are expected to be fixed in the next release.
     G4PSCylinderSurfaceFlux</TT>.</LI>
 </UL>
 For a complete list of outstanding run-time problems and to submit any
-problem you may find while running this version of Geant4, please refer 
+problem you may find while running this version of Geant4, please refer
 to the
 <A TARGET="ext" HREF="http://cern.ch/geant4/problemreport">Geant4 Problem
 Reporting System</A>.
@@ -528,9 +528,9 @@ We do not believe that any of these lead to incorrect run-time behaviour.
 
 The following message can be written to standard output at the end of a program:
 <PRE>
-    G4Transportation: Statistics for looping particles 
-       Sum of energy of loopers killed: 
-       Max energy of loopers killed: 
+    G4Transportation: Statistics for looping particles
+       Sum of energy of loopers killed:
+       Max energy of loopers killed:
 </PRE>
 It provides the total energy (in <TT>MeV</TT>) of tracks  killed due to
 excessive number of steps ('looping') during the simulation, and the maximum
@@ -729,8 +729,8 @@ please refer to the corresponding History files provided in most packages):
         <LI><TT>G4eBremsstrahlungModel</TT>: corrected Migdal constant to be
             set to the value as in <TT>G4eBremsstrahlungRelModel</TT>.</LI>
         <LI><TT>G4eBremsstrahlungRelModel</TT>: revised LPM and density effect suppressions;
-            results fit CERN thin target experimental data at 150-300 GeV; 
-            defined threshold energy for LPM effect depending on atomic number; 
+            results fit CERN thin target experimental data at 150-300 GeV;
+            defined threshold energy for LPM effect depending on atomic number;
             defined Thomas-Fermi screening function (a'la Tsai).</LI>
         <LI><TT>G4eBremsstrahlung</TT>: uses <TT>G4eBremsstrahlungRelModel</TT> above
             <TT>1 GeV</TT> by default.</LI>
@@ -807,45 +807,45 @@ please refer to the corresponding History files provided in most packages):
     <LI><TT>G4VEmModel</TT>, <TT>G4VEmProcess</TT>,
         <TT>G4VMultipleScattering</TT>, <TT>G4VEnergyLossProcess</TT>:
         <UL>
-        <LI>Reordering of members and methods of classes and improved comments.</LI> 
+        <LI>Reordering of members and methods of classes and improved comments.</LI>
         <LI>Setting default table size <TT>0.1 keV - 100 TeV</TT> in 84 bins.</LI>
         <LI>Renamed and improved method <TT>MicroscopicCrossSection()</TT> by
             <TT>CrossSectionPerVolume()</TT>.</LI>
         <LI>Using new <TT>DumpModelList()</TT> method from <TT>G4EmModelManager</TT>
             in the verbosity output.</LI>
         </UL></LI>
-    <LI><TT>G4VEmModel</TT>: 
+    <LI><TT>G4VEmModel</TT>:
         <UL>
         <LI>Provided optimizations of <TT>SelectRandomAtom()</TT> and
-            <TT>SelectIsotope()</TT>.</LI> 
+            <TT>SelectIsotope()</TT>.</LI>
         <LI>Added methods <TT>GetParticleCharge()</TT>, <TT>GetChargeSquareRatio()</TT>,
             <TT>CorrectionsAlongStep()</TT> and <TT>ActivateNuclearStopping()</TT>
             needed for simulation of ion transport.</LI>
         <LI>Added LPM flag and access methods.</LI>
         <LI>Added threshold on secondary energy used in Bremsstrahlung model and
             access methods.</LI>
-        <LI>Use STL vector for cross sections per atom instead of C array to 
+        <LI>Use STL vector for cross sections per atom instead of C array to
             avoid limits of compound materials.</LI>
         </UL></LI>
     <LI><TT>G4VEnergyLossProcess</TT>: added pointer to current <TT>G4VEmModel</TT>;
          removed method <TT>CorrectionsAlongStep()</TT>, using instead corresponding
-         method of a model.</LI> 
-    <LI><TT>G4EmCorrections</TT>: 
+         method of a model.</LI>
+    <LI><TT>G4EmCorrections</TT>:
         <UL>
         <LI>Added interfaces to ion effective charge.</LI>
         <LI>Disabled computation of ion corrections if <TT>G4hIonisation</TT>
             process is used for ions.</LI>
         <LI>Added new correction methods in order to provide a smooth transition
-            between low-energy parameterization and Bethe-Bloch model.</LI> 
+            between low-energy parameterization and Bethe-Bloch model.</LI>
         <LI><TT>dEdx</TT> data for ions are initialized at the start
-            of a run for materials used in geometry.</LI> 
-        <LI>Updated search for ion/material pairs.</LI> 
+            of a run for materials used in geometry.</LI>
+        <LI>Updated search for ion/material pairs.</LI>
         <LI>Defined the correction vector <TT>25 keV - 2.5 MeV</TT> in 20 bins
             as it is in ICRU'73 table.</LI>
         </UL></LI>
     <LI><TT>G4VEmFluctuationModel</TT>: added method
         <TT>SetParticleAndCharge()</TT>.</LI>
-    <LI><TT>G4EnergyLossMessenger</TT>: added UI command 
+    <LI><TT>G4EnergyLossMessenger</TT>: added UI command
         <TT>/process/em/applyCuts</TT>.</LI>
     </UL></LI>
 <LI><B>Xrays</B>
@@ -1087,7 +1087,7 @@ please refer to the corresponding History files provided in most packages):
             <A href="http://bugzilla-geant4.kek.jp/show_bug.cgi?id=1035">#1035</A>).
             In future this method will become protected; a specific public
              method will be provided for it.</LI>
-    <LI>Cleanup derived processes (<TT>G4HadronInelasticProcess</TT>, 
+    <LI>Cleanup derived processes (<TT>G4HadronInelasticProcess</TT>,
         <TT>G4HadronElasticProcess</TT>....) moving destructors to source of a class
         and use methods from the base class.</LI>
         </UL></LI>
@@ -1194,7 +1194,7 @@ please refer to the corresponding History files provided in most packages):
         and printing out values in the destructor; fixed sampling of scattering
         angle outside kinematically allowed interval.</LI>
     <LI>Set process sub-type according to enumerator for
-        <TT>G4UHadronElasticProcess</TT> and 
+        <TT>G4UHadronElasticProcess</TT> and
         <TT>G4ChargeExchangeProcess</TT>.</LI>
     </UL></LI>
 <LI><B>High precision Neutron</B>
@@ -1471,7 +1471,7 @@ please refer to the corresponding History files provided in most packages):
 <LI>Added hadron induced bremsstrahlung and pair production for proton and pions.</LI>
 <LI>Set <TT>inactive</TT> for <TT>AlongStep</TT> for Bremsstrahlung and pair
     production processes in all EM builders, bringing a minor CPU improvement.</LI>
-<LI>Added specialized <TT>G4eMultipleScattering</TT> for electrons and positrons 
+<LI>Added specialized <TT>G4eMultipleScattering</TT> for electrons and positrons
     in all EM builders.</LI>
 <LI>Added <TT>sigma_c+, sigma_c++</TT> in the list of stable hadrons.</LI>
 <LI>New helper class <TT>G4PhysListFactory</TT> for building Physics Lists.</LI>
@@ -1479,7 +1479,7 @@ please refer to the corresponding History files provided in most packages):
     and energy limits.</LI>
 <LI><TT>G4HadronElasticPhysics</TT>: added optional Barashenkov
     cross-section.</LI>
-<LI><TT>G4ChargeExchangePhysics</TT>: new builder for hadronic charge exchange process for 
+<LI><TT>G4ChargeExchangePhysics</TT>: new builder for hadronic charge exchange process for
      proton, neutron and pions.</LI>
 <LI>QBBC: use FTF as a default, removed obsolete methods.
     Added temporary variant to QBBC, equivalent to QGSP_BERT without LHEP
@@ -1563,7 +1563,7 @@ please refer to the corresponding History files provided in most packages):
     <UL>
     <LI>Added rest of isotope in JENDL_HE neutron files:
         <TT>N(7), Ti(46, 47, 48, 49 50), V(51), Cr(50, 52, 53, 54), Mn(55),
-        Co(59), Ni(58, 60, 61, 62, 62), Zr(90, 91, 92, 94, 96), Nb(94),   
+        Co(59), Ni(58, 60, 61, 62, 62), Zr(90, 91, 92, 94, 96), Nb(94),
         W(180, 182, 183, 184, 186), Hg(196, 198, 199, 200, 201, 202, 204)</TT></LI>
     <LI>New Elastic and Inelastic cross section from "JENDL High Energy File
         2007"  All 107 isotopes are converted (except for <TT>Am242m</TT>).</LI>

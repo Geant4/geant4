@@ -26,8 +26,8 @@
 /// \file RBEMessenger.hh
 /// \brief Definition of the RadioBio::RBEMessenger class
 
-#ifndef RadiobiologyRBEMessenger_h
-#define RadiobiologyRBEMessenger_h 1
+#ifndef RADIOBIOLOGYRBEMESSENGER_H
+#define RADIOBIOLOGYRBEMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -42,9 +42,10 @@ class G4UIcmdWithABool;
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
+// Forward declaration of other radiobiology classes
 class RBE;
 
+/// Defines UI commands used to configure RBE scoring.
 class RBEMessenger : public G4UImessenger
 {
   public:
@@ -67,4 +68,4 @@ class RBEMessenger : public G4UImessenger
 
 }  // namespace RadioBio
 
-#endif  // RBEMessenger_h
+#endif  // RADIOBIOLOGYRBEMESSENGER_H

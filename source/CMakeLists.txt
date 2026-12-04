@@ -42,6 +42,7 @@ if(__GEANT4_LIBRARY_DEFINITION_FILE AND (EXISTS ${PROJECT_SOURCE_DIR}/tests))
 endif()
 
 # - Compose libs
+include(G4UnityBuild)
 geant4_compose_targets()
 
 if(GEANT4_USE_VTK)

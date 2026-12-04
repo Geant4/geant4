@@ -57,6 +57,11 @@ class G4PrimaryTransformer
 
     inline void SetVerboseLevel(G4int vl) { verboseLevel = vl; }
 
+    inline void SetCheckPrimaryMass(G4bool value) { checkPrimaryMass = value; }
+    inline G4bool GetCheckPrimaryMass() const { return checkPrimaryMass; }
+    // Enable or disable the primary mass check (enabled by default).
+    // Disabling the check preserves the configured tolerance and severity.
+
     void SetUnknownParticleDefined(G4bool vl);
     void SetChargedUnknownParticleDefined(G4bool vl);
     // By invoking these methods, the user can alter the treatment of,
@@ -103,12 +108,16 @@ class G4PrimaryTransformer
     G4bool unknownParticleDefined = false;
     G4bool chargedUnknownParticleDefined = false;
     G4bool opticalphotonDefined = false;
+    G4bool checkPrimaryMass = true;
 
     static G4double kETolerance;
     static G4ExceptionSeverity kETSeverity;
 
   public:
 
+    // Set the allowed difference between primary and PDG masses (default: 1 MeV)
+    // and the exception severity. IgnoreTheIssue suppresses the check.
+    // Configure before event processing starts in a multithreaded application.
     static void SetKETolerance(G4double val, G4ExceptionSeverity sev = JustWarning)
     {
       kETolerance = val;

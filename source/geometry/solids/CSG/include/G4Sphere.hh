@@ -269,7 +269,7 @@ class G4Sphere : public G4CSGSolid
 
     /** Cached trigonometric values for Theta angle. */
     G4double sinSTheta, cosSTheta, sinETheta, cosETheta, tanSTheta, tanSTheta2, tanETheta,
-      tanETheta2, eTheta;
+      tanETheta2, cosSThetaIT, cosSThetaOT, cosEThetaIT, cosEThetaOT, eTheta;
 
     /** Flags for identification of section, shell or full sphere. */
     G4bool fFullPhiSphere = false, fFullThetaSphere = false, fFullSphere = true;

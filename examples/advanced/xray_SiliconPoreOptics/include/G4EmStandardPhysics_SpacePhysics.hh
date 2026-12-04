@@ -35,9 +35,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
-#ifndef G4EmStandardPhysics_SpacePhysics_h
-#define G4EmStandardPhysics_SpacePhysics_h 1
+#ifndef G4EMSTANDARDPHYSICS_SPACEPHYSICS_H
+#define G4EMSTANDARDPHYSICS_SPACEPHYSICS_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"
@@ -46,16 +45,14 @@
 
 class G4EmStandardPhysics_SpacePhysics : public G4VPhysicsConstructor
 {
-    public:
+  public:
+    G4EmStandardPhysics_SpacePhysics(G4int ver = 1, const G4String& name = "");
+    ~G4EmStandardPhysics_SpacePhysics() override = default;
+    void ConstructParticle() override;
+    void ConstructProcess() override;
 
-      G4EmStandardPhysics_SpacePhysics(G4int ver=1, const G4String& name="");
-      ~G4EmStandardPhysics_SpacePhysics() override = default;
-      void ConstructParticle() override;
-      void ConstructProcess() override;
-
-    private:
-
-      G4int fVerbose;
+  private:
+    G4int fVerbose;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

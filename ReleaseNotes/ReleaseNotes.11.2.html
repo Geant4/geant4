@@ -277,10 +277,10 @@ re-compilation) and a re-compilation of user applications is required.
 
 <B>Hadronic physics</B>
 <UL>
-<LI>Introduced a new, alternative set of parameters for the Fritiof (FTF) string 
-    model, meant to overcome the problem of too optimistic (i.e. narrow) pion 
+<LI>Introduced a new, alternative set of parameters for the Fritiof (FTF) string
+    model, meant to overcome the problem of too optimistic (i.e. narrow) pion
     shower energy resolutions in ATLAS calorimeters with respect to test-beam
-    data. This new FTF tune is enabled only in the reference physics list 
+    data. This new FTF tune is enabled only in the reference physics list
     FTFP_BERT_ATL.</LI>
 <LI>In G4RadioactiveDecay, changed default threshold for the time beyond
     which radioactive decays are ignored, from twice the age of the
@@ -327,11 +327,11 @@ re-compilation) and a re-compilation of user applications is required.
 <LI>Added new physics lists to the physics factory, for <TT>HPT</TT> variants
     (i.e. with special treatment of elastic scattering of thermal neutrons)
     of physics lists with <TT>HP</TT> already present (FTFP_BERT_HPT,
-    QGSP_BERT_HPT, QGSP_BIC_HPT, QGSP_BIC_AllHPT, FTFP_INCLXX_HPT, 
+    QGSP_BERT_HPT, QGSP_BIC_HPT, QGSP_BIC_AllHPT, FTFP_INCLXX_HPT,
     QGSP_INCLXX_HPT, Shielding_HPT, and ShieldingM_HPT).</LI>
 <LI>Introduced new physics list names to the physics factory, Shielding_HP and
     ShieldingM_HP, as alias of, respectively, Shielding and ShieldingM.</LI>
-<LI>Used in the FTFP_BERT_ATL physics list a new, specific, FTF tune meant to 
+<LI>Used in the FTFP_BERT_ATL physics list a new, specific, FTF tune meant to
     overcome the problem of too optimistic (i.e. narrow) pion shower energy
     resolutions in ATLAS calorimeters with respect to test-beam data.
     Note: for all other reference physics lists (e.g. FTFP_BERT), the default
@@ -346,7 +346,7 @@ re-compilation) and a re-compilation of user applications is required.
     Note: in order to use INCLXX for antiproton annihilation at rest in other
     physics lists, one need to modify the source code of the physics list by
     replacing the class G4StoppingPhysics with G4StoppingPhysicsWithINCLXX.</LI>
-<LI>Added new physics constructor for neutrino physics, G4NeutrinoPhysics, 
+<LI>Added new physics constructor for neutrino physics, G4NeutrinoPhysics,
     and its messenger. New constructors G4ChargeExchangePhysics and
     G4NeutrinoPhysics may be added on top of any modular Physics List.
     Both constructors have messengers with UI commands allowing to configure
@@ -398,7 +398,7 @@ re-compilation) and a re-compilation of user applications is required.
 <LI>New Geant4-FLUKA interface and two hadronic examples, providing access to
     FLUKA-Cern hadron-nucleus inelastic physics.</LI>
 <LI>New advanced example <TT>xray_TESdetector</TT> of the application of Geant4
-    in a space environment. It represents an x-ray detector derived from the 
+    in a space environment. It represents an x-ray detector derived from the
     X-IFU, the X-ray spectrometer designed and developed by the European Space
     Agency (ESA) for use on the ATHENA telescope</LI>
 <LI>New advanced example <TT>xray_SiliconPoreOptics</TT>, demonstrating an
@@ -462,7 +462,7 @@ to the
 <A TARGET="ext" HREF="http://cern.ch/geant4/problemreport">Geant4 Problem
 Reporting System</A>.
 
-<P> </P> 
+<P> </P>
 <A NAME="7."></A>
 <HR>
 
@@ -787,7 +787,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4eBremsstrahlung, G4SeltzerBergerModel: avoid changing LPM flag at
         initialisation; avoid repeating base class initialisation; improved
         comments in code.</LI>
-    <LI>G4SeltzerBergerModel: use inheritance from G4VEmModel instead of 
+    <LI>G4SeltzerBergerModel: use inheritance from G4VEmModel instead of
         G4eBremsstrahlungRelModel; use 'applyOnce' approach to initialise
         static data; code formatting.</LI>
     <LI>G4eBremsstrahlungRelModel: use LPM flag from G4EmParameters and
@@ -1109,7 +1109,7 @@ please refer to the corresponding History files provided in most packages):
         static data: do not unlock initialisation inside
         <TT>BuildPhycsTable()</TT> method until initialisation is done;
         minor code formatting.</LI>
-    <LI>G4NeutronCaptureXS, G4NeutronInelasticXS, G4ParticleInelasticXS: use 
+    <LI>G4NeutronCaptureXS, G4NeutronInelasticXS, G4ParticleInelasticXS: use
         <TT>GetComponentByID()</TT> instead of <TT>GetComponentByIndex()</TT>,
         allowing to reduce memory for isotope data.</LI>
     <LI>G4NeutronCaptureXS, G4NeutronInelasticXS, G4GammaNuclearXS and
@@ -1151,8 +1151,8 @@ please refer to the corresponding History files provided in most packages):
         and removed possible variable shadowing.</LI>
     <LI>G4HadronElasticProcess, G4NeutronGeneralProcess: fixed problems
         identified by Coverity.</LI>
-    <LI>G4ElNeutrinoNucleusProcess, G4MuNeutrinoNucleusProcess, 
-        G4TauNeutrinoNucleusProcess, G4NeutrinoElectronProcess: update 
+    <LI>G4ElNeutrinoNucleusProcess, G4MuNeutrinoNucleusProcess,
+        G4TauNeutrinoNucleusProcess, G4NeutrinoElectronProcess: update
         neutrino cross-section biasing in selected detector-region.</LI>
     <LI>G4ElNeutrinoNucleusProcess: updated process name to be
         <TT>el-neutrino-nucleus</TT>.</LI>
@@ -1180,7 +1180,7 @@ please refer to the corresponding History files provided in most packages):
         <TT>GetBiasedThermalNucleus()</TT> in G4Nucleus and
         G4ParticleHPElasticFS respectively, to avoid circular dependency
         with <TT>particle_hp</TT> module.
-        Removed two obsolete environment variables and access methods; added 
+        Removed two obsolete environment variables and access methods; added
         flag for charge exchange.
         Added class members defined via environment variable and access methods
         for these members, this allows to remove the majority of calls to
@@ -1240,7 +1240,7 @@ please refer to the corresponding History files provided in most packages):
         <TT>G4CASCADE_USE_ABLA</TT> is set.</LI>
     <LI>G4CascadeParamMessenger: fixed memory leak at exit and simplified
         the code.</LI>
-    <LI>Fixed Coverity defect for incorrect integer divide in fission part of 
+    <LI>Fixed Coverity defect for incorrect integer divide in fission part of
         <TT>G4EquilibriumEvaporator::deExcite()</TT>.</LI>
     </UL></LI>
 <LI><B>Binary Cascade</B>
@@ -1357,7 +1357,7 @@ please refer to the corresponding History files provided in most packages):
         path to data. Use G4ParticleHPManager for directory names and various flags.
         Added data member and Get/Set methods for maximum energy above which
         no Doppler broading is applied.
-        Set default upper limit on Doppler broadening to <TT>30 keV</TT>. 
+        Set default upper limit on Doppler broadening to <TT>30 keV</TT>.
         Code clean-up.</LI>
     <LI>G4ParticleHPElasticFS: get the neutron kinetic energy threshold for
         applying the SVT algorithm from G4HadronicParameters; in the method
@@ -1410,7 +1410,7 @@ please refer to the corresponding History files provided in most packages):
 <LI><B>QMD</B>
     <UL>
     <LI>Added classes for QMD model opimised for light ions.</LI>
-    <LI>G4QMDReaction: do not create local G4Evaporation class, only define 
+    <LI>G4QMDReaction: do not create local G4Evaporation class, only define
         type of evaporation for local G4ExcitationHandler.</LI>
     <LI>Fixed Coverity defect for uninitialized variable.</LI>
     <LI>Code cleanup in G4QMDMeanField in attempt to fix false positive on
@@ -1445,8 +1445,8 @@ please refer to the corresponding History files provided in most packages):
         constructor, to be able to set the threshold for the time beyond which
         radioactive decays are ignored. This is meant for custom physics lists.
         Moreover, the constructor of these classes has been modified to offer
-        also a C++ interface, via the singleton G4HadronicParameters, to set 
-        the same time threshold for radioactive decays. This is meant for 
+        also a C++ interface, via the singleton G4HadronicParameters, to set
+        the same time threshold for radioactive decays. This is meant for
         reference physics lists. Note that, in the unlikely and weird scenario
         that two time thresholds are specified - one via G4HadronicParameters,
         and one via the constructor parameter - the larger of the two is
@@ -1594,7 +1594,7 @@ please refer to the corresponding History files provided in most packages):
         Updates in defaults and corrected some bugs.</LI>
     <LI>Simulated and preliminarly validated the electromagnetic shower in W
         with experimental data from Eur. Phys. J. C 82, 699 (2022).</LI>
-    <LI>Added the Crystalline Undulator (CU) as a periodically bent crystal 
+    <LI>Added the Crystalline Undulator (CU) as a periodically bent crystal
         to the internal crystal geometry (to be validated still).</LI>
     </UL></LI>
 <LI>GFLASH:
@@ -1689,7 +1689,7 @@ please refer to the corresponding History files provided in most packages):
         <LI>G4GammaGeneralProcess: added method GetGammaNuclear().</LI>
         <LI>G4EmParticleList: added method EmChargedPartNames(), returning a
             minimal list of charged EM particles.</LI>
-        <LI>G4EmDNABuilder: for Opt2, 4, 6 use for protons and ions; 
+        <LI>G4EmDNABuilder: for Opt2, 4, 6 use for protons and ions;
             G4DNARuddIonisationExtendedModel from zero to <TT>100 MeV</TT>;
             ion capture limit is set to <TT>0.1 keV</TT>.
             For DNA Opt4 and Opt6, restored configuration as of previous
@@ -1727,7 +1727,7 @@ please refer to the corresponding History files provided in most packages):
             G4HadronElasticPhysicsHP, and G4HadronElasticPhysicsPHP: more
             accurate instantiation of models, cross-sections and the neutron
             general process.</LI>
-        <LI>G4ChargeExchangePhysics: do not use G4PhysicsListHelper, as the 
+        <LI>G4ChargeExchangePhysics: do not use G4PhysicsListHelper, as the
             charge exchange process is an addition to the main hadron process.
             Updated the constructor. Added setter method for the factor
             multiplying the cross-section.</LI>
@@ -1780,8 +1780,8 @@ please refer to the corresponding History files provided in most packages):
         of too optimistic (i.e. narrow) pion shower energy resolutions in
         ATLAS calorimeters with respect to test-beam data.</LI>
     <LI>Use the new class G4StoppingPhysicsWithINCLXX (instead of
-        G4StoppingPhysics) in INCLXXPhysicsListHelper: this implies that all 
-        the INCLXX-based physics lists (FTFP_INCLXX, QGSP_INCLXX, etc.) use 
+        G4StoppingPhysics) in INCLXXPhysicsListHelper: this implies that all
+        the INCLXX-based physics lists (FTFP_INCLXX, QGSP_INCLXX, etc.) use
         INCLXX for the antiproton annihilation at rest.</LI>
     <LI>Introduced the new class QGSP_BIC_HPT, which is similar to QGSP_BIC_HP,
         but with special treatment of elastic scattering of thermal neutrons
@@ -1789,11 +1789,11 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4PhysListFactory: added new physics lists, corresponding to
         <TT>HPT</TT> variants (i.e. with special treatment of elastic
         scattering of thermal neutrons) of physics lists with <TT>HP</TT>
-        already present (FTFP_BERT_HPT, QGSP_BERT_HPT, FTFP_INCLXX_HPT, 
+        already present (FTFP_BERT_HPT, QGSP_BERT_HPT, FTFP_INCLXX_HPT,
         QGSP_INCLXX_HPT, QGSP_BIC_HPT, QGSP_BIC_AllHPT, Shielding_HPT, and
         ShieldingM_HPT).
         Of these, only one (QGSP_BIC_HPT) corresponds to a concrete new physics
-        list, whereas the others are obtained from the <TT>HP</TT> physics 
+        list, whereas the others are obtained from the <TT>HP</TT> physics
         lists by adding the physics constructor G4ThermalNeutrons.
         Introduced new physics list names Shielding_HP and ShieldingM_HP, as
         alias of, respectively, Shielding and ShieldingM. These new aliases
@@ -1808,7 +1808,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4PhysListFactoryMessenger: added the new UI command
         <TT>/physics_lists/factory/addThermal</TT> to enable the special
         treatment of elastic scattering of thermal neutrons for HP-based
-        physics lists. Added UI commands to enable neutrino and 
+        physics lists. Added UI commands to enable neutrino and
         charge exchange physics.</LI>
     <LI>QGSP_BERT_HP: use alternative HP models and cross-sections.</LI>
     <LI>QGSP_BERT_AllHP: use default HP elastic builder.</LI>
@@ -2026,7 +2026,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>Removed support for Qt less than version 5.9. Clarify remaining
         version checks using QT_VERSION_CHECK instead of raw hex.</LI>
     <LI>G4OpenGLQt, G4OpenGLXm: simplified <TT>IsUISessionCompatible()</TT>.
-        Exploit new method, <TT>G4UImanager::GetBaseSession()</TT>.</LI>  
+        Exploit new method, <TT>G4UImanager::GetBaseSession()</TT>.</LI>
     <LI>Fixed precision-loss warning.</LI>
     </UL></LI>
 <LI><B>OpenInventor</B>
@@ -2206,7 +2206,7 @@ please refer to the corresponding History files provided in most packages):
         <UL>
         <LI>New application for simulating three-dimensional STIM or PIXE
             tomography experiments. References:
-            NIM Phys.Res. B (536) 2023: 38-44; 
+            NIM Phys.Res. B (536) 2023: 38-44;
             Phys. Med. (94) 2022: 85-93; Phys. Med. (65) 2019: 172-180.</LI>
         </UL></LI>
     <LI><B>underground_physics</B>
@@ -2382,7 +2382,7 @@ please refer to the corresponding History files provided in most packages):
             </UL></LI>
         <LI><B>pythia/decayer6</B>
             <UL>
-            <LI>Fixes for Doxygen: moved class description comments after 
+            <LI>Fixes for Doxygen: moved class description comments after
                 namespace.</LI>
             <LI>Updated common directory.</LI>
             </UL></LI>
@@ -2521,7 +2521,7 @@ please refer to the corresponding History files provided in most packages):
         <UL>
         <LI><B>dnadamage1</B>:
             <UL>
-            <LI>Changes in analysis macros: fixed bug where Boolean 
+            <LI>Changes in analysis macros: fixed bug where Boolean
                 <TT>Primaryflag</TT> was not updated for new primary;
                 count direct and indirect SB (strand break); introduced
                 clustering algorithm to extract SSB, DSB (simple, complex);
@@ -2573,7 +2573,7 @@ please refer to the corresponding History files provided in most packages):
             </UL></LI>
         <LI><B>splitting</B>:
             <UL>
-            <LI>Fixes in usage of analysis: close analysis file in 
+            <LI>Fixes in usage of analysis: close analysis file in
                 EndOfRunAction, instead of destructor; do not delete
                 analysis manager.</LI>
             <LI>Fixed the Root file name in plot.C.</LI>

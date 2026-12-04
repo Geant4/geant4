@@ -1,14 +1,14 @@
 \page README_extended Extended Examples
 
-The set of "extended" examples is covering various 
-use-cases and may require some additional libraries besides of Geant4. 
+The set of "extended" examples is covering various
+use-cases and may require some additional libraries besides of Geant4.
 
 ## Extended level examples:
 
 - [analysis](\ref Examples_analysis)
    - Histogramming through the Geant4 analysis and external tools
 - [biasing](\ref Examples_biasing)
-   - Examples of event biasing, scoring and reverse-MC- 
+   - Examples of event biasing, scoring and reverse-MC-
 - [common](\ref Examples_common)
    - A set of common classes which can be reused in other examples demonstrating just a particular feature
 - [electromagnetic](\ref Examples_electromagnetic)
@@ -37,7 +37,7 @@ use-cases and may require some additional libraries besides of Geant4.
    - Examples of event-level parallelism in Geant4 using the
      MPI technique and underlying types of atomics
 - [parameterisations](\ref Examples_parameterisations)
-   - Examples for fast shower parameterisations according to specific models 
+   - Examples for fast shower parameterisations according to specific models
      (gflash) and an example to demonstrates how to use the Machine Learning (ML) inference
 - [persistency](\ref Examples_persistency)
    - Persistency of geometry (GDML or ASCII) and simulation output
@@ -53,4 +53,3 @@ use-cases and may require some additional libraries besides of Geant4.
      primary particles and hits and utilize user-information classes
 - [visualization](\ref Examples_visualization)
    - Specific visualization features and graphical customisations
-

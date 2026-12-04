@@ -61,7 +61,8 @@ void ActionInitialization::Build() const
   SetUserAction(new StackingAction());
 
   // Chemistry part
-  if (G4DNAChemistryManager::IsActivated()) {
+  if (G4DNAChemistryManager::IsActivated())
+  {
     G4Scheduler::Instance()->SetVerbose(1);
     G4Scheduler::Instance()->SetUserAction(new TimeStepAction());
 

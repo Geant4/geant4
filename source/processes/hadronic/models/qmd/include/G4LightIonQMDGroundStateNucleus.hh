@@ -33,8 +33,6 @@
 //
 //      Creation date: 11 May 2007
 // -------------------------------------------------------------------
-//
-// 230308 "samplingPosition_cluster" function added by S-H. Sato and A. Haga
 
 #ifndef G4LIGHTIONQMDGROUNDSTATENUCLEUS_HH
 #define G4LIGHTIONQMDGROUNDSTATENUCLEUS_HH
@@ -49,11 +47,7 @@ class G4LightIonQMDGroundStateNucleus : public G4LightIonQMDNucleus
 
     G4LightIonQMDGroundStateNucleus();
     G4LightIonQMDGroundStateNucleus(G4int z, G4int a);
-    ~G4LightIonQMDGroundStateNucleus()
-    {
-      rho_l.clear();
-      d_pot.clear();
-    };
+    ~G4LightIonQMDGroundStateNucleus() = default;
 
   private:
 
@@ -62,9 +56,9 @@ class G4LightIonQMDGroundStateNucleus : public G4LightIonQMDNucleus
     void killCMMotionAndAngularM();
 
     G4int maxTrial;
-    G4bool samplingPosition(G4int);
-    G4bool samplingPosition_cluster(G4int);  // Cluster
-    G4bool samplingMomentum(G4int);
+    G4bool samplingPosition(G4int index);
+    G4bool samplingPosition_cluster(G4int z, G4int a);  // Cluster
+    G4bool samplingMomentum(G4int index);
 
     G4double r00, r01, saa, rada, radb;
 
@@ -73,12 +67,19 @@ class G4LightIonQMDGroundStateNucleus : public G4LightIonQMDNucleus
     G4double cdp;
     G4double c0p, clp, c3p, csp;
 
+    G4double g0p, gtau0p, eta, kappas;  // Skyrme-QMD
+    G4double wl;
+    std::vector<std::vector<G4double>> rr2;  // Skyrme-QMD
+
     G4double hbc;
     G4double gamm;
     G4double cpw;
     G4double cph;
     G4double epsx;
     G4double cpc;
+
+    G4double alpha_cluster_parameter_a;  // alpha cluster
+    G4double alpha_cluster_parameter_b;  // alpha cluster
 
     G4double rmax, rt00, radm;
 
@@ -89,7 +90,6 @@ class G4LightIonQMDGroundStateNucleus : public G4LightIonQMDNucleus
     G4double ebini;
     G4double edepth;
     G4double epse;
-
     G4LightIonQMDMeanField* meanfield;
 };
 

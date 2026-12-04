@@ -25,16 +25,60 @@
 //
 // G4VSIntegration
 //
+// Created 03.03.2025 V.Ivanchenko
+//
 // Class description:
 //
-// Numerical algorithm for integration of probability density function
-// and sampling of the energy. Parameters of the algorithm should
-// be defined by consumer class via the InitialiseIntegrator(..) method.
-// The method is effective for the case of functions with a peak and long
-// tail. Tunning of parameters may increase efficiency of the algorithm.
+// Numerical algorithm for integration of a 1-D probability density function
+// and sampling of a value. Parameters of the algorithm should be defined by
+// the consumer class via the InitialiseIntegrator(..) method. The algorithm
+// is effective for the case of functions with a peak and long falling tail.
+// Tunning of parameters is needed to gurantee efficiency of the algorithm.
 // The default set of parameters is optimized for the pre-compound model.
 //
-// Created 03.03.2025 V.Ivanchenko
+// The method subdivide energy csale on 3 energy intervals: the 1st expect
+// to have maximum (Pmax) of the probability density function inside; the 2nd
+// interval starts from energy, at which the probability density function
+// become less than the maximum value miltiplied by a factor; the 3d energy
+// interval starts from energy, at which the probability density function is less
+// than the maximal value multiplied by the factor squared.
+//
+// Class methods:
+//   ProbabilityDensityFunction(G4double e) - pure virtual mandatory user method
+//
+//   InitialiseIntegrator(G4double acc, G4double fact1,
+//                        G4double fact2, G4double de,
+//                        G4double dmin, G4double dmax) - optinal method,
+//       which allows optimisation of integration and sampling.
+//       Parameters:
+//         acc      - (1.e-8 < acc < 0.2) required accuracy of numerical integration
+//         fact1    - (0.01 < fact1 < 1) defines the end energy E1 of the first
+//                    energy interval: Pmax*fact1 > P(E1)
+//         fact2    - (1 < fact2 < 5) provides a margine for max cross section in
+//                    each energy interval
+//         deltaE   - (deltaE > 0) the initial step in energy for integration
+//         dmin     - (0 < dmin < deltaE) - minimim value of energy step for
+//                    integration procedure
+//         dmax     - (deltaE < dmax) - maximum value of energy step for
+//                    integration procedure
+//      Integration step is dynamic to improve method performance.
+//      The integrator may be initialized many times in run time.
+//
+//   ComputeIntegral(const G4double emin, const G4double emax) is the MANDATORY
+//      method, which should be performed before each new sampling.
+//
+//   SampleValue() return random value according to probability density
+//      functions.
+//
+//   The usage of this utility is an advantage if in run time parameters of the
+//   probability density function are permanetly different.
+//
+//   The method CANNOT BE APPLIED on an arbitrary probability density function.
+//   If this function has narrow peaks, then the preformance of the method is not
+//   guranteed. For each case tuning of parameters of the method is required.
+//
+//   Computations in this integrator do not assume any physical units, consumer
+//   code is responsible to provide all values coherently.
 //
 // --------------------------------------------------------------------
 
@@ -51,26 +95,15 @@ class G4VSIntegration
 
     virtual ~G4VSIntegration() = default;
 
-    // this method should be implemented in a consumer class
     virtual G4double ProbabilityDensityFunction(G4double) = 0;
 
     virtual const G4String& ModelName() const;
 
-    // initialisation before run called once
-    // accuracy - accuracy of integration
-    // fact1 - value < 1 to define energy E1: Pmax*fact = P(E1)
-    //         and E2: P(E1)*fact = P(E2)
-    // fact2 - value > 1 provides tolerance for max cross section
-    // deltaE - the default step in energy
-    // dmin, dmax - min and max values of step
     void InitialiseIntegrator(G4double accuracy, G4double fact1, G4double fact2, G4double de,
                               G4double dmin, G4double dmax);
 
-    // compute integral of probability density function
     G4double ComputeIntegral(const G4double emin, const G4double emax);
 
-    // sample value according to probability density function
-    // it is assumed that ComputeIntegral(emin, emax) was executed
     G4double SampleValue();
 
     G4VSIntegration(const G4VSIntegration&) = delete;
@@ -96,6 +129,8 @@ class G4VSIntegration
     G4double fP1{0.0};
     G4double fE2{0.0};
     G4double fP2{0.0};
+    G4double fE3{0.0};
+    G4double fP3{0.0};
     G4double fPmax{0.0};
 
     G4int fVerbose{0};

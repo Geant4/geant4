@@ -1,9 +1,19 @@
 # Example AnaEx01 History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
 
+-------------------------------------------------------------------------------
+
+## 2026-10-28 I. Hrivnacova (AnaEx01-V11-04-00)
+- Refresh the default source position after geometry construction and size changes,
+  preserving user-selected positions and keeping the default inside the world.
+- Reject configurations with zero absorber and gap thickness before creating solids.
+- Pass visualization attributes by value so the logical volume owns its copy.
+- Enable ntuple merging only for an actual multithreaded application.
+- Release the application-owned HistoManager in RunAction destruction.
+- Developed with assistance from OpenAI Codex (GPT-6).
 
 ## 2023-07-03 I. Hrivnacova (AnaEx01-V11-01-00)
 - Moved default declaration of dtor in .hh *was in .cc)

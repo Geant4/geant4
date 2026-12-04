@@ -30,64 +30,62 @@
 // (1) Istituto Superiore di Sanita' and INFN Roma, Italy
 // (2) Univ. La Sapienza and INFN Roma, Italy
 
-#include "DetectorConstruction.hh"
 #include "PrimaryGeneratorAction.hh"
+
+#include "DetectorConstruction.hh"
 #include "PrimaryGeneratorMessenger.hh"
 
-#include <G4ParticleTable.hh>
 #include <G4Event.hh>
-#include <G4SystemOfUnits.hh>
-#include <G4ParticleGun.hh>
 #include <G4GeneralParticleSource.hh>
-#include <Randomize.hh>
-#include <G4RunManager.hh>
+#include <G4ParticleGun.hh>
+#include <G4ParticleTable.hh>
 #include <G4PhysicalConstants.hh>
+#include <G4RunManager.hh>
+#include <G4SystemOfUnits.hh>
+#include <Randomize.hh>
 
 using namespace std;
 
 PrimaryGeneratorAction::PrimaryGeneratorAction()
-: fGun(nullptr),
-  gunRadius(0), gunMeanEnergy(0), gunStdEnergy(0),
-  energy(0),
-  particle(nullptr)
+  : fGun(nullptr), gunRadius(0), gunMeanEnergy(0), gunStdEnergy(0), energy(0), particle(nullptr)
 {
-  priGenMessenger = new PrimaryGeneratorMessenger(this);  
+  priGenMessenger = new PrimaryGeneratorMessenger(this);
   G4int n_particle = 1;
   fGun = new G4ParticleGun(n_particle);
 }
 
 PrimaryGeneratorAction::~PrimaryGeneratorAction()
 {
-    delete priGenMessenger;
-    delete fGun;
+  delete priGenMessenger;
+  delete fGun;
 }
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
   GenerateFromRandom();
-  
-  fGun -> SetParticlePosition(position);
-  fGun -> SetParticleMomentumDirection((G4ParticleMomentum)direction);
-  fGun -> SetParticleEnergy(energy * MeV);
-  fGun -> SetParticleDefinition(particle);
+
+  fGun->SetParticlePosition(position);
+  fGun->SetParticleMomentumDirection((G4ParticleMomentum)direction);
+  fGun->SetParticleEnergy(energy * MeV);
+  fGun->SetParticleDefinition(particle);
   // create vertex with previous specifications
-  fGun -> GeneratePrimaryVertex(anEvent);
+  fGun->GeneratePrimaryVertex(anEvent);
 }
 
 void PrimaryGeneratorAction::GenerateFromRandom()
 {
-  DetectorConstruction* detector = (DetectorConstruction*)
-    G4RunManager::GetRunManager() -> GetUserDetectorConstruction();
-  
-  G4double zPos = -(detector -> GetAccOriginPosition()) - 5.*mm; // 5mm before the target disk
+  DetectorConstruction* detector =
+    (DetectorConstruction*)G4RunManager::GetRunManager()->GetUserDetectorConstruction();
+
+  G4double zPos = -(detector->GetAccOriginPosition()) - 5. * mm;  // 5mm before the target disk
   G4double alpha, rho, phi, sinTheta, cosTheta;
-  
+
   sinTheta = G4RandGauss::shoot(0., 0.003);
-  cosTheta = sqrt(1-sinTheta*sinTheta);
+  cosTheta = sqrt(1 - sinTheta * sinTheta);
   phi = twopi * G4UniformRand();
   rho = gunRadius * G4UniformRand();
   alpha = twopi * G4UniformRand();
-  
+
   particle = G4ParticleTable::GetParticleTable()->FindParticle("e-");
   direction = {sinTheta * cos(phi), sinTheta * sin(phi), cosTheta};
   position = {rho * sin(alpha), rho * cos(alpha), zPos};

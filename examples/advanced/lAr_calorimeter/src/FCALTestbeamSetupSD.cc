@@ -24,38 +24,34 @@
 // ********************************************************************
 //
 //
-// 
+//
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-#include <iostream>
 
 #include "FCALTestbeamSetupSD.hh"
 
 #include "FCALCalorHit.hh"
-
 #include "FCALTestbeamSetup.hh"
 
-#include "G4SystemOfUnits.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4Step.hh"
-#include "G4Track.hh"
-#include "G4VTouchable.hh"
-#include "G4TouchableHistory.hh"
 #include "G4SDManager.hh"
-
+#include "G4Step.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4TouchableHistory.hh"
+#include "G4Track.hh"
+#include "G4VPhysicalVolume.hh"
+#include "G4VTouchable.hh"
 #include "G4ios.hh"
 
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-FCALTestbeamSetupSD::FCALTestbeamSetupSD(G4String name) : G4VSensitiveDetector(name)
-{}
+#include <iostream>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-FCALTestbeamSetupSD::~FCALTestbeamSetupSD()
-{}
+FCALTestbeamSetupSD::FCALTestbeamSetupSD(G4String name) : G4VSensitiveDetector(name) {}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
+
+FCALTestbeamSetupSD::~FCALTestbeamSetupSD() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -65,7 +61,8 @@ void FCALTestbeamSetupSD::Initialize(G4HCofThisEvent*)
   EHoleScint = EBeamHole = 0.;
   EBeamDead = 0;
   G4int j;
-  for (j =0 ; j<NLENGTH ; j++) { 
+  for (j = 0; j < NLENGTH; j++)
+  {
     ETailVis[j] = 0.;
     ETailDep[j] = 0.;
   }
@@ -74,49 +71,79 @@ void FCALTestbeamSetupSD::Initialize(G4HCofThisEvent*)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-G4bool FCALTestbeamSetupSD::ProcessHits(G4Step* aStep,G4TouchableHistory*)
+G4bool FCALTestbeamSetupSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 {
-  
   G4double edep = aStep->GetTotalEnergyDeposit();
-  if (edep==0.) return true;
+  if (edep == 0.) return true;
 
-  G4TouchableHistory* theTouchable
-    = (G4TouchableHistory*)(aStep->GetPreStepPoint()->GetTouchable());  
+  G4TouchableHistory* theTouchable =
+    (G4TouchableHistory*)(aStep->GetPreStepPoint()->GetTouchable());
   G4VPhysicalVolume* physVol = theTouchable->GetVolume();
 
   G4String name = physVol->GetName();
   TailCatcherID = physVol->GetCopyNo();
-  
-  if(name == "ScintS1Physical") { 
-    EBeamS1 = EBeamS1 + edep;}
-  
-  else if(name == "ScintS2Physical") { 
-    EBeamS2 = EBeamS2 + edep;}
-  
-  else if(name == "ScintS3Physical") {  
-    EBeamS3 = EBeamS3 + edep;}
 
-  else if(name == "HoleScintPhysical"){ EHoleScint += edep;}
-  else if(name == "HoleCntrScintPhysical"){
-    EBeamHole = EBeamHole + edep;}
+  if (name == "ScintS1Physical")
+  {
+    EBeamS1 = EBeamS1 + edep;
+  }
 
-  else if(name == "MWPCPhysical") { EBeamDead += edep;}
-  else if(name == "HoleCntrPbPhysical") { EBeamDead += edep;}
-  else if(name == "HoleCntrAlPhysical") { EBeamDead += edep;}
-  else if(name == "LeadWallPhysical") { EBeamDead += edep;}
-  else if(name == "IronWallPhysical") { EBeamDead += edep;}
-  else if(TailCatcherID >= 0 && TailCatcherID < NLENGTH) {
-    if(name == "BigScintPhysical") {
+  else if (name == "ScintS2Physical")
+  {
+    EBeamS2 = EBeamS2 + edep;
+  }
+
+  else if (name == "ScintS3Physical")
+  {
+    EBeamS3 = EBeamS3 + edep;
+  }
+
+  else if (name == "HoleScintPhysical")
+  {
+    EHoleScint += edep;
+  }
+  else if (name == "HoleCntrScintPhysical")
+  {
+    EBeamHole = EBeamHole + edep;
+  }
+
+  else if (name == "MWPCPhysical")
+  {
+    EBeamDead += edep;
+  }
+  else if (name == "HoleCntrPbPhysical")
+  {
+    EBeamDead += edep;
+  }
+  else if (name == "HoleCntrAlPhysical")
+  {
+    EBeamDead += edep;
+  }
+  else if (name == "LeadWallPhysical")
+  {
+    EBeamDead += edep;
+  }
+  else if (name == "IronWallPhysical")
+  {
+    EBeamDead += edep;
+  }
+  else if (TailCatcherID >= 0 && TailCatcherID < NLENGTH)
+  {
+    if (name == "BigScintPhysical")
+    {
       ETailVis[TailCatcherID] += edep;
     }
-    else if(name == "SmallScintPhysical") {
-      if(TailCatcherID+3 < NLENGTH)  ETailVis[TailCatcherID + 3] += edep;
+    else if (name == "SmallScintPhysical")
+    {
+      if (TailCatcherID + 3 < NLENGTH) ETailVis[TailCatcherID + 3] += edep;
     }
-    else if(name == "BigIronPhysical") {
+    else if (name == "BigIronPhysical")
+    {
       ETailDep[TailCatcherID] += edep;
     }
-    else if(name == "SmallIronPhysical") {
-      if(TailCatcherID+2 < NLENGTH)  ETailDep[TailCatcherID+2] += edep;
+    else if (name == "SmallIronPhysical")
+    {
+      if (TailCatcherID + 2 < NLENGTH) ETailDep[TailCatcherID + 2] += edep;
     }
   }
 
@@ -128,37 +155,40 @@ G4bool FCALTestbeamSetupSD::ProcessHits(G4Step* aStep,G4TouchableHistory*)
 void FCALTestbeamSetupSD::EndOfEvent(G4HCofThisEvent*)
 {
   G4cout << " Visisble Energy in S1 , S2 , S3 in (MeV)" << G4endl;
-  G4cout << EBeamS1/MeV << " " << EBeamS2/MeV << " " << EBeamS3/MeV << " " << G4endl;
+  G4cout << EBeamS1 / MeV << " " << EBeamS2 / MeV << " " << EBeamS3 / MeV << " " << G4endl;
 
   G4cout << " Visible Energy in Hole Counter  (MeV) " << G4endl;
-  G4cout << EHoleScint/MeV << " " << EBeamHole/MeV << G4endl;
+  G4cout << EHoleScint / MeV << " " << EBeamHole / MeV << G4endl;
 
   G4cout << " Visible Energy in Upstream Dead Materials " << G4endl;
-  G4cout << EBeamDead/MeV << G4endl;
+  G4cout << EBeamDead / MeV << G4endl;
 
   G4cout << " Visible Energy in Tail Catcher Scintillator" << G4endl;
   G4int j;
-  for (j=1; j<8 ; j++) {G4cout <<  ETailVis[j]/MeV << " " ;};  G4cout << G4endl;
- 
-  G4cout << " Visible Energy in Tail Catcher Absorber" << G4endl;
-  for (j=1; j<7 ; j++) {G4cout <<  ETailDep[j]/MeV << " " ;};  G4cout << G4endl;
+  for (j = 1; j < 8; j++)
+  {
+    G4cout << ETailVis[j] / MeV << " ";
+  };
+  G4cout << G4endl;
 
+  G4cout << " Visible Energy in Tail Catcher Absorber" << G4endl;
+  for (j = 1; j < 7; j++)
+  {
+    G4cout << ETailDep[j] / MeV << " ";
+  };
+  G4cout << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void FCALTestbeamSetupSD::clear()
-{} 
+void FCALTestbeamSetupSD::clear() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void FCALTestbeamSetupSD::DrawAll()
-{} 
+void FCALTestbeamSetupSD::DrawAll() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void FCALTestbeamSetupSD::PrintAll()
-{} 
+void FCALTestbeamSetupSD::PrintAll() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-

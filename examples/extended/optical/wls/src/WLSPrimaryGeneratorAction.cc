@@ -65,7 +65,8 @@ WLSPrimaryGeneratorAction::~WLSPrimaryGeneratorAction()
 {
   delete fParticleGun;
   delete fGunMessenger;
-  if (fIntegralTable) {
+  if (fIntegralTable)
+  {
     fIntegralTable->clearAndDestroy();
     delete fIntegralTable;
   }
@@ -89,17 +90,21 @@ void WLSPrimaryGeneratorAction::BuildEmissionSpectrum()
 
   if (!fIntegralTable) fIntegralTable = new G4PhysicsTable(numOfMaterials);
 
-  for (G4int i = 0; i < numOfMaterials; ++i) {
+  for (G4int i = 0; i < numOfMaterials; ++i)
+  {
     auto vec = new G4PhysicsFreeVector();
 
     G4MaterialPropertiesTable* MPT = (*theMaterialTable)[i]->GetMaterialPropertiesTable();
 
-    if (MPT) {
+    if (MPT)
+    {
       G4MaterialPropertyVector* theWLSVector = MPT->GetProperty("WLSCOMPONENT");
 
-      if (theWLSVector) {
+      if (theWLSVector)
+      {
         G4double currentIN = (*theWLSVector)[0];
-        if (currentIN >= 0.0) {
+        if (currentIN >= 0.0)
+        {
           G4double currentPM = theWLSVector->Energy(0);
           G4double currentCII = 0.0;
           vec->InsertValues(currentPM, currentCII);
@@ -107,7 +112,8 @@ void WLSPrimaryGeneratorAction::BuildEmissionSpectrum()
           G4double prevCII = currentCII;
           G4double prevIN = currentIN;
 
-          for (size_t j = 1; j < theWLSVector->GetVectorLength(); ++j) {
+          for (size_t j = 1; j < theWLSVector->GetVectorLength(); ++j)
+          {
             currentPM = theWLSVector->Energy(j);
             currentIN = (*theWLSVector)[j];
             currentCII = 0.5 * (prevIN + currentIN);
@@ -128,22 +134,27 @@ void WLSPrimaryGeneratorAction::BuildEmissionSpectrum()
 
 void WLSPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  if (!fFirst) {
+  if (!fFirst)
+  {
     fFirst = true;
     BuildEmissionSpectrum();
   }
 
-  if (fUseSampledEnergy) {
+  if (fUseSampledEnergy)
+  {
     const G4MaterialTable* theMaterialTable = G4Material::GetMaterialTable();
 
     G4double sampledEnergy = 3. * eV;
 
-    for (size_t j = 0; j < theMaterialTable->size(); ++j) {
+    for (size_t j = 0; j < theMaterialTable->size(); ++j)
+    {
       G4Material* fMaterial = (*theMaterialTable)[j];
-      if (fMaterial->GetName() == "PMMA") {
+      if (fMaterial->GetName() == "PMMA")
+      {
         auto WLSIntensity = fMaterial->GetMaterialPropertiesTable()->GetProperty("WLSCOMPONENT");
 
-        if (WLSIntensity) {
+        if (WLSIntensity)
+        {
           auto WLSIntegral = (G4PhysicsFreeVector*)((*fIntegralTable)(fMaterial->GetIndex()));
 
           G4double CIImax = WLSIntegral->GetMaxValue();
@@ -163,7 +174,8 @@ void WLSPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   // and time are randomly selected and GPS properties are global
 
   G4AutoLock l(&gen_mutex);
-  if (fParticleGun->GetParticleDefinition() == G4OpticalPhoton::Definition()) {
+  if (fParticleGun->GetParticleDefinition() == G4OpticalPhoton::Definition())
+  {
     SetOptPhotonPolar();
     SetOptPhotonTime();
   }
@@ -183,7 +195,8 @@ void WLSPrimaryGeneratorAction::SetOptPhotonPolar()
 
 void WLSPrimaryGeneratorAction::SetOptPhotonPolar(G4double angle)
 {
-  if (fParticleGun->GetParticleDefinition()->GetParticleName() != "opticalphoton") {
+  if (fParticleGun->GetParticleDefinition()->GetParticleName() != "opticalphoton")
+  {
     G4cout << "-> warning from WLSPrimaryGeneratorAction::SetOptPhotonPolar()"
            << ":  the ParticleGun is not an opticalphoton" << G4endl;
     return;

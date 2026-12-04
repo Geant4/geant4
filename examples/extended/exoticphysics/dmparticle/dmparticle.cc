@@ -44,7 +44,8 @@ int main(int argc, char** argv)
 {
   // Instantiate G4UIExecutive if interactive mode
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -55,12 +56,14 @@ int main(int argc, char** argv)
   PhysicsList* phys = new PhysicsList();
 
   // defined mass of LDM particles
-  if (argc > 2) {
+  if (argc > 2)
+  {
     G4String s = argv[2];
     UI->ApplyCommand("/control/verbose 1");
     UI->ApplyCommand("/testex/phys/setLDMPhotonMass " + s + " GeV");
   }
-  if (argc > 3) {
+  if (argc > 3)
+  {
     G4String s = argv[3];
     UI->ApplyCommand("/testex/phys/setLDMHiMass " + s + " GeV");
   }

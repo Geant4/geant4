@@ -46,6 +46,9 @@ void HistoManager::Book()
   G4AnalysisManager* analysis = G4AnalysisManager::Instance();
 
   analysis->SetDefaultFileType("root");
+#ifdef G4MULTITHREADED
+  analysis->SetNtupleMerging(true);
+#endif
   analysis->SetFileName(fFileName);
   analysis->SetVerboseLevel(1);
   analysis->SetActivation(true);  // enable inactivation of histos, nTuples
@@ -101,6 +104,7 @@ void HistoManager::Book()
   analysis->CreateNtupleDColumn("Energy");  // column 1
   analysis->CreateNtupleDColumn("Time");  // column 2
   analysis->CreateNtupleDColumn("Weight");  // column 3
+  analysis->CreateNtupleDColumn("modelID");  // column 4
   analysis->FinishNtuple();
 
   analysis->CreateNtuple("T2", "RadioIsotopes");
@@ -122,6 +126,7 @@ void HistoManager::Book()
   analysis->CreateNtupleDColumn("Energy");  // column 3
   analysis->CreateNtupleDColumn("Time");  // column 4
   analysis->CreateNtupleDColumn("Weight");  // column 5
+  analysis->CreateNtupleDColumn("modelID");  // column 6
   analysis->FinishNtuple();
 
   analysis->SetNtupleActivation(false);

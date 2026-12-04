@@ -31,9 +31,6 @@
 //      -i ARG      : run in batch mode from script file ARG
 //      -o ARG      : write output to file ARG
 //                    (defaults to FF_Neutron_HP.out)
-//      -n ARG      : multithreading with ARG number of threads
-//                    (only works if Geant4 was compiled with
-//                    multithreading enables)
 //
 //  =============== Begin Documentation Comments ===============
 //!
@@ -55,9 +52,11 @@
 //
 //  Modified:
 //
-//  05-08-20                                              ARibon
+//  25-09-26                                              G.Cosmo
+//  Removed unnecessary thread settings in main()
+//  05-08-20                                              A.Ribon
 //  Replaced deprecated HP environmental variables with UI commands
-//  23-06-14                                              BWendt
+//  23-06-14                                              B.Wendt
 //  Added check for NeutronHP fission generator environment variable
 //
 // -------------------------------------------------------------
@@ -78,9 +77,6 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 int main(int argc, char* argv[])
 {
-  int result;
-  unsigned int numberOfThreads = 1;
-
   G4String scriptFileName = "";
   G4String outputFileName = "FF_Neutron_HP.out";
   G4UImanager* UIManager = NULL;
@@ -88,19 +84,15 @@ int main(int argc, char* argv[])
   // Activate production of fission fragments in neutronHP
   G4ParticleHPManager::GetInstance()->SetProduceFissionFragments(true);
 
-  char Force[] = "G4FORCENUMBEROFTHREADS";
-  if (std::getenv(Force) != NULL) {
-    char doNotForce[] = "G4FORCENUMBEROFTHREADS=1";
-    putenv(doNotForce);
-  }
-
   // Indicate the example is starting
   G4cout << "####   Starting: " << argv[0] << "    ####" << G4endl;
 
   //  Parse the command line arguments, if any
-  for (int i = 1; i < argc; i += 2) {
+  for (int i = 1; i < argc; i += 2)
+  {
     // Ensure that this is actually a command
-    if (argv[i][0] != '-') {
+    if (argv[i][0] != '-')
+    {
       G4cerr << G4endl << "!!!!" << G4endl;
       G4cerr << "!!!! Error in argument " << i + 1 << G4endl;
       G4cerr << "!!!! A command-line option was expected, but \"" << argv[i] << "\" was found"
@@ -112,7 +104,8 @@ int main(int argc, char* argv[])
     }
 
     // Ensure that the command-line option has an associated argument
-    if (!(i + 1 < argc)) {
+    if (!(i + 1 < argc))
+    {
       G4cerr << G4endl << "!!!!" << G4endl;
       G4cerr << "!!!! Error in argument " << i + 2 << G4endl;
       G4cerr << "!!!! An argument was expected, but \"" << argv[i + 1] << "\" was found" << G4endl;
@@ -125,7 +118,8 @@ int main(int argc, char* argv[])
       return EXIT_FAILURE;
     }
 
-    switch (argv[i][1]) {
+    switch (argv[i][1])
+    {
       case 'i':
         scriptFileName = "/control/execute ";
         scriptFileName.append(argv[i + 1]);
@@ -133,20 +127,6 @@ int main(int argc, char* argv[])
 
       case 'o':
         outputFileName = argv[i + 1];
-        break;
-
-      case 'n':
-        result = sscanf(argv[i + 1], "%u", &numberOfThreads);
-        if (result != 1) {
-          G4cerr << G4endl << "!!!!" << G4endl;
-          G4cerr << "!!!! Error in argument " << i + 2 << G4endl;
-          G4cerr << "!!!! An positive number was expected, but \"" << argv[i + 1] << "\" was found"
-                 << G4endl;
-          G4cerr << "!!!! " << argv[0] << " will now terminate" << G4endl;
-          G4cerr << "!!!!" << G4endl << G4endl;
-
-          return EXIT_FAILURE;
-        }
         break;
 
       default:
@@ -161,7 +141,8 @@ int main(int argc, char* argv[])
 
   // Instantiate G4UIExecutive if interactive mode
   G4UIExecutive* ui = nullptr;
-  if (scriptFileName.length() == 0) {
+  if (scriptFileName.length() == 0)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -169,15 +150,11 @@ int main(int argc, char* argv[])
   // A seed of 62737819 produced a maximum number of 67 events on the
   // author's system before timing out the nightly test
   const G4long seed = 62737819;
-#ifndef NDEBUG
   G4cout << "MT RNG Seed: " << seed << G4endl;
-#endif  // NDEBUG
   G4Random::setTheEngine(new CLHEP::MTwistEngine(seed));
 
   // Initialize the multithreaded run manager
   auto* runManager = G4RunManagerFactory::CreateRunManager();
-  runManager->SetNumberOfThreads(numberOfThreads);
-  G4cout << "    Threads requested:    " << numberOfThreads << G4endl;
   G4cout << "    Threads started:      " << runManager->GetNumberOfThreads() << G4endl;
 
   // Set mandatory initialization classes
@@ -195,11 +172,13 @@ int main(int argc, char* argv[])
   // Get the pointer to the User Interface manager
   UIManager = G4UImanager::GetUIpointer();
 
-  if (!ui) {
+  if (!ui)
+  {
     // Batch mode
     UIManager->ApplyCommand(scriptFileName);
   }
-  else {
+  else
+  {
     // Interactive mode
     ui->SessionStart();
     delete ui;

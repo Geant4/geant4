@@ -38,8 +38,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 
@@ -59,8 +59,8 @@ class PhysicsList : public G4VModularPhysicsList
 
   private:
     G4VModularPhysicsList* fpPhysList = nullptr;
-    G4PhysListFactory* fpFactory = nullptr; 
+    G4PhysListFactory* fpFactory = nullptr;
     void GeneratePL();
-  };
+};
 
 #endif

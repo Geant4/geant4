@@ -26,8 +26,8 @@
 /// \file GeometryConstruction.hh
 /// \brief Definition of the GeometryConstruction class
 
-#ifndef GeometryConstruction1_h
-#define GeometryConstruction1_h 1
+#ifndef GEOMETRYCONSTRUCTION1_H
+#define GEOMETRYCONSTRUCTION1_H
 
 #include "G4VUserDetectorConstruction.hh"
 

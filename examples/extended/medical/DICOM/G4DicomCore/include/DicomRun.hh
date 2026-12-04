@@ -26,8 +26,8 @@
 /// \file DicomRun.hh
 /// \brief Definition of the DicomRun class
 
-#ifndef DicomRun_h
-#define DicomRun_h 1
+#ifndef DICOMRUN_H
+#define DICOMRUN_H
 
 #include "G4Event.hh"
 #include "G4Run.hh"
@@ -84,7 +84,8 @@ class DicomRun : public G4Run
 template<typename T>
 inline void Copy(std::vector<T>& main, const std::vector<T>& data)
 {
-  for (size_t i = main.size(); i < data.size(); ++i) {
+  for (size_t i = main.size(); i < data.size(); ++i)
+  {
     main.push_back(data.at(i));
   }
 }
@@ -93,7 +94,8 @@ template<typename T>
 inline size_t Copy(std::vector<T*>& main, const std::vector<T*>& data)
 {
   size_t size_diff = data.size() - main.size();
-  for (size_t i = main.size(); i < data.size(); ++i) {
+  for (size_t i = main.size(); i < data.size(); ++i)
+  {
     main.push_back(new T(*data.at(i)));
   }
   return size_diff;
@@ -103,7 +105,8 @@ template<typename T>
 inline void Print(const std::vector<T>& data)
 {
   G4cout << G4endl;
-  for (size_t i = 0; i < data.size(); ++i) {
+  for (size_t i = 0; i < data.size(); ++i)
+  {
     G4cout << "\t\t" << i << " \t\t " << data.at(i) << G4endl;
   }
   G4cout << G4endl;

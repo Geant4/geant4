@@ -114,12 +114,9 @@ class G4SingleParticleSource : public G4VPrimaryGenerator
     inline G4int GetNumberOfParticles() const { return NumberOfParticlesToBeGenerated; }
     // Set/get the number of particles to be generated in the primary track
 
-    inline G4ThreeVector GetParticlePosition() const { return ParticleProperties.Get().position; }
-    inline G4ThreeVector GetParticleMomentumDirection() const
-    {
-      return ParticleProperties.Get().momentum_direction;
-    }
-    inline G4double GetParticleEnergy() const { return ParticleProperties.Get().energy; }
+    G4ThreeVector GetParticlePosition() const;
+    G4ThreeVector GetParticleMomentumDirection() const;
+    G4double GetParticleEnergy() const;
     // Get the position, direction, and energy of the current particle
 
   private:

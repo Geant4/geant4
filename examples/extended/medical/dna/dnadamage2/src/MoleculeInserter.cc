@@ -59,10 +59,12 @@ MoleculeInserter::MoleculeInserter(G4bool save) : fSaveTrackID(save) {}
 
 void MoleculeShoot::Shoot(MoleculeInserter* gun)
 {
-  for (int i = 0; i < fNumber; ++i) {
+  for (int i = 0; i < fNumber; ++i)
+  {
     G4MolecularConfiguration* conf = G4MoleculeTable::Instance()->GetConfiguration(fMoleculeName);
 
-    if (conf == 0) {
+    if (conf == 0)
+    {
       G4String msg = "Chemistry Error: Molecule " + fMoleculeName + " don't exists.";
       G4Exception("MoleculeInserter::Shoot()", "Invalid_Value", FatalException, msg);
     }
@@ -86,7 +88,8 @@ void MoleculeInserter::CreateMolecule(G4String molecule, G4double time, G4ThreeV
 {
   G4MolecularConfiguration* conf = G4MoleculeTable::Instance()->GetConfiguration(molecule);
 
-  if (conf == 0) {
+  if (conf == 0)
+  {
     G4String msg = "Chemistry Error: Molecule " + molecule + " don't exists.";
     G4Exception("MoleculeInserter::CreateMolecule()", "Invalid_Value", FatalException, msg);
   }
@@ -103,7 +106,8 @@ void MoleculeInserter::PushToChemistry(G4Molecule* mol, G4double time, G4ThreeVe
   G4Track* MolTrack = mol->BuildTrack(time, position);
   PushTrack(MolTrack);
 
-  if (fSaveTrackID) {
+  if (fSaveTrackID)
+  {
     fInsertedTracks.push_back(MolTrack);
   }
 }
@@ -112,11 +116,13 @@ void MoleculeInserter::PushToChemistry(G4Molecule* mol, G4double time, G4ThreeVe
 
 void MoleculeInserter::DefineTracks()
 {
-  if (fInsertedTracks.size() != 0) {
+  if (fInsertedTracks.size() != 0)
+  {
     fInsertedTracks.clear();
   }
 
-  for (size_t i = 0; i < fShoots.size(); i++) {
+  for (size_t i = 0; i < fShoots.size(); i++)
+  {
     fShoots[i].Shoot(this);
   }
 }

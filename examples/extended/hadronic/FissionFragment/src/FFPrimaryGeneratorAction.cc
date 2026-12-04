@@ -116,13 +116,16 @@ void FFPrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
 G4ThreeVector FFPrimaryGeneratorAction::GetNeutronSourceCenter(void)
 {
   // Get the dimensions of the neutron source
-  if (fNeutronSolid == NULL) {
+  if (fNeutronSolid == NULL)
+  {
     G4LogicalVolume* temp = G4LogicalVolumeStore::GetInstance()->GetVolume("NeutronSource");
-    if (temp != NULL) {
+    if (temp != NULL)
+    {
       fNeutronSolid = dynamic_cast<G4Tubs*>(temp->GetSolid());
     }
 
-    if (fNeutronSolid == NULL) {
+    if (fNeutronSolid == NULL)
+    {
       G4Exception(
         "FFPrimaryGeneratorAction::"
         "GeneratePrimaries(G4Event*)",
@@ -131,21 +134,25 @@ G4ThreeVector FFPrimaryGeneratorAction::GetNeutronSourceCenter(void)
   }
 
   // Get the position of the neutron source within the water
-  if (fNeutronPhysical == NULL) {
+  if (fNeutronPhysical == NULL)
+  {
     fNeutronPhysical = G4PhysicalVolumeStore::GetInstance()->GetVolume("NeutronSource");
   }
 
-  if (fNeutronPhysical == NULL) {
+  if (fNeutronPhysical == NULL)
+  {
     G4Exception("FFPrimaryGeneratorAction::GetNeutronSourceCenter(void)",
                 "Neutron source physical volume not found", EventMustBeAborted,
                 "This run will be aborted");
   }
 
   // Get the position of the water within the tank
-  if (fH2OPhysical == NULL) {
+  if (fH2OPhysical == NULL)
+  {
     fH2OPhysical = G4PhysicalVolumeStore::GetInstance()->GetVolume("Tank_H2O");
 
-    if (fH2OPhysical == NULL) {
+    if (fH2OPhysical == NULL)
+    {
       G4Exception(
         "FFPrimaryGeneratorAction::"
         "GetNeutronSourceCenter(void)",
@@ -154,10 +161,12 @@ G4ThreeVector FFPrimaryGeneratorAction::GetNeutronSourceCenter(void)
   }
 
   // Get the position of the tank within the world
-  if (fTankPhysical == NULL) {
+  if (fTankPhysical == NULL)
+  {
     fTankPhysical = G4PhysicalVolumeStore::GetInstance()->GetVolume("Tank_Wall");
 
-    if (fTankPhysical == NULL) {
+    if (fTankPhysical == NULL)
+    {
       G4Exception(
         "FFPrimaryGeneratorAction::"
         "GetNeutronSourceCenter(void)",

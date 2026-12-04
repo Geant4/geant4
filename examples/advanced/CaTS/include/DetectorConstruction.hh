@@ -37,18 +37,18 @@
 
 #pragma once
 
+#include "CalorimeterSD.hh"
+#include "DRCalorimeterSD.hh"
+#include "InteractionSD.hh"
+#include "MscSD.hh"
+#include "PhotonSD.hh"
+#include "RadiatorSD.hh"
+#include "TrackerSD.hh"
+#include "lArTPCSD.hh"
+
 #include "G4String.hh"
 #include "G4VSensitiveDetector.hh"
 #include "G4VUserDetectorConstruction.hh"
-
-#include "TrackerSD.hh"
-#include "MscSD.hh"
-#include "lArTPCSD.hh"
-#include "CalorimeterSD.hh"
-#include "DRCalorimeterSD.hh"
-#include "RadiatorSD.hh"
-#include "PhotonSD.hh"
-#include "InteractionSD.hh"
 
 #include <memory>
 #include <string>
@@ -60,50 +60,43 @@ class G4VPhysicalVolume;
 
 class DetectorConstruction final : public G4VUserDetectorConstruction
 {
- public:
-  explicit DetectorConstruction(G4String fname);
-  ~DetectorConstruction() final {};
-  DetectorConstruction& operator=(const DetectorConstruction& right) = delete;
-  DetectorConstruction(const DetectorConstruction&) = delete;
+  public:
+    explicit DetectorConstruction(G4String fname);
+    ~DetectorConstruction() final {};
+    DetectorConstruction& operator=(const DetectorConstruction& right) = delete;
+    DetectorConstruction(const DetectorConstruction&) = delete;
 
-  G4VPhysicalVolume* Construct() final;
-  void ConstructSDandField() final;
+    G4VPhysicalVolume* Construct() final;
+    void ConstructSDandField() final;
 
- private:
-  void ReadGDML();
-  void UpdateGeometry();
+  private:
+    void ReadGDML();
+    void UpdateGeometry();
 
-  // The map of sensitive detectors
-  using SDMap = std::unordered_map<std::string,
-    std::function<std::unique_ptr<G4VSensitiveDetector>(const G4String&)>>;
+    // The map of sensitive detectors
+    using SDMap =
+      std::unordered_map<std::string,
+                         std::function<std::unique_ptr<G4VSensitiveDetector>(const G4String&)>>;
 
-  inline const SDMap& GetSDMap()
-  {
-    static const SDMap sdMap = {
-      {"PhotonDetector", [](const G4String& name)
-        { return std::make_unique<PhotonSD>(name); }},
-      {"Target", [](const G4String& name)
-        { return std::make_unique<InteractionSD>(name); }},
-      {"Tracker", [](const G4String& name)
-        { return std::make_unique<TrackerSD>(name); }},
-      {"Msc", [](const G4String& name)
-        { return std::make_unique<MscSD>(name); }},
-      {"lArTPC", [](const G4String& name)
-        { return std::make_unique<lArTPCSD>(name); }},
-      {"Radiator", [](const G4String& name)
-        { return std::make_unique<RadiatorSD>(name); }},
-      {"Calorimeter", [](const G4String& name)
-        { return std::make_unique<CalorimeterSD>(name); }},
-      {"DRCalorimeter", [](const G4String& name)
-        { return std::make_unique<DRCalorimeterSD>(name); }}
-    };
-    return sdMap;
-  }
+    inline const SDMap& GetSDMap()
+    {
+      static const SDMap sdMap = {
+        {"PhotonDetector", [](const G4String& name) { return std::make_unique<PhotonSD>(name); }},
+        {"Target", [](const G4String& name) { return std::make_unique<InteractionSD>(name); }},
+        {"Tracker", [](const G4String& name) { return std::make_unique<TrackerSD>(name); }},
+        {"Msc", [](const G4String& name) { return std::make_unique<MscSD>(name); }},
+        {"lArTPC", [](const G4String& name) { return std::make_unique<lArTPCSD>(name); }},
+        {"Radiator", [](const G4String& name) { return std::make_unique<RadiatorSD>(name); }},
+        {"Calorimeter", [](const G4String& name) { return std::make_unique<CalorimeterSD>(name); }},
+        {"DRCalorimeter",
+         [](const G4String& name) { return std::make_unique<DRCalorimeterSD>(name); }}};
+      return sdMap;
+    }
 
-private:
-  G4bool verbose{ false };
-  G4String gdmlFile;
-  std::map<G4String,G4int> fDetectIds;
-  G4GDMLParser* parser{ nullptr };
-  ColorReader* fReader{ nullptr };
+  private:
+    G4bool verbose{false};
+    G4String gdmlFile;
+    std::map<G4String, G4int> fDetectIds;
+    G4GDMLParser* parser{nullptr};
+    ColorReader* fReader{nullptr};
 };

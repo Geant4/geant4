@@ -38,4 +38,3 @@ if(MSVC)
     message(FATAL_ERROR "Geant4 requires Visual Studio or Clang.")
   endif()
 endif()
-

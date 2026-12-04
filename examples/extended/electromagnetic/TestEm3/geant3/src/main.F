@@ -25,7 +25,7 @@
 *
       STOP
       END
-      
+
 #else
 
       PROGRAM main
@@ -58,5 +58,5 @@
 *
       SUBROUTINE czputa
       END
-      
+
 #endif

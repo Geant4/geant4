@@ -51,13 +51,15 @@ Run::Run() : G4Run()
 
 void Run::RecordEvent(const G4Event* event)
 {
-  if (event->IsAborted()) {
+  if (event->IsAborted())
+  {
     return;
   }
   // Hits collections
   //
   G4HCofThisEvent* pHCE = event->GetHCofThisEvent();
-  if (!pHCE) {
+  if (!pHCE)
+  {
     return;
   }
 
@@ -65,7 +67,8 @@ void Run::RecordEvent(const G4Event* event)
 
   std::map<G4int, G4double*>::iterator itr;
 
-  for (itr = evtMap->GetMap()->begin(); itr != evtMap->GetMap()->end(); itr++) {
+  for (itr = evtMap->GetMap()->begin(); itr != evtMap->GetMap()->end(); itr++)
+  {
     G4double edep = *(itr->second);
     fSumEne += edep;
   }
@@ -76,7 +79,8 @@ void Run::RecordEvent(const G4Event* event)
 
 void Run::Merge(const G4Run* aRun)
 {
-  if (aRun == this) {
+  if (aRun == this)
+  {
     return;
   }
   const Run* localRun = dynamic_cast<const Run*>(aRun);

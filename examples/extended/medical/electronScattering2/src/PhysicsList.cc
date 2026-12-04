@@ -59,7 +59,8 @@ PhysicsList::PhysicsList() : G4VModularPhysicsList()
   // EM physics
   fEmName = G4String("emstandard_opt4");
   fEmPhysicsList = new G4EmStandardPhysics_option4(1);
-  if (verboseLevel > -1) {
+  if (verboseLevel > -1)
+  {
     G4cout << "PhysicsList::Constructor with default list: <" << fEmName << ">" << G4endl;
   }
 
@@ -103,11 +104,13 @@ void PhysicsList::AddDecay()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
-    if (fDecayProcess->IsApplicable(*particle) && !particle->IsShortLived()) {
+    if (fDecayProcess->IsApplicable(*particle) && !particle->IsShortLived())
+    {
       pmanager->AddProcess(fDecayProcess);
 
       // set ordering for PostStepDoIt and AtRestDoIt
@@ -126,11 +129,13 @@ void PhysicsList::AddStepMax()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
-    if (stepMaxProcess->IsApplicable(*particle)) {
+    if (stepMaxProcess->IsApplicable(*particle))
+    {
       pmanager->AddDiscreteProcess(stepMaxProcess);
     }
   }
@@ -140,68 +145,81 @@ void PhysicsList::AddStepMax()
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel > -1) {
+  if (verboseLevel > -1)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
 
   if (name == fEmName) return;
 
-  if (name == "emstandard_opt0") {
+  if (name == "emstandard_opt0")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics(1);
   }
-  else if (name == "emstandard_opt1") {
+  else if (name == "emstandard_opt1")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option1(1);
   }
-  else if (name == "emstandard_opt2") {
+  else if (name == "emstandard_opt2")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option2(1);
   }
-  else if (name == "emstandard_opt3") {
+  else if (name == "emstandard_opt3")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option3(1);
   }
-  else if (name == "emstandard_opt4") {
+  else if (name == "emstandard_opt4")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option4(1);
   }
-  else if (name == "emlowenergy") {
+  else if (name == "emlowenergy")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmLowEPPhysics(1);
   }
-  else if (name == "emstandardSS") {
+  else if (name == "emstandardSS")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysicsSS(1);
   }
-  else if (name == "emstandardWVI") {
+  else if (name == "emstandardWVI")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysicsWVI(1);
   }
-  else if (name == "emstandardGS") {
+  else if (name == "emstandardGS")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysicsGS(1);
   }
-  else if (name == "emlivermore") {
+  else if (name == "emlivermore")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmLivermorePhysics(1);
   }
-  else if (name == "empenelope") {
+  else if (name == "empenelope")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmPenelopePhysics(1);
   }
-  else {
+  else
+  {
     G4ExceptionDescription description;
     description << "      "
                 << "PhysicsList::AddPhysicsList: <" << name << "> is not defined";

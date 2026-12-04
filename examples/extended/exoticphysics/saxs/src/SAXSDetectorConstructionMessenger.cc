@@ -401,16 +401,20 @@ void SAXSDetectorConstructionMessenger::SetNewValue(G4UIcommand* command, G4Stri
   if (command == fSetCustomMatCamassfractCmd)
     fDetector->SetCustomMatCamassfract(fSetCustomMatCamassfractCmd->GetNewDoubleValue(newValue));
 
-  if (command == fPhantomMaterialCmd) {
+  if (command == fPhantomMaterialCmd)
+  {
     fDetector->SetPhantomMaterial(fPhantomMaterialCmd->GetNewIntValue(newValue));
   }
-  if (command == fPhantomDiameterCmd) {
+  if (command == fPhantomDiameterCmd)
+  {
     fDetector->SetPhantomDiameter(fPhantomDiameterCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fPhantomHeightCmd) {
+  if (command == fPhantomHeightCmd)
+  {
     fDetector->SetPhantomHeight(fPhantomHeightCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fPhantomZCmd) {
+  if (command == fPhantomZCmd)
+  {
     fDetector->SetPhantomZ(fPhantomZCmd->GetNewDoubleValue(newValue));
   }
 

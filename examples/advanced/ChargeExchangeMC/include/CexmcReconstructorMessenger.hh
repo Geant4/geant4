@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,38 +46,34 @@
 
 #include <G4UImessenger.hh>
 
-class  G4UIcommand;
-class  G4UIcmdWithABool;
-class  G4UIcmdWithAString;
-class  G4UIcmdWithADoubleAndUnit;
-class  CexmcReconstructor;
+class G4UIcommand;
+class G4UIcmdWithABool;
+class G4UIcmdWithAString;
+class G4UIcmdWithADoubleAndUnit;
+class CexmcReconstructor;
 
-
-class  CexmcReconstructorMessenger : public G4UImessenger
+class CexmcReconstructorMessenger : public G4UImessenger
 {
-    public:
-        explicit CexmcReconstructorMessenger( CexmcReconstructor *
-                                                                reconstructor );
+  public:
+    explicit CexmcReconstructorMessenger(CexmcReconstructor* reconstructor);
 
-        ~CexmcReconstructorMessenger();
+    ~CexmcReconstructorMessenger();
 
-    public:
-        void  SetNewValue( G4UIcommand *  cmd, G4String  value );
+  public:
+    void SetNewValue(G4UIcommand* cmd, G4String value);
 
-    private:
-        CexmcReconstructor *   reconstructor;
+  private:
+    CexmcReconstructor* reconstructor;
 
-        G4UIcmdWithAString *   setCalorimeterEntryPointDefinitionAlgorithm;
+    G4UIcmdWithAString* setCalorimeterEntryPointDefinitionAlgorithm;
 
-        G4UIcmdWithAString *   setCalorimeterEntryPointDepthDefinitionAlgorithm;
+    G4UIcmdWithAString* setCalorimeterEntryPointDepthDefinitionAlgorithm;
 
-        G4UIcmdWithAString *   setCrystalSelectionAlgorithm;
+    G4UIcmdWithAString* setCrystalSelectionAlgorithm;
 
-        G4UIcmdWithABool *     useInnerRefCrystal;
+    G4UIcmdWithABool* useInnerRefCrystal;
 
-        G4UIcmdWithADoubleAndUnit *  setCalorimeterEntryPointDepth;
+    G4UIcmdWithADoubleAndUnit* setCalorimeterEntryPointDepth;
 };
 
-
 #endif
-

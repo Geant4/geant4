@@ -220,14 +220,17 @@ void DetectorConstruction::SetAbsorMaterial(G4String materialChoice)
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fAbsorMaterial = pttoMaterial;
-    if (fLAbsor) {
+    if (fLAbsor)
+    {
       fLAbsor->SetMaterial(fAbsorMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
   }
-  else {
+  else
+  {
     G4cout << "\n--> warning from DetectorConstruction::SetAbsorMaterial : " << materialChoice
            << " not found" << G4endl;
   }
@@ -240,14 +243,17 @@ void DetectorConstruction::SetContainMaterial(G4String materialChoice)
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fContainMaterial = pttoMaterial;
-    if (fLContain) {
+    if (fLContain)
+    {
       fLContain->SetMaterial(fContainMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
   }
-  else {
+  else
+  {
     G4cout << "\n--> warning from DetectorConstruction::SetContainMaterial : " << materialChoice
            << " not found" << G4endl;
   }

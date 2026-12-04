@@ -26,8 +26,8 @@
 /// \file RE06ParallelWorld.hh
 /// \brief Definition of the RE06ParallelWorld class
 
-#ifndef RE06ParallelWorld_h
-#define RE06ParallelWorld_h 1
+#ifndef RE06PARALLELWORLD_H
+#define RE06PARALLELWORLD_H
 
 #include "G4VUserParallelWorld.hh"
 #include "globals.hh"

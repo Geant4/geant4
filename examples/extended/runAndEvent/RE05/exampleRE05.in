@@ -13,5 +13,4 @@
 /mydet/reqmuon 1
 /mydet/isomuon 1
 /gun/energy 100 GeV
-/run/beamOn 10 
-
+/run/beamOn 10

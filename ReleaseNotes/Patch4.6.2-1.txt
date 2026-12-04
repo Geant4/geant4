@@ -75,7 +75,7 @@ List of fixes included in this public patch since release 6.2:
       generated in a step.
     + Moved inlined constructor/destructor for G4Vtrajectory and
       G4VtrajectoryPoint to not inline, and corrected signature of
-      operator==() to canonical form. 
+      operator==() to canonical form.
 
   o Visualization:
     -------------
@@ -106,7 +106,7 @@ List of fixes included in this public patch since release 6.2:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 6.2.
   o  Technical notes distributed for release 6.2 are also applicable and

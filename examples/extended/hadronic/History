@@ -17,7 +17,7 @@ be used as a substitute for writing good git commit messages!
     and simplified comments.
 
 ## 2022-05-09 G. Hugo (exHadronic-V11-01-00)
-- Add a G4-FLUKA interface and two G4 hadronic examples, 
+- Add a G4-FLUKA interface and two G4 hadronic examples,
 providing access to FLUKA hadron-nucleus inelastic physics.
 
 ## 2022-10-25 I. Hrivnacova (exHadronic-V11-00-02)
@@ -32,7 +32,7 @@ providing access to FLUKA hadron-nucleus inelastic physics.
 ---
 
 # History entries prior to 11.0
-     
+
 29-11-21 I. Hrivnacova (exHadronic-V10-07-04)
 - Removed obsolete references to AIDA analysis tools
 

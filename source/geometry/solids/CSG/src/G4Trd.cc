@@ -441,124 +441,71 @@ G4ThreeVector G4Trd::ApproxSurfaceNormal(const G4ThreeVector& p) const
 
 G4double G4Trd::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) const
 {
-  // Z intersections
+  // Check if point is flying away
   //
-  if ((std::abs(p.z()) - fDz) >= -halfCarTolerance && p.z() * v.z() >= 0)
+  const G4double pz = p.z(), vz = v.z();
+  if ((std::abs(pz) - fDz) >= -halfCarTolerance && pz * vz >= 0)
   {
     return kInfinity;
   }
-  G4double invz = (-v.z() == 0) ? DBL_MAX : -1. / v.z();
-  G4double dz = (invz < 0) ? fDz : -fDz;
-  G4double tzmin = (p.z() + dz) * invz;
-  G4double tzmax = (p.z() - dz) * invz;
 
-  // Y intersections
+  const G4double ya = fPlanes[0].b * v.y(), yb = fPlanes[0].c * vz;
+  const G4double yc = fPlanes[0].b * p.y(), yd = fPlanes[0].c * pz + fPlanes[0].d;
+  const G4double cos0 = yb + ya;
+  const G4double dis0 = yd + yc;
+  if (dis0 >= -halfCarTolerance && cos0 >= 0)
+  {
+    return kInfinity;
+  }
+
+  const G4double cos1 = yb - ya;
+  const G4double dis1 = yd - yc;
+  if (dis1 >= -halfCarTolerance && cos1 >= 0)
+  {
+    return kInfinity;
+  }
+
+  const G4double xa = fPlanes[2].a * v.x(), xb = fPlanes[2].c * vz;
+  const G4double xc = fPlanes[2].a * p.x(), xd = fPlanes[2].c * pz + fPlanes[2].d;
+  const G4double cos2 = xb + xa;
+  const G4double dis2 = xd + xc;
+  if (dis2 >= -halfCarTolerance && cos2 >= 0)
+  {
+    return kInfinity;
+  }
+
+  const G4double cos3 = xb - xa;
+  const G4double dis3 = xd - xc;
+  if (dis3 >= -halfCarTolerance && cos3 >= 0)
+  {
+    return kInfinity;
+  }
+
+  // Find intersections (distances to entry and exit)
   //
-  G4double tmin0 = tzmin, tmax0 = tzmax;
-  G4double ya = fPlanes[0].b * v.y(), yb = fPlanes[0].c * v.z();
-  G4double yc = fPlanes[0].b * p.y(), yd = fPlanes[0].c * p.z() + fPlanes[0].d;
-  G4double cos0 = yb + ya;
-  G4double dis0 = yd + yc;
-  if (dis0 >= -halfCarTolerance)
+  const G4double cos[4] = {cos0, cos1, cos2, cos3};
+  const G4double dis[4] = {dis0, dis1, dis2, dis3};
+  const G4double invz = (vz == 0) ? DBL_MAX : -1. / vz;
+  const G4double dz = (invz < 0) ? fDz : -fDz;
+  G4double tmin = (pz + dz) * invz;
+  G4double tmax = (pz - dz) * invz;
+  for (G4int i = 0; i < 4; ++i)
   {
-    if (cos0 >= 0)
+    const G4double cosa = cos[i];
+    if (cosa < 0)
     {
-      return kInfinity;
+      G4double tmp = -dis[i] / cosa;
+      tmin = std::max(tmin, tmp);
     }
-    G4double tmp = -dis0 / cos0;
-    if (tmin0 < tmp)
+    if (cosa > 0)
     {
-      tmin0 = tmp;
-    }
-  }
-  else if (cos0 > 0)
-  {
-    G4double tmp = -dis0 / cos0;
-    if (tmax0 > tmp)
-    {
-      tmax0 = tmp;
+      G4double tmp = -dis[i] / cosa;
+      tmax = std::min(tmax, tmp);
     }
   }
 
-  G4double tmin1 = tmin0, tmax1 = tmax0;
-  G4double cos1 = yb - ya;
-  G4double dis1 = yd - yc;
-  if (dis1 >= -halfCarTolerance)
-  {
-    if (cos1 >= 0)
-    {
-      return kInfinity;
-    }
-    G4double tmp = -dis1 / cos1;
-    if (tmin1 < tmp)
-    {
-      tmin1 = tmp;
-    }
-  }
-  else if (cos1 > 0)
-  {
-    G4double tmp = -dis1 / cos1;
-    if (tmax1 > tmp)
-    {
-      tmax1 = tmp;
-    }
-  }
-
-  // X intersections
+  // Return the distance
   //
-  G4double tmin2 = tmin1, tmax2 = tmax1;
-  G4double xa = fPlanes[2].a * v.x(), xb = fPlanes[2].c * v.z();
-  G4double xc = fPlanes[2].a * p.x(), xd = fPlanes[2].c * p.z() + fPlanes[2].d;
-  G4double cos2 = xb + xa;
-  G4double dis2 = xd + xc;
-  if (dis2 >= -halfCarTolerance)
-  {
-    if (cos2 >= 0)
-    {
-      return kInfinity;
-    }
-    G4double tmp = -dis2 / cos2;
-    if (tmin2 < tmp)
-    {
-      tmin2 = tmp;
-    }
-  }
-  else if (cos2 > 0)
-  {
-    G4double tmp = -dis2 / cos2;
-    if (tmax2 > tmp)
-    {
-      tmax2 = tmp;
-    }
-  }
-
-  G4double tmin3 = tmin2, tmax3 = tmax2;
-  G4double cos3 = xb - xa;
-  G4double dis3 = xd - xc;
-  if (dis3 >= -halfCarTolerance)
-  {
-    if (cos3 >= 0)
-    {
-      return kInfinity;
-    }
-    G4double tmp = -dis3 / cos3;
-    if (tmin3 < tmp)
-    {
-      tmin3 = tmp;
-    }
-  }
-  else if (cos3 > 0)
-  {
-    G4double tmp = -dis3 / cos3;
-    if (tmax3 > tmp)
-    {
-      tmax3 = tmp;
-    }
-  }
-
-  // Find distance
-  //
-  G4double tmin = tmin3, tmax = tmax3;
   if (tmax <= tmin + halfCarTolerance)
   {
     return kInfinity;  // touch or no hit
@@ -593,41 +540,92 @@ G4double G4Trd::DistanceToIn(const G4ThreeVector& p) const
 G4double G4Trd::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v, const G4bool calcNorm,
                               G4bool* validNorm, G4ThreeVector* n) const
 {
-  // Z intersections
+  // Check if point is on the surface and leaving the solid
   //
-  if ((std::abs(p.z()) - fDz) >= -halfCarTolerance && p.z() * v.z() > 0)
+  const G4double pz = p.z(), vz = v.z();
+  if ((std::abs(pz) - fDz) >= -halfCarTolerance && pz * vz > 0)
   {
     if (calcNorm)
     {
       *validNorm = true;
-      n->set(0, 0, (p.z() < 0) ? -1 : 1);
+      n->set(0, 0, (pz < 0) ? -1 : 1);
     }
     return 0;
   }
-  G4double vz = v.z();
-  G4double tmax = (vz == 0) ? DBL_MAX : (std::copysign(fDz, vz) - p.z()) / vz;
+
+  const G4double yc = fPlanes[0].b * p.y(), yd = fPlanes[0].c * pz + fPlanes[0].d;
+  const G4double xc = fPlanes[2].a * p.x(), xd = fPlanes[2].c * pz + fPlanes[2].d;
+  const G4double disy = yd + std::abs(yc);
+  const G4double disx = xd + std::abs(xc);
+  if (std::max(disy, disx) >= -halfCarTolerance)  // point is on the surface
+  {
+    const G4double ya = fPlanes[0].b * v.y(), yb = fPlanes[0].c * vz;
+    const G4double cos0 = yb + ya;
+    const G4double dis0 = yd + yc;
+    if (cos0 > 0 && dis0 >= -halfCarTolerance)
+    {
+      if (calcNorm)
+      {
+        *validNorm = true;
+        n->set(0, fPlanes[0].b, fPlanes[0].c);
+      }
+      return 0;
+    }
+
+    const G4double cos1 = yb - ya;
+    const G4double dis1 = yd - yc;
+    if (cos1 > 0 && dis1 >= -halfCarTolerance)
+    {
+      if (calcNorm)
+      {
+        *validNorm = true;
+        n->set(0, fPlanes[1].b, fPlanes[1].c);
+      }
+      return 0;
+    }
+
+    const G4double xa = fPlanes[2].a * v.x(), xb = fPlanes[2].c * vz;
+    const G4double cos2 = xb + xa;
+    const G4double dis2 = xd + xc;
+    if (cos2 > 0 && dis2 >= -halfCarTolerance)
+    {
+      if (calcNorm)
+      {
+        *validNorm = true;
+        n->set(fPlanes[2].a, 0, fPlanes[2].c);
+      }
+      return 0;
+    }
+
+    const G4double cos3 = xb - xa;
+    const G4double dis3 = xd - xc;
+    if (cos3 > 0 && dis3 >= -halfCarTolerance)
+    {
+      if (calcNorm)
+      {
+        *validNorm = true;
+        n->set(fPlanes[3].a, 0, fPlanes[3].c);
+      }
+      return 0;
+    }
+  }
+
+  // Find intersection (distance to exit)
+  //
+  const G4double ya = fPlanes[0].b * v.y(), yb = fPlanes[0].c * vz;
+  const G4double xa = fPlanes[2].a * v.x(), xb = fPlanes[2].c * vz;
+  const G4double cos[4] = {yb + ya, yb - ya, xb + xa, xb - xa};
+  const G4double dis[4] = {yd + yc, yd - yc, xd + xc, xd - xc};
+  G4double tmax = (vz == 0) ? DBL_MAX : (std::copysign(fDz, vz) - pz) / vz;
   G4int iside = (vz < 0) ? -4 : -2;  // little trick: (-4+3)=-1, (-2+3)=+1
 
-  // Y intersections
-  //
-  G4int i = 0;
-  for (; i < 2; ++i)
+  for (G4int i = 0; i < 4; ++i)
   {
-    G4double cosa = fPlanes[i].b * v.y() + fPlanes[i].c * v.z();
+    const G4double cosa = cos[i];
     if (cosa > 0)
     {
-      G4double dist = fPlanes[i].b * p.y() + fPlanes[i].c * p.z() + fPlanes[i].d;
-      if (dist >= -halfCarTolerance)
-      {
-        if (calcNorm)
-        {
-          *validNorm = true;
-          n->set(0, fPlanes[i].b, fPlanes[i].c);
-        }
-        return 0;
-      }
-      G4double tmp = -dist / cosa;
-      if (tmax > tmp)
+      G4double tmp = -dis[i] / cosa;
+      if (tmp < tmax)
       {
         tmax = tmp;
         iside = i;
@@ -635,33 +633,7 @@ G4double G4Trd::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v, co
     }
   }
 
-  // X intersections
-  //
-  for (; i < 4; ++i)
-  {
-    G4double cosa = fPlanes[i].a * v.x() + fPlanes[i].c * v.z();
-    if (cosa > 0)
-    {
-      G4double dist = fPlanes[i].a * p.x() + fPlanes[i].c * p.z() + fPlanes[i].d;
-      if (dist >= -halfCarTolerance)
-      {
-        if (calcNorm)
-        {
-          *validNorm = true;
-          n->set(fPlanes[i].a, fPlanes[i].b, fPlanes[i].c);
-        }
-        return 0;
-      }
-      G4double tmp = -dist / cosa;
-      if (tmax > tmp)
-      {
-        tmax = tmp;
-        iside = i;
-      }
-    }
-  }
-
-  // Set normal, if required, and return distance
+  // Set normal, if required, and return the distance
   //
   if (calcNorm)
   {

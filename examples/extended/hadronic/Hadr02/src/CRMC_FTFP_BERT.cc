@@ -61,7 +61,8 @@
 
 CRMC_FTFP_BERT::CRMC_FTFP_BERT(G4int ver)
 {
-  if (ver > 0) {
+  if (ver > 0)
+  {
     G4cout << "<<< Geant4 Physics List simulation engine: CRMC_FTFP_BERT" << G4endl << G4endl;
   }
   defaultCutValue = 0.7 * CLHEP::mm;

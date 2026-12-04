@@ -133,7 +133,7 @@ re-compilation) and a re-compilation of user applications is required.
 <UL>
 <LI>A new minor release of the GDML schema, GDML-3.1.1, is used,
     supporting the new MultiUnion structure. This new feature
-    is available only in installations which use the 
+    is available only in installations which use the
     <A HREF="https://cern.ch/aidasoft/USolids">Unified Solids Library</A>.
     The new schema is fully compatible with old schema versions
     and schema validation thorugh network is already activated against it.</LI>
@@ -207,7 +207,7 @@ Please see the corresponding details in
 <LI>A new class G4EmParameters and updated set of UI commands have been
     introduced, allowing easy definition of the EM parameters both in
     sequential and multi-threaded modes.</LI>
-<LI>A new option "DisplacementBeyondBoundary" for simulation of 
+<LI>A new option "DisplacementBeyondBoundary" for simulation of
     multiple scattering diplacement at geometry boundary is available.</LI>
 <LI>G4SynchrotronRadiation process is now applicable for all
     charged particles.</LI>
@@ -237,11 +237,11 @@ Please see the corresponding details in
     hadrons. Daughter hadrons have dynamical mass according to Breit-Wigner
     distribution.</LI>
 <LI>The Fritiof (FTF) model has been significantly improved, resulting in
-    closer agreement with thin-target data. 
+    closer agreement with thin-target data.
     Revisions in string fragmentation affect the meson production, and in
     particular the pi-zero fraction of showers. This is largely counteracted
     by other improvements of FTF and an imposed reduction of omega production.
-    The overall effects on hadronic observables is found to large cancel 
+    The overall effects on hadronic observables is found to large cancel
     in our benchmark hadronic calorimeter setups, but the effect should be
     monitored on experiment setups for key observables including visible
     energy, resolution, longitudinal and lateral size.</LI>
@@ -251,7 +251,7 @@ Please see the corresponding details in
     lists (e.g. QGSP_FTFP_BERT) become wider and longer, and with a lower
     energy response, in closer agreement with the ones produced by FTF. </LI>
 <LI>The INCLXX model has been extended up to 15-20 GeV incident energy.</LI>
-<LI>Labeling of tracks resulting from muon stopping are added.</LI> 
+<LI>Labeling of tracks resulting from muon stopping are added.</LI>
 </UL>
 
 <A NAME="phonon"><B>Phonon Physics</b></A>
@@ -321,7 +321,7 @@ Please see the corresponding details in
   <LI>Cut on proton is set to zero, to simulate all recoils from elastic
       scattering, in physics lists using neutron-HP.</LI>
   <LI>The physics lists based on INCLXX use this model for pions, protons and
-      neutrons up to 20 GeV, and the string model (FTF or QGS) starting 
+      neutrons up to 20 GeV, and the string model (FTF or QGS) starting
       from 15 GeV.</LI>
   <LI>Trying out a new hadron elastic scattering, still in development, in
       the experimental physics-list FTFP_BERT_TRV.</LI>
@@ -415,7 +415,7 @@ Please see the corresponding details in
 
 <H2>6. Known Run-Time Problems and Limitations</H2>
 For a complete list of outstanding run-time problems and to submit any
-problem you may find while running this version of Geant4, please refer 
+problem you may find while running this version of Geant4, please refer
 to the
 <A TARGET="ext" HREF="http://cern.ch/geant4/problemreport">Geant4 Problem
 Reporting System</A>.
@@ -484,7 +484,7 @@ please refer to the corresponding History files provided in most packages):
       <LI>Include Geant4 headers as SYSTEM and after other headers.</LI>
       <LI>Removed unused settings for tpmalloc module.</LI>
       <LI>Updated references to data libraries version for 10.1.</LI>
-      </UL></LI> 
+      </UL></LI>
   <LI>GNUMake:
       <UL>
       <LI>No longer supported, only for development/testing use.</LI>
@@ -501,13 +501,13 @@ please refer to the corresponding History files provided in most packages):
     reading, and their Root specializations: G4RootAnalysisReader,
     G4RootRNtupleManager. Introduced independent numbering of warnings
     from reader.</LI>
-<LI>Use G4Threading::IsMultithreadedApplication() instead of  
+<LI>Use G4Threading::IsMultithreadedApplication() instead of
     G4AnalysisManagerState::IsMT() (now removed); this function fixes files
     clean-up at the end of sequential application built against
     multi-threaded libraries.</LI>
 <LI>Added typedefs and functions for accessing iterators over H1, H2,
     Ntuples. Added G4AnalysisManager functions to access FirstIds.</LI>
-<LI>Replaced use of std::cout with G4cout in Root managers 
+<LI>Replaced use of std::cout with G4cout in Root managers
     to fix potential data race among threads.</LI>
 <LI>Get rid of obsolete 'register' keyword in csz_inflate.cc.</LI>
 <LI>Removed unsused data member in G4P1DummyManager.</LI>
@@ -607,8 +607,8 @@ please refer to the corresponding History files provided in most packages):
 <LI><B>Low Energy</B>
     <UL>
     <LI>Added new model class G4LowEWentzelVIModel.</LI>
-    <LI>G4LivermorePhotoElectricModel: added low-energy cross-section 
-        for water, make cross section const below first ionisation 
+    <LI>G4LivermorePhotoElectricModel: added low-energy cross-section
+        for water, make cross section const below first ionisation
         potential for all elements/materials.</LI>
     <LI>G4IonParametrisedLossModel, G4LivermoreIonisationModel: added
         G4DeltaAngle generator for angular distribution.</LI>
@@ -616,8 +616,8 @@ please refer to the corresponding History files provided in most packages):
         threads, with all run time methods const; Initialise() method to be
         called in the beginning of the run.
         Adapted classes accordingly.</LI>
-    <LI>Changed Livermore, LivemorePolarized, LivemoreModified and 
-        Penelope Compton to unify the treatment for energy &lt; 
+    <LI>Changed Livermore, LivemorePolarized, LivemoreModified and
+        Penelope Compton to unify the treatment for energy &lt;
         LowEnergyLimit(). Null cross-section
         and no change in the gamma state.</LI>
     <LI>G4LivermorePhotoElectricModel, G4LivermoreGammaConversionModel,
@@ -653,7 +653,7 @@ please refer to the corresponding History files provided in most packages):
         threshold to create secondary particle.</LI>
     <LI>G4PolarizedCompton: fixed initialisation, added sharing of process
         table among threads.</LI>
-    <LI>Use G4EmParameters in G4PolarizedCompton, G4PolarizedGammaConversion, 
+    <LI>Use G4EmParameters in G4PolarizedCompton, G4PolarizedGammaConversion,
         G4PolarizedPhotoElectricEffect, G4ePolarizedBremsstrahlung and
         G4ePolarizedIonisation.</LI>
     </UL></LI>
@@ -670,7 +670,7 @@ please refer to the corresponding History files provided in most packages):
         (this model is not combined with single scattering); fixed small
         inaccuracy for sampling.</LI>
     <LI>G4WentzelVIModel: changed single scattering factor from 1.5 to 1.25.
-        Added possibility to compute second momentum; added more accurate 
+        Added possibility to compute second momentum; added more accurate
         transition to single scattering mode;
         define single scattering mode before transformation from true to geometry
         step length to avoid many small steps for very low-energy particles;
@@ -695,7 +695,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4ComptonScattering: set 'startFromNull' flag to true for all models forced
         to zero cross-section for the low energy in the cross-section table.</LI>
     <LI>G4KleinNishinaModel, G4KleinNishinaCompton, G4HeatedKleinNishinaCompton:
-        do not sample final state below low limit of the model (default 100 eV); 
+        do not sample final state below low limit of the model (default 100 eV);
         added protection to do/while loop; added check on secondary energy of both
         gamma and electron using internal limit.</LI>
     <LI>G4HeatedKleinNishinaCompton: use inheritance from G4KleinNishinaCompton.</LI>
@@ -709,7 +709,7 @@ please refer to the corresponding History files provided in most packages):
         (allowing it to be shared among threads).</LI>
     <LI>G4BraggModel, G4BraggIonModel: use static pointer to G4*STARStopping
         classes, which are initialized once.</LI>
-    <LI>G4PAIxSection, G4PAIPhotData, G4PAIPhotModel, G4PAIModelData: 
+    <LI>G4PAIxSection, G4PAIPhotData, G4PAIPhotModel, G4PAIModelData:
         corrected deletion at destruction; use
         spline interpolation; fixed sampling of delta-electrons.
         Fixed memory leak in G4PAIxSection.</LI>
@@ -721,7 +721,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4GoudsmitSaundersonMscModel: fixed rare division by zero.</LI>
     <LI>Use G4EmParameters at initialisation in G4eIonisation,
         G4hIonisation, G4ionIonisation, G4eBremsstrahlung, G4GammaConversion,
-        G4ComptonScattering, G4PhotoElectricEffect, G4CoulombScattering, 
+        G4ComptonScattering, G4PhotoElectricEffect, G4CoulombScattering,
         G4WentzelVIModel,
         G4WentzelOKandVIxSection and G4WentzelVIRelXSection.</LI>
     <LI>G4GoudsmitSaundersonMscModel: fixed displacement computation.</LI>
@@ -776,7 +776,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4EmCorrections, G4EmElementSelector, G4LossTableManager,
         G4VEmModel, G4VEmProcess, G4VEnergyLossProcess: explicit delete
         PhysicsTables and PhysicsVectors at destruction.</LI>
-    <LI>G4VAtomDeexcitation: if de-excitation options are defined for the 
+    <LI>G4VAtomDeexcitation: if de-excitation options are defined for the
         world G4Region, propagate these options to all G4Regions.</LI>
     <LI>G4VEmProcess, G4VEnergyLossProcess: fixed model type definition
         for secondary particle production (fluorescence, PIXE, splitting);
@@ -871,7 +871,7 @@ please refer to the corresponding History files provided in most packages):
         in Init() for Polycone defined from ZPlane[0]>ZPlane[N],
         and in DistanceToOut() for points starting on internal surface.</LI>
     <LI>UTet: fixed approximation in Extent().</LI>
-    <LI>Minor fixes of errors reported by Coverity and unit tests in 
+    <LI>Minor fixes of errors reported by Coverity and unit tests in
         UTubs,UCons, UTrap, UTet, UTriangular/QuadrangularFacet.</LI>
     <LI>Removed useless 'inline' specification for pure virtual function
         StreamInfo() in VUSolid base class.</LI>
@@ -1044,10 +1044,10 @@ please refer to the corresponding History files provided in most packages):
 <LI>G4MTcoutDestination: by default ignores the printout during the
     initialization of each thread, as they are identical to each other and
     thus redundant.</LI>
-<LI>Introduced G4SetPinAffinity() function (available only for LINUX): 
+<LI>Introduced G4SetPinAffinity() function (available only for LINUX):
     "locks" a pthread to the given CPU index. This will be used by run
     category as an option to improve performance on high-core counts CPUs.</LI>
-<LI>New utility function G4Threading::IsMultithreadedApplication() 
+<LI>New utility function G4Threading::IsMultithreadedApplication()
     and G4Threading::SetMultithreadedApplication(bool) used to specify which
     type of kernel is instantiated indipendently by build type (e.g. to
     distinghuish application migrated to MT or still using sequential run
@@ -1131,7 +1131,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4NeutronCaptureXS, G4NeutronElasticXS, G4NeutronInelasticXS: share data
         among threads.
         Fixed minor memory leak at the end of job in G4NeutronElasticXS.</LI>
-    <LI>Added missing factories to G4NeutronCaptureXS, G4NeutronElasticXS, 
+    <LI>Added missing factories to G4NeutronCaptureXS, G4NeutronElasticXS,
         G4NeutronInelasticXS, G4PiNuclearCrossSection.</LI>
     <LI>Added new interface class G4VCrossSectionRatio.</LI>
     <LI>Fixing data-races in G4Chips{Neutron,Proton}ElasticXS as reported by
@@ -1141,7 +1141,7 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
 <LI><B>Management</B>
     <UL>
-    <LI>G4HadronicProcess: added method GetHadronicInteractionList() allowing 
+    <LI>G4HadronicProcess: added method GetHadronicInteractionList() allowing
         access to the list of registered models, removed obsolete access methods
         to G4EnergyRangeManager.</LI>
     <LI>G4HadronicProcessStore: changed to become G4ThreadLocalSingleton,
@@ -1159,7 +1159,7 @@ please refer to the corresponding History files provided in most packages):
         (still there but deprecated) with new one.
         Moved computation of the kinetic energy per nucleon (in the case of ion
         projectile) from G4HadronicProcess to G4EnergyRangeManager.</LI>
-    <LI>G4HadronicProcessStore::PrintHtml(): include ProcessDescription 
+    <LI>G4HadronicProcessStore::PrintHtml(): include ProcessDescription
         inline in physics lists description.</LI>
     <LI>Added BuildPhysics() method for initialisation of models before run;
         modified G4EnergyRangeManager and G4HadronicProcess.</LI>
@@ -1186,7 +1186,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4HadronElasticProcess: replaced old method of G4EnergyRangeManager
         (still there but deprecated) with the new one (which uses IsApplicable()
         from G4HadronicInteraction).</LI>
-    <LI>G4HadronElasticProcess: added low-mass diffraction option 
+    <LI>G4HadronElasticProcess: added low-mass diffraction option
         (still in development and switched off by default).</LI>
     <LI>Added G4He3InelasticProcess class.</LI>
     </UL></LI>
@@ -1297,9 +1297,9 @@ please refer to the corresponding History files provided in most packages):
     <LI>Removed obsolete class G4FermiConfigurationList.</LI>
     <LI>G4ExcitationHandler: fixed a problem in isomer production that caused
         energy non-conservation at the level of 1 MeV;
-        added protection against abnormal fragments; 
+        added protection against abnormal fragments;
         added ModelDescription() for automatic documentation.</LI>
-    <LI>Introduced an INCL++-specific fission level-density parameter class; 
+    <LI>Introduced an INCL++-specific fission level-density parameter class;
         set af/an parameter for INCL++ to 1.02 for all nuclei.
         Moved theChannels and theChannelFactory to the base class, since they
         seem to be common to all classes derived from G4VEvaporation.
@@ -1314,7 +1314,7 @@ please refer to the corresponding History files provided in most packages):
         memory consumption.</LI>
     <LI>G4ContinuumGammaTransition, G4ContinuumGammaDeexcitation,
         G4DiscreteGammaDeexcitation, G4DiscreteGammaTransition,
-        G4VGammaDeexcitation: cleanup selection of continuous or discrete 
+        G4VGammaDeexcitation: cleanup selection of continuous or discrete
         transition; fixed computation of probabilities.</LI>
     <LI>G4DiscreteGammaDeexcitation, G4DiscreteGammaTransition: fixed internal
         conversion for the case when transition energy is nearly electron bound
@@ -1323,7 +1323,7 @@ please refer to the corresponding History files provided in most packages):
         inside DoChain() method.</LI>
     <LI>G4ContinuumGammaTransition, G4VGammaDeexcitation: coherently use same
         energy tolerance of 2 keV.</LI>
-    <LI>GEN probabilities: verified nuclear level energies using 
+    <LI>GEN probabilities: verified nuclear level energies using
         gamma level data.</LI>
     <LI>G4B10GEMProbability, G4B11GEMProbability: changed nuclear level energies
         to be the same as in the gamma level database.</LI>
@@ -1420,7 +1420,7 @@ please refer to the corresponding History files provided in most packages):
 <LI><B>Neutron High Precision</B>
     <UL>
     <LI>Fixed rare core dump caused by angular parameters being all zero;
-        the angular parameters of the first and last secondary energy 
+        the angular parameters of the first and last secondary energy
         in ThermalScattering/Inelastic/FS have all zero elements.</LI>
     <LI>Uncomment out para and ortho hydrogen and liquid and solid methane
         in G4NeutronHPThermalScatteringNames.</LI>
@@ -1467,7 +1467,7 @@ please refer to the corresponding History files provided in most packages):
         "StateAQ" in G4LundStringFragmentation. This fix increases the
         production of neutral pions, while decreasing the production of
         charged pions.</LI>
-    <LI>G4FTFModel: factorized the longest method PutOnMassShell(); 
+    <LI>G4FTFModel: factorized the longest method PutOnMassShell();
         no changes in results for hadron-nucleus, nucleus-nucleus,
         anti_baryon-nucleus and light anti_ion-nucleus interactions.</LI>
     <LI>Re-tuned parameters of G4LundStringFragmentation; fragmentation function
@@ -1486,7 +1486,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4VLongitudinalStringDecay: mixing between the vector mesons rho0 and
         omega have been changed from 50% (rho0) - 50% (omega) to 100% (rho0) - 0%
         (omega), in order to reduce the pi0 production (which was increased
-        by the bug-fix on G4LundStringFragmentation). 
+        by the bug-fix on G4LundStringFragmentation).
         Little effects are seen in thin-target, while there are significant
         effects in hadronic showers in calorimeters.</LI>
     <LI>Tuned parameters and string fragmentation functions of
@@ -1495,7 +1495,7 @@ please refer to the corresponding History files provided in most packages):
         G4FragmentingString and G4LundStringFragmentation.</LI>
     <LI>Improved EnergyAndMomentumCorrector in G4ExcitedStringDecay.</LI>
     <LI>Fixed bug connected with annihilations of anti-delta isobars:
-        G4FTFAnnihilation can now treat correctly these processes. 
+        G4FTFAnnihilation can now treat correctly these processes.
         Applied fine tuning of parameters for Pi+P interactions.</LI>
     <LI>Fixed problem of missing treatment of involved nucleons in the case
         of nuclear projectile in FTFmodel. Fixed memory leaks.</LI>
@@ -1854,7 +1854,7 @@ please refer to the corresponding History files provided in most packages):
       above 100GeV (with FTFP used up to 101GeV) for protons</LI>
     <LI>FTFP_BERT_TRV: use (temporary) G4HadronHElasticPhysics in order
         to allow testing of improvements in elastic.</LI>
-    <LI>FTFP_BERT_HP, QGSP_BIC_HP, QGSP_BERT_HP: set cut on proton to 
+    <LI>FTFP_BERT_HP, QGSP_BIC_HP, QGSP_BERT_HP: set cut on proton to
         zero to simulate all recoils from elastic scattering.</LI>
     <LI>Extended Shielding code to also include ShieldingM variant.</LI>
     <LI>Increased cuts in LBE physics list to 1 micrometer (from 1 nanometer).
@@ -1863,7 +1863,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>Removed Bertini Cascade from alphas, deuterons and tritons and replaced
         with BinaryLightIonReaction.</LI>
     <LI>Replaced G4MuonMinusCaptureAtRest with G4MuonMinusCapture.</LI>
-    <LI>Added QGSP_BIC_AllHP particle_hp physics list. 
+    <LI>Added QGSP_BIC_AllHP particle_hp physics list.
         Please note that particle_hp is still under development, and this
         new physics list is meant only for testing purposes.
         </LI>
@@ -2040,11 +2040,11 @@ please refer to the corresponding History files provided in most packages):
         Fixed a crash when closing a tab viewer when auto rotating.
         Change the "search" look and feel in the tree viewer.
         Remove unused functions.</LI>
-    <LI>G4OpenGLImmediateQtViewer, G4OpenGLStoredQtViewer, G4OpenGLQtViewer: 
+    <LI>G4OpenGLImmediateQtViewer, G4OpenGLStoredQtViewer, G4OpenGLQtViewer:
         added keyReleaseEvent() method. Allow rotation/move during picking.</LI>
     <LI>G4OpenGLViewerMessenger: added new commands '/vis/ogl/set/exportFormat'
         and '/vis/ogl/export'.</LI>
-    <LI>G4OpenGLQtViewer: changed QPixmap objects to be pointers; fixes fatal 
+    <LI>G4OpenGLQtViewer: changed QPixmap objects to be pointers; fixes fatal
         problem creating viewer in "batch" application without interactive GUI.</LI>
     <LI>G4OpenGLQtExportDialog: removed unused functions.</LI>
     <LI>Refactoring of code for treatment of OpenGL2 and Wt driver.</LI>
@@ -2198,7 +2198,7 @@ please refer to the corresponding History files provided in most packages):
             a collection of builders and very similar to the QGSP_BIC_HP; differs in
             the followings: contains G4EmStandardPhysics_option4 in place of
             G4EmStandardPhysics; contains the builder G4RadioactiveDecayPhysics.
-            The defaults for the physics models are now complete and they corresponds 
+            The defaults for the physics models are now complete and they corresponds
             to the HADROTHERAPY_1 apart for: G4HadronPhysicsQGSP_BIC, used in place of
             G4HadronPhysicsQGSP_BIC_HP; G4HadronElasticPhysics used in place of
             G4HadronElasticPhysics_HP
@@ -2293,14 +2293,14 @@ please refer to the corresponding History files provided in most packages):
     <UL>
     <LI><B>analysis</B>
         <UL>
-        <LI>Use physics list FTFP_BERT in AnaEx01,02,03. 
+        <LI>Use physics list FTFP_BERT in AnaEx01,02,03.
             Removed custom PhysicList class from shared.</LI>
         <LI>Create two ntuples in AnaEx02,03 instead of one in order to
             demonstrate how to do this with all tools.</LI>
         <LI>Updated for moving script in 'shared'.</LI>
         <LI><B>analysis/AnaEx01</B>
             <UL>
-            <LI>Moved implementation of G4AnalysisManager for hbook from 
+            <LI>Moved implementation of G4AnalysisManager for hbook from
                 extended/common/analysis in 'hbook' sub-directory.</LI>
             </UL></LI>
         </UL></LI>
@@ -2704,7 +2704,7 @@ please refer to the corresponding History files provided in most packages):
         </UL></LI>
     <LI><B>polarisation/Pol01</B>
         <UL>
-        <LI>Several updates for the unification of the example: use standard 
+        <LI>Several updates for the unification of the example: use standard
             physics builder from physics_list sub-package; removed local
             SetCuts() method; removed AIDA histograms.</LI>
         </UL></LI>

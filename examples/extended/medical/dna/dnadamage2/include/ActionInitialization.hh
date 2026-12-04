@@ -43,8 +43,8 @@
 //          J. Ramos-Mendez and B. Faddegon (UCSF, US)
 //
 
-#ifndef DNADAMAGE2_ActionInitialization_h
-#define DNADAMAGE2_ActionInitialization_h 1
+#ifndef DNADAMAGE2_ACTIONINITIALIZATION_H
+#define DNADAMAGE2_ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

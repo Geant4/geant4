@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -67,7 +67,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               20
 Verbose level                                      0
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -240,7 +239,7 @@ N=17 V[N]={906770732717044781, 629165745432651234, 1235682547346241386, 68420008
  Run terminated.
 Run Summary
   Number of events processed : 100000
-  User=29.380000s Real=29.636106s Sys=0.010000s
+  User=29.950000s Real=30.045723s Sys=0.000000s
 
  ======================== run summary ======================
 
@@ -248,14 +247,24 @@ Run Summary
 
  Total energy deposit in absorber per event = 3 MeV +- 70.18 eV 
 
+ Total energy transmitted per event = 0 eV  +- 0 eV 
+
+ Total energy reflected per event = 238 eV  +- 69.49 eV 
+
+ Energy deposit + energy transmitted + energy reflected = 3 MeV
+
+ Energy transmitted in % of the primary energy = 0 +- 0
+
+ Energy reflected   in % of the primary energy = 0.007933 +- 0.002316
+
  -----> Mean dE/dx = 599.9 MeV/cm	(31.05 MeV*cm2/g)
 
  From formulas :
    restricted dEdx = 676.4 MeV/cm	(35.01 MeV*cm2/g)
    full dEdx       = 676.5 MeV/cm	(35.01 MeV*cm2/g)
 
- Leakage :  primary = 222.7 eV  +- 69.49 eV    secondaries = 15.3 eV  +- 977.5 meV
- Energy balance :  edep + eleak = 3 MeV
+ Leakage :  primary = 245.4 eV  +- 70.18 eV    secondaries = 15.54 eV  +- 994.4 meV
+ Energy balance : Etot = edep + eleak = 3 MeV   1 - Etot/Ebeam = -1.01e-08
 
  Total track length (charged) in absorber per event = 31.09 um  +- 1.237 nm 
  Total track length (neutral) in absorber per event = 365 nm  +- 3.207 nm 

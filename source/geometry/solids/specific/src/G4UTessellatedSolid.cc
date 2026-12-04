@@ -107,21 +107,25 @@ G4bool G4UTessellatedSolid::AddFacet(G4VFacet* aFacet)
   if (aFacet->GetNumberOfVertices() == 3)
   {
     auto a3Facet = dynamic_cast<G4TriangularFacet*>(aFacet);
-    return Base_t::AddTriangularFacet(
+    G4bool added = Base_t::AddTriangularFacet(
       U3Vector(a3Facet->GetVertex(0).x(), a3Facet->GetVertex(0).y(), a3Facet->GetVertex(0).z()),
       U3Vector(a3Facet->GetVertex(1).x(), a3Facet->GetVertex(1).y(), a3Facet->GetVertex(1).z()),
       U3Vector(a3Facet->GetVertex(2).x(), a3Facet->GetVertex(2).y(), a3Facet->GetVertex(2).z()),
       true);
+    fRebuildPolyhedron = true;
+    return added;
   }
   else if (aFacet->GetNumberOfVertices() == 4)
   {
     auto a4Facet = dynamic_cast<G4QuadrangularFacet*>(aFacet);
-    return Base_t::AddQuadrilateralFacet(
+    G4bool added = Base_t::AddQuadrilateralFacet(
       U3Vector(a4Facet->GetVertex(0).x(), a4Facet->GetVertex(0).y(), a4Facet->GetVertex(0).z()),
       U3Vector(a4Facet->GetVertex(1).x(), a4Facet->GetVertex(1).y(), a4Facet->GetVertex(1).z()),
       U3Vector(a4Facet->GetVertex(2).x(), a4Facet->GetVertex(2).y(), a4Facet->GetVertex(2).z()),
       U3Vector(a4Facet->GetVertex(3).x(), a4Facet->GetVertex(3).y(), a4Facet->GetVertex(3).z()),
       true);
+    fRebuildPolyhedron = true;
+    return added;
   }
   else
   {
@@ -170,6 +174,7 @@ void G4UTessellatedSolid::SetSolidClosed(const G4bool t)
       }
       fFacets.push_back(facet);
     }
+    fRebuildPolyhedron = true;
   }
 }
 

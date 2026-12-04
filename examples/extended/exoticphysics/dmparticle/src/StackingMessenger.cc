@@ -53,7 +53,8 @@ StackingMessenger::~StackingMessenger()
 
 void StackingMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fKillCmd) {
+  if (command == fKillCmd)
+  {
     fStackAction->SetKillStatus(fKillCmd->GetNewBoolValue(newValue));
   }
 }

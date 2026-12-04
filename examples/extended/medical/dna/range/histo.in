@@ -11,7 +11,7 @@
 /range/det/setTrackingCut 10 eV
 #
 # Set Geant4-DNA physics constructor
-/range/phys/addPhysics  dna_opt2
+/range/phys/addPhysics  dna_opt4
 #
 # Run initialization
 /run/initialize

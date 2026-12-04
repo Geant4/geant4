@@ -75,9 +75,10 @@ LUPI_HOST_DEVICE Protare::Protare( ProtareType a_protareType ) :
         m_targetExcitationEnergy( 0.0 ),
 
         m_neutronIndex( -1 ),
-        m_userNeutronIndex( -1 ),
         m_photonIndex( -1 ),
         m_userPhotonIndex( -1 ),
+        m_electronIndex( -1 ),
+        m_userElectronIndex( -1 ),
 
         m_evaluation( ),
         m_projectileFrame( GIDI::Frame::lab ),
@@ -111,9 +112,10 @@ LUPI_HOST Protare::Protare( ProtareType a_protareType, GIDI::Protare const &a_pr
         m_targetExcitationEnergy( a_protare.target( ).excitationEnergy( ).value( ) ),
 
         m_neutronIndex( MCGIDI_popsIndex( a_pops, PoPI::IDs::neutron ) ),
-        m_userNeutronIndex( -1 ),
         m_photonIndex( MCGIDI_popsIndex( a_pops, PoPI::IDs::photon ) ),
         m_userPhotonIndex( -1 ),
+        m_electronIndex( MCGIDI_popsIndex( a_pops, PoPI::IDs::electron) ),
+        m_userElectronIndex( -1 ),
 
         m_evaluation( a_protare.evaluation( ).c_str( ) ),
         m_projectileFrame( a_protare.projectileFrame( ) ),
@@ -383,6 +385,8 @@ LUPI_HOST_DEVICE void Protare::serializeCommon( LUPI::DataBuffer &a_buffer, LUPI
 
     DATA_MEMBER_INT( m_photonIndex, a_buffer, a_mode );
     DATA_MEMBER_INT( m_userPhotonIndex, a_buffer, a_mode );
+    DATA_MEMBER_INT( m_electronIndex, a_buffer, a_mode );
+    DATA_MEMBER_INT( m_userElectronIndex, a_buffer, a_mode );
 
     DATA_MEMBER_STRING( m_evaluation, a_buffer, a_mode );
 
@@ -489,7 +493,7 @@ LUPI_HOST_DEVICE std::size_t Protare::numberOfProtares( ) const {
  * @return                              Returns the const pointer representing the protare.
  ***********************************************************************************************************/
 
-LUPI_HOST_DEVICE ProtareSingle const *Protare::protare( std::size_t a_index ) const {
+LUPI_HOST_DEVICE_INLINE ProtareSingle const *Protare::protare( std::size_t a_index ) const {
 
     ProtareSingle const *protare1 = nullptr;
 
@@ -516,7 +520,7 @@ LUPI_HOST_DEVICE ProtareSingle const *Protare::protare( std::size_t a_index ) co
  * @return                              Returns the pointer representing the protare.
  ***********************************************************************************************************/
 
-LUPI_HOST_DEVICE ProtareSingle *Protare::protare( std::size_t a_index ) {
+LUPI_HOST_DEVICE_INLINE ProtareSingle *Protare::protare( std::size_t a_index ) {
 
     ProtareSingle *protare1 = nullptr;
 
@@ -977,7 +981,7 @@ LUPI_HOST_DEVICE double Protare::threshold( std::size_t a_index ) const {
  * @return                              The total cross section.
  ***********************************************************************************************************/
 
-LUPI_HOST_DEVICE double Protare::crossSection( URR_protareInfos const &a_URR_protareInfos, std::size_t a_hashIndex, double a_temperature, double a_energy, bool a_sampling ) const {
+LUPI_HOST_DEVICE_INLINE double Protare::crossSection( URR_protareInfos const &a_URR_protareInfos, std::size_t a_hashIndex, double a_temperature, double a_energy, bool a_sampling ) const {
 
     double crossSection1 = 0.0;
 
@@ -1006,17 +1010,17 @@ LUPI_HOST_DEVICE double Protare::crossSection( URR_protareInfos const &a_URR_pro
  ***********************************************************************************************************/
 
 LUPI_HOST_DEVICE void Protare::crossSectionVector( double a_temperature, double a_userFactor, std::size_t a_numberAllocated, 
-                double *a_crossSectionVector ) const {
+                double *a_crossSectionVector, bool a_sampling ) const {
 
     switch( protareType( ) ) {
     case ProtareType::single: 
-        static_cast<ProtareSingle const *>( this )->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+        static_cast<ProtareSingle const *>( this )->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
         break;
     case ProtareType::composite:
-        static_cast<ProtareComposite const *>( this )->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+        static_cast<ProtareComposite const *>( this )->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
         break;
     case ProtareType::TNSL:
-        static_cast<ProtareTNSL const *>( this )->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+        static_cast<ProtareTNSL const *>( this )->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
         break;
     }
 }
@@ -1031,17 +1035,17 @@ LUPI_HOST_DEVICE void Protare::crossSectionVector( double a_temperature, double 
  ***********************************************************************************************************/
 
 LUPI_HOST_DEVICE void Protare::crossSectionVector( double a_temperature, double a_userFactor, std::size_t a_numberAllocated,
-                float *a_crossSectionVector ) const {
+                float *a_crossSectionVector, bool a_sampling ) const {
 
     switch( protareType( ) ) {
     case ProtareType::single:
-        static_cast<ProtareSingle const *>( this )->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+        static_cast<ProtareSingle const *>( this )->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
         break;
     case ProtareType::composite:
-        static_cast<ProtareComposite const *>( this )->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+        static_cast<ProtareComposite const *>( this )->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
         break;
     case ProtareType::TNSL:
-        static_cast<ProtareTNSL const *>( this )->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+        static_cast<ProtareTNSL const *>( this )->crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
         break;
     }
 }
@@ -1284,6 +1288,41 @@ LUPI_HOST_DEVICE Vector<double> const &Protare::upscatterModelAGroupVelocities( 
     return( *upscatterModelAGroupVelocities1 );
 }
 
+/* *********************************************************************************************************//**
+ * Returns the ThickTargetBremsstrahlung data for this protare. For a composite protare, all contained
+ * ProtareSingle instances are checked and an error is raised if more than one contains data.
+ *
+ * @return                          ThickTargetBremsstrahlung data, or an empty object if no data are present.
+ ***********************************************************************************************************/
+
+LUPI_HOST_DEVICE ThickTargetBremsstrahlung const Protare::thickTargetBremsstrahlung() const {
+    ThickTargetBremsstrahlung dummy;
+    switch (protareType()) {
+    case ProtareType::single:
+        dummy = static_cast<ProtareSingle const *>(this)->thickTargetBremsstrahlung();
+        break;
+    case ProtareType::composite: {
+        ProtareComposite const *composite = static_cast<ProtareComposite const *>( this );
+
+        for( std::size_t i1 = 0; i1 < composite->numberOfProtares( ); ++i1 ) {
+            ThickTargetBremsstrahlung const thickTargetBremsstrahlung1 = composite->protare( i1 )->thickTargetBremsstrahlung( );
+
+            if( thickTargetBremsstrahlung1.m_hasData ) {
+                if( dummy.m_hasData ) LUPI_THROW( "Protare::thickTargetBremsstrahlung: multiple protares contain thick target Bremsstrahlung data." );
+                dummy = thickTargetBremsstrahlung1;
+            }
+        }
+        break;
+    }
+    case ProtareType::TNSL:
+        break;
+    default:
+        // Optionally handle unknown types
+        break;
+    }
+    return dummy;
+}
+
 /*! \class ProtareSingle
  * Class representing a **GNDS** <**reactionSuite**> node with only data needed for Monte Carlo transport. The
  * data are also stored in a way that is better suited for Monte Carlo transport. For example, cross section data
@@ -1471,6 +1510,8 @@ LUPI_HOST ProtareSingle::ProtareSingle( LUPI::StatusMessageReporting &a_smr, GID
         setupInfo.m_reaction = *GIDI_reaction;
         setupInfo.m_isPairProduction = (*GIDI_reaction)->isPairProduction( );
         setupInfo.m_isPhotoAtomicIncoherentScattering = (*GIDI_reaction)->isPhotoAtomicIncoherentScattering( );
+        setupInfo.m_isPhotoAtomicIncoherentDopplerScattering = (*GIDI_reaction)->isPhotoAtomicIncoherentDopplerScattering( );
+        setupInfo.m_isPhotoelectric = (*GIDI_reaction)->isPhotoelectric( );
         setupInfo.m_initialStateIndex = -1;
         Reaction *reaction = new Reaction( **GIDI_reaction, setupInfo, a_settings, particles, a_temperatureInfos );
         setupInfo.m_initialStateIndices[(*GIDI_reaction)->label( )] = setupInfo.m_initialStateIndex;
@@ -1491,6 +1532,19 @@ LUPI_HOST ProtareSingle::ProtareSingle( LUPI::StatusMessageReporting &a_smr, GID
         product_indices_transportable.insert( MCGIDI_popsIndex( a_pops, *iter ) );
     }
     productIntidsAndIndices( product_intids, product_intids_transportable, product_indices, product_indices_transportable );
+
+    // Pass thick target Bremsstrahlung data from GIDI to MCGIDI, if present.
+    GIDI::ThickTargetBremsstrahlung const &ttbData = a_protare.thickTargetBremsstrahlung( );
+    if( ttbData.hasData( ) ) {
+        m_thickTargetBremsstrahlung.m_hasData = true;
+        m_thickTargetBremsstrahlung.setMeanExcitationEnergy( ttbData.meanExcitationEnergy( ) );
+        m_thickTargetBremsstrahlung.setElectronsPerSubshell( ttbData.electronsPerSubshell( ) );
+        m_thickTargetBremsstrahlung.setIonizationEnergies( ttbData.ionizationEnergies( ) );
+        m_thickTargetBremsstrahlung.setSrad( ttbData.radiativeStoppingPower( ) );
+        m_thickTargetBremsstrahlung.setPgrid( ttbData.photonGrid( ) );
+        m_thickTargetBremsstrahlung.setEgrid( ttbData.electronGrid( ) );
+        m_thickTargetBremsstrahlung.setDCS( ttbData.differentialCrossSection( ) );
+    }
 
     if( a_settings.sampleNonTransportingParticles( ) || particles.hasParticle( PoPI::IDs::photon ) ) {
         setupInfo.m_reactionType = Transporting::Reaction::Type::OrphanProducts;
@@ -1711,7 +1765,7 @@ LUPI_HOST void ProtareSingle::setUserParticleIndexViaIntid2( int a_particleIntid
  * @return                              Returns the pointer representing *this*.
  ***********************************************************************************************************/
 
-LUPI_HOST_DEVICE ProtareSingle const *ProtareSingle::protare( std::size_t a_index ) const {
+LUPI_HOST_DEVICE_INLINE ProtareSingle const *ProtareSingle::protare( std::size_t a_index ) const {
 
     if( a_index != 0 ) return( nullptr );
     return( this );
@@ -1725,7 +1779,7 @@ LUPI_HOST_DEVICE ProtareSingle const *ProtareSingle::protare( std::size_t a_inde
  * @return                              Returns the pointer representing *this*.
  ***********************************************************************************************************/
 
-LUPI_HOST_DEVICE ProtareSingle *ProtareSingle::protare( std::size_t a_index ) {
+LUPI_HOST_DEVICE_INLINE ProtareSingle *ProtareSingle::protare( std::size_t a_index ) {
 
     if( a_index != 0 ) return( nullptr );
     return( this );
@@ -1843,7 +1897,7 @@ LUPI_HOST_DEVICE bool ProtareSingle::inURR( double a_energy ) const {
  * @param a_sampling            [in]    Used for multi-group look up. If *true*, use augmented cross sections.
  ***********************************************************************************************************/
 
-LUPI_HOST_DEVICE double ProtareSingle::crossSection( URR_protareInfos const &a_URR_protareInfos, std::size_t a_hashIndex, double a_temperature, double a_energy, bool a_sampling ) const {
+LUPI_HOST_DEVICE_INLINE double ProtareSingle::crossSection( URR_protareInfos const &a_URR_protareInfos, std::size_t a_hashIndex, double a_temperature, double a_energy, bool a_sampling ) const {
 
     if( m_continuousEnergy ) return( m_heatedCrossSections.crossSection( a_URR_protareInfos, m_URR_index, a_hashIndex, a_temperature, a_energy ) );
 
@@ -1860,13 +1914,13 @@ LUPI_HOST_DEVICE double ProtareSingle::crossSection( URR_protareInfos const &a_U
  ***********************************************************************************************************/
  
 LUPI_HOST_DEVICE void ProtareSingle::crossSectionVector( double a_temperature, double a_userFactor, std::size_t a_numberAllocated, 
-                double *a_crossSectionVector ) const {
+                double *a_crossSectionVector, bool a_sampling ) const {
 
     if( m_continuousEnergy ) {
         if( !m_fixedGrid ) LUPI_THROW( "ProtareSingle::crossSectionVector: continuous energy cannot be supported." );
-        m_heatedCrossSections.crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector ); }
+        m_heatedCrossSections.crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling ); }
     else {
-        m_heatedMultigroupCrossSections.crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+        m_heatedMultigroupCrossSections.crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
     }
 }
 
@@ -1880,13 +1934,13 @@ LUPI_HOST_DEVICE void ProtareSingle::crossSectionVector( double a_temperature, d
  ***********************************************************************************************************/
 
 LUPI_HOST_DEVICE void ProtareSingle::crossSectionVector( double a_temperature, double a_userFactor, std::size_t a_numberAllocated,
-                float *a_crossSectionVector ) const {
+                float *a_crossSectionVector, bool a_sampling ) const {
 
     if( m_continuousEnergy ) {
         if( !m_fixedGrid ) LUPI_THROW( "ProtareSingle::crossSectionVector: continuous energy cannot be supported." );
-        m_heatedCrossSections.crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector ); }
+        m_heatedCrossSections.crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling ); }
     else {
-        m_heatedMultigroupCrossSections.crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+        m_heatedMultigroupCrossSections.crossSectionVector( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
     }
 }
 
@@ -2151,6 +2205,46 @@ LUPI_HOST_DEVICE void ProtareSingle::serialize2( LUPI::DataBuffer &a_buffer, LUP
     DATA_MEMBER_CAST( m_fixedGrid, *workingBuffer, a_mode, bool );
     m_heatedCrossSections.serialize( *workingBuffer, a_mode );
     m_heatedMultigroupCrossSections.serialize( *workingBuffer, a_mode );
+    m_thickTargetBremsstrahlung.serialize( *workingBuffer, a_mode );
 }
 
+/* *********************************************************************************************************//**
+ * Default constructor.
+ ***********************************************************************************************************/
+
+LUPI_HOST_DEVICE ThickTargetBremsstrahlung::ThickTargetBremsstrahlung( ) :
+        m_meanExcitationEnergy( 0.0 ),
+        m_electronsPerSubshell( ),
+        m_ionizationEnergies( ),
+        m_srad( ),
+        m_egrid( ),
+        m_pgrid( ),
+        m_dcs( ) {
 }
+
+/* *********************************************************************************************************//**
+ * Destructor.
+ ***********************************************************************************************************/
+
+LUPI_HOST_DEVICE ThickTargetBremsstrahlung::~ThickTargetBremsstrahlung( ) {
+}
+
+/* *********************************************************************************************************//**
+ * Serializes this ThickTargetBremsstrahlung instance to/from a LUPI::DataBuffer.
+ *
+ * @param a_buffer          [in/out]    Buffer used for packing or unpacking.
+ * @param a_mode            [in]        Serialization mode (Pack or Unpack).
+ ***********************************************************************************************************/
+
+LUPI_HOST_DEVICE void ThickTargetBremsstrahlung::serialize( LUPI::DataBuffer &a_buffer, LUPI::DataBuffer::Mode a_mode ) {
+    DATA_MEMBER_DOUBLE(  m_meanExcitationEnergy, a_buffer, a_mode  );
+    DATA_MEMBER_VECTOR_DOUBLE( m_electronsPerSubshell, a_buffer, a_mode );
+    DATA_MEMBER_VECTOR_DOUBLE( m_ionizationEnergies, a_buffer, a_mode );
+    DATA_MEMBER_VECTOR_DOUBLE( m_srad, a_buffer, a_mode );
+    DATA_MEMBER_VECTOR_DOUBLE( m_egrid, a_buffer, a_mode );
+    DATA_MEMBER_VECTOR_DOUBLE( m_pgrid, a_buffer, a_mode );
+    DATA_MEMBER_VECTOR_DOUBLE( m_dcs, a_buffer, a_mode );
+    DATA_MEMBER_CAST( m_hasData, a_buffer, a_mode, bool );
+}
+
+} // end of namespace MCGIDI

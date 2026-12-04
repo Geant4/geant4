@@ -25,10 +25,19 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
@@ -36,13 +45,10 @@
 //   Header file of Region Information class to hold parameters of
 //   geometry importance biasing.
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#ifndef GRBiasingRegionInfo_h
-#define GRBiasingRegionInfo_h 1
+#ifndef GRBIASINGREGIONINFO_H
+#define GRBIASINGREGIONINFO_H
 
 #include "G4VUserRegionInformation.hh"
 #include "globals.hh"
@@ -50,10 +56,8 @@
 class GRBiasingRegionInfo : public G4VUserRegionInformation
 {
   public:
-    GRBiasingRegionInfo()
-    {;}
-    virtual ~GRBiasingRegionInfo()
-    {;}
+    GRBiasingRegionInfo() { ; }
+    virtual ~GRBiasingRegionInfo() { ; }
 
   public:
     virtual void Print() const
@@ -62,37 +66,45 @@ class GRBiasingRegionInfo : public G4VUserRegionInformation
              << "  bias probability : " << probability << G4endl;
     }
 
- public:
+  public:
     void SetBiasingFactor(G4int val)
     {
-      if(val>0)
+      if (val > 0)
       {
         factor = val;
-        if(val>4)
+        if (val > 4)
         {
-          G4Exception("G4GRBiasingRegionInfo::SetBiasingFactor","Gorad0005",JustWarning,
+          G4Exception("G4GRBiasingRegionInfo::SetBiasingFactor", "Gorad0005", JustWarning,
                       "Biasing factor maybe too large. Results should be carefully checked.");
         }
       }
       else
-      { G4Exception("G4GRBiasingRegionInfo::SetBiasingFactor","Gorad0005",JustWarning,"Invalid value"); }
+      {
+        G4Exception("G4GRBiasingRegionInfo::SetBiasingFactor", "Gorad0005", JustWarning,
+                    "Invalid value");
+      }
     }
-    inline G4int GetBiasingFactor() const
-    { return factor; }
+    inline G4int GetBiasingFactor() const { return factor; }
     void SetProbability(G4double val)
     {
-      if(val>=0.&&val<=1.)
-      { probability = val; }
+      if (val >= 0. && val <= 1.)
+      {
+        probability = val;
+      }
       else
-      { G4Exception("G4GRBiasingRegionInfo::SetProbability","Gorad0006",JustWarning,"Invalid value"); }
+      {
+        G4Exception("G4GRBiasingRegionInfo::SetProbability", "Gorad0006", JustWarning,
+                    "Invalid value");
+      }
     }
-    inline G4double GetProbability() const
-    { return probability; }
+    inline G4double GetProbability() const { return probability; }
+    void SetReverse(G4bool v) { rev = v; }
+    inline G4bool IfReverse() const { return rev; }
 
- private:
+  private:
     G4int factor = 2;
     G4double probability = 1.;
+    G4bool rev = false;
 };
 
 #endif
-

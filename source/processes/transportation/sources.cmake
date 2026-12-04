@@ -20,7 +20,7 @@ geant4_add_module(G4transportation
     G4NeutronKillerMessenger.cc
     G4StepLimiter.cc
     G4Transportation.cc
-    G4TransportationParameters.cc    
+    G4TransportationParameters.cc
     G4TransportationLogger.cc
     G4VTrackTerminator.cc)
 

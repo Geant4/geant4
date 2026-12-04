@@ -28,26 +28,25 @@
 #include "CCalActionInitializer.hh"
 
 #include "CCalEventAction.hh"
-#include "CCalRunAction.hh"
 #include "CCalPrimaryGeneratorAction.hh"
-#include "CCalSteppingAction.hh"
+#include "CCalRunAction.hh"
 #include "CCalStackingAction.hh"
-
+#include "CCalSteppingAction.hh"
 
 CCalActionInitializer::CCalActionInitializer() {}
 
-
-void CCalActionInitializer::Build() const {
+void CCalActionInitializer::Build() const
+{
   CCalPrimaryGeneratorAction* primaryGenerator = new CCalPrimaryGeneratorAction;
-  SetUserAction( primaryGenerator );
-  CCalSteppingAction* theSteppingAction = new CCalSteppingAction;  
-  SetUserAction( theSteppingAction );
-  SetUserAction( new CCalRunAction );
-  SetUserAction( new CCalEventAction( primaryGenerator, theSteppingAction ) );
-  SetUserAction( new CCalStackingAction );
+  SetUserAction(primaryGenerator);
+  CCalSteppingAction* theSteppingAction = new CCalSteppingAction;
+  SetUserAction(theSteppingAction);
+  SetUserAction(new CCalRunAction);
+  SetUserAction(new CCalEventAction(primaryGenerator, theSteppingAction));
+  SetUserAction(new CCalStackingAction);
 }
 
-
-void CCalActionInitializer::BuildForMaster() const {
-  SetUserAction( new CCalRunAction );
+void CCalActionInitializer::BuildForMaster() const
+{
+  SetUserAction(new CCalRunAction);
 }

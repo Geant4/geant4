@@ -26,8 +26,8 @@
 /// \file ExN04CalorimeterSD.hh
 /// \brief Definition of the ExN04CalorimeterSD class
 
-#ifndef ExN04CalorimeterSD_h
-#define ExN04CalorimeterSD_h 1
+#ifndef EXN04CALORIMETERSD_H
+#define EXN04CALORIMETERSD_H
 
 #include "ExN04CalorimeterHit.hh"
 

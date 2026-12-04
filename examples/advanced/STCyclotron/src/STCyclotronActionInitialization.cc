@@ -28,34 +28,35 @@
 // file STCyclotronActionInitialization.cc
 //
 #include "STCyclotronActionInitialization.hh"
-#include "STCyclotronRunAction.hh"
-#include "STCyclotronPrimaryGeneratorAction.hh"
-#include "G4RunManager.hh"
-#include "STCyclotronDetectorConstruction.hh"
 
-STCyclotronActionInitialization::STCyclotronActionInitialization(STCyclotronDetectorConstruction* det):
-G4VUserActionInitialization()
+#include "STCyclotronDetectorConstruction.hh"
+#include "STCyclotronPrimaryGeneratorAction.hh"
+#include "STCyclotronRunAction.hh"
+
+#include "G4RunManager.hh"
+
+STCyclotronActionInitialization::STCyclotronActionInitialization(
+  STCyclotronDetectorConstruction* det)
+  : G4VUserActionInitialization()
 {
   fDetector = det;
 }
 
-STCyclotronActionInitialization::~STCyclotronActionInitialization()
-{}
+STCyclotronActionInitialization::~STCyclotronActionInitialization() {}
 
 void STCyclotronActionInitialization::BuildForMaster() const
 {
   STCyclotronRunAction* run = new STCyclotronRunAction(fDetector);
-  SetUserAction(run); 
+  SetUserAction(run);
 }
 
 void STCyclotronActionInitialization::Build() const
-{   
+{
   // Initialize the primary particles
   STCyclotronPrimaryGeneratorAction* primary = new STCyclotronPrimaryGeneratorAction();
-  SetUserAction(primary); 
+  SetUserAction(primary);
 
   // Initialize the run action
   STCyclotronRunAction* run = new STCyclotronRunAction(fDetector);
   SetUserAction(run);
-}  
-
+}

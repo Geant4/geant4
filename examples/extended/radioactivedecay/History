@@ -54,4 +54,3 @@ November 4, 2011  L. Desorgher - exradioactive-V09-04-00
 - Add macro files and user data files in rdecay02  to illustrate the possibility for a user to define its own
   radioactive decay data and evaporation data. An example No252.g4mac shows also how to treat
   nuclei with Z>100.
-

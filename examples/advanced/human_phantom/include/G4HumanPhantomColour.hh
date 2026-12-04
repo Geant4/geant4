@@ -28,34 +28,34 @@
 // Contributions by F. Ambroglini INFN Perugia, Italy
 // This class manages colours
 //
-#ifndef G4HumanPhantomColour_H
-#define G4HumanPhantomColour_H 1
+#ifndef G4HUMANPHANTOMCOLOUR_H
+#define G4HUMANPHANTOMCOLOUR_H
 
+#include "G4Colour.hh"
 #include "globals.hh"
 
-class G4Colour;
 class G4HumanPhantomColour
-{ 
-public:
-  G4HumanPhantomColour();
-  ~G4HumanPhantomColour()=default;
+{
+  public:
+    G4HumanPhantomColour();
+    ~G4HumanPhantomColour() = default;
 
-public:
-  //void  DefineColour();
-  G4Colour GetColour(const G4String&); //returns the colour
+  public:
+    // void  DefineColour();
+    G4Colour GetColour(const G4String&);  // returns the colour
 
-private:
-  G4Colour fWhite;
-  G4Colour fPink;
-  G4Colour fGrey;
-  G4Colour fYellow;
-  G4Colour fBlue;
-  G4Colour fLightBlue;
-  G4Colour fGreen;
-  G4Colour fBrown;
-  G4Colour fPurple;
-  G4Colour fRed;
-  G4Colour fOrange;
-  G4Colour fBlack;
+  private:
+    G4Colour fWhite;
+    G4Colour fPink;
+    G4Colour fGrey;
+    G4Colour fYellow;
+    G4Colour fBlue;
+    G4Colour fLightBlue;
+    G4Colour fGreen;
+    G4Colour fBrown;
+    G4Colour fPurple;
+    G4Colour fRed;
+    G4Colour fOrange;
+    G4Colour fBlack;
 };
 #endif

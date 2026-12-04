@@ -73,12 +73,14 @@ void Run::Merge(const G4Run* run)
 
 void Run::EndOfRun(G4double binLength)
 {
-  if (!G4Threading::IsMultithreadedApplication()) {
+  if (!G4Threading::IsMultithreadedApplication())
+  {
     fNevt += this->GetNumberOfEvent();
   }
 
   G4int nEvents = fNevt;
-  if (nEvents == 0) {
+  if (nEvents == 0)
+  {
     return;
   }
 
@@ -94,7 +96,8 @@ void Run::EndOfRun(G4double binLength)
 
   G4double energy = fPrimary->GetParticleGun()->GetParticleEnergy();
 
-  if (GetVerbose() > 0) {
+  if (GetVerbose() > 0)
+  {
     G4cout << "\n The run consists of " << nEvents << " " << particle << " of "
            << G4BestUnit(energy, "Energy") << "\n through "
            << G4BestUnit(fDetector->GetAbsorSizeX(), "Length") << " of " << matName
@@ -106,14 +109,17 @@ void Run::EndOfRun(G4double binLength)
   fProjRange /= nEvents;
   fProjRange2 /= nEvents;
   G4double rms = fProjRange2 - fProjRange * fProjRange;
-  if (rms > 0.) {
+  if (rms > 0.)
+  {
     rms = std::sqrt(rms);
   }
-  else {
+  else
+  {
     rms = 0.;
   }
 
-  if (GetVerbose() > 0) {
+  if (GetVerbose() > 0)
+  {
     G4cout.precision(5);
     G4cout << " Projected Range= " << G4BestUnit(fProjRange, "Length")
            << "   rms= " << G4BestUnit(rms, "Length") << "\n"
@@ -124,7 +130,8 @@ void Run::EndOfRun(G4double binLength)
   G4EmCalculator calc;
   // calc.SetVerbose(2);
   G4int i;
-  for (i = 0; i < 100; ++i) {
+  for (i = 0; i < 100; ++i)
+  {
     ekin[i] = std::pow(10., 0.1 * G4double(i)) * keV;
     dedxp[i] = calc.GetDEDX(ekin[i], proton, material);
     xsp[i] = calc.GetCrossSectionPerVolume(ekin[i], proton, "hIoni", material);
@@ -134,7 +141,8 @@ void Run::EndOfRun(G4double binLength)
     tdedxmp[i] = calc.ComputeElectronicDEDX(ekin[i], part, material);
   }
 
-  if (GetVerbose() > 0) {
+  if (GetVerbose() > 0)
+  {
     G4int prec = G4cout.precision(3);
     G4cout << "##################################################################" << G4endl;
     G4cout << "### Stopping Powers and Cross Sections" << G4endl;
@@ -143,7 +151,8 @@ void Run::EndOfRun(G4double binLength)
     G4cout << "# N   E(MeV)  p_dEdx(MeV/mm) mpl_dEdx(MeV/mm)           xs(1/mm)" << G4endl;
     G4cout << "               restr    tot      restr    tot          p      mpl" << G4endl;
     G4cout << "##################################################################" << G4endl;
-    for (i = 0; i < 100; ++i) {
+    for (i = 0; i < 100; ++i)
+    {
       G4cout << std::setw(2) << i << "." << std::setw(9) << ekin[i] << std::setw(8) << dedxp[i]
              << std::setw(8) << tdedxp[i] << std::setw(9) << dedxmp[i] << std::setw(9) << tdedxmp[i]
              << std::setw(10) << xsp[i] << std::setw(10) << xsmp[i] << G4endl;
@@ -156,7 +165,8 @@ void Run::EndOfRun(G4double binLength)
   G4double fac = (mm / MeV) / (nEvents * binLength);
   fAnalysisManager->ScaleH1(1, fac);
 
-  for (i = 0; i < 100; ++i) {
+  for (i = 0; i < 100; ++i)
+  {
     G4double e = std::log10(ekin[i] / MeV) + 0.05;
     fAnalysisManager->FillH1(2, e, tdedxp[i]);
     fAnalysisManager->FillH1(3, e, tdedxmp[i]);

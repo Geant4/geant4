@@ -49,10 +49,12 @@ void RE01Field::GetFieldValue(const double point[3], double* bfield) const
 {
   bfield[0] = 0.;
   bfield[1] = 0.;
-  if (std::abs(point[2]) < fZmax && (sqr(point[0]) + sqr(point[1])) < fRmax_sq) {
+  if (std::abs(point[2]) < fZmax && (sqr(point[0]) + sqr(point[1])) < fRmax_sq)
+  {
     bfield[2] = fBz;
   }
-  else {
+  else
+  {
     bfield[2] = 0.;
   }
 }

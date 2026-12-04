@@ -68,14 +68,16 @@ G4Run* RunAction::GenerateRun()
 void RunAction::BeginOfRunAction(const G4Run*)
 {
   // show Rndm status
-  if (isMaster) {
+  if (isMaster)
+  {
     G4Random::showEngineStatus();
     G4EmParameters::Instance()->Dump();
   }
   // histograms
   //
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->OpenFile();
   }
 
@@ -92,7 +94,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
   G4Material* material = fDetector->GetAbsorMaterial();
 
   G4double csdaRange = DBL_MAX;
-  if (particle->GetPDGCharge() != 0.) {
+  if (particle->GetPDGCharge() != 0.)
+  {
     csdaRange = emCalculator.GetCSDARange(energy, particle, material);
     fRun->SetCsdaRange(csdaRange);
   }
@@ -104,7 +107,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
   if (analysisManager->GetH1Activation(ih))
     stepMax = analysisManager->GetH1Width(ih) * analysisManager->GetH1Unit(ih);
   ih = 8;
-  if (analysisManager->GetH1Activation(ih)) {
+  if (analysisManager->GetH1Activation(ih))
+  {
     G4double width = analysisManager->GetH1Width(ih);
     stepMax = std::min(stepMax, width * csdaRange);
   }
@@ -122,7 +126,8 @@ void RunAction::EndOfRunAction(const G4Run*)
 
   // save histograms
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->Write();
     analysisManager->CloseFile();
   }

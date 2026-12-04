@@ -28,37 +28,38 @@
 /// \file PhysicsList.hh
 /// \brief Definition of the PhysicsList class
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
-#include "G4VModularPhysicsList.hh"
-#include "globals.hh"
-#include <memory>
-
-#include "G4VPhysicsConstructor.hh"
-#include "G4GenericMessenger.hh"
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 #include "G4EmDNAChemistry_option2.hh"
 #include "G4EmDNAChemistry_option3_Extended.hh"
+#include "G4GenericMessenger.hh"
+#include "G4VModularPhysicsList.hh"
+#include "G4VPhysicsConstructor.hh"
+#include "globals.hh"
+
+#include <memory>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class PhysicsList: public G4VModularPhysicsList
+class PhysicsList : public G4VModularPhysicsList
 {
-public:
+  public:
     PhysicsList();
     ~PhysicsList() override = default;
-    
+
     void ConstructParticle() override;
     void ConstructProcess() override;
 
     void RegisterPhysicsList(const G4String& name);
     void RegisterChemListConstructor(const G4String& name);
-    void SetChemListName(const G4String& cname) {fChemListName = cname;}
-private:
-    std::unique_ptr<G4VPhysicsConstructor>    fDNAPhysicsList{nullptr};
+    void SetChemListName(const G4String& cname) { fChemListName = cname; }
+
+  private:
+    std::unique_ptr<G4VPhysicsConstructor> fDNAPhysicsList{nullptr};
     std::unique_ptr<G4VPhysicsConstructor> fEmDNAChemistryList{nullptr};
     std::unique_ptr<G4GenericMessenger> fMessenger;
-    G4String                                  fPhysDNAName{""};
-    G4String                                  fChemListName{""};
+    G4String fPhysDNAName{""};
+    G4String fChemListName{""};
     void DefineCommands();
 };
 

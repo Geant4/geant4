@@ -60,6 +60,12 @@ DetectorConstruction::DetectorConstruction() : G4VUserDetectorConstruction(), fB
   fDetectorMessenger = new DetectorMessenger(this);
 }
 
+DetectorConstruction::~DetectorConstruction()
+{
+  delete fDetectorMessenger;
+  delete fUserLimits;
+}
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
@@ -95,18 +101,21 @@ G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
   G4LogicalVolumeStore::GetInstance()->Clean();
   G4SolidStore::GetInstance()->Clean();
 
-  if (fGeomFileName == G4String()) {
+  if (fGeomFileName == G4String())
+  {
     auto sBox = new G4Box("Container", fBoxSize / 2, fBoxSize / 2, fBoxSize / 2);
     fLBox = new G4LogicalVolume(sBox, fMaterial, fMaterial->GetName());
     fLBox->SetUserLimits(fUserLimits);
     fBox = new G4PVPlacement(0, G4ThreeVector(), fLBox, fMaterial->GetName(), 0, false, 0);
     PrintParameters();
   }
-  else {
+  else
+  {
     G4GDMLParser parser;
     std::size_t nmat = G4Material::GetNumberOfMaterials();
     parser.Read(fGeomFileName.c_str());  // volumes and materials
-    if (G4Material::GetNumberOfMaterials() > nmat) {
+    if (G4Material::GetNumberOfMaterials() > nmat)
+    {
       const std::vector<G4Material*> MatPtrVec = *G4Material::GetMaterialTable();
       if (G4Material::GetNumberOfMaterials() > nmat)
         G4cout << "Materials defined by " << fGeomFileName << " :" << G4endl;
@@ -114,6 +123,7 @@ G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
         G4cout << MatPtrVec[imat] << G4endl;
     }
     fBox = parser.GetWorldVolume();
+    fLBox = fBox->GetLogicalVolume();
   }
   return fBox;
 }
@@ -132,7 +142,8 @@ void DetectorConstruction::SetMaterial(G4String materialChoice)
 {
   // search the material by its name
   G4Material* pttoMaterial = G4Material::GetMaterial(materialChoice);
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fMaterial = pttoMaterial;
     if (fLBox) fLBox->SetMaterial(fMaterial);
   }
@@ -154,7 +165,8 @@ void DetectorConstruction::SetSize(G4double value)
 
 void DetectorConstruction::ConstructSDandField()
 {
-  if (fFieldMessenger.Get() == 0) {
+  if (fFieldMessenger.Get() == 0)
+  {
     // Create global magnetic field messenger.
     // Uniform magnetic field is then created automatically if
     // the field value is not zero.
@@ -172,7 +184,8 @@ void DetectorConstruction::SetMaxStepSize(G4double val)
 {
   // set the maximum allowed step size
   //
-  if (val <= DBL_MIN) {
+  if (val <= DBL_MIN)
+  {
     G4cout << "\n --->warning from SetMaxStepSize: maxStep " << val
            << " out of range. Command refused" << G4endl;
     return;
@@ -186,7 +199,8 @@ void DetectorConstruction::SetMaxStepLength(G4double val)
 {
   // set the maximum length of tracking step
   //
-  if (val <= DBL_MIN) {
+  if (val <= DBL_MIN)
+  {
     G4cout << "\n --->warning from SetMaxStepLength: maxStep " << val
            << " out of range. Command refused" << G4endl;
     return;
@@ -198,6 +212,7 @@ void DetectorConstruction::SetMaxStepLength(G4double val)
 void DetectorConstruction::SetGeomFileName(G4String GeomFileName)
 {
   fGeomFileName = GeomFileName;
+  G4RunManager::GetRunManager()->ReinitializeGeometry();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

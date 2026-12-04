@@ -185,8 +185,6 @@ void G4DNARuddIonisationDynamicModel::Initialise(const G4ParticleDefinition* p, 
     G4double eminI = param->MinDNAIonEnergy();
 
     const G4String& pname = p->GetParticleName();
-    fParticle = p;
-    fMass = p->GetPDGMass();
 
     if (pname == "helium")
     {
@@ -230,6 +228,7 @@ void G4DNARuddIonisationDynamicModel::Initialise(const G4ParticleDefinition* p, 
     {
       fLowestEnergy = 1 * CLHEP::keV;
     }
+    SetParticle(p);
 
     // defined stationary mode
     statCode = G4EmParameters::Instance()->DNAStationary();

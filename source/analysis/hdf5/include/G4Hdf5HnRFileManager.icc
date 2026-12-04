@@ -28,13 +28,13 @@
 
 #include "G4AnalysisUtilities.hh"
 
-#include "tools/histo/h1d"
-#include "tools/histo/h2d"
-#include "tools/histo/h3d"
-#include "tools/histo/p1d"
-#include "tools/histo/p2d"
-#include "toolx/hdf5/h2file"
-#include "toolx/hdf5/header"
+#include "tools/histo/h1d.hh"
+#include "tools/histo/h2d.hh"
+#include "tools/histo/h3d.hh"
+#include "tools/histo/p1d.hh"
+#include "tools/histo/p2d.hh"
+#include "toolx/hdf5/h2file.hh"
+#include "toolx/hdf5/header.hh"
 
 //_____________________________________________________________________________
 template<typename HT>

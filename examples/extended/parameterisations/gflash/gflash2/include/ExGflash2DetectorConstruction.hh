@@ -26,8 +26,8 @@
 /// \file ExGflash2DetectorConstruction.hh
 /// \brief Definition of the ExGflash2DetectorConstruction class
 
-#ifndef ExGflash2DetectorConstruction_h
-#define ExGflash2DetectorConstruction_h 1
+#ifndef EXGFLASH2DETECTORCONSTRUCTION_H
+#define EXGFLASH2DETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"

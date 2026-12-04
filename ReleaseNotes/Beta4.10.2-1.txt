@@ -35,7 +35,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Tested platforms:
     + Linux, gcc-4.4.7.
@@ -74,17 +74,17 @@ List of features and fixes included in this Beta release since 10.1.p02:
     + Implemented activation of ntuples.
     + Added "batch plotting" facility.
     + Added code to send/recv histos through MPI.
-    + Fixed false warnings about unknown column type when an ntuple contains 
+    + Fixed false warnings about unknown column type when an ntuple contains
       a column of a vector type and is created via ntuple booking.
     + Added functions for batch plotting; plotting available for 1D, 2D
-      histograms          
-    + Added Set/GetCompressionLevel() functions to G4AnalysisManager 
+      histograms
+    + Added Set/GetCompressionLevel() functions to G4AnalysisManager
       and changed its default value to 1 (was 9).
-    + Implemented setX,Y,Z commands for setting histograms/profiles 
+    + Implemented setX,Y,Z commands for setting histograms/profiles
       parameters per dimension. They can be used as an alternative to the
       complex set commands.
     + Restructured messenger classes to avoid code duplications.
-    + Revisited structure for plotting related code. 
+    + Revisited structure for plotting related code.
       Added methods for writing multiple pages in a file.
     + Integrated changes in g4tools: generating a single plot file with
       multiple pages.
@@ -129,7 +129,7 @@ List of features and fixes included in this Beta release since 10.1.p02:
 
   o Intercoms:
     ---------
-    + Deal with implementation of remove_reference() in G4AnyMethod for cases 
+    + Deal with implementation of remove_reference() in G4AnyMethod for cases
       where one is compiling with the C++11 standard.
 
   o Interfaces:
@@ -139,7 +139,7 @@ List of features and fixes included in this Beta release since 10.1.p02:
 
   o Materials:
     ---------
-    + G4NistManager: added method FindOrBuildSimpleMaterial(Z); 
+    + G4NistManager: added method FindOrBuildSimpleMaterial(Z);
       removed method GetLOGA(), duplicated from G4Pow.
     + G4NistMaterialBuilder: added FindOrBuildSimpleMaterial(Z);
       splitted implementation in longest private method.
@@ -232,7 +232,7 @@ List of features and fixes included in this Beta release since 10.1.p02:
   o Electromagnetic Processes:
     -------------------------
     + Adjoint:
-      o G4AdjointhMultipleScattering: make it coherent with the forward 
+      o G4AdjointhMultipleScattering: make it coherent with the forward
         multiple-scattering processes.
     + DNA:
       o Added elastic model by H.Tran.
@@ -273,7 +273,7 @@ List of features and fixes included in this Beta release since 10.1.p02:
       o G4GoudsmitSaundersonMscModel, G4GoudsmitSaundersonTable: revised and
         improved implementation of the model.
       o New class G4PWATotalXsecTable for GS model.
-      o G4UrbanMscModel: new lateral displacement correlation added as an 
+      o G4UrbanMscModel: new lateral displacement correlation added as an
         alternative (disabled by default), new positron correction below 1 MeV,
         and reorganized the code. Repeat check on safety for each new step,
         added extra limit for very small step regime, use "distance" instead of
@@ -298,16 +298,16 @@ List of features and fixes included in this Beta release since 10.1.p02:
         now handled by individual models.
       o G4LossTableManager: moved run time methods to be inlined.
       o G4EmParameters, G4EmParametersMessenger: added new methods and
-        respective UI commands for muon/hadron/ion multiple scattering: 
+        respective UI commands for muon/hadron/ion multiple scattering:
         SetMscMuHadRangeFactor(), SetMscMuHadStepLimitType();
         /process/msc/RangeFactorMuHad, /process/msc/StepLimitMuHad.
         Use new methods in G4VMultipleScattering.
       o G4VAtomDeexcitation, G4LossTableManager: changed initialisation, now
         happening before BuildPhysicsTable() in each thread.
       o G4EmParameters, G4EmParametersMessenger, G4VAtomDeexcitation: added
-        added extra flag AugerCascade; 
+        added extra flag AugerCascade;
       o G4EmParametersMessenger: added PreInit state for new commands.
-      o G4EmParameters, G4EmParametersMessenger: added vector of regions, 
+      o G4EmParameters, G4EmParametersMessenger: added vector of regions,
         public interface and corresponding UI commmands for
         which PAI, MicroElec, or DNA models may be activated.
       o Fixes for Coverity defects.
@@ -331,7 +331,7 @@ List of features and fixes included in this Beta release since 10.1.p02:
   o Hadronic Processes:
     ------------------
     + cross_sections
-      o G4CrossSectionDataSetRegistry, G4VCrossSectionDataSet: defined as 
+      o G4CrossSectionDataSetRegistry, G4VCrossSectionDataSet: defined as
         G4ThreadLocalSingleton; delete all x-sections at exit except HP.
       o G4KokoulinMuonNuclearXS: fixed initialisation for the case of multiple
         runs.
@@ -392,7 +392,7 @@ List of features and fixes included in this Beta release since 10.1.p02:
         Adapted classes G4LevelReader, G4LevelManager and G4NucLevel
         accordingly.
       o G4LevelReader: added factor to transform half life time into life time.
-      o G4VEvaporationChannel, G4VEvaporation, G4VEvaporationChannel: moved 
+      o G4VEvaporationChannel, G4VEvaporation, G4VEvaporationChannel: moved
         setters from G4PhotonEvaporation to reduce number of new/delete at
         initialisation.
       o Moved new nuclear data structure classes to 'management' module.
@@ -404,15 +404,15 @@ List of features and fixes included in this Beta release since 10.1.p02:
         to select gamma de-excitation model; if the variable is defined
         the new G4PromptPhotonEvaporation class is used. Implemented choice
         between G4PhotonEvaporation and G4PromptPhotonEvaporation.
-      o G4VEvaporationChannel, G4PhotonEvaporation: removed "timeType" 
+      o G4VEvaporationChannel, G4PhotonEvaporation: removed "timeType"
         which is no longer used; removed name of channel.
-      o G4ChatterjeeCrossSection, G4KalbachCrossSection: new cross-section 
+      o G4ChatterjeeCrossSection, G4KalbachCrossSection: new cross-section
         classes to be used for all evaporation fragments.
       o G4AlphaEvaporationProbability, G4DeuteronEvaporationProbability,
         G4EvaporationProbability, G4He3EvaporationProbability,
         G4NeutronEvaporationProbability, G4ProtonEvaporationProbability,
         G4TritonEvaporationProbability: use new classes above; reduced
-        number of virtual calls and number of computations in the loop 
+        number of virtual calls and number of computations in the loop
         of integration.
       o G4PromptPhotonEvaporation: moved virtual methods to source.
       o G4PromptPhotonEvaporation, G4LevelReader, G4NucLevel: code cleanup.
@@ -440,7 +440,7 @@ List of features and fixes included in this Beta release since 10.1.p02:
         of G4KokoulinMuonNuclearXS instead of object in order to avoid double
         deletion at exit.
     + models/management
-      o G4HadronicInteractionRegistry, G4HadronicInteraction: fixed deletion of 
+      o G4HadronicInteractionRegistry, G4HadronicInteraction: fixed deletion of
         models at exit. Made G4HadronicInteractionRegistry thread-local
         singleton.
       o G4HadronicInteractionRegistry: more accurate check on HP models.
@@ -533,7 +533,7 @@ List of features and fixes included in this Beta release since 10.1.p02:
         atomic relaxation.
     + models/util
       o New implementations of G4Clebsch, G4LegendrePolynomial and
-        G4PolynomialPDF for correlated gamma nuclear de-excitation. 
+        G4PolynomialPDF for correlated gamma nuclear de-excitation.
       o Use G4Exp, G4Log and G4Pow in place of std functions.
     + processes
       o G4HadronElasticProcess: switch to ProcessDescription() interface.
@@ -624,7 +624,7 @@ List of features and fixes included in this Beta release since 10.1.p02:
       o RMC01AnalysisManager: added variable 'fNentry' in order to correctly
         compute mean and error of energy deposition.
     + extended/common
-      o Added a client-specific prefix to common library and test 
+      o Added a client-specific prefix to common library and test
         to avoid name clashes when building all extended examples at once.
     + extended/electromagnetic/TestEm1
       o PhysicsList: removed SetICM() method.
@@ -646,7 +646,7 @@ List of features and fixes included in this Beta release since 10.1.p02:
     + extended/eventgenerator/particleGun
       o PrimaryGeneratorAction1: added randomization of time zero of each event.
     + extended/eventgenerator/pythia/decayer6
-      o Set a specific prefix to common library and test 
+      o Set a specific prefix to common library and test
         to avoid name clashes when building all extended examples at once.
     + extended/exoticphysics/channeling
       o Added full integration of particle trajectory into the channeling
@@ -671,12 +671,12 @@ List of features and fixes included in this Beta release since 10.1.p02:
     + extended/field/field05
       o Use new G4SpinDecayPhysics constructor in PhysicsList.
     + extended/g3tog4
-      o Set a specific prefix to common library and test 
+      o Set a specific prefix to common library and test
         to avoid name clashes when building all extended examples at once.
     + extended/hadronic/Hadr02
       o Removed obsolete interface to DPMJET.
     + extended/medical/dna/microyz
-      o New example showing how to compute microdosimetry 
+      o New example showing how to compute microdosimetry
         distributions in liquid water using Geant4-DNA.
     + extended/medical/dna/chem2, chem3
       o In G4UserTimeStepAction::UserReactionAction(), vector of reaction
@@ -727,4 +727,3 @@ List of features and fixes included in this Beta release since 10.1.p02:
       o Adding new macro file for testing on Xeon Phi with limited statistics.
 
  ----------------------------------------------------------------------------
- 

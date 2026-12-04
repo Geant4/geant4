@@ -38,22 +38,22 @@ inline G4double G4GenericPolycone::GetEndPhi() const
 
 inline G4double G4GenericPolycone::GetSinStartPhi() const
 {
-  return IsOpen() ? std::sin(startPhi) : 0;
+  return fSinStartPhi;
 }
 
 inline G4double G4GenericPolycone::GetCosStartPhi() const
 {
-  return IsOpen() ? std::cos(startPhi) : 1;
+  return fCosStartPhi;
 }
 
 inline G4double G4GenericPolycone::GetSinEndPhi() const
 {
-  return IsOpen() ? std::sin(endPhi) : 0;
+  return fSinEndPhi;
 }
 
 inline G4double G4GenericPolycone::GetCosEndPhi() const
 {
-  return IsOpen() ? std::cos(endPhi) : 1;
+  return fCosEndPhi;
 }
 
 inline G4bool G4GenericPolycone::IsOpen() const
@@ -69,4 +69,28 @@ inline G4int G4GenericPolycone::GetNumRZCorner() const
 inline G4PolyconeSideRZ G4GenericPolycone::GetCorner(G4int index) const
 {
   return corners[index];
+}
+
+inline EInside G4GenericPolycone::PhiState(const G4ThreeVector& p) const
+{
+  return G4VCSGfaceted::PhiState(phiIsOpen, startPhi, endPhi, fSinStartPhi, fCosStartPhi,
+                                 fSinEndPhi, fCosEndPhi, p);
+}
+
+inline G4double G4GenericPolycone::DistanceToPhiBoundary(const G4ThreeVector& p,
+                                                         G4ThreeVector* normal) const
+{
+  return G4VCSGfaceted::DistanceToPhiBoundary(phiIsOpen, fSinStartPhi, fCosStartPhi, fSinEndPhi,
+                                              fCosEndPhi, p, normal);
+}
+
+inline EInside G4GenericPolycone::InsideRZ(const G4ThreeVector& p) const
+{
+  const EInside answer = InsideRZOnly(p);
+  return CombineInside(answer, PhiState(p));
+}
+
+inline G4double G4GenericPolycone::DistanceToRZ(const G4ThreeVector& p, G4bool outgoing) const
+{
+  return DistanceToRZSections(p.perp(), p.z(), fRZSection, fRZVoxel, outgoing);
 }

@@ -3,7 +3,7 @@
 /CaTS/writeHits true
 /CaTS/fname Msc
 /CaTS/enable_opticks false
-/run/initialize 
+/run/initialize
 /CaTS/doAnalysis false
 /gun/particle proton
 /gun/energy 0.8 GeV

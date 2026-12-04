@@ -222,7 +222,13 @@ G4double G4BiasingProcessInterface::PostStepGetPhysicalInteractionLength(
         }
         ++iParallel;
       }
-      fSharedData->fParallelGeometryOperator = newParallelOperator;
+      // -- Keep the parallel operator until a boundary in a biasing parallel
+      // -- geometry is crossed. A boundary in another world (e.g. a scoring
+      // -- mesh) can trigger operator selection without changing this operator.
+      if (firstStepInParallelVolume)
+      {
+        fSharedData->fParallelGeometryOperator = newParallelOperator;
+      }
     }  // -- end of " if ( fSharedData->fParallelGeometriesLimiterProcess )"
 
     // -- Get biasing operator in mass geometry:
@@ -533,6 +539,7 @@ G4VParticleChange* G4BiasingProcessInterface::PostStepDoIt(const G4Track& track,
     ->ReportOperationApplied(this, BAC, fOccurenceBiasingOperation, weightForInteraction,
                              fFinalStateBiasingOperation, finalStateParticleChange);
 
+  fOccurenceBiasingParticleChange->Initialize(track);
   fOccurenceBiasingParticleChange->SetOccurenceWeightForInteraction(weightForInteraction);
   fOccurenceBiasingParticleChange->SetSecondaryWeightByProcess(true);
   fOccurenceBiasingParticleChange->SetWrappedParticleChange(finalStateParticleChange);
@@ -635,6 +642,7 @@ G4VParticleChange* G4BiasingProcessInterface::AlongStepDoIt(const G4Track& track
   // -----------------------------------
   // -- case inside volume with biasing:
   // -----------------------------------
+  fOccurenceBiasingParticleChange->Initialize(track);
   if (fWrappedProcessIsAlong)
   {
     fOccurenceBiasingParticleChange->SetWrappedParticleChange(

@@ -26,8 +26,8 @@
 /// \file RE02PSNofStep.hh
 /// \brief Definition of the RE02PSNofStep class
 
-#ifndef RE02PSNofStep_h
-#define RE02PSNofStep_h 1
+#ifndef RE02PSNOFSTEP_H
+#define RE02PSNOFSTEP_H
 
 #include "G4PSNofStep.hh"
 ///////////////////////////////////////////////////////////////////////////////

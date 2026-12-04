@@ -46,7 +46,7 @@
 
 /vis/modeling/trajectories/drawByParticleID-0/set e- red
 /vis/modeling/trajectories/drawByParticleID-0/set proton green
-/vis/modeling/trajectories/drawByParticleID-0/set alpha green 
+/vis/modeling/trajectories/drawByParticleID-0/set alpha green
 /vis/modeling/trajectories/drawByParticleID-0/set H green
 
 /vis/modeling/trajectories/drawByParticleID-0/set OH magenta
@@ -141,4 +141,3 @@
 /vis/scene/add/scale
 /vis/viewer/set/targetPoint 20 10 0 nm
 /vis/viewer/set/background white
-

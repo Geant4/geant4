@@ -108,7 +108,7 @@ void G4DNAQuinnPlasmonExcitationModel::Initialise(const G4ParticleDefinition* pa
     if (nelm == 1)  // Protection: only for single element
     {
       G4int z = G4lrint((*theElementVector)[0]->GetZ());
-      if (z <= 100)
+      if (z < 100)
       {
         nValenceElectron[z] = GetNValenceElectron(z);
       }

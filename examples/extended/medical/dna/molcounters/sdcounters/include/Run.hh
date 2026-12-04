@@ -39,8 +39,8 @@
 // Author: Christian Velten (2025)
 //
 
-#ifndef Run_hh
-#define Run_hh 1
+#ifndef RUN_HH
+#define RUN_HH
 
 #include "G4Run.hh"
 

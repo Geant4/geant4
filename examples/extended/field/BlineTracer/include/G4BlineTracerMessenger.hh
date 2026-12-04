@@ -39,8 +39,8 @@
 // Author: Laurent Desorgher (desorgher@phim.unibe.ch)
 //         Created - 2003-10-06
 // --------------------------------------------------------------------
-#ifndef G4BlineTracerMessenger_h
-#define G4BlineTracerMessenger_h 1
+#ifndef G4BLINETRACERMESSENGER_H
+#define G4BLINETRACERMESSENGER_H
 
 #include "G4Types.hh"
 #include "G4UImessenger.hh"

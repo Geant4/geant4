@@ -64,20 +64,18 @@ RunAction::RunAction(EventAction* eventAction) : fEventAction(eventAction)
                             50, -1500., 1500, 50, -300., 300.);
 
   // Creating ntuple
-  if (fEventAction) {
-    analysisManager->CreateNtuple("B5", "Hits");
-    analysisManager->CreateNtupleIColumn("Dc1Hits");  // column Id = 0
-    analysisManager->CreateNtupleIColumn("Dc2Hits");  // column Id = 1
-    analysisManager->CreateNtupleDColumn("ECEnergy");  // column Id = 2
-    analysisManager->CreateNtupleDColumn("HCEnergy");  // column Id = 3
-    analysisManager->CreateNtupleDColumn("Time1");  // column Id = 4
-    analysisManager->CreateNtupleDColumn("Time2");  // column Id = 5
-    analysisManager  // column Id = 6
-      ->CreateNtupleDColumn("ECEnergyVector", fEventAction->GetEmCalEdep());
-    analysisManager  // column Id = 7
-      ->CreateNtupleDColumn("HCEnergyVector", fEventAction->GetHadCalEdep());
-    analysisManager->FinishNtuple();
-  }
+  analysisManager->CreateNtuple("B5", "Hits");
+  analysisManager->CreateNtupleIColumn("Dc1Hits");  // column Id = 0
+  analysisManager->CreateNtupleIColumn("Dc2Hits");  // column Id = 1
+  analysisManager->CreateNtupleDColumn("ECEnergy");  // column Id = 2
+  analysisManager->CreateNtupleDColumn("HCEnergy");  // column Id = 3
+  analysisManager->CreateNtupleDColumn("Time1");  // column Id = 4
+  analysisManager->CreateNtupleDColumn("Time2");  // column Id = 5
+  auto& emCalEdep = fEventAction ? fEventAction->GetEmCalEdep() : fEmCalEdep;
+  auto& hadCalEdep = fEventAction ? fEventAction->GetHadCalEdep() : fHadCalEdep;
+  analysisManager->CreateNtupleDColumn("ECEnergyVector", emCalEdep);  // column Id = 6
+  analysisManager->CreateNtupleDColumn("HCEnergyVector", hadCalEdep);  // column Id = 7
+  analysisManager->FinishNtuple();
 
   // Set ntuple output file
   analysisManager->SetNtupleFileName(0, "B5ntuple");

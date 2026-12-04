@@ -302,9 +302,12 @@ void G4DNAIonElasticModel::SampleSecondaries(std::vector<G4DynamicParticle*>* /*
 
     // HT:convert to laboratory system
 
-    G4double theta =
-      std::atan(std::sin(thetaCM * CLHEP::pi / 180)
-                / (fParticle_Mass / water_mass + std::cos(thetaCM * CLHEP::pi / 180)));
+    // Claude fix
+    // atan2: the laboratory angle is above 90 degrees when the
+    // denominator is negative
+
+    G4double theta = std::atan2(std::sin(thetaCM * CLHEP::pi / 180),
+                                fParticle_Mass / water_mass + std::cos(thetaCM * CLHEP::pi / 180));
 
     G4double cosTheta = std::cos(theta);
 
@@ -313,7 +316,8 @@ void G4DNAIonElasticModel::SampleSecondaries(std::vector<G4DynamicParticle*>* /*
     G4double phi = 2. * CLHEP::pi * G4UniformRand();
 
     G4ThreeVector zVers = aDynamicParticle->GetMomentumDirection();
-    G4ThreeVector xVers = zVers.orthogonal();
+    // Claude fix : addition of .unit()
+    G4ThreeVector xVers = zVers.orthogonal().unit();
     G4ThreeVector yVers = zVers.cross(xVers);
 
     G4double xDir = std::sqrt(1. - cosTheta * cosTheta);

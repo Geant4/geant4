@@ -19,7 +19,7 @@
 #
 /IAEAphspReader/verbose   2
 /IAEAphspReader/numberOfParallelRuns 4   # tot_parallel >= 1
-/IAEAphspReader/parallelRun          2   # 1 <= value <= tot_parallel 
+/IAEAphspReader/parallelRun          2   # 1 <= value <= tot_parallel
 #
 #/run/printProgress  10
 /run/beamOn     50

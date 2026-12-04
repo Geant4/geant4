@@ -1,16 +1,16 @@
 #!/usr/bin/env python
 # coding: utf-8
 
-# To run, change the links and definitions in this script and 
-# type in the terminal containing the file 
+# To run, change the links and definitions in this script and
+# type in the terminal containing the file
 # $python3 molecularDNAsurvival.py
 
-# Authors: 
+# Authors:
 # K. Chatzipapas (*), D. Sakata, H. N. Tran, M. Dordevic, S. Incerti et al.
 # (*) contact: k.chatzipapas@yahoo.com
 
-# Authors' note : This is a very early version of this calculation technique. 
-#                 Needs to optimized for each different application. An updated 
+# Authors' note : This is a very early version of this calculation technique.
+#                 Needs to optimized for each different application. An updated
 #                 version will be released in the future.
 
 
@@ -31,7 +31,7 @@ dt = 0.001 # Intergration time step (dimensionless)
 numpoints = int( (t1 - t0) / dt )
 
 # Survival model Parameters
-# THESE PARAMETERS HAVE TO BE DEFINED FOR PROPER RESULTS/ EXPERIMENTAL PARAMETERS, 
+# THESE PARAMETERS HAVE TO BE DEFINED FOR PROPER RESULTS/ EXPERIMENTAL PARAMETERS,
 # AS DESCRIBED IN (Stewart RD. Radiat Res. 2001 https://pubmed.ncbi.nlm.nih.gov/11554848/ )
 maxDose = 9
 DR1     = 720      #Gy/h SF-dose
@@ -40,12 +40,12 @@ bp      = 1        #Gbp
 #DR3   = 12000.    #Gy/h FAR
 
 # usual value of gamma 0.25 (changes the end value of the curve)
-gamma = 0.19  #other published values: 0.189328    
+gamma = 0.19  #other published values: 0.189328
 # Lamb1 the end of the curve Lamb2 is connected with Eta
 Lamb1 = 0.10  #other published values: 0.0125959   # 0.671  h-1    or 2.77 h-1 (15 min repair half-time)
 Lamb2 = 1     #other published values: 33062.9     # 0.0439 h-1 (15.8-h repair half-time)    or 0.0616 h-1 (11.3 h repair half-time)
-# 
-Beta1 = 0     #other published values: 0.0193207   # 0.00152 
+#
+Beta1 = 0     #other published values: 0.0193207   # 0.00152
 Beta2 = 0
 # Defines the curvature as well as the end value of the curve
 Eta   = 0.00005  #other published values: #7.50595e-06 # 1.18e-04 h-1  or 0.00042 h-1
@@ -63,18 +63,18 @@ import threading
 # Definition of the survival model
 def SF_system( T_, DR_, Y_, Sig1_, Sig2_, gamma_, Lamb1_, Lamb2_, Beta1_, Beta2_, Eta_ ):
 
-    global T 
-    global DR 
-    global Y  
-    global Sig1  
-    global Sig2  
-    global gamma 
-    global Lamb1 
+    global T
+    global DR
+    global Y
+    global Sig1
+    global Sig2
+    global gamma
+    global Lamb1
     global Lamb2
-    global Beta1 
+    global Beta1
     global Beta2
-    global Eta  
-    
+    global Eta
+
     T  = T_
     DR = DR_
     Y  = Y_
@@ -127,10 +127,10 @@ gTree = f.Get("tuples/classification")
 for e in gTree:
     repDSB += e.DSB
     irrDSB += e.DSBp + 2*e.DSBpp
-    
+
 ffTree = f.Get("tuples/chromosome_hits")
 for ev in ffTree:
-    acc_edep += (ev.e_chromosome_kev + ev.e_dna_kev) *1e3  # eV    
+    acc_edep += (ev.e_chromosome_kev + ev.e_dna_kev) *1e3  # eV
 
 
 # Calculate the total number of DSBs
@@ -179,20 +179,20 @@ filename =  "txt/molecularDNAsurvival_"+cell+".dat"
 outputfile1 = open(filename,"w")
 outputfile1.write("Dose \t Survival Fraction\n")
 
-for j in range(maxDose+1): 
+for j in range(maxDose+1):
     #j=1
     sol = []
     time = []
-    dose = j 
+    dose = j
     expEndTime = dose/DR1 #h
-    
+
     #////double StopTime  = (expEndTime+ n/min(Lamb1,Lamb2));
-        
+
     arguments = SF_system( expEndTime, DR1,bp,Sig1,Sig2,gamma,Lamb1,Lamb2,Beta1,Beta2,Eta )
     p = [ T, DR, Y, Sig1, Sig2, gamma, Lamb1, Lamb2, Beta1, Beta2, Eta ]
 
     Stepper = "dopri5"  # dopri5,vode,dop853
-    
+
     if (j==0):
         solver = ode(SF_function).set_integrator(Stepper, nsteps=1)
         print("#*#*#*#*#*# Ignore this warning #*#*#*#*#*#")
@@ -200,12 +200,12 @@ for j in range(maxDose+1):
         solver = ode(SF_function).set_integrator(Stepper, nsteps=numpoints)
     solver.set_initial_value( x, t0 ).set_f_params(p)
     #print(solver.t,solver.y)
-        
+
     # Repeatedly call the `integrate` method to advance the
     # solution to time t+dt, and save the solution in solver.
-    while solver.t < t1: # and solver.successful():   
-        solver.integrate(solver.t+dt) 
-        
+    while solver.t < t1: # and solver.successful():
+        solver.integrate(solver.t+dt)
+
     sum[j] = solver.y[2]
     print("Survival probability of cell ("+cell+") after",j,"Gy is", np.exp(-sum[j]) )
     outputfile1.write(str(dose) +"\t"+ str(np.exp(-(solver.y[2]))) +"\n")
@@ -223,4 +223,3 @@ plt.plot(c,np.exp(-sum[:]))
 plt.show()
 
 print("\nThank you for using molecularDNAsurvival.!\n")
-

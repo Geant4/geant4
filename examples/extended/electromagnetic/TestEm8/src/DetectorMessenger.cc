@@ -132,28 +132,36 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fGasMaterCmd) {
+  if (command == fGasMaterCmd)
+  {
     fDetector->SetGasMaterial(newValue);
   }
-  else if (command == fWindowMaterCmd) {
+  else if (command == fWindowMaterCmd)
+  {
     fDetector->SetContainerMaterial(newValue);
   }
-  else if (command == fWorldMaterCmd) {
+  else if (command == fWorldMaterCmd)
+  {
     fDetector->SetWorldMaterial(newValue);
   }
-  else if (command == fGasThickCmd) {
+  else if (command == fGasThickCmd)
+  {
     fDetector->SetGasThickness(fGasThickCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fGasRadCmd) {
+  else if (command == fGasRadCmd)
+  {
     fDetector->SetGasRadius(fGasRadCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fWinThickCmd) {
+  else if (command == fWinThickCmd)
+  {
     fDetector->SetContainerThickness(fWinThickCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fStepMaxCmd) {
+  else if (command == fStepMaxCmd)
+  {
     fDetector->SetMaxChargedStep(fStepMaxCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fIonCmd) {
+  else if (command == fIonCmd)
+  {
     fDetector->SetPairEnergy(fIonCmd->GetNewDoubleValue(newValue));
   }
 }

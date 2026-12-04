@@ -101,7 +101,7 @@ List of fixes included in this public patch since the public release 9.6.p01:
         G4FastSimulationManagerProcess.
     + Scoring:
       o Set verbosity to false in G4ParallelWorldProcess for navigation
-        in parallel and mass world, reducing warning messages. 
+        in parallel and mass world, reducing warning messages.
     + Transportation:
       o G4CoupledTransportation: corrected condition for warning message
         in AlongStepDoIt().
@@ -201,7 +201,7 @@ List of fixes included in this public patch since the public release 9.6.p01:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 9.6.
   o  Technical notes distributed for release 9.6 are also applicable and

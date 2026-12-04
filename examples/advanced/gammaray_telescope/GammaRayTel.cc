@@ -36,67 +36,71 @@
 //                     construction of some Action's
 // ************************************************************
 
-#include "G4Types.hh"
-#include "G4RunManagerFactory.hh"
-#include "G4UImanager.hh"
-#include "G4VisExecutive.hh"
-#include "G4UIExecutive.hh"
-
 #include "GammaRayTelActionInitializer.hh"
 #include "GammaRayTelAnalysis.hh"
 #include "GammaRayTelDetectorConstruction.hh"
 #include "GammaRayTelPhysicsList.hh"
 
+#include "G4RunManagerFactory.hh"
+#include "G4Types.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4VisExecutive.hh"
+
 // #include "QGSP_BIC.hh"
 #include "FTFP_BERT.hh"
 
 // This is the main function
-auto main(int argc, char **argv) -> int {
-    // Construct the default run manager
-    auto *runManager = G4RunManagerFactory::CreateRunManager();
-    constexpr auto NUMBER_OF_THREADS{4};
-    runManager->SetNumberOfThreads(NUMBER_OF_THREADS);
+auto main(int argc, char** argv) -> int
+{
+  // Construct the default run manager
+  auto* runManager = G4RunManagerFactory::CreateRunManager();
+  constexpr auto NUMBER_OF_THREADS{4};
+  runManager->SetNumberOfThreads(NUMBER_OF_THREADS);
 
-    // Set mandatory user initialization classes
-    auto *detector = new GammaRayTelDetectorConstruction;
-    runManager->SetUserInitialization(detector);
-    runManager->SetUserInitialization(new GammaRayTelPhysicsList);
-    // runManager->SetUserInitialization(new QGSP_BIC);
-    // runManager->SetUserInitialization(new FTFP_BERT);
+  // Set mandatory user initialization classes
+  auto* detector = new GammaRayTelDetectorConstruction;
+  runManager->SetUserInitialization(detector);
+  runManager->SetUserInitialization(new GammaRayTelPhysicsList);
+  // runManager->SetUserInitialization(new QGSP_BIC);
+  // runManager->SetUserInitialization(new FTFP_BERT);
 
-    // Initialize actions
-    runManager->SetUserInitialization(new GammaRayTelActionInitializer());
+  // Initialize actions
+  runManager->SetUserInitialization(new GammaRayTelActionInitializer());
 
-    // Creation of the analysis manager
-    auto *analysis = GammaRayTelAnalysis::getInstance();
+  // Creation of the analysis manager
+  auto* analysis = GammaRayTelAnalysis::getInstance();
 
-    // Set visualization and user interface
-    // Visualization manager
-    G4VisManager *visManager = new G4VisExecutive;
-    visManager->Initialize();
+  // Set visualization and user interface
+  // Visualization manager
+  G4VisManager* visManager = new G4VisExecutive;
+  visManager->Initialize();
 
-    // Initialize G4 kernel
-    //  runManager->Initialize();
+  // Initialize G4 kernel
+  //  runManager->Initialize();
 
-    // Get the pointer to the UI manager
-    auto *uiManager = G4UImanager::GetUIpointer();
+  // Get the pointer to the UI manager
+  auto* uiManager = G4UImanager::GetUIpointer();
 
-    if (argc == 1) { // Define UI session for interactive mode.
-        auto *ui = new G4UIExecutive(argc, argv);
-        G4cout << " UI session starts ..." << G4endl;
-        uiManager->ApplyCommand("/control/execute prerunGammaRayTel.mac");
-        ui->SessionStart();
-        delete ui;
-    } else { // batch mode
-        G4String command = "/control/execute ";
-        G4String fileName = argv[1];
-        uiManager->ApplyCommand(command + fileName);
-    }
+  if (argc == 1)
+  {  // Define UI session for interactive mode.
+    auto* ui = new G4UIExecutive(argc, argv);
+    G4cout << " UI session starts ..." << G4endl;
+    uiManager->ApplyCommand("/control/execute prerunGammaRayTel.mac");
+    ui->SessionStart();
+    delete ui;
+  }
+  else
+  {  // batch mode
+    G4String command = "/control/execute ";
+    G4String fileName = argv[1];
+    uiManager->ApplyCommand(command + fileName);
+  }
 
-    // Job termination
-    delete visManager;
-    delete analysis;
-    delete runManager;
+  // Job termination
+  delete visManager;
+  delete analysis;
+  delete runManager;
 
-    return 0;
+  return 0;
 }

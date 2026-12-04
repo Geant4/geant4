@@ -6,6 +6,14 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-11 Dmitri Konstantinov (dnaphysics-V11-04-02)
+- SteppingAction, TrackingAction: look up the G4DNAGenericIonsManager ions
+  once (static pointers) instead of calling GetIon(name), a search of a map by
+  name, at every step and track. No change of results.
+
+## 2026-11-03 Sebastien Incerti (dnaphysics-V11-04-01)
+- Fix of default Physics constructor (option4)
+
 ## 2026-04-16 Sebastien Incerti (dnaphysics-V11-04-00)
 - Removed Physics constructors
 

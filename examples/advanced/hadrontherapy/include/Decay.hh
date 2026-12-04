@@ -31,8 +31,8 @@
 // ==============================
 //  Decay process for:
 //      all considered, unstable particles
-//     
-// 
+//
+//
 // ==============================
 // COMMENTS:
 // ==============================
@@ -40,19 +40,18 @@
 //
 
 #ifndef DECAY_H
-#define DECAY_H 1
+#define DECAY_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"
 
-class Decay : public G4VPhysicsConstructor 
+class Decay : public G4VPhysicsConstructor
 {
- public: 
-  Decay(const G4String& name = "UnstableParticles-Decay");
-  virtual ~Decay();
-  
-  virtual void ConstructParticle() {};
-  virtual void ConstructProcess();  
+  public:
+    Decay(const G4String& name = "UnstableParticles-Decay");
+    virtual ~Decay();
+
+    virtual void ConstructParticle() {};
+    virtual void ConstructProcess();
 };
 #endif
-

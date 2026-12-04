@@ -65,4 +65,3 @@ install(TARGETS ch5 DESTINATION bin)
 # Create directiories in the binary path
 
 file(MAKE_DIRECTORY ${PROJECT_BINARY_DIR}/output)
-

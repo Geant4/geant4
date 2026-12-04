@@ -26,8 +26,8 @@
 /// \file ExN04MuonHit.hh
 /// \brief Definition of the ExN04MuonHit class
 
-#ifndef ExN04MuonHit_h
-#define ExN04MuonHit_h 1
+#ifndef EXN04MUONHIT_H
+#define EXN04MUONHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"

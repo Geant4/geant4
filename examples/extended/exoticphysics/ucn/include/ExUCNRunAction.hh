@@ -26,8 +26,8 @@
 /// \file ExUCNRunAction.hh
 /// \brief Definition of the ExUCNRunAction class
 
-#ifndef ExUCNRunAction_h
-#define ExUCNRunAction_h 1
+#ifndef EXUCNRUNACTION_H
+#define EXUCNRUNACTION_H
 
 #include "G4Run.hh"
 #include "G4UserRunAction.hh"

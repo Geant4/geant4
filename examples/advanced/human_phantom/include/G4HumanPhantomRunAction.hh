@@ -28,34 +28,31 @@
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
 
-#ifndef G4HumanPhantomRunAction_h
-#define G4HumanPhantomRunAction_h 1
+#ifndef G4HUMANPHANTOMRUNACTION_H
+#define G4HUMANPHANTOMRUNACTION_H
 
+#include "G4HumanPhantomAnalysisManager.hh"
 #include "G4UserRunAction.hh"
 #include "globals.hh"
-#include "G4HumanPhantomAnalysisManager.hh"
+
 #include <map>
 
 class G4HumanPhantomRunAction : public G4UserRunAction
 {
   public:
     explicit G4HumanPhantomRunAction(G4HumanPhantomAnalysisManager* analysis);
-   ~G4HumanPhantomRunAction();
+    ~G4HumanPhantomRunAction();
 
   public:
     void BeginOfRunAction(const G4Run*);
     void EndOfRunAction(const G4Run*);
     void Fill(G4String bodypartName, G4double energyDeposit);
-private:
+
+  private:
     void totalRunEnergyDeposit();
-    std::map<std::string,G4double> fEnergyTotal;
+    std::map<std::string, G4double> fEnergyTotal;
     G4String fBodypartName;
 
     G4HumanPhantomAnalysisManager* fAnalysisMan;
 };
 #endif
-
-
-
-
-

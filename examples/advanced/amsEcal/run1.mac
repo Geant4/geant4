@@ -1,5 +1,5 @@
 #
-# Macro file for "amsEcal.cc" 
+# Macro file for "amsEcal.cc"
 # (can be run in batch, without graphic)
 #
 /control/verbose 2

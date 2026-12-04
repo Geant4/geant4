@@ -23,7 +23,8 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file IonLet.cc
+//
+/// \file radiobiology/src/IonLet.cc
 /// \brief Implementation of the RadioBio::IonLet class
 
 #include "IonLet.hh"
@@ -79,7 +80,7 @@ void IonLet::Merge(const IonLet* rhs)
 
 void IonLet::Calculate()
 {
-  for (unsigned int v = 0; v < fLETD.size(); v++) {
+  for (std::size_t v = 0; v < fLETD.size(); v++) {
     if (fLETDD[v] > 0.) fLETD[v] = fLETDN[v] / fLETDD[v];
     if (fLETTD[v] > 0.) fLETT[v] = fLETTN[v] / fLETTD[v];
   }

@@ -95,11 +95,11 @@ if(lwtnn_FOUND)
 endif()
 
 if(OnnxRuntime_FOUND)
-   target_include_directories(examplePar04 PUBLIC ${OnnxRuntime_INCLUDE_DIR})
+   target_include_directories(examplePar04 SYSTEM PRIVATE ${OnnxRuntime_INCLUDE_DIR})
    target_link_libraries(examplePar04 ${OnnxRuntime_LIBRARY})
     # Cuda_FOUND
     if(CUDAToolkit_FOUND)
-      target_link_libraries(examplePar04 CUDA::cudart)     
+      target_link_libraries(examplePar04 CUDA::cudart)
     endif()
    # Depend on data for runtime
    add_dependencies(examplePar04 examplePar04onnxVAEdata)
@@ -208,4 +208,3 @@ add_custom_target(Par04 DEPENDS examplePar04)
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS examplePar04 DESTINATION bin)
-

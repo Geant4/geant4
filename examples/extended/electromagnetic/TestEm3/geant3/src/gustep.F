@@ -1,8 +1,8 @@
 
-      SUBROUTINE GUSTEP                                                         
-*                                                                               
-*     User routine called at the end of each tracking step           
-*                                                               
+      SUBROUTINE GUSTEP
+*
+*     User routine called at the end of each tracking step
+*
 #include "geant321/gcflag.inc"
 #include "geant321/gckine.inc"
 #include "geant321/gcking.inc"
@@ -17,7 +17,7 @@
       data aMeV /1.e-3/
 *
 * *** Debug event and store tracks for drawing
-      IF (IDEBUG.NE.0)   CALL GPCXYZ      
+      IF (IDEBUG.NE.0)   CALL GPCXYZ
       IF ((ISWIT(1).EQ.1).AND.(CHARGE.NE.0.)) CALL GSXYZ
       IF  (ISWIT(1).EQ.2)                     CALL GSXYZ
 *
@@ -31,7 +31,7 @@
 *       longitudinal profile of Edep
         layer = number(nlevel-1)
 	ih = MaxAbs + numed
-	if (histo(ih)) call hfill (ih,0.+layer,0.,destep/(aMeV*nevent)) 	
+	if (histo(ih)) call hfill (ih,0.+layer,0.,destep/(aMeV*nevent))
       ENDIF
 *
 * *** Energy flow : leaving an absorber ?
@@ -39,14 +39,14 @@
         Idnow = NbAbsor*(layer-1) + numed
         Eflow = gekin
         if (ipart.eq.2) Eflow = gekin + 2*emass
-*		      
+*
         if (max(abs(vect(2)),abs(vect(3))).ge.(0.5*calorYZ)) then
 	  EleakLat(Idnow)   = EleakLat(Idnow)   + Eflow
         elseif (vect(4).ge.0.) then
 	  EnerFlow(Idnow+1) = EnerFlow(Idnow+1) + Eflow
         else
-	  EnerFlow(Idnow)   = EnerFlow(Idnow)   - Eflow	  
+	  EnerFlow(Idnow)   = EnerFlow(Idnow)   - Eflow
         endif
-      ENDIF	     
+      ENDIF
 *
       END

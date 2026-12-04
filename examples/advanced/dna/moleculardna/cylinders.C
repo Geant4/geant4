@@ -4,6 +4,12 @@
   gROOT->SetStyle("Plain");
   gStyle->SetOptStat(00000);
 
+  // Standard error of the mean of a sample of size n:
+  //   s2 = sum of squared values, s = sum of values.
+  // Overloads preserve the exact integer vs. floating division used by the caller.
+  Double_t SEM(Int_t s2, Int_t s, Long64_t n);
+  Double_t SEM(Float_t s2, Int_t s, Long64_t n);
+
   auto c1 = new TCanvas("c1", "Damages", 120, 60, 1000, 1000);
   c1->SetBorderSize(0);
   c1->SetFillColor(0);
@@ -52,10 +58,6 @@
   total_DSBp2 = 0;
   total_DSBpp2 = 0;
 
-  Double_t EnergyDeposited_eV = 0;
-  //Double_t acc_edep = 0;
-  //Double_t acc_edep2 = 0;
-
   Double_t Energy;
   Char_t Primary;
 
@@ -100,17 +102,6 @@
     total_DSBh2 += DSBh *DSBh;
   }
 
-  /*
-  tree = (TTree *) f->Get("tuples/damage");
-  tree->SetBranchAddress("EnergyDeposited_eV",&EnergyDeposited_eV);
-  nentries = tree->GetEntries();
-  for(int i = 0;i<nentries;i++){
-    tree->GetEntry(i);
-    acc_edep += EnergyDeposited_eV;
-    acc_edep2 += EnergyDeposited_eV *EnergyDeposited_eV;
-  }
-  */
-
   tree = (TTree *) f->Get("tuples/classification");
   tree->SetBranchAddress("SSB",&SSB);
   tree->SetBranchAddress("SSBp",&SSBp);
@@ -138,7 +129,7 @@
     total_DSBpp2 += DSBpp *DSBpp;
   }
 
-  // Mean values 
+  // Mean values
 
   mean_SSBd = (Float_t) total_SSBd / nentriesS;
   mean_SSBi = (Float_t) total_SSBi / nentriesS;
@@ -151,17 +142,16 @@
 
   // SEM values
 
-  Double_t SD_SSBd = sqrt(abs(((total_SSBd2 / nentriesS) - pow(total_SSBd / nentriesS,2)))/(nentriesS -1));
-  Double_t SD_SSBi = sqrt(abs(((total_SSBi2 / nentriesS) - pow(total_SSBi / nentriesS,2)))/(nentriesS -1));
-  Double_t SD_SSBm = sqrt(abs(((total_SSBm2 / nentriesS) - pow(total_SSBm / nentriesS,2)))/(nentriesS -1));
-
-  Double_t SD_DSBd = sqrt(abs(((total_DSBd2 / nentriesS) - pow(total_DSBd / nentriesS,2)))/(nentriesS -1));
-  Double_t SD_DSBi = sqrt(abs(((total_DSBi2 / nentriesS) - pow(total_DSBi / nentriesS,2)))/(nentriesS -1));
-  Double_t SD_DSBm = sqrt(abs(((total_DSBm2 / nentriesS) - pow(total_DSBm / nentriesS,2)))/(nentriesS -1));
-  Double_t SD_DSBh = sqrt(abs(((total_DSBh2 / nentriesS) - pow(total_DSBh / nentriesS,2)))/(nentriesS -1));
+  Double_t SD_SSBd = SEM(total_SSBd2, total_SSBd, nentriesS);
+  Double_t SD_SSBi = SEM(total_SSBi2, total_SSBi, nentriesS);
+  Double_t SD_SSBm = SEM(total_SSBm2, total_SSBm, nentriesS);
+  Double_t SD_DSBd = SEM(total_DSBd2, total_DSBd, nentriesS);
+  Double_t SD_DSBi = SEM(total_DSBi2, total_DSBi, nentriesS);
+  Double_t SD_DSBm = SEM(total_DSBm2, total_DSBm, nentriesS);
+  Double_t SD_DSBh = SEM(total_DSBh2, total_DSBh, nentriesS);
 
   // Mean values
-  
+
   mean_SSB = (Float_t) total_SSB / nentriesC;
   mean_SSBp = (Float_t) total_SSBp / nentriesC;
   mean_twoSSB = (Float_t) total_twoSSB / nentriesC;
@@ -171,22 +161,18 @@
   mean_DSBpp = (Float_t) total_DSBpp / nentriesC;
 
   // SEM values
-  
-  Double_t SD_SSB = sqrt(abs(((total_SSB2 / nentriesC) - pow(total_SSB / nentriesC,2))/(nentriesC -1)));
-  Double_t SD_SSBp = sqrt(abs(((total_SSBp2 / nentriesC) - pow(total_SSBp / nentriesC,2))
-                            /(nentriesC -1)));
-  Double_t SD_twoSSB = sqrt(abs(((total_twoSSB2 / nentriesC) - pow(total_twoSSB /
-                                                              nentriesC,2))
-                            /(nentriesC -1)));
 
-  Double_t SD_DSB = sqrt(abs(((total_DSB2 / nentriesC) - pow(total_DSB / nentriesC,2))/(nentriesC -1)));
-  Double_t SD_DSBp = sqrt(abs(((total_DSBp2 / nentriesC) - pow(total_DSBp / nentriesC,2))
-                           /(nentriesC -1)));
+  Double_t SD_SSB = SEM(total_SSB2, total_SSB, nentriesC);
+  Double_t SD_SSBp = SEM(total_SSBp2, total_SSBp, nentriesC);
+  Double_t SD_twoSSB = SEM(total_twoSSB2, total_twoSSB, nentriesC);
+
+  Double_t SD_DSB = SEM(total_DSB2, total_DSB, nentriesC);
+  Double_t SD_DSBp = SEM(total_DSBp2, total_DSBp, nentriesC);
   Double_t SD_DSBpp = sqrt(abs(((total_DSBpp2 / nentriesC) - pow(total_DSBpp / nentriesC,2))
                            /(nentriesC -1)));
 
   //
-  
+
   cout<<"Particle : "<<Primary<<'\t'
        <<"Energy [/MeV] : "<<Energy<<'\t'
        <<"number : "<<number<<'\n'
@@ -246,4 +232,11 @@
 
   c1->cd(2);
   gr2->Draw("ba");
+}
+
+Double_t SEM(Int_t s2, Int_t s, Long64_t n) {
+  return sqrt(abs(((s2 / n) - pow((Double_t) s / n, 2))) / (n - 1));
+}
+Double_t SEM(Float_t s2, Int_t s, Long64_t n) {
+  return sqrt(abs(((s2 / n) - pow((Double_t) s / n, 2))) / (n - 1));
 }

@@ -26,8 +26,8 @@
 /// \file TimeStepAction.hh
 /// \brief Definition of the TimeStepAction class
 
-#ifndef TimeStepAction_h
-#define TimeStepAction_h 1
+#ifndef TIMESTEPACTION_H
+#define TIMESTEPACTION_H
 
 #include "G4DNAMesh.hh"
 #include "G4UserTimeStepAction.hh"

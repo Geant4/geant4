@@ -41,8 +41,8 @@
 //
 //----------------------------------------------------------------------------
 //
-#ifndef CRMCNeutronBuilder_h
-#define CRMCNeutronBuilder_h 1
+#ifndef CRMCNEUTRONBUILDER_H
+#define CRMCNEUTRONBUILDER_H
 
 #include "G4SystemOfUnits.hh"
 #include "G4VNeutronBuilder.hh"
@@ -64,6 +64,7 @@ class CRMCNeutronBuilder : public G4VNeutronBuilder
     inline void SetMinEnergy(G4double aM) final override { fMin = aM; }
     inline void SetMaxEnergy(G4double aM) final override { fMax = aM; }
     using G4VNeutronBuilder::Build;  // Prevent compiler warning
+
   private:
     G4double fMin;
     G4double fMax;

@@ -24,8 +24,8 @@
 // ********************************************************************
 //
 // Code developed by:
-// S. Guatelli, D. Cutajar, J. Poder, 
-//Centre For Medical Radiation Physics, University of Wollongong
+// S. Guatelli, D. Cutajar, J. Poder,
+// Centre For Medical Radiation Physics, University of Wollongong
 //
 //    *******************************
 //    *                             *
@@ -34,35 +34,37 @@
 //    *******************************
 //
 //
-#include "BrachyDetectorMessenger.hh"
-#include "BrachyDetectorConstructionFlexi.hh"
 #include "BrachyFactoryFlexi.hh"
-#include "G4ParticleTable.hh"
-#include "Randomize.hh"  
+
+#include "BrachyDetectorConstructionFlexi.hh"
+#include "BrachyDetectorMessenger.hh"
+
 #include "G4Event.hh"
-#include "G4ParticleGun.hh"
 #include "G4IonTable.hh"
+#include "G4ParticleGun.hh"
+#include "G4ParticleTable.hh"
+#include "G4RunManager.hh"
 #include "G4UImanager.hh"
-#include "G4RunManager.hh" 
+#include "Randomize.hh"
 #include "globals.hh"
 
-BrachyFactoryFlexi:: BrachyFactoryFlexi()
+BrachyFactoryFlexi::BrachyFactoryFlexi()
 {
-  fFlexiSource = new  BrachyDetectorConstructionFlexi(); 
+  fFlexiSource = new BrachyDetectorConstructionFlexi();
 }
 
-BrachyFactoryFlexi:: ~BrachyFactoryFlexi()
+BrachyFactoryFlexi::~BrachyFactoryFlexi()
 {
   delete fFlexiSource;
 }
- 
+
 void BrachyFactoryFlexi::CreateSource(G4VPhysicalVolume* mother)
 {
-  fFlexiSource -> ConstructFlexi(mother);
+  fFlexiSource->ConstructFlexi(mother);
 }
 
-void BrachyFactoryFlexi::CleanSource() 
+void BrachyFactoryFlexi::CleanSource()
 {
-  fFlexiSource -> CleanFlexi();
+  fFlexiSource->CleanFlexi();
   fFlexiSource = nullptr;
 }

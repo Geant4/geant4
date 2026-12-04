@@ -75,7 +75,8 @@ int main(int argc, char** argv)
 {
   // Evaluate arguments
   //
-  if (argc > 9) {
+  if (argc > 9)
+  {
     PrintUsage();
     return 1;
   }
@@ -87,7 +88,8 @@ int main(int argc, char** argv)
 #endif
 
   G4long myseed = 345354;
-  for (G4int i = 1; i < argc; i = i + 2) {
+  for (G4int i = 1; i < argc; i = i + 2)
+  {
     if (G4String(argv[i]) == "-g")
       gdmlfile = argv[i + 1];
     else if (G4String(argv[i]) == "-m")
@@ -97,11 +99,13 @@ int main(int argc, char** argv)
     else if (G4String(argv[i]) == "-r")
       myseed = atoi(argv[i + 1]);
 #ifdef G4MULTITHREADED
-    else if (G4String(argv[i]) == "-t") {
+    else if (G4String(argv[i]) == "-t")
+    {
       nThreads = G4UIcommand::ConvertToInt(argv[i + 1]);
     }
 #endif
-    else {
+    else
+    {
       PrintUsage();
       return 1;
     }
@@ -109,7 +113,8 @@ int main(int argc, char** argv)
 
   // Instantiate G4UIExecutive if interactive mode
   G4UIExecutive* ui = nullptr;
-  if (macro.size() == 0) {
+  if (macro.size() == 0)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -125,7 +130,8 @@ int main(int argc, char** argv)
   // Set mandatory initialization classes
   //
   // Detector construction
-  if (gdmlfile != "") {
+  if (gdmlfile != "")
+  {
 #ifdef GEANT4_USE_GDML
     runManager->SetUserInitialization(new OpNoviceGDMLDetectorConstruction(gdmlfile));
 #else
@@ -134,7 +140,8 @@ int main(int argc, char** argv)
     return 1;
 #endif
   }
-  else {
+  else
+  {
     runManager->SetUserInitialization(new OpNoviceDetectorConstruction());
   }
   // Physics list
@@ -151,7 +158,8 @@ int main(int argc, char** argv)
 
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (macro.size()) {
+  if (macro.size())
+  {
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + macro);
   }

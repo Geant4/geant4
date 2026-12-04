@@ -24,21 +24,17 @@
 // ********************************************************************
 //
 
-
 #include "SteppingAction.hh"
 
-#include "G4RunManager.hh"
-
 #include "IAEAphspRun.hh"
-#include "G4IAEAphspWriterStack.hh"
 
+#include "G4IAEAphspWriterStack.hh"
+#include "G4RunManager.hh"
 
 void SteppingAction::UserSteppingAction(const G4Step* aStep)
 {
   const IAEAphspRun* aRun =
-    static_cast<const IAEAphspRun*>( G4RunManager::GetRunManager()
-				     ->GetCurrentRun() );
+    static_cast<const IAEAphspRun*>(G4RunManager::GetRunManager()->GetCurrentRun());
   auto phspWriterStack = aRun->GetIAEAphspWriterStack();
-  if (phspWriterStack)
-    phspWriterStack->StoreParticleIfEligible(aStep);
+  if (phspWriterStack) phspWriterStack->StoreParticleIfEligible(aStep);
 }

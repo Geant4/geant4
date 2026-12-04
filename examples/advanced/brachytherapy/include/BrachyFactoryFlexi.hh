@@ -31,13 +31,14 @@
 //    *                                *
 //    **********************************
 //
-//Code developed by: S. Guatelli, D. Cutajar, J. Poder, 
-//Centre For Medical Radiation Physics, University of Wollongong
+// Code developed by: S. Guatelli, D. Cutajar, J. Poder,
+// Centre For Medical Radiation Physics, University of Wollongong
 //
-#ifndef BrachyFactoryFlexi_h
-#define BrachyFactoryFlexi_h 1
+#ifndef BRACHYFACTORYFLEXI_H
+#define BRACHYFACTORYFLEXI_H
 
 #include "BrachyFactory.hh"
+
 #include "G4RunManager.hh"
 
 class BrachyFactory;
@@ -50,13 +51,13 @@ class G4Event;
 
 class BrachyFactoryFlexi : public BrachyFactory
 {
-public:
-  explicit BrachyFactoryFlexi();
-  ~BrachyFactoryFlexi();
-  void CreateSource(G4VPhysicalVolume*)override;
-  void CleanSource() override;
+  public:
+    explicit BrachyFactoryFlexi();
+    ~BrachyFactoryFlexi();
+    void CreateSource(G4VPhysicalVolume*) override;
+    void CleanSource() override;
 
-private:
-  BrachyDetectorConstructionFlexi* fFlexiSource; 
+  private:
+    BrachyDetectorConstructionFlexi* fFlexiSource;
 };
 #endif

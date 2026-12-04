@@ -124,7 +124,8 @@ void XSHistoManager::SetElement(const G4String& elementName)
 void XSHistoManager::SetMaterial(const G4String& materialName)
 {
   // Check that material is not set already.
-  if (fMaterial) {
+  if (fMaterial)
+  {
     G4ExceptionDescription msg;
     msg << "Please use UI command /allXS/elementName"
         << " OR UI command /allXS/nonElementaryMaterialName,"
@@ -146,7 +147,8 @@ void XSHistoManager::Book()
   CheckInput();
 
   // Open file.
-  if (!fAnalysisManager->OpenFile(fRootOutputFileName)) {
+  if (!fAnalysisManager->OpenFile(fRootOutputFileName))
+  {
     G4ExceptionDescription msg;
     msg << "Booking profiles: cannot open file " << fRootOutputFileName << G4endl;
     G4Exception("XSHistoManager::Book", "Cannot open file", FatalException, msg);
@@ -215,12 +217,14 @@ void XSHistoManager::EndOfRun()
   G4double logKineticEnergy = logMinKineticEnergy - deltaLogKineticEnergy / 2.;
 
   // Loop on all kinetic energies of interest.
-  for (G4int binIndex = 0; binIndex < fNumBins; ++binIndex) {
+  for (G4int binIndex = 0; binIndex < fNumBins; ++binIndex)
+  {
     logKineticEnergy += deltaLogKineticEnergy;
     const G4double kineticEnergy = std::pow(10., logKineticEnergy) * MeV;
 
     G4double totalXS = 0.;
-    if (fElement) {
+    if (fElement)
+    {
       // ELASTIC (ELEMENTARY MATERIAL)
       const G4double elasticXS =
         store->GetElasticCrossSectionPerAtom(fParticle, kineticEnergy, fElement, fMaterial);
@@ -234,7 +238,8 @@ void XSHistoManager::EndOfRun()
                                inelasticXS / barn);
       totalXS += inelasticXS;
 
-      if (fParticle == G4Neutron::Definition()) {
+      if (fParticle == G4Neutron::Definition())
+      {
         // NEUTRON CAPTURE (ELEMENTARY MATERIAL)
         const G4double captureXS =
           store->GetCaptureCrossSectionPerAtom(fParticle, kineticEnergy, fElement, fMaterial);
@@ -259,7 +264,8 @@ void XSHistoManager::EndOfRun()
       fAnalysisManager->FillH1(fXSProfileIndex[fTotalXSIndex], kineticEnergy, totalXS / barn);
     }
 
-    if (fMaterial) {
+    if (fMaterial)
+    {
       const G4double materialSurfacicDensity =
         (fMaterial ? fMaterial->GetDensity() / (g / cm2) : 1.);
 
@@ -294,14 +300,16 @@ void XSHistoManager::EndOfRun()
 // ***************************************************************************
 void XSHistoManager::CheckInput()
 {
-  if (!fParticle) {
+  if (!fParticle)
+  {
     G4ExceptionDescription msg;
     msg << "Please add a particle to study XS: UI command /allXS/particleName" << G4endl;
     G4Exception("XSHistoManager::CheckInput()", "Print XS: no input particle defined.",
                 FatalException, msg);
   }
 
-  if (!fMaterial) {
+  if (!fMaterial)
+  {
     G4ExceptionDescription msg;
     msg << "Please add a material to study XS:"
         << " UI command /allXS/elementName for an elementary material,"
@@ -317,7 +325,8 @@ void XSHistoManager::CheckInput()
 // ***************************************************************************
 void XSHistoManager::DumpAllG4H1IntoRootFile() const
 {
-  if (!fAnalysisManager->Write()) {
+  if (!fAnalysisManager->Write())
+  {
     G4ExceptionDescription message;
     message << "Could not write ROOT file.";
     G4Exception("XSHistoManager::EndOfRun()", "I/O Error", FatalException, message);
@@ -335,7 +344,8 @@ void XSHistoManager::DumpAllG4H1IntoFlairFile() const
   auto const rootAnalysisManager = dynamic_cast<G4RootAnalysisManager*>(fAnalysisManager);
 
   G4int indexInOutputFile = 1;
-  for (G4int xsIndex = fElasticXSIndex; xsIndex <= fInelasticPerVolumeXSIndex; ++xsIndex) {
+  for (G4int xsIndex = fElasticXSIndex; xsIndex <= fInelasticPerVolumeXSIndex; ++xsIndex)
+  {
     const G4int histoIndex = fXSProfileIndex.at(xsIndex);
     const G4String& histoName = fAnalysisManager->GetH1Name(histoIndex);
     const auto& histo = rootAnalysisManager->GetH1(histoIndex);

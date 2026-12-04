@@ -12,22 +12,22 @@
 // * institutes,nor the agencies providing financial support for this *
 // * work  make  any representation or  warranty, express or implied, *
 // * regarding  this  software system or assume any liability for its *
-// * use.  Please see the license in the file  LICENSE  and URL above *
+// * use.  Please see the license in the file  LICENSE and URL above  *
 // * for the full disclaimer and the limitation of liability.         *
 // *                                                                  *
 // * This  code  implementation is the result of  the  scientific and *
 // * technical work of the GEANT4 collaboration.                      *
 // * By using,  copying,  modifying or  distributing the software (or *
 // * any work based  on the software)  you  agree  to acknowledge its *
-// * use  in  resulting  scientific  publications,  and indicate your *
+// * use  in  resulting  scientific  publications, and indicate your *
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
 /// \file DetectorMessenger.hh
 /// \brief Definition of the RadioBio::DetectorMessenger class
 
-#ifndef RadiobiologyDetectorMessenger_h
-#define RadiobiologyDetectorMessenger_h 1
+#ifndef RADIOBIOLOGYDETECTORMESSENGER_H
+#define RADIOBIOLOGYDETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -41,13 +41,13 @@ class G4UIcmdWith3VectorAndUnit;
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
 class DetectorConstruction;
 
+/// Defines UI commands used to configure the detector geometry.
 class DetectorMessenger : public G4UImessenger
 {
   public:
-    DetectorMessenger(DetectorConstruction*);
+    explicit DetectorMessenger(DetectorConstruction*);
     ~DetectorMessenger() override;
 
     void SetNewValue(G4UIcommand*, G4String) override;
@@ -55,27 +55,24 @@ class DetectorMessenger : public G4UImessenger
   private:
     DetectorConstruction* fDetector = nullptr;
 
-    // Geometry directory
     G4UIdirectory* fGeometryDir = nullptr;
 
-    // To change world material
+    // Voxelized container commands
     G4UIcmdWithAString* fMaterCmd = nullptr;
-
-    // To change world size
     G4UIcmdWithADoubleAndUnit* fSizeCmd = nullptr;
-
-    // To change world size (giving a vector)
     G4UIcmdWith3VectorAndUnit* fSizeVectorCmd = nullptr;
-
-    // To change world X size
     G4UIcmdWithADoubleAndUnit* fSizeXCmd = nullptr;
-
-    // To change world Y size
     G4UIcmdWithADoubleAndUnit* fSizeYCmd = nullptr;
-
-    // To change world Z size
     G4UIcmdWithADoubleAndUnit* fSizeZCmd = nullptr;
+
+    // Air world commands
+    G4UIcmdWithADoubleAndUnit* fWorldSizeCmd = nullptr;
+    G4UIcmdWith3VectorAndUnit* fWorldSizeVectorCmd = nullptr;
+    G4UIcmdWithADoubleAndUnit* fWorldSizeXCmd = nullptr;
+    G4UIcmdWithADoubleAndUnit* fWorldSizeYCmd = nullptr;
+    G4UIcmdWithADoubleAndUnit* fWorldSizeZCmd = nullptr;
 };
+
 }  // namespace RadioBio
 
-#endif  // DetectorMessenger_h
+#endif  // RADIOBIOLOGYDETECTORMESSENGER_H

@@ -60,7 +60,8 @@ int main(int argc, char** argv)
 
   // Detect interactive mode (if no arguments) and define UI session
   G4UIExecutive* ui = 0;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -91,13 +92,15 @@ int main(int argc, char** argv)
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
   // Process macro or start UI session
-  if (!ui) {
+  if (!ui)
+  {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
     UImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     // Interactive mode
     ui->SessionStart();
     delete ui;

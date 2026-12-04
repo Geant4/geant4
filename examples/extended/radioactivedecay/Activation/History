@@ -38,11 +38,11 @@ be used as a substitute for writing good git commit messages!
 ---
 
 # History entries prior to 11.0
-     
+
 13-10-21 mma (activation-V10-07-11)
 - HadronElasticPhysicsHP : use G4GenericMessenger instead of NeutronHPMessenger
 - RadioactiveDecayPhysics : do not change ThresholdOfHalfLife
-    
+
 06-10-21 I. Hrivnacova (activation-V10-07-10)
 - Migration to new G4AnalysisManager.hh header;
   define the default output file type (root).
@@ -54,11 +54,11 @@ be used as a substitute for writing good git commit messages!
 - ElectromagneticPhysics : update EM parameters
 - RadioactiveDecayPhysics : new constructor, include G4Radioactivation process,
                             inactivate atomic deexcitation
-          
+
 27-07-21 mma (activation-V10-07-07)
 - RunAction::CountProcesses() : add a protection if (process == nullptr)
 - RunAction : add a comment for excited states
-    
+
 19-07-21 I. Hrivnacova (activation-V10-07-06)
 - Updated for changes in the analysis category:
   removed deleting of the analysis manager,
@@ -71,7 +71,7 @@ be used as a substitute for writing good git commit messages!
 15-04-21 mma (activation-V10-07-04)
 - Activation.cc: RunManagerFactory
                  G4SteppingVerboseWithUnits
-	         ParticleHP env variables 
+	         ParticleHP env variables
 - ActionInitialization.hh and cc: remove SteppingVerbose class
 
 04-03-21 A. Ribon (activation-V10-07-03)
@@ -84,7 +84,7 @@ be used as a substitute for writing good git commit messages!
 
 05-01-21 mma (activation-V10-07-01)
 - PhysicsList: add GammaNuclearPhysicsLEND
-     
+
 30-12-20 mma (activation-V10-07-00)
 - update ElectromagneticPhysics
 
@@ -95,10 +95,10 @@ be used as a substitute for writing good git commit messages!
 - envHadronic.(c)sh : removed deprecated HP environmental variables
   and replaced them with corresponding C++ calls in the main.
   (These two shell-script files will be removed in G4 11.0.)
-     
+
 21-06-20 mma (activation-V10-06-01)
 - Run.cc, line 188 : correct a protection on maximum number of histos
-     
+
 13-05-20 mma (activation-V10-06-00)
 - GammaNuclearPhysics : add G4LowEGammaNuclearModel
 
@@ -123,7 +123,7 @@ be used as a substitute for writing good git commit messages!
 - Fixed Doxygen warnings
 
 25-10-17 Ivana Hrivnacova (activation-V10-03-03,04)
-- Reverted back the example name; 
+- Reverted back the example name;
   (it's not possible to tag the renamed example)
 - Minor modifications in  readme only
 
@@ -138,7 +138,7 @@ be used as a substitute for writing good git commit messages!
 
 21-04-17 Ivana Hrivnacova
 - Make the Run::fIonMap, fIonId static and added lock in Run::GetIonId()
-  where these data are updated. This makes the code working in MT mode. 
+  where these data are updated. This makes the code working in MT mode.
 - Simplified code in Run class:
   - Introduced C++11 range for-loops
   - Added a private function for merging particle data maps to avoid code duplication

@@ -26,42 +26,40 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyStepMax_h
-#define HadrontherapyStepMax_h 1
+#ifndef HADRONTHERAPYSTEPMAX_H
+#define HADRONTHERAPYSTEPMAX_H
 
-#include "globals.hh"
-#include "G4VDiscreteProcess.hh"
 #include "G4ParticleDefinition.hh"
 #include "G4Step.hh"
+#include "G4VDiscreteProcess.hh"
+#include "globals.hh"
 
 class HadrontherapyStepMaxMessenger;
 
 /////////////////////////////////////////////////////////////////////////////
 class HadrontherapyStepMax : public G4VDiscreteProcess
 {
-  public:     
-
-     HadrontherapyStepMax(const G4String& processName ="UserStepMax");
+  public:
+    HadrontherapyStepMax(const G4String& processName = "UserStepMax");
     ~HadrontherapyStepMax();
 
-     G4bool   IsApplicable(const G4ParticleDefinition&);    
-     void     SetMaxStep(G4double);
-     G4double GetMaxStep() {return MaxChargedStep;};
-     
-     G4double PostStepGetPhysicalInteractionLength( const G4Track& track,
-			                     G4double   previousStepSize,
-			                     G4ForceCondition* condition);
+    G4bool IsApplicable(const G4ParticleDefinition&);
+    void SetMaxStep(G4double);
+    G4double GetMaxStep() { return MaxChargedStep; };
 
-     G4VParticleChange* PostStepDoIt(const G4Track&, const G4Step&);
+    G4double PostStepGetPhysicalInteractionLength(const G4Track& track, G4double previousStepSize,
+                                                  G4ForceCondition* condition);
 
-     G4double GetMeanFreePath(const G4Track&, G4double, G4ForceCondition*)
-       {return 0.;};     // it is not needed here !
+    G4VParticleChange* PostStepDoIt(const G4Track&, const G4Step&);
+
+    G4double GetMeanFreePath(const G4Track&, G4double, G4ForceCondition*)
+    {
+      return 0.;
+    };  // it is not needed here !
 
   private:
-
-     G4double    MaxChargedStep;
-     HadrontherapyStepMaxMessenger* pMess;
+    G4double MaxChargedStep;
+    HadrontherapyStepMaxMessenger* pMess;
 };
 
 #endif
-

@@ -325,17 +325,28 @@ G4double G4Box::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) con
 
   // Find intersection
   //
-  G4double invx = (v.x() == 0) ? DBL_MAX : -1. / v.x();
+  G4double invx, invy, invz;
+  if (v.x() * v.y() * v.z() != 0.)
+  {
+    invx = -1. / v.x();
+    invy = -1. / v.y();
+    invz = -1. / v.z();
+  }
+  else
+  {
+    invx = (v.x() == 0) ? DBL_MAX : -1. / v.x();
+    invy = (v.y() == 0) ? DBL_MAX : -1. / v.y();
+    invz = (v.z() == 0) ? DBL_MAX : -1. / v.z();
+  }
+
   G4double dx = std::copysign(fDx, invx);
   G4double txmin = (p.x() - dx) * invx;
   G4double txmax = (p.x() + dx) * invx;
 
-  G4double invy = (v.y() == 0) ? DBL_MAX : -1. / v.y();
   G4double dy = std::copysign(fDy, invy);
   G4double tymin = std::max(txmin, (p.y() - dy) * invy);
   G4double tymax = std::min(txmax, (p.y() + dy) * invy);
 
-  G4double invz = (v.z() == 0) ? DBL_MAX : -1. / v.z();
   G4double dz = std::copysign(fDz, invz);
   G4double tmin = std::max(tymin, (p.z() - dz) * invz);
   G4double tmax = std::min(tymax, (p.z() + dz) * invz);
@@ -389,15 +400,25 @@ G4double G4Box::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v, co
     {
       return 0.;
     }
-    G4double tx = (vx == 0) ? DBL_MAX : (std::copysign(fDx, vx) - px) / vx;
-    G4double ty = (vy == 0) ? DBL_MAX : (std::copysign(fDy, vy) - py) / vy;
-    G4double tz = (vz == 0) ? DBL_MAX : (std::copysign(fDz, vz) - pz) / vz;
+    G4double tx, ty, tz;
+    if (vx * vy * vz != 0.)
+    {
+      tx = (std::copysign(fDx, vx) - px) / vx;
+      ty = (std::copysign(fDy, vy) - py) / vy;
+      tz = (std::copysign(fDz, vz) - pz) / vz;
+    }
+    else
+    {
+      tx = (vx == 0) ? DBL_MAX : (std::copysign(fDx, vx) - px) / vx;
+      ty = (vy == 0) ? DBL_MAX : (std::copysign(fDy, vy) - py) / vy;
+      tz = (vz == 0) ? DBL_MAX : (std::copysign(fDz, vz) - pz) / vz;
+    }
     G4double tmax = std::min(std::min(tx, ty), tz);
     return tmax;
   }
 
+  // Calculation of normal is required
   *validNorm = true;
-  // Check if point is on the surface and traveling away
   if ((std::abs(px) - fDx) >= -delta && px * vx > 0)
   {
     n->set(std::copysign(1., px), 0., 0.);
@@ -415,9 +436,19 @@ G4double G4Box::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v, co
   }
 
   // Find intersection
-  G4double tx = (vx == 0) ? DBL_MAX : (std::copysign(fDx, vx) - px) / vx;
-  G4double ty = (vy == 0) ? DBL_MAX : (std::copysign(fDy, vy) - py) / vy;
-  G4double tz = (vz == 0) ? DBL_MAX : (std::copysign(fDz, vz) - pz) / vz;
+  G4double tx, ty, tz;
+  if (vx * vy * vz != 0.)
+  {
+    tx = (std::copysign(fDx, vx) - px) / vx;
+    ty = (std::copysign(fDy, vy) - py) / vy;
+    tz = (std::copysign(fDz, vz) - pz) / vz;
+  }
+  else
+  {
+    tx = (vx == 0) ? DBL_MAX : (std::copysign(fDx, vx) - px) / vx;
+    ty = (vy == 0) ? DBL_MAX : (std::copysign(fDy, vy) - py) / vy;
+    tz = (vz == 0) ? DBL_MAX : (std::copysign(fDz, vz) - pz) / vz;
+  }
   G4double tmax = std::min(std::min(tx, ty), tz);
 
   // Find normal

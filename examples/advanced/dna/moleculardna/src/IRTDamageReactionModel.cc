@@ -67,7 +67,8 @@ G4double IRTDamageReactionModel::GetTimeToEncounter(const G4MolecularConfigurati
   auto reactionData = fMolecularReactionTable->GetReactionData(pMoleculeA, pMoleculeB);
   G4double D = molA->GetDiffusionCoefficient() + molB->GetDiffusionCoefficient();
   auto kobs = reactionData->GetObservedReactionRateConstant();
-  if (D == 0) {
+  if (D == 0)
+  {
     G4ExceptionDescription exceptionDescription;
     exceptionDescription << "D = 0"
                          << " for : " << molA->GetName() << " and " << molB->GetName();
@@ -79,16 +80,19 @@ G4double IRTDamageReactionModel::GetTimeToEncounter(const G4MolecularConfigurati
   }
   G4double Reff = kobs / (4 * CLHEP::pi * D * CLHEP::Avogadro);
 
-  if (distance < Reff) {
+  if (distance < Reff)
+  {
     return 0;  //
   }
 
   G4double Winf = 0;
 
-  if (distance != 0) {
+  if (distance != 0)
+  {
     Winf = Reff / distance;
   }
-  else {
+  else
+  {
     G4ExceptionDescription exceptionDescription;
     exceptionDescription << "distance = " << distance << " is uncorrected with "
                          << " Reff = " << Reff << " for : " << molA->GetName() << " and "
@@ -101,7 +105,8 @@ G4double IRTDamageReactionModel::GetTimeToEncounter(const G4MolecularConfigurati
 
   G4double U = G4UniformRand();
 
-  if (Winf != 0 && U < Winf) {
+  if (Winf != 0 && U < Winf)
+  {
     irt = (1.0 / (4 * D)) * std::pow((distance - Reff) / G4ErrorFunction::erfcInv(U / Winf), 2);
   }
   return irt;
@@ -111,7 +116,8 @@ G4double IRTDamageReactionModel::GetTimeToEncounter(const G4MolecularConfigurati
 
 void IRTDamageReactionModel::RecordDNADamage() const  // let's suppose that this is not so much
 {
-  if (fpDNAPhyVolume == nullptr || fpTrack == nullptr) {
+  if (fpDNAPhyVolume == nullptr || fpTrack == nullptr)
+  {
     G4ExceptionDescription exceptionDescription;
     exceptionDescription << "fpDNAPhyVolume == nullptr or fpTrack == nullptr";
     G4Exception(
@@ -120,7 +126,8 @@ void IRTDamageReactionModel::RecordDNADamage() const  // let's suppose that this
       "NO_VOLUME001", FatalException, exceptionDescription);
   }
   const G4VTouchable* touchable = fpTrack->GetTouchable();
-  if (touchable == nullptr) {
+  if (touchable == nullptr)
+  {
     return;
   }
   auto pPhyVolum = const_cast<G4VPhysicalVolume*>(fpDNAPhyVolume);
@@ -159,7 +166,8 @@ void IRTDamageReactionModel::RecordDNADamage() const  // let's suppose that this
 void IRTDamageReactionModel::MakeReaction(const G4Track& track)
 {
   // G4Track *pTrackA = const_cast<G4Track *>(&track);
-  if (track.GetTrackStatus() == fStopAndKill) {
+  if (track.GetTrackStatus() == fStopAndKill)
+  {
     G4ExceptionDescription exceptionDescription;
     exceptionDescription << "this track is killed";
     G4Exception(
@@ -167,7 +175,8 @@ void IRTDamageReactionModel::MakeReaction(const G4Track& track)
       "MakeReaction",
       "NO_TRACK02", FatalException, exceptionDescription);
   }
-  if (G4Scheduler::Instance()->GetVerbose() != 0) {
+  if (G4Scheduler::Instance()->GetVerbose() != 0)
+  {
     G4cout << "At time : " << std::setw(7)
            << G4BestUnit(G4Scheduler::Instance()->GetGlobalTime(), "Time")
            << " Reaction : " << GetIT(track)->GetName() << " (" << track.GetTrackID() << ") + "
@@ -185,7 +194,8 @@ G4bool IRTDamageReactionModel::DoReaction(const G4Track& track, const G4double& 
 {
   fReactionTime = reactionTime;
 
-  if (fReactionTime == G4Scheduler::Instance()->GetLimitingTimeStep()) {
+  if (fReactionTime == G4Scheduler::Instance()->GetLimitingTimeStep())
+  {
     return false;
   }
 
@@ -193,7 +203,7 @@ G4bool IRTDamageReactionModel::DoReaction(const G4Track& track, const G4double& 
   fpDNAPhyVolume = std::get<const G4VPhysicalVolume*>(vp);
   MakeReaction(track);
   RecordDNADamage();
-  G4Scheduler::Instance()->SetInteractionStep(true);// reset reaction list to avoid crash.
+  G4Scheduler::Instance()->SetInteractionStep(true);  // reset reaction list to avoid crash.
   return true;
 }
 
@@ -205,7 +215,8 @@ G4double IRTDamageReactionModel::CalculateReactionTime(const G4Track& track, DNA
   fminTimeStep = DBL_MAX;
   fReactionTime = DBL_MAX;
   fpDNAPhyVolume = nullptr;
-  if (fpDNAGeometry == nullptr) {
+  if (fpDNAGeometry == nullptr)
+  {
     G4ExceptionDescription exceptionDescription;
     exceptionDescription << "no fpDNAGeometry" << G4endl;
     G4Exception(
@@ -218,7 +229,8 @@ G4double IRTDamageReactionModel::CalculateReactionTime(const G4Track& track, DNA
   auto pMolConfA = pMoleculeA->GetMolecularConfiguration();
   const auto pReactantList = fMolecularReactionTable->CanReactWith(pMolConfA);
 
-  if (pReactantList == nullptr) {
+  if (pReactantList == nullptr)
+  {
     G4ExceptionDescription exceptionDescription;
     exceptionDescription << "!!!!!!!!!!!!!!!!!!!!" << G4endl;
     G4cout << "!!! WARNING" << G4endl;
@@ -236,7 +248,8 @@ G4double IRTDamageReactionModel::CalculateReactionTime(const G4Track& track, DNA
 
   size_t nbReactives = pReactantList->size();
 
-  if (nbReactives == 0) {
+  if (nbReactives == 0)
+  {
     G4cout << "!!!!!!!!!!!!!!!!!!!!" << G4endl;
     G4cout << "!!! WARNING" << G4endl;
     G4cout << "IRTDamageReactionModel::CalculateReactionTime will return infinity "
@@ -249,7 +262,8 @@ G4double IRTDamageReactionModel::CalculateReactionTime(const G4Track& track, DNA
     return -1;
   }
   const G4VTouchable* touchable = track.GetTouchable();
-  if (touchable == nullptr) {
+  if (touchable == nullptr)
+  {
     return -1;
   }
 
@@ -264,16 +278,19 @@ G4double IRTDamageReactionModel::CalculateReactionTime(const G4Track& track, DNA
   fpDNAGeometry->FindNearbyMolecules(logicalVolume, localPos, result_pv,
                                      G4IRTUtils::GetRCutOff(100 * ns));
 
-  if (result_pv.empty()) {
+  if (result_pv.empty())
+  {
     return -1;
   }
-  for (const auto& physicalVolume : result_pv) {
+  for (const auto& physicalVolume : result_pv)
+  {
     const G4Material* material = physicalVolume->GetLogicalVolume()->GetMaterial();
 
     G4MolecularConfiguration* dna_molConf =
       G4DNAMolecularMaterial::Instance()->GetMolecularConfiguration(material);
     auto it = std::find(pReactantList->begin(), pReactantList->end(), dna_molConf);
-    if (it == pReactantList->end()) {
+    if (it == pReactantList->end())
+    {
       continue;
     }
 
@@ -289,16 +306,20 @@ G4double IRTDamageReactionModel::CalculateReactionTime(const G4Track& track, DNA
     G4double kobs = reactionData->GetObservedReactionRateConstant();
     G4double Reff = kobs / (4 * CLHEP::pi * D * CLHEP::Avogadro);
 
-    if (distance2 < Reff * Reff) {
+    if (distance2 < Reff * Reff)
+    {
       fminTimeStep = 0.;
       vp = physicalVolume;
     }
-    else {
+    else
+    {
       G4double tempMinET = GetTimeToEncounter(pMolConfA, dna_molConf, distance);
-      if (tempMinET > G4Scheduler::Instance()->GetEndTime() || tempMinET < 0) {
+      if (tempMinET > G4Scheduler::Instance()->GetEndTime() || tempMinET < 0)
+      {
         continue;
       }
-      if (tempMinET >= fminTimeStep) {
+      if (tempMinET >= fminTimeStep)
+      {
         continue;
       }
       fminTimeStep = tempMinET;

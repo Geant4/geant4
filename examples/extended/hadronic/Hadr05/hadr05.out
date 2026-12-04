@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -118,33 +118,33 @@ Index : 2     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=35.920000s Real=39.462608s Sys=0.000000s
+  User=36.960000s Real=37.715066s Sys=0.010000s
 
  ---> The run is 1000 proton of 5 GeV through calorimeter
 
  Process calls frequency :
-                  Decay=      4672               NoProcess=   3984862        RadioactiveDecay=     58049
-                   Rayl=    216788          Transportation=   3509874          alphaInelastic=         8
-                annihil=     60363                   compt=   2598481                    conv=     56929
-             dInelastic=       107                   eBrem=    409176                   eIoni=   6126927
-  hBertiniCaptureAtRest=       736                   hIoni=   1401602              hadElastic=   4418632
-           ionInelastic=         1                 ionIoni=   4063511          kaon+Inelastic=        10
-         kaon-Inelastic=         3         kaon0LInelastic=        20         kaon0SInelastic=         3
-        lambdaInelastic=         5                     msc=    257294                  muIoni=     11471
-   muMinusCaptureAtRest=        11                nCapture=     50345        neutronInelastic=     87941
-                   phot=    845628           photonNuclear=       207            pi+Inelastic=      1163
-           pi-Inelastic=      1100         protonInelastic=      3830              tInelastic=         8
+                  Decay=      4699            He3Inelastic=         2               NoProcess=   3999593
+       RadioactiveDecay=     57785                    Rayl=    216543          Transportation=   3509238
+                annihil=     60559                   compt=   2596712                    conv=     57188
+             dInelastic=       132                   eBrem=    411620                   eIoni=   6133137
+  hBertiniCaptureAtRest=       676                   hIoni=   1407739              hadElastic=   4434759
+           ionInelastic=         1                 ionIoni=   4075583          kaon+Inelastic=        12
+        kaon0LInelastic=         6         kaon0SInelastic=         2         lambdaInelastic=         5
+                    msc=    261140                 muBrems=         1                  muIoni=     10923
+   muMinusCaptureAtRest=        11                nCapture=     50348        neutronInelastic=     87540
+                   phot=    846587           photonNuclear=       207            pi+Inelastic=      1160
+           pi-Inelastic=      1043         protonInelastic=      3889              tInelastic=        11
 
 
 ------------------------------------------------------------
         material      Edep        rmsE        sqrt(E0(GeV))*rmsE/Edep     total tracklen 
  
- 1          Iron    4.0394 GeV   289.5 MeV     16.03 +- 0.507 %       2.208 m   +-  47.1 cm 
- 2  Scintillator    111.95 MeV   35.52 MeV     70.96 +-  2.24 %       22.74 cm  +-  6.51 cm 
+ 1          Iron     4.039 GeV     287 MeV     15.89 +- 0.502 %       2.212 m   +-  48.4 cm 
+ 2  Scintillator    110.85 MeV   31.14 MeV     62.81 +-  1.99 %       23.04 cm  +-  6.88 cm 
 
- Total energy deposited = 4.151 GeV +- 289.7 MeV
- Leakage :  primary = 0 eV    secondaries = 207.5 MeV  ---> total = 207.5 MeV +- 172.3 MeV
- Total energy released :  Edep + Eleak = 4.359 GeV +- 186.5 MeV
+ Total energy deposited = 4.15 GeV +- 289.2 MeV
+ Leakage :  primary = 0 eV    secondaries = 202.6 MeV  ---> total = 202.6 MeV +- 164.3 MeV
+ Total energy released :  Edep + Eleak = 4.352 GeV +- 189.3 MeV
 ------------------------------------------------------------
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 11 of which, static: 0

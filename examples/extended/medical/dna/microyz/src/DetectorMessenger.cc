@@ -44,8 +44,7 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-DetectorMessenger::DetectorMessenger(DetectorConstruction* Det)
-:G4UImessenger(), fpDetector(Det)
+DetectorMessenger::DetectorMessenger(DetectorConstruction* Det) : G4UImessenger(), fpDetector(Det)
 {
   fpTestDir = std::make_unique<G4UIdirectory>("/microyz/");
   fpTestDir->SetGuidance(" detector control.");
@@ -88,15 +87,18 @@ DetectorMessenger::~DetectorMessenger() = default;
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpTrackingCutCmd.get()) {
+  if (command == fpTrackingCutCmd.get())
+  {
     fpDetector->SetTrackingCut(fpTrackingCutCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fpMaxStepSizeCmd.get()) {
+  if (command == fpMaxStepSizeCmd.get())
+  {
     fpDetector->SetMaxStepSize(fpMaxStepSizeCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAddRadius.get()) {
+  if (command == fAddRadius.get())
+  {
     fpDetector->SetTrackerSDRadius(fAddRadius->GetNewDoubleValue(newValue));
   }
 }

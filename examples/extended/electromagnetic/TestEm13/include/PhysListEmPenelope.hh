@@ -26,8 +26,8 @@
 /// \file PhysListEmPenelope.hh
 /// \brief Definition of the PhysListEmPenelope class
 
-#ifndef PhysListEmPenelope_h
-#define PhysListEmPenelope_h 1
+#ifndef PHYSLISTEMPENELOPE_H
+#define PHYSLISTEMPENELOPE_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

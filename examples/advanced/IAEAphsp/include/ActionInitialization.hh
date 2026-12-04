@@ -24,50 +24,44 @@
 // ********************************************************************
 //
 
-#ifndef ActionInitialization_h
-#define ActionInitialization_h 1
+#ifndef ACTIONINITIALIZATION_H
+#define ACTIONINITIALIZATION_H
 
-
+#include "G4IAEAphspWriterStack.hh"
 #include "G4VUserActionInitialization.hh"
 #include "globals.hh"
 
-#include "G4IAEAphspWriterStack.hh"
 #include <vector>
 
 class ActionInitializationMessenger;
-
 
 //------------------------------------------------------------------------------
 
 class ActionInitialization : public G4VUserActionInitialization
 {
-public:
-  ActionInitialization();
-  virtual ~ActionInitialization() override;
+  public:
+    ActionInitialization();
+    virtual ~ActionInitialization() override;
 
-  virtual void BuildForMaster() const override;
-  virtual void Build() const override;
+    virtual void BuildForMaster() const override;
+    virtual void Build() const override;
 
-  
-  // Set-Get methods
+    // Set-Get methods
 
-  void SetIAEAphspReader(const G4String& name);
-  void SetIAEAphspWriterPrefix(const G4String& name);
+    void SetIAEAphspReader(const G4String& name);
+    void SetIAEAphspWriterPrefix(const G4String& name);
 
-  void AddZphsp(const G4double val);
+    void AddZphsp(const G4double val);
 
+  private:
+    // IAEAphsp-related data members
+    G4String fIAEAphspReaderName;
+    G4String fIAEAphspWriterNamePrefix;
+    std::vector<G4double>* fZphspVec;
+    G4int fNumberOfThreads;
 
-private:
-
-  // IAEAphsp-related data members
-  G4String fIAEAphspReaderName;
-  G4String fIAEAphspWriterNamePrefix;
-  std::vector<G4double>* fZphspVec;
-  G4int fNumberOfThreads;
-
-  // Messenger class needed for IAEAphsp commands
-  ActionInitializationMessenger* fMessenger;
-
+    // Messenger class needed for IAEAphsp commands
+    ActionInitializationMessenger* fMessenger;
 };
 
 #endif

@@ -539,10 +539,10 @@ namespace G4INCL {
 			else return theA+theZ*1000-theS*1e6; // Here -theS because hyper-nucleus -> theS < 0
 			break;
     case antiComposite:
-        if(theA == 1 && theZ == 1 && theS == 0) return -2212;
-        else if(theA == 1 && theZ == 0 && theS == 0) return -2112;
-        else if(theA == 1 && theZ == 0 && theS == -1) return -3122;
-        else return -(theA + theZ*1000 - theS*1e6);
+        if(theA == -1 && theZ == -1 && theS == 0) return -2212;
+        else if(theA == -1 && theZ == 0 && theS == 0) return -2112;
+        else if(theA == -1 && theZ == 0 && theS == 1) return -3122;
+        else return (theA + theZ*1000 - theS*1e6);
       break;
 		default:
 			INCL_ERROR("ParticleSpecies::getPDGCode: Unknown particle type." << '\n');

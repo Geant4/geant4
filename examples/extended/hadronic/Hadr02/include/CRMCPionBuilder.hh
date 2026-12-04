@@ -40,8 +40,8 @@
 //
 //----------------------------------------------------------------------------
 //
-#ifndef CRMCPionBuilder_h
-#define CRMCPionBuilder_h 1
+#ifndef CRMCPIONBUILDER_H
+#define CRMCPIONBUILDER_H
 
 #include "G4SystemOfUnits.hh"
 #include "G4VPionBuilder.hh"
@@ -59,6 +59,7 @@ class CRMCPionBuilder : public G4VPionBuilder
     inline void SetMinEnergy(G4double aM) final override { fMin = aM; }
     inline void SetMaxEnergy(G4double aM) final override { fMax = aM; }
     using G4VPionBuilder::Build;  // Prevent compiler warning
+
   private:
     HadronicInelasticModelCRMC* fModel;
     G4double fMin;

@@ -26,8 +26,8 @@
 /// \file WLSRun.hh
 /// \brief Definition of the WLSRun class
 
-#ifndef WLSRun_h
-#define WLSRun_h 1
+#ifndef WLSRUN_H
+#define WLSRUN_H
 
 #include "G4Run.hh"
 

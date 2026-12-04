@@ -30,6 +30,7 @@
 
 #include "G4VoxelSafety.hh"
 
+#include "G4AuxiliaryNavServices.hh"
 #include "G4GeometryTolerance.hh"
 #include "G4SmartVoxelHeader.hh"
 #include "G4SmartVoxelNode.hh"
@@ -156,19 +157,22 @@ G4double G4VoxelSafety::SafetyForVoxelNode(const G4SmartVoxelNode* curVoxelNode,
   G4ThreeVector samplePoint;
   G4VSolid* ptrSolid = nullptr;
 
+  const std::size_t numDaughters = fpMotherLogical->GetNoDaughters();
+
   curNoVolumes = curVoxelNode->GetNoContained();
 
   for (contentNo = curNoVolumes - 1; contentNo >= 0; contentNo--)
   {
     sampleNo = curVoxelNode->GetVolume((G4int)contentNo);
-    if (!fBlockList.IsBlocked(sampleNo))
+    G4bool validNum = (sampleNo >= 0 && sampleNo < (G4int)numDaughters);
+
+    if (!fBlockList.IsBlocked(sampleNo) && validNum)
     {
       fBlockList.BlockVolume(sampleNo);
 
       samplePhysical = fpMotherLogical->GetDaughter(sampleNo);
       G4AffineTransform sampleTf(samplePhysical->GetRotation(), samplePhysical->GetTranslation());
-      sampleTf.Invert();
-      samplePoint = sampleTf.TransformPoint(localPoint);
+      samplePoint = sampleTf.InverseTransformPoint(localPoint);
       ptrSolid = samplePhysical->GetLogicalVolume()->GetSolid();
 
       sampleSafety = ptrSolid->DistanceToIn(samplePoint);

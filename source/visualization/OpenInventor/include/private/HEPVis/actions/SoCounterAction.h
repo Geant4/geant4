@@ -24,7 +24,7 @@
 // ********************************************************************
 //
 #ifndef HEPVis_SoCounterAction_h
-#define HEPVis_SoCounterAction_h 
+#define HEPVis_SoCounterAction_h
 
 // Inheritance :
 #include <Inventor/actions/SoAction.h>
@@ -37,7 +37,7 @@ class SoCounterAction : public SoAction {
   SO_ACTION_HEADER(SoCounterAction);
 public:
   SoCounterAction();
-  virtual ~SoCounterAction();  
+  virtual ~SoCounterAction();
   static void initClass(void);
   enum LookFor { NODE = 1,TYPE = 2, NAME = 3 };
   void setLookFor(LookFor);

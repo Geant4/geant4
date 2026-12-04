@@ -31,8 +31,8 @@
 
 G4Allocator<UserMolecule>*& UserMoleculeAllocator()
 {
-    G4ThreadLocalStatic G4Allocator<UserMolecule>* _instance = nullptr;
-    return _instance;
+  G4ThreadLocalStatic G4Allocator<UserMolecule>* _instance = nullptr;
+  return _instance;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

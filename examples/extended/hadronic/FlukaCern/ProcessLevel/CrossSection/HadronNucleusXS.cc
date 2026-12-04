@@ -95,7 +95,8 @@
 G4int main(G4int argc, char** argv)
 {
   // Check number of arguments
-  if (argc != 3) {
+  if (argc != 3)
+  {
     G4Exception("HadronNucleusXS (main)", "Wrong number of input arguments.", FatalException,
                 "Example use: build/HadronNucleusXS all_XS.in FTFP_BERT_HP");
   }
@@ -117,7 +118,8 @@ G4int main(G4int argc, char** argv)
   G4VModularPhysicsList* physicsList = nullptr;
 
   // Create physics list with hadron inelastic processes from FLUKA.
-  if (isFLUKAPhysicsList) {
+  if (isFLUKAPhysicsList)
+  {
 #ifdef G4_USE_FLUKA
     physicsList = new G4_HP_CernFLUKAHadronInelastic_PhysicsList();
 #else
@@ -142,7 +144,8 @@ G4int main(G4int argc, char** argv)
 #endif
   }
   // Create G4 physics list from available catalog.
-  else {
+  else
+  {
     auto factory = G4PhysListFactory();
     physicsList = factory.GetReferencePhysList(physicsListName);
   }
@@ -151,7 +154,8 @@ G4int main(G4int argc, char** argv)
   runManager->SetUserInitialization(physicsList);
 
 #ifdef G4_USE_FLUKA
-  if (isFLUKAPhysicsList) {
+  if (isFLUKAPhysicsList)
+  {
     // Initialize FLUKA <-> G4 particles conversions tables.
     fluka_particle_table::initialize();
   }

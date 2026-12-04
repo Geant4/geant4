@@ -27,11 +27,11 @@
 //
 /// \file DetectorConstructionMessenger.hh
 /// \brief Description of the DetectorConstruction messenger class
-// 
+//
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef DetectorConstructionMessenger_h
-#define DetectorConstructionMessenger_h 1
+#ifndef DETECTORCONSTRUCTIONMESSENGER_H
+#define DETECTORCONSTRUCTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -50,20 +50,20 @@ class G4UIcmdWithAString;
 /// Detector construction messenger class to define custom commands
 /// to control the geometry and other settings.
 
-class DetectorConstructionMessenger: public G4UImessenger
+class DetectorConstructionMessenger : public G4UImessenger
 {
-public:
+  public:
     DetectorConstructionMessenger(DetectorConstruction* mpga);
     ~DetectorConstructionMessenger();
 
     void SetNewValue(G4UIcommand* command, G4String newValues) override;
 
-private:
+  private:
     DetectorConstruction* fDetector{nullptr};
-    
+
     G4UIcmdWithABool* fHybridSourceCmd{nullptr};
-    
-    G4UIdirectory* fCmdDir{nullptr};   
+
+    G4UIdirectory* fCmdDir{nullptr};
     G4UIcmdWithAString* fCrystalMaterialCmd{nullptr};
     G4UIcmdWith3VectorAndUnit* fCrystalSizeCmd{nullptr};
     G4UIcmdWithAString* fCrystalLatticeCmd{nullptr};
@@ -73,30 +73,29 @@ private:
     G4UIcmdWithABool* fRadModelCmd{nullptr};
     G4UIcmdWithABool* fOCeffectsCmd{nullptr};
     G4UIcmdWithAString* fPotentialPathCmd{nullptr};
-    
+
     G4UIcmdWithADoubleAndUnit* fRadiatorConverterSepDistanceCmd{nullptr};
     G4UIcmdWith3VectorAndUnit* fConverterSizeCmd{nullptr};
     G4UIcmdWithABool* fGranularConverterCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fSphereRadiusCmd{nullptr};
     G4UIcmdWithAString* fConverterMaterialCmd{nullptr};
-    
+
     G4UIcmdWithABool* fMagneticFieldCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fFieldValueCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fFieldRegionLengthCmd{nullptr};
-    
+
     G4UIcmdWithABool* fCollimatorCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fCollimatorApertureCmd{nullptr};
     G4UIcmdWithAString* fCollimatorHoleCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fCollimatorThicknessCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fCollimatorSideCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fRadiatorCollimatorSepDistanceCmd{nullptr};
-    
-    G4UIcmdWith3VectorAndUnit* fVirtualDetectorSizeCmd{nullptr}; 
-    
-    G4UIcmdWithABool* fScoringCrystalExitCmd{nullptr}; 
+
+    G4UIcmdWith3VectorAndUnit* fVirtualDetectorSizeCmd{nullptr};
+
+    G4UIcmdWithABool* fScoringCrystalExitCmd{nullptr};
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

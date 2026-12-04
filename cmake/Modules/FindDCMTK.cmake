@@ -16,15 +16,15 @@ set(DCMTK_INCLUDE_DIRS ${DCMTK_INCLUDE_DIR})
 # libraries
 #
 find_library(DCMTK_DCMPSTAT_LIBRARY
-             NAMES dcmpstat 
+             NAMES dcmpstat
              HINTS "$ENV{DCMTK_DIR}/lib" "${DCMTK_DIR}/lib")
 
-get_filename_component(DCMTK_LIBRARY_DIR 
+get_filename_component(DCMTK_LIBRARY_DIR
 	         ${DCMTK_DCMPSTAT_LIBRARY} DIRECTORY)
 
-set(DCMTK_LIBRARIES 
-	-L${DCMTK_LIBRARY_DIR} -ldcmpstat -ldcmwlm -lijg8 -ldcmdata -ldcmjpeg -ldcmqrdb 
-	-li2d -loflog -ldcmdsig -ldcmjpls -ldcmsr -lijg12 -lofstd -ldcmimage -ldcmnet 
+set(DCMTK_LIBRARIES
+	-L${DCMTK_LIBRARY_DIR} -ldcmpstat -ldcmwlm -lijg8 -ldcmdata -ldcmjpeg -ldcmqrdb
+	-li2d -loflog -ldcmdsig -ldcmjpls -ldcmsr -lijg12 -lofstd -ldcmimage -ldcmnet
 	-ldcmtls -lijg16 -ldcmjpeg -ldcmrt -lcharls -ldcmimgle)
 
 # handle the QUIETLY and REQUIRED arguments and set DCMTK_FOUND to TRUE if

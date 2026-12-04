@@ -24,13 +24,13 @@
 // ********************************************************************
 //
 //
-// 
+//
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef FCALPrimaryGeneratorAction_h
-#define FCALPrimaryGeneratorAction_h 1
+#ifndef FCALPRIMARYGENERATORACTION_H
+#define FCALPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
@@ -43,21 +43,18 @@ class G4DataVector;
 
 class FCALPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-public:
-  FCALPrimaryGeneratorAction();    
-  ~FCALPrimaryGeneratorAction();
-  
-public:
-  void GeneratePrimaries(G4Event*); 
-  void SetVerbosity(G4int ver){fVerbosity = ver;};
+  public:
+    FCALPrimaryGeneratorAction();
+    ~FCALPrimaryGeneratorAction();
 
-private:
-  G4ParticleGun*  particleGun;	  //pointer a to G4 service class
-  
-  G4int fVerbosity;
-  
+  public:
+    void GeneratePrimaries(G4Event*);
+    void SetVerbosity(G4int ver) { fVerbosity = ver; };
+
+  private:
+    G4ParticleGun* particleGun;  // pointer a to G4 service class
+
+    G4int fVerbosity;
 };
 
 #endif
-
-

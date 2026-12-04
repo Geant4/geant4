@@ -76,7 +76,7 @@ class G4VolumeTreeReporter : public G4VVolumeVisitor
      */
     void VisitPlacement(G4PVPlacement* pv, G4int depth) override;
     void VisitReplica(G4PVReplica* pv, G4int depth) override;
-    void VisitParameterised(G4PVParameterised* pv, G4int depth) override;
+    void VisitParameterised(G4PVReplica* pv, G4int depth) override;
     void VisitUnknown(G4VPhysicalVolume* pv, G4int depth) override;
 
     void EnterLogicalVolume(G4LogicalVolume* lv, G4int depth) override;

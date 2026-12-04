@@ -28,22 +28,20 @@
 
 #include "DetectorMessenger.hh"
 
+#include "DetectorConstruction.hh"
+
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
 #include "globals.hh"
 
-#include "DetectorConstruction.hh"
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-DetectorMessenger::DetectorMessenger(DetectorConstruction* myDet)
-  : fDetector(myDet)
+DetectorMessenger::DetectorMessenger(DetectorConstruction* myDet) : fDetector(myDet)
 {
   fDetectorDir = std::make_unique<G4UIdirectory>("/mygeom/");
   fDetectorDir->SetGuidance("Detector control.");
 
-  fMaxRangeCmd =
-    std::make_unique<G4UIcmdWithADoubleAndUnit>("/mygeom/maxRange", this);
+  fMaxRangeCmd = std::make_unique<G4UIcmdWithADoubleAndUnit>("/mygeom/maxRange", this);
   fMaxRangeCmd->SetGuidance("Maximum range of secondary electrons.");
   fMaxRangeCmd->SetGuidance("This is considered to set the z-size of ");
   fMaxRangeCmd->SetGuidance("the world volume.");
@@ -52,8 +50,7 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction* myDet)
   fMaxRangeCmd->SetUnitCandidates("um mm cm");
   fMaxRangeCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  fHitSelRegZCmd =
-    std::make_unique<G4UIcmdWithADoubleAndUnit>("/mygeom/hitSelRegZ", this);
+  fHitSelRegZCmd = std::make_unique<G4UIcmdWithADoubleAndUnit>("/mygeom/hitSelRegZ", this);
   fHitSelRegZCmd->SetGuidance("Size of the hit selection region in Z");
   fHitSelRegZCmd->SetParameterName("side", false);
   fHitSelRegZCmd->SetDefaultUnit("mm");
@@ -65,16 +62,14 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction* myDet)
   fMatNameCmd->SetParameterName("name", false);
   fMatNameCmd->AvailableForStates(G4State_PreInit);
 
-  fHitSelRegXYCmd =
-    std::make_unique<G4UIcmdWithADoubleAndUnit>("/mygeom/hitSelRegXY", this);
+  fHitSelRegXYCmd = std::make_unique<G4UIcmdWithADoubleAndUnit>("/mygeom/hitSelRegXY", this);
   fHitSelRegXYCmd->SetGuidance("Size of the hit selection region in XY");
   fHitSelRegXYCmd->SetParameterName("side", false);
   fHitSelRegXYCmd->SetDefaultUnit("mm");
   fHitSelRegXYCmd->SetUnitCandidates("um mm cm");
   fHitSelRegXYCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  fSiteRadiusCmd =
-    std::make_unique<G4UIcmdWithADoubleAndUnit>("/mygeom/siteRadius", this);
+  fSiteRadiusCmd = std::make_unique<G4UIcmdWithADoubleAndUnit>("/mygeom/siteRadius", this);
   fSiteRadiusCmd->SetGuidance("Radius of the Site");
   fSiteRadiusCmd->SetParameterName("radius", false);
   fSiteRadiusCmd->SetDefaultUnit("um");
@@ -90,19 +85,24 @@ DetectorMessenger::~DetectorMessenger() = default;
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fMaxRangeCmd.get()) {
+  if (command == fMaxRangeCmd.get())
+  {
     fDetector->SetMaxRange(fMaxRangeCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fMatNameCmd.get()) {
+  else if (command == fMatNameCmd.get())
+  {
     fDetector->SetMaterial(newValue);
   }
-  else if (command == fHitSelRegZCmd.get()) {
+  else if (command == fHitSelRegZCmd.get())
+  {
     fDetector->SetHitSelRegZ(fHitSelRegZCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fHitSelRegXYCmd.get()) {
+  else if (command == fHitSelRegXYCmd.get())
+  {
     fDetector->SetHitSelRegXY(fHitSelRegXYCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fSiteRadiusCmd.get()) {
+  else if (command == fSiteRadiusCmd.get())
+  {
     fDetector->SetSiteRadius(fSiteRadiusCmd->GetNewDoubleValue(newValue));
   }
 }

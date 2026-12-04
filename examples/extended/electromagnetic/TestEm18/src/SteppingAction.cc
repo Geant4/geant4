@@ -32,7 +32,9 @@
 #include "HistoManager.hh"
 #include "RunAction.hh"
 
+#include "G4EmProcessSubType.hh"
 #include "G4ParticleTypes.hh"
+#include "G4PhysicalConstants.hh"
 #include "G4Step.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -56,11 +58,17 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   //
   const G4StepPoint* endPoint = step->GetPostStepPoint();
   const G4VProcess* process = endPoint->GetProcessDefinedStep();
+  if (!process) return;
   G4String procName = process->GetProcessName();
   G4int subtype = process->GetProcessSubType();
   G4int nbsec = step->GetNumberOfSecondariesInCurrentStep();
   if ((subtype == 2) && (nbsec == 0)) procName = "Edep alone";
   fRunaction->CountProcesses(procName);
+  if (subtype == fAnnihilation && step->GetTrack()->GetDefinition() == G4Positron::Positron())
+  {
+    // Annihilation releases the positron and target-electron rest energies.
+    fEventaction->SumRestEnergyReleased(2 * CLHEP::electron_mass_c2);
+  }
 
   // step size and track length
   //
@@ -74,7 +82,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   //
   const std::vector<const G4Track*>* secondaries = step->GetSecondaryInCurrentStep();
   G4double Etransfer = 0.;
-  for (G4int itr = 0; itr < nbsec; itr++) {
+  for (G4int itr = 0; itr < nbsec; itr++)
+  {
     const G4Track* trk = (*secondaries)[itr];
     const G4ParticleDefinition* particle = trk->GetParticleDefinition();
     G4String name = particle->GetParticleName();

@@ -37,11 +37,11 @@
 //   - Creation of IAEASourceIdRegistry for thread-safe source_id assignation
 //
 
-#ifndef G4IAEAphspReaderMessenger_h
-#define G4IAEAphspReaderMessenger_h 1
+#ifndef G4IAEAPHSPREADERMESSENGER_H
+#define G4IAEAPHSPREADERMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class G4IAEAphspReader;
 
@@ -53,74 +53,72 @@ class G4UIcmdWithAnInteger;
 class G4UIcommand;
 class G4UIdirectory;
 
-class G4IAEAphspReaderMessenger: public G4UImessenger
+class G4IAEAphspReaderMessenger : public G4UImessenger
 {
-public:
-  G4IAEAphspReaderMessenger(G4IAEAphspReader* );
-  ~G4IAEAphspReaderMessenger() override;
-    
-  void SetNewValue(G4UIcommand*, G4String) override;
+  public:
+    G4IAEAphspReaderMessenger(G4IAEAphspReader*);
+    ~G4IAEAphspReaderMessenger() override;
 
-private:
+    void SetNewValue(G4UIcommand*, G4String) override;
 
-  G4IAEAphspReader* fIAEAphspReader;
-  // Pointer to the IAEA phase-space reader.
+  private:
+    G4IAEAphspReader* fIAEAphspReader;
+    // Pointer to the IAEA phase-space reader.
 
-  G4UIdirectory* fPhaseSpaceDir;
-  // Control of the phase space
+    G4UIdirectory* fPhaseSpaceDir;
+    // Control of the phase space
 
-  G4UIcmdWithAnInteger* fVerboseCmd;
-  // UI command for verbosity level.
+    G4UIcmdWithAnInteger* fVerboseCmd;
+    // UI command for verbosity level.
 
-  G4UIcmdWithAnInteger* fNofParallelRunsCmd;
-  // UI command to define the number of fragments defined in the file.
+    G4UIcmdWithAnInteger* fNofParallelRunsCmd;
+    // UI command to define the number of fragments defined in the file.
 
-  G4UIcmdWithAnInteger* fParallelRunCmd;
-  // UI command to choose the specific fragment where the particles are 
-  // taken from.
+    G4UIcmdWithAnInteger* fParallelRunCmd;
+    // UI command to choose the specific fragment where the particles are
+    // taken from.
 
-  G4UIcmdWithAnInteger* fTimesRecycledCmd;
-  // UI command to set the number of times each particle is recycled
-  // (not repeated).
+    G4UIcmdWithAnInteger* fTimesRecycledCmd;
+    // UI command to set the number of times each particle is recycled
+    // (not repeated).
 
-  G4UIcmdWith3VectorAndUnit* fPhspGlobalTranslationCmd;
-  // UI command to set the three-vector to move the phase-space plane globally.
+    G4UIcmdWith3VectorAndUnit* fPhspGlobalTranslationCmd;
+    // UI command to set the three-vector to move the phase-space plane globally.
 
-  G4UIcmdWithAnInteger* fPhspRotationOrderCmd;
-  // UI command to set the order in which the rotations are performed.
+    G4UIcmdWithAnInteger* fPhspRotationOrderCmd;
+    // UI command to set the order in which the rotations are performed.
 
-  G4UIcmdWithADoubleAndUnit* fRotXCmd;
-  // UI command to set the rotation angle around X axis.
+    G4UIcmdWithADoubleAndUnit* fRotXCmd;
+    // UI command to set the rotation angle around X axis.
 
-  G4UIcmdWithADoubleAndUnit* fRotYCmd;
-  // UI command to set the rotation angle around Y axis.
+    G4UIcmdWithADoubleAndUnit* fRotYCmd;
+    // UI command to set the rotation angle around Y axis.
 
-  G4UIcmdWithADoubleAndUnit* fRotZCmd;
-  // UI command to set the rotation angle around Z axis.
+    G4UIcmdWithADoubleAndUnit* fRotZCmd;
+    // UI command to set the rotation angle around Z axis.
 
-  G4UIcmdWith3VectorAndUnit* fIsocenterPosCmd;
-  // UI command to set where the isocenter is.
+    G4UIcmdWith3VectorAndUnit* fIsocenterPosCmd;
+    // UI command to set where the isocenter is.
 
-  G4UIcmdWith3Vector* fCollimatorRotAxisCmd;
-  // UI command to set the rotation axis of the collimator.
+    G4UIcmdWith3Vector* fCollimatorRotAxisCmd;
+    // UI command to set the rotation axis of the collimator.
 
-  G4UIcmdWithADoubleAndUnit* fCollimatorAngleCmd;
-  // UI command to set the rotation angle of the treatment head.
+    G4UIcmdWithADoubleAndUnit* fCollimatorAngleCmd;
+    // UI command to set the rotation angle of the treatment head.
 
-  G4UIcmdWith3Vector* fGantryRotAxisCmd;
-  // UI command to set the rotation axis of the gantry.
+    G4UIcmdWith3Vector* fGantryRotAxisCmd;
+    // UI command to set the rotation axis of the gantry.
 
-  G4UIcmdWithADoubleAndUnit* fGantryAngleCmd;
-  // UI command to set the rotation angle of the gantry.
+    G4UIcmdWithADoubleAndUnit* fGantryAngleCmd;
+    // UI command to set the rotation angle of the gantry.
 
-  G4UIcmdWithABool* fAxialSymmetryXCmd;
-  // UI command to turn on/off the rotational symmetry around X.
+    G4UIcmdWithABool* fAxialSymmetryXCmd;
+    // UI command to turn on/off the rotational symmetry around X.
 
-  G4UIcmdWithABool* fAxialSymmetryYCmd;
-  // UI command to turn on/off the rotational symmetry around Y.
+    G4UIcmdWithABool* fAxialSymmetryYCmd;
+    // UI command to turn on/off the rotational symmetry around Y.
 
-  G4UIcmdWithABool* fAxialSymmetryZCmd;
-  // UI command to turn on/off the rotational symmetry around Z.
+    G4UIcmdWithABool* fAxialSymmetryZCmd;
+    // UI command to turn on/off the rotational symmetry around Z.
 };
 #endif
-

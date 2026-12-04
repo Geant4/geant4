@@ -41,9 +41,9 @@
 #ifndef GDMLOPTICKS_MYSENSORIDENTIFIER_HH
 #define GDMLOPTICKS_MYSENSORIDENTIFIER_HH
 
-//Opticks Headers
+// Opticks Headers
 #include "U4SensorIdentifier.h"
-//G4 Headers
+// G4 Headers
 #include "G4String.hh"
 // C++ Headers
 #include <map>
@@ -53,7 +53,6 @@
 class MySensorIdentifier : public U4SensorIdentifier
 {
   public:
-
     MySensorIdentifier(std::map<G4String, G4int>& ids);
     ~MySensorIdentifier();
     virtual void setLevel(G4int _level);
@@ -61,7 +60,6 @@ class MySensorIdentifier : public U4SensorIdentifier
     G4int getInstanceIdentity(const G4VPhysicalVolume*) const override;
 
   private:
-
     std::map<G4String, G4int>& fDetectIds;
     G4int ids = 0;
 };

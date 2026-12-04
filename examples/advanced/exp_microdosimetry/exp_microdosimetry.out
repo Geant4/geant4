@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -33,16 +33,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -87,22 +83,22 @@ End of Run User Vis Actions: none
 
 Some /vis commands (optionally) take a string to specify colour.
 "/vis/list" to see available colours.
+Detector type changed to Silicon
+Run /geometrySetup/applyChanges to apply
+Water phantom enabled
+Run /geometrySetup/applyChanges to apply
+All pending changes to geometry have been applied
 THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: G4EmLivermorePhysics
 THE FOLLOWING HADRONIC INELASTIC PHYSICS LIST HAS BEEN ACTIVATED: HadronPhysicsQGSP_BIC_HP()
 THE FOLLOWING HADRONIC INELASTIC PHYSICS LIST HAS BEEN ACTIVATED: G4IonBinaryCascadePhysics()
 THE FOLLOWING HADRONIC INELASTIC PHYSICS LIST HAS BEEN ACTIVATED: G4RadioactiveDecayPhysics()
 Outputting to a csv file
-Checking overlaps for volume DiaVol_phys:0 (G4Box) ... OK! 
-Checking overlaps for volume vacblock_phys:0 (G4Box) ... OK! 
-Checking overlaps for volume Bdl_phys:0 (G4Box) ... OK! 
-Checking overlaps for volume SV_phys1:0 (G4Box) ... OK! 
-Checking overlaps for volume SV_phys2:0 (G4Box) ... OK! 
-Checking overlaps for volume SV_phys3:0 (G4Box) ... OK! 
-Checking overlaps for volume SV_phys4:0 (G4Box) ... OK! 
-Checking overlaps for volume AlStrip_phys:0 (G4Box) ... OK! 
-Checking overlaps for volume GoldCylinder1_phys:0 (G4Tubs) ... OK! 
-Checking overlaps for volume GoldCylinder2_phys:0 (G4Tubs) ... OK! 
-Checking overlaps for volume GoldCylinder3_phys:0 (G4Tubs) ... OK! 
+Checking overlaps for volume PMMA_phys:0 (G4Box) ... OK! 
+Checking overlaps for volume SV_phys1:0 (G4Tubs) ... OK! 
+Checking overlaps for volume SV_phys2:0 (G4Tubs) ... OK! 
+Checking overlaps for volume SV_phys3:0 (G4Tubs) ... OK! 
+Checking overlaps for volume SV_phys4:0 (G4Tubs) ... OK! 
+Checking overlaps for volume oxyde_phys:0 (G4Box) ... OK! 
 
  hInelastic QGSP_BIC_HP  Thresholds: 
     0) between BIC and BERT for p, n over the interval 1 to 1.5 GeV. 
@@ -110,6 +106,12 @@ Checking overlaps for volume GoldCylinder3_phys:0 (G4Tubs) ... OK!
     2) between FTF/P and QGS/P over the interval 12 to 25 GeV. 
   -- quasiElastic: 1 for QGS  and 0 for FTF
 @@@ G4ParticleHPInelasticData instantiated for particle neutron data directory variable is G4NEUTRONHPDATA pointing to /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1
+NeutronHP: /Capture file for Z = 18, A = 36 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Capture/CrossSection/18_37_Argon
+NeutronHP: /Elastic file for Z = 18, A = 36 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Elastic/CrossSection/18_37_Argon
+NeutronHP: /Inelastic file for Z = 18, A = 36 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Inelastic/CrossSection/18_37_Argon
+NeutronHP: /Capture file for Z = 18, A = 38 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Capture/CrossSection/18_39_Argon
+NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Elastic/CrossSection/18_39_Argon
+NeutronHP: /Inelastic file for Z = 18, A = 38 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Inelastic/CrossSection/18_39_Argon
 =======================================================================
 ======                 Electromagnetic Physics Parameters      ========
 =======================================================================
@@ -126,7 +128,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -310,7 +311,6 @@ hIoni:  for proton  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
                Bragg : Emin=    0 eV  Emax=    2 MeV  deltaVI
           BetheBloch : Emin=    2 MeV Emax=  100 TeV  deltaVI
-      ===== Limit on energy threshold has been applied 
 
 hBrems:  for proton  XStype:1  SubType=3
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -347,7 +347,6 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
       StepFunction=(0.1, 0.001 mm), integ: 3, fluct: 1, linLossLim= 0.02
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
     LindhardSorensen : Emin=    0 eV  Emax=  100 TeV  deltaVI
-      ===== Limit on energy threshold has been applied 
 
 nuclearStopping:  for GenericIon SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -370,6 +369,23 @@ Use ANSTO fluorescence model                      0
 Threshold for very long decay time at rest        1e+60 y  
 ======================================================================
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+nuclearStopping:  for He3 SubType=8 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -382,11 +398,49 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV  deltaVI
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV  deltaVI
-      ===== Limit on energy threshold has been applied 
 
 nuclearStopping:  for alpha SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV  deltaVI
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -400,7 +454,6 @@ hIoni:  for anti_proton  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             ICRU73QO : Emin=    0 eV  Emax=    2 MeV  deltaVI
           BetheBloch : Emin=    2 MeV Emax=  100 TeV  deltaVI
-      ===== Limit on energy threshold has been applied 
 
 hBrems:  for anti_proton  XStype:1  SubType=3
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -422,6 +475,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
+
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
         WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=240 100 eV  - 100 TeV
@@ -434,7 +513,6 @@ hIoni:  for kaon+  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
                Bragg : Emin=    0 eV  Emax=1.05231 MeV  deltaVI
           BetheBloch : Emin=1.05231 MeV Emax=  100 TeV  deltaVI
-      ===== Limit on energy threshold has been applied 
 
 hBrems:  for kaon+  XStype:1  SubType=3
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -468,7 +546,6 @@ hIoni:  for kaon-  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             ICRU73QO : Emin=    0 eV  Emax=1.05231 MeV  deltaVI
           BetheBloch : Emin=1.05231 MeV Emax=  100 TeV  deltaVI
-      ===== Limit on energy threshold has been applied 
 
 hBrems:  for kaon-  XStype:1  SubType=3
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -502,7 +579,6 @@ muIoni:  for mu+  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
                Bragg : Emin=    0 eV  Emax=  200 keV  deltaVI
         MuBetheBloch : Emin=  200 keV Emax=  100 TeV  deltaVI
-      ===== Limit on energy threshold has been applied 
 
 muBrems:  for mu+  XStype:1  SubType=3
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -536,7 +612,6 @@ muIoni:  for mu-  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             ICRU73QO : Emin=    0 eV  Emax=  200 keV  deltaVI
         MuBetheBloch : Emin=  200 keV Emax=  100 TeV  deltaVI
-      ===== Limit on energy threshold has been applied 
 
 muBrems:  for mu-  XStype:1  SubType=3
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -557,6 +632,14 @@ CoulombScat:  for mu- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+NeutronHP: /Capture file for Z = 18, A = 36 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Capture/CrossSection/18_37_Argon
+NeutronHP: /Elastic file for Z = 18, A = 36 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Elastic/CrossSection/18_37_Argon
+NeutronHP: /Inelastic file for Z = 18, A = 36 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Inelastic/CrossSection/18_37_Argon
+NeutronHP: /Capture file for Z = 18, A = 38 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Capture/CrossSection/18_39_Argon
+NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Elastic/CrossSection/18_39_Argon
+NeutronHP: /Inelastic file for Z = 18, A = 38 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Inelastic/CrossSection/18_39_Argon
+NeutronHP: /Elastic file for Z = 18, A = 36 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Elastic/CrossSection/18_37_Argon
+NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Elastic/CrossSection/18_39_Argon
 
 =======================================================
 ======       ParticleHP Physics Parameters     ========
@@ -569,7 +652,7 @@ CoulombScat:  for mu- XStype:1 SubType=1 BuildTable=1
  Use WendtFissionModel           0
  Use NRESP71Model                0
  Use DBRC                        0
- PHP use Poisson                 0
+ Multiplicity (Poisson/BetweenInts/Bernoulli) 2
  PHP check                       1
  CHECK HP NAMES                  0
  Enable DEBUG                    0
@@ -577,6 +660,8 @@ CoulombScat:  for mu- XStype:1 SubType=1 BuildTable=1
 =======================================================
 
 @@@ G4ParticleHPInelastic instantiated for particle neutron/n    data directory is /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Inelastic
+NeutronHP: /Capture file for Z = 18, A = 36 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Capture/CrossSection/18_37_Argon
+NeutronHP: /Capture file for Z = 18, A = 38 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Capture/CrossSection/18_39_Argon
 
 msc:  for pi+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -590,7 +675,6 @@ hIoni:  for pi+  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
                Bragg : Emin=    0 eV  Emax=297.505 keV  deltaVI
           BetheBloch : Emin=297.505 keV Emax=  100 TeV  deltaVI
-      ===== Limit on energy threshold has been applied 
 
 hBrems:  for pi+  XStype:1  SubType=3
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -624,7 +708,6 @@ hIoni:  for pi-  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             ICRU73QO : Emin=    0 eV  Emax=297.505 keV  deltaVI
           BetheBloch : Emin=297.505 keV Emax=  100 TeV  deltaVI
-      ===== Limit on energy threshold has been applied 
 
 hBrems:  for pi-  XStype:1  SubType=3
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -645,6 +728,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV  deltaVI
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV  deltaVI
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -869,7 +978,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -886,35 +995,35 @@ Max 2J for sampling of angular correlations         10
 ========= Table of registered couples ============================
 
 Index : 0     used in the geometry : Yes
- Material : Galactic
+ Material : G4_AIR
  Range cuts        :  gamma  10 nm     e-  10 nm     e+  10 nm  proton 10 nm 
  Energy thresholds :  gamma  250 eV     e-  250 eV     e+  250 eV  proton 1 eV 
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
- Material : diamond
+ Material : G4_WATER
  Range cuts        :  gamma  10 nm     e-  10 nm     e+  10 nm  proton 10 nm 
  Energy thresholds :  gamma  250 eV     e-  250 eV     e+  250 eV  proton 1 eV 
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 2     used in the geometry : Yes
- Material : AlContact
+ Material : PMMA
  Range cuts        :  gamma  10 nm     e-  10 nm     e+  10 nm  proton 10 nm 
  Energy thresholds :  gamma  250 eV     e-  250 eV     e+  250 eV  proton 1 eV 
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 3     used in the geometry : Yes
- Material : AuContact
+ Material : G4_Si
  Range cuts        :  gamma  10 nm     e-  10 nm     e+  10 nm  proton 10 nm 
  Energy thresholds :  gamma  250 eV     e-  250 eV     e+  250 eV  proton 1 eV 
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 4     used in the geometry : Yes
- Material : dopant
+ Material : G4_SILICON_DIOXIDE
  Range cuts        :  gamma  10 nm     e-  10 nm     e+  10 nm  proton 10 nm 
  Energy thresholds :  gamma  250 eV     e-  250 eV     e+  250 eV  proton 1 eV 
  Region(s) which use this couple : 
@@ -930,21 +1039,96 @@ Index : 4     used in the geometry : Yes
 ... create ntuple booking : 102 ntupleId 2 - done
 ... create ntuple T column : edep ntupleId 2 - done
 ... create ntuple T column : len ntupleId 2 - done
+... create ntuple T column : copyNo ntupleId 2 - done
 ... create file : experimental_microdosimetry_nt_102.csv - done
 ... create ntuple booking : 103 ntupleId 3 - done
 ... create ntuple T column : AA ntupleId 3 - done
 ... create ntuple T column : ZZ ntupleId 3 - done
 ... create ntuple T column : KE ntupleId 3 - done
 ... create file : experimental_microdosimetry_nt_103.csv - done
-Simulating the Diamond detector with dimensions: 30 um width, 10 um thickness.
-Number of events = 1000
+Simulating the Silicon detector with dimensions: 30 um width, 10 um thickness.
+Number of events = 10
 ... write file : experimental_microdosimetry_nt_101.csv - done
 ... write file : experimental_microdosimetry_nt_102.csv - done
 ... write file : experimental_microdosimetry_nt_103.csv - done
 ... close file : experimental_microdosimetry_nt_101.csv - done
 ... close file : experimental_microdosimetry_nt_102.csv - done
 ... close file : experimental_microdosimetry_nt_103.csv - done
+... delete empty file : experimental_microdosimetry_nt_102.csv - done
 ... delete empty file : experimental_microdosimetry_nt_103.csv - done
+... clear files - done
+### Run 1 start.
+... open analysis file : experimental_microdosimetry.csv - done
+... create file : experimental_microdosimetry_nt_101.csv - done
+... create file : experimental_microdosimetry_nt_102.csv - done
+... create file : experimental_microdosimetry_nt_103.csv - done
+
+-------- WWWW ------- G4Exception-START -------- WWWW -------
+*** G4Exception : Analysis_W001
+      issued by : G4BaseAnalysisManager::SetFirstId
+Cannot set FirstId as its value was already used.
+*** This is just a warning message. ***
+-------- WWWW -------- G4Exception-END --------- WWWW -------
+
+... create ntuple booking : 101 ntupleId 4 - done
+... create ntuple T column : Ek ntupleId 4 - done
+
+-------- WWWW ------- G4Exception-START -------- WWWW -------
+*** G4Exception : Analysis_W001
+      issued by : G4CsvFileManager::CreateNtupleFile
+Ntuple filename experimental_microdosimetry_nt_101.csv is already in use.
+It will be replaced with : experimental_microdosimetry_nt_101_bis.csv
+*** This is just a warning message. ***
+-------- WWWW -------- G4Exception-END --------- WWWW -------
+
+... create file : experimental_microdosimetry_nt_101_bis.csv - done
+... create ntuple booking : 102 ntupleId 5 - done
+... create ntuple T column : edep ntupleId 5 - done
+... create ntuple T column : len ntupleId 5 - done
+... create ntuple T column : copyNo ntupleId 5 - done
+
+-------- WWWW ------- G4Exception-START -------- WWWW -------
+*** G4Exception : Analysis_W001
+      issued by : G4CsvFileManager::CreateNtupleFile
+Ntuple filename experimental_microdosimetry_nt_102.csv is already in use.
+It will be replaced with : experimental_microdosimetry_nt_102_bis.csv
+*** This is just a warning message. ***
+-------- WWWW -------- G4Exception-END --------- WWWW -------
+
+... create file : experimental_microdosimetry_nt_102_bis.csv - done
+... create ntuple booking : 103 ntupleId 6 - done
+... create ntuple T column : AA ntupleId 6 - done
+... create ntuple T column : ZZ ntupleId 6 - done
+... create ntuple T column : KE ntupleId 6 - done
+
+-------- WWWW ------- G4Exception-START -------- WWWW -------
+*** G4Exception : Analysis_W001
+      issued by : G4CsvFileManager::CreateNtupleFile
+Ntuple filename experimental_microdosimetry_nt_103.csv is already in use.
+It will be replaced with : experimental_microdosimetry_nt_103_bis.csv
+*** This is just a warning message. ***
+-------- WWWW -------- G4Exception-END --------- WWWW -------
+
+... create file : experimental_microdosimetry_nt_103_bis.csv - done
+Simulating the Silicon detector with dimensions: 30 um width, 10 um thickness.
+Number of events = 1000
+... write file : experimental_microdosimetry_nt_101.csv - done
+... write file : experimental_microdosimetry_nt_101_bis.csv - done
+... write file : experimental_microdosimetry_nt_102.csv - done
+... write file : experimental_microdosimetry_nt_102_bis.csv - done
+... write file : experimental_microdosimetry_nt_103.csv - done
+... write file : experimental_microdosimetry_nt_103_bis.csv - done
+... close file : experimental_microdosimetry_nt_101.csv - done
+... close file : experimental_microdosimetry_nt_101_bis.csv - done
+... close file : experimental_microdosimetry_nt_102.csv - done
+... close file : experimental_microdosimetry_nt_102_bis.csv - done
+... close file : experimental_microdosimetry_nt_103.csv - done
+... close file : experimental_microdosimetry_nt_103_bis.csv - done
+... delete empty file : experimental_microdosimetry_nt_101_bis.csv - done
+... delete empty file : experimental_microdosimetry_nt_102.csv - done
+... delete empty file : experimental_microdosimetry_nt_102_bis.csv - done
+... delete empty file : experimental_microdosimetry_nt_103.csv - done
+... delete empty file : experimental_microdosimetry_nt_103_bis.csv - done
 ... clear files - done
 Graphics systems deleted.
 Visualization Manager deleting...

@@ -12,7 +12,7 @@
 /run/dumpCouples
 # store physice table
 #  set store format : 0 binary   1 ascii
-/run/particle/setStoredInAscii 0 
+/run/particle/setStoredInAscii 0
 /control/shell mkdir -p physTableBinary
 /run/particle/storePhysicsTable physTableBinary
 #
@@ -26,7 +26,7 @@
 /run/dumpCouples
 # store physice table
 #  set store format : 0 binary   1 ascii
-/run/particle/setStoredInAscii 1 
+/run/particle/setStoredInAscii 1
 /control/shell mkdir -p physTableAscii
 /run/particle/storePhysicsTable physTableAscii
 #

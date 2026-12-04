@@ -26,8 +26,8 @@
 /// \file PeriodicBoundaryPhysics.hh
 /// \brief Definition of the PeriodicBoundaryPhysics class
 
-#ifndef PeriodicBoundaryPhysics_hh
-#define PeriodicBoundaryPhysics_hh 1
+#ifndef PERIODICBOUNDARYPHYSICS_HH
+#define PERIODICBOUNDARYPHYSICS_HH
 
 #include "G4VPhysicsConstructor.hh"
 

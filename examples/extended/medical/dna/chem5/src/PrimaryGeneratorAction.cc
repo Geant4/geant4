@@ -75,7 +75,8 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  if (anEvent->GetEventID() == 0) {
+  if (anEvent->GetEventID() == 0)
+  {
     G4cout << "Particle: " << fParticleGun->GetParticleDefinition()->GetParticleName() << " with "
            << G4BestUnit(fParticleGun->GetParticleEnergy(), "Energy") << G4endl;
   }

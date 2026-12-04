@@ -131,7 +131,8 @@ void HistoManager::BeginOfRun()
 
 void HistoManager::EndOfRun()
 {
-  if (fVerbose > 0) {
+  if (fVerbose > 0)
+  {
     G4cout << "HistoManager: End of run actions are started" << G4endl;
   }
 
@@ -141,16 +142,19 @@ void HistoManager::EndOfRun()
     G4ParticleTable::GetParticleTable()->FindParticle(fParticleName);
 
   G4cout << "### Fill Cross Sections for " << fParticleName << " off " << fElementName << G4endl;
-  if (fVerbose > 0) {
+  if (fVerbose > 0)
+  {
     G4cout << "-------------------------------------------------------------" << G4endl;
     G4cout << "    N     E(MeV)   Elastic(b)   Inelastic(b)";
-    if (particle == fNeutron) {
+    if (particle == fNeutron)
+    {
       G4cout << " Capture(b)   Fission(b)";
     }
     G4cout << "   Total(b)" << G4endl;
     G4cout << "-------------------------------------------------------------" << G4endl;
   }
-  if (!particle || !elm) {
+  if (!particle || !elm)
+  {
     G4cout << "HistoManager WARNING Particle or element undefined" << G4endl;
     return;
   }
@@ -175,11 +179,13 @@ void HistoManager::EndOfRun()
   G4int i;
 
   G4double coeff = 1.0;
-  if (fTargetMaterial) {
+  if (fTargetMaterial)
+  {
     coeff = fTargetMaterial->GetDensity() * cm2 / g;
   }
 
-  for (i = 0; i < fBinsE; i++) {
+  for (i = 0; i < fBinsE; i++)
+  {
     x += de;
     e = std::pow(10., x) * MeV;
     if (fVerbose > 0) G4cout << std::setw(5) << i << std::setw(12) << e;
@@ -191,13 +197,15 @@ void HistoManager::EndOfRun()
     xtot += xs;
     if (fVerbose > 0) G4cout << " " << std::setw(12) << xs / barn;
     fAnalysisManager->FillH1(4, x, xs / barn);
-    if (fTargetMaterial) {
+    if (fTargetMaterial)
+    {
       xs = store->GetInelasticCrossSectionPerVolume(particle, e, fTargetMaterial);
       fAnalysisManager->FillH1(9, x, xs / coeff);
       xs = store->GetElasticCrossSectionPerVolume(particle, e, fTargetMaterial);
       fAnalysisManager->FillH1(10, x, xs / coeff);
     }
-    if (particle == fNeutron) {
+    if (particle == fNeutron)
+    {
       xs = store->GetCaptureCrossSectionPerAtom(particle, e, elm, mat);
       xtot += xs;
       if (fVerbose > 0) G4cout << " " << std::setw(12) << xs / barn;
@@ -214,7 +222,8 @@ void HistoManager::EndOfRun()
   }
 
   x = p1 - dp * 0.5;
-  for (i = 0; i < fBinsP; i++) {
+  for (i = 0; i < fBinsP; i++)
+  {
     x += dp;
     p = std::pow(10., x) * GeV;
     e = std::sqrt(p * p + mass * mass) - mass;
@@ -223,7 +232,8 @@ void HistoManager::EndOfRun()
     xs = store->GetInelasticCrossSectionPerAtom(particle, e, elm, mat);
     fAnalysisManager->FillH1(3, x, xs / barn);
   }
-  if (fVerbose > 0) {
+  if (fVerbose > 0)
+  {
     G4cout << "-------------------------------------------------------------" << G4endl;
   }
   G4cout.precision(prec);
@@ -232,10 +242,12 @@ void HistoManager::EndOfRun()
   fAnalysisManager->Clear();
 
   G4bool extra = true;
-  if (fTargetMaterial && extra) {
+  if (fTargetMaterial && extra)
+  {
     G4double E = 5 * GeV;
     G4double cross = store->GetInelasticCrossSectionPerVolume(particle, E, fTargetMaterial);
-    if (cross <= 0.0) {
+    if (cross <= 0.0)
+    {
       cross = 1.e-100;
     }
     G4cout << "### " << particle->GetParticleName() << " " << E / GeV << " GeV on "

@@ -31,13 +31,13 @@
 #include "PhysicsListMessenger.hh"
 
 #include "PhysicsList.hh"
+
 #include "G4UIcmdWithAString.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 PhysicsListMessenger::PhysicsListMessenger(PhysicsList* pPhys)
-  : G4UImessenger()
-  , fPhysicsList(pPhys)
+  : G4UImessenger(), fPhysicsList(pPhys)
 {
   fPhysDir = new G4UIdirectory("/tomography/phys/");
   fPhysDir->SetGuidance("physics list commands");
@@ -61,7 +61,7 @@ PhysicsListMessenger::~PhysicsListMessenger()
 
 void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if(command == fListCmd)
+  if (command == fListCmd)
   {
     fPhysicsList->AddPhysicsList(newValue);
   }

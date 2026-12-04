@@ -123,7 +123,8 @@ void Analysis::Save(const G4String& fname)
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void Analysis::FillIncident(const G4ThreeVector& p)
 {
-  if (!fincidentFlag) {
+  if (!fincidentFlag)
+  {
     fincident_map->Fill(p.x() / cm, p.y() / cm);
     fincident_x_hist->Fill(p.x() / cm);
 
@@ -137,10 +138,12 @@ void Analysis::FillDose(const G4ThreeVector& p, G4double dedx)
   const G4double Z0 = 25. * cm;
   const G4double dxy = 10. * mm;
 
-  if (std::abs(p.y()) < dxy) {
+  if (std::abs(p.y()) < dxy)
+  {
     fdose_map->Fill((p.z() + Z0) / cm, p.x() / cm, dedx / GeV);
 
-    if (std::abs(p.x()) < dxy) {
+    if (std::abs(p.x()) < dxy)
+    {
       fdose_hist->Fill((p.z() + Z0) / cm, dedx / GeV);
     }
   }

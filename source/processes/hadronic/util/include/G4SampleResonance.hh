@@ -43,6 +43,10 @@
 
 class G4SampleResonance
 {
+    using G4MinMassMap =
+      std::map<const G4ParticleDefinition*, G4double, std::less<const G4ParticleDefinition*>>;
+    using G4MinMassMapIterator = G4MinMassMap::const_iterator;
+
   public:
 
     G4double GetMinimumMass(const G4ParticleDefinition* p) const;
@@ -67,17 +71,6 @@ class G4SampleResonance
     {
       return 0.5 * gamma * std::tan(0.5 * x / gamma) + m0;
     }
-
-  public:
-
-    typedef std::map<const G4ParticleDefinition*, G4double,
-                     std::less<const G4ParticleDefinition*>>::const_iterator minMassMapIterator;
-    typedef std::map<const G4ParticleDefinition*, G4double, std::less<const G4ParticleDefinition*>>
-      minMassMapType;
-
-  private:
-
-    static G4ThreadLocal minMassMapType* minMassCache_G4MT_TLS_;
 };
 
 #endif

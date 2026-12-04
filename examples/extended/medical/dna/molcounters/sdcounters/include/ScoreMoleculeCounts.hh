@@ -39,14 +39,14 @@
 // Author: Christian Velten (2026)
 //
 
-#ifndef ScoreMoleculeCounts_hh
-#define ScoreMoleculeCounts_hh 1
-
-#include "G4VPrimitiveMoleculeScorer.hh"
+#ifndef SCOREMOLECULECOUNTS_HH
+#define SCOREMOLECULECOUNTS_HH
 
 #include "MoleculeCounter.hh"
 
-//------------------------------------------------------------------------------
+#include "G4VPrimitiveMoleculeScorer.hh"
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 class ScoreMoleculeCounts
   : public G4VPrimitiveMoleculeScorer<MoleculeCounter, MoleculeCounterIndex, G4String, G4String>
@@ -55,7 +55,8 @@ class ScoreMoleculeCounts
     ScoreMoleculeCounts(G4String, G4String, G4int = 0);
     ~ScoreMoleculeCounts() override = default;
 
-    std::tuple<G4String, G4String> ConvertCounterIndexToKey(const MoleculeCounterIndex&) const override;
+    std::tuple<G4String, G4String>
+    ConvertCounterIndexToKey(const MoleculeCounterIndex&) const override;
     void WriteWithAnalysisManager() const override;
 
   private:

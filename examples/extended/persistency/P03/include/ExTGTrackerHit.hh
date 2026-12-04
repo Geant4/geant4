@@ -26,8 +26,8 @@
 /// \file ExTGTrackerHit.hh
 /// \brief Definition of the ExTGTrackerHit class
 
-#ifndef ExTGTrackerHit_h
-#define ExTGTrackerHit_h 1
+#ifndef EXTGTRACKERHIT_H
+#define EXTGTRACKERHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"

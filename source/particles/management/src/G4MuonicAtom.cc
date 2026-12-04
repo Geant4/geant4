@@ -35,17 +35,17 @@
 // clang-format off
 G4MuonicAtom::G4MuonicAtom(
        const G4String&     aName,        G4double            mass,
-       G4double            width,        G4double            charge,   
-       G4int               iSpin,        G4int               iParity,    
-       G4int               iConjugation, G4int               iIsospin,   
+       G4double            width,        G4double            charge,
+       G4int               iSpin,        G4int               iParity,
+       G4int               iConjugation, G4int               iIsospin,
        G4int               iIsospin3,    G4int               gParity,
-       const G4String&     pType,        G4int               lepton,      
+       const G4String&     pType,        G4int               lepton,
        G4int               baryon,       G4int               encoding,
        G4bool              stable,       G4double            lifeTime,
        G4DecayTable        *decaytable,  G4bool              shortlived,
        const G4String&     subType,      G4Ions const*       baseion,
        G4int               anti_encoding,
-       G4double            excitation, 
+       G4double            excitation,
        G4int               isomer,
        G4double            DIOLifeTime,
        G4double            NCLifeTime

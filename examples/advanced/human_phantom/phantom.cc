@@ -26,27 +26,26 @@
 // Maintener (since 2007): S. Guatelli,University of Wollongong, Australia
 // Contributions by F. Ambroglini, INFN Perugia, Italy
 
-#include <stdexcept>
-
-#include "globals.hh"
-
-#include "G4UImanager.hh"
-#include "G4UIsession.hh"
-#include "G4TransportationManager.hh"
-#include "G4VisExecutive.hh"
-#include "G4UIExecutive.hh"
+#include "G4HumanPhantomActionInitialization.hh"
 #include "G4HumanPhantomConstruction.hh"
 #include "G4HumanPhantomPhysicsList.hh"
-#include "G4HumanPhantomActionInitialization.hh"
 #include "G4RunManagerFactory.hh"
+#include "G4TransportationManager.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4UIsession.hh"
+#include "G4VisExecutive.hh"
+#include "globals.hh"
 
-int main(int argc,char** argv)
+#include <stdexcept>
+
+int main(int argc, char** argv)
 {
   auto* runManager = G4RunManagerFactory::CreateRunManager();
   G4int nThreads = 4;
   runManager->SetNumberOfThreads(nThreads);
-  
- // Set mandatory initialization classes
+
+  // Set mandatory initialization classes
   auto* userPhantom = new G4HumanPhantomConstruction();
   runManager->SetUserInitialization(userPhantom);
 
@@ -54,31 +53,30 @@ int main(int argc,char** argv)
 
   G4VisManager* visManager = new G4VisExecutive;
   visManager->Initialize();
- 
+
   auto* actions = new G4HumanPhantomActionInitialization();
   runManager->SetUserInitialization(actions);
 
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (argc==1)   // Define UI session for interactive mode.
-    { 
-
-      G4cout << " UI session starts ..." << G4endl;
-      auto* ui = new G4UIExecutive(argc, argv);
-      UImanager->ApplyCommand("/control/execute default.mac");     
-      ui->SessionStart();
-      delete ui;
-    }
-  else           // Batch mode
-    { 
-      G4String command = "/control/execute ";
-      G4String fileName = argv[1];
-      UImanager -> ApplyCommand(command+fileName);
-    }     
+  if (argc == 1)  // Define UI session for interactive mode.
+  {
+    G4cout << " UI session starts ..." << G4endl;
+    auto* ui = new G4UIExecutive(argc, argv);
+    UImanager->ApplyCommand("/control/execute default.mac");
+    ui->SessionStart();
+    delete ui;
+  }
+  else  // Batch mode
+  {
+    G4String command = "/control/execute ";
+    G4String fileName = argv[1];
+    UImanager->ApplyCommand(command + fileName);
+  }
 
   delete visManager;
 
-delete runManager;
+  delete runManager;
 
-return 0;
+  return 0;
 }

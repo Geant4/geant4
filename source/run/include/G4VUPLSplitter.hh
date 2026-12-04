@@ -118,14 +118,27 @@ class G4VUPLSplitter
     }
 
     // Invoked by all threads to free the subinstance array.
-    void FreeWorker()
+    void FreeWorker() { FreeWorker(nullptr); }
+
+    // Release resources in every initialized slot before freeing the array.
+    // The caller supplies cleanup only for data owned by this workspace;
+    // copied modular-physics-list pointers remain owned by the master.
+    void FreeWorker(void (*cleanup)(T&))
     {
       if (offset == nullptr)
       {
         return;
       }
+      if (cleanup != nullptr)
+      {
+        for (G4int i = 0; i < workertotalspace; ++i)
+        {
+          cleanup(offset[i]);
+        }
+      }
       free(offset);
       offset = nullptr;
+      workertotalspace = 0;
     }
 
     T* GetOffset() { return offset; }

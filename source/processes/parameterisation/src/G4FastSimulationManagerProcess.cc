@@ -204,11 +204,16 @@ void G4FastSimulationManagerProcess::StartTracking(G4Track* track)
   fGhostNavigator = transportationManager->GetNavigator(fWorldVolume);
   fIsGhostGeometry = (fGhostNavigator != transportationManager->GetNavigatorForTracking());
   if (fIsGhostGeometry)
+  {
     fGhostNavigatorIndex = transportationManager->ActivateNavigator(fGhostNavigator);
+    // -- The path finder is only needed to navigate the ghost world.
+    // -- PrepareNewTrack() enables parallel navigation so call it only for a ghost world.
+    fPathFinder->PrepareNewTrack(track->GetPosition(), track->GetMomentumDirection());
+  }
   else
+  {
     fGhostNavigatorIndex = -1;
-
-  fPathFinder->PrepareNewTrack(track->GetPosition(), track->GetMomentumDirection());
+  }
 }
 
 void G4FastSimulationManagerProcess::EndTracking()

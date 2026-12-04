@@ -157,11 +157,13 @@ void PhysicsList::ConstructEM()
 
   auto myParticleIterator = GetParticleIterator();
   myParticleIterator->reset();
-  while ((*myParticleIterator)()) {
+  while ((*myParticleIterator)())
+  {
     G4ParticleDefinition* particle = myParticleIterator->value();
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "e-") {
+    if (particleName == "e-")
+    {
       // **********************************************************
       // Instanciate models
       // **********************************************************

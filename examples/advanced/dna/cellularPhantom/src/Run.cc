@@ -47,12 +47,12 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-Run::Run()
-:G4Run()
+Run::Run() : G4Run()
 {
   G4int nbVoxel = CellParameterisation::Instance()->GetPhantomTotalPixels();
   fVoxelEdeposit = new G4double[nbVoxel];
-  for (G4int i=0; i<nbVoxel; ++i) fVoxelEdeposit[i] = 0;
+  for (G4int i = 0; i < nbVoxel; ++i)
+    fVoxelEdeposit[i] = 0;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -70,7 +70,7 @@ void Run::Merge(const G4Run* run)
 
   // Accumulate energy deposits per voxel
   G4int nbVoxel = CellParameterisation::Instance()->GetPhantomTotalPixels();
-  for (G4int i=0; i<nbVoxel; ++i)
+  for (G4int i = 0; i < nbVoxel; ++i)
     fVoxelEdeposit[i] += localRun->fVoxelEdeposit[i];
 
   G4Run::Merge(run);
@@ -80,12 +80,12 @@ void Run::Merge(const G4Run* run)
 
 void Run::EndOfRun()
 {
-  G4double nrjRed=0;
-  G4double doseRed=0;
-  G4double nrjGreen=0;
-  G4double doseGreen=0;
-  G4double nrjBlue=0;
-  G4double doseBlue=0;
+  G4double nrjRed = 0;
+  G4double doseRed = 0;
+  G4double nrjGreen = 0;
+  G4double doseGreen = 0;
+  G4double nrjBlue = 0;
+  G4double doseBlue = 0;
 
   fMyPhantomParam = CellParameterisation::Instance();
 
@@ -99,18 +99,18 @@ void Run::EndOfRun()
     {
       if (fMyPhantomParam->GetMaterial(i) == 1)
       {
-        nrjRed=nrjRed+fVoxelEdeposit[i];
-        doseRed=doseRed+(fVoxelEdeposit[i]/redMassTot);
+        nrjRed = nrjRed + fVoxelEdeposit[i];
+        doseRed = doseRed + (fVoxelEdeposit[i] / redMassTot);
       }
       else if (fMyPhantomParam->GetMaterial(i) == 2)
       {
-        nrjGreen=nrjGreen+fVoxelEdeposit[i];
-        doseGreen=doseGreen+(fVoxelEdeposit[i]/greenMassTot);
+        nrjGreen = nrjGreen + fVoxelEdeposit[i];
+        doseGreen = doseGreen + (fVoxelEdeposit[i] / greenMassTot);
       }
       else if (fMyPhantomParam->GetMaterial(i) == 3)
       {
-        nrjBlue=nrjBlue+fVoxelEdeposit[i];
-        doseBlue=doseBlue+(fVoxelEdeposit[i]/blueMassTot);
+        nrjBlue = nrjBlue + fVoxelEdeposit[i];
+        doseBlue = doseBlue + (fVoxelEdeposit[i] / blueMassTot);
       }
     }
   }
@@ -128,14 +128,14 @@ void Run::EndOfRun()
   G4cout << "  Total number of GREEN voxels in phantom     = " << numberVoxGreen << G4endl;
   G4cout << "  Total number of BLUE voxels in phantom      = " << numberVoxBlue << G4endl;
   G4cout << G4endl;
-  G4cout << "  Total absorbed energy in RED   voxels (MeV) = "  << nrjRed/MeV << G4endl;
-  G4cout << "  Total absorbed energy in GREEN voxels (MeV) = "  << nrjGreen/MeV << G4endl;
-  G4cout << "  Total absorbed energy in BLUE  voxels (MeV) = "  << nrjBlue/MeV << G4endl;
+  G4cout << "  Total absorbed energy in RED   voxels (MeV) = " << nrjRed / MeV << G4endl;
+  G4cout << "  Total absorbed energy in GREEN voxels (MeV) = " << nrjGreen / MeV << G4endl;
+  G4cout << "  Total absorbed energy in BLUE  voxels (MeV) = " << nrjBlue / MeV << G4endl;
   G4cout << G4endl;
-  G4cout << "  Total absorbed dose   in RED   voxels (Gy)  = "  << doseRed/(joule/kg) << G4endl;
-  G4cout << "  Total absorbed dose   in GREEN voxels (Gy)  = "  << doseGreen/(joule/kg) << G4endl;
-  G4cout << "  Total absorbed dose   in BLUE  voxels (Gy)  = "  << doseBlue/(joule/kg) << G4endl;
+  G4cout << "  Total absorbed dose   in RED   voxels (Gy)  = " << doseRed / (joule / kg) << G4endl;
+  G4cout << "  Total absorbed dose   in GREEN voxels (Gy)  = " << doseGreen / (joule / kg)
+         << G4endl;
+  G4cout << "  Total absorbed dose   in BLUE  voxels (Gy)  = " << doseBlue / (joule / kg) << G4endl;
   G4cout << G4endl;
   G4cout << "------------------------------------------------------------" << G4endl;
-
 }

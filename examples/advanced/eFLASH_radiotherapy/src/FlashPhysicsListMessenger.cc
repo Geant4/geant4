@@ -28,40 +28,33 @@
 #include "FlashPhysicsListMessenger.hh"
 
 #include "FlashPhysicsList.hh"
-#include "G4UIdirectory.hh"
+
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
+#include "G4UIdirectory.hh"
 
 /////////////////////////////////////////////////////////////////////////////
-FlashPhysicsListMessenger::FlashPhysicsListMessenger(FlashPhysicsList* pPhys)
-:pPhysicsList(pPhys)
+FlashPhysicsListMessenger::FlashPhysicsListMessenger(FlashPhysicsList* pPhys) : pPhysicsList(pPhys)
 {
   physDir = new G4UIdirectory("/Physics/");
   physDir->SetGuidance("Commands to activate physics models and set cuts");
-   
 
-  pListCmd = new G4UIcmdWithAString("/Physics/addPhysics",this);  
+  pListCmd = new G4UIcmdWithAString("/Physics/addPhysics", this);
   pListCmd->SetGuidance("Add physics list.");
-  pListCmd->SetParameterName("PList",true);
-  pListCmd->AvailableForStates(G4State_PreInit);  
-
- 
+  pListCmd->SetParameterName("PList", true);
+  pListCmd->AvailableForStates(G4State_PreInit);
 }
 
 FlashPhysicsListMessenger::~FlashPhysicsListMessenger()
 {
-  
   delete pListCmd;
-  delete physDir;    
-
+  delete physDir;
 }
 
-void FlashPhysicsListMessenger::SetNewValue(G4UIcommand* command,
-                                          G4String newValue)
-{       
- 
-
-  if( command == pListCmd )
-   { pPhysicsList->AddPhysicsList(newValue);}
-
+void FlashPhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
+  if (command == pListCmd)
+  {
+    pPhysicsList->AddPhysicsList(newValue);
+  }
 }

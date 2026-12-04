@@ -150,7 +150,7 @@ List of fixes included in this public patch since the public release 7.1:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 7.1.
   o  Technical notes distributed for release 7.1 are also applicable and

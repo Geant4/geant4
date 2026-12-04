@@ -37,8 +37,8 @@
 ////////////////////////////////////////////////////////////////////////
 //
 
-#ifndef HistoManagerMessenger_h
-#define HistoManagerMessenger_h 1
+#ifndef HISTOMANAGERMESSENGER_H
+#define HISTOMANAGERMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

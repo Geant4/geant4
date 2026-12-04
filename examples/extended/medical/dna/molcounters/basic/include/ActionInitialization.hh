@@ -39,8 +39,8 @@
 // Author: Christian Velten (2025)
 //
 
-#ifndef ActionInitialization_hh
-#define ActionInitialization_hh 1
+#ifndef ACTIONINITIALIZATION_HH
+#define ACTIONINITIALIZATION_HH
 
 #include "G4Types.hh"
 #include "G4VUserActionInitialization.hh"

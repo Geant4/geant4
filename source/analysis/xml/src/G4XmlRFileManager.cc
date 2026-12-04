@@ -32,7 +32,7 @@
 #include "G4AnalysisUtilities.hh"
 #include "G4XmlHnRFileManager.hh"
 
-#include "toolx/raxml"
+#include "toolx/raxml.hh"
 
 using namespace G4Analysis;
 using namespace tools;

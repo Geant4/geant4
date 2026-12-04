@@ -30,8 +30,8 @@
 /gun/energy 1000 GeV
 #
 /analysis/setFileName mutev
-/analysis/h1/set 14  100 -5.0  +5.0 mm		#x-position at exit  
-/analysis/h1/set 15  100  0.  +10.0 mm		#radius at exit  
+/analysis/h1/set 14  100 -5.0  +5.0 mm		#x-position at exit
+/analysis/h1/set 15  100  0.  +10.0 mm		#radius at exit
 #
 /testem/stack/killSecondaries 2
 #

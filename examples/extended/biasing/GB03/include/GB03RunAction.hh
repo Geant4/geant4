@@ -26,8 +26,8 @@
 /// \file GB03RunAction.hh
 /// \brief Definition of the GB03RunAction class
 
-#ifndef GB03RunAction_h
-#define GB03RunAction_h 1
+#ifndef GB03RUNACTION_H
+#define GB03RUNACTION_H
 
 #include "G4UserRunAction.hh"
 

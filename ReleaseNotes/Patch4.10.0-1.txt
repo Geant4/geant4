@@ -92,7 +92,7 @@ List of fixes included in this public patch since the public release 10.0:
     + Fixed Coverity defects in G4Physics2DVector::Retrieve().
     + Implemented workaround to guarantee G4cout/G4cerr are initialized
       correctly before main function.
-    + Added protections to avoid core dumps caused by division by zero 
+    + Added protections to avoid core dumps caused by division by zero
       and other minor updates in G4ConvergenceTester.
     + Updated date and version for 10.0.p01.
 
@@ -114,8 +114,8 @@ List of fixes included in this public patch since the public release 10.0:
         is inkoved in a unit test.
       o Fixed Coverity report in G4LivermorePhotoElectricModel.
     + Standard:
-      o Bug fix in G4UrbanMscModel; 1st normal step in StepLimitType 2 mode   
-        was not randomized. 
+      o Bug fix in G4UrbanMscModel; 1st normal step in StepLimitType 2 mode
+        was not randomized.
         Move methods ComputeTheta0,SimpleScattering(), SampleDisplacement(),
         LatCorrelation() to be inlined for small CPU speedup.
       o Fix in G4UniversalFluctuation for energy loss for extreme small cuts.
@@ -178,7 +178,7 @@ List of fixes included in this public patch since the public release 10.0:
       o G4BinaryLightIoncascade::FuseNucleiAndPrompound(): added protection at
         low energy: available energy is not sufficient to create a fragment.
       o G4BinaryLightIonReaction: fix for Coverity report on small leak.
-      o Added printout of particle name in check for valid type of projectile 
+      o Added printout of particle name in check for valid type of projectile
         in G4BinaryCasacde::ApplyYourself().
     + models/de_excitation:
       o G4ExcitationHandler: fixed minor memory leak in the case when
@@ -325,7 +325,7 @@ List of fixes included in this public patch since the public release 10.0:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.0.
   o  Technical notes distributed for release 10.0 are also applicable and

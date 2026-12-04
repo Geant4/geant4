@@ -26,8 +26,8 @@
 /// \file SAXSEventAction.hh
 /// \brief Definition of the SAXSEventAction class
 
-#ifndef SAXSEventAction_h
-#define SAXSEventAction_h 1
+#ifndef SAXSEVENTACTION_H
+#define SAXSEVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"

@@ -44,8 +44,8 @@
 //----------------------------------------------------------------------------
 //
 
-#ifndef HistoManager_h
-#define HistoManager_h 1
+#ifndef HISTOMANAGER_H
+#define HISTOMANAGER_H
 
 #include "G4AnalysisManager.hh"
 #include "G4Material.hh"
@@ -119,42 +119,48 @@ inline void HistoManager::SetElementName(const G4String& name)
 
 inline void HistoManager::SetNumberOfBinsE(G4int val)
 {
-  if (val > 0) {
+  if (val > 0)
+  {
     fBinsE = val;
   }
 }
 
 inline void HistoManager::SetNumberOfBinsP(G4int val)
 {
-  if (val > 0) {
+  if (val > 0)
+  {
     fBinsP = val;
   }
 }
 
 inline void HistoManager::SetMinKinEnergy(G4double val)
 {
-  if (val > 0 && val < fMaxKinEnergy) {
+  if (val > 0 && val < fMaxKinEnergy)
+  {
     fMinKinEnergy = val;
   }
 }
 
 inline void HistoManager::SetMaxKinEnergy(G4double val)
 {
-  if (val > fMinKinEnergy) {
+  if (val > fMinKinEnergy)
+  {
     fMaxKinEnergy = val;
   }
 }
 
 inline void HistoManager::SetMinMomentum(G4double val)
 {
-  if (val > 0 && val < fMaxMomentum) {
+  if (val > 0 && val < fMaxMomentum)
+  {
     fMinMomentum = val;
   }
 }
 
 inline void HistoManager::SetMaxMomentum(G4double val)
 {
-  if (val > fMinMomentum) {
+  if (val > fMinMomentum)
+  {
     fMaxMomentum = val;
   }
 }

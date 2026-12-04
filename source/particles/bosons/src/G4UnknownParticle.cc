@@ -60,9 +60,9 @@ G4UnknownParticle* G4UnknownParticle::Definition()
     //             shortlived      subType    anti_encoding
     // clang-format off
    anInstance = new G4ParticleDefinition(
-	         name,         0.0*MeV,       0.0*MeV,         0.0, 
-		    0,               0,             0,          
-		    0,               0,             0,             
+	         name,         0.0*MeV,       0.0*MeV,         0.0,
+		    0,               0,             0,
+		    0,               0,             0,
 	   "geantino",               0,             0,           0,
 		 true,            -1.0,          nullptr,
 		false,      "geantino",            0

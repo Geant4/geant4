@@ -34,7 +34,7 @@
 #include "G4VRFileManager.hh"
 #include "globals.hh"
 
-#include "toolx/raxml"
+#include "toolx/raxml.hh"
 
 #include <string_view>
 

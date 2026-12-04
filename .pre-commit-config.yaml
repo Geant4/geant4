@@ -1,0 +1,38 @@
+# See https://pre-commit.com for more information
+# See https://pre-commit.com/hooks.html for more hooks
+
+# Globally exclude imported third-party code.
+# Largely follows clang-format exclusions.
+# Note it does mean these are also excluded in all other hooks!
+exclude: |
+  (?x)^source/(
+      externals/(clhep|expat|ptl|zlib)|
+      processes/hadronic/models/(lend|inclxx|nudex)
+  )/
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0 , 9 Aug 2025
+    hooks:
+    # Matches Ghostflow Check
+    - id: check-added-large-files
+      args: ['--maxkb=200']
+    - id: check-case-conflict
+    - id: check-merge-conflict
+    - id: check-yaml
+    - id: end-of-file-fixer
+      exclude: &ws_exclude |
+        (?x)(
+          (?i:\.(ascii|data?|dcm|g4dcm|gmk|out|pdb)$)|
+          (^|/)GNUmakefile$
+        )
+    - id: trailing-whitespace
+      exclude: *ws_exclude
+
+  # clang-formatting
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: dd18dad857d6133e90bbe478f4f2f22ec0030269 # v22.1.5, 18 May 2026
+    hooks:
+    - id: clang-format
+      types_or: [file]
+      files: \.(cc|hh|icc)$

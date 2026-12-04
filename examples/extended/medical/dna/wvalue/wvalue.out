@@ -10,7 +10,7 @@
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -32,16 +32,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -128,7 +124,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      600 MeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -241,7 +236,7 @@ Rayl:  for gamma SubType=11 BuildTable=1
 
 msc:  for e-  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-  GoudsmitSaunderson : Emin=    1 MeV Emax=  600 MeV Nbins=60   1 MeV - 600 MeV
+  GoudsmitSaunderson : Emin=   10 MeV Emax=  600 MeV Nbins=40  10 MeV - 600 MeV
           StepLim=SafetyPlus Rfact=0.08 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
 
 eIoni:  for e-  XStype:1  SubType=2
@@ -367,6 +362,19 @@ nuclearStopping:  for GenericIon SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  600 MeV  deltaVI
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    1 MeV Emax=  600 MeV
@@ -457,6 +465,24 @@ hIoni:  for anti_proton  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             ICRU73QO : Emin=    0 eV  Emax=    2 MeV  deltaVI
           BetheBloch : Emin=    2 MeV Emax=  600 MeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    1 MeV Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          BetheBloch : Emin=199.901 MeV Emax=  600 MeV  deltaVI
+
+deuteron_G4DNAIonisation:  for deuteron SubType=53 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNARuddIonisationExtendedModel : Emin=    0 eV  Emax=199.901 MeV  deltaRudd Fluo
+          DummyModel : Emin=199.901 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 helium_G4DNAElastic:  for helium SubType=51 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -584,6 +610,19 @@ hIoni:  for pi-  XStype:3  SubType=2
             ICRU73QO : Emin=    0 eV  Emax=297.505 keV  deltaVI
           BetheBloch : Emin=297.505 keV Emax=  600 MeV  deltaVI
 
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  600 MeV  deltaVI
+
  ======================== run summary =====================
 
  The run is 1000 e- of 12.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
@@ -595,7 +634,7 @@ hIoni:  for pi-  XStype:3  SubType=2
  Total Energy deposited        = 12.000 eV  +- 0.002 meV
 
  Track length of primary track = 11.216 nm  +- 11.589 nm 
- Projected range               = 2.546 Ang +- 1.407 nm 
+ Projected range               = 2.848 Ang +- 1.392 nm 
 
  Nb of steps of primary track  = 62.40 +- 62.40
 
@@ -612,7 +651,7 @@ hIoni:  for pi-  XStype:3  SubType=2
  Total Energy deposited        = 15.000 eV  +- 0.002 meV
 
  Track length of primary track = 8.016 nm  +- 7.762 nm 
- Projected range               = 2.848 Ang +- 1.204 nm 
+ Projected range               = 2.340 Ang +- 1.196 nm 
 
  Nb of steps of primary track  = 41.46 +- 38.67
 
@@ -622,306 +661,306 @@ hIoni:  for pi-  XStype:3  SubType=2
 
  The run is 1000 e- of 20.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 0.433 +- 0.495
+ Nb of ionisations = 0.462 +- 0.499
 
- w = 46.189 eV  +- 52.855 eV 
+ w = 43.290 eV  +- 46.715 eV 
 
  Total Energy deposited        = 20.000 eV  +- 0.003 meV
 
- Track length of primary track = 10.808 nm  +- 12.053 nm 
- Projected range               = 2.911 Ang +- 1.425 nm 
+ Track length of primary track = 8.078 nm  +- 8.688 nm 
+ Projected range               = 2.427 Ang +- 1.228 nm 
 
- Nb of steps of primary track  = 55.41 +- 65.21
+ Nb of steps of primary track  = 39.78 +- 44.57
 
- Step size                     = 1.972 Ang +- 53032.372 fm 
+ Step size                     = 1.981 Ang +- 60005.904 fm 
 
  ======================== run summary =====================
 
  The run is 1000 e- of 30.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 0.980 +- 0.475
+ Nb of ionisations = 0.948 +- 0.477
 
- w = 30.612 eV  +- 14.837 eV 
+ w = 31.646 eV  +- 15.915 eV 
 
  Total Energy deposited        = 30.000 eV  +- 0.004 meV
 
- Track length of primary track = 12.565 nm  +- 11.064 nm 
- Projected range               = 3.584 Ang +- 1.736 nm 
+ Track length of primary track = 12.522 nm  +- 11.758 nm 
+ Projected range               = 3.140 Ang +- 1.636 nm 
 
- Nb of steps of primary track  = 62.48 +- 58.85
+ Nb of steps of primary track  = 62.50 +- 61.80
 
- Step size                     = 2.086 Ang +- 48911.092 fm 
+ Step size                     = 2.076 Ang +- 48011.045 fm 
 
  ======================== run summary =====================
 
  The run is 1000 e- of 40.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 1.416 +- 0.550
+ Nb of ionisations = 1.384 +- 0.552
 
- w = 28.249 eV  +- 10.980 eV 
+ w = 28.902 eV  +- 11.524 eV 
 
  Total Energy deposited        = 40.000 eV  +- 0.007 meV
 
- Track length of primary track = 11.106 nm  +- 9.408 nm 
- Projected range               = 4.966 Ang +- 1.643 nm 
+ Track length of primary track = 11.281 nm  +- 9.885 nm 
+ Projected range               = 5.113 Ang +- 1.629 nm 
 
- Nb of steps of primary track  = 52.22 +- 46.74
+ Nb of steps of primary track  = 53.27 +- 50.60
 
- Step size                     = 2.204 Ang +- 57083.288 fm 
+ Step size                     = 2.198 Ang +- 54868.649 fm 
 
  ======================== run summary =====================
 
  The run is 1000 e- of 50.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 1.899 +- 0.602
+ Nb of ionisations = 1.864 +- 0.600
 
- w = 26.330 eV  +- 8.351 eV 
+ w = 26.824 eV  +- 8.628 eV 
 
  Total Energy deposited        = 50.000 eV  +- 0.000 eV 
 
- Track length of primary track = 12.495 nm  +- 10.678 nm 
- Projected range               = 6.853 Ang +- 1.733 nm 
+ Track length of primary track = 12.771 nm  +- 10.424 nm 
+ Projected range               = 7.235 Ang +- 1.837 nm 
 
- Nb of steps of primary track  = 58.30 +- 55.00
+ Nb of steps of primary track  = 60.00 +- 53.98
 
- Step size                     = 2.275 Ang +- 53750.204 fm 
+ Step size                     = 2.253 Ang +- 53801.673 fm 
 
  ======================== run summary =====================
 
  The run is 1000 e- of 60.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 2.290 +- 0.672
+ Nb of ionisations = 2.287 +- 0.668
 
- w = 26.201 eV  +- 7.691 eV 
+ w = 26.235 eV  +- 7.666 eV 
 
  Total Energy deposited        = 60.000 eV  +- 0.008 meV
 
- Track length of primary track = 13.419 nm  +- 10.679 nm 
- Projected range               = 8.389 Ang +- 1.985 nm 
+ Track length of primary track = 12.936 nm  +- 10.019 nm 
+ Projected range               = 9.131 Ang +- 1.828 nm 
 
- Nb of steps of primary track  = 62.20 +- 55.06
+ Nb of steps of primary track  = 60.26 +- 51.86
 
- Step size                     = 2.312 Ang +- 52039.766 fm 
+ Step size                     = 2.294 Ang +- 53697.395 fm 
 
  ======================== run summary =====================
 
  The run is 1000 e- of 70.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 2.720 +- 0.712
+ Nb of ionisations = 2.727 +- 0.716
 
- w = 25.735 eV  +- 6.741 eV 
+ w = 25.669 eV  +- 6.738 eV 
 
  Total Energy deposited        = 70.000 eV  +- 0.000 eV 
 
- Track length of primary track = 13.673 nm  +- 10.406 nm 
- Projected range               = 1.041 nm  +- 1.946 nm 
+ Track length of primary track = 13.728 nm  +- 10.365 nm 
+ Projected range               = 1.055 nm  +- 1.973 nm 
 
- Nb of steps of primary track  = 61.34 +- 52.58
+ Nb of steps of primary track  = 61.72 +- 53.05
 
- Step size                     = 2.391 Ang +- 59765.444 fm 
+ Step size                     = 2.391 Ang +- 57549.496 fm 
 
  ======================== run summary =====================
 
  The run is 1000 e- of 80.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 3.128 +- 0.777
+ Nb of ionisations = 3.149 +- 0.754
 
- w = 25.575 eV  +- 6.352 eV 
+ w = 25.405 eV  +- 6.084 eV 
 
  Total Energy deposited        = 80.000 eV  +- 0.013 meV
 
- Track length of primary track = 13.598 nm  +- 10.319 nm 
- Projected range               = 1.042 nm  +- 2.101 nm 
+ Track length of primary track = 14.494 nm  +- 10.583 nm 
+ Projected range               = 1.065 nm  +- 2.132 nm 
 
- Nb of steps of primary track  = 60.08 +- 52.14
+ Nb of steps of primary track  = 64.70 +- 53.14
 
- Step size                     = 2.433 Ang +- 61720.952 fm 
+ Step size                     = 2.410 Ang +- 57594.118 fm 
 
  ======================== run summary =====================
 
  The run is 1000 e- of 90.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 3.517 +- 0.786
+ Nb of ionisations = 3.551 +- 0.781
 
- w = 25.590 eV  +- 5.719 eV 
+ w = 25.345 eV  +- 5.572 eV 
 
  Total Energy deposited        = 90.000 eV  +- 0.000 eV 
 
- Track length of primary track = 14.715 nm  +- 11.070 nm 
- Projected range               = 1.194 nm  +- 2.169 nm 
+ Track length of primary track = 14.873 nm  +- 11.017 nm 
+ Projected range               = 1.181 nm  +- 2.192 nm 
 
- Nb of steps of primary track  = 64.74 +- 56.84
+ Nb of steps of primary track  = 65.28 +- 56.78
 
- Step size                     = 2.462 Ang +- 59150.769 fm 
+ Step size                     = 2.488 Ang +- 62691.849 fm 
 
  ======================== run summary =====================
 
  The run is 1000 e- of 100.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 4.015 +- 0.847
+ Nb of ionisations = 3.994 +- 0.865
 
- w = 24.907 eV  +- 5.252 eV 
+ w = 25.038 eV  +- 5.422 eV 
 
  Total Energy deposited        = 100.000 eV  +- 0.000 eV 
 
- Track length of primary track = 15.351 nm  +- 11.162 nm 
- Projected range               = 1.318 nm  +- 2.371 nm 
+ Track length of primary track = 15.459 nm  +- 10.944 nm 
+ Projected range               = 1.094 nm  +- 2.277 nm 
 
- Nb of steps of primary track  = 66.22 +- 56.74
+ Nb of steps of primary track  = 66.31 +- 55.19
 
- Step size                     = 2.537 Ang +- 64467.447 fm 
+ Step size                     = 2.531 Ang +- 58527.843 fm 
 
  ======================== run summary =====================
 
  The run is 1000 e- of 200.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 8.384 +- 1.187
+ Nb of ionisations = 8.352 +- 1.203
 
- w = 23.855 eV  +- 3.377 eV 
+ w = 23.946 eV  +- 3.450 eV 
 
  Total Energy deposited        = 200.000 eV  +- 0.000 eV 
 
- Track length of primary track = 19.485 nm  +- 11.000 nm 
- Projected range               = 2.650 nm  +- 3.445 nm 
+ Track length of primary track = 19.751 nm  +- 11.014 nm 
+ Projected range               = 2.491 nm  +- 3.277 nm 
 
- Nb of steps of primary track  = 70.73 +- 52.58
+ Nb of steps of primary track  = 73.37 +- 54.03
 
- Step size                     = 3.085 Ang +- 83901.784 fm 
+ Step size                     = 3.022 Ang +- 82297.526 fm 
 
  ======================== run summary =====================
 
  The run is 1000 e- of 300.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 12.791 +- 1.452
+ Nb of ionisations = 12.801 +- 1.432
 
- w = 23.454 eV  +- 2.662 eV 
+ w = 23.436 eV  +- 2.622 eV 
 
  Total Energy deposited        = 300.000 eV  +- 0.000 eV 
 
- Track length of primary track = 25.074 nm  +- 11.726 nm 
- Projected range               = 4.574 nm  +- 4.408 nm 
+ Track length of primary track = 24.746 nm  +- 11.554 nm 
+ Projected range               = 4.509 nm  +- 4.472 nm 
 
- Nb of steps of primary track  = 79.64 +- 54.96
+ Nb of steps of primary track  = 78.44 +- 54.07
 
- Step size                     = 3.574 Ang +- 1.059 Ang
+ Step size                     = 3.571 Ang +- 1.046 Ang
 
  ======================== run summary =====================
 
  The run is 1000 e- of 400.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 17.082 +- 1.706
+ Nb of ionisations = 16.956 +- 1.659
 
- w = 23.416 eV  +- 2.339 eV 
+ w = 23.590 eV  +- 2.308 eV 
 
  Total Energy deposited        = 400.000 eV  +- 0.000 eV 
 
- Track length of primary track = 29.873 nm  +- 12.173 nm 
- Projected range               = 6.222 nm  +- 5.830 nm 
+ Track length of primary track = 30.141 nm  +- 13.202 nm 
+ Projected range               = 6.596 nm  +- 5.649 nm 
 
- Nb of steps of primary track  = 80.74 +- 52.58
+ Nb of steps of primary track  = 84.25 +- 59.22
 
- Step size                     = 4.204 Ang +- 1.315 Ang
+ Step size                     = 4.102 Ang +- 1.261 Ang
 
  ======================== run summary =====================
 
  The run is 1000 e- of 500.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 21.285 +- 1.880
+ Nb of ionisations = 21.297 +- 1.915
 
- w = 23.491 eV  +- 2.075 eV 
+ w = 23.477 eV  +- 2.112 eV 
 
  Total Energy deposited        = 500.000 eV  +- 0.059 meV
 
- Track length of primary track = 36.866 nm  +- 14.621 nm 
- Projected range               = 8.418 nm  +- 7.576 nm 
+ Track length of primary track = 36.673 nm  +- 14.396 nm 
+ Projected range               = 8.714 nm  +- 7.543 nm 
 
- Nb of steps of primary track  = 90.56 +- 62.28
+ Nb of steps of primary track  = 89.91 +- 61.11
 
- Step size                     = 4.697 Ang +- 1.491 Ang
+ Step size                     = 4.713 Ang +- 1.512 Ang
 
  ======================== run summary =====================
 
  The run is 1000 e- of 600.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 25.695 +- 2.015
+ Nb of ionisations = 25.677 +- 1.987
 
- w = 23.351 eV  +- 1.832 eV 
+ w = 23.367 eV  +- 1.808 eV 
 
  Total Energy deposited        = 600.000 eV  +- 0.000 eV 
 
- Track length of primary track = 42.657 nm  +- 14.282 nm 
- Projected range               = 12.006 nm  +- 9.225 nm 
+ Track length of primary track = 42.883 nm  +- 14.416 nm 
+ Projected range               = 11.845 nm  +- 9.184 nm 
 
- Nb of steps of primary track  = 91.82 +- 53.75
+ Nb of steps of primary track  = 92.72 +- 55.01
 
- Step size                     = 5.281 Ang +- 1.694 Ang
+ Step size                     = 5.269 Ang +- 1.690 Ang
 
  ======================== run summary =====================
 
  The run is 1000 e- of 700.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 30.001 +- 2.196
+ Nb of ionisations = 29.903 +- 2.200
 
- w = 23.333 eV  +- 1.708 eV 
+ w = 23.409 eV  +- 1.723 eV 
 
- Total Energy deposited        = 700.000 eV  +- 0.040 meV
+ Total Energy deposited        = 700.000 eV  +- 0.042 meV
 
- Track length of primary track = 50.636 nm  +- 16.088 nm 
- Projected range               = 14.918 nm  +- 11.719 nm 
+ Track length of primary track = 49.674 nm  +- 15.183 nm 
+ Projected range               = 14.572 nm  +- 11.476 nm 
 
- Nb of steps of primary track  = 98.70 +- 58.17
+ Nb of steps of primary track  = 93.33 +- 48.89
 
- Step size                     = 5.852 Ang +- 1.905 Ang
+ Step size                     = 5.943 Ang +- 1.904 Ang
 
  ======================== run summary =====================
 
  The run is 1000 e- of 800.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 34.365 +- 2.351
+ Nb of ionisations = 34.218 +- 2.319
 
- w = 23.279 eV  +- 1.593 eV 
+ w = 23.380 eV  +- 1.584 eV 
 
  Total Energy deposited        = 800.000 eV  +- 0.000 eV 
 
- Track length of primary track = 58.764 nm  +- 18.222 nm 
- Projected range               = 18.910 nm  +- 13.290 nm 
+ Track length of primary track = 58.770 nm  +- 19.166 nm 
+ Projected range               = 17.346 nm  +- 13.694 nm 
 
- Nb of steps of primary track  = 102.52 +- 60.73
+ Nb of steps of primary track  = 103.95 +- 61.03
 
- Step size                     = 6.519 Ang +- 2.096 Ang
+ Step size                     = 6.470 Ang +- 2.223 Ang
 
  ======================== run summary =====================
 
  The run is 1000 e- of 900.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 38.600 +- 2.517
+ Nb of ionisations = 38.632 +- 2.552
 
- w = 23.316 eV  +- 1.520 eV 
+ w = 23.297 eV  +- 1.539 eV 
 
  Total Energy deposited        = 900.000 eV  +- 0.000 eV 
 
- Track length of primary track = 67.306 nm  +- 18.903 nm 
- Projected range               = 22.206 nm  +- 16.015 nm 
+ Track length of primary track = 66.206 nm  +- 18.882 nm 
+ Projected range               = 21.594 nm  +- 15.978 nm 
 
- Nb of steps of primary track  = 104.89 +- 54.41
+ Nb of steps of primary track  = 104.07 +- 56.40
 
- Step size                     = 7.216 Ang +- 2.437 Ang
+ Step size                     = 7.200 Ang +- 2.360 Ang
 
  ======================== run summary =====================
 
  The run is 1000 e- of 1.00 keV through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- Nb of ionisations = 42.882 +- 2.606
+ Nb of ionisations = 42.921 +- 2.717
 
- w = 23.320 eV  +- 1.417 eV 
+ w = 23.299 eV  +- 1.475 eV 
 
- Total Energy deposited        = 1.000 keV +- 0.117 meV
+ Total Energy deposited        = 1.000 keV +- 0.119 meV
 
- Track length of primary track = 74.400 nm  +- 21.762 nm 
- Projected range               = 25.885 nm  +- 18.840 nm 
+ Track length of primary track = 76.314 nm  +- 20.687 nm 
+ Projected range               = 26.602 nm  +- 17.922 nm 
 
- Nb of steps of primary track  = 109.31 +- 60.77
+ Nb of steps of primary track  = 111.39 +- 58.35
 
- Step size                     = 7.703 Ang +- 2.520 Ang
+ Step size                     = 7.790 Ang +- 2.637 Ang
 Graphics systems deleted.
 Visualization Manager deleting...

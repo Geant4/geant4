@@ -26,8 +26,8 @@
 /// \file DicomROI.hh
 /// \brief Definition of the DicomROI class
 
-#ifndef DicomROI__HH
-#define DicomROI__HH
+#ifndef DICOMROI__HH
+#define DICOMROI__HH
 
 #include "DicomROIContour.hh"
 #include "dcmtk/dcmdata/dcfilefo.h"

@@ -35,7 +35,7 @@
 //
 // --------------------------------------------------------------
 #ifndef INCLUDE_MCTRUTHCONFIG_H
-#define INCLUDE_MCTRUTHCONFIG_H 1
+#define INCLUDE_MCTRUTHCONFIG_H
 
 #include "globals.hh"
 

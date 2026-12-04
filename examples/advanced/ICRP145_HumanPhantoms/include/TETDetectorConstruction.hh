@@ -24,38 +24,33 @@
 // ********************************************************************
 //
 // TETDetectorConstruction.hh
-// 
+//
 // Author: Haegin Han
 // Reference: ICRP Publication 145. Ann. ICRP 49(3), 2020.
 // Geant4 Contributors: J. Allison and S. Guatelli
 //
 
-#ifndef TETDetectorConstruction_h
-#define TETDetectorConstruction_h 1
-
-#include "G4VUserDetectorConstruction.hh"
-
-#include <cmath>
-
-#include "globals.hh"
-
-#include "G4Material.hh"
-#include "G4NistManager.hh"
-
-#include "G4Box.hh"
-#include "G4Tet.hh"
-#include "G4LogicalVolume.hh"
-#include "G4PVPlacement.hh"
-#include "G4PVParameterised.hh"
-
-#include "G4SDManager.hh"
-#include "G4MultiFunctionalDetector.hh"
-#include "TETPSEnergyDeposit.hh"
-
-#include "G4SystemOfUnits.hh"
+#ifndef TETDETECTORCONSTRUCTION_H
+#define TETDETECTORCONSTRUCTION_H
 
 #include "TETModelImport.hh"
+#include "TETPSEnergyDeposit.hh"
 #include "TETParameterisation.hh"
+
+#include "G4Box.hh"
+#include "G4LogicalVolume.hh"
+#include "G4Material.hh"
+#include "G4MultiFunctionalDetector.hh"
+#include "G4NistManager.hh"
+#include "G4PVParameterised.hh"
+#include "G4PVPlacement.hh"
+#include "G4SDManager.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4Tet.hh"
+#include "G4VUserDetectorConstruction.hh"
+#include "globals.hh"
+
+#include <cmath>
 
 // *********************************************************************
 // This is UserDetectorConstruction class that defines the geometry
@@ -74,26 +69,26 @@
 
 class TETDetectorConstruction : public G4VUserDetectorConstruction
 {
-public:
-	TETDetectorConstruction(TETModelImport* tetData);
-	virtual ~TETDetectorConstruction();
+  public:
+    TETDetectorConstruction(TETModelImport* tetData);
+    virtual ~TETDetectorConstruction();
 
-	virtual G4VPhysicalVolume* Construct() override;
-	virtual void ConstructSDandField() override;
+    virtual G4VPhysicalVolume* Construct() override;
+    virtual void ConstructSDandField() override;
 
-private:
-	void SetupWorldGeometry();
-	void ConstructPhantom();
-	void PrintPhantomInformation();
+  private:
+    void SetupWorldGeometry();
+    void ConstructPhantom();
+    void PrintPhantomInformation();
 
-	G4VPhysicalVolume* fWorldPhysical;
-	G4LogicalVolume*   fContainer_logic;
+    G4VPhysicalVolume* fWorldPhysical;
+    G4LogicalVolume* fContainer_logic;
 
-	TETModelImport*    fTetData;
-	G4ThreeVector      fPhantomSize;
-	G4ThreeVector      fPhantomBoxMin, fPhantomBoxMax;
-	G4int              fNOfTetrahedrons;
+    TETModelImport* fTetData;
+    G4ThreeVector fPhantomSize;
+    G4ThreeVector fPhantomBoxMin, fPhantomBoxMax;
+    G4int fNOfTetrahedrons;
 
-	G4LogicalVolume*   fTetLogic;
+    G4LogicalVolume* fTetLogic;
 };
 #endif

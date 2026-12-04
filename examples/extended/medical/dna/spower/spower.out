@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -19,7 +19,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
                              WWW : http://geant4.org/
 **************************************************************
 
-##### Create analysis manager   0x2269e10
+##### Create analysis manager   0x21af2e0
 Using  analysis manager
 *** /run/numberOfThreads command is issued in sequential mode.
 Command is ignored.
@@ -28,8 +28,8 @@ Command is ignored.
 /spower/det/setMat G4_WATER
 /spower/det/setRadius 1 m
 /run/reinitializeGeometry
-/spower/phys/addPhysics dna_opt2
-PhysicsList::AddPhysicsList: <dna_opt2>
+/spower/phys/addPhysics dna_opt6
+PhysicsList::AddPhysicsList: <dna_opt6>
 /run/initialize
 
 ---------------------------------------------------------
@@ -70,7 +70,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      600 MeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -140,7 +139,7 @@ Type of PIXE cross section for e+-                 Livermore
 =======================================================================
 ======                 DNA Physics Parameters                  ========
 =======================================================================
-Min DNA electron energy                            7.4 eV
+Min DNA electron energy                            11 eV
 Min DNA proton energy                              100 eV
 Min DNA ion energy                                 1000 eV
 Max DNA electron energy                            1 MeV
@@ -183,7 +182,7 @@ Rayl:  for gamma SubType=11 BuildTable=1
 
 msc:  for e-  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-  GoudsmitSaunderson : Emin=    1 MeV Emax=  600 MeV Nbins=60   1 MeV - 600 MeV
+            UrbanMsc : Emin=    1 MeV Emax=  600 MeV Nbins=60   1 MeV - 600 MeV
           StepLim=SafetyPlus Rfact=0.08 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
 
 eIoni:  for e-  XStype:1  SubType=2
@@ -202,43 +201,34 @@ eBrem:  for e-  XStype:4  SubType=3
 
 e-_G4DNAElectronSolvation:  for e- SubType=58 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAOneStepThermalizationModel_Meesungnoen2002 : Emin=    0 eV  Emax=  7.4 eV 
-          DummyModel : Emin=  7.4 eV  Emax=  600 MeV
+DNAOneStepThermalizationModel_Meesungnoen2002 : Emin=    0 eV  Emax=   11 eV 
+          DummyModel : Emin=   11 eV  Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAElastic:  for e- SubType=51 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAChampionElasticModel : Emin=    0 eV  Emax=    1 MeV
+DNACPA100ElasticModel : Emin=    0 eV  Emax=  250 keV
+DNAChampionElasticModel : Emin=  250 keV Emax=    1 MeV
           DummyModel : Emin=    1 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAExcitation:  for e- SubType=52 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNABornExcitationModel : Emin=    0 eV  Emax=    1 MeV
+DNACPA100ExcitationModel : Emin=    0 eV  Emax=  250 keV
+DNABornExcitationModel : Emin=  250 keV Emax=    1 MeV
           DummyModel : Emin=    1 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAIonisation:  for e- SubType=53 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNABornIonisationModel : Emin=    0 eV  Emax=    1 MeV  deltaBorn Fluo
+DNACPA100IonisationModel : Emin=    0 eV  Emax=  250 keV
+DNABornIonisationModel : Emin=  250 keV Emax=    1 MeV  deltaBorn Fluo
           DummyModel : Emin=    1 MeV Emax=  600 MeV
-          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-
-e-_G4DNAVibExcitation:  for e- SubType=54 BuildTable=0
-      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNASancheExcitationModel : Emin=    0 eV  Emax=  100 eV 
-          DummyModel : Emin=  100 eV  Emax=  600 MeV
-          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-
-e-_G4DNAAttachment:  for e- SubType=55 BuildTable=0
-      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAMeltonAttachmentModel : Emin=    0 eV  Emax=   13 eV 
-          DummyModel : Emin=   13 eV  Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 msc:  for e+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-  GoudsmitSaunderson : Emin=    0 eV  Emax=  600 MeV Nbins=140 100 eV  - 600 MeV
+            UrbanMsc : Emin=    0 eV  Emax=  600 MeV Nbins=140 100 eV  - 600 MeV
           StepLim=SafetyPlus Rfact=0.08 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
 
 eIoni:  for e+  XStype:1  SubType=2
@@ -320,6 +310,19 @@ DNAIonIonisationModel : Emin=    0 eV  Emax=  100 MeV
 nuclearStopping:  for GenericIon SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  600 MeV  deltaVI
 
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -411,6 +414,24 @@ hIoni:  for anti_proton  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             ICRU73QO : Emin=    0 eV  Emax=    2 MeV  deltaVI
           BetheBloch : Emin=    2 MeV Emax=  600 MeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    1 MeV Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          BetheBloch : Emin=199.901 MeV Emax=  600 MeV  deltaVI
+
+deuteron_G4DNAIonisation:  for deuteron SubType=53 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNARuddIonisationExtendedModel : Emin=    0 eV  Emax=199.901 MeV  deltaRudd Fluo
+          DummyModel : Emin=199.901 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 helium_G4DNAElastic:  for helium SubType=51 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -538,6 +559,19 @@ hIoni:  for pi-  XStype:3  SubType=2
             ICRU73QO : Emin=    0 eV  Emax=297.505 keV  deltaVI
           BetheBloch : Emin=297.505 keV Emax=  600 MeV  deltaVI
 
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  600 MeV  deltaVI
+
 ========= Table of registered couples ============================
 
 Index : 0     used in the geometry : Yes
@@ -562,13 +596,13 @@ Setting was ignored.
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=1.540000s Real=1.555042s Sys=0.000000s
+  User=1.470000s Real=1.491300s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 50.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- total Stopping Power (keV/um)   = 14.26 +- 0.84
+ total Stopping Power (keV/um)   = 19.99 +- 1.17
 /gun/energy 100 eV
 /run/beamOn 1000
 
@@ -587,13 +621,13 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=1.950000s Real=1.962884s Sys=0.000000s
+  User=1.960000s Real=1.978628s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 100.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- total Stopping Power (keV/um)   = 21.97 +- 1.12
+ total Stopping Power (keV/um)   = 26.16 +- 1.31
 /gun/energy 200 eV
 /run/beamOn 1000
 
@@ -612,13 +646,13 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=2.500000s Real=2.507725s Sys=0.000000s
+  User=2.150000s Real=2.153782s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 200.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- total Stopping Power (keV/um)   = 21.72 +- 1.12
+ total Stopping Power (keV/um)   = 25.10 +- 1.30
 /gun/energy 500 eV
 /run/beamOn 1000
 
@@ -637,13 +671,13 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=2.600000s Real=2.629876s Sys=0.000000s
+  User=2.380000s Real=2.392736s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 500.00 eV  through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- total Stopping Power (keV/um)   = 15.35 +- 0.82
+ total Stopping Power (keV/um)   = 17.71 +- 1.01
 /gun/energy 1000 eV
 /run/beamOn 1000
 
@@ -662,13 +696,13 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=2.670000s Real=2.677746s Sys=0.000000s
+  User=2.560000s Real=2.594529s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 1.00 keV through a sphere of radius 1.00 m  of G4_WATER (density: 1.00 g/cm3 )
 
- total Stopping Power (keV/um)   = 10.50 +- 0.68
+ total Stopping Power (keV/um)   = 11.95 +- 0.82
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 9 of which, static: 0
 Dynamic pools deleted: 9 / Total memory freed: 0.32 MB

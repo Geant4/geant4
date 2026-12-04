@@ -28,8 +28,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef DetectorMessenger_h
-#define DetectorMessenger_h 1
+#ifndef DETECTORMESSENGER_H
+#define DETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -44,29 +44,29 @@ class G4UIcmdWithADoubleAndUnit;
 
 class DetectorMessenger : public G4UImessenger
 {
- public:
-  DetectorMessenger(DetectorConstruction*);
-  ~DetectorMessenger() override;
+  public:
+    DetectorMessenger(DetectorConstruction*);
+    ~DetectorMessenger() override;
 
-  void SetNewValue(G4UIcommand*, G4String) override;
+    void SetNewValue(G4UIcommand*, G4String) override;
 
- private:
-  DetectorConstruction* fDetector;
+  private:
+    DetectorConstruction* fDetector;
 
-  G4UIdirectory* fTomoDir;
-  G4UIdirectory* fDetDir;
+    G4UIdirectory* fTomoDir;
+    G4UIdirectory* fDetDir;
 
-  G4UIcmdWithAString* fAbsMaterCmd;
-  G4UIcmdWithADoubleAndUnit* fAbsThickCmd;
-  G4UIcmdWithADoubleAndUnit* fAbsSizYZCmd;
+    G4UIcmdWithAString* fAbsMaterCmd;
+    G4UIcmdWithADoubleAndUnit* fAbsThickCmd;
+    G4UIcmdWithADoubleAndUnit* fAbsSizYZCmd;
 
-  G4UIcmdWithADoubleAndUnit* fAbsXposCmd;
+    G4UIcmdWithADoubleAndUnit* fAbsXposCmd;
 
-  G4UIcmdWithAString* fWorldMaterCmd;
-  G4UIcmdWithADoubleAndUnit* fWorldXCmd;
-  G4UIcmdWithADoubleAndUnit* fWorldYZCmd;
+    G4UIcmdWithAString* fWorldMaterCmd;
+    G4UIcmdWithADoubleAndUnit* fWorldXCmd;
+    G4UIcmdWithADoubleAndUnit* fWorldYZCmd;
 
-  G4UIcmdWithAnInteger* fPhantomType;
+    G4UIcmdWithAnInteger* fPhantomType;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

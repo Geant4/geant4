@@ -40,17 +40,16 @@
 // doi: 110.1088/0031-9155/57/8/2189
 // -----------------------------------------------------------------------------
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class PhysicsList: public G4VModularPhysicsList
+class PhysicsList : public G4VModularPhysicsList
 {
   public:
-
     explicit PhysicsList();
     ~PhysicsList() override;
 

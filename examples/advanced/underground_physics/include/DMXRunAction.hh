@@ -33,14 +33,14 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // RunAction header
 // --------------------------------------------------------------
 
-#ifndef DMXRunAction_h
-#define DMXRunAction_h 1
+#ifndef DMXRUNACTION_H
+#define DMXRUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
@@ -55,31 +55,29 @@ class DMXRunAction : public G4UserRunAction
 {
   public:
     DMXRunAction();
-   ~DMXRunAction();
+    ~DMXRunAction();
 
   public:
     void BeginOfRunAction(const G4Run*);
     void EndOfRunAction(const G4Run*);
 
   public:
-    void SetsavehitsFile   (G4String val)        { savehitsFile   = val;};
-    void SetsavepmtFile    (G4String val)        { savepmtFile    = val;};
-    void SetsavehistFile   (G4String val)        { savehistFile   = val;};
+    void SetsavehitsFile(G4String val) { savehitsFile = val; };
+    void SetsavepmtFile(G4String val) { savepmtFile = val; };
+    void SetsavehistFile(G4String val) { savehistFile = val; };
 
-    G4String GetsavehitsFile()  const     {return savehitsFile;};
-    G4String GetsavepmtFile()  const      {return savepmtFile;};
+    G4String GetsavehitsFile() const { return savehitsFile; };
+    G4String GetsavepmtFile() const { return savepmtFile; };
 
   private:
     void Book();
 
-  //messenger
+    // messenger
     G4String savehitsFile;
     G4String savepmtFile;
     G4String savehistFile;
 
-  DMXRunActionMessenger* runMessenger;
-
+    DMXRunActionMessenger* runMessenger;
 };
 
 #endif
-

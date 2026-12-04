@@ -32,24 +32,24 @@
 // File name:     G4RDBremsstrahlungCrossSectionHandler
 //
 // Author:        V.Ivanchenko (Vladimir.Ivanchenko@cern.ch)
-// 
+//
 // Creation date: 17 September 2001
 //
-// Modified: 
+// Modified:
 //
 // -------------------------------------------------------------------
 
-// Class Description: 
+// Class Description:
 //
-// Provides build cross sections with cut for LowEnergyBremsstrahlung 
+// Provides build cross sections with cut for LowEnergyBremsstrahlung
 //
-// Class Description: End 
+// Class Description: End
 
 // -------------------------------------------------------------------
 //
 
-#ifndef G4RDBremsstrahlungCrossSectionHandler_h
-#define G4RDBremsstrahlungCrossSectionHandler_h 1
+#ifndef G4RDBREMSSTRAHLUNGCROSSSECTIONHANDLER_H
+#define G4RDBREMSSTRAHLUNGCROSSSECTIONHANDLER_H
 
 #include "G4RDVCrossSectionHandler.hh"
 #include "G4RDVEnergySpectrum.hh"
@@ -61,29 +61,25 @@ class G4RDVDataSetAlgorithm;
 
 class G4RDBremsstrahlungCrossSectionHandler : public G4RDVCrossSectionHandler
 {
+  public:
+    G4RDBremsstrahlungCrossSectionHandler(const G4RDVEnergySpectrum* spectrum,
+                                          G4RDVDataSetAlgorithm* interpolation);
 
-public:
+    ~G4RDBremsstrahlungCrossSectionHandler();
 
-  G4RDBremsstrahlungCrossSectionHandler(const G4RDVEnergySpectrum* spectrum,
-				      G4RDVDataSetAlgorithm* interpolation);
+  protected:
+    std::vector<G4RDVEMDataSet*>* BuildCrossSectionsForMaterials(const G4DataVector& energyVector,
+                                                                 const G4DataVector* energyCuts);
 
-  ~G4RDBremsstrahlungCrossSectionHandler();
- 
-protected:
+  private:
+    // Hide copy constructor and assignment operator
+    G4RDBremsstrahlungCrossSectionHandler&
+    operator=(const G4RDBremsstrahlungCrossSectionHandler& right);
+    G4RDBremsstrahlungCrossSectionHandler(const G4RDBremsstrahlungCrossSectionHandler&);
 
-  std::vector<G4RDVEMDataSet*>* BuildCrossSectionsForMaterials(const G4DataVector& energyVector, 
-							       const G4DataVector* energyCuts);
+    const G4RDVEnergySpectrum* theBR;
 
-private:
-
-  // Hide copy constructor and assignment operator 
-  G4RDBremsstrahlungCrossSectionHandler& operator=(const G4RDBremsstrahlungCrossSectionHandler& right);
-  G4RDBremsstrahlungCrossSectionHandler(const G4RDBremsstrahlungCrossSectionHandler&);
-
-  const G4RDVEnergySpectrum* theBR;
-
-  G4RDVDataSetAlgorithm* interp;
+    G4RDVDataSetAlgorithm* interp;
 };
- 
-#endif
 
+#endif

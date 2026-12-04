@@ -48,6 +48,7 @@
 #include "G4SynchrotronRadiation.hh"
 #include "G4SynchrotronRadiationInMat.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4Threading.hh"
 #include "G4XrayReflection.hh"
 #include "G4eBremsstrahlung.hh"
 #include "G4eIonisation.hh"
@@ -67,6 +68,12 @@ PhysicsList::PhysicsList() : G4VUserPhysicsList(), fMess(0)
   fSRType = true;
   fMess = new PhysicsListMessenger(this);
   fDecayPhysics = new G4DecayPhysics();
+}
+
+PhysicsList::~PhysicsList()
+{
+  delete fMess;
+  delete fDecayPhysics;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -92,47 +99,58 @@ void PhysicsList::ConstructEM()
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
   auto fSync = new G4SynchrotronRadiation();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "gamma") {
+    if (particleName == "gamma")
+    {
       // gamma
       pmanager->AddDiscreteProcess(new G4PhotoElectricEffect);
       pmanager->AddDiscreteProcess(new G4ComptonScattering);
       pmanager->AddDiscreteProcess(new G4GammaConversion);
       pmanager->AddDiscreteProcess(new G4RayleighScattering);
-      pmanager->AddDiscreteProcess(new G4XrayReflection);
+      auto reflection = new G4XrayReflection;
+      if (!G4Threading::IsWorkerThread()) reflection->SetSurfaceRoughness(fSurfaceRoughness);
+      pmanager->AddDiscreteProcess(reflection);
     }
-    else if (particleName == "e-") {
+    else if (particleName == "e-")
+    {
       // electron
       pmanager->AddProcess(new G4eMultipleScattering, -1, 1, -1);
       pmanager->AddProcess(new G4eIonisation, -1, 2, 1);
       pmanager->AddProcess(new G4eBremsstrahlung, -1, 3, 2);
-      if (fSRType) {
+      if (fSRType)
+      {
         pmanager->AddProcess(fSync, -1, -1, 3);
       }
-      else {
+      else
+      {
         pmanager->AddProcess(new G4SynchrotronRadiationInMat, -1, -1, 3);
       }
       pmanager->AddProcess(new G4StepLimiter, -1, -1, 4);
     }
-    else if (particleName == "e+") {
+    else if (particleName == "e+")
+    {
       // positron
       pmanager->AddProcess(new G4eMultipleScattering, -1, 1, -1);
       pmanager->AddProcess(new G4eIonisation, -1, 2, 1);
       pmanager->AddProcess(new G4eBremsstrahlung, -1, 3, 2);
       pmanager->AddProcess(new G4eplusAnnihilation, 0, -1, 3);
-      if (fSRType) {
+      if (fSRType)
+      {
         pmanager->AddProcess(fSync, -1, -1, 4);
       }
-      else {
+      else
+      {
         pmanager->AddProcess(new G4SynchrotronRadiationInMat, -1, -1, 4);
       }
       pmanager->AddProcess(new G4StepLimiter, -1, -1, 5);
     }
-    else if (particleName == "mu+" || particleName == "mu-") {
+    else if (particleName == "mu+" || particleName == "mu-")
+    {
       // muon
       pmanager->AddProcess(new G4MuMultipleScattering, -1, 1, -1);
       pmanager->AddProcess(new G4MuIonisation, -1, 2, 1);
@@ -141,7 +159,8 @@ void PhysicsList::ConstructEM()
       pmanager->AddProcess(fSync, -1, -1, 4);
       pmanager->AddProcess(new G4StepLimiter, -1, -1, 5);
     }
-    else if (particleName == "proton") {
+    else if (particleName == "proton")
+    {
       // proton
       pmanager->AddProcess(new G4hMultipleScattering, -1, 1, -1);
       pmanager->AddProcess(new G4hIonisation, -1, 2, 1);
@@ -150,7 +169,8 @@ void PhysicsList::ConstructEM()
       pmanager->AddProcess(fSync, -1, -1, 4);
       pmanager->AddProcess(new G4StepLimiter, -1, -1, 5);
     }
-    else if (particle->GetPDGCharge() != 0.0 && !particle->IsShortLived()) {
+    else if (particle->GetPDGCharge() != 0.0 && !particle->IsShortLived())
+    {
       pmanager->AddProcess(fSync, -1, -1, 1);
     }
   }
@@ -160,15 +180,11 @@ void PhysicsList::ConstructEM()
 
 void PhysicsList::SetXrayReflectionRoughness(G4double SurfaceRoughness)
 {
+  fSurfaceRoughness = SurfaceRoughness;
   G4ProcessTable* theProcessTable = G4ProcessTable::GetProcessTable();
   G4XrayReflection* XrayReflectionProcess =
     (G4XrayReflection*)theProcessTable->FindProcess("XrayReflection", "gamma");
-  if (XrayReflectionProcess)
-    XrayReflectionProcess->SetSurfaceRoughness(SurfaceRoughness);
-  else
-    G4cout << "Warning. No process XrayReflection found, "
-              "SetXrayReflectionRoughness ignored"
-           << G4endl;
+  if (XrayReflectionProcess) XrayReflectionProcess->SetSurfaceRoughness(SurfaceRoughness);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

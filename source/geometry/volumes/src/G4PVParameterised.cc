@@ -47,6 +47,11 @@ G4PVParameterised::G4PVParameterised(const G4String& pName, G4LogicalVolume* pLo
                 pMotherPhysical != nullptr ? pMotherPhysical->GetLogicalVolume() : nullptr),
     fparam(pParam)
 {
+  // A parameterised volume's daughter logical volume needs a per-thread
+  // copy of its solid/material/mass/cuts-couple (see
+  // G4LogicalVolume::MarkMaterialMutable()).
+  pLogical->MarkMaterialMutable();
+
   G4LogicalVolume* motherLogical =
     pMotherPhysical != nullptr ? pMotherPhysical->GetLogicalVolume() : nullptr;
 
@@ -89,6 +94,10 @@ G4PVParameterised::G4PVParameterised(const G4String& pName, G4LogicalVolume* pLo
                                      G4bool pSurfChk)
   : G4PVReplica(pName, nReplicas, pAxis, pLogical, pMotherLogical), fparam(pParam)
 {
+  // A parameterised volume's daughter logical volume needs a per-thread
+  // copy of its solid/material/mass/cuts-couple (see
+  // G4LogicalVolume::MarkMaterialMutable()).
+  pLogical->MarkMaterialMutable();
   SetMotherLogical(pMotherLogical);
   if (pMotherLogical != nullptr)
   {

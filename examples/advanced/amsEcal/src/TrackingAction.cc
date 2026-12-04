@@ -31,53 +31,49 @@
 #include "TrackingAction.hh"
 
 #include "DetectorConstruction.hh"
-#include "Run.hh"
-#include "PrimaryGeneratorAction.hh"
 #include "EventAction.hh"
 #include "HistoManager.hh"
+#include "PrimaryGeneratorAction.hh"
+#include "Run.hh"
 
-#include "G4RunManager.hh"
 #include "G4PhysicalConstants.hh"
-#include "G4Track.hh"
 #include "G4Positron.hh"
+#include "G4RunManager.hh"
+#include "G4Track.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-TrackingAction::TrackingAction(DetectorConstruction* det)
-:G4UserTrackingAction(),detector(det)
-{ }
- 
+TrackingAction::TrackingAction(DetectorConstruction* det) : G4UserTrackingAction(), detector(det) {}
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void TrackingAction::PreUserTrackingAction(const G4Track*)
-{ }
+void TrackingAction::PreUserTrackingAction(const G4Track*) {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void TrackingAction::PostUserTrackingAction(const G4Track* track)
-{ 
-  //compute leakage
+{
+  // compute leakage
   //
-  // if not at World boundaries, return
+  //  if not at World boundaries, return
   if (track->GetVolume() != detector->GetPvolWorld()) return;
-     
-  //get position
+
+  // get position
   G4double x = (track->GetPosition()).x();
-  G4double xlimit = 0.5*(detector->GetCalorThickness());
+  G4double xlimit = 0.5 * (detector->GetCalorThickness());
   G4int icase = 2;
-  if (x >= xlimit) icase = 0;
-  else if (x <= -xlimit) icase = 1;
-  
-  //get particle energy
+  if (x >= xlimit)
+    icase = 0;
+  else if (x <= -xlimit)
+    icase = 1;
+
+  // get particle energy
   G4double Eleak = track->GetKineticEnergy();
-  if (track->GetDefinition() == G4Positron::Positron())
-     Eleak += 2*electron_mass_c2;
-     
-  //sum leakage
-  Run* run = static_cast<Run*>(
-             G4RunManager::GetRunManager()->GetNonConstCurrentRun());
-  run->DetailedLeakage(icase,Eleak);         
+  if (track->GetDefinition() == G4Positron::Positron()) Eleak += 2 * electron_mass_c2;
+
+  // sum leakage
+  Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
+  run->DetailedLeakage(icase, Eleak);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-

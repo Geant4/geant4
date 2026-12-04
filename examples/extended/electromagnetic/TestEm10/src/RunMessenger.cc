@@ -74,11 +74,13 @@ RunMessenger::~RunMessenger()
 
 void RunMessenger::SetNewValue(G4UIcommand* command, G4String newValues)
 {
-  if (command == fRndmSaveCmd) {
+  if (command == fRndmSaveCmd)
+  {
     fRunAction->SetRndmFreq(fRndmSaveCmd->GetNewIntValue(newValues));
   }
 
-  if (command == fRndmReadCmd) {
+  if (command == fRndmReadCmd)
+  {
     G4cout << "\n---> rndm status restored from file: " << newValues << G4endl;
     CLHEP::HepRandom::restoreEngineStatus(newValues);
     CLHEP::HepRandom::showEngineStatus();

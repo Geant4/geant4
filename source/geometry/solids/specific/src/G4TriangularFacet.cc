@@ -25,18 +25,23 @@
 //
 // G4TriangularFacet implementation
 //
-// 31.10.2004, P R Truscott, QinetiQ Ltd, UK - Created.
-// 01.08.2007, P R Truscott, QinetiQ Ltd, UK
-//                  Significant modification to correct for errors and enhance
-//                  based on patches/observations kindly provided by Rickard
-//                  Holmberg.
-// 12.10.2012, M Gayer, CERN
-//                  New implementation reducing memory requirements by 50%,
-//                  and considerable CPU speedup together with the new
-//                  implementation of G4TessellatedSolid.
-// 23.02.2016, E Tcherniaev, CERN
-//                  Improved test to detect degenerate (too small or
-//                  too narrow) triangles.
+// Original author: P.R.Truscott, QinetiQ Ltd (UK) - 31.10.2004.
+//
+// CHANGE HISTORY
+// --------------
+//
+// 01.08.2007, P.R.Truscott, QinetiQ Ltd (UK)
+//             Significant modification to correct for errors and enhance
+//             based on patches/observations by Rickard Holmberg.
+// 12.10.2012, M.Gayer, CERN
+//             New implementation reducing memory requirements by 50%,
+//             and considerable CPU speedup.
+// 23.02.2016, E.Tcherniaev, CERN
+//             Improved test to detect degenerate (too small or too narrow)
+//             triangles.
+// 08.09.2026, G.Cosmo, CERN
+//             Initialise standalone vertex storage, also reused during
+//             quad facets construction.
 // --------------------------------------------------------------------
 
 #include "G4TriangularFacet.hh"
@@ -57,7 +62,12 @@ G4TriangularFacet::G4TriangularFacet(const G4ThreeVector& vt0, const G4ThreeVect
                                      const G4ThreeVector& vt2, G4FacetVertexType vertexType)
 {
   fVertices = new vector<G4ThreeVector>(3);
+  Define(vt0, vt1, vt2, vertexType);
+}
 
+void G4TriangularFacet::Define(const G4ThreeVector& vt0, const G4ThreeVector& vt1,
+                               const G4ThreeVector& vt2, G4FacetVertexType vertexType)
+{
   SetVertex(0, vt0);
   if (vertexType == ABSOLUTE)
   {
@@ -169,7 +179,7 @@ void G4TriangularFacet::CopyFrom(const G4TriangularFacet& rhs)
   auto p = (char*)&rhs;
   copy(p, p + sizeof(*this), (char*)this);
 
-  if (fIndices[0] < 0 && fVertices == nullptr)
+  if (fIndices[0] < 0 && fVertices != nullptr)
   {
     fVertices = new vector<G4ThreeVector>(3);
     for (G4int i = 0; i < 3; ++i)
@@ -192,7 +202,6 @@ void G4TriangularFacet::MoveFrom(G4TriangularFacet& rhs)
   fB = rhs.fB;
   fC = rhs.fC;
   fDet = rhs.fDet;
-  fSqrDist = rhs.fSqrDist;
   fE1 = std::move(rhs.fE1);
   fE2 = std::move(rhs.fE2);
   fIsDefined = rhs.fIsDefined;
@@ -218,6 +227,10 @@ G4TriangularFacet::G4TriangularFacet(G4TriangularFacet&& rhs) noexcept : G4VFace
 //
 G4TriangularFacet& G4TriangularFacet::operator=(const G4TriangularFacet& rhs)
 {
+  if (this == &rhs)
+  {
+    return *this;
+  }
   SetVertices(nullptr);
 
   if (this != &rhs)
@@ -233,6 +246,10 @@ G4TriangularFacet& G4TriangularFacet::operator=(const G4TriangularFacet& rhs)
 //
 G4TriangularFacet& G4TriangularFacet::operator=(G4TriangularFacet&& rhs) noexcept
 {
+  if (this == &rhs)
+  {
+    return *this;
+  }
   SetVertices(nullptr);
 
   if (this != &rhs)
@@ -280,10 +297,21 @@ G4TriangularFacet* G4TriangularFacet::GetFlippedFacet()
 // technical note "Distance between point and triangle in 3D," by David Eberly
 // at http://www.geometrictools.com/Documentation/DistancePoint3Triangle3.pdf
 //
-// The by-product is the square-distance fSqrDist, which is retained
-// in case needed by the other "Distance" member functions.
-//
 G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
+{
+  G4double squareDistance;
+  return DistanceVector(p, squareDistance);
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//
+// DistanceVector
+//
+// As Distance above but returns also the squared distance to its caller.
+// All query scratch data is local, so facets may be queried concurrently.
+//
+G4ThreeVector G4TriangularFacet::DistanceVector(const G4ThreeVector& p,
+                                                G4double& squareDistance) const
 {
   G4ThreeVector D = GetVertex(0) - p;
   G4double d = fE1.dot(D);
@@ -291,7 +319,7 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
   G4double f = D.mag2();
   G4double q = fB * e - fC * d;
   G4double t = fB * d - fA * e;
-  fSqrDist = 0.;
+  squareDistance = 0.;
 
   if (q + t <= fDet)
   {
@@ -308,12 +336,12 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
           if (-d >= fA)
           {
             q = 1.0;
-            fSqrDist = fA + 2.0 * d + f;
+            squareDistance = fA + 2.0 * d + f;
           }
           else
           {
             q = -d / fA;
-            fSqrDist = d * q + f;
+            squareDistance = d * q + f;
           }
         }
         else
@@ -322,17 +350,17 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
           if (e >= 0.0)
           {
             t = 0.0;
-            fSqrDist = f;
+            squareDistance = f;
           }
           else if (-e >= fC)
           {
             t = 1.0;
-            fSqrDist = fC + 2.0 * e + f;
+            squareDistance = fC + 2.0 * e + f;
           }
           else
           {
             t = -e / fC;
-            fSqrDist = e * t + f;
+            squareDistance = e * t + f;
           }
         }
       }
@@ -345,17 +373,17 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
         if (e >= 0.0)
         {
           t = 0.0;
-          fSqrDist = f;
+          squareDistance = f;
         }
         else if (-e >= fC)
         {
           t = 1.0;
-          fSqrDist = fC + 2.0 * e + f;
+          squareDistance = fC + 2.0 * e + f;
         }
         else
         {
           t = -e / fC;
-          fSqrDist = e * t + f;
+          squareDistance = e * t + f;
         }
       }
     }
@@ -368,17 +396,17 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
       if (d >= 0.0)
       {
         q = 0.0;
-        fSqrDist = f;
+        squareDistance = f;
       }
       else if (-d >= fA)
       {
         q = 1.0;
-        fSqrDist = fA + 2.0 * d + f;
+        squareDistance = fA + 2.0 * d + f;
       }
       else
       {
         q = -d / fA;
-        fSqrDist = d * q + f;
+        squareDistance = d * q + f;
       }
     }
     else
@@ -387,7 +415,7 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
       // We are in region 0.
       //
       G4double dist = fSurfaceNormal.dot(D);
-      fSqrDist = dist * dist;
+      squareDistance = dist * dist;
       return fSurfaceNormal * dist;
     }
   }
@@ -408,13 +436,13 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
         {
           q = 1.0;
           t = 0.0;
-          fSqrDist = fA + 2.0 * d + f;
+          squareDistance = fA + 2.0 * d + f;
         }
         else
         {
           q = numer / denom;
           t = 1.0 - q;
-          fSqrDist = q * (fA * q + fB * t + 2.0 * d) + t * (fB * q + fC * t + 2.0 * e) + f;
+          squareDistance = q * (fA * q + fB * t + 2.0 * d) + t * (fB * q + fC * t + 2.0 * e) + f;
         }
       }
       else
@@ -423,17 +451,17 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
         if (tmp1 <= 0.0)
         {
           t = 1.0;
-          fSqrDist = fC + 2.0 * e + f;
+          squareDistance = fC + 2.0 * e + f;
         }
         else if (e >= 0.0)
         {
           t = 0.0;
-          fSqrDist = f;
+          squareDistance = f;
         }
         else
         {
           t = -e / fC;
-          fSqrDist = e * t + f;
+          squareDistance = e * t + f;
         }
       }
     }
@@ -452,13 +480,13 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
         {
           t = 1.0;
           q = 0.0;
-          fSqrDist = fC + 2.0 * e + f;
+          squareDistance = fC + 2.0 * e + f;
         }
         else
         {
           t = numer / denom;
           q = 1.0 - t;
-          fSqrDist = q * (fA * q + fB * t + 2.0 * d) + t * (fB * q + fC * t + 2.0 * e) + f;
+          squareDistance = q * (fA * q + fB * t + 2.0 * d) + t * (fB * q + fC * t + 2.0 * e) + f;
         }
       }
       else
@@ -467,17 +495,17 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
         if (tmp1 <= 0.0)
         {
           q = 1.0;
-          fSqrDist = fA + 2.0 * d + f;
+          squareDistance = fA + 2.0 * d + f;
         }
         else if (d >= 0.0)
         {
           q = 0.0;
-          fSqrDist = f;
+          squareDistance = f;
         }
         else
         {
           q = -d / fA;
-          fSqrDist = d * q + f;
+          squareDistance = d * q + f;
         }
       }
     }
@@ -491,7 +519,7 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
       {
         q = 0.0;
         t = 1.0;
-        fSqrDist = fC + 2.0 * e + f;
+        squareDistance = fC + 2.0 * e + f;
       }
       else
       {
@@ -500,13 +528,13 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
         {
           q = 1.0;
           t = 0.0;
-          fSqrDist = fA + 2.0 * d + f;
+          squareDistance = fA + 2.0 * d + f;
         }
         else
         {
           q = numer / denom;
           t = 1.0 - q;
-          fSqrDist = q * (fA * q + fB * t + 2.0 * d) + t * (fB * q + fC * t + 2.0 * e) + f;
+          squareDistance = q * (fA * q + fB * t + 2.0 * d) + t * (fB * q + fC * t + 2.0 * e) + f;
         }
       }
     }
@@ -514,13 +542,13 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
   //
   //
   // Do fA check for rounding errors in the distance-squared.  It appears that
-  // the conventional methods for calculating fSqrDist breaks down when very
+  // the conventional methods for calculating squareDistance breaks down when very
   // near to or at the surface (as required by transport).
   // We'll therefore also use the magnitude-squared of the vector displacement.
   // (Note that I've also tried to get around this problem by using the
   // existing equations for
   //
-  //    fSqrDist = function(fA,fB,fC,d,q,t)
+  //    squareDistance = function(fA,fB,fC,d,q,t)
   //
   // and use fA more accurate addition process which minimises errors and
   // breakdown of cummutitivity [where (A+B)+C != A+(B+C)] but this still
@@ -528,9 +556,9 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
   // Calculation from u = D + q*fE1 + t*fE2 is less efficient, but appears
   // more robust.
   //
-  if (fSqrDist < 0.0)
+  if (squareDistance < 0.0)
   {
-    fSqrDist = 0.;
+    squareDistance = 0.;
   }
   G4ThreeVector u = D + q * fE1 + t * fE2;
   G4double u2 = u.mag2();
@@ -538,9 +566,9 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
   // The following (part of the roundoff error check) is from Oliver Merle'q
   // updates.
   //
-  if (fSqrDist > u2)
+  if (squareDistance > u2)
   {
-    fSqrDist = u2;
+    squareDistance = u2;
   }
 
   return u;
@@ -551,8 +579,7 @@ G4ThreeVector G4TriangularFacet::Distance(const G4ThreeVector& p)
 // Distance (G4ThreeVector, G4double)
 //
 // Determines the closest distance between point p and the facet.  This makes
-// use of G4ThreeVector G4TriangularFacet::Distance, which stores the
-// square of the distance in variable fSqrDist.  If approximate methods show
+// use of G4ThreeVector G4TriangularFacet::Distance. If approximate methods show
 // the distance is to be greater than minDist, then forget about further
 // computation and return fA very large number.
 //
@@ -564,7 +591,8 @@ G4double G4TriangularFacet::Distance(const G4ThreeVector& p, G4double minDist)
   // about more accurate test.
   //
   G4double dist = kInfinity;
-  if ((p - fCircumcentre).mag() - fRadius < minDist)
+  const auto limit = minDist + fRadius;
+  if (limit > 0. && (p - fCircumcentre).mag2() < limit * limit)
   {
     //
     // It's possible that the triangle is closer than minDist,
@@ -599,14 +627,16 @@ G4double G4TriangularFacet::Distance(const G4ThreeVector& p, G4double minDist,
   // about more accurate test.
   //
   G4double dist = kInfinity;
-  if ((p - fCircumcentre).mag() - fRadius < minDist)
+  const auto limit = minDist + fRadius;
+  if (limit > 0. && (p - fCircumcentre).mag2() < limit * limit)
   {
     //
     // It's possible that the triangle is closer than minDist,
     // so do more accurate assessment.
     //
-    G4ThreeVector v = Distance(p);
-    G4double dist1 = sqrt(fSqrDist);
+    G4double squareDistance;
+    G4ThreeVector v = DistanceVector(p, squareDistance);
+    G4double dist1 = sqrt(squareDistance);
     G4double dir = v.dot(fSurfaceNormal);
     G4bool wrongSide = (dir > 0.0 && !outgoing) || (dir < 0.0 && outgoing);
     if (dist1 <= kCarTolerance)
@@ -726,8 +756,9 @@ G4bool G4TriangularFacet::Intersect(const G4ThreeVector& p, const G4ThreeVector&
     // We're slightly on the wrong side of the surface.  Check if we're close
     // enough using fA precise distance calculation.
     //
-    G4ThreeVector u = Distance(p);
-    if (fSqrDist <= kCarTolerance * kCarTolerance)
+    G4double squareDistance;
+    DistanceVector(p, squareDistance);
+    if (squareDistance <= kCarTolerance * kCarTolerance)
     {
       //
       // We're very close.  Therefore return fA small negative number
@@ -829,25 +860,43 @@ G4bool G4TriangularFacet::Intersect(const G4ThreeVector& p, const G4ThreeVector&
   //
   distance = distFromSurface / w;
   G4ThreeVector pp = p + v * distance;
-  G4ThreeVector DD = p0 - pp;
-  G4double d = fE1.dot(DD);
-  G4double e = fE2.dot(DD);
-  G4double ss = fB * e - fC * d;
-  G4double t = fB * d - fA * e;
 
-  G4double sTolerance = (fabs(fB) + fabs(fC) + fabs(d) + fabs(e)) * kCarTolerance;
-  G4double tTolerance = (fabs(fA) + fabs(fB) + fabs(d) + fabs(e)) * kCarTolerance;
-  G4double detTolerance = (fabs(fA) + fabs(fC) + 2 * fabs(fB)) * kCarTolerance;
-
-  // if (ss < 0.0 || t < 0.0 || ss+t > fDet)
-  if (ss < -sTolerance || t < -tTolerance || (ss + t - fDet) > detTolerance)
+  // Filter crossings well away from the edges using barycentric numerators.
+  // Keep a conservative roundoff allowance for cancellation on thin facets.
+  // Since every edge length is at most 2*fRadius, 4*fArea*fRadius*kCarTolerance
+  // bounds all three edge tolerances in these L^4 coordinates. Use four times
+  // that margin as a guard band, also allowing for shared-vertex rounding.
+  //
+  const G4ThreeVector dd = p0 - pp;
+  const G4double d = fE1.dot(dd), e = fE2.dot(dd);
+  const G4double be = fB * e, cd = fC * d, bd = fB * d, ae = fA * e;
+  const G4double ss = be - cd, t = bd - ae;
+  const G4double roundoff =
+    64. * DBL_EPSILON * (fA * fC + std::abs(be) + std::abs(cd) + std::abs(bd) + std::abs(ae));
+  const G4double bound = roundoff + 16. * kCarTolerance * fArea * fRadius;
+  if (ss < -bound || t < -bound || ss + t - fDet > bound)
   {
-    //
-    // The intersection is outside of the triangle.
-    //
     distance = distFromSurface = kInfinity;
     normal.set(0, 0, 0);
     return false;
+  }
+  if (!(ss > bound && t > bound && fDet - ss - t > bound))
+  {
+    // Resolve edge and numerically uncertain crossings with signed distances.
+    // Each margin is kCarTolerance. Anchor each cross product at its own edge
+    // to avoid the barycentric cancellation that affects thin triangles.
+    //
+    const G4ThreeVector& p1 = GetVertex(1);
+    const G4ThreeVector& p2 = GetVertex(2);
+    G4ThreeVector edge12 = p2 - p1;
+    if (fSurfaceNormal.dot(fE1.cross(pp - p0)) < -kCarTolerance * fE1.mag()
+        || fSurfaceNormal.dot(edge12.cross(pp - p1)) < -kCarTolerance * edge12.mag()
+        || fSurfaceNormal.dot((-fE2).cross(pp - p2)) < -kCarTolerance * fE2.mag())
+    {
+      distance = distFromSurface = kInfinity;
+      normal.set(0, 0, 0);
+      return false;
+    }
   }
 
   //

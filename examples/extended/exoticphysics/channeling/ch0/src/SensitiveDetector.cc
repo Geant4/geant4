@@ -54,7 +54,8 @@ SensitiveDetector::~SensitiveDetector() {}
 void SensitiveDetector::Initialize(G4HCofThisEvent* HCE)
 {
   fHitsCollection = new SensitiveDetectorHitsCollection(SensitiveDetectorName, collectionName[0]);
-  if (fHCID < 0) {
+  if (fHCID < 0)
+  {
     fHCID = G4SDManager::GetSDMpointer()->GetCollectionID(fHitsCollection);
   }
   HCE->AddHitsCollection(fHCID, fHitsCollection);

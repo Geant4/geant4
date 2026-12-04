@@ -75,7 +75,8 @@ G4VParticleChange* SplitProcess::PostStepDoIt(const G4Track& track, const G4Step
     return particleChange;
   }
 
-  if (fNSplit == 1) {
+  if (fNSplit == 1)
+  {
     particleChange = pRegProcess->PostStepDoIt(track, step);
     assert(0 != particleChange);
     return particleChange;
@@ -85,7 +86,8 @@ G4VParticleChange* SplitProcess::PostStepDoIt(const G4Track& track, const G4Step
     (UserTrackInformation*)(step.GetTrack()->GetUserInformation());
   G4int initialSplitTrackID = parentInformation->GetSplitTrackID();
 
-  if (initialSplitTrackID > 1) {
+  if (initialSplitTrackID > 1)
+  {
     particleChange = pRegProcess->PostStepDoIt(track, step);
     assert(0 != particleChange);
     return particleChange;
@@ -97,7 +99,8 @@ G4VParticleChange* SplitProcess::PostStepDoIt(const G4Track& track, const G4Step
   std::vector<G4Track*> secondaries;
   std::vector<G4int> vSplitTrack;
 
-  for (int i = 0; i < fNSplit; i++) {
+  for (int i = 0; i < fNSplit; i++)
+  {
     particleChange = pRegProcess->PostStepDoIt(track, step);
     assert(0 != particleChange);
     particleChange->SetVerboseLevel(0);
@@ -116,7 +119,8 @@ G4VParticleChange* SplitProcess::PostStepDoIt(const G4Track& track, const G4Step
 
   std::vector<G4Track*>::iterator iter = secondaries.begin();
   G4int i = 0;
-  while (iter != secondaries.end()) {
+  while (iter != secondaries.end())
+  {
     G4Track* newTrack = *iter;
     newTrack->SetWeight(weight);
 

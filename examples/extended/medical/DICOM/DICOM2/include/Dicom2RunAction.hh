@@ -26,8 +26,8 @@
 /// \file Dicom2RunAction.hh
 /// \brief Definition of the Dicom2RunAction class
 
-#ifndef Dicom2RunAction_h
-#define Dicom2RunAction_h 1
+#ifndef DICOM2RUNACTION_H
+#define DICOM2RUNACTION_H
 
 #include "Dicom2Run.hh"
 #include "DicomRunAction.hh"

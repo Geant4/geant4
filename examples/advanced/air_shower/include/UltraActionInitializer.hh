@@ -27,8 +27,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef UltraActionInitializer_h
-#define UltraActionInitializer_h 1
+#ifndef ULTRAACTIONINITIALIZER_H
+#define ULTRAACTIONINITIALIZER_H
 
 #include "G4VUserActionInitialization.hh"
 
@@ -36,19 +36,16 @@
 
 class UltraActionInitializer : public G4VUserActionInitialization
 {
-public:
+  public:
+    UltraActionInitializer();
+    ~UltraActionInitializer();
 
-  UltraActionInitializer();
-  ~UltraActionInitializer();
-  
-  void Build() const;
-  void BuildForMaster() const;
+    void Build() const;
+    void BuildForMaster() const;
 
-private:
-
+  private:
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

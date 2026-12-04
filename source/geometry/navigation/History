@@ -6,6 +6,77 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-21 Laurie Nevay (geomnav-V11-04-14)
+- Fixed out of bounds array access in G4MultiLevelLocator.
+
+## 2026-10-21 Gabriele Cosmo (geomnav-V11-04-13)
+- Fixed compilation warnings for implicit type conversions on macOS/XCode
+  in G4VoxelSafety.
+
+## 2026-10-20 Juan Miguel Carceller (geomnav-V11-04-12)
+- Remove unused G4MultiNavigator data member fMinSafety to fix a Clang warning.
+
+## 2026-10-13 John Apostolakis (geomnav-V11-04-11)
+- G4VoxelNavigation and G4VoxelSafety:  Use AffineTransform's InverseTransformPoint()
+  instead of calling Inverse() and then TransformPoint(). This way avoids extra work.
+- G4AuxiliaryNavServices: added method CheckTransformedPoint()
+  Checks if the new way of applying transformation using InverseTransformPoint() provides the same
+  results as the old way which first uses Invert() and then calls TransformPoint.
+
+## 2026-10-04 Sandro Wenzel (geomnav-V11-04-10)
+- G4PropagatorInField: added UpdateSafety(position, safety), which lets a caller
+  offer an isotropic safety computed at 'position' (e.g. at the end point of a
+  step). It replaces the remembered safety only if it is larger at that point,
+  so that following chords inside it can skip the navigator.
+
+## 2026-09-21 John Apostolakis (geomnav-V11-04-09)
+- G4GeometryMemoryAdvisor: New class to analyses a constructed geometry and reports
+  how many distinct logical volumes are either
+  * "mutable" (daughter of a G4PVParameterised, G4PVDivision, or G4ReplicatedSlice),
+    and so carry per-thread solid/material/mass/cuts-couple, versus
+  * "shared" (everything else, sharing those fields across all threads
+    with no per-thread storage for them)
+  Reports also the per-thread LV-side memory this geometry actually uses, and
+  the amount saved from the recent design refinement of G4LogicalVolume.
+- G4LogicalVolumeUsageVisitor: extend to count physical volume types.
+- G4VolumeTreeWalker: fixed undefined behaviour in dispatch with did not correctly
+  distinguish between the three independent sibling subclasses of G4PVReplica -
+  G4PVParameterised, G4PVDivision and G4ReplicatedSlice.
+  No impact on existing visitors. Provides correct behaviour for future visitors.
+- New checker class G4ParameterisationCheckVisitor, exercises every
+  parameterisation - including ones nested inside one or two replica levels
+  (using new NestedParameterisationChecker class).
+- Extend G4VTouchableVisitor and G4TouchableWalker to 'Regular' Structures.
+
+## 2026-09-17 Gabriele Cosmo (geomnav-V11-04-08)
+- Fixed compilation warnings for implicit type conversions on macOS/XCode
+  in G4VoxelNavigation.
+- Minor code formatting.
+
+## 2026-09-02 John Apostolakis (geomnav-V11-04-07)
+- G4Navigator: fixed a bug in CreateTouchableHistory() when the
+  current location is outside the world volume.
+  Added helper method CheckAndConfirmTouchable() which undertakes a check of
+  candidate touchable, corrects the location if it is in another volumes and
+  reports if position is outside the world volume.
+  Added auxiliary methods ReportOutsidePoint().
+- G4VoxelNavigation: added consistency checks in ComputeStep()/ComputeSafety(),
+  that internal data (VoxelStack) is up-to-date with the current volume's
+  voxel header (if not correct, fix it before proceeding); ensure that daughter
+  indices found in voxel data structures are within bounds; a warning is issued
+  when either problem occurs, with frequency reducing; navigation proceeds,
+  with a corrective action.
+
+## 2026-06-30 Gabriele Cosmo (geomnav-V11-04-06)
+- Reused G4GeomTaskHelper in G4GeomTestVolume to share the tasking pool,
+  PTL thread-data and task-local geometry workspace setup with geometry
+  management code while preserving the overlap-check execution policy.
+- Use the independent G4GeomTaskHelper seed stream for parallel overlap
+  checks and composed-solid surface warm-up, avoiding use of the simulation
+  random engine.
+- Added /geometry/test UI commands to force serial processing for
+  GetMass(), GetPointOnSurface() related estimates and overlap checks.
+
 ## 2026-06-12 Gabriele Cosmo (geomnav-V11-04-05)
 - Parallelised overlap checks for placed volumes in G4GeomTestVolume using
   the available tasking thread pool, or a temporary local pool in MT builds.

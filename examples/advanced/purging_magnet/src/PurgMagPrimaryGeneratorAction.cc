@@ -40,36 +40,32 @@
 
 #include "PurgMagDetectorConstruction.hh"
 
-#include "G4SystemOfUnits.hh"
-#include "G4UnitsTable.hh"
+#include "G4Electron.hh"
 #include "G4Event.hh"
+#include "G4ParticleDefinition.hh"
 #include "G4ParticleGun.hh"
 #include "G4ParticleTable.hh"
-#include "G4ParticleDefinition.hh"
-#include "G4Electron.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4UnitsTable.hh"
 
-
-//Print position of primaries.
+// Print position of primaries.
 #define POSITION 0
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-PurgMagPrimaryGeneratorAction::PurgMagPrimaryGeneratorAction()
-  :rndmVertex(false)
+PurgMagPrimaryGeneratorAction::PurgMagPrimaryGeneratorAction() : rndmVertex(false)
 {
-  //default kinematic
+  // default kinematic
   G4int n_particle = 1;
-  particleGun  = new G4ParticleGun(n_particle);
-  
-  G4ParticleDefinition* particle
-    = G4Electron::Definition();
+  particleGun = new G4ParticleGun(n_particle);
+
+  G4ParticleDefinition* particle = G4Electron::Definition();
 
   particleGun->SetParticleDefinition(particle);
-  particleGun->SetParticleEnergy(50.*MeV);
+  particleGun->SetParticleEnergy(50. * MeV);
 
-  //Momentum Direction
-  particleGun->SetParticleMomentumDirection(G4ThreeVector(0.,0.,-1.));
-  
+  // Momentum Direction
+  particleGun->SetParticleMomentumDirection(G4ThreeVector(0., 0., -1.));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
@@ -77,30 +73,28 @@ PurgMagPrimaryGeneratorAction::PurgMagPrimaryGeneratorAction()
 PurgMagPrimaryGeneratorAction::~PurgMagPrimaryGeneratorAction()
 {
   delete particleGun;
-  }
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void PurgMagPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  //this function is called at the begining of event
-  //Start position of primaries
-  G4double z0 = 15.*cm;
-  G4double x0 = 0.*cm;
-  G4double y0 = 0.*cm;
-  particleGun->SetParticlePosition(G4ThreeVector(x0,y0,z0));
+  // this function is called at the begining of event
+  // Start position of primaries
+  G4double z0 = 15. * cm;
+  G4double x0 = 0. * cm;
+  G4double y0 = 0. * cm;
+  particleGun->SetParticlePosition(G4ThreeVector(x0, y0, z0));
   particleGun->GeneratePrimaryVertex(anEvent);
 
-#if POSITION  
+#if POSITION
   G4cout << "\n----Particle Gun--------------------------------------------\n";
   G4cout << "\n ---> SetParticlePosition(G4ThreeVector(x0,y0,z0)) ";
-  G4cout << "\n ---> x0 = " << x0 << " "<< G4BestUnit(x0,"Length");
-  G4cout << "\n ---> y0 = " << y0 << " "<< G4BestUnit(y0,"Length");
-  G4cout << "\n ---> z0 = " << z0 << " "<< G4BestUnit(z0,"Length");
+  G4cout << "\n ---> x0 = " << x0 << " " << G4BestUnit(x0, "Length");
+  G4cout << "\n ---> y0 = " << y0 << " " << G4BestUnit(y0, "Length");
+  G4cout << "\n ---> z0 = " << z0 << " " << G4BestUnit(z0, "Length");
   G4cout << "\n-----------------------------------------------------------\n";
 #endif
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-

@@ -32,23 +32,23 @@
 // File name:     G4RDeIonisationCrossSectionHandler
 //
 // Author:        V.Ivanchenko (Vladimir.Ivanchenko@cern.ch)
-// 
+//
 // Creation date: 17 September 2001
 //
-// Modified: 
+// Modified:
 // 10 Oct 2001  M.G. Pia        Revision to improve code quality and consistency with design
 //
 // -------------------------------------------------------------------
 
-// Class description: 
-// Provides cross sections with cut for LowEnergyIonisation 
+// Class description:
+// Provides cross sections with cut for LowEnergyIonisation
 // Further documentation available from http://www.ge.infn.it/geant4/lowE
 
 // -------------------------------------------------------------------
 //
 
 #ifndef G4RDEIONISATIONCROSSSECTIONHANDLER_HH
-#define G4RDEIONISATIONCROSSSECTIONHANDLER_HH 1
+#define G4RDEIONISATIONCROSSSECTIONHANDLER_HH
 
 #include "G4RDVCrossSectionHandler.hh"
 #include "globals.hh"
@@ -60,33 +60,24 @@ class G4RDVDataSetAlgorithm;
 
 class G4RDeIonisationCrossSectionHandler : public G4RDVCrossSectionHandler
 {
-public:
+  public:
+    G4RDeIonisationCrossSectionHandler(const G4RDVEnergySpectrum* spec, G4RDVDataSetAlgorithm* alg,
+                                       G4double emin, G4double emax, G4int nbin);
 
-  G4RDeIonisationCrossSectionHandler(const G4RDVEnergySpectrum* spec,
-                                         G4RDVDataSetAlgorithm* alg,
-                                         G4double emin, 
-                                         G4double emax, 
-                                         G4int nbin);
+    ~G4RDeIonisationCrossSectionHandler();
 
-  ~G4RDeIonisationCrossSectionHandler();
- 
-protected:
+  protected:
+    std::vector<G4RDVEMDataSet*>* BuildCrossSectionsForMaterials(const G4DataVector& energyVector,
+                                                                 const G4DataVector* energyCuts);
 
-  std::vector<G4RDVEMDataSet*>* BuildCrossSectionsForMaterials(
-                                const G4DataVector& energyVector, 
-				const G4DataVector* energyCuts);
+  private:
+    // Hide copy constructor and assignment operator
+    G4RDeIonisationCrossSectionHandler& operator=(const G4RDeIonisationCrossSectionHandler& right);
+    G4RDeIonisationCrossSectionHandler(const G4RDeIonisationCrossSectionHandler&);
 
+    const G4RDVEnergySpectrum* theParam;
 
-private:
-
-  // Hide copy constructor and assignment operator 
-  G4RDeIonisationCrossSectionHandler& operator=(const G4RDeIonisationCrossSectionHandler& right);
-  G4RDeIonisationCrossSectionHandler(const G4RDeIonisationCrossSectionHandler&);
-
- const G4RDVEnergySpectrum* theParam;
-
-  G4RDVDataSetAlgorithm* interp;
+    G4RDVDataSetAlgorithm* interp;
 };
- 
-#endif
 
+#endif

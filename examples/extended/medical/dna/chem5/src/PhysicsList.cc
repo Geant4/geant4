@@ -53,7 +53,7 @@ using namespace G4DNAPARSER;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PhysicsList::PhysicsList(): G4VModularPhysicsList()
+PhysicsList::PhysicsList() : G4VModularPhysicsList()
 {
   auto currentDefaultCut = 1. * nanometer;
   // fixe lower limit for cut
@@ -62,7 +62,8 @@ PhysicsList::PhysicsList(): G4VModularPhysicsList()
   SetVerboseLevel(1);
 
   RegisterConstructor("G4EmDNAPhysics_option8");
-  if (CommandLineParser::GetParser()->GetCommandIfActive("-chemOFF") == nullptr) {
+  if (CommandLineParser::GetParser()->GetCommandIfActive("-chemOFF") == nullptr)
+  {
     RegisterConstructor("G4EmDNAChemistry_option1");
   }
   G4EmParameters::Instance()->SetDNAeSolvationSubType(fRitchie1994eSolvation);
@@ -82,13 +83,16 @@ PhysicsList::~PhysicsList()
 
 void PhysicsList::ConstructParticle()
 {
-  if (fEmDNAPhysicsList) {
+  if (fEmDNAPhysicsList)
+  {
     fEmDNAPhysicsList->ConstructParticle();
   }
-  if (fEmDNAChemistryList) {
+  if (fEmDNAChemistryList)
+  {
     fEmDNAChemistryList->ConstructParticle();
   }
-  if (fEmDNAChemistryList1) {
+  if (fEmDNAChemistryList1)
+  {
     fEmDNAChemistryList1->ConstructParticle();
   }
 }
@@ -98,13 +102,16 @@ void PhysicsList::ConstructParticle()
 void PhysicsList::ConstructProcess()
 {
   AddTransportation();
-  if (fEmDNAPhysicsList) {
+  if (fEmDNAPhysicsList)
+  {
     fEmDNAPhysicsList->ConstructProcess();
   }
-  if (fEmDNAChemistryList) {
+  if (fEmDNAChemistryList)
+  {
     fEmDNAChemistryList->ConstructProcess();
   }
-  if (fEmDNAChemistryList1) {
+  if (fEmDNAChemistryList1)
+  {
     fEmDNAChemistryList1->ConstructProcess();
   }
 }
@@ -113,47 +120,58 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::RegisterConstructor(const G4String& name)
 {
-  if (name == fPhysDNAName) {
+  if (name == fPhysDNAName)
+  {
     return;
   }
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "===== Register constructor ==== " << name << G4endl;
   }
-  if (name == "G4EmDNAPhysics_option2") {
+  if (name == "G4EmDNAPhysics_option2")
+  {
     delete fEmDNAPhysicsList;
     fEmDNAPhysicsList = new G4EmDNAPhysics_option2(verboseLevel);
     fPhysDNAName = name;
   }
-  else if (name == "G4EmDNAPhysics_option4") {
+  else if (name == "G4EmDNAPhysics_option4")
+  {
     delete fEmDNAPhysicsList;
     fEmDNAPhysicsList = new G4EmDNAPhysics_option4(verboseLevel);
     fPhysDNAName = name;
   }
-  else if (name == "G4EmDNAPhysics_option6") {
+  else if (name == "G4EmDNAPhysics_option6")
+  {
     delete fEmDNAPhysicsList;
     fEmDNAPhysicsList = new G4EmDNAPhysics_option6(verboseLevel);
     fPhysDNAName = name;
   }
-  else if (name == "G4EmDNAPhysics_option8") {
+  else if (name == "G4EmDNAPhysics_option8")
+  {
     delete fEmDNAPhysicsList;
     fEmDNAPhysicsList = new G4EmDNAPhysics_option8(verboseLevel);
     fPhysDNAName = name;
   }
-  else if (name == "G4EmDNAChemistry") {
-    if (fEmDNAChemistryList || fEmDNAChemistryList1) {
+  else if (name == "G4EmDNAChemistry")
+  {
+    if (fEmDNAChemistryList || fEmDNAChemistryList1)
+    {
       return;
     }
     fEmDNAChemistryList = new G4EmDNAChemistry();
     fEmDNAChemistryList->SetVerboseLevel(verboseLevel);
   }
-  else if (name == "G4EmDNAChemistry_option1") {
-    if (fEmDNAChemistryList || fEmDNAChemistryList1) {
+  else if (name == "G4EmDNAChemistry_option1")
+  {
+    if (fEmDNAChemistryList || fEmDNAChemistryList1)
+    {
       return;
     }
     fEmDNAChemistryList1 = new G4EmDNAChemistry_option1();
     fEmDNAChemistryList1->SetVerboseLevel(verboseLevel);
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::RegisterConstructor: <" << name << ">"
            << " fails - name is not defined" << G4endl;
   }

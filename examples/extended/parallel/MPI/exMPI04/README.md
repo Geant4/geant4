@@ -12,25 +12,25 @@ and demonstrates ntuple merging.
 In difference from merging other data (G4Run, scorers, hitograms),
 the ntuple data are not sent to the collecting rank(s) at the
 end of run but during event processing. That's why (an) extra rank(s)
-have to be reserved for this purpose. The number of extra workers requested 
-is set in G4MPImanager constructor in main(). While G4MPImanager 
+have to be reserved for this purpose. The number of extra workers requested
+is set in G4MPImanager constructor in main(). While G4MPImanager
 can be created with any number of extra workers (< total number),
 the ntuple merging is at present supported only for one.
 
 The extra worker is connected to the run action class via G4MPIextraWorker
 object which is set to G4MPImanager in main().
-The standard calls to G4AnalysisManager (creating ntuple, open, write and 
+The standard calls to G4AnalysisManager (creating ntuple, open, write and
 close file) trigger creating all necessary analysis tools object
 for merging ntuple data on flight.
 
 MPI ntuple merging can be activated in sequential mode only;
 this activation is perfomed by creating the G4MPIntupleMerger
-object in the RunActionMaster constructor. 
+object in the RunActionMaster constructor.
 The merger must be created before creating G4AnalysisManager
 (= the first call to G4AnalysisManager::Instance())
 and deleted only at the end of program.
 
-If multithreading mode is enabled, the ntuples are merged from 
+If multithreading mode is enabled, the ntuples are merged from
 threads to files per ranks.
 Combined MT + MPI merging is not yet supported.
 Merging ntuples is actually supported only with Root output format.

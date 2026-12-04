@@ -26,8 +26,8 @@
 /// \file F04RunActionMessenger.hh
 /// \brief Definition of the F04RunActionMessenger class
 
-#ifndef F04RunActionMessenger_h
-#define F04RunActionMessenger_h 1
+#ifndef F04RUNACTIONMESSENGER_H
+#define F04RUNACTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

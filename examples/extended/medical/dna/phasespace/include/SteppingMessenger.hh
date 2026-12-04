@@ -38,8 +38,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef SteppingMessenger_h
-#define SteppingMessenger_h 1
+#ifndef STEPPINGMESSENGER_H
+#define STEPPINGMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

@@ -55,7 +55,8 @@
 G4_HP_CernFLUKAHadronInelastic_PhysicsList::G4_HP_CernFLUKAHadronInelastic_PhysicsList(
   G4int verbose)
 {
-  if (verbose > 0) {
+  if (verbose > 0)
+  {
     G4cout
       << "<<< Geant4 Physics List simulation engine: G4_HP_CernFLUKAHadronInelastic_PhysicsList"
       << G4endl << G4endl;
@@ -108,7 +109,8 @@ G4_HP_CernFLUKAHadronInelastic_PhysicsList::G4_HP_CernFLUKAHadronInelastic_Physi
 // ***************************************************************************
 void G4_HP_CernFLUKAHadronInelastic_PhysicsList::SetCuts()
 {
-  if (verboseLevel > 1) {
+  if (verboseLevel > 1)
+  {
     G4cout << "G4_HP_CernFLUKAHadronInelastic_PhysicsList::SetCuts:";
   }
 

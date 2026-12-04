@@ -36,7 +36,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -45,82 +45,68 @@
 #ifndef CEXMC_ENERGY_DEPOSIT_STORE_HH
 #define CEXMC_ENERGY_DEPOSIT_STORE_HH
 
-#include <G4Allocator.hh>
 #include "CexmcCommon.hh"
 
+#include <G4Allocator.hh>
 
-struct  CexmcEnergyDepositStore
+struct CexmcEnergyDepositStore
 {
-    CexmcEnergyDepositStore( G4double  monitorED_,
-                             G4double  vetoCounterEDLeft_,
-                             G4double  vetoCounterEDRight_,
-                             G4double  calorimeterEDLeft_,
-                             G4double  calorimeterEDRight_,
-                             G4int     calorimeterEDLeftMaxX_,
-                             G4int     calorimeterEDLeftMaxY_,
-                             G4int     calorimeterEDRightMaxX_,
-                             G4int     calorimeterEDRightMaxY_,
-                             const CexmcEnergyDepositCalorimeterCollection &
-                                       calorimeterEDLeftCollection_,
-                             const CexmcEnergyDepositCalorimeterCollection &
-                                       calorimeterEDRightCollection_ ) :
-        monitorED( monitorED_ ), vetoCounterEDLeft( vetoCounterEDLeft_ ),
-        vetoCounterEDRight( vetoCounterEDRight_ ),
-        calorimeterEDLeft( calorimeterEDLeft_ ),
-        calorimeterEDRight( calorimeterEDRight_ ),
-        calorimeterEDLeftMaxX( calorimeterEDLeftMaxX_ ),
-        calorimeterEDLeftMaxY( calorimeterEDLeftMaxY_ ),
-        calorimeterEDRightMaxX( calorimeterEDRightMaxX_ ),
-        calorimeterEDRightMaxY( calorimeterEDRightMaxY_ ),
-        calorimeterEDLeftCollection( calorimeterEDLeftCollection_ ),
-        calorimeterEDRightCollection( calorimeterEDRightCollection_ )
+    CexmcEnergyDepositStore(
+      G4double monitorED_, G4double vetoCounterEDLeft_, G4double vetoCounterEDRight_,
+      G4double calorimeterEDLeft_, G4double calorimeterEDRight_, G4int calorimeterEDLeftMaxX_,
+      G4int calorimeterEDLeftMaxY_, G4int calorimeterEDRightMaxX_, G4int calorimeterEDRightMaxY_,
+      const CexmcEnergyDepositCalorimeterCollection& calorimeterEDLeftCollection_,
+      const CexmcEnergyDepositCalorimeterCollection& calorimeterEDRightCollection_)
+      : monitorED(monitorED_),
+        vetoCounterEDLeft(vetoCounterEDLeft_),
+        vetoCounterEDRight(vetoCounterEDRight_),
+        calorimeterEDLeft(calorimeterEDLeft_),
+        calorimeterEDRight(calorimeterEDRight_),
+        calorimeterEDLeftMaxX(calorimeterEDLeftMaxX_),
+        calorimeterEDLeftMaxY(calorimeterEDLeftMaxY_),
+        calorimeterEDRightMaxX(calorimeterEDRightMaxX_),
+        calorimeterEDRightMaxY(calorimeterEDRightMaxY_),
+        calorimeterEDLeftCollection(calorimeterEDLeftCollection_),
+        calorimeterEDRightCollection(calorimeterEDRightCollection_)
     {}
 
-    void *  operator new( size_t  size );
+    void* operator new(size_t size);
 
-    void    operator delete( void *  obj );
+    void operator delete(void* obj);
 
-    G4double  monitorED;
+    G4double monitorED;
 
-    G4double  vetoCounterEDLeft;
+    G4double vetoCounterEDLeft;
 
-    G4double  vetoCounterEDRight;
+    G4double vetoCounterEDRight;
 
-    G4double  calorimeterEDLeft;
+    G4double calorimeterEDLeft;
 
-    G4double  calorimeterEDRight;
+    G4double calorimeterEDRight;
 
-    G4int     calorimeterEDLeftMaxX;
+    G4int calorimeterEDLeftMaxX;
 
-    G4int     calorimeterEDLeftMaxY;
+    G4int calorimeterEDLeftMaxY;
 
-    G4int     calorimeterEDRightMaxX;
+    G4int calorimeterEDRightMaxX;
 
-    G4int     calorimeterEDRightMaxY;
+    G4int calorimeterEDRightMaxY;
 
-    const CexmcEnergyDepositCalorimeterCollection &
-              calorimeterEDLeftCollection;
+    const CexmcEnergyDepositCalorimeterCollection& calorimeterEDLeftCollection;
 
-    const CexmcEnergyDepositCalorimeterCollection &
-              calorimeterEDRightCollection;
+    const CexmcEnergyDepositCalorimeterCollection& calorimeterEDRightCollection;
 };
 
+extern G4Allocator<CexmcEnergyDepositStore> energyDepositStoreAllocator;
 
-extern G4Allocator< CexmcEnergyDepositStore >  energyDepositStoreAllocator;
-
-
-inline void *  CexmcEnergyDepositStore::operator new( size_t )
+inline void* CexmcEnergyDepositStore::operator new(size_t)
 {
-    return energyDepositStoreAllocator.MallocSingle();
+  return energyDepositStoreAllocator.MallocSingle();
 }
 
-
-inline void  CexmcEnergyDepositStore::operator delete( void *  obj )
+inline void CexmcEnergyDepositStore::operator delete(void* obj)
 {
-    energyDepositStoreAllocator.FreeSingle(
-                        reinterpret_cast< CexmcEnergyDepositStore * >( obj ) );
+  energyDepositStoreAllocator.FreeSingle(reinterpret_cast<CexmcEnergyDepositStore*>(obj));
 }
-
 
 #endif
-

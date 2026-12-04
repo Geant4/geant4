@@ -41,10 +41,12 @@ void H02Field::GetFieldValue(const G4double Point[3], G4double* Bfield) const
 
   Bfield[0] = 0.;
   Bfield[1] = 0.;
-  if (std::abs(Point[2]) < zmax && (sqr(Point[0]) + sqr(Point[1])) < rmax_sq) {
+  if (std::abs(Point[2]) < zmax && (sqr(Point[0]) + sqr(Point[1])) < rmax_sq)
+  {
     Bfield[2] = Bz;
   }
-  else {
+  else
+  {
     Bfield[2] = 0.;
   }
 }

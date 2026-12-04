@@ -4,7 +4,7 @@
 #
 
 #########################
-# Set of the verboses 
+# Set of the verboses
 #
 /control/verbose 1
 /tracking/verbose 0
@@ -76,17 +76,17 @@
 
 
 ##########################
-# Set here the cut and the step max for the tracking. 
+# Set here the cut and the step max for the tracking.
 # Suggested values of cut and step:
 # Set cuts OUTSIDE the detector
-# 
+#
 #/run/setCut 0.1 mm
 
 # Set cuts ONLY inside the detector
 #
 /run/setCutForRegion DetectorLog 0.01 mm
 
-/Step/waterPhantomStepMax 0.1 mm 
+/Step/waterPhantomStepMax 0.1 mm
 
 ######################### GEOMETRY OF BEAM LINE DESCRIPTION
 ####################################################################################################
@@ -130,7 +130,7 @@
 /changePhantom/update
 
 
-# Visualisation 
+# Visualisation
 #
 /vis/scene/create
 /vis/open OGL
@@ -148,7 +148,7 @@
 #########################
 # Display the event number
 # during the run
-# 
+#
 /event/printEventNumber 500
 
 
@@ -158,5 +158,3 @@
 #/analysis/computeLet
 
 /run/beamOn 10
-
-

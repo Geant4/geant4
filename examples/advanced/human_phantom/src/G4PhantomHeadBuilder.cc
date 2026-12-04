@@ -27,14 +27,15 @@
 // Authors (since 2007): S. Guatelli, University of Wollongong, Australia
 //
 #include "G4PhantomHeadBuilder.hh"
-#include "G4VBodyFactory.hh"
+
 #include "G4MIRDBodyFactory.hh"
 #include "G4ORNLFemaleBodyFactory.hh"
 #include "G4ORNLMaleBodyFactory.hh"
 #include "G4PVPlacement.hh"
+#include "G4VBodyFactory.hh"
 
-G4PhantomHeadBuilder::G4PhantomHeadBuilder(): fModel("MIRD")
-{  
+G4PhantomHeadBuilder::G4PhantomHeadBuilder() : fModel("MIRD")
+{
   // sex can be "female" or "male"
   fBody = nullptr;
   fMotherVolume = nullptr;
@@ -44,35 +45,42 @@ G4PhantomHeadBuilder::G4PhantomHeadBuilder(): fModel("MIRD")
 G4PhantomHeadBuilder::~G4PhantomHeadBuilder()
 {
   delete fBody;
-} 
+}
 
-void G4PhantomHeadBuilder::BuildHead(const G4String& colourName, G4bool solidVis, G4bool sensitivity)
-{ 
+void G4PhantomHeadBuilder::BuildHead(const G4String& colourName, G4bool solidVis,
+                                     G4bool sensitivity)
+{
   if (fMotherVolume == nullptr)
-    G4Exception("G4PhantomHeadBuilder::BuildHead()", "human_phantom0011", FatalException, "The moder Volume volume is missing !!!!!");
+    G4Exception("G4PhantomHeadBuilder::BuildHead()", "human_phantom0011", FatalException,
+                "The moder Volume volume is missing !!!!!");
   else
   {
-  G4cout <<"MotherVolume: " <<  fMotherVolume -> GetName()<< G4endl;
-  G4cout << "sensitivity : "<< sensitivity << G4endl; 
-  fHeadVolume = fBody -> CreateOrgan("Head", fMotherVolume, colourName, solidVis, sensitivity);
-}
+    G4cout << "MotherVolume: " << fMotherVolume->GetName() << G4endl;
+    G4cout << "sensitivity : " << sensitivity << G4endl;
+    fHeadVolume = fBody->CreateOrgan("Head", fMotherVolume, colourName, solidVis, sensitivity);
+  }
 }
 
-void G4PhantomHeadBuilder::BuildSkull(const G4String& colourName, G4bool solidVis, G4bool sensitivity)
-{ 
+void G4PhantomHeadBuilder::BuildSkull(const G4String& colourName, G4bool solidVis,
+                                      G4bool sensitivity)
+{
   if (fHeadVolume == nullptr)
-    G4Exception("G4PhantomHeadBuilder::BuildSkull()", "human_phantom0012", FatalException, "The head volume is missing !!!!!");
-  
-  G4cout <<"MotherVolume: " << fHeadVolume -> GetName()<< G4endl;
-  G4cout << "sensitivity : "<< sensitivity << G4endl; 
-  fBody -> CreateOrgan( "Skull", fHeadVolume, colourName, solidVis, sensitivity);
+    G4Exception("G4PhantomHeadBuilder::BuildSkull()", "human_phantom0012", FatalException,
+                "The head volume is missing !!!!!");
+
+  G4cout << "MotherVolume: " << fHeadVolume->GetName() << G4endl;
+  G4cout << "sensitivity : " << sensitivity << G4endl;
+  fBody->CreateOrgan("Skull", fHeadVolume, colourName, solidVis, sensitivity);
 }
 
-void G4PhantomHeadBuilder::BuildBrain(const G4String& colourName, G4bool solidVis, G4bool sensitivity)
-{ 
- if (fHeadVolume == nullptr)
-   G4Exception("G4PhantomHeadBuilder::BuildBrain()", "human_phantom0013", FatalException, "The head volume is missing !!!!!");
-    else fBody -> CreateOrgan("Brain", fHeadVolume, colourName, solidVis, sensitivity);
+void G4PhantomHeadBuilder::BuildBrain(const G4String& colourName, G4bool solidVis,
+                                      G4bool sensitivity)
+{
+  if (fHeadVolume == nullptr)
+    G4Exception("G4PhantomHeadBuilder::BuildBrain()", "human_phantom0013", FatalException,
+                "The head volume is missing !!!!!");
+  else
+    fBody->CreateOrgan("Brain", fHeadVolume, colourName, solidVis, sensitivity);
 }
 
 G4VPhysicalVolume* G4PhantomHeadBuilder::GetPhantom()
@@ -85,28 +93,26 @@ void G4PhantomHeadBuilder::SetMotherVolume(G4VPhysicalVolume* mother)
   fMotherVolume = mother;
 }
 
-
 void G4PhantomHeadBuilder::SetModel(G4String modelFlag)
 {
   fModel = modelFlag;
 
-  if(fModel=="MIRD") fBody = new G4MIRDBodyFactory();
-  else if(fModel=="ORNLFemale") 
-{
+  if (fModel == "MIRD")
+    fBody = new G4MIRDBodyFactory();
+  else if (fModel == "ORNLFemale")
+  {
 #ifdef G4LIB_USE_GDML
-fBody = new G4ORNLFemaleBodyFactory();
+    fBody = new G4ORNLFemaleBodyFactory();
 #else
-G4cout << fModel << " Working with GDML only! set G4LIB_USE_GDML 1" << G4endl;
+    G4cout << fModel << " Working with GDML only! set G4LIB_USE_GDML 1" << G4endl;
 #endif
-} 
-else if(fModel=="ORNLMale") 
-{
+  }
+  else if (fModel == "ORNLMale")
+  {
 #ifdef G4LIB_USE_GDML
-fBody = new G4ORNLMaleBodyFactory();
+    fBody = new G4ORNLMaleBodyFactory();
 #else
-G4cout << fModel << " Working with GDML only! set G4LIB_USE_GDML 1" << G4endl;
+    G4cout << fModel << " Working with GDML only! set G4LIB_USE_GDML 1" << G4endl;
 #endif
+  }
 }
-
-}
-

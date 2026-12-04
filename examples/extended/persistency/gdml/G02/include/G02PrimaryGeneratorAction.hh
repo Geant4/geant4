@@ -32,8 +32,8 @@
 //
 // ----------------------------------------------------------------------------
 
-#ifndef G02PrimaryGeneratorAction_h
-#define G02PrimaryGeneratorAction_h 1
+#ifndef G02PRIMARYGENERATORACTION_H
+#define G02PRIMARYGENERATORACTION_H
 
 #include "G4Event.hh"
 #include "G4ParticleGun.hh"

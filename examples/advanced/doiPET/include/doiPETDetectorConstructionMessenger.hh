@@ -23,11 +23,12 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-//GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example 
+// GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example
 
-//Authors and contributors
+// Authors and contributors
 
-// Author list to be updated, with names of co-authors and contributors from National Institute of Radiological Sciences (NIRS)
+// Author list to be updated, with names of co-authors and contributors from National Institute of
+// Radiological Sciences (NIRS)
 
 // Abdella M. Ahmed (1, 2), Andrew Chacon (1, 2), Harley Rutherford (1, 2),
 // Hideaki Tashima (3), Go Akamatsu (3), Akram Mohammadi (3), Eiji Yoshida (3), Taiga Yamaya (3)
@@ -37,13 +38,11 @@
 // (2) University of Wollongong, Australia
 // (3) National Institute of Radiological Sciences, Japan
 
+#ifndef DOIPETDETECTORCONSTRUCTIONMESSENGER_H
+#define DOIPETDETECTORCONSTRUCTIONMESSENGER_H
 
-
-#ifndef doiPETDetectorConstructionMessenger_h
-#define doiPETDetectorConstructionMessenger_h 1
-
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class doiPETDetectorConstruction;
 class G4UIdirectory;
@@ -54,30 +53,24 @@ class G4UIcmdWithoutParameter;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWith3VectorAndUnit;
 
-
-
 class doiPETDetectorConstructionMessenger : public G4UImessenger
 {
-public:
+  public:
+    doiPETDetectorConstructionMessenger(doiPETDetectorConstruction*);
+    ~doiPETDetectorConstructionMessenger();
 
-	doiPETDetectorConstructionMessenger(doiPETDetectorConstruction* );
-	~doiPETDetectorConstructionMessenger();
+    void SetNewValue(G4UIcommand*, G4String);
 
-	void SetNewValue(G4UIcommand* ,G4String );
+  private:
+    doiPETDetectorConstruction* Detector;
 
-private:
+    G4UIdirectory* Dir;
+    G4UIcmdWithAString* ChoosePhantomCmd;
 
-	doiPETDetectorConstruction* Detector;
-
-	G4UIdirectory           *Dir;
-	G4UIcmdWithAString*        ChoosePhantomCmd;
-
-	G4UIcmdWith3VectorAndUnit *changeThePhantomPositionCmd; 
-	G4UIcmdWithADoubleAndUnit* changePhantomRadiusCmd;
-	G4UIcmdWithADoubleAndUnit* changePhantomLengthCmd;
-	G4UIcmdWithAnInteger* changeNumOfSleevesCmd;
+    G4UIcmdWith3VectorAndUnit* changeThePhantomPositionCmd;
+    G4UIcmdWithADoubleAndUnit* changePhantomRadiusCmd;
+    G4UIcmdWithADoubleAndUnit* changePhantomLengthCmd;
+    G4UIcmdWithAnInteger* changeNumOfSleevesCmd;
 };
 
 #endif
-
-

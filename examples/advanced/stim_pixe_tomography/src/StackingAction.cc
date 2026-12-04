@@ -30,15 +30,15 @@
 
 #include "StackingAction.hh"
 
-#include "G4RunManager.hh"
-#include "G4SystemOfUnits.hh"
-
 #include "Run.hh"
 #include "RunAction.hh"
 
+#include "G4RunManager.hh"
+#include "G4SystemOfUnits.hh"
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-StackingAction::StackingAction() : G4UserStackingAction(){}
+StackingAction::StackingAction() : G4UserStackingAction() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -53,8 +53,9 @@ G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* aTrac
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
   auto energy_keV = (G4float)(aTrack->GetKineticEnergy() / keV);
-  if (run->GetIsPIXE()) {
-        const G4double threshold = 0.9;  //*keV;
+  if (run->GetIsPIXE())
+  {
+    const G4double threshold = 0.9;  //*keV;
     //          const G4double threshold = 0.0; //*keV;
     if (aTrack->GetParentID() > 0 && energy_keV > threshold
         && aTrack->GetDefinition() == G4Gamma::Gamma())

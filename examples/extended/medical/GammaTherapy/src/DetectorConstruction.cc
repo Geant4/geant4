@@ -143,10 +143,12 @@ void DetectorConstruction::InitialiseGeometryParameters()
   fTargetVolumeZ = fDistanceVacuumTarget + fTarget2Z + fTarget1Z + fDelta;
   fWorldZ = factor * ztot * 0.5;
 
-  if (fCheckShiftZ < fDelta) {
+  if (fCheckShiftZ < fDelta)
+  {
     fCheckShiftZ = fDelta;
   }
-  if (fCheckShiftZ > fAirZ - fCheckVolumeZ - fDelta) {
+  if (fCheckShiftZ > fAirZ - fCheckVolumeZ - fDelta)
+  {
     fCheckShiftZ = fAirZ - fCheckVolumeZ - fDelta;
   }
 
@@ -269,7 +271,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   G4Tubs* solidRing;
 
   G4VisAttributes* VisAtt_ring = new G4VisAttributes(G4VisAttributes::GetInvisible());
-  for (G4int k = 0; k < fNumR; k++) {
+  for (G4int k = 0; k < fNumR; k++)
+  {
     r2 = r1 + stepR;
     if (k == fNumR - 1) r2 = fAbsorberRadius;
     //    G4cout << "New ring r1= " << r1 << " r2= " << r2
@@ -323,7 +326,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 void DetectorConstruction::ConstructSDandField()
 {
   static G4ThreadLocal G4bool initialized = false;
-  if (!initialized) {
+  if (!initialized)
+  {
     // Prepare sensitive detectors
     CheckVolumeSD* fCheckSD = new CheckVolumeSD("checkSD");
     (G4SDManager::GetSDMpointer())->AddNewDetector(fCheckSD);
@@ -351,12 +355,15 @@ void DetectorConstruction::SetTarget1Material(const G4String& mat)
 {
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(mat);
-  if (!pttoMaterial) {
+  if (!pttoMaterial)
+  {
     G4cout << "Material " << mat << " is not found out!" << G4endl;
   }
-  else if (pttoMaterial != fTarget1Material) {
+  else if (pttoMaterial != fTarget1Material)
+  {
     G4cout << "New target1 material " << mat << G4endl;
-    if (fLogicTarget1) {
+    if (fLogicTarget1)
+    {
       fLogicTarget1->SetMaterial(fTarget1Material);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -370,13 +377,16 @@ void DetectorConstruction::SetTarget2Material(const G4String& mat)
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(mat);
 
-  if (!pttoMaterial) {
+  if (!pttoMaterial)
+  {
     G4cout << "Material " << mat << " is not found out!" << G4endl;
   }
-  else if (pttoMaterial != fTarget2Material) {
+  else if (pttoMaterial != fTarget2Material)
+  {
     fTarget2Material = pttoMaterial;
     G4cout << "New target2 material " << mat << G4endl;
-    if (fLogicTarget2) {
+    if (fLogicTarget2)
+    {
       fLogicTarget2->SetMaterial(fTarget2Material);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();

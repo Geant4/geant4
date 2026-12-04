@@ -47,59 +47,55 @@
 // --------------------------------------------------------------------
 
 #include "G4LowEnergyRayleigh.hh"
-#include "Randomize.hh"
-#include "G4PhysicalConstants.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4ParticleDefinition.hh"
-#include "G4Track.hh"
-#include "G4Step.hh"
+
+#include "G4DynamicParticle.hh"
+#include "G4Electron.hh"
 #include "G4ForceCondition.hh"
 #include "G4Gamma.hh"
-#include "G4Electron.hh"
-#include "G4DynamicParticle.hh"
-#include "G4VParticleChange.hh"
-#include "G4ThreeVector.hh"
-#include "G4RDVCrossSectionHandler.hh"
-#include "G4RDCrossSectionHandler.hh"
-#include "G4RDVEMDataSet.hh"
-#include "G4RDCompositeEMDataSet.hh"
-#include "G4RDVDataSetAlgorithm.hh"
-#include "G4RDLogLogInterpolation.hh"
-
 #include "G4MaterialCutsCouple.hh"
+#include "G4ParticleDefinition.hh"
+#include "G4PhysicalConstants.hh"
+#include "G4RDCompositeEMDataSet.hh"
+#include "G4RDCrossSectionHandler.hh"
+#include "G4RDLogLogInterpolation.hh"
+#include "G4RDVCrossSectionHandler.hh"
+#include "G4RDVDataSetAlgorithm.hh"
+#include "G4RDVEMDataSet.hh"
+#include "G4Step.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "G4Track.hh"
+#include "G4VParticleChange.hh"
+#include "Randomize.hh"
 
 G4LowEnergyRayleigh::G4LowEnergyRayleigh(const G4String& processName)
   : G4VDiscreteProcess(processName),
-    lowEnergyLimit(250*eV),
-    highEnergyLimit(100*GeV),
-    intrinsicLowEnergyLimit(10*eV),
-    intrinsicHighEnergyLimit(100*GeV)
+    lowEnergyLimit(250 * eV),
+    highEnergyLimit(100 * GeV),
+    intrinsicLowEnergyLimit(10 * eV),
+    intrinsicHighEnergyLimit(100 * GeV)
 {
-  if (lowEnergyLimit < intrinsicLowEnergyLimit ||
-      highEnergyLimit > intrinsicHighEnergyLimit)
-    {
-      G4Exception("G4LowEnergyRayleigh::G4LowEnergyRayleigh()",
-                  "OutOfRange", FatalException,
-                  "Energy limit outside intrinsic process validity range!");
-    }
+  if (lowEnergyLimit < intrinsicLowEnergyLimit || highEnergyLimit > intrinsicHighEnergyLimit)
+  {
+    G4Exception("G4LowEnergyRayleigh::G4LowEnergyRayleigh()", "OutOfRange", FatalException,
+                "Energy limit outside intrinsic process validity range!");
+  }
 
   crossSectionHandler = new G4RDCrossSectionHandler();
 
   G4RDVDataSetAlgorithm* ffInterpolation = new G4RDLogLogInterpolation;
   G4String formFactorFile = "rayl/re-ff-";
-  formFactorData = new G4RDCompositeEMDataSet(ffInterpolation,1.,1.);
+  formFactorData = new G4RDCompositeEMDataSet(ffInterpolation, 1., 1.);
   formFactorData->LoadData(formFactorFile);
 
   meanFreePathTable = 0;
 
-   if (verboseLevel > 0)
-     {
-       G4cout << GetProcessName() << " is created " << G4endl
-	      << "Energy range: "
-	      << lowEnergyLimit / keV << " keV - "
-	      << highEnergyLimit / GeV << " GeV"
-	      << G4endl;
-     }
+  if (verboseLevel > 0)
+  {
+    G4cout << GetProcessName() << " is created " << G4endl
+           << "Energy range: " << lowEnergyLimit / keV << " keV - " << highEnergyLimit / GeV
+           << " GeV" << G4endl;
+  }
 }
 
 G4LowEnergyRayleigh::~G4LowEnergyRayleigh()
@@ -109,9 +105,8 @@ G4LowEnergyRayleigh::~G4LowEnergyRayleigh()
   delete formFactorData;
 }
 
-void G4LowEnergyRayleigh::BuildPhysicsTable(const G4ParticleDefinition& )
+void G4LowEnergyRayleigh::BuildPhysicsTable(const G4ParticleDefinition&)
 {
-
   crossSectionHandler->Clear();
   G4String crossSectionFile = "rayl/re-cs-";
   crossSectionHandler->LoadData(crossSectionFile);
@@ -120,64 +115,62 @@ void G4LowEnergyRayleigh::BuildPhysicsTable(const G4ParticleDefinition& )
   meanFreePathTable = crossSectionHandler->BuildMeanFreePathForMaterials();
 }
 
-G4VParticleChange* G4LowEnergyRayleigh::PostStepDoIt(const G4Track& aTrack,
-						     const G4Step& aStep)
+G4VParticleChange* G4LowEnergyRayleigh::PostStepDoIt(const G4Track& aTrack, const G4Step& aStep)
 {
-
   aParticleChange.Initialize(aTrack);
 
   const G4DynamicParticle* incidentPhoton = aTrack.GetDynamicParticle();
   G4double photonEnergy0 = incidentPhoton->GetKineticEnergy();
 
   if (photonEnergy0 <= lowEnergyLimit)
-    {
-      aParticleChange.ProposeTrackStatus(fStopAndKill);
-      aParticleChange.ProposeEnergy(0.);
-      aParticleChange.ProposeLocalEnergyDeposit(photonEnergy0);
-      return G4VDiscreteProcess::PostStepDoIt(aTrack,aStep);
-    }
+  {
+    aParticleChange.ProposeTrackStatus(fStopAndKill);
+    aParticleChange.ProposeEnergy(0.);
+    aParticleChange.ProposeLocalEnergyDeposit(photonEnergy0);
+    return G4VDiscreteProcess::PostStepDoIt(aTrack, aStep);
+  }
 
   //  G4double e0m = photonEnergy0 / electron_mass_c2 ;
   G4ParticleMomentum photonDirection0 = incidentPhoton->GetMomentumDirection();
 
   // Select randomly one element in the current material
   const G4MaterialCutsCouple* couple = aTrack.GetMaterialCutsCouple();
-  G4int Z = crossSectionHandler->SelectRandomAtom(couple,photonEnergy0);
+  G4int Z = crossSectionHandler->SelectRandomAtom(couple, photonEnergy0);
 
   // Sample the angle of the scattered photon
 
-  G4double wlPhoton = h_Planck*c_light/photonEnergy0;
+  G4double wlPhoton = h_Planck * c_light / photonEnergy0;
 
-  G4double gReject,x,dataFormFactor;
+  G4double gReject, x, dataFormFactor;
   G4double randomFormFactor;
   G4double cosTheta;
   G4double sinTheta;
   G4double fcostheta;
 
   do
+  {
+    do
     {
-      do
-      {
       cosTheta = 2. * G4UniformRand() - 1.;
-      fcostheta = ( 1. + cosTheta*cosTheta)/2.;
-      } while (fcostheta < G4UniformRand());
+      fcostheta = (1. + cosTheta * cosTheta) / 2.;
+    } while (fcostheta < G4UniformRand());
 
-      G4double sinThetaHalf = std::sqrt((1. - cosTheta) / 2.);
-      x = sinThetaHalf / (wlPhoton/cm);
-      if (x > 1.e+005)
-         dataFormFactor = formFactorData->FindValue(x,Z-1);
-      else
-         dataFormFactor = formFactorData->FindValue(0.,Z-1);
-      randomFormFactor = G4UniformRand() * Z * Z;
-      sinTheta = std::sqrt(1. - cosTheta*cosTheta);
-      gReject = dataFormFactor * dataFormFactor;
+    G4double sinThetaHalf = std::sqrt((1. - cosTheta) / 2.);
+    x = sinThetaHalf / (wlPhoton / cm);
+    if (x > 1.e+005)
+      dataFormFactor = formFactorData->FindValue(x, Z - 1);
+    else
+      dataFormFactor = formFactorData->FindValue(0., Z - 1);
+    randomFormFactor = G4UniformRand() * Z * Z;
+    sinTheta = std::sqrt(1. - cosTheta * cosTheta);
+    gReject = dataFormFactor * dataFormFactor;
 
-    } while( gReject < randomFormFactor);
+  } while (gReject < randomFormFactor);
 
   // Scattered photon angles. ( Z - axis along the parent photon)
-  G4double phi = twopi * G4UniformRand() ;
-  G4double dirX = sinTheta*std::cos(phi);
-  G4double dirY = sinTheta*std::sin(phi);
+  G4double phi = twopi * G4UniformRand();
+  G4double dirX = sinTheta * std::cos(phi);
+  G4double dirY = sinTheta * std::sin(phi);
   G4double dirZ = cosTheta;
 
   // Update G4VParticleChange for the scattered photon
@@ -194,12 +187,12 @@ G4VParticleChange* G4LowEnergyRayleigh::PostStepDoIt(const G4Track& aTrack,
 
 G4bool G4LowEnergyRayleigh::IsApplicable(const G4ParticleDefinition& particle)
 {
-  return ( &particle == G4Gamma::Gamma() ); 
+  return (&particle == G4Gamma::Gamma());
 }
 
-G4double G4LowEnergyRayleigh::GetMeanFreePath(const G4Track& track, 
-					      G4double, // previousStepSize
-					      G4ForceCondition*)
+G4double G4LowEnergyRayleigh::GetMeanFreePath(const G4Track& track,
+                                              G4double,  // previousStepSize
+                                              G4ForceCondition*)
 {
   const G4DynamicParticle* photon = track.GetDynamicParticle();
   G4double energy = photon->GetKineticEnergy();
@@ -207,8 +200,11 @@ G4double G4LowEnergyRayleigh::GetMeanFreePath(const G4Track& track,
   size_t materialIndex = couple->GetIndex();
 
   G4double meanFreePath;
-  if (energy > highEnergyLimit) meanFreePath = meanFreePathTable->FindValue(highEnergyLimit,materialIndex);
-  else if (energy < lowEnergyLimit) meanFreePath = DBL_MAX;
-  else meanFreePath = meanFreePathTable->FindValue(energy,materialIndex);
+  if (energy > highEnergyLimit)
+    meanFreePath = meanFreePathTable->FindValue(highEnergyLimit, materialIndex);
+  else if (energy < lowEnergyLimit)
+    meanFreePath = DBL_MAX;
+  else
+    meanFreePath = meanFreePathTable->FindValue(energy, materialIndex);
   return meanFreePath;
 }

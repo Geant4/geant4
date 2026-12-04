@@ -15,7 +15,7 @@
     </xs:annotation>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
   <xs:complexType name="AxisReplicationAlgorithmType">
     <xs:annotation>
@@ -56,7 +56,7 @@
       <xs:documentation>Base type for replicated volumes</xs:documentation>
     </xs:annotation>
     <xs:sequence>
-      <xs:element name="volumeref" type="ReferenceType"></xs:element> 
+      <xs:element name="volumeref" type="ReferenceType"></xs:element>
       <xs:element ref="ReplicationAlgorithm"/>
     </xs:sequence>
     <xs:attribute name="number" type="xs:positiveInteger" use="required"/>

@@ -75,12 +75,14 @@ OpNoviceDetectorMessenger::~OpNoviceDetectorMessenger()
 void OpNoviceDetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
   auto dc1 = dynamic_cast<OpNoviceDetectorConstruction*>(fOpNoviceDetCon);
-  if (dc1 != nullptr) {
+  if (dc1 != nullptr)
+  {
     if (command == fVerboseCmd) dc1->SetVerbose(fVerboseCmd->GetNewBoolValue(newValue));
     if (command == fDumpGdmlCmd) dc1->SetDumpGdml(fDumpGdmlCmd->GetNewBoolValue(newValue));
     if (command == fDumpGdmlFileNameCmd) dc1->SetDumpGdmlFile(newValue);
   }
-  else {
+  else
+  {
     auto dc2 = dynamic_cast<OpNoviceGDMLDetectorConstruction*>(fOpNoviceDetCon);
     if (command == fVerboseCmd) dc2->SetVerbose(fVerboseCmd->GetNewBoolValue(newValue));
     if (command == fDumpGdmlCmd) dc2->SetDumpGdml(fDumpGdmlCmd->GetNewBoolValue(newValue));

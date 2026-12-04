@@ -131,7 +131,7 @@ if(GEANT4_USE_SYSTEM_PTL)
       set(GEANT4_USE_TBB ON CACHE BOOL "Use TBB as PTL's tasking backend (forced)" FORCE)
       message(STATUS "Forcing GEANT4_USE_TBB to ON, required by system PTL: ${PTL_DIR}")
     endif()
-  endif() 
+  endif()
   set(PTL_LIBRARIES PTL::ptl)
   geant4_save_package_variables(PTL PTL_DIR)
 else()
@@ -258,9 +258,30 @@ endif()
 
 
 # - Geant4 USolids/VecGom setup
+set(G4GEOM_USE_USOLIDS_EXIT_NORMAL FALSE)
 if(GEANT4_USE_ALL_USOLIDS OR GEANT4_USE_PARTIAL_USOLIDS)
   find_package(VecGeom 1.2.6 REQUIRED)
   geant4_save_package_variables(VecGeom VecGeom_DIR)
+
+  # Older VecGeom releases have a different SurfaceHitView contract. Test the
+  # exit-normal API, not just header availability or a development version.
+  include(CheckCXXSourceCompiles)
+  include(CMakePushCheckState)
+  cmake_push_check_state(RESET)
+  set(CMAKE_REQUIRED_LIBRARIES VecGeom::vecgeom)
+  unset(G4GEOM_USE_USOLIDS_EXIT_NORMAL)
+  unset(G4GEOM_USE_USOLIDS_EXIT_NORMAL CACHE)
+  check_cxx_source_compiles("
+    #include <VecGeom/volumes/UnplacedVolume.h>
+    #include <VecGeom/volumes/SurfaceHitView.h>
+    bool check(const vecgeom::VUnplacedVolume& solid) {
+      vecgeom::Vector3D<vecgeom::Precision> point, direction, normal;
+      vecgeom::SurfaceHitView<vecgeom::Precision> hit{&normal};
+      const auto distance = solid.DistanceToOut(point, direction, vecgeom::kInfLength, &hit);
+      return hit.fLeftBehind && distance == 0.;
+    }
+    int main() { return 0; }" G4GEOM_USE_USOLIDS_EXIT_NORMAL)
+  cmake_pop_check_state()
 
   # If VecCore_DIR is set, means updated VecGeom install used, so
   # also store VecCore_DIR

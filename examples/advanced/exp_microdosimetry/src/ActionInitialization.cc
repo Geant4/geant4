@@ -28,51 +28,47 @@
 //
 
 #include "ActionInitialization.hh"
-#include "PrimaryGeneratorAction.hh"
-#include "SteppingAction.hh"
-#include "G4RunManager.hh"
+
 #include "AnalysisManager.hh"
+#include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
+#include "SteppingAction.hh"
+
 #include "G4GeneralParticleSource.hh"
+#include "G4RunManager.hh"
 
-ActionInitialization::ActionInitialization(AnalysisManager* analysisMan, DetectorMessenger* detectorMess):
-G4VUserActionInitialization()
+ActionInitialization::ActionInitialization(AnalysisManager* analysisMan,
+                                           DetectorMessenger* detectorMess)
+  : G4VUserActionInitialization()
 {
- analysis = analysisMan;
- detector = detectorMess;
+  analysis = analysisMan;
+  detector = detectorMess;
 }
 
-
-ActionInitialization::~ActionInitialization()
-{
-}
+ActionInitialization::~ActionInitialization() {}
 
 void ActionInitialization::BuildForMaster() const
 {
-	// In MT mode, to be clearer, the RunAction class for the master thread might be
-	// different than the one used for the workers.
-	// This RunAction will be called before and after starting the
-	// workers.
-
+  // In MT mode, to be clearer, the RunAction class for the master thread might be
+  // different than the one used for the workers.
+  // This RunAction will be called before and after starting the
+  // workers.
 }
 
 void ActionInitialization::Build() const
-{   
-
- // Initialize the primary particles
-PrimaryGeneratorAction* primary = new PrimaryGeneratorAction(analysis);
-SetUserAction(primary); 
+{
+  // Initialize the primary particles
+  PrimaryGeneratorAction* primary = new PrimaryGeneratorAction(analysis);
+  SetUserAction(primary);
 
 #ifdef ANALYSIS_USE
- RunAction* run = new RunAction(analysis, detector);
+  RunAction* run = new RunAction(analysis, detector);
 #else
- RunAction* run = new RunAction(detector);
+  RunAction* run = new RunAction(detector);
 #endif
 
-SetUserAction(run); 
+  SetUserAction(run);
 
-SteppingAction* stepping = new SteppingAction(analysis);
-SetUserAction(stepping);
-	
-}  
-
+  SteppingAction* stepping = new SteppingAction(analysis);
+  SetUserAction(stepping);
+}

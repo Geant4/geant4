@@ -35,8 +35,8 @@
 //
 //
 
-#ifndef DetectorConstruction_h
-#define DetectorConstruction_h 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "DetectorMessenger.hh"
 

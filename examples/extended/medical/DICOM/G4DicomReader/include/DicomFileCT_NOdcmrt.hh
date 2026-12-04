@@ -26,8 +26,8 @@
 /// \file DicomFileCT_NOdcmrt.hh
 /// \brief Definition of the DicomFileCT_NOdcmrt class
 
-#ifndef DicomFileCT_NOdcmrt__HH
-#define DicomFileCT_NOdcmrt__HH
+#ifndef DICOMFILECT_NODCMRT__HH
+#define DICOMFILECT_NODCMRT__HH
 
 #include "DicomFileMgr.hh"
 #include "DicomVFile.hh"
@@ -125,7 +125,8 @@ class DicomFileCT_NOdcmrt : public DicomVFile
 template<typename T>
 inline bool DicomFileCT_NOdcmrt::CheckConsistency(const T& val1, const T& val2, G4String category)
 {
-  if (val1 != val2) {
+  if (val1 != val2)
+  {
     G4Exception("DicomFileCT_NOdcmrtr::CheckConsistency",
                 "Consistency Mismatch : Keeping previous value if nonzero", JustWarning,
                 category.c_str());

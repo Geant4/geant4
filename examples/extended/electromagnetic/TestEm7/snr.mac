@@ -20,10 +20,10 @@
 /testem/det/tallyPosition 2  0.  0. 0. cm
 /testem/det/tallyPosition 3  5.  0. 0. cm
 #
-#/testem/phys/addPhysics  empenelope	  
-/testem/phys/addPhysics  standardNR	  
+#/testem/phys/addPhysics  empenelope
+/testem/phys/addPhysics  standardNR
 #/testem/phys/addPhysics  standardSS
-/testem/phys/addPhysics  elastic  
+/testem/phys/addPhysics  elastic
 /testem/phys/addPhysics  binary
 /testem/phys/addPhysics  binary_ion
 #

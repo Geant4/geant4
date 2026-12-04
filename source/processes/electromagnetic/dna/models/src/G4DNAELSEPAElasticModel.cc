@@ -445,7 +445,7 @@ void G4DNAELSEPAElasticModel::SampleSecondaries(std::vector<G4DynamicParticle*>*
       G4double phi = 2. * CLHEP::pi * G4UniformRand();
 
       G4ThreeVector zVers = aDynamicElectron->GetMomentumDirection();
-      G4ThreeVector xVers = zVers.orthogonal();
+      G4ThreeVector xVers = zVers.orthogonal().unit();
       G4ThreeVector yVers = zVers.cross(xVers);
 
       G4double xDir = std::sqrt(1. - cosTheta * cosTheta);
@@ -468,7 +468,8 @@ void G4DNAELSEPAElasticModel::SampleSecondaries(std::vector<G4DynamicParticle*>*
       G4double phi = 2. * pi * G4UniformRand();
 
       G4ThreeVector zVers = aDynamicElectron->GetMomentumDirection();
-      G4ThreeVector xVers = zVers.orthogonal();
+      // Claude fix : addition of .unit()
+      G4ThreeVector xVers = zVers.orthogonal().unit();
       G4ThreeVector yVers = zVers.cross(xVers);
 
       G4double xDir = std::sqrt(1. - cosTheta * cosTheta);
@@ -502,7 +503,11 @@ G4double G4DNAELSEPAElasticModel::Theta(G4int Z, G4ParticleDefinition* particleD
 
   if (particleDefinition == G4Electron::ElectronDefinition())
   {
+    // ELSEPA supports only water (Z=0) and gold (Z=79)
+    if (Z != 0 && Z != 79) return 0.;
+
     std::vector<G4double>::iterator e2;
+
     if (Z == 0)
     {
       e2 = std::upper_bound(eEdummyVec_H2O.begin(), eEdummyVec_H2O.end(), k);
@@ -511,6 +516,9 @@ G4double G4DNAELSEPAElasticModel::Theta(G4int Z, G4ParticleDefinition* particleD
     {
       e2 = std::upper_bound(eEdummyVec_Au.begin(), eEdummyVec_Au.end(), k);
     }
+
+    if (Z == 0 && (e2 == eEdummyVec_H2O.begin() || e2 == eEdummyVec_H2O.end())) return 0.;
+    if (Z == 79 && (e2 == eEdummyVec_Au.begin() || e2 == eEdummyVec_Au.end())) return 0.;
 
     auto e1 = e2 - 1;
 

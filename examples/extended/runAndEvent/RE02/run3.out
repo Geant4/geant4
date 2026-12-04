@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -45,16 +45,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -243,7 +239,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -416,6 +411,32 @@ CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -429,6 +450,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 TeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -441,6 +475,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -473,6 +546,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -665,6 +764,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -939,7 +1064,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -1056,96 +1181,96 @@ G4VoxelisationHelper::ReportVoxelStats -- Voxel Statistics
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=4.870000s Real=4.931200s Sys=0.020000s
+  User=5.600000s Real=5.657620s Sys=0.020000s
  PrimitiveScorer RUN PhantomSD,totalEDep
- Number of entries 51117
+ Number of entries 51472
  PrimitiveScorer RUN PhantomSD,protonEDep
- Number of entries 28
+ Number of entries 18
  PrimitiveScorer RUN PhantomSD,protonNStep
- Number of entries 28
+ Number of entries 18
  PrimitiveScorer RUN PhantomSD,chargedPassCellFlux
- Number of entries 20226
+ Number of entries 20479
  PrimitiveScorer RUN PhantomSD,chargedCellFlux
- Number of entries 50975
+ Number of entries 51324
  PrimitiveScorer RUN PhantomSD,chargedSurfFlux
- Number of entries 11803
+ Number of entries 11863
  PrimitiveScorer RUN PhantomSD,gammaSurfCurr000
- Number of entries 39
+ Number of entries 36
  PrimitiveScorer RUN PhantomSD,gammaSurfCurr001
- Number of entries 342
+ Number of entries 366
  PrimitiveScorer RUN PhantomSD,gammaSurfCurr002
- Number of entries 50173
+ Number of entries 50543
  PrimitiveScorer RUN PhantomSD,gammaSurfCurr003
- Number of entries 71382
+ Number of entries 70795
 =============================================================
  Number of event processed : 10000
 =============================================================
 #Z Cell#       totalEDep      protonEDep protonNStep  chargedPassCellFlux     chargedCellFlux     chargedSurfFlux    gammaSurfCurr000    gammaSurfCurr001    gammaSurfCurr002    gammaSurfCurr003
-     0       33.5774 MeV           0 eV            0         2287.43 /cm2        2385.36 /cm2        1837.09 /cm2              0 /cm2              0 /cm2            500 /cm2            250 /cm2
-     1        462.18 MeV           0 eV            0          2767.4 /cm2        4401.93 /cm2        2391.53 /cm2              0 /cm2              0 /cm2           1050 /cm2            575 /cm2
-     2       52.7647 MeV           0 eV            0         3463.42 /cm2        3616.75 /cm2        3633.83 /cm2              0 /cm2              0 /cm2           2725 /cm2           3025 /cm2
-     3       229.025 MeV           0 eV            0         1218.28 /cm2        2137.14 /cm2        2603.48 /cm2              0 /cm2             50 /cm2           3125 /cm2           3350 /cm2
-     4       16.4853 MeV           0 eV            0          978.52 /cm2        1105.98 /cm2         3460.7 /cm2              0 /cm2              0 /cm2           2575 /cm2           3100 /cm2
-     5       91.9724 MeV           0 eV            0         290.486 /cm2        794.336 /cm2        643.627 /cm2              0 /cm2              0 /cm2           2125 /cm2           2800 /cm2
-     6        6.4426 MeV           0 eV            0         315.925 /cm2        367.546 /cm2        503.791 /cm2              0 /cm2              0 /cm2           1625 /cm2           2725 /cm2
-     7       45.1762 MeV           0 eV            0         79.9502 /cm2        392.465 /cm2        598.952 /cm2              0 /cm2              0 /cm2           1525 /cm2           2425 /cm2
-     8        3.5796 MeV           0 eV            0         212.851 /cm2        229.687 /cm2        261.985 /cm2              0 /cm2              0 /cm2           1375 /cm2           2225 /cm2
-     9       45.6862 MeV           0 eV            0         80.1306 /cm2        416.413 /cm2        164.662 /cm2              0 /cm2              0 /cm2           1275 /cm2           1925 /cm2
-    10        3.6821 MeV           0 eV            0         218.075 /cm2        237.772 /cm2        408.469 /cm2              0 /cm2              0 /cm2            975 /cm2           1650 /cm2
-    11       14.7666 MeV           0 eV            0         40.7395 /cm2        121.831 /cm2        200.699 /cm2              0 /cm2              0 /cm2            775 /cm2           1450 /cm2
-    12       1.11085 MeV           0 eV            0         68.2983 /cm2        75.0535 /cm2        92.2395 /cm2              0 /cm2              0 /cm2            750 /cm2           1400 /cm2
-    13       20.8682 MeV           0 eV            0         49.9789 /cm2        183.781 /cm2         28.812 /cm2              0 /cm2              0 /cm2            450 /cm2           1175 /cm2
-    14       1.56982 MeV           0 eV            0         82.0614 /cm2        94.3618 /cm2        113.494 /cm2              0 /cm2              0 /cm2            375 /cm2            900 /cm2
-    15       7.14458 MeV           0 eV            0         9.22553 /cm2        54.5082 /cm2        55.6385 /cm2              0 /cm2              0 /cm2            400 /cm2            750 /cm2
-    16       430.041 keV           0 eV            0               0 /cm2        15.7314 /cm2              0 /cm2              0 /cm2              0 /cm2            325 /cm2            625 /cm2
-    17       3.76576 MeV           0 eV            0         2.75446 /cm2        24.9257 /cm2        57.8429 /cm2              0 /cm2              0 /cm2            350 /cm2            650 /cm2
-    18       1.57658 MeV           0 eV            0         62.4112 /cm2        68.1174 /cm2              0 /cm2              0 /cm2              0 /cm2            150 /cm2            325 /cm2
-    19       1.72621 MeV           0 eV            0       0.0662263 /cm2        13.8425 /cm2        2686.44 /cm2              0 /cm2              0 /cm2            150 /cm2            450 /cm2
-    20       460.433 keV           0 eV            0         32.2141 /cm2        32.2141 /cm2              0 /cm2              0 /cm2              0 /cm2            150 /cm2            325 /cm2
-    21       15.8797 MeV           0 eV            0         2.94224 /cm2        149.304 /cm2        37.3427 /cm2              0 /cm2              0 /cm2            100 /cm2            300 /cm2
-    22       297.191 keV           0 eV            0         24.1789 /cm2        24.1789 /cm2        25.5503 /cm2              0 /cm2              0 /cm2             75 /cm2            250 /cm2
-    23       4.49695 MeV           0 eV            0         8.06761 /cm2         35.874 /cm2              0 /cm2              0 /cm2              0 /cm2            225 /cm2            275 /cm2
-    24             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2            100 /cm2            250 /cm2
-    25       7.41322 MeV           0 eV            0         33.6421 /cm2        69.1337 /cm2              0 /cm2              0 /cm2              0 /cm2             50 /cm2            200 /cm2
-    26       1.14074 MeV           0 eV            0         68.2668 /cm2        77.9541 /cm2        94.0455 /cm2              0 /cm2              0 /cm2             50 /cm2            125 /cm2
-    27       4.03196 MeV           0 eV            0          14.574 /cm2        42.4618 /cm2        52.9189 /cm2              0 /cm2             25 /cm2             75 /cm2            125 /cm2
-    28       1.12342 MeV     626.441 keV           2         29.0841 /cm2        29.2434 /cm2              0 /cm2              0 /cm2              0 /cm2             50 /cm2            200 /cm2
-    29       4.36524 MeV           0 eV            0         22.8727 /cm2        38.9048 /cm2        42.2565 /cm2              0 /cm2              0 /cm2             25 /cm2             50 /cm2
-    30        178.19 keV           0 eV            0         14.3772 /cm2        14.3772 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2             50 /cm2
-    31       1.54893 MeV           0 eV            0         2.57595 /cm2        12.8262 /cm2        104.862 /cm2              0 /cm2              0 /cm2              0 /cm2            125 /cm2
-    32             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2            125 /cm2
-    33       791.977 keV           0 eV            0               0 /cm2        3.48555 /cm2              0 /cm2              0 /cm2              0 /cm2             75 /cm2             75 /cm2
-    34             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             75 /cm2
-    35       1.39313 MeV           0 eV            0               0 /cm2         10.715 /cm2              0 /cm2              0 /cm2              0 /cm2             50 /cm2             50 /cm2
-    36             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             50 /cm2            100 /cm2
-    37        728.61 keV           0 eV            0         0.60755 /cm2        6.51275 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2            100 /cm2
-    38             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2            100 /cm2
-    39             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2            100 /cm2
-    40             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2            125 /cm2
-    41       385.207 keV           0 eV            0               0 /cm2        1.83798 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2            100 /cm2
-    42             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2            100 /cm2
-    43             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             50 /cm2
+     0       30.8385 MeV           0 eV            0         2142.05 /cm2        2203.76 /cm2         1973.4 /cm2              0 /cm2             25 /cm2            550 /cm2            250 /cm2
+     1       404.394 MeV           0 eV            0         2705.74 /cm2        3868.25 /cm2        2731.04 /cm2              0 /cm2             75 /cm2            800 /cm2            625 /cm2
+     2       54.3344 MeV           0 eV            0         3554.18 /cm2        3831.38 /cm2        6358.05 /cm2              0 /cm2              0 /cm2           2700 /cm2           3025 /cm2
+     3       263.152 MeV           0 eV            0         1392.31 /cm2        2489.19 /cm2        3309.05 /cm2              0 /cm2              0 /cm2           3325 /cm2           3625 /cm2
+     4       18.3288 MeV           0 eV            0         1090.28 /cm2        1268.95 /cm2        3158.11 /cm2              0 /cm2              0 /cm2           2650 /cm2           3475 /cm2
+     5       79.8481 MeV           0 eV            0         241.177 /cm2        690.959 /cm2         724.89 /cm2              0 /cm2              0 /cm2           1900 /cm2           3400 /cm2
+     6       8.16267 MeV           0 eV            0          350.64 /cm2        480.365 /cm2        972.714 /cm2              0 /cm2              0 /cm2           1450 /cm2           2775 /cm2
+     7       55.3023 MeV           0 eV            0         77.5348 /cm2        512.014 /cm2        270.605 /cm2              0 /cm2              0 /cm2           1800 /cm2           2500 /cm2
+     8       2.95554 MeV           0 eV            0         153.544 /cm2        186.885 /cm2        191.449 /cm2              0 /cm2              0 /cm2           1350 /cm2           1875 /cm2
+     9       27.5143 MeV           0 eV            0          63.234 /cm2        216.647 /cm2        123.488 /cm2              0 /cm2              0 /cm2           1250 /cm2           1875 /cm2
+    10       3.72901 MeV           0 eV            0         188.199 /cm2        274.091 /cm2        148.423 /cm2              0 /cm2              0 /cm2            925 /cm2           1800 /cm2
+    11       32.0114 MeV           0 eV            0         56.7788 /cm2         285.56 /cm2        1137.77 /cm2              0 /cm2             25 /cm2           1050 /cm2           1725 /cm2
+    12       3.80297 MeV           0 eV            0         227.256 /cm2        248.272 /cm2        135.409 /cm2              0 /cm2              0 /cm2            750 /cm2           1775 /cm2
+    13       45.9291 MeV           0 eV            0         60.5197 /cm2        423.038 /cm2        241.452 /cm2              0 /cm2              0 /cm2            650 /cm2           1050 /cm2
+    14       1.64755 MeV           0 eV            0         132.865 /cm2        132.865 /cm2        164.553 /cm2              0 /cm2              0 /cm2            400 /cm2           1025 /cm2
+    15       11.6593 MeV           0 eV            0         25.9075 /cm2        98.5731 /cm2        33.6427 /cm2              0 /cm2              0 /cm2            375 /cm2            725 /cm2
+    16       340.939 keV           0 eV            0               0 /cm2        13.2031 /cm2              0 /cm2              0 /cm2              0 /cm2            225 /cm2            775 /cm2
+    17       8.95082 MeV           0 eV            0          5.8049 /cm2        75.0853 /cm2              0 /cm2              0 /cm2              0 /cm2            325 /cm2            625 /cm2
+    18       562.727 keV           0 eV            0         38.6699 /cm2        38.6699 /cm2        144.988 /cm2              0 /cm2              0 /cm2            250 /cm2            475 /cm2
+    19       3.39325 MeV           0 eV            0               0 /cm2        19.7053 /cm2              0 /cm2              0 /cm2              0 /cm2            350 /cm2            500 /cm2
+    20       323.187 keV           0 eV            0         17.7183 /cm2        18.8606 /cm2        67.0356 /cm2              0 /cm2              0 /cm2            250 /cm2            525 /cm2
+    21       4.89924 MeV           0 eV            0         7.69259 /cm2        46.5981 /cm2        26.0695 /cm2              0 /cm2              0 /cm2            300 /cm2            575 /cm2
+    22             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             50 /cm2            400 /cm2
+    23       1.40222 MeV           0 eV            0               0 /cm2        10.3589 /cm2              0 /cm2              0 /cm2              0 /cm2            200 /cm2            350 /cm2
+    24       328.107 keV           0 eV            0               0 /cm2        13.0301 /cm2              0 /cm2              0 /cm2              0 /cm2            125 /cm2            275 /cm2
+    25       1.01166 MeV           0 eV            0         3.49481 /cm2        7.81731 /cm2              0 /cm2              0 /cm2              0 /cm2             75 /cm2            300 /cm2
+    26             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2            250 /cm2
+    27             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             50 /cm2            100 /cm2
+    28             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             50 /cm2            125 /cm2
+    29       708.942 keV           0 eV            0       0.0778864 /cm2        4.33883 /cm2              0 /cm2              0 /cm2              0 /cm2             75 /cm2            100 /cm2
+    30             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             75 /cm2
+    31       1.07139 MeV           0 eV            0               0 /cm2        7.15751 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2             75 /cm2
+    32       468.792 keV           0 eV            0         18.4619 /cm2        25.4005 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2             50 /cm2
+    33        874.24 keV           0 eV            0               0 /cm2        4.45312 /cm2              0 /cm2              0 /cm2              0 /cm2             50 /cm2             50 /cm2
+    34             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2
+    35       321.083 keV           0 eV            0               0 /cm2        2.05561 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2
+    36             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             50 /cm2              0 /cm2
+    37             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2              0 /cm2
+    38             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2              0 /cm2
+    39             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2
+    40             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
+    41             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             50 /cm2
+    42             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2             50 /cm2
+    43             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2              0 /cm2
     44             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             50 /cm2
-    45             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
-    46       37.9578 keV           0 eV            0         3.19721 /cm2        3.19721 /cm2              0 /cm2              0 /cm2              0 /cm2             50 /cm2              0 /cm2
-    47       705.549 keV           0 eV            0        0.499636 /cm2        5.96259 /cm2              0 /cm2              0 /cm2              0 /cm2             75 /cm2              0 /cm2
-    48             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2
+    45       2.83487 MeV           0 eV            0               0 /cm2        27.2175 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2             50 /cm2
+    46             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2
+    47             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2             25 /cm2
+    48             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     49             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
-    50       1.40788 keV           0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
+    50             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2              0 /cm2
     51             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     52             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     53             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     54             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     55             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     56             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
-    57             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
+    57        397.41 keV           0 eV            0               0 /cm2        2.01828 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     58             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     59             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
-    60             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2
-    61             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2
-    62             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2
-    63             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2
-    64             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2
+    60             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
+    61             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
+    62             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
+    63             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
+    64             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     65             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     66             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     67             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
@@ -1154,7 +1279,7 @@ Run Summary
     70             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     71             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     72             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
-    73             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2             25 /cm2
+    73             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     74             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     75             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
     76             0 eV            0 eV            0               0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2              0 /cm2
@@ -1287,9 +1412,9 @@ Graphics systems deleted.
 Visualization Manager deleting...
 G4 kernel has come to Quit state.
 Deleting G4Run (id:0) 
-UserDetectorConstruction deleted 0x22e8c70
-UserPhysicsList deleted 0x22e6dc0
-UserActionInitialization deleted 0x2500e20
+UserDetectorConstruction deleted 0x980150
+UserPhysicsList deleted 0x97e2a0
+UserActionInitialization deleted 0xb84bb0
 UserWorkerInitialization deleted 0
 UserWorkerThreadInitialization deleted 0
 UserRunAction deleted.
@@ -1299,23 +1424,23 @@ G4SDManager deleted.
 EventManager deleted.
 Units table cleared.
 TransportationManager deleted.
-Total navigation history collections cleaned: 19
+Total navigation history collections cleaned: 18
 G4RNGHelper object is deleted.
 ================== Deleting memory pools ===================
-Pool ID '20G4NavigationLevelRep', size : 0.0279 MB
+Pool ID '20G4NavigationLevelRep', size : 0.0173 MB
 Pool ID '24G4ReferenceCountedHandleIvE', size : 0.000961 MB
-Pool ID '17G4DynamicParticle', size : 0.0106 MB
+Pool ID '17G4DynamicParticle', size : 0.00961 MB
 Pool ID '7G4Event', size : 0.000961 MB
 Pool ID '15G4PrimaryVertex', size : 0.000961 MB
 Pool ID '17G4PrimaryParticle', size : 0.000961 MB
 Pool ID '15G4HCofThisEvent', size : 0.000961 MB
-Pool ID '7G4Track', size : 0.0202 MB
+Pool ID '7G4Track', size : 0.0183 MB
 Pool ID '18G4TouchableHistory', size : 0.00192 MB
 Pool ID '15G4CountedObjectIvE', size : 0.000961 MB
 Pool ID '10G4Fragment', size : 0.00192 MB
 Pool ID '17G4ReactionProduct', size : 0.00192 MB
 Number of memory pools allocated: 12 of which, static: 0
-Dynamic pools deleted: 12 / Total memory freed: 0.07 MB
+Dynamic pools deleted: 12 / Total memory freed: 0.057 MB
 ============================================================
 G4Allocator objects are deleted.
 UImanager deleted.

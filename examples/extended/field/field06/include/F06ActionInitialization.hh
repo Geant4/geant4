@@ -26,8 +26,8 @@
 /// \file F06ActionInitialization.hh
 /// \brief Definition of the F06ActionInitialization class
 
-#ifndef F06ActionInitialization_h
-#define F06ActionInitialization_h 1
+#ifndef F06ACTIONINITIALIZATION_H
+#define F06ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

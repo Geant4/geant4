@@ -27,39 +27,39 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "DetectorConstruction.hh"
+
 #include "DetectorMessenger.hh"
 
-#include "globals.hh"
-#include "G4SystemOfUnits.hh"
 #include "G4Box.hh"
+#include "G4Colour.hh"
+#include "G4GeometryManager.hh"
 #include "G4LogicalVolume.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4PVPlacement.hh"
+#include "G4LogicalVolumeStore.hh"
 #include "G4Material.hh"
 #include "G4NistManager.hh"
-#include "G4GeometryManager.hh"
+#include "G4PVPlacement.hh"
 #include "G4PhysicalVolumeStore.hh"
-#include "G4LogicalVolumeStore.hh"
 #include "G4SolidStore.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4VPhysicalVolume.hh"
 #include "G4VisAttributes.hh"
-#include "G4Colour.hh"
+#include "globals.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 DetectorConstruction::DetectorConstruction()
 {
   G4NistManager* man = G4NistManager::Instance();
-  //man->SetVerbose(1);
+  // man->SetVerbose(1);
 
   fMessenger = new DetectorMessenger(this);
 
-  fWorldMat   = man->FindOrBuildMaterial("G4_Galactic");
-  fWorldXY = 50.*cm;
-  fWorldZ = 100.*cm;
+  fWorldMat = man->FindOrBuildMaterial("G4_Galactic");
+  fWorldXY = 50. * cm;
+  fWorldZ = 100. * cm;
 
   G4cout << *(G4Material::GetMaterialTable()) << G4endl;
 }
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -67,7 +67,6 @@ DetectorConstruction::~DetectorConstruction()
 {
   delete fMessenger;
 }
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -83,35 +82,29 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   // World
   //
 
-  G4Box* sWorld = new G4Box("World",
-			    fWorldXY, fWorldXY, fWorldZ);
-  G4LogicalVolume* lWorld = new G4LogicalVolume(sWorld,
-						fWorldMat, "World");
-  G4VPhysicalVolume* phWorld = new G4PVPlacement(0, G4ThreeVector(),
-						 "World", lWorld,
-						 0, false, 0);
+  G4Box* sWorld = new G4Box("World", fWorldXY, fWorldXY, fWorldZ);
+  G4LogicalVolume* lWorld = new G4LogicalVolume(sWorld, fWorldMat, "World");
+  G4VPhysicalVolume* phWorld = new G4PVPlacement(0, G4ThreeVector(), "World", lWorld, 0, false, 0);
 
   //
   // Visualization attributes
   //
-  auto visAtt = new G4VisAttributes(G4Colour(0.1,0.5,1.0));
+  auto visAtt = new G4VisAttributes(G4Colour(0.1, 0.5, 1.0));
   visAtt->SetVisibility(true);
   lWorld->SetVisAttributes(visAtt);
 
   return phWorld;
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void DetectorConstruction::DumpGeometryParameters()
 {
-
   G4cout << "\n===================================================" << G4endl;
   G4cout << "#               IAEAphsp Geometry                 #" << G4endl;
   G4cout << "===================================================" << G4endl;
-  G4cout << "  WorldXY = " << fWorldXY/cm << " cm " << G4endl;
-  G4cout << "  WorldZ = " << fWorldZ/cm << " cm " << G4endl;
+  G4cout << "  WorldXY = " << fWorldXY / cm << " cm " << G4endl;
+  G4cout << "  WorldZ = " << fWorldZ / cm << " cm " << G4endl;
   G4cout << "  WorldMat: " << fWorldMat->GetName() << G4endl;
   G4cout << "===================================================\n" << G4endl;
 }

@@ -60,7 +60,8 @@ void F04ElementField::Construct()
 {
   G4Navigator* theNavigator =
     G4TransportationManager::GetTransportationManager()->GetNavigatorForTracking();
-  if (!fNavigator) {
+  if (!fNavigator)
+  {
     fNavigator = new G4Navigator();
     if (theNavigator->GetWorldVolume()) fNavigator->SetWorldVolume(theNavigator->GetWorldVolume());
   }
@@ -70,7 +71,8 @@ void F04ElementField::Construct()
   G4TouchableHandle touchable = fNavigator->CreateTouchableHistoryHandle();
 
   G4int depth = touchable->GetHistoryDepth();
-  for (G4int i = 0; i < depth; ++i) {
+  for (G4int i = 0; i < depth; ++i)
+  {
     if (touchable->GetVolume()->GetLogicalVolume() == fVolume) break;
     touchable->MoveUpHistory();
   }
@@ -83,11 +85,14 @@ void F04ElementField::Construct()
 
   G4ThreeVector globalPosition;
   local[3] = 0.0;
-  for (G4int i = 0; i < 2; ++i) {
+  for (G4int i = 0; i < 2; ++i)
+  {
     local[0] = (i == 0 ? -1.0 : 1.0) * GetWidth() / 2.;
-    for (G4int j = 0; j < 2; ++j) {
+    for (G4int j = 0; j < 2; ++j)
+    {
       local[1] = (j == 0 ? -1.0 : 1.0) * GetHeight() / 2.;
-      for (G4int k = 0; k < 2; ++k) {
+      for (G4int k = 0; k < 2; ++k)
+      {
         local[2] = (k == 0 ? -1.0 : 1.0) * GetLength() / 2.;
         G4ThreeVector localPosition(local[0], local[1], local[2]);
         globalPosition = fGlobal2local.Inverse().TransformPoint(localPosition);
@@ -105,12 +110,15 @@ void F04ElementField::Construct()
 G4VisAttributes* F04ElementField::GetVisAttribute(G4String color)
 {
   G4VisAttributes* p = nullptr;
-  if (color.size() > 0 && (isdigit(color.c_str()[0]) || color.c_str()[0] == '.')) {
+  if (color.size() > 0 && (isdigit(color.c_str()[0]) || color.c_str()[0] == '.'))
+  {
     G4double red = 0.0, green = 0.0, blue = 0.0;
-    if (sscanf(color.c_str(), "%lf,%lf,%lf", &red, &green, &blue) == 3) {
+    if (sscanf(color.c_str(), "%lf,%lf,%lf", &red, &green, &blue) == 3)
+    {
       p = new G4VisAttributes(true, G4Color(red, green, blue));
     }
-    else {
+    else
+    {
       G4cout << " Invalid color " << color << G4endl;
     }
   }

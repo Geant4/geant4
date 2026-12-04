@@ -45,11 +45,11 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDLOWENERGYPHOTOELECTRIC_HH
-#define G4RDLOWENERGYPHOTOELECTRIC_HH 1
+#define G4RDLOWENERGYPHOTOELECTRIC_HH
 
-#include "globals.hh"
-#include "G4VDiscreteProcess.hh"
 #include "G4RDAtomicDeexcitation.hh"
+#include "G4VDiscreteProcess.hh"
+#include "globals.hh"
 
 class G4Track;
 class G4Step;
@@ -60,72 +60,65 @@ class G4RDVCrossSectionHandler;
 class G4RDVRangeTest;
 class G4RDVPhotoElectricAngularDistribution;
 
-class G4LowEnergyPhotoElectric : public G4VDiscreteProcess {
-  
-public:
-  
-  G4LowEnergyPhotoElectric(const G4String& processName ="LowEnPhotoElec");
-  
-  ~G4LowEnergyPhotoElectric();
+class G4LowEnergyPhotoElectric : public G4VDiscreteProcess
+{
+  public:
+    G4LowEnergyPhotoElectric(const G4String& processName = "LowEnPhotoElec");
 
-  G4bool IsApplicable(const G4ParticleDefinition&);
-  
-  void BuildPhysicsTable(const G4ParticleDefinition& photon);
- 
-  G4VParticleChange* PostStepDoIt(const G4Track& aTrack, const G4Step& aStep);
+    ~G4LowEnergyPhotoElectric();
 
-  void SetCutForLowEnSecPhotons(G4double);
+    G4bool IsApplicable(const G4ParticleDefinition&);
 
-  void SetCutForLowEnSecElectrons(G4double);
+    void BuildPhysicsTable(const G4ParticleDefinition& photon);
 
-  void ActivateAuger(G4bool);
+    G4VParticleChange* PostStepDoIt(const G4Track& aTrack, const G4Step& aStep);
 
-  void SetAngularGenerator(G4RDVPhotoElectricAngularDistribution* distribution);
+    void SetCutForLowEnSecPhotons(G4double);
 
-  void SetAngularGenerator(const G4String& name);
+    void SetCutForLowEnSecElectrons(G4double);
 
+    void ActivateAuger(G4bool);
 
-  // For testing purpose only
-  G4double DumpMeanFreePath(const G4Track& aTrack, 
-			    G4double previousStepSize, 
-			    G4ForceCondition* condition) 
-  { return GetMeanFreePath(aTrack, previousStepSize, condition); }
+    void SetAngularGenerator(G4RDVPhotoElectricAngularDistribution* distribution);
 
-protected:  
+    void SetAngularGenerator(const G4String& name);
 
-  G4double GetMeanFreePath(const G4Track& aTrack, 
-			   G4double previousStepSize, 
-			   G4ForceCondition* condition);
+    // For testing purpose only
+    G4double DumpMeanFreePath(const G4Track& aTrack, G4double previousStepSize,
+                              G4ForceCondition* condition)
+    {
+      return GetMeanFreePath(aTrack, previousStepSize, condition);
+    }
 
-private:
+  protected:
+    G4double GetMeanFreePath(const G4Track& aTrack, G4double previousStepSize,
+                             G4ForceCondition* condition);
 
- // Hide copy constructor and assignment operator as private 
-  G4LowEnergyPhotoElectric& operator=(const G4LowEnergyPhotoElectric& right);
-  G4LowEnergyPhotoElectric(const G4LowEnergyPhotoElectric& );
+  private:
+    // Hide copy constructor and assignment operator as private
+    G4LowEnergyPhotoElectric& operator=(const G4LowEnergyPhotoElectric& right);
+    G4LowEnergyPhotoElectric(const G4LowEnergyPhotoElectric&);
 
-  G4double lowEnergyLimit;  // low energy limit  applied to the process
-  G4double highEnergyLimit; // high energy limit applied to the process
+    G4double lowEnergyLimit;  // low energy limit  applied to the process
+    G4double highEnergyLimit;  // high energy limit applied to the process
 
-  G4RDVEMDataSet* meanFreePathTable;
+    G4RDVEMDataSet* meanFreePathTable;
 
-  G4RDVCrossSectionHandler* crossSectionHandler;
-  G4RDVCrossSectionHandler* shellCrossSectionHandler;
+    G4RDVCrossSectionHandler* crossSectionHandler;
+    G4RDVCrossSectionHandler* shellCrossSectionHandler;
 
-  G4RDVRangeTest* rangeTest;
+    G4RDVRangeTest* rangeTest;
 
-  const G4double intrinsicLowEnergyLimit; // intrinsic validity range
-  const G4double intrinsicHighEnergyLimit;
+    const G4double intrinsicLowEnergyLimit;  // intrinsic validity range
+    const G4double intrinsicHighEnergyLimit;
 
-  G4double cutForLowEnergySecondaryPhotons;
-  G4double cutForLowEnergySecondaryElectrons;
+    G4double cutForLowEnergySecondaryPhotons;
+    G4double cutForLowEnergySecondaryElectrons;
 
-  G4RDAtomicDeexcitation deexcitationManager;
+    G4RDAtomicDeexcitation deexcitationManager;
 
-  G4RDVPhotoElectricAngularDistribution* ElectronAngularGenerator;
-  G4String generatorName;
+    G4RDVPhotoElectricAngularDistribution* ElectronAngularGenerator;
+    G4String generatorName;
 };
 
 #endif
-
-
-

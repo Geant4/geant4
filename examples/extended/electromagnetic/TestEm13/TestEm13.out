@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -35,7 +35,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      10 TeV
 Number of bins per decade of a table               10
 Verbose level                                      0
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -190,7 +189,7 @@ G4VoxelisationHelper::ReportVoxelStats -- Voxel Statistics
  Run terminated.
 Run Summary
   Number of events processed : 1000000
-  User=1.240000s Real=1.241383s Sys=0.000000s
+  User=1.250000s Real=1.249786s Sys=0.000000s
 
  ======================== run summary ======================
 
@@ -202,7 +201,7 @@ Run Summary
  ---> CrossSection per volume:	0.16912 cm^-1 	CrossSection per mass: 16.912 mm2/g 
 
  Verification from G4EmCalculator: 
-	Rayl= 534.01 um2/mg	compt= 16.23 mm2/g 	phot= 268.53 um2/mg	total= 17.033 mm2/g 
+	Rayl= 534.01 um2/mg	phot= 268.53 um2/mg	compt= 16.23 mm2/g 	conv= 0 um2/mg	GammaToMuPair= 0 um2/mg	total= 17.033 mm2/g 
 	Expected ratio of transmitted particles= 84.339 %
 
 --------- Ranecu engine status ---------
@@ -257,7 +256,7 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000000
-  User=1.200000s Real=1.203995s Sys=0.000000s
+  User=1.210000s Real=1.210103s Sys=0.000000s
 
  ======================== run summary ======================
 
@@ -269,7 +268,7 @@ Run Summary
  ---> CrossSection per volume:	0.61905 cm^-1 	CrossSection per mass: 61.905 mm2/g 
 
  Verification from G4EmCalculator: 
-	eBrem= 37.79 mm2/g 	eIoni= 24.204 mm2/g 	total= 61.994 mm2/g 
+	eIoni= 24.204 mm2/g 	eBrem= 37.79 mm2/g 	total= 61.994 mm2/g 
 	Expected ratio of transmitted particles= 53.798 %
 
 --------- Ranecu engine status ---------
@@ -278,9 +277,9 @@ Run Summary
 ----------------------------------------
 G4 kernel has come to Quit state.
 Deleting G4Run (id:1) 
-UserDetectorConstruction deleted 0x2199210
-UserPhysicsList deleted 0x2452610
-UserActionInitialization deleted 0x25dd4a0
+UserDetectorConstruction deleted 0x1d2d5b0
+UserPhysicsList deleted 0x1fe7f10
+UserActionInitialization deleted 0x215e320
 UserWorkerInitialization deleted 0
 UserWorkerThreadInitialization deleted 0
 UserRunAction deleted.
@@ -293,7 +292,7 @@ TransportationManager deleted.
 Total navigation history collections cleaned: 6
 G4RNGHelper object is deleted.
 ================== Deleting memory pools ===================
-Pool ID '20G4NavigationLevelRep', size : 0.00673 MB
+Pool ID '20G4NavigationLevelRep', size : 0.00481 MB
 Pool ID '24G4ReferenceCountedHandleIvE', size : 0.000961 MB
 Pool ID '7G4Event', size : 0.000961 MB
 Pool ID '15G4PrimaryVertex', size : 0.000961 MB
@@ -303,7 +302,7 @@ Pool ID '7G4Track', size : 0.000961 MB
 Pool ID '18G4TouchableHistory', size : 0.000961 MB
 Pool ID '15G4CountedObjectIvE', size : 0.000961 MB
 Number of memory pools allocated: 9 of which, static: 0
-Dynamic pools deleted: 9 / Total memory freed: 0.014 MB
+Dynamic pools deleted: 9 / Total memory freed: 0.012 MB
 ============================================================
 G4Allocator objects are deleted.
 UImanager deleted.

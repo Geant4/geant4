@@ -270,7 +270,8 @@ void ExP01DetectorConstruction::SetTargetMaterial(G4String materialName)
 {
   // search the material by its name
   G4Material* pttoMaterial = G4Material::GetMaterial(materialName);
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fTargetMater = pttoMaterial;
     fLogicTarget->SetMaterial(pttoMaterial);
     G4cout << "\n----> The target is " << fTargetLength / cm << " cm of " << materialName << G4endl;
@@ -283,7 +284,8 @@ void ExP01DetectorConstruction::SetChamberMaterial(G4String materialName)
 {
   // search the material by its name
   G4Material* pttoMaterial = G4Material::GetMaterial(materialName);
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fChamberMater = pttoMaterial;
     fLogicChamber->SetMaterial(pttoMaterial);
     G4cout << "\n----> The chambers are " << fChamberWidth / cm << " cm of " << materialName

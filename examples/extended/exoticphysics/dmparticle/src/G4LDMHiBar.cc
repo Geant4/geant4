@@ -76,7 +76,8 @@ G4LDMHiBar::~G4LDMHiBar() {}
 
 G4LDMHiBar* G4LDMHiBar::LDMHiBarDefinition(G4double mass)
 {
-  if (!theLDMHiBar) {
+  if (!theLDMHiBar)
+  {
     theLDMHiBar = new G4LDMHiBar("ldmhibar", mass, 0.0 * MeV, 0, 0, -1, -1, 0, 0, 0, "boson", 0, 0,
                                  -51, true, -1.0, 0);
 

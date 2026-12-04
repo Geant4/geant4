@@ -12,7 +12,7 @@
 /testem/det/setSizeYZ 1 mm
 #
 /testem/phys/addPhysics  local	# em physics
-###/testem/phys/addPhysics  empenelope  	# em physics 
+###/testem/phys/addPhysics  empenelope  	# em physics
 #
 /run/initialize
 #

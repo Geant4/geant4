@@ -26,8 +26,8 @@
 /// \file WLSTrajectoryPoint.hh
 /// \brief Definition of the WLSTrajectoryPoint class
 
-#ifndef WLSTrajectoryPoint_h
-#define WLSTrajectoryPoint_h 1
+#ifndef WLSTRAJECTORYPOINT_H
+#define WLSTRAJECTORYPOINT_H
 
 #include "G4Allocator.hh"
 #include "G4StepStatus.hh"

@@ -55,12 +55,10 @@ class G4LogicalVolume;
 class SteppingAction : public G4UserSteppingAction
 {
   private:
-
     unsigned int Photoncounter{0};
     unsigned int GenStepcounter{0};
 
   public:
-
     SteppingAction();
     ~SteppingAction() override;
 

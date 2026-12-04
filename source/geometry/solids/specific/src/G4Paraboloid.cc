@@ -33,7 +33,7 @@
 
 #include "globals.hh"
 
-#if !(defined(G4GEOM_USE_UPARABOLOID) && defined(G4GEOM_USE_SYS_USOLIDS))
+#if !defined(G4GEOM_USE_UPARABOLOID)
 
 #  include "G4AffineTransform.hh"
 #  include "G4AutoLock.hh"
@@ -45,7 +45,6 @@
 
 namespace
 {
-G4Mutex polyhedronMutex = G4MUTEX_INITIALIZER;
 G4Mutex paraboloidMutex = G4MUTEX_INITIALIZER;
 }  // namespace
 
@@ -576,7 +575,9 @@ G4double G4Paraboloid::DistanceToIn(const G4ThreeVector& p) const
   G4double safr = kInfinity;
 
   G4double rho = p.x() * p.x() + p.y() * p.y();
-  G4double paraRho = (p.z() - k2) / k1;
+  // Squared radius of the paraboloid at the height of the point. The surface
+  // is rho^2 = k1*z + k2, the same relation Inside() and SurfaceNormal() use.
+  G4double paraRho = k1 * p.z() + k2;
   G4double sqrho = std::sqrt(rho);
 
   if (paraRho < 0.)
@@ -596,7 +597,10 @@ G4double G4Paraboloid::DistanceToIn(const G4ThreeVector& p) const
     return safz;
   }
 
-  G4double talf = -2. * k1 * sqprho;
+  // dz/drho on the surface: rho^2 = k1*z + k2 gives z = (rho^2 - k2)/k1.
+  // The radial offset is projected onto the surface normal with it, so the
+  // slope must come from the same relation as paraRho above.
+  G4double talf = 2. * sqprho / k1;
   G4double tmp = 1 + talf * talf;
   if (tmp < 0.)
   {
@@ -1061,17 +1065,16 @@ G4Polyhedron* G4Paraboloid::CreatePolyhedron() const
 
 G4Polyhedron* G4Paraboloid::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if (fpPolyhedron == nullptr || fRebuildPolyhedron
       || fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
            != fpPolyhedron->GetNumberOfRotationSteps())
   {
-    G4AutoLock l(&polyhedronMutex);
     delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
-    l.unlock();
   }
   return fpPolyhedron;
 }
 
-#endif  // !defined(G4GEOM_USE_UPARABOLOID) || !defined(G4GEOM_USE_SYS_USOLIDS)
+#endif  // !defined(G4GEOM_USE_UPARABOLOID)

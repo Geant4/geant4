@@ -41,7 +41,8 @@ EventAction::EventAction(DetectorConstruction* det) : G4UserEventAction(), fDete
 
 void EventAction::BeginOfEventAction(const G4Event*)
 {
-  for (G4int k = 0; k < kMaxAbsor; k++) {
+  for (G4int k = 0; k < kMaxAbsor; k++)
+  {
     fEnergyDeposit[k] = fTrackLengthCh[k] = 0.0;
   }
 }
@@ -52,7 +53,8 @@ void EventAction::EndOfEventAction(const G4Event*)
 {
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
-  for (G4int k = 1; k <= fDetector->GetNbOfAbsor(); k++) {
+  for (G4int k = 1; k <= fDetector->GetNbOfAbsor(); k++)
+  {
     run->FillPerEvent(k, fEnergyDeposit[k], fTrackLengthCh[k]);
   }
 }

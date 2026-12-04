@@ -58,7 +58,8 @@ RunMessenger::~RunMessenger()
 
 void RunMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fPrintCmd) {
+  if (command == fPrintCmd)
+  {
     fRun->SetPrintFlag(fPrintCmd->GetNewBoolValue(newValue));
   }
 }

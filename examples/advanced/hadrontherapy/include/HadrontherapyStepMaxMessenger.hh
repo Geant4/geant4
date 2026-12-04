@@ -26,8 +26,8 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyStepMaxMessenger_h
-#define HadrontherapyStepMaxMessenger_h 1
+#ifndef HADRONTHERAPYSTEPMAXMESSENGER_H
+#define HADRONTHERAPYSTEPMAXMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -36,17 +36,17 @@ class HadrontherapyStepMax;
 class G4UIcmdWithADoubleAndUnit;
 
 /////////////////////////////////////////////////////////////////////////////
-class HadrontherapyStepMaxMessenger: public G4UImessenger
+class HadrontherapyStepMaxMessenger : public G4UImessenger
 {
-public:
-  HadrontherapyStepMaxMessenger(HadrontherapyStepMax*);
-  ~HadrontherapyStepMaxMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-private:
-  HadrontherapyStepMax* stepMax;
-  G4UIcmdWithADoubleAndUnit* StepMaxCmd;
+  public:
+    HadrontherapyStepMaxMessenger(HadrontherapyStepMax*);
+    ~HadrontherapyStepMaxMessenger();
+
+    void SetNewValue(G4UIcommand*, G4String);
+
+  private:
+    HadrontherapyStepMax* stepMax;
+    G4UIcmdWithADoubleAndUnit* StepMaxCmd;
 };
 
 #endif

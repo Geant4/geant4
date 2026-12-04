@@ -26,8 +26,8 @@
 /// \file F05SteppingAction.hh
 /// \brief Definition of the F05SteppingAction class
 
-#ifndef F05SteppingAction_h
-#define F05SteppingAction_h 1
+#ifndef F05STEPPINGACTION_H
+#define F05STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"

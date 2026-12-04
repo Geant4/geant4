@@ -38,8 +38,8 @@
 //
 // -------------------------------------------------------------------
 
-#ifndef G4CROSSSECTIONCOMPOSITE_HH
-#define G4CROSSSECTIONCOMPOSITE_HH
+#ifndef G4VCROSSSECTIONCOMPOSITE_HH
+#define G4VCROSSSECTIONCOMPOSITE_HH
 
 #include "G4CrossSectionVector.hh"
 #include "globals.hh"

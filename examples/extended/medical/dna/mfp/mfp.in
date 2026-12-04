@@ -8,8 +8,8 @@
 /mfp/det/setRadius 10 m
 #
 # Physics constructor
-/mfp/phys/addPhysics  dna_opt2
-#/mfp/phys/addPhysics  dna_opt4
+#/mfp/phys/addPhysics  dna_opt2
+/mfp/phys/addPhysics  dna_opt4
 #/mfp/phys/addPhysics  dna_opt6
 #/mfp/phys/addPhysics  dna_opt8
 #

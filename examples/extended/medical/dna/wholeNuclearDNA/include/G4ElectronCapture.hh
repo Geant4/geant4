@@ -57,8 +57,8 @@
 //
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef ElectronCapture_h
-#define ElectronCapture_h 1
+#ifndef ELECTRONCAPTURE_H
+#define ELECTRONCAPTURE_H
 
 #include "G4ParticleChangeForGamma.hh"
 #include "G4VDiscreteProcess.hh"

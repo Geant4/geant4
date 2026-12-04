@@ -165,7 +165,7 @@ G4VSolid* G4UHype::Clone() const
 
 void G4UHype::BoundingLimits(G4ThreeVector& pMin, G4ThreeVector& pMax) const
 {
-  G4double endORadius = GetEndInnerRadius();
+  G4double endORadius = GetEndOuterRadius();
   pMin.set(-endORadius, -endORadius, -GetDz());
   pMax.set(endORadius, endORadius, GetDz());
 

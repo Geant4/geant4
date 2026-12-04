@@ -152,7 +152,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   else if (volumeName == "physi sugar 4")
     flagVolume = 2;
 
-  if (flagVolume != 0 && dE != 0) {
+  if (flagVolume != 0 && dE != 0)
+  {
     x = step->GetPreStepPoint()->GetPosition().x() / nanometer;
     y = step->GetPreStepPoint()->GetPosition().y() / nanometer;
     z = step->GetPreStepPoint()->GetPosition().z() / nanometer;

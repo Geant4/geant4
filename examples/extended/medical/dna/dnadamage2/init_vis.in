@@ -26,7 +26,7 @@
 # Spectrum source settings
 /fpGun/SourceFile CaesiumSource.src
 
-# Number of primaries per event 
+# Number of primaries per event
 # Correlates with Dose per Event.
 /fpGun/PrimariesPerEvent 1
 
@@ -38,7 +38,7 @@
 
 # GValues: Output Options
 /scorer/species/OutputFile SpeciesInfo
-/scorer/species/OutputFormat ASCII 
+/scorer/species/OutputFormat ASCII
 
 # SB: Output Options
 /scorer/StrandBreak/OutputFile StrandBreakInfo

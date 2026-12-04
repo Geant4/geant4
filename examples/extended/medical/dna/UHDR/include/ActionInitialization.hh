@@ -26,16 +26,14 @@
 /// \file ActionInitialization.hh
 /// \brief Definition of the ActionInitialization class
 
-#ifndef ActionInitialization_h
-#define ActionInitialization_h 1
+#ifndef ACTIONINITIALIZATION_H
+#define ACTIONINITIALIZATION_H
 
 #include "G4GenericMessenger.hh"
 #include "G4String.hh"
 #include "G4VUserActionInitialization.hh"
 
 #include <memory>
-
-
 
 class ActionInitialization : public G4VUserActionInitialization
 {
@@ -54,7 +52,7 @@ class ActionInitialization : public G4VUserActionInitialization
     void SetPulsePeriod(G4double tp) { fPulsePeriod = tp; }
     void SetNumberOfPulse(G4int npulse) { fNumberOfPulse = npulse; }
     void DefineCommands();  // Le Tuan Anh: add new commands
-   
+
     G4String fPulseStructure = "";
     // Le Tuan Anh: To store pulse structure filename set by user in macro:
     std::unique_ptr<G4GenericMessenger> fMessenger;  // Le Tuan Anh: command control

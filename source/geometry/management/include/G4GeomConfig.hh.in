@@ -33,6 +33,10 @@
 //! \brief Defined if all Geant4 solids use VecGeom implementations
 #cmakedefine G4GEOM_USE_USOLIDS
 
+//! \def G4GEOM_USE_USOLIDS_EXIT_NORMAL
+//! \brief Defined if VecGeom provides exit normals and a supporting-plane flag
+#cmakedefine G4GEOM_USE_USOLIDS_EXIT_NORMAL
+
 //! \def G4GEOM_USE_PARTIAL_USOLIDS
 //! \brief Defined if selected Geant4 solids use VecGeom implementations
 #cmakedefine G4GEOM_USE_PARTIAL_USOLIDS
@@ -117,4 +121,3 @@
 #endif // G4GEOM_USE_PARTIAL_USOLIDS
 
 #endif // G4GEOMCONFIG_HH
-

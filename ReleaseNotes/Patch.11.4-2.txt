@@ -25,7 +25,7 @@ o Digits_Hits
 o Event
   -----
   + In G4StackManager::PushOneTrack(), removed check for generic ion having
-    proper process manager. This is to avoid rare race condition issue of 
+    proper process manager. This is to avoid rare race condition issue of
     G4ParticleDefinition::GetParticleDefinitionID() method.
   + Fixed lock contention in G4Event::GetNumberOfRemainingSubEvents() by using
     a lock only in sub-event parallel mode for the event in the master thread.
@@ -37,7 +37,7 @@ o Externals
     o Fixed compilation warning on gcc-16.1 for variable set but not used in
       array::fill(). Fixed compilation warning in columns.icc; implemented
       construction-order fix.
-  
+
 o Geometry
   --------
   + management
@@ -289,7 +289,7 @@ o Visualization
   + Vtk:
     o Removed inclusion of unused Vtk headers in G4VtkViewer. Addresses problem
       reported in [GitHub PR#99](https://github.com/Geant4/geant4/pull/99).
- 
+
 o Examples
   --------
   + advanced/eFLASH_radiotherapy:
@@ -309,7 +309,7 @@ o Examples
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 11.4 series.
   o  Technical notes distributed for release 11.4 are also applicable and

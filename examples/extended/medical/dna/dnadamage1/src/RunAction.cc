@@ -66,7 +66,8 @@ void RunAction::CreateNtuple(const G4String& name)
   // open output file
   //
   G4bool fileOpen = analysisManager->OpenFile(name);
-  if (!fileOpen) {
+  if (!fileOpen)
+  {
     G4cout << "\n---> HistoManager::book(): cannot open " << name << G4endl;
     return;
   }

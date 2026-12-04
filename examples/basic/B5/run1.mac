@@ -1,9 +1,9 @@
 # Macro file for example B5
-# 
+#
 # Can be run in batch, without graphic
 # or interactively: Idle> /control/execute run1.mac
 #
-# Change the default number of workers (in multi-threading mode) 
+# Change the default number of workers (in multi-threading mode)
 #/run/numberOfThreads 4
 #
 # Initialize kernel
@@ -25,8 +25,7 @@
 /B5/detector/armAngle 30. deg
 /B5/field/value 1. tesla
 /B5/generator/momentum 2. GeV
-/B5/generator/sigmaMomentum 0. 
+/B5/generator/sigmaMomentum 0.
 /B5/generator/sigmaAngle 0.
 /B5/generator/sigmaAngle 2. deg
 /run/beamOn 3
-

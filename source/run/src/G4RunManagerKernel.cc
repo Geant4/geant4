@@ -69,6 +69,7 @@
 #include "G4Version.hh"
 #include "G4ios.hh"
 
+#include <unordered_set>
 #include <vector>
 
 #ifdef G4BT_DEBUG
@@ -634,8 +635,8 @@ void G4RunManagerKernel::InitializePhysics()
   {
     if (verboseLevel > 1) G4cout << "physicsList->setCut() start." << G4endl;
     physicsList->SetCuts();
+    CheckRegions();
   }
-  CheckRegions();
   l.unlock();
 
   physicsInitialized = true;
@@ -815,20 +816,31 @@ void G4RunManagerKernel::CheckRegions()
   G4TransportationManager* transM = G4TransportationManager::GetTransportationManager();
   std::size_t nWorlds = transM->GetNoWorlds();
   std::vector<G4VPhysicalVolume*>::iterator wItr;
+
+  // Collect the regions of each world in one pass over its logical volumes,
+  // instead of scanning the whole volume tree once per region.
+  std::vector<std::unordered_set<const G4Region*>> regionsInWorld(nWorlds);
+  wItr = transM->GetWorldsIterator();
+  for (std::size_t iw = 0; iw < nWorlds; ++iw)
+  {
+    G4Region::CollectRegions((*wItr)->GetLogicalVolume(), regionsInWorld[iw]);
+    ++wItr;
+  }
+
   for (auto region : *G4RegionStore::GetInstance())
   {
     // Let each region have a pointer to the world volume where it belongs to.
-    // G4Region::SetWorld() checks if the region belongs to the given world and
-    // set it only if it does. Thus, here we go through all the registered world
-    // volumes.
+    // Here we go through all the registered world volumes and set the one
+    // the region belongs to.
     region->SetWorld(nullptr);  // reset
     region->UsedInMassGeometry(false);
     region->UsedInParallelGeometry(false);
     wItr = transM->GetWorldsIterator();
     for (std::size_t iw = 0; iw < nWorlds; ++iw)
     {
-      if (region->BelongsTo(*wItr))
+      if (regionsInWorld[iw].count(region) != 0)
       {
+        region->SetWorldPhysical(*wItr);
         if (*wItr == currentWorld)
         {
           region->UsedInMassGeometry(true);
@@ -838,23 +850,22 @@ void G4RunManagerKernel::CheckRegions()
           region->UsedInParallelGeometry(true);
         }
       }
-      region->SetWorld(*wItr);
       ++wItr;
     }
 
     G4ProductionCuts* cuts = region->GetProductionCuts();
     if (cuts == nullptr)
     {
-      if (region->IsInMassGeometry() && verboseLevel > 0)
-      {
-        G4cout << "Warning : Region <" << region->GetName()
-               << "> does not have specific production cuts," << G4endl
-               << "even though it appears in the current tracking world." << G4endl;
-        G4cout << "Default cuts are used for this region." << G4endl;
-      }
-
       if (region->IsInMassGeometry() || region->IsInParallelGeometry())
       {
+        if (verboseLevel > 0 && region->IsInMassGeometry())
+        {
+          G4cout << "Warning : Region <" << region->GetName()
+                 << "> does not have specific production cuts," << G4endl
+                 << "even though it appears in the current tracking world." << G4endl;
+          G4cout << "Default cuts are used for this region." << G4endl;
+        }
+
         region->SetProductionCuts(
           G4ProductionCutsTable::GetProductionCutsTable()->GetDefaultProductionCuts());
       }

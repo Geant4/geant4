@@ -259,10 +259,12 @@ void G4DNABornExcitationModel2::SampleSecondaries(std::vector<G4DynamicParticle*
       fParticleChangeForGamma->SetProposedKineticEnergy(k);
 
     fParticleChangeForGamma->ProposeLocalEnergyDeposit(excitationEnergy);
-  }
 
-  const G4Track* theIncomingTrack = fParticleChangeForGamma->GetCurrentTrack();
-  G4DNAChemistryManager::Instance()->CreateWaterMolecule(eExcitedMolecule, level, theIncomingTrack);
+    // the water molecule is excited only if the particle can give the energy
+    const G4Track* theIncomingTrack = fParticleChangeForGamma->GetCurrentTrack();
+    G4DNAChemistryManager::Instance()->CreateWaterMolecule(eExcitedMolecule, level,
+                                                           theIncomingTrack);
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

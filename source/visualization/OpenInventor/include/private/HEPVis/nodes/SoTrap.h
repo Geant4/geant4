@@ -42,7 +42,7 @@
 #include <Inventor/fields/SoSFBool.h>
 #include <Inventor/fields/SoSFFloat.h>
 
-//adding fields 
+//adding fields
 #ifdef WIN32
 #include <SoWinEnterScope.h>
 #endif
@@ -82,7 +82,7 @@ class SoTrap:public SoShape {
 
   // The following is required:
   SO_NODE_HEADER(SoTrap);
- 
+
 public:
 #if defined(WIN32) && defined(BUILDING_DLL)
    // When building the node as a DLL under Win32 we must explicitly
@@ -94,13 +94,13 @@ public:
   //
   //! half-length along Z
   //
-  SoSFFloat pDz;                  
+  SoSFFloat pDz;
   //
   //! Polar angle of the line joining the centres of the faces at -/+pDz
   //
   SoSFFloat pTheta;
   //
-  //! Azimuthal angle of the line joing the centre of the face at -pDz 
+  //! Azimuthal angle of the line joing the centre of the face at -pDz
   //! to the centre of the face at +pDz
   //
   SoSFFloat pPhi;
@@ -129,16 +129,16 @@ public:
   //
   SoSFFloat pDx4;
   //
-  //! Angle with respect to the y axis from the centre of the side at 
+  //! Angle with respect to the y axis from the centre of the side at
   //! y=-pDy1 to the centre at y=+pDy1 of the face at -pDz
   //
   SoSFFloat pAlp1;
   //
-  //! Angle with respect to the y axis from the centre of the side at 
+  //! Angle with respect to the y axis from the centre of the side at
   //! y=-pDy2 to the centre at y=+pDy2 of the face at +pDz
   //
   SoSFFloat pAlp2;
- 
+
   //
   //! Alternate rep - required
   //
@@ -157,9 +157,9 @@ public:
   //
   //! Generate AlternateRep, required.  Generating an alternate representation
   //! must be done upon users request.  It allows an Inventor program to read
-  //! back the file without requiring *this* code to be dynamically linked. 
+  //! back the file without requiring *this* code to be dynamically linked.
   //! If the users expects that *this* code will be dynamically linked, he
-  //! need not invoke this method.  
+  //! need not invoke this method.
   //
   virtual void generateAlternateRep();
 
@@ -190,22 +190,22 @@ protected:
   //
   virtual ~SoTrap();
 
-private: 
+private:
 
   //
   //! Generate Children. Used to create the hidden children. Required whenever
-  //! the node has hidden children.  
+  //! the node has hidden children.
   //
-  void generateChildren();  
+  void generateChildren();
 
   //
-  //! Used to modify hidden children when a data field is changed. Required 
-  //! whenever the class has hidden children. 
+  //! Used to modify hidden children when a data field is changed. Required
+  //! whenever the class has hidden children.
   //
   void updateChildren();
 
   //
-  //! ChildList. Required whenever the class has hidden children.  
+  //! ChildList. Required whenever the class has hidden children.
   //
   SoChildList *children;
 

@@ -26,8 +26,8 @@
 /// \file Run.hh
 /// \brief Definition of the Run class
 
-#ifndef Run_h
-#define Run_h 1
+#ifndef RUN_H
+#define RUN_H
 
 #include "G4Run.hh"
 #include "globals.hh"
@@ -54,7 +54,7 @@ class Run : public G4Run
     void CountProcesses(const G4String& procName);
 
     void AddEdep(G4double val) { fEdep += val; }
-    void AddEleak(G4double val){ fEleak += val;}
+    void AddEleak(G4double val) { fEleak += val; }
     void AddNIEL(G4double val) { fNIEL += val; }
     void AddTrueRange(G4double l)
     {

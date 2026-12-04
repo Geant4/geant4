@@ -47,8 +47,8 @@
 //
 //----------------------------------------------------------------------------
 //
-#ifndef CRMC_FTFP_BERT_h
-#define CRMC_FTFP_BERT_h 1
+#ifndef CRMC_FTFP_BERT_H
+#define CRMC_FTFP_BERT_H
 
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"

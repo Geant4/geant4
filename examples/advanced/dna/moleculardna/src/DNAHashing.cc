@@ -42,7 +42,8 @@ namespace crc32
 uint32_t Hash(const char* str, size_t len)
 {
   uint32_t remainder = 0xFFFFFFFF;
-  for (size_t idx = 0; idx < len; ++idx) {
+  for (size_t idx = 0; idx < len; ++idx)
+  {
     remainder = (remainder >> 8) ^ fCrc_table[(remainder ^ str[idx]) & 0x000000FF];
   }
   return remainder ^ 0xFFFFFFFF;
@@ -59,7 +60,8 @@ namespace fnv
 size_t Hash(const std::string& str)
 {
   size_t hash = fnv_offset_basis;
-  for (size_t i = 0; i < str.length(); i++) {
+  for (size_t i = 0; i < str.length(); i++)
+  {
     hash = hash ^ (str[i]);  // xor  the low 8 bits
     hash = hash * fnv_prime;  // multiply by the magic number
   }
@@ -72,7 +74,8 @@ namespace larson
 size_t Hash(const char* str, unsigned int seed)
 {
   size_t hash = seed;
-  while (*str != 0) {
+  while (*str != 0)
+  {
     hash = hash * 101 + *str++;
   }
   return hash;

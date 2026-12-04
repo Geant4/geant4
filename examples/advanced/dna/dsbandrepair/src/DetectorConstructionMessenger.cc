@@ -29,51 +29,54 @@
 
 #include "DetectorConstructionMessenger.hh"
 
-#include "G4UImessenger.hh"
-#include "G4UIcmdWithAString.hh"
 #include "G4UIcmdWith3VectorAndUnit.hh"
+#include "G4UIcmdWithAString.hh"
+#include "G4UImessenger.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 DetectorConstructionMessenger::DetectorConstructionMessenger(DetectorConstruction* det)
-: G4UImessenger(), fDetector(det),fTheDetectorDir(nullptr)
+  : G4UImessenger(), fDetector(det), fTheDetectorDir(nullptr)
 {
-    fTheDetectorDir = std::make_unique<G4UIdirectory>("/dsbandrepair/det/");
-    fTheDetectorDir->SetGuidance("Detector control");
+  fTheDetectorDir = std::make_unique<G4UIdirectory>("/dsbandrepair/det/");
+  fTheDetectorDir->SetGuidance("Detector control");
 
-    fWorldDimensionscmd = std::make_unique<G4UIcmdWith3VectorAndUnit>
-    ("/dsbandrepair/det/worldBoxSizes",this);
-    fWorldDimensionscmd->SetGuidance("Set X, Y, Z sizes for world box");
-    fWorldDimensionscmd->SetParameterName("fSizeX","fSizeY","fSizeZ",false);
-    fWorldDimensionscmd->AvailableForStates(G4State_PreInit);
+  fWorldDimensionscmd =
+    std::make_unique<G4UIcmdWith3VectorAndUnit>("/dsbandrepair/det/worldBoxSizes", this);
+  fWorldDimensionscmd->SetGuidance("Set X, Y, Z sizes for world box");
+  fWorldDimensionscmd->SetParameterName("fSizeX", "fSizeY", "fSizeZ", false);
+  fWorldDimensionscmd->AvailableForStates(G4State_PreInit);
 
-    fTheCellDefinitionFilecmd = std::make_unique<G4UIcmdWithAString>
-    ("/dsbandrepair/det/celldefinitionfile",this);
-    fTheCellDefinitionFilecmd->SetGuidance("Set the path for nucleus definition file");
-    fTheCellDefinitionFilecmd->SetParameterName("fTheNucleusDefinitionFile",false);
-    fTheCellDefinitionFilecmd->AvailableForStates(G4State_PreInit);
+  fTheCellDefinitionFilecmd =
+    std::make_unique<G4UIcmdWithAString>("/dsbandrepair/det/celldefinitionfile", this);
+  fTheCellDefinitionFilecmd->SetGuidance("Set the path for nucleus definition file");
+  fTheCellDefinitionFilecmd->SetParameterName("fTheNucleusDefinitionFile", false);
+  fTheCellDefinitionFilecmd->AvailableForStates(G4State_PreInit);
 
-    fTheVoxelDefinitionFilecmd = std::make_unique<G4UIcmdWithAString>
-    ("/dsbandrepair/det/voxeldefinitionfile",this);
-    fTheVoxelDefinitionFilecmd->SetGuidance("Set the path for voxel type file");
-    fTheVoxelDefinitionFilecmd->SetParameterName("fTheVoxelDefinitionFile",false);
-    fTheVoxelDefinitionFilecmd->AvailableForStates(G4State_PreInit);
+  fTheVoxelDefinitionFilecmd =
+    std::make_unique<G4UIcmdWithAString>("/dsbandrepair/det/voxeldefinitionfile", this);
+  fTheVoxelDefinitionFilecmd->SetGuidance("Set the path for voxel type file");
+  fTheVoxelDefinitionFilecmd->SetParameterName("fTheVoxelDefinitionFile", false);
+  fTheVoxelDefinitionFilecmd->AvailableForStates(G4State_PreInit);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void DetectorConstructionMessenger::SetNewValue(G4UIcommand* command, G4String value)
 {
-    if (command == fTheCellDefinitionFilecmd.get()) {
-        fDetector->SetCellDefFilePath(value);
-    }
-    if (command == fTheVoxelDefinitionFilecmd.get()) {
-        fDetector->AddVoxelDefFile(value);
-    }
-    if (command == fWorldDimensionscmd.get()) {
-        auto worldSizesV = fWorldDimensionscmd->GetNew3VectorValue(value);
-        fDetector->SetWorldBoxSizes(worldSizesV);
-    }
+  if (command == fTheCellDefinitionFilecmd.get())
+  {
+    fDetector->SetCellDefFilePath(value);
+  }
+  if (command == fTheVoxelDefinitionFilecmd.get())
+  {
+    fDetector->AddVoxelDefFile(value);
+  }
+  if (command == fWorldDimensionscmd.get())
+  {
+    auto worldSizesV = fWorldDimensionscmd->GetNew3VectorValue(value);
+    fDetector->SetWorldBoxSizes(worldSizesV);
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

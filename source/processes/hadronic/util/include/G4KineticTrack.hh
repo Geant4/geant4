@@ -98,6 +98,7 @@ class G4KineticTrack : public G4VKineticNucleon
 
     void Hit();
     void SetNucleon(G4Nucleon* aN) { theNucleon = aN; }
+    const G4Nucleon* GetNucleon() const { return theNucleon; }
 
     G4bool IsParticipant() const;
 

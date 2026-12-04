@@ -75,10 +75,12 @@ EventActionMessenger::~EventActionMessenger()
 
 void EventActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fPrintCmd) {
+  if (command == fPrintCmd)
+  {
     fEventAction->SetPrintModulo(fPrintCmd->GetNewIntValue(newValue));
   }
-  if (command == fCmd) {
+  if (command == fCmd)
+  {
     fEventAction->AddEventToDebug(fCmd->GetNewIntValue(newValue));
   }
 }

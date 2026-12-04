@@ -26,8 +26,8 @@
 /// \file PhantomSD.hh
 /// \brief Definition of the PhantomSD class
 
-#ifndef PhantomSD_h
-#define PhantomSD_h 1
+#ifndef PHANTOMSD_H
+#define PHANTOMSD_H
 
 // -------------------------------------------------------------
 //

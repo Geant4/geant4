@@ -29,7 +29,7 @@
 // author: hoang tran
 
 #ifndef PULSE_PULSEACTION_HH
-#define PULSE_PULSEACTION_HH 1
+#define PULSE_PULSEACTION_HH
 
 #include "CLHEP/Random/RandGeneral.h"
 
@@ -92,7 +92,7 @@ class PulseAction : public G4UserTrackingAction
     G4int fVerbose = 1;
     G4double fDelayedTime = 0;
 
-private:
+  private:
     void InitializeForHistoInput();
     std::unique_ptr<PulseInfo> fpPulseInfo;
     G4double fPulseLarger = 0;

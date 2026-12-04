@@ -26,8 +26,8 @@
 /// \file B03PrimaryGeneratorAction.hh
 /// \brief Definition of the B03PrimaryGeneratorAction class
 
-#ifndef B03PrimaryGeneratorAction_hh
-#define B03PrimaryGeneratorAction_hh B03PrimaryGeneratorAction_hh
+#ifndef B03PRIMARYGENERATORACTION_HH
+#define B03PRIMARYGENERATORACTION_HH
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 

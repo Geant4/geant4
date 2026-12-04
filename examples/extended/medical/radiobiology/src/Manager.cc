@@ -23,7 +23,8 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file Manager.cc
+//
+/// \file radiobiology/src/Manager.cc
 /// \brief Implementation of the RadioBio::Manager class
 
 #include "Manager.hh"
@@ -33,23 +34,22 @@
 #include <map>
 #include <mutex>
 
-std::mutex init_mutex;
+namespace
+{
+std::mutex initializationMutex;
+}
 
 namespace RadioBio
 {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#define width 15L
-
-// To create the instance the DetectorConstruction must
-// be passed (to account for correct voxelization)
 Manager* Manager::CreateInstance()
 {
-  if (fInstance) {
+  if (fInstance != nullptr) {
     G4Exception("RadioBioManager::createInstance", "RecreatingRadioBioManager", FatalException,
                 "Creating another, new, instance of RadioBioManager");
-    delete fInstance;
+    return fInstance;
   }
 
   fInstance = new Manager();
@@ -66,50 +66,60 @@ Manager* Manager::GetInstance()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 // Destructor deletes all the quantities
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
 Manager::~Manager()
 {
-  for (auto q : fQuantities)
+  for (const auto& q : fQuantities) {
     delete q.second;
+  }
+  fInstance = nullptr;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void Manager::InitializeAll()
 {
-  std::lock_guard<std::mutex> lock(init_mutex);
-  for (auto const& q : fQuantities)
+  std::lock_guard<std::mutex> lock(initializationMutex);
+  for (const auto& q : fQuantities) {
     (q.second)->Initialize();
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void Manager::ComputeAll()
 {
-  for (auto const& q : fQuantities)
+  for (const auto& q : fQuantities) {
     (q.second)->Compute();
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void Manager::ResetAll()
 {
-  for (auto const& q : fQuantities)
+  for (const auto& q : fQuantities) {
     (q.second)->Reset();
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void Manager::StoreAll()
 {
-  for (auto const& q : fQuantities)
+  for (const auto& q : fQuantities) {
     (q.second)->Store();
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-VRadiobiologicalQuantity* Manager::GetQuantity(G4String str)
+VRadiobiologicalQuantity* Manager::GetQuantity(const G4String& name)
 {
-  return fQuantities.find(str)->second;
+  const auto quantity = fQuantities.find(name);
+  return quantity != fQuantities.end() ? quantity->second : nullptr;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -118,8 +128,9 @@ void Manager::PrintParameters()
 {
   G4cout << "*******************************************" << G4endl
          << "*** right now registered quantities are ***" << G4endl;
-  for (auto const& q : fQuantities)
+  for (const auto& q : fQuantities) {
     G4cout << "*** " << q.first;
+  }
   G4cout << "*** but their calculation might be not ****" << G4endl
          << "*** active. Ask for parameters of each ****" << G4endl
          << "*******************************************" << G4endl;
@@ -129,25 +140,26 @@ void Manager::PrintParameters()
 
 void Manager::DigestAccumulables()
 {
-  for (auto q : fQuantities) {
-    // Hook in the accumulable manager the one named as the quantity (eg "Dose")
-    G4VAccumulable* GenAcc = G4AccumulableManager::Instance()->GetAccumulable(q.first);
-
-    if (!GenAcc) {
-      G4Exception("RadioBioManager::AddFromAccumulable", "NoAccumulable", FatalException, q.first);
-    }
-
-    // If calculation is not set enabled, exit
+  for (const auto& q : fQuantities) {
+    // Disabled quantities have no data to digest.
     if (!q.second->IsCalculationEnabled()) continue;
 
+    // Hook in the accumulable manager the one named as the quantity (eg "Dose")
+    G4VAccumulable* accumulable = G4AccumulableManager::Instance()->GetAccumulable(q.first);
+
+    if (accumulable == nullptr) {
+      G4Exception("RadioBioManager::AddFromAccumulable", "NoAccumulable", FatalException, q.first);
+      continue;
+    }
+
     // Add from the accumulable.
-    q.second->AddFromAccumulable(GenAcc);
+    q.second->AddFromAccumulable(accumulable);
   }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-bool Manager::Register(VRadiobiologicalQuantity* q, G4String name)
+G4bool Manager::Register(VRadiobiologicalQuantity* q, const G4String& name)
 {
   if (q == nullptr) {
     G4Exception("RadioBioManager::Register", "RegisteringNullptr", JustWarning,

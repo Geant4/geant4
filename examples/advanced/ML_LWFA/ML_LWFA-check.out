@@ -1,0 +1,31 @@
+OK:   output file can be opened
+OK:   tree GlobalInput exists
+OK:   tree Input exists
+OK:   tree QuadrupolesTracking exists
+OK:   tree Horizontal_Coll exists
+OK:   tree Vertical_Coll exists
+OK:   tree BSYAG exists
+OK:   tree BSPECYAG exists
+OK:   GlobalInput contains NEvents
+OK:   NEvents is positive (got 10000)
+OK:   Input entries in [0.99*NEvents, NEvents] (got 10000)
+OK:   Input values are finite
+OK:   Input.energy: mean 211.51 vs 211.63 (tol 0.561)
+OK:   Input.energy: sigma 11.1777 vs 11.22 (tol 0.396687)
+OK:   Input.x: mean 1.34036e-05 vs 0 (tol 7.335e-05)
+OK:   Input.x: sigma 0.0014593 vs 0.001467 (tol 5.18663e-05)
+OK:   Input.z: mean -8.71648e-06 vs 0 (tol 0.000116)
+OK:   Input.z: sigma 0.00232514 vs 0.00232 (tol 8.20244e-05)
+OK:   Input.xp: mean 1.2482e-07 vs 0 (tol 7.335e-05)
+OK:   Input.xp: sigma 0.00145847 vs 0.001467 (tol 5.18663e-05)
+OK:   Input.zp: mean -1.98729e-05 vs 0 (tol 0.000116)
+OK:   Input.zp: sigma 0.00230869 vs 0.00232 (tol 8.20244e-05)
+OK:   Horizontal_Coll: 41.51% of events stopped, expected in [39.3, 44.3]
+OK:   Vertical_Coll: 22.42% of events stopped, expected in [20.6, 24.8]
+OK:   QuadrupolesTracking: 24 branches are readable and finite
+OK:   BSYAG: per-particle vectors have the same size
+OK:   BSYAG: values are finite
+OK:   BSPECYAG: per-particle vectors have the same size
+OK:   BSPECYAG: values are finite
+OK:   BSPECYAG: max energy does not exceed input max energy
+ALL CHECKS PASSED

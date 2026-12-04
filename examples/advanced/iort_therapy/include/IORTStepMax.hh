@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -37,42 +37,40 @@
 //
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
-#ifndef IORTStepMax_h
-#define IORTStepMax_h 1
+#ifndef IORTSTEPMAX_H
+#define IORTSTEPMAX_H
 
-#include "globals.hh"
-#include "G4VDiscreteProcess.hh"
 #include "G4ParticleDefinition.hh"
 #include "G4Step.hh"
+#include "G4VDiscreteProcess.hh"
+#include "globals.hh"
 
 class IORTStepMaxMessenger;
 
 /////////////////////////////////////////////////////////////////////////////
 class IORTStepMax : public G4VDiscreteProcess
 {
-  public:     
-
-     IORTStepMax(const G4String& processName ="UserStepMax");
+  public:
+    IORTStepMax(const G4String& processName = "UserStepMax");
     ~IORTStepMax();
 
-     G4bool   IsApplicable(const G4ParticleDefinition&);    
-     void     SetMaxStep(G4double);
-     G4double GetMaxStep() {return MaxChargedStep;};
-     
-     G4double PostStepGetPhysicalInteractionLength( const G4Track& track,
-			                     G4double   previousStepSize,
-			                     G4ForceCondition* condition);
+    G4bool IsApplicable(const G4ParticleDefinition&);
+    void SetMaxStep(G4double);
+    G4double GetMaxStep() { return MaxChargedStep; };
 
-     G4VParticleChange* PostStepDoIt(const G4Track&, const G4Step&);
+    G4double PostStepGetPhysicalInteractionLength(const G4Track& track, G4double previousStepSize,
+                                                  G4ForceCondition* condition);
 
-     G4double GetMeanFreePath(const G4Track&, G4double, G4ForceCondition*)
-       {return 0.;};     // it is not needed here !
+    G4VParticleChange* PostStepDoIt(const G4Track&, const G4Step&);
+
+    G4double GetMeanFreePath(const G4Track&, G4double, G4ForceCondition*)
+    {
+      return 0.;
+    };  // it is not needed here !
 
   private:
-
-     G4double    MaxChargedStep;
-     IORTStepMaxMessenger* pMess;
+    G4double MaxChargedStep;
+    IORTStepMaxMessenger* pMess;
 };
 
 #endif
-

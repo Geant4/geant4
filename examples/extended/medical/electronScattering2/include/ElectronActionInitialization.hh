@@ -26,8 +26,8 @@
 /// \file ElectronActionInitialization.hh
 /// \brief Definition of the ElectronActionInitialization class
 
-#ifndef ElectronActionInitialization_h
-#define ElectronActionInitialization_h 1
+#ifndef ELECTRONACTIONINITIALIZATION_H
+#define ELECTRONACTIONINITIALIZATION_H
 
 #include "G4String.hh"
 #include "G4VUserActionInitialization.hh"

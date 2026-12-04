@@ -31,6 +31,7 @@
 #include "G4ReflectedSolid.hh"
 
 #include "G4AffineTransform.hh"
+#include "G4AutoLock.hh"
 #include "G4Point3D.hh"
 #include "G4Polyhedron.hh"
 #include "G4Transform3D.hh"
@@ -460,10 +461,12 @@ G4Polyhedron* G4ReflectedSolid::CreatePolyhedron() const
 
 G4Polyhedron* G4ReflectedSolid::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if ((fpPolyhedron == nullptr) || fRebuildPolyhedron
       || (fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
           != fpPolyhedron->GetNumberOfRotationSteps()))
   {
+    delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
   }

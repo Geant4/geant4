@@ -28,7 +28,7 @@ particles produced in the three targets are also computed.
 
 The particle fluence is evaluated for the following 11 particle types:
 -  all
--  electron + positron 
+-  electron + positron
 -  gamma
 -  muon- + muon+
 -  neutrino (any flavour and including anti-neutrino)

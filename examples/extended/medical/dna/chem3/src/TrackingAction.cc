@@ -55,7 +55,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* /*track*/) {}
 
 void TrackingAction::PostUserTrackingAction(const G4Track* track)
 {
-  if (track->GetTrackID() == 1) {
+  if (track->GetTrackID() == 1)
+  {
     G4cout << "End of tracking primary particle, its final energy is :"
            << G4BestUnit(track->GetKineticEnergy(), "Energy") << G4endl;
   }

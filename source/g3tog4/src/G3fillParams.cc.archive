@@ -53,9 +53,9 @@ void G3fillParams(G4String *tokens, char *ptypes)
                     }
                 break;
             case 'R':
-                for (k=0; k < narray; k++) 
-                    { 
-                        Rpar[nr] = atof(tokens[ipt].data()); 
+                for (k=0; k < narray; k++)
+                    {
+                        Rpar[nr] = atof(tokens[ipt].data());
                         nr++; ipt++;
                     }
                 break;

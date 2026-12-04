@@ -40,8 +40,8 @@
 // doi: 110.1088/0031-9155/57/8/2189
 // -----------------------------------------------------------------------------
 
-#ifndef EventAction_h
-#define EventAction_h 1
+#ifndef EVENTACTION_H
+#define EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 
@@ -55,7 +55,7 @@ class EventAction : public G4UserEventAction
 {
   public:
     explicit EventAction();
-   ~EventAction() override;
+    ~EventAction() override;
 
     void BeginOfEventAction(const G4Event*) override;
     void EndOfEventAction(const G4Event*) override;

@@ -26,8 +26,8 @@
 /// \file SAXSSteppingAction.hh
 /// \brief Definition of the SAXSSteppingAction class
 
-#ifndef SAXSSteppingAction_h
-#define SAXSSteppingAction_h 1
+#ifndef SAXSSTEPPINGACTION_H
+#define SAXSSTEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"

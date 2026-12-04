@@ -162,14 +162,23 @@ LUPI_HOST_DEVICE void MCGIDI::Distributions::Distribution::sample( double a_X, M
     case Distributions::Type::incoherentPhotoAtomicScattering:
         static_cast<Distributions::IncoherentPhotoAtomicScattering const *>( this )->sample( a_X, a_input, a_rng );
         break;
-    case Distributions::Type::incoherentBoundToFreePhotoAtomicScattering:
-        static_cast<Distributions::IncoherentBoundToFreePhotoAtomicScattering const *>( this )->sample( a_X, a_input, a_rng );
-        break;
     case Distributions::Type::incoherentPhotoAtomicScatteringElectron:
         static_cast<Distributions::IncoherentPhotoAtomicScatteringElectron const *>( this )->sample( a_X, a_input, a_rng );
         break;
+    case Distributions::Type::incoherentBoundToFreePhotoAtomicScattering:
+        static_cast<Distributions::IncoherentBoundToFreePhotoAtomicScattering const *>( this )->sample( a_X, a_input, a_rng );
+        break;
+    case Distributions::Type::incoherentBoundToFreePhotoAtomicScatteringElectron:
+        static_cast<Distributions::IncoherentBoundToFreePhotoAtomicScatteringElectron const *>( this )->sample( a_X, a_input, a_rng );
+        break;
     case Distributions::Type::pairProductionGamma:
         static_cast<Distributions::PairProductionGamma const *>( this )->sample( a_X, a_input, a_rng );
+        break;
+    case Distributions::Type::pairProductionElectron:
+        static_cast<Distributions::PairProductionElectron const *>( this )->sample( a_X, a_input, a_rng );
+        break;
+    case Distributions::Type::photoelectricElectron:
+        static_cast<Distributions::PhotoelectricElectron const *>( this )->sample( a_X, a_input, a_rng );
         break;
     case Distributions::Type::coherentElasticTNSL:
         static_cast<Distributions::CoherentElasticTNSL const *>( this )->sample( a_X, a_input, a_rng );
@@ -249,6 +258,15 @@ LUPI_HOST_DEVICE double MCGIDI::Distributions::Distribution::angleBiasing( React
     case Distributions::Type::incoherentPhotoAtomicScatteringElectron:
         probability = static_cast<Distributions::IncoherentPhotoAtomicScatteringElectron const *>( this )->angleBiasing( a_reaction, a_temperature, a_energy_in, a_mu_lab,
                 a_rng, a_energy_out );
+        break;
+    case Distributions::Type::incoherentBoundToFreePhotoAtomicScatteringElectron:
+        probability = 0.0;
+        break;
+    case Distributions::Type::pairProductionElectron:
+        probability = 0.0;
+        break;
+    case Distributions::Type::photoelectricElectron:
+        probability = 0.0;
         break;
     case Distributions::Type::pairProductionGamma:
         probability = static_cast<Distributions::PairProductionGamma const *>( this )->angleBiasing( a_reaction, a_temperature, a_energy_in, a_mu_lab,
@@ -1097,6 +1115,90 @@ LUPI_HOST_DEVICE void MCGIDI::Distributions::IncoherentPhotoAtomicScattering::sa
 }
 
 /* *********************************************************************************************************//**
+ * Returns the probability for a projectile with energy *a_energy_in* to cause a particle to be emitted
+ * at angle *a_mu_lab* as seen in the lab frame. *a_energy_out* is the sampled outgoing energy.
+ *
+ * @param a_reaction                [in]    The reaction containing the particle which this distribution describes.
+ * @param a_temperature             [in]    The temperature of the material.
+ * @param a_energy_in               [in]    The energy of the incident particle.
+ * @param a_mu_lab                  [in]    The desired mu in the lab frame for the emitted particle.
+ * @param a_rng                     [in]    The random number generator function that returns a double in the range [0, 1.0).
+ * @param a_energy_out              [in]    The energy of the emitted outgoing particle.
+ *
+ * @return                                  The probability of emitting outgoing particle into lab angle *a_mu_lab*.
+ ***********************************************************************************************************/
+
+template <typename RNG>
+LUPI_HOST_DEVICE double MCGIDI::Distributions::IncoherentPhotoAtomicScattering::angleBiasing( Reaction const *a_reaction, LUPI_maybeUnused double a_temperature,
+		double a_energy_in, double a_mu_lab, LUPI_maybeUnused RNG && a_rng, double &a_energy_out ) const {
+
+    URR_protareInfos URR_protareInfos1;
+    double sigma = a_reaction->protareSingle( )->reactionCrossSection( a_reaction->reactionIndex( ), URR_protareInfos1, 0.0, a_energy_in );
+
+    double norm = M_PI * MCGIDI_classicalElectronRadius * MCGIDI_classicalElectronRadius / sigma;
+
+    double one_minus_mu = 1.0 - a_mu_lab;
+    double k_in = a_energy_in / PoPI_electronMass_MeV_c2;
+    a_energy_out = a_energy_in / ( 1.0 + k_in * one_minus_mu );
+    double k_out = a_energy_out / PoPI_electronMass_MeV_c2;
+
+    double k_ratio = k_out / k_in;
+    double probability = evaluateScatteringFactor( a_energy_in * sqrt( 0.5 * one_minus_mu ) );
+    probability *= k_ratio * k_ratio * ( 1.0 + a_mu_lab * a_mu_lab + k_in * k_out * one_minus_mu * one_minus_mu ) * norm;
+
+    return( probability );
+}
+
+/* *********************************************************************************************************//**
+ * This method returns the outgoing electron energy and angle given that the photon when out at an angle of *a_input.m_mu*.
+ * Ergo, this method must be called directly after the photon has been sampled.
+ *
+ * @param a_energy                  [in]    The energy of the projectile.
+ * @param a_input                   [in]    Sample options requested by user.
+ * @param a_rng                     [in]    The random number generator function that returns a double in the range [0, 1.0).
+ ***********************************************************************************************************/
+
+template <typename RNG>
+LUPI_HOST_DEVICE void MCGIDI::Distributions::IncoherentPhotoAtomicScatteringElectron::sample( double a_energy, Sampling::Input &a_input, RNG && a_rng ) const {
+
+    double halfTheta = 0.5 * acos( a_input.m_mu );
+    double cot_psi = ( 1.0 + a_energy / PoPI_electronMass_MeV_c2 ) * tan( halfTheta );
+    double psi = atan( 1.0 / cot_psi );
+
+    double deltaE_photon = a_energy - a_input.m_energyOut1;
+    double electronMomentum2 = deltaE_photon * ( deltaE_photon + 2.0 * PoPI_electronMass_MeV_c2 );  // Square of the electron outlgoing momentum.
+
+    a_input.setSampledType( Sampling::SampledType::uncorrelatedBody );
+    a_input.m_energyOut1 = electronMomentum2 / ( sqrt( electronMomentum2 + PoPI_electronMass_MeV_c2 * PoPI_electronMass_MeV_c2 ) + PoPI_electronMass_MeV_c2 );
+    a_input.m_mu = cos( psi );
+    a_input.m_phi = 2.0 * M_PI * a_rng( );
+    a_input.m_frame = productFrame( );
+}
+
+/* *********************************************************************************************************//**
+ * Returns the probability for a projectile with energy *a_energy_in* causing a particle to be emitted
+ * at angle *a_mu_lab* as seen in the lab frame. *a_energy_out* is the sampled outgoing energy.
+ * Currently, this method only returns 0.0 for the probability and outgoing energy.
+ *
+ * @param a_reaction                [in]    The reaction containing the particle which this distribution describes.
+ * @param a_temperature             [in]    The temperature of the material.
+ * @param a_energy_in               [in]    The energy of the incident particle.
+ * @param a_mu_lab                  [in]    The desired mu in the lab frame for the emitted particle.
+ * @param a_rng                     [in]    The random number generator function that returns a double in the range [0, 1.0).
+ * @param a_energy_out              [in]    The energy of the emitted outgoing particle.
+ *
+ * @return                                  The probability of emitting outgoing particle into lab angle *a_mu_lab*.
+ ***********************************************************************************************************/
+
+template <typename RNG>
+LUPI_HOST_DEVICE double MCGIDI::Distributions::IncoherentPhotoAtomicScatteringElectron::angleBiasing( LUPI_maybeUnused Reaction const *a_reaction, LUPI_maybeUnused double a_temperature,
+                LUPI_maybeUnused double a_energy_in, LUPI_maybeUnused double a_mu_lab, LUPI_maybeUnused RNG && a_rng, double &a_energy_out ) const {
+
+    a_energy_out = 0;
+    return( 0.0 );
+}
+
+/* *********************************************************************************************************//**
  * This method samples the outgoing product data by sampling the outgoing energy E' from the probability P(E'|E) and then samples mu from
  * the probability P(mu|E,E'). It also samples the outgoing phi uniformly between 0 and 2 pi.
  *
@@ -1120,16 +1222,16 @@ LUPI_HOST_DEVICE void MCGIDI::Distributions::IncoherentBoundToFreePhotoAtomicSca
         // Sample outgoing angle
         occupationNumberMax = evaluateOccupationNumber( a_X, -1.0 );
         if( a_X >= 10.0 ) {  // This condition is not yet correct
-            MCGIDI_sampleKleinNishina( alpha_in, a_rng, &energyOut, &mu ); }
-        else {
-            do {
-                MCGIDI_sampleKleinNishina( alpha_in, a_rng, &energyOut, &mu );
-                occupationNumber = evaluateOccupationNumber( a_X, mu );
-            } while( occupationNumber < occupationNumberMax * a_rng( ) );
+            MCGIDI_sampleKleinNishina( alpha_in, a_rng, &energyOut, &mu );
+            occupationNumber = evaluateOccupationNumber( a_X, mu );
         }
+        else do {
+            MCGIDI_sampleKleinNishina( alpha_in, a_rng, &energyOut, &mu );
+            occupationNumber = evaluateOccupationNumber( a_X, mu );
+        } while( occupationNumber < occupationNumberMax * a_rng( ) );
 
         // Sample electron momentum projection, pz
-        occupation_pz = occupationNumberMax*a_rng();
+        occupation_pz = occupationNumber * a_rng( );
         int intLowerIndex = binarySearchVector( occupation_pz, m_occupationNumber );
         if( intLowerIndex == -1 ){
             pz = m_pz.back();
@@ -1180,41 +1282,6 @@ LUPI_HOST_DEVICE void MCGIDI::Distributions::IncoherentBoundToFreePhotoAtomicSca
 }
 
 /* *********************************************************************************************************//**
- * Returns the probability for a projectile with energy *a_energy_in* to cause a particle to be emitted
- * at angle *a_mu_lab* as seen in the lab frame. *a_energy_out* is the sampled outgoing energy.
- *
- * @param a_reaction                [in]    The reaction containing the particle which this distribution describes.
- * @param a_temperature             [in]    The temperature of the material.
- * @param a_energy_in               [in]    The energy of the incident particle.
- * @param a_mu_lab                  [in]    The desired mu in the lab frame for the emitted particle.
- * @param a_rng                     [in]    The random number generator function that returns a double in the range [0, 1.0).
- * @param a_energy_out              [in]    The energy of the emitted outgoing particle.
- *
- * @return                                  The probability of emitting outgoing particle into lab angle *a_mu_lab*.
- ***********************************************************************************************************/
-
-template <typename RNG>
-LUPI_HOST_DEVICE double MCGIDI::Distributions::IncoherentPhotoAtomicScattering::angleBiasing( Reaction const *a_reaction, LUPI_maybeUnused double a_temperature,
-		double a_energy_in, double a_mu_lab, LUPI_maybeUnused RNG && a_rng, double &a_energy_out ) const {
-
-    URR_protareInfos URR_protareInfos1;
-    double sigma = a_reaction->protareSingle( )->reactionCrossSection( a_reaction->reactionIndex( ), URR_protareInfos1, 0.0, a_energy_in );
-
-    double norm = M_PI * MCGIDI_classicalElectronRadius * MCGIDI_classicalElectronRadius / sigma;
-
-    double one_minus_mu = 1.0 - a_mu_lab;
-    double k_in = a_energy_in / PoPI_electronMass_MeV_c2;
-    a_energy_out = a_energy_in / ( 1.0 + k_in * one_minus_mu );
-    double k_out = a_energy_out / PoPI_electronMass_MeV_c2;
-
-    double k_ratio = k_out / k_in;
-    double probability = evaluateScatteringFactor( a_energy_in * sqrt( 0.5 * one_minus_mu ) );
-    probability *= k_ratio * k_ratio * ( 1.0 + a_mu_lab * a_mu_lab + k_in * k_out * one_minus_mu * one_minus_mu ) * norm;
-
-    return( probability );
-}
-
-/* *********************************************************************************************************//**
  * Returns the probability for a projectile with energy *a_energy_in* to cause a particle to be emitted 
  * at angle *a_mu_lab* as seen in the lab frame. *a_energy_out* is the sampled outgoing energy.
  *
@@ -1244,12 +1311,13 @@ LUPI_HOST_DEVICE double MCGIDI::Distributions::IncoherentBoundToFreePhotoAtomicS
     double quad_a, quad_b, quad_c, alpha_ratio, pz, occupation_pz, occupationNumberMax;
 
     bool energetically_possible = false;
+    double alpha_out = 0;
     int ep_it = 0;
     while( energetically_possible == false && ep_it < 1000 ){
 
         // Sample electron momentum projection, pz
-        occupationNumberMax = evaluateOccupationNumber( a_energy_in, -1.0 );
-        occupation_pz = occupationNumberMax*a_rng();
+        occupationNumberMax = evaluateOccupationNumber( a_energy_in, a_mu_lab );
+        occupation_pz = occupationNumberMax * a_rng( );
         int intLowerIndex = binarySearchVector( occupation_pz, m_occupationNumber );
         pz = 0;
         if( intLowerIndex == -1 ){
@@ -1275,7 +1343,6 @@ LUPI_HOST_DEVICE double MCGIDI::Distributions::IncoherentBoundToFreePhotoAtomicS
     const double quad_2 = -quad_b/(2*quad_a) - sqrt( quad_b*quad_b - 4*quad_a*quad_c )/( 2*quad_a );
 
     // Select the correct outgoing energy based on the pz value
-    double alpha_out = 0;
     if(pz >= 0){
         if(quad_1 >= quad_2){
             alpha_out = quad_1;
@@ -1310,18 +1377,24 @@ LUPI_HOST_DEVICE double MCGIDI::Distributions::IncoherentBoundToFreePhotoAtomicS
  ***********************************************************************************************************/
 
 template <typename RNG>
-LUPI_HOST_DEVICE void MCGIDI::Distributions::IncoherentPhotoAtomicScatteringElectron::sample( double a_energy, Sampling::Input &a_input, RNG && a_rng ) const {
+LUPI_HOST_DEVICE void MCGIDI::Distributions::IncoherentBoundToFreePhotoAtomicScatteringElectron::sample( double a_energy, Sampling::Input &a_input, LUPI_maybeUnused RNG && a_rng ) const {
+    
+    // Note: There should be two products in the output channel, the photon and then the electron.
+    // The photon must come first, and its parameters must still be in a_input
+    double photon_energy_in = a_energy;
+    double photon_energy_out = a_input.m_energyOut1;
+    double photon_mu = a_input.m_mu;
+    double photon_phi = a_input.m_phi;
 
-    double halfTheta = 0.5 * acos( a_input.m_mu );
-    double cot_psi = ( 1.0 + a_energy / PoPI_electronMass_MeV_c2 ) * tan( halfTheta );
-    double psi = atan( 1.0 / cot_psi );
+    double e_energy = photon_energy_in - photon_energy_out - m_bindingEnergy;
 
-    double deltaE_photon = a_energy - a_input.m_energyOut1;
-    double electronMomentum2 = deltaE_photon * ( deltaE_photon + 2.0 * PoPI_electronMass_MeV_c2 );  // Square of the electron outlgoing momentum.
+    double e_mu = (photon_energy_in - photon_energy_out*photon_mu) / sqrt(photon_energy_in*photon_energy_in + photon_energy_out*photon_energy_out 
+            - 2*photon_energy_in*photon_energy_out*photon_mu);
 
-    a_input.m_energyOut1 = electronMomentum2 / ( sqrt( electronMomentum2 + PoPI_electronMass_MeV_c2 * PoPI_electronMass_MeV_c2 ) + PoPI_electronMass_MeV_c2 );
-    a_input.m_mu = cos( psi );
-    a_input.m_phi = 2.0 * M_PI * a_rng( );
+    a_input.setSampledType( Sampling::SampledType::uncorrelatedBody );
+    a_input.m_energyOut1 = e_energy;
+    a_input.m_mu = e_mu;
+    a_input.m_phi = M_PI + photon_phi;
     a_input.m_frame = productFrame( );
 }
 
@@ -1341,7 +1414,7 @@ LUPI_HOST_DEVICE void MCGIDI::Distributions::IncoherentPhotoAtomicScatteringElec
  ***********************************************************************************************************/
 
 template <typename RNG>
-LUPI_HOST_DEVICE double MCGIDI::Distributions::IncoherentPhotoAtomicScatteringElectron::angleBiasing( LUPI_maybeUnused Reaction const *a_reaction, LUPI_maybeUnused double a_temperature,
+LUPI_HOST_DEVICE double MCGIDI::Distributions::IncoherentBoundToFreePhotoAtomicScatteringElectron::angleBiasing( LUPI_maybeUnused Reaction const *a_reaction, LUPI_maybeUnused double a_temperature,
                 LUPI_maybeUnused double a_energy_in, LUPI_maybeUnused double a_mu_lab, LUPI_maybeUnused RNG && a_rng, double &a_energy_out ) const {
 
     a_energy_out = 0;
@@ -1394,6 +1467,208 @@ LUPI_HOST_DEVICE double MCGIDI::Distributions::PairProductionGamma::angleBiasing
 
     a_energy_out = PoPI_electronMass_MeV_c2;
     return( 1.0 );                          // 1.0 as there are two photons, each with 1/2 probability.
+}
+
+/* *********************************************************************************************************//**
+ * This method returns the outgoing electron energy and angle given that the photon when out at an angle of *a_input.m_mu*.
+ * Ergo, this method must be called directly after the photon has been sampled.
+ *
+ * @param a_energy                  [in]    The energy of the projectile.
+ * @param a_input                   [in]    Sample options requested by user.
+ * @param a_rng                     [in]    The random number generator function that returns a double in the range [0, 1.0).
+ ***********************************************************************************************************/
+
+template <typename RNG>
+LUPI_HOST_DEVICE void MCGIDI::Distributions::PairProductionElectron::sample( double a_energy, Sampling::Input &a_input, RNG && a_rng ) const {
+
+    const double inverse_fine_structure = 137.035999084;
+
+    double photon_energy_in = a_energy;
+    double alpha = photon_energy_in / PoPI_electronMass_MeV_c2;
+
+    double r = m_screeningRadius;
+    double a = m_Z / inverse_fine_structure;
+
+    // Compute the high-energy Coulomb correction
+    double c =
+            a * a * (1.0 / (1.0 + a * a) + 0.202059 + a * a * (-0.03693 + a * a * (0.00835 +
+            a * a * (-0.00201 + a * a * (0.00049 + a * a * (-0.00012 + a * a * 0.00003))))));
+
+    // The analytical approximation of the DCS underestimates the cross section
+    // at low energies. The correction factor f compensates for this.
+    double q = sqrt(2.0 / alpha);
+    double f = q * (-0.1774 - 12.10 * a + 11.18 * a * a) +
+                q * q * (8.523 + 73.26 * a - 44.41 * a * a) +
+                q * q * q * (-13.52 - 121.1 * a + 96.41 * a * a) +
+                q * q * q * q * (8.946 + 62.05 * a - 63.41 * a * a);
+    
+    double b = 2 * r / alpha;
+    double t1 = 2 * log(1 + b * b);
+    double t2 = b * atan(1/b);
+    double t3 = b * b * (4 - 4 * t2 - 3 * log(1 + 1/(b * b)));
+    double t4 = 4 * log(r) - 4 * c + f;
+    double phi1_max = 7./3. - t1 - 6 * t2 - t3 + t4;
+    double phi2_max = 11./6. - t1 - 3 * t2 + 0.5 * t3 + t4;
+
+    double u1 = 2./3.* (0.5 - 1/alpha) * (0.5 - 1/alpha) * phi1_max;
+    double u2 = phi2_max;
+
+    double eps = 0.0;
+
+    int it = 0;
+    while(it < 100){
+        double xi1 = a_rng( );
+        int i;
+
+        if(a_rng( ) < u1 / (u1+u2)){
+            i = 1;
+            if(xi1 >= 0.5){
+                eps = 0.5 + (0.5 - 1/alpha) * pow(2 * xi1 - 1, 1./3.);
+            } else{
+                eps = 0.5 - (0.5 - 1/alpha) * pow(1 - 2*xi1, 1./3.);
+            }
+        } else{
+            i = 2;
+            eps = 1/alpha + (0.5-1/alpha) * 2*xi1;
+        }
+        it = it + 1;
+
+        // rejection
+        b = r / (2 * alpha * eps * (1-eps));
+        t1 = 2 * log(1 + b*b);
+        t2 = b * atan(1/b);
+        t3 = b*b * (4 - 4*t2 - 3*log(1 + 1/(b*b)));
+        double xi2 = a_rng( );
+        if(i == 1){
+            double phi1 = 7./3. - t1 - 6*t2 - t3 + t4;
+            if(xi2 <= phi1 / phi1_max){
+                break;
+            }
+        } else{
+            double phi2 = 11./6. - t1 - 3*t2 + 0.5*t3 + t4;
+            if(xi2 <= phi2 / phi2_max){
+                break;
+            }
+        }
+    }
+
+    double e_energy = (alpha * eps - 1) * PoPI_electronMass_MeV_c2;
+    double p_energy = (alpha * (1-eps) - 1) *PoPI_electronMass_MeV_c2;
+
+    double beta = MCGIDI_particleBeta(PoPI_electronMass_MeV_c2, e_energy);
+    double xi3 = a_rng( ) * 2 - 1;
+    double e_mu = (xi3 + beta) / (xi3 * beta + 1);
+    beta = MCGIDI_particleBeta(PoPI_electronMass_MeV_c2, p_energy);
+    xi3 = a_rng( ) * 2 - 1;
+    double p_mu = (xi3 + beta) / (xi3 * beta + 1);
+
+    a_input.setSampledType( Sampling::SampledType::firstTwoBody );
+
+    double p_v_1 = sqrt( e_energy * ( e_energy + 2. *  PoPI_electronMass_MeV_c2) );
+    double p_v_2 = sqrt( p_energy * ( p_energy + 2. *  PoPI_electronMass_MeV_c2) );
+
+    a_input.m_pz_vz1 = p_v_1 * e_mu;
+    a_input.m_pz_vz2 = p_v_2 * p_mu;
+    p_v_1 *= sqrt( 1. - e_mu * e_mu );
+    p_v_2 *= sqrt( 1. - p_mu * p_mu);
+    double e_phi = 2.0 * M_PI * a_rng( );
+    double p_phi = 2.0 * M_PI * a_rng( );
+    a_input.m_px_vx1 = p_v_1 * sin( e_phi );
+    a_input.m_py_vy1 = p_v_1 * cos( e_phi );
+    a_input.m_px_vx2 = p_v_2 * sin( p_phi );
+    a_input.m_py_vy2 = p_v_2 * cos( p_phi );
+
+    a_input.m_energyOut1 = e_energy;
+    a_input.m_energyOut2 = p_energy;
+
+    a_input.m_frame = productFrame( );
+}
+
+/* *********************************************************************************************************//**
+ * Returns the probability for a projectile with energy *a_energy_in* causing a particle to be emitted
+ * at angle *a_mu_lab* as seen in the lab frame. *a_energy_out* is the sampled outgoing energy.
+ * Currently, this method only returns 0.0 for the probability and outgoing energy.
+ *
+ * @param a_reaction                [in]    The reaction containing the particle which this distribution describes.
+ * @param a_temperature             [in]    The temperature of the material.
+ * @param a_energy_in               [in]    The energy of the incident particle.
+ * @param a_mu_lab                  [in]    The desired mu in the lab frame for the emitted particle.
+ * @param a_rng                     [in]    The random number generator function that returns a double in the range [0, 1.0).
+ * @param a_energy_out              [in]    The energy of the emitted outgoing particle.
+ *
+ * @return                                  The probability of emitting outgoing particle into lab angle *a_mu_lab*.
+ ***********************************************************************************************************/
+
+template <typename RNG>
+LUPI_HOST_DEVICE double MCGIDI::Distributions::PairProductionElectron::angleBiasing( LUPI_maybeUnused Reaction const *a_reaction, LUPI_maybeUnused double a_temperature,
+                LUPI_maybeUnused double a_energy_in, LUPI_maybeUnused double a_mu_lab, LUPI_maybeUnused RNG && a_rng, double &a_energy_out ) const {
+
+    a_energy_out = 0;
+    return( 0.0 );
+}
+
+/* *********************************************************************************************************//**
+ * This method returns the outgoing electron energy and angle given that the photon when out at an angle of *a_input.m_mu*.
+ * Ergo, this method must be called directly after the photon has been sampled.
+ *
+ * @param a_energy                  [in]    The energy of the projectile.
+ * @param a_input                   [in]    Sample options requested by user.
+ * @param a_rng                     [in]    The random number generator function that returns a double in the range [0, 1.0).
+ ***********************************************************************************************************/
+
+template <typename RNG>
+LUPI_HOST_DEVICE void MCGIDI::Distributions::PhotoelectricElectron::sample( double a_energy, Sampling::Input &a_input, RNG && a_rng ) const {
+    
+    double e_energy = a_energy - m_bindingEnergy;
+    a_input.m_energyOut1 = e_energy;
+
+    // Approximated Sauter's distribution
+    double beta = sqrt(e_energy * (e_energy + 2 * PoPI_electronMass_MeV_c2)) / (e_energy + PoPI_electronMass_MeV_c2);
+    double mu = 0.0;  // Cosine of the polar angle
+    const int max_attempts = 100;  // Prevent infinite loops
+    for (int attempt = 0; attempt < max_attempts; ++attempt) {
+        double random_1 = a_rng();  // First random number in [0,1)
+        double numerator = 2.0 * random_1 + beta - 1.0;
+        double denominator = 2.0 * beta * random_1 - beta + 1.0;
+        mu = numerator / denominator;
+
+        double random_2 = a_rng();  // Second random number in [0,1)
+        double rejection_numerator = (1.0 - beta * beta) * (1.0 - mu * mu);
+        double rejection_denominator = (1.0 - beta * mu) * (1.0 - beta * mu);
+        double rejection_threshold = rejection_numerator / rejection_denominator;
+        if (random_2 <= rejection_threshold) {
+            break;  // Accept the sample
+        }
+        // Otherwise, loop again to resample
+    }
+
+    a_input.setSampledType( Sampling::SampledType::uncorrelatedBody );
+    a_input.m_mu = mu;
+    a_input.m_phi = 2.0 * M_PI * a_rng( );
+    a_input.m_frame = productFrame( );
+}
+
+/* *********************************************************************************************************//**
+ * Returns the probability for a projectile with energy *a_energy_in* causing a particle to be emitted
+ * at angle *a_mu_lab* as seen in the lab frame. *a_energy_out* is the sampled outgoing energy.
+ * Currently, this method only returns 0.0 for the probability and outgoing energy.
+ *
+ * @param a_reaction                [in]    The reaction containing the particle which this distribution describes.
+ * @param a_temperature             [in]    The temperature of the material.
+ * @param a_energy_in               [in]    The energy of the incident particle.
+ * @param a_mu_lab                  [in]    The desired mu in the lab frame for the emitted particle.
+ * @param a_rng                     [in]    The random number generator function that returns a double in the range [0, 1.0).
+ * @param a_energy_out              [in]    The energy of the emitted outgoing particle.
+ *
+ * @return                                  The probability of emitting outgoing particle into lab angle *a_mu_lab*.
+ ***********************************************************************************************************/
+
+template <typename RNG>
+LUPI_HOST_DEVICE double MCGIDI::Distributions::PhotoelectricElectron::angleBiasing( LUPI_maybeUnused Reaction const *a_reaction, LUPI_maybeUnused double a_temperature,
+                LUPI_maybeUnused double a_energy_in, LUPI_maybeUnused double a_mu_lab, LUPI_maybeUnused RNG && a_rng, double &a_energy_out ) const {
+
+    a_energy_out = 0;
+    return( 0.0 );
 }
 
 /* *********************************************************************************************************//**
@@ -3358,6 +3633,11 @@ LUPI_HOST_DEVICE void MCGIDI::Sampling::ProductHandler::add( double a_projectile
     product.m_userProductIndex = a_userProductIndex;
     product.m_numberOfDBRC_rejections = a_input.m_numberOfDBRC_rejections;
     product.m_productMass = a_productMass;
+
+    if( ( a_productIntid == PoPI::Intids::electron ) || ( a_productIntid == -PoPI::Intids::electron ) ) {
+        product.m_productMass = PoPI_electronMass_MeV_c2;
+        product.m_isVelocity = false;
+    }
 
     product.m_delayedNeutronIndex = a_input.m_delayedNeutronIndex;
     product.m_delayedNeutronDecayRate = a_input.m_delayedNeutronDecayRate;

@@ -157,7 +157,8 @@ G4VPhysicalVolume* H02DetectorConstruction::Construct()
   G4RotationMatrix* rotM = new G4RotationMatrix;
   rotM->rotateZ(90. * deg);
 
-  for (G4int k = 0; k < 8; k++) {
+  for (G4int k = 0; k < 8; k++)
+  {
     G4Transform3D transformM(*rotM, posM);
     new G4PVPlacement(transformM, "BARREL_MUON_PV", barrelMuonLV, expHall, FALSE, k);
     rotM->rotateZ(dangle);

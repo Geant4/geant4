@@ -171,52 +171,64 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fAMaterCmd) {
+  if (command == fAMaterCmd)
+  {
     fDetector->SetEcalMaterial(newValue);
   }
 
-  if (command == fALBinCmd) {
+  if (command == fALBinCmd)
+  {
     fDetector->SetAbsMaterial(newValue);
   }
 
-  if (command == fAl1Cmd) {
+  if (command == fAl1Cmd)
+  {
     fDetector->SetEcalLength(fAl1Cmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAl2Cmd) {
+  if (command == fAl2Cmd)
+  {
     fDetector->SetEcalWidth(fAl2Cmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAl3Cmd) {
+  if (command == fAl3Cmd)
+  {
     fDetector->SetAbsLength(fAl3Cmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAl4Cmd) {
+  if (command == fAl4Cmd)
+  {
     fDetector->SetVertexLength(fAl4Cmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAl5Cmd) {
+  if (command == fAl5Cmd)
+  {
     fDetector->SetPadLength(fAl5Cmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAl6Cmd) {
+  if (command == fAl6Cmd)
+  {
     fDetector->SetPadWidth(fAl6Cmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAUpdateCmd) {
+  if (command == fAUpdateCmd)
+  {
     fDetector->UpdateGeometry();
   }
 
   HistoManager* histo = HistoManager::GetPointer();
-  if (command == fAaccCmd1) {
+  if (command == fAaccCmd1)
+  {
     histo->SetEdepAndRMS(0, fAaccCmd1->GetNew3VectorValue(newValue));
   }
 
-  if (command == fAaccCmd2) {
+  if (command == fAaccCmd2)
+  {
     histo->SetEdepAndRMS(1, fAaccCmd2->GetNew3VectorValue(newValue));
   }
 
-  if (command == fAaccCmd3) {
+  if (command == fAaccCmd3)
+  {
     histo->SetEdepAndRMS(2, fAaccCmd3->GetNew3VectorValue(newValue));
   }
 }

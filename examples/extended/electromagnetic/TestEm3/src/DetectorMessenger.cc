@@ -117,19 +117,23 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fSizeYZCmd) {
+  if (command == fSizeYZCmd)
+  {
     fDetector->SetCalorSizeYZ(fSizeYZCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fNbLayersCmd) {
+  if (command == fNbLayersCmd)
+  {
     fDetector->SetNbOfLayers(fNbLayersCmd->GetNewIntValue(newValue));
   }
 
-  if (command == fNbAbsorCmd) {
+  if (command == fNbAbsorCmd)
+  {
     fDetector->SetNbOfAbsor(fNbAbsorCmd->GetNewIntValue(newValue));
   }
 
-  if (command == fAbsorCmd) {
+  if (command == fAbsorCmd)
+  {
     G4int num;
     G4double tick;
     G4String unt, mat;

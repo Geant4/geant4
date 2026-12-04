@@ -26,8 +26,8 @@
 /// \file OpNoviceEventAction.hh
 /// \brief Definition of the OpNoviceEventAction class
 
-#ifndef OpNoviceEventAction_h
-#define OpNoviceEventAction_h 1
+#ifndef OPNOVICEEVENTACTION_H
+#define OPNOVICEEVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"

@@ -25,36 +25,35 @@
 //
 // (copied from B1RunAction)
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
-#include "G4UserRunAction.hh"
 #include "G4Accumulable.hh"
+#include "G4UserRunAction.hh"
 #include "globals.hh"
 
 class G4Run;
 
 /// Run action class
 ///
-/// In EndOfRunAction(), it calculates the dose in the selected volume 
+/// In EndOfRunAction(), it calculates the dose in the selected volume
 /// from the energy deposit accumulated via stepping and event actions.
 /// The computed dose is then printed on the screen.
 
 class RunAction : public G4UserRunAction
 {
-public:
- explicit RunAction();
- virtual ~RunAction()=default;
+  public:
+    explicit RunAction();
+    virtual ~RunAction() = default;
 
- // virtual G4Run* GenerateRun();
- virtual void BeginOfRunAction(const G4Run*) override;
- virtual void   EndOfRunAction(const G4Run*) override;
+    // virtual G4Run* GenerateRun();
+    virtual void BeginOfRunAction(const G4Run*) override;
+    virtual void EndOfRunAction(const G4Run*) override;
 
- void AddEdep (G4double edep); 
+    void AddEdep(G4double edep);
 
-private:
-  G4Accumulable<G4double> fEdep;
-  G4Accumulable<G4double> fEdep2;
+  private:
+    G4Accumulable<G4double> fEdep;
+    G4Accumulable<G4double> fEdep2;
 };
 #endif
-

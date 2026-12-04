@@ -41,15 +41,14 @@
 // -----------------------------------------------------------------------------
 
 #include "SteppingAction.hh"
+
 #include "Run.hh"
 
 #include "G4RunManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-SteppingAction::SteppingAction()
-:G4UserSteppingAction()
-{}
+SteppingAction::SteppingAction() : G4UserSteppingAction() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -62,14 +61,13 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   fMyPhantomParam = CellParameterisation::Instance();
   const G4StepPoint* preStep = aStep->GetPreStepPoint();
   G4int preReplicaNumber = preStep->GetTouchableHandle()->GetReplicaNumber();
-  G4int voxelMaterial =  fMyPhantomParam->GetMaterial(preReplicaNumber);
+  G4int voxelMaterial = fMyPhantomParam->GetMaterial(preReplicaNumber);
 
   // Added protection to make sure Replica Number has been identified
 
-  Run* run
-    = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
+  Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
-  if (aStep->GetTotalEnergyDeposit()>0. && preReplicaNumber>0)
+  if (aStep->GetTotalEnergyDeposit() > 0. && preReplicaNumber > 0)
     if (voxelMaterial == 1 || voxelMaterial == 2 || voxelMaterial == 3)
-       run->AddVoxelEdeposit(preReplicaNumber, aStep->GetTotalEnergyDeposit());
+      run->AddVoxelEdeposit(preReplicaNumber, aStep->GetTotalEnergyDeposit());
 }

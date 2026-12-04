@@ -170,6 +170,7 @@ G4BinaryCascade::~G4BinaryCascade()
   ClearAndDestroy(&theTargetList);
   ClearAndDestroy(&theSecondaryList);
   ClearAndDestroy(&theCapturedList);
+  ClearAndDestroy(&theFinalState);
   delete thePropagator;
   delete theCollisionMgr;
   for (auto& ptr : theImR)
@@ -401,6 +402,15 @@ G4ReactionProductVector* G4BinaryCascade::Propagate(G4KineticTrackVector* second
 #endif
 
   the3DNucleus = aNucleus;
+  theInitialProjectileMomenta.clear();
+  theProjectileSpectatorMomenta.clear();
+  for (const auto* track : *secondaries)
+  {
+    if (track->GetState() == G4KineticTrack::outside && track->GetNucleon())
+    {
+      theInitialProjectileMomenta.emplace(track->GetNucleon(), track->GetNucleon()->GetMomentum());
+    }
+  }
   G4ReactionProductVector* products = new G4ReactionProductVector;
   theOuterRadius = the3DNucleus->GetOuterRadius();
   theCurrentTime = 0;
@@ -1115,6 +1125,26 @@ G4ReactionProductVector* G4BinaryCascade::DecayVoidNucleus()
 }  // End if(!fragment)
 
 //----------------------------------------------------------------------------
+const G4LorentzVector*
+G4BinaryCascade::GetProjectileSpectatorMomentum(const G4ReactionProduct* product) const
+{
+  auto found = theProjectileSpectatorMomenta.find(product);
+  return found == theProjectileSpectatorMomenta.end() ? nullptr : &found->second;
+}
+
+void G4BinaryCascade::RecordProjectileSpectator(const G4ReactionProduct* product,
+                                                const G4KineticTrack* track)
+{
+  if (!track->IsParticipant())
+  {
+    auto initial = theInitialProjectileMomenta.find(track->GetNucleon());
+    if (initial != theInitialProjectileMomenta.end())
+    {
+      theProjectileSpectatorMomenta.emplace(product, initial->second);
+    }
+  }
+}
+
 G4ReactionProductVector* G4BinaryCascade::ProductsAddFinalState(G4ReactionProductVector* products,
                                                                 G4KineticTrackVector& fs)
 //----------------------------------------------------------------------------
@@ -1131,6 +1161,7 @@ G4ReactionProductVector* G4BinaryCascade::ProductsAddFinalState(G4ReactionProduc
     aNew->SetMomentum(kt->Get4Momentum().vect());
     aNew->SetTotalEnergy(kt->Get4Momentum().e());
     aNew->SetNewlyAdded(kt->IsParticipant());
+    RecordProjectileSpectator(aNew, kt);
     aNew->SetCreatorModelID(theBIC_ID);
     aNew->SetParentResonanceDef(kt->GetParentResonanceDef());
     aNew->SetParentResonanceID(kt->GetParentResonanceID());
@@ -2909,7 +2940,8 @@ G4ReactionProductVector* G4BinaryCascade::FillVoidNucleusProducts(G4ReactionProd
     aNew->SetParentResonanceID((*iter)->GetParentResonanceID());
     Esecondaries += (*iter)->Get4Momentum().e();
     psecondaries += (*iter)->Get4Momentum();
-    aNew->SetNewlyAdded(true);
+    aNew->SetNewlyAdded((*iter)->IsParticipant());
+    RecordProjectileSpectator(aNew, *iter);
     // G4cout << " Particle Ekin " << aNew->GetKineticEnergy() << G4endl;
     products->push_back(aNew);
   }
@@ -2967,6 +2999,7 @@ G4ReactionProductVector* G4BinaryCascade::FillVoidNucleusProducts(G4ReactionProd
     Esecondaries += (*iter)->Get4Momentum().e();
     psecondaries += (*iter)->Get4Momentum();
     if ((*iter)->IsParticipant()) aNew->SetNewlyAdded(true);
+    RecordProjectileSpectator(aNew, *iter);
     products->push_back(aNew);
   }
 

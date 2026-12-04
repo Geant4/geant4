@@ -26,46 +26,44 @@
 //  Author: F. Poignant, floriane.poignant@gmail.com
 //
 
-
 #include "STCyclotronRunActionMessenger.hh"
+
 #include "STCyclotronRunAction.hh"
-#include "G4UIdirectory.hh"
-#include "G4UIcmdWithADouble.hh"
+
 #include "G4SystemOfUnits.hh"
+#include "G4UIcmdWithADouble.hh"
+#include "G4UIdirectory.hh"
 
 /////////////////////////////////////////////////////////////////////////////
 STCyclotronRunActionMessenger::STCyclotronRunActionMessenger(STCyclotronRunAction* run)
-  :fG4Run(run)
+  : fG4Run(run)
 {
-    // change the time of irradiation
-    fIrradiationTime = new G4UIdirectory("/setTimeOfIrradiation/");
-    fIrradiationTime -> SetGuidance("Change time of irradiation, in hour(s).");
+  // change the time of irradiation
+  fIrradiationTime = new G4UIdirectory("/setTimeOfIrradiation/");
+  fIrradiationTime->SetGuidance("Change time of irradiation, in hour(s).");
 
-    fChangeIrradiationTimeCmd = new G4UIcmdWithADouble("/setTimeOfIrradiation/time", this);
-    fChangeIrradiationTimeCmd -> SetGuidance("Change the value of the time of irradiation (in hours)"
-	                                   "\nDefault value is 6 hours");
-    fChangeIrradiationTimeCmd -> SetParameterName("TimeOfIrradiation", true);
-    fChangeIrradiationTimeCmd -> SetRange("TimeOfIrradiation > 0.");
-    fChangeIrradiationTimeCmd -> SetDefaultValue(6.);
-    
-   }
+  fChangeIrradiationTimeCmd = new G4UIcmdWithADouble("/setTimeOfIrradiation/time", this);
+  fChangeIrradiationTimeCmd->SetGuidance(
+    "Change the value of the time of irradiation (in hours)"
+    "\nDefault value is 6 hours");
+  fChangeIrradiationTimeCmd->SetParameterName("TimeOfIrradiation", true);
+  fChangeIrradiationTimeCmd->SetRange("TimeOfIrradiation > 0.");
+  fChangeIrradiationTimeCmd->SetDefaultValue(6.);
+}
 
 /////////////////////////////////////////////////////////////////////////////
 STCyclotronRunActionMessenger::~STCyclotronRunActionMessenger()
 {
-    delete fIrradiationTime; 
-    delete fChangeIrradiationTimeCmd; 
-    
+  delete fIrradiationTime;
+  delete fChangeIrradiationTimeCmd;
 }
 
 /////////////////////////////////////////////////////////////////////////////
-void STCyclotronRunActionMessenger::SetNewValue(G4UIcommand* command,G4String newValue)
+void STCyclotronRunActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  
-  if( command == fChangeIrradiationTimeCmd)
-    {
-      G4double updatedValue  = fChangeIrradiationTimeCmd -> GetNewDoubleValue(newValue);
-      fG4Run -> SetIrradiationTime(updatedValue);
-    }
-  
+  if (command == fChangeIrradiationTimeCmd)
+  {
+    G4double updatedValue = fChangeIrradiationTimeCmd->GetNewDoubleValue(newValue);
+    fG4Run->SetIrradiationTime(updatedValue);
+  }
 }

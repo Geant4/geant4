@@ -13,28 +13,45 @@ which is used in Geant4 testing and which output, `exampleXYZ.out`, can be also 
 in the distribution.
 
 You can find all details about building the examples in the <a href= "https://geant4-userdoc.web.cern.ch/UsersGuides/InstallationGuide/html/index.html"> Geant4 Installation Guide </a>, in the section <a href="https://geant4-userdoc.web.cern.ch/UsersGuides/InstallationGuide/html/buildtools.html">  How to Use the Geant4 Toolkit Libraries </a>.
-Here we recall only the basics. 
+Here we recall only the basics.
 
 ## Compile and link to generate an executable
 
+Create the build directory alongside the example source directory.
+Here, `path_to_examples` is the directory containing `exampleXYZ`, and
+`path_to_Geant4_installation` is the absolute path to the Geant4 installation prefix.
+
 ```
-% cd path_to_exampleXYZ     # go to directory which contains your example
+% cd path_to_examples      # parent directory of exampleXYZ
 % mkdir exampleXYZ_build
 % cd exampleXYZ_build
-% cmake -DGeant4_DIR=path_to_Geant4_installation/lib[64]/cmake/Geant4/ ../exampleXYZ
-% make -j N exampleXYZ      # "N" is the number of processes 
+% cmake -DCMAKE_PREFIX_PATH=path_to_Geant4_installation ../exampleXYZ
+% make -j N exampleXYZ      # "N" is the number of processes
 ```
 
-## Execute exampleXYZ in 'batch' mode from macro files
- 		
+## Set up the runtime environment
+
+Before running an example, source the `geant4.sh` script provided in the
+Geant4 installation's `bin` directory. In a Bash shell, use:
+
 ```
-% cd exampleXYZ_build
+% source path_to_Geant4_installation/bin/geant4.sh
+```
+
+This sets up the environment for locating the Geant4 libraries and physics
+datasets installed for that version of Geant4. Run this command once in each
+shell session in which you will run the application.
+
+## Execute exampleXYZ in 'batch' mode from macro files
+
+```
+% cd path_to_examples/exampleXYZ_build
 % ./exampleXYZ  xyz.mac
 ```
- 		
+
 ## Execute exampleXYZ in the 'interactive mode' with visualization
 ```
-% cd exampleXYZ_build
+% cd path_to_examples/exampleXYZ_build
 % ./exampleXYZ
 ....
 Idle> type your commands
@@ -42,14 +59,14 @@ Idle> type your commands
 Idle> exit
 ```
 
-See also the explicit instructions for building TestEm1 example at 
+See also the explicit instructions for building TestEm1 example at
 \ref README_HowToRunTestEm1 page.
 
 \page README_HowToRunTestEm1 How to build and run TestEm1 example
 
 Below we give the explicit instructions (described in general at \ref README_HowToRun page) for the example extended/electromagnetic/TestEm1.
 
-Let's suppose that the `TestEm1` directory is available in `$HOME` and Geant4 installation in `/usr/local` and we work within the `bash` shell on a `64-bit machine.
+Let's suppose that the `TestEm1` directory is available in `$HOME` and Geant4 installation in `/usr/local` and we work within the `bash` shell on a 64-bit machine.
 
 ## Compile and link TestEm1 to generate an executable
 
@@ -57,8 +74,17 @@ Let's suppose that the `TestEm1` directory is available in `$HOME` and Geant4 in
 % cd $HOME
 % mkdir TestEm1_build
 % cd TestEm1_build
-% cmake -DGeant4_DIR=/usr/local/lib64/Geant4-11.3.0/ ../TestEm1
+% cmake -DCMAKE_PREFIX_PATH=/usr/local ../TestEm1
 % make -j 2 TestEm1
+```
+
+## Set up the runtime environment for TestEm1
+
+For the assumed Geant4 installation in `/usr/local`, source its setup script
+before running TestEm1:
+
+```
+% source /usr/local/bin/geant4.sh
 ```
 
 ## Execute TestEm1 in 'batch' mode from macro files
@@ -68,12 +94,12 @@ Let's suppose that the `TestEm1` directory is available in `$HOME` and Geant4 in
 % ./TestEm1 brem.mac
 % ./TestEm1 TestEm1.in >& myTestEm1.out   # redirecting output in a file
 ```
- 		
+
 ## Execute TestEm1 in 'interactive mode' with visualization
 ```
 % cd $HOME/TestEm1_build
 % ./TestEm1
-PreInit> /run/initialize 
+PreInit> /run/initialize
 Idle>    /run/beamOn 1
 ...
 Idle>    exit

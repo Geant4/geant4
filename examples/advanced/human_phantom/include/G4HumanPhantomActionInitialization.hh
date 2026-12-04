@@ -25,16 +25,16 @@
 //
 // Author: S. Guatelli, University of Wollongong, Australia, susanna@uow.edu.au
 //
-#ifndef G4HumanPhantomActionInitialization_h
-#define G4HumanPhantomActionInitialization_h 1
+#ifndef G4HUMANPHANTOMACTIONINITIALIZATION_H
+#define G4HUMANPHANTOMACTIONINITIALIZATION_H
 
-#include "G4VUserActionInitialization.hh"
 #include "G4HumanPhantomAnalysisManager.hh"
+#include "G4VUserActionInitialization.hh"
 
 class G4HumanPhantomAnalysisManager;
 class G4GeneralParticleSource;
 
-class G4HumanPhantomActionInitialization: public G4VUserActionInitialization
+class G4HumanPhantomActionInitialization : public G4VUserActionInitialization
 {
   public:
     G4HumanPhantomActionInitialization();
@@ -45,5 +45,3 @@ class G4HumanPhantomActionInitialization: public G4VUserActionInitialization
 };
 
 #endif
-
-    

@@ -83,10 +83,12 @@ Molecule* PDBlib::Load(const std::string& filename, unsigned short int& isDNA,
   G4String sLine = "";
   ifstream infile;
   infile.open(filename.c_str());
-  if (!infile) {
+  if (!infile)
+  {
     G4cout << "PDBlib::load >> file " << filename << " not found !!!!" << G4endl;
   }
-  else {
+  else
+  {
     int nbAtom = 0;  // total number of atoms in a residue
     int numAtomInRes = 0;  // number of an atom in a residue
     int nbResidue = 0;  // total number of residues
@@ -145,10 +147,12 @@ Molecule* PDBlib::Load(const std::string& filename, unsigned short int& isDNA,
 
     int terMax = INT_MAX;
 
-    if (!infile.eof()) {
+    if (!infile.eof())
+    {
       getline(infile, sLine);
       std::size_t found = sLine.find("DNA");
-      if (found != G4String::npos) {
+      if (found != G4String::npos)
+      {
         terMax = 2;
         isDNA = 1;
       }
@@ -156,7 +160,8 @@ Molecule* PDBlib::Load(const std::string& filename, unsigned short int& isDNA,
         isDNA = 0;
       // If PDB file have not a header line
       found = sLine.find("HEADER");
-      if (found == G4String::npos) {
+      if (found == G4String::npos)
+      {
         infile.close();
         infile.open(filename.c_str());
 
@@ -164,26 +169,31 @@ Molecule* PDBlib::Load(const std::string& filename, unsigned short int& isDNA,
       }
     }
 
-    while (!infile.eof()) {
+    while (!infile.eof())
+    {
       getline(infile, sLine);
       // In the case of several models
-      if ((sLine.substr(0, 6)).compare("NUMMDL") == 0) {
+      if ((sLine.substr(0, 6)).compare("NUMMDL") == 0)
+      {
         istringstream((sLine.substr(10, 4))) >> numModel;
       }
-      if ((numModel > 0) && ((sLine.substr(0, 6)).compare("MODEL ") == 0)) {
+      if ((numModel > 0) && ((sLine.substr(0, 6)).compare("MODEL ") == 0))
+      {
         istringstream((sLine.substr(10, 4))) >> model;
         //////////////////////////////////////////
         if (model > 1) break;
         //////////////////////////////////////////
       }
       // For verification of residue sequence
-      if ((sLine.substr(0, 6)).compare("SEQRES") == 0) {
+      if ((sLine.substr(0, 6)).compare("SEQRES") == 0)
+      {
         // Create list of molecule here
         if (verbose > 1) G4cout << sLine << G4endl;
       }
 
       // Coordinate section
-      if ((numModel > 0) && ((sLine.substr(0, 6)).compare("ENDMDL") == 0)) {
+      if ((numModel > 0) && ((sLine.substr(0, 6)).compare("ENDMDL") == 0))
+      {
         ;
       }
       else if ((sLine.substr(0, 6)).compare("TER   ") == 0)  // 3 spaces
@@ -204,14 +214,16 @@ Molecule* PDBlib::Load(const std::string& filename, unsigned short int& isDNA,
         residueOld->fNbAtom = nbAtom;
 
         // Molecule creation:
-        if (moleculeOld == NULL) {
+        if (moleculeOld == NULL)
+        {
           nameMol = filename;  //+numModel
           moleculeOld = new Molecule(nameMol, nbMolecule);
           moleculeOld->SetFirst(residueFirst);
           moleculeOld->fNbResidue = nbResidue;
           moleculeFirst = moleculeOld;
         }
-        else {
+        else
+        {
           moleculeNext = new Molecule(nameMol, nbMolecule);
           moleculeOld->SetNext(moleculeNext);
           moleculeNext->SetFirst(residueFirst);
@@ -255,7 +267,8 @@ Molecule* PDBlib::Load(const std::string& filename, unsigned short int& isDNA,
 
         ///////////// End TER ///////////////////
       }
-      else if ((sLine.substr(0, 6)).compare("ATOM  ") == 0) {
+      else if ((sLine.substr(0, 6)).compare("ATOM  ") == 0)
+      {
         /************ Begin ATOM ******************/
         // serial
         istringstream((sLine.substr(6, 5))) >> serial;
@@ -270,25 +283,32 @@ Molecule* PDBlib::Load(const std::string& filename, unsigned short int& isDNA,
 
         // set Van der Waals radius expressed in Angstrom
         double vdwRadius = -1.;
-        if (element == "H") {
+        if (element == "H")
+        {
           vdwRadius = 1.2;
         }
-        else if (element == "C") {
+        else if (element == "C")
+        {
           vdwRadius = 1.7;
         }
-        else if (element == "N") {
+        else if (element == "N")
+        {
           vdwRadius = 1.55;
         }
-        else if (element == "O") {
+        else if (element == "O")
+        {
           vdwRadius = 1.52;
         }
-        else if (element == "P") {
+        else if (element == "P")
+        {
           vdwRadius = 1.8;
         }
-        else if (element == "S") {
+        else if (element == "S")
+        {
           vdwRadius = 1.8;
         }
-        else {
+        else
+        {
 #ifndef GEANT4
           G4cerr << "Element not recognized : " << element << G4endl;
           G4cerr << "Stop now" << G4endl;
@@ -327,12 +347,14 @@ Molecule* PDBlib::Load(const std::string& filename, unsigned short int& isDNA,
           if (maxZ < z) maxZ = z;
 
           // treatment for Atoms:
-          if (AtomicOld == NULL) {
+          if (AtomicOld == NULL)
+          {
             AtomicOld =
               new Atom(serial, atomName, "", 0, 0, x, y, z, vdwRadius, occupancy, 0, element);
             AtomicOld->SetNext(NULL);  // If only one Atom inside residue
           }
-          else {
+          else
+          {
             AtomicNext =
               new Atom(serial, atomName, "", 0, 0, x, y, z, vdwRadius, occupancy, 0, element);
             AtomicOld->SetNext(AtomicNext);
@@ -342,7 +364,8 @@ Molecule* PDBlib::Load(const std::string& filename, unsigned short int& isDNA,
         }  // END if (element!="H")
         /****************************Begin Residue************************/
         // treatment for residues:
-        if (residueOld == NULL) {
+        if (residueOld == NULL)
+        {
           if (verbose > 2) G4cout << "residueOld == NULL" << G4endl;
 
           AtomicOld->fNumInRes = 0;
@@ -353,12 +376,15 @@ Molecule* PDBlib::Load(const std::string& filename, unsigned short int& isDNA,
           lastResSeq = resSeq;
           nbResidue++;
         }
-        else {
-          if (lastResSeq == resSeq) {
+        else
+        {
+          if (lastResSeq == resSeq)
+          {
             numAtomInRes++;
             AtomicOld->fNumInRes = numAtomInRes;
           }
-          else {
+          else
+          {
             numAtomInRes = 0;
             AtomicOld->fNumInRes = numAtomInRes;
 
@@ -409,7 +435,8 @@ Barycenter* PDBlib::ComputeNucleotideBarycenters(Molecule* moleculeListTemp)
   int k = 0;
   int j_old = 0;
 
-  while (moleculeListTemp) {
+  while (moleculeListTemp)
+  {
     residueListTemp = moleculeListTemp->GetFirst();
 
     k++;
@@ -417,16 +444,19 @@ Barycenter* PDBlib::ComputeNucleotideBarycenters(Molecule* moleculeListTemp)
 
     // Check numerotation style (1->n per strand or 1->2n for two strand)
     int correctNumerotationNumber = 0;
-    if (k == 2 && residueListTemp->fResSeq > 1) {
+    if (k == 2 && residueListTemp->fResSeq > 1)
+    {
       correctNumerotationNumber = residueListTemp->fResSeq;
     }
 
-    while (residueListTemp) {
+    while (residueListTemp)
+    {
       AtomTemp = residueListTemp->GetFirst();
       j++;
 
       // Correction consequently to numerotation check
-      if (correctNumerotationNumber != 0) {
+      if (correctNumerotationNumber != 0)
+      {
         residueListTemp->fResSeq = residueListTemp->fResSeq - correctNumerotationNumber + 1;
       }
 
@@ -437,27 +467,33 @@ Barycenter* PDBlib::ComputeNucleotideBarycenters(Molecule* moleculeListTemp)
       double baryPhosX = 0., baryPhosY = 0., baryPhosZ = 0.;
       unsigned short int nbAtomInBase = 0;
 
-      for (int i = 0; i < residueListTemp->fNbAtom; i++) {
+      for (int i = 0; i < residueListTemp->fNbAtom; i++)
+      {
         // Compute barycenter of the nucletotide
         baryX += AtomTemp->fX;
         baryY += AtomTemp->fY;
         baryZ += AtomTemp->fZ;
         // Compute barycenters for Base Sugar Phosphat
-        if (residueListTemp->fResSeq == 1) {
-          if (i == 0) {
+        if (residueListTemp->fResSeq == 1)
+        {
+          if (i == 0)
+          {
             baryPhosX += AtomTemp->fX;
             baryPhosY += AtomTemp->fY;
             baryPhosZ += AtomTemp->fZ;
           }
-          else if (i < 8) {
+          else if (i < 8)
+          {
             barySugX += AtomTemp->fX;
             barySugY += AtomTemp->fY;
             barySugZ += AtomTemp->fZ;
           }
-          else {
+          else
+          {
             // hydrogen are placed at the end of the residue in a PDB file
             // We don't want them for this calculation
-            if (AtomTemp->fElement != "H") {
+            if (AtomTemp->fElement != "H")
+            {
               baryBaseX += AtomTemp->fX;
               baryBaseY += AtomTemp->fY;
               baryBaseZ += AtomTemp->fZ;
@@ -465,21 +501,26 @@ Barycenter* PDBlib::ComputeNucleotideBarycenters(Molecule* moleculeListTemp)
             }
           }
         }
-        else {
-          if (i < 4) {
+        else
+        {
+          if (i < 4)
+          {
             baryPhosX += AtomTemp->fX;
             baryPhosY += AtomTemp->fY;
             baryPhosZ += AtomTemp->fZ;
           }
-          else if (i < 11) {
+          else if (i < 11)
+          {
             barySugX += AtomTemp->fX;
             barySugY += AtomTemp->fY;
             barySugZ += AtomTemp->fZ;
           }
-          else {
+          else
+          {
             // hydrogen are placed at the end of the residue in a PDB file
             // We don't want them for this calculation
-            if (AtomTemp->fElement != "H") {  // break;
+            if (AtomTemp->fElement != "H")
+            {  // break;
               baryBaseX += AtomTemp->fX;
               baryBaseY += AtomTemp->fY;
               baryBaseZ += AtomTemp->fZ;
@@ -508,13 +549,15 @@ Barycenter* PDBlib::ComputeNucleotideBarycenters(Molecule* moleculeListTemp)
       baryBaseZ = baryBaseZ / (double)nbAtomInBase;
 
       // Barycenter creation:
-      if (BarycenterOld == NULL) {
+      if (BarycenterOld == NULL)
+      {
         BarycenterOld = new Barycenter(j + j_old, baryX, baryY, baryZ,  // j [1..n]
                                        baryBaseX, baryBaseY, baryBaseZ, barySugX, barySugY,
                                        barySugZ, baryPhosX, baryPhosY, baryPhosZ);
         BarycenterFirst = BarycenterOld;
       }
-      else {
+      else
+      {
         BarycenterNext =
           new Barycenter(j + j_old, baryX, baryY, baryZ, baryBaseX, baryBaseY, baryBaseZ, barySugX,
                          barySugY, barySugZ, baryPhosX, baryPhosY, baryPhosZ);
@@ -528,7 +571,8 @@ Barycenter* PDBlib::ComputeNucleotideBarycenters(Molecule* moleculeListTemp)
       AtomTemp = residueListTemp->GetFirst();
       double dT3Dp;
       double max = 0.;
-      for (int ii = 0; ii < residueListTemp->fNbAtom; ii++) {
+      for (int ii = 0; ii < residueListTemp->fNbAtom; ii++)
+      {
         dT3Dp = DistanceTwo3Dpoints(AtomTemp->fX, BarycenterOld->fCenterX, AtomTemp->fY,
                                     BarycenterOld->fCenterY, AtomTemp->fZ, BarycenterOld->fCenterZ);
         BarycenterOld->SetDistance(ii, dT3Dp);
@@ -547,7 +591,8 @@ Barycenter* PDBlib::ComputeNucleotideBarycenters(Molecule* moleculeListTemp)
     moleculeListTemp = moleculeListTemp->GetNext();
   }  // end of while sur moleculeListTemp
 
-  if (BarycenterNext != NULL) {
+  if (BarycenterNext != NULL)
+  {
     BarycenterNext->SetNext(NULL);
   }
 
@@ -576,23 +621,30 @@ void PDBlib::ComputeBoundingVolumeParams(Molecule* moleculeListTemp, double& dX,
   maxmaxY = -DBL_MAX;
   maxmaxZ = -DBL_MAX;
 
-  while (moleculeListTemp) {
-    if (minminX > moleculeListTemp->fMaxGlobX) {
+  while (moleculeListTemp)
+  {
+    if (minminX > moleculeListTemp->fMaxGlobX)
+    {
       minminX = moleculeListTemp->fMaxGlobX;
     }
-    if (minminY > moleculeListTemp->fMaxGlobY) {
+    if (minminY > moleculeListTemp->fMaxGlobY)
+    {
       minminY = moleculeListTemp->fMaxGlobY;
     }
-    if (minminZ > moleculeListTemp->fMaxGlobZ) {
+    if (minminZ > moleculeListTemp->fMaxGlobZ)
+    {
       minminZ = moleculeListTemp->fMaxGlobZ;
     }
-    if (maxmaxX < moleculeListTemp->fMinGlobX) {
+    if (maxmaxX < moleculeListTemp->fMinGlobX)
+    {
       maxmaxX = moleculeListTemp->fMinGlobX;
     }
-    if (maxmaxY < moleculeListTemp->fMinGlobY) {
+    if (maxmaxY < moleculeListTemp->fMinGlobY)
+    {
       maxmaxY = moleculeListTemp->fMinGlobY;
     }
-    if (maxmaxZ < moleculeListTemp->fMinGlobZ) {
+    if (maxmaxZ < moleculeListTemp->fMinGlobZ)
+    {
       maxmaxZ = moleculeListTemp->fMinGlobZ;
     }
 
@@ -621,12 +673,14 @@ void PDBlib::ComputeNbNucleotidsPerStrand(Molecule* moleculeListTemp)
 
   int j_old = 0;
 
-  while (moleculeListTemp) {
+  while (moleculeListTemp)
+  {
     residueListTemp = moleculeListTemp->GetFirst();
 
     int j = 0;
 
-    while (residueListTemp) {
+    while (residueListTemp)
+    {
       j++;
       residueListTemp = residueListTemp->GetNext();
     }  // end of while sur residueListTemp
@@ -674,7 +728,8 @@ unsigned short int PDBlib::ComputeMatchEdepDNA(Barycenter* BarycenterList,
   BarycenterList = BLsavedPointer;
 
   smallestDist = 33.0;  // Sufficiently large value
-  while (moleculeListTemp) {
+  while (moleculeListTemp)
+  {
     k++;
     residueListTemp = moleculeListTemp->GetFirst();
 
@@ -682,34 +737,41 @@ unsigned short int PDBlib::ComputeMatchEdepDNA(Barycenter* BarycenterList,
 
     int j_save = INT_MAX;  // Saved res. number if match found
 
-    while (residueListTemp) {
+    while (residueListTemp)
+    {
       j++;
 
       if (j - j_save > 2) break;
 
       distEdepDNA = DistanceTwo3Dpoints(x, BarycenterList->fCenterX, y, BarycenterList->fCenterY, z,
                                         BarycenterList->fCenterZ);
-      if (distEdepDNA < BarycenterList->GetRadius()) {
+      if (distEdepDNA < BarycenterList->GetRadius())
+      {
         // Find the closest atom
         // Compute distance between energy deposited and atoms for a residue
         // if distance <1.8 then match OK but search inside 2 next residues
         AtomTemp = residueListTemp->GetFirst();
-        for (int iii = 0; iii < residueListTemp->fNbAtom; iii++) {
+        for (int iii = 0; iii < residueListTemp->fNbAtom; iii++)
+        {
           distEdepAtom =
             DistanceTwo3Dpoints(x, AtomTemp->GetX(), y, AtomTemp->GetY(), z, AtomTemp->GetZ());
 
-          if ((distEdepAtom < AtomTemp->GetVanDerWaalsRadius()) && (smallestDist > distEdepAtom)) {
+          if ((distEdepAtom < AtomTemp->GetVanDerWaalsRadius()) && (smallestDist > distEdepAtom))
+          {
             strandNum = k;
 
-            if (k == 2) {
+            if (k == 2)
+            {
               residueNum = fNbNucleotidsPerStrand + 1 - residueListTemp->fResSeq;
             }
-            else {
+            else
+            {
               residueNum = residueListTemp->fResSeq;
             }
 
             baseName = (residueListTemp->fResName)[2];
-            if (residueListTemp->fResSeq == 1) {
+            if (residueListTemp->fResSeq == 1)
+            {
               if (iii == 0)
                 BSP = 0;  //"Phosphate"
               else if (iii < 8)
@@ -717,7 +779,8 @@ unsigned short int PDBlib::ComputeMatchEdepDNA(Barycenter* BarycenterList,
               else
                 BSP = 2;  //"Base"
             }
-            else {
+            else
+            {
               if (iii < 4)
                 BSP = 0;  //"Phosphate"
               else if (iii < 11)

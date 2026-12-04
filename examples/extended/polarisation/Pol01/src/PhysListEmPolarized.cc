@@ -54,22 +54,26 @@ void PhysListEmPolarized::ConstructProcess()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "gamma") {
+    if (particleName == "gamma")
+    {
       pmanager->AddDiscreteProcess(new G4PolarizedPhotoElectric);
       pmanager->AddDiscreteProcess(new G4PolarizedCompton);
       pmanager->AddDiscreteProcess(new G4PolarizedGammaConversion);
     }
-    else if (particleName == "e-") {
+    else if (particleName == "e-")
+    {
       pmanager->AddProcess(new G4eMultipleScattering, -1, 1, 1);
       pmanager->AddProcess(new G4PolarizedIonisation, -1, 2, 2);
       pmanager->AddProcess(new G4PolarizedBremsstrahlung, -1, -3, 3);
     }
-    else if (particleName == "e+") {
+    else if (particleName == "e+")
+    {
       pmanager->AddProcess(new G4eMultipleScattering, -1, 1, 1);
       pmanager->AddProcess(new G4PolarizedIonisation, -1, 2, 2);
       pmanager->AddProcess(new G4PolarizedBremsstrahlung, -1, -3, 3);

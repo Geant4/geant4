@@ -32,8 +32,8 @@
 //
 // ----------------------------------------------------------------------------
 
-#ifndef G03RunAction_h
-#define G03RunAction_h 1
+#ifndef G03RUNACTION_H
+#define G03RUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"

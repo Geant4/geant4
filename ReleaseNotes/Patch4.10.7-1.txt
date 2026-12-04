@@ -207,7 +207,7 @@ List of fixes included in this public patch since the public release 10.7:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.7.
   o  Technical notes distributed for release 10.7 are also applicable and

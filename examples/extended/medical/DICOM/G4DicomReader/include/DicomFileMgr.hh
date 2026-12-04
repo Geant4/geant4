@@ -26,8 +26,8 @@
 /// \file DicomFileMgr.hh
 /// \brief Definition of the DicomFileMgr class
 
-#ifndef DicomFileMgr__HH
-#define DicomFileMgr__HH
+#ifndef DICOMFILEMGR__HH
+#define DICOMFILEMGR__HH
 #include "dcmtk/dcmdata/dcfilefo.h"
 
 #include "globals.hh"

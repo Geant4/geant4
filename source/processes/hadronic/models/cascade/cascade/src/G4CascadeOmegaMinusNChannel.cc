@@ -56,7 +56,7 @@ static const G4int omn4bfs[55][4] = {
   {xim, s0, pi0, pi0},  {xim, s0, pip, pim},  {xi0, s0, pi0, pim},  {xi0, s0, k0, kmi},
   {xim, s0, kpl, kmi},  {xim, s0, k0, k0b},   {xim, sp, pim, pi0},  {xim, sm, pip, pi0},
   {xi0, sp, pim, pim},  {xim, sp, k0, kmi},   {xi0, sm, kpl, kmi},  {xi0, sm, k0, k0b},
-  {xi0, sm, pip, pim},  {xi0, sm, pi0, pi0},  {xi0, sm, k0, k0b},   {xim, xi0, kpl, pim},
+  {xi0, sm, pip, pim},  {xi0, sm, pi0, pi0},  {xim, sm, kpl, k0b},  {xim, xi0, kpl, pim},
   {xim, xi0, k0, pi0},  {sm, pro, k0b, kmi},  {s0, pro, kmi, kmi},  {sm, neu, k0b, k0b},
   {sp, neu, kmi, kmi},  {s0, neu, k0b, kmi},  {sm, lam, k0b, pi0},  {sm, s0, k0b, pi0},
   {sm, sp, kmi, pi0},   {sm, sp, k0b, pim},   {s0, lam, kmi, pi0},  {s0, lam, k0b, pim},

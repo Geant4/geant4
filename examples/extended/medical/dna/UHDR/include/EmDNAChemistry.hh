@@ -26,8 +26,8 @@
 /// \file EmDNAChemistry.hh
 /// \brief Definition of the EmDNAChemistry class
 
-#ifndef G4EmDNAChemistry_optionx_hh
-#define G4EmDNAChemistry_optionx_hh 1
+#ifndef G4EMDNACHEMISTRY_OPTIONX_HH
+#define G4EMDNACHEMISTRY_OPTIONX_HH
 
 #include "G4DNABoundingBox.hh"
 #include "G4VPhysicsConstructor.hh"
@@ -36,22 +36,22 @@
 
 class G4DNAMolecularReactionTable;
 class G4GenericMessenger;
-class EmDNAChemistry : public G4VUserChemistryList,
-                       public G4VPhysicsConstructor {
-public:
-  EmDNAChemistry();
-  ~EmDNAChemistry() override;
+class EmDNAChemistry : public G4VUserChemistryList, public G4VPhysicsConstructor
+{
+  public:
+    EmDNAChemistry();
+    ~EmDNAChemistry() override;
 
-  void ConstructParticle() override { ConstructMolecule(); }
-  void ConstructMolecule() final;
-  void ConstructProcess() final;
+    void ConstructParticle() override { ConstructMolecule(); }
+    void ConstructMolecule() final;
+    void ConstructProcess() final;
 
-  void ConstructDissociationChannels() final;
-  void ConstructReactionTable(G4DNAMolecularReactionTable *reactionTable) final;
-  void ConstructTimeStepModel(G4DNAMolecularReactionTable *reactionTable) final;
+    void ConstructDissociationChannels() final;
+    void ConstructReactionTable(G4DNAMolecularReactionTable* reactionTable) final;
+    void ConstructTimeStepModel(G4DNAMolecularReactionTable* reactionTable) final;
 
-private:
-  std::unique_ptr<G4GenericMessenger> fMessenger;
+  private:
+    std::unique_ptr<G4GenericMessenger> fMessenger;
     //----------------------------------------------
 };
 

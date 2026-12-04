@@ -47,9 +47,9 @@
 
 class ActionInitialization : public G4VUserActionInitialization
 {
- public:
-  ActionInitialization();
-  virtual ~ActionInitialization() = default;
-  void BuildForMaster() const final;
-  void Build() const final;
+  public:
+    ActionInitialization();
+    virtual ~ActionInitialization() = default;
+    void BuildForMaster() const final;
+    void Build() const final;
 };

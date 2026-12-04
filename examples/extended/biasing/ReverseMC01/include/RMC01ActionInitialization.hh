@@ -43,21 +43,21 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef RMC01ActionInitialization_h
-#define RMC01ActionInitialization_h 1
+#ifndef RMC01ACTIONINITIALIZATION_H
+#define RMC01ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class RMC01ActionInitialization : public G4VUserActionInitialization {
+class RMC01ActionInitialization : public G4VUserActionInitialization
+{
+  public:
+    RMC01ActionInitialization();
+    virtual ~RMC01ActionInitialization();
 
-public:
-   RMC01ActionInitialization();
-   virtual ~RMC01ActionInitialization();
-
-   virtual void BuildForMaster() const;
-   virtual void Build() const;
+    virtual void BuildForMaster() const;
+    virtual void Build() const;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

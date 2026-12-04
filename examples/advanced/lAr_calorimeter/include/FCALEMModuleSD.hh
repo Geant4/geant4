@@ -24,54 +24,50 @@
 // ********************************************************************
 //
 //
-// 
+//
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef FCALEMModuleSD_h
-#define FCALEMModuleSD_h 1
+#ifndef FCALEMMODULESD_H
+#define FCALEMMODULESD_H
 
+#include "FCALCalorHit.hh"
+
+#include "G4Event.hh"
 #include "G4VSensitiveDetector.hh"
 #include "globals.hh"
-#include "G4Event.hh"
-#include "FCALCalorHit.hh"
 
 class FCALTestbeamSetup;
 class FCALEMModule;
 class G4HCofThisEvent;
 class G4Step;
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 class FCALEMModuleSD : public G4VSensitiveDetector
 {
   public:
-  
-  //      FCALEMModuleSD(G4String, FCALTestbeamSetup* );
-      FCALEMModuleSD(G4String); 
-     ~FCALEMModuleSD();
+    //      FCALEMModuleSD(G4String, FCALTestbeamSetup* );
+    FCALEMModuleSD(G4String);
+    ~FCALEMModuleSD();
 
-      void Initialize(G4HCofThisEvent*);
-      G4bool ProcessHits(G4Step*,G4TouchableHistory*);
-      void EndOfEvent(G4HCofThisEvent*);
-      void clear();
-      void DrawAll();
-      void PrintAll();
+    void Initialize(G4HCofThisEvent*);
+    G4bool ProcessHits(G4Step*, G4TouchableHistory*);
+    void EndOfEvent(G4HCofThisEvent*);
+    void clear();
+    void DrawAll();
+    void PrintAll();
 
   private:
-  
-  //  FCALCalorHitsCollection*  CalCollection;      
-  //      FCALTestbeamSetup* Detector;
-  //   G4int*                   HitID;
-  FCALEMModule* EmModule;
-  G4int Init_state;
+    //  FCALCalorHitsCollection*  CalCollection;
+    //      FCALTestbeamSetup* Detector;
+    //   G4int*                   HitID;
+    FCALEMModule* EmModule;
+    G4int Init_state;
+
   public:
-
-  G4double EvisF1Tile[1131];
-
+    G4double EvisF1Tile[1131];
 };
 
 #endif
-

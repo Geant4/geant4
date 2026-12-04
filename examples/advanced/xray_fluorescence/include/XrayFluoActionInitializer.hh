@@ -27,32 +27,29 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef XrayFluoActionInitializer_h
-#define XrayFluoActionInitializer_h 1
+#ifndef XRAYFLUOACTIONINITIALIZER_H
+#define XRAYFLUOACTIONINITIALIZER_H
 
-#include "G4VUserActionInitialization.hh"
 #include "G4VSteppingVerbose.hh"
+#include "G4VUserActionInitialization.hh"
 #include "globals.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class XrayFluoActionInitializer : public G4VUserActionInitialization
 {
-public:
+  public:
+    XrayFluoActionInitializer(G4int geometryFlag);
+    ~XrayFluoActionInitializer() { ; };
 
-  XrayFluoActionInitializer(G4int geometryFlag);
-  ~XrayFluoActionInitializer(){;};
-  
-  void Build() const;
-  void BuildForMaster() const;
-  G4VSteppingVerbose* InitializeSteppingVerbose() const;
+    void Build() const;
+    void BuildForMaster() const;
+    G4VSteppingVerbose* InitializeSteppingVerbose() const;
 
-private:
-  G4int fGeometryFlag;
-
+  private:
+    G4int fGeometryFlag;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

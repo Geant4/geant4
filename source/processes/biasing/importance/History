@@ -6,6 +6,17 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-13 Gabriele Cosmo (proc-biasimp-V11-04-01)
+- Fixed memory leak in G4ImportanceProcess by deleting the ghost step in
+  the destructor. Release ghost-step and process touchable handles in
+  EndTracking() on the tracking thread, avoiding use of thread-local
+  allocators from the master during process deletion.
+- Fixed G4ImportanceConfigurator to retain each thread's importance process
+  and remove it from its process manager and process table before deletion.
+  Made track-terminator lookup thread-specific and prevented duplicate
+  configuration within a thread. Removed unnecessary G4MULTITHREADED guards
+  around mutex declaration and locking.
+
 ## 2026-06-03 Gabriele Cosmo, Dmitri Konstantinov (proc-biasimp-V11-04-00)
 - Fixed setting of parallel world navigator in G4ImportanceProcess to avoid
   reported cases of stale pointers when geometry gets rebuilt/reinitialised.
@@ -95,5 +106,3 @@ November 22nd, 2013  A.Howard
 
 October 10th, 2013  A.Howard
 - Subdirectory and history file created.
-
-

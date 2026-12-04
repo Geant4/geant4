@@ -207,6 +207,14 @@ class G4VParticleChange
     // Update the G4Step specific attributes
     // (i.e. SteppingControl, LocalEnergyDeposit, and TrueStepLength)
 
+    /**
+     * Set the true step length and adjust the time to match.
+     * Call after transportation has calculated the time. Scale its time
+     * increments by the ratio of the true to the current step length.
+     * If the current step length is zero, leave the times unchanged.
+     */
+    void UpdateStepLengthAndTime(G4Step* step);
+
     inline void InitializeLocalEnergyDeposit();
     inline void InitializeSteppingControl();
     inline void InitializeParentWeight(const G4Track&);

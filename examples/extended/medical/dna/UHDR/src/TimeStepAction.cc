@@ -48,7 +48,8 @@ TimeStepAction::TimeStepAction(const G4VChemistryWorld* pChemWorld, PulseAction*
 {
   fpEventScheduler = std::make_unique<G4DNAEventScheduler>();
   fScheduler = G4Scheduler::Instance();
-  if (dynamic_cast<InterPulseAction*>(fpPulse) != nullptr) {
+  if (dynamic_cast<InterPulseAction*>(fpPulse) != nullptr)
+  {
     fPulsePeriod = dynamic_cast<InterPulseAction*>(fpPulse)->GetPulsePeriod();
     fNumberOfPulse = dynamic_cast<InterPulseAction*>(fpPulse)->GetNumberOfPulse();
   }
@@ -65,15 +66,18 @@ void TimeStepAction::UserPreTimeStepAction()
 void TimeStepAction::UserPostTimeStepAction()
 {
   G4double T1 = 5 * CLHEP::ns;
-  if (fpPulse != nullptr && fpPulse->IsActivedPulse()) {
+  if (fpPulse != nullptr && fpPulse->IsActivedPulse())
+  {
     T1 = fpPulse->GetPulseLarger() + 5 * CLHEP::ns;
-    if (fNumberOfPulse != 0) {
+    if (fNumberOfPulse != 0)
+    {
       fPulseID = (floor)(fScheduler->GetGlobalTime() / fPulsePeriod);
       T1 = fPulseID * fPulsePeriod + fpPulse->GetPulseLarger() + 5 * CLHEP::ns;
     }
   }
   // T1: time to start mesoscopic model
-  if (fScheduler->GetGlobalTime() >= T1) {
+  if (fScheduler->GetGlobalTime() >= T1)
+  {
     CompartmentBased();
   }
 }
@@ -114,25 +118,32 @@ void TimeStepAction::SetInitialPixel()
 {
   auto pBoundingBox = fpChemWorld->GetChemistryBoundary();
   G4double Box = pBoundingBox->halfSideLengthInX();
-  if (Box == 4 * 1.6 * um) {
+  if (Box == 4 * 1.6 * um)
+  {
     fPixel = 4 * 512;  // for CONV
   }
-  else if (Box == 2 * 1.6 * um) {
+  else if (Box == 2 * 1.6 * um)
+  {
     fPixel = 2 * 512;  // for CONV
   }
-  else if (Box == 1.6 * um) {
+  else if (Box == 1.6 * um)
+  {
     fPixel = 512;  // for CONV
   }
-  else if (Box == 0.8 * um) {
+  else if (Box == 0.8 * um)
+  {
     fPixel = 256;  // for FLASH
   }
-  else if (Box == 0.4 * um) {
+  else if (Box == 0.4 * um)
+  {
     fPixel = 256 / 2;  // for FLASH
   }
-  else if (Box == 0.2 * um) {
+  else if (Box == 0.2 * um)
+  {
     fPixel = 256 / 4;  // for FLASH
   }
-  else {
+  else
+  {
     G4cout << "Box  : " << *pBoundingBox << "  Pixel : " << fPixel << G4endl;
     G4Exception("This chem volume is not optimized and the result may be incorrect.",
                 "TimeStepAction::TimeStepAction", FatalException, "");
@@ -144,7 +155,8 @@ void TimeStepAction::SetInitialPixel()
 void TimeStepAction::StartProcessing()
 {
   auto currentEvent = G4EventManager::GetEventManager();
-  if (currentEvent->GetConstCurrentEvent()->IsAborted()) {
+  if (currentEvent->GetConstCurrentEvent()->IsAborted())
+  {
     G4cout << "This event is fully aborted" << G4endl;
     fScheduler->Stop();
   }

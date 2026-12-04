@@ -1,5 +1,5 @@
-# Decays of U238[44.916] in VR mode   
-#                                                                         
+# Decays of U238[44.916] in VR mode
+#
 /control/verbose 2
 /run/verbose 1
 #
@@ -20,7 +20,7 @@
 /process/had/rdm/noVolumes
 /process/had/rdm/selectVolume Target
 
-# Place the isotopes in the middle of the target, at rest. 
+# Place the isotopes in the middle of the target, at rest.
 /gun/particle ion
 
 # Excitation energy of ion must be specified to within 1 eV
@@ -31,14 +31,14 @@
 /process/had/rdm/decayBiasProfile measures.data
 #/process/had/rdm/nucleusLimits 238 238 90 92
 
-# In biased mode the shortest allowed isomer lifetime is 
+# In biased mode the shortest allowed isomer lifetime is
 # set to 1 usec regardless of this setting
 /process/had/rdm/hlThreshold 1e-6 s
 /process/had/rdm/analogueMC 0
 #
 /analysis/setFileName u238b
 
-# Set histogram binning 
+# Set histogram binning
 /analysis/h1/set 6 100 0. 10.0 MeV
 /analysis/h1/set 7 100 0. 1.0 MeV
 /analysis/h1/set 8 100 0. 0.1 MeV

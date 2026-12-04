@@ -26,8 +26,8 @@
 /// \file TargetSD.hh
 /// \brief Definition of the TargetSD class
 
-#ifndef TargetSD_h
-#define TargetSD_h 1
+#ifndef TARGETSD_H
+#define TARGETSD_H
 
 // -------------------------------------------------------------
 //

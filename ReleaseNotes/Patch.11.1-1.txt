@@ -12,7 +12,7 @@ List of fixes included in this public patch since the public release 11.1.0:
       o Fixed configuration/use of TGS visualisation driver in geant4-config
         Addresses problem report #2525.
       o Use PROJECT_ or Geant4_ scoped _SOURCE/BINARY_DIR variables in place of
-        CMAKE_  scope version to ease use of Geant4 as a CMake subproject. 
+        CMAKE_  scope version to ease use of Geant4 as a CMake subproject.
         Based on GitHub PR#52 (https://github.com/Geant4/geant4/pull/52).
       o Removed no longer required G4VecGeomShim module.
         VecGeom supports/supplies full imported targets since 1.1.18
@@ -125,7 +125,7 @@ List of fixes included in this public patch since the public release 11.1.0:
     + extended/exoticphysics
     + extended/geometry/vecGeomNavigation
       o Use PROJECT_ or Geant4_ scoped _SOURCE/BINARY_DIR variables in place of
-        CMAKE_  scope version to ease use of Geant4 as a CMake subproject. 
+        CMAKE_  scope version to ease use of Geant4 as a CMake subproject.
         Based on GitHub PR#52 (https://github.com/Geant4/geant4/pull/52).
     + extended/hadronic/Hadr10
       o In DetectorMessenger, define "/mydet/update" command also for PreInit
@@ -135,20 +135,20 @@ List of fixes included in this public patch since the public release 11.1.0:
       o In SteppingAction, protecting the argument of acos to be within range.
     + extended/medical
       o Use PROJECT_ or Geant4_ scoped _SOURCE/BINARY_DIR variables in place of
-        CMAKE_  scope version to ease use of Geant4 as a CMake subproject. 
+        CMAKE_  scope version to ease use of Geant4 as a CMake subproject.
         Based on GitHub PR#52 (https://github.com/Geant4/geant4/pull/52).
     + extended/medical/dna/moleculardna
       o Fixed materials definition and corrected mistake in PhysicsList.
       o Updated input macros.
     + extended/parallel/MPI
       o Use PROJECT_ or Geant4_ scoped _SOURCE/BINARY_DIR variables in place of
-        CMAKE_  scope version to ease use of Geant4 as a CMake subproject. 
+        CMAKE_  scope version to ease use of Geant4 as a CMake subproject.
         Based on GitHub PR#52 (https://github.com/Geant4/geant4/pull/52).
 
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 11.1 series.
   o  Technical notes distributed for release 11.1 are also applicable and

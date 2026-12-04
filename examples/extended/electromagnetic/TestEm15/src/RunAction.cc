@@ -75,7 +75,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
   // histograms
   //
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->OpenFile();
   }
 }
@@ -116,13 +117,15 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
 
   // frequency of processes
   G4cout << "\n Process calls frequency --->";
-  for (size_t i = 0; i < fProcCounter->size(); i++) {
+  for (size_t i = 0; i < fProcCounter->size(); i++)
+  {
     G4String procName = (*fProcCounter)[i]->GetName();
     G4int count = (*fProcCounter)[i]->GetCounter();
     G4cout << "\t" << procName << " = " << count;
   }
 
-  if (fTotalCount > 0) {
+  if (fTotalCount > 0)
+  {
     // compute path length and related quantities
     //
     G4double MeanTPL = fTruePL / fTotalCount;
@@ -193,7 +196,8 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   G4cout.precision(prec);
 
   // delete and remove all contents in fProcCounter
-  while (fProcCounter->size() > 0) {
+  while (fProcCounter->size() > 0)
+  {
     OneProcessCount* aProcCount = fProcCounter->back();
     fProcCounter->pop_back();
     delete aProcCount;
@@ -202,7 +206,8 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
 
   // save histograms
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->Write();
     analysisManager->CloseFile();
   }

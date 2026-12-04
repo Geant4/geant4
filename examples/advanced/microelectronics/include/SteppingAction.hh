@@ -28,8 +28,8 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef SteppingAction_h
-#define SteppingAction_h 1
+#ifndef STEPPINGACTION_H
+#define STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 
@@ -41,12 +41,10 @@ class PrimaryGeneratorAction;
 
 class SteppingAction : public G4UserSteppingAction
 {
-public:
+  public:
+    SteppingAction();
+    ~SteppingAction();
 
-  SteppingAction();
-  ~SteppingAction();
-  
-  void UserSteppingAction(const G4Step*);
-      
+    void UserSteppingAction(const G4Step*);
 };
 #endif

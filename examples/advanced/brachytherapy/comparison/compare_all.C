@@ -34,13 +34,13 @@ while(1)
  // std::cout << "x " << x << std::endl;
   x2[nlines2]=x;
   y2[nlines2]=y;
-  
+
   for (int i=0; i<n_points_granero; i++)
    {
    if (x1[i]==x2[nlines2])
-   { 
+   {
    ratio_liv[i]= y2[nlines2]/y1[i];
-  // std::cout << "granero: " <<  x1[i] << "," << y1[i] 
+  // std::cout << "granero: " <<  x1[i] << "," << y1[i]
    //          << ", livermore: "<< x2[nlines2] << "," << y2[nlines2]
    //          << " ratio:" << ratio_liv[i] << std::endl;
   }
@@ -67,9 +67,9 @@ while(1)
   for (int i=0; i<n_points_granero; i++)
    {
    if (x1[i]==x3[nlines3])
-   { 
+   {
    ratio_pen[i]= y3[nlines3]/y1[i];
- //  std::cout << "granero: " <<  x1[i] << "," << y1[i] 
+ //  std::cout << "granero: " <<  x1[i] << "," << y1[i]
   //           << ", penelope: "<< x3[nlines3] << "," << y3[nlines3]
    //          << " ratio:" << ratio_pen[i] << std::endl;
   }
@@ -95,9 +95,9 @@ while(1)
   for (int i=0; i<n_points_granero; i++)
    {
    if (x1[i]==x4[nlines4])
-   { 
+   {
    ratio_opt0[i]= y4[nlines4]/y1[i];
-  // std::cout << "granero: " <<  x1[i] << "," << y1[i] 
+  // std::cout << "granero: " <<  x1[i] << "," << y1[i]
    //          << ", opt0: "<< x4[nlines4] << "," << y4[nlines4]
     //         << " ratio:" << ratio_opt0[i] << std::endl;
   }
@@ -124,9 +124,9 @@ while(1)
  for (int i=0; i<n_points_granero; i++)
    {
    if (x1[i]==x5[nlines5])
-   { 
+   {
    ratio_opt3[i]= y5[nlines5]/y1[i];
- /*  std::cout << "granero: " <<  x1[i] << "," << y1[i] 
+ /*  std::cout << "granero: " <<  x1[i] << "," << y1[i]
              << ", opt3: "<< x5[nlines5] << "," << y5[nlines5]
             << " ratio:" << ratio_opt3[i] << std::endl;*/
   }
@@ -152,9 +152,9 @@ while(1)
   for (int i=0; i<n_points_granero; i++)
    {
    if (x1[i]==x6[nlines6])
-   { 
+   {
    ratio_opt4[i]= y6[nlines6]/y1[i];
-/*   std::cout << "granero: " <<  x1[i] << "," << y1[i] 
+/*   std::cout << "granero: " <<  x1[i] << "," << y1[i]
               << ", opt4: "<< x6[nlines6] << "," << y6[nlines6]
             << " ratio:" << ratio_opt4[i] << std::endl;*/
   }
@@ -176,29 +176,29 @@ std::cout<< "Livermore" << std::endl;
 for (Int_t j=0; j < nlines1; j++)
 {
  if ((ratio_liv[j] > 1.03) || (ratio_liv[j] < 0.97)) std::cout<< "Difference above 3% :"<< x1[j] << ", " << ratio_liv[j] << std::endl;
-} 
+}
 std::cout<< "penelope" << std::endl;
 for (Int_t j=0; j < nlines1; j++)
  {
   if ((ratio_pen[j] > 1.03) || (ratio_pen[j] < 0.97)) std::cout<< "Difference above 3% :" << x1[j] << ", " << ratio_pen[j] << std::endl;
-} 
+}
 
 std::cout<< "opt0" << std::endl;
 for (Int_t j=0; j < nlines1; j++)
  {
  if ((ratio_opt0[j] > 1.03) || (ratio_opt0[j] < 0.97)) std::cout<< "Difference above 3% :" << x1[j] << ", " << ratio_opt0[j] << std::endl;
-} 
+}
 
 std::cout<< "opt3" << std::endl;
 for (Int_t j=0; j < nlines1; j++)
  {
  if ((ratio_opt3[j] > 1.03) || (ratio_opt3[j] < 0.97)) std::cout<< "Difference above 3% :" << x1[j] << ", " << ratio_opt3[j] << std::endl;
-} 
+}
 std::cout<< "opt4" << std::endl;
 for (Int_t j=0; j < nlines1; j++)
  {
  if ((ratio_opt4[j] > 1.03) || (ratio_opt4[j] < 0.97)) std::cout<< "Difference above 3% :" << x1[j] << ", " << ratio_opt4[j] << std::endl;
-} 
+}
 
 TGraph *gr1_ratio = new TGraph (nlines1, x1, ratio_liv);
 TGraph *gr2_ratio = new TGraph (nlines1, x1, ratio_pen);

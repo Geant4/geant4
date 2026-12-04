@@ -89,7 +89,8 @@ void PrimaryGeneratorAction2::InitFunction()
   fX.resize(fNPoints);
   fY.resize(fNPoints);
   fYmax = 0.;
-  for (G4int j = 0; j < fNPoints; j++) {
+  for (G4int j = 0; j < fNPoints; j++)
+  {
     fX[j] = xx[j];
     fY[j] = yy[j];
     if (fYmax < fY[j]) fYmax = fY[j];
@@ -98,7 +99,8 @@ void PrimaryGeneratorAction2::InitFunction()
   // compute slopes
   //
   fSlp.resize(fNPoints);
-  for (G4int j = 0; j < fNPoints - 1; j++) {
+  for (G4int j = 0; j < fNPoints - 1; j++)
+  {
     fSlp[j] = (fY[j + 1] - fY[j]) / (fX[j + 1] - fX[j]);
   };
 
@@ -106,7 +108,8 @@ void PrimaryGeneratorAction2::InitFunction()
   //
   fYC.resize(fNPoints);
   fYC[0] = 0.;
-  for (G4int j = 1; j < fNPoints; j++) {
+  for (G4int j = 1; j < fNPoints; j++)
+  {
     fYC[j] = fYC[j - 1] + 0.5 * (fY[j] + fY[j - 1]) * (fX[j] - fX[j - 1]);
   };
 }
@@ -121,7 +124,8 @@ G4double PrimaryGeneratorAction2::RejectAccept()
   //
   G4double Xrndm = 0., Yrndm = 0., Yinter = -1.;
 
-  while (Yrndm > Yinter) {
+  while (Yrndm > Yinter)
+  {
     // choose a point randomly
     Xrndm = fX[0] + G4UniformRand() * (fX[fNPoints - 1] - fX[0]);
     Yrndm = G4UniformRand() * fYmax;
@@ -153,14 +157,16 @@ G4double PrimaryGeneratorAction2::InverseCumul()
   // y_rndm --> x_rndm :  fYC(x) is second order polynomial
   G4double Xrndm = fX[j];
   G4double a = fSlp[j];
-  if (a != 0.) {
+  if (a != 0.)
+  {
     G4double b = fY[j] / a, c = 2 * (Yrndm - fYC[j]) / a;
     G4double delta = b * b + c;
     G4int sign = 1;
     if (a < 0.) sign = -1;
     Xrndm += sign * std::sqrt(delta) - b;
   }
-  else if (fY[j] > 0.) {
+  else if (fY[j] > 0.)
+  {
     Xrndm += (Yrndm - fYC[j]) / fY[j];
   };
   return Xrndm;

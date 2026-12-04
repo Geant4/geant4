@@ -183,19 +183,33 @@ void G4VMultipleScattering::PreparePhysicsTable(const G4ParticleDefinition& part
 void G4VMultipleScattering::BuildPhysicsTable(const G4ParticleDefinition& part)
 {
   G4bool master = emManager->IsMaster();
+  G4int verb = (master && 0 == emManager->RunNumber()) ? emManager->Verbose() : 0;
 
   if (firstParticle == &part)
   {
     emManager->BuildPhysicsTable(&part);
-  }
-  const G4VMultipleScattering* ptr = this;
-  if (!master)
-  {
-    ptr = static_cast<const G4VMultipleScattering*>(GetMasterProcess());
+
+    if (master)
+    {
+      G4EmTableUtil::BuildMscProcess(modelManager, part);
+    }
+    else
+    {
+      const auto* masterProcess = static_cast<const G4VMultipleScattering*>(GetMasterProcess());
+      G4EmTableUtil::BuildMscProcess(modelManager, part, masterProcess->modelManager);
+    }
   }
 
-  G4EmTableUtil::BuildMscProcess(this, ptr, part, firstParticle, numberOfModels,
-                                 emManager->Verbose(), master);
+  if (1 < verb)
+  {
+    G4cout << "### G4VMultipleScattering::BuildPhysicsTable() done for " << this->GetProcessName()
+           << " and particle " << part.GetParticleName() << G4endl;
+  }
+  // protection against double printout
+  if (1 < verb || (1 == verb && G4EmTableUtil::IsForPrinting(part)))
+  {
+    this->StreamInfo(G4cout, part);
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....

@@ -86,7 +86,8 @@ void EventAction::EndOfEventAction(const G4Event*)
   analysisManager->FillH1(2, fpClustering->GetComplexSSB());
   analysisManager->FillH1(3, fpClustering->GetDSB());
 
-  while (!sizeDistribution.empty()) {
+  while (!sizeDistribution.empty())
+  {
     analysisManager->FillH1(4, sizeDistribution.begin()->first, sizeDistribution.begin()->second);
     sizeDistribution.erase(sizeDistribution.begin());
   }

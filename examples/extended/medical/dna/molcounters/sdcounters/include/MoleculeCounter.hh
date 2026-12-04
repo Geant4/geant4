@@ -39,8 +39,8 @@
 // Author: Christian Velten (2025)
 //
 
-#ifndef MoleculeCounter_hh
-#define MoleculeCounter_hh 1
+#ifndef MOLECULECOUNTER_HH
+#define MOLECULECOUNTER_HH
 
 #include "G4MolecularConfiguration.hh"
 #include "G4VPhysicalVolume.hh"
@@ -56,7 +56,7 @@ class G4StepPoint;
 class G4Material;
 class G4Track;
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 struct MoleculeCounterIndex : G4VMoleculeCounter::G4VMoleculeCounterIndex
 {
@@ -70,18 +70,19 @@ struct MoleculeCounterIndex : G4VMoleculeCounter::G4VMoleculeCounterIndex
     MoleculeCounterIndex(const G4MolecularConfiguration* molecule, const G4VTouchable* touchable)
       : Molecule(molecule), CopyNumbers()
     {
-      if (touchable == nullptr) {
+      if (touchable == nullptr)
+      {
         Volume = nullptr;
       }
-      else {
+      else
+      {
         Volume = touchable->GetVolume();
         CopyNumbers.reserve(touchable->GetHistoryDepth());
         for (auto i = 0; i < touchable->GetHistoryDepth(); ++i)
           CopyNumbers.push_back(touchable->GetCopyNumber(i));
       }
     }
-    MoleculeCounterIndex(const G4MolecularConfiguration* molecule,
-                         const G4VPhysicalVolume* volume,
+    MoleculeCounterIndex(const G4MolecularConfiguration* molecule, const G4VPhysicalVolume* volume,
                          const std::vector<G4int>& copyNumbers)
       : Molecule(molecule), Volume(volume), CopyNumbers(copyNumbers)
     {}
@@ -129,7 +130,7 @@ struct MoleculeCounterIndex : G4VMoleculeCounter::G4VMoleculeCounterIndex
     const G4MolecularConfiguration* GetMolecule() const override { return Molecule; }
 };
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 class MoleculeCounter : public G4VUserMoleculeCounter<MoleculeCounterIndex>
 {
@@ -158,6 +159,6 @@ class MoleculeCounter : public G4VUserMoleculeCounter<MoleculeCounterIndex>
     G4bool fIgnoreCopyNumbers{false};
 };
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 #endif

@@ -66,7 +66,8 @@ DrawGeometryVisAction::~DrawGeometryVisAction()
 void DrawGeometryVisAction::Draw()
 {
   G4VVisManager* pVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVisManager) {
+  if (pVisManager)
+  {
     pVisManager->DrawGeometry(fPhysicalVolume, fTransform);
   }
 }

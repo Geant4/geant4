@@ -52,14 +52,17 @@ HadCalorimeterSD::HadCalorimeterSD(G4String name) : G4VSensitiveDetector(name)
 void HadCalorimeterSD::Initialize(G4HCofThisEvent* hce)
 {
   fHitsCollection = new HadCalorimeterHitsCollection(SensitiveDetectorName, collectionName[0]);
-  if (fHCID < 0) {
+  if (fHCID < 0)
+  {
     fHCID = G4SDManager::GetSDMpointer()->GetCollectionID(fHitsCollection);
   }
   hce->AddHitsCollection(fHCID, fHitsCollection);
 
   // fill calorimeter hits with zero energy deposition
-  for (auto column = 0; column < kNofHadColumns; column++) {
-    for (auto row = 0; row < kNofHadRows; row++) {
+  for (auto column = 0; column < kNofHadColumns; column++)
+  {
+    for (auto row = 0; row < kNofHadRows; row++)
+    {
       fHitsCollection->insert(new HadCalorimeterHit());
     }
   }
@@ -79,7 +82,8 @@ G4bool HadCalorimeterSD::ProcessHits(G4Step* step, G4TouchableHistory*)
   auto hit = (*fHitsCollection)[hitID];
 
   // check if it is first touch
-  if (hit->GetColumnID() < 0) {
+  if (hit->GetColumnID() < 0)
+  {
     hit->SetColumnID(columnNo);
     hit->SetRowID(rowNo);
     auto depth = touchable->GetHistory()->GetDepth();

@@ -101,7 +101,7 @@ List of main features and fixes included in this Beta release since 9.1.p02:
     -------------
     + Updated FTF* lists and physics NOT to use quasi-elastic from CHIPS.
       FTF now has quasi-elastic included in the FTF model itself.
-    + Updated option2 EM physics (EMX) and added option3. For these 
+    + Updated option2 EM physics (EMX) and added option3. For these
       options it is now defined 'linLossLimit' per particle type;
       added hadron induced bremsstrahlung and pair production;
       using Spline interpolation for physics tables.
@@ -249,7 +249,7 @@ List of main features and fixes included in this Beta release since 9.1.p02:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Official platforms:
     + Linux, gcc-3.4.6.

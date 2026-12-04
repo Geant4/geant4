@@ -30,40 +30,46 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "XrayFluoStepMax.hh"
+
 #include "XrayFluoStepMaxMessenger.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 XrayFluoStepMax::XrayFluoStepMax(const G4String& processName)
- : G4VDiscreteProcess(processName),MaxChargedStep(DBL_MAX)
+  : G4VDiscreteProcess(processName), MaxChargedStep(DBL_MAX)
 {
   pMess = new XrayFluoStepMaxMessenger(this);
 }
- 
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-XrayFluoStepMax::~XrayFluoStepMax() { delete pMess; }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4bool XrayFluoStepMax::IsApplicable(const G4ParticleDefinition& particle) 
-{ 
+XrayFluoStepMax::~XrayFluoStepMax()
+{
+  delete pMess;
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+G4bool XrayFluoStepMax::IsApplicable(const G4ParticleDefinition& particle)
+{
   return (particle.GetPDGCharge() != 0.);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-    
-void XrayFluoStepMax::SetMaxStep(G4double step) {MaxChargedStep = step;}
+
+void XrayFluoStepMax::SetMaxStep(G4double step)
+{
+  MaxChargedStep = step;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4double XrayFluoStepMax::PostStepGetPhysicalInteractionLength(const G4Track&,
-                                                  G4double,
-                                                  G4ForceCondition* condition )
+G4double XrayFluoStepMax::PostStepGetPhysicalInteractionLength(const G4Track&, G4double,
+                                                               G4ForceCondition* condition)
 {
   // condition is set to "Not Forced"
   *condition = NotForced;
-  
+
   return MaxChargedStep;
 }
 
@@ -71,11 +77,9 @@ G4double XrayFluoStepMax::PostStepGetPhysicalInteractionLength(const G4Track&,
 
 G4VParticleChange* XrayFluoStepMax::PostStepDoIt(const G4Track& aTrack, const G4Step&)
 {
-   // do nothing
-   aParticleChange.Initialize(aTrack);
-   return &aParticleChange;
+  // do nothing
+  aParticleChange.Initialize(aTrack);
+  return &aParticleChange;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-

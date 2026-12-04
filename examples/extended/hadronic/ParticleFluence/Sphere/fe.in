@@ -1,6 +1,6 @@
 /random/setSavingFlag 1
 /run/verbose 1
-/event/verbose 0 
+/event/verbose 0
 /tracking/verbose 0
 /mydet/material G4_Fe
 /mydet/radius 100.0 cm

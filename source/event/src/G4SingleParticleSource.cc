@@ -105,6 +105,21 @@ void G4SingleParticleSource::SetParticleDefinition(G4ParticleDefinition* aPartic
   charge = aParticleDefinition->GetPDGCharge();
 }
 
+G4ThreeVector G4SingleParticleSource::GetParticlePosition() const
+{
+  return ParticleProperties.Get().position;
+}
+
+G4ThreeVector G4SingleParticleSource::GetParticleMomentumDirection() const
+{
+  return ParticleProperties.Get().momentum_direction;
+}
+
+G4double G4SingleParticleSource::GetParticleEnergy() const
+{
+  return ParticleProperties.Get().energy;
+}
+
 void G4SingleParticleSource::GeneratePrimaryVertex(G4Event* evt)
 {
   if (definition == nullptr)

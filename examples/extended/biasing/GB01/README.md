@@ -1,4 +1,4 @@
-\page ExampleGB01 Example GB01 
+\page ExampleGB01 Example GB01
 
 ## Cross-section biasing
 

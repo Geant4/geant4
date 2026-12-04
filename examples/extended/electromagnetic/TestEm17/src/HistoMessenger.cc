@@ -59,8 +59,8 @@ HistoMessenger::HistoMessenger(HistoManager* manager)
   fHistoCmd->SetGuidance("  nbBins; valMin; valMax; unit (of vmin and vmax)");
   //
   G4UIparameter* ih = new G4UIparameter("ih", 'i', false);
-  ih->SetGuidance("histo number : from 1 to kMaxHisto");
-  ih->SetParameterRange("ih>0");
+  ih->SetGuidance("histo number : from 1 to kMaxHisto-1");
+  ih->SetParameterRange(("ih>0 && ih<" + std::to_string(kMaxHisto)).c_str());
   fHistoCmd->SetParameter(ih);
   //
   G4UIparameter* nbBins = new G4UIparameter("nbBins", 'i', false);
@@ -84,7 +84,7 @@ HistoMessenger::HistoMessenger(HistoManager* manager)
   fPrtHistoCmd = new G4UIcmdWithAnInteger("/testem/histo/printHisto", this);
   fPrtHistoCmd->SetGuidance("print histo #id on ascii file");
   fPrtHistoCmd->SetParameterName("id", false);
-  fPrtHistoCmd->SetRange("id>0");
+  fPrtHistoCmd->SetRange(("id>0 && id<" + std::to_string(kMaxHisto)).c_str());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -103,7 +103,8 @@ void HistoMessenger::SetNewValue(G4UIcommand* command, G4String newValues)
 {
   if (command == fFileNameCmd) fHistoManager->SetFileName(newValues);
 
-  if (command == fHistoCmd) {
+  if (command == fHistoCmd)
+  {
     G4int ih, nbBins;
     G4double vmin, vmax;
     G4String unit;

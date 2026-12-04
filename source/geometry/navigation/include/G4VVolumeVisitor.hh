@@ -53,7 +53,6 @@ class G4LogicalVolume;
 class G4VPhysicalVolume;
 class G4PVPlacement;
 class G4PVReplica;
-class G4PVParameterised;
 
 /**
  * @brief G4VVolumeVisitor is an abstract base class for visitors that
@@ -96,9 +95,17 @@ class G4VVolumeVisitor
     virtual void VisitReplica(G4PVReplica*, G4int /*depth*/) {}
 
     /*
-     * Called once for the whole parameterisation, before descending into its children.
+     * Called once for the whole parameterisation, before descending into its
+     * children. Takes G4PVReplica* (not G4PVParameterised*): the walker
+     * dispatches here for ANY physical volume whose VolumeType() ==
+     * kParameterised, which includes G4PVDivision and G4ReplicatedSlice as
+     * well as G4PVParameterised itself - these are three independent
+     * subclasses of G4PVReplica (siblings, not related to each other), so
+     * G4PVReplica is the only type the walker can hand over safely. If you
+     * need genuinely G4PVParameterised-specific members, dynamic_cast the
+     * argument and check for nullptr.
      */
-    virtual void VisitParameterised(G4PVParameterised*, G4int /*depth*/) {}
+    virtual void VisitParameterised(G4PVReplica*, G4int /*depth*/) {}
 
     /*
      * Called once for (physical) volume types not covered above (kExternal).
@@ -116,7 +123,11 @@ class G4VVolumeVisitor
      *   volume after all children have been visited.
      */
     virtual void DepartReplica(G4PVReplica*, G4int /*depth*/) {}
-    virtual void DepartParameterised(G4PVParameterised*, G4int /*depth*/) {}
+
+    /*
+     * Takes G4PVReplica* for the same reason as VisitParameterised() above.
+     */
+    virtual void DepartParameterised(G4PVReplica*, G4int /*depth*/) {}
 
     /*
      * Called once for an external-defined type of physical volumes in mother

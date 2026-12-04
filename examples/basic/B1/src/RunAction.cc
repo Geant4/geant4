@@ -111,7 +111,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
   const auto generatorAction = static_cast<const PrimaryGeneratorAction*>(
     G4RunManager::GetRunManager()->GetUserPrimaryGeneratorAction());
   G4String runCondition;
-  if (generatorAction) {
+  if (generatorAction)
+  {
     const G4ParticleGun* particleGun = generatorAction->GetParticleGun();
     runCondition += particleGun->GetParticleDefinition()->GetParticleName();
     runCondition += " of ";
@@ -121,17 +122,19 @@ void RunAction::EndOfRunAction(const G4Run* run)
 
   // Print
   //
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     G4cout << G4endl << "--------------------End of Global Run-----------------------";
   }
-  else {
+  else
+  {
     G4cout << G4endl << "--------------------End of Local Run------------------------";
   }
 
   G4cout << G4endl << " The run is " << nofEvents << " " << runCondition << G4endl << G4endl;
-  G4cout << "  --> cumulated edep per run in scoring volume = " << G4BestUnit(edep, "Energy") 
-         << " = " << edep/joule << " joule" << G4endl;  
-  G4cout << "  --> mass of scoring volume = " << G4BestUnit(mass, "Mass") << G4endl << G4endl; 
+  G4cout << "  --> cumulated edep per run in scoring volume = " << G4BestUnit(edep, "Energy")
+         << " = " << edep / joule << " joule" << G4endl;
+  G4cout << "  --> mass of scoring volume = " << G4BestUnit(mass, "Mass") << G4endl << G4endl;
   G4cout << " Absorbed dose per run in scoring volume = edep/mass = " << G4BestUnit(dose, "Dose")
          << "; rms = " << G4BestUnit(rmsDose, "Dose") << G4endl
          << "------------------------------------------------------------" << G4endl << G4endl;

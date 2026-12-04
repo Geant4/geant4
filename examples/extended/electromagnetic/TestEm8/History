@@ -1,9 +1,22 @@
 # Example TestEm8 History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
 
+-------------------------------------------------------------------------------
+
+## 2026-10-07 I. Hrivnacova (testem8-V11-04-01)
+- Keep beam metadata in worker-local Run objects and merge it into the master
+  run, avoiding concurrent writes to shared TestParameters.
+- Open and notify geometry changes made between runs; use the current charged
+  step limit so that Idle-state updates take effect.
+- Correct the stepMax command spelling in the ALICE TPC and TRD macros.
+Developed with assistance from OpenAI Codex.
+
+## 2026-09-28 I. Hrivnacova (testem8-V11-04-00)
+- README.md: documented TestEm8.large_N.in, testALICE.mac,
+  testALICE_TRD.mac and testPAI.mac.
 
 ## 2023-04-25 V. Ivanchenko (testem8-V11-01-00)
 - Coding guidelines: applied clang-format and clean-up headers

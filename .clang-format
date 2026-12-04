@@ -16,7 +16,7 @@ AllowShortFunctionsOnASingleLine: Inline
 # while (true) {} allowed
 # if (a) return; is allowed
 AllowShortIfStatementsOnASingleLine: WithoutElse
-AllowShortLambdasOnASingleLine: Inline 
+AllowShortLambdasOnASingleLine: Inline
 AllowShortLoopsOnASingleLine: false
 AlwaysBreakAfterDefinitionReturnType: None
 AlwaysBreakAfterReturnType: None

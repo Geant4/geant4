@@ -30,8 +30,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef RunActionMessenger_h
-#define RunActionMessenger_h 1
+#ifndef RUNACTIONMESSENGER_H
+#define RUNACTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -47,19 +47,19 @@ class G4UIcmdWithAnInteger;
 
 class RunActionMessenger : public G4UImessenger
 {
-public:
-  RunActionMessenger(RunAction*);
-  ~RunActionMessenger() override;
+  public:
+    RunActionMessenger(RunAction*);
+    ~RunActionMessenger() override;
 
-  void SetNewValue(G4UIcommand*, G4String) override;
+    void SetNewValue(G4UIcommand*, G4String) override;
 
-private:
-  RunAction* fRunAction;
+  private:
+    RunAction* fRunAction;
 
-  G4UIdirectory* fRunDir;
-  G4UIcommand* fScanParamsCmd;
-  G4UIcmdWithABool* resumeCmd;
-  G4UIcmdWithAnInteger* resumeProjectionIndexCmd;
+    G4UIdirectory* fRunDir;
+    G4UIcommand* fScanParamsCmd;
+    G4UIcmdWithABool* resumeCmd;
+    G4UIcmdWithAnInteger* resumeProjectionIndexCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -59,7 +59,8 @@ G4double MuCrossSections::CR_Macroscopic(const G4String& process, const G4Materi
 
   G4double SIGMA = 0.;
   G4int nelm = material->GetNumberOfElements();
-  for (G4int i = 0; i < nelm; ++i) {
+  for (G4int i = 0; i < nelm; ++i)
+  {
     const G4Element* element = (*theElementVector)[i];
     SIGMA += NbOfAtomsPerVolume[i] * CR_PerAtom(process, element, tkin, ep);
   }
@@ -128,7 +129,8 @@ G4double MuCrossSections::CRB_Mephi(G4double z, G4double a, G4double tkin, G4dou
   G4double bh = 202.4;
   G4double bh1 = 446.;
   //***
-  if (ep >= tkin) {
+  if (ep >= tkin)
+  {
     return 0.;
   }
   e = tkin + lamu;
@@ -145,7 +147,8 @@ G4double MuCrossSections::CRB_Mephi(G4double z, G4double a, G4double tkin, G4dou
     b1 = bh1;
     dn_star = dn;
   }
-  else {
+  else
+  {
     b = btf;
     b1 = btf1;
     dn_star = pow(dn, (1. - 1. / z));  // with Bugaev's correction
@@ -156,10 +159,12 @@ G4double MuCrossSections::CRB_Mephi(G4double z, G4double a, G4double tkin, G4dou
   if (fn < 0.) fn = 0.;
   //***                electron contribution logarithm
   epmax1 = e / (1. + lamu * rmass / (2. * e));
-  if (ep >= epmax1) {
+  if (ep >= epmax1)
+  {
     fe = 0.;
   }
-  else {
+  else
+  {
     rab2 = b1 * z_13 * z_13;
     fe = G4Log(rab2 * lamu / ((1. + delta * rmass / (ame * sqrte)) * (ame + rab0 * rab2)));
     if (fe < 0.) fe = 0.;
@@ -197,7 +202,8 @@ G4double MuCrossSections::CRK_Mephi(G4double z, G4double a, G4double tkin, G4dou
 
   G4double e = tkin + lamu;
   G4double epmax = e / (1. + bmu / e);
-  if (ep >= epmax) {
+  if (ep >= epmax)
+  {
     return 0.0;
   }
   v = ep / e;
@@ -315,17 +321,20 @@ G4double MuCrossSections::CRP_Mephi(G4double z, G4double a, G4double tkin, G4dou
     g1 = g1h;
     g2 = g2h;
   }
-  else {
+  else
+  {
     bbb = bbbtf;
     g1 = g1tf;
     g2 = g2tf;
   }
   zeta1 = 0.073 * G4Log(e / (lamu + g1 * z13 * z13 * e)) - 0.26;
-  if (zeta1 > 0.) {
+  if (zeta1 > 0.)
+  {
     zeta2 = 0.058 * log(e / (lamu + g2 * z13 * e)) - 0.14;
     zeta = zeta1 / zeta2;
   }
-  else {
+  else
+  {
     zeta = 0.;
   }
   z2 = z * (z + zeta);  //
@@ -341,7 +350,8 @@ G4double MuCrossSections::CRP_Mephi(G4double z, G4double a, G4double tkin, G4dou
   del = c8 / a0;  // 6mu^2/EE'
   tmn = G4Log((alf + 2. * del * a3) / (1. + (1. - del) * sqrt(a3)));  // log(1-rmax)
   sum = 0.;
-  for (G4int i = 0; i < 8; ++i) {
+  for (G4int i = 0; i < 8; ++i)
+  {
     a4 = G4Exp(tmn * xgi[i]);  // 1-r
     a5 = a4 * (2. - a4);  // 1-r2
     a6 = 1. - a5;  // r2
@@ -356,10 +366,12 @@ G4double MuCrossSections::CRP_Mephi(G4double z, G4double a, G4double tkin, G4dou
     ye1 = 1. + yeu / yed;
     ale = G4Log(bbb / z13 * std::sqrt(xi1 * ye1) / (1. + screen * ye1));
     cre = 0.5 * G4Log(1. + (1.5 / rmass * z13) * (1.5 / rmass * z13) * xi1 * ye1);
-    if (xi <= 1e3) {
+    if (xi <= 1e3)
+    {
       be = ((2. + a6) * (1. + bet) + xi * a9) * G4Log(1. + xii) + (a5 - bet) / xi1 - a9;
     }
-    else {
+    else
+    {
       be = (3. - a6 + a1 * a7) / (2. * xi);  // -(6.-5.*a6+3.*bet*a6)/(6.*xi*xi);
     }
     fe = std::max(0., (ale - cre) * be);
@@ -367,11 +379,13 @@ G4double MuCrossSections::CRP_Mephi(G4double z, G4double a, G4double tkin, G4dou
     ymd = a7 * (1.5 + a1) * G4Log(3. + xi) + 1. - 1.5 * a6;
     ym1 = 1. + ymu / ymd;
     alm_crm = G4Log(bbb * rmass / (1.5 * z13 * z13 * (1. + screen * ym1)));
-    if (xi >= 1e-3) {
+    if (xi >= 1e-3)
+    {
       a10 = (1. + a1) * a5;  // (1+2b)(1-r2)
       bm = (a7 * (1. + 1.5 * bet) - a10 * xii) * G4Log(xi1) + xi * (a5 - bet) / xi1 + a10;
     }
-    else {
+    else
+    {
       bm = (5. - a6 + bet * a9) * (xi / 2.);  // -(11.-5.*a6+.5*bet*(5.+a6))*(xi*xi/6.)
     }
     fm = max(0., (alm_crm)*bm);
@@ -417,7 +431,8 @@ G4double MuCrossSections::CRM_Mephi(G4double Z, G4double tkin, G4double pairEner
   G4double rhomax = 1.0 - 2 * fMuonMass / pairEnergy;
   G4double tmnexp = 1. - rhomax;
 
-  if (tmnexp >= 1.0) {
+  if (tmnexp >= 1.0)
+  {
     return 0.0;
   }
 
@@ -434,7 +449,8 @@ G4double MuCrossSections::CRM_Mephi(G4double Z, G4double tkin, G4double pairEner
   G4double xi1[8];
   G4double xii[8];
 
-  for (G4int i = 0; i < 8; ++i) {
+  for (G4int i = 0; i < 8; ++i)
+  {
     rho[i] = G4Exp(tmn * xgi[i]) - 1.0;  // rho = -asymmetry
     rho2[i] = rho[i] * rho[i];
     xi[i] = xi0 * (1.0 - rho2[i]);
@@ -447,7 +463,8 @@ G4double MuCrossSections::CRM_Mephi(G4double Z, G4double tkin, G4double pairEner
   G4double Y = 10 * sqrt(fMuonMass / totalEnergy);
   G4double U[8];
 
-  for (G4int i = 0; i < 8; ++i) {
+  for (G4int i = 0; i < 8; ++i)
+  {
     U[i] = U_func(Z, rho2[i], xi[i], Y, pairEnergy);
   }
 
@@ -455,7 +472,8 @@ G4double MuCrossSections::CRM_Mephi(G4double Z, G4double tkin, G4double pairEner
 
   G4double sum = 0.0;
 
-  for (G4int i = 0; i < 8; ++i) {
+  for (G4int i = 0; i < 8; ++i)
+  {
     G4double X = 1 + U[i] - UMax;
     G4double lnX = G4Log(X);
     G4double phi = ((2 + rho2[i]) * (1 + beta) + xi[i] * (3 + rho2[i])) * G4Log(1 + xii[i]) - 1

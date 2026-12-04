@@ -100,10 +100,12 @@ int main(int argc, char** argv)
   G4GeometrySampler mgs(detector->GetWorldVolume(), "neutron");
 
   G4VModularPhysicsList* physicsList = new FTFP_BERT;
-  if (mode == 0) {
+  if (mode == 0)
+  {
     physicsList->RegisterPhysics(new G4ImportanceBiasing(&mgs));
   }
-  else {
+  else
+  {
     wwAlg = new G4WeightWindowAlgorithm(1,  // upper limit factor
                                         1,  // survival factor
                                         100);  // max. number of splitting
@@ -120,10 +122,12 @@ int main(int argc, char** argv)
 
   runManager->Initialize();
 
-  if (mode == 0) {
+  if (mode == 0)
+  {
     detector->CreateImportanceStore();
   }
-  else {
+  else
+  {
     detector->CreateWeightWindowStore();
   }
 
@@ -141,7 +145,8 @@ int main(int argc, char** argv)
   //
   G4GeometryManager::GetInstance()->OpenGeometry();
 
-  if (wwAlg) {
+  if (wwAlg)
+  {
     delete wwAlg;
   }
 

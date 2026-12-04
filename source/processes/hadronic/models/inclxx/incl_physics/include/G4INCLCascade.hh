@@ -381,11 +381,29 @@ namespace G4INCL {
       /// \brief Initialise the "cascade" for nbar on H2
       void preCascade_nbarH2(ParticleSpecies const &projectileSpecies, const G4double kineticEnergy);
 
+      /// \brief Initialise the "cascade" for dbar on H1
+      void preCascade_dbarH1(ParticleSpecies const &projectileSpecies, const G4double kineticEnergy);
+
+      /// \brief Initialise the "cascade" for dbar on H2
+      void preCascade_dbarH2(ParticleSpecies const &projectileSpecies, const G4double kineticEnergy);
+
       /// \brief Finalise the "cascade" and clean up for pbar/nbar on H1
-      void postCascade_pbarH1(ParticleList const &outgoingParticles);
+      void postCascade_pbarH1(const G4double kineticEnergy, ParticleList const &outgoingParticles);
 
       /// \brief Finalise the "cascade" and clean up for pbar/nbar on H2
-      void postCascade_pbarH2(ParticleList const &outgoingParticles, ParticleList const &H2Particles);
+      void postCascade_pbarH2(const G4double kineticEnergy, ParticleList const &outgoingParticles, ParticleList const &H2Particles);
+
+      /// \brief Finalise the "cascade" and clean up for pbar/nbar on H1
+      void postCascade_nbarH1(const G4double kineticEnergy, ParticleList const &outgoingParticles);
+
+      /// \brief Finalise the "cascade" and clean up for pbar/nbar on H2
+      void postCascade_nbarH2(const G4double kineticEnergy, ParticleList const &outgoingParticles, ParticleList const &H2Particles);
+
+      /// \brief Finalise the "cascade" and clean up for dbar on H1
+      void postCascade_dbarH1(const G4double kineticEnergy, ParticleList const &outgoingParticles, ParticleList const &H2Particles);
+
+      /// \brief Finalise the "cascade" and clean up for dbar on H2
+      void postCascade_dbarH2(const G4double kineticEnergy, ParticleList const &outgoingParticles);
   };
 }
 

@@ -44,7 +44,8 @@ int main(int argc, char** argv)
 {
   // detect interactive mode (if no arguments) and define UI session
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -56,12 +57,12 @@ int main(int argc, char** argv)
   auto runManager = G4RunManagerFactory::CreateRunManager();
 
   G4int nThreads = 4;
-  if (argc == 3) {
+  if (argc == 3)
+  {
     nThreads = G4UIcommand::ConvertToInt(argv[2]);
   }
   runManager->SetNumberOfThreads(nThreads);
-  G4cout << "### TestEm3 is started with "
-	 << nThreads << " threads" << G4endl; 
+  G4cout << "### TestEm3 is started with " << nThreads << " threads" << G4endl;
 
   // set mandatory initialization classes
   DetectorConstruction* detector = new DetectorConstruction;
@@ -77,14 +78,16 @@ int main(int argc, char** argv)
   // get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (ui) {
+  if (ui)
+  {
     // interactive mode
     visManager = new G4VisExecutive();
     visManager->Initialize();
     ui->SessionStart();
     delete ui;
   }
-  else {
+  else
+  {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];

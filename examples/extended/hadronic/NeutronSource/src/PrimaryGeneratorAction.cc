@@ -63,7 +63,8 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
   // particle type
-  if (fParticleGun->GetParticleDefinition() == G4Geantino::Geantino()) {
+  if (fParticleGun->GetParticleDefinition() == G4Geantino::Geantino())
+  {
     G4int Z = 95, A = 241;
     G4double ionCharge = 0. * eplus;
     G4double excitEnergy = 0. * keV;

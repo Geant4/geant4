@@ -26,8 +26,8 @@
 /// \file DicomVBeamDevice.hh
 /// \brief Definition of the DicomVBeamDevice class
 
-#ifndef DicomVBeamDevice__HH
-#define DicomVBeamDevice__HH
+#ifndef DICOMVBEAMDEVICE__HH
+#define DICOMVBEAMDEVICE__HH
 
 #include "dcmtk/dcmdata/dcfilefo.h"
 

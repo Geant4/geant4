@@ -6,6 +6,27 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-05 Gabriele Cosmo (geomvol-V11-04-03)
+- Fixed compilation warning for implicit type conversions on macOS/XCode
+  in G4PVReplica. Minor code formatting.
+
+## 2026-07-21 John Apostolakis (geomvol-V11-04-02)
+- G4PVParameterised, G4GeometryWorkspace: adapted for the new per-instance
+  runtime mutable/shared logical-volume split.
+- G4GeometryWorkspace: added a G4GeomSplitter-based manager
+  (G4LVMutableManager / fpLogicalVolumeMutableSIM) for the extra spliting.
+- G4GeometryWorkspace::InitialisePhysicalVolumes(): Only call
+  CloneReplicaSolid() if the logical volume is mutable.
+- G4PVReplica: created CheckNoDaughters() to call before adding it to mother.
+  Made public CheckOnlyDaughter(). Removed unused code.
+
+## 2026-06-30 Gabriele Cosmo (geomvol-V11-04-01)
+- G4PVPlacement overlap checking now seeds only the independent geometry
+  quick-random stream through G4GeomTaskHelper, avoiding temporary
+  replacement of the simulation random engine.
+- G4GeometryWorkspace now registers task-local workspace setup and cleanup
+  callbacks with G4GeomTaskHelper.
+
 ## 2026-06-12 Gabriele Cosmo (geomvol-V11-04-00)
 - Refactored G4PVPlacement overlap checking to separate computation from
   reporting without retaining results in the physical volume, enabling

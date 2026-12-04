@@ -67,7 +67,8 @@ G4bool ExN04TrackerHit::operator==(const ExN04TrackerHit& right) const
 void ExN04TrackerHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Circle circle(fPos);
     circle.SetScreenSize(0.04);
     circle.SetFillStyle(G4Circle::filled);

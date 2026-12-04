@@ -203,7 +203,7 @@ re-compilation) and a re-compilation of user applications is required.
 <LI>Added new UI commands for analysis file management:
     <TT>/analysis/openFile, write, closeFile</TT> and <TT>reset</TT>.
 <LI>Added new analysis manager List functions and associated commands:
-    <TT>/analysis/list [onlyIfActive]</TT>, 
+    <TT>/analysis/list [onlyIfActive]</TT>,
     <TT>/analysis/xy/list  [onlyIfActive]</TT> where
     <TT>xy = h1, h2, h3, p1, p2, ntuple</TT>.</LI>
 </UL>
@@ -251,7 +251,7 @@ re-compilation) and a re-compilation of user applications is required.
     providing some CPU speedup.</LI>
 <LI>New G4TransportationWithMsc specialised tranportation process combined with
     multiple-scattering, enabled by default with G4EmStandardPhysics_option1.
-    May be enabled for any EM physics via the new UI command. Added also 
+    May be enabled for any EM physics via the new UI command. Added also
     possibility to enable internal stepping.</LI>
 <LI>New model and process for muon pair production by muon.</LI>
 <LI>Use G4LinhardSorensenIonModel for GenericIon in physics-lists for
@@ -286,8 +286,8 @@ re-compilation) and a re-compilation of user applications is required.
     a light anti-hypernucleus projectile elastic scattering on a target nucleus.</LI>
 <LI>Extended nuclear elastic and inelastic physics to support light hypernuclei
     and anti-hypernuclei projectiles.
-    Implemented extension of the FTF model to deal with the annihilation of 
-    light anti-hypernuclei, for all energies; general improvement  of the 
+    Implemented extension of the FTF model to deal with the annihilation of
+    light anti-hypernuclei, for all energies; general improvement  of the
     algorithm used to sample kinematical variables.
     In coherent elastic hadronic model, added extension for the simulation of
     light hypernuclei and anti-hypernuclei projectile elastic scattering on
@@ -310,7 +310,7 @@ re-compilation) and a re-compilation of user applications is required.
     Currently, the feature is mostly meant for use in internal tests,
     further study and development; in the future, such tunes may be offered
     to users for specific studies.</LI>
-<LI>Added option to G4HadronicParameters to control the diffraction 
+<LI>Added option to G4HadronicParameters to control the diffraction
     dissociation for nucleon projectile on target nucleus with baryon number
     greater than 10: by default, both projectile and target diffraction are
     switched off (but they are both active in the case of target nucleus with
@@ -337,7 +337,7 @@ re-compilation) and a re-compilation of user applications is required.
 <B>Physics Lists</B>
 <UL>
 <LI>New G4NeutronGeneralProcess combined process; enabled in QBBC physics-list.</LI>
-<LI>In G4EmStandardPhysics_option3, use options providing more accurate 
+<LI>In G4EmStandardPhysics_option3, use options providing more accurate
     simulation without loss of CPU performance; significantly improving
     fanoCavity results.</LI>
 <LI>In G4EmStandardPhysics_option4, for low-energy electron ionisation
@@ -400,7 +400,7 @@ re-compilation) and a re-compilation of user applications is required.
 <B>Geometry & Field</B>
 <UL>
 <LI> A potential CPU time increase could be experienced due to the new maximum
-     value for relative accuracy of integration of charged particle tracks in 
+     value for relative accuracy of integration of charged particle tracks in
      field (<TT>epsilon_max</TT>). This can be due to extra steps for low
      energy electrons or muons moving in (near) vaccuum.
      Potential remedies: either use (the more efficient) templated equation
@@ -448,7 +448,7 @@ to the
 <A TARGET="ext" HREF="http://cern.ch/geant4/problemreport">Geant4 Problem
 Reporting System</A>.
 
-<P> </P> 
+<P> </P>
 <A NAME="7."></A>
 <HR>
 
@@ -495,7 +495,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>Added support for Intel-icpx/icx compiler and updated compilation flags
         for all Intel compilers.</LI>
     <LI>Enable ToolsSG and backends based on use of external libraries (Qt, X11,
-        Xm, Win32). Backends made non-mutally exclusive; removed 
+        Xm, Win32). Backends made non-mutally exclusive; removed
         GEANT4_USE_TOOLSSG public CMake option and flag, since ToolsSG is now
         built by default.</LI>
     <LI>Fixed bug in Qt3D viasualisation driver activation, based on report
@@ -618,7 +618,7 @@ please refer to the corresponding History files provided in most packages):
         This allows deleting file directories in the class destructor, and
         should fix a reported Coverity defect.</LI>
     <LI>Refactored analysis manager methods for file handling from the output
-        specific managers in the common implementation in G4ToolsAnalysisManger. 
+        specific managers in the common implementation in G4ToolsAnalysisManger.
         Besides code simplification, this guaranties identical behaviour with
         generic analysis manager.</LI>
     <LI>Introduced a common implementation for histogram/profiles manager.<BR>
@@ -736,7 +736,7 @@ please refer to the corresponding History files provided in most packages):
         involved in the radiolysis.</LI>
     <LI>Modified the macro in G4Molecule and G4ITType for linker problems on
         Windows.</LI>
-    <LI>Save local instances for recurrent access to particle definition in 
+    <LI>Save local instances for recurrent access to particle definition in
         G4DNAMillerGreenExcitationModel, G4DNARuddIonisationExtendedModel and
         G4DNARuddIonisationModel.</LI>
     <LI>Revised code to use G4Pow and G4Log consistently.</LI>
@@ -766,7 +766,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>Use <TT>thread-local</TT> flag in G4VMoleculeCounter.</LI>
     <LI>Replaced <TT>std::getenv()</TT> calls for data variables with
         G4FindDataDir() in data readers.
-    <LI>G4DNAUeharaScreenedRutherfordElasticModel: code cleanup; introduced 
+    <LI>G4DNAUeharaScreenedRutherfordElasticModel: code cleanup; introduced
         low and high energy limit for the model; removed misleading
         G4Exception.</LI>
     <LI>G4DNAExcitation, G4DNAVibExcitation, G4DNARotExcitation: class cleanup
@@ -789,7 +789,7 @@ please refer to the corresponding History files provided in most packages):
         G4LivermoreGammaConversion5DModel: set Spline interpolation for EPDL97.</LI>
     <LI>G4Rayleigh scattering moved boundary between low and high energy
         table from <TT>100 keV</TT> to <TT>150 keV</TT> to be coherent with G4GammaGeneralProcess.</LI>
-    <LI>G4UAtomicDeexcitation, G4AtomicTransitionManager, G4ShellData, G4AugerData: 
+    <LI>G4UAtomicDeexcitation, G4AtomicTransitionManager, G4ShellData, G4AugerData:
         added de-excitation for heavy elements <TT>Z=101-104</TT>; removed
         commented lines; improved comments; improved code format;
         use pre-increment.</LI>
@@ -812,7 +812,7 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
 <LI><B>Muons</B>
     <UL>
-    <LI>G4MuonToMuonPairProductionModel, G4MuonToMuonPairProduction: new 
+    <LI>G4MuonToMuonPairProductionModel, G4MuonToMuonPairProduction: new
         model and process for muon pair production by muon.</LI>
     <LI>G4MuIonisation: added selection of the model for energy loss
         fluctuations. Use G4MuBetheBloch model above <TT>0.2 MeV</TT>.</LI>
@@ -864,7 +864,7 @@ please refer to the corresponding History files provided in most packages):
         G4AutoLock.</LI>
     <LI>G4PEEffectFluoModel: implemented usage of <TT>PhotoeffectBelowKShell</TT>
         flag, allowing to enable/disable photo-electron production below K-shell
-        of an atom; by default this is enabled, so it affects the results; if 
+        of an atom; by default this is enabled, so it affects the results; if
         disabled, some CPU improvement may be expected.</LI>
     <LI>G4BetheHeitler5DModel: do not instantiate G4MuonPlus, G4MuonMinus inside
         the model to allow usage of this class in physics lists without muons.</LI>
@@ -933,7 +933,7 @@ please refer to the corresponding History files provided in most packages):
         Added extra parameter: type of fluctuation model.</LI>
     <LI>G4EmFluoDirectory: added new enumerator.</LI>
     <LI>G4EmParameters, G4EmLowEParameters, G4EmLowEParametersMessenger:
-        introduced directory for the fluorescence data as a parameter, added 
+        introduced directory for the fluorescence data as a parameter, added
         new UI command, improved information printout.</LI>
     <LI>G4EmFluoDirectory: added new enumerator.</LI>
     <LI>G4EmParameters, G4EmLowEParameters, G4EmLowEParametersMessenger:
@@ -1123,7 +1123,7 @@ please refer to the corresponding History files provided in most packages):
         G4Transportation and removed duplicated variables and methods; use new
         constant <TT>kMassNavigatorId</TT> from G4TransportationManager.</LI>
     <LI>New class G4TransportationParameters to hold looper parameters & others.
-        This class has to be created in master to hold the values of all looper 
+        This class has to be created in master to hold the values of all looper
         parameters for G4Transportation and derived classes.</LI>
     <LI>G4CoupledTransportation: set flags from G4Transportation: replaced
         <TT>fFirstStepInAnyVolume</TT> with <TT>fFirstStepInVolume</TT>; replaced
@@ -1154,12 +1154,12 @@ please refer to the corresponding History files provided in most packages):
         with corrective behaviour, and a fatal exception in case of values
         outside the accepted range. To cope with needs of legacy applications
         or existing needs for performance, the value of the 'ceiling' maximum
-        accepted accuracy can be modified using the new static method 
+        accepted accuracy can be modified using the new static method
         G4FieldManager::SetMaxAcceptedEpsilon(maxAccept, softFail)
         but must remain under or equal to a final ceiling currently of
         <TT>fMaxFinalEpsilon=0.02</TT>.</LI>
     <LI>Introduced G4BorisScheme and G4BorisDriver, that implement the Boris
-        integration scheme for motion in an electromagnetic field. It is 
+        integration scheme for motion in an electromagnetic field. It is
         a 2<SUP>nd</SUP> order symplectic integration method, created as part
         of GSoC 2022.</LI>
     </UL></LI>
@@ -1315,7 +1315,7 @@ please refer to the corresponding History files provided in most packages):
         Make access to target nucleus public needed for neutron general process.</LI>
     <LI>G4HadXSTypes, G4HadXSHelper: new helper classes.</LI>
     <LI>G4HadronicProcessType: added <TT>fNeutronGeneral</TT>.</LI>
-    <LI>G4HadronicProcessStore: extended Dump() method for hyper-triton and 
+    <LI>G4HadronicProcessStore: extended Dump() method for hyper-triton and
         anti_hyper-triton.</LI>
     </UL></LI>
 <LI><B>Processes</B>
@@ -1338,12 +1338,12 @@ please refer to the corresponding History files provided in most packages):
         added new methods SetZAandMomentum(..) and RecomputeGroundStateMass();
         improved comments and warning messages.</LI>
     <LI>G4Nucleus: corrected method GetN_asInt() for the case of hypernuclei.</LI>
-    <LI>G4HadronicParameters: added flags for switching on/off the integral 
-        approach for hadron elastic and, independently, inelastic processes; 
-        by default, it is enabled for inelastic. 
+    <LI>G4HadronicParameters: added flags for switching on/off the integral
+        approach for hadron elastic and, independently, inelastic processes;
+        by default, it is enabled for inelastic.
         Added flag to enable general neutron process.
         Moved G4Threading header to source.</LI>
-    <LI>Added option to G4HadronicParameters to control the diffraction 
+    <LI>Added option to G4HadronicParameters to control the diffraction
         dissociation for nucleon projectile on target nucleus with baryon
         number greater than 10: by default, both projectile and target
         diffraction are switched off (but they are both active in the case
@@ -1387,7 +1387,7 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
 <LI><B>De-excitation</B>
     <UL>
-    <LI>G4Evaporation, G4UnstableFragmentBreakUp: completed fix about production 
+    <LI>G4Evaporation, G4UnstableFragmentBreakUp: completed fix about production
         of unphysical fragments; improved debug printout. Addressing problem report
         <A href="https://bugzilla-geant4.kek.jp/show_bug.cgi?id=2355">#2355</A>.</LI>
     <LI>G4EvaporationChannel, G4Evaporation: added limitation (<TT>A < 30</TT>)
@@ -1420,7 +1420,7 @@ please refer to the corresponding History files provided in most packages):
         with off-shell masses and few GeV energy non-conservations (implying a
         resampling of the final-state) in the case of light hypernuclei and
         anti-hypernuclei projectiles, that need further investigation.</LI>
-    <LI>G4AtomicTransition: extended upper limit of atomic de-excitation 
+    <LI>G4AtomicTransition: extended upper limit of atomic de-excitation
         from <TT>Z=100</TT> to <TT>Z=104</TT>.</LI>
     <LI>G4FermiCoulombBarrier: new class for Coulomb barrier according to
         prescription. Updated G4FermiDecayProbability and G4FermiFragment
@@ -1446,7 +1446,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4AntiNuclElastic: extension of the SampleInvariantT() method for the
         simulation of a light anti-hypernucleus projectile elastic scattering
         on a target nucleus.
-        Note: most of the considered light anti-hypernuclei projectiles have 
+        Note: most of the considered light anti-hypernuclei projectiles have
         baryon number equal to -4 : it is assumed that their properties are similar
         to anti-He4, therefore their elastic scattering is set-up as for anti-He4
         elastic nuclear scattering. These properties can be improved in the future
@@ -1473,7 +1473,7 @@ please refer to the corresponding History files provided in most packages):
         the case of charge exchange.</LI>
     <LI>G4INCLPiNToDeltaChannel, G4INCLPiNToOmegaChannel, G4INCLPiNToEtaChannel,
         G4INCLPiNToMultiPionsChannel, G4INCLNpiToLKpiChannel,
-        G4INCLNpiToLK2piChannel, G4INCLNpiToNKKbChannel, G4INCLNpiToSK2piChannel,  
+        G4INCLNpiToLK2piChannel, G4INCLNpiToNKKbChannel, G4INCLNpiToSK2piChannel,
         G4INCLNpiToSKpiChannel, G4INCLNpiToSKChannel, G4INCLNpiToLKChannel,
         G4INCLNpiToMissingStrangenessChannel: erase the information on parent
         resonance in inelastic channels (where the nucleon and pion initial-state
@@ -1612,7 +1612,7 @@ please refer to the corresponding History files provided in most packages):
         Removed negative neutrino energy warning but keep protection
         against negative values. Negative values are due to negative Q values
         from ENSDF for only four nuclides.</LI>
-    <LI>G4ECDecay, G4ITDecay: extended upper limit of atomic de-excitation 
+    <LI>G4ECDecay, G4ITDecay: extended upper limit of atomic de-excitation
         from <TT>Z=100</TT> to <TT>Z=104</TT>.</LI>
     <LI>G4RadioactiveDecay: removed SetICM() method, as deprecated for some time
         and no longer used. ICM now set exclusively in G4PhotonEvaporation.
@@ -1626,9 +1626,9 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4TheoFSGenerator: propagate the information on parent resonance (in
         the ApplyYourself() method, from G4ReactionProduct to G4HadSecondary).<BR>
         Simplified treatment for low-energy inelastic nuclear reactions of
-        light hypernuclei (needed because Bertini and Binary intra-nuclear 
+        light hypernuclei (needed because Bertini and Binary intra-nuclear
         cascade models are not applicable for these projectiles).
-        Note that for light anti-hypernuclei, FTF works fine down to zero 
+        Note that for light anti-hypernuclei, FTF works fine down to zero
         kinetic energy.</LI>
     </UL></LI>
 </UL>
@@ -1705,18 +1705,18 @@ please refer to the corresponding History files provided in most packages):
 <A NAME="part-notes">
 <H3><I>Particles</I></H3></A>
 <UL>
-<LI>Changed halflife threshold for nuclide creation to be consistent with 
+<LI>Changed halflife threshold for nuclide creation to be consistent with
     lifetimes in nuclear de-excitation code. In G4NuclideTable, changed
     <TT>threshold_of_halflife</TT> from <TT>1000 ns</TT> to <TT>1 ns</TT>.</LI>
 <LI>In G4NuclieTable, replaced <TT>getenv()</TT> calls for data variables with
     G4FindDataDir().</LI>
 <LI>G4NuclideTableMessenger: added command
-    <TT>/particle/manage/nuclide/min_meanlife</TT> corresponding to 
+    <TT>/particle/manage/nuclide/min_meanlife</TT> corresponding to
     G4NuclideTable::SetMeanLifeThreshold().
     Default minimum mean life is <TT>1.0 ns</TT>.
     In <TT>/particle/nuclideTable/min_halflife</TT> changed default minimum
     half-life to <TT>0.693 ns</TT>.</LI>
-<LI>Changed half-life threshold for nuclide creation to be consistent with 
+<LI>Changed half-life threshold for nuclide creation to be consistent with
     lifetimes in nuclear de-excitation code; in G4NuclideTable constructor,
     change <TT>threshold_of_halflife</TT> from <TT>1000 ns</TT> to
     <TT>1 ns</TT>.</LI>
@@ -1763,7 +1763,7 @@ please refer to the corresponding History files provided in most packages):
         <UL>
         <LI>G4DecayPhysics: added instantiation of singletons for physics.</LI>
         <LI>Added calls to G4EmBuilder and G4PhysListUtil in order to prevent from
-            warnings on decays of light hypernuclei, in the case of simplified 
+            warnings on decays of light hypernuclei, in the case of simplified
             custom Physics Lists.</LI>
         </UL></LI>
     <LI><U>electromagnetic</U>:
@@ -1795,11 +1795,11 @@ please refer to the corresponding History files provided in most packages):
         <LI>G4GammaGeneralProcess: implemented new method GetCreatorProcess().
             Apply Spline interpolation for tables at low energy (<TT><150 keV</TT>)
             and at high energy (<TT>> 100 MeV</TT>).</LI>
-        <LI>G4EmStandardPhysics_option4: use Penelope ionisation model for e- 
+        <LI>G4EmStandardPhysics_option4: use Penelope ionisation model for e-
             below <TT>100 keV</TT>.</LI>
         <LI>G4EmBuilder: use check on process sub-type, do not substitute
             G4CoupledTransportation with G4TransportationWithMsc.</LI>
-        <LI>G4EmDNABuilder: new utility class, which provides instantiation of 
+        <LI>G4EmDNABuilder: new utility class, which provides instantiation of
             standard and DNA processes/models; this reduces code duplication for
             DNA physics, energy intervals for DNA models are defined in one place.
             Added option2,3,4,6,8 configurations.
@@ -1834,7 +1834,7 @@ please refer to the corresponding History files provided in most packages):
         </UL></LI>
     <LI><U>hadron_elastic</U>:
         <UL>
-        <LI>G4HadronElasticPhysics: use G4HadProcesses utility to build neutron 
+        <LI>G4HadronElasticPhysics: use G4HadProcesses utility to build neutron
             elastic, which allows to use an option of neutron general process.<BR>
             Extended nuclear elastic for light hypernuclei and anti-hypernuclei
             projectiles.</LI>
@@ -1842,11 +1842,11 @@ please refer to the corresponding History files provided in most packages):
     <LI><U>hadron_inelastic</U>:
         <UL>
         <LI>G4HadronPhysicsFTFP_BERT, G4HadronPhysicsINCLXX: extension to inelastic
-            nuclear interactions of light hypernuclei (with either FTFP only or 
+            nuclear interactions of light hypernuclei (with either FTFP only or
             FTFP+INCLXX) and anti-hypernuclei (with only FTFP for all energies).
-            Notice that the QGSP string model cannot currently handle nuclear 
+            Notice that the QGSP string model cannot currently handle nuclear
             projectiles of any kind.</LI>
-        <LI>G4HadronInelasticQBBC: use G4HadProcesses utility to build neutron 
+        <LI>G4HadronInelasticQBBC: use G4HadProcesses utility to build neutron
             elastic, which allows to use an option of neutron general process.</LI>
         </UL></LI>
     <LI><U>limiters</U>:
@@ -2017,7 +2017,7 @@ please refer to the corresponding History files provided in most packages):
         This is the first part of a programme to facilitate the drawing of
         plots (if any have been registered with the analysis manager) at the
         end of a run. At the moment only the ToolsSG vis driver can offer this,
-        so the vis manager issues appropriate messages. 
+        so the vis manager issues appropriate messages.
         Later, we hope to introduce something like <TT>/vis/reviewPlots</TT>,
         which will allow the user to view all available plots in sequence.</LI>
     <LI>G4VisManager: added access method: IsEnabled(). Register the new
@@ -2497,7 +2497,7 @@ please refer to the corresponding History files provided in most packages):
         <LI><B>Hadr01</B>
             <UL>
             <LI>Added UI commands to enable charmed and bottom hadrons physics and
-                hypernuclei (and anti-hypernuclei) physics; 
+                hypernuclei (and anti-hypernuclei) physics;
                 added macro files to demonstrate this.</LI>
             </UL></LI>
         <LI><B>Hadr03</B>
@@ -2579,7 +2579,7 @@ please refer to the corresponding History files provided in most packages):
             <UL>
             <LI>In main(), enable visualisation only in interactive mode;
                 use G4RunManagerFactory.</LI>
-            <LI>Added UI command to add different standard EM, DNA physics, and 
+            <LI>Added UI command to add different standard EM, DNA physics, and
                 radioactive decay models.</LI>
             <LI>PhysicsList: added RadioactiveDecayPhysics.
                 Added possibility to change DNA physics via UI commands.</LI>

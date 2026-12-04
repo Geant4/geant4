@@ -1,4 +1,5 @@
 ####   Starting: /build/jenkins/workspace/examples/extended/hadronic/FissionFragment/FissionFragment    ####
+MT RNG Seed: 62737819
 Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Forcing G4RunManager type...
 
         ############################################
@@ -12,7 +13,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -20,7 +21,6 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
                              WWW : http://geant4.org/
 **************************************************************
 
-    Threads requested:    1
     Threads started:      1
 <<< Geant4 Physics List simulation engine: QGSP_BIC_HP
 
@@ -97,286 +97,242 @@ Checking overlaps for volume Plate@Location    X:0    Y:-11:69 (G4Box) ... OK!
 Checking overlaps for volume Plate@Location    X:0    Y:12:70 (G4Box) ... OK! 
 Checking overlaps for volume Plate@Location    X:0    Y:-12:71 (G4Box) ... OK! 
 Checking overlaps for volume Plate@Location    X:5    Y:0:72 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-0:73 (G4Box) ... 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : GeomVol1002
-      issued by : G4PVPlacement::CheckOverlaps()
-Overlap with volume already placed !
-          Overlap is detected for volume Plate@Location    X:5    Y:-0:73 (G4Box)
-          apparently fully encapsulating volume Plate@Location    X:5    Y:0:72 (G4Box) at the same level!
-NOTE: Reached maximum fixed number -1- of overlaps reports for this volume !
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-Checking overlaps for volume Plate@Location    X:-5    Y:0:74 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-0:75 (G4Box) ... 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : GeomVol1002
-      issued by : G4PVPlacement::CheckOverlaps()
-Overlap with volume already placed !
-          Overlap is detected for volume Plate@Location    X:-5    Y:-0:75 (G4Box)
-          apparently fully encapsulating volume Plate@Location    X:-5    Y:0:74 (G4Box) at the same level!
-NOTE: Reached maximum fixed number -1- of overlaps reports for this volume !
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-Checking overlaps for volume Plate@Location    X:5    Y:0.3:76 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-0.3:77 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:0.3:78 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-0.3:79 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:0.6:80 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-0.6:81 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:0.6:82 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-0.6:83 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:0.9:84 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-0.9:85 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:0.9:86 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-0.9:87 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:1.2:88 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-1.2:89 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:1.2:90 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-1.2:91 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:1.5:92 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-1.5:93 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:1.5:94 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-1.5:95 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:1.8:96 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-1.8:97 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:1.8:98 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-1.8:99 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:2.1:100 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-2.1:101 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:2.1:102 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-2.1:103 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:2.4:104 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-2.4:105 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:2.4:106 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-2.4:107 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:2.7:108 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-2.7:109 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:2.7:110 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-2.7:111 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:3:112 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-3:113 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:3:114 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-3:115 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:3.3:116 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-3.3:117 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:3.3:118 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-3.3:119 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:3.6:120 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-3.6:121 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:3.6:122 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-3.6:123 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:3.9:124 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-3.9:125 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:3.9:126 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-3.9:127 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:4.2:128 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-4.2:129 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:4.2:130 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-4.2:131 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:4.5:132 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-4.5:133 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:4.5:134 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-4.5:135 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:4.8:136 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-4.8:137 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:4.8:138 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-4.8:139 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:5.1:140 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-5.1:141 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:5.1:142 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-5.1:143 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:5.4:144 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-5.4:145 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:5.4:146 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-5.4:147 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:5.7:148 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-5.7:149 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:5.7:150 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-5.7:151 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:6:152 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-6:153 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:6:154 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-6:155 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:6.3:156 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-6.3:157 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:6.3:158 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-6.3:159 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:6.6:160 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-6.6:161 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:6.6:162 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-6.6:163 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:6.9:164 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-6.9:165 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:6.9:166 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-6.9:167 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:7.2:168 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-7.2:169 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:7.2:170 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-7.2:171 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:7.5:172 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-7.5:173 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:7.5:174 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-7.5:175 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:7.8:176 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-7.8:177 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:7.8:178 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-7.8:179 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:8.1:180 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-8.1:181 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:8.1:182 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-8.1:183 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:8.4:184 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-8.4:185 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:8.4:186 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-8.4:187 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:8.7:188 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-8.7:189 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:8.7:190 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-8.7:191 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:9:192 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-9:193 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:9:194 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-9:195 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:9.3:196 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-9.3:197 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:9.3:198 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-9.3:199 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:9.6:200 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-9.6:201 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:9.6:202 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-9.6:203 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:9.9:204 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-9.9:205 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:9.9:206 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-9.9:207 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:10:208 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-10:209 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:10:210 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-10:211 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:11:212 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-11:213 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:11:214 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-11:215 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:11:216 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:5    Y:-11:217 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:11:218 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-5    Y:-11:219 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:0:220 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-0:221 (G4Box) ... 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : GeomVol1002
-      issued by : G4PVPlacement::CheckOverlaps()
-Overlap with volume already placed !
-          Overlap is detected for volume Plate@Location    X:10    Y:-0:221 (G4Box)
-          apparently fully encapsulating volume Plate@Location    X:10    Y:0:220 (G4Box) at the same level!
-NOTE: Reached maximum fixed number -1- of overlaps reports for this volume !
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-Checking overlaps for volume Plate@Location    X:-10    Y:0:222 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-0:223 (G4Box) ... 
--------- WWWW ------- G4Exception-START -------- WWWW -------
-*** G4Exception : GeomVol1002
-      issued by : G4PVPlacement::CheckOverlaps()
-Overlap with volume already placed !
-          Overlap is detected for volume Plate@Location    X:-10    Y:-0:223 (G4Box)
-          apparently fully encapsulating volume Plate@Location    X:-10    Y:0:222 (G4Box) at the same level!
-NOTE: Reached maximum fixed number -1- of overlaps reports for this volume !
-*** This is just a warning message. ***
--------- WWWW -------- G4Exception-END --------- WWWW -------
-
-Checking overlaps for volume Plate@Location    X:10    Y:0.3:224 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-0.3:225 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:0.3:226 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-0.3:227 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:0.6:228 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-0.6:229 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:0.6:230 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-0.6:231 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:0.9:232 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-0.9:233 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:0.9:234 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-0.9:235 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:1.2:236 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-1.2:237 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:1.2:238 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-1.2:239 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:1.5:240 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-1.5:241 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:1.5:242 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-1.5:243 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:1.8:244 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-1.8:245 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:1.8:246 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-1.8:247 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:2.1:248 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-2.1:249 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:2.1:250 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-2.1:251 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:2.4:252 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-2.4:253 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:2.4:254 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-2.4:255 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:2.7:256 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-2.7:257 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:2.7:258 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-2.7:259 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:3:260 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-3:261 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:3:262 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-3:263 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:3.3:264 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-3.3:265 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:3.3:266 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-3.3:267 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:3.6:268 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-3.6:269 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:3.6:270 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-3.6:271 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:3.9:272 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-3.9:273 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:3.9:274 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-3.9:275 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:4.2:276 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-4.2:277 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:4.2:278 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-4.2:279 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:4.5:280 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-4.5:281 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:4.5:282 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-4.5:283 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:4.8:284 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-4.8:285 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:4.8:286 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-4.8:287 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:5.1:288 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-5.1:289 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:5.1:290 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-5.1:291 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:5.4:292 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-5.4:293 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:5.4:294 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-5.4:295 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:5.7:296 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-5.7:297 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:5.7:298 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-5.7:299 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:6:300 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-6:301 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:6:302 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-6:303 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:6.3:304 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-6.3:305 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:6.3:306 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-6.3:307 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:6.6:308 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:10    Y:-6.6:309 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:6.6:310 (G4Box) ... OK! 
-Checking overlaps for volume Plate@Location    X:-10    Y:-6.6:311 (G4Box) ... OK! 
-312 plates were added to the subcritical assembly
+Checking overlaps for volume Plate@Location    X:-5    Y:0:73 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:0.3:74 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-0.3:75 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:0.3:76 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-0.3:77 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:0.6:78 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-0.6:79 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:0.6:80 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-0.6:81 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:0.9:82 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-0.9:83 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:0.9:84 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-0.9:85 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:1.2:86 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-1.2:87 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:1.2:88 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-1.2:89 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:1.5:90 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-1.5:91 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:1.5:92 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-1.5:93 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:1.8:94 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-1.8:95 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:1.8:96 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-1.8:97 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:2.1:98 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-2.1:99 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:2.1:100 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-2.1:101 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:2.4:102 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-2.4:103 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:2.4:104 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-2.4:105 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:2.7:106 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-2.7:107 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:2.7:108 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-2.7:109 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:3:110 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-3:111 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:3:112 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-3:113 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:3.3:114 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-3.3:115 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:3.3:116 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-3.3:117 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:3.6:118 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-3.6:119 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:3.6:120 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-3.6:121 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:3.9:122 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-3.9:123 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:3.9:124 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-3.9:125 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:4.2:126 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-4.2:127 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:4.2:128 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-4.2:129 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:4.5:130 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-4.5:131 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:4.5:132 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-4.5:133 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:4.8:134 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-4.8:135 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:4.8:136 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-4.8:137 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:5.1:138 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-5.1:139 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:5.1:140 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-5.1:141 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:5.4:142 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-5.4:143 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:5.4:144 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-5.4:145 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:5.7:146 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-5.7:147 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:5.7:148 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-5.7:149 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:6:150 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-6:151 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:6:152 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-6:153 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:6.3:154 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-6.3:155 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:6.3:156 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-6.3:157 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:6.6:158 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-6.6:159 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:6.6:160 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-6.6:161 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:6.9:162 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-6.9:163 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:6.9:164 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-6.9:165 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:7.2:166 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-7.2:167 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:7.2:168 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-7.2:169 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:7.5:170 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-7.5:171 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:7.5:172 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-7.5:173 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:7.8:174 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-7.8:175 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:7.8:176 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-7.8:177 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:8.1:178 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-8.1:179 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:8.1:180 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-8.1:181 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:8.4:182 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-8.4:183 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:8.4:184 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-8.4:185 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:8.7:186 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-8.7:187 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:8.7:188 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-8.7:189 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:9:190 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-9:191 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:9:192 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-9:193 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:9.3:194 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-9.3:195 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:9.3:196 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-9.3:197 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:9.6:198 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-9.6:199 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:9.6:200 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-9.6:201 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:9.9:202 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-9.9:203 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:9.9:204 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-9.9:205 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:10:206 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-10:207 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:10:208 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-10:209 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:11:210 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-11:211 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:11:212 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-11:213 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:11:214 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:5    Y:-11:215 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:11:216 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-5    Y:-11:217 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:0:218 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:0:219 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:0.3:220 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-0.3:221 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:0.3:222 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-0.3:223 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:0.6:224 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-0.6:225 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:0.6:226 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-0.6:227 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:0.9:228 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-0.9:229 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:0.9:230 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-0.9:231 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:1.2:232 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-1.2:233 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:1.2:234 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-1.2:235 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:1.5:236 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-1.5:237 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:1.5:238 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-1.5:239 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:1.8:240 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-1.8:241 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:1.8:242 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-1.8:243 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:2.1:244 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-2.1:245 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:2.1:246 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-2.1:247 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:2.4:248 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-2.4:249 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:2.4:250 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-2.4:251 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:2.7:252 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-2.7:253 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:2.7:254 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-2.7:255 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:3:256 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-3:257 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:3:258 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-3:259 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:3.3:260 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-3.3:261 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:3.3:262 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-3.3:263 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:3.6:264 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-3.6:265 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:3.6:266 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-3.6:267 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:3.9:268 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-3.9:269 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:3.9:270 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-3.9:271 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:4.2:272 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-4.2:273 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:4.2:274 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-4.2:275 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:4.5:276 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-4.5:277 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:4.5:278 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-4.5:279 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:4.8:280 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-4.8:281 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:4.8:282 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-4.8:283 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:5.1:284 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-5.1:285 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:5.1:286 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-5.1:287 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:5.4:288 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-5.4:289 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:5.4:290 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-5.4:291 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:5.7:292 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-5.7:293 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:5.7:294 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-5.7:295 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:6:296 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-6:297 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:6:298 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-6:299 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:6.3:300 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-6.3:301 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:6.3:302 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-6.3:303 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:6.6:304 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:10    Y:-6.6:305 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:6.6:306 (G4Box) ... OK! 
+Checking overlaps for volume Plate@Location    X:-10    Y:-6.6:307 (G4Box) ... OK! 
+308 plates were added to the subcritical assembly
 
  hInelastic QGSP_BIC_HP  Thresholds: 
     0) between BIC and BERT for p, n over the interval 1 to 1.5 GeV. 
@@ -404,16 +360,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -474,7 +426,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -716,6 +667,23 @@ Use ANSTO fluorescence model                      0
 Threshold for very long decay time at rest        1 y  
 ======================================================================
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+nuclearStopping:  for He3 SubType=8 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -732,6 +700,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
 nuclearStopping:  for alpha SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV  deltaVI
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -764,6 +771,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -912,7 +945,7 @@ NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use 
  Use WendtFissionModel           0
  Use NRESP71Model                0
  Use DBRC                        0
- PHP use Poisson                 0
+ Multiplicity (Poisson/BetweenInts/Bernoulli) 2
  PHP check                       1
  CHECK HP NAMES                  0
  Enable DEBUG                    0
@@ -920,6 +953,8 @@ NeutronHP: /Elastic file for Z = 18, A = 38 is not found and NeutronHP will use 
 =======================================================
 
 @@@ G4ParticleHPInelastic instantiated for particle neutron/n    data directory is /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Inelastic
+NeutronHP: /Capture file for Z = 18, A = 36 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Capture/CrossSection/18_37_Argon
+NeutronHP: /Capture file for Z = 18, A = 38 is not found and NeutronHP will use /cvmfs/geant4.cern.ch/share/data/G4NDL4.7.1/Capture/CrossSection/18_39_Argon
 Fission fragment production is now activated in HP package for Z = 92, A = 235
 As currently modeled this option precludes production of delayed neutrons from fission fragments.
 Fission fragment production is now activated in HP package for Z = 92, A = 238
@@ -988,6 +1023,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV  deltaVI
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV  deltaVI
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -1256,7 +1317,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075

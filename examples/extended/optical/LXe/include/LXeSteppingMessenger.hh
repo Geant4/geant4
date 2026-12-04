@@ -26,8 +26,8 @@
 /// \file LXeSteppingMessenger.hh
 /// \brief Definition of the LXeSteppingMessenger class
 
-#ifndef LXeSteppingMessenger_h
-#define LXeSteppingMessenger_h 1
+#ifndef LXESTEPPINGMESSENGER_H
+#define LXESTEPPINGMESSENGER_H
 
 #include "G4UImessenger.hh"
 

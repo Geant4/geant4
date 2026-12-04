@@ -60,7 +60,8 @@ Par02Smearer::~Par02Smearer() = default;
 
 Par02Smearer* Par02Smearer::Instance()
 {
-  if (!fPar02Smearer) {
+  if (!fPar02Smearer)
+  {
     fPar02Smearer = new Par02Smearer();
   }
   return fPar02Smearer;
@@ -78,13 +79,16 @@ G4ThreeVector Par02Smearer::SmearMomentum(const G4Track* aTrackOriginal, G4doubl
 G4double Par02Smearer::SmearEnergy(const G4Track* aTrackOriginal, G4double aResolution)
 {
   G4double newE = -1.0;
-  while (newE < 0.0) {  // To ensure that the resulting value is not negative
-                        // (vital for energy smearing, does not change direction
-                        // for momentum smearing)
-    if (aResolution != -1.0) {
+  while (newE < 0.0)
+  {  // To ensure that the resulting value is not negative
+     // (vital for energy smearing, does not change direction
+     // for momentum smearing)
+    if (aResolution != -1.0)
+    {
       newE = aTrackOriginal->GetKineticEnergy() * Gauss(1.0, aResolution);
     }
-    else {
+    else
+    {
       newE = aTrackOriginal->GetKineticEnergy();
     }
   }

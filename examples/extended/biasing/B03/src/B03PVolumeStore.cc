@@ -52,7 +52,8 @@ B03PVolumeStore::~B03PVolumeStore() {}
 void B03PVolumeStore::AddPVolume(const G4GeometryCell& cell)
 {
   B03SetGeometryCell::iterator it = fSetGeometryCell.find(cell);
-  if (it != fSetGeometryCell.end()) {
+  if (it != fSetGeometryCell.end())
+  {
     G4cout << "B03PVolumeStore::AddPVolume: cell already stored" << G4endl;
     return;
   }
@@ -69,11 +70,13 @@ const G4VPhysicalVolume* B03PVolumeStore::GetPVolume(const G4String& name) const
        it != fSetGeometryCell.end(); ++it)
   {
     const G4VPhysicalVolume& vol = it->GetPhysicalVolume();
-    if (vol.GetName() == name) {
+    if (vol.GetName() == name)
+    {
       pvol = &vol;
     }
   }
-  if (!pvol) {
+  if (!pvol)
+  {
     G4cout << "B03PVolumeStore::GetPVolume: no physical volume named: " << name << ", found"
            << G4endl;
   }

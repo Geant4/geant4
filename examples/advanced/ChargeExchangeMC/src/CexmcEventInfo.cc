@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
@@ -43,16 +43,11 @@
 
 #include "CexmcEventInfo.hh"
 
+CexmcEventInfo::CexmcEventInfo(G4bool edTriggerIsOk_, G4bool tpTriggerIsOk_,
+                               G4bool reconstructionIsOk_)
+  : edTriggerIsOk(edTriggerIsOk_),
+    tpTriggerIsOk(tpTriggerIsOk_),
+    reconstructionIsOk(reconstructionIsOk_)
+{}
 
-CexmcEventInfo::CexmcEventInfo( G4bool  edTriggerIsOk_, G4bool  tpTriggerIsOk_,
-                                G4bool  reconstructionIsOk_ ) :
-    edTriggerIsOk( edTriggerIsOk_ ), tpTriggerIsOk( tpTriggerIsOk_ ),
-    reconstructionIsOk( reconstructionIsOk_ )
-{
-}
-
-
-void  CexmcEventInfo::Print( void ) const
-{
-}
-
+void CexmcEventInfo::Print(void) const {}

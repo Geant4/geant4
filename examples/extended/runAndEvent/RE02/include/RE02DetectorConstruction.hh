@@ -26,8 +26,8 @@
 /// \file RE02DetectorConstruction.hh
 /// \brief Definition of the RE02DetectorConstruction class
 
-#ifndef RE02DetectorConstruction_h
-#define RE02DetectorConstruction_h 1
+#ifndef RE02DETECTORCONSTRUCTION_H
+#define RE02DETECTORCONSTRUCTION_H
 
 #include "G4MultiFunctionalDetector.hh"
 #include "G4VUserDetectorConstruction.hh"

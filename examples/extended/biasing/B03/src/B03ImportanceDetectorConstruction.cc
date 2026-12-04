@@ -28,6 +28,7 @@
 
 #include "B03ImportanceDetectorConstruction.hh"
 
+#include "G4IStore.hh"
 #include "G4LogicalVolume.hh"
 #include "G4Material.hh"
 #include "G4PVPlacement.hh"
@@ -37,6 +38,7 @@
 #include "G4Tubs.hh"
 #include "globals.hh"
 
+#include <cmath>
 #include <sstream>
 
 // For Primitive Scorers
@@ -104,7 +106,8 @@ void B03ImportanceDetectorConstruction::Construct()
   G4int i = 1;
   G4double startz = -85 * cm;
   //  for (i=1; i<=18; ++i) {
-  for (i = 1; i <= 18; i++) {
+  for (i = 1; i <= 18; i++)
+  {
     name = GetCellName(i);
 
     G4double pos_x = 0 * cm;
@@ -174,7 +177,8 @@ G4String B03ImportanceDetectorConstruction::GetCellName(G4int i)
 {
   std::ostringstream os;
   os << "cell_";
-  if (i < 10) {
+  if (i < 10)
+  {
     os << "0";
   }
   os << i;
@@ -189,10 +193,12 @@ G4GeometryCell B03ImportanceDetectorConstruction::GetGeometryCell(G4int i)
   G4String name(GetCellName(i));
   const G4VPhysicalVolume* p = 0;
   p = fPVolumeStore.GetPVolume(name);
-  if (p) {
+  if (p)
+  {
     return G4GeometryCell(*p, 0);
   }
-  else {
+  else
+  {
     G4cout << "B03ImportanceDetectorConstruction::GetGeometryCell: " << G4endl
            << " couldn't get G4GeometryCell" << G4endl;
     return G4GeometryCell(*fGhostWorld, -2);
@@ -236,6 +242,18 @@ void B03ImportanceDetectorConstruction::SetSensitive()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void B03ImportanceDetectorConstruction::ConstructSD()
 {
+  // G4IStore is thread-local. This hook runs on the master and workers,
+  // after the parallel geometry is available and before physics setup.
+  G4IStore* iStore = G4IStore::GetInstance(GetName());
+  iStore->Clear();
+  iStore->AddImportanceGeometryCell(1., *fGhostWorld, 0);
+  for (G4int cell = 1; cell <= 19; ++cell)
+  {
+    const G4double importance = std::pow(2.0, cell <= 18 ? cell - 1 : 17);
+    G4GeometryCell gCell = GetGeometryCell(cell);
+    iStore->AddImportanceGeometryCell(importance, gCell.GetPhysicalVolume(), cell);
+  }
+
   G4SDManager* SDman = G4SDManager::GetSDMpointer();
   //
   // Sensitive Detector Name

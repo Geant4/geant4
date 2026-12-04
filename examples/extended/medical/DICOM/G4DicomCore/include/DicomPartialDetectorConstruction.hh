@@ -26,8 +26,8 @@
 /// \file DicomPartialDetectorConstruction.hh
 /// \brief Definition of the DicomPartialDetectorConstruction class
 
-#ifndef DicomPartialDetectorConstruction_h
-#define DicomPartialDetectorConstruction_h 1
+#ifndef DICOMPARTIALDETECTORCONSTRUCTION_H
+#define DICOMPARTIALDETECTORCONSTRUCTION_H
 
 #include "DicomDetectorConstruction.hh"
 

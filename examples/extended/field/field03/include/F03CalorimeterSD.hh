@@ -26,8 +26,8 @@
 /// \file F03CalorimeterSD.hh
 /// \brief Definition of the F03CalorimeterSD class
 
-#ifndef F03CalorimeterSD_h
-#define F03CalorimeterSD_h 1
+#ifndef F03CALORIMETERSD_H
+#define F03CALORIMETERSD_H
 
 #include "F03CalorHit.hh"
 

@@ -226,6 +226,12 @@ class G4PVReplica : public G4VPhysicalVolume
      */
     void TerminateWorker(G4PVReplica* pMasterObject);
 
+    /**
+     * Checks that this volume is the only daughter of pMotherLogical, as
+     * required for a replica/parameterised-family volume.
+     */
+    void CheckOnlyDaughter(G4LogicalVolume* pMotherLogical);
+
   protected:
 
     /**
@@ -245,10 +251,9 @@ class G4PVReplica : public G4VPhysicalVolume
                                const G4double offset);
 
     /**
-     * Checks that this volume is the only daughter of its proposed mother
-     * volume.
+     * Checks that the candidate (mother) volume has no other daughters.
      */
-    void CheckOnlyDaughter(G4LogicalVolume* pMotherLogical);
+    void CheckNoDaughters(G4LogicalVolume* pMotherLogical);
 
   protected:
 

@@ -26,12 +26,12 @@
 /// \file PrimaryGeneratorAction.hh
 /// \brief Definition of the PrimaryGeneratorAction class
 
-#ifndef B1PrimaryGeneratorAction_h
-#define B1PrimaryGeneratorAction_h 1
+#ifndef B1PRIMARYGENERATORACTION_H
+#define B1PRIMARYGENERATORACTION_H
 
+#include "G4GeneralParticleSource.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
-#include "G4GeneralParticleSource.hh"
 
 class G4ParticleGun;
 class G4Event;

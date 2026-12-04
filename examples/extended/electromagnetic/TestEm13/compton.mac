@@ -11,6 +11,8 @@
 /testem/det/setSize 1 cm
 #
 /run/initialize
+# Isolate the selected photon interaction.
+/process/inactivate Rayl
 #
 /process/inactivate phot
 /process/inactivate conv

@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -37,16 +37,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -218,7 +214,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -426,6 +421,32 @@ nuclearStopping:  for proton SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV  deltaVI
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV  deltaVI
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV  deltaVI
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV  deltaVI
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -439,6 +460,23 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
     LindhardSorensen : Emin=    0 eV  Emax=  100 TeV  deltaVI
 
 nuclearStopping:  for GenericIon SubType=8 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+nuclearStopping:  for He3 SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
 
@@ -458,6 +496,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
 nuclearStopping:  for alpha SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV  deltaVI
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -490,6 +567,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -682,6 +785,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV  deltaVI
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV  deltaVI
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -942,7 +1071,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -1016,128 +1145,210 @@ Index : 6     used in the geometry : Yes
 ... open analysis file : wls.root - done
 --> Event 0 starts.
 
--------->Hits Collection: in this event there are 2 hits in the photon detector: 
-Arrival time: 5.52526 ns Arrival position: (-123.689 um , -125.757 um ) Exit position: (-111.873 um , -95.084 um ) Energy: 2.65383 eV 
-Arrival time: 5.68617 ns Arrival position: (110.921 um , 45.7566 um ) Exit position: (86.7899 um , -22.9834 um ) Energy: 2.84912 eV 
+-------->Hits Collection: in this event there are 49 hits in the photon detector: 
+Arrival time: 19.0289 ns Arrival position: (-60.4454 um , 29.0797 um ) Exit position: (-86.8058 um , 92.1062 um ) Energy: 2.62035 eV 
+Arrival time: 14.1512 ns Arrival position: (-251.006 um ,  238.18 um ) Exit position: (-226.362 um , 180.107 um ) Energy: 2.54633 eV 
+Arrival time: 10.7234 ns Arrival position: (-380.637 um ,  190.96 um ) Exit position: (-261.37 um , 124.829 um ) Energy:  2.7409 eV 
+Arrival time: 7.39603 ns Arrival position: (235.991 um , -328.874 um ) Exit position: (191.706 um , -380.304 um ) Energy: 2.38826 eV 
+Arrival time: 10.0702 ns Arrival position: (221.529 um , 226.402 um ) Exit position: (160.198 um , 201.808 um ) Energy: 2.84827 eV 
+Arrival time: 18.9972 ns Arrival position: (-85.2933 um , -43.9861 um ) Exit position: (-112.023 um , -115.666 um ) Energy: 2.45076 eV 
+Arrival time: 12.3315 ns Arrival position: (-178.252 um ,  28.122 um ) Exit position: (-101.425 um , 13.6511 um ) Energy: 2.43092 eV 
+Arrival time: 11.5548 ns Arrival position: (-189.371 um , -403.663 um ) Exit position: (-169.89 um , -409.38 um ) Energy: 2.68069 eV 
+Arrival time: 20.7219 ns Arrival position: (-55.8225 um , -267.65 um ) Exit position: (-31.8912 um , -297.673 um ) Energy: 2.60964 eV 
+Arrival time: 7.03286 ns Arrival position: (-311.415 um , -114.942 um ) Exit position: (-378.808 um , -18.2697 um ) Energy: 2.65238 eV 
+Arrival time: 23.6291 ns Arrival position: (191.487 um , 138.777 um ) Exit position: (203.117 um , 192.868 um ) Energy:  2.6512 eV 
+Arrival time: 9.91484 ns Arrival position: (123.427 um , 138.537 um ) Exit position: (192.753 um , 164.764 um ) Energy: 2.51773 eV 
+Arrival time: 31.6731 ns Arrival position: (31.0892 um , 571.658 um ) Exit position: (14.8946 um , 470.615 um ) Energy: 2.52041 eV 
+Arrival time:  51.144 ns Arrival position: (-198.821 um , -193.907 um ) Exit position: (-178.418 um , -98.5429 um ) Energy: 2.66572 eV 
+Arrival time: 6.86429 ns Arrival position: (221.858 um , -74.9868 um ) Exit position: (151.168 um , -88.4326 um ) Energy:  2.6739 eV 
+Arrival time: 11.8919 ns Arrival position: (155.936 um , 34.9693 um ) Exit position: (246.442 um , 7.91302 um ) Energy: 2.81475 eV 
+Arrival time: 17.2667 ns Arrival position: (-219.668 um , -305.531 um ) Exit position: (-193.912 um , -366.989 um ) Energy: 2.85911 eV 
+Arrival time: 10.2851 ns Arrival position: (449.793 um , 199.695 um ) Exit position: (396.423 um , -366.867 nm ) Energy: 2.83745 eV 
+Arrival time: 24.0652 ns Arrival position: (-435.759 um , -154.094 um ) Exit position: (-366.06 um , -58.467 um ) Energy: 2.21682 eV 
+Arrival time: 13.3752 ns Arrival position: (220.241 um , 97.7704 um ) Exit position: (214.366 um , 40.1032 um ) Energy: 2.66914 eV 
+Arrival time:  28.117 ns Arrival position: (111.892 um , -63.7669 um ) Exit position: (255.581 um , -90.4218 um ) Energy: 2.67292 eV 
+Arrival time: 17.3531 ns Arrival position: (86.8322 um , -140.818 um ) Exit position: (208.783 um , -205.252 um ) Energy:  2.8229 eV 
+Arrival time:  17.316 ns Arrival position: (163.062 um , 351.285 um ) Exit position: (167.426 um , 425.604 um ) Energy: 2.26654 eV 
+Arrival time: 11.1901 ns Arrival position: (379.845 um , -57.851 um ) Exit position: (367.361 um , -13.1042 um ) Energy: 2.77825 eV 
+Arrival time: 6.50899 ns Arrival position: (-339.334 um , 313.526 um ) Exit position: (-288.239 um , 242.501 um ) Energy: 2.54871 eV 
+Arrival time: 16.2806 ns Arrival position: (293.771 um , -324.183 um ) Exit position: (222.056 um , -339.873 um ) Energy: 2.62132 eV 
+Arrival time: 10.3867 ns Arrival position: (-46.9267 um , -318.549 um ) Exit position: (75.0348 um , -265.058 um ) Energy: 2.83519 eV 
+Arrival time: 10.0994 ns Arrival position: (-46.0023 um , 49.9825 um ) Exit position: (-1.96249 um , 9.11124 um ) Energy: 2.53122 eV 
+Arrival time: 20.4643 ns Arrival position: (47.7022 um , -131.108 um ) Exit position: (54.1749 um , -267.373 um ) Energy: 2.29993 eV 
+Arrival time: 7.97232 ns Arrival position: (-189.391 um , 74.2639 um ) Exit position: (-177.734 um , 207.091 um ) Energy:  2.8234 eV 
+Arrival time: 29.8433 ns Arrival position: (-155.888 um ,  199.76 um ) Exit position: (-93.7911 um , 156.309 um ) Energy: 2.74934 eV 
+Arrival time: 19.6571 ns Arrival position: (-301.378 um , -170.948 um ) Exit position: (-302.395 um , -225.011 um ) Energy: 2.74319 eV 
+Arrival time: 14.1534 ns Arrival position: (-72.7054 um , -38.9834 um ) Exit position: (-63.9373 um , -122.351 um ) Energy: 2.06815 eV 
+Arrival time: 18.3258 ns Arrival position: (327.676 um , -146.526 um ) Exit position: (246.042 um , -148.153 um ) Energy: 2.42083 eV 
+Arrival time: 8.71697 ns Arrival position: (24.7743 um , 464.799 um ) Exit position: (-120.848 um , 436.585 um ) Energy: 2.43592 eV 
+Arrival time: 16.9939 ns Arrival position: (-221.285 um , 517.207 um ) Exit position: (-182.951 um , 378.304 um ) Energy: 2.76305 eV 
+Arrival time:  30.148 ns Arrival position: (-128.815 um , -488.826 um ) Exit position: (-95.1336 um , -479.277 um ) Energy: 2.48696 eV 
+Arrival time: 19.2343 ns Arrival position: (248.429 um , 257.563 um ) Exit position: (294.712 um ,  282.52 um ) Energy: 2.52566 eV 
+Arrival time: 20.7493 ns Arrival position: (18.8885 um , -471.01 um ) Exit position: (10.1019 um , -487.737 um ) Energy: 2.74726 eV 
+Arrival time: 7.33428 ns Arrival position: ( 219.09 um , -148.62 um ) Exit position: (181.185 um , -176.361 um ) Energy: 2.88826 eV 
+Arrival time: 18.9392 ns Arrival position: (73.9112 um , 1.00819 um ) Exit position: (21.3364 um , 66.6254 um ) Energy:  2.4824 eV 
+Arrival time: 29.6653 ns Arrival position: (-175.252 um , 166.368 um ) Exit position: (-108.74 um , 207.302 um ) Energy: 2.80452 eV 
+Arrival time: 22.9112 ns Arrival position: (-269.094 um , -11.1477 um ) Exit position: (-185.135 um , 32.1372 um ) Energy: 2.67679 eV 
+Arrival time: 7.08001 ns Arrival position: (265.209 um , 146.081 um ) Exit position: (237.308 um , 209.119 um ) Energy: 2.60827 eV 
+Arrival time: 7.54202 ns Arrival position: (-260.399 um , -501.46 um ) Exit position: (-180.483 um , -437.216 um ) Energy: 2.62377 eV 
+Arrival time: 16.1248 ns Arrival position: (-241.54 um , -287.556 um ) Exit position: (-173.768 um , -296.276 um ) Energy: 2.65312 eV 
+Arrival time: 7.11691 ns Arrival position: (-186.301 um , 455.962 um ) Exit position: (-145.083 um , 474.413 um ) Energy: 2.82407 eV 
+Arrival time: 25.5131 ns Arrival position: (316.211 um , -2.46748 um ) Exit position: (306.223 um , 13.4351 um ) Energy: 2.82337 eV 
+Arrival time: 7.25855 ns Arrival position: (-221.318 um , -243.866 um ) Exit position: (-241.775 um , -299.533 um ) Energy: 2.77372 eV 
 --> Event 1 starts.
 
--------->Hits Collection: in this event there are 14 hits in the photon detector: 
-Arrival time: 39.3842 ns Arrival position: (-62.2657 um , 263.749 um ) Exit position: (-53.1601 um , 321.432 um ) Energy: 2.77938 eV 
-Arrival time: 19.4025 ns Arrival position: (87.6075 um ,  48.085 um ) Exit position: (148.043 um ,  46.814 um ) Energy: 2.22226 eV 
-Arrival time: 15.1246 ns Arrival position: (313.466 um , 134.546 um ) Exit position: (375.916 um , 151.017 um ) Energy: 2.71407 eV 
-Arrival time: 14.5772 ns Arrival position: (324.533 um , -10.8693 um ) Exit position: (249.682 um , 86.9925 um ) Energy: 2.47867 eV 
-Arrival time: 21.2268 ns Arrival position: (-83.8145 um , 289.638 um ) Exit position: (-49.3262 um ,  222.09 um ) Energy: 2.80661 eV 
-Arrival time: 19.4615 ns Arrival position: (69.9846 um , -189.188 um ) Exit position: (82.1605 um , -62.9274 um ) Energy: 2.32328 eV 
-Arrival time: 20.8223 ns Arrival position: (-344.388 um , -326.162 um ) Exit position: (-230.742 um , -272.376 um ) Energy: 2.65309 eV 
-Arrival time: 8.62335 ns Arrival position: (-317.408 um ,  105.45 um ) Exit position: (-363.562 um , -42.4219 um ) Energy: 2.68356 eV 
-Arrival time: 13.0388 ns Arrival position: (135.588 um , 236.463 um ) Exit position: (101.674 um , 127.805 um ) Energy: 2.37441 eV 
-Arrival time: 20.3612 ns Arrival position: (72.0926 um , -78.6041 um ) Exit position: (-20.5996 um , 744.065 nm ) Energy: 2.72899 eV 
-Arrival time: 8.97382 ns Arrival position: (68.2323 um , 226.502 um ) Exit position: (79.4597 um , 251.477 um ) Energy: 2.34579 eV 
-Arrival time:  22.787 ns Arrival position: (-474.862 um , 160.344 um ) Exit position: (-355.511 um , 222.472 um ) Energy: 2.59122 eV 
-Arrival time: 6.67046 ns Arrival position: (304.813 um , 302.234 um ) Exit position: (164.096 um , 379.294 um ) Energy: 2.84851 eV 
-Arrival time: 12.8795 ns Arrival position: (62.6281 um , -130.641 um ) Exit position: (-19.2976 um , -181.651 um ) Energy: 2.81405 eV 
+-------->Hits Collection: in this event there are 19 hits in the photon detector: 
+Arrival time: 13.0696 ns Arrival position: (-421.235 um , -139.11 um ) Exit position: (-398.683 um , 47.6986 um ) Energy: 2.90321 eV 
+Arrival time: 23.0719 ns Arrival position: (-212.119 um , 67.0713 um ) Exit position: (-295.581 um , 93.2695 um ) Energy: 2.18159 eV 
+Arrival time: 15.7678 ns Arrival position: (86.7972 um , -133.059 um ) Exit position: (97.7603 um , -10.1259 um ) Energy: 2.74592 eV 
+Arrival time: 20.7475 ns Arrival position: (-65.5488 um , 439.742 um ) Exit position: (-15.0228 um , 338.884 um ) Energy: 2.66483 eV 
+Arrival time: 29.6493 ns Arrival position: (133.182 um , 67.7895 um ) Exit position: ( 76.333 um , 2.06731 um ) Energy: 2.80513 eV 
+Arrival time:  8.3161 ns Arrival position: (-34.769 um , -257.385 um ) Exit position: (-3.27414 um , -315.942 um ) Energy: 2.75315 eV 
+Arrival time: 20.7334 ns Arrival position: (-37.8192 um , -525.243 um ) Exit position: (-32.9181 um , -423.624 um ) Energy: 2.78944 eV 
+Arrival time: 24.5599 ns Arrival position: (251.444 um , -110.224 um ) Exit position: ( 264.24 um , -60.4911 um ) Energy: 2.31511 eV 
+Arrival time: 10.5475 ns Arrival position: (228.143 um , 241.168 um ) Exit position: (230.867 um , 195.074 um ) Energy: 2.66714 eV 
+Arrival time: 13.7471 ns Arrival position: (259.928 um , -467.248 um ) Exit position: ( 167.18 um , -396.244 um ) Energy: 2.55988 eV 
+Arrival time: 25.8456 ns Arrival position: (105.388 um , 358.805 um ) Exit position: (179.793 um , 229.819 um ) Energy: 2.65266 eV 
+Arrival time: 6.81097 ns Arrival position: (305.429 um , 293.277 um ) Exit position: (299.838 um , 270.005 um ) Energy: 2.83797 eV 
+Arrival time: 14.0775 ns Arrival position: (10.2303 um ,  -332.1 um ) Exit position: (111.892 um , -437.205 um ) Energy: 2.84148 eV 
+Arrival time: 8.31132 ns Arrival position: (181.564 um , 478.642 um ) Exit position: (172.779 um , 438.612 um ) Energy: 2.44696 eV 
+Arrival time:  13.889 ns Arrival position: (112.912 um , -317.845 um ) Exit position: (29.5884 um , -288.229 um ) Energy: 2.27954 eV 
+Arrival time: 8.89566 ns Arrival position: (250.337 um , -305.249 um ) Exit position: (205.132 um , -223.197 um ) Energy: 2.40449 eV 
+Arrival time: 10.8459 ns Arrival position: (-253.291 um , -150.818 um ) Exit position: (-284.815 um , -136.43 um ) Energy:  2.6609 eV 
+Arrival time: 50.5144 ns Arrival position: (316.666 um , -1.06638 um ) Exit position: (382.664 um , -137.395 um ) Energy: 2.40903 eV 
+Arrival time: 11.9315 ns Arrival position: (221.885 um , -498.868 um ) Exit position: (245.667 um , -343.835 um ) Energy: 2.73494 eV 
 --> Event 2 starts.
 
--------->Hits Collection: in this event there are 9 hits in the photon detector: 
-Arrival time: 7.57257 ns Arrival position: ( 127.52 um , -379.724 um ) Exit position: (99.8075 um , -356.774 um ) Energy: 2.33317 eV 
-Arrival time: 6.19343 ns Arrival position: (168.881 um ,  144.71 um ) Exit position: (201.056 um , 15.7042 um ) Energy: 2.50888 eV 
-Arrival time: 66.1326 ns Arrival position: (-43.2106 um , -362.19 um ) Exit position: (60.1715 um , -351.892 um ) Energy: 2.16801 eV 
-Arrival time: 31.5966 ns Arrival position: (-196.938 um , -355.787 um ) Exit position: (-236.584 um , -206.913 um ) Energy: 2.48858 eV 
-Arrival time: 9.92684 ns Arrival position: ( -216.7 um , -311.055 um ) Exit position: (-144.376 um , -342.75 um ) Energy:  2.7399 eV 
-Arrival time: 12.9991 ns Arrival position: (-123.774 um , -45.3365 um ) Exit position: (-67.9121 um , -148.116 um ) Energy: 2.85626 eV 
-Arrival time: 14.6245 ns Arrival position: (7.92491 um , 23.4897 um ) Exit position: (84.3141 um , -7.73259 um ) Energy: 2.79285 eV 
-Arrival time: 11.6126 ns Arrival position: (79.1338 um , 64.9114 um ) Exit position: (-6.01024 um , 40.5797 um ) Energy: 2.77722 eV 
-Arrival time: 40.3291 ns Arrival position: (339.417 um , 169.683 um ) Exit position: (273.333 um ,  162.41 um ) Energy: 2.75355 eV 
+-------->Hits Collection: in this event there are 15 hits in the photon detector: 
+Arrival time:  10.743 ns Arrival position: (-283.105 um , 4.04219 um ) Exit position: (-374.208 um , -10.1182 um ) Energy: 2.36209 eV 
+Arrival time: 7.09175 ns Arrival position: ( 286.24 um , 112.916 um ) Exit position: (338.686 um , 12.5185 um ) Energy: 2.74326 eV 
+Arrival time: 6.19132 ns Arrival position: (-39.0858 um , -172.113 um ) Exit position: (-41.8741 um , -160.735 um ) Energy:  2.4585 eV 
+Arrival time: 24.8802 ns Arrival position: (328.709 um , -52.6142 um ) Exit position: (382.068 um , -131.698 um ) Energy: 2.83982 eV 
+Arrival time: 29.6467 ns Arrival position: (-347.108 um , 315.945 um ) Exit position: (-325.122 um , 132.923 um ) Energy: 2.73465 eV 
+Arrival time: 25.3484 ns Arrival position: (262.834 um , -385.323 um ) Exit position: (246.376 um , -402.438 um ) Energy: 2.63385 eV 
+Arrival time: 17.1425 ns Arrival position: (328.027 um , 324.073 um ) Exit position: (199.478 um , 277.502 um ) Energy: 2.69262 eV 
+Arrival time: 19.3401 ns Arrival position: ( 86.145 um , 4.36904 um ) Exit position: (-14.6351 um , 100.929 um ) Energy: 2.62089 eV 
+Arrival time: 7.63916 ns Arrival position: (52.0827 um , 68.5259 um ) Exit position: (121.195 um , 20.7547 um ) Energy: 2.35398 eV 
+Arrival time: 11.2172 ns Arrival position: (187.538 um , 158.023 um ) Exit position: (341.578 um , 144.684 um ) Energy: 2.78139 eV 
+Arrival time: 18.0768 ns Arrival position: (18.2754 um , -137.522 um ) Exit position: (21.3853 um , -108.978 um ) Energy: 2.57681 eV 
+Arrival time: 7.76789 ns Arrival position: (222.298 um , -100.545 um ) Exit position: (325.057 um , -41.3276 um ) Energy: 2.65845 eV 
+Arrival time: 6.32477 ns Arrival position: (129.697 um , -45.5093 um ) Exit position: (161.162 um , -78.1786 um ) Energy: 2.62075 eV 
+Arrival time: 22.6819 ns Arrival position: (309.701 um , -168.346 um ) Exit position: (335.206 um , -222.723 um ) Energy: 2.82856 eV 
+Arrival time: 28.5376 ns Arrival position: (-57.2915 um , -63.2351 um ) Exit position: (-42.8937 um , -22.3581 um ) Energy: 2.59089 eV 
 --> Event 3 starts.
 
--------->Hits Collection: in this event there are 15 hits in the photon detector: 
-Arrival time: 27.9165 ns Arrival position: (-35.3387 um , 79.9731 um ) Exit position: (-135.827 um , 86.0142 um ) Energy: 2.72144 eV 
-Arrival time: 6.71992 ns Arrival position: (377.591 um , -16.8212 um ) Exit position: (237.007 um , -69.8759 um ) Energy: 2.83097 eV 
-Arrival time: 12.3875 ns Arrival position: (166.563 um , -123.792 um ) Exit position: (201.042 um , -115.553 um ) Energy: 2.71188 eV 
-Arrival time: 30.9045 ns Arrival position: (-165.061 um , -24.4535 um ) Exit position: (-239.627 um , 5.80994 um ) Energy: 2.63682 eV 
-Arrival time:   23.41 ns Arrival position: (-131.927 um , 533.948 um ) Exit position: (-166.345 um , 385.689 um ) Energy: 2.54597 eV 
-Arrival time: 9.24753 ns Arrival position: (94.4546 um , 387.948 um ) Exit position: (-25.7259 um , 436.606 um ) Energy: 2.28744 eV 
-Arrival time: 10.6643 ns Arrival position: (-109.919 um , -320.762 um ) Exit position: (-154.673 um , -376.723 um ) Energy:  2.3736 eV 
-Arrival time: 37.1672 ns Arrival position: (-6.57489 um ,  383.95 um ) Exit position: (-31.4704 um , 357.359 um ) Energy: 2.87379 eV 
-Arrival time: 9.56492 ns Arrival position: (122.759 um , -51.5979 um ) Exit position: (245.829 um , -41.5041 um ) Energy:  2.5864 eV 
-Arrival time: 18.1747 ns Arrival position: (102.553 um , 208.656 um ) Exit position: (-39.7578 um , 267.987 um ) Energy:   2.231 eV 
-Arrival time: 19.6525 ns Arrival position: (-51.7803 um , 222.635 um ) Exit position: (-199.141 um ,  248.84 um ) Energy: 2.59621 eV 
-Arrival time: 17.0567 ns Arrival position: (97.4751 um , -207.42 um ) Exit position: (163.059 um , -168.73 um ) Energy: 2.80104 eV 
-Arrival time: 30.3164 ns Arrival position: (-237.985 um ,  157.38 um ) Exit position: (-276.206 um , 94.3576 um ) Energy: 2.79407 eV 
-Arrival time:  7.9078 ns Arrival position: (-53.3464 um , 30.3384 um ) Exit position: (-76.2371 um , 8.29823 um ) Energy: 2.68008 eV 
-Arrival time: 12.1321 ns Arrival position: (98.9113 um , -144.61 um ) Exit position: (100.228 um , -146.656 um ) Energy: 2.76248 eV 
+-------->Hits Collection: in this event there are 1 hits in the photon detector: 
+Arrival time: 10.5026 ns Arrival position: (-253.028 um ,  418.53 um ) Exit position: (-40.5718 um ,   430.6 um ) Energy: 2.45304 eV 
 --> Event 4 starts.
 
--------->Hits Collection: in this event there are 7 hits in the photon detector: 
-Arrival time: 15.1326 ns Arrival position: (-399.139 um , 121.764 um ) Exit position: (-215.26 um , 364.746 um ) Energy: 2.59584 eV 
-Arrival time: 18.6902 ns Arrival position: (30.8345 um , 169.637 um ) Exit position: (85.3596 um , 311.148 um ) Energy: 2.45111 eV 
-Arrival time: 6.72707 ns Arrival position: (-412.294 um , -20.2158 um ) Exit position: (-341.811 um , -33.0303 um ) Energy: 2.82618 eV 
-Arrival time: 27.0186 ns Arrival position: ( 168.63 um , -436.804 um ) Exit position: (115.214 um , -402.843 um ) Energy: 2.39434 eV 
-Arrival time: 9.84285 ns Arrival position: (33.0353 um , -476.779 um ) Exit position: (193.549 um , -429.84 um ) Energy: 2.18721 eV 
-Arrival time: 10.9023 ns Arrival position: (61.0515 um , 234.826 um ) Exit position: (84.7728 um , 125.626 um ) Energy: 2.35703 eV 
-Arrival time: 7.55848 ns Arrival position: (117.089 um , 543.996 um ) Exit position: ( 18.048 um , 417.813 um ) Energy: 2.85084 eV 
+-------->Hits Collection: in this event there are 2 hits in the photon detector: 
+Arrival time: 10.7242 ns Arrival position: (276.698 um , 259.672 um ) Exit position: (265.258 um , 357.442 um ) Energy: 2.20268 eV 
+Arrival time: 11.9348 ns Arrival position: (-53.475 um , 90.7825 um ) Exit position: (-24.5817 um , 51.9509 um ) Energy:  2.1355 eV 
 --> Event 5 starts.
 
--------->Hits Collection: in this event there are 3 hits in the photon detector: 
-Arrival time: 5.44339 ns Arrival position: (-41.2209 um , -462.953 um ) Exit position: (-13.0291 um , -334.177 um ) Energy: 2.50338 eV 
-Arrival time: 5.38233 ns Arrival position: (-32.7852 um , -382.594 um ) Exit position: (-9.64271 um , -497.696 um ) Energy: 2.57155 eV 
-Arrival time: 5.60153 ns Arrival position: ( -237.9 um , -279.533 um ) Exit position: (-339.829 um , -147.855 um ) Energy: 2.15401 eV 
+-------->Hits Collection: in this event there are 0 hits in the photon detector: 
 --> Event 6 starts.
 
--------->Hits Collection: in this event there are 0 hits in the photon detector: 
+-------- WWWW ------- G4Exception-START -------- WWWW -------
+*** G4Exception : OpBoun06
+      issued by : G4OpBoundaryProcess
+G4OpBoundaryProcess: Opticalphoton step length: 1.33242e-09 mm.
+This is larger than the threshold 1e-09 mm to set status StepTooSmall.
+Boundary scattering may be incorrect. 
+
+*** This is just a warning message. ***
+-------- WWWW -------- G4Exception-END --------- WWWW -------
+
+
+-------->Hits Collection: in this event there are 35 hits in the photon detector: 
+Arrival time: 15.3661 ns Arrival position: (-61.8819 um , -583.214 um ) Exit position: (-164.927 um , -396.21 um ) Energy: 2.28735 eV 
+Arrival time: 7.05078 ns Arrival position: (-189.462 um , 186.848 um ) Exit position: (-215.708 um , 205.804 um ) Energy: 2.84478 eV 
+Arrival time: 7.92132 ns Arrival position: (-387.692 um , -34.6379 um ) Exit position: (-301.686 um , -130.892 um ) Energy: 2.48206 eV 
+Arrival time: 16.1396 ns Arrival position: (5.06636 um , 39.3817 um ) Exit position: (80.5287 um , 150.492 um ) Energy: 2.76809 eV 
+Arrival time: 35.8005 ns Arrival position: (-219.298 um , -69.6266 um ) Exit position: (-159.24 um , -76.941 um ) Energy: 2.47553 eV 
+Arrival time: 28.1827 ns Arrival position: (-370.545 um , 18.6063 um ) Exit position: (-294.325 um , 25.8262 um ) Energy:  2.3943 eV 
+Arrival time: 32.7515 ns Arrival position: (-151.79 um , -399.271 um ) Exit position: (-67.3959 um , -410.47 um ) Energy: 2.70581 eV 
+Arrival time:  6.6922 ns Arrival position: ( -15.65 um , -41.9446 um ) Exit position: (-124.967 um , -152.321 um ) Energy: 2.46651 eV 
+Arrival time: 14.2528 ns Arrival position: (179.172 um , 208.492 um ) Exit position: (220.084 um , 261.135 um ) Energy: 2.45832 eV 
+Arrival time: 29.2541 ns Arrival position: (409.896 um , -95.6687 um ) Exit position: (329.286 um , -99.6382 um ) Energy: 2.82977 eV 
+Arrival time: 12.7769 ns Arrival position: (354.004 um , 47.7473 um ) Exit position: ( 281.02 um , 84.4834 um ) Energy: 2.79665 eV 
+Arrival time: 13.2024 ns Arrival position: (381.572 um , -247.672 um ) Exit position: (275.717 um , -198.534 um ) Energy: 2.59829 eV 
+Arrival time:  27.567 ns Arrival position: (-224.495 um , 360.668 um ) Exit position: (-164.166 um , 359.911 um ) Energy: 2.46799 eV 
+Arrival time: 18.8477 ns Arrival position: (289.985 um , 212.846 um ) Exit position: (258.042 um , 211.111 um ) Energy:  2.6572 eV 
+Arrival time: 13.6984 ns Arrival position: (-162.516 um , 58.6617 um ) Exit position: (-68.9041 um , 103.975 um ) Energy: 2.57884 eV 
+Arrival time: 11.8686 ns Arrival position: (-59.734 um , -50.2063 um ) Exit position: (-122.934 um , -21.0538 um ) Energy: 2.84679 eV 
+Arrival time: 8.39226 ns Arrival position: (242.371 um , 116.343 um ) Exit position: ( 228.96 um , 100.057 um ) Energy: 2.57481 eV 
+Arrival time: 15.9737 ns Arrival position: (-274.088 um , 234.866 um ) Exit position: (-198.89 um , 190.176 um ) Energy: 2.18525 eV 
+Arrival time: 11.5036 ns Arrival position: (-108.576 um , -55.2622 um ) Exit position: (-44.8495 um , -58.887 um ) Energy: 2.63367 eV 
+Arrival time: 20.1399 ns Arrival position: (81.1737 um , -230.684 um ) Exit position: (139.076 um , -116.708 um ) Energy: 2.48115 eV 
+Arrival time: 9.26436 ns Arrival position: (-337.605 um , 124.547 um ) Exit position: (-313.551 um , 80.5539 um ) Energy: 2.60015 eV 
+Arrival time: 31.4939 ns Arrival position: (-189.645 um , -17.5966 um ) Exit position: (-98.8658 um , -128.356 um ) Energy: 2.79594 eV 
+Arrival time: 8.92506 ns Arrival position: (-158.124 um , 265.774 um ) Exit position: (-233.146 um , 303.345 um ) Energy: 2.55376 eV 
+Arrival time: 21.2418 ns Arrival position: (-143.432 um , -102.82 um ) Exit position: (-258.671 um , -84.5387 um ) Energy: 2.47402 eV 
+Arrival time: 20.0076 ns Arrival position: (-80.1436 um , -266.749 um ) Exit position: (27.2361 um , -207.389 um ) Energy: 2.55152 eV 
+Arrival time: 20.5516 ns Arrival position: (10.1778 um , 186.176 um ) Exit position: (-60.5024 um , 185.589 um ) Energy: 2.45862 eV 
+Arrival time: 7.69065 ns Arrival position: (111.859 um , 441.447 um ) Exit position: ( 172.83 um , 415.025 um ) Energy: 2.68548 eV 
+Arrival time: 16.5557 ns Arrival position: (11.8032 um , -170.599 um ) Exit position: (-83.6873 um , -268.434 um ) Energy: 2.50418 eV 
+Arrival time: 15.4819 ns Arrival position: (177.148 um , -186.916 um ) Exit position: (217.037 um , -167.228 um ) Energy: 2.90873 eV 
+Arrival time: 7.35706 ns Arrival position: (195.215 um , 6.10295 um ) Exit position: (226.791 um , 28.7915 um ) Energy: 2.76654 eV 
+Arrival time:  18.642 ns Arrival position: (-206.633 um , -264.083 um ) Exit position: (-301.321 um , -255.635 um ) Energy: 2.62296 eV 
+Arrival time: 7.02163 ns Arrival position: (-269.301 um , 272.012 um ) Exit position: (-332.162 um , 267.872 um ) Energy: 2.54734 eV 
+Arrival time: 34.6877 ns Arrival position: (284.343 um , -20.6055 um ) Exit position: (269.881 um , 75.2979 um ) Energy: 2.49323 eV 
+Arrival time: 8.91624 ns Arrival position: (-310.389 um , -305.107 um ) Exit position: (-342.103 um , -282.899 um ) Energy: 2.74998 eV 
+Arrival time: 15.3788 ns Arrival position: (-35.5217 um , -218.828 nm ) Exit position: (-140.721 um , 53.4153 um ) Energy: 2.79132 eV 
 --> Event 7 starts.
 
--------->Hits Collection: in this event there are 12 hits in the photon detector: 
-Arrival time: 5.50163 ns Arrival position: (-477.603 um , -301.412 um ) Exit position: (-348.555 um , -232.212 um ) Energy: 2.66927 eV 
-Arrival time: 5.46565 ns Arrival position: (156.574 um , -175.06 um ) Exit position: (255.524 um , -71.8437 um ) Energy: 2.87659 eV 
-Arrival time: 51.1493 ns Arrival position: (103.959 um , -139.457 um ) Exit position: (118.196 um , -166.578 um ) Energy: 2.74837 eV 
-Arrival time: 14.4773 ns Arrival position: (93.5707 um , -193.117 um ) Exit position: (97.4818 um , -86.8586 um ) Energy: 2.75549 eV 
-Arrival time:  11.668 ns Arrival position: (79.9681 um , -38.6136 um ) Exit position: (78.9155 um , -111.794 um ) Energy: 2.38849 eV 
-Arrival time: 6.29999 ns Arrival position: (290.311 um , -285.062 um ) Exit position: (310.817 um , -238.834 um ) Energy: 2.54078 eV 
-Arrival time: 12.0242 ns Arrival position: (61.1032 um , -206.668 um ) Exit position: ( 170.54 um , -277.182 um ) Energy: 2.58497 eV 
-Arrival time: 12.7383 ns Arrival position: (153.198 um , -274.673 um ) Exit position: (168.535 um , -263.09 um ) Energy: 2.40661 eV 
-Arrival time: 11.4497 ns Arrival position: (95.5889 um , 467.758 um ) Exit position: (111.783 um , 328.608 um ) Energy: 2.70307 eV 
-Arrival time: 16.2096 ns Arrival position: (284.352 um , 444.216 um ) Exit position: (249.635 um ,   385.9 um ) Energy: 2.92007 eV 
-Arrival time: 9.56868 ns Arrival position: (-239.918 um , -126.506 um ) Exit position: (-127.498 um , -117.925 um ) Energy: 2.69338 eV 
-Arrival time: 42.5629 ns Arrival position: (-163.703 um , -113.404 um ) Exit position: (-216.835 um , -221.248 um ) Energy:  2.3911 eV 
+-------->Hits Collection: in this event there are 1 hits in the photon detector: 
+Arrival time: 5.75424 ns Arrival position: (52.0956 um , 284.797 um ) Exit position: (76.7369 um , 402.257 um ) Energy:  2.9015 eV 
 --> Event 8 starts.
 
--------->Hits Collection: in this event there are 3 hits in the photon detector: 
-Arrival time: 5.19372 ns Arrival position: (-54.5245 um , -114.564 um ) Exit position: (-126.347 um , -88.2362 um ) Energy:  2.7574 eV 
-Arrival time: 4.97809 ns Arrival position: (-233.528 um , 380.103 um ) Exit position: (-236.932 um , 367.162 um ) Energy: 2.00375 eV 
-Arrival time: 5.84403 ns Arrival position: (-157.53 um , 550.755 um ) Exit position: (52.2777 um , 455.149 um ) Energy: 2.32624 eV 
+-------->Hits Collection: in this event there are 0 hits in the photon detector: 
 --> Event 9 starts.
 
--------->Hits Collection: in this event there are 0 hits in the photon detector: 
+-------->Hits Collection: in this event there are 14 hits in the photon detector: 
+Arrival time: 10.6619 ns Arrival position: (-116.668 um , 250.557 um ) Exit position: (-223.592 um , 197.461 um ) Energy: 2.65352 eV 
+Arrival time: 7.34323 ns Arrival position: (-214.855 um , -151.625 um ) Exit position: (-175.983 um , -141.238 um ) Energy: 2.41964 eV 
+Arrival time: 23.5847 ns Arrival position: (26.1701 um , 230.533 um ) Exit position: (  31.71 um , 349.769 um ) Energy: 2.69054 eV 
+Arrival time:  16.473 ns Arrival position: (258.634 um , -117.564 um ) Exit position: (211.987 um , -169.436 um ) Energy: 2.91432 eV 
+Arrival time: 10.7483 ns Arrival position: (154.913 um , -179.446 um ) Exit position: (140.194 um , -72.8411 um ) Energy: 2.67312 eV 
+Arrival time: 13.6009 ns Arrival position: (-69.9707 um , -69.539 um ) Exit position: ( -141.4 um , 5.07236 um ) Energy: 2.64099 eV 
+Arrival time: 42.6807 ns Arrival position: (373.388 um , 177.035 um ) Exit position: (283.295 um ,   194.7 um ) Energy: 2.67027 eV 
+Arrival time: 9.03561 ns Arrival position: (63.7246 um , -110.306 um ) Exit position: (-11.7926 um , -27.4079 um ) Energy:  2.7409 eV 
+Arrival time: 18.0428 ns Arrival position: (-320.671 um , 61.2287 um ) Exit position: (-168.112 um , 71.4695 um ) Energy: 2.61146 eV 
+Arrival time: 12.0585 ns Arrival position: ( 251.73 um , 252.391 um ) Exit position: (355.789 um , 22.3322 um ) Energy: 2.84541 eV 
+Arrival time: 8.01255 ns Arrival position: (156.262 um , -148.884 um ) Exit position: (204.544 um , -211.422 um ) Energy: 2.72413 eV 
+Arrival time: 7.58173 ns Arrival position: (184.265 um , -174.04 um ) Exit position: (61.4409 um , -85.4022 um ) Energy: 2.58174 eV 
+Arrival time: 20.9926 ns Arrival position: (14.8141 um , 194.956 um ) Exit position: (-19.2527 um , 178.639 um ) Energy: 2.71121 eV 
+Arrival time: 7.33859 ns Arrival position: (27.7099 um ,  95.329 um ) Exit position: (-86.9723 um , 18.3386 um ) Energy: 2.75496 eV 
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=2.800000s Real=2.854887s Sys=0.000000s
+  User=6.060000s Real=6.074785s Sys=0.000000s
 
  ----> print histograms statistics for the entire run 
 
- Mean number of photons detected/event: 6.5 rms = 5.42679
+ Mean number of photons detected/event: 13.6 rms = 16.0137
 ... write file : wls.root - done
 ... close file : wls.root - done
 
  ======================== run summary =====================
 Average number per event:
- TIR:          5.79e+04 +- 5.41e+04
- Exiting:      1.42e+05 +- 1.38e+05
- Escaped Mid:  133 +- 124
- Escaped End:  6.7 +- 5.55
- Bounced:      5.56e+03 +- 5.41e+03
+ TIR:          1.42e+05 +- 1.77e+05
+ Exiting:      3.19e+05 +- 3.86e+05
+ Escaped Mid:  284 +- 346
+ Escaped End:  13.8 +- 16.1
+ Bounced:      1.14e+04 +- 1.37e+04
  WLS Bounce:   0 +- 0
- Clad1 Bounce: 3.74e+03 +- 3.64e+03
+ Clad1 Bounce: 7.68e+03 +- 9.24e+03
  Clad2 Bounce: 0 +- 0
- Reflected:    8.27e+03 +- 8.81e+03
- Escaped:      0.2 +- 0.4
- Mirror:       7.9 +- 9.09
- Detector hit: 6.5 +- 5.43
+ Reflected:    1.77e+04 +- 2.21e+04
+ Escaped:      0.2 +- 0.6
+ Mirror:       14.7 +- 17.4
+ Detector hit: 13.6 +- 16
 
 Graphics systems deleted.
 Visualization Manager deleting...
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 14 of which, static: 0
-Dynamic pools deleted: 14 / Total memory freed: 1.1 MB
+Dynamic pools deleted: 14 / Total memory freed: 1.3 MB
 ============================================================

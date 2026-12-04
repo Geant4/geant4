@@ -28,37 +28,36 @@
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
 
-#ifndef G4PhantomHeadBuilder_h
-#define G4PhantomHeadBuilder_h 1
+#ifndef G4PHANTOMHEADBUILDER_H
+#define G4PHANTOMHEADBUILDER_H
 
-#include "G4VPhysicalVolume.hh"
 #include "G4BasePhantomBuilder.hh"
+#include "G4VPhysicalVolume.hh"
 #include "globals.hh"
 
 class G4BasePhantomBuilder;
 class G4VPhysicalVolume;
 class G4VBodyFactory;
-class G4PhantomHeadBuilder: public G4BasePhantomBuilder
+class G4PhantomHeadBuilder : public G4BasePhantomBuilder
 {
-public:
-  G4PhantomHeadBuilder();
-  ~G4PhantomHeadBuilder();
+  public:
+    G4PhantomHeadBuilder();
+    ~G4PhantomHeadBuilder();
 
-  void BuildHead(const G4String&,G4bool,G4bool);
-  void BuildSkull(const G4String&,G4bool,G4bool);
-  void BuildBrain(const G4String&,G4bool,G4bool);
+    void BuildHead(const G4String&, G4bool, G4bool);
+    void BuildSkull(const G4String&, G4bool, G4bool);
+    void BuildBrain(const G4String&, G4bool, G4bool);
 
-  void SetModel(G4String);
-  void SetMotherVolume(G4VPhysicalVolume*);
+    void SetModel(G4String);
+    void SetMotherVolume(G4VPhysicalVolume*);
 
+    G4VPhysicalVolume* GetPhantom();
 
-G4VPhysicalVolume* GetPhantom();
+  protected:
+    G4VBodyFactory* fBody;
+    G4String fModel;
 
-protected: 
-  G4VBodyFactory* fBody;
-  G4String fModel;
-
-  G4VPhysicalVolume* fMotherVolume;
-  G4VPhysicalVolume* fHeadVolume;
+    G4VPhysicalVolume* fMotherVolume;
+    G4VPhysicalVolume* fHeadVolume;
 };
 #endif

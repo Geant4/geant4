@@ -1,10 +1,10 @@
-# 									
+#
 # Decays of As74 in analog and vr modes
 #
-#  In this simulation daughter nuclei are not decayed 
-#  As74 has a rather complicated decay scheme in beta-, beta+ and EC   
+#  In this simulation daughter nuclei are not decayed
+#  As74 has a rather complicated decay scheme in beta-, beta+ and EC
 #
-#                                                                         
+#
 /control/verbose 2
 /run/verbose 1
 #
@@ -30,8 +30,8 @@
 /gun/ion 33 74
 #
 # limit the decay chain
-/process/had/rdm/nucleusLimits 74 74 33 33  
-# 
+/process/had/rdm/nucleusLimits 74 74 33 33
+#
 #  Analogue MC
 /analysis/setFileName as74
 /analysis/h1/set 6 100 0. 5. MeV
@@ -42,9 +42,3 @@
 /analysis/setFileName as74-b
 /process/had/rdm/analogueMC 0
 /run/beamOn 10
-
-
-
-
-
-

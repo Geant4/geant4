@@ -36,7 +36,7 @@ import java.io.IOException;
 */
 
 
-public class plotResults 
+public class plotResults
 {
    public static void main(String[] argv) throws IOException
       {
@@ -48,7 +48,7 @@ public class plotResults
 
       IAnalysisFactory af = IAnalysisFactory.create();
       ITree tree = af.createTreeFactory().create(fileName,"xml");
-      
+
       IHistogram1D h1 = (IHistogram1D) tree.find("1");
       IHistogram1D h2 = (IHistogram1D) tree.find("2");
       IHistogram1D h3 = (IHistogram1D) tree.find("3");

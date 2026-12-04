@@ -87,7 +87,8 @@ G4MonopolePhysicsMessenger::~G4MonopolePhysicsMessenger()
 
 void G4MonopolePhysicsMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fPhysicsCmd) {
+  if (command == fPhysicsCmd)
+  {
     G4double q, m;
     G4double mass;
     G4String unts;

@@ -28,38 +28,38 @@
 // Description: A class for control of the Magnetic Field of the detector.
 //              The field is assumed to be uniform.
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalMagneticField_H
-#define CCalMagneticField_H 1
+#ifndef CCALMAGNETICFIELD_H
+#define CCALMAGNETICFIELD_H
 
-#include "G4UniformMagField.hh"
 #include "G4ThreeVector.hh"
+#include "G4UniformMagField.hh"
 class G4FieldManager;
 
-class CCalMagneticField: public G4MagneticField
+class CCalMagneticField : public G4MagneticField
 {
-public:
-  CCalMagneticField(const G4String &name);
-  ~CCalMagneticField();  
-      
-  // Access functions
-  void MagneticField(const G4double Point[3], G4double Bfield[3]) const;
-  CLHEP::Hep3Vector MagneticField(const CLHEP::Hep3Vector Point) const;
-  virtual void GetFieldValue(const G4double Point[3], G4double* Bfield) const;
-  G4double GetConstantFieldvalue() const {return fval;}
+  public:
+    CCalMagneticField(const G4String& name);
+    ~CCalMagneticField();
 
-protected:
-  // Find the global Field Manager
-  G4FieldManager* GetGlobalFieldManager(); 
+    // Access functions
+    void MagneticField(const G4double Point[3], G4double Bfield[3]) const;
+    CLHEP::Hep3Vector MagneticField(const CLHEP::Hep3Vector Point) const;
+    virtual void GetFieldValue(const G4double Point[3], G4double* Bfield) const;
+    G4double GetConstantFieldvalue() const { return fval; }
 
-private:
-  G4double   fval;             // Field value
-  G4int      npts;             // Number of poinst
-  G4double   xoff;             // Offset
-  G4double*  pos;              // Position
-  G4double*  slope;            // Slope
-  G4double*  intercept;        // Intercept
-  
-  G4int fVerbosity;
+  protected:
+    // Find the global Field Manager
+    G4FieldManager* GetGlobalFieldManager();
+
+  private:
+    G4double fval;  // Field value
+    G4int npts;  // Number of poinst
+    G4double xoff;  // Offset
+    G4double* pos;  // Position
+    G4double* slope;  // Slope
+    G4double* intercept;  // Intercept
+
+    G4int fVerbosity;
 };
 
 #endif

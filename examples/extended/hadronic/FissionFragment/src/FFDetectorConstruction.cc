@@ -181,7 +181,7 @@ G4VPhysicalVolume* FFDetectorConstruction::Construct()
                                           0.0 * deg,  // start angle
                                           360.0 * deg);  // end angle
   G4LogicalVolume* const logicalTankH2O = new G4LogicalVolume(solidTankH2O,  // the solid volume
-                                                              fAluminum,  // the material
+                                                              fAluminum,  // fWater ? the material
                                                               solidTankH2O->GetName());  // the name
   // Shift up so that the top of the water is at the bottom of the air
   const G4double centerOfH2O = (tankH - tankH2OH) * 0.5 - tankAirH;
@@ -239,26 +239,39 @@ G4VPhysicalVolume* FFDetectorConstruction::Construct()
 
   position.setZ(0.0);
   fCopyNumber = 0;
-  for (double x = 0.0; x <= plateRadius; x += xSpacing) {
+  for (double x = 0.0; x <= plateRadius; x += xSpacing)
+  {
     // 5 rows of plates
-    for (double y = 0.0; y <= plateRadius; y += ySpacing) {
+    for (double y = 0.0; y <= plateRadius; y += ySpacing)
+    {
       placeMe = false;
 
       // Fuel plate must be completely within the radius to be placed
-      if (std::sqrt(x * x + y * y) < plateRadius) {
+      if (std::sqrt(x * x + y * y) < plateRadius)
+      {
         // Leave a 1 inch radius opening in the middle for the neutron
         // source
-        if (std::sqrt(x * x + y * y) > 1.0 * inch) {
+        if (std::sqrt(x * x + y * y) > 1.0 * inch)
+        {
           placeMe = true;
         }
       }
 
-      if (placeMe) {
+      if (placeMe)
+      {
         PlaceFuelPlate(x, y, logicalPlate, logicalTankH2O);
-        PlaceFuelPlate(x, -y, logicalPlate, logicalTankH2O);
-        if (x > 0.0) {
+        // Reflect only off-axis plates to avoid coincident copies at y = 0.
+        if (y > 0.0)
+        {
+          PlaceFuelPlate(x, -y, logicalPlate, logicalTankH2O);
+        }
+        if (x > 0.0)
+        {
           PlaceFuelPlate(-x, y, logicalPlate, logicalTankH2O);
-          PlaceFuelPlate(-x, -y, logicalPlate, logicalTankH2O);
+          if (y > 0.0)
+          {
+            PlaceFuelPlate(-x, -y, logicalPlate, logicalTankH2O);
+          }
         }
       }
     }

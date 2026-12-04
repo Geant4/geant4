@@ -42,12 +42,12 @@
 
 #include "PhysicsList.hh"
 
-#include "G4SystemOfUnits.hh"
-#include "G4EmStandardPhysics_option4.hh"
-#include "G4EmDNAPhysics_option2.hh"
 #include "G4DecayPhysics.hh"
-#include "G4RadioactiveDecayPhysics.hh"
+#include "G4EmDNAPhysics_option2.hh"
+#include "G4EmStandardPhysics_option4.hh"
 #include "G4PhysicsConstructorRegistry.hh"
+#include "G4RadioactiveDecayPhysics.hh"
+#include "G4SystemOfUnits.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -58,24 +58,23 @@ G4VPhysicsConstructor* GetPhysicsConstructor(const G4String& name)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PhysicsList::PhysicsList():G4VModularPhysicsList()
+PhysicsList::PhysicsList() : G4VModularPhysicsList()
 {
   defaultCutValue = 1. * nm;
   SetVerboseLevel(0);
   RegisterPhysics(new G4EmStandardPhysics_option4());
-  //RegisterPhysics(new G4EmDNAPhysics_option2());
-  //RegisterPhysics(new G4DecayPhysics());
-  //RegisterPhysics(new G4RadioactiveDecayPhysics());
+  // RegisterPhysics(new G4EmDNAPhysics_option2());
+  // RegisterPhysics(new G4DecayPhysics());
+  // RegisterPhysics(new G4RadioactiveDecayPhysics());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PhysicsList::~PhysicsList()
-{}
+PhysicsList::~PhysicsList() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::SetCuts()
 {
-   SetCutsWithDefault();
+  SetCutsWithDefault();
 }

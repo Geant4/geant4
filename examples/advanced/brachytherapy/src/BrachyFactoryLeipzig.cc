@@ -33,35 +33,37 @@
 //    *******************************
 //
 //
-#include "BrachyDetectorMessenger.hh"
-#include "BrachyDetectorConstructionLeipzig.hh"
-#include "globals.hh"
 #include "BrachyFactoryLeipzig.hh"
-#include "G4ParticleTable.hh"
-#include "Randomize.hh"  
-#include "G4Event.hh"
-#include "G4ParticleGun.hh"
-#include "G4IonTable.hh"
-#include "G4UImanager.hh"
-#include "G4RunManager.hh" 
 
-BrachyFactoryLeipzig:: BrachyFactoryLeipzig()
+#include "BrachyDetectorConstructionLeipzig.hh"
+#include "BrachyDetectorMessenger.hh"
+
+#include "G4Event.hh"
+#include "G4IonTable.hh"
+#include "G4ParticleGun.hh"
+#include "G4ParticleTable.hh"
+#include "G4RunManager.hh"
+#include "G4UImanager.hh"
+#include "Randomize.hh"
+#include "globals.hh"
+
+BrachyFactoryLeipzig::BrachyFactoryLeipzig()
 {
- fLeipzigSource = new  BrachyDetectorConstructionLeipzig();
+  fLeipzigSource = new BrachyDetectorConstructionLeipzig();
 }
 
-BrachyFactoryLeipzig:: ~BrachyFactoryLeipzig()
+BrachyFactoryLeipzig::~BrachyFactoryLeipzig()
 {
   delete fLeipzigSource;
 }
 
 void BrachyFactoryLeipzig::CreateSource(G4VPhysicalVolume* mother)
 {
-  fLeipzigSource -> ConstructLeipzig(mother);
+  fLeipzigSource->ConstructLeipzig(mother);
 }
 
 void BrachyFactoryLeipzig::CleanSource()
 {
-  fLeipzigSource -> CleanLeipzigApplicator();
-  fLeipzigSource = nullptr; 
+  fLeipzigSource->CleanLeipzigApplicator();
+  fLeipzigSource = nullptr;
 }

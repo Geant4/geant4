@@ -41,17 +41,16 @@
 
 // Geant4 headers:
 #include "G4HCofThisEvent.hh"
-#include "G4Step.hh"
-#include "G4ThreeVector.hh"
 #include "G4SDManager.hh"
-#include "G4ios.hh"
+#include "G4Step.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "G4ios.hh"
 // project headers
 #include "InteractionSD.hh"
 #include "ParticleChange.hh"
 
-InteractionSD::InteractionSD(G4String name)
-  : G4VSensitiveDetector(name)
+InteractionSD::InteractionSD(G4String name) : G4VSensitiveDetector(name)
 {
   G4String HCname = name + "_HC";
   collectionName.insert(HCname);
@@ -71,10 +70,10 @@ void InteractionSD::Initialize(G4HCofThisEvent* HCE)
   G4cout << "Hits Collection capacity:  " << HCE->GetCapacity() << G4endl;
   fInteractionHitsCollection =
     new InteractionHitsCollection(SensitiveDetectorName, collectionName[0]);
-  if(fHCID < 0)
+  if (fHCID < 0)
   {
-    G4cout << "InteractionSD::Initialize:  " << SensitiveDetectorName << "   "
-           << collectionName[0] << G4endl;
+    G4cout << "InteractionSD::Initialize:  " << SensitiveDetectorName << "   " << collectionName[0]
+           << G4endl;
     fHCID = G4SDManager::GetSDMpointer()->GetCollectionID(collectionName[0]);
   }
   HCE->AddHitsCollection(fHCID, fInteractionHitsCollection);
@@ -85,31 +84,31 @@ void InteractionSD::Initialize(G4HCofThisEvent* HCE)
 G4bool InteractionSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 {
   G4int nsc = fFirstInter->GetNumberOfSecondaries();
-  if(nsc > 0)
+  if (nsc > 0)
   {
-    for(G4int i = 0; i < nsc; i++)
+    for (G4int i = 0; i < nsc; i++)
     {
       delete fFirstInter->GetSecondary(i);
     }
     fFirstInter->Clear();
   }
   nsc = fOtherInter->GetNumberOfSecondaries();
-  if(nsc > 0)
+  if (nsc > 0)
   {
-    for(G4int i = 0; i < nsc; i++)
+    for (G4int i = 0; i < nsc; i++)
     {
       delete fOtherInter->GetSecondary(i);
     }
     fOtherInter->Clear();
   }
   const std::vector<const G4Track*>* secs = aStep->GetSecondaryInCurrentStep();
-  G4int nsec                              = secs->size();
-  for(G4int i = 0; i < nsec; i++)
+  G4int nsec = secs->size();
+  for (G4int i = 0; i < nsec; i++)
   {
     G4Track* tr = new G4Track(*((*secs)[i]));
-    if(aStep->GetTrack()->GetTrackStatus() != fAlive)  // track looses identity
+    if (aStep->GetTrack()->GetTrackStatus() != fAlive)  // track looses identity
     {
-      if(aStep->GetTrack()->GetParentID() == 0)  // primary track
+      if (aStep->GetTrack()->GetParentID() == 0)  // primary track
       {
         fFirstInter->AddSecondary(tr);
       }
@@ -120,16 +119,16 @@ G4bool InteractionSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
     }
   }  // end loop over secondaries
   G4int NSec = fFirstInter->GetNumberOfSecondaries();
-  if(NSec > 0)
+  if (NSec > 0)
   {
     const G4DynamicParticle* sec = 0;
-    for(G4int i = 0; i < NSec; i++)
+    for (G4int i = 0; i < NSec; i++)
     {
       sec = fFirstInter->GetSecondary(i)->GetDynamicParticle();
-      const G4String& pname  = sec->GetDefinition()->GetParticleName();
-      G4double pmom          = (sec->GetTotalMomentum()) / GeV;
-      G4double Ekin          = (sec->GetKineticEnergy()) / GeV;
-      G4double theta         = (sec->GetMomentum()).theta();
+      const G4String& pname = sec->GetDefinition()->GetParticleName();
+      G4double pmom = (sec->GetTotalMomentum()) / GeV;
+      G4double Ekin = (sec->GetKineticEnergy()) / GeV;
+      G4double theta = (sec->GetMomentum()).theta();
       InteractionHit* newHit = new InteractionHit(pname, pmom, Ekin, theta);
       fInteractionHitsCollection->insert(newHit);
     }

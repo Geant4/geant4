@@ -26,8 +26,8 @@
 /// \file RunAction.hh
 /// \brief Definition of the B4b::RunAction class
 
-#ifndef B4bRunAction_h
-#define B4bRunAction_h 1
+#ifndef B4BRUNACTION_H
+#define B4BRUNACTION_H
 
 #include "G4UserRunAction.hh"
 

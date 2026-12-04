@@ -102,7 +102,8 @@ void PrintAvailable(G4int verbosity)
   factory.PrintAvailablePhysLists();
 
   // if user asked for extra verbosity then print physics ctors as well
-  if (verbosity > 1) {
+  if (verbosity > 1)
+  {
     G4cout << G4endl;
     G4cout << "extensibleFactory: "
            << "here are the available physics ctors that can be added:" << G4endl;
@@ -132,7 +133,8 @@ int main(int argc, char** argv)
 {
   // Evaluate arguments
   //
-  if (argc > 13) {
+  if (argc > 13)
+  {
     PrintUsage(0);
     return 1;
   }
@@ -147,7 +149,8 @@ int main(int argc, char** argv)
 #endif
   G4int verbosity = 0;
 
-  for (G4int i = 1; i < argc; i = i + 2) {
+  for (G4int i = 1; i < argc; i = i + 2)
+  {
     G4String g4argv(argv[i]);  // convert only once
     if (g4argv == "-m")
       macro = argv[i + 1];
@@ -156,19 +159,23 @@ int main(int argc, char** argv)
     else if (g4argv == "-p")
       physListName = argv[i + 1];
 #ifdef G4MULTITHREADED
-    else if (g4argv == "-t") {
+    else if (g4argv == "-t")
+    {
       nofThreads = G4UIcommand::ConvertToInt(argv[i + 1]);
     }
 #endif
-    else if (g4argv == "-v" || g4argv == "--verbose") {
+    else if (g4argv == "-v" || g4argv == "--verbose")
+    {
       ++verbosity;  // verbose flag doesn't take an argument
       --i;  // don't increment argc by two, just the one
     }
-    else if (g4argv == "-h" || g4argv == "--help") {
+    else if (g4argv == "-h" || g4argv == "--help")
+    {
       PrintUsage(verbosity + 1);
       return 1;
     }
-    else {
+    else
+    {
       PrintUsage(0);
       return 1;
     }
@@ -177,7 +184,8 @@ int main(int argc, char** argv)
   // Detect interactive mode (if no arguments) and define UI session
   //
   G4UIExecutive* ui = nullptr;
-  if (!macro.size()) {
+  if (!macro.size())
+  {
     ui = new G4UIExecutive(argc, argv, session);
   }
 
@@ -187,7 +195,8 @@ int main(int argc, char** argv)
   // Construct the run manager
   auto* runManager = G4RunManagerFactory::CreateRunManager();
 #ifdef G4MULTITHREADED
-  if (nofThreads > 0) {
+  if (nofThreads > 0)
+  {
     runManager->SetNumberOfThreads(nofThreads);
   }
 #endif
@@ -205,7 +214,8 @@ int main(int argc, char** argv)
   // This is what is used when no -p flag is given and $PHYSLIST
   // is not defined in the environment.
   G4String defaultPhysListName = "FTFP_BERT";
-  if (verbosity > 0) {
+  if (verbosity > 0)
+  {
     G4cout << "extensibleFactory: SetDefaultReferencePhysList to '" << defaultPhysListName
            << "' ('' = system default)" << G4endl << G4endl;
   }
@@ -215,7 +225,8 @@ int main(int argc, char** argv)
   G4PhysListRegistry* plreg = G4PhysListRegistry::Instance();
   plreg->AddPhysicsExtension("RADIO", "G4RadioactiveDecayPhysics");
   plreg->AddPhysicsExtension("MYPHYSICS", "MyG4PhysicsPhysics");
-  if (verbosity > 0) {
+  if (verbosity > 0)
+  {
     G4cout << "extensibleFactory: adding extensions" << G4endl
            << "   RADIO     ===> G4RadioactiveDecayPhysics" << G4endl
            << "   MYPHYSICS ===> MyG4PhysicsPhysics" << G4endl << G4endl;
@@ -223,23 +234,29 @@ int main(int argc, char** argv)
 
   // Get Reference PhysicsList via its name, or if none given
   //    from environment varialb e$PHYSLIST, with fall back to a default
-  if (physListName.size()) {
-    if (verbosity > 0) {
+  if (physListName.size())
+  {
+    if (verbosity > 0)
+    {
       G4cout << "extensibleFactory: explicitly using '" << physListName << "'" << G4endl;
     }
     physList = factory.GetReferencePhysList(physListName);
   }
-  else {
-    if (verbosity > 0) {
+  else
+  {
+    if (verbosity > 0)
+    {
       G4cout << "extensibleFactory: no -p flag;"
              << " using ReferencePhysList() ($PHYSLIST or default)" << G4endl;
     }
     physList = factory.ReferencePhysList();
 
-    if (!physList) {
+    if (!physList)
+    {
       // failed?  get what the user set, but we couldn't find
       physListNameEnv = std::getenv("PHYSLIST");
-      if (physListNameEnv) {
+      if (physListNameEnv)
+      {
         G4cout << "extensibleFactory: $PHYSLIST=" << physListNameEnv << G4endl;
       }
     }
@@ -247,7 +264,8 @@ int main(int argc, char** argv)
 
   // deal with failure to get what the user wanted
   // print what they _could_ use
-  if (!physList) {
+  if (!physList)
+  {
     G4cerr << "extensibleFactory: PhysicsList '"
            << (physListNameEnv ? physListNameEnv : physListName)
            << "' was not available in g4alt::PhysListFactory." << G4endl;
@@ -279,12 +297,14 @@ int main(int argc, char** argv)
   // Get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (macro.size()) {
+  if (macro.size())
+  {
     // batch mode
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + macro);
   }
-  else {
+  else
+  {
     // interactive mode : define UI session
     UImanager->ApplyCommand("/control/execute init_vis.mac");
     ui->SessionStart();

@@ -26,8 +26,8 @@
 /// \file F04DetectorConstruction.hh
 /// \brief Definition of the F04DetectorConstruction class
 
-#ifndef F04DetectorConstruction_h
-#define F04DetectorConstruction_h 1
+#ifndef F04DETECTORCONSTRUCTION_H
+#define F04DETECTORCONSTRUCTION_H
 
 #include "CLHEP/Units/SystemOfUnits.h"
 

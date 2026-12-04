@@ -35,26 +35,27 @@
 //
 //
 //
-// 
+//
 
 #include "UltraDetectorMessenger.hh"
+
 #include "UltraDetectorConstruction.hh"
-#include "G4UIdirectory.hh"
+
 #include "G4UIcmdWithAString.hh"
+#include "G4UIdirectory.hh"
 
-
-UltraDetectorMessenger::UltraDetectorMessenger( UltraDetectorConstruction* Det): fDetector(Det)
-{ 
+UltraDetectorMessenger::UltraDetectorMessenger(UltraDetectorConstruction* Det) : fDetector(Det)
+{
   fDetectorDir = new G4UIdirectory("/detector/");
-  fDetectorDir -> SetGuidance("Configuration of Ultra setup.");
-  
-  fMirrorCmd = new G4UIcmdWithAString("/detector/reflection",this);
-  fMirrorCmd -> SetGuidance("Define the type of reflecting surface. Default is none."); 
-  fMirrorCmd -> SetParameterName("choice",true);
-  fMirrorCmd -> SetDefaultValue("none");
-  fMirrorCmd -> SetCandidates("none specular ground");
-  fMirrorCmd -> AvailableForStates(G4State_Idle); 
- }
+  fDetectorDir->SetGuidance("Configuration of Ultra setup.");
+
+  fMirrorCmd = new G4UIcmdWithAString("/detector/reflection", this);
+  fMirrorCmd->SetGuidance("Define the type of reflecting surface. Default is none.");
+  fMirrorCmd->SetParameterName("choice", true);
+  fMirrorCmd->SetDefaultValue("none");
+  fMirrorCmd->SetCandidates("none specular ground");
+  fMirrorCmd->AvailableForStates(G4State_Idle);
+}
 
 UltraDetectorMessenger::~UltraDetectorMessenger()
 {
@@ -62,11 +63,11 @@ UltraDetectorMessenger::~UltraDetectorMessenger()
   delete fDetectorDir;
 }
 
-void UltraDetectorMessenger::SetNewValue(G4UIcommand* command,G4String newValue)
-{ 
+void UltraDetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
   // Select the type of reflection at ground
-  if( command == fMirrorCmd ) {
-    fDetector -> SetReflectionType(newValue); 
+  if (command == fMirrorCmd)
+  {
+    fDetector->SetReflectionType(newValue);
   }
 }
-

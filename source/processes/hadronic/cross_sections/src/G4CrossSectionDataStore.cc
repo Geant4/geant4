@@ -325,7 +325,7 @@ void G4CrossSectionDataStore::DumpPhysicsTable(const G4ParticleDefinition& part)
     G4double e1 = dataSetList[i]->GetMinKinEnergy();
     G4double e2 = dataSetList[i]->GetMaxKinEnergy();
     G4cout << "     Cr_sctns: " << std::setw(25) << dataSetList[i]->GetName() << ": "
-           << G4BestUnit(e1, "Energy") << " ---> " << G4BestUnit(e2, "Energy") << "\n";
+           << G4BestUnit(e1, "Energy") << " ---> " << G4BestUnit(e2, "Energy") << G4endl;
     if (dataSetList[i]->GetName() == "G4CrossSectionPairGG")
     {
       dataSetList[i]->DumpPhysicsTable(part);

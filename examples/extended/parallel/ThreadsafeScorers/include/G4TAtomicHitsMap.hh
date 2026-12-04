@@ -39,8 +39,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef G4TAtomicHitsMap_h
-#define G4TAtomicHitsMap_h 1
+#ifndef G4TATOMICHITSMAP_H
+#define G4TATOMICHITSMAP_H
 
 #include "G4AutoLock.hh"
 #include "G4THitsCollection.hh"
@@ -184,9 +184,11 @@ inline typename G4TAtomicHitsMap<T>::value_type* G4TAtomicHitsMap<T>::operator[]
 {
   if (theCollection->find(key) != theCollection->end())
     return theCollection->find(key)->second;
-  else {
+  else
+  {
     G4AutoLock l(&fMutex);
-    if (theCollection->find(key) == theCollection->end()) {
+    if (theCollection->find(key) == theCollection->end())
+    {
       value_type* ptr = new value_type;
       (*theCollection)[key] = ptr;
       return ptr;
@@ -201,7 +203,8 @@ inline G4int G4TAtomicHitsMap<T>::add(const G4int& key, value_type*& aHit) const
 {
   if (theCollection->find(key) != theCollection->end())
     *(*theCollection)[key] += *aHit;
-  else {
+  else
+  {
     G4AutoLock l(&fMutex);
     (*theCollection)[key] = aHit;
   }
@@ -214,7 +217,8 @@ inline G4int G4TAtomicHitsMap<T>::add(const G4int& key, T& aHit) const
 {
   if (theCollection->find(key) != theCollection->end())
     *(*theCollection)[key] += aHit;
-  else {
+  else
+  {
     value_type* hit = new value_type;
     *hit = aHit;
     G4AutoLock l(&fMutex);
@@ -239,7 +243,8 @@ inline G4int G4TAtomicHitsMap<T>::set(const G4int& key, T& aHit) const
 {
   if (theCollection->find(key) != theCollection->end())
     *(*theCollection)[key] = aHit;
-  else {
+  else
+  {
     value_type* hit = new value_type;
     *hit = aHit;
     (*theCollection)[key] = hit;

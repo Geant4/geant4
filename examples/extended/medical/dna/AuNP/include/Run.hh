@@ -26,8 +26,8 @@
 /// \file Run.hh
 /// \brief Definition of the Run class
 
-#ifndef Run_h
-#define Run_h 1
+#ifndef RUN_H
+#define RUN_H
 
 #include "DetectorConstruction.hh"
 
@@ -40,25 +40,27 @@ class G4ParticleDefinition;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class Run final : public G4Run {
-public:
-  Run() = default;
-  ~Run() override = default;
-  void SetPrimary(G4ParticleDefinition *particle, G4double energy);
-  G4double GetEdep() const { return fEdeposit; };
-  void RecordEvent(const G4Event *) override;
-  G4THitsMap<G4double> *GetHitsMap() const { return fRunMap; }
-  G4THitsMap<G4double> *GetHitsMap(const G4String &detName, const G4String &colName) const;
-  G4THitsMap<G4double> *GetHitsMap(const G4String &fullName) const;
-  void DumpAllScorer() const;
-  void Merge(const G4Run *) override;
-  static void EndOfRun();
-private:
-  G4ParticleDefinition *fParticle = nullptr;
-  G4double fEkin = 0.;
-  G4double fEdeposit = 0.;
-  G4String fCollName = "";
-  G4THitsMap<G4double> *fRunMap = nullptr;
+class Run final : public G4Run
+{
+  public:
+    Run() = default;
+    ~Run() override = default;
+    void SetPrimary(G4ParticleDefinition* particle, G4double energy);
+    G4double GetEdep() const { return fEdeposit; };
+    void RecordEvent(const G4Event*) override;
+    G4THitsMap<G4double>* GetHitsMap() const { return fRunMap; }
+    G4THitsMap<G4double>* GetHitsMap(const G4String& detName, const G4String& colName) const;
+    G4THitsMap<G4double>* GetHitsMap(const G4String& fullName) const;
+    void DumpAllScorer() const;
+    void Merge(const G4Run*) override;
+    static void EndOfRun();
+
+  private:
+    G4ParticleDefinition* fParticle = nullptr;
+    G4double fEkin = 0.;
+    G4double fEdeposit = 0.;
+    G4String fCollName = "";
+    G4THitsMap<G4double>* fRunMap = nullptr;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

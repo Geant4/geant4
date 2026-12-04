@@ -1,18 +1,18 @@
 #----------------------------------------------------------------------------
-# DEFAULT MACRO FOR THE  
+# DEFAULT MACRO FOR THE
 # GAMMAKNIFE EXAMPLE
 #
 #
-# THIS MACRO SIMPLY PERMIT TO  RUN A SIMULATION 
-# WITH THE VISUALISATION  
+# THIS MACRO SIMPLY PERMIT TO  RUN A SIMULATION
+# WITH THE VISUALISATION
 #
-# --------------------------------------------------------------------------------  
+# --------------------------------------------------------------------------------
 
 /control/verbose 1
 /tracking/verbose 0
 /run/verbose 1
 /event/verbose 0
- 
+
 
 /control/execute GPS.in                     # Defaults for the GeneralParticleSource
 
@@ -41,6 +41,3 @@
 /run/beamOn 100
 
 /score/dumpQuantityToFile boxMesh_1 eDep eDep_scorer.out
- 
-
-

@@ -46,7 +46,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Add needed dependencies
 
 ## 2022-04-20 Alberto Ribon (hadr-abla-V11-00-02)
-- G4Abla.cc : fixed compilation warnings for 'may be used uninitialized' 
+- G4Abla.cc : fixed compilation warnings for 'may be used uninitialized'
   variables.
 
 ## 2022-02-09 Gabriele Cosmo (hadr-abla-V11-00-01)

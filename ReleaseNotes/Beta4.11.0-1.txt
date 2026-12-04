@@ -62,7 +62,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Tested platforms:
     + Linux, gcc-8.3.1.
@@ -305,7 +305,7 @@ List of features and fixes included in this Beta release since 10.7.p02:
       flag.
     + G4NistMaterialBuilder: removed unused argument "isotopes" from all
       methods where NIST materials are built.
-    + G4NistManager: adopt modifications in method signatures of 
+    + G4NistManager: adopt modifications in method signatures of
       G4NistMaterialBuilder but keep own method signatures unchanged.
     + G4MaterialPropertiesTable: added 'createNewKey' to AddProperty();
       merged .icc into .cc; removed deprecated methods; applied clang-format.
@@ -399,7 +399,7 @@ List of features and fixes included in this Beta release since 10.7.p02:
         - In all constructors, use verbosity level from G4HadronicParameters.
       o hadron_inelastic:
         - In all constructors: printouts are controlled by verbosity level of
-          G4HadronicParameters class; 'verboseLevel' member in base class is 
+          G4HadronicParameters class; 'verboseLevel' member in base class is
           not used; G4HadronicParameters singleton is initialized in all class
           constructors; if the verbosity level is defined in class constructor,
           it is propagated to G4HadronicParameters (user may change this level
@@ -478,7 +478,7 @@ List of features and fixes included in this Beta release since 10.7.p02:
       o G4MicroElecLOPhononModel: removed debug printout; rename member of
         class.
       o Improved management of array in G4PenelopeGammaConversionModel.
-      o Replaced std::map with static arrays in the G4Penelope models for 
+      o Replaced std::map with static arrays in the G4Penelope models for
         performance improvements
       o Removed obsolete PrintInfo() methods and self defined process SubType.
       o G4IonParametrisedLossModel: use updated signature for ion ionisation.
@@ -532,8 +532,8 @@ List of features and fixes included in this Beta release since 10.7.p02:
    + Utils:
       o G4VEmProcess, G4VEnergyLossProcess, G4EmTableType, G4EmBiasingManager,
         G4LossTableManager: updated integral approach by introduction of a
-        cross-section shape type and different actions depending on the type; 
-        added cache for cross-section and range; removed unused methods; 
+        cross-section shape type and different actions depending on the type;
+        added cache for cross-section and range; removed unused methods;
         attempt to reduce number of "if" operators at run time; integral and
         spline flags are set to each process individually and not via
         G4EmParameters class.
@@ -604,7 +604,7 @@ List of features and fixes included in this Beta release since 10.7.p02:
     + cross_sections
       o G4MuNeutrinoNucleusTotXsc: new arrays for XS_eq and XS_in, now XS_tot
         is a sum of XS_qe and XS_in with A, Z and A-Z factors.
-      o G4NeutronInelasticXS, G4NeutronElasticXS, G4NeutronCaptureXS, 
+      o G4NeutronInelasticXS, G4NeutronElasticXS, G4NeutronCaptureXS,
         G4ParticleInelasticXS, GammaNuclearXS : in the method BuildPhysicsTable(),
         replaced loop over material-cut-couple with a direct loop over all
         elements; partially move initialisation of local variables to headers.
@@ -697,7 +697,7 @@ List of features and fixes included in this Beta release since 10.7.p02:
         deprecated commands.
       o Remove obsolete classes G4RadioactiveDecay and
         G4RadioactiveDecaymessenger.
-      o Updated build scripts and header includes. 
+      o Updated build scripts and header includes.
     + models/theo_high_energy
       o G4TheoFSGenerator: added accessors for the corresponding modifier
         methods already existing. This can be useful for users to access
@@ -729,7 +729,7 @@ List of features and fixes included in this Beta release since 10.7.p02:
         G4AntiSigmaMinusInelasticProcess, G4SigmaMinusInelasticProcess,
         G4AntiSigmaPlusInelasticProcess, G4SigmaPlusInelasticProcess,
         G4AntiTritonInelasticProcess, G4TritonInelasticProcess,
-        G4AntiXiMinusInelasticProcess, G4XiMinusInelasticProcess, 
+        G4AntiXiMinusInelasticProcess, G4XiMinusInelasticProcess,
         G4AntiXiZeroInelasticProcess, G4XiZeroInelasticProcess,
         G4IonInelasticProcess, G4KaonMinusInelasticProcess,
         G4KaonPlusInelasticProcess, G4KaonZeroLInelasticProcess,
@@ -798,7 +798,7 @@ List of features and fixes included in this Beta release since 10.7.p02:
     -------------
     + Removed unused XXX module.
     + management:
-      o Introducing "Special Mesh Rendering", with new commands: 
+      o Introducing "Special Mesh Rendering", with new commands:
         /vis/viewer/set/specialMeshRendering
         /vis/viewer/set/specialMeshVolumes
         Only available with OpenGL drivers at present.
@@ -887,7 +887,7 @@ List of features and fixes included in this Beta release since 10.7.p02:
       o Removed deprecated "/vis/ogl/set/" commands.
       o All commands connected with a time window. Use equivalent
         "/vis/viewer/set/timeWindow" commands.
-      o "/vis/ogl/set/eventsDrawInterval <N>" is replaced by 
+      o "/vis/ogl/set/eventsDrawInterval <N>" is replaced by
         "/vis/ogl/flushAt NthPrimitive <N>".
       o G4OpenGLWin32Viewer: fixed occasional crash with G4UIWin32 when
         creating viewer from UI command: avoid indirect call to DrawView()
@@ -991,7 +991,7 @@ List of features and fixes included in this Beta release since 10.7.p02:
         constructor of the RunAction class.
       o Use explicit constructors and "override" instead of "virtual" in
         derived classes. Use G4 types in DetectorConstruction.
-      o In main() do not initialize run and number of threads, let 
+      o In main() do not initialize run and number of threads, let
         these be done in macro microbeam.mac.
       o DetectorConstruction: use CLHEP::twopi. Avoid having 'fField' pointer
         as class member, use G4AutoDelete registration instead.
@@ -1111,10 +1111,10 @@ List of features and fixes included in this Beta release since 10.7.p02:
       o Migrated to use G4RunManagerFactory and G4SteppingVerboseWithUnits.
         Removed SteppingVerbose class.
     + extended/eventgenerator/pythia/py8decayer
-      o New example demonstrating how to outfit Pythia8-based decay features 
+      o New example demonstrating how to outfit Pythia8-based decay features
         to those resonances in Geant4 where decay tables are not implemented
         by default. In addition, it shows how to replace existing
-        Geant4 decay tables to such resonances as tau+/- or B+/- with 
+        Geant4 decay tables to such resonances as tau+/- or B+/- with
         the Pythia8-based ones.
     + extended/eventgenerator/userPrimaryGenerator
       o Migrated to use G4SteppingVerboseWithUnits.
@@ -1255,7 +1255,7 @@ List of features and fixes included in this Beta release since 10.7.p02:
         deprecated G4PhysicsOrderedFreeVector.
     + extended/parallel/ThreadsafeScorers
       o TSPhysicsList: removed obsolete header G4EmProcessOptions; removed
-        method SetCuts() to avoid data race, use the one from the base class; 
+        method SetCuts() to avoid data race, use the one from the base class;
         removed singleton pattern from this class as not needed.
     + extended/polarisation/Pol01
       o Cleanup of Physics List; use renamed polarized processes.
@@ -1285,4 +1285,3 @@ List of features and fixes included in this Beta release since 10.7.p02:
         See README for further information.
 
  ----------------------------------------------------------------------------
- 

@@ -85,13 +85,16 @@ G02DetectorMessenger::~G02DetectorMessenger()
 
 void G02DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fTheReadCommand) {
+  if (command == fTheReadCommand)
+  {
     fTheDetector->SetReadFile(newValue);
   }
-  if (command == fTheWriteCommand) {
+  if (command == fTheWriteCommand)
+  {
     fTheDetector->SetWriteFile(newValue);
   }
-  if (command == fTheStepCommand) {
+  if (command == fTheStepCommand)
+  {
     fTheDetector->SetStepFile(newValue);
   }
 }

@@ -26,8 +26,8 @@
 /// \file RE05Field.hh
 /// \brief Definition of the RE05Field class
 
-#ifndef RE05Field_H
-#define RE05Field_H 1
+#ifndef RE05FIELD_H
+#define RE05FIELD_H
 
 #include "G4MagneticField.hh"
 #include "globals.hh"

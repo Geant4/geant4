@@ -27,27 +27,25 @@
 // Authors (since 2007): S. Guatelli,University of Wollongong, Australia
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
-#ifndef G4HumanPhantomSD_h
-#define G4HumanPhantomSD_h 1
+#ifndef G4HUMANPHANTOMSD_H
+#define G4HUMANPHANTOMSD_H
 
-#include "G4VSensitiveDetector.hh"
 #include "G4HumanPhantomHit.hh"
+#include "G4VSensitiveDetector.hh"
 
 class G4Step;
 
 class G4HumanPhantomSD : public G4VSensitiveDetector
 {
   public:
-      G4HumanPhantomSD(const G4String& name, 
-                       const G4String& hitsCollectionName);
-     ~G4HumanPhantomSD();
+    G4HumanPhantomSD(const G4String& name, const G4String& hitsCollectionName);
+    ~G4HumanPhantomSD();
 
-      void Initialize(G4HCofThisEvent*);
-      G4bool ProcessHits(G4Step*, G4TouchableHistory*);
-      void EndOfEvent(G4HCofThisEvent*);
- 
- private:
-      G4HumanPhantomHitsCollection* collection;
+    void Initialize(G4HCofThisEvent*);
+    G4bool ProcessHits(G4Step*, G4TouchableHistory*);
+    void EndOfEvent(G4HCofThisEvent*);
+
+  private:
+    G4HumanPhantomHitsCollection* collection;
 };
 #endif
-

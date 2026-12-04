@@ -2,7 +2,7 @@
 
  - Demonstrate electromagnetic physics in crystal calorimeters.
  - How to define cut-per-region.
-     
+
 ## GEOMETRY DEFINITION
 
  The geometry consists of the vertex detector (VD), the electromagnetic
@@ -20,14 +20,14 @@
 
  Material of calorimeter and absorber can be choosen: \n
       Air, Water, lAr, Al, Fe, BGO, PbWO4, Pb. \n
- Eg: 
+ Eg:
 ```
 /testem/det/CalMat PbWO4
 /testem/det/AbsMat Al
 ```
 
- The size of the detector can be changed also.\n 
- Eg: 
+ The size of the detector can be changed also.\n
+ Eg:
 ```
 /testem/det/EcalLength   20  cm
 /testem/det/EcalWidth     5  cm
@@ -56,7 +56,7 @@
  - "empenelope"   low-energy EM physics implementing Penelope models
  - "emlowenergy"  low-energy EM physics implementing experimental
                   low-energy models
-  
+
  A local builder, PhysListEmStandard "local" (similar to opt0) is also
  available.
 
@@ -76,7 +76,7 @@
 
 ## OUTPUT
 
- The batch regime of simulation can be started 
+ The batch regime of simulation can be started
 ```
 ./TestEm9 TestEm9.in
 ```
@@ -87,16 +87,27 @@
  in active absorbers and EM as well as RMS of these values are shown.
  The number of hits in pads of VD is printed out.
 
+Additional batch macros:
+
+- `cms10gev.mac`: Simulate 10 GeV electrons in a CMS-like PbWO4 calorimeter,
+  comparing production cuts of 1 mm and 3 mm and saving energy-deposition histograms.
+- `cms50gev.mac`: Simulate 50 GeV electrons in the same PbWO4 calorimeter
+  with a 1 mm production cut and save energy-deposition histograms.
+- `cms_cal.mac`: Simulate 10 GeV electrons in a CMS-like PbWO4 calorimeter
+  with a 0.1 mm production cut and a 10 mm maximum step.
+- `csi.mac`: Simulate 1 GeV electrons in a CsI crystal calorimeter with
+  electromagnetic and hadronic physics enabled.
+
 ## VISUALISATION
 
- To use visualisation the environment variable G4_VIS_USE should be 
- defined. An interactive session starts if no macro file is specified 
+ To use visualisation the environment variable G4_VIS_USE should be
+ defined. An interactive session starts if no macro file is specified
  in the command line:
 ```
 ./TestEm9
 ```
 
- To start visualisation one can issur 
+ To start visualisation one can issur
 ```
 >/control/execute vis.mac
 >/run/beamOn 1
@@ -112,4 +123,3 @@
 /testem/histo/fileName myname
 /testem/histo/setHisto id nbins xmin xmax unit
 ```
-      

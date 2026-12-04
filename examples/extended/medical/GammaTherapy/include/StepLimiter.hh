@@ -26,8 +26,8 @@
 /// \file StepLimiter.hh
 /// \brief Definition of the StepLimiter class
 
-#ifndef StepLimiter_h
-#define StepLimiter_h 1
+#ifndef STEPLIMITER_H
+#define STEPLIMITER_H
 
 #include "G4ParticleDefinition.hh"
 #include "G4Step.hh"

@@ -36,7 +36,8 @@ VirtualChromosome::VirtualChromosome(const G4String& name) : fName(name) {}
 G4String VirtualChromosome::Plot()
 {
   G4String str = "";
-  for (int ii = 0; ii != 2000; ++ii) {
+  for (int ii = 0; ii != 2000; ++ii)
+  {
     G4ThreeVector point = RandomPointInChromosome();
     str += GetName();
     str += " ";

@@ -48,7 +48,8 @@ StackingAction::~StackingAction() {}
 G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* track)
 {
   // do nothing if primary particle
-  if (track->GetParentID() == 0) {
+  if (track->GetParentID() == 0)
+  {
     return fUrgent;
   }
 
@@ -61,13 +62,15 @@ G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* track
   G4double energy = track->GetKineticEnergy();
 
   // Gamma
-  if (track->GetDefinition() == G4Gamma::Gamma()) {
+  if (track->GetDefinition() == G4Gamma::Gamma())
+  {
     // XTR gamma
     // G4int processSubType
     //   = track->GetCreatorProcess()->GetProcessSubType();
     // if ( processSubType == fTransitionRadiation) {
     G4String creatorProcessName = track->GetCreatorProcess()->GetProcessName();
-    if (creatorProcessName.find("XTRadiator") != std::string::npos) {
+    if (creatorProcessName.find("XTRadiator") != std::string::npos)
+    {
       analysisManager->FillH1(2, energy);
     }
 
@@ -76,7 +79,8 @@ G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* track
   }
 
   // e-
-  if (track->GetDefinition() == G4Electron::Electron()) {
+  if (track->GetDefinition() == G4Electron::Electron())
+  {
     analysisManager->FillH1(4, energy);
   }
 

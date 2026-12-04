@@ -56,7 +56,8 @@ RunActionMaster::RunActionMaster(G4bool useNtuple, G4bool mergeNtuple)
   : G4UserRunAction(), fMPIntupleMerger(nullptr)
 {
 #ifndef G4MULTITHREADED
-  if (mergeNtuple && G4MPImanager::GetManager()->GetTotalSize() >= 2) {
+  if (mergeNtuple && G4MPImanager::GetManager()->GetTotalSize() >= 2)
+  {
     // Activate MPI ntuple merging
     // The merger must be created before creating G4AnalysisManager:
     // (= the first call to G4AnalysisManager::Instance())
@@ -131,7 +132,8 @@ void RunActionMaster::EndOfRunAction(const G4Run* arun)
   G4cout << "Start EndOfRunAction for master thread in rank: " << rank << G4endl;
   G4cout << "=====================================================" << G4endl;
 
-  if (!G4MPImanager::GetManager()->IsExtraWorker()) {
+  if (!G4MPImanager::GetManager()->IsExtraWorker())
+  {
     G4cout << "Go to merge on processing workers" << G4endl;
 
     // Merging of G4Run object:
@@ -140,13 +142,15 @@ void RunActionMaster::EndOfRunAction(const G4Run* arun)
     G4int ver = 0;  // Use 4 for lots of info
     if (rank == 0 && ver == 0) ver = 1;
 
-    if (ver > 1) {
+    if (ver > 1)
+    {
       G4cout << "Before merge the Run object has test counter value: "
              << static_cast<const Run*>(arun)->GetCounter() << G4endl;
     }
     rm.SetVerbosity(ver);
     rm.Merge();
-    if (ver > 1) {
+    if (ver > 1)
+    {
       G4cout << "After merge the Run object has test counter value: "
              << static_cast<const Run*>(arun)->GetCounter() << " (with 1 thread== number of ranks)"
              << G4endl;
@@ -154,20 +158,23 @@ void RunActionMaster::EndOfRunAction(const G4Run* arun)
 
     // Merge of scorers
     ver = 0;
-    if (G4ScoringManager::GetScoringManagerIfExist()) {
+    if (G4ScoringManager::GetScoringManagerIfExist())
+    {
       const auto scor = G4ScoringManager::GetScoringManager();
       G4MPIscorerMerger sm(scor);
       sm.SetVerbosity(ver);
       // Debug!
       auto debugme = [&scor]() {
-        for (size_t idx = 0; idx < scor->GetNumberOfMesh(); ++idx) {
+        for (size_t idx = 0; idx < scor->GetNumberOfMesh(); ++idx)
+        {
           const auto m = scor->GetMesh(idx);
           const auto map = m->GetScoreMap();
           std::for_each(
             map.begin(), map.end(), [](const G4VScoringMesh::MeshScoreMap::value_type& e) {
               G4cout << e.first << "(" << e.second << "):" << G4endl;
               const auto data = e.second->GetMap();
-              for (auto it = data->begin(); it != data->end(); ++it) {
+              for (auto it = data->begin(); it != data->end(); ++it)
+              {
                 G4cout << it->first
                        << " => G4StatDouble(n,sum_w,sum_w2,sum_wx,sum_wx2): " << it->second->n()
                        << " " << it->second->sum_w() << " " << it->second->sum_w2() << " "
@@ -177,15 +184,18 @@ void RunActionMaster::EndOfRunAction(const G4Run* arun)
         }
       };
       // Debug!
-      if (ver > 4) {
+      if (ver > 4)
+      {
         G4cout << "Before merging: Meshes dump" << G4endl;
         debugme();
       }
       // Write partial scorers from single ranks *before* merging
       // Do not rely on UI command to write out scorers, because rank-specific
       // files will have same file name: need to add rank # to file name
-      if (true) {
-        for (size_t idx = 0; idx < scor->GetNumberOfMesh(); ++idx) {
+      if (true)
+      {
+        for (size_t idx = 0; idx < scor->GetNumberOfMesh(); ++idx)
+        {
           const auto m = scor->GetMesh(idx);
           const auto& mn = m->GetWorldName();
           std::ostringstream fname;
@@ -198,13 +208,16 @@ void RunActionMaster::EndOfRunAction(const G4Run* arun)
       sm.Merge();
 
       // Debug!
-      if (ver > 4) {
+      if (ver > 4)
+      {
         G4cout << "After merging: Meshes dump" << G4endl;
         debugme();
       }
       // For rank #0 write out the merged files
-      if (rank == 0) {
-        for (size_t idx = 0; idx < scor->GetNumberOfMesh(); ++idx) {
+      if (rank == 0)
+      {
+        for (size_t idx = 0; idx < scor->GetNumberOfMesh(); ++idx)
+        {
           const auto m = scor->GetMesh(idx);
           const auto& mn = m->GetWorldName();
           std::ostringstream fname;
@@ -216,7 +229,8 @@ void RunActionMaster::EndOfRunAction(const G4Run* arun)
 
     // Save histograms *before* MPI merging for rank #0
     // Can be done only if MPI merging is not activated
-    if (rank == 0 && (fMPIntupleMerger == nullptr)) {
+    if (rank == 0 && (fMPIntupleMerger == nullptr))
+    {
       Analysis* myana = Analysis::GetAnalysis();
       myana->Save();
       myana->Close(false);  // close without resetting histograms
@@ -232,7 +246,8 @@ void RunActionMaster::EndOfRunAction(const G4Run* arun)
     hm.Merge();
     G4cout << "Done merge histograms " << G4endl;
   }
-  else {
+  else
+  {
     G4cout << "Skip merging on the extra worker" << G4endl;
   }
 
@@ -242,10 +257,12 @@ void RunActionMaster::EndOfRunAction(const G4Run* arun)
   myana->Save();
   myana->Close();
 
-  if (rank == 0) {
+  if (rank == 0)
+  {
     // Rename files
     G4fs::rename("dose-rank0.root", "dose-merged.root");
-    if (fMPIntupleMerger == nullptr) {
+    if (fMPIntupleMerger == nullptr)
+    {
       G4fs::rename("dose-rank0-part.root", "dose-rank0.root");
     }
   }

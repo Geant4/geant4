@@ -40,8 +40,8 @@
 // doi: 110.1088/0031-9155/57/8/2189
 // -----------------------------------------------------------------------------
 
-#ifndef Run_h
-#define Run_h 1
+#ifndef RUN_H
+#define RUN_H
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -64,8 +64,8 @@ class Run : public G4Run
     void EndOfRun();
 
   private:
-    G4double * fVoxelEdeposit = nullptr;
-    const CellParameterisation * fMyPhantomParam = nullptr;
+    G4double* fVoxelEdeposit = nullptr;
+    const CellParameterisation* fMyPhantomParam = nullptr;
 };
 
 #endif

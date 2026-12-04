@@ -68,7 +68,7 @@ LUPI_HOST_DEVICE DomainHash::DomainHash( DomainHash const &a_domainHash ) :
  * @return                              The hash index.
  ***********************************************************************************************************/
 
-LUPI_HOST_DEVICE std::size_t DomainHash::index( double a_domain ) const {
+LUPI_HOST_DEVICE_INLINE std::size_t DomainHash::index( double a_domain ) const {
 
     if( a_domain < m_domainMin ) return( 0 );
     if( a_domain > m_domainMax ) return( m_bins + 1 );

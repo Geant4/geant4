@@ -52,7 +52,8 @@ void EventAction::Initialize()
 
   // Prepare Chromo Hits Map
   std::vector<G4String> keys = fDNAGeometry->GetChromosomeMapper()->GetChromosomeKeys();
-  for (const auto& key : keys) {
+  for (const auto& key : keys)
+  {
     uint32_t key_i = G4::hashing::crc32::Hash(key);
     fChromoHitMap[key_i] = nullptr;
   }
@@ -63,7 +64,8 @@ void EventAction::Initialize()
 
 void EventAction::BeginOfEventAction(const G4Event*)
 {
-  if (!fInitialized) {
+  if (!fInitialized)
+  {
     Initialize();
   }
 
@@ -76,7 +78,8 @@ void EventAction::BeginOfEventAction(const G4Event*)
 
   std::vector<G4String> keys = fDNAGeometry->GetChromosomeMapper()->GetChromosomeKeys();
   // ChromosomeHit* theHit;
-  for (const auto& it : keys) {
+  for (const auto& it : keys)
+  {
     uint32_t key_i = G4::hashing::crc32::Hash(it);
     fChromoHitMap[key_i] = new ChromosomeHit(it);
   }
@@ -93,11 +96,13 @@ void EventAction::EndOfEventAction(const G4Event*)
   fAnalysisManager->ProcessCellEdep(fEdepCell);
 
   // destruction /////////////////////////////////////////////////////////////
-  for (auto& it : fChromoHitMap) {
+  for (auto& it : fChromoHitMap)
+  {
     delete it.second;
   }
 
-  for (auto& fDNAHit : fDNAHits) {
+  for (auto& fDNAHit : fDNAHits)
+  {
     delete fDNAHit;
   }
   fDNAHits.clear();
@@ -109,15 +114,19 @@ void EventAction::AddChromosomeEdep(const G4String& key, const G4double& e, cons
 {
   uint32_t key_i = G4::hashing::crc32::Hash(key);
   auto it = fChromoHitMap.find(key_i);
-  if (it != fChromoHitMap.end()) {
-    if (isDNA) {
+  if (it != fChromoHitMap.end())
+  {
+    if (isDNA)
+    {
       it->second->AddDNAEdep(e);
     }
-    else {
+    else
+    {
       it->second->AddChromosomeEdep(e);
     }
   }
-  else {
+  else
+  {
     G4ExceptionDescription errmsg;
     errmsg << "Energy deposit in unknown chromosome: " << key << G4endl;
     G4Exception("EventAction::AddChromosomeEdep", "ERR_UNKNOWN_CHROMOSOME", FatalException, errmsg);

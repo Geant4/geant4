@@ -6,6 +6,10 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-20 Juan Miguel Carceller (VRML-V11-04-00)
+- Remove unused G4VRML2FileSceneHandler data member fSystem and its constructor
+  initializer to fix a Clang warning.
+
 ## 2023-02-06 Ben Morgan (VRML-V11-01-00)
 - Isolate private headers and update dependencies
 

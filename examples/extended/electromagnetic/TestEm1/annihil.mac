@@ -27,7 +27,7 @@
 /process/inactivate compt
 /process/inactivate conv
 #
-/testem/gun/setDefault 
+/testem/gun/setDefault
 /gun/particle e+
 /gun/energy 100 MeV
 # spread beam spot

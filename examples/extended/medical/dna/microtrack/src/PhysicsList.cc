@@ -28,22 +28,22 @@
 
 #include "PhysicsList.hh"
 
+#include "PhysicsListMessenger.hh"
+
 #include "G4SystemOfUnits.hh"
 #include "G4UnitsTable.hh"
 
-#include "PhysicsListMessenger.hh"
-
 // Particles
-#include "G4Gamma.hh"
-#include "G4Electron.hh"
-#include "G4Positron.hh"
-#include "G4Proton.hh"
 #include "G4BaryonConstructor.hh"
 #include "G4BosonConstructor.hh"
 #include "G4DNAGenericIonsManager.hh"
+#include "G4Electron.hh"
+#include "G4Gamma.hh"
 #include "G4IonConstructor.hh"
 #include "G4LeptonConstructor.hh"
 #include "G4MesonConstructor.hh"
+#include "G4Positron.hh"
+#include "G4Proton.hh"
 #include "G4ShortLivedConstructor.hh"
 
 // Physics packages (builders contained in the Geant4 source code)
@@ -56,8 +56,6 @@
 #include "G4EmPenelopePhysics.hh"
 #include "G4EmStandardPhysics_option4.hh"
 
-
-
 #include <memory>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -66,7 +64,7 @@ PhysicsList::PhysicsList() : G4VModularPhysicsList()
 {
   fMessenger = std::make_unique<PhysicsListMessenger>(this);
   SetVerboseLevel(1);
-  fPhysicsList = std::make_unique<G4EmDNAPhysics_option2>();
+  fPhysicsList = std::make_unique<G4EmDNAPhysics_option4>();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -129,64 +127,65 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel > -1) {
+  if (verboseLevel > -1)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
 
   if (name == fName) return;
 
-  if (name == "dna_opt2") {
+  if (name == "dna_opt2")
+  {
     fName = name;
     fPhysicsList = std::make_unique<G4EmDNAPhysics_option2>();
-    G4cout << fPhysicsList->GetPhysicsName()
-           << " physics package has been activated." << G4endl;
+    G4cout << fPhysicsList->GetPhysicsName() << " physics package has been activated." << G4endl;
   }
 
-  else if (name == "dna_opt4") {
+  else if (name == "dna_opt4")
+  {
     fName = name;
     fPhysicsList = std::make_unique<G4EmDNAPhysics_option4>();
-    G4cout << fPhysicsList->GetPhysicsName()
-           << " physics package has been activated." << G4endl;
+    G4cout << fPhysicsList->GetPhysicsName() << " physics package has been activated." << G4endl;
   }
 
-  else if (name == "dna_opt6") {
+  else if (name == "dna_opt6")
+  {
     fName = name;
     fPhysicsList = std::make_unique<G4EmDNAPhysics_option6>();
-    G4cout << fPhysicsList->GetPhysicsName()
-           << " physics package has been activated." << G4endl;
+    G4cout << fPhysicsList->GetPhysicsName() << " physics package has been activated." << G4endl;
   }
 
-  else if (name == "dna_opt8") {
+  else if (name == "dna_opt8")
+  {
     fName = name;
     fPhysicsList = std::make_unique<G4EmDNAPhysics_option8>();
-    G4cout << fPhysicsList->GetPhysicsName()
-           << " physics package has been activated." << G4endl;
+    G4cout << fPhysicsList->GetPhysicsName() << " physics package has been activated." << G4endl;
   }
 
-  else if (name == "liv") {
+  else if (name == "liv")
+  {
     fName = name;
     fPhysicsList = std::make_unique<G4EmLivermorePhysics>();
-    G4cout << fPhysicsList->GetPhysicsName()
-           << " physics package has been activated." << G4endl;
+    G4cout << fPhysicsList->GetPhysicsName() << " physics package has been activated." << G4endl;
   }
 
-  else if (name == "penelope") {
+  else if (name == "penelope")
+  {
     fName = name;
     fPhysicsList = std::make_unique<G4EmPenelopePhysics>();
-    G4cout << fPhysicsList->GetPhysicsName()
-           << " physics package has been activated." << G4endl;
+    G4cout << fPhysicsList->GetPhysicsName() << " physics package has been activated." << G4endl;
   }
 
-  else if (name == "em_standard_opt4") {
+  else if (name == "em_standard_opt4")
+  {
     fName = name;
     fPhysicsList = std::make_unique<G4EmStandardPhysics_option4>();
-    G4cout << fPhysicsList->GetPhysicsName()
-           << " physics package has been activated." << G4endl;
+    G4cout << fPhysicsList->GetPhysicsName() << " physics package has been activated." << G4endl;
   }
 
-  else {
-    G4cout << "PhysicsList::AddPhysicsList: \"" << name << "\" is not defined!"
-           << G4endl;
+  else
+  {
+    G4cout << "PhysicsList::AddPhysicsList: \"" << name << "\" is not defined!" << G4endl;
   }
 }
 

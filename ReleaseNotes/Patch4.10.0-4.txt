@@ -97,7 +97,7 @@ List of fixes included in this public patch since the public release 10.0.p03:
   o Physics Lists:
     -------------
     + constructors/hadron_inelastic:
-      o Added protection in destructors to avoid double deletes. 
+      o Added protection in destructors to avoid double deletes.
     + constructors/limiters:
       o Fix in G4ParallelWorldProcess to correctly use method
         SetProcessOrderingToSecond().
@@ -108,13 +108,13 @@ List of fixes included in this public patch since the public release 10.0.p03:
   o Processes - Hadronic:
     --------------------
     + management:
-      o G4HadronicProcess::CheckResult(): added check for dynamic mass 
+      o G4HadronicProcess::CheckResult(): added check for dynamic mass
         to correspond to PDG mass within ~10%.
     + models/cascade:
       o G4CascadeInterface: fixed possible infinite-loop condition where
         (nTries >= maxTries) and momentum balance fails.
     + stopping:
-      o G4HadronStoppingProcess, G4MuonMinusBoundDecay: fixed time of muon 
+      o G4HadronStoppingProcess, G4MuonMinusBoundDecay: fixed time of muon
         nuclear capture secondaries. Addressing problem report #1695.
 
   o Examples:
@@ -125,7 +125,7 @@ List of fixes included in this public patch since the public release 10.0.p03:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.0 or 10.0.p01/2/3.
   o  Technical notes distributed for release 10.0 are also applicable and

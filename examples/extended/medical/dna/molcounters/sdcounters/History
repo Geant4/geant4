@@ -6,6 +6,17 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-30 Christian Velten (molcounter-sdcounters-V11-04-01)
+- Corrected separators
+
+## 2026-09-28 I. Hrivnacova (molcounter-sdcounters-V11-04-00)
+- Coding guidelines: removed a tabulation and wrapped long scorer lookups
+  in Run.cc.
+- Added the agreed separators in G4MoleculeCounterScorer.cc,
+  G4MoleculeReactionCounterScorer.cc, MoleculeCounter.cc and ScoreMoleculeCounts.cc.
+- Wrapped long declarations and expressions in the molecule-scorer headers
+  and implementations.
+
 ## 2025-11-10 G Cosmo (molcounter-sdcounters-V11-03-02)
 - Fixed coding conventions for long lines in DetectorConstruction source.
 

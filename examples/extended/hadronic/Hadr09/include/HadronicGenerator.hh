@@ -63,8 +63,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef HadronicGenerator_h
-#define HadronicGenerator_h 1
+#ifndef HADRONICGENERATOR_H
+#define HADRONICGENERATOR_H
 
 #include "G4HadronicProcess.hh"
 #include "G4ThreeVector.hh"
@@ -92,6 +92,7 @@ class HadronicGenerator
     // It is important to notice that this class does NOT use the Geant4
     // run-manager, so it should work fine in a multi-threaded environment,
     // with a separate instance of this class in each thread.
+
   public:
     explicit HadronicGenerator(const G4String physicsCase = "FTFP_BERT_ATL");
     // Currently supported final-state hadronic inelastic "physics cases":

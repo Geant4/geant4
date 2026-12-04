@@ -26,8 +26,8 @@
 /// \file GB03Run.hh
 /// \brief Definition of the GB03Run class
 
-#ifndef GB03Run_h
-#define GB03Run_h 1
+#ifndef GB03RUN_H
+#define GB03RUN_H
 
 #include "G4Event.hh"
 #include "G4Run.hh"

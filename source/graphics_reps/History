@@ -148,7 +148,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - `G4VMarker`:
   - Previously, `fInfo` was here. It has been moved to `G4Visible`.
   - `G4VMarker` *is* a `G4Visible`, so it still has a `fInfo` data member
-    by inheritance (and access and operator<< functions).    
+    by inheritance (and access and operator<< functions).
 
 ## 2022-04-05 Evgueni Tcherniaev (greps-V11-00-05)
 - Implemented `HepPolyhedron::JoinCoplanarFacets()`

@@ -85,15 +85,18 @@ ExP01DetectorMessenger::~ExP01DetectorMessenger()
 
 void ExP01DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fTargMatCmd) {
+  if (command == fTargMatCmd)
+  {
     fDetector->SetTargetMaterial(newValue);
   }
 
-  if (command == fChamMatCmd) {
+  if (command == fChamMatCmd)
+  {
     fDetector->SetChamberMaterial(newValue);
   }
 
-  if (command == fFieldCmd) {
+  if (command == fFieldCmd)
+  {
     fDetector->SetMagField(fFieldCmd->GetNewDoubleValue(newValue));
   }
 }

@@ -29,22 +29,21 @@
 //
 //
 
-#ifndef G4MIRDRightArmBone_h
-#define G4MIRDRightArmBone_h 1
+#ifndef G4MIRDRIGHTARMBONE_H
+#define G4MIRDRIGHTARMBONE_H
 
-#include "G4VPhysicalVolume.hh"
 #include "G4VOrgan.hh"
+#include "G4VPhysicalVolume.hh"
 class G4VPhysicalVolume;
 class G4LogicalVolume;
 
-class G4MIRDRightArmBone: public G4VOrgan
+class G4MIRDRightArmBone : public G4VOrgan
 {
-public:
+  public:
+    G4MIRDRightArmBone() = default;
+    ~G4MIRDRightArmBone() override = default;
 
-  G4MIRDRightArmBone() = default;
-  ~G4MIRDRightArmBone() override = default;
-
-  G4VPhysicalVolume* Construct(const G4String&,G4VPhysicalVolume*, 
-				    const G4String&,G4bool, G4bool) override;
+    G4VPhysicalVolume* Construct(const G4String&, G4VPhysicalVolume*, const G4String&, G4bool,
+                                 G4bool) override;
 };
 #endif

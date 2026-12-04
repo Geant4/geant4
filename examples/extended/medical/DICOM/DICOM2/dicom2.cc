@@ -87,7 +87,8 @@ int main(int argc, char** argv)
   DicomHandler* dcmHandler = 0;
 #endif
 
-  if (!bPartial) {
+  if (!bPartial)
+  {
 #ifdef G4_DCMTK
     G4String inpfile = "Data.dat";
     char* env_inpfile = std::getenv("DICOM_INPUT_FILE");
@@ -103,14 +104,17 @@ int main(int argc, char** argv)
 
     // Initialisation of physics, geometry, primary particles ...
     char* nest = std::getenv("DICOM_NESTED_PARAM");
-    if (nest && G4String(nest) == "1") {
+    if (nest && G4String(nest) == "1")
+    {
       theGeometry = new DicomNestedParamDetectorConstruction();
     }
-    else {
+    else
+    {
       theGeometry = new DicomRegularDetectorConstruction();
     }
   }
-  else {
+  else
+  {
     theGeometry = new DicomPartialDetectorConstruction();
   }
   runManager->SetUserInitialization(theGeometry);
@@ -144,13 +148,15 @@ int main(int argc, char** argv)
 
   // Process macro or start UI session
   //
-  if (!ui) {
+  if (!ui)
+  {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
     UImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     // interactive mode
     UImanager->ApplyCommand("/control/execute vis.mac");
     ui->SessionStart();
@@ -167,7 +173,8 @@ int main(int argc, char** argv)
   delete visManager;
   delete runManager;
 
-  if (!bPartial) {
+  if (!bPartial)
+  {
 #ifdef G4_DCMTK
     delete theFileMgr;
 #endif

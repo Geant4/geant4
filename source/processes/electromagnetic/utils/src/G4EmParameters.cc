@@ -144,7 +144,7 @@ void G4EmParameters::Initialise()
   fUseRiGePairProductionModel = false;
   fParallelInitialisation = false;
   fDNA = false;
-  fIsPrinted.store(false);
+  fIsPrinted = false;
 
   minKinEnergy = 0.1 * CLHEP::keV;
   maxKinEnergy = 100.0 * CLHEP::TeV;
@@ -170,7 +170,6 @@ void G4EmParameters::Initialise()
 
   nbinsPerDecade = 7;
   verbose = 1;
-  workerVerbose = 0;
   nForFreeVector = 2;
   tripletConv = 0;
 
@@ -722,14 +721,20 @@ void G4EmParameters::ActivateDNA()
   fDNA = true;
 }
 
+// obsolete method
 void G4EmParameters::SetIsPrintedFlag(G4bool val)
 {
-  fIsPrinted.store(val);
+  if (IsLocked())
+  {
+    return;
+  }
+  fIsPrinted = val;
 }
 
+// obsolete method
 G4bool G4EmParameters::IsPrintLocked() const
 {
-  return fIsPrinted.load();
+  return fIsPrinted;
 }
 
 G4EmSaturation* G4EmParameters::GetEmSaturation()
@@ -1392,7 +1397,6 @@ void G4EmParameters::SetVerbose(G4int val)
     return;
   }
   verbose = val;
-  workerVerbose = std::min(workerVerbose, verbose);
 }
 
 G4int G4EmParameters::Verbose() const
@@ -1400,18 +1404,18 @@ G4int G4EmParameters::Verbose() const
   return verbose;
 }
 
-void G4EmParameters::SetWorkerVerbose(G4int val)
+// obsolete
+void G4EmParameters::SetWorkerVerbose(G4int)
 {
-  if (IsLocked())
-  {
-    return;
-  }
-  workerVerbose = val;
+  G4cout << "### G4EmParameters::WorkerVerbose() is obsolete and has no effect. \n"
+         << "    This method and UI command will be removed in the next majot release. \n"
+         << "    Currently WorkerVerbose() return Verbose() value." << G4endl;
 }
 
+// obsolete
 G4int G4EmParameters::WorkerVerbose() const
 {
-  return workerVerbose;
+  return Verbose();
 }
 
 void G4EmParameters::SetNumberForFreeVector(G4int val)
@@ -1864,7 +1868,6 @@ void G4EmParameters::StreamInfo(std::ostream& os) const
      << "\n";
   os << "Number of bins per decade of a table               " << nbinsPerDecade << "\n";
   os << "Verbose level                                      " << verbose << "\n";
-  os << "Verbose level for worker thread                    " << workerVerbose << "\n";
   os << "Bremsstrahlung energy threshold above which \n"
      << "  primary e+- is added to the list of secondary    " << G4BestUnit(bremsTh, "Energy")
      << "\n";
@@ -2067,9 +2070,10 @@ void G4EmParameters::StreamInfo(std::ostream& os) const
 
 void G4EmParameters::Dump()
 {
-  if (fIsPrinted.load()) return;
   G4AutoLock l(&emParametersMutex);
+  if (fIsPrinted) return;
   StreamInfo(G4cout);
+  fIsPrinted = true;
   l.unlock();
 }
 

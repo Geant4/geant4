@@ -219,7 +219,7 @@ void G4PolarizedOrePowellAtRestModel::SampleSecondaries(
 
 void G4PolarizedOrePowellAtRestModel::PrintGeneratorInformation() const
 {
-  G4cout << "Polarized Ore Powell AtRest positron 3-gamma annihilation model" << G4endl;
+  G4cout << "Polarized OrePowell AtRest positron 3-gamma annihilation model" << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....

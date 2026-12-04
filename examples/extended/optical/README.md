@@ -16,7 +16,7 @@ to the  detector configuration defined in OpNoviceDetectorConstruction.cc.
 \ref ExampleOpNovice2
 
 Investigate optical properties and parameters. Details of optical
-photon boundary interactions on a surface are recorded. Details 
+photon boundary interactions on a surface are recorded. Details
 of optical photon generation and transport are recorded.
 
 \ref ExampleLXe

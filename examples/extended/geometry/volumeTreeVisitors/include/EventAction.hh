@@ -26,13 +26,12 @@
 /// \file EventAction.hh
 /// \brief Definition of the volumeTreeVisitors::EventAction class
 
-#ifndef volumeTreeVisitorsEventAction_h
-#define volumeTreeVisitorsEventAction_h 1
+#ifndef VOLUMETREEVISITORSEVENTACTION_H
+#define VOLUMETREEVISITORSEVENTACTION_H
 
 #include "G4UserEventAction.hh"
 
 class G4Event;
-
 
 namespace volumeTreeVisitor
 {

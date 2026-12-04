@@ -26,8 +26,8 @@
 /// \file ExN04MuonSD.hh
 /// \brief Definition of the ExN04MuonSD class
 
-#ifndef ExN04MuonSD_h
-#define ExN04MuonSD_h 1
+#ifndef EXN04MUONSD_H
+#define EXN04MUONSD_H
 
 #include "ExN04MuonHit.hh"
 

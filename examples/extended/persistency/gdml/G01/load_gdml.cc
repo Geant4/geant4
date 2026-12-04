@@ -72,7 +72,8 @@ int main(int argc, char** argv)
          << " <output_gdml_file:optional>" << G4endl;
   G4cout << G4endl;
 
-  if (argc < 2) {
+  if (argc < 2)
+  {
     G4cout << "Error! Mandatory input file is not specified!" << G4endl;
     G4cout << G4endl;
     return -1;
@@ -90,7 +91,8 @@ int main(int argc, char** argv)
   parser.SetOverlapCheck(true);
   parser.Read(argv[1]);
 
-  if (argc > 4) {
+  if (argc > 4)
+  {
     G4cout << "Error! Too many arguments!" << G4endl;
     G4cout << G4endl;
     return -1;
@@ -120,7 +122,8 @@ int main(int argc, char** argv)
 
   const G4LogicalVolumeStore* lvs = G4LogicalVolumeStore::GetInstance();
   std::vector<G4LogicalVolume*>::const_iterator lvciter;
-  for (lvciter = lvs->begin(); lvciter != lvs->end(); lvciter++) {
+  for (lvciter = lvs->begin(); lvciter != lvs->end(); lvciter++)
+  {
     G4GDMLAuxListType auxInfo = parser.GetVolumeAuxiliaryInformation(*lvciter);
 
     if (auxInfo.size() > 0)
@@ -148,7 +151,8 @@ int main(int argc, char** argv)
 
   // example of writing out
 
-  if (argc >= 3) {
+  if (argc >= 3)
+  {
     /*
          G4GDMLAuxStructType mysubaux = {"mysubtype", "mysubvalue", "mysubunit", 0};
          G4GDMLAuxListType* myauxlist = new G4GDMLAuxListType();

@@ -45,7 +45,8 @@ FLUKAInelasticScatteringXS::FLUKAInelasticScatteringXS()
   : G4VCrossSectionDataSet("FLUKAInelasticScatteringXS")
 {
   verboseLevel = 0;
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "FLUKAInelasticScatteringXS::FLUKAInelasticScatteringXS constructor." << G4endl;
   }
 

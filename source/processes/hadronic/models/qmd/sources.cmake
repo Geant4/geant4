@@ -42,9 +42,10 @@ geant4_module_link_libraries(G4hadronic_qmd
     G4hadronic_mgt
     G4hepgeometry
     G4partman
+    G4hadronic_xsect
   PRIVATE
     G4baryons
+    G4hadronic_deex_fermi_breakup
     G4hadronic_util
-    G4hadronic_xsect
     G4heprandom
     G4materials)

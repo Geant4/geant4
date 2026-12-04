@@ -27,19 +27,20 @@
 // File: CCalutils.hh
 // Description: General utilities.
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalutils_hh
-#define CCalutils_hh 1
+#ifndef CCALUTILS_HH
+#define CCALUTILS_HH
 
-#include <iostream>
-#include <fstream>
 #include "globals.hh"
+
+#include <fstream>
+#include <iostream>
 
 G4String operator+(const G4String&, const G4int);
 G4String operator+(const G4String&, const G4double);
 // "number " + i = "number i"
 
 std::ifstream& readName(std::ifstream&, G4String&);
-// It reads a name into G4String between quotes and skips lines 
+// It reads a name into G4String between quotes and skips lines
 // beginning with #. and if found *ENDDO returns.
 
 std::ifstream& findDO(std::ifstream&, const G4String&);
@@ -51,8 +52,7 @@ std::ostream& tab(std::ostream&);
 std::istream& jump(std::istream&);
 // It ignores character until the end of line.
 
-G4bool openGeomFile(std::ifstream& is, const G4String& pathname, 
-                    const G4String& filename);
+G4bool openGeomFile(std::ifstream& is, const G4String& pathname, const G4String& filename);
 // It opens the geometry file, either locally (if it exists) or "remotely".
 
 #endif

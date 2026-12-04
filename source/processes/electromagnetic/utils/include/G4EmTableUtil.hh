@@ -75,6 +75,8 @@ class G4EmTableUtil
 
     static G4bool IsIon(const G4ParticleDefinition* part);
 
+    static G4bool IsForPrinting(const G4ParticleDefinition& part);
+
     static void UpdateModels(G4VEnergyLossProcess* proc, G4EmModelManager* modelManager,
                              const G4double maxKinEnergy, const G4int nModels, G4int& secID,
                              G4int& biasID, G4int& mainSecondaries, const G4bool baseMat,
@@ -95,11 +97,8 @@ class G4EmTableUtil
                                   G4double& facrange, G4bool& latDisplacement, G4bool& isIon,
                                   const G4int verb);
 
-    static void BuildMscProcess(G4VMultipleScattering* proc,
-                                const G4VMultipleScattering* masterProc,
-                                const G4ParticleDefinition& part,
-                                const G4ParticleDefinition* firstPart, const G4int nModels,
-                                const G4int verb, const G4bool master);
+    static void BuildMscProcess(G4EmModelManager* models, const G4ParticleDefinition& part,
+                                const G4EmModelManager* masterModels = nullptr);
 
     static G4bool StoreMscTable(G4VMultipleScattering* proc, const G4ParticleDefinition* part,
                                 const G4String& directory, const G4int nModels, const G4int verb,

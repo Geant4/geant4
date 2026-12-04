@@ -180,9 +180,7 @@ class G4IntegrationDriver : public G4RKIntegrationDriver<T>,
 
   private:
 
-    /**
-     * Checks accuracy of step distance on the end point.
-     */
+    /** Checks accuracy of step distance on the end point. */
     inline void CheckStep(const G4ThreeVector& posIn, const G4ThreeVector& posOut, G4double hdid);
 
   private:
@@ -199,11 +197,6 @@ class G4IntegrationDriver : public G4RKIntegrationDriver<T>,
     /** Verbosity level for printing (debug, etc..)
      *  Could be varied during tracking to help identifying issues. */
     G4int fVerboseLevel;
-
-    G4int fNoQuickAvanceCalls{0};
-    G4int fNoAccurateAdvanceCalls{0};
-    G4int fNoAccurateAdvanceBadSteps{0};
-    G4int fNoAccurateAdvanceGoodSteps{0};
 
     using Base = G4RKIntegrationDriver<T>;
     using ChordFinderDelegate = G4ChordFinderDelegate<G4IntegrationDriver<T>>;

@@ -80,21 +80,26 @@ bool SAXSSensitiveDetector::ProcessHits(G4Step* aStep, G4TouchableHistory*)
   G4ThreeVector mom = preStepPoint->GetMomentumDirection();
 
   // if the partcile is not on the boundary of the sensitive detector, return
-  if (!(preStepPoint->GetStepStatus() == fGeomBoundary)) {
+  if (!(preStepPoint->GetStepStatus() == fGeomBoundary))
+  {
     return false;
   }
 
   G4int vType = -1;
-  if (preStepPoint->GetMass() == 0 && preStepPoint->GetCharge() == 0) {
+  if (preStepPoint->GetMass() == 0 && preStepPoint->GetCharge() == 0)
+  {
     vType = 0;
   }
-  else if (preStepPoint->GetMass() != 0 && preStepPoint->GetCharge() == 0) {
+  else if (preStepPoint->GetMass() != 0 && preStepPoint->GetCharge() == 0)
+  {
     vType = 1;
   }
-  else if (preStepPoint->GetMass() != 0 && preStepPoint->GetCharge() > 0) {
+  else if (preStepPoint->GetMass() != 0 && preStepPoint->GetCharge() > 0)
+  {
     vType = 2;
   }
-  else if (preStepPoint->GetMass() != 0 && preStepPoint->GetCharge() < 0) {
+  else if (preStepPoint->GetMass() != 0 && preStepPoint->GetCharge() < 0)
+  {
     vType = 3;
   }
 
@@ -109,7 +114,8 @@ bool SAXSSensitiveDetector::ProcessHits(G4Step* aStep, G4TouchableHistory*)
   aHit->SetWeight(vTrack->GetWeight());
   fHitsCollection->insert(aHit);
 
-  if (fVarStopAndKill) {
+  if (fVarStopAndKill)
+  {
     vTrack->SetTrackStatus(fStopAndKill);
   }
 

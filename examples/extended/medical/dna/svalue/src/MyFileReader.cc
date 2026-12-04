@@ -73,8 +73,10 @@ G4double MyFileReader::GetAnEvent()
   G4int numberOfLinesToRead = 100;
   //
 
-  if (fEvList.size() == 0) {
-    for (G4int i = 0; i < numberOfLinesToRead; i++) {
+  if (fEvList.size() == 0)
+  {
+    for (G4int i = 0; i < numberOfLinesToRead; i++)
+    {
       G4double nrj;
       fInputFile >> nrj;
       fEvList.push_back(nrj);

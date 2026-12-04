@@ -21,7 +21,7 @@ be used as a substitute for writing good git commit messages!
 
 16.10.2021 S. Guatelli (purgmag-V10-07-03)
 - Migration to G4RunManagerFactory
-- Physics list updated to Modular physics list, 
+- Physics list updated to Modular physics list,
   with G4EmStandardPhysics_option4.
 
 07.10.2021 - I. Hrivnacova (purmag-V10-07-02)
@@ -150,4 +150,3 @@ be used as a substitute for writing good git commit messages!
 
 09.12.2003 - S. Larsson
   Example commited
-

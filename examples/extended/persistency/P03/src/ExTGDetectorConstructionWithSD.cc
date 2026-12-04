@@ -75,10 +75,12 @@ void ExTGDetectorConstructionWithSD::ConstructSDandField()
   ExTGTrackerSD* aTrackerSD = new ExTGTrackerSD(trackerChamberSDname);
   G4SDManager::GetSDMpointer()->AddNewDetector(aTrackerSD);
   G4LogicalVolume* logicChamber = G4tgbVolumeMgr::GetInstance()->FindG4LogVol("Chamber", 0);
-  if (logicChamber) {
+  if (logicChamber)
+  {
     SetSensitiveDetector("Chamber", aTrackerSD);
   }
-  else {
+  else
+  {
     G4Exception("ExTGDetectorConstructionWithSD::Construct()", "InvalidGeometry", JustWarning,
                 "Volume does not exists in geometry: Chamber");
   }

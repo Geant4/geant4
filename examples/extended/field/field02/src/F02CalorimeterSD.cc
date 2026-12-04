@@ -57,7 +57,8 @@ F02CalorimeterSD::~F02CalorimeterSD()
 void F02CalorimeterSD::Initialize(G4HCofThisEvent*)
 {
   fCalCollection = new F02CalorHitsCollection(SensitiveDetectorName, collectionName[0]);
-  for (G4int j = 0; j < 1; j++) {
+  for (G4int j = 0; j < 1; j++)
+  {
     fHitID[j] = -1;
   };
 }
@@ -78,13 +79,15 @@ G4bool F02CalorimeterSD::ProcessHits(G4Step* step, G4TouchableHistory*)
   G4VPhysicalVolume* physVol = theTouchable->GetVolume();
 
   G4int number = 0;
-  if (fHitID[number] == -1) {
+  if (fHitID[number] == -1)
+  {
     auto calHit = new F02CalorHit();
     if (physVol == fDetector->GetAbsorber()) calHit->AddAbs(edep, stepl);
     fHitID[number] = fCalCollection->insert(calHit) - 1;
     if (verboseLevel > 0) G4cout << " New Calorimeter Hit on F02: " << number << G4endl;
   }
-  else {
+  else
+  {
     if (physVol == fDetector->GetAbsorber()) (*fCalCollection)[fHitID[number]]->AddAbs(edep, stepl);
     if (verboseLevel > 0) G4cout << " Energy added to F02: " << number << G4endl;
   }
@@ -97,7 +100,8 @@ G4bool F02CalorimeterSD::ProcessHits(G4Step* step, G4TouchableHistory*)
 void F02CalorimeterSD::EndOfEvent(G4HCofThisEvent* hce)
 {
   static G4int hcID = -1;
-  if (hcID < 0) {
+  if (hcID < 0)
+  {
     hcID = G4SDManager::GetSDMpointer()->GetCollectionID(collectionName[0]);
   }
   hce->AddHitsCollection(hcID, fCalCollection);

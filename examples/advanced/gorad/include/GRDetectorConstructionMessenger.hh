@@ -40,8 +40,8 @@
 //
 // ********************************************************************
 
-#ifndef GRDetectorConstructionMessenger_H
-#define GRDetectorConstructionMessenger_H 1
+#ifndef GRDETECTORCONSTRUCTIONMESSENGER_H
+#define GRDETECTORCONSTRUCTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -53,34 +53,32 @@ class G4UIcmdWithAString;
 class G4UIcmdWithAnInteger;
 class G4UIcmdWithoutParameter;
 
-class GRDetectorConstructionMessenger: public G4UImessenger
+class GRDetectorConstructionMessenger : public G4UImessenger
 {
   public:
     GRDetectorConstructionMessenger(GRDetectorConstruction*);
     virtual ~GRDetectorConstructionMessenger();
-    virtual void SetNewValue(G4UIcommand*,G4String);
+    virtual void SetNewValue(G4UIcommand*, G4String);
     virtual G4String GetCurrentValue(G4UIcommand*);
 
   private:
     GRDetectorConstruction* pDC;
 
-    G4UIdirectory* 		geomDir;
-    G4UIcmdWithAString* 	selectCmd;
-    G4UIcmdWithAnInteger*	listSolidCmd;
-    G4UIcmdWithAnInteger*	listLogVolCmd;
-    G4UIcmdWithAnInteger*	listPhysVolCmd;
-    G4UIcmdWithAnInteger*	listRegionCmd;
-    G4UIcommand*                createRegionCmd;
-    ////G4UIcommand*                checkOverlapCmd;
+    G4UIdirectory* geomDir;
+    G4UIcmdWithAString* selectCmd;
+    G4UIcmdWithAnInteger* listSolidCmd;
+    G4UIcmdWithAnInteger* listLogVolCmd;
+    G4UIcmdWithAnInteger* listPhysVolCmd;
+    G4UIcmdWithAnInteger* listRegionCmd;
+    G4UIcommand* createRegionCmd;
+    G4UIcommand* checkOverlapCmd;
 
-    G4UIdirectory*              materialDir;
-    G4UIcmdWithAString*         listMatCmd;
-    G4UIcmdWithoutParameter*    dumpMatCmd;
-    G4UIcmdWithAString*         createMatCmd;
-    G4UIcmdWithAString*         getMatCmd;
-    G4UIcommand*                setMatCmd;
-
+    G4UIdirectory* materialDir;
+    G4UIcmdWithAString* listMatCmd;
+    G4UIcmdWithoutParameter* dumpMatCmd;
+    G4UIcmdWithAString* createMatCmd;
+    G4UIcmdWithAString* getMatCmd;
+    G4UIcommand* setMatCmd;
 };
 
 #endif
-

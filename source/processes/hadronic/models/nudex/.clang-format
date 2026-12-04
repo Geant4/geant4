@@ -1,4 +1,0 @@
-# - Suppress formatting temporarily
-# - Status of how NuDEX code is imported into Geant4 unclear. Until this
-#   is clarified, suppress formatting to avoid confusion.
-DisableFormat: true

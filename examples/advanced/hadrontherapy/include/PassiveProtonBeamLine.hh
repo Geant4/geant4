@@ -26,15 +26,15 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef PassiveProtonBeamLine_H
-#define PassiveProtonBeamLine_H 1
+#ifndef PASSIVEPROTONBEAMLINE_H
+#define PASSIVEPROTONBEAMLINE_H
 
-#include "globals.hh"
-#include "G4VUserDetectorConstruction.hh"
 #include "G4Box.hh"
-#include "G4Tubs.hh"
-#include "G4VisAttributes.hh"
 #include "G4LogicalVolume.hh"
+#include "G4Tubs.hh"
+#include "G4VUserDetectorConstruction.hh"
+#include "G4VisAttributes.hh"
+#include "globals.hh"
 
 class G4VPhysicalVolume;
 class HadrontherapyDetectorConstruction;
@@ -44,112 +44,109 @@ class HadrontherapyDetectorROGeometry;
 
 class PassiveProtonBeamLine : public G4VUserDetectorConstruction
 {
-public:
-
+  public:
     PassiveProtonBeamLine();
     ~PassiveProtonBeamLine();
-  // static G4bool doCalculation;
-    
+    // static G4bool doCalculation;
+
     G4VPhysicalVolume* Construct();
     //***************************** PW **************NON SERVE*************************
-    
+
     static PassiveProtonBeamLine* GetInstance();
-    
+
     //***************************** PW **************NON SERVE*************************
-    
+
     void HadrontherapyBeamLineSupport();
     // Definition of the beam line support
-    
+
     void HadrontherapyBeamScatteringFoils();
     // Definition of the first scattering foil,
     // of the Kapton window, of the stopper
-    
+
     void HadrontherapyRangeShifter();
     // This defines the "range shifter". Is is a slab
     // (usually of PMMA" acting as energy degrader
     // of primary beam
-    
+
     void HadrontherapyBeamCollimators();
     // Definition of the first collimator, of the range shifter,
     // of the second collimator, of the first and second
     // collimator modulators
-    
+
     void HadrontherapyBeamMonitoring();
     // Definition of three monitor chambers
-    
+
     void HadrontherapyMOPIDetector();
     // Construct the MOPI on-line detector
-    
+
     void HadrontherapyBeamNozzle();
     // Definition of the beam noozle
-    
+
     void HadrontherapyBeamFinalCollimator();
     // Definition of the final collimator
-    
+
     // The following methods allow to change parameters
     // of some beam line components
-    
+
     void SetRangeShifterXPosition(G4double value);
     // This method allows to move the Range Shifter along
     // the X axis
-    
+
     void SetRangeShifterXSize(G4double halfSize);
     // This method allows to change the size of the range shifter along
     // the X axis
-    
+
     void SetFirstScatteringFoilXSize(G4double);
     // This method allows to change the size of the first scattering foil
     // along the X axis
-    
+
     void SetSecondScatteringFoilXSize(G4double);
     // This method allows to change the size of the second scattering foil
     // along the X axis
-    
+
     void SetOuterRadiusStopper(G4double);
     // This method allows to change the size of the outer radius of the stopper
-    
+
     void SetInnerRadiusFinalCollimator(G4double);
     // This method allows to change the size of the inner radius of the
     // final collimator
-    
+
     void SetRSMaterial(G4String);
     // This method allows to change the material
     // of the range shifter
-    
+
     void SetModulatorAngle(G4double angle);
     // This method allows moving the modulator through UI commands
-    
-    
-private:
+
+  private:
     static PassiveProtonBeamLine* instance;
-    //passive proton line dimensions
+    // passive proton line dimensions
     void SetDefaultDimensions();
     void ConstructPassiveProtonBeamLine();
-    
-    HadrontherapyModulator* modulator; // Pointer to the modulator
+
+    HadrontherapyModulator* modulator;  // Pointer to the modulator
     // geometry component
     PassiveProtonBeamLineMessenger* passiveMessenger;
     G4VPhysicalVolume* physicalTreatmentRoom;
     HadrontherapyDetectorConstruction* hadrontherapyDetectorConstruction;
-    
-    
+
     G4Material* kapton;
-	
+
     G4double vacuumZoneXSize;
     G4double vacuumZoneYSize;
     G4double vacuumZoneZSize;
     G4double vacuumZoneXPosition;
-    
+
     G4double firstScatteringFoilXSize;
     G4double firstScatteringFoilYSize;
     G4double firstScatteringFoilZSize;
     G4double firstScatteringFoilXPosition;
-    
+
     G4double kaptonWindowXSize;
     G4double kaptonWindowYSize;
     G4double kaptonWindowZSize;
     G4double kaptonWindowXPosition;
-    
+
     G4double innerRadiusStopper;
     G4double heightStopper;
     G4double startAngleStopper;
@@ -158,33 +155,32 @@ private:
     G4double stopperYPosition;
     G4double stopperZPosition;
     G4double outerRadiusStopper;
-    
+
     G4double secondScatteringFoilXSize;
     G4double secondScatteringFoilYSize;
     G4double secondScatteringFoilZSize;
     G4double secondScatteringFoilXPosition;
     G4double secondScatteringFoilYPosition;
     G4double secondScatteringFoilZPosition;
-    
+
     G4double rangeShifterXSize;
     G4double rangeShifterYSize;
     G4double rangeShifterZSize;
     G4double rangeShifterXPosition;
     G4double rangeShifterYPosition;
     G4double rangeShifterZPosition;
-    
-    
+
     G4VPhysicalVolume* physiBeamLineSupport;
     G4VPhysicalVolume* physiBeamLineCover;
     G4VPhysicalVolume* physiBeamLineCover2;
     G4Box* firstScatteringFoil;
     G4VPhysicalVolume* physiFirstScatteringFoil;
     G4VPhysicalVolume* physiKaptonWindow;
-    
+
     G4Tubs* solidStopper;
     G4VPhysicalVolume* physiStopper;
     G4LogicalVolume* logicStopper;
-    
+
     G4Box* secondScatteringFoil;
     G4VPhysicalVolume* physiSecondScatteringFoil;
     G4VPhysicalVolume* physiFirstCollimator;
@@ -194,26 +190,26 @@ private:
     G4VPhysicalVolume* physiRangeShifterBox;
     G4VPhysicalVolume* physiSecondCollimator;
     G4VPhysicalVolume* physiHoleSecondCollimator;
-    
+
     G4VPhysicalVolume* physiFirstCollimatorModulatorBox;
     G4VPhysicalVolume* physiHoleFirstCollimatorModulatorBox;
-    
+
     G4VPhysicalVolume* physiSecondCollimatorModulatorBox;
     G4VPhysicalVolume* physiHoleSecondCollimatorModulatorBox;
-    
+
     // MOPI Detector
     // Mother volume
     G4VPhysicalVolume* physiMOPIMotherVolume;
     G4LogicalVolume* logicMOPIMotherVolume;
     G4Box* solidMOPIMotherVolume;
-    
+
     G4double MOPIMotherVolumeXSize;
     G4double MOPIMotherVolumeYSize;
     G4double MOPIMotherVolumeZSize;
     G4double MOPIMotherVolumeXPosition;
     G4double MOPIMotherVolumeYPosition;
     G4double MOPIMotherVolumeZPosition;
-    
+
     // First Kapton layer
     G4double MOPIFirstKaptonLayerXSize;
     G4double MOPIFirstKaptonLayerYSize;
@@ -224,7 +220,7 @@ private:
     G4Box* solidMOPIFirstKaptonLayer;
     G4LogicalVolume* logicMOPIFirstKaptonLayer;
     G4VPhysicalVolume* physiMOPIFirstKaptonLayer;
-    
+
     // First Aluminum layer
     G4double MOPIFirstAluminumLayerXSize;
     G4double MOPIFirstAluminumLayerYSize;
@@ -235,7 +231,7 @@ private:
     G4Box* solidMOPIFirstAluminumLayer;
     G4LogicalVolume* logicMOPIFirstAluminumLayer;
     G4VPhysicalVolume* physiMOPIFirstAluminumLayer;
-    
+
     // First Air Gap
     G4double MOPIFirstAirGapXSize;
     G4double MOPIFirstAirGapYSize;
@@ -246,7 +242,7 @@ private:
     G4Box* solidMOPIFirstAirGap;
     G4LogicalVolume* logicMOPIFirstAirGap;
     G4VPhysicalVolume* physiMOPIFirstAirGap;
-    
+
     // Cathode
     G4double MOPICathodeXSize;
     G4double MOPICathodeYSize;
@@ -257,9 +253,9 @@ private:
     G4Box* solidMOPICathode;
     G4LogicalVolume* logicMOPICathode;
     G4VPhysicalVolume* physiMOPICathode;
-    
+
     G4VisAttributes* redWire;
-    
+
     // First Air Gap
     G4double MOPISecondAirGapXSize;
     G4double MOPISecondAirGapYSize;
@@ -270,7 +266,7 @@ private:
     G4Box* solidMOPISecondAirGap;
     G4LogicalVolume* logicMOPISecondAirGap;
     G4VPhysicalVolume* physiMOPISecondAirGap;
-    
+
     // First Aluminum layer
     G4double MOPISecondAluminumLayerXSize;
     G4double MOPISecondAluminumLayerYSize;
@@ -281,7 +277,7 @@ private:
     G4Box* solidMOPISecondAluminumLayer;
     G4LogicalVolume* logicMOPISecondAluminumLayer;
     G4VPhysicalVolume* physiMOPISecondAluminumLayer;
-    
+
     // Second Kapton layer
     G4double MOPISecondKaptonLayerXSize;
     G4double MOPISecondKaptonLayerYSize;
@@ -292,10 +288,10 @@ private:
     G4Box* solidMOPISecondKaptonLayer;
     G4LogicalVolume* logicMOPISecondKaptonLayer;
     G4VPhysicalVolume* physiMOPISecondKaptonLayer;
-    
+
     G4double innerRadiusFinalCollimator;
     G4VPhysicalVolume* mother;
-    
+
     G4VPhysicalVolume* physiFirstMonitorLayer1;
     G4VPhysicalVolume* physiFirstMonitorLayer2;
     G4VPhysicalVolume* physiFirstMonitorLayer3;
@@ -311,7 +307,7 @@ private:
     G4VPhysicalVolume* physiBrassTube3;
     G4Tubs* solidFinalCollimator;
     G4VPhysicalVolume* physiFinalCollimator;
-    
+
     G4VisAttributes* blue;
     G4VisAttributes* gray;
     G4VisAttributes* white;
@@ -321,7 +317,7 @@ private:
     G4VisAttributes* darkGreen;
     G4VisAttributes* darkOrange3;
     G4VisAttributes* skyBlue;
-    
+
     G4Material* rangeShifterMaterial;
     G4Material* beamLineSupportMaterial;
     G4Material* vacuumZoneMaterial;
@@ -347,15 +343,12 @@ private:
     G4Material* MOPISecondKaptonLayerMaterial;
     G4Material* nozzleSupportMaterial;
     G4Material* holeNozzleSupportMaterial;
-    
+
     G4Material* brassTubeMaterial;
     G4Material* brassTube2Material;
     G4Material* brassTube3Material;
     G4Material* finalCollimatorMaterial;
-    
-    
+
     HadrontherapyDetectorROGeometry* RO;
-    
-    
 };
 #endif

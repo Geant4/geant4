@@ -68,9 +68,9 @@ G4TauPlus* G4TauPlus::Definition()
 
     // clang-format off
    anInstance = new G4ParticleDefinition(
-                 name,     1.77686*GeV,  2.267e-9*MeV,     1.*eplus, 
-		    1,               0,             0,          
-		    0,               0,             0,             
+                 name,     1.77686*GeV,  2.267e-9*MeV,     1.*eplus,
+		    1,               0,             0,
+		    0,               0,             0,
 	     "lepton",              -1,             0,         -15,
 		false,     290.3e-6*ns,          nullptr,
              false,           "tau"

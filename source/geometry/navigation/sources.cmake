@@ -20,6 +20,7 @@ geant4_add_module(G4navigation
     G4Navigator.icc
     G4NormalNavigation.hh
     G4NormalNavigation.icc
+    G4ParameterisationCheckVisitor.hh
     G4ParameterisedNavigation.hh
     G4ParameterisedNavigation.icc
     G4PartialPhantomParameterisation.hh
@@ -48,6 +49,8 @@ geant4_add_module(G4navigation
     G4VNavigation.hh
     G4VTouchableVisitor.hh
     G4VVolumeVisitor.hh
+    G4GeometryMemoryAdvisor.hh
+    G4LogicalVolumeUsageVisitor.hh
     G4VolumeTreeReporter.hh
     G4VolumeTreeWalker.hh
     G4VoxelNavigation.hh
@@ -68,6 +71,7 @@ geant4_add_module(G4navigation
     G4NavigationLogger.cc
     G4Navigator.cc
     G4NormalNavigation.cc
+    G4ParameterisationCheckVisitor.cc
     G4ParameterisedNavigation.cc
     G4PartialPhantomParameterisation.cc
     G4PathFinder.cc
@@ -85,10 +89,12 @@ geant4_add_module(G4navigation
     G4VExternalNavigation.cc
     G4VIntersectionLocator.cc
     G4VolumeTreeReporter.cc
+    G4GeometryMemoryAdvisor.cc
+    G4LogicalVolumeUsageVisitor.cc
     G4VolumeTreeWalker.cc
     G4VoxelNavigation.cc
     G4VoxelSafety.cc)
 
 geant4_module_link_libraries(G4navigation
   PUBLIC G4geometrymng G4magneticfield G4graphics_reps G4globman G4intercoms G4hepgeometry
-  PRIVATE G4volumes G4materials G4geomBoolean G4specsolids G4heprandom)
+  PRIVATE G4volumes G4materials G4geomBoolean)

@@ -330,3 +330,83 @@ inline const G4VisAttributes* G4LogicalVolume::GetVisAttributes() const
 {
   return fVisAttributes.get();
 }
+
+// ********************************************************************
+// IsMaterialMutable
+// ********************************************************************
+inline G4bool G4LogicalVolume::IsMaterialMutable() const
+{
+  return !fImmutable;
+}
+
+// ********************************************************************
+// GetSolid
+// ********************************************************************
+inline G4VSolid* G4LogicalVolume::GetSolid() const
+{
+  if (fImmutable)
+  {
+    return fSolid;
+  }
+  return GetSolidMutable();
+}
+
+// ********************************************************************
+// GetMaterial
+// ********************************************************************
+inline G4Material* G4LogicalVolume::GetMaterial() const
+{
+  if (fImmutable)
+  {
+    return fMaterial;
+  }
+  return GetMaterialMutable();
+}
+
+// ********************************************************************
+// GetMaterialCutsCouple
+// ********************************************************************
+inline const G4MaterialCutsCouple* G4LogicalVolume::GetMaterialCutsCouple() const
+{
+  if (fImmutable)
+  {
+    return fCutsCouple;
+  }
+  return GetCutsCoupleMutable();
+}
+
+// ********************************************************************
+// GetCachedMass
+// ********************************************************************
+//
+inline G4double G4LogicalVolume::GetCachedMass() const
+{
+  if (fImmutable)
+  {
+    return fMass.load(std::memory_order_relaxed);
+  }
+  return GetCachedMassMutable();
+}
+
+// ********************************************************************
+// SetCachedMass
+// ********************************************************************
+//
+inline void G4LogicalVolume::SetCachedMass(G4double val)
+{
+  if (fImmutable)
+  {
+    fMass.store(val, std::memory_order_relaxed);
+    return;
+  }
+  SetCachedMassMutable(val);
+}
+
+// ********************************************************************
+// ResetMass
+// ********************************************************************
+//
+inline void G4LogicalVolume::ResetMass()
+{
+  SetCachedMass(0.0);
+}

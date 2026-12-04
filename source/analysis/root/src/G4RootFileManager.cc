@@ -32,9 +32,9 @@
 #include "G4AnalysisUtilities.hh"
 #include "G4RootHnFileManager.hh"
 
-#include "tools/wroot/file"
-#include "tools/wroot/to"
-#include "toolx/zlib"
+#include "tools/wroot/file.hh"
+#include "tools/wroot/to.hh"
+#include "toolx/zlib.hh"
 
 using namespace tools;
 using namespace G4Analysis;
@@ -126,7 +126,7 @@ std::shared_ptr<G4RootFile> G4RootFileManager::CreateFileImpl(const G4String& fi
   if (!file->is_open())
   {
     Warn("Cannot create file " + fileName, fkClass, "CreateFileImpl");
-    return std::make_shared<G4RootFile>(nullptr, nullptr, nullptr);
+    return nullptr;
   }
 
   // create histo directory
@@ -135,7 +135,7 @@ std::shared_ptr<G4RootFile> G4RootFileManager::CreateFileImpl(const G4String& fi
   if (hdirectory == nullptr)
   {
     // Warning is issued in CreateDirectory
-    return std::make_shared<G4RootFile>(nullptr, nullptr, nullptr);
+    return nullptr;
   }
 
   // create ntuple directory
@@ -144,7 +144,7 @@ std::shared_ptr<G4RootFile> G4RootFileManager::CreateFileImpl(const G4String& fi
   if (ndirectory == nullptr)
   {
     // Warning is issued in CreateDirectory
-    return std::make_shared<G4RootFile>(nullptr, nullptr, nullptr);
+    return nullptr;
   }
 
   return std::make_shared<G4RootFile>(file, hdirectory, ndirectory);

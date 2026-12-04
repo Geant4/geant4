@@ -113,7 +113,8 @@ class G4RadioactiveDecay : public G4VRadioactiveDecay
     {
       return theRadioactivityTables;
     }
-    // Return vector of G4Radioactivity map - should be used in VR mode only
+    // Return process-owned radioactivity tables for use in VR mode only.
+    // Borrowed pointers are invalidated by SetDecayBias() or process destruction.
 
     // Controls whether G4RadioactiveDecay runs in analogue mode or
     // variance reduction mode.  SetBRBias, SetSplitNuclei and
@@ -160,6 +161,8 @@ class G4RadioactiveDecay : public G4VRadioactiveDecay
 
   private:
 
+    void ClearRadioactivityTables();
+
     G4RadioactivationMessenger* theRadioactivationMessenger;
     G4bool AnalogueMC;
     G4bool BRBias;
@@ -179,7 +182,7 @@ class G4RadioactiveDecay : public G4VRadioactiveDecay
     G4RadioactiveDecayChainsFromParent chainsFromParent;
     G4RadioactiveDecayParentChainTable theParentChainTable;
 
-    // for the radioactivity tables
+    // Owned radioactivity tables, one per observation window.
     std::vector<G4RadioactivityTable*> theRadioactivityTables;
     G4int decayWindows[100];
 };

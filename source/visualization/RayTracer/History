@@ -14,7 +14,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Coworks: visman-V11-03-07, cmake-V11-03-02.
 - Introduce RayTracerQt.
   - 6 new files and modification of sources.cmake.
-  - Uses multithreading tracer, G4TheMTRayTracer. 
+  - Uses multithreading tracer, G4TheMTRayTracer.
 - Other changes (improve Ray Tracer experience):
   - G4RayTracerViewer:
     - Use G4Timer to estimate fKernelVisitElapsedTimeSeconds.
@@ -114,8 +114,8 @@ It must **not** be used as a substitute for writing good git commit messages!
     the ray tracer viewer.
   - Also, with the advent of multithreading, ray tracing is faster, so
     adjusting and re-viewing is less tedious.
-  - This only affects RayTracerX - plain RayTracer is not affected.    
-  - You may switch this feature off with `/vis/viewer/set/auto-refresh false`.  
+  - This only affects RayTracerX - plain RayTracer is not affected.
+  - You may switch this feature off with `/vis/viewer/set/auto-refresh false`.
 
 30 June 2021  John Allison  (raytracer-V10-07-01)
 - Requires greps-V10-07-09, modeling-V10-07-11 and visman-V10-07-11.
@@ -552,4 +552,3 @@ Change seems to just involve passing pWorld to material list where no argument w
   affected files in other directory :
     config/G4VIS_BUILD.gmk
     config/G4VIS_USE.gmk
-

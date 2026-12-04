@@ -84,7 +84,8 @@ void Dicom2RunAction::EndOfRunAction(const G4Run* aRun)
 
   const Dicom2Run* dcm2Run = static_cast<const Dicom2Run*>(aRun);
   //--- Dump all scored quantities involved in Dicom2Run.
-  for (uintmax_t i = 0; i < fSDName.size(); i++) {
+  for (uintmax_t i = 0; i < fSDName.size(); i++)
+  {
     //
     //---------------------------------------------
     // Dump accumulated quantities for this RUN.
@@ -93,8 +94,10 @@ void Dicom2RunAction::EndOfRunAction(const G4Run* aRun)
     //---------------------------------------------
     Dicom2RunVector* DoseDeposit = dcm2Run->GetHitsVector(fSDName[i] + "/DoseDeposit");
 
-    if (DoseDeposit && DoseDeposit->size() != 0) {
-      for (auto itr = DoseDeposit->begin(); itr != DoseDeposit->end(); ++itr) {
+    if (DoseDeposit && DoseDeposit->size() != 0)
+    {
+      for (auto itr = DoseDeposit->begin(); itr != DoseDeposit->end(); ++itr)
+      {
         // this will sometimes return null pointers
         if (!DoseDeposit->GetObject(itr)) continue;
         local_total_dose += (*DoseDeposit->GetObject(itr));
@@ -102,13 +105,15 @@ void Dicom2RunAction::EndOfRunAction(const G4Run* aRun)
     }
   }
 
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     G4cout << " ###### EndOfRunAction ###### " << G4endl;
     //- Dicom2Run object.
     const Dicom2Run* re02Run = static_cast<const Dicom2Run*>(aRun);
     //--- Dump all scored quantities involved in Dicom2Run.
 
-    for (uintmax_t i = 0; i < fSDName.size(); i++) {
+    for (uintmax_t i = 0; i < fSDName.size(); i++)
+    {
       //
       //---------------------------------------------
       // Dump accumulated quantities for this RUN.
@@ -126,13 +131,16 @@ void Dicom2RunAction::EndOfRunAction(const G4Run* aRun)
       fileout.open(fname);
       G4cout << " opened file " << fname << " for dose output" << G4endl;
 
-      if (DoseDeposit && DoseDeposit->size() != 0) {
+      if (DoseDeposit && DoseDeposit->size() != 0)
+      {
         std::ostream* myout = &G4cout;
         PrintHeader(myout);
-        for (auto itr = DoseDeposit->begin(); itr != DoseDeposit->end(); ++itr) {
+        for (auto itr = DoseDeposit->begin(); itr != DoseDeposit->end(); ++itr)
+        {
           auto _idx = DoseDeposit->GetIndex(itr);
           G4StatAnalysis* _stat = DoseDeposit->GetObject(itr);
-          if (_stat && _stat->GetHits() > 0) {
+          if (_stat && _stat->GetHits() > 0)
+          {
             G4StatAnalysis _tmp_stat = *_stat;
             _tmp_stat /= CLHEP::gray;
             fileout << _idx << "     " << (*_stat) << G4endl;
@@ -140,7 +148,8 @@ void Dicom2RunAction::EndOfRunAction(const G4Run* aRun)
         }
         G4cout << "=============================================" << G4endl;
       }
-      else {
+      else
+      {
         G4Exception("Dicom2RunAction", "000", JustWarning,
                     "DoseDeposit HitsMap is either a null pointer "
                     "of the HitsMap was empty");
@@ -150,24 +159,28 @@ void Dicom2RunAction::EndOfRunAction(const G4Run* aRun)
     }
   }
 
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     // convert to units of Gy
     local_total_dose /= gray;
     G4cout << "--------------------End of Global Run-----------------------" << G4endl;
     G4cout << " The run was " << nofEvents << " events " << G4endl;
     G4cout << "      TOTAL DOSE : \t" << local_total_dose << " Gy" << G4endl;
-    if (nofEvents > 0) {
+    if (nofEvents > 0)
+    {
       local_total_dose /= nofEvents;
       G4cout << " TOTAL DOSE/Bq-s : \t" << local_total_dose << " Gy/Bq-s" << G4endl;
     }
   }
-  else {
+  else
+  {
     // convert to units of Gy
     local_total_dose /= gray;
     G4cout << "--------------------End of Local Run------------------------" << G4endl;
     G4cout << " The run was " << nofEvents << " events" << G4endl;
     G4cout << "LOCAL TOTAL DOSE : \t" << local_total_dose << " Gy" << G4endl;
-    if (nofEvents > 0) {
+    if (nofEvents > 0)
+    {
       local_total_dose /= nofEvents;
       G4cout << " LOCAL DOSE/Bq-s : \t" << local_total_dose << " Gy/Bq-s" << G4endl;
     }

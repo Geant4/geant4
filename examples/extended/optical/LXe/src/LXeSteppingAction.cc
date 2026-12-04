@@ -79,35 +79,44 @@ void LXeSteppingAction::UserSteppingAction(const G4Step* theStep)
   G4OpBoundaryProcessStatus boundaryStatus = Undefined;
 
   // find the boundary process only once
-  if (nullptr == fBoundary && pdg == -22) {
+  if (nullptr == fBoundary && pdg == -22)
+  {
     G4ProcessManager* pm = part->GetProcessManager();
     G4int nprocesses = pm->GetProcessListLength();
     G4ProcessVector* pv = pm->GetProcessList();
-    for (G4int i = 0; i < nprocesses; ++i) {
-      if (nullptr != (*pv)[i] && (*pv)[i]->GetProcessName() == "OpBoundary") {
+    for (G4int i = 0; i < nprocesses; ++i)
+    {
+      if (nullptr != (*pv)[i] && (*pv)[i]->GetProcessName() == "OpBoundary")
+      {
         fBoundary = dynamic_cast<G4OpBoundaryProcess*>((*pv)[i]);
         break;
       }
     }
   }
 
-  if (theTrack->GetParentID() == 0) {
+  if (theTrack->GetParentID() == 0)
+  {
     // This is a primary track
     auto secondaries = theStep->GetSecondaryInCurrentStep();
     // If we haven't already found the conversion position and there were
     // secondaries generated, then search for it
     // since this is happening before the secondary is being tracked,
     // the vertex position has not been set yet (set in initial step)
-    if (nullptr != secondaries && !fEventAction->IsConvPosSet()) {
-      if (!secondaries->empty()) {
-        for (auto& tr : *secondaries) {
+    if (nullptr != secondaries && !fEventAction->IsConvPosSet())
+    {
+      if (!secondaries->empty())
+      {
+        for (auto& tr : *secondaries)
+        {
           const G4VProcess* creator = tr->GetCreatorProcess();
-          if (nullptr != creator) {
+          if (nullptr != creator)
+          {
             G4int type = creator->GetProcessSubType();
             // 12 - photoeffect
             // 13 - Compton scattering
             // 14 - gamma conversion
-            if (type >= 12 && type <= 14) {
+            if (type >= 12 && type <= 14)
+            {
               fEventAction->SetConvPos(tr->GetPosition());
             }
           }
@@ -118,13 +127,15 @@ void LXeSteppingAction::UserSteppingAction(const G4Step* theStep)
       theTrack->SetTrackStatus(fStopAndKill);
   }
 
-  if (nullptr == thePostPV) {  // out of world
+  if (nullptr == thePostPV)
+  {  // out of world
     fExpectedNextStatus = Undefined;
     return;
   }
 
   // Optical photon only
-  if (pdg == -22) {
+  if (pdg == -22)
+  {
     if (thePrePV->GetName() == "Slab")
       // force drawing of photons in WLS slab
       trackInformation->SetForceDrawTrajectory(true);
@@ -134,17 +145,21 @@ void LXeSteppingAction::UserSteppingAction(const G4Step* theStep)
 
     // Was the photon absorbed by the absorption process
     auto proc = thePostPoint->GetProcessDefinedStep();
-    if (nullptr != proc && proc->GetProcessName() == "OpAbsorption") {
+    if (nullptr != proc && proc->GetProcessName() == "OpAbsorption")
+    {
       fEventAction->IncAbsorption();
       trackInformation->AddTrackStatusFlag(absorbed);
     }
     if (nullptr != fBoundary) boundaryStatus = fBoundary->GetStatus();
 
-    if (thePostPoint->GetStepStatus() == fGeomBoundary) {
+    if (thePostPoint->GetStepStatus() == fGeomBoundary)
+    {
       // Check to see if the particle was actually at a boundary
       // Otherwise the boundary status may not be valid
-      if (fExpectedNextStatus == StepTooSmall) {
-        if (boundaryStatus != StepTooSmall) {
+      if (fExpectedNextStatus == StepTooSmall)
+      {
+        if (boundaryStatus != StepTooSmall)
+        {
           G4cout << "LXeSteppingAction::UserSteppingAction(): "
                  << "trackID=" << theTrack->GetTrackID() << " parentID=" << theTrack->GetParentID()
                  << " " << part->GetParticleName() << " E(MeV)=" << theTrack->GetKineticEnergy()
@@ -159,7 +174,8 @@ void LXeSteppingAction::UserSteppingAction(const G4Step* theStep)
         }
       }
       fExpectedNextStatus = Undefined;
-      switch (boundaryStatus) {
+      switch (boundaryStatus)
+      {
         case Absorption:
           trackInformation->AddTrackStatusFlag(boundaryAbsorbed);
           fEventAction->IncBoundaryAbsorption();

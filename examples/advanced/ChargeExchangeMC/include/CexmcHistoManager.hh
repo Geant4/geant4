@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,298 +46,286 @@
 
 #ifdef CEXMC_USE_ROOT
 
-#include <vector>
-#include <map>
-#include <Rtypes.h>
-#include <G4String.hh>
-#include "CexmcAngularRange.hh"
-#include "CexmcCommon.hh"
+#  include "CexmcAngularRange.hh"
+#  include "CexmcCommon.hh"
 
-class  TDirectoryFile;
-class  TH1;
-#ifdef CEXMC_USE_ROOTQT
-class  TQtWidget;
-class  TList;
-class  G4UIsession;
-class  G4UIQt;
-#endif
-class  CexmcHistoManagerMessenger;
+#  include <G4String.hh>
+#  include <Rtypes.h>
+#  include <map>
+#  include <vector>
 
+class TDirectoryFile;
+class TH1;
+#  ifdef CEXMC_USE_ROOTQT
+class TQtWidget;
+class TList;
+class G4UIsession;
+class G4UIQt;
+#  endif
+class CexmcHistoManagerMessenger;
 
-enum  CexmcHistoType
+enum CexmcHistoType
 {
-    CexmcMomentumBP_TPT_Histo,
-    CexmcMomentumBP_RT_Histo,
-    CexmcMomentumIP_TPT_Histo,
-    CexmcTPInMonitor_TPT_Histo,
-    CexmcTPInTarget_TPT_Histo,
-    CexmcTPInTarget_RT_Histo,
-    CexmcRecMasses_EDT_Histo,
-    CexmcRecMasses_RT_Histo,
-    CexmcAbsorbedEnergy_EDT_Histo,
-    CexmcAbsorbedEnergy_RT_Histo,
-    CexmcHistoType_ARReal_START,
-    CexmcRecMassOP_ARReal_RT_Histo = CexmcHistoType_ARReal_START,
-    CexmcRecMassNOP_ARReal_RT_Histo,
-    CexmcOPDPAtLeftCalorimeter_ARReal_EDT_Histo,
-    CexmcOPDPAtRightCalorimeter_ARReal_EDT_Histo,
-    CexmcOPDPAtLeftCalorimeter_ARReal_RT_Histo,
-    CexmcOPDPAtRightCalorimeter_ARReal_RT_Histo,
-    CexmcRecOPDPAtLeftCalorimeter_ARReal_EDT_Histo,
-    CexmcRecOPDPAtRightCalorimeter_ARReal_EDT_Histo,
-    CexmcRecOPDPAtLeftCalorimeter_ARReal_RT_Histo,
-    CexmcRecOPDPAtRightCalorimeter_ARReal_RT_Histo,
-    CexmcKinEnAtLeftCalorimeter_ARReal_TPT_Histo,
-    CexmcKinEnAtRightCalorimeter_ARReal_TPT_Histo,
-    CexmcKinEnAtLeftCalorimeter_ARReal_RT_Histo,
-    CexmcKinEnAtRightCalorimeter_ARReal_RT_Histo,
-    CexmcAbsEnInLeftCalorimeter_ARReal_EDT_Histo,
-    CexmcAbsEnInRightCalorimeter_ARReal_EDT_Histo,
-    CexmcAbsEnInLeftCalorimeter_ARReal_RT_Histo,
-    CexmcAbsEnInRightCalorimeter_ARReal_RT_Histo,
-    CexmcMissEnFromLeftCalorimeter_ARReal_RT_Histo,
-    CexmcMissEnFromRightCalorimeter_ARReal_RT_Histo,
-    CexmcKinEnOP_LAB_ARReal_TPT_Histo,
-    CexmcKinEnOP_LAB_ARReal_RT_Histo,
-    CexmcAngleOP_SCM_ARReal_TPT_Histo,
-    CexmcAngleOP_SCM_ARReal_RT_Histo,
-    CexmcRecAngleOP_SCM_ARReal_RT_Histo,
-    CexmcDiffAngleOP_SCM_ARReal_RT_Histo,
-    CexmcOpenAngle_ARReal_TPT_Histo,
-    CexmcOpenAngle_ARReal_RT_Histo,
-    CexmcRecOpenAngle_ARReal_RT_Histo,
-    CexmcDiffOpenAngle_ARReal_RT_Histo,
-    CexmcTPInTarget_ARReal_TPT_Histo,
-    CexmcTPInTarget_ARReal_RT_Histo,
-    CexmcHistoType_ARReal_END = CexmcTPInTarget_ARReal_RT_Histo,
-    CexmcHistoType_SIZE
+  CexmcMomentumBP_TPT_Histo,
+  CexmcMomentumBP_RT_Histo,
+  CexmcMomentumIP_TPT_Histo,
+  CexmcTPInMonitor_TPT_Histo,
+  CexmcTPInTarget_TPT_Histo,
+  CexmcTPInTarget_RT_Histo,
+  CexmcRecMasses_EDT_Histo,
+  CexmcRecMasses_RT_Histo,
+  CexmcAbsorbedEnergy_EDT_Histo,
+  CexmcAbsorbedEnergy_RT_Histo,
+  CexmcHistoType_ARReal_START,
+  CexmcRecMassOP_ARReal_RT_Histo = CexmcHistoType_ARReal_START,
+  CexmcRecMassNOP_ARReal_RT_Histo,
+  CexmcOPDPAtLeftCalorimeter_ARReal_EDT_Histo,
+  CexmcOPDPAtRightCalorimeter_ARReal_EDT_Histo,
+  CexmcOPDPAtLeftCalorimeter_ARReal_RT_Histo,
+  CexmcOPDPAtRightCalorimeter_ARReal_RT_Histo,
+  CexmcRecOPDPAtLeftCalorimeter_ARReal_EDT_Histo,
+  CexmcRecOPDPAtRightCalorimeter_ARReal_EDT_Histo,
+  CexmcRecOPDPAtLeftCalorimeter_ARReal_RT_Histo,
+  CexmcRecOPDPAtRightCalorimeter_ARReal_RT_Histo,
+  CexmcKinEnAtLeftCalorimeter_ARReal_TPT_Histo,
+  CexmcKinEnAtRightCalorimeter_ARReal_TPT_Histo,
+  CexmcKinEnAtLeftCalorimeter_ARReal_RT_Histo,
+  CexmcKinEnAtRightCalorimeter_ARReal_RT_Histo,
+  CexmcAbsEnInLeftCalorimeter_ARReal_EDT_Histo,
+  CexmcAbsEnInRightCalorimeter_ARReal_EDT_Histo,
+  CexmcAbsEnInLeftCalorimeter_ARReal_RT_Histo,
+  CexmcAbsEnInRightCalorimeter_ARReal_RT_Histo,
+  CexmcMissEnFromLeftCalorimeter_ARReal_RT_Histo,
+  CexmcMissEnFromRightCalorimeter_ARReal_RT_Histo,
+  CexmcKinEnOP_LAB_ARReal_TPT_Histo,
+  CexmcKinEnOP_LAB_ARReal_RT_Histo,
+  CexmcAngleOP_SCM_ARReal_TPT_Histo,
+  CexmcAngleOP_SCM_ARReal_RT_Histo,
+  CexmcRecAngleOP_SCM_ARReal_RT_Histo,
+  CexmcDiffAngleOP_SCM_ARReal_RT_Histo,
+  CexmcOpenAngle_ARReal_TPT_Histo,
+  CexmcOpenAngle_ARReal_RT_Histo,
+  CexmcRecOpenAngle_ARReal_RT_Histo,
+  CexmcDiffOpenAngle_ARReal_RT_Histo,
+  CexmcTPInTarget_ARReal_TPT_Histo,
+  CexmcTPInTarget_ARReal_RT_Histo,
+  CexmcHistoType_ARReal_END = CexmcTPInTarget_ARReal_RT_Histo,
+  CexmcHistoType_SIZE
 };
 
-
-class  CexmcHistoManager
+class CexmcHistoManager
 {
-    private:
-        typedef std::vector< TH1 * >                          CexmcHistoVector;
+  private:
+    typedef std::vector<TH1*> CexmcHistoVector;
 
-        typedef std::map< CexmcHistoType, CexmcHistoVector >  CexmcHistosMap;
+    typedef std::map<CexmcHistoType, CexmcHistoVector> CexmcHistosMap;
 
-        typedef CexmcHistosMap::value_type                    CexmcHistoPair;
+    typedef CexmcHistosMap::value_type CexmcHistoPair;
 
-        struct  CexmcHistoAxisData
-        {
-            CexmcHistoAxisData() : nBins( 0 ), nBinsMin( 0 ), nBinsMax( 0 )
-            {}
+    struct CexmcHistoAxisData
+    {
+        CexmcHistoAxisData() : nBins(0), nBinsMin(0), nBinsMax(0) {}
 
-            CexmcHistoAxisData( Int_t  nBins_, Double_t  nBinsMin_,
-                                Double_t  nBinsMax_ ) :
-                nBins( nBins_ ), nBinsMin( nBinsMin_ ), nBinsMax( nBinsMax_ )
-            {}
+        CexmcHistoAxisData(Int_t nBins_, Double_t nBinsMin_, Double_t nBinsMax_)
+          : nBins(nBins_), nBinsMin(nBinsMin_), nBinsMax(nBinsMax_)
+        {}
 
-            Int_t     nBins;
+        Int_t nBins;
 
-            Double_t  nBinsMin;
+        Double_t nBinsMin;
 
-            Double_t  nBinsMax;
-        };
+        Double_t nBinsMax;
+    };
 
-        typedef std::vector< CexmcHistoAxisData >             CexmcHistoAxes;
+    typedef std::vector<CexmcHistoAxisData> CexmcHistoAxes;
 
-        enum  CexmcHistoImpl
-        {
-            Cexmc_TH1F,
-            Cexmc_TH2F,
-            Cexmc_TH3F
-        };
+    enum CexmcHistoImpl
+    {
+      Cexmc_TH1F,
+      Cexmc_TH2F,
+      Cexmc_TH3F
+    };
 
-        struct  CexmcHistoData
-        {
-            CexmcHistoData() :
-                type( CexmcHistoType_SIZE ), impl( Cexmc_TH1F ),
-                isARHisto( false ), isARRec( false ), triggerType( CexmcTPT )
-            {}
+    struct CexmcHistoData
+    {
+        CexmcHistoData()
+          : type(CexmcHistoType_SIZE),
+            impl(Cexmc_TH1F),
+            isARHisto(false),
+            isARRec(false),
+            triggerType(CexmcTPT)
+        {}
 
-            CexmcHistoData( CexmcHistoType  type_, CexmcHistoImpl  impl_,
-                            bool  isARHisto_, bool  isARRec_,
-                            CexmcTriggerType  triggerType_,
-                            const G4String &  name_, const G4String &  title_,
-                            const CexmcHistoAxes &  axes_ ) :
-                type( type_ ), impl( impl_ ), isARHisto( isARHisto_ ),
-                isARRec( isARRec_ ), triggerType( triggerType_ ), name( name_ ),
-                title( title_ ), axes( axes_ )
-            {}
+        CexmcHistoData(CexmcHistoType type_, CexmcHistoImpl impl_, bool isARHisto_, bool isARRec_,
+                       CexmcTriggerType triggerType_, const G4String& name_, const G4String& title_,
+                       const CexmcHistoAxes& axes_)
+          : type(type_),
+            impl(impl_),
+            isARHisto(isARHisto_),
+            isARRec(isARRec_),
+            triggerType(triggerType_),
+            name(name_),
+            title(title_),
+            axes(axes_)
+        {}
 
-            CexmcHistoType    type;
+        CexmcHistoType type;
 
-            CexmcHistoImpl    impl;
+        CexmcHistoImpl impl;
 
-            bool              isARHisto;
+        bool isARHisto;
 
-            bool              isARRec;
+        bool isARRec;
 
-            CexmcTriggerType  triggerType;
+        CexmcTriggerType triggerType;
 
-            G4String          name;
+        G4String name;
 
-            G4String          title;
+        G4String title;
 
-            CexmcHistoAxes    axes;
-        };
+        CexmcHistoAxes axes;
+    };
 
-    public:
-        static CexmcHistoManager *  Instance( void );
+  public:
+    static CexmcHistoManager* Instance(void);
 
-        static void                 Destroy( void );
+    static void Destroy(void);
 
-    private:
-        CexmcHistoManager();
+  private:
+    CexmcHistoManager();
 
-        ~CexmcHistoManager();
+    ~CexmcHistoManager();
 
-    public:
-        void  Initialize( void );
+  public:
+    void Initialize(void);
 
-        void  SetupARHistos( const CexmcAngularRangeList &  aRanges );
+    void SetupARHistos(const CexmcAngularRangeList& aRanges);
 
-        void  AddARHistos( const CexmcAngularRange &  aRange );
+    void AddARHistos(const CexmcAngularRange& aRange);
 
-        void  Add( CexmcHistoType  histoType, unsigned int  index,
-                   G4double  x );
+    void Add(CexmcHistoType histoType, unsigned int index, G4double x);
 
-        void  Add( CexmcHistoType  histoType, unsigned int  index, G4double  x,
-                   G4double  y );
+    void Add(CexmcHistoType histoType, unsigned int index, G4double x, G4double y);
 
-        void  Add( CexmcHistoType  histoType, unsigned int  index, G4double  x,
-                   G4double  y, G4double  z );
+    void Add(CexmcHistoType histoType, unsigned int index, G4double x, G4double y, G4double z);
 
-        void  Add( CexmcHistoType  histoType, unsigned int  index, G4int  binX,
-                   G4int  binY, G4double  value );
+    void Add(CexmcHistoType histoType, unsigned int index, G4int binX, G4int binY, G4double value);
 
-        void  List( void ) const;
+    void List(void) const;
 
-        void  Print( const G4String &  value );
+    void Print(const G4String& value);
 
-#ifdef CEXMC_USE_ROOTQT
-        void  Draw( const G4String &  histoName,
-                    const G4String &  histoDrawOptions = "" );
+#  ifdef CEXMC_USE_ROOTQT
+    void Draw(const G4String& histoName, const G4String& histoDrawOptions = "");
 
-        void  EnableLiveHistograms( G4UIsession *  session, G4bool  on = true );
+    void EnableLiveHistograms(G4UIsession* session, G4bool on = true);
 
-        void  AddHistoMenu( const G4String &  handle,
-                            const G4String &  label = "Histograms" );
+    void AddHistoMenu(const G4String& handle, const G4String& label = "Histograms");
 
-        void  SetDrawOptions1D( const G4String &  value );
+    void SetDrawOptions1D(const G4String& value);
 
-        void  SetDrawOptions2D( const G4String &  value );
+    void SetDrawOptions2D(const G4String& value);
 
-        void  SetDrawOptions3D( const G4String &  value );
-#endif
+    void SetDrawOptions3D(const G4String& value);
+#  endif
 
-    public:
-        void   SetVerboseLevel( G4int  value );
+  public:
+    void SetVerboseLevel(G4int value);
 
-        G4int  GetVerboseLevel( void ) const;
+    G4int GetVerboseLevel(void) const;
 
-    private:
-        void  AddHisto( const CexmcHistoData &  data,
-                    const CexmcAngularRange &  aRange = CexmcAngularRange() );
+  private:
+    void AddHisto(const CexmcHistoData& data,
+                  const CexmcAngularRange& aRange = CexmcAngularRange());
 
-        void  CreateHisto( CexmcHistoVector &  histoVector,
-                           CexmcHistoImpl  histoImpl, const G4String &  name,
-                           const G4String &  title,
-                           const CexmcHistoAxes &  axes );
+    void CreateHisto(CexmcHistoVector& histoVector, CexmcHistoImpl histoImpl, const G4String& name,
+                     const G4String& title, const CexmcHistoAxes& axes);
 
-#ifdef CEXMC_USE_ROOTQT
-        void  BuildMenuTree( G4UIQt *  session, const G4String &  menu,
-                             TList *  ls );
+#  ifdef CEXMC_USE_ROOTQT
+    void BuildMenuTree(G4UIQt* session, const G4String& menu, TList* ls);
 
-        void  AddSubmenu( G4UIQt *  session, const G4String &  parent,
-                          const G4String &  name, const G4String &  label );
-#endif
+    void AddSubmenu(G4UIQt* session, const G4String& parent, const G4String& name,
+                    const G4String& label);
+#  endif
 
-    private:
-        TDirectoryFile *              outFile;
+  private:
+    TDirectoryFile* outFile;
 
-    private:
-        CexmcHistosMap                histos;
+  private:
+    CexmcHistosMap histos;
 
-        bool                          isInitialized;
+    bool isInitialized;
 
-        G4String                      opName;
+    G4String opName;
 
-        G4String                      nopName;
+    G4String nopName;
 
-        G4double                      opMass;
+    G4double opMass;
 
-        G4double                      nopMass;
+    G4double nopMass;
 
-        G4int                         verboseLevel;
+    G4int verboseLevel;
 
-#ifdef CEXMC_USE_ROOTQT
-    private:
-        TQtWidget *                   rootCanvas;
+#  ifdef CEXMC_USE_ROOTQT
 
-        G4bool                        areLiveHistogramsEnabled;
+  private:
+    TQtWidget* rootCanvas;
 
-        G4bool                        isHistoMenuInitialized;
+    G4bool areLiveHistogramsEnabled;
 
-        G4String                      drawOptions1D;
+    G4bool isHistoMenuInitialized;
 
-        G4String                      drawOptions2D;
+    G4String drawOptions1D;
 
-        G4String                      drawOptions3D;
+    G4String drawOptions2D;
 
-        G4String                      histoMenuHandle;
+    G4String drawOptions3D;
 
-        G4String                      histoMenuLabel;
-#endif
+    G4String histoMenuHandle;
 
-    private:
-        CexmcHistoManagerMessenger *  messenger;
+    G4String histoMenuLabel;
+#  endif
 
-    private:
-        static CexmcHistoManager *    instance;
+  private:
+    CexmcHistoManagerMessenger* messenger;
+
+  private:
+    static CexmcHistoManager* instance;
 };
 
-
-inline void  CexmcHistoManager::SetVerboseLevel( G4int  value )
+inline void CexmcHistoManager::SetVerboseLevel(G4int value)
 {
-    verboseLevel = value;
+  verboseLevel = value;
 }
 
-
-inline G4int  CexmcHistoManager::GetVerboseLevel( void ) const
+inline G4int CexmcHistoManager::GetVerboseLevel(void) const
 {
-    return verboseLevel;
+  return verboseLevel;
 }
 
-#ifdef CEXMC_USE_ROOTQT
+#  ifdef CEXMC_USE_ROOTQT
 
-inline void  CexmcHistoManager::AddHistoMenu( const G4String &  handle,
-                                              const G4String &  label )
+inline void CexmcHistoManager::AddHistoMenu(const G4String& handle, const G4String& label)
 {
-    histoMenuHandle = handle;
-    histoMenuLabel = label;
+  histoMenuHandle = handle;
+  histoMenuLabel = label;
 }
 
-
-inline void  CexmcHistoManager::SetDrawOptions1D( const G4String &  value )
+inline void CexmcHistoManager::SetDrawOptions1D(const G4String& value)
 {
-    drawOptions1D = value;
+  drawOptions1D = value;
 }
 
-
-inline void  CexmcHistoManager::SetDrawOptions2D( const G4String &  value )
+inline void CexmcHistoManager::SetDrawOptions2D(const G4String& value)
 {
-    drawOptions2D = value;
+  drawOptions2D = value;
 }
 
-
-inline void  CexmcHistoManager::SetDrawOptions3D( const G4String &  value )
+inline void CexmcHistoManager::SetDrawOptions3D(const G4String& value)
 {
-    drawOptions3D = value;
+  drawOptions3D = value;
 }
-#endif //CEXMC_USE_ROOTQT
+#  endif  // CEXMC_USE_ROOTQT
 #endif
 
 #endif
-

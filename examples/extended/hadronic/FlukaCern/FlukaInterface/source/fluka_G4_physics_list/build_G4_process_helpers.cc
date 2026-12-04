@@ -56,9 +56,11 @@ void buildInelasticProcessForEachParticle(const std::vector<G4int>& allParticles
   const auto particlesTable = G4ParticleTable::GetParticleTable();
 
   // Loop on all particles
-  for (const auto& particlePDGId : allParticlesPDGIds) {
+  for (const auto& particlePDGId : allParticlesPDGIds)
+  {
     const auto particle = particlesTable->FindParticle(particlePDGId);
-    if (!particle) {
+    if (!particle)
+    {
       continue;
     }
 

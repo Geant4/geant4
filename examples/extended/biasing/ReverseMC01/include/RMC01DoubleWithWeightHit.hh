@@ -42,12 +42,12 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef RMC01DoubleWithWeightHit_h
-#define RMC01DoubleWithWeightHit_h
+#ifndef RMC01DOUBLEWITHWEIGHTHIT_H
+#define RMC01DOUBLEWITHWEIGHTHIT_H
 
-#include "G4VHit.hh"
-#include "G4THitsCollection.hh"
 #include "G4Allocator.hh"
+#include "G4THitsCollection.hh"
+#include "G4VHit.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -56,54 +56,49 @@ class RMC01DoubleWithWeightHit : public G4VHit
   public:
     RMC01DoubleWithWeightHit(G4double value, G4double weight);
     virtual ~RMC01DoubleWithWeightHit();
- 
+
     RMC01DoubleWithWeightHit(const RMC01DoubleWithWeightHit&);
- 
-    const RMC01DoubleWithWeightHit& operator = (const RMC01DoubleWithWeightHit&);
- 
-    G4bool operator == (const RMC01DoubleWithWeightHit& right) const;
+
+    const RMC01DoubleWithWeightHit& operator=(const RMC01DoubleWithWeightHit&);
+
+    G4bool operator==(const RMC01DoubleWithWeightHit& right) const;
 
     inline void* operator new(size_t);
     inline void operator delete(void* aHit);
 
     // Methods to get the information - energy deposit and associated
-    // position in the phantom - of the hits stored in the hits collection  
- 
-    inline G4double GetValue() {return fValue;}
+    // position in the phantom - of the hits stored in the hits collection
 
-    inline G4double GetWeight() {return fWeight;}
+    inline G4double GetValue() { return fValue; }
+
+    inline G4double GetWeight() { return fWeight; }
 
   private:
- 
-    G4double fValue; // It can be anything
-    G4double fWeight; 
+    G4double fValue;  // It can be anything
+    G4double fWeight;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-using RMC01DoubleWithWeightHitsCollection
-      = G4THitsCollection<RMC01DoubleWithWeightHit>;
+using RMC01DoubleWithWeightHitsCollection = G4THitsCollection<RMC01DoubleWithWeightHit>;
 
-extern G4ThreadLocal
-       G4Allocator<RMC01DoubleWithWeightHit>* RMC01DoubleWithWeightHitAllocator;
+extern G4ThreadLocal G4Allocator<RMC01DoubleWithWeightHit>* RMC01DoubleWithWeightHitAllocator;
 
 inline void* RMC01DoubleWithWeightHit::operator new(size_t)
 {
   if (!RMC01DoubleWithWeightHitAllocator)
     RMC01DoubleWithWeightHitAllocator = new G4Allocator<RMC01DoubleWithWeightHit>;
-  return (void *)RMC01DoubleWithWeightHitAllocator->MallocSingle();
+  return (void*)RMC01DoubleWithWeightHitAllocator->MallocSingle();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-inline void RMC01DoubleWithWeightHit::operator delete(void *aHit)
+inline void RMC01DoubleWithWeightHit::operator delete(void* aHit)
 {
   if (RMC01DoubleWithWeightHitAllocator)
-    RMC01DoubleWithWeightHitAllocator
-    ->FreeSingle((RMC01DoubleWithWeightHit*) aHit);
+    RMC01DoubleWithWeightHitAllocator->FreeSingle((RMC01DoubleWithWeightHit*)aHit);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

@@ -50,9 +50,11 @@ void F04SteppingVerbose::StepInfo()
   //  if (fTrack->GetDefinition()->GetParticleName() == "mu+") return;
   if (fTrack->GetDefinition()->GetParticleName() == "e+") return;
 
-  if (verboseLevel >= 1) {
+  if (verboseLevel >= 1)
+  {
     if (verboseLevel >= 4) VerboseTrack();
-    if (verboseLevel >= 3) {
+    if (verboseLevel >= 3)
+    {
       G4cout << G4endl;
       G4cout << std::setw(5) << "#Step#"
              << " " << std::setw(10) << "X"
@@ -76,18 +78,22 @@ void F04SteppingVerbose::StepInfo()
            << G4BestUnit(fStep->GetStepLength(), "Length") << std::setw(10)
            << G4BestUnit(fTrack->GetTrackLength(), "Length");
 
-    if (fTrack->GetNextVolume() != nullptr) {
+    if (fTrack->GetNextVolume() != nullptr)
+    {
       G4cout << std::setw(10) << fTrack->GetVolume()->GetName();
     }
-    else {
+    else
+    {
       G4cout << std::setw(10) << "OutOfWorld";
     }
 
-    if (fStep->GetPostStepPoint()->GetProcessDefinedStep() != nullptr) {
+    if (fStep->GetPostStepPoint()->GetProcessDefinedStep() != nullptr)
+    {
       G4cout << "  " << std::setw(10)
              << fStep->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName();
     }
-    else {
+    else
+    {
       G4cout << "   UserLimit";
     }
 
@@ -100,9 +106,11 @@ void F04SteppingVerbose::StepInfo()
 
     G4cout << G4endl;
 
-    if (verboseLevel == 2) {
+    if (verboseLevel == 2)
+    {
       G4int tN2ndariesTot = fN2ndariesAtRestDoIt + fN2ndariesAlongStepDoIt + fN2ndariesPostStepDoIt;
-      if (tN2ndariesTot > 0) {
+      if (tN2ndariesTot > 0)
+      {
         G4cout << "    :----- List of 2ndaries - "
                << "#SpawnInStep=" << std::setw(3) << tN2ndariesTot << "(Rest=" << std::setw(2)
                << fN2ndariesAtRestDoIt << ",Along=" << std::setw(2) << fN2ndariesAlongStepDoIt
@@ -110,7 +118,8 @@ void F04SteppingVerbose::StepInfo()
                << "#SpawnTotal=" << std::setw(3) << (*fSecondary).size() << " ---------------"
                << G4endl;
 
-        for (size_t lp1 = (*fSecondary).size() - tN2ndariesTot; lp1 < (*fSecondary).size(); lp1++) {
+        for (size_t lp1 = (*fSecondary).size() - tN2ndariesTot; lp1 < (*fSecondary).size(); lp1++)
+        {
           G4cout << "    : " << std::setw(6)
                  << G4BestUnit((*fSecondary)[lp1]->GetPosition().x(), "Length") << std::setw(6)
                  << G4BestUnit((*fSecondary)[lp1]->GetPosition().y(), "Length") << std::setw(6)
@@ -153,7 +162,8 @@ void F04SteppingVerbose::TrackingStarted()
          << "**************************************************" << G4endl;
   G4cout << G4endl;
 
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << std::setw(5) << "Step#"
            << " " << std::setw(6) << "X"
            << "    " << std::setw(6) << "Y"
@@ -173,10 +183,12 @@ void F04SteppingVerbose::TrackingStarted()
            << G4BestUnit(fStep->GetStepLength(), "Length") << std::setw(6)
            << G4BestUnit(fTrack->GetTrackLength(), "Length");
 
-    if (fTrack->GetNextVolume()) {
+    if (fTrack->GetNextVolume())
+    {
       G4cout << std::setw(10) << fTrack->GetVolume()->GetName();
     }
-    else {
+    else
+    {
       G4cout << std::setw(10) << "OutOfWorld";
     }
     G4cout << "    initStep" << G4endl;

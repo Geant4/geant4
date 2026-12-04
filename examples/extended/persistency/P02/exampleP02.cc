@@ -41,20 +41,24 @@
 
 int main(int argc, char** argv)
 {
-  if (argc == 1) {
+  if (argc == 1)
+  {
     G4cout << "Please give 'write' or 'read' as argument " << G4endl;
     return 0;
   }
 
   G4VUserDetectorConstruction* det;
 
-  if (std::string(argv[1]) == "read") {
+  if (std::string(argv[1]) == "read")
+  {
     det = new ExP02DetConstrReader;
   }
-  else if (std::string(argv[1]) == "write") {
+  else if (std::string(argv[1]) == "write")
+  {
     det = new ExP02DetectorConstruction;
   }
-  else {
+  else
+  {
     G4cout << "Wrong argument!" << G4endl;
     return 0;
   }

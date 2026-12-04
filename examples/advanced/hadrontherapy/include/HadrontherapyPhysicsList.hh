@@ -26,24 +26,23 @@
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 //
 
-#ifndef HadrontherapyPhysicsList_h
-#define HadrontherapyPhysicsList_h 1
+#ifndef HADRONTHERAPYPHYSICSLIST_H
+#define HADRONTHERAPYPHYSICSLIST_H
 
-#include "G4VModularPhysicsList.hh"
 #include "G4EmConfigurator.hh"
+#include "G4VModularPhysicsList.hh"
 #include "globals.hh"
 
 class G4VPhysicsConstructor;
 class HadrontherapyStepMax;
 class HadrontherapyPhysicsListMessenger;
 
-class HadrontherapyPhysicsList: public G4VModularPhysicsList
+class HadrontherapyPhysicsList : public G4VModularPhysicsList
 {
-public:
-    
+  public:
     HadrontherapyPhysicsList();
     virtual ~HadrontherapyPhysicsList();
-    
+
     void ConstructParticle();
     void SetCutForGamma(G4double);
     void SetCutForElectron(G4double);
@@ -53,23 +52,22 @@ public:
     void ConstructProcess();
     void AddStepMax();
     void AddPackage(const G4String& name);
-    
-private:
-    
+
+  private:
     G4EmConfigurator em_config;
-    
+
     G4double cutForGamma;
     G4double cutForElectron;
     G4double cutForPositron;
     G4bool locIonIonInelasticIsRegistered;
     G4bool radioactiveDecayIsRegistered;
-    G4String      emName;
+    G4String emName;
     G4VPhysicsConstructor* emPhysicsList;
     G4VPhysicsConstructor* decay_List;
     G4VPhysicsConstructor* radioactiveDecay_List;
-    
-    std::vector<G4VPhysicsConstructor*>  hadronPhys;
-        
+
+    std::vector<G4VPhysicsConstructor*> hadronPhys;
+
     HadrontherapyPhysicsListMessenger* pMessenger;
 };
 

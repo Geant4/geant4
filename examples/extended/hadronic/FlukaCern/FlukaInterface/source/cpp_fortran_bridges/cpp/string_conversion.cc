@@ -43,7 +43,8 @@ namespace fortran_to_cpp
 std::string convertString(const char* fString, const int fStringLength)
 {
   std::string cString(fStringLength, ' ');
-  for (int charIndex = 0; charIndex < fStringLength - 1; ++charIndex) {
+  for (int charIndex = 0; charIndex < fStringLength - 1; ++charIndex)
+  {
     cString[charIndex] = *(fString + charIndex);
   }
   return cString;

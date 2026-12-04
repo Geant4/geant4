@@ -1,15 +1,15 @@
 # Macro file for example volumeTreeVisitor
-# 
+#
 # Can be run in batch, without graphic
 # or interactively: Idle> /control/execute run1.mac
 #
-# Change the default number of workers (in multi-threading mode) 
+# Change the default number of workers (in multi-threading mode)
 #/run/numberOfThreads 4
 #
 # Initialize kernel
 /run/initialize
 #
-# Default kinematics: 
+# Default kinematics:
 # proton 3 GeV in direction (0.,0.,1.)
 # 1 event with tracking/verbose
 #
@@ -27,4 +27,4 @@
 /VVT/det/setTargetMaterial G4_WATER
 /VVT/det/setChamberMaterial G4_Ar
 /run/beamOn 1
-# 
+#

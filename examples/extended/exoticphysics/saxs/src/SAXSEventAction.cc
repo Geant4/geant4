@@ -82,9 +82,11 @@ void SAXSEventAction::EndOfEventAction(const G4Event* aEvent)
   G4SDManager* SDman = G4SDManager::GetSDMpointer();
 
   // Hit Detection System
-  if (fSensitiveDetector_ID == -1) {
+  if (fSensitiveDetector_ID == -1)
+  {
     G4String SensitiveDetectorName;
-    if (SDman->FindSensitiveDetector(SensitiveDetectorName = "det", 0)) {
+    if (SDman->FindSensitiveDetector(SensitiveDetectorName = "det", 0))
+    {
       fSensitiveDetector_ID = SDman->GetCollectionID(SensitiveDetectorName = "det/collection");
     }
   }
@@ -92,8 +94,10 @@ void SAXSEventAction::EndOfEventAction(const G4Event* aEvent)
   SensitiveDetectorHitsCollection* fSensitiveDetectorHC = 0;
   G4HCofThisEvent* HCE = aEvent->GetHCofThisEvent();
 
-  if (HCE) {
-    if (fSensitiveDetector_ID != -1) {
+  if (HCE)
+  {
+    if (fSensitiveDetector_ID != -1)
+    {
       G4VHitsCollection* aHC = HCE->GetHC(fSensitiveDetector_ID);
       fSensitiveDetectorHC = (SensitiveDetectorHitsCollection*)(aHC);
     }
@@ -106,9 +110,11 @@ void SAXSEventAction::EndOfEventAction(const G4Event* aEvent)
   G4int eventNumber = G4RunManager::GetRunManager()->GetCurrentEvent()->GetEventID();
 
   // filling the SD scoring ntuple
-  if (fSensitiveDetectorHC) {
+  if (fSensitiveDetectorHC)
+  {
     size_t vNumberOfHit = fSensitiveDetectorHC->entries();
-    for (size_t i = 0; i < vNumberOfHit; i++) {
+    for (size_t i = 0; i < vNumberOfHit; i++)
+    {
       SAXSSensitiveDetectorHit* aHit = (*fSensitiveDetectorHC)[i];
       analysisManager->FillNtupleDColumn(0, 0, aHit->GetEnergy() / CLHEP::keV);
       analysisManager->FillNtupleDColumn(0, 1, aHit->GetPos().x() / CLHEP::mm);

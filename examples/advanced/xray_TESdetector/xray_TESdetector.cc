@@ -32,27 +32,25 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+#include "XrayTESdetActionInitialization.hh"
 #include "XrayTESdetDetectorConstruction.hh"
 #include "XrayTESdetPhysicsList.hh"
-#include "XrayTESdetActionInitialization.hh"
 
-#include "G4RunManager.hh"
 #include "G4MTRunManager.hh"
-#include "G4UImanager.hh"
-#include "G4UIterminal.hh"
-#include "G4UItcsh.hh"
-#include "G4VisExecutive.hh"
-#include "G4UIExecutive.hh"
+#include "G4RunManager.hh"
 #include "G4RunManagerFactory.hh"
-
 #include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4UItcsh.hh"
+#include "G4UIterminal.hh"
+#include "G4VisExecutive.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-int main(int argc,char** argv)
+int main(int argc, char** argv)
 {
   G4UIExecutive* ui = nullptr;
-  if(argc == 1)
+  if (argc == 1)
   {
     ui = new G4UIExecutive(argc, argv);
   }
@@ -64,7 +62,7 @@ int main(int argc,char** argv)
   // User Initialization classes (mandatory)
   runManager->SetUserInitialization(new XrayTESdetDetectorConstruction);
 
-  auto *phys = new XrayTESdetPhysicsList;
+  auto* phys = new XrayTESdetPhysicsList;
   runManager->SetUserInitialization(phys);
 
   runManager->SetUserInitialization(new XrayTESdetActionInitialization());
@@ -78,12 +76,12 @@ int main(int argc,char** argv)
 
   // Process macro or start UI session
   //
-  if(!ui)
+  if (!ui)
   {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
-    UImanager->ApplyCommand(command+fileName);
+    UImanager->ApplyCommand(command + fileName);
   }
   else
   {

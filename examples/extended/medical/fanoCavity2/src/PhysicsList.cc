@@ -116,11 +116,13 @@ void PhysicsList::AddStepMax()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
-    if (stepMaxProcess->IsApplicable(*particle) && !particle->IsShortLived()) {
+    if (stepMaxProcess->IsApplicable(*particle) && !particle->IsShortLived())
+    {
       pmanager->AddDiscreteProcess(stepMaxProcess);
     }
   }
@@ -130,43 +132,51 @@ void PhysicsList::AddStepMax()
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
 
   if (name == fEmName) return;
 
-  if (name == "standard_opt0") {
+  if (name == "standard_opt0")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new PhysListEmStandard_option0(name);
   }
-  else if (name == "standard_opt3") {
+  else if (name == "standard_opt3")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new PhysListEmStandard_option3(name);
   }
-  else if (name == "standard_opt4") {
+  else if (name == "standard_opt4")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new PhysListEmStandard_option4(name);
   }
-  else if (name == "standard_GS") {
+  else if (name == "standard_GS")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new PhysListEmStandard_GS(name);
   }
-  else if (name == "standard_WVI") {
+  else if (name == "standard_WVI")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new PhysListEmStandard_WVI(name);
   }
-  else if (name == "standard_SS") {
+  else if (name == "standard_SS")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new PhysListEmStandard_SS(name);
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
            << " is not defined" << G4endl;
   }

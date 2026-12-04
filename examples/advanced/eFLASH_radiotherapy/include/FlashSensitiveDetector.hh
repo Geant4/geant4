@@ -23,31 +23,26 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-#ifndef FlashSensitiveDetector_h
-#define FlashSensitiveDetector_h 1
+#ifndef FLASHSENSITIVEDETECTOR_H
+#define FLASHSENSITIVEDETECTOR_H
 
-#include "G4VSensitiveDetector.hh"
-#include "G4HCofThisEvent.hh"
 #include "G4AnalysisManager.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4VSolid.hh"
+#include "G4HCofThisEvent.hh"
 #include "G4RunManager.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4VSensitiveDetector.hh"
+#include "G4VSolid.hh"
 
 #include <vector>
 
 class FlashSensitiveDetector : public G4VSensitiveDetector
 {
-  
-public:
-  FlashSensitiveDetector(const G4String& name);
+  public:
+    FlashSensitiveDetector(const G4String& name);
     ~FlashSensitiveDetector();
-  
-private:
-  G4bool ProcessHits(G4Step* step, G4TouchableHistory*) override;
- 
-  
 
-
+  private:
+    G4bool ProcessHits(G4Step* step, G4TouchableHistory*) override;
 };
 
 #endif

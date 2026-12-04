@@ -26,8 +26,8 @@
 /// \file DicomBeamDevicePos.hh
 /// \brief Definition of the DicomBeamDevicePos class
 
-#ifndef DicomBeamDevicePos__HH
-#define DicomBeamDevicePos__HH
+#ifndef DICOMBEAMDEVICEPOS__HH
+#define DICOMBEAMDEVICEPOS__HH
 
 #include "DicomVBeamDevice.hh"
 

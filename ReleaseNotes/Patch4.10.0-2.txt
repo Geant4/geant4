@@ -36,12 +36,12 @@ List of fixes included in this public patch since the public release 10.0.p01:
       This allows to pass multi-word strings within "".
       Addressing problem report #1616.
     + Fixed G4H2ToolsManager::SetH2YAxisTitle: set title to y-axis and not
-      x-axis. Addressing problem report #1620.  
+      x-axis. Addressing problem report #1620.
     + Do not allow creating objects with empty names.
       Addressing problem report #1579.
     + Do not remove Root base file if ntuples are in use.
       Addressing problem report #1633.
-    + Fixed H1, H2 functions to access xmin, xmax and width 
+    + Fixed H1, H2 functions to access xmin, xmax and width
       (do not apply function and unit to return values).
     + Fixed bug in /analysis/h1/setAscii command.
 
@@ -51,7 +51,7 @@ List of fixes included in this public patch since the public release 10.0.p01:
       positive. Addressing to Bug Report #1479.
     + G4ScoringMessenger: fixed broadcast parameters of commands that should
       be used only by the master thread. Addressing problem report #1554.
-    + G4PSCylinderSurfaceCurrent: removed unnecessary printout. 
+    + G4PSCylinderSurfaceCurrent: removed unnecessary printout.
       Addressing problem report #1610.
     + Added missing dependency to graphics_reps in scorer module.
 
@@ -105,7 +105,7 @@ List of fixes included in this public patch since the public release 10.0.p01:
       o G4Navigator: corrected saving/restoring of 'navigator state'.
         Revised SetupHierarchy() to reduce extra cost due to handling the
         case of nested parameterisations.
-      o PropagatorInField: when setting up a new intersection-locator 
+      o PropagatorInField: when setting up a new intersection-locator
         pass pointer to the current Navigator.
       o Get rid of deprecated 'register' storage class specifier in code.
     + solids/CSG:
@@ -215,7 +215,7 @@ List of fixes included in this public patch since the public release 10.0.p01:
   o Processes - Electromagnetic :
     ---------------------------
     + Adjoint:
-      o G4VAdjointReverseReaction: added protection against potential infinite 
+      o G4VAdjointReverseReaction: added protection against potential infinite
         loop; if cross-section correction exceeds 100 the total cross-section
         is set to zero.
     + DNA:
@@ -233,7 +233,7 @@ List of fixes included in this public patch since the public release 10.0.p01:
       o G4IonCoulombScatteringModel: fixed warning from G4ParticleTable;
         fixed final state generation and scattering off Hydrogen.
       o G4WentzelOKandVIxSection: fixed mass of recoil for Hydrogen target.
-      o G4WentzelVIModel: changed order of displacement and angular 
+      o G4WentzelVIModel: changed order of displacement and angular
         deflection (second order effect).
       o G4GammaConversion: switch default number of bins from 77 to 140.
     + Utils:
@@ -263,7 +263,7 @@ List of fixes included in this public patch since the public release 10.0.p01:
         This caused a 'going back in time' error, when a zero step occurred
         in particular at the boundary of a parallel world volume when scoring.
         Addressing problem report #1017.
-      o Corrected AlongStepDoIt() methods of G4Transportation and 
+      o Corrected AlongStepDoIt() methods of G4Transportation and
         G4CoupledTransportation, to adapt it to corrected signature for
         G4FieldTrack constructors, which now take PDG spin; modified to use
         different constructor for G4FieldTrack (no Velocity) and adapted to
@@ -296,7 +296,7 @@ List of fixes included in this public patch since the public release 10.0.p01:
       o Fixed compilation warnings detected by clang-3.4 compiler.
     + models/neutron_hp:
       o Fixed deletion of maps in G4NeutronHPFFFissionFS destructor.
-        Do not call G4PhysicsTable::clearAndDestroy() in destructors of 
+        Do not call G4PhysicsTable::clearAndDestroy() in destructors of
         G4NeutronHPCaptureData, G4NeutronHPElasticData, G4NeutronHPFissionData
         G4NeutronHPInelasticData. Because G4PhysicsTable content are manged by
         allocators
@@ -379,7 +379,7 @@ List of fixes included in this public patch since the public release 10.0.p01:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.0 or 10.0.p01.
   o  Technical notes distributed for release 10.0 are also applicable and

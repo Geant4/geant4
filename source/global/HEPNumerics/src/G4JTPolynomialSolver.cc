@@ -79,10 +79,10 @@ G4int G4JTPolynomialSolver::FindRoots(G4double* op, G4int degr, G4double* zeror,
     return -1;
   }
 
-  // Allocate buffers here
+  // Initialise work buffers. Degrees up to eight use inline storage.
   //
-  std::vector<G4double> temp(degr + 1);
-  std::vector<G4double> pt(degr + 1);
+  Workspace temp(degr + 1);
+  Workspace pt(degr + 1);
 
   p.assign(degr + 1, 0);
   qp.assign(degr + 1, 0);
@@ -884,8 +884,7 @@ void G4JTPolynomialSolver::ComputeNewEstimate(G4int type, G4double* uu, G4double
 }
 
 void G4JTPolynomialSolver::QuadraticSyntheticDivision(G4int nn, G4double* uu, G4double* vv,
-                                                      std::vector<G4double>& pp,
-                                                      std::vector<G4double>& qq, G4double* aa,
+                                                      Workspace& pp, Workspace& qq, G4double* aa,
                                                       G4double* bb)
 {
   // Divides pp by the quadratic 1,uu,vv placing the quotient

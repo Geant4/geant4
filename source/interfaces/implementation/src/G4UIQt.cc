@@ -1595,7 +1595,7 @@ void G4UIQt::CreateIcons()
   "                                "
   };
   fPointCloudIcon = new QPixmap(pointCloudIcon);
-  
+
 }
 // clang-format on
 
@@ -4285,23 +4285,15 @@ void G4UIQt::InitHelpTreeAndVisParametersWidget()
    @return the widget containing the tree or NULL if it could not have beeen created
  */
 
-void G4UIQt::FillHelpTree()
+void G4UIQt::FillHelpTree(bool forceRebuild)
 {
   if (fHelpTreeWidget == nullptr)
   {
     InitHelpTreeAndVisParametersWidget();
   }
 
-  QString searchText = fHelpLine->text();
-
-  if (searchText == "")
-  {
-    fHelpTreeWidget->clear();
-  }
-  else
-  {
-    return;
-  }
+  if (forceRebuild) fHelpTreeWidget->clear();
+  if (fHelpLine->text() != "") return;
 
   if (fParameterHelpLabel != nullptr)
   {
@@ -5899,7 +5891,7 @@ void G4UIQt::LookForHelpStringCallback()
   fParameterHelpTable->setVisible(false);
   if (searchText == "")
   {
-    FillHelpTree();
+    FillHelpTree(true);
     return;
   }
 

@@ -35,9 +35,9 @@
 #include "RunActionMessenger.hh"
 
 #include "G4RunManager.hh"
+#include "G4Threading.hh"
 #include "G4Timer.hh"
 #include "Randomize.hh"
-#include "G4Threading.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -46,7 +46,8 @@ RunAction::RunAction(DetectorConstruction* det, PrimaryGeneratorAction* prim)
 {
   fRunMessenger = new RunActionMessenger(this);
   fHistoManager = new HistoManager();
-  if (G4Threading::IsMasterThread()) { 
+  if (G4Threading::IsMasterThread())
+  {
     fTimer = new G4Timer();
     fTimer->Start();
   }
@@ -71,16 +72,17 @@ G4Run* RunAction::GenerateRun()
 
 void RunAction::BeginOfRunAction(const G4Run*)
 {
-  if (nullptr != fTimer) {
+  if (nullptr != fTimer)
+  {
     fTimer->Stop();
     G4cout << "### The 1st run initialisation: " << *fTimer << G4endl;
     delete fTimer;
     fTimer = nullptr;
   }
   // keep run condition
-  if (nullptr != fPrimary) {
-    G4ParticleDefinition* particle =
-      fPrimary->GetParticleGun()->GetParticleDefinition();
+  if (nullptr != fPrimary)
+  {
+    G4ParticleDefinition* particle = fPrimary->GetParticleGun()->GetParticleDefinition();
     G4double energy = fPrimary->GetParticleGun()->GetParticleEnergy();
     fRun->SetPrimary(particle, energy);
   }
@@ -96,12 +98,14 @@ void RunAction::BeginOfRunAction(const G4Run*)
 void RunAction::EndOfRunAction(const G4Run*)
 {
   // compute and print statistic
-  if (isMaster) {
+  if (isMaster)
+  {
     fRun->EndOfRun();
   }
   // save histograms
   G4AnalysisManager* analysis = G4AnalysisManager::Instance();
-  if (analysis->IsActive()) {
+  if (analysis->IsActive())
+  {
     analysis->Write();
     analysis->CloseFile();
   }

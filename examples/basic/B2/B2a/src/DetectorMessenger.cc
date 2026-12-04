@@ -79,15 +79,18 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fTargMatCmd) {
+  if (command == fTargMatCmd)
+  {
     fDetectorConstruction->SetTargetMaterial(newValue);
   }
 
-  if (command == fChamMatCmd) {
+  if (command == fChamMatCmd)
+  {
     fDetectorConstruction->SetChamberMaterial(newValue);
   }
 
-  if (command == fStepMaxCmd) {
+  if (command == fStepMaxCmd)
+  {
     fDetectorConstruction->SetMaxStep(fStepMaxCmd->GetNewDoubleValue(newValue));
   }
 }

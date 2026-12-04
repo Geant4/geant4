@@ -31,14 +31,13 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+#ifndef XRAYSPODETECTORCONSTRUCTION_H
+#define XRAYSPODETECTORCONSTRUCTION_H
 
-#ifndef XraySPODetectorConstruction_h
-#define XraySPODetectorConstruction_h 1
-
-#include "G4VUserDetectorConstruction.hh"
-#include "globals.hh"
 #include "G4Cache.hh"
 #include "G4GDMLParser.hh"
+#include "G4VUserDetectorConstruction.hh"
+#include "globals.hh"
 
 class G4LogicalVolume;
 class G4VPhysicalVolume;
@@ -49,24 +48,22 @@ class XraySPODetectorMessenger;
 
 class XraySPODetectorConstruction : public G4VUserDetectorConstruction
 {
-    public:
+  public:
+    explicit XraySPODetectorConstruction();
+    ~XraySPODetectorConstruction() override = default;
+    G4VPhysicalVolume* Construct() override;
+    G4VPhysicalVolume* ConstructDetector();
+    void SetReadFile(G4String&);
+    G4VPhysicalVolume* ConstructVolumes();
+    void DefineMaterials();
 
-      explicit XraySPODetectorConstruction();
-      ~XraySPODetectorConstruction() override = default;
-      G4VPhysicalVolume* Construct() override;
-      G4VPhysicalVolume* ConstructDetector();
-      void SetReadFile(G4String &);
-      G4VPhysicalVolume* ConstructVolumes();
-      void DefineMaterials();
-
-    private:
-
-      G4GDMLParser fParser;
-      G4String fReadFile;
-      G4VPhysicalVolume* fPhysiWorld;
-      G4Material* fDefaultMaterial;
-      XraySPODetectorMessenger* fDetectorMessenger;
-      G4LogicalVolume* fWorld_log;
+  private:
+    G4GDMLParser fParser;
+    G4String fReadFile;
+    G4VPhysicalVolume* fPhysiWorld;
+    G4Material* fDefaultMaterial;
+    XraySPODetectorMessenger* fDetectorMessenger;
+    G4LogicalVolume* fWorld_log;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

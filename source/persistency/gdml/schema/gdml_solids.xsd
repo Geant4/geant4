@@ -5,7 +5,7 @@
   <xs:include schemaLocation="gdml_define.xsd"></xs:include>
   <xs:include schemaLocation="gdml_extensions.xsd"/>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:complexType name="SolidType">
     <xs:annotation>
       <xs:documentation>Base solid type</xs:documentation>
@@ -23,7 +23,7 @@
     <xs:attribute name="name" type="xs:ID" use="required"></xs:attribute>
   </xs:complexType>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:complexType name="BooleanSolidType">
     <xs:annotation>
       <xs:documentation>Base type for boolean solids</xs:documentation>
@@ -76,7 +76,7 @@
     </xs:complexContent>
   </xs:complexType>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="multiUnion" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>MultiUnion is a Solid created by Union of many Solids.
@@ -88,19 +88,19 @@
       <xs:complexContent>
 	<xs:extension base="SolidType">
 	  <xs:sequence>
-	    <xs:element name="multiUnionNode" minOccurs="1" maxOccurs="unbounded" type="multiUnionNode"/>	
+	    <xs:element name="multiUnionNode" minOccurs="1" maxOccurs="unbounded" type="multiUnionNode"/>
 	  </xs:sequence>
 	 </xs:extension>
       </xs:complexContent>
     </xs:complexType>
-  </xs:element>  
+  </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
 
   <xs:element name="reflectedSolid" substitutionGroup="Solid">
     <xs:annotation>
-      <xs:documentation>Reflected solid: 
+      <xs:documentation>Reflected solid:
         sx, sy, sz are scale components (containing reflection),
-        rx, ry, rz are rotation angles around given axes and 
+        rx, ry, rz are rotation angles around given axes and
         dx, dy, dz is the translation.
       </xs:documentation>
     </xs:annotation>
@@ -125,7 +125,7 @@
 
   <xs:element name="scaledSolid" substitutionGroup="Solid">
     <xs:annotation>
-      <xs:documentation>Scaled solid: 
+      <xs:documentation>Scaled solid:
         For the scale component, values must be greater than zero.
       </xs:documentation>
     </xs:annotation>
@@ -194,31 +194,31 @@
     </xs:sequence>
   </xs:group>
 
-  
+
   <xs:complexType name="SurfacePropertyType">
     <xs:annotation>
       <xs:documentation>Base surface type</xs:documentation>
     </xs:annotation>
-    <xs:group ref="OpticalSurfacePropertiesGroup"></xs:group> 
+    <xs:group ref="OpticalSurfacePropertiesGroup"></xs:group>
     <xs:attribute name="name" type="xs:ID" use="required"></xs:attribute>
     <xs:attribute name="type" type="xs:string" default="dielectric_dielectric"></xs:attribute>
   </xs:complexType>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element abstract="true" name="Solid" type="SolidType">
     <xs:annotation>
       <xs:documentation>Abstract element for all solids substitution group</xs:documentation>
     </xs:annotation>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element abstract="true" name="SurfaceProperty" type="SurfacePropertyType">
     <xs:annotation>
       <xs:documentation>Abstract element for surfaces substitution</xs:documentation>
     </xs:annotation>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="solids">
     <xs:annotation>
       <xs:documentation>Solids definitions block</xs:documentation>
@@ -234,33 +234,33 @@
 	</xs:element>
 	<xs:element maxOccurs="unbounded" ref="Solid"></xs:element>
 	<xs:element minOccurs="0" maxOccurs="unbounded" ref="SurfaceProperty"></xs:element>
-	<xs:element maxOccurs="unbounded" minOccurs="0" ref="loop"/>	
+	<xs:element maxOccurs="unbounded" minOccurs="0" ref="loop"/>
       </xs:choice>
     </xs:complexType>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="union" substitutionGroup="Solid" type="BooleanSolidType">
     <xs:annotation>
       <xs:documentation>Exported boolean union of two solids</xs:documentation>
     </xs:annotation>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="subtraction" substitutionGroup="Solid" type="BooleanSolidType">
     <xs:annotation>
       <xs:documentation>Exported boolean subtraction of two solids</xs:documentation>
     </xs:annotation>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="intersection" substitutionGroup="Solid" type="BooleanSolidType">
     <xs:annotation>
       <xs:documentation>Exported boolean intersectioin of two solids</xs:documentation>
     </xs:annotation>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="box" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>CSG box solid described by 3 dimensions of x, y, and z</xs:documentation>
@@ -279,7 +279,7 @@
 
   <xs:element name="twistedbox" substitutionGroup="Solid">
     <xs:annotation>
-      <xs:documentation>CSG twisted box solid described by 4 dimensions of 
+      <xs:documentation>CSG twisted box solid described by 4 dimensions of
 	x  length along x axis
 	y  length along y axis
 	z  length along z axis
@@ -300,7 +300,7 @@
 
   <xs:element name="twistedtrap" substitutionGroup="Solid">
     <xs:annotation>
-      <xs:documentation>general twisted trapezoid. faces perpendicular to the z planes are trapezia, and their centres are 
+      <xs:documentation>general twisted trapezoid. faces perpendicular to the z planes are trapezia, and their centres are
 			not necessarily on a line paralell to the z axis.
 	PhiTwist Twist Angle
 	z     length along the z-axis
@@ -336,7 +336,7 @@
 
   <xs:element name="twistedtrd" substitutionGroup="Solid">
     <xs:annotation>
-      <xs:documentation>different length axis twistable trapezoid. faces perpendicular to the z planes are trapezia, and their centres are 
+      <xs:documentation>different length axis twistable trapezoid. faces perpendicular to the z planes are trapezia, and their centres are
 			not necessarily on a line paralell to the z axis.
 	PhiTwist Twist Angle
 	z     length along the z-axis
@@ -359,7 +359,7 @@
     </xs:complexType>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="paraboloid" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>CSG paraboloid defined by
@@ -550,7 +550,7 @@
 
   <xs:element name="elcone" substitutionGroup="Solid">
     <xs:annotation>
-      <xs:documentation>CSG  cone with elliptical cross section 
+      <xs:documentation>CSG  cone with elliptical cross section
         dx    semiaxis in X
         dy    semiaxis in Y
         zmax  height of elliptical cone
@@ -569,13 +569,13 @@
     </xs:complexType>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="polycone" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>CSG polycone or polycone segment described by
         startphi starting angle of the segment in radians
         deltaphi delta angle of the segment in radians
-	
+
 	and a set of z-planes each described by
         rmin     inside radius at  z/2
         rmax     outside radius at z/2
@@ -586,14 +586,14 @@
       <xs:complexContent>
 	<xs:extension base="SolidType">
 	  <xs:sequence>
-	    <xs:element name="zplane" minOccurs="1" maxOccurs="unbounded" type="ZPlaneType"/>	
+	    <xs:element name="zplane" minOccurs="1" maxOccurs="unbounded" type="ZPlaneType"/>
 	  </xs:sequence>
 	  <xs:attribute name="deltaphi" type="ExpressionOrIDREFType" use="required"></xs:attribute>
 	  <xs:attribute default="0.0" name="startphi" type="ExpressionOrIDREFType"></xs:attribute>
 	</xs:extension>
       </xs:complexContent>
     </xs:complexType>
-  </xs:element>  
+  </xs:element>
   <!-- +++++++++++++ -->
   <xs:complexType name="ZPlaneType">
     <xs:attribute name="z" type="ExpressionOrIDREFType" use="required"></xs:attribute>
@@ -602,7 +602,7 @@
   </xs:complexType>
 
  <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="genericPolycone" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>Generic polycone or polycone segment described by
@@ -615,22 +615,22 @@
       <xs:complexContent>
 	<xs:extension base="SolidType">
 	  <xs:sequence>
-	    <xs:element name="rzpoint" minOccurs="3" maxOccurs="unbounded" type="RZPointType"/>	
+	    <xs:element name="rzpoint" minOccurs="3" maxOccurs="unbounded" type="RZPointType"/>
 	  </xs:sequence>
 	  <xs:attribute name="deltaphi" type="ExpressionOrIDREFType" use="required"></xs:attribute>
 	  <xs:attribute default="0.0" name="startphi" type="ExpressionOrIDREFType"></xs:attribute>
 	</xs:extension>
       </xs:complexContent>
     </xs:complexType>
-  </xs:element>  
+  </xs:element>
   <!-- +++++++++++++ -->
   <xs:complexType name="RZPointType">
     <xs:attribute name="r" type="ExpressionOrIDREFType" use="required"></xs:attribute>
-    <xs:attribute name="z" type="ExpressionOrIDREFType" use="required"></xs:attribute>  
+    <xs:attribute name="z" type="ExpressionOrIDREFType" use="required"></xs:attribute>
   </xs:complexType>
 
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="para" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>CSG parallelepiped solid is described by
@@ -654,7 +654,7 @@
     </xs:complexType>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="trd" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>CSG trapezoid solid with varying x and y dimensions along z axis
@@ -712,7 +712,7 @@
     </xs:complexType>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="torus" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>CSG torus solid is described by
@@ -736,7 +736,7 @@
     </xs:complexType>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="orb" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>CSG orb solid (simplified sphere with only rmax) is described by
@@ -751,7 +751,7 @@
     </xs:complexType>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="polyhedra" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>Polyhedra is described by
@@ -764,18 +764,18 @@
       <xs:complexContent>
 	<xs:extension base="SolidType">
 	  <xs:sequence>
-	    <xs:element name="zplane" minOccurs="1" maxOccurs="unbounded" type="ZPlaneType"/>	
+	    <xs:element name="zplane" minOccurs="1" maxOccurs="unbounded" type="ZPlaneType"/>
 	  </xs:sequence>
-	  
+
 	  <xs:attribute name="startphi" type="ExpressionOrIDREFType" use="required"></xs:attribute>
 	  <xs:attribute name="deltaphi" type="ExpressionOrIDREFType" use="required"></xs:attribute>
 	  <xs:attribute name="numsides" type="ExpressionOrIDREFType" use="required"></xs:attribute>
 	</xs:extension>
       </xs:complexContent>
     </xs:complexType>
-  </xs:element>	
+  </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="genericPolyhedra" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>Polyhedra is described by
@@ -788,34 +788,34 @@
       <xs:complexContent>
 	<xs:extension base="SolidType">
 	  <xs:sequence>
-	    <xs:element name="rzpoint" minOccurs="3" maxOccurs="unbounded" type="RZPointType"/>	
+	    <xs:element name="rzpoint" minOccurs="3" maxOccurs="unbounded" type="RZPointType"/>
 	  </xs:sequence>
-	  
+
 	  <xs:attribute name="startphi" type="ExpressionOrIDREFType" use="required"></xs:attribute>
 	  <xs:attribute name="deltaphi" type="ExpressionOrIDREFType" use="required"></xs:attribute>
 	  <xs:attribute name="numsides" type="ExpressionOrIDREFType" use="required"></xs:attribute>
 	</xs:extension>
       </xs:complexContent>
     </xs:complexType>
-  </xs:element>	
+  </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:complexType name="TwoDimVertexType">
     <xs:attribute name="x" type="ExpressionOrIDREFType" use="required"></xs:attribute>
     <xs:attribute name="y" type="ExpressionOrIDREFType" use="required"></xs:attribute>
   </xs:complexType>
-  
+
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-    
+
   <xs:complexType name="SectionType">
     <xs:attribute name="zOrder" type="ExpressionOrIDREFType" use="required"></xs:attribute>
     <xs:attribute name="zPosition" type="ExpressionOrIDREFType" use="required"></xs:attribute>
     <xs:attribute name="xOffset" type="ExpressionOrIDREFType" use="required"></xs:attribute>
     <xs:attribute name="yOffset" type="ExpressionOrIDREFType" use="required"></xs:attribute>
     <xs:attribute name="scalingFactor" type="ExpressionOrIDREFType" use="required"></xs:attribute>
-  </xs:complexType>  
+  </xs:complexType>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="xtru" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>Poligonal extrusion is described by
@@ -828,18 +828,18 @@
 	<xs:extension base="SolidType">
 	  <xs:sequence>
 	    <xs:sequence>
-	      <xs:element name="twoDimVertex" minOccurs="3" maxOccurs="unbounded" type="TwoDimVertexType"/>	
+	      <xs:element name="twoDimVertex" minOccurs="3" maxOccurs="unbounded" type="TwoDimVertexType"/>
             </xs:sequence>
 	    <xs:sequence>
-	      <xs:element name="section" minOccurs="2" maxOccurs="unbounded" type="SectionType"/>	
+	      <xs:element name="section" minOccurs="2" maxOccurs="unbounded" type="SectionType"/>
 	    </xs:sequence>
 	  </xs:sequence>
 	</xs:extension>
       </xs:complexContent>
     </xs:complexType>
-  </xs:element>	
+  </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="hype" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>Tube with hyperbolic profile described by
@@ -863,7 +863,7 @@
     </xs:complexType>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="eltube" substitutionGroup="Solid">
     <xs:annotation>
       <xs:documentation>
@@ -880,7 +880,7 @@
 	</xs:extension>
       </xs:complexContent>
     </xs:complexType>
-  </xs:element>  
+  </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
 
   <xs:element name="tet" substitutionGroup="Solid">
@@ -899,7 +899,7 @@
 	</xs:extension>
       </xs:complexContent>
     </xs:complexType>
-  </xs:element>  
+  </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
 
   <xs:element name="arb8" substitutionGroup="Solid">
@@ -937,12 +937,12 @@
 	</xs:extension>
       </xs:complexContent>
     </xs:complexType>
-  </xs:element>     
+  </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
 
-  <!-- Tessellated solid elements -->  
+  <!-- Tessellated solid elements -->
 
-  <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->  
+  <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
 
   <xs:complexType name="FacetType">
     <xs:annotation>
@@ -974,7 +974,7 @@
 	</xs:extension>
       </xs:complexContent>
     </xs:complexType>
-  </xs:element>  
+  </xs:element>
 
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
 
@@ -995,12 +995,12 @@
 	</xs:extension>
       </xs:complexContent>
     </xs:complexType>
-  </xs:element>  
+  </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
 
   <xs:element name="tessellated" substitutionGroup="Solid">
     <xs:annotation>
-      <xs:documentation>Tessellated solid	
+      <xs:documentation>Tessellated solid
       </xs:documentation>
     </xs:annotation>
     <xs:complexType>
@@ -1014,7 +1014,7 @@
     </xs:complexType>
   </xs:element>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="opticalsurface" substitutionGroup="SurfaceProperty">
     <xs:annotation>
       <xs:documentation>Optical surface used by Geant4 optical processes</xs:documentation>
@@ -1029,6 +1029,6 @@
       </xs:complexContent>
     </xs:complexType>
   </xs:element>
-  <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->  
+  <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
 
 </xs:schema>

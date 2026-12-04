@@ -25,23 +25,29 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
 // GRInitialization.hh
 //   Defines the initialization procedure of Gorad and Geant4
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#ifndef GRInitialization_h
-#define GRInitialization_h 1
+#ifndef GRINITIALIZATION_H
+#define GRINITIALIZATION_H
 
 #include "G4Types.hh"
 
@@ -56,7 +62,7 @@ class G4UIExecutive;
 class GRInitialization
 {
   public:
-    GRInitialization(G4int verboseLvl=0);
+    GRInitialization(G4int verboseLvl = 0);
     ~GRInitialization();
     void Initialize();
     void SetWindowText(G4UIExecutive*);

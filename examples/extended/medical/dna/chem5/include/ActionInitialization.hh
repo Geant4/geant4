@@ -35,8 +35,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef CHEM5_ActionInitialization_h
-#define CHEM5_ActionInitialization_h 1
+#ifndef CHEM5_ACTIONINITIALIZATION_H
+#define CHEM5_ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

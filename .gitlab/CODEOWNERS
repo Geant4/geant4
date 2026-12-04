@@ -48,6 +48,7 @@
 /source/processes/biasing/importance/ @ahoward
 /source/processes/biasing/management/ @ahoward @mverderi
 /source/processes/parameterisation/   @mverderi @vnivanch @asaim
+/source/processes/solidstate          @ebagli @pandola
 
 #------------------------------------------------------------------------------
 # Electromagnetic Standard Physics
@@ -143,8 +144,8 @@
 /tests/ctests_examples/     @ihrivnac @anle @fromano @mcortesg @bmorgan
 /tests/ctests_integration/  @yarba @syjun
 /tests/ctests_source/       @bmorgan
-/tests/ctests_verification/ @dkonst @atolosad 
- 
+/tests/ctests_verification/ @dkonst @atolosad
+
 #------------------------------------------------------------------------------
 # Novice+Extended Examples (Individual Examples assigned to Responsibles)
 #------------------------------------------------------------------------------
@@ -334,7 +335,7 @@
 /examples/advanced/amsEcal/                @maire    @fromano @mcortesg
 /examples/advanced/brachytherapy/          @guatelli    @fromano @mcortesg
 /examples/advanced/CaTS/                   @wenzel    @fromano @mcortesg
-###/examples/advanced/ChargeExchangeMC/    @fromano @mcortesg
+/examples/advanced/ChargeExchangeMC/       @fromano @mcortesg
 /examples/advanced/composite_calorimeter/  @ribon    @fromano @mcortesg
 
 /examples/advanced/dna/cellularPhantom/    @sincerti    @fromano @mcortesg
@@ -356,11 +357,12 @@
 /examples/advanced/ICRP110_HumanPhantoms/  @guatelli @allison    @fromano @mcortesg
 /examples/advanced/ICRP145_HumanPhantoms/  @guatelli @allison    @fromano @mcortesg
 /examples/advanced/iort_therapy/           @fromano @mcortesg
-###/examples/advanced/lAr_calorimeter/     @fromano @mcortesg
+/examples/advanced/lAr_calorimeter/        @fromano @mcortesg @ribon
 /examples/advanced/medical_linac/          @cmancini    @fromano @mcortesg
 /examples/advanced/microbeam/              @sincerti    @fromano @mcortesg
 /examples/advanced/microelec_SEY/          @cinguimb @qgibaru @pcaron @lamberda    @fromano @mcortesg
 /examples/advanced/microelectronics/       @cinguimb @qgibaru @lamberda    @fromano @mcortesg
+/examples/advanced/ML_LWFA                 @arhuber alsytov @fromano @mcortesg
 /examples/advanced/nanobeam/               @sincerti    @fromano @mcortesg
 /examples/advanced/purging_magnet/         @japost    @fromano @mcortesg
 /examples/advanced/STCyclotron/            @guatelli    @fromano @mcortesg

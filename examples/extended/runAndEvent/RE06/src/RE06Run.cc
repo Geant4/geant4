@@ -48,18 +48,23 @@ RE06Run::RE06Run() : G4Run()
   G4SDManager* SDMan = G4SDManager::GetSDMpointer();
   G4String fullName;
   size_t i, j;
-  for (i = 0; i < 6; i++) {
-    for (j = 0; j < 6; j++) {
+  for (i = 0; i < 6; i++)
+  {
+    for (j = 0; j < 6; j++)
+    {
       fullName = detName[i] + "/" + primNameSum[j];
       fColIDSum[i][j] = SDMan->GetCollectionID(fullName);
     }
-    for (j = 0; j < 3; j++) {
+    for (j = 0; j < 3; j++)
+    {
       fullName = detName[i] + "/" + primNameMin[j];
       fColIDMin[i][j] = SDMan->GetCollectionID(fullName);
     }
   }
-  for (i = 0; i < 3; i++) {
-    for (j = 0; j < 6; j++) {
+  for (i = 0; i < 3; i++)
+  {
+    for (j = 0; j < 6; j++)
+    {
       fullName = paraName[i] + "/" + primNameSum[j];
       fColIDPara[i][j] = SDMan->GetCollectionID(fullName);
     }
@@ -81,16 +86,20 @@ void RE06Run::RecordEvent(const G4Event* evt)
   if (!HCE) return;
   numberOfEvent++;
   size_t i, j;
-  for (i = 0; i < 6; i++) {
-    for (j = 0; j < 6; j++) {
+  for (i = 0; i < 6; i++)
+  {
+    for (j = 0; j < 6; j++)
+    {
       G4THitsMap<G4double>* evtMap = (G4THitsMap<G4double>*)(HCE->GetHC(fColIDSum[i][j]));
       fMapSum[i][j] += *evtMap;
     }
 
-    for (j = 0; j < 3; j++) {
+    for (j = 0; j < 3; j++)
+    {
       G4THitsMap<G4double>* evtMap = (G4THitsMap<G4double>*)(HCE->GetHC(fColIDMin[i][j]));
       std::map<G4int, G4double*>::iterator itr = evtMap->GetMap()->begin();
-      for (; itr != evtMap->GetMap()->end(); itr++) {
+      for (; itr != evtMap->GetMap()->end(); itr++)
+      {
         G4int key = (itr->first);
         G4double val = *(itr->second);
         G4double* mapP = fMapMin[i][j][key];
@@ -99,8 +108,10 @@ void RE06Run::RecordEvent(const G4Event* evt)
       }
     }
   }
-  for (i = 0; i < 3; i++) {
-    for (j = 0; j < 6; j++) {
+  for (i = 0; i < 3; i++)
+  {
+    for (j = 0; j < 6; j++)
+    {
       G4THitsMap<G4double>* evtMap = (G4THitsMap<G4double>*)(HCE->GetHC(fColIDPara[i][j]));
       fMapPara[i][j] += *evtMap;
     }
@@ -112,14 +123,18 @@ void RE06Run::Merge(const G4Run* aRun)
 {
   const RE06Run* localRun = static_cast<const RE06Run*>(aRun);
 
-  for (G4int i = 0; i < 6; i++) {
-    for (G4int j = 0; j < 6; j++) {
+  for (G4int i = 0; i < 6; i++)
+  {
+    for (G4int j = 0; j < 6; j++)
+    {
       fMapSum[i][j] += localRun->fMapSum[i][j];
     }
 
-    for (G4int j = 0; j < 3; j++) {
+    for (G4int j = 0; j < 3; j++)
+    {
       std::map<G4int, G4double*>::iterator itr = localRun->fMapMin[i][j].GetMap()->begin();
-      for (; itr != localRun->fMapMin[i][j].GetMap()->end(); itr++) {
+      for (; itr != localRun->fMapMin[i][j].GetMap()->end(); itr++)
+      {
         G4int key = itr->first;
         G4double val = *(itr->second);
         G4double* mapP = fMapMin[i][j][key];
@@ -128,8 +143,10 @@ void RE06Run::Merge(const G4Run* aRun)
     }
   }
 
-  for (G4int i = 0; i < 3; i++) {
-    for (G4int j = 0; j < 6; j++) {
+  for (G4int i = 0; i < 3; i++)
+  {
+    for (G4int j = 0; j < 6; j++)
+    {
       fMapPara[i][j] += localRun->fMapPara[i][j];
     }
   }
@@ -143,7 +160,8 @@ G4double RE06Run::GetTotal(const G4THitsMap<G4double>& map) const
   G4double tot = 0.;
   if (map.GetSize() == 0) return tot;
   std::map<G4int, G4double*>::iterator itr = map.GetMap()->begin();
-  for (; itr != map.GetMap()->end(); itr++) {
+  for (; itr != map.GetMap()->end(); itr++)
+  {
     tot += *(itr->second);
   }
   return tot;
@@ -157,7 +175,8 @@ G4double RE06Run::FindMinimum(const G4THitsMap<G4double>& map) const
 
   if (map.GetSize() == 0) return val;
   std::map<G4int, G4double*>::iterator itr = map.GetMap()->begin();
-  for (; itr != map.GetMap()->end(); itr++) {
+  for (; itr != map.GetMap()->end(); itr++)
+  {
     if (val > *(itr->second)) val = *(itr->second);
   }
   return val;

@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,48 +46,44 @@
 
 #ifdef CEXMC_USE_PERSISTENCY
 
-#include <boost/serialization/access.hpp>
-#include <G4ThreeVector.hh>
+#  include <G4ThreeVector.hh>
+#  include <boost/serialization/access.hpp>
 
-
-class  CexmcSimpleThreeVectorStore
+class CexmcSimpleThreeVectorStore
 {
-    friend class  boost::serialization::access;
-#ifdef CEXMC_USE_CUSTOM_FILTER
-    friend class  CexmcASTEval;
-#endif
+    friend class boost::serialization::access;
+#  ifdef CEXMC_USE_CUSTOM_FILTER
+    friend class CexmcASTEval;
+#  endif
 
-    public:
-        CexmcSimpleThreeVectorStore();
+  public:
+    CexmcSimpleThreeVectorStore();
 
-        CexmcSimpleThreeVectorStore( const G4ThreeVector &  threeVector );
+    CexmcSimpleThreeVectorStore(const G4ThreeVector& threeVector);
 
-    public:
-        operator G4ThreeVector() const;
+  public:
+    operator G4ThreeVector() const;
 
-    private:
-        template  < typename  Archive >
-        void  serialize( Archive &  archive, const unsigned int  version );
+  private:
+    template<typename Archive>
+    void serialize(Archive& archive, const unsigned int version);
 
-    private:
-        G4double  x;
+  private:
+    G4double x;
 
-        G4double  y;
+    G4double y;
 
-        G4double  z;
+    G4double z;
 };
 
-
-template  < typename  Archive >
-void  CexmcSimpleThreeVectorStore::serialize( Archive &  archive,
-                                              const unsigned int )
+template<typename Archive>
+void CexmcSimpleThreeVectorStore::serialize(Archive& archive, const unsigned int)
 {
-    archive & x;
-    archive & y;
-    archive & z;
+  archive & x;
+  archive & y;
+  archive & z;
 }
 
 #endif
 
 #endif
-

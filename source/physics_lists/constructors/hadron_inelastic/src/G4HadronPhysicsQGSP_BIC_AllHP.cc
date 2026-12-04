@@ -102,7 +102,9 @@ void G4HadronPhysicsQGSP_BIC_AllHP::Proton()
   auto xsinel = new G4ParticleInelasticXS(proton);
   inel->AddDataSet(xsinel);
 
-  inel->AddDataSet(new G4ParticleHPInelasticData(proton));
+  auto hpdata = new G4ParticleHPInelasticData(proton);
+  hpdata->SetMaxKinEnergy(maxHP_proton);
+  inel->AddDataSet(hpdata);
   auto mod = new G4ParticleHPInelastic(proton, "ProtonHPInelastic");
   mod->SetMaxEnergy(maxHP_proton);
   inel->RegisterMe(mod);

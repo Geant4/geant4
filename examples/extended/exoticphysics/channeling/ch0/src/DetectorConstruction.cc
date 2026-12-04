@@ -103,7 +103,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   G4Material* detectorMaterial = G4NistManager::Instance()->FindOrBuildMaterial("G4_Si");
   G4LogicalVolume* ssdLogic = new G4LogicalVolume(ssdSolid, detectorMaterial, "ssd.logic");
 
-  for (size_t i1 = 0; i1 < 3; i1++) {
+  for (size_t i1 = 0; i1 < 3; i1++)
+  {
     new G4PVPlacement(0, G4ThreeVector(0., 0., fDetectorDistance[i1]), ssdLogic, "ssd.physic",
                       worldLogic, false, i1);
   }
@@ -128,7 +129,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
     (G4ChannelingMaterialData*)Crystal->RetrieveExtension("channeling");
   crystalChannelingData->SetFilename(fECfileName);
 
-  if (fBR != G4ThreeVector()) {
+  if (fBR != G4ThreeVector())
+  {
     crystalChannelingData->SetBR(fBR.x());
   }
 
@@ -138,13 +140,16 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   //** Crystal Definition End **//
 
   G4RotationMatrix* rot = new G4RotationMatrix;
-  if (fAngles.x() != 0.) {
+  if (fAngles.x() != 0.)
+  {
     rot->rotateX(fAngles.x());
   }
-  if (fAngles.y() != 0.) {
+  if (fAngles.y() != 0.)
+  {
     rot->rotateY(fAngles.y());
   }
-  if (fAngles.z() != 0.) {
+  if (fAngles.z() != 0.)
+  {
     rot->rotateZ(fAngles.z());
   }
 
@@ -159,7 +164,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
   G4VSensitiveDetector* telescope = new SensitiveDetector("/telescope");
   G4SDManager::GetSDMpointer()->AddNewDetector(telescope);
-  for (unsigned int i1 = 0; i1 < 3; i1++) {
+  for (unsigned int i1 = 0; i1 < 3; i1++)
+  {
     ssdLogic->SetSensitiveDetector(telescope);
   }
 #endif
@@ -182,7 +188,8 @@ void DetectorConstruction::ConstructSDandField()
   G4LogicalVolume* ssdLogic = G4LogicalVolumeStore::GetInstance()->GetVolume("ssd.logic");
   G4VSensitiveDetector* telescope = new SensitiveDetector("/telescope");
   G4SDManager::GetSDMpointer()->AddNewDetector(telescope);
-  for (unsigned int i1 = 0; i1 < 3; i1++) {
+  for (unsigned int i1 = 0; i1 < 3; i1++)
+  {
     ssdLogic->SetSensitiveDetector(telescope);
   }
 }

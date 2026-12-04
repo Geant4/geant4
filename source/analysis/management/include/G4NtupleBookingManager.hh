@@ -35,7 +35,7 @@
 #include "G4BaseAnalysisManager.hh"
 #include "globals.hh"
 
-#include "tools/ntuple_booking"
+#include "tools/ntuple_booking.hh"
 
 #include <set>
 #include <string_view>

@@ -43,22 +43,54 @@
 #include <utility>
 #include <vector>
 
+/**
+ * Contains crystal atom position data.
+ * Stores atom positions in fractional coordinates within a unit cell.
+ */
 class G4CrystalAtomBase
 {
   public:  // with description
 
-    //
-    // Constructor to create a lattice
-    //
+    /**
+     * Default constructor for G4CrystalAtomBase.
+     */
     G4CrystalAtomBase() = default;
+    /**
+     * Constructor with initial atom position.
+     * @param apos The initial atom position as a G4ThreeVector.
+     */
     G4CrystalAtomBase(const G4ThreeVector& apos) { AddPos(apos); };
+    /**
+     * Destructor.
+     */
     ~G4CrystalAtomBase() = default;
 
+    /**
+     * Gets all atom positions in the lattice.
+     * @return Vector of atom positions in fractional coordinates.
+     */
     inline std::vector<G4ThreeVector> GetPos() { return thePos; }
 
+    /**
+     * Gets atom position at specified index.
+     * @param idx The index of the atom position.
+     * @return The atom position at the given index.
+     */
     inline G4ThreeVector GetPos(G4int idx) { return thePos[idx]; }
+    /**
+     * Adds an atom position to the lattice.
+     * @param a3vec The atom position to add in fractional coordinates.
+     */
     inline void AddPos(const G4ThreeVector& a3vec) { thePos.push_back(a3vec); }
+    /**
+     * Sets all atom positions in the lattice.
+     * @param a3vecvec Vector of atom positions to set.
+     */
     inline void SetPos(std::vector<G4ThreeVector> a3vecvec) { thePos = std::move(a3vecvec); }
+    /**
+     * Removes atom position at specified index.
+     * @param idx The index of the position to remove.
+     */
     inline void DelPos(G4int idx) { thePos.erase(thePos.begin() + idx); }
 
   private:

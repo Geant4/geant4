@@ -36,78 +36,74 @@
 // -------------------------------------------------------------------
 
 #include "G4RDCrossSectionHandler.hh"
+
+#include "G4Element.hh"
+#include "G4Material.hh"
+#include "G4ProductionCutsTable.hh"
+#include "G4RDCompositeEMDataSet.hh"
+#include "G4RDEMDataSet.hh"
+#include "G4RDLogLogInterpolation.hh"
+#include "G4RDShellEMDataSet.hh"
 #include "G4RDVDataSetAlgorithm.hh"
 #include "G4RDVEMDataSet.hh"
-#include "G4RDEMDataSet.hh"
-#include "G4RDCompositeEMDataSet.hh"
-#include "G4RDShellEMDataSet.hh"
-#include "G4ProductionCutsTable.hh"
-#include "G4Material.hh"
-#include "G4Element.hh"
 #include "Randomize.hh"
+
 #include <map>
 #include <vector>
 
-#include "G4RDLogLogInterpolation.hh"
+G4RDCrossSectionHandler::G4RDCrossSectionHandler() {}
 
-G4RDCrossSectionHandler::G4RDCrossSectionHandler()
-{ }
-
-G4RDCrossSectionHandler::~G4RDCrossSectionHandler()
-{ }
+G4RDCrossSectionHandler::~G4RDCrossSectionHandler() {}
 
 std::vector<G4RDVEMDataSet*>*
 G4RDCrossSectionHandler::BuildCrossSectionsForMaterials(const G4DataVector& energyVector,
-						      const G4DataVector*)
+                                                        const G4DataVector*)
 {
   G4DataVector* energies;
   G4DataVector* data;
 
   std::vector<G4RDVEMDataSet*>* matCrossSections = new std::vector<G4RDVEMDataSet*>;
 
-  const G4ProductionCutsTable* theCoupleTable=
-        G4ProductionCutsTable::GetProductionCutsTable();
+  const G4ProductionCutsTable* theCoupleTable = G4ProductionCutsTable::GetProductionCutsTable();
   size_t numOfCouples = theCoupleTable->GetTableSize();
 
   size_t nOfBins = energyVector.size();
   const G4RDVDataSetAlgorithm* interpolationAlgo = CreateInterpolation();
 
-  for (size_t m=0; m<numOfCouples; m++)
+  for (size_t m = 0; m < numOfCouples; m++)
+  {
+    const G4MaterialCutsCouple* couple = theCoupleTable->GetMaterialCutsCouple(m);
+    const G4Material* material = couple->GetMaterial();
+    G4int nElements = material->GetNumberOfElements();
+    const G4ElementVector* elementVector = material->GetElementVector();
+    const G4double* nAtomsPerVolume = material->GetAtomicNumDensityVector();
+
+    G4RDVDataSetAlgorithm* algo = interpolationAlgo->Clone();
+
+    G4RDVEMDataSet* setForMat = new G4RDCompositeEMDataSet(algo, 1., 1.);
+
+    for (G4int i = 0; i < nElements; i++)
     {
-      const G4MaterialCutsCouple* couple = theCoupleTable->GetMaterialCutsCouple(m);
-      const G4Material* material= couple->GetMaterial();
-      G4int nElements = material->GetNumberOfElements();
-      const G4ElementVector* elementVector = material->GetElementVector();
-      const G4double* nAtomsPerVolume = material->GetAtomicNumDensityVector();
+      G4int Z = (G4int)(*elementVector)[i]->GetZ();
+      G4double density = nAtomsPerVolume[i];
 
-      G4RDVDataSetAlgorithm* algo = interpolationAlgo->Clone();
+      energies = new G4DataVector;
+      data = new G4DataVector;
 
-      G4RDVEMDataSet* setForMat = new G4RDCompositeEMDataSet(algo,1.,1.);
-
-      for (G4int i=0; i<nElements; i++) {
- 
-        G4int Z = (G4int) (*elementVector)[i]->GetZ();
-        G4double density = nAtomsPerVolume[i];
-
-        energies = new G4DataVector;
-        data = new G4DataVector;
-
-
-        for (size_t bin=0; bin<nOfBins; bin++)
-	  {
-	    G4double e = energyVector[bin];
-	    energies->push_back(e);
-	    G4double cross = density*FindValue(Z,e);
-	    data->push_back(cross);
-	  }
-
-        G4RDVDataSetAlgorithm* algo1 = interpolationAlgo->Clone();
-        G4RDVEMDataSet* elSet = new G4RDEMDataSet(i,energies,data,algo1,1.,1.);
-        setForMat->AddComponent(elSet);
+      for (size_t bin = 0; bin < nOfBins; bin++)
+      {
+        G4double e = energyVector[bin];
+        energies->push_back(e);
+        G4double cross = density * FindValue(Z, e);
+        data->push_back(cross);
       }
 
-      matCrossSections->push_back(setForMat);
+      G4RDVDataSetAlgorithm* algo1 = interpolationAlgo->Clone();
+      G4RDVEMDataSet* elSet = new G4RDEMDataSet(i, energies, data, algo1, 1., 1.);
+      setForMat->AddComponent(elSet);
     }
+
+    matCrossSections->push_back(setForMat);
+  }
   return matCrossSections;
 }
-

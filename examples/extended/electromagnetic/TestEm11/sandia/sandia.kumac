@@ -1,6 +1,6 @@
 macro sandia.kumac
 *
-set * ; opt * 
+set * ; opt *
 *
 filecase keep
 
@@ -10,7 +10,7 @@ set mscf 1.5
 set ygti 0.5  ; set gsiz 0.35 ; set ymgu 1.5
 set vsiz 0.25 ; set yval 0.3  ; set ylab 0.55
 set asiz 0.25 ; set yhti 0.9  ; set xlab 1.2
-* 
+*
 title 'Depth dose distribution of 1033 keV e- in Al'
 *
 h/file 1 al.1033kev.hbook
@@ -47,7 +47,7 @@ vector/input xmark 0.57
 vector/input mark  2.85
 graph 1 xmark mark P
 itx   0.64 2.8 'Sandia data'
-			           
+
 exec Redraw-Axis
 
 return
@@ -66,5 +66,3 @@ set plci 1
    Tick XL [X1] !
 *   Tick YB ! [Y1]
    Return
-
-

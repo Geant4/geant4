@@ -71,14 +71,18 @@ VG01DetectorMessenger::~VG01DetectorMessenger()
 
 void VG01DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fFieldCommand) {
+  if (command == fFieldCommand)
+  {
     fDetector->SetMagFieldValue(fFieldCommand->GetNewDoubleValue(newValue));
   }
-  else {
-    if (command == fGDMLCommand) {
+  else
+  {
+    if (command == fGDMLCommand)
+    {
       fDetector->SetGDMLFileName(newValue);
     }
-    else {
+    else
+    {
       G4cerr << "VG01DetectorMessenger: ERROR> Unknown command " << G4endl;
     }
   }

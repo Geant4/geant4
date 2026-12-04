@@ -62,7 +62,7 @@
 // removing all the static consts and putting them here
 
 // Parametrization of the PhotoNucCS
-static const G4double sLowEnergyLimit = 100.;  // Low-energy limit for the process in MeV
+static const G4double sLowEnergyLimitDefault = 100.;  // Low-energy limit for the process in MeV
 static const G4double shd = 1.0734;  // HE PomShadowing(D)
 static const G4double poc = 0.0375;  // HE Pomeron coefficient
 static const G4double pos = 16.5;  // HE Pomeron shift
@@ -2197,7 +2197,8 @@ G4ElectroNuclearCrossSection::G4ElectroNuclearCrossSection()
     lastG(0),
     lastL(0),
     mNeut(neutron_mass_c2),
-    mProt(proton_mass_c2)
+    mProt(proton_mass_c2),
+    lowEnergyLimit(sLowEnergyLimitDefault)
 {
   SetForAllAtomsAndEnergies(true);
   // Initialize caches
@@ -2285,7 +2286,7 @@ G4double G4ElectroNuclearCrossSection::GetElementCrossSection(const G4DynamicPar
 {
   const G4double Energy = aPart->GetKineticEnergy();  // Energy of the electron
 
-  if (Energy <= sLowEnergyLimit || ZZ >= 120)
+  if (Energy <= lowEnergyLimit || ZZ >= 120)
     return 0.;  // Energy is below the minimum energy of the process
 
   if (ZZ != lastZ)  // This nucleus was not the last used element

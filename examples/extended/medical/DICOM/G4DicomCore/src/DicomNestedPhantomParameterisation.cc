@@ -77,7 +77,8 @@ void DicomNestedPhantomParameterisation::ReadColourData(G4String colourFile)
   G4String mateName;
   G4double cred, cgreen, cblue, copacity;
   fin >> nMate;
-  for (G4int ii = 0; ii < nMate; ii++) {
+  for (G4int ii = 0; ii < nMate; ii++)
+  {
     fin >> mateName;
     if (fin.eof()) break;
     fin >> cred >> cgreen >> cblue >> copacity;
@@ -118,25 +119,30 @@ G4Material* DicomNestedPhantomParameterisation::ComputeMaterial(G4VPhysicalVolum
   std::size_t matIndex = GetMaterialIndex(copyID);
   G4Material* mate = fMaterials[matIndex];
 
-  if (G4VVisManager::GetConcreteInstance() && physVol) {
+  if (G4VVisManager::GetConcreteInstance() && physVol)
+  {
     G4String mateName = fMaterials.at(matIndex)->GetName();
     std::string::size_type iuu = mateName.find("__");
     if (iuu != std::string::npos) mateName = mateName.substr(0, iuu);
 
     if (0 < fColours.count(mateName))
       physVol->GetLogicalVolume()->SetVisAttributes(fColours.find(mateName)->second);
-    else {
+    else
+    {
       bool found = false;
-      for (const auto& itr : fColours) {
+      for (const auto& itr : fColours)
+      {
         G4String mat_color = itr.first;
         auto len = mat_color.length();
-        if (mateName.find(mat_color) == 0 && mateName.length() > len && mateName[len] == '_') {
+        if (mateName.find(mat_color) == 0 && mateName.length() > len && mateName[len] == '_')
+        {
           physVol->GetLogicalVolume()->SetVisAttributes(fColours.find(mat_color)->second);
           found = true;
         }
         if (found) break;
       }
-      if (!found) {
+      if (!found)
+      {
         static uintmax_t n = 0;
         if (n++ < 100)
           G4cout << "Unknown material name " << mateName << " for index " << matIndex << G4endl;

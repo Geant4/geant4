@@ -26,8 +26,8 @@
 /// \file F04PrimaryGeneratorAction.hh
 /// \brief Definition of the F04PrimaryGeneratorAction class
 
-#ifndef F04PrimaryGeneratorAction_h
-#define F04PrimaryGeneratorAction_h 1
+#ifndef F04PRIMARYGENERATORACTION_H
+#define F04PRIMARYGENERATORACTION_H
 
 #include "G4Navigator.hh"
 #include "G4TransportationManager.hh"

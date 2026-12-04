@@ -26,8 +26,8 @@
 /// \file WLSTrackingAction.hh
 /// \brief Definition of the WLSTrackingAction class
 
-#ifndef WLSTrackingAction_h
-#define WLSTrackingAction_h 1
+#ifndef WLSTRACKINGACTION_H
+#define WLSTRACKINGACTION_H
 
 #include "G4UserTrackingAction.hh"
 

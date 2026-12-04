@@ -26,8 +26,8 @@
 /// \file RE05StackingAction.hh
 /// \brief Definition of the RE05StackingAction class
 
-#ifndef RE05StackingAction_H
-#define RE05StackingAction_H 1
+#ifndef RE05STACKINGACTION_H
+#define RE05STACKINGACTION_H
 
 #include "G4ThreeVector.hh"
 #include "G4UserStackingAction.hh"

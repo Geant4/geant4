@@ -71,7 +71,7 @@ List of fixes included in this public patch since the public release 9.1.p02:
         very small tangent direction; now returning kInfinity and no longer
         zero. It fixes rare observed cases of zero value returned by both
         DistanceToIn() and DistanceToOut(), causing stuck tracks with zero
-        step length. 
+        step length.
     + solids/specific:
       o G4ExtrudedSolid: fix in polygon decomposition; systematically use
         half kCarTolerance instead of kCarTolerance; added solid name in the
@@ -114,7 +114,7 @@ List of fixes included in this public patch since the public release 9.1.p02:
         oscillatory behavior in spectrum.
         In TuningOfHighEnergyCascade(), removed abnormally high pt secondaries
         due to incident strange particles by prohibiting the assignment of
-        leading particle to anything that goes backward in the CM frame. 
+        leading particle to anything that goes backward in the CM frame.
         Replaced usage of exit() with G4Exception in Factorial() method.
         In NBodyPhaseSpace(), removed error message "total mass > total energy"
         and replaced with message only when verbosity is > 1.
@@ -127,14 +127,14 @@ List of fixes included in this public patch since the public release 9.1.p02:
     + util:
       o G4ReactionDynamics::GenerateXandPt(): fixed bug in momentum bin
         responsible for causing oscillatory behavior in spectrum.
-        Replaced usage of exit() with G4Exception. 
+        Replaced usage of exit() with G4Exception.
 
   o Generic Processes:
     -----------------
     + Management:
       o Fixed un-necessary double deletion/creation of vector in operator=()
         in G4ProcessVector.
-      o Fixed compilation warning on messenger. 
+      o Fixed compilation warning on messenger.
 
   o Run:
     ---
@@ -163,7 +163,7 @@ List of fixes included in this public patch since the public release 9.1.p02:
         of the Quartz.
       o Implemented access to private data members of DetectorConstruction
         through accessors.
-      o Fixed a compilation warning in AnalysisManager. 
+      o Fixed a compilation warning in AnalysisManager.
     + advanced/brachytherapy:
       o Fixed compilation warning in AnalysisManager. Fixed bad type assignment.
       o Activated generation of histogram files for output.
@@ -188,7 +188,7 @@ List of fixes included in this public patch since the public release 9.1.p02:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 9.1
   o  Technical notes distributed for release 9.1 are also applicable and

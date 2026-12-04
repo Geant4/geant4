@@ -85,4 +85,3 @@ def plot_2_files (file):
 
    input_file_1.Close()
    input_file_2.Close()
-

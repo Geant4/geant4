@@ -34,8 +34,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef tsactioninitialization_hh_
-#define tsactioninitialization_hh_
+#ifndef TSACTIONINITIALIZATION_HH_
+#define TSACTIONINITIALIZATION_HH_
 
 #include "G4AutoLock.hh"
 #include "G4Threading.hh"

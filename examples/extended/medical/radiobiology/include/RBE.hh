@@ -26,31 +26,33 @@
 /// \file RBE.hh
 /// \brief Definition of the RadioBio::RBE class
 
-#ifndef RadiobiologyRBE_H
-#define RadiobiologyRBE_H 1
+#ifndef RADIOBIOLOGYRBE_H
+#define RADIOBIOLOGYRBE_H
 
 #include "globals.hh"
 
 #include "VRadiobiologicalQuantity.hh"
 
 #include <map>
+#include <tuple>
 #include <valarray>
 #include <vector>
 
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
+// Forward declaration of other radiobiology classes
 class DetectorConstruction;
 class RBEAccumulable;
 class RBEMessenger;
 class VoxelizedSensitiveDetector;
 
+/// Computes and stores RBE and cell-survival quantities.
 class RBE : public VRadiobiologicalQuantity
 {
   public:
     RBE();
-    ~RBE();
+    ~RBE() override;
 
     // Initialization of data from a CSV file
     void LoadLEMTable(G4String path);
@@ -80,14 +82,14 @@ class RBE : public VRadiobiologicalQuantity
 
     // Update the class with accumulated data
     // (To be used for accumulation)
-    void SetAlphaNumerator(const array_type alpha);
-    void SetBetaNumerator(const array_type beta);
-    void SetDenominator(const array_type denom);
+    void SetAlphaNumerator(const array_type& alpha);
+    void SetBetaNumerator(const array_type& beta);
+    void SetDenominator(const array_type& denominator);
 
-    // Accumulation variants necessary for multi-run sumation
-    void AddAlphaNumerator(const array_type alpha);
-    void AddBetaNumerator(const array_type beta);
-    void AddDenominator(const array_type denom);
+    // Accumulation variants necessary for multi-run summation
+    void AddAlphaNumerator(const array_type& alpha);
+    void AddBetaNumerator(const array_type& beta);
+    void AddDenominator(const array_type& denominator);
 
     // Method to copy dose from the proper Radiobiological Quantity
     void GetDose();
@@ -123,7 +125,7 @@ class RBE : public VRadiobiologicalQuantity
 
     // Selected tables and associated values.
     // (changed when the cell line is set)
-    G4String fActiveCellLine;
+    G4String fActiveCellLine{};
     vector_type* fActiveTableEnergy = nullptr;
     vector_type* fActiveTableAlpha = nullptr;
     vector_type* fActiveTableBeta = nullptr;
@@ -135,4 +137,4 @@ class RBE : public VRadiobiologicalQuantity
 
 }  // namespace RadioBio
 
-#endif
+#endif  // RADIOBIOLOGYRBE_H

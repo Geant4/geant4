@@ -84,9 +84,11 @@ G4VParticleChange* PeriodicBoundaryProcess::PostStepDoIt(const G4Track& aTrack, 
 
   G4bool isOnBoundary = (pStep->GetPostStepPoint()->GetStepStatus() == fGeomBoundary);
 
-  if (!isOnBoundary) {
+  if (!isOnBoundary)
+  {
     fTheStatus = NotAtBoundary;
-    if (verboseLevel > 0) {
+    if (verboseLevel > 0)
+    {
       BoundaryProcessVerbose();
     }
     return G4VDiscreteProcess::PostStepDoIt(aTrack, aStep);
@@ -100,12 +102,15 @@ G4VParticleChange* PeriodicBoundaryProcess::PostStepDoIt(const G4Track& aTrack, 
   auto thePrePV = pStep->GetPreStepPoint()->GetPhysicalVolume();
   auto thePostPV = pStep->GetPostStepPoint()->GetPhysicalVolume();
 
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << " Particle at Boundary! " << G4endl;
-    if (thePrePV) {
+    if (thePrePV)
+    {
       G4cout << " thePrePV:  " << thePrePV->GetName() << G4endl;
     }
-    if (thePostPV) {
+    if (thePostPV)
+    {
       G4cout << " thePostPV: " << thePostPV->GetName() << G4endl;
     }
     G4cout << "step length " << aTrack.GetStepLength() << G4endl;
@@ -115,9 +120,11 @@ G4VParticleChange* PeriodicBoundaryProcess::PostStepDoIt(const G4Track& aTrack, 
   }
 
   // avoid trapped particles at boundaries by testing for minimum step length
-  if (aTrack.GetStepLength() <= fkCarTolerance / 2) {
+  if (aTrack.GetStepLength() <= fkCarTolerance / 2)
+  {
     fTheStatus = StepTooSmall;
-    if (verboseLevel > 0) {
+    if (verboseLevel > 0)
+    {
       BoundaryProcessVerbose();
     }
     return G4VDiscreteProcess::PostStepDoIt(aTrack, aStep);
@@ -131,7 +138,8 @@ G4VParticleChange* PeriodicBoundaryProcess::PostStepDoIt(const G4Track& aTrack, 
   fOldPosition = pStep->GetPostStepPoint()->GetPosition();
   fNewPosition = fOldPosition;
 
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << " Old Momentum Direction: " << fOldMomentum << G4endl;
     G4cout << " Old Position: " << fNewPosition << G4endl;
     G4cout << "Get aTrack.GetParentID() : " << aTrack.GetParentID() << G4endl;
@@ -147,10 +155,12 @@ G4VParticleChange* PeriodicBoundaryProcess::PostStepDoIt(const G4Track& aTrack, 
                        ->GetNavigatorForTracking()
                        ->GetGlobalExitNormal(theGlobalPoint, &valid);
 
-  if (valid) {
+  if (valid)
+  {
     fTheGlobalNormal = -fTheGlobalNormal;
   }
-  else {
+  else
+  {
     G4cout << "global normal " << fTheGlobalNormal << G4endl;
     G4ExceptionDescription ed;
     ed << " PeriodicBoundaryProcess::PostStepDoIt(): "
@@ -160,8 +170,10 @@ G4VParticleChange* PeriodicBoundaryProcess::PostStepDoIt(const G4Track& aTrack, 
   }
 
   G4bool isWrongDirection = fOldMomentum * fTheGlobalNormal > 0.0;
-  if (isWrongDirection) {
-    if (verboseLevel > 0) {
+  if (isWrongDirection)
+  {
+    if (verboseLevel > 0)
+    {
       G4cout << "ftheGlobalNormal points in a wrong direction." << G4endl;
       G4cout << "Invalid Surface Normal - Geometry must return valid surface \
         normal pointing in the right direction"
@@ -171,7 +183,8 @@ G4VParticleChange* PeriodicBoundaryProcess::PostStepDoIt(const G4Track& aTrack, 
     fTheGlobalNormal = -fTheGlobalNormal;
   }
 
-  if (thePostPV == nullptr) {
+  if (thePostPV == nullptr)
+  {
     G4ExceptionDescription ed;
     ed << " PeriodicBoundaryProcess::PostStepDoIt(): "
        << " thePostPV == nullptr" << G4endl;
@@ -180,7 +193,8 @@ G4VParticleChange* PeriodicBoundaryProcess::PostStepDoIt(const G4Track& aTrack, 
   }
   auto lvol = thePostPV->GetLogicalVolume();
 
-  if (lvol == nullptr) {
+  if (lvol == nullptr)
+  {
     G4ExceptionDescription ed;
     ed << " PeriodicBoundaryProcess::PostStepDoIt(): "
        << " lvol == nullptr" << G4endl;
@@ -188,22 +202,27 @@ G4VParticleChange* PeriodicBoundaryProcess::PostStepDoIt(const G4Track& aTrack, 
                 "Invalid lvol");
   }
 
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "Post step logical " << lvol->GetName() << G4endl;
   }
 
   G4LogicalVolume* dlvol = nullptr;
 
-  if (lvol->GetNoDaughters() > 0) {
-    if (verboseLevel > 0) {
+  if (lvol->GetNoDaughters() > 0)
+  {
+    if (verboseLevel > 0)
+    {
       G4cout << "eldest daughter " << lvol->GetDaughter(0)->GetName() << G4endl;
     }
 
     dlvol = lvol->GetDaughter(0)->GetLogicalVolume();
   }
 
-  if (dlvol && dlvol->IsExtended()) {
-    if (verboseLevel > 0) {
+  if (dlvol && dlvol->IsExtended())
+  {
+    if (verboseLevel > 0)
+    {
       G4cout << " Logical surface, periodic " << G4endl;
     }
 
@@ -214,7 +233,8 @@ G4VParticleChange* PeriodicBoundaryProcess::PostStepDoIt(const G4Track& aTrack, 
     // make sure that we are at a plane
     G4bool on_plane = (on_x || on_y || on_z);
 
-    if (!on_plane) {
+    if (!on_plane)
+    {
       G4ExceptionDescription ed;
       ed << " G4PeriodicBoundaryProcess::ostStepDoIt(): "
          << " The particle is not on a surface of the cyclic world" << G4endl;
@@ -222,46 +242,56 @@ G4VParticleChange* PeriodicBoundaryProcess::PostStepDoIt(const G4Track& aTrack, 
         "G4PeriodicBoundaryProcess::PostStepDoIt", "Periodic01", FatalException, ed,
         "Periodic boundary process must only occur for particle on periodic world surface");
     }
-    else {
+    else
+    {
       G4bool on_x_and_periodic = (on_x && fPeriodicX);
       G4bool on_y_and_periodic = (on_y && fPeriodicY);
       G4bool on_z_and_periodic = (on_z && fPeriodicZ);
 
       G4bool on_a_periodic_plane = (on_x_and_periodic || on_y_and_periodic || on_z_and_periodic);
 
-      if (on_a_periodic_plane) {
-        if (verboseLevel > 0) {
+      if (on_a_periodic_plane)
+      {
+        if (verboseLevel > 0)
+        {
           G4cout << " on periodic plane " << G4endl;
         }
 
         fTheStatus = Cycling;
 
-        if (verboseLevel > 0) {
+        if (verboseLevel > 0)
+        {
           G4cout << " periodic " << G4endl;
         }
 
-        if (verboseLevel > 0) {
+        if (verboseLevel > 0)
+        {
           G4cout << "Global normal " << fTheGlobalNormal << G4endl;
         }
 
         // translate a component of the position vector according to which plane we are on
-        if (on_x_and_periodic) {
+        if (on_x_and_periodic)
+        {
           fNewPosition.setX(-fNewPosition.x());
         }
-        else if (on_y_and_periodic) {
+        else if (on_y_and_periodic)
+        {
           fNewPosition.setY(-fNewPosition.y());
         }
-        else if (on_z_and_periodic) {
+        else if (on_z_and_periodic)
+        {
           fNewPosition.setZ(-fNewPosition.z());
         }
-        else {
+        else
+        {
           G4cout << "global normal does not belong to periodic plane!!" << G4endl;
         }
 
         fNewMomentum = fOldMomentum.unit();
         fNewPolarization = fOldPolarization.unit();
 
-        if (verboseLevel > 0) {
+        if (verboseLevel > 0)
+        {
           G4cout << " New Position: " << fNewPosition << G4endl;
           G4cout << " New Momentum Direction: " << fNewMomentum << G4endl;
           G4cout << " New Polarization:       " << fNewPolarization << G4endl;
@@ -297,7 +327,8 @@ G4VParticleChange* PeriodicBoundaryProcess::PostStepDoIt(const G4Track& aTrack, 
         auto evtm = G4EventManager::GetEventManager();
         auto tckm = evtm->GetTrackingManager();
         auto pTrajectory = tckm->GimmeTrajectory();
-        if (pTrajectory) {
+        if (pTrajectory)
+        {
           pTrajectory->AppendStep(pStep);
         }
       }
@@ -319,7 +350,8 @@ G4double PeriodicBoundaryProcess::GetMeanFreePath(const G4Track&, G4double,
 
 void PeriodicBoundaryProcess::BoundaryProcessVerbose()
 {
-  if (fStatusMessages.count(fTheStatus) > 0) {
+  if (fStatusMessages.count(fTheStatus) > 0)
+  {
     G4cout << PeriodicBoundaryProcess::fStatusMessages[fTheStatus] << G4endl;
   }
 }

@@ -48,15 +48,14 @@ void EventAction::BeginOfEventAction(const G4Event*)
 
 void EventAction::EndOfEventAction(const G4Event*)
 {
-  //get Run
-  Run* run = static_cast<Run*>(
-             G4RunManager::GetRunManager()->GetNonConstCurrentRun());
+  // get Run
+  Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
   if (fEnergyLeak > 0.) run->AddEleak(fEnergyLeak);
-  
+
   G4AnalysisManager::Instance()->FillH1(4, fTotalEnergyDeposit);
   G4AnalysisManager::Instance()->FillH1(7, fNIEL);
   G4AnalysisManager::Instance()->FillH1(8, fEnergyLeak);
-  G4AnalysisManager::Instance()->FillH1(9, fTotalEnergyDeposit+fEnergyLeak);
+  G4AnalysisManager::Instance()->FillH1(9, fTotalEnergyDeposit + fEnergyLeak);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

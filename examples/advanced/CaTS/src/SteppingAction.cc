@@ -44,7 +44,7 @@
 #include "Event.hh"
 #include "PhotonHit.hh"
 #include "PhotonSD.hh"
-//G4 Headers
+// G4 Headers
 #include "G4AutoLock.hh"
 #include "G4Cerenkov.hh"
 #include "G4Event.hh"
@@ -62,9 +62,10 @@
 #include <G4VHit.hh>
 #include <G4VHitsCollection.hh>
 #ifdef WITH_G4OPTICKS
-#include "SEvt.hh"
-#include "U4.hh"
-#include "G4CXOpticks.hh"
+#  include "SEvt.hh"
+#  include "U4.hh"
+
+#  include "G4CXOpticks.hh"
 #endif
 
 SteppingAction::SteppingAction() {}
@@ -72,7 +73,7 @@ SteppingAction::~SteppingAction() {}
 void SteppingAction::UserSteppingAction(const G4Step* aStep)
 {
   auto aTrack = aStep->GetTrack();
-  (void) aTrack;	
+  (void)aTrack;
 #ifdef WITH_G4OPTICKS
   auto configMng = ConfigurationManager::getInstance();
 
@@ -137,10 +138,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
         }
       }
 
-
       if (Photoncounter > SEventConfig::MaxPhoton())
       {
-
         G4int num_PhotonCollected = SEvt::GetNumPhotonCollected(0);
         G4int num_hits = 0;
         if (ConfigurationManager::getInstance()->isEnable_verbose())
@@ -148,13 +147,13 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
           G4int inum_genstep = SEvt::GetNumGenstepFromGenstep(0);
           G4int inum_photon = SEvt::GetNumPhotonFromGenstep(0);
           G4int num_PhotonGenstepMax = SEvt::GetNumPhotonGenstepMax(0);
-          G4cout << "-------------------------------------------------------------------"<< G4endl;
+          G4cout << "-------------------------------------------------------------------" << G4endl;
           G4cout << "SteppingAction: GenStepcounter:           " << GenStepcounter << G4endl;
           G4cout << "SteppingAction: PhotonCounter:            " << Photoncounter << G4endl;
           G4cout << "SteppingAction: GetNumPhotonFromGenstep:  " << inum_photon << G4endl;
           G4cout << "SteppingAction: GetNumGenstepFromGenstep: " << inum_genstep << G4endl;
-          G4cout << "SteppingAction: GetNumPhotonCollected:    " << num_PhotonCollected<< G4endl;
-          G4cout << "SteppingAction: GetNumPhotonGenstepMax:   " << num_PhotonGenstepMax<< G4endl;
+          G4cout << "SteppingAction: GetNumPhotonCollected:    " << num_PhotonCollected << G4endl;
+          G4cout << "SteppingAction: GetNumPhotonGenstepMax:   " << num_PhotonGenstepMax << G4endl;
         }
 
         G4RunManager* rm = G4RunManager::GetRunManager();
@@ -162,7 +161,6 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
         G4int eventid = event->GetEventID();
         if (num_PhotonCollected)
         {
-
           G4CXOpticks::Get()->simulate(eventid, false);
           cudaDeviceSynchronize();
           num_hits = SEvt::GetNumHit(0);
@@ -185,15 +183,14 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
         }
         if (ConfigurationManager::getInstance()->isEnable_verbose())
         {
-          G4cout << "SteppingAction: NumHits:   "                << num_hits<< G4endl;
-          G4cout << "-------------------------------------------------------------------"<<G4endl;
+          G4cout << "SteppingAction: NumHits:   " << num_hits << G4endl;
+          G4cout << "-------------------------------------------------------------------" << G4endl;
         }
         SteppingAction::ResetPhotoncounter();
         SteppingAction::ResetGenStepcounter();
-        if (num_PhotonCollected>0) G4CXOpticks::Get()->reset(eventid);
+        if (num_PhotonCollected > 0) G4CXOpticks::Get()->reset(eventid);
       }
     }
   }
 #endif
-
 }

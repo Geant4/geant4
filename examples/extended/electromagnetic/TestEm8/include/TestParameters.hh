@@ -42,8 +42,8 @@
 //----------------------------------------------------------------------------
 //
 
-#ifndef TestParameters_h
-#define TestParameters_h 1
+#ifndef TESTPARAMETERS_H
+#define TESTPARAMETERS_H
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -97,14 +97,6 @@ class TestParameters
 
     G4double GetPositionZ() const;
 
-    void SetBeamEnergy(G4double val);
-
-    G4double GetBeamEnergy() const;
-
-    void SetBeamParticle(const G4ParticleDefinition*);
-
-    const G4ParticleDefinition* GetBeamParticle() const;
-
   private:
     static TestParameters* fManager;
 
@@ -113,13 +105,10 @@ class TestParameters
     G4double fNormFactor = 1.0;
     G4double fEnergySmear = 0.0;
     G4double fPositionZ = 0.0;
-    G4double fBeamEnergy = 0.0;
 
     G4int fBinsE = 100;
     G4int fBinsCluster = 1;
     G4int fMaxCluster = 1500;
-
-    const G4ParticleDefinition* fParticle = nullptr;
 };
 
 #endif

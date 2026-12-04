@@ -26,8 +26,8 @@
 /// \file F04FieldMessenger.hh
 /// \brief Definition of the F04FieldMessenger class
 
-#ifndef F04FieldMessenger_h
-#define F04FieldMessenger_h 1
+#ifndef F04FIELDMESSENGER_H
+#define F04FIELDMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

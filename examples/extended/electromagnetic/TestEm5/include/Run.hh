@@ -26,8 +26,8 @@
 /// \file Run.hh
 /// \brief Definition of the Run class
 
-#ifndef Run_h
-#define Run_h 1
+#ifndef RUN_H
+#define RUN_H
 
 #include "G4Electron.hh"
 #include "G4Gamma.hh"
@@ -54,6 +54,18 @@ class Run : public G4Run
       fEnergyDeposit2 += edep * edep;
     };
 
+    void AddEnergyTransmitted(G4double etrans)
+    {
+      fEnergyTransmitted += etrans;
+      fEnergyTransmitted2 += etrans * etrans;
+    };
+
+    void AddEnergyReflected(G4double erefl)
+    {
+      fEnergyReflected += erefl;
+      fEnergyReflected2 += erefl * erefl;
+    };
+
     void AddTrakLenCharg(G4double length)
     {
       fTrakLenCharged += length;
@@ -68,7 +80,8 @@ class Run : public G4Run
 
     void AddMscProjTheta(G4double theta)
     {
-      if (std::abs(theta) <= fMscThetaCentral) {
+      if (std::abs(theta) <= fMscThetaCentral)
+      {
         fMscEntryCentral++;
         fMscProjecTheta += theta;
         fMscProjecTheta2 += theta * theta;
@@ -101,7 +114,8 @@ class Run : public G4Run
     {
       if (flag == 1)
         ++fTransmit[0];
-      else if (flag == 2) {
+      else if (flag == 2)
+      {
         ++fTransmit[0];
         ++fTransmit[1];
       }
@@ -111,7 +125,8 @@ class Run : public G4Run
     {
       if (flag == 1)
         ++fReflect[0];
-      else if (flag == 2) {
+      else if (flag == 2)
+      {
         ++fReflect[0];
         ++fReflect[1];
       }
@@ -127,7 +142,8 @@ class Run : public G4Run
 
     void CountGammaProcesses(G4int* type)
     {
-      for (G4int i = 0; i < 4; ++i) {
+      for (G4int i = 0; i < 4; ++i)
+      {
         fTypes[i] += type[i];
       }
     }
@@ -142,6 +158,8 @@ class Run : public G4Run
     G4double fEkin = 0.;
 
     G4double fEnergyDeposit = 0., fEnergyDeposit2 = 0.;
+    G4double fEnergyTransmitted = 0., fEnergyTransmitted2 = 0.;
+    G4double fEnergyReflected = 0., fEnergyReflected2 = 0.;
     G4double fTrakLenCharged = 0., fTrakLenCharged2 = 0.;
     G4double fTrakLenNeutral = 0., fTrakLenNeutral2 = 0.;
     G4double fNbStepsCharged = 0., fNbStepsCharged2 = 0.;

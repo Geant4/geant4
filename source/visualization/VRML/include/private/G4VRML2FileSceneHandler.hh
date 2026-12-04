@@ -113,7 +113,6 @@ class G4VRML2FileSceneHandler : public G4VSceneHandler
     char fVRMLFileDestDir[256];
     char fVRMLFileName[256];
 
-    G4VRML2File& fSystem;  // Graphics system for this scene.
     G4bool fFlagDestOpen;
 
     G4int fMaxFileNum;

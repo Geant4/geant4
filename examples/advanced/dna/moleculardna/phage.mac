@@ -32,7 +32,7 @@
 /scheduler/endTime 5 ns
 
 # Geometry: size of World volume
-/world/worldSize 9 um
+/world/worldSize 18 um
 
 # Geometry: size of cell volume
 # See https://geant4-dna.github.io/molecular-docs/docs/examples/parameter-study

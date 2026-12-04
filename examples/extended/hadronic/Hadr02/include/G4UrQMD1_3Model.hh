@@ -32,8 +32,8 @@
 /// \file G4UrQMD1_3Model.hh
 /// \brief Definition of the G4UrQMD1_3Model class
 
-#ifndef G4UrQMD1_3Model_hh
-#define G4UrQMD1_3Model_hh
+#ifndef G4URQMD1_3MODEL_HH
+#define G4URQMD1_3MODEL_HH
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 //
 // MODULE:           G4UrQMD1_3Model.hh

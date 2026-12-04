@@ -32,16 +32,16 @@
 #include "XrayFluoStepMaxMessenger.hh"
 
 #include "XrayFluoStepMax.hh"
+
 #include "G4UIcmdWithADoubleAndUnit.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-XrayFluoStepMaxMessenger::XrayFluoStepMaxMessenger(XrayFluoStepMax* stepM)
-:pStepMax(stepM)
-{ 
-  StepMaxCmd = new G4UIcmdWithADoubleAndUnit("/testem/stepMax",this);
+XrayFluoStepMaxMessenger::XrayFluoStepMaxMessenger(XrayFluoStepMax* stepM) : pStepMax(stepM)
+{
+  StepMaxCmd = new G4UIcmdWithADoubleAndUnit("/testem/stepMax", this);
   StepMaxCmd->SetGuidance("Set max allowed step length");
-  StepMaxCmd->SetParameterName("mxStep",false);
+  StepMaxCmd->SetParameterName("mxStep", false);
   StepMaxCmd->SetRange("mxStep>0.");
   StepMaxCmd->SetUnitCategory("Length");
 }
@@ -56,9 +56,11 @@ XrayFluoStepMaxMessenger::~XrayFluoStepMaxMessenger()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void XrayFluoStepMaxMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
-{ 
+{
   if (command == StepMaxCmd)
-    { pStepMax->SetMaxStep(StepMaxCmd->GetNewDoubleValue(newValue));}
+  {
+    pStepMax->SetMaxStep(StepMaxCmd->GetNewDoubleValue(newValue));
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

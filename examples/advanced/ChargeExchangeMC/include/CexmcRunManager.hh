@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,347 +44,303 @@
 #ifndef CEXMC_RUN_MANAGER_HH
 #define CEXMC_RUN_MANAGER_HH
 
-#include <set>
 #include <limits>
+#include <set>
 #ifdef CEXMC_USE_PERSISTENCY
-#include <boost/archive/binary_oarchive.hpp>
+#  include <boost/archive/binary_oarchive.hpp>
 #endif
-#include <G4RunManager.hh>
-#include "CexmcRunSObject.hh"
-#include "CexmcException.hh"
 #include "CexmcCommon.hh"
+#include "CexmcException.hh"
+#include "CexmcRunSObject.hh"
 
-class  CexmcRunManagerMessenger;
-class  CexmcPhysicsManager;
-class  CexmcEventFastSObject;
+#include <G4RunManager.hh>
+
+class CexmcRunManagerMessenger;
+class CexmcPhysicsManager;
+class CexmcEventFastSObject;
 #ifdef CEXMC_USE_CUSTOM_FILTER
-class  CexmcCustomFilterEval;
+class CexmcCustomFilterEval;
 #endif
 
+typedef std::set<CexmcOutputDataType> CexmcOutputDataTypeSet;
 
-typedef std::set< CexmcOutputDataType >  CexmcOutputDataTypeSet;
-
-
-class  CexmcRunManager : public G4RunManager
+class CexmcRunManager : public G4RunManager
 {
-    public:
-        explicit CexmcRunManager( const G4String &  projectId = "",
-                                  const G4String &  rProject = "",
-                                  G4bool  overrideExistingProject = false );
+  public:
+    explicit CexmcRunManager(const G4String& projectId = "", const G4String& rProject = "",
+                             G4bool overrideExistingProject = false);
 
-        virtual ~CexmcRunManager();
+    virtual ~CexmcRunManager();
 
-    public:
-        void  SetPhysicsManager( CexmcPhysicsManager *  physicsManager_ );
+  public:
+    void SetPhysicsManager(CexmcPhysicsManager* physicsManager_);
 
-        void  SetProductionModelType(
-                            CexmcProductionModelType  productionModelType_ );
+    void SetProductionModelType(CexmcProductionModelType productionModelType_);
 
-        void  SetGdmlFileName( const G4String &  gdmlFileName_ );
+    void SetGdmlFileName(const G4String& gdmlFileName_);
 
-        void  SetGdmlFileValidation( G4bool  on = true );
+    void SetGdmlFileValidation(G4bool on = true);
 
-        void  SetGuiMacroName( const G4String &  guiMacroName_ );
+    void SetGuiMacroName(const G4String& guiMacroName_);
 
-        void  SetEventCountPolicy( CexmcEventCountPolicy  value );
+    void SetEventCountPolicy(CexmcEventCountPolicy value);
 
-        void  SetEventDataVerboseLevel( CexmcEventDataVerboseLevel  value );
+    void SetEventDataVerboseLevel(CexmcEventDataVerboseLevel value);
 
-        void  RegisterScenePrimitives( void );
+    void RegisterScenePrimitives(void);
 
 #ifdef CEXMC_USE_PERSISTENCY
-        void  ReadProject( void );
+    void ReadProject(void);
 
-        void  SaveProject( void );
+    void SaveProject(void);
 
-        void  PrintReadRunData( void ) const;
+    void PrintReadRunData(void) const;
 
-        void  ReadAndPrintEventsData( void ) const;
+    void ReadAndPrintEventsData(void) const;
 
-        void  PrintReadData( const CexmcOutputDataTypeSet &  outputData ) const;
+    void PrintReadData(const CexmcOutputDataTypeSet& outputData) const;
 
-        void  ReplayEvents( G4int  nEvents = 0 );
+    void ReplayEvents(G4int nEvents = 0);
 
-        void  SeekTo( G4int  eventNmb = 1 );
+    void SeekTo(G4int eventNmb = 1);
 
-        void  SkipInteractionsWithoutEDTonWrite( G4bool  on = true );
+    void SkipInteractionsWithoutEDTonWrite(G4bool on = true);
 
-#ifdef CEXMC_USE_CUSTOM_FILTER
-        void  SetCustomFilter( const G4String &  cfFileName_ );
+#  ifdef CEXMC_USE_CUSTOM_FILTER
+    void SetCustomFilter(const G4String& cfFileName_);
+#  endif
 #endif
-#endif
 
-        void  BeamParticleChangeHook( void );
+    void BeamParticleChangeHook(void);
 
-        void  SetupConstructionHook( void );
+    void SetupConstructionHook(void);
 
-    public:
-        CexmcPhysicsManager *     GetPhysicsManager( void );
+  public:
+    CexmcPhysicsManager* GetPhysicsManager(void);
 
-        CexmcProductionModelType  GetProductionModelType( void ) const;
+    CexmcProductionModelType GetProductionModelType(void) const;
 
-        G4String                  GetGdmlFileName( void ) const;
+    G4String GetGdmlFileName(void) const;
 
-        G4bool                    ShouldGdmlFileBeValidated( void ) const;
+    G4bool ShouldGdmlFileBeValidated(void) const;
 
-        G4String                  GetGuiMacroName( void ) const;
+    G4String GetGuiMacroName(void) const;
 
-        G4bool                    ProjectIsSaved( void ) const;
+    G4bool ProjectIsSaved(void) const;
 
-        G4bool                    ProjectIsRead( void ) const;
+    G4bool ProjectIsRead(void) const;
 
-        G4String                  GetProjectsDir( void ) const;
+    G4String GetProjectsDir(void) const;
 
-        G4String                  GetProjectId( void ) const;
+    G4String GetProjectId(void) const;
 
 #ifdef CEXMC_USE_PERSISTENCY
-        boost::archive::binary_oarchive *  GetEventsArchive( void ) const;
+    boost::archive::binary_oarchive* GetEventsArchive(void) const;
 
-        boost::archive::binary_oarchive *  GetFastEventsArchive( void ) const;
+    boost::archive::binary_oarchive* GetFastEventsArchive(void) const;
 #endif
 
-        CexmcEventDataVerboseLevel  GetEventDataVerboseLevel( void ) const;
+    CexmcEventDataVerboseLevel GetEventDataVerboseLevel(void) const;
 
-    protected:
-        void  DoEventLoop( G4int  nEvent, const char *  macroFile,
-                           G4int  nSelect );
+  protected:
+    void DoEventLoop(G4int nEvent, const char* macroFile, G4int nSelect);
 
-    private:
-        void  DoCommonEventLoop( G4int  nEvent, const G4String &  cmd,
-                                 G4int  nSelect );
+  private:
+    void DoCommonEventLoop(G4int nEvent, const G4String& cmd, G4int nSelect);
 
 #ifdef CEXMC_USE_PERSISTENCY
-        void  DoReadEventLoop( G4int  nEvent );
+    void DoReadEventLoop(G4int nEvent);
 
-        void  SaveCurrentTPTEvent( const CexmcEventFastSObject &  evFastSObject,
-                                   const CexmcAngularRangeList &  angularRanges,
-                                   G4bool  writeToDatabase );
+    void SaveCurrentTPTEvent(const CexmcEventFastSObject& evFastSObject,
+                             const CexmcAngularRangeList& angularRanges, G4bool writeToDatabase);
 #endif
 
-    private:
-        void  ReadPreinitProjectData( void );
+  private:
+    void ReadPreinitProjectData(void);
 
-    private:
-        CexmcBasePhysicsUsed        basePhysicsUsed;
+  private:
+    CexmcBasePhysicsUsed basePhysicsUsed;
 
-        CexmcProductionModelType    productionModelType;
+    CexmcProductionModelType productionModelType;
 
-        G4String                    gdmlFileName;
+    G4String gdmlFileName;
 
-        G4bool                      shouldGdmlFileBeValidated;
+    G4bool shouldGdmlFileBeValidated;
 
-        G4bool                      zipGdmlFile;
+    G4bool zipGdmlFile;
 
-        G4String                    projectsDir;
+    G4String projectsDir;
 
-        G4String                    projectId;
+    G4String projectId;
 
-        G4String                    rProject;
+    G4String rProject;
 
-        G4String                    guiMacroName;
+    G4String guiMacroName;
 
-        G4String                    cfFileName;
+    G4String cfFileName;
 
-        CexmcEventCountPolicy       eventCountPolicy;
+    CexmcEventCountPolicy eventCountPolicy;
 
-        G4bool                      skipInteractionsWithoutEDTonWrite;
+    G4bool skipInteractionsWithoutEDTonWrite;
 
-        CexmcEventDataVerboseLevel  evDataVerboseLevel;
+    CexmcEventDataVerboseLevel evDataVerboseLevel;
 
-        CexmcEventDataVerboseLevel  rEvDataVerboseLevel;
+    CexmcEventDataVerboseLevel rEvDataVerboseLevel;
 
-    private:
-        G4int                       numberOfEventsProcessed;
+  private:
+    G4int numberOfEventsProcessed;
 
-        G4int                       numberOfEventsProcessedEffective;
+    G4int numberOfEventsProcessedEffective;
 
-        G4int                       curEventRead;
+    G4int curEventRead;
 
 #ifdef CEXMC_USE_PERSISTENCY
-    private:
-        boost::archive::binary_oarchive *  eventsArchive;
 
-        boost::archive::binary_oarchive *  fastEventsArchive;
+  private:
+    boost::archive::binary_oarchive* eventsArchive;
 
-        CexmcRunSObject             sObject;
+    boost::archive::binary_oarchive* fastEventsArchive;
 
-#ifdef CEXMC_USE_CUSTOM_FILTER
-        CexmcCustomFilterEval *     customFilter;
+    CexmcRunSObject sObject;
+
+#  ifdef CEXMC_USE_CUSTOM_FILTER
+    CexmcCustomFilterEval* customFilter;
+#  endif
 #endif
-#endif
 
-    private:
-        CexmcPhysicsManager *       physicsManager;
+  private:
+    CexmcPhysicsManager* physicsManager;
 
-    private:
-        CexmcRunManagerMessenger *  messenger;
+  private:
+    CexmcRunManagerMessenger* messenger;
 };
 
-
-inline void  CexmcRunManager::SetPhysicsManager(
-                                        CexmcPhysicsManager *  physicsManager_ )
+inline void CexmcRunManager::SetPhysicsManager(CexmcPhysicsManager* physicsManager_)
 {
-    physicsManager = physicsManager_;
+  physicsManager = physicsManager_;
 }
 
-
-inline void  CexmcRunManager::SetProductionModelType(
-                                CexmcProductionModelType  productionModelType_ )
+inline void CexmcRunManager::SetProductionModelType(CexmcProductionModelType productionModelType_)
 {
-    if ( ProjectIsRead() )
-        throw CexmcException( CexmcCmdIsNotAllowed );
+  if (ProjectIsRead()) throw CexmcException(CexmcCmdIsNotAllowed);
 
-    productionModelType = productionModelType_;
+  productionModelType = productionModelType_;
 }
 
-
-inline void  CexmcRunManager::SetGdmlFileName( const G4String &  gdmlFileName_ )
+inline void CexmcRunManager::SetGdmlFileName(const G4String& gdmlFileName_)
 {
-    if ( ProjectIsRead() )
-        throw CexmcException( CexmcCmdIsNotAllowed );
+  if (ProjectIsRead()) throw CexmcException(CexmcCmdIsNotAllowed);
 
-    gdmlFileName = gdmlFileName_;
+  gdmlFileName = gdmlFileName_;
 }
 
-
-inline void  CexmcRunManager::SetGdmlFileValidation( G4bool  on )
+inline void CexmcRunManager::SetGdmlFileValidation(G4bool on)
 {
-    shouldGdmlFileBeValidated = on;
+  shouldGdmlFileBeValidated = on;
 }
 
-
-inline void  CexmcRunManager::SetGuiMacroName( const G4String &  guiMacroName_ )
+inline void CexmcRunManager::SetGuiMacroName(const G4String& guiMacroName_)
 {
-    guiMacroName = guiMacroName_;
+  guiMacroName = guiMacroName_;
 }
 
-
-inline void  CexmcRunManager::SetEventCountPolicy(
-                                            CexmcEventCountPolicy  value )
+inline void CexmcRunManager::SetEventCountPolicy(CexmcEventCountPolicy value)
 {
-    if ( ProjectIsRead() )
-        throw CexmcException( CexmcCmdIsNotAllowed );
+  if (ProjectIsRead()) throw CexmcException(CexmcCmdIsNotAllowed);
 
-    eventCountPolicy = value;
+  eventCountPolicy = value;
 }
 
-
-inline void  CexmcRunManager::SetEventDataVerboseLevel(
-                                            CexmcEventDataVerboseLevel  value )
+inline void CexmcRunManager::SetEventDataVerboseLevel(CexmcEventDataVerboseLevel value)
 {
-    if ( ProjectIsRead() && value > rEvDataVerboseLevel )
-        throw CexmcException( CexmcPoorEventData );
+  if (ProjectIsRead() && value > rEvDataVerboseLevel) throw CexmcException(CexmcPoorEventData);
 
-    evDataVerboseLevel = value;
+  evDataVerboseLevel = value;
 }
 
-
-inline CexmcPhysicsManager *  CexmcRunManager::GetPhysicsManager( void )
+inline CexmcPhysicsManager* CexmcRunManager::GetPhysicsManager(void)
 {
-    return physicsManager;
+  return physicsManager;
 }
 
-
-inline CexmcProductionModelType
-                        CexmcRunManager::GetProductionModelType( void ) const
+inline CexmcProductionModelType CexmcRunManager::GetProductionModelType(void) const
 {
-    return productionModelType;
+  return productionModelType;
 }
 
-
-inline G4String  CexmcRunManager::GetGdmlFileName( void ) const
+inline G4String CexmcRunManager::GetGdmlFileName(void) const
 {
-    return gdmlFileName;
+  return gdmlFileName;
 }
 
-
-inline G4bool  CexmcRunManager::ShouldGdmlFileBeValidated( void ) const
+inline G4bool CexmcRunManager::ShouldGdmlFileBeValidated(void) const
 {
-    return shouldGdmlFileBeValidated;
+  return shouldGdmlFileBeValidated;
 }
 
-
-inline G4String  CexmcRunManager::GetGuiMacroName( void ) const
+inline G4String CexmcRunManager::GetGuiMacroName(void) const
 {
-    return guiMacroName;
+  return guiMacroName;
 }
 
-
-inline G4bool  CexmcRunManager::ProjectIsSaved( void ) const
+inline G4bool CexmcRunManager::ProjectIsSaved(void) const
 {
-    return projectId != "";
+  return projectId != "";
 }
 
-
-inline G4bool  CexmcRunManager::ProjectIsRead( void ) const
+inline G4bool CexmcRunManager::ProjectIsRead(void) const
 {
-    return rProject != "";
+  return rProject != "";
 }
 
-
-inline G4String  CexmcRunManager::GetProjectsDir( void ) const
+inline G4String CexmcRunManager::GetProjectsDir(void) const
 {
-    return projectsDir;
+  return projectsDir;
 }
 
-
-inline G4String  CexmcRunManager::GetProjectId( void ) const
+inline G4String CexmcRunManager::GetProjectId(void) const
 {
-    return projectId;
+  return projectId;
 }
-
 
 #ifdef CEXMC_USE_PERSISTENCY
 
-inline boost::archive::binary_oarchive *  CexmcRunManager::GetEventsArchive(
-                                                                    void ) const
+inline boost::archive::binary_oarchive* CexmcRunManager::GetEventsArchive(void) const
 {
-    return eventsArchive;
+  return eventsArchive;
 }
 
-
-inline boost::archive::binary_oarchive *  CexmcRunManager::GetFastEventsArchive(
-                                                                    void ) const
+inline boost::archive::binary_oarchive* CexmcRunManager::GetFastEventsArchive(void) const
 {
-    return fastEventsArchive;
+  return fastEventsArchive;
 }
 
-
-inline void  CexmcRunManager::ReplayEvents( G4int  nEvents )
+inline void CexmcRunManager::ReplayEvents(G4int nEvents)
 {
-    if ( ! ProjectIsRead() )
-        return;
+  if (!ProjectIsRead()) return;
 
-    if ( nEvents == 0 )
-        nEvents = std::numeric_limits< G4int >::max();
+  if (nEvents == 0) nEvents = std::numeric_limits<G4int>::max();
 
-    BeamOn( nEvents );
+  BeamOn(nEvents);
 }
 
-
-inline void  CexmcRunManager::SeekTo( G4int  eventNmb )
+inline void CexmcRunManager::SeekTo(G4int eventNmb)
 {
-    if ( ! ProjectIsRead() )
-        return;
+  if (!ProjectIsRead()) return;
 
-    curEventRead = eventNmb;
+  curEventRead = eventNmb;
 }
 
-
-inline void  CexmcRunManager::SkipInteractionsWithoutEDTonWrite( G4bool  on )
+inline void CexmcRunManager::SkipInteractionsWithoutEDTonWrite(G4bool on)
 {
-    skipInteractionsWithoutEDTonWrite = on;
+  skipInteractionsWithoutEDTonWrite = on;
 }
 
 #endif
 
-
-inline CexmcEventDataVerboseLevel  CexmcRunManager::GetEventDataVerboseLevel(
-                                                                    void ) const
+inline CexmcEventDataVerboseLevel CexmcRunManager::GetEventDataVerboseLevel(void) const
 {
-    return evDataVerboseLevel;
+  return evDataVerboseLevel;
 }
 
-
 #endif
-

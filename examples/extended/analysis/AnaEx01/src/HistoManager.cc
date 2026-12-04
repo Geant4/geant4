@@ -29,6 +29,7 @@
 #include "HistoManager.hh"
 
 #include "G4SystemOfUnits.hh"
+#include "G4Threading.hh"
 #include "G4UnitsTable.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -48,13 +49,15 @@ void HistoManager::Book()
   // Create or get analysis manager
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
-  if (!fFactoryOn) {
+  if (!fFactoryOn)
+  {
     //
     analysisManager->SetVerboseLevel(1);
-    // Only merge in MT mode to avoid warning when running in Sequential mode
-#ifdef G4MULTITHREADED
-    analysisManager->SetNtupleMerging(true);
-#endif
+    // Only merge when the application actually uses a multithreaded run manager.
+    if (G4Threading::IsMultithreadedApplication())
+    {
+      analysisManager->SetNtupleMerging(true);
+    }
 
     // Create directories
     analysisManager->SetHistoDirectoryName("histo");
@@ -64,13 +67,15 @@ void HistoManager::Book()
   // Open an output file
   //
   G4bool fileOpen = analysisManager->OpenFile("AnaEx01");
-  if (!fileOpen) {
+  if (!fileOpen)
+  {
     G4cerr << "\n---> HistoManager::Book(): cannot open " << analysisManager->GetFileName()
            << G4endl;
     return;
   }
 
-  if (!fFactoryOn) {
+  if (!fFactoryOn)
+  {
     // Create histograms.
     // Histogram ids are generated automatically starting from 0.
     // The start value can be changed by:
@@ -114,7 +119,8 @@ void HistoManager::Book()
 
 void HistoManager::Save()
 {
-  if (!fFactoryOn) {
+  if (!fFactoryOn)
+  {
     return;
   }
 
@@ -139,7 +145,8 @@ void HistoManager::Normalize(G4int ih, G4double fac)
 {
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
   auto h1 = analysisManager->GetH1(ih);
-  if (h1 != nullptr) {
+  if (h1 != nullptr)
+  {
     h1->scale(fac);
   }
 }
@@ -164,22 +171,26 @@ void HistoManager::FillNtuple(G4double energyAbs, G4double energyGap, G4double t
 
 void HistoManager::PrintStatistic()
 {
-  if (!fFactoryOn) {
+  if (!fFactoryOn)
+  {
     return;
   }
 
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
   G4cout << "\n ----> print histograms statistic \n" << G4endl;
-  for (G4int i = 0; i < analysisManager->GetNofH1s(); ++i) {
+  for (G4int i = 0; i < analysisManager->GetNofH1s(); ++i)
+  {
     G4String name = analysisManager->GetH1Name(i);
     auto h1 = analysisManager->GetH1(i);
 
     G4String unitCategory;
-    if (name[0U] == 'E') {
+    if (name[0U] == 'E')
+    {
       unitCategory = "Energy";
     }
-    if (name[0U] == 'L') {
+    if (name[0U] == 'L')
+    {
       unitCategory = "Length";
     }
     // we use an explicit unsigned int type for operator [] argument

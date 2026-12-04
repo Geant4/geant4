@@ -62,12 +62,15 @@ RE06PrimaryGeneratorAction::~RE06PrimaryGeneratorAction()
 
 void RE06PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  if (fSerial) {
+  if (fSerial)
+  {
     fParticleGun->SetParticlePosition(G4ThreeVector(0., 0., -3.5 * m));
     fParticleGun->GeneratePrimaryVertex(anEvent);
   }
-  else {
-    for (G4int i = 0; i < 3; i++) {
+  else
+  {
+    for (G4int i = 0; i < 3; i++)
+    {
       fParticleGun->SetParticlePosition(G4ThreeVector(0., G4double(i - 1) * m, -1.5 * m));
       fParticleGun->GeneratePrimaryVertex(anEvent);
     }

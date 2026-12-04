@@ -80,7 +80,7 @@ List of fixes included in this public patch since release 6.0:
         elastic scattering.
     + chiral_inv_phase_space:
       o Porting of experimental interface classes.
-      o Provided implementation of missing cases which was cause of 
+      o Provided implementation of missing cases which was cause of
         crashes in ATLAS production.
     + neutron_hp:
       o Fixed conflict with system variable name.
@@ -91,7 +91,7 @@ List of fixes included in this public patch since release 6.0:
 
   o Optical processes:
     -----------------
-    + Fix in the initialization of the G4OpBoundaryProcessStatus at the 
+    + Fix in the initialization of the G4OpBoundaryProcessStatus at the
       beginning of its DoIt(), now set to "Undefined". This should allow
       a user to correctly get the process flag from the UserSteppingAction()
       through the public function G4OpBoundaryProcess::GetStatus()
@@ -121,10 +121,10 @@ List of fixes included in this public patch since release 6.0:
     -------------
     + management:
       o Fixed compilation problems on Intel-icc compiler. Added missing
-        forward declaration of G4VisStateDependent to G4VisManager. 
+        forward declaration of G4VisStateDependent to G4VisManager.
     + HepRep:
       o Fixed handling of symbols zcalloc and zcfree of the zlib library
-        being called as C++ mangled names. 
+        being called as C++ mangled names.
       o Renamed zutil.h, zlib.h and zconf.h into HepRep-zutil.h, ... to
         avoid conflicts with those files on Unix systems if /usr/include
         or /usr/local/include is on the include search path.
@@ -139,7 +139,7 @@ List of fixes included in this public patch since release 6.0:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 6.0.
   o  Technical notes distributed for release 6.0 are also applicable and

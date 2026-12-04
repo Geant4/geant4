@@ -39,6 +39,9 @@
 #include "G4QuickRand.hh"
 #include "G4SolidExtentList.hh"
 
+#include <cfloat>
+#include <cmath>
+
 // This new field helps to use the class G4PhSideManager.
 //
 G4PhSideManager G4PolyhedraSide::subInstanceManager;
@@ -99,6 +102,9 @@ G4PolyhedraSide::G4PolyhedraSide(const G4PolyhedraSideRZ* prevRZ, const G4Polyhe
   phiTotal = (phiIsOpen) ? thePhiTotal : twopi;
 
   allBehind = isAllBehind;
+  const G4double dr = r[1] - r[0], dz = z[1] - z[0];
+  concaveStart = !allBehind && (r[0] - prevRZ->r) * dz - (z[0] - prevRZ->z) * dr < 0.;
+  concaveEnd = !allBehind && dr * (nextRZ->z - z[1]) - dz * (nextRZ->r - r[1]) < 0.;
 
   //
   // Make our intersecting cone
@@ -115,15 +121,22 @@ G4PolyhedraSide::G4PolyhedraSide(const G4PolyhedraSideRZ* prevRZ, const G4Polyhe
   const std::size_t maxSides = numSide;
   vecs = new G4PolyhedraSideVec[maxSides];
   edges = new G4PolyhedraSideEdge[phiIsOpen ? maxSides + 1 : maxSides];
+  phiBoundaryCos.resize(maxSides + 1);
+  phiBoundarySin.resize(maxSides + 1);
 
   //
   // ...this is where we start
   //
   G4double phi = startPhi;
-  G4ThreeVector a1(r[0] * std::cos(phi), r[0] * std::sin(phi), z[0]),
-    b1(r[1] * std::cos(phi), r[1] * std::sin(phi), z[1]),
-    c1(prevRZ->r * std::cos(phi), prevRZ->r * std::sin(phi), prevRZ->z),
-    d1(nextRZ->r * std::cos(phi), nextRZ->r * std::sin(phi), nextRZ->z), a2, b2, c2, d2;
+  G4double cosPhi = std::cos(phi);
+  G4double sinPhi = std::sin(phi);
+  const G4double cosStep = std::cos(deltaPhi);
+  const G4double sinStep = std::sin(deltaPhi);
+  phiBoundaryCos[0] = cosPhi;
+  phiBoundarySin[0] = sinPhi;
+  G4ThreeVector a1(r[0] * cosPhi, r[0] * sinPhi, z[0]), b1(r[1] * cosPhi, r[1] * sinPhi, z[1]),
+    c1(prevRZ->r * cosPhi, prevRZ->r * sinPhi, prevRZ->z),
+    d1(nextRZ->r * cosPhi, nextRZ->r * sinPhi, nextRZ->z), a2, b2, c2, d2;
   G4PolyhedraSideEdge* edge = edges;
 
   G4PolyhedraSideVec* vec = vecs;
@@ -133,10 +146,15 @@ G4PolyhedraSide::G4PolyhedraSide(const G4PolyhedraSideRZ* prevRZ, const G4Polyhe
     // ...this is where we are going
     //
     phi += deltaPhi;
-    a2 = G4ThreeVector(r[0] * std::cos(phi), r[0] * std::sin(phi), z[0]);
-    b2 = G4ThreeVector(r[1] * std::cos(phi), r[1] * std::sin(phi), z[1]);
-    c2 = G4ThreeVector(prevRZ->r * std::cos(phi), prevRZ->r * std::sin(phi), prevRZ->z);
-    d2 = G4ThreeVector(nextRZ->r * std::cos(phi), nextRZ->r * std::sin(phi), nextRZ->z);
+    const G4double nextCosPhi = cosPhi * cosStep - sinPhi * sinStep;
+    const G4double nextSinPhi = sinPhi * cosStep + cosPhi * sinStep;
+    const auto iSide = (std::size_t)(vec - vecs);
+    phiBoundaryCos[iSide + 1] = nextCosPhi;
+    phiBoundarySin[iSide + 1] = nextSinPhi;
+    a2 = G4ThreeVector(r[0] * nextCosPhi, r[0] * nextSinPhi, z[0]);
+    b2 = G4ThreeVector(r[1] * nextCosPhi, r[1] * nextSinPhi, z[1]);
+    c2 = G4ThreeVector(prevRZ->r * nextCosPhi, prevRZ->r * nextSinPhi, prevRZ->z);
+    d2 = G4ThreeVector(nextRZ->r * nextCosPhi, nextRZ->r * nextSinPhi, nextRZ->z);
 
     G4ThreeVector tt;
 
@@ -147,7 +165,9 @@ G4PolyhedraSide::G4PolyhedraSide(const G4PolyhedraSideRZ* prevRZ, const G4Polyhe
     //
     vec->center = 0.25 * (a1 + a2 + b1 + b2);
 
-    tt = b2 + b1 - a2 - a1;
+    // Form thin-panel directions without subtracting large corner coordinates.
+    tt.set((r[1] - r[0]) * (cosPhi + nextCosPhi), (r[1] - r[0]) * (sinPhi + nextSinPhi),
+           2. * (z[1] - z[0]));
     vec->surfRZ = tt.unit();
     if (vec == vecs)
     {
@@ -209,6 +229,8 @@ G4PolyhedraSide::G4PolyhedraSide(const G4PolyhedraSideRZ* prevRZ, const G4Polyhe
     b1 = b2;
     c1 = c2;
     d1 = d2;
+    cosPhi = nextCosPhi;
+    sinPhi = nextSinPhi;
   } while (++vec < vecs + maxSides);
 
   //
@@ -261,8 +283,8 @@ G4PolyhedraSide::G4PolyhedraSide(const G4PolyhedraSideRZ* prevRZ, const G4Polyhe
     // first and last edges and their corresponding
     // vertices.
     //
-    // We use vectors that are in the plane of the
-    // face. This should be safe.
+    // Include the side normal at phi edges and the RZ-edge normal at
+    // corners, so points beyond either adjoining face classify outside.
     //
     vec = vecs;
 
@@ -273,10 +295,10 @@ G4PolyhedraSide::G4PolyhedraSide(const G4PolyhedraSideRZ* prevRZ, const G4Polyhe
       normvec = -normvec;
     }
 
-    vec->edges[0]->normal = normvec.unit();
+    vec->edges[0]->normal = (normvec.unit() + vec->normal).unit();
 
-    vec->edges[0]->cornNorm[0] = (vec->edges[0]->corner[0] - vec->center).unit();
-    vec->edges[0]->cornNorm[1] = (vec->edges[0]->corner[1] - vec->center).unit();
+    vec->edges[0]->cornNorm[0] = (vec->edgeNorm[0] + normvec.unit()).unit();
+    vec->edges[0]->cornNorm[1] = (vec->edgeNorm[1] + normvec.unit()).unit();
 
     //
     // Repeat for ending phi
@@ -290,10 +312,10 @@ G4PolyhedraSide::G4PolyhedraSide(const G4PolyhedraSideRZ* prevRZ, const G4Polyhe
       normvec = -normvec;
     }
 
-    vec->edges[1]->normal = normvec.unit();
+    vec->edges[1]->normal = (normvec.unit() + vec->normal).unit();
 
-    vec->edges[1]->cornNorm[0] = (vec->edges[1]->corner[0] - vec->center).unit();
-    vec->edges[1]->cornNorm[1] = (vec->edges[1]->corner[1] - vec->center).unit();
+    vec->edges[1]->cornNorm[0] = (vec->edgeNorm[0] + normvec.unit()).unit();
+    vec->edges[1]->cornNorm[1] = (vec->edgeNorm[1] + normvec.unit()).unit();
   }
 
   //
@@ -375,11 +397,15 @@ void G4PolyhedraSide::CopyStuff(const G4PolyhedraSide& source)
   endPhi = source.endPhi;
   phiIsOpen = source.phiIsOpen;
   allBehind = source.allBehind;
+  concaveStart = source.concaveStart;
+  concaveEnd = source.concaveEnd;
 
   lenRZ = source.lenRZ;
   lenPhi[0] = source.lenPhi[0];
   lenPhi[1] = source.lenPhi[1];
   edgeNorm = source.edgeNorm;
+  phiBoundaryCos = source.phiBoundaryCos;
+  phiBoundarySin = source.phiBoundarySin;
 
   kCarTolerance = source.kCarTolerance;
   fSurfaceArea = source.fSurfaceArea;
@@ -460,134 +486,114 @@ G4bool G4PolyhedraSide::Intersect(const G4ThreeVector& p, const G4ThreeVector& v
 {
   G4double normSign = outgoing ? +1 : -1;
 
+  // With no Z motion an outside Z coordinate cannot reach this section.
+  // Do not turn a parallel miss into a hit by expanding the finite edges.
   //
-  // ------------------TO BE IMPLEMENTED---------------------
-  // Testing the intersection of individual phi faces is
-  // pretty straight forward. The simple thing therefore is to
-  // form a loop and check them all in sequence.
-  //
-  // But, I worry about one day someone making
-  // a polygon with a thousands sides. A linear search
-  // would not be ideal in such a case.
-  //
-  // So, it would be nice to be able to quickly decide
-  // which face would be intersected. One can make a very
-  // good guess by using the intersection with a cone.
-  // However, this is only reliable in 99% of the cases.
-  //
-  // My solution: make a decent guess as to the one or
-  // two potential faces might get intersected, and then
-  // test them. If we have the wrong face, use the test
-  // to make a better guess.
-  //
-  // Since we might have two guesses, form a queue of
-  // potential intersecting faces. Keep an array of
-  // already tested faces to avoid doing one more than
-  // once.
-  //
-  // Result: at worst, an iterative search. On average,
-  // a little more than two tests would be required.
-  //
-  G4ThreeVector q = p + v;
-
-  G4int face = 0;
-  G4PolyhedraSideVec* vec = vecs;
-  do  // Loop checking, 13.08.2015, G.Cosmo
+  if (v.z() == 0. && (p.z() < std::min(z[0], z[1]) || p.z() > std::max(z[0], z[1])))
   {
-    //
-    // Correct normal?
-    //
-    G4double dotProd = normSign * v.dot(vec->normal);
-    if (dotProd <= 0)
+    return false;
+  }
+
+  // Horizontal panels share a plane and its orientation.
+  //
+  const G4bool horizontal = z[0] == z[1];
+  if (horizontal && normSign * v.dot(vecs[0].normal) <= 0.)
+  {
+    return false;
+  }
+  const G4bool checkCorners = outgoing && (concaveStart || concaveEnd);
+
+  // Several panels can be candidates at a shared edge. Check their finite
+  // extents and retain the nearest admissible intersection.
+  //
+  G4bool found = false;
+  G4double best = kInfinity;
+  for (G4int face = 0; face < numSide; ++face)
+  {
+    const auto& vec = vecs[face];
+    const G4double dotProd = normSign * v.dot(vec.normal);
+    if (dotProd <= 0.)
     {
       continue;
     }
 
-    //
-    // Is this face in front of the point along the trajectory?
-    //
-    G4ThreeVector delta = p - vec->center;
-    distFromSurface = -normSign * delta.dot(vec->normal);
-
-    if (distFromSurface < -surfTolerance)
+    const G4ThreeVector delta = p - vec.center;
+    const G4double fromSurface = -normSign * delta.dot(vec.normal);
+    if (fromSurface < -surfTolerance)
+    {
+      continue;
+    }
+    const G4double along = fromSurface / dotProd;
+    if (along >= best)
     {
       continue;
     }
 
+    // Test the actual intersection against the finite trapezoid. Strict
+    // scalar-triple-product signs lose common edges through cancellation
+    // for corner rays, and may accept a different plane for grazing rays.
+    // FMA limits cancellation when the ray starts far from the solid.
     //
-    //                            phi
-    //      c -------- d           ^
-    //      |          |           |
-    //      a -------- b           +---> r/z
-    //
-    //
-    // Do we remain on this particular segment?
-    //
-    G4ThreeVector qc = q - vec->edges[1]->corner[0];
-    G4ThreeVector qd = q - vec->edges[1]->corner[1];
-
-    if (normSign * qc.cross(qd).dot(v) < 0)
+    const G4ThreeVector hit(std::fma(along, v.x(), delta.x()), std::fma(along, v.y(), delta.y()),
+                            std::fma(along, v.z(), delta.z()));
+    const G4double atRZ = hit.dot(vec.surfRZ);
+    const G4double atPhi = hit.dot(vec.surfPhi);
+    const G4double roundoff = 16. * DBL_EPSILON * (p.mag() + vec.center.mag() + std::fabs(along));
+    const G4double tolerance = surfTolerance + roundoff;
+    if (std::fabs(atRZ) > lenRZ + tolerance)
+    {
+      continue;
+    }
+    if (std::fabs(atPhi) > lenPhi[0] + lenPhi[1] * atRZ + tolerance * (1. + std::fabs(lenPhi[1])))
     {
       continue;
     }
 
-    G4ThreeVector qa = q - vec->edges[0]->corner[0];
-    G4ThreeVector qb = q - vec->edges[0]->corner[1];
-
-    if (normSign * qa.cross(qb).dot(v) > 0)
+    // At a reentrant RZ join, leaving this panel's half-space need not
+    // leave the solid. The adjoining panel must also face the outgoing
+    // ray. Recover its normal from the cached unit normal bisector;
+    // ordinary face hits need no additional vector operations.
+    if (checkCorners && std::fabs(atRZ) >= lenRZ - tolerance)
     {
-      continue;
+      const G4int end = concaveStart && atRZ <= -lenRZ + tolerance ? 0
+                        : concaveEnd && atRZ >= lenRZ - tolerance  ? 1
+                                                                   : -1;
+      if (end >= 0)
+      {
+        const auto& bisector = vec.edgeNorm[end];
+        if (2. * vec.normal.dot(bisector) * v.dot(bisector) < dotProd)
+        {
+          continue;
+        }
+      }
     }
 
+    // A slightly negative distance is allowed only near the finite face.
     //
-    // We found the one and only segment we might be intersecting.
-    // Do we remain within r/z bounds?
-    //
-
-    if (r[0] > 1 / kInfinity && normSign * qa.cross(qc).dot(v) < 0)
+    if (fromSurface < 0.)
     {
-      return false;
-    }
-    if (r[1] > 1 / kInfinity && normSign * qb.cross(qd).dot(v) > 0)
-    {
-      return false;
-    }
-
-    //
-    // We allow the face to be slightly behind the trajectory
-    // (surface tolerance) only if the point p is within
-    // the vicinity of the face
-    //
-    if (distFromSurface < 0)
-    {
-      G4ThreeVector ps = p - vec->center;
-
-      G4double rz = ps.dot(vec->surfRZ);
+      const G4double rz = delta.dot(vec.surfRZ);
       if (std::fabs(rz) > lenRZ + surfTolerance)
       {
-        return false;
+        continue;
       }
-
-      G4double pp = ps.dot(vec->surfPhi);
-      if (std::fabs(pp) > lenPhi[0] + lenPhi[1] * rz + surfTolerance)
+      if (std::fabs(delta.dot(vec.surfPhi)) > lenPhi[0] + lenPhi[1] * rz + surfTolerance)
       {
-        return false;
+        continue;
       }
     }
-
-    //
-    // Intersection found. Return answer.
-    //
-    distance = distFromSurface / dotProd;
-    normal = vec->normal;
+    best = along;
+    distance = along;
+    distFromSurface = fromSurface;
+    normal = vec.normal;
     isAllBehind = allBehind;
-    return true;
-  } while (++vec, ++face < numSide);
-
-  //
-  // Oh well. Better luck next time.
-  //
-  return false;
+    found = true;
+    if (horizontal)
+    {
+      return true;
+    }  // Every panel has the same plane hit.
+  }
+  return found;
 }
 
 // Distance
@@ -599,7 +605,8 @@ G4double G4PolyhedraSide::Distance(const G4ThreeVector& p, G4bool outgoing)
   //
   // Try the closest phi segment first
   //
-  G4int iPhi = ClosestPhiSegment(GetPhi(p));
+  // A single panel needs no azimuth lookup or thread-local cache access.
+  G4int iPhi = numSide == 1 ? 0 : ClosestPhiSegment(GetPhi(p));
 
   G4ThreeVector pdotc = p - vecs[iPhi].center;
   G4double normDist = pdotc.dot(vecs[iPhi].normal);
@@ -628,7 +635,8 @@ EInside G4PolyhedraSide::Inside(const G4ThreeVector& p, G4double tolerance, G4do
   //
   // Which phi segment is closest to this point?
   //
-  G4int iPhi = ClosestPhiSegment(GetPhi(p));
+  // A single panel needs no azimuth lookup or thread-local cache access.
+  G4int iPhi = numSide == 1 ? 0 : ClosestPhiSegment(GetPhi(p));
 
   G4double norm;
 
@@ -929,7 +937,7 @@ G4int G4PolyhedraSide::LineHitsSegments(const G4ThreeVector& p, const G4ThreeVec
   //
   // Try first intersection.
   //
-  *i1 = PhiSegment(std::atan2(p.y() + s1 * v.y(), p.x() + s1 * v.x()));
+  *i1 = PhiSegment(p.x() + s1 * v.x(), p.y() + s1 * v.y());
   if (n == 1)
   {
     return (*i1 < 0) ? 0 : 1;
@@ -938,7 +946,7 @@ G4int G4PolyhedraSide::LineHitsSegments(const G4ThreeVector& p, const G4ThreeVec
   //
   // Try second intersection
   //
-  *i2 = PhiSegment(std::atan2(p.y() + s2 * v.y(), p.x() + s2 * v.x()));
+  *i2 = PhiSegment(p.x() + s2 * v.x(), p.y() + s2 * v.y());
   if (*i1 == *i2)
   {
     return 0;
@@ -1001,6 +1009,44 @@ G4int G4PolyhedraSide::PhiSegment(G4double phi0)
   return answer;
 }
 
+G4int G4PolyhedraSide::PhiSegment(const G4double x, const G4double y)
+{
+  if (phiBoundaryCos.size() != std::size_t(numSide + 1))
+  {
+    return phiIsOpen ? -1 : 0;
+  }
+
+  const G4double r2 = x * x + y * y;
+  if (r2 <= kCarTolerance * kCarTolerance)
+  {
+    return PhiSegment(0.);
+  }
+
+  const G4double tol = 0.5 * kCarTolerance;
+  const G4bool shortSection = deltaPhi <= pi;
+  for (G4int i = 0; i < numSide; ++i)
+  {
+    const G4double startCross = phiBoundaryCos[i] * y - phiBoundarySin[i] * x;
+    const G4double endCross = x * phiBoundarySin[i + 1] - y * phiBoundaryCos[i + 1];
+
+    if (std::fabs(startCross) <= tol)
+    {
+      return i;
+    }
+    if (std::fabs(endCross) <= tol)
+    {
+      const G4int next = i + 1;
+      return (next < numSide) ? next : (phiIsOpen ? -1 : 0);
+    }
+    if (shortSection ? (startCross > 0. && endCross > 0.) : (startCross > 0. || endCross > 0.))
+    {
+      return i;
+    }
+  }
+
+  return phiIsOpen ? -1 : 0;
+}
+
 // ClosestPhiSegment
 //
 // Decide which phi segment is closest in phi to the point.
@@ -1043,22 +1089,17 @@ G4int G4PolyhedraSide::ClosestPhiSegment(G4double phi0)
 //
 G4double G4PolyhedraSide::GetPhi(const G4ThreeVector& p)
 {
-  G4double val = 0.;
-  G4ThreeVector vphi(G4MT_phphix, G4MT_phphiy, G4MT_phphiz);
-
-  if (vphi != p)
+  // Azimuth depends only on the point. Share the first thread-local slot
+  // across faces so a solid query computes it once, rather than once per face.
+  auto& cache = subInstanceManager.offset[0];
+  if (cache.fPhix != p.x() || cache.fPhiy != p.y() || cache.fPhiz != p.z())
   {
-    val = p.phi();
-    G4MT_phphix = p.x();
-    G4MT_phphiy = p.y();
-    G4MT_phphiz = p.z();
-    G4MT_phphik = val;
+    cache.fPhik = p.phi();
+    cache.fPhix = p.x();
+    cache.fPhiy = p.y();
+    cache.fPhiz = p.z();
   }
-  else
-  {
-    val = G4MT_phphik;
-  }
-  return val;
+  return cache.fPhik;
 }
 
 // DistanceToOneSide

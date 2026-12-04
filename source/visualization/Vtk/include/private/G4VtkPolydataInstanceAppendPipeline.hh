@@ -31,7 +31,7 @@
 class G4String;
 class G4VtkVisContext;
 
-class vtkTransformPolyDataFilter;
+class vtkTransformFilter;
 class vtkAppendPolyData;
 
 class G4VtkPolydataInstanceAppendPipeline : public G4VtkPolydataInstancePipeline
@@ -54,7 +54,7 @@ class G4VtkPolydataInstanceAppendPipeline : public G4VtkPolydataInstancePipeline
 
   protected:
 
-    std::map<G4String, vtkSmartPointer<vtkTransformPolyDataFilter>> transformFilterMap;
+    std::map<G4String, vtkSmartPointer<vtkTransformFilter>> transformFilterMap;
     vtkSmartPointer<vtkAppendPolyData> appendFilter;
 };
 

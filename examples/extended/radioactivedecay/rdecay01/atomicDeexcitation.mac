@@ -3,7 +3,7 @@
 #
 # this macro is to survey atomic deexcitation
 # do not forget to set ARMflag = true in PhysicsList.cc
-# see S.Bakr et al. Geant4 collaboration meeting 2020 
+# see S.Bakr et al. Geant4 collaboration meeting 2020
 #
 /control/verbose 2
 /run/verbose 1
@@ -23,5 +23,5 @@
 /analysis/h1/set 1  50000  0.001  50 keV    #e-
 /analysis/h1/set 3  50000  0.001  50 keV    #gamma
 #
-/run/printProgress 100000  
+/run/printProgress 100000
 /run/beamOn 1000000

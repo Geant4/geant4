@@ -30,12 +30,13 @@
 /// \brief Implementation of the EventAction class
 
 #include "EventAction.hh"
+
 #include "Analysis.hh"
 
 #include "G4Event.hh"
 #include "G4EventManager.hh"
 #ifdef USE_MPI
-#include "G4MPImanager.hh"
+#  include "G4MPImanager.hh"
 #endif
 #include "G4RunManager.hh"
 
@@ -43,35 +44,35 @@
 
 G4int EventAction::GetEventNumber()
 {
-    return fpEventManager->GetConstCurrentEvent()->GetEventID();
+  return fpEventManager->GetConstCurrentEvent()->GetEventID();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void EventAction::BeginOfEventAction(const G4Event*)
 {
-    fEdep = 0.;
-    Analysis::GetAnalysis()->ClearVector();
+  fEdep = 0.;
+  Analysis::GetAnalysis()->ClearVector();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void EventAction::EndOfEventAction(const G4Event*)
 {
-    G4int eventID = G4RunManager::GetRunManager()->GetCurrentEvent()->GetEventID();
-#ifdef USE_MPI 
-    auto g4MPI = G4MPImanager::GetManager();
-    if (g4MPI->IsSlave()) { // update eventID only for slave, cause rank_master=0
-        G4int rank = g4MPI->GetRank();
-        eventID += g4MPI->GetEventsInMaster() + (rank-1)*g4MPI->GetEventsInSlave();
-    }
+  G4int eventID = G4RunManager::GetRunManager()->GetCurrentEvent()->GetEventID();
+#ifdef USE_MPI
+  auto g4MPI = G4MPImanager::GetManager();
+  if (g4MPI->IsSlave())
+  {  // update eventID only for slave, cause rank_master=0
+    G4int rank = g4MPI->GetRank();
+    eventID += g4MPI->GetEventsInMaster() + (rank - 1) * g4MPI->GetEventsInSlave();
+  }
 #endif
-    auto analysisManager = Analysis::GetAnalysis()->GetAnalysisManager();
-    analysisManager->FillNtupleIColumn(2, 0, eventID);
-    analysisManager->FillNtupleDColumn(2, 1, fEdep);
-    analysisManager->AddNtupleRow(2);
-    Analysis::GetAnalysis()->UpdateChemInputDataAndFillNtuple();
+  auto analysisManager = Analysis::GetAnalysis()->GetAnalysisManager();
+  analysisManager->FillNtupleIColumn(2, 0, eventID);
+  analysisManager->FillNtupleDColumn(2, 1, fEdep);
+  analysisManager->AddNtupleRow(2);
+  Analysis::GetAnalysis()->UpdateChemInputDataAndFillNtuple();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-

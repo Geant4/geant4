@@ -1,5 +1,5 @@
 #
-# Macro file for "TestEm2.cc" 
+# Macro file for "TestEm2.cc"
 # (can be run in batch, without graphic)
 #
 # Fe L = 20 radl  R = 5 radl; electron 30 GeV
@@ -28,5 +28,3 @@
 /run/printProgress 100
 #
 /run/beamOn 1000
-
-

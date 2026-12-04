@@ -95,7 +95,7 @@ void G4WorkerThread::UpdateGeometryAndPhysicsVectorFromMaster()
   // =================================================
   // Step-0: keep sensitive detector and field manager
   // =================================================
-  // First remember SD and Filed Associated with worker
+  // First remember SD and Field associated with worker
   // in order to re-use it
   // (note that all the stuff after this will reset SD and Field)
   using LV2SDFM = std::map<G4LogicalVolume*, std::pair<G4VSensitiveDetector*, G4FieldManager*>>;
@@ -107,28 +107,40 @@ void G4WorkerThread::UpdateGeometryAndPhysicsVectorFromMaster()
   G4LogicalVolumeStore* mLogVolStore = G4LogicalVolumeStore::GetInstance();
   for (auto lv : *mLogVolStore)
   {
-    // The following needs an explanation.
-    // Consider the case in which the user adds one LogVolume between
-    // the runs. The problem is that the thread-local part (split class)
-    // of the G4LogicalVolume object is not initialized for workers
-    // because the initialization is done once when the thread starts
-    // (see G4MTRunManagerKernel::StartThread Step-2 that calls
-    // G4WorkerThread::BuildGeometryAndPhysicsVector in this class).
-    // The problem is that pointers of SD and FM for these newly added LV
-    // may be invalid pointers (because never initialized, we have seen
-    // this behavior in our testing). If now we remember them and re-use
-    // them in Step-4 below we set invalid pointers to LV for this thread.
-    // Thus we need a way to know if for a given LV we need to remember
-    // or not the SD and FM pointers.
-    // To solve this problem: We assume that the ConstructSDandField() is
-    // called also by Master thread, thus for newly added LV the shadow
-    // pointers of SD and Fields are correct.
-    // (LIMITATION: this assumption may be too stringent, a user to save
-    // memory could instantiate SD only for workers, but we require this
-    // not to happen!).
-    // Thus if a SD and FieldMgr are needed for this particular LV, and
-    // shadow are !=0 it means that user wants an SD and FM to be
-    // associated with LV, we get the values and we remember them.
+    // Volumes added between runs do not yet have worker-specific SD/FM
+    // associations. Before preserving existing associations, check that
+    // their instance IDs fit within this worker's current split-data array.
+    //
+    // The store already contains the master's current geometry, whereas
+    // this worker still has the split-data array from its previous update.
+    // Adding or rebuilding volumes creates new instance IDs; deleting old
+    // volumes does not reclaim their IDs. When the master array grows,
+    // existing worker arrays retain their previous capacity until Step-2.
+    // GetSensitiveDetector() and GetFieldManager() index the worker array
+    // directly, so even a valid master SD/FM pointer does not make these
+    // getters safe for a new volume whose ID is beyond that capacity.
+    //
+    // Skip such volumes here: there are no worker associations to preserve
+    // for them yet. Step-2 creates the new workspace, and the subsequent
+    // worker geometry initialisation calls ConstructSDandField(). We must
+    // save existing associations before resetting the workspace, otherwise
+    // the worker-specific SD and field manager pointers would be lost.
+    //
+    if (!lv->HasSubInstance())
+    {
+      continue;
+    }
+
+    // New volumes within the old array's spare capacity have null worker
+    // SD/FM pointers: G4GeomSplitter value-initialises these entries before
+    // copying them to workers, so no associations will be saved for them.
+    //
+    // Preserve existing worker associations only when the corresponding
+    // master association is non-null. This retains the assumption that
+    // ConstructSDandField() sets up SD/FM associations on the master as
+    // well as the workers; worker-only associations are not preserved.
+    // These master-pointer checks govern preservation, whereas the
+    // capacity check above ensures the worker getters can be called safely.
     //
     G4VSensitiveDetector* sd = nullptr;
     G4FieldManager* fmgr = nullptr;
@@ -148,9 +160,14 @@ void G4WorkerThread::UpdateGeometryAndPhysicsVectorFromMaster()
   G4RegionStore* mRegStore = G4RegionStore::GetInstance();
   for (auto reg : *mRegStore)
   {
+    // Regions added since the previous run have the same allocation issue.
+    if (!reg->HasSubInstance())
+    {
+      continue;
+    }
     G4FastSimulationManager* fsm = reg->GetFastSimulationManager();
     G4UserSteppingAction* usa = reg->GetRegionalSteppingAction();
-    if (reg != nullptr || usa != nullptr)
+    if (fsm != nullptr || usa != nullptr)
     {
       rgnmap[reg] = std::make_pair(fsm, usa);
     }
@@ -171,16 +188,17 @@ void G4WorkerThread::UpdateGeometryAndPhysicsVectorFromMaster()
   solidWorkspace->InitialiseWorkspace();
 
   //===================================================
-  // Step-4: Restore sensitive detector and field manaer
+  // Step-4: Restore sensitive detector and field manager
   //===================================================
   for (const auto& it : lvmap)
   {
     G4LogicalVolume* lv = it.first;
     G4VSensitiveDetector* sd = (it.second).first;
     G4FieldManager* fmgr = (it.second).second;
-    if (fmgr != nullptr)  // What should be the second parameter?
-    {  // We use always false for MT mode
-      lv->SetFieldManager(fmgr, false);
+    if (fmgr != nullptr)
+    {
+      // not propagated: each volume with a field manager has its own entry
+      lv->AssignFieldManager(fmgr);
     }
     if (sd != nullptr)
     {

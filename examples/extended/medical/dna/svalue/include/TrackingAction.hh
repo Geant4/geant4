@@ -37,8 +37,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef TrackingAction_h
-#define TrackingAction_h 1
+#ifndef TRACKINGACTION_H
+#define TRACKINGACTION_H
 
 #include "MyFile.hh"
 

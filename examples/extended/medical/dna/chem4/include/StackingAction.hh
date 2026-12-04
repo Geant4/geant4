@@ -35,8 +35,8 @@
 //
 //
 
-#ifndef CHEM4_StackingAction_h
-#define CHEM4_StackingAction_h 1
+#ifndef CHEM4_STACKINGACTION_H
+#define CHEM4_STACKINGACTION_H
 
 #include "G4UserStackingAction.hh"
 #include "globals.hh"

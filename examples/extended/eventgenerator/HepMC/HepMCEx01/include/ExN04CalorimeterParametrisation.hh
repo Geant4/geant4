@@ -26,8 +26,8 @@
 /// \file ExN04CalorimeterParametrisation.hh
 /// \brief Definition of the ExN04CalorimeterParametrisation class
 
-#ifndef ExN04CalorimeterParametrisation_H
-#define ExN04CalorimeterParametrisation_H 1
+#ifndef EXN04CALORIMETERPARAMETRISATION_H
+#define EXN04CALORIMETERPARAMETRISATION_H
 
 #include "G4VPVParameterisation.hh"
 #include "globals.hh"

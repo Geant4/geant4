@@ -71,10 +71,12 @@ class G4PenelopeOscillatorManager
   public:
 
     // The only way to get an instance of this class is to call the
-    // function GetOscillatorManager()
+    // function GetOscillatorManager(). Returned pointers are non-owning;
+    // each thread's instance is destroyed at thread exit.
     static G4PenelopeOscillatorManager* GetOscillatorManager();
 
-    // Clear() is invoked by Initialise() of the processes, if required
+    // Clear() is invoked by Initialise() of the processes, if required.
+    // It may be repeated, and material tables are rebuilt lazily afterwards.
     void Clear();
     void Dump(const G4Material*);
 
@@ -118,8 +120,6 @@ class G4PenelopeOscillatorManager
     void CheckForTablesCreated();
     void ReadElementData();
     void BuildOscillatorTable(const G4Material*);
-
-    static G4ThreadLocal G4PenelopeOscillatorManager* instance;
 
     // In Penelope2008, the Ionisation and Compton oscillator tables are
     // slightly different!

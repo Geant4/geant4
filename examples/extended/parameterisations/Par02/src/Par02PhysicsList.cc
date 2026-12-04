@@ -152,10 +152,12 @@ void Par02PhysicsList::ConstructGeneral()
   auto theDecayProcess = new G4Decay();
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
-    if (theDecayProcess->IsApplicable(*particle)) {
+    if (theDecayProcess->IsApplicable(*particle))
+    {
       pmanager->AddProcess(theDecayProcess);
       // set ordering for PostStepDoIt and AtRestDoIt
       pmanager->SetProcessOrdering(theDecayProcess, idxPostStep);
@@ -176,7 +178,8 @@ void Par02PhysicsList::AddParameterisation()
   // add it as a discrete process).
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
     // pmanager->AddDiscreteProcess( fastSimProcess );    // No parallel geometry
@@ -188,7 +191,8 @@ void Par02PhysicsList::AddParameterisation()
 
 void Par02PhysicsList::SetCuts()
 {
-  if (verboseLevel > 1) {
+  if (verboseLevel > 1)
+  {
     G4cout << "Par02PhysicsList::SetCuts:";
   }
   SetCutsWithDefault();

@@ -172,10 +172,10 @@ that any will lead to incorrect run-time behaviour.
 The following message can be written to error output while tracking.
 We believe it does not give rise to incorrect behaviour.
 <PRE>
-    G4PropagateInField: Warning: Particle is looping 
-    -  tracking in field will be stopped. 
+    G4PropagateInField: Warning: Particle is looping
+    -  tracking in field will be stopped.
        It has performed 1000 steps in Field while a maximum of 1000
-       are allowed. 
+       are allowed.
 </PRE>
 
 
@@ -201,16 +201,16 @@ for standard mathematical functions. All direct/indirect inclusions of
 To be compliant with this migration, the user code should be modified as well,
 by adopting either one of the following approaches:
 <UL>
-<LI>Put in front of the following standard mathematical functions the <TT>std::</TT> 
-    prefix for the namespace: 
+<LI>Put in front of the following standard mathematical functions the <TT>std::</TT>
+    prefix for the namespace:
     <PRE>
-       pow(), exp(), sqrt(), log(), log10(), sin(), cos(), tan(), 
-       sinh(), cosh(), tanh(), asin(), acos(), atan(), atan2(), 
-       ceil(), floor(), fabs(), fmod(), frexp(), ldexp(), modf() 
+       pow(), exp(), sqrt(), log(), log10(), sin(), cos(), tan(),
+       sinh(), cosh(), tanh(), asin(), acos(), atan(), atan2(),
+       ceil(), floor(), fabs(), fmod(), frexp(), ldexp(), modf()
     </PRE></LI>
 <LI>Alternatively, for places where code readability is a concern, add in source
     files (not headers or inline methods, and after the headers inclusions), the
-    statement: 
+    statement:
     <PRE>
        using namespace std; </UL>
     </PRE>
@@ -224,10 +224,10 @@ them if/where necessary.<BR>
 To be noticed also that this migration involves also the <I>removal</I> of
 usage of the ad-hoc template function originally defined in CLHEP:
     <PRE>
-       T abs(T) 
+       T abs(T)
     </PRE>
 So the definition of this function will not be any longer available in a
-indirect way. The standard mathematical function: 
+indirect way. The standard mathematical function:
     <PRE>
        std::abs()
     </PRE>
@@ -269,24 +269,24 @@ They have been replaced by the following methods, respectively:
       void ProposeParentWeight(G4double);
 </PRE>
 For the detailed list of all interface changes involved in <TT>G4VParticleChange</TT>,
-please consult: 
+please consult:
 <A HREF="http://cern.ch/geant4/source/source/migration_70.html">http://cern.ch/geant4/source/source/migration_70.html</A>.
 
 <P> </P>
 <B>Step limitation</B>
 <P> </P>
-A user now needs to change his/her code, in order to limit the step size of a 
+A user now needs to change his/her code, in order to limit the step size of a
 particle -- when using the class <TT>G4UserLimits</TT> to limit the step.
 
-Up to the previous release, step limitation due to the maximum step length 
+Up to the previous release, step limitation due to the maximum step length
 of <TT>G4UserLimits</TT> was directly done by <TT>G4SteppingManager</TT>,
 while all other limits (<TT>maxTrackLength</TT>, <TT>maxStepNumber</TT>,
 <TT>MinKinEnergy</TT> and <TT>minRemainRange</TT>) were dealt by
-<TT>G4UserSpecialCuts</TT> process. To solve this inconsistency, 
-to simplify the majority of applications which do not utilize the step limitation, 
-and to give more usability to the user, we introduce a new 
-process <TT>G4StepLimiter</TT> and move the step limitation procedure in 
-<TT>G4SteppingManager</TT> to this new process. 
+<TT>G4UserSpecialCuts</TT> process. To solve this inconsistency,
+to simplify the majority of applications which do not utilize the step limitation,
+and to give more usability to the user, we introduce a new
+process <TT>G4StepLimiter</TT> and move the step limitation procedure in
+<TT>G4SteppingManager</TT> to this new process.
 <UL>
 <LI>The new process, <TT>G4StepLimiter</TT>, limits the step size specified by
     <TT>G4UserLimits</TT>, but will not kill a track.</LI>
@@ -295,7 +295,7 @@ process <TT>G4StepLimiter</TT> and move the step limitation procedure in
     a track once the track comes to a limit specified by <TT>G4UserLimits</TT> (as
     it did previously). This provides the user the ability
     to impose one or more kinds of "tracking cuts".</LI>
-<LI>Given no process took place for max step length limitation in the old design, 
+<LI>Given no process took place for max step length limitation in the old design,
     <TT>G4StepPoint::GetProcessDefinedStep()</TT> method used to return <TT>NULL</TT>.
     In the new scheme, if a step is limited by the maximum step
     length limitation, this method now returns a valid pointer of <TT>G4StepLimiter</TT>
@@ -312,22 +312,22 @@ purpose of maximum step limitation.
 <P> </P>
 <B>Killing of a particle</B>
 <P> </P>
-An advanced user who has created a process with a continuous component 
-('AlongStep' action) that can kill or bring a particle to a rest will need to 
+An advanced user who has created a process with a continuous component
+('AlongStep' action) that can kill or bring a particle to a rest will need to
 review their process implementation.
 
 Energy-loss processes no longer change the track status of a charged particle
-as part of their <TT>AlongStepDoIt()</TT> action. 
-For a user-defined process with a "continuous" component, 
-in order to stop (and thus either kill or bring to a rest in an 'alive' state) 
-a particle in its <TT>AlongStepDoIt()</TT> method, 
-it is now necessary to propose zero kinetic energy for the particle. 
+as part of their <TT>AlongStepDoIt()</TT> action.
+For a user-defined process with a "continuous" component,
+in order to stop (and thus either kill or bring to a rest in an 'alive' state)
+a particle in its <TT>AlongStepDoIt()</TT> method,
+it is now necessary to propose zero kinetic energy for the particle.
 Alternatively a process can contribute to the particle arriving at zero energy,
 as a result of the action of two or more processes, e.g. energy loss and
 propagation in an electric field (in the transportation process).
 
-Once a particle has zero (or less) proposed energy, it is brought to a rest 
-and its energy is set exactly to zero. 
+Once a particle has zero (or less) proposed energy, it is brought to a rest
+and its energy is set exactly to zero.
 If the particle can decay, can be annihilated or generally has one or more
 'AtRest' actions, then another step will be performed that calls these;
 else, the particle is killed.
@@ -402,7 +402,7 @@ please refer to the related History files provided in most packages):
     Bremsstrhalung low energy edge of the spectrum.</LI>
 <LI>Revision of G4LowEnergyPhotoelectric to allow for new development of
     precise angular distributions.</LI>
-<LI>Improved parameterised PIXE model based on Paul & Sacher review; it 
+<LI>Improved parameterised PIXE model based on Paul & Sacher review; it
     becomes the default one.</LI>
 <LI>Software improvement in G4PenelopeCompton.</LI>
 <LI>Implemented migration of processes to new <TT>G4VParticleChange</TT>
@@ -421,7 +421,7 @@ please refer to the related History files provided in most packages):
     cuts were not changed for given <TT>G4MaterialCutsCouple</TT>.</LI>
 <LI>Restructured subdirectories: multiple-scattering and other concrete models have
     been moved from utils to standard and a new package (<TT>highenergy</TT>) has been
-    created.</LI>    
+    created.</LI>
 <LI>Migrated processes to new interface for <TT>G4VParticleChange</TT>.</LI>
 <LI><B>Multiple Scattering</B>
    <UL>
@@ -432,51 +432,51 @@ please refer to the related History files provided in most packages):
        problems at high energy/small step.</LI>
    <LI>Fix precision problem for very high energy ions in gases (or with
        small stepsize) has been solved in <TT>G4MscModel</TT>.</LI>
-   </UL></LI>   
+   </UL></LI>
 <LI><B>proton Ionization</B>
    <UL>
    <LI>Extended <TT>G4BraggModel</TT> below <TT>1 keV</TT></LI>
-   </UL></LI>   
+   </UL></LI>
 <LI><B>Ion Ionization</B>
    <UL>
    <LI>Decoupled <TT>G4ionIonisation</TT> process from proton ionisation,
        use alpha stopping power tables for simulation of ion ionisation.</LI>
    <LI>Added <TT>G4ionEffectiveCharge</TT> class needed to ion physics.</LI>
-   </UL></LI>   
+   </UL></LI>
 <LI><B>mu Ionization</B>
    <UL>
    <LI>Fixed a problem observed after deactivation of muon ionisation.</LI>
-   <LI>Provide a possibility to use the same EnergyLoss process class for 
+   <LI>Provide a possibility to use the same EnergyLoss process class for
        several particles (mu+ and mu-)</LI>
    <LI>Changed process names: Mu -> mu.</LI>
-   </UL></LI>   
+   </UL></LI>
 <LI><B>PAIonization</B>
    <UL>
-   <LI>Removed <TT>G4PAIonisation</TT>;  provided two new models of PAI ionisation 
+   <LI>Removed <TT>G4PAIonisation</TT>;  provided two new models of PAI ionisation
        and example <TT>TestEm8</TT> to demonstrate how to use these models. Provided
-       possibility to use PAI per region; any low cut should be established for 
+       possibility to use PAI per region; any low cut should be established for
        the PAI model.</LI>
    <LI>Removed <TT>G4IonisationByLogicalVolume</TT>.</LI>
-   </UL></LI>   
+   </UL></LI>
 <LI><B>All EnergyLoss processes</B>
    <UL>
-   <LI>Removed <TT>ProposeTrackStatus()</TT> from AlongStep for EnergyLoss processes, 
+   <LI>Removed <TT>ProposeTrackStatus()</TT> from AlongStep for EnergyLoss processes,
        this action becomes under responsibility of <TT>G4SteppingManager</TT>.</LI>
-   </UL></LI>   
+   </UL></LI>
 <LI><B>Pair production by muon</B>
    <UL>
    <LI>Fixed bug in calculation of cross section of pair production by muons.</LI>
-   </UL></LI>   
+   </UL></LI>
 <LI><B>eBremsstrahlung</B>
    <UL>
-   <LI>Added a threshold for <TT>G4eBremsstrahlung</TT> process, if emitted gamma is 
-       above the threshold, incoming track is killed and is added to the list of 
+   <LI>Added a threshold for <TT>G4eBremsstrahlung</TT> process, if emitted gamma is
+       above the threshold, incoming track is killed and is added to the list of
        secondary particles.</LI>
-   </UL></LI>   
+   </UL></LI>
 <LI><B>Compton Scattering</B>
    <UL>
    <LI>Improved <TT>totalCrossSection</TT> parameterisation below <TT>15 keV</TT>.</LI>
-   </UL></LI>   
+   </UL></LI>
 </UL>
 
 <A NAME="evt-notes">
@@ -685,7 +685,7 @@ please refer to the related History files provided in most packages):
     </UL></LI>
 <LI>stopping
     <UL>
-    <LI>Changed process classes, so that the <TT>G4TouchableHandle</TT> from the parent 
+    <LI>Changed process classes, so that the <TT>G4TouchableHandle</TT> from the parent
         <TT>G4Track</TT> is now carried forward to the secondary tracks in all cases.</LI>
     </UL></LI>
 <LI>models/binary_cascade
@@ -701,7 +701,7 @@ please refer to the related History files provided in most packages):
     </UL></LI>
 <LI>models/chiral_inv_phase_space/body
     <UL>
-    <LI>Fixed unnecessary debug messages affecting unit-test.</LI> 
+    <LI>Fixed unnecessary debug messages affecting unit-test.</LI>
     <LI>Changed problem related print-out.</LI>
     </UL></LI>
 <LI>models/high_energy
@@ -716,7 +716,7 @@ please refer to the related History files provided in most packages):
     </UL></LI>
 <LI>models/low_energy
     <UL>
-    <LI>Fixed an energy non-conservation problem of few <TT>MeV</TT> size, 
+    <LI>Fixed an energy non-conservation problem of few <TT>MeV</TT> size,
         in relations to phase-space sampling.</LI>
     </UL></LI>
 <LI>models/muon_nuclear

@@ -26,8 +26,8 @@
 /// \file ExP01DetectorMessenger.hh
 /// \brief Definition of the ExP01DetectorMessenger class
 
-#ifndef ExP01DetectorMessenger_h
-#define ExP01DetectorMessenger_h 1
+#ifndef EXP01DETECTORMESSENGER_H
+#define EXP01DETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

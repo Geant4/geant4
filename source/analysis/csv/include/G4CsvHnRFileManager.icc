@@ -28,7 +28,7 @@
 
 #include "G4AnalysisUtilities.hh"
 
-#include "tools/rcsv_histo"
+#include "tools/rcsv_histo.hh"
 
 //_____________________________________________________________________________
 template<typename HT>

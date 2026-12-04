@@ -28,7 +28,7 @@ List of fixes included in this public patch since the public release 9.2.p03:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This is a cumulative patch and can be applied on top of release 9.2,
      9.2.p01, 9.2.p02 or 9.2.p03.

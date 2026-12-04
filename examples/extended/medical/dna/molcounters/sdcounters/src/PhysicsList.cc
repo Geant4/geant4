@@ -42,10 +42,12 @@
 #include "PhysicsList.hh"
 
 #include "G4EmDNAChemistry_option3.hh"
-#include "G4EmDNAPhysics_option2.hh"
+#include "G4EmDNAPhysics_option4.hh"
 #include "G4EmParameters.hh"
 #include "G4SystemOfUnits.hh"
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
 PhysicsList::PhysicsList() : G4VModularPhysicsList()
 {
   auto currentDefaultCut = 0.001 * mm;
@@ -53,29 +55,38 @@ PhysicsList::PhysicsList() : G4VModularPhysicsList()
   SetDefaultCutValue(currentDefaultCut);
   SetVerboseLevel(1);
 
-  fEmDNAPhysicsList = std::make_unique<G4EmDNAPhysics_option2>(verboseLevel);
+  fEmDNAPhysicsList = std::make_unique<G4EmDNAPhysics_option4>(verboseLevel);
   fEmDNAChemistryList = std::make_unique<G4EmDNAChemistry_option3>();
   fEmDNAChemistryList->SetVerboseLevel(verboseLevel);
 }
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
 void PhysicsList::ConstructParticle()
 {
-  if (fEmDNAPhysicsList != nullptr) {
+  if (fEmDNAPhysicsList != nullptr)
+  {
     fEmDNAPhysicsList->ConstructParticle();
   }
-  if (fEmDNAChemistryList != nullptr) {
+  if (fEmDNAChemistryList != nullptr)
+  {
     fEmDNAChemistryList->ConstructParticle();
   }
 }
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
 void PhysicsList::ConstructProcess()
 {
   AddTransportation();
-  if (fEmDNAPhysicsList != nullptr) {
+  if (fEmDNAPhysicsList != nullptr)
+  {
     fEmDNAPhysicsList->ConstructProcess();
   }
-  if (fEmDNAChemistryList != nullptr) {
+  if (fEmDNAChemistryList != nullptr)
+  {
     fEmDNAChemistryList->ConstructProcess();
   }
 }
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

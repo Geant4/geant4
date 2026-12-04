@@ -26,8 +26,8 @@
 /// \file StepMax.hh
 /// \brief Definition of the StepMax class
 
-#ifndef StepMax_h
-#define StepMax_h 1
+#ifndef STEPMAX_H
+#define STEPMAX_H
 
 #include "G4ParticleDefinition.hh"
 #include "G4Step.hh"

@@ -26,113 +26,120 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
+#include "HadrontherapyTIFPAPassiveProtonBeamLineMessenger.hh"
 
 #include "HadrontherapyTIFPAPassiveProtonBeamLine.hh"
-#include "HadrontherapyTIFPAPassiveProtonBeamLineMessenger.hh"
-#include "G4UIdirectory.hh"
+
+#include "G4SystemOfUnits.hh"
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
-#include "G4SystemOfUnits.hh"
+#include "G4UIdirectory.hh"
 
-   TrentoPassiveProtonBeamLineMessenger::TrentoPassiveProtonBeamLineMessenger(TrentoPassiveProtonBeamLine* TrentoLine)
-:TrentoPassiveProton(TrentoLine)
+TrentoPassiveProtonBeamLineMessenger::TrentoPassiveProtonBeamLineMessenger(
+  TrentoPassiveProtonBeamLine* TrentoLine)
+  : TrentoPassiveProton(TrentoLine)
 
 {
-    changeTheBeamLineDir = new G4UIdirectory("/ChangeBeamLine/");
-    changeTheBeamLineDir -> SetGuidance("Command to change the transport beam line");
+  changeTheBeamLineDir = new G4UIdirectory("/ChangeBeamLine/");
+  changeTheBeamLineDir->SetGuidance("Command to change the transport beam line");
 
-    changeTheBeamLineNameCmd = new G4UIcmdWithAString("/ChangeBeamLine/beamLineName",this);
-    changeTheBeamLineNameCmd -> SetGuidance("Insert the name of the beam line you want simulate");
-    changeTheBeamLineNameCmd -> SetParameterName("List",false);
-    changeTheBeamLineNameCmd -> AvailableForStates(G4State_PreInit); 
+  changeTheBeamLineNameCmd = new G4UIcmdWithAString("/ChangeBeamLine/beamLineName", this);
+  changeTheBeamLineNameCmd->SetGuidance("Insert the name of the beam line you want simulate");
+  changeTheBeamLineNameCmd->SetParameterName("List", false);
+  changeTheBeamLineNameCmd->AvailableForStates(G4State_PreInit);
 
-    modulatorDir = new G4UIdirectory("/modulator/");
-    modulatorDir -> SetGuidance("Command to rotate the modulator wheel");
+  modulatorDir = new G4UIdirectory("/modulator/");
+  modulatorDir->SetGuidance("Command to rotate the modulator wheel");
 
-    beamLineDir = new G4UIdirectory("/beamLine/");
-    beamLineDir -> SetGuidance("set specification of range shifter");  
+  beamLineDir = new G4UIdirectory("/beamLine/");
+  beamLineDir->SetGuidance("set specification of range shifter");
 
-    ScatteringFoilXSizeCmd = new G4UIcmdWithADoubleAndUnit("/beamLine/ScatteringFoil/thickness",this);
-    ScatteringFoilXSizeCmd -> SetGuidance("Set half thickness of scattering foil");
-    ScatteringFoilXSizeCmd -> SetParameterName("Size",false);
-    ScatteringFoilXSizeCmd -> SetDefaultUnit("mm");  
-    ScatteringFoilXSizeCmd -> SetUnitCandidates("mm cm m");  
-    ScatteringFoilXSizeCmd -> AvailableForStates(G4State_Idle);
+  ScatteringFoilXSizeCmd =
+    new G4UIcmdWithADoubleAndUnit("/beamLine/ScatteringFoil/thickness", this);
+  ScatteringFoilXSizeCmd->SetGuidance("Set half thickness of scattering foil");
+  ScatteringFoilXSizeCmd->SetParameterName("Size", false);
+  ScatteringFoilXSizeCmd->SetDefaultUnit("mm");
+  ScatteringFoilXSizeCmd->SetUnitCandidates("mm cm m");
+  ScatteringFoilXSizeCmd->AvailableForStates(G4State_Idle);
 
-    scatteringFoilMatCmd = new G4UIcmdWithAString("/beamLine/ScatteringFoil/material",this);
-    scatteringFoilMatCmd -> SetGuidance("Set material of scatterer");
-    scatteringFoilMatCmd -> SetParameterName("choice",false);
-    scatteringFoilMatCmd -> AvailableForStates(G4State_Idle);
-    
-    preCollimatorXSizeCmd = new G4UIcmdWithADoubleAndUnit("/beamLine/preCollimator/XSize",this);
-    preCollimatorXSizeCmd -> SetGuidance("Set half x side of pre collimator");
-    preCollimatorXSizeCmd -> SetParameterName("Size",false);
-    preCollimatorXSizeCmd -> SetDefaultUnit("mm");  
-    preCollimatorXSizeCmd -> SetUnitCandidates("mm cm m");  
-    preCollimatorXSizeCmd -> AvailableForStates(G4State_Idle);
+  scatteringFoilMatCmd = new G4UIcmdWithAString("/beamLine/ScatteringFoil/material", this);
+  scatteringFoilMatCmd->SetGuidance("Set material of scatterer");
+  scatteringFoilMatCmd->SetParameterName("choice", false);
+  scatteringFoilMatCmd->AvailableForStates(G4State_Idle);
 
-    preCollimatorXPositionCmd = new G4UIcmdWithADoubleAndUnit("/beamLine/preCollimator/XPosition",this);
-    preCollimatorXPositionCmd -> SetGuidance("Set the position along x ");
-    preCollimatorXPositionCmd -> SetParameterName("Position",false);
-    preCollimatorXPositionCmd -> SetDefaultUnit("mm");  
-    preCollimatorXPositionCmd -> SetUnitCandidates("mm cm m");  
-    preCollimatorXPositionCmd -> AvailableForStates(G4State_Idle);
+  preCollimatorXSizeCmd = new G4UIcmdWithADoubleAndUnit("/beamLine/preCollimator/XSize", this);
+  preCollimatorXSizeCmd->SetGuidance("Set half x side of pre collimator");
+  preCollimatorXSizeCmd->SetParameterName("Size", false);
+  preCollimatorXSizeCmd->SetDefaultUnit("mm");
+  preCollimatorXSizeCmd->SetUnitCandidates("mm cm m");
+  preCollimatorXSizeCmd->AvailableForStates(G4State_Idle);
 
-    AirTubeYSizeCmd = new G4UIcmdWithADoubleAndUnit("/beamLine/airTube/YSide",this);
-    AirTubeYSizeCmd -> SetGuidance("Set of pre collimator the outer radius of the hole in the collimator ");
-    AirTubeYSizeCmd -> SetParameterName("Radius",false);
-    AirTubeYSizeCmd -> SetDefaultUnit("mm");  
-    AirTubeYSizeCmd -> SetUnitCandidates("mm cm m");  
-    AirTubeYSizeCmd -> AvailableForStates(G4State_Idle);
+  preCollimatorXPositionCmd =
+    new G4UIcmdWithADoubleAndUnit("/beamLine/preCollimator/XPosition", this);
+  preCollimatorXPositionCmd->SetGuidance("Set the position along x ");
+  preCollimatorXPositionCmd->SetParameterName("Position", false);
+  preCollimatorXPositionCmd->SetDefaultUnit("mm");
+  preCollimatorXPositionCmd->SetUnitCandidates("mm cm m");
+  preCollimatorXPositionCmd->AvailableForStates(G4State_Idle);
 
-    
-    AirTubeZSizeCmd = new G4UIcmdWithADoubleAndUnit("/beamLine/FirstCollimator/innerRadius",this);
-    AirTubeZSizeCmd -> SetGuidance("Set the inner radius of the collimator ");
-    AirTubeZSizeCmd -> SetParameterName("Radius",false);
-    AirTubeZSizeCmd -> SetDefaultUnit("mm");  
-    AirTubeZSizeCmd -> SetUnitCandidates("mm cm m");  
-    AirTubeZSizeCmd -> AvailableForStates(G4State_Idle);
+  AirTubeYSizeCmd = new G4UIcmdWithADoubleAndUnit("/beamLine/airTube/YSide", this);
+  AirTubeYSizeCmd->SetGuidance(
+    "Set of pre collimator the outer radius of the hole in the collimator ");
+  AirTubeYSizeCmd->SetParameterName("Radius", false);
+  AirTubeYSizeCmd->SetDefaultUnit("mm");
+  AirTubeYSizeCmd->SetUnitCandidates("mm cm m");
+  AirTubeYSizeCmd->AvailableForStates(G4State_Idle);
 
+  AirTubeZSizeCmd = new G4UIcmdWithADoubleAndUnit("/beamLine/FirstCollimator/innerRadius", this);
+  AirTubeZSizeCmd->SetGuidance("Set the inner radius of the collimator ");
+  AirTubeZSizeCmd->SetParameterName("Radius", false);
+  AirTubeZSizeCmd->SetDefaultUnit("mm");
+  AirTubeZSizeCmd->SetUnitCandidates("mm cm m");
+  AirTubeZSizeCmd->AvailableForStates(G4State_Idle);
 }
 
 TrentoPassiveProtonBeamLineMessenger::~TrentoPassiveProtonBeamLineMessenger()
-{ 
-    delete AirTubeZSizeCmd;
-    delete AirTubeYSizeCmd;
-    delete ScatteringFoilXSizeCmd;
-    delete scatteringFoilMatCmd;
-    delete preCollimatorXSizeCmd;
-    delete beamLineDir; 
-    delete modulatorDir;   
+{
+  delete AirTubeZSizeCmd;
+  delete AirTubeYSizeCmd;
+  delete ScatteringFoilXSizeCmd;
+  delete scatteringFoilMatCmd;
+  delete preCollimatorXSizeCmd;
+  delete beamLineDir;
+  delete modulatorDir;
 }
 
+void TrentoPassiveProtonBeamLineMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
+  if (command == ScatteringFoilXSizeCmd)
+  {
+    TrentoPassiveProton->SetScatteringFoilXSize(
+      ScatteringFoilXSizeCmd->GetNewDoubleValue(newValue));
+  }
 
+  else if (command == scatteringFoilMatCmd)
+  {
+    TrentoPassiveProton->SetScattererMaterial(newValue);
+  }
 
+  else if (command == preCollimatorXSizeCmd)
+  {
+    TrentoPassiveProton->SetPreCollimatorXSize(preCollimatorXSizeCmd->GetNewDoubleValue(newValue));
+  }
 
-void TrentoPassiveProtonBeamLineMessenger::SetNewValue(G4UIcommand* command,G4String newValue)
-{ 
-    if( command == ScatteringFoilXSizeCmd )
-    {TrentoPassiveProton -> SetScatteringFoilXSize
-	(ScatteringFoilXSizeCmd -> GetNewDoubleValue(newValue));}
+  else if (command == preCollimatorXPositionCmd)
+  {
+    TrentoPassiveProton->SetPreCollimatorXPosition(
+      preCollimatorXPositionCmd->GetNewDoubleValue(newValue));
+  }
 
-     else if( command == scatteringFoilMatCmd )
-    { TrentoPassiveProton -> SetScattererMaterial(newValue);}
+  else if (command == AirTubeYSizeCmd)
+  {
+    TrentoPassiveProton->SetAirTubeYSize(AirTubeYSizeCmd->GetNewDoubleValue(newValue));
+  }
 
-    else if( command == preCollimatorXSizeCmd )
-    { TrentoPassiveProton -> SetPreCollimatorXSize
-	(preCollimatorXSizeCmd -> GetNewDoubleValue(newValue));}
-
-    else if( command == preCollimatorXPositionCmd )
-    { TrentoPassiveProton -> SetPreCollimatorXPosition
-	(preCollimatorXPositionCmd -> GetNewDoubleValue(newValue));}
-   
-    else if( command == AirTubeYSizeCmd )
-    { TrentoPassiveProton -> SetAirTubeYSize
-	(AirTubeYSizeCmd -> GetNewDoubleValue(newValue));}
-
-    else if( command == AirTubeZSizeCmd )
-    { TrentoPassiveProton -> SetAirTubeZSize
-	(AirTubeZSizeCmd -> GetNewDoubleValue(newValue));}
-
+  else if (command == AirTubeZSizeCmd)
+  {
+    TrentoPassiveProton->SetAirTubeZSize(AirTubeZSizeCmd->GetNewDoubleValue(newValue));
+  }
 }
-

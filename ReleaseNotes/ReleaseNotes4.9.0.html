@@ -141,7 +141,7 @@ Developers for the details.
 <P> </P>
 <UL>
 <LI>When defining a parallel geometry for importance biasing, the parallel
-    geometry now must inherit from <TT>G4VUserParallelWorld</TT>. This 
+    geometry now must inherit from <TT>G4VUserParallelWorld</TT>. This
     has a <TT>GetWorld()</TT> method which creates a (named) copy of the mass
     geometry world volume and later retrieves it.</LI>
 <LI>The different parallel and mass sampler classes have been combined into
@@ -182,7 +182,7 @@ has been introduced. It replaces a boolean value . The step limitation types
 are:
 <UL>
 <LI><TT>Minimal</TT> - equivalent to the original algorithm, as implemented in Geant4 7.1 and earlier releases.</LI>
-<LI><TT>UseSafety</TT> - the current default, which makes use of the geometrical safety</LI> 
+<LI><TT>UseSafety</TT> - the current default, which makes use of the geometrical safety</LI>
 <LI><TT>UseDistanceToBoundary</TT> - the most advanced, recommended for accuracy in the
     cases where no magnetic field is set.</LI>
 </UL>
@@ -195,14 +195,14 @@ stability than the other options.
 <P> </P>
 <UL>
   <LI>Isotope production counting flag is now set to OFF by default.
-      If desired, user code must switch it on using the method 
+      If desired, user code must switch it on using the method
       <TT>G4HadronicProcess::EnableIsotopeCounting()</TT>.
-      Isotope production models allow users to specify their own 
-      isotope production mechanism and data set, or use G4NDL to get 
+      Isotope production models allow users to specify their own
+      isotope production mechanism and data set, or use G4NDL to get
       the production cross sections.   If no model is specified,
-      the largest final state nuclear fragment becomes the produced 
-      isotope.  If enabled, isotope production will occur for any 
-      hadronic model.  Only users who have specifically assigned an 
+      the largest final state nuclear fragment becomes the produced
+      isotope.  If enabled, isotope production will occur for any
+      hadronic model.  Only users who have specifically assigned an
       isotope production model in their physics lists will be affected
       by tghe above change.</LI>
   <LI>The old variable <TT>NeutronHPCrossSections</TT> defining the path where
@@ -223,7 +223,7 @@ Users are encouraged to evaluate <TT>QGSP_BIC</TT> as a replacement of
 is replaced by <TT>QGSP_BIC_HP</TT>. In place of the remaining lists
 (<TT>LHEP_HP, QGSP_HP</TT>) we suggest to evaluate <TT>QGSP_BERT_HP</TT>
 and <TT>QGSP_BIC_HP</TT>.<BR>
-Also removed physics lists using the <TT>Mars13</TT> leading particle classes, 
+Also removed physics lists using the <TT>Mars13</TT> leading particle classes,
 i.e. lists with a name containing <TT>_LEAD_</TT>.
 <P>
 The components for electro-magnetic physics have been renamed and three
@@ -263,15 +263,15 @@ Please see the last section for the corresponding details.
        This capability is new to Geant4, and is a new implementation of
        <TT>GEANE</TT> capabilities. Users are invited to provide feedback.</LI>
 </UL>
-	   
+
 <B>Standard Electromagnetic physics</B>
 <UL>
   <LI>The structure of UI commands was changed: a new directory
       <TT>/process/msc</TT> contains all commands for multiple scattering.
       New UI commands are added to control the parameters of the Multiple
-      Scattering process: 
-      <UL> 
-        <LI><TT>/process/msc/Skin</TT></LI> 
+      Scattering process:
+      <UL>
+        <LI><TT>/process/msc/Skin</TT></LI>
         <LI><TT>/process/msc/RangeFactor</TT></LI>
         <LI><TT>/process/msc/GeomFactor</TT></LI>
         <LI><TT>/process/msc/StepLimit</TT></LI>
@@ -289,10 +289,10 @@ Please see the last section for the corresponding details.
       force the use of the Photon Evaporation model, instead of the neutron
       capture final state data. The environment variable
       <TT>G4NEUTRONHP_USE_ONLY_PHOTONEVAPORATION</TT> must be
-      set to do this.  For cases in which the final state data does not exist 
+      set to do this.  For cases in which the final state data does not exist
       in the G4NDL data library, this model was already used and thus there is
       no change. </LI>
-  <LI>A user can force high precison neutron code to use only exact isotope 
+  <LI>A user can force high precison neutron code to use only exact isotope
       data files, instead of allowing nearby isotope files to be used. In this
       case if the exact file is not available, the cross section will be set to
       zero and a warning message will be printed. To enable this, set the
@@ -304,8 +304,8 @@ Please see the last section for the corresponding details.
       <TT>G4NEUTRONHP_NEGLECT_DOPPLER</TT> must be set. Then the Doppler
       broadening in the cross section calculation is neglected. However, the
       thermal motion of the nucleus is still taken into account in the Final
-      State Generator. This option provides a significant CPU performance 
-      advantage. It is not suitable, though, for simulation in which low energy (thermal) 
+      State Generator. This option provides a significant CPU performance
+      advantage. It is not suitable, though, for simulation in which low energy (thermal)
       neutrons are important, as related observables are affected.</LI>
 </UL>
 
@@ -321,7 +321,7 @@ Please see the last section for the corresponding details.
   <LI>Results for calorimetry are expected to be unchanged within 0.5%.
       The width of energy deposition in thin layers (vertex detectors) should
       be more close to data - current accuracy is few percent.</LI>
-  <LI>In simple setups a speedup of simulation of EM showers of about 10% 
+  <LI>In simple setups a speedup of simulation of EM showers of about 10%
       is observed for the 'default' EM physics configuration (used in most
       lists, including QGSP) and about 5% for the faster 'optional' physics
       configuration (used in <TT>EMV</TT> lists, such as <TT>QGSP_EMV</TT>).</LI>
@@ -330,16 +330,16 @@ Please see the last section for the corresponding details.
 <B>Hadronic physics</B>
 <UL>
   <LI>The FTF model is now used in some physics lists down to <TT>5 GeV</TT>.</LI>
-  <LI>Bug fixes in LEP models remove an un-physical peak at 180 degrees and 
-      reduce the number of very low energy nucleons produced. The net effect 
-      is to shift the angular distributions forward by about 5-10 degrees and 
+  <LI>Bug fixes in LEP models remove an un-physical peak at 180 degrees and
+      reduce the number of very low energy nucleons produced. The net effect
+      is to shift the angular distributions forward by about 5-10 degrees and
       increase the mean secondary kinetic energy by roughly
-      <TT>20 - 30 MeV</TT>. 
+      <TT>20 - 30 MeV</TT>.
       Effects of this size occur at incident particle energies of
       <TT>2 - 10 GeV</TT>.
       At higher energies the effect is small. Benchmark tests show little
       change in shower shape.</LI>
-</UL>  
+</UL>
 
 <P> </P>
 <A NAME="6."></A>
@@ -375,9 +375,9 @@ that any of these lead to incorrect run-time behaviour.
 
 The following message can be written to standard output at the end of a program:
 <PRE>
-    G4Transportation: Statistics for looping particles 
-       Sum of energy of loopers killed: 
-       Max energy of loopers killed: 
+    G4Transportation: Statistics for looping particles
+       Sum of energy of loopers killed:
+       Max energy of loopers killed:
 </PRE>
 It provides the total energy (in <TT>MeV</TT>) of tracks  killed due to
 excessive number of steps ('looping') during the simulation, and the maximum
@@ -484,7 +484,7 @@ please refer to the corresponding History files provided in most packages):
         <UL>
         <LI>Added <TT>InitialiseMassCharge()</TT> method; removed
             <TT>GetMeanFreePath()</TT> implementation.</LI>
-        <LI>Added <TT>NuclearStopping</TT> flag.</LI> 
+        <LI>Added <TT>NuclearStopping</TT> flag.</LI>
         <LI>Added stopping data only for particle type <TT>GenericIon</TT>.</LI>
         </UL></LI>
     <LI><TT>G4MultipleScattering</TT>, <TT>G4hMultipleScattering</TT>:
@@ -500,9 +500,9 @@ please refer to the corresponding History files provided in most packages):
         <LI>Optimisation of step limitation for <TT>skin&gt;0</TT> (about 5%
             CPU save).</LI>
         <LI>Use <TT>G4SafetyHelper</TT> for computation of safety and distance
-            to the boundary; removed pointer to <TT>G4Navigator</TT>.</LI>	    
+            to the boundary; removed pointer to <TT>G4Navigator</TT>.</LI>
         </UL></LI>
-    <LI><TT>G4UniversalFluctuation</TT>: correction of the algorithm in order to have 
+    <LI><TT>G4UniversalFluctuation</TT>: correction of the algorithm in order to have
         better agreement between sampled width and data - precision is few percents.</LI>
     <LI><TT>G4eBremsstrahlung</TT>: removed definition of gamma threshold from
         constructor, define this parameter at initialisation of the process
@@ -535,10 +535,10 @@ please refer to the corresponding History files provided in most packages):
     <LI><TT>G4VEnergyLossProcess</TT>:
         <UL>
         <LI>Added methods <TT>InitialiseStep()</TT> and
-            <TT>InitialiseMassCharge()</TT> to define mass and charge 
+            <TT>InitialiseMassCharge()</TT> to define mass and charge
             of ions at each step.</LI>
         <LI>Added implementation method
-            <TT>AlongStepGetPhysicalInteractionLength()</TT> in order to 
+            <TT>AlongStepGetPhysicalInteractionLength()</TT> in order to
 	    speedup computations.</LI>
         <LI>Remove pointer to G4Navigator and use G4SafetyHelper.</LI>
         <LI>Added proper initialisation of <TT>preStepKinEnergy</TT>.</LI>
@@ -825,7 +825,7 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
 <LI><B>De-excitation</B>
     <UL>
-    <li>Fixed bug in <TT>G4ExcitationHandler</TT> caused by attempt to 
+    <li>Fixed bug in <TT>G4ExcitationHandler</TT> caused by attempt to
         access deleted pointers and iterators. Now a final state iterator
         list is created and filled only when necessary.</li>
     <li>Fixed bug in low A,Z false condition in <TT>G4DiscreteGammaDeexcitation</TT>.</li>
@@ -868,7 +868,7 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
 <LI><B>LLNL Fission</B>
     <UL>
-    <li>New module for Livermore LLNL neutron-induced and spontaneous fission 
+    <li>New module for Livermore LLNL neutron-induced and spontaneous fission
         model is now available.  Model class G4FissLib must be instantiated
         and assigned to G4HadronFissionProcess.  Pointer to G4NDL is required
         as in high precision neutron models. </li>

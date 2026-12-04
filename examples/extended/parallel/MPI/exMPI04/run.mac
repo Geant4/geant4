@@ -12,5 +12,3 @@
 /run/printProgress 1000
 /run/beamOn 4000
 /mpi/status
-
-

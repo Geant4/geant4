@@ -122,31 +122,31 @@ recompilation) and a recompilation of user applications is required.
 <B>Configuration</B>
 <P> </P>
 <UL>
-<LI>The CMake system for installation replaces the old Configure script. 
-    CMAKE has been extended to cover all features. 
+<LI>The CMake system for installation replaces the old Configure script.
+    CMAKE has been extended to cover all features.
     Complete information on how to use the new CMake system can be found
     in the User Installation Guide (Note: the old Configure script has been
     removed, as planned).</LI>
 <LI>Geant4 now comes with an embedded CLHEP module (based for this release on
     version 2.1.1.0 of CLHEP), which includes the subset of CLHEP library
-    classes required by Geant4. On installation there is a choice between using 
+    classes required by Geant4. On installation there is a choice between using
     this embedded module or installing CLHEP as an external library.
     Through the GNUMake system, the use/installation of the external CLHEP
     is triggered if the environment variable <TT>CLHEP_BASE_DIR</TT> is set;
-    otherwise the embedded CLHEP module is used. 
+    otherwise the embedded CLHEP module is used.
     With the CMake system, the embedded CLHEP is selected by default.</LI>
 <LI>An additional package, <TT>expat</TT>, required by the the new hadronic
     <TT>lend</TT> module is also included in the <TT>externals</TT> directory and is
     built automatically on Windows. On Linux or Mac, the <TT>expat</TT>
-    library available in the system is used instead by default.</LI> 
+    library available in the system is used instead by default.</LI>
 </UL>
 
 <P> </P>
 <B>Standard Electromagnetic physics</B>
 <P> </P>
 <UL>
-<LI>Standard EM physics lists now require the G4EMLOW data files (version 6.23), in order 
-    to access precise cross-sections for Bremsstrahlung.</LI> 
+<LI>Standard EM physics lists now require the G4EMLOW data files (version 6.23), in order
+    to access precise cross-sections for Bremsstrahlung.</LI>
 </UL>
 
 <P> </P>
@@ -171,21 +171,21 @@ recompilation) and a recompilation of user applications is required.
 <LI>A new version of the GDML schema (GDML-3.0.1) is included in this
     release. The GDML reader and writer are now compliant with
     <A HREF="http://cern.ch/gdml/">GDML-3.0.1</A>.</LI>
-<LI></LI> 
+<LI></LI>
 </UL>
 
 <P> </P>
 <B>Physics Lists</B>
 <P> </P>
 <UL>
-<LI>Number of reference physics lists is reduced. Nearly all EM 'variant' physics 
+<LI>Number of reference physics lists is reduced. Nearly all EM 'variant' physics
     lists are no longer available as a class
     in the library (e.g., FTFP_BERT corresponds to a class in the library,
-    FTFP_BERT_EMV does not exist as a class). However, EM options are all easily available from 
+    FTFP_BERT_EMV does not exist as a class). However, EM options are all easily available from
     updated <TT>G4PhysListFactory</TT>, allowing to use any EM option on top of a
-    base hadronic physics configuration (e.g., it is possible to request "FTFP_BERT_EMV" by name).</LI> 
+    base hadronic physics configuration (e.g., it is possible to request "FTFP_BERT_EMV" by name).</LI>
 <LI>The implementation of physics-list constructors (builders) has been revised.
-    Ordering numbers for processes are no longer used. Old method is still allowed but 
+    Ordering numbers for processes are no longer used. Old method is still allowed but
     it is recommended for a custom user's
     physics list to be revised to be compatible with the new mechanism.</LI>
 </UL>
@@ -205,7 +205,7 @@ recompilation) and a recompilation of user applications is required.
     Note: the <TT>enum G4ExceptionSeverity</TT> has been defined since Geant4
           release 5.0 and its values are:
     <TT>FatalException, FatalErrorInArgument, EventMustBeAborted,
-        RunMustBeAborted,</TT> and <TT>JustWarning</TT>. 
+        RunMustBeAborted,</TT> and <TT>JustWarning</TT>.
 </LI>
 </UL>
 
@@ -230,30 +230,30 @@ Please see the corresponding details in
 
 <B>Geometry</B>
 <UL>
-<LI>It is now possible to define volumes with material in 
-    parallel geometry layers. 
-    The volumes created can complement or overlap the standard 'main' geometry for tracking.  
+<LI>It is now possible to define volumes with material in
+    parallel geometry layers.
+    The volumes created can complement or overlap the standard 'main' geometry for tracking.
     This new capability is called a "layered mass geometry".
     Zero, one or more additional layers for the mass geometry can be used.
     This is an enhancement of the existing functionality for parallel
-    specialised geometries, which has been used for scoring, fast simulation, 
-    shower parameterisation and event biasing.   
+    specialised geometries, which has been used for scoring, fast simulation,
+    shower parameterisation and event biasing.
     The registered parallel geometries are scanned now for material.
-    A side effect of this new capability is that all geometries and all regions 
+    A side effect of this new capability is that all geometries and all regions
     in the each world defined are now scanned for their material.</LI>
 </UL>
 
 <B>Materials</B>
 <UL>
-<LI>Applications with many materials can reduce their memory footprint 
+<LI>Applications with many materials can reduce their memory footprint
     by using the new <TT>Base Material</TT> capability.
-    With it, materials with the same composition but different density 
+    With it, materials with the same composition but different density
     will share entries in the tables of all electromagnetic processes.
     Tables with cross-sections, stopping
     powers and ranges are precomputed only for base materials.
     Any number of materials with different names and densities can be built from
     one base material.
-    So, for example,it is now possible to define large number of "water" materials 
+    So, for example,it is now possible to define large number of "water" materials
     with slightly different densities. Only the base "G4_WATER" physics tables
     will be built at initialisation; these will be scaled at run time for all
     derived materials .</LI>
@@ -263,7 +263,7 @@ Please see the corresponding details in
 <UL>
 <LI>A new tune of the Urban multiple-scattering model for electrons is
     provided. Is is named <TT>G4UrbanMscModel95</TT>. This features
-    higher accuracy of electron scattering and stability of energy 
+    higher accuracy of electron scattering and stability of energy
     deposition when the step size is varied. The model is currently set as
     the default for electrons and positrons.</LI>
 <LI>A new model for Bremsstrahlung, <TT>G4SeltzerBergerModel</TT>, is now
@@ -294,18 +294,18 @@ Please see the corresponding details in
   <UL>
     <LI> Bertini
       <UL>
-        <LI>The Bertini cascade is interfaced to the pre-compound and de-excitation 
+        <LI>The Bertini cascade is interfaced to the pre-compound and de-excitation
             module, enabling improved generation of low energy secondaries. This
             option is fully benchmarked, and is targetted for applications sensitive
             to the spectra of low energy nuclear products.
-        <LI>An interface for re-scattering the fragments of the high energy 
-            string models has been created.  This is an early stage development. 
+        <LI>An interface for re-scattering the fragments of the high energy
+            string models has been created.  This is an early stage development.
         <LI>Bug fixes in the three-body final state reactions provided slightly
-            better angular distributions of final state hadrons.</LI>  
+            better angular distributions of final state hadrons.</LI>
         <LI>Memory churn (allocation and de-allocation of memory) was significantly
             reduced throughout the model.</LI>
-        <LI>A new nucleon-coalescence model is available, for improved production 
-            of energetic deuterons and light ions. It is not the default 
+        <LI>A new nucleon-coalescence model is available, for improved production
+            of energetic deuterons and light ions. It is not the default
             in existing configurations, due to the extra CPU cost.</LI>
         <LI>Gamma-nucleon channels were added for future use, but are not activated.</LI>
       </UL></LI>
@@ -318,7 +318,7 @@ Please see the corresponding details in
       <UL>
         <LI>The first version of INCL++, based on the INCL4.6 model, was released.
             It supports proton, neutron and pion projectiles up to <TT>3 GeV</TT>
-            and uses the native <TT>G4ExcitationHandler</TT> for nuclear 
+            and uses the native <TT>G4ExcitationHandler</TT> for nuclear
 	    de-excitation after the cascade.</LI>
         <LI>The INCL light ion model now supports incident ions up to 18-Oxygen.</LI>
       </UL></LI>
@@ -330,19 +330,19 @@ Please see the corresponding details in
     improve behavior for light (<TT>A < 17</TT>) target nuclei.</LI>
 
 <LI>Several elastic scattering cross-sections, models and processes were extended to
-    handle antimatter projectiles.  These include 
+    handle antimatter projectiles.  These include
     <TT>G4WHadronElasticProcess</TT>, <TT>G4AntiNuclElastic</TT>
     and <TT>G4CHIPSElasticXS</TT>.</LI>
 
 <LI>A new module which handles quasi-elastic scattering has been created.  It is
     extracted and now separate from the CHIPS code where it originated.
-    It is used by all physics lists.</LI> 
+    It is used by all physics lists.</LI>
 
 <LI>Low energy neutrons interactions based on data-libraries:
   <UL>
     <LI>The Geant4 Neutron Data Library (G4NDL) is now based on the ENDF VII database
         exclusively.
-        Its new version, G4NDL 4.0, is required for use with the High Precision (HP) 
+        Its new version, G4NDL 4.0, is required for use with the High Precision (HP)
         models with this release.</LI>
     <LI>New translations of alternative neutrons database (ENDF, JENDL, JEFF,
         MENDL, CENDL), are being made available separately from IAEA.
@@ -355,7 +355,7 @@ Please see the corresponding details in
         All information on this database will be maintained and updated by Lawrence
         Livermore National Lab.</LI>
   </UL>
-</LI> 
+</LI>
 
 <LI>Radioactive decay has been extended to handle forbidden beta decays and
     spontaneous fission.  The corresponding data set has been updated to
@@ -371,7 +371,7 @@ Please see the corresponding details in
     the Bertini Cascade.  A new cross-section class, <TT>G4KokoulinMuonNuclearXS</TT>,
     was developed which splits out the cross-section code which was formerly
     hard-coded into the old muon-nuclear process.</LI>
-   
+
 <LI>Energy and momentum checking at the process and model level can now be enabled
     by environment variable. </LI>
 </UL>
@@ -394,10 +394,10 @@ Please see the corresponding details in
 <P> </P>
 <B>Physics Lists</B>
 <UL>
-<LI>The new <TT>G4SeltzerBergerModel</TT> bremsstrahlung model is used by 
+<LI>The new <TT>G4SeltzerBergerModel</TT> bremsstrahlung model is used by
     all standard EM builders below <TT>1 GeV</TT>.</LI>
 <LI>The new <TT>G4UrbanMscModel95</TT> model is used by all EM builders
-    except for <TT>G4EmStandardPhysics_option2</TT> in which the old 
+    except for <TT>G4EmStandardPhysics_option2</TT> in which the old
     <TT>G4UrbanMscModel93</TT> model remains.
     In the <TT>G4EmStandardPhysics_option2</TT> builder, <TT>G4WentzelVIModel</TT>
     is used for multiple scattering of protons, pions and kaons.
@@ -422,8 +422,8 @@ Please see the corresponding details in
 <LI>Improved the accuracy of the Bremsstrahlung simulation and low-energy
     electron transport. Due to the adoption of the new model for Bremsstrahlung,
     the kernel part of the electromagnetic shower appears slightly narrower,
-    no effect on the tails of the electromagnetic shower are observed.</LI> 
-<LI>Retained similar CPU performance to the previous Geant4 versions.</LI> 
+    no effect on the tails of the electromagnetic shower are observed.</LI>
+<LI>Retained similar CPU performance to the previous Geant4 versions.</LI>
 <LI></UL>
 
 <B>Hadronic physics</B>
@@ -431,7 +431,7 @@ Please see the corresponding details in
 <LI>The recommended physics lists for HEP applications (FTFP_BERT, QGSP_FTFP_BERT
     and QGSP_BERT), show results very similar to the previous production release.
     A small decrease in energy deposited in calorimeters is expected for FTF-based physics lists
-    with respect to the previous release for primaries with energy above <TT>20 GeV</TT>. 
+    with respect to the previous release for primaries with energy above <TT>20 GeV</TT>.
     The decrease is of order <TT>~1%</TT>.</LI>
 </UL>
 
@@ -443,7 +443,7 @@ Please see the corresponding details in
 
 <H2>6. Known Run-Time Problems and Limitations</H2>
 For a complete list of outstanding run-time problems and to submit any
-problem you may find while running this version of Geant4, please refer 
+problem you may find while running this version of Geant4, please refer
 to the
 <A TARGET="ext" HREF="http://cern.ch/geant4/problemreport">Geant4 Problem
 Reporting System</A>.
@@ -469,15 +469,15 @@ We do not believe that any of these lead to incorrect run-time behaviour.
 
 The following message may be written to standard output at the end of a program:
 <PRE>
-    G4Transportation: Statistics for looping particles 
-       Sum of energy of loopers killed: 
-       Max energy of loopers killed: 
+    G4Transportation: Statistics for looping particles
+       Sum of energy of loopers killed:
+       Max energy of loopers killed:
 </PRE>
 It provides the total energy (in <TT>MeV</TT>) of tracks  killed due to
 excessive number of steps ('looping') during the simulation, and the maximum
-energy of such a track. Such behaviour can be due to low-momentum particles 
-which loop in magnetic fields (a physical effect, which can consume a lot of 
-CPU time for little  ) 
+energy of such a track. Such behaviour can be due to low-momentum particles
+which loop in magnetic fields (a physical effect, which can consume a lot of
+CPU time for little  )
 or being abandoned due to being stuck at geometrical boundaries.
 <P></P>
 In case either of these reported energies is significant, we recommend
@@ -597,7 +597,7 @@ please refer to the corresponding History files provided in most packages):
       <LI>Marked <TT>GEANT4_ENABLE_TESTING</TT> and <TT>GEANT4_BUILD_EXAMPLES</TT>
           options as advanced.</LI>
       <LI>Updated references to data libraries version for 9.5.</LI>
-      </UL></LI> 
+      </UL></LI>
   <LI>GNUMake:
       <UL>
       <LI>Added default for <TT>CLHEP_BASE_DIR</TT> to built-in package in
@@ -622,7 +622,7 @@ please refer to the corresponding History files provided in most packages):
       <LI>Abilited possibility to force building of internal 'expat' module
           also for Linux and Mac, through use of <TT>G4LIB_BUILD_EXPAT</TT> flag.</LI>
       <LI>Archived <TT>Configure</TT> script.</LI>
-      </UL></LI> 
+      </UL></LI>
 </UL>
 
 <A NAME="ana-notes">
@@ -785,7 +785,7 @@ please refer to the corresponding History files provided in most packages):
             not applied to small steps and to steps equal to electron range.
             <TT>G4UrbanMscModel95</TT> become default in
             <TT>G4eMultipleScattering</TT>.</LI>
-        <LI><TT>G4UrbanMscModel90, G4UrbanMscModel93, G4UrbanMscModel95</TT>: 
+        <LI><TT>G4UrbanMscModel90, G4UrbanMscModel93, G4UrbanMscModel95</TT>:
 	    use simplified
             computation of geom path length if true path length is equal
             to the range; providing minor CPU improvement and more stable
@@ -1095,13 +1095,13 @@ please refer to the corresponding History files provided in most packages):
     <LI>Revised <TT>G4VIntersectionLocator</TT>: added new method
         <TT>GetSurfaceNormal()</TT>, to get normal at last candidate boundary
         crossing. Corrected
-        <TT>AdjustmentOfFoundIntersection()</TT> to use exit-normal in 
+        <TT>AdjustmentOfFoundIntersection()</TT> to use exit-normal in
         global coordinates instead of local.</LI>
     <LI>Modified <TT>G4Navigator::GetLocalExitNormal()</TT> method, to allow
         it to be called before one of the <TT>Locate...()</TT> methods is called
         ( <TT>LocateGlobalPointAndSetup()</TT> or <TT>LocateWithinVolume()</TT>
-        is called. 
-        Returns the normal at the endpoint of the last <TT>ComputeStep()</TT>; 
+        is called.
+        Returns the normal at the endpoint of the last <TT>ComputeStep()</TT>;
         Added new method to provide the exit-normal in global coordinates;
         added new methods <TT>GetMotherToDaughterTransform()</TT> and
         <TT>GetLocalExitNormalAndCheck()</TT>.</LI>
@@ -1161,11 +1161,11 @@ please refer to the corresponding History files provided in most packages):
 <A NAME="glob-notes">
 <H3><I>Global</I></H3></A>
 <UL>
-<LI>Added banner and footer for errors and warnings, to allow automated 
+<LI>Added banner and footer for errors and warnings, to allow automated
     parsing for the start and end of all printout for all calls to G4Exception.
     Redirected warnings to <TT>cout</TT> instead of <TT>cerr</TT> by default.</LI>
 <LI>Removed obsolete G4Exception signature, that took simple string as argument.
-    Added two new G4Exception signatures, which take a <TT>ostringstream</TT> 
+    Added two new G4Exception signatures, which take a <TT>ostringstream</TT>
     for any amount of additional output. </LI>
 <LI><TT>G4Physics2DVector, G4Physics2DVectorCache</TT>: new classes implementing
     a 2-dimensional vector with linear interpolation.</LI>
@@ -1575,7 +1575,7 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
 <LI><B>Low Energy</B>
     <UL>
-    <LI>Added protection against return back only primary particle with 
+    <LI>Added protection against return back only primary particle with
         increased energy in <TT>G4LEDeuteronInelastic, G4LETritonInelastic</TT>
         and <TT>G4LEAlphaInelastic</TT>.</LI>
     </UL></LI>
@@ -1744,7 +1744,7 @@ please refer to the corresponding History files provided in most packages):
 <LI><TT>G4Material</TT>: added new "Base-material" approach allowing to share
     internal tables for dedx, ranges, cross section between similar
     materials; a pointer to the base material (NULL by default) and
-    corresponding methods have been added; added also extra protections 
+    corresponding methods have been added; added also extra protections
     against incorrect mass fraction during material construction.</LI>
 <LI><TT>G4NistMaterial</TT>: added constructor of a material using base material;
     reduced size of internal vectors. Cleanup in methods to build materials
@@ -1878,7 +1878,7 @@ please refer to the corresponding History files provided in most packages):
         <TT>G4PhysicsListHelper</TT>.</LI>
     <LI><TT>G4HadronElasticPhysics</TT>: added light anti-nuclei using
         LHEP model below <TT>100 MeV</TT> and above using
-        <TT>G4AntiNuclElastic</TT> model and 
+        <TT>G4AntiNuclElastic</TT> model and
         <TT>G4ComponentAntiNuclNuclearXS</TT>.</LI>
     <LI><TT>G4HadronElasticPhysicsXS, G4HadronElasticPhysicsHP,
         G4HadronElasticPhysicsLEND</TT>: use <TT>G4HadronElasticPhysics</TT>
@@ -2003,7 +2003,7 @@ please refer to the corresponding History files provided in most packages):
     <A HREF="http://bugzilla-geant4.kek.jp/show_bug.cgi?id=1224">#1224</A>.</LI>
 <LI>Renamed <TT>GetVelocity()</TT> to <TT>CalculateVelocity()</TT>
     in <TT>G4Track</TT>; added accessor and modifier for velocity.</LI>
-<LI>Added <TT>G4VelocityTable</TT>  <TT>CalculateVelocity()</TT> 
+<LI>Added <TT>G4VelocityTable</TT>  <TT>CalculateVelocity()</TT>
     as singleton to avoid unnecessary creation
     of <TT>G4PhysicsVector</TT> objects in the event loop.</LI>
 <LI>Set velocity of track within <TT>UpdateStep()</TT> in
@@ -2275,7 +2275,7 @@ please refer to the corresponding History files provided in most packages):
             Set lowest production cut to <TT>100 eV</TT> in PhysicsList.</LI>
         <LI>Updated <TT>SteppingVerbose</TT>.</LI>
         <LI>Set msc95 as default in <TT>PhysListEmStandard</TT>.</LI>
-        <LI>Removed calls to obsolete methods and cleaned up options in 
+        <LI>Removed calls to obsolete methods and cleaned up options in
             <TT>PhysListEmStandardNR</TT> and <TT>PhysListEmStandardSS</TT>.</LI>
         <LI>Added compiler depended selection of the math library to c2_function.</LI>
         <LI>Allow tallies of different materials and sizes.</LI>

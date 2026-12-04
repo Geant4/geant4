@@ -26,8 +26,8 @@
 /// \file ScreenSD.hh
 /// \brief Definition of the ScreenSD class
 
-#ifndef ScreenSD_h
-#define ScreenSD_h 1
+#ifndef SCREENSD_H
+#define SCREENSD_H
 
 #include "G4VSensitiveDetector.hh"
 

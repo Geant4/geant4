@@ -22,9 +22,9 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-//GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example 
+// GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example
 
-//Contributors
+// Contributors
 
 // Abdella M. Ahmed (1, 2), Andrew Chacon (1, 2), Harley Rutherford (1, 2),
 // Hideaki Tashima (3), Go Akamatsu (3), Akram Mohammadi (3), Eiji Yoshida (3), Taiga Yamaya (3)
@@ -34,13 +34,13 @@
 // (2) University of Wollongong, Australia
 // (3) National Institute of Radiological Sciences, Japan
 
+#ifndef DOIPETANALYSISMESSENGER_H
+#define DOIPETANALYSISMESSENGER_H
 
-#ifndef doiPETAnalysisMessenger_h
-#define doiPETAnalysisMessenger_h 1
-
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
+class doiPETAnalysis;
 class doiPETDetectorConstruction;
 class G4UIdirectory;
 class G4UIcmdWithAString;
@@ -50,28 +50,20 @@ class G4UIcmdWithoutParameter;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWith3VectorAndUnit;
 
-
-
 class doiPETAnalysisMessenger : public G4UImessenger
 {
-public:
+  public:
+    doiPETAnalysisMessenger(doiPETAnalysis*);
+    ~doiPETAnalysisMessenger();
 
-	doiPETAnalysisMessenger(doiPETAnalysis* );
-	~doiPETAnalysisMessenger();
+    void SetNewValue(G4UIcommand*, G4String);
 
-	void SetNewValue(G4UIcommand* ,G4String );
-
-
-private:
-
-	doiPETAnalysis* ptrAnalysis;
-	G4UIdirectory           *Dir;
-	G4UIcmdWithADoubleAndUnit* changeActivityCmd;
-	G4UIcmdWithADoubleAndUnit* changeHalfLifeCmd;
-	//G4UIcmdWithAString* ChooseOutputTypeCmd;
-
+  private:
+    doiPETAnalysis* ptrAnalysis;
+    G4UIdirectory* Dir;
+    G4UIcmdWithADoubleAndUnit* changeActivityCmd;
+    G4UIcmdWithADoubleAndUnit* changeHalfLifeCmd;
+    // G4UIcmdWithAString* ChooseOutputTypeCmd;
 };
 
 #endif
-
-

@@ -35,9 +35,11 @@
 // its daughters depth 1, and so on.
 //
 // For each physical volume the walker calls exactly one of:
-//   VisitPlacement / VisitEachReplica / VisitEachParameterised
+//   VisitPlacement / VisitReplica / VisitParameterised / VisitRegularStructure
 // before descending. For the associated logical volume it calls
-//   EnterLogicalVolume before and LeaveLogicalVolume after the descent.
+//   EnterLogicalVolume before and LeaveLogicalVolume after the descent -
+//   unless DescendInto() returns false, in which case the subtree is pruned
+//   and neither the descent nor LeaveLogicalVolume occurs.
 //
 // Author: John Apostolakis (CERN), May-June 2026
 // --------------------------------------------------------------------
@@ -58,12 +60,13 @@ class G4PVParameterised;
  * traverses the true Geant4 tree of touchable volumes. Concrete subclasses
  * override only the methods they need.
  * For each physical volume the walker calls either:
- *   VisitPlacement / VisitReplica / VisitParameterised
+ *   VisitPlacement / VisitReplica / VisitParameterised / VisitRegularStructure
  * once for each instance of that volume type (replicated volumes get called
  * multiple times, equal to the number of replicas or parameterised volumes)
  * before descending.
- * For its logical volume it calls first EnterLogicalVolume and later
- *   LeaveLogicalVolume (after the descent).
+ * For its logical volume it calls first EnterLogicalVolume, then DescendInto()
+ * to decide whether to recurse, and later LeaveLogicalVolume (after the
+ * descent) if it did.
  * @ingroup geometry_navigation
  */
 
@@ -114,6 +117,19 @@ class G4VTouchableVisitor
                               G4VPhysicalVolume* /*pv*/, G4int /*depth*/)
     {}
 
+    /*
+     * Called once for a parameterised volume whose GetRegularStructureId() is
+     * non-zero (e.g. a phantom/regular structure), in place of the per-copy
+     * VisitParameterised() calls. Such structures are navigated via the flat
+     * ComputeMaterial(copyNo) form (see G4RegularNavigation) rather than the
+     * per-instance recomputation the walker performs elsewhere, so their
+     * instances are deliberately not expanded individually.
+     */
+    virtual void VisitRegularStructure(const G4TouchableHistoryHandle& /*touchable*/,
+                                       G4PVParameterised* /*pv*/, G4int /*nInstances*/,
+                                       G4int /*depth*/)
+    {}
+
     // -- Logical volume bracketing ---------------------------------------
     // EnterLogicalVolume is called at the same depth as its owning PV,
     // immediately before visiting the LV's daughters.
@@ -126,6 +142,18 @@ class G4VTouchableVisitor
     virtual void EnterLogicalVolume(const G4TouchableHistoryHandle& /*touchable*/, G4LogicalVolume*,
                                     G4int /* depth */)
     {}
+
+    /*
+     * Consulted immediately after EnterLogicalVolume, before the walker
+     * recurses into this logical volume's daughters. Returning false prunes
+     * the subtree: no daughter is visited and LeaveLogicalVolume is not
+     * called for this logical volume. Default: always descend.
+     */
+    virtual G4bool DescendInto(const G4TouchableHistoryHandle& /*touchable*/,
+                               G4LogicalVolume* /*lv*/, G4int /*depth*/)
+    {
+      return true;
+    }
 
     /*
      * Called once for each logical volume after all daughters have been visited.

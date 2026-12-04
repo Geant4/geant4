@@ -16,6 +16,6 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Change to new Markdown History format
 
 ## 2013-01-15 Gunter Folger (phys-ctor-V09-06-00)
-- Collect constructors subdirectories tags, and CMakeLists.txt & GNUmakefile 
+- Collect constructors subdirectories tags, and CMakeLists.txt & GNUmakefile
   to allow testing to check out a complete set. Without this tag, CMakeLists.txt
-  will not be checked out, as constructors directory is not part of any tag yet.  
+  will not be checked out, as constructors directory is not part of any tag yet.

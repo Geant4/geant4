@@ -6,6 +6,9 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-09-28 I. Hrivnacova (pdb4dna-V11-04-01)
+- README.md: documented init.mac, runInGUI.mac.
+
 ## 2026-04-20 Sebastien Incerti (pdb4dna-V11-04-00)
 - Reduction of the number of DNA physics constructors in the perspective of Geant4 12
 
@@ -100,5 +103,3 @@ driver
 23.10.2014 M.K                  tag pdb4dna-V10-00-00
 -----------------------------------------------------
 - pdb4dna added
-
-

@@ -33,40 +33,49 @@
 //
 // Author:        Andreia Trindade (andreia@lip.pt)
 //                Pedro Rodrigues  (psilva@lip.pt)
-// 
+//
 // Creation date: 10 May 2004
 //
-// Modifications: 
+// Modifications:
 //
-// Class Description: 
+// Class Description:
 //
 // Abstract base class for PhotoElectricsstrahlung Angular Distribution Generation
 //
-// Class Description: End 
+// Class Description: End
 
 // -------------------------------------------------------------------
 //
-//    
+//
 
 #include "G4RDVPhotoElectricAngularDistribution.hh"
 
-//    
+//
 
-G4RDVPhotoElectricAngularDistribution::G4RDVPhotoElectricAngularDistribution(const G4String& ) // name
-{;}
+G4RDVPhotoElectricAngularDistribution::G4RDVPhotoElectricAngularDistribution(
+  const G4String&)  // name
+{
+  ;
+}
 
-//    
+//
 
-G4RDVPhotoElectricAngularDistribution::~G4RDVPhotoElectricAngularDistribution() 
-{;}
+G4RDVPhotoElectricAngularDistribution::~G4RDVPhotoElectricAngularDistribution()
+{
+  ;
+}
 
-//G4ThreeVector G4RDVPhotoElectricAngularDistribution::GetPhotoElectronDirection(const G4ThreeVector&,
-//                                                                             const G4double,
-//                                                                             const G4ThreeVector&,
-//                                                                             const G4int) const 
+// G4ThreeVector G4RDVPhotoElectricAngularDistribution::GetPhotoElectronDirection(const
+// G4ThreeVector&,
+//                                                                              const G4double,
+//                                                                              const
+//                                                                              G4ThreeVector&,
+//                                                                              const G4int) const
 //{;}
 
 void G4RDVPhotoElectricAngularDistribution::PrintGeneratorInformation() const
-{;}
+{
+  ;
+}
 
-//    
+//

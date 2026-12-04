@@ -28,30 +28,31 @@
 
 // author: Le Tuan Anh
 
-#ifndef InterPulseAction_h
-#define InterPulseAction_h 1
+#ifndef INTERPULSEACTION_H
+#define INTERPULSEACTION_H
 
 #include "PulseAction.hh"
+
 #include "globals.hh"
 
 #include <vector>
 class G4Track;
 
-class InterPulseAction: public PulseAction
+class InterPulseAction : public PulseAction
 {
-public:
-  explicit InterPulseAction(const G4String& pulse, G4bool useHisto=false,
-                  G4double pulsePeriod = 0, G4int npulses = 0);
-  ~InterPulseAction() override = default;
-  void PreUserTrackingAction(const G4Track *) override;
-  void SetPulsePeriod(G4double tp) {fPulsePeriod = tp;}
-  G4double GetPulsePeriod() const{return fPulsePeriod;}
-  G4int GetNumberOfPulse() const{return fNumberOfPulse;}
-private:
+  public:
+    explicit InterPulseAction(const G4String& pulse, G4bool useHisto = false,
+                              G4double pulsePeriod = 0, G4int npulses = 0);
+    ~InterPulseAction() override = default;
+    void PreUserTrackingAction(const G4Track*) override;
+    void SetPulsePeriod(G4double tp) { fPulsePeriod = tp; }
+    G4double GetPulsePeriod() const { return fPulsePeriod; }
+    G4int GetNumberOfPulse() const { return fNumberOfPulse; }
+
+  private:
     G4int WhichPulse() const;
-    G4int fNumberOfPulse = 1;//this must be always = 1 if no pulse
+    G4int fNumberOfPulse = 1;  // this must be always = 1 if no pulse
     G4double fPulsePeriod = 0;
 };
 
 #endif
-

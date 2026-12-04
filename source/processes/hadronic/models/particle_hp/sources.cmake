@@ -86,6 +86,7 @@ geant4_add_module(G4had_par_hp
     G4ParticleHPCaptureDataPT.hh
     G4ParticleHPCaptureFS.hh
     G4ParticleHPCaptureURR.hh
+    G4ParticleHPCache.hh
     G4ParticleHPChannel.hh
     G4ParticleHPChannelList.hh
     G4ParticleHPContAngularPar.hh
@@ -235,6 +236,7 @@ geant4_add_module(G4had_par_hp
     G4ParticleHPArbitaryTab.cc
     G4ParticleHPCaptureDataPT.cc
     G4ParticleHPCaptureURR.cc
+    G4ParticleHPCache.cc
     G4ParticleHPChannel.cc
     G4ParticleHPChannelList.cc
     G4ParticleHPContAngularPar.cc
@@ -356,6 +358,3 @@ geant4_module_link_libraries(G4had_par_hp
 if(GEANT4_BUILD_PHP_AS_HP)
   add_definitions(-DPHP_AS_HP)
 endif()
-
-
-

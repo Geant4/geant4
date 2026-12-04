@@ -77,8 +77,8 @@
 // **                                                                          **
 // ******************************************************************************
 
-#ifndef PYTHIA_Pythia6
-#define PYTHIA_Pythia6
+#ifndef PYTHIA_PYTHIA6
+#define PYTHIA_PYTHIA6
 
 #include <vector>
 

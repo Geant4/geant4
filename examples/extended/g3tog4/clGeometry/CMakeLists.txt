@@ -23,7 +23,7 @@ include(${Geant4_USE_FILE})
 #----------------------------------------------------------------------------
 # Locate sources and headers for this project
 #
-include_directories(${PROJECT_SOURCE_DIR}/include 
+include_directories(${PROJECT_SOURCE_DIR}/include
                     ${Geant4_INCLUDE_DIR})
 file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
 file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
@@ -54,7 +54,7 @@ endforeach()
 #----------------------------------------------------------------------------
 # Copy data
 #
-file(GLOB clGeometry_DATA 
+file(GLOB clGeometry_DATA
      RELATIVE ${PROJECT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/data/*.dat)
 foreach(_data_file ${clGeometry_DATA})
   configure_file(
@@ -68,4 +68,3 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS clGeometry DESTINATION bin)
-

@@ -26,30 +26,23 @@
 /// \file LET.hh
 /// \brief Definition of the RadioBio::LET class
 
-#ifndef RadiobiologyLET_h
-#define RadiobiologyLET_h 1
-#include "G4AnalysisManager.hh"
-#include "G4ParticleDefinition.hh"
+#ifndef RADIOBIOLOGYLET_H
+#define RADIOBIOLOGYLET_H
 #include "globals.hh"
 
+#include "IonLet.hh"
 #include "VRadiobiologicalQuantity.hh"
 
-#include <fstream>
-#include <string>
-#include <valarray>
 #include <vector>
-
-class G4Material;
 
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
-class Hit;
+// Forward declaration of other radiobiology classes
 class LETAccumulable;
 class LETMessenger;
-class IonLet;
 
+/// Computes and stores dose- and track-averaged LET.
 class LET : public VRadiobiologicalQuantity
 {
   public:
@@ -77,25 +70,15 @@ class LET : public VRadiobiologicalQuantity
     array_type fTotalLETT = {};
     array_type fTotalLETD = {};
 
-    std::vector<IonLet> fIonLetStore;
-
-    // std::ofstream ofs;
+    std::vector<IonLet> fIonLetStore{};
 
     // To be used for accumulation
-    void SetNTotalLETT(const array_type NTotalLETT) { fNTotalLETT = NTotalLETT; }
-    void SetNTotalLETD(const array_type NTotalLETD) { fNTotalLETD = NTotalLETD; }
-    void SetDTotalLETT(const array_type DTotalLETT) { fDTotalLETT = DTotalLETT; }
-    void SetDTotalLETD(const array_type DTotalLETD) { fDTotalLETD = DTotalLETD; }
-
-    void AddNTotalLETT(const array_type NTotalLETT) { fNTotalLETT += NTotalLETT; }
-    void AddNTotalLETD(const array_type NTotalLETD) { fNTotalLETD += NTotalLETD; }
-    void AddDTotalLETT(const array_type DTotalLETT) { fDTotalLETT += DTotalLETT; }
-    void AddDTotalLETD(const array_type DTotalLETD) { fDTotalLETD += DTotalLETD; }
-
-    // To use to add an ion to the store (or merge data)
-    void AddIon(const IonLet ion);
+    void AddNTotalLETT(const array_type& value) { fNTotalLETT += value; }
+    void AddNTotalLETD(const array_type& value) { fNTotalLETD += value; }
+    void AddDTotalLETT(const array_type& value) { fDTotalLETT += value; }
+    void AddDTotalLETD(const array_type& value) { fDTotalLETD += value; }
 };
 
 }  // namespace RadioBio
 
-#endif  // LET_h
+#endif  // RADIOBIOLOGYLET_H

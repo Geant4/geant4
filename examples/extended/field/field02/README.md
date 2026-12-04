@@ -12,11 +12,11 @@
  chord finder.
 
  The class that does these is G4FieldBuilder. Its object
- is created in the F02DetectorConstruction constructor and 
+ is created in the F02DetectorConstruction constructor and
  its instantiation adds the /field UI commands that allow user
  to choose the field configuration parameters.
 
- The electric field (G4UniformElectricField) is then created in 
+ The electric field (G4UniformElectricField) is then created in
  F02DetectorConstruction::ConstructSDandField() and passed to
  G4FieldBuilder, that constructs all necessary objects according
  to the user defined (or default) configuration parameters.

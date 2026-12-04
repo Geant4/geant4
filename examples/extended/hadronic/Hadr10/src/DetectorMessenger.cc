@@ -94,19 +94,24 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fFieldCommand) {
+  if (command == fFieldCommand)
+  {
     fDetector->SetMagField(fFieldCommand->GetNewDoubleValue(newValue));
   }
-  if (command == fTargetMaterial) {
+  if (command == fTargetMaterial)
+  {
     fDetector->SetTargetMaterial(newValue);
   }
-  if (command == fTargetInnerRadius) {
+  if (command == fTargetInnerRadius)
+  {
     fDetector->SetTargetInnerRadius(fTargetInnerRadius->GetNewDoubleValue(newValue));
   }
-  if (command == fTargetOuterRadius) {
+  if (command == fTargetOuterRadius)
+  {
     fDetector->SetTargetOuterRadius(fTargetOuterRadius->GetNewDoubleValue(newValue));
   }
-  if (command == fUpdateCommand) {
+  if (command == fUpdateCommand)
+  {
     fDetector->UpdateGeometry();
   }
 }

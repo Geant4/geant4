@@ -35,10 +35,10 @@ be used as a substitute for writing good git commit messages!
 11.08.2021 - S. Guatelli (gammaraytel-V10-07-07)
              Interactive mode fixed.
              removed obsolete macros emlow.mac and emstd.mac and physics_polarized.mac, gammaraytel_polarized.in
-             physics_polarized_new.mac moved for clarity to physics_opt4 as EM Physics List 
+             physics_polarized_new.mac moved for clarity to physics_opt4 as EM Physics List
              option4 was activated.
-             Removed obsolete classes GammaRayTelGeneralPhysics, GammaRayTelParticles, 
-             GammaRayTelEMlowePhysics, GammaRayTelEMstdPhysics, GammaRayTelIonPhysics, 
+             Removed obsolete classes GammaRayTelGeneralPhysics, GammaRayTelParticles,
+             GammaRayTelEMlowePhysics, GammaRayTelEMstdPhysics, GammaRayTelIonPhysics,
              GammaRayTelHadronPhysics.
              README file updated.
              Minor change in the GammaRayTelRunAction::OpenFile() method

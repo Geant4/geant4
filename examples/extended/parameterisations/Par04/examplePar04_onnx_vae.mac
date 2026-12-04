@@ -17,7 +17,7 @@
 /Par04/inference/setModelType VAE
 /Par04/inference/setProfileFlag 0
 /Par04/inference/setOptimizationFlag 0
-## cuda flag 
+## cuda flag
 /Par04/inference/setCudaFlag 0
 /Par04/inference/setInferenceLibrary ONNX
 ## set mesh size for inference == mesh size of a full sim that

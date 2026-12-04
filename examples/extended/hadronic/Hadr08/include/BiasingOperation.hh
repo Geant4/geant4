@@ -26,8 +26,8 @@
 /// \file BiasingOperation.hh
 /// \brief Definition of the BiasingOperation class
 
-#ifndef BiasingOperation_hh
-#define BiasingOperation_hh 1
+#ifndef BIASINGOPERATION_HH
+#define BIASINGOPERATION_HH
 
 #include "G4VBiasingOperation.hh"
 
@@ -41,6 +41,7 @@ class BiasingOperation : public G4VBiasingOperation
     // use FTFP+INCLXX instead of FTFP+BERT for determining the final-state of
     // proton, neutron, pion+, pion- inelastic interactions happening in one
     // particular logical volume, Tracking_region, where the biasing is applied.
+
   public:
     BiasingOperation(G4String name);
     virtual ~BiasingOperation();

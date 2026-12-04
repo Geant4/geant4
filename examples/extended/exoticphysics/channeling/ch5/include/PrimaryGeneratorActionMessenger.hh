@@ -30,8 +30,8 @@
 //
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef PrimaryGeneratorActionMessenger_h
-#define PrimaryGeneratorActionMessenger_h 1
+#ifndef PRIMARYGENERATORACTIONMESSENGER_H
+#define PRIMARYGENERATORACTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -46,37 +46,36 @@ class G4UIcmdWithADouble;
 
 /// messenger for PrimaryGenerator class.
 
-class PrimaryGeneratorActionMessenger: public G4UImessenger
+class PrimaryGeneratorActionMessenger : public G4UImessenger
 {
-public:
+  public:
     PrimaryGeneratorActionMessenger(PrimaryGeneratorAction*);
     ~PrimaryGeneratorActionMessenger() override;
-    
+
     void SetNewValue(G4UIcommand*, G4String) override;
-    
-private:   
+
+  private:
     PrimaryGeneratorAction* fPrimaryGeneratorAction{nullptr};
-    
+
     G4UIcmdWithABool* fUseGPSCmd{nullptr};
-    
-    G4UIcmdWithAString* fPrimaryTypeCmd{nullptr}; 
-    G4UIcmdWithADoubleAndUnit* fPrimaryEnergyCmd{nullptr}; 
-    G4UIcmdWithADouble* fPrimaryRelSigmaEnergyCmd{nullptr}; 
-    G4UIcmdWithADoubleAndUnit* fPrimaryXCmd{nullptr};  
+
+    G4UIcmdWithAString* fPrimaryTypeCmd{nullptr};
+    G4UIcmdWithADoubleAndUnit* fPrimaryEnergyCmd{nullptr};
+    G4UIcmdWithADouble* fPrimaryRelSigmaEnergyCmd{nullptr};
+    G4UIcmdWithADoubleAndUnit* fPrimaryXCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fPrimaryYCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fPrimaryZCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fPrimaryTCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fPrimaryXpCmd{nullptr};
-    G4UIcmdWithADoubleAndUnit* fPrimaryYpCmd{nullptr};  
-    G4UIcmdWithADoubleAndUnit* fPrimarySigmaXCmd{nullptr}; 
-    G4UIcmdWithADoubleAndUnit* fPrimarySigmaYCmd{nullptr}; 
+    G4UIcmdWithADoubleAndUnit* fPrimaryYpCmd{nullptr};
+    G4UIcmdWithADoubleAndUnit* fPrimarySigmaXCmd{nullptr};
+    G4UIcmdWithADoubleAndUnit* fPrimarySigmaYCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fPrimarySigmaZCmd{nullptr};
-    G4UIcmdWithADoubleAndUnit* fPrimarySigmaTCmd{nullptr}; 
-    G4UIcmdWithADoubleAndUnit* fPrimarySigmaXpCmd{nullptr}; 
+    G4UIcmdWithADoubleAndUnit* fPrimarySigmaTCmd{nullptr};
+    G4UIcmdWithADoubleAndUnit* fPrimarySigmaXpCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fPrimarySigmaYpCmd{nullptr};
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

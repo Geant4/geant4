@@ -40,11 +40,13 @@
 #ifndef G4PROCESSTESTANALYSIS_HH
 #define G4PROCESSTESTANALYSIS_HH
 
-#include "globals.hh"
-#include <vector>
-#include "G4ThreeVector.hh"
-#include "XrayFluoDataSet.hh"
 #include "XrayFluoAnalysisMessenger.hh"
+#include "XrayFluoDataSet.hh"
+
+#include "G4ThreeVector.hh"
+#include "globals.hh"
+
+#include <vector>
 
 class G4Step;
 class XrayFluoAnalysisMessenger;
@@ -52,65 +54,60 @@ class XrayFluoAnalysisMessenger;
 //....oooOO0OOoo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 class XrayFluoAnalysisManager
 {
-public:
- 
-  virtual ~XrayFluoAnalysisManager();
-  
-  void book();
-  
-  void finish();
-  
-  //fill histograms with data from XrayFluoSteppingAction
-  void analyseStepping(const G4Step* aStep);
-  
- //fill histograms with data from XrayFluoEventAction
-  void analyseEnergyDep(G4double eDep);
-  
- //fill histograms with data from XrayFluoPrimarygeneratorAction
-  void analysePrimaryGenerator(G4double energy);
-  
-  //method to call to create an instance of this class
-  static XrayFluoAnalysisManager* getInstance();
+  public:
+    virtual ~XrayFluoAnalysisManager();
 
-  // methods to set the flag for the storage of the space of phases into ntuple
-  inline void PhaseSpaceOn(){phaseSpaceFlag = true;}
+    void book();
 
-  inline void PhaseSpaceOff(){phaseSpaceFlag = false;}
+    void finish();
 
-  //method to chenge the name of the output file
-  void SetOutputFileName(G4String);
+    // fill histograms with data from XrayFluoSteppingAction
+    void analyseStepping(const G4Step* aStep);
 
-  const std::pair<G4double,G4String> GetEmittedParticleEnergyAndType();
+    // fill histograms with data from XrayFluoEventAction
+    void analyseEnergyDep(G4double eDep);
 
-  void LoadGunData(G4String, G4bool);
+    // fill histograms with data from XrayFluoPrimarygeneratorAction
+    void analysePrimaryGenerator(G4double energy);
 
-  void SetPhysicFlag(G4bool);
+    // method to call to create an instance of this class
+    static XrayFluoAnalysisManager* getInstance();
 
-private:
-  //private constructor in order to create a singleton
-  XrayFluoAnalysisManager();
+    // methods to set the flag for the storage of the space of phases into ntuple
+    inline void PhaseSpaceOn() { phaseSpaceFlag = true; }
 
-  G4String outputFileName;
+    inline void PhaseSpaceOff() { phaseSpaceFlag = false; }
 
-  G4bool phaseSpaceFlag;
+    // method to chenge the name of the output file
+    void SetOutputFileName(G4String);
 
-  G4bool physicFlag;
+    const std::pair<G4double, G4String> GetEmittedParticleEnergyAndType();
 
-  std::vector<G4double>* gunParticleEnergies;
-  std::vector<G4String>* gunParticleTypes;
+    void LoadGunData(G4String, G4bool);
 
-  //Instance for singleton implementation this is the returned 
-  static XrayFluoAnalysisManager* instance;
-  
-  //pointer to the analysis messenger
-  XrayFluoAnalysisMessenger* analisysMessenger;
+    void SetPhysicFlag(G4bool);
 
-  G4bool dataLoaded;
- 
-  G4int fParticleEnergyAndTypeIndex;
+  private:
+    // private constructor in order to create a singleton
+    XrayFluoAnalysisManager();
 
+    G4String outputFileName;
+
+    G4bool phaseSpaceFlag;
+
+    G4bool physicFlag;
+
+    std::vector<G4double>* gunParticleEnergies;
+    std::vector<G4String>* gunParticleTypes;
+
+    // Instance for singleton implementation this is the returned
+    static XrayFluoAnalysisManager* instance;
+
+    // pointer to the analysis messenger
+    XrayFluoAnalysisMessenger* analisysMessenger;
+
+    G4bool dataLoaded;
+
+    G4int fParticleEnergyAndTypeIndex;
 };
 #endif
-
-
-

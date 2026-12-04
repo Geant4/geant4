@@ -14,7 +14,7 @@
 
  As simple world G4Box with a G4UniformGravityField propagating momentum
  (G4EqGravityField) with G4ClassicalRK4(fEquation,8). The example uses the
- default gravity field on the earth's surface: 
+ default gravity field on the earth's surface:
  ```
  gy = -9.81*m/s/s/c_light.
  ```

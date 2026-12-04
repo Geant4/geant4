@@ -16,7 +16,7 @@ be used as a substitute for writing good git commit messages!
   in this example by changing "G4_Si" with "G4_SILICON_DIOXIDE".
 
 ## 2022-09-07 Vladimir Ivanchenko (exhadr08-V11-00-02)
-- BiasingOperation - used the Bertini cascade instead of pre-compound 
+- BiasingOperation - used the Bertini cascade instead of pre-compound
     model, the last was not applicable for pion interactions. The Bertini
     cascade is applied from 0 to 41 MeV, INCLXX from 40 MeV to 12 GeV
 
@@ -52,4 +52,3 @@ be used as a substitute for writing good git commit messages!
 
 25-10-19 Alberto Ribon (exhadr08-V10-05-00)
 - Created this example.
-

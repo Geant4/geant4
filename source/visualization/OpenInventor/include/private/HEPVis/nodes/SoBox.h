@@ -44,11 +44,11 @@ class SoSFNode;
 //! SoBox - Inventor version of the G4Box Geant Geometry entity
 /*!
  * Node:	     SoBox
- * 
+ *
  * Description:      The Inventor version of the G4Box Geant Geometry entity
- * 
+ *
  * Author:	     Joe Boudreau Nov 11 1996
- * 
+ *
  * class G4Box
  *
  * A Box is a cuboid of given half lengths dx,dy,dz. The Box is
@@ -64,13 +64,13 @@ class SoBox:public SoShape {
 
   // The following is required:
   SO_NODE_HEADER(SoBox);
- 
+
 public:
 
   //
   //! Half-length along X
   //
-  SoSFFloat fDx;   
+  SoSFFloat fDx;
   //
   //! Half-length along Y
   //
@@ -97,9 +97,9 @@ public:
   //
   //! Generate AlternateRep, required.  Generating an alternate representation
   //! must be done upon users request.  It allows an Inventor program to read
-  //! back the file without requiring *this* code to be dynamically linked. 
+  //! back the file without requiring *this* code to be dynamically linked.
   //! If the users expects that *this* code will be dynamically linked, he
-  //! need not invoke this method.  
+  //! need not invoke this method.
   //
   virtual void generateAlternateRep();
 
@@ -132,22 +132,22 @@ protected:
   //
   virtual ~SoBox();
 
-private: 
+private:
 
   //
   //! Generate Children. Used to create the hidden children. Required whenever
-  //! the node has hidden children.  
+  //! the node has hidden children.
   //
-  void generateChildren();  
+  void generateChildren();
 
   //
-  //! Used to modify hidden children when a data field is changed. Required 
-  //! whenever the class has hidden children. 
+  //! Used to modify hidden children when a data field is changed. Required
+  //! whenever the class has hidden children.
   //
   void updateChildren();
 
   //
-  //! ChildList. Required whenever the class has hidden children.  
+  //! ChildList. Required whenever the class has hidden children.
   //
   SoChildList *children;
 

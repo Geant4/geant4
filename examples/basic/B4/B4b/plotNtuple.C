@@ -28,7 +28,7 @@
   c1->cd(2);
   ntuple->Draw("Labs");
 
-  // Draw Egap histogram in the pad 
+  // Draw Egap histogram in the pad
   c1->cd(3);
   //set logarithmic scale for y
   //gPad->SetLogy(1);
@@ -37,6 +37,6 @@
   // Draw Lgap histogram in the pad 4
   c1->cd(4);
   //set logarithmic scale for y
-  //gPad->SetLogy(1); 
+  //gPad->SetLogy(1);
   ntuple->Draw("Lgap");
 }

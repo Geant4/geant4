@@ -50,8 +50,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef tsdetectorconstruction_hh
-#define tsdetectorconstruction_hh 1
+#ifndef TSDETECTORCONSTRUCTION_HH
+#define TSDETECTORCONSTRUCTION_HH
 
 #include "G4ThreeVector.hh"
 #include "G4VUserDetectorConstruction.hh"

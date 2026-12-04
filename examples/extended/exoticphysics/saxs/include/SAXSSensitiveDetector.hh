@@ -26,8 +26,8 @@
 /// \file SAXSSensitiveDetector.hh
 /// \brief Definition of the SAXSSensitiveDetector class
 
-#ifndef SAXSSensitiveDetector_h
-#define SAXSSensitiveDetector_h 1
+#ifndef SAXSSENSITIVEDETECTOR_H
+#define SAXSSENSITIVEDETECTOR_H
 
 #include "SAXSSensitiveDetectorHit.hh"
 #include "SAXSSensitiveDetectorMessenger.hh"

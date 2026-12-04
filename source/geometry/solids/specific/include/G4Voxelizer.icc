@@ -124,7 +124,7 @@ inline G4bool G4Voxelizer::IsEmpty(G4int index) const
   return fEmpty[index];
 }
 
-inline G4int G4Voxelizer::GetMaxVoxels(G4ThreeVector& ratioOfReduction)
+inline G4int G4Voxelizer::GetMaxVoxels(G4ThreeVector& ratioOfReduction) const
 {
   ratioOfReduction = fReductionRatio;
   return fMaxVoxels;
@@ -148,9 +148,44 @@ inline const std::vector<G4int>& G4Voxelizer::GetCandidates(std::vector<G4int>& 
 {
   G4int voxelsIndex = GetVoxelsIndex(curVoxel);
 
-  if (voxelsIndex >= 0 && !fEmpty[voxelsIndex])
+  if (voxelsIndex >= 0 && static_cast<std::size_t>(voxelsIndex) < fCandidateIndices.size())
   {
-    return fCandidates[voxelsIndex];
+    const auto list = fCandidateIndices[voxelsIndex];
+    if (list >= 0) return fCandidates[list];
+  }
+  return fNoCandidates;
+}
+
+inline const std::vector<G4int>& G4Voxelizer::GetCandidates(const G4ThreeVector& point) const
+{
+  // Reject against all axes before doing any binary searches. In particular,
+  // points outside a thin union must not pay for its long-axis lookup.
+
+  for (G4int axis = 0; axis < 3; ++axis)
+  {
+    const auto& boundary = fBoundaries[axis];
+    if (boundary.empty() || point[axis] < boundary.front() || point[axis] >= boundary.back())
+    {
+      return fNoCandidates;
+    }
+  }
+  std::size_t index = 0, stride = 1;
+  for (G4int axis = 0; axis < 3; ++axis)
+  {
+    const auto& boundary = fBoundaries[axis];
+    if (boundary.size() > 2)
+    {
+      index += stride * BinarySearch(boundary, point[axis]);
+    }
+    stride *= boundary.size();
+  }
+  if (index < fCandidateIndices.size())
+  {
+    const auto list = fCandidateIndices[index];
+    if (list >= 0)
+    {
+      return fCandidates[list];
+    }
   }
   return fNoCandidates;
 }

@@ -26,8 +26,8 @@
 /// \file F05Field.hh
 /// \brief Definition of the F05Field class
 
-#ifndef F05Field_h
-#define F05Field_h 1
+#ifndef F05FIELD_H
+#define F05FIELD_H
 
 #include "G4ElectroMagneticField.hh"
 #include "globals.hh"

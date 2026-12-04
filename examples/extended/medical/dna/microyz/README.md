@@ -6,7 +6,7 @@ Email: incerti@cenbg.in2p3.fr
 
 (c) The Geant4-DNA collaboration.
 
-This examples shows how to compute microdosimetry 
+This examples shows how to compute microdosimetry
 distributions y, z in liquid water using exclusively Geant4-DNA
 physics processes and models.
 
@@ -15,7 +15,7 @@ This example is provided by the Geant4-DNA collaboration.
 These processes and models are further described at:
 http://geant4-dna.org
 
-Any report or published results obtained using the Geant4-DNA software shall 
+Any report or published results obtained using the Geant4-DNA software shall
 cite the following Geant4-DNA collaboration publications: \n
 Phys. Med. 31 (2015) 861-874   \n
 Med. Phys. 37 (2010) 4692-4708 \n
@@ -44,7 +44,7 @@ Tracking cut and maximum step size can be selected in microyz.in
 ## Scoring of enery deposition
 
 Energy depositions are scored in spheres randomly
-placed along the incident particle track, 
+placed along the incident particle track,
 using a weighted sampling.
 
 The user can select the radius of the sphere in microyz.in using the command:
@@ -70,5 +70,3 @@ root plot.C
 The distribution of y is shown by default.
 
 The following quantities are calculated: yF and yD.
-
-

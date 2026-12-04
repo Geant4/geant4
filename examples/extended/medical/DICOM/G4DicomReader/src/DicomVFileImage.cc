@@ -99,7 +99,8 @@ void DicomVFileImage::ReadData()
   fOrientationColumns = G4ThreeVector(dImageOrientationPatient[3], dImageOrientationPatient[4],
                                       dImageOrientationPatient[5]);
 
-  if (fOrientationRows != G4ThreeVector(1, 0, 0) || fOrientationColumns != G4ThreeVector(0, 1, 0)) {
+  if (fOrientationRows != G4ThreeVector(1, 0, 0) || fOrientationColumns != G4ThreeVector(0, 1, 0))
+  {
     G4cerr << " OrientationRows " << fOrientationRows << " OrientationColumns "
            << fOrientationColumns << G4endl;
     G4Exception("DicomVFileImage::ReadData", "DFCT0002", JustWarning,
@@ -110,17 +111,21 @@ void DicomVFileImage::ReadData()
   if (DicomFileMgr::verbose >= 4) G4cout << " BIT ALLOCATED " << fBitAllocated << G4endl;
 
   std::vector<double> dRescaleSlope = Read1Data(theDataset, DCM_RescaleSlope, 1);
-  if (dRescaleSlope.size() == 1) {
+  if (dRescaleSlope.size() == 1)
+  {
     fRescaleSlope = dRescaleSlope[0];
   }
-  else {
+  else
+  {
     fRescaleSlope = 1;
   }
   std::vector<double> dRescaleIntercept = Read1Data(theDataset, DCM_RescaleIntercept, 1);
-  if (dRescaleIntercept.size() == 1) {
+  if (dRescaleIntercept.size() == 1)
+  {
     fRescaleIntercept = dRescaleIntercept[0];
   }
-  else {
+  else
+  {
     fRescaleIntercept = 1;
   }
 
@@ -135,7 +140,8 @@ void DicomVFileImage::ReadPixelData()
   //---- CHECK IF DATA IS COMPRESSED
   DcmElement* element = NULL;
   result = theDataset->findAndGetElement(DCM_PixelData, element);
-  if (result.bad() || element == NULL) {
+  if (result.bad() || element == NULL)
+  {
     G4Exception("ReadData", "findAndGetElement(DCM_PixelData, ", FatalException,
                 ("Element PixelData not found: " + G4String(result.text())).c_str());
   }
@@ -161,12 +167,14 @@ void DicomVFileImage::ReadPixelData()
              << std::endl;
     DcmPixelItem* pixitem = NULL;
     // Access first frame (skipping offset table)
-    for (int ii = 1; ii < 2; ii++) {
+    for (int ii = 1; ii < 2; ii++)
+    {
       OFCondition cond = dseq->getItem(pixitem, ii);
       if (!cond.good()) break;
       G4cout << ii << " PIX LENGTH " << pixitem->getLength() << G4endl;
     }
-    if (pixitem == NULL) {
+    if (pixitem == NULL)
+    {
       G4Exception("ReadData", "dseq->getItem()", FatalException,
                   "No DcmPixelItem in DcmPixelSequence");
     }
@@ -174,7 +182,8 @@ void DicomVFileImage::ReadPixelData()
     // Get the length of this pixel item
     // (i.e. fragment, i.e. most of the time, the lenght of the frame)
     Uint32 length = pixitem->getLength();
-    if (length == 0) {
+    if (length == 0)
+    {
       G4Exception("ReadData", "pixitem->getLength()", FatalException, "PixelData empty");
     }
 
@@ -183,39 +192,52 @@ void DicomVFileImage::ReadPixelData()
     // Finally, get the compressed data for this pixel item
     result = pixitem->getUint8Array(pixData);
   }
-  else {  // UNCOMPRESSED DATA
-    if (fBitAllocated == 8) {  // Case 8 bits :
+  else
+  {  // UNCOMPRESSED DATA
+    if (fBitAllocated == 8)
+    {  // Case 8 bits :
       Uint8* pixData = NULL;
-      if (!(element->getUint8Array(pixData)).good()) {
+      if (!(element->getUint8Array(pixData)).good())
+      {
         G4Exception("ReadData", "getUint8Array pixData, ", FatalException,
                     ("PixelData not found: " + G4String(result.text())).c_str());
       }
-      for (int ir = 0; ir < fNoVoxelsY; ir++) {
-        for (int ic = 0; ic < fNoVoxelsX; ic++) {
+      for (int ir = 0; ir < fNoVoxelsY; ir++)
+      {
+        for (int ic = 0; ic < fNoVoxelsX; ic++)
+        {
           fHounsfieldV.push_back(pixData[ic + ir * fNoVoxelsX] * fRescaleSlope + fRescaleIntercept);
         }
       }
     }
-    else if (fBitAllocated == 16) {  // Case 16 bits :
+    else if (fBitAllocated == 16)
+    {  // Case 16 bits :
       Uint16* pixData = NULL;
-      if (!(element->getUint16Array(pixData)).good()) {
+      if (!(element->getUint16Array(pixData)).good())
+      {
         G4Exception("ReadData", "getUint16Array pixData, ", FatalException,
                     ("PixelData not found: " + G4String(result.text())).c_str());
       }
-      for (int ir = 0; ir < fNoVoxelsY; ir++) {
-        for (int ic = 0; ic < fNoVoxelsX; ic++) {
+      for (int ir = 0; ir < fNoVoxelsY; ir++)
+      {
+        for (int ic = 0; ic < fNoVoxelsX; ic++)
+        {
           fHounsfieldV.push_back(pixData[ic + ir * fNoVoxelsX] * fRescaleSlope + fRescaleIntercept);
         }
       }
     }
-    else if (fBitAllocated == 32) {  // Case 32 bits :
+    else if (fBitAllocated == 32)
+    {  // Case 32 bits :
       Uint32* pixData = NULL;
-      if (!(element->getUint32Array(pixData)).good()) {
+      if (!(element->getUint32Array(pixData)).good())
+      {
         G4Exception("ReadData", "getUint32Array pixData, ", FatalException,
                     ("PixelData not found: " + G4String(result.text())).c_str());
       }
-      for (int ir = 0; ir < fNoVoxelsY; ir++) {
-        for (int ic = 0; ic < fNoVoxelsX; ic++) {
+      for (int ir = 0; ir < fNoVoxelsY; ir++)
+      {
+        for (int ic = 0; ic < fNoVoxelsX; ic++)
+        {
           fHounsfieldV.push_back(pixData[ic + ir * fNoVoxelsX] * fRescaleSlope + fRescaleIntercept);
         }
       }
@@ -233,7 +255,8 @@ void DicomVFileImage::operator+=(const DicomVFileImage& rhs)
 DicomVFileImage DicomVFileImage::operator+(const DicomVFileImage& rhs)
 {
   //----- Check that both slices has the same dimensions
-  if (fNoVoxelsX != rhs.GetNoVoxelsX() || fNoVoxelsY != rhs.GetNoVoxelsY()) {
+  if (fNoVoxelsX != rhs.GetNoVoxelsX() || fNoVoxelsY != rhs.GetNoVoxelsY())
+  {
     G4cerr << "DicomVFileImage error adding two slice headers:\
         !!! Different number of voxels: "
            << "  X= " << fNoVoxelsX << " =? " << rhs.GetNoVoxelsX() << "  Y=  " << fNoVoxelsY

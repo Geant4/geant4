@@ -10,7 +10,7 @@
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -93,7 +93,7 @@
                        Imean: 488.000 eV   temperature: 293.15 K  pressure:   1.00 atm
 
    --->  Element: Sn (Sn)   Z = 50.0   N =   119   A = 118.710 g/mole
-         --->  Isotope: Sn112   Z = 50   N = 112   A = 111.91 g/mole   abundance:  0.970 %
+         --->  Isotope: Sn112   Z = 50   N = 112   A = 111.90 g/mole   abundance:  0.970 %
          --->  Isotope: Sn114   Z = 50   N = 114   A = 113.90 g/mole   abundance:  0.660 %
          --->  Isotope: Sn115   Z = 50   N = 115   A = 114.90 g/mole   abundance:  0.340 %
          --->  Isotope: Sn116   Z = 50   N = 116   A = 115.90 g/mole   abundance: 14.540 %
@@ -102,7 +102,7 @@
          --->  Isotope: Sn119   Z = 50   N = 119   A = 118.90 g/mole   abundance:  8.590 %
          --->  Isotope: Sn120   Z = 50   N = 120   A = 119.90 g/mole   abundance: 32.580 %
          --->  Isotope: Sn122   Z = 50   N = 122   A = 121.90 g/mole   abundance:  4.630 %
-         --->  Isotope: Sn124   Z = 50   N = 124   A = 123.91 g/mole   abundance:  5.790 %
+         --->  Isotope: Sn124   Z = 50   N = 124   A = 123.90 g/mole   abundance:  5.790 %
           ElmMassFraction: 100.00 %  ElmAbundance 100.00 % 
 
 
@@ -124,6 +124,7 @@
 #
 /testem/det/setMat Iron
 /testem/det/setSize 1 m
+/run/reinitializeGeometry
 #
 /testem/phys/addPhysics emstandard_opt0
 PhysicsList::AddPhysicsList: <emstandard_opt0>
@@ -160,7 +161,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      1000 PeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -346,6 +346,19 @@ ionIoni:  for GenericIon  XStype:1  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax= 1000 PeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:1  SubType=2
+      dE/dx and range tables from 100 eV  to 1000 PeV in 112 bins
+      Lambda tables from threshold to 1000 PeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 1, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax= 1000 PeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -358,6 +371,45 @@ ionIoni:  for alpha  XStype:1  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax= 1000 PeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:1  SubType=2
+      dE/dx and range tables from 100 eV  to 1000 PeV in 112 bins
+      Lambda tables from threshold to 1000 PeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 1, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax= 1000 PeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:1  SubType=2
+      dE/dx and range tables from 100 eV  to 1000 PeV in 112 bins
+      Lambda tables from threshold to 1000 PeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 1, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax= 1000 PeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:1  SubType=2
+      dE/dx and range tables from 100 eV  to 1000 PeV in 112 bins
+      Lambda tables from threshold to 1000 PeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 1, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax= 1000 PeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -390,6 +442,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:1  SubType=2
+      dE/dx and range tables from 100 eV  to 1000 PeV in 112 bins
+      Lambda tables from threshold to 1000 PeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 1, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax= 1000 PeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:1  SubType=2
+      dE/dx and range tables from 100 eV  to 1000 PeV in 112 bins
+      Lambda tables from threshold to 1000 PeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 1, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax= 1000 PeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -583,6 +661,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:1  SubType=2
+      dE/dx and range tables from 100 eV  to 1000 PeV in 112 bins
+      Lambda tables from threshold to 1000 PeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 1, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax= 1000 PeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:1  SubType=2
+      dE/dx and range tables from 100 eV  to 1000 PeV in 112 bins
+      Lambda tables from threshold to 1000 PeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 1, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax= 1000 PeV
+
 Region <DefaultRegionForTheWorld> --  -- appears in <Iron> world volume
  This region is in the mass world.
  Root logical volume(s) : Iron 
@@ -636,13 +740,13 @@ N=17 V[N]={906770732717044781, 629165745432651234, 1235682547346241386, 68420008
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=0.720000s Real=0.725404s Sys=0.000000s
+  User=0.680000s Real=0.687336s Sys=0.000000s
 
  The run consists of 10000 mu+ of 10 TeV through 1 m   of Iron (density: 7.9 g/cm3 )
 
- Number of process calls --->	CoulombScat : 5817	muIoni : 465476	muPairProd : 63643	muBrems : 651
- Simulation: total CrossSection = 0.53559 /cm	 MeanFreePath = 1.8671 cm 	 massicCrossSection = 0.068054 cm2/g
- Theory:     total CrossSection = 0.52947 /cm	 MeanFreePath = 1.8887 cm 	 massicCrossSection = 0.067277 cm2/g
+ Number of process calls --->	CoulombScat : 5674	muIoni : 465903	muPairProd : 63883	muBrems : 617
+ Simulation: studied-process CrossSection = 0.5304 /cm	 MeanFreePath = 1.88537 cm 	 massicCrossSection = 0.067395 cm2/g
+ Theory:     studied-process CrossSection = 0.52987 /cm	 MeanFreePath = 1.88726 cm 	 massicCrossSection = 0.067328 cm2/g
 #
 /gun/particle pi+
 /run/beamOn 10000
@@ -677,7 +781,7 @@ Index : 0     used in the geometry : Yes
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={882454084924701664, 2270259229220857311, 818577390581940897, 1426604042526396198, 480266226005173583, 188530774845791518, 1049894952900439173, 2108254491617653549, 67514774349258322, 175092158049147372, 393893130671613424, 1529173506857517301, 1747618713700092971, 2151849549381702022, 721140998242719756, 579078769140434288, 1816672379963618080} counter= 17sumtot= 2265974108483199772
+N=17 V[N]={306484196979986183, 1921385672037557378, 588798978564174480, 1513823491462426618, 2126578987743419429, 1667495925612474842, 424990682726535210, 780458086133686782, 111656350006013729, 925769893837206882, 531716647656839995, 435774024318864729, 452827644541675560, 351284556130055713, 856214903513482803, 1751414081498417993, 310969652784124571} counter= 14sumtot= 1222585720264779191
 ---------------------------------------
 --> Event 0 starts.
 --> Event 1000 starts.
@@ -692,12 +796,12 @@ N=17 V[N]={882454084924701664, 2270259229220857311, 818577390581940897, 14266040
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=0.650000s Real=0.653362s Sys=0.000000s
+  User=0.630000s Real=0.623893s Sys=0.000000s
 
  The run consists of 10000 pi+ of 10 TeV through 1 m   of Iron (density: 7.9 g/cm3 )
 
- Number of process calls --->	hIoni : 436874	hPairProd : 59172	CoulombScat : 5569	hBrems : 393
- Simulation: total CrossSection = 0.50201 /cm	 MeanFreePath = 1.992 cm 	 massicCrossSection = 0.063788 cm2/g
+ Number of process calls --->	hIoni : 438115	hPairProd : 59358	CoulombScat : 5671	hBrems : 331
+ Simulation: studied-process CrossSection = 0.49778 /cm	 MeanFreePath = 2.00891 cm 	 massicCrossSection = 0.063251 cm2/g
 #
 /gun/particle proton
 /run/beamOn 10000
@@ -732,7 +836,7 @@ Index : 0     used in the geometry : Yes
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={2103257823577124208, 469380737387581810, 386042433805554138, 1802430644607842505, 804448371540535249, 1779466859180359812, 1937382105945851007, 365603651364239426, 1236294566231758049, 530694216919414896, 1036938576786736727, 1786903812069656131, 966308926261532388, 907406917814257267, 1632242837280314955, 454243073969002515, 212028608884676175} counter= 2sumtot= 2270173099130579601
+N=17 V[N]={314108474743120235, 1481313340971758850, 381157938841662537, 171184687361525891, 305953538835219765, 905169170969883519, 1373447463819853974, 183731164815296638, 1216810486730161313, 2201911991723637053, 1814820801582548131, 968250694625400281, 365547114858709949, 1101899908811473439, 497024198660658255, 509938227825967515, 1377293004530597303} counter= 10sumtot= 1334504154425310942
 ---------------------------------------
 --> Event 0 starts.
 --> Event 1000 starts.
@@ -747,17 +851,17 @@ N=17 V[N]={2103257823577124208, 469380737387581810, 386042433805554138, 18024306
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=0.600000s Real=0.607261s Sys=0.000000s
+  User=0.580000s Real=0.583129s Sys=0.000000s
 
  The run consists of 10000 proton of 10 TeV through 1 m   of Iron (density: 7.9 g/cm3 )
 
- Number of process calls --->	hIoni : 436614	hPairProd : 33957	CoulombScat : 5719	hBrems : 11
- Simulation: total CrossSection = 0.4763 /cm	 MeanFreePath = 2.0995 cm 	 massicCrossSection = 0.060521 cm2/g
+ Number of process calls --->	hIoni : 436615	hPairProd : 34222	CoulombScat : 5444	hBrems : 9
+ Simulation: studied-process CrossSection = 0.47084 /cm	 MeanFreePath = 2.12386 cm 	 massicCrossSection = 0.059827 cm2/g
 #
 G4 kernel has come to Quit state.
 Deleting G4Run (id:2) 
-UserDetectorConstruction deleted 0x236b420
-UserPhysicsList deleted 0x23a9e78
+UserDetectorConstruction deleted 0x7c3d20
+UserPhysicsList deleted 0x8023d8
 UserActionInitialization deleted 0
 UserWorkerInitialization deleted 0
 UserWorkerThreadInitialization deleted 0
@@ -771,7 +875,7 @@ TransportationManager deleted.
 Total navigation history collections cleaned: 6
 G4RNGHelper object is deleted.
 ================== Deleting memory pools ===================
-Pool ID '20G4NavigationLevelRep', size : 0.00673 MB
+Pool ID '20G4NavigationLevelRep', size : 0.00481 MB
 Pool ID '24G4ReferenceCountedHandleIvE', size : 0.000961 MB
 Pool ID '17G4DynamicParticle', size : 0.0154 MB
 Pool ID '7G4Event', size : 0.000961 MB
@@ -781,7 +885,7 @@ Pool ID '7G4Track', size : 0.0308 MB
 Pool ID '18G4TouchableHistory', size : 0.000961 MB
 Pool ID '15G4CountedObjectIvE', size : 0.000961 MB
 Number of memory pools allocated: 9 of which, static: 0
-Dynamic pools deleted: 9 / Total memory freed: 0.059 MB
+Dynamic pools deleted: 9 / Total memory freed: 0.057 MB
 ============================================================
 G4Allocator objects are deleted.
 UImanager deleted.

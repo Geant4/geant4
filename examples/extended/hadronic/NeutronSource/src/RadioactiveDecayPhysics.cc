@@ -85,7 +85,8 @@ void RadioactiveDecayPhysics::ConstructProcess()
   G4VAtomDeexcitation* ad = man->AtomDeexcitation();
 
   // EM physics constructors are not used
-  if (ad == nullptr) {
+  if (ad == nullptr)
+  {
     ad = new G4UAtomicDeexcitation();
     man->SetAtomDeexcitation(ad);
     man->ResetParameters();

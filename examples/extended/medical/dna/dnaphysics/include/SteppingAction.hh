@@ -37,8 +37,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef SteppingAction_h
-#define SteppingAction_h 1
+#ifndef STEPPINGACTION_H
+#define STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"
@@ -58,6 +58,5 @@ class SteppingAction : public G4UserSteppingAction
   private:
     G4int fKill = 0;
     SteppingMessenger* fSteppingMessenger = nullptr;
-
 };
 #endif

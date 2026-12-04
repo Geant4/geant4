@@ -105,7 +105,8 @@ void B1RunAction::EndOfRunAction(const G4Run* run)
   const B1PrimaryGeneratorAction* generatorAction = static_cast<const B1PrimaryGeneratorAction*>(
     G4RunManager::GetRunManager()->GetUserPrimaryGeneratorAction());
   G4String runCondition;
-  if (generatorAction) {
+  if (generatorAction)
+  {
     const G4ParticleGun* particleGun = generatorAction->GetParticleGun();
     runCondition += particleGun->GetParticleDefinition()->GetParticleName();
     runCondition += " of ";
@@ -115,10 +116,12 @@ void B1RunAction::EndOfRunAction(const G4Run* run)
 
   // Print
   //
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     G4cout << "\n--------------------End of Global Run-----------------------";
   }
-  else {
+  else
+  {
     G4cout << "\n--------------------End of Local Run------------------------";
   }
 

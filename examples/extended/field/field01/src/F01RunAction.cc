@@ -62,35 +62,42 @@ void F01RunAction::ChangeLooperParameters(const G4ParticleDefinition* particleDe
 
   G4cout << " ChangeLooperParameters called with particle type " << particleDef->GetParticleName()
          << " transport process: ";
-  if (transport != nullptr) {
+  if (transport != nullptr)
+  {
     G4cout << transport->GetProcessName();
   }
-  else {
+  else
+  {
     G4cout << " UNKNOWN -- it is neither G4Transportation nor G4CoupledTransportation";
   }
   G4cout << G4endl;
 
-  if (transport != nullptr) {
-    if (fWarningEnergy >= 0.0) {
+  if (transport != nullptr)
+  {
+    if (fWarningEnergy >= 0.0)
+    {
       transport->SetThresholdWarningEnergy(fWarningEnergy);
       G4cout << "-- Changed Threshold Warning Energy (for loopers) = "
              << fWarningEnergy / CLHEP::MeV << " MeV " << G4endl;
     }
-    if (fImportantEnergy >= 0.0) {
+    if (fImportantEnergy >= 0.0)
+    {
       transport->SetThresholdImportantEnergy(fImportantEnergy);
 
       G4cout << "-- Changed Threshold Important Energy (for loopers) = "
              << fImportantEnergy / CLHEP::MeV << " MeV " << G4endl;
     }
 
-    if (fNumberOfTrials > 0) {
+    if (fNumberOfTrials > 0)
+    {
       transport->SetThresholdTrials(fNumberOfTrials);
 
       G4cout << "-- Changed number of Trials (for loopers) = " << fNumberOfTrials << G4endl;
     }
   }
 
-  if (transport == nullptr) {
+  if (transport == nullptr)
+  {
     if (fWarningEnergy >= 0.0)
       G4cerr << " Unknown transport process> Cannot change Warning Energy. " << G4endl;
     if (fImportantEnergy >= 0.0)
@@ -110,7 +117,8 @@ void F01RunAction::EndOfRunAction(const G4Run*)
            << " ####################### " << G4endl << G4endl;
 
   auto transport = FindTransportation(G4Electron::Definition());
-  if (transport) {
+  if (transport)
+  {
     transport->PrintStatistics(G4cout);
   }
 }
@@ -125,22 +133,27 @@ G4Transportation* F01RunAction::FindTransportation(const G4ParticleDefinition* p
   G4VProcess* partTransport = partPM->GetProcess("Transportation");
   auto transport = dynamic_cast<G4Transportation*>(partTransport);
 
-  if (!transport) {
+  if (!transport)
+  {
     partTransport = partPM->GetProcess("CoupledTransportation");
     auto coupledTransport = dynamic_cast<G4CoupledTransportation*>(partTransport);
-    if (coupledTransport) {
+    if (coupledTransport)
+    {
       transport = coupledTransport;
     }
-    else {
+    else
+    {
       partTransport = partPM->GetProcess("TransportationWithMsc");
       auto transportWithMsc = dynamic_cast<G4CoupledTransportation*>(partTransport);
-      if (transportWithMsc) {
+      if (transportWithMsc)
+      {
         transport = transportWithMsc;
       }
     }
   }
 
-  if (reportError && !transport) {
+  if (reportError && !transport)
+  {
     G4cerr << "Unable to find Transportation process for particle type "
            << particleDef->GetParticleName() << "  ( PDG code = " << particleDef->GetPDGEncoding()
            << " ) " << G4endl;

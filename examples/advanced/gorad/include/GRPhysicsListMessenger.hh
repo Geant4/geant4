@@ -25,10 +25,19 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
@@ -36,13 +45,10 @@
 //   Header file of a messenger class that handles Gorad physics list
 //   options.
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#ifndef GRPhysicsListMessenger_H
-#define GRPhysicsListMessenger_H 1
+#ifndef GRPHYSICSLISTMESSENGER_H
+#define GRPHYSICSLISTMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -54,12 +60,12 @@ class G4UIcmdWithAString;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithoutParameter;
 
-class GRPhysicsListMessenger: public G4UImessenger
+class GRPhysicsListMessenger : public G4UImessenger
 {
   public:
     GRPhysicsListMessenger(GRPhysicsList*);
     virtual ~GRPhysicsListMessenger();
-    virtual void SetNewValue(G4UIcommand*,G4String);
+    virtual void SetNewValue(G4UIcommand*, G4String);
     virtual G4String GetCurrentValue(G4UIcommand*);
 
   private:
@@ -67,23 +73,21 @@ class GRPhysicsListMessenger: public G4UImessenger
     G4UIdirectory* physDir;
     G4UIcmdWithAString* selectEMCmd;
     G4UIcmdWithAString* selectHadCmd;
-    G4UIcmdWithoutParameter*   addHPCmd;
-    G4UIcmdWithoutParameter*   addRDMCmd;
-    G4UIcmdWithoutParameter*   addRMCCmd;
-    G4UIcmdWithoutParameter*   addOpticalCmd;
+    G4UIcmdWithoutParameter* addHPCmd;
+    G4UIcmdWithoutParameter* addRDMCmd;
+    G4UIcmdWithoutParameter* addRMCCmd;
+    G4UIcmdWithoutParameter* addOpticalCmd;
     G4UIcmdWithAString* addStepLimitCmd;
 
     G4UIdirectory* physLimitDir;
     G4UIcmdWithADoubleAndUnit* setStepLimitCmd;
-    G4UIcommand*        setRegionStepLimitCmd;
+    G4UIcommand* setRegionStepLimitCmd;
 
     G4UIdirectory* physCutDir;
     G4UIcmdWithADoubleAndUnit* setCutCmd;
-    G4UIcommand*        setCutParticleCmd;
-    G4UIcommand*        setCutRegionCmd;
-    G4UIcommand*        setCutRegionParticleCmd;
-
+    G4UIcommand* setCutParticleCmd;
+    G4UIcommand* setCutRegionCmd;
+    G4UIcommand* setCutRegionParticleCmd;
 };
 
 #endif
-

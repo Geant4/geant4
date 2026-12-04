@@ -79,6 +79,8 @@ class G4ElementaryParticleCollider : public G4CascadeColliderBase
 
     void collide(G4InuclParticle* bullet, G4InuclParticle* target, G4CollisionOutput& output);
 
+    void setVerboseLevel(G4int verbose = 0);
+
     void setNucleusState(G4int a, G4int z)
     {  // Nucleus to use for recoil
       nucleusA = a;

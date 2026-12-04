@@ -31,8 +31,8 @@
 // Custom reader for handling "color" tags extensions in GDML.
 // -------------------------------------------------------------------------
 
-#ifndef G03ColorReader_H
-#define G03ColorReader_H 1
+#ifndef G03COLORREADER_H
+#define G03COLORREADER_H
 
 #include "G4GDMLReadStructure.hh"
 

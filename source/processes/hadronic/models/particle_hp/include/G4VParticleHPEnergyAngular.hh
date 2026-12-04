@@ -31,7 +31,7 @@
 #ifndef G4VPARTICLEHPENERGYANGULAR_HH
 #define G4VPARTICLEHPENERGYANGULAR_HH
 
-#include "G4Cache.hh"
+#include "G4ParticleHPCache.hh"
 #include "G4ReactionProduct.hh"
 #include "G4ios.hh"
 #include "globals.hh"
@@ -95,6 +95,6 @@ class G4VParticleHPEnergyAngular
 
     G4double theQValue;
 
-    G4Cache<toBeCached> fCache;
+    G4ParticleHPCache<toBeCached> fCache;
 };
 #endif

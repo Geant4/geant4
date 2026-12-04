@@ -29,29 +29,26 @@
 // Authors (since 2007): S. Guatelli,University of Wollongong, Australia
 // Contributions by F. Ambroglini INFN Perugia, Italy
 
-#ifndef G4HumanPhantomPhysicsList_h
-#define G4HumanPhantomPhysicsList_h 1
+#ifndef G4HUMANPHANTOMPHYSICSLIST_H
+#define G4HUMANPHANTOMPHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"
 
-class G4HumanPhantomPhysicsList: public G4VModularPhysicsList
+class G4HumanPhantomPhysicsList : public G4VModularPhysicsList
 {
-public:
-  G4HumanPhantomPhysicsList();
-  ~G4HumanPhantomPhysicsList();
+  public:
+    G4HumanPhantomPhysicsList();
+    ~G4HumanPhantomPhysicsList();
 
-protected:
-  // Construct particle and physics
-  void ConstructParticle();
-  void ConstructProcess();
-  void SetCuts();
+  protected:
+    // Construct particle and physics
+    void ConstructParticle();
+    void ConstructProcess();
+    void SetCuts();
 
-private:
-  G4VPhysicsConstructor* emPhysicsList;
-  G4VPhysicsConstructor* decPhysicsList;
+  private:
+    G4VPhysicsConstructor* emPhysicsList;
+    G4VPhysicsConstructor* decPhysicsList;
 };
 #endif
-
-
-

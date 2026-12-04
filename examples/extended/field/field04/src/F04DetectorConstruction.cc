@@ -76,7 +76,8 @@ F04DetectorConstruction::~F04DetectorConstruction()
 
 G4VPhysicalVolume* F04DetectorConstruction::Construct()
 {
-  if (fPhysiWorld) {
+  if (fPhysiWorld)
+  {
     G4GeometryManager::GetInstance()->OpenGeometry();
     G4PhysicalVolumeStore::GetInstance()->Clean();
     G4LogicalVolumeStore::GetInstance()->Clean();
@@ -161,7 +162,8 @@ G4VPhysicalVolume* F04DetectorConstruction::ConstructDetector()
 
   // Target
 
-  if (GetTargetThickness() > 0.) {
+  if (GetTargetThickness() > 0.)
+  {
     fSolidTarget =
       new G4Tubs("Target", 0., GetTargetRadius(), GetTargetThickness() / 2., 0., twopi);
 
@@ -186,7 +188,8 @@ G4VPhysicalVolume* F04DetectorConstruction::ConstructDetector()
 
   // Degrader
 
-  if (GetDegraderThickness() > 0.) {
+  if (GetDegraderThickness() > 0.)
+  {
     fSolidDegrader =
       new G4Tubs("Degrader", 0., GetDegraderRadius(), GetDegraderThickness() / 2., 0., twopi);
 
@@ -207,12 +210,15 @@ void F04DetectorConstruction::SetWorldMaterial(const G4String materialChoice)
 {
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial != fWorldMaterial) {
-    if (pttoMaterial) {
+  if (pttoMaterial != fWorldMaterial)
+  {
+    if (pttoMaterial)
+    {
       fWorldMaterial = pttoMaterial;
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
-    else {
+    else
+    {
       G4cout << "\n--> WARNING from SetWorldMaterial : " << materialChoice << " not found"
              << G4endl;
     }
@@ -225,12 +231,15 @@ void F04DetectorConstruction::SetTargetMaterial(const G4String materialChoice)
 {
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial != fTargetMaterial) {
-    if (pttoMaterial) {
+  if (pttoMaterial != fTargetMaterial)
+  {
+    if (pttoMaterial)
+    {
       fTargetMaterial = pttoMaterial;
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
-    else {
+    else
+    {
       G4cout << "\n-->  WARNING from SetTargetMaterial : " << materialChoice << " not found"
              << G4endl;
     }
@@ -244,12 +253,15 @@ void F04DetectorConstruction::SetDegraderMaterial(const G4String materialChoice)
 {
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial != fDegraderMaterial) {
-    if (pttoMaterial) {
+  if (pttoMaterial != fDegraderMaterial)
+  {
+    if (pttoMaterial)
+    {
       fDegraderMaterial = pttoMaterial;
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
-    else {
+    else
+    {
       G4cout << "\n--> WARNING from SetDegraderMaterial : " << materialChoice << " not found"
              << G4endl;
     }
@@ -413,7 +425,8 @@ void F04DetectorConstruction::SetDegraderPos(G4double val)
 
 void F04DetectorConstruction::ConstructSDandField()
 {
-  if (!fFieldSetUp.Get()) {
+  if (!fFieldSetUp.Get())
+  {
     F04GlobalField* field = F04GlobalField::GetObject(this);
     G4AutoDelete::Register(field);  // Kernel will delete the F04GlobalField
     fFieldSetUp.Put(field);
@@ -432,13 +445,15 @@ G4RotationMatrix F04DetectorConstruction::StringToRotationMatrix(G4String rotati
 
   unsigned int place = 0;
 
-  while (place < rotation.size()) {
+  while (place < rotation.size())
+  {
     G4double angle;
     char* p(nullptr);
     G4String current = rotation.substr(place + 1);
     angle = strtod(current.c_str(), &p) * deg;
 
-    if (!p || (*p != ',' && *p != '\0')) {
+    if (!p || (*p != ',' && *p != '\0'))
+    {
       G4cerr << "Invalid rotation specification: " << rotation.c_str() << G4endl;
 
       return rot;
@@ -446,7 +461,8 @@ G4RotationMatrix F04DetectorConstruction::StringToRotationMatrix(G4String rotati
 
     G4RotationMatrix thisRotation;
 
-    switch (rotation.substr(place, 1).c_str()[0]) {
+    switch (rotation.substr(place, 1).c_str()[0])
+    {
       case 'X':
       case 'x':
         thisRotation = G4RotationMatrix(CLHEP::HepRotationX(angle));

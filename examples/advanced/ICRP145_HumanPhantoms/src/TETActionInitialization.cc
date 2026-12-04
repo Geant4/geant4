@@ -24,7 +24,7 @@
 // ********************************************************************
 //
 // TETActionInitialization.cc
-// 
+//
 // Author: Haegin Han
 // Reference: ICRP Publication 145. Ann. ICRP 49(3), 2020.
 // Geant4 Contributors: J. Allison and S. Guatelli
@@ -33,19 +33,18 @@
 #include "TETActionInitialization.hh"
 
 TETActionInitialization::TETActionInitialization(TETModelImport* _tetData, G4String _output)
- : G4VUserActionInitialization(), fTetData(_tetData), fOutput(_output)
+  : G4VUserActionInitialization(), fTetData(_tetData), fOutput(_output)
 {}
 
 void TETActionInitialization::BuildForMaster() const
 {
- SetUserAction(new TETRunAction(fTetData, fOutput));
+  SetUserAction(new TETRunAction(fTetData, fOutput));
 }
 
 void TETActionInitialization::Build() const
 {
- // initialise UserAction classes
- SetUserAction(new TETPrimaryGeneratorAction());
- SetUserAction(new TETRunAction(fTetData, fOutput));
- SetUserAction(new TETSteppingAction());
-}  
-
+  // initialise UserAction classes
+  SetUserAction(new TETPrimaryGeneratorAction());
+  SetUserAction(new TETRunAction(fTetData, fOutput));
+  SetUserAction(new TETSteppingAction());
+}

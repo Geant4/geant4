@@ -38,6 +38,7 @@
 #include "G4LFission.hh"
 #include "G4NeutronBuilder.hh"
 #include "G4NeutronCaptureXS.hh"
+#include "G4NeutronHPCaptureXS.hh"
 #include "G4NeutronPHPBuilder.hh"
 #include "G4NeutronRadCapture.hh"
 #include "G4ParticleHPCaptureData.hh"
@@ -102,6 +103,7 @@ void G4HadronPhysicsFTFP_BERT_HP::Neutron()
     theNeutronRadCapture->SetMinEnergy(minBERT_neutron);
     capture->RegisterMe(theNeutronRadCapture);
   }
+
   G4HadronicProcess* fission = G4PhysListUtil::FindFissionProcess(neutron);
   if (nullptr != fission)
   {

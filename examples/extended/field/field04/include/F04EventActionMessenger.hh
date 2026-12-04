@@ -26,8 +26,8 @@
 /// \file F04EventActionMessenger.hh
 /// \brief Definition of the F04EventActionMessenger class
 
-#ifndef F04EventActionMessenger_h
-#define F04EventActionMessenger_h 1
+#ifndef F04EVENTACTIONMESSENGER_H
+#define F04EVENTACTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

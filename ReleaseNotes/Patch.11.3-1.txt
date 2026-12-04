@@ -115,7 +115,7 @@ List of fixes included in this public patch since the public release 11.3.0:
     ---
     + Correction in G4WorkerRunManager::InitializeGeometry() when invoking
       G4GeometryManager in undertaking parallel voxelisation.
- 
+
   o Examples
     --------
     + advanced/HGCal_testbeam
@@ -157,7 +157,7 @@ List of fixes included in this public patch since the public release 11.3.0:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 11.3 series.
   o  Technical notes distributed for release 11.3 are also applicable and

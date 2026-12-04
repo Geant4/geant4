@@ -26,8 +26,8 @@
 /// \file DicomFileStructure.hh
 /// \brief Definition of the DicomFileStructure class
 
-#ifndef DicomFileStructure__HH
-#define DicomFileStructure__HH
+#ifndef DICOMFILESTRUCTURE__HH
+#define DICOMFILESTRUCTURE__HH
 #include "DicomROI.hh"
 #include "DicomVFile.hh"
 class DcmDataSet;

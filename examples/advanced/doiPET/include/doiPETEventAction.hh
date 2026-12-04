@@ -23,11 +23,12 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-//GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example 
+// GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example
 
-//Authors and contributors
+// Authors and contributors
 
-// Author list to be updated, with names of co-authors and contributors from National Institute of Radiological Sciences (NIRS)
+// Author list to be updated, with names of co-authors and contributors from National Institute of
+// Radiological Sciences (NIRS)
 
 // Abdella M. Ahmed (1, 2), Andrew Chacon (1, 2), Harley Rutherford (1, 2),
 // Hideaki Tashima (3), Go Akamatsu (3), Akram Mohammadi (3), Eiji Yoshida (3), Taiga Yamaya (3)
@@ -37,32 +38,28 @@
 // (2) University of Wollongong, Australia
 // (3) National Institute of Radiological Sciences, Japan
 
-
-
-#ifndef doiPETEventAction_h
-#define doiPETEventAction_h 1
+#ifndef DOIPETEVENTACTION_H
+#define DOIPETEVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
+
 #include <map>
 #include <set>
 
 /// Event action class
 class doiPETEventAction : public G4UserEventAction
 {
-public:
-  doiPETEventAction();
-  virtual ~doiPETEventAction();
+  public:
+    doiPETEventAction();
+    virtual ~doiPETEventAction();
 
-  virtual void  BeginOfEventAction(const G4Event*);
-  virtual void  EndOfEventAction(const G4Event*);
+    virtual void BeginOfEventAction(const G4Event*);
+    virtual void EndOfEventAction(const G4Event*);
 
-private:
-  //G4int eventID;
-  G4int printModulo;
+  private:
+    // G4int eventID;
+    G4int printModulo;
 };
 
 #endif
-
-
-

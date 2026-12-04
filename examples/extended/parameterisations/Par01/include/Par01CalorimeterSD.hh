@@ -26,8 +26,8 @@
 /// \file Par01CalorimeterSD.hh
 /// \brief Definition of the Par01CalorimeterSD class
 
-#ifndef Par01CalorimeterSD_h
-#define Par01CalorimeterSD_h 1
+#ifndef PAR01CALORIMETERSD_H
+#define PAR01CALORIMETERSD_H
 
 #include "Par01CalorimeterHit.hh"
 

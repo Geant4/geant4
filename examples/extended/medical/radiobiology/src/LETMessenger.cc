@@ -23,7 +23,8 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file LETMessenger.cc
+//
+/// \file radiobiology/src/LETMessenger.cc
 /// \brief Implementation of the RadioBio::LETMessenger class
 
 #include "LETMessenger.hh"

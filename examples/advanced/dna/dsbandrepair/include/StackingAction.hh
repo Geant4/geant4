@@ -27,16 +27,15 @@
 /// \file StackingAction.hh
 /// \brief Definition of the StackingAction class
 
-#ifndef CHEMStackingAction_h
-#define CHEMStackingAction_h 1
+#ifndef CHEMSTACKINGACTION_H
+#define CHEMSTACKINGACTION_H
 
-#include "globals.hh"
 #include "G4UserStackingAction.hh"
+#include "globals.hh"
 
 class StackingAction : public G4UserStackingAction
-{    
- 
-public:
+{
+  public:
     StackingAction() = default;
     ~StackingAction() override = default;
     void NewStage() override;

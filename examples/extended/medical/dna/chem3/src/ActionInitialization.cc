@@ -93,7 +93,8 @@ void ActionInitialization::Build() const
   SetUserAction(new StackingAction());
 
   // chemistry part
-  if (G4DNAChemistryManager::IsActivated()) {
+  if (G4DNAChemistryManager::IsActivated())
+  {
     G4Scheduler::Instance()->SetUserAction(new TimeStepAction());
 
     // Uncomment and set to stop chemistry stage after:

@@ -23,11 +23,12 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-//GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example 
+// GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example
 
-//Authors and contributors
+// Authors and contributors
 
-// Author list to be updated, with names of co-authors and contributors from National Institute of Radiological Sciences (NIRS)
+// Author list to be updated, with names of co-authors and contributors from National Institute of
+// Radiological Sciences (NIRS)
 
 // Abdella M. Ahmed (1, 2), Andrew Chacon (1, 2), Harley Rutherford (1, 2),
 // Hideaki Tashima (3), Go Akamatsu (3), Akram Mohammadi (3), Eiji Yoshida (3), Taiga Yamaya (3)
@@ -37,36 +38,30 @@
 // (2) University of Wollongong, Australia
 // (3) National Institute of Radiological Sciences, Japan
 
+#ifndef DOIPETPHYSICSLIST_H
+#define DOIPETPHYSICSLIST_H
 
-
-#ifndef doiPETPhysicsList_h
-#define doiPETPhysicsList_h 1
-
-#include "G4VUserPhysicsList.hh"
-#include "G4VModularPhysicsList.hh"
 #include "G4EmConfigurator.hh"
+#include "G4VModularPhysicsList.hh"
+#include "G4VUserPhysicsList.hh"
 #include "globals.hh"
 
-class doiPETPhysicsList: public G4VModularPhysicsList
+class doiPETPhysicsList : public G4VModularPhysicsList
 {
-public:
-	doiPETPhysicsList();
-	~doiPETPhysicsList();
-	void ConstructParticle(); 
-	void ConstructProcess();
-	void SelectModel(G4String val);
+  public:
+    doiPETPhysicsList();
+    ~doiPETPhysicsList();
+    void ConstructParticle();
+    void ConstructProcess();
+    void SelectModel(G4String val);
 
-protected:
-	void SetCuts();
+  protected:
+    void SetCuts();
 
-
-private:
-	G4VPhysicsConstructor* emPhysicsList;
-	G4VPhysicsConstructor* decayPhysicsList;
-	G4VPhysicsConstructor* raddecayList;
+  private:
+    G4VPhysicsConstructor* emPhysicsList;
+    G4VPhysicsConstructor* decayPhysicsList;
+    G4VPhysicsConstructor* raddecayList;
 };
 
 #endif
-
-
-

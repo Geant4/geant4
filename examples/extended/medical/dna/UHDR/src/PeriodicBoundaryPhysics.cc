@@ -58,7 +58,8 @@ void PeriodicBoundaryPhysics::ConstructProcess()
   auto* pbc =
     new PeriodicBoundaryProcess("Cyclic", fNotDefined, fPeriodicX, fPeriodicY, fPeriodicZ);
 
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     pbc->SetVerboseLevel(verboseLevel);
   }
 
@@ -68,14 +69,16 @@ void PeriodicBoundaryPhysics::ConstructProcess()
 
   G4ProcessManager* processManager = nullptr;
 
-  while ((*aParticleIterator)()) {
+  while ((*aParticleIterator)())
+  {
     G4ParticleDefinition* particle = aParticleIterator->value();
 
     G4String particleName = particle->GetParticleName();
 
     processManager = particle->GetProcessManager();
 
-    if (!processManager) {
+    if (!processManager)
+    {
       ThrowException(particleName);
       return;
     }
@@ -99,7 +102,8 @@ void PeriodicBoundaryPhysics::AddDiscreteProcess(PeriodicBoundaryProcess* period
                                                  G4ParticleDefinition& particle,
                                                  G4ProcessManager* processManager)
 {
-  if (periodicBoundaryProcess->IsApplicable(particle)) {
+  if (periodicBoundaryProcess->IsApplicable(particle))
+  {
     processManager->AddDiscreteProcess(periodicBoundaryProcess);
   }
 }

@@ -71,22 +71,26 @@ void PhysicsList::ConstructProcess()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "gamma") {
-      ph->RegisterProcess(new G4RayleighScattering, particle);    
+    if (particleName == "gamma")
+    {
+      ph->RegisterProcess(new G4RayleighScattering, particle);
       ph->RegisterProcess(new G4PhotoElectricEffect, particle);
       ph->RegisterProcess(new G4ComptonScattering, particle);
       ph->RegisterProcess(new G4GammaConversion, particle);
     }
-    else if (particleName == "e-") {
+    else if (particleName == "e-")
+    {
       ph->RegisterProcess(new G4eMultipleScattering, particle);
       ph->RegisterProcess(new G4eIonisation, particle);
       ph->RegisterProcess(new G4eBremsstrahlung, particle);
     }
-    else if (particleName == "e+") {
+    else if (particleName == "e+")
+    {
       ph->RegisterProcess(new G4eMultipleScattering, particle);
       ph->RegisterProcess(new G4eIonisation, particle);
       ph->RegisterProcess(new G4eBremsstrahlung, particle);

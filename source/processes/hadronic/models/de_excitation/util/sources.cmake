@@ -40,4 +40,3 @@ geant4_module_link_libraries(G4hadronic_deex_util
     G4globman
   PRIVATE
     G4hadronic_util)
-

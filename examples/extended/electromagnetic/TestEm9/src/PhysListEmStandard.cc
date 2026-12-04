@@ -95,7 +95,8 @@ void PhysListEmStandard::ConstructParticle()
 
 void PhysListEmStandard::ConstructProcess()
 {
-  if (verboseLevel > 1) {
+  if (verboseLevel > 1)
+  {
     G4cout << "### " << GetPhysicsName() << " Construct Processes " << G4endl;
   }
   G4EmBuilder::PrepareEMPhysics();

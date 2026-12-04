@@ -36,9 +36,8 @@
 
 class RunAction : public G4UserRunAction
 {
-public:
-  void EndOfRunAction(const G4Run*);
-
+  public:
+    void EndOfRunAction(const G4Run*);
 };
 
 #endif

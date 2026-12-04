@@ -92,4 +92,5 @@ inline G4int G4GenericTrap::GetVisSubdivisions() const
 inline void G4GenericTrap::SetVisSubdivisions(G4int subdiv)
 {
   fVisSubdivisions = subdiv;
+  fRebuildPolyhedron = true;
 }

@@ -26,8 +26,8 @@
 /// \file MyKleinNishinaMessenger.hh
 /// \brief Definition of the MyKleinNishinaMessenger class
 
-#ifndef MyKleinNishinaMessenger_h
-#define MyKleinNishinaMessenger_h 1
+#ifndef MYKLEINNISHINAMESSENGER_H
+#define MYKLEINNISHINAMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

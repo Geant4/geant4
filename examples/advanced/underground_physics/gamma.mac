@@ -45,10 +45,9 @@
 /dmx/gun/halfz 10.0 nm
 /dmx/gun/centre 0 0  -302.65 mm
 /dmx/gun/confine americium_phys
-# 
+#
 /dmx/hitsfile gamma.out
 /dmx/pmtfile gamma_pmt.out
 /dmx/histogramfile gamma
 #
 /run/beamOn 1
-

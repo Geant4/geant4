@@ -8,7 +8,7 @@
 # % mkdir pythia6_build
 # % mkdir pythia6
 # % cp CMakeLists.txt.pythia6 pythia6_source/CMakeLists.txt
-# % cp pythia6-version.f pythia6_source 
+# % cp pythia6-version.f pythia6_source
 # % cd pythia6_build
 # % cmake -DCMAKE_INSTALL_PREFIX=../pythia6 ../pythia6_source
 # % make

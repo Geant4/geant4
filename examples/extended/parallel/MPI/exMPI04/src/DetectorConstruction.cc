@@ -58,7 +58,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   G4VisAttributes* va;
 
   // world volume
-  const G4double DXYZ_WORLD = 200. * cm;
+  const G4double DXYZ_WORLD = 300. * cm;  // must contain beam source at z = -125 cm
   G4Box* sld_world = new G4Box("world", DXYZ_WORLD / 2., DXYZ_WORLD / 2., DXYZ_WORLD / 2.);
 
   G4Material* vacuum = nistManager->FindOrBuildMaterial("G4_Galactic");
@@ -94,7 +94,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   va->SetVisibility(false);
   lv_vxp->SetVisAttributes(va);
 
-  for (G4int iz = 0; iz < 500; iz++) {
+  for (G4int iz = 0; iz < 500; iz++)
+  {
     G4double z0 = -DZ_PHANTOM / 2. + (iz + 0.5) * DZ_VXP;
     new G4PVP(0, G4ThreeVector(0., 0., z0), lv_vxp, "vxplane", lv_phantom, false, 1000 + iz);
   }

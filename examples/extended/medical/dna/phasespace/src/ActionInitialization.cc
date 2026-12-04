@@ -39,14 +39,15 @@
 //
 
 #include "ActionInitialization.hh"
+
 #include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
 #include "SteppingAction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-ActionInitialization::ActionInitialization(DetectorConstruction* det) : 
-G4VUserActionInitialization(), fpDetectorConstruction(det) 
+ActionInitialization::ActionInitialization(DetectorConstruction* det)
+  : G4VUserActionInitialization(), fpDetectorConstruction(det)
 {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -38,66 +38,48 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 XrayFluoAnalysisMessenger::XrayFluoAnalysisMessenger(XrayFluoAnalysisManager* analysisManager)
-  :xrayFluoAnalysis(analysisManager)
-  
-{ 
+  : xrayFluoAnalysis(analysisManager)
+
+{
   XrayFluoAnalysisDir = new G4UIdirectory("/analysis/");
   XrayFluoAnalysisDir->SetGuidance("analysis control.");
-  
-  outputFileCommand = new G4UIcmdWithAString("/analysis/outputFile",this);
+
+  outputFileCommand = new G4UIcmdWithAString("/analysis/outputFile", this);
   outputFileCommand->SetGuidance("specify the name of the output file");
-  outputFileCommand->SetParameterName("choice",true);
+  outputFileCommand->SetParameterName("choice", true);
   outputFileCommand->SetDefaultValue("xrayfluo.root");
   outputFileCommand->AvailableForStates(G4State_Idle);
-    
 
-  physicFlagCmd = new G4UIcmdWithABool("/analysis/setPhysicProduction",this);
-  physicFlagCmd->SetGuidance("Select if data stored in the Phase-Space must contain physical data or particles exiting the sample");
+  physicFlagCmd = new G4UIcmdWithABool("/analysis/setPhysicProduction", this);
+  physicFlagCmd->SetGuidance(
+    "Select if data stored in the Phase-Space must contain physical data or particles exiting the "
+    "sample");
   physicFlagCmd->SetGuidance("To be used before and togheter with /gun/loadGunData");
-  physicFlagCmd->SetParameterName("Physyc Flag",true);
+  physicFlagCmd->SetParameterName("Physyc Flag", true);
   physicFlagCmd->SetDefaultValue(false);
   physicFlagCmd->AvailableForStates(G4State_Idle);
-
 }
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 XrayFluoAnalysisMessenger::~XrayFluoAnalysisMessenger()
 {
-  
-  delete XrayFluoAnalysisDir; 
- 
+  delete XrayFluoAnalysisDir;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void XrayFluoAnalysisMessenger::SetNewValue(G4UIcommand* command,G4String newValue)
-{ 
+void XrayFluoAnalysisMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
+  if (command == outputFileCommand)
+  {
+    xrayFluoAnalysis->SetOutputFileName(newValue);
+  }
 
-  if(command == outputFileCommand)
-    {      
-      xrayFluoAnalysis->SetOutputFileName(newValue);
-    }
-  
-  if( command == physicFlagCmd )
-    { 
-      G4bool newPhysFlag = physicFlagCmd->GetNewBoolValue(newValue);
-      xrayFluoAnalysis->SetPhysicFlag(newPhysFlag);
-    }
+  if (command == physicFlagCmd)
+  {
+    G4bool newPhysFlag = physicFlagCmd->GetNewBoolValue(newValue);
+    xrayFluoAnalysis->SetPhysicFlag(newPhysFlag);
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

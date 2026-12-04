@@ -33,7 +33,7 @@
 #include "G4RootMpiNtupleManager.hh"
 #include "G4RootMpiPNtupleManager.hh"
 
-#include <tools/impi>
+#include <tools/impi.hh>
 
 using namespace G4Analysis;
 
@@ -89,13 +89,15 @@ void G4RootMpiAnalysisManager::SetMpiNtupleMerging(tools::impi* impi, G4int mpiR
 //_____________________________________________________________________________
 G4bool G4RootMpiAnalysisManager::OpenFileImpl(const G4String& fileName)
 {
-  if (fNtupleFileManager->GetMergeMode() == G4NtupleMergeMode::kNone) {
+  if (fNtupleFileManager->GetMergeMode() == G4NtupleMergeMode::kNone)
+  {
     return G4ToolsAnalysisManager::OpenFileImpl(fileName);
   }
 
   // Create ntuple manager(s)
   // and set it to base class which takes then their ownership
-  if (!fVNtupleManager) {
+  if (!fVNtupleManager)
+  {
     SetNtupleManager(fNtupleFileManager->CreateNtupleManager());
   }
 
@@ -121,7 +123,8 @@ G4bool G4RootMpiAnalysisManager::WriteImpl()
 
   // Write file also on Slave
   // (skipped in base class)
-  if (fNtupleFileManager->GetMergeMode() == G4NtupleMergeMode::kSlave) {
+  if (fNtupleFileManager->GetMergeMode() == G4NtupleMergeMode::kSlave)
+  {
     // write all open files
     result &= fFileManager->WriteFiles();
   }
@@ -140,7 +143,8 @@ G4bool G4RootMpiAnalysisManager::CloseFileImpl(G4bool reset)
   Message(kVL4, "close", "files");
 
   auto result = true;
-  if (fVNtupleFileManager) {
+  if (fVNtupleFileManager)
+  {
     result &= fVNtupleFileManager->ActionAtCloseFile();
   }
 
@@ -148,21 +152,25 @@ G4bool G4RootMpiAnalysisManager::CloseFileImpl(G4bool reset)
   // - the conditoon used in the base class is commented out
   // if ( (fVNtupleFileManager == nullptr) ||
   //      (fVNtupleFileManager->GetMergeMode() != G4NtupleMergeMode::kSlave) )  {
-  if (!fVFileManager->CloseFiles()) {
+  if (!fVFileManager->CloseFiles())
+  {
     Warn("Closing files failed", fkClass, "CloseFileImpl");
     result = false;
   }
   // }
 
   // delete empty files
-  if (!fVFileManager->DeleteEmptyFiles()) {
+  if (!fVFileManager->DeleteEmptyFiles())
+  {
     Warn("Deleting empty files failed", fkClass, "CloseFileImpl");
     result = false;
   }
 
   // reset histograms
-  if (reset) {
-    if (!Reset()) {
+  if (reset)
+  {
+    if (!Reset())
+    {
       Warn("Resetting data failed", fkClass, "CloseFileImpl");
       result = false;
     }

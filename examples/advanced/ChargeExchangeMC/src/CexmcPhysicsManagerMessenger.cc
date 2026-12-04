@@ -35,52 +35,47 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
  */
 
-#include <G4UIcmdWithADoubleAndUnit.hh>
-#include "CexmcPhysicsManager.hh"
 #include "CexmcPhysicsManagerMessenger.hh"
+
 #include "CexmcMessenger.hh"
+#include "CexmcPhysicsManager.hh"
 
+#include <G4UIcmdWithADoubleAndUnit.hh>
 
-CexmcPhysicsManagerMessenger::CexmcPhysicsManagerMessenger(
-                                    CexmcPhysicsManager *  physicsManager_ ) :
-    physicsManager( physicsManager_ ), setMaxILCorrection( NULL )
+CexmcPhysicsManagerMessenger::CexmcPhysicsManagerMessenger(CexmcPhysicsManager* physicsManager_)
+  : physicsManager(physicsManager_), setMaxILCorrection(NULL)
 {
-    setMaxILCorrection = new G4UIcmdWithADoubleAndUnit(
-        ( CexmcMessenger::physicsDirName + "setMaxILCorrection" ).c_str(),
-        this );
-    setMaxILCorrection->SetGuidance( "Correction of maximum interaction "
-        "length in the\n    target; can be used for precise tuning of the "
-        "center of\n    distribution of interaction vertices in the target" );
-    setMaxILCorrection->SetParameterName( "MaxILCorrection", false );
-    setMaxILCorrection->SetUnitCandidates( "mm cm m" );
-    setMaxILCorrection->SetDefaultUnit( "mm" );
-    setMaxILCorrection->AvailableForStates( G4State_PreInit, G4State_Idle );
+  setMaxILCorrection = new G4UIcmdWithADoubleAndUnit(
+    (CexmcMessenger::physicsDirName + "setMaxILCorrection").c_str(), this);
+  setMaxILCorrection->SetGuidance(
+    "Correction of maximum interaction "
+    "length in the\n    target; can be used for precise tuning of the "
+    "center of\n    distribution of interaction vertices in the target");
+  setMaxILCorrection->SetParameterName("MaxILCorrection", false);
+  setMaxILCorrection->SetUnitCandidates("mm cm m");
+  setMaxILCorrection->SetDefaultUnit("mm");
+  setMaxILCorrection->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
-
 
 CexmcPhysicsManagerMessenger::~CexmcPhysicsManagerMessenger()
 {
-    delete setMaxILCorrection;
+  delete setMaxILCorrection;
 }
 
-
-void  CexmcPhysicsManagerMessenger::SetNewValue( G4UIcommand *  cmd,
-                                                 G4String  value )
+void CexmcPhysicsManagerMessenger::SetNewValue(G4UIcommand* cmd, G4String value)
 {
-    do
+  do
+  {
+    if (cmd == setMaxILCorrection)
     {
-        if ( cmd == setMaxILCorrection )
-        {
-            physicsManager->SetMaxILCorrection(
-                    G4UIcmdWithADoubleAndUnit::GetNewDoubleValue( value ) );
-            break;
-        }
-    } while ( false );
+      physicsManager->SetMaxILCorrection(G4UIcmdWithADoubleAndUnit::GetNewDoubleValue(value));
+      break;
+    }
+  } while (false);
 }
-

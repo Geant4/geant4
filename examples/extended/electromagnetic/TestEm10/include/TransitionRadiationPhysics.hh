@@ -26,8 +26,8 @@
 /// \file TransitionRadiationPhysics.hh
 /// \brief Definition of the TransitionRadiationPhysics class
 
-#ifndef TransitionRadiationPhysics_h
-#define TransitionRadiationPhysics_h 1
+#ifndef TRANSITIONRADIATIONPHYSICS_H
+#define TRANSITIONRADIATIONPHYSICS_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

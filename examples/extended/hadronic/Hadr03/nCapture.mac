@@ -6,7 +6,7 @@
 #
 /testhadr/det/setIsotopeMat B10 5 10 2.46 g/cm3
 ###/testhadr/det/setIsotopeMat B11 5 11 2.46 g/cm3
-###/testhadr/det/setMat G4_B 
+###/testhadr/det/setMat G4_B
 /testhadr/det/setSize 100 km
 #
 /run/initialize

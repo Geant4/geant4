@@ -30,7 +30,7 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (29th August 2002)
 //
 // Materials include header
@@ -51,7 +51,7 @@
   G4Material*    vacuum_mat;
   G4Material*    copper_mat;
   G4Material*    vessel_mat;
-  G4Material*       GXe_mat;   
+  G4Material*       GXe_mat;
   G4Material*       LXe_mat;
   G4Material*  CuShield_mat;
   G4Material*     alpha_mat;

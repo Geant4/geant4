@@ -1,4 +1,4 @@
-#---Adding all parameterisations examples subdirectories explicitly 
+#---Adding all parameterisations examples subdirectories explicitly
 
 cmake_minimum_required(VERSION 3.16...3.27)
 
@@ -15,6 +15,6 @@ add_subdirectory(Par04)
 #
 if(Geant4_gdml_FOUND)
   add_subdirectory(Par02)
-else()  
-  message(STATUS "G4 Examples: GDML not installed --> Par02 example disabled")  
+else()
+  message(STATUS "G4 Examples: GDML not installed --> Par02 example disabled")
 endif()

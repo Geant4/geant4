@@ -100,10 +100,6 @@ class G4VUserMPIrunMerger
     // Input data to send (read-only)
     struct const_registered_data
     {
-        const_registered_data(const const_registered_data&) = default;
-        const_registered_data& operator=(const const_registered_data&) = default;
-        // const_registered_data(const_registered_data&&) = default;
-        // const_registered_data& operator=(const_registered_data&&) = default;
         /*const*/ void* p_data;
         /*const*/ MPI_Datatype dt;
         /*const*/ int count;
@@ -113,8 +109,6 @@ class G4VUserMPIrunMerger
     // Output data
     struct registered_data
     {
-        registered_data(const registered_data&) = default;
-        registered_data& operator=(const registered_data&) = default;
         void* p_data;
         /*const*/ MPI_Datatype dt;
         /*const*/ int count;

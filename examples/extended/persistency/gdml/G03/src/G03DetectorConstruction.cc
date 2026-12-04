@@ -107,7 +107,8 @@ G4VPhysicalVolume* G03DetectorConstruction::Construct()
   //
   fWorldPhysVol = fParser->GetWorldVolume();
 
-  if (fWritingChoice != 0) {
+  if (fWritingChoice != 0)
+  {
     fParser->Write(fWriteFile, fWorldPhysVol, true, "./SimpleExtensionSchema/SimpleExtension.xsd");
   }
 

@@ -41,6 +41,10 @@
 #include "G4RadioactiveDecayPhysics.hh"
 #include "G4SystemOfUnits.hh"
 
+// For neutrons
+#include "G4HadronElasticPhysicsPHP.hh"
+#include "G4HadronPhysicsQGSP_BERT_HP.hh"
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 PhysicsList::PhysicsList(G4int phylist, G4int vis)
@@ -50,27 +54,36 @@ PhysicsList::PhysicsList(G4int phylist, G4int vis)
 
   UseCoupledTransportation();
 
-  if (phylist == 2) {
+  if (phylist == 2)
+  {
     RegisterPhysics(new G4EmDNAPhysics_option2());
   }
-  else if (phylist == 4) {
+  else if (phylist == 4)
+  {
     RegisterPhysics(new G4EmDNAPhysics_option4());
   }
-  else if (phylist == 6) {
+  else if (phylist == 6)
+  {
     RegisterPhysics(new G4EmDNAPhysics_option6());
   }
-  else if (phylist == 8) {
+  else if (phylist == 8)
+  {
     RegisterPhysics(new G4EmDNAPhysics_option8());
   }
-  else {
+  else
+  {
     G4ExceptionDescription errmsg;
     errmsg << "Recommend to option 2, 4, or 6" << G4endl;
     G4Exception("PhysicsList::PhysicsList", "", FatalException, errmsg);
   }
   RegisterPhysics(new G4DecayPhysics());
   RegisterPhysics(new G4RadioactiveDecayPhysics());
+  // For neutrons
+  RegisterPhysics(new G4HadronElasticPhysicsPHP(1));
+  RegisterPhysics(new G4HadronPhysicsQGSP_BERT_HP(1));
 
-  if (vis == 1) {
+  if (vis == 1)
+  {
     RegisterPhysics(new ParallelWorldPhysics("DNAWorld", true));
   }
 

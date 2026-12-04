@@ -58,8 +58,7 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-ScoreSpecies::ScoreSpecies(G4String name, G4int depth)
-  : G4VPrimitiveScorer(name, depth)
+ScoreSpecies::ScoreSpecies(G4String name, G4int depth) : G4VPrimitiveScorer(name, depth)
 {
   auto tMin = 1.0 * CLHEP::picosecond;
   auto tMax = 999999 * CLHEP::picosecond;
@@ -92,7 +91,8 @@ void ScoreSpecies::Initialize(G4HCofThisEvent* HCE)
 {
   fEvtMap = new G4THitsMap<G4double>(GetMultiFunctionalDetector()->GetName(), GetName());
 
-  if (fHCID < 0) {
+  if (fHCID < 0)
+  {
     fHCID = GetCollectionID(0);
   }
 
@@ -103,32 +103,38 @@ void ScoreSpecies::Initialize(G4HCofThisEvent* HCE)
 
 void ScoreSpecies::EndOfEvent(G4HCofThisEvent*)
 {
-  if (G4EventManager::GetEventManager()->GetConstCurrentEvent()->IsAborted()) {
+  if (G4EventManager::GetEventManager()->GetConstCurrentEvent()->IsAborted())
+  {
     fEdep = 0.;
     return;
   }
 
   // get the first, and in this case only, counter
   auto counter = G4MoleculeCounterManager::Instance()->GetMoleculeCounter<G4MoleculeCounter>(0);
-  if (counter == nullptr) {
+  if (counter == nullptr)
+  {
     G4Exception("ScoreSpecies::EndOfEvent", "BAD_REFERENCE", FatalException,
                 "The molecule counter could not be received!");
   }
 
   auto indices = counter->GetMapIndices();
 
-  if (indices.empty()) {
+  if (indices.empty())
+  {
     G4cout << "No molecule recorded, energy deposited= " << G4BestUnit(fEdep, "Energy") << G4endl;
     ++fNEvent;
     fEdep = 0.;
     return;
   }
 
-  for (const auto& idx : indices) {
-    for (auto time_mol : fTimeToRecord) {
+  for (const auto& idx : indices)
+  {
+    for (auto time_mol : fTimeToRecord)
+    {
       double n_mol = counter->GetNbMoleculesAtTime(idx, time_mol);
 
-      if (n_mol < 0) {
+      if (n_mol < 0)
+      {
         G4cerr << "N molecules not valid < 0 " << G4endl;
         G4Exception("", "N<0", FatalException, "");
       }
@@ -149,25 +155,28 @@ void ScoreSpecies::EndOfEvent(G4HCofThisEvent*)
 
 void ScoreSpecies::AbsorbResultsFromWorkerScorer(G4VPrimitiveScorer* workerScorer)
 {
-  auto right =
-    dynamic_cast<ScoreSpecies*>(dynamic_cast<G4VPrimitiveScorer*>(workerScorer));
+  auto right = dynamic_cast<ScoreSpecies*>(dynamic_cast<G4VPrimitiveScorer*>(workerScorer));
 
-  if (right == nullptr) {
+  if (right == nullptr)
+  {
     return;
   }
-  if (right == this) {
+  if (right == this)
+  {
     return;
   }
 
   auto it_map1 = right->fSpeciesInfoPerTime.begin();
   auto end_map1 = right->fSpeciesInfoPerTime.end();
 
-  for (; it_map1 != end_map1; ++it_map1) {
+  for (; it_map1 != end_map1; ++it_map1)
+  {
     InnerSpeciesMap& map2 = it_map1->second;
     auto it_map2 = map2.begin();
     auto end_map2 = map2.end();
 
-    for (; it_map2 != end_map2; ++it_map2) {
+    for (; it_map2 != end_map2; ++it_map2)
+    {
       SpeciesInfo& molInfo = fSpeciesInfoPerTime[it_map1->first][it_map2->first];
       molInfo.fNumber += it_map2->second.fNumber;
       molInfo.fG += it_map2->second.fG;
@@ -190,7 +199,8 @@ void ScoreSpecies::PrintAll()
   G4cout << " Number of events " << fNEvent << G4endl;
   G4cout << " Number of energy deposition recorded " << fEvtMap->entries() << G4endl;
 
-  for (auto itr : *fEvtMap->GetMap()) {
+  for (auto itr : *fEvtMap->GetMap())
+  {
     G4cout << "  copy no.: " << itr.first << "  energy deposit: " << *(itr.second) / GetUnitValue()
            << " [" << GetUnit() << "]" << G4endl;
   }
@@ -207,10 +217,12 @@ void ScoreSpecies::ASCII()
 
   std::map<G4String, std::map<G4double, std::pair<G4double, G4double>>> mol;
 
-  for (auto& it_map1 : fSpeciesInfoPerTime) {
+  for (auto& it_map1 : fSpeciesInfoPerTime)
+  {
     InnerSpeciesMap& map2 = it_map1.second;
     G4double time = it_map1.first / ps;
-    for (auto& it_map2 : map2) {
+    for (auto& it_map2 : map2)
+    {
       G4double G = it_map2.second.fG;
       G4double G2 = it_map2.second.fG2;
       G4double N = fNEvent;

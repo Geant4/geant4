@@ -26,8 +26,8 @@
 /// \file OpNoviceRunAction.hh
 /// \brief Definition of the OpNoviceRunAction class
 
-#ifndef OpNoviceRunAction_h
-#define OpNoviceRunAction_h 1
+#ifndef OPNOVICERUNACTION_H
+#define OPNOVICERUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"

@@ -6,6 +6,16 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-20 Juan Miguel Carceller (hadr-lend-V11-04-04)
+- Remove unused MCGIDI::Protare data member m_userNeutronIndex and its
+  constructor initializers to fix a Clang warning.
+
+## 2026-09-04 Caleb Mattoon (hadr-lend-V11-04-03)
+- Update to GIDI+ 3.35.0-3
+  - Address many Coverity warnings
+  - Add a thick-target Bremsstrahlung model (usage requires additional data in the G4LENDDATA directory)
+  - Address several issues uncovered by Codex code review
+
 ## 2026-06-04 Caleb Mattoon (hadr-lend-V11-04-02)
 - Update to GIDI+ 3.34.0-42 and pugixml v1.15
   - Fix various warnings from Coverity and from gcc-16.1.0

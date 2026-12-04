@@ -26,8 +26,8 @@
 /// \file LXeActionInitialization.hh
 /// \brief Definition of the LXeActionInitialization class
 
-#ifndef LXeActionInitialization_h
-#define LXeActionInitialization_h 1
+#ifndef LXEACTIONINITIALIZATION_H
+#define LXEACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

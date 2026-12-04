@@ -1,0 +1,14 @@
+/run/numberOfThreads 1
+
+/process/chem/TimeStepModel IRT_syn
+
+/run/initialize
+
+/chem/reaction/print
+/tracking/verbose 0
+/scheduler/verbose 0
+/scheduler/endTime 1 s
+
+/run/printProgress 10
+
+/run/beamOn 10

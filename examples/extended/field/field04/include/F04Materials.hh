@@ -26,8 +26,8 @@
 /// \file F04Materials.hh
 /// \brief Definition of the F04Materials class
 
-#ifndef F04Materials_h
-#define F04Materials_h 1
+#ifndef F04MATERIALS_H
+#define F04MATERIALS_H
 
 #include "G4Material.hh"
 #include "G4NistManager.hh"

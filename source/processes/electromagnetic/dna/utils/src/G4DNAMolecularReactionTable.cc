@@ -390,6 +390,22 @@ void G4DNAMolecularReactionTable::SetReaction(G4DNAMolecularReactionData* pReact
   const auto pReactant1 = pReactionData->GetReactant1();
   const auto pReactant2 = pReactionData->GetReactant2();
 
+  // --- Duplicate check: was this reactant pair already registered? ---
+  // The table is filled symmetrically, so checking (R1, R2) is enough.
+  if (const auto it1 = fReactionData.find(pReactant1); it1 != fReactionData.end())
+  {
+    if (const auto it2 = it1->second.find(pReactant2); it2 != it1->second.end())
+    {
+      G4ExceptionDescription ed;
+      ed << "A reaction between " << pReactant1->GetName() << " and " << pReactant2->GetName()
+         << " is already registered (reaction ID " << it2->second->GetReactionID() << "). "
+         << "The new reaction is ignored.";
+      G4Exception("G4DNAMolecularReactionTable::SetReaction", "DUPLICATE_REACTION", JustWarning,
+                  ed);
+      return;
+    }
+  }
+
   fReactionData[pReactant1][pReactant2] = pReactionData;
   fReactantsMV[pReactant1].push_back(pReactant2);
   fReactionDataMV[pReactant1].push_back(pReactionData);
@@ -402,7 +418,7 @@ void G4DNAMolecularReactionTable::SetReaction(G4DNAMolecularReactionData* pReact
   }
 
   fVectorOfReactionData.emplace_back(pReactionData);
-  pReactionData->SetReactionID((G4int)fVectorOfReactionData.size());
+  pReactionData->SetReactionID(static_cast<G4int>(fVectorOfReactionData.size()));
 }
 
 //_____________________________________________________________________________________

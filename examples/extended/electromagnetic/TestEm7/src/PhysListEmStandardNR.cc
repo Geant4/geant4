@@ -48,6 +48,7 @@
 #include "G4PenelopeGammaConversionModel.hh"
 #include "G4PenelopeIonisationModel.hh"
 #include "G4PhotoElectricEffect.hh"
+#include "G4PhysicalConstants.hh"
 #include "G4PhysicsListHelper.hh"
 #include "G4RayleighScattering.hh"
 #include "G4ScreenedNuclearRecoil.hh"
@@ -101,11 +102,13 @@ void PhysListEmStandardNR::ConstructProcess()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "gamma") {
+    if (particleName == "gamma")
+    {
       // Compton scattering
       G4ComptonScattering* cs = new G4ComptonScattering;
       cs->SetEmModel(new G4KleinNishinaModel());
@@ -128,7 +131,8 @@ void PhysListEmStandardNR::ConstructProcess()
       // Rayleigh scattering
       ph->RegisterProcess(new G4RayleighScattering(), particle);
     }
-    else if (particleName == "e-") {
+    else if (particleName == "e-")
+    {
       // ionisation
       G4eIonisation* eIoni = new G4eIonisation();
 
@@ -139,7 +143,8 @@ void PhysListEmStandardNR::ConstructProcess()
       ph->RegisterProcess(eIoni, particle);
       ph->RegisterProcess(eBrem, particle);
     }
-    else if (particleName == "e+") {
+    else if (particleName == "e+")
+    {
       // ionisation
       G4eIonisation* eIoni = new G4eIonisation();
 
@@ -153,7 +158,8 @@ void PhysListEmStandardNR::ConstructProcess()
       // annihilation at rest and in flight
       ph->RegisterProcess(new G4eplusAnnihilation(), particle);
     }
-    else if (particleName == "mu+" || particleName == "mu-") {
+    else if (particleName == "mu+" || particleName == "mu-")
+    {
       G4MuIonisation* muIoni = new G4MuIonisation();
 
       ph->RegisterProcess(muIoni, particle);
@@ -161,10 +167,13 @@ void PhysListEmStandardNR::ConstructProcess()
       ph->RegisterProcess(mup, particle);
       ph->RegisterProcess(new G4CoulombScattering(), particle);
     }
-    else if (particleName == "alpha" || particleName == "He3") {
+    else if (particleName == "alpha" || particleName == "He3")
+    {
       G4hMultipleScattering* msc = new G4hMultipleScattering();
       G4UrbanMscModel* model = new G4UrbanMscModel();
-      model->SetActivationLowEnergyLimit(energyLimit);
+      // Screened recoil uses energy per atomic mass unit; MSC uses total
+      // kinetic energy for these explicitly defined light ions.
+      model->SetActivationLowEnergyLimit(energyLimit * particle->GetPDGMass() / amu_c2);
       msc->SetEmModel(model);
       ph->RegisterProcess(msc, particle);
 
@@ -173,10 +182,12 @@ void PhysListEmStandardNR::ConstructProcess()
 
       ph->RegisterProcess(nucr, particle);
     }
-    else if (particleName == "GenericIon") {
+    else if (particleName == "GenericIon")
+    {
       G4hMultipleScattering* msc = new G4hMultipleScattering();
       G4UrbanMscModel* model = new G4UrbanMscModel();
-      model->SetActivationLowEnergyLimit(energyLimit);
+      // MSC selects GenericIon models using proton-mass-scaled energy.
+      model->SetActivationLowEnergyLimit(energyLimit * proton_mass_c2 / amu_c2);
       msc->SetEmModel(model);
       ph->RegisterProcess(msc, particle);
 
@@ -186,10 +197,11 @@ void PhysListEmStandardNR::ConstructProcess()
 
       ph->RegisterProcess(nucr, particle);
     }
-    else if (particleName == "proton" || particleName == "deuteron" || particleName == "triton") {
+    else if (particleName == "proton" || particleName == "deuteron" || particleName == "triton")
+    {
       G4hMultipleScattering* msc = new G4hMultipleScattering();
       G4UrbanMscModel* model = new G4UrbanMscModel();
-      model->SetActivationLowEnergyLimit(energyLimit);
+      model->SetActivationLowEnergyLimit(energyLimit * particle->GetPDGMass() / amu_c2);
       msc->SetEmModel(model);
       ph->RegisterProcess(msc, particle);
 

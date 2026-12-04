@@ -25,16 +25,13 @@
 //
 
 #include "eRositaSteppingAction.hh"
+
 #include "G4SteppingManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-eRositaSteppingAction::eRositaSteppingAction()
-{
-}
+eRositaSteppingAction::eRositaSteppingAction() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-eRositaSteppingAction::~eRositaSteppingAction()
-{
-}
+eRositaSteppingAction::~eRositaSteppingAction() {}

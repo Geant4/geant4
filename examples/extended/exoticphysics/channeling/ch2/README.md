@@ -34,13 +34,13 @@ These macros partially exploit the model defaults to simplify the example. They 
 
 A description of all the available options is provided in run.mac and partially in other macros.
 It includes crystal and detector geometry, activation flags for
-G4ChannelingFastSimModel and G4BaierKatkov and various options. 
+G4ChannelingFastSimModel and G4BaierKatkov and various options.
 
-The example also provides detailed descriptions of various options for 
-G4ChannelingFastSimModel and G4BaierKatkov, which can adjust model parameters 
+The example also provides detailed descriptions of various options for
+G4ChannelingFastSimModel and G4BaierKatkov, which can adjust model parameters
 depending on the specific case (see DetectorConstruction::ConstructSDandField()).
 
-The front surface of the crystal is placed at z=0 (with z as the beam direction), 
+The front surface of the crystal is placed at z=0 (with z as the beam direction),
 while the front position of the detector can be set up via run.mac.
 
 The output is recorded into the file results.root as a set of root ntuples.

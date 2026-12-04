@@ -24,8 +24,8 @@
 // ********************************************************************
 //
 
-#ifndef GammaKnifePhysicsList_h
-#define GammaKnifePhysicsList_h 1
+#ifndef GAMMAKNIFEPHYSICSLIST_H
+#define GAMMAKNIFEPHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"
@@ -33,38 +33,36 @@
 class GammaKnifePhysicsListMessenger;
 class G4VPhysicsConstructor;
 
-class GammaKnifePhysicsList: public G4VModularPhysicsList
+class GammaKnifePhysicsList : public G4VModularPhysicsList
 {
-public:
-  GammaKnifePhysicsList();
-  virtual ~GammaKnifePhysicsList();
+  public:
+    GammaKnifePhysicsList();
+    virtual ~GammaKnifePhysicsList();
 
-  void ConstructParticle();
+    void ConstructParticle();
 
-  void SetCuts();
-  void SetCutForGamma(G4double);
-  void SetCutForElectron(G4double);
-  void SetCutForPositron(G4double);
-  void AddPhysicsList(const G4String& name);  
-  void AddPackage(const G4String& pack);
-  void ConstructProcess();
+    void SetCuts();
+    void SetCutForGamma(G4double);
+    void SetCutForElectron(G4double);
+    void SetCutForPositron(G4double);
+    void AddPhysicsList(const G4String& name);
+    void AddPackage(const G4String& pack);
+    void ConstructProcess();
 
-private:
-  G4bool radioactiveDecayIsRegistered;
+  private:
+    G4bool radioactiveDecayIsRegistered;
 
-  G4double cutForGamma;
-  G4double cutForElectron;
-  G4double cutForPositron;
+    G4double cutForGamma;
+    G4double cutForElectron;
+    G4double cutForPositron;
 
-  G4String                             emName;
-  G4VPhysicsConstructor*               emPhysicsList;
-  G4VPhysicsConstructor*               decPhysicsList;
-  std::vector<G4VPhysicsConstructor*>  hadronPhys;
+    G4String emName;
+    G4VPhysicsConstructor* emPhysicsList;
+    G4VPhysicsConstructor* decPhysicsList;
+    G4VPhysicsConstructor* radDecPhysicsList;
+    std::vector<G4VPhysicsConstructor*> hadronPhys;
 
-  GammaKnifePhysicsListMessenger* messenger;
+    GammaKnifePhysicsListMessenger* messenger;
 };
 
 #endif
-
-
-

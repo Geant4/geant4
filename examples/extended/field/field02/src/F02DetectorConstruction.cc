@@ -32,8 +32,8 @@
 #include "F02DetectorMessenger.hh"
 
 #include "G4AutoDelete.hh"
-#include "G4GeometryManager.hh"
 #include "G4FieldBuilder.hh"
+#include "G4GeometryManager.hh"
 #include "G4LogicalVolume.hh"
 #include "G4LogicalVolumeStore.hh"
 #include "G4Material.hh"
@@ -59,7 +59,7 @@ F02DetectorConstruction::F02DetectorConstruction()
   // this will create commands for field configuration
   G4FieldBuilder::Instance();
   // G4FieldBuilder::Instance()->SetVerboseLevel(2);
- 
+
   // create materials
   DefineMaterials();
 }
@@ -200,7 +200,8 @@ G4VPhysicalVolume* F02DetectorConstruction::ConstructCalorimeter()
 {
   // Cleanup old geometry
 
-  if (fPhysiWorld) {
+  if (fPhysiWorld)
+  {
     G4GeometryManager::GetInstance()->OpenGeometry();
     G4PhysicalVolumeStore::GetInstance()->Clean();
     G4LogicalVolumeStore::GetInstance()->Clean();
@@ -263,9 +264,11 @@ void F02DetectorConstruction::SetAbsorberMaterial(G4String materialChoice)
 
   // search the material by its name
   G4Material* material;
-  for (size_t j = 0; j < theMaterialTable->size(); j++) {
+  for (size_t j = 0; j < theMaterialTable->size(); j++)
+  {
     material = (*theMaterialTable)[j];
-    if (material->GetName() == materialChoice) {
+    if (material->GetName() == materialChoice)
+    {
       fAbsorberMaterial = material;
       fLogicAbsorber->SetMaterial(material);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -282,9 +285,11 @@ void F02DetectorConstruction::SetWorldMaterial(G4String materialChoice)
 
   // search the material by its name
   G4Material* material;
-  for (size_t j = 0; j < theMaterialTable->size(); j++) {
+  for (size_t j = 0; j < theMaterialTable->size(); j++)
+  {
     material = (*theMaterialTable)[j];
-    if (material->GetName() == materialChoice) {
+    if (material->GetName() == materialChoice)
+    {
       fWorldMaterial = material;
       fLogicWorld->SetMaterial(material);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -344,11 +349,12 @@ void F02DetectorConstruction::SetAbsorberZpos(G4double val)
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void F02DetectorConstruction::SetFieldValue(G4ThreeVector value)
-{  
+{
   fFieldVector = value;
 
   G4UniformElectricField* elField = nullptr;
-  if (fFieldVector != G4ThreeVector(0.,0.,0.)) {
+  if (fFieldVector != G4ThreeVector(0., 0., 0.))
+  {
     elField = new G4UniformElectricField(fFieldVector);
   }
 
@@ -363,7 +369,8 @@ void F02DetectorConstruction::ConstructSDandField()
 {
   // Sensitive Detectors: Absorber
 
-  if (!fCalorimeterSD.Get()) {
+  if (!fCalorimeterSD.Get())
+  {
     auto calorimeterSD = new F02CalorimeterSD("CalorSD", this);
     fCalorimeterSD.Put(calorimeterSD);
   }

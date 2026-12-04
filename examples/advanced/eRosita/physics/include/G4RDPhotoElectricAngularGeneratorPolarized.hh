@@ -32,10 +32,10 @@
 // File name:  G4RDPhotoElectricAngularGeneratorPolarized
 //
 // Author:        A.C. Farinha, L. Peralta, P. Rodrigues and A. Trindade
-// 
+//
 // Creation date: 10 January 2006
 //
-// Class Description: 
+// Class Description:
 //
 // Abstract class for PhotoElectricsstrahlung Angular Generator462 Generation
 // Further documentation available from http://www.ge.infn.it/geant4/lowE
@@ -43,67 +43,62 @@
 // -------------------------------------------------------------------
 //
 
-#ifndef G4RDPhotoElectricAngularGeneratorPolarized_h
-#define G4RDPhotoElectricAngularGeneratorPolarized_h 1
+#ifndef G4RDPHOTOELECTRICANGULARGENERATORPOLARIZED_H
+#define G4RDPHOTOELECTRICANGULARGENERATORPOLARIZED_H
 
 #include "G4RDVPhotoElectricAngularDistribution.hh"
+#include "G4RotationMatrix.hh"
 #include "G4ios.hh"
 #include "globals.hh"
-#include "G4RotationMatrix.hh"
 
 class G4RDPhotoElectricAngularGeneratorPolarized : public G4RDVPhotoElectricAngularDistribution
 {
+  public:
+    G4RDPhotoElectricAngularGeneratorPolarized(const G4String& name);
 
-public:
+    ~G4RDPhotoElectricAngularGeneratorPolarized();
 
-  G4RDPhotoElectricAngularGeneratorPolarized(const G4String& name);
+    G4ThreeVector GetPhotoElectronDirection(const G4ThreeVector& direction,
+                                            const G4double kineticEnergy,
+                                            const G4ThreeVector& polarization,
+                                            const G4int shellId) const;
 
-  ~G4RDPhotoElectricAngularGeneratorPolarized();
+    void PrintGeneratorInformation() const;
 
-  G4ThreeVector GetPhotoElectronDirection(const G4ThreeVector& direction, 
-					  const G4double kineticEnergy, 
-					  const G4ThreeVector& polarization, 
-					  const G4int shellId) const;
+  protected:
+    G4ThreeVector SetPerpendicularVector(const G4ThreeVector& a) const;
 
-  void PrintGeneratorInformation() const;
+  private:
+    // hide assignment operator
+    G4RDPhotoElectricAngularGeneratorPolarized&
+    operator=(const G4RDPhotoElectricAngularGeneratorPolarized& right);
+    G4RDPhotoElectricAngularGeneratorPolarized(const G4RDPhotoElectricAngularGeneratorPolarized&);
 
-protected:
-  G4ThreeVector SetPerpendicularVector(const G4ThreeVector& a) const;
+    void PhotoElectronGetMajorantSurfaceAandCParameters(const G4int shellLevel, const G4double beta,
+                                                        G4double* majorantSurfaceParameterA,
+                                                        G4double* majorantSurfaceParameterC) const;
 
-private:
+    void PhotoElectronGeneratePhiAndTheta(const G4int shellLevel, const G4double beta,
+                                          const G4double aBeta, const G4double cBeta,
+                                          G4double* pphi, G4double* ptheta) const;
 
-  // hide assignment operator 
-  G4RDPhotoElectricAngularGeneratorPolarized & operator=(const  G4RDPhotoElectricAngularGeneratorPolarized &right);
-  G4RDPhotoElectricAngularGeneratorPolarized(const  G4RDPhotoElectricAngularGeneratorPolarized&);
+    G4ThreeVector PhotoElectronComputeFinalDirection(const G4RotationMatrix& rotation,
+                                                     const G4double theta,
+                                                     const G4double phi) const;
 
-  void PhotoElectronGetMajorantSurfaceAandCParameters(const G4int shellLevel, 
-						      const G4double beta, 
-						      G4double *majorantSurfaceParameterA, 
-						      G4double *majorantSurfaceParameterC) const;
+    G4RotationMatrix PhotoElectronRotationMatrix(const G4ThreeVector& direction,
+                                                 const G4ThreeVector& polarization) const;
 
-  void PhotoElectronGeneratePhiAndTheta(const G4int shellLevel, 
-					const G4double beta, 
-					const G4double aBeta, 
-					const G4double cBeta, 
-					G4double *pphi, 
-					G4double *ptheta) const;
+    G4double GetMax(const G4double arg1, const G4double arg2) const;
 
-  G4ThreeVector PhotoElectronComputeFinalDirection(const G4RotationMatrix& rotation, 
-						   const G4double theta, 
-						   const G4double phi) const;
+    G4double CrossSectionMajorantFunction(const G4double theta, const G4double cBeta) const;
+    G4double DSigmaKshellGavrila1959(const G4double beta, const G4double theta,
+                                     const G4double phi) const;
+    G4double DSigmaL1shellGavrila(const G4double beta, const G4double theta,
+                                  const G4double phi) const;
 
-  G4RotationMatrix PhotoElectronRotationMatrix(const G4ThreeVector& direction, 
-					       const G4ThreeVector& polarization) const;
-
-  G4double GetMax(const G4double arg1, const G4double arg2) const;
-
-  G4double CrossSectionMajorantFunction(const G4double theta, const G4double cBeta) const;
-  G4double DSigmaKshellGavrila1959(const G4double beta, const G4double theta, const G4double phi) const;
-  G4double DSigmaL1shellGavrila(const G4double beta, const G4double theta, const G4double phi) const;
-
-  G4double betaArray[3];
-  G4double aMajorantSurfaceParameterTable[980][2], cMajorantSurfaceParameterTable[980][2];
+    G4double betaArray[3];
+    G4double aMajorantSurfaceParameterTable[980][2], cMajorantSurfaceParameterTable[980][2];
 };
 
 #endif
-

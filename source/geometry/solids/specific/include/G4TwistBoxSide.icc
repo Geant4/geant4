@@ -90,3 +90,21 @@ inline G4ThreeVector G4TwistBoxSide::NormAng(G4double phi, G4double u)
                        - 2 * (fdeltaY + fdeltaX * fTAlph) * std::sin(phi));
   return nvec.unit();
 }
+
+inline void G4TwistBoxSide::SurfacePointAndNormal(G4double phi, G4double u, G4ThreeVector& point,
+                                                  G4ThreeVector& normal)
+{
+  const G4double sinPhi = std::sin(phi);
+  const G4double cosPhi = std::cos(phi);
+  const G4double xcoef = Xcoef(u, phi);
+
+  point.set(xcoef * cosPhi - u * sinPhi + fdeltaX * phi / fPhiTwist,
+            xcoef * sinPhi + u * cosPhi + fdeltaY * phi / fPhiTwist, 2 * fDz * phi / fPhiTwist);
+
+  G4ThreeVector nvec(4 * fDz * (cosPhi + fTAlph * sinPhi), 4 * fDz * (-(fTAlph * cosPhi) + sinPhi),
+                     (fDx2 + fDx4) * fPhiTwist * fTAlph + 2 * fDx4minus2 * (-1 + fTAlph * phi)
+                       + 2 * fPhiTwist * (1 + fTAlph * fTAlph) * u
+                       - 2 * (fdeltaX - fdeltaY * fTAlph) * cosPhi
+                       - 2 * (fdeltaY + fdeltaX * fTAlph) * sinPhi);
+  normal = nvec.unit();
+}

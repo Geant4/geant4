@@ -271,7 +271,7 @@ class G4UIQt : public QObject, public G4VBasicShell, public G4VInteractiveSessio
     void SecondaryLoop(const G4String&);  // a VIRER
     void CreateHelpWidget();
     void InitHelpTreeAndVisParametersWidget();
-    void FillHelpTree();
+    void FillHelpTree(bool forceRebuild = false);
     void UpdateCommandCompleter();
     void CreateIcons();
     void ExitHelp() const override;

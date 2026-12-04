@@ -49,12 +49,12 @@ List of fixes included in this public patch since the public release 7.0:
   o Electromagnetic processes:
     -------------------------
     + standard:
-      o Fix in UniversalFluctuation: setting proper constants for probLim 
+      o Fix in UniversalFluctuation: setting proper constants for probLim
         and minimum energy-loss, to improve simulation of energy loss in
         thin absorbers.
       o Fix in MultipleScattering for function SetSamplez().
       o Add extra protection to G4PAIModel to fix cases of NaN observed
-        in production for ALICE. 
+        in production for ALICE.
     + utils:
       o Bug fix to avoid crash in the inactivation of e- ionisation.
       o Added protection on the value of effective charge to ensure energy
@@ -72,7 +72,7 @@ List of fixes included in this public patch since the public release 7.0:
         [including M(Z,N)_G4>m_p*Z+m_n*N].
       o Improvement in G4QEnvironmemt in the usage of FinalStateInteraction
         A few cases of the secondary particles below mass shell have been
-        corrected. 
+        corrected.
 
   o Management of processes:
     -----------------------
@@ -115,7 +115,7 @@ List of fixes included in this public patch since the public release 7.0:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 7.0.
   o  Technical notes distributed for release 7.0 are also applicable and

@@ -31,12 +31,13 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "XraySPOSteppingAction.hh"
+
 #include "XraySPODetectorConstruction.hh"
 #include "XraySPOHistoManager.hh"
-#include "G4SteppingManager.hh"
+
 #include "G4RunManager.hh"
+#include "G4SteppingManager.hh"
 #include "Randomize.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -48,10 +49,12 @@ void XraySPOSteppingAction::UserSteppingAction(const G4Step* step)
   // Only primaries
   if (parentID == 0)
   {
-    G4RunManager *rm = G4RunManager::GetRunManager();
+    G4RunManager* rm = G4RunManager::GetRunManager();
     G4int eventID = rm->GetCurrentEvent()->GetEventID();
 
-    G4double len_fraction = 0.1; // approx 1/20 of the lenght of the pore. Particles scatters an avg of 5 times, so by selecting all events with a distance >10mm we have all the scatters inside.
+    G4double len_fraction =
+      0.1;  // approx 1/20 of the lenght of the pore. Particles scatters an avg of 5 times, so by
+            // selecting all events with a distance >10mm we have all the scatters inside.
     G4bool proceed = false;
 
     if (fPrevEventID != eventID)
@@ -70,7 +73,7 @@ void XraySPOSteppingAction::UserSteppingAction(const G4Step* step)
     const G4String& vol_name = step->GetTrack()->GetVolume()->GetName();
     G4int trackid = step->GetTrack()->GetTrackID();
 
-    G4StepPoint * postStep = step->GetPostStepPoint();
+    G4StepPoint* postStep = step->GetPostStepPoint();
     G4StepPoint* post_point = step->GetPostStepPoint();
 
     const G4String& proc_name = postStep->GetProcessDefinedStep()->GetProcessName();
@@ -88,7 +91,10 @@ void XraySPOSteppingAction::UserSteppingAction(const G4Step* step)
           post_phys_name = post_phys->GetName();
         }
 
-        if (post_phys_name == "cone_1" || post_phys_name == "cone_2" || post_phys_name == "cone_3" || post_phys_name == "cone_4" || post_phys_name == "cone_5" || post_phys_name == "cone_6" || post_phys_name == "cone_7" || post_phys_name == "cone_8")
+        if (post_phys_name == "cone_1" || post_phys_name == "cone_2" || post_phys_name == "cone_3"
+            || post_phys_name == "cone_4" || post_phys_name == "cone_5"
+            || post_phys_name == "cone_6" || post_phys_name == "cone_7"
+            || post_phys_name == "cone_8")
         {
           if (fNumReflections < 0)
           {

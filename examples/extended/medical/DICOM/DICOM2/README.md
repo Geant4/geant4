@@ -43,3 +43,11 @@ over the variety of scoring container storage variants provided by Geant4
 - Dicom2ActionInitialization:
     - In addition Dicom2RunAction and Dicom2PrimaryGeneratorAction, this class
     instantiates DicomEventAction
+
+Additional batch macros:
+
+- `run.mac`: Initialise the configured DICOM phantom, save random-engine states in the
+  current directory and simulate 100 events.
+- `run_DICOM_HEAD.mac`: Run 100 events with random-engine state saving for the DICOM
+  head-phantom setup. Select the head dataset through the DICOM configuration; this
+  macro uses the same commands as run.mac.

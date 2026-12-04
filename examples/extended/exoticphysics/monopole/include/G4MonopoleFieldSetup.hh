@@ -40,8 +40,8 @@
 // Created:  13 May 2010, B. Bozsogi
 // =======================================================================
 
-#ifndef G4MonopoleFieldSetup_H
-#define G4MonopoleFieldSetup_H
+#ifndef G4MONOPOLEFIELDSETUP_H
+#define G4MONOPOLEFIELDSETUP_H
 
 #include "G4MagneticField.hh"
 #include "G4UniformMagField.hh"

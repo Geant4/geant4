@@ -33,7 +33,7 @@
 #include "G4AutoLock.hh"
 #include "G4Hdf5HnFileManager.hh"
 
-#include "toolx/hdf5/h2file"
+#include "toolx/hdf5/h2file.hh"
 
 using namespace G4Analysis;
 using namespace tools;
@@ -102,6 +102,8 @@ hid_t G4Hdf5FileManager::CreateDirectory(hid_t& file, const G4String& directoryN
     {
       Warn("Write_atb class failed for " + directoryName, fkClass, "CreateDirectory");
       success = false;
+      ::H5Gclose(directory);
+      directory = kInvalidId;
     }
   }
 
@@ -143,14 +145,15 @@ std::shared_ptr<G4Hdf5File> G4Hdf5FileManager::CreateFileImpl(const G4String& fi
   if (file < 0)
   {
     Warn("::H5Fcreate failed " + fileName, fkClass, "CreateFileImpl");
-    return std::make_shared<G4Hdf5File>(-1, -1, -1);
+    return nullptr;
   }
 
   // create a header with general infos
   if (!toolx::hdf5::write_header(file))
   {
     Warn("toolx::hdf5::write_header() failed for " + fileName, fkClass, "CreateFileImpl");
-    return std::make_shared<G4Hdf5File>(-1, -1, -1);
+    ::H5Fclose(file);
+    return nullptr;
   }
 
   // create histo directory
@@ -158,15 +161,18 @@ std::shared_ptr<G4Hdf5File> G4Hdf5FileManager::CreateFileImpl(const G4String& fi
   if (hdirectory < 0)
   {
     // Warning is issued in CreateDirectory
-    return std::make_shared<G4Hdf5File>(-1, -1, -1);
+    ::H5Fclose(file);
+    return nullptr;
   }
 
   // create ntuple directory
   auto ndirectory = CreateDirectory(file, fNtupleDirectoryName, "ntuples");
   if (ndirectory < 0)
   {
-    // Warnin is issued in CreateDirectory
-    return std::make_shared<G4Hdf5File>(-1, -1, -1);
+    // Warning is issued in CreateDirectory
+    ::H5Gclose(hdirectory);
+    ::H5Fclose(file);
+    return nullptr;
   }
 
   return std::make_shared<G4Hdf5File>(file, hdirectory, ndirectory);
@@ -186,13 +192,13 @@ G4bool G4Hdf5FileManager::CloseFileImpl(std::shared_ptr<G4Hdf5File> file)
 
   G4AutoLock lock(&closeFileMutex);
 
-  ::H5Gclose(std::get<1>(*file));
-  ::H5Gclose(std::get<2>(*file));
-  ::H5Fclose(std::get<0>(*file));
+  auto result = (::H5Gclose(std::get<1>(*file)) >= 0);
+  result &= (::H5Gclose(std::get<2>(*file)) >= 0);
+  result &= (::H5Fclose(std::get<0>(*file)) >= 0);
 
   lock.unlock();
 
-  return true;
+  return result;
 }
 
 //

@@ -31,124 +31,118 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef doiPETRun_h
-#define doiPETRun_h 1
+#ifndef DOIPETRUN_H
+#define DOIPETRUN_H
 
 #include "G4Run.hh"
 #include "G4VProcess.hh"
 #include "globals.hh"
 
-#include <iostream>
 #include <fstream>
-#include <sstream>
+#include <iostream>
 #include <map>
 #include <set>
+#include <sstream>
 class doiPETDetectorConstruction;
 class G4ParticleDefinition;
 class doiPETRunAction;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-class InteractionInformation; 
+class InteractionInformation;
 class doiPETAnalysis;
 class doiPETRun : public G4Run
 {
-public:
-	doiPETRun(/*doiPETDetectorConstruction**/);
-	~doiPETRun();
+  public:
+    doiPETRun(/*doiPETDetectorConstruction**/);
+    ~doiPETRun();
 
-public:
-	//
-	void GetIntractionInfomation(InteractionInformation*);
-	void FindInteractingCrystal();
-	void Clear();
-	void OpenRun(G4String);
-	void GetEventIDRun(G4int);
-	void CalulateAcquisitionTime();
-	void SetAnnihilationTime(G4double);
-	void SetEventID(G4int);
-	virtual void Merge(const G4Run*);
-	G4ThreeVector CenterOfMassInteractionPos(const std::vector<G4int>&, const std::vector<G4double>&, G4double, const std::vector<G4ThreeVector>&);
-	//void EndOfRun();     
+  public:
+    //
+    void GetIntractionInfomation(InteractionInformation*);
+    void FindInteractingCrystal();
+    void Clear();
+    void OpenRun(G4String);
+    void GetEventIDRun(G4int);
+    void CalulateAcquisitionTime();
+    void SetAnnihilationTime(G4double);
+    void SetEventID(G4int);
+    virtual void Merge(const G4Run*);
+    G4ThreeVector CenterOfMassInteractionPos(const std::vector<G4int>&,
+                                             const std::vector<G4double>&, G4double,
+                                             const std::vector<G4ThreeVector>&);
+    // void EndOfRun();
 
-private:
+  private:
+    std::multimap<G4int, InteractionInformation*> mapBlockInteraction;
+    std::set<G4int> setBlockInteraction;
+    std::ofstream ofs;
 
-	std::multimap< G4int, InteractionInformation* > mapBlockInteraction;
-	std::set<G4int> setBlockInteraction;
-	std::ofstream ofs;
+    std::vector<G4int> crystalID_vec;
+    std::vector<G4ThreeVector> posInter_vec;
+    std::vector<G4double> edepInCry_vec;
 
-	std::vector<G4int> crystalID_vec;
-	std::vector<G4ThreeVector> posInter_vec;
-	std::vector<G4double>edepInCry_vec;
+    // center of mass interaction of position
+    G4ThreeVector posInterInCrystal;
 
-	//center of mass interaction of position
-	G4ThreeVector posInterInCrystal;
+    G4int eventID;
+    doiPETRunAction* fRunAction;
+    doiPETAnalysis* fAnalysis;
+    G4double totalEdep;
+    G4int blockID, crystalID;
 
-	G4int eventID;
-	doiPETRunAction* fRunAction;
-	doiPETAnalysis* fAnalysis;
-	G4double totalEdep;
-	G4int blockID, crystalID;
+    G4double totalTime;
+    G4double prev_totalTime;
+    G4double timeInterval;
 
-	G4double totalTime;
-	G4double prev_totalTime;
-	G4double timeInterval;
+    G4ThreeVector interactionPos;
+    //
+    G4double interactionTime;
+    G4double timeOfAnnihil;
 
-	G4ThreeVector interactionPos;
-	//
-	G4double interactionTime;
-	G4double timeOfAnnihil;
-
-	G4int numberofInteractions;
-	G4double edep;
-	G4double edepMax;
-	G4double edep_AfterCrystalBlurring;
-
+    G4int numberofInteractions;
+    G4double edep;
+    G4double edepMax;
+    G4double edep_AfterCrystalBlurring;
 };
 
-
-//The following is to get interaction information
+// The following is to get interaction information
 class InteractionInformation
 {
+  public:
+    InteractionInformation() { ; };
+    ~InteractionInformation() { ; };
 
-public:
-	InteractionInformation(){;};
-	~InteractionInformation(){;};
+    // set energy deposition
+    void SetEdep(G4double e) { edep = e; };
 
-	//set energy deposition
-	void SetEdep(G4double e) {edep=e;};
+    // set block number
+    void SetBlockNo(G4int n) { blockNo = n; };
 
-	//set block number
-	void SetBlockNo(G4int n) {blockNo=n;};
+    // set crystal ID (this is continuous numbering of crystals)
+    void SetCrystalNo(G4int n) { crystalNo = n; };
 
-	//set crystal ID (this is continuous numbering of crystals)
-	void SetCrystalNo(G4int n) {crystalNo=n;};
+    // set global time
+    void SetGlobalTime(G4double t) { globalTime = t; };
 
-	//set global time
-	void SetGlobalTime(G4double t){globalTime=t;};
+    // set interaction position with respect to the crystal axis (local position)
+    void SetInteractionPositionInCrystal(G4ThreeVector pos) { crystalPosition = pos; };
 
-	//set interaction position with respect to the crystal axis (local position)
-	void SetInteractionPositionInCrystal(G4ThreeVector pos){crystalPosition = pos;};
+    G4double GetEdep() { return edep; };
+    G4int GetBlockNo() { return blockNo; };
+    G4int GetCrystalNo() { return crystalNo; };
+    G4double GetGlobalTime() { return globalTime; };
 
+    // Interaction position in the detector
+    G4ThreeVector GetInteractionPositionInCrystal() { return crystalPosition; };
 
-	G4double GetEdep() {return edep;};
-	G4int GetBlockNo() {return blockNo;};
-	G4int GetCrystalNo() {return crystalNo;};
-	G4double GetGlobalTime() {return globalTime;};
-
-	//Interaction position in the detector
-	G4ThreeVector GetInteractionPositionInCrystal(){return crystalPosition;};
-
-
-private:
-	G4double edep;
-	G4double globalTime;
-	G4int blockNo;
-	G4int crystalNo;
-	G4ThreeVector crystalPosition;
-
+  private:
+    G4double edep;
+    G4double globalTime;
+    G4int blockNo;
+    G4int crystalNo;
+    G4ThreeVector crystalPosition;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

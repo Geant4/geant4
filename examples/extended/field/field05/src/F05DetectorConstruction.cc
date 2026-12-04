@@ -128,7 +128,8 @@ G4ThreadLocal F05Field* F05DetectorConstruction::fField = nullptr;
 void F05DetectorConstruction::ConstructSDandField()
 
 {
-  if (!fField) {
+  if (!fField)
+  {
     fField = new F05Field();
 
     //     G4RepleteEofM* equation = new G4RepleteEofM(fField);

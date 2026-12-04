@@ -1,7 +1,7 @@
 #
 # Macro file for the test of field03 example
 #
-# It creates the default geometry (simple absorber cylinder )        
+# It creates the default geometry (simple absorber cylinder )
 #
 /tracking/verbose 1
 /run/verbose 1
@@ -55,6 +55,3 @@
 /gun/zvertex  100 mm   # default 0
 #
 /run/beamOn 1
-
-
-

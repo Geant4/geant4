@@ -26,8 +26,8 @@
 /// \file RunAction.hh
 /// \brief Definition of the VtkVis::RunAction class
 
-#ifndef B1RunAction_h
-#define B1RunAction_h 1
+#ifndef B1RUNACTION_H
+#define B1RUNACTION_H
 
 #include "G4Accumulable.hh"
 #include "G4UserRunAction.hh"

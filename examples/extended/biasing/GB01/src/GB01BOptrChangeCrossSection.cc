@@ -43,7 +43,8 @@ GB01BOptrChangeCrossSection::GB01BOptrChangeCrossSection(G4String particleName, 
 {
   fParticleToBias = G4ParticleTable::GetParticleTable()->FindParticle(particleName);
 
-  if (fParticleToBias == nullptr) {
+  if (fParticleToBias == nullptr)
+  {
     G4ExceptionDescription ed;
     ed << "Particle `" << particleName << "' not found !" << G4endl;
     G4Exception("GB01BOptrChangeCrossSection(...)", "exGB01.01", JustWarning, ed);
@@ -68,14 +69,16 @@ void GB01BOptrChangeCrossSection::StartRun()
   // ---------------
   // -- Start by collecting processes under biasing, create needed biasing
   // -- operations and associate these operations to the processes:
-  if (fSetup) {
+  if (fSetup)
+  {
     const G4ProcessManager* processManager = fParticleToBias->GetProcessManager();
     const G4BiasingProcessSharedData* sharedData =
       G4BiasingProcessInterface::GetSharedData(processManager);
     if (sharedData)  // -- sharedData tested, as is can happen a user attaches an operator to a
                      // -- volume but without defined BiasingProcessInterface processes.
     {
-      for (size_t i = 0; i < (sharedData->GetPhysicsBiasingProcessInterfaces()).size(); i++) {
+      for (size_t i = 0; i < (sharedData->GetPhysicsBiasingProcessInterfaces()).size(); i++)
+      {
         const G4BiasingProcessInterface* wrapperProcess =
           (sharedData->GetPhysicsBiasingProcessInterfaces())[i];
         G4String operationName =
@@ -132,12 +135,15 @@ G4VBiasingOperation* GB01BOptrChangeCrossSection::ProposeOccurenceBiasingOperati
   // -- only on the first time the operation is proposed, or if the interaction
   // -- occured. If the interaction did not occur for the process in the previous,
   // -- we update the number of interaction length instead of resampling.
-  if (previousOperation == nullptr) {
+  if (previousOperation == nullptr)
+  {
     operation->SetBiasedCrossSection(XStransformation * analogXS);
     operation->Sample();
   }
-  else {
-    if (previousOperation != operation) {
+  else
+  {
+    if (previousOperation != operation)
+    {
       // -- should not happen !
       G4ExceptionDescription ed;
       ed << " Logic problem in operation handling !" << G4endl;
@@ -145,11 +151,13 @@ G4VBiasingOperation* GB01BOptrChangeCrossSection::ProposeOccurenceBiasingOperati
                   JustWarning, ed);
       return nullptr;
     }
-    if (operation->GetInteractionOccured()) {
+    if (operation->GetInteractionOccured())
+    {
       operation->SetBiasedCrossSection(XStransformation * analogXS);
       operation->Sample();
     }
-    else {
+    else
+    {
       // -- update the 'interaction length' and underneath 'number of interaction lengths'
       // -- for past step  (this takes into accout the previous step cross-section value)
       operation->UpdateForStep(callingProcess->GetPreviousStepSize());

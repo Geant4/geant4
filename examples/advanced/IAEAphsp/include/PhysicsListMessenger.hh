@@ -24,11 +24,11 @@
 // ********************************************************************
 //
 
-#ifndef PhysicsListMessenger_h
-#define PhysicsListMessenger_h 1
+#ifndef PHYSICSLISTMESSENGER_H
+#define PHYSICSLISTMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class PhysicsList;
 class G4UIdirectory;
@@ -37,26 +37,22 @@ class G4UIcmdWithAnInteger;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class PhysicsListMessenger: public G4UImessenger
+class PhysicsListMessenger : public G4UImessenger
 {
-public:
-  
-  PhysicsListMessenger(PhysicsList* );
-  virtual ~PhysicsListMessenger() override;
-    
-  void SetNewValue(G4UIcommand*, G4String) override;
-    
-private:
+  public:
+    PhysicsListMessenger(PhysicsList*);
+    virtual ~PhysicsListMessenger() override;
 
-  PhysicsList*               fPL;
-    
-  G4UIdirectory*             fPhysDir;    
-  G4UIcmdWithAnInteger*      fVerbCmd;
-  G4UIcmdWithAString*        fPhysListCmd;
-    
+    void SetNewValue(G4UIcommand*, G4String) override;
+
+  private:
+    PhysicsList* fPL;
+
+    G4UIdirectory* fPhysDir;
+    G4UIcmdWithAnInteger* fVerbCmd;
+    G4UIcmdWithAString* fPhysListCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

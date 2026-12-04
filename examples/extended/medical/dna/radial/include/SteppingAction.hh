@@ -38,9 +38,10 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef SteppingAction_h
-#define SteppingAction_h 1
+#ifndef STEPPINGACTION_H
+#define STEPPINGACTION_H
 
+#include "G4Types.hh"
 #include "G4UserSteppingAction.hh"
 
 class SteppingAction : public G4UserSteppingAction
@@ -52,6 +53,6 @@ class SteppingAction : public G4UserSteppingAction
     virtual void UserSteppingAction(const G4Step*);
 
   private:
-    G4bool energyFix = false;  
+    G4bool energyFix = false;
 };
 #endif

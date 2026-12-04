@@ -2,7 +2,7 @@
 
 
 ## GDML DETECTOR SENSITIVITY
-                    
+
 This example demonstrates the usage of the GDML auxiliary information for
 associating a sensitive detector to a volume.
 
@@ -18,8 +18,8 @@ A simple GDML files is provided:
 ## HOW TO BUILD THE EXAMPLE ?
 
 - You need to have built the persistency/gdml module by having
-  set the `-DGEANT4_USE_GDML=ON` flag during the CMAKE configuration step, 
-  as well as the `-DXERCESC_ROOT_DIR=path_to_xercesc` flag pointing to 
+  set the `-DGEANT4_USE_GDML=ON` flag during the CMAKE configuration step,
+  as well as the `-DXERCESC_ROOT_DIR=path_to_xercesc` flag pointing to
   the path where the XercesC XML parser package is installed in your system.
 
 - Compile and link to generate the executable (in your CMAKE build directory):
@@ -31,3 +31,8 @@ A simple GDML files is provided:
 ```
 % ./gdml_det auxiliary.gdml
 ```
+
+Additional batch macros:
+
+- `g04.mac`: Run five sets of 20 events through the loaded GDML geometry in different
+  directions, with detailed tracking output for the first two sets.

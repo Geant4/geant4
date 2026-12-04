@@ -35,8 +35,8 @@
 //
 //
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 
 #include "G4DNAAttachment.hh"
 #include "G4DNABornExcitationModel.hh"

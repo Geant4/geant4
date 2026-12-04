@@ -90,19 +90,24 @@ DetectorConstructionMessenger::~DetectorConstructionMessenger()
 
 void DetectorConstructionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fXtalMaterialCmd) {
+  if (command == fXtalMaterialCmd)
+  {
     fTarget->SetMaterial(newValue);
   }
-  if (command == fXtalSizeCmd) {
+  if (command == fXtalSizeCmd)
+  {
     fTarget->SetSizes(fXtalSizeCmd->GetNew3VectorValue(newValue));
   }
-  if (command == fXtalBRCmd) {
+  if (command == fXtalBRCmd)
+  {
     fTarget->SetBR(fXtalBRCmd->GetNew3VectorValue(newValue));
   }
-  if (command == fXtalAngleCmd) {
+  if (command == fXtalAngleCmd)
+  {
     fTarget->SetAngles(fXtalAngleCmd->GetNew3VectorValue(newValue));
   }
-  if (command == fXtalECCmd) {
+  if (command == fXtalECCmd)
+  {
     fTarget->SetEC(newValue);
   }
 }
@@ -113,19 +118,24 @@ G4String DetectorConstructionMessenger::GetCurrentValue(G4UIcommand* command)
 {
   G4String cv;
 
-  if (command == fXtalMaterialCmd) {
+  if (command == fXtalMaterialCmd)
+  {
     cv = fTarget->GetMaterial();
   }
-  if (command == fXtalSizeCmd) {
+  if (command == fXtalSizeCmd)
+  {
     cv = fXtalSizeCmd->ConvertToString(fTarget->GetSizes(), "mm");
   }
-  if (command == fXtalBRCmd) {
+  if (command == fXtalBRCmd)
+  {
     cv = fXtalBRCmd->ConvertToString(fTarget->GetBR(), "m");
   }
-  if (command == fXtalAngleCmd) {
+  if (command == fXtalAngleCmd)
+  {
     cv = fXtalAngleCmd->ConvertToString(fTarget->GetAngles(), "rad");
   }
-  if (command == fXtalECCmd) {
+  if (command == fXtalECCmd)
+  {
     cv = fTarget->GetEC();
   }
   return cv;

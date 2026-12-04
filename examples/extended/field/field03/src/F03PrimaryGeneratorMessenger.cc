@@ -80,16 +80,20 @@ F03PrimaryGeneratorMessenger::~F03PrimaryGeneratorMessenger()
 
 void F03PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fRndmCmd) {
+  if (command == fRndmCmd)
+  {
     fAction->SetRndmFlag(newValue);
   }
-  if (command == fSetXVertexCmd) {
+  if (command == fSetXVertexCmd)
+  {
     fAction->SetXVertex(fSetXVertexCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fSetYVertexCmd) {
+  if (command == fSetYVertexCmd)
+  {
     fAction->SetYVertex(fSetYVertexCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fSetZVertexCmd) {
+  if (command == fSetZVertexCmd)
+  {
     fAction->SetZVertex(fSetZVertexCmd->GetNewDoubleValue(newValue));
   }
 }

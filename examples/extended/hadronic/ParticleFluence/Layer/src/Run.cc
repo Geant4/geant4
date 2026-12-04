@@ -74,10 +74,12 @@ void Run::Merge(const G4Run* aRun)
   fCubicVolumeScoringUpDown = localRun->GetCubicVolumeScoringUpDown();
   fCubicVolumeScoringSide = localRun->GetCubicVolumeScoringSide();
   fNumEvents += localRun->GetNumberOfEvent();
-  for (G4int i = 0; i < SteppingAction::fkNumberCombinations; ++i) {
+  for (G4int i = 0; i < SteppingAction::fkNumberCombinations; ++i)
+  {
     fSteppingArray[i] += localRun->GetSteppingArray()[i];
   }
-  for (G4int i = 0; i < TrackingAction::fkNumberCombinations; ++i) {
+  for (G4int i = 0; i < TrackingAction::fkNumberCombinations; ++i)
+  {
     fTrackingArray1[i] += localRun->GetTrackingArray1()[i];
     fTrackingArray2[i] += localRun->GetTrackingArray2()[i];
   }
@@ -109,10 +111,13 @@ void Run::PrintInfo() const
          << " Number of events = " << floatingNumberOfEvents << G4endl
          << " Conversion factor: fluence from mm^-2 to cm^-2 = " << conversionFactor << G4endl
          << " Particle fluence in unit of cm^-2 :" << G4endl;
-  for (G4int i = 0; i < SteppingAction::fkNumberScoringVolumes; ++i) {
+  for (G4int i = 0; i < SteppingAction::fkNumberScoringVolumes; ++i)
+  {
     G4double factor = (i == 1 ? factorSide : factorUpDown);
-    for (G4int j = 0; j < SteppingAction::fkNumberKinematicRegions; ++j) {
-      for (G4int k = 0; k < SteppingAction::fkNumberParticleTypes; ++k) {
+    for (G4int j = 0; j < SteppingAction::fkNumberKinematicRegions; ++j)
+    {
+      for (G4int k = 0; k < SteppingAction::fkNumberParticleTypes; ++k)
+      {
         G4int index = SteppingAction::GetIndex(i, j, k);
         // G4cout << "(i, j, k)=(" << i << ", " << j << ", " << k << ")  ->" << index;
         G4cout << "   case=" << std::setw(3) << index << "   " << std::setw(12)
@@ -127,9 +132,12 @@ void Run::PrintInfo() const
          << " Extra information: particle production \t \t      <N>      <E_kin> <Sum_Ekin> [MeV]"
          << G4endl;
   const G4double normalization = 1.0 / floatingNumberOfEvents;
-  for (G4int i = 0; i < TrackingAction::fkNumberScoringVolumes; ++i) {
-    for (G4int j = 0; j < TrackingAction::fkNumberKinematicRegions; ++j) {
-      for (G4int k = 0; k < TrackingAction::fkNumberParticleTypes; ++k) {
+  for (G4int i = 0; i < TrackingAction::fkNumberScoringVolumes; ++i)
+  {
+    for (G4int j = 0; j < TrackingAction::fkNumberKinematicRegions; ++j)
+    {
+      for (G4int k = 0; k < TrackingAction::fkNumberParticleTypes; ++k)
+      {
         G4int index = TrackingAction::GetIndex(i, j, k);
         // G4cout << "(i, j, k)=(" << i << ", " << j << ", " << k << ")  ->" << index;
         G4cout << "   case=" << std::setw(3) << index << "   " << std::setw(12)
@@ -151,7 +159,8 @@ void Run::PrintInfo() const
 void Run::SetSteppingArray(
   const std::array<G4double, SteppingAction::fkNumberCombinations>& inputArray)
 {
-  for (G4int i = 0; i < SteppingAction::fkNumberCombinations; ++i) {
+  for (G4int i = 0; i < SteppingAction::fkNumberCombinations; ++i)
+  {
     fSteppingArray[i] = inputArray[i];
   }
 }
@@ -161,7 +170,8 @@ void Run::SetSteppingArray(
 void Run::SetTrackingArray1(
   const std::array<G4long, TrackingAction::fkNumberCombinations>& inputArray)
 {
-  for (G4int i = 0; i < TrackingAction::fkNumberCombinations; ++i) {
+  for (G4int i = 0; i < TrackingAction::fkNumberCombinations; ++i)
+  {
     fTrackingArray1[i] = inputArray[i];
   }
 }
@@ -171,7 +181,8 @@ void Run::SetTrackingArray1(
 void Run::SetTrackingArray2(
   const std::array<G4double, TrackingAction::fkNumberCombinations>& inputArray)
 {
-  for (G4int i = 0; i < TrackingAction::fkNumberCombinations; ++i) {
+  for (G4int i = 0; i < TrackingAction::fkNumberCombinations; ++i)
+  {
     fTrackingArray2[i] = inputArray[i];
   }
 }

@@ -35,7 +35,7 @@
 //
 // --------------------------------------------------------------
 #ifndef INCLUDE_MCTRUTHEVENTACTION_H
-#define INCLUDE_MCTRUTHEVENTACTION_H 1
+#define INCLUDE_MCTRUTHEVENTACTION_H
 
 #include "MCTruthManager.hh"
 

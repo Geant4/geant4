@@ -44,7 +44,7 @@ Aug 27, 2013 G. Cosmo (exampleRE04-V09-06-03)
 - Added G4Ellipsoid among solids enabled for parameterisation
 
 Apr 05, 2013 A. Dotti (exampleRE04-V09-06-02)
-  Migration to new API of physics list needed for G4MT  
+  Migration to new API of physics list needed for G4MT
 
 Feb 15, 2013 I. Hrivnacova
 - Applied coding guidelines (data members initialization)
@@ -64,7 +64,7 @@ Oct. 8, 2012 A.Kimura (exampleRE04-V09-05-00)
 
 Nov. 11, 2011 G.Folger (exampleRE04-V09-04-03)
 -  Add a batch.mac, to run in batch without graphics window
- 
+
 Nov. 11, 2011 G.Folger (exampleRE04-V09-04-02)
 -  Correct name in CMakeList.txt to RE04
 
@@ -73,4 +73,3 @@ Nov. 09, 2011 M.Asai   (exampleRE04-V09-04-01)
 
 Nov. 07, 2011 M.Asai   (exampleRE04-V09-04-00)
 - Introducing this example.
-

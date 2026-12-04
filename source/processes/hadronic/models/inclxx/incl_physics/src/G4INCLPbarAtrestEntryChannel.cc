@@ -255,8 +255,7 @@ namespace G4INCL {
         ed << " Data missing: set environment variable G4INCLDATA\n"
            << " to point to the directory containing data files needed\n"
            << " by the INCL++ model" << G4endl;
-           G4Exception("G4INCLDataFile::readData()","rawppbarFS.dat, ...",
-                FatalException, ed);
+           G4Exception("G4INCLDataFile::readData()","rawppbarFS.dat, ...",FatalException, ed);
       }
       const G4String& dataPath0{G4FindDataDir("G4INCLDATA")};
       const G4String& dataPathppbar(dataPath0 + "/rawppbarFS.dat");
@@ -527,7 +526,6 @@ namespace G4INCL {
       }
     }
 
-    // Correction to the Q-value of the entering particle
     G4int stra = theNucleus->getS(); 
     G4double energyOfMesonStar;
     if(theNucleus->isNucleusNucleusCollision()==false){//antiProton

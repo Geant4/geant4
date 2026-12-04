@@ -17,7 +17,7 @@ electron equilibrium when needed.
 At each event, a random track hit defines a spherical scoring site; weighted
 sampling is then used to estimate energy imparted and related quantities.
 
-**Reference paper of this example:** 
+**Reference paper of this example:**
 - Front. Phys. 9 (2021) 726787
 
 This example is provided by the Geant4-DNA collaboration.
@@ -163,13 +163,83 @@ G4EmDNAPhysics_option2, proton beam at 20.13 MeV from z = -50.99 um, sites radiu
 of 0.5 um, and 20 events. See the file for details and as a template.
 
 
-## 8. Notes and limitations
+## 8. Post-processing
+
+After running the simulation, the ROOT output file must be post-processed with
+the provided ROOT macro `processMicrotrack.C`. Three things happen there:
+
+1. **Normalization of the microdosimetric distributions.** The analysis manager
+stores `fe`, `fy` and `fz` as raw weighted counts per bin, and the energy,
+lineal energy and specific energy histograms use *logarithmic* binning. Bin
+counts are therefore not proportional to the probability density: the bin width
+grows by a factor of ten every decade. The macro divides each histogram by its
+bin width and by the total weight of the corresponding `f(x)`, so that
+
+   - `fe`, `fy`, `fz` become the frequency distributions, with unit area,
+   - `efe`, `yfy`, `zfz` become `x f(x)`, whose integral is the frequency-mean
+     value `x_F`,
+   - `e2fe`, `y2fy`, `z2fz` become `x^2 f(x)`, whose integral is `x_F * x_D`.
+
+   Note that the three histograms of a family share one single normalization
+constant, taken from `f(x)`: normalizing each one to its own area would break
+the relation between them. The `x_F` and `x_D` values obtained by integration
+are printed for comparison with those reported by `RunAction::EndOfRunAction`
+at the end of the run. Counter histograms (`Nsel`, `Nsite`, `Nint`, `KinE_in`,
+`KinE_out`, `Nsite_vs_e`) are left as raw counts.
+
+2. **Axis titles on all histograms.** `RunAction` books the histograms with a
+title but without axis titles, so the macro labels every axis with its quantity
+and unit. For example, `fy` gets `y (keV/um)` on the x axis and
+`f(y) ((keV/um)^-1)` on the y axis, and the counters get `Counts` on the y
+axis. The TH2 `Nsite_vs_e` also gets a title on its z axis (`Counts`).
+
+3. **A canvas per histogram**, stored in a `plots` directory inside the file,
+with the axis scales already set. In ROOT the logarithmic scale is a property
+of the pad, not of the histogram, so there is no way for a TH1 to carry it:
+storing the canvases is what makes the file open with the right scales. Double
+click any of them in a `TBrowser` and the histogram is shown as it is meant to
+be read - log-log for the frequency distributions, log x for the rest of the
+distributions, linear for the counters - and zoomed on the populated part of
+the range, since the energy histograms are booked over eight decades and most
+of them are empty. The histograms themselves are stored whole, unzoomed.
+
+   Note that the statistics box is switched off for the nine normalized
+distributions. Once a histogram is divided by the bin width, the entries and
+the mean reported by ROOT are no longer the number of events and the
+frequency-mean value: `TH1::Scale` recomputes them from the weights, so that
+box would only mislead. The frequency- and dose-mean values are the ones
+printed at the end of the run and by this macro.
+
+Run it from the build directory in a ROOT session:
+
+```bash
+root -l 'processMicrotrack.C("microtrack.root")'
+```
+
+Or interactively:
+
+```bash
+root
+.x processMicrotrack.C
+```
+
+The file is edited in place. A `microtrackNormalization` object is written into
+it, so that running the macro a second time does not normalize the histograms
+twice.
+
+**NOTE: When several runs are to be combined, merge them with `hadd` before
+running this macro**, since normalized distributions cannot be added. Should
+that happen anyway, the macro reports it: a file carrying the marker whose
+distributions no longer have unit area is flagged as suspect.
+
+
+## 9. Notes and limitations
 
 - Site selection uses a random hit within the Hit Selection Region; events
 with no eligible hits are skipped from analysis.
 
 
-## 9. Acknowledgments and citations
+## 10. Acknowledgments and citations
 
 This example is provided by the Geant4-DNA collaboration.
 Please cite the publications listed above.

@@ -29,7 +29,7 @@
 // --------------------------------------------------------------
 //
 // Code developed by:
-// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues 
+// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues
 //
 //   **********************************************
 //   *        UltraDetectorConstruction.hh
@@ -43,12 +43,11 @@
 //    The main part of the UVscope definition is the Fresnel lens construction based
 //    on the UltraFresnelLens class.
 //
-#ifndef UltraDetectorConstruction_h
-#define UltraDetectorConstruction_h 1
+#ifndef ULTRADETECTORCONSTRUCTION_H
+#define ULTRADETECTORCONSTRUCTION_H
 
-#include "globals.hh"
 #include "G4VUserDetectorConstruction.hh"
-
+#include "globals.hh"
 
 class G4VPhysicalVolume;
 class G4LogicalVolume;
@@ -61,41 +60,39 @@ class UltraFresnelLens;
 
 class UltraDetectorConstruction : public G4VUserDetectorConstruction
 {
- 
-public:
-  UltraDetectorConstruction();
-  ~UltraDetectorConstruction();
-  
-public:
-  G4VPhysicalVolume* Construct();
-  void ConstructSDandField();
-  void SetReflectionType(G4String);  
+  public:
+    UltraDetectorConstruction();
+    ~UltraDetectorConstruction();
 
-  inline G4double GetLambdaMin() const {return lambda_min;}
-  inline G4double GetLambdaMax() const {return lambda_max;}
-  
-private:
-  
-  // Methods to build ULTRA
-  void ConstructUVscope();
-  void ConstructReflector();
-  void SetReflectorOpticalProperties();
+  public:
+    G4VPhysicalVolume* Construct();
+    void ConstructSDandField();
+    void SetReflectionType(G4String);
 
-  // Material definitions
-  void ConstructTableMaterials();
+    inline G4double GetLambdaMin() const { return lambda_min; }
+    inline G4double GetLambdaMax() const { return lambda_max; }
 
-private:
-  UltraDetectorMessenger *fDetectorMessenger;
-  G4VPhysicalVolume *fWorld_phys ;
-  UltraFresnelLens  *FresnelLens ;
-  G4OpticalSurface  *fReflectorOpticalSurface;
-  G4LogicalVolume   *logicalPMT;
-  G4LogicalVolume   *fReflectorLog;
-  G4String fReflectionType;
-  G4bool fIsReflectorConstructed;
-    
-  G4double lambda_min ;
-  G4double lambda_max ;
+  private:
+    // Methods to build ULTRA
+    void ConstructUVscope();
+    void ConstructReflector();
+    void SetReflectorOpticalProperties();
+
+    // Material definitions
+    void ConstructTableMaterials();
+
+  private:
+    UltraDetectorMessenger* fDetectorMessenger;
+    G4VPhysicalVolume* fWorld_phys;
+    UltraFresnelLens* FresnelLens;
+    G4OpticalSurface* fReflectorOpticalSurface;
+    G4LogicalVolume* logicalPMT;
+    G4LogicalVolume* fReflectorLog;
+    G4String fReflectionType;
+    G4bool fIsReflectorConstructed;
+
+    G4double lambda_min;
+    G4double lambda_max;
 };
 
-#endif 
+#endif

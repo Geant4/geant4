@@ -35,7 +35,7 @@
 #include "G4TRNtupleManager.hh"
 #include "globals.hh"
 
-#include "toolx/raxml"
+#include "toolx/raxml.hh"
 
 #include <string_view>
 #include <utility>

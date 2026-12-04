@@ -6,6 +6,15 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-09-09 Gabriele Cosmo (vis_toolssg-V11-04-04)
+- G4ToolsSGQtGLESViewer.hh, G4ToolsSGQtZBViewer.hh: restrict FinishView() to the
+  widget's Qt thread, deferring painting from the visualization sub-thread to
+  the end-of-run refresh. Fixes the /run/beamOn deadlock observed in test202
+  on macOS when the GUI thread waits for the visualization sub-thread to finish.
+
+## 2026-09-03 Ben Morgan (vis_toolssg-V11-04-03)
+- Update use of G4tools headers to use .hh extension
+
 ## 2026-02-11 Guy Barrand (vis_toolssg-V11-04-02)
 - G4ToolsSGSceneHandler.hh,.cc: add EmptyTrash(), fpTrash group: add a "trash group" logic to
   handle properly, especially in multi-thread, the deletion of "gstos" (=graphics storage), as textures,
@@ -88,7 +97,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   - All events are displayed at end of run.
   - Of course, change of style, time evolution, view cloning, etc., only
     operates on kept events, as before.
-  
+
 ## 2025-05-25 John Allison (vis_toolssg-V11-03-04)
 - G4ToolsSGSceneHandler.cc:
   - Respect line width in vis attributes and view parameters.

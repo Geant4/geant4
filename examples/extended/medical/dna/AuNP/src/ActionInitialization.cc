@@ -44,13 +44,15 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void ActionInitialization::BuildForMaster() const {
+void ActionInitialization::BuildForMaster() const
+{
   SetUserAction(new RunAction());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void ActionInitialization::Build() const {
+void ActionInitialization::Build() const
+{
   const auto primary = new PrimaryGeneratorAction();
   SetUserAction(primary);
   SetUserAction(new RunAction());
@@ -59,7 +61,8 @@ void ActionInitialization::Build() const {
   SetUserAction(new SteppingAction());
   SetUserAction(new StackingAction());
   // chemistry part
-  if (G4DNAChemistryManager::IsActivated()) {
+  if (G4DNAChemistryManager::IsActivated())
+  {
     G4Scheduler::Instance()->SetUserAction(new TimeStepAction());
   }
 }

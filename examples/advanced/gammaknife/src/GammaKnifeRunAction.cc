@@ -24,20 +24,21 @@
 // ********************************************************************
 //
 
-#include "G4Timer.hh"
 #include "GammaKnifeRunAction.hh"
+
+#include "GammaKnifeDetectorConstruction.hh"
+#include "GammaKnifeRunAction.hh"
+
 #include "G4Run.hh"
 #include "G4RunManager.hh"
-#include "G4UImanager.hh"
-#include "G4ios.hh"
-#include "GammaKnifeDetectorConstruction.hh"
 #include "G4SDManager.hh"
 #include "G4ScoringManager.hh"
-#include <ctime>
 #include "G4SystemOfUnits.hh"
+#include "G4Timer.hh"
+#include "G4UImanager.hh"
+#include "G4ios.hh"
 
-
-#include "GammaKnifeRunAction.hh"
+#include <ctime>
 
 ////////////////////////////////////////////////////////////////////////
 
@@ -51,37 +52,31 @@ GammaKnifeRunAction::GammaKnifeRunAction(G4bool /*isOnMaster*/)
 ////////////////////////////////////////////////////////////////////////
 
 GammaKnifeRunAction::~GammaKnifeRunAction()
-{ 
+{
   delete timer;
 }
 
 ////////////////////////////////////////////////////////////////////////
 
 void GammaKnifeRunAction::BeginOfRunAction(const G4Run* aRun)
-{ 	
-   G4RunManager::GetRunManager()->SetRandomNumberStore(true);
-   G4cout << "Run " << aRun -> GetRunID() << " starts ..." << G4endl;
+{
+  G4RunManager::GetRunManager()->SetRandomNumberStore(true);
+  G4cout << "Run " << aRun->GetRunID() << " starts ..." << G4endl;
 
-   timer->Start();  
+  timer->Start();
 }
 
 ////////////////////////////////////////////////////////////////////////
 
 void GammaKnifeRunAction::EndOfRunAction(const G4Run* aRun)
 {
-
   timer->Stop();
- 
-  G4double time_real = timer -> GetRealElapsed();
-  G4double time_user = timer -> GetUserElapsed();
-  
+
+  G4double time_real = timer->GetRealElapsed();
+  G4double time_user = timer->GetUserElapsed();
+
   sum_real = sum_real + time_real;
   sum_user = sum_user + time_user;
-  G4cout << "\t  User TOT = " << sum_user << 
-  "\t  Real TOT = "  << sum_real <<  G4endl;
-  G4cout << " Summary of Run " << aRun -> GetRunID() <<" :"<< G4endl;
-
+  G4cout << "\t  User TOT = " << sum_user << "\t  Real TOT = " << sum_real << G4endl;
+  G4cout << " Summary of Run " << aRun->GetRunID() << " :" << G4endl;
 }
-
-
-

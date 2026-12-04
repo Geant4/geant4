@@ -44,11 +44,11 @@
 
 #include "Run.hh"
 
+#include "G4DNAChemistryManager.hh"
 #include "G4Run.hh"
 #include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4UnitsTable.hh"
-#include "G4DNAChemistryManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
@@ -56,14 +56,16 @@ extern std::ofstream out;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-G4Run *RunAction::GenerateRun() {
+G4Run* RunAction::GenerateRun()
+{
   const auto run = new Run();
   return run;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-void RunAction::BeginOfRunAction(const G4Run *run) {
+void RunAction::BeginOfRunAction(const G4Run* run)
+{
   // ensure that the chemistry is notified!
   if (G4DNAChemistryManager::GetInstanceIfExists() != nullptr)
     G4DNAChemistryManager::GetInstanceIfExists()->BeginOfRunAction(run);
@@ -75,55 +77,66 @@ void RunAction::BeginOfRunAction(const G4Run *run) {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-void RunAction::EndOfRunAction(const G4Run *run) {
+void RunAction::EndOfRunAction(const G4Run* run)
+{
   // ensure that the chemistry is notified!
   if (G4DNAChemistryManager::GetInstanceIfExists() != nullptr)
     G4DNAChemistryManager::GetInstanceIfExists()->EndOfRunAction(run);
 
   const G4int nofEvents = run->GetNumberOfEvent();
-  if (nofEvents == 0) { return; }
+  if (nofEvents == 0)
+  {
+    return;
+  }
 
   // results
   //
-  const auto chem6Run = static_cast<const Run *>(run);
+  const auto chem6Run = static_cast<const Run*>(run);
   const G4double sumDose = chem6Run->GetSumDose();
 
   // print
   //
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     G4cout << G4endl << "--------------------End of Global Run-----------------------" << G4endl
-        << "  The run has " << nofEvents << " events " << G4endl;
+           << "  The run has " << nofEvents << " events " << G4endl;
 
-    ScoreSpecies *masterScorer = dynamic_cast<ScoreSpecies *>(chem6Run->GetPrimitiveScorer());
+    ScoreSpecies* masterScorer = dynamic_cast<ScoreSpecies*>(chem6Run->GetPrimitiveScorer());
 
     G4cout << "Number of events recorded by the species scorer = "
-        << masterScorer->GetNumberOfRecordedEvents() << G4endl;
+           << masterScorer->GetNumberOfRecordedEvents() << G4endl;
 
     // LET
-    const auto aRun = (Run *) run;
-    const G4THitsMap<G4double> *totLET = aRun->GetLET();
+    const auto aRun = (Run*)run;
+    const G4THitsMap<G4double>* totLET = aRun->GetLET();
     const G4int nOfEvent = totLET->entries();
     G4double LET_mean = 0;
     G4double LET_square = 0;
-    for (G4int i = 0; i < nOfEvent; i++) {
-      const G4double *LET = (*totLET)[i];
+    for (G4int i = 0; i < nOfEvent; i++)
+    {
+      const G4double* LET = (*totLET)[i];
       if (!LET) continue;
       LET_mean += *LET;
       LET_square += (*LET) * (*LET);
     }
-    if (nOfEvent > 0) {
+    if (nOfEvent > 0)
+    {
       LET_mean /= nOfEvent;
       G4double variance = (LET_square / nOfEvent) - std::pow(LET_mean, 2);
-      if (variance < 0) {
+      if (variance < 0)
+      {
         variance = 0;
       }
       LET_square = std::sqrt(variance);
     }
 
-    if (nOfEvent > 1) {
+    if (nOfEvent > 1)
+    {
       out << std::setw(12) << "LET" << std::setw(12) << LET_mean << std::setw(12) << "LET_SD"
           << std::setw(12) << LET_square / (nOfEvent - 1) << '\n';
-    } else {
+    }
+    else
+    {
       out << std::setw(12) << "LET" << std::setw(12) << LET_mean << std::setw(12) << "LET_SD"
           << std::setw(12) << LET_square << '\n';
     }
@@ -131,13 +144,15 @@ void RunAction::EndOfRunAction(const G4Run *run) {
     masterScorer->OutputAndClear();
 
     out << '\n';
-  } else {
+  }
+  else
+  {
     G4cout << G4endl << "--------------------End of Local Run------------------------" << G4endl
-        << "  The run has " << nofEvents << " events" << G4endl;
+           << "  The run has " << nofEvents << " events" << G4endl;
   }
 
   G4cout << " Total energy deposited in the world volume : " << sumDose / eV << " eV" << G4endl
-      << " ------------------------------------------------------------" << G4endl << G4endl;
+         << " ------------------------------------------------------------" << G4endl << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....

@@ -26,31 +26,29 @@
 // Please cite the following paper if you use this software
 // Nucl.Instrum.Meth.B260:20-27, 2007
 
-#ifndef DetectorMessenger_h
-#define DetectorMessenger_h 1
+#ifndef DETECTORMESSENGER_H
+#define DETECTORMESSENGER_H
 
-#include "G4UImessenger.hh"
-#include "G4UIcmdWithAnInteger.hh"
 #include "G4UIcmdWithADouble.hh"
+#include "G4UIcmdWithAnInteger.hh"
 #include "G4UIcmdWithoutParameter.hh"
+#include "G4UImessenger.hh"
 
 class DetectorConstruction;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class DetectorMessenger: public G4UImessenger
+class DetectorMessenger : public G4UImessenger
 {
   public:
-  
-    DetectorMessenger(DetectorConstruction* );
-   ~DetectorMessenger();
-    
+    DetectorMessenger(DetectorConstruction*);
+    ~DetectorMessenger();
+
     void SetNewValue(G4UIcommand*, G4String);
-    
+
   private:
-  
-    DetectorConstruction*   fDetector;
-   
+    DetectorConstruction* fDetector;
+
     G4UIdirectory* fQuadDir;
     G4UIcmdWithADouble* fG1Cmd;
     G4UIcmdWithADouble* fG2Cmd;
@@ -62,4 +60,3 @@ class DetectorMessenger: public G4UImessenger
     G4UIcmdWithAnInteger* fCoefCmd;
 };
 #endif
-

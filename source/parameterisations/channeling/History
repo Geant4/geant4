@@ -68,7 +68,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   updates in defaults; some bugs were corrected
 - The electromagnetic shower in W was simulated and preliminarly
   validated with experimental data from Eur. Phys. J. C 82, 699 (2022)
-- Added the Crystalline Undulator (CU) as a periodically bent crystal 
+- Added the Crystalline Undulator (CU) as a periodically bent crystal
   to the internal crystal geometry (still needs to be validated).
 
 ## 2023-06-15 Gabriele Cosmo (fastsimchanneling-V11-01-02)

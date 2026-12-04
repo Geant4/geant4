@@ -67,11 +67,13 @@ PhysicsListMessenger::~PhysicsListMessenger()
 
 void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fRCmd) {
+  if (command == fRCmd)
+  {
     fPhysicsList->GetRange(fRCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fListCmd) {
+  if (command == fListCmd)
+  {
     fPhysicsList->AddPhysicsList(newValue);
   }
 }

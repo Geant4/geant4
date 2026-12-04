@@ -38,11 +38,11 @@
 //    Ultra Physics List class; Standard and Low Energy EM processes are defined for
 //    the relevant particles. Optical processes are declared.
 //
-#ifndef UltraPhysicsList_H
-#define UltraPhysicsList_H 1
+#ifndef ULTRAPHYSICSLIST_H
+#define ULTRAPHYSICSLIST_H
 
-#include "globals.hh"
 #include "G4VModularPhysicsList.hh"
+#include "globals.hh"
 
 class UltraPhysicsList : public G4VModularPhysicsList
 {
@@ -57,23 +57,22 @@ class UltraPhysicsList : public G4VModularPhysicsList
     void SetCuts();
 
   private:
+    // hide assignment operator
+    UltraPhysicsList& operator=(const UltraPhysicsList& right);
+    UltraPhysicsList(const UltraPhysicsList&);
 
-  // hide assignment operator
-  UltraPhysicsList & operator=(const UltraPhysicsList &right);
-  UltraPhysicsList(const UltraPhysicsList&);
+    G4VPhysicsConstructor* fEmPhysicsList;
+    G4VPhysicsConstructor* fOpPhysicsList;
+    G4VPhysicsConstructor* fDecayPhysicsList;
+    G4String fEmName;
 
-  G4VPhysicsConstructor*  fEmPhysicsList;
-  G4VPhysicsConstructor*  fOpPhysicsList;
-  G4VPhysicsConstructor*  fDecayPhysicsList;
-  G4String fEmName;
+    G4int fVerboseLebel;
+    G4int fMaxNumPhotonStep;
 
-  G4int fVerboseLebel;
-  G4int fMaxNumPhotonStep;
-
-  G4bool fHelIsRegisted;
-  G4bool fBicIsRegisted;
-  G4bool fGnucIsRegisted;
-  G4bool fStopIsRegisted;
+    G4bool fHelIsRegisted;
+    G4bool fBicIsRegisted;
+    G4bool fGnucIsRegisted;
+    G4bool fStopIsRegisted;
 };
 
 #endif

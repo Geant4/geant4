@@ -105,7 +105,7 @@ int main(int argc, char** argv)
   G4String fileName = "";
   G4String command = "/control/execute ";
 
-  if (ui) // interactive mode
+  if (ui)  // interactive mode
   {
     G4Random::setTheSeed(fSeed);
     uiManager->ApplyCommand("/control/execute init_vis.in");

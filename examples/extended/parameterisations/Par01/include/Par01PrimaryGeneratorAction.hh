@@ -26,8 +26,8 @@
 /// \file Par01PrimaryGeneratorAction.hh
 /// \brief Definition of the Par01PrimaryGeneratorAction class
 
-#ifndef Par01PrimaryGeneratorAction_h
-#define Par01PrimaryGeneratorAction_h 1
+#ifndef PAR01PRIMARYGENERATORACTION_H
+#define PAR01PRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 

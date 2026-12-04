@@ -36,13 +36,13 @@ if(NOT PROJECT_NAME MATCHES "Geant4|py8decayer")
 endif()
 
 # Look for the header file
-find_path(Pythia8_INCLUDE_DIR 
+find_path(Pythia8_INCLUDE_DIR
   NAMES Pythia8/Pythia.h
   HINTS ${Pythia8_ROOT}/include)
 
 if(NOT Pythia8_LIBRARY)
   find_library(Pythia8_LIBRARY
-    NAMES pythia8 Pythia8 
+    NAMES pythia8 Pythia8
     HINTS ${Pythia8_ROOT}/lib ${Pythia8_ROOT}/lib64)
 endif()
 
@@ -59,7 +59,7 @@ endif()
 # handle the QUIETLY and REQUIRED arguments and set Pythia8_FOUND to TRUE if
 # all listed variables are TRUE
 include(FindPackageHandleStandardArgs)
-find_package_handle_standard_args(Pythia8 
+find_package_handle_standard_args(Pythia8
   REQUIRED_VARS Pythia8_INCLUDE_DIR Pythia8_LIBRARY
   VERSION_VAR Pythia8_VERSION)
 

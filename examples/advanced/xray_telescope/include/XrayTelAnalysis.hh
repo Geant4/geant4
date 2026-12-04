@@ -25,8 +25,8 @@
 //
 //
 //
-// Author: A. Pfeiffer (Andreas.Pfeiffer@cern.ch) 
-//         
+// Author: A. Pfeiffer (Andreas.Pfeiffer@cern.ch)
+//
 //
 // History:
 // -----------
@@ -36,60 +36,57 @@
 // -------------------------------------------------------------------
 // Class description:
 // Example of analysis in a simulation application (histograms, ntuples etc.)
-// This class follows the singleton design pattern; 
-// it is responsible for the analysis management and algorithms 
+// This class follows the singleton design pattern;
+// it is responsible for the analysis management and algorithms
 //
 // -------------------------------------------------------------------
 
 #ifndef G4PROCESSTESTANALYSIS_HH
 #define G4PROCESSTESTANALYSIS_HH
 
-#include "globals.hh"
-#include "G4ios.hh"
 #include "G4AnalysisManager.hh"
+#include "G4ios.hh"
+#include "globals.hh"
 
 class G4Track;
 
 class XrayTelAnalysis
 {
-public:
+  public:
+    ~XrayTelAnalysis();
 
-  ~XrayTelAnalysis();
+    void book(G4bool isMaster);
 
-  void book(G4bool isMaster);
-  
-  void finish(G4bool isMaster);
-  
-  void analyseStepping(const G4Track& track, G4bool entering);
+    void finish(G4bool isMaster);
 
-  static XrayTelAnalysis* getInstance();
+    void analyseStepping(const G4Track& track, G4bool entering);
 
-  void Update(G4double energy,G4int threadID);
+    static XrayTelAnalysis* getInstance();
 
-private:
+    void Update(G4double energy, G4int threadID);
 
-  XrayTelAnalysis();
+  private:
+    XrayTelAnalysis();
 
-  static XrayTelAnalysis* instance;
+    static XrayTelAnalysis* instance;
 
-  // Quantities for the ntuple
-  G4double eKin;
-  G4double x;
-  G4double y;
-  G4double z;
-  G4double dirX;
-  G4double dirY;
-  G4double dirZ;
+    // Quantities for the ntuple
+    G4double eKin;
+    G4double x;
+    G4double y;
+    G4double z;
+    G4double dirX;
+    G4double dirY;
+    G4double dirZ;
 
-  G4String asciiFileName;
-  G4String histFileName;
-  
-  std::ofstream *asciiFile;
+    G4String asciiFileName;
+    G4String histFileName;
 
-  //global counters: log separately for each thread (or sequential)
-  std::map<G4int,G4int> *nEnteringTracks;
-  std::map<G4int,G4double> *totEnteringEnergy;
+    std::ofstream* asciiFile;
 
+    // global counters: log separately for each thread (or sequential)
+    std::map<G4int, G4int>* nEnteringTracks;
+    std::map<G4int, G4double>* totEnteringEnergy;
 };
 
-#endif 
+#endif

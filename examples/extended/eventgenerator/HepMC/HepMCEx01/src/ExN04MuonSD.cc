@@ -56,7 +56,8 @@ void ExN04MuonSD::Initialize(G4HCofThisEvent* HCE)
 {
   static int HCID = -1;
   fMuonCollection = new ExN04MuonHitsCollection(SensitiveDetectorName, collectionName[0]);
-  if (HCID < 0) {
+  if (HCID < 0)
+  {
     HCID = GetCollectionID(0);
   }
   HCE->AddHitsCollection(HCID, fMuonCollection);
@@ -72,7 +73,8 @@ G4bool ExN04MuonSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
   ExN04MuonHit* aHit;
   int nHit = fMuonCollection->entries();
   G4ThreeVector hitpos = aStep->GetPreStepPoint()->GetPosition();
-  for (int i = 0; i < nHit; i++) {
+  for (int i = 0; i < nHit; i++)
+  {
     aHit = (*fMuonCollection)[i];
     G4ThreeVector pos = aHit->GetPos();
     G4double dist2 =

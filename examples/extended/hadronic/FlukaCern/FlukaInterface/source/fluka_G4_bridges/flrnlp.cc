@@ -43,7 +43,8 @@
 
 void flrnlp_(G4double rndvec[], const G4int& nvect)
 {
-  for (G4int randomNumberIndex = 0; randomNumberIndex < nvect; ++randomNumberIndex) {
+  for (G4int randomNumberIndex = 0; randomNumberIndex < nvect; ++randomNumberIndex)
+  {
     rndvec[randomNumberIndex] = G4UniformRand();
   }
 }

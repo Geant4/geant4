@@ -24,76 +24,75 @@
 // ********************************************************************
 //
 // This example is provided by the Geant4-DNA collaboration
-// Any report or published results obtained using the Geant4-DNA software 
+// Any report or published results obtained using the Geant4-DNA software
 // shall cite the following Geant4-DNA collaboration publication:
 // Med. Phys. 37 (2010) 4692-4708
 // The Geant4-DNA web site is available at http://geant4-dna.org
-// 
+//
 // If you use this example, please cite the following publication:
 // Rad. Prot. Dos. 133 (2009) 2-11
 //
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
 #include "DetectorConstruction.hh"
+
 #include "G4UserRunAction.hh"
-//#include "G4ThreeVector.hh"
+// #include "G4ThreeVector.hh"
 
 class G4Run;
 
 class RunAction : public G4UserRunAction
 {
-public:
-  
-  explicit RunAction(const DetectorConstruction*);
-  ~RunAction() override;
+  public:
+    explicit RunAction(const DetectorConstruction*);
+    ~RunAction() override;
 
-  void BeginOfRunAction(const G4Run*) override;
-  void EndOfRunAction(const G4Run*) override;
-    
-  void  SetRndmFreq(G4int val) {fSaveRndm = val;}
-  G4int GetRndmFreq()    const {return fSaveRndm;}
+    void BeginOfRunAction(const G4Run*) override;
+    void EndOfRunAction(const G4Run*) override;
 
-  void AddDoseN(G4double dose) {fDoseN += dose;}
-  void SetDoseN(G4double dose) {fDoseN = dose;}
-  G4double GetDoseN()    const {return fDoseN;}
+    void SetRndmFreq(G4int val) { fSaveRndm = val; }
+    G4int GetRndmFreq() const { return fSaveRndm; }
 
-  void AddDoseC(G4double dose) {fDoseC += dose;}
-  void SetDoseC(G4double dose) {fDoseC = dose;}
-  G4double GetDoseC()    const {return fDoseC;}
+    void AddDoseN(G4double dose) { fDoseN += dose; }
+    void SetDoseN(G4double dose) { fDoseN = dose; }
+    G4double GetDoseN() const { return fDoseN; }
 
-  G4int GetNumEvent()    const {return fNumEvent;}
-  void SetNumEvent(G4int i)    {fNumEvent = i;}
+    void AddDoseC(G4double dose) { fDoseC += dose; }
+    void SetDoseC(G4double dose) { fDoseC = dose; }
+    G4double GetDoseC() const { return fDoseC; }
 
-  G4int GetNbOfHitsGas() const {return fNbOfHitsGas;}
-  void AddNbOfHitsGas()        {fNbOfHitsGas = fNbOfHitsGas+1;}
+    G4int GetNumEvent() const { return fNumEvent; }
+    void SetNumEvent(G4int i) { fNumEvent = i; }
 
-  void SetMassNucleus(G4double mN) {fMassNucleus = mN;}
-  G4double GetMassNucleus()  const {return fMassNucleus;}
+    G4int GetNbOfHitsGas() const { return fNbOfHitsGas; }
+    void AddNbOfHitsGas() { fNbOfHitsGas = fNbOfHitsGas + 1; }
 
-  void SetMassCytoplasm(G4double mC) {fMassCytoplasm = mC;}
-  G4double GetMassCytoplasm()  const {return fMassCytoplasm;}
+    void SetMassNucleus(G4double mN) { fMassNucleus = mN; }
+    G4double GetMassNucleus() const { return fMassNucleus; }
 
-  void AddDoseBox(G4int i, G4double x) {fDose3DDose[i] +=x;}
-  G4double GetDoseBox(G4int i)   const {return fDose3DDose[i];}
-  
-  G4ThreeVector GetVectCell(G4int i) const {return fMapVoxels[i];}
+    void SetMassCytoplasm(G4double mC) { fMassCytoplasm = mC; }
+    G4double GetMassCytoplasm() const { return fMassCytoplasm; }
 
-private:
+    void AddDoseBox(G4int i, G4double x) { fDose3DDose[i] += x; }
+    G4double GetDoseBox(G4int i) const { return fDose3DDose[i]; }
 
-  const DetectorConstruction* fDetector;    
+    G4ThreeVector GetVectCell(G4int i) const { return fMapVoxels[i]; }
 
-  G4ThreeVector * fMapVoxels;
-  
-  G4double fDoseN;
-  G4double fDoseC;
-  G4double fMassCytoplasm;
-  G4double fMassNucleus;
-  G4double * fDose3DDose;
+  private:
+    const DetectorConstruction* fDetector;
 
-  G4int fSaveRndm;
-  G4int fNumEvent;
-  G4int fNbOfPixels;
-  G4int fNbOfHitsGas;
+    G4ThreeVector* fMapVoxels;
+
+    G4double fDoseN;
+    G4double fDoseC;
+    G4double fMassCytoplasm;
+    G4double fMassNucleus;
+    G4double* fDose3DDose;
+
+    G4int fSaveRndm;
+    G4int fNumEvent;
+    G4int fNbOfPixels;
+    G4int fNbOfHitsGas;
 };
 #endif

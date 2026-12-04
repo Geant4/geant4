@@ -30,10 +30,11 @@
 //
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef SensitiveDetector_h
-#define SensitiveDetector_h 1
+#ifndef SENSITIVEDETECTOR_H
+#define SENSITIVEDETECTOR_H
 
 #include "SensitiveDetectorHit.hh"
+
 #include "G4VSensitiveDetector.hh"
 
 class G4Step;
@@ -47,19 +48,18 @@ class G4TouchableHistory;
 
 class SensitiveDetector : public G4VSensitiveDetector
 {
-public:
+  public:
     SensitiveDetector(G4String);
     ~SensitiveDetector() override = default;
-    
+
     void Initialize(G4HCofThisEvent*) override;
-    G4bool ProcessHits(G4Step*,G4TouchableHistory*) override;
-       
-private:
+    G4bool ProcessHits(G4Step*, G4TouchableHistory*) override;
+
+  private:
     SensitiveDetectorHitsCollection* fHitsCollection{nullptr};
-    G4int fHCID = -1;   
+    G4int fHCID = -1;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

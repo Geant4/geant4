@@ -103,9 +103,11 @@ void DetectorConstruction::ConstructCell(G4VPhysicalVolume* pvWorld)
   auto lvMito = new G4LogicalVolume(
     solidMito, G4NistManager::Instance()->FindOrBuildMaterial("G4_WATER"), "Mitochondria");
 
-  for (auto i = 0; i < nMitochondria; ++i) {
+  for (auto i = 0; i < nMitochondria; ++i)
+  {
     G4bool overlap = true;
-    do {
+    do
+    {
       auto u = twopi * G4UniformRand();
       auto v = std::acos(2 * G4UniformRand() - 1);
       auto dr = G4UniformRand() * cellRadius;
@@ -123,7 +125,8 @@ void DetectorConstruction::ConstructCell(G4VPhysicalVolume* pvWorld)
       auto pvMito = new G4PVPlacement(rot, pos, "Mitochondria", lvMito, pvCell, false, i, false);
 
       overlap = pvMito->CheckOverlaps(1000, 0, false);
-      if (overlap) {
+      if (overlap)
+      {
         G4PhysicalVolumeStore::DeRegister(pvMito);
       }
     } while (overlap);

@@ -75,10 +75,12 @@ void Run::SetPrimary(G4ParticleDefinition* particle, G4double energy)
 void Run::CountProcesses(G4String procName)
 {
   std::map<G4String, G4int>::iterator it = fProcCounter.find(procName);
-  if (it == fProcCounter.end()) {
+  if (it == fProcCounter.end())
+  {
     fProcCounter[procName] = 1;
   }
-  else {
+  else
+  {
     fProcCounter[procName]++;
   }
 }
@@ -111,14 +113,17 @@ void Run::Merge(const G4Run* run)
 
   // map: processes count
   std::map<G4String, G4int>::const_iterator it;
-  for (it = localRun->fProcCounter.begin(); it != localRun->fProcCounter.end(); ++it) {
+  for (it = localRun->fProcCounter.begin(); it != localRun->fProcCounter.end(); ++it)
+  {
     G4String procName = it->first;
     G4int localCount = it->second;
 
-    if (fProcCounter.find(procName) == fProcCounter.end()) {
+    if (fProcCounter.find(procName) == fProcCounter.end())
+    {
       fProcCounter[procName] = localCount;
     }
-    else {
+    else
+    {
       fProcCounter[procName] += localCount;
     }
   }
@@ -150,7 +155,8 @@ void Run::EndOfRun()
          << G4BestUnit(fDetector->GetAbsorRadius(), "Length") << "of " << material->GetName()
          << " (density: " << G4BestUnit(density, "Volumic Mass") << ")" << G4endl;
 
-  if (numberOfEvent == 0) {
+  if (numberOfEvent == 0)
+  {
     G4cout.setf(mode, std::ios::floatfield);
     G4cout.precision(prec);
     return;
@@ -160,14 +166,16 @@ void Run::EndOfRun()
   G4int survive = 0;
   G4cout << "\n Process calls frequency --->";
   std::map<G4String, G4int>::iterator it;
-  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++) {
+  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++)
+  {
     G4String procName = it->first;
     G4int count = it->second;
     G4cout << "\t" << procName << " = " << count;
     if (procName == "Transportation") survive = count;
   }
 
-  if (survive > 0) {
+  if (survive > 0)
+  {
     G4cout << "\n\n Nb of incident particles surviving after "
            << "a radius of " << G4BestUnit(fDetector->GetAbsorRadius(), "Length") << " of "
            << material->GetName() << " : " << survive << G4endl;

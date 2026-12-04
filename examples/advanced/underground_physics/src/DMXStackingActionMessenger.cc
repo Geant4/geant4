@@ -33,7 +33,7 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // StackingActionMessenger program
@@ -41,42 +41,36 @@
 
 #include "DMXStackingActionMessenger.hh"
 
-#include <sstream>
-
 #include "DMXStackingAction.hh"
 
 #include "G4UIcmdWithABool.hh"
 #include "G4UIcommand.hh"
 #include "globals.hh"
 
+#include <sstream>
 
-DMXStackingActionMessenger::DMXStackingActionMessenger
-  (DMXStackingAction* msa) :DMXAction(msa) {
-
-  KillGammasCmd = new G4UIcmdWithABool("/dmx/KillGammasInConcrete",this);
-  KillGammasCmd->
-    SetGuidance("Kills gammas produced by neutrons in the concrete wall");
+DMXStackingActionMessenger::DMXStackingActionMessenger(DMXStackingAction* msa) : DMXAction(msa)
+{
+  KillGammasCmd = new G4UIcmdWithABool("/dmx/KillGammasInConcrete", this);
+  KillGammasCmd->SetGuidance("Kills gammas produced by neutrons in the concrete wall");
   KillGammasCmd->SetGuidance("Default = false");
   KillGammasCmd->SetParameterName("KillGammasFlag", false);
   KillGammasCmd->SetDefaultValue(false);
-
 }
 
-DMXStackingActionMessenger::~DMXStackingActionMessenger() {
-
+DMXStackingActionMessenger::~DMXStackingActionMessenger()
+{
   delete KillGammasCmd;
 }
 
-void DMXStackingActionMessenger::SetNewValue
-   (G4UIcommand* command, G4String newValue) {
-
-  if(command==KillGammasCmd) {
+void DMXStackingActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
+  if (command == KillGammasCmd)
+  {
     G4int vl;
     const char* t = newValue;
     std::istringstream is(t);
     is >> vl;
-    DMXAction->SetKillGammasFlag(vl!=0);
+    DMXAction->SetKillGammasFlag(vl != 0);
   }
-
 }
-

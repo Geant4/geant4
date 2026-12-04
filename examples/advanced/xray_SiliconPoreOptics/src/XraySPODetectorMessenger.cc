@@ -31,27 +31,29 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "XraySPODetectorMessenger.hh"
-#include <sstream>
+
 #include "XraySPODetectorConstruction.hh"
-#include "G4UIcommand.hh"
+
 #include "G4UIcmdWithAString.hh"
+#include "G4UIcommand.hh"
+
+#include <sstream>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-XraySPODetectorMessenger::XraySPODetectorMessenger(XraySPODetectorConstruction *Det)
-: fDetector(Det), fTheReadCommand(nullptr)
+XraySPODetectorMessenger::XraySPODetectorMessenger(XraySPODetectorConstruction* Det)
+  : fDetector(Det), fTheReadCommand(nullptr)
 {
-  fTheReadCommand = new G4UIcmdWithAString("/xrayopt/det/readGDML",this);
+  fTheReadCommand = new G4UIcmdWithAString("/xrayopt/det/readGDML", this);
   fTheReadCommand->SetGuidance("Set the geometry from GDML file.");
-  fTheReadCommand->SetParameterName("FileRead",false);
+  fTheReadCommand->SetParameterName("FileRead", false);
   fTheReadCommand->AvailableForStates(G4State_PreInit);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void XraySPODetectorMessenger::SetNewValue(G4UIcommand* command,G4String newValue)
+void XraySPODetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
   if (command == fTheReadCommand)
   {

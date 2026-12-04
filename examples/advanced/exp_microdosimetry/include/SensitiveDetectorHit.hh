@@ -28,14 +28,15 @@
 //
 // Code based on the basic example B02
 
-#ifndef SensitiveDetectorHit_h
-#define SensitiveDetectorHit_h 1
+#ifndef SENSITIVEDETECTORHIT_H
+#define SENSITIVEDETECTORHIT_H
 
-#include "G4VHit.hh"
-#include "G4THitsCollection.hh"
+#include "tls.hh"  // FOR MT
+
 #include "G4Allocator.hh"
+#include "G4THitsCollection.hh"
 #include "G4ThreeVector.hh"
-#include "tls.hh" // FOR MT
+#include "G4VHit.hh"
 
 class SensitiveDetectorHit : public G4VHit
 {
@@ -49,21 +50,20 @@ class SensitiveDetectorHit : public G4VHit
     G4bool operator==(const SensitiveDetectorHit&) const;
 
     inline void* operator new(size_t);
-    inline void  operator delete(void*);
+    inline void operator delete(void*);
 
     // methods from base class
     virtual void Draw();
     virtual void Print();
 
     // Set methods
-    void SetEdep (G4double de) { fEdep = de; };
+    void SetEdep(G4double de) { fEdep = de; };
     G4double GetEdep() const { return fEdep; };
 
     void SetPath(G4double len) { fPath = len; };
     G4double GetPath() const { return fPath; };
- 
-  private:
 
+  private:
     G4double fEdep;
     G4double fPath;
 };
@@ -74,14 +74,14 @@ extern G4ThreadLocal G4Allocator<SensitiveDetectorHit>* SensitiveDetectorHitAllo
 
 inline void* SensitiveDetectorHit::operator new(size_t)
 {
-  if(!SensitiveDetectorHitAllocator)
-      SensitiveDetectorHitAllocator = new G4Allocator<SensitiveDetectorHit>;
-  return (void *) SensitiveDetectorHitAllocator->MallocSingle();
+  if (!SensitiveDetectorHitAllocator)
+    SensitiveDetectorHitAllocator = new G4Allocator<SensitiveDetectorHit>;
+  return (void*)SensitiveDetectorHitAllocator->MallocSingle();
 }
 
-inline void SensitiveDetectorHit::operator delete(void *hit)
+inline void SensitiveDetectorHit::operator delete(void* hit)
 {
-  SensitiveDetectorHitAllocator->FreeSingle((SensitiveDetectorHit*) hit);
+  SensitiveDetectorHitAllocator->FreeSingle((SensitiveDetectorHit*)hit);
 }
 
 #endif

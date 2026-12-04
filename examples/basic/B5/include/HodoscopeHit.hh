@@ -26,16 +26,15 @@
 /// \file HodoscopeHit.hh
 /// \brief Definition of the B5::HodoscopeHit class
 
-#ifndef B5HodoscopeHit_h
-#define B5HodoscopeHit_h 1
-
-#include "G4VHit.hh"
+#ifndef B5HODOSCOPEHIT_H
+#define B5HODOSCOPEHIT_H
 
 #include "G4Allocator.hh"
 #include "G4RotationMatrix.hh"
 #include "G4THitsCollection.hh"
 #include "G4Threading.hh"
 #include "G4ThreeVector.hh"
+#include "G4VHit.hh"
 #include "globals.hh"
 
 #include <map>
@@ -101,7 +100,8 @@ extern G4ThreadLocal G4Allocator<HodoscopeHit>* HodoscopeHitAllocator;
 
 inline void* HodoscopeHit::operator new(size_t)
 {
-  if (!HodoscopeHitAllocator) {
+  if (!HodoscopeHitAllocator)
+  {
     HodoscopeHitAllocator = new G4Allocator<HodoscopeHit>;
   }
   return (void*)HodoscopeHitAllocator->MallocSingle();

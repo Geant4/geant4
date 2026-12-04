@@ -6,6 +6,9 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-09-03 Ben Morgan (openinventor-V11-04-03)
+- Update use of G4tools headers to use .hh extension
+
 ## 2026-06-08 Ben Morgan (openinventor-V11-04-02)
 - Use standard Geant4 header guard without value for definition.
 

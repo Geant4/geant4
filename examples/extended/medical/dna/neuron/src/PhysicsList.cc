@@ -107,13 +107,15 @@ PhysicsList::PhysicsList()
   G4EmParameters::Instance()->AddDNA("Axon","Opt4");
   */
   //  b) Livermore + DNAPhysics + DNAChemistry
-  if (CommandLineParser::GetParser()->GetCommandIfActive("-dnachemON")) {
+  if (CommandLineParser::GetParser()->GetCommandIfActive("-dnachemON"))
+  {
     G4cout << "DNAChemistry is activated!" << G4endl;
     RegisterPhysics(new G4EmDNAChemistry());
   }
 
   //  d) "QGSP_BIC_EMY" package from hadrontherapy advanced example
-  if (CommandLineParser::GetParser()->GetCommandIfActive("-dnahad")) {
+  if (CommandLineParser::GetParser()->GetCommandIfActive("-dnahad"))
+  {
     G4cout << "QGSP_BIC is activated!" << G4endl;
     RegisterConstructor("QGSP_BIC");
     fHadronic = true;
@@ -128,16 +130,20 @@ PhysicsList::~PhysicsList() {}
 
 void PhysicsList::ConstructParticle()
 {
-  if (fEmPhysicsList) {
+  if (fEmPhysicsList)
+  {
     fEmPhysicsList->ConstructParticle();
   }
-  if (fDNAActivator) {
+  if (fDNAActivator)
+  {
     fDNAActivator->ConstructParticle();
   }
-  if (fEmDNAChemistryList) {
+  if (fEmDNAChemistryList)
+  {
     fEmDNAChemistryList->ConstructParticle();
   }
-  if (fEmDNAChemistryList1) {
+  if (fEmDNAChemistryList1)
+  {
     fEmDNAChemistryList1->ConstructParticle();
   }
   G4VModularPhysicsList::ConstructParticle();
@@ -147,16 +153,20 @@ void PhysicsList::ConstructParticle()
 
 void PhysicsList::ConstructProcess()
 {
-  if (fEmPhysicsList) {
+  if (fEmPhysicsList)
+  {
     fEmPhysicsList->ConstructProcess();
   }
-  if (fDNAActivator) {
+  if (fDNAActivator)
+  {
     fDNAActivator->ConstructProcess();
   }
-  if (fEmDNAChemistryList) {
+  if (fEmDNAChemistryList)
+  {
     fEmDNAChemistryList->ConstructProcess();
   }
-  if (fEmDNAChemistryList1) {
+  if (fEmDNAChemistryList1)
+  {
     fEmDNAChemistryList1->ConstructProcess();
   }
   G4VModularPhysicsList::ConstructProcess();
@@ -166,56 +176,68 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::RegisterConstructor(const G4String& name)
 {
-  if (name == fEmName) {
+  if (name == fEmName)
+  {
     return;
   }
-  if (name == "emstandard_opt0") {
+  if (name == "emstandard_opt0")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics();
   }
-  else if (name == "emstandard_opt3") {
+  else if (name == "emstandard_opt3")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option3();
   }
-  else if (name == "emstandard_opt4") {
+  else if (name == "emstandard_opt4")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option4();
   }
-  else if (name == "empenelope") {
+  else if (name == "empenelope")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmPenelopePhysics();
   }
-  else if (name == "emlivermore") {
+  else if (name == "emlivermore")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmLivermorePhysics();
   }
-  else if (name == "G4EmDNAPhysics_option2") {
+  else if (name == "G4EmDNAPhysics_option2")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option2(verboseLevel);
     fEmName = name;
   }
-  else if (name == "G4EmDNAPhysics_option4") {
+  else if (name == "G4EmDNAPhysics_option4")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option4(verboseLevel);
     fEmName = name;
   }
-  else if (name == "G4EmDNAPhysics_option6") {
+  else if (name == "G4EmDNAPhysics_option6")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option6(verboseLevel);
     fEmName = name;
   }
-  else if (name == "G4EmDNAPhysics_option8") {
+  else if (name == "G4EmDNAPhysics_option8")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option8(verboseLevel);
     fEmName = name;
   }
-  else if (name == "QGSP_BIC") {
-    if (fHadronic) {
+  else if (name == "QGSP_BIC")
+  {
+    if (fHadronic)
+    {
       return;
     }
     // Hadron Elastic Physics
@@ -235,19 +257,24 @@ void PhysicsList::RegisterConstructor(const G4String& name)
     // Radioactive decay
     RegisterConstructor("G4RadioactiveDecayPhysics");
   }
-  else if (name == "G4EmDNAChemistry") {
-    if (fEmDNAChemistryList || fEmDNAChemistryList1) {
+  else if (name == "G4EmDNAChemistry")
+  {
+    if (fEmDNAChemistryList || fEmDNAChemistryList1)
+    {
       return;
     }
     fEmDNAChemistryList = new G4EmDNAChemistry();
   }
-  else if (name == "G4EmDNAChemistry_option1") {
-    if (fEmDNAChemistryList || fEmDNAChemistryList1) {
+  else if (name == "G4EmDNAChemistry_option1")
+  {
+    if (fEmDNAChemistryList || fEmDNAChemistryList1)
+    {
       return;
     }
     fEmDNAChemistryList1 = new G4EmDNAChemistry_option1();
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::RegisterConstructor: <" << name << ">"
            << " fails - name is not defined" << G4endl;
   }

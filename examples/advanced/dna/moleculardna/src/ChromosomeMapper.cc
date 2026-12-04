@@ -56,8 +56,10 @@ ChromosomeMapper::~ChromosomeMapper()
 [[maybe_unused]] G4String ChromosomeMapper::GetCurrentChromosomeKey(const G4ThreeVector& pos) const
 {
   G4String key = "";
-  for (const auto& Chromosome : fChromosomes) {
-    if (Chromosome.second->PointInChromosome(pos)) {
+  for (const auto& Chromosome : fChromosomes)
+  {
+    if (Chromosome.second->PointInChromosome(pos))
+    {
       // key = Chromosome.first;
       key = Chromosome.second->GetName();
       break;
@@ -70,8 +72,10 @@ ChromosomeMapper::~ChromosomeMapper()
 
 [[maybe_unused]] VirtualChromosome* ChromosomeMapper::GetChromosome(const G4ThreeVector& pos) const
 {
-  for (const auto& fChromosome : fChromosomes) {
-    if (fChromosome.second->PointInChromosome(pos)) {
+  for (const auto& fChromosome : fChromosomes)
+  {
+    if (fChromosome.second->PointInChromosome(pos))
+    {
       return fChromosome.second;
     }
   }
@@ -84,10 +88,12 @@ ChromosomeMapper::~ChromosomeMapper()
 {
   uint32_t key_i = G4::hashing::crc32::Hash(key);
 
-  try {
+  try
+  {
     return fChromosomes.at(key_i);
   }
-  catch (const std::out_of_range& oor) {
+  catch (const std::out_of_range& oor)
+  {
     G4cout << "Chromosome does not exist with key: " << key << G4endl;
     return nullptr;
   }
@@ -101,11 +107,13 @@ void ChromosomeMapper::AddChromosome(const G4String& key, const std::vector<G4St
 
   auto it = fChromosomes.find(key_i);
 
-  if (it == fChromosomes.end()) {
+  if (it == fChromosomes.end())
+  {
     auto* newChromosome = ChromosomeFactory::MakeChromosome(key, commands);
     fChromosomes.emplace(key_i, newChromosome);
   }
-  else {
+  else
+  {
     G4ExceptionDescription errmsg;
     errmsg << "ChromosomeMapper:: "
            << "Chromosome already exists with key: " << key << G4endl;
@@ -118,7 +126,8 @@ void ChromosomeMapper::AddChromosome(const G4String& key, const std::vector<G4St
 void ChromosomeMapper::SavePlotData(const G4String& filename)
 {
   std::fstream fs(filename, std::fstream::in | std::fstream::out | std::fstream::trunc);
-  for (auto& fChromosome : fChromosomes) {
+  for (auto& fChromosome : fChromosomes)
+  {
     fs << fChromosome.second->Plot();
   }
   fs.close();
@@ -128,7 +137,8 @@ void ChromosomeMapper::SavePlotData(const G4String& filename)
 [[maybe_unused]] std::vector<G4String> ChromosomeMapper::GetChromosomeKeys() const
 {
   std::vector<G4String> keys;
-  for (const auto& fChromosome : fChromosomes) {
+  for (const auto& fChromosome : fChromosomes)
+  {
     keys.push_back(fChromosome.second->GetName());
   }
   return keys;

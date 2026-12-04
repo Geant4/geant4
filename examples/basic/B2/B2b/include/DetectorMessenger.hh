@@ -26,8 +26,8 @@
 /// \file DetectorMessenger.hh
 /// \brief Definition of the B2b::DetectorMessenger class
 
-#ifndef B2bDetectorMessenger_h
-#define B2bDetectorMessenger_h 1
+#ifndef B2BDETECTORMESSENGER_H
+#define B2BDETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

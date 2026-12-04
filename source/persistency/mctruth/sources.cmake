@@ -52,4 +52,3 @@ geant4_add_module(G4mctruth
 
 geant4_module_link_libraries(G4mctruth
   PUBLIC G4run G4event G4digits G4hits G4intercoms G4hepgeometry G4globman)
-

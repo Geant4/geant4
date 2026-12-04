@@ -72,17 +72,20 @@ void VG01PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   G4ThreeVector AxisModeVectors[3] = {G4ThreeVector(1, 0, 0), G4ThreeVector(0, 1, 0),
                                       G4ThreeVector(0, 0, 1.0)};
 
-  if (fMode == kFreeMode) {
+  if (fMode == kFreeMode)
+  {
     // Do not fix the direction
     //   -- UI commands to particle mode can change it!
     fParticleGun->GeneratePrimaryVertex(anEvent);
     return;
     //----
   }
-  else if (fMode == kFixedMode) {
+  else if (fMode == kFixedMode)
+  {
     G4int i = anEvent->GetEventID() % 3;
     dir = G4ThreeVector(1.0, 0.0, 0.0);
-    switch (i) {
+    switch (i)
+    {
       case 0:
         break;
       case 1:
@@ -93,10 +96,12 @@ void VG01PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
         break;
     }
   }
-  else if (fMode == kUniformMode) {
+  else if (fMode == kUniformMode)
+  {
     dir = G4RandomDirection();
   }
-  else if (fMode == kAxisMode) {
+  else if (fMode == kAxisMode)
+  {
     G4int i = anEvent->GetEventID() % 3;
     dir = AxisModeVectors[i];
   }

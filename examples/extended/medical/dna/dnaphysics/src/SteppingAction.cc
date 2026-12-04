@@ -38,11 +38,11 @@
 //
 
 #include "SteppingAction.hh"
-#include "SteppingMessenger.hh"
 
 #include "DetectorConstruction.hh"
 #include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
+#include "SteppingMessenger.hh"
 
 #include "G4Alpha.hh"
 #include "G4AnalysisManager.hh"
@@ -57,14 +57,14 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-SteppingAction::SteppingAction() : G4UserSteppingAction() 
+SteppingAction::SteppingAction() : G4UserSteppingAction()
 {
   fSteppingMessenger = new SteppingMessenger(this);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-SteppingAction::~SteppingAction() 
+SteppingAction::~SteppingAction()
 {
   delete fSteppingMessenger;
 }
@@ -77,11 +77,11 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   if (!step->GetPostStepPoint()) return;
   if (!step->GetPostStepPoint()->GetProcessDefinedStep()) return;
 
-  // ***** FOR FIRST STEP RECORD ONLY   
-  if (step->GetTrack()->GetCurrentStepNumber()>=1 && fKill)
+  // ***** FOR FIRST STEP RECORD ONLY
+  if (step->GetTrack()->GetCurrentStepNumber() >= 1 && fKill)
     step->GetTrack()->SetTrackStatus(fKillTrackAndSecondaries);
   //
-  
+
   //
   G4double flagParticle = -1.;
   G4double flagProcess = -1.;
@@ -91,8 +91,7 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   // The following method avoids the usage of string comparison
 
-  G4ParticleDefinition* partDef =
-    step->GetTrack()->GetDynamicParticle()->GetDefinition();
+  G4ParticleDefinition* partDef = step->GetTrack()->GetDynamicParticle()->GetDefinition();
 
   if (partDef == G4Gamma::GammaDefinition()) flagParticle = 0;
 
@@ -104,6 +103,10 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   G4DNAGenericIonsManager* instance;
   instance = G4DNAGenericIonsManager::Instance();
+  // Look the ions up once: GetIon searches a map by name.
+  static const G4ParticleDefinition* hydrogenDef = instance->GetIon("hydrogen");
+  static const G4ParticleDefinition* alphaPlusDef = instance->GetIon("alpha+");
+  static const G4ParticleDefinition* heliumDef = instance->GetIon("helium");
 
   // G4DNAGenericIonsManager usage example
   /*
@@ -114,14 +117,14 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   G4ParticleDefinition* heliumDef = instance->GetIon("helium");
   */
 
-  if (partDef == instance->GetIon("hydrogen")) flagParticle = 3;
+  if (partDef == hydrogenDef) flagParticle = 3;
 
-  if (partDef == instance->GetIon("alpha+")) flagParticle = 5;
+  if (partDef == alphaPlusDef) flagParticle = 5;
 
-  if (partDef == instance->GetIon("helium")) flagParticle = 6;
+  if (partDef == heliumDef) flagParticle = 6;
 
   // Heavier ions
-  if (partDef->GetPDGCharge()>4) flagParticle = 7;
+  if (partDef->GetPDGCharge() > 4) flagParticle = 7;
 
   // Alternative method (based on string comparison ) - not recommended -
   /*
@@ -147,11 +150,11 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   G4StepPoint* postStep = step->GetPostStepPoint();
   G4int procID = postStep->GetProcessDefinedStep()->GetProcessSubType();
 
-  const G4String& processName =
-    postStep->GetProcessDefinedStep()->GetProcessName();
+  const G4String& processName = postStep->GetProcessDefinedStep()->GetProcessName();
 
   // For gammas
-  if (flagParticle == 0) {
+  if (flagParticle == 0)
+  {
     if (procID == 12)
       flagProcess = 81;
     else if (procID == 13)
@@ -163,7 +166,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   }
 
   // For electrons
-  else if (flagParticle == 1) {
+  else if (flagParticle == 1)
+  {
     if (procID == 58)
       flagProcess = 10;
     else if (procID == 51)
@@ -185,7 +189,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   }
 
   // For protons
-  else if (flagParticle == 2) {
+  else if (flagParticle == 2)
+  {
     if (procID == 51)
       flagProcess = 21;
     else if (procID == 52)
@@ -205,7 +210,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   }
 
   // For hydrogen
-  else if (flagParticle == 3) {
+  else if (flagParticle == 3)
+  {
     if (procID == 51)
       flagProcess = 31;
     else if (procID == 52)
@@ -217,7 +223,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   }
 
   // For alpha
-  else if (flagParticle == 4) {
+  else if (flagParticle == 4)
+  {
     if (procID == 51)
       flagProcess = 41;
     else if (procID == 52)
@@ -237,7 +244,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   }
 
   // For alpha+
-  else if (flagParticle == 5) {
+  else if (flagParticle == 5)
+  {
     if (procID == 51)
       flagProcess = 51;
     else if (procID == 52)
@@ -259,7 +267,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   }
 
   // For helium
-  else if (flagParticle == 6) {
+  else if (flagParticle == 6)
+  {
     if (procID == 51)
       flagProcess = 61;
     else if (procID == 52)
@@ -270,25 +279,25 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
       flagProcess = 65;
   }
 
-  else if (flagParticle == 7) {
+  else if (flagParticle == 7)
+  {
     // For generic ions
-    if (processName == "Capture")
-      flagProcess = 1;
-      // This process is used to kill ions below tracking cut
-      // No subType and procID exists at the moment for this process,
-      // so testing is performed using string comparison
+    if (processName == "Capture") flagProcess = 1;
+    // This process is used to kill ions below tracking cut
+    // No subType and procID exists at the moment for this process,
+    // so testing is performed using string comparison
     else if (procID == 210)
       flagProcess = 2;
-      // This is the RadioactiveDecay process
-    else if (procID == 53) // GenericIon_G4DNAIonisation
+    // This is the RadioactiveDecay process
+    else if (procID == 53)  // GenericIon_G4DNAIonisation
       flagProcess = 73;
-    else if (procID == 10) // msc
+    else if (procID == 10)  // msc
       flagProcess = 710;
-    else if (procID == 1) // CoulombScat
+    else if (procID == 1)  // CoulombScat
       flagProcess = 720;
-    else if (procID == 2) // ionIoni
+    else if (procID == 2)  // ionIoni
       flagProcess = 730;
-    else if (procID == 8) // nuclearStopping
+    else if (procID == 8)  // nuclearStopping
       flagProcess = 740;
   }
 
@@ -332,7 +341,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   // 3) Fill ntuples
 
-  if (processName != "Transportation") {
+  if (processName != "Transportation")
+  {
     x = preStep->GetPosition().x() / nanometer;
     y = preStep->GetPosition().y() / nanometer;
     z = preStep->GetPosition().z() / nanometer;
@@ -351,7 +361,7 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
     analysisManager->FillNtupleDColumn(5, step->GetTotalEnergyDeposit() / eV);
 
     analysisManager->FillNtupleDColumn(
-      6, std::sqrt((x - xp)*(x - xp) + (y - yp)*(y - yp) + (z - zp)*(z - zp)));
+      6, std::sqrt((x - xp) * (x - xp) + (y - yp) * (y - yp) + (z - zp) * (z - zp)));
 
     analysisManager->FillNtupleDColumn(
       7, (preStep->GetKineticEnergy() - postStep->GetKineticEnergy()) / eV);

@@ -34,8 +34,8 @@
 
 #include "G4EmDNAPhysics_option2.hh"
 #include "G4PhysicsConstructorRegistry.hh"
-#include "G4SystemOfUnits.hh"
 #include "G4RunManager.hh"
+#include "G4SystemOfUnits.hh"
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 PhysicsList::PhysicsList()
@@ -53,10 +53,12 @@ PhysicsList::PhysicsList()
 
 void PhysicsList::ConstructParticle()
 {
-  if (fEmDNAPhysicsList != nullptr) {
+  if (fEmDNAPhysicsList != nullptr)
+  {
     fEmDNAPhysicsList->ConstructParticle();
   }
-  if (fEmDNAChemistryList != nullptr) {
+  if (fEmDNAChemistryList != nullptr)
+  {
     fEmDNAChemistryList->ConstructParticle();
   }
 }
@@ -65,13 +67,16 @@ void PhysicsList::ConstructParticle()
 void PhysicsList::ConstructProcess()
 {
   AddTransportation();
-  if (fEmDNAPhysicsList != nullptr) {
+  if (fEmDNAPhysicsList != nullptr)
+  {
     fEmDNAPhysicsList->ConstructProcess();
   }
-  if (fEmDNAChemistryList != nullptr) {
+  if (fEmDNAChemistryList != nullptr)
+  {
     fEmDNAChemistryList->ConstructProcess();
   }
-  if (fPBC != nullptr) {
+  if (fPBC != nullptr)
+  {
     fPBC->ConstructProcess();
   }
 }

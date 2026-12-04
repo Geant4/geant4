@@ -82,7 +82,8 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  switch (fSelectedAction) {
+  switch (fSelectedAction)
+  {
     case 0:
       fAction0->GeneratePrimaries(anEvent);
       break;

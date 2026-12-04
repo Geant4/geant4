@@ -59,7 +59,8 @@ void H02SteppingAction::UserSteppingAction(const G4Step* astep)
   G4StepPoint* prestep = astep->GetPreStepPoint();
   G4VPhysicalVolume* pv = prestep->GetPhysicalVolume();
   G4String pvname = pv->GetName();
-  if (pvname == "BARREL_CAL_PV" || pvname == "ENDCAP_CAL_PV") {
+  if (pvname == "BARREL_CAL_PV" || pvname == "ENDCAP_CAL_PV")
+  {
     atrack->SetTrackStatus(fKillTrackAndSecondaries);
   }
 }

@@ -39,32 +39,129 @@
 
 #include "G4LogicalVolume.hh"
 
+#include "G4GeomTaskHelper.hh"
+#include "G4GeometryManager.hh"
 #include "G4LogicalVolumeStore.hh"
 #include "G4Material.hh"
 #include "G4UnitsTable.hh"
 #include "G4VPVParameterisation.hh"
 #include "G4VSolid.hh"
 #include "G4VisAttributes.hh"
+#include "G4ios.hh"
 
-G4LVData::G4LVData()
-{
-  ;
-}
+#include <algorithm>
+#include <set>
+#include <vector>
 
 // This new field helps to use the class G4LVManager
 //
 G4LVManager G4LogicalVolume::subInstanceManager;
 
-// These macros change the references to fields that are now encapsulated
-// in the class G4LVData.
+// Helps to use the class G4LVMutableManager, for logical volumes marked
+// mutable (used inside a parameterised/division-type placement).
 //
-#define G4MT_solid ((subInstanceManager.offset[instanceID]).fSolid)
-#define G4MT_sdetector ((subInstanceManager.offset[instanceID]).fSensitiveDetector)
-#define G4MT_fmanager ((subInstanceManager.offset[instanceID]).fFieldManager)
-#define G4MT_material ((subInstanceManager.offset[instanceID]).fMaterial)
-#define G4MT_mass ((subInstanceManager.offset[instanceID]).fMass)
-#define G4MT_ccouple ((subInstanceManager.offset[instanceID]).fCutsCouple)
-#define G4MT_instance (subInstanceManager.offset[instanceID])
+G4LVMutableManager G4LogicalVolume::subInstanceManagerMutable;
+
+// Thread-local data fields are accessed via the (out-of-line) helper GetLVData()
+
+namespace
+{
+thread_local G4bool tlsInMassTask = false;
+
+class ScopedMassTaskFlag
+{
+  public:
+
+    ScopedMassTaskFlag() : fPrevious(tlsInMassTask) { tlsInMassTask = true; }
+    ~ScopedMassTaskFlag() { tlsInMassTask = fPrevious; }
+
+    ScopedMassTaskFlag(const ScopedMassTaskFlag&) = delete;
+    ScopedMassTaskFlag& operator=(const ScopedMassTaskFlag&) = delete;
+
+  private:
+
+    G4bool fPrevious = false;
+};
+
+template<typename F>
+G4bool ParallelFor(std::size_t count, F&& task)
+{
+#ifdef G4MULTITHREADED
+  if (count < 2 || tlsInMassTask || G4GeometryManager::GetInstance()->IsSerialGetMassForced())
+  {
+    return false;
+  }
+
+  return G4GeomTaskHelper::ParallelForWithWorkerContext(
+    count, 1,
+    [&](std::size_t begin, std::size_t end, std::size_t) {
+      for (std::size_t i = begin; i < end; ++i)
+      {
+        task(i);
+      }
+    },
+    [](std::size_t, const auto& run) {
+      ScopedMassTaskFlag massTaskFlag;
+      G4GeomTaskHelper::ScopedGeometryWorkspaces workspaces;
+      run();
+    });
+#else
+  (void)count;
+  (void)task;
+  return false;
+#endif
+}
+
+#ifdef G4MULTITHREADED
+void WarmCubicVolumeCache(G4LogicalVolume* logical, G4bool propagate,
+                          std::set<G4VSolid*>& warmedSolids)
+{
+  if (logical == nullptr)
+  {
+    return;
+  }
+
+  auto* solid = logical->GetSolid();
+  if (solid != nullptr && warmedSolids.insert(solid).second)
+  {
+    solid->GetCubicVolume();
+  }
+
+  auto noDaughters = logical->GetNoDaughters();
+  for (std::size_t idaughter = 0; idaughter < noDaughters; ++idaughter)
+  {
+    auto* physDaughter = logical->GetDaughter((G4int)idaughter);
+    auto* logDaughter = physDaughter->GetLogicalVolume();
+    auto* physParam = physDaughter->GetParameterisation();
+    if (physParam != nullptr)
+    {
+      for (auto icopy = 0; icopy < physDaughter->GetMultiplicity(); ++icopy)
+      {
+        auto* daughterSolid = physParam->ComputeSolid(icopy, physDaughter);
+        if (daughterSolid != nullptr)
+        {
+          daughterSolid->ComputeDimensions(physParam, icopy, physDaughter);
+          daughterSolid->GetCubicVolume();
+        }
+      }
+    }
+    if (propagate)
+    {
+      WarmCubicVolumeCache(logDaughter, true, warmedSolids);
+    }
+    else if (physParam == nullptr)
+    {
+      auto* daughterSolid = logDaughter->GetSolid();
+      if (daughterSolid != nullptr && warmedSolids.insert(daughterSolid).second)
+      {
+        daughterSolid->GetCubicVolume();
+      }
+    }
+  }
+}
+#endif
+
+}  // namespace
 
 // ********************************************************************
 // Constructor - sets member data and adds to logical Store,
@@ -86,20 +183,14 @@ G4LogicalVolume::G4LogicalVolume(G4VSolid* pSolid, G4Material* pMaterial, const 
   instanceID = subInstanceManager.CreateSubInstance();
   AssignFieldManager(pFieldMgr);
 
-  G4MT_mass = 0.;
-  G4MT_ccouple = nullptr;
+  ResetMass();
+  fCutsCouple = nullptr;
 
   SetSolid(pSolid);
   SetMaterial(pMaterial);
   SetName(name);
   SetSensitiveDetector(pSDetector);
   SetUserLimits(pULimits);
-
-  // Initialize 'Shadow' data structure - for use by object persistency
-  //
-  lvdata = new G4LVData();
-  lvdata->fSolid = pSolid;
-  lvdata->fMaterial = pMaterial;
 
   //
   // Add to store
@@ -116,11 +207,11 @@ G4LogicalVolume::G4LogicalVolume(__void__&) : fDaughters(0, (G4VPhysicalVolume*)
 {
   instanceID = subInstanceManager.CreateSubInstance();
 
-  SetSensitiveDetector(nullptr);  // G4MT_sdetector = nullptr;
-  SetFieldManager(nullptr, false);  // G4MT_fmanager = nullptr;
+  SetSensitiveDetector(nullptr);
+  SetFieldManager(nullptr, false);
 
-  G4MT_mass = 0.;
-  G4MT_ccouple = nullptr;
+  ResetMass();
+  fCutsCouple = nullptr;
 
   // Add to store
   //
@@ -138,7 +229,6 @@ G4LogicalVolume::~G4LogicalVolume()
   {  // and flagged as root logical-volume
     fRegion->RemoveRootLogicalVolume(this, true);
   }
-  delete lvdata;
   G4LogicalVolumeStore::DeRegister(this);
 }
 
@@ -167,7 +257,19 @@ void G4LogicalVolume::InitialiseWorker(G4LogicalVolume* /*pMasterObject*/, G4VSo
 {
   subInstanceManager.SlaveCopySubInstanceArray();
 
-  SetSolid(pSolid);
+  if (!fImmutable)
+  {
+    // This thread's G4LVMutableData slot was already populated (as a raw
+    // copy of the master's values) by subInstanceManagerMutable's own
+    // SlaveCopySubInstanceArray(), called from G4GeometryWorkspace.
+    // Install pSolid directly (bypassing SetSolid()'s public guard, which
+    // forbids worker threads from touching a *shared*, non-mutable
+    // volume's solid) so that G4GeometryWorkspace::CloneReplicaSolid()'s
+    // genuinely thread-private clone takes effect for this thread.
+    SolidSlot() = pSolid;
+  }
+  // else: solid is shared (same object, same address, for every thread) -
+  // nothing to do here.
   SetSensitiveDetector(pSDetector);  //  How this object is available now ?
   AssignFieldManager(fFieldManager);
   // Should be set - but a per-thread copy is not available yet
@@ -197,6 +299,7 @@ void G4LogicalVolume::InitialiseWorker(G4LogicalVolume* /*pMasterObject*/, G4VSo
 void G4LogicalVolume::Clean()
 {
   subInstanceManager.FreeSlave();
+  subInstanceManagerMutable.FreeSlave();
 }
 
 // ********************************************************************
@@ -210,9 +313,16 @@ void G4LogicalVolume::Clean()
 void G4LogicalVolume::TerminateWorker(G4LogicalVolume* /*pMasterObject*/) {}
 
 // ********************************************************************
-// GetSubInstanceManager
+// HasSubInstance
+// ********************************************************************
 //
-// Returns the private data instance manager.
+G4bool G4LogicalVolume::HasSubInstance() const
+{
+  return subInstanceManager.offset != nullptr && instanceID < subInstanceManager.workertotalspace;
+}
+
+// ********************************************************************
+// GetSubInstanceManager
 // ********************************************************************
 //
 const G4LVManager& G4LogicalVolume::GetSubInstanceManager()
@@ -221,12 +331,71 @@ const G4LVManager& G4LogicalVolume::GetSubInstanceManager()
 }
 
 // ********************************************************************
+// GetMutableSubInstanceManager
+// ********************************************************************
+//
+const G4LVMutableManager& G4LogicalVolume::GetMutableSubInstanceManager()
+{
+  return subInstanceManagerMutable;
+}
+
+/**
+ * ********************************************************************
+ * MarkMaterialMutable
+ *
+ * Marks this logical volume as needing a per-thread copy of its solid,
+ * material, mass and cuts-couple, instead of sharing them across all
+ * threads.
+ *
+ * Notes:
+ * - Must be called for a logical volume which is used in any type of
+ *   physical that can change any of those attributes!
+ * - Called automatically when the volume is used as the daughter
+ *   of a G4PVParameterised, G4PVDivision or G4ReplicatedSlice.
+ * Idempotent.
+ * ********************************************************************
+ */
+void G4LogicalVolume::MarkMaterialMutable()
+{
+  if (!fImmutable)
+  {
+    return;
+  }  // Already mutable.
+
+#ifdef G4GEOM_DEBUG
+  G4cout << "G4LogicalVolume::MarkMaterialMutable() called for lv=" << this->GetName()
+         << "  and its attributes are "
+         << " VolumeType " << this->fDaughtersVolumeType << " all-of-it= " << this << G4endl;
+#endif
+
+  if (G4GeometryManager::GetInstance()->IsGeometryClosed())
+  {
+    G4ExceptionDescription ed;
+    ed << "Attempt to call MarkMaterialMutable() for volume '" << fName
+       << "' after the geometry has been closed.\n"
+       << "This is only supported during initial detector construction.";
+    G4Exception("G4LogicalVolume::MarkMaterialMutable()", "GeomMgt0002", FatalException, ed);
+  }
+
+  fInstanceIDifMutable = subInstanceManagerMutable.CreateSubInstance();
+  fImmutable = false;
+
+  // The values set so far live only in the shared fields; copy them as
+  // the new per-thread slot's initial value.
+  G4LVMutableData& slot = subInstanceManagerMutable.offset[fInstanceIDifMutable];
+  slot.fSolid = fSolid;
+  slot.fMaterial = fMaterial;
+  slot.fCutsCouple = fCutsCouple;
+  slot.fMass = fMass.load(std::memory_order_relaxed);
+}
+
+// ********************************************************************
 // GetFieldManager
 // ********************************************************************
 //
 G4FieldManager* G4LogicalVolume::GetFieldManager() const
 {
-  return G4MT_fmanager;
+  return GetLVData().fFieldManager;
 }
 
 // ********************************************************************
@@ -235,7 +404,7 @@ G4FieldManager* G4LogicalVolume::GetFieldManager() const
 //
 void G4LogicalVolume::AssignFieldManager(G4FieldManager* fldMgr)
 {
-  G4MT_fmanager = fldMgr;
+  GetLVData().fFieldManager = fldMgr;
   if (G4Threading::IsMasterThread())
   {
     fFieldManager = fldMgr;
@@ -325,7 +494,7 @@ void G4LogicalVolume::AddDaughter(G4VPhysicalVolume* pNewDaughter)
 
   // Invalidate previous calculation of mass - if any - for all threads
   //
-  G4MT_mass = 0.;
+  ResetMass();
   fDaughters.push_back(pNewDaughter);
 
   G4LogicalVolume* pDaughterLogical = pNewDaughter->GetLogicalVolume();
@@ -337,9 +506,9 @@ void G4LogicalVolume::AddDaughter(G4VPhysicalVolume* pNewDaughter)
   // Avoid propagating the fieldManager pointer if null
   // and daughter's one is null as well...
   //
-  if ((G4MT_fmanager != nullptr) && (pDaughterFieldManager == nullptr))
+  if ((GetLVData().fFieldManager != nullptr) && (pDaughterFieldManager == nullptr))
   {
-    pDaughterLogical->SetFieldManager(G4MT_fmanager, false);
+    pDaughterLogical->SetFieldManager(GetLVData().fFieldManager, false);
   }
   if (fRegion != nullptr)
   {
@@ -366,7 +535,7 @@ void G4LogicalVolume::RemoveDaughter(const G4VPhysicalVolume* p)
   {
     fRegion->RegionModified(true);
   }
-  G4MT_mass = 0.;
+  ResetMass();
 }
 
 // ********************************************************************
@@ -380,88 +549,7 @@ void G4LogicalVolume::ClearDaughters()
   {
     fRegion->RegionModified(true);
   }
-  G4MT_mass = 0.;
-}
-
-// ********************************************************************
-// ResetMass
-// ********************************************************************
-//
-void G4LogicalVolume::ResetMass()
-{
-  G4MT_mass = 0.0;
-}
-
-// ********************************************************************
-// GetSolid
-// ********************************************************************
-//
-G4VSolid* G4LogicalVolume::GetSolid(G4LVData& instLVdata)  // const
-{
-  return instLVdata.fSolid;
-}
-
-G4VSolid* G4LogicalVolume::GetSolid() const
-{
-  return this->GetSolid(subInstanceManager.offset[instanceID]);
-}
-
-// ********************************************************************
-// SetSolid
-// ********************************************************************
-//
-void G4LogicalVolume::SetSolid(G4VSolid* pSolid)
-{
-  G4MT_solid = pSolid;
-  this->ResetMass();
-}
-
-void G4LogicalVolume::SetSolid(G4LVData& instLVdata, G4VSolid* pSolid)
-{
-  instLVdata.fSolid = pSolid;
-  instLVdata.fMass = 0.0;
-}
-
-// ********************************************************************
-// GetMaterial
-// ********************************************************************
-//
-G4Material* G4LogicalVolume::GetMaterial() const
-{
-  return G4MT_material;
-}
-
-// ********************************************************************
-// SetMaterial
-// ********************************************************************
-//
-void G4LogicalVolume::SetMaterial(G4Material* pMaterial)
-{
-  G4MT_material = pMaterial;
-  G4MT_mass = 0.0;
-}
-
-// ********************************************************************
-// UpdateMaterial
-// ********************************************************************
-//
-void G4LogicalVolume::UpdateMaterial(G4Material* pMaterial)
-{
-  G4MT_material = pMaterial;
-  if (fRegion != nullptr)
-  {
-    G4MT_ccouple = fRegion->FindCouple(pMaterial);
-  }
-  G4MT_mass = 0.0;
-}
-
-// ********************************************************************
-// GetSensitiveDetector
-// ********************************************************************
-//
-G4VSensitiveDetector* G4LogicalVolume::GetSensitiveDetector() const
-{
-  return G4MT_sdetector;
+  ResetMass();
 }
 
 // ********************************************************************
@@ -470,7 +558,7 @@ G4VSensitiveDetector* G4LogicalVolume::GetSensitiveDetector() const
 //
 void G4LogicalVolume::SetSensitiveDetector(G4VSensitiveDetector* pSDetector)
 {
-  G4MT_sdetector = pSDetector;
+  GetLVData().fSensitiveDetector = pSDetector;
   if (G4Threading::IsMasterThread())
   {
     fSensitiveDetector = pSDetector;
@@ -478,21 +566,212 @@ void G4LogicalVolume::SetSensitiveDetector(G4VSensitiveDetector* pSDetector)
 }
 
 // ********************************************************************
-// GetMaterialCutsCouple
+// CheckGeometryConfiguration
 // ********************************************************************
 //
-const G4MaterialCutsCouple* G4LogicalVolume::GetMaterialCutsCouple() const
+void G4LogicalVolume::CheckGeometryConfiguration(const char* methodName, const G4String& volName,
+                                                 G4bool isMutable)
 {
-  return G4MT_ccouple;
+  if (!isMutable && !G4Threading::IsMasterThread())
+  {
+    G4ExceptionDescription ed;
+    ed << "Attempt to call G4LogicalVolume::" << methodName << "() for volume '" << volName
+       << "' from a worker thread.\n"
+       << "This logical volume's solid/material/cuts-couple are shared\n"
+       << "by all threads (it is not used inside a parameterised or\n"
+       << "division-type placement) and may only be modified from the\n"
+       << "master thread.";
+    G4Exception((G4String("G4LogicalVolume::") + methodName + "()").c_str(), "GeomMgt0002",
+                FatalException, ed);
+  }
+#ifdef G4GEOM_DEBUG
+  else if (!isMutable && G4GeometryManager::GetInstance()->IsGeometryClosed())
+  {
+    G4ExceptionDescription ed;
+    ed << "Call to G4LogicalVolume::" << methodName << "() for volume '" << volName
+       << "' while the geometry is closed.\n"
+       << "This logical volume's solid/material/cuts-couple are shared\n"
+       << "by all threads.\n"
+       << "Ensure that no worker threads are active when making this modification.";
+    G4Exception((G4String("G4LogicalVolume::") + methodName + "()").c_str(), "GeomMgt0002",
+                JustWarning, ed);
+  }
+#endif
+}
+
+// The following methods are out-of-line to ensure correctness in DLLs / Windows
+//
+
+// ********************************************************************
+// GetLVData:
+// ********************************************************************
+//
+G4LVData& G4LogicalVolume::GetLVData() const
+{
+  return subInstanceManager.offset[instanceID];
+}
+
+// ********************************************************************
+// GetSensitiveDetector
+// ********************************************************************
+//
+G4VSensitiveDetector* G4LogicalVolume::GetSensitiveDetector() const
+{
+  return GetLVData().fSensitiveDetector;
+}
+
+// ********************************************************************
+// SolidSlot / MaterialSlot / CutsCoupleSlot
+// ********************************************************************
+//
+G4VSolid*& G4LogicalVolume::SolidSlot() const
+{
+  if (fImmutable)
+  {
+    return const_cast<G4LogicalVolume*>(this)->fSolid;
+  }
+  return subInstanceManagerMutable.offset[fInstanceIDifMutable].fSolid;
+}
+
+G4Material*& G4LogicalVolume::MaterialSlot() const
+{
+  if (fImmutable)
+  {
+    return const_cast<G4LogicalVolume*>(this)->fMaterial;
+  }
+  return subInstanceManagerMutable.offset[fInstanceIDifMutable].fMaterial;
+}
+
+G4MaterialCutsCouple*& G4LogicalVolume::CutsCoupleSlot() const
+{
+  if (fImmutable)
+  {
+    return const_cast<G4LogicalVolume*>(this)->fCutsCouple;
+  }
+  return subInstanceManagerMutable.offset[fInstanceIDifMutable].fCutsCouple;
+}
+
+// ********************************************************************
+// GetSolidMutable / GetMaterialMutable / GetCutsCoupleMutable /
+// GetCachedMassMutable / SetCachedMassMutable
+//
+// Out-of-line bodies for the mutable branch of GetSolid()/GetMaterial()/
+// GetMaterialCutsCouple()/GetCachedMass()/SetCachedMass() (inline in
+// G4LogicalVolume.icc for their shared fast path only). See the note
+// above SolidSlot().
+// ********************************************************************
+//
+G4VSolid* G4LogicalVolume::GetSolidMutable() const
+{
+  return SolidSlot();
+}
+
+G4Material* G4LogicalVolume::GetMaterialMutable() const
+{
+  return MaterialSlot();
+}
+
+G4MaterialCutsCouple* G4LogicalVolume::GetCutsCoupleMutable() const
+{
+  return CutsCoupleSlot();
+}
+
+G4double G4LogicalVolume::GetCachedMassMutable() const
+{
+  return subInstanceManagerMutable.offset[fInstanceIDifMutable].fMass;
+}
+
+void G4LogicalVolume::SetCachedMassMutable(G4double val)
+{
+  subInstanceManagerMutable.offset[fInstanceIDifMutable].fMass = val;
+}
+
+// ********************************************************************
+// SetSolid
+// ********************************************************************
+//
+void G4LogicalVolume::SetSolid(G4VSolid* pSolid)
+{
+  CheckGeometryConfiguration("SetSolid", fName, IsMaterialMutable());
+  SolidSlot() = pSolid;
+  // Keep the master-visible shadow (fSolid) in sync for a mutable volume,
+  // exactly as SetSensitiveDetector()/AssignFieldManager() already do for
+  // their own master-shadow fields: G4GeometryWorkspace::
+  // InitialisePhysicalVolumes() seeds every newly-created worker's
+  // per-thread slot from GetMasterSolid() (== fSolid), so a master-thread
+  // change must land here or new workers see a stale solid.
+  if (!fImmutable && G4Threading::IsMasterThread())
+  {
+    fSolid = pSolid;
+  }
+  ResetMass();
+}
+
+// ********************************************************************
+// SetMaterial
+// ********************************************************************
+//
+void G4LogicalVolume::SetMaterial(G4Material* pMaterial)
+{
+  CheckGeometryConfiguration("SetMaterial", fName, IsMaterialMutable());
+  MaterialSlot() = pMaterial;
+  if (!fImmutable && G4Threading::IsMasterThread())
+  {
+    fMaterial = pMaterial;
+  }
+  ResetMass();
+}
+
+// ********************************************************************
+// UpdateMaterial
+// ********************************************************************
+//
+void G4LogicalVolume::UpdateMaterial(G4Material* pMaterial)
+{
+  CheckGeometryConfiguration("UpdateMaterial", fName, IsMaterialMutable());
+  MaterialSlot() = pMaterial;
+  if (fRegion != nullptr)
+  {
+    CutsCoupleSlot() = fRegion->FindCouple(pMaterial);
+  }
+  if (!fImmutable && G4Threading::IsMasterThread())
+  {
+    fMaterial = pMaterial;
+    if (fRegion != nullptr)
+    {
+      fCutsCouple = CutsCoupleSlot();
+    }
+  }
+  ResetMass();
 }
 
 // ********************************************************************
 // SetMaterialCutsCouple
+//
+// NOTE: legitimately re-assigned on the master thread at the start of
+// every run, after the geometry is closed (G4RunManagerKernel::
+// RunInitialization -> UpdateRegion -> G4ProductionCutsTable::
+// ScanAndSetCouple). For a shared (non-mutable) volume, workers never call
+// it and must not: the guard is master-thread-only, not closed-geometry.
 // ********************************************************************
 //
 void G4LogicalVolume::SetMaterialCutsCouple(G4MaterialCutsCouple* cuts)
 {
-  G4MT_ccouple = cuts;
+  if (fImmutable && !G4Threading::IsMasterThread())
+  {
+    G4ExceptionDescription ed;
+    ed << "Attempt to call SetMaterialCutsCouple() for volume '" << fName
+       << "' from a worker thread.\n"
+       << "This logical volume's material-cuts-couple is shared by all\n"
+       << "threads (it is not used inside a parameterised or division-type\n"
+       << "placement) and may only be set from the master thread.";
+    G4Exception("G4LogicalVolume::SetMaterialCutsCouple()", "GeomMgt0002", FatalException, ed);
+  }
+  CutsCoupleSlot() = cuts;
+  if (!fImmutable && G4Threading::IsMasterThread())
+  {
+    fCutsCouple = cuts;
+  }
 }
 
 // ********************************************************************
@@ -538,6 +817,108 @@ G4int G4LogicalVolume::TotalVolumeEntities() const
 }
 
 // ********************************************************************
+// ComputeDaughterMassContribution
+//
+// Computes daughter volume mass from its logical volume.
+// ********************************************************************
+//
+G4double G4LogicalVolume::ComputeDaughterMassContribution(G4VPhysicalVolume* physDaughter,
+                                                          G4double motherDensity, G4bool propagate)
+{
+  G4LogicalVolume* logDaughter = physDaughter->GetLogicalVolume();
+  G4double contribution = 0.0;
+
+  for (auto i = 0; i < physDaughter->GetMultiplicity(); ++i)
+  {
+    G4VSolid* daughterSolid = nullptr;
+    G4Material* daughterMaterial = nullptr;
+    G4VPVParameterisation* physParam = physDaughter->GetParameterisation();
+    if (physParam != nullptr)
+    {
+      daughterSolid = physParam->ComputeSolid(i, physDaughter);
+      daughterSolid->ComputeDimensions(physParam, i, physDaughter);
+      daughterMaterial = physParam->ComputeMaterial(i, physDaughter);
+    }
+    else
+    {
+      daughterSolid = logDaughter->GetSolid();
+      daughterMaterial = logDaughter->GetMaterial();
+    }
+
+    contribution -= daughterSolid->GetCubicVolume() * motherDensity;
+    if (propagate)
+    {
+      contribution += logDaughter->ComputeMassNoCache(true, daughterMaterial);
+    }
+  }
+  return contribution;
+}
+
+// ********************************************************************
+// ComputeMassNoCache
+//
+// Computes mass without reading or publishing the cached value. Used for
+// recursive daughter contributions, including parameterised material cases.
+// ********************************************************************
+//
+G4double G4LogicalVolume::ComputeMassNoCache(G4bool propagate, G4Material* parMaterial)
+{
+  G4Material* logMaterial = parMaterial != nullptr ? parMaterial : GetMaterial();
+  if (logMaterial == nullptr)
+  {
+    std::ostringstream message;
+    message << "No material associated to the logical volume: " << GetName() << " !" << G4endl
+            << "Sorry, cannot compute the mass ...";
+    G4Exception("G4LogicalVolume::GetMass()", "GeomMgt0002", FatalException, message);
+    return 0.0;
+  }
+  if (GetSolid() == nullptr)
+  {
+    std::ostringstream message;
+    message << "No solid is associated to the logical volume: " << GetName() << " !" << G4endl
+            << "Sorry, cannot compute the mass ...";
+    G4Exception("G4LogicalVolume::GetMass()", "GeomMgt0002", FatalException, message);
+    return 0.0;
+  }
+
+  G4double globalDensity = logMaterial->GetDensity();
+  G4double massSum = GetSolid()->GetCubicVolume() * globalDensity;
+  auto noDaughters = GetNoDaughters();
+  if (noDaughters == 0)
+  {
+    return massSum;
+  }
+
+#ifdef G4MULTITHREADED
+  if (!G4GeometryManager::GetInstance()->IsSerialGetMassForced() && !tlsInMassTask
+      && noDaughters > 1)
+  {
+    std::set<G4VSolid*> warmedSolids;
+    WarmCubicVolumeCache(this, propagate, warmedSolids);
+  }
+#endif
+
+  std::vector<G4double> contributions(noDaughters, 0.0);
+  auto compute = [&](std::size_t i) {
+    contributions[i] = ComputeDaughterMassContribution(GetDaughter(i), globalDensity, propagate);
+  };
+
+  if (!ParallelFor(noDaughters, compute))
+  {
+    for (std::size_t i = 0; i < noDaughters; ++i)
+    {
+      compute(i);
+    }
+  }
+
+  for (const auto contribution : contributions)
+  {
+    massSum += contribution;
+  }
+  return massSum;
+}
+
+// ********************************************************************
 // GetMass
 //
 // Returns the mass of the logical volume tree computed from the
@@ -560,77 +941,14 @@ G4double G4LogicalVolume::GetMass(G4bool forced, G4bool propagate, G4Material* p
 {
   // Return the cached non-zero value, if not forced
   //
-  if (((G4MT_mass) != 0.0) && (!forced))
+  const G4double cachedMass = GetCachedMass();
+  if ((cachedMass != 0.0) && (!forced))
   {
-    return G4MT_mass;
+    return cachedMass;
   }
 
-  // Global density and computed mass associated to the logical
-  // volume without considering its daughters
-  //
-  G4Material* logMaterial = parMaterial != nullptr ? parMaterial : GetMaterial();
-  if (logMaterial == nullptr)
-  {
-    std::ostringstream message;
-    message << "No material associated to the logical volume: " << fName << " !" << G4endl
-            << "Sorry, cannot compute the mass ...";
-    G4Exception("G4LogicalVolume::GetMass()", "GeomMgt0002", FatalException, message);
-    return 0.0;
-  }
-  if (GetSolid() == nullptr)
-  {
-    std::ostringstream message;
-    message << "No solid is associated to the logical volume: " << fName << " !" << G4endl
-            << "Sorry, cannot compute the mass ...";
-    G4Exception("G4LogicalVolume::GetMass()", "GeomMgt0002", FatalException, message);
-    return 0.0;
-  }
-  G4double globalDensity = logMaterial->GetDensity();
-  G4double motherMass = GetSolid()->GetCubicVolume() * globalDensity;
-  G4double massSum = motherMass;
-
-  // For each daughter in the tree, subtract the mass occupied
-  // and if required by the propagate flag, add the real daughter's
-  // one computed recursively
-
-  for (const auto& physDaughter : fDaughters)
-  {
-    G4LogicalVolume* logDaughter = physDaughter->GetLogicalVolume();
-    G4double subMass = 0.0;
-    G4VSolid* daughterSolid = nullptr;
-    G4Material* daughterMaterial = nullptr;
-
-    // Compute the mass to subtract and to add for each daughter
-    // considering its multiplicity (i.e. replicated or not) and
-    // eventually its parameterisation (by solid and/or by material)
-    //
-    for (auto i = 0; i < physDaughter->GetMultiplicity(); ++i)
-    {
-      G4VPVParameterisation* physParam = physDaughter->GetParameterisation();
-      if (physParam != nullptr)
-      {
-        daughterSolid = physParam->ComputeSolid(i, physDaughter);
-        daughterSolid->ComputeDimensions(physParam, i, physDaughter);
-        daughterMaterial = physParam->ComputeMaterial(i, physDaughter);
-      }
-      else
-      {
-        daughterSolid = logDaughter->GetSolid();
-        daughterMaterial = logDaughter->GetMaterial();
-      }
-      subMass = daughterSolid->GetCubicVolume() * globalDensity;
-
-      // Subtract the daughter's portion for the mass and, if required,
-      // add the real daughter's mass computed recursively
-      //
-      massSum -= subMass;
-      if (propagate)
-      {
-        massSum += logDaughter->GetMass(true, true, daughterMaterial);
-      }
-    }
-  }
-  G4MT_mass = massSum;
+  G4double massSum = ComputeMassNoCache(propagate, parMaterial);
+  SetCachedMass(massSum);
   return massSum;
 }
 

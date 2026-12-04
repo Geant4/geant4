@@ -6,6 +6,9 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-09-28 I. Hrivnacova (HepMCEx01-V11-04-00)
+- README.md: documented hepmc_ascii.in, pyh4mu.mac, pyset.mac.
+
 ## 2024-09-20 Gabriele Cosmo (HepMCEx01-V11-02-01)
 - Avoid deleting anything after deletion of run-manager in main().
 

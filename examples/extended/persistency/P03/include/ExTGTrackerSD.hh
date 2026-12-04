@@ -26,8 +26,8 @@
 /// \file ExTGTrackerSD.hh
 /// \brief Definition of the ExTGTrackerSD class
 
-#ifndef ExTGTrackerSD_h
-#define ExTGTrackerSD_h 1
+#ifndef EXTGTRACKERSD_H
+#define EXTGTRACKERSD_H
 
 #include "ExTGTrackerHit.hh"
 

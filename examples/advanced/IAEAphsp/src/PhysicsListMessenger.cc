@@ -24,19 +24,17 @@
 // ********************************************************************
 //
 
-
 #include "PhysicsListMessenger.hh"
 
 #include "PhysicsList.hh"
-#include "G4UIdirectory.hh"
+
 #include "G4UIcmdWithAString.hh"
 #include "G4UIcmdWithAnInteger.hh"
-
+#include "G4UIdirectory.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PhysicsListMessenger::PhysicsListMessenger(PhysicsList* pPhys)
-:fPL(pPhys)
+PhysicsListMessenger::PhysicsListMessenger(PhysicsList* pPhys) : fPL(pPhys)
 {
   fPhysDir = new G4UIdirectory("/my_phys/");
   fPhysDir->SetGuidance("Commands to set physics list");
@@ -52,7 +50,6 @@ PhysicsListMessenger::PhysicsListMessenger(PhysicsList* pPhys)
   fVerbCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 PhysicsListMessenger::~PhysicsListMessenger()
@@ -62,15 +59,13 @@ PhysicsListMessenger::~PhysicsListMessenger()
   delete fPhysDir;
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if ( command == fPhysListCmd )
+  if (command == fPhysListCmd)
     fPL->SetPhysicsList(newValue);
 
-  else if ( command == fVerbCmd )
+  else if (command == fVerbCmd)
     fPL->SetVerbose(fVerbCmd->GetNewIntValue(newValue));
 }
-

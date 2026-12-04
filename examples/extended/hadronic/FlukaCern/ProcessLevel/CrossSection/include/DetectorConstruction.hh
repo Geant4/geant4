@@ -39,7 +39,6 @@
 //
 // ***************************************************************************
 
-
 #ifndef DETECTOR_CONSTRUCTION_HH
 #define DETECTOR_CONSTRUCTION_HH
 

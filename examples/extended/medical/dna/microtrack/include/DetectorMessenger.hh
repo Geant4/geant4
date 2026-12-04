@@ -26,13 +26,13 @@
 /// \file DetectorMessenger.hh
 /// \brief Definition of the DetectorMessenger class
 
-#ifndef DetectorMessenger_h
-#define DetectorMessenger_h 1
+#ifndef DETECTORMESSENGER_H
+#define DETECTORMESSENGER_H
 
-#include "G4UImessenger.hh"
-#include "globals.hh"
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
+#include "G4UImessenger.hh"
+#include "globals.hh"
 
 #include <memory>
 class DetectorConstruction;

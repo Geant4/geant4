@@ -120,14 +120,16 @@ EmStandardPhysicsTrackingManager::EmStandardPhysicsTrackingManager()
   {
     G4PhotoElectricEffect* pe = new G4PhotoElectricEffect;
     G4VEmModel* peModel = new G4LivermorePhotoElectricModel;
-    if (polar) {
+    if (polar)
+    {
       peModel->SetAngularDistribution(new G4PhotoElectricAngularGeneratorPolarized);
     }
     pe->SetEmModel(peModel);
     fGammaProcs.pe = pe;
 
     G4ComptonScattering* cs = new G4ComptonScattering;
-    if (polar) {
+    if (polar)
+    {
       cs->SetEmModel(new G4KleinNishinaModel);
     }
     fGammaProcs.compton = cs;
@@ -135,16 +137,19 @@ EmStandardPhysicsTrackingManager::EmStandardPhysicsTrackingManager()
     fGammaProcs.conversion = new G4GammaConversion;
 
     G4RayleighScattering* rl = new G4RayleighScattering;
-    if (polar) {
+    if (polar)
+    {
       rl->SetEmModel(new G4LivermorePolarizedRayleighModel);
     }
     fGammaProcs.rayleigh = rl;
   }
 
-  if (fMasterTrackingManager == nullptr) {
+  if (fMasterTrackingManager == nullptr)
+  {
     fMasterTrackingManager = this;
   }
-  else {
+  else
+  {
     fElectronProcs.msc->SetMasterProcess(fMasterTrackingManager->fElectronProcs.msc);
     fElectronProcs.ss->SetMasterProcess(fMasterTrackingManager->fElectronProcs.ss);
     fElectronProcs.ioni->SetMasterProcess(fMasterTrackingManager->fElectronProcs.ioni);
@@ -168,7 +173,8 @@ EmStandardPhysicsTrackingManager::EmStandardPhysicsTrackingManager()
 
 EmStandardPhysicsTrackingManager::~EmStandardPhysicsTrackingManager()
 {
-  if (fMasterTrackingManager == this) {
+  if (fMasterTrackingManager == this)
+  {
     fMasterTrackingManager = nullptr;
   }
 }
@@ -177,20 +183,23 @@ EmStandardPhysicsTrackingManager::~EmStandardPhysicsTrackingManager()
 
 void EmStandardPhysicsTrackingManager::BuildPhysicsTable(const G4ParticleDefinition& part)
 {
-  if (&part == G4Electron::Definition()) {
+  if (&part == G4Electron::Definition())
+  {
     fElectronProcs.msc->BuildPhysicsTable(part);
     fElectronProcs.ioni->BuildPhysicsTable(part);
     fElectronProcs.brems->BuildPhysicsTable(part);
     fElectronProcs.ss->BuildPhysicsTable(part);
   }
-  else if (&part == G4Positron::Definition()) {
+  else if (&part == G4Positron::Definition())
+  {
     fPositronProcs.msc->BuildPhysicsTable(part);
     fPositronProcs.ioni->BuildPhysicsTable(part);
     fPositronProcs.brems->BuildPhysicsTable(part);
     fPositronProcs.annihilation->BuildPhysicsTable(part);
     fPositronProcs.ss->BuildPhysicsTable(part);
   }
-  else if (&part == G4Gamma::Definition()) {
+  else if (&part == G4Gamma::Definition())
+  {
     fGammaProcs.pe->BuildPhysicsTable(part);
     fGammaProcs.compton->BuildPhysicsTable(part);
     fGammaProcs.conversion->BuildPhysicsTable(part);
@@ -202,20 +211,23 @@ void EmStandardPhysicsTrackingManager::BuildPhysicsTable(const G4ParticleDefinit
 
 void EmStandardPhysicsTrackingManager::PreparePhysicsTable(const G4ParticleDefinition& part)
 {
-  if (&part == G4Electron::Definition()) {
+  if (&part == G4Electron::Definition())
+  {
     fElectronProcs.msc->PreparePhysicsTable(part);
     fElectronProcs.ioni->PreparePhysicsTable(part);
     fElectronProcs.brems->PreparePhysicsTable(part);
     fElectronProcs.ss->PreparePhysicsTable(part);
   }
-  else if (&part == G4Positron::Definition()) {
+  else if (&part == G4Positron::Definition())
+  {
     fPositronProcs.msc->PreparePhysicsTable(part);
     fPositronProcs.ioni->PreparePhysicsTable(part);
     fPositronProcs.brems->PreparePhysicsTable(part);
     fPositronProcs.annihilation->PreparePhysicsTable(part);
     fPositronProcs.ss->PreparePhysicsTable(part);
   }
-  else if (&part == G4Gamma::Definition()) {
+  else if (&part == G4Gamma::Definition())
+  {
     fGammaProcs.pe->PreparePhysicsTable(part);
     fGammaProcs.compton->PreparePhysicsTable(part);
     fGammaProcs.conversion->PreparePhysicsTable(part);
@@ -264,37 +276,43 @@ void EmStandardPhysicsTrackingManager::TrackElectron(G4Track* aTrack)
         fSelected = -1;
 
         physIntLength = electronProcs.ss->PostStepGPIL(track, fPreviousStepLength, &condition);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           fSelected = 0;
         }
 
         physIntLength = electronProcs.brems->PostStepGPIL(track, fPreviousStepLength, &condition);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           fSelected = 1;
         }
 
         physIntLength = electronProcs.ioni->PostStepGPIL(track, fPreviousStepLength, &condition);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           fSelected = 2;
         }
 
         physIntLength = electronProcs.ioni->AlongStepGPIL(track, fPreviousStepLength, fProposedStep,
                                                           proposedSafety, &selection);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           fSelected = -1;
         }
 
         physIntLength = electronProcs.msc->AlongStepGPIL(track, fPreviousStepLength, fProposedStep,
                                                          proposedSafety, &selection);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           // Check if MSC actually wants to win, in most cases it only limits the
           // step size.
-          if (selection == CandidateForSelection) {
+          if (selection == CandidateForSelection)
+          {
             fSelected = -1;
           }
         }
@@ -304,10 +322,12 @@ void EmStandardPhysicsTrackingManager::TrackElectron(G4Track* aTrack)
 
       void AlongStepDoIt(G4Track& track, G4Step& step, G4TrackVector&) override
       {
-        if (step.GetStepLength() == fProposedStep) {
+        if (step.GetStepLength() == fProposedStep)
+        {
           step.GetPostStepPoint()->SetStepStatus(fAlongStepDoItProc);
         }
-        else {
+        else
+        {
           // Remember that the step was limited by geometry.
           fSelected = -1;
         }
@@ -329,7 +349,8 @@ void EmStandardPhysicsTrackingManager::TrackElectron(G4Track* aTrack)
 
       void PostStepDoIt(G4Track& track, G4Step& step, G4TrackVector& secondaries) override
       {
-        if (fSelected < 0) {
+        if (fSelected < 0)
+        {
           return;
         }
         step.GetPostStepPoint()->SetStepStatus(fPostStepDoItProc);
@@ -338,7 +359,8 @@ void EmStandardPhysicsTrackingManager::TrackElectron(G4Track* aTrack)
         G4VProcess* process = nullptr;
         G4VParticleChange* particleChange = nullptr;
 
-        switch (fSelected) {
+        switch (fSelected)
+        {
           case 0:
             process = electronProcs.ss;
             particleChange = electronProcs.ss->PostStepDoIt(track, step);
@@ -357,7 +379,8 @@ void EmStandardPhysicsTrackingManager::TrackElectron(G4Track* aTrack)
         step.UpdateTrack();
 
         G4int numSecondaries = particleChange->GetNumberOfSecondaries();
-        for (G4int i = 0; i < numSecondaries; ++i) {
+        for (G4int i = 0; i < numSecondaries; ++i)
+        {
           G4Track* secondary = particleChange->GetSecondary(i);
           secondary->SetParentID(track.GetTrackID());
           secondary->SetCreatorProcess(process);
@@ -422,44 +445,51 @@ void EmStandardPhysicsTrackingManager::TrackPositron(G4Track* aTrack)
         fSelected = -1;
 
         physIntLength = positronProcs.ss->PostStepGPIL(track, fPreviousStepLength, &condition);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           fSelected = 0;
         }
 
         physIntLength =
           positronProcs.annihilation->PostStepGPIL(track, fPreviousStepLength, &condition);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           fSelected = 1;
         }
 
         physIntLength = positronProcs.brems->PostStepGPIL(track, fPreviousStepLength, &condition);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           fSelected = 2;
         }
 
         physIntLength = positronProcs.ioni->PostStepGPIL(track, fPreviousStepLength, &condition);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           fSelected = 3;
         }
 
         physIntLength = positronProcs.ioni->AlongStepGPIL(track, fPreviousStepLength, fProposedStep,
                                                           proposedSafety, &selection);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           fSelected = -1;
         }
 
         physIntLength = positronProcs.msc->AlongStepGPIL(track, fPreviousStepLength, fProposedStep,
                                                          proposedSafety, &selection);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           // Check if MSC actually wants to win, in most cases it only limits the
           // step size.
-          if (selection == CandidateForSelection) {
+          if (selection == CandidateForSelection)
+          {
             fSelected = -1;
           }
         }
@@ -469,10 +499,12 @@ void EmStandardPhysicsTrackingManager::TrackPositron(G4Track* aTrack)
 
       void AlongStepDoIt(G4Track& track, G4Step& step, G4TrackVector&) override
       {
-        if (step.GetStepLength() == fProposedStep) {
+        if (step.GetStepLength() == fProposedStep)
+        {
           step.GetPostStepPoint()->SetStepStatus(fAlongStepDoItProc);
         }
-        else {
+        else
+        {
           // Remember that the step was limited by geometry.
           fSelected = -1;
         }
@@ -494,7 +526,8 @@ void EmStandardPhysicsTrackingManager::TrackPositron(G4Track* aTrack)
 
       void PostStepDoIt(G4Track& track, G4Step& step, G4TrackVector& secondaries) override
       {
-        if (fSelected < 0) {
+        if (fSelected < 0)
+        {
           return;
         }
         step.GetPostStepPoint()->SetStepStatus(fPostStepDoItProc);
@@ -503,7 +536,8 @@ void EmStandardPhysicsTrackingManager::TrackPositron(G4Track* aTrack)
         G4VProcess* process = nullptr;
         G4VParticleChange* particleChange = nullptr;
 
-        switch (fSelected) {
+        switch (fSelected)
+        {
           case 0:
             process = positronProcs.ss;
             particleChange = positronProcs.ss->PostStepDoIt(track, step);
@@ -526,7 +560,8 @@ void EmStandardPhysicsTrackingManager::TrackPositron(G4Track* aTrack)
         step.UpdateTrack();
 
         G4int numSecondaries = particleChange->GetNumberOfSecondaries();
-        for (G4int i = 0; i < numSecondaries; ++i) {
+        for (G4int i = 0; i < numSecondaries; ++i)
+        {
           G4Track* secondary = particleChange->GetSecondary(i);
           secondary->SetParentID(track.GetTrackID());
           secondary->SetCreatorProcess(process);
@@ -548,7 +583,8 @@ void EmStandardPhysicsTrackingManager::TrackPositron(G4Track* aTrack)
         step.UpdateTrack();
 
         G4int numSecondaries = particleChange->GetNumberOfSecondaries();
-        for (G4int i = 0; i < numSecondaries; ++i) {
+        for (G4int i = 0; i < numSecondaries; ++i)
+        {
           G4Track* secondary = particleChange->GetSecondary(i);
           secondary->SetParentID(track.GetTrackID());
           secondary->SetCreatorProcess(positronProcs.annihilation);
@@ -610,25 +646,29 @@ void EmStandardPhysicsTrackingManager::TrackGamma(G4Track* aTrack)
         fSelected = -1;
 
         physIntLength = gammaProcs.rayleigh->PostStepGPIL(track, fPreviousStepLength, &condition);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           fSelected = 0;
         }
 
         physIntLength = gammaProcs.conversion->PostStepGPIL(track, fPreviousStepLength, &condition);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           fSelected = 1;
         }
 
         physIntLength = gammaProcs.compton->PostStepGPIL(track, fPreviousStepLength, &condition);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           fSelected = 2;
         }
 
         physIntLength = gammaProcs.pe->PostStepGPIL(track, fPreviousStepLength, &condition);
-        if (physIntLength < fProposedStep) {
+        if (physIntLength < fProposedStep)
+        {
           fProposedStep = physIntLength;
           fSelected = 3;
         }
@@ -638,10 +678,12 @@ void EmStandardPhysicsTrackingManager::TrackGamma(G4Track* aTrack)
 
       void AlongStepDoIt(G4Track&, G4Step& step, G4TrackVector&) override
       {
-        if (step.GetStepLength() == fProposedStep) {
+        if (step.GetStepLength() == fProposedStep)
+        {
           step.GetPostStepPoint()->SetStepStatus(fAlongStepDoItProc);
         }
-        else {
+        else
+        {
           // Remember that the step was limited by geometry.
           fSelected = -1;
         }
@@ -650,7 +692,8 @@ void EmStandardPhysicsTrackingManager::TrackGamma(G4Track* aTrack)
 
       void PostStepDoIt(G4Track& track, G4Step& step, G4TrackVector& secondaries) override
       {
-        if (fSelected < 0) {
+        if (fSelected < 0)
+        {
           return;
         }
         step.GetPostStepPoint()->SetStepStatus(fPostStepDoItProc);
@@ -659,7 +702,8 @@ void EmStandardPhysicsTrackingManager::TrackGamma(G4Track* aTrack)
         G4VProcess* process = nullptr;
         G4VParticleChange* particleChange = nullptr;
 
-        switch (fSelected) {
+        switch (fSelected)
+        {
           case 0:
             process = gammaProcs.rayleigh;
             particleChange = gammaProcs.rayleigh->PostStepDoIt(track, step);
@@ -682,7 +726,8 @@ void EmStandardPhysicsTrackingManager::TrackGamma(G4Track* aTrack)
         step.UpdateTrack();
 
         G4int numSecondaries = particleChange->GetNumberOfSecondaries();
-        for (G4int i = 0; i < numSecondaries; ++i) {
+        for (G4int i = 0; i < numSecondaries; ++i)
+        {
           G4Track* secondary = particleChange->GetSecondary(i);
           secondary->SetParentID(track.GetTrackID());
           secondary->SetCreatorProcess(process);
@@ -710,13 +755,16 @@ void EmStandardPhysicsTrackingManager::HandOverOneTrack(G4Track* aTrack)
 {
   const G4ParticleDefinition* part = aTrack->GetParticleDefinition();
 
-  if (part == G4Electron::Definition()) {
+  if (part == G4Electron::Definition())
+  {
     TrackElectron(aTrack);
   }
-  else if (part == G4Positron::Definition()) {
+  else if (part == G4Positron::Definition())
+  {
     TrackPositron(aTrack);
   }
-  else if (part == G4Gamma::Definition()) {
+  else if (part == G4Gamma::Definition())
+  {
     TrackGamma(aTrack);
   }
 

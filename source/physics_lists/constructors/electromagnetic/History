@@ -5,6 +5,18 @@ which **must** added in reverse chronological order (newest at the top).
 It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
+
+## 2026-11-11 Sebastien Incerti (phys-ctor-em-V11-04-14)
+- corrected the product names in the O3- -> O- + O2 reaction data
+
+## 2026-11-11 Sebastien Incerti (phys-ctor-em-V11-04-13)
+- G4EmDNABuilder Claude fix of activation of msc and elastic scattering above 1 MeV
+for option4
+
+## 2026-10-16 Christian Velten (phys-ctor-em-V11-04-12)
+- Added JustWarning G4Exception to G4EmDNAPhysics::ConstructProcesses()
+  to discourage use of this to-be-deprecated option0 class.
+
 ## 2026-06-10 Severin Diederichs (phys-ctor-em-V11-04-11)
 - Set ApplyCuts to true for `G4EmStandard_opt2`
 

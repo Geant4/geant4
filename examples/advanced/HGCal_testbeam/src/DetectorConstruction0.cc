@@ -24,85 +24,78 @@
 // ********************************************************************
 //
 #include "DetectorConstruction0.hh"
+
 #include "CLHEP/Units/SystemOfUnits.h"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void add_EE(G4int aEEid, std::vector<std::pair<G4String, G4double>> &aDzMap,
-            G4double aAirBefore, G4double aAirMid) {
+void add_EE(G4int aEEid, std::vector<std::pair<G4String, G4double>>& aDzMap, G4double aAirBefore,
+            G4double aAirMid)
+{
   aDzMap.push_back(std::make_pair("Fe_absorber_EE",
-                                  aAirBefore)); // aAirBefore AIR + 0.3 mm Fe
-  aDzMap.push_back(std::make_pair("Pb_absorber_EE", 0)); // 0 + 4.9mm Pb
-  aDzMap.push_back(std::make_pair("Fe_absorber_EE", 0)); // 0 + 0.3 mm Fe
-  aDzMap.push_back(std::make_pair("PCB", aAirMid));      // aAirMid AIR +1.3mm
-  aDzMap.push_back(std::make_pair("Cu_baseplate_175um", 0.)); // 0 + 0.175mm Cu
-  aDzMap.push_back(std::make_pair("Si_wafer", 0.));           // 0.3 mm
+                                  aAirBefore));  // aAirBefore AIR + 0.3 mm Fe
+  aDzMap.push_back(std::make_pair("Pb_absorber_EE", 0));  // 0 + 4.9mm Pb
+  aDzMap.push_back(std::make_pair("Fe_absorber_EE", 0));  // 0 + 0.3 mm Fe
+  aDzMap.push_back(std::make_pair("PCB", aAirMid));  // aAirMid AIR +1.3mm
+  aDzMap.push_back(std::make_pair("Cu_baseplate_175um", 0.));  // 0 + 0.175mm Cu
+  aDzMap.push_back(std::make_pair("Si_wafer", 0.));  // 0.3 mm
   aDzMap.push_back(std::make_pair("Cu_baseplate_25um", 0.));  //  0 + 0.025mm Cu
-  aDzMap.push_back(std::make_pair("Kapton_layer", 0.));       // 0.075 mm
-  if (aEEid == 11 || aEEid == 12)
-    aDzMap.push_back(std::make_pair("Cu_baseplate", 0.)); // 1.2 mm
+  aDzMap.push_back(std::make_pair("Kapton_layer", 0.));  // 0.075 mm
+  if (aEEid == 11 || aEEid == 12) aDzMap.push_back(std::make_pair("Cu_baseplate", 0.));  // 1.2 mm
   aDzMap.push_back(std::make_pair("CuW_baseplate", 0.));  // 1.2 mm
-  if (aEEid == 13)
-    aDzMap.push_back(std::make_pair("CuW_baseplate_550um", 0.)); // 0.55 mm
-  if (aEEid == 14)
-    aDzMap.push_back(std::make_pair("CuW_baseplate_610um", 0.)); // 0.61 mm
-  aDzMap.push_back(std::make_pair("Cu_absorber_EE", 0.));        // 6 mm
-  if (aEEid == 13)
-    aDzMap.push_back(std::make_pair("CuW_baseplate_610um", 0.)); // 0.61 mm
-  if (aEEid == 14)
-    aDzMap.push_back(std::make_pair("CuW_baseplate_710um", 0.)); // 0.71 mm
-  aDzMap.push_back(std::make_pair("CuW_baseplate", 0.));         // 1.2 mm
-  if (aEEid == 11 || aEEid == 12)
-    aDzMap.push_back(std::make_pair("Cu_baseplate", 0.));     // 1.2 mm
-  aDzMap.push_back(std::make_pair("Kapton_layer", 0.));       // 0.075 mm
+  if (aEEid == 13) aDzMap.push_back(std::make_pair("CuW_baseplate_550um", 0.));  // 0.55 mm
+  if (aEEid == 14) aDzMap.push_back(std::make_pair("CuW_baseplate_610um", 0.));  // 0.61 mm
+  aDzMap.push_back(std::make_pair("Cu_absorber_EE", 0.));  // 6 mm
+  if (aEEid == 13) aDzMap.push_back(std::make_pair("CuW_baseplate_610um", 0.));  // 0.61 mm
+  if (aEEid == 14) aDzMap.push_back(std::make_pair("CuW_baseplate_710um", 0.));  // 0.71 mm
+  aDzMap.push_back(std::make_pair("CuW_baseplate", 0.));  // 1.2 mm
+  if (aEEid == 11 || aEEid == 12) aDzMap.push_back(std::make_pair("Cu_baseplate", 0.));  // 1.2 mm
+  aDzMap.push_back(std::make_pair("Kapton_layer", 0.));  // 0.075 mm
   aDzMap.push_back(std::make_pair("Cu_baseplate_25um", 0.));  //  0 + 0.025mm Cu
-  aDzMap.push_back(std::make_pair("Si_wafer", 0.));           // 0.3 mm
-  aDzMap.push_back(std::make_pair("Cu_baseplate_175um", 0.)); // 0 + 0.175mm Cu
-  aDzMap.push_back(std::make_pair("PCB", 0));                 // 1.3 mm
+  aDzMap.push_back(std::make_pair("Si_wafer", 0.));  // 0.3 mm
+  aDzMap.push_back(std::make_pair("Cu_baseplate_175um", 0.));  // 0 + 0.175mm Cu
+  aDzMap.push_back(std::make_pair("PCB", 0));  // 1.3 mm
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void add_FH(G4int aFHid, std::vector<std::pair<G4String, G4double>> &aDzMap,
-            G4double aAirBefore, G4double aAirMid) {
+void add_FH(G4int aFHid, std::vector<std::pair<G4String, G4double>>& aDzMap, G4double aAirBefore,
+            G4double aAirMid)
+{
   std::string layout = "";
-  if (aFHid < 10)
-    layout = "_DAISY";
+  if (aFHid < 10) layout = "_DAISY";
   if (!(aFHid == 1 || aFHid == 7))
     aDzMap.push_back(std::make_pair("Fe_absorber_FH",
-                                    aAirBefore)); // aAirBefore AIR + 40 mm Fe
-  aDzMap.push_back(
-      std::make_pair("PCB" + layout, aAirMid)); // aAirMid AIR + 1.3 mm
-  aDzMap.push_back(
-      std::make_pair("Cu_baseplate_175um" + layout, 0.));    // 0.175mm Cu
-  aDzMap.push_back(std::make_pair("Si_wafer" + layout, 0.)); // 0.3 mm
-  if (aFHid == 5) {
-    aDzMap.push_back(std::make_pair("PCB_thin" + layout, 0)); // 1.2 mm
+                                    aAirBefore));  // aAirBefore AIR + 40 mm Fe
+  aDzMap.push_back(std::make_pair("PCB" + layout, aAirMid));  // aAirMid AIR + 1.3 mm
+  aDzMap.push_back(std::make_pair("Cu_baseplate_175um" + layout, 0.));  // 0.175mm Cu
+  aDzMap.push_back(std::make_pair("Si_wafer" + layout, 0.));  // 0.3 mm
+  if (aFHid == 5)
+  {
+    aDzMap.push_back(std::make_pair("PCB_thin" + layout, 0));  // 1.2 mm
   }
-  if (aFHid != 5) {
-    aDzMap.push_back(
-        std::make_pair("Cu_baseplate_25um" + layout, 0.));         // 0.025mm Cu
-    aDzMap.push_back(std::make_pair("Kapton_layer" + layout, 0.)); // 0.075 mm
+  if (aFHid != 5)
+  {
+    aDzMap.push_back(std::make_pair("Cu_baseplate_25um" + layout, 0.));  // 0.025mm Cu
+    aDzMap.push_back(std::make_pair("Kapton_layer" + layout, 0.));  // 0.075 mm
   }
-  if (aFHid == 6) {
-    aDzMap.push_back(
-        std::make_pair("Cu_baseplate_25um" + layout, 0.));         // 0.025mm Cu
-    aDzMap.push_back(std::make_pair("Kapton_layer" + layout, 0.)); // 0.075 mm
+  if (aFHid == 6)
+  {
+    aDzMap.push_back(std::make_pair("Cu_baseplate_25um" + layout, 0.));  // 0.025mm Cu
+    aDzMap.push_back(std::make_pair("Kapton_layer" + layout, 0.));  // 0.075 mm
   }
   if (aFHid != 5 && aFHid < 9)
-    aDzMap.push_back(std::make_pair("Cu_baseplate" + layout, 0.)); // 1.2 mm
+    aDzMap.push_back(std::make_pair("Cu_baseplate" + layout, 0.));  // 1.2 mm
   if (aFHid == 9 || aFHid == 10)
-    aDzMap.push_back(std::make_pair("CuW_baseplate" + layout, 0.)); // 1.2 mm
-  if (aFHid != 10)
-    aDzMap.push_back(std::make_pair("Cu_baseplate" + layout, 0.)); // 1.2 mm
-  aDzMap.push_back(std::make_pair("Cu_absorber_FH", 0.));          // 6 * mm
+    aDzMap.push_back(std::make_pair("CuW_baseplate" + layout, 0.));  // 1.2 mm
+  if (aFHid != 10) aDzMap.push_back(std::make_pair("Cu_baseplate" + layout, 0.));  // 1.2 mm
+  aDzMap.push_back(std::make_pair("Cu_absorber_FH", 0.));  // 6 * mm
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void DetectorConstruction0(
-    std::vector<std::pair<G4String, G4double>> &aDzMap,
-    G4double &aViewpoint) {
+void DetectorConstruction0(std::vector<std::pair<G4String, G4double>>& aDzMap, G4double& aViewpoint)
+{
   aViewpoint = 0.75 * CLHEP::m;
 
   // map means: position this material starting at z, where:
@@ -113,12 +106,13 @@ void DetectorConstruction0(
 
   G4double firstOffset = 2.6 * CLHEP::cm;
   // if no beamline is present - shift by beamline length 45.0015 m
-  if (aDzMap.size() == 0) {
+  if (aDzMap.size() == 0)
+  {
     firstOffset += 45.0015 * CLHEP::m;
   }
 
-  aDzMap.push_back(std::make_pair("Al_case_thick", firstOffset)); // 5 mm Al
-  aDzMap.push_back(std::make_pair("Al_case", 0));              // 2.1 mm Al
+  aDzMap.push_back(std::make_pair("Al_case_thick", firstOffset));  // 5 mm Al
+  aDzMap.push_back(std::make_pair("Al_case", 0));  // 2.1 mm Al
 
   // EE1
   add_EE(1, aDzMap, 119.7 * CLHEP::mm, 4.7 * CLHEP::mm);
@@ -162,11 +156,11 @@ void DetectorConstruction0(
   // EE14
   add_EE(14, aDzMap, 10.09 * CLHEP::mm, 3.095 * CLHEP::mm);
 
-  aDzMap.push_back(std::make_pair("Steel_case_thick", 0)); // 40 mm
-  aDzMap.push_back(std::make_pair("Al_case", 44 * CLHEP::mm));    // 2.1 mm
+  aDzMap.push_back(std::make_pair("Steel_case_thick", 0));  // 40 mm
+  aDzMap.push_back(std::make_pair("Al_case", 44 * CLHEP::mm));  // 2.1 mm
 
   // beginning of FH
-  aDzMap.push_back(std::make_pair("Steel_case", 0)); // 9 mm
+  aDzMap.push_back(std::make_pair("Steel_case", 0));  // 9 mm
 
   // FH1
   add_FH(1, aDzMap, 0, 8.8 * CLHEP::mm);
@@ -187,9 +181,9 @@ void DetectorConstruction0(
   add_FH(6, aDzMap, 6 * CLHEP::mm, 10.7 * CLHEP::mm);
 
   // cases
-  aDzMap.push_back(std::make_pair("Steel_case", 4 * CLHEP::mm));      // 9 mm
-  aDzMap.push_back(std::make_pair("Fe_absorber_FH", 36 * CLHEP::mm)); // 40 mm
-  aDzMap.push_back(std::make_pair("Steel_case", 52 * CLHEP::mm));     // 9 mm
+  aDzMap.push_back(std::make_pair("Steel_case", 4 * CLHEP::mm));  // 9 mm
+  aDzMap.push_back(std::make_pair("Fe_absorber_FH", 36 * CLHEP::mm));  // 40 mm
+  aDzMap.push_back(std::make_pair("Steel_case", 52 * CLHEP::mm));  // 9 mm
   // FH7
   add_FH(7, aDzMap, 0, 8.8 * CLHEP::mm);
 
@@ -212,7 +206,8 @@ void DetectorConstruction0(
 
   // AHCAL
   aDzMap.push_back(std::make_pair("Fe_absorber_AHCAL", 50.0 * CLHEP::cm));
-  for (int l = 0; l < 39; l++) {
+  for (int l = 0; l < 39; l++)
+  {
     aDzMap.push_back(std::make_pair("Al_absorber_AHCAL", 0.5 * CLHEP::cm));
     aDzMap.push_back(std::make_pair("AHCAL_SiPM_2x2HUB", 0.));
     aDzMap.push_back(std::make_pair("Al_absorber_AHCAL", 0.));

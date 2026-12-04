@@ -7,7 +7,7 @@
 This example is provided by the Geant4-DNA collaboration.
 (http://geant4-dna.org)
 
-Any report or published results obtained using the Geant4-DNA software shall 
+Any report or published results obtained using the Geant4-DNA software shall
 cite the following Geant4-DNA collaboration publications: \n
 Med. Phys. 45 (2018) e722-e739                            \n
 Phys. Med. 31 (2015) 861-874                              \n
@@ -28,7 +28,7 @@ Int. J. Model. Simul. Sci . Comput. 1 (2010) 157-178      \n
 ## GEOMETRY DEFINITION
   The world volume is a simple water box which represents a 'pseudo infinite'
   homogeneous medium.
- 
+
   The default geometry is constructed in DetectorConstruction class.
 
   The size of the detector can be controlled by PrimaryKiller class.
@@ -116,11 +116,11 @@ Int. J. Model. Simul. Sci . Comput. 1 (2010) 157-178      \n
   to the master in Run::Merge().
 
   These two macro commands can be used to control the scoring time:
-    
+
 ```
 /scorer/species/addTimeToRecord 1 ps
 # user can select time bin to score G values.
-   
+
 /scorer/species/nOfTimeBins
 # or user can automatically select time bin logarithmically.
 ```
@@ -137,36 +137,36 @@ Int. J. Model. Simul. Sci . Comput. 1 (2010) 157-178      \n
   obtain G versus LET results.
   The G versus LET results are accumulated all along, thus, user should remove Species.txt
   file directly in order to initialize the results.
-  
+
 ### Primary Killer
-  The G-values are computing for a range of deposited energy. 
-  We are in an infinite volume. Therefore the energy lost by the 
-  primary equals the deposited energy since all secondary particles 
-  will finally slow down to the thermal energy. 
-  The primary is killed once it has deposited more energy than a 
-  minimum threshold. 
-  IMPORTANT: However, when the primary particle looses more energy in 
-  few interaction steps than the maximum allowed thresold, the event is 
+  The G-values are computing for a range of deposited energy.
+  We are in an infinite volume. Therefore the energy lost by the
+  primary equals the deposited energy since all secondary particles
+  will finally slow down to the thermal energy.
+  The primary is killed once it has deposited more energy than a
+  minimum threshold.
+  IMPORTANT: However, when the primary particle looses more energy in
+  few interaction steps than the maximum allowed thresold, the event is
   disregarded (=aborted). \n
-  
+
   These two macro commands can be used to control the energy loss by the primary:
-  
+
 ```
-/primaryKiller/eLossMin 1 keV 
+/primaryKiller/eLossMin 1 keV
 # after 1 keV of energy loss by the primary particle, the primary is killed
 
-/primaryKiller/eLossMax 2 keV 
+/primaryKiller/eLossMax 2 keV
 # if the primary particle losses more than 2 keV, the event is aborted
 ```
 
   The G-values are then computed for a deposited energy in the range [1 keV;2 keV].
 
-  Note that if the upper boundary of the energy lost by the primary is not set, the chemistry may 
+  Note that if the upper boundary of the energy lost by the primary is not set, the chemistry may
   take a lot of time to compute as the number of secondaries may be huge.
   This set of macros is embedded in the PrimaryKiller class.
   The species scorer must check whether the event was aborted before taking it or not into
-  account for the computation of the results. 
-  
+  account for the computation of the results.
+
   The size of detector can be controlled by this class using user macro command:
 
 ```
@@ -175,7 +175,7 @@ Int. J. Model. Simul. Sci . Comput. 1 (2010) 157-178      \n
 ```
 
 ### LET scorer
-  In order to obtain G versus LET results, LET values are simultaneously calculated 
+  In order to obtain G versus LET results, LET values are simultaneously calculated
   during the simulation in ScorerLET class.
 
   A macro command can be used to control the LET scorer:
@@ -218,7 +218,7 @@ const G4String& moleculeName = thisIsMyMolecule->GetName();
 
   The molecular reaction as a function of the elapsed time can be displayed
   setting the macro command /scheduler/verbose 1
-   
+
 ## RELEVANT MACRO FILES
 
   Two user macro files, beam.in and beam_HCP.in, can be used:
@@ -240,7 +240,7 @@ const G4String& moleculeName = thisIsMyMolecule->GetName();
 root plotG_time.C
 # plot G values as a function of time according to the molecular species by importing Species0.root.
 # The function (plotG_time()) should have the same name as the file without file extension (plotG_time).
-  
+
 root plotG_LET.C
 # plot G values as a function of LET according to the molecular species by importing Species.txt.
 ```

@@ -2,7 +2,7 @@
 /process/had/verbose 0
 #
 /run/verbose 1
-/event/verbose 0 
+/event/verbose 0
 #=======================  LAYER ===========================
 #
 #--- "Beam pipe" : 2-mm-thick layer of Beryllium

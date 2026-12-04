@@ -47,7 +47,8 @@ G4THitsMap<G4double>* EventAction::GetHitsCollection(G4int hcID, const G4Event* 
 {
   auto hitsCollection = static_cast<G4THitsMap<G4double>*>(event->GetHCofThisEvent()->GetHC(hcID));
 
-  if (!hitsCollection) {
+  if (!hitsCollection)
+  {
     G4ExceptionDescription msg;
     msg << "Cannot access hitsCollection ID " << hcID;
     G4Exception("EventAction::GetHitsCollection()", "MyCode0003", FatalException, msg);
@@ -61,7 +62,8 @@ G4THitsMap<G4double>* EventAction::GetHitsCollection(G4int hcID, const G4Event* 
 G4double EventAction::GetSum(G4THitsMap<G4double>* hitsMap) const
 {
   G4double sumValue = 0.;
-  for (auto it : *hitsMap->GetMap()) {
+  for (auto it : *hitsMap->GetMap())
+  {
     // hitsMap->GetMap() returns the map of std::map<G4int, G4double*>
     sumValue += *(it.second);
   }
@@ -91,7 +93,8 @@ void EventAction::BeginOfEventAction(const G4Event* /*event*/) {}
 void EventAction::EndOfEventAction(const G4Event* event)
 {
   // Get hist collections IDs
-  if (fAbsoEdepHCID == -1) {
+  if (fAbsoEdepHCID == -1)
+  {
     fAbsoEdepHCID = G4SDManager::GetSDMpointer()->GetCollectionID("Absorber/Edep");
     fGapEdepHCID = G4SDManager::GetSDMpointer()->GetCollectionID("Gap/Edep");
     fAbsoTrackLengthHCID = G4SDManager::GetSDMpointer()->GetCollectionID("Absorber/TrackLength");
@@ -128,7 +131,8 @@ void EventAction::EndOfEventAction(const G4Event* event)
   //
   auto eventID = event->GetEventID();
   auto printModulo = G4RunManager::GetRunManager()->GetPrintProgress();
-  if ((printModulo > 0) && (eventID % printModulo == 0)) {
+  if ((printModulo > 0) && (eventID % printModulo == 0))
+  {
     PrintEventStatistics(absoEdep, absoTrackLength, gapEdep, gapTrackLength);
     G4cout << "--> End of event: " << eventID << "\n" << G4endl;
   }

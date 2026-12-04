@@ -39,6 +39,7 @@
 //
 
 #include "RunAction.hh"
+
 #include "DetectorConstruction.hh"
 #include "Run.hh"
 
@@ -48,8 +49,7 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-RunAction::RunAction(DetectorConstruction* det)
-:fMyDetectorConstruction(det)
+RunAction::RunAction(DetectorConstruction* det) : fMyDetectorConstruction(det)
 {
   if (isMaster)
   {
@@ -69,8 +69,7 @@ RunAction::RunAction(DetectorConstruction* det)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-RunAction::~RunAction()
-{}
+RunAction::~RunAction() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -111,15 +110,15 @@ void RunAction::EndOfRunAction(const G4Run*)
     // Loop on cylinders and collect dose from merged local runs
     G4int nbCyl = fMyDetectorConstruction->GetCylinderNumber();
 
-    for (G4int i = 0; i < nbCyl ; i++)
+    for (G4int i = 0; i < nbCyl; i++)
     {
       cumulatedDeposit = fRun->GetCylDoseDeposit(i);
       if (cumulatedDeposit > 0.)
       {
-        analysisManager->FillNtupleDColumn
-          (1,0,i*fMyDetectorConstruction->GetCylinderThickness()/nm);
-        analysisManager->FillNtupleDColumn
-          (1,1,cumulatedDeposit/fRun->GetNumberOfEvent()/gray);
+        analysisManager->FillNtupleDColumn(
+          1, 0, i * fMyDetectorConstruction->GetCylinderThickness() / nm);
+        analysisManager->FillNtupleDColumn(1, 1,
+                                           cumulatedDeposit / fRun->GetNumberOfEvent() / gray);
         analysisManager->AddNtupleRow(1);
       }
     }

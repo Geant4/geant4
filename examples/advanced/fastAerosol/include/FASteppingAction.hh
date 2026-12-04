@@ -25,8 +25,8 @@
 //
 // (copied from B1SteppingAction)
 
-#ifndef SteppingAction_h
-#define SteppingAction_h 1
+#ifndef STEPPINGACTION_H
+#define STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"
@@ -36,20 +36,20 @@ class EventAction;
 class G4LogicalVolume;
 
 /// Stepping action class
-/// 
+///
 
 class SteppingAction : public G4UserSteppingAction
 {
-public:
- explicit SteppingAction(EventAction* eventAction);
- virtual ~SteppingAction()=default;
+  public:
+    explicit SteppingAction(EventAction* eventAction);
+    virtual ~SteppingAction() = default;
 
- // method from the base class
- virtual void UserSteppingAction(const G4Step*) override;
+    // method from the base class
+    virtual void UserSteppingAction(const G4Step*) override;
 
-private:
- EventAction*  fEventAction;
- G4LogicalVolume* fScoringVolume;
+  private:
+    EventAction* fEventAction;
+    G4LogicalVolume* fScoringVolume;
 };
 
 #endif

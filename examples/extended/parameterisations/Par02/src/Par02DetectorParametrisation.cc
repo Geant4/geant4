@@ -46,8 +46,10 @@ G4double Par02DetectorParametrisation::GetResolution(Detector aDetector, Paramet
 {
   aMomentum /= GeV;  // To make sure momentum's unit is GeV
   G4double res = 1.0;
-  if (aParam == eCMS) {
-    switch (aDetector) {
+  if (aParam == eCMS)
+  {
+    switch (aDetector)
+    {
       case Par02DetectorParametrisation::eTRACKER:
         res = 0.013;
         break;
@@ -62,8 +64,10 @@ G4double Par02DetectorParametrisation::GetResolution(Detector aDetector, Paramet
         break;
     }
   }
-  else if (aParam == eATLAS) {
-    switch (aDetector) {
+  else if (aParam == eATLAS)
+  {
+    switch (aDetector)
+    {
       case Par02DetectorParametrisation::eTRACKER:
         res = 0.01;
         break;
@@ -77,8 +81,10 @@ G4double Par02DetectorParametrisation::GetResolution(Detector aDetector, Paramet
         break;
     }
   }
-  else if (aParam == eALEPH) {
-    switch (aDetector) {
+  else if (aParam == eALEPH)
+  {
+    switch (aDetector)
+    {
       case Par02DetectorParametrisation::eTRACKER:
         res = 0.01;
         break;
@@ -101,7 +107,8 @@ G4double Par02DetectorParametrisation::GetEfficiency(Detector aDetector, Paramet
 {
   // For the time being, we set the efficiency to 1.0
   G4double eff = 1.0;
-  switch (aDetector) {
+  switch (aDetector)
+  {
     case Par02DetectorParametrisation::eTRACKER:
       eff = 1.0;
       break;

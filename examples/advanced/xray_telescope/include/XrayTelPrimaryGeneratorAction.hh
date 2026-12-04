@@ -37,13 +37,13 @@
 // * Organisation:      DERA, UK                                        *
 // *                                                                    *
 // **********************************************************************
-// 
+//
 // CHANGE HISTORY
 // --------------
 //
 // 15.11.2000 F.Lei
 // - New version of PrimaryGeneratorAction using the GPS insead of the
-//   standard particle gun.  
+//   standard particle gun.
 // - The PrimaryGeneratorMessenger is no longer needed.
 //
 // 06.11.2000 R.Nartallo
@@ -53,8 +53,8 @@
 //
 // **********************************************************************
 
-#ifndef XrayTelPrimaryGeneratorAction_h
-#define XrayTelPrimaryGeneratorAction_h 1
+#ifndef XRAYTELPRIMARYGENERATORACTION_H
+#define XRAYTELPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 
@@ -63,19 +63,15 @@ class G4Event;
 
 class XrayTelPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-public:
-  XrayTelPrimaryGeneratorAction();
-  ~XrayTelPrimaryGeneratorAction();
+  public:
+    XrayTelPrimaryGeneratorAction();
+    ~XrayTelPrimaryGeneratorAction();
 
-public:
-  void GeneratePrimaries(G4Event* anEvent);
+  public:
+    void GeneratePrimaries(G4Event* anEvent);
 
-private:
-  G4GeneralParticleSource* particleGun;
-  
+  private:
+    G4GeneralParticleSource* particleGun;
 };
 
 #endif
-
-
-

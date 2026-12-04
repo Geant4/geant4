@@ -33,7 +33,7 @@
 //        modified by T. Koi.
 // 080721 Using ClearHistories() methodl for limiting the sum of secondary energies
 //        modified by T. Koi.
-// 080901 bug fix of too many secnodaries production in nd reactinos by T. Koi
+// 080901 bug fix of too many secnodaries production in nd reactions by T. Koi
 //
 // P. Arce, June-2014 Conversion neutron_hp to particle_hp
 // V. Ivanchenko, May-2023 Basic revision of particle HP classes
@@ -52,19 +52,15 @@
 #include "G4Proton.hh"
 #include "Randomize.hh"
 
+#include <algorithm>  // std::clamp
+#include <cmath>  // std::floor
+
 G4ParticleHPProduct::G4ParticleHPProduct()
 {
   toBeCached val;
   fCache.Put(val);
 
-  if (G4ParticleHPManager::GetInstance()->GetPHCUsePoisson())
-  {
-    theMultiplicityMethod = G4HPMultiPoisson;
-  }
-  else
-  {
-    theMultiplicityMethod = G4HPMultiBetweenInts;
-  }
+  theMultiplicityMethod = G4ParticleHPManager::GetInstance()->GetMultiplicityMethod();
 }
 
 G4ParticleHPProduct::~G4ParticleHPProduct()
@@ -148,8 +144,57 @@ G4int G4ParticleHPProduct::GetMultiplicity(G4double anEnergy)
     fCache.Get().theCurrentMultiplicity = 0;
     return 0;
   }
-  G4int multi =
-    (theMultiplicityMethod == G4HPMultiPoisson) ? (G4int)G4Poisson(mean) : G4lrint(mean);
+  G4int multi = 0;
+  if (theMultiplicityMethod == G4HPMultiPoisson)
+  {
+    multi = (G4int)G4Poisson(mean);
+  }
+  else if (theMultiplicityMethod == G4HPMultiBetweenInts)
+  {
+    multi = G4lrint(mean);
+  }
+  else if (theMultiplicityMethod == G4HPMultiBernoulli)
+  {
+    // Heavy nuclear products are treated with Bernoulli sampling.
+    // Light products keep the original Geant4 treatment.
+    auto mc = GetMassCode();  // Z×1000 + A format
+    G4int Z = G4int(mc / 1000);
+    G4int A = G4int(mc - 1000 * Z);
+    const char* ss = G4FindDataDir("G4PHP_MULTIPLICITY_BERNOULLI_A_MIN");
+    G4int AMin = 5;
+    if (nullptr != ss)
+    {
+      AMin = stoi(G4String(ss));
+    }
+    G4bool isHeavyProduct = (A >= AMin);  // Heavy nuclear products (A >= 5) vs light products
+    if (isHeavyProduct)
+    {
+      // BERNOULLI SAMPLING for heavy nuclear products
+      // This restricts the multiplicity to 0 or 1 and preserves E[multi] = mean for 0 <= mean <= 1.
+      // Baryon number is not conserved
+      G4double p = std::clamp(mean, 0.0, 1.0);
+      multi = (G4UniformRand() < p) ? 1 : 0;
+    }
+    else
+    {
+      // Original Geant4 treatment for light products
+      if (theMultiplicityMethod == G4HPMultiPoisson)
+      {
+        multi = (G4int)G4Poisson(mean);
+      }
+      else
+      {
+        multi = G4lrint(mean);
+      }
+    }
+#ifdef G4VERBOSE
+    if (G4ParticleHPManager::GetInstance()->GetDEBUG())
+      G4cout << "G4ParticleHPProduct::GetMultiplicity"
+             << " code=" << theMassCode << " mc=" << mc << " Z=" << Z << " A=" << A
+             << " isHeavyProduct=" << isHeavyProduct << " multi=" << multi << " mean=" << mean
+             << G4endl;
+#endif
+  }
 
 #ifdef G4VERBOSE
   if (G4ParticleHPManager::GetInstance()->GetDEBUG())
@@ -182,9 +227,11 @@ G4ReactionProductVector* G4ParticleHPProduct::Sample(G4double anEnergy, G4int mu
       result->push_back(tmp);
 #ifdef G4VERBOSE
       if (G4ParticleHPManager::GetInstance()->GetDEBUG())
+      {
         G4cout << "multi=" << multi << " i=" << i << " G4ParticleHPProduct::Sample "
                << tmp->GetDefinition()->GetParticleName() << " E=" << tmp->GetKineticEnergy()
                << G4endl;
+      }
 #endif
     }
   }

@@ -83,7 +83,8 @@ void Run::RecordEvent(const G4Event* event)
   G4THitsMap<G4double>* evtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(CollectionID));
 
   std::map<G4int, G4double*>::iterator itr;
-  for (itr = evtMap->GetMap()->begin(); itr != evtMap->GetMap()->end(); itr++) {
+  for (itr = evtMap->GetMap()->begin(); itr != evtMap->GetMap()->end(); itr++)
+  {
     G4double edep = *(itr->second);
     fSumEne += edep;
     // G4cout<<"Energy for this event: "<<edep/eV<<" eV"<<G4endl;
@@ -96,7 +97,8 @@ void Run::RecordEvent(const G4Event* event)
 
 void Run::Merge(const G4Run* aRun)
 {
-  if (aRun == this) {
+  if (aRun == this)
+  {
     return;
   }
 

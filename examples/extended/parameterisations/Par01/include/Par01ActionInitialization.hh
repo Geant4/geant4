@@ -26,8 +26,8 @@
 /// \file Par01ActionInitialization.hh
 /// \brief Definition of the Par01ActionInitialization class
 
-#ifndef Par01ActionInitialization_h
-#define Par01ActionInitialization_h 1
+#ifndef PAR01ACTIONINITIALIZATION_H
+#define PAR01ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

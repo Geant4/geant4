@@ -14,7 +14,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2026-03-03 John Apostolakis (modeling-V11-04-00)
 - G4PhysicalVolumeModel.cc:
-  - Replace helper class G4PhysicalVolumeModelTouchable with temporary 
+  - Replace helper class G4PhysicalVolumeModelTouchable with temporary
     G4TouchableHistory object (when calling nested parameterisation.)
 
 ## 2025-04-13 John Allison (modeling-V11-03-08)
@@ -51,7 +51,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4TrajectoryDrawerUtils.cc:
   - Add fading of trajectory slices if time windowing is active.
     - Makes trajectory slices look like little meteors streaking across
-      the screen. 
+      the screen.
 
 ## 2025-02-10 John Allison (modeling-V11-03-04)
 - G4TrajectoryDrawerUtils.cc:
@@ -62,7 +62,7 @@ It must **not** be used as a substitute for writing good git commit messages!
     - Also of recently added G4RichTrajectoryPoint::GetPre/PostStepPointGlobalTime().
     - Note: unless the viewer can handled time-sliced trajectories (only OGLS can
       do this at present), the viewer must request a kernel visit on change of
-      viewer time window. 
+      viewer time window.
 - G4TrajectoryDrawByEncounteredVolume.cc, G4TrajectoryEncounteredVolumeFilter.cc:
   - Use G4VTrajectory::GetAttValues() instead of CreateAttValues().
     - GetAttValues() caches the att values and so speeds repeated visits.
@@ -276,7 +276,7 @@ It must **not** be used as a substitute for writing good git commit messages!
     - Add fTouchableFullPVPath.
 - G4PhysicalVolumesSearchScene::Findings:
 - G4PhysicalVolumesSearchScene::ProcessVolume:
-- G4TouchablePropertiesScene::ProcessVolume: 
+- G4TouchablePropertiesScene::ProcessVolume:
   - Migrate to the above (fTouchableFullPVPath).
 
 ## 2021-12-10 Ben Morgan (modeling-V11-00-00)

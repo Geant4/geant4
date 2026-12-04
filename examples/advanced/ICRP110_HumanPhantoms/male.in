@@ -49,14 +49,14 @@
 # the phantom in which they have simulated. Below, the mesh is defined for      #
 # the full male phantom with 222 single slices in z.                            #
 #                                                                               #
-################################################################################# 
+#################################################################################
 
 /score/mesh/boxSize 271.399 135.6995 888. mm
 /score/mesh/nBin 254 127 222
-/score/mesh/translate/xyz 0. 0. 0. mm 
+/score/mesh/translate/xyz 0. 0. 0. mm
 
 # Choose the quantity to score via mesh
-/score/quantity/energyDeposit energyDeposit 
+/score/quantity/energyDeposit energyDeposit
 
 # Close Scorer
 /score/close
@@ -79,4 +79,3 @@
 #----Dump Scoring Mesh Data to File-----#
 #---------------------------------------#
 /score/dumpQuantityToFile PhantomMesh energyDeposit PhantomMesh_Edep.txt
-

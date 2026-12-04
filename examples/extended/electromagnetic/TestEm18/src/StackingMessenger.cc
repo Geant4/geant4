@@ -53,7 +53,8 @@ StackingMessenger::~StackingMessenger()
 
 void StackingMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fTrackCmd) {
+  if (command == fTrackCmd)
+  {
     fStackAction->SetTrackSecondaries(fTrackCmd->GetNewBoolValue(newValue));
   }
 }

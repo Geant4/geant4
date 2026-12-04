@@ -59,6 +59,7 @@ class G4VoxelSafety;
 #include "G4SmartVoxelNode.hh"
 #include "G4SmartVoxelProxy.hh"
 
+#include <iosfwd>
 #include <vector>
 
 /**
@@ -192,6 +193,22 @@ class G4VoxelNavigation : public G4VNavigation
 
   private:  // Logging functions
 
+    /** Writes the current physical-volume navigation history to @p os. */
+    void DumpHistory(std::ostream& os, const G4NavigationHistory& history) const;
+
+    /** Reports diagnostics for stale cached voxel state. */
+    void ReportVoxelAnomaly(const char* callingMethod, const G4ThreeVector& localPoint,
+                            const G4NavigationHistory& history,
+                            const G4VPhysicalVolume* motherPhysical,
+                            const G4SmartVoxelHeader* currentVoxelHeader);
+
+    /** Formats a diagnostic for a voxel node with an invalid daughter index. */
+    void ReportOutOfRangeIndex(
+      const char* callingMethod, G4int sampleNo, const G4VPhysicalVolume* motherPhysical,
+      const G4SmartVoxelNode* curVoxelNode, G4int voxelEntry,
+      const G4ThreeVector& localPointInMother,  // In mother coordinate system
+      const G4NavigationHistory& history, const G4SmartVoxelHeader* currentVoxelHeader) const;
+
     void PreComputeStepLog(const G4VPhysicalVolume* motherPhysical, G4double motherSafety,
                            const G4ThreeVector& localPoint);
     void AlongComputeStepLog(const G4VSolid* sampleSolid, const G4ThreeVector& samplePoint,
@@ -252,6 +269,10 @@ class G4VoxelNavigation : public G4VNavigation
 
     /** Verbosity logger. */
     G4NavigationLogger* fLogger;
+
+    /** Counters for anomaly reporting. */
+    unsigned long long fComputeStepCalls = 0;
+    unsigned long fHeaderMismatchOccurrences = 0;
 };
 
 #include "G4VoxelNavigation.icc"

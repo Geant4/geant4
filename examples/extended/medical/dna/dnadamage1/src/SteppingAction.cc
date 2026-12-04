@@ -29,7 +29,7 @@
 #include "SteppingAction.hh"
 
 #include "DetectorConstruction.hh"
-#include "G4RunManager.hh"
+
 #include "G4AnalysisManager.hh"
 #include "G4DNAElastic.hh"
 #include "G4DNAElectronSolvation.hh"
@@ -37,6 +37,7 @@
 #include "G4EventManager.hh"
 #include "G4ITTrackHolder.hh"
 #include "G4Molecule.hh"
+#include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4Track.hh"
 #include "globals.hh"
@@ -47,12 +48,12 @@ using MapOfDelayedLists = std::map<double, std::map<int, G4TrackList*>>;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-SteppingAction::SteppingAction()
-  : G4UserSteppingAction()
+SteppingAction::SteppingAction() : G4UserSteppingAction()
 {
-  if (!fpDetector) {
-    fpDetector = static_cast<const DetectorConstruction*>
-                    (G4RunManager::GetRunManager()->GetUserDetectorConstruction());
+  if (!fpDetector)
+  {
+    fpDetector = static_cast<const DetectorConstruction*>(
+      G4RunManager::GetRunManager()->GetUserDetectorConstruction());
   }
 }
 
@@ -62,11 +63,13 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 {
   SetupFlags(step);
 
-  if (fVolumeType == DNAVolumeType::physWorld) {
+  if (fVolumeType == DNAVolumeType::physWorld)
+  {
     step->GetTrack()->SetTrackStatus(fStopAndKill);
   }
 
-  if (fVolumeType == DNAVolumeType::VoxelStraight) {
+  if (fVolumeType == DNAVolumeType::VoxelStraight)
+  {
     return;
   }
 
@@ -74,7 +77,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   const G4VProcess* pProcess = step->GetPostStepPoint()->GetProcessDefinedStep();
 
   // get all processes except G4DNAElectronSolvation
-  if ((0 > dE) || (nullptr != dynamic_cast<const G4DNAElectronSolvation*>(pProcess))) {
+  if ((0 > dE) || (nullptr != dynamic_cast<const G4DNAElectronSolvation*>(pProcess)))
+  {
     return;
   }
 
@@ -102,14 +106,18 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   analysisManager->AddNtupleRow(1);
 
   MapOfDelayedLists delayList = G4ITTrackHolder::Instance()->GetDelayedLists();
-  for (auto& delayedmap_it : delayList) {
-    for (auto& trackList : delayedmap_it.second) {
-      if (nullptr == trackList.second) {
+  for (auto& delayedmap_it : delayList)
+  {
+    for (auto& trackList : delayedmap_it.second)
+    {
+      if (nullptr == trackList.second)
+      {
         return;
       }
       G4TrackList::iterator itt = trackList.second->begin();
       G4TrackList::iterator endd = trackList.second->end();
-      for (; itt != endd; ++itt) {
+      for (; itt != endd; ++itt)
+      {
         G4Track* track = *itt;
         if (track->GetParentID() != step->GetTrack()->GetTrackID()
             || track->GetPosition() != step->GetPostStepPoint()->GetPosition())
@@ -135,7 +143,8 @@ DNAVolumeType SteppingAction::SetupVolumeType(const G4VPhysicalVolume* pPhyVolum
 {
   auto it = (fpDetector->GetGeoDataMap()).find(pPhyVolume);
 
-  if (it == (fpDetector->GetGeoDataMap()).end()) {
+  if (it == (fpDetector->GetGeoDataMap()).end())
+  {
     G4ExceptionDescription exceptionDescription;
     exceptionDescription << pPhyVolume->GetName() << " is wrong physical volume";
     G4Exception("SteppingAction::SetupVolumeFlag()", "SteppingAction01", FatalException,

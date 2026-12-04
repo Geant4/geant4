@@ -26,8 +26,8 @@
 /// \file RE01CalorimeterHit.hh
 /// \brief Definition of the RE01CalorimeterHit class
 
-#ifndef RE01CalorimeterHit_h
-#define RE01CalorimeterHit_h 1
+#ifndef RE01CALORIMETERHIT_H
+#define RE01CALORIMETERHIT_H
 
 #include "RE01TrackInformation.hh"
 

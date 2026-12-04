@@ -54,7 +54,8 @@ MyKleinNishinaMessenger::~MyKleinNishinaMessenger()
 
 void MyKleinNishinaMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fCsFactor) {
+  if (command == fCsFactor)
+  {
     fKleinNishina->SetCSFactor(fCsFactor->GetNewDoubleValue(newValue));
   }
 }

@@ -26,8 +26,8 @@
 /// \file GB05ActionInitialization.hh
 /// \brief Definition of the GB05ActionInitialization class
 
-#ifndef GB05ActionInitialization_hh
-#define GB05ActionInitialization_hh 1
+#ifndef GB05ACTIONINITIALIZATION_HH
+#define GB05ACTIONINITIALIZATION_HH
 
 #include "G4VUserActionInitialization.hh"
 

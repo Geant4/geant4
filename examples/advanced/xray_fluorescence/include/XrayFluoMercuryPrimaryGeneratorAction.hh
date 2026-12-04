@@ -33,9 +33,8 @@
 //
 // -------------------------------------------------------------------
 
-
-#ifndef XrayFluoMercuryPrimaryGeneratorAction_h
-#define XrayFluoMercuryPrimaryGeneratorAction_h 1
+#ifndef XRAYFLUOMERCURYPRIMARYGENERATORACTION_H
+#define XRAYFLUOMERCURYPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
@@ -51,62 +50,60 @@ class XrayFluoRunAction;
 class XrayFluoMercuryPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
   public:
+    XrayFluoMercuryPrimaryGeneratorAction(const XrayFluoMercuryDetectorConstruction*);
 
-    XrayFluoMercuryPrimaryGeneratorAction(const XrayFluoMercuryDetectorConstruction*); 
-   
-   ~XrayFluoMercuryPrimaryGeneratorAction();
+    ~XrayFluoMercuryPrimaryGeneratorAction();
 
   public:
-  void GeneratePrimaries(G4Event*);
+    void GeneratePrimaries(G4Event*);
 
-  // method to set the global illumination of Mercury surface 
-  void SetGlobalFlag (G4bool val) {globalFlag = val;};
+    // method to set the global illumination of Mercury surface
+    void SetGlobalFlag(G4bool val) { globalFlag = val; };
 
+    // method to set a random impact point on the sample
+    // void SetRndmFlag(G4String val) { rndmFlag = val;}
 
-  //method to set a random impact point on the sample
-  //void SetRndmFlag(G4String val) { rndmFlag = val;}
+    // method to choose a circular non-point-like source
+    // void SetRndmVert (G4String val) { beam = val;};
 
-  //method to choose a circular non-point-like source
-  //void SetRndmVert (G4String val) { beam = val;};
+    // set the flag for shooting particles according to certain spectra
+    void SetSpectrum(G4String val) { spectrum = val; };
 
-  //set the flag for shooting particles according to certain spectra 
-  void SetSpectrum (G4String val) { spectrum = val;};
+    // set the flag for shooting particles from an isotropic source
+    // void SetIsoVert  (G4String val) { isoVert = val  ;};
 
-  //set the flag for shooting particles from an isotropic source
-  //void SetIsoVert  (G4String val) { isoVert = val  ;};
+  private:
+    // pointer a to G4 service class
+    G4ParticleGun* particleGun;
 
-private:
-//pointer a to G4 service class
-  G4ParticleGun*                particleGun;	  
+    // pointer to the geometry
+    const XrayFluoMercuryDetectorConstruction* XrayFluoDetector;
 
-  //pointer to the geometry
-  const XrayFluoMercuryDetectorConstruction*    XrayFluoDetector;  
-  
-  //messenger of this class
-  XrayFluoMercuryPrimaryGeneratorMessenger* gunMessenger; 
-  XrayFluoRunAction*  runManager;
-  
-  //flag for setting the global illumination of Mercury surface
+    // messenger of this class
+    XrayFluoMercuryPrimaryGeneratorMessenger* gunMessenger;
+    XrayFluoRunAction* runManager;
 
-  G4bool                        globalFlag;
+    // flag for setting the global illumination of Mercury surface
 
-  //flag for considering the Sun as a Point-like source
-  //not to be used if spacecraft latitude is near zero
-  //because the spacecraft itself shadowes the planet surface.
+    G4bool globalFlag;
 
-  //G4bool                        pointLikeFlag;
+    // flag for considering the Sun as a Point-like source
+    // not to be used if spacecraft latitude is near zero
+    // because the spacecraft itself shadowes the planet surface.
 
-  //flag for a random impact point 
-  //  G4String                      rndmFlag;   
-  
-  //flag for a circular non-point source
-  //  G4String                      beam;
+    // G4bool                        pointLikeFlag;
 
- //flag  for shooting particles according to certain spectra 
-  G4String                      spectrum;
+    // flag for a random impact point
+    //   G4String                      rndmFlag;
 
- //flag  for shooting particles from an isotropic source
-  //  G4String                      isoVert;
+    // flag for a circular non-point source
+    //   G4String                      beam;
+
+    // flag  for shooting particles according to certain spectra
+    G4String spectrum;
+
+    // flag  for shooting particles from an isotropic source
+    //   G4String                      isoVert;
 };
 
 #endif

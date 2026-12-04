@@ -27,26 +27,27 @@
 /// \file DetectorConstructionMessenger.hh
 /// \brief Definition of the DetectorConstructionMessenger class
 
-#ifndef DetectorConstructionMessenger_h
-#define DetectorConstructionMessenger_h 1
-
-#include "G4UImessenger.hh"
+#ifndef DETECTORCONSTRUCTIONMESSENGER_H
+#define DETECTORCONSTRUCTIONMESSENGER_H
 
 #include "DetectorConstruction.hh"
 
-#include <memory>
-#include "G4UIdirectory.hh"
-#include "G4UIcmdWithAString.hh"
 #include "G4UIcmdWith3VectorAndUnit.hh"
+#include "G4UIcmdWithAString.hh"
+#include "G4UIdirectory.hh"
+#include "G4UImessenger.hh"
 
-class DetectorConstructionMessenger: public G4UImessenger
+#include <memory>
+
+class DetectorConstructionMessenger : public G4UImessenger
 {
-public:
+  public:
     DetectorConstructionMessenger(DetectorConstruction*);
     ~DetectorConstructionMessenger() override = default;
 
-    void SetNewValue(G4UIcommand*,G4String) override;
-private:
+    void SetNewValue(G4UIcommand*, G4String) override;
+
+  private:
     DetectorConstruction* fDetector{nullptr};
     std::unique_ptr<G4UIdirectory> fTheDetectorDir{nullptr};
     std::unique_ptr<G4UIcmdWith3VectorAndUnit> fWorldDimensionscmd{nullptr};
@@ -57,4 +58,3 @@ private:
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

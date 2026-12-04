@@ -8,13 +8,13 @@
 /gps/pos/type Point
 /gps/pos/centre 0 0 0 cm
 
-/gps/ang/type iso 
-/gps/ang/minphi     231     deg 
-/gps/ang/maxphi     309     deg 
-/gps/ang/mintheta   267.5   deg 
-/gps/ang/maxtheta   272.5   deg 
+/gps/ang/type iso
+/gps/ang/minphi     231     deg
+/gps/ang/maxphi     309     deg
+/gps/ang/mintheta   267.5   deg
+/gps/ang/maxtheta   272.5   deg
 
-/gps/ene/type Arb 
+/gps/ene/type Arb
 /gps/hist/type arb
 /gps/hist/file x-ray-spectrum-geant4-180kV.dat
 /gps/hist/inter Lin

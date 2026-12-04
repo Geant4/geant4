@@ -31,13 +31,14 @@ static std::string valuesToString( std::vector<double> const &a_values );
  * @param a_interaction     [in]    The interaction.
  * @param a_particles       [in]    The list of particles to be transported.
  * @param a_crossSection    [in]    The value of the cross section to be used at all energies.
+ * @param a_outputPath      [in]    If not an empty string, the XML is written to the path specified by this parameter.
  *
  * @return                          An instance of *ProtareSingle*.
  ***********************************************************************************************************/
 
 ProtareSingle *createMiniProtareSingle( GIDI::Construction::Settings const &a_construction, PoPI::Database const &a_pops, 
                 std::string const &a_pid, std::string const &a_tid, std::string const &a_interaction, 
-                GIDI::Transporting::Particles const &a_particles, double a_crossSection ) {
+                GIDI::Transporting::Particles const &a_particles, double a_crossSection, std::string a_outputPath ) {
 
     PoPI::Particle const &projectilePoPs = a_pops.get<PoPI::Particle>( a_pid );
     double projectileMass = projectilePoPs.massValue( "amu" );
@@ -96,6 +97,13 @@ ProtareSingle *createMiniProtareSingle( GIDI::Construction::Settings const &a_co
     protareStr = LUPI::Misc::replaceString( protareStr, "CROSSSECTION_VALUE", CROSSSECTION_VALUE, true );
     protareStr = LUPI::Misc::replaceString( protareStr, "CROSSSECTION_MULTIGROUP_DATA", CROSSSECTION_MULTIGROUP_DATA, true );
     protareStr = LUPI::Misc::replaceString( protareStr, "MULTIGROUP_MULTIPLICITY", CROSSSECTION_MULTIGROUP_DATA, true );
+
+    if( a_outputPath != "" ) {
+        std::ofstream fileio;
+        fileio.open( a_outputPath.c_str( ) );
+        fileio << protareStr;
+        fileio.close( );
+    }
 
     HAPI::PugiXMLFile *doc = new HAPI::PugiXMLFile( "createMiniProtareSingle", protareStr, "createMiniProtareSingle" );
     if( doc == nullptr ) {

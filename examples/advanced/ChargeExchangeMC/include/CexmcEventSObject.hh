@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,85 +46,83 @@
 
 #ifdef CEXMC_USE_PERSISTENCY
 
-#include <boost/serialization/vector.hpp>
-#include "CexmcSimpleTrackPointInfoStore.hh"
-#include "CexmcSimpleProductionModelDataStore.hh"
-#include "CexmcCommon.hh"
+#  include "CexmcCommon.hh"
+#  include "CexmcSimpleProductionModelDataStore.hh"
+#  include "CexmcSimpleTrackPointInfoStore.hh"
 
+#  include <boost/serialization/vector.hpp>
 
-struct  CexmcEventSObject
+struct CexmcEventSObject
 {
-    G4int                                    eventId;
+    G4int eventId;
 
-    G4bool                                   edDigitizerMonitorHasTriggered;
+    G4bool edDigitizerMonitorHasTriggered;
 
-    G4double                                 monitorED;
+    G4double monitorED;
 
-    G4double                                 vetoCounterEDLeft;
+    G4double vetoCounterEDLeft;
 
-    G4double                                 vetoCounterEDRight;
+    G4double vetoCounterEDRight;
 
-    G4double                                 calorimeterEDLeft;
+    G4double calorimeterEDLeft;
 
-    G4double                                 calorimeterEDRight;
+    G4double calorimeterEDRight;
 
-    CexmcEnergyDepositCalorimeterCollection  calorimeterEDLeftCollection;
+    CexmcEnergyDepositCalorimeterCollection calorimeterEDLeftCollection;
 
-    CexmcEnergyDepositCalorimeterCollection  calorimeterEDRightCollection;
+    CexmcEnergyDepositCalorimeterCollection calorimeterEDRightCollection;
 
-    CexmcSimpleTrackPointInfoStore           monitorTP;
+    CexmcSimpleTrackPointInfoStore monitorTP;
 
-    CexmcSimpleTrackPointInfoStore           targetTPBeamParticle;
+    CexmcSimpleTrackPointInfoStore targetTPBeamParticle;
 
-    CexmcSimpleTrackPointInfoStore           targetTPOutputParticle;
+    CexmcSimpleTrackPointInfoStore targetTPOutputParticle;
 
-    CexmcSimpleTrackPointInfoStore           targetTPNucleusParticle;
+    CexmcSimpleTrackPointInfoStore targetTPNucleusParticle;
 
-    CexmcSimpleTrackPointInfoStore  targetTPOutputParticleDecayProductParticle1;
+    CexmcSimpleTrackPointInfoStore targetTPOutputParticleDecayProductParticle1;
 
-    CexmcSimpleTrackPointInfoStore  targetTPOutputParticleDecayProductParticle2;
+    CexmcSimpleTrackPointInfoStore targetTPOutputParticleDecayProductParticle2;
 
-    CexmcSimpleTrackPointInfoStore           vetoCounterTPLeft;
+    CexmcSimpleTrackPointInfoStore vetoCounterTPLeft;
 
-    CexmcSimpleTrackPointInfoStore           vetoCounterTPRight;
+    CexmcSimpleTrackPointInfoStore vetoCounterTPRight;
 
-    CexmcSimpleTrackPointInfoStore           calorimeterTPLeft;
+    CexmcSimpleTrackPointInfoStore calorimeterTPLeft;
 
-    CexmcSimpleTrackPointInfoStore           calorimeterTPRight;
+    CexmcSimpleTrackPointInfoStore calorimeterTPRight;
 
-    CexmcSimpleProductionModelDataStore      productionModelData;
+    CexmcSimpleProductionModelDataStore productionModelData;
 
-    template  < typename  Archive >
-    void  serialize( Archive &  archive, const unsigned int  version );
+    template<typename Archive>
+    void serialize(Archive& archive, const unsigned int version);
 };
 
-
-template  < typename  Archive >
-void  CexmcEventSObject::serialize( Archive &  archive, const unsigned int )
+template<typename Archive>
+void CexmcEventSObject::serialize(Archive& archive, const unsigned int)
 {
-    archive & eventId;
-    archive & edDigitizerMonitorHasTriggered;
-    archive & monitorED;
-    archive & vetoCounterEDLeft;
-    archive & vetoCounterEDRight;
-    archive & calorimeterEDLeft;
-    archive & calorimeterEDRight;
-    archive & calorimeterEDLeftCollection;
-    archive & calorimeterEDRightCollection;
-    archive & monitorTP;
-    archive & targetTPBeamParticle;
-    archive & targetTPOutputParticle;
-    archive & targetTPNucleusParticle;
-    archive & targetTPOutputParticleDecayProductParticle1;
-    archive & targetTPOutputParticleDecayProductParticle2;
-    archive & vetoCounterTPLeft;
-    archive & vetoCounterTPRight;
-    archive & calorimeterTPLeft;
-    archive & calorimeterTPRight;
-    archive & productionModelData;
+  archive & eventId;
+  archive & edDigitizerMonitorHasTriggered;
+  archive & monitorED;
+  archive & vetoCounterEDLeft;
+  archive & vetoCounterEDRight;
+  archive & calorimeterEDLeft;
+  archive & calorimeterEDRight;
+  archive & calorimeterEDLeftCollection;
+  archive & calorimeterEDRightCollection;
+  archive & monitorTP;
+  archive & targetTPBeamParticle;
+  archive & targetTPOutputParticle;
+  archive & targetTPNucleusParticle;
+  archive & targetTPOutputParticleDecayProductParticle1;
+  archive & targetTPOutputParticleDecayProductParticle2;
+  archive & vetoCounterTPLeft;
+  archive & vetoCounterTPRight;
+  archive & calorimeterTPLeft;
+  archive & calorimeterTPRight;
+  archive & productionModelData;
 }
 
 #endif
 
 #endif
-

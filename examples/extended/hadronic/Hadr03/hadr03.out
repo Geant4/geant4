@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -65,7 +65,7 @@ Command is ignored.
  Use WendtFissionModel           0
  Use NRESP71Model                1
  Use DBRC                        0
- PHP use Poisson                 0
+ Multiplicity (Poisson/BetweenInts/Bernoulli) 2
  PHP check                       1
  CHECK HP NAMES                  0
  Enable DEBUG                    0
@@ -302,7 +302,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -347,17 +347,17 @@ N=17 V[N]={906770732717044781, 629165745432651234, 1235682547346241386, 68420008
  Run terminated.
 Run Summary
   Number of events processed : 10000
-  User=0.060000s Real=0.054057s Sys=0.000000s
+  User=0.050000s Real=0.047663s Sys=0.000000s
 
  The run is 10000 proton of 10 MeV through 10 m   of Molybdenum98 (density: 10.28 g/cm3 )
 
  Process calls frequency:
-	hadElastic= 8041	protonInelastic= 1959
+	hadElastic= 8162	protonInelastic= 1838
 
 
- MeanFreePath:	4.983 cm  +- 4.8835 cm 	massic: 51.225 g/cm2 
- CrossSection:	0.20068 cm^-1 		massic: 1.9522 mm2/g 
- crossSection per atom:	3.1738 barn  
+ MeanFreePath:	4.9896 cm  +- 4.9391 cm 	massic: 51.293 g/cm2 
+ CrossSection:	0.20042 cm^-1 		massic: 1.9496 mm2/g 
+ crossSection per atom:	3.1695 barn  
 
  Verification: crossSections from G4HadronicProcessStore
 
@@ -367,36 +367,36 @@ Run Summary
 
  List of nuclear reactions: 
 
-                        proton + Mo98 --> N gamma or e- + Tc99:      22   Q =  6.4945 MeV
-             proton + Mo98 --> N gamma or e- + Tc99[142.68360]:       1   Q =  6.3518 MeV
-              proton + Mo98 --> N gamma or e- + neutron + Tc98:    1776   Q = -2.4725 MeV
-   proton + Mo98 --> N gamma or e- + neutron + Tc98[138.59000]:     120   Q = -2.6111 MeV
-    proton + Mo98 --> N gamma or e- + neutron + Tc98[90.77000]:      10   Q = -2.5633 MeV
-               proton + Mo98 --> N gamma or e- + proton + Mo98:      27   Q = -0.042596 meV
-    proton + Mo98 --> N gamma or e- + proton + Mo98[734.75000]:       3   Q = -734.75 keV
-                               proton + Mo98 --> proton + Mo98:    8041   Q = -0.0057252 meV
+                        proton + Mo98 --> N gamma or e- + Tc99:      13   Q =  6.4945 MeV
+             proton + Mo98 --> N gamma or e- + Tc99[142.68360]:       2   Q =  6.3518 MeV
+              proton + Mo98 --> N gamma or e- + neutron + Tc98:    1668   Q = -2.4725 MeV
+   proton + Mo98 --> N gamma or e- + neutron + Tc98[138.59000]:     115   Q = -2.6111 MeV
+    proton + Mo98 --> N gamma or e- + neutron + Tc98[90.77000]:      15   Q = -2.5633 MeV
+               proton + Mo98 --> N gamma or e- + proton + Mo98:      21   Q = 0.18015 meV
+    proton + Mo98 --> N gamma or e- + proton + Mo98[734.75000]:       4   Q = -734.75 keV
+                               proton + Mo98 --> proton + Mo98:    8162   Q = -0.0057063 meV
 
                           number of gamma or e- (ic): N = 1 --> 12
 
  List of generated particles:
-           Mo98:    8068  Emean =  33.183 keV	( 1.9562 eV  --> 401.7 keV)
-  Mo98[734.75000]:       3  Emean =  91.773 keV	( 57.063 keV --> 144.47 keV)
-           Tc98:    1776  Emean =  118.67 keV	( 12.565 keV --> 295.23 keV)
-  Tc98[138.59000]:     120  Emean =  117.01 keV	( 23.062 keV --> 276.46 keV)
-  Tc98[90.77000]:      10  Emean =  143.27 keV	( 47.602 keV --> 214.71 keV)
-           Tc99:      22  Emean =  105.24 keV	( 91.697 keV --> 118.68 keV)
-  Tc99[142.68360]:       1  Emean =  96.941 keV	( 96.941 keV --> 96.941 keV)
-          gamma:   11380  Emean =  990.61 keV	( 7.9307 keV --> 12.073 MeV)
-        neutron:    1906  Emean =  1.7323 MeV	( 104.2 keV --> 7.007 MeV)
-         proton:      30  Emean =   6.643 MeV	( 3.6611 MeV --> 9.5463 MeV)
+           Mo98:    8183  Emean =  32.105 keV	( 3.333 eV  --> 404.46 keV)
+  Mo98[734.75000]:       4  Emean =  213.56 keV	( 83.82 keV --> 346.96 keV)
+           Tc98:    1668  Emean =   117.7 keV	( 13.077 keV --> 266.4 keV)
+  Tc98[138.59000]:     115  Emean =  128.55 keV	( 27.517 keV --> 278.66 keV)
+  Tc98[90.77000]:      15  Emean =  157.69 keV	( 72.274 keV --> 296.74 keV)
+           Tc99:      13  Emean =  104.71 keV	( 87.376 keV --> 115.81 keV)
+  Tc99[142.68360]:       2  Emean =  103.14 keV	( 99.576 keV --> 106.69 keV)
+          gamma:   10639  Emean =  994.51 keV	( 120.88 eV  --> 12.339 MeV)
+        neutron:    1798  Emean =  1.6988 MeV	( 87.03 keV --> 6.7547 MeV)
+         proton:      25  Emean =  6.2575 MeV	( 3.4462 MeV --> 9.4753 MeV)
 
-   Momentum balance: Pmean =  933.25 meV	( 0.00078225 meV --> 60.587 eV ) 
+   Momentum balance: Pmean =  917.13 meV	( 0.0015687 meV --> 152.09 eV ) 
 
 
 ------- MixMaxRng engine status -------
  Current state vector is:
 mixmax state, file version 1.0
-N=17 V[N]={1754264211422920542, 1082955125318936279, 402599475922890425, 146407241558192287, 1225671683646015187, 2098918383306110564, 960188014190822303, 1565495293656637349, 1956609809941606200, 1116121548833418844, 2046196586284439102, 1313911472640651208, 125255053698066180, 229358084532735297, 1889518433785165640, 349423770074452278, 1929443708649348895} counter= 6sumtot= 1745593823752856972
+N=17 V[N]={618044465794664256, 1800141508346837804, 2188628640375872061, 1077645554138059870, 1940309477839373972, 489515332908087176, 454003880764778358, 1053648697526467719, 1840715619607333499, 1836072566209526608, 1692601498424612926, 785435185333336305, 1632062124993884771, 1955817894761644204, 2050379214019140954, 142383507582450820, 1164568936870502225} counter= 13sumtot= 1969387022573327969
 ---------------------------------------
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 11 of which, static: 0

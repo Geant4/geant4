@@ -24,15 +24,16 @@
 // ********************************************************************
 //
 
-#ifndef eRositaSteppingAction_h
-#define eRositaSteppingAction_h 1
+#ifndef EROSITASTEPPINGACTION_H
+#define EROSITASTEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 
-class eRositaSteppingAction : public G4UserSteppingAction {
-public:
+class eRositaSteppingAction : public G4UserSteppingAction
+{
+  public:
     explicit eRositaSteppingAction();
-    
+
     ~eRositaSteppingAction() override;
 };
 #endif

@@ -38,8 +38,8 @@
 ////////////////////////////////////////////////////////////////////////
 //
 
-#ifndef CheckVolumeSD_h
-#define CheckVolumeSD_h 1
+#ifndef CHECKVOLUMESD_H
+#define CHECKVOLUMESD_H
 
 #include "G4VSensitiveDetector.hh"
 #include "globals.hh"

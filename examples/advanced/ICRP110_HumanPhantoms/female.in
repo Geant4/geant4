@@ -49,11 +49,11 @@
 # the phantom in which they have simulated. Below, the mesh is defined for      #
 # the fully constructed female phantom with 348 single slices in z.             #
 #                                                                               #
-################################################################################# 
+#################################################################################
 
 /score/mesh/boxSize 265.3625 121.5875 842.16 mm
 /score/mesh/nBin 299 137 348
-/score/mesh/translate/xyz 0. 0. 0. mm 
+/score/mesh/translate/xyz 0. 0. 0. mm
 
 # Choose the quantity to score via mesh
 /score/quantity/energyDeposit energyDeposit
@@ -81,4 +81,3 @@
 #----Dump Scoring Mesh Data to File-----#
 #---------------------------------------#
 /score/dumpQuantityToFile PhantomMesh energyDeposit PhantomMesh_Edep.txt
-

@@ -27,28 +27,29 @@
 // susanna@uow.edu.au, francesco.romano@ct.infn.it
 //
 
-#ifndef SteppingAction_h
-#define SteppingAction_h 1
+#ifndef STEPPINGACTION_H
+#define STEPPINGACTION_H
 
-#include "G4UserSteppingAction.hh"
 #include "AnalysisManager.hh"
+
 #include "G4Event.hh"
 #include "G4EventManager.hh"
+#include "G4UserSteppingAction.hh"
 #include "G4ios.hh"
 #include "globals.hh"
 
 class G4Step;
 
-class SteppingAction: public G4UserSteppingAction
+class SteppingAction : public G4UserSteppingAction
 {
-public:
- SteppingAction(AnalysisManager* analysis);
- ~SteppingAction();
+  public:
+    SteppingAction(AnalysisManager* analysis);
+    ~SteppingAction();
 
- void UserSteppingAction(const G4Step* aStep);
+    void UserSteppingAction(const G4Step* aStep);
 
-private:
- AnalysisManager* analysis; 
- G4TrackVector* fSecondary;
+  private:
+    AnalysisManager* analysis;
+    G4TrackVector* fSecondary;
 };
 #endif

@@ -103,7 +103,7 @@ r = np.zeros(size)
 
 for i in range(size) :
 	j = np.argmax( y_wf > y[i] )	# index of first element of y_wf greater than y[i]
-	
+
 	r[i] = ( r_wf[j] + r_wf[j-1] ) /2
 
 RBE_Lwf = Integrate(r*d, y)

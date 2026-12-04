@@ -28,49 +28,42 @@
 #include "G4HCofThisEvent.hh"
 #include "G4SDManager.hh"
 
-FlashSensitiveDetector::FlashSensitiveDetector(const G4String& name) : G4VSensitiveDetector(name)
-{
-    
-}
+FlashSensitiveDetector::FlashSensitiveDetector(const G4String& name) : G4VSensitiveDetector(name) {}
 
-FlashSensitiveDetector::~FlashSensitiveDetector()
-{
-
-}
-
+FlashSensitiveDetector::~FlashSensitiveDetector() {}
 
 G4bool FlashSensitiveDetector::ProcessHits(G4Step* step, G4TouchableHistory*)
 
 {
-    G4double edep = step -> GetTotalEnergyDeposit();
+  G4double edep = step->GetTotalEnergyDeposit();
 
-    if (edep == 0) return false;
+  if (edep == 0) return false;
 
-    const G4VTouchable *touchable = step -> GetPreStepPoint() -> GetTouchable();
-    G4VPhysicalVolume *physVol = touchable -> GetVolume();
-    G4ThreeVector posDetector = physVol -> GetTranslation();  // get the position
+  const G4VTouchable* touchable = step->GetPreStepPoint()->GetTouchable();
+  G4VPhysicalVolume* physVol = touchable->GetVolume();
+  G4ThreeVector posDetector = physVol->GetTranslation();  // get the position
 
-    G4Track *track = step -> GetTrack();
+  G4Track* track = step->GetTrack();
 
-    auto material = track -> GetMaterial();
-    auto density = material -> GetDensity();
-    G4double cavityVolume = (track->GetVolume()->GetLogicalVolume()->GetSolid()->GetCubicVolume());
-    G4double massOfCavity = cavityVolume * density;
-    G4double dose = edep / massOfCavity / gray;
-    edep = edep / MeV;
+  auto material = track->GetMaterial();
+  auto density = material->GetDensity();
+  G4double cavityVolume = (track->GetVolume()->GetLogicalVolume()->GetSolid()->GetCubicVolume());
+  G4double massOfCavity = cavityVolume * density;
+  G4double dose = edep / massOfCavity / gray;
+  edep = edep / MeV;
 
+  G4AnalysisManager* fAnalysisManager = G4AnalysisManager::Instance();
+  fAnalysisManager->FillNtupleDColumn(0, 0, posDetector[0]);
+  fAnalysisManager->FillNtupleDColumn(0, 1, posDetector[1]);
+  fAnalysisManager->FillNtupleDColumn(0, 2, posDetector[2]);
+  fAnalysisManager->FillNtupleDColumn(0, 3, dose);
+  fAnalysisManager->FillNtupleDColumn(0, 4, edep);
+  fAnalysisManager->FillNtupleIColumn(
+    0, 5, G4RunManager::GetRunManager()->GetCurrentEvent()->GetEventID());
+  fAnalysisManager->FillNtupleIColumn(0, 6, track->GetParentID());
+  fAnalysisManager->FillNtupleSColumn(
+    0, 7, track->GetDynamicParticle()->GetDefinition()->GetParticleName());
+  fAnalysisManager->AddNtupleRow(0);
 
-
-    G4AnalysisManager *fAnalysisManager = G4AnalysisManager::Instance();
-    fAnalysisManager -> FillNtupleDColumn(0, 0, posDetector[0]);
-    fAnalysisManager -> FillNtupleDColumn(0, 1, posDetector[1]);
-    fAnalysisManager -> FillNtupleDColumn(0, 2, posDetector[2]);
-    fAnalysisManager -> FillNtupleDColumn(0, 3, dose);
-    fAnalysisManager -> FillNtupleDColumn(0, 4, edep);
-    fAnalysisManager -> FillNtupleIColumn(0, 5, G4RunManager::GetRunManager()->GetCurrentEvent()->GetEventID());
-    fAnalysisManager -> FillNtupleIColumn(0, 6, track->GetParentID());
-    fAnalysisManager -> FillNtupleSColumn(0, 7, track->GetDynamicParticle()->GetDefinition()->GetParticleName());
-    fAnalysisManager -> AddNtupleRow(0);
-
-    return true;
+  return true;
 }

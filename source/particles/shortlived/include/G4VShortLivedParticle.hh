@@ -45,15 +45,15 @@ class G4VShortLivedParticle : public G4ParticleDefinition
   public:
 
     // clang-format off
-   G4VShortLivedParticle(const G4String&  aName,  
-               G4double         mass,     
+   G4VShortLivedParticle(const G4String&  aName,
+               G4double         mass,
                G4double         width,
-               G4double         charge,   
+               G4double         charge,
                G4int            iSpin,
                G4int            iParity,
                G4int            iConjugation,
-               G4int            iIsospin,   
-               G4int            iIsospinZ, 
+               G4int            iIsospin,
+               G4int            iIsospinZ,
                G4int            gParity,
                const G4String&  pType,
                G4int            lepton,

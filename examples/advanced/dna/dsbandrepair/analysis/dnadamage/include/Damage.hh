@@ -33,90 +33,92 @@
 
 struct Position
 {
-  Position(double v1,double v2,double v3): x(v1), y(v2), z(v3) {}
-  double x=0;
-  double y=0;
-  double z=0;
-  void setX(double v) {x=v;}
-  void setY(double v) {y=v;}
-  void setZ(double v) {z=v;}
+    Position(double v1, double v2, double v3) : x(v1), y(v2), z(v3) {}
+    double x = 0;
+    double y = 0;
+    double z = 0;
+    void setX(double v) { x = v; }
+    void setY(double v) { y = v; }
+    void setZ(double v) { z = v; }
 };
 
 /// \brief defines a DNA damage
 class Damage
 {
-public:
+  public:
+    /** DNA Damage type
+     *   Defines the molecule type of damaged DNA following SDD formalism
+     */
+    enum DamageType
+    {
+      fOther = -1,
+      fBackbone = 0,
+      fBase = 1
+    };
 
-/** DNA Damage type
-*   Defines the molecule type of damaged DNA following SDD formalism 
-*/
-  enum DamageType{
-    fOther = -1,
-    fBackbone = 0,
-    fBase = 1
-  };
+    /** DNA Damage cause
+     *   Defines the cause of DNA damage following SDD formalism
+     */
+    enum DamageCause
+    {
+      fUnknown = -1,
+      fDirect = 0,
+      fIndirect = 1
+    };
 
-/** DNA Damage cause
-*   Defines the cause of DNA damage following SDD formalism 
-*/
-  enum DamageCause{
-    fUnknown = -1,
-    fDirect = 0,
-    fIndirect = 1
-  };
+    /** Damaged DNA
+     *   Defines the damaged DNA structure following SDD formalism
+     */
+    enum DamageChromatin
+    {
+      fUnspecified = 0,
+      fHeterochromatin = 1,
+      fEuchromatin = 2,
+      fFreeDNA = 3,
+      fOtherDNA = 4
+    };
 
-/** Damaged DNA
-*   Defines the damaged DNA structure following SDD formalism 
-*/
-  enum DamageChromatin{
-    fUnspecified = 0,
-    fHeterochromatin = 1,
-    fEuchromatin = 2,
-    fFreeDNA = 3,
-    fOtherDNA = 4
-  };
-  
-  /// \brief constructor
-  Damage(DamageType,unsigned int,unsigned int,unsigned int,unsigned long int,Position,DamageCause,DamageChromatin);
-  /// \brief destructor
-  ~Damage() = default;
+    /// \brief constructor
+    Damage(DamageType, unsigned int, unsigned int, unsigned int, unsigned long int, Position,
+           DamageCause, DamageChromatin);
+    /// \brief destructor
+    ~Damage() = default;
 
-  // Getters and setters
+    // Getters and setters
 
-  void SetDamageType(DamageType pVal){fType=pVal;};
-  DamageType GetDamageType(){return fType;};
+    void SetDamageType(DamageType pVal) { fType = pVal; };
+    DamageType GetDamageType() { return fType; };
 
-  void SetChromo(unsigned int pVal){fChromo=pVal;};
-  unsigned int GetChromo() const{return fChromo;};
+    void SetChromo(unsigned int pVal) { fChromo = pVal; };
+    unsigned int GetChromo() const { return fChromo; };
 
-  void SetEvt(unsigned int pVal){fEvt=pVal;};
-  unsigned int GetEvt() const{return fEvt;};
+    void SetEvt(unsigned int pVal) { fEvt = pVal; };
+    unsigned int GetEvt() const { return fEvt; };
 
-  void SetStrand(unsigned int pVal){fStrand=pVal;};
-  unsigned int GetStrand() const{return fStrand;};
+    void SetStrand(unsigned int pVal) { fStrand = pVal; };
+    unsigned int GetStrand() const { return fStrand; };
 
-  void SetCopyNb(unsigned long int pVal){fCopyNb=pVal;};
-  unsigned long int GetCopyNb() const{return fCopyNb;};
+    void SetCopyNb(unsigned long int pVal) { fCopyNb = pVal; };
+    unsigned long int GetCopyNb() const { return fCopyNb; };
 
-  void SetCause(DamageCause pVal){fCause=pVal;};
-  DamageCause GetCause() const{return fCause;};
+    void SetCause(DamageCause pVal) { fCause = pVal; };
+    DamageCause GetCause() const { return fCause; };
 
-  void SetDamageChromatin(DamageChromatin pVal){fChromatin=pVal;};
-  DamageChromatin GetDamageChromatin(){return fChromatin;};
+    void SetDamageChromatin(DamageChromatin pVal) { fChromatin = pVal; };
+    DamageChromatin GetDamageChromatin() { return fChromatin; };
 
-  bool operator != (const Damage& ) const;
-  bool operator == (const Damage& ) const;
+    bool operator!=(const Damage&) const;
+    bool operator==(const Damage&) const;
 
-private:
-  
-  DamageType        fType;    // SB or BD?
-  unsigned int      fChromo;  // chromosome ID
-  unsigned int      fEvt;     // event number
-  unsigned int      fStrand;  // Strand
-  unsigned long int fCopyNb;  // Copy number
-  Position             fPosition;// Position
-  DamageCause       fCause;  // Direct or indirect damage?
-  DamageChromatin   fChromatin;   // hetero or euchromatin?
+  private:
+    DamageType fType;  // SB or BD?
+    unsigned int fChromo;  // chromosome ID
+    unsigned int fEvt;  // event number
+    unsigned int fStrand;  // Strand
+    unsigned long int fCopyNb;  // Copy number
+    Position fPosition;  // Position
+    DamageCause fCause;  // Direct or indirect damage?
+    DamageChromatin fChromatin;  // hetero or euchromatin?
 };
 
-#endif // DAMAGE_HH
+#endif  // DAMAGE_HH

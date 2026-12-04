@@ -35,8 +35,8 @@
 //
 // ************************************************************
 
-#ifndef GammaRayTelDigitizer_h
-#define GammaRayTelDigitizer_h 1
+#ifndef GAMMARAYTELDIGITIZER_H
+#define GAMMARAYTELDIGITIZER_H
 
 #include "GammaRayTelDigi.hh"
 
@@ -46,27 +46,26 @@
 
 class GammaRayTelDigitizerMessenger;
 
-class GammaRayTelDigitizer: public G4VDigitizerModule {
-public:
+class GammaRayTelDigitizer : public G4VDigitizerModule
+{
+  public:
     explicit GammaRayTelDigitizer(G4String name);
 
     ~GammaRayTelDigitizer() override;
 
     void Digitize() override;
 
-    void SetThreshold(G4double value) {
-        energyThreshold = value;
-    }
+    void SetThreshold(G4double value) { energyThreshold = value; }
 
-private:
-    GammaRayTelDigitsCollection *digitsCollection;
+  private:
+    GammaRayTelDigitsCollection* digitsCollection;
 
-    G4double energyThreshold{120. * keV}; // for TKR digi
+    G4double energyThreshold{120. * keV};  // for TKR digi
 
-    G4double totalEnergy{0.}; // for CAL analysis
+    G4double totalEnergy{0.};  // for CAL analysis
 
-    G4double acdThreshold{15 * keV}; // for ACD analysis
+    G4double acdThreshold{15 * keV};  // for ACD analysis
 
-    GammaRayTelDigitizerMessenger *digitizerMessenger;
+    GammaRayTelDigitizerMessenger* digitizerMessenger;
 };
 #endif

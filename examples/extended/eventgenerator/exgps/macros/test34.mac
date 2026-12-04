@@ -9,13 +9,13 @@
 /gps/pos/type Plane
 /gps/pos/rot1 0 1 0
 /gps/pos/rot2 0 0 1
-/gps/pos/shape Circle 
+/gps/pos/shape Circle
 /gps/pos/centre -10. 0. 0. cm
 /gps/pos/radius 10. cm
 #
 # angular distribution
 /gps/ang/type cos
-#  
+#
 # the proton energy is in gaussian profile centered at 2.5 MeV
 /gps/ene/type Gauss
 /gps/ene/mono 2.5 MeV
@@ -35,10 +35,10 @@
 /gps/pos/halfx 2 cm
 /gps/pos/halfy 2 cm
 #
-# normal incident  
+# normal incident
 /gps/direction 0 0 -1
 #
-# mono energy 
+# mono energy
 /gps/energy 1 MeV
 #
 # both guns will be fired at the same time

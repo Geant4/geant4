@@ -33,14 +33,15 @@
 //
 // -------------------------------------------------------------------
 
-#ifndef XrayFluoSensorHit_h
-#define XrayFluoSensorHit_h 1
+#ifndef XRAYFLUOSENSORHIT_H
+#define XRAYFLUOSENSORHIT_H
 
-#include "G4VHit.hh"
-#include "G4THitsCollection.hh"
-#include "G4Allocator.hh"
-#include "G4ThreeVector.hh"
 #include "tls.hh"
+
+#include "G4Allocator.hh"
+#include "G4THitsCollection.hh"
+#include "G4ThreeVector.hh"
+#include "G4VHit.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -48,51 +49,44 @@ class XrayFluoRunAction;
 
 class XrayFluoSensorHit : public G4VHit
 {
-public:
-  
-  XrayFluoSensorHit();
-  ~XrayFluoSensorHit();
-  XrayFluoSensorHit(const XrayFluoSensorHit&);
-  const XrayFluoSensorHit& operator=(const XrayFluoSensorHit&);
-  G4bool operator==(const XrayFluoSensorHit&) const;
-  inline void* operator new(size_t);
-  inline void  operator delete(void*);
-  inline void AddEnergy(G4double de)    {EdepTot += de;};
-  void Draw();
-  void Print();
-  inline G4double GetEdepTot()      { return EdepTot;};
-  
-private:
-  
-  G4double EdepTot;
-  
-  G4double EdepDetect; 
-  
+  public:
+    XrayFluoSensorHit();
+    ~XrayFluoSensorHit();
+    XrayFluoSensorHit(const XrayFluoSensorHit&);
+    const XrayFluoSensorHit& operator=(const XrayFluoSensorHit&);
+    G4bool operator==(const XrayFluoSensorHit&) const;
+    inline void* operator new(size_t);
+    inline void operator delete(void*);
+    inline void AddEnergy(G4double de) { EdepTot += de; };
+    void Draw();
+    void Print();
+    inline G4double GetEdepTot() { return EdepTot; };
+
+  private:
+    G4double EdepTot;
+
+    G4double EdepDetect;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 typedef G4THitsCollection<XrayFluoSensorHit> XrayFluoSensorHitsCollection;
 
-extern G4ThreadLocal G4Allocator<XrayFluoSensorHit> *XrayFluoSensorHitAllocator;
+extern G4ThreadLocal G4Allocator<XrayFluoSensorHit>* XrayFluoSensorHitAllocator;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 inline void* XrayFluoSensorHit::operator new(size_t)
 {
-  if (!XrayFluoSensorHitAllocator)
-    XrayFluoSensorHitAllocator = new G4Allocator<XrayFluoSensorHit>;
-  return (void*) XrayFluoSensorHitAllocator->MallocSingle();
+  if (!XrayFluoSensorHitAllocator) XrayFluoSensorHitAllocator = new G4Allocator<XrayFluoSensorHit>;
+  return (void*)XrayFluoSensorHitAllocator->MallocSingle();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 inline void XrayFluoSensorHit::operator delete(void* aHit)
 {
-  XrayFluoSensorHitAllocator->FreeSingle((XrayFluoSensorHit*) aHit);
+  XrayFluoSensorHitAllocator->FreeSingle((XrayFluoSensorHit*)aHit);
 }
 
 #endif
-
-
-

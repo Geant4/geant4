@@ -144,17 +144,31 @@ G4double G4UAdapter<UnplacedVolume_t>::DistanceToOut(const G4ThreeVector& pt,
                                                      const G4ThreeVector& d, const G4bool calcNorm,
                                                      G4bool* validNorm, G4ThreeVector* norm) const
 {
+  if (!calcNorm)
+  {
+    const G4double dist = UnplacedVolume_t::DistanceToOut(U3Vector(pt.x(), pt.y(), pt.z()),
+                                                          U3Vector(d.x(), d.y(), d.z()), kInfinity);
+    if (dist < kHalfTolerance) return 0.0;
+    return (dist > kInfinity) ? kInfinity : dist;
+  }
+
   U3Vector p(pt.x(), pt.y(), pt.z());
   U3Vector v(d.x(), d.y(), d.z());
 
-  G4double dist = UnplacedVolume_t::DistanceToOut(p, v, kInfinity);
-  if (calcNorm)
-  {
-    *validNorm = UnplacedVolume_t::IsConvex();
-    U3Vector n, hitpoint = p + dist * v;
-    UnplacedVolume_t::Normal(hitpoint, n);
-    norm->set(n.x(), n.y(), n.z());
-  }
+#if defined(G4GEOM_USE_USOLIDS_EXIT_NORMAL)
+  U3Vector n;
+  vecgeom::SurfaceHitView<G4double> hitInfo{&n};
+  const G4double dist = UnplacedVolume_t::DistanceToOut(p, v, kInfinity, &hitInfo);
+  *validNorm = hitInfo.fLeftBehind;
+  norm->set(n.x(), n.y(), n.z());
+#else
+  // Compatibility with VecGeom versions without exit-normal output.
+  const G4double dist = UnplacedVolume_t::DistanceToOut(p, v, kInfinity);
+  *validNorm = UnplacedVolume_t::IsConvex();
+  U3Vector n, hitpoint = p + std::max(dist, 0.) * v;  // wrong-side distances are negative
+  UnplacedVolume_t::Normal(hitpoint, n);
+  norm->set(n.x(), n.y(), n.z());
+#endif
 
   // Apply Geant4 distance conventions
   //
@@ -206,11 +220,6 @@ G4bool G4UAdapter<UnplacedVolume_t>::IsFaceted() const
 }
 
 // Inline visualization adapters
-
-namespace
-{
-G4Mutex pMutex = G4MUTEX_INITIALIZER;
-}
 
 // Free function to enable ostream output
 template<class UnplacedVolume_t>
@@ -301,15 +310,14 @@ G4Polyhedron* G4UAdapter<UnplacedVolume_t>::CreatePolyhedron() const
 template<class UnplacedVolume_t>
 G4Polyhedron* G4UAdapter<UnplacedVolume_t>::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if (!fPolyhedron || fRebuildPolyhedron
       || fPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
            != fPolyhedron->GetNumberOfRotationSteps())
   {
-    G4AutoLock l(&pMutex);
     delete fPolyhedron;
     fPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
-    l.unlock();
   }
   return fPolyhedron;
 }

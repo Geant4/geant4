@@ -25,10 +25,19 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
@@ -36,13 +45,10 @@
 //   Header file of a messenger class that handles the UI commands for
 //   geometry imprtance biasing.
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#ifndef GRGeomBiasMessenger_h
-#define GRGeomBiasMessenger_h 1
+#ifndef GRGEOMBIASMESSENGER_H
+#define GRGEOMBIASMESSENGER_H
 
 class G4ScoringManager;
 class G4UIdirectory;
@@ -51,33 +57,41 @@ class G4UIcmdWith3VectorAndUnit;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithAnInteger;
 class G4UIcmdWithADouble;
+class G4UIcmdWithABool;
 
 class GRDetectorConstruction;
 class GRPhysicsList;
 
 #include "G4UImessenger.hh"
+#include "G4VScoringMesh.hh"
 
-class GRGeomBiasMessenger: public G4UImessenger
+class GRGeomBiasMessenger : public G4UImessenger
 {
-
   public:
-    GRGeomBiasMessenger(GRDetectorConstruction*,GRPhysicsList*,G4int verboseLvl = 0);
+    GRGeomBiasMessenger(GRDetectorConstruction*, GRPhysicsList*, G4int verboseLvl = 0);
     ~GRGeomBiasMessenger();
-    void SetNewValue(G4UIcommand * command,G4String newValues);
-    G4String GetCurrentValue(G4UIcommand * command);
+    void SetNewValue(G4UIcommand* command, G4String newValues);
+    G4String GetCurrentValue(G4UIcommand* command);
 
   private:
     GRDetectorConstruction* detector;
     GRPhysicsList* physics;
     G4int verboseLevel;
 
+    G4VScoringMesh::MeshShape geoShape = G4VScoringMesh::MeshShape::undefined;
+
     G4UIdirectory* biasDir;
     G4UIcommand* geoBiasCmd;
+    G4UIcommand* geoLinBiasCmd;
     G4UIcmdWith3VectorAndUnit* geoBiasLocCmd;
+    G4UIcmdWithADoubleAndUnit* geoBiasRotXCmd;
+    G4UIcmdWithADoubleAndUnit* geoBiasRotYCmd;
+    G4UIcmdWithADoubleAndUnit* geoBiasRotZCmd;
     G4UIcmdWithADoubleAndUnit* geoBiasInRadCmd;
     G4UIcmdWith3VectorAndUnit* geoBiasLocTgtCmd;
     G4UIcmdWithAnInteger* geoBiasFucCmd;
     G4UIcmdWithADouble* geoBiasProbCmd;
+    G4UIcmdWithABool* geoBiasRevCmd;
 };
 
 //

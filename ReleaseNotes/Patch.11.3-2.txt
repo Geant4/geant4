@@ -56,7 +56,7 @@ List of fixes included in this public patch since release 11.3.1:
         Addressing problem report #2650.
       o Fix in G4EmTableType header to make it self-consistent.
         Reported in [GitHub PR#85](https://github.com/Geant4/geant4/pull/85).
- 
+
   o Processes - Hadronic
     --------------------
     + models/cascade:
@@ -88,7 +88,7 @@ List of fixes included in this public patch since release 11.3.1:
         when enabling GL WIN32 support, as reported in problem report #2599.
     + RayTracer:
       o Fix in G4RayTracerXViewer for use of MT.
- 
+
   o Examples
     --------
     + extended/geometry/vecGeomNavigation
@@ -101,7 +101,7 @@ List of fixes included in this public patch since release 11.3.1:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 11.3 series.
   o  Technical notes distributed for release 11.3 are also applicable and

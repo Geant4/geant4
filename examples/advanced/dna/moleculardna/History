@@ -6,6 +6,33 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-02 H. Tran (molecularDNA-V11-04-11)
+- refactored the ROOT macros
+
+## 2026-10-28 S. Incerti (molecularDNA-V11-04-10)
+- corrected error estimation in ROOT macros
+
+## 2026-10-12 S. Incerti (molecularDNA-V11-04-09)
+- corrected World volume size in phage.mac
+
+## 2026-09-21 A. Paillet, S. Incerti (molecularDNA-V11-04-08)
+- new handling of PSF in CSV format, working in MT mode
+
+## 2026-09-16 A. Paillet, S. Incerti (molecularDNA-V11-04-07)
+- added UI commands for PSF handling
+- added ecoli_PSF.mac
+- added PSF with text or ROOT format
+- add ROOT macros to illustrate PSF usage
+- added neutrons to Physics list
+- updated README
+
+## 2026-08-27 H. Tran (molecularDNA-V11-04-06)
+- added PSF function implemented by Ji Won Choi, Adrien Paillet.
+This implementation fixed the PSF in the MT mode
+
+## 2026-08-24 H. Tran (molecularDNA-V11-04-05)
+- Fixed a bug in computing the mean pairwise distance in AnalysisManager (reported by Sofia Korneva)
+
 ## 2026-05-08 D. Sakata (molecularDNA-V11-04-04)
 - Fixed a bug regarding error calculation in the ROOT macro (ecoli.C)
 
@@ -35,7 +62,7 @@ energy deposition in DNA geometry, and inclusion of error on the dose
 - Fixed cell geometry in human_cell_chromosomes.mac.
 
 ## 2025-09-17 Le Tuan Anh (molecularDNA-V11-03-13)
-- Commented out "system ("hadd -O -f molecular-dna.root molecular-dna_t*.root")"  
+- Commented out "system ("hadd -O -f molecular-dna.root molecular-dna_t*.root")"
   in all ROOT analysis macros.
 
 ## 2025-08-26 H. Tran (molecularDNA-V11-03-12)

@@ -25,47 +25,53 @@
 //
 ///////////////////////////////////////////////////////////////////////////////
 // File: CCalStackingAction.hh
-// Description: Action needed to keep track of the ID of particle generating 
+// Description: Action needed to keep track of the ID of particle generating
 //              showers in any calorimeter part.
 //              For the moment it is requested only by CCalSensAssign
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalStackingAction_h
-#define CCalStackingAction_h 1
+#ifndef CCALSTACKINGACTION_H
+#define CCALSTACKINGACTION_H
 
-#include "globals.hh"
 #include "G4UserStackingAction.hh"
+#include "globals.hh"
 
 class CCaloSD;
 
 class CCalStackingAction : public G4UserStackingAction
 {
-  friend class CCalSensAssign;
-  
-public:
+    friend class CCalSensAssign;
 
-  CCalStackingAction();
-  ~CCalStackingAction();
+  public:
+    CCalStackingAction();
+    ~CCalStackingAction();
 
-  virtual G4ClassificationOfNewTrack ClassifyNewTrack(const G4Track* aTrack);
-  virtual void NewStage();
-  virtual void PrepareNewEvent();
-      
-  enum stageLevel {firstStage, end} ; 
-  enum {maxNumberOfSD = 30};
+    virtual G4ClassificationOfNewTrack ClassifyNewTrack(const G4Track* aTrack);
+    virtual void NewStage();
+    virtual void PrepareNewEvent();
 
-private:
-  void initialize();    
-  G4bool trackStartsInCalo(const G4Track* atrack);
-  void setPrimaryID(G4int id);
-      
-  G4double fTimeLimit;
-  stageLevel stage;
-  G4int numberOfSD;
-  G4String SDName[maxNumberOfSD];
-  G4int nurgent;
-  G4int acceptSecondaries;
-  CCaloSD* theCaloSD[maxNumberOfSD];
-  G4bool isInitialized;
+    enum stageLevel
+    {
+      firstStage,
+      end
+    };
+    enum
+    {
+      maxNumberOfSD = 30
+    };
+
+  private:
+    void initialize();
+    G4bool trackStartsInCalo(const G4Track* atrack);
+    void setPrimaryID(G4int id);
+
+    G4double fTimeLimit;
+    stageLevel stage;
+    G4int numberOfSD;
+    G4String SDName[maxNumberOfSD];
+    G4int nurgent;
+    G4int acceptSecondaries;
+    CCaloSD* theCaloSD[maxNumberOfSD];
+    G4bool isInitialized;
 };
 
 #endif

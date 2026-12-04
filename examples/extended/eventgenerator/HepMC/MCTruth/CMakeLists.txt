@@ -22,7 +22,7 @@ find_package(HepMC REQUIRED)
 #----------------------------------------------------------------------------
 # Locate sources and headers for this project
 #
-include_directories(${PROJECT_SOURCE_DIR}/include 
+include_directories(${PROJECT_SOURCE_DIR}/include
                     ${Geant4_INCLUDE_DIR}
                     ${HEPMC_INCLUDE_DIR})
 file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
@@ -40,7 +40,7 @@ target_link_libraries(mctruthex ${Geant4_LIBRARIES} ${HEPMC_LIBRARIES} )
 # relies on these scripts being in the current working directory.
 #
 set(MCTruth_SCRIPTS
-   
+
   )
 
 foreach(_script ${MCTruth_SCRIPTS})
@@ -61,4 +61,3 @@ add_custom_target(MCTruth DEPENDS mctruthex)
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS mctruthex DESTINATION bin)
-

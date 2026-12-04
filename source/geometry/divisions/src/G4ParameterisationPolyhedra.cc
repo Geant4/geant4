@@ -49,13 +49,6 @@ G4VParameterisationPolyhedra::G4VParameterisationPolyhedra(EAxis axis, G4int nDi
   : G4VDivisionParameterisation(axis, nDiv, width, offset, divType, msolid)
 {
   std::ostringstream message;
-  /* #ifdef G4MULTITHREADED
-  message << "Divisions for G4Polyhedra currently NOT supported in MT-mode."
-          << G4endl
-          << "Sorry! Solid: " << msolid->GetName();
-  G4Exception("G4VParameterisationPolyhedra::G4VParameterisationPolyhedra()",
-              "GeomDiv0001", FatalException, message);
-        #endif */
 
   auto msol = (G4Polyhedra*)(msolid);
   if ((msolid->GetEntityType() != "G4ReflectedSolid") && (msol->IsGeneric()))

@@ -32,6 +32,7 @@
 #include "HistoManager.hh"
 #include "PrimaryGeneratorAction.hh"
 
+#include "G4ChargedGeantino.hh"
 #include "G4EmCalculator.hh"
 #include "G4Run.hh"
 #include "G4UnitsTable.hh"
@@ -58,6 +59,10 @@ RunAction::~RunAction()
 
 void RunAction::BeginOfRunAction(const G4Run*)
 {
+  fProcCounter.clear();
+  fEtransfByProcess.clear();
+  fEkinOfSecondaries.clear();
+
   // initialisation
   //
   fNbSteps = 0;
@@ -74,6 +79,7 @@ void RunAction::BeginOfRunAction(const G4Run*)
   fEtransfMax = 0.;
 
   fEnergyLost = 0.;
+  fRestEnergyReleased = 0.;
   fElostMin = DBL_MAX;
   fElostMax = 0.;
 
@@ -84,7 +90,8 @@ void RunAction::BeginOfRunAction(const G4Run*)
   // histograms
   //
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->OpenFile();
   }
 
@@ -97,10 +104,12 @@ void RunAction::BeginOfRunAction(const G4Run*)
 void RunAction::CountProcesses(G4String procName)
 {
   std::map<G4String, G4int>::iterator it = fProcCounter.find(procName);
-  if (it == fProcCounter.end()) {
+  if (it == fProcCounter.end())
+  {
     fProcCounter[procName] = 1;
   }
-  else {
+  else
+  {
     fProcCounter[procName]++;
   }
 }
@@ -133,10 +142,12 @@ void RunAction::EnergyDeposited(G4double edepPrim, G4double edepSecond)
 void RunAction::EnergyTransferedByProcess(G4String process, G4double energy)
 {
   std::map<G4String, MinMaxData>::iterator it = fEtransfByProcess.find(process);
-  if (it == fEtransfByProcess.end()) {
+  if (it == fEtransfByProcess.end())
+  {
     fEtransfByProcess[process] = MinMaxData(1, energy, energy, energy);
   }
-  else {
+  else
+  {
     MinMaxData& data = it->second;
     data.fCount++;
     data.fVsum += energy;
@@ -189,10 +200,12 @@ void RunAction::TotalEnergyDeposit(G4double energy)
 void RunAction::EnergySpectrumOfSecondaries(G4String particle, G4double energy)
 {
   std::map<G4String, MinMaxData>::iterator it = fEkinOfSecondaries.find(particle);
-  if (it == fEkinOfSecondaries.end()) {
+  if (it == fEkinOfSecondaries.end())
+  {
     fEkinOfSecondaries[particle] = MinMaxData(1, energy, energy, energy);
   }
-  else {
+  else
+  {
     MinMaxData& data = it->second;
     data.fCount++;
     data.fVsum += energy;
@@ -208,8 +221,23 @@ void RunAction::EnergySpectrumOfSecondaries(G4String particle, G4double energy)
 
 void RunAction::EndOfRunAction(const G4Run* aRun)
 {
+  auto finishRun = [this]() {
+    fProcCounter.clear();
+    fEtransfByProcess.clear();
+    fEkinOfSecondaries.clear();
+    auto analysis = G4AnalysisManager::Instance();
+    if (analysis->IsActive())
+    {
+      analysis->Write();
+      analysis->CloseFile();
+    }
+  };
   G4int nbEvents = aRun->GetNumberOfEvent();
-  if (nbEvents == 0) return;
+  if (nbEvents == 0)
+  {
+    finishRun();
+    return;
+  }
 
   G4Material* material = fDetector->GetMaterial();
   G4double length = fDetector->GetSize();
@@ -226,7 +254,12 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
          << material->GetName() << " (density: " << G4BestUnit(density, "Volumic Mass") << ")";
   G4cout << G4endl;
 
-  if (particle->GetPDGCharge() == 0.) return;
+  if (particle->GetPDGCharge() == 0. || particle == G4ChargedGeantino::Definition())
+  {
+    G4cout.precision(prec);
+    finishRun();
+    return;
+  }
 
   G4cout.precision(4);
 
@@ -234,7 +267,8 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   //
   G4cout << "\n Process defining step :" << G4endl;
   G4int index = 0;
-  for (const auto& procCounter : fProcCounter) {
+  for (const auto& procCounter : fProcCounter)
+  {
     G4String procName = procCounter.first;
     G4int count = procCounter.second;
     G4String space = " ";
@@ -247,7 +281,8 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   //
   G4double trackLPerEvent = fTrackLength / nbEvents;
   G4double nbStepPerEvent = double(fNbSteps) / nbEvents;
-  G4double stepSize = fTrackLength / fNbSteps;
+  G4double stepSize = (fNbSteps > 0) ? fTrackLength / fNbSteps : 0.;
+  if (fNbSteps == 0) fStepMin = fStepMax = 0.;
 
   G4cout << "\n TrackLength = " << G4BestUnit(trackLPerEvent, "Length")
          << "  nb of steps = " << nbStepPerEvent
@@ -284,7 +319,8 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   //
   G4cout << "\n Energy transfered to secondary particles :" << G4endl;
   std::map<G4String, MinMaxData>::iterator it1;
-  for (it1 = fEtransfByProcess.begin(); it1 != fEtransfByProcess.end(); it1++) {
+  for (it1 = fEtransfByProcess.begin(); it1 != fEtransfByProcess.end(); it1++)
+  {
     G4String name = it1->first;
     MinMaxData data = it1->second;
     energyPerEvent = data.fVsum / nbEvents;
@@ -304,11 +340,15 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
          << G4BestUnit(energyPerEvent, "Energy") << "  (" << G4BestUnit(fEtransfMin, "Energy")
          << " --> " << G4BestUnit(fEtransfMax, "Energy") << ")" << G4endl;
 
-  // total energy lost by incident particle : dE4 = dE1 + dE3
+  // kinetic energy lost: subtract rest energy released by primary annihilation
   //
   energyPerEvent = fEnergyLost / nbEvents;
 
-  G4cout << "\n Total energy lost by incident particle : dE4 = dE1 + dE3 = "
+  if (fRestEnergyReleased > 0.)
+    G4cout << "\n Rest energy released in primary annihilation : dErest = "
+           << G4BestUnit(fRestEnergyReleased / nbEvents, "Energy") << G4endl;
+  G4cout << "\n Total kinetic energy lost by incident particle : dE4 = dE1 + dE3"
+         << (fRestEnergyReleased > 0. ? " - dErest = " : " = ")
          << G4BestUnit(energyPerEvent, "Energy") << "  (" << G4BestUnit(fElostMin, "Energy")
          << " --> " << G4BestUnit(fElostMax, "Energy") << ")" << G4endl;
 
@@ -338,7 +378,8 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   //
   G4cout << "\n Energy spectrum of secondary particles :" << G4endl;
   std::map<G4String, MinMaxData>::iterator it2;
-  for (it2 = fEkinOfSecondaries.begin(); it2 != fEkinOfSecondaries.end(); it2++) {
+  for (it2 = fEkinOfSecondaries.begin(); it2 != fEkinOfSecondaries.end(); it2++)
+  {
     G4String name = it2->first;
     MinMaxData data = it2->second;
     G4int count = data.fCount;
@@ -355,7 +396,8 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   // continuous energy deposited by secondary tracks dE5
   //  (only if secondary particles are tracked)
   //
-  if (fEdepSecondary > 0.) {
+  if (fEdepSecondary > 0.)
+  {
     energyPerEvent = fEdepSecondary / nbEvents;
 
     G4cout << "\n Energy continuously deposited along secondary tracks"
@@ -375,18 +417,7 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
 
   G4cout.precision(prec);
 
-  // clear maps
-  //
-  fProcCounter.clear();
-  fEtransfByProcess.clear();
-  fEkinOfSecondaries.clear();
-
-  // save histograms
-  G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
-    analysisManager->Write();
-    analysisManager->CloseFile();
-  }
+  finishRun();
 
   // show Rndm status
   CLHEP::HepRandom::showEngineStatus();
@@ -403,7 +434,8 @@ G4double RunAction::GetEnergyFromRestrictedRange(G4double range, G4ParticleDefin
   G4double r, dr;
   G4double err = 1., errmax = 0.00001;
   G4int iter = 0, itermax = 10;
-  while (err > errmax && iter < itermax) {
+  while (err > errmax && iter < itermax)
+  {
     iter++;
     Energy -= dE;
     r = emCal.GetRangeFromRestricteDEDX(Energy, particle, material);
@@ -412,7 +444,8 @@ G4double RunAction::GetEnergyFromRestrictedRange(G4double range, G4ParticleDefin
     dE = dEdx * dr;
     err = std::abs(dE) / Energy;
   }
-  if (iter == itermax) {
+  if (iter == itermax)
+  {
     G4cout << "\n  ---> warning: RunAction::GetEnergyFromRestRange() did not converge"
            << "   Etry = " << G4BestUnit(Etry, "Energy")
            << "   Energy = " << G4BestUnit(Energy, "Energy") << "   err = " << err
@@ -433,7 +466,8 @@ G4double RunAction::GetEnergyFromCSDARange(G4double range, G4ParticleDefinition*
   G4double r, dr;
   G4double err = 1., errmax = 0.00001;
   G4int iter = 0, itermax = 10;
-  while (err > errmax && iter < itermax) {
+  while (err > errmax && iter < itermax)
+  {
     iter++;
     Energy -= dE;
     r = emCal.GetCSDARange(Energy, particle, material);
@@ -442,7 +476,8 @@ G4double RunAction::GetEnergyFromCSDARange(G4double range, G4ParticleDefinition*
     dE = dEdx * dr;
     err = std::abs(dE) / Energy;
   }
-  if (iter == itermax) {
+  if (iter == itermax)
+  {
     G4cout << "\n  ---> warning: RunAction::GetEnergyFromCSDARange() did not converge"
            << "   Etry = " << G4BestUnit(Etry, "Energy")
            << "   Energy = " << G4BestUnit(Energy, "Energy") << "   err = " << err

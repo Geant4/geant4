@@ -30,39 +30,40 @@
 #ifndef GEOIMPORT_HH
 #define GEOIMPORT_HH
 
-#include <map>
-#include <fstream>
-#include <algorithm>
-#include <array>
-#include "G4String.hh"
-#include "G4ThreeVector.hh"
-#include "G4Orb.hh"
+#include "G4Box.hh"
 #include "G4Ellipsoid.hh"
 #include "G4EllipticalTube.hh"
-#include "G4VSolid.hh"
-#include "G4Box.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4SubtractionSolid.hh"
-#include "G4LogicalVolume.hh"
-#include "G4PVPlacement.hh"
-#include "G4NistManager.hh"
-#include "G4VisAttributes.hh"
 #include "G4IntersectionSolid.hh"
+#include "G4LogicalVolume.hh"
+#include "G4NistManager.hh"
+#include "G4Orb.hh"
+#include "G4PVPlacement.hh"
+#include "G4String.hh"
+#include "G4SubtractionSolid.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "G4VSolid.hh"
+#include "G4VisAttributes.hh"
+
+#include <algorithm>
+#include <array>
+#include <fstream>
+#include <map>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 struct Molecule
 {
-    Molecule(G4String name, G4int copyNumber, G4ThreeVector position, 
-    G4double radius, G4double waterRadius, G4String material, G4int strand)
+    Molecule(G4String name, G4int copyNumber, G4ThreeVector position, G4double radius,
+             G4double waterRadius, G4String material, G4int strand)
     {
-        fName = name;
-        fMaterial = material;
-        fCopyNumber = copyNumber;
-        fPosition = position;
-        fRadius = radius;
-        fRadiusWater = waterRadius;
-        fStrand = strand;
+      fName = name;
+      fMaterial = material;
+      fCopyNumber = copyNumber;
+      fPosition = position;
+      fRadius = radius;
+      fRadiusWater = waterRadius;
+      fStrand = strand;
     }
 
     G4String fName{""};
@@ -77,10 +78,7 @@ struct Molecule
     G4double fRadiusWater{0.};
 
     // To sort the molecules in function of their z coordinate
-    G4bool operator<(const Molecule& str) const
-    {
-        return (fPosition.z() < str.fPosition.z() );
-    }
+    G4bool operator<(const Molecule& str) const { return (fPosition.z() < str.fPosition.z()); }
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -89,28 +87,28 @@ struct Voxel
 {
     enum VoxelType
     {
-	Straight,
-        Left,
-        Right,
-        Up,
-        Down,
-        Straight2,
-        Left2,
-        Right2,
-        Up2,
-        Down2,
-        Other
+      Straight,
+      Left,
+      Right,
+      Up,
+      Down,
+      Straight2,
+      Left2,
+      Right2,
+      Up2,
+      Down2,
+      Other
     };
 
-    Voxel(G4int copyNumber, G4int chromoNum, G4int domainNum, 
-    VoxelType type, const G4ThreeVector& pos, G4RotationMatrix* rot)
+    Voxel(G4int copyNumber, G4int chromoNum, G4int domainNum, VoxelType type,
+          const G4ThreeVector& pos, G4RotationMatrix* rot)
     {
-        fCopyNumber = copyNumber;
-        fChromoNum = chromoNum;
-        fDomainNum = domainNum;
-        fType = type;
-        fPos = pos;
-        fpRot = rot;
+      fCopyNumber = copyNumber;
+      fChromoNum = chromoNum;
+      fDomainNum = domainNum;
+      fType = type;
+      fPos = pos;
+      fpRot = rot;
     }
 
     G4int fCopyNumber{0};
@@ -123,26 +121,27 @@ struct Voxel
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-enum ChromatinType{
-    fUnspecified = 0,
-    fHeterochromatin = 1,
-    fEuchromatin = 2,
+enum ChromatinType
+{
+  fUnspecified = 0,
+  fHeterochromatin = 1,
+  fEuchromatin = 2,
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class PhysGeoImport
 {
-public:
+  public:
     PhysGeoImport();
     PhysGeoImport(G4bool isVisu);
     ~PhysGeoImport() = default;
 
-    void SetFactor(G4double factor){fFactor=factor;}
+    void SetFactor(G4double factor) { fFactor = factor; }
 
-    G4double GetFactor() const {return fFactor;}
+    G4double GetFactor() const { return fFactor; }
 
-    G4String GetGeoName() const {return fGeoName;}
+    G4String GetGeoName() const { return fGeoName; }
 
     // This method will trigger the parse of the file and the build of the geometry
     G4LogicalVolume* CreateLogicVolume(const G4String& fileName, G4String& voxelName);
@@ -150,16 +149,19 @@ public:
     G4LogicalVolume* CreateNucleusLogicVolume(const G4String& fileName);
 
     std::vector<Voxel>* CreateVoxelsData(const G4String& fileName);
-    std::map<G4String, G4int> GetVoxelNbHistoneMap() {return fVoxelNbHistoneMap;}
-    std::map<G4String, G4int> GetVoxelNbBpMap() {return fVoxelNbBpMap;}
-    unsigned long long GetTotalNbBpPlacedInGeo() {return fTotalNbBpPlacedInGeo;}
-    unsigned long long GetTotalNbHistonePlacedInGeo() {return fTotalNbHistonePlacedInGeo;}
-    G4double GetNucleusVolume() {return fNucleusVolume;}
-    G4double GetVoxelFullSize() {return fSize;}
-    std::map<G4String, G4double> GetNucleusSizeData() {return fNucleusData;}
-    std::map<ChromatinType, unsigned long long> GetChromatinTypeCountMap() {return fChromatinTypeCount;}
-private:
+    std::map<G4String, G4int> GetVoxelNbHistoneMap() { return fVoxelNbHistoneMap; }
+    std::map<G4String, G4int> GetVoxelNbBpMap() { return fVoxelNbBpMap; }
+    unsigned long long GetTotalNbBpPlacedInGeo() { return fTotalNbBpPlacedInGeo; }
+    unsigned long long GetTotalNbHistonePlacedInGeo() { return fTotalNbHistonePlacedInGeo; }
+    G4double GetNucleusVolume() { return fNucleusVolume; }
+    G4double GetVoxelFullSize() { return fSize; }
+    std::map<G4String, G4double> GetNucleusSizeData() { return fNucleusData; }
+    std::map<ChromatinType, unsigned long long> GetChromatinTypeCountMap()
+    {
+      return fChromatinTypeCount;
+    }
 
+  private:
     G4bool fIsVisu{false};
 
     // Factor to scale the geometry
@@ -169,10 +171,10 @@ private:
     G4double fNucleusVolume{0.};
     unsigned long long fTotalNbBpPlacedInGeo = 0;
     unsigned long long fTotalNbHistonePlacedInGeo = 0;
-    G4String fGeoName="";
+    G4String fGeoName = "";
 
-    G4String fNucleusName="CellNucleus";
-    G4String fNucleusType="";
+    G4String fNucleusName = "CellNucleus";
+    G4String fNucleusType = "";
     std::map<G4String, G4double> fNucleusData;
 
     std::map<G4String, G4double> fRadiusMap;
@@ -202,10 +204,8 @@ private:
     G4Material* fAdenine_PU{nullptr};
     G4Material* fHomogeneous_dna{nullptr};
     G4Material* fVacuum{nullptr};
-    G4String  ParseFile(const G4String& fileName);
-    G4VSolid* CreateCutSolid(G4Orb *solidOrbRef,
-                             Molecule &molRef,
-                             std::vector<Molecule> &molList,
+    G4String ParseFile(const G4String& fileName);
+    G4VSolid* CreateCutSolid(G4Orb* solidOrbRef, Molecule& molRef, std::vector<Molecule>& molList,
                              G4bool in);
     void DefineMaterial();
 
@@ -214,4 +214,4 @@ private:
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#endif // GEOIMPORT_HH
+#endif  // GEOIMPORT_HH

@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
@@ -43,28 +43,21 @@
 
 #ifdef CEXMC_USE_PERSISTENCY
 
-#include "CexmcSimpleLorentzVectorStore.hh"
+#  include "CexmcSimpleLorentzVectorStore.hh"
 
+CexmcSimpleLorentzVectorStore::CexmcSimpleLorentzVectorStore() {}
 
-CexmcSimpleLorentzVectorStore::CexmcSimpleLorentzVectorStore()
+CexmcSimpleLorentzVectorStore::CexmcSimpleLorentzVectorStore(const G4LorentzVector& lorentzVector)
 {
+  px = lorentzVector.px();
+  py = lorentzVector.py();
+  pz = lorentzVector.pz();
+  e = lorentzVector.e();
 }
-
-
-CexmcSimpleLorentzVectorStore::CexmcSimpleLorentzVectorStore(
-                                        const G4LorentzVector &  lorentzVector )
-{
-    px = lorentzVector.px();
-    py = lorentzVector.py();
-    pz = lorentzVector.pz();
-    e = lorentzVector.e();
-}
-
 
 CexmcSimpleLorentzVectorStore::operator G4LorentzVector() const
 {
-    return G4LorentzVector( px, py, pz, e );
+  return G4LorentzVector(px, py, pz, e);
 }
 
 #endif
-

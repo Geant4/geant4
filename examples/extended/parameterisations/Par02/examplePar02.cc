@@ -53,7 +53,8 @@ int main(int argc, char** argv)
 {
   // Instantiate G4UIExecutive if interactive mode
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -86,14 +87,16 @@ int main(int argc, char** argv)
   G4VisManager* visManager = new G4VisExecutive;
   visManager->Initialize();
 
-  if (ui) {
+  if (ui)
+  {
     //--------------------------
     // Define (G)UI
     //--------------------------
     ui->SessionStart();
     delete ui;
   }
-  else {
+  else
+  {
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
     G4UImanager* UImanager = G4UImanager::GetUIpointer();

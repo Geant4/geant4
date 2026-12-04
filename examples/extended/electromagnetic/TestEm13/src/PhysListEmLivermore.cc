@@ -94,7 +94,8 @@ void PhysListEmLivermore::ConstructProcess()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
     G4String particleName = particle->GetParticleName();
@@ -103,7 +104,8 @@ void PhysListEmLivermore::ConstructProcess()
     // for higher energies, the Standard models are used
     G4double highEnergyLimit = 1 * GeV;
 
-    if (particleName == "gamma") {
+    if (particleName == "gamma")
+    {
       // gamma
 
       G4PhotoElectricEffect* phot = new G4PhotoElectricEffect();
@@ -131,7 +133,8 @@ void PhysListEmLivermore::ConstructProcess()
       rayl->AddEmModel(0, raylModel);
       pmanager->AddDiscreteProcess(rayl);
     }
-    else if (particleName == "e-") {
+    else if (particleName == "e-")
+    {
       // electron
 
       G4eIonisation* eIoni = new G4eIonisation();
@@ -146,19 +149,22 @@ void PhysListEmLivermore::ConstructProcess()
       eBrem->AddEmModel(0, eBremModel);
       pmanager->AddProcess(eBrem, -1, -1, 2);
     }
-    else if (particleName == "e+") {
+    else if (particleName == "e+")
+    {
       // positron
       pmanager->AddProcess(new G4eIonisation, -1, -1, 1);
       pmanager->AddProcess(new G4eBremsstrahlung, -1, -1, 2);
       pmanager->AddProcess(new G4eplusAnnihilation, 0, -1, 3);
     }
-    else if (particleName == "mu+" || particleName == "mu-") {
+    else if (particleName == "mu+" || particleName == "mu-")
+    {
       // muon
       pmanager->AddProcess(new G4MuIonisation, -1, -1, 1);
       pmanager->AddProcess(new G4MuBremsstrahlung, -1, -1, 2);
       pmanager->AddProcess(new G4MuPairProduction, -1, -1, 3);
     }
-    else if (particleName == "alpha" || particleName == "GenericIon") {
+    else if (particleName == "alpha" || particleName == "GenericIon")
+    {
       pmanager->AddProcess(new G4ionIonisation, -1, -1, 1);
     }
     else if ((!particle->IsShortLived()) && (particle->GetPDGCharge() != 0.0)

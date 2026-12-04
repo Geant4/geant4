@@ -26,30 +26,30 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyEventActionMessenger_h
-#define HadrontherapyEventActionMessenger_h 1
+#ifndef HADRONTHERAPYEVENTACTIONMESSENGER_H
+#define HADRONTHERAPYEVENTACTIONMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class HadrontherapyEventAction;
 class G4UIdirectory;
 class G4UIcmdWithAString;
 class G4UIcmdWithAnInteger;
 
-class HadrontherapyEventActionMessenger: public G4UImessenger
+class HadrontherapyEventActionMessenger : public G4UImessenger
 {
-public:
-  HadrontherapyEventActionMessenger(HadrontherapyEventAction*);
-  ~HadrontherapyEventActionMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-private:
-  HadrontherapyEventAction*          eventAction;
-  G4UIdirectory*        eventDir;        
-  G4UIcmdWithAString*   DrawCmd;
-  G4UIcmdWithAnInteger* PrintCmd;    
+  public:
+    HadrontherapyEventActionMessenger(HadrontherapyEventAction*);
+    ~HadrontherapyEventActionMessenger();
+
+    void SetNewValue(G4UIcommand*, G4String);
+
+  private:
+    HadrontherapyEventAction* eventAction;
+    G4UIdirectory* eventDir;
+    G4UIcmdWithAString* DrawCmd;
+    G4UIcmdWithAnInteger* PrintCmd;
 };
 
 #endif

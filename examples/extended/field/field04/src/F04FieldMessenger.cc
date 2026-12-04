@@ -143,25 +143,32 @@ void F04FieldMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
   if (command == fTransferBCmd)
     fDetector->SetTransferMgntB(fTransferBCmd->GetNewDoubleValue(newValue));
 
-  if (command == fStepperCMD) {
+  if (command == fStepperCMD)
+  {
     fGlobalField->SetStepperType(fStepperCMD->GetNewIntValue(newValue));
   }
-  if (command == fMinStepCMD) {
+  if (command == fMinStepCMD)
+  {
     fGlobalField->SetMinStep(fMinStepCMD->GetNewDoubleValue(newValue));
   }
-  if (command == fDeltaChordCMD) {
+  if (command == fDeltaChordCMD)
+  {
     fGlobalField->SetDeltaChord(fDeltaChordCMD->GetNewDoubleValue(newValue));
   }
-  if (command == fDeltaOneStepCMD) {
+  if (command == fDeltaOneStepCMD)
+  {
     fGlobalField->SetDeltaOneStep(fDeltaOneStepCMD->GetNewDoubleValue(newValue));
   }
-  if (command == fDeltaIntersectionCMD) {
+  if (command == fDeltaIntersectionCMD)
+  {
     fGlobalField->SetDeltaIntersection(fDeltaIntersectionCMD->GetNewDoubleValue(newValue));
   }
-  if (command == fEpsMinCMD) {
+  if (command == fEpsMinCMD)
+  {
     fGlobalField->SetEpsMin(fEpsMinCMD->GetNewDoubleValue(newValue));
   }
-  if (command == fEpsMaxCMD) {
+  if (command == fEpsMaxCMD)
+  {
     fGlobalField->SetEpsMax(fEpsMaxCMD->GetNewDoubleValue(newValue));
   }
 }

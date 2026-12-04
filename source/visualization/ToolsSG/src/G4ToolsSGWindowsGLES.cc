@@ -29,7 +29,7 @@
 
 #include "G4ToolsSGViewer.hh"
 
-#include <toolx/Windows/sg_viewer>
+#include <toolx/Windows/sg_viewer.hh>
 
 G4ToolsSGWindowsGLES::G4ToolsSGWindowsGLES()
   : parent(

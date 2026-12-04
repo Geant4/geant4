@@ -58,10 +58,11 @@ void EventAction::EndOfEventAction(const G4Event* evt)
   if (!HCE) return;
 
   // Get hits collections IDs
-  if (fCollID_cryst < 0) {
+  if (fCrystalHCID < 0)
+  {
     G4SDManager* SDMan = G4SDManager::GetSDMpointer();
-    fCollID_cryst = SDMan->GetCollectionID("crystal/edep");
-    fCollID_patient = SDMan->GetCollectionID("patient/dose");
+    fCrystalHCID = SDMan->GetCollectionID("crystal/edep");
+    fPatientHCID = SDMan->GetCollectionID("patient/dose");
   }
 
   // Energy in crystals : identify 'good events'
@@ -69,13 +70,17 @@ void EventAction::EndOfEventAction(const G4Event* evt)
   const G4double eThreshold = 500 * keV;
   G4int nbOfFired = 0;
 
-  auto evtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(fCollID_cryst));
+  auto evtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(fCrystalHCID));
 
-  for (auto& mapElement : (*evtMap->GetMap())) {
-    auto edep = *(mapElement.second);
-    if (edep > eThreshold) ++nbOfFired;
-    // auto copyNb  = mapElement.first;
-    // G4cout << "\n  cryst" << copyNb << ": " << edep/keV << " keV ";
+  if (evtMap)
+  {
+    for (auto& mapElement : (*evtMap->GetMap()))
+    {
+      auto edep = *(mapElement.second);
+      if (edep > eThreshold) ++nbOfFired;
+      // auto copyNb  = mapElement.first;
+      // G4cout << "\n  cryst" << copyNb << ": " << edep/keV << " keV ";
+    }
   }
   if (nbOfFired == 2) fRunAction->CountEvent();
 
@@ -83,12 +88,16 @@ void EventAction::EndOfEventAction(const G4Event* evt)
   //
   G4double dose = 0.;
 
-  evtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(fCollID_patient));
+  evtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(fPatientHCID));
 
-  for (auto& mapElement : (*evtMap->GetMap())) {
-    dose += *(mapElement.second);
-    // auto copyNb  = mapElement.first;
-    // G4cout << "\n  patient" << copyNb << ": " << G4BestUnit(dose,"Dose");
+  if (evtMap)
+  {
+    for (auto& mapElement : (*evtMap->GetMap()))
+    {
+      dose += *(mapElement.second);
+      // auto copyNb  = mapElement.first;
+      // G4cout << "\n  patient" << copyNb << ": " << G4BestUnit(dose,"Dose");
+    }
   }
   if (dose > 0.) fRunAction->SumDose(dose);
 }

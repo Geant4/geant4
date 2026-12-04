@@ -41,50 +41,36 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDCROSSSECTIONHANDLER_HH
-#define G4RDCROSSSECTIONHANDLER_HH 1
+#define G4RDCROSSSECTIONHANDLER_HH
 
-#include "globals.hh"
 #include "G4DataVector.hh"
+#include "G4RDVCrossSectionHandler.hh"
+#include "globals.hh"
+
 #include <map>
 #include <vector>
-#include "G4RDVCrossSectionHandler.hh"
 
 class G4RDVDataSetAlgorithm;
 class G4RDVEMDataSet;
 class G4Material;
 class G4Element;
 
-class G4RDCrossSectionHandler : public G4RDVCrossSectionHandler {
- 
-public:
+class G4RDCrossSectionHandler : public G4RDVCrossSectionHandler
+{
+  public:
+    G4RDCrossSectionHandler();
 
-  G4RDCrossSectionHandler();
+    ~G4RDCrossSectionHandler();
 
-  ~G4RDCrossSectionHandler();
-	
-   
-protected: 
-   
-  virtual std::vector<G4RDVEMDataSet*>* BuildCrossSectionsForMaterials(const G4DataVector& energyVector, 
-								       const G4DataVector* energyCuts = 0);
- 
-private:
- 
-  // Hide copy constructor and assignment operator
-  G4RDCrossSectionHandler(const G4RDCrossSectionHandler&);
-  G4RDCrossSectionHandler & operator=(const G4RDCrossSectionHandler &right);
+  protected:
+    virtual std::vector<G4RDVEMDataSet*>*
+    BuildCrossSectionsForMaterials(const G4DataVector& energyVector,
+                                   const G4DataVector* energyCuts = 0);
 
+  private:
+    // Hide copy constructor and assignment operator
+    G4RDCrossSectionHandler(const G4RDCrossSectionHandler&);
+    G4RDCrossSectionHandler& operator=(const G4RDCrossSectionHandler& right);
 };
- 
+
 #endif
-
-
-
-
-
-
-
-
-
-
-

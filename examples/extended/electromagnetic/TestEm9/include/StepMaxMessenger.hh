@@ -26,8 +26,8 @@
 /// \file StepMaxMessenger.hh
 /// \brief Definition of the StepMaxMessenger class
 
-#ifndef StepMaxMessenger_h
-#define StepMaxMessenger_h 1
+#ifndef STEPMAXMESSENGER_H
+#define STEPMAXMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

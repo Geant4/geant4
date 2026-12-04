@@ -4,10 +4,13 @@ See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
 which **must** added in reverse chronological order (newest at the top). It must **not**
 be used as a substitute for writing good git commit messages!
 
+## 2026-09-28 I. Hrivnacova (DICOM2-V11-04-00)
+- README.md: documented run.mac, run_DICOM_HEAD.mac.
+
 ## 2025-04-24 Ben Morgan (DICOM2-V11-03-00)
 - Refactor DICOM examples into single project. Retain this History file for
-  legacy reasons. 
-  
+  legacy reasons.
+
   **All new entries must go in the main `History`file in the top level DICOM
   directory.**
 

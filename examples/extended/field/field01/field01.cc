@@ -30,18 +30,16 @@
 #include "F01DetectorConstruction.hh"
 #include "F01RunAction.hh"
 #include "F01SteppingVerbose.hh"
-
-#include "G4RunManagerFactory.hh"
-#include "G4Types.hh"
-#include "G4UImanager.hh"
-
 #include "FTFP_BERT.hh"
 
 #include "G4EmParameters.hh"
 #include "G4HadronicParameters.hh"
 #include "G4PhysicsListHelper.hh"
+#include "G4RunManagerFactory.hh"
 #include "G4StepLimiterPhysics.hh"
+#include "G4Types.hh"
 #include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
 #include "G4VisExecutive.hh"
 #include "Randomize.hh"
 
@@ -58,7 +56,8 @@ int main(int argc, char** argv)
   // Instantiate G4UIExecutive if there are no arguments (interactive mode)
   //
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -115,14 +114,16 @@ int main(int argc, char** argv)
 
   G4bool useTransportParams = true;  // Use the new way - Nov 2022
 
-  if (useTransportParams) {
+  if (useTransportParams)
+  {
     auto transportParams = G4TransportationParameters::Instance();
     transportParams->SetWarningEnergy(warningE);
     transportParams->SetImportantEnergy(importantE);
     transportParams->SetNumberOfTrials(numTrials);
     G4cout << "field01: Using G4TransportationParameters to set looper parameters." << G4endl;
   }
-  else {
+  else
+  {
     // Fine grained control of thresholds for looping particles
     auto runAction = new F01RunAction();
     runAction->SetWarningEnergy(warningE);
@@ -165,7 +166,8 @@ int main(int argc, char** argv)
     G4String fileName = argv[1];
     UImanager->ApplyCommand(command + fileName);
   }
-  else {  // interactive mode : define UI session
+  else
+  {  // interactive mode : define UI session
     UImanager->ApplyCommand("/control/execute init_vis.mac");
     if (ui->IsGUI()) UImanager->ApplyCommand("/control/execute gui.mac");
     ui->SessionStart();

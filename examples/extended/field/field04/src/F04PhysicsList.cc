@@ -29,14 +29,6 @@
 #include "F04PhysicsList.hh"
 
 #include "F04PhysicsListMessenger.hh"
-
-#include "G4LossTableManager.hh"
-#include "G4OpticalPhysics.hh"
-#include "G4ParticleTable.hh"
-#include "G4ParticleTypes.hh"
-#include "G4ProcessManager.hh"
-#include "G4StepLimiterPhysics.hh"
-
 #include "F04StepMax.hh"
 #include "FTFP_BERT.hh"
 #include "QGSP_BERT.hh"
@@ -45,13 +37,19 @@
 #include "G4DecayWithSpin.hh"
 #include "G4Electron.hh"
 #include "G4Gamma.hh"
+#include "G4LossTableManager.hh"
 #include "G4MuMinusCapturePrecompound.hh"
 #include "G4MuonDecayChannelWithSpin.hh"
 #include "G4MuonMinusCapture.hh"
 #include "G4MuonRadiativeDecayChannelWithSpin.hh"
+#include "G4OpticalPhysics.hh"
+#include "G4ParticleTable.hh"
+#include "G4ParticleTypes.hh"
 #include "G4PionDecayMakeSpin.hh"
 #include "G4Positron.hh"
+#include "G4ProcessManager.hh"
 #include "G4ProcessTable.hh"
+#include "G4StepLimiterPhysics.hh"
 #include "G4SystemOfUnits.hh"
 
 G4ThreadLocal F04StepMax* F04PhysicsList::fStepMaxProcess = nullptr;
@@ -70,10 +68,12 @@ F04PhysicsList::F04PhysicsList(const G4String& physName) : G4VModularPhysicsList
 
   //    G4PhysListFactory factory;
   G4VModularPhysicsList* phys = nullptr;
-  if (physName == "QGSP_BERT") {
+  if (physName == "QGSP_BERT")
+  {
     phys = new QGSP_BERT;
   }
-  else {
+  else
+  {
     phys = new FTFP_BERT;
   }
 
@@ -87,7 +87,8 @@ F04PhysicsList::F04PhysicsList(const G4String& physName) : G4VModularPhysicsList
     G4Exception("F04PhysicsList::F04PhysicsList", "InvalidSetup", FatalException,
                 "PhysicsList does not exist");
 
-  for (G4int i = 0;; ++i) {
+  for (G4int i = 0;; ++i)
+  {
     auto elem = const_cast<G4VPhysicsConstructor*>(phys->GetPhysics(i));
     if (elem == nullptr) break;
     G4cout << "RegisterPhysics: " << elem->GetPhysicsName() << G4endl;
@@ -142,7 +143,8 @@ void F04PhysicsList::ConstructProcess()
   G4ProcessManager* pmanager;
   pmanager = G4MuonPlus::MuonPlus()->GetProcessManager();
 
-  if (pmanager) {
+  if (pmanager)
+  {
     if (decay) pmanager->RemoveProcess(decay);
     pmanager->AddProcess(decayWithSpin);
     // set ordering for PostStepDoIt and AtRestDoIt
@@ -154,7 +156,8 @@ void F04PhysicsList::ConstructProcess()
 
   pmanager = G4MuonMinus::MuonMinus()->GetProcessManager();
 
-  if (pmanager) {
+  if (pmanager)
+  {
     if (decay) pmanager->RemoveProcess(decay);
     pmanager->AddProcess(decayWithSpin);
     // set ordering for PostStepDoIt and AtRestDoIt
@@ -164,7 +167,8 @@ void F04PhysicsList::ConstructProcess()
 
   G4VProcess* process = processTable->FindProcess("muMinusCaptureAtRest", G4MuonMinus::MuonMinus());
 
-  if (pmanager) {
+  if (pmanager)
+  {
     if (process) pmanager->RemoveProcess(process);
     process = new G4MuonMinusCapture(new G4MuMinusCapturePrecompound());
     pmanager->AddRestProcess(process);
@@ -176,7 +180,8 @@ void F04PhysicsList::ConstructProcess()
 
   pmanager = G4PionPlus::PionPlus()->GetProcessManager();
 
-  if (pmanager) {
+  if (pmanager)
+  {
     if (decay) pmanager->RemoveProcess(decay);
     pmanager->AddProcess(poldecay);
     // set ordering for PostStepDoIt and AtRestDoIt
@@ -188,7 +193,8 @@ void F04PhysicsList::ConstructProcess()
 
   pmanager = G4PionMinus::PionMinus()->GetProcessManager();
 
-  if (pmanager) {
+  if (pmanager)
+  {
     if (decay) pmanager->RemoveProcess(decay);
     pmanager->AddProcess(poldecay);
     // set ordering for PostStepDoIt and AtRestDoIt
@@ -256,11 +262,13 @@ void F04PhysicsList::AddStepMax()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
-    if (fStepMaxProcess->IsApplicable(*particle) && !particle->IsShortLived()) {
+    if (fStepMaxProcess->IsApplicable(*particle) && !particle->IsShortLived())
+    {
       if (pmanager) pmanager->AddDiscreteProcess(fStepMaxProcess);
     }
   }

@@ -90,7 +90,8 @@ G4ParticleDefinition* G4Pythia6Decayer::GetParticleDefinition(const Pythia6Parti
   G4ParticleDefinition* particleDefinition = 0;
   if (pdgEncoding != 0) particleDefinition = particleTable->FindParticle(pdgEncoding);
 
-  if (particleDefinition == 0 && warn) {
+  if (particleDefinition == 0 && warn)
+  {
     G4cerr << "G4Pythia6Decayer: GetParticleDefinition: " << std::endl
            << "G4ParticleTable::FindParticle() for particle with PDG = " << pdgEncoding
            << " failed." << std::endl;
@@ -167,11 +168,14 @@ void G4Pythia6Decayer::ForceParticleDecay(G4int particle, G4int product, G4int m
 
   //
   //  Loop over decay channels
-  for (G4int channel = ifirst; channel <= ilast; channel++) {
-    if (CountProducts(channel, product) >= mult) {
+  for (G4int channel = ifirst; channel <= ilast; channel++)
+  {
+    if (CountProducts(channel, product) >= mult)
+    {
       pythia6->SetMDME(channel, 1, 1);
     }
-    else {
+    else
+    {
       pythia6->SetMDME(channel, 1, 0);
     }
   }
@@ -191,13 +195,15 @@ void G4Pythia6Decayer::ForceParticleDecay(G4int particle, G4int* products, G4int
   G4int ilast = ifirst + pythia6->GetMDCY(kc, 3) - 1;
   //
   //  Loop over decay channels
-  for (G4int channel = ifirst; channel <= ilast; channel++) {
+  for (G4int channel = ifirst; channel <= ilast; channel++)
+  {
     G4int nprod = 0;
     for (G4int i = 0; i < npart; i++)
       nprod += (CountProducts(channel, products[i]) >= mult[i]);
     if (nprod)
       pythia6->SetMDME(channel, 1, 1);
-    else {
+    else
+    {
       pythia6->SetMDME(channel, 1, 0);
     }
   }
@@ -234,13 +240,15 @@ void G4Pythia6Decayer::ForceHadronicD()
     {iKstarbar0, iPiPlus, 0}, {-1, -1, -1}, {iPhi, iPiPlus, 0}, {-1, -1, -1}};
 
   Pythia6* pythia6 = Pythia6::Instance();
-  for (G4int ihadron = 0; ihadron < kNHadrons; ihadron++) {
+  for (G4int ihadron = 0; ihadron < kNHadrons; ihadron++)
+  {
     G4int kc = pythia6->Pycomp(hadron[ihadron]);
     pythia6->SetMDCY(kc, 1, 1);
     G4int ifirst = pythia6->GetMDCY(kc, 2);
     G4int ilast = ifirst + pythia6->GetMDCY(kc, 3) - 1;
 
-    for (channel = ifirst; channel <= ilast; channel++) {
+    for (channel = ifirst; channel <= ilast; channel++)
+    {
       if ((pythia6->GetKFDP(channel, 1) == decayP1[ihadron][0]
            && pythia6->GetKFDP(channel, 2) == decayP1[ihadron][1]
            && pythia6->GetKFDP(channel, 3) == decayP1[ihadron][2]
@@ -252,7 +260,8 @@ void G4Pythia6Decayer::ForceHadronicD()
       {
         pythia6->SetMDME(channel, 1, 1);
       }
-      else {
+      else
+      {
         pythia6->SetMDME(channel, 1, 0);
       }  // selected channel ?
     }  // decay channels
@@ -275,7 +284,8 @@ void G4Pythia6Decayer::ForceOmega()
   G4int ifirst = pythia6->GetMDCY(kc, 2);
   G4int ilast = ifirst + pythia6->GetMDCY(kc, 3) - 1;
 
-  for (G4int channel = ifirst; channel <= ilast; channel++) {
+  for (G4int channel = ifirst; channel <= ilast; channel++)
+  {
     if (pythia6->GetKFDP(channel, 1) == iLambda0 && pythia6->GetKFDP(channel, 2) == iKMinus
         && pythia6->GetKFDP(channel, 3) == 0)
       pythia6->SetMDME(channel, 1, 1);
@@ -300,7 +310,8 @@ void G4Pythia6Decayer::ForceDecay(EDecayType decayType)
   G4int products[3];
   G4int mult[3];
 
-  switch (decayType) {
+  switch (decayType)
+  {
     case kHardMuons:
       products[0] = 13;
       products[1] = 443;
@@ -538,7 +549,8 @@ G4DecayProducts* G4Pythia6Decayer::ImportDecayProducts(const G4Track& track)
   Decay(pdgEncoding, p);
   G4int nofParticles = ImportParticles(fDecayProductsArray);
 
-  if (fVerboseLevel > 0) {
+  if (fVerboseLevel > 0)
+  {
     G4cout << "nofParticles: " << nofParticles << G4endl;
   }
 
@@ -547,7 +559,8 @@ G4DecayProducts* G4Pythia6Decayer::ImportDecayProducts(const G4Track& track)
   G4DecayProducts* decayProducts = new G4DecayProducts(*(track.GetDynamicParticle()));
 
   G4int counter = 0;
-  for (G4int i = 0; i < nofParticles; i++) {
+  for (G4int i = 0; i < nofParticles; i++)
+  {
     // get particle from ParticleVector
     Pythia6Particle* particle = (*fDecayProductsArray)[i];
 
@@ -559,15 +572,18 @@ G4DecayProducts* G4Pythia6Decayer::ImportDecayProducts(const G4Track& track)
       // pass to tracking final particles only;
       // skip neutrinos
 
-      if (fVerboseLevel > 0) {
+      if (fVerboseLevel > 0)
+      {
         G4cout << "  " << i << "th particle PDG: " << pdg << "   ";
       }
 
       // create G4DynamicParticle
       G4DynamicParticle* dynamicParticle = CreateDynamicParticle(particle);
 
-      if (dynamicParticle) {
-        if (fVerboseLevel > 0) {
+      if (dynamicParticle)
+      {
+        if (fVerboseLevel > 0)
+        {
           G4cout << "  G4 particle name: " << dynamicParticle->GetDefinition()->GetParticleName()
                  << G4endl;
         }
@@ -579,7 +595,8 @@ G4DecayProducts* G4Pythia6Decayer::ImportDecayProducts(const G4Track& track)
       }
     }
   }
-  if (fVerboseLevel > 0) {
+  if (fVerboseLevel > 0)
+  {
     G4cout << "nofParticles for tracking: " << counter << G4endl;
   }
 

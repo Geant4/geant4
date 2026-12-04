@@ -36,8 +36,8 @@
 // Author: Michael Dressel (Michael.Dressel@cern.ch)
 // ----------------------------------------------------------------------
 
-#ifndef B03PVolumeStore_hh
-#define B03PVolumeStore_hh B03PVolumeStore_hh
+#ifndef B03PVOLUMESTORE_HH
+#define B03PVOLUMESTORE_HH
 
 #include "G4GeometryCell.hh"
 #include "G4GeometryCellComp.hh"

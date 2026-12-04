@@ -26,13 +26,14 @@
 /// \file PrimaryGeneratorAction.hh
 /// \brief Definition of the PrimaryGeneratorAction class
 
-#ifndef PrimaryGeneratorAction_h
-#define PrimaryGeneratorAction_h
+#ifndef PRIMARYGENERATORACTION_H
+#define PRIMARYGENERATORACTION_H
 
 #include "G4ParticleGun.hh"
 #include "G4VStateDependent.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
+
 #include <memory>
 
 class G4Event;
@@ -40,18 +41,18 @@ class DetectorConstruction;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class PrimaryGeneratorAction final
-  : public G4VUserPrimaryGeneratorAction, public G4VStateDependent
+class PrimaryGeneratorAction final : public G4VUserPrimaryGeneratorAction, public G4VStateDependent
 {
-public:
-  PrimaryGeneratorAction();
-  ~PrimaryGeneratorAction() override;
-  G4bool Notify(G4ApplicationState requestedState) override;
-  void GeneratePrimaries(G4Event *) override;
-  G4ParticleGun *GetParticleGun() const { return fParticleGun.get(); }
-private:
-  std::unique_ptr<G4ParticleGun> fParticleGun;
-  const DetectorConstruction *fDetector = nullptr;
+  public:
+    PrimaryGeneratorAction();
+    ~PrimaryGeneratorAction() override;
+    G4bool Notify(G4ApplicationState requestedState) override;
+    void GeneratePrimaries(G4Event*) override;
+    G4ParticleGun* GetParticleGun() const { return fParticleGun.get(); }
+
+  private:
+    std::unique_ptr<G4ParticleGun> fParticleGun;
+    const DetectorConstruction* fDetector = nullptr;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

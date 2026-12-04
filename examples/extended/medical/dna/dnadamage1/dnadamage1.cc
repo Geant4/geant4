@@ -64,13 +64,15 @@ int main(int argc, char** argv)
 
   G4UImanager* pUImanager = G4UImanager::GetUIpointer();
 
-  if (argc > 1) {
+  if (argc > 1)
+  {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
     pUImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     // interactive mode
     std::unique_ptr<G4UIExecutive> pUi(new G4UIExecutive(argc, argv));
     pUImanager->ApplyCommand("/control/execute vis.mac");

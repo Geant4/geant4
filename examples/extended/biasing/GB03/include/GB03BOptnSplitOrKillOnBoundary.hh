@@ -26,8 +26,8 @@
 /// \file GB03BOptnSplitOrKillOnBoundary.hh
 /// \brief Definition of the GB03BOptnSplitOrKillOnBoundary class
 
-#ifndef GB03BOptnSplitOrKillOnBoundary_hh
-#define GB03BOptnSplitOrKillOnBoundary_hh 1
+#ifndef GB03BOPTNSPLITORKILLONBOUNDARY_HH
+#define GB03BOPTNSPLITORKILLONBOUNDARY_HH
 
 #include "G4ParticleChange.hh"
 #include "G4ParticleChangeForNothing.hh"

@@ -110,20 +110,26 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fmatCmd) {
+  if (command == fmatCmd)
+  {
     fDetector->SetTargetMaterial(newValue);
   }
-  else if (command == fmat1Cmd) {
+  else if (command == fmat1Cmd)
+  {
     fDetector->SetWorldMaterial(newValue);
   }
-  else if (command == frCmd) {
+  else if (command == frCmd)
+  {
     fDetector->SetTargetRadius(frCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == flCmd) {
+  else if (command == flCmd)
+  {
     fDetector->SetTargetLength(flCmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fRDCmd) {
-    if (fRDCmd->GetNewBoolValue(newValue)) {
+  else if (command == fRDCmd)
+  {
+    if (fRDCmd->GetNewBoolValue(newValue))
+    {
       fDetector->GetPhysicsList()->RegisterPhysics(new G4RadioactiveDecayPhysics(1));
     }
   }

@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -37,16 +37,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -115,7 +111,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -288,6 +283,32 @@ CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -301,6 +322,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 TeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -313,6 +347,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -345,6 +418,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -537,6 +636,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -816,7 +941,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -831,24 +956,24 @@ Max 2J for sampling of angular correlations         10
 =======================================================================
 
 G4ConvergenceTester Output Result of DOSE_TALLY
-       EFFICIENCY =         0.189
-             MEAN =   4.97166e-14
-              VAR =   1.78421e-26
-               SD =   1.33574e-13
-                R =     0.0849615
-            SHIFT =   1.79954e-13
-              VOV =    0.00790826
-              FOM =       13853.4
-THE LARGEST SCORE =   5.55155e-13 and it happened at 29th event
-    Affected Mean =   5.02215e-14 and its ratio to original is 1.01016
-     Affected VAR =   1.80795e-26 and its ratio to original is 1.0133
-       Affected R =     0.0846226 and its ratio to original is 0.996011
-   Affected SHIFT =   1.80225e-13 and its ratio to original is 1.0015
-     Affected FOM =       13853.4 and its ratio to original is 1
+       EFFICIENCY =         0.187
+             MEAN =   4.90087e-14
+              VAR =    1.7355e-26
+               SD =   1.31738e-13
+                R =     0.0850041
+            SHIFT =   1.77581e-13
+              VOV =    0.00792549
+              FOM =       13839.5
+THE LARGEST SCORE =   5.55155e-13 and it happened at 293th event
+    Affected Mean =   4.95143e-14 and its ratio to original is 1.01032
+     Affected VAR =   1.75936e-26 and its ratio to original is 1.01375
+       Affected R =       0.08467 and its ratio to original is 0.99607
+   Affected SHIFT =   1.77922e-13 and its ratio to original is 1.00192
+     Affected FOM =       13839.5 and its ratio to original is 1
 MEAN distribution is not RANDOM
 r follows 1/std::sqrt(N)
 r is monotonically decrease 
-r is less than 0.1. r = 0.0849615
+r is less than 0.1. r = 0.0850041
 VOV follows 1/std::sqrt(N)
 VOV is monotonically decrease 
 FOM distribution is not RANDOM
@@ -858,48 +983,48 @@ This result passes 5 / 8 Convergence Test.
 
 G4ConvergenceTester Output History of DOSE_TALLY
 i/16 till_ith      mean          var           sd            r          vov          fom        shift            e        r2eff        r2int
-   1    62  6.12252e-14  2.64695e-26  1.62695e-13      0.33479    0.0937944      892.186  1.89743e-13      0.15873     0.084127    0.0261782
-   2   124  6.90304e-14  2.51217e-26  1.58498e-13     0.205366     0.042278      2371.06  1.72178e-13        0.256      0.02325    0.0185879
-   3   187  5.67257e-14  2.08394e-26  1.44359e-13     0.185603    0.0368733       2902.9  1.80684e-13     0.228723    0.0179367    0.0163285
-   4   249  5.33731e-14  1.96835e-26  1.40298e-13     0.166249    0.0301305      3618.11  1.84016e-13        0.216    0.0145185    0.0130097
-   5   312   5.3902e-14  1.99659e-26  1.41301e-13     0.148172    0.0236342      4554.76  1.83928e-13     0.207668    0.0121897   0.00969518
-   6   374  5.03476e-14  1.84977e-26  1.36006e-13     0.139497    0.0216353      5138.92   1.8533e-13     0.197333    0.0108468   0.00856062
-   7   437  5.06498e-14   1.8442e-26  1.35801e-13     0.128112    0.0180728      6092.85  1.82711e-13     0.194064    0.0094816    0.0068936
-   8   499  4.87261e-14  1.75727e-26  1.32562e-13     0.121667    0.0165447      6755.44  1.82344e-13        0.192   0.00841667   0.00635662
-   9   562  4.93553e-14  1.76609e-26  1.32894e-13      0.11348    0.0143699       7765.4  1.80663e-13     0.195382   0.00731471   0.00554005
-  10   624  4.69471e-14  1.67261e-26   1.2933e-13     0.110192     0.013766      8235.71  1.81332e-13       0.1904   0.00680336   0.00531945
-  11   687  4.85544e-14  1.71908e-26  1.31114e-13      0.10295    0.0118826       9435.2  1.79125e-13     0.193314   0.00606531    0.0045179
-  12   749  5.09876e-14  1.78406e-26  1.33569e-13    0.0956553    0.0101721        10929  1.75907e-13     0.198667   0.00537808   0.00375966
-  13   812  5.03939e-14  1.76535e-26  1.32867e-13    0.0924682   0.00951161      11695.4  1.76251e-13     0.196802   0.00501999   0.00351986
-  14   874   5.1055e-14  1.81127e-26  1.34584e-13    0.0891148   0.00868098      12592.2  1.77328e-13     0.195429    0.0047051   0.00322728
-  15   937  5.14136e-14  1.83904e-26  1.35611e-13    0.0861224    0.0080668      13482.4   1.7858e-13     0.195096   0.00439838   0.00301077
-  16   999  4.97166e-14  1.78421e-26  1.33574e-13    0.0849615   0.00790826      13853.4  1.79954e-13        0.189   0.00429101   0.00292023
+   1    62  6.92399e-14  2.40214e-26  1.54988e-13     0.282015    0.0726246      1257.35  1.54612e-13     0.238095    0.0507937    0.0274764
+   2   124  6.06732e-14  2.16083e-26  1.46998e-13       0.2167    0.0451126      2129.52  1.65854e-13        0.224    0.0277143    0.0188689
+   3   187  5.29601e-14  1.82787e-26  1.35199e-13     0.186185    0.0376089      2884.78  1.70239e-13     0.218085    0.0190711    0.0154093
+   4   249  5.05414e-14   1.7744e-26  1.33207e-13     0.166689    0.0306778      3599.02  1.75765e-13        0.208    0.0152308    0.0124435
+   5   312  5.16403e-14  1.84217e-26  1.35726e-13     0.148561    0.0240402      4530.99  1.77717e-13     0.201278    0.0126781   0.00932161
+   6   374  4.84598e-14  1.71967e-26  1.31136e-13     0.139741     0.021908      5120.94  1.79413e-13        0.192    0.0112222   0.00825337
+   7   437  4.90335e-14    1.733e-26  1.31644e-13     0.128283     0.018219      6076.61  1.77545e-13     0.189498   0.00976509   0.00665388
+   8   499  4.73102e-14  1.65937e-26  1.28817e-13     0.121768    0.0166207      6744.29  1.77388e-13        0.188    0.0086383    0.0061594
+   9   562  4.80979e-14  1.67934e-26  1.29589e-13      0.11355     0.014415      7755.72  1.76277e-13     0.191829   0.00748306   0.00538774
+  10   624  4.58049e-14  1.59403e-26  1.26255e-13     0.110255     0.013783      8226.34  1.76997e-13       0.1856   0.00702069   0.00511593
+  11   687  4.75255e-14  1.64797e-26  1.28373e-13      0.10298    0.0118901      9429.57  1.75334e-13     0.190407    0.0061801   0.00440942
+  12   749   4.9425e-14  1.69672e-26  1.30258e-13    0.0962338    0.0103659        10798   1.7303e-13     0.194667   0.00551598   0.00373261
+  13   812  4.95232e-14  1.70553e-26  1.30596e-13    0.0924859   0.00951094      11690.9  1.73154e-13     0.194342    0.0050991   0.00344403
+  14   874  5.02459e-14   1.7558e-26  1.32507e-13    0.0891524   0.00869246      12581.5  1.74622e-13     0.193143    0.0047743   0.00316477
+  15   937  5.06589e-14  1.78736e-26  1.33692e-13    0.0861685   0.00808603        13468  1.76166e-13     0.192964   0.00445876   0.00295834
+  16   999  4.90087e-14   1.7355e-26  1.31738e-13    0.0850041   0.00792549      13839.5  1.77581e-13        0.187   0.00434759   0.00287088
 
 --------------------End of Global Run-----------------------
  The run consists of 1000 gamma of 6 MeV
- Cumulated dose per run, in scoring volume : 49.7166 picoGy  rms = 4.22188 picoGy 
+ Cumulated dose per run, in scoring volume : 49.0087 picoGy  rms = 4.16385 picoGy 
 ------------------------------------------------------------
 
 
 G4ConvergenceTester Output Result of DOSE_TALLY
-       EFFICIENCY =         0.619
-             MEAN =   4.92593e-12
-              VAR =   2.13408e-23
-               SD =   4.61961e-12
-                R =     0.0296563
-            SHIFT =   1.20615e-13
-              VOV =    0.00017073
-              FOM =       9475.14
-THE LARGEST SCORE =   1.07776e-11 and it happened at 115th event
-    Affected Mean =   4.93178e-12 and its ratio to original is 1.00119
-     Affected VAR =   2.13536e-23 and its ratio to original is 1.0006
-       Affected R =     0.0296152 and its ratio to original is 0.998617
-   Affected SHIFT =   1.16349e-13 and its ratio to original is 0.964631
-     Affected FOM =       9475.14 and its ratio to original is 1
+       EFFICIENCY =         0.625
+             MEAN =   4.96227e-12
+              VAR =   2.16627e-23
+               SD =   4.65432e-12
+                R =     0.0296603
+            SHIFT =   7.15286e-14
+              VOV =   0.000147508
+              FOM =       8119.35
+THE LARGEST SCORE =   1.07581e-11 and it happened at 701th event
+    Affected Mean =   4.96806e-12 and its ratio to original is 1.00117
+     Affected VAR =   2.16746e-23 and its ratio to original is 1.00055
+       Affected R =     0.0296191 and its ratio to original is 0.99861
+   Affected SHIFT =   6.72283e-14 and its ratio to original is 0.93988
+     Affected FOM =       8119.35 and its ratio to original is 1
 MEAN distribution is not RANDOM
 r follows 1/std::sqrt(N)
 r is monotonically decrease 
-r is less than 0.1. r = 0.0296563
+r is less than 0.1. r = 0.0296603
 VOV follows 1/std::sqrt(N)
 VOV is monotonically decrease 
 FOM distribution is not RANDOM
@@ -909,26 +1034,26 @@ This result passes 5 / 8 Convergence Test.
 
 G4ConvergenceTester Output History of DOSE_TALLY
 i/16 till_ith      mean          var           sd            r          vov          fom        shift            e        r2eff        r2int
-   1    62  4.85004e-12  2.27794e-23  4.77277e-12     0.123981   0.00237931      542.137    2.587e-13     0.587302     0.011154   0.00397328
-   2   124  4.80761e-12  2.17964e-23  4.66867e-12    0.0868577   0.00135651      1104.59  2.37866e-13        0.584   0.00569863   0.00178528
-   3   187   4.7855e-12  2.21425e-23  4.70558e-12    0.0717145  0.000848903      1620.33  2.81585e-13     0.585106   0.00377176   0.00134386
-   4   249  4.88956e-12  2.16677e-23  4.65486e-12    0.0602097  0.000653276      2298.71   1.4533e-13        0.608   0.00257895   0.00103177
-   5   312  4.99331e-12   2.1788e-23  4.66777e-12    0.0528383  0.000481666      2984.84  4.32186e-14     0.613419   0.00201345  0.000769517
-   6   374  4.83717e-12  2.15897e-23  4.64647e-12     0.049604  0.000423661      3386.77  1.93789e-13     0.605333   0.00173862  0.000715371
-   7   437  4.93851e-12  2.17804e-23  4.66695e-12    0.0451544  0.000336063      4087.13  1.07398e-13     0.609589   0.00146221  0.000572054
-   8   499  4.86893e-12  2.17352e-23   4.6621e-12    0.0428216  0.000300981      4544.57  1.76057e-13        0.602   0.00132226  0.000507766
-   9   562  4.87486e-12  2.14125e-23  4.62737e-12    0.0400053  0.000292439      5206.95  1.74444e-13     0.612789   0.00112235  0.000475231
-  10   624   4.9091e-12  2.14783e-23  4.63447e-12    0.0377623  0.000260958      5843.89  1.53093e-13       0.6144   0.00100417  0.000419542
-  11   687  4.88503e-12  2.13885e-23  4.62477e-12    0.0360935  0.000245999      6396.77  1.70165e-13     0.610465  0.000927464  0.000373383
-  12   749  4.90094e-12  2.13802e-23  4.62388e-12    0.0344506  0.000227148      7021.44  1.51971e-13        0.612  0.000845316  0.000339942
-  13   812  4.92951e-12  2.12983e-23  4.61501e-12     0.032834  0.000213183      7729.85  1.22274e-13     0.619926  0.000754115   0.00032263
-  14   874  4.94302e-12  2.12493e-23   4.6097e-12    0.0315265   0.00019964       8384.3  1.04682e-13     0.621714  0.000695378  0.000297407
-  15   937  4.93316e-12  2.13195e-23  4.61731e-12    0.0305606  0.000184151      8922.67  1.21028e-13     0.620469  0.000652115   0.00028084
-  16   999  4.92593e-12  2.13408e-23  4.61961e-12    0.0296563   0.00017073      9475.14  1.20615e-13        0.619  0.000615509  0.000263106
+   1    62  5.60355e-12  2.34075e-23  4.83813e-12     0.108779   0.00216728      603.646 -5.06536e-13     0.619048   0.00976801   0.00187702
+   2   124  5.33901e-12  2.27132e-23  4.76584e-12    0.0798405   0.00106711      1120.53 -2.07798e-13        0.624   0.00482051     0.001503
+   3   187  5.05477e-12  2.25236e-23   4.7459e-12     0.068476  0.000653381      1523.33  3.65012e-14      0.62234   0.00322786   0.00143617
+   4   249  5.10252e-12  2.17663e-23  4.66543e-12    0.0578279  0.000596122      2135.98 -1.39386e-14        0.648   0.00217284   0.00115785
+   5   312  4.74766e-12  2.17725e-23   4.6661e-12    0.0555523  0.000530081      2314.56  3.03669e-13     0.613419   0.00201345   0.00106276
+   6   374  4.75362e-12  2.16939e-23  4.65768e-12    0.0505976  0.000432728      2790.06  2.72614e-13        0.608    0.0017193  0.000833988
+   7   437  4.93823e-12  2.17097e-23  4.65936e-12    0.0450836  0.000356757      3514.27  1.24254e-13     0.627854   0.00135326  0.000674633
+   8   499  4.96328e-12  2.14413e-23  4.63047e-12    0.0417226  0.000327439      4103.25  7.70545e-14        0.632   0.00116456  0.000572741
+   9   562    4.871e-12  2.15144e-23  4.63837e-12    0.0401321  0.000285715      4434.94  1.63867e-13     0.623446    0.0010728  0.000534924
+  10   624  4.82257e-12  2.13846e-23  4.62435e-12    0.0383559  0.000268291       4855.2  2.07183e-13       0.6256  0.000957545  0.000511279
+  11   687  4.87614e-12  2.14066e-23  4.62673e-12    0.0361746  0.000237385       5458.4   1.5956e-13     0.630814  0.000850659  0.000456038
+  12   749  4.89728e-12  2.14768e-23   4.6343e-12     0.034554  0.000215546      5982.39  1.44459e-13     0.629333  0.000785311  0.000407078
+  13   812  4.89797e-12  2.15849e-23  4.64596e-12     0.033267   0.00019174      6454.24  1.41444e-13     0.624846  0.000738492   0.00036684
+  14   874  4.89697e-12  2.16256e-23  4.65034e-12    0.0321035  0.000176042      6930.52  1.38907e-13     0.621714  0.000695378  0.000334082
+  15   937  4.95951e-12  2.16369e-23  4.65155e-12    0.0306237  0.000160319      7616.53  8.04157e-14     0.626866  0.000634582  0.000302227
+  16   999  4.96227e-12  2.16627e-23  4.65432e-12    0.0296603  0.000147508      8119.35  7.15286e-14        0.625       0.0006  0.000278853
 
 --------------------End of Global Run-----------------------
  The run consists of 1000 proton of 210 MeV
- Cumulated dose per run, in scoring volume : 4.92593 nanoGy  rms = 146.012 picoGy 
+ Cumulated dose per run, in scoring volume : 4.96227 nanoGy  rms = 147.109 picoGy 
 ------------------------------------------------------------
 
 Graphics systems deleted.

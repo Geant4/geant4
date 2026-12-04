@@ -108,7 +108,8 @@ FinalStateHistoManager::FinalStateHistoManager()
 void FinalStateHistoManager::Book()
 {
   // Open file.
-  if (!fAnalysisManager->OpenFile(fRootOutputFileName)) {
+  if (!fAnalysisManager->OpenFile(fRootOutputFileName))
+  {
     G4ExceptionDescription msg;
     msg << "Booking histograms: cannot open file " << fRootOutputFileName << G4endl;
     G4Exception("FinalStateHistoManager::Book", "Cannot open file", FatalException, msg);
@@ -163,11 +164,13 @@ void FinalStateHistoManager::ScoreSecondary(const G4DynamicParticle* const secon
 
   G4H1Wrapper* particleHistoWrapper = nullptr;
   // If the particle has already been encountered, use the corresponding histos.
-  if (found != fParticleData.end()) {
+  if (found != fParticleData.end())
+  {
     particleHistoWrapper = found->second.get();
   }
   // Otherwise, create histos for that particle.
-  else {
+  else
+  {
     const G4String& particleName = particle->GetParticleName();
     const G4int particlePDG = secondary->GetPDGcode();
 
@@ -186,7 +189,8 @@ void FinalStateHistoManager::ScoreSecondary(const G4DynamicParticle* const secon
   particleHistoWrapper->Fill(kineticEnergy, 1.);
 
   // NUCLEI DISTRIBUTIONS IN Z AND A
-  if (particle->GetParticleType() == "nucleus") {
+  if (particle->GetParticleType() == "nucleus")
+  {
     // Fill the G4H1Wrapper.
     const G4double Z = particle->GetPDGCharge() / eplus;
     fNucleiData[fNucleiZScoreIndex]->Fill(Z, 1.);
@@ -204,10 +208,12 @@ void FinalStateHistoManager::ScoreSecondary(const G4DynamicParticle* const secon
 // ***************************************************************************
 void FinalStateHistoManager::EndOfEvent()
 {
-  for (const auto& particleIt : fParticleData) {
+  for (const auto& particleIt : fParticleData)
+  {
     particleIt.second->EndOfEvent();
   }
-  for (const auto& nucleiScoreIt : fNucleiData) {
+  for (const auto& nucleiScoreIt : fNucleiData)
+  {
     nucleiScoreIt.second->EndOfEvent();
   }
 }
@@ -222,7 +228,8 @@ void FinalStateHistoManager::EndOfRun() const
   // Order the histos by particles names.
   std::map<G4String, const G4H1Wrapper*> particlesHistos;
 
-  for (const auto& particleIt : fParticleData) {
+  for (const auto& particleIt : fParticleData)
+  {
     const G4int particlePdg = particleIt.first;
     const G4String particleName =
       G4ParticleTable::GetParticleTable()->FindParticle(particlePdg)->GetParticleName();
@@ -235,7 +242,8 @@ void FinalStateHistoManager::EndOfRun() const
   // Values are averaged over the number of events.
   G4cout << "========================================================" << G4endl;
   G4cout << "Number of events                     " << fNumEvents << G4endl << G4endl;
-  for (const auto& particleIt : particlesHistos) {
+  for (const auto& particleIt : particlesHistos)
+  {
     // Note that the info is directly obtained from the histogram:
     // it is the integral over the full energy range.
     const G4int count = particleIt.second->GetG4H1()->sum_all_bin_heights();
@@ -264,7 +272,8 @@ void FinalStateHistoManager::EndOfRun() const
 // ***************************************************************************
 void FinalStateHistoManager::DumpAllG4H1IntoRootFile() const
 {
-  if (!fAnalysisManager->Write()) {
+  if (!fAnalysisManager->Write())
+  {
     G4ExceptionDescription message;
     message << "Could not write ROOT file.";
     G4Exception("FinalStateHistoManager::EndOfRun()", "I/O Error", FatalException, message);
@@ -283,7 +292,8 @@ void FinalStateHistoManager::DumpAllG4H1IntoFlairFile(
   G4int indexInOutputFile = 1;
 
   // SECONDARIES ENERGY SPECTRA
-  for (const auto& particleIt : particlesHistos) {
+  for (const auto& particleIt : particlesHistos)
+  {
     const G4String& histoName = particleIt.first;
     const auto& histo = particleIt.second->GetG4H1();
 
@@ -295,7 +305,8 @@ void FinalStateHistoManager::DumpAllG4H1IntoFlairFile(
   }
 
   // RESIDUAL NUCLEI DISTRIBUTIONS
-  for (const auto& plotIt : fNucleiData) {
+  for (const auto& plotIt : fNucleiData)
+  {
     const auto& histo = plotIt.second->GetG4H1();
     const G4String& histoName = (plotIt.first == fNucleiZScoreIndex ? "nucleiZ" : "nucleiA");
     const auto& abscissaKind =

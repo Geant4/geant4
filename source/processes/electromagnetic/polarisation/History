@@ -10,7 +10,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Fixed compilation warnings for implicit type conversions on macOS/XCode 14.1.
 
 ## 2022-07-19 Vladimir Ivanchenko (empolar-V11-00-02)
-- Fixed Coverity warning in G4PolarizationManager 
+- Fixed Coverity warning in G4PolarizationManager
 
 ## 2022-01-18 Jonas Hahnfeld (empolar-V11-00-01)
 - Prefer pointer to `const G4Material` if possible
@@ -302,5 +302,3 @@ G4eplusPolarizedAnnihilation - enabled AtRest
 
 21 Sept 06: V.Ivantchenko (empolar-V08-01-00)
 - First commit.
-
-

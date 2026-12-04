@@ -28,21 +28,22 @@
 /// \brief Implementation of the GammaKnifeActionInitialization class
 
 #include "GammaKnifeActionInitialization.hh"
+
 #include "GammaKnifePrimaryGeneratorAction.hh"
 #include "GammaKnifeRunAction.hh"
+
 #include "G4GeneralParticleSource.hh"
 #include "G4ParticleTable.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-GammaKnifeActionInitialization::GammaKnifeActionInitialization()
- : G4VUserActionInitialization()
+GammaKnifeActionInitialization::GammaKnifeActionInitialization() : G4VUserActionInitialization()
 {
-  //Defatults are set once by master
-    masterGPS = new G4GeneralParticleSource();
-    G4ParticleTable* particleTable = G4ParticleTable::GetParticleTable();
-    G4ParticleDefinition* particle = particleTable->FindParticle("gamma");
-    masterGPS->SetParticleDefinition(particle);
+  // Defatults are set once by master
+  masterGPS = new G4GeneralParticleSource();
+  G4ParticleTable* particleTable = G4ParticleTable::GetParticleTable();
+  G4ParticleDefinition* particle = particleTable->FindParticle("gamma");
+  masterGPS->SetParticleDefinition(particle);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -65,7 +66,6 @@ void GammaKnifeActionInitialization::Build() const
 {
   SetUserAction(new GammaKnifePrimaryGeneratorAction);
   SetUserAction(new GammaKnifeRunAction(false));
-
-}  
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

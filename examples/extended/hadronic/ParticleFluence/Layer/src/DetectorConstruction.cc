@@ -214,7 +214,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructLayer()
 void DetectorConstruction::SetMaterial(const G4String name)
 {
   fMaterial = G4NistManager::Instance()->FindOrBuildMaterial(name);
-  if (!fMaterial) {
+  if (!fMaterial)
+  {
     G4cout << G4endl << G4endl << "WARNING: the name of the material has not been recognized!"
            << G4endl << "     ===> the default  * G4_Fe *  will be used." << G4endl << G4endl;
     fMaterial = G4NistManager::Instance()->FindOrBuildMaterial("G4_Fe");
@@ -229,8 +230,9 @@ void DetectorConstruction::UpdateGeometry()
   G4RunManager::GetRunManager()->ReinitializeGeometry();
   PrintParameters();
   // Update also the position of the gun
-  const PrimaryGeneratorAction* pPrimaryAction = dynamic_cast<const PrimaryGeneratorAction*>(
+  const PrimaryGeneratorAction* pPrimaryActionConst = dynamic_cast<const PrimaryGeneratorAction*>(
     G4RunManager::GetRunManager()->GetUserPrimaryGeneratorAction());
+  PrimaryGeneratorAction* pPrimaryAction = const_cast<PrimaryGeneratorAction*>(pPrimaryActionConst);
   if (pPrimaryAction) pPrimaryAction->SetGunPosition();
 }
 

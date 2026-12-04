@@ -33,7 +33,7 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // ParticleSourceMessenger header
@@ -44,8 +44,8 @@
 // some minor modifications.
 //////////////////////////////////////////////////////////////////////////////
 
-#ifndef DMXParticleSourceMessenger_h
-#define DMXParticleSourceMessenger_h 1
+#ifndef DMXPARTICLESOURCEMESSENGER_H
+#define DMXPARTICLESOURCEMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -65,47 +65,43 @@ class G4UIcmdWithADouble;
 class G4UIcmdWithABool;
 class G4UIcmdWithoutParameter;
 
+class DMXParticleSourceMessenger : public G4UImessenger
+{
+  public:
+    DMXParticleSourceMessenger(DMXParticleSource* fPtclGun);
+    ~DMXParticleSourceMessenger();
 
-class DMXParticleSourceMessenger: public G4UImessenger {
-  
-   public:
-     DMXParticleSourceMessenger(DMXParticleSource *fPtclGun);
-     ~DMXParticleSourceMessenger();
-  
-     void SetNewValue(G4UIcommand *command, G4String newValues);
- 
-  
-   private:
-     DMXParticleSource *fParticleGun;
-     G4ParticleTable *particleTable;
-    
-   private:
-     G4UIdirectory              *gunDirectory;
+    void SetNewValue(G4UIcommand* command, G4String newValues);
 
-     G4UIcmdWithAString         *typeCmd;
-     G4UIcmdWithAString         *shapeCmd;
-     G4UIcmdWith3VectorAndUnit  *centreCmd;
-     G4UIcmdWithADoubleAndUnit  *halfzCmd;
-     G4UIcmdWithADoubleAndUnit  *radiusCmd;
-     G4UIcmdWithAString         *confineCmd;         
-     G4UIcmdWithAString         *angtypeCmd;
-     G4UIcmdWithAString         *energytypeCmd;
-     G4UIcmdWithAnInteger       *verbosityCmd;
-     G4UIcommand                *ionCmd;
-     G4UIcmdWithAString         *particleCmd;
-     G4UIcmdWith3VectorAndUnit  *positionCmd;
-     G4UIcmdWith3Vector         *directionCmd;
-     G4UIcmdWithADoubleAndUnit  *energyCmd;
-     G4UIcmdWithoutParameter    *listCmd;
+  private:
+    DMXParticleSource* fParticleGun;
+    G4ParticleTable* particleTable;
 
+  private:
+    G4UIdirectory* gunDirectory;
 
-   private:
-     G4bool   fShootIon; 
-     G4int    fAtomicNumber;
-     G4int    fAtomicMass;
-     G4int    fIonCharge;
-     G4double fIonExciteEnergy;
-  
+    G4UIcmdWithAString* typeCmd;
+    G4UIcmdWithAString* shapeCmd;
+    G4UIcmdWith3VectorAndUnit* centreCmd;
+    G4UIcmdWithADoubleAndUnit* halfzCmd;
+    G4UIcmdWithADoubleAndUnit* radiusCmd;
+    G4UIcmdWithAString* confineCmd;
+    G4UIcmdWithAString* angtypeCmd;
+    G4UIcmdWithAString* energytypeCmd;
+    G4UIcmdWithAnInteger* verbosityCmd;
+    G4UIcommand* ionCmd;
+    G4UIcmdWithAString* particleCmd;
+    G4UIcmdWith3VectorAndUnit* positionCmd;
+    G4UIcmdWith3Vector* directionCmd;
+    G4UIcmdWithADoubleAndUnit* energyCmd;
+    G4UIcmdWithoutParameter* listCmd;
+
+  private:
+    G4bool fShootIon;
+    G4int fAtomicNumber;
+    G4int fAtomicMass;
+    G4int fIonCharge;
+    G4double fIonExciteEnergy;
 };
 
 #endif

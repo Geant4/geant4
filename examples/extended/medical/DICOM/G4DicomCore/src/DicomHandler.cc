@@ -70,7 +70,8 @@ DicomHandler* DicomHandler::fInstance = 0;
 
 DicomHandler* DicomHandler::Instance()
 {
-  if (fInstance == 0) {
+  if (fInstance == 0)
+  {
     static DicomHandler dicomhandler;
     fInstance = &dicomhandler;
   }
@@ -86,17 +87,20 @@ G4String DicomHandler::GetDicomDataPath()
   // check environment
   const char* path = std::getenv("DICOM_PATH");
 
-  if (path) {
+  if (path)
+  {
     // if is set in environment
     return G4String(path);
   }
-  else {
+  else
+  {
     // if DICOM_USE_HEAD, look for data installation
 #ifdef DICOM_USE_HEAD
     G4cerr << "Warning! DICOM was compiled with DICOM_USE_HEAD option but "
            << "the DICOM_PATH was not set!" << G4endl;
     G4String datadir = G4GetEnv<G4String>("G4ENSDFSTATEDATA", "");
-    if (datadir.length() > 0) {
+    if (datadir.length() > 0)
+    {
       auto _last = datadir.rfind("/");
       if (_last != std::string::npos) datadir.erase(_last);
       driverPath = datadir + "/DICOM1.1/DICOM_HEAD_TEST";
@@ -208,7 +212,8 @@ G4int DicomHandler::ReadFile(FILE* dicom, char* filename2)
                                               // Reads the "DICOM" letters
   rflag = std::fread(buffer, 1, 4, dicom);
   // if there is no preamble, the FILE pointer is rewinded.
-  if (std::strncmp("DICM", buffer, 4) != 0) {
+  if (std::strncmp("DICM", buffer, 4) != 0)
+  {
     std::fseek(dicom, 0, SEEK_SET);
     fImplicitEndian = true;
   }
@@ -223,7 +228,8 @@ G4int DicomHandler::ReadFile(FILE* dicom, char* filename2)
   char* data = new char[DATABUFFSIZE];
 
   // Read information up to the pixel data
-  while (true) {
+  while (true)
+  {
     // Reading groups and elements :
     readGroupId = 0;
     readElementId = 0;
@@ -238,7 +244,8 @@ G4int DicomHandler::ReadFile(FILE* dicom, char* filename2)
     G4int tagDictionary = readGroupId * 0x10000 + readElementId;
 
     // beginning of the pixels
-    if (tagDictionary == 0x7FE00010) {
+    if (tagDictionary == 0x7FE00010)
+    {
       // Following 2 fread's are modifications to original DICOM example
       // (Jonathan Madsen)
       if (!fImplicitEndian) rflag = std::fread(buffer, 2, 1, dicom);  // Reserved 2 bytes
@@ -270,26 +277,33 @@ G4int DicomHandler::ReadFile(FILE* dicom, char* filename2)
       rflag = std::fread(buffer, 4, 1, dicom);
       GetValue(buffer, elementLength4);
 
-      if (elementLength2 == 0x5153) {
-        if (elementLength4 == 0xFFFFFFFF) {
+      if (elementLength2 == 0x5153)
+      {
+        if (elementLength4 == 0xFFFFFFFF)
+        {
           read_undefined_nested(dicom);
           elementLength4 = 0;
         }
-        else {
-          if (read_defined_nested(dicom, elementLength4) == 0) {
+        else
+        {
+          if (read_defined_nested(dicom, elementLength4) == 0)
+          {
             G4Exception("DicomHandler::ReadFile", "DICOM001", FatalException,
                         "Function read_defined_nested() failed!");
           }
         }
       }
-      else {
+      else
+      {
         // Reading the information with data
         rflag = std::fread(data, elementLength4, 1, dicom);
       }
     }
-    else {
+    else
+    {
       //  explicit with VR different than previous ones
-      if (!fImplicitEndian || readGroupId == 2) {
+      if (!fImplicitEndian || readGroupId == 2)
+      {
         // G4cout << "Reading  DICOM files with Explicit VR"<< G4endl;
         //  element length (2 bytes)
         rflag = std::fread(buffer, 2, 1, dicom);
@@ -298,12 +312,14 @@ G4int DicomHandler::ReadFile(FILE* dicom, char* filename2)
 
         rflag = std::fread(data, elementLength4, 1, dicom);
       }
-      else {  // Implicit VR
+      else
+      {  // Implicit VR
 
         // G4cout << "Reading  DICOM files with Implicit VR"<< G4endl;
 
         // element length (4 bytes)
-        if (std::fseek(dicom, -2, SEEK_CUR) != 0) {
+        if (std::fseek(dicom, -2, SEEK_CUR) != 0)
+        {
           G4Exception("DicomHandler::ReadFile", "DICOM001", FatalException, "fseek failed");
         }
 
@@ -312,11 +328,13 @@ G4int DicomHandler::ReadFile(FILE* dicom, char* filename2)
 
         // G4cout <<  std::hex<< elementLength4 << G4endl;
 
-        if (elementLength4 == 0xFFFFFFFF) {
+        if (elementLength4 == 0xFFFFFFFF)
+        {
           read_undefined_nested(dicom);
           elementLength4 = 0;
         }
-        else {
+        else
+        {
           rflag = std::fread(data, elementLength4, 1, dicom);
         }
       }
@@ -333,7 +351,8 @@ G4int DicomHandler::ReadFile(FILE* dicom, char* filename2)
 
   // Perform functions originally written straight to file
   DicomPhantomZSliceHeader* zslice = new DicomPhantomZSliceHeader(fnameG4DCM);
-  for (auto ite = fMaterialIndices.cbegin(); ite != fMaterialIndices.cend(); ++ite) {
+  for (auto ite = fMaterialIndices.cbegin(); ite != fMaterialIndices.cend(); ++ite)
+  {
     zslice->AddMaterial(ite->second);
   }
 
@@ -377,124 +396,157 @@ G4int DicomHandler::ReadFile(FILE* dicom, char* filename2)
 
 void DicomHandler::GetInformation(G4int& tagDictionary, char* data)
 {
-  if (tagDictionary == 0x00280010) {  // Number of Rows
+  if (tagDictionary == 0x00280010)
+  {  // Number of Rows
     GetValue(data, fRows);
     std::printf("[0x00280010] Rows -> %i\n", fRows);
   }
-  else if (tagDictionary == 0x00280011) {  // Number of fColumns
+  else if (tagDictionary == 0x00280011)
+  {  // Number of fColumns
     GetValue(data, fColumns);
     std::printf("[0x00280011] Columns -> %i\n", fColumns);
   }
-  else if (tagDictionary == 0x00280102) {  // High bits  ( not used )
+  else if (tagDictionary == 0x00280102)
+  {  // High bits  ( not used )
     short highBits;
     GetValue(data, highBits);
     std::printf("[0x00280102] High bits -> %i\n", highBits);
   }
-  else if (tagDictionary == 0x00280100) {  // Bits allocated
+  else if (tagDictionary == 0x00280100)
+  {  // Bits allocated
     GetValue(data, fBitAllocated);
     std::printf("[0x00280100] Bits allocated -> %i\n", fBitAllocated);
   }
-  else if (tagDictionary == 0x00280101) {  //  Bits stored ( not used )
+  else if (tagDictionary == 0x00280101)
+  {  //  Bits stored ( not used )
     short bitStored;
     GetValue(data, bitStored);
     std::printf("[0x00280101] Bits stored -> %i\n", bitStored);
   }
-  else if (tagDictionary == 0x00280106) {  //  Min. pixel value
+  else if (tagDictionary == 0x00280106)
+  {  //  Min. pixel value
     GetValue(data, fMinPixelValue);
     std::printf("[0x00280106] Min. pixel value -> %i\n", fMinPixelValue);
   }
-  else if (tagDictionary == 0x00280107) {  //  Max. pixel value
+  else if (tagDictionary == 0x00280107)
+  {  //  Max. pixel value
     GetValue(data, fMaxPixelValue);
     std::printf("[0x00280107] Max. pixel value -> %i\n", fMaxPixelValue);
   }
-  else if (tagDictionary == 0x00281053) {  //  Rescale slope
+  else if (tagDictionary == 0x00281053)
+  {  //  Rescale slope
     fRescaleSlope = atoi(data);
     std::printf("[0x00281053] Rescale Slope -> %d\n", fRescaleSlope);
   }
-  else if (tagDictionary == 0x00281052) {  // Rescalse intercept
+  else if (tagDictionary == 0x00281052)
+  {  // Rescalse intercept
     fRescaleIntercept = atoi(data);
     std::printf("[0x00281052] Rescale Intercept -> %d\n", fRescaleIntercept);
   }
-  else if (tagDictionary == 0x00280103) {
+  else if (tagDictionary == 0x00280103)
+  {
     //  Pixel representation ( functions not design to read signed bits )
     fPixelRepresentation = atoi(data);  // 0: unsigned  1: signed
     std::printf("[0x00280103] Pixel Representation -> %i\n", fPixelRepresentation);
-    if (fPixelRepresentation == 1) {
+    if (fPixelRepresentation == 1)
+    {
       std::printf("### PIXEL REPRESENTATION = 1, BITS ARE SIGNED, ");
       std::printf("DICOM READING SCAN FOR UNSIGNED VALUE, POSSIBLE ");
       std::printf("ERROR !!!!!! -> \n");
     }
   }
-  else if (tagDictionary == 0x00080006) {  //  Modality
+  else if (tagDictionary == 0x00080006)
+  {  //  Modality
     std::printf("[0x00080006] Modality -> %s\n", data);
   }
-  else if (tagDictionary == 0x00080070) {  //  Manufacturer
+  else if (tagDictionary == 0x00080070)
+  {  //  Manufacturer
     std::printf("[0x00080070] Manufacturer -> %s\n", data);
   }
-  else if (tagDictionary == 0x00080080) {  //  Institution Name
+  else if (tagDictionary == 0x00080080)
+  {  //  Institution Name
     std::printf("[0x00080080] Institution Name -> %s\n", data);
   }
-  else if (tagDictionary == 0x00080081) {  //  Institution Address
+  else if (tagDictionary == 0x00080081)
+  {  //  Institution Address
     std::printf("[0x00080081] Institution Address -> %s\n", data);
   }
-  else if (tagDictionary == 0x00081040) {  //  Institution Department Name
+  else if (tagDictionary == 0x00081040)
+  {  //  Institution Department Name
     std::printf("[0x00081040] Institution Department Name -> %s\n", data);
   }
-  else if (tagDictionary == 0x00081090) {  //  Manufacturer's Model Name
+  else if (tagDictionary == 0x00081090)
+  {  //  Manufacturer's Model Name
     std::printf("[0x00081090] Manufacturer's Model Name -> %s\n", data);
   }
-  else if (tagDictionary == 0x00181000) {  //  Device Serial Number
+  else if (tagDictionary == 0x00181000)
+  {  //  Device Serial Number
     std::printf("[0x00181000] Device Serial Number -> %s\n", data);
   }
-  else if (tagDictionary == 0x00080008) {  //  Image type ( not used )
+  else if (tagDictionary == 0x00080008)
+  {  //  Image type ( not used )
     std::printf("[0x00080008] Image Types -> %s\n", data);
   }
-  else if (tagDictionary == 0x00283000) {  // Modality LUT Sequence(not used)
+  else if (tagDictionary == 0x00283000)
+  {  // Modality LUT Sequence(not used)
     std::printf("[0x00283000] Modality LUT Sequence SQ 1 -> %s\n", data);
   }
-  else if (tagDictionary == 0x00283002) {  // LUT Descriptor ( not used )
+  else if (tagDictionary == 0x00283002)
+  {  // LUT Descriptor ( not used )
     std::printf("[0x00283002] LUT Descriptor US or SS 3 -> %s\n", data);
   }
-  else if (tagDictionary == 0x00283003) {  // LUT Explanation ( not used )
+  else if (tagDictionary == 0x00283003)
+  {  // LUT Explanation ( not used )
     std::printf("[0x00283003] LUT Explanation LO 1 -> %s\n", data);
   }
-  else if (tagDictionary == 0x00283004) {  // Modality LUT ( not used )
+  else if (tagDictionary == 0x00283004)
+  {  // Modality LUT ( not used )
     std::printf("[0x00283004] Modality LUT Type LO 1 -> %s\n", data);
   }
-  else if (tagDictionary == 0x00283006) {  // LUT Data ( not used )
+  else if (tagDictionary == 0x00283006)
+  {  // LUT Data ( not used )
     std::printf("[0x00283006] LUT Data US or SS -> %s\n", data);
   }
-  else if (tagDictionary == 0x00283010) {  // VOI LUT ( not used )
+  else if (tagDictionary == 0x00283010)
+  {  // VOI LUT ( not used )
     std::printf("[0x00283010] VOI LUT Sequence SQ 1 -> %s\n", data);
   }
-  else if (tagDictionary == 0x00280120) {  // Pixel Padding Value (not used)
+  else if (tagDictionary == 0x00280120)
+  {  // Pixel Padding Value (not used)
     std::printf("[0x00280120] Pixel Padding Value US or SS 1 -> %s\n", data);
   }
-  else if (tagDictionary == 0x00280030) {  // Pixel Spacing
+  else if (tagDictionary == 0x00280030)
+  {  // Pixel Spacing
     G4String datas(data);
     G4int iss = G4int(datas.find('\\'));
     fPixelSpacingX = atof(datas.substr(0, iss).c_str());
     fPixelSpacingY = atof(datas.substr(iss + 1, datas.length()).c_str());
   }
-  else if (tagDictionary == 0x00200037) {  // Image Orientation ( not used )
+  else if (tagDictionary == 0x00200037)
+  {  // Image Orientation ( not used )
     std::printf("[0x00200037] Image Orientation (Phantom) -> %s\n", data);
   }
-  else if (tagDictionary == 0x00200032) {  // Image Position ( not used )
+  else if (tagDictionary == 0x00200032)
+  {  // Image Position ( not used )
     std::printf("[0x00200032] Image Position (Phantom,mm) -> %s\n", data);
   }
-  else if (tagDictionary == 0x00180050) {  // Slice Thickness
+  else if (tagDictionary == 0x00180050)
+  {  // Slice Thickness
     fSliceThickness = atof(data);
     std::printf("[0x00180050] Slice Thickness (mm) -> %f\n", fSliceThickness);
   }
-  else if (tagDictionary == 0x00201041) {  // Slice Location
+  else if (tagDictionary == 0x00201041)
+  {  // Slice Location
     fSliceLocation = atof(data);
     std::printf("[0x00201041] Slice Location -> %f\n", fSliceLocation);
   }
-  else if (tagDictionary == 0x00280004) {  // Photometric Interpretation
+  else if (tagDictionary == 0x00280004)
+  {  // Photometric Interpretation
     // ( not used )
     std::printf("[0x00280004] Photometric Interpretation -> %s\n", data);
   }
-  else if (tagDictionary == 0x00020010) {  // Endian
+  else if (tagDictionary == 0x00020010)
+  {  // Endian
     if (strcmp(data, "1.2.840.10008.1.2") == 0)
       fImplicitEndian = true;
     else if (strncmp(data, "1.2.840.10008.1.2.2", 19) == 0)
@@ -505,7 +557,8 @@ void DicomHandler::GetInformation(G4int& tagDictionary, char* data)
   }
 
   // others
-  else {
+  else
+  {
     // std::printf("[0x%x] -> %s\n", tagDictionary, data);
     ;
   }
@@ -519,17 +572,21 @@ void DicomHandler::StoreData(DicomPhantomZSliceHeader* dcmPZSH)
   G4double density;
   G4bool overflow = false;
 
-  if (!dcmPZSH) {
+  if (!dcmPZSH)
+  {
     return;
   }
 
   dcmPZSH->SetSliceLocation(fSliceLocation);
 
   //----- Print indices of material
-  if (fCompression == 1) {  // no fCompression: each pixel has a density value)
-    for (G4int ww = 0; ww < fRows; ++ww) {
+  if (fCompression == 1)
+  {  // no fCompression: each pixel has a density value)
+    for (G4int ww = 0; ww < fRows; ++ww)
+    {
       dcmPZSH->AddRow();
-      for (G4int xx = 0; xx < fColumns; ++xx) {
+      for (G4int xx = 0; xx < fColumns; ++xx)
+      {
         mean = fTab[ww][xx];
         density = Pixel2density(mean);
         dcmPZSH->AddValue(density);
@@ -537,16 +594,21 @@ void DicomHandler::StoreData(DicomPhantomZSliceHeader* dcmPZSH)
       }
     }
   }
-  else {
+  else
+  {
     // density value is the average of a square region of
     // fCompression*fCompression pixels
-    for (G4int ww = 0; ww < fRows; ww += fCompression) {
+    for (G4int ww = 0; ww < fRows; ww += fCompression)
+    {
       dcmPZSH->AddRow();
-      for (G4int xx = 0; xx < fColumns; xx += fCompression) {
+      for (G4int xx = 0; xx < fColumns; xx += fCompression)
+      {
         overflow = false;
         mean = 0;
-        for (G4int sumx = 0; sumx < fCompression; ++sumx) {
-          for (G4int sumy = 0; sumy < fCompression; ++sumy) {
+        for (G4int sumx = 0; sumx < fCompression; ++sumx)
+        {
+          for (G4int sumy = 0; sumy < fCompression; ++sumy)
+          {
             if (ww + sumy >= fRows || xx + sumx >= fColumns) overflow = true;
             mean += fTab[ww + sumy][xx + sumx];
           }
@@ -554,7 +616,8 @@ void DicomHandler::StoreData(DicomPhantomZSliceHeader* dcmPZSH)
         }
         mean /= fCompression * fCompression;
 
-        if (!overflow) {
+        if (!overflow)
+        {
           density = Pixel2density(mean);
           dcmPZSH->AddValue(density);
           dcmPZSH->AddMateID(GetMaterialIndex(G4float(density)));
@@ -576,9 +639,12 @@ void DicomHandler::StoreData(std::ofstream& foutG4DCM)
   G4bool overflow = false;
 
   //----- Print indices of material
-  if (fCompression == 1) {  // no fCompression: each pixel has a density value)
-    for (G4int ww = 0; ww < fRows; ++ww) {
-      for (G4int xx = 0; xx < fColumns; ++xx) {
+  if (fCompression == 1)
+  {  // no fCompression: each pixel has a density value)
+    for (G4int ww = 0; ww < fRows; ++ww)
+    {
+      for (G4int xx = 0; xx < fColumns; ++xx)
+      {
         mean = fTab[ww][xx];
         density = Pixel2density(mean);
         foutG4DCM << GetMaterialIndex(G4float(density)) << " ";
@@ -586,15 +652,20 @@ void DicomHandler::StoreData(std::ofstream& foutG4DCM)
       foutG4DCM << G4endl;
     }
   }
-  else {
+  else
+  {
     // density value is the average of a square region of
     // fCompression*fCompression pixels
-    for (G4int ww = 0; ww < fRows; ww += fCompression) {
-      for (G4int xx = 0; xx < fColumns; xx += fCompression) {
+    for (G4int ww = 0; ww < fRows; ww += fCompression)
+    {
+      for (G4int xx = 0; xx < fColumns; xx += fCompression)
+      {
         overflow = false;
         mean = 0;
-        for (G4int sumx = 0; sumx < fCompression; ++sumx) {
-          for (G4int sumy = 0; sumy < fCompression; ++sumy) {
+        for (G4int sumx = 0; sumx < fCompression; ++sumx)
+        {
+          for (G4int sumy = 0; sumy < fCompression; ++sumy)
+          {
             if (ww + sumy >= fRows || xx + sumx >= fColumns) overflow = true;
             mean += fTab[ww + sumy][xx + sumx];
           }
@@ -602,7 +673,8 @@ void DicomHandler::StoreData(std::ofstream& foutG4DCM)
         }
         mean /= fCompression * fCompression;
 
-        if (!overflow) {
+        if (!overflow)
+        {
           density = Pixel2density(mean);
           foutG4DCM << GetMaterialIndex(G4float(density)) << " ";
         }
@@ -612,9 +684,12 @@ void DicomHandler::StoreData(std::ofstream& foutG4DCM)
   }
 
   //----- Print densities
-  if (fCompression == 1) {  // no fCompression: each pixel has a density value)
-    for (G4int ww = 0; ww < fRows; ww++) {
-      for (G4int xx = 0; xx < fColumns; xx++) {
+  if (fCompression == 1)
+  {  // no fCompression: each pixel has a density value)
+    for (G4int ww = 0; ww < fRows; ww++)
+    {
+      for (G4int xx = 0; xx < fColumns; xx++)
+      {
         mean = fTab[ww][xx];
         density = Pixel2density(mean);
         foutG4DCM << density << " ";
@@ -622,15 +697,20 @@ void DicomHandler::StoreData(std::ofstream& foutG4DCM)
       }
     }
   }
-  else {
+  else
+  {
     // density value is the average of a square region of
     // fCompression*fCompression pixels
-    for (G4int ww = 0; ww < fRows; ww += fCompression) {
-      for (G4int xx = 0; xx < fColumns; xx += fCompression) {
+    for (G4int ww = 0; ww < fRows; ww += fCompression)
+    {
+      for (G4int xx = 0; xx < fColumns; xx += fCompression)
+      {
         overflow = false;
         mean = 0;
-        for (G4int sumx = 0; sumx < fCompression; ++sumx) {
-          for (G4int sumy = 0; sumy < fCompression; ++sumy) {
+        for (G4int sumx = 0; sumx < fCompression; ++sumx)
+        {
+          for (G4int sumy = 0; sumy < fCompression; ++sumy)
+          {
             if (ww + sumy >= fRows || xx + sumx >= fColumns) overflow = true;
             mean += fTab[ww + sumy][xx + sumx];
           }
@@ -638,7 +718,8 @@ void DicomHandler::StoreData(std::ofstream& foutG4DCM)
         }
         mean /= fCompression * fCompression;
 
-        if (!overflow) {
+        if (!overflow)
+        {
           density = Pixel2density(mean);
           foutG4DCM << density << " ";
           if (xx / fCompression % 8 == 3) foutG4DCM << G4endl;  // just for nicer
@@ -659,7 +740,8 @@ void DicomHandler::ReadMaterialIndices(std::ifstream& finData)
   if (finData.eof()) return;
 
   G4cout << " ReadMaterialIndices " << nMate << G4endl;
-  for (unsigned int ii = 0; ii < nMate; ++ii) {
+  for (unsigned int ii = 0; ii < nMate; ++ii)
+  {
     finData >> mateName >> densityMax;
     fMaterialIndices[densityMax] = mateName;
     //    G4cout << ii << " ReadMaterialIndices " << mateName << " "
@@ -674,13 +756,16 @@ unsigned int DicomHandler::GetMaterialIndex(G4float density)
   std::map<G4float, G4String>::const_reverse_iterator ite;
   std::size_t ii = fMaterialIndices.size();
 
-  for (ite = fMaterialIndices.crbegin(); ite != fMaterialIndices.crend(); ++ite, ii--) {
-    if (density >= (*ite).first) {
+  for (ite = fMaterialIndices.crbegin(); ite != fMaterialIndices.crend(); ++ite, ii--)
+  {
+    if (density >= (*ite).first)
+    {
       break;
     }
   }
 
-  if (ii == fMaterialIndices.size()) {
+  if (ii == fMaterialIndices.size())
+  {
     ii = fMaterialIndices.size() - 1;
   }
 
@@ -697,11 +782,13 @@ G4int DicomHandler::ReadData(FILE* dicom, char* filename2)
   //  READING THE PIXELS
 
   fTab = new G4int*[fRows];
-  for (G4int i = 0; i < fRows; ++i) {
+  for (G4int i = 0; i < fRows; ++i)
+  {
     fTab[i] = new G4int[fColumns];
   }
 
-  if (fBitAllocated == 8) {  // Case 8 bits :
+  if (fBitAllocated == 8)
+  {  // Case 8 bits :
 
     std::printf("@@@ Error! Picture != 16 bits...\n");
     std::printf("@@@ Error! Picture != 16 bits...\n");
@@ -709,19 +796,24 @@ G4int DicomHandler::ReadData(FILE* dicom, char* filename2)
 
     unsigned char ch = 0;
 
-    for (G4int j = 0; j < fRows; ++j) {
-      for (G4int i = 0; i < fColumns; ++i) {
+    for (G4int j = 0; j < fRows; ++j)
+    {
+      for (G4int i = 0; i < fColumns; ++i)
+      {
         rflag = std::fread(&ch, 1, 1, dicom);
         fTab[j][i] = ch * fRescaleSlope + fRescaleIntercept;
       }
     }
     returnvalue = 1;
   }
-  else {  //  from 12 to 16 bits :
+  else
+  {  //  from 12 to 16 bits :
     char sbuff[2];
     short pixel;
-    for (G4int j = 0; j < fRows; ++j) {
-      for (G4int i = 0; i < fColumns; ++i) {
+    for (G4int j = 0; j < fRows; ++j)
+    {
+      for (G4int i = 0; i < fColumns; ++i)
+      {
         rflag = std::fread(sbuff, 2, 1, dicom);
         GetValue(sbuff, pixel);
         fTab[j][i] = pixel * fRescaleSlope + fRescaleIntercept;
@@ -738,9 +830,11 @@ G4int DicomHandler::ReadData(FILE* dicom, char* filename2)
   unsigned int nMate = fMaterialIndices.size();
   rflag = std::fwrite(&nMate, sizeof(unsigned int), 1, fileOut);
   //--- Write materials
-  for (auto ite = fMaterialIndices.cbegin(); ite != fMaterialIndices.cend(); ++ite) {
+  for (auto ite = fMaterialIndices.cbegin(); ite != fMaterialIndices.cend(); ++ite)
+  {
     G4String mateName = (*ite).second;
-    for (std::size_t ii = (*ite).second.length(); ii < 40; ++ii) {
+    for (std::size_t ii = (*ite).second.length(); ii < 40; ++ii)
+    {
       mateName += " ";
     }  // mateName = const_cast<char*>(((*ite).second).c_str());
 
@@ -782,9 +876,12 @@ G4int DicomHandler::ReadData(FILE* dicom, char* filename2)
   G4bool overflow = false;
 
   //----- Write index of material for each pixel
-  if (compSize == 1) {  // no fCompression: each pixel has a density value)
-    for (G4int ww = 0; ww < fRows; ++ww) {
-      for (G4int xx = 0; xx < fColumns; ++xx) {
+  if (compSize == 1)
+  {  // no fCompression: each pixel has a density value)
+    for (G4int ww = 0; ww < fRows; ++ww)
+    {
+      for (G4int xx = 0; xx < fColumns; ++xx)
+      {
         mean = fTab[ww][xx];
         density = Pixel2density(mean);
         unsigned int mateID = GetMaterialIndex(density);
@@ -792,15 +889,20 @@ G4int DicomHandler::ReadData(FILE* dicom, char* filename2)
       }
     }
   }
-  else {
+  else
+  {
     // density value is the average of a square region of
     // fCompression*fCompression pixels
-    for (G4int ww = 0; ww < fRows; ww += compSize) {
-      for (G4int xx = 0; xx < fColumns; xx += compSize) {
+    for (G4int ww = 0; ww < fRows; ww += compSize)
+    {
+      for (G4int xx = 0; xx < fColumns; xx += compSize)
+      {
         overflow = false;
         mean = 0;
-        for (G4int sumx = 0; sumx < compSize; ++sumx) {
-          for (G4int sumy = 0; sumy < compSize; ++sumy) {
+        for (G4int sumx = 0; sumx < compSize; ++sumx)
+        {
+          for (G4int sumy = 0; sumy < compSize; ++sumy)
+          {
             if (ww + sumy >= fRows || xx + sumx >= fColumns) overflow = true;
             mean += fTab[ww + sumy][xx + sumx];
           }
@@ -808,7 +910,8 @@ G4int DicomHandler::ReadData(FILE* dicom, char* filename2)
         }
         mean /= compSize * compSize;
 
-        if (!overflow) {
+        if (!overflow)
+        {
           density = Pixel2density(mean);
           unsigned int mateID = GetMaterialIndex(density);
           rflag = std::fwrite(&mateID, sizeof(unsigned int), 1, fileOut);
@@ -818,24 +921,32 @@ G4int DicomHandler::ReadData(FILE* dicom, char* filename2)
   }
 
   //----- Write density for each pixel
-  if (compSize == 1) {  // no fCompression: each pixel has a density value)
-    for (G4int ww = 0; ww < fRows; ++ww) {
-      for (G4int xx = 0; xx < fColumns; ++xx) {
+  if (compSize == 1)
+  {  // no fCompression: each pixel has a density value)
+    for (G4int ww = 0; ww < fRows; ++ww)
+    {
+      for (G4int xx = 0; xx < fColumns; ++xx)
+      {
         mean = fTab[ww][xx];
         density = Pixel2density(mean);
         rflag = std::fwrite(&density, sizeof(G4float), 1, fileOut);
       }
     }
   }
-  else {
+  else
+  {
     // density value is the average of a square region of
     // fCompression*fCompression pixels
-    for (G4int ww = 0; ww < fRows; ww += compSize) {
-      for (G4int xx = 0; xx < fColumns; xx += compSize) {
+    for (G4int ww = 0; ww < fRows; ww += compSize)
+    {
+      for (G4int xx = 0; xx < fColumns; xx += compSize)
+      {
         overflow = false;
         mean = 0;
-        for (G4int sumx = 0; sumx < compSize; ++sumx) {
-          for (G4int sumy = 0; sumy < compSize; ++sumy) {
+        for (G4int sumx = 0; sumx < compSize; ++sumx)
+        {
+          for (G4int sumy = 0; sumy < compSize; ++sumy)
+          {
             if (ww + sumy >= fRows || xx + sumx >= fColumns) overflow = true;
             mean += fTab[ww + sumy][xx + sumx];
           }
@@ -843,7 +954,8 @@ G4int DicomHandler::ReadData(FILE* dicom, char* filename2)
         }
         mean /= compSize * compSize;
 
-        if (!overflow) {
+        if (!overflow)
+        {
           density = Pixel2density(mean);
           rflag = std::fwrite(&density, sizeof(G4float), 1, fileOut);
         }
@@ -891,12 +1003,15 @@ void DicomHandler::ReadCalibration()
   fValueDensity = new G4double[fNbrequali];
   fValueCT = new G4double[fNbrequali];
 
-  if (!calibration) {
+  if (!calibration)
+  {
     G4Exception("DicomHandler::ReadFile", "DICOM001", FatalException,
                 "@@@ No value to transform pixels in density!");
   }
-  else {  // calibration was successfully opened
-    for (G4int i = 0; i < fNbrequali; ++i) {  // Loop to store all the pts in CT2Density.dat
+  else
+  {  // calibration was successfully opened
+    for (G4int i = 0; i < fNbrequali; ++i)
+    {  // Loop to store all the pts in CT2Density.dat
       calibration >> fValueCT[i] >> fValueDensity[i];
     }
   }
@@ -942,7 +1057,8 @@ G4float DicomHandler::Pixel2density(G4int pixel)
 
 G4float DicomHandler::Pixel2density(G4int pixel)
 {
-  if (!fReadCalibration) {
+  if (!fReadCalibration)
+  {
     ReadCalibration();
   }
 
@@ -950,8 +1066,10 @@ G4float DicomHandler::Pixel2density(G4int pixel)
   G4double deltaCT = 0;
   G4double deltaDensity = 0;
 
-  for (G4int j = 1; j < fNbrequali; ++j) {
-    if (pixel >= fValueCT[j - 1] && pixel < fValueCT[j]) {
+  for (G4int j = 1; j < fNbrequali; ++j)
+  {
+    if (pixel >= fValueCT[j - 1] && pixel < fValueCT[j])
+    {
       deltaCT = fValueCT[j] - fValueCT[j - 1];
       deltaDensity = fValueDensity[j] - fValueDensity[j - 1];
 
@@ -961,7 +1079,8 @@ G4float DicomHandler::Pixel2density(G4int pixel)
     }
   }
 
-  if (density < 0.) {
+  if (density < 0.)
+  {
     std::printf(
       "@@@ Error density = %f && Pixel = %i \
       (0x%x) && deltaDensity/deltaCT = %f\n",
@@ -978,7 +1097,8 @@ void DicomHandler::CheckFileFormat()
   std::ifstream checkData(fDriverFile.c_str());
   char* oneLine = new char[128];
 
-  if (!(checkData.is_open())) {  // Check existance of Data.dat
+  if (!(checkData.is_open()))
+  {  // Check existance of Data.dat
 
     G4String message = "\nDicomG4 needs Data.dat (or another driver file specified";
     message += " in command line):\n";
@@ -995,13 +1115,15 @@ void DicomHandler::CheckFileFormat()
   checkData.getline(oneLine, 100);
   std::ifstream testExistence;
   G4bool existAlready = true;
-  for (G4int rep = 0; rep < fNFiles; ++rep) {
+  for (G4int rep = 0; rep < fNFiles; ++rep)
+  {
     checkData.getline(oneLine, 100);
     oneName = oneLine;
     oneName += ".g4dcm";  // create dicomFile.g4dcm
     G4cout << fNFiles << " test file " << oneName << G4endl;
     testExistence.open(oneName.data());
-    if (!(testExistence.is_open())) {
+    if (!(testExistence.is_open()))
+    {
       existAlready = false;
       testExistence.clear();
       testExistence.close();
@@ -1015,7 +1137,8 @@ void DicomHandler::CheckFileFormat()
   checkData.close();
   delete[] oneLine;
 
-  if (existAlready == false) {  // The files *.g4dcm have to be created
+  if (existAlready == false)
+  {  // The files *.g4dcm have to be created
 
     G4cout << "\nAll the necessary images were not found in processed form "
            << ", starting with .dcm images\n";
@@ -1038,7 +1161,8 @@ void DicomHandler::CheckFileFormat()
     /////////////////////
 
 #ifdef DICOM_USE_HEAD
-    for (G4int i = 1; i <= fNFiles; ++i) {  // Begin loop on filenames
+    for (G4int i = 1; i <= fNFiles; ++i)
+    {  // Begin loop on filenames
       rflag = std::fscanf(lecturePref, "%s", inputFile);
       G4String path = GetDicomDataPath() + "/";
 
@@ -1052,17 +1176,20 @@ void DicomHandler::CheckFileFormat()
       // Reading the .dcm in two steps:
       //      1.  reading the header
       //      2. reading the pixel data and store the density in Moyenne.dat
-      if (dicom != 0) {
+      if (dicom != 0)
+      {
         ReadFile(dicom, inputFile);
       }
-      else {
+      else
+      {
         G4cout << "\nError opening file : " << name2 << G4endl;
       }
       rflag = std::fclose(dicom);
     }
 #else
 
-    for (G4int i = 1; i <= fNFiles; ++i) {  // Begin loop on filenames
+    for (G4int i = 1; i <= fNFiles; ++i)
+    {  // Begin loop on filenames
       rflag = std::fscanf(lecturePref, "%s", inputFile);
 
       G4String name = inputFile + G4String(".dcm");
@@ -1075,10 +1202,12 @@ void DicomHandler::CheckFileFormat()
       // Reading the .dcm in two steps:
       //      1.  reading the header
       //      2. reading the pixel data and store the density in Moyenne.dat
-      if (dicom != 0) {
+      if (dicom != 0)
+      {
         ReadFile(dicom, inputFile);
       }
-      else {
+      else
+      {
         G4cout << "\nError opening file : " << name << G4endl;
       }
       rflag = std::fclose(dicom);
@@ -1096,13 +1225,16 @@ void DicomHandler::CheckFileFormat()
     if (rflag) return;
   }
 
-  if (fValueDensity) {
+  if (fValueDensity)
+  {
     delete[] fValueDensity;
   }
-  if (fValueCT) {
+  if (fValueCT)
+  {
     delete[] fValueCT;
   }
-  if (fMergedSlices) {
+  if (fMergedSlices)
+  {
     delete fMergedSlices;
   }
 }
@@ -1119,7 +1251,8 @@ G4int DicomHandler::read_defined_nested(FILE* nested, G4int SQ_Length)
   char* buffer = new char[LINEBUFFSIZE];
   size_t rflag = 0;
 
-  while (items_array_length < SQ_Length) {
+  while (items_array_length < SQ_Length)
+  {
     rflag = std::fread(buffer, 2, 1, nested);
     GetValue(buffer, item_GroupNumber);
 
@@ -1154,7 +1287,8 @@ void DicomHandler::read_undefined_nested(FILE* nested)
   char* buffer = new char[LINEBUFFSIZE];
   size_t rflag = 0;
 
-  do {
+  do
+  {
     rflag = std::fread(buffer, 2, 1, nested);
     GetValue(buffer, item_GroupNumber);
 
@@ -1186,7 +1320,8 @@ void DicomHandler::read_undefined_item(FILE* nested)
   size_t rflag = 0;
   char* buffer = new char[LINEBUFFSIZE];
 
-  do {
+  do
+  {
     rflag = std::fread(buffer, 2, 1, nested);
     GetValue(buffer, item_GroupNumber);
 
@@ -1210,13 +1345,16 @@ template<class Type>
 void DicomHandler::GetValue(char* _val, Type& _rval)
 {
 #if BYTE_ORDER == BIG_ENDIAN
-  if (fLittleEndian) {  // little endian
+  if (fLittleEndian)
+  {  // little endian
 #else  // BYTE_ORDER == LITTLE_ENDIAN
-  if (!fLittleEndian) {  // big endian
+  if (!fLittleEndian)
+  {  // big endian
 #endif
     const G4int SIZE = sizeof(_rval);
     char ctemp;
-    for (G4int i = 0; i < SIZE / 2; ++i) {
+    for (G4int i = 0; i < SIZE / 2; ++i)
+    {
       ctemp = _val[i];
       _val[i] = _val[SIZE - 1 - i];
       _val[SIZE - 1 - i] = ctemp;

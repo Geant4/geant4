@@ -28,39 +28,41 @@
 /// \brief Implementation of the PrimaryGeneratorAction class
 
 #include "PrimaryGeneratorAction.hh"
-#include "G4SystemOfUnits.hh"
+
+#include "DetectorConstruction.hh"
+
+#include "G4GeneralParticleSource.hh"
 #include "G4PhysicalConstants.hh"
 #include "G4RandomTools.hh"
-#include "G4GeneralParticleSource.hh"
-#include "DetectorConstruction.hh"
+#include "G4SystemOfUnits.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 PrimaryGeneratorAction::PrimaryGeneratorAction()
 {
-    fParticleGun = new G4GeneralParticleSource;
-    if (gRunMode == RunningMode::Chem) {
-        G4ParticleDefinition* particle =
-        G4ParticleTable::GetParticleTable()->FindParticle("geantino");
+  fParticleGun = new G4GeneralParticleSource;
+  if (gRunMode == RunningMode::Chem)
+  {
+    G4ParticleDefinition* particle = G4ParticleTable::GetParticleTable()->FindParticle("geantino");
 
-        // default gun parameters
-        fParticleGun->SetParticleDefinition(particle);
-        fParticleGun->SetParticlePosition(G4ThreeVector(0.,0.,0.));
-    }
+    // default gun parameters
+    fParticleGun->SetParticleDefinition(particle);
+    fParticleGun->SetParticlePosition(G4ThreeVector(0., 0., 0.));
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 PrimaryGeneratorAction::~PrimaryGeneratorAction()
 {
-    delete fParticleGun;
+  delete fParticleGun;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-    fParticleGun->GeneratePrimaryVertex(anEvent);
+  fParticleGun->GeneratePrimaryVertex(anEvent);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....

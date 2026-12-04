@@ -20,7 +20,7 @@
 /gun/energy 100 TeV
 #
 /analysis/setFileName convtomu
-/analysis/h1/set 3  200 0. 100. TeV	#energy  of ch. secondaries  
+/analysis/h1/set 3  200 0. 100. TeV	#energy  of ch. secondaries
 /analysis/h1/set 4  100 0.9 1.1 none	#costeta of ch. secondaries
-#  
+#
 /run/beamOn 100000

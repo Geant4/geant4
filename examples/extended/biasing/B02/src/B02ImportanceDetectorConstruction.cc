@@ -109,7 +109,8 @@ void B02ImportanceDetectorConstruction::Construct()
   G4int i = 1;
   G4double startz = -85 * cm;
   //  for (i=1; i<=18; ++i) {
-  for (i = 1; i <= 18; i++) {
+  for (i = 1; i <= 18; i++)
+  {
     name = GetCellName(i);
 
     G4double pos_x = 0 * cm;
@@ -179,7 +180,8 @@ G4String B02ImportanceDetectorConstruction::GetCellName(G4int i)
 {
   std::ostringstream os;
   os << "cell_";
-  if (i < 10) {
+  if (i < 10)
+  {
     os << "0";
   }
   os << i;
@@ -194,10 +196,12 @@ G4GeometryCell B02ImportanceDetectorConstruction::GetGeometryCell(G4int i)
   G4String name(GetCellName(i));
   const G4VPhysicalVolume* p = 0;
   p = fPVolumeStore.GetPVolume(name);
-  if (p) {
+  if (p)
+  {
     return G4GeometryCell(*p, 0);
   }
-  else {
+  else
+  {
     G4cout << "B02ImportanceDetectorConstruction::GetGeometryCell: " << G4endl
            << " couldn't get G4GeometryCell" << G4endl;
     return G4GeometryCell(*fGhostWorld, -2);
@@ -309,7 +313,8 @@ void B02ImportanceDetectorConstruction::ConstructSD()
 G4VIStore* B02ImportanceDetectorConstruction::CreateImportanceStore()
 {
   G4cout << " B02ImportanceDetectorConstruction:: Creating Importance Store " << G4endl;
-  if (!fPVolumeStore.Size()) {
+  if (!fPVolumeStore.Size())
+  {
     G4Exception("B02ImportanceDetectorConstruction::CreateImportanceStore", "exampleB02_0001",
                 RunMustBeAborted, "no physical volumes created yet!");
   }
@@ -328,7 +333,8 @@ G4VIStore* B02ImportanceDetectorConstruction::CreateImportanceStore()
 
   // set importance values and create scorers
   G4int cell(1);
-  for (cell = 1; cell <= 18; cell++) {
+  for (cell = 1; cell <= 18; cell++)
+  {
     G4GeometryCell gCell = GetGeometryCell(cell);
     G4cout << " adding cell: " << cell << " replica: " << gCell.GetReplicaNumber()
            << " name: " << gCell.GetPhysicalVolume().GetName() << G4endl;
@@ -358,7 +364,8 @@ G4VIStore* B02ImportanceDetectorConstruction::CreateImportanceStore()
 G4VWeightWindowStore* B02ImportanceDetectorConstruction::CreateWeightWindowStore()
 {
   G4cout << " B02ImportanceDetectorConstruction:: Creating Importance Store " << G4endl;
-  if (!fPVolumeStore.Size()) {
+  if (!fPVolumeStore.Size())
+  {
     G4Exception("B02ImportanceDetectorConstruction::CreateWeightWindowStore", "exampleB02_0002",
                 RunMustBeAborted, "no physical volumes created yet!");
   }
@@ -384,7 +391,8 @@ G4VWeightWindowStore* B02ImportanceDetectorConstruction::CreateWeightWindowStore
   wwstore->AddLowerWeights(gWorldCell, lowerWeights);
 
   G4int cell(1);
-  for (cell = 1; cell <= 18; cell++) {
+  for (cell = 1; cell <= 18; cell++)
+  {
     G4GeometryCell gCell = GetGeometryCell(cell);
     G4cout << " adding cell: " << cell << " replica: " << gCell.GetReplicaNumber()
            << " name: " << gCell.GetPhysicalVolume().GetName() << G4endl;

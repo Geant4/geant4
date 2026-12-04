@@ -57,7 +57,8 @@ void CalorimeterSD::Initialize(G4HCofThisEvent* hce)
 
   // Create hits
   // fNofCells for cells + one more for total sums
-  for (G4int i = 0; i < fNofCells + 1; i++) {
+  for (G4int i = 0; i < fNofCells + 1; i++)
+  {
     fHitsCollection->insert(new CalorHit());
   }
 }
@@ -71,7 +72,8 @@ G4bool CalorimeterSD::ProcessHits(G4Step* step, G4TouchableHistory*)
 
   // step length
   G4double stepLength = 0.;
-  if (step->GetTrack()->GetDefinition()->GetPDGCharge() != 0.) {
+  if (step->GetTrack()->GetDefinition()->GetPDGCharge() != 0.)
+  {
     stepLength = step->GetStepLength();
   }
 
@@ -84,7 +86,8 @@ G4bool CalorimeterSD::ProcessHits(G4Step* step, G4TouchableHistory*)
 
   // Get hit accounting data for this cell
   auto hit = (*fHitsCollection)[layerNumber];
-  if (!hit) {
+  if (!hit)
+  {
     G4ExceptionDescription msg;
     msg << "Cannot access hit " << layerNumber;
     G4Exception("CalorimeterSD::ProcessHits()", "MyCode0004", FatalException, msg);
@@ -104,7 +107,8 @@ G4bool CalorimeterSD::ProcessHits(G4Step* step, G4TouchableHistory*)
 
 void CalorimeterSD::EndOfEvent(G4HCofThisEvent*)
 {
-  if (verboseLevel > 1) {
+  if (verboseLevel > 1)
+  {
     auto nofHits = fHitsCollection->entries();
     G4cout << G4endl << "-------->Hits Collection: in this event they are " << nofHits
            << " hits in the tracker chambers: " << G4endl;

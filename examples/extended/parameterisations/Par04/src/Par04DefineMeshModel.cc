@@ -82,7 +82,8 @@ void Par04DefineMeshModel::DoIt(const G4FastTrack& aFastTrack, G4FastStep&)
 {
   auto info = dynamic_cast<Par04EventInformation*>(
     G4EventManager::GetEventManager()->GetConstCurrentEvent()->GetUserInformation());
-  if (info == nullptr) {
+  if (info == nullptr)
+  {
     info = new Par04EventInformation();
     G4EventManager::GetEventManager()->GetNonconstCurrentEvent()->SetUserInformation(info);
   }

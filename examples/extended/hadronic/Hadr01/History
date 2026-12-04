@@ -4,6 +4,10 @@ See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
 which **must** added in reverse chronological order (newest at the top). It must **not**
 be used as a substitute for writing good git commit messages!
 
+## 2026-09-28 I. Hrivnacova (exhadr01-V11-04-00)
+- README.md: documented antip.in, dmeson.in, elec.in, hadr01.in, hyper.in, neutronGP.in,
+  p_pb.in, p_w.in, raddecay.in, tau.in, test_battery.in, testion.in, testmu.in.
+
 ## 2024-06-23 V. Ivanchenko (exhadr01-V11-02-00)
 - Hadr01.cc - enable usage of the NUDEX library for QGSP_BERT_HP physics
 
@@ -18,7 +22,7 @@ be used as a substitute for writing good git commit messages!
   in modified classes
 
 ## 2023-08-03 V. Ivanchenko (exhadr01-V11-01-02)
-- Hadr01.cc - added possibility to change transition energy cascade/string in 
+- Hadr01.cc - added possibility to change transition energy cascade/string in
   the command line; added possibility to enable charge exchange physics in the
   command line
 - HistoManager - added option key to print internal Bertini x-section
@@ -45,7 +49,7 @@ be used as a substitute for writing good git commit messages!
   deleting in the end of run (removed on July 22)
 
 05-11-21  V.Ivanchenko (exhadr01-V10-07-02)
-- HistoManager, DetectorConstruction, DetectorMessenger 
+- HistoManager, DetectorConstruction, DetectorMessenger
     fix #2441 - corect counting of leaking neutrons
 
 19-07-21 I. Hrivnacova (exhadr01-V10-07-01)
@@ -323,4 +327,3 @@ be used as a substitute for writing good git commit messages!
 
 06-06-06 V.Ivant (exhadr01-V08-00-00)
 - first release
-

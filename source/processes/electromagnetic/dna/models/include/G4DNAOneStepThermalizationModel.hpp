@@ -56,7 +56,7 @@ template<typename MODEL>
 G4TDNAOneStepThermalizationModel<MODEL>::
 G4TDNAOneStepThermalizationModel(const G4ParticleDefinition*,
                                  const G4String& nam) :
-G4VEmModel(nam) 
+G4VEmModel(nam)
 {
   fVerboseLevel = 0;
   SetLowEnergyLimit(0.);
@@ -93,19 +93,19 @@ Initialise(const G4ParticleDefinition* particleDefinition,
                 FatalErrorInArgument,errMsg);
     return;
   }
-  
+
   if(!fIsInitialised)
   {
     fIsInitialised = true;
     fpParticleChangeForGamma = GetParticleChangeForGamma();
   }
-  
+
   G4Navigator* navigator =
   G4TransportationManager::GetTransportationManager()->
   GetNavigatorForTracking();
-  
+
   fpNavigator = std::make_unique<G4Navigator>();
-  
+
   if(navigator != nullptr){ // add these checks for testing mode
     auto world=navigator->GetWorldVolume();
     if(world != nullptr){
@@ -113,7 +113,7 @@ Initialise(const G4ParticleDefinition* particleDefinition,
       //fNavigator->NewNavigatorState();
     }
   }
-  
+
   fpWaterDensity =
   G4DNAMolecularMaterial::Instance()->
   GetNumMolPerVolTableFor(G4Material::GetMaterial("G4_WATER"));
@@ -133,13 +133,13 @@ CrossSectionPerVolume(const G4Material* material,
     G4cout << "Calling CrossSectionPerVolume() of G4DNAOneStepThermalizationModel"
     << G4endl;
 #endif
-  
+
   if(ekin > HighEnergyLimit()){
     return 0.0;
   }
-  
+
   G4double waterDensity = (*fpWaterDensity)[material->GetIndex()];
-  
+
   if(waterDensity!= 0.0){
     return DBL_MAX;
   }
@@ -176,37 +176,37 @@ SampleSecondaries(std::vector<G4DynamicParticle*>*,
     G4cout << "Calling SampleSecondaries() of G4DNAOneStepThermalizationModel"
     << G4endl;
 #endif
-  
+
   G4double k = particle->GetKineticEnergy();
-  
+
   if (k <= HighEnergyLimit())
   {
     fpParticleChangeForGamma->ProposeTrackStatus(fStopAndKill);
     fpParticleChangeForGamma->ProposeLocalEnergyDeposit(k);
-    
+
     if(G4DNAChemistryManager::IsActivated())
     {
       G4ThreeVector displacement(0,0,0);
       GetPenetration(k, displacement);
-      
+
       //______________________________________________________________
       const G4Track * theIncomingTrack =
       fpParticleChangeForGamma->GetCurrentTrack();
       G4ThreeVector finalPosition(theIncomingTrack->GetPosition()+displacement);
-      
+
       fpNavigator->SetWorldVolume(theIncomingTrack->GetTouchable()->
                                  GetVolume(theIncomingTrack->GetTouchable()->
                                            GetHistoryDepth()));
-      
+
       double displacementMag = displacement.mag();
       double safety = DBL_MAX;
       G4ThreeVector direction = displacement/displacementMag;
-      
+
       //--
       // 6/09/16 - recupere de molecular dissocation
       double mag_displacement = displacement.mag();
       G4ThreeVector displacement_direction = displacement/mag_displacement;
-      
+
       //     double step = DBL_MAX;
       //     step = fNavigator->CheckNextStep(theIncomingTrack->GetPosition(),
       //                                     displacement_direction,
@@ -221,26 +221,26 @@ SampleSecondaries(std::vector<G4DynamicParticle*>*,
       //       + (displacement/displacementMag)*safety*0.80;
       //     }
       //--
-      
+
       fpNavigator->ResetHierarchyAndLocate(theIncomingTrack->GetPosition(),
                                           direction,
                                           *((G4TouchableHistory*)
                                             theIncomingTrack->GetTouchable()));
-      
+
       fpNavigator->ComputeStep(theIncomingTrack->GetPosition(),
                               displacement/displacementMag,
                               displacementMag,
                               safety);
-      
+
       if(safety <= displacementMag)
       {
         finalPosition = theIncomingTrack->GetPosition()
         + (displacement/displacementMag)*safety*0.80;
       }
-      
+
       G4DNAChemistryManager::Instance()->CreateSolvatedElectron(theIncomingTrack,
                                                                 &finalPosition);
-      
+
       fpParticleChangeForGamma->SetProposedKineticEnergy(25.e-3*eV);
     }
   }

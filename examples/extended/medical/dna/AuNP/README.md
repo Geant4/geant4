@@ -62,7 +62,7 @@ In multi-threading mode the statistics accumulated per workers is merged
 to the master in Run::Merge().
 
 The information is scored in a ROOT ntuple file AuNP.root.
-  
+
 ## HOW TO RUN THE EXAMPLE
 
 This example shows:
@@ -74,8 +74,12 @@ It works in MT mode.
 
 Two user macro files can be used:
 ```
-./AuNP AuNP.mac
+./AuNP AuNP_physics.mac
 ```
+
+- `AuNP_chemistry.mac`: Simulate a 0.999 MeV electron with a gold nanoparticle of
+  50 nm radius in water using Geant4-DNA physics. Enable synchronized IRT chemistry, define the reaction
+  table and follow chemical evolution up to 1 microsecond.
 
 ## SIMULATION OUTPUT AND RESULT ANALYSIS
 
@@ -86,12 +90,12 @@ The output results consists in an AuNP.root file, containing for the run:
 - the energy deposit and the position in the absorber surrounding AuNP
 
 This file can be easily analyzed using for example the provided ROOT macro
-file plot.C. The plot.C is for for study of physics only. 
+file plot_physics.C. The plot_physics.C is for for study of physics only.
 Make sure the chemistry is disactivated as "/chem/activate False".
 
 to do so :
 - be sure to have ROOT installed on your machine
 - be sure to be in the build directory of the AuNP example
 - launch ROOT by typing root
-- under your ROOT session, type in: .X plot.C to execute the macro file
-- alternatively you can type directly under your session: root plot.C
+- under your ROOT session, type in: .X plot_physics.C to execute the macro file
+- alternatively you can type directly under your session: root plot_physics.C

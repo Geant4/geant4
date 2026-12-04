@@ -49,6 +49,17 @@
 G4RegionManager G4Region::subInstanceManager;
 
 // *******************************************************************
+// HasSubInstance:
+//  - Checks allocation in the current thread without exposing splitter data
+//    accesses to DLL clients.
+// *******************************************************************
+//
+G4bool G4Region::HasSubInstance() const
+{
+  return subInstanceManager.offset != nullptr && instanceID < subInstanceManager.workertotalspace;
+}
+
+// *******************************************************************
 // GetSubInstanceManager:
 //  - Returns the private data instance manager.
 // *******************************************************************
@@ -410,51 +421,99 @@ void G4Region::UpdateMaterialList()
 }
 
 // *******************************************************************
-// SetWorld:
-//  - Set the world physical volume if this region belongs to this
-//    world. If the given pointer is null, reset the pointer.
-// *******************************************************************
-//
-void G4Region::SetWorld(G4VPhysicalVolume* wp)
-{
-  if (wp == nullptr)
-  {
-    fWorldPhys = nullptr;
-  }
-  else
-  {
-    if (BelongsTo(wp))
-    {
-      fWorldPhys = wp;
-    }
-  }
-
-  return;
-}
 
 // *******************************************************************
 // BelongsTo:
 //  - Returns whether this region belongs to the given physical volume
-//    (recursively scanned to the bottom of the hierarchy)
+//    (scanned to the bottom of the hierarchy, each logical volume once,
+//    stopping at the first volume found in this region)
 // *******************************************************************
 //
 G4bool G4Region::BelongsTo(G4VPhysicalVolume* thePhys) const
 {
-  G4LogicalVolume* currLog = thePhys->GetLogicalVolume();
-  if (currLog->GetRegion() == this)
+  const G4LogicalVolume* top = thePhys->GetLogicalVolume();
+  if (top->GetRegion() == this)
   {
     return true;
   }
 
-  std::size_t nDaughters = currLog->GetNoDaughters();
-  while ((nDaughters--) != 0)  // Loop checking, 06.08.2015, G.Cosmo
+  std::unordered_set<const G4LogicalVolume*> visited{top};
+  std::vector<const G4LogicalVolume*> toVisit{top};
+  while (!toVisit.empty())  // Loop checking: each logical volume is visited once
   {
-    if (BelongsTo(currLog->GetDaughter(nDaughters)))
+    const G4LogicalVolume* currLog = toVisit.back();
+    toVisit.pop_back();
+
+    std::size_t nDaughters = currLog->GetNoDaughters();
+    for (std::size_t i = 0; i < nDaughters; ++i)
     {
-      return true;
+      const G4LogicalVolume* daughter = currLog->GetDaughter(i)->GetLogicalVolume();
+      if (daughter->GetRegion() == this)
+      {
+        return true;
+      }
+      if (visited.insert(daughter).second)
+      {
+        toVisit.push_back(daughter);
+      }
     }
   }
 
+  return false;
+}
+
+// *******************************************************************
+// CollectRegions:
+//  - Adds the regions of all logical volumes below top, including top.
+//    Each logical volume is visited once, however often it is placed.
+// *******************************************************************
+//
+void G4Region::CollectRegions(const G4LogicalVolume* top,
+                              std::unordered_set<const G4Region*>& regions)
+{
+  std::unordered_set<const G4LogicalVolume*> visited;
+  std::vector<const G4LogicalVolume*> toVisit{top};
+  while (!toVisit.empty())  // Loop checking: each logical volume is visited once
+  {
+    const G4LogicalVolume* currLog = toVisit.back();
+    toVisit.pop_back();
+    if (!visited.insert(currLog).second)
+    {
+      continue;
+    }
+
+    G4Region* region = currLog->GetRegion();
+    if (region != nullptr)
+    {
+      regions.insert(region);
+    }
+
+    std::size_t nDaughters = currLog->GetNoDaughters();
+    for (std::size_t i = 0; i < nDaughters; ++i)
+    {
+      toVisit.push_back(currLog->GetDaughter(i)->GetLogicalVolume());
+    }
+  }
+}
+
+// *******************************************************************
+// SetWorld:
+//  - Sets the world physical volume if the region belongs to it.
+//    Resets and returns false if 'wp' is null or region does not belong.
+// *******************************************************************
+//
+G4bool G4Region::SetWorld(G4VPhysicalVolume* wp)
+{
+  if (wp == nullptr)
+  {
+    fWorldPhys = nullptr;
+    return false;
+  }
+  if (BelongsTo(wp))
+  {
+    fWorldPhys = wp;
+    return true;
+  }
   return false;
 }
 

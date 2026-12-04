@@ -27,15 +27,16 @@
 // This class manages the verbose outputs in G4SteppingManager.
 // It shows how to extract informations during the tracking of a particle.
 
-#ifndef eRositaSteppingVerbose_h
-#define eRositaSteppingVerbose_h 1
+#ifndef EROSITASTEPPINGVERBOSE_H
+#define EROSITASTEPPINGVERBOSE_H
 
 #include "G4SteppingVerbose.hh"
 
 class eRositaSteppingVerbose;
 
-class eRositaSteppingVerbose : public G4SteppingVerbose {
-public:
+class eRositaSteppingVerbose : public G4SteppingVerbose
+{
+  public:
     eRositaSteppingVerbose();
 
     ~eRositaSteppingVerbose() override;

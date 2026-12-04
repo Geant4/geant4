@@ -40,7 +40,11 @@
 #include "G4VSolid.hh"
 
 #include "geomdefs.hh"
+#include "geomwdefs.hh"
 #include <CLHEP/Units/SystemOfUnits.h>
+
+#include <cmath>
+#include <limits>
 
 #define G4VSURFACENXX 10
 
@@ -52,6 +56,8 @@
 class G4VTwistSurface
 {
   public:
+
+    struct ExactQueryWorkspace;
 
     enum EValidate
     {
@@ -120,6 +126,13 @@ class G4VTwistSurface
                                   G4ThreeVector& gxxbest);
 
     /**
+     * Internal overload accepting query-local workspace that can be reused
+     * across constituent surfaces.
+     */
+    G4double DistanceToIn(const G4ThreeVector& gp, const G4ThreeVector& gv, G4ThreeVector& gxxbest,
+                          ExactQueryWorkspace& workspace);
+
+    /**
      * Returns the distance from inside to a boundary from an arbitrary
      * point 'gp' and direction 'gv'.
      *  @param[in] gp The arbitrary point.
@@ -128,6 +141,13 @@ class G4VTwistSurface
      */
     virtual G4double DistanceToOut(const G4ThreeVector& gp, const G4ThreeVector& gv,
                                    G4ThreeVector& gxxbest);
+
+    /**
+     * Internal overload accepting query-local workspace that can be reused
+     * across constituent surfaces.
+     */
+    G4double DistanceToOut(const G4ThreeVector& gp, const G4ThreeVector& gv, G4ThreeVector& gxxbest,
+                           ExactQueryWorkspace& workspace);
 
     /**
      * Returns the safety distance to a boundary from an arbitrary point 'gp'.
@@ -150,6 +170,14 @@ class G4VTwistSurface
     virtual G4int DistanceToSurface(const G4ThreeVector& gp, const G4ThreeVector& gv,
                                     G4ThreeVector gxx[], G4double distance[], G4int areacode[],
                                     G4bool isvalid[], EValidate validate = kValidateWithTol) = 0;
+
+    /**
+     * Internal overload accepting query-local workspace. The default
+     * implementation delegates to the established virtual interface.
+     */
+    G4int DistanceToSurface(const G4ThreeVector& gp, const G4ThreeVector& gv, G4ThreeVector gxx[],
+                            G4double distance[], G4int areacode[], G4bool isvalid[],
+                            ExactQueryWorkspace& workspace, EValidate validate = kValidateWithTol);
 
     /**
      * Returns the safety distance to surface, given point 'gp'.
@@ -282,6 +310,8 @@ class G4VTwistSurface
     inline G4VTwistSurface** GetNeighbours() { return fNeighbours; }
     inline G4int GetNeighbours(G4int areacode, G4VTwistSurface* surfaces[]);
     inline G4ThreeVector GetCorner(G4int areacode) const;
+    static inline G4bool IsNearlyParallel(G4double normalDot, G4double halfPi);
+    static inline G4bool IsWithinTolerance(const G4ThreeVector& delta, G4double tolerance);
     void GetBoundaryAxis(G4int areacode, EAxis axis[]) const;
     void GetBoundaryLimit(G4int areacode, G4double limit[]) const;
     virtual G4int GetAreaCode(const G4ThreeVector& xx, G4bool withtol = true) = 0;
@@ -307,37 +337,51 @@ class G4VTwistSurface
 
   private:
 
+    G4double DistanceToIn(const G4ThreeVector& gp, const G4ThreeVector& gv, G4ThreeVector& gxxbest,
+                          ExactQueryWorkspace* workspace);
+    G4double DistanceToOut(const G4ThreeVector& gp, const G4ThreeVector& gv, G4ThreeVector& gxxbest,
+                           ExactQueryWorkspace* workspace);
+
     /**
-     * Internal setters to be implemented in concrete dereived classes.
+     * Internal setters to be implemented in concrete derived classes.
      */
     virtual void SetBoundaries() = 0;
     virtual void SetCorners() = 0;
+
+    /**
+     * Dispatcher for distance to surfaces through 'workspace'.
+     */
+    virtual G4int DistanceToSurfaceWithWorkspace(const G4ThreeVector& gp, const G4ThreeVector& gv,
+                                                 G4ThreeVector gxx[], G4double distance[],
+                                                 G4int areacode[], G4bool isvalid[],
+                                                 ExactQueryWorkspace& workspace,
+                                                 EValidate validate);
 
     // data members ---------------------------------------------------------
 
   public:
 
     /** Boundary types. */
-    static const G4int sOutside;
-    static const G4int sInside;
-    static const G4int sBoundary;
-    static const G4int sCorner;
-    static const G4int sC0Min1Min;
-    static const G4int sC0Max1Min;
-    static const G4int sC0Max1Max;
-    static const G4int sC0Min1Max;
-    static const G4int sAxisMin;
-    static const G4int sAxisMax;
-    static const G4int sAxisX;
-    static const G4int sAxisY;
-    static const G4int sAxisZ;
-    static const G4int sAxisRho;
-    static const G4int sAxisPhi;
-    static const G4int sAxis0;
-    static const G4int sAxis1;
-    static const G4int sSizeMask;
-    static const G4int sAxisMask;
-    static const G4int sAreaMask;
+    G4MTGEOM_DLL static const G4int sOutside;
+    G4MTGEOM_DLL static const G4int sInside;
+    G4MTGEOM_DLL static const G4int sBoundary;
+    G4MTGEOM_DLL static const G4int sCorner;
+    G4MTGEOM_DLL static const G4int sC0Min1Min;
+    G4MTGEOM_DLL static const G4int sC0Max1Min;
+    G4MTGEOM_DLL static const G4int sC0Max1Max;
+    G4MTGEOM_DLL static const G4int sC0Min1Max;
+    G4MTGEOM_DLL static const G4int sAxisMin;
+    G4MTGEOM_DLL static const G4int sAxisMax;
+    G4MTGEOM_DLL static const G4int sAxisX;
+    G4MTGEOM_DLL static const G4int sAxisY;
+    G4MTGEOM_DLL static const G4int sAxisZ;
+    G4MTGEOM_DLL static const G4int sAxisRho;
+    G4MTGEOM_DLL static const G4int sAxisPhi;
+    G4MTGEOM_DLL static const G4int sAxis0;
+    G4MTGEOM_DLL static const G4int sAxis1;
+    G4MTGEOM_DLL static const G4int sSizeMask;
+    G4MTGEOM_DLL static const G4int sAxisMask;
+    G4MTGEOM_DLL static const G4int sAreaMask;
 
   protected:
 

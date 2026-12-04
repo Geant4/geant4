@@ -93,7 +93,7 @@ void plot()
 
   system ("rm -rf GRAS_tmp.csv");
   std::ofstream csv("GRAS_tmp.csv");
-  
+
   // REMINDER: GRAS CSV FORMAT
   /*
   'eventID','',    1,'Event ID'
@@ -119,8 +119,8 @@ void plot()
   for (Int_t j=0;j<ntuple->GetEntries(); j++)
   {
     ntuple->GetEntry(j);
-    
-    csv 
+
+    csv
     << "       "
     << j+1 << "," << "             "
     << 1 << "," << "             "

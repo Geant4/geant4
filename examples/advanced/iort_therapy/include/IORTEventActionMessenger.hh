@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -37,30 +37,30 @@
 //
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
-#ifndef IORTEventActionMessenger_h
-#define IORTEventActionMessenger_h 1
+#ifndef IORTEVENTACTIONMESSENGER_H
+#define IORTEVENTACTIONMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class IORTEventAction;
 class G4UIdirectory;
 class G4UIcmdWithAString;
 class G4UIcmdWithAnInteger;
 
-class IORTEventActionMessenger: public G4UImessenger
+class IORTEventActionMessenger : public G4UImessenger
 {
-public:
-  IORTEventActionMessenger(IORTEventAction*);
-  ~IORTEventActionMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-private:
-  IORTEventAction*          eventAction;
-  G4UIdirectory*        eventDir;        
-  G4UIcmdWithAString*   DrawCmd;
-  G4UIcmdWithAnInteger* PrintCmd;    
+  public:
+    IORTEventActionMessenger(IORTEventAction*);
+    ~IORTEventActionMessenger();
+
+    void SetNewValue(G4UIcommand*, G4String);
+
+  private:
+    IORTEventAction* eventAction;
+    G4UIdirectory* eventDir;
+    G4UIcmdWithAString* DrawCmd;
+    G4UIcmdWithAnInteger* PrintCmd;
 };
 
 #endif

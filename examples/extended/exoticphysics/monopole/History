@@ -8,7 +8,7 @@ be used as a substitute for writing good git commit messages!
 ## 2022-10-24 I. Hrivnacova (monopole-V11-00-03)
 - Coding guidelines: start data members with 'f' (PrimaryGeneratorAction);
   use G4int, G4double
-  
+
 ## 2022-04-19 Jonas Hahnfeld (monopole-V11-00-02)
 - `G4MonopoleTransportation`: Set step status on volume boundary
 
@@ -212,4 +212,3 @@ Macro review and code clean-up:
 
 16 August 07: V.Ivant (monopole-V09-00-00)
 - First release
-

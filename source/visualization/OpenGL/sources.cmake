@@ -4,7 +4,7 @@
 # The base set of G4OpenGL classes are all private because fundamentally they
 # are never exposed outside of the category.
 geant4_add_module(G4OpenGL
-  PRIVATE_HEADERS 
+  PRIVATE_HEADERS
     G4gl2ps.hh
     G4OpenGL.hh
     G4OpenGLFontBaseStore.hh
@@ -29,7 +29,7 @@ geant4_add_module(G4OpenGL
     G4OpenGLViewerMessenger.cc
     G4OpenGLTransform3D.cc
     G4VisFeaturesOfOpenGL.cc
-    G4gl2ps.cc) 
+    G4gl2ps.cc)
 
 geant4_module_link_libraries(G4OpenGL
   PUBLIC
@@ -50,7 +50,7 @@ if(GEANT4_USE_OPENGL_X11)
     PUBLIC_HEADERS
       G4OpenGLImmediateX.hh
       G4OpenGLStoredX.hh
-    PRIVATE_HEADERS 
+    PRIVATE_HEADERS
       G4OpenGLImmediateXViewer.hh
       G4OpenGLStoredXViewer.hh
       G4OpenGLXViewer.hh
@@ -144,8 +144,8 @@ if(GEANT4_USE_OPENGL_X11 OR GEANT4_USE_XM)
     geant4_module_link_libraries(G4OpenGL PRIVATE XQuartzGL::GL)
   else()
     geant4_module_link_libraries(G4OpenGL PRIVATE OpenGL::GL)
-  endif() 
-endif()  
+  endif()
+endif()
 
 #----------------------------------------------------------------------------
 # Add Qt OpenGL support if requested
@@ -174,13 +174,13 @@ if(GEANT4_USE_QT)
       G4OpenGLStoredQtViewer.cc)
 
   # Add the definitions (G4OpenGL.hh, G4OpenGLViewer.cc)
-  geant4_module_compile_definitions(G4OpenGL 
+  geant4_module_compile_definitions(G4OpenGL
     PUBLIC G4VIS_USE_OPENGLQT
     PRIVATE G4VIS_BUILD_OPENGLQT_DRIVER)
 
   # Add in Qt libraries and geant4 modules
   geant4_module_link_libraries(G4OpenGL
-    PRIVATE 
+    PRIVATE
       G4UIimplementation
       OpenGL::GL
       Qt${QT_VERSION_MAJOR}::OpenGL
@@ -223,7 +223,6 @@ if(GEANT4_USE_OPENGL_WIN32)
   geant4_module_compile_definitions(G4OpenGL
     PUBLIC G4VIS_USE_OPENGLWIN32
     PRIVATE G4VIS_BUILD_OPENGLWIN32_DRIVER)
-  
+
   geant4_module_link_libraries(G4OpenGL PRIVATE OpenGL::GL)
 endif()
-

@@ -38,6 +38,23 @@ class G4UIcmdWithAnInteger;
 class G4UIcmdWithADouble;
 class G4UIcmdWithAString;
 
+class G4VisCommandSetAColour : public G4VVisCommand
+{
+  public:
+
+    G4VisCommandSetAColour(const G4String& item = "", const G4String& defaultColour = "white");
+    virtual ~G4VisCommandSetAColour();
+    G4String GetCurrentValue(G4UIcommand* command);
+    void SetNewValue(G4UIcommand* command, G4String newValue);
+
+  private:
+
+    G4String fItem;
+    G4VisCommandSetAColour(const G4VisCommandSetAColour&);
+    G4VisCommandSetAColour& operator=(const G4VisCommandSetAColour&);
+    G4UIcommand* fpCommand;
+};
+
 class G4VisCommandSetArrow3DLineSegmentsPerCircle : public G4VVisCommand
 {
   public:
@@ -53,22 +70,6 @@ class G4VisCommandSetArrow3DLineSegmentsPerCircle : public G4VVisCommand
     G4VisCommandSetArrow3DLineSegmentsPerCircle&
     operator=(const G4VisCommandSetArrow3DLineSegmentsPerCircle&);
     G4UIcmdWithAnInteger* fpCommand;
-};
-
-class G4VisCommandSetColour : public G4VVisCommand
-{
-  public:
-
-    G4VisCommandSetColour();
-    virtual ~G4VisCommandSetColour();
-    G4String GetCurrentValue(G4UIcommand* command);
-    void SetNewValue(G4UIcommand* command, G4String newValue);
-
-  private:
-
-    G4VisCommandSetColour(const G4VisCommandSetColour&);
-    G4VisCommandSetColour& operator=(const G4VisCommandSetColour&);
-    G4UIcommand* fpCommand;
 };
 
 class G4VisCommandSetExtentForField : public G4VVisCommand
@@ -101,22 +102,6 @@ class G4VisCommandSetLineWidth : public G4VVisCommand
     G4VisCommandSetLineWidth(const G4VisCommandSetLineWidth&);
     G4VisCommandSetLineWidth& operator=(const G4VisCommandSetLineWidth&);
     G4UIcmdWithADouble* fpCommand;
-};
-
-class G4VisCommandSetTextColour : public G4VVisCommand
-{
-  public:
-
-    G4VisCommandSetTextColour();
-    virtual ~G4VisCommandSetTextColour();
-    G4String GetCurrentValue(G4UIcommand* command);
-    void SetNewValue(G4UIcommand* command, G4String newValue);
-
-  private:
-
-    G4VisCommandSetTextColour(const G4VisCommandSetTextColour&);
-    G4VisCommandSetTextColour& operator=(const G4VisCommandSetTextColour&);
-    G4UIcommand* fpCommand;
 };
 
 class G4VisCommandSetTextLayout : public G4VVisCommand

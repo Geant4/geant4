@@ -35,9 +35,9 @@ The structure of this example is very similar to the example ch1.
 ch3 includes a straight W crystal and a detector positioned behind it.
 The incoming photon beam is set up in macro run.mac.
 
-One can also use the Geant4 GUI by launching the code without specifying a macro file. 
-In this case, the visualization setup is automatically loaded through the vis.mac and 
-init_vis.mac macro files. The initial beam distribution in this setup will be identical 
+One can also use the Geant4 GUI by launching the code without specifying a macro file.
+In this case, the visualization setup is automatically loaded through the vis.mac and
+init_vis.mac macro files. The initial beam distribution in this setup will be identical
 to that in run.mac.
 
 The example does not include any input of the model or geometry parameters

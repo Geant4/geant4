@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This example demonstrates usage of optical physics. 
+This example demonstrates usage of optical physics.
 
 ## Geometry and primary particle
 
@@ -10,7 +10,7 @@ The main volume is a box of LXe. PMTs are placed around the outside. There
 may be a reflective sphere placed inside the box, and a wavelength shifting
 slab and fibers.
 
-The geometry implementation is different from many of the other examples. 
+The geometry implementation is different from many of the other examples.
 See the discussion below.
 
 G4ParticleGun creates the primary particle. The type of particle is selectable
@@ -83,7 +83,7 @@ rotation, translation, and mother volumes.
                   LXeDetectorConstruction* c);
 ```
 
-Also necessary are the pMany and pCopyNo variables with the same usage as in 
+Also necessary are the pMany and pCopyNo variables with the same usage as in
 G4PVPlacement. Additionally, the detector construction must be passed to the
 main volume as a way to communicate the many parameters to the volume and its
 sub-volumes. The communication is done from the CopyValues() function which
@@ -98,7 +98,7 @@ the SetLogicalVolume() function.
 
 To handle instances of the same type of volume, a new logical volume should not
 be defined for each one. Instead, the logical volume is kept as a static member
-and defined only once. 
+and defined only once.
 
 ```cpp
     if (!housing_log || updated) {
@@ -117,7 +117,7 @@ logical volume made.
 This example allows the user to modify the geometry definition at runtime. This
 is accomplished through LXeDetectorMessenger, a derived class of G4UImessenger.
 The commands it adds change variables stored in LXeDetectorConstructor that
-are used when constructing the geometry. 
+are used when constructing the geometry.
 
 ```cpp
     void LXeDetectorConstruction::UpdateGeometry(){
@@ -152,7 +152,7 @@ skin of the volume.
     new G4LogicalSkinSurface("photocath_surf",photocath_log,photocath_opsurf);
 ```
 
-A normal sensitive detector would have its ProcessHits 
+A normal sensitive detector would have its ProcessHits
 function called for each step by a particle inside the volume. So, to record
 these hits with a sensitive detector we watched the status of the OpBoundary
 process from the stepping manager whenever a photon hit the sensitive volume
@@ -166,7 +166,7 @@ from G4SDManager and call its ProcessHits function.
     //Prior to Geant4.6.0-p1 this would not have been enough to check
     if(thePostPoint->GetStepStatus()==fGeomBoundary){
       switch(boundaryStatus){
-      //...    
+      //...
         case Detection: //Note, this assumes that the volume causing detection
                         //is the photocathode because it is the only one with
                   //non-zero efficiency
@@ -228,7 +228,7 @@ In this case, it is done in Draw function of a PMT hit but it can be placed
 anywhere. The logic to decide if it should be drawn or not may be similar to
 the logic used in choosing which trajectories to draw.
 
-See /LXe/detector/volumes/sphere in "UI commands" below for info on what 
+See /LXe/detector/volumes/sphere in "UI commands" below for info on what
 trajectories are drawn in this simulation.
 
 ## Saving random engine seeds
@@ -243,8 +243,8 @@ G4RunManager::SetRandomNumberStore(G4bool)
 ```
 
 When set to true, this causes the run manager to write the seed for the
-beginning of the current run to CurrentRun.rndm and the current event to 
-CurrentEvent.rndm. However, at the beginning of each event this file will be 
+beginning of the current run to CurrentRun.rndm and the current event to
+CurrentEvent.rndm. However, at the beginning of each event this file will be
 overwritten with the new event. To keep a copy for a particular event there is
 a function to copy this file to "run###evt###.rndm".
 
@@ -298,19 +298,19 @@ not be highlighted at the end of the event.
 /LXe/oneStepPrimaries <bool>
 ```
 - This causes primary particles to be killed after going only one step inside
-the scintillator volume. This is useful to view the photons generated during 
+the scintillator volume. This is useful to view the photons generated during
 the initial conversion of the primary particle.
 
 ```
 /LXe/forceDrawPhotons <bool>
 ```
-- Forces all optical photon trajectories to be drawn at the end of the event 
+- Forces all optical photon trajectories to be drawn at the end of the event
 regardless of the scheme mentioned in /LXe/detector/volumes/sphere below.
 
 ```
 /LXe/forceDrawNoPhotons <bool>
 ```
-- Forces all optical photon trajectories to NOT be drawn at the end of the 
+- Forces all optical photon trajectories to NOT be drawn at the end of the
 event regardless of the scheme mentioned in /LXe/detector/volumes/sphere below.
 - If /LXe/forceDrawPhotons is set to true, this has no effect.
 
@@ -352,7 +352,7 @@ geometry uses a default value of 15 fibers.
 /LXe/detector/MainScintYield <double>
 ```
 - Sets the yield factor for the scintillation process of main volume. This is cumulative with
-the yield factor set on individual materials. Set to 0 to produce no 
+the yield factor set on individual materials. Set to 0 to produce no
 scintillation photons.
 
 ```

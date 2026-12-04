@@ -45,8 +45,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef F03SteppingVerbose_h
-#define F03SteppingVerbose_h 1
+#ifndef F03STEPPINGVERBOSE_H
+#define F03STEPPINGVERBOSE_H
 
 #include "G4SteppingVerbose.hh"
 

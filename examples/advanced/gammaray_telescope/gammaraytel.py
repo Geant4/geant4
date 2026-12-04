@@ -1,15 +1,15 @@
 
 # Creating a memory-mapped tree
 
-tree=tf.create()                                                 
+tree=tf.create()
 
 # Creating a histogram factory mapped to the tree
 
-hf=af.createHistogramFactory( tree )                             
+hf=af.createHistogramFactory( tree )
 
 # Open an existing HBook file
 
-treeHBook=tf.create("gammaraytel.hbook", "hbook", 1, 0 )              
+treeHBook=tf.create("gammaraytel.hbook", "hbook", 1, 0 )
 
 # Mounting the hbook tree under the master memory tree.
 
@@ -47,11 +47,3 @@ del hf
 del tree
 del treeHBook
 exit()
-
-
-
-
-
-
-
-

@@ -200,13 +200,17 @@ class G4BooleanSolid : public G4VSolid
      */
     void GetListOfPrimitives(std::vector<std::pair<G4VSolid*, G4Transform3D>>&,
                              const G4Transform3D&) const;
-    //
 
     /**
      * Stacks the polyhedra for processing.
      *  @returns A pointer to the top polyhedron.
      */
     G4Polyhedron* StackPolyhedron(HepPolyhedronProcessor&, const G4VSolid*) const;
+
+    /**
+     * Condition distant entry queries; -1 means no shift is needed.
+     */
+    G4double DistanceToInFar(const G4ThreeVector& p, const G4ThreeVector& v) const;
 
   protected:
 

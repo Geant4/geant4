@@ -167,8 +167,8 @@ class Par04InferenceSetup
     /// @param[out] aDepositsEnergies of inferred energies deposited in the
     /// detector
     /// @param[in] aParticleEnergy Energy of initial particle
-    void GetEnergies(std::vector<G4double>& aEnergies, G4double aParticleEnergy,
-                   G4float aTheta, G4float aPhi);
+    void GetEnergies(std::vector<G4double>& aEnergies, G4double aParticleEnergy, G4float aTheta,
+                     G4float aPhi);
 
     /// Calculate positions
     /// @param[out] aDepositsPositions Vector of positions corresponding to

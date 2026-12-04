@@ -74,6 +74,11 @@ class G4GDMLWrite
     //
     // Set the flag to allow overwriting of the output GDML file
 
+    void SetHighPrecisionExport(G4bool flag);
+    //
+    // Use 18 significant digits for floating-point output.
+    // Disabled by default, preserving the historical output precision.
+
     static void SetAddPointerToName(G4bool);
     //
     // Specify if to add or not memory addresses to IDs.
@@ -128,6 +133,7 @@ class G4GDMLWrite
 
     G4GDMLAuxListType auxList;
     G4bool overwriteOutputFile = false;
+    G4bool highPrecisionExport = false;
 };
 
 #endif

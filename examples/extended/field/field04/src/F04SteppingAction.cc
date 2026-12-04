@@ -42,16 +42,19 @@ void F04SteppingAction::UserSteppingAction(const G4Step* theStep)
   G4Track* theTrack = theStep->GetTrack();
 
   // Get pointers to test volumes (only once)
-  if (!fTargetVolume) {
+  if (!fTargetVolume)
+  {
     fTargetVolume = G4LogicalVolumeStore::GetInstance()->GetVolume("Target");
     fTestPlaneVolume = G4LogicalVolumeStore::GetInstance()->GetVolume("TestPlane");
   }
 
-  if (theTrack->GetParentID() == 0) {
+  if (theTrack->GetParentID() == 0)
+  {
     // This is a primary track
     G4LogicalVolume* theVolume =
       theStep->GetPreStepPoint()->GetPhysicalVolume()->GetLogicalVolume();
-    if (theVolume != fTargetVolume) {
+    if (theVolume != fTargetVolume)
+    {
       theTrack->SetTrackStatus(fStopAndKill);
       return;
     }
@@ -67,12 +70,14 @@ void F04SteppingAction::UserSteppingAction(const G4Step* theStep)
   G4LogicalVolume* thePostLV = nullptr;
   G4StepPoint* thePostPoint = theStep->GetPostStepPoint();
 
-  if (thePostPoint) {
+  if (thePostPoint)
+  {
     G4VPhysicalVolume* thePostPV = thePostPoint->GetPhysicalVolume();
     if (thePostPV) thePostLV = thePostPV->GetLogicalVolume();
   }
 
-  if (thePostLV == fTestPlaneVolume && thePreLV != fTestPlaneVolume) {
+  if (thePostLV == fTestPlaneVolume && thePreLV != fTestPlaneVolume)
+  {
     //     G4double x = theTrack->GetPosition().x();
     //     G4double y = theTrack->GetPosition().y();
 
@@ -89,8 +94,10 @@ void F04SteppingAction::UserSteppingAction(const G4Step* theStep)
 
   auto trackInformation = (F04UserTrackInformation*)theTrack->GetUserInformation();
 
-  if (trackInformation->GetTrackStatusFlag() != reverse) {
-    if (thePreLV != fTargetVolume) {
+  if (trackInformation->GetTrackStatusFlag() != reverse)
+  {
+    if (thePreLV != fTargetVolume)
+    {
       if (theTrack->GetMomentumDirection().z() > 0.0
           && theTrack->GetVertexMomentumDirection().z() < 0.0)
       {
@@ -100,11 +107,13 @@ void F04SteppingAction::UserSteppingAction(const G4Step* theStep)
   }
 
   // check if it is alive
-  if (theTrack->GetTrackStatus() == fAlive) {
+  if (theTrack->GetTrackStatus() == fAlive)
+  {
     return;
   }
 
-  if (thePostPoint->GetProcessDefinedStep() != nullptr) {
+  if (thePostPoint->GetProcessDefinedStep() != nullptr)
+  {
     if (thePostPoint->GetProcessDefinedStep()->GetProcessName() != "Decay") return;
   }
 }

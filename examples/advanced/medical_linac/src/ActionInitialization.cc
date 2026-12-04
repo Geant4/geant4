@@ -31,6 +31,7 @@
 // (2) Univ. La Sapienza and INFN Roma, Italy
 
 #include "ActionInitialization.hh"
+
 #include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
 #include "StackingAction.hh"
@@ -38,11 +39,11 @@
 
 void ActionInitialization::Build() const
 {
-	SetUserAction(new PrimaryGeneratorAction());
-	RunAction* theRunAction = new RunAction();
-	SetUserAction(theRunAction);
-	SetUserAction(new StackingAction());
-	SetUserAction(new SteppingAction());
+  SetUserAction(new PrimaryGeneratorAction());
+  RunAction* theRunAction = new RunAction();
+  SetUserAction(theRunAction);
+  SetUserAction(new StackingAction());
+  SetUserAction(new SteppingAction());
 }
 
 void ActionInitialization::BuildForMaster() const

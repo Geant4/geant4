@@ -172,7 +172,8 @@ void G4EmPenelopePhysicsMI::ConstructParticle()
 
 void G4EmPenelopePhysicsMI::ConstructProcess()
 {
-  if (fVerbose > 1) {
+  if (fVerbose > 1)
+  {
     G4cout << "### " << GetPhysicsName() << " Construct Processes " << G4endl;
   }
 
@@ -205,12 +206,15 @@ void G4EmPenelopePhysicsMI::ConstructProcess()
 
   // Add Penelope EM Processes
   G4ParticleTable* table = G4ParticleTable::GetParticleTable();
-  for (const auto& particleName : fPartList.PartNames()) {
+  for (const auto& particleName : fPartList.PartNames())
+  {
     G4ParticleDefinition* particle = table->FindParticle(particleName);
-    if (!particle) {
+    if (!particle)
+    {
       continue;
     }
-    if (particleName == "gamma") {
+    if (particleName == "gamma")
+    {
       // Photo-electric effect
       G4PhotoElectricEffect* thePhotoElectricEffect = new G4PhotoElectricEffect();
       G4PenelopePhotoElectricModel* thePEPenelopeModel = new G4PenelopePhotoElectricModel();
@@ -240,7 +244,8 @@ void G4EmPenelopePhysicsMI::ConstructProcess()
       theRayleigh->SetEmModel(theRayleighPenelopeModel);
       ph->RegisterProcess(theRayleigh, particle);
     }
-    else if (particleName == "e-") {
+    else if (particleName == "e-")
+    {
       // multiple scattering
       G4eMultipleScattering* msc = new G4eMultipleScattering;
       G4UrbanMscModel* msc1 = new G4UrbanMscModel();
@@ -276,7 +281,8 @@ void G4EmPenelopePhysicsMI::ConstructProcess()
       ph->RegisterProcess(eBrem, particle);
       ph->RegisterProcess(ss, particle);
     }
-    else if (particleName == "e+") {
+    else if (particleName == "e+")
+    {
       // multiple scattering
       G4eMultipleScattering* msc = new G4eMultipleScattering;
       G4UrbanMscModel* msc1 = new G4UrbanMscModel();
@@ -319,7 +325,8 @@ void G4EmPenelopePhysicsMI::ConstructProcess()
       ph->RegisterProcess(eAnni, particle);
       ph->RegisterProcess(ss, particle);
     }
-    else if (particleName == "mu+" || particleName == "mu-") {
+    else if (particleName == "mu+" || particleName == "mu-")
+    {
       G4MuIonisation* muIoni = new G4MuIonisation();
       muIoni->SetStepFunction(0.2, 50 * um);
 
@@ -329,7 +336,8 @@ void G4EmPenelopePhysicsMI::ConstructProcess()
       ph->RegisterProcess(mup, particle);
       ph->RegisterProcess(new G4CoulombScattering(), particle);
     }
-    else if (particleName == "alpha" || particleName == "He3") {
+    else if (particleName == "alpha" || particleName == "He3")
+    {
       G4hMultipleScattering* msc = new G4hMultipleScattering();
       G4ionIonisation* ionIoni = new G4ionIonisation();
       ionIoni->SetStepFunction(0.1, 10 * um);
@@ -338,7 +346,8 @@ void G4EmPenelopePhysicsMI::ConstructProcess()
       ph->RegisterProcess(ionIoni, particle);
       ph->RegisterProcess(pnuc, particle);
     }
-    else if (particleName == "GenericIon") {
+    else if (particleName == "GenericIon")
+    {
       G4ionIonisation* ionIoni = new G4ionIonisation();
       ionIoni->SetEmModel(new G4IonParametrisedLossModel());
       ionIoni->SetStepFunction(0.1, 1 * um);
@@ -347,7 +356,8 @@ void G4EmPenelopePhysicsMI::ConstructProcess()
       ph->RegisterProcess(ionIoni, particle);
       ph->RegisterProcess(pnuc, particle);
     }
-    else if (particleName == "pi+" || particleName == "pi-") {
+    else if (particleName == "pi+" || particleName == "pi-")
+    {
       G4hMultipleScattering* pimsc = new G4hMultipleScattering();
       G4hIonisation* hIoni = new G4hIonisation();
       hIoni->SetStepFunction(0.2, 50 * um);
@@ -357,7 +367,8 @@ void G4EmPenelopePhysicsMI::ConstructProcess()
       ph->RegisterProcess(pib, particle);
       ph->RegisterProcess(pip, particle);
     }
-    else if (particleName == "kaon+" || particleName == "kaon-") {
+    else if (particleName == "kaon+" || particleName == "kaon-")
+    {
       G4hMultipleScattering* kmsc = new G4hMultipleScattering();
       G4hIonisation* hIoni = new G4hIonisation();
       hIoni->SetStepFunction(0.2, 50 * um);
@@ -367,7 +378,8 @@ void G4EmPenelopePhysicsMI::ConstructProcess()
       ph->RegisterProcess(kb, particle);
       ph->RegisterProcess(kp, particle);
     }
-    else if (particleName == "proton" || particleName == "anti_proton") {
+    else if (particleName == "proton" || particleName == "anti_proton")
+    {
       G4hMultipleScattering* pmsc = new G4hMultipleScattering();
       G4hIonisation* hIoni = new G4hIonisation();
       hIoni->SetStepFunction(0.2, 50 * um);

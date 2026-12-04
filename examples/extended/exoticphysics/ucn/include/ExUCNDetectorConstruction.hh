@@ -26,8 +26,8 @@
 /// \file ExUCNDetectorConstruction.hh
 /// \brief Definition of the ExUCNDetectorConstruction class
 
-#ifndef ExUCNDetectorConstruction_h
-#define ExUCNDetectorConstruction_h 1
+#ifndef EXUCNDETECTORCONSTRUCTION_H
+#define EXUCNDETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"

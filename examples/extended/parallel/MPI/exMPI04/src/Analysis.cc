@@ -48,7 +48,8 @@ G4ThreadLocal Analysis* the_analysis = 0;
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 Analysis* Analysis::GetAnalysis()
 {
-  if (!the_analysis) {
+  if (!the_analysis)
+  {
     the_analysis = new Analysis();
     G4AutoDelete::Register(the_analysis);
   }
@@ -93,7 +94,8 @@ void Analysis::Book()
   fdose_map_prof = mgr->CreateP2("dose_map_prof", "Dose distribution", 300, 0, 30 * cm, 80, -4 * cm,
                                  4 * cm, 0, 100 * MeV, "cm", "cm", "MeV");
 
-  if (fUseNtuple) {
+  if (fUseNtuple)
+  {
     mgr->CreateNtuple("Dose", "Dose distribution");  // ntuple Id = 0
     mgr->CreateNtupleDColumn("pz");
     mgr->CreateNtupleDColumn("px");
@@ -131,7 +133,8 @@ void Analysis::Close(G4bool reset)
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void Analysis::FillIncident(const G4ThreeVector& p)
 {
-  if (!fincidentFlag) {
+  if (!fincidentFlag)
+  {
     G4AnalysisManager* mgr = G4AnalysisManager::Instance();
     mgr->FillH2(fincident_map, p.x(), p.y());
     mgr->FillH1(fincident_x_hist, p.x());
@@ -143,19 +146,22 @@ void Analysis::FillIncident(const G4ThreeVector& p)
 void Analysis::FillDose(const G4ThreeVector& p, G4double dedx)
 {
   const G4double dxy = 10. * mm;
-  if (std::abs(p.y()) < dxy) {
+  if (std::abs(p.y()) < dxy)
+  {
     G4AnalysisManager* mgr = G4AnalysisManager::Instance();
     const G4double Z0 = 25. * cm;
 
     mgr->FillH2(fdose_map, p.z() + Z0, p.x(), dedx / GeV);
     mgr->FillP2(fdose_map_prof, p.z() + Z0, p.x(), dedx);
     mgr->FillH3(fdose_map3d, p.z() + Z0, p.x(), p.y(), dedx / GeV);
-    if (std::abs(p.x()) < dxy) {
+    if (std::abs(p.x()) < dxy)
+    {
       mgr->FillH1(fdose_hist, p.z() + Z0, dedx / GeV);
       mgr->FillP1(fdose_prof, p.z() + Z0, dedx);
     }
 
-    if (fUseNtuple) {
+    if (fUseNtuple)
+    {
       // the same fill frequency as H2 "dose_map"
       mgr->FillNtupleDColumn(0, p.z() + Z0);
       mgr->FillNtupleDColumn(1, p.x());

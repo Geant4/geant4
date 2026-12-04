@@ -48,7 +48,8 @@ CalorHitsCollection* EventAction::GetHitsCollection(G4int hcID, const G4Event* e
 {
   auto hitsCollection = static_cast<CalorHitsCollection*>(event->GetHCofThisEvent()->GetHC(hcID));
 
-  if (!hitsCollection) {
+  if (!hitsCollection)
+  {
     G4ExceptionDescription msg;
     msg << "Cannot access hitsCollection ID " << hcID;
     G4Exception("EventAction::GetHitsCollection()", "MyCode0003", FatalException, msg);
@@ -79,7 +80,8 @@ void EventAction::BeginOfEventAction(const G4Event* /*event*/) {}
 void EventAction::EndOfEventAction(const G4Event* event)
 {
   // Get hits collections IDs (only once)
-  if (fAbsHCID == -1) {
+  if (fAbsHCID == -1)
+  {
     fAbsHCID = G4SDManager::GetSDMpointer()->GetCollectionID("AbsorberHitsCollection");
     fGapHCID = G4SDManager::GetSDMpointer()->GetCollectionID("GapHitsCollection");
   }
@@ -96,7 +98,8 @@ void EventAction::EndOfEventAction(const G4Event* event)
   //
   auto eventID = event->GetEventID();
   auto printModulo = G4RunManager::GetRunManager()->GetPrintProgress();
-  if ((printModulo > 0) && (eventID % printModulo == 0)) {
+  if ((printModulo > 0) && (eventID % printModulo == 0))
+  {
     PrintEventStatistics(absoHit->GetEdep(), absoHit->GetTrackLength(), gapHit->GetEdep(),
                          gapHit->GetTrackLength());
     G4cout << "--> End of event: " << eventID << "\n" << G4endl;

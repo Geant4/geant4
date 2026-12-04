@@ -26,23 +26,47 @@
 //
 // G4TessellatedSolid implementation
 //
-// 31.10.2004, P R Truscott, QinetiQ Ltd, UK - Created.
-// 17.09.2007, P R Truscott, QinetiQ Ltd & Richard Holmberg
-//                    Updated extensively prior to this date to deal with
-//                    concaved tessellated surfaces, based on the algorithm
-//                    of Richard Holmberg.  This had been slightly modified
-//                    to determine with inside the geometry by projecting
-//                    random rays from the point provided.  Now random rays
-//                    are predefined rather than making use of random
-//                    number generator at run-time.
-// 12.10.2012, M Gayer, CERN, complete rewrite reducing memory
-//                    requirements more than 50% and speedup by a factor of
-//                    tens or more depending on the number of facets, thanks
-//                    to voxelization of surface and improvements.
-//                    Speedup factor of thousands for solids with number of
-//                    facets in hundreds of thousands.
-// 23.10.2016, E Tcherniaev, reimplemented CalculateExtent() to make
-//                    use of G4BoundingEnvelope.
+// Closing the solid builds cached facet geometry and a hybrid median/surface-
+// area hierarchy. Twelve-bin splits must improve the median cost by more than
+// 10%; small nodes and depths of 24 or more use median splits. No hierarchy is
+// built below eight facets or for extremely ill-conditioned facets.
+//
+// Nearest-surface queries visit nearer bounds first and evaluate finite facets
+// at leaves. Safety is a finite-surface distance, not a bounding-box distance;
+// the hierarchy returns zero within half the surface tolerance.
+// SurfaceNormal first searches the surface band, then uses the nearest facet.
+//
+// Inside normally uses the nearest face's material side for strictly interior
+// projections. On large meshes, costly nearest searches switch to an oriented
+// axial ray, with finite-facet surface checks in the same traversal. Near-surface
+// searches retain the nearest-face path; ambiguous crossings, tangencies and
+// misses retain nearest-face/alternate-ray fallbacks. Classification supports
+// concavity, cavities, handles and disconnected components.
+//
+// Directional traversal uses padded bounds and the existing facet intersection
+// kernels. Voxel entry/exit traversal remains below 4,096/64 facets respectively,
+// or when no hierarchy is available. Hierarchy query scratch uses bounded local
+// stacks; the legacy fallbacks retain their original traversal and storage.
+// During closure, temporary directional support bounds accelerate supporting-
+// plane certification without increasing retained memory.
+//
+// Original author: P.R.Truscott, QinetiQ Ltd (UK) - 31.10.2004
+//
+// CHANGE HISTORY
+// --------------
+//
+// 17.09.2007, P.R.Truscott, QinetiQ Ltd & Richard Holmberg
+//             Random rays are predefined rather than making use of random
+//             number generator at run-time.
+// 12.10.2012, M.Gayer, CERN
+//             Complete rewrite reducing memory requirements more than 50%
+//             and speedup with voxelization of surface.
+// 23.10.2016, E.Tcherniaev, CERN
+//             Reimplemented CalculateExtent() to make use of G4BoundingEnvelope.
+// 09.09.2026, G.Cosmo, CERN
+//             Accelerated Inside, normals, finite-surface safety and exact
+//             distances using a facet hierarchy and cached geometry; reduced
+//             closure work and memory. Improved scaling on number of facets.
 // --------------------------------------------------------------------
 
 #include "G4TessellatedSolid.hh"
@@ -54,8 +78,10 @@
 #  include "G4BoundingEnvelope.hh"
 #  include "G4GeometryTolerance.hh"
 #  include "G4PhysicalConstants.hh"
+#  include "G4QuadrangularFacet.hh"
 #  include "G4QuickRand.hh"
 #  include "G4SystemOfUnits.hh"
+#  include "G4TriangularFacet.hh"
 #  include "G4VGraphicsScene.hh"
 #  include "G4VisExtent.hh"
 #  include "G4VoxelLimits.hh"
@@ -63,24 +89,22 @@
 #  include "geomdefs.hh"
 
 #  include <algorithm>
-#  include <fstream>
-#  include <iomanip>
+#  include <array>
 #  include <iostream>
-#  include <list>
-#  include <random>
+#  include <limits>
+#  include <numeric>
 #  include <stack>
 
 namespace
 {
-G4Mutex polyhedronMutex = G4MUTEX_INITIALIZER;
 G4Mutex tessMutex = G4MUTEX_INITIALIZER;
-}  // namespace
+}
 
 using namespace std;
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-// Standard contructor has blank name and defines no fFacets.
+// Default constructor: name "dummy", no facets.
 //
 G4TessellatedSolid::G4TessellatedSolid() : G4VSolid("dummy")
 {
@@ -89,8 +113,7 @@ G4TessellatedSolid::G4TessellatedSolid() : G4VSolid("dummy")
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-// Alternative constructor. Simple define name and geometry type - no fFacets
-// to detine.
+// Named constructor: initialises an empty solid.
 //
 G4TessellatedSolid::G4TessellatedSolid(const G4String& name) : G4VSolid(name)
 {
@@ -99,8 +122,7 @@ G4TessellatedSolid::G4TessellatedSolid(const G4String& name) : G4VSolid(name)
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-// Fake default constructor - sets only member data and allocates memory
-//                            for usage restricted to object persistency.
+// Constructor reserved for object persistency; initialises an empty solid.
 //
 G4TessellatedSolid::G4TessellatedSolid(__void__& a) : G4VSolid(a)
 {
@@ -179,6 +201,14 @@ void G4TessellatedSolid::DeleteObjects()
     delete fFacets[i];
   }
   fFacets.clear();
+  fFacetList.clear();
+  fVoxels.Clear();
+  fInsides.Clear();
+  fVertexList.clear();
+  fExtremeFacets.clear();
+  fFacetPlanes.clear();
+  fFacetTree.clear();
+  fFacetOrder.clear();
   delete fpPolyhedron;
   fpPolyhedron = nullptr;
 }
@@ -188,7 +218,7 @@ void G4TessellatedSolid::DeleteObjects()
 void G4TessellatedSolid::CopyObjects(const G4TessellatedSolid& ts)
 {
   G4ThreeVector reductionRatio;
-  G4int fmaxVoxels = fVoxels.GetMaxVoxels(reductionRatio);
+  G4int fmaxVoxels = ts.fVoxels.GetMaxVoxels(reductionRatio);
   if (fmaxVoxels < 0)
   {
     fVoxels.SetMaxVoxels(reductionRatio);
@@ -212,6 +242,8 @@ void G4TessellatedSolid::CopyObjects(const G4TessellatedSolid& ts)
 
 ///////////////////////////////////////////////////////////////////////////////
 //
+// AddFacet
+//
 // Add a facet to the facet list.
 // Note that you can add, but you cannot delete.
 //
@@ -227,6 +259,8 @@ G4bool G4TessellatedSolid::AddFacet(G4VFacet* aFacet)
   }
   if (aFacet->IsDefined())
   {
+    fCubicVolume = 0.;
+    fSurfaceArea = 0.;
     set<G4VertexInfo, G4VertexComparator>::iterator begin = fFacetList.begin(),
                                                     end = fFacetList.end(), pos, it;
     G4ThreeVector p = aFacet->GetCircumcentre();
@@ -293,6 +327,765 @@ G4bool G4TessellatedSolid::AddFacet(G4VFacet* aFacet)
               "Attempt to add facet not properly defined.");
   aFacet->StreamInfo(G4cout);
   return false;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//
+// BuildFacetTree
+//
+// Immutable, surface-area-split hierarchy. Leaves retain the original facet
+// kernels, including their treatment of tolerance bands and grazing
+// intersections.
+//
+void G4TessellatedSolid::BuildFacetTree()
+{
+  fFacetPlanes.clear();
+  fFacetTree.clear();
+  fFacetOrder.clear();
+  if (fFacets.size() < 8) return;
+  std::vector<FacetTreeNode> bounds(fFacets.size());
+  for (std::size_t i = 0; i < fFacets.size(); ++i)
+  {
+    const auto& facet = *fFacets[i];
+    auto& box = bounds[i];
+    box.lower = box.upper = facet.GetVertex(0);
+    G4double padding = 4. * kCarTolerance;
+    for (G4int j = 0; j < facet.GetNumberOfVertices(); ++j)
+    {
+      for (G4int axis = 0; axis < 3; ++axis)
+      {
+        const auto value = facet.GetVertex(j)[axis];
+        box.lower[axis] = std::min(box.lower[axis], value);
+        box.upper[axis] = std::max(box.upper[axis], value);
+      }
+    }
+    // Cover the barycentric acceptance band of the triangle Intersect kernel,
+    // including elongated triangles, as well as coordinate roundoff.
+    //
+    for (G4int j = 1; j + 1 < facet.GetNumberOfVertices(); ++j)
+    {
+      const auto a = facet.GetVertex(j) - facet.GetVertex(0);
+      const auto b = facet.GetVertex(j + 1) - facet.GetVertex(0);
+      const auto length = std::max({a.mag(), b.mag(), (a - b).mag()});
+      const auto area2 = a.cross(b).mag2();
+
+      // For extremely small/ill-conditioned facets the legacy barycentric
+      // tolerance can extend far beyond the finite polygon. Keep its original
+      // traversal rather than assuming that a finite box bounds accepted hits.
+      //
+      if (area2 <= 0. || kCarTolerance * length * length / area2 >= .0625)
+      {
+        return;
+      }
+      padding = std::max(padding, 64. * kCarTolerance * length * length * length / area2);
+    }
+    for (G4int axis = 0; axis < 3; ++axis)
+    {
+      const auto roundoff = 64. * std::numeric_limits<G4double>::epsilon()
+                            * std::max(std::abs(box.lower[axis]), std::abs(box.upper[axis]));
+      box.padding = std::max(box.padding, padding + roundoff);
+    }
+  }
+
+  // Populate every finite-face cache before making the tree available.
+  // Tree queries can therefore rely on the cached local half spaces.
+  //
+  fFacetPlanes.resize(fFacets.size());
+  for (std::size_t i = 0; i < fFacets.size(); ++i)
+  {
+    const auto& facet = *fFacets[i];
+    auto& data = fFacetPlanes[i];
+    data.anchor = facet.GetVertex(0);
+    data.normal = facet.GetSurfaceNormal();
+    data.count = facet.GetNumberOfVertices();
+    for (G4int j = 0; j < data.count; ++j)
+    {
+      const auto vertex = facet.GetVertex(j);
+      const auto edge = facet.GetVertex((j + 1) % data.count) - vertex;
+      data.inward[j] = data.normal.cross(edge).unit();
+      data.offset[j] = data.inward[j].dot(vertex - data.anchor);
+    }
+  }
+  fFacetOrder.resize(fFacets.size());
+  std::iota(fFacetOrder.begin(), fFacetOrder.end(), 0);
+  fFacetTree.reserve(fFacets.size());
+  BuildFacetNode(0, static_cast<G4int>(fFacets.size()), bounds);
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//
+G4int G4TessellatedSolid::BuildFacetNode(G4int first, G4int last,
+                                         const std::vector<FacetTreeNode>& bounds, G4int depth)
+{
+  const auto index = static_cast<G4int>(fFacetTree.size());
+  fFacetTree.push_back(bounds[fFacetOrder[first]]);
+  for (auto i = first + 1; i < last; ++i)
+  {
+    const auto& box = bounds[fFacetOrder[i]];
+    auto& node = fFacetTree[index];
+    for (G4int axis = 0; axis < 3; ++axis)
+    {
+      node.lower[axis] = std::min(node.lower[axis], box.lower[axis]);
+      node.upper[axis] = std::max(node.upper[axis], box.upper[axis]);
+    }
+    node.padding = std::max(node.padding, box.padding);
+  }
+  if (last - first <= 4)
+  {
+    fFacetTree[index].first = first;
+    fFacetTree[index].count = last - first;
+    return index;
+  }
+  const auto centre = [&](G4int facet, G4int axis) {
+    return .5 * bounds[facet].lower[axis] + .5 * bounds[facet].upper[axis];
+  };
+  const auto extent = fFacetTree[index].upper - fFacetTree[index].lower;
+  const G4int medianAxis =
+    extent.x() > extent.y() ? (extent.x() > extent.z() ? 0 : 2) : (extent.y() > extent.z() ? 1 : 2);
+  G4int middle = first + (last - first) / 2;
+  std::nth_element(fFacetOrder.begin() + first, fFacetOrder.begin() + middle,
+                   fFacetOrder.begin() + last, [&](G4int a, G4int b) {
+                     const auto ca = centre(a, medianAxis), cb = centre(b, medianAxis);
+                     return ca < cb || (ca == cb && a < b);
+                   });
+
+  // Binned surface-area splits avoid grouping large overlapping facet bounds
+  // solely by their centres. No facets are duplicated. Keep leaves of 2--4
+  // facets, so the existing one-node-per-facet reservation remains sufficient.
+  // After 24 levels, median splits bound the remaining depth by 31 for int
+  // facet counts. Every traversal's 64-entry stack therefore remains safe.
+  //
+  if (last - first > 8 && depth < 24)
+  {
+    constexpr G4int nBins = 12;
+    const auto binOf = [&](G4int facet, G4int axis, G4double lo, G4double scale) {
+      return std::min(nBins - 1, static_cast<G4int>((centre(facet, axis) - lo) * scale));
+    };
+    struct Bin
+    {
+        G4ThreeVector lower, upper;
+        G4int count = 0;
+        void Add(const G4ThreeVector& lo, const G4ThreeVector& hi, G4int n)
+        {
+          if (!n)
+          {
+            return;
+          }
+          if (!count)
+          {
+            lower = lo;
+            upper = hi;
+          }
+          else
+          {
+            for (G4int axis = 0; axis < 3; ++axis)
+            {
+              lower[axis] = std::min(lower[axis], lo[axis]);
+              upper[axis] = std::max(upper[axis], hi[axis]);
+            }
+          }
+          count += n;
+        }
+        G4double Cost() const
+        {
+          const auto d = upper - lower;
+          return count * (d.x() * d.y() + d.x() * d.z() + d.y() * d.z());
+        }
+    };
+    Bin medianLeft, medianRight;
+    for (G4int i = first; i < last; ++i)
+    {
+      const auto facet = fFacetOrder[i];
+      (i < middle ? medianLeft : medianRight).Add(bounds[facet].lower, bounds[facet].upper, 1);
+    }
+    G4int bestAxis = -1, bestBin = -1;
+
+    // Avoid disturbing a good balanced split for a marginal area improvement.
+    //
+    G4double bestCost = .9 * (medianLeft.Cost() + medianRight.Cost());
+    G4double bestMin = 0., bestScale = 0.;
+    for (G4int axis = 0; axis < 3; ++axis)
+    {
+      G4double lo = centre(fFacetOrder[first], axis), hi = lo;
+      for (G4int i = first + 1; i < last; ++i)
+      {
+        const auto c = centre(fFacetOrder[i], axis);
+        lo = std::min(lo, c);
+        hi = std::max(hi, c);
+      }
+      if (!(hi > lo))
+      {
+        continue;
+      }
+      const auto scale = nBins / (hi - lo);
+      if (!(scale > 0.) || !std::isfinite(scale))
+      {
+        continue;
+      }
+      std::array<Bin, nBins> bins, suffix;
+      for (G4int i = first; i < last; ++i)
+      {
+        const auto facet = fFacetOrder[i];
+        bins[binOf(facet, axis, lo, scale)].Add(bounds[facet].lower, bounds[facet].upper, 1);
+      }
+      Bin rightBox;
+      for (G4int i = nBins - 1; i >= 0; --i)
+      {
+        rightBox.Add(bins[i].lower, bins[i].upper, bins[i].count);
+        suffix[i] = rightBox;
+      }
+      Bin leftBox;
+      for (G4int i = 0; i < nBins - 1; ++i)
+      {
+        leftBox.Add(bins[i].lower, bins[i].upper, bins[i].count);
+        if (leftBox.count < 2 || suffix[i + 1].count < 2)
+        {
+          continue;
+        }
+        const auto cost = leftBox.Cost() + suffix[i + 1].Cost();
+        if (cost < bestCost)
+        {
+          bestCost = cost;
+          bestAxis = axis;
+          bestBin = i;
+          bestMin = lo;
+          bestScale = scale;
+        }
+      }
+    }
+    if (bestAxis >= 0)
+    {
+      const auto split =
+        std::partition(fFacetOrder.begin() + first, fFacetOrder.begin() + last, [&](G4int facet) {
+          return binOf(facet, bestAxis, bestMin, bestScale) <= bestBin;
+        });
+      middle = static_cast<G4int>(split - fFacetOrder.begin());
+    }
+  }
+  BuildFacetNode(first, middle, bounds, depth + 1);  // Left child immediately follows parent.
+  const auto right = BuildFacetNode(middle, last, bounds, depth + 1);
+  fFacetTree[index].right = right;
+
+  return index;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//
+G4double G4TessellatedSolid::FacetBoxDistance(const FacetTreeNode& node, const G4ThreeVector& p)
+{
+  G4double squared = 0.;
+  for (G4int axis = 0; axis < 3; ++axis)
+  {
+    const auto d = std::max({node.lower[axis] - p[axis], p[axis] - node.upper[axis], 0.});
+    squared += d * d;
+  }
+  return squared;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//
+// FacetBoxEntry
+//
+// In reciprocal mode v contains inverse components; zero still denotes a
+// parallel slab. Callers retain division mode if an inverse is not finite.
+//
+template<G4bool reciprocal>
+G4double G4TessellatedSolid::FacetBoxEntry(const FacetTreeNode& node, const G4ThreeVector& p,
+                                           const G4ThreeVector& v, G4double limit)
+{
+  G4double enter = 0., leave = limit;
+  for (G4int axis = 0; axis < 3; ++axis)
+  {
+    // Explicit parallel-slab handling, also for negative zero.
+    if (v[axis] == 0.)
+    {
+      if (p[axis] < node.lower[axis] - node.padding || p[axis] > node.upper[axis] + node.padding)
+      {
+        return kInfinity;
+      }
+      continue;
+    }
+    auto a = node.lower[axis] - node.padding - p[axis];
+    auto b = node.upper[axis] + node.padding - p[axis];
+    if constexpr (reciprocal)
+    {
+      a *= v[axis];
+      b *= v[axis];
+    }
+    else
+    {
+      a /= v[axis];
+      b /= v[axis];
+    }
+    if (a > b)
+    {
+      std::swap(a, b);
+    }
+    enter = std::max(enter, a);
+    leave = std::min(leave, b);
+    if (enter > leave)
+    {
+      return kInfinity;
+    }
+  }
+  return enter;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//
+// InteriorSurfaceFacet
+//
+// Return a surface facet only when its projection is away from the edges.
+//
+G4int G4TessellatedSolid::InteriorSurfaceFacet(const G4ThreeVector& p) const
+{
+  if (!HasFacetTree())
+  {
+    return -1;
+  }
+  const auto index = SurfaceFacet(p);
+  return index >= 0 && FacetProjectionInside(index, p) ? index : -1;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//
+// SurfaceFacet
+//
+// SurfaceNormal only needs a facet in the surface band, not the global
+// nearest distance. A point-overlap traversal avoids distance ordering and
+// stops at the first verified finite facet. Off-surface normals still use
+// the nearest-facet search below.
+//
+G4int G4TessellatedSolid::SurfaceFacet(const G4ThreeVector& p) const
+{
+  std::array<G4int, 64> stack;
+  G4int size = 0;
+  stack[size++] = 0;
+  while (size)
+  {
+    const auto current = stack[--size];
+    const auto& node = fFacetTree[current];
+    if (p.x() < node.lower.x() - node.padding || p.x() > node.upper.x() + node.padding
+        || p.y() < node.lower.y() - node.padding || p.y() > node.upper.y() + node.padding
+        || p.z() < node.lower.z() - node.padding || p.z() > node.upper.z() + node.padding)
+    {
+      continue;
+    }
+    if (node.count)
+    {
+      for (auto i = node.first; i < node.first + node.count; ++i)
+      {
+        const auto candidate = fFacetOrder[i];
+        if (FacetDistance(candidate, p, kCarTolerance) <= kCarToleranceHalf)
+        {
+          return candidate;
+        }
+      }
+    }
+    else
+    {
+      stack[size++] = current + 1;
+      stack[size++] = node.right;
+    }
+  }
+  return -1;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//
+// NearestFacet
+//
+// Construction bounds the depth below 64, including median fallback levels.
+// One pending sibling per level fits without allocation or shared scratch.
+//
+template<G4bool bounded>
+G4double G4TessellatedSolid::NearestFacet(const G4ThreeVector& p, G4int& index) const
+{
+  struct Pending
+  {
+      G4int index;
+      G4double bound;
+  };
+  std::array<Pending, 64> stack;
+  G4int size = 0;
+  stack[size++] = {0, 0.};
+  G4double distance = kInfinity;
+  index = -1;
+  G4int visited = 0, tested = 0;
+  G4bool budgetActive = bounded;
+  while (size != 0)
+  {
+    if constexpr (bounded)
+    {
+      if (budgetActive && ++visited > 128)
+      {
+        index = -2;  // Classification may switch to a ray; distance is incomplete.
+        return kInfinity;
+      }
+    }
+    const auto pending = stack[--size];
+    if (pending.bound >= distance * distance)
+    {
+      continue;
+    }
+    const auto current = pending.index;
+    const auto& node = fFacetTree[current];
+    if constexpr (bounded)
+    {
+      // A well-separated subtree already justifies ray classification;
+      // descending to its first leaf would add no useful surface information.
+      if (budgetActive && pending.bound > 0. && pending.bound > (node.upper - node.lower).mag2())
+      {
+        index = -2;
+        return kInfinity;
+      }
+    }
+    if (node.count != 0)
+    {
+      if constexpr (bounded)
+      {
+        if (tested == 0 && budgetActive)
+        {
+          // Near-surface probes favour the existing nearest-face search.
+          // Switch algorithms only when the point is well separated from the
+          // first leaf relative to that leaf's size.
+          const auto extent = node.upper - node.lower;
+          const auto diagonalSquared = extent.mag2();
+          budgetActive = pending.bound > 1.e-4 * diagonalSquared;
+        }
+      }
+      for (auto i = node.first; i < node.first + node.count; ++i)
+      {
+        if constexpr (bounded)
+        {
+          if (budgetActive && ++tested > 8)
+          {
+            index = -2;
+            return kInfinity;
+          }
+        }
+        const auto candidate = fFacetOrder[i];
+        const auto d = FacetDistance(candidate, p, distance);
+        if (d < distance || (d == distance && candidate < index))
+        {
+          index = candidate;
+          distance = d;
+          if (d <= kCarToleranceHalf)
+          {
+            return 0.;
+          }
+        }
+      }
+    }
+    else
+    {
+      const auto left = current + 1, right = node.right;
+      const auto dl = FacetBoxDistance(fFacetTree[left], p);
+      const auto dr = FacetBoxDistance(fFacetTree[right], p);
+      if (dl < dr)
+      {
+        if (dr < distance * distance) stack[size++] = {right, dr};
+        if (dl < distance * distance) stack[size++] = {left, dl};
+      }
+      else
+      {
+        if (dl < distance * distance) stack[size++] = {left, dl};
+        if (dr < distance * distance) stack[size++] = {right, dr};
+      }
+    }
+  }
+  return distance;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//
+G4double G4TessellatedSolid::FacetDistance(G4int index, const G4ThreeVector& p,
+                                           G4double limit) const
+{
+  const auto& data = fFacetPlanes[index];
+  const auto distance = std::abs(data.normal.dot(p - data.anchor));
+  if (distance > limit + 4. * kCarTolerance)
+  {
+    return kInfinity;
+  }
+
+  // Preserve the original kernels around the classification tolerance.
+  // Strictly interior projections elsewhere need only a plane distance.
+  //
+  if ((distance < .25 * kCarTolerance || distance > 4. * kCarTolerance)
+      && FacetProjectionInside(index, p))
+  {
+    return distance;
+  }
+  return fFacets[index]->Distance(p, limit);
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//
+G4bool G4TessellatedSolid::FacetProjectionInside(G4int index, const G4ThreeVector& p) const
+{
+  const auto& data = fFacetPlanes[index];
+  const auto relative = p - data.anchor;
+  for (G4int i = 0; i < data.count; ++i)
+  {
+    if (data.inward[i].dot(relative) - data.offset[i] <= 4. * kCarTolerance)
+    {
+      return false;
+    }
+  }
+  return true;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//
+template<G4bool classify>
+G4double G4TessellatedSolid::IntersectFacetTree(const G4ThreeVector& p, const G4ThreeVector& v,
+                                                G4bool outgoing, G4int& index,
+                                                G4ThreeVector& normal) const
+{
+  std::array<G4int, 64> stack;
+
+  // Classification visits both face orientations. Reuse child slab entries
+  // when popping siblings and compute reciprocal ray components only once.
+  //
+  std::array<G4double, classify ? 64 : 1> entries;
+  G4ThreeVector inverse;
+  if constexpr (classify)
+  {
+    for (G4int axis = 0; axis < 3; ++axis)
+    {
+      // With -fno-trapping-math the division may be evaluated even for a
+      // parallel ray. Keep its denominator nonzero; volatile prevents the
+      // optimizer from folding it back into a guarded division by v[axis].
+      const volatile G4double denominator = v[axis] == 0. ? 1. : v[axis];
+      inverse[axis] = v[axis] == 0. ? 0. : 1. / denominator;
+    }
+  }
+  const auto boxEntry = [&](const FacetTreeNode& node, G4double limit) {
+    if constexpr (classify)
+    {
+      if (std::isfinite(inverse.x()) && std::isfinite(inverse.y()) && std::isfinite(inverse.z()))
+      {
+        return FacetBoxEntry<true>(node, p, inverse, limit);
+      }
+    }
+    return FacetBoxEntry(node, p, v, limit);
+  };
+  if constexpr (classify)
+  {
+    entries[0] = boxEntry(fFacetTree[0], kInfinity);
+  }
+  G4int size = 0;
+  stack[size++] = 0;
+  G4double minimum = kInfinity;
+  index = -1;
+  G4bool ambiguous = false;
+  while (size != 0)
+  {
+    const auto current = stack[--size];
+    const auto& node = fFacetTree[current];
+    const auto limit = classify ? minimum + kCarToleranceHalf : minimum;
+    if constexpr (classify)
+    {
+      if (entries[size] == kInfinity || entries[size] > limit)
+      {
+        continue;
+      }
+    }
+    else if (FacetBoxEntry(node, p, v, limit) == kInfinity)
+    {
+      continue;
+    }
+    if (node.count != 0)
+    {
+      for (auto i = node.first; i < node.first + node.count; ++i)
+      {
+        const auto candidate = fFacetOrder[i];
+        auto& facet = *fFacets[candidate];
+        if constexpr (classify)
+        {
+          // A surface-band point lies within the padded facet box, hence
+          // its ray entry is zero. Check finite distance in the same traversal.
+          //
+          if (entries[size] == 0.
+              && FacetDistance(candidate, p, kCarTolerance) <= kCarToleranceHalf)
+          {
+            index = -2;  // Verified surface point, independently of ray orientation.
+            return 0.;
+          }
+          outgoing = fFacetPlanes[candidate].normal.dot(v) > 0.;
+        }
+        G4double distance, fromSurface;
+        G4ThreeVector n;
+        if (!facet.Intersect(p, v, outgoing, distance, fromSurface, n))
+        {
+          continue;
+        }
+        if (outgoing)
+        {
+          if (fromSurface > 0. && fromSurface <= kCarToleranceHalf
+              && facet.Distance(p, kCarTolerance) <= kCarToleranceHalf)
+          {
+            distance = 0.;
+          }
+        }
+        else if (std::abs(distance) <= kCarToleranceHalf)
+        {
+          distance = 0.;
+        }
+        if constexpr (classify)
+        {
+          if (distance >= 0. && std::abs(distance - minimum) <= kCarToleranceHalf
+              && normal.dot(v) * n.dot(v) < 0.)
+          {
+            ambiguous = true;
+          }
+          if (distance >= 0. && distance < minimum - kCarToleranceHalf)
+          {
+            ambiguous = false;
+          }
+        }
+        if (distance >= 0. && distance < minimum)
+        {
+          minimum = distance;
+          index = candidate;
+          normal = n;
+        }
+      }
+    }
+    else
+    {
+      const auto left = current + 1, right = node.right;
+      const auto dl = boxEntry(fFacetTree[left], limit);
+      const auto dr = boxEntry(fFacetTree[right], limit);
+      const auto push = [&](G4int child, G4double entry) {
+        if (entry == kInfinity)
+        {
+          return;
+        }
+        if constexpr (classify)
+        {
+          entries[size] = entry;
+        }
+        stack[size++] = child;
+      };
+      if (dl < dr)
+      {
+        push(right, dr);
+        push(left, dl);
+      }
+      else
+      {
+        push(left, dl);
+        push(right, dr);
+      }
+    }
+  }
+  if constexpr (classify)
+  {
+    if (ambiguous)
+    {
+      normal.set(0., 0., 0.);
+    }
+  }
+  return minimum;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//
+EInside G4TessellatedSolid::InsideFacetTree(const G4ThreeVector& p) const
+{
+  if (OutsideOfExtent(p, kCarTolerance))
+  {
+    return kOutside;
+  }
+  G4int index;
+  auto distance = fFacets.size() >= 4096 ? NearestFacet<true>(p, index) : NearestFacet(p, index);
+  if (index == -2)
+  {
+    // A costly nearest search can be replaced by a surface-band test and the first crossing,
+    // not an exact global nearest distance. Prefer the nearby outward surface;
+    // if that ray misses, reverse it before falling back to nearest distance.
+    // An axial ray makes two slab tests parallel. Prefer the largest centre
+    // displacement; at the centre retain an oblique ray to avoid mesh seams.
+    //
+    const auto relative = p - (.5 * fMinExtent + .5 * fMaxExtent);
+    G4int axis = 0;
+    if (std::abs(relative[1]) > std::abs(relative[axis])) axis = 1;
+    if (std::abs(relative[2]) > std::abs(relative[axis])) axis = 2;
+    G4ThreeVector direction;
+    direction[axis] = relative[axis] < 0. ? -1. : 1.;
+    if (relative.mag2() == 0.) direction = fRandir.front();
+    G4ThreeVector normal;
+    G4int hit;
+    auto crossingDistance = IntersectFacetTree<true>(p, direction, false, hit, normal);
+    if (crossingDistance == kInfinity)
+    {
+      direction = -direction;
+      crossingDistance = IntersectFacetTree<true>(p, direction, false, hit, normal);
+    }
+    if (hit == -2)
+    {
+      return kSurface;
+    }
+    if (crossingDistance > 4. * kCarTolerance && crossingDistance < kInfinity)
+    {
+      const auto crossing = normal.dot(direction);
+      if (crossing < -1.e-14)
+      {
+        return kOutside;
+      }
+      if (crossing > 1.e-14)
+      {
+        return kInside;
+      }
+    }
+    // Tangencies, tied crossings and misses retain nearest-face classification
+    // and the existing alternate-ray fallback below.
+    //
+    distance = NearestFacet(p, index);
+  }
+  if (distance <= kCarToleranceHalf)
+  {
+    return kSurface;
+  }
+  if (index >= 0 && FacetProjectionInside(index, p))
+  {
+    const auto& data = fFacetPlanes[index];
+    const auto signedDistance = (p - data.anchor).dot(data.normal);
+
+    // A nearest point strictly within a face determines the local material
+    // side, for concave surfaces, cavities and disconnected components too.
+    //
+    if (std::abs(signedDistance) > kCarToleranceHalf)
+    {
+      return signedDistance < 0. ? kInside : kOutside;
+    }
+  }
+
+  // Edges/vertices do not have a unique face normal. Classify by the nearest
+  // oriented ray crossing; try another direction if two crossings tie.
+  //
+  for (const auto& direction : fRandir)
+  {
+    G4ThreeVector n;
+    G4int inIndex, outIndex;
+    const auto entry = IntersectFacetTree(p, direction, false, inIndex, n);
+    const auto exit = IntersectFacetTree(p, direction, true, outIndex, n);
+    if (entry == kInfinity && exit == kInfinity)
+    {
+      return kOutside;
+    }
+    if (entry < exit - kCarToleranceHalf)
+    {
+      return kOutside;
+    }
+    if (exit < entry - kCarToleranceHalf)
+    {
+      return kInside;
+    }
+  }
+  return InsideNoVoxels(p);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -393,9 +1186,20 @@ void G4TessellatedSolid::Voxelize()
 #  ifdef G4SPECSDEBUG
   G4cout << "Voxelizing..." << G4endl;
 #  endif
-  fVoxels.Voxelize(fFacets);
 
-  if (fVoxels.Empty().GetNbits() != 0u)
+  // Large meshes use the facet tree for every query. Retain voxel entry
+  // traversal on smaller meshes, where it is faster, but not unused safety
+  // lists or precomputed inside classifications.
+  //
+  if (UsesFacetTreeForEntry())
+  {
+    fVoxels.Clear();
+    fInsides.Clear();
+    return;
+  }
+  fVoxels.Voxelize(fFacets, !HasFacetTree());
+
+  if (!HasFacetTree() && fVoxels.Empty().GetNbits() != 0u)
   {
 #  ifdef G4SPECSDEBUG
     G4cout << "Precalculating Insides..." << G4endl;
@@ -406,109 +1210,201 @@ void G4TessellatedSolid::Voxelize()
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-// Compute extremeFacets, i.e. find those facets that have surface
-// planes that bound the volume.
-// Note that this is going to reject concaved surfaces as being extreme. Also
-// note that if the vertex is on the facet, displacement is zero, so IsInside
-// returns true. So will this work??  Need non-equality
-// "G4bool inside = displacement < 0.0;"
-// or
-// "G4bool inside = displacement <= -0.5*kCarTolerance"
-// (Notes from PT 13/08/2007).
+// SetExtremeFacets
+//
+// Find facets whose supporting planes contain every vertex on the material
+// side. Preserve the exact IsInside predicate, including its equality case.
+// The facet hierarchy rejects whole groups of vertices away from the plane.
 //
 void G4TessellatedSolid::SetExtremeFacets()
 {
-  // Copy vertices to local array
-  std::size_t vsize = fVertexList.size();
-  std::vector<G4ThreeVector> vertices(vsize);
-  for (std::size_t i = 0; i < vsize; ++i)
+  fExtremeFacets.clear();
+  if (fVertexList.empty()) return;
+  std::array<G4ThreeVector, 6> points;
+  points.fill(fVertexList.front());
+  for (const auto& vertex : fVertexList)
   {
-    vertices[i] = fVertexList[i];
-  }
-
-  // Shuffle vertices
-  std::mt19937 gen(12345678);
-  std::shuffle(vertices.begin(), vertices.end(), gen);
-
-  // Select six extreme vertices in different directions
-  G4ThreeVector points[6];
-  for (auto& point : points)
-  {
-    point = vertices[0];
-  }
-  for (std::size_t i = 1; i < vsize; ++i)
-  {
-    if (vertices[i].x() < points[0].x())
+    for (G4int axis = 0; axis < 3; ++axis)
     {
-      points[0] = vertices[i];
-    }
-    if (vertices[i].x() > points[1].x())
-    {
-      points[1] = vertices[i];
-    }
-    if (vertices[i].y() < points[2].y())
-    {
-      points[2] = vertices[i];
-    }
-    if (vertices[i].y() > points[3].y())
-    {
-      points[3] = vertices[i];
-    }
-    if (vertices[i].z() < points[4].z())
-    {
-      points[4] = vertices[i];
-    }
-    if (vertices[i].z() > points[5].z())
-    {
-      points[5] = vertices[i];
+      if (vertex[axis] < points[2 * axis][axis]) points[2 * axis] = vertex;
+      if (vertex[axis] > points[2 * axis + 1][axis]) points[2 * axis + 1] = vertex;
     }
   }
-
-  // Find extreme facets
-  std::size_t size = fFacets.size();
-  for (std::size_t j = 0; j < size; ++j)
-  {
-    G4VFacet& facet = *fFacets[j];
-
-    // Check extreme vertices
-    if (!facet.IsInside(points[0]))
+  const auto eligible = [&](const G4VFacet* facet) {
+    // Strict IsInside can reject even a face's own vertices through roundoff.
+    //
+    for (G4int i = 0; i < facet->GetNumberOfVertices(); ++i)
     {
-      continue;
-    }
-    if (!facet.IsInside(points[1]))
-    {
-      continue;
-    }
-    if (!facet.IsInside(points[2]))
-    {
-      continue;
-    }
-    if (!facet.IsInside(points[3]))
-    {
-      continue;
-    }
-    if (!facet.IsInside(points[4]))
-    {
-      continue;
-    }
-    if (!facet.IsInside(points[5]))
-    {
-      continue;
-    }
-
-    // Check vertices
-    G4bool isExtreme = true;
-    for (std::size_t i = 0; i < vsize; ++i)
-    {
-      if (!facet.IsInside(vertices[i]))
+      if (!facet->IsInside(facet->GetVertex(i)))
       {
-        isExtreme = false;
-        break;
+        return false;
       }
     }
-    if (isExtreme)
+    return std::all_of(points.begin(), points.end(),
+                       [facet](const G4ThreeVector& p) { return facet->IsInside(p); });
+  };
+  // A box alone is a loose support bound for a curved patch. Temporarily
+  // bound each large-tree node along its mean facet normal as well. Removing
+  // that component of the query normal leaves only a small tangential box
+  // bound. These construction-only data do not increase retained memory.
+  struct Support
+  {
+      G4ThreeVector normal;
+      G4double upper = 0.;
+      G4int first = 0, last = 0;
+  };
+  std::vector<Support> support;
+  constexpr auto roundoff = 64. * std::numeric_limits<G4double>::epsilon();
+  if (HasFacetTree() && fFacets.size() >= 4096
+      && static_cast<std::size_t>(std::count_if(fFacets.begin(), fFacets.end(), eligible))
+           > fFacets.size() / 16)
+  {
+    support.resize(fFacetTree.size());
+    for (G4int i = static_cast<G4int>(support.size()) - 1; i >= 0; --i)
     {
-      fExtremeFacets.insert(&facet);
+      const auto& node = fFacetTree[i];
+      auto& bound = support[i];
+      if (node.count)
+      {
+        bound.first = node.first;
+        bound.last = node.first + node.count;
+        for (auto j = bound.first; j < bound.last; ++j)
+        {
+          bound.normal += fFacets[fFacetOrder[j]]->GetSurfaceNormal();
+        }
+      }
+      else
+      {
+        const auto& left = support[i + 1];
+        const auto& right = support[node.right];
+        bound.first = left.first;
+        bound.last = right.last;
+        bound.normal =
+          (left.last - left.first) * left.normal + (right.last - right.first) * right.normal;
+      }
+      bound.normal = bound.normal.unit();
+      const auto centre = .5 * node.lower + .5 * node.upper;
+      bound.upper = -kInfinity;
+      for (auto j = bound.first; j < bound.last; ++j)
+      {
+        const auto& facet = *fFacets[fFacetOrder[j]];
+        for (G4int k = 0; k < facet.GetNumberOfVertices(); ++k)
+        {
+          const auto vertex = facet.GetVertex(k);
+          G4double error = 0.;
+          for (G4int axis = 0; axis < 3; ++axis)
+          {
+            error +=
+              (std::abs(vertex[axis]) + std::abs(centre[axis])) * std::abs(bound.normal[axis]);
+          }
+          bound.upper = std::max(bound.upper, (vertex - centre).dot(bound.normal) + roundoff * error
+                                                + std::numeric_limits<G4double>::min());
+        }
+      }
+    }
+  }
+  for (auto* facet : fFacets)
+  {
+    const auto inside = [facet](const G4ThreeVector& vertex) {
+      return facet->IsInside(vertex);
+    };
+    if (!eligible(facet))
+    {
+      continue;
+    }
+    if (!HasFacetTree())
+    {
+      if (std::all_of(fVertexList.begin(), fVertexList.end(), inside))
+      {
+        fExtremeFacets.insert(facet);
+      }
+      continue;
+    }
+    const auto anchor = facet->GetVertex(0);
+    const auto normal = facet->GetSurfaceNormal();
+    std::array<G4int, 64> stack;
+    G4int pending = 0;
+    stack[pending++] = 0;
+    G4bool extreme = true;
+    while (pending && extreme)
+    {
+      const auto index = stack[--pending];
+      const auto& node = fFacetTree[index];
+      G4ThreeVector corner;
+      G4double error = 0.;
+      G4bool nonpositive = true;
+      for (G4int axis = 0; axis < 3; ++axis)
+      {
+        corner[axis] = normal[axis] >= 0. ? node.upper[axis] : node.lower[axis];
+
+        // Compare signs without multiplying: a positive subnormal product
+        // must not round to zero and certify a box as behind the plane.
+        //
+        nonpositive =
+          nonpositive
+          && (normal[axis] == 0.
+              || (normal[axis] > 0. ? corner[axis] <= anchor[axis] : corner[axis] >= anchor[axis]));
+        error += (std::abs(corner[axis]) + std::abs(anchor[axis])) * std::abs(normal[axis]);
+      }
+      error = error * roundoff + std::numeric_limits<G4double>::min();
+
+      // Only prune boxes strictly behind the plane. At the plane, use
+      // precisely the original IsInside predicate, including roundoff.
+      // If every contribution is nonpositive, their sum cannot round
+      // positive. This also prunes exactly coplanar axis-aligned faces.
+      //
+      if (nonpositive || (corner - anchor).dot(normal) < -error)
+      {
+        continue;
+      }
+      if (!support.empty())
+      {
+        const auto& bound = support[index];
+        const auto lambda = normal.dot(bound.normal);
+        if (lambda > 0.)
+        {
+          const auto centre = .5 * node.lower + .5 * node.upper;
+          const auto tangent = normal - lambda * bound.normal;
+          G4double upper = (centre - anchor).dot(normal) + lambda * bound.upper;
+          G4double uncertainty = std::abs(lambda * bound.upper);
+          for (G4int axis = 0; axis < 3; ++axis)
+          {
+            const auto edge = tangent[axis] >= 0. ? node.upper[axis] : node.lower[axis];
+            upper += tangent[axis] * (edge - centre[axis]);
+            uncertainty +=
+              (std::abs(normal[axis]) + std::abs(lambda * bound.normal[axis]))
+              * (std::abs(edge) + std::abs(anchor[axis]) + 2. * std::abs(centre[axis]));
+          }
+          if (upper < -roundoff * uncertainty - std::numeric_limits<G4double>::min())
+          {
+            continue;
+          }
+        }
+      }
+      if (node.count)
+      {
+        for (G4int i = node.first; i < node.first + node.count && extreme; ++i)
+        {
+          const auto& other = *fFacets[fFacetOrder[i]];
+          for (G4int j = 0; j < other.GetNumberOfVertices(); ++j)
+          {
+            if (!facet->IsInside(other.GetVertex(j)))
+            {
+              extreme = false;
+              break;
+            }
+          }
+        }
+      }
+      else
+      {
+        stack[pending++] = node.right;
+        stack[pending++] = index + 1;
+      }
+    }
+    if (extreme)
+    {
+      fExtremeFacets.insert(facet);
     }
   }
 }
@@ -528,8 +1424,8 @@ void G4TessellatedSolid::CreateVertexList()
   // on binary search.
 
   set<G4VertexInfo, G4VertexComparator> vertexListSorted;
-  set<G4VertexInfo, G4VertexComparator>::iterator begin = vertexListSorted.begin(),
-                                                  end = vertexListSorted.end(), pos, it;
+  set<G4VertexInfo, G4VertexComparator>::iterator pos, it;
+  auto begin = vertexListSorted.begin(), end = vertexListSorted.end();
   G4ThreeVector p;
   G4VertexInfo value;
 
@@ -695,16 +1591,40 @@ void G4TessellatedSolid::DisplayAllocatedMemory()
 //
 void G4TessellatedSolid::SetSolidClosed(const G4bool t)
 {
+  if (t && fSolidClosed)
+  {
+    return;
+  }
+  if (!t && fSolidClosed)
+  {
+    // Detach indexed vertices before a subsequent closure rebuilds their pool.
+    for (auto& facet : fFacets)
+    {
+      auto* copy = facet->GetClone();
+      delete facet;
+      facet = copy;
+      const auto centre = facet->GetCircumcentre();
+      fFacetList.insert(
+        {static_cast<G4int>(fFacetList.size()), centre.x() + centre.y() + centre.z()});
+    }
+    fVertexList.clear();
+    fExtremeFacets.clear();
+  }
   if (t)
   {
 #  ifdef G4SPECSDEBUG
     G4cout << "Creating vertex list..." << G4endl;
 #  endif
+    // The duplicate-facet index is needed only while accepting new facets.
+    // Recreate it on reopen, rather than retaining it throughout navigation.
+    //
+    fFacetList.clear();
     CreateVertexList();
 
 #  ifdef G4SPECSDEBUG
     G4cout << "Setting extreme facets..." << G4endl;
 #  endif
+    BuildFacetTree();
     SetExtremeFacets();
 
 #  ifdef G4SPECSDEBUG
@@ -742,6 +1662,14 @@ void G4TessellatedSolid::SetSolidClosed(const G4bool t)
         G4Exception("G4TessellatedSolid::SetSolidClosed()", "GeomSolids1001", JustWarning, message);
       }
     }
+  }
+  if (!t)
+  {
+    fVoxels.Clear();
+    fInsides.Clear();
+    fFacetPlanes.clear();
+    fFacetTree.clear();
+    fFacetOrder.clear();
   }
   fSolidClosed = t;
 }
@@ -945,7 +1873,6 @@ EInside G4TessellatedSolid::InsideVoxels(const G4ThreeVector& p) const
     //
     G4ThreeVector currentPoint = p;
     G4ThreeVector direction = v.unit();
-    // G4SurfBits exclusion(fVoxels.GetBitsPerSlice());
     vector<G4int> curVoxel(3);
     curVoxel = startingVoxel;
     G4double shiftBonus = kCarTolerance;
@@ -1230,11 +2157,19 @@ EInside G4TessellatedSolid::InsideNoVoxels(const G4ThreeVector& p) const
 
 ///////////////////////////////////////////////////////////////////////////////
 //
+// GetFacetIndex
+//
 // Return index of the facet closest to the point p, normally the point should
 // be located on the surface. Return -1 if no facet selected.
 //
 G4int G4TessellatedSolid::GetFacetIndex(const G4ThreeVector& p) const
 {
+  if (HasFacetTree())
+  {
+    G4int index;
+    NearestFacet(p, index);
+    return index;
+  }
   G4int index = -1;
 
   if (fVoxels.GetCountOfVoxels() > 1)
@@ -1282,11 +2217,30 @@ G4int G4TessellatedSolid::GetFacetIndex(const G4ThreeVector& p) const
 
 ///////////////////////////////////////////////////////////////////////////////
 //
+// Normal
+//
 // Return the outwards pointing unit normal of the shape for the
 // surface closest to the point at offset p.
 //
 G4bool G4TessellatedSolid::Normal(const G4ThreeVector& p, G4ThreeVector& aNormal) const
 {
+  if (HasFacetTree())
+  {
+    const auto surface = SurfaceFacet(p);
+    if (surface >= 0)
+    {
+      aNormal = fFacets[surface]->GetSurfaceNormal();
+      return true;
+    }
+
+    G4int index;
+    const auto distance = NearestFacet(p, index);
+    if (index >= 0)
+    {
+      aNormal = fFacets[index]->GetSurfaceNormal();
+      return distance <= kCarToleranceHalf;
+    }
+  }
   G4double minDist;
   G4VFacet* facet = nullptr;
 
@@ -1295,7 +2249,6 @@ G4bool G4TessellatedSolid::Normal(const G4ThreeVector& p, G4ThreeVector& aNormal
     vector<G4int> curVoxel(3);
     fVoxels.GetVoxel(curVoxel, p);
     const vector<G4int>& candidates = fVoxels.GetCandidates(curVoxel);
-    // fVoxels.GetCandidatesVoxelArray(p, candidates, 0);
 
     if (auto limit = (G4int)candidates.size())
     {
@@ -1316,23 +2269,8 @@ G4bool G4TessellatedSolid::Normal(const G4ThreeVector& p, G4ThreeVector& aNormal
         }
       }
     }
-    minDist = MinDistanceFacet(p, true, facet);
   }
-  else
-  {
-    minDist = kInfinity;
-    std::size_t size = fFacets.size();
-    for (std::size_t i = 0; i < size; ++i)
-    {
-      G4VFacet& f = *fFacets[i];
-      G4double dist = f.Distance(p, minDist);
-      if (dist < minDist)
-      {
-        minDist = dist;
-        facet = &f;
-      }
-    }
-  }
+  minDist = MinDistanceFacet(p, facet);
 
   if (minDist != kInfinity)
   {
@@ -1358,7 +2296,7 @@ G4bool G4TessellatedSolid::Normal(const G4ThreeVector& p, G4ThreeVector& aNormal
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-// G4double DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v)
+// DistanceToInNoVoxels
 //
 // Return the distance along the normalised vector v to the shape,
 // from the point at offset p. If there is no intersection, return
@@ -1531,6 +2469,19 @@ G4double G4TessellatedSolid::DistanceToOutCore(const G4ThreeVector& aPoint,
                                                G4ThreeVector& aNormalVector, G4bool& aConvex,
                                                G4double aPstep) const
 {
+  if (HasFacetTree() && fFacets.size() >= 64)
+  {
+    G4int index;
+    const auto distance = IntersectFacetTree(aPoint, aDirection, true, index, aNormalVector);
+    aConvex = index >= 0 && fExtremeFacets.find(fFacets[index]) != fExtremeFacets.end();
+    if (index >= 0)
+    {
+      return distance;
+    }
+    Normal(aPoint, aNormalVector);
+    return 0.;
+  }
+
   G4double minDistance;
 
   if (fVoxels.GetCountOfVoxels() > 1)
@@ -1657,6 +2608,13 @@ G4double G4TessellatedSolid::DistanceToInCore(const G4ThreeVector& aPoint,
                                               const G4ThreeVector& aDirection,
                                               G4double aPstep) const
 {
+  if (UsesFacetTreeForEntry())
+  {
+    G4int index;
+    G4ThreeVector normal;
+    return IntersectFacetTree(aPoint, aDirection, false, index, normal);
+  }
+
   G4double minDistance;
 
   if (fVoxels.GetCountOfVoxels() > 1)
@@ -1674,10 +2632,8 @@ G4double G4TessellatedSolid::DistanceToInCore(const G4ThreeVector& aPoint,
     {
       currentPoint += direction * (shift + shiftBonus);
     }
-    // if (!fVoxels.Contains(currentPoint))  return minDistance;
     G4double totalShift = shift;
 
-    // G4SurfBits exclusion; // (1/*fVoxels.GetBitsPerSlice()*/);
     vector<G4int> curVoxel(3);
 
     fVoxels.GetVoxel(curVoxel, currentPoint);
@@ -1698,7 +2654,7 @@ G4double G4TessellatedSolid::DistanceToInCore(const G4ThreeVector& aPoint,
       }
 
       shift = fVoxels.DistanceToNext(currentPoint, direction, curVoxel);
-      if (shift == kInfinity /*|| shift == 0*/)
+      if (shift == kInfinity)
       {
         break;
       }
@@ -1722,23 +2678,33 @@ G4double G4TessellatedSolid::DistanceToInCore(const G4ThreeVector& aPoint,
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-G4bool G4TessellatedSolid::CompareSortedVoxel(const std::pair<G4int, G4double>& l,
-                                              const std::pair<G4int, G4double>& r)
+G4double G4TessellatedSolid::MinDistanceFacet(const G4ThreeVector& p, G4VFacet*& minFacet) const
 {
-  return l.second < r.second;
-}
+  if (HasFacetTree())
+  {
+    G4int index;
+    const auto distance = NearestFacet(p, index);
+    minFacet = index >= 0 ? fFacets[index] : nullptr;
+    return distance;
+  }
 
-///////////////////////////////////////////////////////////////////////////////
-//
-G4double G4TessellatedSolid::MinDistanceFacet(const G4ThreeVector& p, G4bool simple,
-                                              G4VFacet*& minFacet) const
-{
   G4double minDist = kInfinity;
+  if (fVoxels.GetCountOfVoxels() <= 1)
+  {
+    for (auto* facet : fFacets)
+    {
+      const auto distance = facet->Distance(p, minDist);
+      if (distance < minDist)
+      {
+        minDist = distance;
+        minFacet = facet;
+      }
+    }
+    return minDist;
+  }
 
   G4int size = fVoxels.GetVoxelBoxesSize();
   vector<pair<G4int, G4double>> voxelsSorted(size);
-
-  pair<G4int, G4double> info;
 
   for (G4int i = 0; i < size; ++i)
   {
@@ -1746,12 +2712,11 @@ G4double G4TessellatedSolid::MinDistanceFacet(const G4ThreeVector& p, G4bool sim
 
     G4ThreeVector pointShifted = p - voxelBox.pos;
     G4double safety = fVoxels.MinDistanceToBox(pointShifted, voxelBox.hlen);
-    info.first = i;
-    info.second = safety;
-    voxelsSorted[i] = info;
+    voxelsSorted[i] = {i, safety};
   }
 
-  std::sort(voxelsSorted.begin(), voxelsSorted.end(), &G4TessellatedSolid::CompareSortedVoxel);
+  std::sort(voxelsSorted.begin(), voxelsSorted.end(),
+            [](const auto& a, const auto& b) { return a.second < b.second; });
 
   for (G4int i = 0; i < size; ++i)
   {
@@ -1768,7 +2733,7 @@ G4double G4TessellatedSolid::MinDistanceFacet(const G4ThreeVector& p, G4bool sim
     {
       G4int candidate = candidates[j];
       G4VFacet& facet = *fFacets[candidate];
-      dist = simple ? facet.Distance(p, minDist) : facet.Distance(p, minDist, false);
+      dist = facet.Distance(p, minDist);
       if (dist < minDist)
       {
         minDist = dist;
@@ -1781,8 +2746,14 @@ G4double G4TessellatedSolid::MinDistanceFacet(const G4ThreeVector& p, G4bool sim
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-G4double G4TessellatedSolid::SafetyFromOutside(const G4ThreeVector& p, G4bool aAccurate) const
+G4double G4TessellatedSolid::SafetyFromOutside(const G4ThreeVector& p, G4bool) const
 {
+  if (HasFacetTree())
+  {
+    G4int index;
+    return NearestFacet(p, index);
+  }
+
 #  if G4SPECSDEBUG
   if (Inside(p) == kInside)
   {
@@ -1797,15 +2768,8 @@ G4double G4TessellatedSolid::SafetyFromOutside(const G4ThreeVector& p, G4bool aA
   }
 #  endif
 
-  G4double minDist;
-
   if (fVoxels.GetCountOfVoxels() > 1)
   {
-    if (!aAccurate)
-    {
-      return fVoxels.DistanceToBoundingBox(p);
-    }
-
     if (!OutsideOfExtent(p, kCarTolerance))
     {
       vector<G4int> startingVoxel(3);
@@ -1820,31 +2784,25 @@ G4double G4TessellatedSolid::SafetyFromOutside(const G4ThreeVector& p, G4bool aA
         }
       }
     }
-
-    G4VFacet* facet;
-    minDist = MinDistanceFacet(p, true, facet);
   }
-  else
-  {
-    minDist = kInfinity;
-    std::size_t size = fFacets.size();
-    for (std::size_t i = 0; i < size; ++i)
-    {
-      G4VFacet& facet = *fFacets[i];
-      G4double dist = facet.Distance(p, minDist);
-      if (dist < minDist)
-      {
-        minDist = dist;
-      }
-    }
-  }
-  return minDist;
+  G4VFacet* facet = nullptr;
+  return MinDistanceFacet(p, facet);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
 //
 G4double G4TessellatedSolid::SafetyFromInside(const G4ThreeVector& p, G4bool) const
 {
+  if (HasFacetTree())
+  {
+    if (OutsideOfExtent(p, kCarTolerance))
+    {
+      return 0.;
+    }
+    G4int index;
+    return NearestFacet(p, index);
+  }
+
 #  if G4SPECSDEBUG
   if (Inside(p) == kOutside)
   {
@@ -1859,39 +2817,17 @@ G4double G4TessellatedSolid::SafetyFromInside(const G4ThreeVector& p, G4bool) co
   }
 #  endif
 
-  G4double minDist;
-
   if (OutsideOfExtent(p, kCarTolerance))
   {
-    return 0.0;
+    return 0.;
   }
-
-  if (fVoxels.GetCountOfVoxels() > 1)
-  {
-    G4VFacet* facet;
-    minDist = MinDistanceFacet(p, true, facet);
-  }
-  else
-  {
-    minDist = kInfinity;
-    G4double dist = 0.0;
-    std::size_t size = fFacets.size();
-    for (std::size_t i = 0; i < size; ++i)
-    {
-      G4VFacet& facet = *fFacets[i];
-      dist = facet.Distance(p, minDist);
-      if (dist < minDist)
-      {
-        minDist = dist;
-      }
-    }
-  }
-  return minDist;
+  G4VFacet* facet = nullptr;
+  return MinDistanceFacet(p, facet);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-// G4GeometryType GetEntityType() const;
+// GetEntityType
 //
 // Provide identification of the class of an object
 //
@@ -1941,7 +2877,7 @@ G4VSolid* G4TessellatedSolid::Clone() const
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-// EInside G4TessellatedSolid::Inside (const G4ThreeVector &p) const
+// Inside
 //
 // This method must return:
 //    * kOutside if the point at offset p is outside the shape
@@ -1951,6 +2887,10 @@ G4VSolid* G4TessellatedSolid::Clone() const
 //
 EInside G4TessellatedSolid::Inside(const G4ThreeVector& aPoint) const
 {
+  if (HasFacetTree())
+  {
+    return InsideFacetTree(aPoint);
+  }
   EInside location;
 
   if (fVoxels.GetCountOfVoxels() > 1)
@@ -1975,7 +2915,7 @@ G4ThreeVector G4TessellatedSolid::SurfaceNormal(const G4ThreeVector& p) const
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-// G4double DistanceToIn(const G4ThreeVector& p)
+// DistanceToIn
 //
 // Calculate distance to nearest surface of shape from an outside point p. The
 // distance can be an underestimate.
@@ -2007,7 +2947,7 @@ G4double G4TessellatedSolid::DistanceToIn(const G4ThreeVector& p, const G4ThreeV
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-// G4double DistanceToOut(const G4ThreeVector& p)
+// DistanceToOut
 //
 // Calculate distance to nearest surface of shape from an inside
 // point. The distance can be an underestimate.
@@ -2019,9 +2959,7 @@ G4double G4TessellatedSolid::DistanceToOut(const G4ThreeVector& p) const
 
 ///////////////////////////////////////////////////////////////////////////////
 //
-// G4double DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
-//                        const G4bool calcNorm=false,
-//                        G4bool *validNorm=0, G4ThreeVector *n=0);
+// DistanceToOut
 //
 // Return distance along the normalised vector v to the shape, from a
 // point at an offset p inside or on the surface of the
@@ -2109,20 +3047,21 @@ G4Polyhedron* G4TessellatedSolid::CreatePolyhedron() const
 //
 G4Polyhedron* G4TessellatedSolid::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if (fpPolyhedron == nullptr || fRebuildPolyhedron
       || fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
            != fpPolyhedron->GetNumberOfRotationSteps())
   {
-    G4AutoLock l(&polyhedronMutex);
     delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
-    l.unlock();
   }
   return fpPolyhedron;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
+//
+// BoundingLimits
 //
 // Get bounding box
 //
@@ -2144,6 +3083,8 @@ void G4TessellatedSolid::BoundingLimits(G4ThreeVector& pMin, G4ThreeVector& pMax
 }
 
 ///////////////////////////////////////////////////////////////////////////////
+//
+// CalculateExtent
 //
 // Calculate extent under transform and specified limit
 //
@@ -2274,15 +3215,21 @@ G4double G4TessellatedSolid::GetCubicVolume()
   // http://wwwf.imperial.ac.uk/~rn/centroid.pdf
 
   G4AutoLock l(&tessMutex);
+  if (fCubicVolume != 0.)
+  {
+    l.unlock();
+    return fCubicVolume;
+  }
+  G4double volume = 0.;
   std::size_t size = fFacets.size();
   for (std::size_t i = 0; i < size; ++i)
   {
     G4VFacet& facet = *fFacets[i];
     G4double area = facet.GetArea();
     G4ThreeVector unit_normal = facet.GetSurfaceNormal();
-    fCubicVolume += area * (facet.GetVertex(0).dot(unit_normal));
+    volume += area * (facet.GetVertex(0).dot(unit_normal));
   }
-  fCubicVolume /= 3.;
+  fCubicVolume = volume / 3.;
   l.unlock();
 
   return fCubicVolume;
@@ -2298,12 +3245,19 @@ G4double G4TessellatedSolid::GetSurfaceArea()
   }
 
   G4AutoLock l(&tessMutex);
+  if (fSurfaceArea != 0.)
+  {
+    l.unlock();
+    return fSurfaceArea;
+  }
+  G4double area = 0.;
   std::size_t size = fFacets.size();
   for (std::size_t i = 0; i < size; ++i)
   {
     G4VFacet& facet = *fFacets[i];
-    fSurfaceArea += facet.GetArea();
+    area += facet.GetArea();
   }
+  fSurfaceArea = area;
   l.unlock();
 
   return fSurfaceArea;
@@ -2313,10 +3267,30 @@ G4double G4TessellatedSolid::GetSurfaceArea()
 //
 G4ThreeVector G4TessellatedSolid::GetPointOnSurface() const
 {
-  // Select randomly a facet and return a random point on it
+  // Select randomly a facet proportionally to its area and return a
+  // random point on it.
+  G4double area = 0.;
+  for (const auto& facet : fFacets)
+  {
+    area += facet->GetArea();
+  }
 
-  auto i = (G4int)(fFacets.size() * G4QuickRand());
-  return fFacets[i]->GetPointOnFace();
+  if (fFacets.empty() || area <= 0.)
+  {
+    return {};
+  }
+
+  G4double select = area * G4QuickRand();
+  G4double cumulative = 0.;
+  for (const auto& facet : fFacets)
+  {
+    cumulative += facet->GetArea();
+    if (select < cumulative)
+    {
+      return facet->GetPointOnFace();
+    }
+  }
+  return fFacets.back()->GetPointOnFace();
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -2362,6 +3336,9 @@ G4int G4TessellatedSolid::AllocatedMemoryWithoutVoxels()
   G4int base = sizeof(*this);
   base += fVertexList.capacity() * sizeof(G4ThreeVector);
   base += fRandir.capacity() * sizeof(G4ThreeVector);
+  base += fFacetTree.capacity() * sizeof(FacetTreeNode);
+  base += fFacetOrder.capacity() * sizeof(G4int);
+  base += fFacetPlanes.capacity() * sizeof(FacetPlaneData);
 
   std::size_t limit = fFacets.size();
   for (std::size_t i = 0; i < limit; ++i)
@@ -2370,11 +3347,9 @@ G4int G4TessellatedSolid::AllocatedMemoryWithoutVoxels()
     base += facet.AllocatedMemory();
   }
 
-  for (const auto& fExtremeFacet : fExtremeFacets)
-  {
-    G4VFacet& facet = *fExtremeFacet;
-    base += facet.AllocatedMemory();
-  }
+  base += fFacets.capacity() * sizeof(G4VFacet*);
+  base += fFacetList.size() * sizeof(G4VertexInfo);
+  base += fExtremeFacets.size() * sizeof(G4VFacet*);
   return base;
 }
 

@@ -26,8 +26,8 @@
 /// \file ExN04TrackerSD.hh
 /// \brief Definition of the ExN04TrackerSD class
 
-#ifndef ExN04TrackerSD_h
-#define ExN04TrackerSD_h 1
+#ifndef EXN04TRACKERSD_H
+#define EXN04TRACKERSD_H
 
 #include "ExN04TrackerHit.hh"
 

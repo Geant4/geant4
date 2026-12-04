@@ -73,12 +73,15 @@ void WLSRunAction::BeginOfRunAction(const G4Run*)
 void WLSRunAction::EndOfRunAction(const G4Run*)
 {
   auto analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->GetH1(0)) {
+  if (analysisManager->GetH1(0))
+  {
     G4cout << G4endl << " ----> print histograms statistics ";
-    if (isMaster) {
+    if (isMaster)
+    {
       G4cout << "for the entire run " << G4endl << G4endl;
     }
-    else {
+    else
+    {
       G4cout << "for the local thread " << G4endl << G4endl;
     }
 

@@ -32,8 +32,8 @@
 //
 // ----------------------------------------------------------------------------
 
-#ifndef G02DetectorMessenger_h
-#define G02DetectorMessenger_h 1
+#ifndef G02DETECTORMESSENGER_H
+#define G02DETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

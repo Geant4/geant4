@@ -50,7 +50,8 @@ GB06BOptrSplitAndKillByImportance::GB06BOptrSplitAndKillByImportance(G4String pa
 {
   fParticleToBias = G4ParticleTable::GetParticleTable()->FindParticle(particleName);
 
-  if (fParticleToBias == nullptr) {
+  if (fParticleToBias == nullptr)
+  {
     G4ExceptionDescription ed;
     ed << "Particle `" << particleName << "' not found !" << G4endl;
     G4Exception("GB06BOptrSplitAndKillByImportance(...)", "exGB06.01", JustWarning, ed);

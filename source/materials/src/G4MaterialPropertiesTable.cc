@@ -50,6 +50,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <numeric>
 
 #ifdef G4MULTITHREADED
 #  include "G4AutoLock.hh"
@@ -173,6 +174,9 @@ G4MaterialPropertiesTable::G4MaterialPropertiesTable()
   fMatConstPropNames[kELECTRONSCINTILLATIONTIMECONSTANT2] = "ELECTRONSCINTILLATIONTIMECONSTANT2";
   fMatConstPropNames[kELECTRONSCINTILLATIONTIMECONSTANT3] = "ELECTRONSCINTILLATIONTIMECONSTANT3";
   fMCP.assign(kNumberOfConstPropertyIndex, {0., false});
+
+  fMatPropIndices = MakePropertyIndices(fMatPropNames);
+  fMatConstPropIndices = MakePropertyIndices(fMatConstPropNames);
 }
 
 G4MaterialPropertiesTable::~G4MaterialPropertiesTable()
@@ -183,16 +187,62 @@ G4MaterialPropertiesTable::~G4MaterialPropertiesTable()
   }
 }
 
+std::vector<G4int>
+G4MaterialPropertiesTable::MakePropertyIndices(const std::vector<G4String>& names)
+{
+  std::vector<G4int> indices(names.size());
+  std::iota(indices.begin(), indices.end(), 0);
+  std::sort(indices.begin(), indices.end(),
+            [&names](G4int lhs, G4int rhs) { return names[lhs] < names[rhs]; });
+  return indices;
+}
+
+G4int G4MaterialPropertiesTable::FindPropertyIndex(const std::vector<G4String>& names,
+                                                   const std::vector<G4int>& indices,
+                                                   std::string_view key)
+{
+  std::size_t first = 0;
+  std::size_t last = indices.size();
+  while (first < last)
+  {
+    const std::size_t middle = first + (last - first) / 2;
+    const G4int index = indices[middle];
+    const auto comparison = key.compare(std::string_view(names[index]));
+    if (comparison == 0)
+    {
+      return index;
+    }
+    if (comparison < 0)
+    {
+      last = middle;
+    }
+    else
+    {
+      first = middle + 1;
+    }
+  }
+  return -1;
+}
+
+// The new name has already been appended to names. Store only its index so
+// reallocation of the name vector cannot invalidate the lookup.
+void G4MaterialPropertiesTable::AddPropertyIndex(const std::vector<G4String>& names,
+                                                 std::vector<G4int>& indices)
+{
+  const auto it =
+    std::lower_bound(indices.cbegin(), indices.cend(), names.back(),
+                     [&names](G4int index, const G4String& value) { return names[index] < value; });
+  indices.insert(it, (G4int)names.size() - 1);
+}
+
 G4int G4MaterialPropertiesTable::GetConstPropertyIndex(const G4String& key) const
 {
   // Returns the constant material property index corresponding to a key
 
-  std::size_t index =
-    std::distance(fMatConstPropNames.cbegin(),
-                  std::find(fMatConstPropNames.cbegin(), fMatConstPropNames.cend(), key));
-  if (index < fMatConstPropNames.size())
+  const G4int index = FindPropertyIndex(fMatConstPropNames, fMatConstPropIndices, key);
+  if (index >= 0)
   {
-    return (G4int)index;
+    return index;
   }
 
   G4ExceptionDescription ed;
@@ -204,12 +254,12 @@ G4int G4MaterialPropertiesTable::GetConstPropertyIndex(const G4String& key) cons
 G4int G4MaterialPropertiesTable::GetPropertyIndex(const G4String& key) const
 {
   // Returns the material property index corresponding to a key
-  std::size_t index = std::distance(fMatPropNames.cbegin(),
-                                    std::find(fMatPropNames.cbegin(), fMatPropNames.cend(), key));
-  if (index < fMatPropNames.size())
+  const G4int index = FindPropertyIndex(fMatPropNames, fMatPropIndices, key);
+  if (index >= 0)
   {
-    return (G4int)index;
+    return index;
   }
+
   G4ExceptionDescription ed;
   ed << "Material Property Index for key " << key << " not found.";
   G4Exception("G4MaterialPropertiesTable::GetPropertyIndex()", "mat201", FatalException, ed);
@@ -254,47 +304,23 @@ G4bool G4MaterialPropertiesTable::ConstPropertyExists(const G4int index) const
 G4bool G4MaterialPropertiesTable::ConstPropertyExists(const G4String& key) const
 {
   // Returns true if a const property 'key' exists
-  std::size_t index =
-    std::distance(fMatConstPropNames.cbegin(),
-                  std::find(fMatConstPropNames.cbegin(), fMatConstPropNames.cend(), key));
-  if (index < fMatConstPropNames.size())
-  {  // index is type std::size_t so >= 0
-    return ConstPropertyExists((G4int)index);
-  }
-  return false;
+  return ConstPropertyExists(FindPropertyIndex(fMatConstPropNames, fMatConstPropIndices, key));
 }
 
 G4bool G4MaterialPropertiesTable::ConstPropertyExists(const char* key) const
 {
-  std::size_t index =
-    std::distance(fMatConstPropNames.cbegin(),
-                  std::find(fMatConstPropNames.cbegin(), fMatConstPropNames.cend(), key));
-  if (index < fMatConstPropNames.size())
-  {  // index is type std::size_t so >= 0
-    return ConstPropertyExists((G4int)index);
-  }
-  return false;
+  return ConstPropertyExists(FindPropertyIndex(fMatConstPropNames, fMatConstPropIndices, key));
 }
 
 G4MaterialPropertyVector* G4MaterialPropertiesTable::GetProperty(const G4String& key) const
 {
   // Returns a Material Property Vector corresponding to a key
-  if (std::find(fMatPropNames.cbegin(), fMatPropNames.cend(), key) != fMatPropNames.cend())
-  {
-    const G4int index = GetPropertyIndex(G4String(key));
-    return GetProperty(index);
-  }
-  return nullptr;
+  return GetProperty(FindPropertyIndex(fMatPropNames, fMatPropIndices, key));
 }
 
 G4MaterialPropertyVector* G4MaterialPropertiesTable::GetProperty(const char* key) const
 {
-  if (std::find(fMatPropNames.cbegin(), fMatPropNames.cend(), key) != fMatPropNames.cend())
-  {
-    const G4int index = GetPropertyIndex(G4String(key));
-    return GetProperty(index);
-  }
-  return nullptr;
+  return GetProperty(FindPropertyIndex(fMatPropNames, fMatPropIndices, key));
 }
 
 G4MaterialPropertyVector* G4MaterialPropertiesTable::GetProperty(const G4int index) const
@@ -342,11 +368,12 @@ G4MaterialPropertyVector* G4MaterialPropertiesTable::AddProperty(
   }
 
   // if the key doesn't exist, add it if requested
-  if (std::find(fMatPropNames.cbegin(), fMatPropNames.cend(), key) == fMatPropNames.cend())
+  if (FindPropertyIndex(fMatPropNames, fMatPropIndices, key) < 0)
   {
     if (createNewKey)
     {
       fMatPropNames.push_back(key);
+      AddPropertyIndex(fMatPropNames, fMatPropIndices);
       fMP.push_back(nullptr);
     }
     else
@@ -423,11 +450,12 @@ void G4MaterialPropertiesTable::AddProperty(const G4String& key, G4MaterialPrope
   }
 
   // if the key doesn't exist, add it
-  if (std::find(fMatPropNames.cbegin(), fMatPropNames.cend(), key) == fMatPropNames.cend())
+  if (FindPropertyIndex(fMatPropNames, fMatPropIndices, key) < 0)
   {
     if (createNewKey)
     {
       fMatPropNames.push_back(key);
+      AddPropertyIndex(fMatPropNames, fMatPropIndices);
       fMP.push_back(nullptr);
     }
     else
@@ -467,12 +495,12 @@ void G4MaterialPropertiesTable::AddConstProperty(const G4String& key, G4double p
 {
   // Provides a way of adding a constant property to the Material Properties
   // Table given a key
-  if (std::find(fMatConstPropNames.cbegin(), fMatConstPropNames.cend(), key)
-      == fMatConstPropNames.cend())
+  if (FindPropertyIndex(fMatConstPropNames, fMatConstPropIndices, key) < 0)
   {
     if (createNewKey)
     {
       fMatConstPropNames.push_back(key);
+      AddPropertyIndex(fMatConstPropNames, fMatConstPropIndices);
       fMCP.emplace_back(0., true);
     }
     else
@@ -528,7 +556,7 @@ void G4MaterialPropertiesTable::AddEntry(const G4String& key, G4double aPhotonEn
 {
   // Allows to add an entry pair directly to the Material Property Vector
   // given a key.
-  if (std::find(fMatPropNames.cbegin(), fMatPropNames.cend(), key) == fMatPropNames.cend())
+  if (FindPropertyIndex(fMatPropNames, fMatPropIndices, key) < 0)
   {
     G4ExceptionDescription ed;
     ed << "Material Property Vector " << key << " not found.";

@@ -125,27 +125,33 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fMaterWorldCmd) {
+  if (command == fMaterWorldCmd)
+  {
     fDetector->SetWorldMaterial(newValue);
   }
 
-  if (command == fMaterCytoCmd) {
+  if (command == fMaterCytoCmd)
+  {
     fDetector->SetCytoMaterial(newValue);
   }
 
-  if (command == fMaterNuclCmd) {
+  if (command == fMaterNuclCmd)
+  {
     fDetector->SetNuclMaterial(newValue);
   }
 
-  if (command == fNuclRadiusCmd) {
+  if (command == fNuclRadiusCmd)
+  {
     fDetector->SetNuclRadius(fNuclRadiusCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fCytoThicknessCmd) {
+  if (command == fCytoThicknessCmd)
+  {
     fDetector->SetCytoThickness(fCytoThicknessCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fTrackingCutCmd) {
+  if (command == fTrackingCutCmd)
+  {
     fDetector->SetTrackingCut(fTrackingCutCmd->GetNewDoubleValue(newValue));
   }
 }

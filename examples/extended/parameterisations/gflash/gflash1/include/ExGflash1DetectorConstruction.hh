@@ -26,8 +26,8 @@
 /// \file ExGflash1DetectorConstruction.hh
 /// \brief Definition of the ExGflash1DetectorConstruction class
 
-#ifndef ExGflash1DetectorConstruction_h
-#define ExGflash1DetectorConstruction_h 1
+#ifndef EXGFLASH1DETECTORCONSTRUCTION_H
+#define EXGFLASH1DETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
@@ -39,7 +39,6 @@ class G4Region;
 class ExGflash1DetectorConstruction : public G4VUserDetectorConstruction
 {
   public:
-
     ExGflash1DetectorConstruction();
     ~ExGflash1DetectorConstruction() override;
 
@@ -49,7 +48,6 @@ class ExGflash1DetectorConstruction : public G4VUserDetectorConstruction
     const G4VPhysicalVolume* GetCristal(int aNumCrystal) { return fCrystalPhys[aNumCrystal]; };
 
   private:
-
     G4LogicalVolume* fCrystalLog{nullptr};
     G4VPhysicalVolume* fCrystalPhys[100]{};
     G4Region* fRegion{nullptr};

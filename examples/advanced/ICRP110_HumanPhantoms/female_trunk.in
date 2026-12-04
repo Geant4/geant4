@@ -49,11 +49,11 @@
 # the phantom in which they have simulated. Below, the mesh is defined for      #
 # the partial trunk female phantom with 100 single slices in z.                 #
 #                                                                               #
-################################################################################# 
+#################################################################################
 
 /score/mesh/boxSize 265.3625 121.5875 242.0 mm
 /score/mesh/nBin 299 137 100
-/score/mesh/translate/xyz 0. 0. 0. mm 
+/score/mesh/translate/xyz 0. 0. 0. mm
 
 # Choose the quantity to score via mesh
 /score/quantity/energyDeposit energyDeposit
@@ -80,4 +80,3 @@
 #----Dump Scoring Mesh Data to File-----#
 #---------------------------------------#
 /score/dumpQuantityToFile PhantomMesh energyDeposit PhantomMesh_Edep.txt
-

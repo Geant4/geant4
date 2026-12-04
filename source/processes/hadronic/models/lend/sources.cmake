@@ -139,6 +139,7 @@ geant4_add_module(G4had_lend
     GIDI_sums.cc
     GIDI_table.cc
     GIDI_targetInfo.cc
+    GIDI_thickTargetBremsstrahlung.cc
     GIDI_transportable.cc
     GIDI_unspecified1d.cc
     GIDI_vector.cc

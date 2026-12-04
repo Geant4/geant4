@@ -67,7 +67,7 @@ static const G4int pipP6bfs[33][6] = {
   {pip, pro, pim, pi0, kpl, k0b}, {pi0, pro, pi0, pi0, kpl, k0b}, {pip, pro, pi0, pi0, kpl, kmi},
   {pip, pro, pip, pim, kpl, kmi}, {pip, pro, pi0, pi0, k0, k0b},  {pip, pro, pip, pim, k0, k0b},
   {pip, pro, pip, pi0, kmi, k0},  {pip, neu, pi0, pi0, kpl, k0b}, {pip, neu, pip, pim, kpl, k0b},
-  {pip, neu, pip, pi0, kpl, kmi}, {pip, neu, pip, pim, kpl, k0b}, {pip, neu, pip, pip, k0, kmi}};
+  {pip, neu, pip, pi0, kpl, kmi}, {pip, neu, pip, pi0, k0, k0b},  {pip, neu, pip, pip, k0, kmi}};
 
 static const G4int pipP7bfs[41][7] = {
   {pip, pro, pip, pip, pim, pim, pi0}, {pip, pro, pip, pim, pi0, pi0, pi0},
@@ -186,7 +186,7 @@ static const G4int pimN6bfs[33][6] = {
   {pim, neu, pip, pi0, kmi, k0},  {pi0, neu, pi0, pi0, kmi, k0},  {pim, neu, pi0, pi0, k0, k0b},
   {pim, neu, pip, pim, k0, k0b},  {pim, neu, pi0, pi0, kpl, kmi}, {pim, neu, pip, pim, kpl, kmi},
   {pim, neu, pim, pi0, kpl, k0b}, {pim, pro, pi0, pi0, kmi, k0},  {pim, pro, pip, pim, kmi, k0},
-  {pim, pro, pim, pi0, k0, k0b},  {pim, pro, pip, pim, kmi, k0},  {pim, pro, pim, pim, kpl, k0b}};
+  {pim, pro, pim, pi0, k0, k0b},  {pim, pro, pim, pi0, kpl, kmi}, {pim, pro, pim, pim, kpl, k0b}};
 
 static const G4int pimN7bfs[41][7] = {
   {pim, neu, pip, pip, pim, pim, pi0}, {pim, neu, pip, pim, pi0, pi0, pi0},

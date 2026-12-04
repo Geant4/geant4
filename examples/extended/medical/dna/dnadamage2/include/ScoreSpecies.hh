@@ -48,8 +48,8 @@
 // modified: 2016-03-16 by P. Piersimoni
 // modified: 2022-01-2022 by J. Naoki D. Kondo
 
-#ifndef DNADAMAGE2_ScoreSpecies_h
-#define DNADAMAGE2_ScoreSpecies_h 1
+#ifndef DNADAMAGE2_SCORESPECIES_H
+#define DNADAMAGE2_SCORESPECIES_H
 
 #include "G4THitsMap.hh"
 #include "G4UIcmdWithADoubleAndUnit.hh"

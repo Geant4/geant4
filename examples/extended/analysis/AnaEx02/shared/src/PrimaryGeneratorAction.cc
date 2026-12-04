@@ -51,8 +51,8 @@ PrimaryGeneratorAction::PrimaryGeneratorAction(DetectorConstruction* dc) : fDete
   fParticleGun->SetParticleDefinition(particle);
   fParticleGun->SetParticleMomentumDirection(G4ThreeVector(1., 0., 0.));
   fParticleGun->SetParticleEnergy(500. * MeV);
-  G4double position = -0.5 * (fDetector->GetWorldSizeX());
-  fParticleGun->SetParticlePosition(G4ThreeVector(position, 0. * cm, 0. * cm));
+  fDefaultPosition = G4ThreeVector(-0.4999 * fDetector->GetWorldSizeX(), 0., 0.);
+  fParticleGun->SetParticlePosition(fDefaultPosition);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -68,6 +68,19 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
   // this function is called at the begining of event
   //
+  // Refresh the default entrance position after geometry construction or resizing.
+  if (fUseDefaultPosition)
+  {
+    if (fParticleGun->GetParticlePosition() == fDefaultPosition)
+    {
+      fDefaultPosition.setX(-0.4999 * fDetector->GetWorldSizeX());
+      fParticleGun->SetParticlePosition(fDefaultPosition);
+    }
+    else
+    {
+      fUseDefaultPosition = false;
+    }
+  }
   fParticleGun->GeneratePrimaryVertex(anEvent);
 }
 

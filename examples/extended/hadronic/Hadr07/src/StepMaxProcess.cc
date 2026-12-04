@@ -77,7 +77,8 @@ G4double StepMaxProcess::PostStepGetPhysicalInteractionLength(const G4Track&, G4
   // condition is set to "Not Forced"
   *condition = NotForced;
 
-  if (fApplyMaxStep2) {
+  if (fApplyMaxStep2)
+  {
     G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
     G4int ih = 10;
     if (analysisManager->GetH1Activation(ih))

@@ -92,17 +92,20 @@ RMC01DetectorMessenger::~RMC01DetectorMessenger()
 
 void RMC01DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fSetSensitiveVolumeHeightCmd) {
+  if (command == fSetSensitiveVolumeHeightCmd)
+  {
     fTheDetector->SetSensitiveVolumeHeight(
       fSetSensitiveVolumeHeightCmd->GetNewDoubleValue(newValue));
   }
 
-  else if (command == fSetSensitiveVolumeRadiusCmd) {
+  else if (command == fSetSensitiveVolumeRadiusCmd)
+  {
     fTheDetector->SetSensitiveVolumeRadius(
       fSetSensitiveVolumeRadiusCmd->GetNewDoubleValue(newValue));
   }
 
-  else if (command == fSetShieldingThicknessCmd) {
+  else if (command == fSetShieldingThicknessCmd)
+  {
     fTheDetector->SetShieldingThickness(fSetShieldingThicknessCmd->GetNewDoubleValue(newValue));
   }
 }

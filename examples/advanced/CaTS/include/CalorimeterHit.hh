@@ -43,48 +43,46 @@
 
 #pragma once
 
-#include "G4VHit.hh"
-#include "G4THitsCollection.hh"
 #include "G4Allocator.hh"
+#include "G4THitsCollection.hh"
 #include "G4ThreeVector.hh"
+#include "G4VHit.hh"
 
 class CalorimeterHit : public G4VHit
 {
- public:
-  CalorimeterHit();
-  ~CalorimeterHit() = default;
-  CalorimeterHit(const CalorimeterHit&);
-  const CalorimeterHit& operator=(const CalorimeterHit&);
-  G4bool operator==(const CalorimeterHit&) const;
-  inline void* operator new(size_t);
-  inline void operator delete(void*);
-  void Draw() final;
-  inline void Print() final
-  {
-    G4cout << "CalorimeterHit  id:  " << fid << " Edep: " << fEdep
-           << " em_Edep: " << fem_Edep << " time: " << ftime
-           << " X: " << fposition.getX() << " Y: " << fposition.getY()
-           << " Z: " << fposition.getZ() << G4endl;
-  }
-  CalorimeterHit(unsigned int i, G4double e, G4double em, G4double t,
-                 G4ThreeVector p);
-  inline void SetPosition(G4ThreeVector position) { fposition = position; };
-  inline G4ThreeVector GetPosition() const { return fposition; };
-  inline void SetTime(G4double time) { ftime = time; };
-  inline G4double GetTime() const { return ftime; };
-  inline void SetId(unsigned int id) { fid = id; };
-  inline unsigned int GetId() const { return fid; };
-  inline void SetEdep(G4double Edep) { fEdep = Edep; };
-  inline G4double GetEdep() const { return fEdep; };
-  inline void Setem_Edep(G4double em_Edep) { fem_Edep = em_Edep; };
-  inline G4double Getem_Edep() const { return fem_Edep; };
+  public:
+    CalorimeterHit();
+    ~CalorimeterHit() = default;
+    CalorimeterHit(const CalorimeterHit&);
+    const CalorimeterHit& operator=(const CalorimeterHit&);
+    G4bool operator==(const CalorimeterHit&) const;
+    inline void* operator new(size_t);
+    inline void operator delete(void*);
+    void Draw() final;
+    inline void Print() final
+    {
+      G4cout << "CalorimeterHit  id:  " << fid << " Edep: " << fEdep << " em_Edep: " << fem_Edep
+             << " time: " << ftime << " X: " << fposition.getX() << " Y: " << fposition.getY()
+             << " Z: " << fposition.getZ() << G4endl;
+    }
+    CalorimeterHit(unsigned int i, G4double e, G4double em, G4double t, G4ThreeVector p);
+    inline void SetPosition(G4ThreeVector position) { fposition = position; };
+    inline G4ThreeVector GetPosition() const { return fposition; };
+    inline void SetTime(G4double time) { ftime = time; };
+    inline G4double GetTime() const { return ftime; };
+    inline void SetId(unsigned int id) { fid = id; };
+    inline unsigned int GetId() const { return fid; };
+    inline void SetEdep(G4double Edep) { fEdep = Edep; };
+    inline G4double GetEdep() const { return fEdep; };
+    inline void Setem_Edep(G4double em_Edep) { fem_Edep = em_Edep; };
+    inline G4double Getem_Edep() const { return fem_Edep; };
 
- private:
-  unsigned int fid{ 0 };
-  G4double fEdep{ 0 };
-  G4double fem_Edep{ 0 };
-  G4double ftime{ 0 };
-  G4ThreeVector fposition{ 0, 0, 0 };
+  private:
+    unsigned int fid{0};
+    G4double fEdep{0};
+    G4double fem_Edep{0};
+    G4double ftime{0};
+    G4ThreeVector fposition{0, 0, 0};
 };
 
 using CalorimeterHitsCollection = G4THitsCollection<CalorimeterHit>;
@@ -92,14 +90,14 @@ extern G4ThreadLocal G4Allocator<CalorimeterHit>* CalorimeterHitAllocator;
 
 inline void* CalorimeterHit::operator new(size_t)
 {
-  if(!CalorimeterHitAllocator)
+  if (!CalorimeterHitAllocator)
   {
     CalorimeterHitAllocator = new G4Allocator<CalorimeterHit>;
   }
-  return (void*) CalorimeterHitAllocator->MallocSingle();
+  return (void*)CalorimeterHitAllocator->MallocSingle();
 }
 
 inline void CalorimeterHit::operator delete(void* aHit)
 {
-  CalorimeterHitAllocator->FreeSingle((CalorimeterHit*) aHit);
+  CalorimeterHitAllocator->FreeSingle((CalorimeterHit*)aHit);
 }

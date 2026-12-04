@@ -168,26 +168,30 @@ void B03PhysicsList::ConstructEM()
 {
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "gamma") {
+    if (particleName == "gamma")
+    {
       // gamma
       // Construct processes for gamma
       pmanager->AddDiscreteProcess(new G4GammaConversion());
       pmanager->AddDiscreteProcess(new G4ComptonScattering());
       pmanager->AddDiscreteProcess(new G4PhotoElectricEffect());
     }
-    else if (particleName == "e-") {
+    else if (particleName == "e-")
+    {
       // electron
       //  Construct processes for electron
       pmanager->AddProcess(new G4eMultipleScattering(), -1, 1, 1);
       pmanager->AddProcess(new G4eIonisation(), -1, 2, 2);
       pmanager->AddProcess(new G4eBremsstrahlung(), -1, -1, 3);
     }
-    else if (particleName == "e+") {
+    else if (particleName == "e+")
+    {
       // positron
       //  Construct processes for positron
       pmanager->AddProcess(new G4eMultipleScattering(), -1, 1, 1);
@@ -196,7 +200,8 @@ void B03PhysicsList::ConstructEM()
       pmanager->AddProcess(new G4eBremsstrahlung(), -1, -1, 3);
       pmanager->AddProcess(new G4eplusAnnihilation(), 0, -1, 4);
     }
-    else if (particleName == "mu+" || particleName == "mu-") {
+    else if (particleName == "mu+" || particleName == "mu-")
+    {
       // muon
       //  Construct processes for muon+
       pmanager->AddProcess(new G4MuMultipleScattering(), -1, 1, 1);
@@ -204,11 +209,13 @@ void B03PhysicsList::ConstructEM()
       pmanager->AddProcess(new G4MuBremsstrahlung(), -1, -1, 3);
       pmanager->AddProcess(new G4MuPairProduction(), -1, -1, 4);
     }
-    else if (particleName == "GenericIon") {
+    else if (particleName == "GenericIon")
+    {
       pmanager->AddProcess(new G4hMultipleScattering(), -1, 1, 1);
       pmanager->AddProcess(new G4hIonisation(), -1, 2, 2);
     }
-    else {
+    else
+    {
       if ((particle->GetPDGCharge() != 0.0) && (particle->GetParticleName() != "chargedgeantino")
           && (!particle->IsShortLived()))
       {
@@ -337,12 +344,14 @@ void B03PhysicsList::ConstructHad()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "pi+") {
+    if (particleName == "pi+")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4PionPlus::Definition());
@@ -351,7 +360,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(theTheoModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "pi-") {
+    else if (particleName == "pi-")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4PionMinus::Definition());
@@ -360,7 +370,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(theTheoModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "kaon+") {
+    else if (particleName == "kaon+")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4KaonPlus::Definition());
@@ -369,7 +380,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(theTheoModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "kaon0S") {
+    else if (particleName == "kaon0S")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4KaonZeroShort::Definition());
@@ -378,7 +390,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(theTheoModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "kaon0L") {
+    else if (particleName == "kaon0L")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4KaonZeroLong::Definition());
@@ -387,7 +400,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(theTheoModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "kaon-") {
+    else if (particleName == "kaon-")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4KaonMinus::Definition());
@@ -396,7 +410,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(theTheoModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "proton") {
+    else if (particleName == "proton")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4Proton::Definition());
@@ -405,7 +420,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(theTheoModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "anti_proton") {
+    else if (particleName == "anti_proton")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4AntiProton::Definition());
@@ -413,7 +429,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(antiBHighEnergyModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "neutron") {
+    else if (particleName == "neutron")
+    {
       // elastic scattering
       pmanager->AddDiscreteProcess(theElasticProcess);
 
@@ -437,7 +454,8 @@ void B03PhysicsList::ConstructHad()
       theCaptureProcess->RegisterMe(theCaptureModel);
       pmanager->AddDiscreteProcess(theCaptureProcess);
     }
-    else if (particleName == "anti_neutron") {
+    else if (particleName == "anti_neutron")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4AntiNeutron::Definition());
@@ -445,7 +463,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(antiBHighEnergyModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "lambda") {
+    else if (particleName == "lambda")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4Lambda::Definition());
@@ -454,7 +473,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(theTheoModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "anti_lambda") {
+    else if (particleName == "anti_lambda")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4AntiLambda::Definition());
@@ -462,7 +482,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(antiBHighEnergyModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "sigma+") {
+    else if (particleName == "sigma+")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4SigmaPlus::Definition());
@@ -471,7 +492,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(theTheoModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "sigma-") {
+    else if (particleName == "sigma-")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4SigmaMinus::Definition());
@@ -480,7 +502,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(theTheoModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "anti_sigma+") {
+    else if (particleName == "anti_sigma+")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4AntiSigmaPlus::Definition());
@@ -488,7 +511,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(antiBHighEnergyModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "anti_sigma-") {
+    else if (particleName == "anti_sigma-")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4AntiSigmaMinus::Definition());
@@ -496,7 +520,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(antiBHighEnergyModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "xi0") {
+    else if (particleName == "xi0")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4XiZero::Definition());
@@ -505,7 +530,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(theTheoModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "xi-") {
+    else if (particleName == "xi-")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4XiMinus::Definition());
@@ -514,7 +540,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(theTheoModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "anti_xi0") {
+    else if (particleName == "anti_xi0")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4AntiXiZero::Definition());
@@ -522,7 +549,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(antiBHighEnergyModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "anti_xi-") {
+    else if (particleName == "anti_xi-")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4AntiXiMinus::Definition());
@@ -530,7 +558,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(antiBHighEnergyModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "deuteron") {
+    else if (particleName == "deuteron")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4Deuteron::Definition());
@@ -539,7 +568,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->AddDataSet(ionXS);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "triton") {
+    else if (particleName == "triton")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4Triton::Definition());
@@ -548,7 +578,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->AddDataSet(ionXS);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "alpha") {
+    else if (particleName == "alpha")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4Alpha::Definition());
@@ -557,7 +588,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->AddDataSet(ionXS);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "omega-") {
+    else if (particleName == "omega-")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4OmegaMinus::Definition());
@@ -566,7 +598,8 @@ void B03PhysicsList::ConstructHad()
       theInelasticProcess->RegisterMe(theTheoModel);
       pmanager->AddDiscreteProcess(theInelasticProcess);
     }
-    else if (particleName == "anti_omega-") {
+    else if (particleName == "anti_omega-")
+    {
       pmanager->AddDiscreteProcess(theElasticProcess);
       G4HadronInelasticProcess* theInelasticProcess =
         new G4HadronInelasticProcess("inelastic", G4AntiOmegaMinus::Definition());
@@ -592,10 +625,12 @@ void B03PhysicsList::ConstructGeneral()
   G4Decay* theDecayProcess = new G4Decay();
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
-    if (theDecayProcess->IsApplicable(*particle)) {
+    if (theDecayProcess->IsApplicable(*particle))
+    {
       pmanager->AddProcess(theDecayProcess);
       pmanager->SetProcessOrdering(theDecayProcess, idxPostStep);
       pmanager->SetProcessOrdering(theDecayProcess, idxAtRest);
@@ -607,7 +642,8 @@ void B03PhysicsList::ConstructGeneral()
 
 void B03PhysicsList::SetCuts()
 {
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "B03PhysicsList::SetCuts:";
     G4cout << "CutLength : " << defaultCutValue / mm << " (mm)" << G4endl;
   }
@@ -622,18 +658,21 @@ void B03PhysicsList::SetCuts()
 void B03PhysicsList::AddScoringProcess()
 {
   G4int npw = fParaWorldName.size();
-  for (G4int i = 0; i < npw; i++) {
+  for (G4int i = 0; i < npw; i++)
+  {
     G4String procName = "ParaWorldProc_" + fParaWorldName[i];
     G4ParallelWorldProcess* theParallelWorldProcess = new G4ParallelWorldProcess(procName);
     theParallelWorldProcess->SetParallelWorld(fParaWorldName[i]);
 
     auto particleIterator = GetParticleIterator();
     particleIterator->reset();
-    while ((*particleIterator)()) {
+    while ((*particleIterator)())
+    {
       G4ParticleDefinition* particle = particleIterator->value();
       G4ProcessManager* pmanager = particle->GetProcessManager();
       pmanager->AddProcess(theParallelWorldProcess);
-      if (theParallelWorldProcess->IsAtRestRequired(particle)) {
+      if (theParallelWorldProcess->IsAtRestRequired(particle))
+      {
         pmanager->SetProcessOrdering(theParallelWorldProcess, idxAtRest, 9900);
       }
       pmanager->SetProcessOrderingToSecond(theParallelWorldProcess, idxAlongStep);
@@ -653,20 +692,16 @@ void B03PhysicsList::AddBiasingProcess()
   G4IStore* iStore = G4IStore::GetInstance(fBiasWorldName);
   G4GeometrySampler fGeomSampler(fBiasWorldName, "neutron");
   fGeomSampler.SetParallel(true);  // parallelworld
-  // fGeomSampler.SetWorld(iStore->GetParallelWorldVolumePointer());
-  //  fGeomSampler->PrepareImportanceSampling(G4IStore::
-  //                              GetInstance(fBiasWorldName), 0);
-  static G4bool first = true;
-  if (first) {
-    fGeomSampler.PrepareImportanceSampling(iStore, 0);
-
-    fGeomSampler.Configure();
-    G4cout << " GeomSampler Configured!!! " << G4endl;
-    first = false;
-  }
+  // The sampler and importance store belong to the current thread.
+  // Configure the sampler on the master as well as on every worker.
+  fGeomSampler.PrepareImportanceSampling(iStore, nullptr);
+  fGeomSampler.Configure();
+  G4cout << " GeomSampler Configured!!! " << G4endl;
 
 #ifdef G4MULTITHREADED
-  if (!G4Threading::IsMasterThread()) fGeomSampler.AddProcess();
+  // In an MT build Configure() does not add the process. Both master
+  // and worker process managers need matching process lists.
+  fGeomSampler.AddProcess();
 #else
   G4cout << " Running in singlethreaded mode!!! " << G4endl;
 #endif

@@ -472,8 +472,8 @@ G4String G4VisCommandReviewPlots::GetCurrentValue(G4UIcommand*)
   return "";
 }
 
-#include <tools/histo/h1d>
-#include <tools/histo/h2d>
+#include <tools/histo/h1d.hh>
+#include <tools/histo/h2d.hh>
 
 namespace
 {

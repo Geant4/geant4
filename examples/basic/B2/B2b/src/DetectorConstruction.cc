@@ -95,10 +95,10 @@ void DetectorConstruction::DefineMaterials()
   nistManager->FindOrBuildMaterial("G4_AIR");
 
   // Lead defined using NIST Manager
-  fTargetMaterial = nistManager->FindOrBuildMaterial("G4_Pb");
+  if (!fTargetMaterial) fTargetMaterial = nistManager->FindOrBuildMaterial("G4_Pb");
 
   // Xenon gas defined using NIST Manager
-  fChamberMaterial = nistManager->FindOrBuildMaterial("G4_Xe");
+  if (!fChamberMaterial) fChamberMaterial = nistManager->FindOrBuildMaterial("G4_Xe");
 
   // Print materials
   G4cout << *(G4Material::GetMaterialTable()) << G4endl;
@@ -285,13 +285,16 @@ void DetectorConstruction::SetTargetMaterial(G4String materialName)
 
   G4Material* pttoMaterial = nistManager->FindOrBuildMaterial(materialName);
 
-  if (fTargetMaterial != pttoMaterial) {
-    if (pttoMaterial) {
+  if (fTargetMaterial != pttoMaterial)
+  {
+    if (pttoMaterial)
+    {
       fTargetMaterial = pttoMaterial;
       if (fLogicTarget) fLogicTarget->SetMaterial(fTargetMaterial);
       G4cout << G4endl << "----> The target is made of " << materialName << G4endl;
     }
-    else {
+    else
+    {
       G4cout << G4endl << "-->  WARNING from SetTargetMaterial : " << materialName << " not found"
              << G4endl;
     }
@@ -306,13 +309,16 @@ void DetectorConstruction::SetChamberMaterial(G4String materialName)
 
   G4Material* pttoMaterial = nistManager->FindOrBuildMaterial(materialName);
 
-  if (fChamberMaterial != pttoMaterial) {
-    if (pttoMaterial) {
+  if (fChamberMaterial != pttoMaterial)
+  {
+    if (pttoMaterial)
+    {
       fChamberMaterial = pttoMaterial;
       if (fLogicChamber) fLogicChamber->SetMaterial(fChamberMaterial);
       G4cout << G4endl << "----> The chambers are made of " << materialName << G4endl;
     }
-    else {
+    else
+    {
       G4cout << G4endl << "-->  WARNING from SetChamberMaterial : " << materialName << " not found"
              << G4endl;
     }

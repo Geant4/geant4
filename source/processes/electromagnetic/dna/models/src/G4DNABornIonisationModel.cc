@@ -175,7 +175,7 @@ void G4DNABornIonisationModel::Initialise(const G4ParticleDefinition* p, const G
     G4Exception("G4DNABornIonisationModel::Initialise", "em0003", FatalException, ed,
                 " it is not available.");
   }
-  verbose = G4EmParameters::Instance()->WorkerVerbose();
+  verbose = G4EmParameters::Instance()->Verbose();
 
   // defined stationary mode
   statCode = G4EmParameters::Instance()->DNAStationary();

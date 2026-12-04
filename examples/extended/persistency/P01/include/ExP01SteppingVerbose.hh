@@ -35,8 +35,8 @@
 
 class ExP01SteppingVerbose;
 
-#ifndef ExP01SteppingVerbose_h
-#define ExP01SteppingVerbose_h 1
+#ifndef EXP01STEPPINGVERBOSE_H
+#define EXP01STEPPINGVERBOSE_H
 
 #include "G4SteppingVerbose.hh"
 

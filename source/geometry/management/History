@@ -6,6 +6,132 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-28 Gabriele Cosmo (geommng-V11-04-21)
+- Added out-of-line HasSubInstance() checks to G4LogicalVolume and G4Region
+  to keep splitter static-data accesses within the geometry library, avoiding
+  dllimport template-instantiation errors in Windows DLL builds.
+
+## 2026-10-15 John Apostolakis (geommng-V11-04-20)
+- G4ParameterisationChecker: remove printing if no action is taken.
+
+## 2026-10-14 Michael Kelsey (geommng-V11-04-19)
+- G4LogicalCrystalVolume.cc:  In a verbose message, replace old and obsolete
+  "G4LatticePhysical" name string with G4LogicalCrystalVolume.
+
+## 2026-10-07 Sandro Wenzel (geommng-V11-04-18)
+- G4Region: added static CollectRegions() to collect the regions below a
+  logical volume, visiting each logical volume once, and SetWorldPhysical().
+  BelongsTo() keeps its early exit and now visits each logical volume once.
+
+## 2026-10-02 Andrei Gheata (geommng-V11-04-17)
+- Return the VecGeom exit normal also for non-supporting exit planes, keeping
+  validNorm tied to the supporting-plane flag. Requires VecGeom to provide
+  requested normals for all finite exits.
+
+## 2026-09-28 Andrei Gheata (geommng-V11-04-16)
+- Use VecGeom exit-normal output in G4UAdapter when available, including the
+  supporting-plane flag, avoiding a separate normal query. Retain compatibility
+  with older VecGeom versions and the ordinary distance-only path.
+- Evaluate the fallback exit normal at a non-negative distance for wrong-side
+  points.
+
+## 2026-09-20 John Apostolakis (geommng-V11-04-15)
+- G4LogicalVolume: Refine the storage of key attributes which are constant
+  during simulation for specific volumes types, i.e. log-vols used only in
+  placement and replicas physical volumes.
+  * The attributes are the solid, material, and cuts-couple pointers, and the
+    value of the mass.
+  * For these instances the 'master' value is always used (and a slot for
+    'per-thread' values is NOT created).
+- Logical volumes used by 'varying' physical volumes (parameterised, divisions,
+  replicated slices) are marked as 'mutable' and maintain a per-thread (split)
+  instance of these attributes, as they can have multiple values.
+- G4ParameterisationChecker checks for a parameterised/replica-family
+  logical volume which is inconsistent with orthodox expectations: that a
+  parameterisation keeps the same logical volume for all daughter volumes.
+  Marks these as 'mutable' and provides (temporary) work-around.
+  In testing this calls all the relevant methods: ComputeTransformation(),
+  ComputeSolid() and ComputeMaterial().
+  * G4GeometryManager::CloseGeometry runs G4ParameterisationChecker by default.
+  * Specific capability to check also nested parameterisations fully
+    UseNestedParameterisationCheckAtClose() triggers the optional stronger,
+    nested-aware G4ParameterisationCheckVisitor.
+  MIGRATION Note:
+  This branch's changes the behaviour of G4LogicalVolume in multi-threaded
+  applications. Four attributes (solid, material, mass, and cuts) are now
+  - shared by default if a logical volume is thought to be used only
+    in Placement or Replica physical volumes
+  - mutable only for logical volumes used detected as being used in
+    as a G4PVParameterised, G4PVDivision, or G4ReplicatedSlice daughter)
+  The mechanism to detect this check which logical volumes are declared
+  as the 'target' of such a parameterised (or similar) volume.
+  This depends on the application having a standard profile and varying
+  only the expected attributes, ie solid/material of the declared logical
+  volume it was constructed with.
+  Applications with 'unorthodox' parameterisations - ones that reassign a
+  physical volume's logical volume dynamically, rather than varying only
+  the expected attributes ( solid/material of the logical volume with
+  which it was constructed, and location / rotation) may no longer
+  be supported in future releases. These applications are thread-unsafe
+  and will be flagged by G4ParameterisationChecker.
+
+## 2026-09-18 Gabriele Cosmo (geommng-V11-04-14)
+- Added a shared recursive polyhedron-cache mutex in G4VSolid to avoid lock
+  ordering deadlocks for nested solids. Documented cache lifetime constraints.
+- Fixed GetPolyhedron() cache locking in G4UAdapter and G4ReflectedSolid;
+  delete the old reflected polyhedron when rebuilding.
+
+## 2026-09-16 Gabriele Cosmo (geommng-V11-04-13)
+- Fixed verbosity handling in G4GeometryManager and G4VoxelisationHelper to
+  print voxel statistics and the global timing report once through the master
+  after MT voxelisation, preserving explicit verbosity requests without
+  additional diagnostic printouts.
+
+## 2026-08-28 David Lange (geommng-V11-04-12)
+- Avoid duplicate tree search done in G4RunManagerKernel::CheckRegions by adding a bool
+  return value to G4Region::SetWorld to indicate if the volume is placed in the world or not.
+
+## 2026-08-27 Gabriele Cosmo (geommng-V11-04-11)
+- Exposed G4VSolid::EstimateSurfaceArea() through G4UAdapter, resolving its
+  ambiguity with VecGeom shapes.
+
+## 2026-07-17 Gabriele Cosmo (geommng-V11-04-10)
+- Fixed segmentation fault in G4GeomSplitter; offset is defined as thread-local,
+  but its allocation capacity was tracked globally. A second thread therefore
+  could believe storage was already allocated, leaving its own offset null
+  before dereferencing it. Addressing problem report #2747.
+  The fix sets the allocated capacity per thread; storage is allocated whenever
+  a new thread creates a subinstance; existing shared data is copied when
+  construction moves between threads and thread-local capacity is resetted
+  when storage is freed.
+
+## 2026-06-30 Gabriele Cosmo (geommng-V11-04-09)
+- Parallelised G4VSolid::EstimateCubicVolume() and EstimateSurfaceArea()
+  using the tasking infrastructure on demand, splitting Monte Carlo samples
+  into deterministic chunks with local random streams and reductions. Reuse
+  an existing PTL thread pool when available on a caller thread, and avoid
+  nested task submission when invoked from existing task workers, such as
+  parallel geometry overlap checks.
+- Parallelised G4LogicalVolume::GetMass() for independent daughter
+  contributions using the tasking infrastructure on demand. The calculation
+  reuses an existing PTL thread pool when available, creates a local pool
+  otherwise, avoids nested task submission from task workers, creates
+  geometry workspaces for local task workers as done by overlap checks, and
+  publishes the cached mass result only from the calling thread.
+- Warm cubic-volume caches before parallel mass traversal, avoiding lock
+  ordering deadlocks in lazily computed composed solids while preserving
+  on-demand initialisation. The expensive Monte Carlo estimates triggered by
+  the warm-up can still run on the tasking infrastructure.
+- Added G4GeomTaskHelper to factorise setup and cleanup of geometry tasking
+  thread pools, PTL thread data and registered task-local workspace callbacks.
+  Reused it in G4VSolid and G4LogicalVolume while preserving on-demand,
+  nested-task-safe parallel execution and avoiding dependencies from geometry
+  management to other geometry submodules. Added an independent seed stream
+  and G4QuickRand seeding helper to G4GeomTaskHelper for on-demand geometry
+  calculations, avoiding use of the simulation random engine.
+- Added G4GeometryManager switches to force serial processing for GetMass(),
+  GetPointOnSurface() related estimates and geometry overlap checks.
+
 ## 2026-06-12 Evgueni Tcherniaev (geommng-V11-04-08)
 - Fixed G4GeomTools::TriangulatePolygon, this addresses issue VECGEOM-653
 
@@ -21,7 +147,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   CopyMasterContents() to all workers. Addressing potential crash in MT mode
   in setups with relatively complex geometry being re-initialised between runs
   (see GitLab issue #287).
-  
+
 ## 2026-04-24 Gabriele Cosmo (geommng-V11-04-05)
 - Removed G4Exception in G4VSolid default implementation of ComputeDimensions().
   Dispatching for ComputeDimensions() is enabled only for solids where full

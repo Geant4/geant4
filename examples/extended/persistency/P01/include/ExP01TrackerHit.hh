@@ -26,8 +26,8 @@
 /// \file ExP01TrackerHit.hh
 /// \brief Definition of the ExP01TrackerHit class
 
-#ifndef ExP01TrackerHit_h
-#define ExP01TrackerHit_h 1
+#ifndef EXP01TRACKERHIT_H
+#define EXP01TRACKERHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"
@@ -81,7 +81,8 @@ extern G4ThreadLocal G4Allocator<ExP01TrackerHit>* ExP01TrackerHitAllocator;
 
 inline void* ExP01TrackerHit::operator new(size_t)
 {
-  if (!ExP01TrackerHitAllocator) {
+  if (!ExP01TrackerHitAllocator)
+  {
     ExP01TrackerHitAllocator = new G4Allocator<ExP01TrackerHit>;
   }
   return (void*)ExP01TrackerHitAllocator->MallocSingle();

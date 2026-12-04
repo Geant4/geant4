@@ -27,35 +27,38 @@
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
 #include "HadrontherapyPhysicsListMessenger.hh"
+
 #include "HadrontherapyPhysicsList.hh"
-#include "G4UIdirectory.hh"
+
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
+#include "G4UIdirectory.hh"
 
 /////////////////////////////////////////////////////////////////////////////
-HadrontherapyPhysicsListMessenger::HadrontherapyPhysicsListMessenger(HadrontherapyPhysicsList* pPhys)
-:pPhysicsList(pPhys)
+HadrontherapyPhysicsListMessenger::HadrontherapyPhysicsListMessenger(
+  HadrontherapyPhysicsList* pPhys)
+  : pPhysicsList(pPhys)
 {
   physDir = new G4UIdirectory("/Physics/");
   physDir->SetGuidance("Commands to activate physics models and set cuts");
-  
-  pListCmd = new G4UIcmdWithAString("/Physics/addPhysics",this);  
+
+  pListCmd = new G4UIcmdWithAString("/Physics/addPhysics", this);
   pListCmd->SetGuidance("Add physics list.");
-  pListCmd->SetParameterName("PList",false);
+  pListCmd->SetParameterName("PList", false);
   pListCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 /////////////////////////////////////////////////////////////////////////////
 HadrontherapyPhysicsListMessenger::~HadrontherapyPhysicsListMessenger()
 {
-   delete physDir;
+  delete physDir;
 }
 
 /////////////////////////////////////////////////////////////////////////////
-void HadrontherapyPhysicsListMessenger::SetNewValue(G4UIcommand* command,
-                                          G4String newValue)
+void HadrontherapyPhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-       if( command == pListCmd )
-   { pPhysicsList->AddPhysicsList(newValue);}
+  if (command == pListCmd)
+  {
+    pPhysicsList->AddPhysicsList(newValue);
+  }
 }
-

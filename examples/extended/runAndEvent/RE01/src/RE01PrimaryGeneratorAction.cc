@@ -70,7 +70,8 @@ G4Mutex RE01PrimGenMutex = G4MUTEX_INITIALIZER;
 RE01PrimaryGeneratorAction::~RE01PrimaryGeneratorAction()
 {
   G4AutoLock lock(&RE01PrimGenDestrMutex);
-  if (fHEPEvt) {
+  if (fHEPEvt)
+  {
     delete fHEPEvt;
     fHEPEvt = 0;
   }
@@ -81,15 +82,18 @@ RE01PrimaryGeneratorAction::~RE01PrimaryGeneratorAction()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void RE01PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  if (fUseHEPEvt) {
+  if (fUseHEPEvt)
+  {
     G4AutoLock lock(&RE01PrimGenMutex);
     fHEPEvt->GeneratePrimaryVertex(anEvent);
-    if (anEvent->GetNumberOfPrimaryVertex() == 0) {  // End-of-file
+    if (anEvent->GetNumberOfPrimaryVertex() == 0)
+    {  // End-of-file
       G4Exception("RE01PrimaryGeneratorAction::GeneratePrimaries", "RE01_0001", RunMustBeAborted,
                   "End of file detected.");
     }
   }
-  else {
+  else
+  {
     fParticleGun->GeneratePrimaryVertex(anEvent);
   }
 }

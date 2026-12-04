@@ -23,11 +23,12 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-//GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example 
+// GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example
 
-//Authors and contributors
+// Authors and contributors
 
-// Author list to be updated, with names of co-authors and contributors from National Institute of Radiological Sciences (NIRS)
+// Author list to be updated, with names of co-authors and contributors from National Institute of
+// Radiological Sciences (NIRS)
 
 // Abdella M. Ahmed (1, 2), Andrew Chacon (1, 2), Harley Rutherford (1, 2),
 // Hideaki Tashima (3), Go Akamatsu (3), Akram Mohammadi (3), Eiji Yoshida (3), Taiga Yamaya (3)
@@ -37,73 +38,65 @@
 // (2) University of Wollongong, Australia
 // (3) National Institute of Radiological Sciences, Japan
 
-
-#include "G4UIdirectory.hh"
-#include "G4UIcmdWithAnInteger.hh"
-#include "G4UIcmdWithADouble.hh"
-#include "G4UIcmdWithAString.hh"
-#include "G4UIcmdWithoutParameter.hh"
+#include "doiPETAnalysisMessenger.hh"
 
 #include "doiPETAnalysis.hh"
-#include "doiPETAnalysisMessenger.hh"
-#include "G4UIcmdWithADoubleAndUnit.hh"
 
 #include "G4UIcmdWith3VectorAndUnit.hh"
-
+#include "G4UIcmdWithADouble.hh"
+#include "G4UIcmdWithADoubleAndUnit.hh"
+#include "G4UIcmdWithAString.hh"
+#include "G4UIcmdWithAnInteger.hh"
+#include "G4UIcmdWithoutParameter.hh"
+#include "G4UIdirectory.hh"
 
 ////////// Constructor //////////////////////////////////////////////
-doiPETAnalysisMessenger::doiPETAnalysisMessenger(doiPETAnalysis* analy)
-	:ptrAnalysis (analy)
+doiPETAnalysisMessenger::doiPETAnalysisMessenger(doiPETAnalysis* analy) : ptrAnalysis(analy)
 {
+  Dir = new G4UIdirectory("/change/");
+  Dir->SetGuidance("Change parameters");
 
+  // Change activity in the phantom
+  changeActivityCmd = new G4UIcmdWithADoubleAndUnit("/change/Activity", this);
+  changeActivityCmd->SetGuidance("Set activity in the phantom");
+  changeActivityCmd->SetParameterName("activity", false);
+  changeActivityCmd->SetUnitCategory("Activity");
+  changeActivityCmd->SetRange("activity>0");
+  // changeActivityCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
 
-	Dir = new G4UIdirectory("/change/");
-	Dir->SetGuidance("Change parameters");
+  // Change Halflife of the isotope.
+  changeHalfLifeCmd = new G4UIcmdWithADoubleAndUnit("/change/HalfLife", this);
+  changeHalfLifeCmd->SetGuidance("Set Halflife of the isotope");
+  changeHalfLifeCmd->SetParameterName("Time", false);
+  changeHalfLifeCmd->SetUnitCategory("Time");
 
-	//Change activity in the phantom
-	changeActivityCmd = new G4UIcmdWithADoubleAndUnit("/change/Activity",this);
-	changeActivityCmd->SetGuidance("Set activity in the phantom");
-	changeActivityCmd->SetParameterName("activity",false);
-	changeActivityCmd->SetUnitCategory("Activity");
-	changeActivityCmd->SetRange("activity>0");
-	//changeActivityCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
-
-
-	//Change Halflife of the isotope.
-	changeHalfLifeCmd = new G4UIcmdWithADoubleAndUnit("/change/HalfLife",this);
-	changeHalfLifeCmd->SetGuidance("Set Halflife of the isotope");
-	changeHalfLifeCmd->SetParameterName("Time",false);
-	changeHalfLifeCmd->SetUnitCategory("Time");
-
-	//change the type of output: singles or coincidence out put
-	//ChooseOutputTypeCmd = new G4UIcmdWithAString("/change/OutputType",this);
-	//ChooseOutputTypeCmd->SetGuidance("Select the type of application");
-	//ChooseOutputTypeCmd->SetParameterName("choice",false);
+  // change the type of output: singles or coincidence out put
+  // ChooseOutputTypeCmd = new G4UIcmdWithAString("/change/OutputType",this);
+  // ChooseOutputTypeCmd->SetGuidance("Select the type of application");
+  // ChooseOutputTypeCmd->SetParameterName("choice",false);
 }
 
 ////////// Destructor //////////////////////////////////////////////
 doiPETAnalysisMessenger::~doiPETAnalysisMessenger()
-{	
-	delete Dir;
-	delete changeActivityCmd;
-	delete changeHalfLifeCmd;
-	//delete ChooseOutputTypeCmd;
+{
+  delete Dir;
+  delete changeActivityCmd;
+  delete changeHalfLifeCmd;
+  // delete ChooseOutputTypeCmd;
 }
 
 ////////// SetNewValue /////////////////////////////////////////////
-void doiPETAnalysisMessenger::SetNewValue(G4UIcommand* command,G4String newValue)
+void doiPETAnalysisMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-	/*if(command == ChooseOutputTypeCmd){
-	ptrAnalysis->TypeOfOutput(newValue);
-	}*/
-	if (command == changeActivityCmd)
-	{
-		ptrAnalysis->SetActivity(changeActivityCmd->GetNewDoubleValue(newValue));
-	}
-	else if (command == changeHalfLifeCmd)
-	{
-		ptrAnalysis->SetIsotopeHalfLife(changeHalfLifeCmd->GetNewDoubleValue(newValue));
-	}	
+  /*if(command == ChooseOutputTypeCmd){
+  ptrAnalysis->TypeOfOutput(newValue);
+  }*/
+  if (command == changeActivityCmd)
+  {
+    ptrAnalysis->SetActivity(changeActivityCmd->GetNewDoubleValue(newValue));
+  }
+  else if (command == changeHalfLifeCmd)
+  {
+    ptrAnalysis->SetIsotopeHalfLife(changeHalfLifeCmd->GetNewDoubleValue(newValue));
+  }
 }
-
-

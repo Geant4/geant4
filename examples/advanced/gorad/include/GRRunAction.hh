@@ -25,10 +25,19 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
@@ -36,13 +45,10 @@
 //   Header file of Gorad Run Action class that takes care of
 //   handling histograms and n-tuple.
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#ifndef GRRunAction_h
-#define GRRunAction_h 1
+#ifndef GRRUNACTION_H
+#define GRRUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
@@ -57,14 +63,19 @@ class G4VPrimitivePlotter;
 
 class GRHistoType
 {
-  friend class GRRunAction;
-  friend class GRRun;
+    friend class GRRunAction;
+    friend class GRRun;
+
   private:
-    GRHistoType()
-    {;}
+    GRHistoType() { ; }
+
   private:
     G4int histID = -1;
     G4int histType = -1;
+    // histType = 1 : 1D histogram
+    //          = 2 : 1D profile
+    //          = 11 : n-tuple column
+    //          = 21 : n-tuple row for phase space file
     G4int histDup = 1;
 
     G4int collID = -1;
@@ -81,18 +92,18 @@ class GRHistoType
     G4double fuct = 1.;
     G4VPrimitivePlotter* pplotter = nullptr;
 };
-    
+
 class GRRunAction : public G4UserRunAction
 {
-  friend class GRRun;
+    friend class GRRun;
+
   public:
     GRRunAction();
     virtual ~GRRunAction();
 
-    virtual G4Run* GenerateRun()
-    { return new GRRun(this); }
+    virtual G4Run* GenerateRun() { return new GRRun(this); }
     virtual void BeginOfRunAction(const G4Run*);
-    virtual void   EndOfRunAction(const G4Run*);
+    virtual void EndOfRunAction(const G4Run*);
 
   private:
     GRRunActionMessenger* messenger;
@@ -101,23 +112,24 @@ class GRRunAction : public G4UserRunAction
     void SetVerbose(G4int);
     void ListHistograms();
     G4bool Open(G4int);
-    G4bool SetAllPlotting(G4bool val=true);
-    G4bool SetPlotting(G4int,G4bool val=true);
+    G4bool SetAllPlotting(G4bool val = true);
+    G4bool SetPlotting(G4int, G4bool val = true);
     void Flush();
     void Reset();
 
-    G4int Create1D(G4String&,G4String&,G4int);
-    G4int Create1DForPrimary(G4String&,G4bool);
-    G4int Create1DForPlotter(G4String&,G4String&,G4bool);
-    G4bool Set1D(G4int,G4int,G4double,G4double,G4String&,G4String&,G4bool);
-    G4bool Set1DTitle(G4int,G4String&,G4String&,G4String&);
-    G4bool Set1DYAxisLog(G4int,G4bool);
+    G4int Create1D(G4String&, G4String&, G4int);
+    G4int Create1DForPrimary(G4String&, G4bool);
+    G4int Create1DForPlotter(G4String&, G4String&, G4bool);
+    G4bool Set1D(G4int, G4int, G4double, G4double, G4String&, G4String&, G4bool);
+    G4bool Set1DTitle(G4int, G4String&, G4String&, G4String&);
+    G4bool Set1DYAxisLog(G4int, G4bool);
 
-    G4int Create1P(G4String&,G4String&,G4int);
-    G4bool Set1P(G4int,G4double,G4double,G4String&,G4String&,G4String&,G4String&);
-    G4bool Set1PTitle(G4int,G4String&,G4String&,G4String&);
+    G4int Create1P(G4String&, G4String&, G4int);
+    G4bool Set1P(G4int, G4double, G4double, G4String&, G4String&, G4String&, G4String&);
+    G4bool Set1PTitle(G4int, G4String&, G4String&, G4String&);
 
-    G4int NtupleColumn(G4String&,G4String&,G4String&,G4int);
+    G4int NtupleColumn(G4String&, G4String&, G4String&, G4int);
+    G4int PhaseSpaceNtuple(G4String&, G4String&, G4int);
 
   private:
     void OpenFile();
@@ -125,28 +137,27 @@ class GRRunAction : public G4UserRunAction
     void MergeNtuple();
 
   public:
-    inline void SetFileName(G4String& fn)
-    { fileName = fn; }
-    inline const G4String& GetFileName() const
-    { return fileName; }
-    inline G4int GetVerbose() const
-    { return verbose; }
-    inline void SetCarry(G4bool val = true)
-    { ifCarry = val; }
-    inline G4bool GetCarry() const
-    { return ifCarry; }
-    inline void SetOffset(G4int offset,G4int factor)
-    { 
+    inline void SetFileName(G4String& fn) { fileName = fn; }
+    inline const G4String& GetFileName() const { return fileName; }
+    inline G4int GetVerbose() const { return verbose; }
+    inline void SetCarry(G4bool val = true) { ifCarry = val; }
+    inline G4bool GetCarry() const { return ifCarry; }
+    inline void SetOffset(G4int offset, G4int factor)
+    {
       id_offset = offset;
       id_factor = factor;
     }
-    inline void GetOffset(G4int& offset,G4int& factor) const
+    inline void GetOffset(G4int& offset, G4int& factor) const
     {
       offset = id_offset;
       factor = id_factor;
     }
 
   private:
+    void MergeNtupleFiles(G4String fn);
+
+  private:
+    G4String fileType;
     G4String fileName;
     G4bool fileOpen;
     G4int verbose;
@@ -155,8 +166,8 @@ class GRRunAction : public G4UserRunAction
     G4int id_factor;
 
   private:
-    std::map<G4int,GRHistoType*> IDMap;
-    std::map<G4int,GRHistoType*> NTMap;
+    std::map<G4int, GRHistoType*> IDMap;
+    std::map<G4int, GRHistoType*> NTMap;
 };
 
 #endif

@@ -24,17 +24,18 @@
 // ********************************************************************
 //
 //
-// 
+//
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef FCALTestbeamSetupSD_h
-#define FCALTestbeamSetupSD_h 1
+#ifndef FCALTESTBEAMSETUPSD_H
+#define FCALTESTBEAMSETUPSD_H
+
+#include "FCALCalorHit.hh"
 
 #include "G4VSensitiveDetector.hh"
 #include "globals.hh"
-#include "FCALCalorHit.hh"
 
 static const G4int NLENGTH = 10;
 
@@ -42,40 +43,33 @@ class FCALTestbeamSetup;
 class G4HCofThisEvent;
 class G4Step;
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 class FCALTestbeamSetupSD : public G4VSensitiveDetector
 {
   public:
-  
-  //      FCALTestbeamSetupSD(G4String, FCALTestbeamSetup* );
-      FCALTestbeamSetupSD(G4String); 
-     ~FCALTestbeamSetupSD();
+    //      FCALTestbeamSetupSD(G4String, FCALTestbeamSetup* );
+    FCALTestbeamSetupSD(G4String);
+    ~FCALTestbeamSetupSD();
 
-      void Initialize(G4HCofThisEvent*);
-      G4bool ProcessHits(G4Step*,G4TouchableHistory*);
-      void EndOfEvent(G4HCofThisEvent*);
-      void clear();
-      void DrawAll();
-      void PrintAll();
+    void Initialize(G4HCofThisEvent*);
+    G4bool ProcessHits(G4Step*, G4TouchableHistory*);
+    void EndOfEvent(G4HCofThisEvent*);
+    void clear();
+    void DrawAll();
+    void PrintAll();
 
   private:
-  
-  //  FCALCalorHitsCollection*  CalCollection;      
-  //      FCALTestbeamSetup* Detector;
-  //   G4int*                   HitID;
-  
+    //  FCALCalorHitsCollection*  CalCollection;
+    //      FCALTestbeamSetup* Detector;
+    //   G4int*                   HitID;
 
-public:
-  
-  G4double EBeamS1, EBeamS2, EBeamS3;
-  G4double EHoleScint, EBeamHole;
-  G4double EBeamDead;
-  G4int TailCatcherID;
-  G4double ETailVis[NLENGTH], ETailDep[NLENGTH];
-  
+  public:
+    G4double EBeamS1, EBeamS2, EBeamS3;
+    G4double EHoleScint, EBeamHole;
+    G4double EBeamDead;
+    G4int TailCatcherID;
+    G4double ETailVis[NLENGTH], ETailDep[NLENGTH];
 };
 
 #endif
-

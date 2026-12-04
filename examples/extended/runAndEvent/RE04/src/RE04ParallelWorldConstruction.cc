@@ -38,7 +38,7 @@
 #include "G4SystemOfUnits.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-RE04ParallelWorldConstruction ::RE04ParallelWorldConstruction(G4String& parallelWorldName)
+RE04ParallelWorldConstruction::RE04ParallelWorldConstruction(G4String& parallelWorldName)
   : G4VUserParallelWorld(parallelWorldName), fConstructed(false)
 {
   ;

@@ -47,4 +47,3 @@ Geometry and sensitive detector are defined in:
             - simulation time per event
 
 See also [Category "parameterisations/gflash"](../../html/Examples_gflash.html) documentation.
-

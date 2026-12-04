@@ -46,12 +46,15 @@ void Tokenize(const G4String& str, std::vector<G4String>& tokens)
   auto pos0 = str.find_first_not_of(delimiter);
   auto pos = str.find_first_of(delimiter, pos0);
 
-  while (pos != G4String::npos || pos0 != G4String::npos) {
-    if (str[pos0] == '\"') {
+  while (pos != G4String::npos || pos0 != G4String::npos)
+  {
+    if (str[pos0] == '\"')
+    {
       pos = str.find_first_of("\"", pos0 + 1);
       if (pos != G4String::npos) pos++;
     }
-    if (str[pos0] == '\'') {
+    if (str[pos0] == '\'')
+    {
       pos = str.find_first_of("\'", pos0 + 1);
       if (pos != G4String::npos) pos++;
     }
@@ -68,12 +71,15 @@ void Tokenize(const G4String& str, std::vector<G4String>& tokens)
 G4MPIbatch::G4MPIbatch(const G4String& fname, G4bool qbatch)
   : G4VMPIsession(), is_opened_(false), is_batch_mode_(qbatch)
 {
-  if (is_master_) {
+  if (is_master_)
+  {
     batch_stream_.open(fname, std::ios::in);
-    if (batch_stream_.fail()) {
+    if (batch_stream_.fail())
+    {
       G4cerr << "cannot open a macro file(" << fname << ")." << G4endl;
     }
-    else {
+    else
+    {
       is_opened_ = true;
     }
   }
@@ -96,14 +102,16 @@ G4String G4MPIbatch::ReadCommand()
 
   G4String cmdtotal = "";
   G4bool qcontinued = false;
-  while (batch_stream_.good()) {
+  while (batch_stream_.good())
+  {
     batch_stream_.getline(linebuf, BUFSIZE);
 
     G4String cmdline(linebuf);
 
     // TAB-> ' ' conversion
     G4String::size_type nb = 0;
-    while ((nb = cmdline.find('\t', nb)) != G4String::npos) {
+    while ((nb = cmdline.find('\t', nb)) != G4String::npos)
+    {
       cmdline.replace(nb, 1, " ");
     }
 
@@ -120,14 +128,17 @@ G4String G4MPIbatch::ReadCommand()
     std::vector<G4String> tokens;
     Tokenize(cmdline, tokens);
     qcontinued = false;
-    for (G4int i = 0; i < G4int(tokens.size()); i++) {
+    for (G4int i = 0; i < G4int(tokens.size()); i++)
+    {
       // string after '#" is ignored
       if (tokens[i][0] == '#') break;
       // '\' or '_' is treated as continued line.
-      if (tokens[i] == "\\" || tokens[i] == "_") {
+      if (tokens[i] == "\\" || tokens[i] == "_")
+      {
         qcontinued = true;
         // check nothing after line continuation character
-        if (i != G4int(tokens.size()) - 1) {
+        if (i != G4int(tokens.size()) - 1)
+        {
           G4Exception("G4MPIbatch::ReadCommand", "MPI004", JustWarning,
                       "unexpected character after line continuation character");
         }
@@ -150,7 +161,8 @@ G4String G4MPIbatch::ReadCommand()
   cmdtotal = BypassCommand(cmdtotal);
 
   // finally,
-  if (batch_stream_.eof() && cmdtotal.size() == 0) {
+  if (batch_stream_.eof() && cmdtotal.size() == 0)
+  {
     return "exit";
   }
 
@@ -160,32 +172,38 @@ G4String G4MPIbatch::ReadCommand()
 // --------------------------------------------------------------------------
 G4UIsession* G4MPIbatch::SessionStart()
 {
-  if (is_master_ && !is_opened_) {  // macro file is not found
+  if (is_master_ && !is_opened_)
+  {  // macro file is not found
     g4mpi_->BcastCommand("exit");
     return NULL;
   }
 
   G4String newCommand = "", scommand;  // newCommand is always "" in slaves
 
-  while (1) {
+  while (1)
+  {
     if (is_master_) newCommand = ReadCommand();
     // broadcast a new G4 command
     scommand = g4mpi_->BcastCommand(newCommand);
-    if (scommand == "exit") {
+    if (scommand == "exit")
+    {
       g4mpi_->WaitBeamOn();
       return 0;
     }
 
     // just echo something
-    if (scommand[0] == '#') {
-      if (G4UImanager::GetUIpointer()->GetVerboseLevel() == 2) {
+    if (scommand[0] == '#')
+    {
+      if (G4UImanager::GetUIpointer()->GetVerboseLevel() == 2)
+      {
         G4cout << scommand << G4endl;
       }
       continue;
     }
 
     G4int rc = ExecCommand(scommand);
-    if (rc != fCommandSucceeded) {
+    if (rc != fCommandSucceeded)
+    {
       G4cerr << G4endl << "***** Batch is interupted!! *****" << G4endl;
       break;
     }

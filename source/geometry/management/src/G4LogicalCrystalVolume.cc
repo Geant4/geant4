@@ -86,7 +86,7 @@ void G4LogicalCrystalVolume::SetMillerOrientation(G4int h, G4int k, G4int l, G4d
 
   if (verboseLevel != 0)
   {
-    G4cout << "G4LatticePhysical::SetMillerOrientation(" << h << " " << k << " " << l << ", "
+    G4cout << "G4LogicalCrystalVolume::SetMillerOrientation(" << h << " " << k << " " << l << ", "
            << rot / CLHEP::deg << " deg)" << G4endl;
   }
 

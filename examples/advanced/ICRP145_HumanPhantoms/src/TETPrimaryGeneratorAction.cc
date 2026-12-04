@@ -24,7 +24,7 @@
 // ********************************************************************
 //
 // TETPrimaryGeneratorAction.cc
-// 
+//
 // Author: Haegin Han
 // Reference: ICRP Publication 145. Ann. ICRP 49(3), 2020.
 // Geant4 Contributors: J. Allison and S. Guatelli
@@ -33,18 +33,17 @@
 #include "TETPrimaryGeneratorAction.hh"
 
 TETPrimaryGeneratorAction::TETPrimaryGeneratorAction()
-:G4VUserPrimaryGeneratorAction(), fGeneralParticleSource(nullptr)
+  : G4VUserPrimaryGeneratorAction(), fGeneralParticleSource(nullptr)
 {
- fGeneralParticleSource = new G4GeneralParticleSource();
+  fGeneralParticleSource = new G4GeneralParticleSource();
 }
 
 TETPrimaryGeneratorAction::~TETPrimaryGeneratorAction()
 {
- delete fGeneralParticleSource;
+  delete fGeneralParticleSource;
 }
 
 void TETPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
- fGeneralParticleSource->GeneratePrimaryVertex(anEvent);
+  fGeneralParticleSource->GeneratePrimaryVertex(anEvent);
 }
-

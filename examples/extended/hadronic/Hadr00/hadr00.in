@@ -7,7 +7,7 @@
 /run/verbose 1
 /tracking/verbose 0
 #
-/testhadr/TargetMat        G4_Al 
+/testhadr/TargetMat        G4_Al
 /testhadr/TargetRadius     2  cm
 /testhadr/TargetLength     50 cm
 /run/printProgress 10

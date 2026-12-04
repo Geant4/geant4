@@ -40,7 +40,8 @@ ExTGRCDetectorBuilder::ExTGRCDetectorBuilder() : G4tgbDetectorBuilder(), fTlproc
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 ExTGRCDetectorBuilder::~ExTGRCDetectorBuilder()
 {
-  if (fTlproc) {
+  if (fTlproc)
+  {
     delete fTlproc;
   }
 }

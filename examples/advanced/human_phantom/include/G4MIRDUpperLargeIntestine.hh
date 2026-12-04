@@ -28,21 +28,20 @@
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
 //
-#ifndef G4MIRDUpperLargeIntestine_h
-#define G4MIRDUpperLargeIntestine_h 1
+#ifndef G4MIRDUPPERLARGEINTESTINE_H
+#define G4MIRDUPPERLARGEINTESTINE_H
 
-#include "G4VPhysicalVolume.hh"
 #include "G4VOrgan.hh"
+#include "G4VPhysicalVolume.hh"
 class G4VPhysicalVolume;
 class G4LogicalVolume;
 
-class G4MIRDUpperLargeIntestine: public G4VOrgan
+class G4MIRDUpperLargeIntestine : public G4VOrgan
 {
-public:
-
-  G4MIRDUpperLargeIntestine() = default;
-  ~G4MIRDUpperLargeIntestine() override = default;
-  G4VPhysicalVolume* Construct(const G4String&,G4VPhysicalVolume*,
-				    const G4String&,G4bool, G4bool) override;
+  public:
+    G4MIRDUpperLargeIntestine() = default;
+    ~G4MIRDUpperLargeIntestine() override = default;
+    G4VPhysicalVolume* Construct(const G4String&, G4VPhysicalVolume*, const G4String&, G4bool,
+                                 G4bool) override;
 };
 #endif

@@ -43,24 +43,27 @@
 
 #include "ActionInitialization.hh"
 
+#include "EventAction.hh"
 #include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
 #include "StackingAction.hh"
+
 #include "G4H2O.hh"
 #include "G4MoleculeCounter.hh"
 #include "G4MoleculeReactionCounter.hh"
-#include "EventAction.hh"
 #include "G4SystemOfUnits.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-void ActionInitialization::BuildForMaster() const {
+void ActionInitialization::BuildForMaster() const
+{
   SetUserAction(new RunAction());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-void ActionInitialization::Build() const {
+void ActionInitialization::Build() const
+{
   SetUserAction(new PrimaryGeneratorAction());
   SetUserAction(new RunAction());
   SetUserAction(new EventAction());
@@ -68,13 +71,14 @@ void ActionInitialization::Build() const {
   BuildMoleculeCounters();
 }
 
-void ActionInitialization::BuildMoleculeCounters() {
+void ActionInitialization::BuildMoleculeCounters()
+{
   G4MoleculeCounterManager::Instance()->SetResetCountersBeforeEvent(true);
   G4MoleculeCounterManager::Instance()->SetResetCountersBeforeRun(true);
   G4MoleculeCounterManager::Instance()->SetAccumulateCounterIntoMaster(false);
 
   auto counter = std::make_unique<G4MoleculeCounter>();
-  //counter->SetVerbose(3);
+  // counter->SetVerbose(3);
   counter->SetTimeComparer(G4MoleculeCounterTimeComparer::CreateWithFixedPrecision(1 * ps));
   counter->IgnoreMolecule(G4H2O::Definition());
   G4MoleculeCounterManager::Instance()->RegisterCounter(std::move(counter));

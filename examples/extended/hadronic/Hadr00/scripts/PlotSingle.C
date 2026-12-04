@@ -1,4 +1,4 @@
-{ 
+{
 
 c1 = new TCanvas("c1"," ",0.5, 5, 800, 600);
 
@@ -10,7 +10,7 @@ if(ixs==0 || ixs==2) hh[ixs]->GetXaxis()->SetTitle(axtit[2]);
 else  hh[ixs]->GetXaxis()->SetTitle(axtit[0]);
 
 leg[ixs] = new TLegend(0.9, 0.6, 1.1, 0.9);
- 
+
 for(itarg=0; itarg<ntarg; itarg++) {
 gROOT->ProcessLine(".x $G4INSTALL/examples/extended/hadronic/Hadr00/scripts/AddMC.C");
 cout << "Target# " << itarg << "  max# " << ntarg << endl;

@@ -32,8 +32,8 @@
 //
 // ----------------------------------------------------------------------------
 
-#ifndef G03DetectorConstruction_H
-#define G03DetectorConstruction_H 1
+#ifndef G03DETECTORCONSTRUCTION_H
+#define G03DETECTORCONSTRUCTION_H
 
 #include "G4GDMLParser.hh"
 #include "G4VUserDetectorConstruction.hh"

@@ -115,11 +115,13 @@ G4int G4UGenericTrap::GetVisSubdivisions() const
 void G4UGenericTrap::SetVisSubdivisions(G4int subdiv)
 {
   fVisSubdivisions = subdiv;
+  fRebuildPolyhedron = true;
 }
 
 void G4UGenericTrap::SetZHalfLength(G4double halfZ)
 {
   SetDZ(halfZ);
+  fRebuildPolyhedron = true;
 }
 
 void G4UGenericTrap::Initialise(const std::vector<G4TwoVector>& v)

@@ -47,9 +47,7 @@
 
 class TrackInfo : public G4VUserTrackInformation
 {
- public:
-  TrackInfo(G4int photon_record_id_)
-    : photon_record_id(photon_record_id_)
-  {}
-  G4int photon_record_id{ 0 };
+  public:
+    TrackInfo(G4int photon_record_id_) : photon_record_id(photon_record_id_) {}
+    G4int photon_record_id{0};
 };

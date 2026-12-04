@@ -150,7 +150,7 @@ re-compilation) and a re-compilation of user applications is required.
     Once the threshold is reached, its value is temporarily doubled.
     So subsequent integration substeps are made so that a chord's sagitta is
     now less than twice the <I>delta chord</I>.
-    <UL>    
+    <UL>
     <LI>Every time the number of iterations reaches a new multiple of 100 (the
         increase value), the maximum sagitta distance (delta chord) is again
         temporarily doubled for the rest of this tracking step.</LI>
@@ -166,7 +166,7 @@ re-compilation) and a re-compilation of user applications is required.
         e.g. by calling this method in your G4UserRunAction's
         <TT>BeginOfRunAction()</TT>.</LI>
     <LI>This does not occur if the alternative transportation process
-        G4CoupledTransportation is used, i.e. when one or more parallel  
+        G4CoupledTransportation is used, i.e. when one or more parallel
         geometries are created for scoring, event biasing, parallel mass
         geometry or other use(s).</LI>
     </UL></LI>
@@ -272,7 +272,7 @@ re-compilation) and a re-compilation of user applications is required.
     re-integration which involves re-evaluating the field and equation of
     motion. Note: currently this can be used only with G4DormandPrince745
     Runge Kutta integration method.</LI>
-<LI>Completed new multiplexing integration driver G4BFieldIntegrationDriver 
+<LI>Completed new multiplexing integration driver G4BFieldIntegrationDriver
     for magnetic fields, that enables mixing between two methods (drivers)
     based on the ratio of the proposed step length and the step curvature at
     the track's initial position.
@@ -318,7 +318,7 @@ re-compilation) and a re-compilation of user applications is required.
 <LI>Use FTFP also for the annihilation at rest of neutral anti-hadrons.</LI>
 <LI>Added new gamma-nuclear model based on pre-compound de-excitation.</LI>
 <LI>Added spontaneous fission channel in radioactive-decay.</LI>
-<LI>High energy extension of the neutrino-electron cross sections, 
+<LI>High energy extension of the neutrino-electron cross sections,
     for both charged-current and neutral-current interactions
     (M_W and M_Z propagator factors and Glashow resonance), for all neutrino
     and anti-neutrino flavours.</LI>
@@ -327,7 +327,7 @@ re-compilation) and a re-compilation of user applications is required.
 <B>Physics Lists</B>
 <UL>
 <LI>Changed transition region between hadronic string and intra-nuclear cascade
-    models: now it is <TT>[3, 6] GeV</TT> consistently for all particle types 
+    models: now it is <TT>[3, 6] GeV</TT> consistently for all particle types
     (nucleons, pions, kaons, hyperons, ions and gammas; for anti-baryons,
     instead, FTFP is still used for all energies). Note: this does not affect
     the physics lists FTFP_BERT_ATL, NuBeam, ShieldingM, and those based on
@@ -358,8 +358,8 @@ re-compilation) and a re-compilation of user applications is required.
     of the leading particle biasing functionality, introduced in the generic
     biasing package.</LI>
 <LI><I>Hadr08</I>: new example (in extended/hadronic) to demonstrate the
-    possibility of emulating hadronic-model-per-region capability 
-    (not foreseen by the hadronic framework) via the use of generic biasing 
+    possibility of emulating hadronic-model-per-region capability
+    (not foreseen by the hadronic framework) via the use of generic biasing
     with usual, unbiased weights of 1.0.</LI>
 <LI>Extended GFlash examples set by moving existing <I>gflash</I> example to
     <I>gflash1</I> and added: <I>gflash2</I> with envelope in parallel world;
@@ -381,7 +381,7 @@ re-compilation) and a re-compilation of user applications is required.
 <LI>Expected unchanged response for calorimeter simulations.</LI>
 <LI>General speedup of electro-magnetic physics by 4-8% depending on the
     software platform. Additional speedup if the <I>general gamma process</I>
-    mode is enabled (disabled by default).</LI> 
+    mode is enabled (disabled by default).</LI>
 </UL>
 
 <B>Hadronic physics</B>
@@ -488,7 +488,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>Migrate use of all external packages to use and refind exported targets,
         with shim scripts to support CMake versions from 3.8 at build/use time.</LI>
     <LI>Store build-time locations of used external packages in an optionally
-        installable CMake script for reuse, if present, by Geant4Config.cmake 
+        installable CMake script for reuse, if present, by Geant4Config.cmake
         in refinding packages.</LI>
     <LI>Require MSVC 19.20 (Visual Studio 2019) or newer as minimum required
         version to build Geant4 on Windows. Needed to support use full C++17
@@ -618,7 +618,7 @@ please refer to the corresponding History files provided in most packages):
         G4ITStepProcessor::SetInitialStep().</LI>
     <LI>Chemistry: clarified pointer ownership in G4DNAChemistryManager.</LI>
     <LI>Fixed reaction site issue.</LI>
-    <LI>Fixed case of division by zero of diffusionCoefficient in 
+    <LI>Fixed case of division by zero of diffusionCoefficient in
         <TT>G4DNABrownianTransportation::AlongStepGetPhysicalInteractionLength()</TT>
         for the case of static molecules.</LI>
     <LI>Enabled G4ItNavigator{1,2} to flag if it encounters new type of
@@ -736,7 +736,7 @@ please refer to the corresponding History files provided in most packages):
         branches used to handle rare corner cases are eliminated by increased
         robustness of the algorithm.</LI>
     <LI>Removed no longer used members in G4EmElementSelector and G4VEmModel.</LI>
-    <LI>G4LossTableBuilder, G4LossTableManager, G4VEmModel, G4VMscModel, 
+    <LI>G4LossTableBuilder, G4LossTableManager, G4VEmModel, G4VMscModel,
         G4VEmProcess, G4VEnergyLossProcess, G4EmCalculator: allow both
         approaches, "General Process" and "Base Materials", work together.</LI>
     <LI>G4DNAModelSubType: added Kreipl and Meesungnoen amorphous ice models.
@@ -757,7 +757,7 @@ please refer to the corresponding History files provided in most packages):
 <LI>G4SPSEneDistribution: added protection for potential infinite loop.
     Addressing problem report
     <A HREF="http://bugzilla-geant4.kek.jp/show_bug.cgi?id=2177">#2177</A>.</LI>
-<LI>G4SPSPosDistribution: added accessor methods for volume confinement 
+<LI>G4SPSPosDistribution: added accessor methods for volume confinement
     Addressing GitHub PR #7.</LI>
 <LI>Fixed implicit type conversions from size_t to G4int in G4TrackStack
     and G4TrajectoryContainer. Fixed typos and some code cleanup.</LI>
@@ -880,7 +880,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>Added G4SextupoleMagField, an implementation of a sextupole magnetic
         field.</LI>
     <LI>Completed implementation G4BFieldIntegrationDriver, and fixed issues.
-        It is now used as the default driver for magnetic fields: 
+        It is now used as the default driver for magnetic fields:
         it instantiated in G4FieldManager's <TT>CreateChordFinder()</TT> method.
         Fixed case of floating point exception in and removed statistics
         printouts from destructor.</LI>
@@ -1084,10 +1084,10 @@ please refer to the corresponding History files provided in most packages):
     <UL>
     <LI>G4NeutronElasticXS, G4NeutronInelasticXS, G4NeutronCaptureXS: utilise
         the new <TT>Value()</TT> method from G4PhysicsVector that can make use
-        of the already known value of the log-kinetic energy in the table of 
+        of the already known value of the log-kinetic energy in the table of
         cross-sections.</LI>
     <LI>G4NeutronCaptureXS, G4NeutronElasticXS, G4NeutronInelasticXS
-        G4ParticleInelasticXS: code clean-up, assuming usage of the new 
+        G4ParticleInelasticXS: code clean-up, assuming usage of the new
         data-set G4PARTICLEXSDATA-2.1; removed unused variables and methods;
         used only methods with logarithm of energy.</LI>
     <LI>G4NeutronCaptureXS: restored computation of isotope cross-section as it
@@ -1104,11 +1104,11 @@ please refer to the corresponding History files provided in most packages):
         utility to compute nuclear radius.</LI>
     <LI>G4ComponentGGHadronNucleusXsc: fixed correction factor for kaons.</LI>
     <LI>G4BGGPionElasticXS, G4BGGPionInelasticXS: fixed initialisation for
-        pi+ and pi- by usage of separate vectors of correction factors; 
-        fixed computation for Hydrogen target. Clean-up pi+ cross-section 
+        pi+ and pi- by usage of separate vectors of correction factors;
+        fixed computation for Hydrogen target. Clean-up pi+ cross-section
         below <TT>20 MeV</TT>.</LI>
     <LI>G4BGGPionInelasticXS: fixed low-energy parameterisation (restore
-        one from Geant4 10.5, where low-energy limits were different for 
+        one from Geant4 10.5, where low-energy limits were different for
         pi+ and pi-).</LI>
     <LI>G4BGGNucleonElasticXS, G4BGGNucleonInelasticXS: fixed computation
         for Hydrogen target. Fixed initialisation for protons and neutrons
@@ -1139,7 +1139,7 @@ please refer to the corresponding History files provided in most packages):
         run-time methods to inline; improved low-energy parameterisation.
         Below <TT>20 MeV</TT> the cross-section is now constant, with BGGPion
         cross-section implementing the low-energy part. Code clean-up.</LI>
-    <LI>G4NeutronInelasticXS, G4ParticleInelasticXS, G4NeutronElasticXS: added 
+    <LI>G4NeutronInelasticXS, G4ParticleInelasticXS, G4NeutronElasticXS: added
         special method for tritium and He3 targets (addressing problem report
         <A HREF="http://bugzilla-geant4.kek.jp/show_bug.cgi?id=2162">#2162</A>);
         upload data only for elements used in geometry. Code clean-up and use
@@ -1151,7 +1151,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4BGGNucleonInelasticXS, G4BGGNucleonElasticXS, G4BGGPionInelasticXS,
         G4BGGPionElasticXS: clean-up low-energy behaviour.</LI>
     <LI>G4NeutrinoElectronNcXsc, G4NeutrinoElectronTotXsc: high energy
-        extension of neutrino-electron cross sections, for both 
+        extension of neutrino-electron cross sections, for both
         charged-current and neutral-current interactions (M_W and M_Z
         propagator factors and Glashow resonance), for all neutrino and
         anti-neutrino flavours.</LI>
@@ -1180,14 +1180,14 @@ please refer to the corresponding History files provided in most packages):
         Removed unused headers. Addressing problem report
         <A HREF="http://bugzilla-geant4.kek.jp/show_bug.cgi?id=2175">#2175</A>.
         For particles out of mass shell, the kinetic energy is corrected in
-        such a way that it is always above <TT>10 keV</TT>. 
+        such a way that it is always above <TT>10 keV</TT>.
         Used <TT>std::getenv()</TT>, which is recommended for concurrency.
         In the method <TT>CheckResult()</TT>, a short-lived secondary particle
         is allowed to have a dynamic mass which differs from the PDG mass
         by less than three times the particle's width.</LI>
 <LI><U>Models Management</U>:
     <UL>
-    <LI>G4HadronicInteractionRegistry: fixed typo in comments; removed unused 
+    <LI>G4HadronicInteractionRegistry: fixed typo in comments; removed unused
         Boolean flag. Use of C++11 patterns.</LI>
     <LI>G4HadronicInteraction: fixed definition of model per element and material.
         Use of C++11 patterns.</LI>
@@ -1200,10 +1200,10 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4HadronElasticProcess: removed tracking cut for all particles (charged
         particles may be stopped by the tracking cut of ionisation process;
         neutrons should be stopped by G4NeutronKiller).
-        Added protection for zero energy of the projectile particle. 
+        Added protection for zero energy of the projectile particle.
         Removed final-state rotation. Removed default GHEISHA cross-sections.
-        Clean up the sampling of the final state; 
-        improved description and comments; added C++11 keywords; 
+        Clean up the sampling of the final state;
+        improved description and comments; added C++11 keywords;
         removed unused local members.</LI>
     <LI>G4MuNeutrinoNucleusProcess: new process which handles the
         G4NuMuNucleusCc(Nc)Model models.</LI>
@@ -1246,7 +1246,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>Fixed case for potential FPEs due to un-protected sqrt() in
         <TT>G4NucleiModel::boundaryTransition()</TT></LI>
     <LI>G4LightTargetCollider: fixed crash when the gamma energy is below
-        the deuteron disintegration threshold and improved the 
+        the deuteron disintegration threshold and improved the
         exception handling.</LI>
     </UL></LI>
 <LI><B>Binary Cascade</B>
@@ -1293,7 +1293,7 @@ please refer to the corresponding History files provided in most packages):
         fragment (i.e. a fragment unknown in gamma-level database) and never
         release it. Allowed only residual fragments, which are present in the
         nuclear level database; those fragments which are not in the database
-        are forced to decay to fragments from the database. 
+        are forced to decay to fragments from the database.
         Improved debug printout.</LI>
     <LI>G4VEmissionProbability, G4Evaporation, G4UnstableFragmentBreakUp:
         consistently use decay channels in all components of the de-excitation
@@ -1346,7 +1346,7 @@ please refer to the corresponding History files provided in most packages):
         not used.</LI>
     <LI>G4ElasticHadrNucleusHE, G4LEpp, G4LEnp: code clean-up.</LI>
     <LI>G4ElasticHadrNucleusHE: reduced size of data structure and time for
-        initialisation by about a factor of 2; general code clean-up; 
+        initialisation by about a factor of 2; general code clean-up;
         added further protections. Made all data shared between threads.
         General code clean-up.</LI>
     <LI>Removed "using namespace std" and "using namespace CLHEP" from
@@ -1467,12 +1467,12 @@ please refer to the corresponding History files provided in most packages):
         result.</LI>
     <LI>G4FTFModel: minor improvement in the annihilation at rest of light
         anti-ions, to avoid the possibility of unphysical production of
-        target and projectile fragments at rest. 
+        target and projectile fragments at rest.
         Improvement of the algorithm for string creation.</LI>
     <LI>Improvements to FTF model for nucleus-nucleus interactions (with
         negligible effects for hadron-nucleus).</LI>
     <LI>G4DiffractiveExcitation: extended range of excited hadron masses,
-        starting from ground-state values (before, these were starting 
+        starting from ground-state values (before, these were starting
         from current hadron masses).</LI>
     <LI>G4ElasticHNScattering: improvement and simplification of the algorithm
         of elastic scattering (before the masses of resonances were sampled,
@@ -1605,7 +1605,7 @@ please refer to the corresponding History files provided in most packages):
 <LI>G4Material: added free electron density; use G4NistManager to instantiate
     element in constructor with effective Z and A. Reordered class members.</LI>
 <LI>G4SandiaTable, G4IonisParamMat: use const material pointer.</LI>
-<LI>G4AtomicShells, G4AtomicShells_XDB_EADL: added new method 
+<LI>G4AtomicShells, G4AtomicShells_XDB_EADL: added new method
     GetNumberOfFreeElectrons().</LI>
 <LI>G4NistManager: fixed potential thread safety issue.</LI>
 <LI>G4IonisParamMat: set mass limit of a single element to 90%.</LI>
@@ -1744,7 +1744,7 @@ please refer to the corresponding History files provided in most packages):
             range; use Glauber-Gribov cross-section for hyperons.</LI>
         <LI>G4HadronHElasticPhysics: use Glauber-Gribov elastic cross-section
             for anti-hyperons (instead of Chips).</LI>
-        <LI>G4HadronDElasticPhysics: use Glauber-Gribov cross-section for 
+        <LI>G4HadronDElasticPhysics: use Glauber-Gribov cross-section for
             hyperons, d, t, He3, and He4.</LI>
         <LI>G4HadronElasticPhysicsXS, G4IonElasticPhysics: removed commented
             code.</LI>
@@ -1770,7 +1770,7 @@ please refer to the corresponding History files provided in most packages):
         <LI>G4HadronPhysicsFTF_BIC, G4HadronPhysicsFTFP_BERT_HP,
             G4HadronPhysicsFTFP_BERT_TRV, G4HadronPhysicsFTFQGSP_BERT,
             G4HadronPhysicsQGS_BIC, G4HadronPhysicsQGSP_BERT,
-            G4HadronPhysicsQGSP_BERT_HP, G4HadronPhysicsQGSP_BIC, 
+            G4HadronPhysicsQGSP_BERT_HP, G4HadronPhysicsQGSP_BIC,
             G4HadronPhysicsQGSP_BIC_HP, G4HadronPhysicsQGSP_BIC_AllHP,
             G4HadronInelasticQBBC, G4HadronPhysicsINCLXX: removed special
             treatment of hadronic inelastic cross-sections of kaons (now
@@ -1778,7 +1778,7 @@ please refer to the corresponding History files provided in most packages):
         </UL></LI>
     <LI><U>ions</U>:
         <UL>
-        <LI>G4IonPhysics, G4IonPhysicsPHP, G4IonQMDPhysics: 
+        <LI>G4IonPhysics, G4IonPhysicsPHP, G4IonQMDPhysics:
             changed the transition energy region between FTFP and BIC to
             <TT>3 - 6 GeV</TT> (it was <TT>2 - 4 GeV</TT>), replacing explicit
             values with those from G4HadronicParameters.</LI>
@@ -2023,7 +2023,7 @@ please refer to the corresponding History files provided in most packages):
 <LI>New data set version for radioactive-decay processes,
     <B>G4RadioactiveDecay-5.4</B>:
     <UL>
-    <LI>Updated z2.a8, z3.a8, and z4.a8 and add z4.a9 for 9Li and 8He decays.</LI> 
+    <LI>Updated z2.a8, z3.a8, and z4.a8 and add z4.a9 for 9Li and 8He decays.</LI>
     <LI>Corrected capture data for I-1125.</LI>
     <LI>Updated Er-169(z68.a169) according to DDEP.</LI>
     <LI>Added firstForbidden flags to Tb-161 (z65.a161).</LI>
@@ -2094,7 +2094,7 @@ please refer to the corresponding History files provided in most packages):
         </UL></LI>
     <LI><B>underground_physics</B>
         <UL>
-        <LI>DMXPhysicsList: added Glauber-Gribov cross-section for all elastic 
+        <LI>DMXPhysicsList: added Glauber-Gribov cross-section for all elastic
             processes. Clean-up both EM, hadronic and radioactive decay.</LI>
         </UL></LI>
     </UL></LI>

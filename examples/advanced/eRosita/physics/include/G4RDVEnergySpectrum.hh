@@ -32,77 +32,62 @@
 // File name:     G4RDVEnergySpectrum
 //
 // Author:        V.Ivanchenko (Vladimir.Ivantchenko@cern.ch)
-// 
+//
 // Creation date: 29 September 2001
 //
-// Modifications: 
+// Modifications:
 //
 // -------------------------------------------------------------------
 
-// Class Description: 
+// Class Description:
 //
 // Abstract interface for the energy spectrum of secondary particles in
-// electromagnetic processes. 
+// electromagnetic processes.
 //
-// Class Description: End 
+// Class Description: End
 
 // -------------------------------------------------------------------
 //
 
 #ifndef G4RDVENERGYSPECTRUM_HH
-#define G4RDVENERGYSPECTRUM_HH 1
+#define G4RDVENERGYSPECTRUM_HH
 
 #include "globals.hh"
 
 class G4ParticleDefinition;
 
-class G4RDVEnergySpectrum 
+class G4RDVEnergySpectrum
 {
+  public:
+    G4RDVEnergySpectrum() {};
 
-public:
+    virtual ~G4RDVEnergySpectrum() {};
 
-  G4RDVEnergySpectrum() {};
+    virtual G4double Probability(G4int Z, G4double minKineticEnergy, G4double maxKineticEnergy,
+                                 G4double kineticEnergy, G4int shell = 0,
+                                 const G4ParticleDefinition* pd = 0) const = 0;
 
-  virtual ~G4RDVEnergySpectrum() {};
+    virtual G4double AverageEnergy(G4int Z, G4double minKineticEnergy, G4double maxKineticEnergy,
+                                   G4double kineticEnergy, G4int shell = 0,
+                                   const G4ParticleDefinition* pd = 0) const = 0;
 
-  virtual G4double Probability(G4int Z,
-			       G4double minKineticEnergy,
-			       G4double maxKineticEnergy,
-                               G4double kineticEnergy,
-                               G4int shell = 0,
-			       const G4ParticleDefinition* pd = 0) const = 0;
+    virtual G4double SampleEnergy(G4int Z, G4double minKineticEnergy, G4double maxKineticEnergy,
+                                  G4double kineticEnergy, G4int shell = 0,
+                                  const G4ParticleDefinition* pd = 0) const = 0;
 
-  virtual G4double AverageEnergy(G4int Z,
-				 G4double minKineticEnergy,
-				 G4double maxKineticEnergy,
-				 G4double kineticEnergy,
-				 G4int shell = 0,
-				 const G4ParticleDefinition* pd = 0) const = 0;
+    virtual G4double MaxEnergyOfSecondaries(G4double kineticEnergy, G4int Z = 0,
+                                            const G4ParticleDefinition* pd = 0) const = 0;
 
-  virtual G4double SampleEnergy(G4int Z,
-				G4double minKineticEnergy,
-				G4double maxKineticEnergy,
-				G4double kineticEnergy,
-				G4int shell = 0,
-				const G4ParticleDefinition* pd = 0) const = 0;
+    virtual G4double Excitation(G4int Z, G4double kineticEnergy) const = 0;
 
-  virtual G4double MaxEnergyOfSecondaries(G4double kineticEnergy,
-					  G4int Z = 0,
-					  const G4ParticleDefinition* pd = 0) const = 0;
-  
-  virtual G4double Excitation(G4int Z, G4double kineticEnergy) const = 0; 
+    virtual void PrintData() const = 0;
 
-  virtual void PrintData() const = 0;
+  protected:
 
-protected:
-
-private:
-
-  // Hide copy constructor and assignment operator 
-  G4RDVEnergySpectrum(const G4RDVEnergySpectrum&);
-  G4RDVEnergySpectrum& operator=(const G4RDVEnergySpectrum &right);
-
+  private:
+    // Hide copy constructor and assignment operator
+    G4RDVEnergySpectrum(const G4RDVEnergySpectrum&);
+    G4RDVEnergySpectrum& operator=(const G4RDVEnergySpectrum& right);
 };
 
 #endif
-

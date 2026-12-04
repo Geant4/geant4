@@ -71,6 +71,7 @@ class G4GDMLMessenger : public G4UImessenger
     G4UIcmdWithABool* SDCmd = nullptr;
     G4UIcmdWithABool* StripCmd = nullptr;
     G4UIcmdWithABool* AppendCmd = nullptr;
+    G4UIcmdWithABool* PrecisionCmd = nullptr;
 
     G4bool pFlag = true;  // Append pointers to names flag
 };

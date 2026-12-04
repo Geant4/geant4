@@ -679,4 +679,3 @@ Several bugs fixed (average xs in nucleon-nucleon xs in G4PreCompundTransitions.
    methods GetA, GetZ, GetRestA, GetRestZ, GetCoulombBarrier, GetBindingEnergy,
    GetMaximalKineticEnergy, GetEnergyThreshold, GetEmissionProbability,
    GetNuclearMass, GetRestNuclearMass and GetReducedMass
-

@@ -12,7 +12,7 @@
 #
 /run/initialize
 #
-/gun/particle e- 
+/gun/particle e-
 /gun/energy 13 MeV
 #
 /testem/gun/rndm 420. um		#beam smearing
@@ -21,7 +21,7 @@
 /analysis/h1/set 1 180 -90. 90. deg	    #proj ang
 /analysis/h1/set 2 120 0. 24. cm		#dN/dS = f(r)
 /analysis/h1/set 3 120 0. 24. cm		#d(N/cost)/dS = f(r)
-/analysis/h1/set 4 120 0. 24. cm		#normalized d(N/cost)/dS = f(r) 
+/analysis/h1/set 4 120 0. 24. cm		#normalized d(N/cost)/dS = f(r)
 #
 /run/printProgress 10000
 #

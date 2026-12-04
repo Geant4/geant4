@@ -29,30 +29,31 @@
 /// \file Analysis.hh
 /// \brief Definition of the Analysis class
 
-#ifndef ANALYSIS_h
-#define ANALYSIS_h 1
+#ifndef ANALYSIS_H
+#define ANALYSIS_H
 
-#include "G4ThreeVector.hh"
-#include <map>
 #include "G4AnalysisManager.hh"
 #include "G4GenericMessenger.hh"
+#include "G4ThreeVector.hh"
+
+#include <map>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #define DISALLOW_COPY_AND_ASSIGN(TypeName) \
-    TypeName(const TypeName&);               \
-    void operator=(const TypeName&)
+  TypeName(const TypeName&);               \
+  void operator=(const TypeName&)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-struct InfoForChemGeo // store info for creating input files for chem stage
+struct InfoForChemGeo  // store info for creating input files for chem stage
 {
-    G4int fType{0}; // water: 1; solvated electron=2
-    G4int fState{-99}; // no state for solvated electron
-    G4int fElectronicLevel{-99}; // no electronic level for solvated electron
-    G4double fX{0.}; // position of the incoming track
-    G4double fY{0.}; // position of the incoming track
-    G4double fZ{0.}; // position of the incoming track
+    G4int fType{0};  // water: 1; solvated electron=2
+    G4int fState{-99};  // no state for solvated electron
+    G4int fElectronicLevel{-99};  // no electronic level for solvated electron
+    G4double fX{0.};  // position of the incoming track
+    G4double fY{0.};  // position of the incoming track
+    G4double fZ{0.};  // position of the incoming track
     G4int fParentTrackID{-1};
     G4int fEventNumber{-1};
     G4int fVolume{-1};
@@ -66,7 +67,7 @@ struct InfoForChemGeo // store info for creating input files for chem stage
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-struct InfoInPhysStage // store info created in Physical stage
+struct InfoInPhysStage  // store info created in Physical stage
 {
     G4int fFlagParticle{-1};
     G4int fFlagParentID{-1};
@@ -85,41 +86,42 @@ struct InfoInPhysStage // store info created in Physical stage
 
 class Analysis
 {
-public:
+  public:
     ~Analysis() = default;
     static Analysis* GetAnalysis();
 
-    void OpenFile(const G4String outFolder="");
+    void OpenFile(const G4String outFolder = "");
     void Save();
     void Close(G4bool reset = true);
-    void SetFileName(const G4String& name) {fFileName = name;};
+    void SetFileName(const G4String& name) { fFileName = name; };
     void Book();
     G4AnalysisManager* GetAnalysisManager();
-    void ClearVector() ; // being called in Beginofeventaction
+    void ClearVector();  // being called in Beginofeventaction
     void AddInfoForChemGeo(InfoForChemGeo);
     void AddInfoInPhysStage(InfoInPhysStage);
-    void UpdateChemInputDataAndFillNtuple(); // being called in Endofeventaction
-    void RecordCellDefFiliePath(const G4String &pth) {fCellDefFilePath = pth;};
-    void RecordVoxelDefFilesList(std::set<G4String> list) {fVoxelDefFilesList = list;};
-    void RecordChemInputFolderName(const G4String &pth) {fChemInputFolderName = pth;};
+    void UpdateChemInputDataAndFillNtuple();  // being called in Endofeventaction
+    void RecordCellDefFiliePath(const G4String& pth) { fCellDefFilePath = pth; };
+    void RecordVoxelDefFilesList(std::set<G4String> list) { fVoxelDefFilesList = list; };
+    void RecordChemInputFolderName(const G4String& pth) { fChemInputFolderName = pth; };
     void WritePhysGeo();
-    G4String GetChemInputFolderName() {return fChemInputFolderName;}
-    G4String GetPhysOutFolderName() {return fPhysOutFolderName;}
-    G4String GetChemOutFolderName() {return fChemOutFolderName;}
-    void SetTotalNbBpPlacedInGeo(unsigned long long val) {fTotalNbBpPlacedInGeo = val;}
-    void SetTotalNbHistonePlacedInGeo(unsigned long long val) {fTotalNbHistonePlacedInGeo = val;}
-    void SetNucleusVolume(G4double vl) {fNucleusVolume = vl;};
-    void SetNucleusMassDensity(G4double md) {fNucleusMassDensity = md;};
+    G4String GetChemInputFolderName() { return fChemInputFolderName; }
+    G4String GetPhysOutFolderName() { return fPhysOutFolderName; }
+    G4String GetChemOutFolderName() { return fChemOutFolderName; }
+    void SetTotalNbBpPlacedInGeo(unsigned long long val) { fTotalNbBpPlacedInGeo = val; }
+    void SetTotalNbHistonePlacedInGeo(unsigned long long val) { fTotalNbHistonePlacedInGeo = val; }
+    void SetNucleusVolume(G4double vl) { fNucleusVolume = vl; };
+    void SetNucleusMassDensity(G4double md) { fNucleusMassDensity = md; };
     void CheckAndCreateNewFolderInChemStage();
     void CheckAndCreateNewFolderInPhysStage();
-private:
-    Analysis() {DefineCommands();};
-    G4String CreateChemInputFile(G4int eventNum,G4int volumeCopyNumber,const G4String &voxelName);
+
+  private:
+    Analysis() { DefineCommands(); };
+    G4String CreateChemInputFile(G4int eventNum, G4int volumeCopyNumber, const G4String& voxelName);
     void UpdatingChemInputFile(InfoForChemGeo);
     void UpdatingChemInputFile(InfoInPhysStage);
     std::vector<InfoForChemGeo> fInfoForChemGeoVector;
     std::vector<InfoInPhysStage> fInfoInPhysStageVector;
-    std::map<G4double, std::map<G4double, G4String> > fOutputFiles;
+    std::map<G4double, std::map<G4double, G4String>> fOutputFiles;
     G4String fCellDefFilePath;
     std::set<G4String> fVoxelDefFilesList;
     G4String fChemInputFolderName{"chem_input"};
@@ -129,7 +131,7 @@ private:
     unsigned long long fTotalNbHistonePlacedInGeo{0};
     G4double fNucleusVolume{0.};
     G4double fNucleusMassDensity{0.};
-    G4String fFileName="Output";// output
+    G4String fFileName = "Output";  // output
     std::unique_ptr<G4GenericMessenger> fMessenger;
     void DefineCommands();
     DISALLOW_COPY_AND_ASSIGN(Analysis);

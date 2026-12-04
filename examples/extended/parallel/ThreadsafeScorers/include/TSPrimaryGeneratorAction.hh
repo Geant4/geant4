@@ -33,8 +33,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef tsprimarygeneratoraction_hh
-#define tsprimarygeneratoraction_hh 1
+#ifndef TSPRIMARYGENERATORACTION_HH
+#define TSPRIMARYGENERATORACTION_HH
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"

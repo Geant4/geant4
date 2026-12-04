@@ -13,7 +13,7 @@
     rest in FTFP_BERT and FTFP_BERT_TRV physics lists. Also use combination
     of FTF and Precompound models for anti-proton and anti-Sigma+.
   o Introduced the WentzelVI model for multiple scattering of e+ and e-
-    above 100 MeV in all physics lists for HEP applications. 
+    above 100 MeV in all physics lists for HEP applications.
   o Using Shen and Ion/proton cross-sections for ions, instead of Tripathi
     cross-sections. Improved cross-section for light ions including deuteron.
   o Hadronic processes now trigger re-sampling of the interaction if
@@ -36,7 +36,7 @@
     default module. They can now be selected individually for use in physics
     lists.
   o Obsolete methods Get/SetModel() have been removed from optical processes,
-    requiring an update (i.e. removal of such calls) for those custom physics 
+    requiring an update (i.e. removal of such calls) for those custom physics
     lists and physics configurations in which optical boundary process is
     defined.
   o New data sets G4EMLOW-6.27 and G4NDL-4.1 are required.
@@ -46,7 +46,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Official platforms:
     + Linux, gcc-4.1.2, gcc-4.3.x.
@@ -85,10 +85,10 @@ List of features and fixes included in this Beta release since 9.5.p01:
       o Added -limf library in CMAKE_EXE_LINKER_FLAGS for icc compiler.
       o Allow choice between internal and system expat library on non-Win32
         platforms. Choosing system expat requires it to have been found.
-      o Fixed problem on Windows, for the case that a space appears in the 
+      o Fixed problem on Windows, for the case that a space appears in the
         install prefix.
       o Updated version of data sets: G4EMLOW.6.27 and G4NDL.4.1.
-        Updated the required version of CLHEP to 2.1.2.3. 
+        Updated the required version of CLHEP to 2.1.2.3.
         Updated tags for 9.6-beta.
     + GNUMake:
       o Exclude "setup" and "clean_setup" targets from dependencies step.
@@ -149,7 +149,7 @@ List of features and fixes included in this Beta release since 9.5.p01:
       constants.
     + solids/Boolean:
       o G4BooleanSolid: added AreaRatio data member and method GetAreaRatio()
-        to store the ratio of surface areas of SolidA to SolidA+SolidB. 
+        to store the ratio of surface areas of SolidA to SolidA+SolidB.
         The ratio is used in GetPointOnSurface() to better approximate
         uniform coverage of points. Uniformity cannot be guaranteed in all
         cases. One exception is when constituent solids have shared surfaces.
@@ -175,9 +175,9 @@ List of features and fixes included in this Beta release since 9.5.p01:
       guarantee proper initialization of units in static calls.
       Modified warnings in cout to be compliant with G4Exception syntax.
     + G4PhysicsVector: added GetMaxEnergy() inlined method; added inline
-      method Value() and private method ComputeValue() in order to have 
+      method Value() and private method ComputeValue() in order to have
       inline access to the value for the case of multiple calls with the same
-      energy value; indicate inline methods in header file by explicitly 
+      energy value; indicate inline methods in header file by explicitly
       adding inline keyword.
     + Correction to G4PhysicsOrderedFreeVector to fix ordering of elements.
     + Use explicit inclusion of headers for system of units and physical
@@ -215,7 +215,7 @@ List of features and fixes included in this Beta release since 9.5.p01:
   o Materials:
     ---------
     + G4Element, G4Isotope, G4NistManager, G4NistMaterialBuilder,
-      G4NistElement, G4NistElementBuilder: added/reviewed methods GetA(), 
+      G4NistElement, G4NistElementBuilder: added/reviewed methods GetA(),
       GetAtomicMassAmu().
     + G4Element: added construction of isotope-vector for all elements;
       if user does not create isotopes, then vector of isotopes with natural
@@ -238,7 +238,7 @@ List of features and fixes included in this Beta release since 9.5.p01:
       removing limitation of number of daughters.
     + Fixed problem in G4PhaseSpaceDecayChannel, where dynamic mass was cached
       in the object and used in following decays.
-      Fixed assignment operator of G4DecayProducts. 
+      Fixed assignment operator of G4DecayProducts.
     + Added protection to call G4ParticleRemoveAllParticles in 'readyToUse'
       state.
     + Added protection to call 'Clear' for G4IonTable and G4ShortlivedTable
@@ -262,23 +262,23 @@ List of features and fixes included in this Beta release since 9.5.p01:
     -------------
     + In all EM builders use the same instances of the Bremsstrahlung and
       e+/e- pair production processes for each particle/antiparticle pair.
-      As a result, mu+ and mu- share one instance of each process. Pi+ 
+      As a result, mu+ and mu- share one instance of each process. Pi+
       and pi- share a different instance of each process.  The same occurs
       for K+ and K-, and for proton and anti_proton.
       Expect reduction of memory required for physics tables and
       initialisation time for EM physics.
     + Modified method of instantiation of multiple scattering: the same
-      process instance is used by mu+ and mu-; 
+      process instance is used by mu+ and mu-;
       Note: different instances are still used for  pi+, pi-, K+, K-, proton
       and anti_protons. Separate processes are needed to enable the different
       internal transport cross-section tables.
-      For all others particles one (extra) process instance is used and no table 
+      For all others particles one (extra) process instance is used and no table
       is built.
     + Use the WentzelVI model for e+ and e- above 100 MeV in all standard
       builders for HEP use cases (Opt0, Opt1, Opt2).  This is coupled with
-      single Coulomb scattering using G4eCoulombScattering models. 
+      single Coulomb scattering using G4eCoulombScattering models.
       Below 100 MeV the G4UrbanMscModel95 model is retained.
-      This addresses the issue of unphysical large angle scatters of GeV 
+      This addresses the issue of unphysical large angle scatters of GeV
       electrons reported by Atlas.
     + New builders using Bertini gamma- and electron-nuclear.
       Migrated FTFP_BERT and FTFP_BERT_TRV to use the new builders.
@@ -286,10 +286,10 @@ List of features and fixes included in this Beta release since 9.5.p01:
       extracted from CHIPS.
     + Using new functionality of cross-sections registry to allow
       sharing of cross section data-sets.
-      Migrated the Elastic and DElastic builders, and the FTFP_BERT and 
+      Migrated the Elastic and DElastic builders, and the FTFP_BERT and
       FTFP_BERT_TRV physics lists to use factory mechanism for CHIPS cross-sections.
-    + Use Bertini model for pi-, K-, and Sigma- for nuclear capture at rest 
-      in FTFP_BERT and FTFP_BERT_TRV physics lists. In addition use FTF/Preco 
+    + Use Bertini model for pi-, K-, and Sigma- for nuclear capture at rest
+      in FTFP_BERT and FTFP_BERT_TRV physics lists. In addition use FTF/Preco
       for anti-proton and anti-Sigma+; removed CHIPS for Xi- and Omega-.
     + Fix to use correct classes for Bertini gamma/electro-nuclear.
     + Improve creation of cascade to avoid one instantiation of Precompound in
@@ -377,7 +377,7 @@ List of features and fixes included in this Beta release since 9.5.p01:
         normalized values of the shell cross sections. It will be used for
         Penelope-PIXE.
       o Penelope-based cross-section model for electron PIXE registered in
-        G4UAtomicDeexcitation. Added warning messages to Penelope models to 
+        G4UAtomicDeexcitation. Added warning messages to Penelope models to
         verify the proper activation of fluorescence.
       o Updated G4PenelopeOscillatorManager to accomodate the calculation of
         PIXE cross-sections. First implementation of Penelope-specific PIXE
@@ -393,7 +393,7 @@ List of features and fixes included in this Beta release since 9.5.p01:
       o Fixed event non-reproducibility in multiple-scattering models for
         the case where more than one model is defined for different energy
         intervals.
-      o G4UrbanMscModel95: improved fix for cases of abnormal tail using 
+      o G4UrbanMscModel95: improved fix for cases of abnormal tail using
         results of single scattering model for tuning.  Protection against
         very large angles is retained.
       o G4CoulombScatteringModel, G4UrbanMscModel90, G4UrbanMscModel92,
@@ -414,8 +414,8 @@ List of features and fixes included in this Beta release since 9.5.p01:
         screening parameter. Fixed use of screening function in
         G4eBremsstrahlungRelModel.
       o G4ScreeningMottCrossSection, G4eSingleCoulombScatteringModel: updated
-        version of electron scattering code based on analytical approximation 
-        of the Mott cross-section by means of Hose coefficients. Added new 
+        version of electron scattering code based on analytical approximation
+        of the Mott cross-section by means of Hose coefficients. Added new
         class G4MottCoefficients.
     + Utils:
       o G4VAtomDeexcitation: corrected activation of de-excitation for the
@@ -426,9 +426,9 @@ List of features and fixes included in this Beta release since 9.5.p01:
       o G4LossTableManager: added a check and protection against double
         registration of the same process; this allows the use of the same
         EM energy-loss process for different particle types.
-      o G4EmCalculator: modified method to access a process to take into 
-        account that the same process may be used by different particle types; 
-        added new methods ActiveForParticle(), FindEnLossProcess(), 
+      o G4EmCalculator: modified method to access a process to take into
+        account that the same process may be used by different particle types;
+        added new methods ActiveForParticle(), FindEnLossProcess(),
         FindDiscreteProcess() and FindMscProcess(). Fix in FindRegion().
         Improved model selection for multiple-scattering processes.
       o G4EmCorrections: fixed event reproducibility violation due to cashing
@@ -439,12 +439,12 @@ List of features and fixes included in this Beta release since 9.5.p01:
         cross-section. Added inline methods HighEnergyActivationLimit(),
         LowEnergyActivationLimit(), ForceBuildTableFlag(), ForceBuildTable().
       o G4VMultipleScattering: removed transport cross-section table (it
-        is assigned to msc models); simplified 
+        is assigned to msc models); simplified
         AlongStepGetPhysicalInteractionLength() method; added
         protection against zero kinetic energy into PostStepDoIt().
         Optimised initialisation and reduced number of checks at run time.
         Improved printout at initialisation.
-      o G4VMscModel: added building of transport cross-section table and new 
+      o G4VMscModel: added building of transport cross-section table and new
         method GetTransportCrossSection() to be used at run-time. Added method
         GetTransportMeanFreePath().
         Updated GetRange() and GetEnergy() methods to allow using the same
@@ -459,10 +459,10 @@ List of features and fixes included in this Beta release since 9.5.p01:
       o G4VEnergyLossProcess: fix for forced biasing, now forcing if step==1
         (addressing problem report #1314).
       o G4EmBiasingmanager: added check on number of secondaries PostStep,
-        if not 1 then disable both splitting and Russian roulette. This does 
+        if not 1 then disable both splitting and Russian roulette. This does
         not affect ordinary delta-electron and Bremssrahlung secondary biasing.
         Dynamic weight approach (weight is function of secondary energy) is
-        applied for Russian roulette if biasing limit energy is set below 
+        applied for Russian roulette if biasing limit energy is set below
         1 GeV, alternatively costant factor is used.
       o G4EmBiasingManager, G4VEmProcess, G4VEnergyLossProcess,
         G4EmProcessOptions, G4EnergyLossMessenger: change Bremsstrahlung
@@ -474,7 +474,7 @@ List of features and fixes included in this Beta release since 9.5.p01:
       o G4ElectronIonPair: use inverse FanoFactor to simplify formula.
         Cleanup implementation of sampling of number of ions.
     + Xrays:
-      o Updated G4VXTRenergyLoss and regular XTR radiators/models for more 
+      o Updated G4VXTRenergyLoss and regular XTR radiators/models for more
         accurate angular distribution of XTR.
       o Modified G4SynchrotronRadiation and G4SynchrotronRadiationInMat to
         provide more realistic angular distribution for secondary SR gammas
@@ -514,13 +514,13 @@ List of features and fixes included in this Beta release since 9.5.p01:
       o Added method for energy non-conservation check; in case of
         non-conservation, re-sample the interaction. Limits are set in
         G4HadronicInteraction, and may be overridden per model; LEP and HEP
-        override defaults, as these do not include the recoil nucleus in the 
-        final state. E/p conservation fails only if both absolute and relative 
+        override defaults, as these do not include the recoil nucleus in the
+        final state. E/p conservation fails only if both absolute and relative
         fail. Added check for momentum conservation, reusing limits for energy.
         Added check for charge and baryon number conservation if limit is
         less than DBL_MAX.
-      o G4HadronicProcess: move some data members to protected to be used in 
-        derived classes; removed unused code. Changed logic of definition of 
+      o G4HadronicProcess: move some data members to protected to be used in
+        derived classes; removed unused code. Changed logic of definition of
         time for secondary particles inside method FillResults().
         Moved to use method ResetNumberOfInteractionLengthLeft() and
         GetTotalNumberOfInteractionLengthTraversed() from G4VProcess.
@@ -591,13 +591,13 @@ List of features and fixes included in this Beta release since 9.5.p01:
       o G4ElasticHadrNucleusHE: fixed reproducibility violation due to caching
         of cross-sections based on the target element, whereas they depend also
         on the isotope. Rather than using the first isotope encountered for an
-        element, the natural average is used. 
+        element, the natural average is used.
       o Added G4ChipsElasticModel class to use the extracted CHIPS
         cross-section classes from main 'cross_sections' module.
     + models/de_excitation
       o G4ExcitationHandler: propagate G4VPhotonEvaporation pointer to
-        G4Evaporation and do not delete it; this allows usage of the same 
-        gamma evaporation object inside G4Evaporation class and 
+        G4Evaporation and do not delete it; this allows usage of the same
+        gamma evaporation object inside G4Evaporation class and
         G4ExcitationHandler; added access methods to de-excitation components.
       o G4VEvaporationFactory, G4Evaporation, G4EvaporationGEMFactory,
         G4EvaporationFactory, G4EvaporationDefaultGEMFactory: correct deletion
@@ -606,10 +606,10 @@ List of features and fixes included in this Beta release since 9.5.p01:
         always define photon evaporation channel as first; removed obsolete
         constructor.
       o G4PhotonEvaporation: added check for environment variable
-       'G4AddTimeLimitToPhotonEvaporation', if it is defined a time limit 
+       'G4AddTimeLimitToPhotonEvaporation', if it is defined a time limit
         1.e10-16 is compared with the nuclear level life time allows to
         identify and sample narrow gamma lines or use relativistic kinematics
-        which will result in Doppler broadening for other nuclear lines; this 
+        which will result in Doppler broadening for other nuclear lines; this
         option has a side effect for energy-momentum non-conservation.
       o New classes G4PromptPhotonEvaporation, G4LevelManager, G4NucLevel, and
         G4LevelReader implementing new photon-evaporation model.
@@ -645,10 +645,10 @@ List of features and fixes included in this Beta release since 9.5.p01:
       o Bug fix: de-excitation products should not be boosted using the
         pre-fragment velocity.
     + models/isotope_production
-      o Change GetIsotope() interface argument to use G4HadProjectile instead 
+      o Change GetIsotope() interface argument to use G4HadProjectile instead
         of G4Track.
     + models/low_energy
-      o Moved G4InelasticInteraction class to this module from 'management'. 
+      o Moved G4InelasticInteraction class to this module from 'management'.
       o In ApplyYourself() method of all G4LEXXXInelastic classes, added call
         to DoIsotopeCounting(), conditional upon isotope production mode being
         turned on.
@@ -658,7 +658,7 @@ List of features and fixes included in this Beta release since 9.5.p01:
     + models/management
       o Moved G4InelasticInteraction class to 'low_energy' model.
       o G4IsoParticleChange: moved from main 'management' module.
-      o G4VIsotopeProduction: replace G4Track argument in GetIsotope() with 
+      o G4VIsotopeProduction: replace G4Track argument in GetIsotope() with
         G4HadProjectile.
       o G4VHighEnergyGenerator: added virtual method
         PartonStringModelDescription().
@@ -668,7 +668,7 @@ List of features and fixes included in this Beta release since 9.5.p01:
         energy non-conservation. Current default is a deviation larger than
         150 MeV and at least 10% of the kinetic energy of the primary.
         Set default limit for energy non-conservation to 5 GeV;
-      o Added G4VIntraNuclearTransportModel::Description() method, printing 
+      o Added G4VIntraNuclearTransportModel::Description() method, printing
         a descriptive message before throwing a G4Exception.
       o Modified G4VHighEnergyGenerator: added ModelDescripion() to interface;
         made copy-costructor, =,  ==, and  != operators private, not
@@ -714,7 +714,7 @@ List of features and fixes included in this Beta release since 9.5.p01:
         multiple instanciations.
         Removed old interface G4ComponentCHIPShadronNuclearXS.
       o Implemented improved diffraction dissociation.
-      o Added ModelDescription() to FTF and QGS. 
+      o Added ModelDescription() to FTF and QGS.
       o Probabilities of s-sbar quark pairs and qq-qqbar diquark pairs are
         changed in G4LundStringFragmentation to describe the NA49 data.
     + models/photolepton_hadron/muon_nuclear
@@ -731,7 +731,7 @@ List of features and fixes included in this Beta release since 9.5.p01:
         moving computation of Z^(1/3) after consistency check.
       o G4PreCompoundModel: deal correctly with instantiation and deletion of
         G4ExcitationHandler in constructor and destructor.
-      o Added Description() method in G4PreCompoundModel printing the 
+      o Added Description() method in G4PreCompoundModel printing the
         description from the Physics Reference Manual.
     + models/quasi_elastic
       o Bug fix in G4QuasiElRatios affecting the initialisation of table.
@@ -871,7 +871,7 @@ List of features and fixes included in this Beta release since 9.5.p01:
   o Data Sets:
     ---------
     + G4EMLOW-6.27:
-      o Updated high granularity electron elastic cross-section data 
+      o Updated high granularity electron elastic cross-section data
       o Updated data for Goudsmith-Sounderson model.
       o Removed unused files for obsolete Penelope01 models from the
         module 'penelope'.
@@ -1035,4 +1035,3 @@ List of features and fixes included in this Beta release since 9.5.p01:
         recent changes to optical process.
 
  ----------------------------------------------------------------------------
- 

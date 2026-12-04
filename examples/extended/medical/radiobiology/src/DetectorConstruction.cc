@@ -12,23 +12,24 @@
 // * institutes,nor the agencies providing financial support for this *
 // * work  make  any representation or  warranty, express or implied, *
 // * regarding  this  software system or assume any liability for its *
-// * use.  Please see the license in the file  LICENSE  and URL above *
+// * use.  Please see the license in the file  LICENSE and URL above  *
 // * for the full disclaimer and the limitation of liability.         *
 // *                                                                  *
 // * This  code  implementation is the result of  the  scientific and *
 // * technical work of the GEANT4 collaboration.                      *
 // * By using,  copying,  modifying or  distributing the software (or *
 // * any work based  on the software)  you  agree  to acknowledge its *
-// * use  in  resulting  scientific  publications,  and indicate your *
+// * use  in  resulting  scientific  publications, and indicate your *
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file DetectorConstruction.cc
+/// \file radiobiology/src/DetectorConstruction.cc
 /// \brief Implementation of the RadioBio::DetectorConstruction class
 
 #include "DetectorConstruction.hh"
 
 #include "G4Box.hh"
+#include "G4Exception.hh"
 #include "G4GeometryManager.hh"
 #include "G4LogicalVolume.hh"
 #include "G4LogicalVolumeStore.hh"
@@ -40,7 +41,6 @@
 #include "G4SolidStore.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4UnitsTable.hh"
-#include "G4VisAttributes.hh"
 
 #include "DetectorMessenger.hh"
 #include "VoxelizedSensitiveDetector.hh"
@@ -54,14 +54,18 @@ namespace RadioBio
 
 DetectorConstruction::DetectorConstruction()
 {
-  // Set the default box material
-  SetMaterial("G4_WATER");
+  auto* nist = G4NistManager::Instance();
 
-  // Create the messenger
+  // The voxelized container is water by default.
+  fMaterial = nist->FindOrBuildMaterial("G4_WATER");
+
+  // The outer world is air.
+  fWorldMaterial = nist->FindOrBuildMaterial("G4_AIR");
+
   fDetectorMessenger = new DetectorMessenger(this);
 
-  // Voxelize the detecctor with default size
-  VoxelizedSensitiveDetector::CreateInstance(this, 0.1 * m, 1 * m, 1 * m);
+  // Default voxel dimensions refer to the inner container.
+  VoxelizedSensitiveDetector::CreateInstance(this, 0.1 * m, 1. * m, 1. * m);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -69,6 +73,7 @@ DetectorConstruction::DetectorConstruction()
 DetectorConstruction::~DetectorConstruction()
 {
   delete fDetectorMessenger;
+  VoxelizedSensitiveDetector::DestroyInstance();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -87,84 +92,98 @@ void DetectorConstruction::ConstructSDandField()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+void DetectorConstruction::CheckGeometryDimensions() const
+{
+  if (fWorldSizeX <= fBoxSizeX || fWorldSizeY <= fBoxSizeY || fWorldSizeZ <= fBoxSizeZ) {
+    std::ostringstream message;
+    message << "The air world must be larger than the voxelized container along every axis.\n"
+            << "World size:    (" << G4BestUnit(fWorldSizeX, "Length") << ", "
+            << G4BestUnit(fWorldSizeY, "Length") << ", " << G4BestUnit(fWorldSizeZ, "Length")
+            << ")\n"
+            << "Container size: (" << G4BestUnit(fBoxSizeX, "Length") << ", "
+            << G4BestUnit(fBoxSizeY, "Length") << ", " << G4BestUnit(fBoxSizeZ, "Length") << ")";
+
+    G4Exception("DetectorConstruction::CheckGeometryDimensions", "WorldTooSmall", FatalException,
+                message.str().c_str());
+  }
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
 G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
 {
-  // Cleanup old geometry
+  CheckGeometryDimensions();
+
   G4GeometryManager::GetInstance()->OpenGeometry();
   G4PhysicalVolumeStore::GetInstance()->Clean();
   G4LogicalVolumeStore::GetInstance()->Clean();
   G4SolidStore::GetInstance()->Clean();
 
-  // Materials
-  G4bool isotopes = false;
-  G4Material* airNist = G4NistManager::Instance()->FindOrBuildMaterial("G4_AIR", isotopes);
+  // --------------------------------------------------------------------------
+  // Air world
+  // --------------------------------------------------------------------------
+  auto* worldSolid = new G4Box("World", fWorldSizeX / 2., fWorldSizeY / 2., fWorldSizeZ / 2.);
 
-  // Simulation world
-  const G4double worldX = 400.0 * cm;
-  const G4double worldY = 400.0 * cm;
-  const G4double worldZ = 400.0 * cm;
+  fLWorld = new G4LogicalVolume(worldSolid, fWorldMaterial, "WorldLogical");
 
-  G4Box* sWorld = new G4Box("TreatmentRoom", worldX, worldY, worldZ);
+  fPWorld =
+    new G4PVPlacement(nullptr, G4ThreeVector(), fLWorld, "WorldPhysical", nullptr, false, 0, false);
 
-  G4LogicalVolume* lWorld = new G4LogicalVolume(sWorld, airNist, "logicWorld", 0, 0, 0);
+  // --------------------------------------------------------------------------
+  // Voxelized material container
+  // --------------------------------------------------------------------------
+  auto* boxSolid = new G4Box("Container", fBoxSizeX / 2., fBoxSizeY / 2., fBoxSizeZ / 2.);
 
-  pWorld = new G4PVPlacement(0, G4ThreeVector(), "physicsWorld", lWorld, 0, false, 0);
+  fLBox = new G4LogicalVolume(boxSolid, fMaterial, "ContainerLogical");
 
-  // Create a visual attribute for the world
-  G4VisAttributes* worldVisAttributes = new G4VisAttributes(G4Colour(0.0, 0.0, 1.0));  // Blue color
-  worldVisAttributes->SetVisibility(true);  // Ensure visibility
-  worldVisAttributes->SetForceWireframe(true);  // Optional: make it wireframe for clarity
-  lWorld->SetVisAttributes(worldVisAttributes);
+  fPBox = new G4PVPlacement(nullptr, G4ThreeVector(), fLBox, "ContainerPhysical", fLWorld, false, 0,
+                            false);
 
-  G4Box* sBox = new G4Box("Container", fBoxSizeX / 2, fBoxSizeY / 2, fBoxSizeZ / 2);
-
-  fLBox = new G4LogicalVolume(sBox, fMaterial, fMaterial->GetName());
-
-  fPBox = new G4PVPlacement(0, G4ThreeVector(), fLBox, fMaterial->GetName(), lWorld, false, 0);
-
-  // Initialize pointer to world for voxelization
+  // The voxelization must act on the inner material container, not on the world.
   VoxelizedSensitiveDetector::GetInstance()->InitializeWorldPtr(fPBox);
-
-  // Create Voxelized Geometry
   VoxelizedSensitiveDetector::GetInstance()->Construct();
 
-  // Always return the root volume
-  return pWorld;
+  return fPWorld;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void DetectorConstruction::PrintParameters()
 {
-  G4cout << "\n The Box dimensions are: " << G4endl
-         << "x: " << G4BestUnit(fBoxSizeX, "Length") << G4endl
-         << "y: " << G4BestUnit(fBoxSizeY, "Length") << G4endl
-         << "z: " << G4BestUnit(fBoxSizeZ, "Length") << G4endl;
+  G4cout << "\nAir world dimensions:" << G4endl << "  x: " << G4BestUnit(fWorldSizeX, "Length")
+         << G4endl << "  y: " << G4BestUnit(fWorldSizeY, "Length") << G4endl
+         << "  z: " << G4BestUnit(fWorldSizeZ, "Length") << G4endl
+         << "  material: " << fWorldMaterial->GetName() << G4endl;
 
-  G4cout << "And its volume therefore is: "
-         << fPBox->GetLogicalVolume()->GetSolid()->GetCubicVolume() / m3 << " m3" << G4endl;
+  G4cout << "\nVoxelized container dimensions:" << G4endl
+         << "  x: " << G4BestUnit(fBoxSizeX, "Length") << G4endl
+         << "  y: " << G4BestUnit(fBoxSizeY, "Length") << G4endl
+         << "  z: " << G4BestUnit(fBoxSizeZ, "Length") << G4endl
+         << "  material: " << fMaterial->GetName() << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void DetectorConstruction::SetMaterial(G4String materialChoice)
 {
-  G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
+  G4Material* material = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial) {
-    if (fMaterial != pttoMaterial) {
-      fMaterial = pttoMaterial;
-      if (fLBox) {
-        fLBox->SetMaterial(pttoMaterial);
+  if (material != nullptr) {
+    if (fMaterial != material) {
+      fMaterial = material;
+      if (fLBox != nullptr) {
+        VoxelizedSensitiveDetector::GetInstance()->UpdateVoxelizedGeometry();
       }
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
-  } else {
-    std::stringstream sstr;
-    sstr << "material " << +materialChoice << " does not exist, keeping material "
-         << fMaterial->GetName();
+  }
+  else {
+    std::ostringstream message;
+    message << "Material " << materialChoice << " does not exist; keeping material "
+            << fMaterial->GetName();
 
-    G4Exception("DetectorConstruction::SetMaterial", "NoWorldMat", JustWarning, sstr.str().c_str());
+    G4Exception("DetectorConstruction::SetMaterial", "NoContainerMaterial", JustWarning,
+                message.str().c_str());
   }
 }
 
@@ -179,11 +198,11 @@ void DetectorConstruction::SetSize(G4double value)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void DetectorConstruction::SetSize(G4ThreeVector size)
+void DetectorConstruction::SetSize(const G4ThreeVector& size)
 {
-  SetSizeX(size.getX());
-  SetSizeY(size.getY());
-  SetSizeZ(size.getZ());
+  SetSizeX(size.x());
+  SetSizeY(size.y());
+  SetSizeZ(size.z());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -205,6 +224,45 @@ void DetectorConstruction::SetSizeY(G4double sizeY)
 void DetectorConstruction::SetSizeZ(G4double sizeZ)
 {
   fBoxSizeZ = sizeZ;
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+void DetectorConstruction::SetWorldSize(G4double value)
+{
+  SetWorldSizeX(value);
+  SetWorldSizeY(value);
+  SetWorldSizeZ(value);
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+void DetectorConstruction::SetWorldSize(const G4ThreeVector& size)
+{
+  SetWorldSizeX(size.x());
+  SetWorldSizeY(size.y());
+  SetWorldSizeZ(size.z());
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+void DetectorConstruction::SetWorldSizeX(G4double sizeX)
+{
+  fWorldSizeX = sizeX;
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+void DetectorConstruction::SetWorldSizeY(G4double sizeY)
+{
+  fWorldSizeY = sizeY;
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+void DetectorConstruction::SetWorldSizeZ(G4double sizeZ)
+{
+  fWorldSizeZ = sizeZ;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

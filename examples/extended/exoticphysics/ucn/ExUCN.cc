@@ -60,7 +60,8 @@ int main(int argc, char** argv)
 {
   // Evaluate arguments
   //
-  if (argc > 9) {
+  if (argc > 9)
+  {
     PrintUsage();
     return 1;
   }
@@ -70,17 +71,20 @@ int main(int argc, char** argv)
   G4int nThreads = 0;
 
   G4long myseed = 1234;
-  for (G4int i = 1; i < argc; i = i + 2) {
+  for (G4int i = 1; i < argc; i = i + 2)
+  {
     if (G4String(argv[i]) == "-m")
       macro = argv[i + 1];
     else if (G4String(argv[i]) == "-u")
       session = argv[i + 1];
     else if (G4String(argv[i]) == "-r")
       myseed = atoi(argv[i + 1]);
-    else if (G4String(argv[i]) == "-t") {
+    else if (G4String(argv[i]) == "-t")
+    {
       nThreads = G4UIcommand::ConvertToInt(argv[i + 1]);
     }
-    else {
+    else
+    {
       PrintUsage();
       return 1;
     }
@@ -88,7 +92,8 @@ int main(int argc, char** argv)
 
   // Instantiate G4UIExecutive if interactive mode
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -128,12 +133,14 @@ int main(int argc, char** argv)
   //
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (macro.size()) {
+  if (macro.size())
+  {
     // batch mode
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + macro);
   }
-  else {  // interactive mode : define UI session
+  else
+  {  // interactive mode : define UI session
     UImanager->ApplyCommand("/control/execute vis.mac");
     if (ui->IsGUI()) UImanager->ApplyCommand("/control/execute gui.mac");
     ui->SessionStart();

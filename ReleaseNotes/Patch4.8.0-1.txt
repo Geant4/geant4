@@ -138,7 +138,7 @@ List of fixes included in this public patch since the public release 8.0:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 8.0.
   o  Technical notes distributed for release 8.0 are also applicable and

@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -35,16 +35,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -242,7 +238,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -415,6 +410,32 @@ CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -428,6 +449,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 TeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -440,6 +474,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -472,6 +545,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -664,6 +763,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -924,7 +1049,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -995,7 +1120,7 @@ Index : 6     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.350000s Real=0.642109s Sys=0.280000s
+  User=0.620000s Real=1.151780s Sys=0.520000s
 ############################################################
  Run Summary - Number of events : 10
 ############################################################
@@ -1003,124 +1128,124 @@ Region : Calor-A
  Production thresholds :
     gamma 1 mm     e- 1 mm     e+ 1 mm 
  Energy deposition in an event :
-    Absorber 3.33632 GeV      Gap 400.292 MeV
+    Absorber 4.65028 GeV      Gap 544.836 MeV
  Number of secondaries in an event :
-    gamma in Absorber 1080.1    in Gap 58
-    e-    in Absorber 1784.1    in Gap 209.2
-    e+    in Absorber 114.5    in Gap 3.1
+    gamma in Absorber 1817    in Gap 116.8
+    e-    in Absorber 2981.7    in Gap 337.1
+    e+    in Absorber 188.8    in Gap 8
  Minimum kinetic energy of generated secondaries :
-    gamma in Absorber 101.829 keV    in Gap 6.25897 keV
-    e-    in Absorber 19.2753 eV     in Gap 118.668 eV 
-    e+    in Absorber 9.70487 keV    in Gap 313.975 keV
+    gamma in Absorber 101.805 keV    in Gap 6.23857 keV
+    e-    in Absorber 104.47 eV     in Gap 129.382 eV 
+    e+    in Absorber 4.35558 keV    in Gap 160.797 keV
  Total track length of e+/e- in an event :
-    Absorber 1.41595 m        Gap 97.7575 cm 
+    Absorber 2.35085 m        Gap 1.68985 m  
  Total number of steps of e+/e- in an event :
-    Absorber 4530.9      Gap 709.6
+    Absorber 7537.3      Gap 1154.1
 ------------------------------------------------------------
 Scores in parallel geometry
 layer   eDep/evt  nGamma/evt nElec/evt  nPosi/evt  stpLen/evt nStep/evt
-       0    3447.52     1029.6     1523.5       99.1    2075.74     4144.6
-       1    192.533       76.9      303.8       13.2    206.333      701.7
-       2     60.943       22.5       99.9        3.7    74.6007      232.2
-       3    21.6697        5.8       37.9        1.1    23.7986      100.2
-       4    7.63588        2.3       14.6        0.3    7.04865       29.7
-       5    2.92776        0.4        6.4          0    1.89789       11.3
-       6   0.864852        0.3        1.4        0.1   0.862331        3.7
-       7    0.30867          0        1.5          0   0.430793        3.3
-       8    1.25842        0.2        2.4        0.1     1.3896        8.8
-       9   0.194316          0        0.9          0   0.267482          2
-      10   0.243571          0        0.5          0   0.160963        0.9
-      11   0.200814          0        0.2          0   0.160015        0.4
-      12   0.286068        0.1        0.3          0   0.837977        1.7
-      13 0.00281289          0          0          0          0          0
-      14 0.00973393          0          0          0          0          0
-      15 0.000327037          0          0          0          0          0
-      16 0.00263789          0          0          0          0          0
-      17 0.00367655          0          0          0          0          0
-      18 0.000126682          0          0          0          0          0
-      19 0.00113387          0          0          0          0          0
+       0    4685.51     1740.3     2499.3      165.2    3453.89     6807.5
+       1    337.126      135.7      511.3       21.7    389.962     1198.1
+       2     100.86       32.6      173.8        5.5    119.876      394.2
+       3     42.121       15.5       73.4        2.4     45.919      162.1
+       4    15.2654        5.9         30        1.5    14.3634       65.6
+       5    6.27362        2.3       13.6        0.3    5.85218       29.8
+       6    3.48783        0.9        9.1        0.2    4.48824       15.9
+       7    1.15868        0.2        2.2          0    1.40983        5.1
+       8     1.6128        0.3        1.8          0    1.76137        5.3
+       9   0.479396        0.1        1.9          0   0.424165        2.8
+      10   0.804158          0          1          0    1.91117        2.8
+      11   0.147778          0        0.7          0   0.212107          1
+      12   0.011443          0          0          0          0          0
+      13   0.009878          0          0          0          0          0
+      14 0.00587153          0          0          0          0          0
+      15 0.00767633          0          0          0          0          0
+      16  0.0198209          0        0.2          0 0.00131954        0.3
+      17   0.018448          0        0.1          0   0.017774        0.1
+      18 0.00147275          0          0          0          0          0
+      19  0.0107349          0        0.1          0 0.00285121        0.1
 ############################################################
 Region : Calor-B
  Production thresholds :
     gamma 1 mm     e- 1 mm     e+ 1 mm 
  Energy deposition in an event :
-    Absorber 2.11967 GeV      Gap 288.47 MeV
+    Absorber 3.4419 GeV      Gap 422.974 MeV
  Number of secondaries in an event :
-    gamma in Absorber 387.9    in Gap 26.8
-    e-    in Absorber 670.8    in Gap 94.6
-    e+    in Absorber 37.3    in Gap 0.8
+    gamma in Absorber 1130.8    in Gap 65.9
+    e-    in Absorber 1859.7    in Gap 226.5
+    e+    in Absorber 117.4    in Gap 4.8
  Minimum kinetic energy of generated secondaries :
-    gamma in Absorber 101.8 keV    in Gap 6.20835 keV
-    e-    in Absorber 125.62 eV     in Gap 481.989 eV 
-    e+    in Absorber 27.4794 keV    in Gap 617.979 keV
+    gamma in Absorber 101.843 keV    in Gap 6.2926 keV
+    e-    in Absorber 120.683 eV     in Gap 250.08 eV 
+    e+    in Absorber 2.19173 keV    in Gap 258.889 keV
  Total track length of e+/e- in an event :
-    Absorber 55.5389 cm       Gap 44.617 cm 
+    Absorber 1.49334 m        Gap 1.09473 m  
  Total number of steps of e+/e- in an event :
-    Absorber 1699.6      Gap 335.9
+    Absorber 4739.5      Gap 776.8
 ------------------------------------------------------------
 Scores in parallel geometry
 layer   eDep/evt  nGamma/evt nElec/evt  nPosi/evt  stpLen/evt nStep/evt
-       0    2315.28      379.6      602.6       32.1    891.572     1676.8
-       1    61.1402         26      107.1        4.7    66.4076      230.9
-       2    19.1962          5         33        0.7    24.7285       76.1
-       3    6.23977        1.9       11.2        0.4    9.91412       26.4
-       4    3.03584        1.1        5.5        0.2    4.32758       12.8
-       5    1.90288        0.4          3          0    3.14708        7.3
-       6   0.147979          0        0.4          0   0.298042        0.7
-       7   0.178019          0        0.3          0   0.355544        0.6
-       8  0.0234789          0        0.1          0 0.00380223        0.2
-       9   0.010949          0          0          0          0          0
-      10 0.00341363          0          0          0          0          0
-      11  0.0497451          0        0.3          0  0.0402371        0.4
-      12  0.0873065          0        0.4          0   0.269765        0.6
-      13  0.0102713          0          0          0          0          0
-      14   0.104484          0        0.1          0  0.0756878        0.3
-      15   0.203765          0        0.5          0   0.113341        0.7
-      16   0.388995        0.7        0.7          0   0.228551        1.4
-      17   0.122385          0        0.2          0  0.0769859        0.3
-      18 0.00255236          0          0          0          0          0
-      19 0.00122989          0          0          0          0          0
+       0    3561.55     1080.7     1585.6      102.9    2252.45     4397.3
+       1    197.747       76.6      307.8       13.1    229.818      689.6
+       2     61.526         24      110.8        3.3    66.7118      252.3
+       3    26.2515       10.1       48.2        1.8    23.6764      101.2
+       4    9.72252        3.2       18.2        0.8    7.26022       40.6
+       5    4.23785        0.8        6.4        0.1    4.64431       15.4
+       6   0.986665        0.4        2.8          0   0.644786        5.3
+       7   0.472407        0.2        1.6          0    0.27487        2.6
+       8   0.519668        0.1        0.6          0    1.20733          5
+       9     0.5513        0.2        0.6        0.1   0.431284        1.1
+      10   0.170475          0        0.7          0  0.0980644          1
+      11  0.0114154          0          0          0          0          0
+      12  0.0613701          0        0.5          0  0.0336025        0.8
+      13   0.170849          0        0.7          0   0.204431        0.8
+      14   0.411348        0.2        0.4        0.1   0.316159          1
+      15  0.0503349        0.1        0.1          0  0.0112486        0.2
+      16  0.0345317          0        0.5          0  0.0244612        0.6
+      17    0.37199        0.1        0.7          0   0.267004        1.5
+      18 0.00421194          0          0          0          0          0
+      19  0.0052967          0          0          0          0          0
 ############################################################
 Region : Calor-C
  Production thresholds :
     gamma 10 cm     e- 10 cm     e+ 10 cm 
  Energy deposition in an event :
-    Absorber 3.24199 GeV      Gap 327.415 MeV
+    Absorber 2.81457 GeV      Gap 300.926 MeV
  Number of secondaries in an event :
-    gamma in Absorber 224.5    in Gap 20.5
-    e-    in Absorber 392.8    in Gap 35.1
-    e+    in Absorber 62.1    in Gap 2
+    gamma in Absorber 155.4    in Gap 14.4
+    e-    in Absorber 260.5    in Gap 30.8
+    e+    in Absorber 42.5    in Gap 1.5
  Minimum kinetic energy of generated secondaries :
-    gamma in Absorber 260.529 keV    in Gap 58.8171 keV
-    e-    in Absorber 388.825 eV     in Gap 1.14641 keV
-    e+    in Absorber 57.3528 keV    in Gap 430.187 keV
+    gamma in Absorber 27.8021 keV    in Gap 71.2768 keV
+    e-    in Absorber 367.364 eV     in Gap 318.797 eV 
+    e+    in Absorber 25.3194 keV    in Gap 152.873 keV
  Total track length of e+/e- in an event :
-    Absorber 65.6987 cm       Gap 40.7261 cm 
+    Absorber 44.3786 cm       Gap 32.0197 cm 
  Total number of steps of e+/e- in an event :
-    Absorber 1105.8      Gap 155.4
+    Absorber 767.3      Gap 135.5
 ------------------------------------------------------------
 Scores in parallel geometry
 layer   eDep/evt  nGamma/evt nElec/evt  nPosi/evt  stpLen/evt nStep/evt
-       0     3448.3      223.1      302.2       56.1    948.769      982.7
-       1    85.3272       15.5       79.9        5.6    78.4105      181.5
-       2    21.3253        4.3       25.5        1.4    23.6511       55.1
-       3    6.47944        0.6       10.6        0.4    5.93901       19.6
-       4    4.59768        0.6        5.5        0.3    4.06386       11.8
-       5    1.46435        0.6        1.9        0.2   0.939517        4.5
-       6    0.37153          0        0.6          0   0.225151        1.2
-       7   0.268893        0.2        0.5          0   0.849083        1.2
-       8   0.321465          0        0.4        0.1   0.209108        1.3
-       9   0.704887        0.1        0.5          0    1.04397        1.8
-      10   0.179456          0        0.1          0    0.11782        0.2
-      11  0.0613926          0        0.2          0  0.0290377        0.3
-      12          0          0          0          0          0          0
-      13          0          0          0          0          0          0
-      14          0          0          0          0          0          0
-      15 6.08386e-05          0          0          0          0          0
-      16 0.000137337          0          0          0          0          0
-      17 0.000114315          0          0          0          0          0
-      18 0.000322534          0          0          0          0          0
-      19 0.000268489          0          0          0          0          0
+       0    3051.53      158.3      215.8       39.9     700.12      724.5
+       1    43.5773        7.7       47.9        2.9    42.3103      114.2
+       2    10.1497        1.8       13.4        0.5    11.7299       29.5
+       3    6.62528        1.2        7.1        0.3    6.30106       17.3
+       4    1.54304        0.4        2.2        0.2    1.28073        7.3
+       5    1.09665        0.2        1.5        0.1   0.992181        4.7
+       6   0.251861          0        1.5          0   0.173959        2.1
+       7   0.418066        0.2          1        0.1    0.26654        1.6
+       8   0.157637          0        0.2          0   0.605878        0.6
+       9  0.0340627          0        0.2          0  0.0361922        0.3
+      10 0.000343368          0          0          0          0          0
+      11 0.000642844          0          0          0          0          0
+      12  0.0120566          0        0.1          0 0.00294328        0.2
+      13  0.0947111          0        0.4          0   0.162535        0.5
+      14 0.00127531          0          0          0          0          0
+      15 0.000315039          0          0          0          0          0
+      16 0.000272283          0          0          0          0          0
+      17 0.00228871          0          0          0          0          0
+      18 0.00119861          0          0          0          0          0
+      19 0.00036015          0          0          0          0          0
 ############################################################
 /run/dumpCouples
 
@@ -1278,7 +1403,7 @@ Index : 6     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.800000s Real=1.441082s Sys=0.640000s
+  User=0.890000s Real=1.585186s Sys=0.690000s
 ############################################################
  Run Summary - Number of events : 10
 ############################################################
@@ -1286,124 +1411,124 @@ Region : Calor-A
  Production thresholds :
     gamma 200 um     e- 200 um     e+ 200 um 
  Energy deposition in an event :
-    Absorber 5.82549 GeV      Gap 640.799 MeV
+    Absorber 6.07908 GeV      Gap 666.287 MeV
  Number of secondaries in an event :
-    gamma in Absorber 3169.1    in Gap 165.6
-    e-    in Absorber 5151.1    in Gap 612.7
-    e+    in Absorber 269.1    in Gap 10.3
+    gamma in Absorber 3321    in Gap 179.6
+    e-    in Absorber 5389.7    in Gap 669
+    e+    in Absorber 279.7    in Gap 9.6
  Minimum kinetic energy of generated secondaries :
-    gamma in Absorber 47.4749 keV    in Gap 2.81271 keV
-    e-    in Absorber 27.4813 eV     in Gap 2.18666 eV 
-    e+    in Absorber 29.7595 keV    in Gap 121.8 keV
+    gamma in Absorber 47.4731 keV    in Gap 2.81609 keV
+    e-    in Absorber 9.15786 eV     in Gap 21.6055 eV 
+    e+    in Absorber 513.001 eV     in Gap 145.918 keV
  Total track length of e+/e- in an event :
-    Absorber 3.35442 m        Gap 2.205 m  
+    Absorber 3.55034 m        Gap 2.32601 m  
  Total number of steps of e+/e- in an event :
-    Absorber 12950.2      Gap 1852
+    Absorber 13595      Gap 1973.6
 ------------------------------------------------------------
 Scores in parallel geometry
 layer   eDep/evt  nGamma/evt nElec/evt  nPosi/evt  stpLen/evt nStep/evt
-       0    5814.15     3005.9     4590.1        239    4836.74    12061.4
-       1    425.121      218.8      746.8         26    470.896     1747.2
-       2    133.646       62.7      239.1        7.6    158.511      570.9
-       3    49.7148       27.6       99.9        4.1    46.7243      218.7
-       4    23.6848       11.5       43.1        1.4    24.2591       97.2
-       5    9.15256        4.3       17.4        0.6    8.68518       41.9
-       6    3.14796        0.5        7.9        0.2    2.95097       15.2
-       7    2.62909        1.3          6        0.1    3.46221       15.1
-       8    1.40637        0.2        3.7          0    2.22182        6.7
-       9   0.920396        0.5        3.1        0.1   0.818652        9.6
-      10   0.579116        0.2        1.6          0   0.534695        2.9
-      11   0.617559        0.4          1        0.2   0.669701        4.7
-      12   0.510175        0.2          1          0    1.94249        2.9
-      13    0.22092          0        0.9          0   0.196299        3.1
-      14   0.133983        0.1        0.6          0   0.240428        1.1
-      15   0.586737        0.5        1.2        0.1   0.496012        3.2
-      16 0.00112616          0          0          0          0          0
-      17 0.00198669          0          0          0          0          0
-      18  0.0304703          0        0.2          0  0.0638073        0.2
-      19  0.0110322          0          0          0          0          0
+       0    6076.36     3176.3     4804.5      252.6    5065.78      12640
+       1    433.753      214.8      779.4       23.4    536.876     1833.3
+       2    142.643       66.8      276.8          8    165.336      632.2
+       3    51.9824       24.1      110.8        3.1    59.4298      252.9
+       4    22.7467       10.4       43.7        1.3    23.6798      107.1
+       5     6.8751        2.1       16.5        0.2    11.0706       35.3
+       6    4.39774        2.9       11.3        0.2    6.17403       29.1
+       7    1.41058        0.8        3.3        0.1    1.27176         10
+       8    1.22099        0.3        3.9        0.2    1.66142        6.5
+       9    1.36173        0.6        2.2        0.1    2.53227        6.5
+      10   0.597337        0.1        1.2          0   0.424918        3.2
+      11   0.188652        0.2        0.8          0  0.0725878        1.5
+      12   0.190535        0.1        0.7          0   0.464151        1.5
+      13  0.0381163          0        0.3          0  0.0595856        0.3
+      14   0.330794        0.2        0.8        0.1   0.212885        1.3
+      15   0.136822        0.1        0.6          0  0.0654268        0.9
+      16   0.497028        0.7        0.6          0   0.333494        1.4
+      17   0.429405        0.1        0.8          0   0.811324        4.8
+      18  0.0854685          0        0.3          0   0.036399        0.3
+      19  0.0623865          0        0.1          0   0.035641        0.3
 ############################################################
 Region : Calor-B
  Production thresholds :
     gamma 2 mm     e- 2 mm     e+ 2 mm 
  Energy deposition in an event :
-    Absorber 2.38955 GeV      Gap 315.529 MeV
+    Absorber 3.00703 GeV      Gap 383.806 MeV
  Number of secondaries in an event :
-    gamma in Absorber 488.4    in Gap 29.8
-    e-    in Absorber 833.5    in Gap 99.7
-    e+    in Absorber 51.7    in Gap 1
+    gamma in Absorber 811.1    in Gap 54.9
+    e-    in Absorber 1364.7    in Gap 164.3
+    e+    in Absorber 91    in Gap 4.3
  Minimum kinetic energy of generated secondaries :
-    gamma in Absorber 121.001 keV    in Gap 8.70925 keV
-    e-    in Absorber 16.4394 eV     in Gap 247.858 eV 
-    e+    in Absorber 1.96654 keV    in Gap 491.897 keV
+    gamma in Absorber 120.847 keV    in Gap 8.75471 keV
+    e-    in Absorber 287.444 eV     in Gap 163.368 eV 
+    e+    in Absorber 17.0138 keV    in Gap 333.698 keV
  Total track length of e+/e- in an event :
-    Absorber 70.1458 cm       Gap 54.4304 cm 
+    Absorber 1.13543 m        Gap 87.531 cm 
  Total number of steps of e+/e- in an event :
-    Absorber 2119.7      Gap 350.7
+    Absorber 3478.5      Gap 586.7
 ------------------------------------------------------------
 Scores in parallel geometry
 layer   eDep/evt  nGamma/evt nElec/evt  nPosi/evt  stpLen/evt nStep/evt
-       0       2572      472.8      707.9         44    1111.21     1987.4
-       1    88.2276         32      141.9        5.7    86.6671      307.4
-       2     29.134        9.5       49.4        2.3    32.0317      104.9
-       3    9.06134        2.3       18.4        0.5    8.19439       35.1
-       4    2.91217        0.8        7.1        0.1    2.21099         17
-       5    1.75969        0.1        4.7          0    3.53508        7.9
-       6   0.433578        0.1        1.2          0   0.415633        2.2
-       7   0.220989          0        0.6          0   0.470588        3.7
-       8   0.475657          0        0.4          0   0.480954        0.7
-       9   0.305375          0        0.5          0    0.19723        1.3
-      10 0.00877999          0          0          0          0          0
-      11  0.0103066          0          0          0          0          0
-      12 0.00666182          0        0.1          0 0.00222031        0.1
-      13 0.00765645          0          0          0          0          0
-      14   0.052168        0.1        0.3        0.1  0.0208269        0.7
-      15   0.424831        0.5        0.5          0    0.30202        1.7
-      16 0.00490924          0          0          0          0          0
-      17 0.000504759          0          0          0          0          0
-      18 0.000312294          0          0          0          0          0
-      19  0.0121545          0        0.1          0  0.0200568        0.1
+       0    3137.04      776.7     1119.8       80.8    1716.78     3158.5
+       1    168.007       63.3      253.8        9.3    190.685      562.5
+       2    48.9833       14.8       86.8        3.4     57.685      185.5
+       3     20.392        7.1       38.8          1    20.9048       80.1
+       4     9.6484          3       16.5        0.7    10.8424         40
+       5    3.56292        0.5        5.1        0.1    5.93616       20.6
+       6    0.69485          0        2.8          0   0.791718        5.9
+       7   0.879459        0.1        2.3          0    1.21774        5.4
+       8   0.327199        0.2        0.7          0    1.05977        1.6
+       9  0.0248256          0        0.2          0  0.0417245        0.2
+      10 0.00803461          0        0.1          0 0.000510055        0.1
+      11  0.0404488          0        0.2          0 0.00989304        0.2
+      12   0.294429          0        0.6          0   0.581971        1.1
+      13  0.0358163          0        0.1          0  0.0105283        0.1
+      14  0.0120853          0          0          0          0          0
+      15   0.172157        0.1        0.4          0   0.712478          1
+      16  0.0253889          0        0.2          0  0.0479417        0.2
+      17   0.368248        0.2        0.2          0    1.85882        0.9
+      18 0.000336128          0          0          0          0          0
+      19   0.319736          0        0.4          0    1.56893        1.3
 ############################################################
 Region : Calor-C
  Production thresholds :
     gamma 2 cm     e- 2 cm     e+ 2 cm 
  Energy deposition in an event :
-    Absorber 3.02623 GeV      Gap 364.006 MeV
+    Absorber 2.65871 GeV      Gap 318.641 MeV
  Number of secondaries in an event :
-    gamma in Absorber 495.2    in Gap 34.3
-    e-    in Absorber 929    in Gap 103
-    e+    in Absorber 85.8    in Gap 2.6
+    gamma in Absorber 370.8    in Gap 25.5
+    e-    in Absorber 672.6    in Gap 80.9
+    e+    in Absorber 63.8    in Gap 2.6
  Minimum kinetic energy of generated secondaries :
-    gamma in Absorber 78.193 keV    in Gap 27.0908 keV
-    e-    in Absorber 369.574 eV     in Gap 239.076 eV 
-    e+    in Absorber 13.5139 keV    in Gap 249.179 keV
+    gamma in Absorber 55.9571 keV    in Gap 27.0135 keV
+    e-    in Absorber 122.106 eV     in Gap 435.12 eV 
+    e+    in Absorber 2.43649 keV    in Gap 274.071 keV
  Total track length of e+/e- in an event :
-    Absorber 93.4515 cm       Gap 67.3181 cm 
+    Absorber 70.4716 cm       Gap 46.6665 cm 
  Total number of steps of e+/e- in an event :
-    Absorber 2322.7      Gap 391.7
+    Absorber 1704.6      Gap 288.8
 ------------------------------------------------------------
 Scores in parallel geometry
 layer   eDep/evt  nGamma/evt nElec/evt  nPosi/evt  stpLen/evt nStep/evt
-       0    3177.48      481.5        721       74.8    1365.95     2006.3
-       1    143.265       33.6      193.4          9    165.793      444.2
-       2    43.9852        8.5       67.8        2.6    47.8806      153.1
-       3    13.3669          3       24.6        0.9    17.0568       58.9
-       4     8.0651        1.9       13.7        0.9    7.07636       31.1
-       5    1.98267        0.5        5.6        0.1    1.45035        9.1
-       6   0.710417          0        2.4          0    1.11255        5.1
-       7   0.228519          0        0.7        0.1   0.146812        1.1
-       8   0.476662        0.3        0.7          0   0.531892        1.8
-       9   0.398376        0.2        1.3          0   0.280998        2.2
-      10  0.0481497          0        0.3          0   0.124098        0.5
-      11  0.0373132          0        0.2          0  0.0337665        0.4
-      12 0.000110609          0          0          0          0          0
-      13   0.002273          0          0          0          0          0
-      14 0.00313568          0          0          0          0          0
-      15 0.00287358          0          0          0          0          0
-      16  0.0498875          0        0.1          0   0.169495        0.2
-      17  0.0591007          0        0.1          0  0.0367237        0.2
-      18 0.000408872          0          0          0          0          0
-      19 0.000120604          0          0          0          0          0
+       0    2819.77      362.8      533.4         57    998.517       1485
+       1    102.865       23.2      138.5        6.3     121.73      324.7
+       2    33.3877        5.8       50.1        2.3    30.8215      112.3
+       3    13.2094        3.1       17.5        0.5    10.7451       38.7
+       4      4.402        0.9        6.7        0.3    4.98738         15
+       5    2.73576        0.3        4.6          0    3.36712       11.4
+       6   0.642939          0        1.8          0    0.44172        2.5
+       7  0.0759564          0        0.4          0   0.100708        0.6
+       8   0.133104          0        0.1          0   0.621447        1.3
+       9 0.00713287          0        0.1          0 0.00065088        0.3
+      10  0.0874516        0.2        0.2          0  0.0369292        0.4
+      11  0.0285444          0        0.1          0  0.0112742        1.2
+      12          0          0          0          0          0          0
+      13          0          0          0          0          0          0
+      14          0          0          0          0          0          0
+      15          0          0          0          0          0          0
+      16          0          0          0          0          0          0
+      17          0          0          0          0          0          0
+      18          0          0          0          0          0          0
+      19          0          0          0          0          0          0
 ############################################################
 /run/dumpCouples
 
@@ -1592,7 +1717,7 @@ Index : 12     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.120000s Real=0.201617s Sys=0.090000s
+  User=0.170000s Real=0.312639s Sys=0.140000s
 ############################################################
  Run Summary - Number of events : 10
 ############################################################
@@ -1600,124 +1725,124 @@ Region : Calor-A
  Production thresholds :
     gamma 200 um     e- 200 um     e+ 200 um 
  Energy deposition in an event :
-    Absorber 568.039 MeV      Gap 246.329 MeV
+    Absorber 929.643 MeV      Gap 415.245 MeV
  Number of secondaries in an event :
-    gamma in Absorber 39.1    in Gap 12.8
-    e-    in Absorber 300.6    in Gap 142.9
-    e+    in Absorber 1.1    in Gap 0.2
+    gamma in Absorber 146.1    in Gap 44.6
+    e-    in Absorber 851.9    in Gap 418.7
+    e+    in Absorber 9.1    in Gap 2.1
  Minimum kinetic energy of generated secondaries :
-    gamma in Absorber 3.27285 keV    in Gap 1.51281 keV
-    e-    in Absorber 115.225 eV     in Gap 104.434 eV 
-    e+    in Absorber 844.738 keV    in Gap 1.60697 MeV
+    gamma in Absorber 3.26744 keV    in Gap 1.54323 keV
+    e-    in Absorber 107.867 eV     in Gap 100.205 eV 
+    e+    in Absorber 325.761 keV    in Gap 390.318 keV
  Total track length of e+/e- in an event :
-    Absorber 42.7177 cm       Gap 39.6915 cm 
+    Absorber 1.30932 m        Gap 1.30269 m  
  Total number of steps of e+/e- in an event :
-    Absorber 601.7      Gap 308.9
+    Absorber 1688.5      Gap 891.9
 ------------------------------------------------------------
 Scores in parallel geometry
 layer   eDep/evt  nGamma/evt nElec/evt  nPosi/evt  stpLen/evt nStep/evt
-       0    778.572       44.6        278          1    718.145      643.9
-       1    18.9279        4.3       52.6        0.2    60.2404       95.6
-       2    6.29228        1.4         32          0    17.4814       51.3
-       3    4.29377        0.6       24.6          0    12.7334       38.8
-       4    2.30118        0.2       18.3          0    4.66671       25.1
-       5    1.28909        0.4       14.3        0.1    3.56859       20.5
-       6    0.81999          0        7.4          0     2.6386       12.1
-       7   0.278132        0.1        4.4          0   0.451304        6.1
-       8   0.447405          0        4.6          0   0.890761          6
-       9   0.832614        0.3        3.4          0    2.87209          6
-      10    0.15047          0        2.3          0   0.159344        3.3
-      11  0.0773712          0        0.9          0   0.144923        1.2
-      12  0.0792603          0        0.6          0  0.0972042        0.6
-      13          0          0          0          0          0          0
-      14          0          0          0          0          0          0
-      15          0          0          0          0          0          0
-      16          0          0          0          0          0          0
-      17          0          0          0          0          0          0
-      18          0          0          0          0          0          0
-      19          0          0          0          0          0          0
+       0    1127.01      131.7        479        7.3    1948.35     1252.5
+       1    115.423       36.7      224.2        1.8    368.354      447.6
+       2    43.7433       11.8      158.7        1.2    132.326        270
+       3    26.0443        5.6      125.6        0.6    83.6979      193.5
+       4    10.8343        1.9         84        0.1    29.8845      126.1
+       5    10.9049        2.1       63.3        0.2    28.8037      101.4
+       6    3.59267        0.2         47          0    6.37876       64.9
+       7    2.60028        0.1       31.7          0    5.26073       44.4
+       8    1.40748        0.1       21.6          0     2.9126       29.1
+       9    1.25248        0.3       12.4          0    2.54594       17.8
+      10   0.769174        0.1        6.6          0    1.63893        9.6
+      11   0.342987          0          5          0   0.358241        7.3
+      12   0.207647          0        3.5          0   0.247178        4.1
+      13  0.0527731          0        1.5          0  0.0392557        1.7
+      14   0.129092        0.1        1.1          0   0.160011          2
+      15     0.2059          0        1.4          0   0.363526        1.9
+      16   0.169767          0        0.4          0   0.391284        2.2
+      17   0.161612          0        1.7          0   0.293162          2
+      18  0.0229201          0        1.3          0 0.00753839        1.7
+      19  0.0141457          0        0.6          0 0.00521334        0.6
 ############################################################
 Region : Calor-B
  Production thresholds :
     gamma 2 mm     e- 2 mm     e+ 2 mm 
  Energy deposition in an event :
-    Absorber 683.934 MeV      Gap 300.261 MeV
+    Absorber 549.536 MeV      Gap 239.37 MeV
  Number of secondaries in an event :
-    gamma in Absorber 59.6    in Gap 16.7
-    e-    in Absorber 312.7    in Gap 146.8
-    e+    in Absorber 4.1    in Gap 0.7
+    gamma in Absorber 24.3    in Gap 8.3
+    e-    in Absorber 134.8    in Gap 76.8
+    e+    in Absorber 1.1    in Gap 0.4
  Minimum kinetic energy of generated secondaries :
-    gamma in Absorber 9.87392 keV    in Gap 4.24317 keV
-    e-    in Absorber 103.188 eV     in Gap 101.533 eV 
-    e+    in Absorber 417.324 keV    in Gap 1.74845 MeV
+    gamma in Absorber 9.65399 keV    in Gap 4.06148 keV
+    e-    in Absorber 152.109 eV     in Gap 106.109 eV 
+    e+    in Absorber 1.13478 MeV    in Gap 1.36317 MeV
  Total track length of e+/e- in an event :
-    Absorber 62.6551 cm       Gap 63.0949 cm 
+    Absorber 31.932 cm       Gap 30.3476 cm 
  Total number of steps of e+/e- in an event :
-    Absorber 652.6      Gap 341
+    Absorber 321      Gap 189.3
 ------------------------------------------------------------
 Scores in parallel geometry
 layer   eDep/evt  nGamma/evt nElec/evt  nPosi/evt  stpLen/evt nStep/evt
-       0    915.777       59.5      137.3        3.1    1077.58      509.5
-       1    34.3309       10.6       90.5        1.2    102.165      153.8
-       2    11.6279        3.7       73.4        0.1    28.3683      108.2
-       3    7.44733        1.1         56        0.1     17.132       74.8
-       4    5.63189          1       32.8        0.2    11.3598       45.8
-       5     4.2599        0.4       21.1        0.1    9.62012       33.8
-       6   0.850291          0         13          0    1.22922       16.7
-       7    1.33812          0       11.4          0     3.1432       15.7
-       8   0.491256          0        5.2          0   0.685739        8.7
-       9    0.78675          0          6          0    2.63448        8.9
-      10   0.594896          0          3          0    1.19637        5.4
-      11   0.433755          0        2.8          0    1.30626        3.5
-      12   0.124728          0        2.4          0  0.0968081        2.6
-      13   0.128068          0        1.2          0   0.223608        1.8
-      14   0.277242          0        1.6          0   0.641169        2.2
-      15 0.00313514          0        0.3          0  0.0015071        0.5
-      16  0.0317059          0        0.1          0  0.0437474        0.1
-      17          0          0          0          0          0          0
-      18 0.00399051          0        0.1          0 0.00286862        0.1
-      19 0.00653643          0        0.1          0   0.003376        0.1
+       0    760.466       25.3       77.2        0.9    548.136      299.4
+       1    15.3941        4.8       35.7        0.4     42.702       63.8
+       2    7.47706        1.8       27.5        0.1    21.4969       48.4
+       3    1.49421        0.1       25.3          0    2.03402       32.1
+       4    1.07617        0.3       12.8        0.1    1.75694       17.6
+       5   0.915974          0        9.6          0     1.9221       15.9
+       6   0.558886          0          8          0    1.48617       10.7
+       7    0.47618        0.1        5.2          0   0.696908        7.4
+       8   0.230343        0.1          3          0   0.544873        4.2
+       9   0.153686          0        1.6          0   0.280915        2.4
+      10    0.13299          0        1.3          0   0.158609        2.1
+      11  0.0454327          0        0.6          0   0.104645        0.7
+      12  0.0486199          0        0.2          0  0.0656435        0.2
+      13  0.0264028          0        0.4          0  0.0514595        0.4
+      14  0.0205816          0        0.5          0  0.0209282        0.7
+      15  0.0283647          0        0.9          0  0.0165811          1
+      16   0.137239          0        0.3          0   0.409342        1.3
+      17 0.00254182          0        0.1          0  0.0012919        0.1
+      18 0.00344633          0        0.1          0 0.00221445        0.1
+      19   0.190668        0.1        0.7          0   0.869739        1.1
 ############################################################
 Region : Calor-C
  Production thresholds :
     gamma 2 cm     e- 2 cm     e+ 2 cm 
  Energy deposition in an event :
-    Absorber 611.533 MeV      Gap 255.297 MeV
+    Absorber 591.469 MeV      Gap 251.608 MeV
  Number of secondaries in an event :
-    gamma in Absorber 27.9    in Gap 8.5
-    e-    in Absorber 170.1    in Gap 67.5
-    e+    in Absorber 2.3    in Gap 0.8
+    gamma in Absorber 23.1    in Gap 8
+    e-    in Absorber 144    in Gap 64
+    e+    in Absorber 1.4    in Gap 0.2
  Minimum kinetic energy of generated secondaries :
-    gamma in Absorber 28.8354 keV    in Gap 10.667 keV
-    e-    in Absorber 101.039 eV     in Gap 187.169 eV 
-    e+    in Absorber 223.372 keV    in Gap 124.003 keV
+    gamma in Absorber 28.3787 keV    in Gap 12.8326 keV
+    e-    in Absorber 129.699 eV     in Gap 217.328 eV 
+    e+    in Absorber 1.93547 MeV    in Gap 8.07575 MeV
  Total track length of e+/e- in an event :
-    Absorber 31.8413 cm       Gap 29.9123 cm 
+    Absorber 29.2271 cm       Gap 26.5323 cm 
  Total number of steps of e+/e- in an event :
-    Absorber 325.3      Gap 140.7
+    Absorber 284.5      Gap 131.5
 ------------------------------------------------------------
 Scores in parallel geometry
 layer   eDep/evt  nGamma/evt nElec/evt  nPosi/evt  stpLen/evt nStep/evt
-       0    823.165       28.2       53.4        1.8    503.965      170.5
-       1    26.0155        5.4       51.8        0.7    72.6612       96.3
-       2     6.3488        1.5       39.7        0.2    18.2466       66.9
-       3    2.17642        0.4       29.1        0.2    4.17426       39.3
-       4    1.95651        0.1       21.3          0    3.45158       32.3
-       5    1.40432          0       13.2          0    2.40319       19.8
-       6    1.00069        0.1        6.9          0    1.81033        9.2
-       7   0.361899          0        4.7          0   0.634502        6.6
-       8   0.925538        0.2          3          0    2.16102        4.5
-       9   0.201202          0        2.1          0   0.369464        2.5
-      10    1.39814        0.2        1.9        0.1    3.62421        4.1
-      11   0.135163        0.1        2.1          0   0.163793        2.8
-      12   0.791991        0.2          2        0.1    1.84763        3.5
-      13   0.104472          0        1.2          0   0.161639        1.2
-      14   0.187824          0        2.4          0   0.321856        2.8
-      15  0.0628317          0        0.7          0   0.202682        0.9
-      16  0.0285025          0        1.4          0  0.0100807        1.5
-      17 0.000799279          0        0.1          0 9.06314e-05        0.1
-      18  0.0693049          0        0.5          0   0.117836        0.7
-      19          0          0          0          0          0          0
+       0    768.873       17.1       31.4        0.7    338.622      110.9
+       1    28.4145        5.7       35.6        0.3    87.1954       72.5
+       2    27.9881        5.2       36.4        0.4    84.1552       73.6
+       3    5.27164        1.8       33.7          0    12.7778       49.6
+       4    5.48464        0.8       22.8        0.1    15.8691       32.6
+       5    1.21132        0.2       13.3        0.1    2.01928       20.1
+       6    1.63604          0       10.5          0     6.5854       17.1
+       7    2.50578        0.1        8.3          0    6.59838       13.5
+       8   0.707373        0.1          6          0    1.60374        9.4
+       9     0.2072          0        4.1          0   0.263228        5.5
+      10   0.337144          0        1.7          0   0.589376        2.5
+      11   0.223856        0.1        1.1          0   0.889047        2.2
+      12  0.0499182          0        0.7          0  0.0639191        1.1
+      13 0.00218721          0        0.1          0 0.000867843        0.1
+      14  0.0197072          0        0.6          0   0.010351        0.7
+      15   0.127492          0        0.9          0   0.342318        3.7
+      16 0.00234136          0        0.4          0 0.000431778        0.4
+      17          0          0          0          0          0          0
+      18          0          0          0          0          0          0
+      19  0.0102759          0        0.3          0 0.00455487        0.4
 ############################################################
 /run/dumpCouples
 
@@ -1935,7 +2060,7 @@ Index : 12     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.220000s Real=0.412912s Sys=0.190000s
+  User=0.220000s Real=0.388845s Sys=0.160000s
 ############################################################
  Run Summary - Number of events : 10
 ############################################################
@@ -1943,124 +2068,124 @@ Region : Calor-A
  Production thresholds :
     gamma 10 um     e- 10 um     e+ 10 um 
  Energy deposition in an event :
-    Absorber 618.981 MeV      Gap 280.525 MeV
+    Absorber 552.976 MeV      Gap 249.57 MeV
  Number of secondaries in an event :
-    gamma in Absorber 68.6    in Gap 21.1
-    e-    in Absorber 1128.9    in Gap 1084.1
-    e+    in Absorber 2.6    in Gap 0.7
+    gamma in Absorber 50.9    in Gap 10.8
+    e-    in Absorber 974.4    in Gap 991.9
+    e+    in Absorber 1.1    in Gap 0.3
  Minimum kinetic energy of generated secondaries :
-    gamma in Absorber 1.00206 keV    in Gap 1.02667 keV
-    e-    in Absorber 6.51216 eV     in Gap 121.949 eV 
-    e+    in Absorber 1.03904 MeV    in Gap 10.884 MeV
+    gamma in Absorber 1.01195 keV    in Gap 998.156 eV 
+    e-    in Absorber 27.1854 eV     in Gap 109.293 eV 
+    e+    in Absorber 253.964 keV    in Gap 1.46626 MeV
  Total track length of e+/e- in an event :
-    Absorber 59.0107 cm       Gap 59.8183 cm 
+    Absorber 41.751 cm       Gap 41.2178 cm 
  Total number of steps of e+/e- in an event :
-    Absorber 1793.1      Gap 1649.7
+    Absorber 1446.9      Gap 1411.9
 ------------------------------------------------------------
 Scores in parallel geometry
 layer   eDep/evt  nGamma/evt nElec/evt  nPosi/evt  stpLen/evt nStep/evt
-       0    853.713         79     1928.8        2.9    1047.99     2955.7
-       1    33.2543        8.1      133.7        0.3     113.37      258.8
-       2    7.06909        1.5       49.4          0    18.8335         83
-       3    2.22227        0.7       29.3        0.1    3.78056         41
-       4   0.711842        0.1       20.6          0   0.506468       25.9
-       5   0.538506          0       12.3          0   0.750833       18.3
-       6   0.640113          0       11.7          0    1.26495       17.3
-       7   0.374362          0        6.3          0   0.493658        9.4
-       8   0.365495        0.1        5.6          0   0.551007        9.4
-       9   0.127019        0.1        3.3          0   0.164038        4.2
-      10   0.112519          0        3.2          0   0.159546        4.9
-      11   0.116884          0        2.6          0   0.102489        3.1
-      12  0.0372751          0        1.2          0   0.039672          2
-      13  0.0192504          0        0.5          0  0.0201693        0.5
-      14  0.0431632          0          1          0  0.0437077        1.4
-      15   0.028877          0        0.4          0  0.0284536        0.6
-      16  0.0152386          0          1          0 0.00413302        1.2
-      17  0.0181983          0        0.8          0  0.0167817        0.8
-      18  0.0163693          0        0.4          0  0.0100909        0.4
-      19  0.0182448        0.1        0.5          0 0.00938364        0.6
+       0    767.184       53.9     1749.6        1.1    719.668     2497.6
+       1    24.2072        5.2      106.5        0.1     82.472      193.5
+       2    6.36272        1.6       42.2        0.2    17.6319       69.3
+       3    1.06276        0.1       20.3          0    1.80738         30
+       4   0.746114        0.2       12.9          0    1.22623       18.1
+       5    1.50298        0.6       12.2          0    3.13807       18.1
+       6   0.793701        0.1        8.6          0    2.14963       13.2
+       7   0.316603          0        5.4          0   0.879659        7.6
+       8  0.0867686          0        3.5          0  0.0431548          4
+       9    0.04792          0        1.5          0  0.0295886        1.9
+      10  0.0117757          0        0.3          0  0.0141715        0.3
+      11  0.0395801          0        0.2          0   0.124502        0.5
+      12  0.0523882          0        0.4          0   0.160154        0.7
+      13  0.0225316          0        0.9          0  0.0122309          1
+      14  0.0989749          0        1.1          0   0.328108        1.8
+      15 0.00805921          0        0.3          0 0.00235879        0.8
+      16 0.00156295          0        0.4          0 0.000239096        0.4
+      17          0          0          0          0          0          0
+      18          0          0          0          0          0          0
+      19          0          0          0          0          0          0
 ############################################################
 Region : Calor-B
  Production thresholds :
     gamma 100 um     e- 100 um     e+ 100 um 
  Energy deposition in an event :
-    Absorber 656.658 MeV      Gap 278.858 MeV
+    Absorber 564.712 MeV      Gap 254.594 MeV
  Number of secondaries in an event :
-    gamma in Absorber 70.3    in Gap 16.9
-    e-    in Absorber 501.1    in Gap 259.1
-    e+    in Absorber 3    in Gap 0.4
+    gamma in Absorber 41.7    in Gap 13.6
+    e-    in Absorber 379.1    in Gap 209
+    e+    in Absorber 0.9    in Gap 0.7
  Minimum kinetic energy of generated secondaries :
-    gamma in Absorber 2.34826 keV    in Gap 1.11117 keV
-    e-    in Absorber 108.567 eV     in Gap 109.348 eV 
-    e+    in Absorber 11.6665 keV    in Gap 6.38671 MeV
+    gamma in Absorber 2.36921 keV    in Gap 1.27654 keV
+    e-    in Absorber 100.144 eV     in Gap 107.129 eV 
+    e+    in Absorber 1.25829 MeV    in Gap 1.34364 MeV
  Total track length of e+/e- in an event :
-    Absorber 65.4167 cm       Gap 57.4582 cm 
+    Absorber 42.7442 cm       Gap 44.3678 cm 
  Total number of steps of e+/e- in an event :
-    Absorber 958.3      Gap 499.7
+    Absorber 721.6      Gap 422.8
 ------------------------------------------------------------
 Scores in parallel geometry
 layer   eDep/evt  nGamma/evt nElec/evt  nPosi/evt  stpLen/evt nStep/evt
-       0    854.575       64.9        444          2    988.686      942.5
-       1    48.4476       14.9       90.6        0.6    162.323      183.1
-       2    12.8559        3.2       58.9        0.4    32.2948         98
-       3    6.99103        1.9       58.6        0.2    15.3506       79.7
-       4    5.24794        1.2       34.5        0.1    14.3054       50.4
-       5    2.47051        0.2       23.8          0    5.13203       34.1
-       6    0.98504        0.2       16.7          0    1.34665       21.7
-       7    1.00814        0.1        9.8          0    2.48701       13.5
-       8   0.781609          0        6.7          0    1.63352        9.6
-       9   0.530701          0        4.2          0    1.48268        7.7
-      10   0.113613          0        1.8          0   0.146584        2.5
-      11   0.294644          0          3          0    1.04127          4
-      12   0.124395          0        2.4          0    0.17122        3.2
-      13  0.0527264          0          1          0  0.0344588        1.5
-      14   0.292592        0.3        1.2          0   0.679966          2
-      15  0.0306836          0          1          0  0.0153395        1.4
-      16   0.681394        0.3          1        0.1    1.59454          2
-      17  0.0249983          0        0.3          0  0.0222498        0.4
-      18 0.00800405          0        0.7          0 0.00183868        0.7
+       0    775.509       43.8      390.4        0.9    734.339      814.7
+       1    15.5408        4.8       53.1        0.1    53.3841       93.8
+       2    10.6901        2.5         42        0.2    30.7344       72.7
+       3    4.86291        1.8       30.4        0.1    11.6866       46.7
+       4    3.02121        0.7       21.3        0.1     7.9017       32.1
+       5    2.21614        0.4       10.9        0.1    8.39457       21.1
+       6    3.03581        0.6       11.1          0    9.88244       18.5
+       7    1.20851          0        8.4          0    4.91355         13
+       8   0.677851          0        6.6          0    2.27314        9.7
+       9    1.08404        0.4        4.1        0.1    3.30672        7.1
+      10    1.21107        0.2        3.3          0    3.95554        5.6
+      11   0.055678          0        1.1          0  0.0357322        1.6
+      12  0.0963019        0.1        1.1          0   0.268638        2.2
+      13   0.030941          0        1.5          0  0.0164672        1.8
+      14  0.0310062          0        0.8          0  0.0139392        1.3
+      15  0.0162754          0        0.9          0 0.00620752        1.1
+      16 0.00554915          0        0.2          0 0.00258215        0.3
+      17 0.00861894          0        0.8          0 0.00300601        0.8
+      18 0.00423235          0        0.1          0 0.00136612        0.3
       19          0          0          0          0          0          0
 ############################################################
 Region : Calor-C
  Production thresholds :
     gamma 1 mm     e- 1 mm     e+ 1 mm 
  Energy deposition in an event :
-    Absorber 567.008 MeV      Gap 250.707 MeV
+    Absorber 580.196 MeV      Gap 257.9 MeV
  Number of secondaries in an event :
-    gamma in Absorber 35.7    in Gap 8.7
-    e-    in Absorber 190.3    in Gap 94.4
-    e+    in Absorber 1.5    in Gap 0.3
+    gamma in Absorber 36.9    in Gap 12.6
+    e-    in Absorber 213.4    in Gap 102.2
+    e+    in Absorber 1.8    in Gap 0.4
  Minimum kinetic energy of generated secondaries :
-    gamma in Absorber 6.92872 keV    in Gap 2.94166 keV
-    e-    in Absorber 109.288 eV     in Gap 133.086 eV 
-    e+    in Absorber 1.12981 MeV    in Gap 5.47247 MeV
+    gamma in Absorber 6.92239 keV    in Gap 3.06207 keV
+    e-    in Absorber 113.51 eV     in Gap 107.32 eV 
+    e+    in Absorber 284.729 keV    in Gap 4.95384 MeV
  Total track length of e+/e- in an event :
-    Absorber 38.6355 cm       Gap 38.2072 cm 
+    Absorber 42.068 cm       Gap 42.3893 cm 
  Total number of steps of e+/e- in an event :
-    Absorber 436.6      Gap 236.4
+    Absorber 472.1      Gap 266.5
 ------------------------------------------------------------
 Scores in parallel geometry
 layer   eDep/evt  nGamma/evt nElec/evt  nPosi/evt  stpLen/evt nStep/evt
-       0    781.526       36.1      117.3          1    673.935      402.6
-       1    18.2847        5.5       42.7        0.5    52.2128       76.6
-       2    4.89636        0.8       34.3        0.2    9.35671       49.7
-       3    3.87295        0.6       27.8          0    10.9802       44.9
-       4    4.40745        0.6       17.5        0.1    11.8551         28
-       5    1.93972        0.5       14.1          0    4.34288       24.8
-       6   0.873232        0.2        9.2          0    1.62701       14.2
-       7   0.589293          0        8.1          0   0.953626       12.1
-       8    1.02834        0.1        7.2          0    2.78491       10.5
-       9   0.121196          0        2.5          0   0.165253        3.9
-      10  0.0189912          0        0.6          0  0.0104924        0.9
-      11  0.0294062          0        1.1          0  0.0120403        1.8
-      12  0.0649083          0        1.9          0  0.0510067        2.3
-      13  0.0532248          0        0.3          0   0.128549        0.4
-      14 9.14292e-11          0        0.1          0      2e-10        0.1
-      15 0.00864038          0          0          0  0.0113037        0.2
-      16          0          0          0          0          0          0
-      17          0          0          0          0          0          0
-      18          0          0          0          0          0          0
-      19          0          0          0          0          0          0
+       0    779.324       35.1        122        1.1    668.788      412.7
+       1    24.0216        6.9       46.5        0.3    73.3528       88.4
+       2    13.1536        3.6       39.2        0.2    41.5978       70.4
+       3    9.39274        1.8       28.6        0.4    27.4128       46.4
+       4    3.76074          1       24.9        0.1    8.16742         38
+       5    1.29846          0       18.8          0    2.44487       27.4
+       6    1.32684          0       12.2          0    4.04345       17.6
+       7   0.566526        0.2        6.3          0    1.32593         10
+       8   0.554777        0.2        3.9          0    1.05394        5.9
+       9   0.936419        0.1          4          0    2.19601        6.3
+      10  0.0661479          0        2.1          0  0.0435161        2.5
+      11  0.0587594          0        0.8          0   0.153233        1.4
+      12    3.21591        0.4        2.6        0.1    13.1343        6.5
+      13  0.0487586        0.2        1.3          0  0.0310404        1.7
+      14   0.160437          0        1.2          0   0.288833        1.4
+      15   0.108609          0        0.1          0   0.418318        0.7
+      16  0.0542119          0        0.6          0  0.0654557        0.7
+      17  0.0219493          0        0.3          0  0.0289817        0.4
+      18 0.00616062          0        0.1          0 0.00614344        0.1
+      19  0.0187647          0        0.1          0  0.0194901        0.1
 ############################################################
 /run/dumpCouples
 
@@ -2151,5 +2276,5 @@ Graphics systems deleted.
 Visualization Manager deleting...
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 12 of which, static: 0
-Dynamic pools deleted: 12 / Total memory freed: 0.78 MB
+Dynamic pools deleted: 12 / Total memory freed: 0.79 MB
 ============================================================

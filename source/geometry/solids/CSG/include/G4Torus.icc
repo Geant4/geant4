@@ -53,20 +53,20 @@ inline G4double G4Torus::GetDPhi() const
 
 inline G4double G4Torus::GetSinStartPhi() const
 {
-  return std::sin(fSPhi);
+  return sinSPhi;
 }
 
 inline G4double G4Torus::GetCosStartPhi() const
 {
-  return std::cos(fSPhi);
+  return cosSPhi;
 }
 
 inline G4double G4Torus::GetSinEndPhi() const
 {
-  return std::sin(fSPhi + fDPhi);
+  return sinEPhi;
 }
 
 inline G4double G4Torus::GetCosEndPhi() const
 {
-  return std::cos(fSPhi + fDPhi);
+  return cosEPhi;
 }

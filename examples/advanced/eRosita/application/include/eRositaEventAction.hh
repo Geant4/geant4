@@ -24,16 +24,17 @@
 // ********************************************************************
 //
 
-#ifndef eRositaEventAction_h
-#define eRositaEventAction_h 1
+#ifndef EROSITAEVENTACTION_H
+#define EROSITAEVENTACTION_H
 
 #include "G4Timer.hh"
 #include "G4UserEventAction.hh"
 
 class G4Event;
 
-class eRositaEventAction : public G4UserEventAction {
-public:
+class eRositaEventAction : public G4UserEventAction
+{
+  public:
     explicit eRositaEventAction();
 
     ~eRositaEventAction() override;

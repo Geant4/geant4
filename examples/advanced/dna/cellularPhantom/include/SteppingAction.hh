@@ -40,8 +40,8 @@
 // doi: 110.1088/0031-9155/57/8/2189
 // -----------------------------------------------------------------------------
 
-#ifndef SteppingAction_h
-#define SteppingAction_h 1
+#ifndef STEPPINGACTION_H
+#define STEPPINGACTION_H
 
 #include "CellParameterisation.hh"
 
@@ -55,10 +55,10 @@ class SteppingAction : public G4UserSteppingAction
     explicit SteppingAction();
     ~SteppingAction() override = default;
 
-  void UserSteppingAction(const G4Step*) override;
+    void UserSteppingAction(const G4Step*) override;
 
   private:
-    const CellParameterisation * fMyPhantomParam = nullptr;
+    const CellParameterisation* fMyPhantomParam = nullptr;
 };
 
 #endif

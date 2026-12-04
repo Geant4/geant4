@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,65 +44,58 @@
 #ifndef CEXMC_PHASE_SPACE_GENERATOR_HH
 #define CEXMC_PHASE_SPACE_GENERATOR_HH
 
-#include <vector>
-#include <G4Types.hh>
 #include <G4LorentzVector.hh>
+#include <G4Types.hh>
+#include <vector>
 
-
-struct  CexmcPhaseSpaceOutVectorElement
+struct CexmcPhaseSpaceOutVectorElement
 {
-    CexmcPhaseSpaceOutVectorElement( G4LorentzVector *  lVec_,
-                                     G4double  mass_ ) :
-        lVec( lVec_ ), mass( mass_ )
+    CexmcPhaseSpaceOutVectorElement(G4LorentzVector* lVec_, G4double mass_)
+      : lVec(lVec_), mass(mass_)
     {}
 
-    G4LorentzVector *  lVec;
+    G4LorentzVector* lVec;
 
-    G4double           mass;
+    G4double mass;
 };
 
+typedef std::vector<const G4LorentzVector*> CexmcPhaseSpaceInVector;
 
-typedef std::vector< const G4LorentzVector * >  CexmcPhaseSpaceInVector;
+typedef std::vector<CexmcPhaseSpaceOutVectorElement> CexmcPhaseSpaceOutVector;
 
-typedef std::vector< CexmcPhaseSpaceOutVectorElement >
-                                                CexmcPhaseSpaceOutVector;
-
-
-class  CexmcPhaseSpaceGenerator
+class CexmcPhaseSpaceGenerator
 {
-    public:
-        CexmcPhaseSpaceGenerator();
+  public:
+    CexmcPhaseSpaceGenerator();
 
-        virtual ~CexmcPhaseSpaceGenerator();
+    virtual ~CexmcPhaseSpaceGenerator();
 
-    public:
-        virtual G4bool    CheckKinematics( void );
+  public:
+    virtual G4bool CheckKinematics(void);
 
-        virtual G4double  Generate( void ) = 0;
+    virtual G4double Generate(void) = 0;
 
-    public:
-        void  SetParticles( const CexmcPhaseSpaceInVector &  inVec_,
-                            const CexmcPhaseSpaceOutVector &  outVec_ );
+  public:
+    void SetParticles(const CexmcPhaseSpaceInVector& inVec_,
+                      const CexmcPhaseSpaceOutVector& outVec_);
 
-        void  SetFermiEnergyDependence( G4bool  on = true );
+    void SetFermiEnergyDependence(G4bool on = true);
 
-    protected:
-        virtual void    ParticleChangeHook( void );
+  protected:
+    virtual void ParticleChangeHook(void);
 
-        virtual void    FermiEnergyDepStatusChangeHook( void );
+    virtual void FermiEnergyDepStatusChangeHook(void);
 
-    protected:
-        CexmcPhaseSpaceInVector   inVec;
+  protected:
+    CexmcPhaseSpaceInVector inVec;
 
-        CexmcPhaseSpaceOutVector  outVec;
+    CexmcPhaseSpaceOutVector outVec;
 
-        G4bool                    fermiEnergyDepIsOn;
+    G4bool fermiEnergyDepIsOn;
 
-        G4double                  totalEnergy;
+    G4double totalEnergy;
 
-        G4double                  totalMass;
+    G4double totalMass;
 };
-
 
 #endif
-

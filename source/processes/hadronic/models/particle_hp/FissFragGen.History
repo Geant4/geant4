@@ -1,5 +1,5 @@
 
-	 ---------------- g4svn ---------------- 
+	 ---------------- g4svn ----------------
 
 Command: svn copy --non-interactive . svn+ssh://bwendt@svn.cern.ch/reps/geant4/branches/geant4/source/processes/hadronic/models/neutron_hp/_symbols/FissFragGen -m "This message was manufactured by g4svn to create branch FissFragGen"
 
@@ -42,7 +42,7 @@ Committed changes:
 	Sending        src/G4NeutronHPInelasticData.cc
 	Transmitting file data ..................
 	Committed revision 69884.
-	
+
 ============
 May 17, 2013
 ============
@@ -95,7 +95,7 @@ Committed changes:
 	Sending        src/G4ShiftedGaussian.cc
 	Transmitting file data ...................
 	Committed revision 70063.
-	
+
 ============
 June 21, 2013
 ============
@@ -266,7 +266,7 @@ Committed changes:
     Adding         src/G4WendtFissionFragmentGenerator.cc
     Transmitting file data ........
     Committed revision 71768.
-    
+
 ============
 June 28, 2013
 ============
@@ -422,7 +422,7 @@ Committed changes:
     Sending        test
     Transmitting file data .....
     Committed revision 71944.
-    
+
 ============
 July 11, 2013
 ============
@@ -578,7 +578,7 @@ Committed changes:
     Sending        test
     Transmitting file data .....
     Committed revision 72217.
-    
+
 ============
 October 28, 2013
 ============
@@ -744,7 +744,7 @@ Committed changes:
     Transmitting file data ...............
     Committed revision 75136.
 
-Started all over - checked out trunk, switched to tag hadr-hpn-V09-06-17, switched to branch FissFragGen 
+Started all over - checked out trunk, switched to tag hadr-hpn-V09-06-17, switched to branch FissFragGen
 
 ============
 October 30, 2013
@@ -769,10 +769,10 @@ November 6, 2013
 ============
 Tatsumi KOI
 Merging r67926 through r69414 into working copy
-by command 
+by command
 svn merge -r 1:75649 svn+ssh://svn.cern.ch/reps/geant4/trunk/geant4/source/processes/hadronic/models/neutron_hp
-Solve all 21 conflictions by hands 
- svn ci 
+Solve all 21 conflictions by hands
+ svn ci
 Sending        .
 Sending        CMakeLists.txt
 Sending        FissFragGen.History
@@ -960,4 +960,3 @@ Committed revision 76060.
 Brycen Wendt
     Fixed data reading
     Still Seg Fault in G4FissionProductYieldDist::SampleNeutronEnergies() when running test11
-

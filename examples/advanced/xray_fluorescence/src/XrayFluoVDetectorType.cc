@@ -36,9 +36,13 @@
 #include "XrayFluoVDetectorType.hh"
 
 XrayFluoVDetectorType::XrayFluoVDetectorType()
-{;}
+{
+  ;
+}
 XrayFluoVDetectorType::~XrayFluoVDetectorType()
-{;}
+{
+  ;
+}
 // G4String XrayFluoVDetectorType::GetDetectorMaterial()
 // {;}
 // G4double XrayFluoVDetectorType::ResponseFunction(G4double)
@@ -51,4 +55,3 @@ XrayFluoVDetectorType::~XrayFluoVDetectorType()
 // {;}
 // void XrayFluoVDetectorType::LoadEfficiencyData(G4String)
 // {;}
-

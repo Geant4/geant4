@@ -159,7 +159,7 @@ List of fixes included in this public patch since the public release 10.0.p02:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.0, 10.0.p01 or 10.0.p02.
   o  Technical notes distributed for release 10.0 are also applicable and

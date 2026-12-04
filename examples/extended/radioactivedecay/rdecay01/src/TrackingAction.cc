@@ -104,7 +104,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
 
   // Ion
   //
-  if (fCharge > 2.) {
+  if (fCharge > 2.)
+  {
     // build decay chain
     if (ID == 1)
       fEvent->AddDecayChain(name);
@@ -113,7 +114,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
     //
     // full chain: put at rest; if not: kill secondary
     G4Track* tr = (G4Track*)track;
-    if (fFullChain) {
+    if (fFullChain)
+    {
       tr->SetKineticEnergy(0.);
       tr->SetTrackStatus(fStopButAlive);
     }
@@ -152,13 +154,15 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
   //
   const std::vector<const G4Track*>* secondaries = track->GetStep()->GetSecondaryInCurrentStep();
   size_t nbtrk = (*secondaries).size();
-  if (nbtrk) {
+  if (nbtrk)
+  {
     // there are secondaries --> it is a decay
     //
     // balance
     G4double EkinTot = 0., EkinVis = 0.;
     G4ThreeVector Pbalance = -track->GetMomentum();
-    for (size_t itr = 0; itr < nbtrk; itr++) {
+    for (size_t itr = 0; itr < nbtrk; itr++)
+    {
       const G4Track* trk = (*secondaries)[itr];
       G4ParticleDefinition* particle = trk->GetDefinition();
       G4double Ekin = trk->GetKineticEnergy();
@@ -178,7 +182,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
 
   // no secondaries --> end of chain
   //
-  if (!nbtrk) {
+  if (!nbtrk)
+  {
     run->EventTiming(time);  // total time of life
     G4double weight = track->GetWeight();
     analysis->FillH1(8, time, weight);

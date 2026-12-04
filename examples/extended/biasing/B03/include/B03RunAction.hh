@@ -26,8 +26,8 @@
 /// \file B03RunAction.hh
 /// \brief Definition of the B03RunAction class
 
-#ifndef B03RunAction_h
-#define B03RunAction_h 1
+#ifndef B03RUNACTION_H
+#define B03RUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"

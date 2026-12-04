@@ -163,10 +163,10 @@ G4GMocrenMessenger::~G4GMocrenMessenger()
   delete kResetgMocrenHitScorerNameCommand;
   //
   delete kSetgMocrenNoVoxelsCommand;
-  //
-  delete kgMocrenDirectory;
-  //
+  delete kListgMocrenCommand;
   delete kDrawVolumeGridCommand;
+  // Delete the directory after all its commands.
+  delete kgMocrenDirectory;
 }
 
 G4String G4GMocrenMessenger::GetCurrentValue(G4UIcommand* command)

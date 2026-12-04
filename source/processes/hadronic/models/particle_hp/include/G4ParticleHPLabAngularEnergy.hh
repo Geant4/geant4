@@ -91,6 +91,6 @@ class G4ParticleHPLabAngularEnergy : public G4VParticleHPEnergyAngular
     G4ParticleHPInterpolator theInt;
 
     // cashed value of mean secondary energy in this event.
-    G4Cache<G4double> currentMeanEnergy;
+    G4ParticleHPCache<G4double> currentMeanEnergy;
 };
 #endif

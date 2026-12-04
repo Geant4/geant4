@@ -63,11 +63,13 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   // Total energy deposit
   fEventAction->AddEdep(edep);
 
-  if (step->GetTrack()->GetDynamicParticle()->GetDefinition() == G4Electron::ElectronDefinition()) {
+  if (step->GetTrack()->GetDynamicParticle()->GetDefinition() == G4Electron::ElectronDefinition())
+  {
     const G4String& processName =
       step->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName();
 
-    if (processName != "Transportation") {
+    if (processName != "Transportation")
+    {
       // Get analysis manager
       G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 

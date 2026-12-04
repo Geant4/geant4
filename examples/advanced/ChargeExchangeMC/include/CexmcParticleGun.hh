@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,125 +44,103 @@
 #ifndef CEXMC_PARTICLE_GUN_HH
 #define CEXMC_PARTICLE_GUN_HH
 
+#include "CexmcException.hh"
+#include "CexmcPhysicsManager.hh"
+
 #include <G4ParticleGun.hh>
 #include <G4ThreeVector.hh>
-#include "CexmcPhysicsManager.hh"
-#include "CexmcException.hh"
 
-class  CexmcParticleGunMessenger;
+class CexmcParticleGunMessenger;
 
-
-class  CexmcParticleGun : public G4ParticleGun
+class CexmcParticleGun : public G4ParticleGun
 {
-    public:
-        explicit CexmcParticleGun( CexmcPhysicsManager *  physicsManager,
-                                   G4int  nmbOfParticles = 1 );
+  public:
+    explicit CexmcParticleGun(CexmcPhysicsManager* physicsManager, G4int nmbOfParticles = 1);
 
-        ~CexmcParticleGun();
+    ~CexmcParticleGun();
 
-    public:
-        void  PrepareForNewEvent( void );
+  public:
+    void PrepareForNewEvent(void);
 
-    public:
-        const G4ThreeVector &  GetOrigPosition( void ) const;
+  public:
+    const G4ThreeVector& GetOrigPosition(void) const;
 
-        const G4ThreeVector &  GetOrigDirection( void ) const;
+    const G4ThreeVector& GetOrigDirection(void) const;
 
-        G4double               GetOrigMomentumAmp( void ) const;
+    G4double GetOrigMomentumAmp(void) const;
 
-        void  SetOrigPosition( const G4ThreeVector &  position,
-                               G4bool  fromMessenger = true );
+    void SetOrigPosition(const G4ThreeVector& position, G4bool fromMessenger = true);
 
-        void  SetOrigDirection( const G4ThreeVector &  direction,
-                                G4bool  fromMessenger = true );
+    void SetOrigDirection(const G4ThreeVector& direction, G4bool fromMessenger = true);
 
-        void  SetOrigMomentumAmp( G4double  momentumAmp,
-                                  G4bool  fromMessenger = true );
+    void SetOrigMomentumAmp(G4double momentumAmp, G4bool fromMessenger = true);
 
-        void  SetBeamParticle( G4ParticleDefinition *  particleDefinition,
-                               G4bool  fromMessenger = true );
+    void SetBeamParticle(G4ParticleDefinition* particleDefinition, G4bool fromMessenger = true);
 
-    private:
-        CexmcPhysicsManager *        physicsManager;
+  private:
+    CexmcPhysicsManager* physicsManager;
 
-        G4ThreeVector                origPos;
+    G4ThreeVector origPos;
 
-        G4ThreeVector                origDir;
+    G4ThreeVector origDir;
 
-        G4double                     origMomentumAmp;
+    G4double origMomentumAmp;
 
-    private:
-        CexmcParticleGunMessenger *  messenger;
+  private:
+    CexmcParticleGunMessenger* messenger;
 };
 
-
-inline void  CexmcParticleGun::PrepareForNewEvent( void )
+inline void CexmcParticleGun::PrepareForNewEvent(void)
 {
-    /* this will prevent G4ParticleGun spam about kinetic energy redefinition */
-    particle_energy = 0.0;
-    particle_momentum = 0.0;
+  /* this will prevent G4ParticleGun spam about kinetic energy redefinition */
+  particle_energy = 0.0;
+  particle_momentum = 0.0;
 }
 
-
-inline const G4ThreeVector &  CexmcParticleGun::GetOrigPosition( void ) const
+inline const G4ThreeVector& CexmcParticleGun::GetOrigPosition(void) const
 {
-    return origPos;
+  return origPos;
 }
 
-
-inline const G4ThreeVector &  CexmcParticleGun::GetOrigDirection( void ) const
+inline const G4ThreeVector& CexmcParticleGun::GetOrigDirection(void) const
 {
-    return origDir;
+  return origDir;
 }
 
-
-inline G4double  CexmcParticleGun::GetOrigMomentumAmp( void ) const
+inline G4double CexmcParticleGun::GetOrigMomentumAmp(void) const
 {
-    return origMomentumAmp;
+  return origMomentumAmp;
 }
 
-
-inline void  CexmcParticleGun::SetOrigPosition(
-                    const G4ThreeVector &  position, G4bool  fromMessenger )
+inline void CexmcParticleGun::SetOrigPosition(const G4ThreeVector& position, G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcCmdIsNotAllowed );
+  if (fromMessenger) ThrowExceptionIfProjectIsRead(CexmcCmdIsNotAllowed);
 
-    origPos = position;
+  origPos = position;
 }
 
-
-inline void  CexmcParticleGun::SetOrigDirection(
-                    const G4ThreeVector &  direction, G4bool  fromMessenger )
+inline void CexmcParticleGun::SetOrigDirection(const G4ThreeVector& direction, G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcCmdIsNotAllowed );
+  if (fromMessenger) ThrowExceptionIfProjectIsRead(CexmcCmdIsNotAllowed);
 
-    origDir = direction;
+  origDir = direction;
 
-    physicsManager->SetMaxIL( direction );
+  physicsManager->SetMaxIL(direction);
 }
 
-
-inline void  CexmcParticleGun::SetOrigMomentumAmp( G4double  momentumAmp,
-                                                   G4bool  fromMessenger )
+inline void CexmcParticleGun::SetOrigMomentumAmp(G4double momentumAmp, G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcCmdIsNotAllowed );
+  if (fromMessenger) ThrowExceptionIfProjectIsRead(CexmcCmdIsNotAllowed);
 
-    origMomentumAmp = momentumAmp;
+  origMomentumAmp = momentumAmp;
 }
 
-
-inline void  CexmcParticleGun::SetBeamParticle(
-            G4ParticleDefinition *  particleDefinition, G4bool  fromMessenger )
+inline void CexmcParticleGun::SetBeamParticle(G4ParticleDefinition* particleDefinition,
+                                              G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcCmdIsNotAllowed );
+  if (fromMessenger) ThrowExceptionIfProjectIsRead(CexmcCmdIsNotAllowed);
 
-    SetParticleDefinition( particleDefinition );
+  SetParticleDefinition(particleDefinition);
 }
-
 
 #endif
-

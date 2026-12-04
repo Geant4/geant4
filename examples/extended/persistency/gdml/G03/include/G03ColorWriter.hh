@@ -31,8 +31,8 @@
 // Custom writer for handling "color" tags extensions in GDML.
 // -------------------------------------------------------------------------
 
-#ifndef G03ColorWriter_H
-#define G03ColorWriter_H 1
+#ifndef G03COLORWRITER_H
+#define G03COLORWRITER_H
 
 #include "G4GDMLWriteStructure.hh"
 

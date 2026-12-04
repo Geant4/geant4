@@ -53,7 +53,8 @@ void Par04LwtnnInference::RunInference(std::vector<float> aGenVector,
 {
   // generation vector
   fNetworkInputs inputs;
-  for (std::size_t i = 0; i < aGenVector.size(); ++i) {
+  for (std::size_t i = 0; i < aGenVector.size(); ++i)
+  {
     inputs["node_0"]["variable_" + std::to_string(i)] = aGenVector[i];
   }
 

@@ -43,8 +43,8 @@
 //          J. Ramos-Mendez and B. Faddegon (UCSF, US)
 //
 
-#ifndef DNADAMAGE2_DetectorConstruction_h
-#define DNADAMAGE2_DetectorConstruction_h 1
+#ifndef DNADAMAGE2_DETECTORCONSTRUCTION_H
+#define DNADAMAGE2_DETECTORCONSTRUCTION_H
 
 #include "PhysGeoImport.hh"
 #include "StackingAction.hh"

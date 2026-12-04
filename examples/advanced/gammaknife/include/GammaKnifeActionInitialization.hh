@@ -27,8 +27,8 @@
 /// \file GammaKnifeActionInitialization.hh
 /// \brief Definition of the GammaKnifeActionInitialization class
 
-#ifndef GammaKnifeActionInitialization_h
-#define GammaKnifeActionInitialization_h 1
+#ifndef GAMMAKNIFEACTIONINITIALIZATION_H
+#define GAMMAKNIFEACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 class G4GeneralParticleSource;
@@ -44,10 +44,9 @@ class GammaKnifeActionInitialization : public G4VUserActionInitialization
 
     virtual void BuildForMaster() const;
     virtual void Build() const;
+
   private:
     G4GeneralParticleSource* masterGPS;
 };
 
 #endif
-
-    

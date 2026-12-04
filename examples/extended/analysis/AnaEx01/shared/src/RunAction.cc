@@ -53,7 +53,10 @@ RunAction::RunAction(HistoManager* histo) : fHistoManager(histo)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-RunAction::~RunAction() = default;
+RunAction::~RunAction()
+{
+  delete fHistoManager;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -94,7 +97,8 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   G4AccumulableManager::Instance()->Merge();
 
   G4int nofEvents = aRun->GetNumberOfEvent();
-  if (nofEvents == 0) {
+  if (nofEvents == 0)
+  {
     // close open files
     fHistoManager->Save();
     return;
@@ -107,10 +111,12 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   sumEAbs /= nofEvents;
   sum2EAbs /= nofEvents;
   auto rmsEAbs = sum2EAbs - sumEAbs * sumEAbs;
-  if (rmsEAbs > 0.) {
+  if (rmsEAbs > 0.)
+  {
     rmsEAbs = std::sqrt(rmsEAbs);
   }
-  else {
+  else
+  {
     rmsEAbs = 0.;
   }
 
@@ -119,10 +125,12 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   sumEGap /= nofEvents;
   sum2EGap /= nofEvents;
   auto rmsEGap = sum2EGap - sumEGap * sumEGap;
-  if (rmsEGap > 0.) {
+  if (rmsEGap > 0.)
+  {
     rmsEGap = std::sqrt(rmsEGap);
   }
-  else {
+  else
+  {
     rmsEGap = 0.;
   }
 
@@ -131,10 +139,12 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   sumLAbs /= nofEvents;
   sum2LAbs /= nofEvents;
   auto rmsLAbs = sum2LAbs - sumLAbs * sumLAbs;
-  if (rmsLAbs > 0.) {
+  if (rmsLAbs > 0.)
+  {
     rmsLAbs = std::sqrt(rmsLAbs);
   }
-  else {
+  else
+  {
     rmsLAbs = 0.;
   }
 
@@ -143,10 +153,12 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   sumLGap /= nofEvents;
   sum2LGap /= nofEvents;
   G4double rmsLGap = sum2LGap - sumLGap * sumLGap;
-  if (rmsLGap > 0.) {
+  if (rmsLGap > 0.)
+  {
     rmsLGap = std::sqrt(rmsLGap);
   }
-  else {
+  else
+  {
     rmsLGap = 0.;
   }
 

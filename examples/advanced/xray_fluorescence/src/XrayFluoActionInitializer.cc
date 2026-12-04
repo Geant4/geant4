@@ -28,14 +28,15 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "XrayFluoActionInitializer.hh"
+
 #include "XrayFluoDetectorConstruction.hh"
-#include "XrayFluoPlaneDetectorConstruction.hh"
-#include "XrayFluoMercuryDetectorConstruction.hh"
-#include "XrayFluoPrimaryGeneratorAction.hh"
-#include "XrayFluoPlanePrimaryGeneratorAction.hh"
-#include "XrayFluoMercuryPrimaryGeneratorAction.hh"
-#include "XrayFluoRunAction.hh"
 #include "XrayFluoEventAction.hh"
+#include "XrayFluoMercuryDetectorConstruction.hh"
+#include "XrayFluoMercuryPrimaryGeneratorAction.hh"
+#include "XrayFluoPlaneDetectorConstruction.hh"
+#include "XrayFluoPlanePrimaryGeneratorAction.hh"
+#include "XrayFluoPrimaryGeneratorAction.hh"
+#include "XrayFluoRunAction.hh"
 #include "XrayFluoSteppingAction.hh"
 #include "XrayFluoSteppingVerbose.hh"
 
@@ -43,50 +44,51 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-XrayFluoActionInitializer::XrayFluoActionInitializer(G4int geometryFlag) : 
-  G4VUserActionInitialization(),fGeometryFlag(geometryFlag)
-{;}
+XrayFluoActionInitializer::XrayFluoActionInitializer(G4int geometryFlag)
+  : G4VUserActionInitialization(), fGeometryFlag(geometryFlag)
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void XrayFluoActionInitializer::Build() const 
+void XrayFluoActionInitializer::Build() const
 {
-  //Actual version will depend on the geometry
+  // Actual version will depend on the geometry
   XrayFluoEventAction* eventAction = 0;
   XrayFluoSteppingAction* stepAction = new XrayFluoSteppingAction();
 
-   //Selecting the PrimaryGenerator depending upon Geometry setup selected
-  if (fGeometryFlag == 1 || fGeometryFlag == 4) 
-    {  
-      const XrayFluoDetectorConstruction* testBeamDetector = 
-	static_cast<const XrayFluoDetectorConstruction*>
-	(G4RunManager::GetRunManager()->GetUserDetectorConstruction());  
-      
-      eventAction = new XrayFluoEventAction(testBeamDetector);
-      SetUserAction(new XrayFluoPrimaryGeneratorAction(testBeamDetector));
-    }
-  else if (fGeometryFlag == 2) 
-    {      
-      const XrayFluoPlaneDetectorConstruction* planeDetector = 
-	static_cast<const XrayFluoPlaneDetectorConstruction*>
-	(G4RunManager::GetRunManager()->GetUserDetectorConstruction());  
+  // Selecting the PrimaryGenerator depending upon Geometry setup selected
+  if (fGeometryFlag == 1 || fGeometryFlag == 4)
+  {
+    const XrayFluoDetectorConstruction* testBeamDetector =
+      static_cast<const XrayFluoDetectorConstruction*>(
+        G4RunManager::GetRunManager()->GetUserDetectorConstruction());
 
-      eventAction = new XrayFluoEventAction(planeDetector);
-      SetUserAction(new XrayFluoPlanePrimaryGeneratorAction(planeDetector));
-    }
-  else if (fGeometryFlag == 3) 
-    {      
-      const XrayFluoMercuryDetectorConstruction* mercuryDetector = 
-	static_cast<const XrayFluoMercuryDetectorConstruction*>
-	(G4RunManager::GetRunManager()->GetUserDetectorConstruction());  
-      eventAction = new XrayFluoEventAction(mercuryDetector);
-      stepAction->SetMercuryFlag(true);
-      SetUserAction(new XrayFluoMercuryPrimaryGeneratorAction(mercuryDetector));
+    eventAction = new XrayFluoEventAction(testBeamDetector);
+    SetUserAction(new XrayFluoPrimaryGeneratorAction(testBeamDetector));
+  }
+  else if (fGeometryFlag == 2)
+  {
+    const XrayFluoPlaneDetectorConstruction* planeDetector =
+      static_cast<const XrayFluoPlaneDetectorConstruction*>(
+        G4RunManager::GetRunManager()->GetUserDetectorConstruction());
+
+    eventAction = new XrayFluoEventAction(planeDetector);
+    SetUserAction(new XrayFluoPlanePrimaryGeneratorAction(planeDetector));
+  }
+  else if (fGeometryFlag == 3)
+  {
+    const XrayFluoMercuryDetectorConstruction* mercuryDetector =
+      static_cast<const XrayFluoMercuryDetectorConstruction*>(
+        G4RunManager::GetRunManager()->GetUserDetectorConstruction());
+    eventAction = new XrayFluoEventAction(mercuryDetector);
+    stepAction->SetMercuryFlag(true);
+    SetUserAction(new XrayFluoMercuryPrimaryGeneratorAction(mercuryDetector));
   }
   SetUserAction(eventAction);
   SetUserAction(new XrayFluoRunAction());
   SetUserAction(stepAction);
-
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -98,9 +100,8 @@ void XrayFluoActionInitializer::BuildForMaster() const
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 G4VSteppingVerbose* XrayFluoActionInitializer::InitializeSteppingVerbose() const
 {
-  //XrayFluo Verbose output class
+  // XrayFluo Verbose output class
   return new XrayFluoSteppingVerbose();
 }

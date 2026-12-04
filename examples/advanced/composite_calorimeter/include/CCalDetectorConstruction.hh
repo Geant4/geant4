@@ -28,25 +28,25 @@
 // Description: Constructs the 96 test beam configuration of HCAL
 ///////////////////////////////////////////////////////////////////////////////
 
-#ifndef CCalDetectorConstruction_h
-#define CCalDetectorConstruction_h 1
+#ifndef CCALDETECTORCONSTRUCTION_H
+#define CCALDETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
 
 class CCalG4Hall;
 
+class CCalDetectorConstruction : public G4VUserDetectorConstruction
+{
+  public:
+    CCalDetectorConstruction();
+    virtual ~CCalDetectorConstruction();
 
-class CCalDetectorConstruction : public G4VUserDetectorConstruction {
-public:
-  CCalDetectorConstruction();
-  virtual ~CCalDetectorConstruction();
+    virtual G4VPhysicalVolume* Construct();
+    virtual void ConstructSDandField();
 
-  virtual G4VPhysicalVolume* Construct();
-  virtual void ConstructSDandField();
-
-private:
-  CCalG4Hall* testBeamHCal96;
+  private:
+    CCalG4Hall* testBeamHCal96;
 };
 
 #endif

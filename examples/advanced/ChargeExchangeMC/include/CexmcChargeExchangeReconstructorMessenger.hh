@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,60 +46,57 @@
 
 #include <G4UImessenger.hh>
 
-class  G4UIcommand;
-class  G4UIcmdWithABool;
-class  G4UIcmdWithAString;
-class  G4UIcmdWithADoubleAndUnit;
-class  CexmcChargeExchangeReconstructor;
+class G4UIcommand;
+class G4UIcmdWithABool;
+class G4UIcmdWithAString;
+class G4UIcmdWithADoubleAndUnit;
+class CexmcChargeExchangeReconstructor;
 
-
-class  CexmcChargeExchangeReconstructorMessenger : public G4UImessenger
+class CexmcChargeExchangeReconstructorMessenger : public G4UImessenger
 {
-    public:
-        explicit CexmcChargeExchangeReconstructorMessenger(
-                            CexmcChargeExchangeReconstructor *  reconstructor );
+  public:
+    explicit CexmcChargeExchangeReconstructorMessenger(
+      CexmcChargeExchangeReconstructor* reconstructor);
 
-        ~CexmcChargeExchangeReconstructorMessenger();
+    ~CexmcChargeExchangeReconstructorMessenger();
 
-    public:
-        void  SetNewValue( G4UIcommand *  cmd, G4String  value );
+  public:
+    void SetNewValue(G4UIcommand* cmd, G4String value);
 
-    private:
-        CexmcChargeExchangeReconstructor *  reconstructor;
+  private:
+    CexmcChargeExchangeReconstructor* reconstructor;
 
-        G4UIcmdWithABool *                  useTableMass;
+    G4UIcmdWithABool* useTableMass;
 
-        G4UIcmdWithABool *                  useMassCut;
+    G4UIcmdWithABool* useMassCut;
 
-        G4UIcmdWithADoubleAndUnit *         mCutOPCenter;
+    G4UIcmdWithADoubleAndUnit* mCutOPCenter;
 
-        G4UIcmdWithADoubleAndUnit *         mCutNOPCenter;
+    G4UIcmdWithADoubleAndUnit* mCutNOPCenter;
 
-        G4UIcmdWithADoubleAndUnit *         mCutOPWidth;
+    G4UIcmdWithADoubleAndUnit* mCutOPWidth;
 
-        G4UIcmdWithADoubleAndUnit *         mCutNOPWidth;
+    G4UIcmdWithADoubleAndUnit* mCutNOPWidth;
 
-        G4UIcmdWithADoubleAndUnit *         mCutAngle;
+    G4UIcmdWithADoubleAndUnit* mCutAngle;
 
-        G4UIcmdWithABool *                  useAbsorbedEnergyCut;
+    G4UIcmdWithABool* useAbsorbedEnergyCut;
 
-        G4UIcmdWithADoubleAndUnit *         aeCutCLCenter;
+    G4UIcmdWithADoubleAndUnit* aeCutCLCenter;
 
-        G4UIcmdWithADoubleAndUnit *         aeCutCRCenter;
+    G4UIcmdWithADoubleAndUnit* aeCutCRCenter;
 
-        G4UIcmdWithADoubleAndUnit *         aeCutCLWidth;
+    G4UIcmdWithADoubleAndUnit* aeCutCLWidth;
 
-        G4UIcmdWithADoubleAndUnit *         aeCutCRWidth;
+    G4UIcmdWithADoubleAndUnit* aeCutCRWidth;
 
-        G4UIcmdWithADoubleAndUnit *         aeCutAngle;
+    G4UIcmdWithADoubleAndUnit* aeCutAngle;
 
-        G4UIcmdWithADoubleAndUnit *         setExpectedMomentumAmp;
+    G4UIcmdWithADoubleAndUnit* setExpectedMomentumAmp;
 
-        G4UIcmdWithADoubleAndUnit *         setExpectedMomentumAmpDiff;
+    G4UIcmdWithADoubleAndUnit* setExpectedMomentumAmpDiff;
 
-        G4UIcmdWithAString *                setEDCollectionAlgorithm;
+    G4UIcmdWithAString* setEDCollectionAlgorithm;
 };
 
-
 #endif
-

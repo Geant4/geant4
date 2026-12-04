@@ -8,7 +8,7 @@ List of fixes included in this public patch since the public release 9.3.p01:
 
   o Configuration:
     -------------
-    + Configure script: 
+    + Configure script:
       o Updated internal scripts for Configure: protected echos on
         LD_LIBRARY_PATH so that output from use of Configure post-install
         is clean. Also addressing problem report #1139.
@@ -262,7 +262,7 @@ List of fixes included in this public patch since the public release 9.3.p01:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of relese 9.3.
   o  Technical notes distributed for release 9.3 are also applicable and

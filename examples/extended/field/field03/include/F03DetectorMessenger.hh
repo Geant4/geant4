@@ -26,8 +26,8 @@
 /// \file F03DetectorMessenger.hh
 /// \brief Definition of the F03DetectorMessenger class
 
-#ifndef F03DetectorMessenger_h
-#define F03DetectorMessenger_h 1
+#ifndef F03DETECTORMESSENGER_H
+#define F03DETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 

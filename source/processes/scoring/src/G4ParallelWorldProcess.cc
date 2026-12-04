@@ -279,11 +279,6 @@ G4double G4ParallelWorldProcess::AlongStepGetPhysicalInteractionLength(const G4T
                                                                        G4double& proposedSafety,
                                                                        G4GPILSelection* selection)
 {
-  static G4ThreadLocal G4FieldTrack* endTrack_G4MT_TLS_ = nullptr;
-  if (endTrack_G4MT_TLS_ == nullptr) endTrack_G4MT_TLS_ = new G4FieldTrack('0');
-  G4FieldTrack& endTrack = *endTrack_G4MT_TLS_;
-  // static ELimited eLimited;
-  ELimited eLimited;
   ELimited eLim = kUndefLimited;
 
   *selection = NotCandidateForSelection;
@@ -305,6 +300,8 @@ G4double G4ParallelWorldProcess::AlongStepGetPhysicalInteractionLength(const G4T
   }
   else
   {
+    static G4ThreadLocal G4FieldTrack endTrack('0');
+    ELimited eLimited = kUndefLimited;
     G4FieldTrackUpdator::Update(&fFieldTrack, &track);
 
 #ifdef G4DEBUG_PARALLEL_WORLD_PROCESS

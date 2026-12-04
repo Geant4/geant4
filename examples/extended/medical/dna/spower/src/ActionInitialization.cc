@@ -46,7 +46,6 @@
 #include "SteppingVerbose.hh"
 #include "TrackingAction.hh"
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 ActionInitialization::ActionInitialization() : G4VUserActionInitialization() {}
@@ -75,7 +74,7 @@ void ActionInitialization::Build() const
   SetUserAction(step);
 
   TrackingAction* trackingAction = new TrackingAction();
-    SetUserAction(trackingAction);
+  SetUserAction(trackingAction);
 
   SetUserAction(new EventAction(step));
 }

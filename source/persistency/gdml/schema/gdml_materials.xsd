@@ -207,7 +207,7 @@
       Removed from referenced attribute group
           <xs:attribute name="N" use="prohibited"/>
           -->
-  <!--        
+  <!--
 	      <xs:attribute name="Z" type="xs:double" use="optional">
 		<xs:annotation>
 		  <xs:documentation>Atomic number</xs:documentation>

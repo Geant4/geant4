@@ -35,7 +35,7 @@
 #include "G4ToolsAnalysisManager.hh"
 #include "globals.hh"
 
-#include "tools/wcsv_ntuple"
+#include "tools/wcsv_ntuple.hh"
 
 #include <memory>
 #include <string_view>

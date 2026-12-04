@@ -29,7 +29,7 @@
 
 #include "G4ToolsSGViewer.hh"
 
-#include <toolx/X11/zb_viewer>
+#include <toolx/X11/zb_viewer.hh>
 
 G4ToolsSGX11ZB::G4ToolsSGX11ZB()
   : parent(

@@ -172,7 +172,8 @@ G4VPhysicalVolume* TSDetectorConstruction::ConstructWorld(const MaterialCollecti
 
   for (G4int k = 0; k < nz; ++k)
     for (G4int j = 0; j < ny; ++j)
-      for (G4int i = 0; i < nx; ++i) {
+      for (G4int i = 0; i < nx; ++i)
+      {
         // displacement of section
         G4double dx = 0.5 * sx + static_cast<G4double>(i) * sx - 0.5 * fWorldDim.x();
         G4double dy = 0.5 * sy + static_cast<G4double>(j) * sy - 0.5 * fWorldDim.y();
@@ -189,7 +190,8 @@ G4VPhysicalVolume* TSDetectorConstruction::ConstructWorld(const MaterialCollecti
 
         if (j == 0 || j + 1 == ny || i == 0 || i + 1 == nx || (nz > 1 && (k == 0 || k + 1 == nz)))
           target_material = materials.find("Casing")->second;
-        else {
+        else
+        {
           target_material = materials.find("Target")->second;
           is_casing = false;
         }
@@ -206,7 +208,8 @@ G4VPhysicalVolume* TSDetectorConstruction::ConstructWorld(const MaterialCollecti
 
         if (is_casing)
           target_log->SetVisAttributes(blue);
-        else {
+        else
+        {
           // making a checkerboard for kicks...
           G4bool even_z = (k % 2 == 0) ? true : false;
           G4bool even_y = (j % 2 == 0) ? true : false;
@@ -214,7 +217,8 @@ G4VPhysicalVolume* TSDetectorConstruction::ConstructWorld(const MaterialCollecti
 
           G4VisAttributes* theColor = nullptr;
 
-          if ((even_z)) {
+          if ((even_z))
+          {
             if ((even_y && even_x) || (!even_y && !even_x))
               theColor = red;
             else
@@ -251,7 +255,8 @@ void TSDetectorConstruction::ConstructSDandField()
   MFDet->RegisterPrimitive(nstep);
 
   // add scoring volumes
-  for (auto ite : fScoringVolumes) {
+  for (auto ite : fScoringVolumes)
+  {
     SetSensitiveDetector(ite, MFDet);
   }
 }

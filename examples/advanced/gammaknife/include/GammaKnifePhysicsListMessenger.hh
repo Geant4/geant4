@@ -24,11 +24,11 @@
 // ********************************************************************
 //
 
-#ifndef GammaKnifePHYSICSLISTMESSENGER_HH
-#define GammaKnifePHYSICSLISTMESSENGER_HH 1
+#ifndef GAMMAKNIFEPHYSICSLISTMESSENGER_HH
+#define GAMMAKNIFEPHYSICSLISTMESSENGER_HH
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class GammaKnifePhysicsList;
 class G4UIdirectory;
@@ -39,33 +39,23 @@ class G4UIcmdWithABool;
 class G4UIcmdWithAString;
 class G4UIcmdWithAInt;
 
-class GammaKnifePhysicsListMessenger: public G4UImessenger {
+class GammaKnifePhysicsListMessenger : public G4UImessenger
+{
+  public:
+    GammaKnifePhysicsListMessenger(GammaKnifePhysicsList* physList);
 
-public:
-  
-  GammaKnifePhysicsListMessenger(GammaKnifePhysicsList* physList);
-  
-  ~GammaKnifePhysicsListMessenger();
-  
-  void SetNewValue(G4UIcommand*, G4String);
-  
-private:
-  
-  GammaKnifePhysicsList* physicsList;   
-  G4UIdirectory* listDir;
-  G4UIcmdWithAString* physicsListCmd;
-  G4UIcmdWithADoubleAndUnit* gammaCutCmd;
-  G4UIcmdWithADoubleAndUnit* electCutCmd;
-  G4UIcmdWithADoubleAndUnit* protoCutCmd;    
-  G4UIcmdWithADoubleAndUnit* allCutCmd;    
+    ~GammaKnifePhysicsListMessenger();
+
+    void SetNewValue(G4UIcommand*, G4String);
+
+  private:
+    GammaKnifePhysicsList* physicsList;
+    G4UIdirectory* listDir;
+    G4UIcmdWithAString* physicsListCmd;
+    G4UIcmdWithADoubleAndUnit* gammaCutCmd;
+    G4UIcmdWithADoubleAndUnit* electCutCmd;
+    G4UIcmdWithADoubleAndUnit* protoCutCmd;
+    G4UIcmdWithADoubleAndUnit* allCutCmd;
 };
 
 #endif
-
-
-
-
-
-
-
-

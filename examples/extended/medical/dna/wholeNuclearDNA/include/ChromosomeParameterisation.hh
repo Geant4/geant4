@@ -35,8 +35,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef ChromosomeParameterisation_H
-#define ChromosomeParameterisation_H 1
+#ifndef CHROMOSOMEPARAMETERISATION_H
+#define CHROMOSOMEPARAMETERISATION_H
 
 #include <G4Box.hh>
 #include <G4Ellipsoid.hh>

@@ -25,58 +25,56 @@
 //
 // -------------------------------------------------------------------
 // -------------------------------------------------------------------
-//    
+//
 //   history :
-//      21/10/2021 : DLa update in order to manage G4MicroElecSiPhysics (previous model) 
+//      21/10/2021 : DLa update in order to manage G4MicroElecSiPhysics (previous model)
 //                                 and G4MicroElecPhysics (new model)
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#include "G4Types.hh"
-#include "G4RunManagerFactory.hh"
-#include "G4UImanager.hh"
-#include "G4UIExecutive.hh"
-#include "G4VisExecutive.hh"
 #include "ActionInitialization.hh"
 #include "DetectorConstruction.hh"
-#include "G4GenericPhysicsList.hh"
+
 #include "G4EmStandardPhysics.hh"
-//#include "MicroElecSiPhysics.hh"
+#include "G4GenericPhysicsList.hh"
+#include "G4RunManagerFactory.hh"
+#include "G4Types.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4VisExecutive.hh"
+// #include "MicroElecSiPhysics.hh"
 #include "MicroElecPhysics.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-int main(int argc,char** argv)
+int main(int argc, char** argv)
 {
   G4UIExecutive* session = nullptr;
-  if (argc==1)   // Define UI session for interactive mode.
+  if (argc == 1)  // Define UI session for interactive mode.
   {
-      session = new G4UIExecutive(argc, argv);
+    session = new G4UIExecutive(argc, argv);
   }
 
-
   auto* runManager = G4RunManagerFactory::CreateRunManager();
-  G4int nThreads = 4;    // the new MicroElec works better with only one thread
+  G4int nThreads = 4;  // the new MicroElec works better with only one thread
   runManager->SetNumberOfThreads(nThreads);
-  
+
   // Set mandatory user initialization classes
   DetectorConstruction* detector = new DetectorConstruction;
   runManager->SetUserInitialization(detector);
 
-  // Management of the MicroElec only Si 
+  // Management of the MicroElec only Si
   //              and the new MicroElec
   G4String fileName;
   fileName = "microelec-SEY.mac";
-  
 
   if (argc > 1)
   {
-      fileName = argv[1];
-      if (argc > 2)
-      {
-          fileName = argv[2];
-      }
+    fileName = argv[1];
+    if (argc > 2)
+    {
+      fileName = argv[2];
+    }
   }
-
 
   runManager->SetUserInitialization(new MicroElecPhysics());
 
@@ -92,16 +90,16 @@ int main(int argc,char** argv)
   // Get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (argc==1)   // Define UI session for interactive mode.
+  if (argc == 1)  // Define UI session for interactive mode.
   {
     UImanager->ApplyCommand("/control/execute microelec-SEY.mac");
     session->SessionStart();
     delete session;
   }
-  else           // Batch mode
+  else  // Batch mode
   {
     G4String command = "/control/execute ";
-    UImanager->ApplyCommand(command+fileName);
+    UImanager->ApplyCommand(command + fileName);
   }
 
   delete visManager;
@@ -110,4 +108,3 @@ int main(int argc,char** argv)
 
   return 0;
 }
-

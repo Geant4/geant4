@@ -44,8 +44,8 @@ add_dependencies(ICRP145phantoms ICRP145data)
 add_dependencies(ICRP145standalone ICRP145data)
 
 #----------------------------------------------------------------------------
-# Copy all scripts to the build directory. This is so that we can run the 
-# executable directly because it relies on these scripts being in the current 
+# Copy all scripts to the build directory. This is so that we can run the
+# executable directly because it relies on these scripts being in the current
 # working directory.
 #
 set(EXTERNAL_SCRIPTS

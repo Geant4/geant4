@@ -1,7 +1,7 @@
 /run/numberOfThreads 1
 
-/chem/phys/registerPhysics G4EmDNAPhysics_option2
-/chem/phys/PhysChemVerbose 2
+/chem/phys/registerPhysics G4EmDNAPhysics_option4
+/chem/phys/PhysChemVerbose 1
 
 /process/dna/e-SolvationSubType Meesungnoen2002
 #/process/dna/e-SolvationSubType Ritchie1994
@@ -53,8 +53,8 @@
 #/scorer/species/addTimeToRecord 1 ps
 #/scorer/species/addTimeToRecord 10 ps
 #/scorer/species/addTimeToRecord 100 ps
-#/scorer/species/addTimeToRecord 1 ns       
-#/scorer/species/addTimeToRecord 10 ns       
+#/scorer/species/addTimeToRecord 1 ns
+#/scorer/species/addTimeToRecord 10 ns
 #/scorer/species/addTimeToRecord 100 ns
 #/scorer/species/addTimeToRecord 1 us
 
@@ -102,4 +102,3 @@
 /primaryKiller/eLossMax 10.1 keV # event is aborted if deposited E is greated than this value
 /gun/energy 999.999 keV
 /run/beamOn 2
-

@@ -26,56 +26,51 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyInteractionParameters_H
-#define HadrontherapyInteractionParameters_H 1
+#ifndef HADRONTHERAPYINTERACTIONPARAMETERS_H
+#define HADRONTHERAPYINTERACTIONPARAMETERS_H
 
 #include "G4EmCalculator.hh"
-#include "G4NistMaterialBuilder.hh"
 #include "G4NistElementBuilder.hh"
+#include "G4NistMaterialBuilder.hh"
 
 class HadrontherapyDetectorConstruction;
-class HadrontherapyParameterMessenger; 
+class HadrontherapyParameterMessenger;
 class G4ParticleDefinition;
 class G4Material;
 
-class HadrontherapyInteractionParameters : public G4EmCalculator 
+class HadrontherapyInteractionParameters : public G4EmCalculator
 {
-public:
+  public:
+    HadrontherapyInteractionParameters(G4bool);
+    ~HadrontherapyInteractionParameters();
 
-  HadrontherapyInteractionParameters(G4bool);
-  ~HadrontherapyInteractionParameters();
+    // Get data for Mass SP
+    // G4NistMaterialBuilder class materials
+    // User must provide: material kinetic energy lower limit, kinetic energy upper limit, number of
+    // points to retrieve, [particle], [output filename].
 
-  // Get data for Mass SP    
-  // G4NistMaterialBuilder class materials
-  // User must provide: material kinetic energy lower limit, kinetic energy upper limit, number of points to retrieve,
-  // [particle], [output filename].
+    G4bool GetStoppingTable(const G4String& vararg);
+    G4double GetStopping(G4double energy, const G4ParticleDefinition*, const G4Material*,
+                         G4double density = 0.);
 
-  G4bool GetStoppingTable (const G4String& vararg);
-  G4double GetStopping (G4double energy,
-			const G4ParticleDefinition*, 
-			const G4Material*, 
-			G4double density = 0.);
+    void ListOfNistMaterials(const G4String& vararg);
+    void BeamOn();
+    bool ParseArg(const G4String& vararg);
 
-  void ListOfNistMaterials (const G4String& vararg);
-  void BeamOn();
-  bool ParseArg (const G4String& vararg);	
+  private:
+    G4Material* GetNistMaterial(G4String material);
+    G4NistElementBuilder* nistEle;
+    G4NistMaterialBuilder* nistMat;
+    std::ofstream outfile;
+    std::ostream data;
+    G4Material* Pmaterial;
+    HadrontherapyParameterMessenger* pMessenger;
+    bool beamFlag;
 
-private:
-  G4Material* GetNistMaterial(G4String material);
-  G4NistElementBuilder* nistEle;
-  G4NistMaterialBuilder* nistMat;
-  std::ofstream outfile;
-  std::ostream data;
-  G4Material* Pmaterial;
-  HadrontherapyParameterMessenger* pMessenger; 
-  bool beamFlag;
-
-  G4double kinEmin, kinEmax, npoints;
-  G4String particle, material, filename; 
-  G4double dedxtot, density;
-  std::vector<G4double> energy;
-  std::vector<G4double> massDedx;
-
+    G4double kinEmin, kinEmax, npoints;
+    G4String particle, material, filename;
+    G4double dedxtot, density;
+    std::vector<G4double> energy;
+    std::vector<G4double> massDedx;
 };
 #endif
-

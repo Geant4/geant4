@@ -50,7 +50,8 @@ ClusterSBPoints::ClusterSBPoints(std::set<SBPoint*> pSBPoints) : fpRegisteredSBP
 {
   UpdateDoubleStrand();
   std::set<SBPoint*>::iterator itPt;
-  for (itPt = pSBPoints.begin(); itPt != pSBPoints.end(); ++itPt) {
+  for (itPt = pSBPoints.begin(); itPt != pSBPoints.end(); ++itPt)
+  {
     AddSBPoint(*itPt);
   }
 }
@@ -65,7 +66,8 @@ ClusterSBPoints::~ClusterSBPoints()
 void ClusterSBPoints::Clear()
 {
   std::set<SBPoint*>::iterator itPt;
-  for (itPt = fpRegisteredSBPoints.begin(); itPt != fpRegisteredSBPoints.end(); ++itPt) {
+  for (itPt = fpRegisteredSBPoints.begin(); itPt != fpRegisteredSBPoints.end(); ++itPt)
+  {
     (*itPt)->CleanCluster();
   }
   fpRegisteredSBPoints.clear();
@@ -91,7 +93,8 @@ G4ThreeVector ClusterSBPoints::GetBarycenter() const
   G4double z = 0;
 
   std::set<SBPoint*>::iterator itSDSPt;
-  for (itSDSPt = fpRegisteredSBPoints.begin(); itSDSPt != fpRegisteredSBPoints.end(); ++itSDSPt) {
+  for (itSDSPt = fpRegisteredSBPoints.begin(); itSDSPt != fpRegisteredSBPoints.end(); ++itSDSPt)
+  {
     x += (*itSDSPt)->GetPosition().x();
     y += (*itSDSPt)->GetPosition().y();
     z += (*itSDSPt)->GetPosition().z();
@@ -107,7 +110,8 @@ G4double ClusterSBPoints::GetEdep() const
 {
   G4double res = 0;
   std::set<SBPoint*>::iterator itSDSPt;
-  for (itSDSPt = fpRegisteredSBPoints.begin(); itSDSPt != fpRegisteredSBPoints.end(); ++itSDSPt) {
+  for (itSDSPt = fpRegisteredSBPoints.begin(); itSDSPt != fpRegisteredSBPoints.end(); ++itSDSPt)
+  {
     res += (*itSDSPt)->GetEdep();
   }
   return res;
@@ -122,19 +126,24 @@ void ClusterSBPoints::UpdateDoubleStrand()
   bool secondStrandTouch = false;
 
   std::set<SBPoint*>::iterator itSDSPt;
-  for (itSDSPt = fpRegisteredSBPoints.begin(); itSDSPt != fpRegisteredSBPoints.end(); ++itSDSPt) {
+  for (itSDSPt = fpRegisteredSBPoints.begin(); itSDSPt != fpRegisteredSBPoints.end(); ++itSDSPt)
+  {
     // if the SDSPoint is localized on the first strand
-    if (((*itSDSPt)->GetTouchedStrand() == 0) && !firstStrandTouch) {
+    if (((*itSDSPt)->GetTouchedStrand() == 0) && !firstStrandTouch)
+    {
       firstStrandTouch = true;
-      if (secondStrandTouch) {
+      if (secondStrandTouch)
+      {
         fIsDoubleSB = true;
         return;
       }
     }
     // if the SDSPoint is localized on the second strand
-    if (((*itSDSPt)->GetTouchedStrand() == 1) && !secondStrandTouch) {
+    if (((*itSDSPt)->GetTouchedStrand() == 1) && !secondStrandTouch)
+    {
       secondStrandTouch = true;
-      if (firstStrandTouch) {
+      if (firstStrandTouch)
+      {
         fIsDoubleSB = true;
         return;
       }
@@ -163,7 +172,8 @@ bool AreOnTheSameCluster(const SBPoint* pPt1, const SBPoint* pPt2, G4double pMin
   {
     return true;
   }
-  else {
+  else
+  {
     return false;
   }
 }
@@ -175,7 +185,8 @@ void ClusterSBPoints::FindAllPointsPossible(std::vector<SBPoint*>* pPtsToCheck, 
 {
   assert((unsigned int)pMinPts > this->GetSize());
   std::vector<SBPoint*>::iterator itPt = pPtsToCheck->begin();
-  while (itPt != pPtsToCheck->end()) {
+  while (itPt != pPtsToCheck->end())
+  {
     // If 1- each SBpoint is part of only one cluster
     //    2- the point isn't already in the cluster
     //    3- the point is close enough of the barycenter
@@ -184,13 +195,15 @@ void ClusterSBPoints::FindAllPointsPossible(std::vector<SBPoint*>* pPtsToCheck, 
     {
       // the point is added
       this->AddSBPoint(*itPt);
-      if (this->GetSize() >= (unsigned int)pMinPts) {
+      if (this->GetSize() >= (unsigned int)pMinPts)
+      {
         return;
       }
       // restart from scratch
       itPt = pPtsToCheck->begin();
     }
-    else {
+    else
+    {
       ++itPt;
     }
   }
@@ -205,9 +218,11 @@ bool ClusterSBPoints::HasIn(const SBPoint* pPtToCheck, G4double pMinDist)
   for (itClusPt = fpRegisteredSBPoints.begin(); itClusPt != fpRegisteredSBPoints.end(); ++itClusPt)
   {
     // if are two different pts
-    if ((*pPtToCheck != *(*itClusPt))) {
+    if ((*pPtToCheck != *(*itClusPt)))
+    {
       // if close enought of an include point of the cluster
-      if (AreOnTheSameCluster(pPtToCheck, *itClusPt, pMinDist)) {
+      if (AreOnTheSameCluster(pPtToCheck, *itClusPt, pMinDist))
+      {
         return true;
       }
     }
@@ -233,7 +248,8 @@ bool ClusterSBPoints::HasInBarycenter(const SBPoint* pPtToCheck, G4double pMinDi
   {
     return true;
   }
-  else {
+  else
+  {
     return false;
   }
 }
@@ -247,7 +263,8 @@ void ClusterSBPoints::MergeWith(ClusterSBPoints* pCluster)
   std::set<SBPoint*> points = pCluster->GetRegistredSBPoints();
   pCluster->Clear();
   std::set<SBPoint*>::iterator itPt;
-  for (itPt = points.begin(); itPt != points.end(); ++itPt) {
+  for (itPt = points.begin(); itPt != points.end(); ++itPt)
+  {
     this->AddSBPoint(*itPt);
   }
 }

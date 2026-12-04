@@ -26,8 +26,8 @@
 /// \file EventAction.hh
 /// \brief Definition of the VtkVis::EventAction class
 
-#ifndef B1EventAction_h
-#define B1EventAction_h 1
+#ifndef B1EVENTACTION_H
+#define B1EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"

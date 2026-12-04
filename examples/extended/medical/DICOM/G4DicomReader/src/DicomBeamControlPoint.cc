@@ -48,7 +48,8 @@ DicomBeamControlPoint::DicomBeamControlPoint(DRTControlPointSequence::Item cpIte
   G4cout << "   "
          << " ControlPointIndex " << fint << G4endl;
   SetIndex(fint);
-  if (cpItem.getNominalBeamEnergy(ffloat) != EC_Normal) {
+  if (cpItem.getNominalBeamEnergy(ffloat) != EC_Normal)
+  {
     if (point0) ffloat = point0->GetNominalBeamEnergy();
   }
   G4cout << "   "
@@ -62,7 +63,8 @@ DicomBeamControlPoint::DicomBeamControlPoint(DRTControlPointSequence::Item cpIte
   G4cout << "  @ NUMBER OF BeamLimitingDevicePositionSequence " << beamLDPS.getNumberOfItems()
          << G4endl;
   beamLDPS.gotoFirstItem();
-  for (size_t i3 = 0; i3 < beamLDPS.getNumberOfItems(); i3++) {
+  for (size_t i3 = 0; i3 < beamLDPS.getNumberOfItems(); i3++)
+  {
     DRTBeamLimitingDevicePositionSequence::Item bldpsItem = beamLDPS.getCurrentItem();
     DicomBeamDevicePos* dbd = new DicomBeamDevicePos(bldpsItem);
     AddDevice(dbd);
@@ -77,63 +79,77 @@ DicomBeamControlPoint::DicomBeamControlPoint(DRTControlPointSequence::Item cpIte
   cpItem.getGantryRotationDirection(fstr);  //**
   G4cout << "   "
          << " GantryRotationDirection " << fstr << G4endl;
-  if (fstr == "CC") {  // counter-clockwise
+  if (fstr == "CC")
+  {  // counter-clockwise
     SetGantryAngle(-ffloat);
   }
-  else if (fstr == "CW" || fstr == "NONE" || fstr == "") {  // clockwise
+  else if (fstr == "CW" || fstr == "NONE" || fstr == "")
+  {  // clockwise
     SetGantryAngle(ffloat);
   }
-  if (cpItem.getBeamLimitingDeviceAngle(ffloat) != EC_Normal) {
+  if (cpItem.getBeamLimitingDeviceAngle(ffloat) != EC_Normal)
+  {
     if (point0) ffloat = point0->GetBeamLimitingDeviceAngle();
   }
   G4cout << "   "
          << " BeamLimitingDeviceAngle " << ffloat << G4endl;
 
-  if (cpItem.getBeamLimitingDeviceRotationDirection(fstr) != EC_Normal) {
+  if (cpItem.getBeamLimitingDeviceRotationDirection(fstr) != EC_Normal)
+  {
     if (point0) fstr = point0->GetBeamLimitingDeviceRotationDirection();
   }
-  if (fstr == "CC") {  // counter-clockwise
+  if (fstr == "CC")
+  {  // counter-clockwise
     SetBeamLimitingDeviceAngle(-ffloat);
   }
-  else if (fstr == "CW" || fstr == "NONE" || fstr == "") {  // clockwise
+  else if (fstr == "CW" || fstr == "NONE" || fstr == "")
+  {  // clockwise
     SetBeamLimitingDeviceAngle(ffloat);
   }
   G4cout << "   "
          << " BeamLimitingDeviceRotationDirection " << fstr << G4endl;
   SetBeamLimitingDeviceRotationDirection(fstr);
 
-  if (cpItem.getPatientSupportAngle(ffloat) != EC_Normal) {
+  if (cpItem.getPatientSupportAngle(ffloat) != EC_Normal)
+  {
     if (point0) fstr = point0->GetPatientSupportAngle();
   }
   G4cout << "   "
          << " PatientSupportAngle " << ffloat << G4endl;
 
-  if (cpItem.getPatientSupportRotationDirection(fstr) != EC_Normal) {
+  if (cpItem.getPatientSupportRotationDirection(fstr) != EC_Normal)
+  {
     if (point0) fstr = point0->GetPatientSupportRotationDirection();
   }
   G4cout << "   "
          << " PatientSupportRotationDirection " << fstr << G4endl;
   SetPatientSupportRotationDirection(fstr);
-  if (fstr == "CC") {  // counter-clockwise
+  if (fstr == "CC")
+  {  // counter-clockwise
     SetPatientSupportAngle(-ffloat);
   }
-  else if (fstr == "CW" || fstr == "NONE" || fstr == "") {  // clockwise
+  else if (fstr == "CW" || fstr == "NONE" || fstr == "")
+  {  // clockwise
     SetPatientSupportAngle(ffloat);
   }
 
-  if (cpItem.getTableTopEccentricAngle(ffloat) != EC_Normal) {
+  if (cpItem.getTableTopEccentricAngle(ffloat) != EC_Normal)
+  {
     if (point0) ffloat = point0->GetTableTopEccentricAngle();
   }
   G4cout << "   "
          << " TableTopEccentricAngle " << ffloat << G4endl;
 
-  if (cpItem.getTableTopEccentricRotationDirection(fstr) != EC_Normal) {
+  if (cpItem.getTableTopEccentricRotationDirection(fstr) != EC_Normal)
+  {
     if (point0) fstr = point0->GetTableTopEccentricRotationDirection();
   }
-  if (fstr == "CC") {  // counter-clockwise
+  if (fstr == "CC")
+  {  // counter-clockwise
     SetTableTopEccentricAngle(-ffloat);
   }
-  else if (fstr == "CW" || fstr == "NONE" || fstr == "") {  // clockwise
+  else if (fstr == "CW" || fstr == "NONE" || fstr == "")
+  {  // clockwise
     SetTableTopEccentricAngle(ffloat);
   }
   G4cout << "   "
@@ -141,17 +157,20 @@ DicomBeamControlPoint::DicomBeamControlPoint(DRTControlPointSequence::Item cpIte
   SetTableTopEccentricRotationDirection(fstr);
 
   G4ThreeVector isoCenter;
-  if (cpItem.getIsocenterPosition(fvfloat) != EC_Normal) {
+  if (cpItem.getIsocenterPosition(fvfloat) != EC_Normal)
+  {
     if (point0) isoCenter = point0->GetIsocenterPosition();
   }
-  else {
+  else
+  {
     isoCenter = G4ThreeVector(fvfloat[0], fvfloat[1], fvfloat[2]);
   }
   G4cout << "   "
          << " IsocenterPosition " << isoCenter << G4endl;
   SetIsocenterPosition(isoCenter);
 
-  if (cpItem.getSourceToSurfaceDistance(ffloat) != EC_Normal) {
+  if (cpItem.getSourceToSurfaceDistance(ffloat) != EC_Normal)
+  {
     if (point0) ffloat = point0->GetSourceToSurfaceDistance();
   }
   G4cout << "   "
@@ -163,80 +182,94 @@ DicomBeamControlPoint::DicomBeamControlPoint(DRTControlPointSequence::Item cpIte
          << " CumulativeMetersetWeight " << ffloat << G4endl;
   SetCumulativeMetersetWeight(ffloat);
 
-  if (cpItem.getGantryPitchAngle(ffloat32) != EC_Normal) {
+  if (cpItem.getGantryPitchAngle(ffloat32) != EC_Normal)
+  {
     if (point0) ffloat32 = point0->GetGantryPitchAngle();
   }
   G4cout << "   "
          << " GantryPitchAngle " << ffloat32 << G4endl;
   SetGantryPitchAngle(ffloat32);
 
-  if (cpItem.getSurfaceEntryPoint(ffloat) != EC_Normal) {
+  if (cpItem.getSurfaceEntryPoint(ffloat) != EC_Normal)
+  {
     if (point0) ffloat = point0->GetSurfaceEntryPoint();
   }
   G4cout << "   "
          << " SurfaceEntryPoint " << ffloat << G4endl;
   SetSurfaceEntryPoint(ffloat);
 
-  if (cpItem.getTableTopEccentricAxisDistance(ffloat) != EC_Normal) {
+  if (cpItem.getTableTopEccentricAxisDistance(ffloat) != EC_Normal)
+  {
     if (point0) ffloat = point0->GetTableTopEccentricAxisDistance();
   }
   G4cout << "   "
          << " TableTopEccentricAxisDistance " << ffloat << G4endl;
   SetTableTopEccentricAxisDistance(ffloat);
 
-  if (cpItem.getTableTopLateralPosition(ffloat) != EC_Normal) {
+  if (cpItem.getTableTopLateralPosition(ffloat) != EC_Normal)
+  {
     if (point0) ffloat = point0->GetTableTopLateralPosition();
   }
   G4cout << "   "
          << " TableTopLateralPosition " << ffloat << G4endl;
   SetTableTopLateralPosition(ffloat);
 
-  if (cpItem.getTableTopLongitudinalPosition(ffloat) != EC_Normal) {
+  if (cpItem.getTableTopLongitudinalPosition(ffloat) != EC_Normal)
+  {
     if (point0) ffloat = point0->GetTableTopLongitudinalPosition();
   }
   G4cout << "   "
          << " TableTopLongitudinalPosition " << ffloat << G4endl;
   SetTableTopLongitudinalPosition(ffloat);
 
-  if (cpItem.getTableTopPitchAngle(ffloat32) != EC_Normal) {
+  if (cpItem.getTableTopPitchAngle(ffloat32) != EC_Normal)
+  {
     if (point0) ffloat32 = point0->GetTableTopPitchAngle();
   }
   G4cout << "   "
          << " TableTopPitchAngle " << ffloat32 << G4endl;
 
-  if (cpItem.getTableTopPitchRotationDirection(fstr) != EC_Normal) {
+  if (cpItem.getTableTopPitchRotationDirection(fstr) != EC_Normal)
+  {
     if (point0) fstr = point0->GetTableTopPitchRotationDirection();
   }
-  if (fstr == "CC") {  // counter-clockwise
+  if (fstr == "CC")
+  {  // counter-clockwise
     SetTableTopPitchAngle(-ffloat32);
   }
-  else if (fstr == "CW" || fstr == "NONE" || fstr == "") {  // clockwise
+  else if (fstr == "CW" || fstr == "NONE" || fstr == "")
+  {  // clockwise
     SetTableTopPitchAngle(ffloat32);
   }
   G4cout << "   "
          << " TableTopPitchRotationDirection " << fstr << G4endl;
   SetTableTopPitchRotationDirection(fstr);
 
-  if (cpItem.getTableTopRollAngle(ffloat32) != EC_Normal) {
+  if (cpItem.getTableTopRollAngle(ffloat32) != EC_Normal)
+  {
     if (point0) ffloat32 = point0->GetTableTopRollAngle();
   }
   G4cout << "   "
          << " TableTopRollAngle " << ffloat32 << G4endl;
 
-  if (cpItem.getTableTopRollRotationDirection(fstr) != EC_Normal) {
+  if (cpItem.getTableTopRollRotationDirection(fstr) != EC_Normal)
+  {
     if (point0) fstr = point0->GetTableTopRollRotationDirection();
   }
-  if (fstr == "CC") {  // counter-clockwise
+  if (fstr == "CC")
+  {  // counter-clockwise
     SetTableTopRollAngle(-ffloat32);
   }
-  else if (fstr == "CW" || fstr == "NONE" || fstr == "") {  // clockwise
+  else if (fstr == "CW" || fstr == "NONE" || fstr == "")
+  {  // clockwise
     SetTableTopRollAngle(ffloat32);
   }
   G4cout << "   "
          << " TableTopRollRotationDirection " << fstr << G4endl;
   SetTableTopRollRotationDirection(fstr);
 
-  if (cpItem.getTableTopVerticalPosition(ffloat) != EC_Normal) {
+  if (cpItem.getTableTopVerticalPosition(ffloat) != EC_Normal)
+  {
     if (point0) ffloat = point0->GetTableTopVerticalPosition();
   }
   G4cout << "   "
@@ -277,7 +310,8 @@ void DicomBeamControlPoint::DumpToFile(std::ofstream& fout)
   fout << ":P TableTopRollAngle " << theTableTopRollAngle << G4endl;
   fout << ":P TableTopVerticalPosition " << theTableTopVerticalPosition << G4endl;
 
-  for (size_t ii = 0; ii < theDevices.size(); ii++) {
+  for (size_t ii = 0; ii < theDevices.size(); ii++)
+  {
     theDevices[ii]->DumpToFile(fout);
   }
 }

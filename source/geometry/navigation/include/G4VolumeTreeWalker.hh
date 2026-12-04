@@ -56,7 +56,6 @@ class G4VPhysicalVolume;
 class G4LogicalVolume;
 
 class G4PVPlacement;
-class G4PVParameterised;
 class G4PVReplica;
 
 /*
@@ -96,7 +95,6 @@ class G4VolumeTreeWalker
     void DescendPhysical(G4VPhysicalVolume* pv, G4int depth);
     void DescendLogical(G4LogicalVolume* lv, G4int depth);
     void DescendPlacement(G4PVPlacement* pv, G4int depth);
-    void DescendAllParameterised(G4PVParameterised* pv, G4int depth);
     void DescendAllReplicas(G4PVReplica* pv, G4int depth);
 
   private:

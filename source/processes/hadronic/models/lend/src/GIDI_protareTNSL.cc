@@ -417,6 +417,18 @@ Styles::TemperatureInfos ProtareTNSL::temperatures( ) const {
 }
 
 /* *********************************************************************************************************//**
+ * This method returns a list of pointers, with each pointer being a **Suite** to a list of **Transportable**
+ * instances.
+ *
+ * @return                  A std::vector of GIDI::Suite const pointers.
+ ***********************************************************************************************************/
+
+std::vector<GIDI::Suite const *> ProtareTNSL::listOfTransportableSuites( ) const {
+
+    return( m_protare->listOfTransportableSuites( ) );
+}
+
+/* *********************************************************************************************************//**
  * Returns the number of reactions from the non TNSL protare.
  *
  * @return              The total number of reactions.

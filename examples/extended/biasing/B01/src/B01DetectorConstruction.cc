@@ -190,7 +190,8 @@ G4VPhysicalVolume* B01DetectorConstruction::Construct()
 
   G4int i;
   G4double startz = -85 * cm;
-  for (i = 1; i <= 18; i++) {
+  for (i = 1; i <= 18; i++)
+  {
     name = GetCellName(i);
     pos_x = 0 * cm;
     pos_y = 0 * cm;
@@ -235,7 +236,8 @@ G4VPhysicalVolume* B01DetectorConstruction::Construct()
 G4VIStore* B01DetectorConstruction::CreateImportanceStore()
 {
   G4cout << " B01DetectorConstruction:: Creating Importance Store " << G4endl;
-  if (!fPhysicalVolumeVector.size()) {
+  if (!fPhysicalVolumeVector.size())
+  {
     G4Exception("B01DetectorConstruction::CreateImportanceStore", "exampleB01_0001",
                 RunMustBeAborted, "no physical volumes created yet!");
   }
@@ -252,7 +254,8 @@ G4VIStore* B01DetectorConstruction::CreateImportanceStore()
   for (std::vector<G4VPhysicalVolume*>::iterator it = fPhysicalVolumeVector.begin();
        it != fPhysicalVolumeVector.end() - 1; it++)
   {
-    if (*it != fWorldVolume) {
+    if (*it != fWorldVolume)
+    {
       imp = std::pow(2., n++);
       G4cout << "Going to assign importance: " << imp << ", to volume: " << (*it)->GetName()
              << G4endl;
@@ -273,7 +276,8 @@ G4VIStore* B01DetectorConstruction::CreateImportanceStore()
 
 G4VWeightWindowStore* B01DetectorConstruction::CreateWeightWindowStore()
 {
-  if (!fPhysicalVolumeVector.size()) {
+  if (!fPhysicalVolumeVector.size())
+  {
     G4Exception("B01DetectorConstruction::CreateWeightWindowStore", "exampleB01_0002",
                 RunMustBeAborted, "no physical volumes created yet!");
   }
@@ -301,7 +305,8 @@ G4VWeightWindowStore* B01DetectorConstruction::CreateWeightWindowStore()
   for (std::vector<G4VPhysicalVolume*>::iterator it = fPhysicalVolumeVector.begin();
        it != fPhysicalVolumeVector.end() - 1; it++)
   {
-    if (*it != fWorldVolume) {
+    if (*it != fWorldVolume)
+    {
       lowerWeight = 1. / std::pow(2., n++);
       G4cout << "Going to assign lower weight: " << lowerWeight
              << ", to volume: " << (*it)->GetName() << G4endl;
@@ -327,7 +332,8 @@ G4String B01DetectorConstruction::GetCellName(G4int i)
 {
   std::ostringstream os;
   os << "cell_";
-  if (i < 10) {
+  if (i < 10)
+  {
     os << "0";
   }
   os << i;

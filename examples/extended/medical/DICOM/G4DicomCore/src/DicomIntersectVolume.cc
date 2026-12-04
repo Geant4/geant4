@@ -77,9 +77,11 @@ void DicomIntersectVolume::SetNewValue(G4UIcommand* command, G4String newValues)
 {
   G4AffineTransform theVolumeTransform;
 
-  if (command == fUserVolumeCmd) {
+  if (command == fUserVolumeCmd)
+  {
     std::vector<G4String> params = GetWordsInString(newValues);
-    if (params.size() < 8) {
+    if (params.size() < 8)
+    {
       G4Exception("DicomIntersectVolume::SetNewValue",
                   " There must be at least 8 parameter: SOLID_TYPE POS_X POS_Y POS_Z "
                   "ANG_X ANG_Y ANG_Z SOLID_PARAM_1 (SOLID_PARAM_2 ...)",
@@ -103,7 +105,8 @@ void DicomIntersectVolume::SetNewValue(G4UIcommand* command, G4String newValues)
     rotmat->rotateY(G4UIcommand::ConvertToDouble(params[5]));
     theVolumeTransform = G4AffineTransform(rotmat, pos).Invert();
   }
-  else if (command == fG4VolumeCmd) {
+  else if (command == fG4VolumeCmd)
+  {
     std::vector<G4String> params = GetWordsInString(newValues);
     if (params.size() != 1)
       G4Exception("DicomIntersectVolume::SetNewValue", "", FatalErrorInArgument,
@@ -142,7 +145,8 @@ void DicomIntersectVolume::SetNewValue(G4UIcommand* command, G4String newValues)
   fout.open(thePhantomFileName);
   std::vector<G4Material*> materials = thePhantomParam->GetMaterials();
   fout << materials.size() << G4endl;
-  for (unsigned int ii = 0; ii < materials.size(); ++ii) {
+  for (unsigned int ii = 0; ii < materials.size(); ++ii)
+  {
     fout << ii << " " << materials[ii]->GetName() << G4endl;
   }
 
@@ -165,30 +169,37 @@ void DicomIntersectVolume::SetNewValue(G4UIcommand* command, G4String newValues)
   fout << -voxelHalfWidthZ * nz + thePhantomTransform.NetTranslation().z() << " "
        << voxelHalfWidthZ * nz + thePhantomTransform.NetTranslation().z() << G4endl;
 
-  for (G4int iz = 0; iz < nz; ++iz) {
-    for (G4int iy = 0; iy < ny; ++iy) {
+  for (G4int iz = 0; iz < nz; ++iz)
+  {
+    for (G4int iy = 0; iy < ny; ++iy)
+    {
       G4bool bPrevVoxelInside = true;
       G4bool b1VoxelFoundInside = false;
       G4int firstVoxel = -1;
       G4int lastVoxel = -1;
-      for (G4int ix = 0; ix < nx; ++ix) {
+      for (G4int ix = 0; ix < nx; ++ix)
+      {
         G4ThreeVector voxelCentre((-nx + ix * 2 + 1) * voxelHalfWidthX,
                                   (-ny + iy * 2 + 1) * voxelHalfWidthY,
                                   (-nz + iz * 2 + 1) * voxelHalfWidthZ);
         theTransform.ApplyPointTransform(voxelCentre);
         G4bool bVoxelIsInside = true;
-        for (G4int ivx = -1; ivx <= 1; ivx += 2) {
-          for (G4int ivy = -1; ivy <= 1; ivy += 2) {
-            for (G4int ivz = -1; ivz <= 1; ivz += 2) {
+        for (G4int ivx = -1; ivx <= 1; ivx += 2)
+        {
+          for (G4int ivy = -1; ivy <= 1; ivy += 2)
+          {
+            for (G4int ivz = -1; ivz <= 1; ivz += 2)
+            {
               G4ThreeVector voxelPoint = voxelCentre + ivx * voxelHalfWidthX * axisX
                                          + ivy * voxelHalfWidthY * axisY
                                          + ivz * voxelHalfWidthZ * axisZ;
-              if (fSolid->Inside(voxelPoint) == kOutside) {
+              if (fSolid->Inside(voxelPoint) == kOutside)
+              {
                 bVoxelIsInside = false;
                 break;
               }
-              else {
-              }
+              else
+              {}
             }
             if (!bVoxelIsInside) break;
           }
@@ -196,20 +207,24 @@ void DicomIntersectVolume::SetNewValue(G4UIcommand* command, G4String newValues)
         }
 
         G4int copyNo = ix + nx * iy + nxy * iz;
-        if (bVoxelIsInside) {
-          if (!bPrevVoxelInside) {
+        if (bVoxelIsInside)
+        {
+          if (!bPrevVoxelInside)
+          {
             G4Exception("DicomIntersectVolume::SetNewValue", "", FatalException,
                         "Volume cannot intersect phantom in discontiguous voxels, "
                         "please use other voxel");
           }
-          if (!b1VoxelFoundInside) {
+          if (!b1VoxelFoundInside)
+          {
             firstVoxel = ix;
             b1VoxelFoundInside = true;
           }
           lastVoxel = ix;
           fVoxelIsInside[copyNo] = true;
         }
-        else {
+        else
+        {
           fVoxelIsInside[copyNo] = false;
         }
       }
@@ -218,12 +233,16 @@ void DicomIntersectVolume::SetNewValue(G4UIcommand* command, G4String newValues)
   }
 
   //-----  Now write the materials
-  for (G4int iz = 0; iz < nz; ++iz) {
-    for (G4int iy = 0; iy < ny; ++iy) {
+  for (G4int iz = 0; iz < nz; ++iz)
+  {
+    for (G4int iy = 0; iy < ny; ++iy)
+    {
       G4bool b1xFound = false;
-      for (G4int ix = 0; ix < nx; ++ix) {
+      for (G4int ix = 0; ix < nx; ++ix)
+      {
         size_t copyNo = ix + ny * iy + nxy * iz;
-        if (fVoxelIsInside[copyNo]) {
+        if (fVoxelIsInside[copyNo])
+        {
           fout << thePhantomParam->GetMaterialIndex(copyNo) << " ";
           b1xFound = true;
         }
@@ -233,12 +252,16 @@ void DicomIntersectVolume::SetNewValue(G4UIcommand* command, G4String newValues)
   }
 
   // Now write densities
-  for (G4int iz = 0; iz < nz; ++iz) {
-    for (G4int iy = 0; iy < ny; ++iy) {
+  for (G4int iz = 0; iz < nz; ++iz)
+  {
+    for (G4int iy = 0; iy < ny; ++iy)
+    {
       G4bool b1xFound = false;
-      for (G4int ix = 0; ix < nx; ++ix) {
+      for (G4int ix = 0; ix < nx; ++ix)
+      {
         size_t copyNo = ix + ny * iy + nxy * iz;
-        if (fVoxelIsInside[copyNo]) {
+        if (fVoxelIsInside[copyNo])
+        {
           fout << thePhantomParam->GetMaterial(copyNo)->GetDensity() / g * cm3 << " ";
           b1xFound = true;
         }
@@ -273,8 +296,10 @@ G4PhantomParameterisation* DicomIntersectVolume::GetPhantomParam(G4bool bMustExi
   G4PhantomParameterisation* paramreg = 0;
 
   G4PhysicalVolumeStore* pvs = G4PhysicalVolumeStore::GetInstance();
-  for (auto cite = pvs->cbegin(); cite != pvs->cend(); ++cite) {
-    if (IsPhantomVolume(*cite)) {
+  for (auto cite = pvs->cbegin(); cite != pvs->cend(); ++cite)
+  {
+    if (IsPhantomVolume(*cite))
+    {
       const G4PVParameterised* pvparam = static_cast<const G4PVParameterised*>(*cite);
       G4VPVParameterisation* param = pvparam->GetParameterisation();
       //    if( static_cast<const G4PhantomParameterisation*>(param) ){
@@ -300,42 +325,52 @@ std::vector<G4VPhysicalVolume*> DicomIntersectVolume::GetPhysicalVolumes(const G
   std::string::size_type ial = name.rfind(":");
   G4String volname = "";
   G4int volcopy = 0;
-  if (ial != std::string::npos) {
+  if (ial != std::string::npos)
+  {
     std::string::size_type ial2 = name.rfind(":", ial - 1);
-    if (ial2 != std::string::npos) {
+    if (ial2 != std::string::npos)
+    {
       G4Exception("DicomIntersectVolume::GetPhysicalVolumes", "", FatalErrorInArgument,
                   G4String("Name corresponds to a touchable " + name).c_str());
     }
-    else {
+    else
+    {
       volname = name.substr(0, ial);
       volcopy = G4UIcommand::ConvertToInt(name.substr(ial + 1, name.length()).c_str());
     }
   }
-  else {
+  else
+  {
     volname = name;
     volcopy = -1;
   }
 
   G4PhysicalVolumeStore* pvs = G4PhysicalVolumeStore::GetInstance();
-  for (auto citepv = pvs->cbegin(); citepv != pvs->cend(); ++citepv) {
-    if (volname == (*citepv)->GetName() && ((*citepv)->GetCopyNo() == volcopy || -1 == volcopy)) {
+  for (auto citepv = pvs->cbegin(); citepv != pvs->cend(); ++citepv)
+  {
+    if (volname == (*citepv)->GetName() && ((*citepv)->GetCopyNo() == volcopy || -1 == volcopy))
+    {
       vvolu.push_back(*citepv);
     }
   }
 
   //----- Check that at least one volume was found
-  if (vvolu.size() == 0) {
-    if (exists) {
+  if (vvolu.size() == 0)
+  {
+    if (exists)
+    {
       G4Exception(" DicomIntersectVolume::GetPhysicalVolumes", "", FatalErrorInArgument,
                   G4String("No physical volume found with name " + name).c_str());
     }
-    else {
+    else
+    {
       G4cerr << "!!WARNING: DicomIntersectVolume::GetPhysicalVolumes: "
              << " no physical volume found with name " << name << G4endl;
     }
   }
 
-  if (nVols != -1 && G4int(vvolu.size()) != nVols) {
+  if (nVols != -1 && G4int(vvolu.size()) != nVols)
+  {
     G4Exception("DicomIntersectVolume::GetLogicalVolumes:",
                 "Wrong number of physical volumes found", FatalErrorInArgument,
                 ("Number of physical volumes " + G4UIcommand::ConvertToString(G4int(vvolu.size()))
@@ -355,10 +390,12 @@ G4bool DicomIntersectVolume::IsPhantomVolume(G4VPhysicalVolume* pv)
   G4bool consuming;
   pv->GetReplicationData(axis, nReplicas, width, offset, consuming);
   EVolume type = (consuming) ? kReplica : kParameterised;
-  if (type == kParameterised && pv->GetRegularStructureId() == 1) {
+  if (type == kParameterised && pv->GetRegularStructureId() == 1)
+  {
     return TRUE;
   }
-  else {
+  else
+  {
     return FALSE;
   }
 }
@@ -370,31 +407,38 @@ std::vector<G4LogicalVolume*> DicomIntersectVolume::GetLogicalVolumes(const G4St
   //  G4cout << "GetLogicalVolumes " << name << " " << exists << G4endl;
   std::vector<G4LogicalVolume*> vvolu;
   G4int ial = G4int(name.rfind(":"));
-  if (ial != -1) {
+  if (ial != -1)
+  {
     G4Exception("DicomIntersectVolume::GetLogicalVolumes", "", FatalErrorInArgument,
                 G4String("Name corresponds to a touchable or physcal volume" + name).c_str());
   }
 
   G4LogicalVolumeStore* lvs = G4LogicalVolumeStore::GetInstance();
-  for (auto citelv = lvs->cbegin(); citelv != lvs->cend(); ++citelv) {
-    if (name == (*citelv)->GetName()) {
+  for (auto citelv = lvs->cbegin(); citelv != lvs->cend(); ++citelv)
+  {
+    if (name == (*citelv)->GetName())
+    {
       vvolu.push_back(*citelv);
     }
   }
 
   //----- Check that at least one volume was found
-  if (vvolu.size() == 0) {
-    if (exists) {
+  if (vvolu.size() == 0)
+  {
+    if (exists)
+    {
       G4Exception("DicomIntersectVolume::GetLogicalVolumes:", "", FatalErrorInArgument,
                   ("no logical volume found with name " + name).c_str());
     }
-    else {
+    else
+    {
       G4Exception("DicomIntersectVolume::GetLogicalVolumes:", "", JustWarning,
                   ("no  logical volume found with name " + name).c_str());
     }
   }
 
-  if (nVols != -1 && G4int(vvolu.size()) != nVols) {
+  if (nVols != -1 && G4int(vvolu.size()) != nVols)
+  {
     G4Exception("DicomIntersectVolume::GetLogicalVolumes:", "Wrong number of logical volumes found",
                 FatalErrorInArgument,
                 ("Number of logical volumes " + G4UIcommand::ConvertToString(G4int(vvolu.size()))
@@ -419,31 +463,39 @@ std::vector<G4String> DicomIntersectVolume::GetWordsInString(const G4String& ste
   G4int nQuotes = 0;
   G4bool lastIsBlank = false;
   G4bool lastIsQuote = false;
-  for (ii = 0; ii < siz; ++ii) {
-    if (cstr[ii] == '\"') {
-      if (lastIsQuote) {
+  for (ii = 0; ii < siz; ++ii)
+  {
+    if (cstr[ii] == '\"')
+    {
+      if (lastIsQuote)
+      {
         G4Exception("GmGenUtils:GetWordsFromString", "", FatalException,
                     ("There cannot be two quotes together " + stemp).c_str());
       }
-      if (nQuotes % 2 == 1) {
+      if (nQuotes % 2 == 1)
+      {
         // close word
         wordlist.push_back(stemp.substr(istart, ii - istart));
         //        G4cout << "GetWordsInString new word0 "
         //<< wordlist[wordlist.size()-1] << " istart " << istart
         //<< " ii " << ii << G4endl;
       }
-      else {
+      else
+      {
         istart = ii + 1;
       }
       ++nQuotes;
       lastIsQuote = true;
       lastIsBlank = false;
     }
-    else if (cstr[ii] == ' ') {
+    else if (cstr[ii] == ' ')
+    {
       //            G4cout << "GetWordsInString blank nQuotes "
       //<< nQuotes << " lastIsBlank " << lastIsBlank << G4endl;
-      if (nQuotes % 2 == 0) {
-        if (!lastIsBlank && !lastIsQuote) {
+      if (nQuotes % 2 == 0)
+      {
+        if (!lastIsBlank && !lastIsQuote)
+        {
           wordlist.push_back(stemp.substr(istart, ii - istart));
           //          G4cout << "GetWordsInString new word1 "
           //<< wordlist[wordlist.size()-1] << " lastIsBlank "
@@ -455,8 +507,10 @@ std::vector<G4String> DicomIntersectVolume::GetWordsInString(const G4String& ste
         lastIsBlank = true;
       }
     }
-    else {
-      if (ii == siz - 1) {
+    else
+    {
+      if (ii == siz - 1)
+      {
         wordlist.push_back(stemp.substr(istart, ii - istart + 1));
         //                G4cout << "GetWordsInString new word2 "
         //<< wordlist[wordlist.size()-1] << " istart " << istart << G4endl;
@@ -465,7 +519,8 @@ std::vector<G4String> DicomIntersectVolume::GetWordsInString(const G4String& ste
       lastIsBlank = false;
     }
   }
-  if (nQuotes % 2 == 1) {
+  if (nQuotes % 2 == 1)
+  {
     G4Exception("GmGenUtils:GetWordsFromString", "", FatalException,
                 ("unbalanced quotes in line " + stemp).c_str());
   }

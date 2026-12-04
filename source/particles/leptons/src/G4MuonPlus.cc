@@ -66,9 +66,9 @@ G4MuonPlus* G4MuonPlus::Definition()
 
     // clang-format off
   anInstance = new G4ParticleDefinition(
-                 name, 0.1056583715*GeV, 2.99598e-16*MeV,  +1.*eplus, 
-		    1,               0,                0,          
-		    0,               0,                0,             
+                 name, 0.1056583715*GeV, 2.99598e-16*MeV,  +1.*eplus,
+		    1,               0,                0,
+		    0,               0,                0,
 	     "lepton",              -1,                0,        -13,
 		false,      2196.98*ns,             nullptr,
              false,           "mu"

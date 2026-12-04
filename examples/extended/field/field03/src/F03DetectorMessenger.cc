@@ -30,9 +30,9 @@
 
 #include "F03DetectorConstruction.hh"
 
+#include "G4UIcmdWith3VectorAndUnit.hh"
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
-#include "G4UIcmdWith3VectorAndUnit.hh"
 #include "G4UIcmdWithoutParameter.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -99,15 +99,15 @@ F03DetectorMessenger::F03DetectorMessenger(F03DetectorConstruction* det) : fDete
   fFieldDir = new G4UIdirectory("/field03/");
   fFieldDir->SetGuidance("F03 field control.");
 
-  fMagFieldCmd = new G4UIcmdWith3VectorAndUnit("/field03/setField",this);
+  fMagFieldCmd = new G4UIcmdWith3VectorAndUnit("/field03/setField", this);
   fMagFieldCmd->SetGuidance("Define magnetic field.");
-  fMagFieldCmd->SetParameterName("Bx", "By", "Bz" ,false,false);
+  fMagFieldCmd->SetParameterName("Bx", "By", "Bz", false, false);
   fMagFieldCmd->SetDefaultUnit("tesla");
   fMagFieldCmd->AvailableForStates(G4State_Idle);
 
-  fLocalMagFieldCmd = new G4UIcmdWith3VectorAndUnit("/field03/setLocalField",this);
+  fLocalMagFieldCmd = new G4UIcmdWith3VectorAndUnit("/field03/setLocalField", this);
   fLocalMagFieldCmd->SetGuidance("Define magnetic field.");
-  fLocalMagFieldCmd->SetParameterName("Bx", "By", "Bz" ,false,false);
+  fLocalMagFieldCmd->SetParameterName("Bx", "By", "Bz", false, false);
   fLocalMagFieldCmd->SetDefaultUnit("tesla");
   fLocalMagFieldCmd->AvailableForStates(G4State_Idle);
 }
@@ -124,8 +124,8 @@ F03DetectorMessenger::~F03DetectorMessenger()
   delete fWorldZCmd;
   delete fWorldRCmd;
   delete fDetDir;
-  delete fLocalMagFieldCmd;  
-  delete fMagFieldCmd;  
+  delete fLocalMagFieldCmd;
+  delete fMagFieldCmd;
   delete fFieldDir;
 }
 
@@ -133,39 +133,48 @@ F03DetectorMessenger::~F03DetectorMessenger()
 
 void F03DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fAbsMaterCmd) {
+  if (command == fAbsMaterCmd)
+  {
     fDetector->SetAbsorberMaterial(newValue);
   }
 
-  if (command == fWorldMaterCmd) {
+  if (command == fWorldMaterCmd)
+  {
     fDetector->SetWorldMaterial(newValue);
   }
 
-  if (command == fAbsThickCmd) {
+  if (command == fAbsThickCmd)
+  {
     fDetector->SetAbsorberThickness(fAbsThickCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAbsRadCmd) {
+  if (command == fAbsRadCmd)
+  {
     fDetector->SetAbsorberRadius(fAbsRadCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAbsZposCmd) {
+  if (command == fAbsZposCmd)
+  {
     fDetector->SetAbsorberZpos(fAbsZposCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fWorldZCmd) {
+  if (command == fWorldZCmd)
+  {
     fDetector->SetWorldSizeZ(fWorldZCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fWorldRCmd) {
+  if (command == fWorldRCmd)
+  {
     fDetector->SetWorldSizeR(fWorldRCmd->GetNewDoubleValue(newValue));
   }
 
-  if( command == fMagFieldCmd ) {
+  if (command == fMagFieldCmd)
+  {
     fDetector->SetFieldValue(fMagFieldCmd->GetNew3VectorValue(newValue));
   }
 
-  if( command == fLocalMagFieldCmd ) {
+  if (command == fLocalMagFieldCmd)
+  {
     fDetector->SetLocalFieldValue(fLocalMagFieldCmd->GetNew3VectorValue(newValue));
   }
 }

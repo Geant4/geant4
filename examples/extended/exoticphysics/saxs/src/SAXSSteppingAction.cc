@@ -90,7 +90,8 @@ void SAXSSteppingAction::UserSteppingAction(const G4Step* step)
 
   // update the primary particle (event) weight
   G4double PrimaryWeight = 1.;
-  if (partName == "gamma" && ID == 1) {
+  if (partName == "gamma" && ID == 1)
+  {
     PrimaryWeight = track->GetWeight();
     fEventAction->UpdateEventWeight(PrimaryWeight);
   }
@@ -100,40 +101,48 @@ void SAXSSteppingAction::UserSteppingAction(const G4Step* step)
 
   // if it is a new event, reset variable values to 0
   G4int eventNumber = G4RunManager::GetRunManager()->GetCurrentEvent()->GetEventID();
-  if (eventNumber != fEventNumber) {
+  if (eventNumber != fEventNumber)
+  {
     fEventNumber = eventNumber;
     fNSe = 0;
   }
 
   // identify the process that occurred
   G4String Process;
-  if (postStepPoint->GetProcessDefinedStep() != NULL) {
+  if (postStepPoint->GetProcessDefinedStep() != NULL)
+  {
     Process = postStepPoint->GetProcessDefinedStep()->GetProcessName();
   }
-  else {
+  else
+  {
     Process = "UserLimit";
   }
   // G4cout << "Process: " << Process << G4endl;
   G4int ProcIndex = -1;
-  if (Process == "Transportation" || Process == "CoupledTransportation" || Process == "UserLimit") {
+  if (Process == "Transportation" || Process == "CoupledTransportation" || Process == "UserLimit")
+  {
     ProcIndex = 0;
   }
-  if (Process == "Rayl" || Process == "biasWrapper(Rayl)") {
+  if (Process == "Rayl" || Process == "biasWrapper(Rayl)")
+  {
     ProcIndex = 1;
     fNSe++;
     fEventAction->AddNRi();
   }
-  if (Process == "compt" || Process == "biasWrapper(compt)") {
+  if (Process == "compt" || Process == "biasWrapper(compt)")
+  {
     ProcIndex = 2;
     fNSe++;
     fEventAction->AddNCi();
   }
   if (Process == "phot" || Process == "biasWrapper(phot)") ProcIndex = 3;
   if (Process == "conv" || Process == "biasWrapper(conv)") ProcIndex = 4;
-  if (Process == "photonNuclear" || Process == "biasWrapper(photonNuclear)") {
+  if (Process == "photonNuclear" || Process == "biasWrapper(photonNuclear)")
+  {
     ProcIndex = 5;
   }
-  if (Process == "PowderDiffraction" || Process == "biasWrapper(PowderDiffraction)") {
+  if (Process == "PowderDiffraction" || Process == "biasWrapper(PowderDiffraction)")
+  {
     ProcIndex = 6;
     fNSe++;
     fEventAction->AddNDi();
@@ -147,7 +156,8 @@ void SAXSSteppingAction::UserSteppingAction(const G4Step* step)
 
   // fill the Scattering ntuple
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (theta > 1e-6) {  // record only if the angle is not 0
+  if (theta > 1e-6)
+  {  // record only if the angle is not 0
     analysisManager->FillNtupleIColumn(1, 0, ProcIndex);
     analysisManager->FillNtupleDColumn(1, 1, preStepPoint->GetKineticEnergy() / CLHEP::keV);
     analysisManager->FillNtupleDColumn(1, 2, theta / CLHEP::deg);

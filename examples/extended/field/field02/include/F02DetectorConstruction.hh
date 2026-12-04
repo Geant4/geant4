@@ -26,14 +26,14 @@
 /// \file F02DetectorConstruction.hh
 /// \brief Definition of the F02DetectorConstruction class
 
-#ifndef F02DetectorConstruction_h
-#define F02DetectorConstruction_h 1
-
-#include "G4VUserDetectorConstruction.hh"
-#include "G4Cache.hh"
-#include "G4ThreeVector.hh"
+#ifndef F02DETECTORCONSTRUCTION_H
+#define F02DETECTORCONSTRUCTION_H
 
 #include "CLHEP/Units/SystemOfUnits.h"
+
+#include "G4Cache.hh"
+#include "G4ThreeVector.hh"
+#include "G4VUserDetectorConstruction.hh"
 
 class G4Box;
 class G4Tubs;
@@ -116,7 +116,7 @@ class F02DetectorConstruction : public G4VUserDetectorConstruction
     G4double fWorldSizeR = 20. * CLHEP::cm;
     G4double fWorldSizeZ = 80. * CLHEP::cm;
 
-    G4ThreeVector fFieldVector = {0., 100000.0*CLHEP::kilovolt/CLHEP::cm, 0.};
+    G4ThreeVector fFieldVector = {0., 100000.0 * CLHEP::kilovolt / CLHEP::cm, 0.};
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

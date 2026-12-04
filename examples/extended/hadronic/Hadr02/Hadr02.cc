@@ -77,27 +77,34 @@ int main(int argc, char** argv)
   G4String physName = "QBBC";
 
   // Physics List name defined via 2nd argument
-  if (argc == 3) {
+  if (argc == 3)
+  {
     physName = argv[2];
   }
-  else {
+  else
+  {
     char* path = std::getenv("PHYSLIST");
-    if (path) {
+    if (path)
+    {
       physName = G4String(path);
     }
   }
-  if (physName == "UrQMD") {
+  if (physName == "UrQMD")
+  {
     phys = new UrQMD;
   }
-  else if (physName == "CRMC_FTFP_BERT") {
+  else if (physName == "CRMC_FTFP_BERT")
+  {
     phys = new CRMC_FTFP_BERT;
   }
-  else {
+  else
+  {
     phys = factory.GetReferencePhysList(physName);
   }
 
   // Physics List is defined via environment variable PHYSLIST
-  if (!phys) {
+  if (!phys)
+  {
     G4cout << "Hadr02 FATAL ERROR: Physics List is not defined" << G4endl;
     return 1;
   }
@@ -118,12 +125,14 @@ int main(int argc, char** argv)
   // get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (ui) {
+  if (ui)
+  {
     // interactive mode
     ui->SessionStart();
     delete ui;
   }
-  else {
+  else
+  {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];

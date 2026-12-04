@@ -26,8 +26,8 @@
 /// \file RE04ParallelWorldConstruction.hh
 /// \brief Definition of the RE04ParallelWorldConstruction class
 
-#ifndef RE04ParallelWorldConstruction_h
-#define RE04ParallelWorldConstruction_h 1
+#ifndef RE04PARALLELWORLDCONSTRUCTION_H
+#define RE04PARALLELWORLDCONSTRUCTION_H
 
 #include "G4VUserParallelWorld.hh"
 #include "globals.hh"

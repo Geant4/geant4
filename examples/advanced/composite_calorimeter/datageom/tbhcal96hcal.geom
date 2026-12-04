@@ -42,7 +42,7 @@
 	4	1	  -1.0	4	1	  93.0
 	4	1	 186.0	4	1	 283.0
 	2	1	 358.0	2	1	 438.0
-#. Absorber 
+#. Absorber
 #. Material	Number	dY/2	Half thicknesses
    "Copper"	5	330.0	10.0	15.0	20.0	30.0	40.0
 #. Scintillator

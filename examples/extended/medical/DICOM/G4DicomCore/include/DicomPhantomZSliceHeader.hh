@@ -26,8 +26,8 @@
 /// \file DicomPhantomZSliceHeader.hh
 /// \brief Definition of the DicomPhantomZSliceHeader class
 
-#ifndef DicomPhantomZSliceHeader_h
-#define DicomPhantomZSliceHeader_h 1
+#ifndef DICOMPHANTOMZSLICEHEADER_H
+#define DICOMPHANTOMZSLICEHEADER_H
 
 #include "globals.hh"
 
@@ -129,7 +129,8 @@ class DicomPhantomZSliceHeader
     void AddValue(const std::vector<G4double>& val) { fValues.push_back(val); }
     void AddValue(const std::vector<std::vector<G4double>>& val)
     {
-      for (unsigned int i = 0; i < val.size(); ++i) {
+      for (unsigned int i = 0; i < val.size(); ++i)
+      {
         fValues.push_back(val.at(i));
       }
     }
@@ -142,7 +143,8 @@ class DicomPhantomZSliceHeader
     void AddMateID(const std::vector<G4int>& val) { fMateIDs.push_back(val); }
     void AddMateID(const std::vector<std::vector<G4int>>& val)
     {
-      for (unsigned int i = 0; i < val.size(); ++i) {
+      for (unsigned int i = 0; i < val.size(); ++i)
+      {
         fMateIDs.push_back(val.at(i));
       }
     }
@@ -155,7 +157,8 @@ class DicomPhantomZSliceHeader
 
     void DumpExcessMemory()
     {
-      if (fFilename.length() != 0) {
+      if (fFilename.length() != 0)
+      {
         fValues.clear();
         fMateIDs.clear();
       }
@@ -220,7 +223,8 @@ template<typename T>
 inline bool DicomPhantomZSliceHeader::CheckConsistency(const T& val1, const T& val2,
                                                        G4String category)
 {
-  if (val1 != val2) {
+  if (val1 != val2)
+  {
     G4Exception("DicomPhantomSliceZHeader::CheckConsistency",
                 "Consistency Mismatch : Keeping previous value if nonzero", JustWarning,
                 category.c_str());
@@ -233,17 +237,22 @@ template<typename T>
 inline void DicomPhantomZSliceHeader::Print(std::ostream& out, const std::vector<T>& val,
                                             const G4String& delim, G4int breakLine)
 {
-  for (unsigned int i = 0; i < val.size(); ++i) {
+  for (unsigned int i = 0; i < val.size(); ++i)
+  {
     out << val.at(i);
-    if (breakLine < 0) {
-      if (i + 1 < val.size()) {
+    if (breakLine < 0)
+    {
+      if (i + 1 < val.size())
+      {
         out << delim;
       }
-      else {
+      else
+      {
         out << G4endl;
       }
     }
-    else {
+    else
+    {
       ((i != 0 && i % breakLine == 0) ? (out << G4endl) : (out << delim));
     }
   }

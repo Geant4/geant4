@@ -26,8 +26,8 @@
 /// \file DicomBeamWedge.hh
 /// \brief Definition of the DicomBeamWedge class
 
-#ifndef DicomBeamWedge__HH
-#define DicomBeamWedge__HH
+#ifndef DICOMBEAMWEDGE__HH
+#define DICOMBEAMWEDGE__HH
 
 #include "dcmtk/dcmrt/seq/drtws.h"
 

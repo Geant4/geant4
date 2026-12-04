@@ -27,31 +27,31 @@
 // File: CCalHall.hh
 // Description: Equipped to construct the geometry of the 96 Test Beam
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalHall_h
-#define CCalHall_h 1
+#ifndef CCALHALL_H
+#define CCALHALL_H
 
 #include "CCalDetector.hh"
 
-class CCalHall: public CCalDetector
+class CCalHall : public CCalDetector
 {
-public:
-  //Constructor and Destructor
-  CCalHall(const G4String &name);
-  virtual ~CCalHall();
+  public:
+    // Constructor and Destructor
+    CCalHall(const G4String& name);
+    virtual ~CCalHall();
 
-  //Get Methods
-  G4String getMaterial()                    const {return genMaterial;}
-  G4double   getDy_2Hall()                  const {return dy_2Hall;}
-  G4double   getDx_2Hall()                  const {return dx_2Hall;}
+    // Get Methods
+    G4String getMaterial() const { return genMaterial; }
+    G4double getDy_2Hall() const { return dy_2Hall; }
+    G4double getDx_2Hall() const { return dx_2Hall; }
 
-protected:
-  virtual G4int readFile() override;
-  virtual void constructDaughters() override;
+  protected:
+    virtual G4int readFile() override;
+    virtual void constructDaughters() override;
 
-private:
-  G4String genMaterial;            //General material
-  G4double   dy_2Hall;               //Half width     of the Experimental Hall
-  G4double   dx_2Hall;               //Half thickness of the Experimental Hall
+  private:
+    G4String genMaterial;  // General material
+    G4double dy_2Hall;  // Half width     of the Experimental Hall
+    G4double dx_2Hall;  // Half thickness of the Experimental Hall
 };
 
 #endif

@@ -27,51 +27,56 @@
 // File: CCalG4Ecal.hh
 // Description: Equipped to describe crystal matrix for different testbeam run
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalG4Ecal_h
-#define CCalG4Ecal_h 1
+#ifndef CCALG4ECAL_H
+#define CCALG4ECAL_H
 
 #include "CCalEcal.hh"
 #include "CCalG4Able.hh"
+
 #include <vector>
 
 typedef G4LogicalVolume* ptrG4Log;
 
-class CCalG4Ecal: public CCalEcal, public CCalG4Able {
-public:
-  //Backward or Forward type
-  enum CMType {module1, module2};
+class CCalG4Ecal : public CCalEcal, public CCalG4Able
+{
+  public:
+    // Backward or Forward type
+    enum CMType
+    {
+      module1,
+      module2
+    };
 
-  //Constructor and Destructor
-  CCalG4Ecal(const G4String &name);
-  virtual ~CCalG4Ecal();
+    // Constructor and Destructor
+    CCalG4Ecal(const G4String& name);
+    virtual ~CCalG4Ecal();
 
-  void setType(CMType ty) {type = ty;}
-  
-  //Prefix to all names in the Detector
-  static G4String idName;  
+    void setType(CMType ty) { type = ty; }
 
-protected:
-  //This methods actually constructs the volume.
-  virtual G4VPhysicalVolume* constructIn(G4VPhysicalVolume*) override;
+    // Prefix to all names in the Detector
+    static G4String idName;
 
-  //Constructs the sensitive detectors and associates them to the corresponding
-  //logical volumes
-  virtual void constructSensitive() override;
+  protected:
+    // This methods actually constructs the volume.
+    virtual G4VPhysicalVolume* constructIn(G4VPhysicalVolume*) override;
 
-private:
-  //Methods to construct the different parts of the detector
-  G4LogicalVolume* constructGlobal();
+    // Constructs the sensitive detectors and associates them to the corresponding
+    // logical volumes
+    virtual void constructSensitive() override;
 
-private:
-  //Private data members
-  CMType type;
+  private:
+    // Methods to construct the different parts of the detector
+    G4LogicalVolume* constructGlobal();
 
-  //Static logical volumes shared by forward and backward detectors.
-  static G4LogicalVolume* crystalmatrixLog;
+  private:
+    // Private data members
+    CMType type;
 
-  // Logical volumes for sensitive detectors
-  std::vector<ptrG4Log> sensitiveLogs;
+    // Static logical volumes shared by forward and backward detectors.
+    static G4LogicalVolume* crystalmatrixLog;
 
+    // Logical volumes for sensitive detectors
+    std::vector<ptrG4Log> sensitiveLogs;
 };
 
 #endif

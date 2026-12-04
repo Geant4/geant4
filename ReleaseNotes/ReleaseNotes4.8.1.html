@@ -147,10 +147,10 @@ that any will lead to incorrect run-time behaviour.
 The following message can be written to error output while tracking.
 We believe it does not give rise to incorrect behaviour.
 <PRE>
-    G4PropagateInField: Warning: Particle is looping 
-    -  tracking in field will be stopped. 
+    G4PropagateInField: Warning: Particle is looping
+    -  tracking in field will be stopped.
        It has performed 1000 steps in Field while a maximum of 1000
-       are allowed. 
+       are allowed.
 </PRE>
 
 
@@ -170,7 +170,7 @@ is required.
 <P> </P>
 <B>Standard Electromagnetic physics</B>
 <P> </P>
-Some improvements are introduced to multiple scattering. 
+Some improvements are introduced to multiple scattering.
 As a consequence of these changes in the model, the following applies in
 this release:
 <UL>
@@ -184,7 +184,7 @@ It has been reintroduced the option to utilise smaller cuts in vicinity of
 the geometrical boundary. The <I>subcutoff</I> option has been verified for
 a number of simplified sampling calorimeter setups.
 The simulation of ionization for ions was also improved. The data from NIST
-databases for protons and helium ion and ICRU73 data for the carbon ion are 
+databases for protons and helium ion and ICRU73 data for the carbon ion are
 included for the first time. An interface to add user data on stopping
 power for particular ion in particular media is provided.<BR>
 A new version of the Synchrotron radiation is released.<BR>
@@ -205,7 +205,7 @@ Physics lists are updated in order to utilize recent developments
 in hadronic and electromagnetic physics. In particular, the more advanced
 model sampling of capture of negatively charged hadrons at rest is used.
 The new elastic process combining available models of elastic scattering
-is introduced with significant improvement of elastic scattering on 
+is introduced with significant improvement of elastic scattering on
 hydrogen; the Binary and Bertini cascade developments are also utilized.
 
 <P> </P>
@@ -288,7 +288,7 @@ please refer to the related History files provided in most packages):
         <LI>Added set function for data member <TT>factail</TT>; <TT>z</TT>
             sampling by default.</LI>
         </UL></LI>
-    <LI><TT>G4MscModel</TT> renamed <TT>G4UrbanMscModel</TT>: 
+    <LI><TT>G4MscModel</TT> renamed <TT>G4UrbanMscModel</TT>:
         <UL>
         <LI>Changed the value of the parameter <TT>theta0</TT>,
             improved scattering in thin layers.</LI>
@@ -330,7 +330,7 @@ please refer to the related History files provided in most packages):
     <LI><TT>G4BraggModel</TT> and <TT>G4BraggIonModel</TT>: added usage of the
         new classes <TT>G4ASTARStopping</TT> and <TT>G4PSTARStopping</TT> with
         NIST data on stopping powers.</LI>
-    <LI><TT>G4PAIModel</TT> and <TT>G4PAIPhotonModel</TT>: 
+    <LI><TT>G4PAIModel</TT> and <TT>G4PAIPhotonModel</TT>:
         <UL>
         <LI>Fixed cases of NaN value for delta direction when zero cut.</LI>
         <LI>Fixed problem for low energy hadrons.</LI>
@@ -407,7 +407,7 @@ please refer to the related History files provided in most packages):
         <UL>
         <LI>Subcutoff calculation significantly updated, results of tests
             show that this regime can be used for sampling calorimeters.</LI>
-        <LI>Added option to sample range straggling at the last step 
+        <LI>Added option to sample range straggling at the last step
             of a particle.</LI>
         <LI>Reset <TT>currentCouple</TT> when StepFunction is changed (fixed
             initialization problem for case of many runs in a macro).</LI>
@@ -450,7 +450,7 @@ please refer to the related History files provided in most packages):
         <LI>Added methods <TT>SetMscStepLimitation()</TT>,
             <TT>FacRange()</TT>, and <TT>MscFlag()</TT>.</LI>
         <LI>Substituted <TT>PreciseRange</TT> with <TT>CSDARange</TT>.</LI>
-        <LI>Fixed logic to ensure rebuilding of PhysicsTable in the regime 
+        <LI>Fixed logic to ensure rebuilding of PhysicsTable in the regime
             of activate/deactivate processes.</LI>
         <LI>Set flag <TT>isIonisation</TT> for a process holding table with
             sum of <TT>dEdx</TT> and added flag of LPM effect.</LI>
@@ -464,7 +464,7 @@ please refer to the related History files provided in most packages):
         <LI>Substituted <TT>PreciseRange</TT> with <TT>CSDARange</TT>.</LI>
         <LI>Introduced an option to peak up user data for stopping power
             for particular ion and media.</LI>
-        <LI>Added finite size correction - important for high energy 
+        <LI>Added finite size correction - important for high energy
             hadrons and ions.</LI>
         <LI>Cleanup of the code.</LI>
         </UL></LI>
@@ -738,7 +738,7 @@ please refer to the related History files provided in most packages):
         hyperon interactions are now automatically included.</LI>
     <LI><TT>G4ElasticCascadeInterface</TT> now derives from
         <TT>G4VIntraNuclearTransportModel</TT> instead of
-        <TT>G4HadronElastic</TT>. Code now checks for the case when no elastic 
+        <TT>G4HadronElastic</TT>. Code now checks for the case when no elastic
         scattering occurs. If so, original bullet and target are returned.</LI>
     </UL>
 <LI><B>models/chiral_invariant_phase_space</B>:
@@ -810,7 +810,7 @@ please refer to the related History files provided in most packages):
 <LI><B>models/neutron_hp</B>:
     <UL>
     <LI>Installed option to turn off neutron suspension in HPElastic models:
-        added method <TT>DoNotSuspend()</TT> to <TT>G4NeutronHPElastic</TT> and 
+        added method <TT>DoNotSuspend()</TT> to <TT>G4NeutronHPElastic</TT> and
         <TT>G4NeutronHPorLElastic</TT>. </LI>
     </UL></LI>
 <LI><B>models/radioactive_decay</B>:
@@ -834,9 +834,9 @@ please refer to the related History files provided in most packages):
           number conservation:
          <UL>
          <LI>Added new method <TT>GetFinalStateNucleons()</TT> which returns
-             the number of protons and neutrons generated by the initial 
+             the number of protons and neutrons generated by the initial
              projectile-nucleon collision.</LI>
-         <LI>Replaced spall argument in <TT>AddBlackTrackParticles()</TT> with 
+         <LI>Replaced spall argument in <TT>AddBlackTrackParticles()</TT> with
              <TT>PinNucleus</TT> and <TT>NinNucleus</TT>.</LI>
          </UL></LI>
       <LI>Improved energy balance:
@@ -844,7 +844,7 @@ please refer to the related History files provided in most packages):
          <LI>In method <TT>GenerateXandPt()</TT>, try removing
              pions and kaons before removing nucleons.</LI>
          <LI>In method <TT>SuppressChargedPions()</TT>: check available CM
-             energy before changing pion to nucleon, also extended test for 
+             energy before changing pion to nucleon, also extended test for
              anti-particles to include strange particles.</LI>
          <LI>In methods <TT>GenerateXandPt()</TT> and <TT>TwoCluster()</TT>,
              call <TT>GenerateNBodyEvent()</TT> a second time if energy sum
@@ -1055,8 +1055,8 @@ please refer to the related History files provided in most packages):
 <A NAME="lst-notes">
 <H3><I>Physics lists</I></H3></A>
 <UL>
-<LI>Archived 'electromagnetic' subdirectory. Physics lists for EM use 
-    cases are provided together within the geant4 examples. In particular 
+<LI>Archived 'electromagnetic' subdirectory. Physics lists for EM use
+    cases are provided together within the geant4 examples. In particular
     extended electromagnetic examples demonstrates how to use standard EM
     physics, how to use available options and provide extensions.</LI>
 <LI>Providing <TT>G4QStoppingPhysics</TT> based on the CHIPS model for
@@ -1069,7 +1069,7 @@ please refer to the related History files provided in most packages):
 <LI>Added experimental QGSP_EMX physics list providing an alternative
     standard EM physics, requiring less CPU in comparison with QGSP.</LI>
 <LI>Added mu-nuclear option to <TT>G4EmExtraBuilder</TT>.</LI>
-<LI>Added experimental QBBC Physics List: version of physics free of 
+<LI>Added experimental QBBC Physics List: version of physics free of
     LHEP models but using Binary, BinaryIon, Bertini, CHIPS, QGSC, FTFC.</LI>
 <LI>Fixed problem in destructors of <TT>G4DecayPhysics</TT> and
     <TT>G4ElectroNuclearBuilder</TT> and <TT>G4MiscLHEPBuilder</TT>.</LI>

@@ -460,8 +460,8 @@ void G4EmDNAChemistry_option3::ConstructReactionTable(G4DNAMolecularReactionTabl
   //------------------------------------------------------------------
   // O3- -> O- + O2
   reactionData = new G4DNAMolecularReactionData(2.66e3 / s, O3m, None);
-  reactionData->AddProduct(H3Op);
-  reactionData->AddProduct(O2m);
+  reactionData->AddProduct(Om);
+  reactionData->AddProduct(O2);
   theReactionTable->SetReaction(reactionData);
 
   // Scavenging reactions

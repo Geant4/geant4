@@ -29,8 +29,8 @@
 /// This class defines an accummulable of a vector<T> type
 /// that merges the vectors filled on workers in a single vector.
 
-#ifndef VectorAccumulable_h
-#define VectorAccumulable_h 1
+#ifndef VECTORACCUMULABLE_H
+#define VECTORACCUMULABLE_H
 
 #include "G4VAccumulable.hh"
 #include "globals.hh"
@@ -71,7 +71,8 @@ inline const std::vector<T>& VectorAccumulable<T>::GetVector() const
 template<typename T>
 inline void VectorAccumulable<T>::Merge(const G4VAccumulable& other)
 {
-  for (const auto& value : static_cast<const VectorAccumulable<T>&>(other).fTVector) {
+  for (const auto& value : static_cast<const VectorAccumulable<T>&>(other).fTVector)
+  {
     fTVector.push_back(value);
   }
 }

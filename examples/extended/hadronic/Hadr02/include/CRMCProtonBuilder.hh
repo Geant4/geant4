@@ -40,8 +40,8 @@
 //
 //----------------------------------------------------------------------------
 //
-#ifndef CRMCProtonBuilder_h
-#define CRMCProtonBuilder_h
+#ifndef CRMCPROTONBUILDER_H
+#define CRMCPROTONBUILDER_H
 
 #include "G4VProtonBuilder.hh"
 #include "globals.hh"
@@ -58,6 +58,7 @@ class CRMCProtonBuilder : public G4VProtonBuilder
     inline void SetMinEnergy(G4double aM) final override { fMin = aM; }
     inline void SetMaxEnergy(G4double aM) final override { fMax = aM; }
     using G4VProtonBuilder::Build;  // Prevent compiler warning
+
   private:
     HadronicInelasticModelCRMC* fModel;
     G4double fMin;

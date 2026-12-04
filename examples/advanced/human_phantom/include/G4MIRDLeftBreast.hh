@@ -28,22 +28,21 @@
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
 //
-#ifndef G4MIRDLeftBreast_h
-#define G4MIRDLeftBreast_h 1
+#ifndef G4MIRDLEFTBREAST_H
+#define G4MIRDLEFTBREAST_H
 
-#include "G4VPhysicalVolume.hh"
 #include "G4VOrgan.hh"
+#include "G4VPhysicalVolume.hh"
 
 class G4VPhysicalVolume;
 class G4LogicalVolume;
 
-class G4MIRDLeftBreast: public G4VOrgan
+class G4MIRDLeftBreast : public G4VOrgan
 {
-public:
-
-  G4MIRDLeftBreast() = default;
-  ~G4MIRDLeftBreast() override = default;
-  G4VPhysicalVolume* Construct(const G4String&,G4VPhysicalVolume*,
-				    const G4String&, G4bool, G4bool) override;
+  public:
+    G4MIRDLeftBreast() = default;
+    ~G4MIRDLeftBreast() override = default;
+    G4VPhysicalVolume* Construct(const G4String&, G4VPhysicalVolume*, const G4String&, G4bool,
+                                 G4bool) override;
 };
 #endif

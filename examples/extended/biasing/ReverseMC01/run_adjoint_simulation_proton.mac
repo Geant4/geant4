@@ -47,13 +47,13 @@
 /adjoint/SetAdjSourceEmax 200. MeV
 
 
-#Definition of the primary spectrum to which 
+#Definition of the primary spectrum to which
 #the results of the adjoint/reverse simulation will be normalised
 
-/RMC01/analysis/SetPowerLawPrimSpectrumForAdjointSim proton 1. cm-2 1. 1e-3 200. MeV 
+/RMC01/analysis/SetPowerLawPrimSpectrumForAdjointSim proton 1. cm-2 1. 1e-3 200. MeV
 
-#Definition of the precision in % that the computed energy deposited should reach 
-#before aborting the run. 
+#Definition of the precision in % that the computed energy deposited should reach
+#before aborting the run.
 /RMC01/analysis/SetExpectedPrecisionOfResults 1.
 
 

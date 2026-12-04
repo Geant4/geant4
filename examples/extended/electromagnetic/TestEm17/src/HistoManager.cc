@@ -43,7 +43,8 @@ HistoManager::HistoManager() : fHistoMessenger(0)
   fNbHist = 0;
 
   // histograms
-  for (G4int k = 0; k < kMaxHisto; k++) {
+  for (G4int k = 0; k < kMaxHisto; k++)
+  {
     fHistId[k] = 0;
     fHistPt[k] = 0;
     fExist[k] = false;
@@ -79,7 +80,8 @@ void HistoManager::Book()
   // Open an output file
   //
   G4bool fileOpen = analysisManager->OpenFile(fileName[0]);
-  if (!fileOpen) {
+  if (!fileOpen)
+  {
     G4cout << "\n---> HistoManager::book(): cannot open " << fileName[1] << G4endl;
     return;
   }
@@ -88,8 +90,10 @@ void HistoManager::Book()
   //
   analysisManager->SetFirstHistoId(1);
 
-  for (G4int k = 0; k < kMaxHisto; k++) {
-    if (fExist[k]) {
+  for (G4int k = 0; k < kMaxHisto; k++)
+  {
+    if (fExist[k])
+    {
       fHistId[k] = analysisManager->CreateH1(fLabel[k], fTitle[k], fNbins[k], fVmin[k], fVmax[k]);
       fHistPt[k] = analysisManager->GetH1(fHistId[k]);
       factoryOn = true;
@@ -103,12 +107,13 @@ void HistoManager::Book()
 
 void HistoManager::Save()
 {
-  if (factoryOn) {
+  if (factoryOn)
+  {
     G4cout << "\n----> HistoManager::save " << G4endl;
     G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
     analysisManager->Write();
+    SaveAscii();  // Write fAscii file before CloseFile resets histograms
     analysisManager->CloseFile();
-    SaveAscii();  // Write fAscii file, if any
     G4cout << "\n----> Histograms are saved in " << fileName[1] << G4endl;
 
     analysisManager->Clear();
@@ -120,7 +125,8 @@ void HistoManager::Save()
 
 void HistoManager::FillHisto(G4int ih, G4double e, G4double weight)
 {
-  if (ih > kMaxHisto) {
+  if (ih < 0 || ih >= kMaxHisto)
+  {
     G4cout << "---> warning from HistoManager::FillHisto() : histo " << ih
            << "does not fExist; e= " << e << " w= " << weight << G4endl;
     return;
@@ -134,7 +140,8 @@ void HistoManager::FillHisto(G4int ih, G4double e, G4double weight)
 void HistoManager::SetHisto(G4int ih, G4int nbins, G4double vmin, G4double vmax,
                             const G4String& unit)
 {
-  if (ih > kMaxHisto) {
+  if (ih < 0 || ih >= kMaxHisto)
+  {
     G4cout << "---> warning from HistoManager::SetHisto() : histo " << ih << "does not fExist"
            << G4endl;
     return;
@@ -179,7 +186,8 @@ void HistoManager::SetHisto(G4int ih, G4int nbins, G4double vmin, G4double vmax,
   G4String titl = title[ih];
   fUnit[ih] = 1.;
 
-  if (unit != "none") {
+  if (unit != "none")
+  {
     titl = title[ih] + " (" + unit + ")";
     fUnit[ih] = G4UnitDefinition::GetValueOf(unit);
   }
@@ -202,7 +210,8 @@ void HistoManager::SetHisto(G4int ih, G4int nbins, G4double vmin, G4double vmax,
 
 void HistoManager::Normalize(G4int ih, G4double fac)
 {
-  if (ih >= kMaxHisto) {
+  if (ih < 0 || ih >= kMaxHisto)
+  {
     G4cout << "---> warning from HistoManager::Normalize() : histo " << ih << "  fac= " << fac
            << G4endl;
     return;
@@ -215,7 +224,8 @@ void HistoManager::Normalize(G4int ih, G4double fac)
 
 void HistoManager::PrintHisto(G4int ih)
 {
-  if (ih < kMaxHisto) {
+  if (ih >= 0 && ih < kMaxHisto)
+  {
     fAscii[ih] = true;
     fAscii[0] = true;
   }
@@ -234,7 +244,8 @@ void HistoManager::SaveAscii()
 
   G4String name = fileName[0] + ".ascii";
   std::ofstream File(name, std::ios::out);
-  if (!File) {
+  if (!File)
+  {
     G4cout << "\n---> HistoManager::saveAscii(): cannot open " << name << G4endl;
     return;
   }
@@ -242,12 +253,15 @@ void HistoManager::SaveAscii()
   File.setf(std::ios::scientific, std::ios::floatfield);
 
   // write selected histograms
-  for (G4int ih = 0; ih < kMaxHisto; ih++) {
-    if (fHistPt[ih] && fAscii[ih]) {
+  for (G4int ih = 0; ih < kMaxHisto; ih++)
+  {
+    if (fHistPt[ih] && fAscii[ih])
+    {
       File << "\n  1D histogram " << ih << ": " << fTitle[ih] << "\n \n \t     X \t\t     Y"
            << G4endl;
 
-      for (G4int iBin = 0; iBin < fNbins[ih]; iBin++) {
+      for (G4int iBin = 0; iBin < fNbins[ih]; iBin++)
+      {
         File << "  " << iBin << "\t" << fHistPt[ih]->axis().bin_center(iBin) << "\t"
              << fHistPt[ih]->bin_height(iBin) << G4endl;
       }

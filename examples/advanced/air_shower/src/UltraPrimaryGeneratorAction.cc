@@ -42,18 +42,19 @@
 //    or through the GeneralParticleSource  messenger class.
 //
 #include "UltraPrimaryGeneratorAction.hh"
+
 #include "UltraDetectorConstruction.hh"
 
-#include "G4PhysicalConstants.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4RunManager.hh"
 #include "G4Event.hh"
 #include "G4GeneralParticleSource.hh"
+#include "G4ParticleDefinition.hh"
+#include "G4ParticleTable.hh"
+#include "G4PhysicalConstants.hh"
+#include "G4RunManager.hh"
 #include "G4SPSAngDistribution.hh"
 #include "G4SPSEneDistribution.hh"
 #include "G4SPSPosDistribution.hh"
-#include "G4ParticleTable.hh"
-#include "G4ParticleDefinition.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4ThreeVector.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
@@ -74,43 +75,40 @@ UltraPrimaryGeneratorAction::~UltraPrimaryGeneratorAction()
 
 void UltraPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
+  auto iEvent = anEvent->GetEventID();
+  if (iEvent == 0)
+  {
+    G4cout << particleGun->GetParticleDefinition()->GetParticleName() << " ";
+    G4cout << particleGun->GetCurrentSource()->GetEneDist()->GetEnergyDisType() << " ";
+    G4cout << particleGun->GetCurrentSource()->GetPosDist()->GetPosDisType() << G4endl;
 
-  auto iEvent = anEvent->GetEventID() ;
-  if ( iEvent == 0 ){
-
-    G4cout << particleGun->GetParticleDefinition()->GetParticleName()           << " " ;
-    G4cout << particleGun->GetCurrentSource()->GetEneDist()->GetEnergyDisType() << " " ;
-    G4cout << particleGun->GetCurrentSource()->GetPosDist()->GetPosDisType()    << G4endl ;
-
-
-// Check if optical photon wavelength is within limits set for material optical properties tables.
+    // Check if optical photon wavelength is within limits set for material optical properties
+    // tables.
   }
 
   particleGun->GeneratePrimaryVertex(anEvent);
 
-    if (particleGun->GetParticleDefinition()->GetParticleName() == "opticalphoton"){
+  if (particleGun->GetParticleDefinition()->GetParticleName() == "opticalphoton")
+  {
+    const UltraDetectorConstruction* detector = dynamic_cast<const UltraDetectorConstruction*>(
+      (G4RunManager::GetRunManager())->GetUserDetectorConstruction());
 
-     	const UltraDetectorConstruction * detector =
-     	dynamic_cast<const UltraDetectorConstruction *>((G4RunManager::GetRunManager())->GetUserDetectorConstruction()) ;
+    auto lambda_min = detector->GetLambdaMin();
+    auto lambda_max = detector->GetLambdaMax();
 
-	auto lambda_min = detector->GetLambdaMin() ;
-	auto lambda_max = detector->GetLambdaMax() ;
+    auto energy = particleGun->GetParticleEnergy();
 
-  auto energy = particleGun->GetParticleEnergy() ;
+    if (h_Planck * c_light / energy > lambda_max || h_Planck * c_light / energy < lambda_min)
+    {
+      G4cerr << "Error ! Optical photon energy (" << energy / eV
+             << " eV) out of limits set by material optical properties tables. \n"
+             << "Please check that photon wavelength is within the following interval: ["
+             << lambda_min / nm << "," << lambda_max / nm << "] nm"
+             << ", i.e., [" << h_Planck * c_light / lambda_max / eV << ","
+             << h_Planck * c_light / lambda_min / eV << "] eV" << G4endl;
 
-	if (h_Planck*c_light/energy > lambda_max || h_Planck*c_light/energy < lambda_min){
-	       G4cerr << "Error ! Optical photon energy (" << energy/eV << " eV) out of limits set by material optical properties tables. \n"
-              << "Please check that photon wavelength is within the following interval: ["
-              << lambda_min/nm << ","
-              << lambda_max/nm << "] nm"
-              << ", i.e., ["
-              << h_Planck*c_light/lambda_max/eV << ","
-              << h_Planck*c_light/lambda_min/eV << "] eV"
-              << G4endl ;
-
-	       G4Exception("UltraPrimaryGeneratorAction::GeneratePrimaries()","AirSh005",
-			   FatalException,"Wavelength outside the valid range") ;
-	}
- }
-
+      G4Exception("UltraPrimaryGeneratorAction::GeneratePrimaries()", "AirSh005", FatalException,
+                  "Wavelength outside the valid range");
+    }
+  }
 }

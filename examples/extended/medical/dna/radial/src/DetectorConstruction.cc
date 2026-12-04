@@ -39,12 +39,13 @@
 //
 
 #include "DetectorConstruction.hh"
+
 #include "DetectorMessenger.hh"
 
 #include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
-#include "G4VisAttributes.hh"
 #include "G4Tubs.hh"
+#include "G4VisAttributes.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -54,15 +55,15 @@ DetectorConstruction::DetectorConstruction(PhysicsList* pl)
   fDetectorMessenger = new DetectorMessenger(this, pl);
 
   // World size
-  fWorldRadius = 1*um;
+  fWorldRadius = 1 * um;
   fWorldOffsetLength = 0;
 
   // Cylinders
-  fCylinderLength = 10*um;
-  fCylinderThickness = 1*nm;
+  fCylinderLength = 10 * um;
+  fCylinderThickness = 1 * nm;
   fCylinderMinRadius = 0;
 
-  fCylinderNumber = (fWorldRadius-fCylinderMinRadius) / fCylinderThickness;
+  fCylinderNumber = (fWorldRadius - fCylinderMinRadius) / fCylinderThickness;
 
   // Materials
   G4NistManager* man = G4NistManager::Instance();
@@ -104,8 +105,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
   // World volume
 
-  G4Tubs* solidWorld =
-    new G4Tubs("World", 0., fWorldRadius, fWorldOffsetLength + (fCylinderLength / 2), 0., 360*deg);
+  G4Tubs* solidWorld = new G4Tubs("World", 0., fWorldRadius,
+                                  fWorldOffsetLength + (fCylinderLength / 2), 0., 360 * deg);
 
   fLogicWorld = new G4LogicalVolume(solidWorld,  // its solid
                                     fWaterMaterial,  // its material
@@ -126,7 +127,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
   // Cylinders
 
-  fCylinderNumber = (fWorldRadius-fCylinderMinRadius) / fCylinderThickness;
+  fCylinderNumber = (fWorldRadius - fCylinderMinRadius) / fCylinderThickness;
 
   // Check values
   /*
@@ -138,28 +139,22 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   */
 
   G4cout << G4endl;
-  G4cout
-    << "*******************************************************************"
-    << G4endl;
-  G4cout << "*** NUMBER OF HOLLOW CYLINDERS = "<< fCylinderNumber << G4endl;
-  G4cout
-    << "*******************************************************************"
-    << G4endl;
+  G4cout << "*******************************************************************" << G4endl;
+  G4cout << "*** NUMBER OF HOLLOW CYLINDERS = " << fCylinderNumber << G4endl;
+  G4cout << "*******************************************************************" << G4endl;
   G4cout << G4endl;
 
-  for (G4int i = 0; i < fCylinderNumber; i++) {
+  for (G4int i = 0; i < fCylinderNumber; i++)
+  {
+    G4double rIn = i * fCylinderThickness;
+    G4double rOut = (i + 1) * fCylinderThickness;
 
-    G4double rIn = i*fCylinderThickness;
-    G4double rOut = (i+1) * fCylinderThickness;
+    G4Tubs* solidCylinder = new G4Tubs("Cylinder", rIn, rOut, fCylinderLength / 2, 0., 360 * deg);
 
-    G4Tubs* solidCylinder =
-      new G4Tubs("Cylinder", rIn, rOut, fCylinderLength / 2, 0., 360*deg);
+    G4LogicalVolume* logicCylinder = new G4LogicalVolume(solidCylinder, fWaterMaterial, "Cylinder");
 
-    G4LogicalVolume* logicCylinder =
-      new G4LogicalVolume(solidCylinder, fWaterMaterial, "Cylinder");
-
-    new G4PVPlacement(nullptr, G4ThreeVector(0, 0, 0), logicCylinder,
-      "Cylinder", fLogicWorld, false, i, true);
+    new G4PVPlacement(nullptr, G4ThreeVector(0, 0, 0), logicCylinder, "Cylinder", fLogicWorld,
+                      false, i, true);
 
     logicCylinder->SetVisAttributes(worldVisAtt);
   }
@@ -174,10 +169,10 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
 void DetectorConstruction::SetMaterial(const G4String& materialChoice)
 {
-  G4Material* pttoMaterial =
-    G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
+  G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fWaterMaterial = pttoMaterial;
     if (fLogicWorld) fLogicWorld->SetMaterial(fWaterMaterial);
   }

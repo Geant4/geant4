@@ -33,14 +33,15 @@
 #include "RunAction.hh"
 #include "SteppingAction.hh"
 #include "TrackingAction.hh"
+
 #include "G4Threading.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-ActionInitialization::ActionInitialization(DetectorConstruction* det)
-  : fDetector(det)
+ActionInitialization::ActionInitialization(DetectorConstruction* det) : fDetector(det)
 {
-  if (G4Threading::IsMultithreadedApplication()) {
+  if (G4Threading::IsMultithreadedApplication())
+  {
     fKin = new PrimaryGeneratorAction(fDetector);
   }
 }

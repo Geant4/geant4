@@ -150,8 +150,8 @@ void G4VisCommandSceneAddArrow::SetNewValue(G4UIcommand*, G4String newValue)
   const G4VisExtent& sceneExtent = pScene->GetExtent();
   G4double arrowWidth = 0.005 * fCurrentLineWidth * sceneExtent.GetExtentRadius();
 
-  G4VModel* model = new G4ArrowModel(x1, y1, z1, x2, y2, z2, arrowWidth, fCurrentColour, newValue,
-                                     fCurrentArrow3DLineSegmentsPerCircle);
+  G4VModel* model = new G4ArrowModel(x1, y1, z1, x2, y2, z2, arrowWidth, fCurrentColourMap["arrow"],
+                                     newValue, fCurrentArrow3DLineSegmentsPerCircle);
 
   const G4String& currentSceneName = pScene->GetName();
   G4bool successful = pScene->AddRunDurationModel(model, warn);
@@ -216,7 +216,7 @@ void G4VisCommandSceneAddArrow2D::SetNewValue(G4UIcommand*, G4String newValue)
   std::istringstream is(newValue);
   is >> x1 >> y1 >> x2 >> y2;
 
-  Arrow2D* arrow2D = new Arrow2D(x1, y1, x2, y2, fCurrentLineWidth, fCurrentColour);
+  Arrow2D* arrow2D = new Arrow2D(x1, y1, x2, y2, fCurrentLineWidth, fCurrentColourMap["arrow"]);
   G4VModel* model = new G4CallbackModel<G4VisCommandSceneAddArrow2D::Arrow2D>(arrow2D);
   model->SetType("Arrow2D");
   model->SetGlobalTag("Arrow2D");
@@ -506,7 +506,7 @@ void G4VisCommandSceneAddDate::Date::operator()(G4VGraphicsScene& sceneHandler,
   G4Text text(time, G4Point3D(fX, fY, 0.));
   text.SetScreenSize(fSize);
   text.SetLayout(fLayout);
-  G4VisAttributes textAtts(G4Colour(0., 1., 1));
+  G4VisAttributes textAtts(fCurrentColourMap["date"]);
   text.SetVisAttributes(textAtts);
   sceneHandler.BeginPrimitives2D();
   sceneHandler.AddPrimitive(text);
@@ -862,7 +862,7 @@ void G4VisCommandSceneAddEventID::EventID::operator()(G4VGraphicsScene& sceneHan
   G4Text text(oss.str(), G4Point3D(fX, fY, 0.));
   text.SetScreenSize(fSize);
   text.SetLayout(fLayout);
-  G4VisAttributes textAtts(G4Colour(0., 1., 1));
+  G4VisAttributes textAtts(fCurrentColourMap["eventID"]);
   text.SetVisAttributes(textAtts);
   sceneHandler.BeginPrimitives2D();
   sceneHandler.AddPrimitive(text);
@@ -1021,7 +1021,7 @@ void G4VisCommandSceneAddFrame::SetNewValue(G4UIcommand*, G4String newValue)
   std::istringstream is(newValue);
   is >> size;
 
-  Frame* frame = new Frame(size, fCurrentLineWidth, fCurrentColour);
+  Frame* frame = new Frame(size, fCurrentLineWidth, fCurrentColourMap["frame"]);
   G4VModel* model = new G4CallbackModel<G4VisCommandSceneAddFrame::Frame>(frame);
   model->SetType("Frame");
   model->SetGlobalTag("Frame");
@@ -1250,7 +1250,7 @@ void G4VisCommandSceneAddLine::SetNewValue(G4UIcommand*, G4String newValue)
   y2 *= unit;
   z2 *= unit;
 
-  Line* line = new Line(x1, y1, z1, x2, y2, z2, fCurrentLineWidth, fCurrentColour);
+  Line* line = new Line(x1, y1, z1, x2, y2, z2, fCurrentLineWidth, fCurrentColourMap["line"]);
   G4VModel* model = new G4CallbackModel<G4VisCommandSceneAddLine::Line>(line);
   model->SetType("Line");
   model->SetGlobalTag("Line");
@@ -1339,7 +1339,7 @@ void G4VisCommandSceneAddLine2D::SetNewValue(G4UIcommand*, G4String newValue)
   std::istringstream is(newValue);
   is >> x1 >> y1 >> x2 >> y2;
 
-  Line2D* line2D = new Line2D(x1, y1, x2, y2, fCurrentLineWidth, fCurrentColour);
+  Line2D* line2D = new Line2D(x1, y1, x2, y2, fCurrentLineWidth, fCurrentColourMap["line"]);
   G4VModel* model = new G4CallbackModel<G4VisCommandSceneAddLine2D::Line2D>(line2D);
   model->SetType("Line2D");
   model->SetGlobalTag("Line2D");
@@ -2869,7 +2869,7 @@ void G4VisCommandSceneAddText::SetNewValue(G4UIcommand*, G4String newValue)
   z *= unit;
 
   G4Text g4text(text, G4Point3D(x, y, z));
-  G4VisAttributes visAtts(fCurrentTextColour);
+  G4VisAttributes visAtts(fCurrentColourMap["text"]);
   g4text.SetVisAttributes(visAtts);
   g4text.SetLayout(fCurrentTextLayout);
   g4text.SetScreenSize(font_size);
@@ -2960,7 +2960,7 @@ void G4VisCommandSceneAddText2D::SetNewValue(G4UIcommand*, G4String newValue)
   G4String text = next("\n");
 
   G4Text g4text(text, G4Point3D(x, y, 0.));
-  G4VisAttributes visAtts(fCurrentTextColour);
+  G4VisAttributes visAtts(fCurrentColourMap["text"]);
   g4text.SetVisAttributes(visAtts);
   g4text.SetLayout(fCurrentTextLayout);
   g4text.SetScreenSize(font_size);

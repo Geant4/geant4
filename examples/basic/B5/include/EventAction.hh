@@ -26,13 +26,12 @@
 /// \file EventAction.hh
 /// \brief Definition of the B5::EventAction class
 
-#ifndef B5EventAction_h
-#define B5EventAction_h 1
-
-#include "G4UserEventAction.hh"
+#ifndef B5EVENTACTION_H
+#define B5EVENTACTION_H
 
 #include "Constants.hh"
 
+#include "G4UserEventAction.hh"
 #include "globals.hh"
 
 #include <array>

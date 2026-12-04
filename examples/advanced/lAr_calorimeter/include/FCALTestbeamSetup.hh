@@ -34,101 +34,92 @@
 //
 //----------------------------------------------------------------------------
 
-
-#ifndef FCALTestbeamSetup_h
-#define FCALTestbeamSetup_h 1
+#ifndef FCALTESTBEAMSETUP_H
+#define FCALTESTBEAMSETUP_H
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
 
-//class FCALFrontVolumes;
-//class FCALTailVolumes;
-//class FCALCryostatVolumes;
+// class FCALFrontVolumes;
+// class FCALTailVolumes;
+// class FCALCryostatVolumes;
 
 class G4LogicalVolume;
 class G4VPhysicalVolume;
 
 class FCALTestbeamSetup : public G4VUserDetectorConstruction
 {
+  public:
+    FCALTestbeamSetup();
+    ~FCALTestbeamSetup();
 
-public:
+  public:
+    G4VPhysicalVolume* Construct();
+    void ConstructSDandField();
 
-  FCALTestbeamSetup();
-  ~FCALTestbeamSetup();
+  private:
+    G4double MotherSizeX, MotherSizeY, MotherSizeZ;
 
-public:
+    G4double MWPCSizeX, MWPCSizeY, MWPCSizeZ;
+    G4double MWPCPosX, MWPCPosY, MWPCPosZ[5];
 
-  G4VPhysicalVolume* Construct();
-  void ConstructSDandField();
-    
-private:
+    G4double ScintS1andS3SizeX, ScintS1andS3SizeY, ScintS1andS3SizeZ;
+    G4double ScintS2SizeX, ScintS2SizeY, ScintS2SizeZ;
+    G4double ScintS1_S3PosX, ScintS1_S3PosY, ScintS1PosZ, ScintS2PosZ, ScintS3PosZ;
 
-  G4double MotherSizeX, MotherSizeY, MotherSizeZ;
+    G4double HoleCntrSizeX, HoleCntrSizeY, HoleCntrScintSizeZ, HoleCntrAbsrbSizeZ;
+    G4double HoleCntrScintPosX, HoleCntrScintPosY, HoleCntrScintPosZ;
+    G4double HoleCntrPbPosX, HoleCntrPbPosY, HoleCntrPbPosZ;
+    G4double HoleCntrAlPosX, HoleCntrAlPosY, HoleCntrAlPosZ;
+    G4double ScintHoleRmin, ScintHoleRmax, ScintHoleLenght;
+    G4double AbsrbHoleRmin, AbsrbHoleRmax, AbsrbHoleLenght;
+    G4double HoleStartPhi, HoleDPhi;
+    G4double HolePosX, HolePosY, HolePosZ;
 
-  G4double MWPCSizeX, MWPCSizeY, MWPCSizeZ;
-  G4double MWPCPosX, MWPCPosY, MWPCPosZ[5];
+    G4double LeadWallSizeX, LeadWallSizeY, LeadWallSizeZ;
+    G4double LeadWallSlitSizeX, LeadWallSlitSizeY, LeadWallSlitSizeZ;
+    G4double LeadWallPosX, LeadWallPosY, LeadWallPosZ;
 
-  G4double ScintS1andS3SizeX, ScintS1andS3SizeY, ScintS1andS3SizeZ;
-  G4double ScintS2SizeX, ScintS2SizeY, ScintS2SizeZ;
-  G4double ScintS1_S3PosX, ScintS1_S3PosY, ScintS1PosZ,ScintS2PosZ, ScintS3PosZ;
+    G4double IronWallSizeX, IronWallSizeY, IronWallSizeZ;
+    G4double IronWallSlitSizeX, IronWallSlitSizeY, IronWallSlitSizeZ;
+    G4double IronWallPosX, IronWallPosY, IronWallPosZ;
 
-  G4double HoleCntrSizeX, HoleCntrSizeY, HoleCntrScintSizeZ, HoleCntrAbsrbSizeZ;
-  G4double HoleCntrScintPosX, HoleCntrScintPosY, HoleCntrScintPosZ;
-  G4double HoleCntrPbPosX, HoleCntrPbPosY, HoleCntrPbPosZ;
-  G4double HoleCntrAlPosX, HoleCntrAlPosY, HoleCntrAlPosZ;
-  G4double ScintHoleRmin, ScintHoleRmax, ScintHoleLenght;
-  G4double AbsrbHoleRmin, AbsrbHoleRmax, AbsrbHoleLenght;
-  G4double HoleStartPhi, HoleDPhi;
-  G4double HolePosX, HolePosY, HolePosZ;
+    G4int NBigScint, NSmallScint, NBigIron, NSmallIron;
+    G4double BigScintSizeX, BigScintSizeY, SmallScintSizeX, SmallScintSizeY, ScintSizeZ;
+    G4double ScintPosX, ScintPosY, ScintPosZ[7];
+    G4double BigIronSizeX, BigIronSizeY, SmallIronSizeX, SmallIronSizeY, IronSizeZ;
+    G4double IronPosX, IronPosY, IronPosZ[6];
 
-  G4double LeadWallSizeX, LeadWallSizeY, LeadWallSizeZ;
-  G4double LeadWallSlitSizeX, LeadWallSlitSizeY, LeadWallSlitSizeZ;
-  G4double LeadWallPosX,LeadWallPosY, LeadWallPosZ;
+    G4double ConcWallSizeX, ConcWallSizeY, ConcWallSizeZ;
+    G4double ConcWallPosX, ConcWallPosY, ConcWallAPosZ, ConcWallBPosZ;
+    G4double ConcWallInsSizeX, ConcWallInsSizeY, ConcWallInsSizeZ;
+    G4double ConcWallInsPosZ;
 
-  G4double IronWallSizeX, IronWallSizeY, IronWallSizeZ;
-  G4double IronWallSlitSizeX, IronWallSlitSizeY, IronWallSlitSizeZ;
-  G4double IronWallPosX,IronWallPosY, IronWallPosZ;
+    G4double MuCntrSIzeX, MuCntrSIzeY, MuCntrSIzeZ;
+    G4double MuCntrPosX, MuCntrPosY, MuCntrPosZ;
 
-  G4int NBigScint, NSmallScint, NBigIron, NSmallIron;
-  G4double BigScintSizeX, BigScintSizeY, SmallScintSizeX, SmallScintSizeY, ScintSizeZ;
-  G4double ScintPosX, ScintPosY, ScintPosZ[7];
-  G4double BigIronSizeX, BigIronSizeY, SmallIronSizeX, SmallIronSizeY, IronSizeZ;
-  G4double IronPosX, IronPosY, IronPosZ[6];
+    G4double CryostatPosX, CryostatPosY, CryostatPosZ;
 
-  G4double ConcWallSizeX, ConcWallSizeY, ConcWallSizeZ; 
-  G4double ConcWallPosX, ConcWallPosY, ConcWallAPosZ, ConcWallBPosZ;
-  G4double ConcWallInsSizeX, ConcWallInsSizeY, ConcWallInsSizeZ;
-  G4double ConcWallInsPosZ;
+    // FCALTestbeamSetupSD* FCALTBSetupSD;  // Senstive detector
 
-  G4double MuCntrSIzeX, MuCntrSIzeY, MuCntrSIzeZ;
-  G4double MuCntrPosX, MuCntrPosY, MuCntrPosZ;
-  
+    /*
+    G4double TailPosX;
+    G4double TailPosY;
+    G4double TailPosZ;
 
-  G4double CryostatPosX, CryostatPosY, CryostatPosZ;
+    G4double FrontPosX;
+    G4double FrontPosY;
+    G4double FrontPosZ;
+    */
+    /*
+    G4double EMModulePosX;
+    G4double EMModulePosY;
+    G4double EMModulePosZ;
 
-
-  //FCALTestbeamSetupSD* FCALTBSetupSD;  // Senstive detector
-
-  /* 
-  G4double TailPosX;
-  G4double TailPosY;
-  G4double TailPosZ;
-
-  G4double FrontPosX;
-  G4double FrontPosY;
-  G4double FrontPosZ;
-  */
-  /*
-  G4double EMModulePosX;
-  G4double EMModulePosY;
-  G4double EMModulePosZ;
-
-  G4double HadModulePosX;
-  G4double HadModulePosY;
-  G4double HadModulePosZ;
-  */
-
+    G4double HadModulePosX;
+    G4double HadModulePosY;
+    G4double HadModulePosZ;
+    */
 };
 
-#endif   /* FCALTestbeamSetup.hh */
-
+#endif /* FCALTestbeamSetup.hh */

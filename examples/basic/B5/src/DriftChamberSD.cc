@@ -51,7 +51,8 @@ void DriftChamberSD::Initialize(G4HCofThisEvent* hce)
 {
   fHitsCollection = new DriftChamberHitsCollection(SensitiveDetectorName, collectionName[0]);
 
-  if (fHCID < 0) {
+  if (fHCID < 0)
+  {
     fHCID = G4SDManager::GetSDMpointer()->GetCollectionID(fHitsCollection);
   }
   hce->AddHitsCollection(fHCID, fHitsCollection);

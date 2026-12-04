@@ -59,7 +59,7 @@
    in this example are set in the FTFP_BERT physics list. This physics list
    requires data files for electromagnetic and hadronic processes.
    See more on installation of the datasets in
-   <a href="http://geant4.web.cern.ch/geant4/UserDocumentation/UsersGuides/InstallationGuide/html/ch03s03.html">
+   <a href="https://geant4-userdoc.web.cern.ch/UsersGuides/InstallationGuide/html/installguide.html">
    Geant4 Installation Guide, Chapter 3.3: Note On Geant4 Datasets </a>.
    The following datasets: G4LEDATA, G4LEVELGAMMADATA, G4SAIDXSDATA and
    G4ENSDFSTATEDATA are mandatory for this example.
@@ -283,9 +283,9 @@ The following paragraphs are common to all basic examples
        - The window-size-hint can optionally be added, e.g:
        - (bash) export G4VIS_DEFAULT_DRIVER="RayTracerQt 1000x1000-0+0"
    - on the command line, precede the app invocation, e.g:
-     - ```
-       G4VIS_DEFAULT_DRIVER=Vtk ./<application-name>
-       ```
+     ```
+     G4VIS_DEFAULT_DRIVER=Vtk ./<application-name>
+     ```
    - with ~/.g4session.
 
    For other suggestions for G4VIS_DEFAULT_DRIVER (see list of registered
@@ -330,5 +330,3 @@ The following paragraphs are common to all basic examples
    is automatically executed if Geant4 is built with any GUI session.
    It is also possible to customise the icons menu bar which is
    demonstrated in the icons.mac macro in example B5.
-
-

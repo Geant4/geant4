@@ -60,7 +60,7 @@ void ActionInitialization::Build() const
   EventAction* event = new EventAction();
   SetUserAction(event);
 
-  SetUserAction(new TrackingAction(prim, event));
+  SetUserAction(new TrackingAction(event));
 
   SetUserAction(new SteppingAction(event));
 

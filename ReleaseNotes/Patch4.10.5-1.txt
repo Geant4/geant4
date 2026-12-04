@@ -94,7 +94,7 @@ List of fixes included in this public patch since the public release 10.5:
     ---------
     + G4NistMaterialBuilder: fixed atomic number value in simple material
       printout. Fixed build of gas materials.
-      Addressing problem reports #2133 and #2134. 
+      Addressing problem reports #2133 and #2134.
     + G4NistManager: added more detailed comments to public methods.
     + Fixed return type of Boolean operators.
 
@@ -305,7 +305,7 @@ List of fixes included in this public patch since the public release 10.5:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.5.
   o  Technical notes distributed for release 10.5 are also applicable and

@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -38,30 +38,24 @@
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
 
-#include "G4SystemOfUnits.hh"
-#include "G4SteppingManager.hh"
-#include "G4TrackVector.hh"
 #include "IORTSteppingAction.hh"
-#include "G4ios.hh"
-#include "G4SteppingManager.hh"
-#include "G4Track.hh"
-#include "G4Step.hh"
-#include "G4StepPoint.hh"
-#include "G4TrackStatus.hh"
-#include "G4TrackVector.hh"
+
+#include "IORTRunAction.hh"
+
 #include "G4ParticleDefinition.hh"
 #include "G4ParticleTypes.hh"
-#include "G4UserEventAction.hh"  
-#include "IORTRunAction.hh"
+#include "G4Step.hh"
+#include "G4StepPoint.hh"
+#include "G4SteppingManager.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4Track.hh"
+#include "G4TrackStatus.hh"
+#include "G4TrackVector.hh"
+#include "G4UserEventAction.hh"
+#include "G4ios.hh"
 
-IORTSteppingAction::IORTSteppingAction( IORTRunAction *)
-{}
+IORTSteppingAction::IORTSteppingAction(IORTRunAction*) {}
 
-IORTSteppingAction::~IORTSteppingAction()
-{}
+IORTSteppingAction::~IORTSteppingAction() {}
 
-void IORTSteppingAction::UserSteppingAction(const G4Step*)
-{ 
-   
-}
+void IORTSteppingAction::UserSteppingAction(const G4Step*) {}

@@ -40,32 +40,31 @@
 
 #include "PhysicsList.hh"
 
-#include "G4SystemOfUnits.hh"
+#include "G4OpticalPhysics.hh"
 #include "G4PhysListFactory.hh"
 #include "G4RadioactiveDecayPhysics.hh"
-#include "G4OpticalPhysics.hh"
-#include "G4StepLimiterPhysics.hh"
-#include "G4UserLimits.hh"
 #include "G4RegionStore.hh"
+#include "G4StepLimiterPhysics.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4UserLimits.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-PhysicsList::PhysicsList()
-{}
+PhysicsList::PhysicsList() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 PhysicsList::~PhysicsList()
 {
   delete fpFactory;
-  if(fpPhysList) delete fpPhysList;
+  if (fpPhysList) delete fpPhysList;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void PhysicsList::ConstructParticle()
 {
-  if(!fpPhysList) GeneratePL();
+  if (!fpPhysList) GeneratePL();
   fpPhysList->ConstructParticle();
 }
 
@@ -73,7 +72,7 @@ void PhysicsList::ConstructParticle()
 
 void PhysicsList::ConstructProcess()
 {
-  if(!fpPhysList) GeneratePL();
+  if (!fpPhysList) GeneratePL();
   fpPhysList->ConstructProcess();
 }
 
@@ -81,33 +80,33 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::SetCuts()
 {
-  if(!fpPhysList) GeneratePL();
-  
+  if (!fpPhysList) GeneratePL();
+
   // Production cuts
-  fpPhysList->SetCutValue(1*nm,"gamma"); // gamma should be defined first!
-  fpPhysList->SetCutValue(1*nm,"e-");
-  fpPhysList->SetCutValue(1*nm,"e+");
-  fpPhysList->SetCutValue(1*nm,"proton");
+  fpPhysList->SetCutValue(1 * nm, "gamma");  // gamma should be defined first!
+  fpPhysList->SetCutValue(1 * nm, "e-");
+  fpPhysList->SetCutValue(1 * nm, "e+");
+  fpPhysList->SetCutValue(1 * nm, "proton");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void PhysicsList::GeneratePL()
 {
-  if(fpPhysList) return;
-    
+  if (fpPhysList) return;
+
   // Reference Physics list
   fpFactory = new G4PhysListFactory();
   fpPhysList = fpFactory->GetReferencePhysList("QGSP_BIC_HP");
-  
+
   // Radioactive decay
-  fpPhysList->RegisterPhysics(new G4RadioactiveDecayPhysics()); 
-  
+  fpPhysList->RegisterPhysics(new G4RadioactiveDecayPhysics());
+
   // Optical Physics
-  fpPhysList->RegisterPhysics(new G4OpticalPhysics()); 
+  fpPhysList->RegisterPhysics(new G4OpticalPhysics());
 
   // Step limitation applied to the World
-  fpPhysList->RegisterPhysics(new G4StepLimiterPhysics()); 
+  fpPhysList->RegisterPhysics(new G4StepLimiterPhysics());
   G4Region* region = G4RegionStore::GetInstance()->GetRegion("DefaultRegionForTheWorld");
-  region->SetUserLimits(new G4UserLimits(10*nm,DBL_MAX,DBL_MAX,0.));
+  region->SetUserLimits(new G4UserLimits(10 * nm, DBL_MAX, DBL_MAX, 0.));
 }

@@ -31,6 +31,7 @@
 #include "G4UImanager.hh"
 
 #include "G4AutoLock.hh"
+#include "G4FilecoutDestination.hh"
 #include "G4Filesystem.hh"
 #include "G4LocalThreadCoutMessenger.hh"
 #include "G4MTcoutDestination.hh"
@@ -48,11 +49,43 @@
 #include "G4ios.hh"
 
 #include <fstream>
+#include <memory>
 #include <sstream>
 #include <system_error>
 
 G4bool G4UImanager::doublePrecisionStr = false;
 G4int G4UImanager::igThreadID = -1;
+
+// Redirect sequential streams independently, forwarding screen output to the
+// current UI session. The session remains owned by the application.
+class G4UIFilecoutDestination : public G4coutDestination
+{
+  public:
+
+    G4UIsession* screen = nullptr;
+    std::unique_ptr<G4FilecoutDestination> coutFile;
+    std::unique_ptr<G4FilecoutDestination> cerrFile;
+
+    G4int ReceiveG4debug(const G4String& text) override
+    {
+      return screen != nullptr ? screen->ReceiveG4debug_(text)
+                               : G4coutDestination::ReceiveG4debug(text);
+    }
+
+    G4int ReceiveG4cout(const G4String& text) override
+    {
+      if (coutFile != nullptr) return coutFile->ReceiveG4cout_(text);
+      return screen != nullptr ? screen->ReceiveG4cout_(text)
+                               : G4coutDestination::ReceiveG4cout(text);
+    }
+
+    G4int ReceiveG4cerr(const G4String& text) override
+    {
+      if (cerrFile != nullptr) return cerrFile->ReceiveG4cerr_(text);
+      return screen != nullptr ? screen->ReceiveG4cerr_(text)
+                               : G4coutDestination::ReceiveG4cerr(text);
+    }
+};
 
 namespace
 {
@@ -129,6 +162,8 @@ G4UImanager::~G4UImanager()
     delete bridges;
   }
   SetCoutDestination(nullptr);
+  G4iosSetDestination(nullptr);
+  delete fileCout;
   histVec.clear();
   if (saveHistory)
   {
@@ -802,7 +837,16 @@ G4bool G4UImanager::Notify(G4ApplicationState requestedState)
 // --------------------------------------------------------------------
 void G4UImanager::SetCoutDestination(G4UIsession* const value)
 {
-  G4iosSetDestination(value);
+  coutDestination = value;
+  if (fileCout != nullptr)
+  {
+    fileCout->screen = value;
+    G4iosSetDestination(fileCout);
+  }
+  else
+  {
+    G4iosSetDestination(value);
+  }
 }
 
 // --------------------------------------------------------------------
@@ -958,9 +1002,21 @@ void G4UImanager::SetUpForSpecialThread(const G4String& pref)
 // --------------------------------------------------------------------
 void G4UImanager::SetCoutFileName(const G4String& fileN, G4bool ifAppend)
 {
-  // for sequential mode, ignore this method.
   if (threadID < 0)
   {
+    // MT master output remains on screen; commands are broadcast to workers.
+    if (G4Threading::IsMultithreadedApplication()) return;
+    if (fileCout == nullptr)
+    {
+      fileCout = new G4UIFilecoutDestination;
+      SetCoutDestination(coutDestination);
+    }
+    fileCout->coutFile.reset();
+    if (fileN != "**Screen**")
+    {
+      fileCout->coutFile = std::make_unique<G4FilecoutDestination>(
+        fileN, ifAppend ? std::ios_base::app : std::ios_base::trunc);
+    }
     return;
   }
 
@@ -979,9 +1035,20 @@ void G4UImanager::SetCoutFileName(const G4String& fileN, G4bool ifAppend)
 // --------------------------------------------------------------------
 void G4UImanager::SetCerrFileName(const G4String& fileN, G4bool ifAppend)
 {
-  // for sequential mode, ignore this method.
   if (threadID < 0)
   {
+    if (G4Threading::IsMultithreadedApplication()) return;
+    if (fileCout == nullptr)
+    {
+      fileCout = new G4UIFilecoutDestination;
+      SetCoutDestination(coutDestination);
+    }
+    fileCout->cerrFile.reset();
+    if (fileN != "**Screen**")
+    {
+      fileCout->cerrFile = std::make_unique<G4FilecoutDestination>(
+        fileN, ifAppend ? std::ios_base::app : std::ios_base::trunc);
+    }
     return;
   }
 

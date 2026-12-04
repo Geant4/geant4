@@ -27,8 +27,8 @@
 /// \brief Definition of the PrimaryGeneratorAction class
 
 #pragma once
-#include "G4VUserPrimaryGeneratorAction.hh"
 #include "G4ParticleGun.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
 
 #include <memory>
 

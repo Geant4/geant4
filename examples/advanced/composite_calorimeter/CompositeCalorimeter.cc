@@ -28,23 +28,19 @@
 // Description: Main function for Geant4 application HCAL Test-BEAM H2-96
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "CCalDetectorConstruction.hh"
 #include "CCalActionInitializer.hh"
+#include "CCalDetectorConstruction.hh"
 
 #include "G4AnalysisManager.hh"
-
 #include "G4PhysListFactory.hh"
-
 #include "G4RunManagerFactory.hh"
+#include "G4UIExecutive.hh"
 #include "G4UImanager.hh"
-
 #include "G4VisExecutive.hh"
 
-#include "G4UIExecutive.hh"
-
-int main(int argc,char** argv) {
-
-  G4VisManager *visManager = nullptr;
+int main(int argc, char** argv)
+{
+  G4VisManager* visManager = nullptr;
 
   auto* runManager = G4RunManagerFactory::CreateRunManager(G4RunManagerType::Default);
   runManager->SetUserInitialization(new CCalDetectorConstruction);
@@ -53,25 +49,27 @@ int main(int argc,char** argv) {
   runManager->SetUserInitialization(factory.ReferencePhysList());
 
   runManager->SetUserInitialization(new CCalActionInitializer());
-  
-  G4UImanager * UImanager = G4UImanager::GetUIpointer();
+
+  G4UImanager* UImanager = G4UImanager::GetUIpointer();
   UImanager->ApplyCommand("/CCal/generator/verbose 2");
   UImanager->ApplyCommand("/gun/position -1380. 0. 0. mm");
   UImanager->ApplyCommand("/gun/direction 1. 0. 0.");
   UImanager->ApplyCommand("/gun/energy 100 GeV");
 
   // Define (G)UI terminal for interactive mode
-  if (argc==1) {  // No arguments - interactive assumed.
+  if (argc == 1)
+  {  // No arguments - interactive assumed.
 
     visManager = new G4VisExecutive;
-    visManager->Initialize();     
+    visManager->Initialize();
 
     G4UIExecutive* ui = new G4UIExecutive(argc, argv);
-    if (ui->IsGUI()) {
+    if (ui->IsGUI())
+    {
       // Customize the menubar with a macro file :
       UImanager->ApplyCommand("/control/execute gui.mac");
     }
-    G4cout <<" Run initializing ..."<<G4endl;
+    G4cout << " Run initializing ..." << G4endl;
     UImanager->ApplyCommand("/process/verbose 0");
     UImanager->ApplyCommand("/run/verbose 2");
     UImanager->ApplyCommand("/run/initialize");
@@ -79,29 +77,29 @@ int main(int argc,char** argv) {
     // Create empty scene
     G4String visCommand = "/vis/scene/create";
     UImanager->ApplyCommand(visCommand);
-    
-    // Choose one default viewer 
-    // (the user can always change it later on) 
+
+    // Choose one default viewer
+    // (the user can always change it later on)
     // visCommand = "/vis/open DAWNFILE";
     // visCommand = "/vis/open VRML2FILE";
     visCommand = "/vis/open OGL";
     UImanager->ApplyCommand(visCommand);
-    
+
     visCommand = "/vis/viewer/flush";
     UImanager->ApplyCommand(visCommand);
     visCommand = "/tracking/storeTrajectory 1";
     UImanager->ApplyCommand(visCommand);
 
-    G4cout <<"Now, please, apply beamOn command..."<<G4endl;
+    G4cout << "Now, please, apply beamOn command..." << G4endl;
     ui->SessionStart();
     delete ui;
-
-  } else {
-
+  }
+  else
+  {
     // Batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
-    UImanager->ApplyCommand(command+fileName);
+    UImanager->ApplyCommand(command + fileName);
   }
 
   // Complete clean-up

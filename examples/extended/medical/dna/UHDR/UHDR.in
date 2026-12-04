@@ -22,4 +22,6 @@
 /scorer/Dose/cutoff 1 Gy
 /UHDR/source/particle e-
 /UHDR/source/energy 0.999 MeV
+#/UHDR/source/ion 6 12 6 0
+#/UHDR/source/energyPerNucleon 100 MeV
 /run/beamOn 10

@@ -26,17 +26,18 @@
 // Authors: Susanna Guatelli and Francesco Romano
 // susanna@uow.edu.au, francesco.romano@ct.infn.it
 
-#ifndef ActionInitialization_h
-#define ActionInitialization_h 1
+#ifndef ACTIONINITIALIZATION_H
+#define ACTIONINITIALIZATION_H
 
-#include "G4VUserActionInitialization.hh"
 #include "AnalysisManager.hh"
 #include "DetectorMessenger.hh"
+
+#include "G4VUserActionInitialization.hh"
 
 class AnalysisManager;
 class G4GeneralParticleSource;
 
-class ActionInitialization: public G4VUserActionInitialization
+class ActionInitialization : public G4VUserActionInitialization
 {
   public:
     ActionInitialization(AnalysisManager* analysisMan, DetectorMessenger* detectorMess);
@@ -45,11 +46,9 @@ class ActionInitialization: public G4VUserActionInitialization
     virtual void BuildForMaster() const;
     virtual void Build() const;
 
-private:
+  private:
     AnalysisManager* analysis;
-	DetectorMessenger* detector;
+    DetectorMessenger* detector;
 };
 
 #endif
-
-    

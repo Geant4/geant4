@@ -48,21 +48,21 @@
 //
 // Root headers
 #include "TFile.h"
-#include "TSystem.h"
-#include "TTree.h"
 #include "TH1.h"
 #include "TH2.h"
+#include "TSystem.h"
+#include "TTree.h"
 // Project headers
 #include "Event.hh"
-#include "lArTPCHit.hh"
 #include "PhotonHit.hh"
+#include "lArTPCHit.hh"
 
 int main(int argc, char** argv)
 {
   // initialize ROOT
   TSystem ts;
   gSystem->Load("libCaTSClassesDict");
-  if(argc < 4)
+  if (argc < 4)
   {
     G4cout << "Program requires 3 arguments: name of input file, name of "
               "output file, Volume that sensitive detector is attached to"
@@ -71,9 +71,8 @@ int main(int argc, char** argv)
   }
   TFile* outfile = new TFile(argv[2], "RECREATE");
   outfile->cd();
-  TH2F* pos2  = new TH2F("position", "position of Photon Hits", 400, -1000.,
-                        1000., 400, -500, 500);
-  TH1F* time  = new TH1F("time", "timing of photon hits", 1000, 0., 250.);
+  TH2F* pos2 = new TH2F("position", "position of Photon Hits", 400, -1000., 1000., 400, -500, 500);
+  TH1F* time = new TH1F("time", "timing of photon hits", 1000, 0., 250.);
   TH1F* time0 = new TH1F("time0", "timing of photon hits", 1000, 0., 250.);
   TH1F* time1 = new TH1F("time1", "timing of photon hits", 1000, 0., 250.);
   TH1F* time2 = new TH1F("time2", "timing of photon hits", 1000, 0., 250.);
@@ -82,40 +81,36 @@ int main(int argc, char** argv)
   TFile fo(argv[1]);
   fo.GetListOfKeys()->Print();
   Event* event = new Event();
-  TTree* Tevt  = (TTree*) fo.Get("Events");
+  TTree* Tevt = (TTree*)fo.Get("Events");
   Tevt->SetBranchAddress("event.", &event);
   TBranch* fevtbranch = Tevt->GetBranch("event.");
-  Int_t nevent        = fevtbranch->GetEntries();
+  Int_t nevent = fevtbranch->GetEntries();
   G4cout << "Nr. of Events:  " << nevent << G4endl;
   std::string CollectionName = argv[3];
-  CollectionName             = CollectionName + "_PhotonDetector_HC";
-  for(Int_t i = 0; i < nevent; i++)
+  CollectionName = CollectionName + "_PhotonDetector_HC";
+  for (Int_t i = 0; i < nevent; i++)
   {
     fevtbranch->GetEntry(i);
     auto* hcmap = event->GetHCMap();
-    for(const auto& ele : *hcmap)
+    for (const auto& ele : *hcmap)
     {
       auto hits = ele.second;
-      if(ele.first.compare(CollectionName) == 0)
+      if (ele.first.compare(CollectionName) == 0)
       {
-        auto hits    = ele.second;
+        auto hits = ele.second;
         G4int NbHits = hits.size();
         G4cout << "Event: " << i << "  Number of Hits:  " << NbHits << G4endl;
         np->Fill(NbHits);
-        for(G4int ii = 0; ii < NbHits; ii++)
+        for (G4int ii = 0; ii < NbHits; ii++)
         {
           PhotonHit* photonHit = dynamic_cast<PhotonHit*>(hits.at(ii));
           time->Fill(photonHit->GetTime());
           wl->Fill(photonHit->GetWavelength());
-          if(photonHit->GetPosition().getZ() < -100.)
-            time0->Fill(photonHit->GetTime());
-          if(photonHit->GetPosition().getZ() > -100. &&
-             photonHit->GetPosition().getZ() < 100)
+          if (photonHit->GetPosition().getZ() < -100.) time0->Fill(photonHit->GetTime());
+          if (photonHit->GetPosition().getZ() > -100. && photonHit->GetPosition().getZ() < 100)
             time1->Fill(photonHit->GetTime());
-          if(photonHit->GetPosition().getZ() < 100.)
-            time2->Fill(photonHit->GetTime());
-          pos2->Fill(photonHit->GetPosition().getZ(),
-                     photonHit->GetPosition().getY());
+          if (photonHit->GetPosition().getZ() < 100.) time2->Fill(photonHit->GetTime());
+          pos2->Fill(photonHit->GetPosition().getZ(), photonHit->GetPosition().getY());
         }
       }
     }

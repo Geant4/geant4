@@ -26,8 +26,8 @@
 /// \file RE05TrackerHit.hh
 /// \brief Definition of the RE05TrackerHit class
 
-#ifndef RE05TrackerHit_h
-#define RE05TrackerHit_h 1
+#ifndef RE05TRACKERHIT_H
+#define RE05TRACKERHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"

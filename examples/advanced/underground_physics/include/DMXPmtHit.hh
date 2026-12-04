@@ -33,71 +33,62 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // PmtHit (sensitive detector) header
 // --------------------------------------------------------------
 
-#ifndef DMXPmtHit_h
-#define DMXPmtHit_h 1
+#ifndef DMXPMTHIT_H
+#define DMXPMTHIT_H
 
-#include "G4VHit.hh"
-#include "G4THitsCollection.hh"
 #include "G4Allocator.hh"
+#include "G4THitsCollection.hh"
 #include "G4ThreeVector.hh"
+#include "G4VHit.hh"
 
-
-class DMXPmtHit : public G4VHit 
+class DMXPmtHit : public G4VHit
 {
   public:
+    DMXPmtHit();
+    ~DMXPmtHit();
 
-      DMXPmtHit();
-     ~DMXPmtHit();
+    DMXPmtHit(const DMXPmtHit&);
+    const DMXPmtHit& operator=(const DMXPmtHit&);
+    G4bool operator==(const DMXPmtHit&) const;
 
-      DMXPmtHit(const DMXPmtHit&);
-      const DMXPmtHit& operator=(const DMXPmtHit&);
-      G4bool operator==(const DMXPmtHit&) const;
+    inline void* operator new(size_t);
+    inline void operator delete(void*);
 
-      inline void* operator new(size_t);
-      inline void  operator delete(void*);
-
-      void Draw();
-      void Print();
+    void Draw();
+    void Print();
 
   private:
-     G4ThreeVector pos;
-     G4double time;
-
+    G4ThreeVector pos;
+    G4double time;
 
   public:
-     inline void SetPos(G4ThreeVector xyz)       {pos=xyz;};
-     inline G4ThreeVector GetPos()               const {return pos;};
+    inline void SetPos(G4ThreeVector xyz) { pos = xyz; };
+    inline G4ThreeVector GetPos() const { return pos; };
 
-     inline void SetTime(G4double t)             {time=t;};
-     inline G4double GetTime()                   const {return time;};
-
-
+    inline void SetTime(G4double t) { time = t; };
+    inline G4double GetTime() const { return time; };
 };
-
 
 // vector collection of one type of hits
 typedef G4THitsCollection<DMXPmtHit> DMXPmtHitsCollection;
 
+extern G4ThreadLocal G4Allocator<DMXPmtHit>* DMXPmtHitsAllocator;
 
-extern G4ThreadLocal G4Allocator<DMXPmtHit> *DMXPmtHitsAllocator;
-
-
-inline void* DMXPmtHit::operator new(size_t) {
-  if (!DMXPmtHitsAllocator)
-    DMXPmtHitsAllocator = new G4Allocator<DMXPmtHit>;
-  return (void*) DMXPmtHitsAllocator->MallocSingle();
+inline void* DMXPmtHit::operator new(size_t)
+{
+  if (!DMXPmtHitsAllocator) DMXPmtHitsAllocator = new G4Allocator<DMXPmtHit>;
+  return (void*)DMXPmtHitsAllocator->MallocSingle();
 }
 
-
-inline void DMXPmtHit::operator delete(void* aHit) {
-  DMXPmtHitsAllocator->FreeSingle((DMXPmtHit*) aHit);
+inline void DMXPmtHit::operator delete(void* aHit)
+{
+  DMXPmtHitsAllocator->FreeSingle((DMXPmtHit*)aHit);
 }
 
 #endif
-

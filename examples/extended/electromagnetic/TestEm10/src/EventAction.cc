@@ -55,13 +55,15 @@ void EventAction::BeginOfEventAction(const G4Event*) {}
 void EventAction::EndOfEventAction(const G4Event* event)
 {
   // save rndm status
-  if (fRunAction->GetRndmFreq() == 2) {
+  if (fRunAction->GetRndmFreq() == 2)
+  {
     CLHEP::HepRandom::saveEngineStatus("endOfEvent.rndm");
 
     // show rndm status
     G4int eventNb = event->GetEventID();
     G4int printModulo = G4RunManager::GetRunManager()->GetPrintProgress();
-    if (eventNb % printModulo == 0) {
+    if (eventNb % printModulo == 0)
+    {
       G4cout << "\n---> End of Event: " << eventNb << G4endl;
       CLHEP::HepRandom::showEngineStatus();
     }

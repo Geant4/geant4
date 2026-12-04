@@ -59,6 +59,8 @@
 #include "G4VIntraNuclearTransportModel.hh"
 #include "G4VScatterer.hh"
 
+#include <map>
+
 class G4CollisionManager;
 
 class G4Track;
@@ -76,6 +78,10 @@ class G4BinaryCascade : public G4VIntraNuclearTransportModel
 
     G4HadFinalState* ApplyYourself(const G4HadProjectile& aTrack, G4Nucleus& theNucleus);
     virtual G4ReactionProductVector* Propagate(G4KineticTrackVector*, G4V3DNucleus*);
+
+    // Original projectile-rest-frame momentum for a non-participating nucleon.
+    // The returned pointer is valid until the next Propagate() call.
+    const G4LorentzVector* GetProjectileSpectatorMomentum(const G4ReactionProduct*) const;
 
     virtual void ModelDescription(std::ostream&) const;
     virtual void PropagateModelDescription(std::ostream&) const;
@@ -103,6 +109,7 @@ class G4BinaryCascade : public G4VIntraNuclearTransportModel
                                                    G4KineticTrackVector& finalState);
     G4ReactionProductVector* ProductsAddPrecompound(G4ReactionProductVector* products,
                                                     G4ReactionProductVector* preco);
+    void RecordProjectileSpectator(const G4ReactionProduct*, const G4KineticTrack*);
 
     G4bool ApplyCollision(G4CollisionInitialState*);
     G4bool Capture(G4bool verbose = false);
@@ -187,6 +194,8 @@ class G4BinaryCascade : public G4VIntraNuclearTransportModel
     G4KineticTrackVector theSecondaryList;  // particles being followed
     G4KineticTrackVector theCapturedList;  // captured particles
     G4KineticTrackVector theFinalState;  // particles for final state
+    std::map<const G4Nucleon*, G4LorentzVector> theInitialProjectileMomenta;
+    std::map<const G4ReactionProduct*, G4LorentzVector> theProjectileSpectatorMomenta;
 
     G4ExcitationHandler* theExcitationHandler;
     G4CollisionManager* theCollisionMgr;

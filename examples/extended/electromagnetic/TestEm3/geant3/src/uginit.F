@@ -17,19 +17,19 @@
 * *** default values for histo
       do ih = 1,MaxHist
         histo(ih) = .false.
-      enddo	                                                       
+      enddo
 *
 * *** Calor definition
       CALL FFKEY('CALOR',NbAbsor,4,'MIXED')
       CALL FFKEY('MATE' ,materAbs(1),MaxAbs,'INTEGER')
       CALL FFKEY('THICK',thickAbs(1),MaxAbs,'REAL')
-* *** production cuts (bcute, dcute and ppcutm) for each absorber       
-      CALL FFKEY('CUTPR',prodcut(1) ,4*MaxAbs,'REAL')      
+* *** production cuts (bcute, dcute and ppcutm) for each absorber
+      CALL FFKEY('CUTPR',prodcut(1) ,4*MaxAbs,'REAL')
 * *** histograms
       CALL FFKEY('HISTO',idhist,5,'MIXED')
-* *** max allowed step size       
+* *** max allowed step size
       CALL FFKEY('STEPMX',stepmax,1,'REAL')
-*                                                                          
+*
 * *** read data cards
       PRINT *, 'G3 > gives the filename of the data cards to be read:'
       READ (*,'(A)') filnam
@@ -51,7 +51,7 @@
       if (NbLayer.gt.MaxLay) then
         write (6,52) NbLayer, MaxLay
 	NbLayer = MaxLay
-      endif      	
+      endif
 51    FORMAT (/,5x,'warning (uginit): NbAbsor= ',I2,' truncated to ',I2)
 52    FORMAT (/,5x,'warning (uginit): NbLayer= ',I3,' truncated to ',I3)
 
@@ -64,19 +64,19 @@
 *
 * *** overwrite ITRTYP for ion C12
       JPA = LQ(JPART-67)
-      Q(JPA+6) = 8.0       
+      Q(JPA+6) = 8.0
 *
       CALL GDINIT
 *
-* *** Geometry and materials description                                        
-      CALL UGEOM                                                                
-*                                                                               
-* *** Energy loss and cross-sections initialisations                            
-      CALL GPHYSI                               
-* 
-      CALL GPRINT('MATE',0)                                                     
-      CALL GPRINT('TMED',0)                                                     
-      CALL GPRINT('VOLU',0)                                                     
+* *** Geometry and materials description
+      CALL UGEOM
+*
+* *** Energy loss and cross-sections initialisations
+      CALL GPHYSI
+*
+      CALL GPRINT('MATE',0)
+      CALL GPRINT('TMED',0)
+      CALL GPRINT('VOLU',0)
 *
 * *** some initialisation
       do k=1,MaxAbs
@@ -84,11 +84,11 @@
         sumTrck(k) = 0.
         su2Edep(k) = 0.
         su2Trck(k) = 0.
-      enddo                                                         
+      enddo
 *
       do k=1,MaxPlanes
         EnerFlow(k) = 0.
         EleakLat(k) = 0.
-      enddo                                                         
-*                                                                               
-      END                                                                       
+      enddo
+*
+      END

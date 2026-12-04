@@ -39,39 +39,36 @@
 /// \file InteractionHit.cc
 /// \brief Implementation of the CaTS::InteractionHit class
 
-#include <G4VHit.hh>
 #include "InteractionHit.hh"
-template <class Type>
+
+#include <G4VHit.hh>
+template<class Type>
 class G4Allocator;
 G4ThreadLocal G4Allocator<InteractionHit>* InteractionHitAllocator = nullptr;
 
-InteractionHit::InteractionHit()
-  : G4VHit()
-{}
+InteractionHit::InteractionHit() : G4VHit() {}
 
-InteractionHit::InteractionHit(G4String pn, G4double p, G4double e, G4double t)
-  : G4VHit()
+InteractionHit::InteractionHit(G4String pn, G4double p, G4double e, G4double t) : G4VHit()
 {
   fpname = pn;  // name of secondary particle
-  fpmom  = p;   // momentum of secondary particle
-  fEkin  = e;   // kinetic energy of secondary particle
-  ftheta = t;   // theta of secondary particle
+  fpmom = p;  // momentum of secondary particle
+  fEkin = e;  // kinetic energy of secondary particle
+  ftheta = t;  // theta of secondary particle
 }
 
-InteractionHit::InteractionHit(const InteractionHit& right)
-  : G4VHit()
+InteractionHit::InteractionHit(const InteractionHit& right) : G4VHit()
 {
   fpname = right.fpname;
-  fpmom  = right.fpmom;
-  fEkin  = right.fEkin;
+  fpmom = right.fpmom;
+  fEkin = right.fEkin;
   ftheta = right.ftheta;
 }
 
 const InteractionHit& InteractionHit::operator=(const InteractionHit& right)
 {
   fpname = right.fpname;
-  fpmom  = right.fpmom;
-  fEkin  = right.fEkin;
+  fpmom = right.fpmom;
+  fEkin = right.fEkin;
   ftheta = right.ftheta;
   return *this;
 }

@@ -84,6 +84,11 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   G4DNAGenericIonsManager* instance;
   instance = G4DNAGenericIonsManager::Instance();
+  // Look the ions up once: GetIon searches a map by name.
+  static const G4ParticleDefinition* hydrogenDef = instance->GetIon("hydrogen");
+  static const G4ParticleDefinition* alphaPlusPlusDef = instance->GetIon("alpha++");
+  static const G4ParticleDefinition* alphaPlusDef = instance->GetIon("alpha+");
+  static const G4ParticleDefinition* heliumDef = instance->GetIon("helium");
 
   if (
     // ELECTRONS
@@ -111,14 +116,14 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
     // PROTONS, HYDROGEN
 
     if (step->GetTrack()->GetParticleDefinition() == G4Proton::ProtonDefinition()
-        || step->GetTrack()->GetParticleDefinition() == instance->GetIon("hydrogen"))
+        || step->GetTrack()->GetParticleDefinition() == hydrogenDef)
       maxNumberOfSteps = 1000;
 
     // He0, He+, He2+
 
-    if (step->GetTrack()->GetParticleDefinition() == instance->GetIon("alpha++")
-        || step->GetTrack()->GetParticleDefinition() == instance->GetIon("alpha+")
-        || step->GetTrack()->GetParticleDefinition() == instance->GetIon("helium"))
+    if (step->GetTrack()->GetParticleDefinition() == alphaPlusPlusDef
+        || step->GetTrack()->GetParticleDefinition() == alphaPlusDef
+        || step->GetTrack()->GetParticleDefinition() == heliumDef)
       maxNumberOfSteps = 10000;
 
     // IONS (above helium)
@@ -126,7 +131,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
     // ALL
 
-    if (fNumberOfSteps > maxNumberOfSteps) {
+    if (fNumberOfSteps > maxNumberOfSteps)
+    {
       fLength = fSumOfStepLength;
 
       fTotalStoppingPower = fDepositedEnergy / fLength;

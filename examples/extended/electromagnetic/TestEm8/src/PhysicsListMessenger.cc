@@ -131,28 +131,36 @@ void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
   TestParameters* man = TestParameters::GetPointer();
 
-  if (command == fECmd) {
+  if (command == fECmd)
+  {
     man->SetMaxEnergy(fECmd->GetNewDoubleValue(newValue));
   }
-  if (command == fEBCmd) {
+  if (command == fEBCmd)
+  {
     man->SetNumberBins(fEBCmd->GetNewIntValue(newValue));
   }
-  if (command == fCBCmd) {
+  if (command == fCBCmd)
+  {
     man->SetNumberBinsCluster(fCBCmd->GetNewIntValue(newValue));
   }
-  if (command == fCMCmd) {
+  if (command == fCMCmd)
+  {
     man->SetMaxCluster(fCMCmd->GetNewIntValue(newValue));
   }
-  if (command == fListCmd) {
+  if (command == fListCmd)
+  {
     fPhysicsList->AddPhysicsList(newValue);
   }
-  if (command == fADCCmd) {
+  if (command == fADCCmd)
+  {
     man->SetEnergyPerChannel(fADCCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fNorCmd) {
+  if (command == fNorCmd)
+  {
     man->SetNormFactor(fNorCmd->GetNewDoubleValue(newValue));
   }
-  if (command == fSmCmd) {
+  if (command == fSmCmd)
+  {
     man->SetEnergySmear(fSmCmd->GetNewDoubleValue(newValue));
   }
 }

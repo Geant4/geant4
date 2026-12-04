@@ -79,7 +79,8 @@ const std::map<G4String, G4AttDef>* DriftChamberHit::GetAttDefs() const
   G4bool isNew;
   auto store = G4AttDefStore::GetInstance("DriftChamberHit", isNew);
 
-  if (isNew) {
+  if (isNew)
+  {
     (*store)["HitType"] = G4AttDef("HitType", "Hit Type", "Physics", "", "G4String");
 
     (*store)["ID"] = G4AttDef("ID", "ID", "Physics", "", "G4int");

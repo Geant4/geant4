@@ -57,12 +57,14 @@ class Primary
     void SetName(const G4String& name) { fName = name; }
     void SetName(G4int PDGnum)
     {
-      if (PDGnum != 0) {
+      if (PDGnum != 0)
+      {
         G4ParticleTable* pTable = G4ParticleTable::GetParticleTable();
         G4ParticleDefinition* particle = pTable->FindParticle(PDGnum);
         fName = particle->GetParticleName();
       }
-      else {
+      else
+      {
         fName = "";
       }
     }

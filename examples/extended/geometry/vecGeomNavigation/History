@@ -6,6 +6,14 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-05 Gabriele Cosmo (VecGeomNavigation-V11-04-01)
+- In CMake script, replaced obsolete use of 'FetchContent_Populate' with
+  'FetchContent_MakeAvailable', as per policy CMP0169.
+
+## 2026-10-01 Gabriele Cosmo (VecGeomNavigation-V11-04-00)
+- Use latest available version of VecGeom in CMake configuration.
+- Stick to use Master branch for the G4VecGeomNav package.
+
 ## 2025-11-10 Gabriele Cosmo (VecGeomNavigation-V11-03-02)
 - Fixed coding conventions for long lines in VG01DetectorConstruction source.
 
@@ -18,8 +26,8 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Remove run-ntst.mac
 
 ## 2023-01-09 Ben Morgan (VecGeomNavigation-V11-01-00)
-- Use PROJECT_ scoped _SOURCE/BINARY_DIR variables in place of CMAKE_ 
-  scope version to ease use of Geant4 as a CMake subproject. 
+- Use PROJECT_ scoped _SOURCE/BINARY_DIR variables in place of CMAKE_
+  scope version to ease use of Geant4 as a CMake subproject.
   - Fixes [GitHub PR #52](https://github.com/Geant4/geant4/pull/52)
 
 ## 2022-11-04  Ivana Hrivnacova (VecGeomNavigation-V11-00-03)

@@ -156,4 +156,3 @@ if(GEANT4_BUILD_ISINCONSISTENT)
 else()
   message(STATUS "Geant4 build appears consistent")
 endif()
-

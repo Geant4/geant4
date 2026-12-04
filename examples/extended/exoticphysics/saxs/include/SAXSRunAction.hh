@@ -26,8 +26,8 @@
 /// \file SAXSRunAction.hh
 /// \brief Definition of the SAXSRunAction class
 
-#ifndef SAXSRunAction_h
-#define SAXSRunAction_h 1
+#ifndef SAXSRUNACTION_H
+#define SAXSRUNACTION_H
 
 #include "SAXSRunActionMessenger.hh"
 

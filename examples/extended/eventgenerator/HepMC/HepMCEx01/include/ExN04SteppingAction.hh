@@ -26,8 +26,8 @@
 /// \file ExN04SteppingAction.hh
 /// \brief Definition of the ExN04SteppingAction class
 
-#ifndef ExN04SteppingAction_H
-#define ExN04SteppingAction_H 1
+#ifndef EXN04STEPPINGACTION_H
+#define EXN04STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"

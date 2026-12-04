@@ -6,6 +6,18 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-16 Severin Diederichs (track-V11-04-06)
+- Update the particle time when MSC changes the step length in
+  `G4ParticleChangeForMSC` and `G4ParticleChangeForTransport`.
+
+## 2026-07-22 Alberto Ribon (track-V11-04-05)
+- G4Track : in the method `SetAuxiliaryTrackInformation`, removed old, and now
+  wrong, check of the model-index of the integer argument of the method
+  (this integer argument is assumed to be a model-id, but for custom/user-defined
+  physics model, only the model-id is defined, not the model-index).
+  This is a bug fix triggered by a recent post in the Geant4 User Forum
+  by Mike Kelsey.
+
 ## 2026-06-19 Ben Morgan (track-V11-04-04)
 - Apply clang-format to all C++ files.
 
@@ -21,7 +33,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4Track
   - G4VAuxiliaryTrackInformation is cloned when cloning G4Track for sub-event
 - G4VAuxiliaryTrackInformation
-  - Virtual Clone() method is added.  This method must be implemented in the 
+  - Virtual Clone() method is added.  This method must be implemented in the
     concrete class if AuxiliaryTrackInformation is used in sub-event parallel
     mode
 
@@ -67,7 +79,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4ParticleChangeForMSC - fixed crash in "/tracking/verbose 6"
 
 ## 2022-09-13 Vladimir Ivanchenko (track-V11-00-09)
-- 2nd round of particle change classes cleanup: improved diagnostic for 
+- 2nd round of particle change classes cleanup: improved diagnostic for
     problems with primary track parameters or with secondary tracks; ensure
     kinetic energy to be positive after a step; improved comments
 
@@ -125,7 +137,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 - September 22, 2021 G. Amadio (track-V10-07-05)
 - G4Step: avoid accessing G4Track data via long pointer chains.
-     
+
 - September 8, 2021 D. Sawkey (track-V10-07-04)
 - G4Track: get material property using int (enum) rather than string
 

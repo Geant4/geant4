@@ -60,7 +60,8 @@ void F04RunAction::BeginOfRunAction(const G4Run* aRun)
   G4RunManager::GetRunManager()->SetRandomNumberStore(true);
   G4RunManager::GetRunManager()->SetRandomNumberStoreDir("random/");
 
-  if (fAutoSeed) {
+  if (fAutoSeed)
+  {
     // automatic (time-based) random seeds for each run
     G4cout << "*******************" << G4endl;
     G4cout << "*** AUTOSEED ON ***" << G4endl;
@@ -72,11 +73,13 @@ void F04RunAction::BeginOfRunAction(const G4Run* aRun)
     G4Random::setTheSeeds(seeds);
     G4Random::showEngineStatus();
   }
-  else {
+  else
+  {
     G4Random::showEngineStatus();
   }
 
-  if (fSaveRndm > 0) {
+  if (fSaveRndm > 0)
+  {
     std::ostringstream os;
     os << "beginOfRun_" << G4Threading::G4GetThreadId() << ".rndm";
     G4Random::saveEngineStatus(os.str().c_str());
@@ -87,7 +90,8 @@ void F04RunAction::BeginOfRunAction(const G4Run* aRun)
 
 void F04RunAction::EndOfRunAction(const G4Run*)
 {
-  if (fSaveRndm == 1) {
+  if (fSaveRndm == 1)
+  {
     G4Random::showEngineStatus();
     std::ostringstream os;
     os << "endOfRun_" << G4Threading::G4GetThreadId() << ".rndm";

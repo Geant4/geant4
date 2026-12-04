@@ -77,36 +77,46 @@ void LXeTrajectory::DrawTrajectory() const
   G4Polymarker stepPoints;
   G4Polymarker auxiliaryPoints;
 
-  for (G4int i = 0; i < GetPointEntries(); ++i) {
+  for (G4int i = 0; i < GetPointEntries(); ++i)
+  {
     G4VTrajectoryPoint* aTrajectoryPoint = GetPoint(i);
     const std::vector<G4ThreeVector>* auxiliaries = aTrajectoryPoint->GetAuxiliaryPoints();
-    if (auxiliaries) {
-      for (size_t iAux = 0; iAux < auxiliaries->size(); ++iAux) {
+    if (auxiliaries)
+    {
+      for (size_t iAux = 0; iAux < auxiliaries->size(); ++iAux)
+      {
         const G4ThreeVector pos((*auxiliaries)[iAux]);
-        if (lineRequired) {
+        if (lineRequired)
+        {
           trajectoryLine.push_back(pos);
         }
-        if (markersRequired) {
+        if (markersRequired)
+        {
           auxiliaryPoints.push_back(pos);
         }
       }
     }
     const G4ThreeVector pos(aTrajectoryPoint->GetPosition());
-    if (lineRequired) {
+    if (lineRequired)
+    {
       trajectoryLine.push_back(pos);
     }
-    if (markersRequired) {
+    if (markersRequired)
+    {
       stepPoints.push_back(pos);
     }
   }
 
-  if (lineRequired) {
+  if (lineRequired)
+  {
     G4Colour colour;
 
-    if (fParticleDefinition == G4OpticalPhoton::OpticalPhotonDefinition()) {
+    if (fParticleDefinition == G4OpticalPhoton::OpticalPhotonDefinition())
+    {
       if (fWls)  // WLS photons are red
         colour = G4Colour(1., 0., 0.);
-      else {  // Scintillation and Cerenkov photons are green
+      else
+      {  // Scintillation and Cerenkov photons are green
         colour = G4Colour(0., 1., 0.);
       }
     }
@@ -117,7 +127,8 @@ void LXeTrajectory::DrawTrajectory() const
     trajectoryLine.SetVisAttributes(&trajectoryLineAttribs);
     pVVisManager->Draw(trajectoryLine);
   }
-  if (markersRequired) {
+  if (markersRequired)
+  {
     auxiliaryPoints.SetMarkerType(G4Polymarker::squares);
     auxiliaryPoints.SetScreenSize(markerSize);
     auxiliaryPoints.SetFillStyle(G4VMarker::filled);

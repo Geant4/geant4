@@ -27,8 +27,8 @@
 //
 //
 
-#ifndef ICRP110ScoreWriterMessenger_h
-#define ICRP110ScoreWriterMessenger_h 1
+#ifndef ICRP110SCOREWRITERMESSENGER_H
+#define ICRP110SCOREWRITERMESSENGER_H
 #include "G4UImessenger.hh"
 #include "globals.hh"
 
@@ -38,19 +38,18 @@ class G4UIdirectory;
 class G4UIcmdWithAString;
 class G4UIcmdWithoutParameter;
 
-class ICRP110ScoreWriterMessenger: public G4UImessenger
+class ICRP110ScoreWriterMessenger : public G4UImessenger
 {
-public:
-  explicit ICRP110ScoreWriterMessenger(ICRP110UserScoreWriter* myUsrScWriter);
-  ~ICRP110ScoreWriterMessenger();
-    
-  void SetNewValue(G4UIcommand* command, G4String newValue) override;
+  public:
+    explicit ICRP110ScoreWriterMessenger(ICRP110UserScoreWriter* myUsrScWriter);
+    ~ICRP110ScoreWriterMessenger();
 
-private:
-  ICRP110UserScoreWriter*    fUserScoreWriter;
-  G4UIdirectory*             fPhantomDir;
-  G4UIcmdWithAString*        fSexCmd;  
-  G4UIcmdWithAString*        fSectionCmd;
+    void SetNewValue(G4UIcommand* command, G4String newValue) override;
+
+  private:
+    ICRP110UserScoreWriter* fUserScoreWriter;
+    G4UIdirectory* fPhantomDir;
+    G4UIcmdWithAString* fSexCmd;
+    G4UIcmdWithAString* fSectionCmd;
 };
 #endif
-

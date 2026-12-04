@@ -28,6 +28,8 @@
 // Author: Dmitry Sorokin (CERN, Google Summer of Code 2017), 12.09.2018
 // --------------------------------------------------------------------
 
+#include "G4FieldPropagationStats.hh"
+
 template<class Driver>
 G4ChordFinderDelegate<Driver>::~G4ChordFinderDelegate()
 {
@@ -73,6 +75,7 @@ G4double G4ChordFinderDelegate<Driver>::AdvanceChordLimitedImpl(G4FieldTrack& yC
   // Advance more accurately to "end of chord"
   //
   const G4double startCurveLen = yCurrent.GetCurveLength();
+  G4FieldPropagationStats::CountReintegration();
   const G4bool goodAdvance = GetDriver().AccurateAdvance(yCurrent, stepPossible, epsStep, nextStep);
 
   return goodAdvance ? stepPossible : yCurrent.GetCurveLength() - startCurveLen;
@@ -229,6 +232,7 @@ G4double G4ChordFinderDelegate<T>::NewStep(G4double stepTrialOld,
 template<class T>
 void G4ChordFinderDelegate<T>::AccumulateStatistics(G4int noTrials)
 {
+  G4FieldPropagationStats::CountChordFinder(noTrials);
   fTotalNoTrials += noTrials;
   ++fNoCalls;
 

@@ -33,11 +33,11 @@
 //
 // -------------------------------------------------------------------
 
-#ifndef XrayFluoEventActionMessenger_h
-#define XrayFluoEventActionMessenger_h 1
+#ifndef XRAYFLUOEVENTACTIONMESSENGER_H
+#define XRAYFLUOEVENTACTIONMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class XrayFluoEventAction;
 class G4UIcmdWithAString;
@@ -45,18 +45,18 @@ class G4UIcmdWithAnInteger;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class XrayFluoEventActionMessenger: public G4UImessenger
+class XrayFluoEventActionMessenger : public G4UImessenger
 {
   public:
     XrayFluoEventActionMessenger(XrayFluoEventAction*);
-   ~XrayFluoEventActionMessenger();
-    
+    ~XrayFluoEventActionMessenger();
+
     void SetNewValue(G4UIcommand*, G4String);
-    
+
   private:
-    XrayFluoEventAction*   eventAction;   
+    XrayFluoEventAction* eventAction;
     G4UIcmdWithAString* DrawCmd;
-    G4UIcmdWithAnInteger* PrintCmd;    
+    G4UIcmdWithAnInteger* PrintCmd;
 };
 
 #endif

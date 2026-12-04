@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,51 +46,47 @@
 
 #ifdef CEXMC_USE_PERSISTENCY
 
-#include <boost/serialization/access.hpp>
-#include <G4LorentzVector.hh>
+#  include <G4LorentzVector.hh>
+#  include <boost/serialization/access.hpp>
 
-
-class  CexmcSimpleLorentzVectorStore
+class CexmcSimpleLorentzVectorStore
 {
-    friend class  boost::serialization::access;
-#ifdef CEXMC_USE_CUSTOM_FILTER
-    friend class  CexmcASTEval;
-#endif
+    friend class boost::serialization::access;
+#  ifdef CEXMC_USE_CUSTOM_FILTER
+    friend class CexmcASTEval;
+#  endif
 
-    public:
-        CexmcSimpleLorentzVectorStore();
+  public:
+    CexmcSimpleLorentzVectorStore();
 
-        CexmcSimpleLorentzVectorStore( const G4LorentzVector &  lorentzVector );
+    CexmcSimpleLorentzVectorStore(const G4LorentzVector& lorentzVector);
 
-    public:
-        operator G4LorentzVector() const;
+  public:
+    operator G4LorentzVector() const;
 
-    private:
-        template  < typename  Archive >
-        void  serialize( Archive &  archive, const unsigned int  version );
+  private:
+    template<typename Archive>
+    void serialize(Archive& archive, const unsigned int version);
 
-    private:
-        G4double  px;
+  private:
+    G4double px;
 
-        G4double  py;
+    G4double py;
 
-        G4double  pz;
+    G4double pz;
 
-        G4double  e;
+    G4double e;
 };
 
-
-template  < typename  Archive >
-void  CexmcSimpleLorentzVectorStore::serialize( Archive &  archive,
-                                                const unsigned int )
+template<typename Archive>
+void CexmcSimpleLorentzVectorStore::serialize(Archive& archive, const unsigned int)
 {
-    archive & px;
-    archive & py;
-    archive & pz;
-    archive & e;
+  archive & px;
+  archive & py;
+  archive & pz;
+  archive & e;
 }
 
 #endif
 
 #endif
-

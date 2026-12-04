@@ -32,8 +32,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "XrayTESdetActionInitialization.hh"
+
 #include "XrayTESdetPrimaryGeneratorAction.hh"
 #include "XrayTESdetRunAction.hh"
 #include "XrayTESdetSteppingAction.hh"
@@ -42,7 +42,7 @@
 
 void XrayTESdetActionInitialization::BuildForMaster() const
 {
-  auto *runAction = new XrayTESdetRunAction();
+  auto* runAction = new XrayTESdetRunAction();
   SetUserAction(runAction);
 }
 
@@ -50,7 +50,7 @@ void XrayTESdetActionInitialization::BuildForMaster() const
 
 void XrayTESdetActionInitialization::Build() const
 {
-  auto *kinematics = new XrayTESdetPrimaryGeneratorAction();
+  auto* kinematics = new XrayTESdetPrimaryGeneratorAction();
   SetUserAction(kinematics);
   SetUserAction(new XrayTESdetRunAction());
   SetUserAction(new XrayTESdetSteppingAction());

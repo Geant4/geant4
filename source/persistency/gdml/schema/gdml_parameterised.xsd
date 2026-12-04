@@ -212,7 +212,7 @@
     <xs:complexContent>
       <xs:extension base="DimensionsType">
         <xs:sequence>
-	  <xs:element name="zplane" minOccurs="1" maxOccurs="unbounded" type="ZPlaneType"/>	
+	  <xs:element name="zplane" minOccurs="1" maxOccurs="unbounded" type="ZPlaneType"/>
         </xs:sequence>
        	<xs:attribute default="1.0" name="numRZ"        type="ExpressionOrIDREFType"></xs:attribute>
 	<xs:attribute default="0.0" name="startPhi"     type="ExpressionOrIDREFType"></xs:attribute>
@@ -232,7 +232,7 @@
     <xs:complexContent>
       <xs:extension base="DimensionsType">
         <xs:sequence>
-	  <xs:element name="zplane" minOccurs="1" maxOccurs="unbounded" type="ZPlaneParamType"/>	
+	  <xs:element name="zplane" minOccurs="1" maxOccurs="unbounded" type="ZPlaneParamType"/>
         </xs:sequence>
        	<xs:attribute default="1.0" name="numRZ"         type="ExpressionOrIDREFType"></xs:attribute>
 	<xs:attribute default="1.0" name="numSide"       type="ExpressionOrIDREFType"></xs:attribute>
@@ -289,7 +289,7 @@
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
   <xs:complexType name="PositionSizeParameterisationAlgorithmType">
     <xs:annotation>
-      <xs:documentation>Parameterised volumes get created using 
+      <xs:documentation>Parameterised volumes get created using
 	the tabularized position and sizes. </xs:documentation>
     </xs:annotation>
     <xs:complexContent>
@@ -309,8 +309,8 @@
       <xs:documentation>Base type for parameterised volumes</xs:documentation>
     </xs:annotation>
     <xs:sequence>
-      <xs:element name="volumeref" type="ReferenceType"></xs:element> 
-      <xs:element ref="ParameterisationAlgorithm"/> 
+      <xs:element name="volumeref" type="ReferenceType"></xs:element>
+      <xs:element ref="ParameterisationAlgorithm"/>
     </xs:sequence>
     <xs:attribute name="ncopies" type="xs:positiveInteger" use="required"/>
   </xs:complexType>

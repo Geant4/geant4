@@ -60,6 +60,17 @@ Vector::Vector( Vector const &a_vector ) :
 }
 
 /* *********************************************************************************************************//**
+ * Move constructor.
+ *
+ * @param a_vector          [in]    Vector to move from.
+ ***********************************************************************************************************/
+
+Vector::Vector( Vector &&a_vector ) noexcept :
+        m_vector( std::move( a_vector.m_vector ) ) {
+
+}
+
+/* *********************************************************************************************************//**
  * Returns a new Vector whose elements are *this* plus *a_rhs*.
  *
  * @param a_rhs         [in]    The value to add to each element.
@@ -70,6 +81,22 @@ Vector &Vector::operator=( Vector const &a_rhs ) {
 
     if( this != &a_rhs ) {
         m_vector = a_rhs.m_vector;
+    }
+
+    return( *this );
+}
+
+/* *********************************************************************************************************//**
+ * Move assignment operator.
+ *
+ * @param a_rhs         [in]    The Vector to move from.
+ * @return                      Reference to *this*.
+ ***********************************************************************************************************/
+
+Vector &Vector::operator=( Vector &&a_rhs ) noexcept {
+
+    if( this != &a_rhs ) {
+        m_vector = std::move( a_rhs.m_vector );
     }
 
     return( *this );

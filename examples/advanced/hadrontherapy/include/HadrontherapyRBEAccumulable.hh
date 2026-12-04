@@ -29,7 +29,6 @@
 #define HADRONTHERAPYRBEACCUMULABLE_HH
 
 #include <G4VAccumulable.hh>
-
 #include <valarray>
 
 /**
@@ -50,16 +49,17 @@
  */
 class HadrontherapyRBEAccumulable : public G4VAccumulable
 {
-public:
+  public:
     HadrontherapyRBEAccumulable();
     HadrontherapyRBEAccumulable(const HadrontherapyRBEAccumulable& other) = default;
 
     // G4VAccumulable virtual methods
-    void Merge(const G4VAccumulable &rhs) override;
+    void Merge(const G4VAccumulable& rhs) override;
     void Reset() override;
 
     // Store information from a single step
-    void Accumulate(G4double E, G4double energyDeposit, G4double dX, G4int Z, G4int i, G4int j, G4int k);
+    void Accumulate(G4double E, G4double energyDeposit, G4double dX, G4int Z, G4int i, G4int j,
+                    G4int k);
 
     // Type alias for numerical arrays
     using array_type = std::valarray<G4double>;
@@ -73,13 +73,16 @@ public:
     // Verbosity, shared with HadrontherapyRBE
     G4int GetVerboseLevel() const;
 
-private:
+  private:
     /** @brief Helper function to get the 1D index in the 3D array */
-    inline G4int GetIndex(G4int i, G4int j, G4int k) const {return (i * fVoxelsAlongY + j) * fVoxelsAlongZ + k; }
+    inline G4int GetIndex(G4int i, G4int j, G4int k) const
+    {
+      return (i * fVoxelsAlongY + j) * fVoxelsAlongZ + k;
+    }
 
     // Apply configuration from the HadrontherapyRBE class and prepare matrices
     void Initialize();
-    G4bool fInitialized { false };
+    G4bool fInitialized{false};
 
     array_type fAlphaNumerator;
     array_type fBetaNumerator;
@@ -88,16 +91,12 @@ private:
 
     // How many voxels do we have?
     // ...along each axis
-     G4int fVoxelsAlongX;
+    G4int fVoxelsAlongX;
     G4int fVoxelsAlongY;
     G4int fVoxelsAlongZ;
 
     // ...and in total
     size_t fVoxels;
-
-  
-
-
 };
 
-#endif // HADRONTHERAPYRBEACCUMULABLE_HH
+#endif  // HADRONTHERAPYRBEACCUMULABLE_HH

@@ -26,4 +26,3 @@ if(UNIX)
 endif()
 
 geant4_module_link_libraries(G4UIcore PUBLIC G4globman G4intercoms)
-

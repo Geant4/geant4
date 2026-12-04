@@ -98,5 +98,3 @@ add_custom_target(P02 DEPENDS exampleP02)
 install(TARGETS exampleP02 DESTINATION bin)
 install(TARGETS ExP02ClassesDict DESTINATION lib)
 install(FILES ${PROJECT_BINARY_DIR}/ExP02Classes_rdict.pcm DESTINATION lib)
-
-

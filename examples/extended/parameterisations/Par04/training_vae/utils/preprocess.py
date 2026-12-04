@@ -66,7 +66,7 @@ def get_condition_arrays(geo, energy_particle, nb_events):
 
 # load_showers function loads events from a single geometry, a single energy and angle of primary particles
 """
-    - init_dir: the name of the directory which contains the HDF5 files 
+    - init_dir: the name of the directory which contains the HDF5 files
     - geo : name of the calorimeter geometry (eg: SiW, SciPb)
     - energy_particle : energy of the primary particle in GeV units
     - angle_particle : angle of the primary particle in degrees

@@ -26,8 +26,8 @@
 /// \file RadiatorDescription.hh
 /// \brief Definition of the RadiatorDescription class
 
-#ifndef RadiatorDescription_h
-#define RadiatorDescription_h 1
+#ifndef RADIATORDESCRIPTION_H
+#define RADIATORDESCRIPTION_H
 
 #include "globals.hh"
 

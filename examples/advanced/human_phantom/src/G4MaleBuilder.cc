@@ -28,47 +28,50 @@
 // Authors (since 2007): S. Guatelli, University of Wollongong, Australia
 //
 //
-#include"G4MaleBuilder.hh"
-//#include "G4MIRDBodyFactory.hh"
-//#include "G4ORNLMaleBodyFactory.hh"
+#include "G4MaleBuilder.hh"
+// #include "G4MIRDBodyFactory.hh"
+// #include "G4ORNLMaleBodyFactory.hh"
 #include "G4VBodyFactory.hh"
 
 G4MaleBuilder::~G4MaleBuilder()
 {
   delete fBody;
-} 
+}
 
-void G4MaleBuilder::BuildMaleGenitalia(const G4String& colourName, G4bool solidVis, G4bool sensitivity)
+void G4MaleBuilder::BuildMaleGenitalia(const G4String& colourName, G4bool solidVis,
+                                       G4bool sensitivity)
 {
-if (fMotherVolume == nullptr)
-    G4Exception("G4PhantomBuilder::BuildMaleGenitalia()", "human_phantom0048", FatalException, "The world volume is missing !!!!!");
-  
-  G4cout <<"MotherVolume: " << fMotherVolume -> GetName()<< G4endl;
-  G4cout << "sensitivity : "<< sensitivity << G4endl; 
+  if (fMotherVolume == nullptr)
+    G4Exception("G4PhantomBuilder::BuildMaleGenitalia()", "human_phantom0048", FatalException,
+                "The world volume is missing !!!!!");
 
-  fMaleGenitaliaVolume = fBody -> CreateOrgan("MaleGenitalia", fMotherVolume, colourName, solidVis, sensitivity); 
+  G4cout << "MotherVolume: " << fMotherVolume->GetName() << G4endl;
+  G4cout << "sensitivity : " << sensitivity << G4endl;
+
+  fMaleGenitaliaVolume =
+    fBody->CreateOrgan("MaleGenitalia", fMotherVolume, colourName, solidVis, sensitivity);
 }
 
-void G4MaleBuilder::BuildLeftTeste(const G4String& colourName, G4bool solidVis, G4bool sensitivity )
-{ 
+void G4MaleBuilder::BuildLeftTeste(const G4String& colourName, G4bool solidVis, G4bool sensitivity)
+{
   if (fMaleGenitaliaVolume == nullptr)
-    G4Exception("G4FemaleBuilder::BuildLeftTeste()", "human_phantom0049", FatalException, "The maleGenitaliaVolume volume is missing !!!!!");
+    G4Exception("G4FemaleBuilder::BuildLeftTeste()", "human_phantom0049", FatalException,
+                "The maleGenitaliaVolume volume is missing !!!!!");
 
-  G4cout <<"MotherVolume: " <<  fMotherVolume -> GetName()<< G4endl;
-  G4cout << "sensitivity : "<< sensitivity << G4endl; 
-  
-  fBody -> CreateOrgan("LeftTeste", fMaleGenitaliaVolume, colourName,solidVis, sensitivity); 
+  G4cout << "MotherVolume: " << fMotherVolume->GetName() << G4endl;
+  G4cout << "sensitivity : " << sensitivity << G4endl;
+
+  fBody->CreateOrgan("LeftTeste", fMaleGenitaliaVolume, colourName, solidVis, sensitivity);
 }
 
-void G4MaleBuilder::BuildRightTeste(const G4String& colourName, G4bool solidVis, G4bool sensitivity )
-{ 
+void G4MaleBuilder::BuildRightTeste(const G4String& colourName, G4bool solidVis, G4bool sensitivity)
+{
   if (fMaleGenitaliaVolume == nullptr)
-    G4Exception("G4FemaleBuilder::BuildRightTeste()", "human_phantom0050", FatalException, "The maleGenitaliaVolume volume is missing !!!!!");
+    G4Exception("G4FemaleBuilder::BuildRightTeste()", "human_phantom0050", FatalException,
+                "The maleGenitaliaVolume volume is missing !!!!!");
 
-  G4cout <<"MotherVolume: " <<  fMotherVolume -> GetName()<< G4endl;
-  G4cout << "sensitivity : "<< sensitivity << G4endl; 
-  
-  fBody -> CreateOrgan("RightTeste", fMaleGenitaliaVolume, colourName,solidVis, sensitivity); 
+  G4cout << "MotherVolume: " << fMotherVolume->GetName() << G4endl;
+  G4cout << "sensitivity : " << sensitivity << G4endl;
+
+  fBody->CreateOrgan("RightTeste", fMaleGenitaliaVolume, colourName, solidVis, sensitivity);
 }
-
-

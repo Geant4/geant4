@@ -6,6 +6,13 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-09-28 I. Hrivnacova (AuNP-V11-04-01)
+- README.md: documented AuNP_chemistry.mac.
+
+## 2026-07-08 Dousatsu Sakata (AuNP-V11-04-00)
+- Added macros for physics test and chemistry test.
+- Changed the name of the analysis code (plot.C to plot_physics.C)
+
 ## 2025-11-10 Gabriele Cosmo (AuNP-V11-03-01)
 - Fixed coding conventions for long lines in source.
 
@@ -42,5 +49,5 @@ It must **not** be used as a substitute for writing good git commit messages!
              Remove executable bit from files.
 
 11.05.2021 - D. Sakata; AuNP-V10-07-00
-             New example demonstrating the use of Geant4 
+             New example demonstrating the use of Geant4
              for nanoparticle radio-enhancement

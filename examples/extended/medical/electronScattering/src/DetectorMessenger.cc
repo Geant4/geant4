@@ -77,15 +77,18 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fMaterCmd) {
+  if (command == fMaterCmd)
+  {
     fDetector->SetMaterialScatter(newValue);
   }
 
-  if (command == fThickCmd) {
+  if (command == fThickCmd)
+  {
     fDetector->SetThicknessScatter(fThickCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fUpdateCmd) {
+  if (command == fUpdateCmd)
+  {
     fDetector->UpdateGeometry();
   }
 }

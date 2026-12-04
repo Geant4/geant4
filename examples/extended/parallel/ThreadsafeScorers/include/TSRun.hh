@@ -49,8 +49,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef tsrun_h
-#define tsrun_h 1
+#ifndef TSRUN_H
+#define TSRUN_H
 
 #include "G4ConvergenceTester.hh"
 #include "G4Event.hh"

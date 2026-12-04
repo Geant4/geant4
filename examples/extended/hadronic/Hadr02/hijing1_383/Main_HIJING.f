@@ -9,16 +9,16 @@
       COMMON/RANSEED/NSEED
       SAVE  /RANSEED/
 C
-C       
+C
 C....initialize HIJING for Au+Au collisions at c.m. energy of 200 GeV:
 c        FRAME="CMS"
 c        PROJ="A"
 c	TARG="A"
-        IAP=1     
-	IZP=1       
-	IAT=197      
-	IZT=79    
-        EFRM=200.0   !GeV 
+        IAP=1
+	IZP=1
+	IAT=197
+	IZT=79
+        EFRM=200.0   !GeV
         N_EVENT=100
         IHPR2(10)=0
 c       ---------------------------------------------------------
@@ -30,7 +30,7 @@ c        initialize HIJING for geant4
 	IHNT2(5)=211   !pi+
 	IHNT2(6)=0
 cc     --------------Ap>1----------------------
-         
+
         HINT1(8)=MAX(ULMASS(2112),ULMASS(2212))
         HINT1(9)=HINT1(8)
         write(*,*)'mass at the beginning',HINT1(8), HINT1(9)
@@ -38,7 +38,7 @@ cc---------------------------------------------
         if(IHNT2(5).ne.0) then
         HINT1(8)=ULMASS(IHNT2(5))
         endif
-	
+
 c        write(*,*)'modified mass',HINT1(8)
 c
 c
@@ -55,7 +55,7 @@ C*** initialize HIJING
 c        CALL HIJSET(EFRM,FRAME,PROJ,TARG,IAP,IZP,IAT,IZT)
          CALL HIJSET(EFRM,IAP,IZP,IAT,IZT)
 c         CALL HIJSET(EFRM)
-        
+
           write(*,*)'Sjet=', HINT1(11),'mb','Stot=',HINT1(13),'mb'
 C
 C....set BMIN=0 and BMAX=0.0 for central interaction
@@ -68,7 +68,7 @@ c         CALL HIJING(FRAME,BMIN,BMAX)
          WRITE(*,*) IE,NATT,EATT
  200  continue
       STOP
-      END 
+      END
 
 c	FUNCTION RAN(NSEED)
 c	RAN=RLU(NSEED)

@@ -65,7 +65,23 @@ using namespace G4InuclSpecialFunctions;
 
 // Cut-offs and iteration limits for generation
 
+//
+// JVY, Oct 2026: maxCosTheta is a bit misleading variable's name
+//                because sometimes it's used to cut on cos(theta)
+//                and sometimes to cut on sin(theta)
+//                see e.g. GenerateCosTheta, the As11_2 part of it
+//
 const G4double G4CascadeFinalStateAlgorithm::maxCosTheta = 0.9999;
+//
+// JVY, Oct 2026: we introduce additional variable maxSinTheta=0.9999999
+//                to use in the updated algorithm to generate the polar angle
+//                for 4-or-more body final state (GenerateCosTheta)
+//                use of the 0.9999 cut on sin(theta) is causing a deep at |cos(theta)|<0.014
+//                however, we prefer not to change the historic value used in As11_2
+//                because we do not want to disturn the 11.2-like behavior of the algorithm
+//
+const G4double G4CascadeFinalStateAlgorithm::maxSinTheta = 0.9999999;
+
 const G4double G4CascadeFinalStateAlgorithm::oneOverE = 0.3678794;
 const G4double G4CascadeFinalStateAlgorithm::small = 1.e-10;
 const G4int G4CascadeFinalStateAlgorithm::itry_max = 10;
@@ -440,13 +456,35 @@ G4double G4CascadeFinalStateAlgorithm::GenerateCosTheta(G4int ptype, G4double pm
   // Throw multi-body distribution
   if (G4HadronicParameters::Instance()->IsBertiniAngularEmissionsAs11_2())
   {
-    // JVY, Apr 2026: Note that this is "sampling by pt" which is detrived
+    // JVY, Apr 2026: Note that this is "sampling by pt" which is derived
     //                from experimental data as available in 1960s,
-    //                and is meant to also take into ccount correlations
+    //                and is meant to also take into account correlations
     //                between momentum and polar angle;
     //                details: https://www.actaphys.uj.edu.pl/fulltext?series=T&vol=36&no=3&page=415
     //
+    // JVY, Oct 2026: To be more specific, in the original 1960s implementation
+    //                the momentum p and the polar angle theta were generated independetly
+    //                from their respective empiric parametrizations,
+    //                and the pT distribution is used only as a correlation
+    //                check on the (p, theta) pair.
+    //                With such approach there is no mathematical requirement
+    //                the accepted angular distribution to vanish near cos(theta)=0.
+    //                Later on (not exactly know when) the original polynomial
+    //                parametrization for theta was abandoned, and the pT distribution
+    //                became the principle parametrization for modeling theta via
+    //                sampling sin(theta) uniformly and appling the pT-basedrejection.
+    //                After conversion to cos(theta), the acceptance probability is suppressed
+    //                as cos(theta) -> 0 (sin(theta) -> 1).
+    //                In other words, the unphysical deep around cos(theta)=0 results
+    //                from the combination of the sampling measure and the pT acceptance weight,
+    //                and is not a physical feature of the pT-parametrization.
+    //
     G4double p0 = ptype < 3 ? 0.36 : 0.25;  // Nucleon vs. everything else
+    //
+    // JVY, Oct 2026: Here alf is the normalization constant.
+    //                But it's NOT actually needed because it cancells out
+    //                in comparison (salf > s2) as both are calculated using alf
+    //
     G4double alf = 1.0 / p0 / (p0 - (pmod + p0) * G4Exp(-pmod / p0));
     G4double sinth = 2.0;
     G4int itry1 = -1; /* Loop checking 08.06.2015 MHK */
@@ -475,42 +513,99 @@ G4double G4CascadeFinalStateAlgorithm::GenerateCosTheta(G4int ptype, G4double pm
   }
   else
   {
+    // JVY, Oct 2026: This comment below is from Geant4 10.3 when they made
+    //                the first attempt to correct the deep around cos(thet)=0
     // Sample costheta directly from exp(-a*pmod*(1 - costheta) )
     // Previous method sampled from a*sintheta*exp(-a*sintheta),
     //   converted to costheta and (incorrectly) reflected around 180 degrees
     //
     G4double p0 = ptype < 3 ? 0.36 : 0.25;  // 0.36 for nucleon, 0.25 for all others
+    //
     // JVY, Apr 2026: This approach is not exactly "sampling by pt";
     //                it does not seem to work as it induces some unohysical shapes
     //                e.g., in the spectra of secondary pions produced in backward hemisphere
     // G4double alf = 3.*pmod/p0;
     // return G4Log(G4UniformRand()*(G4Exp(2.*alf) - 1.) + 1.)/alf - 1.;
     //
-    // JVY, Apr 2026: sample -1<cos(theta)<1 and calculate sin(theta);
-    //                otherwise keep the original algorithm of "sampling by pt"
-    G4double alf = 1.0 / p0 / (p0 - (pmod + p0) * G4Exp(-pmod / p0));
+    // JVY Oct 2026: This attempt samples cos(theta) uniformly from (1,1).
+    //               However, this means that sin(theta)=sqrt(1-cos(theta)*cos(theta)
+    //               is no longer distributed uniformly, and so isn't pt anymore.
+    //               The rejection algorithm is alightly adjusted but it's still
+    //               based on pT as before.
+    //               It was touched upon, together with a number of benchmark results
+    //               at the Geant4 Hadronic group meeting on 9/16/2026:
+    // https://indico.cern.ch/event/1721047/contributions/7274289/attachments/3344228/5994687/G4HAD-BertiniFSG-11.4.r08-Sept2026.pdf
+    //
     G4double sinth = 2.0;
-    G4int itry1 = -1; /* Loop checking, originally by MHK on 08.06.2015 */
+    G4int itry1 = -1;
+
     G4double costh = -2.;
-    while (std::fabs(sinth) > maxCosTheta && ++itry1 < itry_max)
+
+    while (std::fabs(sinth) > maxSinTheta && ++itry1 < itry_max)
     {
-      costh = -1. + 2. * G4UniformRand();
-      G4double s1 = pmod * std::sqrt(1. - costh * costh);
-      G4double cth2 = -1. + 2. * G4UniformRand();
-      G4double s2 = alf * oneOverE * p0 * std::sqrt(1. - cth2 * cth2);
-      G4double salf = s1 * alf * G4Exp(-s1 / p0);
-      if (salf > s2) sinth = s1 / pmod;
+      // Generate cos(theta) uniformly in (-1,1)
+      //
+      costh = 1.0 - 2.0 * G4UniformRand();
+
+      // Calculate transverse momentum
+      // (distributed 0<=pT<=pmod but contrary to 11.2, no longer uniformly)
+      //
+      G4double s1 = pmod * std::sqrt(1.0 - costh * costh);
+
+      // Maximum of pT * exp(-pT/p0) in the allowed range
+      //
+      G4double ptmax = std::min(pmod * maxCosTheta, p0);
+      G4double wmax = ptmax * G4Exp(-ptmax / p0);
+
+      // Rejection weight
+      //
+      G4double weight = s1 * G4Exp(-s1 / p0);
+
+      if (weight > wmax * G4UniformRand())
+      {
+        sinth = s1 / pmod;
+      }
     }
+
     if (itry1 == itry_max)
     {
       if (GetVerboseLevel() > 2)
         G4cout << " high energy angles generation: itry1 " << itry1 << G4endl;
+
       sinth = 0.5 * G4UniformRand();
       costh = std::sqrt(1.0 - sinth * sinth);
       if (G4UniformRand() > 0.5) costh = -costh;
     }
+
     return costh;
-  }
+
+    /*
+        // JVY, Apr 2026: sample -1<cos(theta)<1 and calculate sin(theta);
+        //                otherwise keep the original algorithm of "sampling by pt"
+        G4double alf = 1.0 / p0 / (p0 - (pmod + p0) * G4Exp(-pmod / p0));
+        G4double sinth = 2.0;
+        G4int itry1 = -1; // Loop checking, originally by MHK on 08.06.2015
+        G4double costh = -2.;
+        while (std::fabs(sinth) > maxCosTheta && ++itry1 < itry_max)
+        {
+          costh = -1. + 2. * G4UniformRand();
+          G4double s1 = pmod * std::sqrt(1. - costh * costh);
+          G4double cth2 = -1. + 2. * G4UniformRand();
+          G4double s2 = alf * oneOverE * p0 * std::sqrt(1. - cth2 * cth2);
+          G4double salf = s1 * alf * G4Exp(-s1 / p0);
+          if (salf > s2) sinth = s1 / pmod;
+        }
+        if (itry1 == itry_max)
+        {
+          if (GetVerboseLevel() > 2)
+            G4cout << " high energy angles generation: itry1 " << itry1 << G4endl;
+          sinth = 0.5 * G4UniformRand();
+          costh = std::sqrt(1.0 - sinth * sinth);
+          if (G4UniformRand() > 0.5) costh = -costh;
+        }
+        return costh;
+    */
+  }  // endif for 11.2 vs later versions
 }
 
 // SPECIAL:  Generate N-body phase space using Kopylov algorithm

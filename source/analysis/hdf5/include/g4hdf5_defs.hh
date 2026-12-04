@@ -31,7 +31,7 @@
 
 #include "g4hntools_defs.hh"
 
-#include "toolx/hdf5/ntuple"
+#include "toolx/hdf5/ntuple.hh"
 
 // Hdf5 output specific types
 using G4Hdf5Ntuple = toolx::hdf5::ntuple;

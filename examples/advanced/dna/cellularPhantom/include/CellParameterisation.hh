@@ -40,34 +40,30 @@
 // doi: 110.1088/0031-9155/57/8/2189
 // -----------------------------------------------------------------------------
 
-#ifndef CellParameterisation_H
-#define CellParameterisation_H 1
+#ifndef CELLPARAMETERISATION_H
+#define CELLPARAMETERISATION_H
 
+#include "G4LogicalVolume.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4VPVParameterisation.hh"
 #include "G4VPhysicalVolume.hh"
-#include "G4LogicalVolume.hh"
 #include "G4VisAttributes.hh"
-#include "G4SystemOfUnits.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class CellParameterisation : public G4VPVParameterisation
 {
   public:
-
-    explicit CellParameterisation
-      (G4String fileName,
-       G4Material *RedMat, G4Material *GreenMat, G4Material *BlueMat,
-       G4double shiftX, G4double shiftY, G4double shiftZ);
+    explicit CellParameterisation(G4String fileName, G4Material* RedMat, G4Material* GreenMat,
+                                  G4Material* BlueMat, G4double shiftX, G4double shiftY,
+                                  G4double shiftZ);
 
     ~CellParameterisation() override;
 
-    void ComputeTransformation
-      (const G4int copyNo, G4VPhysicalVolume *physVol) const override;
+    void ComputeTransformation(const G4int copyNo, G4VPhysicalVolume* physVol) const override;
 
-    G4Material *ComputeMaterial (const G4int copyNo,
-                                       G4VPhysicalVolume *physVol,
-                                 const G4VTouchable *) override;
+    G4Material* ComputeMaterial(const G4int copyNo, G4VPhysicalVolume* physVol,
+                                const G4VTouchable*) override;
 
     inline auto GetPhantomTotalPixels() const { return fPhantomTotalPixels; }
 
@@ -83,23 +79,19 @@ class CellParameterisation : public G4VPVParameterisation
     inline auto GetGreenMass() const { return fGreenMass; }
     inline auto GetBlueMass() const { return fBlueMass; }
 
-    //inline auto GetVoxelThreeVector(G4int i) const { return fMapCell[i]; }
-    //inline auto GetVoxelThreeVectorPixel(G4int i) const { return fMapCellPxl[i]; }
+    // inline auto GetVoxelThreeVector(G4int i) const { return fMapCell[i]; }
+    // inline auto GetVoxelThreeVectorPixel(G4int i) const { return fMapCellPxl[i]; }
     inline auto GetVoxelThreeVectorOriginal(G4int i) const { return fMapCellOriginal[i]; }
 
     inline auto GetMaterial(G4int i) const { return fMaterial[i]; }
 
     // Singleton
-    static CellParameterisation *Instance()
-    {
-      return gInstance;
-    }
+    static CellParameterisation* Instance() { return gInstance; }
 
   private:
-
     void Initialize(const G4String&);
 
-    static CellParameterisation *gInstance;
+    static CellParameterisation* gInstance;
 
     G4double fDimCellBoxX = 0;
     G4double fDimCellBoxY = 0;
@@ -109,23 +101,23 @@ class CellParameterisation : public G4VPVParameterisation
     G4double fSizeRealY = 0;
     G4double fSizeRealZ = 0;
 
-    G4Material *fRedMaterial = nullptr;
-    G4Material *fGreenMaterial = nullptr;
-    G4Material *fBlueMaterial = nullptr;
+    G4Material* fRedMaterial = nullptr;
+    G4Material* fGreenMaterial = nullptr;
+    G4Material* fBlueMaterial = nullptr;
 
     G4double fShiftX = 0.;
     G4double fShiftY = 0.;
     G4double fShiftZ = 0.;
 
-    G4VisAttributes *fRedAttributes = nullptr;
-    G4VisAttributes *fGreenAttributes = nullptr;
-    G4VisAttributes *fBlueAttributes = nullptr;
+    G4VisAttributes* fRedAttributes = nullptr;
+    G4VisAttributes* fGreenAttributes = nullptr;
+    G4VisAttributes* fBlueAttributes = nullptr;
 
-    G4ThreeVector *fMapCell = nullptr; // VOXEL COORDINATES
-    G4ThreeVector *fMapCellPxl = nullptr;// VOXEL COORDINATES IN PIXEL, NO SHIFT
-    G4ThreeVector *fMapCellOriginal = nullptr; // VOXEL COORDINATES (original space)
+    G4ThreeVector* fMapCell = nullptr;  // VOXEL COORDINATES
+    G4ThreeVector* fMapCellPxl = nullptr;  // VOXEL COORDINATES IN PIXEL, NO SHIFT
+    G4ThreeVector* fMapCellOriginal = nullptr;  // VOXEL COORDINATES (original space)
 
-    G4int    *fMaterial = nullptr; // MATERIAL
+    G4int* fMaterial = nullptr;  // MATERIAL
 
     G4int fPhantomTotalPixels = 0;
     G4int fRedTotalPixels = 0;

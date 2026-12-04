@@ -26,8 +26,8 @@
 /// \file F04StepMax.hh
 /// \brief Definition of the F04StepMax class
 
-#ifndef F04StepMax_h
-#define F04StepMax_h 1
+#ifndef F04STEPMAX_H
+#define F04STEPMAX_H
 
 #include "G4ParticleDefinition.hh"
 #include "G4Step.hh"

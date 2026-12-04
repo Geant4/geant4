@@ -37,8 +37,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef TrackerHit_h
-#define TrackerHit_h 1
+#ifndef TRACKERHIT_H
+#define TRACKERHIT_H
 
 #include "G4THitsCollection.hh"
 #include "G4ThreeVector.hh"

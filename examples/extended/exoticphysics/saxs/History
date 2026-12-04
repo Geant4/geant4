@@ -5,6 +5,9 @@ which **must** added in reverse chronological order (newest at the top). It must
 be used as a substitute for writing good git commit messages!
 
 
+## 2026-09-28 I. Hrivnacova (saxs-V11-04-00)
+- README.md: documented geom.mac.
+
 ## 2021-12-10 Ben Morgan (saxs-V11-00-00)
 - Change to new Markdown History format
 
@@ -38,4 +41,3 @@ Nov 2, 2020, G. Paternò and L. Pandola (saxs-V10-06-01)
 
 Oct 13, 2020, G. Paternò and L. Pandola (saxs-V10-06-00)
 - First import.
-

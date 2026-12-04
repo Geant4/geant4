@@ -94,7 +94,8 @@ void DetectorConstruction0::SetMaterial(const G4String& materialName)
   auto nistManager = G4NistManager::Instance();
 
   auto newMaterial = nistManager->FindOrBuildMaterial(materialName);
-  if (!newMaterial) {
+  if (!newMaterial)
+  {
     G4cerr << "Material " << materialName << " not found." << G4endl;
     G4cerr << "The box material was not changed." << G4endl;
     return;

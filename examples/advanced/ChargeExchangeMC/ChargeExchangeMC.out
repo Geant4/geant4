@@ -10,7 +10,7 @@
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -132,7 +132,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -305,6 +304,32 @@ CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -318,6 +343,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 TeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -330,6 +368,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -362,6 +439,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -554,6 +657,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -817,7 +946,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -906,606 +1035,606 @@ Index : 9     used in the geometry : Yes
 ==================================================================
 
 ### Run 0 starts.
-Event 863
+Event 1327
  --- Track Points
-       monitor : pi- [1,bp] 723.2 MeV :  -1.263 -8.303 -1.25 mm  [-0.001448, -0.007095, 1]
-        target : pi- [1,bp] 721.8 MeV :  3.137 3.894 -1.068 cm  [-0.6419, -0.7667, -0.008152]
-               : eta [8,op] 346.8 MeV :  2.031 2.573 -1.082 cm  [-0.3625, -0.932, 0.004417]
-               : neutron [9,np] 408 MeV :  2.031 2.573 -1.082 cm  [-0.8261, -0.5632, -0.01762]
-               : gamma [11,opdp] 369.6 MeV :  2.031 2.573 -1.082 cm  [0.4121, -0.9103, -0.03921]
-               : gamma [10,opdp] 278.8 MeV :  2.031 2.573 -1.082 cm  [-0.9972, 0.04755, 0.05748]
-        vc (l) : gamma [11,opdp] 369.6 MeV :  2.254 -3.445 -0.25 cm  [-0.01119, -0.03921, 0.9992]
-        vc (r) : gamma [10,opdp] 278.8 MeV :  10.05 2.456 -0.25 cm  [0.2122, 0.05748, 0.9755]
-       cal (l) : gamma [11,opdp] 369.6 MeV :  2.24 -3.494 -15 cm  [-0.01119, -0.03921, 0.9992]
-       cal (r) : gamma [10,opdp] 278.8 MeV :  10.32 2.53 -15 cm  [0.2122, 0.05748, 0.9755]
+       monitor : pi- [1,bp] 730.1 MeV :  0.3336 -1.107 -0.125 cm  [-0.01756, -0.001683, 0.9998]
+        target : pi- [1,bp] 729.5 MeV :  3.104 3.92 -1.189 cm  [-0.656, -0.7548, -0.00355]
+               : eta [3,op] 248.1 MeV :  1.281 1.823 -1.199 cm  [-0.1828, -0.9823, -0.04136]
+               : neutron [4,np] 530.4 MeV :  1.281 1.823 -1.199 cm  [-0.8165, -0.5772, 0.01301]
+               : gamma [6,opdp] 234.9 MeV :  1.281 1.823 -1.199 cm  [-0.941, 0.3319, -0.06591]
+               : gamma [5,opdp] 366.5 MeV :  1.281 1.823 -1.199 cm  [0.4793, -0.8775, 0.01424]
+        vc (l) : gamma [5,opdp] 366.5 MeV :  5.742 -0.3446 -0.25 cm  [0.06352, 0.01424, 0.9979]
+        vc (r) : gamma [6,opdp] 234.9 MeV :  -6.7 -5.142 -0.25 cm  [-0.07702, -0.06591, 0.9948]
+       cal (l) : gamma [5,opdp] 366.5 MeV :  5.821 -0.3267 -15 cm  [0.06352, 0.01424, 0.9979]
+       cal (r) : gamma [6,opdp] 234.9 MeV :  -6.796 -5.225 -15 cm  [-0.07702, -0.06591, 0.9948]
       ---
-      angle between the eta decay products : 117.163 deg
+      angle between the eta decay products : 138.005 deg
  --- Triggered angular ranges: 
-                  3 [ 0.6000,  0.4000)
+                  7 [-0.2000, -0.4000)
  --- Production model data: 
-       Incident particle       (LAB) : pi- 0.9678 -5.6569 721.0071 MeV -- 734.4141 MeV
-                               (SCM) : pi- 0.6016 -3.5167 448.2208 MeV -- 469.4618 MeV
-       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton -0.6016 3.5167 -448.2208 MeV -- 1.0398 GeV
-       Output particle         (LAB) : eta 111.4323 1.5317 328.3618 MeV -- 648.3778 MeV
-                               (SCM) : eta 111.0643 3.6828 54.1842 MeV -- 561.6383 MeV
-       Nucleus output particle (LAB) : neutron -110.4645 -7.1886 392.6453 MeV -- 1.0243 GeV
-                               (SCM) : neutron -111.0643 -3.6828 -54.1842 MeV -- 947.6644 MeV
- --- Reconstructed data: 
-       -- entry points:
-              left: 2.95868 -3.41174 -15 cm 
-             right: 10.0005 3.24704 -15 cm 
-            target: 0 0 0 fm 
-       -- the angle: 123.453 deg
-       -- mass of the output particle: 523.737 MeV
-       -- mass of the nucleus output particle: 977.161 MeV
-       -- production model data: 
-       Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
-                               (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
-       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
-       Output particle         (LAB) : eta 96.0037 -5.1513 275.2302 MeV -- 599.4123 MeV
-                               (SCM) : eta 96.0037 -5.1513 16.6542 MeV -- 532.7483 MeV
-       Nucleus output particle (LAB) : neutron -96.0037 5.1513 454.7698 MeV -- 1.0821 GeV
-                               (SCM) : neutron -96.0037 5.1513 -16.6542 MeV -- 982.0203 MeV
-       -- triggered angular ranges: 
-                  5 [ 0.2000,  0.0000)
- --- Energy Deposit
-       monitor : 1.06407 MeV
-        vc (l) : 223.018 keV
-        vc (r) : 0 eV 
-       cal (l) : 337.278 MeV
-         0         0         0         0         0         0
-     0.682     1.927    0.9327     6.843         0         0
-     1.149     4.079     300.8     3.043    0.4894         0
-     0.595     1.575     10.39     2.811     1.988         0
-       cal (r) : 262.134 MeV
-     1.337     4.087    0.6963         0         0     2.579
-     136.3     113.2    0.5209         0         0         0
-     1.129       1.8         0         0         0         0
-         0    0.1387    0.3314         0         0         0
-Event 2674
- --- Track Points
-       monitor : pi- [1,bp] 726.5 MeV :  -0.7828 1.941 -0.125 cm  [-0.002389, -0.0009785, 1]
-        target : pi- [1,bp] 726 MeV :  2.491 4.335 1.944 cm  [-0.6446, -0.7645, 0.0006156]
-               : eta [3,op] 287.1 MeV :  -3.532 -2.809 1.95 cm  [-0.9165, -0.3993, 0.02483]
-               : neutron [4,np] 483.8 MeV :  -3.532 -2.809 1.95 cm  [-0.4192, -0.9078, -0.01485]
-               : gamma [6,opdp] 229.6 MeV :  -3.532 -2.809 1.95 cm  [0.509, -0.8608, -4.969e-05]
-               : gamma [5,opdp] 389 MeV :  -3.532 -2.809 1.95 cm  [-0.9768, 0.2133, 0.01835]
-        vc (l) : gamma [6,opdp] 229.6 MeV :  1.267 1.947 -0.25 cm  [0.09754, -4.969e-05, 0.9952]
-        vc (r) : gamma [5,opdp] 389 MeV :  6.252 2.981 -0.25 cm  [0.04677, 0.01835, 0.9987]
-       cal (l) : gamma [6,opdp] 229.6 MeV :  1.389 1.947 -15 cm  [0.09754, -4.969e-05, 0.9952]
-       cal (r) : gamma [5,opdp] 389 MeV :  6.311 3.004 -15 cm  [0.04677, 0.01835, 0.9987]
-      ---
-      angle between the eta decay products : 132.907 deg
- --- Triggered angular ranges: 
-                  6 [ 0.0000, -0.2000)
- --- Production model data: 
-       Incident particle       (LAB) : pi- -0.9183 -0.0560 723.7179 MeV -- 737.0538 MeV
-                               (SCM) : pi- -0.5703 -0.0348 449.4176 MeV -- 470.5915 MeV
+       Incident particle       (LAB) : pi- -13.0738 -3.3608 728.7025 MeV -- 742.0710 MeV
+                               (SCM) : pi- -8.1019 -2.0827 451.5827 MeV -- 472.7333 MeV
        Nucleus particle        (LAB) : proton 0.0000 -0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton 0.5703 0.0348 -449.4176 MeV -- 1.0404 GeV
-       Output particle         (LAB) : eta -127.8628 7.1276 256.9196 MeV -- 618.5145 MeV
-                               (SCM) : eta -127.5223 7.1483 -11.3700 MeV -- 562.6678 MeV
-       Nucleus output particle (LAB) : neutron 126.9444 -7.1836 466.7983 MeV -- 1.0568 GeV
-                               (SCM) : neutron 127.5223 -7.1483 11.3700 MeV -- 948.2750 MeV
+                               (SCM) : proton 8.1019 2.0827 -451.5827 MeV -- 1.0413 GeV
+       Output particle         (LAB) : eta 121.8985 -10.2609 215.8320 MeV -- 601.4156 MeV
+                               (SCM) : eta 126.6708 -9.0341 -50.1628 MeV -- 564.6204 MeV
+       Nucleus output particle (LAB) : neutron -134.9723 6.9001 512.8705 MeV -- 1.0789 GeV
+                               (SCM) : neutron -126.6708 9.0341 50.1628 MeV -- 949.4348 MeV
  --- Reconstructed data: 
        -- entry points:
-              left: 2.45516 2.47329 -15 cm 
-             right: 4.02837 3.13093 -15 cm 
+              left: 7.52494 -0.473017 -15 cm 
+             right: -8.66074 -5.25326 -15 cm 
             target: 0 0 0 fm 
-       -- the angle: 128.246 deg
-       -- mass of the output particle: 550.386 MeV
-       -- mass of the nucleus output particle: 935.674 MeV
+       -- the angle: 144.984 deg
+       -- mass of the output particle: 550.71 MeV
+       -- mass of the nucleus output particle: 930.572 MeV
        -- production model data: 
        Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
                                (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
        Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
                                (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
-       Output particle         (LAB) : eta -138.3467 30.5037 283.4550 MeV -- 635.0917 MeV
-                               (SCM) : eta -138.3467 30.5037 8.5895 MeV -- 568.3912 MeV
-       Nucleus output particle (LAB) : neutron 138.3467 -30.5037 446.5450 MeV -- 1.0464 GeV
-                               (SCM) : neutron 138.3467 -30.5037 -8.5895 MeV -- 946.3774 MeV
+       Output particle         (LAB) : eta 122.9894 -22.7713 177.0780 MeV -- 591.8472 MeV
+                               (SCM) : eta 122.9894 -22.7713 -88.6556 MeV -- 571.6522 MeV
+       Nucleus output particle (LAB) : neutron -122.9894 22.7713 552.9220 MeV -- 1.0896 GeV
+                               (SCM) : neutron -122.9894 22.7713 88.6556 MeV -- 943.1164 MeV
        -- triggered angular ranges: 
-                  5 [ 0.2000,  0.0000)
- --- Energy Deposit
-       monitor : 354.301 keV
-        vc (l) : 0 eV 
-        vc (r) : 0 eV 
-       cal (l) : 232.197 MeV
-         0         0     3.481     1.324         0         0
-         0     2.267     207.7     4.723         0         0
-         0         0     11.99    0.2694         0         0
-         0         0    0.4182         0         0         0
-       cal (r) : 402.895 MeV
-         0     1.869     3.952    0.4538     2.159         0
-         0     238.5     125.9     21.87    0.7367         0
-         0     2.244     4.075     1.121         0         0
-         0         0         0         0         0         0
-Event 6006
- --- Track Points
-       monitor : pi- [1,bp] 733.3 MeV :  -8.194 9.903 -1.25 mm  [0.01364, -0.009394, 0.9999]
-        target : pi- [1,bp] 732.8 MeV :  2.88 4.087 0.7457 cm  [-0.6319, -0.775, -0.007795]
-               : eta [7,op] 309.1 MeV :  -3.328 -3.536 0.6582 cm  [-0.2282, -0.9689, 0.09528]
-               : neutron [8,np] 473.3 MeV :  -3.328 -3.536 0.6582 cm  [-0.8219, -0.5644, -0.07689]
-               : gamma [10,opdp] 230.1 MeV :  -3.328 -3.536 0.6582 cm  [-0.9516, 0.3052, 0.03524]
-               : gamma [9,opdp] 399 MeV :  -3.328 -3.536 0.6582 cm  [0.3719, -0.9267, 0.0535]
-        vc (l) : gamma [9,opdp] 399 MeV :  -7.629 3.714 -0.25 cm  [-0.05458, 0.0535, 0.9971]
-        vc (r) : gamma [10,opdp] 230.1 MeV :  1.534 2.651 -0.25 cm  [-0.04851, 0.03524, 0.9982]
-       cal (l) : gamma [9,opdp] 399 MeV :  -7.697 3.781 -15 cm  [-0.05458, 0.0535, 0.9971]
-       cal (r) : gamma [10,opdp] 230.1 MeV :  1.473 2.695 -15 cm  [-0.04851, 0.03524, 0.9982]
-      ---
-      angle between the eta decay products : 129.412 deg
- --- Triggered angular ranges: 
-                  5 [ 0.2000,  0.0000)
- --- Production model data: 
-       Incident particle       (LAB) : pi- 12.2227 -6.9350 729.4524 MeV -- 742.8177 MeV
-                               (SCM) : pi- 7.5722 -4.2964 451.9094 MeV -- 473.0515 MeV
-       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton -7.5722 4.2964 -451.9094 MeV -- 1.0415 GeV
-       Output particle         (LAB) : eta 138.5033 29.4554 274.8091 MeV -- 629.0656 MeV
-                               (SCM) : eta 133.9365 32.0466 2.2635 MeV -- 564.9105 MeV
-       Nucleus output particle (LAB) : neutron -126.2805 -36.3904 454.6434 MeV -- 1.0520 GeV
-                               (SCM) : neutron -133.9365 -32.0466 -2.2635 MeV -- 949.6074 MeV
- --- Reconstructed data: 
-       -- entry points:
-              left: -7.85925 3.76896 -15 cm 
-             right: 0.83486 2.339 -15 cm 
-            target: 0 0 0 fm 
-       -- the angle: 121.482 deg
-       -- mass of the output particle: 551.752 MeV
-       -- mass of the nucleus output particle: 936.608 MeV
-       -- production model data: 
-       Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
-                               (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
-       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
-       Output particle         (LAB) : eta 123.2589 34.9135 325.1804 MeV -- 653.1343 MeV
-                               (SCM) : eta 123.2589 34.9135 46.2123 MeV -- 568.3112 MeV
-       Nucleus output particle (LAB) : neutron -123.2589 -34.9135 404.8196 MeV -- 1.0284 GeV
-                               (SCM) : neutron -123.2589 -34.9135 -46.2123 MeV -- 946.4574 MeV
-       -- triggered angular ranges: 
-                  4 [ 0.4000,  0.2000)
- --- Energy Deposit
-       monitor : 387.594 keV
-        vc (l) : 0 eV 
-        vc (r) : 0 eV 
-       cal (l) : 408.123 MeV
-         0         0    0.6451     9.141     45.14     1.595
-         0         0         0     11.56     334.6    0.3276
-         0         0         0    0.6016     1.586    0.1439
-         0         0         0     2.228         0    0.5244
-       cal (r) : 245.011 MeV
-         0    0.2513     4.233    0.6163         0         0
-         0         0     197.9     17.51    0.6106         0
-         0         0      4.53     19.36         0         0
-         0         0         0         0         0         0
-Event 6587
- --- Track Points
-       monitor : pi- [1,bp] 730.3 MeV :  2.535 -0.4745 -1.25 mm  [-0.001199, 0.0111, 0.9999]
-        target : pi- [1,bp] 729.6 MeV :  3.376 3.688 0.2434 cm  [-0.6435, -0.7653, 0.01077]
-               : eta [6,op] 311.7 MeV :  -3.026 -3.925 0.3505 cm  [-0.8917, -0.4338, -0.1291]
-               : neutron [7,np] 465.1 MeV :  -3.026 -3.925 0.3505 cm  [-0.406, -0.9079, 0.1041]
-               : gamma [9,opdp] 251.5 MeV :  -3.026 -3.925 0.3505 cm  [0.3376, -0.9413, -0.001136]
-               : gamma [8,opdp] 378.9 MeV :  -3.026 -3.925 0.3505 cm  [-0.9577, 0.2679, -0.1054]
-        vc (l) : gamma [9,opdp] 251.5 MeV :  -9.611 0.286 -0.25 cm  [-0.09187, -0.001136, 0.9958]
-        vc (r) : gamma [8,opdp] 378.9 MeV :  3.951 -5.677 -0.25 cm  [-0.0109, -0.1054, 0.9944]
-       cal (l) : gamma [9,opdp] 251.5 MeV :  -9.727 0.2846 -15 cm  [-0.09187, -0.001136, 0.9958]
-       cal (r) : gamma [8,opdp] 378.9 MeV :  3.937 -5.809 -15 cm  [-0.0109, -0.1054, 0.9944]
-      ---
-      angle between the eta decay products : 125.122 deg
- --- Triggered angular ranges: 
-                  5 [ 0.2000,  0.0000)
- --- Production model data: 
-       Incident particle       (LAB) : pi- 0.7809 8.2038 727.1230 MeV -- 740.4429 MeV
-                               (SCM) : pi- 0.4843 5.0874 450.9045 MeV -- 472.0390 MeV
-       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton -0.4843 -5.0874 -450.9045 MeV -- 1.0410 GeV
-       Output particle         (LAB) : eta -126.0045 -40.2325 282.2292 MeV -- 630.3189 MeV
-                               (SCM) : eta -126.2967 -43.3022 10.1513 MeV -- 563.9874 MeV
-       Nucleus output particle (LAB) : neutron 126.7854 48.4363 444.8938 MeV -- 1.0484 GeV
-                               (SCM) : neutron 126.2967 43.3022 -10.1513 MeV -- 949.0585 MeV
- --- Reconstructed data: 
-       -- entry points:
-              left: -10.1154 0.298498 -15 cm 
-             right: 3.23857 -6.07853 -15 cm 
-            target: 0 0 0 fm 
-       -- the angle: 117.222 deg
-       -- mass of the output particle: 503.174 MeV
-       -- mass of the nucleus output particle: 987.981 MeV
-       -- production model data: 
-       Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
-                               (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
-       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
-       Output particle         (LAB) : eta -110.7386 -34.5740 305.1641 MeV -- 599.8059 MeV
-                               (SCM) : eta -110.7386 -34.5740 49.6931 MeV -- 518.7595 MeV
-       Nucleus output particle (LAB) : neutron 110.7386 34.5740 424.8359 MeV -- 1.0817 GeV
-                               (SCM) : neutron 110.7386 34.5740 -49.6931 MeV -- 996.0092 MeV
-       -- triggered angular ranges: 
-                  4 [ 0.4000,  0.2000)
- --- Energy Deposit
-       monitor : 610.384 keV
-        vc (l) : 0 eV 
-        vc (r) : 0 eV 
-       cal (l) : 244.38 MeV
-         0         0         0         0         0    0.9418
-         0         0     1.237      1.02     181.8     11.99
-         0         0         0     2.143     21.53     18.99
-         0         0         0         0     0.425     4.346
-       cal (r) : 355.425 MeV
-         0         0         0         0         0         0
-         0     2.413    0.4225    0.3631         0         0
-         0     13.83      51.7     3.368         0         0
-         0     7.912     271.3     2.506     1.645         0
-Event 8638
- --- Track Points
-       monitor : pi- [1,bp] 733 MeV :  1.119 0.2193 -0.125 cm  [0.006743, -0.00762, 0.9999]
-        target : pi- [1,bp] 732.6 MeV :  4.126 2.824 -0.01887 cm  [-0.6368, -0.771, -0.008379]
-               : eta [4,op] 307.7 MeV :  -1.468 -3.953 -0.0908 cm  [-0.9149, -0.4034, -0.01326]
-               : neutron [5,np] 476.1 MeV :  -1.468 -3.953 -0.0908 cm  [-0.3828, -0.9238, -0.001131]
-               : gamma [7,opdp] 252.7 MeV :  -1.468 -3.953 -0.0908 cm  [0.2984, -0.9536, -0.04017]
-               : gamma [6,opdp] 375.6 MeV :  -1.468 -3.953 -0.0908 cm  [-0.9502, 0.3111, 0.01617]
-        vc (l) : gamma [7,opdp] 252.7 MeV :  -10.47 -2.354 -0.25 cm  [-0.1325, -0.04017, 0.9904]
-        vc (r) : gamma [6,opdp] 375.6 MeV :  1.008 0.8543 -0.25 cm  [-0.05459, 0.01617, 0.9984]
-       cal (l) : gamma [7,opdp] 252.7 MeV :  -10.63 -2.405 -15 cm  [-0.1325, -0.04017, 0.9904]
-       cal (r) : gamma [6,opdp] 375.6 MeV :  0.9395 0.8746 -15 cm  [-0.05459, 0.01617, 0.9984]
-      ---
-      angle between the eta decay products : 125.515 deg
- --- Triggered angular ranges: 
-                  5 [ 0.2000,  0.0000)
- --- Production model data: 
-       Incident particle       (LAB) : pi- 7.2562 -4.6170 730.1213 MeV -- 743.3915 MeV
-                               (SCM) : pi- 4.4943 -2.8596 452.2176 MeV -- 473.2959 MeV
-       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton -4.4943 2.8596 -452.2176 MeV -- 1.0416 GeV
-       Output particle         (LAB) : eta -135.8749 -4.0786 276.0406 MeV -- 628.3549 MeV
-                               (SCM) : eta -138.5841 -2.3547 3.4359 MeV -- 565.1333 MeV
-       Nucleus output particle (LAB) : neutron 143.1311 -0.5384 454.0807 MeV -- 1.0533 GeV
-                               (SCM) : neutron 138.5841 2.3547 -3.4359 MeV -- 949.7400 MeV
- --- Reconstructed data: 
-       -- entry points:
-              left: -9.74503 -2.24594 -15 cm 
-             right: 1.63345 1.74622 -15 cm 
-            target: 0 0 0 fm 
-       -- the angle: 119.25 deg
-       -- mass of the output particle: 455.5 MeV
-       -- mass of the nucleus output particle: 1.04754 GeV
-       -- production model data: 
-       Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
-                               (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
-       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
-       Output particle         (LAB) : eta -78.2267 0.2199 264.6630 MeV -- 532.5846 MeV
-                               (SCM) : eta -78.2267 0.2199 37.1295 MeV -- 463.6577 MeV
-       Nucleus output particle (LAB) : neutron 78.2267 -0.2199 465.3370 MeV -- 1.1489 GeV
-                               (SCM) : neutron 78.2267 -0.2199 -37.1295 MeV -- 1.0511 GeV
-       -- triggered angular ranges: 
-                  3 [ 0.6000,  0.4000)
- --- Energy Deposit
-       monitor : 387.016 keV
-        vc (l) : 0 eV 
-        vc (r) : 0 eV 
-       cal (l) : 231.32 MeV
-         0         0         0         0    0.5649         0
-         0         0         0    0.3744     14.77      8.02
-         0    0.4102     0.684     1.441     169.6     22.95
-         0         0         0     1.882         0     10.58
-       cal (r) : 301.265 MeV
-         0     2.997     5.049     1.141         0         0
-      1.33     1.411     231.1     34.99    0.5474         0
-         0    0.9072     10.13     8.099         0         0
-         0         0    0.4149     1.364     1.779         0
-Event 11889
- --- Track Points
-       monitor : pi- [1,bp] 734.3 MeV :  -0.5402 5.477 -1.25 mm  [-0.008602, -0.004359, 1]
-        target : pi- [1,bp] 733.8 MeV :  2.983 4.012 0.4457 cm  [-0.6487, -0.761, -0.003399]
-               : eta [5,op] 240.5 MeV :  -2.351 -2.247 0.4179 cm  [-0.9496, -0.3081, -0.05715]
-               : neutron [6,np] 542.1 MeV :  -2.351 -2.247 0.4179 cm  [-0.4533, -0.8911, 0.02173]
-               : gamma [8,opdp] 222.7 MeV :  -2.351 -2.247 0.4179 cm  [0.5945, -0.8023, -0.05386]
-               : gamma [7,opdp] 375.7 MeV :  -2.351 -2.247 0.4179 cm  [-0.9605, 0.2783, -0.004671]
-        vc (l) : gamma [8,opdp] 222.7 MeV :  8.702 -2.759 -0.25 cm  [0.1998, -0.05386, 0.9784]
-        vc (r) : gamma [7,opdp] 375.7 MeV :  1.626 0.1513 -0.25 cm  [-0.02019, -0.004671, 0.9998]
-       cal (l) : gamma [8,opdp] 222.7 MeV :  8.957 -2.828 -15 cm  [0.1998, -0.05386, 0.9784]
-       cal (r) : gamma [7,opdp] 375.7 MeV :  1.601 0.1455 -15 cm  [-0.02019, -0.004671, 0.9998]
-      ---
-      angle between the eta decay products : 142.563 deg
- --- Triggered angular ranges: 
                   8 [-0.4000, -0.6000)
- --- Production model data: 
-       Incident particle       (LAB) : pi- -5.0600 -1.9672 731.5835 MeV -- 744.7978 MeV
-                               (SCM) : pi- -3.1322 -1.2177 452.8630 MeV -- 473.8945 MeV
-       Nucleus particle        (LAB) : proton 0.0000 -0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton 3.1322 1.2177 -452.8630 MeV -- 1.0418 GeV
-       Output particle         (LAB) : eta -127.3439 -13.7476 203.6123 MeV -- 598.3445 MeV
-                               (SCM) : eta -125.5026 -13.0318 -62.6054 MeV -- 565.6792 MeV
-       Nucleus output particle (LAB) : neutron 122.2839 11.7804 527.9713 MeV -- 1.0847 GeV
-                               (SCM) : neutron 125.5026 13.0318 62.6054 MeV -- 950.0649 MeV
- --- Reconstructed data: 
-       -- entry points:
-              left: 9.94538 -4.01857 -15 cm 
-             right: 1.86866 -0.675232 -15 cm 
-            target: 0 0 0 fm 
-       -- the angle: 137.424 deg
-       -- mass of the output particle: 482.797 MeV
-       -- mass of the nucleus output particle: 1.01595 GeV
-       -- production model data: 
-       Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
-                               (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
-       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
-       Output particle         (LAB) : eta -96.3019 -17.1772 202.7027 MeV -- 532.6820 MeV
-                               (SCM) : eta -96.3019 -17.1772 -31.6975 MeV -- 493.6258 MeV
-       Nucleus output particle (LAB) : neutron 96.3019 17.1772 527.2973 MeV -- 1.1488 GeV
-                               (SCM) : neutron 96.3019 17.1772 31.6975 MeV -- 1.0211 GeV
-       -- triggered angular ranges: 
-                  7 [-0.2000, -0.4000)
  --- Energy Deposit
-       monitor : 378.72 keV
+       monitor : 439.168 keV
         vc (l) : 0 eV 
         vc (r) : 0 eV 
-       cal (l) : 204.555 MeV
-    0.1681         0         0         0         0         0
-      2.89         0         0         0         0         0
-     3.282     175.9    0.9673         0         0         0
-     3.132     17.63    0.6114         0         0         0
-       cal (r) : 328.127 MeV
-         0         0    0.6861         0         0         0
-         0         0     113.1     8.434    0.4774         0
-         0    0.6843     188.9     14.25         0         0
-         0    0.9918    0.4424    0.2127         0         0
-Event 13482
+       cal (l) : 360.772 MeV
+    0.8516         0    0.4071         0         0         0
+     1.286     152.4     9.919         0         0         0
+     5.466     134.2     54.38    0.4205         0         0
+         0    0.2446     0.521    0.6192         0         0
+       cal (r) : 231.075 MeV
+         0         0         0         0         0         0
+         0         0         0         0         0    0.4138
+         0         0         0     7.069     150.5     2.014
+         0         0         0      4.31     65.56     1.157
+Event 2753
  --- Track Points
-       monitor : pi- [1,bp] 731.4 MeV :  1.513 -1.454 -0.125 cm  [0.006848, 0.0008745, 1]
-        target : pi- [1,bp] 730.5 MeV :  4.326 2.507 -1.457 cm  [-0.6371, -0.7708, -0.0005411]
-               : eta [4,op] 313 MeV :  1.506 -0.9043 -1.459 cm  [-0.2412, -0.9652, -0.1006]
-               : neutron [5,np] 469 MeV :  1.506 -0.9043 -1.459 cm  [-0.8284, -0.5563, 0.06631]
-               : gamma [7,opdp] 399.1 MeV :  1.506 -0.9043 -1.459 cm  [0.3661, -0.9275, -0.07533]
-               : gamma [6,opdp] 231.8 MeV :  1.506 -0.9043 -1.459 cm  [-0.9559, 0.2936, -0.006155]
-        vc (l) : gamma [7,opdp] 399.1 MeV :  -2.482 -5.795 -0.25 cm  [-0.0602, -0.07533, 0.9953]
-        vc (r) : gamma [6,opdp] 231.8 MeV :  -1.708 -1.832 -0.25 cm  [-0.03623, -0.006155, 0.9993]
-       cal (l) : gamma [7,opdp] 399.1 MeV :  -2.558 -5.89 -15 cm  [-0.0602, -0.07533, 0.9953]
-       cal (r) : gamma [6,opdp] 231.8 MeV :  -1.753 -1.839 -15 cm  [-0.03623, -0.006155, 0.9993]
+       monitor : pi- [1,bp] 726.4 MeV :  -2.102 0.8115 -0.125 cm  [-0.003864, -0.003101, 1]
+        target : pi- [1,bp] 725.7 MeV :  1.189 4.857 0.722 cm  [-0.6465, -0.7629, -0.003011]
+               : eta [4,op] 300.7 MeV :  -1.9 1.205 0.7166 cm  [-0.9045, -0.4259, 0.02002]
+               : neutron [5,np] 465.3 MeV :  -1.9 1.205 0.7166 cm  [-0.4182, -0.9082, -0.01476]
+               : gamma [7,opdp] 366.3 MeV :  -1.9 1.205 0.7166 cm  [-0.9433, 0.3253, 0.06653]
+               : gamma [6,opdp] 258.6 MeV :  -1.9 1.205 0.7166 cm  [0.2843, -0.9561, -0.07096]
+        vc (l) : gamma [6,opdp] 258.6 MeV :  -10.21 -3.645 -0.25 cm  [-0.1464, -0.07096, 0.9867]
+        vc (r) : gamma [7,opdp] 366.3 MeV :  -4.66 4.5 -0.25 cm  [-0.07013, 0.06653, 0.9953]
+       cal (l) : gamma [6,opdp] 258.6 MeV :  -10.39 -3.735 -15 cm  [-0.1464, -0.07096, 0.9867]
+       cal (r) : gamma [7,opdp] 366.3 MeV :  -4.749 4.584 -15 cm  [-0.07013, 0.06653, 0.9953]
       ---
-      angle between the eta decay products : 128.451 deg
+      angle between the eta decay products : 125.732 deg
  --- Triggered angular ranges: 
                   5 [ 0.2000,  0.0000)
  --- Production model data: 
-       Incident particle       (LAB) : pi- 6.4416 -0.3923 729.5632 MeV -- 742.8216 MeV
-                               (SCM) : pi- 3.9907 -0.2431 451.9773 MeV -- 473.0531 MeV
-       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton -3.9907 0.2431 -451.9773 MeV -- 1.0415 GeV
-       Output particle         (LAB) : eta 136.3584 -31.4920 279.9672 MeV -- 630.9673 MeV
-                               (SCM) : eta 133.9478 -31.3452 6.9462 MeV -- 564.9120 MeV
-       Nucleus output particle (LAB) : neutron -129.9168 31.0997 449.5960 MeV -- 1.0501 GeV
-                               (SCM) : neutron -133.9478 31.3452 -6.9462 MeV -- 949.6083 MeV
+       Incident particle       (LAB) : pi- -3.4828 -0.8469 721.7897 MeV -- 735.1687 MeV
+                               (SCM) : pi- -2.1644 -0.5263 448.5679 MeV -- 469.7850 MeV
+       Nucleus particle        (LAB) : proton 0.0000 -0.0000 0.0000 eV  -- 938.2720 MeV
+                               (SCM) : proton 2.1644 0.5263 -448.5679 MeV -- 1.0400 GeV
+       Output particle         (LAB) : eta -126.0415 6.0205 272.9624 MeV -- 624.9672 MeV
+                               (SCM) : eta -124.7429 6.3363 3.8342 MeV -- 561.9328 MeV
+       Nucleus output particle (LAB) : neutron 122.5587 -6.8674 448.8273 MeV -- 1.0485 GeV
+                               (SCM) : neutron 124.7429 -6.3363 -3.8342 MeV -- 947.8390 MeV
  --- Reconstructed data: 
        -- entry points:
-              left: -2.39487 -6.15067 -15 cm 
-             right: -3.78622 -2.32639 -15 cm 
+              left: -10.5048 -4.01984 -15 cm 
+             right: -4.95886 3.80951 -15 cm 
             target: 0 0 0 fm 
-       -- the angle: 130.727 deg
-       -- mass of the output particle: 522.876 MeV
-       -- mass of the nucleus output particle: 935.661 MeV
+       -- the angle: 124.918 deg
+       -- mass of the output particle: 544.143 MeV
+       -- mass of the nucleus output particle: 954.363 MeV
        -- production model data: 
        Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
                                (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
        Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
                                (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
-       Output particle         (LAB) : eta 190.0420 -50.5383 263.7454 MeV -- 617.7627 MeV
-                               (SCM) : eta 190.0420 -50.5383 -4.9382 MeV -- 558.6532 MeV
-       Nucleus output particle (LAB) : neutron -190.0420 50.5383 466.2546 MeV -- 1.0637 GeV
-                               (SCM) : neutron -190.0420 50.5383 4.9382 MeV -- 956.1154 MeV
+       Output particle         (LAB) : eta -106.2416 4.2900 274.8206 MeV -- 618.8083 MeV
+                               (SCM) : eta -106.2416 4.2900 6.8520 MeV -- 554.4766 MeV
+       Nucleus output particle (LAB) : neutron 106.2416 -4.2900 455.1794 MeV -- 1.0627 GeV
+                               (SCM) : neutron 106.2416 -4.2900 -6.8520 MeV -- 960.2920 MeV
        -- triggered angular ranges: 
-                  6 [ 0.0000, -0.2000)
+                  5 [ 0.2000,  0.0000)
  --- Energy Deposit
-       monitor : 722.768 keV
-        vc (l) : 114.047 keV
-        vc (r) : 170.303 keV
-       cal (l) : 421.5 MeV
-         0         0         0         0         0         0
-         0    0.8256    0.2955     1.018         0         0
-         0         0     2.239     86.54     1.692     1.011
-         0    0.5077     8.131     318.2    0.9859         0
-       cal (r) : 196.263 MeV
-         0         0         0   0.06249         0         0
-         0         0         0     13.41     5.654     1.289
-         0         0     1.582     165.9      1.83     1.035
-         0     1.698     2.292    0.3631     1.135         0
-Event 14207
- --- Track Points
-       monitor : pi- [1,bp] 734.9 MeV :  -4.397 6.687 -1.25 mm  [0.0003043, -0.003275, 1]
-        target : pi- [1,bp] 734.4 MeV :  2.913 4.064 0.5274 cm  [-0.6416, -0.7671, -0.004264]
-               : eta [4,op] 287.3 MeV :  1.19 2.003 0.516 cm  [-0.1802, -0.9817, -0.06177]
-               : neutron [5,np] 504.9 MeV :  1.19 2.003 0.516 cm  [-0.8314, -0.555, 0.02768]
-               : gamma [7,opdp] 233.6 MeV :  1.19 2.003 0.516 cm  [-0.9628, 0.265, -0.0531]
-               : gamma [6,opdp] 385 MeV :  1.19 2.003 0.516 cm  [0.4496, -0.8931, -0.01387]
-        vc (l) : gamma [6,opdp] 385 MeV :  3.729 -0.3176 -0.25 cm  [0.03002, -0.01387, 0.9995]
-        vc (r) : gamma [7,opdp] 233.6 MeV :  -2.644 -2.642 -0.25 cm  [-0.006744, -0.0531, 0.9986]
-       cal (l) : gamma [6,opdp] 385 MeV :  3.766 -0.335 -15 cm  [0.03002, -0.01387, 0.9995]
-       cal (r) : gamma [7,opdp] 233.6 MeV :  -2.652 -2.708 -15 cm  [-0.006744, -0.0531, 0.9986]
-      ---
-      angle between the eta decay products : 131.973 deg
- --- Triggered angular ranges: 
-                  6 [ 0.0000, -0.2000)
- --- Production model data: 
-       Incident particle       (LAB) : pi- 0.1753 -3.7677 733.8127 MeV -- 746.9773 MeV
-                               (SCM) : pi- 0.1084 -2.3302 453.8391 MeV -- 474.8212 MeV
-       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton -0.1084 2.3302 -453.8391 MeV -- 1.0423 GeV
-       Output particle         (LAB) : eta 141.6054 -17.7436 249.2992 MeV -- 618.6031 MeV
-                               (SCM) : eta 141.5405 -16.3492 -22.2713 MeV -- 566.5243 MeV
-       Nucleus output particle (LAB) : neutron -141.4301 13.9758 484.5135 MeV -- 1.0666 GeV
-                               (SCM) : neutron -141.5405 16.3492 22.2713 MeV -- 950.5683 MeV
- --- Reconstructed data: 
-       -- entry points:
-              left: 3.55173 -1.51774 -15 cm 
-             right: -2.79165 0.179209 -15 cm 
-            target: 0 0 0 fm 
-       -- the angle: 136.039 deg
-       -- mass of the output particle: 536.233 MeV
-       -- mass of the nucleus output particle: 955.584 MeV
-       -- production model data: 
-       Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
-                               (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
-       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
-       Output particle         (LAB) : eta 119.3145 -8.3863 220.7673 MeV -- 592.1067 MeV
-                               (SCM) : eta 119.3145 -8.3863 -40.2826 MeV -- 550.8855 MeV
-       Nucleus output particle (LAB) : neutron -119.3145 8.3863 509.2327 MeV -- 1.0894 GeV
-                               (SCM) : neutron -119.3145 8.3863 40.2826 MeV -- 963.8831 MeV
-       -- triggered angular ranges: 
-                  7 [-0.2000, -0.4000)
- --- Energy Deposit
-       monitor : 387.534 keV
+       monitor : 536.804 keV
         vc (l) : 0 eV 
         vc (r) : 0 eV 
-       cal (l) : 359.688 MeV
-         0         0    0.3092    0.8544         0         0
-    0.5215     3.065     64.93     4.459         0         0
-         0     3.577     269.1    0.4783         0         0
-    0.5525     2.153     9.132    0.5189         0         0
-       cal (r) : 232.419 MeV
-         0         0    0.3897      8.16     3.972         0
-         0         0     2.394     3.765         0         0
-         0         0     1.609     211.4    0.2966         0
-         0         0         0    0.4466         0         0
-Event 14211
+       cal (l) : 269.671 MeV
+         0         0         0         0         0         0
+         0         0         0     1.488     1.026    0.4764
+         0         0         0     1.456     190.8     38.11
+         0         0         0         0     22.34     13.94
+       cal (r) : 349.137 MeV
+         0         0         0     29.09     9.309         0
+         0         0         0     285.2     22.45    0.4142
+         0         0         0     0.913    0.6168         0
+         0         0         0         0     1.186         0
+Event 3771
  --- Track Points
-       monitor : pi- [1,bp] 728.2 MeV :  -4.162 7.09 -1.25 mm  [0.003998, -0.008304, 1]
-        target : pi- [1,bp] 727.8 MeV :  2.934 4.049 0.4511 cm  [-0.6416, -0.767, -0.009263]
-               : eta [3,op] 265 MeV :  -8.267 -4.457 3.969 mm  [-0.9315, -0.3632, -0.02097]
-               : neutron [4,np] 510.6 MeV :  -8.267 -4.457 3.969 mm  [-0.4278, -0.9039, -0.001597]
-               : gamma [6,opdp] 383.8 MeV :  -8.267 -4.457 3.969 mm  [-0.9724, 0.2321, 0.02513]
-               : gamma [5,opdp] 224.8 MeV :  -8.267 -4.457 3.969 mm  [0.562, -0.8244, -0.06761]
-        vc (l) : gamma [5,opdp] 224.8 MeV :  8.653 -3.633 -0.25 cm  [0.1609, -0.06761, 0.9847]
-        vc (r) : gamma [6,opdp] 383.8 MeV :  2.24 1.857 -0.25 cm  [0.02746, 0.02513, 0.9993]
-       cal (l) : gamma [5,opdp] 224.8 MeV :  8.858 -3.719 -15 cm  [0.1609, -0.06761, 0.9847]
-       cal (r) : gamma [6,opdp] 383.8 MeV :  2.274 1.888 -15 cm  [0.02746, 0.02513, 0.9993]
+       monitor : pi- [1,bp] 728.1 MeV :  1.191 -0.06529 -0.125 cm  [-0.001906, 0.01524, 0.9999]
+        target : pi- [1,bp] 727.3 MeV :  4.019 2.974 0.3262 cm  [-0.6433, -0.7655, 0.01381]
+               : eta [3,op] 302.4 MeV :  -0.229 -2.081 0.4174 cm  [-0.91, -0.4132, -0.03491]
+               : neutron [4,np] 472.2 MeV :  -0.229 -2.081 0.4174 cm  [-0.4034, -0.914, 0.04232]
+               : gamma [6,opdp] 381.6 MeV :  -0.229 -2.081 0.4174 cm  [-0.9645, 0.264, -0.002268]
+               : gamma [5,opdp] 244.2 MeV :  -0.229 -2.081 0.4174 cm  [0.3801, -0.9241, -0.03968]
+        vc (l) : gamma [5,opdp] 244.2 MeV :  -3.718 -1.847 -0.25 cm  [-0.0461, -0.03968, 0.9981]
+        vc (r) : gamma [6,opdp] 381.6 MeV :  1.755 0.2835 -0.25 cm  [-0.005331, -0.002268, 1]
+       cal (l) : gamma [5,opdp] 244.2 MeV :  -3.775 -1.897 -15 cm  [-0.0461, -0.03968, 0.9981]
+       cal (r) : gamma [6,opdp] 381.6 MeV :  1.748 0.2806 -15 cm  [-0.005331, -0.002268, 1]
       ---
-      angle between the eta decay products : 137.687 deg
+      angle between the eta decay products : 127.62 deg
  --- Triggered angular ranges: 
-                  7 [-0.2000, -0.4000)
+                  5 [ 0.2000,  0.0000)
  --- Production model data: 
-       Incident particle       (LAB) : pi- 2.0967 -6.3716 726.3264 MeV -- 739.6451 MeV
-                               (SCM) : pi- 1.3006 -3.9524 450.5579 MeV -- 471.6985 MeV
+       Incident particle       (LAB) : pi- 1.0246 9.4280 725.7123 MeV -- 739.0725 MeV
+                               (SCM) : pi- 0.6357 5.8498 450.2827 MeV -- 471.4540 MeV
        Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton -1.3006 3.9524 -450.5579 MeV -- 1.0409 GeV
-       Output particle         (LAB) : eta -127.2146 -5.5563 232.3967 MeV -- 608.5848 MeV
-                               (SCM) : eta -127.9849 -3.2152 -34.4747 MeV -- 563.6770 MeV
-       Nucleus output particle (LAB) : neutron 129.3113 -0.8153 493.9297 MeV -- 1.0693 GeV
-                               (SCM) : neutron 127.9849 3.2152 34.4747 MeV -- 948.8741 MeV
+                               (SCM) : proton -0.6357 -5.8498 -450.2827 MeV -- 1.0407 GeV
+       Output particle         (LAB) : eta -130.4825 -10.5573 272.6401 MeV -- 625.7975 MeV
+                               (SCM) : eta -130.8645 -14.0726 2.0511 MeV -- 563.4541 MeV
+       Nucleus output particle (LAB) : neutron 131.5071 19.9853 453.0722 MeV -- 1.0515 GeV
+                               (SCM) : neutron 130.8645 14.0726 -2.0511 MeV -- 948.7417 MeV
  --- Reconstructed data: 
        -- entry points:
-              left: 8.9351 -4.53333 -15 cm 
-             right: 3.31068 1.96649 -15 cm 
+              left: -5.19116 -3.21417 -15 cm 
+             right: 1.81695 0.417925 -15 cm 
             target: 0 0 0 fm 
-       -- the angle: 135.318 deg
-       -- mass of the output particle: 519.208 MeV
-       -- mass of the nucleus output particle: 984.746 MeV
+       -- the angle: 123.292 deg
+       -- mass of the output particle: 578.633 MeV
+       -- mass of the nucleus output particle: 908.862 MeV
        -- production model data: 
        Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
                                (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
        Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
                                (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
-       Output particle         (LAB) : eta -82.3124 -5.9170 226.8727 MeV -- 572.5891 MeV
-                               (SCM) : eta -82.3124 -5.9170 -24.0993 MeV -- 526.2773 MeV
-       Nucleus output particle (LAB) : neutron 82.3124 5.9170 503.1273 MeV -- 1.1089 GeV
-                               (SCM) : neutron 82.3124 5.9170 24.0993 MeV -- 988.4913 MeV
+       Output particle         (LAB) : eta -136.7317 -11.2326 315.7194 MeV -- 673.2879 MeV
+                               (SCM) : eta -136.7317 -11.2326 25.9976 MeV -- 595.2426 MeV
+       Nucleus output particle (LAB) : neutron 136.7317 11.2326 414.2806 MeV -- 1.0082 GeV
+                               (SCM) : neutron 136.7317 11.2326 -25.9976 MeV -- 919.5261 MeV
        -- triggered angular ranges: 
-                  7 [-0.2000, -0.4000)
+                  5 [ 0.2000,  0.0000)
  --- Energy Deposit
-       monitor : 337.921 keV
+       monitor : 603.688 keV
         vc (l) : 0 eV 
         vc (r) : 0 eV 
-       cal (l) : 229.83 MeV
-         0         0         0         0         0         0
-    0.2837    0.6957         0         0    0.3278         0
-     8.321     177.8    0.4941         0    0.6481         0
-     5.234     34.63     1.401         0         0         0
-       cal (r) : 342.759 MeV
-         0     5.305     1.634    0.4804         0         0
-         0     33.75     278.4     6.363         0         0
-         0     1.559     9.441    0.8591         0         0
-         0         0         0     4.648    0.3211         0
-Event 14439
+       cal (l) : 264.206 MeV
+         0         0         0         0    0.1903         0
+         0         0         0    0.8853     5.715   0.09656
+         0         0     1.276     210.5     31.85         0
+         0         0         0     7.268     6.239    0.1824
+       cal (r) : 409.082 MeV
+         0    0.4115     2.032      2.14         0         0
+         0     6.968     231.3     3.971         0         0
+         0         0     151.3     5.583     2.454      0.98
+         0     0.827    0.5641    0.5581         0         0
+Event 5662
  --- Track Points
-       monitor : pi- [1,bp] 729 MeV :  -2.935 -0.5531 -0.125 cm  [-0.01376, 0.002175, 0.9999]
-        target : pi- [1,bp] 728.5 MeV :  -0.2037 4.996 -0.5064 cm  [-0.6537, -0.7567, 0.001198]
-               : eta [6,op] 256.9 MeV :  -0.766 4.345 -0.5054 cm  [-0.2147, -0.9595, 0.1827]
-               : neutron [7,np] 521.8 MeV :  -0.766 4.345 -0.5054 cm  [-0.807, -0.5837, -0.08924]
-               : gamma [9,opdp] 234.7 MeV :  -0.766 4.345 -0.5054 cm  [-0.9278, 0.3632, 0.08505]
-               : gamma [8,opdp] 370.4 MeV :  -0.766 4.345 -0.5054 cm  [0.439, -0.8955, 0.07279]
-        vc (l) : gamma [8,opdp] 370.4 MeV :  2.371 4.095 -0.25 cm  [0.01944, 0.07279, 0.9972]
-        vc (r) : gamma [9,opdp] 234.7 MeV :  -10.36 4.381 -0.25 cm  [-0.1107, 0.08505, 0.9902]
-       cal (l) : gamma [8,opdp] 370.4 MeV :  2.395 4.186 -15 cm  [0.01944, 0.07279, 0.9972]
-       cal (r) : gamma [9,opdp] 234.7 MeV :  -10.5 4.488 -15 cm  [-0.1107, 0.08505, 0.9902]
+       monitor : pi- [1,bp] 729.5 MeV :  1.134 -4.724 -1.25 mm  [-0.01278, -0.004881, 0.9999]
+        target : pi- [1,bp] 729 MeV :  3.023 3.983 -0.5445 cm  [-0.653, -0.7574, -0.003392]
+               : eta [2,op] 393.2 MeV :  2.203 3.032 -0.5488 cm  [-0.4636, -0.8829, 0.07436]
+               : neutron [3,np] 359.2 MeV :  2.203 3.032 -0.5488 cm  [-0.8168, -0.5704, -0.08661]
+               : gamma [5,opdp] 295.1 MeV :  2.203 3.032 -0.5488 cm  [-0.9949, 0.0523, 0.08609]
+               : gamma [4,opdp] 379.3 MeV :  2.203 3.032 -0.5488 cm  [0.2934, -0.9559, 0.01012]
+        vc (l) : gamma [4,opdp] 379.3 MeV :  -5.166 0.06982 -0.25 cm  [-0.1381, 0.01012, 0.9904]
+        vc (r) : gamma [5,opdp] 295.1 MeV :  9.264 4.76 -0.25 cm  [0.207, 0.08609, 0.9745]
+       cal (l) : gamma [4,opdp] 379.3 MeV :  -5.34 0.08259 -15 cm  [-0.1381, 0.01012, 0.9904]
+       cal (r) : gamma [5,opdp] 295.1 MeV :  9.53 4.87 -15 cm  [0.207, 0.08609, 0.9745]
       ---
-      angle between the eta decay products : 136.587 deg
+      angle between the eta decay products : 109.94 deg
  --- Triggered angular ranges: 
-                  7 [-0.2000, -0.4000)
+                  2 [ 0.8000,  0.6000)
  --- Production model data: 
-       Incident particle       (LAB) : pi- -10.6164 0.3621 728.1994 MeV -- 741.5302 MeV
-                               (SCM) : pi- -6.5805 0.2244 451.3709 MeV -- 472.5027 MeV
+       Incident particle       (LAB) : pi- -9.5466 -1.8763 728.6568 MeV -- 741.9671 MeV
+                               (SCM) : pi- -5.9163 -1.1628 451.5736 MeV -- 472.6890 MeV
+       Nucleus particle        (LAB) : proton 0.0000 -0.0000 0.0000 eV  -- 938.2720 MeV
+                               (SCM) : proton 5.9163 1.1628 -451.5736 MeV -- 1.0413 GeV
+       Output particle         (LAB) : eta 83.5096 29.2380 383.0867 MeV -- 674.3418 MeV
+                               (SCM) : eta 87.2124 29.9658 100.4681 MeV -- 564.5800 MeV
+       Nucleus output particle (LAB) : neutron -93.0562 -31.1144 345.5700 MeV -- 1.0059 GeV
+                               (SCM) : neutron -87.2124 -29.9658 -100.4681 MeV -- 949.4108 MeV
+ --- Reconstructed data: 
+       -- entry points:
+              left: -7.16155 0.0675047 -15 cm 
+             right: 10.1011 4.98531 -15 cm 
+            target: 0 0 0 fm 
+       -- the angle: 113.548 deg
+       -- mass of the output particle: 516.45 MeV
+       -- mass of the nucleus output particle: 982.754 MeV
+       -- production model data: 
+       Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
+                               (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
+       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
+                               (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
+       Output particle         (LAB) : eta 65.8905 22.9659 337.9483 MeV -- 621.1269 MeV
+                               (SCM) : eta 65.8905 22.9659 75.8107 MeV -- 526.6278 MeV
+       Nucleus output particle (LAB) : neutron -65.8905 -22.9659 392.0517 MeV -- 1.0604 GeV
+                               (SCM) : neutron -65.8905 -22.9659 -75.8107 MeV -- 988.1408 MeV
+       -- triggered angular ranges: 
+                  2 [ 0.8000,  0.6000)
+ --- Energy Deposit
+       monitor : 405.898 keV
+        vc (l) : 0 eV 
+        vc (r) : 0 eV 
+       cal (l) : 344.61 MeV
+         0         0         0     1.059     2.864    0.7072
+         0         0         0     60.18     96.51     2.508
+         0         0         0     53.01       121    0.6587
+         0         0         0    0.9563     5.157         0
+       cal (r) : 276.517 MeV
+     31.04     51.76     1.026    0.5517         0         0
+     7.559       179    0.9181         0         0         0
+     2.239     2.422         0         0         0         0
+         0         0         0         0         0         0
+Event 7559
+ --- Track Points
+       monitor : pi- [1,bp] 727.5 MeV :  1.812 0.9476 -0.125 cm  [0.004532, -0.001505, 1]
+        target : pi- [1,bp] 726.8 MeV :  4.443 2.292 0.9137 cm  [-0.6399, -0.7685, -0.001967]
+               : eta [5,op] 290 MeV :  -0.5065 -3.649 0.8972 cm  [-0.899, -0.4199, -0.1243]
+               : neutron [6,np] 479.7 MeV :  -0.5065 -3.649 0.8972 cm  [-0.4226, -0.9035, 0.07062]
+               : gamma [8,opdp] 396.5 MeV :  -0.5065 -3.649 0.8972 cm  [-0.9863, 0.1498, -0.06859]
+               : gamma [7,opdp] 223.4 MeV :  -0.5065 -3.649 0.8972 cm  [0.5837, -0.811, -0.03958]
+        vc (l) : gamma [7,opdp] 223.4 MeV :  8.559 -1.347 -0.25 cm  [0.1863, -0.03958, 0.9817]
+        vc (r) : gamma [8,opdp] 396.5 MeV :  10.26 -3.198 -0.25 cm  [0.1106, -0.06859, 0.9915]
+       cal (l) : gamma [7,opdp] 223.4 MeV :  8.797 -1.397 -15 cm  [0.1863, -0.03958, 0.9817]
+       cal (r) : gamma [8,opdp] 396.5 MeV :  10.4 -3.285 -15 cm  [0.1106, -0.06859, 0.9915]
+      ---
+      angle between the eta decay products : 133.988 deg
+ --- Triggered angular ranges: 
+                  6 [ 0.0000, -0.2000)
+ --- Production model data: 
+       Incident particle       (LAB) : pi- 1.8467 -2.1573 723.1891 MeV -- 736.5394 MeV
+                               (SCM) : pi- 1.1470 -1.3400 449.1842 MeV -- 470.3715 MeV
+       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
+                               (SCM) : proton -1.1470 1.3400 -449.1842 MeV -- 1.0403 GeV
+       Output particle         (LAB) : eta -121.4525 -36.0361 260.8415 MeV -- 619.8713 MeV
+                               (SCM) : eta -122.1380 -35.2353 -7.5848 MeV -- 562.4673 MeV
+       Nucleus output particle (LAB) : neutron 123.2992 33.8787 462.3476 MeV -- 1.0549 GeV
+                               (SCM) : neutron 122.1380 35.2353 7.5848 MeV -- 948.1560 MeV
+ --- Reconstructed data: 
+       -- entry points:
+              left: 10.2616 -2.36731 -15 cm 
+             right: 10.5697 -3.07493 -15 cm 
+            target: 0 0 0 fm 
+       -- the angle: 129.473 deg
+       -- mass of the output particle: 481.084 MeV
+       -- mass of the nucleus output particle: 1.02424 GeV
+       -- production model data: 
+       Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
+                               (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
+       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
+                               (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
+       Output particle         (LAB) : eta -73.7130 -25.1514 248.4324 MeV -- 547.0159 MeV
+                               (SCM) : eta -73.7130 -25.1514 12.1577 MeV -- 487.4992 MeV
+       Nucleus output particle (LAB) : neutron 73.7130 25.1514 481.5676 MeV -- 1.1345 GeV
+                               (SCM) : neutron 73.7130 25.1514 -12.1577 MeV -- 1.0273 GeV
+       -- triggered angular ranges: 
+                  5 [ 0.2000,  0.0000)
+ --- Energy Deposit
+       monitor : 439.878 keV
+        vc (l) : 0 eV 
+        vc (r) : 0 eV 
+       cal (l) : 209.79 MeV
+    0.3926    0.3268         0         0         0         0
+     6.274     1.493     1.015         0         0         0
+     72.18     122.2    0.6704         0         0         0
+  0.006301     2.702    0.8394     1.696         0         0
+       cal (r) : 337.226 MeV
+    0.9683         0         0         0         0         0
+     2.008    0.6633         0   0.00108         0         0
+     78.83     238.5     5.519         0    0.2987         0
+     5.999     4.415         0         0         0   0.01452
+Event 12171
+ --- Track Points
+       monitor : pi- [1,bp] 725.3 MeV :  -1.483 0.9715 -0.125 cm  [0.00504, -0.00232, 1]
+        target : pi- [1,bp] 724.9 MeV :  2.06 4.556 0.879 cm  [-0.6396, -0.7687, -0.003182]
+               : eta [5,op] 400.6 MeV :  0.458 2.63 0.8709 cm  [-0.7407, -0.6701, -0.04804]
+               : neutron [6,np] 333.3 MeV :  0.458 2.63 0.8709 cm  [-0.4966, -0.8666, 0.04884]
+               : gamma [8,opdp] 384.2 MeV :  0.458 2.63 0.8709 cm  [-0.9993, 0.03009, 0.02067]
+               : gamma [7,opdp] 294.5 MeV :  0.458 2.63 0.8709 cm  [0.2962, -0.9507, -0.0923]
+        vc (l) : gamma [7,opdp] 294.5 MeV :  -6.709 -4.83 -0.25 cm  [-0.1334, -0.0923, 0.9868]
+        vc (r) : gamma [8,opdp] 384.2 MeV :  11.15 2.114 -0.25 cm  [0.2296, 0.02067, 0.9731]
+       cal (l) : gamma [7,opdp] 294.5 MeV :  -6.878 -4.947 -15 cm  [-0.1334, -0.0923, 0.9868]
+       cal (r) : gamma [8,opdp] 384.2 MeV :  11.44 2.14 -15 cm  [0.2296, 0.02067, 0.9731]
+      ---
+      angle between the eta decay products : 109.055 deg
+ --- Triggered angular ranges: 
+                  1 [ 1.0000,  0.8000)
+ --- Production model data: 
+       Incident particle       (LAB) : pi- 4.1036 -2.9644 723.9855 MeV -- 737.3333 MeV
+                               (SCM) : pi- 2.5480 -1.8406 449.5321 MeV -- 470.7110 MeV
+       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
+                               (SCM) : proton -2.5480 1.8406 -449.5321 MeV -- 1.0404 GeV
+       Output particle         (LAB) : eta -54.7544 -19.2431 396.3327 MeV -- 678.6757 MeV
+                               (SCM) : eta -56.3531 -18.0882 114.2894 MeV -- 562.7768 MeV
+       Nucleus output particle (LAB) : neutron 58.8581 16.2786 327.6528 MeV -- 996.9296 MeV
+                               (SCM) : neutron 56.3531 18.0882 -114.2894 MeV -- 948.3396 MeV
+ --- Reconstructed data: 
+       -- entry points:
+              left: -8.57659 -6.13873 -15 cm 
+             right: 12.1267 2.09645 -15 cm 
+            target: 0 0 0 fm 
+       -- the angle: 110.529 deg
+       -- mass of the output particle: 492.103 MeV
+       -- mass of the nucleus output particle: 1.0043 GeV
+       -- production model data: 
+       Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
+                               (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
+       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
+                               (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
+       Output particle         (LAB) : eta -58.9425 -14.5295 345.7926 MeV -- 604.5027 MeV
+                               (SCM) : eta -58.9425 -14.5295 92.5299 MeV -- 504.3935 MeV
+       Nucleus output particle (LAB) : neutron 58.9425 14.5295 384.2074 MeV -- 1.0770 GeV
+                               (SCM) : neutron 58.9425 14.5295 -92.5299 MeV -- 1.0104 GeV
+       -- triggered angular ranges: 
+                  1 [ 1.0000,  0.8000)
+ --- Energy Deposit
+       monitor : 310.449 keV
+        vc (l) : 0 eV 
+        vc (r) : 0 eV 
+       cal (l) : 260.902 MeV
+         0         0         0         0         0         0
+         0         0         0         0         0         0
+         0   0.01937         0      7.13     115.1     1.236
+   0.01683    0.0492 0.0003096       2.9       127     7.456
+       cal (r) : 343.6 MeV
+     22.13    0.3851         0         0         0         0
+     205.4     73.41     2.652         0         0         0
+     11.65     26.25    0.7229         0         0         0
+    0.9979         0         0         0         0         0
+Event 14094
+ --- Track Points
+       monitor : pi- [1,bp] 732 MeV :  2.378 0.3818 -0.125 cm  [-0.01143, -0.01787, 0.9998]
+        target : pi- [1,bp] 731.3 MeV :  4.524 2.128 -0.1241 cm  [-0.6499, -0.7599, -0.01665]
+               : eta [4,op] 344 MeV :  3.788 1.267 -0.143 cm  [-0.3084, -0.9457, -0.1031]
+               : neutron [5,np] 435.5 MeV :  3.788 1.267 -0.143 cm  [-0.8474, -0.5283, 0.05281]
+               : gamma [7,opdp] 243.8 MeV :  3.788 1.267 -0.143 cm  [-0.9751, 0.2217, -0.003621]
+               : gamma [6,opdp] 403.1 MeV :  3.788 1.267 -0.143 cm  [0.3267, -0.9412, -0.08581]
+        vc (l) : gamma [6,opdp] 403.1 MeV :  -2.01 -5.191 -0.25 cm  [-0.1017, -0.08581, 0.9911]
+        vc (r) : gamma [7,opdp] 243.8 MeV :  1.71 -3.68 -2.5 mm  [0.03824, -0.003621, 0.9993]
+       cal (l) : gamma [6,opdp] 403.1 MeV :  -2.139 -5.299 -15 cm  [-0.1017, -0.08581, 0.9911]
+       cal (r) : gamma [7,opdp] 243.8 MeV :  0.2188 -0.3725 -15 cm  [0.03824, -0.003621, 0.9993]
+      ---
+      angle between the eta decay products : 121.8 deg
+ --- Triggered angular ranges: 
+                  4 [ 0.4000,  0.2000)
+ --- Production model data: 
+       Incident particle       (LAB) : pi- -6.9788 -12.4725 730.9016 MeV -- 744.2454 MeV
+                               (SCM) : pi- -4.3210 -7.7224 452.5429 MeV -- 473.6594 MeV
+       Nucleus particle        (LAB) : proton 0.0000 -0.0000 0.0000 eV  -- 938.2720 MeV
+                               (SCM) : proton 4.3210 7.7224 -452.5429 MeV -- 1.0417 GeV
+       Output particle         (LAB) : eta 127.8489 -35.4722 317.3895 MeV -- 646.9100 MeV
+                               (SCM) : eta 130.4946 -30.7438 40.2948 MeV -- 565.4648 MeV
+       Nucleus output particle (LAB) : neutron -134.8277 22.9998 413.5121 MeV -- 1.0356 GeV
+                               (SCM) : neutron -130.4946 30.7438 -40.2948 MeV -- 949.9372 MeV
+ --- Reconstructed data: 
+       -- entry points:
+              left: -2.81341 -4.86329 -15 cm 
+             right: 0.30232 -0.536909 -15 cm 
+            target: 0 0 0 fm 
+       -- the angle: 126.832 deg
+       -- mass of the output particle: 533.99 MeV
+       -- mass of the nucleus output particle: 946.352 MeV
+       -- production model data: 
+       Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
+                               (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
+       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
+                               (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
+       Output particle         (LAB) : eta 150.2476 -34.2024 280.2114 MeV -- 622.4212 MeV
+                               (SCM) : eta 150.2476 -34.2024 11.0950 MeV -- 555.8893 MeV
+       Nucleus output particle (LAB) : neutron -150.2476 34.2024 449.7886 MeV -- 1.0591 GeV
+                               (SCM) : neutron -150.2476 34.2024 -11.0950 MeV -- 958.8794 MeV
+       -- triggered angular ranges: 
+                  5 [ 0.2000,  0.0000)
+ --- Energy Deposit
+       monitor : 512.18 keV
+        vc (l) : 0 eV 
+        vc (r) : 0 eV 
+       cal (l) : 399.045 MeV
+         0         0         0         0         0         0
+         0         0         0     4.327     0.255         0
+         0     1.116     1.586     258.5     9.047         0
+         0    0.1587     3.629     118.5     1.857         0
+       cal (r) : 223.376 MeV
+         0         0         0     2.132         0         0
+         0         0     43.51     28.28         0         0
+         0    0.4391     124.6     22.58    0.6227    0.2393
+         0         0    0.4341    0.5923         0         0
+Event 14735
+ --- Track Points
+       monitor : pi- [1,bp] 726 MeV :  1.763 1.429 -0.125 cm  [0.005043, 0.0007533, 1]
+        target : pi- [1,bp] 725.5 MeV :  4.431 2.317 1.46 cm  [-0.6391, -0.7691, 2.517e-05]
+               : eta [4,op] 294.9 MeV :  -1.307 -4.538 1.442 cm  [-0.2569, -0.9631, -0.07979]
+               : neutron [5,np] 474.4 MeV :  -1.307 -4.538 1.442 cm  [-0.8219, -0.5674, 0.05038]
+               : gamma [7,opdp] 235 MeV :  -1.307 -4.538 1.442 cm  [-0.9499, 0.3122, -0.01633]
+               : gamma [6,opdp] 387.2 MeV :  -1.307 -4.538 1.442 cm  [0.3809, -0.9232, -0.05087]
+        vc (l) : gamma [6,opdp] 387.2 MeV :  -5.586 -1.372 -0.25 cm  [-0.04491, -0.05087, 0.9977]
+        vc (r) : gamma [7,opdp] 235 MeV :  1.45 0.4819 -0.25 cm  [-0.05567, -0.01633, 0.9983]
+       cal (l) : gamma [6,opdp] 387.2 MeV :  -5.643 -1.436 -15 cm  [-0.04491, -0.05087, 0.9977]
+       cal (r) : gamma [7,opdp] 235 MeV :  1.381 0.4614 -15 cm  [-0.05567, -0.01633, 0.9983]
+      ---
+      angle between the eta decay products : 130.482 deg
+ --- Triggered angular ranges: 
+                  6 [ 0.0000, -0.2000)
+ --- Production model data: 
+       Incident particle       (LAB) : pi- -1.0858 0.3670 723.1118 MeV -- 736.4590 MeV
+                               (SCM) : pi- -0.6744 0.2279 449.1510 MeV -- 470.3371 MeV
        Nucleus particle        (LAB) : proton -0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
-                               (SCM) : proton 6.5805 -0.2244 -451.3709 MeV -- 1.0412 GeV
-       Output particle         (LAB) : eta 116.1769 46.9233 224.2334 MeV -- 605.0886 MeV
-                               (SCM) : eta 120.0647 46.7907 -42.4403 MeV -- 564.4102 MeV
-       Nucleus output particle (LAB) : neutron -126.7932 -46.5612 503.9660 MeV -- 1.0747 GeV
-                               (SCM) : neutron -120.0647 -46.7907 42.4403 MeV -- 949.3098 MeV
+                               (SCM) : proton 0.6744 -0.2279 -449.1510 MeV -- 1.0402 GeV
+       Output particle         (LAB) : eta 124.5537 -23.5321 266.3120 MeV -- 622.2075 MeV
+                               (SCM) : eta 124.9575 -23.6686 -2.6198 MeV -- 562.4360 MeV
+       Nucleus output particle (LAB) : neutron -125.6394 23.8991 456.7998 MeV -- 1.0525 GeV
+                               (SCM) : neutron -124.9575 23.6686 2.6198 MeV -- 948.1374 MeV
  --- Reconstructed data: 
        -- entry points:
-              left: 0.969648 4.08251 -15 cm 
-             right: -10.7682 4.91006 -15 cm 
+              left: -6.52795 -2.61737 -15 cm 
+             right: 2.63627 0.844394 -15 cm 
             target: 0 0 0 fm 
-       -- the angle: 140.219 deg
-       -- mass of the output particle: 580.113 MeV
-       -- mass of the nucleus output particle: 908.389 MeV
+       -- the angle: 121.28 deg
+       -- mass of the output particle: 529.247 MeV
+       -- mass of the nucleus output particle: 953.433 MeV
        -- production model data: 
        Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
                                (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
        Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
                                (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
-       Output particle         (LAB) : eta 114.0292 45.9896 219.9503 MeV -- 632.4767 MeV
-                               (SCM) : eta 114.0292 45.9896 -60.6447 MeV -- 596.0926 MeV
-       Nucleus output particle (LAB) : neutron -114.0292 -45.9896 510.0497 MeV -- 1.0490 GeV
-                               (SCM) : neutron -114.0292 -45.9896 60.6447 MeV -- 918.6760 MeV
+       Output particle         (LAB) : eta 141.3660 -14.2396 314.2705 MeV -- 631.7080 MeV
+                               (SCM) : eta 141.3660 -14.2396 44.4275 MeV -- 549.7843 MeV
+       Nucleus output particle (LAB) : neutron -141.3660 14.2396 415.7295 MeV -- 1.0498 GeV
+                               (SCM) : neutron -141.3660 14.2396 -44.4275 MeV -- 964.9843 MeV
        -- triggered angular ranges: 
-                  8 [-0.4000, -0.6000)
+                  4 [ 0.4000,  0.2000)
  --- Energy Deposit
-       monitor : 368.068 keV
+       monitor : 390.631 keV
         vc (l) : 0 eV 
         vc (r) : 0 eV 
-       cal (l) : 385.957 MeV
-         0     4.432     43.82     7.087         0    0.1231
-    0.5972     1.093     297.4     17.27     11.36         0
-         0         0    0.6908     1.436         0         0
-         0         0         0         0    0.1757    0.4818
-       cal (r) : 246.52 MeV
-         0         0         0     1.339     46.11     18.88
-         0         0         0         0       127      51.3
-         0         0         0    0.5389     1.372         0
-         0         0         0         0         0         0
+       cal (l) : 402.902 MeV
+         0    0.3532         0         0         0         0
+         0         0    0.1382      2.12     11.88     3.399
+         0         0    0.5637     187.2     182.2     3.767
+         0         0    0.1095     8.585     1.202     1.438
+       cal (r) : 228.806 MeV
+    0.3454     1.107     1.249         0         0         0
+    0.3088         0       135     21.74         0         0
+     2.885    0.6014     44.86     20.52         0         0
+         0         0   0.06001    0.1411         0         0
+Event 15432
+ --- Track Points
+       monitor : pi- [1,bp] 738 MeV :  -0.2663 1.89 -0.125 cm  [-0.001534, -0.0002378, 1]
+        target : pi- [1,bp] 737.4 MeV :  2.943 4.042 1.877 cm  [-0.6443, -0.7648, 8.186e-05]
+               : eta [5,op] 347.2 MeV :  1.638 2.493 1.878 cm  [-0.9027, -0.4295, -0.02661]
+               : neutron [6,np] 445.2 MeV :  1.638 2.493 1.878 cm  [-0.361, -0.9323, 0.02018]
+               : gamma [8,opdp] 254.2 MeV :  1.638 2.493 1.878 cm  [0.2731, -0.9611, -0.04105]
+               : gamma [7,opdp] 394.4 MeV :  1.638 2.493 1.878 cm  [-0.9704, 0.2413, 0.00303]
+        vc (l) : gamma [8,opdp] 254.2 MeV :  -7.164 -0.6322 -0.25 cm  [-0.1587, -0.04105, 0.9865]
+        vc (r) : gamma [7,opdp] 394.4 MeV :  -1.751 2.058 -0.25 cm  [0.01811, 0.00303, 0.9998]
+       cal (l) : gamma [8,opdp] 254.2 MeV :  -7.365 -0.6842 -15 cm  [-0.1587, -0.04105, 0.9865]
+       cal (r) : gamma [7,opdp] 394.4 MeV :  -1.728 2.062 -15 cm  [0.01811, 0.00303, 0.9998]
+      ---
+      angle between the eta decay products : 119.805 deg
+ --- Triggered angular ranges: 
+                  4 [ 0.4000,  0.2000)
+ --- Production model data: 
+       Incident particle       (LAB) : pi- -0.5618 -0.2520 736.9189 MeV -- 750.0198 MeV
+                               (SCM) : pi- -0.3470 -0.1557 455.1959 MeV -- 476.1127 MeV
+       Nucleus particle        (LAB) : proton 0.0000 -0.0000 0.0000 eV  -- 938.2720 MeV
+                               (SCM) : proton 0.3470 0.1557 -455.1959 MeV -- 1.0429 GeV
+       Output particle         (LAB) : eta -144.2275 -9.2372 315.6482 MeV -- 648.5935 MeV
+                               (SCM) : eta -144.0145 -9.1416 36.1854 MeV -- 567.7023 MeV
+       Nucleus output particle (LAB) : neutron 143.6657 8.9852 421.2707 MeV -- 1.0397 GeV
+                               (SCM) : neutron 144.0145 9.1416 -36.1854 MeV -- 951.2708 MeV
+ --- Reconstructed data: 
+       -- entry points:
+              left: -9.98253 -1.71775 -15 cm 
+             right: -0.377038 2.22771 -15 cm 
+            target: 0 0 0 fm 
+       -- the angle: 120.947 deg
+       -- mass of the output particle: 519.135 MeV
+       -- mass of the nucleus output particle: 972.561 MeV
+       -- production model data: 
+       Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
+                               (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
+       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
+                               (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
+       Output particle         (LAB) : eta -122.0651 6.3341 289.7278 MeV -- 606.9462 MeV
+                               (SCM) : eta -122.0651 6.3341 29.1167 MeV -- 534.1247 MeV
+       Nucleus output particle (LAB) : neutron 122.0651 -6.3341 440.2722 MeV -- 1.0745 GeV
+                               (SCM) : neutron 122.0651 -6.3341 -29.1167 MeV -- 980.6440 MeV
+       -- triggered angular ranges: 
+                  4 [ 0.4000,  0.2000)
+ --- Energy Deposit
+       monitor : 426.222 keV
+        vc (l) : 0 eV 
+        vc (r) : 0 eV 
+       cal (l) : 247.734 MeV
+         0         0         0         0     1.179         0
+         0         0         0     0.787     22.22     3.953
+         0         0         0     1.043     202.6      10.7
+         0         0         0         0     2.615     2.674
+       cal (r) : 359.212 MeV
+         0      4.65     1.594     1.813     0.198         0
+         0    0.7046     29.57     302.4     2.705         0
+         0     2.933     6.268     3.221         0         0
+         0         0    0.1236     3.005         0         0
+Event 15676
+ --- Track Points
+       monitor : pi- [1,bp] 726.2 MeV :  -2.112 0.2439 -0.125 cm  [-0.001619, -0.003357, 1]
+        target : pi- [1,bp] 725.7 MeV :  1.231 4.846 0.131 cm  [-0.6443, -0.7647, -0.003605]
+               : eta [3,op] 383 MeV :  -1.943 1.078 0.1132 cm  [-0.4514, -0.8892, -0.07394]
+               : neutron [4,np] 364.2 MeV :  -1.943 1.078 0.1132 cm  [-0.8079, -0.5856, 0.06695]
+               : gamma [6,opdp] 381.6 MeV :  -1.943 1.078 0.1132 cm  [0.2959, -0.954, -0.04846]
+               : gamma [5,opdp] 286.9 MeV :  -1.943 1.078 0.1132 cm  [-0.9961, 0.08156, -0.03426]
+        vc (l) : gamma [6,opdp] 381.6 MeV :  -9.568 -2.852 -0.25 cm  [-0.135, -0.04846, 0.9897]
+        vc (r) : gamma [5,opdp] 286.9 MeV :  9.766 -1.859 -0.25 cm  [0.179, -0.03426, 0.9832]
+       cal (l) : gamma [6,opdp] 381.6 MeV :  -9.738 -2.913 -15 cm  [-0.135, -0.04846, 0.9897]
+       cal (r) : gamma [5,opdp] 286.9 MeV :  9.993 -1.902 -15 cm  [0.179, -0.03426, 0.9832]
+      ---
+      angle between the eta decay products : 111.768 deg
+ --- Triggered angular ranges: 
+                  2 [ 0.8000,  0.6000)
+ --- Production model data: 
+       Incident particle       (LAB) : pi- -1.8265 -3.9389 724.5610 MeV -- 737.8938 MeV
+                               (SCM) : pi- -1.1338 -2.4451 449.7859 MeV -- 470.9505 MeV
+       Nucleus particle        (LAB) : proton 0.0000 -0.0000 0.0000 eV  -- 938.2720 MeV
+                               (SCM) : proton 1.1338 2.4451 -449.7859 MeV -- 1.0405 GeV
+       Output particle         (LAB) : eta 86.4838 -28.3213 372.0633 MeV -- 668.4799 MeV
+                               (SCM) : eta 87.1894 -26.7996 92.1441 MeV -- 562.9951 MeV
+       Nucleus output particle (LAB) : neutron -88.3103 24.3824 352.4977 MeV -- 1.0077 GeV
+                               (SCM) : neutron -87.1894 26.7996 -92.1441 MeV -- 948.4692 MeV
+ --- Reconstructed data: 
+       -- entry points:
+              left: -10.8115 -2.21159 -15 cm 
+             right: 9.88781 -0.426427 -15 cm 
+            target: 0 0 0 fm 
+       -- the angle: 110.397 deg
+       -- mass of the output particle: 542.755 MeV
+       -- mass of the nucleus output particle: 941.747 MeV
+       -- production model data: 
+       Incident particle       (LAB) : pi- 0.0000 0.0000 730.0000 MeV -- 743.2226 MeV
+                               (SCM) : pi- 0.0000 0.0000 452.1737 MeV -- 473.2239 MeV
+       Nucleus particle        (LAB) : proton 0.0000 0.0000 0.0000 eV  -- 938.2720 MeV
+                               (SCM) : proton 0.0000 0.0000 -452.1737 MeV -- 1.0415 GeV
+       Output particle         (LAB) : eta 101.6100 -16.4255 384.6662 MeV -- 673.1605 MeV
+                               (SCM) : eta 101.6100 -16.4255 102.5945 MeV -- 561.8742 MeV
+       Nucleus output particle (LAB) : neutron -101.6100 16.4255 345.3338 MeV -- 1.0083 GeV
+                               (SCM) : neutron -101.6100 16.4255 -102.5945 MeV -- 952.8944 MeV
+       -- triggered angular ranges: 
+                  2 [ 0.8000,  0.6000)
+ --- Energy Deposit
+       monitor : 396.26 keV
+        vc (l) : 0 eV 
+        vc (r) : 0 eV 
+       cal (l) : 400.318 MeV
+         0         0         0     1.968         0     5.006
+         0         0         0         0     2.817     2.783
+         0         0    0.2682    0.7029     284.9     86.71
+         0         0         0         0      10.7     4.455
+       cal (r) : 272.843 MeV
+     5.387    0.3355         0         0         0         0
+     10.06     19.55     4.515     0.652         0         0
+     24.75     205.8    0.4308     0.293         0         0
+   0.04653     1.042         0         0         0         0
 Run terminated.
 Run Summary
-  Number of events processed : 14440, effectively: 10
-  User=3.180000s Real=3.189184s Sys=0.000000s
+  Number of events processed : 15677, effectively: 10
+  User=3.670000s Real=3.822064s Sys=0.000000s
 
  --- Setup acceptances (range | real (trg / mon) | rec (trg / mon / all)):
-        1 [ 1.0000,  0.8000)  | 0.00000000 ( 0 / 1123 )  | 0.00000000 ( 0 / 1123 / 1399 )
-        2 [ 0.8000,  0.6000)  | 0.00000000 ( 0 / 1094 )  | 0.00000000 ( 0 / 1094 / 1357 )
-        3 [ 0.6000,  0.4000)  | 0.00092937 ( 1 / 1076 )  | 0.00092937 ( 1 / 1076 / 1318 )
-        4 [ 0.4000,  0.2000)  | 0.00000000 ( 0 / 1060 )  | 0.00188679 ( 2 / 1060 / 1306 )
-        5 [ 0.2000,  0.0000)  | 0.00362976 ( 4 / 1102 )  | 0.00181488 ( 2 / 1102 / 1367 )
-        6 [ 0.0000, -0.2000)  | 0.00178731 ( 2 / 1119 )  | 0.00089366 ( 1 / 1119 / 1386 )
-        7 [-0.2000, -0.4000)  | 0.00180668 ( 2 / 1107 )  | 0.00271003 ( 3 / 1107 / 1372 )
-        8 [-0.4000, -0.6000)  | 0.00088496 ( 1 / 1130 )  | 0.00088496 ( 1 / 1130 / 1372 )
-        9 [-0.6000, -0.8000)  | 0.00000000 ( 0 / 1088 )  | 0.00000000 ( 0 / 1088 / 1361 )
-       10 [-0.8000, -1.0000)  | 0.00000000 ( 0 / 1086 )  | 0.00000000 ( 0 / 1086 / 1331 )
+        1 [ 1.0000,  0.8000)  | 0.00083195 ( 1 / 1202 )  | 0.00083195 ( 1 / 1202 / 1473 )
+        2 [ 0.8000,  0.6000)  | 0.00162470 ( 2 / 1231 )  | 0.00162470 ( 2 / 1231 / 1504 )
+        3 [ 0.6000,  0.4000)  | 0.00000000 ( 0 / 1244 )  | 0.00000000 ( 0 / 1244 / 1556 )
+        4 [ 0.4000,  0.2000)  | 0.00162470 ( 2 / 1231 )  | 0.00162470 ( 2 / 1231 / 1511 )
+        5 [ 0.2000,  0.0000)  | 0.00167364 ( 2 / 1195 )  | 0.00334728 ( 4 / 1195 / 1484 )
+        6 [ 0.0000, -0.2000)  | 0.00169924 ( 2 / 1177 )  | 0.00000000 ( 0 / 1177 / 1460 )
+        7 [-0.2000, -0.4000)  | 0.00083056 ( 1 / 1204 )  | 0.00000000 ( 0 / 1204 / 1489 )
+        8 [-0.4000, -0.6000)  | 0.00000000 ( 0 / 1167 )  | 0.00085690 ( 1 / 1167 / 1432 )
+        9 [-0.6000, -0.8000)  | 0.00000000 ( 0 / 1170 )  | 0.00000000 ( 0 / 1170 / 1420 )
+       10 [-0.8000, -1.0000)  | 0.00000000 ( 0 / 1188 )  | 0.00000000 ( 0 / 1188 / 1479 )
        ---
        False hits (edt | rec):  0 | 0
 
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 15; of which, static: 3
-Dynamic pools deleted: 12 / Total memory freed: 0.5 MB
+Dynamic pools deleted: 12 / Total memory freed: 1.1 MB
 ============================================================

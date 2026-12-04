@@ -135,9 +135,11 @@ G4VPhysicalVolume* Par01DetectorConstruction::Construct()
   G4double xTlate, yTlate;
   fnX = 48;
   fnY = 48;
-  for (G4int j = 0; j < fnY; j++) {
+  for (G4int j = 0; j < fnY; j++)
+  {
     yTlate = -detectSize + 3 * CrystalY + j * 2 * CrystalY;
-    for (G4int i = 0; i < fnX; i++) {
+    for (G4int i = 0; i < fnX; i++)
+    {
       xTlate = -detectSize + 3 * CrystalX + i * 2 * CrystalX;
       new G4PVPlacement(0, G4ThreeVector(xTlate, yTlate, 0 * cm), tName1, fCrystalLog,
                         calorimeterPhys, false, copyNo++);
@@ -173,9 +175,11 @@ G4VPhysicalVolume* Par01DetectorConstruction::Construct()
   copyNo = 0;
   fnXhad = 23;
   fnYhad = 23;
-  for (G4int jj = 0; jj < fnYhad; jj++) {
+  for (G4int jj = 0; jj < fnYhad; jj++)
+  {
     yTlate = -detectSize + 3 * TowerY + jj * 2 * TowerY;
-    for (G4int i = 0; i < fnXhad; i++) {
+    for (G4int i = 0; i < fnXhad; i++)
+    {
       xTlate = -detectSize + 3 * TowerX + i * 2 * TowerX;
       new G4PVPlacement(0, G4ThreeVector(xTlate, yTlate, 0 * cm), tName2, fTowerLog, hadCaloPhys,
                         false, copyNo++);

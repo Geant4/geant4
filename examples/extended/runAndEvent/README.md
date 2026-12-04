@@ -10,9 +10,9 @@ Geometry and Processes.
 \ref ExampleRE01
 
  This example demonstrates how to connect the information between
-primary particles and hits. It also utilizes some user-information 
+primary particles and hits. It also utilizes some user-information
 classes. Readout geometry is implemented as a parallel world.
-Decay of "Unknown" particle (that may represent whatever a particle 
+Decay of "Unknown" particle (that may represent whatever a particle
 Geant4 does not know how to deal with) is taken care as "pre-assigned
 decay products".
 
@@ -39,7 +39,7 @@ Demonstrates interfacing to the PYTHIA primary generator. Includes
 the definition of a 'readout' geometry. Exercises event filtering using
 the stacking mechanism. Includes visualization. \n
 It was moved in extended examples from novice/N04 with removal of
-novice examples. 
+novice examples.
 
 \ref ExampleRE06
 
@@ -50,11 +50,10 @@ sharing of a sensitive detector definition for different sub-detectors.
 Defines different geometrical regions with different production
 thresholds. Shows customization of the G4Run. \n
 It was moved in extended examples from novice/N07 with removal of
-novice examples. 
+novice examples.
 
 \ref ExampleRE07
 
 Based on extended/electromagnetic/TestEm3, this example demonstrates
 how to register specialized tracking managers for a particle or a set
 of particles.
-

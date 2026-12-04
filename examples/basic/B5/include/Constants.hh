@@ -26,8 +26,8 @@
 /// \file Constants.hh
 /// \brief Definition of the B5::Constants class
 
-#ifndef B5Constants_h
-#define B5Constants_h 1
+#ifndef B5CONSTANTS_H
+#define B5CONSTANTS_H
 
 #include "globals.hh"
 

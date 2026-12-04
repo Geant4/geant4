@@ -65,7 +65,8 @@ TimeStepAction::TimeStepAction() : G4UserTimeStepAction()
 
 void TimeStepAction::UserPostTimeStepAction()
 {
-  if (G4Scheduler::Instance()->GetGlobalTime() > 99 * ns) {
+  if (G4Scheduler::Instance()->GetGlobalTime() > 99 * ns)
+  {
     G4cout << "_________________" << G4endl;
     G4cout << "At : " << G4BestUnit(G4Scheduler::Instance()->GetGlobalTime(), "Time") << G4endl;
 
@@ -90,9 +91,11 @@ void TimeStepAction::UserReactionAction(const G4Track& reactantA, const G4Track&
          << " (ID number = " << reactantB.GetTrackID() << ")"
          << " at position : " << reactantA.GetPosition() / nm << G4endl;
 
-  if (products) {
+  if (products)
+  {
     auto nbProducts = (G4int)products->size();
-    for (G4int i = 0; i < nbProducts; i++) {
+    for (G4int i = 0; i < nbProducts; i++)
+    {
       G4cout << "      creating product " << i + 1 << " =" << GetMolecule((*products)[i])->GetName()
              << " position : " << (*products)[i]->GetPosition() << G4endl;
     }
@@ -108,13 +111,15 @@ void TimeStepAction::PrintSpecieInfo(G4MolecularConfiguration* molconf)
   G4cout << "Get inf of : " << moleculeName << G4endl;
   auto trackList = G4ITTrackHolder::Instance()->GetMainList(moleculeID);
 
-  if (trackList == nullptr) {
+  if (trackList == nullptr)
+  {
     G4cout << "No species" << G4endl;
     return;
   }
   G4TrackList::iterator it = trackList->begin();
   G4TrackList::iterator end = trackList->end();
-  for (; it != end; ++it) {
+  for (; it != end; ++it)
+  {
     auto track = *it;
     G4cout << "TrackID: " << track->GetTrackID() << "  position : " << track->GetPosition() / nm
            << G4endl;

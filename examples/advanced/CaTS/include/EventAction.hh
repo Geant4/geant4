@@ -43,8 +43,9 @@ class G4Event;
 
 class EventAction : public G4UserEventAction
 {
- public:
-  EventAction() {}
-  ~EventAction() = default;
-  void EndOfEventAction(const G4Event* anEvent) final;
+  public:
+    EventAction() {}
+    ~EventAction() = default;
+    void BeginOfEventAction(const G4Event* anEvent) final;
+    void EndOfEventAction(const G4Event* anEvent) final;
 };

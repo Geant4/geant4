@@ -37,7 +37,7 @@
 // * Organisation:      ESA/ESTEC, Noordwijk, THe Netherlands           *
 // *                                                                    *
 // **********************************************************************
-// 
+//
 // CHANGE HISTORY
 // --------------
 //
@@ -48,55 +48,48 @@
 //
 // **********************************************************************
 
-#ifndef XrayTelPhysicsList_h
-#define XrayTelPhysicsList_h 1
+#ifndef XRAYTELPHYSICSLIST_H
+#define XRAYTELPHYSICSLIST_H
 
 #include "G4VUserPhysicsList.hh"
 #include "globals.hh"
 
-class XrayTelPhysicsList: public G4VUserPhysicsList
+class XrayTelPhysicsList : public G4VUserPhysicsList
 {
-public:
-  XrayTelPhysicsList();
-  ~XrayTelPhysicsList();
+  public:
+    XrayTelPhysicsList();
+    ~XrayTelPhysicsList();
 
-protected:
-  // Construct particle and physics process
-  void ConstructParticle();
-  void ConstructProcess();
-  void SetCuts();
+  protected:
+    // Construct particle and physics process
+    void ConstructParticle();
+    void ConstructProcess();
+    void SetCuts();
 
-public:
-  // Set/Get cut values 
-  void      SetCutForGamma(G4double);
-  void      SetCutForElectron(G4double);
-  G4double  GetCutForGamma() const;
-  G4double  GetCutForElectron() const;
-    
-protected:
-  // these methods Construct particles 
-  void ConstructBosons();
-  void ConstructLeptons();
-  void ConstructMesons();
-  void ConstructBaryons();
-  void ConstructIons();
-  void ConstructAllShortLiveds();
+  public:
+    // Set/Get cut values
+    void SetCutForGamma(G4double);
+    void SetCutForElectron(G4double);
+    G4double GetCutForGamma() const;
+    G4double GetCutForElectron() const;
 
-protected:
-  // these methods Construct physics processes and register them
-  void ConstructGeneral();
-  void ConstructEM();
+  protected:
+    // these methods Construct particles
+    void ConstructBosons();
+    void ConstructLeptons();
+    void ConstructMesons();
+    void ConstructBaryons();
+    void ConstructIons();
+    void ConstructAllShortLiveds();
 
-private:
-  G4double cutForGamma;
-  G4double cutForElectron; 
+  protected:
+    // these methods Construct physics processes and register them
+    void ConstructGeneral();
+    void ConstructEM();
+
+  private:
+    G4double cutForGamma;
+    G4double cutForElectron;
 };
 
 #endif
-
-
-
-
-
-
-

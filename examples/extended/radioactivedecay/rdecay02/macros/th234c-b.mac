@@ -1,7 +1,7 @@
-# 									
+#
 # Decays of Th234 in vr mode
 #
-#                                                                         
+#
 /control/verbose 2
 /run/verbose 1
 #
@@ -32,9 +32,3 @@
 /analysis/h1/set 6 100 0. 15. MeV
 #
 /run/beamOn 100
-
-
-
-
-
-

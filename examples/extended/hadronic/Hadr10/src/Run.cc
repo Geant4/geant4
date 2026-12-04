@@ -164,7 +164,8 @@ void Run::RecordEvent(const G4Event* anEvent)
   // at the end of each event : in MT-mode, it is called only for the Working thread
   // that handled that event.
   G4int nEvt = anEvent->GetEventID();
-  if (nEvt % 1000 == 0) {
+  if (nEvt % 1000 == 0)
+  {
     G4cout << std::setprecision(6) << " Event#=" << nEvt << " ; t[ns]=" << fDecayT
            << " ; r[mm]=" << fDecayR
            << " ; deltaR[mum]=" << (fDecayR_mc_truth - fDecayR) / CLHEP::micrometer

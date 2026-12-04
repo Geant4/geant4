@@ -62,7 +62,8 @@ void HistoManager::Book()
 
   // Create all histograms as inactivated
   // as we have not yet set nbins, vmin, vmax
-  for (std::size_t k = 0; k < title.size(); ++k) {
+  for (std::size_t k = 0; k < title.size(); ++k)
+  {
     G4int ih = analysisManager->CreateH1(ToString(k), title[k], nbins, vmin, vmax);
     analysisManager->SetH1Activation(ih, false);
     if (analysisManager->GetVerboseLevel() > 1)

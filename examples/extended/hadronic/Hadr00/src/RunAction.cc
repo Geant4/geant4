@@ -66,13 +66,15 @@ void RunAction::BeginOfRunAction(const G4Run* aRun)
 {
   G4bool show = true;
   // #ifdef G4MULTITHREADED
-  if (G4Threading::IsWorkerThread() == true) {
+  if (G4Threading::IsWorkerThread() == true)
+  {
     show = false;
   }
   // #endif
   //   G4cout << "###### show= " << show << G4endl;
 
-  if (show) {
+  if (show)
+  {
     G4int id = aRun->GetRunID();
     G4cout << "### Run " << id << " start" << G4endl;
     fHisto->BeginOfRun();
@@ -85,14 +87,17 @@ void RunAction::EndOfRunAction(const G4Run*)
 {
   G4bool show = true;
   // #ifdef G4MULTITHREADED
-  if (G4Threading::IsWorkerThread() == true) {
+  if (G4Threading::IsWorkerThread() == true)
+  {
     show = false;
   }
   // #endif
 
-  if (show) {
+  if (show)
+  {
     G4cout << "RunAction: End of run actions are started" << G4endl;
-    if (fDetector) {
+    if (fDetector)
+    {
       fHisto->SetTargetMaterial(fDetector->GetTargetMaterial());
     }
     fHisto->EndOfRun();

@@ -131,7 +131,8 @@ void RE02RunAction::EndOfRunAction(const G4Run* aRun)
   G4int iy = fNy / 2;
   G4int iz;
   // G4double totE, proE, proN,pasCF,CF,surfF,gCr0,gCr1,gCr2,gCr3;
-  for (iz = 0; iz < fNz; iz++) {
+  for (iz = 0; iz < fNz; iz++)
+  {
     G4double* totED = (*totEdep)[CopyNo(ix, iy, iz)];
     G4double* proED = (*proEdep)[CopyNo(ix, iy, iz)];
     G4double* proNS = (*proNstep)[CopyNo(ix, iy, iz)];
@@ -163,9 +164,12 @@ void RE02RunAction::EndOfRunAction(const G4Run* aRun)
   G4cout << "=============================================" << G4endl;
 
   std::ofstream file("totED.txt");
-  for (iz = 0; iz < fNz; iz++) {
-    for (iy = 0; iy < fNy; iy++) {
-      for (ix = 0; ix < fNx; ix++) {
+  for (iz = 0; iz < fNz; iz++)
+  {
+    for (iy = 0; iy < fNy; iy++)
+    {
+      for (ix = 0; ix < fNx; ix++)
+      {
         G4double* totED = (*totEdep)[CopyNo(ix, iy, iz)];
         if (!totED) totED = new G4double(0.0);
         file << ix << " " << iy << " " << iz << " " << *totED / MeV << G4endl;

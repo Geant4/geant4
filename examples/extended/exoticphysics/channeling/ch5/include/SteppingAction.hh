@@ -30,11 +30,12 @@
 //
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef SteppingAction_h
-#define SteppingAction_h 1
+#ifndef STEPPINGACTION_H
+#define STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"
+
 #include <iostream>
 #include <vector>
 
@@ -49,19 +50,19 @@ class EventAction;
 
 class SteppingAction : public G4UserSteppingAction
 {
-public:
+  public:
     SteppingAction(EventAction* eventAction);
     ~SteppingAction() override = default;
 
-    //method from the base class
+    // method from the base class
     void UserSteppingAction(const G4Step*) override;
 
-private:
+  private:
     EventAction* fEventAction{nullptr};
-    
+
     std::vector<G4LogicalVolume*> fScoringVolume;
     G4LogicalVolume* fCrystalVolume{nullptr};
-    G4LogicalVolume* fConverterVolume{nullptr}; 
+    G4LogicalVolume* fConverterVolume{nullptr};
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

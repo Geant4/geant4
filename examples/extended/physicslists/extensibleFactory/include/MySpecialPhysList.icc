@@ -35,10 +35,9 @@
 //----------------------------------------------------------------------------
 //
 #ifndef TMySpecialPhysList_icc
-#define TMySpecialPhysList_icc 1
+#  define TMySpecialPhysList_icc 1
 
 // Users would define their own physics list in
 //   MySpecialPhysList.icc and MySpecialPhysList.hh
 
 #endif
-

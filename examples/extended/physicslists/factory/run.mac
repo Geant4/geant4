@@ -1,5 +1,5 @@
 # Macro file for the "Factory" example
-# 
+#
 # To be run preferably in batch, without graphics:
 # % factory -m run.mac
 #

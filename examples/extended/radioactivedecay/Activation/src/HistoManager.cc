@@ -89,13 +89,15 @@ void HistoManager::Book()
 
   // Create all histograms as inactivated
   // as we have not yet set nbins, vmin, vmax
-  for (G4int k = 0; k < kMaxHisto1; k++) {
+  for (G4int k = 0; k < kMaxHisto1; k++)
+  {
     G4int ih = analysisManager->CreateH1(id[k], title[k], nbins, vmin, vmax);
     analysisManager->SetH1Activation(ih, false);
   }
 
   // population of species
-  for (G4int k = kMaxHisto1; k < kMaxHisto2; k++) {
+  for (G4int k = kMaxHisto1; k < kMaxHisto2; k++)
+  {
     G4int ih = analysisManager->CreateH1(id[k], " population", nbins, vmin, vmax);
     analysisManager->SetH1Activation(ih, false);
   }

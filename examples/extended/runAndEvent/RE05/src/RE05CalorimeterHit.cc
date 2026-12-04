@@ -96,7 +96,8 @@ G4bool RE05CalorimeterHit::operator==(const RE05CalorimeterHit& right) const
 void RE05CalorimeterHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Transform3D trans(fRot, fPos);
     G4VisAttributes attribs;
     const G4VisAttributes* pVA = fLogV->GetVisAttributes();
@@ -113,7 +114,8 @@ void RE05CalorimeterHit::Draw()
 const std::map<G4String, G4AttDef>* RE05CalorimeterHit::GetAttDefs() const
 {
   // G4AttDefs have to have long life.  Use static member...
-  if (fAttDefs.empty()) {
+  if (fAttDefs.empty())
+  {
     fAttDefs["HitType"] = G4AttDef("HitType", "Type of hit", "Physics", "", "G4String");
     fAttDefs["ZID"] = G4AttDef("ZID", "Z Cell ID", "Physics", "", "G4int");
     fAttDefs["PhiID"] = G4AttDef("PhiID", "Phi Cell ID", "Physics", "", "G4int");

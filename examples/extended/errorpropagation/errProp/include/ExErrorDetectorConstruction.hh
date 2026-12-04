@@ -26,8 +26,8 @@
 /// \file ExErrorDetectorConstruction.hh
 /// \brief Definition of the ExErrorDetectorConstruction class
 
-#ifndef ExErrorDetectorConstruction_hh
-#define ExErrorDetectorConstruction_hh 1
+#ifndef EXERRORDETECTORCONSTRUCTION_HH
+#define EXERRORDETECTORCONSTRUCTION_HH
 
 #include "ExErrorMagneticField.hh"
 

@@ -30,15 +30,13 @@
 #  include <unistd.h>
 #endif
 
-#include "G4Types.hh"
-
-#include "G4RunManagerFactory.hh"
-#include "F05SteppingVerbose.hh"
-
 #include "F05ActionInitialization.hh"
 #include "F05DetectorConstruction.hh"
 #include "F05PhysicsList.hh"
+#include "F05SteppingVerbose.hh"
 
+#include "G4RunManagerFactory.hh"
+#include "G4Types.hh"
 #include "G4UIExecutive.hh"
 #include "G4UImanager.hh"
 #include "G4VisExecutive.hh"
@@ -50,7 +48,8 @@ int main(int argc, char** argv)
 {
   // Instantiate G4UIExecutive if there are no arguments (interactive mode)
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -93,7 +92,8 @@ int main(int argc, char** argv)
     G4String fileName = argv[1];
     UImanager->ApplyCommand(command + fileName);
   }
-  else {  // interactive mode : define UI session
+  else
+  {  // interactive mode : define UI session
     UImanager->ApplyCommand("/control/execute init_vis.mac");
     if (ui->IsGUI()) UImanager->ApplyCommand("/control/execute gui.mac");
     ui->SessionStart();

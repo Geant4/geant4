@@ -44,6 +44,7 @@
 #pragma once
 
 #include "G4VUserPrimaryGeneratorAction.hh"
+
 #include <G4String.hh>
 #include <G4ios.hh>
 #include <map>
@@ -54,58 +55,55 @@ class G4Event;
 
 class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
- public:
-  PrimaryGeneratorAction();
-  virtual ~PrimaryGeneratorAction();
-  void GeneratePrimaries(G4Event*) final;
-  inline void SetGenerator(G4String genname)
-  {
-    std::map<G4String, G4VPrimaryGenerator*>::iterator pos =
-      gentypeMap.find(genname);
-    if(pos != gentypeMap.end())
+  public:
+    PrimaryGeneratorAction();
+    virtual ~PrimaryGeneratorAction();
+    void GeneratePrimaries(G4Event*) final;
+    inline void SetGenerator(G4String genname)
     {
-      fcurrentGenerator     = pos->second;
-      fcurrentGeneratorName = genname;
-    }
-    else
-    {
-      G4cout << "Primary  Generator: " << genname << " is not a valid Option"
-             << G4endl;
-      G4cout << "Valid Options are: ";
-#if(G4VERSION_NUMBER > 1072)
-      for(auto [genType, generator] : gentypeMap)
+      std::map<G4String, G4VPrimaryGenerator*>::iterator pos = gentypeMap.find(genname);
+      if (pos != gentypeMap.end())
       {
-        G4cout << genType << " ";
+        fcurrentGenerator = pos->second;
+        fcurrentGeneratorName = genname;
       }
-      G4cout << G4endl;
+      else
+      {
+        G4cout << "Primary  Generator: " << genname << " is not a valid Option" << G4endl;
+        G4cout << "Valid Options are: ";
+#if (G4VERSION_NUMBER > 1072)
+        for (auto [genType, generator] : gentypeMap)
+        {
+          G4cout << genType << " ";
+        }
+        G4cout << G4endl;
 #else
-      for(std::map<G4String, G4VPrimaryGenerator*>::iterator ii =
-            gentypeMap.begin();
-          ii != gentypeMap.end(); ++ii)
-      {
-        G4cout << (*ii).first << " ";
-      }
-      G4cout << G4endl;
+        for (std::map<G4String, G4VPrimaryGenerator*>::iterator ii = gentypeMap.begin();
+             ii != gentypeMap.end(); ++ii)
+        {
+          G4cout << (*ii).first << " ";
+        }
+        G4cout << G4endl;
 #endif
+      }
     }
-  }
-  inline G4VPrimaryGenerator* GetGenerator() const { return fcurrentGenerator; }
-  inline G4String GetGeneratorName() const { return fcurrentGeneratorName; }
-  inline void Print()
-  {
-    G4cout << "===================================================" << G4endl;
-    G4cout << " Primary  Generator: " << fcurrentGeneratorName << G4endl;
-    G4cout << "===================================================" << G4endl;
-  }
+    inline G4VPrimaryGenerator* GetGenerator() const { return fcurrentGenerator; }
+    inline G4String GetGeneratorName() const { return fcurrentGeneratorName; }
+    inline void Print()
+    {
+      G4cout << "===================================================" << G4endl;
+      G4cout << " Primary  Generator: " << fcurrentGeneratorName << G4endl;
+      G4cout << "===================================================" << G4endl;
+    }
 
- private:
-  /// Define UI commands: choice of primary generators
-  void DefineCommands();
-  G4VPrimaryGenerator* fcurrentGenerator = nullptr;
-  G4String fcurrentGeneratorName{ "particleGun" };
-  PrimaryGeneratorAction& operator=(const PrimaryGeneratorAction& right);
-  PrimaryGeneratorAction(const PrimaryGeneratorAction&);
-  std::map<G4String, G4VPrimaryGenerator*> gentypeMap;
-  /// Pointer to the messenger for UI commands
-  G4GenericMessenger* fMessenger = nullptr;
+  private:
+    /// Define UI commands: choice of primary generators
+    void DefineCommands();
+    G4VPrimaryGenerator* fcurrentGenerator = nullptr;
+    G4String fcurrentGeneratorName{"particleGun"};
+    PrimaryGeneratorAction& operator=(const PrimaryGeneratorAction& right);
+    PrimaryGeneratorAction(const PrimaryGeneratorAction&);
+    std::map<G4String, G4VPrimaryGenerator*> gentypeMap;
+    /// Pointer to the messenger for UI commands
+    G4GenericMessenger* fMessenger = nullptr;
 };

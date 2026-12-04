@@ -53,7 +53,6 @@ TrackerHit::TrackerHit(const TrackerHit& right) : G4VHit()
   fEdep = right.fEdep;
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 const TrackerHit& TrackerHit::operator=(const TrackerHit& right)
 {
@@ -74,7 +73,8 @@ G4bool TrackerHit::operator==(const TrackerHit& right) const
 void TrackerHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Circle circle(GetPosition());
     circle.SetScreenSize(5.);
     circle.SetFillStyle(G4Circle::filled);
@@ -89,8 +89,7 @@ void TrackerHit::Draw()
 
 void TrackerHit::Print()
 {
-  G4cout << "  TrackID: " << fTrackID
-         << "  Edep: " << G4BestUnit(fEdep, "Energy") << G4endl;
+  G4cout << "  TrackID: " << fTrackID << "  Edep: " << G4BestUnit(fEdep, "Energy") << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -32,8 +32,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "XrayTESdetDetectorMessenger.hh"
+
 #include "XrayTESdetDetectorConstruction.hh"
 
 // #include "G4UIdirectory.hh"
@@ -44,14 +44,14 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-XrayTESdetDetectorMessenger::XrayTESdetDetectorMessenger(XrayTESdetDetectorConstruction *Det) :
-    fpDetector(Det), fTheReadCommand(nullptr)
+XrayTESdetDetectorMessenger::XrayTESdetDetectorMessenger(XrayTESdetDetectorConstruction* Det)
+  : fpDetector(Det), fTheReadCommand(nullptr)
 {
   fTheReadCommand = new G4UIcmdWithAString("/XrayTESdet/det/readGDML", this);
-  fTheReadCommand ->SetGuidance("READ GDML file with given name");
-  fTheReadCommand ->SetParameterName("FileRead", false);
-  fTheReadCommand ->SetDefaultValue("xray_TESdetector.gdml");
-  fTheReadCommand ->AvailableForStates(G4State_PreInit);
+  fTheReadCommand->SetGuidance("READ GDML file with given name");
+  fTheReadCommand->SetParameterName("FileRead", false);
+  fTheReadCommand->SetDefaultValue("xray_TESdetector.gdml");
+  fTheReadCommand->AvailableForStates(G4State_PreInit);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

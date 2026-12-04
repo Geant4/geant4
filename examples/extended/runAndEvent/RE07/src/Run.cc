@@ -57,7 +57,8 @@ Run::Run(DetectorConstruction* det)
 {
   // initialize cumulative quantities
   //
-  for (G4int k = 0; k < kMaxAbsor; k++) {
+  for (G4int k = 0; k < kMaxAbsor; k++)
+  {
     fSumEAbs[k] = fSum2EAbs[k] = fSumLAbs[k] = fSum2LAbs[k] = 0.;
     fEnergyDeposit[k].clear();
   }
@@ -107,13 +108,16 @@ void Run::AddNeutralStep()
 void Run::AddSecondaryTrack(const G4Track* track)
 {
   const G4ParticleDefinition* d = track->GetDefinition();
-  if (d == G4Gamma::Gamma()) {
+  if (d == G4Gamma::Gamma())
+  {
     ++fN_gamma;
   }
-  else if (d == G4Electron::Electron()) {
+  else if (d == G4Electron::Electron())
+  {
     ++fN_elec;
   }
-  else if (d == G4Positron::Positron()) {
+  else if (d == G4Positron::Positron())
+  {
     ++fN_pos;
   }
 }
@@ -130,7 +134,8 @@ void Run::Merge(const G4Run* run)
 
   // accumulate sums
   //
-  for (G4int k = 0; k < kMaxAbsor; k++) {
+  for (G4int k = 0; k < kMaxAbsor; k++)
+  {
     fSumEAbs[k] += localRun->fSumEAbs[k];
     fSum2EAbs[k] += localRun->fSum2EAbs[k];
     fSumLAbs[k] += localRun->fSumLAbs[k];
@@ -173,7 +178,8 @@ void Run::EndOfRun()
   G4cout << std::setw(14) << "material" << std::setw(17) << "Edep       RMS" << std::setw(33)
          << "sqrt(E0(GeV))*rmsE/Emean" << std::setw(23) << "total tracklen \n \n";
 
-  for (G4int k = 1; k <= fDetector->GetNbOfAbsor(); k++) {
+  for (G4int k = 1; k <= fDetector->GetNbOfAbsor(); k++)
+  {
     MeanEAbs = fSumEAbs[k] * norm;
     MeanEAbs2 = fSum2EAbs[k] * norm;
     rmsEAbs = std::sqrt(std::abs(MeanEAbs2 - MeanEAbs * MeanEAbs));

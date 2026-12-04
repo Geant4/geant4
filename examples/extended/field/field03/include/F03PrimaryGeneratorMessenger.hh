@@ -26,8 +26,8 @@
 /// \file F03PrimaryGeneratorMessenger.hh
 /// \brief Definition of the F03PrimaryGeneratorMessenger class
 
-#ifndef F03PrimaryGeneratorMessenger_h
-#define F03PrimaryGeneratorMessenger_h 1
+#ifndef F03PRIMARYGENERATORMESSENGER_H
+#define F03PRIMARYGENERATORMESSENGER_H
 
 #include "G4UImessenger.hh"
 

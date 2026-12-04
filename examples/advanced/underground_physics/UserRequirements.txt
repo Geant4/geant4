@@ -26,7 +26,7 @@ UR 1.2:    Configure the event loop
 Geometry:
 Experimental set-up:
 
-UR 2.1: 
+UR 2.1:
 A "cavern" of dimensions 5m x 6m x 3m with concrete walls is defined
 as the World Volume.  In the centre of the cavern a steel vacuum
 vessel containing liquid and gaseous xenon is placed.  The internal
@@ -41,23 +41,23 @@ phase, above the PMT.
 
       XXX================XXX mirror
       XXX________________XXX gas phase
-      XXX                XXX 
+      XXX                XXX
       XXX                XXX liquid phase
       XXX                XXX
       XXX.......U........XXX grid + calibrator
       XXX................XXX grid
       XXX|              |XXX
-         | ___------___ | 
+         | ___------___ |
          ||    PMT     ||
          ||            ||
 
-An accurate simulation of the above set-up should be carried.  
+An accurate simulation of the above set-up should be carried.
 
-UR 2.2: 
+UR 2.2:
 Record the energy deposited in the sensitive volume of the xenon
 chamber (liquid phase).
 
-UR 2.3: 
+UR 2.3:
 Produce scintillation photons with different time constants and light
 yields depending upon the species of particle causing the excitation -
 either nuclear recoil or electron recoil type interactions.
@@ -138,7 +138,7 @@ and other non-analogue MC techniques.
 
 Analysis:
 
-UR 6.1: 
+UR 6.1:
 Outputs to file "hits.out" the event number (Evt #), the energy
 deposited in the liquid phase (Etot, MeV), the number of hits in LXe
 (LXe hits), the time of the first hit (LXeTime, ns), the number of PMT
@@ -185,8 +185,8 @@ Command directory path : /dmx/gun/
 Guidance :
 Particle Source control commands.
 
- Sub-directories : 
- Commands : 
+ Sub-directories :
+ Commands :
  1) List * List available particles.
  2) particle * Set particle to be generated.
  3) direction * Set momentum direction.
@@ -209,12 +209,12 @@ Control verbosities via:
 The user should have the ability to change several features including
     a) verbosities can be controlled for
     /control/verbose
-    /run/verbose 
+    /run/verbose
     /tracking/verbose
     /hits/verbose
     /process/had/rdm/verbose
     /dmx/gun/verbose
-    
+
 
 UR 8.3:
 Control the output to the screen into Modulo N events:
@@ -235,9 +235,9 @@ Draw commands controlled via /dmx/draw/:
 
 DM Example draw commands.
 
- Sub-directories : 
- Commands : 
- 1) drawColours * Tracks drawn by Event (standard colours) or 
+ Sub-directories :
+ Commands :
+ 1) drawColours * Tracks drawn by Event (standard colours) or
                   by Step (custom colours)
  2) drawTracks * Which tracks to draw in the event
  3) drawHits * Set flag to draw hits in PMT.
@@ -310,31 +310,26 @@ processing time for neutron transport.
 
 
 Background Information/Links
- 
+
 Information on the experimental side of this project can be obtained from the
 following:
- 
+
 Who we are:
  Imperial College High Energy Physics Group -> http://www.hep.ph.ic.ac.uk/
 
  Imperial College Astrophysics -> http://astro.ic.ac.uk/
- 
+
 Dark Matter collaboration and existing experimental programme:
- Boulby Collaboration Home Page -> http://hepwww.rl.ac.uk/ukdmc/ 
- 
- 
+ Boulby Collaboration Home Page -> http://hepwww.rl.ac.uk/ukdmc/
+
+
 Full Users Requirement Document
- 
+
 A draft of the full users requirement document for the advanced example can be
 downloaded/viewed at the following:
- 
-	Word Document -> 
+
+	Word Document ->
 	     http://icva.hep.ph.ic.ac.uk/~howard/g4_project/urd_draft1.doc
- 
+
 	Web Page ->
 	     http://icva.hep.ph.ic.ac.uk/~howard/g4_project/urd_draft1.htm
-	     
- 
-
-
-

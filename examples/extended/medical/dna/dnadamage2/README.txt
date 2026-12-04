@@ -22,15 +22,15 @@ JorgeNaoki.DominguezKondo@ucsf.edu
 This example is provided by the Geant4-DNA collaboration.
 (http://geant4-dna.org)
 
-Any report or published results obtained using this example shall 
+Any report or published results obtained using this example shall
 cite the following publications:
 
-[1] J.N. D-Kondo, et al., (2021) DNA damage modeled with Geant4-DNA: effects of 
-plasmid DNA conformation and experimental conditions. 
+[1] J.N. D-Kondo, et al., (2021) DNA damage modeled with Geant4-DNA: effects of
+plasmid DNA conformation and experimental conditions.
 Physics in Medicine and Biology, 66 (24). https://doi.org/10.1088/1361-6560/ac3a22
 
-[2] J. Ramos-Méndez, et al., (2020). Independent reaction times method in Geant4-DNA: 
-Implementation and performance.Medical Physics, 47(11), 5919–5930. 
+[2] J. Ramos-Méndez, et al., (2020). Independent reaction times method in Geant4-DNA:
+Implementation and performance.Medical Physics, 47(11), 5919–5930.
 https://doi.org/10.1002/mp.14490
 
 In addition, cite the main Geant4-DNA collaboration publications:
@@ -42,9 +42,9 @@ In addition, cite the main Geant4-DNA collaboration publications:
 [7] Int. J. Model. Simul. Sci . Comput. 1 (2010) 157-178
 
  0 - INTRODUCTION
-    This examples provides scoring of plasmid DNA strand breaks using 
-    the IRT method [2]. The DNADAMAGE2 example extends the chem6 example 
-    by adding DNA molecule information and the scoring of Strand Breaks. 
+    This examples provides scoring of plasmid DNA strand breaks using
+    the IRT method [2]. The DNADAMAGE2 example extends the chem6 example
+    by adding DNA molecule information and the scoring of Strand Breaks.
     Experimental conditions are considered such as oxygen and DMSO molar
     concentrations.
 
@@ -61,19 +61,19 @@ In addition, cite the main Geant4-DNA collaboration publications:
                               without increasing the number of plasmids, but by lowering
                               the amount of water.
       - The Plasmids: Plasmids must be supplied to the geometry. The plasmid file must
-                      be in ASCII format. Three columns which represent the X, Y and 
-                      Z position of the plasmid vertices (bps). To control the 
+                      be in ASCII format. Three columns which represent the X, Y and
+                      Z position of the plasmid vertices (bps). To control the
                       parameters to setup the plasmid geomtery, the following commands
                       shall be used:
                          + /det/NbOfPlasmids :Set the number of plasmid copies. G4Box Volumes
-                                              are used to enclose the plasmid. 
-                         + /det/OffSetFile : The file format is ASCII. It contains three columns 
-                                             indicating the X, Y and Z position of the center of 
+                                              are used to enclose the plasmid.
+                         + /det/OffSetFile : The file format is ASCII. It contains three columns
+                                             indicating the X, Y and Z position of the center of
                                              the plasmid envelopes (G4Box volumes enclosing the plasmid)
-                         + /det/PlasmidFile  : Set the ASCII file name containing the plasmid 
-                                               information. 
-                         + /det/UseDNAVolumes : Boolean to activate/deactivate the solid 
-                                                volumes defining the DNA nucleotides. If set to false, 
+                         + /det/PlasmidFile  : Set the ASCII file name containing the plasmid
+                                               information.
+                         + /det/UseDNAVolumes : Boolean to activate/deactivate the solid
+                                                volumes defining the DNA nucleotides. If set to false,
                                                 virtual molecules are created from the DNA nucleotides
                                                 position for simulating indirect strand breaks. See
                                                 reference [2].
@@ -85,7 +85,7 @@ In addition, cite the main Geant4-DNA collaboration publications:
 
     By default, if no Physics list is assigned using the "/physics/SetPhysics" the simulation
     will run using:
-    
+
       + G4EmDNAPhysics_option4 constructor
 
     The full list of physics lists available for the user are:
@@ -94,11 +94,11 @@ In addition, cite the main Geant4-DNA collaboration publications:
       + G4EmDNAPhysics_option6
       + G4EmDNAPhysics_option8
 
-    By default, if no chemistry list is assigned using the "/physics/SetChemistry" 
+    By default, if no chemistry list is assigned using the "/physics/SetChemistry"
     the simulation will run using:
 
        + G4EmDNAChemistry_ForPlasmids
-         - Custom chemistry constructor based on the G4EmDNAChemistry_option3 
+         - Custom chemistry constructor based on the G4EmDNAChemistry_option3
            constructor.
          - It includes DNA reactions as well as DMSO and oxygen background reactions.
          - The chemistry constructor is based on the pre-chemical stage of PARTRAC
@@ -109,7 +109,7 @@ In addition, cite the main Geant4-DNA collaboration publications:
     with the following commands "/chem/scavenger/DMSO" and "/chem/scavenger/Oxygen".
     The concentrations unit must be given as molar concentaration M (mol/dm3).
 
-   *Of note, while other chemistry modules are also available, only the  
+   *Of note, while other chemistry modules are also available, only the
      G4EmDNAChemistry_ForPlasmids is capable of scoring DNA strand breaks.
 
  3 - ACTION INITALIZATION
@@ -134,18 +134,18 @@ In addition, cite the main Geant4-DNA collaboration publications:
                    Geant4 Run. It contains the call to the output functions of
                    the scorers.
       + StackingAction: Needed in order to start the chemistry (See section 7)
-      + TimeStepAction: Defines actions conducted at each Step-By-Step (SBS) 
+      + TimeStepAction: Defines actions conducted at each Step-By-Step (SBS)
                         Chemistry algorithm step (see section 6).
 
  4 - AN EVENT: THE PRIMARY GENERATOR
 
     The primary kinematic consists of N electrons with random position and
-    momentum in the water sphere. The kinetic energy of the electrons are 
+    momentum in the water sphere. The kinetic energy of the electrons are
     sampled from an energy spectrum suplied by the user using the "/fpGun/SourceFile"
-    command. The user can set the number of primary electrons per event in order 
-    to accumulate a certain dose before running the chemistry. 
+    command. The user can set the number of primary electrons per event in order
+    to accumulate a certain dose before running the chemistry.
 
-    This example provides the specrum of the kinetic energy of secondary electrons 
+    This example provides the specrum of the kinetic energy of secondary electrons
     at the time they were produced by cobalt-60/cesium-137 gamma rays (see section 11
     and [1] for more information).
 
@@ -200,7 +200,7 @@ In addition, cite the main Geant4-DNA collaboration publications:
 
    5.2. - LET scorer
 
-    An restricted, dose-averaged LET scorer is provided with this example, 
+    An restricted, dose-averaged LET scorer is provided with this example,
     it is the same scorer from the chem6 example. For more details visit the
     chem6 example
 
@@ -209,11 +209,11 @@ In addition, cite the main Geant4-DNA collaboration publications:
 
    5.4. - DNA Strand Break Scorer
 
-   The DNA Strand Breaks are obtained by this class, both direct and indirect. 
-   This class needs access to the DetectorConstruction class in order to obtain 
+   The DNA Strand Breaks are obtained by this class, both direct and indirect.
+   This class needs access to the DetectorConstruction class in order to obtain
    the DNA position information.
 
-   Contained within this scorer is a "MoleculeGun" as a mean to insert the DNA 
+   Contained within this scorer is a "MoleculeGun" as a mean to insert the DNA
    molecules and keep track of them in order to know where a strand break occurs.
    This helps to calculate SSBs, DSBs and other more complex DNA Strand Breaks.
    The user is responsible for the Strand Break classification since this example
@@ -244,13 +244,13 @@ In addition, cite the main Geant4-DNA collaboration publications:
    The current example only allows the use of electron sources, but the user is free to
    use different electron energies.
 
- 6 - IRT specific details 
+ 6 - IRT specific details
 
-    The IRT is run after the few step-by-step (SBS) steps following the water dissociation 
+    The IRT is run after the few step-by-step (SBS) steps following the water dissociation
     (pre-chemical) stage have finished (between 2 to 3 SBS steps), see UserPreTimeStepAction()
-    and UserPostTimeStepAction(). At that point, 
+    and UserPostTimeStepAction(). At that point,
     SBS is stopped and the position of molecules and DNA molecules are passed to the IRT
-    method. No DNA radiolysis is considered, so every specie created inside the DNA 
+    method. No DNA radiolysis is considered, so every specie created inside the DNA
     nucleotide territory is exclude by using the UserPreTimeStepAction as a filters, see
     justification in [1]
 
@@ -284,13 +284,13 @@ In addition, cite the main Geant4-DNA collaboration publications:
 
     - RunExample.in
       + Single Run example.
-      + 100 repetitions of 880 electrons (~5 Gys) in a 1 um diameter volume 
+      + 100 repetitions of 880 electrons (~5 Gys) in a 1 um diameter volume
         containing 1 plasmids.
       + Caesium source.
 
     - RunDoseDependance.in
       + This macro will repproduce results from S2 [1] (SBs Dose dependance).
-      + DMSO conentration is set to 2.28E-4 M. 
+      + DMSO conentration is set to 2.28E-4 M.
       + Oxygen Concentration is set to 0.27E-3 M.
       + Absorbed dose will be between ~1 - ~100 Gy.
       + 5 plasmids (28.1 ug/ml DNA concentration).
@@ -329,4 +329,3 @@ In addition, cite the main Geant4-DNA collaboration publications:
       + A sample plasmid centroid file. Users can change this values manually as long
         as they do not fall outside of the water sphere. In this way is possible to move
         the plasmids generated in the simulation. Values are given in nm.
-

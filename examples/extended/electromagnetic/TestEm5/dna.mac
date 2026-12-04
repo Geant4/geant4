@@ -1,5 +1,5 @@
-# macro file for TestEm5.cc    
-#     		    
+# macro file for TestEm5.cc
+#
 #/control/cout/ignoreThreadsExcept 0
 /run/numberOfThreads 8
 #
@@ -27,9 +27,9 @@
 #
 /testem/gun/setDefault
 /gun/particle e-
-# 
+#
 /gun/energy 10 keV
-# 
+#
 /analysis/setFileName dna
 /analysis/h1/set  3 100 0 10 keV            #gamma: energy at vertex
 /analysis/h1/set  5 100 0.001 10 keV log10  #gamma: energy at vertex (log scale)
@@ -50,5 +50,5 @@
 /analysis/h1/set  60 100 0.001 10 keV log10 #e-(DNA): energy at vertex (log scale)
 #
 /run/printProgress 100
-# 
+#
 /run/beamOn 10000

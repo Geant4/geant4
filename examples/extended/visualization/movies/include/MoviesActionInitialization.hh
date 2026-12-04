@@ -26,8 +26,8 @@
 /// \file MoviesActionInitialization.hh
 /// \brief Definition of the MoviesActionInitialization class
 
-#ifndef MoviesActionInitialization_h
-#define MoviesActionInitialization_h 1
+#ifndef MOVIESACTIONINITIALIZATION_H
+#define MOVIESACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

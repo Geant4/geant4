@@ -15,23 +15,23 @@
 void hits()
 {
   TFile fo("hits.root");
-   
+
   std::vector<ExP01TrackerHit*>* hits;
   fo.GetListOfKeys()->Print();
- 
+
   TIter next(fo.GetListOfKeys());
   TKey *key;
   double tot_en;
   while ((key=(TKey*)next()))
   {
     fo.GetObject(key->GetName(), hits);
- 
+
     tot_en = 0;
     cout << "Collection: " << key->GetName() << endl;
     cout << "Number of hits: " << hits->size() << endl;
     for (int i=0;i!=hits->size();i++)
     {
       (*hits)[i]->Print();
-    }         
+    }
   }
 }

@@ -23,19 +23,19 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-// 
+//
 // ------------------------------------------------------------
 //      GEANT 4 class header file
 //      CERN Geneva Switzerland
 //
 //
 //      ------------ GammaRayTelDigitizerMessenger  ------
-//           by F.Longo, G.Santin & R.Giannitrapani (29 nov 2001) 
+//           by F.Longo, G.Santin & R.Giannitrapani (29 nov 2001)
 //
 // ************************************************************
 
-#ifndef GammaRayTelDigitizerMessenger_h
-#define GammaRayTelDigitizerMessenger_h 1
+#ifndef GAMMARAYTELDIGITIZERMESSENGER_H
+#define GAMMARAYTELDIGITIZERMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -46,17 +46,18 @@ class GammaRayTelDigitizer;
 
 class G4UIcmdWithADoubleAndUnit;
 
-class GammaRayTelDigitizerMessenger: public G4UImessenger {
-public:
-	explicit GammaRayTelDigitizerMessenger(GammaRayTelDigitizer*);
+class GammaRayTelDigitizerMessenger : public G4UImessenger
+{
+  public:
+    explicit GammaRayTelDigitizerMessenger(GammaRayTelDigitizer*);
 
-	~GammaRayTelDigitizerMessenger() override;
+    ~GammaRayTelDigitizerMessenger() override;
 
-	void SetNewValue(G4UIcommand *command, G4String newValue) override;
+    void SetNewValue(G4UIcommand* command, G4String newValue) override;
 
-private:
-	GammaRayTelDigitizer *GammaRayTelAction;
+  private:
+    GammaRayTelDigitizer* GammaRayTelAction;
 
-	G4UIcmdWithADoubleAndUnit *thresholdCmd;
+    G4UIcmdWithADoubleAndUnit* thresholdCmd;
 };
 #endif

@@ -8,17 +8,17 @@
 /testem/phys/addPhysics emstandard_opt3
 #
 /process/eLoss/verbose 0
-/process/em/printParameters 
+/process/em/printParameters
 #
 /run/initialize
 #
 /testem/det/setMat Germanium
 /gun/particle gamma
 /gun/energy 300 keV
-/run/beamOn 
+/run/beamOn
 #
 /testem/det/setMat Water
 /gun/particle e-
 /gun/energy 10 MeV
 /run/setCut 100 um
-/run/beamOn 
+/run/beamOn

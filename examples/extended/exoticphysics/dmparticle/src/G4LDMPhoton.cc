@@ -79,7 +79,8 @@ G4LDMPhoton::~G4LDMPhoton() {}
 
 G4LDMPhoton* G4LDMPhoton::LDMPhotonDefinition(G4double mass)
 {
-  if (!theLDMPhoton) {
+  if (!theLDMPhoton)
+  {
     theLDMPhoton = new G4LDMPhoton("ldmphoton", mass, 5.317e-14 * MeV, 0, 2, -1, -1, 0, 0, 0,
                                    "boson", 0, 0, 50, true, 12.380 * ns, NULL);
 

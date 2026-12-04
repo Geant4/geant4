@@ -26,8 +26,8 @@
 /// \file LXeDetectorConstruction.hh
 /// \brief Definition of the LXeDetectorConstruction class
 
-#ifndef LXeDetectorConstruction_h
-#define LXeDetectorConstruction_h 1
+#ifndef LXEDETECTORCONSTRUCTION_H
+#define LXEDETECTORCONSTRUCTION_H
 
 #include "LXeDetectorMessenger.hh"
 

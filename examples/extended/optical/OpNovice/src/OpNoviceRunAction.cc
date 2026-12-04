@@ -49,7 +49,8 @@ G4Run* OpNoviceRunAction::GenerateRun()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void OpNoviceRunAction::BeginOfRunAction(const G4Run*)
 {
-  if (fPrimary) {
+  if (fPrimary)
+  {
     G4ParticleDefinition* particle = fPrimary->GetParticleGun()->GetParticleDefinition();
     G4double energy = fPrimary->GetParticleGun()->GetParticleEnergy();
     fRun->SetPrimary(particle, energy);

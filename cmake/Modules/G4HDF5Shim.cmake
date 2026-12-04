@@ -6,7 +6,7 @@
 # It may use HDF5's hdf5-config.cmake file if available, so create
 # custom imported target hdf5::hdf5 to allow both cases to be handled
 # without interference with either.
- 
+
 if(HDF5_FOUND)
  # If we're in MT mode, found HDF5 must also support MT
  if(GEANT4_BUILD_MULTITHREADED OR Geant4_multithreaded_FOUND)

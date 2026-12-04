@@ -86,19 +86,22 @@ void F03PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   fgPrimaryParticle = fParticleGun->GetParticleDefinition();
 
   G4double x0, y0, z0;
-  if (fVertexDefined) {
+  if (fVertexDefined)
+  {
     x0 = fXVertex;
     y0 = fYVertex;
     z0 = fZVertex;
   }
-  else {
+  else
+  {
     x0 = 0.;
     y0 = 0.;
     z0 = fDetector->GetAbsorberZpos() - 0.5 * (fDetector->GetAbsorberThickness());
   }
 
   G4double r0, phi0;
-  if (fRndmFlag == "on") {
+  if (fRndmFlag == "on")
+  {
     r0 = (fDetector->GetAbsorberRadius()) * std::sqrt(G4UniformRand());
     phi0 = twopi * G4UniformRand();
     x0 = r0 * std::cos(phi0);

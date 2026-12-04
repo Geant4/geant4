@@ -58,10 +58,12 @@ int main(int argc, char** argv)
   // Construct the run manager
   auto* runManager = G4RunManagerFactory::CreateRunManager();
   int vNumberOfThreads = 2;
-  if (argc > 2) {
+  if (argc > 2)
+  {
     vNumberOfThreads = atoi(argv[2]);
   }
-  if (vNumberOfThreads > 0) {
+  if (vNumberOfThreads > 0)
+  {
     runManager->SetNumberOfThreads(vNumberOfThreads);
   }
 
@@ -76,13 +78,15 @@ int main(int argc, char** argv)
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
   // No arguments: set the batch mode
-  if (argc != 1) {
+  if (argc != 1)
+  {
     // Batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
     UImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     // Visualization manager
     G4VisManager* visManager = new G4VisExecutive;
     visManager->Initialize();

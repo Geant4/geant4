@@ -106,7 +106,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   auto opticalSurface =
     dynamic_cast<G4OpticalSurface*>(surface->GetSurface(fTank, world_PV)->GetSurfaceProperty());
   G4cout << "******  opticalSurface->DumpInfo:" << G4endl;
-  if (opticalSurface) {
+  if (opticalSurface)
+  {
     opticalSurface->DumpInfo();
   }
   G4cout << "******  end of opticalSurface->DumpInfo" << G4endl;
@@ -189,9 +190,11 @@ void DetectorConstruction::AddSurfaceMPC(const G4String& prop, G4double v)
 void DetectorConstruction::SetWorldMaterial(const G4String& mat)
 {
   G4Material* pmat = G4NistManager::Instance()->FindOrBuildMaterial(mat);
-  if (pmat && fWorldMaterial != pmat) {
+  if (pmat && fWorldMaterial != pmat)
+  {
     fWorldMaterial = pmat;
-    if (fWorld_LV) {
+    if (fWorld_LV)
+    {
       fWorld_LV->SetMaterial(fWorldMaterial);
       fWorldMaterial->SetMaterialPropertiesTable(fWorldMPT);
     }
@@ -204,9 +207,11 @@ void DetectorConstruction::SetWorldMaterial(const G4String& mat)
 void DetectorConstruction::SetTankMaterial(const G4String& mat)
 {
   G4Material* pmat = G4NistManager::Instance()->FindOrBuildMaterial(mat);
-  if (pmat && fTankMaterial != pmat) {
+  if (pmat && fTankMaterial != pmat)
+  {
     fTankMaterial = pmat;
-    if (fTank_LV) {
+    if (fTank_LV)
+    {
       fTank_LV->SetMaterial(fTankMaterial);
       fTankMaterial->SetMaterialPropertiesTable(fTankMPT);
       fTankMaterial->GetIonisation()->SetBirksConstant(0.126 * mm / MeV);

@@ -26,14 +26,14 @@
 /// \file F01DetectorConstruction.hh
 /// \brief Definition of the F01DetectorConstruction class
 
-#ifndef F01DetectorConstruction_h
-#define F01DetectorConstruction_h 1
-
-#include "G4VUserDetectorConstruction.hh"
-#include "G4Cache.hh"
-#include "G4ThreeVector.hh"
+#ifndef F01DETECTORCONSTRUCTION_H
+#define F01DETECTORCONSTRUCTION_H
 
 #include "CLHEP/Units/SystemOfUnits.h"
+
+#include "G4Cache.hh"
+#include "G4ThreeVector.hh"
+#include "G4VUserDetectorConstruction.hh"
 
 class G4Box;
 class G4Tubs;
@@ -115,7 +115,7 @@ class F01DetectorConstruction : public G4VUserDetectorConstruction
     G4double fWorldSizeR = 22000. * CLHEP::mm;
     G4double fWorldSizeZ = 44000. * CLHEP::mm;
 
-    G4ThreeVector fFieldVector = {0., 0., 3.3*CLHEP::tesla};
+    G4ThreeVector fFieldVector = {0., 0., 3.3 * CLHEP::tesla};
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

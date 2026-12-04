@@ -26,8 +26,8 @@
 /// \file Run.hh
 /// \brief Definition of the Run class
 
-#ifndef Run_h
-#define Run_h 1
+#ifndef RUN_H
+#define RUN_H
 
 #include "G4AnalysisManager.hh"
 #include "G4DataVector.hh"
@@ -37,6 +37,7 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class G4Step;
+class G4ParticleDefinition;
 class G4ElectronIonPair;
 class TestParameters;
 
@@ -49,6 +50,12 @@ class Run : public G4Run
     ~Run() override = default;
 
     void Merge(const G4Run*) override;
+
+    void SetPrimary(const G4ParticleDefinition* particle, G4double energy)
+    {
+      fParticle = particle;
+      fBeamEnergy = energy;
+    }
 
     void BeginOfRun();
     void EndOfRun();
@@ -74,6 +81,8 @@ class Run : public G4Run
     inline const G4StatDouble* GetStat() const;
 
   private:
+    const G4ParticleDefinition* fParticle = nullptr;
+    G4double fBeamEnergy = 0.0;
     G4int fVerbose = 1;
     G4int fNbins = 0;
     G4double fStepGas = 0.0;

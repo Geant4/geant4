@@ -61,7 +61,8 @@ G4ElectronCapture::G4ElectronCapture(const G4String& regName, G4double ekinlim)
     fRegionName(regName),
     fpRegion(0)
 {
-  if (regName == "" || regName == "world") {
+  if (regName == "" || regName == "world")
+  {
     fRegionName = "DefaultRegionForTheWorld";
   }
   pParticleChange = &fParticleChange;
@@ -76,7 +77,8 @@ G4ElectronCapture::~G4ElectronCapture() {}
 void G4ElectronCapture::SetKinEnergyLimit(G4double val)
 {
   fKinEnergyThreshold = val;
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "### G4ElectronCapture: Tracking cut E(MeV) = " << fKinEnergyThreshold / MeV
            << G4endl;
   }
@@ -87,7 +89,8 @@ void G4ElectronCapture::SetKinEnergyLimit(G4double val)
 void G4ElectronCapture::BuildPhysicsTable(const G4ParticleDefinition&)
 {
   fpRegion = (G4RegionStore::GetInstance())->GetRegion(fRegionName);
-  if (fpRegion && verboseLevel > 0) {
+  if (fpRegion && verboseLevel > 0)
+  {
     G4cout << "### G4ElectronCapture: Tracking cut E(MeV) = " << fKinEnergyThreshold / MeV
            << " is assigned to " << fRegionName << G4endl;
   }
@@ -109,7 +112,8 @@ G4double G4ElectronCapture::PostStepGetPhysicalInteractionLength(const G4Track& 
   *condition = NotForced;
 
   G4double limit = DBL_MAX;
-  if (fpRegion) {
+  if (fpRegion)
+  {
     if (aTrack.GetVolume()->GetLogicalVolume()->GetRegion() == fpRegion
         && aTrack.GetKineticEnergy() < fKinEnergyThreshold)
     {

@@ -33,7 +33,7 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // History:
@@ -43,12 +43,13 @@
 // RunAction program
 // --------------------------------------------------------------
 
-#include "DMXRunActionMessenger.hh"
 #include "DMXRunAction.hh"
 
+#include "DMXRunActionMessenger.hh"
+
+#include "G4AnalysisManager.hh"
 #include "G4Run.hh"
 #include "G4ios.hh"
-#include "G4AnalysisManager.hh"
 
 #include <fstream>
 
@@ -58,7 +59,7 @@ DMXRunAction::DMXRunAction()
 {
   runMessenger = new DMXRunActionMessenger(this);
   savehitsFile = "hits.out";
-  savepmtFile  = "pmt.out";
+  savepmtFile = "pmt.out";
   savehistFile = "dmx";
 }
 
@@ -68,44 +69,43 @@ DMXRunAction::~DMXRunAction()
 {
   delete runMessenger;
   runMessenger = 0;
-
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void DMXRunAction::BeginOfRunAction(const G4Run* aRun)
 {
-  //Master mode or sequential
-  if (IsMaster())    
+  // Master mode or sequential
+  if (IsMaster())
     G4cout << "### Run " << aRun->GetRunID() << " starts (master)." << G4endl;
   else
     G4cout << "### Run " << aRun->GetRunID() << " starts (worker)." << G4endl;
-  
+
   // Book histograms and ntuples
   Book();
-
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void DMXRunAction::EndOfRunAction(const G4Run*)
-{;}
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void DMXRunAction::Book()
-{  
+{
   // Get/create analysis manager
   G4AnalysisManager* man = G4AnalysisManager::Instance();
   man->SetDefaultFileType("root");
-  
+
   man->SetNtupleMerging(true);
-  
+
   // Open an output file
   man->OpenFile(savehistFile);
   man->SetFirstHistoId(1);
   man->SetFirstNtupleId(1);
-
 
   // ---- primary ntuple ------
   // id==1
@@ -113,8 +113,8 @@ void DMXRunAction::Book()
   man->CreateNtupleDColumn("energy");
   man->FinishNtuple();
 
-  // ---- secondary ntuple ------   
-  //id==2
+  // ---- secondary ntuple ------
+  // id==2
   man->CreateNtuple("tree2", "Scintillation Hits Info");
   man->CreateNtupleDColumn("Event");
   man->CreateNtupleDColumn("e_prim");
@@ -134,8 +134,8 @@ void DMXRunAction::Book()
   man->CreateNtupleDColumn("seed2");
   man->FinishNtuple();
 
-  // ---- tertiary ntuple ------   
-  //id==3
+  // ---- tertiary ntuple ------
+  // id==3
   man->CreateNtuple("tree3", "PMT Hits Info");
   man->CreateNtupleDColumn("event");
   man->CreateNtupleDColumn("hits");
@@ -143,29 +143,24 @@ void DMXRunAction::Book()
   man->CreateNtupleDColumn("ypos");
   man->CreateNtupleDColumn("zpos");
   man->FinishNtuple();
- 
-  // Creating 1-dimensional histograms
-  man->CreateH1("h1","Source Energy /keV",  1000,0.,10000.);
-  man->CreateH1("h2","Energy Deposit /keV", 1000,0.,1000.);
-  man->CreateH1("h3","Nuclear Recoil Edep /keV", 100,0.,100.);
-  man->CreateH1("h4","Number of Photons - LowE", 200,0.,200.);
-  man->CreateH1("h5","Number of Photons - HighE", 100,0.,10000.);
-  man->CreateH1("h6","Average Photon Arrival/ns", 200,0.,200.);
-  man->CreateH1("h7","1st event Photon Arrival", 200,0.,200.);
-  man->CreateH1("h8","Gamma Energy Deposit/keV", 1000,0.,1000.);
-  man->CreateH1("h9","Neutron Ener Deposit/keV", 1000,0.,1000.);
-  man->CreateH1("h10","Electron Ener Deposit/keV",1000,0.,1000.);
-  man->CreateH1("h11","Positron Ener Deposit/keV",1000,0.,1000.);
-  man->CreateH1("h12","Other Ener Deposit/keV", 1000,0.,1000.);
 
-  //Creating 2-dimensional histograms
-  man->CreateH2("hh1","PMT Hit Pattern", 
-		300 ,-30.,30.,300,-30.,30.);
-  man->CreateH2("hh2","1st event PMT Hit Pattern", 
-		300 ,-30.,30.,300,-30.,30.);
+  // Creating 1-dimensional histograms
+  man->CreateH1("h1", "Source Energy /keV", 1000, 0., 10000.);
+  man->CreateH1("h2", "Energy Deposit /keV", 1000, 0., 1000.);
+  man->CreateH1("h3", "Nuclear Recoil Edep /keV", 100, 0., 100.);
+  man->CreateH1("h4", "Number of Photons - LowE", 200, 0., 200.);
+  man->CreateH1("h5", "Number of Photons - HighE", 100, 0., 10000.);
+  man->CreateH1("h6", "Average Photon Arrival/ns", 200, 0., 200.);
+  man->CreateH1("h7", "1st event Photon Arrival", 200, 0., 200.);
+  man->CreateH1("h8", "Gamma Energy Deposit/keV", 1000, 0., 1000.);
+  man->CreateH1("h9", "Neutron Ener Deposit/keV", 1000, 0., 1000.);
+  man->CreateH1("h10", "Electron Ener Deposit/keV", 1000, 0., 1000.);
+  man->CreateH1("h11", "Positron Ener Deposit/keV", 1000, 0., 1000.);
+  man->CreateH1("h12", "Other Ener Deposit/keV", 1000, 0., 1000.);
+
+  // Creating 2-dimensional histograms
+  man->CreateH2("hh1", "PMT Hit Pattern", 300, -30., 30., 300, -30., 30.);
+  man->CreateH2("hh2", "1st event PMT Hit Pattern", 300, -30., 30., 300, -30., 30.);
 
   return;
-
 }
-
-

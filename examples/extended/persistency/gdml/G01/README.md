@@ -15,7 +15,7 @@ application.
 
 Several simple GDML files are provided:
 - axes.gdml,   showing loading and orientation of Cartesian axes;
-- solids.gdml, list of all supported solids with placement; 
+- solids.gdml, list of all supported solids with placement;
 - scale.gdml,  a simple diamond structure made of extruded solids;
 - divisionvol.gdml, a divided box;
 - parameterized.gdml, a parameterised box;
@@ -26,13 +26,13 @@ Several simple GDML files are provided:
 ## HOW TO BUILD THE EXAMPLE ?
 
 - You need to have built the persistency/gdml module by having
-  set the `-DGEANT4_USE_GDML=ON` flag during the CMAKE configuration step, 
-  as well as the `-DXERCESC_ROOT_DIR=path_to_xercesc` flag pointing to 
+  set the `-DGEANT4_USE_GDML=ON` flag during the CMAKE configuration step,
+  as well as the `-DXERCESC_ROOT_DIR=path_to_xercesc` flag pointing to
   the path where the XercesC XML parser package is installed in your system.
 
 - Compile and link to generate the executable (in your CMAKE build directory):
 ```
-make 
+make
 ```
 
 
@@ -51,3 +51,8 @@ make
 ```
 ./load_gdml [GDML-file-in].gdml [GDML-file-out].gdml [macro].in
 ```
+
+Additional batch macros:
+
+- `g01.in`: Run five sets of 20 events through the loaded GDML geometry in different
+  directions, with detailed tracking output for the first two sets.

@@ -26,19 +26,20 @@
 /// \file DoseAccumulable.hh
 /// \brief Definition of the RadioBio::DoseAccumulable class
 
-#ifndef RadiobiologyDoseACCUMULABLE_HH
-#define RadiobiologyDoseACCUMULABLE_HH
+#ifndef RADIOBIOLOGYDOSEACCUMULABLE_HH
+#define RADIOBIOLOGYDOSEACCUMULABLE_HH
 
 #include "VRadiobiologicalAccumulable.hh"
 #include <G4VAccumulable.hh>
 
+#include <map>
 #include <valarray>
 #include <vector>
 
 namespace RadioBio
 {
 
-// Forward declariation of other radiobiology classes
+// Forward declaration of other radiobiology classes
 class VoxelizedSensitiveDetector;
 
 /**
@@ -55,6 +56,7 @@ class VoxelizedSensitiveDetector;
  * @note std::valarray is used (instead of C arrays or std::vectors)
  *    to accumulate data for its logical simplicity.
  */
+/// Accumulates voxel-resolved energy deposition per worker thread.
 class DoseAccumulable : public VRadiobiologicalAccumulable
 {
   public:
@@ -68,11 +70,18 @@ class DoseAccumulable : public VRadiobiologicalAccumulable
     // Store information from a single step
     void Accumulate(Hit* hit) override;
 
-    // Type alias for numerical arrays
+    // Type aliases for numerical arrays and particle-resolved data
     using array_type = std::valarray<G4double>;
+    using particle_map_type = std::map<G4String, array_type>;
 
     // Access to stored data (to be called on the merged data)
-    const array_type GetEnDeposit() const { return fEnDep; }
+    const array_type& GetEnDeposit() const { return fEnDep; }
+    const array_type& GetPrimaryEnDeposit() const { return fPrimaryEnDep; }
+    const array_type& GetSecondaryEnDeposit() const { return fSecondaryEnDep; }
+    const particle_map_type& GetSecondaryEnDepositByParticle() const
+    {
+      return fSecondaryEnDepByParticle;
+    }
 
     // Verbosity, shared with Dose
     G4int GetVerboseLevel() const;
@@ -80,9 +89,14 @@ class DoseAccumulable : public VRadiobiologicalAccumulable
   private:
     // Apply configuration from the Dose class and prepare matrices
     void Initialize();
-    G4bool fInitialized = false;
 
-    array_type fEnDep;
+    // Total, primary and all-secondary deposited energies
+    array_type fEnDep{};
+    array_type fPrimaryEnDep{};
+    array_type fSecondaryEnDep{};
+
+    // Deposited energy from non-primary tracks, separated by particle species
+    particle_map_type fSecondaryEnDepByParticle{};
 };
 
 }  // namespace RadioBio

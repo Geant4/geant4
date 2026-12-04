@@ -1,5 +1,5 @@
 #Set of GPS commands that can be used to define a beam impinging on
-#the crystal (provided that /gun/UseGPS true). 
+#the crystal (provided that /gun/UseGPS true).
 #this macro can be also called from a dedicated menu of the GUI.
 
 #beam
@@ -7,8 +7,8 @@
 #coordinate distribution
 /gps/pos/centre 0 0 -30 mm
 /gps/pos/type Beam
-/gps/pos/sigma_x 1.0 mm                    
-/gps/pos/sigma_y 1.0 mm                 
+/gps/pos/sigma_x 1.0 mm
+/gps/pos/sigma_y 1.0 mm
 #angular distribution
 /gps/ang/type beam2d
 /gps/ang/rot1 1  0  0

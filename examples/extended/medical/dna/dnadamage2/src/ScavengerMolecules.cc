@@ -49,7 +49,8 @@ G4DMSO* G4DMSO::Definition()
   // search in particle table]
   G4ParticleTable* pTable = G4ParticleTable::GetParticleTable();
   G4ParticleDefinition* anInstance = pTable->FindParticle(name);
-  if (anInstance == 0) {
+  if (anInstance == 0)
+  {
     const G4String formatedName = "DMSO^{0}";
 
     G4double mass = 31.99546 * g / Avogadro * c_squared;
@@ -74,7 +75,8 @@ G4OxygenB* G4OxygenB::Definition()
   // search in particle table]
   G4ParticleTable* pTable = G4ParticleTable::GetParticleTable();
   G4ParticleDefinition* anInstance = pTable->FindParticle(name);
-  if (anInstance == 0) {
+  if (anInstance == 0)
+  {
     const G4String formatedName = "Oxygen(B)^{0}";
 
     G4double mass = 31.99546 * g / Avogadro * c_squared;

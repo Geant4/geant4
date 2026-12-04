@@ -14,6 +14,12 @@
    Ring with an appropriate rotation matrix. Several copies of Ring are
    then placed in the full detector.
 
+   Each placed Crystal block represents one matrix of scintillating crystals.
+   Blocks in different rings are treated as separate detector elements, even
+   when they have the same Crystal copy number within their respective rings.
+   The geometry contains 32 Crystal blocks per ring and 9 rings, giving 288
+   detector elements.
+
    The head of a patient is schematised as a homogeneous cylinder of brain
    tissue, placed at the center of full detector.
 
@@ -39,8 +45,7 @@
      the G4RADIOACTIVEDATA envirnoment variable.
 
    See more on installation of the datasets in
-   <a href="http://geant4.web.cern.ch/geant4/UserDocumentation/UsersGuides
-                                         /InstallationGuide/html/ch03s03.html">
+   <a href="https://geant4-userdoc.web.cern.ch/UsersGuides/InstallationGuide/html/installguide.html">
    Geant4 Installation Guide, Chapter 3.3: Note On Geant4 Datasets </a>.
 
 ## ACTION INITALIZATION
@@ -75,10 +80,19 @@
 
 ## DETECTOR RESPONSE : scorers
 
-   A 'good' event is an event in which an identical energy of 511 keV is
-   deposited in two separate Crystals. A count of the number of such events
-   corresponds to a measure of the efficiency of the PET system.
+   The simplified detection criterion selects a 'good' event when exactly two
+   separate Crystal blocks each receive an energy deposit greater than 500 keV,
+   approximating detection of the two 511 keV annihilation photons. The number
+   of such events provides a simplified measure of the efficiency of the PET
+   system; no coincidence timing window or detector-pair selection is applied.
    The total dose deposited in a patient during a run is also computed.
+
+   In both B3a and B3b, energy deposits are summed independently within each
+   placed Crystal block. The G4PSEnergyDeposit3D scorer uses both the ring and
+   Crystal copy numbers to identify a detector element uniquely. Deposits in
+   blocks with the same Crystal copy number in different rings are not summed
+   into a single axial-column signal. This scoring granularity can change which
+   events satisfy the 'good' event criterion compared with axial-column scoring.
 
    Scorers are defined in B3::DetectorConstruction::ConstructSDandField(). There are
    two G4MultiFunctionalDetector objects: one for the Crystal (EnergyDeposit),
@@ -154,9 +168,9 @@ The following paragraphs are common to all basic examples
        - The window-size-hint can optionally be added, e.g:
        - (bash) export G4VIS_DEFAULT_DRIVER="RayTracerQt 1000x1000-0+0"
    - on the command line, precede the app invocation, e.g:
-     - ```
-       G4VIS_DEFAULT_DRIVER=Vtk ./<application-name>
-       ```
+     ```
+     G4VIS_DEFAULT_DRIVER=Vtk ./<application-name>
+     ```
    - with ~/.g4session.
 
    For other suggestions for G4VIS_DEFAULT_DRIVER (see list of registered

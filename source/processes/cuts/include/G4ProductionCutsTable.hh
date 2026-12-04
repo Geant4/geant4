@@ -44,6 +44,7 @@
 #include "globals.hh"
 
 #include <cmath>
+#include <unordered_set>
 #include <vector>
 
 class G4RegionStore;
@@ -181,6 +182,9 @@ class G4ProductionCutsTable
   private:
 
     void ScanAndSetCouple(G4LogicalVolume* aLV, G4MaterialCutsCouple* aCouple, G4Region* aRegion);
+    void ScanAndSetCoupleInRegion(G4LogicalVolume* aLV, G4MaterialCutsCouple* aCouple,
+                                  const G4Material* aMaterial, G4Region* aRegion,
+                                  std::unordered_set<G4LogicalVolume*>& visited);
 
     G4bool IsCoupleUsedInTheRegion(const G4MaterialCutsCouple* aCouple,
                                    const G4Region* aRegion) const;

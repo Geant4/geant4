@@ -69,4 +69,3 @@ foreach(_script ${STCYCLOTRON_SCRIPTS})
    COPYONLY
    )
 endforeach()
-

@@ -26,8 +26,8 @@
 /// \file ActionInitialization.hh
 /// \brief Definition of the scavenger::ActionInitialization class
 
-#ifndef SCAVENGER_ActionInitialization_h
-#define SCAVENGER_ActionInitialization_h 1
+#ifndef SCAVENGER_ACTIONINITIALIZATION_H
+#define SCAVENGER_ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

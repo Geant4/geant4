@@ -28,9 +28,9 @@
 
 #include "G4RootMpiPNtupleManager.hh"
 
-#include "tools/wroot/file"
-#include "tools/wroot/mpi_ntuple_column_wise"
-#include "tools/wroot/mpi_ntuple_row_wise"
+#include "tools/wroot/file.hh"
+#include "tools/wroot/mpi_ntuple_column_wise.hh"
+#include "tools/wroot/mpi_ntuple_row_wise.hh"
 
 #include "G4AnalysisUtilities.hh"
 #include "G4RootFileManager.hh"
@@ -68,7 +68,8 @@ G4RootMpiPNtupleManager::G4RootMpiPNtupleManager(const G4AnalysisManagerState& s
 //_____________________________________________________________________________
 G4RootMpiPNtupleManager::~G4RootMpiPNtupleManager()
 {
-  for (auto ntupleDescription : fNtupleDescriptionVector) {
+  for (auto ntupleDescription : fNtupleDescriptionVector)
+  {
     delete ntupleDescription;
   }
 }
@@ -83,8 +84,10 @@ G4RootMpiPNtupleManager::GetNtupleDescriptionInFunction(G4int id, G4String funct
                                                         G4bool warn) const
 {
   auto index = id - fFirstId;
-  if (index < 0 || index >= G4int(fNtupleDescriptionVector.size())) {
-    if (warn) {
+  if (index < 0 || index >= G4int(fNtupleDescriptionVector.size()))
+  {
+    if (warn)
+    {
       NotExistException("ntuple description", id, functionName);
     }
     return nullptr;
@@ -100,8 +103,10 @@ G4RootMpiPNtupleManager::GetNtupleInFunction(G4int id, G4String functionName, G4
   auto ntupleDescription = GetNtupleDescriptionInFunction(id, functionName);
   if (!ntupleDescription) return nullptr;
 
-  if (!ntupleDescription->GetBasePNtuple()) {
-    if (warn) {
+  if (!ntupleDescription->GetBasePNtuple())
+  {
+    if (warn)
+    {
       NotExistException("ntuple", id, functionName);
     }
     return nullptr;
@@ -126,7 +131,8 @@ void G4RootMpiPNtupleManager::CreateNtuple(G4RootMpiPNtupleDescription* ntupleDe
   G4cout << "Go to wait_buffer from " << fDestinationRank << G4endl;
   fImpi->pack_reset();
   int probe_src;
-  if (!fImpi->wait_buffer(fMpiRank, fDestinationRank, kTAG_NTUPLE, probe_src, verbose)) {
+  if (!fImpi->wait_buffer(fMpiRank, fDestinationRank, kTAG_NTUPLE, probe_src, verbose))
+  {
     G4cerr << "G4RootMpiPNtupleManager::CreateNtuple: wait_buffer() failed." << G4endl;
     return;
   }
@@ -142,52 +148,63 @@ void G4RootMpiPNtupleManager::CreateNtuple(G4RootMpiPNtupleDescription* ntupleDe
   std::vector<tools::uint32> basketSizes;
   unsigned int basketEntries;
 
-  if (!fImpi->unpack(mainNtupleId)) {
+  if (!fImpi->unpack(mainNtupleId))
+  {
     G4cerr << "bunpack(byteSwap) failed." << G4endl;
     return;
   }
   // G4cout << "unpack 1" << G4endl;
 
-  if (!fImpi->bunpack(rowWise)) {
+  if (!fImpi->bunpack(rowWise))
+  {
     G4cerr << "bunpack(rowWise) failed." << G4endl;
     return;
   }
   // G4cout << "unpack 1/2" << G4endl;
 
-  if (!fImpi->bunpack(byteSwap)) {
+  if (!fImpi->bunpack(byteSwap))
+  {
     G4cerr << "bunpack(byteSwap) failed." << G4endl;
     return;
   }
   // G4cout << "unpack 2" << G4endl;
 
-  if (!fImpi->unpack(compression)) {
+  if (!fImpi->unpack(compression))
+  {
     G4cerr << "unpack(compression) failed." << G4endl;
     return;
   }
   // G4cout << "unpack 3" << G4endl;
 
-  if (!fImpi->unpack(seekDirectory)) {
+  if (!fImpi->unpack(seekDirectory))
+  {
     G4cerr << "unpack(seek) failed." << G4endl;
     return;
   }
   // G4cout << "unpack 4" << G4endl;
 
-  if (rowWise) {
-    if (!fImpi->unpack(basketSize)) {
+  if (rowWise)
+  {
+    if (!fImpi->unpack(basketSize))
+    {
       G4cerr << "unpack(basketSize) failed." << G4endl;
       return;
     }
   }
-  else {
-    if (!fImpi->bunpack(rowMode)) {
+  else
+  {
+    if (!fImpi->bunpack(rowMode))
+    {
       G4cerr << "bpack(rowMode) failed." << G4endl;
       return;
     }
-    if (!fImpi->vunpack(basketSizes)) {
+    if (!fImpi->vunpack(basketSizes))
+    {
       G4cerr << "vunpack(basketSizes) failed." << G4endl;
       return;
     }
-    if (!fImpi->unpack(basketEntries)) {
+    if (!fImpi->unpack(basketEntries))
+    {
       G4cerr << "unpack(basketEntries) failed." << G4endl;
       return;
     }
@@ -204,14 +221,16 @@ void G4RootMpiPNtupleManager::CreateNtuple(G4RootMpiPNtupleDescription* ntupleDe
   //           << G4endl;
 
   // Create MPI pntuple
-  if (rowWise) {
+  if (rowWise)
+  {
     tools::wroot::mpi_ntuple_row_wise* ntuple = new tools::wroot::mpi_ntuple_row_wise(
       mainNtupleId, G4cout, byteSwap, compression, seekDirectory, basketSize,
       ntupleDescription->GetDescription().GetNtupleBooking(), verbose);
     ntupleDescription->SetNtuple(ntuple);
     ntupleDescription->SetBasePNtuple(ntuple);
   }
-  else {
+  else
+  {
     tools::wroot::mpi_ntuple_column_wise* ntuple = new tools::wroot::mpi_ntuple_column_wise(
       mainNtupleId, G4cout, byteSwap, compression, seekDirectory, basketSizes,
       ntupleDescription->GetDescription().GetNtupleBooking(), rowMode, basketEntries, verbose);
@@ -242,14 +261,16 @@ void G4RootMpiPNtupleManager::CreateNtuplesFromBooking(
 
   // Create pntuple descriptions from ntuple booking.
   // auto g4NtupleBookings = fBookingManager->GetNtupleBookingVector();
-  for (auto g4NtupleBooking : ntupleBookings) {
+  for (auto g4NtupleBooking : ntupleBookings)
+  {
     auto ntupleDescription = new G4RootMpiPNtupleDescription(g4NtupleBooking);
     ntupleDescription->SetMainNtupleRank(fDestinationRank);
     fNtupleDescriptionVector.push_back(ntupleDescription);
   }
 
   // Create mpi ntuples
-  for (auto ntupleDescription : fNtupleDescriptionVector) {
+  for (auto ntupleDescription : fNtupleDescriptionVector)
+  {
     // Do not create ntuple if it is inactivated
     if (fState.GetIsActivation() && (!ntupleDescription->GetDescription().GetActivation()))
       continue;
@@ -310,7 +331,8 @@ G4bool G4RootMpiPNtupleManager::FillNtupleSColumn(G4int ntupleId, G4int columnId
 //_____________________________________________________________________________
 G4bool G4RootMpiPNtupleManager::AddNtupleRow(G4int ntupleId)
 {
-  if (fState.GetIsActivation() && (!GetActivation(ntupleId))) {
+  if (fState.GetIsActivation() && (!GetActivation(ntupleId)))
+  {
     // G4cout << "Skipping AddNtupleRow for " << ntupleId << G4endl;
     return false;
   }
@@ -324,7 +346,8 @@ G4bool G4RootMpiPNtupleManager::AddNtupleRow(G4int ntupleId)
   auto result = ntupleDescription->GetNtuple()->add_row(
     *fImpi, ntupleDescription->GetMainNtupleRank(), kTAG_NTUPLE);
 
-  if (!result) {
+  if (!result)
+  {
     G4ExceptionDescription description;
     description << "      "
                 << " ntupleId " << ntupleId << "adding row has failed.";
@@ -344,7 +367,8 @@ G4bool G4RootMpiPNtupleManager::Merge()
 
   auto finalResult = true;
 
-  for (auto ntupleDescription : fNtupleDescriptionVector) {
+  for (auto ntupleDescription : fNtupleDescriptionVector)
+  {
     // skip inactivated ntuples
     if (!ntupleDescription->GetDescription().GetActivation()) continue;
 
@@ -361,7 +385,8 @@ G4bool G4RootMpiPNtupleManager::Merge()
     auto result = ntupleDescription->GetNtuple()->end_fill(
       *fImpi, ntupleDescription->GetMainNtupleRank(), kTAG_NTUPLE);
 
-    if (!result) {
+    if (!result)
+    {
       G4ExceptionDescription description;
       description << "      "
                   << " ntuple " << ntupleDescription->GetDescription().GetNtupleBooking().name()
@@ -386,7 +411,8 @@ G4bool G4RootMpiPNtupleManager::Reset()
   // we have its ownership.
   // The ntuples will be recreated with new cycle or new open file.
 
-  for (auto ntupleDescription : fNtupleDescriptionVector) {
+  for (auto ntupleDescription : fNtupleDescriptionVector)
+  {
     ntupleDescription->GetDescription().Reset();
   }
 
@@ -398,7 +424,8 @@ G4bool G4RootMpiPNtupleManager::Reset()
 //_____________________________________________________________________________
 void G4RootMpiPNtupleManager::Clear()
 {
-  for (auto ntupleDescription : fNtupleDescriptionVector) {
+  for (auto ntupleDescription : fNtupleDescriptionVector)
+  {
     delete ntupleDescription->GetNtuple();
   }
 
@@ -411,7 +438,8 @@ void G4RootMpiPNtupleManager::Clear()
 //_____________________________________________________________________________
 G4bool G4RootMpiPNtupleManager::Delete(G4int id)
 {
-  if (IsVerbose(G4Analysis::kVL4)) {
+  if (IsVerbose(G4Analysis::kVL4))
+  {
     Message(G4Analysis::kVL4, "delete", "pntuple ntupleId " + to_string(id));
   }
 
@@ -438,7 +466,8 @@ G4bool G4RootMpiPNtupleManager::Delete(G4int id)
 
 void G4RootMpiPNtupleManager::SetActivation(G4bool activation)
 {
-  for (auto ntupleDescription : fNtupleDescriptionVector) {
+  for (auto ntupleDescription : fNtupleDescriptionVector)
+  {
     ntupleDescription->GetDescription().SetActivation(activation);
   }
 }

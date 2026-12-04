@@ -67,14 +67,16 @@ void ParallelWorldPhysics::ConstructProcess()
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
 
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     if (!particle->IsShortLived() && particle->GetParticleType() != "Molecule"
         && theParallelWorldProcess->IsApplicable(*particle))
     {
       G4ProcessManager* pmanager = particle->GetProcessManager();
       pmanager->AddProcess(theParallelWorldProcess);
-      if (theParallelWorldProcess->IsAtRestRequired(particle)) {
+      if (theParallelWorldProcess->IsAtRestRequired(particle))
+      {
         pmanager->SetProcessOrdering(theParallelWorldProcess, idxAtRest, 9900);
       }
       pmanager->SetProcessOrderingToSecond(theParallelWorldProcess, idxAlongStep);

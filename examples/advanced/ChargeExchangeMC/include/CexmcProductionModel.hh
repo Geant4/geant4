@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,210 +44,179 @@
 #ifndef CEXMC_PRODUCTION_MODEL_HH
 #define CEXMC_PRODUCTION_MODEL_HH
 
-#include <G4Types.hh>
-#include <G4String.hh>
-#include <G4ios.hh>
-#include <G4ParticleDefinition.hh>
 #include "CexmcAngularRange.hh"
-#include "CexmcProductionModelData.hh"
-#include "CexmcHistoManager.hh"
-#include "CexmcException.hh"
 #include "CexmcCommon.hh"
+#include "CexmcException.hh"
+#include "CexmcHistoManager.hh"
+#include "CexmcProductionModelData.hh"
 
-class  CexmcProductionModelMessenger;
+#include <G4ParticleDefinition.hh>
+#include <G4String.hh>
+#include <G4Types.hh>
+#include <G4ios.hh>
 
+class CexmcProductionModelMessenger;
 
-class  CexmcProductionModel
+class CexmcProductionModel
 {
-    public:
-        explicit CexmcProductionModel( const G4String &  name = "unspecified",
-                                       G4bool  fermiMotionIsOn = false );
+  public:
+    explicit CexmcProductionModel(const G4String& name = "unspecified",
+                                  G4bool fermiMotionIsOn = false);
 
-        virtual ~CexmcProductionModel();
+    virtual ~CexmcProductionModel();
 
-    public:
-        void  ApplyFermiMotion( G4bool  on, G4bool  fromMessenger = true );
+  public:
+    void ApplyFermiMotion(G4bool on, G4bool fromMessenger = true);
 
-        void  SetAngularRange( G4double  top, G4double  bottom,
-                               G4int  nmbOfDivs );
+    void SetAngularRange(G4double top, G4double bottom, G4int nmbOfDivs);
 
-        void  SetAngularRanges( const CexmcAngularRangeList &  angularRanges_ );
+    void SetAngularRanges(const CexmcAngularRangeList& angularRanges_);
 
-        void  AddAngularRange( G4double  top, G4double  bottom,
-                               G4int  nmbOfDivs );
+    void AddAngularRange(G4double top, G4double bottom, G4int nmbOfDivs);
 
-        void  SetProductionModelData(
-                    const CexmcProductionModelData &  productionModelData_ );
+    void SetProductionModelData(const CexmcProductionModelData& productionModelData_);
 
-        void  PrintInitialData( void ) const;
+    void PrintInitialData(void) const;
 
-        const CexmcAngularRangeList &  GetAngularRanges( void ) const;
+    const CexmcAngularRangeList& GetAngularRanges(void) const;
 
-        const CexmcAngularRangeList &  GetTriggeredAngularRanges( void ) const;
+    const CexmcAngularRangeList& GetTriggeredAngularRanges(void) const;
 
-        const CexmcProductionModelData &  GetProductionModelData( void ) const;
+    const CexmcProductionModelData& GetProductionModelData(void) const;
 
-        G4bool  IsFermiMotionOn( void ) const;
+    G4bool IsFermiMotionOn(void) const;
 
-        void    SetTriggeredAngularRanges( G4double  opCosThetaSCM );
+    void SetTriggeredAngularRanges(G4double opCosThetaSCM);
 
-        const G4String &  GetName( void ) const;
+    const G4String& GetName(void) const;
 
-    public:
-        G4ParticleDefinition *  GetIncidentParticle( void ) const;
+  public:
+    G4ParticleDefinition* GetIncidentParticle(void) const;
 
-        G4ParticleDefinition *  GetNucleusParticle( void ) const;
+    G4ParticleDefinition* GetNucleusParticle(void) const;
 
-        G4ParticleDefinition *  GetOutputParticle( void ) const;
+    G4ParticleDefinition* GetOutputParticle(void) const;
 
-        G4ParticleDefinition *  GetNucleusOutputParticle( void ) const;
+    G4ParticleDefinition* GetNucleusOutputParticle(void) const;
 
-    protected:
-        virtual void            FermiMotionStatusChangeHook( void );
+  protected:
+    virtual void FermiMotionStatusChangeHook(void);
 
-    private:
-        G4bool  IsValidCandidateForAngularRange( G4double  top,
-                             G4double  bottom, G4int  nmbOfDivs = 1 ) const;
+  private:
+    G4bool IsValidCandidateForAngularRange(G4double top, G4double bottom,
+                                           G4int nmbOfDivs = 1) const;
 
-        G4bool  IsGoodCandidateForAngularRange( G4double  top,
-                                                G4double  bottom ) const;
+    G4bool IsGoodCandidateForAngularRange(G4double top, G4double bottom) const;
 
-    protected:
-        G4String                  name;
+  protected:
+    G4String name;
 
-        G4bool                    fermiMotionIsOn;
+    G4bool fermiMotionIsOn;
 
-        CexmcAngularRangeList     angularRanges;
+    CexmcAngularRangeList angularRanges;
 
-        CexmcAngularRangeList     angularRangesRef;
+    CexmcAngularRangeList angularRangesRef;
 
-        CexmcAngularRangeList     triggeredAngularRanges;
+    CexmcAngularRangeList triggeredAngularRanges;
 
-        CexmcProductionModelData  productionModelData;
+    CexmcProductionModelData productionModelData;
 
-    protected:
-        G4ParticleDefinition *    incidentParticle;
+  protected:
+    G4ParticleDefinition* incidentParticle;
 
-        G4ParticleDefinition *    nucleusParticle;
+    G4ParticleDefinition* nucleusParticle;
 
-        G4ParticleDefinition *    outputParticle;
+    G4ParticleDefinition* outputParticle;
 
-        G4ParticleDefinition *    nucleusOutputParticle;
+    G4ParticleDefinition* nucleusOutputParticle;
 
-    private:
-        CexmcProductionModelMessenger *  messenger;
+  private:
+    CexmcProductionModelMessenger* messenger;
 };
 
-
-inline void  CexmcProductionModel::ApplyFermiMotion( G4bool  on,
-                                                     G4bool  fromMessenger )
+inline void CexmcProductionModel::ApplyFermiMotion(G4bool on, G4bool fromMessenger)
 {
-    if ( fromMessenger )
-        ThrowExceptionIfProjectIsRead( CexmcCmdIsNotAllowed );
+  if (fromMessenger) ThrowExceptionIfProjectIsRead(CexmcCmdIsNotAllowed);
 
-    fermiMotionIsOn = on;
+  fermiMotionIsOn = on;
 
-    FermiMotionStatusChangeHook();
+  FermiMotionStatusChangeHook();
 }
 
-
-inline void  CexmcProductionModel::SetAngularRanges(
-                                const CexmcAngularRangeList &  angularRanges_ )
+inline void CexmcProductionModel::SetAngularRanges(const CexmcAngularRangeList& angularRanges_)
 {
-    angularRangesRef = angularRanges_;
-    angularRanges = angularRangesRef;
+  angularRangesRef = angularRanges_;
+  angularRanges = angularRangesRef;
 #ifdef CEXMC_USE_ROOT
-    CexmcHistoManager::Instance()->SetupARHistos( angularRanges );
+  CexmcHistoManager::Instance()->SetupARHistos(angularRanges);
 #endif
 }
 
-
-inline void  CexmcProductionModel::SetProductionModelData(
-                        const CexmcProductionModelData &  productionModelData_ )
+inline void
+CexmcProductionModel::SetProductionModelData(const CexmcProductionModelData& productionModelData_)
 {
-    productionModelData = productionModelData_;
+  productionModelData = productionModelData_;
 }
 
-
-inline void  CexmcProductionModel::PrintInitialData( void ) const
+inline void CexmcProductionModel::PrintInitialData(void) const
 {
-    const char *  fermiMotionMsg( "Fermi motion in the target is off" );
-    if ( fermiMotionIsOn )
-        fermiMotionMsg = "Fermi motion in the target is on";
+  const char* fermiMotionMsg("Fermi motion in the target is off");
+  if (fermiMotionIsOn) fermiMotionMsg = "Fermi motion in the target is on";
 
-    G4cout << CEXMC_LINE_START << fermiMotionMsg << G4endl;
-    G4cout << CEXMC_LINE_START << "Angular ranges:" << angularRanges;
+  G4cout << CEXMC_LINE_START << fermiMotionMsg << G4endl;
+  G4cout << CEXMC_LINE_START << "Angular ranges:" << angularRanges;
 }
 
-
-inline const CexmcAngularRangeList &
-                CexmcProductionModel::GetAngularRanges( void ) const
+inline const CexmcAngularRangeList& CexmcProductionModel::GetAngularRanges(void) const
 {
-    return angularRanges;
+  return angularRanges;
 }
 
-
-inline const CexmcAngularRangeList &
-                CexmcProductionModel::GetTriggeredAngularRanges( void ) const
+inline const CexmcAngularRangeList& CexmcProductionModel::GetTriggeredAngularRanges(void) const
 {
-    return triggeredAngularRanges;
+  return triggeredAngularRanges;
 }
 
-
-inline const CexmcProductionModelData &
-                CexmcProductionModel::GetProductionModelData( void ) const
+inline const CexmcProductionModelData& CexmcProductionModel::GetProductionModelData(void) const
 {
-    return productionModelData;
+  return productionModelData;
 }
 
-
-inline G4bool  CexmcProductionModel::IsFermiMotionOn( void ) const
+inline G4bool CexmcProductionModel::IsFermiMotionOn(void) const
 {
-    return fermiMotionIsOn;
+  return fermiMotionIsOn;
 }
 
-
-inline const G4String &  CexmcProductionModel::GetName( void ) const
+inline const G4String& CexmcProductionModel::GetName(void) const
 {
-    return name;
+  return name;
 }
 
-
-inline  G4ParticleDefinition *  CexmcProductionModel::GetIncidentParticle(
-                                                                    void ) const
+inline G4ParticleDefinition* CexmcProductionModel::GetIncidentParticle(void) const
 {
-    return incidentParticle;
+  return incidentParticle;
 }
 
-
-inline  G4ParticleDefinition *  CexmcProductionModel::GetNucleusParticle( void )
-                                                                        const
+inline G4ParticleDefinition* CexmcProductionModel::GetNucleusParticle(void) const
 {
-    return nucleusParticle;
+  return nucleusParticle;
 }
 
-
-inline  G4ParticleDefinition *  CexmcProductionModel::GetOutputParticle( void )
-                                                                        const
+inline G4ParticleDefinition* CexmcProductionModel::GetOutputParticle(void) const
 {
-    return outputParticle;
+  return outputParticle;
 }
 
-
-inline  G4ParticleDefinition *  CexmcProductionModel::GetNucleusOutputParticle(
-                                                                    void ) const
+inline G4ParticleDefinition* CexmcProductionModel::GetNucleusOutputParticle(void) const
 {
-    return nucleusOutputParticle;
+  return nucleusOutputParticle;
 }
 
-
-inline G4bool  CexmcProductionModel::IsValidCandidateForAngularRange(
-                    G4double  top, G4double  bottom, G4int  nmbOfDivs ) const
+inline G4bool CexmcProductionModel::IsValidCandidateForAngularRange(G4double top, G4double bottom,
+                                                                    G4int nmbOfDivs) const
 {
-    return top > bottom && top <= 1.0 && top > -1.0 && bottom < 1.0 &&
-           bottom >= -1.0 && nmbOfDivs >= 1;
+  return top > bottom && top <= 1.0 && top > -1.0 && bottom < 1.0 && bottom >= -1.0
+         && nmbOfDivs >= 1;
 }
-
 
 #endif
-

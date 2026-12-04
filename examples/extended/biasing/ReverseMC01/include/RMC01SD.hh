@@ -42,8 +42,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef RMC01SD_h
-#define RMC01SD_h 1
+#ifndef RMC01SD_H
+#define RMC01SD_H
 
 #include "G4ThreeVector.hh"
 #include "G4VSensitiveDetector.hh"

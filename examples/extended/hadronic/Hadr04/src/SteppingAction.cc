@@ -51,7 +51,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
 
   // incident neutron
   //
-  if (aStep->GetTrack()->GetTrackID() == 1) {
+  if (aStep->GetTrack()->GetTrackID() == 1)
+  {
     G4double ekin = endPoint->GetKineticEnergy();
     G4double trackl = aStep->GetTrack()->GetTrackLength();
     G4double time = aStep->GetTrack()->GetLocalTime();

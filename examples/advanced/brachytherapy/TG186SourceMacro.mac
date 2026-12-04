@@ -19,7 +19,7 @@
 #
 /score/close
 #
-/score/list  
+/score/list
 ##### Primary radiation Field
 /control/execute iridium_source_primary.mac
 # Alternatively model the radioactive decay ...
@@ -37,6 +37,3 @@
 #
 /score/dumpQuantityToFile boxMesh_1 eDep EnergyDeposition_TG186.out
 #
-
-
-

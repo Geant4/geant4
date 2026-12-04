@@ -67,9 +67,6 @@ class G4INCLXXInterfaceStore {
     /// \brief Get the singleton instance
     static G4INCLXXInterfaceStore *GetInstance();
 
-    /// \brief Delete the singleton instance
-    static void DeleteInstance();
-
     /// \brief Get the cached INCL model engine
     G4INCL::INCL *GetINCLModel();
 
@@ -109,7 +106,12 @@ class G4INCLXXInterfaceStore {
     G4double GetCascadeMinEnergyPerNucleon() const;
 
     /// \brief Getter for theConfig
+    ///
+    /// The model is deleted, because the caller may modify the Config.
     G4INCL::Config &GetINCLConfig();
+
+    /// \brief Read-only getter for theConfig (the model is not deleted)
+    const G4INCL::Config &GetINCLConfig() const { return theConfig; }
 
 
 
@@ -161,15 +163,12 @@ class G4INCLXXInterfaceStore {
 
     /** \brief Private destructor
      *
-     * This class is a singleton. Its instance must be deleted using the
-     * DeleteInstance static method.
+     * The thread-local singleton is destroyed automatically at thread exit.
      */
     ~G4INCLXXInterfaceStore();
 
     /// \brief Delete the INCL model engine
     void DeleteModel();
-
-    static G4ThreadLocal G4INCLXXInterfaceStore *theInstance;
 
     G4INCL::Config theConfig;
 

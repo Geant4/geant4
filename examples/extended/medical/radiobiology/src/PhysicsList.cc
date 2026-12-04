@@ -23,9 +23,11 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file PhysicsList.cc
+//
+/// \file radiobiology/src/PhysicsList.cc
 /// \brief Implementation of the RadioBio::PhysicsList class
-
+//
+//
 // 'HADRONTHERAPY_1' and 'HADRONTHERAPY_2' are both suggested;
 // It can be activated inside any macro file using the command:
 // /Physics/addPhysics HADRONTHERAPY_1 (HADRONTHERAPY_2)
@@ -85,7 +87,7 @@ PhysicsList::~PhysicsList()
   delete fDecayPhysicsList;
 
   // Destroy hadronic physics
-  for (size_t i = 0; i < fHadronPhys.size(); i++) {
+  for (std::size_t i = 0; i < fHadronPhys.size(); i++) {
     delete fHadronPhys[i];
   }
 
@@ -112,7 +114,7 @@ void PhysicsList::ConstructProcess()
   fEmPhysicsList->ConstructProcess();
 
   // Construct hadronic processes
-  for (size_t i = 0; i < fHadronPhys.size(); i++) {
+  for (std::size_t i = 0; i < fHadronPhys.size(); i++) {
     fHadronPhys[i]->ConstructProcess();
   }
 }

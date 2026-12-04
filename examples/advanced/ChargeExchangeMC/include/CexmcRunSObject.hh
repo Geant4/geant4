@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,244 +46,235 @@
 
 #ifdef CEXMC_USE_PERSISTENCY
 
-#include <boost/serialization/vector.hpp>
-#include <boost/serialization/map.hpp>
-#include <boost/serialization/string.hpp>
-#include <boost/serialization/version.hpp>
-#include "CexmcSimpleDecayTableStore.hh"
-#include "CexmcSimpleThreeVectorStore.hh"
-#include "CexmcAngularRange.hh"
-#include "CexmcSimpleRangeWithValue.hh"
-#include "CexmcRun.hh"
-#include "CexmcCommon.hh"
+#  include "CexmcAngularRange.hh"
+#  include "CexmcCommon.hh"
+#  include "CexmcRun.hh"
+#  include "CexmcSimpleDecayTableStore.hh"
+#  include "CexmcSimpleRangeWithValue.hh"
+#  include "CexmcSimpleThreeVectorStore.hh"
 
+#  include <boost/serialization/map.hpp>
+#  include <boost/serialization/string.hpp>
+#  include <boost/serialization/vector.hpp>
+#  include <boost/serialization/version.hpp>
 
-#define CEXMC_RUN_SOBJECT_VERSION 4
+#  define CEXMC_RUN_SOBJECT_VERSION 4
 
-
-struct  CexmcRunSObject
+struct CexmcRunSObject
 {
-    CexmcBasePhysicsUsed                 basePhysicsUsed;
+    CexmcBasePhysicsUsed basePhysicsUsed;
 
-    CexmcProductionModelType             productionModelType;
+    CexmcProductionModelType productionModelType;
 
-    std::string                          gdmlFileName;
+    std::string gdmlFileName;
 
-    CexmcSimpleDecayTableStore           etaDecayTable;
+    CexmcSimpleDecayTableStore etaDecayTable;
 
-    CexmcAngularRangeList                angularRanges;
+    CexmcAngularRangeList angularRanges;
 
-    G4bool                               fermiMotionIsOn;
+    G4bool fermiMotionIsOn;
 
-    std::vector< G4double >              calorimeterRegCuts;
+    std::vector<G4double> calorimeterRegCuts;
 
-    CexmcEventCountPolicy                eventCountPolicy;
+    CexmcEventCountPolicy eventCountPolicy;
 
-    std::string                          beamParticle;
+    std::string beamParticle;
 
-    CexmcSimpleThreeVectorStore          beamPos;
+    CexmcSimpleThreeVectorStore beamPos;
 
-    CexmcSimpleThreeVectorStore          beamDir;
+    CexmcSimpleThreeVectorStore beamDir;
 
-    G4double                             beamMomentumAmp;
+    G4double beamMomentumAmp;
 
-    G4double                             beamFwhmPosX;
+    G4double beamFwhmPosX;
 
-    G4double                             beamFwhmPosY;
+    G4double beamFwhmPosY;
 
-    G4double                             beamFwhmDirX;
+    G4double beamFwhmDirX;
 
-    G4double                             beamFwhmDirY;
+    G4double beamFwhmDirY;
 
-    G4double                             beamFwhmMomentumAmp;
+    G4double beamFwhmMomentumAmp;
 
-    G4double                             monitorEDThreshold;
+    G4double monitorEDThreshold;
 
-    G4double                             vetoCounterEDLeftThreshold;
+    G4double vetoCounterEDLeftThreshold;
 
-    G4double                             vetoCounterEDRightThreshold;
+    G4double vetoCounterEDRightThreshold;
 
-    G4double                             calorimeterEDLeftThreshold;
+    G4double calorimeterEDLeftThreshold;
 
-    G4double                             calorimeterEDRightThreshold;
+    G4double calorimeterEDRightThreshold;
 
-    CexmcCalorimeterTriggerAlgorithm     calorimeterTriggerAlgorithm;
+    CexmcCalorimeterTriggerAlgorithm calorimeterTriggerAlgorithm;
 
-    CexmcOuterCrystalsVetoAlgorithm      outerCrystalsVetoAlgorithm;
+    CexmcOuterCrystalsVetoAlgorithm outerCrystalsVetoAlgorithm;
 
-    G4double                             outerCrystalsVetoFraction;
+    G4double outerCrystalsVetoFraction;
 
-    G4bool                               applyFiniteCrystalResolution;
+    G4bool applyFiniteCrystalResolution;
 
-    CexmcEnergyRangeWithDoubleValueList  crystalResolutionData;
+    CexmcEnergyRangeWithDoubleValueList crystalResolutionData;
 
-    CexmcCalorimeterEntryPointDefinitionAlgorithm
-                                         epDefinitionAlgorithm;
+    CexmcCalorimeterEntryPointDefinitionAlgorithm epDefinitionAlgorithm;
 
-    CexmcCalorimeterEntryPointDepthDefinitionAlgorithm
-                                         epDepthDefinitionAlgorithm;
+    CexmcCalorimeterEntryPointDepthDefinitionAlgorithm epDepthDefinitionAlgorithm;
 
-    CexmcCrystalSelectionAlgorithm       csAlgorithm;
+    CexmcCrystalSelectionAlgorithm csAlgorithm;
 
-    G4bool                               useInnerRefCrystal;
+    G4bool useInnerRefCrystal;
 
-    G4double                             epDepth;
+    G4double epDepth;
 
-    G4bool                               useTableMass;
+    G4bool useTableMass;
 
-    G4bool                               useMassCut;
+    G4bool useMassCut;
 
-    G4double                             mCutOPCenter;
+    G4double mCutOPCenter;
 
-    G4double                             mCutNOPCenter;
+    G4double mCutNOPCenter;
 
-    G4double                             mCutOPWidth;
+    G4double mCutOPWidth;
 
-    G4double                             mCutNOPWidth;
+    G4double mCutNOPWidth;
 
-    G4double                             mCutAngle;
+    G4double mCutAngle;
 
-    G4bool                               useAbsorbedEnergyCut;
+    G4bool useAbsorbedEnergyCut;
 
-    G4double                             aeCutCLCenter;
+    G4double aeCutCLCenter;
 
-    G4double                             aeCutCRCenter;
+    G4double aeCutCRCenter;
 
-    G4double                             aeCutCLWidth;
+    G4double aeCutCLWidth;
 
-    G4double                             aeCutCRWidth;
+    G4double aeCutCRWidth;
 
-    G4double                             aeCutAngle;
+    G4double aeCutAngle;
 
-    CexmcNmbOfHitsInRanges               nmbOfHitsSampled;
+    CexmcNmbOfHitsInRanges nmbOfHitsSampled;
 
-    CexmcNmbOfHitsInRanges               nmbOfHitsSampledFull;
+    CexmcNmbOfHitsInRanges nmbOfHitsSampledFull;
 
-    CexmcNmbOfHitsInRanges               nmbOfHitsTriggeredRealRange;
+    CexmcNmbOfHitsInRanges nmbOfHitsTriggeredRealRange;
 
-    CexmcNmbOfHitsInRanges               nmbOfHitsTriggeredRecRange;
+    CexmcNmbOfHitsInRanges nmbOfHitsTriggeredRecRange;
 
-    CexmcNmbOfHitsInRanges               nmbOfOrphanHits;
+    CexmcNmbOfHitsInRanges nmbOfOrphanHits;
 
-    G4int                                nmbOfFalseHitsTriggeredEDT;
+    G4int nmbOfFalseHitsTriggeredEDT;
 
-    G4int                                nmbOfFalseHitsTriggeredRec;
+    G4int nmbOfFalseHitsTriggeredRec;
 
-    G4int                                nmbOfSavedEvents;
+    G4int nmbOfSavedEvents;
 
-    G4int                                nmbOfSavedFastEvents;
+    G4int nmbOfSavedFastEvents;
 
-    G4int                                numberOfEventsProcessed;
+    G4int numberOfEventsProcessed;
 
-    G4int                                numberOfEventsProcessedEffective;
+    G4int numberOfEventsProcessedEffective;
 
-    G4int                                numberOfEventsToBeProcessed;
+    G4int numberOfEventsToBeProcessed;
 
-    std::string                          rProject;
+    std::string rProject;
 
-    G4bool                               interactionsWithoutEDTWereSkipped;
+    G4bool interactionsWithoutEDTWereSkipped;
 
-    std::string                          cfFileName;
+    std::string cfFileName;
 
-    CexmcEventDataVerboseLevel           evDataVerboseLevel;
+    CexmcEventDataVerboseLevel evDataVerboseLevel;
 
-    G4double                             proposedMaxIL;
+    G4double proposedMaxIL;
 
-    G4double                             expectedMomentumAmp;
+    G4double expectedMomentumAmp;
 
-    CexmcEDCollectionAlgoritm            edCollectionAlgorithm;
+    CexmcEDCollectionAlgoritm edCollectionAlgorithm;
 
-    unsigned int                         actualVersion;
+    unsigned int actualVersion;
 
-    template  < typename  Archive >
-    void  serialize( Archive &  archive, const unsigned int  version );
+    template<typename Archive>
+    void serialize(Archive& archive, const unsigned int version);
 };
 
-
-template  < typename  Archive >
-void  CexmcRunSObject::serialize( Archive &  archive,
-                                  const unsigned int  version )
+template<typename Archive>
+void CexmcRunSObject::serialize(Archive& archive, const unsigned int version)
 {
-    archive & basePhysicsUsed;
-    archive & productionModelType;
-    archive & gdmlFileName;
-    archive & etaDecayTable;
-    archive & angularRanges;
-    archive & fermiMotionIsOn;
-    archive & calorimeterRegCuts;
-    archive & eventCountPolicy;
-    archive & beamParticle;
-    archive & beamPos;
-    archive & beamDir;
-    archive & beamMomentumAmp;
-    archive & beamFwhmPosX;
-    archive & beamFwhmPosY;
-    archive & beamFwhmDirX;
-    archive & beamFwhmDirY;
-    archive & beamFwhmMomentumAmp;
-    archive & monitorEDThreshold;
-    archive & vetoCounterEDLeftThreshold;
-    archive & vetoCounterEDRightThreshold;
-    archive & calorimeterEDLeftThreshold;
-    archive & calorimeterEDRightThreshold;
-    archive & calorimeterTriggerAlgorithm;
-    archive & outerCrystalsVetoAlgorithm;
-    archive & outerCrystalsVetoFraction;
-    archive & applyFiniteCrystalResolution;
-    archive & crystalResolutionData;
-    archive & epDefinitionAlgorithm;
-    archive & epDepthDefinitionAlgorithm;
-    archive & csAlgorithm;
-    if ( version > 0 )
-        archive & useInnerRefCrystal;
-    archive & epDepth;
-    archive & useTableMass;
-    archive & useMassCut;
-    archive & mCutOPCenter;
-    archive & mCutNOPCenter;
-    archive & mCutOPWidth;
-    archive & mCutNOPWidth;
-    archive & mCutAngle;
-    archive & useAbsorbedEnergyCut;
-    archive & aeCutCLCenter;
-    archive & aeCutCRCenter;
-    archive & aeCutCLWidth;
-    archive & aeCutCRWidth;
-    archive & aeCutAngle;
-    archive & nmbOfHitsSampled;
-    archive & nmbOfHitsSampledFull;
-    archive & nmbOfHitsTriggeredRealRange;
-    archive & nmbOfHitsTriggeredRecRange;
-    archive & nmbOfOrphanHits;
-    archive & nmbOfFalseHitsTriggeredEDT;
-    archive & nmbOfFalseHitsTriggeredRec;
-    archive & nmbOfSavedEvents;
-    archive & nmbOfSavedFastEvents;
-    archive & numberOfEventsProcessed;
-    archive & numberOfEventsProcessedEffective;
-    archive & numberOfEventsToBeProcessed;
-    if ( version > 1 )
-    {
-        archive & rProject;
-        archive & interactionsWithoutEDTWereSkipped;
-        archive & cfFileName;
-        archive & evDataVerboseLevel;
-    }
-    if ( version > 2 )
-        archive & proposedMaxIL;
-    if ( version > 3 )
-    {
-        archive & expectedMomentumAmp;
-        archive & edCollectionAlgorithm;
-    }
+  archive & basePhysicsUsed;
+  archive & productionModelType;
+  archive & gdmlFileName;
+  archive & etaDecayTable;
+  archive & angularRanges;
+  archive & fermiMotionIsOn;
+  archive & calorimeterRegCuts;
+  archive & eventCountPolicy;
+  archive & beamParticle;
+  archive & beamPos;
+  archive & beamDir;
+  archive & beamMomentumAmp;
+  archive & beamFwhmPosX;
+  archive & beamFwhmPosY;
+  archive & beamFwhmDirX;
+  archive & beamFwhmDirY;
+  archive & beamFwhmMomentumAmp;
+  archive & monitorEDThreshold;
+  archive & vetoCounterEDLeftThreshold;
+  archive & vetoCounterEDRightThreshold;
+  archive & calorimeterEDLeftThreshold;
+  archive & calorimeterEDRightThreshold;
+  archive & calorimeterTriggerAlgorithm;
+  archive & outerCrystalsVetoAlgorithm;
+  archive & outerCrystalsVetoFraction;
+  archive & applyFiniteCrystalResolution;
+  archive & crystalResolutionData;
+  archive & epDefinitionAlgorithm;
+  archive & epDepthDefinitionAlgorithm;
+  archive & csAlgorithm;
+  if (version > 0) archive & useInnerRefCrystal;
+  archive & epDepth;
+  archive & useTableMass;
+  archive & useMassCut;
+  archive & mCutOPCenter;
+  archive & mCutNOPCenter;
+  archive & mCutOPWidth;
+  archive & mCutNOPWidth;
+  archive & mCutAngle;
+  archive & useAbsorbedEnergyCut;
+  archive & aeCutCLCenter;
+  archive & aeCutCRCenter;
+  archive & aeCutCLWidth;
+  archive & aeCutCRWidth;
+  archive & aeCutAngle;
+  archive & nmbOfHitsSampled;
+  archive & nmbOfHitsSampledFull;
+  archive & nmbOfHitsTriggeredRealRange;
+  archive & nmbOfHitsTriggeredRecRange;
+  archive & nmbOfOrphanHits;
+  archive & nmbOfFalseHitsTriggeredEDT;
+  archive & nmbOfFalseHitsTriggeredRec;
+  archive & nmbOfSavedEvents;
+  archive & nmbOfSavedFastEvents;
+  archive & numberOfEventsProcessed;
+  archive & numberOfEventsProcessedEffective;
+  archive & numberOfEventsToBeProcessed;
+  if (version > 1)
+  {
+    archive & rProject;
+    archive & interactionsWithoutEDTWereSkipped;
+    archive & cfFileName;
+    archive & evDataVerboseLevel;
+  }
+  if (version > 2) archive & proposedMaxIL;
+  if (version > 3)
+  {
+    archive & expectedMomentumAmp;
+    archive & edCollectionAlgorithm;
+  }
 
-    actualVersion = version;
+  actualVersion = version;
 }
 
-
-BOOST_CLASS_VERSION( CexmcRunSObject, CEXMC_RUN_SOBJECT_VERSION )
-
-#endif
+BOOST_CLASS_VERSION(CexmcRunSObject, CEXMC_RUN_SOBJECT_VERSION)
 
 #endif
 
+#endif

@@ -42,8 +42,8 @@
 //          J. Ramos-Mendez and B. Faddegon (UCSF, US)
 //          W. G. Shin and S. Incerti (CENBG, France)
 
-#ifndef DNADAMAGE2_ScoreLET_h
-#define DNADAMAGE2_ScoreLET_h 1
+#ifndef DNADAMAGE2_SCORELET_H
+#define DNADAMAGE2_SCORELET_H
 
 #include "G4THitsMap.hh"
 #include "G4UIcmdWithADoubleAndUnit.hh"

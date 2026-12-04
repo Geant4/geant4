@@ -1,24 +1,24 @@
 ############################################## Macro file for Analysis ##############################################
 #
-#============================================   PARAMETERS FOR DAMAGES   ============================================  
+#============================================   PARAMETERS FOR DAMAGES   ============================================
 #" **Note: "#" is used for comments. Thereby, remove the "#" at the beginning of folowing commands to use them.
-#/ana/cellNucleusName Fibroblast            # Optional;  
+#/ana/cellNucleusName Fibroblast            # Optional;
 #/ana/ouputName  Output0.dat                #Set name for output file, default is Output.dat
 #/ana/folderForChemOut  chem_output         #Set folder that contains outputs of chemical stage, default: chem_output
 #/ana/thresholdFordirectSBSelection 17.5    # eV; Threshold for selecting direct damages; default value is 17.5 eV
 #/ana/probForIndirectSBSelection 40         # %; Propability for selecting indirect damages; default value is 40 %
-#/ana/skipIndirectDamages                   # Use it if users want to skip analyzing indirect damages 
+#/ana/skipIndirectDamages                   # Use it if users want to skip analyzing indirect damages
 
 #
-#=======================================  PARAMETERS FOR CLASSIFYING DAMAGES  ======================================= 
+#=======================================  PARAMETERS FOR CLASSIFYING DAMAGES  =======================================
 #
 ## **Note: For classifying damages, repair models (TLK, LEMIV..), user can load damages from an existing SDD file.
 #/ana/loadDamagesFromSDD SDDformat_Output.dat   #load damages from existing SDD file. It'll skip analyzing root files.
-#/ana/BpForDSB  10                          # The minimum distance between two clusters, default value is 10 
+#/ana/BpForDSB  10                          # The minimum distance between two clusters, default value is 10
 #/ana/unitOfNormalization 2                 #unit type for normization: 1: [Gy-1 * Gbp-1]; 2 : [Gy-1]; default is 1
 
 #
-#============================================  PARAMETERS FOR TLK MODEL  ============================================ 
+#============================================  PARAMETERS FOR TLK MODEL  ============================================
 #
 /ana/TLK/used                   true    #flag to enable/disable TLK model. Enabled if: true
 /ana/TLK/lambda1                3.0     #λ1 and λ2 are respectively simple DSB and complex repair probability
@@ -31,7 +31,7 @@
 /ana/TLK/deltaDose              0.25    #Compute SF up to doseMax Gy and with step deltaDose
 
 #
-#============================================  PARAMETERS FOR LEMIV MODEL  ============================================ 
+#============================================  PARAMETERS FOR LEMIV MODEL  ============================================
 #
 /ana/LEMIV/used                 true   #flag to enable/disable LEMIV model. Enabled if: true
 #/ana/LEMIV/loopLength           2E6     #length of the loop in bp, default 2Mbp
@@ -41,7 +41,7 @@
 /ana/LEMIV/timeMax              25      # compute fraction of unrejoined DSB up to timeMax h at deltaT step
 /ana/LEMIV/deltaTime            0.25    # compute fraction of unrejoined DSB up to timeMax h at deltaT step
 #
-#============================================  PARAMETERS FOR BELOV MODEL  ============================================ 
+#============================================  PARAMETERS FOR BELOV MODEL  ============================================
 # **Note: The implementation of BELOV model in dsbandrepair is still in development
 /ana/BELOV/used                 false    #flag to enable/disable BELOV model. Enabled if: true
 /ana/BELOV/Nirrep               0.035   #Nirrep fraction, if it's not be set, fraction of complex DSB will be used

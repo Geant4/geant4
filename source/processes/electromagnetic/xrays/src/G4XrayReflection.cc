@@ -95,7 +95,7 @@ G4double G4XrayReflection::Reflectivity(const G4double GamEner, const G4double S
     {
       G4double kiz = SinIncidentAngle * GamEner / CLHEP::hbarc;
       G4double kjz = SinIncidentAngle * (1 - delta) * GamEner / CLHEP::hbarc;
-      RoughAtten = G4Exp(-2 * kiz * kjz * fSurfaceRoughness * fSurfaceRoughness);  // Nevot–Croce
+      RoughAtten = G4Exp(-4 * kiz * kjz * fSurfaceRoughness * fSurfaceRoughness);  // Nevot–Croce
       theReflectivity *= RoughAtten;
     }
     if (GetVerboseLevel() > 1)

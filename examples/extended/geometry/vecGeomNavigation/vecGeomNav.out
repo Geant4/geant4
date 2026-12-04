@@ -18,7 +18,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -47,16 +47,26 @@ Enabled Check mode in G4Navigator G4ChordFinder: stepperDriverId: 2
 
  *** SETTING MAGNETIC FIELD in Z direction : fieldValue = 2 tesla *** 
 
-*** Conversion of G4 -> VecGeom finished (0.00196412 s) ***
-VecGeom: GeoManager.cpp:294: info: VolumeTree size is 0.030388 MBytes
-VecGeom: NavIndexTable.cpp:694: info: === creating navigation table with min_per_scene 1000
-VecGeom: NavIndexTable.cpp:700: info: navigation table size is 0.046989 MBytes
-*** Closing VecGeom geometry finished (0.00115107 s) ***
-*** Setup of syncing lookup structure finished (2.403e-05 s) ***
-TG4VecGeomNavigator created and registered to G4TransportationManager
-Uncontained capacity for Svt_log: 8.83002e+07 units
-Uncontained capacity for Dch_log: 8.26239e+08 units
-*** Setup of VecGeom navigators finished (34.569 s) ***
+G4VGMEM vg-convert-begin rss_MB=56.0 peak_MB=58.5
+G4VGMEM vg-converted rss_MB=56.0 peak_MB=58.5
+G4VGCOUNT converted vg_lv=49 vg_pv=383 vg_unplaced_used=49 sizeof_pv=144
+*** SOLIDFALLBACK unsupported-type=0 rejected-by-vecgeom=0 reflected-not-mirrored=0 (all navigate through the G4 solid itself) reflected-mirrored=0 ***
+*** Conversion of G4 -> VecGeom finished (0.00289579 s) ***
+VecGeom: GeoManager.cpp:358: info: VolumeTree size is 0.030388 MBytes
+VecGeom: NavIndexTable.cpp:1096: info: === creating navigation table with min_per_scene 1000
+VecGeom: NavIndexTable.cpp:1104: info: navigation table size is 0.046989 MBytes
+VecGeom: NavIndexTable.cpp:204: info: Recommended VECGEOM_NAV=index for this geometry: the navigation index table is conservatively estimated from 383 touchables at no more than 0.048214 MBytes, below VECGEOM_NAVTABLE_WARN_MEMORY_MB=512 MBytes. Current VECGEOM_NAV=tuple with VECGEOM_NAVTUPLE_MAXDEPTH=4 gives a 0.046989 MBytes table. Index navigation is preferred when it fits because tuple navigation uses a larger per-track state. This memory budget is configured with -DVECGEOM_NAVTABLE_WARN_MEMORY_MB=<MB> set it to 0 to disable size guidance.
+*** Closing VecGeom geometry finished (0.00166263 s, BooleanFactory threshold 8) ***
+G4VGMEM vg-closed rss_MB=57.1 peak_MB=58.5
+G4VGCOUNT closed navindex_bytes=49272 maxdepth=3 cachedepth=3 total_nodes=383
+*** Remapped 383 placed-volume pointers invalidated by CloseGeometry ***
+*** Setup of syncing lookup structure finished (5.3882e-05 s) ***
+G4VGMEM vg-lookup rss_MB=57.1 peak_MB=58.5
+G4VGCOUNT lookup vg_to_g4=383 g4_to_vg=383 bytes=9192
+*** Setup of VecGeom navigators finished (0.0031134 s) ***
+G4VGMEM vg-navigators rss_MB=57.5 peak_MB=63.3
+G4VGCOUNT navigators bvh=3 bvh_bytes=17640 bvh_used=2 bvh_used_bytes=17488 lv_daughter_slots=382
+TG4VecGeomNavigator registered to G4TransportationManager
 3
 
  hInelastic FTFP_BERT : threshold between BERT and FTFP is over the interval 
@@ -86,7 +96,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -259,6 +268,32 @@ CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -272,6 +307,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 TeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -284,6 +332,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -316,6 +403,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -508,6 +621,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -768,7 +907,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -809,7 +948,6 @@ Index : 1     used in the geometry : Yes
 
 Step#    X (mm)    Y (mm)    Z (mm)    Ek (MeV) dE (MeV) Step(mm)    Track(mm) Safety(mm) |      Dir.x       Dir.y       Dir.z  |        Material       Process       NextVolu
     0         0         0         0        5000        0       0            0      N/A |    -0.93291    0.297289    0.203221 |        ArgonGas       initStep expHall_log_PV   0 (initial Volume)
- Difference in Exit Normal = 0.00418604 vgNorm = (0.953329, -0.301932, 0) g4Norm = (0.954585,-0.297939,0) ( = (0.954585, -0.297939, 0) )   -- diff 3vec = (-0.00125555, -0.00399331, 0)
     1  -27.6466   8.75604   6.01902     4999.99  0.00614    29.6      29.6181        0 |    -0.93396     0.29396     0.20323 |        ArgonGas Transportation        Svt   0 
     2  -34.0133   10.7571   7.40426     4999.99  0.00163    6.82      36.4341        0 |     -0.9342     0.29321     0.20324 |        ArgonGas Transportation   WaferPos   0 
     3  -34.3238   10.8542   7.47179      4999.9   0.0909   0.332      36.7664        0 |     -0.9342      0.2932     0.20324 |         Silicon Transportation        Svt   0 
@@ -820,12 +958,10 @@ Step#    X (mm)    Y (mm)    Z (mm)    Ek (MeV) dE (MeV) Step(mm)    Track(mm) S
     8  -90.7226   28.3186   19.7335     4999.65   0.0072    31.5      97.0673        0 |    -0.93636     0.28613     0.20338 |        ArgonGas          eIoni        Svt   0 
     9  -118.939   36.8853   25.8589     4999.65  0.00612    30.1      127.185   28.505 |    -0.93738     0.28275     0.20341 |        ArgonGas Transportation   WaferPos   0 
    10  -119.228   36.9721   25.9215     4999.54    0.102   0.308      127.493        0 |    -0.93735     0.28275     0.20357 |         Silicon Transportation        Svt   0 
- Difference in Exit Normal = 1.99417 vgNorm = (0.9397, -0.342, 0) g4Norm = (-0.980784,0.195097,0) ( = (-0.980784, 0.195097, 0) )   -- diff 3vec = (1.92048, -0.537097, 0)
    11  -137.615   42.4951   29.9134     4999.54  0.00411    19.6      147.102        0 |      -0.938     0.28055     0.20361 |        ArgonGas Transportation   WaferPos   0 
    12  -137.903   42.5811   29.9759     4999.42     0.12   0.307      147.409        0 |    -0.93801     0.28052     0.20357 |         Silicon Transportation        Svt   0 
    13  -155.962    47.957   33.8926      4999.4   0.0153    19.2      166.654        0 |     -0.9387     0.27824     0.20352 |        ArgonGas          eIoni        Svt   0 
    14  -181.701   55.5404   39.4706      4999.4  0.00834    27.4      194.061   18.808 |    -0.93961     0.27514     0.20355 |        ArgonGas Transportation expHall_log_PV   0 
- Difference in Exit Normal = 2 vgNorm = (0.957245, -0.289279, 0) g4Norm = (-0.956321,0.292318,0) ( = (-0.956321, 0.292318, 0) )   -- diff 3vec = (1.91357, -0.581597, 0)
    15  -229.733   69.4459   49.8668     4999.38   0.0163    51.1      245.135        0 |    -0.94129     0.26935     0.20353 |        ArgonGas Transportation        Dch   0 
    16  -235.961   71.2253   51.2133     4999.38 0.000878    6.62       251.75        0 |     -0.9415     0.26862     0.20354 |        ArgonGas          eIoni        Dch   0 
    17   -239.35   72.1915   51.9459     4999.37  0.00419     3.6       255.35   3.5236 |    -0.94161     0.26822     0.20354 |        ArgonGas Transportation      Layer   0 
@@ -881,8 +1017,8 @@ Step#    X (mm)    Y (mm)    Z (mm)    Ek (MeV) dE (MeV) Step(mm)    Track(mm) S
    67  -783.092   207.043   168.439     4999.14   0.0138    30.7      827.656        0 |    -0.95779     0.20293     0.20363 |        ArgonGas Transportation expHall_log_PV   0 
    68  -1167.64   278.919   249.762     4999.02     0.11     400      1227.26        0 |    -0.96648     0.15675     0.20332 |        ArgonGas          eIoni expHall_log_PV   0 
    69  -1456.26   320.447   310.313     4998.95   0.0684     298      1525.09   390.44 |    -0.97149     0.12203     0.20325 |        ArgonGas          eIoni expHall_log_PV   0 
-   70   -1493.5   325.038     318.1     4998.93  0.00995    38.3      1563.41   92.657 |    -0.97205     0.11754     0.20321 |        ArgonGas          eIoni expHall_log_PV   0 
-   71  -1634.65   340.874   347.581      4998.9   0.0357     145      1708.48   54.351 |    -0.97394     0.10073     0.20322 |        ArgonGas          eIoni expHall_log_PV   0 
+   70   -1493.5   325.038     318.1     4998.93  0.00995    38.3      1563.41   92.596 |    -0.97205     0.11754     0.20321 |        ArgonGas          eIoni expHall_log_PV   0 
+   71  -1634.65   340.874   347.581      4998.9   0.0357     145      1708.48   54.343 |    -0.97394     0.10073     0.20322 |        ArgonGas          eIoni expHall_log_PV   0 
    72  -1829.66   358.686   388.223     4998.85   0.0467     200      1908.48    573.4 |    -0.97608    0.077422     0.20318 |        ArgonGas          eIoni expHall_log_PV   0 
    73  -1844.52   359.852   391.316     4998.84  0.00263    15.2       1923.7    373.4 |    -0.97621    0.075662     0.20321 |        ArgonGas          eIoni expHall_log_PV   0 
    74  -1857.78   360.868   394.076     4998.84  0.00325    13.6      1937.28    358.2 |    -0.97633    0.074098      0.2032 |        ArgonGas          eIoni expHall_log_PV   0 
@@ -892,129 +1028,129 @@ Step#    X (mm)    Y (mm)    Z (mm)    Ek (MeV) dE (MeV) Step(mm)    Track(mm) S
    78  -2061.47   373.764   436.442     4998.76   0.0145    63.7      2145.74   199.87 |    -0.97786    0.049648     0.20328 |        ArgonGas          eIoni expHall_log_PV   0 
    79   -2447.4   384.267   516.634     4998.63     0.11     394      2540.08   136.22 |    -0.97911   0.0034925      0.2033 |        ArgonGas          eIoni expHall_log_PV   0 
    80     -2595   383.452   547.281     4998.59   0.0397     151      2690.83   1667.3 |    -0.97902   -0.014296     0.20327 |        ArgonGas          eIoni expHall_log_PV   0 
-   81  -2676.77   381.847   564.261     4998.57   0.0216    83.5      2774.37    996.9 |    -0.97883   -0.024108     0.20326 |        ArgonGas          eIoni expHall_log_PV   0 
-   82  -2852.56   375.615   600.789     4998.51   0.0573     180      2954.02   913.39 |    -0.97806   -0.045243     0.20333 |        ArgonGas          eIoni expHall_log_PV   0 
-   83  -3013.89   366.564   634.339     4998.47   0.0313     165      3119.05   733.77 |      -0.977   -0.064464     0.20328 |        ArgonGas          eIoni expHall_log_PV   0 
-   84  -3020.08   366.154   635.627     4998.47  0.00119    6.33      3125.39   568.85 |    -0.97694   -0.065193     0.20329 |        ArgonGas          eIoni expHall_log_PV   0 
-   85  -3027.19   365.676   637.107     4998.47  0.00219    7.28      3132.67   562.68 |    -0.97689    -0.06604      0.2033 |        ArgonGas          eIoni expHall_log_PV   0 
-   86  -3030.39   365.459   637.774     4998.46 0.000511    3.28      3135.95   555.41 |    -0.97686   -0.066434      0.2033 |        ArgonGas          eIoni expHall_log_PV   0 
-   87  -3103.83   360.129   653.062     4998.43   0.0317    75.2      3211.15   552.13 |    -0.97622   -0.075308     0.20329 |        ArgonGas          eIoni expHall_log_PV   0 
-   88  -3140.55   357.213    660.71     4998.42  0.00926    37.6      3248.77   476.94 |    -0.97586   -0.079701     0.20332 |        ArgonGas          eIoni expHall_log_PV   0 
-   89  -3165.84   355.108   665.981     4998.41  0.00985    25.9      3274.69   439.43 |     -0.9756   -0.082762     0.20334 |        ArgonGas          eIoni expHall_log_PV   0 
-   90  -3369.98   335.149   708.613     4998.36   0.0501     210      3484.19   413.56 |    -0.97315    -0.10749     0.20352 |        ArgonGas          eIoni expHall_log_PV   0 
-   91  -3386.69   333.287   712.107     4998.34  0.00478    17.2      3501.36    204.1 |    -0.97293    -0.10951      0.2035 |        ArgonGas          eIoni expHall_log_PV   0 
-   92  -3497.44   320.056   735.294     4998.32   0.0242     114      3615.29   187.38 |    -0.97134    -0.12274     0.20357 |        ArgonGas          eIoni expHall_log_PV   0 
-   93  -3735.48   286.398   785.284     4998.26   0.0586     246      3860.84   73.494 |    -0.96727    -0.15142      0.2036 |        ArgonGas          eIoni expHall_log_PV   0 
-   94   -3781.7   279.029   795.017     4998.25  0.00877    47.8      3908.65   2456.5 |     -0.9664    -0.15693     0.20357 |        ArgonGas          eIoni expHall_log_PV   0 
-   95  -3909.35   257.263   821.932      4998.2   0.0388     132      4040.91   2408.7 |    -0.96384    -0.17212     0.20346 |        ArgonGas          eIoni expHall_log_PV   0 
-   96  -4028.01    235.16   847.012     4998.17   0.0308     123      4164.19   2276.4 |    -0.96119    -0.18644     0.20338 |        ArgonGas          eIoni expHall_log_PV   0 
-   97  -4113.77   218.045   865.178     4998.15    0.019    89.3      4253.51   2153.2 |    -0.95911    -0.19679      0.2034 |        ArgonGas          eIoni expHall_log_PV   0 
-   98  -4222.82   194.889   888.343     4998.13   0.0218     114      4367.38   2063.9 |     -0.9563    -0.20997     0.20348 |        ArgonGas          eIoni expHall_log_PV   0 
-   99  -4341.13   167.992   913.554     4998.07   0.0334     124       4491.3   1950.1 |    -0.95312    -0.22407     0.20334 |        ArgonGas          eIoni expHall_log_PV   0 
-  100  -4654.32   87.7654   980.726     4997.98    0.089     330      4821.53   1826.3 |     -0.9434    -0.26183     0.20358 |        ArgonGas          eIoni expHall_log_PV   0 
-  101  -4709.48   72.2488    992.64     4997.96    0.015    58.5      4880.05   1496.2 |    -0.94155     -0.2684     0.20356 |        ArgonGas          eIoni expHall_log_PV   0 
-  102  -4857.77   28.4578   1024.79      4997.9   0.0502     158      5037.98   1438.3 |    -0.93628    -0.28625     0.20359 |        ArgonGas          eIoni expHall_log_PV   0 
-  103  -4998.86  -16.0789   1055.55     4997.85   0.0431     151       5189.1   1280.5 |    -0.93096    -0.30316      0.2035 |        ArgonGas          eIoni expHall_log_PV   0 
-  104  -5027.12  -25.3383   1061.73     4997.84  0.00786    30.4      5219.47   1129.9 |    -0.92985    -0.30654     0.20348 |        ArgonGas          eIoni expHall_log_PV   0 
-  105   -5032.4  -27.0812   1062.89     4997.84   0.0017    5.68      5225.15   1100.1 |    -0.92965    -0.30718     0.20347 |        ArgonGas          eIoni expHall_log_PV   0 
-  106  -5056.02  -34.9262   1068.06     4997.82  0.00873    25.4      5250.57   1094.6 |    -0.92871    -0.31001     0.20345 |        ArgonGas          eIoni expHall_log_PV   0 
-  107  -5189.85  -80.8911   1097.46     4997.78   0.0319     145       5395.1   1069.2 |     -0.9232    -0.32611     0.20337 |        ArgonGas          eIoni expHall_log_PV   0 
-  108  -5295.16  -118.919   1120.72     4997.72   0.0311     114      5509.46   924.77 |    -0.91857    -0.33888     0.20345 |        ArgonGas          eIoni expHall_log_PV   0 
-  109  -5334.58  -133.575   1129.46     4997.71  0.00844    42.9      5552.41   811.13 |     -0.9168    -0.34365     0.20343 |        ArgonGas          eIoni expHall_log_PV   0 
-  110  -5404.72  -160.234   1145.05     4997.68   0.0228    76.6      5629.05   768.85 |     -0.9136    -0.35209     0.20338 |        ArgonGas          eIoni expHall_log_PV   0 
-  111  -5418.07  -165.395   1148.02     4997.67  0.00324    14.6      5643.67   692.49 |    -0.91298    -0.35369     0.20339 |        ArgonGas          eIoni expHall_log_PV   0 
-  112  -5518.68  -205.148   1170.49     4997.64     0.03     110      5754.16   678.38 |    -0.90819    -0.36586     0.20334 |        ArgonGas          eIoni expHall_log_PV   0 
-  113  -5533.36  -211.077   1173.78     4997.64  0.00244    16.2      5770.33      568 |    -0.90748     -0.3676     0.20335 |        ArgonGas          eIoni expHall_log_PV   0 
-  114  -5679.74  -272.045    1206.7      4997.6   0.0366     162      5932.28   552.66 |    -0.90018    -0.38481     0.20395 |        ArgonGas          eIoni expHall_log_PV   0 
-  115  -5714.51  -287.002   1214.58     4997.59     0.01    38.7      5970.94   390.83 |     -0.8984    -0.38898     0.20388 |        ArgonGas          eIoni expHall_log_PV   0 
-  116  -5721.46  -290.017   1216.16     4997.57 0.000846    7.74      5978.68   353.58 |    -0.89804    -0.38982     0.20387 |        ArgonGas          eIoni expHall_log_PV   0 
-  117  -5949.23  -393.055   1268.22      4997.5   0.0747     255      6234.05    346.2 |    -0.88566    -0.41716     0.20391 |        ArgonGas          eIoni expHall_log_PV   0 
-  118  -5996.05  -415.289   1279.02     4997.49   0.0106    52.9      6286.99   90.913 |    -0.88302    -0.42275     0.20387 |        ArgonGas          eIoni expHall_log_PV   0 
-  119  -6011.58  -422.742    1282.6     4997.48  0.00291    17.6      6304.58   40.702 |    -0.88213    -0.42459     0.20387 |        ArgonGas          eIoni expHall_log_PV   0 
-  120  -6126.33  -479.084   1309.23     4997.44   0.0401     131      6435.16   23.748 |    -0.87533    -0.43841     0.20395 |        ArgonGas          eIoni expHall_log_PV   0 
-  121  -6145.84  -488.889   1313.78     4997.43  0.00441    22.3      6457.47   3857.8 |    -0.87416    -0.44074     0.20392 |        ArgonGas          eIoni expHall_log_PV   0 
-  122  -6166.25  -499.215   1318.55     4997.42  0.00755    23.4      6480.83   3835.5 |    -0.87289    -0.44324     0.20397 |        ArgonGas          eIoni expHall_log_PV   0 
-  123  -6214.57  -523.949   1329.85     4997.41   0.0148    55.4      6536.28   3812.2 |    -0.86996    -0.44899     0.20392 |        ArgonGas          eIoni expHall_log_PV   0 
-  124  -6430.77  -639.709   1380.96     4997.34   0.0617     251       6786.8   3756.7 |    -0.85597    -0.47505     0.20405 |        ArgonGas          eIoni expHall_log_PV   0 
-  125  -6481.93  -668.336   1393.19     4997.33   0.0104    59.9      6846.69   3506.2 |    -0.85259    -0.48107     0.20412 |        ArgonGas          eIoni expHall_log_PV   0 
-  126  -6530.44  -695.927   1404.82     4997.31   0.0162      57      6903.69   3446.4 |    -0.84928    -0.48691     0.20407 |        ArgonGas          eIoni expHall_log_PV   0 
-  127  -6547.28  -705.611   1408.87      4997.3  0.00378    19.8      6923.54   3389.4 |    -0.84811    -0.48893      0.2041 |        ArgonGas          eIoni expHall_log_PV   0 
-  128  -6553.62  -709.265    1410.4      4997.3  0.00304    7.47      6931.01   3369.6 |    -0.84768    -0.48967     0.20413 |        ArgonGas          eIoni expHall_log_PV   0 
-  129  -6556.17  -710.743   1411.01      4997.3 0.000916    3.02      6934.03   3362.1 |     -0.8475    -0.48998     0.20413 |        ArgonGas          eIoni expHall_log_PV   0 
-  130  -6580.08  -724.618   1416.77     4997.29  0.00881    28.2      6962.26   3359.1 |    -0.84583    -0.49287     0.20408 |        ArgonGas          eIoni expHall_log_PV   0 
-  131  -6620.64  -748.408   1426.58     4997.27    0.013      48       7010.3   3330.9 |      -0.843    -0.49771     0.20406 |        ArgonGas          eIoni expHall_log_PV   0 
-  132  -6691.34  -790.634   1443.74     4997.24   0.0286    84.1      7094.41   3282.9 |    -0.83792    -0.50621     0.20405 |        ArgonGas          eIoni expHall_log_PV   0 
-  133  -6714.51  -804.685   1449.39     4997.23  0.00752    27.7       7122.1   3198.8 |    -0.83624    -0.50899     0.20402 |        ArgonGas          eIoni expHall_log_PV   0 
-  134  -6762.55  -834.149   1461.13     4997.21   0.0205    57.6      7179.66   3171.2 |    -0.83276    -0.51469     0.20398 |        ArgonGas          eIoni expHall_log_PV   0 
-  135  -6765.56  -836.014   1461.87      4997.2 0.000461    3.62      7183.28   3113.7 |    -0.83254    -0.51504     0.20397 |        ArgonGas          eIoni expHall_log_PV   0 
-  136  -6773.25  -840.774   1463.76      4997.2    0.002    9.23      7192.52   3110.1 |    -0.83197    -0.51596     0.20399 |        ArgonGas          eIoni expHall_log_PV   0 
-  137  -6874.13   -904.36   1488.61     4997.17   0.0312     122      7314.33   3100.9 |    -0.82438    -0.52799     0.20401 |        ArgonGas          eIoni expHall_log_PV   0 
-  138  -6883.58  -910.418   1490.94     4997.16   0.0042    11.5      7325.79   2979.1 |    -0.82366    -0.52911     0.20403 |        ArgonGas          eIoni expHall_log_PV   0 
-  139  -7028.54  -1005.71   1527.11     4997.12   0.0422     177      7503.01   2967.8 |    -0.81231    -0.54634     0.20412 |        ArgonGas          eIoni expHall_log_PV   0 
-  140   -7247.4   -1158.2   1582.73     4997.06   0.0561     272       7775.5   2790.6 |    -0.79393    -0.57274     0.20405 |        ArgonGas          eIoni expHall_log_PV   0 
-  141  -7257.05  -1165.18   1585.21     4997.05  0.00356    12.2      7787.66   2518.5 |     -0.7931    -0.57389     0.20408 |        ArgonGas          eIoni expHall_log_PV   0 
-  142  -7337.25  -1223.95   1605.94     4997.02   0.0224     102      7889.23   2507.2 |    -0.78608    -0.58346     0.20412 |        ArgonGas          eIoni expHall_log_PV   0 
-  143  -7425.19  -1290.15   1628.89     4996.99     0.03     112      8001.66   2405.6 |    -0.77809    -0.59408     0.20407 |        ArgonGas          eIoni expHall_log_PV   0 
-  144   -7522.4  -1365.54   1654.54     4996.95   0.0305     126      8127.33   2293.6 |      -0.769    -0.60577     0.20416 |        ArgonGas          eIoni expHall_log_PV   0 
-  145  -7563.98  -1398.51   1665.61     4996.94   0.0167    54.2      8181.54   2168.5 |    -0.76506    -0.61073     0.20419 |        ArgonGas          eIoni expHall_log_PV   0 
-  146  -7604.33  -1430.94   1676.41     4996.92   0.0139    52.9      8234.42   2114.9 |    -0.76111    -0.61566     0.20414 |        ArgonGas          eIoni expHall_log_PV   0 
-  147  -7608.96  -1434.68   1677.65     4996.92  0.00095    6.08       8240.5   2062.4 |    -0.76066    -0.61622     0.20413 |        ArgonGas          eIoni expHall_log_PV   0 
-  148     -7619  -1442.83   1680.34     4996.91  0.00351    13.2      8253.71   2056.6 |    -0.75969    -0.61741     0.20414 |        ArgonGas          eIoni expHall_log_PV   0 
-  149  -7637.77  -1458.13   1685.39      4996.9  0.00598    24.7      8278.45   2043.4 |    -0.75787    -0.61965     0.20412 |        ArgonGas          eIoni expHall_log_PV   0 
-  150  -7732.28   -1536.6   1711.01     4996.87   0.0342     125      8403.94   2018.8 |    -0.74838    -0.63105     0.20421 |        ArgonGas          eIoni expHall_log_PV   0 
-  151   -7785.3  -1581.69   1725.53     4996.85   0.0153    71.1      8475.03   1893.5 |    -0.74296    -0.63741     0.20425 |        ArgonGas          eIoni expHall_log_PV   0 
-  152  -7831.28  -1621.44   1738.21     4996.83   0.0164    62.1      8537.12   1823.3 |    -0.73821    -0.64291     0.20423 |        ArgonGas          eIoni expHall_log_PV   0 
-  153  -7834.74  -1624.46   1739.17     4996.83 0.000895    4.69      8541.81   1761.8 |    -0.73786    -0.64332     0.20423 |        ArgonGas          eIoni expHall_log_PV   0 
-  154  -7879.98  -1664.19   1751.73     4996.81   0.0137    61.5      8603.32   1757.6 |    -0.73305    -0.64879     0.20425 |        ArgonGas          eIoni expHall_log_PV   0 
-  155  -7920.24  -1700.07   1762.98      4996.8   0.0156    55.1      8658.41   1696.1 |    -0.72875    -0.65362     0.20423 |        ArgonGas          eIoni expHall_log_PV   0 
-  156  -7941.54  -1719.24   1768.96     4996.79  0.00478    29.3      8687.68   1641.6 |    -0.72648    -0.65613     0.20426 |        ArgonGas          eIoni expHall_log_PV   0 
-  157  -8001.89   -1774.3   1786.01     4996.77     0.02    83.5      8771.13   1612.8 |    -0.71985    -0.66339     0.20425 |        ArgonGas          eIoni expHall_log_PV   0 
-  158  -8009.46  -1781.28   1788.16     4996.76  0.00383    10.5      8781.65   1529.6 |    -0.71903    -0.66429     0.20425 |        ArgonGas          eIoni expHall_log_PV   0 
-  159  -8069.44  -1837.26   1805.28     4996.74   0.0231    83.8      8865.46     1520 |    -0.71228    -0.67149     0.20433 |        ArgonGas          eIoni expHall_log_PV   0 
-  160  -8115.85  -1881.36   1818.64     4996.72   0.0169    65.4      8930.86   1436.3 |    -0.70699    -0.67706     0.20432 |        ArgonGas          eIoni expHall_log_PV   0 
-  161  -8176.19  -1939.79   1836.15     4996.69   0.0201    85.8      9016.66   1371.8 |    -0.69974    -0.68466     0.20397 |        ArgonGas          eIoni expHall_log_PV   0 
-  162   -8183.1  -1946.55   1838.16     4996.69  0.00199    9.88      9026.54   1286.7 |    -0.69892     -0.6855     0.20397 |        ArgonGas          eIoni expHall_log_PV   0 
-  163  -8200.77  -1963.94   1843.33     4996.68  0.00411    25.3      9051.86   1277.9 |     -0.6968    -0.68764     0.20401 |        ArgonGas          eIoni expHall_log_PV   0 
-  164  -8246.97  -2009.89   1856.91     4996.67   0.0103    66.6      9118.42   1252.7 |    -0.69134    -0.69312     0.20404 |        ArgonGas          eIoni expHall_log_PV   0 
-  165  -8290.76  -2054.12   1869.88     4996.65    0.015    63.6         9182   1186.5 |    -0.68607    -0.69834     0.20403 |        ArgonGas          eIoni expHall_log_PV   0 
-  166  -8399.26  -2166.71   1902.46      4996.6   0.0396     160      9341.72   1123.8 |    -0.67262    -0.71133     0.20393 |        ArgonGas          eIoni expHall_log_PV   0 
-  167  -8413.61  -2181.91   1906.81     4996.59   0.0059    21.4      9363.08   964.97 |     -0.6708    -0.71304     0.20395 |        ArgonGas          eIoni expHall_log_PV   0 
-  168   -8413.9  -2182.23    1906.9     4996.58        0   0.443      9363.52   946.03 |    -0.67077    -0.71307     0.20396 |        ArgonGas          eIoni expHall_log_PV   0 
-  169  -8444.18  -2214.59   1916.14     4996.58  0.00565    45.3      9408.78   945.93 |    -0.66688    -0.71672     0.20394 |        ArgonGas          eIoni expHall_log_PV   0 
-  170  -8515.78  -2292.56   1938.18     4996.54   0.0282     108      9516.92   900.67 |    -0.65751    -0.72533      0.2039 |        ArgonGas          eIoni expHall_log_PV   0 
-  171  -8527.33  -2305.33   1941.77     4996.53  0.00526    17.6       9534.5   793.28 |    -0.65598    -0.72671     0.20391 |        ArgonGas          eIoni expHall_log_PV   0 
-  172  -8618.14  -2407.64   1970.26     4996.49   0.0386     140      9674.24   777.55 |    -0.64377    -0.73757     0.20384 |        ArgonGas          eIoni expHall_log_PV   0 
-  173  -8653.26  -2448.14   1981.42     4996.43   0.0134    54.8         9729   638.14 |    -0.63887    -0.74181     0.20387 |        ArgonGas          eIoni expHall_log_PV   0 
-  174  -8693.27  -2494.95   1994.24     4996.41   0.0176    62.9      9791.89      586 |    -0.63326    -0.74661     0.20387 |        ArgonGas          eIoni expHall_log_PV   0 
-  175  -8704.69  -2508.44   1997.93      4996.4   0.0052    18.1      9809.95   524.19 |    -0.63163    -0.74798     0.20389 |        ArgonGas          eIoni expHall_log_PV   0 
-  176  -8730.69  -2539.39   2006.34     4996.38  0.00868    41.3      9851.24   507.43 |    -0.62793    -0.75109     0.20389 |        ArgonGas          eIoni expHall_log_PV   0 
-  177  -8736.48  -2546.33   2008.23     4996.37  0.00257    9.23      9860.47   466.52 |    -0.62709    -0.75179     0.20388 |        ArgonGas          eIoni expHall_log_PV   0 
-  178  -8743.51  -2554.76   2010.51     4996.37  0.00187    11.2      9871.68   458.17 |    -0.62609    -0.75263     0.20386 |        ArgonGas          eIoni expHall_log_PV   0 
-  179  -8840.67  -2673.84   2042.51     4996.33   0.0375     157      10028.7   447.16 |    -0.61177    -0.76435     0.20374 |        ArgonGas          eIoni expHall_log_PV   0 
-  180  -8932.55  -2790.78   2073.45     4996.29   0.0367     152      10180.6   290.42 |    -0.59785    -0.77531     0.20363 |        ArgonGas          eIoni expHall_log_PV   0 
-  181  -8950.93   -2814.7   2079.72     4996.28  0.00799    30.8      10211.4   142.11 |    -0.59498    -0.77752     0.20361 |        ArgonGas          eIoni expHall_log_PV   0 
-  182  -9083.72  -2993.25      2126     4996.21   0.0596     227      10438.7   115.07 |     -0.5735    -0.79352     0.20355 |        ArgonGas          eIoni expHall_log_PV   0 
-  183  -9122.43  -3047.27   2139.82     4996.18   0.0193    67.9      10506.5   821.79 |    -0.56704    -0.79815     0.20353 |        ArgonGas          eIoni expHall_log_PV   0 
-  184  -9134.54  -3064.37   2144.18     4996.16  0.00666    21.4        10528   753.92 |      -0.565    -0.79961     0.20347 |        ArgonGas          eIoni expHall_log_PV   0 
-  185  -9182.34  -3132.76   2161.52     4996.14   0.0257    85.2      10613.2   732.52 |    -0.55674    -0.80539     0.20345 |        ArgonGas          eIoni expHall_log_PV   0 
-  186  -9249.63  -3231.63   2186.37     4996.09   0.0386     122      10735.3   647.31 |    -0.54497     -0.8134     0.20344 |        ArgonGas          eIoni expHall_log_PV   0 
-  187  -9270.33  -3262.68   2194.12     4996.07   0.0151    38.1      10773.4   525.17 |    -0.54127    -0.81586     0.20347 |        ArgonGas          eIoni expHall_log_PV   0 
-  188  -9333.97  -3360.12   2218.31     4996.04    0.035     119      10892.3   487.11 |    -0.52953    -0.82351     0.20354 |        ArgonGas          eIoni expHall_log_PV   0 
-  189  -9334.23  -3360.51   2218.41     4996.02 4.66e-05   0.479      10892.8   368.25 |    -0.52947    -0.82355     0.20353 |        ArgonGas          eIoni expHall_log_PV   0 
-  190  -9518.34   -3660.9   2291.61     4995.92   0.0966     360      11252.7   367.85 |    -0.49353    -0.84565     0.20325 |        ArgonGas          eIoni expHall_log_PV   0 
-  191  -9532.91  -3685.95   2297.62     4995.92  0.00585    29.6      11282.3   7.9835 |    -0.49055    -0.84738     0.20326 |        ArgonGas          eIoni expHall_log_PV   0 
-  192  -9539.25  -3696.93   2300.26     4995.91   0.0025    12.9      11295.2   452.06 |    -0.48924    -0.84814     0.20324 |        ArgonGas          eIoni expHall_log_PV   0 
-  193  -9558.26  -3730.07   2308.19     4995.91  0.00569      39      11334.2   439.11 |    -0.48521    -0.85045     0.20326 |        ArgonGas          eIoni expHall_log_PV   0 
-  194  -9591.76  -3789.36   2322.33     4995.89   0.0181    69.6      11403.8   400.09 |    -0.47814    -0.85443     0.20328 |        ArgonGas          eIoni expHall_log_PV   0 
-  195  -9696.71  -3982.99   2368.06     4995.82   0.0618     225      11628.7   330.54 |     -0.4549    -0.86701     0.20337 |        ArgonGas          eIoni expHall_log_PV   0 
-  196  -9698.24  -3985.89   2368.74     4995.82 0.000681    3.35      11632.1   105.59 |    -0.45455    -0.86719     0.20337 |        ArgonGas          eIoni expHall_log_PV   0 
-  197  -9758.34  -4102.84   2396.06     4995.78   0.0329     134      11766.4   102.27 |    -0.44054    -0.87439     0.20339 |        ArgonGas          eIoni expHall_log_PV   0 
-  198  -9764.77  -4115.63   2399.03     4995.78  0.00135    14.6        11781   167.46 |      -0.439    -0.87517     0.20337 |        ArgonGas          eIoni expHall_log_PV   0 
-  199  -9781.96  -4150.09   2407.03     4995.77  0.00945    39.3      11820.3   152.84 |    -0.43484    -0.87723     0.20343 |        ArgonGas          eIoni expHall_log_PV   0 
-  200  -9823.12  -4234.34   2426.51     4995.74   0.0211    95.8      11916.1   113.51 |    -0.42475    -0.88218     0.20336 |        ArgonGas          eIoni expHall_log_PV   0 
-  201  -9832.22   -4253.3   2430.88     4995.74  0.00502    21.5      11937.6    17.75 |    -0.42245    -0.88328     0.20335 |        ArgonGas          eIoni expHall_log_PV   0 
-  202  -9880.67  -4356.48   2454.56     4995.69   0.0324     116        12054    155.4 |    -0.40992    -0.88916     0.20337 |        ArgonGas          eIoni expHall_log_PV   0 
-  203     -9909  -4418.62   2468.74     4995.66   0.0214    69.8      12123.7   38.981 |    -0.40252    -0.89255     0.20331 |        ArgonGas          eIoni expHall_log_PV   0 
+   81  -2676.77   381.847   564.261     4998.57   0.0216    83.5      2774.37   1516.6 |    -0.97883   -0.024108     0.20326 |        ArgonGas          eIoni expHall_log_PV   0 
+   82  -2852.56   375.615   600.789     4998.51   0.0573     180      2954.02   1433.1 |    -0.97806   -0.045243     0.20333 |        ArgonGas          eIoni expHall_log_PV   0 
+   83  -3013.89   366.564   634.339     4998.47   0.0313     165      3119.05   1253.4 |      -0.977   -0.064464     0.20328 |        ArgonGas          eIoni expHall_log_PV   0 
+   84  -3020.08   366.154   635.627     4998.47  0.00119    6.33      3125.39   1088.4 |    -0.97694   -0.065193     0.20329 |        ArgonGas          eIoni expHall_log_PV   0 
+   85  -3027.19   365.676   637.107     4998.47  0.00219    7.28      3132.67   1082.2 |    -0.97689    -0.06604      0.2033 |        ArgonGas          eIoni expHall_log_PV   0 
+   86  -3030.39   365.459   637.774     4998.46 0.000511    3.28      3135.95   1074.9 |    -0.97686   -0.066434      0.2033 |        ArgonGas          eIoni expHall_log_PV   0 
+   87  -3103.83   360.129   653.062     4998.43   0.0317    75.2      3211.15   1071.6 |    -0.97622   -0.075308     0.20329 |        ArgonGas          eIoni expHall_log_PV   0 
+   88  -3140.55   357.213    660.71     4998.42  0.00926    37.6      3248.77   996.43 |    -0.97586   -0.079701     0.20332 |        ArgonGas          eIoni expHall_log_PV   0 
+   89  -3165.84   355.108   665.981     4998.41  0.00985    25.9      3274.69   958.87 |     -0.9756   -0.082762     0.20334 |        ArgonGas          eIoni expHall_log_PV   0 
+   90  -3369.98   335.149   708.613     4998.36   0.0501     210      3484.19   932.98 |    -0.97315    -0.10749     0.20352 |        ArgonGas          eIoni expHall_log_PV   0 
+   91  -3386.69   333.287   712.107     4998.34  0.00478    17.2      3501.36    723.5 |    -0.97293    -0.10951      0.2035 |        ArgonGas          eIoni expHall_log_PV   0 
+   92  -3497.44   320.056   735.294     4998.32   0.0242     114      3615.29   706.59 |    -0.97134    -0.12274     0.20357 |        ArgonGas          eIoni expHall_log_PV   0 
+   93  -3735.48   286.398   785.284     4998.26   0.0586     246      3860.84   592.69 |    -0.96727    -0.15142      0.2036 |        ArgonGas          eIoni expHall_log_PV   0 
+   94   -3781.7   279.029   795.017     4998.25  0.00877    47.8      3908.65   347.34 |     -0.9664    -0.15693     0.20357 |        ArgonGas          eIoni expHall_log_PV   0 
+   95  -3909.35   257.263   821.932      4998.2   0.0388     132      4040.91   300.15 |    -0.96384    -0.17212     0.20346 |        ArgonGas          eIoni expHall_log_PV   0 
+   96  -4028.01    235.16   847.012     4998.17   0.0308     123      4164.19   168.03 |    -0.96119    -0.18644     0.20338 |        ArgonGas          eIoni expHall_log_PV   0 
+   97  -4113.77   218.045   865.178     4998.15    0.019    89.3      4253.51   45.224 |    -0.95911    -0.19679      0.2034 |        ArgonGas          eIoni expHall_log_PV   0 
+   98  -4222.82   194.889   888.343     4998.13   0.0218     114      4367.38   3135.6 |     -0.9563    -0.20997     0.20348 |        ArgonGas          eIoni expHall_log_PV   0 
+   99  -4341.13   167.992   913.554     4998.07   0.0334     124       4491.3   3021.7 |    -0.95312    -0.22407     0.20334 |        ArgonGas          eIoni expHall_log_PV   0 
+  100  -4654.32   87.7654   980.726     4997.98    0.089     330      4821.53   2897.8 |     -0.9434    -0.26183     0.20358 |        ArgonGas          eIoni expHall_log_PV   0 
+  101  -4709.48   72.2488    992.64     4997.96    0.015    58.5      4880.05   2567.6 |    -0.94155     -0.2684     0.20356 |        ArgonGas          eIoni expHall_log_PV   0 
+  102  -4857.77   28.4578   1024.79      4997.9   0.0502     158      5037.98   2509.2 |    -0.93628    -0.28625     0.20359 |        ArgonGas          eIoni expHall_log_PV   0 
+  103  -4998.86  -16.0789   1055.55     4997.85   0.0431     151       5189.1   2351.3 |    -0.93096    -0.30316      0.2035 |        ArgonGas          eIoni expHall_log_PV   0 
+  104  -5027.12  -25.3383   1061.73     4997.84  0.00786    30.4      5219.47   2200.3 |    -0.92985    -0.30654     0.20348 |        ArgonGas          eIoni expHall_log_PV   0 
+  105   -5032.4  -27.0812   1062.89     4997.84   0.0017    5.68      5225.15   2170.2 |    -0.92965    -0.30718     0.20347 |        ArgonGas          eIoni expHall_log_PV   0 
+  106  -5056.02  -34.9262   1068.06     4997.82  0.00873    25.4      5250.57   2164.6 |    -0.92871    -0.31001     0.20345 |        ArgonGas          eIoni expHall_log_PV   0 
+  107  -5189.85  -80.8911   1097.46     4997.78   0.0319     145       5395.1   2139.2 |     -0.9232    -0.32611     0.20337 |        ArgonGas          eIoni expHall_log_PV   0 
+  108  -5295.16  -118.919   1120.72     4997.72   0.0311     114      5509.46   1994.7 |    -0.91857    -0.33888     0.20345 |        ArgonGas          eIoni expHall_log_PV   0 
+  109  -5334.58  -133.575   1129.46     4997.71  0.00844    42.9      5552.41   1880.7 |     -0.9168    -0.34365     0.20343 |        ArgonGas          eIoni expHall_log_PV   0 
+  110  -5404.72  -160.234   1145.05     4997.68   0.0228    76.6      5629.05   1838.1 |     -0.9136    -0.35209     0.20338 |        ArgonGas          eIoni expHall_log_PV   0 
+  111  -5418.07  -165.395   1148.02     4997.67  0.00324    14.6      5643.67   1761.6 |    -0.91298    -0.35369     0.20339 |        ArgonGas          eIoni expHall_log_PV   0 
+  112  -5518.68  -205.148   1170.49     4997.64     0.03     110      5754.16   1747.2 |    -0.90819    -0.36586     0.20334 |        ArgonGas          eIoni expHall_log_PV   0 
+  113  -5533.36  -211.077   1173.78     4997.64  0.00244    16.2      5770.33   1636.8 |    -0.90748     -0.3676     0.20335 |        ArgonGas          eIoni expHall_log_PV   0 
+  114  -5679.74  -272.045    1206.7      4997.6   0.0366     162      5932.28   1621.1 |    -0.90018    -0.38481     0.20395 |        ArgonGas          eIoni expHall_log_PV   0 
+  115  -5714.51  -287.002   1214.58     4997.59     0.01    38.7      5970.94   1459.2 |     -0.8984    -0.38898     0.20388 |        ArgonGas          eIoni expHall_log_PV   0 
+  116  -5721.46  -290.017   1216.16     4997.57 0.000846    7.74      5978.68   1421.3 |    -0.89804    -0.38982     0.20387 |        ArgonGas          eIoni expHall_log_PV   0 
+  117  -5949.23  -393.055   1268.22      4997.5   0.0747     255      6234.05   1413.8 |    -0.88566    -0.41716     0.20391 |        ArgonGas          eIoni expHall_log_PV   0 
+  118  -5996.05  -415.289   1279.02     4997.49   0.0106    52.9      6286.99   1158.5 |    -0.88302    -0.42275     0.20387 |        ArgonGas          eIoni expHall_log_PV   0 
+  119  -6011.58  -422.742    1282.6     4997.48  0.00291    17.6      6304.58   1107.2 |    -0.88213    -0.42459     0.20387 |        ArgonGas          eIoni expHall_log_PV   0 
+  120  -6126.33  -479.084   1309.23     4997.44   0.0401     131      6435.16     1090 |    -0.87533    -0.43841     0.20395 |        ArgonGas          eIoni expHall_log_PV   0 
+  121  -6145.84  -488.889   1313.78     4997.43  0.00441    22.3      6457.47   959.55 |    -0.87416    -0.44074     0.20392 |        ArgonGas          eIoni expHall_log_PV   0 
+  122  -6166.25  -499.215   1318.55     4997.42  0.00755    23.4      6480.83   938.33 |    -0.87289    -0.44324     0.20397 |        ArgonGas          eIoni expHall_log_PV   0 
+  123  -6214.57  -523.949   1329.85     4997.41   0.0148    55.4      6536.28   915.17 |    -0.86996    -0.44899     0.20392 |        ArgonGas          eIoni expHall_log_PV   0 
+  124  -6430.77  -639.709   1380.96     4997.34   0.0617     251       6786.8   859.94 |    -0.85597    -0.47505     0.20405 |        ArgonGas          eIoni expHall_log_PV   0 
+  125  -6481.93  -668.336   1393.19     4997.33   0.0104    59.9      6846.69   609.94 |    -0.85259    -0.48107     0.20412 |        ArgonGas          eIoni expHall_log_PV   0 
+  126  -6530.44  -695.927   1404.82     4997.31   0.0162      57      6903.69   552.75 |    -0.84928    -0.48691     0.20407 |        ArgonGas          eIoni expHall_log_PV   0 
+  127  -6547.28  -705.611   1408.87      4997.3  0.00378    19.8      6923.54   496.47 |    -0.84811    -0.48893      0.2041 |        ArgonGas          eIoni expHall_log_PV   0 
+  128  -6553.62  -709.265    1410.4      4997.3  0.00304    7.47      6931.01   477.34 |    -0.84768    -0.48967     0.20413 |        ArgonGas          eIoni expHall_log_PV   0 
+  129  -6556.17  -710.743   1411.01      4997.3 0.000916    3.02      6934.03   470.13 |     -0.8475    -0.48998     0.20413 |        ArgonGas          eIoni expHall_log_PV   0 
+  130  -6580.08  -724.618   1416.77     4997.29  0.00881    28.2      6962.26   467.21 |    -0.84583    -0.49287     0.20408 |        ArgonGas          eIoni expHall_log_PV   0 
+  131  -6620.64  -748.408   1426.58     4997.27    0.013      48       7010.3   439.02 |      -0.843    -0.49771     0.20406 |        ArgonGas          eIoni expHall_log_PV   0 
+  132  -6691.34  -790.634   1443.74     4997.24   0.0286    84.1      7094.41   391.36 |    -0.83792    -0.50621     0.20405 |        ArgonGas          eIoni expHall_log_PV   0 
+  133  -6714.51  -804.685   1449.39     4997.23  0.00752    27.7       7122.1    307.9 |    -0.83624    -0.50899     0.20402 |        ArgonGas          eIoni expHall_log_PV   0 
+  134  -6762.55  -834.149   1461.13     4997.21   0.0205    57.6      7179.66   281.43 |    -0.83276    -0.51469     0.20398 |        ArgonGas          eIoni expHall_log_PV   0 
+  135  -6765.56  -836.014   1461.87      4997.2 0.000461    3.62      7183.28   224.27 |    -0.83254    -0.51504     0.20397 |        ArgonGas          eIoni expHall_log_PV   0 
+  136  -6773.25  -840.774   1463.76      4997.2    0.002    9.23      7192.52   221.54 |    -0.83197    -0.51596     0.20399 |        ArgonGas          eIoni expHall_log_PV   0 
+  137  -6874.13   -904.36   1488.61     4997.17   0.0312     122      7314.33   212.36 |    -0.82438    -0.52799     0.20401 |        ArgonGas          eIoni expHall_log_PV   0 
+  138  -6883.58  -910.418   1490.94     4997.16   0.0042    11.5      7325.79   90.689 |    -0.82366    -0.52911     0.20403 |        ArgonGas          eIoni expHall_log_PV   0 
+  139  -7028.54  -1005.71   1527.11     4997.12   0.0422     177      7503.01   81.223 |    -0.81231    -0.54634     0.20412 |        ArgonGas          eIoni expHall_log_PV   0 
+  140   -7247.4   -1158.2   1582.73     4997.06   0.0561     272       7775.5   2939.2 |    -0.79393    -0.57274     0.20405 |        ArgonGas          eIoni expHall_log_PV   0 
+  141  -7257.05  -1165.18   1585.21     4997.05  0.00356    12.2      7787.66   2666.7 |     -0.7931    -0.57389     0.20408 |        ArgonGas          eIoni expHall_log_PV   0 
+  142  -7337.25  -1223.95   1605.94     4997.02   0.0224     102      7889.23   2654.6 |    -0.78608    -0.58346     0.20412 |        ArgonGas          eIoni expHall_log_PV   0 
+  143  -7425.19  -1290.15   1628.89     4996.99     0.03     112      8001.66     2553 |    -0.77809    -0.59408     0.20407 |        ArgonGas          eIoni expHall_log_PV   0 
+  144   -7522.4  -1365.54   1654.54     4996.95   0.0305     126      8127.33   2440.7 |      -0.769    -0.60577     0.20416 |        ArgonGas          eIoni expHall_log_PV   0 
+  145  -7563.98  -1398.51   1665.61     4996.94   0.0167    54.2      8181.54   2315.1 |    -0.76506    -0.61073     0.20419 |        ArgonGas          eIoni expHall_log_PV   0 
+  146  -7604.33  -1430.94   1676.41     4996.92   0.0139    52.9      8234.42     2261 |    -0.76111    -0.61566     0.20414 |        ArgonGas          eIoni expHall_log_PV   0 
+  147  -7608.96  -1434.68   1677.65     4996.92  0.00095    6.08       8240.5   2208.2 |    -0.76066    -0.61622     0.20413 |        ArgonGas          eIoni expHall_log_PV   0 
+  148     -7619  -1442.83   1680.34     4996.91  0.00351    13.2      8253.71   2202.1 |    -0.75969    -0.61741     0.20414 |        ArgonGas          eIoni expHall_log_PV   0 
+  149  -7637.77  -1458.13   1685.39      4996.9  0.00598    24.7      8278.45   2188.9 |    -0.75787    -0.61965     0.20412 |        ArgonGas          eIoni expHall_log_PV   0 
+  150  -7732.28   -1536.6   1711.01     4996.87   0.0342     125      8403.94   2164.2 |    -0.74838    -0.63105     0.20421 |        ArgonGas          eIoni expHall_log_PV   0 
+  151   -7785.3  -1581.69   1725.53     4996.85   0.0153    71.1      8475.03   2038.8 |    -0.74296    -0.63741     0.20425 |        ArgonGas          eIoni expHall_log_PV   0 
+  152  -7831.28  -1621.44   1738.21     4996.83   0.0164    62.1      8537.12   1967.9 |    -0.73821    -0.64291     0.20423 |        ArgonGas          eIoni expHall_log_PV   0 
+  153  -7834.74  -1624.46   1739.17     4996.83 0.000895    4.69      8541.81     1906 |    -0.73786    -0.64332     0.20423 |        ArgonGas          eIoni expHall_log_PV   0 
+  154  -7879.98  -1664.19   1751.73     4996.81   0.0137    61.5      8603.32   1901.4 |    -0.73305    -0.64879     0.20425 |        ArgonGas          eIoni expHall_log_PV   0 
+  155  -7920.24  -1700.07   1762.98      4996.8   0.0156    55.1      8658.41   1839.9 |    -0.72875    -0.65362     0.20423 |        ArgonGas          eIoni expHall_log_PV   0 
+  156  -7941.54  -1719.24   1768.96     4996.79  0.00478    29.3      8687.68     1785 |    -0.72648    -0.65613     0.20426 |        ArgonGas          eIoni expHall_log_PV   0 
+  157  -8001.89   -1774.3   1786.01     4996.77     0.02    83.5      8771.13   1755.9 |    -0.71985    -0.66339     0.20425 |        ArgonGas          eIoni expHall_log_PV   0 
+  158  -8009.46  -1781.28   1788.16     4996.76  0.00383    10.5      8781.65   1672.5 |    -0.71903    -0.66429     0.20425 |        ArgonGas          eIoni expHall_log_PV   0 
+  159  -8069.44  -1837.26   1805.28     4996.74   0.0231    83.8      8865.46   1662.3 |    -0.71228    -0.67149     0.20433 |        ArgonGas          eIoni expHall_log_PV   0 
+  160  -8115.85  -1881.36   1818.64     4996.72   0.0169    65.4      8930.86   1578.5 |    -0.70699    -0.67706     0.20432 |        ArgonGas          eIoni expHall_log_PV   0 
+  161  -8176.19  -1939.79   1836.15     4996.69   0.0201    85.8      9016.66   1513.5 |    -0.69974    -0.68466     0.20397 |        ArgonGas          eIoni expHall_log_PV   0 
+  162   -8183.1  -1946.55   1838.16     4996.69  0.00199    9.88      9026.54   1427.9 |    -0.69892     -0.6855     0.20397 |        ArgonGas          eIoni expHall_log_PV   0 
+  163  -8200.77  -1963.94   1843.33     4996.68  0.00411    25.3      9051.86   1418.5 |     -0.6968    -0.68764     0.20401 |        ArgonGas          eIoni expHall_log_PV   0 
+  164  -8246.97  -2009.89   1856.91     4996.67   0.0103    66.6      9118.42   1393.2 |    -0.69134    -0.69312     0.20404 |        ArgonGas          eIoni expHall_log_PV   0 
+  165  -8290.76  -2054.12   1869.88     4996.65    0.015    63.6         9182   1326.8 |    -0.68607    -0.69834     0.20403 |        ArgonGas          eIoni expHall_log_PV   0 
+  166  -8399.26  -2166.71   1902.46      4996.6   0.0396     160      9341.72   1263.5 |    -0.67262    -0.71133     0.20393 |        ArgonGas          eIoni expHall_log_PV   0 
+  167  -8413.61  -2181.91   1906.81     4996.59   0.0059    21.4      9363.08   1104.2 |     -0.6708    -0.71304     0.20395 |        ArgonGas          eIoni expHall_log_PV   0 
+  168   -8413.9  -2182.23    1906.9     4996.58        0   0.443      9363.52   1083.9 |    -0.67077    -0.71307     0.20396 |        ArgonGas          eIoni expHall_log_PV   0 
+  169  -8444.18  -2214.59   1916.14     4996.58  0.00565    45.3      9408.78   1083.6 |    -0.66688    -0.71672     0.20394 |        ArgonGas          eIoni expHall_log_PV   0 
+  170  -8515.78  -2292.56   1938.18     4996.54   0.0282     108      9516.92   1038.3 |    -0.65751    -0.72533      0.2039 |        ArgonGas          eIoni expHall_log_PV   0 
+  171  -8527.33  -2305.33   1941.77     4996.53  0.00526    17.6       9534.5   930.52 |    -0.65598    -0.72671     0.20391 |        ArgonGas          eIoni expHall_log_PV   0 
+  172  -8618.14  -2407.64   1970.26     4996.49   0.0386     140      9674.24   913.79 |    -0.64377    -0.73757     0.20384 |        ArgonGas          eIoni expHall_log_PV   0 
+  173  -8653.26  -2448.14   1981.42     4996.43   0.0134    54.8         9729    774.2 |    -0.63887    -0.74181     0.20387 |        ArgonGas          eIoni expHall_log_PV   0 
+  174  -8693.27  -2494.95   1994.24     4996.41   0.0176    62.9      9791.89    720.7 |    -0.63326    -0.74661     0.20387 |        ArgonGas          eIoni expHall_log_PV   0 
+  175  -8704.69  -2508.44   1997.93      4996.4   0.0052    18.1      9809.95   658.34 |    -0.63163    -0.74798     0.20389 |        ArgonGas          eIoni expHall_log_PV   0 
+  176  -8730.69  -2539.39   2006.34     4996.38  0.00868    41.3      9851.24   640.92 |    -0.62793    -0.75109     0.20389 |        ArgonGas          eIoni expHall_log_PV   0 
+  177  -8736.48  -2546.33   2008.23     4996.37  0.00257    9.23      9860.47   599.82 |    -0.62709    -0.75179     0.20388 |        ArgonGas          eIoni expHall_log_PV   0 
+  178  -8743.51  -2554.76   2010.51     4996.37  0.00187    11.2      9871.68   591.04 |    -0.62609    -0.75263     0.20386 |        ArgonGas          eIoni expHall_log_PV   0 
+  179  -8840.67  -2673.84   2042.51     4996.33   0.0375     157      10028.7   579.93 |    -0.61177    -0.76435     0.20374 |        ArgonGas          eIoni expHall_log_PV   0 
+  180  -8932.55  -2790.78   2073.45     4996.29   0.0367     152      10180.6   423.07 |    -0.59785    -0.77531     0.20363 |        ArgonGas          eIoni expHall_log_PV   0 
+  181  -8950.93   -2814.7   2079.72     4996.28  0.00799    30.8      10211.4   273.04 |    -0.59498    -0.77752     0.20361 |        ArgonGas          eIoni expHall_log_PV   0 
+  182  -9083.72  -2993.25      2126     4996.21   0.0596     227      10438.7   244.25 |     -0.5735    -0.79352     0.20355 |        ArgonGas          eIoni expHall_log_PV   0 
+  183  -9122.43  -3047.27   2139.82     4996.18   0.0193    67.9      10506.5   17.401 |    -0.56704    -0.79815     0.20353 |        ArgonGas          eIoni expHall_log_PV   0 
+  184  -9134.54  -3064.37   2144.18     4996.16  0.00666    21.4        10528    848.4 |      -0.565    -0.79961     0.20347 |        ArgonGas          eIoni expHall_log_PV   0 
+  185  -9182.34  -3132.76   2161.52     4996.14   0.0257    85.2      10613.2      827 |    -0.55674    -0.80539     0.20345 |        ArgonGas          eIoni expHall_log_PV   0 
+  186  -9249.63  -3231.63   2186.37     4996.09   0.0386     122      10735.3   741.78 |    -0.54497     -0.8134     0.20344 |        ArgonGas          eIoni expHall_log_PV   0 
+  187  -9270.33  -3262.68   2194.12     4996.07   0.0151    38.1      10773.4   619.63 |    -0.54127    -0.81586     0.20347 |        ArgonGas          eIoni expHall_log_PV   0 
+  188  -9333.97  -3360.12   2218.31     4996.04    0.035     119      10892.3   581.53 |    -0.52953    -0.82351     0.20354 |        ArgonGas          eIoni expHall_log_PV   0 
+  189  -9334.23  -3360.51   2218.41     4996.02 4.66e-05   0.479      10892.8   462.66 |    -0.52947    -0.82355     0.20353 |        ArgonGas          eIoni expHall_log_PV   0 
+  190  -9518.34   -3660.9   2291.61     4995.92   0.0966     360      11252.7   462.21 |    -0.49353    -0.84565     0.20325 |        ArgonGas          eIoni expHall_log_PV   0 
+  191  -9532.91  -3685.95   2297.62     4995.92  0.00585    29.6      11282.3   102.34 |    -0.49055    -0.84738     0.20326 |        ArgonGas          eIoni expHall_log_PV   0 
+  192  -9539.25  -3696.93   2300.26     4995.91   0.0025    12.9      11295.2   72.998 |    -0.48924    -0.84814     0.20324 |        ArgonGas          eIoni expHall_log_PV   0 
+  193  -9558.26  -3730.07   2308.19     4995.91  0.00569      39      11334.2   60.084 |    -0.48521    -0.85045     0.20326 |        ArgonGas          eIoni expHall_log_PV   0 
+  194  -9591.76  -3789.36   2322.33     4995.89   0.0181    69.6      11403.8   21.084 |    -0.47814    -0.85443     0.20328 |        ArgonGas          eIoni expHall_log_PV   0 
+  195  -9696.71  -3982.99   2368.06     4995.82   0.0618     225      11628.7   372.19 |     -0.4549    -0.86701     0.20337 |        ArgonGas          eIoni expHall_log_PV   0 
+  196  -9698.24  -3985.89   2368.74     4995.82 0.000681    3.35      11632.1   147.24 |    -0.45455    -0.86719     0.20337 |        ArgonGas          eIoni expHall_log_PV   0 
+  197  -9758.34  -4102.84   2396.06     4995.78   0.0329     134      11766.4   143.91 |    -0.44054    -0.87439     0.20339 |        ArgonGas          eIoni expHall_log_PV   0 
+  198  -9764.77  -4115.63   2399.03     4995.78  0.00135    14.6        11781   9.6036 |      -0.439    -0.87517     0.20337 |        ArgonGas          eIoni expHall_log_PV   0 
+  199  -9781.96  -4150.09   2407.03     4995.77  0.00945    39.3      11820.3   227.04 |    -0.43484    -0.87723     0.20343 |        ArgonGas          eIoni expHall_log_PV   0 
+  200  -9823.12  -4234.34   2426.51     4995.74   0.0211    95.8      11916.1    187.7 |    -0.42475    -0.88218     0.20336 |        ArgonGas          eIoni expHall_log_PV   0 
+  201  -9832.22   -4253.3   2430.88     4995.74  0.00502    21.5      11937.6   91.943 |    -0.42245    -0.88328     0.20335 |        ArgonGas          eIoni expHall_log_PV   0 
+  202  -9880.67  -4356.48   2454.56     4995.69   0.0324     116        12054   70.463 |    -0.40992    -0.88916     0.20337 |        ArgonGas          eIoni expHall_log_PV   0 
+  203     -9909  -4418.62   2468.74     4995.66   0.0214    69.8      12123.7   51.363 |    -0.40252    -0.89255     0.20331 |        ArgonGas          eIoni expHall_log_PV   0 
   204  -9952.58  -4516.97   2491.08     4995.63   0.0293     110      12233.6   49.575 |     -0.3907     -0.8978     0.20326 |        ArgonGas          eIoni expHall_log_PV   0 
   205    -10000  -4628.19   2516.18     4995.61   0.0258     123      12357.1   47.421 |    -0.37734    -0.90351     0.20321 |        ArgonGas Transportation OutOfWorld 
 
@@ -2593,54 +2729,36 @@ Step#    X (mm)    Y (mm)    Z (mm)    Ek (MeV) dE (MeV) Step(mm)    Track(mm) S
     4  -620.388    167.07   137.566   0.0344407 0.000133     0.5      22.3409        0 |    0.021254     -0.7249     0.68853 |        ArgonGas          eIoni      Layer   0 
     5  -617.962   166.739   140.592   0.0287066  0.00573    6.22      28.5639   1.8395 |     0.98294    0.044029    -0.17855 |        ArgonGas          eIoni      Layer   0 
     6  -617.896   166.748   140.256   0.0261315  0.00258    2.45      31.0095   1.2916 |     0.27014     0.70446     0.65632 |        ArgonGas Transportation      Layer   0 
-    7  -617.896   166.748   140.256   0.0261315        0       0      31.0095        0 |     0.27014     0.70446     0.65632 |        ArgonGas Transportation      Layer   0 
+    7  -617.896   166.748   140.256   0.0261315        0       0      31.0095        0 |     0.27014     0.70446     0.65632 |        ArgonGas Transportation        Dch   0 
     8  -617.896   166.748   140.256   0.0261315        0       0      31.0095        0 |     0.27014     0.70446     0.65632 |        ArgonGas Transportation      Layer   0 
-    9  -617.896   166.748   140.256   0.0261315        0       0      31.0095        0 |     0.27014     0.70446     0.65632 |        ArgonGas Transportation      Layer   0 
-   10  -617.896   166.748   140.256   0.0261315        0       0      31.0095        0 |     0.27014     0.70446     0.65632 |        ArgonGas Transportation      Layer   0 
-   11  -617.886   166.781   140.287   0.0261315        0  0.0468      31.0562        0 |     0.25814     0.70928     0.65596 |        ArgonGas Transportation      Layer   0 
-   12  -617.878   166.813   140.315   0.0261315        0  0.0439      31.1001 0.0006115 |     0.21118     0.71155     0.67015 |        ArgonGas Transportation      Layer   0 
-   13  -617.878   166.813   140.315   0.0261315        0       0      31.1001        0 |     0.21118     0.71155     0.67015 |        ArgonGas Transportation      Layer   0 
-   14  -617.878   166.813   140.315   0.0261315        0       0      31.1001        0 |     0.21118     0.71155     0.67015 |        ArgonGas Transportation      Layer   0 
-   15  -617.878   166.813   140.315   0.0261315        0       0      31.1001        0 |     0.21118     0.71155     0.67015 |        ArgonGas Transportation      Layer   0 
-   16  -617.878   166.813   140.315   0.0261315        0       0      31.1001        0 |     0.21118     0.71155     0.67015 |        ArgonGas Transportation      Layer   0 
-   17  -617.878   166.813   140.315   0.0261315        0       0      31.1001        0 |     0.21118     0.71155     0.67015 |        ArgonGas Transportation      Layer   0 
-   18  -617.876   166.822   140.323   0.0261315        0  0.0117      31.1118        0 |      0.1892      0.7013      0.6873 |        ArgonGas Transportation      Layer   0 
-   19  -617.876   166.822   140.323   0.0261314 7.27e-08 7.11e-05      31.1119 3.1205e-05 |     0.18611     0.69904     0.69044 |        ArgonGas Transportation      Layer   0 
-   20  -618.009   167.009   140.992   0.0256877 0.000444   0.832      31.9442        0 |   -0.056912     -0.3389      0.9391 |        ArgonGas            msc      Layer   0 
-   21  -617.846   166.933   141.657   0.0250357 0.000652   0.782      32.7262  0.28028 |    -0.17184    -0.71253     0.68027 |        ArgonGas Transportation      Layer   0 
-   22  -617.674    166.69   142.344   0.0233557  0.00168   0.827      33.5537        0 |     0.10227     0.50144     0.85913 |        ArgonGas            msc      Layer   0 
-   23  -617.873   166.831    142.86   0.0232625 9.32e-05   0.664       34.218   0.2774 |    -0.47686    -0.39151     0.78698 |        ArgonGas Transportation      Layer   0 
-   24  -617.873   166.831    142.86   0.0232625        0       0       34.218        0 |    -0.47686    -0.39151     0.78698 |        ArgonGas Transportation      Layer   0 
-   25  -617.873   166.831    142.86   0.0232625        0       0       34.218        0 |    -0.47686    -0.39151     0.78698 |        ArgonGas Transportation      Layer   0 
-   26  -617.873   166.831    142.86   0.0232625        0       0       34.218        0 |    -0.47686    -0.39151     0.78698 |        ArgonGas Transportation      Layer   0 
-   27  -617.945   166.766   142.981   0.0231792 8.33e-05   0.153      34.3709        0 |    -0.29431    -0.54624     0.78422 |        ArgonGas Transportation      Layer   0 
-   28  -617.936   166.599   143.204    0.023164 1.51e-05   0.298      34.6692 0.028898 |     0.40708    -0.32871     0.85219 |        ArgonGas Transportation      Layer   0 
-   29  -617.728   166.611   143.862   0.0223769 0.000787   0.761      35.4303        0 |    -0.27664     0.40025     0.87365 |        ArgonGas            msc      Layer   0 
-   30  -617.933   166.608   144.296   0.0217591 0.000618   0.544      35.9739  0.12145 |   -0.056085     0.91035    -0.41002 |        ArgonGas Transportation      Layer   0 
-   31  -618.212   166.614    144.13   0.0211988  0.00056    0.61      36.5836        0 |    -0.63093    -0.60081    -0.49087 |        ArgonGas            msc      Layer   0 
-   32   -618.14   166.213   143.814   0.0211126 8.62e-05   0.605      37.1885  0.31834 |     0.48527    -0.31836    -0.81435 |        ArgonGas            msc      Layer   0 
-   33  -618.046    166.19   143.675   0.0210126   0.0001   0.175      37.3637        0 |      0.3531    -0.17802    -0.91849 |        ArgonGas Transportation      Layer   0 
-   34  -617.839   166.205   143.158   0.0198406  0.00117   0.582      37.9455        0 |     0.41315     0.09585     -0.9056 |        ArgonGas            msc      Layer   0 
-   35  -617.772   166.211    142.61   0.0191735 0.000667   0.608      38.5539 0.098404 |    -0.23681    0.034487    -0.97094 |        ArgonGas            msc      Layer   0 
-   36  -617.763   165.984   142.192   0.0185834  0.00059   0.531      39.0849  0.17056 |     0.22974    -0.57126    -0.78796 |        ArgonGas            msc      Layer   0 
-   37  -617.394   166.019   141.924   0.0184548 0.000129   0.538      39.6233  0.21412 |     0.40481     0.69081    -0.59909 |        ArgonGas            msc      Layer   0 
-   38  -617.364   166.189   141.719   0.0163092  6.3e-05   0.272      39.8949  0.54168 |    -0.56729     0.24088     -0.7875 |        ArgonGas          eIoni      Layer   0 
-   39  -617.432   166.178   141.571   0.0141154 8.89e-05   0.171      40.0663  0.41889 |   -0.070761     -0.1027    -0.99219 |        ArgonGas          eIoni      Layer   0 
-   40  -617.319   165.958    141.17   0.0140254 8.99e-05   0.504      40.5701  0.24288 |   -0.050233     -0.3581    -0.93233 |        ArgonGas            msc      Layer   0 
-   41  -616.961   165.831   140.788   0.0126341  0.00139    0.59      41.1599  0.17722 |     0.93221     -0.3507   -0.089414 |        ArgonGas            msc      Layer   0 
-   42  -616.664   166.208    141.04   0.0120364 0.000598   0.653      41.8126  0.28868 |     -0.3777     0.79595     0.47308 |        ArgonGas            msc      Layer   0 
-   43  -616.585   166.116   141.196  0.00974519  0.00229   0.759      42.5715  0.65357 |      0.6814     0.40824     0.60748 |        ArgonGas            msc      Layer   0 
-   44  -616.932    166.79   141.292   0.0065765  0.00186   0.869      43.4409 0.075459 |     -0.6824      0.6211    -0.38543 |        ArgonGas          eIoni      Layer   0 
-   45  -617.139    166.73   141.184           0  0.00658    1.17      44.6152 0.045962 |      0.9648    -0.25993    0.039889 |        ArgonGas          eIoni      Layer   0 
-
-*********************************************************************************************************
-* G4Track Information:   Particle = e-,   Track ID = 182,   Parent ID = 10
-*********************************************************************************************************
-
-
-Step#    X (mm)    Y (mm)    Z (mm)    Ek (MeV) dE (MeV) Step(mm)    Track(mm) Safety(mm) |      Dir.x       Dir.y       Dir.z  |        Material       Process       NextVolu
-    0  -616.932    166.79   141.292  0.00130744        0       0            0      N/A |   -0.709453   -0.426892    0.560749 |        ArgonGas       initStep      Layer   0 (initial Volume)
-    1  -616.945   166.778   141.304           0  0.00131  0.0934     0.093392        0 |    -0.51738    -0.64644     0.56075 |        ArgonGas          eIoni      Layer   0 
+    9  -618.241   166.622   140.593   0.0250322   0.0011    1.04      32.0458        0 |    -0.13383    -0.79309     0.59422 |        ArgonGas            msc      Layer   0 
+   10  -617.997   166.371   140.894   0.0248882 0.000144   0.544      32.5894  0.23135 |     0.81112    -0.19246     0.55231 |        ArgonGas Transportation      Layer   0 
+   11  -617.832   166.803   141.227   0.0245382  0.00035   0.811         33.4        0 |    -0.44131     0.51865     0.73229 |        ArgonGas            msc      Layer   0 
+   12  -617.872   166.837   141.284   0.0245034 3.48e-05  0.0781      33.4781        0 |    -0.50944     0.27479     0.81545 |        ArgonGas Transportation      Layer   0 
+   13  -618.073   166.734   141.929   0.0242844 0.000219   0.788      34.2663        0 |     0.27222    -0.33155     0.90331 |        ArgonGas            msc      Layer   0 
+   14  -617.897   166.897   142.654   0.0235427 0.000742   0.929      35.1949  0.08068 |    -0.59198     0.65146    -0.47452 |        ArgonGas            msc      Layer   0 
+   15  -618.362   166.503   142.527   0.0217386   0.0018    0.82      36.0145        0 |     0.16839    -0.95952    -0.22578 |        ArgonGas            msc      Layer   0 
+   16  -618.009   166.328   142.421   0.0212525 0.000486   0.514      36.5281  0.19325 |     0.61306     0.59387    -0.52104 |        ArgonGas Transportation      Layer   0 
+   17  -618.009   166.328   142.421   0.0212525        0       0      36.5281        0 |     0.61306     0.59387    -0.52104 |        ArgonGas Transportation        Dch   0 
+   18  -618.009   166.328   142.421   0.0212525        0       0      36.5281        0 |     0.61306     0.59387    -0.52104 |        ArgonGas Transportation      Layer   0 
+   19  -617.989   166.688   142.036   0.0209271 0.000325   0.545      37.0726        0 |    -0.44527     0.37924    -0.81112 |        ArgonGas            msc      Layer   0 
+   20  -618.361    166.71   141.544   0.0201302 0.000797   0.585      37.6576  0.10166 |    -0.16284    -0.40455     -0.8999 |        ArgonGas            msc      Layer   0 
+   21  -618.401   166.505   141.047   0.0197772 0.000353   0.528      38.1857  0.24899 |     0.25349   -0.064654    -0.96517 |        ArgonGas            msc      Layer   0 
+   22  -618.516   166.588   140.572   0.0191855 0.000592   0.572      38.7581  0.29252 |    -0.12554     0.13351    -0.98306 |        ArgonGas            msc      Layer   0 
+   23  -618.406   166.462   140.064   0.0181771  0.00101   0.605       39.363  0.36754 |     0.11217    -0.20284    -0.97277 |        ArgonGas            msc      Layer   0 
+   24  -618.194   166.341   139.628   0.0164227  0.00045   0.502      39.8649  0.02563 |     0.52476   -0.077711     -0.8477 |        ArgonGas          eIoni      Layer   0 
+   25  -617.977   166.578   139.191   0.0161553 0.000267   0.598      40.4632  0.32815 |    -0.20172     0.96859    -0.14542 |        ArgonGas            msc      Layer   0 
+   26   -618.28   166.566   139.317   0.0157774 0.000378   0.593      41.0566 0.093659 |     0.73299     0.49692     0.46454 |        ArgonGas            msc      Layer   0 
+   27  -618.436   166.769   139.412   0.0148094 0.000968   0.549      41.6056  0.32409 |    -0.98819      0.1517    0.021458 |        ArgonGas            msc      Layer   0 
+   28   -618.52   166.555   139.344   0.0145005 0.000309   0.455      42.0608  0.38123 |      0.6521    -0.75811  -0.0057855 |        ArgonGas            msc      Layer   0 
+   29  -618.162   166.617   139.135   0.0137161 0.000784   0.514      42.5753  0.13687 |     0.36881     0.85068    -0.37459 |        ArgonGas            msc      Layer   0 
+   30  -618.299    166.65   138.919   0.0131071 0.000609   0.553      43.1287  0.12312 |     -0.5294    -0.58161    -0.61763 |        ArgonGas            msc      Layer   0 
+   31  -618.293   166.416   138.497   0.0112588  0.00185    0.58      43.7089  0.42421 |     0.57574    -0.45956    -0.67626 |        ArgonGas            msc      Layer   0 
+   32  -618.192   166.515   138.218   0.0110193  0.00024   0.546      44.2549  0.12575 |    -0.70342     0.47252    -0.53096 |        ArgonGas            msc      Layer   0 
+   33  -618.569   166.477   137.755   0.0100571 0.000962   0.594       44.849  0.07497 |    -0.20933      0.6471     -0.7331 |        ArgonGas            msc      Layer   0 
+   34   -618.62   166.526   137.704  0.00831601 7.35e-05  0.0933      44.9422  0.34332 |    -0.44103     0.78187    -0.44065 |        ArgonGas          eIoni      Layer   0 
+   35  -619.135   166.617   137.675  0.00708003  0.00124   0.536      45.4785 0.016419 |    -0.96005     -0.2734   -0.059632 |        ArgonGas            msc      Layer   0 
+   36  -619.181   166.366   137.656           0  0.00708    1.29      46.7665  0.31509 |     0.70245      -0.686     0.18963 |        ArgonGas          eIoni      Layer   0 
 
 *********************************************************************************************************
 * G4Track Information:   Particle = e-,   Track ID = 181,   Parent ID = 10
@@ -2648,8 +2766,8 @@ Step#    X (mm)    Y (mm)    Z (mm)    Ek (MeV) dE (MeV) Step(mm)    Track(mm) S
 
 
 Step#    X (mm)    Y (mm)    Z (mm)    Ek (MeV) dE (MeV) Step(mm)    Track(mm) Safety(mm) |      Dir.x       Dir.y       Dir.z  |        Material       Process       NextVolu
-    0  -617.432   166.178   141.571  0.00210493        0       0            0      N/A |   -0.890909   -0.442122    0.103969 |        ArgonGas       initStep      Layer   0 (initial Volume)
-    1  -617.464   166.149   141.576           0   0.0021   0.185     0.184559        0 |    -0.51729    -0.84947     0.10397 |        ArgonGas          eIoni      Layer   0 
+    0   -618.62   166.526   137.704  0.00166753        0       0            0      N/A |   -0.529313   -0.620211   -0.578935 |        ArgonGas       initStep      Layer   0 (initial Volume)
+    1  -618.631   166.504   137.686           0  0.00167   0.131      0.13144        0 |    -0.20852    -0.78826    -0.57894 |        ArgonGas          eIoni      Layer   0 
 
 *********************************************************************************************************
 * G4Track Information:   Particle = e-,   Track ID = 180,   Parent ID = 10
@@ -2657,8 +2775,8 @@ Step#    X (mm)    Y (mm)    Z (mm)    Ek (MeV) dE (MeV) Step(mm)    Track(mm) S
 
 
 Step#    X (mm)    Y (mm)    Z (mm)    Ek (MeV) dE (MeV) Step(mm)    Track(mm) Safety(mm) |      Dir.x       Dir.y       Dir.z  |        Material       Process       NextVolu
-    0  -617.364   166.189   141.719  0.00208263        0       0            0      N/A |    0.213111    0.967618    0.135273 |        ArgonGas       initStep      Layer   0 (initial Volume)
-    1  -617.367   166.231   141.725           0  0.00208   0.182     0.181658        0 |    -0.33055     0.93405     0.13527 |        ArgonGas          eIoni      Layer   0 
+    0  -618.194   166.341   139.628   0.0013044        0       0            0      N/A |    0.634303    0.702389     0.32297 |        ArgonGas       initStep      Layer   0 (initial Volume)
+    1  -618.183   166.358   139.635           0   0.0013  0.0931     0.093091        0 |     0.35208     0.87848     0.32297 |        ArgonGas          eIoni      Layer   0 
 
 *********************************************************************************************************
 * G4Track Information:   Particle = e-,   Track ID = 179,   Parent ID = 10
@@ -2752,7 +2870,7 @@ Step#    X (mm)    Y (mm)    Z (mm)    Ek (MeV) dE (MeV) Step(mm)    Track(mm) S
  Run terminated.
 Run Summary
   Number of events processed : 1
-  User=0.000000s Real=0.007177s Sys=0.000000s
+  User=0.000000s Real=0.006617s Sys=0.000000s
 /tracking/verbose 0
 /run/beamOn 10
 
@@ -2775,40 +2893,17 @@ Index : 1     used in the geometry : Yes
 ==================================================================
 
 ### Run 1 starts.
- Difference in Exit Normal = 0.00431982 vgNorm = (-0.0116387, 0.999932, 0) g4Norm = (-0.0159582,0.999873,0) ( = (-0.0159582, 0.999873, 0) )   -- diff 3vec = (0.00431941, 5.9607e-05, 0)
- Difference in Exit Normal = 1.73202 vgNorm = (-0.579307, 0.81511, 1.06078e-16) g4Norm = (-0.41631,-0.909223,-1.5873e-16) ( = (-0.41631, -0.909223, -1.5873e-16) )   -- diff 3vec = (-0.162996, 1.72433, 2.64808e-16)
- Difference in Exit Normal = 1.99988 vgNorm = (-0.173603, 0.984816, 1.39024e-16) g4Norm = (0.195097,-0.980784,-1.37746e-16) ( = (0.195097, -0.980784, -1.37746e-16) )   -- diff 3vec = (-0.3687, 1.9656, 2.7677e-16)
- Difference in Exit Normal = 0.00605131 vgNorm = (0.967442, -0.253094, 0) g4Norm = (0.968955,-0.247235,0) ( = (0.968955, -0.247235, 0) )   -- diff 3vec = (-0.00151383, -0.0058589, 0)
- Difference in Exit Normal = 1.99728 vgNorm = (0.9397, -0.342, -1.41546e-16) g4Norm = (-0.970224,0.242211,0) ( = (-0.970224, 0.242211, 0) )   -- diff 3vec = (1.90992, -0.584211, -1.41546e-16)
- Difference in Exit Normal = 0.0029441 vgNorm = (0.985916, 0.167239, 0) g4Norm = (0.98542,0.170141,0) ( = (0.98542, 0.170141, 0) )   -- diff 3vec = (0.000496641, -0.00290191, 0)
- Difference in Exit Normal = 1.99182 vgNorm = (1, 1.22465e-16, 0) g4Norm = (-0.98368,-0.179925,0) ( = (-0.98368, -0.179925, 0) )   -- diff 3vec = (1.98368, 0.179925, 0)
- Difference in Exit Normal = 1.96962 vgNorm = (0.9397, 0.342, 0) g4Norm = (-1,-1.22465e-16,0) ( = (-1, -1.22465e-16, 0) )   -- diff 3vec = (1.9397, 0.342, 0)
- Difference in Exit Normal = 0.00610687 vgNorm = (0.951106, 0.308865, 0) g4Norm = (0.949202,0.314668,0) ( = (0.949202, 0.314668, 0) )   -- diff 3vec = (0.00190393, -0.00580249, 0)
- Difference in Exit Normal = 1.99986 vgNorm = (0.9397, 0.342, 1.41546e-16) g4Norm = (-0.947551,-0.319603,0) ( = (-0.947551, -0.319603, 0) )   -- diff 3vec = (1.88725, 0.661603, 1.41546e-16)
- Difference in Exit Normal = 1.99951 vgNorm = (-0.173603, 0.984816, 1.39024e-16) g4Norm = (0.130042,-0.991509,0) ( = (0.130042, -0.991509, 0) )   -- diff 3vec = (-0.303644, 1.97632, 1.39024e-16)
- Difference in Exit Normal = 2 vgNorm = (-0.132292, 0.991211, 0) g4Norm = (0.128699,-0.991684,0) ( = (0.128699, -0.991684, 0) )   -- diff 3vec = (-0.260991, 1.98289, 0)
- Difference in Exit Normal = 0.00306755 vgNorm = (-0.459721, -0.888064, 0) g4Norm = (-0.456994,-0.88947,0) ( = (-0.456994, -0.88947, 0) )   -- diff 3vec = (-0.00272634, 0.00140604, 0)
- Difference in Exit Normal = 2 vgNorm = (-0.446783, -0.894642, 0) g4Norm = (0.448394,0.893836,0) ( = (0.448394, 0.893836, 0) )   -- diff 3vec = (-0.895178, -1.78848, 0)
- Difference in Exit Normal = 0.00151522 vgNorm = (-0.65145, -0.758692, 0) g4Norm = (-0.650299,-0.759678,0) ( = (-0.650299, -0.759678, 0) )   -- diff 3vec = (-0.00115033, 0.000986216, 0)
- Difference in Exit Normal = 1.96962 vgNorm = (-0.76602, -0.642817, 0) g4Norm = (0.500011,0.866019,0) ( = (0.500011, 0.866019, 0) )   -- diff 3vec = (-1.26603, -1.50884, 0)
- Difference in Exit Normal = 1.99037 vgNorm = (1, 1.22465e-16, 0) g4Norm = (-0.980784,-0.195097,0) ( = (-0.980784, -0.195097, 0) )   -- diff 3vec = (1.98078, 0.195097, 0)
- Difference in Exit Normal = 2 vgNorm = (0.990782, 0.135464, 0) g4Norm = (-0.991271,-0.131841,0) ( = (-0.991271, -0.131841, 0) )   -- diff 3vec = (1.98205, 0.267305, 0)
- Difference in Exit Normal = 0.00605024 vgNorm = (-0.999181, 0.040459, 0) g4Norm = (-0.999408,0.034413,0) ( = (-0.999408, 0.034413, 0) )   -- diff 3vec = (0.000226497, 0.00604599, 0)
- Difference in Exit Normal = 1.99978 vgNorm = (-1, 0, -0) g4Norm = (0.999553,-0.029907,0) ( = (0.999553, -0.029907, 0) )   -- diff 3vec = (-1.99955, 0.029907, -0)
- Difference in Exit Normal = 1.9892 vgNorm = (0.831465, -0.555577, 0) g4Norm = (-0.928249,0.371959,0) ( = (-0.928249, 0.371959, 0) )   -- diff 3vec = (1.75971, -0.927535, 0)
- Difference in Exit Normal = 1.99148 vgNorm = (0.980784, -0.195097, 0) g4Norm = (-0.928286,0.371866,0) ( = (-0.928286, 0.371866, 0) )   -- diff 3vec = (1.90907, -0.566963, 0)
- Difference in Exit Normal = 1.99974 vgNorm = (0.9397, -0.342, 0) g4Norm = (-0.928244,0.371972,0) ( = (-0.928244, 0.371972, 0) )   -- diff 3vec = (1.86794, -0.713972, 0)
- Difference in Exit Normal = 2 vgNorm = (0.92922, -0.369526, 0) g4Norm = (-0.927757,0.373186,0) ( = (-0.927757, 0.373186, 0) )   -- diff 3vec = (1.85698, -0.742711, 0)
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.040000s Real=0.037946s Sys=0.000000s
+  User=0.030000s Real=0.030118s Sys=0.000000s
 
  ================================================================= 
- Final random number = 0.56769521327478
+ Final random number = 0.57372193289898
  ================================================================= 
 
+TG4VECGEOMNAV_COUNTERS thread=-2 zero_steps=8 stuck_pushes=0 abandoned=0 negative_safeties=65 outside_computestep=0 outside_locate=39 null_g4_volumes=0 unmappable_histories=0 no_exit_normal=0 loop_reports=0
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 9 of which, static: 0
-Dynamic pools deleted: 9 / Total memory freed: 0.33 MB
+Dynamic pools deleted: 9 / Total memory freed: 0.21 MB
 ============================================================

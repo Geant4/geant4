@@ -38,6 +38,13 @@
 
 G4ThreadLocal G4ITReactionSet* G4ITReactionSet::fpInstance(nullptr);
 
+G4ITReactionSet* G4ITReactionSet::Instance()
+{
+  if (fpInstance == nullptr) new G4ITReactionSet();
+
+  return fpInstance;
+}
+
 G4bool compReactionPerTime::operator()(G4ITReactionPtr rhs, G4ITReactionPtr lhs) const
 {
   G4double time1 = rhs->GetTime();

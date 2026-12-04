@@ -33,7 +33,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2023-10-09 Vladimir Grichine (phys-ctor-glnuclear-V11-01-01)
 - G4EmExtraPhysics, G4EmMessenger - activation of neutrino oscillation
-               and oscillation distance biasing 
+               and oscillation distance biasing
 
 ## 2023-02-12 Vladimir Grichine (phys-ctor-glnuclear-V11-01-00)
 - G4EmExtraPhysics - biasing is activated in processes, not XS
@@ -58,7 +58,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - GNUmakefile, source.cmake - updated list of sub-libraries and includes
 
 ## 2022-03-28 Vladimir Ivanchenko (phys-ctor-glnuclear-V11-00-01)
-- G4EmExtraPhysics, G4EmMessenger - use C++11 keywords, suppressed 
+- G4EmExtraPhysics, G4EmMessenger - use C++11 keywords, suppressed
     broadcasting UI commands
 
 ## 2021-12-10 Ben Morgan (phys-ctor-glnuclear-V11-00-00)
@@ -69,10 +69,10 @@ It must **not** be used as a substitute for writing good git commit messages!
 # History entries prior to 11.0
 
 10 November 2021  Vladimir Ivanchenko (phys-ctor-glnuclear-V10-07-06)
-- G4EmExtraPhysics - added an option for positron annihilation to tau pair 
+- G4EmExtraPhysics - added an option for positron annihilation to tau pair
 
 20 August 2021  Vladimir Ivanchenko (phys-ctor-glnuclear-V10-07-05)
-- G4EmExtraPhysics - enable synkrotron radiation only for really stable 
+- G4EmExtraPhysics - enable synkrotron radiation only for really stable
     particles
 
 16 August 2021  Jonas Hahnfeld (phys-ctor-glnuclear-V10-07-04)
@@ -81,7 +81,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   avoid registering synchroton radiation twice for e-/e+
 
 13 August 2021  Vladimir Ivanchenko (phys-ctor-glnuclear-V10-07-03)
-- G4EmExtraPhysics - enable updated G4GammaNuclearXS by default 
+- G4EmExtraPhysics - enable updated G4GammaNuclearXS by default
     for more detailed tests
 
 16 April 2021 Ben Morgan (phys-ctor-glnuclear-V10-07-02)

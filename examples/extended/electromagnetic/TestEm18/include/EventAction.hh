@@ -26,8 +26,8 @@
 /// \file EventAction.hh
 /// \brief Definition of the EventAction class
 
-#ifndef EventAction_h
-#define EventAction_h 1
+#ifndef EVENTACTION_H
+#define EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
@@ -51,11 +51,13 @@ class EventAction : public G4UserEventAction
 
     void SumEnergyDeposited(G4int trackID, G4double edep);
     void SumEnergyTransfered(const G4VProcess*, G4double);
+    void SumRestEnergyReleased(G4double energy) { fRestEnergyReleased += energy; }
 
   private:
     RunAction* fRunAction = nullptr;
 
     G4double fEdepPrimary = 0., fEdepSecondary = 0.;
+    G4double fRestEnergyReleased = 0.;
     std::map<G4String, G4double> fEnergyTransfered;
     std::map<G4String, G4int> fProcessSubType;
 };

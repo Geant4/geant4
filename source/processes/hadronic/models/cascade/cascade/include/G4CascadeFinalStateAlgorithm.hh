@@ -109,7 +109,16 @@ class G4CascadeFinalStateAlgorithm : public G4VHadDecayAlgorithm
     std::vector<G4double> modules;  // Buffers for generating momenta
     G4ThreeVector mom;
 
+    // JVY Oct 2026: the maxCosTheta is sometimes used to cut on cos(theta),
+    //               and sometimes on sin(theta) e.g., when generating the polar angle
+    //               for the 4-or-more body final states using the As11_2 revision
     static const G4double maxCosTheta;  // Cut for valid polar angle generation
+    //
+    // JVY Oct 2026: we introduce additional variable to cut on sin(theta)
+    //               when generating polar angle for 4-or-more body final state
+    //               using the updated algorithm (uniform cos(theta) from (-1,1)
+    //               see the .cc for additional comments
+    static const G4double maxSinTheta;
     static const G4double oneOverE;  // Numeric value of 1/e for calculations
     static const G4double small;  // Cut for momentum/kinematics
     static const G4int itry_max;  // Maximum number of generation attempts

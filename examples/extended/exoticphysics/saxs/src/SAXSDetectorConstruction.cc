@@ -191,9 +191,11 @@ void SAXSDetectorConstruction::DefineMaterials()
   G4double d_MedMat =
     1 / (comp[0] / d_Fat + comp[1] / d_Water + comp[2] / d_BoneMatrix + comp[3] / d_Mineral);
   G4int n_MedMat = 0;
-  for (size_t i = 0; i < 4; i++) {
+  for (size_t i = 0; i < 4; i++)
+  {
     if (comp[i] > 0) n_MedMat++;
-    if (comp[i] < 0 || comp[i] > 1) {
+    if (comp[i] < 0 || comp[i] > 1)
+    {
       G4String excep = "Error in Medical Material composition: comp[i]<0 or comp[i]>1";
       G4Exception("DetectorConstuction::DefineMaterials()", "dc0001", FatalException, excep);
       return;
@@ -225,7 +227,8 @@ void SAXSDetectorConstruction::DefineMaterials()
   if (comp[1]) fMedMat->AddMaterial(fWater, comp[1]);
   if (comp[2]) fMedMat->AddMaterial(fBoneMatrix, comp[2]);
   if (comp[3]) fMedMat->AddMaterial(fMineral, comp[3]);
-  if (comp[0] + comp[1] + comp[2] + comp[3] != 1) {
+  if (comp[0] + comp[1] + comp[2] + comp[3] != 1)
+  {
     G4String excep = "Error in Medical Material composition: sum(comp) != 1";
     G4Exception("DetectorConstuction::DefineMaterials()", "dc0003", FatalException, excep);
     return;
@@ -512,57 +515,68 @@ void SAXSDetectorConstruction::DefineMaterials()
   nel = 0;
   G4double sumMF = 0.;
   G4cout << "CustomMat composition: " << G4endl;
-  if (fCustomMatHmassfract) {
+  if (fCustomMatHmassfract)
+  {
     G4cout << "CustomMatHmassfract: " << fCustomMatHmassfract << G4endl;
     nel++;
     sumMF += fCustomMatHmassfract;
   }
-  if (fCustomMatCmassfract) {
+  if (fCustomMatCmassfract)
+  {
     G4cout << "CustomMatCmassfract: " << fCustomMatCmassfract << G4endl;
     nel++;
     sumMF += fCustomMatCmassfract;
   }
-  if (fCustomMatNmassfract) {
+  if (fCustomMatNmassfract)
+  {
     G4cout << "CustomMatNmassfract: " << fCustomMatNmassfract << G4endl;
     nel++;
     sumMF += fCustomMatNmassfract;
   }
-  if (fCustomMatOmassfract) {
+  if (fCustomMatOmassfract)
+  {
     G4cout << "CustomMatOmassfract: " << fCustomMatOmassfract << G4endl;
     nel++;
     sumMF += fCustomMatOmassfract;
   }
-  if (fCustomMatNamassfract) {
+  if (fCustomMatNamassfract)
+  {
     G4cout << "CustomMatNamassfract: " << fCustomMatNamassfract << G4endl;
     nel++;
     sumMF += fCustomMatNamassfract;
   }
-  if (fCustomMatPmassfract) {
+  if (fCustomMatPmassfract)
+  {
     G4cout << "CustomMatPmassfract: " << fCustomMatPmassfract << G4endl;
     nel++;
     sumMF += fCustomMatPmassfract;
   }
-  if (fCustomMatSmassfract) {
+  if (fCustomMatSmassfract)
+  {
     G4cout << "CustomMatSmassfract: " << fCustomMatSmassfract << G4endl;
     nel++;
     sumMF += fCustomMatSmassfract;
   }
-  if (fCustomMatClmassfract) {
+  if (fCustomMatClmassfract)
+  {
     G4cout << "CustomMatClmassfract: " << fCustomMatClmassfract << G4endl;
     nel++;
     sumMF += fCustomMatClmassfract;
   }
-  if (fCustomMatKmassfract) {
+  if (fCustomMatKmassfract)
+  {
     G4cout << "CustomMatKmassfract: " << fCustomMatKmassfract << G4endl;
     nel++;
     sumMF += fCustomMatKmassfract;
   }
-  if (fCustomMatCamassfract) {
+  if (fCustomMatCamassfract)
+  {
     G4cout << "CustomMatCamassfract: " << fCustomMatCamassfract << G4endl;
     nel++;
     sumMF += fCustomMatCamassfract;
   }
-  if (sumMF == 0.) {
+  if (sumMF == 0.)
+  {
     // set a default material (water),
     // otherwiswe an error appears in the interactive mode
     fCustomMatDensity = 1.00;  // g/cm3
@@ -574,7 +588,8 @@ void SAXSDetectorConstruction::DefineMaterials()
     nel = 2;
     sumMF = 1;
   }
-  if (sumMF != 1.) {
+  if (sumMF != 1.)
+  {
     G4String excep = "Error in Custom Material composition: check elemental mass fractions";
     G4Exception("DetectorConstuction::DefineMaterials()", "dc0004", FatalException, excep);
     return;
@@ -666,7 +681,8 @@ G4VPhysicalVolume* SAXSDetectorConstruction::Construct()
     new G4PVPlacement(0, G4ThreeVector(0., 0., 0.), fWorldLogic, "WorldPhysical", 0, false, 0);
 
   // choose the phantom material
-  switch (fPhantomMaterialIndex) {
+  switch (fPhantomMaterialIndex)
+  {
     case (1):
       fPhantomMaterial = fWater;
       break;
@@ -822,7 +838,8 @@ G4VPhysicalVolume* SAXSDetectorConstruction::Construct()
   fSlit3Logic = new G4LogicalVolume(Slit3Solid, fTungsten, "Slit3Logic");
   fSlit4Logic = new G4LogicalVolume(Slit4Solid, fTungsten, "Slit4Logic");
 
-  if (fIWantSlits) {
+  if (fIWantSlits)
+  {
     G4cout << "Slit material: Tungsten" << G4endl;
     G4cout << "Slit1 thickness: " << fSlit1Thickness / mm << " mm" << G4endl;
     G4cout << "Slit2 thickness: " << fSlit2Thickness / mm << " mm" << G4endl;
@@ -859,7 +876,8 @@ G4VPhysicalVolume* SAXSDetectorConstruction::Construct()
   G4double Slit4z = fPhantomZ + fSlit4SampleDistance * std::cos(fthetaSetup);
   G4ThreeVector Slit4PositionVector = G4ThreeVector(Slit4x, 0., Slit4z);
 
-  if (fIWantSlits) {
+  if (fIWantSlits)
+  {
     fSlit1Physical = new G4PVPlacement(0, Slit1PositionVector, fSlit1Logic, "Slit1Physical",
                                        fWorldLogic, false, 0);
 

@@ -26,8 +26,8 @@
 /// \file F04DetectorMessenger.hh
 /// \brief Definition of the F04DetectorMessenger class
 
-#ifndef F04DetectorMessenger_h
-#define F04DetectorMessenger_h 1
+#ifndef F04DETECTORMESSENGER_H
+#define F04DETECTORMESSENGER_H
 
 #include "F04DetectorConstruction.hh"
 

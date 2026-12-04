@@ -41,24 +41,24 @@
 /vis/modeling/trajectories/drawByParticleID-0/default/setStepPtsColour red
 #/vis/viewer/set/globalLineWidthScale 2
 #/vis/viewer/rebuild
-  
+
 ### Acceptable colours (black blue cyan gray green brown magenta red white yellow)
 /vis/modeling/trajectories/drawByParticleID-0/set e- red
 /vis/modeling/trajectories/drawByParticleID-0/set proton black
-/vis/modeling/trajectories/drawByParticleID-0/set alpha black 
-/vis/modeling/trajectories/drawByParticleID-0/set helium black 
-/vis/modeling/trajectories/drawByParticleID-0/set Fe56 black	
+/vis/modeling/trajectories/drawByParticleID-0/set alpha black
+/vis/modeling/trajectories/drawByParticleID-0/set helium black
+/vis/modeling/trajectories/drawByParticleID-0/set Fe56 black
 /vis/modeling/trajectories/drawByParticleID-0/set C12 black
-/vis/modeling/trajectories/drawByParticleID-0/set gamma yellow  
-/vis/modeling/trajectories/drawByParticleID-0/set e+ red 
+/vis/modeling/trajectories/drawByParticleID-0/set gamma yellow
+/vis/modeling/trajectories/drawByParticleID-0/set e+ red
 #### molecular species in water radiolysis
-/vis/modeling/trajectories/drawByParticleID-0/set e_aq blue	
-/vis/modeling/trajectories/drawByParticleID-0/set OH  magenta  	
-/vis/modeling/trajectories/drawByParticleID-0/set H3O green 	
-/vis/modeling/trajectories/drawByParticleID-0/set H gray	
-/vis/modeling/trajectories/drawByParticleID-0/set OH- cyan	
-/vis/modeling/trajectories/drawByParticleID-0/set H_2 black	
-/vis/modeling/trajectories/drawByParticleID-0/set H2O2 brown	
+/vis/modeling/trajectories/drawByParticleID-0/set e_aq blue
+/vis/modeling/trajectories/drawByParticleID-0/set OH  magenta
+/vis/modeling/trajectories/drawByParticleID-0/set H3O green
+/vis/modeling/trajectories/drawByParticleID-0/set H gray
+/vis/modeling/trajectories/drawByParticleID-0/set OH- cyan
+/vis/modeling/trajectories/drawByParticleID-0/set H_2 black
+/vis/modeling/trajectories/drawByParticleID-0/set H2O2 brown
 #
 # Draw hits at end of event:
 #/vis/scene/add/hits
@@ -129,7 +129,7 @@
 #/vis/scene/add/text -38 -125 -0.45 um 25 4 4 Soma
 # Attach text to one corner of Shape2, with a small, fixed offset
 #/vis/set/textColour blue
-#/vis/scene/add/text -5 110 0 um 20 4 4 Dendrites 
+#/vis/scene/add/text -5 110 0 um 20 4 4 Dendrites
 #/vis/set/textColour black
 #/vis/scene/add/text -40 -140 0 um 15 4 4 Axons
 #/vis/set/textColour red

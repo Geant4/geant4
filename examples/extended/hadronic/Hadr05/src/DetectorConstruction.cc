@@ -51,7 +51,8 @@
 
 DetectorConstruction::DetectorConstruction()
 {
-  for (G4int i = 0; i < kMaxAbsor; ++i) {
+  for (G4int i = 0; i < kMaxAbsor; ++i)
+  {
     fAbsorMaterial[i] = nullptr;
     fAbsorThickness[i] = 0.0;
     fSolidAbsor[i] = nullptr;
@@ -203,7 +204,8 @@ void DetectorConstruction::ComputeCalorParameters()
 {
   // Compute derived parameters of the calorimeter
   fLayerThickness = 0.;
-  for (G4int iAbs = 1; iAbs <= fNbOfAbsor; iAbs++) {
+  for (G4int iAbs = 1; iAbs <= fNbOfAbsor; iAbs++)
+  {
     fLayerThickness += fAbsorThickness[iAbs];
   }
   fCalorThickness = fNbOfLayers * fLayerThickness;
@@ -215,7 +217,8 @@ void DetectorConstruction::ComputeCalorParameters()
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
-  if (fPhysiWorld) {
+  if (fPhysiWorld)
+  {
     return fPhysiWorld;
   }
   // complete the Calor parameters definition
@@ -261,11 +264,13 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   fSolidLayer = new G4Box("Layer", fLayerThickness / 2, fCalorSizeYZ / 2, fCalorSizeYZ / 2);
 
   fLogicLayer = new G4LogicalVolume(fSolidLayer, fWorldMaterial, "Layer");
-  if (fNbOfLayers > 1) {
+  if (fNbOfLayers > 1)
+  {
     fPhysiLayer =
       new G4PVReplica("Layer", fLogicLayer, fLogicCalor, kXAxis, fNbOfLayers, fLayerThickness);
   }
-  else {
+  else
+  {
     fPhysiLayer =
       new G4PVPlacement(0, G4ThreeVector(), fLogicLayer, "Layer", fLogicCalor, false, 0);
   }
@@ -274,7 +279,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   //
 
   G4double xfront = -0.5 * fLayerThickness;
-  for (G4int k = 1; k <= fNbOfAbsor; ++k) {
+  for (G4int k = 1; k <= fNbOfAbsor; ++k)
+  {
     fSolidAbsor[k] = new G4Box("Absorber",  // its name
                                fAbsorThickness[k] / 2, fCalorSizeYZ / 2, fCalorSizeYZ / 2);
 
@@ -307,7 +313,8 @@ void DetectorConstruction::PrintCalorParameters()
 
   G4cout << "\n-------------------------------------------------------------"
          << "\n ---> The calorimeter is " << fNbOfLayers << " layers of:";
-  for (G4int i = 1; i <= fNbOfAbsor; ++i) {
+  for (G4int i = 1; i <= fNbOfAbsor; ++i)
+  {
     G4Material* material = fAbsorMaterial[i];
     G4double radl = material->GetRadlen();
     G4double nuclearl = material->GetNuclearInterLength();
@@ -331,7 +338,8 @@ void DetectorConstruction::PrintCalorParameters()
   G4cout << "-------------------------------------------------------------\n";
 
   G4cout << "\n" << fWorldMaterial << G4endl;
-  for (G4int j = 1; j <= fNbOfAbsor; ++j) {
+  for (G4int j = 1; j <= fNbOfAbsor; ++j)
+  {
     G4cout << "\n" << fAbsorMaterial[j] << G4endl;
   }
   G4cout << "\n-------------------------------------------------------------\n";
@@ -346,9 +354,11 @@ void DetectorConstruction::SetWorldMaterial(const G4String& material)
 {
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(material);
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fWorldMaterial = pttoMaterial;
-    if (fLogicWorld) {
+    if (fLogicWorld)
+    {
       fLogicWorld->SetMaterial(fWorldMaterial);
       fLogicLayer->SetMaterial(fWorldMaterial);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -362,7 +372,8 @@ void DetectorConstruction::SetNbOfLayers(G4int ival)
 {
   // set the number of Layers
   //
-  if (ival < 1) {
+  if (ival < 1)
+  {
     G4cout << "\n --->warning from SetfNbOfLayers: " << ival
            << " must be at least 1. Command refused" << G4endl;
     return;
@@ -376,7 +387,8 @@ void DetectorConstruction::SetNbOfAbsor(G4int ival)
 {
   // set the number of Absorbers
   //
-  if (ival < 1 || ival > (kMaxAbsor - 1)) {
+  if (ival < 1 || ival > (kMaxAbsor - 1))
+  {
     G4cout << "\n ---> warning from SetfNbOfAbsor: " << ival << " must be at least 1 and and most "
            << kMaxAbsor - 1 << ". Command refused" << G4endl;
     return;
@@ -390,16 +402,19 @@ void DetectorConstruction::SetAbsorMaterial(G4int ival, const G4String& material
 {
   // search the material by its name
   //
-  if (ival > fNbOfAbsor || ival <= 0) {
+  if (ival > fNbOfAbsor || ival <= 0)
+  {
     G4cout << "\n --->warning from SetAbsorMaterial: absor number " << ival
            << " out of range. Command refused" << G4endl;
     return;
   }
 
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(material);
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fAbsorMaterial[ival] = pttoMaterial;
-    if (fLogicAbsor[ival]) {
+    if (fLogicAbsor[ival])
+    {
       fLogicAbsor[ival]->SetMaterial(pttoMaterial);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
@@ -412,12 +427,14 @@ void DetectorConstruction::SetAbsorThickness(G4int ival, G4double val)
 {
   // change Absorber thickness
   //
-  if (ival > fNbOfAbsor || ival <= 0) {
+  if (ival > fNbOfAbsor || ival <= 0)
+  {
     G4cout << "\n --->warning from SetAbsorThickness: absor number " << ival
            << " out of range. Command refused" << G4endl;
     return;
   }
-  if (val <= DBL_MIN) {
+  if (val <= DBL_MIN)
+  {
     G4cout << "\n --->warning from SetAbsorThickness: thickness " << val
            << " out of range. Command refused" << G4endl;
     return;
@@ -431,7 +448,8 @@ void DetectorConstruction::SetCalorSizeYZ(G4double val)
 {
   // change the transverse size
   //
-  if (val <= DBL_MIN) {
+  if (val <= DBL_MIN)
+  {
     G4cout << "\n --->warning from SetfCalorSizeYZ: thickness " << val
            << " out of range. Command refused" << G4endl;
     return;
@@ -446,7 +464,8 @@ void DetectorConstruction::SetCalorSizeYZ(G4double val)
 
 void DetectorConstruction::ConstructSDandField()
 {
-  if (fFieldMessenger.Get() == nullptr) {
+  if (fFieldMessenger.Get() == nullptr)
+  {
     // Create global magnetic field messenger.
     // Uniform magnetic field is then created automatically if
     // the field value is not zero.

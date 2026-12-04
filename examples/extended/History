@@ -6,9 +6,33 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-17 I. Hrivnacova (exextended-V11-04-03)
+- Correct documentation links, page references and bibliography anchors.
+- Fix Markdown fences, list indentation and invalid Doxygen commands.
+- Correct linked headings in biasing, MPI and gflash documentation.
+- Add volumeTreeVisitors documentation and register it in the geometry
+  category README.
+- Register molcounters/mesoscopic and remove obsolete phonon entries.
+- Developed with assistance from OpenAI Codex (GPT 6.1 Sol).
+
+## 2026-10-03 Ben Morgan (exextended-V11-04-02)
+- Apply clang-format to all examples code.
+
+## 2026-09-28 Ivana Hrivnacova (exextended-V11-04-01)
+- Fix extended examples coding-guidelines violations
+  - Document missing macros in example READMEs and correct macro filename
+    typos. Clarify that DICOM1 .g4 files are binary data, not command macros.
+  - Replace tabs, wrap long source lines and add the agreed separators.
+  - Update affected example History files with incremented tags.
+  Prepared with assistance from OpenAI Codex.
+
+## 2026-07-14 Ben Morgan (exextended-V11-04-00)
+- Update header guards to all upper case without a value for the `#define`.
+  - Follows rest of toolkit, and prevents issues with applying clang-format.
+
 ## 2025-11-06 Ivana Hrivnacova (exextended-V11-03-01)
-- Updated examples macros and READMEs for removal of HepRep[File] 
-  vis drivers (thanks to John Allison) 
+- Updated examples macros and READMEs for removal of HepRep[File]
+  vis drivers (thanks to John Allison)
 
 ## 2025-05-16 Ben Morgan (exextended-V11-03-00)
 - Replace the URL root.cern.ch with canonical root.cern
@@ -22,4 +46,3 @@ It must **not** be used as a substitute for writing good git commit messages!
   Used for global changes affecting all examples under here.
 - Apply clang-format to all extended examples.
 - Address coding style warnings.
-

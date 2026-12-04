@@ -50,7 +50,8 @@ G4VMPIsession::~G4VMPIsession() {}
 G4bool G4VMPIsession::GetHelpChoice(G4int& aval)
 {
   G4cin >> aval;
-  if (!G4cin.good()) {
+  if (!G4cin.good())
+  {
     G4cin.clear();
     G4cin.ignore(30, '\n');
     return false;
@@ -79,23 +80,29 @@ G4int G4VMPIsession::ExecCommand(const G4String& acommand)
   G4String command = BypassCommand(acommand);
 
   // "/mpi/beamOn is threaded out.
-  if (command.substr(0, 11) == "/mpi/beamOn") {
+  if (command.substr(0, 11) == "/mpi/beamOn")
+  {
     g4mpi_->ExecuteBeamOnThread(command);
     returnVal = fCommandSucceeded;
   }
-  else if (command.substr(0, 12) == "/mpi/.beamOn") {  // care for beamOn
+  else if (command.substr(0, 12) == "/mpi/.beamOn")
+  {  // care for beamOn
     G4bool threadStatus = g4mpi_->CheckThreadStatus();
-    if (threadStatus) {  // still /run/beamOn is active
-      if (is_master_) {
+    if (threadStatus)
+    {  // still /run/beamOn is active
+      if (is_master_)
+      {
         G4cout << "G4MPIsession:: beamOn is still running." << G4endl;
       }
       returnVal = fCommandSucceeded;
     }
-    else {
+    else
+    {
       returnVal = UI->ApplyCommand(command);
     }
   }
-  else {  // normal command
+  else
+  {  // normal command
     returnVal = UI->ApplyCommand(command);
   }
 
@@ -105,11 +112,13 @@ G4int G4VMPIsession::ExecCommand(const G4String& acommand)
   G4int commandStatus = returnVal - paramIndex;
 
   G4UIcommand* cmd = 0;
-  if (commandStatus != fCommandSucceeded) {
+  if (commandStatus != fCommandSucceeded)
+  {
     cmd = FindCommand(command);
   }
 
-  switch (commandStatus) {
+  switch (commandStatus)
+  {
     case fCommandSucceeded:
       break;
     case fCommandNotFound:
@@ -148,13 +157,15 @@ G4String G4VMPIsession::TruncateCommand(const G4String& command) const
   G4String strarg;
 
   G4String::size_type iarg = acommand.find(' ');
-  if (iarg != G4String::npos) {
+  if (iarg != G4String::npos)
+  {
     strarg = acommand.substr(iarg, acommand.size() - iarg);
     acommand = acommand.substr(0, iarg);
   }
 
   G4String::size_type idx;
-  while ((idx = acommand.find("//")) != G4String::npos) {
+  while ((idx = acommand.find("//")) != G4String::npos)
+  {
     G4String command1 = acommand.substr(0, idx + 1);
     G4String command2 = acommand.substr(idx + 2, acommand.size() - idx - 2);
     acommand = command1 + command2;
@@ -183,16 +194,20 @@ G4String G4VMPIsession::BypassCommand(const G4String& command) const
   G4String acommand = command;
 
   // /mpi/beamOn
-  if (acommand.substr(0, 11) == "/mpi/beamOn") {
+  if (acommand.substr(0, 11) == "/mpi/beamOn")
+  {
 #ifdef G4MULTITHREADED
     acommand = "/mpi/.beamOn";
-    if (command.length() > 11) {
+    if (command.length() > 11)
+    {
       acommand += command.substr(11);
     }
 #else
-    if (g4mpi_->IsBatchMode()) {
+    if (g4mpi_->IsBatchMode())
+    {
       acommand = "/mpi/.beamOn";
-      if (command.length() > 11) {
+      if (command.length() > 11)
+      {
         acommand += command.substr(11);
       }
     }
@@ -200,36 +215,44 @@ G4String G4VMPIsession::BypassCommand(const G4String& command) const
   }
 
   // /run/beamOn
-  if (acommand.substr(0, 11) == "/run/beamOn") {
+  if (acommand.substr(0, 11) == "/run/beamOn")
+  {
     G4String strarg = "";
     G4bool qget = false;
     G4bool qdone = false;
 
-    for (G4String::size_type idx = 10; idx < command.size(); idx++) {
-      if (command[idx] == ' ' || command[idx] == '\011') {
+    for (G4String::size_type idx = 10; idx < command.size(); idx++)
+    {
+      if (command[idx] == ' ' || command[idx] == '\011')
+      {
         qget = true;
         if (qdone) break;
         continue;
       }
-      if (qget) {
+      if (qget)
+      {
         strarg += command[idx];
         qdone = true;
       }
     }
 
-    if (g4mpi_->IsBatchMode()) {  // batch session
+    if (g4mpi_->IsBatchMode())
+    {  // batch session
       acommand = "/mpi/.beamOn ";
       if (command.length() > 11) acommand += strarg;
     }
-    else {  // interactive session
+    else
+    {  // interactive session
 #ifdef G4MULTITHREADED
-      if (g4mpi_->GetVerbose() > 0 && is_master_) {
+      if (g4mpi_->GetVerbose() > 0 && is_master_)
+      {
         G4cout << "/run/beamOn is overridden by /mpi/.beamOn" << G4endl;
       }
       acommand = "/mpi/.beamOn ";
       if (command.length() > 11) acommand += strarg;
 #else
-      if (g4mpi_->GetVerbose() > 0 && is_master_) {
+      if (g4mpi_->GetVerbose() > 0 && is_master_)
+      {
         G4cout << "/run/beamOn is overridden by /mpi/beamOn" << G4endl;
       }
       acommand = "/mpi/beamOn ";
@@ -239,8 +262,10 @@ G4String G4VMPIsession::BypassCommand(const G4String& command) const
   }
 
   // /control/execute
-  if (acommand.substr(0, 16) == "/control/execute") {
-    if (g4mpi_->GetVerbose() > 0 && is_master_) {
+  if (acommand.substr(0, 16) == "/control/execute")
+  {
+    if (g4mpi_->GetVerbose() > 0 && is_master_)
+    {
       G4cout << "/control/execute is overridden by /mpi/execute" << G4endl;
     }
     acommand.replace(0, 16, "/mpi/execute    ");

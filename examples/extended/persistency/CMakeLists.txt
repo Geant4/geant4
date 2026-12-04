@@ -1,4 +1,4 @@
-#---Adding all persistency examples subdirectories explicitly 
+#---Adding all persistency examples subdirectories explicitly
 
 cmake_minimum_required(VERSION 3.16...3.27)
 
@@ -12,7 +12,7 @@ find_package(ROOT QUIET)
 if(ROOT_FOUND AND Geant4_shared_FOUND)
   #if(ROOT_FOUND AND GCCXML)
   STRING(REGEX MATCH "6.*" VERSION6MATCH ${ROOT_VERSION})
-  if(NOT VERSION6MATCH) 
+  if(NOT VERSION6MATCH)
     message("-- G4 Examples : This example requires root6, disabled")
     return()
   else()
@@ -21,11 +21,11 @@ if(ROOT_FOUND AND Geant4_shared_FOUND)
   endif()
 else()
   if(NOT ROOT_FOUND)
-    message(STATUS "G4 Examples: ROOT package not found. ") 
-  endif()   
+    message(STATUS "G4 Examples: ROOT package not found. ")
+  endif()
   if(NOT Geant4_shared_FOUND)
     message(STATUS "G4 Examples: Shared Libraires not available.")
-  endif()   
+  endif()
   message(STATUS "P01, P02 disabled")
 endif()
 
@@ -34,6 +34,6 @@ endif()
 #
 if(Geant4_gdml_FOUND)
   add_subdirectory(gdml)
-else()  
-  message(STATUS "G4 Examples: GDML not installed --> gdml examples disabled")  
+else()
+  message(STATUS "G4 Examples: GDML not installed --> gdml examples disabled")
 endif()

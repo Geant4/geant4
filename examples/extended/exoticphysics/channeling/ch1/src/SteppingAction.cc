@@ -27,55 +27,53 @@
 /// \brief Implementation of the SteppingAction class
 
 #include "SteppingAction.hh"
+
 #include "DetectorConstruction.hh"
 
-#include "G4Step.hh"
-#include "G4Event.hh"
-#include "G4RunManager.hh"
-#include "G4LogicalVolume.hh"
-#include <CLHEP/Units/SystemOfUnits.h>
-
 #include "G4AnalysisManager.hh"
+#include "G4Event.hh"
+#include "G4LogicalVolume.hh"
+#include "G4RunManager.hh"
+#include "G4Step.hh"
+
+#include <CLHEP/Units/SystemOfUnits.h>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-SteppingAction::SteppingAction()
-{}
+SteppingAction::SteppingAction() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void SteppingAction::UserSteppingAction(const G4Step* step)
 {
+  G4String volumeName = step->GetPreStepPoint()->GetTouchableHandle()->GetVolume()->GetName();
 
-    G4String volumeName = step->GetPreStepPoint()->GetTouchableHandle()
-                            ->GetVolume()->GetName();
+  // if a particle enters the detector volume
+  if (step->GetPreStepPoint()->GetStepStatus() == G4StepStatus::fGeomBoundary
+      && volumeName == "Detector")
+  {
+    G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
-    //if a particle enters the detector volume
-    if (step->GetPreStepPoint()-> GetStepStatus()==G4StepStatus::fGeomBoundary&&
-        volumeName=="Detector")
+    // we are writing only charged particles
+    if (std::abs(step->GetTrack()->GetDefinition()->GetPDGCharge()) > DBL_EPSILON)
     {
-        G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
+      // coordinate in the horizontal plane
+      G4double x0 = step->GetPreStepPoint()->GetPosition().getX() / CLHEP::mm;
 
-        //we are writing only charged particles
-        if(std::abs(step->GetTrack()->GetDefinition()->GetPDGCharge())>DBL_EPSILON)
-        {
-            //coordinate in the horizontal plane
-            G4double x0 = step->GetPreStepPoint()->GetPosition().getX()/CLHEP::mm;
-
-            //filling histogram
-            analysisManager->FillH1(0, x0);
-        }
-
-        //gamma spectrum
-        if(step->GetTrack()->GetDefinition()->GetParticleName()=="gamma")
-        {
-            //coordinate in the horizontal plane
-            G4double eGamma0 = step->GetPreStepPoint()->GetTotalEnergy()/CLHEP::MeV;
-
-            //filling histogram
-            analysisManager->FillH1(1, eGamma0);
-        }
+      // filling histogram
+      analysisManager->FillH1(0, x0);
     }
+
+    // gamma spectrum
+    if (step->GetTrack()->GetDefinition()->GetParticleName() == "gamma")
+    {
+      // coordinate in the horizontal plane
+      G4double eGamma0 = step->GetPreStepPoint()->GetTotalEnergy() / CLHEP::MeV;
+
+      // filling histogram
+      analysisManager->FillH1(1, eGamma0);
+    }
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -26,13 +26,12 @@
 /// \file CellParameterisation.hh
 /// \brief Definition of the B5::CellParameterisation class
 
-#ifndef B5CellParameterisation_H
-#define B5CellParameterisation_H 1
-
-#include "G4VPVParameterisation.hh"
+#ifndef B5CELLPARAMETERISATION_H
+#define B5CELLPARAMETERISATION_H
 
 #include "Constants.hh"
 
+#include "G4VPVParameterisation.hh"
 #include "globals.hh"
 
 #include <array>

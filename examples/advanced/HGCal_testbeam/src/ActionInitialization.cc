@@ -24,6 +24,7 @@
 // ********************************************************************
 //
 #include "ActionInitialization.hh"
+
 #include "EventAction.hh"
 #include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
@@ -38,20 +39,22 @@ ActionInitialization::~ActionInitialization() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void ActionInitialization::BuildForMaster() const {
-  EventAction *eventAction = new EventAction();
+void ActionInitialization::BuildForMaster() const
+{
+  EventAction* eventAction = new EventAction();
   SetUserAction(new RunAction(eventAction));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void ActionInitialization::Build() const {
+void ActionInitialization::Build() const
+{
   SetUserAction(new PrimaryGeneratorAction);
 
-  EventAction *eventAction = new EventAction();
+  EventAction* eventAction = new EventAction();
   SetUserAction(eventAction);
 
-  RunAction *runAction = new RunAction(eventAction);
+  RunAction* runAction = new RunAction(eventAction);
   SetUserAction(runAction);
 }
 

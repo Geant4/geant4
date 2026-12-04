@@ -26,8 +26,8 @@
 /// \file RunAction.hh
 /// \brief Definition of the B3b::RunAction class
 
-#ifndef B3bRunAction_h
-#define B3bRunAction_h 1
+#ifndef B3BRUNACTION_H
+#define B3BRUNACTION_H
 
 #include "G4UserRunAction.hh"
 

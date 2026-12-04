@@ -1,4 +1,4 @@
 Evt     Eprim   Etot    LXe     LXeTime PMT     PMTTime Seed1           Seed2           First   Flags
 #       MeV     MeV     hits    ns      hits    ns                                      hit
 
-0     	5.4860	5.0030	1123	0x1.8952f62d4283p-14	5312	0x1.869241c1ac238p+4	1	14392712	alpha	electron other 
+0     	5.4860	5.0030	1201	0x1.8953f7df108a6p-14	5224	0x1.7e433b6fdfab6p+4	1	24067080	alpha	electron other 

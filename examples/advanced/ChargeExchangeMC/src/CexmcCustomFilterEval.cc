@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -43,156 +43,141 @@
 
 #ifdef CEXMC_USE_CUSTOM_FILTER
 
-#include <fstream>
-#include <string>
-#include "CexmcCustomFilterEval.hh"
-#include "CexmcException.hh"
+#  include "CexmcCustomFilterEval.hh"
 
+#  include "CexmcException.hh"
 
-CexmcCustomFilterEval::CexmcCustomFilterEval( const G4String &  sourceFileName,
-                                  const CexmcEventFastSObject *  evFastSObject,
-                                  const CexmcEventSObject *  evSObject ) :
-    astEval( evFastSObject, evSObject )
+#  include <fstream>
+#  include <string>
+
+CexmcCustomFilterEval::CexmcCustomFilterEval(const G4String& sourceFileName,
+                                             const CexmcEventFastSObject* evFastSObject,
+                                             const CexmcEventSObject* evSObject)
+  : astEval(evFastSObject, evSObject)
 {
-    std::string     command;
-    std::ifstream   sourceFile( sourceFileName );
+  std::string command;
+  std::ifstream sourceFile(sourceFileName);
 
-    if ( ! sourceFile )
-        throw CexmcException( CexmcCFBadSource );
+  if (!sourceFile) throw CexmcException(CexmcCFBadSource);
 
-    bool            commandIsPending( false );
+  bool commandIsPending(false);
 
-    while ( ! sourceFile.eof() )
+  while (!sourceFile.eof())
+  {
+    std::string line;
+    std::getline(sourceFile, line);
+
+    size_t commentStartPos(line.find_first_of('#'));
+    if (commentStartPos != std::string::npos) line.erase(commentStartPos);
+
+    if (line.empty() || line.find_first_not_of(" \t") == std::string::npos)
     {
-        std::string  line;
-        std::getline( sourceFile, line );
-
-        size_t  commentStartPos( line.find_first_of( '#' ) );
-        if ( commentStartPos != std::string::npos )
-            line.erase( commentStartPos );
-
-        if ( line.empty() ||
-             line.find_first_not_of( " \t" ) == std::string::npos )
-        {
-            if ( commandIsPending )
-            {
-                sourceFile.close();
-                throw CexmcException( CexmcCFParseError );
-            }
-            continue;
-        }
-
-        command += line;
-
-        size_t  length( command.length() );
-
-        if ( command[ length - 1 ] == '\\' )
-        {
-            command.erase( length - 1 );
-            commandIsPending = true;
-            continue;
-        }
-
-        CexmcCustomFilter::ParseResult  curParseResult;
-
-        std::string::const_iterator   begin( command.begin() );
-        std::string::const_iterator   end( command.end() );
-
-        try
-        {
-            if ( ! CexmcCustomFilter::phrase_parse( begin, end, grammar,
-                                CexmcCustomFilter::space, curParseResult ) ||
-                 begin != end )
-            {
-                throw CexmcException( CexmcCFParseError );
-            }
-        }
-        catch ( ... )
-        {
-            sourceFile.close();
-            throw;
-        }
-
-#ifdef CEXMC_DEBUG_CF
-        G4cout << "Parsed expression AST:" << G4endl;
-        curParseResult.expression.Print();
-#endif
-
-        switch ( curParseResult.action )
-        {
-        case CexmcCustomFilter::KeepTPT :
-        case CexmcCustomFilter::DeleteTPT :
-            parseResultTPT.push_back( curParseResult );
-            break;
-        case CexmcCustomFilter::KeepEDT :
-        case CexmcCustomFilter::DeleteEDT :
-            parseResultEDT.push_back( curParseResult );
-            break;
-        default :
-            break;
-        }
-
-        command = "";
-        commandIsPending = false;
+      if (commandIsPending)
+      {
+        sourceFile.close();
+        throw CexmcException(CexmcCFParseError);
+      }
+      continue;
     }
 
-    sourceFile.close();
+    command += line;
 
-    if ( commandIsPending )
-        throw CexmcException( CexmcCFParseError );
+    size_t length(command.length());
+
+    if (command[length - 1] == '\\')
+    {
+      command.erase(length - 1);
+      commandIsPending = true;
+      continue;
+    }
+
+    CexmcCustomFilter::ParseResult curParseResult;
+
+    std::string::const_iterator begin(command.begin());
+    std::string::const_iterator end(command.end());
+
+    try
+    {
+      if (!CexmcCustomFilter::phrase_parse(begin, end, grammar, CexmcCustomFilter::space,
+                                           curParseResult)
+          || begin != end)
+      {
+        throw CexmcException(CexmcCFParseError);
+      }
+    }
+    catch (...)
+    {
+      sourceFile.close();
+      throw;
+    }
+
+#  ifdef CEXMC_DEBUG_CF
+    G4cout << "Parsed expression AST:" << G4endl;
+    curParseResult.expression.Print();
+#  endif
+
+    switch (curParseResult.action)
+    {
+      case CexmcCustomFilter::KeepTPT:
+      case CexmcCustomFilter::DeleteTPT:
+        parseResultTPT.push_back(curParseResult);
+        break;
+      case CexmcCustomFilter::KeepEDT:
+      case CexmcCustomFilter::DeleteEDT:
+        parseResultEDT.push_back(curParseResult);
+        break;
+      default:
+        break;
+    }
+
+    command = "";
+    commandIsPending = false;
+  }
+
+  sourceFile.close();
+
+  if (commandIsPending) throw CexmcException(CexmcCFParseError);
 }
 
-
-void  CexmcCustomFilterEval::SetAddressedData(
-                                const CexmcEventFastSObject *  evFastSObject,
-                                const CexmcEventSObject *  evSObject )
+void CexmcCustomFilterEval::SetAddressedData(const CexmcEventFastSObject* evFastSObject,
+                                             const CexmcEventSObject* evSObject)
 {
-    astEval.SetAddressedData( evFastSObject, evSObject );
+  astEval.SetAddressedData(evFastSObject, evSObject);
 
-    for ( ParseResultVector::iterator  k( parseResultTPT.begin() );
-          k != parseResultTPT.end(); ++k )
-    {
-        if ( evFastSObject == NULL || evSObject == NULL )
-            astEval.ResetAddressBinding( k->expression );
-        else
-            astEval.BindAddresses( k->expression );
-    }
-    for ( ParseResultVector::iterator  k( parseResultEDT.begin() );
-          k != parseResultEDT.end(); ++k )
-    {
-        if ( evFastSObject == NULL || evSObject == NULL )
-            astEval.ResetAddressBinding( k->expression );
-        else
-            astEval.BindAddresses( k->expression );
-    }
+  for (ParseResultVector::iterator k(parseResultTPT.begin()); k != parseResultTPT.end(); ++k)
+  {
+    if (evFastSObject == NULL || evSObject == NULL)
+      astEval.ResetAddressBinding(k->expression);
+    else
+      astEval.BindAddresses(k->expression);
+  }
+  for (ParseResultVector::iterator k(parseResultEDT.begin()); k != parseResultEDT.end(); ++k)
+  {
+    if (evFastSObject == NULL || evSObject == NULL)
+      astEval.ResetAddressBinding(k->expression);
+    else
+      astEval.BindAddresses(k->expression);
+  }
 }
 
-
-bool  CexmcCustomFilterEval::EvalTPT( void ) const
+bool CexmcCustomFilterEval::EvalTPT(void) const
 {
-    for ( ParseResultVector::const_iterator  k( parseResultTPT.begin() );
-          k != parseResultTPT.end(); ++k )
-    {
-        if ( astEval( k->expression ) )
-            return k->action == CexmcCustomFilter::KeepTPT;
-    }
+  for (ParseResultVector::const_iterator k(parseResultTPT.begin()); k != parseResultTPT.end(); ++k)
+  {
+    if (astEval(k->expression)) return k->action == CexmcCustomFilter::KeepTPT;
+  }
 
-    return true;
+  return true;
 }
 
-
-bool  CexmcCustomFilterEval::EvalEDT( void ) const
+bool CexmcCustomFilterEval::EvalEDT(void) const
 {
-    for ( ParseResultVector::const_iterator  k( parseResultEDT.begin() );
-          k != parseResultEDT.end(); ++k )
-    {
-        if ( astEval( k->expression ) )
-            return k->action == CexmcCustomFilter::KeepEDT;
-    }
+  for (ParseResultVector::const_iterator k(parseResultEDT.begin()); k != parseResultEDT.end(); ++k)
+  {
+    if (astEval(k->expression)) return k->action == CexmcCustomFilter::KeepEDT;
+  }
 
-    return true;
+  return true;
 }
-
 
 #endif
-

@@ -44,13 +44,15 @@ void F05Field::GetFieldValue(const G4double Point[4], G4double* Bfield) const
   G4double posR = std::sqrt(std::pow(Point[0], 2) + std::pow(Point[1], 2));
   G4double cos_theta, sin_theta;
 
-  if (posR > 0) {
+  if (posR > 0)
+  {
     cos_theta = Point[0] / (G4double)posR;
     sin_theta = Point[1] / (G4double)posR;
     Ex = -1 * Er * cos_theta;  // apply radial electric field
     Ey = -1 * Er * sin_theta;
   }
-  else {
+  else
+  {
     Ex = 0;
     Ey = 0;
   }

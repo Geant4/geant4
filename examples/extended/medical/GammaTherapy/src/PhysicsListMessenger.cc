@@ -66,11 +66,13 @@ PhysicsListMessenger::~PhysicsListMessenger()
 
 void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fVerbCmd) {
+  if (command == fVerbCmd)
+  {
     G4LossTableManager::Instance()->SetVerbose(fVerbCmd->GetNewIntValue(newValue));
   }
 
-  if (command == fListCmd) {
+  if (command == fListCmd)
+  {
     fPhysicsList->AddPhysicsList(newValue);
   }
 }

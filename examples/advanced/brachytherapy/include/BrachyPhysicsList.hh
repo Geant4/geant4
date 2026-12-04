@@ -31,30 +31,30 @@
 /*
 Author: Susanna Guatelli
 */
-#ifndef BrachyPhysicsList_h
-#define BrachyPhysicsList_h 1
+#ifndef BRACHYPHYSICSLIST_H
+#define BRACHYPHYSICSLIST_H
 
-#include "G4VModularPhysicsList.hh"
 #include "G4EmConfigurator.hh"
+#include "G4VModularPhysicsList.hh"
 #include "globals.hh"
 
 class BrachyPhysicsListMessenger;
 
 // Modular physics used in this application
-class BrachyPhysicsList: public G4VModularPhysicsList
+class BrachyPhysicsList : public G4VModularPhysicsList
 {
-public:
-  explicit BrachyPhysicsList();
-  ~BrachyPhysicsList();
-  void ConstructParticle() override; 
-  void AddPhysicsList(const G4String& name);
-  void ConstructProcess() override;
+  public:
+    explicit BrachyPhysicsList();
+    ~BrachyPhysicsList();
+    void ConstructParticle() override;
+    void AddPhysicsList(const G4String& name);
+    void ConstructProcess() override;
 
-private:
-  BrachyPhysicsListMessenger* fMessenger;
-  G4VPhysicsConstructor* fEmPhysicsList;
-  G4VPhysicsConstructor* fDecPhysicsList;
-  G4VPhysicsConstructor* fRadDecayPhysicsList;
-  G4String fEmName;
+  private:
+    BrachyPhysicsListMessenger* fMessenger;
+    G4VPhysicsConstructor* fEmPhysicsList;
+    G4VPhysicsConstructor* fDecPhysicsList;
+    G4VPhysicsConstructor* fRadDecayPhysicsList;
+    G4String fEmName;
 };
 #endif

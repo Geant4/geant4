@@ -23,11 +23,12 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-//GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example 
+// GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example
 
-//Authors and contributors
+// Authors and contributors
 
-// Author list to be updated, with names of co-authors and contributors from National Institute of Radiological Sciences (NIRS)
+// Author list to be updated, with names of co-authors and contributors from National Institute of
+// Radiological Sciences (NIRS)
 
 // Abdella M. Ahmed (1, 2), Andrew Chacon (1, 2), Harley Rutherford (1, 2),
 // Hideaki Tashima (3), Go Akamatsu (3), Akram Mohammadi (3), Eiji Yoshida (3), Taiga Yamaya (3)
@@ -37,75 +38,69 @@
 // (2) University of Wollongong, Australia
 // (3) National Institute of Radiological Sciences, Japan
 
-
-
 //
 #include "doiPETRunAction.hh"
-#include "doiPETRun.hh"
+
+#include "doiPETAnalysis.hh"
 #include "doiPETDetectorConstruction.hh"
 #include "doiPETPrimaryGeneratorAction.hh"
-#include "doiPETAnalysis.hh"
+#include "doiPETRun.hh"
 
-#include "G4RunManager.hh"
 #include "G4Run.hh"
-#include "G4UnitsTable.hh"
+#include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
-
+#include "G4UnitsTable.hh"
 #include "Randomize.hh"
+
+#include <fstream>
 #include <sstream>
 #include <vector>
-#include <fstream>
 
 //
 #ifdef ANALYSIS_USE
 doiPETRunAction::doiPETRunAction(doiPETAnalysis* analysis) : G4UserRunAction()
 {
-	analysisMan = analysis;
+  analysisMan = analysis;
 }
 #else
-doiPETRunAction::doiPETRunAction()
-{ }
+doiPETRunAction::doiPETRunAction() {}
 #endif
 //
 
-
-doiPETRunAction::~doiPETRunAction()
-{}
+doiPETRunAction::~doiPETRunAction() {}
 
 //
 G4Run* doiPETRunAction::GenerateRun()
-{ 
-	fRun = new doiPETRun();
-	return fRun;
+{
+  fRun = new doiPETRun();
+  return fRun;
 }
 
 //
 
 void doiPETRunAction::BeginOfRunAction(const G4Run* aRun)
-{ 
-	//pass file name without fname extention
-	//inform the runManager to save random number seed
-	G4RunManager::GetRunManager()->SetRandomNumberStore(false);
-	G4cout << "### Begin of Run " << aRun->GetRunID() << " start." << G4endl;
+{
+  // pass file name without fname extention
+  // inform the runManager to save random number seed
+  G4RunManager::GetRunManager()->SetRandomNumberStore(false);
+  G4cout << "### Begin of Run " << aRun->GetRunID() << " start." << G4endl;
 #ifdef ANALYSIS_USE
   // Create ROOT file, histograms and ntuple
-  analysisMan -> book();
-#endif 
-	if (isMaster) {
-		G4Random::showEngineStatus();
-	}	
+  analysisMan->book();
+#endif
+  if (isMaster)
+  {
+    G4Random::showEngineStatus();
+  }
 }
-
 
 void doiPETRunAction::EndOfRunAction(const G4Run*)
 {
-	G4int nofEvents = fRun->GetNumberOfEvent();
-	if (nofEvents == 0) return;
-	G4cout<<G4endl<<"### End of Run ("<<nofEvents<<" events)"<<G4endl;
+  G4int nofEvents = fRun->GetNumberOfEvent();
+  if (nofEvents == 0) return;
+  G4cout << G4endl << "### End of Run (" << nofEvents << " events)" << G4endl;
 #ifdef ANALYSIS_USE
-// Close the output ROOT file with the results
-   analysisMan -> finish(); 
+  // Close the output ROOT file with the results
+  analysisMan->finish();
 #endif
 }
-
-

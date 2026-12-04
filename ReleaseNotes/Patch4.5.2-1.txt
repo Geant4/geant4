@@ -31,7 +31,7 @@ List of fixes included in this public patch to release 5.2:
         the parton string models. Mandatory for high energy gamma and
         electro-nuclear reactions.
     + models/neutron_hp:
-      o Corrected an error affecting the neutron energy distribution 
+      o Corrected an error affecting the neutron energy distribution
         in Fission. Mandatory for fission in Uranium 235.
     + stopping:
       o Fixed few cases of memory leaks occuring at every new run.
@@ -44,10 +44,10 @@ List of fixes included in this public patch to release 5.2:
 
   o Transportation:
     --------------
-    + G4Transportation: 
-      o Added verbosity level to control the printing of warnings. 
+    + G4Transportation:
+      o Added verbosity level to control the printing of warnings.
       o Attempt to correct photon problem by using the velocity from current
-        medium for massless particles. 
+        medium for massless particles.
       o Use the finalVelocity to update TofF for optical photons.
 
   o Visualization:
@@ -62,11 +62,11 @@ List of fixes included in this public patch to release 5.2:
   - extended:
     o eventgenerator/HepMC
       + fixed compilation errors due to incorrect code migration from
-        g4std wrappers. 
-      + fixed pedantic compilation warnings on Linux-g++. 
+        g4std wrappers.
+      + fixed pedantic compilation warnings on Linux-g++.
     o gdml
       + Fixed trivial compilation errors originated by recent g4std
-        migration. 
+        migration.
       + Fixed pedantic compilation warnings on Linux-g++.
     o g3tog4
       + Fixed pedantic compilation warnings on Linux-g++.
@@ -76,7 +76,7 @@ List of fixes included in this public patch to release 5.2:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 5.2.
   o  Technical notes distributed for release 5.2 are also applicable and

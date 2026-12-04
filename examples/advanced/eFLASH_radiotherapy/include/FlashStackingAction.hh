@@ -27,32 +27,34 @@
 /// \file FlashStackingAction.hh
 /// \brief Definition of the FlashStackingAction class
 
-#ifndef FlashStackingAction_h
-#define FlashStackingAction_h 1
+#ifndef FLASHSTACKINGACTION_H
+#define FLASHSTACKINGACTION_H
 
 #include "G4UserStackingAction.hh"
 #include "globals.hh"
+
 #include <fstream>
 
-class FlashStackingAction : public G4UserStackingAction {
-public:
-  FlashStackingAction();
-  virtual ~FlashStackingAction();
+class FlashStackingAction : public G4UserStackingAction
+{
+  public:
+    FlashStackingAction();
+    virtual ~FlashStackingAction();
 
-public:
-  virtual G4ClassificationOfNewTrack ClassifyNewTrack(const G4Track *aTrack);
-  virtual void NewStage();
-  virtual void PrepareNewEvent();
+  public:
+    virtual G4ClassificationOfNewTrack ClassifyNewTrack(const G4Track* aTrack);
+    virtual void NewStage();
+    virtual void PrepareNewEvent();
 
-private:
-  std::ofstream OpticFile;
-  G4int fScintillationCounter;
-  G4int fCerenkovCounter;
-  G4int fBremstralung;
-  G4int fFluo;
-  G4double Annihil_x;
-  G4double Annihil_y;
-  G4double Annihil_z;
+  private:
+    std::ofstream OpticFile;
+    G4int fScintillationCounter;
+    G4int fCerenkovCounter;
+    G4int fBremstralung;
+    G4int fFluo;
+    G4double Annihil_x;
+    G4double Annihil_y;
+    G4double Annihil_z;
 };
 
 #endif

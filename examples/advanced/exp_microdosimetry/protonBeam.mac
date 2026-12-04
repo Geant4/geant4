@@ -16,7 +16,7 @@
 
 /gps/pos/type Beam
 #
-/gps/ang/type beam1d 
+/gps/ang/type beam1d
 /gps/ang/sigma_r 0.1 deg
 #
 /gps/ene/type Gauss

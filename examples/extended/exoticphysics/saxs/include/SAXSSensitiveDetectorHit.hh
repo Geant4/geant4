@@ -26,8 +26,8 @@
 /// \file SAXSSensitiveDetectorHit.hh
 /// \brief Definition of the SAXSSensitiveDetectorHit class
 
-#ifndef SAXSSensitiveDetectorHit_h
-#define SAXSSensitiveDetectorHit_h 1
+#ifndef SAXSSENSITIVEDETECTORHIT_H
+#define SAXSSENSITIVEDETECTORHIT_H
 
 #include "G4Allocator.hh"
 #include "G4LogicalVolume.hh"
@@ -106,7 +106,8 @@ extern G4ThreadLocal G4Allocator<SAXSSensitiveDetectorHit>* hitAllocator;
 
 inline void* SAXSSensitiveDetectorHit::operator new(size_t)
 {
-  if (!hitAllocator) {
+  if (!hitAllocator)
+  {
     hitAllocator = new G4Allocator<SAXSSensitiveDetectorHit>;
   }
   return hitAllocator->MallocSingle();
@@ -114,7 +115,8 @@ inline void* SAXSSensitiveDetectorHit::operator new(size_t)
 
 inline void SAXSSensitiveDetectorHit::operator delete(void* aHit)
 {
-  if (!hitAllocator) {
+  if (!hitAllocator)
+  {
     hitAllocator = new G4Allocator<SAXSSensitiveDetectorHit>;
   }
   hitAllocator->FreeSingle((SAXSSensitiveDetectorHit*)aHit);

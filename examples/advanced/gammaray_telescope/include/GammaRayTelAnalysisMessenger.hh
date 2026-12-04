@@ -35,11 +35,11 @@
 //
 // ************************************************************
 
-#ifndef GammaRayTelAnalysisMessenger_h
-#define GammaRayTelAnalysisMessenger_h 1
+#ifndef GAMMARAYTELANALYSISMESSENGER_H
+#define GAMMARAYTELANALYSISMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 #include <memory>
 
@@ -47,19 +47,20 @@ class GammaRayTelAnalysis;
 class G4UIdirectory;
 class G4UIcmdWithAString;
 
-class GammaRayTelAnalysisMessenger: public G4UImessenger {
-public:
+class GammaRayTelAnalysisMessenger : public G4UImessenger
+{
+  public:
     explicit GammaRayTelAnalysisMessenger(GammaRayTelAnalysis* analysis);
 
     ~GammaRayTelAnalysisMessenger() override;
 
-    void SetNewValue(G4UIcommand *command, G4String newValue) override;
+    void SetNewValue(G4UIcommand* command, G4String newValue) override;
 
-private:
-    GammaRayTelAnalysis *gammaRayTelAnalysis;
+  private:
+    GammaRayTelAnalysis* gammaRayTelAnalysis;
 
-    G4UIdirectory *gammaRayTelAnalysisDir;
+    G4UIdirectory* gammaRayTelAnalysisDir;
 
-    G4UIcmdWithAString *histo2DModeCmd;
+    G4UIcmdWithAString* histo2DModeCmd;
 };
 #endif

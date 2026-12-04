@@ -95,12 +95,15 @@ void MyKleinNishinaCompton::SampleSecondaries(std::vector<G4DynamicParticle*>* f
   G4double alpha1 = -log(eps0);
   G4double alpha2 = 0.5 * (1. - eps0sq);
 
-  do {
-    if (alpha1 / (alpha1 + alpha2) > G4UniformRand()) {
+  do
+  {
+    if (alpha1 / (alpha1 + alpha2) > G4UniformRand())
+    {
       epsilon = exp(-alpha1 * G4UniformRand());  // eps0**r
       epsilonsq = epsilon * epsilon;
     }
-    else {
+    else
+    {
       epsilonsq = eps0sq + (1. - eps0sq) * G4UniformRand();
       epsilon = sqrt(epsilonsq);
     };
@@ -137,7 +140,8 @@ void MyKleinNishinaCompton::SampleSecondaries(std::vector<G4DynamicParticle*>* f
 
   G4double eKinEnergy = gamEnergy0 - gamEnergy1;
 
-  if (eKinEnergy > DBL_MIN) {
+  if (eKinEnergy > DBL_MIN)
+  {
     G4ThreeVector eDirection = gamEnergy0 * gamDirection0 - gamEnergy1 * gamDirection1;
     eDirection = eDirection.unit();
 

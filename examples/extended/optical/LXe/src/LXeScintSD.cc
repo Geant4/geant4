@@ -54,7 +54,8 @@ void LXeScintSD::Initialize(G4HCofThisEvent* hitsCE)
 {
   fScintCollection = new LXeScintHitsCollection(SensitiveDetectorName, collectionName[0]);
 
-  if (fHitsCID < 0) {
+  if (fHitsCID < 0)
+  {
     fHitsCID = G4SDManager::GetSDMpointer()->GetCollectionID(fScintCollection);
   }
   hitsCE->AddHitsCollection(fHitsCID, fScintCollection);

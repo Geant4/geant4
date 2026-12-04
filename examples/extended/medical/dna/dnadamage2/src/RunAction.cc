@@ -95,7 +95,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
 
   // print
   //
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     G4cout << G4endl << "--------------------End of Global Run-----------------------" << G4endl
            << "  The run has " << nofEvents << " events " << G4endl;
 
@@ -110,7 +111,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
     // LET
     Run* aRun = (Run*)run;
     G4THitsMap<G4double>* totLET = aRun->GetLET();
-    if (!totLET) {
+    if (!totLET)
+    {
       G4cout << "No LET data available." << G4endl;
       return;
     }
@@ -118,8 +120,10 @@ void RunAction::EndOfRunAction(const G4Run* run)
     G4double LET_mean = 0;
     G4double LET_square = 0;
 
-    if (nOfEvent > 0) {
-      for (G4int i = 0; i < nOfEvent; i++) {
+    if (nOfEvent > 0)
+    {
+      for (G4int i = 0; i < nOfEvent; i++)
+      {
         G4double* LET = (*totLET)[i];
         if (!LET) continue;
         LET_mean += *LET;
@@ -127,22 +131,26 @@ void RunAction::EndOfRunAction(const G4Run* run)
       }
       LET_mean /= nOfEvent;
       G4double variance = LET_square / nOfEvent - std::pow(LET_mean, 2);
-      if (variance >= 0) {
+      if (variance >= 0)
+      {
         LET_square = std::sqrt(variance);
       }
-      else {
+      else
+      {
         G4cerr << "Warning: Negative variance encountered. Setting LET_square to 0." << G4endl;
         LET_square = 0;
       }
     }
-    else {
+    else
+    {
       LET_mean = 0;
       LET_square = 0;
     }
     masterScorer->OutputAndClear();
     masterSBScorer->OutputAndClear(LET_mean, LET_square);
   }
-  else {
+  else
+  {
     G4cout << G4endl << "--------------------End of Local Run------------------------" << G4endl
            << "  The run has " << nofEvents << " events" << G4endl;
   }

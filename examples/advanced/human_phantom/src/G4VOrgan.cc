@@ -29,7 +29,8 @@
 #include "G4VOrgan.hh"
 
 G4VOrgan::G4VOrgan()
-{;
+{
+  ;
 }
 
 G4VOrgan::~G4VOrgan()

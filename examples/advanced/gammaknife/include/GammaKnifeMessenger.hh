@@ -24,29 +24,28 @@
 // ********************************************************************
 //
 
-
 #ifndef GAMMAKNIFEMESSENGER_HH
 #define GAMMAKNIFEMESSENGER_HH
 
-#include "G4UImessenger.hh"
-#include "G4UIdirectory.hh"
-#include "G4UIcmdWithAnInteger.hh"
-#include "G4UIcmdWithAString.hh"
-
 #include "GammaKnifeController.hh"
+
+#include "G4UIcmdWithAString.hh"
+#include "G4UIcmdWithAnInteger.hh"
+#include "G4UIdirectory.hh"
+#include "G4UImessenger.hh"
 
 class GammaKnifeController;
 
 class GammaKnifeMessenger : public G4UImessenger
 {
-public:
-    GammaKnifeMessenger( GammaKnifeController* );
+  public:
+    GammaKnifeMessenger(GammaKnifeController*);
 
     ~GammaKnifeMessenger();
 
-    void SetNewValue( G4UIcommand*, G4String );
+    void SetNewValue(G4UIcommand*, G4String);
 
-private:
+  private:
     GammaKnifeController* controller;
 
     G4UIdirectory* gammaknifeDir;
@@ -56,4 +55,4 @@ private:
     G4UIcmdWithAString* loadAnglesCommand;
 };
 
-#endif // GAMMAKNIFEMESSENGER_HH
+#endif  // GAMMAKNIFEMESSENGER_HH

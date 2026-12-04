@@ -7,8 +7,8 @@ hadronic framework.
 ## PHYSICS LIST
 
 We want to use the physics list FTFP_BERT everywhere in our detector,
-except that in one (or more) logical volume(s) we want to use a 
-different combination of hadronic models, e.g. FTFP + INCLXX 
+except that in one (or more) logical volume(s) we want to use a
+different combination of hadronic models, e.g. FTFP + INCLXX
 (instead of the default FTFP + BERT), for the final-state generation.
 
 Notice that we use the powerful "generic biasing" machinery available
@@ -17,7 +17,7 @@ value (1.0) as in the normal (unbiased) case.
 
 ## MATERIALS AND GEOMETRY DEFINITION
 
-In this example, the detector is very simple: 
+In this example, the detector is very simple:
 -  a homogeneous block of silicon, as a proxy of a tracker sub-detector;
 -  followed by a crystal, as a proxy of an electromagnetic calorimeter;
 -  followed by a homogeneous block of iron, as a proxy of a hadron
@@ -46,6 +46,6 @@ To build it:
 
 To run it:
 ```
-  ./Hadr08 hadr08.in  
+  ./Hadr08 hadr08.in
 ```
 which shoot 100 pion+ of 5 GeV kinetic energy.

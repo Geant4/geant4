@@ -32,8 +32,8 @@
 #include "F01DetectorMessenger.hh"
 
 #include "G4AutoDelete.hh"
-#include "G4GeometryManager.hh"
 #include "G4FieldBuilder.hh"
+#include "G4GeometryManager.hh"
 #include "G4LogicalVolume.hh"
 #include "G4LogicalVolumeStore.hh"
 #include "G4Material.hh"
@@ -208,7 +208,8 @@ G4VPhysicalVolume* F01DetectorConstruction::ConstructCalorimeter()
 {
   // In case an old geometry is present... clean it up
 
-  if (fPhysiWorld) {
+  if (fPhysiWorld)
+  {
     G4GeometryManager::GetInstance()->OpenGeometry();
     G4PhysicalVolumeStore::GetInstance()->Clean();
     G4LogicalVolumeStore::GetInstance()->Clean();
@@ -272,9 +273,11 @@ void F01DetectorConstruction::SetAbsorberMaterial(G4String materialChoice)
 
   // search the material by its name
   G4Material* material;
-  for (size_t j = 0; j < theMaterialTable->size(); j++) {
+  for (size_t j = 0; j < theMaterialTable->size(); j++)
+  {
     material = (*theMaterialTable)[j];
-    if (material->GetName() == materialChoice) {
+    if (material->GetName() == materialChoice)
+    {
       fAbsorberMaterial = material;
       fLogicAbsorber->SetMaterial(material);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -291,9 +294,11 @@ void F01DetectorConstruction::SetWorldMaterial(G4String materialChoice)
 
   // search the material by its name
   G4Material* material;
-  for (size_t j = 0; j < theMaterialTable->size(); j++) {
+  for (size_t j = 0; j < theMaterialTable->size(); j++)
+  {
     material = (*theMaterialTable)[j];
-    if (material->GetName() == materialChoice) {
+    if (material->GetName() == materialChoice)
+    {
       fWorldMaterial = material;
       fLogicWorld->SetMaterial(material);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -355,7 +360,8 @@ void F01DetectorConstruction::SetFieldValue(G4ThreeVector value)
   fFieldVector = value;
 
   G4UniformMagField* magField = nullptr;
-  if (fFieldVector != G4ThreeVector(0.,0.,0.)) {
+  if (fFieldVector != G4ThreeVector(0., 0., 0.))
+  {
     magField = new G4UniformMagField(fFieldVector);
   }
 
@@ -371,7 +377,8 @@ void F01DetectorConstruction::ConstructSDandField()
 {
   // Sensitive Detectors: Absorber
 
-  if (!fCalorimeterSD.Get()) {
+  if (!fCalorimeterSD.Get())
+  {
     auto calorimeterSD = new F01CalorimeterSD("CalorSD", this);
     fCalorimeterSD.Put(calorimeterSD);
   }

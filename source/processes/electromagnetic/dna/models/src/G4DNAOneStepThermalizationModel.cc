@@ -177,16 +177,10 @@ double Terrisol1990::Get3DStdDeviation(double energy)
     //  prevent H2O and secondary electron to be at the spot
     return 1e-3 * CLHEP::nanometer;
   }
-  if (k_eV == 9.)
+  if (k_eV >= 9.)
   {
+    // the table ends at 9 eV, options 4 and 6 solvate electrons up to 10 and 11 eV
     return gStdDev_T1990[10];
-  }
-  if (k_eV > 9.)
-  {
-    G4ExceptionDescription description;
-    description << "Terrisol1990 is not tabulated for energies greater than 9eV";
-    G4Exception("Terrisol1990::Get3DStdDeviation", "INVALID_ARGUMENT", FatalErrorInArgument,
-                description);
   }
 
   size_t lowBin, upBin;
@@ -198,8 +192,8 @@ double Terrisol1990::Get3DStdDeviation(double energy)
   }
   else
   {
-    auto it = std::lower_bound(&gEnergies_T1990[0], &gEnergies_T1990[2], k_eV);
-    lowBin = it - &gEnergies_T1990[0];
+    auto it = std::upper_bound(&gEnergies_T1990[0], &gEnergies_T1990[2], k_eV);
+    lowBin = (it - &gEnergies_T1990[0]) - 1;
     upBin = lowBin + 1;
   }
 

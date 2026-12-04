@@ -35,9 +35,13 @@
 #define G4AUXILIARYNAVSERVICES_HH
 
 #include "G4AffineTransform.hh"
+#include "G4Exception.hh"
+#include "G4String.hh"
 #include "G4ThreeVector.hh"
 #include "G4Types.hh"
 #include "G4VSolid.hh"
+
+#include <iomanip>
 
 /**
  * @brief G4AuxiliaryNavServices a utility class for navigation.
@@ -75,6 +79,22 @@ class G4AuxiliaryNavServices
     static G4bool CheckPointExiting(const G4VSolid* sampleSolid, const G4ThreeVector& localPoint,
                                     const G4ThreeVector* globalDirection,
                                     const G4AffineTransform& sampleTransform);
+
+    /**
+     * Cross-checks the result of InverseTransformPoint() against the
+     * explicit inverted transformation. Issues a G4Exception (warning) if
+     * the two results differ by more than a relative tolerance.
+     *  @param[in] methodName Name of the calling method, for the report.
+     *  @param[in] sampleTf Affine transformation (not inverted), by value.
+     *  @param[in] point Point which was transformed.
+     *  @param[in] inverseTransformedPoint Result of sampleTf.InverseTransformPoint(point).
+     *  @param[in] relTolerance Tolerance on squared difference relative to
+     *             the squared magnitude of the reference result.
+     */
+    static void CheckTransformedPoint(const G4String& methodName, G4AffineTransform sampleTf,
+                                      const G4ThreeVector& point,
+                                      const G4ThreeVector& inverseTransformedPoint,
+                                      G4double relTolerance = 1.e-10);
 
     /**
      * Prints global values of Cartesian, Radial and Angle Tolerances.

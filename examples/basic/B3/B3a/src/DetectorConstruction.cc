@@ -33,7 +33,7 @@
 #include "G4MultiFunctionalDetector.hh"
 #include "G4NistManager.hh"
 #include "G4PSDoseDeposit.hh"
-#include "G4PSEnergyDeposit.hh"
+#include "G4PSEnergyDeposit3D.hh"
 #include "G4PVPlacement.hh"
 #include "G4PhysicalConstants.hh"
 #include "G4RotationMatrix.hh"
@@ -77,35 +77,34 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 {
   // Gamma detector Parameters
   //
-  G4double cryst_dX = 6 * cm, cryst_dY = 6 * cm, cryst_dZ = 3 * cm;
-  G4int nb_cryst = 32;
-  G4int nb_rings = 9;
+  G4double crystalSizeX = 6 * cm, crystalSizeY = 6 * cm, crystalSizeZ = 3 * cm;
+  G4int nofCrystals = fNofCrystals;
+  G4int nofRings = fNofRings;
   //
-  G4double dPhi = twopi / nb_cryst, half_dPhi = 0.5 * dPhi;
-  G4double cosdPhi = std::cos(half_dPhi);
-  G4double tandPhi = std::tan(half_dPhi);
+  G4double dPhi = twopi / nofCrystals, halfDPhi = 0.5 * dPhi;
+  G4double cosdPhi = std::cos(halfDPhi);
+  G4double tandPhi = std::tan(halfDPhi);
   //
-  G4double ring_R1 = 0.5 * cryst_dY / tandPhi;
-  G4double ring_R2 = (ring_R1 + cryst_dZ) / cosdPhi;
+  G4double ringR1 = 0.5 * crystalSizeY / tandPhi;
+  G4double ringR2 = (ringR1 + crystalSizeZ) / cosdPhi;
   //
-  G4double detector_dZ = nb_rings * cryst_dX;
+  G4double detectorSizeZ = nofRings * crystalSizeX;
   //
   G4NistManager* nist = G4NistManager::Instance();
-  G4Material* default_mat = nist->FindOrBuildMaterial("G4_AIR");
-  G4Material* cryst_mat = nist->FindOrBuildMaterial("Lu2SiO5");
+  G4Material* defaultMaterial = nist->FindOrBuildMaterial("G4_AIR");
+  G4Material* crystalMaterial = nist->FindOrBuildMaterial("Lu2SiO5");
 
   //
   // World
   //
-  G4double world_sizeXY = 2.4 * ring_R2;
-  G4double world_sizeZ = 1.2 * detector_dZ;
+  G4double worldSizeXY = 2.4 * ringR2;
+  G4double worldSizeZ = 1.2 * detectorSizeZ;
 
-  auto solidWorld =
-    new G4Box("World",  // its name
-              0.5 * world_sizeXY, 0.5 * world_sizeXY, 0.5 * world_sizeZ);  // its size
+  auto solidWorld = new G4Box("World",  // its name
+                              0.5 * worldSizeXY, 0.5 * worldSizeXY, 0.5 * worldSizeZ);  // its size
 
   auto logicWorld = new G4LogicalVolume(solidWorld,  // its solid
-                                        default_mat,  // its material
+                                        defaultMaterial,  // its material
                                         "World");  // its name
 
   auto physWorld = new G4PVPlacement(nullptr,  // no rotation
@@ -120,32 +119,33 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   //
   // ring
   //
-  auto solidRing = new G4Tubs("Ring", ring_R1, ring_R2, 0.5 * cryst_dX, 0., twopi);
+  auto solidRing = new G4Tubs("Ring", ringR1, ringR2, 0.5 * crystalSizeX, 0., twopi);
 
   auto logicRing = new G4LogicalVolume(solidRing,  // its solid
-                                       default_mat,  // its material
+                                       defaultMaterial,  // its material
                                        "Ring");  // its name
 
   //
   // define crystal
   //
   G4double gap = 0.5 * mm;  // a gap for wrapping
-  G4double dX = cryst_dX - gap, dY = cryst_dY - gap;
-  auto solidCryst = new G4Box("crystal", dX / 2, dY / 2, cryst_dZ / 2);
+  G4double dX = crystalSizeX - gap, dY = crystalSizeY - gap;
+  auto solidCryst = new G4Box("crystal", dX / 2, dY / 2, crystalSizeZ / 2);
 
   auto logicCryst = new G4LogicalVolume(solidCryst,  // its solid
-                                        cryst_mat,  // its material
+                                        crystalMaterial,  // its material
                                         "CrystalLV");  // its name
 
   // place crystals within a ring
   //
-  for (G4int icrys = 0; icrys < nb_cryst; icrys++) {
+  for (G4int icrys = 0; icrys < nofCrystals; icrys++)
+  {
     G4double phi = icrys * dPhi;
     G4RotationMatrix rotm = G4RotationMatrix();
     rotm.rotateY(90 * deg);
     rotm.rotateZ(phi);
     G4ThreeVector uz = G4ThreeVector(std::cos(phi), std::sin(phi), 0.);
-    G4ThreeVector position = (ring_R1 + 0.5 * cryst_dZ) * uz;
+    G4ThreeVector position = (ringR1 + 0.5 * crystalSizeZ) * uz;
     G4Transform3D transform = G4Transform3D(rotm, position);
 
     new G4PVPlacement(transform,  // rotation,position
@@ -160,18 +160,19 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   //
   // full detector
   //
-  auto solidDetector = new G4Tubs("Detector", ring_R1, ring_R2, 0.5 * detector_dZ, 0., twopi);
+  auto solidDetector = new G4Tubs("Detector", ringR1, ringR2, 0.5 * detectorSizeZ, 0., twopi);
 
   auto logicDetector = new G4LogicalVolume(solidDetector,  // its solid
-                                           default_mat,  // its material
+                                           defaultMaterial,  // its material
                                            "Detector");  // its name
 
   //
   // place rings within detector
   //
-  G4double OG = -0.5 * (detector_dZ + cryst_dX);
-  for (G4int iring = 0; iring < nb_rings; iring++) {
-    OG += cryst_dX;
+  G4double OG = -0.5 * (detectorSizeZ + crystalSizeX);
+  for (G4int iring = 0; iring < nofRings; iring++)
+  {
+    OG += crystalSizeX;
     new G4PVPlacement(nullptr,  // no rotation
                       G4ThreeVector(0, 0, OG),  // position
                       logicRing,  // its logical volume
@@ -197,14 +198,14 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   //
   // patient
   //
-  G4double patient_radius = 8 * cm;
-  G4double patient_dZ = 10 * cm;
-  G4Material* patient_mat = nist->FindOrBuildMaterial("G4_BRAIN_ICRP");
+  G4double patientRadius = 8 * cm;
+  G4double patientSizeZ = 10 * cm;
+  G4Material* patientMaterial = nist->FindOrBuildMaterial("G4_BRAIN_ICRP");
 
-  auto solidPatient = new G4Tubs("Patient", 0., patient_radius, 0.5 * patient_dZ, 0., twopi);
+  auto solidPatient = new G4Tubs("Patient", 0., patientRadius, 0.5 * patientSizeZ, 0., twopi);
 
   auto logicPatient = new G4LogicalVolume(solidPatient,  // its solid
-                                          patient_mat,  // its material
+                                          patientMaterial,  // its material
                                           "PatientLV");  // its name
 
   //
@@ -242,7 +243,7 @@ void DetectorConstruction::ConstructSDandField()
   //
   auto cryst = new G4MultiFunctionalDetector("crystal");
   G4SDManager::GetSDMpointer()->AddNewDetector(cryst);
-  G4VPrimitiveScorer* primitiv1 = new G4PSEnergyDeposit("edep");
+  G4VPrimitiveScorer* primitiv1 = new G4PSEnergyDeposit3D("edep", 1, fNofRings, fNofCrystals);
   cryst->RegisterPrimitive(primitiv1);
   SetSensitiveDetector("CrystalLV", cryst);
 

@@ -1,7 +1,7 @@
 \page ExampleTestEm16 Example TestEm16
 
  Simulate synchrotron radiation
-	
+
 ## GEOMETRY DEFINITION
 
  The geometry consists of a single block of a homogenous material.
@@ -34,11 +34,11 @@
  changed via the G4 build-in commands of ParticleGun class (see
  the macros provided with this example).
  The default is an positron of 10 GeV.
-    
+
  In addition one can choose randomly the impact point of the incident
  particle. The corresponding interactive command is built in
  PrimaryGeneratorMessenger class.
-            
+
  A RUN is a set of events.
 
 ## VISUALIZATION
@@ -65,17 +65,17 @@
  allows to activate/inactivate the processes one by one.
 
  The threshold for producing secondaries can be changed.
- eg: 
+ eg:
 ```
  /run/setCut 100 micrometer
  /run/initialize
 ```
-	
+
  To visualize the Synchrotron radiation :
 ```
 /control/execute vis.mac
 ```
-		  	
+
 ## HOW TO START ?
 
  - execute Test  in 'batch' mode from macro files
@@ -123,26 +123,25 @@ Idle> exit
   The photon energy spectrum (photons / energy bin) and the power spectrum
   (photon spectrum weighted with the photon energy) and a histogram
   of the path length between photon radiation is produced.
-	 
+
   The histograms are managed by G4AnalysisManager and its Messenger.
-     	
+
   The histos can be activated individually with the command :
 ```
 /analysis/h1/set id nbBins valMin valMax unit
 ```
   where 'unit' is the desired unit for the histo (MeV or KeV, cm or mm, etc..)
-								  
+
   One can control the name of the histograms file with the command:
 ```
 /analysis/setFileName  name  (default testem16)
 ```
-   
+
   It is possible to choose the format of the histogram file : root (default),
-  xml, csv, by changing the default file type in HistoManager.cc 	
-   
+  xml, csv, by changing the default file type in HistoManager.cc
+
   It is also possible to print selected histograms on an ascii file:
 ```
 /analysis/h1/setAscii id
 ```
   All selected histos will be written on a file name.ascii  (default testem16)
-  

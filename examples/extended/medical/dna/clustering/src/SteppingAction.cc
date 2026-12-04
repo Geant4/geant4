@@ -62,7 +62,8 @@ void SteppingAction::Initialize()
 void SteppingAction::UserSteppingAction(const G4Step* pStep)
 {
   G4double edepStep = pStep->GetTotalEnergyDeposit();
-  if (edepStep > 0) {
+  if (edepStep > 0)
+  {
     fpEventAction->AddEdep(edepStep);
     fpEventAction->fpClustering->RegisterDamage(pStep->GetPreStepPoint()->GetPosition(), edepStep);
   }

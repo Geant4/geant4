@@ -148,7 +148,7 @@ void G4OrePowellAtRestModel::SampleSecondaries(std::vector<G4DynamicParticle*>& 
 
 void G4OrePowellAtRestModel::PrintGeneratorInformation() const
 {
-  G4cout << "Orel Powell AtRest positron 3-gamma annihilation model" << G4endl;
+  G4cout << "OrePowell AtRest positron 3-gamma annihilation model" << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....

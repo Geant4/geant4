@@ -12,12 +12,12 @@ void plot()
   gROOT->Reset();
   gStyle->SetPalette(1);
   gROOT->SetStyle("Plain");
-  
+
   TCanvas* c1 = new TCanvas ("c1","",20,20,1000,500);
-  
+
   TFile* f = new TFile("ICSD.root");
   f->ls();
-  
+
   TH1D* hist1 = new TH1D("histo","ICSD", 30, 0.0, 30);
 
   Double_t ion = 0.0;
@@ -26,7 +26,7 @@ void plot()
   bool rowWise = true;
   TBranch* eventBranch = ntuple1->FindBranch("row_wise_branch");
   if ( ! eventBranch ) rowWise = false;
-  std::cout <<  "rowWise: " << rowWise << std::endl; 
+  std::cout <<  "rowWise: " << rowWise << std::endl;
 
   if ( ! rowWise ) {
     ntuple1->SetBranchAddress("ionisations", &ion);

@@ -52,6 +52,7 @@ class G4UnitsMessenger;
 class G4LocalThreadCoutMessenger;
 class G4UIaliasList;
 class G4MTcoutDestination;
+class G4UIFilecoutDestination;
 class G4UIbridge;
 
 class G4UImanager : public G4VStateDependent
@@ -309,6 +310,8 @@ class G4UImanager : public G4VStateDependent
     std::vector<std::ofstream*> fRecordFile;
     std::vector<std::pair<G4String, G4bool>> fRecordFileName;
     std::vector<G4String> fAccosiatedCommand;
+    G4UIFilecoutDestination* fileCout = nullptr;
+    G4UIsession* coutDestination = nullptr;
 };
 
 #endif

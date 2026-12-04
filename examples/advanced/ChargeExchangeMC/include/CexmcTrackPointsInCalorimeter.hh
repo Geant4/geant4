@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,64 +46,54 @@
 
 #include "CexmcTrackPointsInLeftRightSet.hh"
 
-class  CexmcSetup;
+class CexmcSetup;
 
-
-class  CexmcTrackPointsInCalorimeter : public CexmcTrackPointsInLeftRightSet
+class CexmcTrackPointsInCalorimeter : public CexmcTrackPointsInLeftRightSet
 {
-    public:
-        CexmcTrackPointsInCalorimeter( const G4String &  name,
-                                       const CexmcSetup *  setup );
+  public:
+    CexmcTrackPointsInCalorimeter(const G4String& name, const CexmcSetup* setup);
 
-    public:
-        void   PrintAll( void );
+  public:
+    void PrintAll(void);
 
-    protected:
-        G4int  GetIndex( G4Step *  step );
+  protected:
+    G4int GetIndex(G4Step* step);
 
-    public:
-        static G4int  GetRow( G4int  index );
+  public:
+    static G4int GetRow(G4int index);
 
-        static G4int  GetColumn( G4int  index );
+    static G4int GetColumn(G4int index);
 
-        static G4int  GetCopyDepth0BitsOffset( void );
+    static G4int GetCopyDepth0BitsOffset(void);
 
-        static G4int  GetCopyDepth1BitsOffset( void );
+    static G4int GetCopyDepth1BitsOffset(void);
 
-    protected:
-        static const G4int  copyDepth0BitsOffset = 8;
+  protected:
+    static const G4int copyDepth0BitsOffset = 8;
 
-        static const G4int  copyDepth1BitsOffset = 16;
+    static const G4int copyDepth1BitsOffset = 16;
 };
 
-
-inline G4int  CexmcTrackPointsInCalorimeter::GetRow( G4int  index )
+inline G4int CexmcTrackPointsInCalorimeter::GetRow(G4int index)
 {
-    index &= ( ( 1 << ( leftRightBitsOffset - 1 ) ) |
-                          ( ( 1 << ( leftRightBitsOffset - 1 ) ) - 1 ) );
-    return index >> copyDepth1BitsOffset;
+  index &= ((1 << (leftRightBitsOffset - 1)) | ((1 << (leftRightBitsOffset - 1)) - 1));
+  return index >> copyDepth1BitsOffset;
 }
 
-
-inline G4int  CexmcTrackPointsInCalorimeter::GetColumn( G4int  index )
+inline G4int CexmcTrackPointsInCalorimeter::GetColumn(G4int index)
 {
-    index &= ( ( 1 << ( copyDepth1BitsOffset - 1 ) ) |
-                          ( ( 1 << ( copyDepth1BitsOffset - 1 ) ) - 1 ) );
-    return index >> copyDepth0BitsOffset;
+  index &= ((1 << (copyDepth1BitsOffset - 1)) | ((1 << (copyDepth1BitsOffset - 1)) - 1));
+  return index >> copyDepth0BitsOffset;
 }
 
-
-inline G4int  CexmcTrackPointsInCalorimeter::GetCopyDepth0BitsOffset( void )
+inline G4int CexmcTrackPointsInCalorimeter::GetCopyDepth0BitsOffset(void)
 {
-    return copyDepth0BitsOffset;
+  return copyDepth0BitsOffset;
 }
 
-
-inline G4int  CexmcTrackPointsInCalorimeter::GetCopyDepth1BitsOffset( void )
+inline G4int CexmcTrackPointsInCalorimeter::GetCopyDepth1BitsOffset(void)
 {
-    return copyDepth1BitsOffset;
+  return copyDepth1BitsOffset;
 }
-
 
 #endif
-

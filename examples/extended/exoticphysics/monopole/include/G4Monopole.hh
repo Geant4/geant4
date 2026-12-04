@@ -26,8 +26,8 @@
 /// \file G4Monopole.hh
 /// \brief Definition of the G4Monopole class
 
-#ifndef G4Monopole_h
-#define G4Monopole_h 1
+#ifndef G4MONOPOLE_H
+#define G4MONOPOLE_H
 
 //---------------------------------------------------------------------------
 //

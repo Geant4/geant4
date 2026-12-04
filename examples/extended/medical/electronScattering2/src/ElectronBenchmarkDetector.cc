@@ -352,7 +352,8 @@ void ElectronBenchmarkDetector::ConstructSDandField()
   // as it allows us to store separate detector pointer per thread
   G4MultiFunctionalDetector*& sensitiveDetector = fSensitiveDetectorCache.Get();
 
-  if (!sensitiveDetector) {
+  if (!sensitiveDetector)
+  {
     sensitiveDetector = new G4MultiFunctionalDetector("MyDetector");
 
     G4VPrimitiveScorer* primitive;
@@ -383,9 +384,11 @@ void ElectronBenchmarkDetector::SetPrimFoilMaterial(const G4String& matname)
 {
   G4Material* material = G4NistManager::Instance()->FindOrBuildMaterial(matname);
 
-  if (material && material != fMaterialPrimFoil) {
+  if (material && material != fMaterialPrimFoil)
+  {
     fMaterialPrimFoil = material;
-    if (fLogPrimFoil) {
+    if (fLogPrimFoil)
+    {
       fLogPrimFoil->SetMaterial(fMaterialPrimFoil);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();

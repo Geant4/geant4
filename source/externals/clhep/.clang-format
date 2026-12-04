@@ -1,2 +1,0 @@
-# - Suppress formatting of external library to avoid confusion on updates
-DisableFormat: true

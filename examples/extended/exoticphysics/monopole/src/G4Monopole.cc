@@ -85,7 +85,8 @@ G4Monopole::~G4Monopole() {}
 
 G4Monopole* G4Monopole::MonopoleDefinition(G4double mass, G4double mCharge, G4double eCharge)
 {
-  if (!theMonopole) {
+  if (!theMonopole)
+  {
     magCharge = eplus * mCharge / fine_structure_const * 0.5;
     theMonopole = new G4Monopole("monopole", mass, 0.0 * MeV, eplus * eCharge, 0, 0, 0, 0, 0, 0,
                                  "boson", 0, 0, 0, true, -1.0, 0);
@@ -101,7 +102,8 @@ G4Monopole* G4Monopole::MonopoleDefinition(G4double mass, G4double mCharge, G4do
 
 G4Monopole* G4Monopole::Monopole()
 {
-  if (!theMonopole) {
+  if (!theMonopole)
+  {
     theMonopole = MonopoleDefinition();
   }
   return theMonopole;

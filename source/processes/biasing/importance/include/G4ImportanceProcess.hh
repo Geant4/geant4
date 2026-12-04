@@ -80,6 +80,7 @@ class G4ImportanceProcess : public G4VProcess, public G4VTrackTerminator
     //--------------------------------------------------------------
 
     void StartTracking(G4Track*);
+    virtual void EndTracking();
 
     virtual G4double PostStepGetPhysicalInteractionLength(const G4Track& aTrack,
                                                           G4double previousStepSize,

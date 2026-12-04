@@ -29,8 +29,8 @@
 //----------------------------------------
 // Simple example of a "parameterisation".
 //----------------------------------------
-#ifndef Par01PiModel_h
-#define Par01PiModel_h 1
+#ifndef PAR01PIMODEL_H
+#define PAR01PIMODEL_H
 
 #include "G4VFastSimulationModel.hh"
 

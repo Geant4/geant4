@@ -25,10 +25,19 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
@@ -36,13 +45,10 @@
 //   Header file of a process that takes care of the geometry
 //   importance biasing
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#ifndef GRParallelWorldBiasingProcess_h
-#define GRParallelWorldBiasingProcess_h 1
+#ifndef GRPARALLELWORLDBIASINGPROCESS_H
+#define GRPARALLELWORLDBIASINGPROCESS_H
 
 #include "globals.hh"
 class G4Step;
@@ -56,17 +62,16 @@ class G4ParticleChangeForNothing;
 
 class GRParallelWorldBiasingProcess : public G4ParallelWorldProcess
 {
-public: 
-  GRParallelWorldBiasingProcess(const G4String& processName = "ParaWorld",
-                                     G4ProcessType theType = fParallel);
-  virtual ~GRParallelWorldBiasingProcess();
-  
-  G4VParticleChange* PostStepDoIt(const G4Track&,const G4Step&);
+  public:
+    GRParallelWorldBiasingProcess(const G4String& processName = "ParaWorld",
+                                  G4ProcessType theType = fParallel);
+    virtual ~GRParallelWorldBiasingProcess();
 
-private:
-  G4ParticleChange* particleChange;
-  G4ParticleChangeForNothing* emptyParticleChange;
+    G4VParticleChange* PostStepDoIt(const G4Track&, const G4Step&);
 
+  private:
+    G4ParticleChange* particleChange;
+    G4ParticleChangeForNothing* emptyParticleChange;
 };
 
 #endif

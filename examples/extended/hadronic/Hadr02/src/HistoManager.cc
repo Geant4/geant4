@@ -88,7 +88,8 @@ HistoManager* HistoManager::fManager = 0;
 
 HistoManager* HistoManager::GetPointer()
 {
-  if (!fManager) {
+  if (!fManager)
+  {
     static HistoManager manager;
     fManager = &manager;
   }
@@ -190,7 +191,8 @@ void HistoManager::BeginOfRun()
   BookHisto();
   fHisto->Book();
 
-  if (fVerbose > 0) {
+  if (fVerbose > 0)
+  {
     G4cout << "HistoManager: Histograms are booked and run has been started" << G4endl
            << "  BeginOfRun (After fHisto->book)" << G4endl;
   }
@@ -206,7 +208,8 @@ void HistoManager::EndOfRun()
   G4cout << "========================================================" << G4endl;
 
   G4double x = (G4double)fNevt;
-  if (fNevt > 0) {
+  if (fNevt > 0)
+  {
     x = 1.0 / x;
   }
 
@@ -256,13 +259,15 @@ void HistoManager::EndOfRun()
   G4cout << G4endl;
 
   // normalise histograms
-  for (G4int i = 0; i < fNHisto; i++) {
+  for (G4int i = 0; i < fNHisto; i++)
+  {
     fHisto->ScaleH1(i, x);
   }
   // will work only for pure material - 1 element
   //  G4cout << fMaterial << G4endl;
   G4double F = 1000 / (fLength * barn * fMaterial->GetTotNbOfAtomsPerVolume());
-  if (F > 0.0) {
+  if (F > 0.0)
+  {
     fHisto->ScaleH1(16, F);
     fHisto->ScaleH1(20, F);
   }
@@ -295,7 +300,8 @@ void HistoManager::ScoreNewTrack(const G4Track* track)
   G4double e = track->GetKineticEnergy();
 
   // Primary track
-  if (0 == track->GetParentID()) {
+  if (0 == track->GetParentID())
+  {
     fPrimaryKineticEnergy = e;
     fPrimaryDef = pd;
     G4ThreeVector dir = track->GetMomentumDirection();
@@ -306,83 +312,102 @@ void HistoManager::ScoreNewTrack(const G4Track* track)
 
     // Secondary track
   }
-  else {
-    if (1 < fVerbose) {
+  else
+  {
+    if (1 < fVerbose)
+    {
       G4cout << "=== Secondary " << name << " kinE(GeV)= " << e / GeV
              << "; m(GeV)= " << pd->GetPDGMass() / GeV << "; pos(mm)= " << track->GetPosition() / mm
              << ";  dir= " << track->GetMomentumDirection() << G4endl;
     }
     e = std::log10(e / GeV);
-    if (pd == G4Gamma::Gamma()) {
+    if (pd == G4Gamma::Gamma())
+    {
       fNgam++;
       fHisto->Fill(1, e, 1.0);
     }
-    else if (pd == G4Electron::Electron()) {
+    else if (pd == G4Electron::Electron())
+    {
       fNelec++;
       fHisto->Fill(2, e, 1.0);
     }
-    else if (pd == G4Positron::Positron()) {
+    else if (pd == G4Positron::Positron())
+    {
       fNposit++;
       fHisto->Fill(3, e, 1.0);
     }
-    else if (pd == G4Proton::Proton()) {
+    else if (pd == G4Proton::Proton())
+    {
       fNproton++;
       fHisto->Fill(4, e, 1.0);
     }
-    else if (pd == fNeutron) {
+    else if (pd == fNeutron)
+    {
       fNneutron++;
       fHisto->Fill(5, e, 1.0);
     }
-    else if (pd == G4AntiProton::AntiProton()) {
+    else if (pd == G4AntiProton::AntiProton())
+    {
       fNaproton++;
     }
-    else if (pd == G4PionPlus::PionPlus()) {
+    else if (pd == G4PionPlus::PionPlus())
+    {
       fNcpions++;
       fHisto->Fill(6, e, 1.0);
       fHisto->Fill(14, e, 1.0);
     }
-    else if (pd == G4PionMinus::PionMinus()) {
+    else if (pd == G4PionMinus::PionMinus())
+    {
       fNcpions++;
       fHisto->Fill(6, e, 1.0);
       fHisto->Fill(15, e, 1.0);
     }
-    else if (pd == G4PionZero::PionZero()) {
+    else if (pd == G4PionZero::PionZero())
+    {
       fNpi0++;
       fHisto->Fill(7, e, 1.0);
     }
-    else if (pd == G4KaonPlus::KaonPlus() || pd == G4KaonMinus::KaonMinus()) {
+    else if (pd == G4KaonPlus::KaonPlus() || pd == G4KaonMinus::KaonMinus())
+    {
       fNkaons++;
       fHisto->Fill(8, e, 1.0);
     }
-    else if (pd == G4KaonZeroShort::KaonZeroShort() || pd == G4KaonZeroLong::KaonZeroLong()) {
+    else if (pd == G4KaonZeroShort::KaonZeroShort() || pd == G4KaonZeroLong::KaonZeroLong())
+    {
       fNkaons++;
       fHisto->Fill(9, e, 1.0);
     }
-    else if (pd == G4Deuteron::Deuteron() || pd == G4Triton::Triton()) {
+    else if (pd == G4Deuteron::Deuteron() || pd == G4Triton::Triton())
+    {
       fNdeut++;
       fHisto->Fill(10, e, 1.0);
     }
-    else if (pd == G4He3::He3() || pd == G4Alpha::Alpha()) {
+    else if (pd == G4He3::He3() || pd == G4Alpha::Alpha())
+    {
       fNalpha++;
       fHisto->Fill(11, e, 1.0);
     }
-    else if (pd->GetParticleType() == "nucleus") {
+    else if (pd->GetParticleType() == "nucleus")
+    {
       fNions++;
       fHisto->Fill(12, e, 1.0);
       G4double Z = pd->GetPDGCharge() / eplus;
       G4double A = (G4double)pd->GetBaryonNumber();
-      if (e > 0.0) {
+      if (e > 0.0)
+      {
         fHisto->Fill(16, Z, 1.0);
         fHisto->Fill(17, A, 1.0);
       }
-      else {
+      else
+      {
         fHisto->Fill(18, Z, 1.0);
         fHisto->Fill(19, A, 1.0);
       }
       fHisto->Fill(20, Z, 1.0);
       fHisto->Fill(21, A, 1.0);
     }
-    else if (pd == G4MuonPlus::MuonPlus() || pd == G4MuonMinus::MuonMinus()) {
+    else if (pd == G4MuonPlus::MuonPlus() || pd == G4MuonMinus::MuonMinus())
+    {
       fNmuons++;
       fHisto->Fill(13, e, 1.0);
     }
@@ -396,7 +421,8 @@ void HistoManager::AddTargetStep(const G4Step* step)
   ++fNstep;
   G4double edep = step->GetTotalEnergyDeposit();
 
-  if (edep > 0.0) {
+  if (edep > 0.0)
+  {
     G4ThreeVector pos =
       (step->GetPreStepPoint()->GetPosition() + step->GetPostStepPoint()->GetPosition()) * 0.5;
 
@@ -406,7 +432,8 @@ void HistoManager::AddTargetStep(const G4Step* step)
     fEdepEvt += edep;
     fHisto->Fill(0, z, edep);
 
-    if (1 < fVerbose) {
+    if (1 < fVerbose)
+    {
       const G4Track* track = step->GetTrack();
       G4cout << "HistoManager::AddEnergy: e(keV)= " << edep / keV << "; z(mm)= " << z / mm
              << "; step(mm)= " << step->GetStepLength() / mm << " by "
@@ -435,11 +462,13 @@ void HistoManager::Fill(G4int id, G4double x, G4double w)
 
 void HistoManager::SetIonPhysics(const G4String& nam)
 {
-  if (fIonPhysics) {
+  if (fIonPhysics)
+  {
     G4cout << "### HistoManager WARNING: Ion Physics is already defined: <" << nam
            << "> is ignored!" << G4endl;
   }
-  else if (nam == "HIJING") {
+  else if (nam == "HIJING")
+  {
 #ifdef G4_USE_HIJING
     fIonPhysics = new IonHIJINGPhysics();
     fPhysList->ReplacePhysics(fIonPhysics);
@@ -449,7 +478,8 @@ void HistoManager::SetIonPhysics(const G4String& nam)
     G4cout << "Error: Ion Physics HIJING is requested but is not available" << G4endl;
 #endif
   }
-  else if (nam == "UrQMD") {
+  else if (nam == "UrQMD")
+  {
 #ifdef G4_USE_URQMD
     fIonPhysics = new IonUrQMDPhysics(1);
     fPhysList->ReplacePhysics(fIonPhysics);
@@ -459,7 +489,8 @@ void HistoManager::SetIonPhysics(const G4String& nam)
     G4cout << "Error: Ion Physics UrQMD is requested but is not available" << G4endl;
 #endif
   }
-  else {
+  else
+  {
     G4cout << "### HistoManager WARNING: Ion Physics <" << nam << "> is unknown!" << G4endl;
   }
 }

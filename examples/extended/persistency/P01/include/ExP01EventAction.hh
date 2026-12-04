@@ -26,8 +26,8 @@
 /// \file ExP01EventAction.hh
 /// \brief Definition of the ExP01EventAction class
 
-#ifndef ExP01EventAction_h
-#define ExP01EventAction_h 1
+#ifndef EXP01EVENTACTION_H
+#define EXP01EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 

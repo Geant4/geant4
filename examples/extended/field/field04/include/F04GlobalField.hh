@@ -26,8 +26,8 @@
 /// \file F04GlobalField.hh
 /// \brief Definition of the F04GlobalField class
 
-#ifndef F04GlobalField_h
-#define F04GlobalField_h 1
+#ifndef F04GLOBALFIELD_H
+#define F04GLOBALFIELD_H
 
 #include "F04DetectorConstruction.hh"
 #include "F04ElementField.hh"

@@ -57,6 +57,8 @@
 #include "G4HelixMixedStepper.hh"
 #include "G4HelixSimpleRunge.hh"
 #include "G4ImplicitEuler.hh"
+#include "G4IntegrationDriver.hh"
+#include "G4InterpolationDriver.hh"
 #include "G4LogicalVolume.hh"
 #include "G4MagErrorStepper.hh"
 #include "G4MagHelicalStepper.hh"
@@ -75,6 +77,30 @@
 #include "G4SystemOfUnits.hh"
 #include "G4TsitourasRK45.hh"
 #include "G4VIntegrationDriver.hh"
+
+namespace
+{
+template<class Stepper, class Equation>
+G4VIntegrationDriver* CreateIntegrationDriver(Equation* equation, G4double minStep)
+{
+  auto* stepper = new Stepper(equation);
+  return new G4IntegrationDriver<Stepper>(minStep, stepper, stepper->GetNumberOfVariables());
+}
+
+template<class Stepper>
+G4VIntegrationDriver* CreateFSALIntegrationDriver(G4EquationOfMotion* equation, G4double minStep)
+{
+  auto* stepper = new Stepper(equation);
+  return new G4FSALIntegrationDriver<Stepper>(minStep, stepper, stepper->GetNumberOfVariables());
+}
+
+template<class Stepper>
+G4VIntegrationDriver* CreateInterpolationDriver(G4EquationOfMotion* equation, G4double minStep)
+{
+  auto* stepper = new Stepper(equation);
+  return new G4InterpolationDriver<Stepper>(minStep, stepper, stepper->GetNumberOfVariables());
+}
+}  // namespace
 
 //_____________________________________________________________________________
 G4FieldSetup::G4FieldSetup(const G4FieldParameters& parameters, G4Field* field, G4LogicalVolume* lv)
@@ -104,8 +130,21 @@ G4FieldSetup::G4FieldSetup(const G4FieldParameters& parameters, G4Field* field, 
 G4FieldSetup::~G4FieldSetup()
 {
   // Destructor
+
   delete fG4Field;
-  delete fChordFinder;
+
+  // G4ChordFinder owns and deletes its integration driver.
+  // Delete fDriver directly only if no chord finder took ownership.
+  if (fChordFinder != nullptr)
+  {
+    delete fChordFinder;
+  }
+  else
+  {
+    delete fDriver;
+  }
+
+  // Integration drivers do not own their steppers.
   delete fStepper;
 }
 
@@ -213,151 +252,162 @@ G4EquationOfMotion* G4FieldSetup::CreateEquation(G4EquationType equation)
 }
 
 //_____________________________________________________________________________
-G4MagIntegratorStepper* G4FieldSetup::CreateStepper(G4EquationOfMotion* equation,
-                                                    G4StepperType stepper)
+G4VIntegrationDriver* G4FieldSetup::CreateStepperAndDriver(G4EquationOfMotion* equation,
+                                                           G4StepperType stepper,
+                                                           G4FieldDriverType driver,
+                                                           G4double minStep)
 {
-  // Set the integrator of particle's equation of motion
+  // Create the integrator and preserve its concrete type in the driver.
 
   // Check steppers which require equation of motion of G4Mag_EqRhs type
   auto eqRhs = dynamic_cast<G4Mag_EqRhs*>(equation);
-  if ((eqRhs == nullptr) && (stepper > kTsitourasRK45))
+  if ((eqRhs == nullptr) && (stepper > kTsitourasRK45) && (stepper < kUserStepper))
   {
-    G4Exception("G4FieldSetup::CreateStepper:", "GeomFieldParameters0001", FatalErrorInArgument,
+    G4Exception("G4FieldSetup::CreateStepperAndDriver:", "GeomFieldParameters0001",
+                FatalErrorInArgument,
                 "The stepper type requires equation of motion of G4Mag_EqRhs type.");
+    return nullptr;
+  }
+
+  // Preserve the established automatic choice when no driver is requested.
+  if (driver == kDefaultDriver)
+  {
+    driver = (stepper >= kRK547FEq1 && stepper <= kRK547FEq3) ? kFSALIntegrationDriver
+                                                              : kIntegrationDriver;
+  }
+
+  // Drivers with additional stepper interface requirements are deliberately
+  // restricted to the combinations supported by G4FieldSetup.
+  if (driver == kFSALIntegrationDriver)
+  {
+    switch (stepper)
+    {
+      case kRK547FEq1:
+        return CreateFSALIntegrationDriver<G4RK547FEq1>(equation, minStep);
+      case kRK547FEq2:
+        return CreateFSALIntegrationDriver<G4RK547FEq2>(equation, minStep);
+      case kRK547FEq3:
+        return CreateFSALIntegrationDriver<G4RK547FEq3>(equation, minStep);
+      default:
+        G4Exception("G4FieldSetup::CreateStepperAndDriver:", "GeomFieldParameters0001",
+                    FatalErrorInArgument,
+                    "The FSAL driver requires an RK547FEq1, RK547FEq2 or RK547FEq3 stepper.");
+        return nullptr;
+    }
+  }
+
+  if (driver == kInterpolationDriver)
+  {
+    if (stepper == kDormandPrince745)
+    {
+      return CreateInterpolationDriver<G4DormandPrince745>(equation, minStep);
+    }
+    G4Exception("G4FieldSetup::CreateStepperAndDriver:", "GeomFieldParameters0001",
+                FatalErrorInArgument,
+                "The interpolation driver requires a DormandPrince745 stepper.");
+    return nullptr;
+  }
+
+  if (driver != kIntegrationDriver)
+  {
+    G4Exception("G4FieldSetup::CreateStepperAndDriver:", "GeomFieldParameters0001",
+                FatalErrorInArgument, "Incorrect field integration driver type.");
     return nullptr;
   }
 
   switch (stepper)
   {
     case kBogackiShampine23:
-      return new G4BogackiShampine23(equation);
-      break;
+      return CreateIntegrationDriver<G4BogackiShampine23>(equation, minStep);
 
     case kBogackiShampine45:
-      return new G4BogackiShampine45(equation);
-      break;
+      return CreateIntegrationDriver<G4BogackiShampine45>(equation, minStep);
 
     case kCashKarpRKF45:
-      return new G4CashKarpRKF45(equation);
-      break;
+      return CreateIntegrationDriver<G4CashKarpRKF45>(equation, minStep);
 
     case kClassicalRK4:
-      return new G4ClassicalRK4(equation);
-      break;
+      return CreateIntegrationDriver<G4ClassicalRK4>(equation, minStep);
 
     case kDoLoMcPriRK34:
-      return new G4DoLoMcPriRK34(equation);
-      break;
+      return CreateIntegrationDriver<G4DoLoMcPriRK34>(equation, minStep);
 
     case kDormandPrince745:
-      return new G4DormandPrince745(equation);
-      break;
+      return CreateIntegrationDriver<G4DormandPrince745>(equation, minStep);
 
     case kDormandPrinceRK56:
-      return new G4DormandPrinceRK56(equation);
-      break;
+      return CreateIntegrationDriver<G4DormandPrinceRK56>(equation, minStep);
 
     case kDormandPrinceRK78:
-      return new G4DormandPrinceRK78(equation);
-      break;
+      return CreateIntegrationDriver<G4DormandPrinceRK78>(equation, minStep);
 
     case kExplicitEuler:
-      return new G4ExplicitEuler(equation);
-      break;
+      return CreateIntegrationDriver<G4ExplicitEuler>(equation, minStep);
 
     case kImplicitEuler:
-      return new G4ImplicitEuler(equation);
-      break;
+      return CreateIntegrationDriver<G4ImplicitEuler>(equation, minStep);
 
     case kSimpleHeum:
-      return new G4SimpleHeum(equation);
-      break;
+      return CreateIntegrationDriver<G4SimpleHeum>(equation, minStep);
 
     case kSimpleRunge:
-      return new G4SimpleRunge(equation);
-      break;
+      return CreateIntegrationDriver<G4SimpleRunge>(equation, minStep);
 
     case kTsitourasRK45:
-      return new G4TsitourasRK45(equation);
-      break;
+      return CreateIntegrationDriver<G4TsitourasRK45>(equation, minStep);
 
     case kConstRK4:
-      return new G4ConstRK4(eqRhs);
-      break;
+      return CreateIntegrationDriver<G4ConstRK4>(eqRhs, minStep);
 
     case kExactHelixStepper:
-      return new G4ExactHelixStepper(eqRhs);
-      break;
+      return CreateIntegrationDriver<G4ExactHelixStepper>(eqRhs, minStep);
 
     case kHelixExplicitEuler:
-      return new G4HelixExplicitEuler(eqRhs);
-      break;
+      return CreateIntegrationDriver<G4HelixExplicitEuler>(eqRhs, minStep);
 
     case kHelixHeum:
-      return new G4HelixHeum(eqRhs);
-      break;
+      return CreateIntegrationDriver<G4HelixHeum>(eqRhs, minStep);
 
     case kHelixImplicitEuler:
-      return new G4HelixImplicitEuler(eqRhs);
-      break;
+      return CreateIntegrationDriver<G4HelixImplicitEuler>(eqRhs, minStep);
 
     case kHelixMixedStepper:
-      return new G4HelixMixedStepper(eqRhs);
-      break;
+      return CreateIntegrationDriver<G4HelixMixedStepper>(eqRhs, minStep);
 
     case kHelixSimpleRunge:
-      return new G4HelixSimpleRunge(eqRhs);
-      break;
+      return CreateIntegrationDriver<G4HelixSimpleRunge>(eqRhs, minStep);
 
     case kNystromRK4:
-      return new G4NystromRK4(eqRhs);
-      break;
+      return CreateIntegrationDriver<G4NystromRK4>(eqRhs, minStep);
 
     case kRKG3Stepper:
-      return new G4RKG3_Stepper(eqRhs);
-      break;
+      return CreateIntegrationDriver<G4RKG3_Stepper>(eqRhs, minStep);
+
+    case kRK547FEq1:
+      return CreateIntegrationDriver<G4RK547FEq1>(equation, minStep);
+
+    case kRK547FEq2:
+      return CreateIntegrationDriver<G4RK547FEq2>(equation, minStep);
+
+    case kRK547FEq3:
+      return CreateIntegrationDriver<G4RK547FEq3>(equation, minStep);
+
     case kUserStepper:
       // nothing to be done
       return nullptr;
-      break;
 
     // templated steppers
     case kTCashKarpRKF45:
     case kTDormandPrince45:
     case kTMagErrorStepper:
     case kQSStepper:
-      G4Exception("G4FieldSetup::CreateStepper:", "GeomFieldParameters0001", FatalErrorInArgument,
+      G4Exception("G4FieldSetup::CreateStepperAndDriver:", "GeomFieldParameters0001",
+                  FatalErrorInArgument,
                   "Limitation: Templated steppers not supported in G4FieldBuilder");
       return nullptr;
-      break;
 
     default:
-      G4Exception("G4FieldSetup::CreateStepper:", "GeomFieldParameters0001", FatalErrorInArgument,
-                  "Incorrect stepper type.");
-      return nullptr;
-  }
-}
-
-//_____________________________________________________________________________
-G4VIntegrationDriver* G4FieldSetup::CreateFSALStepperAndDriver(G4EquationOfMotion* equation,
-                                                               G4StepperType stepperType,
-                                                               G4double minStep)
-{
-  // Set the FSAL integrator of particle's equation of motion
-
-  switch (stepperType)
-  {
-    case kRK547FEq1:
-      return new G4FSALIntegrationDriver<G4RK547FEq1>(minStep, new G4RK547FEq1(equation));
-
-    case kRK547FEq2:
-      return new G4FSALIntegrationDriver<G4RK547FEq2>(minStep, new G4RK547FEq2(equation));
-
-    case kRK547FEq3:
-      return new G4FSALIntegrationDriver<G4RK547FEq3>(minStep, new G4RK547FEq3(equation));
-
-    default:
-      G4Exception("G4FieldSetup::CreateFSALStepperAndDriver", "GeomFieldParameters0001",
+      G4Exception("G4FieldSetup::CreateStepperAndDriver:", "GeomFieldParameters0001",
                   FatalErrorInArgument, "Incorrect stepper type.");
       return nullptr;
   }
@@ -390,28 +440,27 @@ void G4FieldSetup::CreateStepper()
   if (fParameters.GetStepperType() == kUserStepper)
   {
     // User stepper
+    if (fParameters.GetDriverType() != kDefaultDriver
+        && fParameters.GetDriverType() != kIntegrationDriver)
+    {
+      G4Exception("G4FieldSetup::CreateStepper:", "GeomFieldParameters0001", FatalErrorInArgument,
+                  "A user-provided stepper supports only the Default or Integration driver.");
+      return;
+    }
+    fDriver = nullptr;
     fStepper = fParameters.GetUserStepper();
   }
-  else if (fParameters.GetStepperType() >= kRK547FEq1)
+  else
   {
-    // FSAL stepper
-    delete fDriver;
+    // Built-in stepper and type-specific driver
     delete fStepper;
-    fDriver = nullptr;
     fStepper = nullptr;
-    fDriver = CreateFSALStepperAndDriver(fEquation, fParameters.GetStepperType(),
-                                         fParameters.GetMinimumStep());
+    fDriver = CreateStepperAndDriver(fEquation, fParameters.GetStepperType(),
+                                     fParameters.GetDriverType(), fParameters.GetMinimumStep());
     if (fDriver != nullptr)
     {
       fStepper = fDriver->GetStepper();
     }
-  }
-  else
-  {
-    // Normal stepper
-    delete fStepper;
-    fStepper = nullptr;
-    fStepper = CreateStepper(fEquation, fParameters.GetStepperType());
   }
 }
 
@@ -419,22 +468,19 @@ void G4FieldSetup::CreateStepper()
 void G4FieldSetup::CreateChordFinder()
 {
   // Chord finder
-  if (fParameters.GetFieldType() == kMagnetic)
+  if (fDriver != nullptr)
   {
-    if (fDriver != nullptr)
-    {
-      fChordFinder = new G4ChordFinder(fDriver);
-    }
-    else
-    {
-      // Chord finder
-      fChordFinder = new G4ChordFinder(static_cast<G4MagneticField*>(fG4Field),
-                                       fParameters.GetMinimumStep(), fStepper);
-    }
-    fChordFinder->SetDeltaChord(fParameters.GetDeltaChord());
+    fChordFinder = new G4ChordFinder(fDriver);
+  }
+  else if (fParameters.GetFieldType() == kMagnetic)
+  {
+    // Polymorphic fallback for a user-provided stepper
+    fChordFinder = new G4ChordFinder(static_cast<G4MagneticField*>(fG4Field),
+                                     fParameters.GetMinimumStep(), fStepper);
   }
   else if (fParameters.GetFieldType() == kElectroMagnetic)
   {
+    // Legacy polymorphic fallback for a user-provided stepper
     auto intDriver =
       new G4MagInt_Driver(fParameters.GetMinimumStep(), fStepper, fStepper->GetNumberOfVariables());
     if (intDriver != nullptr)
@@ -442,6 +488,10 @@ void G4FieldSetup::CreateChordFinder()
       // Chord finder
       fChordFinder = new G4ChordFinder(intDriver);
     }
+  }
+  if (fChordFinder != nullptr)
+  {
+    fChordFinder->SetDeltaChord(fParameters.GetDeltaChord());
   }
 }
 
@@ -465,19 +515,23 @@ void G4FieldSetup::UpdateFieldManager()
 void G4FieldSetup::Clear()
 {
   // First clean up previous state.
-  delete fChordFinder;
+  if (fChordFinder != nullptr)
+  {
+    delete fChordFinder;
+  }
+  else
+  {
+    delete fDriver;
+  }
   fChordFinder = nullptr;
+  fDriver = nullptr;
 
   if (fG4Field == nullptr)
   {
     delete fEquation;
-    delete fDriver;
     delete fStepper;
-    delete fChordFinder;
     fEquation = nullptr;
-    fDriver = nullptr;
     fStepper = nullptr;
-    fChordFinder = nullptr;
     fFieldManager->SetChordFinder(fChordFinder);
     fFieldManager->SetDetectorField(fG4Field);
   }
@@ -527,7 +581,8 @@ void G4FieldSetup::PrintInfo(G4int verboseLevel, const G4String& about)
   }
 
   G4cout << fieldType << " field " << about << " with stepper ";
-  G4cout << G4FieldParameters::StepperTypeName(fParameters.GetStepperType()) << G4endl;
+  G4cout << G4FieldParameters::StepperTypeName(fParameters.GetStepperType()) << " and driver ";
+  G4cout << G4FieldParameters::DriverTypeName(fParameters.GetDriverType()) << G4endl;
 
   if (verboseLevel > 1)
   {

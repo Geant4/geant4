@@ -71,7 +71,8 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  if (fRandomDirection) {
+  if (fRandomDirection)
+  {
     G4double theta = CLHEP::halfpi * G4UniformRand();
     G4double phi = CLHEP::twopi * G4UniformRand();
     G4double x = std::cos(theta);
@@ -80,7 +81,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
     G4ThreeVector dir(x, y, z);
     fParticleGun->SetParticleMomentumDirection(dir);
   }
-  if (fParticleGun->GetParticleDefinition() == G4OpticalPhoton::OpticalPhotonDefinition()) {
+  if (fParticleGun->GetParticleDefinition() == G4OpticalPhoton::OpticalPhotonDefinition())
+  {
     if (fPolarized)
       SetOptPhotonPolar(fPolarization);
     else
@@ -101,7 +103,8 @@ void PrimaryGeneratorAction::SetOptPhotonPolar()
 
 void PrimaryGeneratorAction::SetOptPhotonPolar(G4double angle)
 {
-  if (fParticleGun->GetParticleDefinition() != G4OpticalPhoton::OpticalPhotonDefinition()) {
+  if (fParticleGun->GetParticleDefinition() != G4OpticalPhoton::OpticalPhotonDefinition())
+  {
     G4ExceptionDescription ed;
     ed << "The particleGun is not an opticalphoton.";
     G4Exception("PrimaryGeneratorAction::SetOptPhotonPolar", "OpNovice2_004", JustWarning, ed);

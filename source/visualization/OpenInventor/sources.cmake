@@ -63,7 +63,7 @@ geant4_module_link_libraries(G4OpenInventor
 
 # UNIX Only (Xt) sources
 if(GEANT4_USE_INVENTOR_XT)
-  geant4_module_sources(G4OpenInventor 
+  geant4_module_sources(G4OpenInventor
     PUBLIC_HEADERS
       G4OpenInventorX.hh
       G4OpenInventorXt.hh
@@ -89,7 +89,7 @@ if(GEANT4_USE_INVENTOR_XT)
       G4OpenInventorXtExtendedViewer.cc
       G4OpenInventorXtViewer.cc
       wheelmouse.cc )
-  
+
   geant4_module_compile_definitions(G4OpenInventor
     PUBLIC G4VIS_USE_OIX
     PRIVATE G4VIS_BUILD_OIX_DRIVER)
@@ -142,8 +142,8 @@ if(GEANT4_USE_INVENTOR_WIN)
     SOURCES
       G4OpenInventorWin.cc
       G4OpenInventorWinViewer.cc)
-  
+
   geant4_module_compile_definitions(G4OpenInventor PUBLIC G4VIS_USE_OIWIN32)
-  
+
   geant4_module_link_libraries(G4OpenInventor PRIVATE SoWin::SoWin OpenGL::GL)
 endif()

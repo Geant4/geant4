@@ -26,8 +26,8 @@
 /// \file RE06Run.hh
 /// \brief Definition of the RE06Run class
 
-#ifndef RE06Run_h
-#define RE06Run_h 1
+#ifndef RE06RUN_H
+#define RE06RUN_H
 
 #include "G4Run.hh"
 #include "G4THitsMap.hh"

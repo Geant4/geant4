@@ -63,7 +63,8 @@ inline G4bool G4RootPNtupleManager::FillNtupleTColumn(G4int ntupleId, G4int colu
   }
 
   auto icolumn = ntuple->columns()[index];
-  auto column = dynamic_cast<tools::wroot::base_pntuple::column_string*>(icolumn);
+  using ColumnType = tools::wroot::base_pntuple::column_string;
+  auto column = static_cast<ColumnType*>(icolumn->cast(ColumnType::id_class()));
   if (column == nullptr)
   {
     G4Analysis::Warn(" Column type does not match: ntupleId " + to_string(ntupleId) + " columnId "
@@ -121,7 +122,8 @@ G4bool G4RootPNtupleManager::FillNtupleTColumn(G4int ntupleId, G4int columnId, c
   auto icolumn = ntuple->columns()[index];
 
   // get column and check its type
-  auto column = dynamic_cast<tools::wroot::base_pntuple::column<T>*>(icolumn);
+  using ColumnType = tools::wroot::base_pntuple::column<T>;
+  auto column = static_cast<ColumnType*>(icolumn->cast(ColumnType::id_class()));
   if (!column)
   {
     G4Analysis::Warn(" Column type does not match: ntupleId " + to_string(ntupleId) + " columnId "

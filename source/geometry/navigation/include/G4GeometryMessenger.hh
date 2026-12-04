@@ -92,6 +92,7 @@ class G4GeometryMessenger : public G4UImessenger
 
     G4UIdirectory *geodir, *navdir, *testdir;
     G4UIcmdWithABool *chkCmd, *pchkCmd, *verCmd, *parCmd;
+    G4UIcmdWithABool *serialMassCmd, *serialSurfaceCmd, *serialOverlapsCmd;
     G4UIcmdWithoutParameter* resCmd;
     G4UIcmdWithAString* recCmd;
     G4UIcmdWithADoubleAndUnit* tolCmd;

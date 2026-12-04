@@ -26,8 +26,8 @@
 /// \file DicomVFileImage.hh
 /// \brief Definition of the DicomVFileImage class
 
-#ifndef DicomVFileImage__HH
-#define DicomVFileImage__HH
+#ifndef DICOMVFILEIMAGE__HH
+#define DICOMVFILEIMAGE__HH
 
 #include "DicomFileMgr.hh"
 #include "DicomVFile.hh"
@@ -111,7 +111,8 @@ class DicomVFileImage : public DicomVFile
 template<typename T>
 inline bool DicomVFileImage::CheckConsistency(const T& val1, const T& val2, G4String category)
 {
-  if (val1 != val2) {
+  if (val1 != val2)
+  {
     G4Exception("DicomVFileImager::CheckConsistency",
                 "Consistency Mismatch : Keeping previous value if nonzero", JustWarning,
                 category.c_str());

@@ -30,11 +30,12 @@
 // Geant4 Contributors: J. Allison and S. Guatelli
 //
 
-#ifndef TETPSEnergyDeposit_h
-#define TETPSEnergyDeposit_h 1
+#ifndef TETPSENERGYDEPOSIT_H
+#define TETPSENERGYDEPOSIT_H
+
+#include "TETModelImport.hh"
 
 #include "G4PSEnergyDeposit.hh"
-#include "TETModelImport.hh"
 
 // *********************************************************************
 // This is the scorer based on G4PSEnergyDeposit class.
@@ -44,16 +45,15 @@
 
 class TETPSEnergyDeposit : public G4PSEnergyDeposit
 {
- public:
- explicit TETPSEnergyDeposit(G4String name,TETModelImport* _tetData);
- virtual ~TETPSEnergyDeposit() = default;
+  public:
+    explicit TETPSEnergyDeposit(G4String name, TETModelImport* _tetData);
+    virtual ~TETPSEnergyDeposit() = default;
 
- protected:
- virtual G4int GetIndex(G4Step*);
+  protected:
+    virtual G4int GetIndex(G4Step*);
 
- private:
- TETModelImport* fTetData;
+  private:
+    TETModelImport* fTetData;
 };
 
 #endif
-

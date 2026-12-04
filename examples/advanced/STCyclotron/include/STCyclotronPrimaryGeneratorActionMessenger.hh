@@ -26,30 +26,27 @@
 //  Author: F. Poignant, floriane.poignant@gmail.com
 //
 
-#ifndef STCyclotronPrimaryGeneratorActionMessenger_h
-#define STCyclotronPrimaryGeneratorActionMessenger_h 1
+#ifndef STCYCLOTRONPRIMARYGENERATORACTIONMESSENGER_H
+#define STCYCLOTRONPRIMARYGENERATORACTIONMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class STCyclotronPrimaryGeneratorAction;
 class G4UIdirectory;
 class G4UIcmdWithADouble;
 
-class STCyclotronPrimaryGeneratorActionMessenger: public G4UImessenger
+class STCyclotronPrimaryGeneratorActionMessenger : public G4UImessenger
 {
-public:
-  STCyclotronPrimaryGeneratorActionMessenger(STCyclotronPrimaryGeneratorAction*);
-  ~STCyclotronPrimaryGeneratorActionMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-private:
+  public:
+    STCyclotronPrimaryGeneratorActionMessenger(STCyclotronPrimaryGeneratorAction*);
+    ~STCyclotronPrimaryGeneratorActionMessenger();
 
-  STCyclotronPrimaryGeneratorAction* fG4Primary;
-  G4UIdirectory *fBeamCurrent; 
-  G4UIcmdWithADouble *fChangeBeamCurrentCmd; 
+    void SetNewValue(G4UIcommand*, G4String);
 
+  private:
+    STCyclotronPrimaryGeneratorAction* fG4Primary;
+    G4UIdirectory* fBeamCurrent;
+    G4UIcmdWithADouble* fChangeBeamCurrentCmd;
 };
 #endif
-

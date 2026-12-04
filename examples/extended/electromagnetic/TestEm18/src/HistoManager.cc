@@ -59,8 +59,8 @@ void HistoManager::Book()
     "energy transfered to secondaries by Bremsstrahlung",  // 4
     "energy transfered to secondaries by (e+,e-) production",  // 5
     "total energy transfered to secondaries",  // 6
-    "total energy lost by primary track",  // 7
-    "total energy lost by primary track from energy balance",  // 8
+    "total kinetic energy lost by primary track",  // 7
+    "total kinetic energy lost by primary track from energy balance",  // 8
     "energy continuously deposited along secondary tracks",  // 9
     "total energy deposited",  // 10
     "energy spectrum of gamma",  // 11
@@ -75,7 +75,8 @@ void HistoManager::Book()
 
   // Create all histograms as inactivated
   // as we have not yet set nbins, vmin, vmax
-  for (G4int k = 0; k < kMaxHisto; k++) {
+  for (G4int k = 0; k < kMaxHisto; k++)
+  {
     G4int ih = analysisManager->CreateH1(id[k], title[k], nbins, vmin, vmax);
     analysisManager->SetH1Activation(ih, false);
   }

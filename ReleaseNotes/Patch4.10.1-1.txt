@@ -144,7 +144,7 @@ List of fixes included in this public patch since the public release 10.1:
   o Materials:
     ---------
     + G4Material, G4NistManager, G4NistMaterialBuilder, G4IonisParamMat:
-      introduced NTP_Temperature=20C; set this temperature as default for 
+      introduced NTP_Temperature=20C; set this temperature as default for
       all materials instead of STP_Temperature. No effects in results expected.
       Addressing problem report #1704.
     + G4Material, G4Element, G4Isotope: make arguments of stream operators const.
@@ -232,7 +232,7 @@ List of fixes included in this public patch since the public release 10.1:
     + models/de_excitation:
       o G4VGammaDeexcitation::GenerateGamma(): take into account atomic bond
         energy for computation of transition energy and kinematics in the case
-        of internal conversion. 
+        of internal conversion.
       o G4VGammaDeexcitation, G4DiscreteGammaDeexcitation, G4PhotonEvaporation:
         changed default set of parameters: ICM disabled; time limit for isomere
         production is set to DBL_MAX; sampling of gamma decay of long-lived
@@ -267,7 +267,7 @@ List of fixes included in this public patch since the public release 10.1:
       o Fix for rare crash in G4LundStringFragmentation in the case of
         anti-sigma+ capture at rest on hydrogen.
     + stopping:
-      o G4HadronStoppingProcess, G4MuonMinusBoundDecay: fixed time of muon 
+      o G4HadronStoppingProcess, G4MuonMinusBoundDecay: fixed time of muon
         nuclear capture secondaries. Addressing problem report #1695.
       o Define index in the model cathalog inside PreparePhysicsTable() to
         avoid bad interference with EM physics.
@@ -348,7 +348,7 @@ List of fixes included in this public patch since the public release 10.1:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.1.
   o  Technical notes distributed for release 10.1 are also applicable and

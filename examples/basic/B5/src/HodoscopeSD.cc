@@ -53,7 +53,8 @@ HodoscopeSD::HodoscopeSD(G4String name) : G4VSensitiveDetector(name)
 void HodoscopeSD::Initialize(G4HCofThisEvent* hce)
 {
   fHitsCollection = new HodoscopeHitsCollection(SensitiveDetectorName, collectionName[0]);
-  if (fHCID < 0) {
+  if (fHCID < 0)
+  {
     fHCID = G4SDManager::GetSDMpointer()->GetCollectionID(fHitsCollection);
   }
   hce->AddHitsCollection(fHCID, fHitsCollection);
@@ -73,20 +74,25 @@ G4bool HodoscopeSD::ProcessHits(G4Step* step, G4TouchableHistory*)
 
   // check if this finger already has a hit
   auto ix = -1;
-  for (std::size_t i = 0; i < fHitsCollection->entries(); ++i) {
-    if ((*fHitsCollection)[i]->GetID() == copyNo) {
+  for (std::size_t i = 0; i < fHitsCollection->entries(); ++i)
+  {
+    if ((*fHitsCollection)[i]->GetID() == copyNo)
+    {
       ix = static_cast<G4int>(i);
       break;
     }
   }
 
-  if (ix >= 0) {
+  if (ix >= 0)
+  {
     // if it has, then take the earlier time
-    if ((*fHitsCollection)[ix]->GetTime() > hitTime) {
+    if ((*fHitsCollection)[ix]->GetTime() > hitTime)
+    {
       (*fHitsCollection)[ix]->SetTime(hitTime);
     }
   }
-  else {
+  else
+  {
     // if not, create a new hit and set it to the collection
     auto hit = new HodoscopeHit(copyNo, hitTime);
     auto physical = touchable->GetVolume();

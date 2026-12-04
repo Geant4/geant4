@@ -181,7 +181,8 @@ G4ThreadLocal G4UniformGravityField* ExUCNDetectorConstruction::fField = 0;
 
 void ExUCNDetectorConstruction::ConstructSDandField()
 {
-  if (!fField) {
+  if (!fField)
+  {
     fField = new G4UniformGravityField();
 
     G4RepleteEofM* equation = new G4RepleteEofM(fField);

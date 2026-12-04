@@ -26,8 +26,8 @@
 /// \file ExN04StackingActionMessenger.hh
 /// \brief Definition of the ExN04StackingActionMessenger class
 
-#ifndef ExN04StackingActionMessenger_h
-#define ExN04StackingActionMessenger_h 1
+#ifndef EXN04STACKINGACTIONMESSENGER_H
+#define EXN04STACKINGACTIONMESSENGER_H
 
 class ExN04StackingAction;
 class G4UIcmdWithAnInteger;

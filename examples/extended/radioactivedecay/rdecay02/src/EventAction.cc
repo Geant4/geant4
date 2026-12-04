@@ -54,11 +54,13 @@ void EventAction::AddEdep(G4int iVol, G4double edep, G4double time, G4double wei
   const G4double TimeWindow(1 * microsecond);
   if (std::fabs(time - fTime0) > TimeWindow) return;
 
-  if (iVol == 1) {
+  if (iVol == 1)
+  {
     fEdep1 += edep;
     fWeight1 += edep * weight;
   }
-  if (iVol == 2) {
+  if (iVol == 2)
+  {
     fEdep2 += edep;
     fWeight2 += edep * weight;
   }
@@ -75,14 +77,16 @@ void EventAction::EndOfEventAction(const G4Event*)
 
   // pulse height in target
   //
-  if (fEdep1 > 0.) {
+  if (fEdep1 > 0.)
+  {
     fWeight1 /= fEdep1;
     analysisManager->FillH1(0, fEdep1, fWeight1);
   }
 
   // pulse height in detector
   //
-  if (fEdep2 > 0.) {
+  if (fEdep2 > 0.)
+  {
     fWeight2 /= fEdep2;
     analysisManager->FillH1(1, fEdep2, fWeight2);
   }

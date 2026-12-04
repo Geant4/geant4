@@ -43,10 +43,7 @@
 #include "G4SystemOfUnits.hh"
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-ActionInitialization::ActionInitialization()
-  : G4VUserActionInitialization()
-{}
-
+ActionInitialization::ActionInitialization() : G4VUserActionInitialization() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -62,21 +59,25 @@ void ActionInitialization::Build() const
   SteppingAction* pSteppingAction = new SteppingAction();
   SetUserAction(pSteppingAction);
   SetUserAction(new StackingAction());
-  if (G4DNAChemistryManager::IsActivated()) {
+  if (G4DNAChemistryManager::IsActivated())
+  {
     G4Scheduler::Instance()->SetUserAction(new TimeStepAction());
     // stop at this time
     G4Scheduler::Instance()->SetEndTime(2.5 * nanosecond);
     G4Scheduler::Instance()->SetVerbose(1);
     ITTrackingInteractivity* itInteractivity = new ITTrackingInteractivity();
     G4Scheduler::Instance()->SetInteractivity(itInteractivity);
-    auto pDetector = static_cast<const DetectorConstruction*>
-                    (G4RunManager::GetRunManager()->GetUserDetectorConstruction());
-    if (pDetector) {
+    auto pDetector = static_cast<const DetectorConstruction*>(
+      G4RunManager::GetRunManager()->GetUserDetectorConstruction());
+    if (pDetector)
+    {
       G4DNAChemistryManager::Instance()->SetGun(pDetector->GetGun());
-    } else {
+    }
+    else
+    {
       G4ExceptionDescription msg;
       msg << "DetectorConstruction instance must be created beforehand!";
-      G4Exception("ActionInitialization::Build()", "ActionInit01", FatalException,msg);
+      G4Exception("ActionInitialization::Build()", "ActionInit01", FatalException, msg);
     }
   }
 }

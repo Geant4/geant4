@@ -65,14 +65,16 @@ DicomPhantomZSliceHeader::DicomPhantomZSliceHeader(std::ifstream& fin)
   G4cout << " DicomPhantomZSliceHeader reading number of materials " << nmate << G4endl;
 #endif
 
-  for (G4int im = 0; im < nmate; im++) {
+  for (G4int im = 0; im < nmate; im++)
+  {
     fin >> mateindex >> matename;
 #ifdef G4VERBOSE
     // G4cout << " DicomPhantomZSliceHeader reading material "
     //  << im << " : "<< mateindex << "  " << matename << G4endl;
 #endif
 
-    if (!CheckMaterialExists(matename)) {
+    if (!CheckMaterialExists(matename))
+    {
       G4Exception("DicomPhantomZSliceHeader::DicomPhantomZSliceHeader",
                   "A material is found in file that is not built in the C++ code",
                   FatalErrorInArgument, matename.c_str());
@@ -104,17 +106,21 @@ G4bool DicomPhantomZSliceHeader::CheckMaterialExists(const G4String& mateName)
 {
   const G4MaterialTable* matTab = G4Material::GetMaterialTable();
   std::vector<G4Material*>::const_iterator matite;
-  for (matite = matTab->begin(); matite != matTab->end(); ++matite) {
-    if ((*matite)->GetName() == mateName) {
+  for (matite = matTab->begin(); matite != matTab->end(); ++matite)
+  {
+    if ((*matite)->GetName() == mateName)
+    {
       return true;
     }
   }
 
   G4Material* g4mate = G4NistManager::Instance()->FindOrBuildMaterial(mateName);
-  if (g4mate) {
+  if (g4mate)
+  {
     return false;
   }
-  else {
+  else
+  {
     return true;
   }
 }
@@ -129,7 +135,8 @@ void DicomPhantomZSliceHeader::operator+=(const DicomPhantomZSliceHeader& rhs)
 DicomPhantomZSliceHeader DicomPhantomZSliceHeader::operator+(const DicomPhantomZSliceHeader& rhs)
 {
   //----- Check that both slices has the same dimensions
-  if (fNoVoxelsX != rhs.GetNoVoxelsX() || fNoVoxelsY != rhs.GetNoVoxelsY()) {
+  if (fNoVoxelsX != rhs.GetNoVoxelsX() || fNoVoxelsY != rhs.GetNoVoxelsY())
+  {
     G4cerr << "DicomPhantomZSliceHeader error adding two slice headers:\
         !!! Different number of voxels: "
            << "  X= " << fNoVoxelsX << " =? " << rhs.GetNoVoxelsX() << "  Y=  " << fNoVoxelsY
@@ -151,14 +158,17 @@ DicomPhantomZSliceHeader DicomPhantomZSliceHeader::operator+(const DicomPhantomZ
 
   //----- Check that both slices have the same materials
   std::vector<G4String> fMaterialNames2 = rhs.GetMaterialNames();
-  if (fMaterialNames.size() != fMaterialNames2.size()) {
+  if (fMaterialNames.size() != fMaterialNames2.size())
+  {
     G4cerr << "DicomPhantomZSliceHeader error adding two slice headers:\
         !!! Different number of materials: "
            << fMaterialNames.size() << " =? " << fMaterialNames2.size() << G4endl;
     G4Exception("DicomPhantomZSliceHeader::operator+", "", FatalErrorInArgument, "");
   }
-  for (unsigned int ii = 0; ii < fMaterialNames.size(); ii++) {
-    if (fMaterialNames[ii] != fMaterialNames2[ii]) {
+  for (unsigned int ii = 0; ii < fMaterialNames.size(); ii++)
+  {
+    if (fMaterialNames[ii] != fMaterialNames2[ii])
+    {
       G4cerr << "DicomPhantomZSliceHeader error adding two slice headers:\
             !!! Different material number "
              << ii << " : " << fMaterialNames[ii] << " =? " << fMaterialNames2[ii] << G4endl;
@@ -197,20 +207,23 @@ void DicomPhantomZSliceHeader::DumpToFile()
 
   //  May seen counter-intuitive (dumping to file you are reading from), but
   //  the reason for this is modification slice spacing
-  if (fMateIDs.size() == 0 || fValues.size() == 0) {
+  if (fMateIDs.size() == 0 || fValues.size() == 0)
+  {
     ReadDataFromFile();
   }
 
   std::ofstream out;
   out.open(fFilename.c_str());
 
-  if (!out) {
+  if (!out)
+  {
     G4String descript = "DicomPhantomZSliceHeader::DumpToFile: could not open " + fFilename;
     G4Exception(descript.c_str(), "", FatalException, "");
   }
 
   out << fMaterialNames.size() << std::endl;
-  for (unsigned int i = 0; i < fMaterialNames.size(); ++i) {
+  for (unsigned int i = 0; i < fMaterialNames.size(); ++i)
+  {
     out << i << " " << fMaterialNames.at(i) << std::endl;
   }
 
@@ -219,11 +232,13 @@ void DicomPhantomZSliceHeader::DumpToFile()
   out << fMinY << " " << fMaxY << std::endl;
   out << fMinZ << " " << fMaxZ << std::endl;
 
-  for (unsigned int i = 0; i < fMateIDs.size(); ++i) {
+  for (unsigned int i = 0; i < fMateIDs.size(); ++i)
+  {
     Print(out, fMateIDs.at(i), " ");
   }
 
-  for (unsigned int i = 0; i < fValues.size(); ++i) {
+  for (unsigned int i = 0; i < fValues.size(); ++i)
+  {
     Print(out, fValues.at(i), " ", 6);
   }
 
@@ -236,7 +251,8 @@ void DicomPhantomZSliceHeader::ReadDataFromFile()
   std::ifstream in;
   in.open(fFilename.c_str());
 
-  if (!in) {
+  if (!in)
+  {
     G4String descript = "DicomPhantomZSliceHeader::DumpToFile: could not open " + fFilename;
     G4Exception(descript.c_str(), "", FatalException, "");
   }
@@ -245,10 +261,12 @@ void DicomPhantomZSliceHeader::ReadDataFromFile()
   in >> nMaterials;
 
   fMaterialNames.resize(nMaterials, "");
-  for (G4int i = 0; i < nMaterials; ++i) {
+  for (G4int i = 0; i < nMaterials; ++i)
+  {
     G4String str1, str2;
     in >> str1 >> str2;
-    if (!IsInteger(str1)) {
+    if (!IsInteger(str1))
+    {
       G4String descript = "String : " + str1 + " supposed to be integer";
       G4Exception(
         "DicomPhantomZSliceHeader::ReadDataFromFile - error in \
@@ -256,7 +274,8 @@ void DicomPhantomZSliceHeader::ReadDataFromFile()
         "", FatalException, descript.c_str());
     }
     G4int index = G4s2n<G4int>(str1);
-    if (index > nMaterials || index < 0) {
+    if (index > nMaterials || index < 0)
+    {
       G4String descript = "Index : " + str1;
       G4Exception(
         "DicomPhantomZSliceHeader::ReadDataFromFile - error:\
@@ -294,9 +313,12 @@ void DicomPhantomZSliceHeader::ReadDataFromFile()
   fValues.clear();
   fMateIDs.resize(fNoVoxelsY * fNoVoxelsZ, std::vector<G4int>(fNoVoxelsX, 0));
   fValues.resize(fNoVoxelsY * fNoVoxelsZ, std::vector<G4double>(fNoVoxelsX, 0.));
-  for (G4int k = 0; k < fNoVoxelsZ; ++k) {
-    for (G4int j = 0; j < fNoVoxelsY; ++j) {
-      for (G4int i = 0; i < fNoVoxelsX; ++i) {
+  for (G4int k = 0; k < fNoVoxelsZ; ++k)
+  {
+    for (G4int j = 0; j < fNoVoxelsY; ++j)
+    {
+      for (G4int i = 0; i < fNoVoxelsX; ++i)
+      {
         G4int tmpMateID;
         in >> tmpMateID;
         G4int row = j * (k + 1);
@@ -305,9 +327,12 @@ void DicomPhantomZSliceHeader::ReadDataFromFile()
     }
   }
 
-  for (G4int k = 0; k < fNoVoxelsZ; ++k) {
-    for (G4int j = 0; j < fNoVoxelsY; ++j) {
-      for (G4int i = 0; i < fNoVoxelsX; ++i) {
+  for (G4int k = 0; k < fNoVoxelsZ; ++k)
+  {
+    for (G4int j = 0; j < fNoVoxelsY; ++j)
+    {
+      for (G4int i = 0; i < fNoVoxelsX; ++i)
+      {
         G4double tmpValue;
         in >> tmpValue;
         G4int row = j * (k + 1);

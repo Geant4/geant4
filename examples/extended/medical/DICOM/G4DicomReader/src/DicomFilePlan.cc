@@ -58,7 +58,8 @@ void DicomFilePlan::ReadData()
 {
   DRTPlanIOD rtplan;
   OFCondition result = rtplan.read(*theDataset);
-  if (!result.good()) {
+  if (!result.good())
+  {
     G4Exception("DicomFilePlan::ReadData", "DFS001", FatalException, result.text());
   }
   OFString fstr;
@@ -67,13 +68,15 @@ void DicomFilePlan::ReadData()
   OFVector<Float64> fvfloat;
 
   DRTFractionGroupSequence frgSeq = rtplan.getFractionGroupSequence();
-  if (frgSeq.isEmpty()) {
+  if (frgSeq.isEmpty())
+  {
     G4Exception("DicomFilePlan::ReadData", "DFS002", JustWarning,
                 "DRTFractionGroupSequence is empty");
   }
   G4cout << "@@@@@ NUMBER OF FractionSequences " << frgSeq.getNumberOfItems() << G4endl;
   frgSeq.gotoFirstItem();
-  for (size_t i1 = 0; i1 < frgSeq.getNumberOfItems(); i1++) {
+  for (size_t i1 = 0; i1 < frgSeq.getNumberOfItems(); i1++)
+  {
     DRTFractionGroupSequence::Item& rfgItem = frgSeq.getCurrentItem();
     rfgItem.getBeamDoseMeaning(fstr);
     G4cout << " " << i1 << " BeamDoseMeaning " << fstr << G4endl;
@@ -100,7 +103,8 @@ void DicomFilePlan::ReadData()
     G4cout << " @@@ NUMBER OF ReferencedBeamSequences " << refBeamSeq.getNumberOfItems() << G4endl;
 
     refBeamSeq.gotoFirstItem();
-    for (size_t i2 = 0; i2 < refBeamSeq.getNumberOfItems(); i2++) {
+    for (size_t i2 = 0; i2 < refBeamSeq.getNumberOfItems(); i2++)
+    {
       DicomBeam* db = new DicomBeam();
       theBeams.push_back(db);
       DRTReferencedBeamSequenceInRTFractionSchemeModule::Item& rbsItem =
@@ -126,12 +130,14 @@ void DicomFilePlan::ReadData()
   }
 
   DRTBeamSequence beamSeq = rtplan.getBeamSequence();
-  if (beamSeq.isEmpty()) {
+  if (beamSeq.isEmpty())
+  {
     G4Exception("DicomFilePlan::ReadData", "DFS002", JustWarning, "DRTBeamSequence is empty");
   }
   G4cout << "@@@@@ NUMBER OF BeamSequences " << beamSeq.getNumberOfItems() << G4endl;
   beamSeq.gotoFirstItem();
-  for (size_t i1 = 0; i1 < beamSeq.getNumberOfItems(); i1++) {
+  for (size_t i1 = 0; i1 < beamSeq.getNumberOfItems(); i1++)
+  {
     DicomBeam* db = theBeams[i1];
     DRTBeamSequence::Item& beamItem = beamSeq.getCurrentItem();
 
@@ -150,7 +156,8 @@ void DicomFilePlan::ReadData()
     DRTBeamLimitingDeviceSequenceInRTBeamsModule beamLDS = beamItem.getBeamLimitingDeviceSequence();
     G4cout << " @@@ NUMBER OF BeamLimitingDeviceSequence " << beamLDS.getNumberOfItems() << G4endl;
     beamLDS.gotoFirstItem();
-    for (size_t i2 = 0; i2 < beamLDS.getNumberOfItems(); i2++) {
+    for (size_t i2 = 0; i2 < beamLDS.getNumberOfItems(); i2++)
+    {
       DRTBeamLimitingDeviceSequenceInRTBeamsModule::Item bldsItem = beamLDS.getCurrentItem();
       DicomBeamDeviceRef* dbd = new DicomBeamDeviceRef(bldsItem);
       db->AddDevice(dbd);
@@ -176,7 +183,8 @@ void DicomFilePlan::ReadData()
     G4cout << " " << i1 << " NumberOfWedges " << fint << G4endl;
     DRTWedgeSequence beamWedge = beamItem.getWedgeSequence();
     beamWedge.gotoFirstItem();
-    for (size_t i2 = 0; i2 < beamWedge.getNumberOfItems(); i2++) {
+    for (size_t i2 = 0; i2 < beamWedge.getNumberOfItems(); i2++)
+    {
       DRTWedgeSequence::Item bwedItem = beamWedge.getCurrentItem();
       DicomBeamWedge* dbwed = new DicomBeamWedge(bwedItem);
       db->AddWedge(dbwed);
@@ -187,7 +195,8 @@ void DicomFilePlan::ReadData()
     G4cout << " " << i1 << " NumberOfCompensators " << fint << G4endl;
     DRTCompensatorSequence beamCompens = beamItem.getCompensatorSequence();
     beamCompens.gotoFirstItem();
-    for (size_t i2 = 0; i2 < beamCompens.getNumberOfItems(); i2++) {
+    for (size_t i2 = 0; i2 < beamCompens.getNumberOfItems(); i2++)
+    {
       DRTCompensatorSequence::Item bcompItem = beamCompens.getCurrentItem();
       DicomBeamCompensator* dbcomp = new DicomBeamCompensator(bcompItem);
       db->AddCompensator(dbcomp);
@@ -202,7 +211,8 @@ void DicomFilePlan::ReadData()
     G4cout << " " << i1 << " NumberOfBlocks " << fint << G4endl;
     DRTBlockSequenceInRTBeamsModule beamBlock = beamItem.getBlockSequence();
     beamBlock.gotoFirstItem();
-    for (size_t i2 = 0; i2 < beamBlock.getNumberOfItems(); i2++) {
+    for (size_t i2 = 0; i2 < beamBlock.getNumberOfItems(); i2++)
+    {
       DRTBlockSequenceInRTBeamsModule::Item bblItem = beamBlock.getCurrentItem();
       DicomBeamBlock* dbbl = new DicomBeamBlock(bblItem);
       db->AddBlock(dbbl);
@@ -237,7 +247,8 @@ void DicomFilePlan::ReadData()
     controlPSeq.gotoFirstItem();
     DicomBeamControlPoint* dbcp0 = 0;
     // Only first ControlPoint has some info if it does not change
-    for (size_t i2 = 0; i2 < controlPSeq.getNumberOfItems(); i2++) {
+    for (size_t i2 = 0; i2 < controlPSeq.getNumberOfItems(); i2++)
+    {
       DRTControlPointSequence::Item& cpItem = controlPSeq.getCurrentItem();
       if (db->GetNControlPoints() != 0) dbcp0 = db->GetControlPoint(0);
       DicomBeamControlPoint* dbcp = new DicomBeamControlPoint(cpItem, dbcp0);
@@ -257,7 +268,8 @@ void DicomFilePlan::ReadData()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void DicomFilePlan::CheckData0(OFString title, Sint32 val)
 {
-  if (val != 0) {
+  if (val != 0)
+  {
     G4Exception("DicomFilePlan::CheckData", "DFP003", FatalException,
                 (title + " exists, and code is not ready ").c_str());
   }
@@ -266,7 +278,8 @@ void DicomFilePlan::CheckData0(OFString title, Sint32 val)
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void DicomFilePlan::SetControlPointMetersets()
 {
-  for (size_t ii = 0; ii < theBeams.size(); ii++) {
+  for (size_t ii = 0; ii < theBeams.size(); ii++)
+  {
     theBeams[ii]->SetControlPointMetersets();
   }
 }
@@ -274,7 +287,8 @@ void DicomFilePlan::SetControlPointMetersets()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void DicomFilePlan::DumpToFile()
 {
-  for (size_t ii = 0; ii < theBeams.size(); ii++) {
+  for (size_t ii = 0; ii < theBeams.size(); ii++)
+  {
     theBeams[ii]->DumpToFile();
   }
 }

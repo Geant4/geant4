@@ -35,7 +35,7 @@
 //
 // --------------------------------------------------------------
 #ifndef INCLUDE_MCTRUTHTRACKINFORMATION_H
-#define INCLUDE_MCTRUTHTRACKINFORMATION_H 1
+#define INCLUDE_MCTRUTHTRACKINFORMATION_H
 
 #include "G4Types.hh"
 #include "G4VUserTrackInformation.hh"

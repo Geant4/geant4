@@ -45,8 +45,8 @@
 //
 //----------------------------------------------------------------------------
 //
-#ifndef HadronPhysicsCRMC_FTFP_BERT_h
-#define HadronPhysicsCRMC_FTFP_BERT_h 1
+#ifndef HADRONPHYSICSCRMC_FTFP_BERT_H
+#define HADRONPHYSICSCRMC_FTFP_BERT_H
 
 #include "G4HadronPhysicsFTFP_BERT.hh"
 

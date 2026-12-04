@@ -32,8 +32,8 @@
 //
 //*******************************************************
 
-#ifndef dicomphantomzslicemerged_hh_
-#define dicomphantomzslicemerged_hh_
+#ifndef DICOMPHANTOMZSLICEMERGED_HH_
+#define DICOMPHANTOMZSLICEMERGED_HH_
 
 #include "DicomPhantomZSliceHeader.hh"
 

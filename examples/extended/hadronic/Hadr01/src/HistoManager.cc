@@ -81,7 +81,8 @@ HistoManager* HistoManager::fManager = nullptr;
 
 HistoManager* HistoManager::GetPointer()
 {
-  if (nullptr == fManager) {
+  if (nullptr == fManager)
+  {
     static HistoManager manager;
     fManager = &manager;
   }
@@ -178,12 +179,14 @@ void HistoManager::BeginOfRun()
   fEdepSum = 0.0;
   fEdepSum2 = 0.0;
 
-  if (!fHistoBooked) {
+  if (!fHistoBooked)
+  {
     BookHisto();
   }
   fHisto->Book();
 
-  if (fVerbose > 0) {
+  if (fVerbose > 0)
+  {
     G4cout << "HistoManager: Histograms are booked and run has been started" << G4endl;
   }
 }
@@ -198,7 +201,8 @@ void HistoManager::EndOfRun()
   G4cout << "========================================================" << G4endl;
 
   G4double x = (G4double)fNevt;
-  if (fNevt > 0) {
+  if (fNevt > 0)
+  {
     x = 1.0 / x;
   }
 
@@ -225,10 +229,12 @@ void HistoManager::EndOfRun()
   fEdepSum *= x;
   fEdepSum2 *= x;
   fEdepSum2 -= fEdepSum * fEdepSum;
-  if (fEdepSum2 > 0.0) {
+  if (fEdepSum2 > 0.0)
+  {
     fEdepSum2 = std::sqrt(fEdepSum2);
   }
-  else {
+  else
+  {
     fEdepSum2 = 0.0;
   }
 
@@ -260,7 +266,8 @@ void HistoManager::EndOfRun()
   G4cout << G4endl;
 
   // normalise histograms
-  for (G4int i = 0; i < fNHisto; i++) {
+  for (G4int i = 0; i < fNHisto; i++)
+  {
     fHisto->ScaleH1(i, x);
   }
 
@@ -299,7 +306,8 @@ void HistoManager::ScoreNewTrack(const G4Track* track)
   G4double e = ee;
 
   // Primary track
-  if (0 == track->GetParentID()) {
+  if (0 == track->GetParentID())
+  {
     fNevt++;
     fPrimaryKineticEnergy = e;
     fPrimaryDef = pd;
@@ -311,73 +319,89 @@ void HistoManager::ScoreNewTrack(const G4Track* track)
 
     // Secondary track
   }
-  else {
+  else
+  {
     if (1 < fVerbose)
       G4cout << "=== Secondary " << name << " kinE(MeV)= " << e / MeV
              << "; m(MeV)= " << pd->GetPDGMass() / MeV << "; pos(mm)= " << track->GetPosition() / mm
              << ";  dir= " << track->GetMomentumDirection() << G4endl;
     e = (e > 0.0) ? std::log10(e / MeV) : -100.;
-    if (pd == G4Gamma::Gamma()) {
+    if (pd == G4Gamma::Gamma())
+    {
       fNgam++;
       fHisto->Fill(1, e, 1.0);
     }
-    else if (pd == G4Electron::Electron()) {
+    else if (pd == G4Electron::Electron())
+    {
       fNelec++;
       fHisto->Fill(2, e, 1.0);
     }
-    else if (pd == G4Positron::Positron()) {
+    else if (pd == G4Positron::Positron())
+    {
       fNposit++;
       fHisto->Fill(3, e, 1.0);
     }
-    else if (pd == G4Proton::Proton()) {
+    else if (pd == G4Proton::Proton())
+    {
       fNproton++;
       fHisto->Fill(4, e, 1.0);
     }
-    else if (pd == fNeutron) {
+    else if (pd == fNeutron)
+    {
       fNneutron++;
       fHisto->Fill(5, e, 1.0);
     }
-    else if (pd == G4AntiProton::AntiProton()) {
+    else if (pd == G4AntiProton::AntiProton())
+    {
       fNaproton++;
     }
-    else if (pd == G4PionPlus::PionPlus()) {
+    else if (pd == G4PionPlus::PionPlus())
+    {
       fNcpions++;
       fHisto->Fill(6, e, 1.0);
       fHisto->Fill(19, e, 1.0);
       fHisto->Fill(25, ee, 1.0);
     }
-    else if (pd == G4PionMinus::PionMinus()) {
+    else if (pd == G4PionMinus::PionMinus())
+    {
       fNcpions++;
       fHisto->Fill(6, e, 1.0);
       fHisto->Fill(20, e, 1.0);
       fHisto->Fill(26, ee, 1.0);
     }
-    else if (pd == G4PionZero::PionZero()) {
+    else if (pd == G4PionZero::PionZero())
+    {
       fNpi0++;
       fHisto->Fill(7, e, 1.0);
       fHisto->Fill(27, ee, 1.0);
     }
-    else if (pd == G4KaonPlus::KaonPlus() || pd == G4KaonMinus::KaonMinus()) {
+    else if (pd == G4KaonPlus::KaonPlus() || pd == G4KaonMinus::KaonMinus())
+    {
       fNkaons++;
       fHisto->Fill(8, e, 1.0);
     }
-    else if (pd == G4KaonZeroShort::KaonZeroShort() || pd == G4KaonZeroLong::KaonZeroLong()) {
+    else if (pd == G4KaonZeroShort::KaonZeroShort() || pd == G4KaonZeroLong::KaonZeroLong())
+    {
       fNkaons++;
       fHisto->Fill(9, e, 1.0);
     }
-    else if (pd == G4Deuteron::Deuteron() || pd == G4Triton::Triton()) {
+    else if (pd == G4Deuteron::Deuteron() || pd == G4Triton::Triton())
+    {
       fNdeut++;
       fHisto->Fill(10, e, 1.0);
     }
-    else if (pd == G4He3::He3() || pd == G4Alpha::Alpha()) {
+    else if (pd == G4He3::He3() || pd == G4Alpha::Alpha())
+    {
       fNalpha++;
       fHisto->Fill(11, e, 1.0);
     }
-    else if (pd->GetParticleType() == "nucleus") {
+    else if (pd->GetParticleType() == "nucleus")
+    {
       fNions++;
       fHisto->Fill(12, e, 1.0);
     }
-    else if (pd == G4MuonPlus::MuonPlus() || pd == G4MuonMinus::MuonMinus()) {
+    else if (pd == G4MuonPlus::MuonPlus() || pd == G4MuonMinus::MuonMinus())
+    {
       fNmuons++;
       fHisto->Fill(13, e, 1.0);
     }
@@ -392,7 +416,8 @@ void HistoManager::AddTargetStep(const G4Step* step)
   const G4double fEdep = step->GetTotalEnergyDeposit();
   const G4Track* track = step->GetTrack();
   const G4ParticleDefinition* pd = track->GetDefinition();
-  if (1 < fVerbose) {
+  if (1 < fVerbose)
+  {
     G4cout << "TargetSD::ProcessHits: " << pd->GetParticleName()
            << " E(MeV)=" << track->GetKineticEnergy() / CLHEP::MeV
            << " beta1= " << step->GetPreStepPoint()->GetVelocity() / CLHEP::c_light
@@ -400,7 +425,8 @@ void HistoManager::AddTargetStep(const G4Step* step)
            << " weight= " << step->GetTrack()->GetWeight()
            << " t(ns)=" << track->GetGlobalTime() / CLHEP::ns << G4endl;
   }
-  if (fEdep > 0.0) {
+  if (fEdep > 0.0)
+  {
     G4ThreeVector pos =
       (step->GetPreStepPoint()->GetPosition() + step->GetPostStepPoint()->GetPosition()) * 0.5;
 
@@ -410,17 +436,21 @@ void HistoManager::AddTargetStep(const G4Step* step)
     fEdepEvt += fEdep;
     fHisto->Fill(0, z, fEdep);
 
-    if (pd == G4Gamma::Gamma() || pd == G4Electron::Electron() || pd == G4Positron::Positron()) {
+    if (pd == G4Gamma::Gamma() || pd == G4Electron::Electron() || pd == G4Positron::Positron())
+    {
       fEdepEM += fEdep;
     }
-    else if (pd == G4PionPlus::PionPlus() || pd == G4PionMinus::PionMinus()) {
+    else if (pd == G4PionPlus::PionPlus() || pd == G4PionMinus::PionMinus())
+    {
       fEdepPI += fEdep;
     }
-    else if (pd == G4Proton::Proton() || pd == G4AntiProton::AntiProton()) {
+    else if (pd == G4Proton::Proton() || pd == G4AntiProton::AntiProton())
+    {
       fEdepP += fEdep;
     }
 
-    if (1 < fVerbose) {
+    if (1 < fVerbose)
+    {
       G4cout << "HistoManager::AddEnergy: e(keV)= " << fEdep / keV << "; z(mm)= " << z / mm
              << "; step(mm)= " << step->GetStepLength() / mm << " by " << pd->GetParticleName()
              << " E(MeV)= " << track->GetKineticEnergy() / MeV << G4endl;
@@ -436,10 +466,12 @@ void HistoManager::AddLeakingParticle(const G4Track* track)
   const G4StepPoint* sp = track->GetStep()->GetPreStepPoint();
   const G4double ekin = sp->GetKineticEnergy();
   G4double e = -100.;
-  if (ekin > 0.0) {
+  if (ekin > 0.0)
+  {
     e = std::log10(ekin / CLHEP::MeV);
   }
-  else {
+  else
+  {
     G4cout << "### HistoManager::AddLeakingParticle " << pd->GetParticleName()
            << "  Eprestep(MeV)=" << ekin << " trackID=" << track->GetTrackID() << G4endl;
     return;
@@ -458,9 +490,11 @@ void HistoManager::AddLeakingParticle(const G4Track* track)
 
   // Forward
   const G4double del = 0.001 * CLHEP::mm;
-  if (std::abs(z - fAbsZ0) < del && vz > 0.0) {
+  if (std::abs(z - fAbsZ0) < del && vz > 0.0)
+  {
     isLeaking = true;
-    if (pd == fNeutron) {
+    if (pd == fNeutron)
+    {
       ++fNneu_forw;
       fHisto->Fill(15, e, 1.0);
     }
@@ -469,9 +503,11 @@ void HistoManager::AddLeakingParticle(const G4Track* track)
 
     // Backward
   }
-  else if (std::abs(z + fAbsZ0) < del && vz < 0.0) {
+  else if (std::abs(z + fAbsZ0) < del && vz < 0.0)
+  {
     isLeaking = true;
-    if (pd == fNeutron) {
+    if (pd == fNeutron)
+    {
       ++fNneu_back;
       fHisto->Fill(16, e, 1.0);
     }
@@ -484,7 +520,8 @@ void HistoManager::AddLeakingParticle(const G4Track* track)
            && std::abs(x * x + y * y - fR2) < del * fRadius)
   {
     isLeaking = true;
-    if (pd == fNeutron) {
+    if (pd == fNeutron)
+    {
       ++fNneu_leak;
       fHisto->Fill(14, e, 1.0);
     }
@@ -493,12 +530,15 @@ void HistoManager::AddLeakingParticle(const G4Track* track)
   }
 
   // protons and pions
-  if (isLeaking) {
-    if (pd == G4Proton::Proton()) {
+  if (isLeaking)
+  {
+    if (pd == G4Proton::Proton())
+    {
       fHisto->Fill(17, e, 1.0);
       ++fNprot_leak;
     }
-    else if (pd == G4PionPlus::PionPlus() || pd == G4PionMinus::PionMinus()) {
+    else if (pd == G4PionPlus::PionPlus() || pd == G4PionMinus::PionMinus())
+    {
       fHisto->Fill(18, e, 1.0);
       ++fNpiofNleak;
     }

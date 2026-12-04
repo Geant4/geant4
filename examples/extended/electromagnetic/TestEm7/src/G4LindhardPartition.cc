@@ -70,7 +70,8 @@ return 1.0/(1+fl*(3.4008*eps**0.16667+0.40244*eps**0.75+eps))
 G4LindhardRobinsonPartition::G4LindhardRobinsonPartition()
 {
   max_z = 120;
-  for (size_t i = 1; i < max_z; i++) {
+  for (size_t i = 1; i < max_z; i++)
+  {
     z23[i] = std::pow((G4double)i, 2. / 3.);
   }
 }
@@ -86,8 +87,10 @@ G4double G4LindhardRobinsonPartition::PartitionNIEL(G4int z1, G4double a1,
   const G4double* atomDensities = material->GetVecNbOfAtomsPerVolume();
   G4double maxdens = 0.0;
   size_t maxindex = 0;
-  for (size_t k = 0; k < nMatElements; k++) {
-    if (atomDensities[k] > maxdens) {
+  for (size_t k = 0; k < nMatElements; k++)
+  {
+    if (atomDensities[k] > maxdens)
+    {
       maxdens = atomDensities[k];
       maxindex = k;
     }

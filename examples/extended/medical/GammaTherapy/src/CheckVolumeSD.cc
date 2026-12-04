@@ -70,14 +70,16 @@ G4bool CheckVolumeSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 
   const G4Track* track = aStep->GetTrack();
   G4double e = track->GetKineticEnergy();
-  if (track->GetDefinition() == G4Gamma::Gamma()) {
+  if (track->GetDefinition() == G4Gamma::Gamma())
+  {
     G4ThreeVector p = track->GetPosition();
     G4double x = p.x();
     G4double y = p.y();
     G4double r = std::sqrt(x * x + y * y);
     run->AddPhantomGamma(e, r);
   }
-  if (run->GetVerbose()) {
+  if (run->GetVerbose())
+  {
     G4cout << "CheckVolumeSD: energy = " << e / MeV << G4endl;
   }
   return true;

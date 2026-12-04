@@ -9,7 +9,7 @@ This example is provided by the Geant4-DNA collaboration.
 These processes and models are further described at:
 http://geant4-dna.org
 
-Any report or published results obtained using the Geant4-DNA software shall 
+Any report or published results obtained using the Geant4-DNA software shall
 cite the following Geant4-DNA collaboration publications: \n
 Phys. Med. 31 (2015) 861-874 \n
 Med. Phys. 37 (2010) 4692-4708
@@ -18,7 +18,7 @@ Med. Phys. 37 (2010) 4692-4708
 
 The PDB4DNA example simulates energy deposits in a target volume generated from a PDB file representing DNA geometry.
 Position of energy deposits are used to compute strand breaks in the DNA geometry.
-Geant4-DNA processes are used. 
+Geant4-DNA processes are used.
 
 The example package contains:
 - source files (src, include, pdb4dna.cc)
@@ -91,6 +91,13 @@ In batch mode , run:
 
 To get visualization, make sure to uncomment the #/control/execute vis.mac line in the macro.
 
+Additional macros:
+
+- `init.mac`: Initialise an interactive session without visualisation, set control and
+  run verbosity, and save the command history.
+- `runInGUI.mac`: Load 1ZBB.pdb, build its bounding volume, set the strand-break scoring
+  thresholds and simulate ten 100 keV protons.
+
 ## The physics
 
  This example shows how to use the Geant4-DNA processes from constructor
@@ -104,7 +111,7 @@ The output results consists in a pdb.root file, containing for each event: \n
 - the number of single strand break (SSB) \n
 - the number of double strand break (DSB) \n
 
-This file can be easily analyzed using for example the provided ROOT macro 
+This file can be easily analyzed using for example the provided ROOT macro
 file analysis.C; to do so : \n
 * be sure to have ROOT installed on your machine \n
 * be sure to be in the example directory \n
@@ -116,7 +123,7 @@ file analysis.C; to do so : \n
 
 
 If you have any questions or wish to notify of updates and/or modification please contact: \n
- 	
+
 E. Delage (geometry and visualization referee) at delage@clermont.in2p3.fr \n
 Y. Perrot (physics and simulation referee) at perrot@clermont.in2p3.fr
 

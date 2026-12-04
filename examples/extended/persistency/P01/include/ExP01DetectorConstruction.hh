@@ -26,8 +26,8 @@
 /// \file ExP01DetectorConstruction.hh
 /// \brief Definition of the ExP01DetectorConstruction class
 
-#ifndef ExP01DetectorConstruction_h
-#define ExP01DetectorConstruction_h 1
+#ifndef EXP01DETECTORCONSTRUCTION_H
+#define EXP01DETECTORCONSTRUCTION_H
 
 #include "ExP01MagneticField.hh"
 

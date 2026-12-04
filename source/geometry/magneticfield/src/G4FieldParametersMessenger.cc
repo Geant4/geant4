@@ -108,6 +108,22 @@ G4FieldParametersMessenger::G4FieldParametersMessenger(G4FieldParameters* fieldP
   fStepperTypeCmd->AvailableForStates(G4State_PreInit, G4State_Init, G4State_Idle);
 
   commandName = directoryName;
+  commandName.append("driverType");
+  fDriverTypeCmd = new G4UIcmdWithAString(commandName, this);
+  guidance = "Select the field integration driver type";
+  fDriverTypeCmd->SetGuidance(guidance);
+  fDriverTypeCmd->SetGuidance("Default selects FSAL for RK547 steppers and Integration otherwise.");
+  fDriverTypeCmd->SetParameterName("DriverType", false);
+  candidates = "";
+  for (G4int i = kDefaultDriver; i <= kInterpolationDriver; ++i)
+  {
+    candidates += G4FieldParameters::DriverTypeName((G4FieldDriverType)i);
+    candidates += " ";
+  }
+  fDriverTypeCmd->SetCandidates(candidates);
+  fDriverTypeCmd->AvailableForStates(G4State_PreInit, G4State_Init, G4State_Idle);
+
+  commandName = directoryName;
   commandName.append("setMinimumStep");
   fSetMinimumStepCmd = new G4UIcmdWithADoubleAndUnit(commandName, this);
   fSetMinimumStepCmd->SetGuidance("Set minimum step in G4ChordFinder");
@@ -186,6 +202,7 @@ G4FieldParametersMessenger::~G4FieldParametersMessenger()
   delete fFieldTypeCmd;
   delete fEquationTypeCmd;
   delete fStepperTypeCmd;
+  delete fDriverTypeCmd;
   delete fSetMinimumStepCmd;
   delete fSetDeltaChordCmd;
   delete fSetDeltaOneStepCmd;
@@ -243,6 +260,12 @@ void G4FieldParametersMessenger::SetNewValue(G4UIcommand* command, G4String newV
         break;
       }
     }
+    return;
+  }
+
+  if (command == fDriverTypeCmd)
+  {
+    fFieldParameters->SetDriverType(G4FieldParameters::GetDriverType(newValues));
     return;
   }
 

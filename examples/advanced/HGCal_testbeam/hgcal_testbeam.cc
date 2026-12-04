@@ -24,35 +24,32 @@
 // ********************************************************************
 //
 
-#include "DetectorConstruction.hh"
 #include "ActionInitialization.hh"
-
-#include "G4RunManagerFactory.hh"
-
-#include "G4UImanager.hh"
-#include "FTFP_BERT.hh"
+#include "DetectorConstruction.hh"
 #include "FTFPCMS_BERT_EMM.hh"
+#include "FTFP_BERT.hh"
+
 #include "G4PhysListFactory.hh"
-
-#include "G4VisExecutive.hh"
+#include "G4RunManagerFactory.hh"
 #include "G4UIExecutive.hh"
-
+#include "G4UImanager.hh"
+#include "G4VisExecutive.hh"
 #include "Randomize.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-int main(int argc,char** argv)
+int main(int argc, char** argv)
 {
   // Detect interactive mode (if no arguments) and define UI session
   //
   G4UIExecutive* ui = 0;
-  if ( argc == 1 ) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
   // Initialization of Run manager
-  auto* runManager =
-    G4RunManagerFactory::CreateRunManager(G4RunManagerType::Default);
+  auto* runManager = G4RunManagerFactory::CreateRunManager(G4RunManagerType::Default);
 
   // Set mandatory initialization classes
   //
@@ -64,8 +61,7 @@ int main(int argc,char** argv)
   G4VModularPhysicsList* physicsList = nullptr;
   G4String physName = "";
   char* PLenv = std::getenv("PHYSLIST");
-  if (PLenv)
-    physName = G4String(PLenv);
+  if (PLenv) physName = G4String(PLenv);
   if ("FTFP_BERT_EMM" == physName || "FTFPCMS_BERT_EMM" == physName)
     physicsList = new FTFPCMS_BERT_EMM;
   else if ("" == physName)
@@ -81,8 +77,8 @@ int main(int argc,char** argv)
   if (!physicsList)
   {
     G4ExceptionDescription msg;
-    msg  << "Unknown physics list defined in environment variable PHYSLIST: " << PLenv << "\n";
-    msg<< "Consider extension of main to take it into account.\n";
+    msg << "Unknown physics list defined in environment variable PHYSLIST: " << PLenv << "\n";
+    msg << "Consider extension of main to take it into account.\n";
     G4Exception("HGCal_testbeam::main()", "UnknownPhysicsList", FatalException, msg);
   }
   physicsList->SetVerboseLevel(1);
@@ -91,26 +87,27 @@ int main(int argc,char** argv)
   // User action initialization
   runManager->SetUserInitialization(new ActionInitialization());
 
-
   // Get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
   // Process macro or start UI session
   //
-  if ( ! ui ) {
+  if (!ui)
+  {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
-    UImanager->ApplyCommand(command+fileName);
+    UImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     // Initialize visualization
-    G4VisManager *visManager = new G4VisExecutive;
+    G4VisManager* visManager = new G4VisExecutive;
     // G4VisExecutive can take a verbosity argument - see /vis/verbose guidance.
     // G4VisManager* visManager = new G4VisExecutive("Quiet");
     visManager->Initialize();
     // interactive mode
-    //UImanager->ApplyCommand("/control/execute init_vis.mac");
+    // UImanager->ApplyCommand("/control/execute init_vis.mac");
     UImanager->ApplyCommand("/control/execute init_vis.mac");
     ui->SessionStart();
     delete ui;

@@ -79,6 +79,7 @@ class CylindricalChromosome : public VirtualChromosome
     G4double GetHeight() const { return fHeight; };
 
   protected:
+
   private:
     G4ThreeVector fCenter;
     G4double fRadius;

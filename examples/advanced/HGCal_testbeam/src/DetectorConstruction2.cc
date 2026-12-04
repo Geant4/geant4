@@ -24,10 +24,11 @@
 // ********************************************************************
 //
 #include "DetectorConstruction2.hh"
+
 #include "CLHEP/Units/SystemOfUnits.h"
 
-void DetectorConstruction2(std::vector<std::pair<G4String, G4double>> &aDzMap,
-                         G4double &aViewpoint) {
+void DetectorConstruction2(std::vector<std::pair<G4String, G4double>>& aDzMap, G4double& aViewpoint)
+{
   aViewpoint = 0;
 
   aDzMap.push_back(std::make_pair("PCB", 45 * CLHEP::m));

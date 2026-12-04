@@ -33,85 +33,77 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // DetectorConstruction header
 // --------------------------------------------------------------
 
-#ifndef DMXScintHit_h
-#define DMXScintHit_h 1
+#ifndef DMXSCINTHIT_H
+#define DMXSCINTHIT_H
 
-#include "G4VHit.hh"
-#include "G4THitsCollection.hh"
 #include "G4Allocator.hh"
+#include "G4THitsCollection.hh"
 #include "G4ThreeVector.hh"
+#include "G4VHit.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 class DMXScintHit : public G4VHit
 {
   public:
+    DMXScintHit();
+    ~DMXScintHit();
+    DMXScintHit(const DMXScintHit&);
+    const DMXScintHit& operator=(const DMXScintHit&);
+    G4bool operator==(const DMXScintHit&) const;
 
-      DMXScintHit();
-      ~DMXScintHit();
-      DMXScintHit(const DMXScintHit&);
-      const DMXScintHit& operator=(const DMXScintHit&);
-      G4bool operator==(const DMXScintHit&) const;
+    inline void* operator new(size_t);
+    inline void operator delete(void*);
 
-      inline void* operator new(size_t);
-      inline void  operator delete(void*);
-
-      void Draw();
-      void Print();
+    void Draw();
+    void Print();
 
   public:
-  
-      void SetEdep           (G4double de)       { edep = de; };
-      void SetPos            (G4ThreeVector xyz) { pos = xyz; };
-      void SetParticle       (G4String name)     { particleName = name; };
-      void SetParticleEnergy (G4double e1)       { particleEnergy = e1; };
-      void SetTime           (G4double t2)       { time = t2; };
+    void SetEdep(G4double de) { edep = de; };
+    void SetPos(G4ThreeVector xyz) { pos = xyz; };
+    void SetParticle(G4String name) { particleName = name; };
+    void SetParticleEnergy(G4double e1) { particleEnergy = e1; };
+    void SetTime(G4double t2) { time = t2; };
 
-
-      G4double GetEdep()                         { return edep; };      
-      G4ThreeVector GetPos()                     { return pos; };
-      G4String GetParticle()                     { return particleName;};
-      G4double GetParticleEnergy()               { return particleEnergy;};
-      G4double GetTime()                         { return time; };      
-
+    G4double GetEdep() { return edep; };
+    G4ThreeVector GetPos() { return pos; };
+    G4String GetParticle() { return particleName; };
+    G4double GetParticleEnergy() { return particleEnergy; };
+    G4double GetTime() { return time; };
 
   private:
-      G4double      edep;
-      G4ThreeVector pos;
-      G4double      time;
-      G4String      particleName;
-      G4double      particleEnergy;
-
-
+    G4double edep;
+    G4ThreeVector pos;
+    G4double time;
+    G4String particleName;
+    G4double particleEnergy;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 typedef G4THitsCollection<DMXScintHit> DMXScintHitsCollection;
 
-extern G4ThreadLocal G4Allocator<DMXScintHit> *DMXScintHitAllocator;
+extern G4ThreadLocal G4Allocator<DMXScintHit>* DMXScintHitAllocator;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 inline void* DMXScintHit::operator new(size_t)
 {
-  if (!DMXScintHitAllocator)
-    DMXScintHitAllocator = new G4Allocator<DMXScintHit>;
-  return (void*) DMXScintHitAllocator->MallocSingle();
+  if (!DMXScintHitAllocator) DMXScintHitAllocator = new G4Allocator<DMXScintHit>;
+  return (void*)DMXScintHitAllocator->MallocSingle();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 inline void DMXScintHit::operator delete(void* aHit)
 {
-  DMXScintHitAllocator->FreeSingle((DMXScintHit*) aHit);
+  DMXScintHitAllocator->FreeSingle((DMXScintHit*)aHit);
 }
 
 #endif
-

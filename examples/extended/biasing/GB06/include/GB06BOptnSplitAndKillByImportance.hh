@@ -26,8 +26,8 @@
 /// \file GB06BOptnSplitAndKillByImportance.hh
 /// \brief Definition of the GB06BOptnSplitAndKillByImportance class
 
-#ifndef GB06BOptnSplitAndKillByImportance_hh
-#define GB06BOptnSplitAndKillByImportance_hh 1
+#ifndef GB06BOPTNSPLITANDKILLBYIMPORTANCE_HH
+#define GB06BOPTNSPLITANDKILLBYIMPORTANCE_HH
 
 #include "G4ParticleChange.hh"
 #include "G4ParticleChangeForNothing.hh"

@@ -35,8 +35,8 @@
 //
 //
 
-#ifndef CHEM4_RunAction_h
-#define CHEM4_RunAction_h 1
+#ifndef CHEM4_RUNACTION_H
+#define CHEM4_RUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"

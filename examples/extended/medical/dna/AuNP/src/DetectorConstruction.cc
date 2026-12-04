@@ -52,8 +52,8 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-DetectorConstruction::DetectorConstruction()
-  : G4VUserDetectorConstruction() {
+DetectorConstruction::DetectorConstruction() : G4VUserDetectorConstruction()
+{
   DefineMaterials();
   SetNPMaterial("G4_Au");
   SetAbsMaterial("G4_WATER");
@@ -63,21 +63,24 @@ DetectorConstruction::DetectorConstruction()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4VPhysicalVolume *DetectorConstruction::Construct() {
+G4VPhysicalVolume* DetectorConstruction::Construct()
+{
   return ConstructVolumes();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void DetectorConstruction::DefineMaterials() {
-  G4NistManager *man = G4NistManager::Instance();
+void DetectorConstruction::DefineMaterials()
+{
+  G4NistManager* man = G4NistManager::Instance();
   man->FindOrBuildMaterial("G4_Au");
   man->FindOrBuildMaterial("G4_WATER");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4VPhysicalVolume *DetectorConstruction::ConstructVolumes() {
+G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
+{
   constexpr G4bool check_overlap = false;
   G4GeometryManager::GetInstance()->OpenGeometry();
   G4PhysicalVolumeStore::GetInstance()->Clean();
@@ -85,36 +88,33 @@ G4VPhysicalVolume *DetectorConstruction::ConstructVolumes() {
   G4SolidStore::GetInstance()->Clean();
 
   // World  ====================================================================
-  const auto Vacuum =
-    new G4Material("Galactic", 1., 1.01 * g / mole, CLHEP::universe_mean_density,
-                   kStateGas, 2.73 * kelvin, 3.e-18 * pascal);
+  const auto Vacuum = new G4Material("Galactic", 1., 1.01 * g / mole, CLHEP::universe_mean_density,
+                                     kStateGas, 2.73 * kelvin, 3.e-18 * pascal);
 
   const auto sWorld =
-    new G4Sphere("World", 0., fAbsRadius*1.5, 0., 2*CLHEP::pi*rad, 0., CLHEP::pi);
+    new G4Sphere("World", 0., fAbsRadius * 1.5, 0., 2 * CLHEP::pi * rad, 0., CLHEP::pi);
   const auto lWorld = new G4LogicalVolume(sWorld, Vacuum, "World");
-  pWorld = new G4PVPlacement(nullptr, G4ThreeVector(), lWorld,
-                             "World", 0, false, 0);
+  pWorld = new G4PVPlacement(nullptr, G4ThreeVector(), lWorld, "World", 0, false, 0);
 
   // Spherical NanoParticle ===================================================
   const auto sNP =
-    new G4Sphere("NanoParticle", 0., fNPRadius, 0., 2*CLHEP::pi*rad, 0., CLHEP::pi);
+    new G4Sphere("NanoParticle", 0., fNPRadius, 0., 2 * CLHEP::pi * rad, 0., CLHEP::pi);
 
   fLogicalNP = new G4LogicalVolume(sNP, fNPMaterial, "NanoParticle");
 
-  fNP = new G4PVPlacement(nullptr, G4ThreeVector(), fLogicalNP,
-                          "NanoParticle", lWorld, false, 0, check_overlap);
+  fNP = new G4PVPlacement(nullptr, G4ThreeVector(), fLogicalNP, "NanoParticle", lWorld, false, 0,
+                          check_overlap);
 
   // Sampling Plane ===========================================================
 
   // Spherical water absorber -------------------------------------------------
   const auto sAbsorber0 =
-    new G4Sphere("Absorber0", 0., fAbsRadius*1.2, 0., 2*CLHEP::pi*rad, 0., CLHEP::pi);
-  const auto sAbsorber =
-    new G4SubtractionSolid("Absorber", sAbsorber0, sNP, 0, G4ThreeVector());
+    new G4Sphere("Absorber0", 0., fAbsRadius * 1.2, 0., 2 * CLHEP::pi * rad, 0., CLHEP::pi);
+  const auto sAbsorber = new G4SubtractionSolid("Absorber", sAbsorber0, sNP, 0, G4ThreeVector());
 
   fLogicalAbs = new G4LogicalVolume(sAbsorber, fAbsMaterial, "Absorber");
-  fAbs = new G4PVPlacement(nullptr, G4ThreeVector(), fLogicalAbs,
-                           "Absorber", lWorld, false, 0, check_overlap);
+  fAbs = new G4PVPlacement(nullptr, G4ThreeVector(), fLogicalAbs, "Absorber", lWorld, false, 0,
+                           check_overlap);
 
   // Set Visualization Setting#################################################
   const auto visWorld = new G4VisAttributes(true, G4Colour::Gray());
@@ -146,57 +146,63 @@ G4VPhysicalVolume *DetectorConstruction::ConstructVolumes() {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void DetectorConstruction::PrintParameters() const {
+void DetectorConstruction::PrintParameters() const
+{
   G4cout << "\n=========================================================\n";
   G4cout << "---> The tracking cut to all particles is set to "
-      << G4BestUnit(fTrackingCut, "Energy") << G4endl;
+         << G4BestUnit(fTrackingCut, "Energy") << G4endl;
   G4cout << "\n---------------------------------------------------------\n";
-  G4cout << "---> The Nano-Particle is a sphere of "
-      << G4BestUnit(fNPRadius, "Length")
-      << " radius of " << fNPMaterial->GetName() << " made of"
-      << "\n \n"
-      << fNPMaterial << G4endl;
+  G4cout << "---> The Nano-Particle is a sphere of " << G4BestUnit(fNPRadius, "Length")
+         << " radius of " << fNPMaterial->GetName() << " made of"
+         << "\n \n"
+         << fNPMaterial << G4endl;
   G4cout << "\n---------------------------------------------------------\n";
-  G4cout << "---> The Absorber is a sphere of "
-      << G4BestUnit(fAbsRadius, "Length") << " radius of "
-      << fAbsMaterial->GetName() << " made of"
-      << "\n \n"
-      << fAbsMaterial << G4endl;
+  G4cout << "---> The Absorber is a sphere of " << G4BestUnit(fAbsRadius, "Length") << " radius of "
+         << fAbsMaterial->GetName() << " made of"
+         << "\n \n"
+         << fAbsMaterial << G4endl;
   G4cout << "\n=========================================================\n";
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void DetectorConstruction::SetTrackingCut(G4double value) {
+void DetectorConstruction::SetTrackingCut(G4double value)
+{
   fTrackingCut = value;
   G4RunManager::GetRunManager()->ReinitializeGeometry();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void DetectorConstruction::SetAbsRadius(G4double value) {
+void DetectorConstruction::SetAbsRadius(G4double value)
+{
   fAbsRadius = value;
   G4RunManager::GetRunManager()->ReinitializeGeometry();
 }
 
-void DetectorConstruction::SetNPRadius(G4double value) {
+void DetectorConstruction::SetNPRadius(G4double value)
+{
   fNPRadius = value;
   G4RunManager::GetRunManager()->ReinitializeGeometry();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //
-void DetectorConstruction::SetAbsMaterial(const G4String& materialChoice) {
-  G4Material *pttoMaterial = G4Material::GetMaterial(materialChoice);
-  if (pttoMaterial) {
+void DetectorConstruction::SetAbsMaterial(const G4String& materialChoice)
+{
+  G4Material* pttoMaterial = G4Material::GetMaterial(materialChoice);
+  if (pttoMaterial)
+  {
     fAbsMaterial = pttoMaterial;
   }
   G4RunManager::GetRunManager()->PhysicsHasBeenModified();
 }
 
-void DetectorConstruction::SetNPMaterial(const G4String& materialChoice) {
-  G4Material *pttoMaterial = G4Material::GetMaterial(materialChoice);
-  if (pttoMaterial) {
+void DetectorConstruction::SetNPMaterial(const G4String& materialChoice)
+{
+  G4Material* pttoMaterial = G4Material::GetMaterial(materialChoice);
+  if (pttoMaterial)
+  {
     fNPMaterial = pttoMaterial;
   }
   G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -204,12 +210,14 @@ void DetectorConstruction::SetNPMaterial(const G4String& materialChoice) {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //
-void DetectorConstruction::SetNReplicaR(G4int value) {
+void DetectorConstruction::SetNReplicaR(G4int value)
+{
   fNreplicaR = value;
   G4RunManager::GetRunManager()->ReinitializeGeometry();
 }
 
-void DetectorConstruction::SetNReplicaAzm(G4int value) {
+void DetectorConstruction::SetNReplicaAzm(G4int value)
+{
   fNreplicaAzm = value;
   G4RunManager::GetRunManager()->ReinitializeGeometry();
 }

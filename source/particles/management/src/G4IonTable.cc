@@ -319,9 +319,9 @@ G4ParticleDefinition* G4IonTable::CreateIon(G4int Z, G4int A, G4double E,
   // this critical region.
   //
   // clang-format off
-  ion = new G4Ions(   name,            mass,       0.0*MeV,     charge, 
-                         J,              +1,             0,          
-                         0,               0,             0,             
+  ion = new G4Ions(   name,            mass,       0.0*MeV,     charge,
+                         J,              +1,             0,
+                         0,               0,             0,
                  "nucleus",               0,             A,    encoding,
                     stable,            life,    decayTable,       false,
                  "generic",               0,
@@ -422,9 +422,9 @@ G4ParticleDefinition* G4IonTable::CreateIon(G4int Z, G4int A, G4int LL, G4double
   G4String name = GetIonName(Z, A, LL, Eex, flb);
 
   // clang-format off
-  ion = new G4Ions(   name,            mass,       0.0*MeV,     charge, 
-                         J,              +1,             0,          
-                         0,               0,             0,             
+  ion = new G4Ions(   name,            mass,       0.0*MeV,     charge,
+                         J,              +1,             0,
+                         0,               0,             0,
                  "nucleus",               0,             A,    encoding,
                     stable,            life,    decayTable,       false,
                   "generic",              0,
@@ -677,7 +677,9 @@ G4ParticleDefinition* G4IonTable::FindIon(G4int Z, G4int A, G4double E,
     // -- loop over all particles in Ion table
     G4int encoding = GetNucleusEncoding(Z, A);
     const G4ParticleDefinition* ion1 = nullptr;
-    for (auto i = fIonList->find(encoding); i != fIonList->cend(); ++i)
+    // Start at the first equivalent key: find() may skip earlier ion states.
+    for (auto i = fIonList->lower_bound(encoding); i != fIonList->cend() && i->first == encoding;
+         ++i)
     {
       ion = i->second;
       if ((ion->GetAtomicNumber() != Z) || (ion->GetAtomicMass() != A)) break;
@@ -747,7 +749,7 @@ G4ParticleDefinition* G4IonTable::FindIon(G4int Z, G4int A, G4int LL, G4double E
 
   // -- loop over all particles in Ion table
   G4int encoding = GetNucleusEncoding(Z, A, LL, 0.0, 0);
-  for (auto i = fIonList->find(encoding); i != fIonList->cend(); ++i)
+  for (auto i = fIonList->lower_bound(encoding); i != fIonList->cend() && i->first == encoding; ++i)
   {
     ion = i->second;
     if ((ion->GetAtomicNumber() != Z) || (ion->GetAtomicMass() != A)) break;
@@ -1118,7 +1120,8 @@ G4double G4IonTable::GetNucleusMass(G4int Z, G4int A, G4int LL, G4int lvl) const
       // -- loop over all particles in Ion table
       G4int encoding = GetNucleusEncoding(Z, A);
       G4bool isFound = false;
-      for (auto i = fIonList->find(encoding); i != fIonList->cend(); ++i)
+      for (auto i = fIonList->lower_bound(encoding); i != fIonList->cend() && i->first == encoding;
+           ++i)
       {
         ion = i->second;
         if ((ion->GetAtomicNumber() != Z) || (ion->GetAtomicMass() != A)) break;
@@ -1203,7 +1206,8 @@ void G4IonTable::InsertWorker(const G4ParticleDefinition* particle)
   G4bool found = false;
   if (encoding != 0)
   {
-    for (auto i = fIonList->find(encoding); i != fIonList->cend(); ++i)
+    for (auto i = fIonList->lower_bound(encoding); i != fIonList->cend() && i->first == encoding;
+         ++i)
     {
       if (particle == i->second)
       {
@@ -1260,7 +1264,8 @@ void G4IonTable::Remove(const G4ParticleDefinition* particle)
     G4int encoding = GetNucleusEncoding(Z, A, LL);
     if (encoding != 0)
     {
-      for (auto i = fIonListShadow->find(encoding); i != fIonListShadow->cend(); ++i)
+      for (auto i = fIonListShadow->lower_bound(encoding);
+           i != fIonListShadow->cend() && i->first == encoding; ++i)
       {
         if (particle == i->second)
         {
@@ -1303,15 +1308,15 @@ void G4IonTable::DumpTable(const G4String& particle_name) const
 // clang-format off
 const G4String G4IonTable::elementName[] =
 {
-  "H",                                                                                                "He", 
-  "Li", "Be",                                                             "B",  "C",  "N",  "O", "F", "Ne", 
-  "Na", "Mg",                                                             "Al", "Si", "P", "S", "Cl", "Ar", 
-  "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn", "Ga", "Ge", "As", "Se", "Br", "Kr", 
-  "Rb", "Sr", "Y", "Zr", "Nb", "Mo","Tc", "Ru", "Rh", "Pd", "Ag", "Cd", "In", "Sn", "Sb", "Te", "I",  "Xe", 
-  "Cs", "Ba", 
-              "La", "Ce", "Pr", "Nd", "Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu", 
-                   "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg", "Tl", "Pb", "Bi", "Po", "At", "Rn", 
-  "Fr", "Ra", 
+  "H",                                                                                                "He",
+  "Li", "Be",                                                             "B",  "C",  "N",  "O", "F", "Ne",
+  "Na", "Mg",                                                             "Al", "Si", "P", "S", "Cl", "Ar",
+  "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn", "Ga", "Ge", "As", "Se", "Br", "Kr",
+  "Rb", "Sr", "Y", "Zr", "Nb", "Mo","Tc", "Ru", "Rh", "Pd", "Ag", "Cd", "In", "Sn", "Sb", "Te", "I",  "Xe",
+  "Cs", "Ba",
+              "La", "Ce", "Pr", "Nd", "Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu",
+                   "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg", "Tl", "Pb", "Bi", "Po", "At", "Rn",
+  "Fr", "Ra",
               "Ac", "Th", "Pa",  "U", "Np", "Pu", "Am", "Cm", "Bk", "Cf", "Es", "Fm", "Md", "No", "Lr",
               "Rf", "Db", "Sg", "Bh", "Hs", "Mt", "Ds", "Rg", "Cn", "Nh", "Fl", "Mc", "Lv", "Ts", "Og"
 };
@@ -1514,7 +1519,8 @@ G4bool G4IonTable::Contains(const G4ParticleDefinition* particle) const
   G4bool found = false;
   if (encoding != 0)
   {
-    for (auto i = fIonListShadow->find(encoding); i != fIonListShadow->cend(); ++i)
+    for (auto i = fIonListShadow->lower_bound(encoding);
+         i != fIonListShadow->cend() && i->first == encoding; ++i)
     {
       if (particle == i->second)
       {
@@ -1546,7 +1552,8 @@ G4ParticleDefinition* G4IonTable::FindIonInMaster(G4int Z, G4int A, G4double E,
 
   // -- loop over all particles in Ion table
   G4int encoding = GetNucleusEncoding(Z, A);
-  for (auto i = fIonListShadow->find(encoding); i != fIonListShadow->cend(); ++i)
+  for (auto i = fIonListShadow->lower_bound(encoding);
+       i != fIonListShadow->cend() && i->first == encoding; ++i)
   {
     ion = i->second;
     if ((ion->GetAtomicNumber() != Z) || (ion->GetAtomicMass() != A)) break;
@@ -1582,7 +1589,8 @@ G4ParticleDefinition* G4IonTable::FindIonInMaster(G4int Z, G4int A, G4int LL, G4
 
   // -- loop over all particles in Ion table
   G4int encoding = GetNucleusEncoding(Z, A, LL, 0.0, 0);
-  for (auto i = fIonListShadow->find(encoding); i != fIonListShadow->cend(); ++i)
+  for (auto i = fIonListShadow->lower_bound(encoding);
+       i != fIonListShadow->cend() && i->first == encoding; ++i)
   {
     ion = i->second;
     if ((ion->GetAtomicNumber() != Z) || (ion->GetAtomicMass() != A)) break;
@@ -1616,7 +1624,8 @@ G4ParticleDefinition* G4IonTable::FindIonInMaster(G4int Z, G4int A, G4int lvl)
 
   // -- loop over all particles in Ion table
   G4int encoding = GetNucleusEncoding(Z, A);
-  for (auto i = fIonListShadow->find(encoding); i != fIonListShadow->cend(); ++i)
+  for (auto i = fIonListShadow->lower_bound(encoding);
+       i != fIonListShadow->cend() && i->first == encoding; ++i)
   {
     ion = i->second;
     if ((ion->GetAtomicNumber() != Z) || (ion->GetAtomicMass() != A)) break;
@@ -1646,7 +1655,8 @@ G4ParticleDefinition* G4IonTable::FindIonInMaster(G4int Z, G4int A, G4int LL, G4
 
   // -- loop over all particles in Ion table
   G4int encoding = GetNucleusEncoding(Z, A, LL);
-  for (auto i = fIonListShadow->find(encoding); i != fIonListShadow->cend(); ++i)
+  for (auto i = fIonListShadow->lower_bound(encoding);
+       i != fIonListShadow->cend() && i->first == encoding; ++i)
   {
     ion = i->second;
     if ((ion->GetAtomicNumber() != Z) || (ion->GetAtomicMass() != A)) break;
@@ -1742,39 +1752,42 @@ G4ParticleDefinition* G4IonTable::GetMuonicAtom(G4Ions const* base)
   // not found in either list; create and potentially insert
   auto const name = "Mu" + GetIonName(Z, A);
 
-  G4MuonicAtom* muatom = G4MuonicAtomHelper::ConstructMuonicAtom(name, encoding, base);
-
-  // Not sure this is doing the right thing...
-  AddProcessManager(muatom);
-
-  // Now, we have to push the muatom into the appropriate IonTables
-  // first, recheck global list, in case another thread came along
-  // before us and created this same muatom
+  G4MuonicAtom* muatom = nullptr;
 
 #ifdef G4MULTITHREADED
   if (G4Threading::IsWorkerThread())
   {
+    // Construct under the lock, as GetIon() does: constructing the
+    // particle registers it in the shared particle table, so two
+    // workers must not both construct the same muonic atom.
     G4MUTEXLOCK(&G4IonTable::ionTableMutex);
-    // first, we need to make sure it hasn't been inserted by some
-    // other thread
+
+    // Recheck the global list, in case another thread created this
+    // muatom after our first look
     auto j = fIonListShadow->find(encoding);
     if (j != fIonListShadow->cend())
     {
-      // oops ... someone else built a copy when we weren't looking;
-      // cleanup our instantiation, and take a handle to the one in
-      // the global list
-      delete muatom;
       muatom = const_cast<G4MuonicAtom*>(static_cast<G4MuonicAtom const*>(j->second));
     }
     else
     {
-      // otherwise, push onto the global list first
+      muatom = G4MuonicAtomHelper::ConstructMuonicAtom(name, encoding, base);
+      AddProcessManager(muatom);
+
+      // Push onto the global list first
       fIonListShadow->insert(std::make_pair(encoding, muatom));
     }
     G4MUTEXUNLOCK(&G4IonTable::ionTableMutex);
   }
 #endif
-  // in either case, push onto the the threadlocal list
+
+  if (muatom == nullptr)
+  {
+    muatom = G4MuonicAtomHelper::ConstructMuonicAtom(name, encoding, base);
+    AddProcessManager(muatom);
+  }
+
+  // In either case, push onto the thread-local list
   fIonList->insert(std::make_pair(encoding, muatom));
 
   return muatom;

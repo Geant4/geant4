@@ -4,7 +4,7 @@
   <xs:include schemaLocation="gdml_core.xsd"/>
   <xs:include schemaLocation="gdml_extensions.xsd"/>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:element name="define" type="defineType">
     <xs:annotation>
       <xs:documentation>Definition block of global named constants, quantitties, expressions,
@@ -20,41 +20,41 @@
         in derived schemas</xs:documentation>
     </xs:annotation>
     <!-- |||||||||||||||||||||||||||||||||||||||||||||||||||||||||| -->
-    
+
     <xs:choice maxOccurs="unbounded">
       <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-      
+
       <xs:element maxOccurs="unbounded" minOccurs="0" ref="loop"/>
       <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-      
+
       <xs:element maxOccurs="unbounded" minOccurs="0" name="constant" type="IdentifiableConstantType">
 	<xs:annotation>
 	  <xs:documentation>Named constant</xs:documentation>
 	</xs:annotation>
       </xs:element>
       <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-      
+
       <xs:element maxOccurs="unbounded" minOccurs="0" name="variable" type="IdentifiableVariableType">
 	<xs:annotation>
 	  <xs:documentation>Named variable</xs:documentation>
 	</xs:annotation>
       </xs:element>
       <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-      
+
       <xs:element maxOccurs="unbounded" minOccurs="0" name="matrix" type="MatrixType">
 	<xs:annotation>
 	  <xs:documentation>Named matrix</xs:documentation>
 	</xs:annotation>
       </xs:element>
       <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-      
+
       <xs:element maxOccurs="unbounded" minOccurs="0" name="quantity" type="IdentifiableQuantityType">
 	<xs:annotation>
 	  <xs:documentation>Named quantity</xs:documentation>
 	</xs:annotation>
       </xs:element>
       <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-      
+
       <xs:element maxOccurs="unbounded" minOccurs="0" name="expression" type="IdentifiableExpressionType">
 	<xs:annotation>
 	  <xs:documentation>Named expression, may contain other named constants,
@@ -62,14 +62,14 @@
 	</xs:annotation>
       </xs:element>
       <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-      
+
       <xs:element maxOccurs="unbounded" minOccurs="0" name="position" type="positionType">
 	<xs:annotation>
 	  <xs:documentation>Named cartesian position, default unit mm</xs:documentation>
 	</xs:annotation>
       </xs:element>
       <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-          
+
       <xs:element maxOccurs="unbounded" minOccurs="0" name="rotation" type="rotationType">
 	<xs:annotation>
 	  <xs:documentation>Named cartesian rotation, default unit radian</xs:documentation>
@@ -87,7 +87,7 @@
     <!-- |||||||||||||||||||||||||||||||||||||||||||||||||||||||||| -->
   </xs:complexType>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:complexType name="positionType">
     <xs:complexContent>
       <xs:restriction base="IdentifiableQuantityVectorType">
@@ -97,7 +97,7 @@
     </xs:complexContent>
   </xs:complexType>
   <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
-  
+
   <xs:complexType name="rotationType">
     <xs:complexContent>
       <xs:restriction base="IdentifiableQuantityVectorType">

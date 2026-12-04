@@ -4,7 +4,7 @@
 /control/verbose 2
 /run/verbose 2
 #
-/testem/det/setMat G4_SODIUM_IODINE
+/testem/det/setMat G4_SODIUM_IODIDE
 /testem/det/setSize 1 m
 #
 /testem/phys/addPhysics  local
@@ -27,7 +27,7 @@
 #
 /analysis/setFileName rdecay
 /analysis/h1/set 4 100 0 3 MeV	#total edep
-#	 
+#
 /run/printProgress 10000
 #
 /run/beamOn 100000

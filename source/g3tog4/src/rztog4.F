@@ -23,8 +23,8 @@
 *     * acceptance of all terms of the Geant4 Software license.          *
 *     ********************************************************************
 *    
-*    
-*    
+*
+*
       program rztog4
 ************************************************************************
 *
@@ -39,7 +39,7 @@
 *       todo:
 *       - attributes
 *
-*       JSHAPE routine of Jouko Vuoskoski, CERN employed. 
+*       JSHAPE routine of Jouko Vuoskoski, CERN employed.
 *
 *...  History:
 *     15-Jan-1997 Lockman : put tog4 in a separate file
@@ -108,4 +108,3 @@ C
       call tog4
 *
  999  end
-

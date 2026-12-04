@@ -24,20 +24,19 @@
 // ********************************************************************
 //
 //
-#ifndef CCalActionInitializer_h
-#define CCalActionInitializer_h 1
+#ifndef CCALACTIONINITIALIZER_H
+#define CCALACTIONINITIALIZER_H
 
 #include "G4VUserActionInitialization.hh"
 
+class CCalActionInitializer : public G4VUserActionInitialization
+{
+  public:
+    CCalActionInitializer();
+    ~CCalActionInitializer() { ; };
 
-class CCalActionInitializer : public G4VUserActionInitialization {
-public:
-  CCalActionInitializer();
-  ~CCalActionInitializer() {;};
-  
-  void Build() const;
-  void BuildForMaster() const;
+    void Build() const;
+    void BuildForMaster() const;
 };
-
 
 #endif

@@ -34,104 +34,103 @@
 //
 // ************************************************************
 
-// This Class describe the digits 
+// This Class describe the digits
 
-#ifndef GammaRayTelDigi_h
-#define GammaRayTelDigi_h 1
+#ifndef GAMMARAYTELDIGI_H
+#define GAMMARAYTELDIGI_H
 
-#include "G4VDigi.hh"
-#include "G4TDigiCollection.hh"
 #include "G4Allocator.hh"
+#include "G4TDigiCollection.hh"
 #include "G4ThreeVector.hh"
+#include "G4VDigi.hh"
 
-class GammaRayTelDigi: public G4VDigi {
-public:
-	explicit GammaRayTelDigi();
+class GammaRayTelDigi : public G4VDigi
+{
+  public:
+    explicit GammaRayTelDigi();
 
-	~GammaRayTelDigi() override;
+    ~GammaRayTelDigi() override;
 
-	GammaRayTelDigi(const GammaRayTelDigi&);
+    GammaRayTelDigi(const GammaRayTelDigi&);
 
-	auto operator=(const GammaRayTelDigi& right) -> const GammaRayTelDigi&;
+    auto operator=(const GammaRayTelDigi& right) -> const GammaRayTelDigi&;
 
-	auto operator==(const GammaRayTelDigi &right) const -> G4bool;
+    auto operator==(const GammaRayTelDigi& right) const -> G4bool;
 
-	inline auto operator new(size_t) -> void*;
+    inline auto operator new(size_t) -> void*;
 
-	inline auto operator delete(void *digit) -> void;
+    inline auto operator delete(void* digit) -> void;
 
-	void Draw() override;
+    void Draw() override;
 
-	void Print() override;
+    void Print() override;
 
-	inline void SetPlaneNumber(G4int value) {
-		planeNumber = value;
-	}
+    inline void SetPlaneNumber(G4int value) { planeNumber = value; }
 
-	inline void SetPlaneType(G4int value) {
-		planeType = value;
-	}
+    inline void SetPlaneType(G4int value) { planeType = value; }
 
-	inline void SetStripNumber(G4int value) {
-		stripNumber = value;
-	}
+    inline void SetStripNumber(G4int value) { stripNumber = value; }
 
-	inline void SetDigitType(G4int value) {
-		digitType = value;
-	}
+    inline void SetDigitType(G4int value) { digitType = value; }
 
-	inline void SetEnergy(G4double value) {
-		energy = value;
-	}
+    inline void SetEnergy(G4double value) { energy = value; }
 
-	[[nodiscard]]
-	inline auto GetPlaneNumber() const -> G4int {
-		return planeNumber;
-	}
+    [[nodiscard]]
+    inline auto GetPlaneNumber() const -> G4int
+    {
+      return planeNumber;
+    }
 
-	[[nodiscard]]
-	inline auto GetPlaneType() const -> G4int {
-		return planeType;
-	}
+    [[nodiscard]]
+    inline auto GetPlaneType() const -> G4int
+    {
+      return planeType;
+    }
 
-	[[nodiscard]]
-	inline auto GetStripNumber() const -> G4int {
-		return stripNumber;
-	}
+    [[nodiscard]]
+    inline auto GetStripNumber() const -> G4int
+    {
+      return stripNumber;
+    }
 
-	[[nodiscard]]
-	inline auto GetDigitType() const -> G4int {
-		return digitType;
-	}
+    [[nodiscard]]
+    inline auto GetDigitType() const -> G4int
+    {
+      return digitType;
+    }
 
-	[[nodiscard]]
-	inline auto GetEnergy() const -> G4double {
-		return energy;
-	}
+    [[nodiscard]]
+    inline auto GetEnergy() const -> G4double
+    {
+      return energy;
+    }
 
-private:
-    G4int planeType{0}; // (0: X plane, 1: Y plane)
+  private:
+    G4int planeType{0};  // (0: X plane, 1: Y plane)
 
-    G4int planeNumber{0}; //  (active detector)
+    G4int planeNumber{0};  //  (active detector)
 
-    G4int stripNumber{0}; // strip number
+    G4int stripNumber{0};  // strip number
 
-    G4int digitType{0}; // (0: TKR, 1: CAL, 2: ACD)
+    G4int digitType{0};  // (0: TKR, 1: CAL, 2: ACD)
 
-    G4double energy{0.}; // only for CAL
+    G4double energy{0.};  // only for CAL
 };
 
 using GammaRayTelDigitsCollection = G4TDigiCollection<GammaRayTelDigi>;
-extern G4ThreadLocal G4Allocator<GammaRayTelDigi> *digitAllocator;
+extern G4ThreadLocal G4Allocator<GammaRayTelDigi>* digitAllocator;
 
-inline auto GammaRayTelDigi::operator new(size_t) -> void* {
-	if (digitAllocator == nullptr) {
-	    digitAllocator = new G4Allocator<GammaRayTelDigi>;
-	}
-	return (void*) digitAllocator->MallocSingle();
+inline auto GammaRayTelDigi::operator new(size_t) -> void*
+{
+  if (digitAllocator == nullptr)
+  {
+    digitAllocator = new G4Allocator<GammaRayTelDigi>;
+  }
+  return (void*)digitAllocator->MallocSingle();
 }
 
-inline auto GammaRayTelDigi::operator delete(void *digit) -> void {
-    digitAllocator->FreeSingle((GammaRayTelDigi*) digit);
+inline auto GammaRayTelDigi::operator delete(void* digit) -> void
+{
+  digitAllocator->FreeSingle((GammaRayTelDigi*)digit);
 }
 #endif

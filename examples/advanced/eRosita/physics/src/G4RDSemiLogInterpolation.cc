@@ -37,40 +37,37 @@
 
 // Constructor
 
-G4RDSemiLogInterpolation::G4RDSemiLogInterpolation()
-{ }
-
+G4RDSemiLogInterpolation::G4RDSemiLogInterpolation() {}
 
 // Destructor
 
-G4RDSemiLogInterpolation::~G4RDSemiLogInterpolation()
-{ }
+G4RDSemiLogInterpolation::~G4RDSemiLogInterpolation() {}
 
-G4RDVDataSetAlgorithm* G4RDSemiLogInterpolation::Clone() const 
-{ return new G4RDSemiLogInterpolation; }
+G4RDVDataSetAlgorithm* G4RDSemiLogInterpolation::Clone() const
+{
+  return new G4RDSemiLogInterpolation;
+}
 
-
-G4double G4RDSemiLogInterpolation::Calculate(G4double x, G4int bin, 
-					  const G4DataVector& points, 
-					  const G4DataVector& data) const
+G4double G4RDSemiLogInterpolation::Calculate(G4double x, G4int bin, const G4DataVector& points,
+                                             const G4DataVector& data) const
 {
   G4int nBins = data.size() - 1;
   G4double value = 0.;
   if (x < points[0])
-    {
-      value = 0.;
-    }
+  {
+    value = 0.;
+  }
   else if (bin < nBins)
-    {
-      G4double e1 = points[bin];
-      G4double e2 = points[bin+1];
-      G4double d1 = data[bin];
-      G4double d2 = data[bin+1];
-      value = (d1*std::log10(e2/x) + d2*std::log10(x/e1)) / std::log10(e2/e1);
-    }
+  {
+    G4double e1 = points[bin];
+    G4double e2 = points[bin + 1];
+    G4double d1 = data[bin];
+    G4double d2 = data[bin + 1];
+    value = (d1 * std::log10(e2 / x) + d2 * std::log10(x / e1)) / std::log10(e2 / e1);
+  }
   else
-    {
-      value = data[nBins];
-    }
+  {
+    value = data[nBins];
+  }
   return value;
 }

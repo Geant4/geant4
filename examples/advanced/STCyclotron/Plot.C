@@ -13,7 +13,7 @@ void norm_th1_per_bin_width_per_primaries(TH1D* histo, int total_primaries)
 {
   int xbins;
   double value,xbinwidth;
-  
+
   //Normalize histogram per bin width and per incoming particle.
   xbins = histo->GetXaxis()->GetNbins();
   for(int i=1; i<xbins;i++)
@@ -34,7 +34,7 @@ void norm_th2_per_bin_width_per_primaries(TH2D* histo, int total_primaries)
 {
   int xbins,ybins;
   double value,xbinwidth,ybinwidth;
-  
+
   //Normalize histogram per bin width and per incoming particle.
   xbins = histo->GetXaxis()->GetNbins();
   ybins = histo->GetYaxis()->GetNbins();
@@ -45,7 +45,7 @@ void norm_th2_per_bin_width_per_primaries(TH2D* histo, int total_primaries)
       for(int j=1; j<ybins;j++)
 	{
 	  ybinwidth = histo->GetYaxis()->GetBinWidth(j);
-      
+
 	  value = histo->GetBinContent(i,j);
 	  value = value/xbinwidth/ybinwidth/(total_primaries*1.);
 	  histo->SetBinContent(i,j,value);
@@ -61,7 +61,7 @@ void norm_th2_per_bin_width_per_primaries(TH2D* histo, int total_primaries)
 
 void Plot(){
 
-  
+
   //PARAMETERS
   double tMin = 0;
   double tMax = 30.;              //in hour(s)
@@ -72,10 +72,10 @@ void Plot(){
   int total_primaries;
 
 
-  
+
   //VARIABLES
   string endLine;
-  
+
   //Getting the parameters from the G4 output file.
   ifstream G4output;
   G4output.open("Output_General.txt");
@@ -85,7 +85,7 @@ void Plot(){
   for(int i=0;i<6;i++)getline(G4output,endLine);
   G4output >> total_primaries;
   G4output.close();
-  
+
   beamCurrent*=1e6; //<--- convert from A to µA.
 
   /*
@@ -94,7 +94,7 @@ void Plot(){
   cout << "Total primaries = " << total_primaries << endl;
   getchar();*/
 
-  
+
   system("rm -r Results");
   system("mkdir Results");
   system("mkdir Results/IsotopesProduction");
@@ -103,9 +103,9 @@ void Plot(){
   system("mkdir Results/ParticlesEnergySpectra/Decay");
   system("mkdir Results/BeamData");
 
-  
+
   ofstream results;
-  results.open("Results.txt"); 
+  results.open("Results.txt");
   results << "Parameters: " << endl;
   results << "Time of irradiation: " << tIrradiation << " hour(s)." << endl;
   results << "Beam current: " << beamCurrent << " µA." << endl;
@@ -128,7 +128,7 @@ void Plot(){
   energyProfileBeamTarget->GetXaxis()->SetTitle("Energy (MeV)");
   energyProfileBeamTarget->GetYaxis()->SetTitle("P(E) (MeV^{-1}.particle^{-1})");
   energyProfileBeamTarget->SetTitle("Primary particles energy when reaching the target, per primary particle");
-  
+
   energyProfileBeamTarget->GetXaxis()->SetMaxDigits(2);
   energyProfileBeamTarget->GetYaxis()->SetMaxDigits(3);
 
@@ -138,7 +138,7 @@ void Plot(){
   energyProfileBeamTarget->Draw("H");
   BeamEnergyTarget->Print("./Results/BeamData/BeamEnergyInTarget.pdf");
 
-  
+
 
   TCanvas *BeamEnergyOutTarget = new TCanvas("Beam energy profile after the target", "BeamTargetOutProfile");
 
@@ -149,10 +149,10 @@ void Plot(){
 
   energyProfileBeamOutTarget->GetXaxis()->SetMaxDigits(2);
   energyProfileBeamOutTarget->GetYaxis()->SetMaxDigits(3);
-  
+
   //Normalize histogram per bin width and per incoming particle.
   norm_th1_per_bin_width_per_primaries(energyProfileBeamOutTarget,total_primaries);
- 
+
   energyProfileBeamOutTarget->Draw("H");
   BeamEnergyOutTarget->Print("./Results/BeamData/BeamEnergyOutTarget.pdf");
 
@@ -168,27 +168,27 @@ void Plot(){
   energyProfileBeamFoil->GetXaxis()->SetTitle("Energy (MeV)");
   energyProfileBeamFoil->GetYaxis()->SetTitle("P(E) (MeV^{-1}.particle^{-1})");
   energyProfileBeamFoil->SetTitle("Primary particles energy when reaching the foil, per primary particle");
-  
+
   energyProfileBeamFoil->GetXaxis()->SetMaxDigits(2);
   energyProfileBeamFoil->GetYaxis()->SetMaxDigits(3);
-  
+
   //Normalize histogram per bin width and per incoming particle.
   norm_th1_per_bin_width_per_primaries(energyProfileBeamFoil,total_primaries);
-  
+
   energyProfileBeamFoil->Draw("H");
   BeamEnergyFoil->Print("./Results/BeamData/BeamEnergyInFoil.pdf");
 
-  
+
 
   TCanvas *BeamEnergyOutFoil = new TCanvas("Beam energy profile after the foil", "BeamFoilOutProfile");
   TH1D *energyProfileBeamOutFoil = (TH1D*)f->Get("H13;1");
   energyProfileBeamOutFoil->GetXaxis()->SetTitle("Energy (MeV)");
   energyProfileBeamOutFoil->GetYaxis()->SetTitle("P(E) (MeV^{-1}.particle^{-1})");
   energyProfileBeamOutFoil->SetTitle("Primary particles energy when going out of the foil, per primary particle");
-  
+
   energyProfileBeamOutFoil->GetXaxis()->SetMaxDigits(2);
   energyProfileBeamOutFoil->GetYaxis()->SetMaxDigits(3);
-    
+
   //Normalize histogram per bin width and per incoming particle.
   norm_th1_per_bin_width_per_primaries(energyProfileBeamOutFoil,total_primaries);
 
@@ -209,7 +209,7 @@ void Plot(){
   hDepthCreation->GetYaxis()->SetTitle("N isotopes (mm^{-1}.particle^{-1})");
 
   hDepthCreation->GetYaxis()->SetMaxDigits(3);
-   
+
   //Normalize histogram per bin width and per incoming particle.
   norm_th1_per_bin_width_per_primaries(hDepthCreation,total_primaries);
 
@@ -217,7 +217,7 @@ void Plot(){
   hDepthCreation->SetMarkerSize(1);
   hDepthCreation->Draw("l");
 
-  depthCreation->Print("./Results/IsotopesProduction/DepthCreation.pdf"); 
+  depthCreation->Print("./Results/IsotopesProduction/DepthCreation.pdf");
 
 
   //---------------------------------------------------------------//
@@ -239,7 +239,7 @@ void Plot(){
       hPositronSpectrumBeam->GetYaxis()->SetTitleOffset(1.2);
       hPositronSpectrumBeam->Draw("H");
       PositronSpectrumBeam->SetLogy();
-      PositronSpectrumBeam->Print("./Results/ParticlesEnergySpectra/Beam/PositronSpectrumBeam.pdf"); 
+      PositronSpectrumBeam->Print("./Results/ParticlesEnergySpectra/Beam/PositronSpectrumBeam.pdf");
     }
 
  //Electrons//
@@ -254,10 +254,10 @@ void Plot(){
       norm_th1_per_bin_width_per_primaries(hElectronSpectrumBeam,total_primaries);
       hElectronSpectrumBeam->Draw("H");
       ElectronSpectrumBeam->SetLogy();
-      ElectronSpectrumBeam->Print("./Results/ParticlesEnergySpectra/Beam/ElectronSpectrumBeam.pdf"); 
+      ElectronSpectrumBeam->Print("./Results/ParticlesEnergySpectra/Beam/ElectronSpectrumBeam.pdf");
     }
-  
-  //Gammas//  
+
+  //Gammas//
   TCanvas *GammaSpectrumBeam = new TCanvas("GammaSpectrumBeam", "Spectrum of the gammas created by the beam in the target");
   TH1D *hGammaSpectrumBeam = (TH1D*) f->Get("H17;1");
   if(hGammaSpectrumBeam->GetEntries() !=0)
@@ -269,7 +269,7 @@ void Plot(){
       //Normalize histogram per bin width and per incoming particle.
       norm_th1_per_bin_width_per_primaries(hGammaSpectrumBeam,total_primaries);
       GammaSpectrumBeam->SetLogy();
-      GammaSpectrumBeam->Print("./Results/ParticlesEnergySpectra/Beam/GammaSpectrumBeam.pdf"); 
+      GammaSpectrumBeam->Print("./Results/ParticlesEnergySpectra/Beam/GammaSpectrumBeam.pdf");
     }
 
   //Neutrons//
@@ -284,10 +284,10 @@ void Plot(){
       //Normalize histogram per bin width and per incoming particle.
       norm_th1_per_bin_width_per_primaries(hNeutronSpectrumBeam,total_primaries);
       NeutronSpectrumBeam->SetLogy();
-      NeutronSpectrumBeam->Print("./Results/ParticlesEnergySpectra/Beam/NeutronSpectrumBeam.pdf"); 
+      NeutronSpectrumBeam->Print("./Results/ParticlesEnergySpectra/Beam/NeutronSpectrumBeam.pdf");
     }
 
-  
+
   //----------------->> PARTICLES EMITTED DUE TO ISOTOPE DECAY
 
   //Positrons//
@@ -302,9 +302,9 @@ void Plot(){
       norm_th1_per_bin_width_per_primaries(hPositronSpectrumDecay,total_primaries);
       hPositronSpectrumDecay->Draw("H");
       PositronSpectrumDecay->SetLogy();
-      PositronSpectrumDecay->Print("./Results/ParticlesEnergySpectra/Decay/PositronSpectrumDecay.pdf"); 
+      PositronSpectrumDecay->Print("./Results/ParticlesEnergySpectra/Decay/PositronSpectrumDecay.pdf");
     }
-  
+
   //Electrons//
   TCanvas *ElectronSpectrumDecay = new TCanvas("ElectronSpectrumDecay", "Spectrum of the electrons created by the decays in the target");
   TH1D *hElectronSpectrumDecay = (TH1D*) f->Get("H110;1");
@@ -314,12 +314,12 @@ void Plot(){
       hElectronSpectrumDecay->GetYaxis()->SetTitle("N electrons (MeV^{-1}.particle^{-1})");
       hElectronSpectrumDecay->GetYaxis()->SetTitleOffset(1.2);
       //Normalize histogram per bin width and per incoming particle.
-      norm_th1_per_bin_width_per_primaries(hElectronSpectrumDecay,total_primaries);  
+      norm_th1_per_bin_width_per_primaries(hElectronSpectrumDecay,total_primaries);
       hElectronSpectrumDecay->Draw("H");
       ElectronSpectrumDecay->SetLogy();
-      ElectronSpectrumDecay->Print("./Results/ParticlesEnergySpectra/Decay/ElectronSpectrumDecay.pdf"); 
+      ElectronSpectrumDecay->Print("./Results/ParticlesEnergySpectra/Decay/ElectronSpectrumDecay.pdf");
     }
-  
+
   //Gammas//
   TCanvas *GammaSpectrumDecay = new TCanvas("GammaSpectrumDecay", "Spectrum of the gammas created by the decays in the target");
   TH1D *hGammaSpectrumDecay = (TH1D*) f->Get("H111;1");
@@ -329,10 +329,10 @@ void Plot(){
       hGammaSpectrumDecay->GetYaxis()->SetTitle("N Gammas (MeV^{-1}.particle^{-1})");
       hGammaSpectrumDecay->GetYaxis()->SetTitleOffset(1.2);
       //Normalize histogram per bin width and per incoming particle.
-      norm_th1_per_bin_width_per_primaries(hGammaSpectrumDecay,total_primaries);  
+      norm_th1_per_bin_width_per_primaries(hGammaSpectrumDecay,total_primaries);
       hGammaSpectrumDecay->Draw("H");
       GammaSpectrumDecay->SetLogy();
-      GammaSpectrumDecay->Print("./Results/ParticlesEnergySpectra/Decay/GammaSpectrumDecay.pdf"); 
+      GammaSpectrumDecay->Print("./Results/ParticlesEnergySpectra/Decay/GammaSpectrumDecay.pdf");
     }
 
   //Neutrons//
@@ -344,13 +344,13 @@ void Plot(){
        hNeutronSpectrumDecay->GetYaxis()->SetTitle("N Gammas (MeV^{-1}.particle^{-1})");
        hNeutronSpectrumDecay->GetYaxis()->SetTitleOffset(1.2);
        //Normalize histogram per bin width and per incoming particle.
-       norm_th1_per_bin_width_per_primaries(hNeutronSpectrumDecay,total_primaries);  
+       norm_th1_per_bin_width_per_primaries(hNeutronSpectrumDecay,total_primaries);
        hNeutronSpectrumDecay->Draw("H");
        NeutronSpectrumDecay->SetLogy();
        NeutronSpectrumDecay->Print("./Results/ParticlesEnergySpectra/Decay/NeutronSpectrumBeam.pdf");
      }
 
-  
+
   //Nu_e//
   TCanvas *NuESpectrumDecay = new TCanvas("NuESpectrumDecay", "Spectrum of the Nu_e created by the decays in the target");
   TH1D *hNuESpectrumDecay = (TH1D*) f->Get("H113;1");
@@ -360,14 +360,14 @@ void Plot(){
       hNuESpectrumDecay->GetYaxis()->SetTitle("N Nu_{e} (MeV^{-1}.particle^{-1})");
       hNuESpectrumDecay->GetYaxis()->SetTitleOffset(1.2);
       //Normalize histogram per bin width and per incoming particle.
-      norm_th1_per_bin_width_per_primaries(hNuESpectrumDecay,total_primaries);  
+      norm_th1_per_bin_width_per_primaries(hNuESpectrumDecay,total_primaries);
       hNuESpectrumDecay->Draw("H");
       NuESpectrumDecay->SetLogy();
       NuESpectrumDecay->Print("./Results/ParticlesEnergySpectra/Decay/NuESpectrumDecay.pdf");
     }
-  
+
   //AntiNu_e//
-  TCanvas *AntiNuESpectrumDecay = new TCanvas("AntiNuESpectrumDecay", "Spectrum of the Anti_Nu_e created by the decays in the target");  
+  TCanvas *AntiNuESpectrumDecay = new TCanvas("AntiNuESpectrumDecay", "Spectrum of the Anti_Nu_e created by the decays in the target");
   TH1D *hAntiNuESpectrumDecay = (TH1D*) f->Get("H114;1");
   if(hAntiNuESpectrumDecay->GetEntries() !=0)
     {
@@ -375,19 +375,19 @@ void Plot(){
       hAntiNuESpectrumDecay->GetYaxis()->SetTitle("N AntiNu_{e} (MeV^{-1}.particle^{-1})");
       hAntiNuESpectrumDecay->GetYaxis()->SetTitleOffset(1.2);
       //Normalize histogram per bin width and per incoming particle.
-      norm_th1_per_bin_width_per_primaries(hAntiNuESpectrumDecay,total_primaries);  
+      norm_th1_per_bin_width_per_primaries(hAntiNuESpectrumDecay,total_primaries);
       hAntiNuESpectrumDecay->Draw("H");
       AntiNuESpectrumDecay->SetLogy();
       AntiNuESpectrumDecay->Print("./Results/ParticlesEnergySpectra/Decay/AntiNuESpectrumDecay.pdf");
     }
 
- 
 
-  
+
+
   /////////////////
   //2D histograms//
   /////////////////
-  
+
   TH2D *hBeamIntensityTarget = (TH2D*) f->Get("H20;1");
   if(hBeamIntensityTarget->GetEntries()!=0)
     {
@@ -401,13 +401,13 @@ void Plot(){
       hBeamIntensityTarget->GetYaxis()->SetMaxDigits(3);
       hBeamIntensityTarget->GetZaxis()->SetMaxDigits(3);
       hBeamIntensityTarget->Draw("colz");
-  
-      gStyle->SetOptStat(0); 
+
+      gStyle->SetOptStat(0);
       BeamIntensityTarget->Update();
       BeamIntensityTarget->Print("./Results/BeamData/BeamIntensityTarget.pdf");
       BeamIntensityTarget->Print("./Results/BeamData/BeamIntensityTarget.jpg");
     }
-  
+
   TH2D *hBeamIntensityFoil = (TH2D*) f->Get("H21;1");
   if(hBeamIntensityFoil->GetEntries()!=0)
     {
@@ -421,15 +421,15 @@ void Plot(){
       hBeamIntensityFoil->GetYaxis()->SetMaxDigits(3);
       hBeamIntensityFoil->GetZaxis()->SetMaxDigits(3);
       hBeamIntensityFoil->Draw("colz");
-  
+
       BeamIntensityFoil->Print("./Results/BeamData/BeamIntensityFoil.pdf");
     }
 
-  TH2D *hBeamIntensityOutTarget = (TH2D*) f->Get("H24;1");  
+  TH2D *hBeamIntensityOutTarget = (TH2D*) f->Get("H24;1");
   if(hBeamIntensityOutTarget->GetEntries()!=0)
     {
       TCanvas *BeamIntensityOutTarget = new TCanvas("BeamIntensityOutTarget", "Beam intensity going out from the target");
-      
+
       hBeamIntensityOutTarget->GetXaxis()->SetTitle("X axis (mm)");
       hBeamIntensityOutTarget->GetYaxis()->SetTitle("Y axis (mm)");
       hBeamIntensityOutTarget->SetTitle("Beam intensity (particle^{-1}.mm^{-2}) after hiting the target");
@@ -439,12 +439,12 @@ void Plot(){
       hBeamIntensityOutTarget->GetXaxis()->SetMaxDigits(3);
       hBeamIntensityOutTarget->GetYaxis()->SetMaxDigits(3);
       hBeamIntensityOutTarget->GetZaxis()->SetMaxDigits(3);
-       
+
       BeamIntensityOutTarget->Print("./Results/BeamData/BeamIntensityOutTarget.pdf");
     }
 
-    
-  
+
+
   TH2D *hRadioisotopeProduction = (TH2D*) f->Get("H22;1");
   if(hRadioisotopeProduction->GetEntries()!=0)
     {
@@ -457,7 +457,7 @@ void Plot(){
       hRadioisotopeProduction->GetZaxis()->SetTitleOffset(1.3);
       hRadioisotopeProduction->SetTitle("Number of radioisotopes produced in the target (particle^{-1}.mm^{-2})");
       //Normalizing
-      norm_th2_per_bin_width_per_primaries(hRadioisotopeProduction, total_primaries);  
+      norm_th2_per_bin_width_per_primaries(hRadioisotopeProduction, total_primaries);
       hRadioisotopeProduction->GetXaxis()->SetMaxDigits(3);
       hRadioisotopeProduction->GetYaxis()->SetMaxDigits(3);
       hRadioisotopeProduction->GetZaxis()->SetMaxDigits(3);
@@ -467,25 +467,25 @@ void Plot(){
       RadioisotopeProduction->Print("./Results/IsotopesProduction/RadioisotopeProduction.pdf");
       RadioisotopeProduction->Print("./Results/IsotopesProduction/RadioisotopeProduction.jpg");
     }
-  
- 
 
-  
+
+
+
   TH2D *hEnergyDepth = (TH2D*) f->Get("H23;1");
   if(hEnergyDepth->GetEntries()!=0)
     {
-  
+
       TCanvas *EnergyDepth = new TCanvas("EnergyDepth", "Energy of the proton according to their depth in the target");
 
       hEnergyDepth->GetXaxis()->SetTitle("Depth (mm)");
       hEnergyDepth->GetYaxis()->SetTitle("Energy (MeV)");
       hEnergyDepth->SetTitle("Energy of the proton according to their depth in the target (particle^{-1}.mm^{-1}.MeV^{-1})");
-      norm_th2_per_bin_width_per_primaries(hEnergyDepth, total_primaries);  
+      norm_th2_per_bin_width_per_primaries(hEnergyDepth, total_primaries);
       hEnergyDepth->GetXaxis()->SetMaxDigits(3);
       hEnergyDepth->GetYaxis()->SetMaxDigits(3);
       hEnergyDepth->GetZaxis()->SetMaxDigits(3);
       hEnergyDepth->Draw("colz");
-      
+
       EnergyDepth->SetLogz();
       EnergyDepth->Print("./Results/BeamData/EnergyDepth.pdf");
     }
@@ -495,7 +495,7 @@ void Plot(){
   //Stable isotope production by the beam//
   /////////////////////////////////////////
 
-  
+
   //---------------------------------------------------------------//
   //                           Activity                            //
   //---------------------------------------------------------------//
@@ -507,7 +507,7 @@ void Plot(){
   hActivityPrimary->GetXaxis()->SetTitle("Isotope");
   hActivityPrimary->GetYaxis()->SetTitle("Activity (mCi)");
   hActivityPrimary->Draw();
- 
+
   ActivityPrimary->SetLogy();
   ActivityPrimary->Print("./Results/ActivityPerParentIsotope.pdf");
 
@@ -518,21 +518,21 @@ void Plot(){
   hActivityDaughter->GetXaxis()->SetTitle("Isotope");
   hActivityDaughter->GetYaxis()->SetTitle("Activity (mCi)");
   hActivityDaughter->Draw();
- 
+
   ActivityDaughter->SetLogy();
   ActivityDaughter->Print("./Results/ActivityPerDaughterIsotope.pdf");*/
 
-  
+
 
   /*
   TCanvas *StableIsotopes = new TCanvas("StableIsotopes", "Production of stable isotopes in the target");
-  
+
   hStableIsotopes = (TH1F*) h1DH117->Clone();
   hStableIsotopes->GetXaxis()->Set(hStableIsotopes->GetEntries(),0.5,hStableIsotopes->GetEntries()+0.5);
   hStableIsotopes->GetXaxis()->SetTitle("Stable Isotope");
   hStableIsotopes->GetYaxis()->SetTitle("Yield");
   hStableIsotopes->Draw();
-  
+
   StableIsotopes->SetLogy();
   StableIsotopes->Print("./Results/IsotopesProduction/StableIsotopes.pdf");
   */
@@ -548,7 +548,7 @@ void Plot(){
   hYieldParent->GetXaxis()->SetTitle("Isotope");
   hYieldParent->GetYaxis()->SetTitle("Yield");
   hYieldParent->Draw();
- 
+
   YieldParent->SetLogy();
   YieldParent->Print("./Results/YieldPerParentIsotope.pdf");
 
@@ -559,11 +559,11 @@ void Plot(){
   hYieldDaughter->GetXaxis()->SetTitle("Isotope");
   hYieldDaughter->GetYaxis()->SetTitle("Yield");
   hYieldDaughter->Draw();
- 
+
   YieldDaughter->SetLogy();
   YieldDaughter->Print("./Results/YieldPerDaughterIsotope.pdf");
 
- 
+
   TCanvas *ProductionPerSecParent = new TCanvas("ProductionPerSecParent", "Production per second per parent");
 
   hProdPerSec = (TH1F*) h1DH123->Clone();
@@ -571,25 +571,25 @@ void Plot(){
   hProdPerSec->GetXaxis()->SetTitle("Isotope");
   hProdPerSec->GetYaxis()->SetTitle("Production of isotope per second");
   hProdPerSec->Draw();
- 
+
   ProductionPerSecParent->SetLogy();
   ProductionPerSecParent->Print("./Results/ProductionPerSec.pdf");
 
-  
+
   TCanvas *ProductionPerSecDaughter = new TCanvas("ProductionPerSecDaughter", "Production per second per of the parent of the isotopes");
-   
+
   hProdPerSecDaughter = (TH1F*) h1DH124->Clone();
   hProdPerSecDaughter->GetXaxis()->Set(hProdPerSecDaughter.GetEntries(),0.5,hProdPerSecDaughter.GetEntries()+0.5);
   hProdPerSecDaughter->GetXaxis()->SetTitle("Isotope");
   hProdPerSecDaughter->GetYaxis()->SetTitle("Production of the parent of the isotope per second");
   hProdPerSecDaughter->Draw();
- 
+
   ProductionPerSecDaughter->SetLogy();
   ProductionPerSecDaughter->Print("./Results/ProductionPerSecDaughter.pdf");
 
-  
 
-  */  
+
+  */
   //////////////////
   //Decay constant//
   //////////////////
@@ -605,10 +605,10 @@ void Plot(){
 
   TH1D *hProdPerSecDaughter = (TH1D*) f->Get("H124");
   hProdPerSecDaughter->GetXaxis()->Set(hProdPerSecDaughter->GetEntries(),0.5,hProdPerSecDaughter->GetEntries()+0.5);
- 
+
   TH1D *hConstantParent = (TH1D*) f->Get("H120;1");
   hConstantParent->GetXaxis()->Set(hConstantParent->GetEntries(),0.5,hConstantParent->GetEntries()+0.5);
- 
+
   TH1D *hConstantDaughter = (TH1D*) f->Get("H121;1");
   hConstantDaughter->GetXaxis()->Set(hConstantDaughter->GetEntries(),0.5,hConstantDaughter->GetEntries()+0.5);
 
@@ -646,7 +646,7 @@ void Plot(){
       isEoF = G4output.eof();
       if(!isEoF)
 	{
-	  
+
 	  name.push_back(s_tmp);
 	  getline(G4output,endLine); //number of isotopes in the simulation
 	  G4output >> x_tmp; getline(G4output,endLine); //<--- decay constant (s-1)
@@ -666,21 +666,21 @@ void Plot(){
 
   G4output.close();
 
-  
+
   //------------------------ CALCULATING THE YIELDS/ACTIVITIES
-  const int size_parents = hYieldParent.size(); 
+  const int size_parents = hYieldParent.size();
 
   //---> Yield
-  TF1* table[size_parents] ; 
+  TF1* table[size_parents] ;
   TLegend* leg = new TLegend(0.85,0.35,0.95,0.95);
   double maximum;
-  
+
   //---> Activity
-  TF1* tableActivity [size_parents] ; 
+  TF1* tableActivity [size_parents] ;
   TLegend* legActivity = new TLegend(0.85,0.35,0.95,0.95);
   double maximumActivity = 0;
   stringstream ssTotalActivity;
-  
+
   for(int i=0;i<hYieldParent.size();i++)
     {
       string nameIsotope = name[i];
@@ -689,18 +689,18 @@ void Plot(){
       double halfLifeTime = hHalfLifeTime[i];             //<---- h
       double nucleiPerSec = hProdPerSec[i]*3600.;         //<---- nuclei/sec to nuclei/h
       double conv = 2.70E-8;
-      
+
       stringstream titleCanvas;
       stringstream titleHisto;
       stringstream titleLeg;
-      
+
       titleCanvas << nameIsotope << " Production";
       titleHisto << nameIsotope << " production" ;
       titleLeg << nameIsotope ;
-      
+
       ////CALCULATION OF SATURATION/////
       double calculationYield = nucleiPerSec/decayConstant*(1-exp(-decayConstant*tIrradiation));
-      double calculationActivity = conv*nucleiPerSec*(1-exp(-decayConstant*tIrradiation)); 
+      double calculationActivity = conv*nucleiPerSec*(1-exp(-decayConstant*tIrradiation));
       double timeSaturationCalculation = 10.*log(2)/decayConstant; //in h.
       double saturationYield = nucleiPerSec/decayConstant*(1-exp(-decayConstant*timeSaturationCalculation));
       double saturationActivity = conv*nucleiPerSec*(1-exp(-decayConstant*timeSaturationCalculation));
@@ -708,19 +708,19 @@ void Plot(){
       //To double check: this calculation must be equal to the yield
       //cout << calculationYield << " should be equal to " << hYieldParent[i] << endl;
       //cout << calculationActivity << " should be equal to " << hActivityParent[i] << endl;
-         
+
       stringstream ssYield,ss1Yield,ssActivity,ss1Activity;
 
       //STRINGSTREAM FOR NUCLEI PRODUCTION
       ssYield << "(x<="<< tIrradiation << ")*" << nucleiPerSec/decayConstant << "*(1 - exp(-" << decayConstant << "*x)) + (x>" << tIrradiation << ")*" <<  yield << "*exp(-" << decayConstant << "*(x- " << tIrradiation <<"))";
-  
+
       //STRINGSTREAM FOR THE SATURATION
       ss1Yield << nucleiPerSec/decayConstant << "*(1 - exp(-" << decayConstant << "*x))";
-     
-      //STRINGSTREAM FOR ACTIVITY ACCORDING TO TIME     
+
+      //STRINGSTREAM FOR ACTIVITY ACCORDING TO TIME
       ssActivity << "(x<="<< tIrradiation << ")*" << conv*nucleiPerSec << "*(1 - exp(-" << decayConstant << "*x)) + (x>" << tIrradiation << ")*" << conv*decayConstant*yield << "*exp(-" << decayConstant << "*(x- " << tIrradiation <<"))";
 
-      //STRINGSTREAM FOR ACTIVITY SATURATION      
+      //STRINGSTREAM FOR ACTIVITY SATURATION
       ss1Activity << conv*nucleiPerSec << "*(1 - exp(-" << decayConstant << "*x))";
 
       //TOTAL ACTIVITY
@@ -735,13 +735,13 @@ void Plot(){
 	}
 
       double max;
-      
+
       //PLOT OF NUCLEI PRODUCTION
       TF1 *fProd = new TF1(titleHisto.str().c_str(),ssYield.str().c_str(),tMin,tMax);
       fProd->SetTitle(titleHisto.str().c_str());
       fProd->GetXaxis()->SetTitle("Time (hour)");
       fProd->GetYaxis()->SetTitle("Number of nuclei");
-     
+
       max = fProd->GetMaximum();
       if(max>maximum){ maximum = max;};
 
@@ -750,10 +750,10 @@ void Plot(){
       fActivity->SetTitle(titleHisto.str().c_str());
       fActivity->GetXaxis()->SetTitle("Time (hour)");
       fActivity->GetYaxis()->SetTitle("Activity (mCi)");
-        
+
       max = fActivity->GetMaximum();
       if(max>maximumActivity){ maximumActivity = max;};
-      
+
       leg->AddEntry(fProd,titleLeg.str().c_str());
       table[i]=fProd;
 
@@ -784,7 +784,7 @@ void Plot(){
 
       //PLOT OF SATURATION CURVES
       stringstream titleCanvas1;
-      stringstream titleHisto1;       
+      stringstream titleHisto1;
       titleHisto1 << nameIsotope << " saturation" ;
       titleCanvas1 << nameIsotope << " Saturation";
 
@@ -799,7 +799,7 @@ void Plot(){
       saveName1Yield << "./Results/IsotopesProduction/SaturationYieldOf" << nameIsotope << ".pdf";
       canvasSaturationYield->Print(saveName1Yield.str().c_str());
 
-      
+
       TCanvas *canvasSaturationActivity = new TCanvas(titleCanvas1.str().c_str(),titleCanvas1.str().c_str());
       TF1 *fSaturationActivity = new TF1(titleHisto1.str().c_str(),ss1Activity.str().c_str(),tMin,timeSaturationCalculation);
       fSaturationActivity->SetTitle(titleHisto1.str().c_str());
@@ -810,10 +810,10 @@ void Plot(){
       stringstream saveName1Activity;
       saveName1Activity << "./Results/IsotopesProduction/ActivitiySaturationOf" << nameIsotope << ".pdf";
       canvasSaturationActivity->Print(saveName1Activity.str().c_str());
-      
-      
+
+
     }
-    
+
 
   //------------------------ PLOT ALL YIELDS ON THE SAME CANVAS
   TCanvas* productionGraph = new TCanvas("ProductionOfIsotopes", "Production of isotopes");
@@ -824,18 +824,18 @@ void Plot(){
 	{
 	  int color = i+2;                                    //<-- color to plot.
 	  if(color == 10) color = 35;
- 
+
 	  TF1* histo = (TF1*)table[i];
 	  histo->GetYaxis()->SetRangeUser(0.,maximum*1.2);
 	  histo->SetTitle("Production of isotopes");
 	  histo->SetLineColor(color);
 	  histo->SetNpx(1000);
-      
+
 	  if(i==0)histo->Draw();
 	  else histo->Draw("][sames");
 	}
     }
-  
+
   leg->Draw("C,same");
   productionGraph->SetGridy();
   productionGraph->SetTicky();
@@ -845,16 +845,16 @@ void Plot(){
   productionGraph->Print("./Results/IsotopesProduction/Yield.jpg");
 
 
-    
+
   //------------------------ PLOT ALL YIELDS ON THE SAME CANVAS
   TCanvas* ActivityGraph = new TCanvas("ActivityOfIsotopes", "Activity of isotopes");
-  
+
   TF1* histoActivity = (TF1*)tableActivity[0];
   histoActivity->SetLineColor(2);
   histoActivity->GetYaxis()->SetRangeUser(0.,maximumActivity*1.2);
   histoActivity->SetTitle("Activity of isotopes");
   histoActivity->Draw();
-  
+
   for(int i=1; i<size_parents; i++)
     {
       double halfLifeTime = hHalfLifeTime[i];             //<---- h
@@ -862,7 +862,7 @@ void Plot(){
 	{
 	  int color = i+2;                                    //<-- color to plot.
 	  if(color == 10) color = 35;
- 
+
 	  TF1* histo = (TF1*)tableActivity[i];
 	  histo->GetYaxis()->SetRangeUser(0.,maximumActivity*1.2);
 	  histo->SetTitle("Activity of isotopes");
@@ -872,15 +872,15 @@ void Plot(){
 	  else histo->Draw("][sames");
 	}
     }
-  
+
   legActivity->Draw("same");
   ActivityGraph->SetGridy();
   ActivityGraph->SetTicky();
   ActivityGraph->SetLogy();
   ActivityGraph->Print("./Results/IsotopesProduction/Activity.pdf");
   ActivityGraph->Print("./Results/IsotopesProduction/Activity.jpg");
-   
-  
+
+
   TCanvas* TotalActivityGraph = new TCanvas("TotalActivity", "Total Activity");
   TF1 *fActivity = new TF1("TotalActivity",ssTotalActivity.str().c_str(),tMin,tMax);
   fActivity->SetTitle("Sum of the activity of each isotope");
@@ -891,10 +891,10 @@ void Plot(){
   TotalActivityGraph->SetTicky();
   TotalActivityGraph->SetLogy();
   TotalActivityGraph->Print("./Results/IsotopesProduction/TotalActivity.pdf");
-   
 
 
-  
+
+
   //----------------------------------------------------------------------------
   //                 CASE OF DAUGHTER ISOTOPES
   //----------------------------------------------------------------------------
@@ -921,7 +921,7 @@ void Plot(){
       isEoF = G4output.eof();
       if(!isEoF)
 	{
-	  
+
 	  nameDaughter.push_back(s_tmp); //cout << s_tmp << " + " << endLine << endl;
 	  G4output >> s_tmp; getline(G4output,endLine); //<--- name of parent isotope
 	  nameParent.push_back(s_tmp); //cout << s_tmp << " + " << endLine << endl;
@@ -948,7 +948,7 @@ void Plot(){
 
   //------------------------ CALCULATING THE YIELDS/ACTIVITIES
   for(int i=1;i<=hDecayConstantDaughter.size();i++){
-    
+
     string nameIsotope = nameDaughter[i];
     double yieldEOBDaughter = hYieldDecay[i];
     double decayConstantDaughter = hDecayConstantDaughter[i]*3600.;
@@ -958,43 +958,41 @@ void Plot(){
     double nucleiPerSec = hProdPerSecDecay[i]*3600.;
     double yieldEOBParent = nucleiPerSec/decayConstantParent*(1-exp(-decayConstantParent*tIrradiation));
 
-     
+
     if(halfLifeDaughter > halfLifeLimit && halfLifeParent > halfLifeLimit){
-      
+
       stringstream titleCanvas;
       stringstream titleHisto;
-      
+
       titleCanvas << nameIsotope << " Decay";
       titleHisto << nameIsotope << " Decay" ;
-   
+
       double yieldEOBcalc = nucleiPerSec*((1-exp(-decayConstantDaughter*tIrradiation))/decayConstantDaughter + (exp(-decayConstantDaughter*tIrradiation)-exp(-decayConstantParent*tIrradiation))/(decayConstantDaughter - decayConstantParent));
 
       cout << "Isotope : " << nameIsotope << " with yield at the EOB " << yieldEOBDaughter << " calculation : " << yieldEOBcalc
     	 << " decay constant : " << decayConstantDaughter << " parent decay constant : " << decayConstantParent
    	 << " nucleiPerSec of the parent " << nucleiPerSec << " yieldEOBParent " << yieldEOBParent << endl;
 
-   
+
       TCanvas *canvasYield = new TCanvas(titleCanvas.str().c_str(),titleCanvas.str().c_str());
-     
+
 
       stringstream ss;
-            
+
       ss << "(x<="<< tIrradiation << ")*" << nucleiPerSec << "*((1 - exp(-" << decayConstantDaughter << "*x))/" << decayConstantDaughter << " + (exp(-" << decayConstantDaughter << "*x)-exp(-" << decayConstantParent << "*x))/(" << decayConstantDaughter-decayConstantParent << "))+ (x>" << tIrradiation << ")*" <<  yieldEOBcalc << "*exp(-" << decayConstantDaughter << "*(x - " << tIrradiation << ")) + " << decayConstantParent*yieldEOBParent/(decayConstantDaughter-decayConstantParent) << "*(exp(- " << decayConstantParent << "*(x - " << tIrradiation << ")) - exp(- " << decayConstantDaughter << "*(x-" << tIrradiation << ")))";
-      
-      
+
+
       TF1 *fProd = new TF1(titleHisto.str().c_str(),ss.str().c_str(),tMin, tMax);
       fProd->SetTitle(titleHisto.str().c_str());
       fProd->GetXaxis()->SetTitle("Time (hour)");
       fProd->GetYaxis()->SetTitle("Number of nuclei");
 
     }
-      
+
   }
-  
+
   f->Close();
   results.close();
 
 
 }
-
-

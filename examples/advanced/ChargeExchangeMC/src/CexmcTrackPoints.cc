@@ -35,135 +35,104 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
  */
 
-#include <G4HCofThisEvent.hh>
-#include <G4AffineTransform.hh>
-#include <G4UnitsTable.hh>
 #include "CexmcTrackPoints.hh"
+
 #include "CexmcTrackInfo.hh"
 
+#include <G4AffineTransform.hh>
+#include <G4HCofThisEvent.hh>
+#include <G4UnitsTable.hh>
 
-CexmcTrackPoints::CexmcTrackPoints( const G4String &  name ) :
-    CexmcPrimitiveScorer( name ), hcId( -1 )
+CexmcTrackPoints::CexmcTrackPoints(const G4String& name) : CexmcPrimitiveScorer(name), hcId(-1) {}
+
+G4int CexmcTrackPoints::GetTrackId(G4Step* step)
 {
+  /* NB: trackInfo for these tracks shall always exist as far as
+   * track points filter decline tracks without it */
+  CexmcTrackInfo* trackInfo(static_cast<CexmcTrackInfo*>(step->GetTrack()->GetUserInformation()));
+
+  G4int ret(trackInfo->GetTrackType());
+
+  if (ret == CexmcOutputParticleDecayProductTrack) ret += trackInfo->GetCopyNumber();
+
+  return ret;
 }
 
-
-G4int  CexmcTrackPoints::GetTrackId( G4Step *  step )
+G4int CexmcTrackPoints::GetIndex(G4Step* step)
 {
-    /* NB: trackInfo for these tracks shall always exist as far as
-     * track points filter decline tracks without it */
-    CexmcTrackInfo *  trackInfo( static_cast< CexmcTrackInfo * >(
-                                    step->GetTrack()->GetUserInformation() ) );
-
-    G4int  ret( trackInfo->GetTrackType() );
-
-    if ( ret == CexmcOutputParticleDecayProductTrack )
-        ret += trackInfo->GetCopyNumber();
-
-    return ret;
+  return GetTrackId(step);
 }
 
-
-G4int  CexmcTrackPoints::GetIndex( G4Step *  step )
+G4bool CexmcTrackPoints::ProcessHits(G4Step* step, G4TouchableHistory*)
 {
-    return GetTrackId( step );
+  G4int index(GetIndex(step));
+
+  if ((*eventMap)[index]) return false;
+
+  G4Track* track(step->GetTrack());
+  G4ParticleDefinition* particle(track->GetDefinition());
+  CexmcTrackType trackType(CexmcInsipidTrack);
+
+  G4StepPoint* preStepPoint(step->GetPreStepPoint());
+  G4ThreeVector position(preStepPoint->GetPosition());
+  G4ThreeVector direction(preStepPoint->GetMomentumDirection());
+
+  const G4AffineTransform& transform(preStepPoint->GetTouchable()->GetHistory()->GetTopTransform());
+
+  CexmcTrackInfo* trackInfo(static_cast<CexmcTrackInfo*>(track->GetUserInformation()));
+  trackType = trackInfo->GetTrackType();
+
+  CexmcTrackPointInfo trackPointInfo(
+    transform.TransformPoint(position), position, transform.TransformAxis(direction), direction,
+    preStepPoint->GetMomentum().mag(), particle, track->GetTrackID(), trackType);
+
+  eventMap->set(index, trackPointInfo);
+
+  return true;
 }
 
-
-G4bool  CexmcTrackPoints::ProcessHits( G4Step *  step, G4TouchableHistory * )
+void CexmcTrackPoints::Initialize(G4HCofThisEvent* hcOfEvent)
 {
-    G4int  index( GetIndex( step ) );
+  eventMap = new CexmcTrackPointsCollection(detector->GetName(), primitiveName);
 
-    if ( ( *eventMap )[ index ] )
-        return false;
+  if (hcId < 0) hcId = GetCollectionID(0);
 
-    G4Track *               track( step->GetTrack() );
-    G4ParticleDefinition *  particle( track->GetDefinition() );
-    CexmcTrackType          trackType( CexmcInsipidTrack );
-
-    G4StepPoint *           preStepPoint( step->GetPreStepPoint() );
-    G4ThreeVector           position( preStepPoint->GetPosition() );
-    G4ThreeVector           direction( preStepPoint->GetMomentumDirection() );
-
-    const G4AffineTransform &  transform( preStepPoint->GetTouchable()->
-                                          GetHistory()->GetTopTransform() );
-
-    CexmcTrackInfo *  trackInfo( static_cast< CexmcTrackInfo * >(
-                                                track->GetUserInformation() ) );
-    trackType = trackInfo->GetTrackType();
-
-    CexmcTrackPointInfo  trackPointInfo( transform.TransformPoint( position ),
-                                         position,
-                                         transform.TransformAxis( direction ),
-                                         direction,
-                                         preStepPoint->GetMomentum().mag(),
-                                         particle, track->GetTrackID(),
-                                         trackType );
-
-    eventMap->set( index, trackPointInfo );
-
-    return true; 
+  hcOfEvent->AddHitsCollection(hcId, eventMap);
 }
 
-
-void  CexmcTrackPoints::Initialize( G4HCofThisEvent *  hcOfEvent )
+void CexmcTrackPoints::EndOfEvent(G4HCofThisEvent*)
 {
-    eventMap = new CexmcTrackPointsCollection( detector->GetName(),
-                                               primitiveName );
-
-    if ( hcId < 0 )
-        hcId = GetCollectionID( 0 );
-
-    hcOfEvent->AddHitsCollection( hcId, eventMap );
+  if (GetVerboseLevel() > 0) PrintAll();
 }
 
-
-void  CexmcTrackPoints::EndOfEvent( G4HCofThisEvent * )
+void CexmcTrackPoints::clear(void)
 {
-    if ( GetVerboseLevel() > 0 )
-        PrintAll();
+  eventMap->clear();
 }
 
+void CexmcTrackPoints::DrawAll(void) {}
 
-void  CexmcTrackPoints::clear( void )
+void CexmcTrackPoints::PrintAll(void)
 {
-    eventMap->clear();
+  G4int nmbOfEntries(eventMap->entries());
+
+  if (nmbOfEntries == 0) return;
+
+  PrintHeader(nmbOfEntries);
+
+  for (CexmcTrackPointsCollectionData::iterator itr(eventMap->GetMap()->begin());
+       itr != eventMap->GetMap()->end(); ++itr)
+  {
+    G4cout << "       track id " << itr->first << G4endl;
+    G4cout << "         , position: " << G4BestUnit(itr->second->positionLocal, "Length") << G4endl;
+    G4cout << "         , direction: " << itr->second->directionLocal << G4endl;
+    G4cout << "         , momentum: " << G4BestUnit(itr->second->momentumAmp, "Energy") << G4endl;
+    G4cout << "         , particle: " << itr->second->particle->GetParticleName() << G4endl;
+  }
 }
-
-
-void  CexmcTrackPoints::DrawAll( void )
-{
-}
-
-
-void  CexmcTrackPoints::PrintAll( void )
-{
-    G4int   nmbOfEntries( eventMap->entries() );
-
-    if ( nmbOfEntries == 0 )
-        return;
-
-    PrintHeader( nmbOfEntries );
-
-    for ( CexmcTrackPointsCollectionData::iterator
-                         itr( eventMap->GetMap()->begin() );
-                                     itr != eventMap->GetMap()->end(); ++itr )
-    {
-        G4cout << "       track id " << itr->first << G4endl;
-        G4cout << "         , position: " <<
-                G4BestUnit( itr->second->positionLocal, "Length" ) << G4endl;
-        G4cout << "         , direction: " <<
-                itr->second->directionLocal << G4endl;
-        G4cout << "         , momentum: " <<
-                G4BestUnit( itr->second->momentumAmp, "Energy" ) << G4endl;
-        G4cout << "         , particle: " <<
-                itr->second->particle->GetParticleName() << G4endl;
-    }
-}
-

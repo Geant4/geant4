@@ -45,7 +45,8 @@ Run::Run(DetectorConstruction* det) : fDetector(det)
 {
   // initialize energy deposited per absorber
   //
-  for (G4int k = 0; k < kMaxAbsor; k++) {
+  for (G4int k = 0; k < kMaxAbsor; k++)
+  {
     fSumEAbs[k] = fSum2EAbs[k] = fSumLAbs[k] = fSum2LAbs[k] = 0.;
   }
 
@@ -66,7 +67,8 @@ Run::Run(DetectorConstruction* det) : fDetector(det)
   //
   G4int nbPlanes = (fDetector->GetNbOfLayers()) * (fDetector->GetNbOfAbsor()) + 2;
   fEnergyFlow.resize(nbPlanes);
-  for (G4int k = 0; k < nbPlanes; k++) {
+  for (G4int k = 0; k < nbPlanes; k++)
+  {
     fEnergyFlow[k] = 0.;
   }
 }
@@ -86,10 +88,12 @@ void Run::CountProcesses(const G4VProcess* process)
   if (process == nullptr) return;
   G4String procName = process->GetProcessName();
   std::map<G4String, G4int>::iterator it = fProcCounter.find(procName);
-  if (it == fProcCounter.end()) {
+  if (it == fProcCounter.end())
+  {
     fProcCounter[procName] = 1;
   }
-  else {
+  else
+  {
     fProcCounter[procName]++;
   }
 }
@@ -143,7 +147,8 @@ void Run::Merge(const G4Run* run)
 
   // accumulate sums
   //
-  for (G4int k = 0; k < kMaxAbsor; k++) {
+  for (G4int k = 0; k < kMaxAbsor; k++)
+  {
     fSumEAbs[k] += localRun->fSumEAbs[k];
     fSum2EAbs[k] += localRun->fSum2EAbs[k];
     fSumLAbs[k] += localRun->fSumLAbs[k];
@@ -163,19 +168,23 @@ void Run::Merge(const G4Run* run)
   fEtotal2 += localRun->fEtotal2;
 
   G4int nbPlanes = (fDetector->GetNbOfLayers()) * (fDetector->GetNbOfAbsor()) + 2;
-  for (G4int k = 0; k < nbPlanes; k++) {
+  for (G4int k = 0; k < nbPlanes; k++)
+  {
     fEnergyFlow[k] += localRun->fEnergyFlow[k];
   }
 
   // map: processes count
   std::map<G4String, G4int>::const_iterator itp;
-  for (itp = localRun->fProcCounter.begin(); itp != localRun->fProcCounter.end(); ++itp) {
+  for (itp = localRun->fProcCounter.begin(); itp != localRun->fProcCounter.end(); ++itp)
+  {
     G4String procName = itp->first;
     G4int localCount = itp->second;
-    if (fProcCounter.find(procName) == fProcCounter.end()) {
+    if (fProcCounter.find(procName) == fProcCounter.end())
+    {
       fProcCounter[procName] = localCount;
     }
-    else {
+    else
+    {
       fProcCounter[procName] += localCount;
     }
   }
@@ -198,7 +207,8 @@ void Run::EndOfRun()
   G4cout << "\n Process calls frequency :" << G4endl;
   G4int index = 0;
   std::map<G4String, G4int>::iterator it;
-  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++) {
+  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++)
+  {
     G4String procName = it->first;
     G4int count = it->second;
     G4String space = " ";
@@ -226,7 +236,8 @@ void Run::EndOfRun()
   G4cout << std::setw(16) << "material" << std::setw(22) << "Edep        rmsE" << std::setw(31)
          << "sqrt(E0(GeV))*rmsE/Edep" << std::setw(23) << "total tracklen \n \n";
 
-  for (G4int k = 1; k <= fDetector->GetNbOfAbsor(); k++) {
+  for (G4int k = 1; k <= fDetector->GetNbOfAbsor(); k++)
+  {
     MeanEAbs = fSumEAbs[k] * norm;
     MeanEAbs2 = fSum2EAbs[k] * norm;
     rmsEAbs = std::sqrt(std::abs(MeanEAbs2 - MeanEAbs * MeanEAbs));
@@ -284,13 +295,15 @@ void Run::EndOfRun()
   //
   G4AnalysisManager* analysis = G4AnalysisManager::Instance();
   G4int Idmax = (fDetector->GetNbOfLayers()) * (fDetector->GetNbOfAbsor());
-  for (G4int Id = 1; Id <= Idmax + 1; Id++) {
+  for (G4int Id = 1; Id <= Idmax + 1; Id++)
+  {
     analysis->FillH1(2 * kMaxAbsor + 1, (G4double)Id, fEnergyFlow[Id] / nEvt);
   }
 
   // normalize histograms
   //
-  for (G4int ih = kMaxAbsor + 1; ih < 2 * kMaxAbsor + 1; ih++) {
+  for (G4int ih = kMaxAbsor + 1; ih < 2 * kMaxAbsor + 1; ih++)
+  {
     analysis->ScaleH1(ih, norm / MeV);
   }
 

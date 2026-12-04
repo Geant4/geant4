@@ -26,11 +26,11 @@
 /// \file DetectorConstruction.hh
 /// \brief Definition of the B2a::DetectorConstruction class
 
-#ifndef B2aDetectorConstruction_h
-#define B2aDetectorConstruction_h 1
+#ifndef B2ADETECTORCONSTRUCTION_H
+#define B2ADETECTORCONSTRUCTION_H
 
-#include "G4VUserDetectorConstruction.hh"
 #include "G4Threading.hh"
+#include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
 
 class G4VPhysicalVolume;

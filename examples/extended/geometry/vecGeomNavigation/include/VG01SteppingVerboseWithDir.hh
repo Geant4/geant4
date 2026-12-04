@@ -35,8 +35,8 @@
 //    J. Apostolakis,   April 2021
 // ********************************************************************
 
-#ifndef VG01SteppingVerboseWithDir_hh
-#define VG01SteppingVerboseWithDir_hh 1
+#ifndef VG01STEPPINGVERBOSEWITHDIR_HH
+#define VG01STEPPINGVERBOSEWITHDIR_HH
 
 #include "G4SteppingVerbose.hh"
 

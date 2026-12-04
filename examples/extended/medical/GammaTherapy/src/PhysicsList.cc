@@ -99,7 +99,8 @@ PhysicsList::~PhysicsList()
 
 void PhysicsList::ConstructParticle()
 {
-  if (fVerbose > 0) {
+  if (fVerbose > 0)
+  {
     G4cout << "### PhysicsList Construte Particles" << G4endl;
   }
   G4VModularPhysicsList::ConstructParticle();
@@ -109,7 +110,8 @@ void PhysicsList::ConstructParticle()
 
 void PhysicsList::ConstructProcess()
 {
-  if (fVerbose > 0) {
+  if (fVerbose > 0)
+  {
     G4cout << "### PhysicsList Construte Processes" << G4endl;
   }
 
@@ -128,54 +130,69 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (fVerbose > 0) {
+  if (fVerbose > 0)
+  {
     G4cout << "### PhysicsList Add Physics <" << name << "> " << G4endl;
   }
-  if (name == "emstandard") {
+  if (name == "emstandard")
+  {
     ReplacePhysics(new G4EmStandardPhysics());
   }
-  else if (name == "emstandard_opt1") {
+  else if (name == "emstandard_opt1")
+  {
     ReplacePhysics(new G4EmStandardPhysics_option1());
   }
-  else if (name == "emstandard_opt2") {
+  else if (name == "emstandard_opt2")
+  {
     ReplacePhysics(new G4EmStandardPhysics_option2());
   }
-  else if (name == "emstandard_opt3") {
+  else if (name == "emstandard_opt3")
+  {
     ReplacePhysics(new G4EmStandardPhysics_option3());
   }
-  else if (name == "emstandard_opt4") {
+  else if (name == "emstandard_opt4")
+  {
     ReplacePhysics(new G4EmStandardPhysics_option4());
   }
-  else if (name == "emlivermore") {
+  else if (name == "emlivermore")
+  {
     ReplacePhysics(new G4EmLivermorePhysics());
   }
-  else if (name == "empenelope") {
+  else if (name == "empenelope")
+  {
     ReplacePhysics(new G4EmPenelopePhysics());
   }
-  else if (name == "emlowenergy") {
+  else if (name == "emlowenergy")
+  {
     ReplacePhysics(new G4EmLowEPPhysics());
   }
-  else if (name == "elastic" && !fHelIsRegisted) {
+  else if (name == "elastic" && !fHelIsRegisted)
+  {
     RegisterPhysics(new G4HadronElasticPhysics());
     fHelIsRegisted = true;
   }
-  else if (name == "binary" && !fBicIsRegisted) {
+  else if (name == "binary" && !fBicIsRegisted)
+  {
     RegisterPhysics(new G4HadronInelasticQBBC());
     fBicIsRegisted = true;
   }
-  else if (name == "binary_ion" && !fIonIsRegisted) {
+  else if (name == "binary_ion" && !fIonIsRegisted)
+  {
     RegisterPhysics(new G4IonBinaryCascadePhysics());
     fIonIsRegisted = true;
   }
-  else if (name == "gamma_nuc" && !fGnucIsRegisted) {
+  else if (name == "gamma_nuc" && !fGnucIsRegisted)
+  {
     RegisterPhysics(new G4EmExtraPhysics());
     fGnucIsRegisted = true;
   }
-  else if (name == "stopping" && !fStopIsRegisted) {
+  else if (name == "stopping" && !fStopIsRegisted)
+  {
     RegisterPhysics(new G4StoppingPhysics());
     fStopIsRegisted = true;
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::AddPhysicsList <" << name << ">"
            << " fail - module is already regitered or is unknown " << G4endl;
   }

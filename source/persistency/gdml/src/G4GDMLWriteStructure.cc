@@ -32,7 +32,6 @@
 
 #include "G4AssemblyStore.hh"
 #include "G4AssemblyVolume.hh"
-#include "G4DisplacedSolid.hh"
 #include "G4Electron.hh"
 #include "G4GDMLEvaluator.hh"
 #include "G4Gamma.hh"
@@ -509,12 +508,14 @@ G4Transform3D G4GDMLWriteStructure::TraverseVolumeTree(const G4LogicalVolume* co
 
   ++levelNo;
 
-  while (true)  // Solve possible displacement/reflection
+  // Displaced solids are exported by AddSolid() with their own transforms.
+  // Only reflections need to be resolved into volume placements here.
+  while (true)  // Solve possible reflection
   {  // of the referenced solid!
     if (trans > maxTransforms)
     {
-      G4String ErrorMessage = "Referenced solid in volume '" + volumePtr->GetName()
-                              + "' was displaced/reflected too many times!";
+      G4String ErrorMessage =
+        "Referenced solid in volume '" + volumePtr->GetName() + "' was reflected too many times!";
       G4Exception("G4GDMLWriteStructure::TraverseVolumeTree()", "InvalidSetup", FatalException,
                   ErrorMessage);
     }
@@ -523,14 +524,6 @@ G4Transform3D G4GDMLWriteStructure::TraverseVolumeTree(const G4LogicalVolume* co
     {
       R = R * refl->GetTransform3D();
       solidPtr = refl->GetConstituentMovedSolid();
-      ++trans;
-      continue;
-    }
-
-    if (G4DisplacedSolid* disp = dynamic_cast<G4DisplacedSolid*>(solidPtr))
-    {
-      R = R * G4Transform3D(disp->GetObjectRotation(), disp->GetObjectTranslation());
-      solidPtr = disp->GetConstituentMovedSolid();
       ++trans;
       continue;
     }
@@ -600,6 +593,7 @@ G4Transform3D G4GDMLWriteStructure::TraverseVolumeTree(const G4LogicalVolume* co
     else
     {
       G4GDMLWriteStructure writer;
+      writer.SetHighPrecisionExport(highPrecisionExport);
       daughterR = writer.Write(ModuleName, physvol->GetLogicalVolume(), SchemaLocation, depth + 1);
     }
 

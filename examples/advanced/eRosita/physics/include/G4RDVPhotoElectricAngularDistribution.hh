@@ -33,13 +33,13 @@
 //
 // Author:     Pedro Rodrigues  (psilva@lip.pt)
 //             Andreia Trindade (andreia@lip.pt)
-// 
+//
 // Creation date: 10 May 2004
 //
-// Modifications: 
+// Modifications:
 // 10 May 2004       A. Trindade    First implementation acording with new design
 //
-// Class Description: 
+// Class Description:
 //
 // Abstract class for PhotoElectricsstrahlung Angular Distribution Generation
 // Further documentation available from http://www.ge.infn.it/geant4/lowE
@@ -47,38 +47,34 @@
 // -------------------------------------------------------------------
 //
 
-#ifndef G4RDVPhotoElectricAngularDistribution_h
-#define G4RDVPhotoElectricAngularDistribution_h 1
+#ifndef G4RDVPHOTOELECTRICANGULARDISTRIBUTION_H
+#define G4RDVPHOTOELECTRICANGULARDISTRIBUTION_H
 
+#include "G4ThreeVector.hh"
 #include "G4ios.hh"
 #include "globals.hh"
-#include "G4ThreeVector.hh"
 
-class G4RDVPhotoElectricAngularDistribution 
+class G4RDVPhotoElectricAngularDistribution
 {
+  public:
+    G4RDVPhotoElectricAngularDistribution(const G4String& name);
 
-public:
+    virtual ~G4RDVPhotoElectricAngularDistribution();
 
-  G4RDVPhotoElectricAngularDistribution(const G4String& name);
+    virtual G4ThreeVector GetPhotoElectronDirection(const G4ThreeVector& direction,
+                                                    const G4double kineticEnergy,
+                                                    const G4ThreeVector& polarization,
+                                                    const G4int shellID) const = 0;
 
-  virtual ~G4RDVPhotoElectricAngularDistribution();
+    virtual void PrintGeneratorInformation() const = 0;
 
-  virtual G4ThreeVector GetPhotoElectronDirection(const G4ThreeVector& direction, 
-                                                  const G4double kineticEnergy, 
-                                                  const G4ThreeVector& polarization, 
-                                                  const G4int shellID) const = 0;
+  protected:
 
-  virtual void PrintGeneratorInformation() const = 0;
-
-protected:
-
-private:
-
-  // hide assignment operator 
-     G4RDVPhotoElectricAngularDistribution & operator=(const  G4RDVPhotoElectricAngularDistribution &right);
-     G4RDVPhotoElectricAngularDistribution(const  G4RDVPhotoElectricAngularDistribution&);
-
+  private:
+    // hide assignment operator
+    G4RDVPhotoElectricAngularDistribution&
+    operator=(const G4RDVPhotoElectricAngularDistribution& right);
+    G4RDVPhotoElectricAngularDistribution(const G4RDVPhotoElectricAngularDistribution&);
 };
 
 #endif
-

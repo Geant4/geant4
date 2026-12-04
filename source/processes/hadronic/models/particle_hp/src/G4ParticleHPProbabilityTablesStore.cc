@@ -63,8 +63,6 @@
 #include <sstream>
 #include <string>
 
-G4ParticleHPProbabilityTablesStore* G4ParticleHPProbabilityTablesStore::instance = nullptr;
-
 ///--------------------------------------------------------------------------------------
 G4ParticleHPProbabilityTablesStore::G4ParticleHPProbabilityTablesStore()
   : Temperatures(0), ProbabilityTables(0), URRlimits(0), usedNjoy(0), usedCalendf(0)
@@ -150,13 +148,14 @@ G4ParticleHPProbabilityTablesStore::G4ParticleHPProbabilityTablesStore()
 ///--------------------------------------------------------------------------------------
 G4ParticleHPProbabilityTablesStore::~G4ParticleHPProbabilityTablesStore()
 {
-  for (G4int i = 0; i < numIso; i++)
+  if (ProbabilityTables != nullptr)
   {
-    for (std::map<G4int, G4ParticleHPIsoProbabilityTable*>::iterator it =
-           (*ProbabilityTables)[i].begin();
-         it != (*ProbabilityTables)[i].end(); ++it)
+    for (const auto& tables : *ProbabilityTables)
     {
-      delete it->second;
+      for (const auto& table : tables)
+      {
+        delete table.second;
+      }
     }
   }
   delete ProbabilityTables;
@@ -167,8 +166,8 @@ G4ParticleHPProbabilityTablesStore::~G4ParticleHPProbabilityTablesStore()
 ///--------------------------------------------------------------------------------------
 G4ParticleHPProbabilityTablesStore* G4ParticleHPProbabilityTablesStore::GetInstance()
 {
-  if (instance == nullptr) instance = new G4ParticleHPProbabilityTablesStore;
-  return instance;
+  static G4ParticleHPProbabilityTablesStore theInstance;
+  return &theInstance;
 }
 
 ///--------------------------------------------------------------------------------------

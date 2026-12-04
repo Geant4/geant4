@@ -120,41 +120,49 @@ void SAXSPhysicsList::ConstructProcess()
 
 void SAXSPhysicsList::SelectPhysicsList(const G4String& name)
 {
-  if (verboseLevel > 1) {
+  if (verboseLevel > 1)
+  {
     G4cout << "### PhysicsList::SelectPhysicsList: <" << name << "> ###" << G4endl;
   }
 
-  if (name == "emstandard") {
+  if (name == "emstandard")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics(verboseLevel);
     G4cout << "### selected Standard PhysicsList ###" << G4endl;
   }
-  else if (name == "emstandard_opt4") {
+  else if (name == "emstandard_opt4")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option4(verboseLevel);
     G4cout << "### selected Standard_option4 PhysicsList ###" << G4endl;
   }
-  else if (name == "emlivermore") {
+  else if (name == "emlivermore")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmLivermorePhysics(verboseLevel);
     G4cout << "### selected Livermore PhysicsList ###" << G4endl;
   }
-  else if (name == "empenelope") {
+  else if (name == "empenelope")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmPenelopePhysics(verboseLevel);
     G4cout << "### selected Penelope PhysicsList ###" << G4endl;
   }
-  else if (name == "empenelopeMI") {
+  else if (name == "empenelopeMI")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmPenelopePhysicsMI(verboseLevel, "G4EmPenelopeMI", fUseMIFlag);
     G4cout << "### selected Penelope PhysicsList with MI effects ###" << G4endl;
   }
-  else if (name == "emlowenergy") {
+  else if (name == "emlowenergy")
+  {
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmLowEPPhysics(verboseLevel);
     G4cout << "### selected LowEP PhysicsList ###" << G4endl;
   }
-  else {
+  else
+  {
     G4cout << "### PhysicsList::SelectPhysicsList: <" << name << ">"
            << " is not defined ###" << G4endl;
   }

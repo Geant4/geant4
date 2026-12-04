@@ -31,6 +31,7 @@
 #include "G4SolidsWorkspace.hh"
 
 #include "G4AutoLock.hh"
+#include "G4GeomTaskHelper.hh"
 #include "G4PolyconeSide.hh"
 #include "G4PolyhedraSide.hh"
 #include "G4VSolid.hh"
@@ -38,7 +39,29 @@
 namespace
 {
 G4SolidsWorkspace::pool_type thePool;
+
+G4bool CreateTaskSolidsWorkspace()
+{
+  auto* solidsPool = G4SolidsWorkspace::GetPool();
+  if (solidsPool->GetWorkspace() == nullptr)
+  {
+    solidsPool->CreateAndUseWorkspace();
+    return true;
+  }
+  return false;
 }
+
+void CleanupTaskSolidsWorkspace()
+{
+  G4SolidsWorkspace::GetPool()->CleanUpAndDestroyAllWorkspaces();
+}
+
+const G4bool registeredSolidsWorkspaceCallbacks = [] {
+  G4GeomTaskHelper::RegisterWorkspaceCallbacks(1, CreateTaskSolidsWorkspace,
+                                               CleanupTaskSolidsWorkspace);
+  return true;
+}();
+}  // namespace
 
 G4SolidsWorkspace::pool_type* G4SolidsWorkspace::GetPool()
 {

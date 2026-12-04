@@ -25,14 +25,14 @@
 //
 // Author: S. Guatelli, susanna@uow.edu.au
 //
-#ifndef BrachyActionInitialization_h
-#define BrachyActionInitialization_h 1
+#ifndef BRACHYACTIONINITIALIZATION_H
+#define BRACHYACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
 class G4GeneralParticleSource;
 
-class BrachyActionInitialization: public G4VUserActionInitialization
+class BrachyActionInitialization : public G4VUserActionInitialization
 {
   public:
     explicit BrachyActionInitialization();
@@ -41,5 +41,3 @@ class BrachyActionInitialization: public G4VUserActionInitialization
     virtual void Build() const;
 };
 #endif
-
-    

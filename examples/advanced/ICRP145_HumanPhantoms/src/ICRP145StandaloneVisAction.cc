@@ -32,6 +32,7 @@
 
 #include "TETDetectorConstruction.hh"
 #include "TETModelImport.hh"
+
 #include "G4VVisManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -45,12 +46,14 @@ ICRP145StandaloneVisAction::ICRP145StandaloneVisAction(G4bool sex, G4UIExecutive
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void ICRP145StandaloneVisAction::Draw() {
+void ICRP145StandaloneVisAction::Draw()
+{
   // Instantiate the detector "just in time" *after* possible /phantom/ commands.
   // Instantiatie as "static" so that it is instantiated only once.
   static auto theWorld = fTETDetectorConstruction->Construct();
   G4VVisManager* pVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVisManager) {
+  if (pVisManager)
+  {
     pVisManager->DrawGeometry(theWorld);
   }
 }

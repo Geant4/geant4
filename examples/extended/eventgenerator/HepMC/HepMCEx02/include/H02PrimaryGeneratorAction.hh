@@ -78,7 +78,8 @@ inline void H02PrimaryGeneratorAction::SetGenerator(G4VPrimaryGenerator* gen)
 inline void H02PrimaryGeneratorAction::SetGenerator(G4String genname)
 {
   std::map<G4String, G4VPrimaryGenerator*>::iterator pos = fGentypeMap.find(genname);
-  if (pos != fGentypeMap.end()) {
+  if (pos != fGentypeMap.end())
+  {
     fCurrentGenerator = pos->second;
     fCurrentGeneratorName = genname;
   }

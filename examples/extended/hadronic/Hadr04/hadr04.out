@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -99,7 +99,7 @@ Element TS_C_of_Graphite,  internal thermal scattering id 2
  Use WendtFissionModel           0
  Use NRESP71Model                1
  Use DBRC                        0
- PHP use Poisson                 0
+ Multiplicity (Poisson/BetweenInts/Bernoulli) 2
  PHP check                       1
  CHECK HP NAMES                  0
  Enable DEBUG                    0
@@ -159,35 +159,35 @@ G4VoxelisationHelper::ReportVoxelStats -- Voxel Statistics
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=5.080000s Real=7.052248s Sys=0.000000s
+  User=5.080000s Real=5.106415s Sys=0.000000s
 
  The run is 1000 neutron of 2 MeV through 50 cm  of Water_ts (density: 1 g/cm3 )
 
  Process calls frequency :
-	hadElastic= 212317	nCapture= 1000
+	hadElastic= 212707	nCapture= 1000
 
  Parcours of incident neutron:
-   nb of collisions    E>1*eV= 16.745      E<1*eV= 196.57       total= 213.32
-   track length        E>1*eV= 20.524 cm   E<1*eV= 71.775 cm    total= 92.299 cm 
-   time of flight      E>1*eV= 757.57 ns   E<1*eV= 198.92 us    total= 199.68 us 
+   nb of collisions    E>1*eV= 16.454      E<1*eV= 197.25       total= 213.71
+   track length        E>1*eV= 20.214 cm   E<1*eV= 72.372 cm    total= 92.586 cm 
+   time of flight      E>1*eV= 772.06 ns   E<1*eV= 200.16 us    total= 200.93 us 
 
  List of generated particles:
-            O16:   11705  Emean =  10.265 keV	( 0.21706 meV --> 443.34 keV)
-            O17:       9  Emean =   200.2 eV 	( 30.108 meV --> 1.7996 keV)
-            O18:      32  Emean =   9.556 keV	( 4.3733 meV --> 246.36 keV)
-       deuteron:    1000  Emean =  885.39 eV 	( 5.3438 eV  --> 1.3423 keV)
-          gamma:   11746  Emean =   189.3 keV	( 10.006 eV  --> 2.2225 MeV)
-         proton:   13944  Emean =  134.87 keV	( 3.6993 meV --> 1.9957 MeV)
+            O16:   11973  Emean =  10.906 keV	( 0.059666 meV --> 443.79 keV)
+            O17:       8  Emean =  24.225 eV 	( 5.3662 meV --> 193.4 eV )
+            O18:      50  Emean =  8.8282 keV	( 9.7624 meV --> 364.58 keV)
+       deuteron:    1000  Emean =  882.79 eV 	( 10.844 eV  --> 2.0336 keV)
+          gamma:   11623  Emean =  191.47 keV	( 10.024 eV  --> 3.272 MeV)
+         proton:   13684  Emean =  136.66 keV	( 3.2422 meV --> 1.9931 MeV)
 
 --------- Ranecu engine status ---------
  Initial seed (index) = 0
- Current couple of seeds = 1194832839, 100137151
+ Current couple of seeds = 43356998, 901569151
 ----------------------------------------
 G4 kernel has come to Quit state.
 Deleting G4Run (id:0) 
-UserDetectorConstruction deleted 0x1c85210
-UserPhysicsList deleted 0x1f31990
-UserActionInitialization deleted 0x20a8b00
+UserDetectorConstruction deleted 0x4a05b0
+UserPhysicsList deleted 0x74e290
+UserActionInitialization deleted 0x8b0aa0
 UserWorkerInitialization deleted 0
 UserWorkerThreadInitialization deleted 0
 UserRunAction deleted.
@@ -205,14 +205,14 @@ Pool ID '24G4ReferenceCountedHandleIvE', size : 0.000961 MB
 Pool ID '7G4Event', size : 0.000961 MB
 Pool ID '15G4PrimaryVertex', size : 0.000961 MB
 Pool ID '17G4PrimaryParticle', size : 0.000961 MB
-Pool ID '17G4DynamicParticle', size : 0.0173 MB
-Pool ID '7G4Track', size : 0.0336 MB
+Pool ID '17G4DynamicParticle', size : 0.0163 MB
+Pool ID '7G4Track', size : 0.0327 MB
 Pool ID '18G4TouchableHistory', size : 0.000961 MB
 Pool ID '15G4CountedObjectIvE', size : 0.000961 MB
 Pool ID '10G4Fragment', size : 0.00385 MB
 Pool ID '17G4ReactionProduct', size : 0.00385 MB
 Number of memory pools allocated: 11 of which, static: 0
-Dynamic pools deleted: 11 / Total memory freed: 0.068 MB
+Dynamic pools deleted: 11 / Total memory freed: 0.066 MB
 ============================================================
 G4Allocator objects are deleted.
 UImanager deleted.

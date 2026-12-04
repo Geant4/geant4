@@ -1,9 +1,9 @@
-# 									
+#
 # Decays of Ne24 in vr mode
 #
 #  Compare the branching ratio, bias switched on-off
 #
-#                                                                         
+#
 /control/verbose 2
 /run/verbose 1
 #
@@ -33,7 +33,7 @@
 /process/had/rdm/applyARM false
 /process/had/rdm/applyICM false
 /process/had/rdm/verbose 1
-# 
+#
 # Branching ratio biasing on (as default)
 /process/had/rdm/BRbias 1
 /analysis/setFileName ne24-br-on
@@ -46,9 +46,3 @@
 /process/had/rdm/BRbias 0
 /analysis/setFileName ne24-br-off
 ##/run/beamOn 1000
-
-
-
-
-
-

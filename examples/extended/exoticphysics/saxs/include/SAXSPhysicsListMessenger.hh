@@ -26,8 +26,8 @@
 /// \file SAXSPhysicsListMessenger.hh
 /// \brief Definition of the SAXSPhysicsListMessenger class
 
-#ifndef SAXSPhysicsListMessenger_h
-#define SAXSPhysicsListMessenger_h 1
+#ifndef SAXSPHYSICSLISTMESSENGER_H
+#define SAXSPHYSICSLISTMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

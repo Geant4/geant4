@@ -26,8 +26,8 @@
 /// \file GunPrimaryGeneratorAction.hh
 /// \brief Definition of the Common::GunPrimaryGeneratorAction class
 
-#ifndef GunPrimaryGeneratorAction_h
-#define GunPrimaryGeneratorAction_h 1
+#ifndef GUNPRIMARYGENERATORACTION_H
+#define GUNPRIMARYGENERATORACTION_H
 
 #include "CLHEP/Units/SystemOfUnits.h"
 

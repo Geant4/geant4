@@ -156,7 +156,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructLayer()
 void DetectorConstruction::SetTargetMaterial(const G4String name)
 {
   fTargetMaterial = G4NistManager::Instance()->FindOrBuildMaterial(name);
-  if (!fTargetMaterial) {
+  if (!fTargetMaterial)
+  {
     G4cout << G4endl << G4endl << "WARNING: the name of the material has not been recognized!"
            << G4endl << "     ===> the default  * G4_Be *  will be used." << G4endl << G4endl;
     //***LOOKHERE*** Default material
@@ -197,7 +198,8 @@ void DetectorConstruction::PrintParameters()
 void DetectorConstruction::SetMagField(const G4double fieldValue)
 {
   if (fUniformMagField) delete fUniformMagField;
-  if (std::abs(fieldValue) > 0.0) {
+  if (std::abs(fieldValue) > 0.0)
+  {
     // Apply a global uniform magnetic field along the Z axis
     fUniformMagField = new G4UniformMagField(G4ThreeVector(0.0, 0.0, fieldValue));
     fFieldMgr->SetDetectorField(fUniformMagField);

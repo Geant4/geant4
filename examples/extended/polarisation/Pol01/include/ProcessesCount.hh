@@ -26,8 +26,8 @@
 /// \file ProcessesCount.hh
 /// \brief Definition of the ProcessesCount class
 
-#ifndef ProcessesCount_HH
-#define ProcessesCount_HH
+#ifndef PROCESSESCOUNT_HH
+#define PROCESSESCOUNT_HH
 
 #include "G4VAccumulable.hh"
 #include "globals.hh"

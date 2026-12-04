@@ -26,8 +26,8 @@
 /// \file RE04SteppingAction.hh
 /// \brief Definition of the RE04SteppingAction class
 
-#ifndef RE04SteppingAction_h
-#define RE04SteppingAction_h 1
+#ifndef RE04STEPPINGACTION_H
+#define RE04STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 

@@ -34,7 +34,7 @@
 #include "G4VNtupleFileManager.hh"
 #include "globals.hh"
 
-#include "tools/waxml/ntuple"
+#include "tools/waxml/ntuple.hh"
 
 #include <memory>
 #include <utility>

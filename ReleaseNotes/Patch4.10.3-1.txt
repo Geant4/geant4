@@ -154,7 +154,7 @@ List of fixes included in this public patch since the public release 10.3:
       o G4VScatteringCollision: fixed memory leak in MT-mode.
         Addressing problem report #1905.
     + models/radioactive_decay:
-      o G4ITDecay: in constructor, make G4PhotonEvaporation a class member 
+      o G4ITDecay: in constructor, make G4PhotonEvaporation a class member
         and initialize only once to avoid memory churn.
         Added check on Z, A, excitation energy in order to be sure that
         correlated gamma may be sampled; reset 4-momentum at rest when previous
@@ -204,7 +204,7 @@ List of fixes included in this public patch since the public release 10.3:
       o Corrected correlated_gamma files z64.a148,z64.a149,z64.a150,z81.a194
         for problem of order of level index.
     + Patched data set for radioactive-decay, G4RadioactiveDecay-5.1.1:
-      o Correction of negative Q value for metastable 190+X level in z77.a194. 
+      o Correction of negative Q value for metastable 190+X level in z77.a194.
       o Correction of z38.a85 (Sr-85) with input data from DDEP.
         Addressing problem report #1922.
 
@@ -223,7 +223,7 @@ List of fixes included in this public patch since the public release 10.3:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.3.
   o  Technical notes distributed for release 10.3 are also applicable and

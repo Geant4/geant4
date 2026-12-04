@@ -1,5 +1,5 @@
 \page ExampleTestEm2 Example TestEm2
-			    
+
    How to do shower profiles in an homogenous medium, with virtual
    voxelisation.
 
@@ -12,27 +12,27 @@
    the commands defined in the DetectorMessenger class.
 
    Material can be choosen: Air, Water, lAr, Al, Fe, BGO, PbWO4, Pb.
-   eg: 
+   eg:
 ```
 /testem/det/setMat PbWO4
 ```
-   
+
    The cylinder is virtually sliced longitudinally (slice) and radially
    (ring). The size of the slices and rings are expressed in radiation
    length units and can be changed.
-   eg: 
+   eg:
 ```
 /testem/det/setLbin 20   1.    ---> 20 slices of 1. radl
 /testem/det/setRbin  5   0.25  --->  5 rings of 0.25 radl
 ```
-   (MaxBin = 500 in both directions)	 
+   (MaxBin = 500 in both directions)
 
    An uniform magnetic field along the cylinder axis can be set.
-   eg: 
+   eg:
 ```
-/globalField/setValue 0 0 5 tesla 
+/globalField/setValue 0 0 5 tesla
 ```
-   
+
 ## PHYSICS LISTS
 
    Physics lists are based on modular design. Several modules are instantiated:
@@ -47,8 +47,8 @@
    Local physics builders:
    - "local"	standard EM physics with current 'best' options setting.
               these options are explicited in PhysListEmStandard
-    
-   From geant4/source/physics_lists/builders:   
+
+   From geant4/source/physics_lists/builders:
    - "emstandard_opt0" recommended standard EM physics for LHC
    - "emstandard_opt1" best CPU performance standard physics for LHC
    - "emstandard_opt2" similar fast simulation
@@ -98,7 +98,7 @@ PreInit or Idle > /control/execute vis.mac
    allows to activate/inactivate the processes one by one.
 
    The shower profiles are histogramed, if histograming is activated.
-   They can be also printed with the command /testem/run/verbose 1     
+   They can be also printed with the command /testem/run/verbose 1
 
 ## HOW TO START ?
 
@@ -133,7 +133,7 @@ Idle> exit
   - run03.mac: H2O; L = 9.97 radl; R = 0.665 radl; electron 1 GeV
        (Electron-induced cascade showers: J&H Crannel - Phys. Rev. 184-2 - August69)
   - test.mac: PbWO4; L = 20 radl; R = 5 radl; electron 5 GeV
-  - stepMax.mac: chargedgeantino in PbWO4; To illustrate step max mechanism;   
+  - stepMax.mac: chargedgeantino in PbWO4; To illustrate step max mechanism;
   - vis.mac: to activate visualization
 
 ## HISTOGRAMS
@@ -147,12 +147,12 @@ Idle> exit
    - 3 : neutral track length per event
 
    - 4 : longitudinal energy profile
-   - 5 : rms of longitudinal energy profile      
+   - 5 : rms of longitudinal energy profile
    - 6 : cumulated longitudinal energy profile
    - 7 : rms of cumulated longitudinal energy profile
 
    - 8 : radial energy profile
-   - 9 : rms of radial energy profile      
+   - 9 : rms of radial energy profile
    - 10 : cumulated radial energy profile
    - 11 : rms of cumulated radial energy profile
 
@@ -160,6 +160,6 @@ Idle> exit
 ```
 /analysis/setFileName name
 ```
-   
+
  The format of the histogram file can be : root (default),
  xml, csv, by changing the default file type in RunAction.cc.

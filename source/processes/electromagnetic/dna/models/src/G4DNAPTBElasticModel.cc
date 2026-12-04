@@ -425,7 +425,8 @@ void G4DNAPTBElasticModel::SampleSecondaries(std::vector<G4DynamicParticle*>* /*
     G4double phi = 2. * CLHEP::pi * G4UniformRand();
 
     auto zVers = aDynamicElectron->GetMomentumDirection();
-    auto xVers = zVers.orthogonal();
+    // Claude fix : addition of .unit()
+    auto xVers = zVers.orthogonal().unit();
     auto yVers = zVers.cross(xVers);
 
     G4double xDir = std::sqrt(1. - cosTheta * cosTheta);

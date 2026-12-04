@@ -6,13 +6,28 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
-## 2026-06-05 Ben Morgan (emmuons-V11-04-05)
+## 2026-10-30 G.Cosmo (emmuons-V11-04-06)
+- G4MuPairProductionModel, G4RiGeMuPairProductionModel: fixed reversed bounds
+  on the number of integration subintervals for restricted energy loss and
+  microscopic cross-sections, restoring the intended range of 1 to 8.
+  Validation against composite Simpson integration for six elements and muon
+  energies from 851 MeV to 1 PeV reduces the maximum relative energy-loss error
+  in the tested cases from 2.60% to 0.235% for both models.
+- Note: G4hPairProductionModel (highenergy) and G4MuonToMuonPairProductionModel
+  inherit these methods without overriding them, so their tables change too.
+  G4hPairProduction is used for pions, kaons and protons in G4EmBuilder HEP
+  mode, so hadron dE/dx changes slightly as well.
+  The large errors only appear in unrestricted or high-cut dE/dx at T >= 10TeV.
+  Regression introduced in emmuons-V11-01-03 and therefore applicable since
+  release 11.2.
+
+## 2026-06-05 B.Morgan (emmuons-V11-04-05)
 - G4EnergyLossForExtrapolator - Use FindIndex in TrueStepLength as per use in
   other functions. Prevents segfault under certain circumstances, in this case
   exposed by changes in `emstand-V11-04-03` and seen in CI for test31 when
   running on alma10 with GCC15.
 
-## 2026-05-17 V. Ivanchenko (emmuons-V11-04-04)
+## 2026-05-17 V.Ivanchenko (emmuons-V11-04-04)
 - G4MuPairProductionModel, G4EnergyLossForExtrapolator - make static initialisation
   safe for the MT mode
 
@@ -51,7 +66,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4MuPairProductionModel - minor clean-up for better code readability
 
 ## 2023-09-29 V.Ivanchenko (emmuons-V11-01-03)
-- G4MuPairProductionModel, G4MuonToMuonPairProductionModel - updated usage 
+- G4MuPairProductionModel, G4MuonToMuonPairProductionModel - updated usage
     of G4ElementData - do not use IsMaster() to fill sampling table,
     use only 5 2-D tables for sampling, code clean-up
 - G4MuBremsstrahlungModel - moved filling of static data to constructor
@@ -61,12 +76,12 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4MuonToMuonPairProductionModel - updated usage of G4ElementData
 
 ## 2023-08-27 V.Ivanchenko (emmuons-V11-01-01)
-- G4TablesForExtrapolator - do not delete intermediat G4VEmModels created 
+- G4TablesForExtrapolator - do not delete intermediat G4VEmModels created
     for initialisation
 
 ## 2023-04-10 V.Ivanchenko (emmuons-V11-01-00)
 - G4MuBremsstrahlung, G4MuPairProduction - fix problem #2531, spline flag
-    was lost for mu-, pi-, K-, and pbar dedx and range tables, the max observed 
+    was lost for mu-, pi-, K-, and pbar dedx and range tables, the max observed
     problem was for mu- with momentum ~50 MeV/c, ~5 % biased range
 - G4MuBetheBlochModel - enable option to use angular generator for sampling
     of delta-electron direction
@@ -80,15 +95,15 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4MuonToMuonPairProductionModel - code clean-up
 
 ## 2022-07-18 V.Ivanchenko (emmuons-V11-00-05)
-- G4MuonToMuonPairProductionModel - added extra constant and improve 
+- G4MuonToMuonPairProductionModel - added extra constant and improve
     formulas by Siddharth Yajaman
 
 ## 2022-07-14 V.Ivanchenko (emmuons-V11-00-04)
-- G4MuonToMuonPairProductionModel, G4MuonToMuonPairProduction - new 
+- G4MuonToMuonPairProductionModel, G4MuonToMuonPairProduction - new
   model and process proposed by Siddharth Yajaman
 
 ## 2022-07-04 V.Ivanchenko (emmuons-V11-00-03)
-- G4MuPairProductionModel, G4MuPairProduction - make more public and 
+- G4MuPairProductionModel, G4MuPairProduction - make more public and
     protected method in view of coming new muon pair production by muon
     process/model; moved one method to source; use G4lrint
 

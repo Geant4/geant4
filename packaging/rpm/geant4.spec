@@ -1,9 +1,9 @@
-%global geant4_version 11.5.0-beta
+%global geant4_version 11.5.0
 
 %global NEUTRONHPDATA G4NDL.4.7.1
 %global LEDATA G4EMLOW.9.0
 %global LEVELGAMMADATA G4PhotonEvaporation.6.1.2
-%global RADIOACTIVEDATA G4RadioactiveDecay.6.1.2
+%global RADIOACTIVEDATA G4RadioactiveDecay.6.1.4
 %global PARTICLEXSDATA G4PARTICLEXS.4.2
 %global PIIDATA G4PII.1.3
 %global REALSURFACEDATA G4RealSurface.2.2
@@ -261,14 +261,17 @@ tar xzf %{SOURCE15} -C %{buildroot}/%{_datadir}/%{name}/data
 %endif
 
 %changelog
-* Thu Jun 26 2026 Gabriele Cosmo <Gabriele.Cosmo@cern.ch> - 11.5.0-b
-- Update to version 11.5.0-beta
+* Tue Dec 01 2026 Gabriele Cosmo <Gabriele.Cosmo@cern.ch> - 11.5.0
+- Update to version 11.5.0
 
-* Mon Jun 15 2026 Ben Morgan <Ben.Morgan@warwick.ac.uk> - 11.4.2-1
-- Updated dataset: G4EMLOW-9.0
+* Wed Sep 23 2026 Gabriele Cosmo <Gabriele.Cosmo@cern.ch> - 11.4.3
+- Update to version 11.4.3
 
 * Fri Jun 12 2026 Gabriele Cosmo <Gabriele.Cosmo@cern.ch> - 11.4.2
 - Update to version 11.4.2
+
+* Mon May 11 2026 Ben Morgan <Ben.Morgan@warwick.ac.uk> - 11.4.1-2
+- Updated dataset: G4EMLOW-9.0
 
 * Fri Apr 24 2026 Nicolas Rodriguez-Alvarez <nicolas.rodalv@educa.jcyl.es> - 11.4.1-1
 - Fix spec for modern Fedora (cmake, Qt6, changelog dates)

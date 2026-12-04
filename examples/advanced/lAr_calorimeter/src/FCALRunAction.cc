@@ -24,74 +24,66 @@
 // ********************************************************************
 //
 //
-// 
+//
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
 
 #include "FCALRunAction.hh"
 
+#include "G4AnalysisManager.hh"
 #include "G4Run.hh"
 #include "G4UImanager.hh"
 #include "G4VVisManager.hh"
-#include "G4AnalysisManager.hh"
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 FCALRunAction::FCALRunAction()
 {
-    // Get/create analysis manager
-    G4AnalysisManager* man = G4AnalysisManager::Instance();
-    man->SetDefaultFileType("root");
-    
-    // Open an output file
-    G4cout << "Opening output file " << man->GetFileName() << " ... ";
-    man->SetFileName("fcal");
-    man->SetFirstHistoId(1);
-    G4cout << " done" << G4endl;
-    
-    // Create histogram(s)
-    man->CreateH1("1","Number of Out Of World", 100,0.,10.);
-    man->CreateH1("2","Number of Secondaries", 100,0.,100.);
-    man->CreateH1("3","Electromagnetic Energy/MeV", 100,0.,100.);
-    man->CreateH1("4","hadronic Energy/MeV", 100,10.,60.);
-    
+  // Get/create analysis manager
+  G4AnalysisManager* man = G4AnalysisManager::Instance();
+  man->SetDefaultFileType("root");
 
+  // Open an output file
+  G4cout << "Opening output file " << man->GetFileName() << " ... ";
+  man->SetFileName("fcal");
+  man->SetFirstHistoId(1);
+  G4cout << " done" << G4endl;
+
+  // Create histogram(s)
+  man->CreateH1("1", "Number of Out Of World", 100, 0., 10.);
+  man->CreateH1("2", "Number of Secondaries", 100, 0., 100.);
+  man->CreateH1("3", "Electromagnetic Energy/MeV", 100, 0., 100.);
+  man->CreateH1("4", "hadronic Energy/MeV", 100, 10., 60.);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-FCALRunAction::~FCALRunAction()
-{
-}
+FCALRunAction::~FCALRunAction() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void FCALRunAction::BeginOfRunAction(const G4Run* aRun)
 {
- 
   G4cout << "### Run " << aRun->GetRunID() << " start." << G4endl;
 
-//  if (G4VVisManager::GetConcreteInstance())
-//    {
-//      G4UImanager* UI = G4UImanager::GetUIpointer(); 
-//      UI->ApplyCommand("/vis/scene/notifyHandlers");
-//    }
-    
-    G4AnalysisManager* man = G4AnalysisManager::Instance();
-    man->OpenFile();
+  //  if (G4VVisManager::GetConcreteInstance())
+  //    {
+  //      G4UImanager* UI = G4UImanager::GetUIpointer();
+  //      UI->ApplyCommand("/vis/scene/notifyHandlers");
+  //    }
+
+  G4AnalysisManager* man = G4AnalysisManager::Instance();
+  man->OpenFile();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void FCALRunAction::EndOfRunAction(const G4Run* )
+void FCALRunAction::EndOfRunAction(const G4Run*)
 {
-
-//  if (G4VVisManager::GetConcreteInstance()) {
-//     G4UImanager::GetUIpointer()->ApplyCommand("/vis/viewer/update");
-//  }
+  //  if (G4VVisManager::GetConcreteInstance()) {
+  //     G4UImanager::GetUIpointer()->ApplyCommand("/vis/viewer/update");
+  //  }
 
   // Save histograms
   G4AnalysisManager* man = G4AnalysisManager::Instance();
@@ -99,11 +91,4 @@ void FCALRunAction::EndOfRunAction(const G4Run* )
   man->CloseFile();
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-
-
-
-
-

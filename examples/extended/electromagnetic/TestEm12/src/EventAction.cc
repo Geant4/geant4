@@ -47,7 +47,8 @@ void EventAction::EndOfEventAction(const G4Event*)
 {
   // plot energy deposited per event
   //
-  if (fTotalEdep > 0.) {
+  if (fTotalEdep > 0.)
+  {
     Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
     run->AddEdep(fTotalEdep);
     G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();

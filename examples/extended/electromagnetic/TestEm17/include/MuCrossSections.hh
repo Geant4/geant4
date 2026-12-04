@@ -26,8 +26,8 @@
 /// \file MuCrossSections.hh
 /// \brief Definition of the MuCrossSections class
 
-#ifndef MuCrossSections_h
-#define MuCrossSections_h 1
+#ifndef MUCROSSSECTIONS_H
+#define MUCROSSSECTIONS_H
 
 #include "globals.hh"
 

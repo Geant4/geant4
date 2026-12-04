@@ -34,8 +34,9 @@
 //                  Underground Advanced
 //
 // This physics list is taken from the underground_physics example with small
-// modifications.  It is an example of a "flat" physics list with no dependence
-// on builders.  The physics covered would be suitable for a low background
+// modifications. Its physics is registered as a constructor so additional
+// constructors can be used through the modular physics list interface.
+// The physics covered would be suitable for a low background
 // experiment including the neutron_hp package
 //
 //
@@ -72,6 +73,28 @@
 
 #include "LBE.hh"
 
+LBE::Physics::Physics(LBE* list) : G4VPhysicsConstructor("LBE"), physicsList(list) {}
+
+void LBE::Physics::ConstructParticle()
+{
+  physicsList->ConstructMyBosons();
+  physicsList->ConstructMyLeptons();
+  physicsList->ConstructMyMesons();
+  physicsList->ConstructMyBaryons();
+  physicsList->ConstructMyIons();
+  physicsList->ConstructMyShortLiveds();
+  physicsList->stoppingPhysics->ConstructParticle();
+}
+
+void LBE::Physics::ConstructProcess()
+{
+  physicsList->AddSpecialCuts();
+  physicsList->ConstructEM();
+  physicsList->ConstructOp();
+  physicsList->ConstructHad();
+  physicsList->ConstructGeneral();
+}
+
 // Constructor /////////////////////////////////////////////////////////////
 LBE::LBE(G4int ver)
 {
@@ -95,29 +118,13 @@ LBE::LBE(G4int ver)
   OpVerbLevel = 0;
 
   SetVerboseLevel(VerboseLevel);
+  RegisterPhysics(new Physics(this));
 }
 
 // Destructor //////////////////////////////////////////////////////////////
 LBE::~LBE()
 {
   delete stoppingPhysics;
-}
-
-// Construct Particles /////////////////////////////////////////////////////
-void LBE::ConstructParticle()
-{
-  // In this method, static member functions should be called
-  // for all particles which you want to use.
-  // This ensures that objects of these particle types will be
-  // created in the program.
-
-  ConstructMyBosons();
-  ConstructMyLeptons();
-  ConstructMyMesons();
-  ConstructMyBaryons();
-  ConstructMyIons();
-  ConstructMyShortLiveds();
-  stoppingPhysics->ConstructParticle();  // Anything not included above
 }
 
 // construct Bosons://///////////////////////////////////////////////////
@@ -185,24 +192,12 @@ void LBE::ConstructMyShortLiveds()
   pShortLivedConstructor.ConstructParticle();
 }
 
-// Construct Processes //////////////////////////////////////////////////////
-void LBE::ConstructProcess()
-{
-  AddTransportation();
-  ConstructEM();
-  ConstructOp();
-  ConstructHad();
-  ConstructGeneral();
-}
-
-// Transportation ///////////////////////////////////////////////////////////
+// Special cuts ////////////////////////////////////////////////////////////
 #include "G4MaxTimeCuts.hh"
 #include "G4MinEkineCuts.hh"
 
-void LBE::AddTransportation()
+void LBE::AddSpecialCuts()
 {
-  G4VUserPhysicsList::AddTransportation();
-
   auto myParticleIterator = G4ParticleTable::GetParticleTable()->GetIterator();
   myParticleIterator->reset();
   while ((*(myParticleIterator))())
@@ -380,12 +375,18 @@ void LBE::ConstructEM()
              || particleName == "pi+" || particleName == "pi-" || particleName == "kaon+"
              || particleName == "kaon-")
     {
-      // MSC, h-ionisation, bremsstrahlung
+      // MSC, h-ionisation, and bremsstrahlung for protons, pions and kaons
       pmanager->AddProcess(new G4hMultipleScattering, -1, 1, 1);
       G4hIonisation* hIoni = new G4hIonisation();
       hIoni->SetStepFunction(0.2, 50 * CLHEP::um);
       pmanager->AddProcess(hIoni, -1, 2, 2);
-      pmanager->AddProcess(new G4hBremsstrahlung, -1, -3, 3);
+      // Retain proton-scaled ionisation for deuterons and tritons. Until EM
+      // table construction supports mixing base-particle ionisation with an
+      // independent loss process, omit their bremsstrahlung process.
+      if (particleName != "deuteron" && particleName != "triton")
+      {
+        pmanager->AddProcess(new G4hBremsstrahlung, -1, -3, 3);
+      }
     }
     else if ((!particle->IsShortLived()) && (charge != 0.0)
              && (particle->GetParticleName() != "chargedgeantino"))

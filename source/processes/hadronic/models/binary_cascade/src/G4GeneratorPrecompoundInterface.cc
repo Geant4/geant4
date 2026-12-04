@@ -249,33 +249,12 @@ G4GeneratorPrecompoundInterface::Propagate(G4KineticTrackVector* theSecondaries,
   G4cout << "Residual4Mom   " << Residual4Momentum << G4endl;
   G4cout << "Sum 4 momenta  " << Secondary4Momentum + captured4Momentum + Residual4Momentum
          << G4endl;
-#endif
-
-  // Check that we use QGS model; loop over wounded nucleus
-  G4bool QGSM(false);
-  theCurrentNucleon = theNucleus->StartLoop() ? theNucleus->GetNextNucleon() : 0;
-  while (theCurrentNucleon) /* Loop checking, 31.08.2015, G.Folger */
+  G4cout << "Residual A and Z " << anA << " " << aZ << G4endl;
+  G4cout << "Residual  4Mom " << Residual4Momentum << G4endl;
+  if (numberOfEx == 0)
   {
-    if (theCurrentNucleon->AreYouHit())
-    {
-      if (theCurrentNucleon->Get4Momentum().mag()
-          < theCurrentNucleon->GetDefinition()->GetPDGMass())
-        QGSM = true;
-    }
-    theCurrentNucleon = theNucleus->GetNextNucleon();
-  }
-
-#ifdef debugPrecoInt
-  if (!QGSM)
-  {
-    G4cout << G4endl;
-    G4cout << "Residual A and Z " << anA << " " << aZ << G4endl;
-    G4cout << "Residual  4Mom " << Residual4Momentum << G4endl;
-    if (numberOfEx == 0)
-    {
-      G4cout << "Residual  4Mom = 0 means that there were not wounded and captured nucleons"
-             << G4endl;
-    }
+    G4cout << "Residual  4Mom = 0 means that there were not wounded and captured nucleons"
+           << G4endl;
   }
 #endif
 
@@ -284,60 +263,28 @@ G4GeneratorPrecompoundInterface::Propagate(G4KineticTrackVector* theSecondaries,
   G4LorentzVector exciton4Momentum(0., 0., 0., 0.);
   if (anA >= aZ)
   {
-    if (!QGSM)
-    {  // FTF model was used
-      G4double fMass = G4NucleiProperties::GetNuclearMass(anA, aZ);
+    G4double InitialTargetMass =
+      G4NucleiProperties::GetNuclearMass(theNucleus->GetMassNumber(), theNucleus->GetCharge());
 
-      //      G4LorentzVector exciton4Momentum = Residual4Momentum + captured4Momentum;
-      exciton4Momentum = Residual4Momentum + captured4Momentum;
-      // exciton4Momentum.setE(std::sqrt(exciton4Momentum.vect().mag2()+sqr(fMass)));
-      G4double ActualMass = exciton4Momentum.mag();
-      if (ActualMass <= fMass)
-      {
-        exciton4Momentum.setE(std::sqrt(exciton4Momentum.vect().mag2() + sqr(fMass)));
-      }
+    // Compute the exciton's 4-momentum by imposing the overall 4-momentum conservation of the
+    // interaction
+    exciton4Momentum = GetPrimaryProjectile()->Get4Momentum()
+                       + G4LorentzVector(0., 0., 0., InitialTargetMass) - Secondary4Momentum;
+
+    G4double fMass = G4NucleiProperties::GetNuclearMass(anA, aZ);
+    G4double ActualMass = exciton4Momentum.mag();
 
 #ifdef debugPrecoInt
-      G4double exEnergy = 0.0;
-      if (ActualMass <= fMass)
-      {
-        exEnergy = 0.;
-      }
-      else
-      {
-        exEnergy = ActualMass - fMass;
-      }
-      G4cout << "Ground state residual Mass " << fMass << " E* " << exEnergy << G4endl;
-#endif
-    }
-    else
-    {  // QGS model was used
-      G4double InitialTargetMass =
-        G4NucleiProperties::GetNuclearMass(theNucleus->GetMassNumber(), theNucleus->GetCharge());
-
-      exciton4Momentum = GetPrimaryProjectile()->Get4Momentum()
-                         + G4LorentzVector(0., 0., 0., InitialTargetMass) - Secondary4Momentum;
-
-      G4double fMass = G4NucleiProperties::GetNuclearMass(anA, aZ);
-      G4double ActualMass = exciton4Momentum.mag();
-
-#ifdef debugPrecoInt
-      G4cout << G4endl;
-      G4cout << "Residual A and Z " << anA << " " << aZ << G4endl;
-      G4cout << "Residual4Momentum " << exciton4Momentum << G4endl;
-      G4cout << "ResidualMass, GroundStateMass and E* " << ActualMass << " " << fMass << " "
-             << ActualMass - fMass << G4endl;
+    G4cout << G4endl;
+    G4cout << "Residual A and Z " << anA << " " << aZ << G4endl;
+    G4cout << "Residual4Momentum " << exciton4Momentum << G4endl;
+    G4cout << "ResidualMass, GroundStateMass and E* " << ActualMass << " " << fMass << " "
+           << ActualMass - fMass << G4endl;
 #endif
 
-      if (ActualMass - fMass < 0.)
-      {
-        G4double ResE = std::sqrt(exciton4Momentum.vect().mag2() + sqr(fMass + 10 * MeV));
-        exciton4Momentum.setE(ResE);
-#ifdef debugPrecoInt
-        G4cout << "ActualMass - fMass < 0. " << ActualMass << " " << fMass << " "
-               << ActualMass - fMass << G4endl;
-#endif
-      }
+    if (ActualMass <= fMass)
+    {
+      exciton4Momentum.setE(std::sqrt(exciton4Momentum.vect().mag2() + sqr(fMass)));
     }
 
     // Need to de-excite the remnant nucleus only if excitation energy > 0.

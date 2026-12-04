@@ -24,14 +24,14 @@
 // ********************************************************************
 //
 // This is the *BASIC* version of IORT, a Geant4-based application
-// 
+//
 //
 // ----------------------------------------------------------------------------
 //                 GEANT 4 - IORT example
 // ----------------------------------------------------------------------------
 // Main Authors:
 // G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
-// 
+//
 // Contributor Authors:
 // S.Guatelli(e)
 //
@@ -52,34 +52,34 @@
 //  *Corresponding Author, email to carlo.casarino@polooncologicocefalu.it
 // ----------------------------------------------------------------------------
 
-#include "G4RunManager.hh"
-#include "G4UImanager.hh"
-#include "G4PhysListFactory.hh"
-#include "G4VModularPhysicsList.hh"
 #include "IORTEventAction.hh"
+#include "IORTGeometryController.hh"
+#include "IORTGeometryMessenger.hh"
 #include "IORTPhysicsList.hh"
 #include "IORTPrimaryGeneratorAction.hh"
 #include "IORTRunAction.hh"
-#include "Randomize.hh"  
-#include "G4RunManager.hh"
-#include "G4UImessenger.hh"
-#include "globals.hh"
 #include "IORTSteppingAction.hh"
-#include "IORTGeometryController.hh"
-#include "IORTGeometryMessenger.hh"
-#include "G4VisExecutive.hh"
-#include "G4UIExecutive.hh"
-#include <ctime>
+
+#include "G4PhysListFactory.hh"
+#include "G4RunManager.hh"
 #include "G4ScoringManager.hh"
+#include "G4UIExecutive.hh"
+#include "G4UImanager.hh"
+#include "G4UImessenger.hh"
+#include "G4VModularPhysicsList.hh"
+#include "G4VisExecutive.hh"
+#include "Randomize.hh"
+#include "globals.hh"
+
+#include <ctime>
 
 //////////////////////////////////////////////////////////////////////////////////////////////
 
-int main(int argc ,char ** argv)
+int main(int argc, char** argv)
 {
+  //  G4int seed = time(NULL);
+  // CLHEP::HepRandom::setTheSeed(seed);
 
-//  G4int seed = time(NULL); 
- // CLHEP::HepRandom::setTheSeed(seed);
-  
   G4RunManager* runManager = new G4RunManager;
 
   G4ScoringManager::GetScoringManager();
@@ -88,60 +88,56 @@ int main(int argc ,char ** argv)
   // Geometry controller is responsible for instantiating the
   // geometries. All geometry specific setup tasks are now in class
   // IORTGeometryController.
-  IORTGeometryController *geometryController = new IORTGeometryController();
-	
+  IORTGeometryController* geometryController = new IORTGeometryController();
+
   // Connect the geometry controller to the G4 user interface
-  IORTGeometryMessenger *geometryMessenger = new IORTGeometryMessenger(geometryController);
-		
+  IORTGeometryMessenger* geometryMessenger = new IORTGeometryMessenger(geometryController);
+
   // Initialize the default IORT geometry
-  geometryController->SetGeometry("default");  
+  geometryController->SetGeometry("default");
 
   runManager->SetUserInitialization(new IORTPhysicsList());
 
   // Initialize the primary particles
-  IORTPrimaryGeneratorAction *pPrimaryGenerator = new IORTPrimaryGeneratorAction();
-  runManager -> SetUserAction(pPrimaryGenerator);
-	
+  IORTPrimaryGeneratorAction* pPrimaryGenerator = new IORTPrimaryGeneratorAction();
+  runManager->SetUserAction(pPrimaryGenerator);
+
   // Optional UserActions: run, event, stepping
   IORTRunAction* pRunAction = new IORTRunAction();
-  runManager -> SetUserAction(pRunAction);
-	
+  runManager->SetUserAction(pRunAction);
+
   IORTEventAction* pEventAction = new IORTEventAction();
-  runManager -> SetUserAction(pEventAction);
-	
-  IORTSteppingAction* steppingAction = new IORTSteppingAction(pRunAction); 
-  runManager -> SetUserAction(steppingAction);    
+  runManager->SetUserAction(pEventAction);
+
+  IORTSteppingAction* steppingAction = new IORTSteppingAction(pRunAction);
+  runManager->SetUserAction(steppingAction);
 
   // Visualization manager
   G4VisManager* visManager = new G4VisExecutive;
-  visManager -> Initialize();
-	
+  visManager->Initialize();
+
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
-  if (argc!=1)   // batch mode
-    {
-      G4String command = "/control/execute ";
-      G4String fileName = argv[1];
-      UImanager->ApplyCommand(command+fileName);    
-    }
+  if (argc != 1)  // batch mode
+  {
+    G4String command = "/control/execute ";
+    G4String fileName = argv[1];
+    UImanager->ApplyCommand(command + fileName);
+  }
   else
-    {  // interactive mode : define UI session
-       
-      G4UIExecutive* ui = new G4UIExecutive(argc, argv);
-  
-      UImanager->ApplyCommand("/control/execute defaultMacro.mac"); 
+  {  // interactive mode : define UI session
 
-      if (ui->IsGUI())
-      ui->SessionStart();
-      delete ui;
-    }
+    G4UIExecutive* ui = new G4UIExecutive(argc, argv);
 
+    UImanager->ApplyCommand("/control/execute defaultMacro.mac");
 
-  delete visManager;           
+    if (ui->IsGUI()) ui->SessionStart();
+    delete ui;
+  }
+
+  delete visManager;
 
   delete geometryMessenger;
   delete geometryController;
   delete runManager;
   return 0;
-  
 }
-

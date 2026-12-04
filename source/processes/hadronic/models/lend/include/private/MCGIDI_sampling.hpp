@@ -43,7 +43,7 @@ class DomainHash {
         LUPI_HOST_DEVICE double u_domainMax( ) const { return( m_u_domainMax ); }    /**< Returns the value of the **m_u_domainMax**. */
         LUPI_HOST_DEVICE double inverse_du( ) const { return( m_inverse_du ); }      /**< Returns the value of the **m_inverse_du**. */
 
-        LUPI_HOST_DEVICE std::size_t index( double a_domain ) const ;
+        LUPI_HOST_DEVICE_INLINE std::size_t index( double a_domain ) const ;
         LUPI_HOST_DEVICE Vector<std::size_t > map( Vector<double> const &a_domainValues ) const ;
 
         LUPI_HOST_DEVICE void serialize( LUPI::DataBuffer &a_buffer, LUPI::DataBuffer::Mode a_mode );
@@ -58,7 +58,7 @@ std::string sampleTypeToString( SampledType a_sampledType );
 
 class ProductHandler;
 
-LUPI_HOST_DEVICE std::size_t evaluationForHashIndex( std::size_t a_hashIndex, Vector<std::size_t> const &a_hashIndices, double a_energy, 
+LUPI_HOST_DEVICE_INLINE std::size_t evaluationForHashIndex( std::size_t a_hashIndex, Vector<std::size_t> const &a_hashIndices, double a_energy, 
                 Vector<double> const &a_energies, double *a_energyFraction );
 
 namespace Upscatter {

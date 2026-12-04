@@ -381,7 +381,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()
 
   // ScatterFoil (only if it is not Air)
   //
-  if ((fMaterial_ScatterFoil != fMaterial_Frame) && (fThickness_ScatterFoil > 0.)) {
+  if ((fMaterial_ScatterFoil != fMaterial_Frame) && (fThickness_ScatterFoil > 0.))
+  {
     G4Tubs* svol_ScatterFoil = new G4Tubs("ScatterFoil",  // name
                                           0 * cm, fRadius_World,  // r1, r2
                                           0.5 * fThickness_ScatterFoil,  // half-length
@@ -427,7 +428,8 @@ void DetectorConstruction::PrintGeometry()
          << G4BestUnit(fZfront_ExitWindow, "Length") << "\t"
          << G4BestUnit(fThickness_ExitWindow, "Length");
 
-  if (fMaterial_ScatterFoil != fMaterial_Frame) {
+  if (fMaterial_ScatterFoil != fMaterial_Frame)
+  {
     G4cout << "\n  ScatterFoil \t" << fMaterial_ScatterFoil->GetName() << "\t"
            << "\t" << G4BestUnit(fZfront_ScatterFoil, "Length") << "\t"
            << G4BestUnit(fThickness_ScatterFoil, "Length");

@@ -6,6 +6,10 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-12 Alberto Ribon (hadr-nudex-V11-04-04)
+- G4NuDEXStatisticalNucleus : commented out the printout of one line.
+  Changed requested by Emilio Mendoza.
+
 ## 2026-06-10 Alberto Ribon (hadr-nudex-V11-04-03)
 - G4NuDEXStatisticalNucleus : replacing vector::reserve with vector::resize
   in two methods, InsertHighEnergyKnownLevels and ReadKnownLevels.

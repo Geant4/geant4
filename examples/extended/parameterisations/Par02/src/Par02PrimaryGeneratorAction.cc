@@ -74,10 +74,13 @@ void Par02PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   // of a trivial particle gun generator, but it is useful in the more
   // realistic case of a Monte Carlo event generator like Pythia8.
   G4int count_particles = 0;
-  for (G4int ivtx = 0; ivtx < anEvent->GetNumberOfPrimaryVertex(); ivtx++) {
-    for (G4int ipp = 0; ipp < anEvent->GetPrimaryVertex(ivtx)->GetNumberOfParticle(); ipp++) {
+  for (G4int ivtx = 0; ivtx < anEvent->GetNumberOfPrimaryVertex(); ivtx++)
+  {
+    for (G4int ipp = 0; ipp < anEvent->GetPrimaryVertex(ivtx)->GetNumberOfParticle(); ipp++)
+    {
       G4PrimaryParticle* primary_particle = anEvent->GetPrimaryVertex(ivtx)->GetPrimary(ipp);
-      if (primary_particle) {
+      if (primary_particle)
+      {
         primary_particle->SetUserInformation(new Par02PrimaryParticleInformation(
           count_particles, primary_particle->GetPDGcode(), primary_particle->GetMomentum()));
         count_particles++;

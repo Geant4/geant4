@@ -38,12 +38,12 @@
 /// \file MySensorIdentifier.cc
 /// \brief Implementation of the MySensorIdentifier class
 
-//Cats Header
+// Cats Header
 #include "Opticks/MySensorIdentifier.hh"
-//G4 Headers
-#include "G4VPhysicalVolume.hh"
+// G4 Headers
 #include "G4LogicalVolume.hh"
 #include "G4SDManager.hh"
+#include "G4VPhysicalVolume.hh"
 
 MySensorIdentifier::MySensorIdentifier(std::map<G4String, G4int>& ids) : fDetectIds(ids) {}
 MySensorIdentifier::~MySensorIdentifier() {}
@@ -54,9 +54,9 @@ G4int MySensorIdentifier::getInstanceIdentity(const G4VPhysicalVolume* pv) const
   return -1;
 }
 
-G4int MySensorIdentifier::getGlobalIdentity(const G4VPhysicalVolume* pv, const G4VPhysicalVolume* ppv)
+G4int MySensorIdentifier::getGlobalIdentity(const G4VPhysicalVolume* pv,
+                                            const G4VPhysicalVolume* ppv)
 {
-
   if (fDetectIds.size() != 0)
   {
     auto it = fDetectIds.find(pv->GetName());

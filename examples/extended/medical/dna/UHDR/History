@@ -6,7 +6,15 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
-## 2026-16-05 Hoang Tran (UHDR-V11-04-00)
+## 2026-09-29 Ivana Hrivnacova (UHDR-V11-04-02)
+- Fix coding-guidelines violation:
+  wrap long source line in PrimaryGeneratorMessenger.cc
+
+## 2026-09-26 Le Tuan Anh (UHDR-V11-04-01)
+- Added /UHDR/source/ion command to support ion sources (Z, A, optional Q, E*)
+- Added /UHDR/source/energyPerNucleon command to set kinetic energy per nucleon
+
+## 2026-05-16 Hoang Tran (UHDR-V11-04-00)
 - Corrected the README.md file
 
 ## 2025-11-10 Gabriele Cosmo (UHDR-V11-03-07)
@@ -28,7 +36,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2025-05-14 Le Tuan Anh (UHDR-V11-03-02)
 - Fix crash due to typo in UHDR.in
-- Avoid dependence of PrimaryGeneratorAction/Physlist/ChemList/ActionIni 
+- Avoid dependence of PrimaryGeneratorAction/Physlist/ChemList/ActionIni
   classes on DetectorConstruction class
 
 ## 2025-04-23 Hoang Tran (UHDR-V11-03-01)

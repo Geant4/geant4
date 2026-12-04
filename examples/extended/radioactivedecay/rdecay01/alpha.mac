@@ -14,5 +14,5 @@
 /run/beamOn 1
 /tracking/verbose 0
 #
-/run/printProgress 10000  
+/run/printProgress 10000
 /run/beamOn 100000

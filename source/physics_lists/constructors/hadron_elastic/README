@@ -8,7 +8,7 @@
    - cross section: Barashenkov-Glauber-Gribov
    - final-state:   Chips
  - neutron:
-   - cross section: G4NeutronElasticXS           
+   - cross section: G4NeutronElasticXS
    - final-state:   Chips
  - charged pions:
    - cross section: Barashenkov-Glauber-Gribov
@@ -16,10 +16,10 @@
  - kaons, hyperons, anti-hyperons, charm and bottom hadrons
    - cross section: Glauber-Gribov
    - final-state:   Gheisha
- - deuteron, triton, He3, alpha 
+ - deuteron, triton, He3, alpha
    - cross section: Glauber-Gribov
    - final-state:   Gheisha
- - anti_proton, anti_neutron, anti_deuteron, anti_triton, anti_He3, 
+ - anti_proton, anti_neutron, anti_deuteron, anti_triton, anti_He3,
    anti_alpha
    - cross-section: Galoyan-Uzhinsky-Glauber-Gribov
    - final-state:   Galoyan-Uzhinsky model above 100 MeV/nucleon,
@@ -48,9 +48,9 @@
  G4HadronElasticPhysicsLEND
  --------------------------
  As G4HadronElasticPhysics, with the only difference that for neutrons
- below 20 MeV, LEND elastic is used (for both cross section and 
+ below 20 MeV, LEND elastic is used (for both cross section and
  final-state model).
- 
+
  G4HadronElasticPhysicsXS
  ------------------------
  Now exactly as G4HadronElasticPhysics.
@@ -83,7 +83,7 @@
    - cross-section: Galoyan-Uzhinsky-Glauber-Gribov
    - final-state:   Galoyan-Uzhinsky model above 100 MeV/nucleon,
                     Gheisha below.
- 
+
  G4IonElasticPhysics
  -------------------
  As G4HadronElasticPhysics, with the addition of elastic process for
@@ -99,13 +99,13 @@
    - cross section: Barashenkov-Glauber-Gribov
    - final-state:   Diffuse model where applicable, else Gheisha
  - neutron:
-   - cross section: G4NeutronElasticXS           
+   - cross section: G4NeutronElasticXS
    - final-state:   Diffuse model where applicable, else Gheisha
  - kaons, hyperons, anti-hyperons, charm and bottom hadrons,
    deuteron, triton, He3, alpha
    - cross section: Glauber-Gribov
    - final-state:   Gheisha
- - anti_proton, anti_neutron, anti_deuteron, anti_triton, anti_He3, 
+ - anti_proton, anti_neutron, anti_deuteron, anti_triton, anti_He3,
    anti_alpha
    - cross-section: Galoyan-Uzhinsky-Glauber-Gribov
    - final-state:   Galoyan-Uzhinsky model above 100 MeV/nucleon,
@@ -115,4 +115,3 @@
  -----------------------
  Hadron nuclear coherent charge exchange, used in this constructor
  only for nucleons and charged pions.
-

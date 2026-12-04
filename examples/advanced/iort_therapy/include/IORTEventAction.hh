@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -37,8 +37,8 @@
 //
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
-#ifndef IORTEventAction_h
-#define IORTEventAction_h 1
+#ifndef IORTEVENTACTION_H
+#define IORTEVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
@@ -47,31 +47,22 @@ class IORTEventActionMessenger;
 
 class IORTEventAction : public G4UserEventAction
 {
-public:
-  IORTEventAction();
-  ~IORTEventAction();
+  public:
+    IORTEventAction();
+    ~IORTEventAction();
 
-public:
-  void BeginOfEventAction(const G4Event*);
-  void EndOfEventAction(const G4Event*);
+  public:
+    void BeginOfEventAction(const G4Event*);
+    void EndOfEventAction(const G4Event*);
 
-  void SetPrintModulo(G4int val)
-  {
-    printModulo = val;
-  };
+    void SetPrintModulo(G4int val) { printModulo = val; };
 
-  void SetDrawFlag(G4String val)
-  {
-    drawFlag = val;
-  };
+    void SetDrawFlag(G4String val) { drawFlag = val; };
 
-private: 
-  G4String drawFlag; //Visualisation flag
-  G4int printModulo;  
-  IORTEventActionMessenger* pointerEventMessenger;
+  private:
+    G4String drawFlag;  // Visualisation flag
+    G4int printModulo;
+    IORTEventActionMessenger* pointerEventMessenger;
 };
 
 #endif
-
-
-

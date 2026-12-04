@@ -36,8 +36,8 @@
  *              W. G. Shin, J. Ramos-Mendez and B. Faddegon
  */
 
-#ifndef DNADAMAGE2_ChemistryForPlasmids_hh
-#define DNADAMAGE2_ChemistryForPlasmids_hh 1
+#ifndef DNADAMAGE2_CHEMISTRYFORPLASMIDS_HH
+#define DNADAMAGE2_CHEMISTRYFORPLASMIDS_HH
 
 #include "G4UIcmdWithADouble.hh"
 #include "G4VPhysicsConstructor.hh"

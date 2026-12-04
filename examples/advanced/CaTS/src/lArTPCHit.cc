@@ -39,39 +39,36 @@
 /// \file lArTPCHit.cc
 /// \brief Implementation of the CaTS::lArTPCHit class
 
-#include <G4VHit.hh>
 #include "lArTPCHit.hh"
-template <class Type>
+
+#include <G4VHit.hh>
+template<class Type>
 class G4Allocator;
 G4ThreadLocal G4Allocator<lArTPCHit>* lArTPCHitAllocator = nullptr;
 
-lArTPCHit::lArTPCHit()
-  : G4VHit()
-{}
-lArTPCHit::lArTPCHit(G4double fe, G4double fx, G4double fy, G4double fz)
-  : G4VHit()
+lArTPCHit::lArTPCHit() : G4VHit() {}
+lArTPCHit::lArTPCHit(G4double fe, G4double fx, G4double fy, G4double fz) : G4VHit()
 {
   fElectrons = fe;
-  fPosX      = fx;
-  fPosY      = fy;
-  fPosZ      = fz;
+  fPosX = fx;
+  fPosY = fy;
+  fPosZ = fz;
 }
 
-lArTPCHit::lArTPCHit(const lArTPCHit& right)
-  : G4VHit()
+lArTPCHit::lArTPCHit(const lArTPCHit& right) : G4VHit()
 {
   fElectrons = right.fElectrons;
-  fPosX      = right.fPosX;
-  fPosY      = right.fPosY;
-  fPosZ      = right.fPosZ;
+  fPosX = right.fPosX;
+  fPosY = right.fPosY;
+  fPosZ = right.fPosZ;
 }
 
 const lArTPCHit& lArTPCHit::operator=(const lArTPCHit& right)
 {
   fElectrons = right.fElectrons;
-  fPosX      = right.fPosX;
-  fPosY      = right.fPosY;
-  fPosZ      = right.fPosZ;
+  fPosX = right.fPosX;
+  fPosY = right.fPosY;
+  fPosZ = right.fPosZ;
   return *this;
 }
 

@@ -6,6 +6,21 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-04 Gabriele Cosmo (phys-list-V11-04-03)
+- Register the built-in LBE physics as a constructor and use modular list
+  construction so additional physics constructors are invoked in order.
+- Retain proton-scaled deuteron/triton ionisation. Omit their bremsstrahlung
+  processes as a workaround for the EM-core crash when mixing base-particle
+  ionisation and independent loss tables; the EM-core repair is separate.
+- Assisted by Codex (GPT-6.1 Sol).
+
+## 2026-09-22 Soon Yung Jun (phys-list-V11-04-02)
+- Restore the QGSP_BERT_HP physics list to its Geant4 11.1 configuration.
+- Rename the current experimental physics QGSP_BERT_HP physics list to
+  to QGSP_BERT_HP_VI with G4HadronPhysicsQGSP_BERT_HP_VI.
+- Add QGSP_BERT_HP_VI to G4PhysListFactory.
+- Update sources.cmake.
+
 ## 2026-03-27 Makoto Asai (phys-list-V11-04-01)
 - Add G4biasing_mgr to sources.cmake.
   Co-working with phys-ctor-limiters-V11-04-00, proc-biasmng-V11-04-00
@@ -46,7 +61,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   helps prevent unintended simulation results.
 
 ## 2024-12-10 Douglas M Wright (phys-list-V11-03-00)
-- Shielding: Simplify logic tree for inelastic models 
+- Shielding: Simplify logic tree for inelastic models
   and move all LEND hadronic inelastic processes to G4HadronPhysicsLEND
 
 ## 2024-11-04 Vladimir Ivantchenko (phys-list-V11-02-03)
@@ -71,11 +86,11 @@ It must **not** be used as a substitute for writing good git commit messages!
   is introduced only for consistency.
 
 ## 2023-11-09 Yoshihide Sato (phys-lists-V11-01-07)
-- Add a option for `Shielding` to use G4LightIonQMDPhysics, 
+- Add a option for `Shielding` to use G4LightIonQMDPhysics,
   which is the constructor of light ion qmd.
 
 ## 2023-11-06 Vladimir Ivantchenko (phys-lists-V11-01-06)
-- G4PhysListFactoryMessenger - added UI commands to enable neutrino and 
+- G4PhysListFactoryMessenger - added UI commands to enable neutrino and
     charge exchange physics
 
 ## 2023-10-26 Alberto Ribon (phys-lists-V11-01-05)
@@ -141,14 +156,14 @@ It must **not** be used as a substitute for writing good git commit messages!
 25-August-2021 Dennis Wright (phys-lists-V10-07-09)
 - LBE.cc: replace G4RadioactiveDecayBase with G4RadioactiveDecay
   see top level History file
- 
+
 28-April-2021 R. Hatcher (phys-lists-V10-07-08)
 - corresponding changes to G4PhysListFactoryAlt ctor to maintain drop-in
   compatibility with older factory.
 
 24-April-2021 V.Ivanchenko  (phys-lists-V10-07-07)
 - in all Physics List protect banners by verbosity level
-- G4PhysListFactory add verbosity level to constructor and 
+- G4PhysListFactory add verbosity level to constructor and
   propagate to constructed Physics List
 
 16-April-2021 Ben Morgan (phys-lists-V10-07-06)

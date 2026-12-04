@@ -37,7 +37,7 @@
 
    The maximum step limit in the magnetic field region is also set
    via the G4UserLimits class in a similar way as in Example B2
-   (see \ref B2_s6 in B2 example documentation).
+   (see \ref B2_user_interfaces "User interfaces" in B2 example documentation).
 
    The rotation angle of the second arm and the magnetic field value
    can be set via the interactive commands defined using the G4GenericMessenger
@@ -271,9 +271,9 @@ The following paragraphs are common to all basic examples
        - The window-size-hint can optionally be added, e.g:
        - (bash) export G4VIS_DEFAULT_DRIVER="RayTracerQt 1000x1000-0+0"
    - on the command line, precede the app invocation, e.g:
-     - ```
-       G4VIS_DEFAULT_DRIVER=Vtk ./<application-name>
-       ```
+     ```
+     G4VIS_DEFAULT_DRIVER=Vtk ./<application-name>
+     ```
    - with ~/.g4session.
 
    For other suggestions for G4VIS_DEFAULT_DRIVER (see list of registered

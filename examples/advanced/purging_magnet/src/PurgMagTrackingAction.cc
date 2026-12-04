@@ -35,29 +35,16 @@
 //
 
 #include "PurgMagTrackingAction.hh"
+
 #include "PurgMagRunAction.hh"
 
-#include "G4TrackingManager.hh"
 #include "G4Track.hh"
-
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-PurgMagTrackingAction::PurgMagTrackingAction()
-{ }
+#include "G4TrackingManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void PurgMagTrackingAction::PostUserTrackingAction(const G4Track*)
-{   
-}
+PurgMagTrackingAction::PurgMagTrackingAction() {}
 
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-
-
-
-
-
-
-
-
+void PurgMagTrackingAction::PostUserTrackingAction(const G4Track*) {}

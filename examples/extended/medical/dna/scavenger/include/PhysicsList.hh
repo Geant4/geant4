@@ -26,8 +26,8 @@
 /// \file PhysicsList.hh
 /// \brief Definition of the scavenger::PhysicsList class
 
-#ifndef SCAVENGER_PhysicsList_h
-#define SCAVENGER_PhysicsList_h 1
+#ifndef SCAVENGER_PHYSICSLIST_H
+#define SCAVENGER_PHYSICSLIST_H
 
 #include "EmDNAChemistry.hh"
 

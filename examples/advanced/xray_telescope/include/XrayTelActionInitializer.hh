@@ -27,11 +27,11 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef XrayTelActionInitializer_h
-#define XrayTelActionInitializer_h 1
+#ifndef XRAYTELACTIONINITIALIZER_H
+#define XRAYTELACTIONINITIALIZER_H
 
-#include "G4VUserActionInitialization.hh"
 #include "G4VSteppingVerbose.hh"
+#include "G4VUserActionInitialization.hh"
 #include "globals.hh"
 
 class G4GeneralParticleSource;
@@ -40,16 +40,14 @@ class G4GeneralParticleSource;
 
 class XrayTelActionInitializer : public G4VUserActionInitialization
 {
-public:
+  public:
+    XrayTelActionInitializer();
+    ~XrayTelActionInitializer();
 
-  XrayTelActionInitializer();
-  ~XrayTelActionInitializer();
-  
-  void Build() const;
-  void BuildForMaster() const;
+    void Build() const;
+    void BuildForMaster() const;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

@@ -26,8 +26,8 @@
 /// \file GpsPrimaryGeneratorAction.hh
 /// \brief Definition of the Common::GpsPrimaryGeneratorAction class
 
-#ifndef GpsPrimaryGeneratorAction_h
-#define GpsPrimaryGeneratorAction_h 1
+#ifndef GPSPRIMARYGENERATORACTION_H
+#define GPSPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"

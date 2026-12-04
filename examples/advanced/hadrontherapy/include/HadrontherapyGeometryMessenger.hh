@@ -26,33 +26,32 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyGeometryMessenger_h
-#define HadrontherapyGeometryMessenger_h 1
+#ifndef HADRONTHERAPYGEOMETRYMESSENGER_H
+#define HADRONTHERAPYGEOMETRYMESSENGER_H
 
-#include "globals.hh"
-#include "G4UImessenger.hh"
 #include "G4String.hh"
+#include "G4UImessenger.hh"
+#include "globals.hh"
 
 class HadrontherapyGeometryController;
 class G4UIdirectory;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithAString;
 
-class HadrontherapyGeometryMessenger: public G4UImessenger
+class HadrontherapyGeometryMessenger : public G4UImessenger
 {
-public:
-  HadrontherapyGeometryMessenger(HadrontherapyGeometryController* );
-  ~HadrontherapyGeometryMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-private:
+  public:
+    HadrontherapyGeometryMessenger(HadrontherapyGeometryController*);
+    ~HadrontherapyGeometryMessenger();
 
-  // Pointer to the detector component
-  HadrontherapyGeometryController* hadrontherapyGeometryController;
+    void SetNewValue(G4UIcommand*, G4String);
 
-  G4UIdirectory *changeTheGeometryDir;      ///> UI directory for the geometry control
-  G4UIcmdWithAString *changeTheGeometryCmd;//, *changeTheDetectorCmd; ///> Select the geometry and the detector
+  private:
+    // Pointer to the detector component
+    HadrontherapyGeometryController* hadrontherapyGeometryController;
+
+    G4UIdirectory* changeTheGeometryDir;  ///> UI directory for the geometry control
+    G4UIcmdWithAString*
+      changeTheGeometryCmd;  //, *changeTheDetectorCmd; ///> Select the geometry and the detector
 };
 #endif
-

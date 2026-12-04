@@ -146,14 +146,17 @@ void DetectorConstruction::SetMaterial(const G4String& name)
   G4Material* mat = G4Material::GetMaterial(name, false);
 
   // create the material by its name
-  if (!mat) {
+  if (!mat)
+  {
     mat = G4NistManager::Instance()->FindOrBuildMaterial(name);
   }
 
-  if (mat && mat != fMaterial) {
+  if (mat && mat != fMaterial)
+  {
     G4cout << "### New target material: " << mat->GetName() << G4endl;
     fMaterial = mat;
-    if (fL_Box) {
+    if (fL_Box)
+    {
       fL_Box->SetMaterial(mat);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
     }
@@ -185,7 +188,8 @@ void DetectorConstruction::SetMagField(G4double fieldValue)
     fieldMgr->SetDetectorField(fMagField);
     fieldMgr->CreateChordFinder(fMagField);
   }
-  else {
+  else
+  {
     fMagField = 0;
     fieldMgr->SetDetectorField(fMagField);
   }
@@ -197,7 +201,8 @@ void DetectorConstruction::SetMaxStepSize(G4double val)
 {
   // set the maximum allowed step size
   //
-  if (val <= DBL_MIN) {
+  if (val <= DBL_MIN)
+  {
     G4cout << "\n --->warning from SetMaxStepSize: maxStep " << val
            << " out of range. Command refused" << G4endl;
     return;

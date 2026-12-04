@@ -51,6 +51,7 @@ geant4_add_module(G4magneticfield
     G4FieldParameters.hh
     G4FieldParameters.icc
     G4FieldParametersMessenger.hh
+    G4FieldPropagationStats.hh
     G4FieldSetup.hh
     G4FieldSetupMessenger.hh
     G4FieldTrack.hh
@@ -173,6 +174,7 @@ geant4_add_module(G4magneticfield
     G4FieldManagerStore.cc
     G4FieldParameters.cc
     G4FieldParametersMessenger.cc
+    G4FieldPropagationStats.cc
     G4FieldSetup.cc
     G4FieldSetupMessenger.cc
     G4FieldTrack.cc
@@ -224,11 +226,15 @@ geant4_add_module(G4magneticfield
 
 geant4_module_link_libraries(G4magneticfield PUBLIC G4globman G4intercoms
   PRIVATE G4geometrymng)
+
+if(GEANT4_DEV_FIELD_STATISTICS)
+  geant4_module_compile_definitions(G4magneticfield PUBLIC G4FIELD_STATISTICS)
+endif()
 # List any source specific properties here
 # For new system, must explicitly add path for generated header
 geant4_module_include_directories(G4magneticfield PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
         $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/source/particles/management/include>
-        $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/source/intercoms/include>	
+        $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/source/intercoms/include>
         $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/source/track/include>
 )

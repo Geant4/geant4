@@ -46,11 +46,13 @@ using namespace scavenger;
 int main(int argc, char** argv)
 {
   G4UIExecutive* pUi = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     pUi = new G4UIExecutive(argc, argv);
   }
 
-  if (argc > 2) {
+  if (argc > 2)
+  {
     G4int change_seed(0);
     change_seed = std::stoi(argv[2]);
     long enterseed = change_seed;
@@ -79,14 +81,16 @@ int main(int argc, char** argv)
   auto pUImanager = G4UImanager::GetUIpointer();
 
   // Bash mode : define UI session
-  if (pUi == nullptr) {
+  if (pUi == nullptr)
+  {
     // batch mode
     pUImanager->ApplyCommand("/control/macroPath ../");
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
     pUImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     // interactive mode
     pUImanager->ApplyCommand("/control/execute vis.mac");
     pUi->SessionStart();

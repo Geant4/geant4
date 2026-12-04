@@ -26,23 +26,25 @@
 /// \file EventAction.hh
 /// \brief Definition of the EventAction class
 
-#ifndef EventAction_h
-#define EventAction_h 1
+#ifndef EVENTACTION_H
+#define EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class EventAction final : public G4UserEventAction {
-public:
-  EventAction() = default;
-  ~EventAction() override = default;
-  void BeginOfEventAction(const G4Event *) override;
-  void EndOfEventAction(const G4Event *) override;
-  void AddEnergy(const G4double edep) { fEnergyDeposit += edep; };
-private:
-  G4double fEnergyDeposit = 0.;
+class EventAction final : public G4UserEventAction
+{
+  public:
+    EventAction() = default;
+    ~EventAction() override = default;
+    void BeginOfEventAction(const G4Event*) override;
+    void EndOfEventAction(const G4Event*) override;
+    void AddEnergy(const G4double edep) { fEnergyDeposit += edep; };
+
+  private:
+    G4double fEnergyDeposit = 0.;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

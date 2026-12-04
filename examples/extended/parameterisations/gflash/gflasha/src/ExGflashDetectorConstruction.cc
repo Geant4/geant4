@@ -208,7 +208,8 @@ void ExGflashDetectorConstruction::ConstructSDandField()
 
   if (fVerbose > 3) G4cout << "\n--> Creating shower parameterization models" << G4endl;
   auto fFastShowerModel = new GFlashShowerModel("fFastShowerModel", fRegion);
-  auto fParameterisation = new GFlashHomoShowerParameterisation(fDetMat, new ExGflashHomoShowerTuning());
+  auto fParameterisation =
+    new GFlashHomoShowerParameterisation(fDetMat, new ExGflashHomoShowerTuning());
   fFastShowerModel->SetParameterisation(fParameterisation);
   // Energy Cuts to kill particles:
   auto fParticleBounds = new GFlashParticleBounds();

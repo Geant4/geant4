@@ -31,186 +31,186 @@
 // (2) Univ. La Sapienza and INFN Roma, Italy
 
 #include "PhysicsList.hh"
+
 #include "PhysicsListMessenger.hh"
 #include "StepMax.hh"
-
-#include <G4EmStandardPhysics.hh>
-#include <G4eBremsstrahlung.hh>
-
-#include <G4DecayPhysics.hh> 
-#include <G4ProductionCutsTable.hh>
-#include <G4SystemOfUnits.hh>
 
 #include "G4SystemOfUnits.hh"
 #include "G4VPhysicsConstructor.hh"
 
+#include <G4DecayPhysics.hh>
+#include <G4EmStandardPhysics.hh>
+#include <G4ProductionCutsTable.hh>
+#include <G4SystemOfUnits.hh>
+#include <G4eBremsstrahlung.hh>
+
 // Physics lists
-#include "G4EmStandardPhysics_option4.hh"
-#include "G4EmStandardPhysics_option3.hh"
+#include "G4Decay.hh"
+#include "G4DecayPhysics.hh"
 #include "G4EmLivermorePhysics.hh"
 #include "G4EmPenelopePhysics.hh"
-#include "G4DecayPhysics.hh"
+#include "G4EmStandardPhysics_option3.hh"
+#include "G4EmStandardPhysics_option4.hh"
 #include "G4HadronElasticPhysics.hh"
 #include "G4HadronInelasticQBBC.hh"
 #include "G4IonBinaryCascadePhysics.hh"
-#include "G4Decay.hh"
-
-#include "G4UnitsTable.hh"
 #include "G4ProcessManager.hh"
+#include "G4UnitsTable.hh"
 
 /////////////////////////////////////////////////////////////////////////////
 PhysicsList::PhysicsList() : G4VModularPhysicsList()
 {
-	defaultCutValue = 1.*mm;
-	helIsRegistered  = false;
-	bicIsRegistered  = false;
-	biciIsRegistered = false;
-	locIonIonInelasticIsRegistered = false;
+  defaultCutValue = 1. * mm;
+  helIsRegistered = false;
+  bicIsRegistered = false;
+  biciIsRegistered = false;
+  locIonIonInelasticIsRegistered = false;
 
-	stepMaxProcess = nullptr;
+  stepMaxProcess = nullptr;
 
-	pMessenger = new PhysicsListMessenger(this);
+  pMessenger = new PhysicsListMessenger(this);
 
-	SetVerboseLevel(1);
+  SetVerboseLevel(1);
 
-	// EM physics
-	emPhysicsList = new G4EmStandardPhysics_option3(1);
-	emName = G4String("emstandard_opt3");
+  // EM physics
+  emPhysicsList = new G4EmStandardPhysics_option3(1);
+  emName = G4String("emstandard_opt3");
 
-	//  emPhysicsList = new G4EmLivermorePhysics();
-	//  emName = G4String("LowE_Livermore");
+  //  emPhysicsList = new G4EmLivermorePhysics();
+  //  emName = G4String("LowE_Livermore");
 
-	// Decay physics and all particles
-	decPhysicsList = new G4DecayPhysics();
+  // Decay physics and all particles
+  decPhysicsList = new G4DecayPhysics();
 }
 
 void PhysicsList::SetCuts()
 {
-	G4VUserPhysicsList::SetVerboseLevel(2);
-	G4VUserPhysicsList::SetCuts();
+  G4VUserPhysicsList::SetVerboseLevel(2);
+  G4VUserPhysicsList::SetCuts();
 }
 
 /////////////////////////////////////////////////////////////////////////////
 PhysicsList::~PhysicsList()
 {
-	delete pMessenger;
-	delete emPhysicsList;
-	delete decPhysicsList;
-	for(size_t i=0; i<hadronPhys.size(); i++) {delete hadronPhys[i];}
+  delete pMessenger;
+  delete emPhysicsList;
+  delete decPhysicsList;
+  for (size_t i = 0; i < hadronPhys.size(); i++)
+  {
+    delete hadronPhys[i];
+  }
 }
 
 void PhysicsList::ConstructParticle()
 {
-	decPhysicsList->ConstructParticle();
+  decPhysicsList->ConstructParticle();
 }
 
 void PhysicsList::ConstructProcess()
 {
-	// transportation
-	AddTransportation();
+  // transportation
+  AddTransportation();
 
-	// electromagnetic physics list
-	emPhysicsList->ConstructProcess();
+  // electromagnetic physics list
+  emPhysicsList->ConstructProcess();
 
-	// decay physics list
-	decPhysicsList->ConstructProcess();
+  // decay physics list
+  decPhysicsList->ConstructProcess();
 
-	// hadronic physics lists
-	for(size_t i=0; i<hadronPhys.size(); i++)
-	{
-		hadronPhys[i]->ConstructProcess();
-	}
+  // hadronic physics lists
+  for (size_t i = 0; i < hadronPhys.size(); i++)
+  {
+    hadronPhys[i]->ConstructProcess();
+  }
 
-	// step limitation (as a full process)
-	AddStepMax();
+  // step limitation (as a full process)
+  AddStepMax();
 }
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-	if (verboseLevel>1)
-	{
-		G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
-	}
-	if (name == emName) return;
+  if (verboseLevel > 1)
+  {
+    G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
+  }
+  if (name == emName) return;
 
-	//   Electromagnetic Models
-	if (name == "standard_opt3")
-	{
-		emName = name;
-		delete emPhysicsList;
-		emPhysicsList = new G4EmStandardPhysics_option3();
-		G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: "
-				<< "G4EmStandardPhysics_option3" << G4endl;
-	}
-	else if (name == "standard_opt4")
-	{
-		emName = name;
-		delete emPhysicsList;
-		emPhysicsList = new G4EmStandardPhysics_option4();
-		G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: "
-				<< "G4EmStandardPhysics_option4" << G4endl;
-	}
-	else if (name == "LowE_Livermore")
-	{
-		emName = name;
-		delete emPhysicsList;
-		emPhysicsList = new G4EmLivermorePhysics();
-		G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: "
-				<< "G4EmLivermorePhysics" << G4endl;
-	}
-	else if (name == "LowE_Penelope")
-	{
-		emName = name;
-		delete emPhysicsList;
-		emPhysicsList = new G4EmPenelopePhysics();
-		G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: "
-				<< "G4EmLivermorePhysics" << G4endl;
+  //   Electromagnetic Models
+  if (name == "standard_opt3")
+  {
+    emName = name;
+    delete emPhysicsList;
+    emPhysicsList = new G4EmStandardPhysics_option3();
+    G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: "
+           << "G4EmStandardPhysics_option3" << G4endl;
+  }
+  else if (name == "standard_opt4")
+  {
+    emName = name;
+    delete emPhysicsList;
+    emPhysicsList = new G4EmStandardPhysics_option4();
+    G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: "
+           << "G4EmStandardPhysics_option4" << G4endl;
+  }
+  else if (name == "LowE_Livermore")
+  {
+    emName = name;
+    delete emPhysicsList;
+    emPhysicsList = new G4EmLivermorePhysics();
+    G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: "
+           << "G4EmLivermorePhysics" << G4endl;
+  }
+  else if (name == "LowE_Penelope")
+  {
+    emName = name;
+    delete emPhysicsList;
+    emPhysicsList = new G4EmPenelopePhysics();
+    G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: "
+           << "G4EmLivermorePhysics" << G4endl;
 
-	//   Hadronic Models
-	}
-	else if (name == "elastic" && !helIsRegistered)
-	{
-
-		hadronPhys.push_back( new G4HadronElasticPhysics());
-		helIsRegistered = true;
-		G4cout << "THE FOLLOWING HADRONIC ELASTIC PHYSICS LIST HAS BEEN ACTIVATED: "
-				<< "G4HadronElasticPhysics()" << G4endl;
-	}
-	else if (name == "binary" && !bicIsRegistered)
-	{
-		hadronPhys.push_back(new G4HadronInelasticQBBC());
-		bicIsRegistered = true;
-		G4cout << "THE FOLLOWING HADRONIC INELASTIC PHYSICS LIST HAS BEEN ACTIVATED: "
-				<< "G4HadronInelasticQBBC()" << G4endl;
-	}
-	else if (name == "binary_ion" && !biciIsRegistered)
-	{
-		hadronPhys.push_back(new G4IonBinaryCascadePhysics());
-		biciIsRegistered = true;
-	}
-	else
-	{
-		G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
-			   << " is not defined"
-			   << G4endl;
-	}
+    //   Hadronic Models
+  }
+  else if (name == "elastic" && !helIsRegistered)
+  {
+    hadronPhys.push_back(new G4HadronElasticPhysics());
+    helIsRegistered = true;
+    G4cout << "THE FOLLOWING HADRONIC ELASTIC PHYSICS LIST HAS BEEN ACTIVATED: "
+           << "G4HadronElasticPhysics()" << G4endl;
+  }
+  else if (name == "binary" && !bicIsRegistered)
+  {
+    hadronPhys.push_back(new G4HadronInelasticQBBC());
+    bicIsRegistered = true;
+    G4cout << "THE FOLLOWING HADRONIC INELASTIC PHYSICS LIST HAS BEEN ACTIVATED: "
+           << "G4HadronInelasticQBBC()" << G4endl;
+  }
+  else if (name == "binary_ion" && !biciIsRegistered)
+  {
+    hadronPhys.push_back(new G4IonBinaryCascadePhysics());
+    biciIsRegistered = true;
+  }
+  else
+  {
+    G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
+           << " is not defined" << G4endl;
+  }
 }
 
 void PhysicsList::AddStepMax()
 {
   // Step limitation seen as a process
-	stepMaxProcess = new StepMax();
+  stepMaxProcess = new StepMax();
 
-	auto particleIterator=GetParticleIterator();
-	particleIterator->reset();
-	while ((*particleIterator)())
-	{
+  auto particleIterator = GetParticleIterator();
+  particleIterator->reset();
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
     if (stepMaxProcess->IsApplicable(*particle) && pmanager)
     {
-    	pmanager ->AddDiscreteProcess(stepMaxProcess);
+      pmanager->AddDiscreteProcess(stepMaxProcess);
     }
   }
 }

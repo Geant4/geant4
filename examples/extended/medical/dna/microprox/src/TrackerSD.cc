@@ -133,7 +133,8 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
 
   // 1) loop on radius
 
-  while (step > 0) {
+  while (step > 0)
+  {
     step--;
     noRadius = nRadiusSteps - step;
 
@@ -147,7 +148,8 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
 
     // 2) loop on hits
 
-    for (G4int k = 0; k < nofHits; k++) {
+    for (G4int k = 0; k < nofHits; k++)
+    {
       G4ThreeVector hitPos = (*fHitsCollection)[k]->GetPos();
       G4double hitNrj = (*fHitsCollection)[k]->GetEdep();
 
@@ -159,7 +161,8 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
 
       G4double localSum = 0.;
 
-      for (G4int i = 0; i < nofHits; i++) {
+      for (G4int i = 0; i < nofHits; i++)
+      {
         if ((*fHitsCollection)[i]->GetIncidentEnergy() > 0)
           Einc = (*fHitsCollection)[i]->GetIncidentEnergy();
 

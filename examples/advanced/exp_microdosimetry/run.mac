@@ -8,5 +8,5 @@
 # Set a very high time threshold to allow all decays to happen
 /process/had/rdm/thresholdForVeryLongDecayTime 1.0e+60 year
 #
-/control/execute primary.mac
+/control/execute protonBeam.mac
 /run/beamOn 1000

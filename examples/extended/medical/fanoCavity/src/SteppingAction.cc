@@ -58,7 +58,8 @@ SteppingAction::~SteppingAction() {}
 void SteppingAction::UserSteppingAction(const G4Step* step)
 {
   // get fDetector pointers
-  if (first) {
+  if (first)
+  {
     fWall = fDetector->GetWall();
     fCavity = fDetector->GetCavity();
     first = false;
@@ -81,7 +82,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   // energy deposit in cavity
   //
-  if (volume == fCavity) {
+  if (volume == fCavity)
+  {
     G4double edep = step->GetTotalEnergyDeposit();
     if (edep > 0.) fTrackAction->AddEdepCavity(edep);
   }
@@ -94,11 +96,13 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   //
   G4int id;
   G4double steplen = step->GetStepLength();
-  if (volume == fWall) {
+  if (volume == fWall)
+  {
     run->StepInWall(steplen);
     id = 9;
   }
-  else {
+  else
+  {
     run->StepInCavity(steplen);
     id = 10;
   }
@@ -106,7 +110,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   // last step before hitting the cavity
   //
-  if ((volume == fWall) && (point2->GetStepStatus() == fGeomBoundary)) {
+  if ((volume == fWall) && (point2->GetStepStatus() == fGeomBoundary))
+  {
     fDirectionIn = point1->GetMomentumDirection();
   }
 
@@ -119,13 +124,15 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   // first step in cavity
   //
-  if (point1->GetStepStatus() == fGeomBoundary) {
+  if (point1->GetStepStatus() == fGeomBoundary)
+  {
     fTrackSegm = 0.;
     G4ThreeVector vertex = step->GetTrack()->GetVertexPosition();
     analysisManager->FillH1(4, vertex.z());
     run->FlowInCavity(0, ekin1);
     analysisManager->FillH1(5, ekin1);
-    if (steplen > 0.) {
+    if (steplen > 0.)
+    {
       G4ThreeVector directionOut = (point2->GetPosition() - point1->GetPosition()).unit();
       G4ThreeVector normal =
         point1->GetTouchableHandle()->GetSolid()->SurfaceNormal(point1->GetPosition());
@@ -138,14 +145,16 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   //
   if (step->GetTrack()->GetCurrentStepNumber() == 1) fTrackSegm = 0.;
   fTrackSegm += steplen;
-  if (ekin2 <= 0.) {
+  if (ekin2 <= 0.)
+  {
     run->AddTrakCavity(fTrackSegm);
     analysisManager->FillH1(8, fTrackSegm);
   }
 
   // exit cavity
   //
-  if (point2->GetStepStatus() == fGeomBoundary) {
+  if (point2->GetStepStatus() == fGeomBoundary)
+  {
     run->FlowInCavity(1, ekin2);
     run->AddTrakCavity(fTrackSegm);
     analysisManager->FillH1(8, fTrackSegm);

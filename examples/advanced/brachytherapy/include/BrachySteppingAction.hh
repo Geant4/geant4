@@ -26,18 +26,17 @@
 // Code by Susanna Guatelli
 //
 //
-#ifndef BrachySteppingAction_h
-#define BrachySteppingAction_h 1
+#ifndef BRACHYSTEPPINGACTION_H
+#define BRACHYSTEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 
-class BrachySteppingAction: public G4UserSteppingAction
+class BrachySteppingAction : public G4UserSteppingAction
 {
-public:
+  public:
+    explicit BrachySteppingAction() = default;
+    ~BrachySteppingAction() override = default;
 
-  explicit BrachySteppingAction()=default;
-  ~BrachySteppingAction()override=default; 
-  
-  void UserSteppingAction(const G4Step*) override;
+    void UserSteppingAction(const G4Step*) override;
 };
 #endif

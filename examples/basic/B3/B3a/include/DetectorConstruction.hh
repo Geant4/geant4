@@ -26,8 +26,8 @@
 /// \file DetectorConstruction.hh
 /// \brief Definition of the B3::DetectorConstruction class
 
-#ifndef B3DetectorConstruction_h
-#define B3DetectorConstruction_h 1
+#ifndef B3DETECTORCONSTRUCTION_H
+#define B3DETECTORCONSTRUCTION_H
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
@@ -55,6 +55,8 @@ class DetectorConstruction : public G4VUserDetectorConstruction
   private:
     void DefineMaterials();
 
+    static constexpr G4int fNofCrystals = 32;
+    static constexpr G4int fNofRings = 9;
     G4bool fCheckOverlaps = true;
 };
 

@@ -64,13 +64,15 @@
 void message(G4RunManager* runmanager)
 {
   G4MTRunManager* man = dynamic_cast<G4MTRunManager*>(runmanager);
-  if (man) {
+  if (man)
+  {
     man->SetNumberOfThreads(G4Threading::G4GetNumberOfCores());
     G4cout << "\n\n\t--> Running in multithreaded mode with " << man->GetNumberOfThreads()
            << " threads\n\n"
            << G4endl;
   }
-  else {
+  else
+  {
     G4cout << "\n\n\t--> Running in serial mode\n\n" << G4endl;
   }
 }
@@ -114,12 +116,14 @@ int main(int argc, char** argv)
 
   // Process macro or start UI session
   //
-  if (!ui) {
+  if (!ui)
+  {
     // batch mode
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + macro);
   }
-  else {
+  else
+  {
     ui->SessionStart();
   }
 

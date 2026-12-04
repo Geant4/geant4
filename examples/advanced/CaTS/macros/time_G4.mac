@@ -8,8 +8,8 @@
 /process/optical/rayleigh/verbose 0
 /process/optical/absorption/verbose 0
 /process/optical/boundary/verbose 0
-/run/initialize 
-/random/setSeeds 7 38 
+/run/initialize
+/random/setSeeds 7 38
 /CaTS/enable_opticks false
 /CaTS/doAnalysis false
 /gun/particle e-

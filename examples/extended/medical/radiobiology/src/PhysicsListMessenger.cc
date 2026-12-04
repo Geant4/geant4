@@ -23,7 +23,8 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file PhysicsListMessenger.cc
+//
+/// \file radiobiology/src/PhysicsListMessenger.cc
 /// \brief Implementation of the RadioBio::PhysicsListMessenger class
 
 #include "PhysicsListMessenger.hh"

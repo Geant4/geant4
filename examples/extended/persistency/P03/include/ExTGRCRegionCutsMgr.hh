@@ -26,8 +26,8 @@
 /// \file ExTGRCRegionCutsMgr.hh
 /// \brief Definition of the ExTGRCRegionCutsMgr class
 
-#ifndef ExTGRCRegionCutsMgr_h
-#define ExTGRCRegionCutsMgr_h
+#ifndef EXTGRCREGIONCUTSMGR_H
+#define EXTGRCREGIONCUTSMGR_H
 
 #include "globals.hh"
 

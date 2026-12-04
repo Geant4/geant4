@@ -54,14 +54,16 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
   G4AnalysisManager* analysis = G4AnalysisManager::Instance();
   G4int id = 0;
 
-  if (selectedGeneratorAction == 2) {
+  if (selectedGeneratorAction == 2)
+  {
     // energy spectrum
     //
     id = 1;
     analysis->FillH1(id, track->GetKineticEnergy());
   }
 
-  else if (selectedGeneratorAction == 0) {
+  else if (selectedGeneratorAction == 0)
+  {
     // particle direction: cos(alpha)
     //
     id = 5;
@@ -76,7 +78,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
     if (psi < 0.) psi += twopi;
     analysis->FillH1(id, psi);
   }
-  else if (selectedGeneratorAction == 3) {
+  else if (selectedGeneratorAction == 3)
+  {
     // particle direction in local frame: cos(alpha)
     //
     id = 5;
@@ -98,7 +101,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
     analysis->FillH1(id, psi);
   }
 
-  else if (selectedGeneratorAction == 4) {
+  else if (selectedGeneratorAction == 4)
+  {
     G4ThreeVector vertex = track->GetVertexPosition();
     G4double r = vertex.mag();
     if (r <= 0.0) return;

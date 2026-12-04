@@ -142,4 +142,3 @@ include(G4CPack)
 # happening - also useful for later problem solving!
 #
 geant4_print_enabled_features()
-

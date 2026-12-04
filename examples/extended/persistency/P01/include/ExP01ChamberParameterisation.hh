@@ -33,8 +33,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef ExP01ChamberParameterisation_H
-#define ExP01ChamberParameterisation_H 1
+#ifndef EXP01CHAMBERPARAMETERISATION_H
+#define EXP01CHAMBERPARAMETERISATION_H
 
 #include "G4VPVParameterisation.hh"
 #include "globals.hh"

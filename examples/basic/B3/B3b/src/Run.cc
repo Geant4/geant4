@@ -42,19 +42,24 @@ namespace B3b
 
 void Run::RecordEvent(const G4Event* event)
 {
-  if (fCollID_cryst < 0) {
-    fCollID_cryst = G4SDManager::GetSDMpointer()->GetCollectionID("crystal/edep");
-    // G4cout << " fCollID_cryst: " << fCollID_cryst << G4endl;
+  // Count events also when all sensitive detectors are inactive.
+  G4Run::RecordEvent(event);
+  if (fCrystalHCID < 0)
+  {
+    fCrystalHCID = G4SDManager::GetSDMpointer()->GetCollectionID("crystal/edep");
+    // G4cout << " fCrystalHCID: " << fCrystalHCID << G4endl;
   }
 
-  if (fCollID_patient < 0) {
-    fCollID_patient = G4SDManager::GetSDMpointer()->GetCollectionID("patient/dose");
-    // G4cout << " fCollID_patient: " << fCollID_patient << G4endl;
+  if (fPatientHCID < 0)
+  {
+    fPatientHCID = G4SDManager::GetSDMpointer()->GetCollectionID("patient/dose");
+    // G4cout << " fPatientHCID: " << fPatientHCID << G4endl;
   }
 
   G4int evtNb = event->GetEventID();
 
-  if (evtNb % fPrintModulo == 0) {
+  if (evtNb % fPrintModulo == 0)
+  {
     G4cout << G4endl << "---> end of event: " << evtNb << G4endl;
   }
 
@@ -68,13 +73,17 @@ void Run::RecordEvent(const G4Event* event)
   const G4double eThreshold = 500 * keV;
   G4int nbOfFired = 0;
 
-  auto evtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(fCollID_cryst));
+  auto evtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(fCrystalHCID));
 
-  for (auto& mapElement : (*evtMap->GetMap())) {
-    auto edep = *(mapElement.second);
-    if (edep > eThreshold) nbOfFired++;
-    // auto copyNb  = mapElement.first;
-    // G4cout << "\n  cryst" << copyNb << ": " << edep/keV << " keV ";
+  if (evtMap)
+  {
+    for (auto& mapElement : (*evtMap->GetMap()))
+    {
+      auto edep = *(mapElement.second);
+      if (edep > eThreshold) nbOfFired++;
+      // auto copyNb  = mapElement.first;
+      // G4cout << "\n  cryst" << copyNb << ": " << edep/keV << " keV ";
+    }
   }
   if (nbOfFired == 2) fGoodEvents++;
 
@@ -82,17 +91,19 @@ void Run::RecordEvent(const G4Event* event)
   //
   G4double dose = 0.;
 
-  evtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(fCollID_patient));
+  evtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(fPatientHCID));
 
-  for (auto& mapElement : (*evtMap->GetMap())) {
-    dose += *(mapElement.second);
-    // auto copyNb  = mapElement.first;
-    // G4cout << "\n  patient" << copyNb << ": " << G4BestUnit(dose,"Dose");
+  if (evtMap)
+  {
+    for (auto& mapElement : (*evtMap->GetMap()))
+    {
+      dose += *(mapElement.second);
+      // auto copyNb  = mapElement.first;
+      // G4cout << "\n  patient" << copyNb << ": " << G4BestUnit(dose,"Dose");
+    }
   }
   fSumDose += dose;
   fStatDose += dose;
-
-  G4Run::RecordEvent(event);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

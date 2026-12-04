@@ -6,8 +6,8 @@
   <position name="v2" unit="mm" x="-12" y="-10" z="20" />
   <position name="v3" unit="mm" x="22" y="14" z="25" />
   <position name="P" unit="mm" x="10" y="20" z="30" />
-  <matrix name="m" coldim="3" values="100000 200000 30000 
-                                      100000 500000 6000 
+  <matrix name="m" coldim="3" values="100000 200000 30000
+                                      100000 500000 6000
                                       70000 8000 90000"/>
 
   <matrix name="la" coldim="1" values="100000 200000 30000 100000 500000 6000 70000 8000 90000"/>

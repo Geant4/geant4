@@ -31,12 +31,13 @@
 #include "DetectorConstruction.hh"
 #include "HistoManager.hh"
 
-#include "G4RunManager.hh"
 #include "G4DNAChemistryManager.hh"
+#include "G4RunManager.hh"
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-SteppingAction::SteppingAction() {
-  fpDetector = dynamic_cast<const DetectorConstruction *>(
+SteppingAction::SteppingAction()
+{
+  fpDetector = dynamic_cast<const DetectorConstruction*>(
     G4RunManager::GetRunManager()->GetUserDetectorConstruction());
   fRNP = fpDetector->GetNPRadius() / CLHEP::nm;
   fRAbs = fpDetector->GetAbsRadius() / CLHEP::nm;
@@ -45,9 +46,10 @@ SteppingAction::SteppingAction() {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void SteppingAction::UserSteppingAction(const G4Step *aStep) {
+void SteppingAction::UserSteppingAction(const G4Step* aStep)
+{
   // Refresh detector parameters (kept to preserve original behavior)
-  fpDetector = dynamic_cast<const DetectorConstruction *>(
+  fpDetector = dynamic_cast<const DetectorConstruction*>(
     G4RunManager::GetRunManager()->GetUserDetectorConstruction());
   fRNP = fpDetector->GetNPRadius() / CLHEP::nm;
   fRAbs = fpDetector->GetAbsRadius() / CLHEP::nm;
@@ -56,66 +58,83 @@ void SteppingAction::UserSteppingAction(const G4Step *aStep) {
   const auto pre = aStep->GetPreStepPoint();
   const auto post = aStep->GetPostStepPoint();
 
-  const G4ThreeVector &pos = pre->GetPosition();
-  const G4ThreeVector &postpos = post->GetPosition();
+  const G4ThreeVector& pos = pre->GetPosition();
+  const G4ThreeVector& postpos = post->GetPosition();
 
   const G4double R = pos.mag() / CLHEP::nm;
 
-  G4AnalysisManager *analysisManager = G4AnalysisManager::Instance();
+  G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
   // Radial energy deposition
-  if (fRNP < R) {
+  if (fRNP < R)
+  {
     const G4double energy = aStep->GetTotalEnergyDeposit() / CLHEP::joule;
     analysisManager->FillH1(1, R, energy);
 
     // Angular distribution in the near-equatorial plane
-    if (std::abs(pos.z()) < 10 * CLHEP::nm) {
+    if (std::abs(pos.z()) < 10 * CLHEP::nm)
+    {
       const G4double theta = std::atan2(pos.y(), pos.x()) / CLHEP::deg;
-      if (0 <= theta) {
+      if (0 <= theta)
+      {
         analysisManager->FillH2(0, theta, R, energy);
-      } else {
+      }
+      else
+      {
         analysisManager->FillH2(0, theta + 360, R, energy);
       }
     }
   }
 
   // Process tracks crossing NanoParticle boundary
-  if (pre->GetPhysicalVolume()->GetName() != "NanoParticle") {
+  if (pre->GetPhysicalVolume()->GetName() != "NanoParticle")
+  {
     return;
   }
-  if (post->GetStepStatus() != fGeomBoundary) {
+  if (post->GetStepStatus() != fGeomBoundary)
+  {
     return;
   }
 
   //*** WARNING: this will kill all incident electrons at the NP surface (as in original code) ***
-  G4Track *track = aStep->GetTrack();
+  G4Track* track = aStep->GetTrack();
   const G4double trackE = track->GetKineticEnergy() / CLHEP::eV;
 
-  if (track->GetTrackID() == 1) {
-    if (pos.x() < 0) {
+  if (track->GetTrackID() == 1)
+  {
+    if (pos.x() < 0)
+    {
       analysisManager->FillH1(8, trackE);
-    } else {
+    }
+    else
+    {
       analysisManager->FillH1(9, trackE);
     }
-    if (!G4DNAChemistryManager::IsActivated()) {
+    if (!G4DNAChemistryManager::IsActivated())
+    {
       track->SetTrackStatus(fStopAndKill);
     }
     return;
   }
 
-  const G4ThreeVector &dir = post->GetMomentumDirection();
-  if (dir.dot(postpos) < 0.0) {
+  const G4ThreeVector& dir = post->GetMomentumDirection();
+  if (dir.dot(postpos) < 0.0)
+  {
     return;
   }
 
-  if (trackE < fTrackCut) {
+  if (trackE < fTrackCut)
+  {
     track->SetTrackStatus(fStopAndKill);
     return;
   }
 
-  if (track->GetDefinition()->GetPDGCharge() != 0) {
+  if (track->GetDefinition()->GetPDGCharge() != 0)
+  {
     analysisManager->FillH1(4, trackE);
-  } else {
+  }
+  else
+  {
     analysisManager->FillH1(5, trackE);
   }
 }

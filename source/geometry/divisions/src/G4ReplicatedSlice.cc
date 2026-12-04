@@ -137,13 +137,26 @@ void G4ReplicatedSlice::CheckAndSetParameters(const EAxis pAxis, const G4int nDi
                                               const G4double width, const G4double half_gap,
                                               const G4double offset, DivisionType divType,
                                               G4LogicalVolume* pMotherLogical,
-                                              const G4LogicalVolume* pLogical)
+                                              G4LogicalVolume* pLogical)
 {
   if (pMotherLogical == nullptr)
   {
     std::ostringstream message;
     message << "Invalid setup." << G4endl
             << "NULL pointer specified as mother! Volume: " << GetName();
+    G4Exception("G4ReplicatedSlice::CheckAndSetParameters()", "GeomDiv0002", FatalException,
+                message);
+  }
+  if (pLogical == nullptr || GetLogicalVolume() != pLogical)
+  {
+    std::ostringstream message;
+    message << "Invalid setup." << G4endl << "Problem with logical volume of physical "
+            << GetName();
+    if (pLogical == nullptr)
+      message << "NULL pointer specified as logical Volume: " << pLogical << " ";
+    if (GetLogicalVolume() != pLogical)
+      message << "ERROR in parameters of check method: pLogical= " << pLogical
+              << " != " << GetLogicalVolume() << " do not match ";
     G4Exception("G4ReplicatedSlice::CheckAndSetParameters()", "GeomDiv0002", FatalException,
                 message);
   }
@@ -155,6 +168,10 @@ void G4ReplicatedSlice::CheckAndSetParameters(const EAxis pAxis, const G4int nDi
     G4Exception("G4ReplicatedSlice::CheckAndSetParameters()", "GeomDiv0002", FatalException,
                 message);
   }
+
+  // Ensure the replicated-slice's daughter logical volume has a per-thread copy of
+  // its solid / material / mass / cuts-couple
+  pLogical->MarkMaterialMutable();
 
   //----- Check that mother solid is of the same type as
   //      daughter solid (otherwise, the corresponding

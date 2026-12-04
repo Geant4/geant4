@@ -87,7 +87,7 @@ G4Step* G4ParticleChangeForTransport::UpdateStepForAlongStep(G4Step* pStep)
 #endif
 
   // Update the G4Step specific attributes
-  pStep->SetStepLength(theTrueStepLength);
+  UpdateStepLengthAndTime(pStep);
   pStep->SetControlFlag(theSteppingControlFlag);
 
   return pStep;

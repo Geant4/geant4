@@ -26,12 +26,13 @@
 // (adapted from B2bChamberParameterisation)
 // Author: A.Knaian (ara@nklabs.com), N.MacFadden (natemacfadden@gmail.com)
 
-#ifndef CloudParameterisation_h
-#define CloudParameterisation_h 1
+#ifndef CLOUDPARAMETERISATION_H
+#define CLOUDPARAMETERISATION_H
 
-#include "globals.hh"
-#include "G4VPVParameterisation.hh"
 #include "G4ThreeVector.hh"
+#include "G4VPVParameterisation.hh"
+#include "globals.hh"
+
 #include <vector>
 
 class G4VPhysicalVolume;
@@ -52,42 +53,28 @@ class G4Polycone;
 class G4Polyhedra;
 
 class CloudParameterisation : public G4VPVParameterisation
-{ 
+{
   public:
-  
     explicit CloudParameterisation(const std::vector<G4ThreeVector>& positions);
 
-    virtual ~CloudParameterisation()=default;
-   
-    void ComputeTransformation (const G4int copyNo,
-                                G4VPhysicalVolume* physVol) const;
+    virtual ~CloudParameterisation() = default;
 
-    void ComputeDimensions (G4Box&,const G4int,
-                            const G4VPhysicalVolume*) const {}
-    void ComputeDimensions (G4Trd&,const G4int,
-                            const G4VPhysicalVolume*) const {}
-    void ComputeDimensions (G4Trap&,const G4int,
-                            const G4VPhysicalVolume*) const {}
-    void ComputeDimensions (G4Cons&,const G4int,
-                            const G4VPhysicalVolume*) const {}
-    void ComputeDimensions (G4Tubs&,const G4int,
-                            const G4VPhysicalVolume*) const {}
-    void ComputeDimensions (G4Orb&,const G4int,
-                            const G4VPhysicalVolume*) const {}
-    void ComputeDimensions (G4Ellipsoid&,const G4int,
-                            const G4VPhysicalVolume*) const {}
-    void ComputeDimensions (G4Torus&,const G4int,
-                            const G4VPhysicalVolume*) const {}
-    void ComputeDimensions (G4Para&,const G4int,
-                            const G4VPhysicalVolume*) const {}
-    void ComputeDimensions (G4Hype&,const G4int,
-                            const G4VPhysicalVolume*) const {}
-    void ComputeDimensions (G4Polycone&,const G4int,
-                            const G4VPhysicalVolume*) const {}
-    void ComputeDimensions (G4Polyhedra&,const G4int,
-                            const G4VPhysicalVolume*) const {}
-    void ComputeDimensions (G4Sphere&,const G4int,
-                            const G4VPhysicalVolume*) const {}
+    void ComputeTransformation(const G4int copyNo, G4VPhysicalVolume* physVol) const;
+
+    void ComputeDimensions(G4Box&, const G4int, const G4VPhysicalVolume*) const {}
+    void ComputeDimensions(G4Trd&, const G4int, const G4VPhysicalVolume*) const {}
+    void ComputeDimensions(G4Trap&, const G4int, const G4VPhysicalVolume*) const {}
+    void ComputeDimensions(G4Cons&, const G4int, const G4VPhysicalVolume*) const {}
+    void ComputeDimensions(G4Tubs&, const G4int, const G4VPhysicalVolume*) const {}
+    void ComputeDimensions(G4Orb&, const G4int, const G4VPhysicalVolume*) const {}
+    void ComputeDimensions(G4Ellipsoid&, const G4int, const G4VPhysicalVolume*) const {}
+    void ComputeDimensions(G4Torus&, const G4int, const G4VPhysicalVolume*) const {}
+    void ComputeDimensions(G4Para&, const G4int, const G4VPhysicalVolume*) const {}
+    void ComputeDimensions(G4Hype&, const G4int, const G4VPhysicalVolume*) const {}
+    void ComputeDimensions(G4Polycone&, const G4int, const G4VPhysicalVolume*) const {}
+    void ComputeDimensions(G4Polyhedra&, const G4int, const G4VPhysicalVolume*) const {}
+    void ComputeDimensions(G4Sphere&, const G4int, const G4VPhysicalVolume*) const {}
+
   private:
     std::vector<G4ThreeVector> fPositions;
 };

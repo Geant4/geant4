@@ -28,8 +28,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef PhysicsList_h
-#define PhysicsList_h 1
+#ifndef PHYSICSLIST_H
+#define PHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"
@@ -41,30 +41,28 @@ class PhysicsListMessenger;
 
 class PhysicsList : public G4VModularPhysicsList
 {
- public:
-  PhysicsList();
-  ~PhysicsList() override;
+  public:
+    PhysicsList();
+    ~PhysicsList() override;
 
-  void ConstructParticle() override;
+    void ConstructParticle() override;
 
-  void AddPhysicsList(const G4String& name);
+    void AddPhysicsList(const G4String& name);
 
-  void ConstructProcess() override;
-  void AddStepMax();
+    void ConstructProcess() override;
+    void AddStepMax();
 
- private:
+  private:
+    G4bool fHelIsRegisted;
+    G4bool fBicIsRegisted;
+    G4bool fBiciIsRegisted;
 
-  G4bool   fHelIsRegisted;
-  G4bool   fBicIsRegisted;
-  G4bool   fBiciIsRegisted;
+    PhysicsListMessenger* fMessenger;
 
-  PhysicsListMessenger* fMessenger;
-
-
-  G4String fEmName;
-  G4VPhysicsConstructor* fEmPhysics;
-  G4VPhysicsConstructor* fDecayPhysics;
-  std::vector<G4VPhysicsConstructor*>  fHadronPhysics;
+    G4String fEmName;
+    G4VPhysicsConstructor* fEmPhysics;
+    G4VPhysicsConstructor* fDecayPhysics;
+    std::vector<G4VPhysicsConstructor*> fHadronPhysics;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

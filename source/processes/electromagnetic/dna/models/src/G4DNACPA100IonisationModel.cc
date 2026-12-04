@@ -642,13 +642,27 @@ G4DNACPA100IonisationModel::RandomizeEjectedElectronEnergyFromCumulatedDcs(PartK
 {
   auto MatID = std::get<0>(info);
   auto shell = std::get<2>(info);
-  G4double secondaryElectronKineticEnergy =
-    RandomTransferedEnergy(info) * eV - iStructure.IonisationEnergy(shell, MatID);
-  if (secondaryElectronKineticEnergy < 0.)
+  G4double bindingEnergy = iStructure.IonisationEnergy(shell, MatID);
+  // The cumulated tables are trapezoid integrals that start one grid point
+  // below the binding energy B, so a small part of each row (about 1 %, more
+  // at low energy) maps to transfers W <= B. Such a transfer ejects no
+  // electron, but the ionised molecule is still created: sample W again.
+  for (G4int i = 0; i < 100; ++i)
   {
-    return 0.;
+    G4double transfer = RandomTransferedEnergy(info) * eV;
+    if (transfer > bindingEnergy)
+    {
+      return transfer - bindingEnergy;
+    }
+    if (transfer <= 0.)
+    {
+      break;  // no table data for this energy and shell
+    }
   }
-  return secondaryElectronKineticEnergy;
+  // Not reached with the G4EMLOW tables except within 1 eV of the K-shell
+  // threshold. An ionisation must still eject an electron: a thermal one
+  // (not 0 eV, since a track without energy is killed before solvation).
+  return std::min(0.025 * eV, 0.5 * (std::get<1>(info) - bindingEnergy));
 }
 
 G4double G4DNACPA100IonisationModel::RandomTransferedEnergy(PartKineticInMat info)
@@ -705,10 +719,20 @@ G4double G4DNACPA100IonisationModel::RandomTransferedEnergy(PartKineticInMat inf
 
     if (valueCumulCS11 == 0. && valueCumulCS12 == 1.)
     {
+      // The row below k has no data for this shell (k is just above the shell
+      // threshold). Interpolating from W = 0 at that row gives W far below the
+      // binding energy B. Scale the ejected-electron energy of the row above
+      // instead: W goes from B at the threshold to the row value at valueK2.
+      if (valueCumulCS21 == 0. && valueCumulCS22 == 1.)
+      {
+        return 0.;  // no data in the row above either: the caller decides
+      }
       auto interpolatedvalue2 =
         Interpolate(valueCumulCS21, valueCumulCS22, random, secElecE21, secElecE22);
-      G4double valueNrjTransf = Interpolate(valueK1, valueK2, k, 0., interpolatedvalue2);
-      return valueNrjTransf;
+      G4double bindingEnergy = iStructure.IonisationEnergy(shell, materialID) / eV;
+      return bindingEnergy
+             + (interpolatedvalue2 - bindingEnergy) * (k - bindingEnergy)
+                 / (valueK2 - bindingEnergy);
     }
   }
 
@@ -756,12 +780,15 @@ G4DNACPA100IonisationModel::RandomizeEjectedElectronEnergyFromanalytical(PartKin
 
   //// Defining constants
   G4double alfa = 1. / 137;  // fine structure constant
-  G4double e_charge = 1.6e-19;  // electron charge
-  G4double e_mass = 9.1e-31;  // electron mass in kg
-  G4double c = 3e8;  // speed of light in vacuum constant c (m/s)
-  G4double mc2 = e_mass * c * c / e_charge;  //
 
-  G4double BB = iStructure.IonisationEnergy(shell, MatID);  // binding energy of the shell (eV)
+  // Claude fix
+  // G4double e_charge = 1.6e-19;  // electron charge
+  // G4double e_mass = 9.1e-31;  // electron mass in kg
+  // G4double c = 3e8;  // speed of light in vacuum constant c (m/s)
+  // G4double mc2 = e_mass * c * c / e_charge;
+  G4double mc2 = CLHEP::electron_mass_c2;  // in the same units as tt and BB
+
+  G4double BB = iStructure.IonisationEnergy(shell, MatID);  // binding energy of the shell
 
   if (tt <= BB) return 0.;
 

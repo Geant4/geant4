@@ -27,33 +27,30 @@
 /// \file UserChoosingDNASolvationModel.hh
 /// \brief Definition of the UserChoosingDNASolvationModel class
 
-#ifndef UserChoosingDNASolvationModel_h
-#define UserChoosingDNASolvationModel_h 1
+#ifndef USERCHOOSINGDNASOLVATIONMODEL_H
+#define USERCHOOSINGDNASOLVATIONMODEL_H
 #include "G4DNAOneStepThermalizationModel.hh"
 
-template<typename MODEL=DNA::Penetration::Meesungnoen2002>
-class UserTDNAOneStepThermalizationModel: public G4TDNAOneStepThermalizationModel<MODEL>
+template<typename MODEL = DNA::Penetration::Meesungnoen2002>
+class UserTDNAOneStepThermalizationModel : public G4TDNAOneStepThermalizationModel<MODEL>
 {
-public:
+  public:
     typedef MODEL Model;
     UserTDNAOneStepThermalizationModel(const G4ParticleDefinition* p = 0,
-                                        const G4String& nam ="DNAOneStepThermalizationModel");
+                                       const G4String& nam = "DNAOneStepThermalizationModel");
     ~UserTDNAOneStepThermalizationModel() override = default;
 
-    void SampleSecondaries(std::vector<G4DynamicParticle*>*,
-                                 const G4MaterialCutsCouple*,
-                                 const G4DynamicParticle*,
-                                 G4double tmin,
-                                 G4double maxEnergy) override;
+    void SampleSecondaries(std::vector<G4DynamicParticle*>*, const G4MaterialCutsCouple*,
+                           const G4DynamicParticle*, G4double tmin, G4double maxEnergy) override;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class UserChoosingDNASolvationModel
 {
-public:
+  public:
     static G4VEmModel* UserCreate(const G4String& penetrationModel);
-  
+
     static G4VEmModel* UserGetMacroDefinedModel();
 };
 

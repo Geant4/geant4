@@ -124,6 +124,24 @@ class G4FSALIntegrationDriver : public G4RKIntegrationDriver<T>,
                                G4double& dchord_step, G4double& dyerr) override;
 
     /**
+     * Accessor for derivatives. Reuses an FSAL endpoint derivative when the
+     * complete field-track state is unchanged.
+     */
+    inline void GetDerivatives(const G4FieldTrack& track, G4double dydx[]) const override;
+    inline void GetDerivatives(const G4FieldTrack& track, G4double dydx[],
+                               G4double field[]) const override;
+
+    /**
+     * Sets the equation of motion and invalidates cached derivatives.
+     */
+    inline void SetEquationOfMotion(G4EquationOfMotion* equation) override;
+
+    /**
+     * Replaces the stepper and invalidates cached derivatives.
+     */
+    inline void RenewStepperAndAdjust(G4MagIntegratorStepper* stepper) override;
+
+    /**
      * Takes one Step that is as large as possible while satisfying the
      * accuracy criterion.
      *  @param[in,out] y The current track state, y.
@@ -170,10 +188,15 @@ class G4FSALIntegrationDriver : public G4RKIntegrationDriver<T>,
 
   private:
 
-    /**
-     * Checks accuracy of step distance on the end point.
-     */
+    /** Checks accuracy of step distance on the end point. */
     inline void CheckStep(const G4ThreeVector& posIn, const G4ThreeVector& posOut, G4double hdid);
+
+    /** Derivative-cache helpers. */
+    inline G4bool CopyCachedDerivative(const G4double state[], G4double dydx[]) const;
+    inline void CacheStartDerivative(const G4double state[], const G4double dydx[]) const;
+    inline void CacheEndpointDerivative(const G4FieldTrack& track, const G4double state[],
+                                        const G4double dydx[]);
+    inline void InvalidateDerivativeCache();
 
   private:
 
@@ -190,10 +213,15 @@ class G4FSALIntegrationDriver : public G4RKIntegrationDriver<T>,
      *  Could be varied during tracking to help identifying issues. */
     G4int fVerboseLevel;
 
-    G4int fNoQuickAvanceCalls{0};
-    G4int fNoAccurateAdvanceCalls{0};
-    G4int fNoAccurateAdvanceBadSteps{0};
-    G4int fNoAccurateAdvanceGoodSteps{0};
+    /** State and derivative at the current chord start. */
+    mutable G4double fStartState[G4FieldTrack::ncompSVEC]{};
+    mutable G4double fStartDerivative[G4FieldTrack::ncompSVEC]{};
+    mutable G4bool fStartDerivativeIsValid{false};
+
+    /** State and derivative produced at the last trial endpoint. */
+    mutable G4double fEndpointState[G4FieldTrack::ncompSVEC]{};
+    mutable G4double fEndpointDerivative[G4FieldTrack::ncompSVEC]{};
+    mutable G4bool fEndpointDerivativeIsValid{false};
 
     using Base = G4RKIntegrationDriver<T>;
     using ChordFinderDelegate = G4ChordFinderDelegate<G4FSALIntegrationDriver<T>>;

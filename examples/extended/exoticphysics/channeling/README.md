@@ -8,26 +8,26 @@
 \ref Examplech0
 
  This example shows how channeling in bent crystal can be simulated
- in Geant4 using G4Channeling process. The example simulates the channeling 
- of 400 GeV/c protons in bent Si crystal. It has been moved into channeling/ch0 
+ in Geant4 using G4Channeling process. The example simulates the channeling
+ of 400 GeV/c protons in bent Si crystal. It has been moved into channeling/ch0
  from the channeling folder.
 
 \ref Examplech1
 
  This example is an easy demonstration of the minimum requirements necessary
- to integrate the G4ChannelingFastSimModel and the G4BaierKatkov model 
- into a project in order to simulate the physics of channeling and 
+ to integrate the G4ChannelingFastSimModel and the G4BaierKatkov model
+ into a project in order to simulate the physics of channeling and
  channeling radiation/coherent bremsstrahlung.
 
 \ref Examplech2
 
- This example is an enhanced version of ch1, providing the user with 
- the full functionality of both the G4ChannelingFastSimModel and G4BaierKatkov, 
- with parameters set up via a macro, in order to simulate the physics of 
+ This example is an enhanced version of ch1, providing the user with
+ the full functionality of both the G4ChannelingFastSimModel and G4BaierKatkov,
+ with parameters set up via a macro, in order to simulate the physics of
  channeling and channeling radiation/coherent bremsstrahlung, and enhanced output.
  The example can be exploited for a wide range of cases to study coherent effects in
  a straight, bent or periodically bent crystal (crystalline undulator).
- 
+
 \ref Examplech3
 
  This example is an easy demonstration of the minimum requirements necessary

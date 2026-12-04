@@ -29,6 +29,7 @@
 // Supervision: John Apostolakis (CERN)
 // --------------------------------------------------------------------
 
+#include "G4FieldPropagationStats.hh"
 #include "G4FieldUtils.hh"
 
 #include <CLHEP/Units/SystemOfUnits.h>
@@ -49,18 +50,7 @@ G4IntegrationDriver<T>::G4IntegrationDriver(G4double hminimum, T* pStepper, G4in
 
 template<class T>
 G4IntegrationDriver<T>::~G4IntegrationDriver()
-{
-#ifdef G4VERBOSE
-  if (fVerboseLevel > 0)
-  {
-    G4cout << "G4Integration Driver Stats: "
-           << "#QuickAdvance " << fNoQuickAvanceCalls << " - #AccurateAdvance "
-           << fNoAccurateAdvanceCalls << " "
-           << "#good steps " << fNoAccurateAdvanceGoodSteps << " "
-           << "#bad steps " << fNoAccurateAdvanceBadSteps << G4endl;
-  }
-#endif
-}
+{}
 
 template<class T>
 G4double G4IntegrationDriver<T>::AdvanceChordLimited(G4FieldTrack& track, G4double stepMax,
@@ -95,7 +85,7 @@ template<class T>
 G4bool G4IntegrationDriver<T>::AccurateAdvance(G4FieldTrack& track, G4double hstep, G4double eps,
                                                G4double hinitial)
 {
-  ++fNoAccurateAdvanceCalls;
+  G4FieldPropagationStats::CountAccurateAdvance();
 
   if (hstep == 0.0)
   {
@@ -137,7 +127,9 @@ G4bool G4IntegrationDriver<T>::AccurateAdvance(G4FieldTrack& track, G4double hst
 
   for (G4int nstp = 0; nstp < Base::GetMaxNoSteps(); ++nstp)
   {
+#ifdef G4DEBUG_FIELD
     const G4ThreeVector StartPos = field_utils::makeVector(y, field_utils::Value3D::Position);
+#endif
 
     Base::GetStepper()->RightHandSide(y, dydx);
 
@@ -167,9 +159,10 @@ G4bool G4IntegrationDriver<T>::AccurateAdvance(G4FieldTrack& track, G4double hst
       hnext = Base::ComputeNewStepSize(dyerr / eps, h);
     }
 
+#ifdef G4DEBUG_FIELD
     const G4ThreeVector EndPos = field_utils::makeVector(y, field_utils::Value3D::Position);
-
     CheckStep(EndPos, StartPos, hdid);
+#endif
 
     //  Avoid numerous small last steps
     if (h < hThreshold || curveLength >= endCurveLength)
@@ -228,6 +221,7 @@ void G4IntegrationDriver<T>::OneGoodStep(G4double y[],  // InOut
   {
     Base::GetStepper()->Stepper(y, dydx, h, ytemp, yerr);
     error2 = field_utils::relativeError2(y, yerr, std::max(h, fMinimumStep), eps_rel_max);
+    G4FieldPropagationStats::CountIntegrationTrial(error2 <= 1.0);
     if (error2 <= 1.0)
     {
       break;
@@ -258,7 +252,7 @@ G4bool G4IntegrationDriver<T>::QuickAdvance(G4FieldTrack& track,  // INOUT
                                             const G4double dydx[], G4double hstep,
                                             G4double& dchord_step, G4double& dyerr)
 {
-  ++fNoQuickAvanceCalls;
+  IncrementQuickAdvanceCalls();
 
   G4double yIn[G4FieldTrack::ncompSVEC], yOut[G4FieldTrack::ncompSVEC],
     yError[G4FieldTrack::ncompSVEC];
@@ -279,23 +273,18 @@ template<class T>
 void G4IntegrationDriver<T>::CheckStep(const G4ThreeVector& posIn, const G4ThreeVector& posOut,
                                        G4double hdid)
 {
-  const G4double endPointDist = (posOut - posIn).mag();
-  if (endPointDist >= hdid * (1. + CLHEP::perMillion))
+  const G4double endPointDist2 = (posOut - posIn).mag2();
+  const G4double maxEndPointDist = hdid * (1. + CLHEP::perMillion);
+  if (endPointDist2 >= maxEndPointDist * maxEndPointDist)
   {
-    ++fNoAccurateAdvanceBadSteps;
-#ifdef G4DEBUG_FIELD
     // Issue a warning only for gross differences -
     // we understand how small difference occur.
-    if (endPointDist >= hdid * (1. + perThousand))
+    const G4double grossEndPointDist = hdid * (1. + CLHEP::perThousand);
+    if (endPointDist2 >= grossEndPointDist * grossEndPointDist)
     {
       G4Exception("G4IntegrationDriver::CheckStep()", "GeomField1002", JustWarning,
                   "endPointDist >= hdid!");
     }
-#endif
-  }
-  else
-  {
-    ++fNoAccurateAdvanceGoodSteps;
   }
 }
 
@@ -349,7 +338,7 @@ void G4IntegrationDriver<T>::SetSmallestFraction(G4double newFraction)
 template<class T>
 void G4IntegrationDriver<T>::IncrementQuickAdvanceCalls()
 {
-  ++fNoQuickAvanceCalls;
+  G4FieldPropagationStats::CountQuickAdvance();
 }
 
 template<class T>

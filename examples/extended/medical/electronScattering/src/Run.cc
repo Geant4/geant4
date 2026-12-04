@@ -77,38 +77,50 @@ void Run::Merge(const G4Run* run)
 
   // Some value by value
 
-  for (unsigned int i = 0; i < localRun->fluence.size(); ++i) {
-    try {
+  for (unsigned int i = 0; i < localRun->fluence.size(); ++i)
+  {
+    try
+    {
       fluence[i] += localRun->fluence[i];
     }
-    catch (const std::out_of_range&) {
+    catch (const std::out_of_range&)
+    {
       fluence.push_back(localRun->fluence[i]);
     }
   }
 
-  for (unsigned int i = 0; i < localRun->fluence1.size(); ++i) {
-    try {
+  for (unsigned int i = 0; i < localRun->fluence1.size(); ++i)
+  {
+    try
+    {
       fluence1[i] += localRun->fluence1[i];
     }
-    catch (const std::out_of_range&) {
+    catch (const std::out_of_range&)
+    {
       fluence1.push_back(localRun->fluence1[i]);
     }
   }
 
-  for (unsigned int i = 0; i < localRun->fluence2.size(); ++i) {
-    try {
+  for (unsigned int i = 0; i < localRun->fluence2.size(); ++i)
+  {
+    try
+    {
       fluence2[i] += localRun->fluence2[i];
     }
-    catch (const std::out_of_range&) {
+    catch (const std::out_of_range&)
+    {
       fluence2.push_back(localRun->fluence2[i]);
     }
   }
 
-  for (unsigned int i = 0; i < localRun->fNbEntries.size(); ++i) {
-    try {
+  for (unsigned int i = 0; i < localRun->fNbEntries.size(); ++i)
+  {
+    try
+    {
       fNbEntries[i] += localRun->fNbEntries[i];
     }
-    catch (const std::out_of_range&) {
+    catch (const std::out_of_range&)
+    {
       fNbEntries.push_back(localRun->fNbEntries[i]);
     }
   }
@@ -194,7 +206,8 @@ void Run::ComputeFluenceError()
   G4double ds, variance, rms;
   G4double rmean = -0.5 * fDr;
 
-  for (G4int bin = 0; bin < fNbBins; bin++) {
+  for (G4int bin = 0; bin < fNbBins; bin++)
+  {
     rmean += fDr;
     ds = twopi * rmean * fDr;
     fluence[bin] /= ds;
@@ -211,7 +224,8 @@ void Run::ComputeFluenceError()
 
   G4double rnorm(4 * mm), radius(0.), fnorm(0.), fnorm2(0.);
   G4int inorm = -1;
-  do {
+  do
+  {
     inorm++;
     radius += fDr;
     fnorm += fluence[inorm];
@@ -226,10 +240,12 @@ void Run::ComputeFluenceError()
 
   rmean = -0.5 * fDr;
 
-  for (G4int bin = 0; bin < fNbBins; bin++) {
+  for (G4int bin = 0; bin < fNbBins; bin++)
+  {
     ratio = fluence[bin] * scale;
     error = 0.;
-    if (ratio > 0.) {
+    if (ratio > 0.)
+    {
       err1 = fluence2[bin] / fluence[bin];
       error = ratio * std::sqrt(err1 * err1 + err0 * err0);
     }
@@ -261,7 +277,8 @@ void Run::PrintFluence(G4int TotEvents)
        << G4endl;
 
   G4double rmean = -0.5 * fDr;
-  for (G4int bin = 0; bin < fNbBins; bin++) {
+  for (G4int bin = 0; bin < fNbBins; bin++)
+  {
     rmean += fDr;
     G4double error = 0.;
     if (fluence1[bin] > 0.) error = 100 * fluence2[bin] / fluence1[bin];

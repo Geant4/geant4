@@ -37,7 +37,7 @@
 
 #include "G4Torus.hh"
 
-#if !(defined(G4GEOM_USE_UTORUS) && defined(G4GEOM_USE_SYS_USOLIDS))
+#if !defined(G4GEOM_USE_UTORUS)
 
 #  include "G4AffineTransform.hh"
 #  include "G4AutoLock.hh"
@@ -79,6 +79,126 @@ enum ENorm
   kNSPhi,
   kNEPhi
 };
+
+G4int SolveCubic(G4double a, G4double b, G4double c, G4double* roots)
+{
+  constexpr G4double oneThird = 1. / 3.;
+  const G4double sqrtThree = std::sqrt(3.);
+  const G4double invSixSqrtThree = 1. / (6. * sqrtThree);
+  const G4double p = b - a * a * oneThird;
+  const G4double q = c - a * b * oneThird + 2. * a * a * a / 27.;
+  G4double discriminant = 4. * p * p * p + 27. * q * q;
+
+  if (discriminant >= 0.)
+  {
+    discriminant = std::sqrt(discriminant) * invSixSqrtThree;
+    const G4double t = -0.5 * q + discriminant;
+    const G4double u = 0.5 * q + discriminant;
+    roots[0] = std::cbrt(t) - std::cbrt(u) - a * oneThird;
+  }
+  else
+  {
+    discriminant = std::sqrt(-discriminant);
+    const G4double t = -0.5 * q;
+    const G4double u = discriminant * invSixSqrtThree;
+    const G4double magnitude = std::hypot(t, u);
+    const G4double angle = std::acos(std::clamp(t / magnitude, -1., 1.));
+    roots[0] = 2. * std::cbrt(magnitude) * std::cos(oneThird * angle) - a * oneThird;
+  }
+
+  const G4double t = roots[0] * roots[0] + a * roots[0] + b;
+  const G4double u = a + roots[0];
+  discriminant = u * u - 4. * t;
+  if (discriminant < 0.) return 1;
+  discriminant = std::sqrt(discriminant);
+  roots[1] = 0.5 * (-u - discriminant);
+  roots[2] = 0.5 * (-u + discriminant);
+  return 3;
+}
+
+G4int SolveBiquadratic(G4double a, G4double e, G4double g, G4double* roots)
+{
+  G4double discriminant = e * e - 4. * g;
+  if (discriminant < 0.) return 0;
+  discriminant = std::sqrt(discriminant);
+  G4int nRoots = 0;
+  G4double h = 0.5 * (-e - discriminant);
+  if (h >= 0.)
+  {
+    h = std::sqrt(h);
+    roots[nRoots++] = -h - 0.25 * a;
+    roots[nRoots++] = h - 0.25 * a;
+  }
+  h = 0.5 * (-e + discriminant);
+  if (h >= 0.)
+  {
+    h = std::sqrt(h);
+    roots[nRoots++] = -h - 0.25 * a;
+    roots[nRoots++] = h - 0.25 * a;
+  }
+  std::sort(roots, roots + nRoots);
+  return nRoots;
+}
+
+G4int SolveQuartic(G4double a, G4double b, G4double c, G4double d, G4double* roots)
+{
+  const G4double a2 = a * a;
+  const G4double e = b - 3. * a2 / 8.;
+  const G4double f = c + a * a2 / 8. - 0.5 * a * b;
+  const G4double g = d - 3. * a2 * a2 / 256. + a2 * b / 16. - a * c / 4.;
+
+  if (std::fabs(f) < 1.e-12)
+  {
+    const G4int nRoots = SolveBiquadratic(a, e, g, roots);
+    if (nRoots > 0) return nRoots;
+  }
+
+  G4double cubicRoots[3];
+  const G4int nCubic = SolveCubic(2. * e, e * e - 4. * g, -f * f, cubicRoots);
+  G4double h = cubicRoots[0];
+  if (nCubic == 1)
+  {
+    const G4double coefficientScale = std::max({1., std::fabs(e), std::fabs(g)});
+    if (std::fabs(f) <= 1.e-3 * coefficientScale && h <= 1.e-8 * coefficientScale)
+    {
+      const G4int nRoots = SolveBiquadratic(a, e, g, roots);
+      if (nRoots > 0) return nRoots;
+    }
+    if (h <= 0.) return 0;
+  }
+  else
+  {
+    for (G4int i = 0; i < 3; ++i)
+    {
+      if (cubicRoots[i] >= 0.)
+      {
+        h = cubicRoots[i];
+        break;
+      }
+    }
+    if (h <= 0.) return 0;
+  }
+
+  h = std::sqrt(h);
+  const G4double j = 0.5 * (e + h * h - f / h);
+  G4int nRoots = 0;
+  G4double discriminant = h * h - 4. * j;
+  if (discriminant >= 0.)
+  {
+    discriminant = std::sqrt(discriminant);
+    roots[nRoots++] = 0.5 * (-h - discriminant) - 0.25 * a;
+    roots[nRoots++] = 0.5 * (-h + discriminant) - 0.25 * a;
+  }
+  discriminant = h * h - 4. * g / j;
+  if (discriminant >= 0.)
+  {
+    discriminant = std::sqrt(discriminant);
+    roots[nRoots++] = 0.5 * (h - discriminant) - 0.25 * a;
+    roots[nRoots++] = 0.5 * (h + discriminant) - 0.25 * a;
+  }
+  std::sort(roots, roots + nRoots);
+  return nRoots;
+}
 }  // namespace
 
 ///////////////////////////////////////////////////////////////
@@ -189,6 +309,18 @@ void G4Torus::SetAllParameters(G4double pRmin, G4double pRmax, G4double pRtor, G
   {
     fSPhi -= twopi;
   }
+
+  const G4double ePhi = fSPhi + fDPhi;
+  const G4double cPhi = fSPhi + 0.5 * fDPhi;
+  sinSPhi = std::sin(fSPhi);
+  cosSPhi = std::cos(fSPhi);
+  sinEPhi = std::sin(ePhi);
+  cosEPhi = std::cos(ePhi);
+  sinCPhi = std::sin(cPhi);
+  cosCPhi = std::cos(cPhi);
+  cosHDPhi = std::cos(0.5 * fDPhi);
+  cosHDPhiIT = std::cos(0.5 * fDPhi - halfAngTolerance);
+  cosHDPhiOT = std::cos(0.5 * fDPhi + halfAngTolerance);
 }
 
 ///////////////////////////////////////////////////////////////////////
@@ -228,6 +360,15 @@ G4Torus& G4Torus::operator=(const G4Torus& rhs)
   kAngTolerance = rhs.kAngTolerance;
   halfCarTolerance = rhs.halfCarTolerance;
   halfAngTolerance = rhs.halfAngTolerance;
+  sinSPhi = rhs.sinSPhi;
+  cosSPhi = rhs.cosSPhi;
+  sinEPhi = rhs.sinEPhi;
+  cosEPhi = rhs.cosEPhi;
+  sinCPhi = rhs.sinCPhi;
+  cosCPhi = rhs.cosCPhi;
+  cosHDPhi = rhs.cosHDPhi;
+  cosHDPhiIT = rhs.cosHDPhiIT;
+  cosHDPhiOT = rhs.cosHDPhiOT;
 
   return *this;
 }
@@ -248,10 +389,10 @@ void G4Torus::ComputeDimensions(G4VPVParameterisation* p, const G4int n,
 // Calculate the real roots to torus surface.
 // Returns negative solutions as well.
 
-void G4Torus::TorusRootsJT(const G4ThreeVector& p, const G4ThreeVector& v, G4double r,
-                           std::vector<G4double>& roots) const
+G4int G4Torus::TorusRootsJT(const G4ThreeVector& p, const G4ThreeVector& v, G4double r,
+                            std::array<G4double, 4>& roots) const
 {
-  G4int i, num;
+  G4int nRoots = 0;
   G4double c[5], srd[4], si[4];
 
   G4double Rtor2 = fRtor * fRtor, r2 = r * r;
@@ -267,46 +408,107 @@ void G4Torus::TorusRootsJT(const G4ThreeVector& p, const G4ThreeVector& v, G4dou
   c[4] = (d - r2) * (d - r2) + 4 * Rtor2 * (p.z() * p.z() - r2);
 
   G4JTPolynomialSolver torusEq;
+  const G4int num = torusEq.FindRoots(c, 4, srd, si);
 
-  num = torusEq.FindRoots(c, 4, srd, si);
-
-  for (i = 0; i < num; ++i)
+  for (G4int i = 0; i < num; ++i)
   {
     if (si[i] == 0.)
     {
-      roots.push_back(srd[i]);
+      roots[nRoots++] = srd[i];
     }  // store real roots
   }
 
-  std::sort(roots.begin(), roots.end());  // sorting  with <
+  std::sort(roots.begin(), roots.begin() + nRoots);  // sorting with <
+  return nRoots;
+}
+
+//////////////////////////////////////////////////////////////////////////////
+//
+// Calculate the real roots using a scale-normalised analytical quartic.
+// Newton polishing and a backward-error check protect the fast path; the
+// Jenkins-Traub solver is retained for ill-conditioned cases.
+
+G4int G4Torus::TorusRoots(const G4ThreeVector& p, const G4ThreeVector& v, G4double r,
+                          std::array<G4double, 4>& roots) const
+{
+  const G4double scale =
+    std::max({fRtor + r, std::fabs(p.x()), std::fabs(p.y()), std::fabs(p.z()), 1. * mm});
+  const G4ThreeVector scaledP = p / scale;
+  const G4double Rtor = fRtor / scale;
+  const G4double rs = r / scale;
+  const G4double Rtor2 = Rtor * Rtor;
+  const G4double r2 = rs * rs;
+  const G4double pDotV = scaledP * v;
+  const G4double pRad2 = scaledP.mag2();
+  const G4double d = pRad2 - Rtor2;
+  G4double c[5] = {1., 4. * pDotV, 2. * (d + 2. * pDotV * pDotV - r2 + 2. * Rtor2 * v.z() * v.z()),
+                   4. * (pDotV * (d - r2) + 2. * Rtor2 * scaledP.z() * v.z()),
+                   (d - r2) * (d - r2) + 4. * Rtor2 * (scaledP.z() * scaledP.z() - r2)};
+  std::array<G4double, 4> solution;
+  const G4int nSolutions = SolveQuartic(c[1], c[2], c[3], c[4], solution.data());
+
+  G4int nRoots = 0;
+  G4bool valid = true;
+  for (G4int i = 0; i < nSolutions; ++i)
+  {
+    G4double root = solution[i];
+    if (!std::isfinite(root))
+    {
+      valid = false;
+      break;
+    }
+
+    for (G4int iteration = 0; iteration < 2; ++iteration)
+    {
+      const G4double value = (((root + c[1]) * root + c[2]) * root + c[3]) * root + c[4];
+      const G4double derivative = ((4. * root + 3. * c[1]) * root + 2. * c[2]) * root + c[3];
+      if (derivative == 0.) break;
+      root -= value / derivative;
+    }
+
+    const G4double absRoot = std::fabs(root);
+    const G4double value = (((root + c[1]) * root + c[2]) * root + c[3]) * root + c[4];
+    const G4double magnitude =
+      (((absRoot + std::fabs(c[1])) * absRoot + std::fabs(c[2])) * absRoot + std::fabs(c[3]))
+        * absRoot
+      + std::fabs(c[4]);
+    if (!std::isfinite(root) || std::fabs(value) > 256. * DBL_EPSILON * magnitude)
+    {
+      valid = false;
+      break;
+    }
+    roots[nRoots++] = root * scale;
+  }
+
+  if (!valid || (nRoots & 1) != 0) return TorusRootsJT(p, v, r, roots);
+  std::sort(roots.begin(), roots.begin() + nRoots);
+  return nRoots;
 }
 
 //////////////////////////////////////////////////////////////////////////////
 //
 // Interface for DistanceToIn and DistanceToOut.
-// Calls TorusRootsJT and returns the smalles possible distance to
+// Calls TorusRoots and returns the smallest possible distance to
 // the surface.
 // Attention: Difference in DistanceToIn/Out for points p on the surface.
 
-G4double G4Torus::SolveNumericJT(const G4ThreeVector& p, const G4ThreeVector& v, G4double r,
-                                 G4bool IsDistanceToIn) const
+G4double G4Torus::SolveNumeric(const G4ThreeVector& p, const G4ThreeVector& v, G4double r,
+                               G4bool IsDistanceToIn) const
 {
-  G4double bigdist = 10 * mm;
   G4double tmin = kInfinity;
   G4double t, scal;
 
   // calculate the distances to the intersections with the Torus
   // from a given point p and direction v.
   //
-  std::vector<G4double> roots;
-  std::vector<G4double> rootsrefined;
-  TorusRootsJT(p, v, r, roots);
+  std::array<G4double, 4> roots;
+  const G4int nRoots = TorusRoots(p, v, r, roots);
 
   G4ThreeVector ptmp;
 
   // determine the smallest non-negative solution
   //
-  for (std::size_t k = 0; k < roots.size(); ++k)
+  for (G4int k = 0; k < nRoots; ++k)
   {
     t = roots[k];
 
@@ -315,41 +517,14 @@ G4double G4Torus::SolveNumericJT(const G4ThreeVector& p, const G4ThreeVector& v,
       continue;
     }  // skip negative roots
 
-    if (t > bigdist && t < kInfinity)  // problem with big distances
-    {
-      ptmp = p + t * v;
-      TorusRootsJT(ptmp, v, r, rootsrefined);
-      if (rootsrefined.size() == roots.size())
-      {
-        t = t + rootsrefined[k];
-      }
-    }
-
     ptmp = p + t * v;  // calculate the position of the proposed intersection
-
-    G4double theta = std::atan2(ptmp.y(), ptmp.x());
-
-    if (fSPhi >= 0)
-    {
-      if (theta < -halfAngTolerance)
-      {
-        theta += twopi;
-      }
-      if ((std::fabs(theta) < halfAngTolerance)
-          && (std::fabs(fSPhi + fDPhi - twopi) < halfAngTolerance))
-      {
-        theta += twopi;  // 0 <= theta < 2pi
-      }
-    }
-    if ((fSPhi <= -pi) && (theta > halfAngTolerance))
-    {
-      theta = theta - twopi;
-    }
 
     // We have to verify if this root is inside the region between
     // fSPhi and fSPhi + fDPhi
     //
-    if ((theta - fSPhi >= -halfAngTolerance) && (theta - (fSPhi + fDPhi) <= halfAngTolerance))
+    const G4double rhoi = std::hypot(ptmp.x(), ptmp.y());
+    if ((fDPhi == twopi) || (rhoi == 0.)
+        || ((ptmp.x() * cosCPhi + ptmp.y() * sinCPhi) / rhoi >= cosHDPhiOT))
     {
       // check if P is on the surface, and called from DistanceToIn
       // DistanceToIn has to return 0.0 if particle is going inside the solid
@@ -628,7 +803,7 @@ G4bool G4Torus::CalculateExtent(const EAxis pAxis, const G4VoxelLimits& pVoxelLi
 
 EInside G4Torus::Inside(const G4ThreeVector& p) const
 {
-  G4double r, pt2, pPhi, tolRMin, tolRMax;
+  G4double r, pt2, tolRMin, tolRMax;
 
   EInside in = kOutside;
 
@@ -652,39 +827,14 @@ EInside G4Torus::Inside(const G4ThreeVector& p) const
       // Try inner tolerant phi boundaries (=>inside)
       // if not inside, try outer tolerant phi boundaries
 
-      pPhi = std::atan2(p.y(), p.x());
-
-      if (pPhi < -halfAngTolerance)
+      const G4double cosPsi = (p.x() * cosCPhi + p.y() * sinCPhi) / r;
+      if (cosPsi >= cosHDPhiIT)
       {
-        pPhi += twopi;
-      }  // 0<=pPhi<2pi
-      if (fSPhi >= 0)
-      {
-        if ((std::fabs(pPhi) < halfAngTolerance)
-            && (std::fabs(fSPhi + fDPhi - twopi) < halfAngTolerance))
-        {
-          pPhi += twopi;  // 0 <= pPhi < 2pi
-        }
-        if ((pPhi >= fSPhi + halfAngTolerance) && (pPhi <= fSPhi + fDPhi - halfAngTolerance))
-        {
-          in = kInside;
-        }
-        else if ((pPhi >= fSPhi - halfAngTolerance) && (pPhi <= fSPhi + fDPhi + halfAngTolerance))
-        {
-          in = kSurface;
-        }
+        in = kInside;
       }
-      else  // fSPhi < 0
+      else if (cosPsi >= cosHDPhiOT)
       {
-        if ((pPhi <= fSPhi + twopi - halfAngTolerance)
-            && (pPhi >= fSPhi + fDPhi + halfAngTolerance))
-        {
-          ;
-        }
-        else
-        {
-          in = kSurface;
-        }
+        in = kSurface;
       }
     }
   }
@@ -706,35 +856,10 @@ EInside G4Torus::Inside(const G4ThreeVector& p) const
       }
       else  // Try outer tolerant phi boundaries only
       {
-        pPhi = std::atan2(p.y(), p.x());
-
-        if (pPhi < -halfAngTolerance)
+        const G4double cosPsi = (p.x() * cosCPhi + p.y() * sinCPhi) / r;
+        if (cosPsi >= cosHDPhiOT)
         {
-          pPhi += twopi;
-        }  // 0<=pPhi<2pi
-        if (fSPhi >= 0)
-        {
-          if ((std::fabs(pPhi) < halfAngTolerance)
-              && (std::fabs(fSPhi + fDPhi - twopi) < halfAngTolerance))
-          {
-            pPhi += twopi;  // 0 <= pPhi < 2pi
-          }
-          if ((pPhi >= fSPhi - halfAngTolerance) && (pPhi <= fSPhi + fDPhi + halfAngTolerance))
-          {
-            in = kSurface;
-          }
-        }
-        else  // fSPhi < 0
-        {
-          if ((pPhi <= fSPhi + twopi - halfAngTolerance)
-              && (pPhi >= fSPhi + fDPhi + halfAngTolerance))
-          {
-            ;
-          }
-          else
-          {
-            in = kSurface;
-          }
+          in = kSurface;
         }
       }
     }
@@ -751,7 +876,7 @@ EInside G4Torus::Inside(const G4ThreeVector& p) const
 G4ThreeVector G4Torus::SurfaceNormal(const G4ThreeVector& p) const
 {
   G4int noSurfaces = 0;
-  G4double rho, pt, pPhi;
+  G4double rho, pt;
   G4double distRMin = kInfinity;
   G4double distSPhi = kInfinity, distEPhi = kInfinity;
 
@@ -781,26 +906,21 @@ G4ThreeVector G4Torus::SurfaceNormal(const G4ThreeVector& p) const
     nR *= 1.0 / pt;
   }
 
-  if (fDPhi < twopi)  // && rho ) // old limitation against (0,0,z)
+  if (fDPhi < twopi)
   {
     if (rho != 0.0)
     {
-      pPhi = std::atan2(p.y(), p.x());
-
-      if (pPhi < fSPhi - delta)
+      if (p.x() * cosSPhi + p.y() * sinSPhi >= 0.)
       {
-        pPhi += twopi;
+        distSPhi = std::fabs(p.x() * sinSPhi - p.y() * cosSPhi) / rho;
       }
-      else if (pPhi > fSPhi + fDPhi + delta)
+      if (p.x() * cosEPhi + p.y() * sinEPhi >= 0.)
       {
-        pPhi -= twopi;
+        distEPhi = std::fabs(p.x() * sinEPhi - p.y() * cosEPhi) / rho;
       }
-
-      distSPhi = std::fabs(pPhi - fSPhi);
-      distEPhi = std::fabs(pPhi - fSPhi - fDPhi);
     }
-    nPs = G4ThreeVector(std::sin(fSPhi), -std::cos(fSPhi), 0);
-    nPe = G4ThreeVector(-std::sin(fSPhi + fDPhi), std::cos(fSPhi + fDPhi), 0);
+    nPs = G4ThreeVector(sinSPhi, -cosSPhi, 0);
+    nPe = G4ThreeVector(-sinEPhi, cosEPhi, 0);
   }
   if (distRMax <= delta)
   {
@@ -895,7 +1015,7 @@ G4ThreeVector G4Torus::ApproxSurfaceNormal(const G4ThreeVector& p) const
 {
   ENorm side;
   G4ThreeVector norm;
-  G4double rho, pt, phi;
+  G4double rho, pt;
   G4double distRMin, distRMax, distSPhi, distEPhi, distMin;
 
   rho = std::hypot(p.x(), p.y());
@@ -929,23 +1049,16 @@ G4ThreeVector G4Torus::ApproxSurfaceNormal(const G4ThreeVector& p) const
   }
   if ((fDPhi < twopi) && (rho != 0.0))
   {
-    phi = std::atan2(p.y(), p.x());  // Protected against (0,0,z) (above rho!=0)
-
-    if (phi < 0)
+    distSPhi = kInfinity;
+    distEPhi = kInfinity;
+    if (p.x() * cosSPhi + p.y() * sinSPhi >= 0.)
     {
-      phi += twopi;
+      distSPhi = std::fabs(p.x() * sinSPhi - p.y() * cosSPhi);
     }
-
-    if (fSPhi < 0)
+    if (p.x() * cosEPhi + p.y() * sinEPhi >= 0.)
     {
-      distSPhi = std::fabs(phi - (fSPhi + twopi)) * rho;
+      distEPhi = std::fabs(p.x() * sinEPhi - p.y() * cosEPhi);
     }
-    else
-    {
-      distSPhi = std::fabs(phi - fSPhi) * rho;
-    }
-
-    distEPhi = std::fabs(phi - fSPhi - fDPhi) * rho;
 
     if (distSPhi < distEPhi)  // Find new minimum
     {
@@ -983,10 +1096,10 @@ G4ThreeVector G4Torus::ApproxSurfaceNormal(const G4ThreeVector& p) const
         G4ThreeVector(p.x() * (1 - fRtor / rho) / pt, p.y() * (1 - fRtor / rho) / pt, p.z() / pt);
       break;
     case kNSPhi:
-      norm = G4ThreeVector(std::sin(fSPhi), -std::cos(fSPhi), 0);
+      norm = G4ThreeVector(sinSPhi, -cosSPhi, 0);
       break;
     case kNEPhi:
-      norm = G4ThreeVector(-std::sin(fSPhi + fDPhi), std::cos(fSPhi + fDPhi), 0);
+      norm = G4ThreeVector(-sinEPhi, cosEPhi, 0);
       break;
     default:  // Should never reach this case ...
       DumpInfo();
@@ -1050,12 +1163,33 @@ G4double G4Torus::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) c
   // Calculate safety distance to bounding box
   // If point is too far, move it closer and calculate distance
   //
-  G4double Dmax = 32 * boxMax;
+  G4double Dmax = 2 * boxMax;
   G4double safe = std::max(std::max(distX, distY), distZ);
   if (safe > Dmax)
   {
-    G4double dist = safe - 1.e-8 * safe - boxMin;  // stay outside after the move
-    dist += DistanceToIn(p + dist * v, v);
+    // Advance to just before the bounding box to condition the quartic.
+    //
+    G4double dist = safe;
+    if (distX > 0.)
+    {
+      dist = std::max(dist, distX / std::abs(v.x()));
+    }
+    if (distY > 0.)
+    {
+      dist = std::max(dist, distY / std::abs(v.y()));
+    }
+    if (distZ > 0.)
+    {
+      dist = std::max(dist, distZ / std::abs(v.z()));
+    }
+    if (dist >= kInfinity)
+    {
+      return kInfinity;
+    }
+    dist -= boxMin;
+    const G4ThreeVector q(std::fma(dist, v.x(), p.x()), std::fma(dist, v.y(), p.y()),
+                          std::fma(dist, v.z(), p.z()));
+    dist += DistanceToIn(q, v);
     return (dist >= kInfinity) ? kInfinity : dist;
   }
 
@@ -1063,14 +1197,10 @@ G4double G4Torus::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) c
   //
   G4double snxt = kInfinity, sphi = kInfinity;  // snxt = default return value
 
-  G4double sd[4];
-
   // Precalculated trig for phi intersections - used by r,z intersections to
   //                                            check validity
 
-  G4bool seg;  // true if segmented
-  G4double hDPhi;  // half dphi
-  G4double cPhi, sinCPhi = 0., cosCPhi = 0.;  // central phi
+  const G4bool seg = fDPhi < twopi;
 
   G4double tolORMin2;  // `generous' radii squared
   G4double tolORMax2;
@@ -1078,24 +1208,6 @@ G4double G4Torus::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) c
   G4double Dist, xi, yi, zi, rhoi, it2;  // Intersection point variables
 
   G4double Comp;
-  G4double cosSPhi, sinSPhi;  // Trig for phi start intersect
-  G4double ePhi, cosEPhi, sinEPhi;  // for phi end intersect
-
-  // Set phi divided flag and precalcs
-  //
-  if (fDPhi < twopi)
-  {
-    seg = true;
-    hDPhi = 0.5 * fDPhi;  // half delta phi
-    cPhi = fSPhi + hDPhi;
-    sinCPhi = std::sin(cPhi);
-    cosCPhi = std::cos(cPhi);
-  }
-  else
-  {
-    seg = false;
-  }
-
   if (fRmin > fRminTolerance)  // Calculate tolerant rmin and rmax
   {
     tolORMin2 = (fRmin - fRminTolerance) * (fRmin - fRminTolerance);
@@ -1108,14 +1220,14 @@ G4double G4Torus::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) c
 
   // Intersection with Rmax (possible return) and Rmin (must also check phi)
 
-  snxt = SolveNumericJT(p, v, fRmax, true);
+  snxt = SolveNumeric(p, v, fRmax, true);
 
   if (fRmin != 0.0)  // Possible Rmin intersection
   {
-    sd[0] = SolveNumericJT(p, v, fRmin, true);
-    if (sd[0] < snxt)
+    const G4double distanceToInner = SolveNumeric(p, v, fRmin, true);
+    if (distanceToInner < snxt)
     {
-      snxt = sd[0];
+      snxt = distanceToInner;
     }
   }
 
@@ -1131,8 +1243,6 @@ G4double G4Torus::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) c
 
   if (seg)
   {
-    sinSPhi = std::sin(fSPhi);  // First phi surface ('S'tarting phi)
-    cosSPhi = std::cos(fSPhi);
     Comp = v.x() * sinSPhi - v.y() * cosSPhi;  // Component in outwards
                                                // normal direction
     if (Comp < 0)
@@ -1168,9 +1278,6 @@ G4double G4Torus::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) c
         }
       }
     }
-    ePhi = fSPhi + fDPhi;  // Second phi surface ('E'nding phi)
-    sinEPhi = std::sin(ePhi);
-    cosEPhi = std::cos(ePhi);
     Comp = -(v.x() * sinEPhi - v.y() * cosEPhi);
 
     if (Comp < 0)  // Component in outwards normal dirn
@@ -1225,53 +1332,30 @@ G4double G4Torus::DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) c
 
 G4double G4Torus::DistanceToIn(const G4ThreeVector& p) const
 {
-  G4double safe = 0.0, safe1, safe2;
-  G4double phiC, cosPhiC, sinPhiC, safePhi, ePhi, cosPsi;
-  G4double rho, pt;
+  G4double safePhi;
 
-  rho = std::hypot(p.x(), p.y());
-  pt = std::hypot(p.z(), rho - fRtor);
-  safe1 = fRmin - pt;
-  safe2 = pt - fRmax;
-
-  if (safe1 > safe2)
-  {
-    safe = safe1;
-  }
-  else
-  {
-    safe = safe2;
-  }
+  const G4double rho = std::hypot(p.x(), p.y());
+  const G4double pt = std::hypot(p.z(), rho - fRtor);
+  G4double safe = std::max(fRmin - pt, pt - fRmax);
 
   if (fDPhi < twopi && (rho != 0.0))
   {
-    phiC = fSPhi + fDPhi * 0.5;
-    cosPhiC = std::cos(phiC);
-    sinPhiC = std::sin(phiC);
-    cosPsi = (p.x() * cosPhiC + p.y() * sinPhiC) / rho;
+    const G4double cosPsi = (p.x() * cosCPhi + p.y() * sinCPhi) / rho;
 
-    if (cosPsi < std::cos(fDPhi * 0.5))  // Psi=angle from central phi to point
-    {  // Point lies outside phi range
-      if ((p.y() * cosPhiC - p.x() * sinPhiC) <= 0)
+    if (cosPsi < cosHDPhi)  // Point lies outside phi range
+    {
+      if ((p.y() * cosCPhi - p.x() * sinCPhi) <= 0)
       {
-        safePhi = std::fabs(p.x() * std::sin(fSPhi) - p.y() * std::cos(fSPhi));
+        safePhi = std::fabs(p.x() * sinSPhi - p.y() * cosSPhi);
       }
       else
       {
-        ePhi = fSPhi + fDPhi;
-        safePhi = std::fabs(p.x() * std::sin(ePhi) - p.y() * std::cos(ePhi));
+        safePhi = std::fabs(p.x() * sinEPhi - p.y() * cosEPhi);
       }
-      if (safePhi > safe)
-      {
-        safe = safePhi;
-      }
+      safe = std::max(safe, safePhi);
     }
   }
-  if (safe < 0)
-  {
-    safe = 0;
-  }
-  return safe;
+  return std::max(0., safe);
 }
 
 ///////////////////////////////////////////////////////////////////////////
@@ -1284,23 +1368,13 @@ G4double G4Torus::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
                                 const G4bool calcNorm, G4bool* validNorm, G4ThreeVector* n) const
 {
   ESide side = kNull, sidephi = kNull;
-  G4double snxt = kInfinity, sphi, sd[4];
+  G4double snxt = kInfinity, sphi;
 
   // Vars for phi intersection
   //
-  G4double sinSPhi, cosSPhi, ePhi, sinEPhi, cosEPhi;
-  G4double cPhi, sinCPhi, cosCPhi;
-  G4double pDistS, compS, pDistE, compE, sphi2, xi, yi, zi, vphi;
+  G4double pDistS, compS, pDistE, compE, sphi2, xi, yi, zi;
 
-  // Radial Intersections Defenitions & General Precals
-
-  //////////////////////// new calculation //////////////////////
-
-#  if 1
-
-  // This is the version with the calculation of CalcNorm = true
-  // To be done: Check the precision of this calculation.
-  // If you want return always validNorm = false, then take the version below
+  // Radial intersections and general precalculations
 
   G4double rho = std::hypot(p.x(), p.y());
   G4double pt = hypot(p.z(), rho - fRtor);
@@ -1328,7 +1402,7 @@ G4double G4Torus::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
     return snxt = 0;  // Leaving by Rmax immediately
   }
 
-  snxt = SolveNumericJT(p, v, fRmax, false);
+  snxt = SolveNumeric(p, v, fRmax, false);
   side = kRMax;
 
   // rmin
@@ -1346,64 +1420,19 @@ G4double G4Torus::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
       return snxt = 0;  // Leaving by Rmin immediately
     }
 
-    sd[0] = SolveNumericJT(p, v, fRmin, false);
-    if (sd[0] < snxt)
+    const G4double distanceToInner = SolveNumeric(p, v, fRmin, false);
+    if (distanceToInner < snxt)
     {
-      snxt = sd[0];
+      snxt = distanceToInner;
       side = kRMin;
     }
   }
-
-#  else
-
-  // this is the "conservative" version which return always validnorm = false
-  // NOTE: using this version the unit test testG4Torus will break
-
-  snxt = SolveNumericJT(p, v, fRmax, false);
-  side = kRMax;
-
-  if (fRmin)
-  {
-    sd[0] = SolveNumericJT(p, v, fRmin, false);
-    if (sd[0] < snxt)
-    {
-      snxt = sd[0];
-      side = kRMin;
-    }
-  }
-
-  if (calcNorm && (snxt == 0.0))
-  {
-    *validNorm = false;  // Leaving solid, but possible re-intersection
-    return snxt;
-  }
-
-#  endif
 
   if (fDPhi < twopi)  // Phi Intersections
   {
-    sinSPhi = std::sin(fSPhi);
-    cosSPhi = std::cos(fSPhi);
-    ePhi = fSPhi + fDPhi;
-    sinEPhi = std::sin(ePhi);
-    cosEPhi = std::cos(ePhi);
-    cPhi = fSPhi + fDPhi * 0.5;
-    sinCPhi = std::sin(cPhi);
-    cosCPhi = std::cos(cPhi);
-
-    // angle calculation with correction
-    // of difference in domain of atan2 and Sphi
-    //
-    vphi = std::atan2(v.y(), v.x());
-
-    if (vphi < fSPhi - halfAngTolerance)
-    {
-      vphi += twopi;
-    }
-    else if (vphi > ePhi + halfAngTolerance)
-    {
-      vphi -= twopi;
-    }
+    const G4double vRho = std::hypot(v.x(), v.y());
+    const G4bool directionInPhi =
+      (vRho == 0.) || ((v.x() * cosCPhi + v.y() * sinCPhi) / vRho >= cosHDPhiOT);
 
     if ((p.x() != 0.0) || (p.y() != 0.0))  // Check if on z axis (rho not needed later)
     {
@@ -1436,7 +1465,7 @@ G4double G4Torus::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
             if ((std::fabs(xi) <= kCarTolerance) && (std::fabs(yi) <= kCarTolerance))
             {
               sidephi = kSPhi;
-              if (((fSPhi - halfAngTolerance) <= vphi) && ((ePhi + halfAngTolerance) >= vphi))
+              if (directionInPhi)
               {
                 sphi = kInfinity;
               }
@@ -1475,7 +1504,7 @@ G4double G4Torus::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
             {
               // Leaving via ending phi
               //
-              if ((fSPhi - halfAngTolerance > vphi) || (ePhi + halfAngTolerance < vphi))
+              if (!directionInPhi)
               {
                 sidephi = kEPhi;
                 sphi = sphi2;
@@ -1504,9 +1533,7 @@ G4double G4Torus::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
       // On z axis + travel not || to z axis -> if phi of vector direction
       // within phi of shape, Step limited by rmax, else Step =0
 
-      vphi = std::atan2(v.y(), v.x());
-
-      if ((fSPhi - halfAngTolerance <= vphi) && (vphi <= (ePhi + halfAngTolerance)))
+      if (directionInPhi)
       {
         sphi = kInfinity;
       }
@@ -1560,7 +1587,7 @@ G4double G4Torus::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
       case kSPhi:
         if (fDPhi <= pi)
         {
-          *n = G4ThreeVector(std::sin(fSPhi), -std::cos(fSPhi), 0);
+          *n = G4ThreeVector(sinSPhi, -cosSPhi, 0);
           *validNorm = true;
         }
         else
@@ -1572,7 +1599,7 @@ G4double G4Torus::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
       case kEPhi:
         if (fDPhi <= pi)
         {
-          *n = G4ThreeVector(-std::sin(fSPhi + fDPhi), std::cos(fSPhi + fDPhi), 0);
+          *n = G4ThreeVector(-sinEPhi, cosEPhi, 0);
           *validNorm = true;
         }
         else
@@ -1615,12 +1642,10 @@ G4double G4Torus::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
 
 G4double G4Torus::DistanceToOut(const G4ThreeVector& p) const
 {
-  G4double safe = 0.0, safeR1, safeR2;
-  G4double rho, pt;
-  G4double safePhi, phiC, cosPhiC, sinPhiC, ePhi;
+  G4double safePhi;
 
-  rho = std::hypot(p.x(), p.y());
-  pt = std::hypot(p.z(), rho - fRtor);
+  const G4double rho = std::hypot(p.x(), p.y());
+  const G4double pt = std::hypot(p.z(), rho - fRtor);
 
 #  ifdef G4CSGDEBUG
   if (Inside(p) == kOutside)
@@ -1638,52 +1663,23 @@ G4double G4Torus::DistanceToOut(const G4ThreeVector& p) const
   }
 #  endif
 
-  if (fRmin != 0.0)
-  {
-    safeR1 = pt - fRmin;
-    safeR2 = fRmax - pt;
-
-    if (safeR1 < safeR2)
-    {
-      safe = safeR1;
-    }
-    else
-    {
-      safe = safeR2;
-    }
-  }
-  else
-  {
-    safe = fRmax - pt;
-  }
+  G4double safe = (fRmin != 0.0) ? std::min(pt - fRmin, fRmax - pt) : fRmax - pt;
 
   // Check if phi divided, Calc distances closest phi plane
   //
   if (fDPhi < twopi)  // Above/below central phi of Torus?
   {
-    phiC = fSPhi + fDPhi * 0.5;
-    cosPhiC = std::cos(phiC);
-    sinPhiC = std::sin(phiC);
-
-    if ((p.y() * cosPhiC - p.x() * sinPhiC) <= 0)
+    if ((p.y() * cosCPhi - p.x() * sinCPhi) <= 0)
     {
-      safePhi = -(p.x() * std::sin(fSPhi) - p.y() * std::cos(fSPhi));
+      safePhi = -(p.x() * sinSPhi - p.y() * cosSPhi);
     }
     else
     {
-      ePhi = fSPhi + fDPhi;
-      safePhi = (p.x() * std::sin(ePhi) - p.y() * std::cos(ePhi));
+      safePhi = p.x() * sinEPhi - p.y() * cosEPhi;
     }
-    if (safePhi < safe)
-    {
-      safe = safePhi;
-    }
+    safe = std::min(safe, safePhi);
   }
-  if (safe < 0)
-  {
-    safe = 0;
-  }
-  return safe;
+  return std::max(0., safe);
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -1741,7 +1737,6 @@ G4ThreeVector G4Torus::GetPointOnSurface() const
 
   G4double u = G4QuickRand();
   G4double v = twopi * G4QuickRand();
-  ;
   G4double select = (smax + smin + 2. * sphi) * G4QuickRand();
   G4double phi, r, ds;
   if (select < 2. * sphi)
@@ -1818,4 +1813,4 @@ G4Polyhedron* G4Torus::CreatePolyhedron() const
   return new G4PolyhedronTorus(fRmin, fRmax, fRtor, fSPhi, fDPhi);
 }
 
-#endif  // !defined(G4GEOM_USE_TORUS) || !defined(G4GEOM_USE_SYS_USOLIDS)
+#endif  // !defined(G4GEOM_USE_UTORUS)

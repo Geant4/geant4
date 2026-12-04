@@ -26,8 +26,8 @@
 /// \file ExErrorMagneticField.hh
 /// \brief Definition of the ExErrorMagneticField class
 
-#ifndef ExErrorMagneticField_H
-#define ExErrorMagneticField_H
+#ifndef EXERRORMAGNETICFIELD_H
+#define EXERRORMAGNETICFIELD_H
 
 #include "G4UniformMagField.hh"
 

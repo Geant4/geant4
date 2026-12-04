@@ -33,25 +33,24 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // StackingAction header
 // --------------------------------------------------------------
 
-#ifndef DMXStackingAction_H
-#define DMXStackingAction_H 1
+#ifndef DMXSTACKINGACTION_H
+#define DMXSTACKINGACTION_H
 
-#include "globals.hh"
 #include "G4UserStackingAction.hh"
-
+#include "globals.hh"
 
 class DMXStackingActionMessenger;
 class G4Navigator;
 class G4Track;
 
-class DMXStackingAction : public G4UserStackingAction {
-
+class DMXStackingAction : public G4UserStackingAction
+{
   public:
     DMXStackingAction();
     virtual ~DMXStackingAction();
@@ -63,16 +62,13 @@ class DMXStackingAction : public G4UserStackingAction {
 
     DMXStackingActionMessenger* theMessenger;
 
-
   private:
     G4bool killGammasFlag;
 
-    G4Navigator* gNavigator; 
+    G4Navigator* gNavigator;
 
   public:
-    inline void SetKillGammasFlag(G4bool val)     {killGammasFlag  = val;};
-
+    inline void SetKillGammasFlag(G4bool val) { killGammasFlag = val; };
 };
 
 #endif
-

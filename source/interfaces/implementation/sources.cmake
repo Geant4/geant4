@@ -34,10 +34,10 @@ endif()
 # Xm and only on UNIX and if selected
 if(UNIX AND GEANT4_USE_XM)
   geant4_module_sources(G4UIimplementation PUBLIC_HEADERS G4UIXm.hh G4Xt.hh SOURCES G4UIXm.cc G4Xt.cc)
-  geant4_module_compile_definitions(G4UIimplementation 
+  geant4_module_compile_definitions(G4UIimplementation
     PUBLIC G4UI_USE_XM
     PRIVATE G4UI_BUILD_XM_SESSION)
-  geant4_module_link_libraries(G4UIimplementation 
+  geant4_module_link_libraries(G4UIimplementation
     PUBLIC
       Motif::Xm
       X11::SM X11::ICE X11::X11 X11::Xext X11::Xmu X11::Xt)

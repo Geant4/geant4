@@ -23,10 +23,10 @@ Int. J. Model. Simul. Sci. Comput. 1 (2010) 157–178
 ## GEOMETRY SET-UP
 
 The geometry is a set of cylindrical shells (hollow cylinders) made of liquid water
-(G4_WATER material) and aligned along the Z-axis. 
+(G4_WATER material) and aligned along the Z-axis.
 
-The World is a cylinder wrapping these shells and having the same maximum radius. 
-Its material is water and its length can be made larger 
+The World is a cylinder wrapping these shells and having the same maximum radius.
+Its material is water and its length can be made larger
 than the length of the cylinders using an offset.
 
 a) The maximum radius of the set can be specified using the following UI command:
@@ -53,8 +53,8 @@ d) The thickness of each shell can be specified using the command:
 /radial/setCylinderThickness value unit
 ```
 
-Particles are shot from the center of the entrance surface of the offset space, 
-placed just before the cylinders along the Z axis. The Z position is negative 
+Particles are shot from the center of the entrance surface of the offset space,
+placed just before the cylinders along the Z axis. The Z position is negative
 and is equal to the half-length of the World augmented with the offset.
 
 ## DATA

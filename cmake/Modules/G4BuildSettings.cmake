@@ -111,13 +111,22 @@ set(CMAKE_CXX_FLAGS_FULLRELWITHDEBINFO "${CMAKE_CXX_FLAGS_FULLRELWITHDEBINFO_INI
 mark_as_advanced(CMAKE_CXX_FLAGS_FULLRELWITHDEBINFO)
 
 #.rst:
+# - ``Coverage``:
+#   For testing with coverage. Nominally GCC and Clang only.
+#
+set(CMAKE_CXX_FLAGS_COVERAGE "${CMAKE_CXX_FLAGS_COVERAGE_INIT}"
+  CACHE STRING "Flags used by the compiler during Coverage builds"
+  )
+mark_as_advanced(CMAKE_CXX_FLAGS_COVERAGE)
+
+#.rst:
 # Compiler flags specific to these build types are set in the cache, and
 # the types are added to the ``CMAKE_BUILD_TYPES`` cache string and to
 # ``CMAKE_CONFIGURATION_TYPES`` if appropriate to the build tool being used.
 #
 if(NOT CMAKE_CONFIGURATION_TYPES)
   # Single mode build tools like Make, Ninja,
-  set(__g4buildmodes "" Release TestRelease MinSizeRel Debug Debug_FPE RelWithDebInfo FullRelWithDebInfo)
+  set(__g4buildmodes "" Release TestRelease MinSizeRel Debug Debug_FPE RelWithDebInfo FullRelWithDebInfo Coverage)
   if(NOT CMAKE_BUILD_TYPE)
     # Default to a Release build if nothing else...
     set(CMAKE_BUILD_TYPE Release
@@ -287,12 +296,12 @@ endif()
 #.rst:
 # - ``GEANT4_BUILD_XCODE_WARNINGS``
 #   - Build libraries on macOS command line with extended warnings from Xcode
-if(APPLE AND 
+if(APPLE AND
   (NOT CMAKE_GENERATOR STREQUAL "Xcode") AND
   (CMAKE_CXX_COMPILER_ID MATCHES ".*Clang"))
 
   set(__geant4_appleclang_additional "-Wshorten-64-to-32")
-  
+
   option(GEANT4_BUILD_XCODE_WARNINGS "Enable additional warnings used by Xcode when building with Command Line Tools")
   geant4_add_feature(GEANT4_BUILD_XCODE_WARNINGS "Compiling Geant4 with additional warnings '${__geant4_appleclang_additional}'")
   mark_as_advanced(GEANT4_BUILD_XCODE_WARNINGS)
@@ -397,11 +406,11 @@ endif()
 # If LTO is enabled via CMAKE_INTERPROCEDURAL_OPTIMIZATION, then add
 # additional flags to force identify/check ODR violations for GCC only (at present)
 # Note that these are _nominally_ enabled by default in GCC with flto, so
-# they are added explicitly for the sake of clarity. Also, some are only valid for 
+# they are added explicitly for the sake of clarity. Also, some are only valid for
 # older GCC versions, but they do not break things.
 # TODO: Review with experiments what recommended options are here.
 if(CMAKE_INTERPROCEDURAL_OPTIMIZATION AND (CMAKE_CXX_COMPILER_ID STREQUAL "GNU"))
-  string(APPEND CMAKE_CXX_FLAGS " -Wodr -fipa-icf -flto-odr-type-merging") 
+  string(APPEND CMAKE_CXX_FLAGS " -Wodr -fipa-icf -flto-odr-type-merging")
 endif()
 
 #-----------------------------------------------------------------------
@@ -443,6 +452,18 @@ option(GEANT4_BUILD_VERBOSE_CODE
   "Enable verbose output from Geant4 code. Switch off for better performance at the cost of fewer informational messages or warnings"
   ON)
 mark_as_advanced(GEANT4_BUILD_VERBOSE_CODE)
+
+#.rst:
+# - ``GEANT4_DEV_FIELD_STATISTICS`` (Default: OFF)
+#
+#   - Collect detailed per-thread field propagation statistics. This is
+#     intended for diagnostics and benchmarking; it adds counters to hot
+#     field integration paths and should remain off for performance runs.
+#
+option(GEANT4_DEV_FIELD_STATISTICS
+  "Collect detailed per-thread field propagation statistics"
+  OFF)
+mark_as_advanced(GEANT4_DEV_FIELD_STATISTICS)
 
 #.rst:
 # - ``GEANT4_BUILD_BUILTIN_BACKTRACE`` (Unix only, Default: OFF)

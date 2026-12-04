@@ -26,15 +26,14 @@
 /// \file DriftChamberHit.hh
 /// \brief Definition of the B5::DriftChamberHit class
 
-#ifndef B5DriftChamberHit_h
-#define B5DriftChamberHit_h 1
-
-#include "G4VHit.hh"
+#ifndef B5DRIFTCHAMBERHIT_H
+#define B5DRIFTCHAMBERHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"
 #include "G4Threading.hh"
 #include "G4ThreeVector.hh"
+#include "G4VHit.hh"
 #include "globals.hh"
 
 #include <map>
@@ -97,7 +96,8 @@ extern G4ThreadLocal G4Allocator<DriftChamberHit>* DriftChamberHitAllocator;
 
 inline void* DriftChamberHit::operator new(size_t)
 {
-  if (!DriftChamberHitAllocator) {
+  if (!DriftChamberHitAllocator)
+  {
     DriftChamberHitAllocator = new G4Allocator<DriftChamberHit>;
   }
   return (void*)DriftChamberHitAllocator->MallocSingle();

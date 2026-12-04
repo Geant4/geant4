@@ -51,8 +51,8 @@ ChromosomeMessenger::ChromosomeMessenger(ChromosomeMapper* mapper)
   fpAddChromosome->SetGuidance("rod: rad height x y z unit [rx ry rz]");
   fpAddChromosome->SetGuidance("box: x y z unit [rx ry rz]");
 
-  fpAddChromosome->SetGuidance
-    ("ellipse: x-half-axis y-half-axis z-half-axis x y z unit [rx ry rz]");
+  fpAddChromosome->SetGuidance(
+    "ellipse: x-half-axis y-half-axis z-half-axis x y z unit [rx ry rz]");
   fpAddChromosome->SetGuidance("Rotations are optional and in degrees");
   fpSavePlotData->SetGuidance("Save plot data to specified file");
 }
@@ -61,16 +61,19 @@ ChromosomeMessenger::ChromosomeMessenger(ChromosomeMapper* mapper)
 
 void ChromosomeMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpAddChromosome.get()) {
+  if (command == fpAddChromosome.get())
+  {
     std::vector<G4String> values = utility::Split(newValue, ' ');
     G4String key = values[0];
     std::vector<G4String> commands;
-    for (auto it = (values.begin() + 1); it != values.end(); it++) {
+    for (auto it = (values.begin() + 1); it != values.end(); it++)
+    {
       commands.emplace_back(*it);
     }
     fpChromosomeMapper->AddChromosome(key, commands);
   }
-  else if (command == fpSavePlotData.get()) {
+  else if (command == fpSavePlotData.get())
+  {
     fpChromosomeMapper->SavePlotData(newValue);
   }
 }

@@ -11,7 +11,7 @@ cd    $G4SYSTEM
 #
 # fortran compilation
 #
-hepf77  $extnam -c -g -I/cern/pro/include -I../include ../src/*.F 
+hepf77  $extnam -c -g -I/cern/pro/include -I../include ../src/*.F
 #
 # Link
 #
@@ -26,6 +26,5 @@ chmod +x $name.xt
 # cleanup
 #
 rm -f *.o
-echo 'done'  
+echo 'done'
 exit
- 

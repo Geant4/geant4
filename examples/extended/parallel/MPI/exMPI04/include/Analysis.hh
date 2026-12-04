@@ -33,8 +33,8 @@
 
 #include "G4ThreeVector.hh"
 
-#include <tools/histo/h1d>
-#include <tools/histo/h2d>
+#include <tools/histo/h1d.hh>
+#include <tools/histo/h2d.hh>
 
 #define DISALLOW_COPY_AND_ASSIGN(TypeName) \
   TypeName(const TypeName&);               \

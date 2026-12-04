@@ -56,7 +56,8 @@ int main(int argc, char** argv)
 {
   // Evaluate arguments
   //
-  if (argc > 5) {
+  if (argc > 5)
+  {
     PrintUsage();
     return 1;
   }
@@ -65,13 +66,16 @@ int main(int argc, char** argv)
   G4String onOffBiasing("");
   if (argc == 2)
     macro = argv[1];
-  else {
-    for (G4int i = 1; i < argc; i = i + 2) {
+  else
+  {
+    for (G4int i = 1; i < argc; i = i + 2)
+    {
       if (G4String(argv[i]) == "-m")
         macro = argv[i + 1];
       else if (G4String(argv[i]) == "-b")
         onOffBiasing = argv[i + 1];
-      else {
+      else
+      {
         PrintUsage();
         return 1;
       }
@@ -82,7 +86,8 @@ int main(int argc, char** argv)
 
   // Instantiate G4UIExecutive if interactive mode
   G4UIExecutive* ui = nullptr;
-  if (macro == "") {
+  if (macro == "")
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -99,7 +104,8 @@ int main(int argc, char** argv)
   // -- Setup biasing for neutron only. As will not bias any
   // -- physics process, require the G4GenericBiasingPhysics()
   // -- to modify the physics list just for "non-physics" biasing:
-  if (biasingFlag) {
+  if (biasingFlag)
+  {
     auto biasingPhysics = new G4GenericBiasingPhysics();
     biasingPhysics->NonPhysicsBias("neutron");
     physicsList->RegisterPhysics(biasingPhysics);
@@ -107,7 +113,8 @@ int main(int argc, char** argv)
     G4cout << "      ********** processes are wrapped for biasing ************ " << G4endl;
     G4cout << "      ********************************************************* " << G4endl;
   }
-  else {
+  else
+  {
     G4cout << "      ************************************************* " << G4endl;
     G4cout << "      ********** processes are not wrapped ************ " << G4endl;
     G4cout << "      ************************************************* " << G4endl;

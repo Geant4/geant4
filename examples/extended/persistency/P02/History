@@ -5,6 +5,9 @@ which **must** added in reverse chronological order (newest at the top). It must
 be used as a substitute for writing good git commit messages!
 
 
+## 2026-09-28 I. Hrivnacova (exampleP02-V11-04-00)
+- README.md: documented run.mac.
+
 ## 2023-08-03 I. Hrivnacova (exampleP02-V11-01-00)
 - Fixed comment line in run.mac
 

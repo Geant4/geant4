@@ -32,24 +32,21 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+#ifndef XRAYTESDETHISTOMANAGER_H
+#define XRAYTESDETHISTOMANAGER_H
 
-#ifndef XrayTESdetHistoManager_h
-#define XrayTESdetHistoManager_h 1
-
-#include "globals.hh"
 #include "G4UnitsTable.hh"
+#include "globals.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class XrayTESdetHistoManager
 {
   public:
-
     explicit XrayTESdetHistoManager();
     ~XrayTESdetHistoManager() = default;
 
   private:
-
     void fBook();
     G4String fFileName;
 };

@@ -27,41 +27,47 @@
 //
 // file STCyclotronDetectorMessenger.hh
 //
-#ifndef STCyclotronDetectorMessenger_h
-#define STCyclotronDetectorMessenger_h 1
+#ifndef STCYCLOTRONDETECTORMESSENGER_H
+#define STCYCLOTRONDETECTORMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class STCyclotronDetectorConstruction;
 class G4UIdirectory;
 class G4UIcmdWithADoubleAndUnit;
-class G4UIcmdWithoutParameter; 
-class G4UIcmdWithADouble;        
+class G4UIcmdWithoutParameter;
+class G4UIcmdWithADouble;
 class G4UIcmdWithAString;
 class G4UIcmdWithAnInteger;
 class G4UIcmd;
 
-class STCyclotronDetectorMessenger: public G4UImessenger
+class STCyclotronDetectorMessenger : public G4UImessenger
 {
-public:
-  STCyclotronDetectorMessenger(STCyclotronDetectorConstruction* );
-  ~STCyclotronDetectorMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-private:
+  public:
+    STCyclotronDetectorMessenger(STCyclotronDetectorConstruction*);
+    ~STCyclotronDetectorMessenger();
 
-  // Pointer to the phantom/detector 
-  STCyclotronDetectorConstruction* fDet;
+    void SetNewValue(G4UIcommand*, G4String);
 
-  G4UIdirectory *fChangeTarget, *fChangeTargetMaterial,  *fChangeFoil, *fChangeFoilMaterial;
+  private:
+    // Pointer to the phantom/detector
+    STCyclotronDetectorConstruction* fDet;
 
-  G4UIcmdWithoutParameter   *fUpdateMaterial, *fUpdateFoilMaterial;
-  G4UIcmdWithAnInteger      *fTargetIsotopeN, *fTargetElementNComponents,*fTargetMaterialNComponents, *fFoilIsotopeN, *fFoilElementNComponents, *fFoilMaterialNComponents;
-  G4UIcmdWithADouble    *fTargetIsotopeZ, *fTargetIsotopeA, *fTargetElementAbundance, *fTargetMaterialFractionMass, *fTargetMaterialNaturalElementFractionMass, *fFoilIsotopeZ, *fFoilIsotopeA, *fFoilElementAbundance, *fFoilMaterialFractionMass, *fFoilMaterialNaturalElementFractionMass, *fChangeTargetMaterialDensityCmd, *fChangeFoilMaterialDensityCmd; 
-  G4UIcmdWithADoubleAndUnit *fChangeTargetThicknessCmd, *fChangeFoilThicknessCmd, *fChangeTargetDiameterCmd;
-  G4UIcmdWithAString *fChangeTargetMaterialCmd, *fTargetIsotopeName, *fTargetElementName, *fTargetElementSymbole, *fTargetMaterialNaturalElement, *fFoilIsotopeName, *fFoilElementName, *fFoilElementSymbole, *fFoilMaterialNaturalElement, *fChangeFoilMaterialCmd;
+    G4UIdirectory *fChangeTarget, *fChangeTargetMaterial, *fChangeFoil, *fChangeFoilMaterial;
 
+    G4UIcmdWithoutParameter *fUpdateMaterial, *fUpdateFoilMaterial;
+    G4UIcmdWithAnInteger *fTargetIsotopeN, *fTargetElementNComponents, *fTargetMaterialNComponents,
+      *fFoilIsotopeN, *fFoilElementNComponents, *fFoilMaterialNComponents;
+    G4UIcmdWithADouble *fTargetIsotopeZ, *fTargetIsotopeA, *fTargetElementAbundance,
+      *fTargetMaterialFractionMass, *fTargetMaterialNaturalElementFractionMass, *fFoilIsotopeZ,
+      *fFoilIsotopeA, *fFoilElementAbundance, *fFoilMaterialFractionMass,
+      *fFoilMaterialNaturalElementFractionMass, *fChangeTargetMaterialDensityCmd,
+      *fChangeFoilMaterialDensityCmd;
+    G4UIcmdWithADoubleAndUnit *fChangeTargetThicknessCmd, *fChangeFoilThicknessCmd,
+      *fChangeTargetDiameterCmd;
+    G4UIcmdWithAString *fChangeTargetMaterialCmd, *fTargetIsotopeName, *fTargetElementName,
+      *fTargetElementSymbole, *fTargetMaterialNaturalElement, *fFoilIsotopeName, *fFoilElementName,
+      *fFoilElementSymbole, *fFoilMaterialNaturalElement, *fChangeFoilMaterialCmd;
 };
 #endif

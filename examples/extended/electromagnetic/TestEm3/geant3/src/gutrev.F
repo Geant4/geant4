@@ -1,5 +1,5 @@
 
-      SUBROUTINE GUTREV 
+      SUBROUTINE GUTREV
 *
 *     User routine to control tracking of one event
 *     Called by GRUN
@@ -10,8 +10,8 @@
       do k=1,NbAbsor
         EdepAbs(k) = 0.
         TrckAbs(k) = 0.
-      enddo                                                               
+      enddo
 *
-      CALL GTREVE                                                               
-* 
-      END                                                                       
+      CALL GTREVE
+*
+      END

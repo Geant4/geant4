@@ -15,9 +15,9 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2023-11-17 Susanna Guatelli (medical_linac-V11-01-01)
 - Ranecu engine removed
-  
+
 ## 2023-10-04 Carlo Mancini (medical_linac-V11-01-00)
-- Upgrade to last Geant4 version (11.1) 
+- Upgrade to last Geant4 version (11.1)
   - multithreading and code review
 
 ## 2022-10-04 Ben Morgan (medical_linac-V11-00-03)
@@ -301,4 +301,3 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 18.03.2004   Michela Piergentili, tag medical_linac-V06-00-00
              First created
-

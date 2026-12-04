@@ -60,12 +60,13 @@ using namespace std;
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 IonUrQMDPhysics::IonUrQMDPhysics(G4int ver)
-  : G4VHadronPhysics("ionInelasticUrQMD"), verbose(ver), fWasActivated(false)
+  : G4VHadronPhysics("ionInelasticUrQMD", ver), fVerbose(ver), fWasActivated(false)
 {
   fIonXS = nullptr;
   fModel = nullptr;
   SetPhysicsType(bIons);
-  if (fVerbose > 1) {
+  if (fVerbose > 1)
+  {
     G4cout << "### IonUrQMDPhysics" << G4endl;
   }
 }
@@ -77,7 +78,8 @@ IonUrQMDPhysics::~IonUrQMDPhysics() {}
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void IonUrQMDPhysics::ConstructProcess()
 {
-  if (fWasActivated) {
+  if (fWasActivated)
+  {
     return;
   }
   fWasActivated = true;
@@ -97,7 +99,8 @@ void IonUrQMDPhysics::ConstructProcess()
   AddProcess("alphaInelastic", G4Alpha::Alpha());
   AddProcess("ionInelastic", G4GenericIon::GenericIon());
 
-  if (fVerbose > 1) {
+  if (fVerbose > 1)
+  {
     G4cout << "IonUrQMDPhysics::ConstructProcess done! " << G4endl;
   }
 }

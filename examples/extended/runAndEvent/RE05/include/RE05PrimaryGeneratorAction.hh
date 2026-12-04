@@ -26,8 +26,8 @@
 /// \file RE05PrimaryGeneratorAction.hh
 /// \brief Definition of the RE05PrimaryGeneratorAction class
 
-#ifndef RE05PrimaryGeneratorAction_h
-#define RE05PrimaryGeneratorAction_h 1
+#ifndef RE05PRIMARYGENERATORACTION_H
+#define RE05PRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"

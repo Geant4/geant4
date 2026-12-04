@@ -176,6 +176,7 @@ void G4VEmProcess::PreparePhysicsTable(const G4ParticleDefinition& part)
   }
 
   lManager->PreparePhysicsTable(&part, this);
+  SetVerboseLevel(lManager->Verbose());
 
   // for new run
   currentCouple = nullptr;
@@ -271,11 +272,11 @@ void G4VEmProcess::BuildPhysicsTable(const G4ParticleDefinition& part)
     }
   }
   G4int nModels = modelManager->NumberOfModels();
-  G4bool isLocked = theParameters->IsPrintLocked();
+  G4bool toPrint = (isTheMaster && 0 == lManager->RunNumber());
   G4bool toBuild = (buildLambdaTable || minKinEnergyPrim < maxKinEnergy);
 
   G4EmTableUtil::BuildEmProcess(this, masterProc, particle, &part, nModels, verboseLevel,
-                                isTheMaster, isLocked, toBuild, baseMat);
+                                isTheMaster, toPrint, toBuild, baseMat);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
@@ -319,7 +320,8 @@ void G4VEmProcess::StreamInfo(std::ostream& out, const G4ParticleDefinition& par
   if (subtype == fAnnihilation)
   {
     G4int mod = theParameters->PositronAtRestModelType();
-    const G4String namp[2] = {"Simple", "Allison"};
+    mod = std::min(mod, 3);
+    const G4String namp[4] = {"Simple", "Allison", "OrePowell", "OrePowellPolar"};
     out << " AtRestModel:" << namp[mod];
   }
   if (biasFactor != 1.0)

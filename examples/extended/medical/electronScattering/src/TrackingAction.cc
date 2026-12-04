@@ -101,10 +101,12 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
 
   ih = 5;
   G4double theta = std::acos(uz);
-  if (theta > 0.) {
+  if (theta > 0.)
+  {
     G4double dtheta = analysisManager->GetH1Width(ih);
     G4double unit = analysisManager->GetH1Unit(ih);
-    if (dtheta > 0.) {
+    if (dtheta > 0.)
+    {
       G4double weight = unit * unit / (twopi * std::sin(theta) * dtheta);
       analysisManager->FillH1(ih, theta, weight);
     }
@@ -115,10 +117,12 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
   ih = 6;
   const G4double dist = fDetector->GetZdist_foil_detector();
   G4double thetam = std::atan(r / dist);
-  if (thetam > 0.) {
+  if (thetam > 0.)
+  {
     G4double dtheta = analysisManager->GetH1Width(ih);
     G4double unit = analysisManager->GetH1Unit(ih);
-    if (dtheta > 0.) {
+    if (dtheta > 0.)
+    {
       G4double weight = unit * unit / (twopi * std::sin(thetam) * dtheta);
       analysisManager->FillH1(ih, thetam, weight);
     }

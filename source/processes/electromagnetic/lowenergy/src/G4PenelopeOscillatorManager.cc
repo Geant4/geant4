@@ -59,10 +59,6 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-G4ThreadLocal G4PenelopeOscillatorManager* G4PenelopeOscillatorManager::instance = nullptr;
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
 G4PenelopeOscillatorManager::G4PenelopeOscillatorManager()
   : fOscillatorStoreIonisation(nullptr),
     fOscillatorStoreCompton(nullptr),
@@ -87,15 +83,14 @@ G4PenelopeOscillatorManager::G4PenelopeOscillatorManager()
 G4PenelopeOscillatorManager::~G4PenelopeOscillatorManager()
 {
   Clear();
-  delete instance;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 G4PenelopeOscillatorManager* G4PenelopeOscillatorManager::GetOscillatorManager()
 {
-  if (!instance) instance = new G4PenelopeOscillatorManager();
-  return instance;
+  static G4ThreadLocal G4PenelopeOscillatorManager manager;
+  return &manager;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
@@ -103,44 +98,44 @@ G4PenelopeOscillatorManager* G4PenelopeOscillatorManager::GetOscillatorManager()
 void G4PenelopeOscillatorManager::Clear()
 {
   if (fVerbosityLevel > 1)
+  {
     G4cout << " G4PenelopeOscillatorManager::Clear() - Clean Oscillator Tables" << G4endl;
-
-  // Clean up OscillatorStoreIonisation
-  for (auto& item : (*fOscillatorStoreIonisation))
-  {
-    G4PenelopeOscillatorTable* table = item.second;
-    if (table)
-    {
-      for (std::size_t k = 0; k < table->size(); ++k)  // clean individual oscillators
-      {
-        if ((*table)[k]) delete ((*table)[k]);
-      }
-      delete table;
-    }
   }
-  delete fOscillatorStoreIonisation;
 
-  // Clean up OscillatorStoreCompton
-  for (auto& item : (*fOscillatorStoreCompton))
-  {
-    G4PenelopeOscillatorTable* table = item.second;
-    if (table)
+  auto clearStore = [](auto*& store) {
+    if (store != nullptr)
     {
-      for (std::size_t k = 0; k < table->size(); ++k)  // clean individual oscillators
+      for (auto& item : *store)
       {
-        if ((*table)[k]) delete ((*table)[k]);
+        auto* table = item.second;
+        if (table != nullptr)
+        {
+          for (auto* oscillator : *table)
+          {
+            delete oscillator;
+          }
+          delete table;
+        }
       }
-      delete table;
+      delete store;
+      store = nullptr;
     }
-  }
-  delete fOscillatorStoreCompton;
+  };
+  clearStore(fOscillatorStoreIonisation);
+  clearStore(fOscillatorStoreCompton);
 
-  if (fAtomicMass) delete fAtomicMass;
-  if (fAtomicNumber) delete fAtomicNumber;
-  if (fExcitationEnergy) delete fExcitationEnergy;
-  if (fPlasmaSquared) delete fPlasmaSquared;
-  if (fAtomsPerMolecule) delete fAtomsPerMolecule;
-  if (fAtomTablePerMolecule) delete fAtomTablePerMolecule;
+  delete fAtomicMass;
+  fAtomicMass = nullptr;
+  delete fAtomicNumber;
+  fAtomicNumber = nullptr;
+  delete fExcitationEnergy;
+  fExcitationEnergy = nullptr;
+  delete fPlasmaSquared;
+  fPlasmaSquared = nullptr;
+  delete fAtomsPerMolecule;
+  fAtomsPerMolecule = nullptr;
+  delete fAtomTablePerMolecule;
+  fAtomTablePerMolecule = nullptr;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....

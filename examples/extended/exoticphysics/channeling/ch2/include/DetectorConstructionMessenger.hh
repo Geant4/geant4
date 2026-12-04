@@ -26,8 +26,8 @@
 /// \file DetectorConstructionMessenger.hh
 /// \brief Definition of the DetectorConstructionMessenger class
 
-#ifndef DetectorConstructionMessenger_h
-#define DetectorConstructionMessenger_h 1
+#ifndef DETECTORCONSTRUCTIONMESSENGER_H
+#define DETECTORCONSTRUCTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -46,18 +46,18 @@ class G4UIcmdWithAString;
 /// Detector construction messenger class to define custom commands
 /// to control the geometry and other settings.
 
-class DetectorConstructionMessenger: public G4UImessenger
+class DetectorConstructionMessenger : public G4UImessenger
 {
-public:
+  public:
     DetectorConstructionMessenger(DetectorConstruction* mpga);
     ~DetectorConstructionMessenger();
 
     void SetNewValue(G4UIcommand* command, G4String newValues) override;
 
-private:
+  private:
     DetectorConstruction* fDetector{nullptr};
-    
-    G4UIdirectory* fCmdDir{nullptr};   
+
+    G4UIdirectory* fCmdDir{nullptr};
     G4UIcmdWithAString* fCrystalMaterialCmd{nullptr};
     G4UIcmdWith3VectorAndUnit* fCrystalSizeCmd{nullptr};
     G4UIcmdWithAString* fCrystalLatticeCmd{nullptr};
@@ -66,14 +66,14 @@ private:
     G4UIcmdWithADoubleAndUnit* fCrystalBendingAngleCmd{nullptr};
     G4UIcmdWithABool* fRadModelCmd{nullptr};
     G4UIcmdWithABool* fChannelingModelCmd{nullptr};
-    
+
     G4UIcmdWith3VectorAndUnit* fDetectorSizeCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fDetectorFrontPosZCmd{nullptr};
 
     G4UIcmdWithADoubleAndUnit* fCrystallineUndulatorAmplitudeCmd{nullptr};
     G4UIcmdWithADoubleAndUnit* fCrystallineUndulatorPeriodCmd{nullptr};
     G4UIcmdWithADouble* fCrystallineUndulatorPhaseCmd{nullptr};
-    
+
     G4UIcmdWithAString* fPotentialPathCmd{nullptr};
     G4UIcmdWithAString* fCrystalInternalGeometryPathCmd{nullptr};
 
@@ -107,10 +107,8 @@ private:
     G4UIcmdWithADouble* fLindhardAnglesPositronCmd{nullptr};
     G4UIcmdWithADouble* fLindhardAnglesMuPlusCmd{nullptr};
     G4UIcmdWithADouble* fLindhardAnglesMuMinusCmd{nullptr};
-
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

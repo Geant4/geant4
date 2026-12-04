@@ -35,6 +35,7 @@
 
 #include "G4PhysicalConstants.hh"
 #include "G4RunManager.hh"
+#include "G4Step.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4Track.hh"
 
@@ -50,7 +51,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* aTrack)
 {
   // few initialisations
   //
-  if (aTrack->GetTrackID() == 1) {
+  if (aTrack->GetTrackID() == 1)
+  {
     fXstartAbs = fDetector->GetxstartAbs();
     fXendAbs = fDetector->GetxendAbs();
     fPrimaryCharge = aTrack->GetDefinition()->GetPDGCharge();
@@ -70,14 +72,14 @@ void TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
   G4ThreeVector vertex = aTrack->GetVertexPosition();
   G4double charge = aTrack->GetDefinition()->GetPDGCharge();
   G4double energy = aTrack->GetKineticEnergy();
+  fDirX = aTrack->GetMomentumDirection().x();
 
-  G4bool transmit =
-    (((fDirX >= 0.0 && position.x() >= fXendAbs) || (fDirX < 0.0 && position.x() <= fXstartAbs))
-     && energy > 0.0);
-  G4bool reflect =
-    (((fDirX >= 0.0 && position.x() <= fXstartAbs) || (fDirX < 0.0 && position.x() >= fXendAbs))
-     && energy > 0.0);
+  G4bool transmit = ((fDirX >= 0. && position.x() >= fXendAbs) && energy > 0.);
+  G4bool reflect = ((fDirX <= 0. && position.x() <= fXstartAbs) && energy > 0.);
   G4bool notabsor = (transmit || reflect);
+
+  if (transmit) fEventAction->AddEnergyTransmitted(energy);
+  if (reflect) fEventAction->AddEnergyReflected(energy);
 
   // transmitted + reflected particles counter
   //
@@ -106,20 +108,22 @@ void TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
   else if (reflect && neutral)
     id = 40;
 
-  if (id > 0) {
+  if (id > 0)
+  {
     analysisManager->FillH1(id, energy);
   }
 
-  // energy leakage
+  // World-boundary leakage contains kinetic energy only.
+  // Rest energy is not added for escaping positrons; annihilation energy
+  // is included only through the actual deposits and secondary transport.
   //
-  if (notabsor) {
+  if (aTrack->GetStep()->GetPostStepPoint()->GetStepStatus() == fWorldBoundary)
+  {
     G4int trackID = aTrack->GetTrackID();
     G4int index = 0;
     if (trackID > 1) index = 1;  // primary=0, secondaries=1
     G4double eleak = aTrack->GetKineticEnergy();
-    if ((aTrack->GetDefinition() == G4Positron::Positron()) && (trackID > 1))
-      eleak += 2 * electron_mass_c2;
-    run->AddEnergyLeak(eleak, index);
+    fEventAction->AddEnergyLeak(eleak, index);
   }
 
   // space angle distribution at exit : dN/dOmega
@@ -135,9 +139,11 @@ void TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
   else if (reflect && neutral)
     id = 42;
 
-  if (id > 0 && std::abs(direction.x()) < 1.0) {
+  if (id > 0 && std::abs(direction.x()) < 1.0)
+  {
     G4double theta = std::acos(direction.x());
-    if (theta > 0.0) {
+    if (theta > 0.0)
+    {
       G4double dteta = analysisManager->GetH1Width(id);
       G4double unit = analysisManager->GetH1Unit(id);
       G4double weight = unit / (twopi * std::sin(theta) * dteta);
@@ -164,9 +170,11 @@ void TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
   else if (reflect && neutral)
     id = 41;
 
-  if (id > 0 && std::abs(direction.x()) < 1.0) {
+  if (id > 0 && std::abs(direction.x()) < 1.0)
+  {
     G4double theta = std::acos(direction.x());
-    if (theta > 0.0) {
+    if (theta > 0.0)
+    {
       G4double dteta = analysisManager->GetH1Width(id);
       G4double unit = analysisManager->GetH1Unit(id);
       G4double weight = unit / (twopi * std::sin(theta) * dteta);
@@ -187,13 +195,15 @@ void TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
   else if (reflect && neutral)
     id = 43;
 
-  if (id > 0) {
-    if (direction.x() != 0.0) {
-      G4double tet = std::atan(direction.y() / std::fabs(direction.x()));
+  if (id > 0)
+  {
+    if (direction.x() != 0.0)
+    {
+      G4double tet = std::atan(direction.y() / std::abs(direction.x()));
       analysisManager->FillH1(id, tet);
       if (transmit && (flag == 2)) run->AddMscProjTheta(tet);
 
-      tet = std::atan(direction.z() / std::fabs(direction.x()));
+      tet = std::atan(direction.z() / std::abs(direction.x()));
       analysisManager->FillH1(id, tet);
       if (transmit && (flag == 2)) run->AddMscProjTheta(tet);
     }
@@ -201,7 +211,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
 
   // projected position and radius at exit
   //
-  if (transmit && energy > 0.0) {
+  if (transmit && energy > 0.0)
+  {
     G4double y = position.y(), z = position.z();
     G4double r = std::sqrt(y * y + z * z);
     analysisManager->FillH1(14, y);
@@ -211,7 +222,8 @@ void TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
 
   // x-vertex of charged secondaries
   //
-  if ((aTrack->GetParentID() == 1) && charged) {
+  if ((aTrack->GetParentID() == 1) && charged)
+  {
     G4double xVertex = (aTrack->GetVertexPosition()).x();
     analysisManager->FillH1(6, xVertex);
     if (notabsor) analysisManager->FillH1(7, xVertex);

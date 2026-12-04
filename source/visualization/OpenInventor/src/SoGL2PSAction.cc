@@ -188,7 +188,7 @@ void SoGL2PSAction::beginTraversal(SoNode* aNode)
   }
 }
 
-#include <tools/gl2ps>
+#include <tools/gl2ps.hh>
 
 //////////////////////////////////////////////////////////////////////////////
 bool SoGL2PSAction::openFile()

@@ -32,9 +32,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
-#ifndef XraySPOPhysicsList_h
-#define XraySPOPhysicsList_h 1
+#ifndef XRAYSPOPHYSICSLIST_H
+#define XRAYSPOPHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"
@@ -43,10 +42,9 @@ class XraySPOPhysicsListMessenger;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class XraySPOPhysicsList: public G4VModularPhysicsList
+class XraySPOPhysicsList : public G4VModularPhysicsList
 {
   public:
-
     explicit XraySPOPhysicsList();
     ~XraySPOPhysicsList() override = default;
     void ConstructParticle() override;
@@ -56,7 +54,6 @@ class XraySPOPhysicsList: public G4VModularPhysicsList
     void AddRadioactiveDecay();
 
   private:
-
     XraySPOPhysicsListMessenger* fMessenger;
     G4String fEmName;
     G4VPhysicsConstructor* fEmPhysicsList;

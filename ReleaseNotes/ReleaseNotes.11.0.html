@@ -176,7 +176,7 @@ re-compilation) and a re-compilation of user applications is required.
     the "enhanced" time constants of version 10.7 are the only way to specify
     scintillation properties.</LI>
 <LI>Added protection against typos in material property names. To create a
-    user-defined material property (or material constant property), add the 
+    user-defined material property (or material constant property), add the
     <TT>createNewKey=true</TT> argument to <TT>Add(Const)Property()</TT>.</LI>
 <LI>Removed redundant optical UI commands.</LI>
 </UL>
@@ -263,7 +263,7 @@ re-compilation) and a re-compilation of user applications is required.
 <B>Analysis</B>
 <UL>
 <LI>New public functions G4VAnalysisManager::Reset() and Clear() allowing
-    resetting and deleting all allocated analysis objects and clearing 
+    resetting and deleting all allocated analysis objects and clearing
     their collections.</LI>
 <LI>Added support for n-tuple columns of string vectors via new public
     functions in G4VAnalysisManager and G4VAnalysisReader</LI>
@@ -385,7 +385,7 @@ re-compilation) and a re-compilation of user applications is required.
 <B>Examples</B>
 <UL>
 <LI><B>CaTS</B> - New application implementing a flexible and extendable
-    framework for the simulation of calorimeter and tracking detectors. 
+    framework for the simulation of calorimeter and tracking detectors.
     It also demonstrates how to use
     <A HREF="https://bitbucket.org/simoncblyth/opticks.git">Opticks</A>
     for the creation and propagation of optical photons.</LI>
@@ -456,7 +456,7 @@ to the
 <A TARGET="ext" HREF="http://cern.ch/geant4/problemreport">Geant4 Problem
 Reporting System</A>.
 
-<P> </P> 
+<P> </P>
 <A NAME="7."></A>
 <HR>
 
@@ -779,7 +779,7 @@ please refer to the corresponding History files provided in most packages):
         replaced hardwired process-sub-types 51 and 53 with new enum values
         <TT>fLowEnergyElastic</TT> and <TT>fLowEnergyIonisation</TT>.</LI>
     <LI>Improved management of array in G4PenelopeGammaConversionModel.</LI>
-    <LI>Replaced std::map with static arrays in the G4Penelope models for 
+    <LI>Replaced std::map with static arrays in the G4Penelope models for
         performance improvements.</LI>
     <LI>Removed obsolete PrintInfo() methods and self defined process SubType.</LI>
     <LI>G4IonParametrisedLossModel: use updated signature for ion ionisation.</LI>
@@ -897,12 +897,12 @@ please refer to the corresponding History files provided in most packages):
     <UL>
     <LI>G4VEmProcess, G4VEnergyLossProcess, G4EmTableType, G4EmBiasingManager,
         G4LossTableManager: updated integral approach by introduction of a
-        cross-section shape type and different actions depending on the type; 
-        added cache for cross-section and range; removed unused methods; 
+        cross-section shape type and different actions depending on the type;
+        added cache for cross-section and range; removed unused methods;
         attempt to reduce number of <TT>if</TT> operators at run time; integral
         and Spline flags are set to each process individually and not via
         G4EmParameters class.</LI>
-    <LI>G4VEmProcess, G4VEnergyLossProcess, G4VMultipleScattering, 
+    <LI>G4VEmProcess, G4VEnergyLossProcess, G4VMultipleScattering,
         G4LossTableBuilder, G4VEmModel, G4VMscModel, G4LossTableManager:
         implement and use base material approach only if base materials are defined,
         this should bring a minor speedup of the code and little reduction of memory;
@@ -1325,7 +1325,7 @@ please refer to the corresponding History files provided in most packages):
     <UL>
     <LI>G4MuNeutrinoNucleusTotXsc: new arrays for XS_eq and XS_in, now XS_tot
         is a sum of XS_qe and XS_in with A, Z and A-Z factors.</LI>
-    <LI>G4NeutronInelasticXS, G4NeutronElasticXS, G4NeutronCaptureXS, 
+    <LI>G4NeutronInelasticXS, G4NeutronElasticXS, G4NeutronCaptureXS,
         G4ParticleInelasticXS, GammaNuclearXS : in the method BuildPhysicsTable(),
         replaced loop over material-cut-couple with a direct loop over all
         elements; partially move initialisation of local variables to headers.</LI>
@@ -1345,12 +1345,12 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4UPiNuclearCrossSection, G4ComponentSAIDTotalXS: substituted use of
         deprecated G4LPhysicsFreeVector by G4PhysicsFreeVector.</LI>
     <LI>G4UPiNuclearCrossSection: disabled Spline interpolation.</LI>
-    <LI>G4IsotopeList: extended list of isotopes to cover all data for 
+    <LI>G4IsotopeList: extended list of isotopes to cover all data for
         neutrons, protons, and gamma.</LI>
     <LI>G4GammaNuclearXS: new version of the code, based on IAEA/PD-2019.
         Improved isotope cross-section.
         Co-working with new data set G4PARTICLEXS-4.0.</LI>
-    <LI>G4IsotopeList: extended from Zmax=92 to Zmax=94; do not use zero 
+    <LI>G4IsotopeList: extended from Zmax=92 to Zmax=94; do not use zero
         values for 'amin' and 'amax' for all Z; this is needed for
         migration to the new dataset G4PARTICLEXS4.0.</LI>
     <LI>G4NeutronInelasticXS, G4NeutronElasticXS, G4NeutronCaptureXS,
@@ -1358,7 +1358,7 @@ please refer to the corresponding History files provided in most packages):
         use the check (amin[Z]==amax[Z]).</LI>
     <LI>G4ElNuclearSFcs: e-A cross-section according to structure function
         approach by corrections of CHIPS cross-sections.</LI>
-    <LI>G4CrossSectionDataSetRegistry: improved debug printout and not use 
+    <LI>G4CrossSectionDataSetRegistry: improved debug printout and not use
         CrossSectionFactory for XS.</LI>
     <LI>Clean-up access to data.</LI>
     <LI>Code cleanup.</LI>
@@ -1411,7 +1411,7 @@ please refer to the corresponding History files provided in most packages):
         G4AntiSigmaMinusInelasticProcess, G4SigmaMinusInelasticProcess,
         G4AntiSigmaPlusInelasticProcess, G4SigmaPlusInelasticProcess,
         G4AntiTritonInelasticProcess, G4TritonInelasticProcess,
-        G4AntiXiMinusInelasticProcess, G4XiMinusInelasticProcess, 
+        G4AntiXiMinusInelasticProcess, G4XiMinusInelasticProcess,
         G4AntiXiZeroInelasticProcess, G4XiZeroInelasticProcess,
         G4IonInelasticProcess, G4KaonMinusInelasticProcess,
         G4KaonPlusInelasticProcess, G4KaonZeroLInelasticProcess,
@@ -1434,7 +1434,7 @@ please refer to the corresponding History files provided in most packages):
     <UL>
     <LI>G4Fragment, G4KineticTrack, G4HadSecondary, G4ReactionProduct: introduced
         consistent naming of the Set/Get methods for the creator model ID.</LI>
-    <LI>G4DecayKineticTracks, G4KineticTrack, G4DecayStrongResonances: 
+    <LI>G4DecayKineticTracks, G4KineticTrack, G4DecayStrongResonances:
         propagate correctly the information regarding the creator model ID.</LI>
     <LI>G4Nucleus: rewritten method GetBiasedThermalNucleus() according to the
         sampling of the Velocity of the Target nucleus (SVT) algorithm.
@@ -1594,7 +1594,7 @@ please refer to the corresponding History files provided in most packages):
         with G4ComponentGGNuclNuclXsc. Replaced GetIsoCrossSection() with
         GetElementCrossSection(). Migrated to the new version of
         G4PhysicsModelCatalog.</LI>
-    <LI>G4QMDNucleus::CalEnergyAndAngularMomentumInCM(): fix to move constant 'hbc' 
+    <LI>G4QMDNucleus::CalEnergyAndAngularMomentumInCM(): fix to move constant 'hbc'
         outside of sqrt() in angular momentum calculation.</LI>
     </UL></LI>
 <LI><B>Radioactive Decay</B>
@@ -1623,7 +1623,7 @@ please refer to the corresponding History files provided in most packages):
         Based on
         <A HREF="https://github.com/Geant4/geant4/pull/26">Github PR #26</A>.</LI>
     <LI>Use proper enum interface for G4String::strip().</LI>
-    <LI>Removed obsolete classes G4RadioactiveDecayBase and 
+    <LI>Removed obsolete classes G4RadioactiveDecayBase and
         G4RadioactiveDecayBaseMessenger.</LI>
     <LI>Removed deprecated UI commands in messengers.</LI>
     <LI>Updated build scripts and header includes.</LI>
@@ -1719,7 +1719,7 @@ please refer to the corresponding History files provided in most packages):
     flag.</LI>
 <LI>G4NistMaterialBuilder: removed unused argument <TT>isotopes</TT> from all
     methods where NIST materials are built.</LI>
-<LI>G4NistManager: adopt modifications in method signatures of 
+<LI>G4NistManager: adopt modifications in method signatures of
     G4NistMaterialBuilder but keep own method signatures unchanged.</LI>
 <LI>New class G4OpticalMaterialProperties, a store for optical material
     properties.</LI>
@@ -1932,7 +1932,7 @@ please refer to the corresponding History files provided in most packages):
     <LI><U>hadron_inelastic</U>:
         <UL>
         <LI>In all constructors: printouts are controlled by verbosity level of
-            G4HadronicParameters class; 'verboseLevel' member in base class is 
+            G4HadronicParameters class; 'verboseLevel' member in base class is
             not used; G4HadronicParameters singleton is initialized in all class
             constructors; if the verbosity level is defined in class constructor,
             it is propagated to G4HadronicParameters (user may change this level
@@ -2068,7 +2068,7 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
 <LI><B>Management</B>
     <UL>
-    <LI>Added UI commands for "Special Mesh Rendering": 
+    <LI>Added UI commands for "Special Mesh Rendering":
         <TT>/vis/viewer/set/specialMeshRendering</TT> and
         <TT>/vis/viewer/set/specialMeshVolumes</TT>
         Only available with OpenGL drivers at present.</LI>
@@ -2121,7 +2121,7 @@ please refer to the corresponding History files provided in most packages):
         volumes are printed.</LI>
     <LI>G4VisCommandsCompound, G4VisCommandOpen, G4VisCommandSceneHandlerCreate:
         improved reporting of unrecognised graphics system.</LI>
-    <LI>G4VisCommandsTouchable: modified according to changes in 
+    <LI>G4VisCommandsTouchable: modified according to changes in
         G4PhysicalVolumeModel.</LI>
     <LI>G4VisCommandsSet, G4VisCommandsTouchable and G4VisCommandsViewer:
         added comment of explanation where using G4PhysicalVolumesSearchScene.</LI>
@@ -2194,7 +2194,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>As a result of Coverity warnings, improved G4PhysicalVolumeModel: clean up
         in case of found G4Mesh; hold current transform as object, not as a
         pointer.</LI>
-    <LI>G4TouchablePropertiesScene: modified according to changes in 
+    <LI>G4TouchablePropertiesScene: modified according to changes in
         G4PhysicalVolumeModel.</LI>
     <LI>Added G4Exception in default implementation of
         G4PseudoScene::ProcessVolume().</LI>
@@ -2282,7 +2282,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>Removed deprecated <TT>/vis/ogl/set/</TT> commands.</LI>
     <LI>All commands connected with a time window. Use equivalent
         <TT>/vis/viewer/set/timeWindow</TT> commands.</LI>
-    <LI><TT>/vis/ogl/set/eventsDrawInterval [N]</TT> is replaced by 
+    <LI><TT>/vis/ogl/set/eventsDrawInterval [N]</TT> is replaced by
         <TT>/vis/ogl/flushAt NthPrimitive [N]</TT>.</LI>
     <LI>Fix in G4OpenGLStoredXmViewer destructor.</LI>
     <LI>G4OpenGLWin32Viewer: fixed occasional crash with G4UIWin32 when
@@ -2460,7 +2460,7 @@ please refer to the corresponding History files provided in most packages):
     <LI><B>CaTS</B>
         <UL>
         <LI>New application implementing a flexible and extendable framework for
-            the simulation of calorimeter and tracking detectors. 
+            the simulation of calorimeter and tracking detectors.
             It also demonstrates how to use
             <A HREF="https://bitbucket.org/simoncblyth/opticks.git">Opticks</A>
             for the creation and propagation of optical photons.</LI>
@@ -2485,7 +2485,7 @@ please refer to the corresponding History files provided in most packages):
         <LI>Link to reference data and analysis scripts provided to let users
             compare simulation results to reference data.</LI>
         <LI>Added some controls to prepare DOI-look-up table.</LI>
-            If DOI look-up table is provided as a file, then it will use it. 
+            If DOI look-up table is provided as a file, then it will use it.
             If look-up table is not provided, the program will prepare the look-up
             table based on the information provided by the user (no. of crystals,
             etc).</LI>
@@ -2580,7 +2580,7 @@ please refer to the corresponding History files provided in most packages):
         <LI>Use explicit constructors and <TT>override</TT> instead of
             <TT>virtual</TT> in derived classes. Use G4 types in
             DetectorConstruction.</LI>
-        <LI>In main() do not initialize run and number of threads, let 
+        <LI>In main() do not initialize run and number of threads, let
             these be done in macro microbeam.mac.</LI>
         <LI>DetectorConstruction: use <TT>CLHEP::twopi</TT>. Avoid having
             <TT>fField</TT> pointer as class member, use G4AutoDelete
@@ -2811,10 +2811,10 @@ please refer to the corresponding History files provided in most packages):
             </UL></LI>
         <LI><B>pythia/py8decayer</B>
             <UL>
-            <LI>New example demonstrating how to outfit Pythia8-based decay features 
+            <LI>New example demonstrating how to outfit Pythia8-based decay features
                 to those resonances in Geant4 where decay tables are not implemented
                 by default. In addition, it shows how to replace existing
-                Geant4 decay tables to such resonances as tau+/- or B+/- with 
+                Geant4 decay tables to such resonances as tau+/- or B+/- with
                 the Pythia8-based ones.</LI>
             </UL></LI>
         <LI><B>userPrimaryGenerator</B>
@@ -3113,7 +3113,7 @@ please refer to the corresponding History files provided in most packages):
         <LI><B>ThreadsafeScorers</B>
            <UL>
            <LI>TSPhysicsList: removed obsolete header G4EmProcessOptions; removed
-               method SetCuts() to avoid data race, use the one from the base class; 
+               method SetCuts() to avoid data race, use the one from the base class;
                removed singleton pattern from this class as not needed.</LI>
            </UL></LI>
         </UL></LI>
@@ -3218,7 +3218,7 @@ please refer to the corresponding History files provided in most packages):
     access. The subscript operator or <TT>substr</TT> member functions
     should be used instead:
     <PRE>
-    // char x = aG4String(42);  
+    // char x = aG4String(42);
     char x = aG4String[42];
 
     // G4String s = aG4String(3,14);
@@ -3250,7 +3250,7 @@ please refer to the corresponding History files provided in most packages):
     (as <TT>std::string::insert</TT> interface):
     <PRE>
     // aG4String.prepend("foo");
-    aG4String.insert(0, "foo"); 
+    aG4String.insert(0, "foo");
     </PRE></LI>
 <LI>G4String still allows implicit conversion to <TT>const char*></TT> but this
     behaviour should be regarded as deprecated. User code should prefer to use
@@ -3280,7 +3280,7 @@ please refer to the corresponding History files provided in most packages):
     //G4String c = aG4String.strip(...);
     G4String c = G4StrUtil::rstrip_copy(aG4String); // see also G4StrUtil::{rstrip,lstrip,lstrip_copy,strip,strip_copy}
 
-    // aG4String.toLower(); 
+    // aG4String.toLower();
     G4StrUtil::to_lower(aG4String); // see also G4StrUtil::to_lower_copy
 
     // aG4String.toUpper();
@@ -3380,7 +3380,7 @@ please refer to the corresponding History files provided in most packages):
         </PRE></LI>
     <LI>For K-, replace G4KaonMinusAbsorptionBertini with:
         <PRE>
-        G4HadronStoppingProcess* kMinusAbsorption = new G4HadronicAbsorptionBertini( G4KaonMinus::Definition() ); 
+        G4HadronStoppingProcess* kMinusAbsorption = new G4HadronicAbsorptionBertini( G4KaonMinus::Definition() );
         </PRE></LI>
     <LI>For anti_proton, replace G4AntiProtonAbsorptionFritiof with:
         <PRE>
@@ -3389,7 +3389,7 @@ please refer to the corresponding History files provided in most packages):
         No replacement for G4AntiNeutronAnnihilationAtRest, just remove it.</LI>
     <LI>For Sigma-, replace G4SigmaMinusAbsorptionBertini with:
         <PRE>
-        G4HadronStoppingProcess* sigmaMinusAbsorption = new G4HadronicAbsorptionBertini( G4SigmaMinus::Definition() ); 
+        G4HadronStoppingProcess* sigmaMinusAbsorption = new G4HadronicAbsorptionBertini( G4SigmaMinus::Definition() );
         </PRE></LI>
     <LI>For anti-Sigma+, replace G4AntiSigmaPlusAbsorptionFritiof with:
         <PRE>

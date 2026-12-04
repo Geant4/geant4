@@ -34,8 +34,8 @@
 //
 //
 
-#ifndef ClusteringAlgoMessenger_h
-#define ClusteringAlgoMessenger_h 1
+#ifndef CLUSTERINGALGOMESSENGER_H
+#define CLUSTERINGALGOMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

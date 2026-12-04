@@ -1,6 +1,6 @@
 #------------------------------------------------------------------------------
 # Define library
-# We only build as a static library because we only want to use this in the 
+# We only build as a static library because we only want to use this in the
 # example applications. It also avoids issues with dylib/DLL export/import
 # and paths on some platforms.
 add_library(G4mpi STATIC
@@ -46,14 +46,14 @@ add_library(G4mpi STATIC
   analysis/src/G4RootMpiNtupleManager.cc
   analysis/src/G4RootMpiPNtupleManager.cc
 )
-target_include_directories(G4mpi 
-  PUBLIC 
+target_include_directories(G4mpi
+  PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/analysis/include>
 )
 target_link_libraries(G4mpi
   PUBLIC
-    MPI::MPI_CXX 
+    MPI::MPI_CXX
     Geant4::G4analysis
     Geant4::G4intercoms
     Geant4::G4interfaces

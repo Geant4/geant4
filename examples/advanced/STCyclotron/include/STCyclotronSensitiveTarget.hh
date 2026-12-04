@@ -27,12 +27,14 @@
 //
 // file STCyclotronSensitiveTarget.hh
 
-#ifndef STCyclotronSensitiveTarget_h
-#define STCyclotronSensitiveTarget_h 1
+#ifndef STCYCLOTRONSENSITIVETARGET_H
+#define STCYCLOTRONSENSITIVETARGET_H
+
+#include "STCyclotronDetectorConstruction.hh"
 
 #include "G4VSensitiveDetector.hh"
+
 #include <vector>
-#include "STCyclotronDetectorConstruction.hh"
 
 class G4Step;
 class G4HCofThisEvent;
@@ -40,20 +42,19 @@ class G4Track;
 
 class STCyclotronSensitiveTarget : public G4VSensitiveDetector
 {
-public:
+  public:
+    STCyclotronSensitiveTarget(G4String, STCyclotronDetectorConstruction*);
+    virtual ~STCyclotronSensitiveTarget();
 
-  STCyclotronSensitiveTarget(G4String, STCyclotronDetectorConstruction*);
-  virtual ~STCyclotronSensitiveTarget();
-  
-  //methods from base class
-   virtual G4bool ProcessHits(G4Step* step, G4TouchableHistory* history);
- 
-private:
-  STCyclotronDetectorConstruction* fDet;
-  G4int fTempTrack;
-  G4int fTempTrack1;
-  G4ThreeVector fTempVector;
-  G4double fTempEnergy;
-  G4Track* fTrack;
+    // methods from base class
+    virtual G4bool ProcessHits(G4Step* step, G4TouchableHistory* history);
+
+  private:
+    STCyclotronDetectorConstruction* fDet;
+    G4int fTempTrack;
+    G4int fTempTrack1;
+    G4ThreeVector fTempVector;
+    G4double fTempEnergy;
+    G4Track* fTrack;
 };
 #endif

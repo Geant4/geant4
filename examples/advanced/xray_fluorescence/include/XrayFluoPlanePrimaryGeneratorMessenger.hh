@@ -29,47 +29,44 @@
 //
 // History:
 // -----------
-//  02 Sep 03  Alfonso Mantero created  
+//  02 Sep 03  Alfonso Mantero created
 //
 // -------------------------------------------------------------------
 
-
-#ifndef XrayFluoPlanePrimaryGeneratorMessenger_h
-#define XrayFluoPlanePrimaryGeneratorMessenger_h 1
+#ifndef XRAYFLUOPLANEPRIMARYGENERATORMESSENGER_H
+#define XRAYFLUOPLANEPRIMARYGENERATORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
-//#include "XrayFluoPlanePrimaryGeneratorAction.hh"
+// #include "XrayFluoPlanePrimaryGeneratorAction.hh"
 
 class XrayFluoPlanePrimaryGeneratorAction;
 class G4UIcmdWithAString;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class XrayFluoPlanePrimaryGeneratorMessenger: public G4UImessenger
+class XrayFluoPlanePrimaryGeneratorMessenger : public G4UImessenger
 {
   public:
-  XrayFluoPlanePrimaryGeneratorMessenger(XrayFluoPlanePrimaryGeneratorAction*);
-  ~XrayFluoPlanePrimaryGeneratorMessenger();
-  
-  void SetNewValue(G4UIcommand*, G4String);
-  
-private:
+    XrayFluoPlanePrimaryGeneratorMessenger(XrayFluoPlanePrimaryGeneratorAction*);
+    ~XrayFluoPlanePrimaryGeneratorMessenger();
 
-  XrayFluoPlanePrimaryGeneratorAction* XrayFluoAction; 
+    void SetNewValue(G4UIcommand*, G4String);
 
-  //command to set a random impact point
-  G4UIcmdWithAString*          RndmCmd;
+  private:
+    XrayFluoPlanePrimaryGeneratorAction* XrayFluoAction;
 
- //command to choose a plane circular source
-  G4UIcmdWithAString*          RndmVert;
- 
-  //command to shot particles according to certain spectra
-  G4UIcmdWithAString*        spectrum;
+    // command to set a random impact point
+    G4UIcmdWithAString* RndmCmd;
 
- //command to shot particles from an isotropic source
-  G4UIcmdWithAString*        isoVert;
+    // command to choose a plane circular source
+    G4UIcmdWithAString* RndmVert;
+
+    // command to shot particles according to certain spectra
+    G4UIcmdWithAString* spectrum;
+
+    // command to shot particles from an isotropic source
+    G4UIcmdWithAString* isoVert;
 };
 
 #endif
-

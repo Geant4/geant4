@@ -34,59 +34,52 @@
 //
 //----------------------------------------------------------------------------
 
-#ifndef FCALCryostatVolumes_h
-#define FCALCryostatVolumes_h 1
+#ifndef FCALCRYOSTATVOLUMES_H
+#define FCALCRYOSTATVOLUMES_H
 
-#include "globals.hh"
-#include "G4LogicalVolume.hh"
 #include "FCALEMModule.hh"
 #include "FCALHadModule.hh"
 
+#include "G4LogicalVolume.hh"
+#include "globals.hh"
+
 class FCALCryostatVolumes
 {
-public:
+  public:
+    FCALCryostatVolumes();
+    ~FCALCryostatVolumes();
 
-  FCALCryostatVolumes();
-  ~FCALCryostatVolumes();
+  public:
+    G4LogicalVolume* Construct();
 
-public:
+  private:
+    G4double CryostatRMin, CryostatRMax, CryostatLenght, StartingPhi, DPhi;
 
-  G4LogicalVolume * Construct();
+    G4double InsulationRMin, InsulationRMax, InsulationLenght;
 
-private:
+    G4double LArgRMin, LArgRMax, LArgLenght;
+    G4double LArgPosX, LArgPosY, LArgPosZ;
 
-  G4double CryostatRMin, CryostatRMax, CryostatLenght, StartingPhi, DPhi;
+    G4double FrontExcluderSizeX, FrontExcluderSizeY, FrontExcluderSizeZ;
+    G4double FrontExcluderPosX, FrontExcluderPosY, FrontExcluderPosZ;
 
-  G4double InsulationRMin, InsulationRMax, InsulationLenght;
+    G4double BackExcluderSize1X, BackExcluderSize1Y, BackExcluderSize2X, BackExcluderSize2Y,
+      BackExcluderSizeZ;
+    G4double BackExcluderPosX, BackExcluderPosY, BackExcluderPosZ, BackExcluderRotX;
 
-  G4double LArgRMin, LArgRMax, LArgLenght;
-  G4double LArgPosX, LArgPosY, LArgPosZ;
+    G4double FCALEnvelopeRMin, FCALEnvelopeRMax, FCALEnvelopeLenght, FCALEnvelopeStartPhi,
+      FCALEnvelopeDPhi;
+    G4double FCALEnvelopePosX, FCALEnvelopePosY, FCALEnvelopePosZ, FCALEnvelopeRotX,
+      FCALEnvelopeRotY;
 
-  G4double FrontExcluderSizeX, FrontExcluderSizeY, FrontExcluderSizeZ;
-  G4double FrontExcluderPosX, FrontExcluderPosY, FrontExcluderPosZ;
+    G4double FCALEmModulePosX, FCALEmModulePosY, FCALEmModulePosZ;
 
-  G4double BackExcluderSize1X, BackExcluderSize1Y, 
-           BackExcluderSize2X, BackExcluderSize2Y,
-           BackExcluderSizeZ;
-  G4double BackExcluderPosX, BackExcluderPosY, BackExcluderPosZ,
-           BackExcluderRotX;
+    G4double ModuleRotZ;
 
-  G4double FCALEnvelopeRMin, FCALEnvelopeRMax, FCALEnvelopeLenght, 
-           FCALEnvelopeStartPhi, FCALEnvelopeDPhi;
-  G4double FCALEnvelopePosX, FCALEnvelopePosY, FCALEnvelopePosZ,
-           FCALEnvelopeRotX, FCALEnvelopeRotY;
+    G4double FCALHadModulePosX, FCALHadModulePosY, FCALHadModulePosZ;
 
-  G4double FCALEmModulePosX, FCALEmModulePosY, FCALEmModulePosZ;
-  
-  G4double ModuleRotZ;
-
-  G4double FCALHadModulePosX, FCALHadModulePosY, FCALHadModulePosZ;
-
-  FCALEMModule * EmModule;
-  FCALHadModule * HadModule;
-
-
+    FCALEMModule* EmModule;
+    FCALHadModule* HadModule;
 };
 
 #endif /* FCALcryostatVolumes.hh */
-

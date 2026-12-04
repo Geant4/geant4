@@ -1,8 +1,22 @@
 # Example TestEm9 History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-10-27 I. Hrivnacova (testem9-V11-04-01)
+- Centre the vertex pads and size their mother from the actual pad count,
+  removing protrusions outside the mother volume.
+- Assign distinct pad copy numbers and include the layer in vertex hit IDs.
+- Preserve macro-defined acceptance parameters at run start; disable acceptance
+  by default and restore electron references after the muon run in TestEm9.in.
+- Weight deposited energy with the pre-step weight, as in G4PSEnergyDeposit.
+Developed with assistance from OpenAI Codex.
+
+## 2026-09-28 I. Hrivnacova (testem9-V11-04-00)
+- README.md: documented cms10gev.mac, cms50gev.mac, cms_cal.mac and csi.mac.
 
 ## 2022-10-26 I. Hrivnacova (testem9-V11-00-02)
 - Removed PhysListEmStandard::verbose data member,
@@ -33,10 +47,10 @@ be used as a substitute for writing good git commit messages!
 - removed unused header
 
 18-01-21 V. Ivanchenko (testem9-V10-07-00)
-- Updated for 10.7: replaced local Physics List by clone of the 
+- Updated for 10.7: replaced local Physics List by clone of the
   default EM standard; recover analysis of process calls for the
   case of gamma general process; improved macro files
-  
+
 
 13-11-20 B. Morgan (testem9-V10-06-01)
 - Enforce use of Serial RunManager.

@@ -23,7 +23,7 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-//                       Rachid Mazini    Rachid.Mazini@cern.ch  
+//                       Rachid Mazini    Rachid.Mazini@cern.ch
 //
 //   Language:           C++
 //   Tested on:          g++
@@ -35,43 +35,36 @@
 //
 //----------------------------------------------------------------------------
 
-#ifndef FCALMaterialConsultant_h
-#define FCALMaterialConsultant_h 1
+#ifndef FCALMATERIALCONSULTANT_H
+#define FCALMATERIALCONSULTANT_H
 
-#include "G4Material.hh"
 #include "G4Element.hh"
+#include "G4Material.hh"
 #include "globals.hh"
 
-//#include "FCALParameters.hh"
+// #include "FCALParameters.hh"
 
 class FCALMaterialConsultant
 {
-public:
+  public:
+    ~FCALMaterialConsultant() { ; };
+    static FCALMaterialConsultant* GetInstance();
+    G4Material* Material(G4String);
 
-  ~FCALMaterialConsultant() {;};
-  static FCALMaterialConsultant * GetInstance();
-  G4Material * Material(G4String);
+  public:
+    static FCALMaterialConsultant* theFCALMaterialConsultant;
+    FCALMaterialConsultant();
 
-public:
-  static FCALMaterialConsultant * theFCALMaterialConsultant;
-  FCALMaterialConsultant();
+  private:
+    G4Element *elH, *elD, *elHe, *elLi, *elBe, *elC, *elN;
+    G4Element *elNe, *elAl, *elFe, *elCu, *elW, *elPb, *elU, *elO;
+    G4Element *elCa, *elNa, *elSi;
 
-private:
-
-  G4Element *elH, *elD, *elHe, *elLi, *elBe, *elC, *elN;
-  G4Element *elNe, *elAl, *elFe, *elCu, *elW, *elPb, *elU, *elO;
-  G4Element *elCa, *elNa, *elSi;
-
-  G4Material *Aluminium, *Iron, *Copper, *Tungsten, *Lead;
-  G4Material *Air, *RhoaCell, *Vacuum, *CO2, *ArgonGas, *ShieldingConcrete;
-  G4Material *Polystyrene, *StainlessSteel, *Nickel, *LiquidArgon;
-  G4Material *Kapton, *FCAL1CuArKap, *FCAL1CuAr, *FCAL2CuArKap;
-  G4Material *FCAL2WFeNi, *FCAL2WFeNiCuAr, *MWPCArCO2;
- 
+    G4Material *Aluminium, *Iron, *Copper, *Tungsten, *Lead;
+    G4Material *Air, *RhoaCell, *Vacuum, *CO2, *ArgonGas, *ShieldingConcrete;
+    G4Material *Polystyrene, *StainlessSteel, *Nickel, *LiquidArgon;
+    G4Material *Kapton, *FCAL1CuArKap, *FCAL1CuAr, *FCAL2CuArKap;
+    G4Material *FCAL2WFeNi, *FCAL2WFeNiCuAr, *MWPCArCO2;
 };
 
-#endif   /* FCALMaterialConsultant.hh */
-
-
-
-
+#endif /* FCALMaterialConsultant.hh */

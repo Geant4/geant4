@@ -25,95 +25,99 @@
 //
 
 #ifdef _WIN32
-  // Disable a warning in Boost program_options headers:
-  // inconsistent linkage in program_options/variables_map.hpp
-  #pragma warning ( disable : 4273 )
-  #define popen _popen
-  #define pclose _pclose 
-  #define fileno _fileno 
-  #include <stdlib.h>
+// Disable a warning in Boost program_options headers:
+// inconsistent linkage in program_options/variables_map.hpp
+#  pragma warning(disable : 4273)
+#  define popen _popen
+#  define pclose _pclose
+#  define fileno _fileno
+#  include <stdlib.h>
 #endif
 
 // Include files----------------------------------------------------------------
-#include <vector>
-#include <string>
-#include <iostream>
 #include <fstream>
+#include <iostream>
+#include <string>
+#include <vector>
 
 // LibSymbolinfo----------------------------------------------------------------
 #if !defined(AFX_LIBSYMBOLINFO_H__1A7003B4_BA53_11D1_AE46_1CFB51000000__INCLUDED_)
-#define AFX_LIBSYMBOLINFO_H__1A7003B4_BA53_11D1_AE46_1CFB51000000__INCLUDED_
+#  define AFX_LIBSYMBOLINFO_H__1A7003B4_BA53_11D1_AE46_1CFB51000000__INCLUDED_
 
-#if _MSC_VER >= 1000
-#pragma once
-#endif // _MSC_VER >= 1000
+#  if _MSC_VER >= 1000
+#    pragma once
+#  endif  // _MSC_VER >= 1000
 
-#include <string>
-#include <iostream>
+#  include <assert.h>
+#  include <stdio.h>
+#  include <windows.h>
 
-#include <stdio.h>
-#include <assert.h>
-#include <windows.h>
+#  include <iostream>
+#  include <string>
 
-class CLibSymbolInfo  
+class CLibSymbolInfo
 {
-public:
-  CLibSymbolInfo();
-  virtual ~CLibSymbolInfo();
-  BOOL DumpSymbols(LPTSTR lpszLibPathName, std::ostream& pFile);
-  std::string GetLastError() const;
+  public:
 
-protected:
-  std::string m_strResultsString;
-  std::string m_strErrorMsg;
+    CLibSymbolInfo();
+    virtual ~CLibSymbolInfo();
+    BOOL DumpSymbols(LPTSTR lpszLibPathName, std::ostream& pFile);
+    std::string GetLastError() const;
 
-  BOOL Dump(LPTSTR lpszLibPathName, std::ostream& pFile); 
-  BOOL IsRegularLibSymbol( PSTR pszSymbolName );
-  BOOL IsFiltedSymbol( std::string& pszSymbolName );
-  DWORD ConvertBigEndian(DWORD bigEndian);
+  protected:
+
+    std::string m_strResultsString;
+    std::string m_strErrorMsg;
+
+    BOOL Dump(LPTSTR lpszLibPathName, std::ostream& pFile);
+    BOOL IsRegularLibSymbol(PSTR pszSymbolName);
+    BOOL IsFiltedSymbol(std::string& pszSymbolName);
+    DWORD ConvertBigEndian(DWORD bigEndian);
 };
 
-enum errMMF {   errMMF_NoError, errMMF_FileOpen,
-                errMMF_FileMapping, errMMF_MapView };
+enum errMMF
+{
+  errMMF_NoError,
+  errMMF_FileOpen,
+  errMMF_FileMapping,
+  errMMF_MapView
+};
 
 class MEMORY_MAPPED_FILE
 {
-  public:   
-  MEMORY_MAPPED_FILE( PSTR pszFileName );
-  ~MEMORY_MAPPED_FILE(void);
-    
-  PVOID   GetBase( void ){ return m_pMemoryMappedFileBase; }
-  DWORD   GetFileSize( void ){ return m_cbFile; }
-  BOOL    IsValid( void ) { return errMMF_NoError == m_errCode; } 
-  errMMF  GetErrorType(){ return m_errCode; }
+  public:
+
+    MEMORY_MAPPED_FILE(PSTR pszFileName);
+    ~MEMORY_MAPPED_FILE(void);
+
+    PVOID GetBase(void) { return m_pMemoryMappedFileBase; }
+    DWORD GetFileSize(void) { return m_cbFile; }
+    BOOL IsValid(void) { return errMMF_NoError == m_errCode; }
+    errMMF GetErrorType() { return m_errCode; }
 
   private:
 
-  HANDLE      m_hFile;
-  HANDLE      m_hFileMapping; // Handle of memory mapped file
-  PVOID       m_pMemoryMappedFileBase;
-  DWORD       m_cbFile;
-  errMMF      m_errCode;  
+    HANDLE m_hFile;
+    HANDLE m_hFileMapping;  // Handle of memory mapped file
+    PVOID m_pMemoryMappedFileBase;
+    DWORD m_cbFile;
+    errMMF m_errCode;
 };
 
 typedef MEMORY_MAPPED_FILE* PMEMORY_MAPPED_FILE;
 
-#endif // !defined(AFX_LIBSYMBOLINFO_H__1A7003B4_BA53_11D1_AE46_1CFB51000000__INCLUDED_)
+#endif  // !defined(AFX_LIBSYMBOLINFO_H__1A7003B4_BA53_11D1_AE46_1CFB51000000__INCLUDED_)
 
 using namespace std;
 
-#define MakePtr( cast, ptr, addValue ) (cast)( (DWORD_PTR)(ptr) + (DWORD_PTR)(addValue))
+#define MakePtr(cast, ptr, addValue) (cast)((DWORD_PTR)(ptr) + (DWORD_PTR)(addValue))
 
 /////////////////////////////////////////////////////////////////////////////
 // CLibSymbolInfo
 
-CLibSymbolInfo::CLibSymbolInfo()
-{
-}
+CLibSymbolInfo::CLibSymbolInfo() {}
 
-CLibSymbolInfo::~CLibSymbolInfo()
-{
-}
+CLibSymbolInfo::~CLibSymbolInfo() {}
 
 //=============================================================================
 // Function: DumpSymbols
@@ -129,14 +133,15 @@ CLibSymbolInfo::~CLibSymbolInfo()
 //=============================================================================
 BOOL CLibSymbolInfo::DumpSymbols(LPTSTR lpszLibPathName, ostream& pFile)
 {
-  if(lpszLibPathName == NULL || pFile.bad() ) {
+  if (lpszLibPathName == NULL || pFile.bad())
+  {
     assert(lpszLibPathName != NULL);
     assert(pFile.good());
     m_strErrorMsg.assign("NULL <lpszLibPathName> or Invalid file handle.");
     return FALSE;
   }
 
-  if(!Dump(lpszLibPathName, pFile))  return FALSE;
+  if (!Dump(lpszLibPathName, pFile)) return FALSE;
   return TRUE;
 }
 
@@ -151,15 +156,16 @@ BOOL CLibSymbolInfo::DumpSymbols(LPTSTR lpszLibPathName, ostream& pFile)
 // Depending on the value specified in <m_bDump>/<m_bGrep> the routine dumps/greps
 // the symbo info.
 //=============================================================================
-BOOL CLibSymbolInfo::Dump(LPTSTR lpszLibPathName, ostream& pFile) 
+BOOL CLibSymbolInfo::Dump(LPTSTR lpszLibPathName, ostream& pFile)
 {
   string sBuff;
   MEMORY_MAPPED_FILE libFile(lpszLibPathName);
-        
+
   // Ensure that the file mapping worked
-  if( FALSE == libFile.IsValid() ) {
-        m_strErrorMsg = "Unable to access file ";
-    m_strErrorMsg+= lpszLibPathName;
+  if (FALSE == libFile.IsValid())
+  {
+    m_strErrorMsg = "Unable to access file ";
+    m_strErrorMsg += lpszLibPathName;
     return FALSE;
   }
   // All COFF libraries start with the string "!<arch>\n".  Verify that this
@@ -167,53 +173,54 @@ BOOL CLibSymbolInfo::Dump(LPTSTR lpszLibPathName, ostream& pFile)
 
   PSTR pArchiveStartString = (PSTR)libFile.GetBase();
 
-  if ( 0 != strncmp( pArchiveStartString, IMAGE_ARCHIVE_START,
-                       IMAGE_ARCHIVE_START_SIZE )  )  {
-      m_strErrorMsg.assign("Not a valid COFF LIB file.");
-        return FALSE;
+  if (0 != strncmp(pArchiveStartString, IMAGE_ARCHIVE_START, IMAGE_ARCHIVE_START_SIZE))
+  {
+    m_strErrorMsg.assign("Not a valid COFF LIB file.");
+    return FALSE;
   }
-    
+
   // Point to the first archive member.  This entry contains the LIB symbols,
   // and immediately follows the archive start string ("!<arch>\n")
   PIMAGE_ARCHIVE_MEMBER_HEADER pMbrHdr;
-  pMbrHdr = MakePtr( PIMAGE_ARCHIVE_MEMBER_HEADER, pArchiveStartString,
-                     IMAGE_ARCHIVE_START_SIZE );
+  pMbrHdr = MakePtr(PIMAGE_ARCHIVE_MEMBER_HEADER, pArchiveStartString, IMAGE_ARCHIVE_START_SIZE);
 
   // First DWORD after this member header is a symbol count
   PDWORD pcbSymbols = (PDWORD)(pMbrHdr + 1);  // Pointer math!
 
   // The symbol count is stored in big endian format, so adjust as
   // appropriate for the target architecture
-  DWORD cSymbols = ConvertBigEndian( *pcbSymbols );
+  DWORD cSymbols = ConvertBigEndian(*pcbSymbols);
 
   // Following the symbol count is an array of offsets to archive members
   // (essentially, embedded .OBJ files)
-  PDWORD pMemberOffsets = pcbSymbols + 1;     // Pointer math!
+  PDWORD pMemberOffsets = pcbSymbols + 1;  // Pointer math!
 
   // Following the array of member offsets is an array of offsets to symbol
   // names.
-  PSTR pszSymbolName = MakePtr( PSTR, pMemberOffsets, 4 * cSymbols );
+  PSTR pszSymbolName = MakePtr(PSTR, pMemberOffsets, 4 * cSymbols);
 
   //
   // Loop through every symbol in the first archive member
-  //      
-  for ( unsigned i = 0; i < cSymbols; i++ )
+  //
+  for (unsigned i = 0; i < cSymbols; i++)
   {
     DWORD offset;
 
     // The offsets to the archive member that contains the symbol is stored
-    // in big endian format, so convert it appropriately.        
-    offset = ConvertBigEndian( *pMemberOffsets );
+    // in big endian format, so convert it appropriately.
+    offset = ConvertBigEndian(*pMemberOffsets);
 
     // Call DisplayLibInfoForSymbol, which figures out what kind of symbol
     // it is.  The "IsRegularLibSymbol" filters out symbols that are
     // internal to the linking process
-    if ( IsRegularLibSymbol( pszSymbolName ) ) {
+    if (IsRegularLibSymbol(pszSymbolName))
+    {
       string symbol(pszSymbolName);
-      if (IsFiltedSymbol(symbol) ) {
+      if (IsFiltedSymbol(symbol))
+      {
         pFile << symbol << endl;
-	  }
-    }            
+      }
+    }
     // Advanced to the next symbol offset and name.  The MemberOffsets
     // array has fixed length entries, while the symbol names are
     // sequential null-terminated strings
@@ -227,40 +234,35 @@ BOOL CLibSymbolInfo::Dump(LPTSTR lpszLibPathName, ostream& pFile)
 // Filters out symbols that are internal to the linking process, and which
 // the programmer never explicitly sees.
 //=============================================================================
-BOOL CLibSymbolInfo::IsRegularLibSymbol( PSTR pszSymbolName )
+BOOL CLibSymbolInfo::IsRegularLibSymbol(PSTR pszSymbolName)
 {
-  if ( 0 == strncmp( pszSymbolName, "__IMPORT_DESCRIPTOR_", 20 ) )
-      return FALSE;
+  if (0 == strncmp(pszSymbolName, "__IMPORT_DESCRIPTOR_", 20)) return FALSE;
 
-  if ( 0 == strncmp( pszSymbolName, "__NULL_IMPORT_DESCRIPTOR", 24 ) )
-      return FALSE;
-      
-  if ( strstr( pszSymbolName, "_NULL_THUNK_DATA" ) )
-      return FALSE;
-        
+  if (0 == strncmp(pszSymbolName, "__NULL_IMPORT_DESCRIPTOR", 24)) return FALSE;
+
+  if (strstr(pszSymbolName, "_NULL_THUNK_DATA")) return FALSE;
+
   return TRUE;
 }
 //=============================================================================
 // Filters out symbols that are not needed....
 //=============================================================================
-BOOL CLibSymbolInfo::IsFiltedSymbol( string& symbolName )
-{ 
-  // Filter problematic symbols for Win64  
-  if ( symbolName.substr(0,3) == "_CT" ) return FALSE;
-  if ( symbolName.substr(0,3) == "_TI" ) return FALSE;
+BOOL CLibSymbolInfo::IsFiltedSymbol(string& symbolName)
+{
+  // Filter problematic symbols for Win64
+  if (symbolName.substr(0, 3) == "_CT") return FALSE;
+  if (symbolName.substr(0, 3) == "_TI") return FALSE;
   // Filter other symbols
-  if ( symbolName.substr(0,2) == "__" ) 
+  if (symbolName.substr(0, 2) == "__") return FALSE;
+  if (symbolName.substr(0, 3) == "??_" && symbolName[3] != '0')  // Keep 'operator/='  [??_0]
     return FALSE;
-  if ( symbolName.substr(0,3) == "??_" && symbolName[3] != '0') // Keep 'operator/='  [??_0]
-    return FALSE;
-  if( symbolName[0] == '_') {
+  if (symbolName[0] == '_')
+  {
     symbolName.erase(0, 1);  // C functions ...
   }
   // Filter the internal Boost symbols
-  if (symbolName.find ("detail@boost") != string::npos )
-        return FALSE;
-  if (symbolName.find ("details@boost") != string::npos ) 
-        return FALSE;
+  if (symbolName.find("detail@boost") != string::npos) return FALSE;
+  if (symbolName.find("details@boost") != string::npos) return FALSE;
   return TRUE;
 }
 
@@ -284,78 +286,75 @@ string CLibSymbolInfo::GetLastError() const
   return m_strErrorMsg;
 }
 
+MEMORY_MAPPED_FILE::MEMORY_MAPPED_FILE(PSTR pszFileName)
+{
+  //
+  // Given a filename, the constructor opens a file handle, creates a file
+  // mapping, and maps the entire file into memory.
+  //
+  m_hFile = INVALID_HANDLE_VALUE;
+  m_hFileMapping = 0;
+  m_pMemoryMappedFileBase = 0;
+  m_cbFile = 0;
+  m_errCode = errMMF_FileOpen;  // Initial error code: not found
+                                // First get a file handle
+  m_hFile = CreateFile(pszFileName, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING,
+                       FILE_ATTRIBUTE_NORMAL, (HANDLE)0);
 
-MEMORY_MAPPED_FILE::MEMORY_MAPPED_FILE( PSTR pszFileName ) {
-
-   //
-   // Given a filename, the constructor opens a file handle, creates a file
-   // mapping, and maps the entire file into memory.
-   //
-   m_hFile = INVALID_HANDLE_VALUE;
-   m_hFileMapping = 0;
-   m_pMemoryMappedFileBase = 0;
-   m_cbFile = 0;
-   m_errCode = errMMF_FileOpen;    // Initial error code: not found
-    // First get a file handle      
-   m_hFile = CreateFile(pszFileName, GENERIC_READ, FILE_SHARE_READ, NULL,
-                       OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, (HANDLE)0);
-                   
-   if ( m_hFile == INVALID_HANDLE_VALUE )
-   {
-       m_errCode = errMMF_FileOpen;
-       return;
-   }
-    m_cbFile = ::GetFileSize( m_hFile, 0 );
-    // Now, create a file mapping   
-   m_hFileMapping = CreateFileMapping(m_hFile,NULL, PAGE_READONLY, 0, 0,NULL);
-   if ( m_hFileMapping == 0 )
-   {
-       // Oops.  Something went wrong.  Clean up.
-       CloseHandle(m_hFile);
-       m_hFile = INVALID_HANDLE_VALUE;
-       m_errCode = errMMF_FileMapping;
-       return;
-   }
-    m_pMemoryMappedFileBase = (PCHAR)MapViewOfFile( m_hFileMapping,
-                                                   FILE_MAP_READ, 0, 0, 0);
-    if ( m_pMemoryMappedFileBase == 0 )
-   {
-       // Oops.  Something went wrong.  Clean up.
-       CloseHandle(m_hFileMapping);
-       m_hFileMapping = 0;
-       CloseHandle(m_hFile);
-       m_hFile = INVALID_HANDLE_VALUE;
-       m_errCode = errMMF_MapView;
-       return;
-   }
-    m_errCode = errMMF_NoError;
+  if (m_hFile == INVALID_HANDLE_VALUE)
+  {
+    m_errCode = errMMF_FileOpen;
+    return;
+  }
+  m_cbFile = ::GetFileSize(m_hFile, 0);
+  // Now, create a file mapping
+  m_hFileMapping = CreateFileMapping(m_hFile, NULL, PAGE_READONLY, 0, 0, NULL);
+  if (m_hFileMapping == 0)
+  {
+    // Oops.  Something went wrong.  Clean up.
+    CloseHandle(m_hFile);
+    m_hFile = INVALID_HANDLE_VALUE;
+    m_errCode = errMMF_FileMapping;
+    return;
+  }
+  m_pMemoryMappedFileBase = (PCHAR)MapViewOfFile(m_hFileMapping, FILE_MAP_READ, 0, 0, 0);
+  if (m_pMemoryMappedFileBase == 0)
+  {
+    // Oops.  Something went wrong.  Clean up.
+    CloseHandle(m_hFileMapping);
+    m_hFileMapping = 0;
+    CloseHandle(m_hFile);
+    m_hFile = INVALID_HANDLE_VALUE;
+    m_errCode = errMMF_MapView;
+    return;
+  }
+  m_errCode = errMMF_NoError;
 }
 
 MEMORY_MAPPED_FILE::~MEMORY_MAPPED_FILE(void)
 {
-    // Clean up everything that was created by the constructor
-    if ( m_pMemoryMappedFileBase )
-        UnmapViewOfFile( m_pMemoryMappedFileBase );
+  // Clean up everything that was created by the constructor
+  if (m_pMemoryMappedFileBase) UnmapViewOfFile(m_pMemoryMappedFileBase);
 
-    if ( m_hFileMapping )
-        CloseHandle( m_hFileMapping );
+  if (m_hFileMapping) CloseHandle(m_hFileMapping);
 
-    if ( m_hFile != INVALID_HANDLE_VALUE )
-        CloseHandle( m_hFile ); 
+  if (m_hFile != INVALID_HANDLE_VALUE) CloseHandle(m_hFile);
 
-    m_errCode = errMMF_FileOpen;
+  m_errCode = errMMF_FileOpen;
 }
 
-namespace windef {
-  void usage(){
-    cerr << "Usage: genwindef [-l <dllname>] [-o <output-file> | exports.def]  <obj or lib filenames>" << endl;
-    exit(1);
-  }
+namespace windef
+{
+void usage()
+{
+  cerr << "Usage: genwindef [-l <dllname>] [-o <output-file> | exports.def]  <obj or lib filenames>"
+       << endl;
+  exit(1);
 }
-
+}  // namespace windef
 
 //--- Command main program-----------------------------------------------------
-int main ( int argc, char** argv )
+int main(int argc, char** argv)
 //-----------------------------------------------------------------------------
 {
   string outfile("exports.def");
@@ -366,31 +365,37 @@ int main ( int argc, char** argv )
   int arg;
   if (argc < 3) windef::usage();
   arg = 1;
-  while (argv[arg][0] == '-') {
-    if (strcmp(argv[arg], "--") == 0) {
+  while (argv[arg][0] == '-')
+  {
+    if (strcmp(argv[arg], "--") == 0)
+    {
       windef::usage();
-    } 
-    else if (strcmp(argv[arg], "-l") == 0) {
-      arg++; 
+    }
+    else if (strcmp(argv[arg], "-l") == 0)
+    {
+      arg++;
       if (arg == argc) windef::usage();
       library = argv[arg];
-    } 
-    else if (strcmp(argv[arg], "-o") == 0) {
-      arg++; 
+    }
+    else if (strcmp(argv[arg], "-o") == 0)
+    {
+      arg++;
       if (arg == argc) windef::usage();
       outfile = argv[arg];
-    } 
+    }
     arg++;
   }
   if (arg == argc) windef::usage();
-  for (arg; arg < argc; arg++) {
-     objfiles += argv[arg];
-     if( arg+1 < argc) objfiles += " ";
+  for (arg; arg < argc; arg++)
+  {
+    objfiles += argv[arg];
+    if (arg + 1 < argc) objfiles += " ";
   }
 
   CLibSymbolInfo libsymbols;
   ofstream out(outfile.c_str());
-  if(out.fail()) {
+  if (out.fail())
+  {
     cerr << "windef: Error opening file " << outfile << endl;
     return 1;
   }
@@ -400,7 +405,6 @@ int main ( int argc, char** argv )
   libsymbols.DumpSymbols(const_cast<char*>(objfiles.c_str()), out);
 
   out.close();
-
 
   return 0;
 }

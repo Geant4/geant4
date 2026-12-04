@@ -42,6 +42,7 @@
 
 #include <algorithm>
 #include <map>
+#include <unordered_set>
 #include <vector>
 
 class G4ProductionCuts;
@@ -249,15 +250,31 @@ class G4Region
 
     /**
      * Sets the world physical volume if the region belongs to this world.
-     * If 'wp' pointer is null, resets the pointer.
+     * If 'wp' pointer is null, resets the world pointer and returns false.
+     * Returns true if 'wp' is non-null and the region belongs to it,
+     * false otherwise.
      */
-    void SetWorld(G4VPhysicalVolume* wp);
+    G4bool SetWorld(G4VPhysicalVolume* wp);
+
+    /**
+     * Sets the world physical volume without checking that the region
+     * belongs to it.
+     */
+    inline void SetWorldPhysical(G4VPhysicalVolume* wp);
 
     /**
      * Returns whether the region belongs to the given physical volume 'pv'
-     * (recursively scanned to the bottom of the hierarchy).
+     * (scanned to the bottom of the hierarchy, each logical volume once,
+     * stopping at the first volume found in this region).
      */
     G4bool BelongsTo(G4VPhysicalVolume* pv) const;
+
+    /**
+     * Adds the regions of all logical volumes below 'top', including 'top',
+     * to 'regions'. Each logical volume is visited once.
+     */
+    static void CollectRegions(const G4LogicalVolume* top,
+                               std::unordered_set<const G4Region*>& regions);
 
     /**
      * Returns a region that contains this region. Otherwise null returned.
@@ -284,6 +301,13 @@ class G4Region
      * Returns the instance ID for multi-threading.
      */
     inline G4int GetInstanceID() const;
+
+    /**
+     * Returns whether this region's split-data entry is allocated in the
+     * current thread. Kept out-of-line to access splitter static data only
+     * within the geometry library in Windows DLL builds.
+     */
+    G4bool HasSubInstance() const;
 
     /**
      * Returns the private data instance manager for multi-threading.

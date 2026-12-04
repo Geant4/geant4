@@ -24,53 +24,55 @@
 // ********************************************************************
 //
 
-#include "eRositaActionInitialization.hh"
-#include "eRositaDetectorConstruction.hh"
 #include "eRositaPrimaryGeneratorAction.hh"
 
-#include "globals.hh"
-#include "G4SystemOfUnits.hh"
+#include "eRositaActionInitialization.hh"
+#include "eRositaDetectorConstruction.hh"
+
 #include "G4Event.hh"
+#include "G4ParticleDefinition.hh"
 #include "G4ParticleGun.hh"
 #include "G4ParticleTable.hh"
-#include "G4ParticleDefinition.hh"
+#include "G4SystemOfUnits.hh"
+#include "globals.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 eRositaPrimaryGeneratorAction::eRositaPrimaryGeneratorAction()
 {
-    constexpr auto NUMBER_OF_PARTICLES{1};
-    particleGun = new G4ParticleGun(NUMBER_OF_PARTICLES);
+  constexpr auto NUMBER_OF_PARTICLES{1};
+  particleGun = new G4ParticleGun(NUMBER_OF_PARTICLES);
 
-    // default particle
-    auto *particleTable = G4ParticleTable::GetParticleTable();
-    auto *particle = particleTable->FindParticle("proton");
+  // default particle
+  auto* particleTable = G4ParticleTable::GetParticleTable();
+  auto* particle = particleTable->FindParticle("proton");
 
-    constexpr auto PARTICLE_ENERGY{100.0 * MeV};
-    particleGun->SetParticleDefinition(particle);
-    particleGun->SetParticleMomentumDirection(G4ThreeVector(momentumDirectionX, momentumDirectionY, momentumDirectionZ));
-    particleGun->SetParticleEnergy(PARTICLE_ENERGY);
+  constexpr auto PARTICLE_ENERGY{100.0 * MeV};
+  particleGun->SetParticleDefinition(particle);
+  particleGun->SetParticleMomentumDirection(
+    G4ThreeVector(momentumDirectionX, momentumDirectionY, momentumDirectionZ));
+  particleGun->SetParticleEnergy(PARTICLE_ENERGY);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 eRositaPrimaryGeneratorAction::~eRositaPrimaryGeneratorAction()
 {
-    delete particleGun;
+  delete particleGun;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void eRositaPrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
 {
-    constexpr auto INITIAL_POSITION_X{0.0 * cm};
-    constexpr auto INITIAL_POSITION_Y{2.25 * cm};
-    constexpr auto INITIAL_POSITION_Z{4.0 * cm};
-    
-    positionX = INITIAL_POSITION_X;
-    positionY = INITIAL_POSITION_Y;
-    positionZ = INITIAL_POSITION_Z;
+  constexpr auto INITIAL_POSITION_X{0.0 * cm};
+  constexpr auto INITIAL_POSITION_Y{2.25 * cm};
+  constexpr auto INITIAL_POSITION_Z{4.0 * cm};
 
-    particleGun->SetParticlePosition(G4ThreeVector(positionX, positionY, positionZ));
-    particleGun->GeneratePrimaryVertex(event);
+  positionX = INITIAL_POSITION_X;
+  positionY = INITIAL_POSITION_Y;
+  positionZ = INITIAL_POSITION_Z;
+
+  particleGun->SetParticlePosition(G4ThreeVector(positionX, positionY, positionZ));
+  particleGun->GeneratePrimaryVertex(event);
 }

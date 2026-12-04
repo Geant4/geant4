@@ -27,21 +27,20 @@
 // Authors (since 2007): S. Guatelli,University of Wollongong, Australia
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
-#ifndef G4MIRDRightScapula_h
-#define G4MIRDRightScapula_h 1
+#ifndef G4MIRDRIGHTSCAPULA_H
+#define G4MIRDRIGHTSCAPULA_H
 
-#include "G4VPhysicalVolume.hh"
 #include "G4VOrgan.hh"
+#include "G4VPhysicalVolume.hh"
 class G4VPhysicalVolume;
 class G4LogicalVolume;
 
-class G4MIRDRightScapula:public G4VOrgan
+class G4MIRDRightScapula : public G4VOrgan
 {
-public:
-
-  G4MIRDRightScapula() = default;
-  ~G4MIRDRightScapula() override = default;
-  G4VPhysicalVolume* Construct(const G4String&,G4VPhysicalVolume*,
-				const G4String&, G4bool, G4bool) override;
+  public:
+    G4MIRDRightScapula() = default;
+    ~G4MIRDRightScapula() override = default;
+    G4VPhysicalVolume* Construct(const G4String&, G4VPhysicalVolume*, const G4String&, G4bool,
+                                 G4bool) override;
 };
 #endif

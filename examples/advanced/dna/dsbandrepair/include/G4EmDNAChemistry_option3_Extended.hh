@@ -27,14 +27,14 @@
 /// \file G4EmDNAChemistry_option3_Extended.hh
 /// \brief Definition of the G4EmDNAChemistry_option3_Extended class
 
-#ifndef G4EmDNAChemistry_option3_Extended_h
-#define G4EmDNAChemistry_option3_Extended_h 1
+#ifndef G4EMDNACHEMISTRY_OPTION3_EXTENDED_H
+#define G4EMDNACHEMISTRY_OPTION3_EXTENDED_H
 
 #include "G4EmDNAChemistry_option3.hh"
 
-class G4EmDNAChemistry_option3_Extended: public G4EmDNAChemistry_option3
+class G4EmDNAChemistry_option3_Extended : public G4EmDNAChemistry_option3
 {
-public:
+  public:
     using G4EmDNAChemistry_option3::G4EmDNAChemistry_option3;
     void ConstructParticle() override;
     void ConstructReactionTable(G4DNAMolecularReactionTable* reactionTable) override;

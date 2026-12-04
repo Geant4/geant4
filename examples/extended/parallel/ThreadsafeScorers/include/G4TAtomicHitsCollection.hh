@@ -39,8 +39,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef G4TAtomicHitsCollection_h
-#define G4TAtomicHitsCollection_h 1
+#ifndef G4TATOMICHITSCOLLECTION_H
+#define G4TATOMICHITSCOLLECTION_H
 
 #include "G4Allocator.hh"
 #include "G4AutoLock.hh"
@@ -94,6 +94,7 @@ class G4TAtomicHitsCollection : public G4VHitsCollection
     G4TAtomicHitsCollection(G4String detName, G4String colNam);
 
     // constructor.
+
   public:
     virtual ~G4TAtomicHitsCollection();
     G4bool operator==(const G4TAtomicHitsCollection<T>& right) const;

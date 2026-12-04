@@ -33,8 +33,8 @@
 /// - fEkin, fEncoding, fPos
 ///
 
-#ifndef GB03HodoHit_h
-#define GB03HodoHit_h 1
+#ifndef GB03HODOHIT_H
+#define GB03HODOHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"
@@ -95,7 +95,8 @@ extern G4ThreadLocal G4Allocator<GB03HodoHit>* GB03HodoHitAllocator;
 
 inline void* GB03HodoHit::operator new(size_t)
 {
-  if (GB03HodoHitAllocator == nullptr) {
+  if (GB03HodoHitAllocator == nullptr)
+  {
     GB03HodoHitAllocator = new G4Allocator<GB03HodoHit>;
   }
   void* hit;

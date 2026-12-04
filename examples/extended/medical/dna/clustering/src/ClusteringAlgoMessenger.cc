@@ -104,19 +104,24 @@ ClusteringAlgoMessenger::~ClusteringAlgoMessenger()
 
 void ClusteringAlgoMessenger::SetNewValue(G4UIcommand* pCommand, G4String pNewValue)
 {
-  if (pCommand == fpMinPtsCmd) {
+  if (pCommand == fpMinPtsCmd)
+  {
     fpClusteringAlgo->SetMinPts(fpMinPtsCmd->GetNewIntValue(pNewValue));
   }
-  if (pCommand == fpProbCmd) {
+  if (pCommand == fpProbCmd)
+  {
     fpClusteringAlgo->SetSPointsProb(fpProbCmd->GetNewDoubleValue(pNewValue));
   }
-  if (pCommand == fpEpsCmd) {
+  if (pCommand == fpEpsCmd)
+  {
     fpClusteringAlgo->SetEps(fpEpsCmd->GetNewDoubleValue(pNewValue));
   }
-  if (pCommand == fpEminCmd) {
+  if (pCommand == fpEminCmd)
+  {
     fpClusteringAlgo->SetEMinDamage(fpEminCmd->GetNewDoubleValue(pNewValue));
   }
-  if (pCommand == fpEmaxCmd) {
+  if (pCommand == fpEmaxCmd)
+  {
     fpClusteringAlgo->SetEMaxDamage(fpEmaxCmd->GetNewDoubleValue(pNewValue));
   }
 }

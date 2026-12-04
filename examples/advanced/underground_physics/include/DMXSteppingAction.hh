@@ -33,18 +33,17 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // SteppingAction header
 // --------------------------------------------------------------
 
-#ifndef DMXSteppingAction_h
-#define DMXSteppingAction_h 1
+#ifndef DMXSTEPPINGACTION_H
+#define DMXSTEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"
-
 
 class DMXSteppingActionMessenger;
 class DMXEventAction;
@@ -61,24 +60,22 @@ class DMXSteppingAction : public G4UserSteppingAction
     virtual void UserSteppingAction(const G4Step*);
 
   public:
-    void SetColourNeutronFlag(G4String val)      {colourNeutronFlag     =val;};
-    void SetColourGammaFlag(G4String val)        {colourGammaFlag       =val;};
-    void SetColourOpticalFlag(G4String val)      {colourOpticalFlag     =val;};
-    void SetColourChargedPlusFlag(G4String val)  {colourChargedPlusFlag =val;};
-    void SetColourChargedMinusFlag(G4String val) {colourChargedMinusFlag=val;};
+    void SetColourNeutronFlag(G4String val) { colourNeutronFlag = val; };
+    void SetColourGammaFlag(G4String val) { colourGammaFlag = val; };
+    void SetColourOpticalFlag(G4String val) { colourOpticalFlag = val; };
+    void SetColourChargedPlusFlag(G4String val) { colourChargedPlusFlag = val; };
+    void SetColourChargedMinusFlag(G4String val) { colourChargedMinusFlag = val; };
 
   private:
-    G4String                    colourNeutronFlag;
-    G4String                    colourGammaFlag;
-    G4String                    colourOpticalFlag;
-    G4String                    colourChargedPlusFlag;
-    G4String                    colourChargedMinusFlag;
+    G4String colourNeutronFlag;
+    G4String colourGammaFlag;
+    G4String colourOpticalFlag;
+    G4String colourChargedPlusFlag;
+    G4String colourChargedMinusFlag;
 
-    DMXSteppingActionMessenger*  steppingMessenger;
+    DMXSteppingActionMessenger* steppingMessenger;
 
-    const DMXEventAction*  evtAction;  //pointer to event action
-
-
+    const DMXEventAction* evtAction;  // pointer to event action
 };
 
 #endif

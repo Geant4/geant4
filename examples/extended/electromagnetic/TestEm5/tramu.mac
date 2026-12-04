@@ -9,23 +9,23 @@
 /control/verbose 2
 /run/verbose 2
 #
-/testem/det/setAbsMat Iron   
-/testem/det/setAbsThick 3 m  
+/testem/det/setAbsMat Iron
+/testem/det/setAbsThick 3 m
 /testem/det/setAbsYZ    3 m
 #
 ###/testem/phys/addPhysics emstandard_opt3
 /testem/phys/addPhysics local
 #
 /run/setCut 1 mm
-#    
+#
 /run/initialize
 #
 /testem/gun/setDefault
-/gun/particle mu+ 
+/gun/particle mu+
 /gun/energy 1 TeV
 #
 /analysis/setFileName tramu/local
-/analysis/h1/set 10  100  950 1000 GeV	#energy at exit  
+/analysis/h1/set 10  100  950 1000 GeV	#energy at exit
 #
 /testem/stack/killSecondaries
 #

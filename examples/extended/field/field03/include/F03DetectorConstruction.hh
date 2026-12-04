@@ -26,14 +26,14 @@
 /// \file F03DetectorConstruction.hh
 /// \brief Definition of the F03DetectorConstruction class
 
-#ifndef F03DetectorConstruction_h
-#define F03DetectorConstruction_h 1
-
-#include "G4VUserDetectorConstruction.hh"
-#include "G4Cache.hh"
-#include "G4ThreeVector.hh"
+#ifndef F03DETECTORCONSTRUCTION_H
+#define F03DETECTORCONSTRUCTION_H
 
 #include "CLHEP/Units/SystemOfUnits.h"
+
+#include "G4Cache.hh"
+#include "G4ThreeVector.hh"
+#include "G4VUserDetectorConstruction.hh"
 
 class G4Tubs;
 class G4LogicalVolume;
@@ -131,8 +131,8 @@ class F03DetectorConstruction : public G4VUserDetectorConstruction
 
     G4int fFoilNumber = 2;
 
-    G4ThreeVector fFieldVector = {3.3*CLHEP::tesla, 0., 0.};
-    G4ThreeVector fLocalFieldVector = {3.3*CLHEP::tesla, 0., 0.};
+    G4ThreeVector fFieldVector = {3.3 * CLHEP::tesla, 0., 0.};
+    G4ThreeVector fLocalFieldVector = {3.3 * CLHEP::tesla, 0., 0.};
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

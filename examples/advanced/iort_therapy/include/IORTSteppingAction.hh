@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -37,12 +37,12 @@
 //
 //   *Corresponding author, email to carlo.casarino@polooncologicocefalu.it
 //////////////////////////////////////////////////////////////////////////////////////////////
-#ifndef IORTSteppingAction_h
-#define IORTSteppingAction_h 1
+#ifndef IORTSTEPPINGACTION_H
+#define IORTSTEPPINGACTION_H
 
-#include "G4UserSteppingAction.hh"
 #include "G4Event.hh"
 #include "G4EventManager.hh"
+#include "G4UserSteppingAction.hh"
 #include "G4ios.hh"
 #include "globals.hh"
 
@@ -51,10 +51,10 @@ class IORTSteppingMessenger;
 
 class IORTSteppingAction : public G4UserSteppingAction
 {
-public:
-  IORTSteppingAction(IORTRunAction*);
-  ~IORTSteppingAction();
-  
-  void UserSteppingAction(const G4Step*);
+  public:
+    IORTSteppingAction(IORTRunAction*);
+    ~IORTSteppingAction();
+
+    void UserSteppingAction(const G4Step*);
 };
 #endif

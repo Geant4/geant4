@@ -74,12 +74,15 @@ geant4_add_module(G4specsolids
     G4UTet.hh
     G4VCSGface.hh
     G4VCSGfaceted.hh
+    G4VCSGfaceted.icc
     G4VFacet.hh
     G4Voxelizer.hh
     G4Voxelizer.icc
     G4VTwistSurface.hh
     G4VTwistSurface.icc
+    G4VTwistSurfaceWorkspace.hh
     G4VTwistedFaceted.hh
+    G4VTwistedFaceted.icc
   SOURCES
     G4ClippablePolygon.cc
     G4Ellipsoid.cc
@@ -140,4 +143,3 @@ geant4_add_module(G4specsolids
 geant4_module_link_libraries(G4specsolids
   PUBLIC G4csg G4geometrymng G4hepnumerics G4graphics_reps G4globman G4hepgeometry ${VECGEOM_LIBRARIES}
   PRIVATE G4heprandom)
-

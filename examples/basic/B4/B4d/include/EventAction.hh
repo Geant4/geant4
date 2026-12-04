@@ -26,14 +26,15 @@
 /// \file EventAction.hh
 /// \brief Definition of the B4d::EventAction class
 
-#ifndef EventAction_h
-#define EventAction_h 1
+#ifndef EVENTACTION_H
+#define EVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"
 
 class G4Event;
-template <typename T> class G4THitsMap;
+template<typename T>
+class G4THitsMap;
 
 namespace B4d
 {

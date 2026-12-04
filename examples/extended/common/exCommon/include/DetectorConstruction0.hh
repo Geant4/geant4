@@ -26,8 +26,8 @@
 /// \file DetectorConstruction0.hh
 /// \brief Definition of the Common::DetectorConstruction0 class
 
-#ifndef DetectorConstruction0_h
-#define DetectorConstruction0_h 1
+#ifndef DETECTORCONSTRUCTION0_H
+#define DETECTORCONSTRUCTION0_H
 
 #include "CLHEP/Units/SystemOfUnits.h"
 

@@ -75,7 +75,7 @@ PhysicsList::PhysicsList() : G4VModularPhysicsList(), fEmPhysicsList(0), fMessen
 
   // Physics
 
-  fEmPhysicsList = new G4EmDNAPhysics();
+  fEmPhysicsList = new G4EmDNAPhysics_option4();
   defaultCutValue = 1. * CLHEP::nm;
 
   G4double lowLimit = 10. * CLHEP::eV;
@@ -151,43 +151,51 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::AddPhysicsList(const G4String& name)
 {
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
   }
 
   if (name == fEmName) return;
 
-  if (name == "dna_opt2") {
+  if (name == "dna_opt2")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option2();
   }
-  else if (name == "dna_opt4") {
+  else if (name == "dna_opt4")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option4();
   }
-  else if (name == "dna_opt6") {
+  else if (name == "dna_opt6")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option6();
   }
-  else if (name == "dna_opt8") {
+  else if (name == "dna_opt8")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmDNAPhysics_option8();
   }
-  else if (name == "std_opt3") {
+  else if (name == "std_opt3")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option3();
   }
-  else if (name == "std_opt4") {
+  else if (name == "std_opt4")
+  {
     fEmName = name;
     delete fEmPhysicsList;
     fEmPhysicsList = new G4EmStandardPhysics_option4();
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
            << " is not defined" << G4endl;
   }

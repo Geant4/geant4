@@ -66,7 +66,7 @@ G4HyperAlpha* G4HyperAlpha::Definition()
                                      0,               0,             0,
                              "nucleus",               0,            +4,   1010020040,
                                  false,       0.2631*ns,       nullptr,
-		                 false,        "static",   -1010020040, 
+		                 false,        "static",   -1010020040,
 		                   0.0,                0                             );
     // clang-format on
 

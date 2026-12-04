@@ -31,15 +31,16 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "XraySPORunAction.hh"
-#include "G4Run.hh"
-#include "G4RunManager.hh"
-#include "G4AnalysisManager.hh"
-#include "globals.hh"
-#include <map>
 
 #include "XraySPOHistoManager.hh"
+
+#include "G4AnalysisManager.hh"
+#include "G4Run.hh"
+#include "G4RunManager.hh"
+#include "globals.hh"
+
+#include <map>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -58,7 +59,8 @@ void XraySPORunAction::BeginOfRunAction(const G4Run*)
 
   // Open an output file
   G4String fileName = "B4.root";
-  analysisManager->OpenFile();  // do NOT insert fileName, otherwise it will not accept the name from the .mac file
+  analysisManager->OpenFile();  // do NOT insert fileName, otherwise it will not accept the name
+                                // from the .mac file
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....

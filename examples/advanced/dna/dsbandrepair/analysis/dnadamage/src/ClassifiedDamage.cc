@@ -33,126 +33,128 @@
 
 ClassifiedDamage::ClassifiedDamage()
 {
-	fType = fNA;
-	fDamage.clear();
-	fBp_begin = 0;
-	fBp_end = 0;
-	fComplexity = -1;
-	fIncludeBase = false;
+  fType = fNA;
+  fDamage.clear();
+  fBp_begin = 0;
+  fBp_end = 0;
+  fComplexity = -1;
+  fIncludeBase = false;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void ClassifiedDamage::AddDamage(Damage pDmg)
 {
-	fDamage.push_back(pDmg);
+  fDamage.push_back(pDmg);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void ClassifiedDamage::ComputeBp()
 {
-	fBp_begin = fDamage[0].GetCopyNb();
-	fBp_end = fDamage[fDamage.size()-1].GetCopyNb();
+  fBp_begin = fDamage[0].GetCopyNb();
+  fBp_end = fDamage[fDamage.size() - 1].GetCopyNb();
 
-	fBp_barycenter=0;
-	for(auto it=fDamage.begin();it!=fDamage.end();it++)
-	{
-		fBp_barycenter+=it->GetCopyNb();
-	}
-	fBp_barycenter = fBp_barycenter/fDamage.size();
+  fBp_barycenter = 0;
+  for (auto it = fDamage.begin(); it != fDamage.end(); it++)
+  {
+    fBp_barycenter += it->GetCopyNb();
+  }
+  fBp_barycenter = fBp_barycenter / fDamage.size();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void ClassifiedDamage::ComputePosition()
 {
- 	// TODO
+  // TODO
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void ClassifiedDamage::ComputeComplexity()
 {
-	if(fDamage.size()==0)
-	{
-		fComplexity = -1;
-	}
-	else
-	{
-		fComplexity = -1;
-		for(auto it=fDamage.begin();it!=fDamage.end();it++)
-		{
-			if((it->GetDamageType()==Damage::DamageType::fBackbone))
-			{
-				fComplexity++;
-			}
-			else
-			{
-				if(fIncludeBase)
-				{
-					fComplexity++;
-				}
-			}
-		}
-	}
+  if (fDamage.size() == 0)
+  {
+    fComplexity = -1;
+  }
+  else
+  {
+    fComplexity = -1;
+    for (auto it = fDamage.begin(); it != fDamage.end(); it++)
+    {
+      if ((it->GetDamageType() == Damage::DamageType::fBackbone))
+      {
+        fComplexity++;
+      }
+      else
+      {
+        if (fIncludeBase)
+        {
+          fComplexity++;
+        }
+      }
+    }
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void ClassifiedDamage::ComputeType()
 {
-	bool firstStrandTouched = false;
-	bool secondStrandTouched = false;
+  bool firstStrandTouched = false;
+  bool secondStrandTouched = false;
 
-	if(fDamage.size()==0)
-	{
-		fType = fNA;
-	}
-	else
-	{
-		for(auto it=fDamage.begin();it!=fDamage.end();it++)
-		{
-			if((it->GetDamageType()==Damage::DamageType::fBackbone))
-			{
-				int strand = it->GetStrand();
-				if(strand == 1)
-				{
-					firstStrandTouched = true;
-				}
-				if(strand == 2)
-				{
-					secondStrandTouched = true;
-				}
-			}
+  if (fDamage.size() == 0)
+  {
+    fType = fNA;
+  }
+  else
+  {
+    for (auto it = fDamage.begin(); it != fDamage.end(); it++)
+    {
+      if ((it->GetDamageType() == Damage::DamageType::fBackbone))
+      {
+        int strand = it->GetStrand();
+        if (strand == 1)
+        {
+          firstStrandTouched = true;
+        }
+        if (strand == 2)
+        {
+          secondStrandTouched = true;
+        }
+      }
 
-			if (it->GetCause() == Damage::DamageCause::fDirect) {
-				fIsThereDirectContribution = true;
-			}
+      if (it->GetCause() == Damage::DamageCause::fDirect)
+      {
+        fIsThereDirectContribution = true;
+      }
 
-			if (it->GetCause() == Damage::DamageCause::fIndirect) {
-				fIsThereIndirectContribution = true;
-			}
-		}
+      if (it->GetCause() == Damage::DamageCause::fIndirect)
+      {
+        fIsThereIndirectContribution = true;
+      }
+    }
 
-		if(firstStrandTouched && secondStrandTouched)
-		{
-			fType = fDSB;
-		}
-		else
-		{
-			fType = fSSB;
-		}
-	}
+    if (firstStrandTouched && secondStrandTouched)
+    {
+      fType = fDSB;
+    }
+    else
+    {
+      fType = fSSB;
+    }
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void ClassifiedDamage::Reset()
 {
-	fType = fNA;
-	fDamage.clear();
-	fBp_begin = 0;
-	fBp_end = 0;
-	fComplexity = -1;
+  fType = fNA;
+  fDamage.clear();
+  fBp_begin = 0;
+  fBp_end = 0;
+  fComplexity = -1;
 }

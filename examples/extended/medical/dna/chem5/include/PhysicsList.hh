@@ -36,8 +36,8 @@
 //
 //
 
-#ifndef CHEM5_PhysicsList_h
-#define CHEM5_PhysicsList_h 1
+#ifndef CHEM5_PHYSICSLIST_H
+#define CHEM5_PHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"

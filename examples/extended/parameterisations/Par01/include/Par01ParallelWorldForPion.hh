@@ -26,8 +26,8 @@
 /// \file Par01ParallelWorldForPion.hh
 /// \brief Definition of the Par01ParallelWorldForPion class
 
-#ifndef Par01ParallelWorldForPion_hh
-#define Par01ParallelWorldForPion_hh
+#ifndef PAR01PARALLELWORLDFORPION_HH
+#define PAR01PARALLELWORLDFORPION_HH
 
 #include "G4VUserParallelWorld.hh"
 

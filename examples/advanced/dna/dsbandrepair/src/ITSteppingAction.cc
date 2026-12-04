@@ -28,20 +28,20 @@
 /// \brief Implementation of the ITSteppingAction class
 
 #include "ITSteppingAction.hh"
-#include "G4SystemOfUnits.hh"
+
 #include "G4SteppingManager.hh"
+#include "G4SystemOfUnits.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void ITSteppingAction::UserSteppingAction(const G4Step* step)
 {
-    if(step->GetPostStepPoint()->GetPhysicalVolume() )
+  if (step->GetPostStepPoint()->GetPhysicalVolume())
+  {
+    if (step->GetPostStepPoint()->GetPhysicalVolume()->GetName() == "World"
+        && step->GetPreStepPoint()->GetPhysicalVolume())
     {
-        if(step->GetPostStepPoint()->GetPhysicalVolume()->GetName()=="World"
-                && step->GetPreStepPoint()->GetPhysicalVolume()
-                )
-        {
-            step->GetTrack()->SetTrackStatus(fStopAndKill);
-        }
+      step->GetTrack()->SetTrackStatus(fStopAndKill);
     }
-}    
+  }
+}

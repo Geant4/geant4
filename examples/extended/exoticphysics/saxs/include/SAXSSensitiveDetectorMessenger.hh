@@ -26,8 +26,8 @@
 /// \file SAXSSensitiveDetectorMessenger.hh
 /// \brief Definition of the SAXSSensitiveDetectorMessenger class
 
-#ifndef SAXSSensitiveDetectorMessenger_h
-#define SAXSSensitiveDetectorMessenger_h 1
+#ifndef SAXSSENSITIVEDETECTORMESSENGER_H
+#define SAXSSENSITIVEDETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

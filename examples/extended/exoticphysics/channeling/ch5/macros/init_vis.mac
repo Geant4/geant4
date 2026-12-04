@@ -7,7 +7,7 @@
 /run/initialize
 
 #to see the Couples CutsVsRegion
-/run/verbose 1  
+/run/verbose 1
 
 #Visualization setting
 /control/execute macros/vis.mac

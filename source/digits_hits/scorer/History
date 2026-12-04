@@ -6,6 +6,15 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-20 Ben Morgan (detscorer-V11-04-01)
+- G4SDParticleFilter: added addIon() for Z,A,E,flb
+  - As provided by [GitHub PR 108](https://github.com/Geant4/geant4/pull/108)
+
+## 2026-10-14 Gabriele Cosmo (detscorer-V11-04-00)
+- Calculate parameterised dose-scoring volumes on a cloned solid to preserve
+  navigation geometry. Fixes alternating-bin energy deposits with coupled
+  transportation and dose scoring. Addressing problem report #2447.
+
 ## 2024-07-09 Gabriele Cosmo (detscorer-V11-02-00)
 - Fixed reported Coverity defects, use "const G4String&" as argument in
   a consistent way across all classes.
@@ -71,4 +80,3 @@ November 18, 2005  M.Asai (detutils-V07-01-01)
 
 November 16, 2005  M.Asai (detutils-V07-01-00)
 - Created.
-

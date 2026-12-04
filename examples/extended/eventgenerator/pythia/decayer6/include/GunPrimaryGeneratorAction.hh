@@ -28,8 +28,8 @@
 ///
 /// \author I. Hrivnacova; IPN Orsay
 
-#ifndef GunPrimaryGeneratorAction_h
-#define GunPrimaryGeneratorAction_h 1
+#ifndef GUNPRIMARYGENERATORACTION_H
+#define GUNPRIMARYGENERATORACTION_H
 
 #include "CLHEP/Units/SystemOfUnits.h"
 

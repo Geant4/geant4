@@ -107,8 +107,8 @@ G4BogackiShampine45::G4BogackiShampine45(G4EquationOfMotion* EqRhs, G4int noInte
   fLastFinalVector = new G4double[numStateVars];
   fLastDyDx = new G4double[numberOfVariables];  // Only derivatives
 
-  fMidVector = new G4double[numberOfVariables];
-  fMidError = new G4double[numberOfVariables];
+  fMidVector = new G4double[numStateVars];
+  fMidError = new G4double[numStateVars];
 
   if (!fPreparedConstants)
   {
@@ -289,6 +289,10 @@ void G4BogackiShampine45::Stepper(const G4double yInput[], const G4double DyDx[]
     fLastFinalVector[i] = yOut[i];
     fLastDyDx[i] = DyDx[i];
   }
+
+  // Preserve time for the auxiliary step used by DistChord(), also when
+  // time is not one of the integration variables.
+  fLastInitialVector[7] = yIn[7];
 
   fLastStepLength = Step;
   fPreparedInterpolation = false;

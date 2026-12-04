@@ -48,12 +48,12 @@ class G4VModularPhysicsList;
 
 class PhysicsConfigurator
 {
- private:
-  static PhysicsConfigurator* instance;
+  private:
+    static PhysicsConfigurator* instance;
 
- public:
-  PhysicsConfigurator() = default;
-  G4VModularPhysicsList* Construct(G4String physName);
-  ~PhysicsConfigurator() = default;
-  static PhysicsConfigurator* getInstance();
+  public:
+    PhysicsConfigurator() = default;
+    G4VModularPhysicsList* Construct(G4String physName);
+    ~PhysicsConfigurator() = default;
+    static PhysicsConfigurator* getInstance();
 };

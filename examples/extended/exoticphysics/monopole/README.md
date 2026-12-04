@@ -14,9 +14,9 @@ monopole.
  placed in a world.
 
  Four parameters define the geometry :
-    - the material of the box 
-    - the thickness of the box 
-    - the tranverse dimension of the box 
+    - the material of the box
+    - the thickness of the box
+    - the tranverse dimension of the box
     - the maximal step size in target
 
  The default is 10 cm of alumunium, step is limited by 5mm.
@@ -30,7 +30,7 @@ monopole.
 
  The default geometry is constructed in DetectorConstruction class,
  but all of the above parameters can be changed interactively via
- the commands defined in the DetectorMessenger class. 
+ the commands defined in the DetectorMessenger class.
 
  In addition, a global, uniform, and transverse magnetic field can be applied
  via G4MonopoleFieldSetup class, with the default z-value 0.2 tesla.
@@ -43,7 +43,7 @@ monopole.
 
  The physics list includes standard FTFP_BERT physics and the additional builder
  for monopole physics.
- To define monopole parameters an extra string should be provided via 
+ To define monopole parameters an extra string should be provided via
  the program arguments:
 ```
 ./monopole -s '2 0 200 GeV'              # in the interactive mode
@@ -71,16 +71,16 @@ monopole.
 
 ## HOW TO RUN ?
 
- This example handles the program arguments in a similar way as the basic 
+ This example handles the program arguments in a similar way as the basic
  B4 example.
  It can be run with the following optional arguments:
 ```
  % ./monopole [-m macro ] [-s setupMonopole] [-t nThreads]
 ```
- 
- The -s option was already explained in the Physics list section. 
+
+ The -s option was already explained in the Physics list section.
  The -t option is available only in multi-threading mode
- and it allows the user to override the Geant4 default number of 
+ and it allows the user to override the Geant4 default number of
  threads. The number of threads can be also set via G4FORCENUMBEROFTHREADS
  environment variable which has the top priority.
 

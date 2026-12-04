@@ -24,7 +24,7 @@ include(${Geant4_USE_FILE})
 #----------------------------------------------------------------------------
 # Locate sources and headers for this project
 #
-include_directories(${PROJECT_SOURCE_DIR}/include 
+include_directories(${PROJECT_SOURCE_DIR}/include
                     ${Geant4_INCLUDE_DIR}
                     ${GDML_INCLUDE_DIR})
 file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
@@ -50,11 +50,11 @@ add_dependencies(ICRP110standalone ICRPdata)
 #
 set(ICRPphantoms_SCRIPTS
      female.in female_head.in female_trunk.in male.in male_head.in male_trunk.in vis.mac primary.mac ColourMap.dat openGLVis.mac g4views/g4_00.g4view g4views/g4_01.g4view standalone.mac
-#    ICRPdata/Data.dat 
+#    ICRPdata/Data.dat
 #    "ICRPdata/ICRP110_g4dat/AF/*.g4dat"
 #    "ICRPdata/ICRP110_g4dat/AM/*.g4dat"
   )
- 
+
 foreach(_script ${ICRPphantoms_SCRIPTS})
   configure_file(
     ${PROJECT_SOURCE_DIR}/${_script}
@@ -66,7 +66,7 @@ endforeach()
 #set(ICRPphantoms_DATADIR
 #   ICRPdata
 #)
-        
+
 #file(COPY ${PROJECT_SOURCE_DIR}/${ICRPphantoms_DATADIR} DESTINATION
 #     ${PROJECT_BINARY_DIR})
 
@@ -92,4 +92,3 @@ add_custom_target(ICRPstandalone DEPENDS phantom)
 #
 install(TARGETS ICRP110phantoms DESTINATION bin)
 install(TARGETS ICRP110standalone DESTINATION bin)
-

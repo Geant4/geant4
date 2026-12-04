@@ -23,12 +23,12 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-// 
+//
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef SteppingAction_h
-#define SteppingAction_h 1
+#ifndef STEPPINGACTION_H
+#define STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"
@@ -44,17 +44,17 @@ class SteppingAction : public G4UserSteppingAction
 {
   public:
     SteppingAction(DetectorConstruction*, EventAction*);
-   ~SteppingAction();
+    ~SteppingAction();
 
     void UserSteppingAction(const G4Step*);
-    
+
     G4double BirksAttenuation(const G4Step*);
-    
+
   private:
     DetectorConstruction* detector;
-    EventAction*          eventAct;
-    
-    G4bool           first;
+    EventAction* eventAct;
+
+    G4bool first;
     G4LogicalVolume* lvol_world;
     G4LogicalVolume* lvol_module;
     G4LogicalVolume* lvol_layer;

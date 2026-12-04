@@ -27,63 +27,62 @@
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
 #include "HadrontherapyGeometryController.hh"
-#include "HadrontherapyDetectorConstruction.hh"
-#include "HadrontherapyInteractionParameters.hh"
-#include "HadrontherapyDetectorROGeometry.hh"
-#include "HadrontherapyTIFPAPassiveProtonBeamLine.hh"
-#include "PassiveProtonBeamLine.hh"
+
 #include "BESTPassiveProtonBeamLine.hh"
-#include "PassiveCarbonBeamLine.hh"
+#include "HadrontherapyDetectorConstruction.hh"
+#include "HadrontherapyDetectorROGeometry.hh"
+#include "HadrontherapyInteractionParameters.hh"
+#include "HadrontherapyTIFPAPassiveProtonBeamLine.hh"
 #include "LaserDrivenBeamLine.hh"
+#include "PassiveCarbonBeamLine.hh"
+#include "PassiveProtonBeamLine.hh"
+
 #include "G4RunManager.hh"
-#include "G4VUserParallelWorld.hh"
 #include "G4ThreeVector.hh"
+#include "G4VUserParallelWorld.hh"
 
 /////////////////////////////////////////////////////////////////////////////
-HadrontherapyGeometryController::HadrontherapyGeometryController()
-{}
+HadrontherapyGeometryController::HadrontherapyGeometryController() {}
 
 /////////////////////////////////////////////////////////////////////////////
-HadrontherapyGeometryController::~HadrontherapyGeometryController()
-{}
+HadrontherapyGeometryController::~HadrontherapyGeometryController() {}
 
 /////////////////////////////////////////////////////////////////////////////
 void HadrontherapyGeometryController::SetGeometry(G4String name)
 {
-    G4cout <<"Activating geometry " << name << G4endl;
-    if(name == "default")
-    {
-      registerGeometry(new PassiveProtonBeamLine());
-    }
-    else if(name == "Carbon")
-    {
-      registerGeometry(new PassiveCarbonBeamLine());
-    }
-    else if(name == "LaserDriven")
-    {
-      registerGeometry(new LaserDrivenBeamLine());
-    }
-    
-    else if(name == "TrentoLine")
-    {
-        registerGeometry(new TrentoPassiveProtonBeamLine());
-    }
-    else if(name == "BESTBeamLine")
-    {
-        registerGeometry(new BESTPassiveProtonBeamLine());
-    }
+  G4cout << "Activating geometry " << name << G4endl;
+  if (name == "default")
+  {
+    registerGeometry(new PassiveProtonBeamLine());
+  }
+  else if (name == "Carbon")
+  {
+    registerGeometry(new PassiveCarbonBeamLine());
+  }
+  else if (name == "LaserDriven")
+  {
+    registerGeometry(new LaserDrivenBeamLine());
+  }
 
-    else
-    {
-        G4cout <<"Unknown geometry: " << name << ". Geometry not changed." << G4endl;
-    }
+  else if (name == "TrentoLine")
+  {
+    registerGeometry(new TrentoPassiveProtonBeamLine());
+  }
+  else if (name == "BESTBeamLine")
+  {
+    registerGeometry(new BESTPassiveProtonBeamLine());
+  }
+
+  else
+  {
+    G4cout << "Unknown geometry: " << name << ". Geometry not changed." << G4endl;
+  }
 }
 
 /////////////////////////////////////////////////////////////////////////////
-void HadrontherapyGeometryController::registerGeometry(G4VUserDetectorConstruction *detector)
+void HadrontherapyGeometryController::registerGeometry(G4VUserDetectorConstruction* detector)
 {
-	G4RunManager *runManager = G4RunManager::GetRunManager();
-	runManager -> SetUserInitialization(detector);
-	runManager -> GeometryHasBeenModified();
+  G4RunManager* runManager = G4RunManager::GetRunManager();
+  runManager->SetUserInitialization(detector);
+  runManager->GeometryHasBeenModified();
 }
-

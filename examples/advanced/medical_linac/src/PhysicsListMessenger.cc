@@ -30,40 +30,42 @@
 // (1) Istituto Superiore di Sanita' and INFN Roma, Italy
 // (2) Univ. La Sapienza and INFN Roma, Italy
 
-#include <PhysicsListMessenger.hh>
-
 #include "PhysicsList.hh"
-#include "G4UIdirectory.hh"
+
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
+#include "G4UIdirectory.hh"
+
+#include <PhysicsListMessenger.hh>
 
 /////////////////////////////////////////////////////////////////////////////
-PhysicsListMessenger::PhysicsListMessenger(PhysicsList* pPhys)
-:pPhysicsList(pPhys)
+PhysicsListMessenger::PhysicsListMessenger(PhysicsList* pPhys) : pPhysicsList(pPhys)
 {
   physDir = new G4UIdirectory("/physics/");
   physDir->SetGuidance("Commands to activate physics models and set cuts");
-   
-  pListCmd = new G4UIcmdWithAString("/physics/addPhysics",this);
+
+  pListCmd = new G4UIcmdWithAString("/physics/addPhysics", this);
   pListCmd->SetGuidance("Add physics list");
   pListCmd->SetCandidates("standard_opt3 standard_opt4 LowE_Livermore LowE_Penelope");
-  pListCmd->SetParameterName("PList",false);
-  pListCmd->AvailableForStates(G4State_PreInit);  
+  pListCmd->SetParameterName("PList", false);
+  pListCmd->AvailableForStates(G4State_PreInit);
 }
 
 /////////////////////////////////////////////////////////////////////////////
 PhysicsListMessenger::~PhysicsListMessenger()
 {
   delete pListCmd;
-  delete physDir;    
+  delete physDir;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
-{       
-  if( command == pListCmd )
-   { pPhysicsList->AddPhysicsList(newValue);}
+{
+  if (command == pListCmd)
+  {
+    pPhysicsList->AddPhysicsList(newValue);
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -26,8 +26,8 @@
 /// \file RunMessenger.hh
 /// \brief Definition of the RunMessenger class
 
-#ifndef RunMessenger_h
-#define RunMessenger_h 1
+#ifndef RUNMESSENGER_H
+#define RUNMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

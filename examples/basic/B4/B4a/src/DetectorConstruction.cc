@@ -102,7 +102,8 @@ G4VPhysicalVolume* DetectorConstruction::DefineVolumes()
   auto absorberMaterial = G4Material::GetMaterial("G4_Pb");
   auto gapMaterial = G4Material::GetMaterial("liquidArgon");
 
-  if (!defaultMaterial || !absorberMaterial || !gapMaterial) {
+  if (!defaultMaterial || !absorberMaterial || !gapMaterial)
+  {
     G4ExceptionDescription msg;
     msg << "Cannot retrieve materials already defined.";
     G4Exception("DetectorConstruction::DefineVolumes()", "MyCode0001", FatalException, msg);

@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,76 +44,69 @@
 #ifndef CEXMC_TRACK_POINTS_STORE_HH
 #define CEXMC_TRACK_POINTS_STORE_HH
 
-#include <G4Allocator.hh>
 #include "CexmcTrackPointInfo.hh"
 
+#include <G4Allocator.hh>
 
-struct  CexmcTrackPointsStore
+struct CexmcTrackPointsStore
 {
-    CexmcTrackPointsStore( const  CexmcTrackPointInfo &  monitorTP_,
-    const  CexmcTrackPointInfo &  targetTPBeamParticle_,
-    const  CexmcTrackPointInfo &  targetTPOutputParticle_,
-    const  CexmcTrackPointInfo &  targetTPNucleusParticle_,
-    const  CexmcTrackPointInfo &  targetTPOutputParticleDecayProductParticle1_,
-    const  CexmcTrackPointInfo &  targetTPOutputParticleDecayProductParticle2_,
-    const  CexmcTrackPointInfo &  vetoCounterTPLeft_,
-    const  CexmcTrackPointInfo &  vetoCounterTPRight_,
-    const  CexmcTrackPointInfo &  calorimeterTPLeft_,
-    const  CexmcTrackPointInfo &  calorimeterTPRight_ ) :
-        monitorTP( monitorTP_ ), targetTPBeamParticle( targetTPBeamParticle_ ),
-        targetTPOutputParticle( targetTPOutputParticle_ ),
-        targetTPNucleusParticle( targetTPNucleusParticle_ ),
-        targetTPOutputParticleDecayProductParticle1(
-                                targetTPOutputParticleDecayProductParticle1_ ),
-        targetTPOutputParticleDecayProductParticle2(
-                                targetTPOutputParticleDecayProductParticle2_ ),
-        vetoCounterTPLeft( vetoCounterTPLeft_ ),
-        vetoCounterTPRight( vetoCounterTPRight_ ),
-        calorimeterTPLeft( calorimeterTPLeft_ ),
-        calorimeterTPRight( calorimeterTPRight_ )
+    CexmcTrackPointsStore(const CexmcTrackPointInfo& monitorTP_,
+                          const CexmcTrackPointInfo& targetTPBeamParticle_,
+                          const CexmcTrackPointInfo& targetTPOutputParticle_,
+                          const CexmcTrackPointInfo& targetTPNucleusParticle_,
+                          const CexmcTrackPointInfo& targetTPOutputParticleDecayProductParticle1_,
+                          const CexmcTrackPointInfo& targetTPOutputParticleDecayProductParticle2_,
+                          const CexmcTrackPointInfo& vetoCounterTPLeft_,
+                          const CexmcTrackPointInfo& vetoCounterTPRight_,
+                          const CexmcTrackPointInfo& calorimeterTPLeft_,
+                          const CexmcTrackPointInfo& calorimeterTPRight_)
+      : monitorTP(monitorTP_),
+        targetTPBeamParticle(targetTPBeamParticle_),
+        targetTPOutputParticle(targetTPOutputParticle_),
+        targetTPNucleusParticle(targetTPNucleusParticle_),
+        targetTPOutputParticleDecayProductParticle1(targetTPOutputParticleDecayProductParticle1_),
+        targetTPOutputParticleDecayProductParticle2(targetTPOutputParticleDecayProductParticle2_),
+        vetoCounterTPLeft(vetoCounterTPLeft_),
+        vetoCounterTPRight(vetoCounterTPRight_),
+        calorimeterTPLeft(calorimeterTPLeft_),
+        calorimeterTPRight(calorimeterTPRight_)
     {}
 
-    void *  operator new( size_t  size );
+    void* operator new(size_t size);
 
-    void    operator delete( void *  obj );
+    void operator delete(void* obj);
 
-    const CexmcTrackPointInfo &  monitorTP;
-    
-    const CexmcTrackPointInfo &  targetTPBeamParticle;
-    
-    const CexmcTrackPointInfo &  targetTPOutputParticle;
-    
-    const CexmcTrackPointInfo &  targetTPNucleusParticle;
-    
-    const CexmcTrackPointInfo &  targetTPOutputParticleDecayProductParticle1;
-    
-    const CexmcTrackPointInfo &  targetTPOutputParticleDecayProductParticle2;
+    const CexmcTrackPointInfo& monitorTP;
 
-    const CexmcTrackPointInfo &  vetoCounterTPLeft;
+    const CexmcTrackPointInfo& targetTPBeamParticle;
 
-    const CexmcTrackPointInfo &  vetoCounterTPRight;
+    const CexmcTrackPointInfo& targetTPOutputParticle;
 
-    const CexmcTrackPointInfo &  calorimeterTPLeft;
+    const CexmcTrackPointInfo& targetTPNucleusParticle;
 
-    const CexmcTrackPointInfo &  calorimeterTPRight;
+    const CexmcTrackPointInfo& targetTPOutputParticleDecayProductParticle1;
+
+    const CexmcTrackPointInfo& targetTPOutputParticleDecayProductParticle2;
+
+    const CexmcTrackPointInfo& vetoCounterTPLeft;
+
+    const CexmcTrackPointInfo& vetoCounterTPRight;
+
+    const CexmcTrackPointInfo& calorimeterTPLeft;
+
+    const CexmcTrackPointInfo& calorimeterTPRight;
 };
 
+extern G4Allocator<CexmcTrackPointsStore> trackPointsStoreAllocator;
 
-extern G4Allocator< CexmcTrackPointsStore >  trackPointsStoreAllocator;
-
-
-inline void *  CexmcTrackPointsStore::operator new( size_t )
+inline void* CexmcTrackPointsStore::operator new(size_t)
 {
-    return trackPointsStoreAllocator.MallocSingle();
+  return trackPointsStoreAllocator.MallocSingle();
 }
 
-
-inline void  CexmcTrackPointsStore::operator delete( void *  obj )
+inline void CexmcTrackPointsStore::operator delete(void* obj)
 {
-    trackPointsStoreAllocator.FreeSingle(
-                        reinterpret_cast< CexmcTrackPointsStore * >( obj ) );
+  trackPointsStoreAllocator.FreeSingle(reinterpret_cast<CexmcTrackPointsStore*>(obj));
 }
-
 
 #endif
-

@@ -27,12 +27,12 @@
 /// \file G4HumanPhantomAnalysis.hh
 /// \brief Selection of the analysis technology
 
-#ifndef G4HumanPhantomAnalysis_h
-#define G4HumanPhantomAnalysis_h 1
+#ifndef G4HUMANPHANTOMANALYSIS_H
+#define G4HUMANPHANTOMANALYSIS_H
 
 #include "g4analysis_defs.hh"
 
 using namespace G4Root;
-//using namespace G4Xml;
+// using namespace G4Xml;
 
 #endif

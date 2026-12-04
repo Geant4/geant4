@@ -35,8 +35,8 @@
 // -------------------------------------------------------------------
 //
 
-#ifndef G4LDMBremsstrahlung_h
-#define G4LDMBremsstrahlung_h 1
+#ifndef G4LDMBREMSSTRAHLUNG_H
+#define G4LDMBREMSSTRAHLUNG_H
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 

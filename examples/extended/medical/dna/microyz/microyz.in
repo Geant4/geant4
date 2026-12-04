@@ -7,8 +7,8 @@
 # Physics
 #/microyz/phys/addPhysics  liv
 #/microyz/phys/addPhysics  pene
-/microyz/phys/addPhysics  dna_opt2
-#/microyz/phys/addPhysics  dna_opt4
+#/microyz/phys/addPhysics  dna_opt2
+/microyz/phys/addPhysics  dna_opt4
 #/microyz/phys/addPhysics  dna_opt6
 #/microyz/phys/addPhysics  dna_opt8
 #
@@ -42,9 +42,10 @@
 # Display run progress
 /run/printProgress 100
 #
-# Inactivation of some Physics processes if needed (e.g. for dna_opt2)
+# Inactivation of some Physics processes if needed
+# (NOT for dna_opt4/6)
 # (For Geant4-DNA only)
-/process/inactivate e-_G4DNAVibExcitation
-/process/inactivate e-_G4DNAAttachment
+#/process/inactivate e-_G4DNAVibExcitation
+#/process/inactivate e-_G4DNAAttachment
 #
 /run/beamOn 1000

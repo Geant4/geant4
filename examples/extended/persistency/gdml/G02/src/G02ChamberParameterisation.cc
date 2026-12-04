@@ -51,9 +51,11 @@ G02ChamberParameterisation::G02ChamberParameterisation(G4int NoChambers,
   fSpacing = spacingZ;
   fHalfLengthFirst = 0.5 * lengthInitial;
 
-  if (NoChambers > 0) {
+  if (NoChambers > 0)
+  {
     fHalfLengthIncr = 0.5 * (lengthFinal - lengthInitial) / NoChambers;
-    if (spacingZ < widthChamber) {
+    if (spacingZ < widthChamber)
+    {
       G4Exception("ExN02G02ChamberParameterisation::G02ChamberParameterisation()", "InvalidSetup",
                   FatalException, "Invalid construction: Width>Spacing");
     }

@@ -72,12 +72,14 @@ G4VBiasingOperation* GB07BOptrLeadingParticle::ProposeFinalStateBiasingOperation
   // -- so always surviving by default. We play a Russian roulette on it to
   // -- trim also these two-particles final states.
 
-  if (callingProcess == fTwoParticleProcess) {
+  if (callingProcess == fTwoParticleProcess)
+  {
     // -- secondary particle accompagnying the leading one will be
     // -- killed with 2./3. probability (Russian roulette):
     fLeadingParticleBiasingOperation->SetFurtherKillingProbability(2. / 3.);
   }
-  else {
+  else
+  {
     // -- -1.0 means no effect : no further killing is applied to secondary
     // -- particles accompanying the leading one.
     fLeadingParticleBiasingOperation->SetFurtherKillingProbability(-1.0);
@@ -97,8 +99,10 @@ void GB07BOptrLeadingParticle::StartRun()
 
   // ---- collect e+ annihilation process:
   auto positronProcesses = G4Positron::Definition()->GetProcessManager()->GetProcessList();
-  for (size_t i = 0; i < positronProcesses->size(); ++i) {
-    if ((*positronProcesses)[i]->GetProcessName() == "biasWrapper(annihil)") {
+  for (size_t i = 0; i < positronProcesses->size(); ++i)
+  {
+    if ((*positronProcesses)[i]->GetProcessName() == "biasWrapper(annihil)")
+    {
       fAnnihilation = (*positronProcesses)[i];
       break;
     }
@@ -106,8 +110,10 @@ void GB07BOptrLeadingParticle::StartRun()
 
   // ---- collect gamma conversion process:
   auto gammaProcesses = G4Gamma::Definition()->GetProcessManager()->GetProcessList();
-  for (size_t i = 0; i < gammaProcesses->size(); ++i) {
-    if ((*gammaProcesses)[i]->GetProcessName() == "biasWrapper(conv)") {
+  for (size_t i = 0; i < gammaProcesses->size(); ++i)
+  {
+    if ((*gammaProcesses)[i]->GetProcessName() == "biasWrapper(conv)")
+    {
       fConversion = (*gammaProcesses)[i];
       break;
     }
@@ -115,8 +121,10 @@ void GB07BOptrLeadingParticle::StartRun()
 
   // ---- collect pi0 decay process:
   auto pi0Processes = G4PionZero::Definition()->GetProcessManager()->GetProcessList();
-  for (size_t i = 0; i < pi0Processes->size(); ++i) {
-    if ((*pi0Processes)[i]->GetProcessName() == "biasWrapper(Decay)") {
+  for (size_t i = 0; i < pi0Processes->size(); ++i)
+  {
+    if ((*pi0Processes)[i]->GetProcessName() == "biasWrapper(Decay)")
+    {
       fDecay = (*pi0Processes)[i];
       break;
     }
@@ -130,7 +138,7 @@ void GB07BOptrLeadingParticle::StartTracking(const G4Track* track)
   // -- remember what is the two-particle final state process -if any- for this starting
   // -- track:
   fTwoParticleProcess = nullptr;
-  if (track->GetDefinition() == G4Gamma ::Definition()) fTwoParticleProcess = fConversion;
+  if (track->GetDefinition() == G4Gamma::Definition()) fTwoParticleProcess = fConversion;
   if (track->GetDefinition() == G4Positron::Definition()) fTwoParticleProcess = fAnnihilation;
   if (track->GetDefinition() == G4PionZero::Definition()) fTwoParticleProcess = fDecay;
 }

@@ -44,6 +44,8 @@
 #include "G4EmConfigurator.hh"
 #include "G4EmDataHandler.hh"
 #include "G4EmDataRegistry.hh"
+#include "G4EmTableUtil.hh"
+#include "G4LossTableBuilder.hh"
 #include "G4LossTableManager.hh"
 #include "G4ParticleChangeForGamma.hh"
 #include "G4ParticleChangeForMSC.hh"
@@ -158,12 +160,9 @@ void G4TransportationWithMsc::PreparePhysicsTable(const G4ParticleDefinition& pa
     if (master)
     {
       fEmManager->ResetParameters();
-      SetVerboseLevel(theParameters->Verbose());
     }
-    else
-    {
-      SetVerboseLevel(theParameters->WorkerVerbose());
-    }
+    SetVerboseLevel(theParameters->Verbose());
+
     G4bool baseMat = registry->GetBaseMaterialFlag();
 
     const G4int numberOfModels = fModelManager->NumberOfModels();
@@ -205,10 +204,15 @@ void G4TransportationWithMsc::BuildPhysicsTable(const G4ParticleDefinition& part
 
     if (fEmManager->IsMaster())
     {
-      if (fType == ScatteringType::SingleScattering)
+      if (fType == ScatteringType::MultipleScattering)
+      {
+        G4EmTableUtil::BuildMscProcess(fModelManager, part);
+      }
+      else if (fType == ScatteringType::SingleScattering)
       {
         const auto* theParameters = G4EmParameters::Instance();
         auto registry = G4EmDataRegistry::Instance();
+
         const G4ProductionCutsTable* theCoupleTable =
           G4ProductionCutsTable::GetProductionCutsTable();
         std::size_t numOfCouples = theCoupleTable->GetTableSize();
@@ -242,16 +246,9 @@ void G4TransportationWithMsc::BuildPhysicsTable(const G4ParticleDefinition& part
       const auto masterProcess = static_cast<const G4TransportationWithMsc*>(GetMasterProcess());
 
       // Initialisation of models.
-      const G4int numberOfModels = fModelManager->NumberOfModels();
       if (fType == ScatteringType::MultipleScattering)
       {
-        for (G4int i = 0; i < numberOfModels; ++i)
-        {
-          auto msc = static_cast<G4VMscModel*>(fModelManager->GetModel(i));
-          auto msc0 = static_cast<G4VMscModel*>(masterProcess->fModelManager->GetModel(i));
-          msc->SetCrossSectionTable(msc0->GetCrossSectionTable(), false);
-          msc->InitialiseLocal(fFirstParticle, msc0);
-        }
+        G4EmTableUtil::BuildMscProcess(fModelManager, part, masterProcess->fModelManager);
       }
       else if (fType == ScatteringType::SingleScattering)
       {
@@ -260,7 +257,8 @@ void G4TransportationWithMsc::BuildPhysicsTable(const G4ParticleDefinition& part
     }
   }
 
-  if (!G4EmParameters::Instance()->IsPrintLocked() && verboseLevel > 0)
+  if (verboseLevel > 1
+      || (verboseLevel == 1 && fEmManager->IsMaster() && fEmManager->RunNumber() == 0))
   {
     G4cout << G4endl;
     G4cout << GetProcessName() << ": for " << part.GetParticleName();

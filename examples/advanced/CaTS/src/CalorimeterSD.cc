@@ -41,21 +41,20 @@
 
 // Geant4 headers
 #include "G4HCofThisEvent.hh"
-#include "G4Step.hh"
 #include "G4SDManager.hh"
+#include "G4Step.hh"
 #include "G4ios.hh"
 // project headers
 #include "CalorimeterSD.hh"
 #include "ConfigurationManager.hh"
 
-CalorimeterSD::CalorimeterSD(G4String name)
-  : G4VSensitiveDetector(name)
+CalorimeterSD::CalorimeterSD(G4String name) : G4VSensitiveDetector(name)
 {
   G4String HCname = name + "_HC";
   collectionName.insert(HCname);
   G4cout << collectionName.size() << "   CalorimeterSD name:  " << name
          << " collection Name: " << HCname << G4endl;
-  fHCID   = -1;
+  fHCID = -1;
   verbose = ConfigurationManager::getInstance()->isEnable_verbose();
 }
 
@@ -63,9 +62,9 @@ void CalorimeterSD::Initialize(G4HCofThisEvent* hce)
 {
   fCalorimeterHitsCollection =
     new CalorimeterHitsCollection(SensitiveDetectorName, collectionName[0]);
-  if(fHCID < 0)
+  if (fHCID < 0)
   {
-    if(verbose)
+    if (verbose)
       G4cout << "CalorimeterSD::Initialize:  " << SensitiveDetectorName << "   "
              << collectionName[0] << G4endl;
     fHCID = G4SDManager::GetSDMpointer()->GetCollectionID(collectionName[0]);
@@ -77,26 +76,23 @@ G4bool CalorimeterSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 {
   // auto can be used for all results from retrieving functions
   auto edep = aStep->GetTotalEnergyDeposit() / CLHEP::MeV;
-  if(edep == 0.)
-    return false;
-  auto time       = aStep->GetPreStepPoint()->GetGlobalTime() / CLHEP::ns;
-  auto touch      = aStep->GetPreStepPoint()->GetTouchable();
-  auto cellpos    = touch->GetTranslation();
+  if (edep == 0.) return false;
+  auto time = aStep->GetPreStepPoint()->GetGlobalTime() / CLHEP::ns;
+  auto touch = aStep->GetPreStepPoint()->GetTouchable();
+  auto cellpos = touch->GetTranslation();
   unsigned int ID = aStep->GetPreStepPoint()->GetPhysicalVolume()->GetCopyNo();
-  auto theTrack   = aStep->GetTrack();
+  auto theTrack = aStep->GetTrack();
   auto particleType = theTrack->GetDefinition()->GetParticleName();
   //
   //  check if this cell has been hit before
   // fCalorimeterHitsCollection
-  for(unsigned int j = 0; j < fCalorimeterHitsCollection->entries(); j++)
+  for (unsigned int j = 0; j < fCalorimeterHitsCollection->entries(); j++)
   {
     CalorimeterHit* aPreviousHit = (*fCalorimeterHitsCollection)[j];
-    if(ID == aPreviousHit->GetId())
+    if (ID == aPreviousHit->GetId())
     {
-      aPreviousHit->SetEdep(aStep->GetTotalEnergyDeposit() +
-                            aPreviousHit->GetEdep());
-      if((particleType == "e+") || (particleType == "gamma") ||
-         (particleType == "e-"))
+      aPreviousHit->SetEdep(aStep->GetTotalEnergyDeposit() + aPreviousHit->GetEdep());
+      if ((particleType == "e+") || (particleType == "gamma") || (particleType == "e-"))
       {
         aPreviousHit->Setem_Edep(edep + aPreviousHit->Getem_Edep());
       }
@@ -107,8 +103,7 @@ G4bool CalorimeterSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
   // otherwise create a new hit:
   //
   CalorimeterHit* newHit;
-  if((particleType == "e+") || (particleType == "gamma") ||
-     (particleType == "e-"))
+  if ((particleType == "e+") || (particleType == "gamma") || (particleType == "e-"))
   {
     newHit = new CalorimeterHit(ID, edep, edep, time, cellpos);
   }
@@ -123,6 +118,5 @@ G4bool CalorimeterSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
 void CalorimeterSD::EndOfEvent(G4HCofThisEvent*)
 {
   G4int NbHits = fCalorimeterHitsCollection->entries();
-  if(verbose)
-    G4cout << " Number of CalorimeterHits:  " << NbHits << G4endl;
+  if (verbose) G4cout << " Number of CalorimeterHits:  " << NbHits << G4endl;
 }

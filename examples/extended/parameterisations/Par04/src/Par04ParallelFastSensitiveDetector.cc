@@ -79,7 +79,8 @@ Par04ParallelFastSensitiveDetector::~Par04ParallelFastSensitiveDetector() = defa
 void Par04ParallelFastSensitiveDetector::Initialize(G4HCofThisEvent* aHCE)
 {
   fHitsCollection = new Par04HitsCollection(SensitiveDetectorName, collectionName[0]);
-  if (fHitCollectionID < 0) {
+  if (fHitCollectionID < 0)
+  {
     fHitCollectionID = G4SDManager::GetSDMpointer()->GetCollectionID(fHitsCollection);
   }
   aHCE->AddHitsCollection(fHitCollectionID, fHitsCollection);
@@ -104,22 +105,26 @@ G4bool Par04ParallelFastSensitiveDetector::ProcessHits(const G4FastHit* aHit, co
 
   G4int hitID = fNbOfLayers * fNbOfSlices * rowNo + fNbOfLayers * sliceNo + layerNo;
   auto hit = fHitsMap[hitID].get();
-  if (hit == nullptr) {
+  if (hit == nullptr)
+  {
     fHitsMap[hitID] = std::unique_ptr<Par04Hit>(new Par04Hit());
     hit = fHitsMap[hitID].get();
     hit->SetPhiId(sliceNo);
     hit->SetRhoId(layerNo);
     hit->SetZid(rowNo);
   }
-  if (layerNo != hit->GetRhoId()) {
+  if (layerNo != hit->GetRhoId())
+  {
     G4cout << "ERROR, problem with  Layer IDs: " << layerNo << " != " << hit->GetRhoId() << G4endl;
     return false;
   }
-  if (sliceNo != hit->GetPhiId()) {
+  if (sliceNo != hit->GetPhiId())
+  {
     G4cout << "ERROR, problem with Slice IDs: " << sliceNo << " != " << hit->GetPhiId() << G4endl;
     return false;
   }
-  if (rowNo != hit->GetZid()) {
+  if (rowNo != hit->GetZid())
+  {
     G4cout << "ERROR, problem with Row  IDs: " << rowNo << " != " << hit->GetZid() << G4endl;
     return false;
   }
@@ -138,7 +143,8 @@ G4bool Par04ParallelFastSensitiveDetector::ProcessHits(const G4FastHit* aHit, co
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void Par04ParallelFastSensitiveDetector::EndOfEvent(G4HCofThisEvent*)
 {
-  for (const auto& hits : fHitsMap) {
+  for (const auto& hits : fHitsMap)
+  {
     fHitsCollection->insert(new Par04Hit(*hits.second.get()));
   }
   fHitsMap.clear();

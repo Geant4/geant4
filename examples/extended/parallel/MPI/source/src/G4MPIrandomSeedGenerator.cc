@@ -48,9 +48,12 @@ G4bool G4MPIrandomSeedGenerator::CheckDoubleCount()
 
   G4int nsize = g4mpi->GetActiveSize();
 
-  for (G4int i = 0; i < nsize; i++) {
-    for (G4int j = 0; j < nsize; j++) {
-      if ((i != j) && (seed_list_[i] == seed_list_[j])) {
+  for (G4int i = 0; i < nsize; i++)
+  {
+    for (G4int j = 0; j < nsize; j++)
+    {
+      if ((i != j) && (seed_list_[i] == seed_list_[j]))
+      {
         G4double x = G4UniformRand();
         seed_list_[j] = G4long(x * LONG_MAX);
         return false;
@@ -70,13 +73,15 @@ void G4MPIrandomSeedGenerator::GenerateSeeds()
 
   seed_list_.clear();
 
-  for (G4int i = 0; i < nsize; i++) {
+  for (G4int i = 0; i < nsize; i++)
+  {
     G4double x = G4UniformRand();
     G4int seed = G4long(x * LONG_MAX);
     seed_list_.push_back(seed);
   }
 
-  while (!CheckDoubleCount()) {
+  while (!CheckDoubleCount())
+  {
     continue;
   }
 }

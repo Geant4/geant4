@@ -31,8 +31,8 @@
 // The hits are the same as defined in the detailed
 // simulation.
 //----------------------------------------------
-#ifndef Par01EMShowerModel_h
-#define Par01EMShowerModel_h 1
+#ifndef PAR01EMSHOWERMODEL_H
+#define PAR01EMSHOWERMODEL_H
 
 #include "Par01EnergySpot.hh"
 

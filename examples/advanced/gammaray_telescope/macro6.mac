@@ -1,8 +1,8 @@
 # ----------------------------------------------
 # Example macro file for the GammaRayTel
-# Visualization with OpenGL 
+# Visualization with OpenGL
 # ----------------------------------------------
-# Authors: R.Giannitrapani, F.Longo and G.Santin 
+# Authors: R.Giannitrapani, F.Longo and G.Santin
 # ----------------------------------------------
 
 #
@@ -19,7 +19,7 @@
 #/particle/select geantino
 /gun/particle gamma
 /gun/vertexRadius 25. cm
-/gun/polarization 1 0 0 
+/gun/polarization 1 0 0
 /gun/energy 10 MeV
 /gun/sourceType 2
 

@@ -26,8 +26,8 @@
 /// \file VG01ActionInitialization.hh
 /// \brief Definition of the VG01ActionInitialization class
 
-#ifndef VG01ActionInitialization_h
-#define VG01ActionInitialization_h 1
+#ifndef VG01ACTIONINITIALIZATION_H
+#define VG01ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

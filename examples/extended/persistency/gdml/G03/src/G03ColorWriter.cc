@@ -47,7 +47,8 @@ void G03ColorWriter::AddExtension(xercesc::DOMElement* volumeElement,
                                   const G4LogicalVolume* const vol)
 {
   const G4VisAttributes* vis = vol->GetVisAttributes();
-  if (vis) {
+  if (vis)
+  {
     ColorWrite(volumeElement, vis);
   }
 }
@@ -75,7 +76,8 @@ void G03ColorWriter::ColorWrite(xercesc::DOMElement* volumeElement,
   const G4String& name = GenerateName("test_color", att);
   G4double r = color.GetRed(), g = color.GetGreen(), b = color.GetBlue(), a = color.GetAlpha();
 
-  if (book) {
+  if (book)
+  {
     xercesc::DOMElement* colElement = NewElement("color");
     colElement->setAttributeNode(NewAttribute("name", name));
     colElement->setAttributeNode(NewAttribute("R", r));
@@ -101,10 +103,12 @@ G4bool G03ColorWriter::BookAttribute(const G4VisAttributes* const ref)
   std::vector<const G4VisAttributes*>::const_iterator pos =
     std::find(fAttribs.begin(), fAttribs.end(), ref);
 
-  if (pos != fAttribs.end()) {
+  if (pos != fAttribs.end())
+  {
     booking = false;
   }
-  else {
+  else
+  {
     fAttribs.push_back(ref);
   }
 

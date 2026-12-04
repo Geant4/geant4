@@ -31,7 +31,7 @@
 # no multiple scattering
 /process/inactivate msc
 #
-/testem/gun/setDefault 
+/testem/gun/setDefault
 /gun/particle gamma
 /gun/energy 80 keV
 /gun/position 0 0 0 mm

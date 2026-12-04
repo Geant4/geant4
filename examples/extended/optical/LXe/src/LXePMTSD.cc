@@ -63,7 +63,8 @@ LXePMTSD::~LXePMTSD()
 
 void LXePMTSD::SetPmtPositions(const std::vector<G4ThreeVector>& positions)
 {
-  for (size_t i = 0; i < positions.size(); ++i) {
+  for (size_t i = 0; i < positions.size(); ++i)
+  {
     if (fPMTPositionsX) fPMTPositionsX->push_back(positions[i].x());
     if (fPMTPositionsY) fPMTPositionsY->push_back(positions[i].y());
     if (fPMTPositionsZ) fPMTPositionsZ->push_back(positions[i].z());
@@ -76,7 +77,8 @@ void LXePMTSD::Initialize(G4HCofThisEvent* hitsCE)
 {
   fPMTHitCollection = new LXePMTHitsCollection(SensitiveDetectorName, collectionName[0]);
 
-  if (fHitCID < 0) {
+  if (fHitCID < 0)
+  {
     fHitCID = G4SDManager::GetSDMpointer()->GetCollectionID(fPMTHitCollection);
   }
   hitsCE->AddHitsCollection(fHitCID, fPMTHitCollection);
@@ -109,14 +111,17 @@ G4bool LXePMTSD::ProcessHits_boundary(const G4Step* aStep, G4TouchableHistory*)
   // Find the correct hit collection
   size_t n = fPMTHitCollection->entries();
   LXePMTHit* hit = nullptr;
-  for (size_t i = 0; i < n; ++i) {
-    if ((*fPMTHitCollection)[i]->GetPMTNumber() == pmtNumber) {
+  for (size_t i = 0; i < n; ++i)
+  {
+    if ((*fPMTHitCollection)[i]->GetPMTNumber() == pmtNumber)
+    {
       hit = (*fPMTHitCollection)[i];
       break;
     }
   }
 
-  if (hit == nullptr) {  // this pmt wasn't previously hit in this event
+  if (hit == nullptr)
+  {  // this pmt wasn't previously hit in this event
     hit = new LXePMTHit();  // so create new hit
     hit->SetPMTNumber(pmtNumber);
     hit->SetPMTPhysVol(physVol);
@@ -127,11 +132,13 @@ G4bool LXePMTSD::ProcessHits_boundary(const G4Step* aStep, G4TouchableHistory*)
 
   hit->IncPhotonCount();  // increment hit for the selected pmt
 
-  if (!LXeDetectorConstruction::GetSphereOn()) {
+  if (!LXeDetectorConstruction::GetSphereOn())
+  {
     hit->SetDrawit(true);
     // If the sphere is disabled then this hit is automaticaly drawn
   }
-  else {  // sphere enabled
+  else
+  {  // sphere enabled
     auto trackInfo = (LXeUserTrackInformation*)aStep->GetTrack()->GetUserInformation();
     if (trackInfo->GetTrackStatus() & hitSphere)
       // only draw this hit if the photon has hit the sphere first

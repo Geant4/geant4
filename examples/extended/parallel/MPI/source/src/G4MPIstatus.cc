@@ -114,7 +114,8 @@ G4String G4MPIstatus::GetStateString(G4ApplicationState astate) const
 {
   G4String sname;
 
-  switch (astate) {
+  switch (astate)
+  {
     case G4State_PreInit:
       sname = "PreInit";
       break;

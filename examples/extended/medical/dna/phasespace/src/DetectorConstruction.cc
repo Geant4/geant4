@@ -39,6 +39,7 @@
 //
 
 #include "DetectorConstruction.hh"
+
 #include "DetectorMessenger.hh"
 #include "PhysicsList.hh"
 
@@ -50,8 +51,7 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-DetectorConstruction::DetectorConstruction()
-  : G4VUserDetectorConstruction()
+DetectorConstruction::DetectorConstruction() : G4VUserDetectorConstruction()
 {
   // Create commands for interactive definition of the detector
   fpDetectorMessenger = new DetectorMessenger(this);
@@ -59,9 +59,9 @@ DetectorConstruction::DetectorConstruction()
   // Default values
 
   // World size
-  fWorldSize = 100 *um;
+  fWorldSize = 100 * um;
   // Scorer radius
-  fScorerRadius = 10 *um;
+  fScorerRadius = 10 * um;
   // Material
   G4NistManager* man = G4NistManager::Instance();
   G4Material* H2O = man->FindOrBuildMaterial("G4_WATER");
@@ -104,26 +104,25 @@ void DetectorConstruction::DefineMaterials()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4Material*
-DetectorConstruction::MaterialWithDensity(G4String name, G4double density)
+G4Material* DetectorConstruction::MaterialWithDensity(G4String name, G4double density)
 {
   // Water is defined from NIST material database
   G4NistManager* man = G4NistManager::Instance();
 
-  G4Material * material = man->BuildMaterialWithNewDensity(name,
-   "G4_WATER", density);
+  G4Material* material = man->BuildMaterialWithNewDensity(name, "G4_WATER", density);
 
-   G4cout << "-> Density of water_modified material (g/cm3)="
-    << material->GetDensity()/(g/cm/cm/cm) << G4endl;
+  G4cout << "-> Density of water_modified material (g/cm3)="
+         << material->GetDensity() / (g / cm / cm / cm) << G4endl;
 
- return material;
+  return material;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
-  if (fpPhysiWorld) {
+  if (fpPhysiWorld)
+  {
     return fpPhysiWorld;
   }
 
@@ -134,7 +133,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
   G4Box* solidWorld = new G4Box("World",  // its name
                                 worldSizeX / 2, worldSizeY / 2, worldSizeZ / 2);
-                                // its size
+  // its size
 
   fpLogicWorld = new G4LogicalVolume(solidWorld,  // its solid
                                      fpWaterMaterial,  // its material
@@ -150,7 +149,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
   // Scorer is a sphere
   G4Orb* solidScorer = new G4Orb("Scorer",  // its name
-                                 fScorerRadius); // its size
+                                 fScorerRadius);  // its size
 
   fpLogicScorer = new G4LogicalVolume(solidScorer,  // its solid
                                       fpWaterMaterial,  // its material
@@ -184,12 +183,13 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 void DetectorConstruction::SetMaterial(const G4String& materialChoice)
 {
   // Search the material by its name
-  G4Material* pttoMaterial =
-    G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
+  G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fpWaterMaterial = pttoMaterial;
-    if (fpLogicWorld) {
+    if (fpLogicWorld)
+    {
       fpLogicWorld->SetMaterial(fpWaterMaterial);
     }
     G4RunManager::GetRunManager()->GeometryHasBeenModified();

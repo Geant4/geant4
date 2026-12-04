@@ -26,8 +26,8 @@
 /// \file ExTGRCRegionData.hh
 /// \brief Definition of the ExTGRCRegionData class
 
-#ifndef ExTGRCRegionData_h
-#define ExTGRCRegionData_h
+#ifndef EXTGRCREGIONDATA_H
+#define EXTGRCREGIONDATA_H
 
 #include "globals.hh"
 

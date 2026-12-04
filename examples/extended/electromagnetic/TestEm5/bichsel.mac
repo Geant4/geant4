@@ -23,8 +23,8 @@
 /gun/energy 766 keV
 #
 /analysis/setFileName bichsel
-/analysis/h1/set 12 100   0  9 deg	#space angle  
-/analysis/h1/set 13 100  -9 +9 deg	#projected angle  
+/analysis/h1/set 12 100   0  9 deg	#space angle
+/analysis/h1/set 13 100  -9 +9 deg	#projected angle
 #
 /testem/stack/killSecondaries
 #

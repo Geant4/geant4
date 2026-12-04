@@ -42,13 +42,16 @@ G4bool ExTGRCLineProcessor::ProcessLine(const std::vector<G4String>& wl)
   G4bool iret = G4tgrLineProcessor::ProcessLine(wl);
 
   G4String wl0 = wl[0];
-  for (size_t ii = 0; ii < wl0.length(); ii++) {
+  for (size_t ii = 0; ii < wl0.length(); ii++)
+  {
     wl0[ii] = toupper(wl0[ii]);
   }
 
-  if (!iret) {
+  if (!iret)
+  {
     //------------------------------- parameter number
-    if (wl0 == ":REGION") {
+    if (wl0 == ":REGION")
+    {
       std::vector<G4String>::const_iterator ite = wl.begin() + 1;
       std::vector<G4String> wlc;
       for (; ite != wl.end(); ite++)  // loop skipping the first one
@@ -59,7 +62,8 @@ G4bool ExTGRCLineProcessor::ProcessLine(const std::vector<G4String>& wl)
       ExTGRCRegionCutsMgr::GetInstance()->AddRegionData(wlc);
       iret = 1;
     }
-    else if (wl0 == ":CUTS") {
+    else if (wl0 == ":CUTS")
+    {
       std::vector<G4String>::const_iterator ite = wl.begin() + 1;
       std::vector<G4String> wlc;
       for (; ite != wl.end(); ite++)  // loop skipping the first one
@@ -69,7 +73,8 @@ G4bool ExTGRCLineProcessor::ProcessLine(const std::vector<G4String>& wl)
       ExTGRCRegionCutsMgr::GetInstance()->AddRegionCuts(wlc);
       iret = 1;
     }
-    else {
+    else
+    {
       iret = 0;
     }
   }

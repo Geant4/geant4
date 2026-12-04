@@ -26,26 +26,26 @@
 // Authors: Susanna Guatelli and Francesco Romano
 // susanna@uow.edu.au, francesco.romano@ct.infn.it
 
+#ifndef PRIMARYGENERATORACTION_HH
+#define PRIMARYGENERATORACTION_HH
 
-#ifndef PrimaryGeneratorAction_hh
-#define PrimaryGeneratorAction_hh 1
+#include "AnalysisManager.hh"
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
-#include "AnalysisManager.hh"
 
 class G4GeneralParticleSource;
 class G4Event;
 class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-public:
-PrimaryGeneratorAction(AnalysisManager*);
-~PrimaryGeneratorAction();
+  public:
+    PrimaryGeneratorAction(AnalysisManager*);
+    ~PrimaryGeneratorAction();
 
-void GeneratePrimaries(G4Event* anEvent);
+    void GeneratePrimaries(G4Event* anEvent);
 
-private:  
-G4GeneralParticleSource* gun;
-AnalysisManager* analysis;
+  private:
+    G4GeneralParticleSource* gun;
+    AnalysisManager* analysis;
 };
 #endif

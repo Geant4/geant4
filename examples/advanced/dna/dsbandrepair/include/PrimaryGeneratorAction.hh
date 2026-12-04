@@ -27,14 +27,14 @@
 /// \file PrimaryGeneratorAction.hh
 /// \brief Definition of the PrimaryGeneratorAction class
 
-#ifndef PrimaryGeneratorAction_h
-#define PrimaryGeneratorAction_h 1
+#ifndef PRIMARYGENERATORACTION_H
+#define PRIMARYGENERATORACTION_H
 
-#include "G4VUserPrimaryGeneratorAction.hh"
-#include "G4ParticleGun.hh"
-#include "G4GeneralParticleSource.hh"
 #include "G4Event.hh"
+#include "G4GeneralParticleSource.hh"
+#include "G4ParticleGun.hh"
 #include "G4ParticleTable.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -44,14 +44,13 @@ class DetectorConstruction;
 
 class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-public:
-
+  public:
     PrimaryGeneratorAction();
     ~PrimaryGeneratorAction() override;
 
     void GeneratePrimaries(G4Event*) override;
 
-private:
+  private:
     G4GeneralParticleSource* fParticleGun{nullptr};
 };
 

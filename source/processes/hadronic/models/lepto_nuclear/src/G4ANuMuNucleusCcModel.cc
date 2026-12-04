@@ -390,12 +390,12 @@ G4HadFinalState* G4ANuMuNucleusCcModel::ApplyYourself(const G4HadProjectile& aTr
 
   if (A == 1)
   {
-    if (pName == "anti_nu_mu") qB = 2;
-    // else                   qB = 0;
+    // The outgoing mu+ leaves a neutral hadronic system on a proton target.
+    qB = 0;
 
     // if( G4UniformRand() > 0.1 ) //  > 0.9999 ) // > 0.0001 ) //
     {
-      ClusterDecay(lvX, qB);
+      if (!ClusterDecay(lvX, qB)) return NoInteraction(aTrack);
     }
     return &theParticleChange;
   }
@@ -465,34 +465,22 @@ if( lvX.m() > mSum ) CoherentPion( lvX, pdgP, targetNucleus);
   {
     fString = false;
 
-    G4double rM;
-    if (fProton)
-    {
-      fPDGencoding = 2212;
-      fMr = proton_mass_c2;
-      recoil = G4Nucleus(A - 1, Z - 1);
-      fRecoil = &recoil;
-      rM = recoil.AtomicMass(A - 1, Z - 1);
-    }
-    else  // if( pName == "anti_nu_mu" )
-    {
-      fPDGencoding = 2112;
-      fMr = G4ParticleTable::GetParticleTable()
-              ->FindParticle(fPDGencoding)
-              ->GetPDGMass();  // 939.5654133*MeV;
-      recoil = G4Nucleus(A - 1, Z);
-      fRecoil = &recoil;
-      rM = recoil.AtomicMass(A - 1, Z);
-    }
+    if (Z == 0) return NoInteraction(aTrack);
+
+    // Quasi-elastic antineutrino CC: p -> n; the other nucleons form the recoil.
+    fProton = true;
+    fPDGencoding = 2112;
+    fMr = G4ParticleTable::GetParticleTable()->FindParticle(fPDGencoding)->GetPDGMass();
+    recoil = G4Nucleus(A - 1, Z - 1);
+    fRecoil = &recoil;
+    G4double rM = recoil.AtomicMass(A - 1, Z - 1);
     // sumE = eX + rM;
     G4double eTh = fMr + 0.5 * (fMr * fMr - mX * mX) / rM;
 
-    if (eX <= eTh)  // vmg, very rarely out of kinematics
+    if (eX <= eTh)  // out of kinematics
     {
       fString = true;
-      theParticleChange.SetEnergyChange(energy);
-      theParticleChange.SetMomentumChange(aTrack.Get4Momentum().vect().unit());
-      return &theParticleChange;
+      return NoInteraction(aTrack);
     }
     // FinalBarion( fLVh, 0, fPDGencoding ); // p(n)+deexcited recoil
     FinalBarion(lvX, 0, fPDGencoding);  // p(n)+deexcited recoil
@@ -504,7 +492,7 @@ if( lvX.m() > mSum ) CoherentPion( lvX, pdgP, targetNucleus);
     else if (!fProton && pName == "anti_nu_mu")
       qB = -1;
 
-    ClusterDecay(lvX, qB);
+    if (!ClusterDecay(lvX, qB)) return NoInteraction(aTrack);
   }
   return &theParticleChange;
 }

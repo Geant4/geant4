@@ -33,17 +33,17 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // SteppingActionMessenger header
 // --------------------------------------------------------------
 
-#ifndef DMXDetectorMessenger_h
-#define DMXDetectorMessenger_h 1
+#ifndef DMXDETECTORMESSENGER_H
+#define DMXDETECTORMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class DMXDetectorConstruction;
 class G4UIdirectory;
@@ -51,24 +51,21 @@ class G4UIdirectory;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithoutParameter;
 
-
-class DMXDetectorMessenger: public G4UImessenger {
-
+class DMXDetectorMessenger : public G4UImessenger
+{
   public:
     DMXDetectorMessenger(DMXDetectorConstruction*);
-   ~DMXDetectorMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
+    ~DMXDetectorMessenger();
+
+    void SetNewValue(G4UIcommand*, G4String);
 
   private:
-    DMXDetectorConstruction*  detectorConstruction;   
-  
+    DMXDetectorConstruction* detectorConstruction;
+
     G4UIcmdWithADoubleAndUnit* RoomEKineCutCmd;
     G4UIcmdWithADoubleAndUnit* EKineCutCmd;
     G4UIcmdWithADoubleAndUnit* RoomTimeCutCmd;
     G4UIcmdWithADoubleAndUnit* TimeCutCmd;
-
 };
 
 #endif
-

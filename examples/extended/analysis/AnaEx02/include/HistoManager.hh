@@ -26,8 +26,8 @@
 /// \file HistoManager.hh
 /// \brief Definition of the HistoManager class
 
-#ifndef HistoManager_h
-#define HistoManager_h 1
+#ifndef HISTOMANAGER_H
+#define HISTOMANAGER_H
 
 #include "globals.hh"
 

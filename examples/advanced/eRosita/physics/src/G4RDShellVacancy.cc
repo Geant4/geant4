@@ -35,24 +35,23 @@
 // -------------------------------------------------------------------
 
 #include "G4RDShellVacancy.hh"
-#include "G4MaterialCutsCouple.hh"
+
 #include "G4Material.hh"
+#include "G4MaterialCutsCouple.hh"
 #include "G4Poisson.hh"
 #include "G4RDVEMDataSet.hh"
 
-G4RDShellVacancy::G4RDShellVacancy()
-
-{ }
+G4RDShellVacancy::G4RDShellVacancy() {}
 
 G4RDShellVacancy::~G4RDShellVacancy()
 
 {
   G4int size = xsis.size();
-  for (G4int k =0; k<size; k++)
-    {
-      delete xsis[k];
-      xsis[k] = 0;
-    }
+  for (G4int k = 0; k < size; k++)
+  {
+    delete xsis[k];
+    xsis[k] = 0;
+  }
 }
 
 void G4RDShellVacancy::AddXsiTable(G4RDVEMDataSet* set)
@@ -61,50 +60,42 @@ void G4RDShellVacancy::AddXsiTable(G4RDVEMDataSet* set)
   xsis.push_back(set);
 }
 
-std::vector<G4int> G4RDShellVacancy::GenerateNumberOfIonisations(const G4MaterialCutsCouple*
-								 couple,
-								 G4double
-								 incidentEnergy,
-								 G4double eLoss) const
+std::vector<G4int> G4RDShellVacancy::GenerateNumberOfIonisations(const G4MaterialCutsCouple* couple,
+                                                                 G4double incidentEnergy,
+                                                                 G4double eLoss) const
 
 {
   std::vector<G4int> numberOfIonisations;
   const G4Material* material = couple->GetMaterial();
   G4int numberOfElements = material->GetNumberOfElements();
 
-  for (G4int i = 0; i<numberOfElements; i++)
+  for (G4int i = 0; i < numberOfElements; i++)
+  {
+    G4double averageNumberOfIonisations = AverageNOfIonisations(couple, i, incidentEnergy, eLoss);
+    G4int ionisations = 0;
+    if (averageNumberOfIonisations > 0.0)
     {
-      G4double averageNumberOfIonisations = AverageNOfIonisations(couple,
-	  	   					          i,
-							          incidentEnergy,
-							          eLoss);
-      G4int ionisations = 0;
-      if(averageNumberOfIonisations > 0.0) {
-        ionisations = (G4int) G4Poisson(averageNumberOfIonisations);
-      }
-
-      numberOfIonisations.push_back(ionisations);
-
+      ionisations = (G4int)G4Poisson(averageNumberOfIonisations);
     }
-  return numberOfIonisations;
 
+    numberOfIonisations.push_back(ionisations);
+  }
+  return numberOfIonisations;
 }
 
-G4double G4RDShellVacancy::AverageNOfIonisations(const G4MaterialCutsCouple* couple,
-	  				             G4int index,
-					             G4double energy,
-					             G4double eLoss) const
+G4double G4RDShellVacancy::AverageNOfIonisations(const G4MaterialCutsCouple* couple, G4int index,
+                                                 G4double energy, G4double eLoss) const
 
 {
   //  G4int indexOfElementInMaterial= -1;
 
-  G4double averageEnergy = energy - eLoss/2.;
+  G4double averageEnergy = energy - eLoss / 2.;
 
   size_t indexInMaterialTable = couple->GetIndex();
 
   G4RDVEMDataSet* aSetOfXsi = xsis[indexInMaterialTable];
 
-  G4double aXsi = aSetOfXsi->FindValue(averageEnergy,index);
+  G4double aXsi = aSetOfXsi->FindValue(averageEnergy, index);
 
   return aXsi * eLoss;
 }

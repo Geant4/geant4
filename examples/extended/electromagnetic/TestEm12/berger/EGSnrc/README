@@ -13,7 +13,7 @@ Electron Stepping Algorithm : PRESTA-II
 Boundary Crossing Algoritm : EXACT with skin parameter=3
 Maximum Energy Loss per Step : ESTEPE = 1%
 Electron tracking cut : 10keV for E>=1MeV
-			1keV for E<1MeV			
+			1keV for E<1MeV
 
 References:
 ----------

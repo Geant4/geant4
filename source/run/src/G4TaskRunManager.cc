@@ -29,6 +29,7 @@
 
 #include "G4AutoLock.hh"
 #include "G4EnvironmentUtils.hh"
+#include "G4GeometryManager.hh"
 #include "G4ProductionCutsTable.hh"
 #include "G4Run.hh"
 #include "G4ScoringManager.hh"
@@ -313,10 +314,10 @@ void G4TaskRunManager::ComputeNumberOfTasks()
     G4int oldMod = eventModulo;
     eventModulo = nEvtsPerTask;
 
-    G4ExceptionDescription msgd;
-    msgd << "Event modulo is reduced to " << eventModulo << " (was " << oldMod << ")"
-         << " to distribute events to all threads.";
-    G4Exception("G4TaskRunManager::InitializeEventLoop()", "Run10035", JustWarning, msgd);
+    G4cout << "=========================================================\n"
+           << "Event modulo is reduced to " << eventModulo << " (was " << oldMod << ")\n"
+           << " to distribute events to all threads."
+           << "=========================================================" << G4endl;
   }
   nEvtsPerTask = eventModulo;
 
@@ -548,6 +549,7 @@ void G4TaskRunManager::InitializeEventLoop(G4int n_event, const char* macroFile,
 
   // Start worker threads
   CreateAndStartWorkers();
+  G4GeometryManager::GetInstance()->ReportParallelOptimisationStats();
 }
 
 //============================================================================//

@@ -29,10 +29,7 @@
 //        Modified handling of absorption case by T. Koi
 // 090126 Fix in absorption case by T. Koi
 // 090331 Fix for gamma participant by T. Koi
-//
-// 230308 Tentative modified in a short-lived particle production by Y-H. Sato and A. Haga
-// 230308 Energy difference evaluated by "GetTotalEnergy" calculated in Mean Field (Y-H. Sato and A.
-// Haga)
+// 211028 Fix for a short-lived particle production by A. Haga
 //
 #include "G4LightIonQMDCollision.hh"
 
@@ -53,7 +50,7 @@ G4LightIonQMDCollision::G4LightIonQMDCollision()
     // 110617 fix for gcc 4.6 compilation warnings
     //, sig1 ( 200 )  // others cross section
     ,
-    fepse(0.0001)
+    fepse(0.0004)
 {
   // These two pointers will be set through SetMeanField method
   theSystem = NULL;
@@ -125,12 +122,11 @@ void G4LightIonQMDCollision::CalKinematicsOfBinaryCollisions(G4double dt)
   G4double deltaT = dt;
 
   G4int n = theSystem->GetTotalNumberOfParticipant();
-  // 081118
-  // G4int nb = 0;
+
   for (G4int i = 0; i < n; i++)
   {
     theSystem->GetParticipant(i)->UnsetHitMark();
-    theSystem->GetParticipant(i)->UnsetHitMark();
+    // theSystem->GetParticipant( i )->UnsetHitMark();
     // nb += theSystem->GetParticipant( i )->GetBaryonNumber();
   }
   // G4cout << "nb = " << nb << " n = " << n << G4endl;
@@ -139,10 +135,14 @@ void G4LightIonQMDCollision::CalKinematicsOfBinaryCollisions(G4double dt)
   for (G4int i = 0; i < n; i++)
   {
     // std::cout << i << " " << theSystem->GetParticipant( i )->GetDefinition()->GetParticleName()
-    // << " " << theSystem->GetParticipant( i )->GetPosition() << std::endl;
-
+    // << " " << theSystem->GetParticipant( i )->GetPosition() << std::endl; std::cout <<
+    // theSystem->GetParticipant( i )->GetDefinition()->IsShortLived() << std::endl;
     if (theSystem->GetParticipant(i)->GetDefinition()->IsShortLived())
     {
+      // std::cout << i << " ShortLived " << theSystem->GetParticipant( i
+      // )->GetDefinition()->GetParticleName() << " " << theSystem->GetParticipant( i
+      // )->GetPosition() << std::endl; std::cout << theSystem->GetParticipant( i
+      // )->GetDefinition()->IsShortLived() << std::endl;
       G4bool decayed = false;
 
       const G4ParticleDefinition* pd0 = theSystem->GetParticipant(i)->GetDefinition();
@@ -151,6 +151,8 @@ void G4LightIonQMDCollision::CalKinematicsOfBinaryCollisions(G4double dt)
 
       G4LorentzVector p40 = theSystem->GetParticipant(i)->Get4Momentum();
 
+      // G4double eini0 = theMeanField->GetTotalPotential() + p40.e(); // before v10.07
+      theMeanField->Update();
       G4double eini = theMeanField->GetTotalEnergy();  // R-JQMD, Skyrme, RMF
 
       G4int n0 = theSystem->GetTotalNumberOfParticipant();
@@ -158,7 +160,7 @@ void G4LightIonQMDCollision::CalKinematicsOfBinaryCollisions(G4double dt)
 
       G4bool isThisEnergyOK = false;
 
-      G4int maximumNumberOfTrial = 4;
+      G4int maximumNumberOfTrial = 8;
       for (G4int ii = 0; ii < maximumNumberOfTrial; ii++)
       {
         // G4LorentzVector p4 = theSystem->GetParticipant( i )->Get4Momentum();
@@ -172,6 +174,12 @@ void G4LightIonQMDCollision::CalKinematicsOfBinaryCollisions(G4double dt)
         // kt.GetPosition() << std::endl;
         G4KineticTrackVector* secs = NULL;
         secs = kt.Decay();
+        if (secs == nullptr
+            || secs->empty())  // decay failed, try again (this may not happen, but just in case)
+        {
+          delete secs;
+          continue;
+        }
         G4int id = 0;
         // G4double et = 0;
         if (secs)
@@ -179,11 +187,11 @@ void G4LightIonQMDCollision::CalKinematicsOfBinaryCollisions(G4double dt)
           for (G4KineticTrackVector::iterator it = secs->begin(); it != secs->end(); it++)
           {
             /*
-                              G4cout << "G4KineticTrack"
-                              << " " << (*it)->GetDefinition()->GetParticleName()
-                              << " " << (*it)->Get4Momentum()
-                              << " " << (*it)->GetPosition()/fermi
-                              << G4endl;
+        G4cout << "G4KineticTrack"
+        << " " << (*it)->GetDefinition()->GetParticleName()
+        << " " << (*it)->Get4Momentum()
+        << " " << (*it)->GetPosition()/fermi
+        << G4endl;
             */
             if (id == 0)
             {
@@ -219,10 +227,11 @@ void G4LightIonQMDCollision::CalKinematicsOfBinaryCollisions(G4double dt)
 
         //          EnergyCheck
 
+        // G4double efin0 = theMeanField->GetTotalPotential() + et; // before v10.07
         G4double efin = theMeanField->GetTotalEnergy();  // R-JQMD, Skyrme, RMF
         // std::cout <<  std::abs ( eini - efin ) - fepse << std::endl;
-        //            std::cout <<  std::abs ( eini - efin ) - fepse*10 << std::endl;
-        //                                           *10 TK
+        //             std::cout <<  std::abs ( eini - efin ) - fepse*10 << std::endl;
+        //                                            *10 TK
         if (std::abs(eini - efin) < fepse * 10)
         {
           // Energy OK
@@ -231,9 +240,9 @@ void G4LightIonQMDCollision::CalKinematicsOfBinaryCollisions(G4double dt)
         }
         else
         {
-          theSystem->GetParticipant(i)->SetDefinition(pd0);
-          theSystem->GetParticipant(i)->SetPosition(r0);
-          theSystem->GetParticipant(i)->SetMomentum(p0);
+          theSystem->GetParticipant(i)->SetDefinition(pd0);  // reset
+          theSystem->GetParticipant(i)->SetPosition(r0);  // reset
+          theSystem->GetParticipant(i)->SetMomentum(p0);  // reset
 
           // for ( G4int i0i = 0 ; i0i < id-1 ; i0i++ )
           // 160210 deletion must be done in descending order
@@ -307,60 +316,68 @@ void G4LightIonQMDCollision::CalKinematicsOfBinaryCollisions(G4double dt)
   }  // go next participant
   // 071101
 
-  n = theSystem->GetTotalNumberOfParticipant();
-
-  // 081118
-  // for ( G4int i = 1 ; i < n ; i++ )
-  for (G4int i = 1; i < theSystem->GetTotalNumberOfParticipant(); i++)
+  // the system was updated if the shortlived particles were.
+  n = theSystem->GetTotalNumberOfParticipant();  // should be updated if short-lived particle decay
+                                                 // is occured.
+  G4int j;
+  // #pragma omp parallel for private(j) num_threads(2)
+  for (G4int i = 1; i < n; i++)
   {
-    // std::cout << "Collision i " << i << std::endl;
+    // std::cout << "Collision i " << i <<  std::endl;
     if (theSystem->GetParticipant(i)->IsThisHit()) continue;
+    // std::cout << "Hits; " << theSystem->GetParticipant( i )->IsThisHit() << std::endl;
 
     G4ThreeVector ri = theSystem->GetParticipant(i)->GetPosition();
     G4LorentzVector p4i = theSystem->GetParticipant(i)->Get4Momentum();
     G4double rmi = theSystem->GetParticipant(i)->GetMass();
     const G4ParticleDefinition* pdi = theSystem->GetParticipant(i)->GetDefinition();
-    // 090331 gamma
-    if (pdi->GetPDGMass() == 0.0) continue;
+    G4bool iProjOr = theSystem->GetParticipant(i)->IsThisProjectile();
+    G4bool iTargOr = theSystem->GetParticipant(i)->IsThisTarget();
+
+    // if ( theSystem->GetParticipant( i )->IsThisHit() ) continue;
+
+    // 090331 gamma and electron
+    if (pdi->GetPDGMass() < 0.000512) continue;
 
     // std::cout << " p4i00 " << p4i << std::endl;
-    for (G4int j = 0; j < i; j++)
+    for (j = 0; j < i; j++)
     {
       /*
-               G4cout << "Collision " << i << " " << theSystem->GetParticipant( i
-         )->IsThisProjectile() << G4endl; G4cout << "Collision " << j << " " <<
-         theSystem->GetParticipant( j )->IsThisProjectile() << G4endl; G4cout << "Collision " << i
-         << " " << theSystem->GetParticipant( i )->IsThisTarget() << G4endl; G4cout << "Collision "
-         << j << " " << theSystem->GetParticipant( j )->IsThisTarget() << G4endl;
+        G4cout << "Collision " << i << " " << theSystem->GetParticipant( i )->IsThisProjectile() <<
+        G4endl; G4cout << "Collision " << j << " " << theSystem->GetParticipant( j
+        )->IsThisProjectile() << G4endl; G4cout << "Collision " << i << " " <<
+        theSystem->GetParticipant( i )->IsThisTarget() << G4endl; G4cout << "Collision " << j << " "
+        << theSystem->GetParticipant( j )->IsThisTarget() << G4endl;
       */
 
       // Only 1 Collision allowed for each particle in a time step.
       // 081119
-      if (theSystem->GetParticipant(i)->IsThisHit()) continue;
       if (theSystem->GetParticipant(j)->IsThisHit()) continue;
 
       // std::cout << "Collision " << i << " " << j << std::endl;
 
       // Do not allow collision between nucleons in target/projectile til its first collision.
-      if (theSystem->GetParticipant(i)->IsThisProjectile())
+      if (iProjOr)
       {
         if (theSystem->GetParticipant(j)->IsThisProjectile()) continue;
       }
-      else if (theSystem->GetParticipant(i)->IsThisTarget())
+      else if (iTargOr)
       {
         if (theSystem->GetParticipant(j)->IsThisTarget()) continue;
       }
+      // std::cout << "Collision " << i << " " << j << std::endl;
+      // std::cout << "Hits; " << theSystem->GetParticipant( i )->IsThisHit() << std::endl;
 
       G4ThreeVector rj = theSystem->GetParticipant(j)->GetPosition();
       G4LorentzVector p4j = theSystem->GetParticipant(j)->Get4Momentum();
       G4double rmj = theSystem->GetParticipant(j)->GetMass();
       const G4ParticleDefinition* pdj = theSystem->GetParticipant(j)->GetDefinition();
-      // 090331 gamma
-      if (pdj->GetPDGMass() == 0.0) continue;
+      // 090331 gamma//240620 electron
+      if (pdj->GetPDGMass() < 0.000512) continue;
 
       G4double rr2 = theMeanField->GetRR2(i, j);
 
-      //       Here we assume elab (beam momentum less than 5 GeV/n )
+      // Here we assume elab (beam momentum less than 5 GeV/n )
       if (rr2 > fdeltar * fdeltar) continue;
 
       // G4double s = (p4i+p4j)*(p4i+p4j);
@@ -373,23 +390,22 @@ void G4LightIonQMDCollision::CalKinematicsOfBinaryCollisions(G4double dt)
       // 110617 fix for gcc 4.6 compilation warnings
       // G4double sig = 0.0;
 
+      // proton, neutron, pion, other light mesons
       if (rmi < 0.94 && rmj < 0.94)
       {
         //          nucleon or pion case
         cutoff = rmi + rmj + 0.02;
         fbcmax = fbcmax0;
-        // 110617 fix for gcc 4.6 compilation warnings
         // sig = sig0;
       }
+      // delta, lamda, and other heavy nucleons
       else
       {
         cutoff = rmi + rmj;
         fbcmax = fbcmax1;
-        // 110617 fix for gcc compilation warnings
         // sig = sig1;
       }
 
-      // std::cout << "Collision cutoff " << i << " " << j << " " << cutoff << std::endl;
       if (srt < cutoff) continue;
 
       G4ThreeVector dr = ri - rj;
@@ -413,85 +429,266 @@ void G4LightIonQMDCollision::CalKinematicsOfBinaryCollisions(G4double dt)
       G4double tj = (-pjdr / rmj - bji / aij) * p4j.e() / rmj;
 
       /*
-               G4cout << "collisions4  p4i " << p4i << G4endl;
-               G4cout << "collisions4  ri " << ri << G4endl;
-               G4cout << "collisions4  p4j " << p4j << G4endl;
-               G4cout << "collisions4  rj " << rj << G4endl;
-               G4cout << "collisions4  dr " << dr << G4endl;
-               G4cout << "collisions4  pij " << pij << G4endl;
-               G4cout << "collisions4  aij " << aij << G4endl;
-               G4cout << "collisions4  bij bji " << bij << " " << bji << G4endl;
-               G4cout << "collisions4  pidr pjdr " << pidr << " " << pjdr << G4endl;
-               G4cout << "collisions4  p4i.e() p4j.e() " << p4i.e() << " " << p4j.e() << G4endl;
-               G4cout << "collisions4  rmi rmj " << rmi << " " << rmj << G4endl;
-               G4cout << "collisions4 " << ti << " " << tj << G4endl;
+        G4cout << "collisions4  p4i " << p4i << G4endl;
+        G4cout << "collisions4  ri " << ri << G4endl;
+        G4cout << "collisions4  p4j " << p4j << G4endl;
+        G4cout << "collisions4  rj " << rj << G4endl;
+        G4cout << "collisions4  dr " << dr << G4endl;
+        G4cout << "collisions4  pij " << pij << G4endl;
+        G4cout << "collisions4  aij " << aij << G4endl;
+        G4cout << "collisions4  bij bji " << bij << " " << bji << G4endl;
+        G4cout << "collisions4  pidr pjdr " << pidr << " " << pjdr << G4endl;
+        G4cout << "collisions4  p4i.e() p4j.e() " << p4i.e() << " " << p4j.e() << G4endl;
+        G4cout << "collisions4  rmi rmj " << rmi << " " << rmj << G4endl;
+        G4cout << "collisions4 " << ti << " " << tj << G4endl;
       */
       if (std::abs(ti + tj) > deltaT) continue;
       // std::cout << "collisions4 " << std::endl;
 
-      G4ThreeVector beta = (p4i + p4j).boostVector();
+      // No need, because cutoff is operated.
+      /*
+            G4ThreeVector beta = ( p4i + p4j ).boostVector();
 
-      G4LorentzVector p = p4i;
-      G4LorentzVector p4icm = p.boost(p.findBoostToCM(p4j));
-      G4ThreeVector pcm = p4icm.vect();
+            G4LorentzVector p = p4i;
+            G4LorentzVector p4icm = p.boost( p.findBoostToCM ( p4j ) );
+            G4ThreeVector pcm = p4icm.vect();
 
-      G4double prcm = pcm.mag();
+            G4double prcm = pcm.mag();
+      //std::cout << "collisions4 " << p4icm << " " << p4i << " " << p4j << std::endl;
+      //std::cout << "collisions4 prcm = " << prcm << std::endl;
+      //exit(0);
+            if ( prcm <= 0.00001 ) {
+        std::cout << "collisions4 prcm = " << prcm << std::endl;
+        continue;
+      }
+      */
 
-      if (prcm <= 0.00001) continue;
+      // std::cout << "collisions5 " << std::sqrt(rsq) << " " << ti+tj << std::endl;
       // std::cout << "collisions5 " << std::endl;
+      // std::cout << "collisions5 i " << theSystem->GetParticipant( i )->Get4Momentum() << " j " <<
+      // theSystem->GetParticipant( j )->Get4Momentum() << std::endl;
 
-      G4bool energetically_forbidden =
-        !(CalFinalStateOfTheBinaryCollision(i, j));  // Use Geant4 Collision Library
-      // G4bool energetically_forbidden = !( CalFinalStateOfTheBinaryCollisionJQMD ( sig , cutoff ,
-      // pcm , prcm , srt, beta , gamma , i , j ) ); // JQMD Elastic
+      G4bool energetically_forbidden = true;
+      const G4int numbeforecoll = theSystem->GetTotalNumberOfParticipant();  // for absorption check
+
+      // nucleon-nucleon/meson-nucleon inelastic scattering (in QMD, it is posssible for the
+      // sequencial process of the collision; proton projectile and proton target / the decayed
+      // projectile as pion and proton target. In future, these scattering will be controled in
+      // G4LightIonQMDReaction.) by A.H. 20260106 => included in G4LightIonQMDReaction.cc There is
+      // no route to enter this pass in the currect version, A.H. 20261028
+      if (n == 2 && (pdi->GetParticleName() == "proton" || pdj->GetParticleName() == "proton"))
+      {
+        G4LorentzVector p4i0 = p4i * GeV;
+        G4LorentzVector p4j0 = p4j * GeV;
+        G4ThreeVector ri0 = ri * fermi;
+        G4ThreeVector rj0 = rj * fermi;
+        G4KineticTrack kt1(pdi, 0.0, ri0, p4i0);
+        G4KineticTrack kt2(pdj, 0.0, rj0, p4j0);
+        G4bool done(false);
+        G4bool decayFailed = false;
+        G4int tryCount(0);
+        while (!done && tryCount++ < 200)
+        {
+          // G4cout << "Count " << tryCount << G4endl;
+          G4LorentzVector p4ix_new;
+          G4LorentzVector p4jx_new;
+          G4LorentzVector p4kx_new(G4ThreeVector(0, 0, 0), 0);
+          G4KineticTrackVector* secs = NULL;
+          secs = theScatterer->Scatter(kt1, kt2);
+          if (secs == nullptr || secs->empty())  // scattering failed, try again (this may not
+                                                 // happen, but just in case)
+          {
+            delete secs;
+            continue;
+          }
+          // for(size_t ss=0; secs && ss<secs->size(); ss++)
+          //{
+          //     // must have one resonance in final state, or it was elastic, not allowed here.
+          //     if((*secs)[ss]->GetDefinition()->IsShortLived())
+          //     {
+          //         done = true;
+          G4int iti = 0;
+          if (secs->size() == 2)
+          {
+            // The decay logic below is applied to the second product.
+            // Move a sole short-lived product there when Scatter()
+            // returns the resonance as its first product.
+            if ((*secs)[0]->GetDefinition()->IsShortLived()
+                && !(*secs)[1]->GetDefinition()->IsShortLived())
+            {
+              G4KineticTrack* product = (*secs)[0];
+              (*secs)[0] = (*secs)[1];
+              (*secs)[1] = product;
+            }
+            for (G4KineticTrackVector::iterator it = secs->begin(); it != secs->end(); it++)
+            {
+              if (iti == 0)
+              {
+                theSystem->GetParticipant(i)->SetDefinition((*it)->GetDefinition());
+                p4ix_new = (*it)->Get4Momentum() / GeV;
+                // std::cout << "THESCATTERER " << (*it)->GetDefinition()->GetParticleName() <<
+                // std::endl;
+                theSystem->GetParticipant(i)->SetMomentum(p4ix_new.v());
+                // std::cout << "G4LightIonQMDSCATTERER AFTER " << p4ix_new << " " <<
+                // (*it)->GetPosition()/fermi << std::endl;
+              }
+              if (iti == 1)
+              {
+                // theSystem->GetParticipant( j )->SetDefinition( (*it)->GetDefinition() );
+                // p4jx_new = (*it)->Get4Momentum()/GeV;
+                ////std::cout << "THESCATTERER " << p4jx_new.e()-p4jx_new.m() << std::endl;
+                // theSystem->GetParticipant( j )->SetMomentum( p4jx_new.v() );
+
+                // added by A.H.
+                if ((*it)->GetDefinition()->IsShortLived())
+                {
+                  G4KineticTrackVector* dec = (*it)->Decay();
+                  if (dec == nullptr || dec->empty())
+                  {
+                    delete dec;
+                    decayFailed = true;
+                    break;  // Leave the scattering-product loop.
+                  }
+                  done = true;
+                  G4int ita = 0;
+                  for (G4KineticTrackVector::iterator jter = dec->begin(); jter != dec->end();
+                       jter++)
+                  {
+                    // G4cout << "decay " << (*jter)->GetDefinition()->GetParticleName() << " " <<
+                    // (*jter)->Get4Momentum()/GeV << " " <<
+                    // (*jter)->GetDefinition()->GetBaryonNumber() << G4endl;
+
+                    if (ita == 0)
+                    {
+                      theSystem->SetParticipant(new G4QMDParticipant(
+                        (*jter)->GetDefinition(), (*jter)->Get4Momentum().v() / GeV,
+                        (*jter)->GetPosition() / fermi));
+                      // G4cout << "decay " << (*jter)->GetDefinition()->GetParticleName() << " " <<
+                      // (*jter)->Get4Momentum()/GeV << G4endl; theMeanField->Update(); G4cout <<
+                      // "decay " << (*jter)->GetDefinition()->GetParticleName() << " " <<
+                      // theMeanField->GetTotalEnergy() << " " << eini << G4endl;
+                      theSystem->GetParticipant(n)->SetDefinition((*jter)->GetDefinition());
+                      // theMeanField->Update();
+                      // G4cout << "decay " << (*jter)->GetDefinition()->GetParticleName() << " " <<
+                      // theSystem->GetParticipant( k )->GetNuc() << " " <<
+                      // theMeanField->GetTotalEnergy() << G4endl;
+                      p4kx_new = (*jter)->Get4Momentum() / GeV;
+                      theSystem->GetParticipant(n)->SetMomentum(p4kx_new.v());
+                      // theSystem->ShowParticipants();
+                      // G4cout << n << " " << "decay " <<
+                      // (*jter)->GetDefinition()->GetParticleName() <<G4endl;
+                    }
+                    else if (ita == 1)
+                    {
+                      theSystem->GetParticipant(j)->SetDefinition((*jter)->GetDefinition());
+                      p4jx_new = (*jter)->Get4Momentum() / GeV;
+                      theSystem->GetParticipant(j)->SetMomentum(p4jx_new.v());
+                      // pion_prod = true;
+                      // theMeanField->Update();
+                      // G4cout << j << " " << "decay " <<
+                      // (*jter)->GetDefinition()->GetParticleName() <<G4endl; G4cout << "decay " <<
+                      // (*jter)->GetDefinition()->GetParticleName() << " " <<
+                      // theMeanField->GetTotalEnergy() << " " << eini << G4endl;
+                      // theSystem->ShowParticipants();
+                      // exit(0);
+                    }
+                    else
+                    {
+                      // Keep every additional daughter from a multi-particle
+                      // resonance decay.  The first daughter was appended and
+                      // the second replaced participant j, so daughters from
+                      // the third onward must also be appended.
+                      theSystem->SetParticipant(new G4QMDParticipant(
+                        (*jter)->GetDefinition(), (*jter)->Get4Momentum().v() / GeV,
+                        (*jter)->GetPosition() / fermi));
+                    }
+                    ita++;
+                  }
+                  delete dec;
+                }
+                else
+                {
+                  theSystem->GetParticipant(j)->SetDefinition((*it)->GetDefinition());
+                  p4jx_new = (*it)->Get4Momentum() / GeV;
+                  // std::cout << "THESCATTERER " << (*it)->GetDefinition()->GetParticleName() <<
+                  // std::endl;
+                  theSystem->GetParticipant(j)->SetMomentum(p4jx_new.v());
+                  // std::cout << "G4LightIonQMDSCATTERER AFTER " << p4ix_new << " " <<
+                  // (*it)->GetPosition()/fermi << std::endl;
+                }
+              }
+              iti++;
+            }
+          }
+          if (done == true) G4cout << "tryCount n " << tryCount << G4endl;
+          if (decayFailed)
+          {
+            // No daughters were added, but earlier trials may have
+            // changed either participant. Restore the original pair.
+            theSystem->GetParticipant(i)->SetDefinition(pdi);
+            theSystem->GetParticipant(i)->SetMomentum(p4i.v());
+            theSystem->GetParticipant(j)->SetDefinition(pdj);
+            theSystem->GetParticipant(j)->SetMomentum(p4j.v());
+            for (auto* product : *secs)
+              delete product;
+            delete secs;
+            break;  // Reject this collision instead of retrying.
+          }
+          delete secs;
+        }
+        energetically_forbidden = decayFailed;
+      }
+      // This is the main process (nucleon-nucleon collision in Nucleus-Nucleus inelastic process)
+      else
+      {
+        energetically_forbidden =
+          !(CalFinalStateOfTheBinaryCollision(i, j));  // Use Geant4 Collision Library
+      }
+      // std::cout << "collisions5 i " << theSystem->GetParticipant( i )->Get4Momentum() << " j " <<
+      // theSystem->GetParticipant( j )->Get4Momentum() << std::endl; G4bool energetically_forbidden
+      // = !( CalFinalStateOfTheBinaryCollisionJQMD ( sig , cutoff , pcm , prcm , srt, beta , gamma
+      // , i , j ) ); // JQMD Elastic
 
       /*
-               G4bool pauli_blocked = false;
-               if ( energetically_forbidden == false ) // result true
-               {
-                  if ( theMeanField->IsPauliBlocked ( i ) == true || theMeanField->IsPauliBlocked (
-         j ) == true )
-                  {
-                     pauli_blocked = true;
-                     //std::cout << "G4QMDRESULT Collsion Pauli Blocked " << std::endl;
-                  }
-               }
-               else
-               {
-                  if ( theMeanField->IsPauliBlocked ( i ) == true || theMeanField->IsPauliBlocked (
-         j ) == true ) pauli_blocked = false;
-                  //std::cout << "G4QMDRESULT Collsion Blocked " << std::endl;
-               }
+        G4bool pauli_blocked = false;
+        if ( energetically_forbidden == false ) // result true
+        {
+        if ( theMeanField->IsPauliBlocked ( i ) == true || theMeanField->IsPauliBlocked ( j ) ==
+        true )
+        {
+        pauli_blocked = true;
+        //std::cout << "G4LightIonQMDRESULT Collsion Pauli Blocked " << std::endl;
+        }
+        }
+        else
+        {
+        if ( theMeanField->IsPauliBlocked ( i ) == true || theMeanField->IsPauliBlocked ( j ) ==
+        true ) pauli_blocked = false;
+        //std::cout << "G4LightIonQMDRESULT Collsion Blocked " << std::endl;
+        }
       */
 
       /*
-                  G4cout << "G4QMDRESULT Collsion initial p4 i and j "
-                            << p4i << " " << p4j
-                            << G4endl;
+        G4cout << "G4LightIonQMDRESULT Collsion initial p4 i and j "
+        << p4i << " " << p4j
+        << G4endl;
       */
       //       081118
       // if ( energetically_forbidden == true || pauli_blocked == true )
       if (energetically_forbidden == true)
       {
-        // G4cout << " energetically_forbidden  " << G4endl;
-        //          Collsion not allowed then re enter orginal participants
-        //          Now only momentum, becasuse we only consider elastic scattering of nucleons
+        // CalFinalStateOfTheBinaryCollision() performs its own complete
+        // rollback before returning false.  Reapplying pdi/pdj here is
+        // unsafe because absorption can erase and reinsert participants,
+        // changing which particles occupy the old i/j indices.
 
-        theSystem->GetParticipant(i)->SetMomentum(p4i.vect());
-        theSystem->GetParticipant(i)->SetDefinition(pdi);
-        theSystem->GetParticipant(i)->SetPosition(ri);
-
-        theSystem->GetParticipant(j)->SetMomentum(p4j.vect());
-        theSystem->GetParticipant(j)->SetDefinition(pdj);
-        theSystem->GetParticipant(j)->SetPosition(rj);
-
-        theMeanField->Cal2BodyQuantities(i);
-        theMeanField->Cal2BodyQuantities(j);
+        // theMeanField->Cal2BodyQuantities( i );
+        // theMeanField->Cal2BodyQuantities( j );
       }
       else
       {
         G4bool absorption = false;
-        if (n == theSystem->GetTotalNumberOfParticipant() + 1) absorption = true;
+        if (theSystem->GetTotalNumberOfParticipant() == numbeforecoll - 1) absorption = true;
         if (absorption)
         {
           // G4cout << "Absorption happend " << G4endl;
@@ -509,35 +706,41 @@ void G4LightIonQMDCollision::CalKinematicsOfBinaryCollisions(G4double dt)
         if (!absorption) theSystem->GetParticipant(j)->SetHitMark();
 
         theSystem->IncrementCollisionCounter();
+        // theSystem->ShowParticipants();
+        break;  // go to next i
 
         /*
-                    G4cout << "G4QMDRESULT Collsion Really Happened between "
-                              << i << " and " << j
-                              << G4endl;
-                    G4cout << "G4QMDRESULT Collsion initial p4 i and j "
-                              << p4i << " " << p4j
-                              << G4endl;
-                    G4cout << "G4QMDRESULT Collsion after p4 i and j "
-                              << theSystem->GetParticipant( i )->Get4Momentum()
-                              << " "
-                              << theSystem->GetParticipant( j )->Get4Momentum()
-                              << G4endl;
-                    G4cout << "G4QMDRESULT Collsion Diff "
-                              << p4i + p4j - theSystem->GetParticipant( i )->Get4Momentum() -
-           theSystem->GetParticipant( j )->Get4Momentum()
-                              << G4endl;
-                    G4cout << "G4QMDRESULT Collsion initial r i and j "
-                              << ri << " " << rj
-                              << G4endl;
-                    G4cout << "G4QMDRESULT Collsion after r i and j "
-                              << theSystem->GetParticipant( i )->GetPosition()
-                              << " "
-                              << theSystem->GetParticipant( j )->GetPosition()
-                              << G4endl;
+          G4cout << "G4LightIonQMDRESULT Collsion Really Happened between "
+          << i << " and " << j
+          << G4endl;
+          G4cout << "G4LightIonQMDRESULT Collsion initial p4 i and j "
+          << p4i << " " << p4j
+          << G4endl;
+          G4cout << "G4LightIonQMDRESULT Collsion after p4 i and j "
+          << theSystem->GetParticipant( i )->Get4Momentum()
+          << " "
+          << theSystem->GetParticipant( j )->Get4Momentum()
+          << G4endl;
+          G4cout << "G4LightIonQMDRESULT Collsion Diff "
+          << p4i + p4j - theSystem->GetParticipant( i )->Get4Momentum() - theSystem->GetParticipant(
+          j )->Get4Momentum()
+          << G4endl;
+          G4cout << "G4LightIonQMDRESULT Collsion initial r i and j "
+          << ri << " " << rj
+          << G4endl;
+          G4cout << "G4LightIonQMDRESULT Collsion after r i and j "
+          << theSystem->GetParticipant( i )->GetPosition()
+          << " "
+          << theSystem->GetParticipant( j )->GetPosition()
+          << G4endl;
         */
-      }
-    }
-  }
+
+      }  // if energetically_forbidden == false
+
+    }  // j
+
+  }  // i
+  // theMeanField->Update();
 }
 
 G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int j)
@@ -546,14 +749,14 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int 
   // G4cout << "CalFinalStateOfTheBinaryCollision " << i << " " << j << " " <<
   // theSystem->GetTotalNumberOfParticipant() << G4endl;
 
-  G4int k = theSystem->GetTotalNumberOfParticipant();  // added by Y-H. Sato and A.H.
+  G4int k = theSystem->GetTotalNumberOfParticipant();  // added by A.H.
 
   G4bool result = false;
   G4bool energyOK = false;
   G4bool pauliOK = false;
   G4bool abs = false;
-  G4bool pion_prod = false;  // added by Y-H. Sato and A.H.
-  // G4bool pion_abs = false; // added by Y-H. Sato and A.H.
+  G4bool pion_prod = false;  // added by A.H.
+  G4bool pion_abs = false;  // added by A.H.
   G4QMDParticipant* absorbed = NULL;
 
   G4LorentzVector p4i = theSystem->GetParticipant(i)->Get4Momentum();
@@ -562,7 +765,8 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int 
   // 071031
 
   // G4double epot = theMeanField->GetTotalPotential();
-  // G4double eini = epot + p4i.e() + p4j.e();
+  // G4double eini0 = epot + p4i.e() + p4j.e();  // before v10.07
+  // theMeanField->Update();
   G4double eini = theMeanField->GetTotalEnergy();  // R-JQMD, Skyrme, RMF
 
   // 071031
@@ -574,22 +778,32 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int 
   G4ThreeVector ri0 = (theSystem->GetParticipant(i)->GetPosition()) * fermi;
   G4ThreeVector rj0 = (theSystem->GetParticipant(j)->GetPosition()) * fermi;
 
-  for (G4int iitry = 0; iitry < 4; iitry++)
+  for (G4int iitry = 0; iitry < 10; iitry++)
   {
+    G4bool finalStateOK = true;  // for dec == nullptr case
+
     abs = false;
+    pion_prod = false;
+    pion_abs = false;
 
     G4KineticTrack kt1(pdi0, 0.0, ri0, p4i0);
     G4KineticTrack kt2(pdj0, 0.0, rj0, p4j0);
 
     G4LorentzVector p4ix_new;
     G4LorentzVector p4jx_new;
-    G4LorentzVector p4kx_new(G4ThreeVector(0, 0, 0), 0);  // added by Y-H. S. and A.H.
+    G4LorentzVector p4kx_new(G4ThreeVector(0, 0, 0), 0);  // added by A.H.
     G4KineticTrackVector* secs = NULL;
     secs = theScatterer->Scatter(kt1, kt2);
+    if (secs == nullptr
+        || secs->empty())  // scattering failed, try again (this may not happen, but just in case)
+    {
+      delete secs;
+      continue;  // iitry
+    }
 
-    // std::cout << "G4QMDSCATTERER BEFORE " << kt1.GetDefinition()->GetParticleName() << " " <<
-    // kt1.Get4Momentum()/GeV << " " << kt1.GetPosition()/fermi << std::endl; std::cout <<
-    // "G4QMDSCATTERER BEFORE " << kt2.GetDefinition()->GetParticleName() << " " <<
+    // std::cout << "G4LightIonQMDSCATTERER BEFORE " << kt1.GetDefinition()->GetParticleName() << "
+    // " << kt1.Get4Momentum()/GeV << " " << kt1.GetPosition()/fermi << std::endl; std::cout <<
+    // "G4LightIonQMDSCATTERER BEFORE " << kt2.GetDefinition()->GetParticleName() << " " <<
     // kt2.Get4Momentum()/GeV << " " << kt2.GetPosition()/fermi << std::endl; std::cout <<
     // "THESCATTERER " << theScatterer->GetCrossSection ( kt1 , kt2 )/millibarn << " " << elastic <<
     // " " << sig << std::endl;
@@ -599,6 +813,16 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int 
       G4int iti = 0;
       if (secs->size() == 2)
       {
+        // The decay logic below is applied to the second product.
+        // Move a sole short-lived product there when Scatter()
+        // returns the resonance as its first product.
+        if ((*secs)[0]->GetDefinition()->IsShortLived()
+            && !(*secs)[1]->GetDefinition()->IsShortLived())
+        {
+          G4KineticTrack* product = (*secs)[0];
+          (*secs)[0] = (*secs)[1];
+          (*secs)[1] = product;
+        }
         for (G4KineticTrackVector::iterator it = secs->begin(); it != secs->end(); it++)
         {
           if (iti == 0)
@@ -608,45 +832,64 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int 
             // std::cout << "THESCATTERER " << (*it)->GetDefinition()->GetParticleName() <<
             // std::endl;
             theSystem->GetParticipant(i)->SetMomentum(p4ix_new.v());
+            // std::cout << "G4LightIonQMDSCATTERER AFTER " << p4ix_new << " " <<
+            // (*it)->GetPosition()/fermi << std::endl;
           }
           if (iti == 1)
           {
             // theSystem->GetParticipant( j )->SetDefinition( (*it)->GetDefinition() );
             // p4jx_new = (*it)->Get4Momentum()/GeV;
-            // std::cout << "THESCATTERER " << p4jx_new.e()-p4jx_new.m() << std::endl;
+            ////std::cout << "THESCATTERER " << p4jx_new.e()-p4jx_new.m() << std::endl;
             // theSystem->GetParticipant( j )->SetMomentum( p4jx_new.v() );
-
-            // added by Y-H. S and A.H.
+            // G4cout << "Is shortlived? " << (*it)->GetDefinition()->GetParticleName() <<
+            //" " << (*it)->GetDefinition()->IsShortLived() <<
+            //" " << (*it)->GetDefinition()->GetPDGLifeTime() << G4endl;
+            //  added by A.H.
             if ((*it)->GetDefinition()->IsShortLived())
             {
-              G4KineticTrackVector* dec = (*it)->Decay();
+              // G4cout << "Is shortlived? " << (*it)->GetDefinition()->GetParticleName() <<
+              //" " << (*it)->GetDefinition()->IsShortLived() <<
+              //" " << (*it)->GetDefinition()->GetPDGMass() <<
+              //" " << (*it)->Get4Momentum().m()/GeV<< G4endl;
 
+              G4KineticTrackVector* dec = (*it)->Decay();
+              if (dec == nullptr || dec->empty())  // decay failed, try again (this may not happen,
+                                                   // but just in case)
+              {
+                delete dec;
+                finalStateOK = false;
+                break;  // secs
+              }
+              // if(dec->size()==3) G4cout << "decay size " << dec->size() << G4endl;
               G4int ita = 0;
               for (G4KineticTrackVector::iterator jter = dec->begin(); jter != dec->end(); jter++)
               {
+                // if((*jter)->GetDefinition()->GetParticleName()=="gamma")
                 // G4cout << "decay " << (*jter)->GetDefinition()->GetParticleName() << " " <<
                 // (*jter)->Get4Momentum()/GeV << " " << (*jter)->GetDefinition()->GetBaryonNumber()
                 // << G4endl;
 
-                if (ita == 0)
+                if (ita < static_cast<G4int>(dec->size()) - 1)
                 {
                   theSystem->SetParticipant(new G4QMDParticipant((*jter)->GetDefinition(),
                                                                  (*jter)->Get4Momentum().v() / GeV,
                                                                  (*jter)->GetPosition() / fermi));
                   // G4cout << "decay " << (*jter)->GetDefinition()->GetParticleName() << " " <<
-                  // (*jter)->Get4Momentum()/GeV << G4endl; theMeanField->Update(); G4cout << "decay
-                  // " << (*jter)->GetDefinition()->GetParticleName() << " " <<
+                  // (*jter)->Get4Momentum()/GeV << " " << (*jter)->GetPosition()/fermi << G4endl;
+                  // theMeanField->Update();
+                  // G4cout << "decay " << (*jter)->GetDefinition()->GetParticleName() << " " <<
                   // theMeanField->GetTotalEnergy() << " " << eini << G4endl;
-                  theSystem->GetParticipant(k)->SetDefinition((*jter)->GetDefinition());
+                  theSystem->GetParticipant(k + ita)->SetDefinition((*jter)->GetDefinition());
                   // theMeanField->Update();
                   // G4cout << "decay " << (*jter)->GetDefinition()->GetParticleName() << " " <<
                   // theSystem->GetParticipant( k )->GetNuc() << " " <<
                   // theMeanField->GetTotalEnergy() << G4endl;
                   p4kx_new = (*jter)->Get4Momentum() / GeV;
-                  theSystem->GetParticipant(k)->SetMomentum(p4kx_new.v());
+                  theSystem->GetParticipant(k + ita)->SetMomentum(p4kx_new.v());
                   // theSystem->ShowParticipants();
                 }
-                else if (ita == 1)
+                // else if(ita == dec->size()-1)
+                else
                 {
                   theSystem->GetParticipant(j)->SetDefinition((*jter)->GetDefinition());
                   p4jx_new = (*jter)->Get4Momentum() / GeV;
@@ -658,10 +901,14 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int 
                   // theSystem->ShowParticipants();
                   // exit(0);
                 }
-                else
-                {
-                  std::cout << "************ Multi-particle decay ************" << std::endl;
-                }
+                // else
+                //{
+                // theSystem->GetParticipant( k+ita )->SetDefinition( (*jter)->GetDefinition() );
+                // p4jx_new = (*jter)->Get4Momentum()/GeV;
+                // theSystem->GetParticipant( k+ita )->SetMomentum( p4jx_new.v() );
+                //     std::cout << "************ Multi-particle decay ************" <<
+                //     (*jter)->GetDefinition()->GetParticleName() << " " << ita <<std::endl;
+                // }
                 ita++;
               }
               delete dec;
@@ -687,8 +934,9 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int 
               theSystem->GetParticipant(j)->SetMomentum(p4jx_new.v());
             }
           }
-          // std::cout << "G4QMDSCATTERER AFTER " << (*it)->GetDefinition()->GetParticleName() << "
-          // " << (*it)->Get4Momentum()/GeV << std::endl;
+          // std::cout << "G4LightIonQMDSCATTERER AFTER " <<
+          // (*it)->GetDefinition()->GetParticleName() << " " << (*it)->Get4Momentum()/GeV <<
+          // std::endl;
           iti++;
         }
       }
@@ -699,34 +947,50 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int 
         // G4cout << "G4LightIonQMDCollision pion absrorption " <<
         // secs->front()->GetDefinition()->GetParticleName() << G4endl;
 
-        // added by Y-H. S and A.H.
+        // added by A.H.
         if (secs->front()->GetDefinition()->IsShortLived())
         {
           G4KineticTrackVector* dec = secs->front()->Decay();
-          G4int ita = 0;
-          for (G4KineticTrackVector::iterator jter = dec->begin(); jter != dec->end(); jter++)
+          if (dec == nullptr
+              || dec->empty())  // decay failed, try again (this may not happen, but just in case)
           {
-            // G4cout << "decay "<<(*jter)->GetDefinition()->GetParticleName()<< " " <<
-            // (*jter)->Get4Momentum()/GeV << G4endl;
-            if (ita == 0)
+            finalStateOK = false;
+            abs = false;
+          }
+          else
+          {
+            // G4cout << "decay size " << dec->size() << G4endl;
+            G4int ita = 0;
+            for (G4KineticTrackVector::iterator jter = dec->begin(); jter != dec->end(); jter++)
             {
-              theSystem->GetParticipant(i)->SetDefinition((*jter)->GetDefinition());
-              p4ix_new = (*jter)->Get4Momentum() / GeV;
-              theSystem->GetParticipant(i)->SetMomentum(p4ix_new.v());
+              // G4cout << "decay "<<(*jter)->GetDefinition()->GetParticleName()<< " " <<
+              // (*jter)->Get4Momentum()/GeV << G4endl;
+              if (ita == 0)
+              {
+                theSystem->GetParticipant(i)->SetDefinition((*jter)->GetDefinition());
+                p4ix_new = (*jter)->Get4Momentum() / GeV;
+                theSystem->GetParticipant(i)->SetMomentum(p4ix_new.v());
+              }
+              else if (ita == static_cast<G4int>(dec->size()) - 1)
+              {
+                theSystem->GetParticipant(j)->SetDefinition((*jter)->GetDefinition());
+                p4jx_new = (*jter)->Get4Momentum() / GeV;
+                theSystem->GetParticipant(j)->SetMomentum(p4jx_new.v());
+                abs = false;
+                pion_abs = true;
+              }
+              else
+              {
+                theSystem->SetParticipant(new G4QMDParticipant((*jter)->GetDefinition(),
+                                                               (*jter)->Get4Momentum().v() / GeV,
+                                                               (*jter)->GetPosition() / fermi));
+                theSystem->GetParticipant(k + ita - 1)->SetDefinition((*jter)->GetDefinition());
+                p4jx_new = (*jter)->Get4Momentum() / GeV;
+                theSystem->GetParticipant(k + ita - 1)->SetMomentum(p4jx_new.v());
+              }
+              // theSystem->ShowParticipants();
+              ita++;
             }
-            else if (ita == 1)
-            {
-              theSystem->GetParticipant(j)->SetDefinition((*jter)->GetDefinition());
-              p4jx_new = (*jter)->Get4Momentum() / GeV;
-              theSystem->GetParticipant(j)->SetMomentum(p4jx_new.v());
-              abs = false;
-              // pion_abs = true;
-            }
-            else
-            {
-              std::cout << "************ Multi-particle decay ************" << std::endl;
-            }
-            ita++;
           }
           delete dec;
         }
@@ -736,13 +1000,13 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int 
           p4ix_new = secs->front()->Get4Momentum() / GeV;
           theSystem->GetParticipant(i)->SetMomentum(p4ix_new.v());
         }
-        // added by Y-H. S and A.H. -- end
+        // added by A.H. -- end
 
         // secs->front()->Decay();
         /*
-       theSystem->GetParticipant( i )->SetDefinition( secs->front()->GetDefinition() );
-       p4ix_new = secs->front()->Get4Momentum()/GeV;
-       theSystem->GetParticipant( i )->SetMomentum( p4ix_new.v() );
+          theSystem->GetParticipant( i )->SetDefinition( secs->front()->GetDefinition() );
+          p4ix_new = secs->front()->Get4Momentum()/GeV;
+          theSystem->GetParticipant( i )->SetMomentum( p4ix_new.v() );
         */
         // std::cout << "THESCATTERER " << p4i.e()+p4j.e() << " " << p4j << " " << p4i << std::endl;
         // std::cout << "THESCATTERER " << p4ix_new.e()+p4jx_new.e() << " " << p4ix_new << " " <<
@@ -756,8 +1020,8 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int 
 
         for (G4KineticTrackVector::iterator it = secs->begin(); it != secs->end(); it++)
         {
-          G4cout << "G4QMDSCATTERER AFTER " << (*it)->GetDefinition()->GetParticleName() << " "
-                 << (*it)->Get4Momentum() / GeV << G4endl;
+          G4cout << "G4LightIonQMDSCATTERER AFTER " << (*it)->GetDefinition()->GetParticleName()
+                 << " " << (*it)->Get4Momentum() / GeV << G4endl;
         }
       }
 
@@ -771,38 +1035,30 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int 
     }
     // 071031
 
-    if (!abs)
-    {
-      // theMeanField->Cal2BodyQuantities( i );
-      // theMeanField->Cal2BodyQuantities( j );
-      theMeanField->Update();
-    }
-    else
+    if (finalStateOK && abs)
     {
       absorbed = theSystem->EraseParticipant(j);
-      theMeanField->Update();
     }
-
-    // epot = theMeanField->GetTotalPotential();
-    // G4double efin = epot + p4ix_new.e() + p4jx_new.e();
+    theMeanField->Update();
     G4double efin = theMeanField->GetTotalEnergy();  // R-JQMD, Skyrme, RMF
     // std::cout << "Collision NEW epot " << i << " " << j << " " << epot << " " << std::abs ( eini
     // - efin ) - fepse << std::endl;
 
     /*
-          G4cout << "Collision efin " << i << " " << j << " " << efin << G4endl;
-          G4cout << "Collision " << i << " " << j << " " << std::abs ( eini - efin ) << " " << fepse
-       << G4endl; G4cout << "Collision " << std::abs ( eini - efin ) << " " << fepse << G4endl;
+G4cout << "Collision efin " << i << " " << j << " " << efin << G4endl;
+G4cout << "Collision " << i << " " << j << " " << std::abs ( eini - efin ) << " " << fepse <<
+G4endl; G4cout << "Collision " << std::abs ( eini - efin ) << " " << fepse << G4endl;
     */
 
     // 071031
-    // G4double fepse_change = fepse; // Added by Y-H. S and A.H.
-    // if(pion_prod || pion_abs) fepse_change = fepse*10; // Added by Y-H. S and A.H.
-
-    if (std::abs(eini - efin) < fepse)
+    G4double fepse_change = fepse;  // Added by A.H.
+    if (pion_prod || pion_abs) fepse_change = fepse * 10;  // Added by A.H.
+    if (finalStateOK && std::abs(eini - efin) < fepse_change)  // Modified by A.H.
     {
       // Collison OK
-      // std::cout << "collisions6" << std::endl;
+      // if(pion_prod || pion_abs) G4cout << "collisions6 " << std::abs ( eini - efin )*1000 << "
+      // orig " << std::abs ( eini0 - efin0 )*1000 << G4endl; G4cout << "collisions6 " << std::abs (
+      // eini - efin )*1000 << G4endl;
       // std::cout << "collisions before " << p4i << " " << p4j << std::endl;
       // std::cout << "collisions after " << theSystem->GetParticipant( i )->Get4Momentum() << " "
       // << theSystem->GetParticipant( j )->Get4Momentum() << std::endl; std::cout << "collisions
@@ -811,86 +1067,83 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int 
       // before " << ri0/fermi << " " << rj0/fermi << std::endl; std::cout << "collisions after " <<
       // theSystem->GetParticipant( i )->GetPosition() << " " << theSystem->GetParticipant( j
       // )->GetPosition() << std::endl;
-
       energyOK = true;
       break;
     }
     else
     {
+      // Collision NOT Allowed. Try again.
+
       // if(pion_prod || pion_abs) G4cout << "EnergyNotOK " << std::abs ( eini - efin )*1000 << "
       // orig " << std::abs ( eini0 - efin0 )*1000 << G4endl; G4cout << "EnergyNotOK " << std::abs (
       // eini - efin )*1000 << G4endl; if(iitry == 3) G4cout << "Energy non-conserved and go
       // through" << G4endl;
       /*
-      if(std::abs ( eini - efin )*1000 > 20)
-      {
+  if(std::abs ( eini - efin )*1000 > 20)
+  {
         //G4cout << "EnergyNotOK " << std::abs ( eini - efin )*1000 << " orig " << std::abs ( eini0
-      - efin0 )*1000 << G4endl; G4cout << p4ix_new + p4jx_new << " " <<  theSystem->GetParticipant(
-      i )->Get4Momentum() + theSystem->GetParticipant( j )->Get4Momentum() << G4endl; G4cout <<
-      p4ix_new.m() << " " <<  p4jx_new.m() << " " <<  theSystem->GetParticipant( i
-      )->Get4Momentum().m() << " " << theSystem->GetParticipant( j )->Get4Momentum().m() << G4endl;
-       G4cout << "G4QMDRESULT Collsion Really Happened between "
-       << i << " and " << j
-       << G4endl;
-       G4cout << "G4QMDRESULT Collsion initial p4 i and j "
-       << p4i << " " << p4j
-       << G4endl;
-       G4cout << "G4QMDRESULT Collsion after p4 i and j "
-       << theSystem->GetParticipant( i )->Get4Momentum()
-       << " "
-       << theSystem->GetParticipant( j )->Get4Momentum()
-       << G4endl;
-       G4cout << "G4QMDRESULT Collsion Diff "
-       << p4i + p4j - theSystem->GetParticipant( i )->Get4Momentum() - theSystem->GetParticipant( j
-      )->Get4Momentum()
-       << G4endl;
-          G4cout << "G4QMDRESULT Particle Name "
-          << theSystem->GetParticipant( i )->GetDefinition()->GetParticleName() << " " <<
-      theSystem->GetParticipant( j )->GetDefinition()->GetParticleName() << " mj "
-      <<theSystem->GetParticipant( j )->Get4Momentum().m()
-          << G4endl;
-       //G4cout << "G4QMDRESULT Collsion initial r i and j "
-       //<< ri << " " << rj
-       //<< G4endl;
-       //G4cout << "G4QMDRESULT Collsion after r i and j "
-       //<< theSystem->GetParticipant( i )->GetPosition()
-       //<< " "
-       //<< theSystem->GetParticipant( j )->GetPosition()
-       //<< G4endl;
-      }
+  - efin0 )*1000 << G4endl; G4cout << p4ix_new + p4jx_new << " " <<  theSystem->GetParticipant( i
+  )->Get4Momentum() + theSystem->GetParticipant( j )->Get4Momentum() << G4endl; G4cout <<
+  p4ix_new.m() << " " <<  p4jx_new.m() << " " <<  theSystem->GetParticipant( i )->Get4Momentum().m()
+  << " " << theSystem->GetParticipant( j )->Get4Momentum().m() << G4endl; G4cout <<
+  "G4LightIonQMDRESULT Collsion Really Happened between "
+  << i << " and " << j
+  << G4endl;
+  G4cout << "G4LightIonQMDRESULT Collsion initial p4 i and j "
+  << p4i << " " << p4j
+  << G4endl;
+  G4cout << "G4LightIonQMDRESULT Collsion after p4 i and j "
+  << theSystem->GetParticipant( i )->Get4Momentum()
+  << " "
+  << theSystem->GetParticipant( j )->Get4Momentum()
+  << G4endl;
+  G4cout << "G4LightIonQMDRESULT Collsion Diff "
+  << p4i + p4j - theSystem->GetParticipant( i )->Get4Momentum() - theSystem->GetParticipant( j
+  )->Get4Momentum()
+  << G4endl;
+  G4cout << "G4LightIonQMDRESULT Particle Name "
+  << theSystem->GetParticipant( i )->GetDefinition()->GetParticleName() << " " <<
+  theSystem->GetParticipant( j )->GetDefinition()->GetParticleName() << " mj "
+  <<theSystem->GetParticipant( j )->Get4Momentum().m()
+  << G4endl;
+  //G4cout << "G4LightIonQMDRESULT Collsion initial r i and j "
+  //<< ri << " " << rj
+  //<< G4endl;
+  //G4cout << "G4LightIonQMDRESULT Collsion after r i and j "
+  //<< theSystem->GetParticipant( i )->GetPosition()
+  //<< " "
+  //<< theSystem->GetParticipant( j )->GetPosition()
+  //<< G4endl;
+  }
       */
 
       if (abs)
       {
         // G4cout << "TKDB reinsert j " << G4endl;
         theSystem->InsertParticipant(absorbed, j);
-        theMeanField->Update();
+        // theMeanField->Update();
       }
-      else if (pion_prod)  // added by Y-H. S and A.H.
-      {
-        // G4cout << "TKDB reinsert j " << G4endl;
-        theSystem->EraseParticipant(k);
-        theMeanField->Update();
-        theSystem->GetParticipant(i)->SetDefinition(pdi0);
-        theSystem->GetParticipant(i)->SetMomentum(p4i.v());
-        theSystem->GetParticipant(j)->SetDefinition(pdj0);
-        theSystem->GetParticipant(j)->SetMomentum(p4j.v());
-        theMeanField->Update();
-        pion_prod = false;
-      }
-      else
-      {
-        theSystem->GetParticipant(i)->SetDefinition(pdi0);
-        theSystem->GetParticipant(i)->SetMomentum(p4i.v());
 
-        theSystem->GetParticipant(j)->SetDefinition(pdj0);
-        theSystem->GetParticipant(j)->SetMomentum(p4j.v());
-        theMeanField->Update();
-      }  // added by Y-H. S and A.H. -- end
-      // do not need reinsert in no absroption case
-    }
-    // 071031
-  }
+      // A failed trial may have appended more than one decay product.
+      // Remove every participant added by this trial before restoring i,j.
+      while (theSystem->GetTotalNumberOfParticipant() > k)
+      {
+        theSystem->DeleteParticipant(theSystem->GetTotalNumberOfParticipant() - 1);
+      }
+
+      theSystem->GetParticipant(i)->SetDefinition(pdi0);
+      theSystem->GetParticipant(i)->SetMomentum(p4i.v());
+      theSystem->GetParticipant(i)->SetPosition(ri0 / fermi);
+      theSystem->GetParticipant(j)->SetDefinition(pdj0);
+      theSystem->GetParticipant(j)->SetMomentum(p4j.v());
+      theSystem->GetParticipant(j)->SetPosition(rj0 / fermi);
+      pion_prod = false;
+      pion_abs = false;
+      theMeanField->Update();
+
+    }  // Collision not allowed
+       // 071031
+  }  // try
 
   // Energetically forbidden collision
 
@@ -930,29 +1183,23 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollision(G4int i, G4int 
       {
         // G4cout << "TKDB reinsert j pauli block" << G4endl;
         theSystem->InsertParticipant(absorbed, j);
-        theMeanField->Update();
+        // theMeanField->Update();
       }
-      else if (pion_prod)  // added by Y-H. S and A.H.
-      {
-        // G4cout << "TKDB reinsert j " << G4endl;
-        theSystem->EraseParticipant(k);
-        theMeanField->Update();
-        theSystem->GetParticipant(i)->SetDefinition(pdi0);
-        theSystem->GetParticipant(i)->SetMomentum(p4i.v());
-        theSystem->GetParticipant(j)->SetDefinition(pdj0);
-        theSystem->GetParticipant(j)->SetMomentum(p4j.v());
-        theMeanField->Update();
-        pion_prod = false;
-      }
-      else
-      {
-        theSystem->GetParticipant(i)->SetDefinition(pdi0);
-        theSystem->GetParticipant(i)->SetMomentum(p4i.v());
 
-        theSystem->GetParticipant(j)->SetDefinition(pdj0);
-        theSystem->GetParticipant(j)->SetMomentum(p4j.v());
-        theMeanField->Update();
-      }  // added by Y-H. S and A.H. -- end
+      while (theSystem->GetTotalNumberOfParticipant() > k)
+      {
+        theSystem->DeleteParticipant(theSystem->GetTotalNumberOfParticipant() - 1);
+      }
+
+      theSystem->GetParticipant(i)->SetDefinition(pdi0);
+      theSystem->GetParticipant(i)->SetMomentum(p4i.v());
+      theSystem->GetParticipant(i)->SetPosition(ri0 / fermi);
+      theSystem->GetParticipant(j)->SetDefinition(pdj0);
+      theSystem->GetParticipant(j)->SetMomentum(p4j.v());
+      theSystem->GetParticipant(j)->SetPosition(rj0 / fermi);
+      pion_prod = false;
+      pion_abs = false;
+      theMeanField->Update();
     }
   }
 
@@ -1075,9 +1322,9 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollisionJQMD(
 
   // std::cout << "Collision pcm " << i << " " << j << " " << pcm << std::endl;
 
-  G4double epot = theMeanField->GetTotalPotential();
-
-  G4double eini = epot + p4i.e() + p4j.e();
+  // G4double epot = theMeanField->GetTotalPotential();
+  // G4double eini0 = epot + p4i.e() + p4j.e();
+  G4double eini = theMeanField->GetTotalEnergy();
   G4double etwo = p4i.e() + p4j.e();
 
   /*
@@ -1111,14 +1358,11 @@ G4bool G4LightIonQMDCollision::CalFinalStateOfTheBinaryCollisionJQMD(
     theSystem->GetParticipant(i)->SetMomentum(pi_new);
     theSystem->GetParticipant(j)->SetMomentum(pj_new);
 
-    // G4double pi_new_e = (theSystem->GetParticipant( i )->Get4Momentum()).e();
-    // G4double pj_new_e = (theSystem->GetParticipant( j )->Get4Momentum()).e();
-
     theMeanField->Cal2BodyQuantities(i);
     theMeanField->Cal2BodyQuantities(j);
 
     // epot = theMeanField->GetTotalPotential();
-    // G4double efin = epot + pi_new_e + pj_new_e ;
+    // G4double efin0 = epot + pi_new_e + pj_new_e ;
     G4double efin = theMeanField->GetTotalEnergy();
     // std::cout << "Collision NEW epot " << i << " " << j << " " << epot << " " << std::abs ( eini
     // - efin ) - fepse << std::endl;

@@ -39,6 +39,8 @@
 #include "G4VoxelSafety.hh"
 #include "G4ios.hh"
 
+#include <cmath>
+#include <cstdio>
 #include <iomanip>
 
 // Constant determining how precise normals should be (how close to unit
@@ -287,24 +289,6 @@ G4VPhysicalVolume* G4Navigator::LocateGlobalPointAndSetup(const G4ThreeVector& g
       targetSolid = fHistory.GetTopVolume()->GetLogicalVolume()->GetSolid();
       localPoint = fHistory.GetTopTransform().TransformPoint(globalPoint);
       insideCode = targetSolid->Inside(localPoint);
-#ifdef G4VERBOSE
-      if ((fVerbose == 1) && (fCheck))
-      {
-        G4String solidResponse = "-kInside-";
-        if (insideCode == kOutside)
-        {
-          solidResponse = "-kOutside-";
-        }
-        else if (insideCode == kSurface)
-        {
-          solidResponse = "-kSurface-";
-        }
-        G4cout << "*** G4Navigator::LocateGlobalPointAndSetup(): ***" << G4endl
-               << "    Invoked Inside() for solid: " << targetSolid->GetName()
-               << ". Solid replied: " << solidResponse << G4endl
-               << "    For local point p: " << localPoint << G4endl;
-      }
-#endif
     }
     else
     {
@@ -528,28 +512,6 @@ G4VPhysicalVolume* G4Navigator::LocateGlobalPointAndSetup(const G4ThreeVector& g
   } while (noResult);  // Loop checking, 07.10.2016, J.Apostolakis
 
   fLastLocatedPointLocal = localPoint;
-
-#ifdef G4VERBOSE
-  if (fVerbose >= 4)
-  {
-    G4long oldcoutPrec = G4cout.precision(8);
-    G4String curPhysVol_Name("None");
-    if (targetPhysical != nullptr)
-    {
-      curPhysVol_Name = targetPhysical->GetName();
-    }
-    G4cout << "    Return value = new volume = " << curPhysVol_Name << G4endl;
-    G4cout << "    ----- Upon exiting:" << G4endl;
-    PrintState();
-    if (fVerbose >= 5)
-    {
-      G4cout << "Upon exiting LocateGlobalPointAndSetup():" << G4endl;
-      G4cout << "    History = " << G4endl << fHistory << G4endl << G4endl;
-    }
-    G4cout.precision(oldcoutPrec);
-  }
-#endif
-
   fLocatedOutsideWorld = false;
 
   return targetPhysical;
@@ -1107,17 +1069,9 @@ G4double G4Navigator::ComputeStep(const G4ThreeVector& pGlobalpoint,
       PrintState();
     }
     G4cout << "  Returned step= " << Step;
-    if (fVerbose > 5)
-    {
-      G4cout << G4endl;
-    }
     if (Step == kInfinity)
     {
       G4cout << " Requested step= " << pCurrentProposedStepLength;
-      if (fVerbose > 5)
-      {
-        G4cout << G4endl;
-      }
     }
     G4cout << "  Safety = " << pNewSafety << G4endl;
   }
@@ -1852,6 +1806,133 @@ G4bool G4Navigator::CheckOverlapsIterative(G4VPhysicalVolume* vol)
     }
   }
   return foundOverlap;
+}
+
+// ********************************************************************
+// CheckAndConfirmTouchable
+// ********************************************************************
+//
+G4TouchableHandle
+G4Navigator::CheckAndConfirmTouchable(const G4TouchableHandle& candidateTouchableH,
+                                      const G4ThreeVector& position, const G4ThreeVector& direction,
+                                      G4bool reportIssue)
+{
+  G4VPhysicalVolume* candVolume = candidateTouchableH->GetVolume();
+  G4int originalDepth = candidateTouchableH->GetHistoryDepth();
+
+  G4VPhysicalVolume* newTopVolume =
+    ResetHierarchyAndLocate(position, direction, *candidateTouchableH());
+
+  // Check that the state is unchanged -- the full hierarchy must be the same
+  //  Simple check
+  //  BUT it is not complete to check just whether the new top volume
+  //    is the same as the candidate volume
+  if (newTopVolume == candVolume)
+  {
+    return candidateTouchableH;
+  }
+
+  if (newTopVolume == nullptr && (reportIssue || (fVerbose > 0)))
+  {
+    auto ed = ReportOutsidePoint(position, direction, candVolume, originalDepth, newTopVolume);
+    G4Exception("G4Navigator::CheckAndConfirmTouchable", "GeomNav1002", JustWarning, ed);
+  }
+  return CreateTouchableHistoryHandle();
+}
+
+namespace
+{
+/**
+ * Helper method: Converts the inside-state enum into a readable string.
+ */
+static G4String DescribeInsideState(const EInside inside)  // const
+{
+  switch (inside)
+  {
+    case kOutside:
+      return "Outside";
+    case kSurface:
+      return "Surface";
+    case kInside:
+      return "Inside";
+    default:
+      return "Unknown";
+  }
+}
+}  // namespace
+
+// ********************************************************************
+// ReportOutsidePoint
+// ********************************************************************
+//
+std::ostringstream G4Navigator::ReportOutsidePoint(const G4ThreeVector& position,
+                                                   const G4ThreeVector& direction,
+                                                   const G4VPhysicalVolume* expectedPhysical,
+                                                   G4int originalDepth,
+                                                   const G4VPhysicalVolume* foundPhysical) const
+{
+  G4ExceptionDescription ed;
+  ed << "Point is outside the world volume." << G4endl;
+  ed << std::setprecision(16);
+  ed << "Position: " << std::setw(22) << position.x() / CLHEP::mm << " , " << std::setw(22)
+     << position.y() / CLHEP::mm << " , " << std::setw(22) << position.z() / CLHEP::mm << " mm"
+     << G4endl;
+
+  G4String expectedName =
+    expectedPhysical != nullptr ? expectedPhysical->GetName() : G4String("None");
+  ed << " The expected volume was '" << expectedName << "' at depth= " << originalDepth
+     << " in the geometry tree." << G4endl;
+  ed << " Relocation finds volume '"
+     << (foundPhysical ? foundPhysical->GetName() : G4String("None"))
+     << "'  at depth= " << fHistory.GetDepth() << " ." << G4endl;
+  ed << " Position R (x,y) = "
+     << std::sqrt(position.x() * position.x() + position.y() * position.y()) << " mm" << G4endl;
+
+  G4VPhysicalVolume* worldPV = GetWorldVolume();
+  if (worldPV != nullptr)
+  {
+    auto worldLogical = worldPV->GetLogicalVolume();
+    auto solidWorld = (worldLogical != nullptr) ? worldLogical->GetSolid() : nullptr;
+    ed << " World volume (physical) name: " << worldPV->GetName() << G4endl;
+    if (solidWorld != nullptr)
+    {
+      EInside inside = solidWorld->Inside(position);
+      const G4String isInString = DescribeInsideState(inside);
+
+      ed << " World volume responds that the above position is " << isInString << "." << G4endl;
+      G4double distanceToSurface = 0.0;
+      if (inside == kOutside)
+      {
+        distanceToSurface = solidWorld->DistanceToIn(position);
+        ed << " Distance to surface (In): " << distanceToSurface << " mm" << G4endl;
+        ed << G4endl;
+        ed << " Auxiliary information: " << G4endl;
+        ed << " - Momentum direction: " << direction << G4endl;
+
+        G4ThreeVector surfaceNormal(0., 0., 0.);
+        surfaceNormal = solidWorld->SurfaceNormal(position);
+
+        ed << " - 'Nearby' surface normal: " << surfaceNormal << G4endl;
+        ed << " - Dot product: " << direction.dot(surfaceNormal) << G4endl;
+      }
+
+      auto solidWorldType = solidWorld->GetEntityType();
+      ed << " World solid name: " << solidWorld->GetName() << G4endl;
+      ed << " World solid type: " << solidWorldType << G4endl;
+      ed << " World solid dimensions: " << G4endl << *solidWorld << G4endl;
+    }
+    else
+    {
+      ed << " World volume is NOT Defined." << G4endl;
+    }
+
+    if (worldLogical != nullptr)
+    {
+      ed << " World volume logical's name: " << worldLogical->GetName() << G4endl;
+    }
+  }
+
+  return ed;
 }
 
 // ********************************************************************

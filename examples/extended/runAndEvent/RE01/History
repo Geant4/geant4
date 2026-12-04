@@ -5,6 +5,9 @@ which **must** added in reverse chronological order (newest at the top). It must
 be used as a substitute for writing good git commit messages!
 
 
+## 2026-09-28 I. Hrivnacova (exampleRE01-V11-04-00)
+- README.md: documented sample.in.
+
 ## 2021-12-10 Ben Morgan (exampleRE01-V11-00-00)
 - Change to new Markdown History format
 
@@ -101,7 +104,7 @@ Nov. 08, 2010 J.Allison (exampleRE01-V09-03-02)
 - Introduced G4UIExecutive.
 
 Jun. 04, 2010 J.Perl (exampleRE01-V09-03-01)
-- Updated vis usage 
+- Updated vis usage
 
 Apr. 06, 2010 M.Asai (exampleRE01-V09-03-00)
 - Replace G4MultipleScattering with G4eMultipleScattering, G4MuMultipleScattering and G4hMultipleScattring.
@@ -114,4 +117,3 @@ Nov. 17, 2006 M.Asai (exampleRE01-V08-01-01)
 - Fix a bug in RE01CalorimeterSD::ProcessHits() concerning about the
   transformation vector and rotation materix of the calorimater cell
   in the readoout geometry.
-

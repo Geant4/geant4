@@ -44,8 +44,8 @@
 //
 //*******************************************************
 
-#ifndef DicomPrimaryGeneratorAction_h
-#define DicomPrimaryGeneratorAction_h 1
+#ifndef DICOMPRIMARYGENERATORACTION_H
+#define DICOMPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"

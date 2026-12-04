@@ -32,8 +32,8 @@
 #include "G4RootFileManager.hh"
 #include "G4RootNtupleManager.hh"
 
-#include "tools/wroot/file"
-#include "tools/wroot/ntuple"
+#include "tools/wroot/file.hh"
+#include "tools/wroot/ntuple.hh"
 
 using namespace G4Analysis;
 
@@ -171,11 +171,10 @@ G4bool G4RootMainNtupleManager::Delete(G4int id)
 //_____________________________________________________________________________
 G4bool G4RootMainNtupleManager::Merge()
 {
-  std::size_t counter = 0;
-
-  for (auto ntuple : fNtupleVector)
+  for (std::size_t counter = 0; counter < fNtupleVector.size(); ++counter)
   {
-    // skip deleted ntuples
+    auto ntuple = fNtupleVector[counter];
+    // skip inactive or deleted ntuples
     if (ntuple == nullptr) continue;
 
     ntuple->merge_number_of_entries();
@@ -186,7 +185,6 @@ G4bool G4RootMainNtupleManager::Merge()
       auto ntupleDescription = fNtupleDescriptionVector.at(counter).first;
       ntupleDescription->SetHasFill(true);
     }
-    ++counter;
   }
 
   return true;

@@ -26,8 +26,8 @@
 /// \file ExUCNActionInitialization.hh
 /// \brief Definition of the ExUCNActionInitialization class
 
-#ifndef ExUCNActionInitialization_h
-#define ExUCNActionInitialization_h 1
+#ifndef EXUCNACTIONINITIALIZATION_H
+#define EXUCNACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

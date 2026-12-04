@@ -35,75 +35,90 @@
 // ************************************************************
 
 #include "GammaRayTelPrimaryGeneratorMessenger.hh"
+
 #include "GammaRayTelPrimaryGeneratorAction.hh"
 
 #include "G4SystemOfUnits.hh"
-#include "G4UIcmdWithAnInteger.hh"
-#include "G4UIcmdWithAString.hh"
-#include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithABool.hh"
+#include "G4UIcmdWithADoubleAndUnit.hh"
+#include "G4UIcmdWithAString.hh"
+#include "G4UIcmdWithAnInteger.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelPrimaryGeneratorMessenger::GammaRayTelPrimaryGeneratorMessenger(GammaRayTelPrimaryGeneratorAction *GammaRayTelGun) : GammaRayTelAction(GammaRayTelGun) {
-	rndmCmd = new G4UIcmdWithAString("/gun/random", this);
-	rndmCmd->SetGuidance("Shoot randomly the incident particle.");
-	rndmCmd->SetGuidance("Choice : on(default), off");
-	rndmCmd->SetParameterName("choice", true);
-	rndmCmd->SetDefaultValue("on");
-	rndmCmd->SetCandidates("on off");
-	rndmCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+GammaRayTelPrimaryGeneratorMessenger::GammaRayTelPrimaryGeneratorMessenger(
+  GammaRayTelPrimaryGeneratorAction* GammaRayTelGun)
+  : GammaRayTelAction(GammaRayTelGun)
+{
+  rndmCmd = new G4UIcmdWithAString("/gun/random", this);
+  rndmCmd->SetGuidance("Shoot randomly the incident particle.");
+  rndmCmd->SetGuidance("Choice : on(default), off");
+  rndmCmd->SetParameterName("choice", true);
+  rndmCmd->SetDefaultValue("on");
+  rndmCmd->SetCandidates("on off");
+  rndmCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-	sourceTypeCmd = new G4UIcmdWithAnInteger("/gun/sourceType", this);
-	sourceTypeCmd->SetGuidance("Select the type of incident flux.");
-	sourceTypeCmd->SetGuidance("Choice : 0(default), 1(isotropic), 2(wide parallel beam)");
-	sourceTypeCmd->SetParameterName("choice", true);
-	sourceTypeCmd->SetDefaultValue((G4int) 0);
-	sourceTypeCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+  sourceTypeCmd = new G4UIcmdWithAnInteger("/gun/sourceType", this);
+  sourceTypeCmd->SetGuidance("Select the type of incident flux.");
+  sourceTypeCmd->SetGuidance("Choice : 0(default), 1(isotropic), 2(wide parallel beam)");
+  sourceTypeCmd->SetParameterName("choice", true);
+  sourceTypeCmd->SetDefaultValue((G4int)0);
+  sourceTypeCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-	vertexRadiusCmd = new G4UIcmdWithADoubleAndUnit("/gun/vertexRadius", this);
-	vertexRadiusCmd->SetGuidance("Radius (and unit) of sphere for vertices of incident flux.");
-	vertexRadiusCmd->SetParameterName("choice", true);
-	vertexRadiusCmd->SetDefaultValue((G4double) 1. * cm);
-	vertexRadiusCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+  vertexRadiusCmd = new G4UIcmdWithADoubleAndUnit("/gun/vertexRadius", this);
+  vertexRadiusCmd->SetGuidance("Radius (and unit) of sphere for vertices of incident flux.");
+  vertexRadiusCmd->SetParameterName("choice", true);
+  vertexRadiusCmd->SetDefaultValue((G4double)1. * cm);
+  vertexRadiusCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-	spectrumTypeCmd = new G4UIcmdWithAnInteger("/gun/spectrumType", this);
-	spectrumTypeCmd->SetGuidance("Select the type of incident spectrum.");
-	spectrumTypeCmd->SetGuidance("Choice : 0(default), 1(), 2(E^{-gamma}), 3()");
-	spectrumTypeCmd->SetParameterName("choice", true);
-	spectrumTypeCmd->SetDefaultValue((G4int) 0);
-	spectrumTypeCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+  spectrumTypeCmd = new G4UIcmdWithAnInteger("/gun/spectrumType", this);
+  spectrumTypeCmd->SetGuidance("Select the type of incident spectrum.");
+  spectrumTypeCmd->SetGuidance("Choice : 0(default), 1(), 2(E^{-gamma}), 3()");
+  spectrumTypeCmd->SetParameterName("choice", true);
+  spectrumTypeCmd->SetDefaultValue((G4int)0);
+  spectrumTypeCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-	sourceGenCmd = new G4UIcmdWithABool("/gun/sourceGen", this);
-	sourceGenCmd->SetGuidance("Select the native Generation");
-	sourceGenCmd->SetGuidance("  Choice : true(native), false(GPS)");
-	sourceGenCmd->SetParameterName("choice", true);
-	sourceGenCmd->SetDefaultValue((G4bool) true);
-	sourceGenCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+  sourceGenCmd = new G4UIcmdWithABool("/gun/sourceGen", this);
+  sourceGenCmd->SetGuidance("Select the native Generation");
+  sourceGenCmd->SetGuidance("  Choice : true(native), false(GPS)");
+  sourceGenCmd->SetParameterName("choice", true);
+  sourceGenCmd->SetDefaultValue((G4bool) true);
+  sourceGenCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelPrimaryGeneratorMessenger::~GammaRayTelPrimaryGeneratorMessenger() {
-	delete rndmCmd;
-	delete sourceTypeCmd;
-	delete vertexRadiusCmd;
-	delete spectrumTypeCmd;
-	delete sourceGenCmd;
+GammaRayTelPrimaryGeneratorMessenger::~GammaRayTelPrimaryGeneratorMessenger()
+{
+  delete rndmCmd;
+  delete sourceTypeCmd;
+  delete vertexRadiusCmd;
+  delete spectrumTypeCmd;
+  delete sourceGenCmd;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void GammaRayTelPrimaryGeneratorMessenger::SetNewValue(G4UIcommand *command, G4String newValue) {
-	if (command == rndmCmd) {
-		GammaRayTelAction->SetRndmFlag(newValue);
-	} else if (command == sourceTypeCmd) {
-		GammaRayTelAction->SetSourceType(sourceTypeCmd->GetNewIntValue(newValue));
-	} else if (command == vertexRadiusCmd) {
-		GammaRayTelAction->SetVertexRadius(vertexRadiusCmd->GetNewDoubleValue(newValue));
-	} else if (command == spectrumTypeCmd) {
-		GammaRayTelAction->SetSpectrumType(spectrumTypeCmd->GetNewIntValue(newValue));
-	} else if (command == sourceGenCmd) {
-		GammaRayTelAction->SetSourceGen(sourceGenCmd->GetNewBoolValue(newValue));
-	}
+void GammaRayTelPrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
+  if (command == rndmCmd)
+  {
+    GammaRayTelAction->SetRndmFlag(newValue);
+  }
+  else if (command == sourceTypeCmd)
+  {
+    GammaRayTelAction->SetSourceType(sourceTypeCmd->GetNewIntValue(newValue));
+  }
+  else if (command == vertexRadiusCmd)
+  {
+    GammaRayTelAction->SetVertexRadius(vertexRadiusCmd->GetNewDoubleValue(newValue));
+  }
+  else if (command == spectrumTypeCmd)
+  {
+    GammaRayTelAction->SetSpectrumType(spectrumTypeCmd->GetNewIntValue(newValue));
+  }
+  else if (command == sourceGenCmd)
+  {
+    GammaRayTelAction->SetSourceGen(sourceGenCmd->GetNewBoolValue(newValue));
+  }
 }

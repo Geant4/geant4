@@ -53,7 +53,7 @@
 #  define G4GEOM_USE_UPARABOLOID 1
 #endif
 
-#if (defined(G4GEOM_USE_UPARABOLOID) && defined(G4GEOM_USE_SYS_USOLIDS))
+#if defined(G4GEOM_USE_UPARABOLOID)
 #  define G4UParaboloid G4Paraboloid
 #  include "G4UParaboloid.hh"
 #else
@@ -209,6 +209,6 @@ class G4Paraboloid : public G4VSolid
 
 #  include "G4Paraboloid.icc"
 
-#endif  // defined(G4GEOM_USE_UPARABOLOID) && defined(G4GEOM_USE_SYS_USOLIDS)
+#endif  // defined(G4GEOM_USE_UPARABOLOID)
 
 #endif  // G4PARABOLOID_HH

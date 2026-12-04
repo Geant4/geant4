@@ -35,97 +35,76 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * ============================================================================
  */
 
-#include <iostream>
 #include "CexmcProductionModelData.hh"
 
+#include <iostream>
 
-CexmcProductionModelData::CexmcProductionModelData()
-{
-}
-
+CexmcProductionModelData::CexmcProductionModelData() {}
 
 CexmcProductionModelData::CexmcProductionModelData(
-                      const G4LorentzVector &  incidentParticleSCM_,
-                      const G4LorentzVector &  incidentParticleLAB_,
-                      const G4LorentzVector &  nucleusParticleSCM_,
-                      const G4LorentzVector &  nucleusParticleLAB_,
-                      const G4LorentzVector &  outputParticleSCM_,
-                      const G4LorentzVector &  outputParticleLAB_,
-                      const G4LorentzVector &  nucleusOutputParticleSCM_,
-                      const G4LorentzVector &  nucleusOutputParticleLAB_,
-                      const G4ParticleDefinition *  incidentParticle_,
-                      const G4ParticleDefinition *  nucleusParticle_,
-                      const G4ParticleDefinition *  outputParticle_,
-                      const G4ParticleDefinition *  nucleusOutputParticle_ ) :
-    incidentParticleSCM( incidentParticleSCM_ ),
-    incidentParticleLAB( incidentParticleLAB_ ),
-    nucleusParticleSCM( nucleusParticleSCM_ ),
-    nucleusParticleLAB( nucleusParticleLAB_ ),
-    outputParticleSCM( outputParticleSCM_ ),
-    outputParticleLAB( outputParticleLAB_ ),
-    nucleusOutputParticleSCM( nucleusOutputParticleSCM_ ),
-    nucleusOutputParticleLAB( nucleusOutputParticleLAB_ ),
-    incidentParticle( incidentParticle_ ), nucleusParticle( nucleusParticle_ ),
-    outputParticle( outputParticle_ ),
-    nucleusOutputParticle( nucleusOutputParticle_ )
+  const G4LorentzVector& incidentParticleSCM_, const G4LorentzVector& incidentParticleLAB_,
+  const G4LorentzVector& nucleusParticleSCM_, const G4LorentzVector& nucleusParticleLAB_,
+  const G4LorentzVector& outputParticleSCM_, const G4LorentzVector& outputParticleLAB_,
+  const G4LorentzVector& nucleusOutputParticleSCM_,
+  const G4LorentzVector& nucleusOutputParticleLAB_, const G4ParticleDefinition* incidentParticle_,
+  const G4ParticleDefinition* nucleusParticle_, const G4ParticleDefinition* outputParticle_,
+  const G4ParticleDefinition* nucleusOutputParticle_)
+  : incidentParticleSCM(incidentParticleSCM_),
+    incidentParticleLAB(incidentParticleLAB_),
+    nucleusParticleSCM(nucleusParticleSCM_),
+    nucleusParticleLAB(nucleusParticleLAB_),
+    outputParticleSCM(outputParticleSCM_),
+    outputParticleLAB(outputParticleLAB_),
+    nucleusOutputParticleSCM(nucleusOutputParticleSCM_),
+    nucleusOutputParticleLAB(nucleusOutputParticleLAB_),
+    incidentParticle(incidentParticle_),
+    nucleusParticle(nucleusParticle_),
+    outputParticle(outputParticle_),
+    nucleusOutputParticle(nucleusOutputParticle_)
+{}
+
+std::ostream& operator<<(std::ostream& out, const CexmcProductionModelData& data)
 {
+  std::ostream::fmtflags savedFlags(out.flags());
+  std::streamsize prec(out.precision());
+
+  out.precision(4);
+  out.flags(std::ios::fixed);
+
+  out << std::endl;
+  out << "       Incident particle       (LAB) : " << data.incidentParticle->GetParticleName()
+      << " " << G4BestUnit(data.incidentParticleLAB, "Energy") << " -- "
+      << G4BestUnit(data.incidentParticleLAB.e(), "Energy") << std::endl;
+  out << "                               (SCM) : " << data.incidentParticle->GetParticleName()
+      << " " << G4BestUnit(data.incidentParticleSCM, "Energy") << " -- "
+      << G4BestUnit(data.incidentParticleSCM.e(), "Energy") << std::endl;
+  out << "       Nucleus particle        (LAB) : " << data.nucleusParticle->GetParticleName() << " "
+      << G4BestUnit(data.nucleusParticleLAB, "Energy") << " -- "
+      << G4BestUnit(data.nucleusParticleLAB.e(), "Energy") << std::endl;
+  out << "                               (SCM) : " << data.nucleusParticle->GetParticleName() << " "
+      << G4BestUnit(data.nucleusParticleSCM, "Energy") << " -- "
+      << G4BestUnit(data.nucleusParticleSCM.e(), "Energy") << std::endl;
+  out << "       Output particle         (LAB) : " << data.outputParticle->GetParticleName() << " "
+      << G4BestUnit(data.outputParticleLAB, "Energy") << " -- "
+      << G4BestUnit(data.outputParticleLAB.e(), "Energy") << std::endl;
+  out << "                               (SCM) : " << data.outputParticle->GetParticleName() << " "
+      << G4BestUnit(data.outputParticleSCM, "Energy") << " -- "
+      << G4BestUnit(data.outputParticleSCM.e(), "Energy") << std::endl;
+  out << "       Nucleus output particle (LAB) : " << data.nucleusOutputParticle->GetParticleName()
+      << " " << G4BestUnit(data.nucleusOutputParticleLAB, "Energy") << " -- "
+      << G4BestUnit(data.nucleusOutputParticleLAB.e(), "Energy") << std::endl;
+  out << "                               (SCM) : " << data.nucleusOutputParticle->GetParticleName()
+      << " " << G4BestUnit(data.nucleusOutputParticleSCM, "Energy") << " -- "
+      << G4BestUnit(data.nucleusOutputParticleSCM.e(), "Energy") << std::endl;
+
+  out.precision(prec);
+  out.flags(savedFlags);
+
+  return out;
 }
-
-
-std::ostream &  operator<<( std::ostream &  out,
-                            const CexmcProductionModelData &  data )
-{
-    std::ostream::fmtflags  savedFlags( out.flags() );
-    std::streamsize         prec( out.precision() );
-
-    out.precision( 4 );
-    out.flags( std::ios::fixed );
-
-    out << std::endl;
-    out << "       Incident particle       (LAB) : " <<
-           data.incidentParticle->GetParticleName() << " " <<
-           G4BestUnit( data.incidentParticleLAB, "Energy" ) << " -- " <<
-           G4BestUnit( data.incidentParticleLAB.e(), "Energy" ) << std::endl;
-    out << "                               (SCM) : " <<
-           data.incidentParticle->GetParticleName() << " " <<
-           G4BestUnit( data.incidentParticleSCM, "Energy" ) << " -- " <<
-           G4BestUnit( data.incidentParticleSCM.e(), "Energy" ) << std::endl;
-    out << "       Nucleus particle        (LAB) : " <<
-           data.nucleusParticle->GetParticleName() << " " <<
-           G4BestUnit( data.nucleusParticleLAB, "Energy" ) << " -- " <<
-           G4BestUnit( data.nucleusParticleLAB.e(), "Energy" ) << std::endl;
-    out << "                               (SCM) : " <<
-           data.nucleusParticle->GetParticleName() << " " <<
-           G4BestUnit( data.nucleusParticleSCM, "Energy" ) << " -- " <<
-           G4BestUnit( data.nucleusParticleSCM.e(), "Energy" ) << std::endl;
-    out << "       Output particle         (LAB) : " <<
-           data.outputParticle->GetParticleName() << " " <<
-           G4BestUnit( data.outputParticleLAB, "Energy" ) << " -- " <<
-           G4BestUnit( data.outputParticleLAB.e(), "Energy" ) << std::endl;
-    out << "                               (SCM) : " <<
-           data.outputParticle->GetParticleName() << " " <<
-           G4BestUnit( data.outputParticleSCM, "Energy" ) << " -- " <<
-           G4BestUnit( data.outputParticleSCM.e(), "Energy" ) << std::endl;
-    out << "       Nucleus output particle (LAB) : " <<
-           data.nucleusOutputParticle->GetParticleName() << " " <<
-           G4BestUnit( data.nucleusOutputParticleLAB, "Energy" ) << " -- " <<
-           G4BestUnit( data.nucleusOutputParticleLAB.e(), "Energy" ) <<
-           std::endl;
-    out << "                               (SCM) : " <<
-           data.nucleusOutputParticle->GetParticleName() << " " <<
-           G4BestUnit( data.nucleusOutputParticleSCM, "Energy" ) << " -- " <<
-           G4BestUnit( data.nucleusOutputParticleSCM.e(), "Energy" ) <<
-           std::endl;
-
-    out.precision( prec );
-    out.flags( savedFlags );
-
-    return out;
-}
-

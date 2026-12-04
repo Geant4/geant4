@@ -1,7 +1,7 @@
 # - G4ToolsSG module build definition
 # Define the Geant4 Module.
 geant4_add_module(G4ToolsSG
-  PUBLIC_HEADERS 
+  PUBLIC_HEADERS
     G4ToolsSGOffscreen.hh
   PRIVATE_HEADERS
     G4ToolsSGNode.hh
@@ -30,8 +30,8 @@ endif()
 
 # X11 sources if selected
 if(GEANT4_USE_OPENGL_X11)
-  geant4_module_sources(G4ToolsSG 
-    PUBLIC_HEADERS 
+  geant4_module_sources(G4ToolsSG
+    PUBLIC_HEADERS
       G4ToolsSGX11GLES.hh
       G4ToolsSGX11ZB.hh
     SOURCES
@@ -48,13 +48,13 @@ endif()
 if(GEANT4_USE_XM)
   geant4_module_sources(G4ToolsSG
     PUBLIC_HEADERS
-      G4ToolsSGXtGLES.hh 
+      G4ToolsSGXtGLES.hh
       G4ToolsSGXtZB.hh
     SOURCES
       G4ToolsSGXtGLES.cc
       G4ToolsSGXtZB.cc)
 
-  geant4_module_compile_definitions(G4ToolsSG 
+  geant4_module_compile_definitions(G4ToolsSG
     PUBLIC
       G4VIS_USE_TOOLSSG_XT_GLES
       G4VIS_USE_TOOLSSG_XT_ZB
@@ -78,7 +78,7 @@ endif()
 # Qt sources/links if selected
 if(GEANT4_USE_QT)
   geant4_module_sources(G4ToolsSG
-    PUBLIC_HEADERS 
+    PUBLIC_HEADERS
       G4ToolsSGQtGLES.hh
       G4ToolsSGQtZB.hh
     PRIVATE_HEADERS
@@ -95,14 +95,14 @@ if(GEANT4_USE_QT)
       G4VIS_USE_TOOLSSG_QT_GLES
       G4VIS_USE_TOOLSSG_QT_ZB)
 
-  geant4_module_link_libraries(G4ToolsSG 
-    PRIVATE 
+  geant4_module_link_libraries(G4ToolsSG
+    PRIVATE
       Qt${QT_VERSION_MAJOR}::OpenGL
       Qt${QT_VERSION_MAJOR}::Gui
-      Qt${QT_VERSION_MAJOR}::Widgets 
+      Qt${QT_VERSION_MAJOR}::Widgets
       OpenGL::GL
       G4UIimplementation)
-  
+
   if(QT_VERSION_MAJOR GREATER 5)
     geant4_module_link_libraries(G4ToolsSG PRIVATE Qt${QT_VERSION_MAJOR}::OpenGLWidgets)
   endif()
@@ -113,7 +113,7 @@ if(GEANT4_USE_QT)
   # - Will not affect external consumers and should be minimal impact interanally
   #   as this is a leaf category
   geant4_module_include_directories(G4ToolsSG
-    PRIVATE 
+    PRIVATE
       $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/private>)
 endif()
 

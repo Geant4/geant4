@@ -520,11 +520,16 @@ void G4VisManager::RegisterMessengers()
   directory = new G4UIdirectory("/vis/set/");
   directory->SetGuidance("Set quantities for use in future commands where appropriate.");
   fDirectoryList.push_back(directory);
+  RegisterMessenger(new G4VisCommandSetAColour("arrow", "white"));  // For /vis/set/arrowColour
   RegisterMessenger(new G4VisCommandSetArrow3DLineSegmentsPerCircle);
-  RegisterMessenger(new G4VisCommandSetColour);
+  RegisterMessenger(new G4VisCommandSetAColour);  // For /vis/set/colour
+  RegisterMessenger(new G4VisCommandSetAColour("date", "cyan"));  // For /vis/set/dateColour
+  RegisterMessenger(new G4VisCommandSetAColour("eventID", "cyan"));  // For /vis/set/eventIDColour
   RegisterMessenger(new G4VisCommandSetExtentForField);
+  RegisterMessenger(new G4VisCommandSetAColour("frame", "white"));  // For /vis/set/frameColour
+  RegisterMessenger(new G4VisCommandSetAColour("line", "white"));  // For /vis/set/lineColour
   RegisterMessenger(new G4VisCommandSetLineWidth);
-  RegisterMessenger(new G4VisCommandSetTextColour);
+  RegisterMessenger(new G4VisCommandSetAColour("text", "blue"));  // For /vis/set/textColour
   RegisterMessenger(new G4VisCommandSetTextLayout);
   RegisterMessenger(new G4VisCommandSetTextSize);
   RegisterMessenger(new G4VisCommandSetTouchable);
@@ -688,8 +693,8 @@ void G4VisManager::RegisterMessengers()
     fpDigiFilterMgr, fpDigiFilterMgr->Placement()));
 }
 
-#include <tools/histo/h1d>
-#include <tools/histo/h2d>
+#include <tools/histo/h1d.hh>
+#include <tools/histo/h2d.hh>
 
 namespace
 {

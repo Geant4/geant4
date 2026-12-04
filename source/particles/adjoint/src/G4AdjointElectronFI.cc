@@ -69,9 +69,9 @@ G4AdjointElectronFI* G4AdjointElectronFI::Definition()
     //         are used to back-trace
     // clang-format off
    anInstance = new G4ParticleDefinition(
-                 name,  electron_mass_c2,       0.0*MeV,     1.*eplus, 
-		    1,                 0,             0,          
-		    0,                 0,             0,             
+                 name,  electron_mass_c2,       0.0*MeV,     1.*eplus,
+		    1,                 0,             0,
+		    0,                 0,             0,
 	     "adjoint",                1,             0,     90000011,
 	 	  true,             -1.0,          nullptr,
                  false,           "adj_lepton"

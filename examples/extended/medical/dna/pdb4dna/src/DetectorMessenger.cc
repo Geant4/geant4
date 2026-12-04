@@ -118,28 +118,36 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpLoadPdbCmd) {
+  if (command == fpLoadPdbCmd)
+  {
     fpDetectorConstruction->LoadPDBfile(newValue);
   }
-  if (command == fpDrawAtoms) {
+  if (command == fpDrawAtoms)
+  {
     fpDetectorConstruction->DrawAtoms_();
   }
-  if (command == fpDrawNucleotides) {
+  if (command == fpDrawNucleotides)
+  {
     fpDetectorConstruction->DrawNucleotides_();
   }
-  if (command == fpDrawResidues) {
+  if (command == fpDrawResidues)
+  {
     fpDetectorConstruction->DrawResidues_();
   }
-  if (command == fpBuildBoundingV) {
+  if (command == fpBuildBoundingV)
+  {
     fpDetectorConstruction->BuildBoundingVolume();
   }
-  if (command == fpDrawAtomsWithBounding) {
+  if (command == fpDrawAtomsWithBounding)
+  {
     fpDetectorConstruction->DrawAtomsWithBounding_();
   }
-  if (command == fpDrawNucleotidesWithBounding) {
+  if (command == fpDrawNucleotidesWithBounding)
+  {
     fpDetectorConstruction->DrawNucleotidesWithBounding_();
   }
-  if (command == fpDrawResiduesWithBounding) {
+  if (command == fpDrawResiduesWithBounding)
+  {
     fpDetectorConstruction->DrawResiduesWithBounding_();
   }
 }

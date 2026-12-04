@@ -116,7 +116,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
   // Place Volume1 and Volume2 according to selected methods
   //
-  switch (fMethod) {
+  switch (fMethod)
+  {
     case kWithDirectMatrix:
       PlaceWithDirectMatrix();
       break;

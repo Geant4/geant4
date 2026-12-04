@@ -28,54 +28,47 @@
 //
 //
 
-#ifndef MicroElecRun_h
-#define MicroElecRun_h 1
+#ifndef MICROELECRUN_H
+#define MICROELECRUN_H
 
-#include "globals.hh"
 #include "G4Run.hh"
-
 #include "G4THitsMap.hh"
+#include "globals.hh"
 
 class G4Event;
 
 class MicroElecRun : public G4Run
 {
-public:
+  public:
+    MicroElecRun();
+    ~MicroElecRun() override;
 
-  MicroElecRun();
-  ~MicroElecRun() override;
-  
-  void RecordEvent(const G4Event*) override;
-  void Merge(const G4Run*) override;
-  
-  G4double GetElecPrimScorer()     { return ElecPrimScorer; }
-  G4double GetElecSecoScorer()     { return ElecSecoScorer; }
-  G4double GetElecSup50Scorer() { return ElecSup50Scorer; }
-  G4double GetElecTotaScorer()     { return ElecTotaScorer; }
-  G4double GetElecEneIncPart() { return ElecEneIncPart; }
-  
-  void SetElecPrimScorer(G4double elecprimscorer) { ElecPrimScorer= elecprimscorer; }
-  void SetElecSecoScorer(G4double elecsecoscorer) { ElecSecoScorer= elecsecoscorer; }
-  void SetElecSup50Scorer(G4double elecsup50scorer) { ElecSup50Scorer= elecsup50scorer; }
-  void SetElecTotaScorer(G4double electotascorer) { ElecTotaScorer= electotascorer; }
-  void SetElecEneIncPart(G4double eleceneincPart) { ElecEneIncPart = eleceneincPart; }
+    void RecordEvent(const G4Event*) override;
+    void Merge(const G4Run*) override;
 
-  void AddElecPrimScorer(G4double elecprimscorer) { ElecPrimScorer += elecprimscorer; }
-  void AddElecSecoScorer(G4double elecsecoscorer) { ElecSecoScorer += elecsecoscorer; }
-  void AddElecSup50Scorer(G4double elecsup50scorer) { ElecSup50Scorer += elecsup50scorer; }
-  void AddElecTotaScorer(G4double electotascorer) { ElecTotaScorer += electotascorer; }
+    G4double GetElecPrimScorer() { return ElecPrimScorer; }
+    G4double GetElecSecoScorer() { return ElecSecoScorer; }
+    G4double GetElecSup50Scorer() { return ElecSup50Scorer; }
+    G4double GetElecTotaScorer() { return ElecTotaScorer; }
+    G4double GetElecEneIncPart() { return ElecEneIncPart; }
 
+    void SetElecPrimScorer(G4double elecprimscorer) { ElecPrimScorer = elecprimscorer; }
+    void SetElecSecoScorer(G4double elecsecoscorer) { ElecSecoScorer = elecsecoscorer; }
+    void SetElecSup50Scorer(G4double elecsup50scorer) { ElecSup50Scorer = elecsup50scorer; }
+    void SetElecTotaScorer(G4double electotascorer) { ElecTotaScorer = electotascorer; }
+    void SetElecEneIncPart(G4double eleceneincPart) { ElecEneIncPart = eleceneincPart; }
 
+    void AddElecPrimScorer(G4double elecprimscorer) { ElecPrimScorer += elecprimscorer; }
+    void AddElecSecoScorer(G4double elecsecoscorer) { ElecSecoScorer += elecsecoscorer; }
+    void AddElecSup50Scorer(G4double elecsup50scorer) { ElecSup50Scorer += elecsup50scorer; }
+    void AddElecTotaScorer(G4double electotascorer) { ElecTotaScorer += electotascorer; }
 
-private:
-  G4double ElecPrimScorer;
-  G4double ElecSecoScorer;
-  G4double ElecTotaScorer;
-  G4double ElecSup50Scorer;
-  G4double ElecEneIncPart;
-	
-  
+  private:
+    G4double ElecPrimScorer;
+    G4double ElecSecoScorer;
+    G4double ElecTotaScorer;
+    G4double ElecSup50Scorer;
+    G4double ElecEneIncPart;
 };
 
 #endif
-

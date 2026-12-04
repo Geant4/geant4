@@ -27,22 +27,21 @@
 // Authors (since 2007): S. Guatelli,University of Wollongong, Australia
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
-#ifndef G4MIRDBrain_h
-#define G4MIRDBrain_h 1
+#ifndef G4MIRDBRAIN_H
+#define G4MIRDBRAIN_H
 
-#include "G4VPhysicalVolume.hh"
 #include "G4VOrgan.hh"
+#include "G4VPhysicalVolume.hh"
 
 class G4VPhysicalVolume;
 class G4LogicalVolume;
 
-class G4MIRDBrain: public G4VOrgan
+class G4MIRDBrain : public G4VOrgan
 {
-public:
-
-  G4MIRDBrain() = default;
-  ~G4MIRDBrain() override = default;
-  G4VPhysicalVolume* Construct(const G4String&,G4VPhysicalVolume*, 
-				    const G4String&, G4bool, G4bool) override;
+  public:
+    G4MIRDBrain() = default;
+    ~G4MIRDBrain() override = default;
+    G4VPhysicalVolume* Construct(const G4String&, G4VPhysicalVolume*, const G4String&, G4bool,
+                                 G4bool) override;
 };
 #endif

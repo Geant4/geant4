@@ -40,8 +40,8 @@
 //          J. Ramos-Mendez and B. Faddegon (UCSF, US)
 //
 
-#ifndef DNADAMAGE2_ScoreSB_h
-#define DNADAMAGE2_ScoreSB_h 1
+#ifndef DNADAMAGE2_SCORESB_H
+#define DNADAMAGE2_SCORESB_H
 
 #include "DetectorConstruction.hh"
 #include "MoleculeInserter.hh"

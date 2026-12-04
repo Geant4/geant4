@@ -209,8 +209,8 @@ void G4GDMLReadStructure::DivisionvolRead(const xercesc::DOMElement* const divis
     }
   }
 
-  if (((axis == kXAxis || axis == kYAxis || axis == kZAxis) && unitname != "Length")
-      || ((axis == kRho || axis == kPhi) && unitname != "Angle"))
+  if (((axis == kXAxis || axis == kYAxis || axis == kZAxis || axis == kRho) && unitname != "Length")
+      || (axis == kPhi && unitname != "Angle"))
   {
     G4Exception("G4GDMLReadStructure::DivisionvolRead()", "InvalidRead", FatalException,
                 "Invalid unit!");

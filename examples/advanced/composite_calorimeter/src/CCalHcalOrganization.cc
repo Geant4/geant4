@@ -29,20 +29,20 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "CCalHcalOrganization.hh"
-#include "G4VPhysicalVolume.hh"
+
 #include "G4Step.hh"
 #include "G4StepPoint.hh"
 #include "G4TouchableHistory.hh"
+#include "G4VPhysicalVolume.hh"
 
-CCalHcalOrganization::~CCalHcalOrganization() {
-}
+CCalHcalOrganization::~CCalHcalOrganization() {}
 
-unsigned int CCalHcalOrganization::GetUnitID(const G4Step* aStep) const {
-
-  G4TouchableHistory* theTouchable = 
-    (G4TouchableHistory*)( aStep->GetPreStepPoint()->GetTouchable() );
-  if ((theTouchable->GetHistoryDepth()) > 0)  
-    return theTouchable->GetReplicaNumber( 1 );
+unsigned int CCalHcalOrganization::GetUnitID(const G4Step* aStep) const
+{
+  G4TouchableHistory* theTouchable =
+    (G4TouchableHistory*)(aStep->GetPreStepPoint()->GetTouchable());
+  if ((theTouchable->GetHistoryDepth()) > 0)
+    return theTouchable->GetReplicaNumber(1);
   else
     return 0;
 }

@@ -30,7 +30,7 @@
 
 #include "G4ios.hh"
 
-#include <tools/tokenize>
+#include <tools/tokenize.hh>
 
 G4PlotterManager& G4PlotterManager::GetInstance()
 {

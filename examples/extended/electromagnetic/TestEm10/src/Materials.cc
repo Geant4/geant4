@@ -50,7 +50,8 @@ Materials* Materials::fgInstance = 0;
 
 Materials* Materials::GetInstance()
 {
-  if (!fgInstance) {
+  if (!fgInstance)
+  {
     fgInstance = new Materials();
   }
   return fgInstance;
@@ -310,8 +311,12 @@ void Materials::Initialise()
 
   density = 4.9 * mg / cm3;
   G4Material* Xe15CO2 = new G4Material(name = "Xe15CO2", density, ncomponents = 2);
-  Xe15CO2->AddMaterial(Xe, fractionmass = 0.979);
-  Xe15CO2->AddMaterial(CarbonDioxide, fractionmass = 0.021);
+  // Convert the gas volume (mole) fractions to mass fractions.
+  G4double xeMass = 0.85 * Xe->GetA();
+  G4double co2Mass = 0.15 * (elC->GetA() + 2. * elO->GetA());
+  fractionmass = xeMass / (xeMass + co2Mass);
+  Xe15CO2->AddMaterial(Xe, fractionmass);
+  Xe15CO2->AddMaterial(CarbonDioxide, 1. - fractionmass);
 
   // 80% Xe + 20% CO2, STP
 

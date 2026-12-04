@@ -115,14 +115,17 @@ G4double XTRTransparentRegRadModel::SpectralXTRdEdx(G4double energy)
   // if( G4int(tmp) < kMin ) kMin = G4int(tmp);
   // G4cout<<"kMin = "<<kMin<<";    kMax = "<<kMax<<G4endl;
 
-  for (k = kMin; k <= kMax; k++) {
+  for (k = kMin; k <= kMax; k++)
+  {
     tmp = pi * fPlateThick * (k + cof2) / (fPlateThick + fGasThick);
     result = (k - cof1) * (k - cof1) * (k + cof2) * (k + cof2);
 
-    if (k == kMin && kMin == G4int(cofMin)) {
+    if (k == kMin && kMin == G4int(cofMin))
+    {
       sum += 0.5 * sin(tmp) * sin(tmp) * std::abs(k - cofMin) / result;
     }
-    else {
+    else
+    {
       sum += sin(tmp) * sin(tmp) * std::abs(k - cofMin) / result;
     }
     //  G4cout<<"k = "<<k<<";    sum = "<<sum<<G4endl;
@@ -176,7 +179,8 @@ G4double XTRTransparentRegRadModel::GetStackFactor(G4double energy, G4double gam
   bZb = fGasThick / GetGasFormationZone(energy, gamma, varAngle);
   aMa = fPlateThick * GetPlateLinearPhotoAbs(energy);
   bMb = fGasThick * GetGasLinearPhotoAbs(energy);
-  sigma = aMa * fPlateThick + bMb * fGasThick;
+  // aMa and bMb already include the corresponding material thickness.
+  sigma = aMa + bMb;
   Qa = exp(-0.5 * aMa);
   Qb = exp(-0.5 * bMb);
   Q = Qa * Qb;

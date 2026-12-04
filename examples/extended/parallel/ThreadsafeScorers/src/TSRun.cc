@@ -96,7 +96,8 @@ TSRun::~TSRun()
   for (unsigned i = 0; i < fRunMaps.size(); ++i)
     delete fRunMaps[i];
 
-  if (!G4Threading::IsWorkerThread()) {
+  if (!G4Threading::IsWorkerThread())
+  {
     for (unsigned i = 0; i < fAtomicRunMaps.size(); ++i)
       delete fAtomicRunMaps[i];
 
@@ -122,9 +123,11 @@ void TSRun::ConstructMFD(const G4String& mfdName)
   G4MultiFunctionalDetector* mfd =
     (G4MultiFunctionalDetector*)(SDman->FindSensitiveDetector(mfdName));
   //
-  if (mfd) {
+  if (mfd)
+  {
     //--- Loop over the registered primitive scorers.
-    for (G4int icol = 0; icol < mfd->GetNumberOfPrimitives(); icol++) {
+    for (G4int icol = 0; icol < mfd->GetNumberOfPrimitives(); icol++)
+    {
       // Get Primitive Scorer object.
       G4VPrimitiveScorer* scorer = mfd->GetPrimitive(icol);
       // collection name and collectionID for HitsCollection,
@@ -136,7 +139,8 @@ void TSRun::ConstructMFD(const G4String& mfdName)
       G4String fullCollectionName = mfdName + "/" + collectionName;
       G4int collectionID = SDman->GetCollectionID(fullCollectionName);
       //
-      if (collectionID >= 0) {
+      if (collectionID >= 0)
+      {
         G4cout << "++ " << fullCollectionName << " id " << collectionID << G4endl;
         // Store obtained HitsCollection information into data members.
         // And, creates new G4THitsMap for accumulating quantities during RUN.
@@ -145,14 +149,16 @@ void TSRun::ConstructMFD(const G4String& mfdName)
         fRunMaps.push_back(new G4THitsMap<G4double>(mfdName, collectionName));
         fStatMaps.push_back(new G4StatContainer<G4StatAnalysis>(
           mfdName, collectionName, TSDetectorConstruction::Instance()->GetTotalTargets()));
-        if (!G4Threading::IsWorkerThread()) {
+        if (!G4Threading::IsWorkerThread())
+        {
           fAtomicRunMaps.push_back(new G4TAtomicHitsMap<G4double>(mfdName, collectionName));
           fMutexRunMaps[fCollNames[collectionID]].clear();
           fConvMaps.push_back(new G4StatContainer<G4ConvergenceTester>(
             mfdName, collectionName, TSDetectorConstruction::Instance()->GetTotalTargets()));
         }
       }
-      else {
+      else
+      {
         G4cout << "** collection " << fullCollectionName << " not found. " << G4endl;
       }
     }
@@ -174,7 +180,8 @@ void TSRun::RecordEvent(const G4Event* aEvent)
   G4HCofThisEvent* HCE = aEvent->GetHCofThisEvent();
   if (!HCE) return;
 
-  for (unsigned i = 0; i < fCollIDs.size(); ++i) {
+  for (unsigned i = 0; i < fCollIDs.size(); ++i)
+  {
     G4int fCollID = fCollIDs.at(i);
     //=======================================================
     // Sum up HitsMap of this Event into HitsMap of this RUN
@@ -185,7 +192,8 @@ void TSRun::RecordEvent(const G4Event* aEvent)
     else
       G4cout << " Error EvtMap Not Found " << G4endl;
 
-    if (EvtMap) {
+    if (EvtMap)
+    {
       //=== Sum up HitsMap of this event to HitsMap of RUN.===
       {
         *fRunMaps[fCollID] += *EvtMap;
@@ -225,7 +233,8 @@ void TSRun::Merge(const G4Run* aTSRun)
 {
   const TSRun* localTSRun = static_cast<const TSRun*>(aTSRun);
 
-  for (unsigned i = 0; i < fRunMaps.size(); ++i) {
+  for (unsigned i = 0; i < fRunMaps.size(); ++i)
+  {
     *fRunMaps[i] += *localTSRun->fRunMaps[i];
     *fStatMaps[i] += *localTSRun->fStatMaps[i];
   }
@@ -240,7 +249,8 @@ void TSRun::Merge(const G4Run* aTSRun)
 // <MultiFunctional Detector Name>/<Primitive Scorer Name>
 G4THitsMap<G4double>* TSRun::GetHitsMap(const G4String& collName) const
 {
-  for (unsigned i = 0; i < fCollNames.size(); ++i) {
+  for (unsigned i = 0; i < fCollNames.size(); ++i)
+  {
     if (collName == fCollNames[i]) return fRunMaps[i];
   }
 
@@ -256,7 +266,8 @@ G4THitsMap<G4double>* TSRun::GetHitsMap(const G4String& collName) const
 // <MultiFunctional Detector Name>/<Primitive Scorer Name>
 G4TAtomicHitsMap<G4double>* TSRun::GetAtomicHitsMap(const G4String& collName) const
 {
-  for (unsigned i = 0; i < fCollNames.size(); ++i) {
+  for (unsigned i = 0; i < fCollNames.size(); ++i)
+  {
     if (collName == fCollNames[i]) return fAtomicRunMaps[i];
   }
 
@@ -286,7 +297,8 @@ TSRun::MutexHitsMap_t* TSRun::GetMutexHitsMap(const G4String& collName) const
 // <MultiFunctional Detector Name>/<Primitive Scorer Name>
 G4StatContainer<G4StatAnalysis>* TSRun::GetStatMap(const G4String& collName) const
 {
-  for (unsigned i = 0; i < fCollNames.size(); ++i) {
+  for (unsigned i = 0; i < fCollNames.size(); ++i)
+  {
     if (collName == fCollNames[i]) return fStatMaps[i];
   }
 
@@ -299,7 +311,8 @@ G4StatContainer<G4StatAnalysis>* TSRun::GetStatMap(const G4String& collName) con
 
 G4StatContainer<G4ConvergenceTester>* TSRun::GetConvMap(const G4String& collName) const
 {
-  for (unsigned i = 0; i < fCollNames.size(); ++i) {
+  for (unsigned i = 0; i < fCollNames.size(); ++i)
+  {
     if (collName == fCollNames[i]) return fConvMaps[i];
   }
 

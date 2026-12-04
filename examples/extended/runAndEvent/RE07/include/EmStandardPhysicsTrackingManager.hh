@@ -35,8 +35,8 @@
 ///
 /// Original author: Jonas Hahnfeld, 2021
 
-#ifndef EmStandardPhysicsTrackingManager_h
-#define EmStandardPhysicsTrackingManager_h 1
+#ifndef EMSTANDARDPHYSICSTRACKINGMANAGER_H
+#define EMSTANDARDPHYSICSTRACKINGMANAGER_H
 
 #include "G4VTrackingManager.hh"
 #include "globals.hh"

@@ -42,8 +42,8 @@
 // Author: Laurent Desorgher (desorgher@phim.unibe.ch)
 //         Created - 2003-10-06
 // --------------------------------------------------------------------
-#ifndef G4BlineEventAction_h
-#define G4BlineEventAction_h 1
+#ifndef G4BLINEEVENTACTION_H
+#define G4BLINEEVENTACTION_H
 
 #include "G4Colour.hh"
 #include "G4UserEventAction.hh"
@@ -79,6 +79,7 @@ class G4BlineEventAction : public G4UserEventAction
            // inline void SetDrawLineStyle(G4VisAttributes::LineStyle aStyle)
            //   { fTrajectoryVisAttributes.SetLineStyle(aStyle); }
            // Future implementation...
+
   private:
     G4BlineTracer* fBlineTool = nullptr;
     G4Colour fDrawColour;

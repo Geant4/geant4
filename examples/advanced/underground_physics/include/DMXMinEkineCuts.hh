@@ -25,45 +25,38 @@
 //
 //
 //
-// 
+//
 // ------------------------------------------------------------
-//	GEANT 4 class header file 
+//	GEANT 4 class header file
 //
 // ------------------------------------------------------------
 //                  14 Aug. 1998  H.Kurashige
 // ------------------------------------------------------------
 
-#ifndef DMXMinEkineCuts_h
-#define DMXMinEkineCuts_h 1
+#ifndef DMXMINEKINECUTS_H
+#define DMXMINEKINECUTS_H
+
+#include "DMXSpecialCuts.hh"
 
 #include "G4ios.hh"
 #include "globals.hh"
-#include "DMXSpecialCuts.hh"
-
 
 class DMXMinEkineCuts : public DMXSpecialCuts
 {
-  public:     
+  public:
+    DMXMinEkineCuts(const G4String& processName = "DMXMinEkineCuts");
 
-     DMXMinEkineCuts(const G4String& processName ="DMXMinEkineCuts" );
+    virtual ~DMXMinEkineCuts();
 
-     virtual ~DMXMinEkineCuts();
+    // PostStep GPIL
+    virtual G4double PostStepGetPhysicalInteractionLength(const G4Track& track,
+                                                          G4double previousStepSize,
+                                                          G4ForceCondition* condition);
 
-     // PostStep GPIL
-     virtual G4double PostStepGetPhysicalInteractionLength(
-                             const G4Track& track,
-			     G4double   previousStepSize,
-			     G4ForceCondition* condition
-			    );
-            
-			    
   private:
-  
-  // hide assignment operator as private 
-      DMXMinEkineCuts(DMXMinEkineCuts&);
-      DMXMinEkineCuts& operator=(const DMXMinEkineCuts& right);
-
+    // hide assignment operator as private
+    DMXMinEkineCuts(DMXMinEkineCuts&);
+    DMXMinEkineCuts& operator=(const DMXMinEkineCuts& right);
 };
 
 #endif
-

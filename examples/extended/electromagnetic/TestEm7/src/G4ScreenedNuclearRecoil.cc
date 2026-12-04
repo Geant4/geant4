@@ -155,16 +155,19 @@ G4ScreenedCoulombCrossSection::SelectRandomUnweightedTarget(const G4MaterialCuts
   G4ParticleDefinition* target = 0;
 
   // Special case: the material consists of one element
-  if (nMatElements == 1) {
+  if (nMatElements == 1)
+  {
     element = (*elementVector)[0];
   }
-  else {
+  else
+  {
     // Composite material
     G4double random = G4UniformRand() * material->GetTotNbOfAtomsPerVolume();
     G4double nsum = 0.0;
     const G4double* atomDensities = material->GetVecNbOfAtomsPerVolume();
 
-    for (G4int k = 0; k < nMatElements; k++) {
+    for (G4int k = 0; k < nMatElements; k++)
+    {
       nsum += atomDensities[k];
       element = (*elementVector)[k];
       if (nsum >= random) break;
@@ -175,8 +178,10 @@ G4ScreenedCoulombCrossSection::SelectRandomUnweightedTarget(const G4MaterialCuts
   G4int Z = element->GetZasInt();
 
   G4int nIsotopes = element->GetNumberOfIsotopes();
-  if (0 < nIsotopes) {
-    if (Z <= 92) {
+  if (nIsotopes == 0)
+  {
+    if (Z <= 92)
+    {
       // we have no detailed material isotopic info available,
       // so use G4StableIsotopes table up to Z=92
       static G4StableIsotopes theIso;
@@ -186,24 +191,28 @@ G4ScreenedCoulombCrossSection::SelectRandomUnweightedTarget(const G4MaterialCuts
       // values are expressed as percent, sum is 100
       G4int tablestart = theIso.GetFirstIsotope(Z);
       G4double asum = 0.0;
-      for (G4int i = 0; i < nIsotopes; i++) {
+      for (G4int i = 0; i < nIsotopes; i++)
+      {
         asum += theIso.GetAbundance(i + tablestart);
         N = theIso.GetIsotopeNucleonCount(i + tablestart);
         if (asum >= random) break;
       }
     }
-    else {
+    else
+    {
       // too heavy for stable isotope table, just use mean mass
       N = (G4int)std::floor(element->GetN() + 0.5);
     }
   }
-  else {
+  else
+  {
     G4int i;
     const G4IsotopeVector* isoV = element->GetIsotopeVector();
     G4double random = G4UniformRand();
     G4double* abundance = element->GetRelativeAbundanceVector();
     G4double asum = 0.0;
-    for (i = 0; i < nIsotopes; i++) {
+    for (i = 0; i < nIsotopes; i++)
+    {
       asum += abundance[i];
       N = (*isoV)[i]->GetN();
       if (asum >= random) break;
@@ -214,10 +223,12 @@ G4ScreenedCoulombCrossSection::SelectRandomUnweightedTarget(const G4MaterialCuts
   // value of A note that GetIon is very slow, so we will cache ones
   // we have already found ourselves.
   ParticleCache::iterator p = targetMap.find(Z * 1000 + N);
-  if (p != targetMap.end()) {
+  if (p != targetMap.end())
+  {
     target = (*p).second;
   }
-  else {
+  else
+  {
     target = G4IonTable::GetIonTable()->GetIon(Z, N, 0.0);
     targetMap[Z * 1000 + N] = target;
   }
@@ -232,7 +243,8 @@ void G4ScreenedCoulombCrossSection::BuildMFPTables()
 
   // sum up inverse MFPs per element for each material
   const G4MaterialTable* materialTable = G4Material::GetMaterialTable();
-  if (materialTable == 0) {
+  if (materialTable == 0)
+  {
     return;
   }
   // G4Exception("G4ScreenedCoulombCrossSection::BuildMFPTables
@@ -240,7 +252,8 @@ void G4ScreenedCoulombCrossSection::BuildMFPTables()
 
   G4int nMaterials = G4Material::GetNumberOfMaterials();
 
-  for (G4int matidx = 0; matidx < nMaterials; matidx++) {
+  for (G4int matidx = 0; matidx < nMaterials; matidx++)
+  {
     const G4Material* material = (*materialTable)[matidx];
     const G4ElementVector& elementVector = *(material->GetElementVector());
     const G4int nMatElements = material->GetNumberOfElements();
@@ -250,7 +263,8 @@ void G4ScreenedCoulombCrossSection::BuildMFPTables()
 
     G4double emin = 0, emax = 0;
     // find innermost range of cross section functions
-    for (G4int kel = 0; kel < nMatElements; kel++) {
+    for (G4int kel = 0; kel < nMatElements; kel++)
+    {
       element = elementVector[kel];
       G4int Z = (G4int)std::floor(element->GetZ() + 0.5);
       const G4_c2_function& ifunc = sigmaMap[Z];
@@ -274,20 +288,23 @@ void G4ScreenedCoulombCrossSection::BuildMFPTables()
 
     // sum inverse mfp for each element in this material and for each
     // energy
-    for (G4int kel = 0; kel < nMatElements; kel++) {
+    for (G4int kel = 0; kel < nMatElements; kel++)
+    {
       element = elementVector[kel];
       G4int Z = (G4int)std::floor(element->GetZ() + 0.5);
       const G4_c2_function& sigma = sigmaMap[Z];
       G4double ndens = atomDensities[kel];
       // compute atom fraction for this element in this material
 
-      for (G4int eidx = 0; eidx < nmfpvals; eidx++) {
+      for (G4int eidx = 0; eidx < nmfpvals; eidx++)
+      {
         mfpvals[eidx] += ndens * sigma(evals[eidx]);
       }
     }
 
     // convert inverse mfp to regular mfp
-    for (G4int eidx = 0; eidx < nmfpvals; eidx++) {
+    for (G4int eidx = 0; eidx < nmfpvals; eidx++)
+    {
       mfpvals[eidx] = 1.0 / mfpvals[eidx];
     }
     // and make a new interpolating function out of the sum
@@ -329,7 +346,8 @@ G4ScreenedNuclearRecoil::G4ScreenedNuclearRecoil(const G4String& processName,
 void G4ScreenedNuclearRecoil::ResetTables()
 {
   std::map<G4int, G4ScreenedCoulombCrossSection*>::iterator xt = crossSectionHandlers.begin();
-  for (; xt != crossSectionHandlers.end(); xt++) {
+  for (; xt != crossSectionHandlers.end(); xt++)
+  {
     delete (*xt).second;
   }
   crossSectionHandlers.clear();
@@ -356,10 +374,12 @@ void G4ScreenedNuclearRecoil::SetNIELPartitionFunction(const G4VNIELPartition* p
 void G4ScreenedNuclearRecoil::DepositEnergy(G4int z1, G4double a1, const G4Material* material,
                                             G4double energy)
 {
-  if (!NIELPartitionFunction) {
+  if (!NIELPartitionFunction)
+  {
     IonizingLoss += energy;
   }
-  else {
+  else
+  {
     G4double part = NIELPartitionFunction->PartitionNIEL(z1, a1, material, energy);
     IonizingLoss += energy * (1 - part);
     NIEL += energy * part;
@@ -403,12 +423,14 @@ G4double G4ScreenedNuclearRecoil::GetMeanFreePath(const G4Track& track, G4double
   G4double meanFreePath;
   *cond = NotForced;
 
-  if (energy < lowEnergyLimit || energy < recoilCutoff * a1) {
+  if (energy < lowEnergyLimit || energy < recoilCutoff * a1)
+  {
     *cond = Forced;
     return 1.0 * nm;
     /* catch and stop slow particles to collect their NIEL! */
   }
-  else if (energy > processMaxEnergy * a1) {
+  else if (energy > processMaxEnergy * a1)
+  {
     return DBL_MAX;  // infinite mean free path
   }
   else if (energy > highEnergyLimit * a1)
@@ -421,7 +443,8 @@ G4double G4ScreenedNuclearRecoil::GetMeanFreePath(const G4Track& track, G4double
   std::map<G4int, G4ScreenedCoulombCrossSection*>::iterator xh = crossSectionHandlers.find(z1);
   G4ScreenedCoulombCrossSection* xs;
 
-  if (xh == crossSectionHandlers.end()) {
+  if (xh == crossSectionHandlers.end())
+  {
     xs = crossSectionHandlers[z1] = GetNewCrossSectionHandler();
     xs->LoadData(screeningKey, z1, a1, physicsCutoff);
     xs->BuildMFPTables();
@@ -468,14 +491,16 @@ G4VParticleChange* G4ScreenedNuclearRecoil::PostStepDoIt(const G4Track& aTrack, 
 
   G4double P = 0.0;  // the impact parameter of this collision
 
-  if (incidentEnergy < GetRecoilCutoff() * a1) {
+  if (incidentEnergy < GetRecoilCutoff() * a1)
+  {
     // check energy sanity on entry
     DepositEnergy(z1, baseParticle->GetPDGMass() / amu_c2, mat, incidentEnergy);
     GetParticleChange().ProposeEnergy(0.0);
     // stop the particle and bail out
     validCollision = 0;
   }
-  else {
+  else
+  {
     G4double numberDensity = mat->GetTotNbOfAtomsPerVolume();
     G4double lattice = 0.5 / std::pow(numberDensity, 1.0 / 3.0);
     // typical lattice half-spacing
@@ -492,17 +517,20 @@ G4VParticleChange* G4ScreenedNuclearRecoil::PostStepDoIt(const G4Track& aTrack, 
     // which says the probability of NOT hitting a disk of area
     // sigma= pi P^2 =exp(-sigma N l)
     // which may be reasonable
-    if (sigopi < lattice * lattice) {
+    if (sigopi < lattice * lattice)
+    {
       // normal long-flight approximation
       P = std::sqrt(-std::log(G4UniformRand()) * sigopi);
     }
-    else {
+    else
+    {
       // short-flight limit
       P = std::sqrt(G4UniformRand()) * lattice;
     }
 
     G4double fraction = GetHardeningFraction();
-    if (fraction && G4UniformRand() < fraction) {
+    if (fraction && G4UniformRand() < fraction)
+    {
       // pick out some events, and increase the central cross
       // section by reducing the impact parameter
       P /= std::sqrt(GetHardeningFactor());
@@ -511,7 +539,8 @@ G4VParticleChange* G4ScreenedNuclearRecoil::PostStepDoIt(const G4Track& aTrack, 
     // check if we are far enough away that the energy transfer
     // must be below cutoff,
     // and leave everything alone if so, saving a lot of time.
-    if (P * P > sigopi) {
+    if (P * P > sigopi)
+    {
       if (GetVerboseLevel() > 1)
         printf("ScreenedNuclear impact reject: length=%.3f P=%.4f limit=%.4f\n", length / angstrom,
                P / angstrom, std::sqrt(sigopi) / angstrom);
@@ -524,7 +553,8 @@ G4VParticleChange* G4ScreenedNuclearRecoil::PostStepDoIt(const G4Track& aTrack, 
   kinematics.targetMaterial = mat;
   kinematics.a1 = a1;
 
-  if (validCollision) {
+  if (validCollision)
+  {
     G4ScreenedCoulombCrossSection* xsect = GetCrossSectionHandlers()[z1];
     G4ParticleDefinition* recoilIon = xsect->SelectRandomUnweightedTarget(couple);
     kinematics.crossSection = xsect;
@@ -532,7 +562,8 @@ G4VParticleChange* G4ScreenedNuclearRecoil::PostStepDoIt(const G4Track& aTrack, 
     kinematics.impactParameter = P;
     kinematics.a2 = recoilIon->GetPDGMass() / amu_c2;
   }
-  else {
+  else
+  {
     kinematics.recoilIon = 0;
     kinematics.impactParameter = 0;
     kinematics.a2 = 0;
@@ -543,7 +574,8 @@ G4VParticleChange* G4ScreenedNuclearRecoil::PostStepDoIt(const G4Track& aTrack, 
   for (; stage != collisionStages.end(); stage++)
     (*stage)->DoCollisionStep(this, aTrack, aStep);
 
-  if (registerDepositedEnergy) {
+  if (registerDepositedEnergy)
+  {
     pParticleChange->ProposeLocalEnergyDeposit(IonizingLoss + NIEL);
     pParticleChange->ProposeNonIonizingEnergyDeposit(NIEL);
     // MHM G4cout << "depositing energy, total = "
@@ -575,14 +607,16 @@ G4bool G4ScreenedCoulombClassicalKinematics::DoScreeningComputation(G4ScreenedNu
   G4double a1 = kin.a1;
 
   G4double xx0;  // first estimate of closest approach
-  if (eps < 5.0) {
+  if (eps < 5.0)
+  {
     G4double y = std::log(eps);
     G4double mlrho4 = ((((3.517e-4 * y + 1.401e-2) * y + 2.393e-1) * y + 2.734) * y + 2.220);
     G4double rho4 = std::exp(-mlrho4);  // W&M eq. 18
     G4double bb2 = 0.5 * beta * beta;
     xx0 = std::sqrt(bb2 + std::sqrt(bb2 * bb2 + rho4));  // W&M eq. 17
   }
-  else {
+  else
+  {
     G4double ee = 1.0 / (2.0 * eps);
     xx0 = ee + std::sqrt(ee * ee + beta * beta);  // W&M eq. 15 (Rutherford value)
     if (master->CheckNuclearCollision(A, a1, xx0 * au)) return 0;
@@ -601,7 +635,8 @@ G4bool G4ScreenedCoulombClassicalKinematics::DoScreeningComputation(G4ScreenedNu
                         &phip, &phip2)
         / au;
 
-  if (root_error) {
+  if (root_error)
+  {
     G4cout << "Screened Coulomb Root Finder Error" << G4endl;
     G4cout << "au " << au << " A " << A << " a1 " << a1 << " xx1 " << xx1 << " eps " << eps
            << " beta " << beta << G4endl;
@@ -629,7 +664,8 @@ G4bool G4ScreenedCoulombClassicalKinematics::DoScreeningComputation(G4ScreenedNu
   G4double alpha = (1.0 + lambda0) / 30.0;
   G4double xvals[] = {0.98302349, 0.84652241, 0.53235309, 0.18347974};
   G4double weights[] = {0.03472124, 0.14769029, 0.23485003, 0.18602489};
-  for (G4int k = 0; k < 4; k++) {
+  for (G4int k = 0; k < 4; k++)
+  {
     G4double x, ff;
     x = xx1 / xvals[k];
     ff = 1.0 / std::sqrt(1.0 - phifunc(x * au) / (x * eps) - beta * beta / (x * x));
@@ -698,7 +734,8 @@ void G4ScreenedCoulombClassicalKinematics::DoCollisionStep(G4ScreenedNuclearReco
   // dimensionless energy
 
   G4bool ok = DoScreeningComputation(master, screen, eps, beta);
-  if (!ok) {
+  if (!ok)
+  {
     master->SetValidCollision(0);  // flag bad collision
     return;  // just bail out without setting valid flag
   }
@@ -707,15 +744,18 @@ void G4ScreenedCoulombClassicalKinematics::DoCollisionStep(G4ScreenedNuclearReco
     4 * incidentEnergy * a1 * A * kin.cosZeta * kin.cosZeta / ((a1 + A) * (a1 + A));
   kin.eRecoil = eRecoil;
 
-  if (incidentEnergy - eRecoil < master->GetRecoilCutoff() * a1) {
+  if (incidentEnergy - eRecoil < master->GetRecoilCutoff() * a1)
+  {
     aParticleChange.ProposeEnergy(0.0);
     master->DepositEnergy(int(screen->z1), a1, kin.targetMaterial, incidentEnergy - eRecoil);
   }
 
-  if (master->GetEnableRecoils() && eRecoil > master->GetRecoilCutoff() * kin.a2) {
+  if (master->GetEnableRecoils() && eRecoil > master->GetRecoilCutoff() * kin.a2)
+  {
     kin.recoilIon = recoilIon;
   }
-  else {
+  else
+  {
     kin.recoilIon = 0;  // this flags no recoil to be generated
     master->DepositEnergy(Z, A, kin.targetMaterial, eRecoil);
   }
@@ -743,14 +783,16 @@ void G4SingleScatter::DoCollisionStep(G4ScreenedNuclearRecoil* master, const G4T
   G4ThreeVector recoilMomentum =
     recoilMomentumDirection * std::sqrt(2.0 * eRecoil * kin.a2 * amu_c2);
 
-  if (aParticleChange.GetEnergy() != 0.0) {
+  if (aParticleChange.GetEnergy() != 0.0)
+  {
     // DoKinematics hasn't stopped it!
     G4ThreeVector beamMomentum = incidentParticle->GetMomentum() - recoilMomentum;
     aParticleChange.ProposeMomentumDirection(beamMomentum.unit());
     aParticleChange.ProposeEnergy(incidentEnergy - eRecoil);
   }
 
-  if (kin.recoilIon) {
+  if (kin.recoilIon)
+  {
     G4DynamicParticle* recoil =
       new G4DynamicParticle(kin.recoilIon, recoilMomentumDirection, eRecoil);
 
@@ -767,6 +809,8 @@ G4bool G4ScreenedNuclearRecoil::IsApplicable(const G4ParticleDefinition& aPartic
 
 void G4ScreenedNuclearRecoil::BuildPhysicsTable(const G4ParticleDefinition& aParticleType)
 {
+  // Material changes invalidate the lazily constructed cross-section and MFP tables.
+  ResetTables();
   G4String nam = aParticleType.GetParticleName();
   if (nam == "GenericIon" || nam == "proton" || nam == "deuteron" || nam == "triton"
       || nam == "alpha" || nam == "He3")
@@ -801,7 +845,8 @@ G4_c2_function& ZBLScreening(G4int z1, G4int z2, size_t npoints, G4double rMax, 
   G4double au = 0.8854 * angstrom * 0.529 / (std::pow(z1, 0.23) + std::pow(z2, 0.23));
   std::vector<G4double> r(npoints), phi(npoints);
 
-  for (size_t i = 0; i < npoints; i++) {
+  for (size_t i = 0; i < npoints; i++)
+  {
     G4double rr = (float)i / (float)(npoints - 1);
     r[i] = rr * rr * rMax;
     // use quadratic r scale to make sampling fine near the center
@@ -830,7 +875,8 @@ G4_c2_function& MoliereScreening(G4int z1, G4int z2, size_t npoints, G4double rM
   G4double au = 0.8853 * 0.529 * angstrom / std::sqrt(std::pow(z1, 0.6667) + std::pow(z2, 0.6667));
   std::vector<G4double> r(npoints), phi(npoints);
 
-  for (size_t i = 0; i < npoints; i++) {
+  for (size_t i = 0; i < npoints; i++)
+  {
     G4double rr = (float)i / (float)(npoints - 1);
     r[i] = rr * rr * rMax;
     // use quadratic r scale to make sampling fine near the center
@@ -857,7 +903,8 @@ G4_c2_function& LJScreening(G4int z1, G4int z2, size_t npoints, G4double rMax, G
   G4double au = 0.8853 * 0.529 * angstrom / std::sqrt(std::pow(z1, 0.6667) + std::pow(z2, 0.6667));
   std::vector<G4double> r(npoints), phi(npoints);
 
-  for (size_t i = 0; i < npoints; i++) {
+  for (size_t i = 0; i < npoints; i++)
+  {
     G4double rr = (float)i / (float)(npoints - 1);
     r[i] = rr * rr * rMax;
     // use quadratic r scale to make sampling fine near the center
@@ -958,12 +1005,14 @@ void G4NativeScreenedCoulombCrossSection::LoadData(G4String screeningKey, G4int 
   const G4MaterialTable* materialTable = G4Material::GetMaterialTable();
   G4int nMaterials = G4Material::GetNumberOfMaterials();
 
-  for (G4int im = 0; im < nMaterials; im++) {
+  for (G4int im = 0; im < nMaterials; im++)
+  {
     const G4Material* material = (*materialTable)[im];
     const G4ElementVector* elementVector = material->GetElementVector();
     const G4int nMatElements = material->GetNumberOfElements();
 
-    for (G4int iEl = 0; iEl < nMatElements; iEl++) {
+    for (G4int iEl = 0; iEl < nMatElements; iEl++)
+    {
       const G4Element* element = (*elementVector)[iEl];
       G4int Z = element->GetZasInt();
       G4double a2 = element->GetA() * (mole / gram);
@@ -973,7 +1022,8 @@ void G4NativeScreenedCoulombCrossSection::LoadData(G4String screeningKey, G4int 
 
       // find the screening function generator we need
       std::map<std::string, ScreeningFunc>::iterator sfunciter = phiMap.find(screeningKey);
-      if (sfunciter == phiMap.end()) {
+      if (sfunciter == phiMap.end())
+      {
         G4ExceptionDescription ed;
         ed << "No such screening key <" << screeningKey << ">";
         G4Exception("G4NativeScreenedCoulombCrossSection::LoadData", "em0003", FatalException, ed);
@@ -1033,7 +1083,8 @@ void G4NativeScreenedCoulombCrossSection::LoadData(G4String screeningKey, G4int 
         G4cout << "Native Screening: " << screeningKey << " " << z1 << " " << a1 << " " << Z << " "
                << a2 << " " << recoilCutoff << G4endl;
 
-      for (size_t idx = 0; idx < sigLen; idx++) {
+      for (size_t idx = 0; idx < sigLen; idx++)
+      {
         G4double ee = std::exp(idx * ((l1 - l0) / sigLen) + l0);
         G4double gamma = 1.0 + ee / m1c2;
         G4double eratio = (cmfact0 * st.emin) / ee;
@@ -1056,10 +1107,12 @@ void G4NativeScreenedCoulombCrossSection::LoadData(G4String screeningKey, G4int 
         // useful information so should be a bit faster
         // since we are scanning this in strict order.
         G4double x0 = 0;
-        try {
+        try
+        {
           x0 = x0_solution(2 * q - q * q);
         }
-        catch (c2_exception&) {
+        catch (c2_exception&)
+        {
           G4Exception("G4ScreenedNuclearRecoil::LoadData", "em0003", FatalException,
                       "failure in inverse solution to generate MFP tables");
         }

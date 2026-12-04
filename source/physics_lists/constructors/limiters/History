@@ -46,7 +46,7 @@ It must **not** be used as a substitute for writing good git commit messages!
     defined to avoid double instantiation of the same cut
 
 ## 2022-04-25, Vladimir Ivanchenko (phys-ctor-limiters-V11-00-02)
-- G4UserSpecialCuts class is moved from process/transportation 
+- G4UserSpecialCuts class is moved from process/transportation
 
 ## 2022-02-21, Ivana Hrivnacova  (phys-ctor-limiters-V11-00-01)
 - G4SpecialCuts: added setting of process type (fGeneral) and sub type (USER_SPECIAL_CUTS)

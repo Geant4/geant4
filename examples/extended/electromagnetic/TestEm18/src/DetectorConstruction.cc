@@ -163,17 +163,20 @@ void DetectorConstruction::SetMaterial(const G4String& name)
   G4Material* mat = G4Material::GetMaterial(name, false);
 
   // create the material by its name
-  if (!mat) {
+  if (!mat)
+  {
     mat = G4NistManager::Instance()->FindOrBuildMaterial(name);
   }
 
-  if (mat && mat != fMaterial) {
+  if (mat && mat != fMaterial)
+  {
     G4cout << "### New material " << mat->GetName() << G4endl;
     fMaterial = mat;
     UpdateGeometry();
   }
 
-  if (!mat) {
+  if (!mat)
+  {
     G4cout << "\n--> warning from DetectorConstruction::SetMaterial : " << name << " not found"
            << G4endl;
   }
@@ -193,7 +196,7 @@ void DetectorConstruction::SetSize(G4double value)
 
 void DetectorConstruction::UpdateGeometry()
 {
-  G4RunManager::GetRunManager()->GeometryHasBeenModified();
+  G4RunManager::GetRunManager()->ReinitializeGeometry();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

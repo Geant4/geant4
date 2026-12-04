@@ -39,8 +39,8 @@
 // Author: Christian Velten (2025)
 //
 
-#ifndef MoleculeCounter_hh
-#define MoleculeCounter_hh 1
+#ifndef MOLECULECOUNTER_HH
+#define MOLECULECOUNTER_HH
 
 #include "G4MolecularConfiguration.hh"
 #include "G4VPhysicalVolume.hh"
@@ -75,10 +75,12 @@ struct MoleculeCounterIndex : G4VMoleculeCounter::G4VMoleculeCounterIndex
     MoleculeCounterIndex(const G4MolecularConfiguration* molecule, const G4VTouchable* touchable)
       : Molecule(molecule), CopyNumbers()
     {
-      if (touchable == nullptr) {
+      if (touchable == nullptr)
+      {
         Volume = nullptr;
       }
-      else {
+      else
+      {
         Volume = touchable->GetVolume();
         CopyNumbers.reserve(touchable->GetHistoryDepth());
         for (auto i = 0; i < touchable->GetHistoryDepth(); ++i)

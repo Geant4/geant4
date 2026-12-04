@@ -34,85 +34,81 @@
 
 DetectorMessenger::~DetectorMessenger()
 {
-	// UI commands and directory have to be deleted
-	delete fieldSide;
-	delete sourceToSkinDistance;
-	delete phantomSide;
-	delete voxelSide;
-	delete voxelDepth;
+  // UI commands and directory have to be deleted
+  delete fieldSide;
+  delete sourceToSkinDistance;
+  delete phantomSide;
+  delete voxelSide;
+  delete voxelDepth;
 }
 
-DetectorMessenger::DetectorMessenger(DetectorConstruction* myDetector)
-: detPointer(myDetector)
+DetectorMessenger::DetectorMessenger(DetectorConstruction* myDetector) : detPointer(myDetector)
 {
-	fieldSide = new G4UIcmdWithADoubleAndUnit("/DetectorConstruction/Acc/fieldSide", this);
-	fieldSide -> SetDefaultUnit("mm");
-	fieldSide -> SetDefaultValue(100.);
-	fieldSide -> SetGuidance("Set the field side");
-	detPointer -> SetJaws(100.*mm);
+  fieldSide = new G4UIcmdWithADoubleAndUnit("/DetectorConstruction/Acc/fieldSide", this);
+  fieldSide->SetDefaultUnit("mm");
+  fieldSide->SetDefaultValue(100.);
+  fieldSide->SetGuidance("Set the field side");
+  detPointer->SetJaws(100. * mm);
 
-	sourceToSkinDistance = new G4UIcmdWithADoubleAndUnit("/DetectorConstruction/Acc/sourceToSkinDistance", this);
-	sourceToSkinDistance -> SetDefaultUnit("mm");
-	sourceToSkinDistance -> SetDefaultValue(900.);
-	sourceToSkinDistance -> SetGuidance("Set the distance between the source and the patient's skin");
-	detPointer -> SetTargetPosition(900.*mm);
+  sourceToSkinDistance =
+    new G4UIcmdWithADoubleAndUnit("/DetectorConstruction/Acc/sourceToSkinDistance", this);
+  sourceToSkinDistance->SetDefaultUnit("mm");
+  sourceToSkinDistance->SetDefaultValue(900.);
+  sourceToSkinDistance->SetGuidance("Set the distance between the source and the patient's skin");
+  detPointer->SetTargetPosition(900. * mm);
 
-	phantomSide = new G4UIcmdWithADoubleAndUnit("/DetectorConstruction/Phantom/phantomSide", this);
-	phantomSide -> SetDefaultUnit("mm");
-	phantomSide -> SetDefaultValue(255.*mm);
-	phantomSide -> SetGuidance("Set the side of the phantom");
-	detPointer -> SetPhantomSide(255.*mm);
+  phantomSide = new G4UIcmdWithADoubleAndUnit("/DetectorConstruction/Phantom/phantomSide", this);
+  phantomSide->SetDefaultUnit("mm");
+  phantomSide->SetDefaultValue(255. * mm);
+  phantomSide->SetGuidance("Set the side of the phantom");
+  detPointer->SetPhantomSide(255. * mm);
 
-	voxelSide = new G4UIcmdWithADoubleAndUnit("/DetectorConstruction/Phantom/voxelSide", this);
-	voxelSide -> SetDefaultUnit("mm");
-	voxelSide -> SetDefaultValue(5.*mm);
-	voxelSide -> SetGuidance("Set the phantom voxel lateral dimension");
-	detPointer -> SetVoxelSide(5.*mm);
+  voxelSide = new G4UIcmdWithADoubleAndUnit("/DetectorConstruction/Phantom/voxelSide", this);
+  voxelSide->SetDefaultUnit("mm");
+  voxelSide->SetDefaultValue(5. * mm);
+  voxelSide->SetGuidance("Set the phantom voxel lateral dimension");
+  detPointer->SetVoxelSide(5. * mm);
 
-	voxelDepth = new G4UIcmdWithADoubleAndUnit("/DetectorConstruction/Phantom/voxelDepth", this);
-	voxelDepth -> SetDefaultUnit("mm");
-	voxelDepth -> SetDefaultValue(5.*mm);
-	voxelDepth -> SetGuidance("Set the phantom voxel depth");
-	detPointer -> SetVoxelDepth(5.*mm);
+  voxelDepth = new G4UIcmdWithADoubleAndUnit("/DetectorConstruction/Phantom/voxelDepth", this);
+  voxelDepth->SetDefaultUnit("mm");
+  voxelDepth->SetDefaultValue(5. * mm);
+  voxelDepth->SetGuidance("Set the phantom voxel depth");
+  detPointer->SetVoxelDepth(5. * mm);
 }
 
 void DetectorMessenger::SetNewValue(G4UIcommand* cmd, G4String newValue)
 {
-	if (cmd == fieldSide)
-	{
-		fieldSide -> GetNewUnitValue(newValue);
-		detPointer -> SetJaws(fieldSide -> GetNewDoubleValue(newValue));
-		detPointer -> UpdateGeometry("fieldSide", fieldSide -> GetNewDoubleRawValue(newValue));
-	}
-	else if (cmd == sourceToSkinDistance)
-	{
-		sourceToSkinDistance -> GetNewUnitValue(newValue);
-		detPointer -> SetTargetPosition(sourceToSkinDistance -> GetNewDoubleValue(newValue));
-		detPointer -> UpdateGeometry("sourceToSkinDistance", sourceToSkinDistance -> GetNewDoubleRawValue(newValue));
-	}
-	else if (cmd == voxelDepth)
-	{
-		voxelDepth -> GetNewUnitValue(newValue);
-		detPointer -> SetVoxelDepth(voxelDepth ->GetNewDoubleValue(newValue));
-		detPointer -> UpdateGeometry("voxelDepth", voxelDepth -> GetNewDoubleRawValue(newValue));
-	}
-	else if (cmd == voxelSide)
-	{
-		voxelSide -> GetNewUnitValue(newValue);
-		detPointer -> SetVoxelSide(voxelSide ->GetNewDoubleValue(newValue));
-		detPointer -> UpdateGeometry("voxelSide", voxelSide -> GetNewDoubleRawValue(newValue));
-
-	}
-	else if (cmd == phantomSide)
-	{
-		phantomSide -> GetNewUnitValue(newValue);
-		detPointer -> SetPhantomSide(phantomSide ->GetNewDoubleValue(newValue));
-		detPointer -> UpdateGeometry("phantomSide", phantomSide -> GetNewDoubleRawValue(newValue));
-	}
-	else
-		G4cerr << "DetectorMessenger::SetNewValue: command not found" << G4endl;
+  if (cmd == fieldSide)
+  {
+    fieldSide->GetNewUnitValue(newValue);
+    detPointer->SetJaws(fieldSide->GetNewDoubleValue(newValue));
+    detPointer->UpdateGeometry("fieldSide", fieldSide->GetNewDoubleRawValue(newValue));
+  }
+  else if (cmd == sourceToSkinDistance)
+  {
+    sourceToSkinDistance->GetNewUnitValue(newValue);
+    detPointer->SetTargetPosition(sourceToSkinDistance->GetNewDoubleValue(newValue));
+    detPointer->UpdateGeometry("sourceToSkinDistance",
+                               sourceToSkinDistance->GetNewDoubleRawValue(newValue));
+  }
+  else if (cmd == voxelDepth)
+  {
+    voxelDepth->GetNewUnitValue(newValue);
+    detPointer->SetVoxelDepth(voxelDepth->GetNewDoubleValue(newValue));
+    detPointer->UpdateGeometry("voxelDepth", voxelDepth->GetNewDoubleRawValue(newValue));
+  }
+  else if (cmd == voxelSide)
+  {
+    voxelSide->GetNewUnitValue(newValue);
+    detPointer->SetVoxelSide(voxelSide->GetNewDoubleValue(newValue));
+    detPointer->UpdateGeometry("voxelSide", voxelSide->GetNewDoubleRawValue(newValue));
+  }
+  else if (cmd == phantomSide)
+  {
+    phantomSide->GetNewUnitValue(newValue);
+    detPointer->SetPhantomSide(phantomSide->GetNewDoubleValue(newValue));
+    detPointer->UpdateGeometry("phantomSide", phantomSide->GetNewDoubleRawValue(newValue));
+  }
+  else
+    G4cerr << "DetectorMessenger::SetNewValue: command not found" << G4endl;
 }
-
-
-
-

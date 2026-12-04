@@ -115,7 +115,8 @@ G4VPhysicalVolume* G02DetectorConstruction::Construct()
 
   G4VPhysicalVolume* fWorldPhysVol;
 
-  if (fWritingChoice == 0) {
+  if (fWritingChoice == 0)
+  {
     // **** LOOK HERE*** FOR READING GDML FILES
     //
 
@@ -140,7 +141,8 @@ G4VPhysicalVolume* G02DetectorConstruction::Construct()
     //
     fWorldPhysVol = fParser.GetWorldVolume();
   }
-  else if (fWritingChoice == 1) {
+  else if (fWritingChoice == 1)
+  {
     // **** LOOK HERE*** FOR WRITING GDML FILES
     // Detector Construction and WRITING to GDML
     //

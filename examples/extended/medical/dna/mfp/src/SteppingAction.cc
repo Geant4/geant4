@@ -62,10 +62,12 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
   G4bool transmit = (endPoint->GetStepStatus() <= fGeomBoundary);
-  if (transmit) {
+  if (transmit)
+  {
     run->CountProcesses(procName);
   }
-  else {
+  else
+  {
     // Count processes and sum track length
     G4double stepLength = aStep->GetStepLength();
     run->CountProcesses(procName);
@@ -77,7 +79,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
 
   // Scattered primary particle
   G4int id = 1;
-  if (aStep->GetTrack()->GetTrackStatus() == fAlive) {
+  if (aStep->GetTrack()->GetTrackStatus() == fAlive)
+  {
     G4double energy = endPoint->GetKineticEnergy();
     analysisManager->FillH1(id, energy);
     id = 2;
@@ -89,12 +92,15 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
 
   // Secondaries
   const std::vector<const G4Track*>* secondary = aStep->GetSecondaryInCurrentStep();
-  for (size_t lp = 0; lp < (*secondary).size(); lp++) {
+  for (size_t lp = 0; lp < (*secondary).size(); lp++)
+  {
     G4double charge = (*secondary)[lp]->GetDefinition()->GetPDGCharge();
-    if (charge != 0.) {
+    if (charge != 0.)
+    {
       id = 3;
     }
-    else {
+    else
+    {
       id = 5;
     }
     G4double energy = (*secondary)[lp]->GetKineticEnergy();
@@ -106,7 +112,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
     analysisManager->FillH1(id, costeta);
 
     // Energy tranferred to charged secondaries
-    if (charge != 0.) {
+    if (charge != 0.)
+    {
       run->SumeTransf(energy);
     }
   }

@@ -11,7 +11,7 @@
 /gps/pos/radius 5. cm
 #
 # biasing the positional theta - phi generator
-# it is used only in for sphere, cylinder and ellipsoid surface distribution 
+# it is used only in for sphere, cylinder and ellipsoid surface distribution
 # incident surface is a section of the sphere only
 #
 /gps/hist/type biaspt
@@ -28,7 +28,7 @@
 /gps/ang/type iso
 /gps/ang/surfnorm false
 #
-# biasing the angular theta 
+# biasing the angular theta
 /gps/hist/type biast
 /gps/hist/point 0. 0.
 /gps/hist/point 0.1 1.

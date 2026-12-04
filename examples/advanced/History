@@ -6,9 +6,22 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-07 Francesco Romano (exadvanced-V11-04-03)
+- Migration to markdown of the README files of all advanced examples
+
+## 2026-11-06 Miguel A. Cortes-Giraldo (exadvanced-V11-04-02)
+- Migrate README files to markdown format
+
+## 2026-07-22 Ben Morgan (exadvanced-V11-04-01)
+- Apply clang-format to all examples code.
+
+## 2026-07-14 Ben Morgan (exadvanced-V11-04-00)
+- Update header guards to all upper case without a value for the `#define`.
+  - Follows rest of toolkit, and prevents issues with applying clang-format.
+
 ## 2025-11-06 Ivana Hrivnacova (exadvanced-V11-03-01)
 - Updated examples macros for removal of HepRep[File] vis drivers
-  (thanks to John Allison) 
+  (thanks to John Allison)
 
 ## 2025-05-16 Ben Morgan (exadvanced-V11-03-00)
 - Replace the URL root.cern.ch with canonical root.cern

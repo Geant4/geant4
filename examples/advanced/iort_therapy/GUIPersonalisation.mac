@@ -31,6 +31,5 @@
 #
 
 # Macro menu
-/gui/addMenu control "Macro" 
+/gui/addMenu control "Macro"
 /gui/addButton control "defaultMacro" "/control/execute defaultMacro.mac"
-

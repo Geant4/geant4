@@ -36,8 +36,8 @@
 // 15.01.2014: creation
 //
 
-#ifndef G4LOGLOGINTERPOLATION_HH
-#define G4LOGLOGINTERPOLATION_HH
+#ifndef G4DNACPA100LOGLOGINTERPOLATION_HH
+#define G4DNACPA100LOGLOGINTERPOLATION_HH
 
 #include "G4DataVector.hh"
 #include "G4VDataSetAlgorithm.hh"

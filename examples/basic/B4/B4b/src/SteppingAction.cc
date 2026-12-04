@@ -59,17 +59,20 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   // step length
   G4double stepLength = 0.;
-  if (step->GetTrack()->GetDefinition()->GetPDGCharge() != 0.) {
+  if (step->GetTrack()->GetDefinition()->GetPDGCharge() != 0.)
+  {
     stepLength = step->GetStepLength();
   }
 
   auto runData = static_cast<RunData*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
-  if (volume == fDetConstruction->GetAbsorberPV()) {
+  if (volume == fDetConstruction->GetAbsorberPV())
+  {
     runData->Add(kAbs, edep, stepLength);
   }
 
-  if (volume == fDetConstruction->GetGapPV()) {
+  if (volume == fDetConstruction->GetGapPV())
+  {
     runData->Add(kGap, edep, stepLength);
   }
 }

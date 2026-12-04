@@ -103,7 +103,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
   if (ih > 0) analysis->FillH1(ih, energy);
 
   // to force only 1 fission : kill secondary neutrons
-  if (fKillNeutron && (particle == G4Neutron::Neutron())) {
+  if (fKillNeutron && (particle == G4Neutron::Neutron()))
+  {
     fEventAction->AddEdep(energy);
     G4Track* aTrack = (G4Track*)track;
     aTrack->SetTrackStatus(fStopAndKill);

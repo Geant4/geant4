@@ -26,8 +26,8 @@
 /// \file RE05MuonSD.hh
 /// \brief Definition of the RE05MuonSD class
 
-#ifndef RE05MuonSD_h
-#define RE05MuonSD_h 1
+#ifndef RE05MUONSD_H
+#define RE05MUONSD_H
 
 #include "RE05MuonHit.hh"
 

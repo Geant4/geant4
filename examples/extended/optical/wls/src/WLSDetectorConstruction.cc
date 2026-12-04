@@ -73,7 +73,8 @@ WLSDetectorConstruction::~WLSDetectorConstruction()
 {
   delete fDetectorMessenger;
   delete fMaterials;
-  for (auto visAttributes : fVisAttributes) {
+  for (auto visAttributes : fVisAttributes)
+  {
     delete visAttributes;
   }
 }
@@ -82,7 +83,8 @@ WLSDetectorConstruction::~WLSDetectorConstruction()
 
 G4VPhysicalVolume* WLSDetectorConstruction::Construct()
 {
-  if (fPhysiWorld) {
+  if (fPhysiWorld)
+  {
     G4GeometryManager::GetInstance()->OpenGeometry();
     G4PhysicalVolumeStore::GetInstance()->Clean();
     G4LogicalVolumeStore::GetInstance()->Clean();
@@ -165,7 +167,8 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
 
   G4LogicalVolume* logicScintSide = nullptr;
   G4LogicalVolume* logicScintCrnr = nullptr;
-  if (GetCoatingRadius() > 0.) {
+  if (GetCoatingRadius() > 0.)
+  {
     G4VSolid* solidScintside =
       new G4Box("SideOfBar", GetBarBase() / 2. - GetCoatingThickness() - GetCoatingRadius(),
                 GetCoatingRadius() / 2., GetBarLength() / 2.);
@@ -215,7 +218,8 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
                       logicExtrusion, false, 3);
   }
 
-  if (GetFiberRadius() < GetHoleRadius()) {
+  if (GetFiberRadius() < GetHoleRadius())
+  {
     G4VSolid* solidHole =
       new G4Tubs("Hole", 0., GetHoleRadius(), GetHoleLength() / 2., 0. * deg, 360. * deg);
 
@@ -229,7 +233,8 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
   // Fiber
   //--------------------------------------------------
 
-  if (!(fLogicHole) || !(fPhysiHole)) {
+  if (!(fLogicHole) || !(fPhysiHole))
+  {
     G4ExceptionDescription ed;
     ed << "The Fiber Hole has not been constructed";
     G4Exception("WLSDetectorConstruction", "wls001", FatalException, ed);
@@ -261,7 +266,8 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
   auto pmma = FindMaterial("PMMA");
 
   // Determine the number of cladding layers to be built
-  switch (fNumOfCladLayers) {
+  switch (fNumOfCladLayers)
+  {
     case 2:
 
       //--------------------------------------------------
@@ -284,7 +290,8 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
                                      "Clad2", logicPlacement, false, 0);
 
       // Place the rough surface only if needed
-      if (opSurface) {
+      if (opSurface)
+      {
         new G4LogicalBorderSurface("surfaceClad2Out", physiClad2, physiPlacement, opSurface);
         new G4LogicalBorderSurface("surfaceClad2In", physiPlacement, physiClad2, opSurface);
       }
@@ -315,7 +322,8 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
                                      "Clad1", logicPlacement, false, 0);
 
       // Place the rough surface only if needed
-      if (opSurface) {
+      if (opSurface)
+      {
         new G4LogicalBorderSurface("surfaceClad1Out", physiClad1, physiPlacement, opSurface);
 
         new G4LogicalBorderSurface("surfaceClad1In", physiPlacement, physiClad1, opSurface);
@@ -336,10 +344,12 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
 
       G4VSolid* solidWLSfiber;
 
-      if (fXYRatio == 1.) {
+      if (fXYRatio == 1.)
+      {
         solidWLSfiber = new G4Tubs("WLSFiber", 0., fWLSfiberRX, fWLSfiberZ, 0., twopi);
       }
-      else {
+      else
+      {
         solidWLSfiber = new G4EllipticalTube("WLSFiber", fWLSfiberRX, fWLSfiberRY, fWLSfiberZ);
       }
 
@@ -352,7 +362,8 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
                           "WLSFiber", logicPlacement, false, 0);
 
       // Place the rough surface only if needed
-      if (opSurface) {
+      if (opSurface)
+      {
         new G4LogicalBorderSurface("surfaceWLSOut", physiWLSfiber, physiPlacement, opSurface);
 
         new G4LogicalBorderSurface("surfaceWLSIn", physiPlacement, physiWLSfiber, opSurface);
@@ -368,7 +379,8 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
 
   auto aluminum = FindMaterial("G4_Al");
 
-  if (fMirrorToggle) {
+  if (fMirrorToggle)
+  {
     G4VSolid* solidMirror = new G4Box("Mirror", fMirrorRmax, fMirrorRmax, fMirrorZ);
 
     logicMirror = new G4LogicalVolume(solidMirror, aluminum, "Mirror");
@@ -412,7 +424,8 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
   // Purpose: Preventing direct dielectric to metal contact
 
   // Check for valid placement of PhotonDet
-  if (fMPPCTheta > std::atan(fMPPCDist / fMPPCHalfL)) {
+  if (fMPPCTheta > std::atan(fMPPCDist / fMPPCHalfL))
+  {
     fMPPCTheta = 0.;
     fMPPCOriginX = std::sin(fMPPCTheta) * (fMPPCDist + fClrfiberZ);
     fMPPCOriginZ = -fCoupleZ + std::cos(fMPPCTheta) * (fMPPCDist + fClrfiberZ);
@@ -424,10 +437,12 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
   // Clear Fiber (Coupling Layer)
   G4VSolid* solidClrfiber;
 
-  if (fMPPCShape == "Square") {
+  if (fMPPCShape == "Square")
+  {
     solidClrfiber = new G4Box("ClearFiber", fClrfiberHalfL, fClrfiberHalfL, fClrfiberZ);
   }
-  else {
+  else
+  {
     solidClrfiber = new G4Tubs("ClearFiber", 0., fClrfiberHalfL, fClrfiberZ, 0., twopi);
   }
 
@@ -503,14 +518,16 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
   fLogicHole->SetVisAttributes(visAttributes);
   fVisAttributes.push_back(visAttributes);
 
-  if (logicClad1 != nullptr) {
+  if (logicClad1 != nullptr)
+  {
     visAttributes = new G4VisAttributes(G4Colour(0.0, 0.8, 0.5, 0.5));
     visAttributes->SetVisibility(true);
     logicClad1->SetVisAttributes(visAttributes);
     fVisAttributes.push_back(visAttributes);
   }
 
-  if (logicClad2 != nullptr) {
+  if (logicClad2 != nullptr)
+  {
     visAttributes = new G4VisAttributes(G4Colour(0.0, 0.5, 0.8, 0.5));
     visAttributes->SetVisibility(true);
     logicClad2->SetVisAttributes(visAttributes);
@@ -522,7 +539,8 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
   logicWLSfiber->SetVisAttributes(visAttributes);
   fVisAttributes.push_back(visAttributes);
 
-  if (fMirrorToggle == true) {
+  if (fMirrorToggle == true)
+  {
     visAttributes = new G4VisAttributes(G4Colour(0.3, 0.3, 1.0, 0.3));
     visAttributes->SetVisibility(true);
     logicMirror->SetVisAttributes(visAttributes);
@@ -551,7 +569,8 @@ G4VPhysicalVolume* WLSDetectorConstruction::ConstructDetector()
 
 void WLSDetectorConstruction::ConstructSDandField()
 {
-  if (!fmppcSD.Get()) {
+  if (!fmppcSD.Get())
+  {
     G4String mppcSDName = "WLS/PhotonDet";
     auto mppcSD = new WLSPhotonDetSD(mppcSDName);
     G4SDManager::GetSDMpointer()->AddNewDetector(mppcSD);

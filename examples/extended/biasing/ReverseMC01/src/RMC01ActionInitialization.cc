@@ -42,37 +42,32 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "RMC01ActionInitialization.hh"
-#include "RMC01ActionInitialization.hh"
-#include "RMC01PrimaryGeneratorAction.hh"
-#include "RMC01EventAction.hh"
-#include "RMC01RunAction.hh"
 
 #include "RMC01AnalysisManager.hh"
+#include "RMC01EventAction.hh"
+#include "RMC01PrimaryGeneratorAction.hh"
+#include "RMC01RunAction.hh"
 
-//Adjoint Simulation
+// Adjoint Simulation
 #include "G4AdjointSimManager.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-RMC01ActionInitialization::RMC01ActionInitialization()
-{
-}
+RMC01ActionInitialization::RMC01ActionInitialization() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-RMC01ActionInitialization::~RMC01ActionInitialization()
-{
-}
+RMC01ActionInitialization::~RMC01ActionInitialization() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void RMC01ActionInitialization::BuildForMaster() const
 {
-//  RMC01AnalysisManager::GetInstance();
+  //  RMC01AnalysisManager::GetInstance();
 
   RMC01RunAction* theRunAction = new RMC01RunAction();
   SetUserAction(theRunAction);
-  //Adjoint Simulation
+  // Adjoint Simulation
   G4AdjointSimManager* theAdjointSimManager = G4AdjointSimManager::GetInstance();
   theAdjointSimManager->SetAdjointRunAction(theRunAction);
 }
@@ -85,14 +80,14 @@ void RMC01ActionInitialization::Build() const
 
   RMC01RunAction* theRunAction = new RMC01RunAction();
   SetUserAction(theRunAction);
-  //SetUserAction(new RMC01RunAction);
+  // SetUserAction(new RMC01RunAction);
 
-  //G4UserEventAction *myUserEventAction = new RMC01EventAction();
-  RMC01EventAction*  theEventAction = new RMC01EventAction();
+  // G4UserEventAction *myUserEventAction = new RMC01EventAction();
+  RMC01EventAction* theEventAction = new RMC01EventAction();
   SetUserAction(theEventAction);
 
-  //Adjoint Simulation
-  G4AdjointSimManager *theAdjointSimManager = G4AdjointSimManager::GetInstance();
+  // Adjoint Simulation
+  G4AdjointSimManager* theAdjointSimManager = G4AdjointSimManager::GetInstance();
   theAdjointSimManager->SetAdjointRunAction(theRunAction);
   theAdjointSimManager->SetAdjointEventAction(theEventAction);
 }

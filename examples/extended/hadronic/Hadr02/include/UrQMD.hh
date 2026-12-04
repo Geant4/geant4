@@ -38,8 +38,8 @@
 //
 //----------------------------------------------------------------------------
 //
-#ifndef UrQMD_h
-#define UrQMD_h 1
+#ifndef URQMD_H
+#define URQMD_H
 
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"

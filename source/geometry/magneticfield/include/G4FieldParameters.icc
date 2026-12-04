@@ -46,6 +46,12 @@ inline void G4FieldParameters::SetStepperType(G4StepperType stepper)
   fStepper = stepper;
 }
 
+// Set the field integration driver type
+inline void G4FieldParameters::SetDriverType(G4FieldDriverType driver)
+{
+  fDriver = driver;
+}
+
 // Set minimum step in G4ChordFinder
 inline void G4FieldParameters::SetMinimumStep(G4double value)
 {
@@ -110,6 +116,12 @@ inline const G4EquationType& G4FieldParameters::GetEquationType() const
 inline const G4StepperType& G4FieldParameters::GetStepperType() const
 {
   return fStepper;
+}
+
+// Return the field integration driver type
+inline const G4FieldDriverType& G4FieldParameters::GetDriverType() const
+{
+  return fDriver;
 }
 
 // Return the user defined equation of motion

@@ -16,7 +16,7 @@
 /exgflash/det/setLbin 56 0.5
 /exgflash/det/setRbin 50 0.1
 
-/analysis/h1/set 0 100 90. 110.     none # total energy deposit(percent of Einc) 
+/analysis/h1/set 0 100 90. 110.     none # total energy deposit(percent of Einc)
 
 /run/initialize
 

@@ -78,9 +78,11 @@ void TrackingAction::PostUserTrackingAction(const G4Track* track)
   G4StepStatus status = track->GetStep()->GetPostStepPoint()->GetStepStatus();
 
   // status of primary particle : absorbed, transmited, reflected ?
-  if (track->GetTrackID() == 1) {
+  if (track->GetTrackID() == 1)
+  {
     G4int flag = 0;
-    if (status == fWorldBoundary) {
+    if (status == fWorldBoundary)
+    {
       if (track->GetMomentumDirection().x() > 0.)
         flag = 1;
       else

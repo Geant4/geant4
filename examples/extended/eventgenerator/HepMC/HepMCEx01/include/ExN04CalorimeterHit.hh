@@ -26,8 +26,8 @@
 /// \file ExN04CalorimeterHit.hh
 /// \brief Definition of the ExN04CalorimeterHit class
 
-#ifndef ExN04CalorimeterHit_h
-#define ExN04CalorimeterHit_h 1
+#ifndef EXN04CALORIMETERHIT_H
+#define EXN04CALORIMETERHIT_H
 
 #include "G4Allocator.hh"
 #include "G4LogicalVolume.hh"

@@ -39,10 +39,11 @@
 //
 
 #include "SteppingAction.hh"
-#include "SteppingMessenger.hh"
+
 #include "DetectorConstruction.hh"
 #include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
+#include "SteppingMessenger.hh"
 
 #include "G4Alpha.hh"
 #include "G4AnalysisManager.hh"
@@ -57,15 +58,15 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-SteppingAction::SteppingAction(DetectorConstruction* det) : G4UserSteppingAction(), 
-fpDetectorConstruction(det)
+SteppingAction::SteppingAction(DetectorConstruction* det)
+  : G4UserSteppingAction(), fpDetectorConstruction(det)
 {
   fpSteppingMessenger = new SteppingMessenger(this);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-SteppingAction::~SteppingAction() 
+SteppingAction::~SteppingAction()
 {
   delete fpSteppingMessenger;
 }
@@ -77,41 +78,39 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   // Protection
   if (!step->GetPostStepPoint()) return;
   //
-  
+
   // PreStep point
-  
+
   G4StepPoint* preStep = step->GetPreStepPoint();
 
-  const G4LogicalVolume* preVolume =
-    preStep->GetPhysicalVolume()->GetLogicalVolume();
+  const G4LogicalVolume* preVolume = preStep->GetPhysicalVolume()->GetLogicalVolume();
 
   // PostStep point
-  
+
   G4StepPoint* postStep = step->GetPostStepPoint();
- 
+
   // Protection
-  if (postStep->GetStepStatus() == fWorldBoundary ) return;
+  if (postStep->GetStepStatus() == fWorldBoundary) return;
   //
 
-  const G4LogicalVolume* postVolume = 
-    postStep->GetPhysicalVolume()->GetLogicalVolume();
+  const G4LogicalVolume* postVolume = postStep->GetPhysicalVolume()->GetLogicalVolume();
 
   // METHOD 1: kill the particle and sec. if inside the scorer
- 
-   if ( postVolume == fpDetectorConstruction->GetLogicalScorer() &&
-        preVolume  == fpDetectorConstruction->GetLogicalScorer() )
-  {    
+
+  if (postVolume == fpDetectorConstruction->GetLogicalScorer()
+      && preVolume == fpDetectorConstruction->GetLogicalScorer())
+  {
     if (fKill) step->GetTrack()->SetTrackStatus(fKillTrackAndSecondaries);
   }
 
-  // Information is scored from preStep = WORLD to postStep = SCORER 
+  // Information is scored from preStep = WORLD to postStep = SCORER
 
-  if ( preStep->GetStepStatus() == fGeomBoundary )
-  {    
+  if (preStep->GetStepStatus() == fGeomBoundary)
+  {
     // G4cout << "---> One particle has crossed the boundary..." << G4endl;
 
     G4double PDGCode = step->GetTrack()->GetParticleDefinition()->GetPDGEncoding();
-  
+
     G4double x = preStep->GetPosition().x() / micrometer;
     G4double y = preStep->GetPosition().y() / micrometer;
     G4double z = preStep->GetPosition().z() / micrometer;
@@ -120,11 +119,11 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
     G4double xMom = direction.x();
     G4double yMom = direction.y();
     G4double zMom = direction.z();
-  
+
     G4double energy = preStep->GetKineticEnergy() / keV;
 
     //
-  
+
     G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
     analysisManager->FillNtupleDColumn(0, PDGCode);
@@ -142,6 +141,5 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
     // METHOD 2: kill the particle and sec. if entering
     // if (fKill) step->GetTrack()->SetTrackStatus(fKillTrackAndSecondaries);
 
-  } // End of scoring
-
+  }  // End of scoring
 }

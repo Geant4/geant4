@@ -1,10 +1,10 @@
 # S.E. Mazzaglia Nov 14, 2009
 #
-# Example macro file showing how to calculate stopping powers for particles and ions  
-# 
+# Example macro file showing how to calculate stopping powers for particles and ions
+#
 
 #######################
-# Set of the verboses # 
+# Set of the verboses #
 #######################
 #
 /control/verbose 1
@@ -17,7 +17,7 @@
 #
 /Physics/addPhysics HADRONTHERAPY_1
 
-# Initialize geometry and physic 
+# Initialize geometry and physic
 /run/initialize
 
 # Set a very high time threshold to allow all decays to happen
@@ -38,22 +38,18 @@
 #/parameter/nist simple
 
 # Show all available elements and materials (simple full list)
-#/parameter/nist 
+#/parameter/nist
 
 ###############
 # "Particles" #
 ###############
 
-# Calculate stopping power for proton into liquid water at 1 MeV 
+# Calculate stopping power for proton into liquid water at 1 MeV
 /parameter/getstopping G4_WATER
 
 # Calculate stopping powers for protons into Hydrogen from 1 keV up to 200 MeV with 100 data points
-# Print data to user terminal 
-/parameter/getstopping G4_H 0.001 200 100 
+# Print data to user terminal
+/parameter/getstopping G4_H 0.001 200 100
 
 # Calculate stopping powers for alphas into Copper from 1 keV up to 200 MeV with 100 data points
-/parameter/getstopping G4_Cu 0.001 200 100 alpha stopAlpha_Cu_1keV_200MeV.out  
-
-
-
-
+/parameter/getstopping G4_Cu 0.001 200 100 alpha stopAlpha_Cu_1keV_200MeV.out

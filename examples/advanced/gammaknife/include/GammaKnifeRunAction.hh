@@ -24,11 +24,11 @@
 // ********************************************************************
 //
 
-#ifndef GammaKnifeRunAction_h
-#define GammaKnifeRunAction_h 1
+#ifndef GAMMAKNIFERUNACTION_H
+#define GAMMAKNIFERUNACTION_H
 
-#include "G4UserRunAction.hh"
 #include "G4RunManager.hh"
+#include "G4UserRunAction.hh"
 #include "globals.hh"
 
 class G4Timer;
@@ -41,27 +41,20 @@ class GammaKnifeFactory;
 class GammaKnifeFactoryIr;
 class GammaKnifeFactoryI;
 
-
-
 class GammaKnifeRunAction : public G4UserRunAction
 {
-public:
-  GammaKnifeRunAction(G4bool isOnMaster);
-  ~GammaKnifeRunAction();
+  public:
+    GammaKnifeRunAction(G4bool isOnMaster);
+    ~GammaKnifeRunAction();
 
-public:
-  void BeginOfRunAction(const G4Run*);
-  void EndOfRunAction(const G4Run* );
-  void SelectEnergy(G4int); 
+  public:
+    void BeginOfRunAction(const G4Run*);
+    void EndOfRunAction(const G4Run*);
+    void SelectEnergy(G4int);
 
-private: 
-
-  G4Timer* timer;
-  G4double sum_real;
-  G4double sum_user;
-
+  private:
+    G4Timer* timer;
+    G4double sum_real;
+    G4double sum_user;
 };
 #endif
-
-
-

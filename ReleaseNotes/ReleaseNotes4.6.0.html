@@ -169,10 +169,10 @@ that any will lead to incorrect run-time behaviour.
 The following messages can be written to error output while tracking.
 We believe none give rise to incorrect behaviour.
 <PRE>
-    G4PropagateInField: Warning: Particle is looping 
-    -  tracking in field will be stopped. 
+    G4PropagateInField: Warning: Particle is looping
+    -  tracking in field will be stopped.
        It has performed 1000 steps in Field while a maximum of 1000
-       are allowed. 
+       are allowed.
 </PRE>
 
 
@@ -230,7 +230,7 @@ We believe none give rise to incorrect behaviour.
       (for the relative integration accuracy of momentum, energy etc in a
       sub-step) have been moved from <TT>G4PropagatorInField</TT> to
       <TT>G4FieldManager</TT>, enabling different values.<BR>
-      Default values have changed, in particular: 
+      Default values have changed, in particular:
       <UL>
       <LI><TT>EpsilonMin</TT> to <TT>0.001</TT> (from <TT>0.05</TT>) for
           better energy / momentum integration.</LI>
@@ -268,7 +268,7 @@ We believe none give rise to incorrect behaviour.
     Cross-sections can now be registered directly with the process as
     follows:<BR>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        <TT>aHadronicProcess.AddDataSet(myFavoriteDataSetPointer);</TT></LI>  
+        <TT>aHadronicProcess.AddDataSet(myFavoriteDataSetPointer);</TT></LI>
 <LI>Exception handling is enabled and used to percolate up the calling
     stack and get more information as to what was the initial condition
     of a particular reaction.</LI>
@@ -286,7 +286,7 @@ We believe none give rise to incorrect behaviour.
     grouped in a new G4RunManagerKernel class so that advanced users who
     have their own run manager can easily use key functions of the Geant4
     kernel.</LI>
-</UL> 
+</UL>
 
 <P> </P>
 
@@ -334,7 +334,7 @@ We believe none give rise to incorrect behaviour.
     and in <TT>$G4INSTALL/examples/extended/analysis/A01</TT>.<BR>
     A <A TARGET="ext" HREF="http://geant4.slac.stanford.edu/g4cd/Documentation/Visualization/G4WIREDTutorial/G4WIREDTutorial.html">tutorial
     on HepRep and on WIRED</A> for Geant4 users is also available.</LI>
-</UL>    
+</UL>
 
 <P> </P>
 <A NAME="8."></A>
@@ -605,7 +605,7 @@ please refer to the related History files provided in most packages):
         </UL></LI>
     <LI><TT>G4PropagatorInField</TT>:
         <UL>
-        <LI>Added option to turn On/Off the optimisation of using the safety 
+        <LI>Added option to turn On/Off the optimisation of using the safety
             in calling <TT>G4Navigator</TT>.</LI>
         <LI>Pass safety sphere information to <TT>G4ChordFinder</TT> for
             optimisation.</LI>
@@ -780,7 +780,7 @@ please refer to the related History files provided in most packages):
         <LI>photon cross-section integration fixed</LI>
         <LI>Electro-nuclear reactions extended beyond 50 GeV</LI>
         </UL></LI>
-    <LI>Added ion reaction cross-section parameterizations from 
+    <LI>Added ion reaction cross-section parameterizations from
         Shiver,  Kox,  and most prominently Shen (see physics reference
         manual for details).</LI>
     <LI>Bug fix in Tripathi's formula to do with rounding of atomic mass
@@ -848,7 +848,7 @@ please refer to the related History files provided in most packages):
         Shell problems.</LI>
     <LI>The robustness of the code is greatly increased, in particular for
         anti-proton annihilation at rest.</LI>
-    <LI>Converted static Data Base of Particle Decays to a Singleton. 
+    <LI>Converted static Data Base of Particle Decays to a Singleton.
         This changes the rules of application of G4QCHIPSWorld in stand
         alone programs.</LI>
     </UL></LI>

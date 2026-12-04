@@ -27,11 +27,11 @@
   o New lateral displacement algorithm in G4UrbanMscModel; faster version
     used by default; more accurate distribution is used for Opt3 EM physics.
   o New gamma conversion model G4BetheHeitler5DModel.
-  o New ion ionisation models G4LindhardSorensenIonModel, 
+  o New ion ionisation models G4LindhardSorensenIonModel,
     G4AtimaEnergyLossModel, G4AtimaFluctuations.
   o Revisions of G4BetheHeitlerModel and G4PairProductionRelModel with
     improved screening function approximation, improved LPM function
-    approximation, angular generation and efficiency of sampling 
+    approximation, angular generation and efficiency of sampling
     of the final state.
   o Extended strange pair production channels in Bertini Cascade.
   o Extended upper limit of applicability (from 1 to 100 TeV) for the
@@ -55,14 +55,14 @@
     interactions), according to P.Bozek et al., Phys.Rev.C90, 064902 (2014).
   o New class for diffuse-elastic process, where the underlying physics model
     code has been revised and significantly improved in performance.
-  o G4LindhardSorensenIonModel, G4LindhardSorensenData: new relativistic ion 
+  o G4LindhardSorensenIonModel, G4LindhardSorensenData: new relativistic ion
     ionisation model.
   o Introduced switch in cross-sections to allow transuranic elements.
   o Removed unnecessary checks of process manager for generic ion and muonic
     atom in G4SteppingManager.
   o Implemented simple algorithm in visualization to allow colouring of
     detector elements based on materials density.
-  o RayTracer now visualizes layered-mass-geometry volumes defined in 
+  o RayTracer now visualizes layered-mass-geometry volumes defined in
     parallel worlds.
   o Porting of code on gcc-8.1 series.
   o Updated to CLHEP version 2.4.1.0.
@@ -71,7 +71,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Tested platforms:
     + Linux, gcc-4.8.4.
@@ -394,15 +394,15 @@ List of features and fixes included in this Beta release since 10.4.p02:
         Added Mott corrections to e+-.
       o G4BetheBlochModel: use form-factor for projectile ion as in formulation
         of NIM A 488 (2002) 282.
-      o G4LindhardSorensenIonModel, G4LindhardSorensenData: new ion ionisation 
+      o G4LindhardSorensenIonModel, G4LindhardSorensenData: new ion ionisation
         model for moderate and high energies.
       o G4UrbanMscModel: new lateral displacement algorithm, faster version
-        is used as default, more accurate version is used as a second type of 
+        is used as default, more accurate version is used as a second type of
         parameterisation in all EM physics.
       o G4BetheHeitler5DModel: new 5D model.
       o Added new models, G4eplusTo2GammaOKVIModel and G4eplusTo3GammaOKVIModel.
       o G4AtimaEnergyLossModel, G4AtimaFluctuations: new ion ionisation model.
-      o G4ScreeningMottCrossSection: added extra method for more CPU effective 
+      o G4ScreeningMottCrossSection: added extra method for more CPU effective
         computation of the Mott correction.
       o G4BetheHeitlerModel, G4PairProductionRelModel: new versions with
         improved screening function approximation, improved LPM function
@@ -425,7 +425,7 @@ List of features and fixes included in this Beta release since 10.4.p02:
    + Utils:
       o G4EmCorrections, G4VEmModel, G4ionEffectiveCharge, G4VAtomDeexcitation:
         avoid use of static class members in inline methods; moved long methods
-        to source; added thread safe definition of model index for atomic 
+        to source; added thread safe definition of model index for atomic
         de-excitation.
       o G4EmCalculator: fixed GetCrossSectionPerVolume() method in case of
         multiple scattering process; the proper value of the first transport
@@ -459,7 +459,7 @@ List of features and fixes included in this Beta release since 10.4.p02:
         multi-threading on Windows DLLs.
     + Transportation:
       o G4Transportation, G4CoupledTransportation: changed default values of
-        two thresholds related to the killing of looping particles: 
+        two thresholds related to the killing of looping particles:
         Important_Energy: particles with MORE energy are killed ONLY after
                     multiple steps (fThresholdTrials) marked as 'looping'.
         Warning_Energy: particles with LESS energy are killed SILENTLY.
@@ -498,15 +498,15 @@ List of features and fixes included in this Beta release since 10.4.p02:
       o G4NeutronElasticXS, G4NeutronInelasticXS, G4NeutronCaptureXS:
         adopting new data structure from G4NEUTRONXS-2.0 data set,
         incompatible with previous.
-      o G4ParticleInelasticXS: new inelastic cross sections for neutrons, 
-        protons and light ions based on G4NEUTRONXS-2.0. 
+      o G4ParticleInelasticXS: new inelastic cross sections for neutrons,
+        protons and light ions based on G4NEUTRONXS-2.0.
       o G4HadronXSDataTable: new class for cross-section handling.
       o G4CrossSectionDataStore: added new method ComputeCrossSection(); reduced
         number of type conversions, number of computation of cross-sections and
-        code branches; use const pointers to G4Material, G4Element and 
+        code branches; use const pointers to G4Material, G4Element and
         G4Isotope; fixed selection of isotope, for energy below 20 MeV use
         isotope cross-sections, above 20 MeV - isotope abundaces.
-      o G4VCrossSectionDataSet: added new flag 'isForAllAtomsAndEnergies' and 
+      o G4VCrossSectionDataSet: added new flag 'isForAllAtomsAndEnergies' and
         get/set methods allowing to reduce the list of cross-sections per
         particle.
       o Commented out debug printouts in G4ProjectileFragmentCrossSection
@@ -533,7 +533,7 @@ List of features and fixes included in this Beta release since 10.4.p02:
     + models/abla
       o Updated some parameters; code cleanup.
     + models/cascade
-      o Added strange pair production channels to list of 6, 7, 8 and 9-body 
+      o Added strange pair production channels to list of 6, 7, 8 and 9-body
         final states in classes G4CascadeT31piNChannel and
         G4CascadeT33piNChannel. Modified template values accordingly.
       o G4CascadeT11pizNChannel: extended strange pair production channels to
@@ -563,7 +563,7 @@ List of features and fixes included in this Beta release since 10.4.p02:
     + models/de_excitation
       o G4ChatterjeeCrossSection, G4KalbachCrossSection: moved implementation
         to source.
-      o G4VEmissionProbability, G4EvaporationProbability: fixed integration 
+      o G4VEmissionProbability, G4EvaporationProbability: fixed integration
         of probabilities for neutron emission for OPT=1,2.
       o G4DeexPrecoParameters: fixed checks on parameter values.
     + models/lepto_nuclear
@@ -619,7 +619,7 @@ List of features and fixes included in this Beta release since 10.4.p02:
       o Fix to address the baryon puzzle of NA49 data; <Pt> of baryons 1/2 at a
         string fragmentation setting up at 435 MeV/c, and <Pt> for baryons 3/2
         production at 900 MeV/c.
-      o Fine tuning of G4LundStringFragmentation. <Pt> of mesons created at 
+      o Fine tuning of G4LundStringFragmentation. <Pt> of mesons created at
         quark fragmentation is decreased. <Pt> of baryons created at quark and
         di-quark is increased. Corrected fragmentation functions of qq-> B(1/2)
         and B(3/2).
@@ -680,7 +680,7 @@ List of features and fixes included in this Beta release since 10.4.p02:
       o G4ECCapture: added tables of PL2/PL1 PM2/PM1 and PN2/PN1 based on bound
         electrons radial wave amplitudes, taken from Bambynek et al., Rev. Mod.
         Phys., vol. 49, 1977.
-        Compute partial probabilities of subshells PL1,PL2,PM1,PM2,PN1,PN2 from 
+        Compute partial probabilities of subshells PL1,PL2,PM1,PM2,PN1,PN2 from
         the tables PL2/PL1, PM2/PM1, and PN2/PN1. Valid for allowed transitions.
     + models/rpg
       o G4RPGAntiKZeroInelastic, G4RPGInelastic: fixed compilation warnings on
@@ -810,7 +810,7 @@ List of features and fixes included in this Beta release since 10.4.p02:
     + extended/electromagnetic/TestEm2
       o DetectorConstruction: improved method names, do not allow to clear
         geometry between runs.
-      o StepMax: use thread safe instantiation, messenger merged with 
+      o StepMax: use thread safe instantiation, messenger merged with
         PhysicsListMessenger.
       o Use MixMax default random number generator.
       o PhysicsList: make Opt0 default, removed local instantiation of G4Decay.
@@ -820,7 +820,7 @@ List of features and fixes included in this Beta release since 10.4.p02:
     + extended/electromagnetic/TestEm3
       o DetectorConstruction: improved method names, do not allow to clear
         geometry between runs.
-      o StepMax: use thread safe instantiation, messenger merged with 
+      o StepMax: use thread safe instantiation, messenger merged with
         PhysicsListMessenger.
       o Use MixMax default random number generator.
       o Removed radioactive.mac input macro,
@@ -832,7 +832,7 @@ List of features and fixes included in this Beta release since 10.4.p02:
       o Added test of new ion ionisation model, which is included in the new
         physics constructor PhysListEm19DStandard; added atima.mac macro file
         to compare results with known data.
-      o StepMax: use thread safe instantiation, messenger merged with 
+      o StepMax: use thread safe instantiation, messenger merged with
         PhysicsListMessenger.
       o Use MixMax default random number generator.
       o Removed obsloete class PhysListEmStandardSSM.
@@ -945,4 +945,3 @@ List of features and fixes included in this Beta release since 10.4.p02:
         po201m.mac and UserEvapDataBiTest.mac.
 
  ----------------------------------------------------------------------------
- 

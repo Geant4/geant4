@@ -28,16 +28,16 @@
 //
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+#include "ActionInitialization.hh"
+#include "DetectorConstruction.hh"
+#include "PhysicsList.hh"
+
 #include "G4RunManagerFactory.hh"
 #include "G4SteppingVerbose.hh"
 #include "G4Types.hh"
 #include "G4UIExecutive.hh"
 #include "G4UImanager.hh"
 #include "G4VisExecutive.hh"
-
-#include "ActionInitialization.hh"
-#include "DetectorConstruction.hh"
-#include "PhysicsList.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -51,20 +51,23 @@ int main(int argc, char** argv)
   G4int precision = 4;
   G4SteppingVerbose::UseBestUnit(precision);
 
-  if (argc == 2) {
+  if (argc == 2)
+  {
     G4Exception("argument", "Fatal error in Argument", FatalErrorInArgument,
                 "Type of simulation must be precised: either ./stim_pixe_tomography -p "
                 "pixe3d.mac or ./stim_pixe_tomography -s pixe3d.mac");
   }
   G4bool isPIXE = false;
-  if (argc > 2) {
+  if (argc > 2)
+  {
     G4String s;
     s = argv[1];
     if (s == "-p")
       isPIXE = true;
     else if (s == "-s")
       isPIXE = false;
-    else {
+    else
+    {
       G4Exception("argument", "Fatal error in Argument", FatalErrorInArgument,
                   "Type of simulation must be precised: /stim_pixe_tomography -p "
                   "pixe3d.mac or ./stim_pixe_tomography -s pixe3d.mac");
@@ -89,12 +92,14 @@ int main(int argc, char** argv)
 
   // User interactions
   // Define (G)UI for interactive mode
-  if (ui) {
+  if (ui)
+  {
     UImanager->ApplyCommand("/control/execute init_vis.mac");
     ui->SessionStart();
     delete ui;
   }
-  else {
+  else
+  {
     G4String command;
     command = "/control/execute ";
     G4String fileName;

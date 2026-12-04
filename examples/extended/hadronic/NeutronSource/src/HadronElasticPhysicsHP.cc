@@ -65,7 +65,8 @@ void HadronElasticPhysicsHP::ConstructProcess()
   process->RegisterMe(model1);
   process->AddDataSet(new G4ParticleHPElasticData());
 
-  if (fThermal) {
+  if (fThermal)
+  {
     model1->SetMinEnergy(4 * eV);
     G4ParticleHPThermalScattering* model2 = new G4ParticleHPThermalScattering();
     process->RegisterMe(model2);

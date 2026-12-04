@@ -84,12 +84,14 @@ void PhysListEmStandard_WVI::ConstructProcess()
 
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "gamma") {
+    if (particleName == "gamma")
+    {
       // gamma
 
       G4ComptonScattering* compton = new G4ComptonScattering();
@@ -101,7 +103,8 @@ void PhysListEmStandard_WVI::ConstructProcess()
       pmanager->AddDiscreteProcess(compton);
       pmanager->AddDiscreteProcess(new G4GammaConversion);
     }
-    else if (particleName == "e-") {
+    else if (particleName == "e-")
+    {
       // electron
 
       G4eMultipleScattering* eMsc = new G4eMultipleScattering();
@@ -119,7 +122,8 @@ void PhysListEmStandard_WVI::ConstructProcess()
       pmanager->AddProcess(eIoni, -1, 2, 1);
       pmanager->AddProcess(cs, -1, -1, 2);
     }
-    else if (particleName == "e+") {
+    else if (particleName == "e+")
+    {
       // positron
 
       G4eMultipleScattering* pMsc = new G4eMultipleScattering();
@@ -132,7 +136,8 @@ void PhysListEmStandard_WVI::ConstructProcess()
       pmanager->AddProcess(new G4eplusAnnihilation, 0, -1, 2);
       pmanager->AddProcess(new G4CoulombScattering, -1, -1, 3);
     }
-    else if (particleName == "proton") {
+    else if (particleName == "proton")
+    {
       // proton
       G4hMultipleScattering* msc = new G4hMultipleScattering();
       msc->AddEmModel(1, new G4WentzelVIModel());

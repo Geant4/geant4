@@ -71,11 +71,13 @@ PerspectiveVisActionMessenger::~PerspectiveVisActionMessenger()
 
 void PerspectiveVisActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpCommandOS) {
+  if (command == fpCommandOS)
+  {
     fPVA->SetOptionString(newValue);
   }
 
-  else if (command == fpCommandScene) {
+  else if (command == fpCommandScene)
+  {
     fPVA->SetScene(newValue);
   }
 

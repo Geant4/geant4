@@ -49,9 +49,11 @@ ChamberParameterisation::ChamberParameterisation(G4int noChambers,
   fHalfWidth = 0.5 * widthChamber;
   fSpacing = spacingZ;
   fRmaxFirst = 0.5 * lengthInitial;
-  if (noChambers > 0) {
+  if (noChambers > 0)
+  {
     fRmaxIncr = 0.5 * (lengthFinal - lengthInitial) / (noChambers - 1);
-    if (spacingZ < widthChamber) {
+    if (spacingZ < widthChamber)
+    {
       G4Exception("ChamberParameterisation::ChamberParameterisation()", "InvalidSetup",
                   FatalException, "Width>Spacing");
     }

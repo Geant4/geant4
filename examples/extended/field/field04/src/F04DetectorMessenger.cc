@@ -202,23 +202,28 @@ F04DetectorMessenger::~F04DetectorMessenger()
 
 void F04DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fWorldMaterCmd) {
+  if (command == fWorldMaterCmd)
+  {
     fDetector->SetWorldMaterial(newValue);
   }
 
-  if (command == fTgtMaterCmd) {
+  if (command == fTgtMaterCmd)
+  {
     fDetector->SetTargetMaterial(newValue);
   }
 
-  if (command == fDgrMaterCmd) {
+  if (command == fDgrMaterCmd)
+  {
     fDetector->SetDegraderMaterial(newValue);
   }
 
-  if (command == fWorldRCmd) {
+  if (command == fWorldRCmd)
+  {
     fDetector->SetWorldSizeR(fWorldRCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fWorldZCmd) {
+  if (command == fWorldZCmd)
+  {
     fDetector->SetWorldSizeZ(fWorldZCmd->GetNewDoubleValue(newValue));
   }
 

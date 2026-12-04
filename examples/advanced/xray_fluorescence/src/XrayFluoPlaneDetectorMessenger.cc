@@ -34,66 +34,68 @@
 //
 // -------------------------------------------------------------------
 
-
 #include "XrayFluoPlaneDetectorMessenger.hh"
+
 #include "XrayFluoPlaneDetectorConstruction.hh"
+
 #include "G4RunManager.hh"
-#include "G4UIdirectory.hh"
-#include "G4UIcmdWithAString.hh"
-#include "G4UIcmdWithADoubleAndUnit.hh"
-#include "G4UIcmdWithoutParameter.hh"
 #include "G4UIcmdWithABool.hh"
+#include "G4UIcmdWithADoubleAndUnit.hh"
+#include "G4UIcmdWithAString.hh"
+#include "G4UIcmdWithoutParameter.hh"
+#include "G4UIdirectory.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-XrayFluoPlaneDetectorMessenger::XrayFluoPlaneDetectorMessenger(XrayFluoPlaneDetectorConstruction * Det)
-:Detector(Det)
-{ 
+XrayFluoPlaneDetectorMessenger::XrayFluoPlaneDetectorMessenger(
+  XrayFluoPlaneDetectorConstruction* Det)
+  : Detector(Det)
+{
   detDir = new G4UIdirectory("/apparate/");
   detDir->SetGuidance("detector control.");
 
-  UpdateCmd = new G4UIcmdWithoutParameter("/apparate/update",this);
+  UpdateCmd = new G4UIcmdWithoutParameter("/apparate/update", this);
   UpdateCmd->SetGuidance("Update apparate geometry.");
   UpdateCmd->SetGuidance("This command MUST be applied before \"beamOn\" ");
-  UpdateCmd->SetGuidance("if you changed geometrical value(s): /apparate/GrainDiameter and /apparate/sampleGranularity");
+  UpdateCmd->SetGuidance(
+    "if you changed geometrical value(s): /apparate/GrainDiameter and /apparate/sampleGranularity");
 
   UpdateCmd->AvailableForStates(G4State_Idle);
 
-  sampleCmd = new G4UIcmdWithAString("/apparate/planeMaterial",this);
+  sampleCmd = new G4UIcmdWithAString("/apparate/planeMaterial", this);
   sampleCmd->SetGuidance("select a diferent material for the plane");
-  sampleCmd->SetParameterName("material",true);
+  sampleCmd->SetParameterName("material", true);
   sampleCmd->SetDefaultValue("mars1");
   sampleCmd->SetCandidates("Dolorite Anorthosite Mars1 IceBasalt");
   sampleCmd->AvailableForStates(G4State_Idle);
 
-  detectorCmd = new G4UIcmdWithAString("/apparate/detector",this);
+  detectorCmd = new G4UIcmdWithAString("/apparate/detector", this);
   detectorCmd->SetGuidance("select a diferent detectorType");
-  detectorCmd->SetParameterName("detector",true);
+  detectorCmd->SetParameterName("detector", true);
   detectorCmd->SetDefaultValue("sili");
   detectorCmd->SetCandidates("sili hpge");
   detectorCmd->AvailableForStates(G4State_Idle);
-  
-  grainDiaCmd = new G4UIcmdWithADoubleAndUnit( "/apparate/GrainDiameter",this );
-  grainDiaCmd->SetGuidance( "Set diameter of grains" );
-  grainDiaCmd->SetGuidance( "After this, /apparate/update must be executed before BeamOn" );
-  grainDiaCmd->SetGuidance( "Default: 0.5 mm " );
-  grainDiaCmd->SetParameterName( "Grain Diameter", true, true );
-  grainDiaCmd->SetDefaultUnit( "mm" );
-  grainDiaCmd->SetUnitCategory( "Length" );
+
+  grainDiaCmd = new G4UIcmdWithADoubleAndUnit("/apparate/GrainDiameter", this);
+  grainDiaCmd->SetGuidance("Set diameter of grains");
+  grainDiaCmd->SetGuidance("After this, /apparate/update must be executed before BeamOn");
+  grainDiaCmd->SetGuidance("Default: 0.5 mm ");
+  grainDiaCmd->SetParameterName("Grain Diameter", true, true);
+  grainDiaCmd->SetDefaultUnit("mm");
+  grainDiaCmd->SetUnitCategory("Length");
   grainDiaCmd->AvailableForStates(G4State_Idle);
 
-  granularityFlagCmd= new G4UIcmdWithABool("/apparate/sampleGranularity",this);
+  granularityFlagCmd = new G4UIcmdWithABool("/apparate/sampleGranularity", this);
   granularityFlagCmd->SetGuidance("Set if sample granularity is present");
-  granularityFlagCmd->SetGuidance( "After this, /apparate/update must be executed before BeamOn" );
-  granularityFlagCmd->SetParameterName("Granularity Flag",true);
+  granularityFlagCmd->SetGuidance("After this, /apparate/update must be executed before BeamOn");
+  granularityFlagCmd->SetParameterName("Granularity Flag", true);
   granularityFlagCmd->SetDefaultValue(false);
   granularityFlagCmd->AvailableForStates(G4State_Idle);
-
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
- XrayFluoPlaneDetectorMessenger::~XrayFluoPlaneDetectorMessenger()
+XrayFluoPlaneDetectorMessenger::~XrayFluoPlaneDetectorMessenger()
 {
   delete UpdateCmd;
   delete detDir;
@@ -101,47 +103,36 @@ XrayFluoPlaneDetectorMessenger::XrayFluoPlaneDetectorMessenger(XrayFluoPlaneDete
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void XrayFluoPlaneDetectorMessenger::SetNewValue(G4UIcommand* command,G4String newValue)
+void XrayFluoPlaneDetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
- if( command == UpdateCmd )
-   { 
-     //This triggers a full re-build of the geometry. The method in the 
-     //geometry will take care of that.
-     Detector->UpdateGeometry(); 
-     return;
-   }
- else if ( command == sampleCmd )
-   { 
-     Detector->SetPlaneMaterial(newValue);
-   }
- else if ( command == detectorCmd )
-   { 
-     Detector->SetDetectorType(newValue);
-   }
- else if ( command == grainDiaCmd )
-   {  
-     G4double newSize = grainDiaCmd->GetNewDoubleValue(newValue);  
-     Detector->SetGrainDia(newSize);
-   }
- else if ( command == granularityFlagCmd )
-   { 
-     Detector->DeleteGrainObjects();
-     G4bool newGranFlag = granularityFlagCmd->GetNewBoolValue(newValue);
-     Detector->SetPlaneGranularity(newGranFlag);
-   }
- //Notify the run manager that the geometry has been modified
- G4RunManager::GetRunManager()->GeometryHasBeenModified();
- 
+  if (command == UpdateCmd)
+  {
+    // This triggers a full re-build of the geometry. The method in the
+    // geometry will take care of that.
+    Detector->UpdateGeometry();
+    return;
+  }
+  else if (command == sampleCmd)
+  {
+    Detector->SetPlaneMaterial(newValue);
+  }
+  else if (command == detectorCmd)
+  {
+    Detector->SetDetectorType(newValue);
+  }
+  else if (command == grainDiaCmd)
+  {
+    G4double newSize = grainDiaCmd->GetNewDoubleValue(newValue);
+    Detector->SetGrainDia(newSize);
+  }
+  else if (command == granularityFlagCmd)
+  {
+    Detector->DeleteGrainObjects();
+    G4bool newGranFlag = granularityFlagCmd->GetNewBoolValue(newValue);
+    Detector->SetPlaneGranularity(newGranFlag);
+  }
+  // Notify the run manager that the geometry has been modified
+  G4RunManager::GetRunManager()->GeometryHasBeenModified();
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-
-
-
-
-
-
-
-

@@ -24,47 +24,46 @@
 // ********************************************************************
 //
 
-
 #ifndef GAMMAKNIFECONTROLLER_HH
 #define GAMMAKNIFECONTROLLER_HH
 
 #define GAMMAKNIFE_SOURCES 201
 
-#include <vector>
-#include <string>
-#include <map>
+#include "GammaKnifeDetectorConstruction.hh"
+#include "GammaKnifeMessenger.hh"
 
 #include "G4ScoringManager.hh"
 #include "G4VScoringMesh.hh"
 
-#include "GammaKnifeDetectorConstruction.hh"
-#include "GammaKnifeMessenger.hh"
+#include <map>
+#include <string>
+#include <vector>
 
 class GammaKnifeMessenger;
 
 class GammaKnifeController
 {
-public:
-    GammaKnifeController( GammaKnifeDetectorConstruction* );
+  public:
+    GammaKnifeController(GammaKnifeDetectorConstruction*);
 
     ~GammaKnifeController();
 
     // Run G4int events for all 201 positions
-    void BeamOn( G4int );
+    void BeamOn(G4int);
 
     // Load positions from an external file
-    void ReadFile( std::string fileName );
+    void ReadFile(std::string fileName);
 
-private:
+  private:
     void StoreHits();
 
     void PrepareHitsAccumulation();
 
     void AccumulateAllHits();
 
-    void RotateForward( G4int );
+    void RotateForward(G4int);
 
-    void RotateBack( G4int );
+    void RotateBack(G4int);
 
     std::vector<G4double> phiAngles;
 
@@ -78,4 +77,4 @@ private:
     MeshScoreMap* scoreMaps;
 };
 
-#endif // GAMMAKNIFECONTROLLER_HH
+#endif  // GAMMAKNIFECONTROLLER_HH

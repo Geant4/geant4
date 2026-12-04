@@ -324,7 +324,7 @@ re-compilation) and a re-compilation of user applications is required.
     which provides a detailed emission of gammas and internal conversion electrons
     from the de-excitation of nuclei.
     This model relies on the new, optional dataset G4NUDEXLIB-1.0, accessed through
-    the G4NUDEXLIBDATA environmental variable. 
+    the G4NUDEXLIBDATA environmental variable.
     For the time being, NuDEX can be utilised only for neutron capture in the
     physics list QGSP_BERT_HP. To enable it, one needs to include the following
     C++ code line <TT>G4HadronicParameters::Instance()->SetEnableNUDEX(true);</TT>
@@ -399,7 +399,7 @@ re-compilation) and a re-compilation of user applications is required.
     P. Barberet et al., "Monte-Carlo dosimetry on a realistic cell monolayer
     geometry exposed to alpha-particle", Phys. Med. Biol. 57 (2012) 2189-2207.</LI>
 <LI>The Periodic Boundary Condition is implemented in the UHDR extended example
-    for Geant4-DNA microdosimetry simulations, based on 
+    for Geant4-DNA microdosimetry simulations, based on
     <A TARGET="ext" HREF="https://github.com/amentumspace/g4pbc">https://github.com/amentumspace/g4pbc</A>.
     The effective box model is also implemented in the UHDR example based
     on M. Karamitros et al., arXiv:2006.14225 (2020).</LI>
@@ -451,7 +451,7 @@ to the
 <A TARGET="ext" HREF="https://bugzilla-geant4.kek.jp/">Geant4 Problem
 Reporting System</A>.
 
-<P> </P> 
+<P> </P>
 <A NAME="7."></A>
 <HR>
 
@@ -639,8 +639,8 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4MicroElecCapture: fixed Coverity warning about division by zero via
         modification of the formula to compute MFP and added an upper limit
         <TT>500 eV</TT> for this process.</LI>
-    <LI>Fix in G4PenelopeBremsstrahlungAngular, for a crash observed when the 
-        angular generator is used with a Bremsstrahlung model other than 
+    <LI>Fix in G4PenelopeBremsstrahlungAngular, for a crash observed when the
+        angular generator is used with a Bremsstrahlung model other than
         G4PenelopeBremsstrahungModel.</LI>
     <LI>In G4UAtomicDeexcitation, reset vector <TT>vacancyArray</TT> in
         <TT>GenerateParticles()</TT>, to avoid rare case of event
@@ -704,7 +704,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4EmElementXS: new helper class to cross-section data.</LI>
     <LI>G4EmParameters: increased low-limit on 'maxKinEnergy' parameter from
         <TT>10 MeV</TT> to <TT>600 MeV</TT> in order to have standard ionisation
-        and multiple scattering always defined for DNA physics configurations. 
+        and multiple scattering always defined for DNA physics configurations.
         Added protection to fix segmentation fault when data is unavailable.
         Added flag to enable/disable the new Ricardo-Gerardo model of e+e-
         pair production.</LI>
@@ -1002,7 +1002,7 @@ please refer to the corresponding History files provided in most packages):
 <LI>In G4AttDef, deprecated output <TT>operator<<()</TT> that uses pointer.</LI>
 <LI>Minor improvements to messages in output <TT>operator<<()</TT> in G4VMarker
     and G4Visible.</LI>
-<LI>Fixed reported Coverity defects in BooleanProcessor and in 
+<LI>Fixed reported Coverity defects in BooleanProcessor and in
     HepPolyhedronProcessor.</LI>
 </UL>
 
@@ -1069,7 +1069,7 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
 <LI><B>Management</B>
     <UL>
-    <LI>G4HadronicProcessStore: fixed handling of rare processes, printout, 
+    <LI>G4HadronicProcessStore: fixed handling of rare processes, printout,
         cross-section maximum search, and deletion at the end of run.
         Fixed minor memory leak at exit by addition of G4ThreadLocalSingleton
         pattern and removed deletion of extra processes to avoid double
@@ -1859,7 +1859,7 @@ please refer to the corresponding History files provided in most packages):
     <UL>
     <LI>New data set for the simulation of channeling trajectories. Includes
         the properties of the crystal lattice of a certain material and in a
-        certain crystallographic direction (along either crystal planes or axes). 
+        certain crystallographic direction (along either crystal planes or axes).
         References:
         A. A. Samarskii and A. V. Gulin, Numerical Methods (Nauka, Moscow, 1989).
         G. I. Marchuk, Methods of Numerical Mathematics (Springer-Verlag, 1975).
@@ -2071,7 +2071,7 @@ please refer to the corresponding History files provided in most packages):
                 <LI>An easy demonstration of the minimum requirements necessary
                     to integrate the G4ChannelingFastSimModel and the
                     G4BaierKatkov model into a project in order to simulate the
-                    physics of channeling and channeling radiation/coherent 
+                    physics of channeling and channeling radiation/coherent
                     bremsstrahlung.</LI>
                 </UL></LI>
             <LI><B>ch2</B>

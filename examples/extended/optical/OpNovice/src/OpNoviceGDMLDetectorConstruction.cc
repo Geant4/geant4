@@ -78,16 +78,19 @@ void OpNoviceGDMLDetectorConstruction::ReadGDML()
   G4LogicalVolume* pworldLogical = world->GetLogicalVolume();
   pworldLogical->SetVisAttributes(nullptr);
   G4cout << world->GetTranslation() << G4endl << G4endl;
-  if (fVerbose) {
+  if (fVerbose)
+  {
     G4cout << "Found world:  " << world->GetName() << G4endl;
     G4cout << "world LV:  " << world->GetLogicalVolume()->GetName() << G4endl;
   }
   G4LogicalVolumeStore* pLVStore = G4LogicalVolumeStore::GetInstance();
-  if (fVerbose) {
+  if (fVerbose)
+  {
     G4cout << "Found " << pLVStore->size() << " logical volumes." << G4endl << G4endl;
   }
   G4PhysicalVolumeStore* pPVStore = G4PhysicalVolumeStore::GetInstance();
-  if (fVerbose) {
+  if (fVerbose)
+  {
     G4cout << "Found " << pPVStore->size() << " physical volumes." << G4endl << G4endl;
   }
 }

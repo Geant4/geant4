@@ -26,62 +26,54 @@
 //
 // Previous authors: G. Guerrieri, S. Guatelli and M. G. Pia, INFN Genova, Italy
 // Authors (since 2007): S. Guatelli, University of Wollongong, Australia
-// 
+//
 //
 //
 #include "G4MIRDRightOvary.hh"
 
-#include "globals.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4SDManager.hh"
-#include "G4VisAttributes.hh"
 #include "G4Ellipsoid.hh"
-#include "G4ThreeVector.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4RotationMatrix.hh"
-#include "G4Material.hh"
-#include "G4LogicalVolume.hh"
-#include "G4HumanPhantomMaterial.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4PVPlacement.hh"
-#include "G4UnionSolid.hh"
 #include "G4HumanPhantomColour.hh"
+#include "G4HumanPhantomMaterial.hh"
+#include "G4LogicalVolume.hh"
+#include "G4Material.hh"
+#include "G4PVPlacement.hh"
+#include "G4RotationMatrix.hh"
+#include "G4SDManager.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "G4UnionSolid.hh"
+#include "G4VPhysicalVolume.hh"
+#include "G4VisAttributes.hh"
+#include "globals.hh"
 
-G4VPhysicalVolume* G4MIRDRightOvary::Construct(const G4String& volumeName, G4VPhysicalVolume* mother, 
-					       const G4String& colourName, G4bool wireFrame,G4bool)
-{ 
-  G4cout<<"Construct "<<volumeName<<" with mother volume "<<mother->GetName()<<G4endl;
+G4VPhysicalVolume* G4MIRDRightOvary::Construct(const G4String& volumeName,
+                                               G4VPhysicalVolume* mother,
+                                               const G4String& colourName, G4bool wireFrame, G4bool)
+{
+  G4cout << "Construct " << volumeName << " with mother volume " << mother->GetName() << G4endl;
 
   auto* material = new G4HumanPhantomMaterial();
-  auto* soft = material -> GetMaterial("soft_tissue");
+  auto* soft = material->GetMaterial("soft_tissue");
   delete material;
- 
-  G4double ax= 1. *cm;
-  G4double by= 0.5*cm;
-  G4double cz= 2.*cm;
 
-  auto* OneOvary = new G4Ellipsoid("OneOvary",
-					  ax, by, cz);
+  G4double ax = 1. * cm;
+  G4double by = 0.5 * cm;
+  G4double cz = 2. * cm;
 
-  auto* logicRightOvary = new G4LogicalVolume(OneOvary,
-							 soft,
-							 "logical" + volumeName,
-							 nullptr, nullptr, nullptr);
-  
+  auto* OneOvary = new G4Ellipsoid("OneOvary", ax, by, cz);
+
+  auto* logicRightOvary =
+    new G4LogicalVolume(OneOvary, soft, "logical" + volumeName, nullptr, nullptr, nullptr);
+
   // Define rotation and position here!
-  G4VPhysicalVolume* physRightOvary = new G4PVPlacement(nullptr,
-							G4ThreeVector(6. *cm,0.5*cm, -20*cm),
-							"physicalRightOvary",
-							logicRightOvary,
-							mother,
-							false,
-							0, true);
+  G4VPhysicalVolume* physRightOvary =
+    new G4PVPlacement(nullptr, G4ThreeVector(6. * cm, 0.5 * cm, -20 * cm), "physicalRightOvary",
+                      logicRightOvary, mother, false, 0, true);
 
- 
   // Visualization Attributes
   // G4VisAttributes* RightOvaryVisAtt = new G4VisAttributes(G4Colour(0.85,0.44,0.84));
   auto* colourPointer = new G4HumanPhantomColour();
-  G4Colour colour = colourPointer -> GetColour(colourName);
+  G4Colour colour = colourPointer->GetColour(colourName);
   auto* RightOvaryVisAtt = new G4VisAttributes(colour);
   RightOvaryVisAtt->SetForceSolid(wireFrame);
   logicRightOvary->SetVisAttributes(RightOvaryVisAtt);
@@ -90,19 +82,19 @@ G4VPhysicalVolume* G4MIRDRightOvary::Construct(const G4String& volumeName, G4VPh
 
   // Testing RightOvary Volume
   G4double RightOvaryVol = logicRightOvary->GetSolid()->GetCubicVolume();
-  G4cout << "Volume of RightOvary = " << RightOvaryVol/cm3 << " cm^3" << G4endl;
-  
+  G4cout << "Volume of RightOvary = " << RightOvaryVol / cm3 << " cm^3" << G4endl;
+
   // Testing RightOvary Material
   G4String RightOvaryMat = logicRightOvary->GetMaterial()->GetName();
   G4cout << "Material of RightOvary = " << RightOvaryMat << G4endl;
-  
+
   // Testing Density
   G4double RightOvaryDensity = logicRightOvary->GetMaterial()->GetDensity();
-  G4cout << "Density of Material = " << RightOvaryDensity*cm3/g << " g/cm^3" << G4endl;
+  G4cout << "Density of Material = " << RightOvaryDensity * cm3 / g << " g/cm^3" << G4endl;
 
   // Testing Mass
   G4double RightOvaryMass = (RightOvaryVol)*RightOvaryDensity;
-  G4cout << "Mass of RightOvary = " << RightOvaryMass/gram << " g" << G4endl;
-  
+  G4cout << "Mass of RightOvary = " << RightOvaryMass / gram << " g" << G4endl;
+
   return physRightOvary;
 }

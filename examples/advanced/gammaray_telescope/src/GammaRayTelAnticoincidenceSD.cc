@@ -35,10 +35,10 @@
 // ************************************************************
 
 #include "GammaRayTelAnticoincidenceSD.hh"
+
 #include "GammaRayTelAnticoincidenceHit.hh"
 #include "GammaRayTelDetectorConstruction.hh"
 
-#include "G4ios.hh"
 #include "G4RunManager.hh"
 #include "G4SDManager.hh"
 #include "G4Step.hh"
@@ -46,132 +46,155 @@
 #include "G4TouchableHistory.hh"
 #include "G4VPhysicalVolume.hh"
 #include "G4VTouchable.hh"
+#include "G4ios.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelAnticoincidenceSD::GammaRayTelAnticoincidenceSD(G4String name) : G4VSensitiveDetector(name) {
-    auto *runManager = G4RunManager::GetRunManager();
-    detector = (GammaRayTelDetectorConstruction*) (runManager->GetUserDetectorConstruction());
+GammaRayTelAnticoincidenceSD::GammaRayTelAnticoincidenceSD(G4String name)
+  : G4VSensitiveDetector(name)
+{
+  auto* runManager = G4RunManager::GetRunManager();
+  detector = (GammaRayTelDetectorConstruction*)(runManager->GetUserDetectorConstruction());
 
-    numberOfACDLateralTiles = detector->GetNbOfACDLateralTiles();
-    numberOfACDTopTiles = detector->GetNbOfACDTopTiles();
+  numberOfACDLateralTiles = detector->GetNbOfACDLateralTiles();
+  numberOfACDTopTiles = detector->GetNbOfACDTopTiles();
 
-    G4cout << numberOfACDLateralTiles << " LATERAL " << G4endl;
-    G4cout << numberOfACDTopTiles << " TOP " << G4endl;
+  G4cout << numberOfACDLateralTiles << " LATERAL " << G4endl;
+  G4cout << numberOfACDTopTiles << " TOP " << G4endl;
 
-    hitLateralID = new G4int[numberOfACDLateralTiles];
-    hitTopID = new G4int[numberOfACDTopTiles];
-    collectionName.insert("AnticoincidenceCollection");
+  hitLateralID = new G4int[numberOfACDLateralTiles];
+  hitTopID = new G4int[numberOfACDTopTiles];
+  collectionName.insert("AnticoincidenceCollection");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelAnticoincidenceSD::~GammaRayTelAnticoincidenceSD() {
-    delete[] hitLateralID;
-    delete[] hitTopID;
+GammaRayTelAnticoincidenceSD::~GammaRayTelAnticoincidenceSD()
+{
+  delete[] hitLateralID;
+  delete[] hitTopID;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void GammaRayTelAnticoincidenceSD::Initialize(G4HCofThisEvent*) {
-    anticoincidenceCollection = new GammaRayTelAnticoincidenceHitsCollection(SensitiveDetectorName, collectionName[0]);
-    for (auto i = 0; i < numberOfACDLateralTiles; i++) {
-        hitLateralID[i] = -1;
-    }
+void GammaRayTelAnticoincidenceSD::Initialize(G4HCofThisEvent*)
+{
+  anticoincidenceCollection =
+    new GammaRayTelAnticoincidenceHitsCollection(SensitiveDetectorName, collectionName[0]);
+  for (auto i = 0; i < numberOfACDLateralTiles; i++)
+  {
+    hitLateralID[i] = -1;
+  }
 
-    for (auto j = 0; j < numberOfACDTopTiles; j++) {
-        hitTopID[j] = -1;
-    }
+  for (auto j = 0; j < numberOfACDTopTiles; j++)
+  {
+    hitTopID[j] = -1;
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-auto GammaRayTelAnticoincidenceSD::ProcessHits(G4Step *step, G4TouchableHistory*) -> G4bool {
-    auto depositedEnergy = step->GetTotalEnergyDeposit();
-    if (depositedEnergy / keV == 0.) {
-        return false;
+auto GammaRayTelAnticoincidenceSD::ProcessHits(G4Step* step, G4TouchableHistory*) -> G4bool
+{
+  auto depositedEnergy = step->GetTotalEnergyDeposit();
+  if (depositedEnergy / keV == 0.)
+  {
+    return false;
+  }
+
+  // This TouchableHistory is used to obtain the physical volume of the hit
+  auto* theTouchable = (G4TouchableHistory*)(step->GetPreStepPoint()->GetTouchable());
+
+  auto* acdTile = theTouchable->GetVolume();
+  auto acdTileNumber = acdTile->GetCopyNo();
+  auto acdTileName = acdTile->GetName();
+
+  // G4cout << acdTileName << " " << depositedEnergy / keV << G4endl;
+
+  if (acdTileName == "ACT")
+  {  // The hit is on a top ACD tile (ACDType: 0)
+    if (hitTopID[acdTileNumber] == -1)
+    {  // This is a new hit
+      auto* anticoincidenceHit = new GammaRayTelAnticoincidenceHit;
+      anticoincidenceHit->SetACDType(0);
+      anticoincidenceHit->AddEnergy(depositedEnergy);
+      anticoincidenceHit->SetPosition(step->GetPreStepPoint()->GetPosition());
+      anticoincidenceHit->SetACDTileNumber(acdTileNumber);
+      hitTopID[acdTileNumber] = anticoincidenceCollection->insert(anticoincidenceHit) - 1;
     }
-
-    // This TouchableHistory is used to obtain the physical volume of the hit
-    auto *theTouchable = (G4TouchableHistory*) (step->GetPreStepPoint()->GetTouchable());
-
-    auto *acdTile = theTouchable->GetVolume();
-    auto acdTileNumber = acdTile->GetCopyNo();
-    auto acdTileName = acdTile->GetName();
-
-    // G4cout << acdTileName << " " << depositedEnergy / keV << G4endl;
-
-    if (acdTileName == "ACT") { // The hit is on a top ACD tile (ACDType: 0)
-        if (hitTopID[acdTileNumber] == -1) { // This is a new hit
-            auto *anticoincidenceHit = new GammaRayTelAnticoincidenceHit;
-            anticoincidenceHit->SetACDType(0);
-            anticoincidenceHit->AddEnergy(depositedEnergy);
-            anticoincidenceHit->SetPosition(step->GetPreStepPoint()->GetPosition());
-            anticoincidenceHit->SetACDTileNumber(acdTileNumber);
-            hitTopID[acdTileNumber] = anticoincidenceCollection->insert(anticoincidenceHit) - 1;
-        } else { // This is not new
-            (*anticoincidenceCollection)[hitTopID[acdTileNumber]]->AddEnergy(depositedEnergy);
-        }
+    else
+    {  // This is not new
+      (*anticoincidenceCollection)[hitTopID[acdTileNumber]]->AddEnergy(depositedEnergy);
     }
+  }
 
-    if (acdTileName == "ACL1") { // The hit is on a lateral (left-right) ACD tile (ACDType: 1)
-        if (hitLateralID[acdTileNumber] == -1) { // This is a new hit
-            auto *anticoincidenceHit = new GammaRayTelAnticoincidenceHit;
-            anticoincidenceHit->SetACDType(1);
-            anticoincidenceHit->AddEnergy(depositedEnergy);
-            anticoincidenceHit->SetPosition(step->GetPreStepPoint()->GetPosition());
-            anticoincidenceHit->SetACDTileNumber(acdTileNumber);
-            hitLateralID[acdTileNumber] = anticoincidenceCollection->insert(anticoincidenceHit) - 1;
-        } else { // This is not new
-            (*anticoincidenceCollection)[hitLateralID[acdTileNumber]]->AddEnergy(depositedEnergy);
-        }
+  if (acdTileName == "ACL1")
+  {  // The hit is on a lateral (left-right) ACD tile (ACDType: 1)
+    if (hitLateralID[acdTileNumber] == -1)
+    {  // This is a new hit
+      auto* anticoincidenceHit = new GammaRayTelAnticoincidenceHit;
+      anticoincidenceHit->SetACDType(1);
+      anticoincidenceHit->AddEnergy(depositedEnergy);
+      anticoincidenceHit->SetPosition(step->GetPreStepPoint()->GetPosition());
+      anticoincidenceHit->SetACDTileNumber(acdTileNumber);
+      hitLateralID[acdTileNumber] = anticoincidenceCollection->insert(anticoincidenceHit) - 1;
     }
-
-    if (acdTileName == "ACL2") { // The hit is on a lateral (rear-front) ACD tile (ACDType: 2)
-        if (hitLateralID[acdTileNumber] == -1) { // This is a new hit
-            auto *anticoincidenceHit = new GammaRayTelAnticoincidenceHit;
-            anticoincidenceHit->SetACDType(2);
-            anticoincidenceHit->AddEnergy(depositedEnergy);
-            anticoincidenceHit->SetPosition(step->GetPreStepPoint()->GetPosition());
-            anticoincidenceHit->SetACDTileNumber(acdTileNumber);
-            hitLateralID[acdTileNumber] = anticoincidenceCollection->insert(anticoincidenceHit) - 1;
-        } else { // This is not new
-            (*anticoincidenceCollection)[hitLateralID[acdTileNumber]]->AddEnergy(depositedEnergy);
-        }
+    else
+    {  // This is not new
+      (*anticoincidenceCollection)[hitLateralID[acdTileNumber]]->AddEnergy(depositedEnergy);
     }
+  }
 
-    return true;
+  if (acdTileName == "ACL2")
+  {  // The hit is on a lateral (rear-front) ACD tile (ACDType: 2)
+    if (hitLateralID[acdTileNumber] == -1)
+    {  // This is a new hit
+      auto* anticoincidenceHit = new GammaRayTelAnticoincidenceHit;
+      anticoincidenceHit->SetACDType(2);
+      anticoincidenceHit->AddEnergy(depositedEnergy);
+      anticoincidenceHit->SetPosition(step->GetPreStepPoint()->GetPosition());
+      anticoincidenceHit->SetACDTileNumber(acdTileNumber);
+      hitLateralID[acdTileNumber] = anticoincidenceCollection->insert(anticoincidenceHit) - 1;
+    }
+    else
+    {  // This is not new
+      (*anticoincidenceCollection)[hitLateralID[acdTileNumber]]->AddEnergy(depositedEnergy);
+    }
+  }
+
+  return true;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void GammaRayTelAnticoincidenceSD::EndOfEvent(G4HCofThisEvent *collection) {
-    static G4int collectionIdentifier = -1;
-    if (collectionIdentifier < 0) {
-        collectionIdentifier = G4SDManager::GetSDMpointer()->GetCollectionID(collectionName[0]);
-    }
-    collection->AddHitsCollection(collectionIdentifier, anticoincidenceCollection);
+void GammaRayTelAnticoincidenceSD::EndOfEvent(G4HCofThisEvent* collection)
+{
+  static G4int collectionIdentifier = -1;
+  if (collectionIdentifier < 0)
+  {
+    collectionIdentifier = G4SDManager::GetSDMpointer()->GetCollectionID(collectionName[0]);
+  }
+  collection->AddHitsCollection(collectionIdentifier, anticoincidenceCollection);
 
-    for (auto i = 0; i < numberOfACDLateralTiles; i++) {
-        hitLateralID[i] = -1;
-    }
+  for (auto i = 0; i < numberOfACDLateralTiles; i++)
+  {
+    hitLateralID[i] = -1;
+  }
 
-    for (auto j = 0; j < numberOfACDTopTiles; j++) {
-        hitTopID[j] = -1;
-    }
+  for (auto j = 0; j < numberOfACDTopTiles; j++)
+  {
+    hitTopID[j] = -1;
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void GammaRayTelAnticoincidenceSD::clear() {
-}
+void GammaRayTelAnticoincidenceSD::clear() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void GammaRayTelAnticoincidenceSD::DrawAll() {
-}
+void GammaRayTelAnticoincidenceSD::DrawAll() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void GammaRayTelAnticoincidenceSD::PrintAll() {
-}
+void GammaRayTelAnticoincidenceSD::PrintAll() {}

@@ -43,8 +43,8 @@
 //          J. Ramos-Mendez and B. Faddegon (UCSF, US)
 //
 
-#ifndef DNADAMAGE2_Run_h
-#define DNADAMAGE2_Run_h 1
+#ifndef DNADAMAGE2_RUN_H
+#define DNADAMAGE2_RUN_H
 
 #include "ScoreSpecies.hh"
 #include "ScoreStrandBreaks.hh"

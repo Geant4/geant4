@@ -764,7 +764,7 @@ G4int G4ErrorFreeTrajState::PropagateErrorMSC(const G4Track* aTrack)
            << " CLA " << CLA << G4endl;
 #endif
   fError[1][1] += S2;
-  fError[1][4] -= S3;
+  fError[1][4] += S3;
   fError[2][2] += S2 / CLA / CLA;
   fError[2][3] += S3 / CLA;
   fError[3][3] += S1;

@@ -29,56 +29,45 @@
 // Code based on basic example B02
 //
 #include "SensitiveDetectorHit.hh"
-#include "G4UnitsTable.hh"
-#include "G4VVisManager.hh"
+
 #include "G4Circle.hh"
 #include "G4Colour.hh"
+#include "G4UnitsTable.hh"
+#include "G4VVisManager.hh"
 #include "G4VisAttributes.hh"
 
 #include <iomanip>
 
 // THIS IS NECESSARY FOR MT MODE
-G4ThreadLocal G4Allocator<SensitiveDetectorHit>* SensitiveDetectorHitAllocator=0;
+G4ThreadLocal G4Allocator<SensitiveDetectorHit>* SensitiveDetectorHitAllocator = 0;
 
-SensitiveDetectorHit::SensitiveDetectorHit()
- : G4VHit(),
-   fEdep(0.), fPath(0.)
-{}
+SensitiveDetectorHit::SensitiveDetectorHit() : G4VHit(), fEdep(0.), fPath(0.) {}
 
 SensitiveDetectorHit::~SensitiveDetectorHit() {}
 
-SensitiveDetectorHit::SensitiveDetectorHit(const SensitiveDetectorHit& right)
-  : G4VHit()
+SensitiveDetectorHit::SensitiveDetectorHit(const SensitiveDetectorHit& right) : G4VHit()
 {
-  fEdep      = right.fEdep;
-  fPath      = right.fPath;
+  fEdep = right.fEdep;
+  fPath = right.fPath;
 }
 
 const SensitiveDetectorHit& SensitiveDetectorHit::operator=(const SensitiveDetectorHit& right)
 {
-  fEdep      = right.fEdep;
-  fPath      = right.fPath;
-  
+  fEdep = right.fEdep;
+  fPath = right.fPath;
+
   return *this;
 }
 
 G4bool SensitiveDetectorHit::operator==(const SensitiveDetectorHit& right) const
 {
-  return ( this == &right ) ? true : false;
+  return (this == &right) ? true : false;
 }
 
-void SensitiveDetectorHit::Draw()
-{
-
-}
+void SensitiveDetectorHit::Draw() {}
 
 void SensitiveDetectorHit::Print()
 {
-  G4cout
-     << "HIT: Edep: "
-     << std::setw(7) << G4BestUnit(fEdep,"Energy")
-     << "HIT: Path: "
-     << std::setw(7) << G4BestUnit(fPath,"Length")     
-     << G4endl;
+  G4cout << "HIT: Edep: " << std::setw(7) << G4BestUnit(fEdep, "Energy")
+         << "HIT: Path: " << std::setw(7) << G4BestUnit(fPath, "Length") << G4endl;
 }
-

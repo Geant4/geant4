@@ -32,25 +32,22 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+#ifndef XRAYSPOSTEPPINGACTION_H
+#define XRAYSPOSTEPPINGACTION_H
 
-#ifndef XraySPOSteppingAction_h
-#define XraySPOSteppingAction_h 1
-
-#include "globals.hh"
 #include "G4UserSteppingAction.hh"
+#include "globals.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class XraySPOSteppingAction : public G4UserSteppingAction
 {
   public:
-
     explicit XraySPOSteppingAction() = default;
     ~XraySPOSteppingAction() = default;
     void UserSteppingAction(const G4Step*) override;
 
   private:
-
     G4int fNumReflections = 0;
     G4int fPrevEventID = 0;
     G4double fPrevx = 0;

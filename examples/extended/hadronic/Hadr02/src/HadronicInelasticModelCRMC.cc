@@ -112,7 +112,8 @@ HadronicInelasticModelCRMC::HadronicInelasticModelCRMC(int model, const G4String
 std::string HadronicInelasticModelCRMC::GetCrmcParamPath()
 {
   std::string crmcParamPath = std::getenv(CRMC_CONFIG_FILE_ENV_VARIABLE);
-  if (crmcParamPath == "") {
+  if (crmcParamPath == "")
+  {
     std::ostringstream errorstr;
     errorstr << "CRMC ERROR: could not find crmc param file, please check "
              << CRMC_CONFIG_FILE_ENV_VARIABLE << " envornoment variable!";
@@ -159,7 +160,8 @@ G4HadFinalState* HadronicInelasticModelCRMC::ApplyYourself(const G4HadProjectile
   double a_targ = (double)(targetNucleus.GetA_asInt());
 
   //* DEBUG messages
-  if (fPrintDebug) {
+  if (fPrintDebug)
+  {
     std::cout << "\n\n\n\n\n\n\n==============================================" << std::endl;
     std::cout << "Start interaction" << std::endl;
     std::cout << "id_proj=" << id_proj << std::endl;
@@ -182,7 +184,8 @@ G4HadFinalState* HadronicInelasticModelCRMC::ApplyYourself(const G4HadProjectile
   double max_energy_diff = ENERGY_NON_CONSERVATION_EMAX_GEV;
   double energy_diff_coef = 1.;
   double forbid_energy_corr = false;
-  while (true) {
+  while (true)
+  {
     // run one interaction
     fInterface->crmc_generate(fTypeOutput,  // fCfg.fTypoaut,
                               1,  // iColl+1,
@@ -196,13 +199,15 @@ G4HadFinalState* HadronicInelasticModelCRMC::ApplyYourself(const G4HadProjectile
 
     // energy check
     double e_final = 0;
-    for (int i = 0; i < gCRMC_data.fNParticles; i++) {
+    for (int i = 0; i < gCRMC_data.fNParticles; i++)
+    {
       if (gCRMC_data.fPartStatus[i] != 1) continue;  // only final state particles
       G4ParticleDefinition* pdef;
       int Z_test = (gCRMC_data.fPartId[i] - CRMC_ION_COEF_0) / CRMC_ION_COEF_Z;
       int A_test =
         (gCRMC_data.fPartId[i] - CRMC_ION_COEF_0 - CRMC_ION_COEF_Z * Z_test) / CRMC_ION_COEF_A;
-      if (fPrintDebug) {
+      if (fPrintDebug)
+      {
         std::cout << std::endl;
         std::cout << "**********************************************************************"
                   << std::endl;
@@ -218,7 +223,8 @@ G4HadFinalState* HadronicInelasticModelCRMC::ApplyYourself(const G4HadProjectile
       // pdef = fParticleTable->FindParticle(gCRMC_data.fPartId[i]);
       int pdef_errorcode;
       pdef = GetParticleDefinition(gCRMC_data.fPartId[i], pdef_errorcode);
-      if (!pdef && IGNORE_PARTICLE_UNKNOWN_PDGID) {
+      if (!pdef && IGNORE_PARTICLE_UNKNOWN_PDGID)
+      {
         continue;
       }
 
@@ -231,25 +237,29 @@ G4HadFinalState* HadronicInelasticModelCRMC::ApplyYourself(const G4HadProjectile
     // Check if we need to resample again...
     double diff = std::fabs(e_final - e_initial);
     if (e_final != 0. && e_initial != 0. && USE_ENERGY_CORR) energy_diff_coef = e_final / e_initial;
-    if (fPrintDebug) {
+    if (fPrintDebug)
+    {
       std::cout << "# e_initial = " << e_initial << " GeV" << std::endl;
       std::cout << "# e_final   = " << e_final << " GeV" << std::endl;
       std::cout << "# energy_diff_coef = " << energy_diff_coef << std::endl;
     }
 
     // energy conservation check, if yes
-    if (!ENERGY_NON_CONSERVATION_RESAMPLE) {
+    if (!ENERGY_NON_CONSERVATION_RESAMPLE)
+    {
       // ===== NOCHECK ========== NOCHECK ============== NOCHECK ========
       break;
       // ===== NOCHECK ========== NOCHECK ============== NOCHECK ========
     }
-    else if (diff < max_energy_diff || diff / e_initial < ENERGY_NON_CONSERVATION_FRACTION_MAX) {
+    else if (diff < max_energy_diff || diff / e_initial < ENERGY_NON_CONSERVATION_FRACTION_MAX)
+    {
       // ===== OK ========== OK ============== OK ========
       forbid_energy_corr = true;
       break;  // everything is fine, no need to resample, break the re-sampling loop
       // ===== OK ========== OK ============== OK ========
     }
-    else if (resample_attampts < ENERGY_NON_CONSERVATION_FRACTION_MAX_ATTEMPT) {
+    else if (resample_attampts < ENERGY_NON_CONSERVATION_FRACTION_MAX_ATTEMPT)
+    {
       resample_attampts++;
       std::cout << std::endl;
       std::cout
@@ -273,7 +283,8 @@ G4HadFinalState* HadronicInelasticModelCRMC::ApplyYourself(const G4HadProjectile
         << std::endl;
       std::cout << std::endl;
     }
-    else if (max_energy_diff < ENERGY_NON_CONSERVATION_FRACTION_MAX_ENERGYTRY) {
+    else if (max_energy_diff < ENERGY_NON_CONSERVATION_FRACTION_MAX_ENERGYTRY)
+    {
       std::cout << std::endl;
       std::cout
         << "#==== WARNING ==== WARNING ==== WARNING ==== WARNING ==== WARNING ==== WARNING ====#"
@@ -289,7 +300,8 @@ G4HadFinalState* HadronicInelasticModelCRMC::ApplyYourself(const G4HadProjectile
       std::cout << std::endl;
       resample_attampts = 1;
     }
-    else {
+    else
+    {
       std::cout << std::endl;
       std::cout
         << "#==== WARNING ==== WARNING ==== WARNING ==== WARNING ==== WARNING ==== WARNING ====#"
@@ -317,12 +329,14 @@ G4HadFinalState* HadronicInelasticModelCRMC::ApplyYourself(const G4HadProjectile
   double eaftertest2 = 0.;
 
   // save secondary particles for outputa
-  for (int i = 0; i < gCRMC_data.fNParticles; i++) {
+  for (int i = 0; i < gCRMC_data.fNParticles; i++)
+  {
     //* Keep only final state particles
     // .. (-9 is the beam, 2 is a particle which decayed and 1 is final)
     if (gCRMC_data.fPartStatus[i] != 1) continue;
 
-    if (fPrintDebug) {
+    if (fPrintDebug)
+    {
       std::cout << "\n\nSecondary:" << std::endl
                 << gCRMC_data.fPartId[i] << std::endl
                 << gCRMC_data.fPartPx[i] << std::endl
@@ -334,8 +348,10 @@ G4HadFinalState* HadronicInelasticModelCRMC::ApplyYourself(const G4HadProjectile
     // G4ParticleDefinition* pdef = fParticleTable->FindParticle(gCRMC_data.fPartId[i]);
     int pdef_errorcode;
     G4ParticleDefinition* pdef = GetParticleDefinition(gCRMC_data.fPartId[i], pdef_errorcode);
-    if (!pdef) {
-      if (IGNORE_PARTICLE_UNKNOWN_PDGID) {
+    if (!pdef)
+    {
+      if (IGNORE_PARTICLE_UNKNOWN_PDGID)
+      {
         std::cout << std::endl;
         std::cout << "*****************************************************************************"
                      "***************************"
@@ -359,7 +375,8 @@ G4HadFinalState* HadronicInelasticModelCRMC::ApplyYourself(const G4HadProjectile
                   << std::endl;
         continue;
       }
-      else {
+      else
+      {
         std::cout << std::endl;
         std::cout << "*****************************************************************************"
                      "***************************"
@@ -386,7 +403,8 @@ G4HadFinalState* HadronicInelasticModelCRMC::ApplyYourself(const G4HadProjectile
 
     double part_e_corr = 1.;
     double part_p_corr = 1.;
-    if (USE_ENERGY_CORR && !forbid_energy_corr && energy_diff_coef != 0) {
+    if (USE_ENERGY_CORR && !forbid_energy_corr && energy_diff_coef != 0)
+    {
       part_e_corr = 1. / energy_diff_coef;
       double pbefore2 = std::pow(gCRMC_data.fPartPx[i], 2) + std::pow(gCRMC_data.fPartPy[i], 2)
                         + std::pow(gCRMC_data.fPartPz[i], 2);
@@ -410,7 +428,8 @@ G4HadFinalState* HadronicInelasticModelCRMC::ApplyYourself(const G4HadProjectile
     totalz += gCRMC_data.fPartPz[i];
   }
 
-  if (fPrintDebug) {
+  if (fPrintDebug)
+  {
     std::cout << "totalenergy (GeV) = " << totalenergy << std::endl;
     std::cout << "totalz (GeV)      = " << totalz << std::endl;
     std::cout << "initialz (GeV)    = " << p_proj + p_targ << std::endl;
@@ -446,14 +465,17 @@ G4ParticleDefinition* HadronicInelasticModelCRMC::GetParticleDefinition(long par
                                                                         int& error_code)
 {
   G4ParticleDefinition* pdef = fParticleTable->FindParticle(particle_id);
-  if (!pdef && particle_id > CRMC_ION_COEF_0) {
+  if (!pdef && particle_id > CRMC_ION_COEF_0)
+  {
     int Z = (particle_id - CRMC_ION_COEF_0) / CRMC_ION_COEF_Z;
     int A = (particle_id - CRMC_ION_COEF_0 - CRMC_ION_COEF_Z * Z) / CRMC_ION_COEF_A;
-    if (IsMultiNeutron(Z, A)) {
+    if (IsMultiNeutron(Z, A))
+    {
       error_code = PARTICLE_MULTI_NEUTRONS_ERRORCODE;
       pdef = NULL;
     }
-    else {
+    else
+    {
       pdef = fIonTable->GetIon(Z, A);
     }
   }
@@ -465,11 +487,14 @@ G4ParticleDefinition* HadronicInelasticModelCRMC::GetParticleDefinition(long par
 bool HadronicInelasticModelCRMC::IsMultiNeutron(int Z, int A)
 {
   bool result = false;
-  if (!Z && A > 1) {
-    if (A <= SPLIT_MULTI_NEUTRONS_MAXN) {
+  if (!Z && A > 1)
+  {
+    if (A <= SPLIT_MULTI_NEUTRONS_MAXN)
+    {
       result = true;
     }
-    else {
+    else
+    {
       std::cout << " [HadronicInelasticModelCRMC::IsMultiNeutron] ERROR A=" << A
                 << " is higher than " << SPLIT_MULTI_NEUTRONS_MAXN << " throwing exception!"
                 << std::endl;
@@ -483,7 +508,8 @@ bool HadronicInelasticModelCRMC::IsMultiNeutron(int Z, int A)
 
 void HadronicInelasticModelCRMC::SplitMultiNeutrons(CRMCdata& CRMC_data)
 {
-  for (int i = 0; i < CRMC_data.fNParticles; i++) {
+  for (int i = 0; i < CRMC_data.fNParticles; i++)
+  {
     // check if it is a final-state secondary particle
     if (CRMC_data.fPartStatus[i] != 1) continue;
 
@@ -495,7 +521,8 @@ void HadronicInelasticModelCRMC::SplitMultiNeutrons(CRMCdata& CRMC_data)
     int particle_id = gCRMC_data.fPartId[i];
     int Z = (particle_id - CRMC_ION_COEF_0) / CRMC_ION_COEF_Z;
     int A = (particle_id - CRMC_ION_COEF_0 - CRMC_ION_COEF_Z * Z) / CRMC_ION_COEF_A;
-    if (Z != 0 || A < 2) {
+    if (Z != 0 || A < 2)
+    {
       std::cout << " [HadronicInelasticModelCRMC::SplitMultiNeutrons] ERROR consistency check "
                    "failed! Throwing exception! "
                 << std::endl;
@@ -530,7 +557,8 @@ void HadronicInelasticModelCRMC::SplitMultiNeutrons(CRMCdata& CRMC_data)
     double m_n = p_n_def->GetPDGMass() / GeV;
     double e_n = CRMC_data.fPartEnergy[i] / A;
     int status_n = CRMC_data.fPartStatus[i];
-    if (e_n < m_n) {
+    if (e_n < m_n)
+    {
       std::cout << " [HadronicInelasticModelCRMC::SplitMultiNeutrons] WARNING neutron energy "
                 << e_n << " lower than neutron mass " << m_n << " assigning e_n = m_n     "
                 << std::endl;
@@ -543,12 +571,14 @@ void HadronicInelasticModelCRMC::SplitMultiNeutrons(CRMCdata& CRMC_data)
     double px_n = 0;
     double py_n = 0;
     double pz_n = 0;
-    if (p_tot_before > 0. && p_tot_after > 0.) {
+    if (p_tot_before > 0. && p_tot_after > 0.)
+    {
       px_n = CRMC_data.fPartPx[i] * p_tot_after / p_tot_before;
       py_n = CRMC_data.fPartPy[i] * p_tot_after / p_tot_before;
       pz_n = CRMC_data.fPartPz[i] * p_tot_after / p_tot_before;
     }
-    for (int j = 0; j < A; j++) {
+    for (int j = 0; j < A; j++)
+    {
       int i_neutron = j ? CRMC_data.fNParticles + j : i;
       CRMC_data.fPartId[i_neutron] = NEUTRON_PDG_ID;
       CRMC_data.fPartPx[i_neutron] = px_n;

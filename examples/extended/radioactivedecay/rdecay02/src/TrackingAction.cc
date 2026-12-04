@@ -73,24 +73,29 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
 
   // Radioactive decay products
   G4int processType = track->GetCreatorProcess()->GetProcessSubType();
-  if (processType == fRadioactiveDecay) {
+  if (processType == fRadioactiveDecay)
+  {
     // fill ntuple id = 3
     G4int id = 3;
+    G4int model_ID = track->GetCreatorModelID();
     analysisManager->FillNtupleDColumn(id, 0, double(pid));
     analysisManager->FillNtupleDColumn(id, 1, double(Z));
     analysisManager->FillNtupleDColumn(id, 2, double(A));
     analysisManager->FillNtupleDColumn(id, 3, energy);
     analysisManager->FillNtupleDColumn(id, 4, time / s);
     analysisManager->FillNtupleDColumn(id, 5, weight);
+    analysisManager->FillNtupleDColumn(id, 6, double(model_ID));
     analysisManager->AddNtupleRow(id);
 
-    if (charge < 3.) {
+    if (charge < 3.)
+    {
       // fill ntuple id = 0
       id = 0;
       analysisManager->FillNtupleDColumn(id, 0, double(pid));
       analysisManager->FillNtupleDColumn(id, 1, energy);
       analysisManager->FillNtupleDColumn(id, 2, time / s);
       analysisManager->FillNtupleDColumn(id, 3, weight);
+      analysisManager->FillNtupleDColumn(id, 4, double(model_ID));
       analysisManager->AddNtupleRow(id);
 
       analysisManager->FillH1(6, energy, weight);
@@ -101,7 +106,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
 
   // all unstable ions produced in target
   G4bool unstableIon = ((charge > 2.) && !(particle->GetPDGStable()));
-  if ((unstableIon) && (iVol == 1)) {
+  if ((unstableIon) && (iVol == 1))
+  {
     // fill ntuple id = 1
     G4int id = 1;
     analysisManager->FillNtupleDColumn(id, 0, double(pid));

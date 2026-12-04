@@ -10,7 +10,7 @@
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -32,16 +32,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -96,8 +92,8 @@ Command is ignored.
 /svalue/det/setNuclRadius 50 nm
 /svalue/det/setCytoThickness 3 nm
 /svalue/det/setTrackingCut 12 eV
-/svalue/phys/addPhysics dna_opt2
-PhysicsList::AddPhysicsList: <dna_opt2>
+/svalue/phys/addPhysics dna_opt4
+PhysicsList::AddPhysicsList: <dna_opt4>
 /process/em/deexcitationIgnoreCut true
 /run/physicsModified
 /process/em/fluo true
@@ -134,7 +130,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      600 MeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -204,10 +199,10 @@ Type of PIXE cross section for e+-                 Livermore
 =======================================================================
 ======                 DNA Physics Parameters                  ========
 =======================================================================
-Min DNA electron energy                            7.4 eV
+Min DNA electron energy                            10 eV
 Min DNA proton energy                              100 eV
 Min DNA ion energy                                 1000 eV
-Max DNA electron energy                            1 MeV
+Max DNA electron energy                            10 MeV
 Max DNA proton energy                              3e+08 MeV
 Max DNA ion energy                                 100 MeV/u
 Use fast sampling in DNA models                    1
@@ -251,7 +246,7 @@ Rayl:  for gamma SubType=11 BuildTable=1
 
 msc:  for e-  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-  GoudsmitSaunderson : Emin=    1 MeV Emax=  600 MeV Nbins=60   1 MeV - 600 MeV
+  GoudsmitSaunderson : Emin=   10 MeV Emax=  600 MeV Nbins=40  10 MeV - 600 MeV
           StepLim=SafetyPlus Rfact=0.08 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
 
 eIoni:  for e-  XStype:3  SubType=2
@@ -259,49 +254,37 @@ eIoni:  for e-  XStype:3  SubType=2
       Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
       StepFunction=(0.2, 0.01 mm), integ: 3, fluct: 1, linLossLim= 0.01
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-        MollerBhabha : Emin=    1 MeV Emax=  600 MeV  deltaVI
+        MollerBhabha : Emin=   10 MeV Emax=  600 MeV  deltaVI
 
 eBrem:  for e-  XStype:4  SubType=3
       dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
       Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
       LPM flag: 1 for E > 0.6 GeV,  VertexHighEnergyTh(GeV)= 100000
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-             eBremSB : Emin=    1 MeV Emax=  600 MeV  AngularGen2BS
+             eBremSB : Emin=   10 MeV Emax=  600 MeV  AngularGen2BS
 
 e-_G4DNAElectronSolvation:  for e- SubType=58 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAOneStepThermalizationModel_Meesungnoen2002 : Emin=    0 eV  Emax=  7.4 eV 
-          DummyModel : Emin=  7.4 eV  Emax=  600 MeV
+DNAOneStepThermalizationModel_Meesungnoen2002 : Emin=    0 eV  Emax=   10 eV 
+          DummyModel : Emin=   10 eV  Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAElastic:  for e- SubType=51 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAChampionElasticModel : Emin=    0 eV  Emax=    1 MeV
-          DummyModel : Emin=    1 MeV Emax=  600 MeV
+DNAUeharaScreenedRutherfordElasticModel : Emin=    0 eV  Emax=   10 MeV
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAExcitation:  for e- SubType=52 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNABornExcitationModel : Emin=    0 eV  Emax=    1 MeV
-          DummyModel : Emin=    1 MeV Emax=  600 MeV
+DNAEmfietzoglouExcitationModel : Emin=    0 eV  Emax=   10 MeV
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 e-_G4DNAIonisation:  for e- SubType=53 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNABornIonisationModel : Emin=    0 eV  Emax=    1 MeV  deltaBorn Fluo
-          DummyModel : Emin=    1 MeV Emax=  600 MeV
-          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-
-e-_G4DNAVibExcitation:  for e- SubType=54 BuildTable=0
-      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNASancheExcitationModel : Emin=    0 eV  Emax=  100 eV 
-          DummyModel : Emin=  100 eV  Emax=  600 MeV
-          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-
-e-_G4DNAAttachment:  for e- SubType=55 BuildTable=0
-      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-DNAMeltonAttachmentModel : Emin=    0 eV  Emax=   13 eV 
-          DummyModel : Emin=   13 eV  Emax=  600 MeV
+DNAEmfietzoglouIonisationModel : Emin=    0 eV  Emax=   10 MeV  deltaBorn Fluo
+          DummyModel : Emin=   10 MeV Emax=  600 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 msc:  for e+  SubType= 10
@@ -414,6 +397,20 @@ Threshold for very long decay time at rest        1 y
                            Hadronic Processes for GenericIon
   Process: RadioactiveDecay
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  600 MeV  deltaVI
+      ===== Limit on energy threshold has been applied 
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    1 MeV Emax=  600 MeV
@@ -507,6 +504,25 @@ hIoni:  for anti_proton  XStype:3  SubType=2
             ICRU73QO : Emin=    0 eV  Emax=    2 MeV  deltaVI
           BetheBloch : Emin=    2 MeV Emax=  600 MeV  deltaVI
       ===== Limit on energy threshold has been applied 
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    1 MeV Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+          BetheBloch : Emin=199.901 MeV Emax=  600 MeV  deltaVI
+      ===== Limit on energy threshold has been applied 
+
+deuteron_G4DNAIonisation:  for deuteron SubType=53 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+DNARuddIonisationExtendedModel : Emin=    0 eV  Emax=199.901 MeV  deltaRudd Fluo
+          DummyModel : Emin=199.901 MeV Emax=  600 MeV
+          StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 helium_G4DNAElastic:  for helium SubType=51 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -640,6 +656,20 @@ hIoni:  for pi-  XStype:3  SubType=2
           BetheBloch : Emin=297.505 keV Emax=  600 MeV  deltaVI
       ===== Limit on energy threshold has been applied 
 
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        WentzelVIUni : Emin=    0 eV  Emax=  600 MeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=3 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 600 MeV in 160 bins
+      Lambda tables from threshold to 600 MeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  600 MeV  deltaVI
+      ===== Limit on energy threshold has been applied 
+
 ========= Table of registered couples ============================
 
 Index : 0     used in the geometry : Yes
@@ -655,26 +685,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.110000s Real=0.109300s Sys=0.000000s
+  User=0.080000s Real=0.083763s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 100.00 eV 
 
- Total Energy deposited in cytoplasm = 60.990 eV  +- 32.727 eV 
+ Total Energy deposited in cytoplasm = 63.579 eV  +- 33.545 eV 
 
- S value for cytoplasm (C<-C) = 97.702 Gy/Bq.s  +- 52.425 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 101.849 Gy/Bq.s  +- 53.736 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 18.818 eV  +- 28.668 eV 
+ Total Energy deposited in nucleus = 18.020 eV  +- 29.225 eV 
 
- S value for nucleus (N<-C) = 5.758 Gy/Bq.s  +- 8.772 Gy/Bq.s 
+ S value for nucleus (N<-C) = 5.514 Gy/Bq.s  +- 8.943 Gy/Bq.s 
 
- Track length of primary track = 12.844 nm  +- 10.693 nm 
- Projected range               = 24155.558 fm  +- 30.009 nm 
+ Track length of primary track = 12.405 nm  +- 8.530 nm 
+ Projected range               = -39571.005 fm  +- 31.289 nm 
 
- Nb of steps of primary track  = 43.48 +- 42.08
+ Nb of steps of primary track  = 51.76 +- 40.40
 
- Step size                     = 3.201 Ang +- 83299.677 fm 
+ Step size                     = 2.561 Ang +- 60803.240 fm 
 /gun/energy 200 eV
 /run/beamOn 1000
 
@@ -693,26 +723,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.200000s Real=0.195576s Sys=0.000000s
+  User=0.140000s Real=0.142928s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 200.00 eV 
 
- Total Energy deposited in cytoplasm = 93.827 eV  +- 64.372 eV 
+ Total Energy deposited in cytoplasm = 100.187 eV  +- 65.951 eV 
 
- S value for cytoplasm (C<-C) = 150.303 Gy/Bq.s  +- 103.120 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 160.491 Gy/Bq.s  +- 105.648 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 50.773 eV  +- 65.383 eV 
+ Total Energy deposited in nucleus = 47.585 eV  +- 65.687 eV 
 
- S value for nucleus (N<-C) = 15.536 Gy/Bq.s  +- 20.007 Gy/Bq.s 
+ S value for nucleus (N<-C) = 14.561 Gy/Bq.s  +- 20.100 Gy/Bq.s 
 
- Track length of primary track = 17.766 nm  +- 11.560 nm 
- Projected range               = 2.015 nm  +- 29.651 nm 
+ Track length of primary track = 17.065 nm  +- 9.178 nm 
+ Projected range               = 1.542 nm  +- 29.187 nm 
 
- Nb of steps of primary track  = 50.72 +- 45.14
+ Nb of steps of primary track  = 60.23 +- 42.44
 
- Step size                     = 3.961 Ang +- 1.121 Ang
+ Step size                     = 3.119 Ang +- 82790.018 fm 
 /gun/energy 300 eV
 /run/beamOn 1000
 
@@ -731,26 +761,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.280000s Real=0.282764s Sys=0.000000s
+  User=0.220000s Real=0.217680s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 300.00 eV 
 
- Total Energy deposited in cytoplasm = 104.594 eV  +- 87.678 eV 
+ Total Energy deposited in cytoplasm = 106.052 eV  +- 89.514 eV 
 
- S value for cytoplasm (C<-C) = 167.551 Gy/Bq.s  +- 140.454 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 169.888 Gy/Bq.s  +- 143.394 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 81.195 eV  +- 105.871 eV 
+ Total Energy deposited in nucleus = 93.813 eV  +- 112.149 eV 
 
- S value for nucleus (N<-C) = 24.845 Gy/Bq.s  +- 32.396 Gy/Bq.s 
+ S value for nucleus (N<-C) = 28.706 Gy/Bq.s  +- 34.317 Gy/Bq.s 
 
- Track length of primary track = 22.407 nm  +- 11.409 nm 
- Projected range               = 5.996 nm  +- 29.914 nm 
+ Track length of primary track = 22.414 nm  +- 10.308 nm 
+ Projected range               = 4.340 nm  +- 30.012 nm 
 
- Nb of steps of primary track  = 53.30 +- 39.45
+ Nb of steps of primary track  = 67.20 +- 44.58
 
- Step size                     = 4.700 Ang +- 1.313 Ang
+ Step size                     = 3.714 Ang +- 1.034 Ang
 /gun/energy 400 eV
 /run/beamOn 1000
 
@@ -769,26 +799,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.370000s Real=0.371021s Sys=0.000000s
+  User=0.270000s Real=0.270073s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 400.00 eV 
 
- Total Energy deposited in cytoplasm = 111.753 eV  +- 101.409 eV 
+ Total Energy deposited in cytoplasm = 111.114 eV  +- 101.478 eV 
 
- S value for cytoplasm (C<-C) = 179.019 Gy/Bq.s  +- 162.450 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 177.996 Gy/Bq.s  +- 162.560 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 132.242 eV  +- 151.511 eV 
+ Total Energy deposited in nucleus = 127.014 eV  +- 151.400 eV 
 
- S value for nucleus (N<-C) = 40.465 Gy/Bq.s  +- 46.361 Gy/Bq.s 
+ S value for nucleus (N<-C) = 38.865 Gy/Bq.s  +- 46.327 Gy/Bq.s 
 
- Track length of primary track = 28.354 nm  +- 11.969 nm 
- Projected range               = 6.679 nm  +- 30.162 nm 
+ Track length of primary track = 27.875 nm  +- 10.447 nm 
+ Projected range               = 6.219 nm  +- 31.103 nm 
 
- Nb of steps of primary track  = 58.72 +- 40.37
+ Nb of steps of primary track  = 71.41 +- 40.44
 
- Step size                     = 5.482 Ang +- 1.675 Ang
+ Step size                     = 4.332 Ang +- 1.251 Ang
 /gun/energy 500 eV
 /run/beamOn 1000
 
@@ -807,26 +837,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.450000s Real=0.453305s Sys=0.000000s
+  User=0.340000s Real=0.342200s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 500.00 eV 
 
- Total Energy deposited in cytoplasm = 111.047 eV  +- 113.648 eV 
+ Total Energy deposited in cytoplasm = 108.272 eV  +- 111.905 eV 
 
- S value for cytoplasm (C<-C) = 177.888 Gy/Bq.s  +- 182.056 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 173.443 Gy/Bq.s  +- 179.263 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 172.349 eV  +- 195.518 eV 
+ Total Energy deposited in nucleus = 167.604 eV  +- 197.605 eV 
 
- S value for nucleus (N<-C) = 52.738 Gy/Bq.s  +- 59.827 Gy/Bq.s 
+ S value for nucleus (N<-C) = 51.286 Gy/Bq.s  +- 60.466 Gy/Bq.s 
 
- Track length of primary track = 33.546 nm  +- 12.497 nm 
- Projected range               = 9.643 nm  +- 30.402 nm 
+ Track length of primary track = 33.705 nm  +- 11.803 nm 
+ Projected range               = 9.420 nm  +- 31.141 nm 
 
- Nb of steps of primary track  = 60.09 +- 37.44
+ Nb of steps of primary track  = 76.70 +- 42.07
 
- Step size                     = 6.220 Ang +- 1.880 Ang
+ Step size                     = 4.873 Ang +- 1.465 Ang
 /gun/energy 600 eV
 /run/beamOn 1000
 
@@ -845,26 +875,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.550000s Real=0.551967s Sys=0.000000s
+  User=0.410000s Real=0.406390s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 600.00 eV 
 
- Total Energy deposited in cytoplasm = 105.592 eV  +- 116.464 eV 
+ Total Energy deposited in cytoplasm = 110.963 eV  +- 120.087 eV 
 
- S value for cytoplasm (C<-C) = 169.151 Gy/Bq.s  +- 186.566 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 177.754 Gy/Bq.s  +- 192.371 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 199.785 eV  +- 235.466 eV 
+ Total Energy deposited in nucleus = 211.214 eV  +- 237.365 eV 
 
- S value for nucleus (N<-C) = 61.133 Gy/Bq.s  +- 72.051 Gy/Bq.s 
+ S value for nucleus (N<-C) = 64.630 Gy/Bq.s  +- 72.632 Gy/Bq.s 
 
- Track length of primary track = 41.545 nm  +- 14.239 nm 
- Projected range               = 13.512 nm  +- 31.229 nm 
+ Track length of primary track = 40.076 nm  +- 12.636 nm 
+ Projected range               = 9.940 nm  +- 31.083 nm 
 
- Nb of steps of primary track  = 68.03 +- 41.33
+ Nb of steps of primary track  = 80.62 +- 40.19
 
- Step size                     = 6.926 Ang +- 2.131 Ang
+ Step size                     = 5.479 Ang +- 1.660 Ang
 /gun/energy 700 eV
 /run/beamOn 1000
 
@@ -883,26 +913,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.640000s Real=0.640799s Sys=0.000000s
+  User=0.460000s Real=0.469268s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 700.00 eV 
 
- Total Energy deposited in cytoplasm = 103.413 eV  +- 119.158 eV 
+ Total Energy deposited in cytoplasm = 99.205 eV  +- 110.354 eV 
 
- S value for cytoplasm (C<-C) = 165.660 Gy/Bq.s  +- 190.883 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 158.920 Gy/Bq.s  +- 176.779 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 243.686 eV  +- 280.069 eV 
+ Total Energy deposited in nucleus = 254.607 eV  +- 284.264 eV 
 
- S value for nucleus (N<-C) = 74.566 Gy/Bq.s  +- 85.699 Gy/Bq.s 
+ S value for nucleus (N<-C) = 77.908 Gy/Bq.s  +- 86.983 Gy/Bq.s 
 
- Track length of primary track = 49.228 nm  +- 15.582 nm 
- Projected range               = 14.834 nm  +- 31.535 nm 
+ Track length of primary track = 48.134 nm  +- 14.301 nm 
+ Projected range               = 12.587 nm  +- 32.004 nm 
 
- Nb of steps of primary track  = 69.85 +- 37.85
+ Nb of steps of primary track  = 86.14 +- 41.26
 
- Step size                     = 7.780 Ang +- 2.314 Ang
+ Step size                     = 6.144 Ang +- 1.816 Ang
 /gun/energy 800 eV
 /run/beamOn 1000
 
@@ -921,26 +951,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.750000s Real=0.745542s Sys=0.000000s
+  User=0.560000s Real=0.552376s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 800.00 eV 
 
- Total Energy deposited in cytoplasm = 91.553 eV  +- 110.602 eV 
+ Total Energy deposited in cytoplasm = 100.211 eV  +- 118.452 eV 
 
- S value for cytoplasm (C<-C) = 146.661 Gy/Bq.s  +- 177.177 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 160.530 Gy/Bq.s  +- 189.751 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 284.227 eV  +- 326.782 eV 
+ Total Energy deposited in nucleus = 279.006 eV  +- 319.387 eV 
 
- S value for nucleus (N<-C) = 86.972 Gy/Bq.s  +- 99.993 Gy/Bq.s 
+ S value for nucleus (N<-C) = 85.374 Gy/Bq.s  +- 97.730 Gy/Bq.s 
 
- Track length of primary track = 58.001 nm  +- 17.724 nm 
- Projected range               = 17.506 nm  +- 32.772 nm 
+ Track length of primary track = 55.830 nm  +- 16.189 nm 
+ Projected range               = 17.286 nm  +- 32.295 nm 
 
- Nb of steps of primary track  = 75.25 +- 40.33
+ Nb of steps of primary track  = 90.51 +- 43.54
 
- Step size                     = 8.558 Ang +- 2.628 Ang
+ Step size                     = 6.782 Ang +- 2.046 Ang
 /gun/energy 900 eV
 /run/beamOn 1000
 
@@ -959,26 +989,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.800000s Real=0.802509s Sys=0.000000s
+  User=0.630000s Real=0.636372s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 900.00 eV 
 
- Total Energy deposited in cytoplasm = 92.245 eV  +- 116.892 eV 
+ Total Energy deposited in cytoplasm = 101.138 eV  +- 122.759 eV 
 
- S value for cytoplasm (C<-C) = 147.769 Gy/Bq.s  +- 187.253 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 162.016 Gy/Bq.s  +- 196.650 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 287.026 eV  +- 353.516 eV 
+ Total Energy deposited in nucleus = 292.353 eV  +- 356.746 eV 
 
- S value for nucleus (N<-C) = 87.828 Gy/Bq.s  +- 108.173 Gy/Bq.s 
+ S value for nucleus (N<-C) = 89.458 Gy/Bq.s  +- 109.162 Gy/Bq.s 
 
- Track length of primary track = 66.177 nm  +- 19.264 nm 
- Projected range               = 22.916 nm  +- 36.111 nm 
+ Track length of primary track = 63.265 nm  +- 18.256 nm 
+ Projected range               = 20.111 nm  +- 33.739 nm 
 
- Nb of steps of primary track  = 77.65 +- 39.50
+ Nb of steps of primary track  = 91.49 +- 43.16
 
- Step size                     = 9.337 Ang +- 2.703 Ang
+ Step size                     = 7.541 Ang +- 2.237 Ang
 /gun/energy 1 keV
 /run/beamOn 1000
 
@@ -997,26 +1027,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.880000s Real=0.887275s Sys=0.000000s
+  User=0.670000s Real=0.670444s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 1.00 keV
 
- Total Energy deposited in cytoplasm = 86.667 eV  +- 109.806 eV 
+ Total Energy deposited in cytoplasm = 89.121 eV  +- 118.291 eV 
 
- S value for cytoplasm (C<-C) = 138.835 Gy/Bq.s  +- 175.901 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 142.764 Gy/Bq.s  +- 189.493 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 313.829 eV  +- 387.027 eV 
+ Total Energy deposited in nucleus = 323.965 eV  +- 403.560 eV 
 
- S value for nucleus (N<-C) = 96.030 Gy/Bq.s  +- 118.428 Gy/Bq.s 
+ S value for nucleus (N<-C) = 99.131 Gy/Bq.s  +- 123.487 Gy/Bq.s 
 
- Track length of primary track = 75.643 nm  +- 22.113 nm 
- Projected range               = 27.144 nm  +- 36.783 nm 
+ Track length of primary track = 72.266 nm  +- 20.389 nm 
+ Projected range               = 25.977 nm  +- 36.233 nm 
 
- Nb of steps of primary track  = 80.54 +- 37.61
+ Nb of steps of primary track  = 97.36 +- 44.75
 
- Step size                     = 1.016 nm  +- 2.826 Ang
+ Step size                     = 8.082 Ang +- 2.344 Ang
 /gun/energy 2 keV
 /run/beamOn 1000
 
@@ -1035,26 +1065,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=1.790000s Real=1.796863s Sys=0.000000s
+  User=1.360000s Real=1.361779s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 2.00 keV
 
- Total Energy deposited in cytoplasm = 55.274 eV  +- 80.267 eV 
+ Total Energy deposited in cytoplasm = 64.400 eV  +- 90.394 eV 
 
- S value for cytoplasm (C<-C) = 88.545 Gy/Bq.s  +- 128.581 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 103.163 Gy/Bq.s  +- 144.804 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 240.755 eV  +- 432.093 eV 
+ Total Energy deposited in nucleus = 254.038 eV  +- 443.307 eV 
 
- S value for nucleus (N<-C) = 73.669 Gy/Bq.s  +- 132.218 Gy/Bq.s 
+ S value for nucleus (N<-C) = 77.734 Gy/Bq.s  +- 135.649 Gy/Bq.s 
 
- Track length of primary track = 205.494 nm  +- 50.085 nm 
- Projected range               = 83.148 nm  +- 63.183 nm 
+ Track length of primary track = 189.699 nm  +- 46.561 nm 
+ Projected range               = 76.760 nm  +- 59.954 nm 
 
- Nb of steps of primary track  = 121.71 +- 45.00
+ Nb of steps of primary track  = 131.92 +- 42.20
 
- Step size                     = 1.787 nm  +- 4.505 Ang
+ Step size                     = 1.506 nm  +- 3.826 Ang
 /gun/energy 3 keV
 /run/beamOn 1000
 
@@ -1073,26 +1103,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=2.670000s Real=2.681579s Sys=0.000000s
+  User=1.970000s Real=1.981436s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 3.00 keV
 
- Total Energy deposited in cytoplasm = 36.862 eV  +- 72.897 eV 
+ Total Energy deposited in cytoplasm = 42.721 eV  +- 70.005 eV 
 
- S value for cytoplasm (C<-C) = 59.050 Gy/Bq.s  +- 116.776 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 68.436 Gy/Bq.s  +- 112.144 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 119.198 eV  +- 242.018 eV 
+ Total Energy deposited in nucleus = 140.365 eV  +- 289.268 eV 
 
- S value for nucleus (N<-C) = 36.474 Gy/Bq.s  +- 74.056 Gy/Bq.s 
+ S value for nucleus (N<-C) = 42.951 Gy/Bq.s  +- 88.514 Gy/Bq.s 
 
- Track length of primary track = 376.247 nm  +- 90.816 nm 
- Projected range               = 166.897 nm  +- 106.840 nm 
+ Track length of primary track = 354.810 nm  +- 83.404 nm 
+ Projected range               = 154.749 nm  +- 98.885 nm 
 
- Nb of steps of primary track  = 152.29 +- 44.49
+ Nb of steps of primary track  = 164.35 +- 46.13
 
- Step size                     = 2.548 nm  +- 5.601 Ang
+ Step size                     = 2.232 nm  +- 5.144 Ang
 /gun/energy 4 keV
 /run/beamOn 1000
 
@@ -1111,26 +1141,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=3.550000s Real=3.551796s Sys=0.000000s
+  User=2.640000s Real=2.642813s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 4.00 keV
 
- Total Energy deposited in cytoplasm = 29.359 eV  +- 56.532 eV 
+ Total Energy deposited in cytoplasm = 30.267 eV  +- 54.403 eV 
 
- S value for cytoplasm (C<-C) = 47.030 Gy/Bq.s  +- 90.559 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 48.486 Gy/Bq.s  +- 87.149 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 101.454 eV  +- 204.888 eV 
+ Total Energy deposited in nucleus = 115.096 eV  +- 221.112 eV 
 
- S value for nucleus (N<-C) = 31.044 Gy/Bq.s  +- 62.694 Gy/Bq.s 
+ S value for nucleus (N<-C) = 35.219 Gy/Bq.s  +- 67.659 Gy/Bq.s 
 
- Track length of primary track = 593.769 nm  +- 139.361 nm 
- Projected range               = 267.991 nm  +- 171.957 nm 
+ Track length of primary track = 554.239 nm  +- 127.351 nm 
+ Projected range               = 237.797 nm  +- 155.167 nm 
 
- Nb of steps of primary track  = 181.46 +- 43.40
+ Nb of steps of primary track  = 195.53 +- 50.95
 
- Step size                     = 3.333 nm  +- 6.713 Ang
+ Step size                     = 2.905 nm  +- 6.002 Ang
 /gun/energy 5 keV
 /run/beamOn 1000
 
@@ -1149,26 +1179,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=4.420000s Real=4.438526s Sys=0.000000s
+  User=3.260000s Real=3.295503s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 5.00 keV
 
- Total Energy deposited in cytoplasm = 23.330 eV  +- 45.554 eV 
+ Total Energy deposited in cytoplasm = 27.040 eV  +- 53.755 eV 
 
- S value for cytoplasm (C<-C) = 37.374 Gy/Bq.s  +- 72.974 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 43.315 Gy/Bq.s  +- 86.111 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 81.933 eV  +- 180.339 eV 
+ Total Energy deposited in nucleus = 86.404 eV  +- 166.113 eV 
 
- S value for nucleus (N<-C) = 25.071 Gy/Bq.s  +- 55.183 Gy/Bq.s 
+ S value for nucleus (N<-C) = 26.439 Gy/Bq.s  +- 50.829 Gy/Bq.s 
 
- Track length of primary track = 853.552 nm  +- 204.405 nm 
- Projected range               = 402.541 nm  +- 243.993 nm 
+ Track length of primary track = 807.161 nm  +- 169.806 nm 
+ Projected range               = 369.400 nm  +- 216.734 nm 
 
- Nb of steps of primary track  = 212.23 +- 51.55
+ Nb of steps of primary track  = 223.12 +- 50.41
 
- Step size                     = 4.078 nm  +- 7.540 Ang
+ Step size                     = 3.685 nm  +- 6.929 Ang
 /gun/energy 6 keV
 /run/beamOn 1000
 
@@ -1187,26 +1217,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=5.330000s Real=5.346569s Sys=0.000000s
+  User=3.880000s Real=4.076119s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 6.00 keV
 
- Total Energy deposited in cytoplasm = 20.277 eV  +- 46.872 eV 
+ Total Energy deposited in cytoplasm = 23.135 eV  +- 48.349 eV 
 
- S value for cytoplasm (C<-C) = 32.483 Gy/Bq.s  +- 75.086 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 37.061 Gy/Bq.s  +- 77.452 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 79.073 eV  +- 179.211 eV 
+ Total Energy deposited in nucleus = 70.556 eV  +- 144.098 eV 
 
- S value for nucleus (N<-C) = 24.196 Gy/Bq.s  +- 54.837 Gy/Bq.s 
+ S value for nucleus (N<-C) = 21.590 Gy/Bq.s  +- 44.093 Gy/Bq.s 
 
- Track length of primary track = 1.154 um  +- 251.748 nm 
- Projected range               = 567.230 nm  +- 311.695 nm 
+ Track length of primary track = 1.103 um  +- 237.639 nm 
+ Projected range               = 506.696 nm  +- 309.250 nm 
 
- Nb of steps of primary track  = 244.09 +- 50.68
+ Nb of steps of primary track  = 252.35 +- 52.17
 
- Step size                     = 4.783 nm  +- 8.492 Ang
+ Step size                     = 4.426 nm  +- 7.998 Ang
 /gun/energy 7 keV
 /run/beamOn 1000
 
@@ -1225,26 +1255,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=6.130000s Real=6.134533s Sys=0.000000s
+  User=4.590000s Real=4.605645s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 7.00 keV
 
- Total Energy deposited in cytoplasm = 21.191 eV  +- 46.524 eV 
+ Total Energy deposited in cytoplasm = 17.427 eV  +- 38.522 eV 
 
- S value for cytoplasm (C<-C) = 33.947 Gy/Bq.s  +- 74.527 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 27.917 Gy/Bq.s  +- 61.710 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 57.963 eV  +- 148.077 eV 
+ Total Energy deposited in nucleus = 65.356 eV  +- 142.702 eV 
 
- S value for nucleus (N<-C) = 17.736 Gy/Bq.s  +- 45.311 Gy/Bq.s 
+ S value for nucleus (N<-C) = 19.998 Gy/Bq.s  +- 43.666 Gy/Bq.s 
 
- Track length of primary track = 1.487 um  +- 339.975 nm 
- Projected range               = 727.058 nm  +- 426.536 nm 
+ Track length of primary track = 1.415 um  +- 293.061 nm 
+ Projected range               = 675.701 nm  +- 379.318 nm 
 
- Nb of steps of primary track  = 269.13 +- 56.48
+ Nb of steps of primary track  = 277.83 +- 53.76
 
- Step size                     = 5.563 nm  +- 9.321 Ang
+ Step size                     = 5.138 nm  +- 8.390 Ang
 /gun/energy 8 keV
 /run/beamOn 1000
 
@@ -1263,26 +1293,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=7.100000s Real=7.175554s Sys=0.000000s
+  User=5.310000s Real=5.359121s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 8.00 keV
 
- Total Energy deposited in cytoplasm = 15.251 eV  +- 38.892 eV 
+ Total Energy deposited in cytoplasm = 15.506 eV  +- 35.225 eV 
 
- S value for cytoplasm (C<-C) = 24.431 Gy/Bq.s  +- 62.303 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 24.840 Gy/Bq.s  +- 56.428 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 55.385 eV  +- 154.544 eV 
+ Total Energy deposited in nucleus = 58.227 eV  +- 154.133 eV 
 
- S value for nucleus (N<-C) = 16.947 Gy/Bq.s  +- 47.289 Gy/Bq.s 
+ S value for nucleus (N<-C) = 17.817 Gy/Bq.s  +- 47.164 Gy/Bq.s 
 
- Track length of primary track = 1.851 um  +- 416.219 nm 
- Projected range               = 908.080 nm  +- 516.266 nm 
+ Track length of primary track = 1.772 um  +- 373.916 nm 
+ Projected range               = 797.998 nm  +- 484.322 nm 
 
- Nb of steps of primary track  = 297.96 +- 62.40
+ Nb of steps of primary track  = 306.73 +- 56.92
 
- Step size                     = 6.250 nm  +- 9.969 Ang
+ Step size                     = 5.819 nm  +- 9.559 Ang
 /gun/energy 9 keV
 /run/beamOn 1000
 
@@ -1301,26 +1331,26 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=7.940000s Real=7.959835s Sys=0.000000s
+  User=5.960000s Real=6.109986s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 9.00 keV
 
- Total Energy deposited in cytoplasm = 14.504 eV  +- 33.068 eV 
+ Total Energy deposited in cytoplasm = 14.658 eV  +- 31.712 eV 
 
- S value for cytoplasm (C<-C) = 23.234 Gy/Bq.s  +- 52.972 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 23.480 Gy/Bq.s  +- 50.800 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 45.458 eV  +- 116.289 eV 
+ Total Energy deposited in nucleus = 47.465 eV  +- 131.527 eV 
 
- S value for nucleus (N<-C) = 13.910 Gy/Bq.s  +- 35.584 Gy/Bq.s 
+ S value for nucleus (N<-C) = 14.524 Gy/Bq.s  +- 40.246 Gy/Bq.s 
 
- Track length of primary track = 2.299 um  +- 502.826 nm 
- Projected range               = 1.161 um  +- 620.021 nm 
+ Track length of primary track = 2.185 um  +- 461.883 nm 
+ Projected range               = 1.032 um  +- 589.997 nm 
 
- Nb of steps of primary track  = 329.39 +- 62.43
+ Nb of steps of primary track  = 331.08 +- 59.52
 
- Step size                     = 6.999 nm  +- 1.026 nm 
+ Step size                     = 6.624 nm  +- 1.022 nm 
 /gun/energy 10 keV
 /run/beamOn 1000
 
@@ -1339,29 +1369,29 @@ Index : 0     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=8.710000s Real=8.732050s Sys=0.000000s
+  User=6.690000s Real=6.755009s Sys=0.000000s
 
  ======================== run summary =====================
 
  The run is 1000 e- of 10.00 keV
 
- Total Energy deposited in cytoplasm = 10.917 eV  +- 30.266 eV 
+ Total Energy deposited in cytoplasm = 11.733 eV  +- 28.116 eV 
 
- S value for cytoplasm (C<-C) = 17.488 Gy/Bq.s  +- 48.483 Gy/Bq.s 
+ S value for cytoplasm (C<-C) = 18.795 Gy/Bq.s  +- 45.040 Gy/Bq.s 
 
- Total Energy deposited in nucleus = 40.915 eV  +- 109.283 eV 
+ Total Energy deposited in nucleus = 41.885 eV  +- 88.111 eV 
 
- S value for nucleus (N<-C) = 12.520 Gy/Bq.s  +- 33.440 Gy/Bq.s 
+ S value for nucleus (N<-C) = 12.817 Gy/Bq.s  +- 26.961 Gy/Bq.s 
 
- Track length of primary track = 2.762 um  +- 569.005 nm 
- Projected range               = 1.352 um  +- 738.073 nm 
+ Track length of primary track = 2.621 um  +- 517.296 nm 
+ Projected range               = 1.221 um  +- 723.057 nm 
 
- Nb of steps of primary track  = 358.85 +- 64.76
+ Nb of steps of primary track  = 360.53 +- 61.15
 
- Step size                     = 7.717 nm  +- 1.069 nm 
+ Step size                     = 7.302 nm  +- 1.082 nm 
 Graphics systems deleted.
 Visualization Manager deleting...
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 9 of which, static: 0
-Dynamic pools deleted: 9 / Total memory freed: 0.17 MB
+Dynamic pools deleted: 9 / Total memory freed: 0.16 MB
 ============================================================

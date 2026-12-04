@@ -30,11 +30,11 @@
 //    *      BrachyPrimaryGeneratorAction.hh     *
 //    *                                          *
 //    ********************************************
-// 
+//
 // code developed by Susanna Guatelli
 //
-#ifndef BrachyPrimaryGeneratorAction_h
-#define BrachyPrimaryGeneratorAction_h 1
+#ifndef BRACHYPRIMARYGENERATORACTION_H
+#define BRACHYPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 
@@ -42,14 +42,14 @@ class G4GeneralParticleSource;
 
 class BrachyPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
- public:
-   explicit BrachyPrimaryGeneratorAction();
-   ~BrachyPrimaryGeneratorAction();
+  public:
+    explicit BrachyPrimaryGeneratorAction();
+    ~BrachyPrimaryGeneratorAction();
 
- public:
-  void GeneratePrimaries(G4Event* anEvent) override;
+  public:
+    void GeneratePrimaries(G4Event* anEvent) override;
 
- private:
-  G4GeneralParticleSource* fGun;
+  private:
+    G4GeneralParticleSource* fGun;
 };
 #endif

@@ -12,7 +12,7 @@
 /run/verbose 2
 #
 /testem/det/setAbsMat   Aluminium
-/testem/det/setAbsThick 8.004 mm  
+/testem/det/setAbsThick 8.004 mm
 /testem/det/setAbsYZ    1 cm
 #
 /run/setCut 1 mm
@@ -24,8 +24,8 @@
 /gun/energy 174.664 GeV		#momentum 175 GeV/c
 #
 /analysis/setFileName shen2
-/analysis/h1/set 12  100  0.00   0.004 deg	#space angle  
-/analysis/h1/set 13  100 -0.004 +0.004 deg	#projected angle 
+/analysis/h1/set 12  100  0.00   0.004 deg	#space angle
+/analysis/h1/set 13  100 -0.004 +0.004 deg	#projected angle
 #
 /testem/stack/killSecondaries
 #

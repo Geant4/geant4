@@ -30,12 +30,12 @@
 //
 //
 //      ------------ GammaRayTelPrimaryGeneratorMessenger  ------
-//           by G.Santin, F.Longo & R.Giannitrapani (13 nov 2000) 
+//           by G.Santin, F.Longo & R.Giannitrapani (13 nov 2000)
 //
 // ************************************************************
 
-#ifndef GammaRayTelPrimaryGeneratorMessenger_h
-#define GammaRayTelPrimaryGeneratorMessenger_h 1
+#ifndef GAMMARAYTELPRIMARYGENERATORMESSENGER_H
+#define GAMMARAYTELPRIMARYGENERATORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -48,25 +48,26 @@ class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithAnInteger;
 class G4UIcmdWithAString;
 
-class GammaRayTelPrimaryGeneratorMessenger: public G4UImessenger {
-public:
-	explicit GammaRayTelPrimaryGeneratorMessenger(GammaRayTelPrimaryGeneratorAction*);
+class GammaRayTelPrimaryGeneratorMessenger : public G4UImessenger
+{
+  public:
+    explicit GammaRayTelPrimaryGeneratorMessenger(GammaRayTelPrimaryGeneratorAction*);
 
-	~GammaRayTelPrimaryGeneratorMessenger() override;
+    ~GammaRayTelPrimaryGeneratorMessenger() override;
 
-	void SetNewValue(G4UIcommand *command, G4String newValue) override;
+    void SetNewValue(G4UIcommand* command, G4String newValue) override;
 
-private:
-	GammaRayTelPrimaryGeneratorAction *GammaRayTelAction;
+  private:
+    GammaRayTelPrimaryGeneratorAction* GammaRayTelAction;
 
-	G4UIcmdWithAString *rndmCmd;
+    G4UIcmdWithAString* rndmCmd;
 
-	G4UIcmdWithAnInteger *sourceTypeCmd;
+    G4UIcmdWithAnInteger* sourceTypeCmd;
 
-	G4UIcmdWithADoubleAndUnit *vertexRadiusCmd;
+    G4UIcmdWithADoubleAndUnit* vertexRadiusCmd;
 
-	G4UIcmdWithAnInteger *spectrumTypeCmd;
+    G4UIcmdWithAnInteger* spectrumTypeCmd;
 
-	G4UIcmdWithABool *sourceGenCmd;
+    G4UIcmdWithABool* sourceGenCmd;
 };
 #endif

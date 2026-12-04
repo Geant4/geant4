@@ -23,59 +23,53 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-// Authors: Susanna Guatelli and Francesco Romano
-// susanna@uow.edu.au, francesco.romano@ct.infn.it
+// Authors: Susanna Guatelli, Francesco Romano and Giuliana Milluzzo
+// susanna@uow.edu.au, francesco.romano@ct.infn.it, giuliana.milluzzo@ct.infn.it
 //
- 
 
 #ifndef ANALYSISMANAGER_HH
-#define ANALYSISMANAGER_HH 
-
-#include "globals.hh"
-#include "G4AnalysisManager.hh"
+#define ANALYSISMANAGER_HH
 
 #include "AnalysisMessenger.hh"
+
+#include "G4AnalysisManager.hh"
+#include "globals.hh"
 
 class AnalysisMessenger;
 
 // Define the total number of columns in the ntuple
-const G4int MaxNtCol = 9;
+const G4int MaxNtCol = 10;
 
 class AnalysisManager
-{ 
+{
+  public:
+    AnalysisManager(AnalysisMessenger* messenger);
+    ~AnalysisManager();
 
-public:
-   AnalysisManager(AnalysisMessenger* messenger);
-  ~AnalysisManager();
-  
-  void book(G4bool addExtraNt); // booking the ROOT file
+    void book(G4bool addExtraNt);  // booking the ROOT file
 
-  void SetPrimaryEnergy(G4double energy); // Store the energy of the primary particles
-  
-  void StoreEnergyDeposition(G4double edep, G4double path, G4int eid);
-  // Fill the ntuple with energy deposition and path length per event
-  
-  void FillSecondaries(G4int AA, G4double charge, G4double energy); 
-  // Information about secondary particles
-  
-  void StoreSecondStageEnergyDeposition(G4double edep, G4int eid);
-  // Fill the ntuple with energy and event ID of the second stage (telescope detector only)
+    void SetPrimaryEnergy(G4double energy);  // Store the energy of the primary particles
 
-  void finish();
-  // Close the ROOT file with all the results stored in nutples 
+    // void StoreEnergyDeposition(G4double edep, G4double path, G4int eid);
+    void StoreEnergyDeposition(G4double edep, G4double path, G4int copyNo, G4int eid);
+    // Fill the ntuple with energy deposition and path length per event
 
-private:
-  G4bool factoryOn; 
-  G4int         fNtColId[MaxNtCol];
-  
-  AnalysisMessenger* messenger;
-  G4bool usingRoot;
-  G4bool extraNt;
+    void FillSecondaries(G4int AA, G4double charge, G4double energy);
+    // Information about secondary particles
 
+    void StoreSecondStageEnergyDeposition(G4double edep, G4int eid);
+    // Fill the ntuple with energy and event ID of the second stage (telescope detector only)
+
+    void finish();
+    // Close the ROOT file with all the results stored in nutples
+
+  private:
+    G4bool factoryOn;
+    G4int fNtColId[MaxNtCol];
+
+    AnalysisMessenger* messenger;
+    G4bool usingRoot;
+    G4bool extraNt;
 };
 
 #endif
-
-
-
-

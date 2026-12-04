@@ -50,7 +50,7 @@ target_link_libraries(chem4 ${Geant4_LIBRARIES})
 
 #----------------------------------------------------------------------------
 # Copy all scripts to the build directory, i.e. the directory in which we
-# build chem4_proj. This is so that we can run the executable directly because 
+# build chem4_proj. This is so that we can run the executable directly because
 # it relies on these scripts being in the current working directory.
 #
 file(GLOB CHEM4_SCRIPTS

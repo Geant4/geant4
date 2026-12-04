@@ -113,14 +113,17 @@ void Par04EventAction::EndOfEventAction(const G4Event* aEvent)
   StopTimer();
 
   // Get hits collection ID (only once)
-  if (fHitCollectionID == -1) {
+  if (fHitCollectionID == -1)
+  {
     fHitCollectionID = G4SDManager::GetSDMpointer()->GetCollectionID("hits");
   }
-  if (fPhysicalFullHitCollectionID == -1) {
+  if (fPhysicalFullHitCollectionID == -1)
+  {
     fPhysicalFullHitCollectionID =
       G4SDManager::GetSDMpointer()->GetCollectionID("physicalCellsFullSim");
   }
-  if (fPhysicalFastHitCollectionID == -1) {
+  if (fPhysicalFastHitCollectionID == -1)
+  {
     fPhysicalFastHitCollectionID =
       G4SDManager::GetSDMpointer()->GetCollectionID("physicalCellsFastSim");
   }
@@ -132,17 +135,20 @@ void Par04EventAction::EndOfEventAction(const G4Event* aEvent)
   auto physicalFastHitsCollection = static_cast<Par04HitsCollection*>(
     aEvent->GetHCofThisEvent()->GetHC(fPhysicalFastHitCollectionID));
 
-  if (hitsCollection == nullptr) {
+  if (hitsCollection == nullptr)
+  {
     G4ExceptionDescription msg;
     msg << "Cannot access hitsCollection ID " << fHitCollectionID;
     G4Exception("Par04EventAction::GetHitsCollection()", "MyCode0001", FatalException, msg);
   }
-  if (physicalFullHitsCollection == nullptr) {
+  if (physicalFullHitsCollection == nullptr)
+  {
     G4ExceptionDescription msg;
     msg << "Cannot access physical full sim hitsCollection ID " << fPhysicalFullHitCollectionID;
     G4Exception("Par04EventAction::GetHitsCollection()", "MyCode0001", FatalException, msg);
   }
-  if (physicalFastHitsCollection == nullptr) {
+  if (physicalFastHitsCollection == nullptr)
+  {
     G4ExceptionDescription msg;
     msg << "Cannot access physical fast sim hitsCollection ID " << fPhysicalFastHitCollectionID;
     G4Exception("Par04EventAction::GetHitsCollection()", "MyCode0001", FatalException, msg);
@@ -150,7 +156,8 @@ void Par04EventAction::EndOfEventAction(const G4Event* aEvent)
   // Get analysis manager
   auto analysisManager = G4AnalysisManager::Instance();
   // Retrieve only once detector dimensions
-  if (fCellSizeZ == 0) {
+  if (fCellSizeZ == 0)
+  {
     fCellSizeZ = fDetector->GetMeshSizeOfCells().z();
     fCellSizePhi = fDetector->GetMeshSizeOfCells().y();
     fCellSizeRho = fDetector->GetMeshSizeOfCells().x();
@@ -158,7 +165,8 @@ void Par04EventAction::EndOfEventAction(const G4Event* aEvent)
     fCellNbPhi = fDetector->GetMeshNbOfCells().y();
     fCellNbZ = fDetector->GetMeshNbOfCells().z();
   }
-  if (fPhysicalNbLayers == 0) {
+  if (fPhysicalNbLayers == 0)
+  {
     fPhysicalNbLayers = fParallel->GetNbOfLayers();
     fPhysicalNbSlices = fParallel->GetNbOfSlices();
     fPhysicalNbRows = fParallel->GetNbOfRows();
@@ -201,7 +209,8 @@ void Par04EventAction::EndOfEventAction(const G4Event* aEvent)
   G4double tFirstMoment = 0., tSecondMoment = 0.;
   G4double rFirstMoment = 0., rSecondMoment = 0.;
   G4double phiMean = 0.;
-  for (size_t iHit = 0; iHit < hitsCollection->entries(); iHit++) {
+  for (size_t iHit = 0; iHit < hitsCollection->entries(); iHit++)
+  {
     hit = static_cast<Par04Hit*>(hitsCollection->GetHit(iHit));
     hitZ = hit->GetZid();
     hitRho = hit->GetRhoId();
@@ -209,7 +218,8 @@ void Par04EventAction::EndOfEventAction(const G4Event* aEvent)
     hitEn = hit->GetEdep();
     hitNum = hit->GetNdep();
     hitType = hit->GetType();
-    if (hitEn > 0) {
+    if (hitEn > 0)
+    {
       totalEnergy += hitEn;
       totalNum += hitNum;
       tDistance = hitZ * fCellSizeZ;
@@ -221,7 +231,8 @@ void Par04EventAction::EndOfEventAction(const G4Event* aEvent)
       analysisManager->FillH1(4, tDistance, hitEn);
       analysisManager->FillH1(5, rDistance, hitEn);
       analysisManager->FillH1(10, hitType);
-      if (hitEn > 0.0005) {  // e > 0.5 keV
+      if (hitEn > 0.0005)
+      {  // e > 0.5 keV
         fCalEdep[numNonZeroThresholdCells] = hitEn;
         fCalRho[numNonZeroThresholdCells] = hitRho;
         fCalPhi[numNonZeroThresholdCells] = hitPhi;
@@ -251,13 +262,15 @@ void Par04EventAction::EndOfEventAction(const G4Event* aEvent)
   analysisManager->FillNtupleDColumn(0, 0, primaryEnergy);
   analysisManager->FillNtupleDColumn(0, 1, fTimer.GetRealElapsed());
   // Second loop over hits to calculate second moments
-  for (size_t iHit = 0; iHit < hitsCollection->entries(); iHit++) {
+  for (size_t iHit = 0; iHit < hitsCollection->entries(); iHit++)
+  {
     hit = static_cast<Par04Hit*>(hitsCollection->GetHit(iHit));
     hitEn = hit->GetEdep();
     hitZ = hit->GetZid();
     hitRho = hit->GetRhoId();
     hitPhi = hit->GetPhiId();
-    if (hitEn > 0) {
+    if (hitEn > 0)
+    {
       tDistance = hitZ * fCellSizeZ;
       rDistance = hitRho * fCellSizeRho;
       phiDistance = hitPhi * fCellSizePhi;
@@ -280,17 +293,20 @@ void Par04EventAction::EndOfEventAction(const G4Event* aEvent)
   G4int hitRow = -1;
   G4int hitSlice = -1;
   numNonZeroThresholdCells = 0;
-  for (size_t iHit = 0; iHit < physicalFullHitsCollection->entries(); iHit++) {
+  for (size_t iHit = 0; iHit < physicalFullHitsCollection->entries(); iHit++)
+  {
     hit = static_cast<Par04Hit*>(physicalFullHitsCollection->GetHit(iHit));
     hitLayer = hit->GetRhoId();
     hitRow = hit->GetZid();
     hitSlice = hit->GetPhiId();
     hitEn = hit->GetEdep();
     hitNum = hit->GetNdep();
-    if (hitEn > 0) {
+    if (hitEn > 0)
+    {
       totalPhysicalEnergy += hitEn;
       totalNum += hitNum;
-      if (hitEn > 0.0005) {  // e > 0.5 keV
+      if (hitEn > 0.0005)
+      {  // e > 0.5 keV
         fCalPhysicalEdep[numNonZeroThresholdCells] = hitEn;
         fCalPhysicalLayer[numNonZeroThresholdCells] = hitLayer;
         fCalPhysicalRow[numNonZeroThresholdCells] = hitRow;
@@ -301,17 +317,20 @@ void Par04EventAction::EndOfEventAction(const G4Event* aEvent)
       }
     }
   }
-  for (size_t iHit = 0; iHit < physicalFastHitsCollection->entries(); iHit++) {
+  for (size_t iHit = 0; iHit < physicalFastHitsCollection->entries(); iHit++)
+  {
     hit = static_cast<Par04Hit*>(physicalFastHitsCollection->GetHit(iHit));
     hitLayer = hit->GetRhoId();
     hitRow = hit->GetZid();
     hitSlice = hit->GetPhiId();
     hitEn = hit->GetEdep();
     hitNum = hit->GetNdep();
-    if (hitEn > 0) {
+    if (hitEn > 0)
+    {
       totalPhysicalEnergy += hitEn;
       totalNum += hitNum;
-      if (hitEn > 0.0005) {  // e > 0.5 keV
+      if (hitEn > 0.0005)
+      {  // e > 0.5 keV
         fCalPhysicalEdep[numNonZeroThresholdCells] = hitEn;
         fCalPhysicalLayer[numNonZeroThresholdCells] = hitLayer;
         fCalPhysicalRow[numNonZeroThresholdCells] = hitRow;

@@ -35,7 +35,7 @@
 //
 // --------------------------------------------------------------
 #ifndef INCLUDE_MCTRUTHMANAGER_H
-#define INCLUDE_MCTRUTHMANAGER_H 1
+#define INCLUDE_MCTRUTHMANAGER_H
 
 #include "HepMC/GenEvent.h"
 #include "HepMC/GenParticle.h"

@@ -14,11 +14,10 @@
 /vis/scene/endOfEventAction accumulate
 /vis/scene/add/trajectories
 #
-# Un-comment the following line to draw trajectories created in 
+# Un-comment the following line to draw trajectories created in
 # worker threads for the case of sub-event parallel mode.
 # Please be cautious of the memory consumption! Do not use this
 # with too many events.
 ####/control/strdoif {RunMode} == subEventParallel /run/trajectoriesToBeMerged
 #
 # If too many tracks, /vis/disable before running many events
-

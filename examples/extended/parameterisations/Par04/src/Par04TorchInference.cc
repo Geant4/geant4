@@ -52,14 +52,16 @@ void Par04TorchInference::RunInference(std::vector<float> aGenVector,
 {
   std::vector<torch::jit::IValue> genInput;
 
-  if (aGenVector.size()!=8) {
+  if (aGenVector.size() != 8)
+  {
     // VAE
     // latentSize : size of the latent space
     // 4 is the size of the condition vector
     int latentSize = aGenVector.size() - 4;
     // split into latent and condition vectors
     std::vector<float> latent;
-    for (int i = 0; i < latentSize; i++) {
+    for (int i = 0; i < latentSize; i++)
+    {
       latent.push_back(aGenVector[i]);
     }
     std::vector<float> energy;
@@ -67,7 +69,8 @@ void Par04TorchInference::RunInference(std::vector<float> aGenVector,
     std::vector<float> angle;
     angle.push_back(aGenVector[latentSize + 2]);
     std::vector<float> geo;
-    for (int i = latentSize + 2; i < latentSize + 4; i++) {
+    for (int i = latentSize + 2; i < latentSize + 4; i++)
+    {
       geo.push_back(aGenVector[i]);
     }
 
@@ -81,7 +84,9 @@ void Par04TorchInference::RunInference(std::vector<float> aGenVector,
     genInput.push_back(eTensor);
     genInput.push_back(angleTensor);
     genInput.push_back(geoTensor);
-  } else {
+  }
+  else
+  {
     // CaloDiT-2
     torch::Tensor conditions = torch::tensor(aGenVector);
     genInput.push_back(conditions);
@@ -95,7 +100,8 @@ void Par04TorchInference::RunInference(std::vector<float> aGenVector,
                                outTensor.data_ptr<float>() + outTensor.numel());
 
   aEnergies.assign(aSize, 0);
-  for (int i = 0; i < aSize; i++) {
+  for (int i = 0; i < aSize; i++)
+  {
     aEnergies[i] = output[i];
   }
 }

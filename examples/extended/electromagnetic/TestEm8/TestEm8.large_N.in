@@ -1,7 +1,7 @@
 #
 # Macro file for the initialization phase of "TestEm8.cc"
 #
-# It creates the default geometry (simple absorber cylinder )        
+# It creates the default geometry (simple absorber cylinder )
 #
 /control/verbose 2
 /run/verbose 2
@@ -13,7 +13,7 @@
 /process/em/AddPAIRegion all GasDetector pai
 #
 /testem/phys/setNbinsE 20
-/testem/phys/setMaxE 0.060  MeV  
+/testem/phys/setMaxE 0.060  MeV
 #
 /run/initialize
 #
@@ -25,7 +25,7 @@
 /gun/particle proton
 #
 #/gun/particle mu-
-# 
+#
 /gun/energy 200000.00 MeV
 #
 #/gun/energy 200.0 MeV
@@ -34,11 +34,3 @@
 #
 /run/beamOn 10000
 #
-
-
-
-
-
-
-
-

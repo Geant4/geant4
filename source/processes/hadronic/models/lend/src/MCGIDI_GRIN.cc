@@ -328,7 +328,7 @@ LUPI_HOST_DEVICE GRIN_captureToCompound::GRIN_captureToCompound( ) :
  * @param a_compoundId          [in]    The GNDS PoPs' id of the compound level.
  ***********************************************************************************************************/
 
-LUPI_HOST GRIN_captureToCompound::GRIN_captureToCompound( SetupInfo &a_setupInfo, PoPI::Database const &a_pops, std::string a_compoundId ) :
+LUPI_HOST GRIN_captureToCompound::GRIN_captureToCompound( SetupInfo &a_setupInfo, PoPI::Database const &a_pops, std::string const &a_compoundId ) :
         m_index( static_cast<std::size_t>( a_setupInfo.m_stateNamesToIndices[a_compoundId] ) ),
         m_continuumIndices( ) {
 

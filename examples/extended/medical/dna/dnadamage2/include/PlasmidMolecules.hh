@@ -53,8 +53,8 @@
 // Prog. Nucl. Sci. Tec. 2 (2011) 503-508
 //
 
-#ifndef DNADAMAGE2_PlasmidMolecules_h
-#define DNADAMAGE2_PlasmidMolecules_h 1
+#ifndef DNADAMAGE2_PLASMIDMOLECULES_H
+#define DNADAMAGE2_PLASMIDMOLECULES_H
 
 #include "G4MoleculeDefinition.hh"
 #include "G4ParticleDefinition.hh"

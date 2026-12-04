@@ -33,72 +33,84 @@
 //
 // Creation date: 10 May 2004
 //
-// Modifications: 
+// Modifications:
 // 10 May 2003     P. Rodrigues    First implementation acording with new design
 //
-// Class Description: 
+// Class Description:
 //
-// Concrete class for PhotoElectric Electron Angular Distribution Generation 
+// Concrete class for PhotoElectric Electron Angular Distribution Generation
 // This model is a re-implementation of the Photolectric angular distribution
-// developed my M. Maire for the Standard EM Physics G4PhotoElectricEffect 
+// developed my M. Maire for the Standard EM Physics G4PhotoElectricEffect
 //
-// Class Description: End 
+// Class Description: End
 //
 // -------------------------------------------------------------------
 //
-//    
+//
 
 #include "G4RDPhotoElectricAngularGeneratorSauterGavrila.hh"
-#include "Randomize.hh"
+
 #include "G4PhysicalConstants.hh"
-
-//    
-
-G4RDPhotoElectricAngularGeneratorSauterGavrila::G4RDPhotoElectricAngularGeneratorSauterGavrila(const G4String& name):G4RDVPhotoElectricAngularDistribution(name)
-{;}
-
-//    
-
-G4RDPhotoElectricAngularGeneratorSauterGavrila::~G4RDPhotoElectricAngularGeneratorSauterGavrila() 
-{;}
+#include "Randomize.hh"
 
 //
 
-G4ThreeVector G4RDPhotoElectricAngularGeneratorSauterGavrila::GetPhotoElectronDirection(const G4ThreeVector& direction, const G4double eKineticEnergy, const G4ThreeVector&, const G4int) const
+G4RDPhotoElectricAngularGeneratorSauterGavrila::G4RDPhotoElectricAngularGeneratorSauterGavrila(
+  const G4String& name)
+  : G4RDVPhotoElectricAngularDistribution(name)
 {
+  ;
+}
 
+//
+
+G4RDPhotoElectricAngularGeneratorSauterGavrila::~G4RDPhotoElectricAngularGeneratorSauterGavrila()
+{
+  ;
+}
+
+//
+
+G4ThreeVector G4RDPhotoElectricAngularGeneratorSauterGavrila::GetPhotoElectronDirection(
+  const G4ThreeVector& direction, const G4double eKineticEnergy, const G4ThreeVector&,
+  const G4int) const
+{
   // Compute Theta distribution of the emitted electron, with respect to the
   // incident Gamma.
   // The Sauter-Gavrila distribution for the K-shell is used. (adapted from G4PhotoElectricEffect)
 
   G4double costeta = 1.;
-  G4double Phi     = twopi * G4UniformRand();
+  G4double Phi = twopi * G4UniformRand();
   G4double cosphi = std::cos(Phi);
   G4double sinphi = std::sin(Phi);
   G4double sinteta = 0;
-  G4double gamma   = 1. + eKineticEnergy/electron_mass_c2;
+  G4double gamma = 1. + eKineticEnergy / electron_mass_c2;
 
-  if (gamma > 5.) {
-    G4ThreeVector direction (sinteta*cosphi, sinteta*sinphi, costeta);
+  if (gamma > 5.)
+  {
+    G4ThreeVector direction(sinteta * cosphi, sinteta * sinphi, costeta);
     return direction;
   }
 
-  G4double beta  = std::sqrt(gamma*gamma-1.)/gamma;
-  G4double b     = 0.5*gamma*(gamma-1.)*(gamma-2);
-    
-  G4double rndm,term,greject,grejsup;
-  if (gamma < 2.) grejsup = gamma*gamma*(1.+b-beta*b);
-  else            grejsup = gamma*gamma*(1.+b+beta*b);
-  
-  do { rndm = 1.-2*G4UniformRand();
-       costeta = (rndm+beta)/(rndm*beta+1.);
-       term = 1.-beta*costeta;
-       greject = (1.-costeta*costeta)*(1.+b*term)/(term*term);
-  } while(greject < G4UniformRand()*grejsup);
-       
+  G4double beta = std::sqrt(gamma * gamma - 1.) / gamma;
+  G4double b = 0.5 * gamma * (gamma - 1.) * (gamma - 2);
 
-  sinteta = std::sqrt(1.-costeta*costeta);
-  G4ThreeVector photoelectrondirection (sinteta*cosphi, sinteta*sinphi, costeta);
+  G4double rndm, term, greject, grejsup;
+  if (gamma < 2.)
+    grejsup = gamma * gamma * (1. + b - beta * b);
+  else
+    grejsup = gamma * gamma * (1. + b + beta * b);
+
+  do
+  {
+    rndm = 1. - 2 * G4UniformRand();
+    costeta = (rndm + beta) / (rndm * beta + 1.);
+    term = 1. - beta * costeta;
+    greject = (1. - costeta * costeta) * (1. + b * term) / (term * term);
+  } while (greject < G4UniformRand() * grejsup);
+
+  sinteta = std::sqrt(1. - costeta * costeta);
+  G4ThreeVector photoelectrondirection(sinteta * cosphi, sinteta * sinphi, costeta);
   photoelectrondirection.rotateUz(direction);
   return photoelectrondirection;
 }
@@ -111,6 +123,7 @@ void G4RDPhotoElectricAngularGeneratorSauterGavrila::PrintGeneratorInformation()
   G4cout << "" << G4endl;
   G4cout << "Re-implementation of the photolectric angular distribution" << G4endl;
   G4cout << "developed my M. Maire for the Standard EM Physics G4PhotoElectricEffect" << G4endl;
-  G4cout << "It computes the theta distribution of the emitted electron, with respect to the" << G4endl;
+  G4cout << "It computes the theta distribution of the emitted electron, with respect to the"
+         << G4endl;
   G4cout << "incident Gamma, using the Sauter-Gavrila distribution for the K-shell\n" << G4endl;
-} 
+}

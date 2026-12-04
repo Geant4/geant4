@@ -29,6 +29,7 @@
 #include "DetectorConstruction.hh"
 
 #include "DetectorMessenger.hh"
+
 #include "G4AutoDelete.hh"
 #include "G4GlobalMagFieldMessenger.hh"
 #include "G4LogicalVolume.hh"
@@ -44,8 +45,7 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-G4ThreadLocal
-G4GlobalMagFieldMessenger* DetectorConstruction::fMagFieldMessenger = nullptr;
+G4ThreadLocal G4GlobalMagFieldMessenger* DetectorConstruction::fMagFieldMessenger = nullptr;
 
 DetectorConstruction::DetectorConstruction()
 {
@@ -114,7 +114,8 @@ void DetectorConstruction::UpdateParameters()
   fDRlength = fDRradl * Radl;
   fEcalLength = fNLtot * fDLlength;
   fEcalRadius = fNRtot * fDRlength;
-  if (nullptr != fSolidEcal) {
+  if (nullptr != fSolidEcal)
+  {
     fSolidEcal->SetOuterRadius(fEcalRadius);
     fSolidEcal->SetZHalfLength(0.5 * fEcalLength);
   }
@@ -128,7 +129,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   //
   // Ecal
   //
-  if (nullptr == fPhysiEcal) {
+  if (nullptr == fPhysiEcal)
+  {
     fSolidEcal = new G4Tubs("Ecal", 0., fEcalRadius, 0.5 * fEcalLength, 0., 360 * deg);
     fLogicEcal = new G4LogicalVolume(fSolidEcal, fMaterial, "Ecal", 0, 0, 0);
     fPhysiEcal = new G4PVPlacement(0, G4ThreeVector(), fLogicEcal, "Ecal", 0, false, 0);
@@ -150,10 +152,14 @@ void DetectorConstruction::SetMaterial(const G4String& materialChoice)
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial && fMaterial != pttoMaterial) {
+  if (pttoMaterial && fMaterial != pttoMaterial)
+  {
     fMaterial = pttoMaterial;
-    if (nullptr != fLogicEcal) {
+    UpdateParameters();
+    if (nullptr != fLogicEcal)
+    {
       fLogicEcal->SetMaterial(fMaterial);
+      G4RunManager::GetRunManager()->GeometryHasBeenModified();
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
   }
@@ -164,7 +170,8 @@ void DetectorConstruction::SetMaterial(const G4String& materialChoice)
 void DetectorConstruction::SetLBining(const G4ThreeVector& Value)
 {
   fNLtot = (G4int)Value(0);
-  if (fNLtot > kMaxBin) {
+  if (fNLtot > kMaxBin)
+  {
     G4cout << "\n ---> warning from SetLBining: " << fNLtot << " truncated to " << kMaxBin
            << G4endl;
     fNLtot = kMaxBin;
@@ -178,7 +185,8 @@ void DetectorConstruction::SetLBining(const G4ThreeVector& Value)
 void DetectorConstruction::SetRBining(const G4ThreeVector& Value)
 {
   fNRtot = (G4int)Value(0);
-  if (fNRtot > kMaxBin) {
+  if (fNRtot > kMaxBin)
+  {
     G4cout << "\n ---> warning from SetRBining: " << fNRtot << " truncated to " << kMaxBin
            << G4endl;
     fNRtot = kMaxBin;

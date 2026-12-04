@@ -126,7 +126,8 @@ void DetectorConstruction::ComputeGeomParameters()
 
   fSlices = histo->NumberOfSlices();
   fSliceZ = fTargetZ / G4double(fSlices);
-  if (fPhysWorld) {
+  if (fPhysWorld)
+  {
     fSolidW->SetOuterRadius(fWorldR);
     fSolidW->SetZHalfLength(fWorldZ);
     fSolidA->SetOuterRadius(fRadius);
@@ -138,7 +139,8 @@ void DetectorConstruction::ComputeGeomParameters()
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
-  if (nullptr != fPhysWorld) {
+  if (nullptr != fPhysWorld)
+  {
     return fPhysWorld;
   }
   ComputeGeomParameters();
@@ -166,7 +168,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
   G4double z = fSliceZ - fTargetZ;
 
-  for (G4int i = 0; i < fSlices; ++i) {
+  for (G4int i = 0; i < fSlices; ++i)
+  {
     // physC =
     new G4PVPlacement(nullptr, G4ThreeVector(0.0, 0.0, z), fLogicTarget, "Target", fLogicCheck,
                       false, i);
@@ -193,7 +196,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
 void DetectorConstruction::ConstructSDandField()
 {
-  if (!fInitialized) {
+  if (!fInitialized)
+  {
     // Prepare sensitive detectors
     CheckVolumeSD* fCheckSD = new CheckVolumeSD("checkSD");
     (G4SDManager::GetSDMpointer())->AddNewDetector(fCheckSD);
@@ -212,9 +216,11 @@ void DetectorConstruction::SetTargetMaterial(const G4String& mat)
   // search the material by its name
   G4Material* material = G4NistManager::Instance()->FindOrBuildMaterial(mat);
 
-  if (material && material != fTargetMaterial) {
+  if (material && material != fTargetMaterial)
+  {
     fTargetMaterial = material;
-    if (fLogicTarget) {
+    if (fLogicTarget)
+    {
       fLogicTarget->SetMaterial(fTargetMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -228,9 +234,11 @@ void DetectorConstruction::SetWorldMaterial(const G4String& mat)
   // search the material by its name
   G4Material* material = G4NistManager::Instance()->FindOrBuildMaterial(mat);
 
-  if (material && material != fWorldMaterial) {
+  if (material && material != fWorldMaterial)
+  {
     fWorldMaterial = material;
-    if (fLogicWorld) {
+    if (fLogicWorld)
+    {
       fLogicWorld->SetMaterial(fWorldMaterial);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();

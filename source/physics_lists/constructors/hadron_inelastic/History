@@ -6,10 +6,23 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-19 Pedro Arce (phys-ctor-hinelastic-V11-04-03)
+- Change G4HadronPhysicsQGSP_BIC_AllHP: proton G4ParticleHPInelasticData was restricted to 20 MeV, while the ProtonHPInelastic model is used up to 200 MeV (the limit of the TENDL database)
+
+## 2026-09-22 Soon Yung Jun (phys-ctor-hinelastic-V11-04-02)
+- Restore the G4HadronPhysicsQGSP_BERT_HP constructor to its Geant4 11.1
+  configuration.
+- Add an option to use of the NuDEX model in G4HadronPhysicsFTFP_BERT_HP
+  G4HadronPhysicsQGSP_BERT_HP, G4HadronPhysicsINCLXX and
+  G4HadronPhysicsShielding via G4NeutronPHPBuilder.
+- Rename the current G4HadronPhysicsQGSP_BERT_HP physics constructor to
+  G4HadronPhysicsQGSP_BERT_HP_VI.
+- Update the README file for physics constructors and sources.cmake.
+
 ## 2026-01-27 Vladimir Ivanchenko (phys-ctor-hinelastic-V11-04-01)
 - G4HadronInelasticQBBC - return back cross section G4ParticleInelasticXS
     for protons, as it was in 11.3.
-    
+
 ## 2026-01-23 Ben Morgan (phys-ctor-hinelastic-V11-04-00)
 - Fix segfault on gcc15/Debug/CXX23 build caused by destruction of G4NeutronPHPBuilder
   instance used by G4NeutronBuilder in G4HadronPhysicsShielding.
@@ -95,13 +108,13 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2022-11-11 Alberto Ribon (phys-ctor-hinelastic-V11-00-02)
 - G4HadronPhysicsFTFP_BERT, G4HadronPhysicsINCLXX : extension to inelastic
-  nuclear interactions of light hypernuclei (with either FTFP only or 
+  nuclear interactions of light hypernuclei (with either FTFP only or
   FTFP+INCLXX) and anti-hypernuclei (with only FTFP for all energies).
-  Notice that the QGSP string model cannot currently handle nuclear 
+  Notice that the QGSP string model cannot currently handle nuclear
   projectiles of any kind.
 
 ## 2022-08-21 Vladimir Ivanchenko (phys-ctor-hinelastic-V11-00-01)
-- G4HadronInelasticQBBC - use G4HadProcesses utility to build neutron 
+- G4HadronInelasticQBBC - use G4HadProcesses utility to build neutron
     elastic, which allows to use an option of neutron general process
 
 ## 2021-12-10 Ben Morgan (phys-ctor-hinelastic-V11-00-00)
@@ -113,11 +126,11 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 20-May-2021 Vladimir Ivanchenko (phys-ctor-hinelastic-V10-07-05)
 - Migrate all constructors: printouts are controlled by verbosity level
-  of G4HadronicParameters class; base class verboseLevel member is 
+  of G4HadronicParameters class; base class verboseLevel member is
   not used; G4HadronicParameters singletone in initialized in all class
   constructors; if the verbosity level is defined in a class constructor
   it is propagated to G4HadronicParameters (user may change this level
-  using UI command before physics is initialized); check versus 
+  using UI command before physics is initialized); check versus
   nullptr is used in several places
 
 16-April-2021 Ben Morgan (phys-ctor-hinelastic-V10-07-04)

@@ -87,7 +87,8 @@ RE04Trajectory::RE04Trajectory(RE04Trajectory& right) : G4VTrajectory()
   fInitialMomentum = right.fInitialMomentum;
   fPositionRecord = new TrajectoryPointContainer();
 
-  for (size_t i = 0; i < right.fPositionRecord->size(); i++) {
+  for (size_t i = 0; i < right.fPositionRecord->size(); i++)
+  {
     RE04TrajectoryPoint* rightPoint = (RE04TrajectoryPoint*)((*(right.fPositionRecord))[i]);
     fPositionRecord->push_back(new RE04TrajectoryPoint(*rightPoint));
   }
@@ -96,10 +97,12 @@ RE04Trajectory::RE04Trajectory(RE04Trajectory& right) : G4VTrajectory()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 RE04Trajectory::~RE04Trajectory()
 {
-  if (fPositionRecord) {
+  if (fPositionRecord)
+  {
     //  fPositionRecord->clearAndDestroy();
     size_t i;
-    for (i = 0; i < fPositionRecord->size(); i++) {
+    for (i = 0; i < fPositionRecord->size(); i++)
+    {
       delete (*fPositionRecord)[i];
     }
     fPositionRecord->clear();
@@ -128,7 +131,8 @@ const std::map<G4String, G4AttDef>* RE04Trajectory::GetAttDefs() const
 {
   G4bool isNew;
   std::map<G4String, G4AttDef>* store = G4AttDefStore::GetInstance("RE04Trajectory", isNew);
-  if (isNew) {
+  if (isNew)
+  {
     G4String id("ID");
     (*store)[id] = G4AttDef(id, "Track ID", "Physics", "", "G4int");
 

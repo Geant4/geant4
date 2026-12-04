@@ -6,6 +6,19 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-29 I. Hrivnacova (exampleB2-V11-04-01)
+- Rename the local trajectory-count variable to camelCase in B2a and B2b.
+- Naming cleanup assisted by OpenAI Codex (GPT-6.1).
+
+## 2026-10-28 I. Hrivnacova (exampleB2-V11-04-00)
+- Preserve material selections made before initialization by assigning defaults only
+  to unset material pointers in DefineMaterials().
+- Initialize chamber pointers in B2a.
+- Handle inactive tracker sensitive detectors without dereferencing missing hit collections
+  (the tracker can be deactivated at runtime via /hits/inactivate).
+- Review and corrections assisted by OpenAI Codex (GPT-6.1).
+
+
 ## 2024-01-22 Gabriele Cosmo (exampleB2-V11-02-00)
 - Updated PrimaryGeneratorAction::GeneratePrimaries() in all B2 examples to
   avoid nonsense placing of the initial position on the world boundary.

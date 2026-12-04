@@ -80,11 +80,13 @@ void PhysListEmStandard::ConstructProcess()
   //
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "gamma") {
+    if (particleName == "gamma")
+    {
       list->RegisterProcess(new G4RayleighScattering, particle);
       list->RegisterProcess(new G4PhotoElectricEffect, particle);
       G4ComptonScattering* compt = new G4ComptonScattering;
@@ -92,40 +94,46 @@ void PhysListEmStandard::ConstructProcess()
       list->RegisterProcess(compt, particle);
       list->RegisterProcess(new G4GammaConversion, particle);
     }
-    else if (particleName == "e-") {
+    else if (particleName == "e-")
+    {
       G4eIonisation* eIoni = new G4eIonisation();
       eIoni->SetStepFunction(0.1, 100 * um);
       list->RegisterProcess(eIoni, particle);
       list->RegisterProcess(new G4eBremsstrahlung(), particle);
     }
-    else if (particleName == "e+") {
+    else if (particleName == "e+")
+    {
       G4eIonisation* eIoni = new G4eIonisation();
       eIoni->SetStepFunction(0.1, 100 * um);
       list->RegisterProcess(eIoni, particle);
       list->RegisterProcess(new G4eBremsstrahlung(), particle);
       list->RegisterProcess(new G4eplusAnnihilation(), particle);
     }
-    else if (particleName == "mu+" || particleName == "mu-") {
+    else if (particleName == "mu+" || particleName == "mu-")
+    {
       G4MuIonisation* muIoni = new G4MuIonisation();
       muIoni->SetStepFunction(0.1, 50 * um);
       list->RegisterProcess(muIoni, particle);
       list->RegisterProcess(new G4MuBremsstrahlung(), particle);
       list->RegisterProcess(new G4MuPairProduction(), particle);
     }
-    else if (particleName == "proton" || particleName == "pi-" || particleName == "pi+") {
+    else if (particleName == "proton" || particleName == "pi-" || particleName == "pi+")
+    {
       G4hIonisation* hIoni = new G4hIonisation();
       hIoni->SetStepFunction(0.1, 20 * um);
       list->RegisterProcess(hIoni, particle);
       list->RegisterProcess(new G4hBremsstrahlung(), particle);
       list->RegisterProcess(new G4hPairProduction(), particle);
     }
-    else if (particleName == "alpha" || particleName == "He3") {
+    else if (particleName == "alpha" || particleName == "He3")
+    {
       G4ionIonisation* ionIoni = new G4ionIonisation();
       ionIoni->SetStepFunction(0.1, 1 * um);
       list->RegisterProcess(ionIoni, particle);
       list->RegisterProcess(new G4NuclearStopping(), particle);
     }
-    else if (particleName == "GenericIon") {
+    else if (particleName == "GenericIon")
+    {
       G4ionIonisation* ionIoni = new G4ionIonisation();
       ionIoni->SetEmModel(new G4IonParametrisedLossModel());
       ionIoni->SetStepFunction(0.1, 1 * um);

@@ -19,7 +19,7 @@ List of fixes included in this public patch since the public release 9.4.p01:
         replicateing behaviour of the standard Makefiles.
       o Added .svn to list of patterns to exclude when installing directories.
       o Abilitated support for RayTracerX visualization driver.
-    + Configure script: 
+    + Configure script:
       o Corrected settings of G4LIB_USE_DLL for the case of DLLs build on
         Windows. Partially addressing problem report #1189.
       o Fixed detection of Qt4 and forbid use of Qt3.
@@ -125,13 +125,13 @@ List of fixes included in this public patch since the public release 9.4.p01:
       o G4IonFluctuation: replaced Gauss sampling by Gamma function sampling
         for large step; important for stable sampling of struggling of range
         and energy loss of low-energy ions.
-      o G4GoudsmitSaundersonMscModel: fixed computation of mean energy at 
+      o G4GoudsmitSaundersonMscModel: fixed computation of mean energy at
         a step for large steps; fixed computation of mean scattering angle.
     + Utils:
       o G4EmModelManager, G4EmCalculator: changed smoothing function
         between two models; effect is seen for protons in non-NIST water.
       o G4VEnergyLossProcess: start cross-section table from energy threshold
-        for given cut value, so lowest cross-section is zero only for the 
+        for given cut value, so lowest cross-section is zero only for the
         first element of the table. Number of bins per decade is not changed,
         total number of bins is reduced. The fix improves the Spline
         interpolation of the cross-section.
@@ -175,7 +175,7 @@ List of fixes included in this public patch since the public release 9.4.p01:
         DecayIt() when in branching-ratio bias mode, fill 'tempprods' as if
         no biasing is active.
       o Removed unnecessary warning and added a check for maximum shell number,
-        in G4NuclearDecayChannel. 
+        in G4NuclearDecayChannel.
       o Initialize static data in G4RadioactiveDecayRate constructor.
         and array data in G4RadioactiveDecay::LoadDecayTable().
       o Fixed cases of variables set but not used.
@@ -251,7 +251,7 @@ List of fixes included in this public patch since the public release 9.4.p01:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 9.4 or 9.4.p01.
   o  Technical notes distributed for release 9.4 are also applicable and

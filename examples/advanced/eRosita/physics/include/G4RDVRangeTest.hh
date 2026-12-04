@@ -41,38 +41,23 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDVRANGETEST_HH
-#define G4RDVRANGETEST_HH 1
+#define G4RDVRANGETEST_HH
 
 #include "globals.hh"
 class G4ParticleDefinition;
 class G4MaterialCutsCouple;
 
-class G4RDVRangeTest {
+class G4RDVRangeTest
+{
+  public:
+    G4RDVRangeTest() {}
 
-public:
+    virtual ~G4RDVRangeTest() {}
 
-  G4RDVRangeTest() { }
+    virtual G4bool Escape(const G4ParticleDefinition* particle, const G4MaterialCutsCouple* couple,
+                          G4double energy, G4double safety) const = 0;
 
-  virtual ~G4RDVRangeTest() { }
-
-  virtual G4bool Escape(const G4ParticleDefinition* particle,
-			const G4MaterialCutsCouple* couple,
-			G4double energy,
-			G4double safety) const = 0;
-
-private:
-
+  private:
 };
 
 #endif
-
-
-
-
-
-
-
-
-
-
-

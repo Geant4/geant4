@@ -9,14 +9,14 @@
 /source/switch Oncura
 # Generation of primary field
 # Generate radioactive decay of iodine
-/gps/particle ion 
+/gps/particle ion
 /gps/ion 53 125 53 0.
 /gps/energy 0. keV
 /gps/pos/type Surface
 /gps/pos/shape Cylinder
 /gps/pos/radius 0.247 mm
 /gps/pos/halfz 1.397 mm
-/gps/pos/centre 0. 0. 0. mm 
+/gps/pos/centre 0. 0. 0. mm
 
 # Scoring mesh is used to calculate
 # the energy deposition in the phantom
@@ -32,7 +32,7 @@
 #
 /score/close
 #
-/score/list                                             
+/score/list
 /run/beamOn  1000
 #
 # Dump scores to a file

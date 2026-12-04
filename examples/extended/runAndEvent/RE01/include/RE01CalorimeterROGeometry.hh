@@ -26,8 +26,8 @@
 /// \file RE01CalorimeterROGeometry.hh
 /// \brief Definition of the RE01CalorimeterROGeometry class
 
-#ifndef RE01CalorimeterROGeometry_h
-#define RE01CalorimeterROGeometry_h 1
+#ifndef RE01CALORIMETERROGEOMETRY_H
+#define RE01CALORIMETERROGEOMETRY_H
 
 #include "G4VUserParallelWorld.hh"
 

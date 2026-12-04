@@ -42,6 +42,7 @@
 // Needed for building optimisations
 //
 #include "G4LogicalVolumeStore.hh"
+#include "G4ParameterisationChecker.hh"
 #include "G4SmartVoxelHeader.hh"
 #include "G4VPhysicalVolume.hh"
 
@@ -79,6 +80,27 @@ G4bool G4GeometryManager::fParallelVoxelOptimisationRequested = true;
 G4bool G4GeometryManager::fOptimiseInParallelConfigured = false;
 // Configured = requested && available (ie if MT or Threads is used)
 // Value calculated during each effort to optimise
+
+G4bool G4GeometryManager::fForceSerialGetMass = false;
+// Records user choice to force GetMass() serial processing
+
+G4bool G4GeometryManager::fForceSerialGetPointOnSurface = false;
+// Records user choice to force GetPointOnSurface() serial processing
+
+G4bool G4GeometryManager::fForceSerialOverlapsCheck = false;
+// Records user choice to force overlaps checking serial processing
+
+G4bool G4GeometryManager::fCheckParamReassignment = true;
+// Records user choice to run the parameterisation-reassignment consistency
+// pass at the start of CloseGeometry() (on by default)
+
+G4bool G4GeometryManager::fUseNestedParamChecker = false;
+// Records user choice to use the stronger, nested-aware variant of that
+// pass (off by default: more costly, and requires the navigation module)
+
+G4GeometryManager::NestedParamCheckCallback G4GeometryManager::fNestedParamChecker = nullptr;
+// Nested-aware checker entry point; registered by the navigation module,
+// since management must not depend on navigation headers
 
 // ***************************************************************************
 // Contructor
@@ -120,6 +142,34 @@ G4bool G4GeometryManager::CloseGeometry(G4bool pOptimise, G4bool verbose,
 {
   if (!fIsClosed && G4Threading::IsMasterThread())
   {
+    // Optional: repair 'unorthodox' parameterisations that reassign their
+    // logical volume (see G4ParameterisationChecker). This must
+    // run while the geometry is still open (so MarkMaterialMutable() is
+    // legal) and before any voxelisation/navigation below.
+    if (fCheckParamReassignment)
+    {
+      // Use the checker's own default verbosity (on) - independent of this
+      // method's 'verbose' flag, which governs voxelisation reporting.
+      if (fUseNestedParamChecker && fNestedParamChecker != nullptr)
+      {
+        (*fNestedParamChecker)(nullptr, true, true);
+      }
+      else
+      {
+        if (fUseNestedParamChecker)
+        {
+          G4Exception("G4GeometryManager::CloseGeometry()", "GeomMgt1001", JustWarning,
+                      "Nested-aware parameterisation check was requested "
+                      "(UseNestedParameterisationCheckAtClose), but the "
+                      "navigation module's checker is not registered - "
+                      "falling back to the flat G4ParameterisationChecker, "
+                      "which cannot fully exercise nested parameterisations. "
+                      "Ensure the navigation module is linked.");
+        }
+        G4ParameterisationChecker::CheckAndMark();
+      }
+    }
+
     G4bool workDone = false;
     if (pVolume != nullptr)
     {
@@ -199,7 +249,7 @@ G4GeometryManager* G4GeometryManager::GetInstanceIfExist()
 //
 void G4GeometryManager::OptimiseInParallel(G4bool val)
 {
-  RequestParallelOptimisation(val);
+  RequestParallelOptimisation(val, false);
 }
 
 // ***************************************************************************
@@ -212,12 +262,111 @@ G4bool G4GeometryManager::IsParallelOptimisationFinished()
 }
 
 // ***************************************************************************
+// Reports parallel voxel statistics through the master's G4cout.
+// ***************************************************************************
+//
+void G4GeometryManager::ReportParallelOptimisationStats()
+{
+  if (fOptimiseInParallelConfigured)
+  {
+    fParallelVoxeliser->ReportParallelOptimisationStats();
+  }
+}
+
+// ***************************************************************************
 // Respond whether parallel optimisation is configured
 // ***************************************************************************
 //
 G4bool G4GeometryManager::IsParallelOptimisationConfigured()
 {
   return fOptimiseInParallelConfigured;
+}
+
+// ***************************************************************************
+// Forces serial GetMass() processing
+// ***************************************************************************
+//
+void G4GeometryManager::ForceSerialGetMass(G4bool val)
+{
+  fForceSerialGetMass = val;
+}
+
+// ***************************************************************************
+// Reports whether serial GetMass() processing is forced
+// ***************************************************************************
+//
+G4bool G4GeometryManager::IsSerialGetMassForced()
+{
+  return fForceSerialGetMass;
+}
+
+// ***************************************************************************
+// Forces serial GetPointOnSurface() processing
+// ***************************************************************************
+//
+void G4GeometryManager::ForceSerialGetPointOnSurface(G4bool val)
+{
+  fForceSerialGetPointOnSurface = val;
+}
+
+// ***************************************************************************
+// Reports whether serial GetPointOnSurface() processing is forced
+// ***************************************************************************
+//
+G4bool G4GeometryManager::IsSerialGetPointOnSurfaceForced()
+{
+  return fForceSerialGetPointOnSurface;
+}
+
+// ***************************************************************************
+// Forces serial overlaps checking
+// ***************************************************************************
+//
+void G4GeometryManager::ForceSerialOverlapsCheck(G4bool val)
+{
+  fForceSerialOverlapsCheck = val;
+}
+
+// ***************************************************************************
+// Reports whether serial overlaps checking is forced
+// ***************************************************************************
+//
+G4bool G4GeometryManager::IsSerialOverlapsCheckForced()
+{
+  return fForceSerialOverlapsCheck;
+}
+
+// ***************************************************************************
+// Requests the optional parameterisation-reassignment consistency pass
+// ***************************************************************************
+//
+void G4GeometryManager::CheckParameterisedReassignmentAtClose(G4bool val)
+{
+  fCheckParamReassignment = val;
+}
+
+// ***************************************************************************
+// Reports whether the parameterisation-reassignment pass was requested
+// ***************************************************************************
+//
+G4bool G4GeometryManager::IsParameterisedReassignmentCheckRequested() const
+{
+  return fCheckParamReassignment;
+}
+
+void G4GeometryManager::UseNestedParameterisationCheckAtClose(G4bool val)
+{
+  fUseNestedParamChecker = val;
+}
+
+G4bool G4GeometryManager::IsNestedParameterisationCheckRequested() const
+{
+  return fUseNestedParamChecker;
+}
+
+void G4GeometryManager::RegisterNestedParameterisationChecker(NestedParamCheckCallback checker)
+{
+  fNestedParamChecker = checker;
 }
 
 // ***************************************************************************

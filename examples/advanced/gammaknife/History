@@ -1,8 +1,15 @@
 # Example gammaknife History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-11-02 Giuliana Milluzzo (gammaknife-V11-04-00)
+- Fixed issue related to wrong inizialization of Radioactive decay
+- Changed the cuts in the default macro to obtain no null values within the scorer
+- txt README file converted in .md
 
 ## 2025-10-09 Ben Morgan (gammaknife-V11-03-00)
 - Apply [GitHub PR 92](https://github.com/Geant4/geant4/pull/92)
@@ -127,4 +134,3 @@ be used as a substitute for writing good git commit messages!
 
 24.10.2012 F.Romano;       Tag: gammaknife-V09-05-00
            - Created, first version
-

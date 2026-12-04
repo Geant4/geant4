@@ -82,11 +82,13 @@ void RunAction::EndOfRunAction(const G4Run*)
   auto man = HistoManager::GetPointer();
   man->EndOfRun();
   G4int key = man->PrintBertiniXS();
-  if (0 == key) {
+  if (0 == key)
+  {
     G4cout << "RunAction: Print all Bertini cross sections" << G4endl;
     G4CascadeChannelTables::Print();
   }
-  else if (0 < key) {
+  else if (0 < key)
+  {
     G4cout << "RunAction: Print Bertini cross section key=" << key << G4endl;
     G4CascadeChannelTables::PrintTable(key, G4cout);
   }

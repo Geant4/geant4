@@ -204,6 +204,7 @@ class SAXSDetectorConstruction : public G4VUserDetectorConstruction
     G4double fShieldingThickness;
 
     //-------------set methods for the messenger---------------
+
   public:
     void SetCustomMatFF(const G4String& ffname) { fCustomMatFF = ffname; }
 

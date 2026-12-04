@@ -35,102 +35,101 @@
 // ************************************************************
 // This Class describe the hits on the Calorimeter
 
-#ifndef GammaRayTelCalorimeterHit_h
-#define GammaRayTelCalorimeterHit_h 1
+#ifndef GAMMARAYTELCALORIMETERHIT_H
+#define GAMMARAYTELCALORIMETERHIT_H
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"
 #include "G4ThreeVector.hh"
 #include "G4VHit.hh"
 
-class GammaRayTelCalorimeterHit: public G4VHit {
-public:
-	GammaRayTelCalorimeterHit();
+class GammaRayTelCalorimeterHit : public G4VHit
+{
+  public:
+    GammaRayTelCalorimeterHit();
 
-	~GammaRayTelCalorimeterHit() override;
+    ~GammaRayTelCalorimeterHit() override;
 
-	GammaRayTelCalorimeterHit(const GammaRayTelCalorimeterHit &right);
+    GammaRayTelCalorimeterHit(const GammaRayTelCalorimeterHit& right);
 
-	auto operator=(const GammaRayTelCalorimeterHit &right) -> const GammaRayTelCalorimeterHit&;
+    auto operator=(const GammaRayTelCalorimeterHit& right) -> const GammaRayTelCalorimeterHit&;
 
-	auto operator==(const GammaRayTelCalorimeterHit &right) const -> G4bool;
+    auto operator==(const GammaRayTelCalorimeterHit& right) const -> G4bool;
 
-	inline auto operator new(size_t) -> void*;
+    inline auto operator new(size_t) -> void*;
 
-	inline auto operator delete(void* hit) -> void;
+    inline auto operator delete(void* hit) -> void;
 
-	void Draw() override;
+    void Draw() override;
 
-	void Print() override;
+    void Print() override;
 
-	inline void AddEnergy(G4double value) {
-		calDepositedEnergy += value;
-	}
+    inline void AddEnergy(G4double value) { calDepositedEnergy += value; }
 
-	inline void SetCALBarNumber(const G4int &value) {
-		calBarNumber = value;
-	}
+    inline void SetCALBarNumber(const G4int& value) { calBarNumber = value; }
 
-	inline void SetCALPlaneNumber(const G4int &value) {
-		calPlaneNumber = value;
-	}
+    inline void SetCALPlaneNumber(const G4int& value) { calPlaneNumber = value; }
 
-	inline void SetCALType(const G4int &value) {
-		isCALPlane = value;
-	}
+    inline void SetCALType(const G4int& value) { isCALPlane = value; }
 
-	inline void SetPosition(const G4ThreeVector &vector) {
-		position = vector;
-	}
+    inline void SetPosition(const G4ThreeVector& vector) { position = vector; }
 
-	[[nodiscard]]
-	inline auto GetCALDepositedEnergy() const -> G4double {
-		return calDepositedEnergy;
-	}
+    [[nodiscard]]
+    inline auto GetCALDepositedEnergy() const -> G4double
+    {
+      return calDepositedEnergy;
+    }
 
-	[[nodiscard]]
-	inline auto GetCALBarNumber() const -> G4int {
-		return calBarNumber;
-	}
+    [[nodiscard]]
+    inline auto GetCALBarNumber() const -> G4int
+    {
+      return calBarNumber;
+    }
 
-	[[nodiscard]]
-	inline auto GetCALPlaneNumber() const -> G4int {
-		return calPlaneNumber;
-	}
+    [[nodiscard]]
+    inline auto GetCALPlaneNumber() const -> G4int
+    {
+      return calPlaneNumber;
+    }
 
-	[[nodiscard]]
-	inline auto GetCALType() const -> G4int {
-		return isCALPlane;
-	}
+    [[nodiscard]]
+    inline auto GetCALType() const -> G4int
+    {
+      return isCALPlane;
+    }
 
-	[[nodiscard]]
-	inline auto GetPosition() const -> G4ThreeVector {
-		return position;
-	}
+    [[nodiscard]]
+    inline auto GetPosition() const -> G4ThreeVector
+    {
+      return position;
+    }
 
-private:
-    G4int calBarNumber{0}; // Number of the calorimeter (CAL) tile
+  private:
+    G4int calBarNumber{0};  // Number of the calorimeter (CAL) tile
 
-    G4int calPlaneNumber{0}; // Number of the calorimeter (CAL) plane
+    G4int calPlaneNumber{0};  // Number of the calorimeter (CAL) plane
 
-    G4int isCALPlane{0}; // Type of the plane (0: X plane, 1: Y plane)
+    G4int isCALPlane{0};  // Type of the plane (0: X plane, 1: Y plane)
 
-    G4double calDepositedEnergy{0.}; // Energy deposited on the calorimeter (CAL) tile
+    G4double calDepositedEnergy{0.};  // Energy deposited on the calorimeter (CAL) tile
 
-    G4ThreeVector position{G4ThreeVector(0., 0., 0.)}; // Position of the hit
+    G4ThreeVector position{G4ThreeVector(0., 0., 0.)};  // Position of the hit
 };
 
 using GammaRayTelCalorimeterHitsCollection = G4THitsCollection<GammaRayTelCalorimeterHit>;
-extern G4ThreadLocal G4Allocator<GammaRayTelCalorimeterHit> *calorimeterHitAllocator;
+extern G4ThreadLocal G4Allocator<GammaRayTelCalorimeterHit>* calorimeterHitAllocator;
 
-inline auto GammaRayTelCalorimeterHit::operator new(size_t) -> void* {
-	if (calorimeterHitAllocator == nullptr) {
-	    calorimeterHitAllocator = new G4Allocator<GammaRayTelCalorimeterHit>;
-	}
-	return (void*) calorimeterHitAllocator->MallocSingle();
+inline auto GammaRayTelCalorimeterHit::operator new(size_t) -> void*
+{
+  if (calorimeterHitAllocator == nullptr)
+  {
+    calorimeterHitAllocator = new G4Allocator<GammaRayTelCalorimeterHit>;
+  }
+  return (void*)calorimeterHitAllocator->MallocSingle();
 }
 
-inline auto GammaRayTelCalorimeterHit::operator delete(void* hit) -> void {
-    calorimeterHitAllocator->FreeSingle((GammaRayTelCalorimeterHit*) hit);
+inline auto GammaRayTelCalorimeterHit::operator delete(void* hit) -> void
+{
+  calorimeterHitAllocator->FreeSingle((GammaRayTelCalorimeterHit*)hit);
 }
 #endif

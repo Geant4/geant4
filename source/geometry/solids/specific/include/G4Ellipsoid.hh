@@ -49,7 +49,7 @@
 #  define G4GEOM_USE_UELLIPSOID 1
 #endif
 
-#if (defined(G4GEOM_USE_UELLIPSOID) && defined(G4GEOM_USE_SYS_USOLIDS))
+#if defined(G4GEOM_USE_UELLIPSOID)
 #  define G4UEllipsoid G4Ellipsoid
 #  include "G4UEllipsoid.hh"
 #else
@@ -242,6 +242,6 @@ class G4Ellipsoid : public G4VSolid
 
 #  include "G4Ellipsoid.icc"
 
-#endif  // defined(G4GEOM_USE_UELLIPSOID) && defined(G4GEOM_USE_SYS_USOLIDS)
+#endif  // defined(G4GEOM_USE_UELLIPSOID)
 
 #endif  // G4ELLIPSOID_HH

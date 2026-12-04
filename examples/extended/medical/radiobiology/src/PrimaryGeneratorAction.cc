@@ -23,7 +23,8 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file PrimaryGeneratorAction.cc
+//
+/// \file radiobiology/src/PrimaryGeneratorAction.cc
 /// \brief Implementation of the RadioBio::PrimaryGeneratorAction class
 
 #include "PrimaryGeneratorAction.hh"
@@ -53,6 +54,11 @@ PrimaryGeneratorAction::PrimaryGeneratorAction(DetectorConstruction* det)
   fGPS->GetCurrentSource()->GetPosDist()->SetPosRot1(G4ThreeVector(0, 0, 1));
   fGPS->GetCurrentSource()->GetPosDist()->SetPosRot2(G4ThreeVector(0, 1, 0));
   fGPS->GetCurrentSource()->GetAngDist()->SetParticleMomentumDirection(G4ThreeVector(1, 0, 0));
+
+  // Default position: midway between the negative-X faces of the world
+  // and the voxelized container. A /gps/pos/centre command overrides it.
+  const G4double defaultSourceX = -0.25 * (fDetector->GetWorldSizeX() + fDetector->GetSizeX());
+  fGPS->GetCurrentSource()->GetPosDist()->SetCentreCoords(G4ThreeVector(defaultSourceX, 0., 0.));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -66,10 +72,9 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  // Hard code position on the side and rotatio on the corrrect axis
-  fGPS->GetCurrentSource()->GetPosDist()->SetCentreCoords(
-    G4ThreeVector(-fDetector->GetSizeX() / 2., 0., 0.));
-
+  // The source position is controlled by the GPS commands in the macro.
+  // In particular, /gps/pos/centre can now place the source anywhere
+  // inside the air world, including outside the voxelized container.
   fGPS->GeneratePrimaryVertex(anEvent);
 }
 

@@ -26,8 +26,8 @@
 /// \file RunAction.hh
 /// \brief Definition of the RunAction class
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "G4VProcess.hh"
@@ -68,6 +68,7 @@ class RunAction : public G4UserRunAction
     void EnergyTransfered(G4double energy);
 
     void TotalEnergyLost(G4double energy);
+    void RestEnergyReleased(G4double energy) { fRestEnergyReleased += energy; }
 
     void EnergyBalance(G4double energy);
 
@@ -107,6 +108,7 @@ class RunAction : public G4UserRunAction
     std::map<G4String, MinMaxData> fEtransfByProcess;
     G4double fEnergyTransfered = 0., fEtransfMin = DBL_MAX, fEtransfMax = 0.;
     G4double fEnergyLost = 0., fElostMin = DBL_MAX, fElostMax = 0.;
+    G4double fRestEnergyReleased = 0.;
     G4double fEnergyBalance = 0., fEbalMin = DBL_MAX, fEbalMax = 0.;
 
     G4double fEdepSecondary = 0., fEdepSecMin = DBL_MAX, fEdepSecMax = 0.;

@@ -50,16 +50,15 @@
 // ------------------------------------------------------------
 
 #ifndef G4RDLOWENERGYPOLARIZEDCOMPTON_H
-#define G4RDLOWENERGYPOLARIZEDCOMPTON_H 1
+#define G4RDLOWENERGYPOLARIZEDCOMPTON_H
 
-#include "globals.hh"
 #include "G4VDiscreteProcess.hh"
+#include "globals.hh"
 
 // Doppler Broadening
 
-#include "G4RDShellData.hh"
 #include "G4RDDopplerProfile.hh"
-
+#include "G4RDShellData.hh"
 
 class G4Track;
 class G4Step;
@@ -69,80 +68,65 @@ class G4RDVEMDataSet;
 class G4RDVCrossSectionHandler;
 class G4RDVRangeTest;
 
-class G4LowEnergyPolarizedCompton : public  G4VDiscreteProcess
-{  
-public:  
-  
-  G4LowEnergyPolarizedCompton(const G4String& processName = "polarLowEnCompt");
-  
-  ~G4LowEnergyPolarizedCompton();
+class G4LowEnergyPolarizedCompton : public G4VDiscreteProcess
+{
+  public:
+    G4LowEnergyPolarizedCompton(const G4String& processName = "polarLowEnCompt");
 
-  G4bool IsApplicable(const G4ParticleDefinition& definition);
-  
-  void BuildPhysicsTable(const G4ParticleDefinition& photon);
-  G4VParticleChange* PostStepDoIt(const G4Track& aTrack, const G4Step& aStep);
-  
-  
-  // For testing purpose only
-  G4double DumpMeanFreePath(const G4Track& aTrack, 
-			    G4double previousStepSize, 
-			    G4ForceCondition* condition) 
-  { return GetMeanFreePath(aTrack, previousStepSize, condition); }
-  
-  
-protected:
-  
-  G4double GetMeanFreePath(const G4Track& aTrack, 
-			   G4double previousStepSize, 
-			   G4ForceCondition* condition);
-private:
+    ~G4LowEnergyPolarizedCompton();
 
-  // Hide copy constructor and assignment operator as private 
+    G4bool IsApplicable(const G4ParticleDefinition& definition);
 
-  G4LowEnergyPolarizedCompton& operator=(const G4LowEnergyPolarizedCompton& 
-					 right);
-  G4LowEnergyPolarizedCompton(const G4LowEnergyPolarizedCompton& );
-  
-  G4double lowEnergyLimit;  // low energy limit  applied to the process
-  G4double highEnergyLimit; // high energy limit applied to the process
-  
-  G4RDVEMDataSet* meanFreePathTable;
-  G4RDVEMDataSet* scatterFunctionData;
+    void BuildPhysicsTable(const G4ParticleDefinition& photon);
+    G4VParticleChange* PostStepDoIt(const G4Track& aTrack, const G4Step& aStep);
 
-  G4RDVCrossSectionHandler* crossSectionHandler;
-  G4RDVRangeTest* rangeTest;
+    // For testing purpose only
+    G4double DumpMeanFreePath(const G4Track& aTrack, G4double previousStepSize,
+                              G4ForceCondition* condition)
+    {
+      return GetMeanFreePath(aTrack, previousStepSize, condition);
+    }
 
-  const G4double intrinsicLowEnergyLimit; // intrinsic validity range
-  const G4double intrinsicHighEnergyLimit;
+  protected:
+    G4double GetMeanFreePath(const G4Track& aTrack, G4double previousStepSize,
+                             G4ForceCondition* condition);
 
-  // specific methods for polarization 
-  
-  G4ThreeVector GetRandomPolarization(G4ThreeVector& direction0); // Random Polarization
-  G4ThreeVector GetPerpendicularPolarization(const G4ThreeVector& direction0, const G4ThreeVector& polarization0) const;
-  
-  G4ThreeVector SetPerpendicularVector(G4ThreeVector& a); // temporary
-  G4ThreeVector SetNewPolarization(G4double epsilon, G4double sinSqrTheta, 
-				   G4double phi, G4double cosTheta);
-  G4double SetPhi(G4double, G4double);
-  
-  void SystemOfRefChange(G4ThreeVector& direction0, G4ThreeVector& direction1, 
-			 G4ThreeVector& polarization0, G4ThreeVector& polarization1);
-  
-  // Doppler Broadening
- 
-  G4RDShellData shellData;
-  G4RDDopplerProfile profileData;
+  private:
+    // Hide copy constructor and assignment operator as private
 
+    G4LowEnergyPolarizedCompton& operator=(const G4LowEnergyPolarizedCompton& right);
+    G4LowEnergyPolarizedCompton(const G4LowEnergyPolarizedCompton&);
 
+    G4double lowEnergyLimit;  // low energy limit  applied to the process
+    G4double highEnergyLimit;  // high energy limit applied to the process
+
+    G4RDVEMDataSet* meanFreePathTable;
+    G4RDVEMDataSet* scatterFunctionData;
+
+    G4RDVCrossSectionHandler* crossSectionHandler;
+    G4RDVRangeTest* rangeTest;
+
+    const G4double intrinsicLowEnergyLimit;  // intrinsic validity range
+    const G4double intrinsicHighEnergyLimit;
+
+    // specific methods for polarization
+
+    G4ThreeVector GetRandomPolarization(G4ThreeVector& direction0);  // Random Polarization
+    G4ThreeVector GetPerpendicularPolarization(const G4ThreeVector& direction0,
+                                               const G4ThreeVector& polarization0) const;
+
+    G4ThreeVector SetPerpendicularVector(G4ThreeVector& a);  // temporary
+    G4ThreeVector SetNewPolarization(G4double epsilon, G4double sinSqrTheta, G4double phi,
+                                     G4double cosTheta);
+    G4double SetPhi(G4double, G4double);
+
+    void SystemOfRefChange(G4ThreeVector& direction0, G4ThreeVector& direction1,
+                           G4ThreeVector& polarization0, G4ThreeVector& polarization1);
+
+    // Doppler Broadening
+
+    G4RDShellData shellData;
+    G4RDDopplerProfile profileData;
 };
 
 #endif
- 
-
-
-
-
-
-
-
-

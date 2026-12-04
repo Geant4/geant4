@@ -42,81 +42,71 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDEMDATASET_HH
-#define G4RDEMDATASET_HH 1
+#define G4RDEMDATASET_HH
+
+#include "G4RDVEMDataSet.hh"
+#include "globals.hh"
 
 #include <CLHEP/Units/SystemOfUnits.h>
-
-#include "globals.hh"
-#include "G4RDVEMDataSet.hh"
 
 class G4RDVDataSetAlgorithm;
 
 class G4RDEMDataSet : public G4RDVEMDataSet
 {
-public:
-  G4RDEMDataSet(G4int argZ, 
-	      G4RDVDataSetAlgorithm* algo, 
-	      G4double xUnit=CLHEP::MeV, 
-	      G4double yUnit=CLHEP::barn,
-              G4bool random=false);
+  public:
+    G4RDEMDataSet(G4int argZ, G4RDVDataSetAlgorithm* algo, G4double xUnit = CLHEP::MeV,
+                  G4double yUnit = CLHEP::barn, G4bool random = false);
 
-  G4RDEMDataSet(G4int argZ, 
-	      G4DataVector* xData, 
-	      G4DataVector* data, 
-	      G4RDVDataSetAlgorithm* algo, 
-	      G4double xUnit=CLHEP::MeV, 
-	      G4double yUnit=CLHEP::barn,
-	      G4bool random=false);
+    G4RDEMDataSet(G4int argZ, G4DataVector* xData, G4DataVector* data, G4RDVDataSetAlgorithm* algo,
+                  G4double xUnit = CLHEP::MeV, G4double yUnit = CLHEP::barn, G4bool random = false);
 
-  virtual ~G4RDEMDataSet();
- 
-  virtual G4double FindValue(G4double x, G4int componentId=0) const;
-  
-  virtual void PrintData(void) const;
+    virtual ~G4RDEMDataSet();
 
-  virtual const G4RDVEMDataSet* GetComponent(G4int /* componentId */) const { return 0; }
+    virtual G4double FindValue(G4double x, G4int componentId = 0) const;
 
-  virtual void AddComponent(G4RDVEMDataSet* /* dataSet */) {}
+    virtual void PrintData(void) const;
 
-  virtual size_t NumberOfComponents(void) const { return 0; }
+    virtual const G4RDVEMDataSet* GetComponent(G4int /* componentId */) const { return 0; }
 
-  virtual const G4DataVector& GetEnergies(G4int /* componentId */) const { return *energies; }
-  virtual const G4DataVector& GetData(G4int /* componentId */) const { return *data; }
-  virtual void SetEnergiesData(G4DataVector* xData, G4DataVector* data, G4int componentId);
+    virtual void AddComponent(G4RDVEMDataSet* /* dataSet */) {}
 
-  virtual G4bool LoadData(const G4String& fileName);
-  virtual G4bool SaveData(const G4String& fileName) const;
+    virtual size_t NumberOfComponents(void) const { return 0; }
 
-  virtual G4double RandomSelect(G4int componentId = 0) const;
-    
+    virtual const G4DataVector& GetEnergies(G4int /* componentId */) const { return *energies; }
+    virtual const G4DataVector& GetData(G4int /* componentId */) const { return *data; }
+    virtual void SetEnergiesData(G4DataVector* xData, G4DataVector* data, G4int componentId);
 
-private:
+    virtual G4bool LoadData(const G4String& fileName);
+    virtual G4bool SaveData(const G4String& fileName) const;
 
-  size_t FindLowerBound(G4double energy) const;
-  size_t FindLowerBound(G4double x, G4DataVector* values) const;
+    virtual G4double RandomSelect(G4int componentId = 0) const;
 
-  G4double IntegrationFunction(G4double x);
+  private:
+    size_t FindLowerBound(G4double energy) const;
+    size_t FindLowerBound(G4double x, G4DataVector* values) const;
 
-  virtual void BuildPdf();
-  
-  G4String FullFileName(const G4String& fileName) const;
+    G4double IntegrationFunction(G4double x);
 
-  // Hide copy constructor and assignment operator 
-  G4RDEMDataSet();
-  G4RDEMDataSet(const G4RDEMDataSet& copy);
-  G4RDEMDataSet& operator=(const G4RDEMDataSet& right);
+    virtual void BuildPdf();
 
-  G4int z;
+    G4String FullFileName(const G4String& fileName) const;
 
-  G4DataVector* energies;            // Owned pointer
-  G4DataVector* data;                // Owned pointer
+    // Hide copy constructor and assignment operator
+    G4RDEMDataSet();
+    G4RDEMDataSet(const G4RDEMDataSet& copy);
+    G4RDEMDataSet& operator=(const G4RDEMDataSet& right);
 
-  G4RDVDataSetAlgorithm* algorithm;    // Owned pointer 
-  
-  G4double unitEnergies;
-  G4double unitData;
+    G4int z;
 
-  G4DataVector* pdf;
-  G4bool randomSet;
+    G4DataVector* energies;  // Owned pointer
+    G4DataVector* data;  // Owned pointer
+
+    G4RDVDataSetAlgorithm* algorithm;  // Owned pointer
+
+    G4double unitEnergies;
+    G4double unitData;
+
+    G4DataVector* pdf;
+    G4bool randomSet;
 };
 #endif /* G4EMDATASET_HH */

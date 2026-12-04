@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,29 +46,26 @@
 
 #include <G4UImessenger.hh>
 
-class  G4UIcommand;
-class  G4UIcmdWithAnInteger;
-class  CexmcEventAction;
+class G4UIcommand;
+class G4UIcmdWithAnInteger;
+class CexmcEventAction;
 
-
-class  CexmcEventActionMessenger : public G4UImessenger
+class CexmcEventActionMessenger : public G4UImessenger
 {
-    public:
-        explicit CexmcEventActionMessenger( CexmcEventAction *  eventAction );
+  public:
+    explicit CexmcEventActionMessenger(CexmcEventAction* eventAction);
 
-        ~CexmcEventActionMessenger();
+    ~CexmcEventActionMessenger();
 
-    public:
-        void  SetNewValue( G4UIcommand *  cmd, G4String  value );
+  public:
+    void SetNewValue(G4UIcommand* cmd, G4String value);
 
-    private:
-        CexmcEventAction *      eventAction;
+  private:
+    CexmcEventAction* eventAction;
 
-        G4UIcmdWithAnInteger *  setVerboseLevel;
+    G4UIcmdWithAnInteger* setVerboseLevel;
 
-        G4UIcmdWithAnInteger *  setVerboseDrawLevel;
+    G4UIcmdWithAnInteger* setVerboseDrawLevel;
 };
 
-
 #endif
-

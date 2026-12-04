@@ -29,13 +29,13 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef XrayFluoStepMax_h
-#define XrayFluoStepMax_h 1
+#ifndef XRAYFLUOSTEPMAX_H
+#define XRAYFLUOSTEPMAX_H
 
-#include "globals.hh"
-#include "G4VDiscreteProcess.hh"
 #include "G4ParticleDefinition.hh"
 #include "G4Step.hh"
+#include "G4VDiscreteProcess.hh"
+#include "globals.hh"
 
 class XrayFluoStepMaxMessenger;
 
@@ -43,30 +43,28 @@ class XrayFluoStepMaxMessenger;
 
 class XrayFluoStepMax : public G4VDiscreteProcess
 {
-  public:     
-
-     XrayFluoStepMax(const G4String& processName ="UserStepMax");
+  public:
+    XrayFluoStepMax(const G4String& processName = "UserStepMax");
     ~XrayFluoStepMax();
 
-     G4bool   IsApplicable(const G4ParticleDefinition&);    
-     void     SetMaxStep(G4double);
-     
-     G4double PostStepGetPhysicalInteractionLength( const G4Track& track,
-			                     G4double   previousStepSize,
-			                     G4ForceCondition* condition);
+    G4bool IsApplicable(const G4ParticleDefinition&);
+    void SetMaxStep(G4double);
 
-     G4VParticleChange* PostStepDoIt(const G4Track&, const G4Step&);
+    G4double PostStepGetPhysicalInteractionLength(const G4Track& track, G4double previousStepSize,
+                                                  G4ForceCondition* condition);
 
-     G4double GetMeanFreePath(const G4Track&, G4double, G4ForceCondition*)
-       {return DBL_MAX;};     // it is not needed here !
+    G4VParticleChange* PostStepDoIt(const G4Track&, const G4Step&);
+
+    G4double GetMeanFreePath(const G4Track&, G4double, G4ForceCondition*)
+    {
+      return DBL_MAX;
+    };  // it is not needed here !
 
   private:
-
-     G4double          MaxChargedStep;
-     XrayFluoStepMaxMessenger* pMess;
+    G4double MaxChargedStep;
+    XrayFluoStepMaxMessenger* pMess;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

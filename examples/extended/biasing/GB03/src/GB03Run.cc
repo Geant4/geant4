@@ -44,7 +44,8 @@ void ParticlesCount::Count(const G4String& partName, G4double weight, G4double E
 
   // return;
 
-  if (!inserted) {
+  if (!inserted)
+  {
     // Exists already
     std::get<0>(it->second) += weight;
     std::get<1>(it->second) += 1;
@@ -57,7 +58,8 @@ void ParticlesCount::Count(const G4String& partName, G4double weight, G4double E
 
 void ParticlesCount::Print() const
 {
-  for (const auto& it : fPartCntr) {
+  for (const auto& it : fPartCntr)
+  {
     G4String partName = it.first;
     auto [weight, count, Emin, Emax] = it.second;
     G4cout << " " << std::setw(20) << partName << " " << std::setw(7) << count << " "
@@ -71,9 +73,11 @@ void ParticlesCount::Print() const
 
 void ParticlesCount::Merge(const ParticlesCount& worker)
 {
-  for (const auto& part : worker.fPartCntr) {
+  for (const auto& part : worker.fPartCntr)
+  {
     const auto& [it, inserted] = fPartCntr.emplace(part);
-    if (!inserted) {
+    if (!inserted)
+    {
       // already in master counters
       std::get<0>(it->second) += std::get<0>(part.second);
       std::get<1>(it->second) += std::get<1>(part.second);

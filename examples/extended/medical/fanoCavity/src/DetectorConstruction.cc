@@ -109,7 +109,8 @@ void DetectorConstruction::DefineMaterials()
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
-  if (fWall) {
+  if (fWall)
+  {
     return fWall;
   }
 

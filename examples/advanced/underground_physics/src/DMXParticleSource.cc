@@ -33,7 +33,7 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 //
@@ -45,33 +45,32 @@
 // some minor modifications.
 //////////////////////////////////////////////////////////////////////////////
 
-#include <cmath>
-
 #include "DMXParticleSource.hh"
 
-#include "G4PhysicalConstants.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4PrimaryParticle.hh"
 #include "G4Event.hh"
-#include "Randomize.hh"
-#include "G4TransportationManager.hh"
-#include "G4VPhysicalVolume.hh"
-#include "G4PhysicalVolumeStore.hh"
-#include "G4ParticleTable.hh"
-#include "G4ParticleDefinition.hh"
 #include "G4IonTable.hh"
 #include "G4Ions.hh"
-#include "G4TrackingManager.hh"
+#include "G4ParticleDefinition.hh"
+#include "G4ParticleTable.hh"
+#include "G4PhysicalConstants.hh"
+#include "G4PhysicalVolumeStore.hh"
+#include "G4PrimaryParticle.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4Track.hh"
+#include "G4TrackingManager.hh"
+#include "G4TransportationManager.hh"
+#include "G4VPhysicalVolume.hh"
+#include "Randomize.hh"
 
+#include <cmath>
 
-DMXParticleSource::DMXParticleSource() {
-
+DMXParticleSource::DMXParticleSource()
+{
   NumberOfParticlesToBeGenerated = 1;
   particle_definition = nullptr;
   G4ThreeVector zero(0., 0., 0.);
   particle_momentum_direction = G4ParticleMomentum(1., 0., 0.);
-  particle_energy = 1.0*MeV;
+  particle_energy = 1.0 * MeV;
   particle_position = zero;
   particle_time = 0.0;
   particle_polarization = zero;
@@ -85,20 +84,19 @@ DMXParticleSource::DMXParticleSource() {
   Confine = false;
   VolName = "NULL";
 
-  AngDistType = "iso"; 
+  AngDistType = "iso";
   MinTheta = 0.;
   MaxTheta = pi;
   MinPhi = 0.;
   MaxPhi = twopi;
 
   EnergyDisType = "Mono";
-  MonoEnergy = 1*MeV;
+  MonoEnergy = 1 * MeV;
 
   verbosityLevel = 0;
 
   theMessenger = new DMXParticleSourceMessenger(this);
-  gNavigator = G4TransportationManager::GetTransportationManager()
-    ->GetNavigatorForTracking();
+  gNavigator = G4TransportationManager::GetTransportationManager()->GetNavigatorForTracking();
 }
 
 DMXParticleSource::~DMXParticleSource()
@@ -106,7 +104,7 @@ DMXParticleSource::~DMXParticleSource()
   delete theMessenger;
 }
 
-void DMXParticleSource::SetPosDisType(G4String PosType) 
+void DMXParticleSource::SetPosDisType(G4String PosType)
 {
   SourcePosType = PosType;
 }
@@ -134,28 +132,32 @@ void DMXParticleSource::SetRadius(G4double radius)
 void DMXParticleSource::ConfineSourceToVolume(G4String Vname)
 {
   VolName = Vname;
-  if(verbosityLevel == 2) G4cout << VolName << G4endl;
+  if (verbosityLevel == 2) G4cout << VolName << G4endl;
 
   // checks if selected volume exists
-  G4VPhysicalVolume *tempPV      = nullptr;
-  G4PhysicalVolumeStore *PVStore = nullptr;
+  G4VPhysicalVolume* tempPV = nullptr;
+  G4PhysicalVolumeStore* PVStore = nullptr;
   G4String theRequiredVolumeName = VolName;
   PVStore = G4PhysicalVolumeStore::GetInstance();
   G4bool found = false;
-  if(verbosityLevel == 2) G4cout << PVStore->size() << G4endl;
+  if (verbosityLevel == 2) G4cout << PVStore->size() << G4endl;
 
   tempPV = PVStore->GetVolume(theRequiredVolumeName, false);
-  if (tempPV != nullptr) { found = true; }
+  if (tempPV != nullptr)
+  {
+    found = true;
+  }
 
   // found = true then the volume exists else it doesnt.
-  if(found == true) {
-    if(verbosityLevel >= 1)
-      G4cout << "Volume " << VolName << " exists" << G4endl;
+  if (found == true)
+  {
+    if (verbosityLevel >= 1) G4cout << "Volume " << VolName << " exists" << G4endl;
     Confine = true;
   }
-  else if(VolName=="NULL")
+  else if (VolName == "NULL")
     Confine = false;
-  else {
+  else
+  {
     G4cout << " **** Error: Volume does not exist **** " << G4endl;
     G4cout << " Ignoring confine condition" << G4endl;
     VolName = "NULL";
@@ -171,49 +173,52 @@ void DMXParticleSource::SetAngDistType(G4String atype)
 void DMXParticleSource::GeneratePointSource()
 {
   // Generates Points given the point source.
-  if(SourcePosType == "Point")
+  if (SourcePosType == "Point")
     particle_position = CentreCoords;
-  else
-    if(verbosityLevel >= 1)
-      G4cout << "Error SourcePosType is not set to Point" << G4endl;
+  else if (verbosityLevel >= 1)
+    G4cout << "Error SourcePosType is not set to Point" << G4endl;
 }
 
 void DMXParticleSource::GeneratePointsInVolume()
 {
   G4ThreeVector RandPos;
-  G4double x=0., y=0., z=0.;
-  
-  if(SourcePosType != "Volume" && verbosityLevel >= 1)
+  G4double x = 0., y = 0., z = 0.;
+
+  if (SourcePosType != "Volume" && verbosityLevel >= 1)
     G4cout << "Error SourcePosType not Volume" << G4endl;
-  
-  if(Shape == "Sphere") {
-    x = Radius*2.;
-    y = Radius*2.;
-    z = Radius*2.;
-    while(((x*x)+(y*y)+(z*z)) > (Radius*Radius)) {
+
+  if (Shape == "Sphere")
+  {
+    x = Radius * 2.;
+    y = Radius * 2.;
+    z = Radius * 2.;
+    while (((x * x) + (y * y) + (z * z)) > (Radius * Radius))
+    {
       x = G4UniformRand();
       y = G4UniformRand();
       z = G4UniformRand();
-      
-      x = (x*2.*Radius) - Radius;
-      y = (y*2.*Radius) - Radius;
-      z = (z*2.*Radius) - Radius;
+
+      x = (x * 2. * Radius) - Radius;
+      y = (y * 2. * Radius) - Radius;
+      z = (z * 2. * Radius) - Radius;
     }
   }
 
-  else if(Shape == "Cylinder") {
-    x = Radius*2.;
-    y = Radius*2.;
-    while(((x*x)+(y*y)) > (Radius*Radius)) {
+  else if (Shape == "Cylinder")
+  {
+    x = Radius * 2.;
+    y = Radius * 2.;
+    while (((x * x) + (y * y)) > (Radius * Radius))
+    {
       x = G4UniformRand();
       y = G4UniformRand();
       z = G4UniformRand();
-      x = (x*2.*Radius) - Radius;
-      y = (y*2.*Radius) - Radius;
-      z = (z*2.*halfz) - halfz;
+      x = (x * 2. * Radius) - Radius;
+      y = (y * 2. * Radius) - Radius;
+      z = (z * 2. * halfz) - halfz;
     }
   }
-  
+
   else
     G4cout << "Error: Volume Shape Does Not Exist" << G4endl;
 
@@ -221,51 +226,45 @@ void DMXParticleSource::GeneratePointsInVolume()
   RandPos.setY(y);
   RandPos.setZ(z);
   particle_position = CentreCoords + RandPos;
-
 }
 
 G4bool DMXParticleSource::IsSourceConfined()
 {
-
   // Method to check point is within the volume specified
-  if(Confine == false)
-    G4cout << "Error: Confine is false" << G4endl;
-  G4ThreeVector null_vec(0.,0.,0.);
-  G4ThreeVector *ptr = &null_vec;
+  if (Confine == false) G4cout << "Error: Confine is false" << G4endl;
+  G4ThreeVector null_vec(0., 0., 0.);
+  G4ThreeVector* ptr = &null_vec;
 
   // Check particle_position is within VolName
-  G4VPhysicalVolume *theVolume;
-  theVolume=gNavigator->LocateGlobalPointAndSetup(particle_position,ptr,true);
+  G4VPhysicalVolume* theVolume;
+  theVolume = gNavigator->LocateGlobalPointAndSetup(particle_position, ptr, true);
   G4String theVolName = theVolume->GetName();
-  if(theVolName == VolName) {
-    if(verbosityLevel >= 1)
-      G4cout << "Particle is in volume " << VolName << G4endl;
-    return(true);
+  if (theVolName == VolName)
+  {
+    if (verbosityLevel >= 1) G4cout << "Particle is in volume " << VolName << G4endl;
+    return (true);
   }
   else
-    return(false);
+    return (false);
 }
 
-void DMXParticleSource::SetParticleMomentumDirection
-   (G4ParticleMomentum aDirection) {
-
-  particle_momentum_direction =  aDirection.unit();
+void DMXParticleSource::SetParticleMomentumDirection(G4ParticleMomentum aDirection)
+{
+  particle_momentum_direction = aDirection.unit();
 }
 
 void DMXParticleSource::GenerateIsotropicFlux()
 {
-
   G4double rndm, rndm2;
   G4double px, py, pz;
 
   G4double sintheta, sinphi, costheta, cosphi;
   rndm = G4UniformRand();
-  costheta = std::cos(MinTheta) - rndm * (std::cos(MinTheta)
-                                - std::cos(MaxTheta));
-  sintheta = std::sqrt(1. - costheta*costheta);
-  
+  costheta = std::cos(MinTheta) - rndm * (std::cos(MinTheta) - std::cos(MaxTheta));
+  sintheta = std::sqrt(1. - costheta * costheta);
+
   rndm2 = G4UniformRand();
-  Phi = MinPhi + (MaxPhi - MinPhi) * rndm2; 
+  Phi = MinPhi + (MaxPhi - MinPhi) * rndm2;
   sinphi = std::sin(Phi);
   cosphi = std::cos(Phi);
 
@@ -273,19 +272,18 @@ void DMXParticleSource::GenerateIsotropicFlux()
   py = -sintheta * sinphi;
   pz = -costheta;
 
-  G4double ResMag = std::sqrt((px*px) + (py*py) + (pz*pz));
-  px = px/ResMag;
-  py = py/ResMag;
-  pz = pz/ResMag;
+  G4double ResMag = std::sqrt((px * px) + (py * py) + (pz * pz));
+  px = px / ResMag;
+  py = py / ResMag;
+  pz = pz / ResMag;
 
   particle_momentum_direction.setX(px);
   particle_momentum_direction.setY(py);
   particle_momentum_direction.setZ(pz);
 
   // particle_momentum_direction now holds unit momentum vector.
-  if(verbosityLevel >= 2)
-    G4cout << "Generating isotropic vector: "
-           << particle_momentum_direction << G4endl;
+  if (verbosityLevel >= 2)
+    G4cout << "Generating isotropic vector: " << particle_momentum_direction << G4endl;
 }
 
 void DMXParticleSource::SetEnergyDisType(G4String DisType)
@@ -309,106 +307,104 @@ void DMXParticleSource::SetVerbosity(int vL)
   G4cout << "Verbosity Set to: " << verbosityLevel << G4endl;
 }
 
-void DMXParticleSource::SetParticleDefinition
-  (G4ParticleDefinition* aParticleDefinition)
+void DMXParticleSource::SetParticleDefinition(G4ParticleDefinition* aParticleDefinition)
 {
   particle_definition = aParticleDefinition;
   particle_charge = particle_definition->GetPDGCharge();
 }
 
-void DMXParticleSource::GeneratePrimaryVertex(G4Event *evt)
+void DMXParticleSource::GeneratePrimaryVertex(G4Event* evt)
 {
-
-  if(particle_definition==nullptr) {
+  if (particle_definition == nullptr)
+  {
     G4cout << "No particle has been defined!" << G4endl;
     return;
   }
-  
+
   // Position
   G4bool srcconf = false;
   G4int LoopCount = 0;
-  
-  while(srcconf == false)  {
-    if(SourcePosType == "Point")
+
+  while (srcconf == false)
+  {
+    if (SourcePosType == "Point")
       GeneratePointSource();
-    else if(SourcePosType == "Volume")
+    else if (SourcePosType == "Volume")
       GeneratePointsInVolume();
-    else {
+    else
+    {
       G4cout << "Error: SourcePosType undefined" << G4endl;
       G4cout << "Generating point source" << G4endl;
       GeneratePointSource();
     }
-    if(Confine == true) {
+    if (Confine == true)
+    {
       srcconf = IsSourceConfined();
       // if source in confined srcconf = true terminating the loop
       // if source isnt confined srcconf = false and loop continues
     }
-    else if(Confine == false)
-      srcconf = true; // terminate loop
-    
+    else if (Confine == false)
+      srcconf = true;  // terminate loop
+
     ++LoopCount;
-    if(LoopCount == 100000) {
+    if (LoopCount == 100000)
+    {
       G4cout << "*************************************" << G4endl;
-        G4cout << "LoopCount = 100000" << G4endl;
-        G4cout << "Either the source distribution >> confinement" << G4endl;
-        G4cout << "or any confining volume may not overlap with" << G4endl;
-        G4cout << "the source distribution or any confining volumes" << G4endl;
-        G4cout << "may not exist"<< G4endl;
-        G4cout << "If you have set confine then this will be ignored" <<G4endl;
-        G4cout << "for this event." << G4endl;
-        G4cout << "*************************************" << G4endl;
-        srcconf = true; //Avoids an infinite loop
-      }
+      G4cout << "LoopCount = 100000" << G4endl;
+      G4cout << "Either the source distribution >> confinement" << G4endl;
+      G4cout << "or any confining volume may not overlap with" << G4endl;
+      G4cout << "the source distribution or any confining volumes" << G4endl;
+      G4cout << "may not exist" << G4endl;
+      G4cout << "If you have set confine then this will be ignored" << G4endl;
+      G4cout << "for this event." << G4endl;
+      G4cout << "*************************************" << G4endl;
+      srcconf = true;  // Avoids an infinite loop
+    }
   }
 
   // Angular stuff
-  if(AngDistType == "iso")
+  if (AngDistType == "iso")
     GenerateIsotropicFlux();
-  else if(AngDistType == "direction")
+  else if (AngDistType == "direction")
     SetParticleMomentumDirection(particle_momentum_direction);
   else
     G4cout << "Error: AngDistType has unusual value" << G4endl;
   // Energy stuff
-  if(EnergyDisType == "Mono")
+  if (EnergyDisType == "Mono")
     GenerateMonoEnergetic();
   else
     G4cout << "Error: EnergyDisType has unusual value" << G4endl;
-  
+
   // create a new vertex
-  G4PrimaryVertex* vertex = 
-    new G4PrimaryVertex(particle_position,particle_time);
+  G4PrimaryVertex* vertex = new G4PrimaryVertex(particle_position, particle_time);
 
-  if(verbosityLevel >= 2)
-    G4cout << "Creating primaries and assigning to vertex" << G4endl;
+  if (verbosityLevel >= 2) G4cout << "Creating primaries and assigning to vertex" << G4endl;
   // create new primaries and set them to the vertex
-  G4double mass =  particle_definition->GetPDGMass();
+  G4double mass = particle_definition->GetPDGMass();
   G4double energy = particle_energy + mass;
-  G4double pmom = std::sqrt(energy*energy-mass*mass);
-  G4double px = pmom*particle_momentum_direction.x();
-  G4double py = pmom*particle_momentum_direction.y();
-  G4double pz = pmom*particle_momentum_direction.z();
-  
-  if(verbosityLevel >= 1){
-    G4cout << "Particle name: " 
-           << particle_definition->GetParticleName() << G4endl; 
-    G4cout << "       Energy: "<<particle_energy << G4endl;
-    G4cout << "     Position: "<<particle_position<< G4endl; 
-    G4cout << "    Direction: "<<particle_momentum_direction << G4endl;
-    G4cout << " NumberOfParticlesToBeGenerated: "
-           << NumberOfParticlesToBeGenerated << G4endl;
+  G4double pmom = std::sqrt(energy * energy - mass * mass);
+  G4double px = pmom * particle_momentum_direction.x();
+  G4double py = pmom * particle_momentum_direction.y();
+  G4double pz = pmom * particle_momentum_direction.z();
+
+  if (verbosityLevel >= 1)
+  {
+    G4cout << "Particle name: " << particle_definition->GetParticleName() << G4endl;
+    G4cout << "       Energy: " << particle_energy << G4endl;
+    G4cout << "     Position: " << particle_position << G4endl;
+    G4cout << "    Direction: " << particle_momentum_direction << G4endl;
+    G4cout << " NumberOfParticlesToBeGenerated: " << NumberOfParticlesToBeGenerated << G4endl;
   }
 
-  for( G4int i=0; i<NumberOfParticlesToBeGenerated; ++i ) {
-    G4PrimaryParticle* particle =
-      new G4PrimaryParticle(particle_definition,px,py,pz);
-    particle->SetMass( mass );
-    particle->SetCharge( particle_charge );
-    particle->SetPolarization(particle_polarization.x(),
-                              particle_polarization.y(),
+  for (G4int i = 0; i < NumberOfParticlesToBeGenerated; ++i)
+  {
+    G4PrimaryParticle* particle = new G4PrimaryParticle(particle_definition, px, py, pz);
+    particle->SetMass(mass);
+    particle->SetCharge(particle_charge);
+    particle->SetPolarization(particle_polarization.x(), particle_polarization.y(),
                               particle_polarization.z());
-    vertex->SetPrimary( particle );
+    vertex->SetPrimary(particle);
   }
-  evt->AddPrimaryVertex( vertex );
-  if(verbosityLevel > 1)
-    G4cout << " Primary Vetex generated "<< G4endl;   
+  evt->AddPrimaryVertex(vertex);
+  if (verbosityLevel > 1) G4cout << " Primary Vetex generated " << G4endl;
 }

@@ -26,13 +26,8 @@
 /// \file VRadiobiologicalQuantity.hh
 /// \brief Definition of the RadioBio::VRadiobiologicalQuantity class
 
-// This is a purely virtual class giving the framework for the
-// calculation of a radiobiological quantity.
-// Default quantities (inheriting from this class) are Dose,
-// LET and RBE.
-
-#ifndef RadiobiologyVRadiobiologicalQuantity_H
-#define RadiobiologyVRadiobiologicalQuantity_H 1
+#ifndef RADIOBIOLOGYVRADIOBIOLOGICALQUANTITY_H
+#define RADIOBIOLOGYVRADIOBIOLOGICALQUANTITY_H
 
 #include "VoxelizedSensitiveDetector.hh"
 
@@ -44,18 +39,20 @@ class G4UImessenger;
 namespace RadioBio
 {
 
+/// Defines the common interface for radiobiological scoring quantities.
 class VRadiobiologicalQuantity
 {
   public:
     VRadiobiologicalQuantity()
     {
-      if (VoxelizedSensitiveDetector::GetInstance() == 0)
+      if (VoxelizedSensitiveDetector::GetInstance() == nullptr) {
         G4Exception("VRadiobiologicalQuantity::VRadiobiologicalQuantity", "NotVoxelized",
                     FatalException,
                     "Trying to create a radiobiological quantity before voxelizing the detector!");
+      }
     }
 
-    virtual ~VRadiobiologicalQuantity() { ; }
+    virtual ~VRadiobiologicalQuantity() = default;
 
     // If this is false (set with macro), nothing happens
     G4bool IsCalculationEnabled() const { return fCalculationEnabled; }
@@ -71,25 +68,25 @@ class VRadiobiologicalQuantity
     G4int GetVerboseLevel() const { return fVerboseLevel; }
 
     // Set path for output file
-    void SetPath(G4String fN) { fPath = fN; }
+    void SetPath(const G4String& path) { fPath = path; }
 
     // Alias for matrix type
     using array_type = std::valarray<G4double>;
 
     // Update data from the accumulable
-    void virtual AddFromAccumulable(G4VAccumulable*) = 0;
+    virtual void AddFromAccumulable(G4VAccumulable*) = 0;
 
     // Initialization
-    void virtual Initialize() = 0;
+    virtual void Initialize() = 0;
 
     // Calculation
-    void virtual Compute() = 0;
+    virtual void Compute() = 0;
 
     // Clear accumulated data
-    void virtual Reset() = 0;
+    virtual void Reset() = 0;
 
     // Output to text files (called at the end of run)
-    void virtual Store() = 0;
+    virtual void Store() = 0;
 
     // Some basic output to the screen
     void PrintVirtualParameters()
@@ -101,7 +98,7 @@ class VRadiobiologicalQuantity
              << "** Calculation enabled = " << (fCalculationEnabled ? "true *" : "false ")
              << "************" << G4endl << "*******************************************" << G4endl;
     }
-    void virtual PrintParameters() { PrintVirtualParameters(); }
+    virtual void PrintParameters() { PrintVirtualParameters(); }
 
   protected:
     // Proper messenger
@@ -120,7 +117,7 @@ class VRadiobiologicalQuantity
     G4bool fCalculated = false;
 
     // Output paths
-    G4String fPath;
+    G4String fPath{};
 
     // Boolean for calculation
     G4bool fCalculationEnabled = false;
@@ -128,4 +125,4 @@ class VRadiobiologicalQuantity
 
 }  // namespace RadioBio
 
-#endif
+#endif  // RADIOBIOLOGYVRADIOBIOLOGICALQUANTITY_H

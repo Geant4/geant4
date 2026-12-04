@@ -32,12 +32,11 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+#ifndef XRAYSPOPHYSICSLISTMESSENGER_H
+#define XRAYSPOPHYSICSLISTMESSENGER_H
 
-#ifndef XraySPOPhysicsListMessenger_h
-#define XraySPOPhysicsListMessenger_h 1
-
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class XraySPOPhysicsList;
 class G4UIdirectory;
@@ -45,16 +44,14 @@ class G4UIcmdWithAString;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class XraySPOPhysicsListMessenger: public G4UImessenger
+class XraySPOPhysicsListMessenger : public G4UImessenger
 {
   public:
-
     explicit XraySPOPhysicsListMessenger(XraySPOPhysicsList*);
     ~XraySPOPhysicsListMessenger() override = default;
     void SetNewValue(G4UIcommand*, G4String) override;
 
   private:
-
     XraySPOPhysicsList* fPhysicsList;
     G4UIdirectory* fPhysDir;
     G4UIcmdWithAString* fListCmd;

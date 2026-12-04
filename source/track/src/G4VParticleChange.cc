@@ -67,6 +67,25 @@ void G4VParticleChange::AddSecondary(G4Track* aTrack)
 }
 
 // --------------------------------------------------------------------
+void G4VParticleChange::UpdateStepLengthAndTime(G4Step* step)
+{
+  const G4double currentLength = step->GetStepLength();
+  if (currentLength > 0.0 && currentLength != theTrueStepLength)
+  {
+    const auto* pre = step->GetPreStepPoint();
+    auto* post = step->GetPostStepPoint();
+    const G4double correction = (theTrueStepLength - currentLength) / currentLength;
+
+    // Add the estimated time change for the extra distance due to MSC.
+    const G4double extraTime = correction * (post->GetLocalTime() - pre->GetLocalTime());
+    post->AddGlobalTime(extraTime);
+    post->AddLocalTime(extraTime);
+    post->AddProperTime(correction * (post->GetProperTime() - pre->GetProperTime()));
+  }
+  step->SetStepLength(theTrueStepLength);
+}
+
+// --------------------------------------------------------------------
 G4Step* G4VParticleChange::UpdateStepInfo(G4Step* pStep)
 {
   // Update the G4Step specific attributes

@@ -29,7 +29,7 @@
 // --------------------------------------------------------------
 //
 // Code developed by:
-// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues 
+// B. Tome, M.C. Espirito-Santo, A. Trindade, P. Rodrigues
 //
 //   **********************************************
 //   *        UltraRunAction.hh
@@ -37,11 +37,11 @@
 //
 //    RunAction class for Ultra; it has also a Messenger Class
 //
-#ifndef UltraRunAction_h
-#define UltraRunAction_h 1
+#ifndef ULTRARUNACTION_H
+#define ULTRARUNACTION_H
 
-#include "globals.hh"
 #include "G4UserRunAction.hh"
+#include "globals.hh"
 
 // forward declarations
 class G4Run;
@@ -49,20 +49,17 @@ class G4Run;
 class UltraRunAction : public G4UserRunAction
 {
   public:
+    UltraRunAction();
+    ~UltraRunAction();
 
-  UltraRunAction();
-  ~UltraRunAction();
-  
-public:
-  
-  void BeginOfRunAction(const G4Run* aRun);
-  void EndOfRunAction(const G4Run* aRun);  
+  public:
+    void BeginOfRunAction(const G4Run* aRun);
+    void EndOfRunAction(const G4Run* aRun);
 
-private:  
-  G4int saveRndm;
-  G4int luxury;
-  G4int seed;
-   
+  private:
+    G4int saveRndm;
+    G4int luxury;
+    G4int seed;
 };
 
-#endif 
+#endif

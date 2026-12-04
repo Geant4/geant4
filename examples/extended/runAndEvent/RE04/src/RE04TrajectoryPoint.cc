@@ -64,7 +64,8 @@ const std::map<G4String, G4AttDef>* RE04TrajectoryPoint::GetAttDefs() const
 {
   G4bool isNew;
   std::map<G4String, G4AttDef>* store = G4AttDefStore::GetInstance("RE04TrajectoryPoint", isNew);
-  if (isNew) {
+  if (isNew)
+  {
     G4String pos("Pos");
     (*store)[pos] = G4AttDef(pos, "Position", "Physics", "G4BestUnit", "G4ThreeVector");
     G4String mat("Mat");

@@ -94,8 +94,6 @@ namespace G4INCL {
 
       G4bool bringParticleInside(Particle * const p);
       
-      EventInfo theEventInfo;
-
       /** \brief Store the state of the particles before the interaction
        *
        * If the interaction cannot be realised for any reason, we will need to

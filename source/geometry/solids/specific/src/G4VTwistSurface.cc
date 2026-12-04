@@ -33,6 +33,7 @@
 #include "G4VTwistSurface.hh"
 
 #include "G4GeometryTolerance.hh"
+#include "G4VTwistSurfaceWorkspace.hh"
 
 #include <iomanip>
 
@@ -249,10 +250,43 @@ G4double G4VTwistSurface::DistanceToBoundary(G4int areacode, G4ThreeVector& xx,
 }
 
 //=====================================================================
+//* DistanceToSurface with workspace ----------------------------------
+
+G4int G4VTwistSurface::DistanceToSurface(const G4ThreeVector& gp, const G4ThreeVector& gv,
+                                         G4ThreeVector gxx[], G4double distance[], G4int areacode[],
+                                         G4bool isvalid[], ExactQueryWorkspace& workspace,
+                                         EValidate validate)
+{
+  return DistanceToSurfaceWithWorkspace(gp, gv, gxx, distance, areacode, isvalid, workspace,
+                                        validate);
+}
+
+G4int G4VTwistSurface::DistanceToSurfaceWithWorkspace(const G4ThreeVector& gp,
+                                                      const G4ThreeVector& gv, G4ThreeVector gxx[],
+                                                      G4double distance[], G4int areacode[],
+                                                      G4bool isvalid[], ExactQueryWorkspace&,
+                                                      EValidate validate)
+{
+  return DistanceToSurface(gp, gv, gxx, distance, areacode, isvalid, validate);
+}
+
+//=====================================================================
 //* DistanceToIn ------------------------------------------------------
 
 G4double G4VTwistSurface::DistanceToIn(const G4ThreeVector& gp, const G4ThreeVector& gv,
                                        G4ThreeVector& gxxbest)
+{
+  return DistanceToIn(gp, gv, gxxbest, nullptr);
+}
+
+G4double G4VTwistSurface::DistanceToIn(const G4ThreeVector& gp, const G4ThreeVector& gv,
+                                       G4ThreeVector& gxxbest, ExactQueryWorkspace& workspace)
+{
+  return DistanceToIn(gp, gv, gxxbest, &workspace);
+}
+
+G4double G4VTwistSurface::DistanceToIn(const G4ThreeVector& gp, const G4ThreeVector& gv,
+                                       G4ThreeVector& gxxbest, ExactQueryWorkspace* workspace)
 {
 #ifdef G4TWISTDEBUG
   G4cout << " ~~~~ G4VTwistSurface::DistanceToIn(p,v) - Start ~~~~" << G4endl;
@@ -267,20 +301,16 @@ G4double G4VTwistSurface::DistanceToIn(const G4ThreeVector& gp, const G4ThreeVec
   G4int areacode[G4VSURFACENXX];
   G4bool isvalid[G4VSURFACENXX];
 
-  for (G4int i = 0; i < G4VSURFACENXX; ++i)
-  {
-    distance[i] = kInfinity;
-    areacode[i] = sOutside;
-    isvalid[i] = false;
-  }
-
   G4double bestdistance = kInfinity;
 #ifdef G4TWISTDEBUG
   G4int besti = -1;
 #endif
   G4ThreeVector bestgxx(kInfinity, kInfinity, kInfinity);
 
-  G4int nxx = DistanceToSurface(gp, gv, gxx, distance, areacode, isvalid, kValidateWithTol);
+  const G4int nxx =
+    workspace != nullptr
+      ? DistanceToSurface(gp, gv, gxx, distance, areacode, isvalid, *workspace, kValidateWithTol)
+      : DistanceToSurface(gp, gv, gxx, distance, areacode, isvalid, kValidateWithTol);
 
   for (G4int i = 0; i < nxx; ++i)
   {
@@ -342,15 +372,12 @@ G4double G4VTwistSurface::DistanceToIn(const G4ThreeVector& gp, const G4ThreeVec
         G4int tmpareacode[G4VSURFACENXX];
         G4bool tmpisvalid[G4VSURFACENXX];
 
-        for (G4int l = 0; l < G4VSURFACENXX; ++l)
-        {
-          tmpdist[l] = kInfinity;
-          tmpareacode[l] = sOutside;
-          tmpisvalid[l] = false;
-        }
-
-        G4int tmpnxx = neighbours[j]->DistanceToSurface(gp, gv, tmpgxx, tmpdist, tmpareacode,
-                                                        tmpisvalid, kValidateWithTol);
+        const G4int tmpnxx =
+          workspace != nullptr
+            ? neighbours[j]->DistanceToSurface(gp, gv, tmpgxx, tmpdist, tmpareacode, tmpisvalid,
+                                               *workspace, kValidateWithTol)
+            : neighbours[j]->DistanceToSurface(gp, gv, tmpgxx, tmpdist, tmpareacode, tmpisvalid,
+                                               kValidateWithTol);
         G4ThreeVector neighbournormal;
 
         for (G4int k = 0; k < tmpnxx; ++k)
@@ -413,7 +440,7 @@ G4double G4VTwistSurface::DistanceToIn(const G4ThreeVector& gp, const G4ThreeVec
         if (distance[i] < bestdistance)
         {
           bestdistance = distance[i];
-          gxxbest = gxx[i];
+          bestgxx = gxx[i];
 #ifdef G4TWISTDEBUG
           besti = i;
           G4cout << "   G4VTwistSurface::DistanceToIn(p,v): "
@@ -455,6 +482,18 @@ G4double G4VTwistSurface::DistanceToIn(const G4ThreeVector& gp, const G4ThreeVec
 G4double G4VTwistSurface::DistanceToOut(const G4ThreeVector& gp, const G4ThreeVector& gv,
                                         G4ThreeVector& gxxbest)
 {
+  return DistanceToOut(gp, gv, gxxbest, nullptr);
+}
+
+G4double G4VTwistSurface::DistanceToOut(const G4ThreeVector& gp, const G4ThreeVector& gv,
+                                        G4ThreeVector& gxxbest, ExactQueryWorkspace& workspace)
+{
+  return DistanceToOut(gp, gv, gxxbest, &workspace);
+}
+
+G4double G4VTwistSurface::DistanceToOut(const G4ThreeVector& gp, const G4ThreeVector& gv,
+                                        G4ThreeVector& gxxbest, ExactQueryWorkspace* workspace)
+{
 #ifdef G4TWISTDEBUG
   G4cout << "~~~~~ G4VTwistSurface::DistanceToOut(p,v) - Start ~~~~" << G4endl;
   G4cout << "      Name : " << fName << G4endl;
@@ -468,17 +507,15 @@ G4double G4VTwistSurface::DistanceToOut(const G4ThreeVector& gp, const G4ThreeVe
   G4int areacode[G4VSURFACENXX];
   G4bool isvalid[G4VSURFACENXX];
 
-  for (G4int i = 0; i < G4VSURFACENXX; ++i)
-  {
-    distance[i] = kInfinity;
-    areacode[i] = sOutside;
-    isvalid[i] = false;
-  }
-
-  G4int nxx;
   G4double bestdistance = kInfinity;
+#ifdef G4TWISTDEBUG
+  G4int besti = -1;
+#endif
 
-  nxx = DistanceToSurface(gp, gv, gxx, distance, areacode, isvalid, kValidateWithTol);
+  const G4int nxx =
+    workspace != nullptr
+      ? DistanceToSurface(gp, gv, gxx, distance, areacode, isvalid, *workspace, kValidateWithTol)
+      : DistanceToSurface(gp, gv, gxx, distance, areacode, isvalid, kValidateWithTol);
 
   for (G4int i = 0; i < nxx; ++i)
   {
@@ -503,6 +540,9 @@ G4double G4VTwistSurface::DistanceToOut(const G4ThreeVector& gp, const G4ThreeVe
       {
         bestdistance = distance[i];
         gxxbest = gxx[i];
+#ifdef G4TWISTDEBUG
+        besti = i;
+#endif
       }
     }
   }
@@ -519,7 +559,7 @@ G4double G4VTwistSurface::DistanceToOut(const G4ThreeVector& gp, const G4ThreeVe
   else
   {
     G4cout << "~~ G4VTwistSurface::DistanceToOut(p,v) : return ~~" << G4endl;
-    G4cout << "      Name, i  : " << fName << " , " << i << G4endl;
+    G4cout << "      Name, i  : " << fName << " , " << besti << G4endl;
     G4cout << "      gxx[i]   : " << gxxbest << G4endl;
     G4cout << "      bestdist : " << bestdistance << G4endl;
     G4cout << "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~" << G4endl;

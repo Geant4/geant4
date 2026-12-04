@@ -97,7 +97,8 @@ Run::Run(DetectorConstruction* det, HistoManager* histoMgr)
 
   G4double r1 = 0.0;
   G4double r2 = fStepR;
-  for (G4int i = 0; i < fNBinsR; ++i) {
+  for (G4int i = 0; i < fNBinsR; ++i)
+  {
     fVolumeR[i] = cm * cm / (CLHEP::pi * (r2 * r2 - r1 * r1));
     r1 = r2;
     r2 += fStepR;
@@ -149,7 +150,8 @@ void Run::EndOfRun()
   // average
   G4cout << "========================================================" << G4endl;
   G4double x = (G4double)fNevt;
-  if (fNevt > 0) {
+  if (fNevt > 0)
+  {
     x = 1.0 / x;
   }
   G4double xe = x * (G4double)fNelec;
@@ -185,25 +187,31 @@ void Run::EndOfRun()
   G4cout << G4endl;
 
   G4double sum = 0.0;
-  for (G4int i = 0; i < fNBinsR; i++) {
+  for (G4int i = 0; i < fNBinsR; i++)
+  {
     fEdep[i] *= x;
     sum += fEdep[i];
   }
 
-  if (fAnalysisManager) {
-    if (fAnalysisManager->IsActive()) {
+  if (fAnalysisManager)
+  {
+    if (fAnalysisManager->IsActive())
+    {
       // normalise histograms
-      for (G4int i = 0; i < fNHisto; i++) {
+      for (G4int i = 0; i < fNHisto; i++)
+      {
         fAnalysisManager->GetH1(fHistoId[i])->scale(x);
       }
       G4double nr = fEdep[0];
-      if (nr > 0.0) {
+      if (nr > 0.0)
+      {
         nr = 1. / nr;
       }
       fAnalysisManager->GetH1(fHistoId[0])->scale(nr);
 
       nr = sum * fStepR;
-      if (nr > 0.0) {
+      if (nr > 0.0)
+      {
         nr = 1. / nr;
       }
       fAnalysisManager->GetH1(fHistoId[1])->scale(nr);
@@ -213,11 +221,13 @@ void Run::EndOfRun()
       fAnalysisManager->GetH1(fHistoId[4])->scale(1000.0 * cm3 * fVolumeR[0] / fStepZ);
 
       // Write histogram file
-      if (!fAnalysisManager->Write()) {
+      if (!fAnalysisManager->Write())
+      {
         G4Exception("Histo::Save()", "hist01", FatalException, "Cannot write ROOT file.");
       }
       G4cout << "### Histo::Save: Histograms are saved" << G4endl;
-      if (fAnalysisManager->CloseFile() && fVerbose) {
+      if (fAnalysisManager->CloseFile() && fVerbose)
+      {
         G4cout << "                 File is closed" << G4endl;
       }
     }
@@ -229,7 +239,8 @@ void Run::EndOfRun()
 void Run::AddTargetPhoton(const G4DynamicParticle* p)
 {
   ++fNgamTar;
-  if (fAnalysisManager) {
+  if (fAnalysisManager)
+  {
     fAnalysisManager->FillH1(fHistoId[5], p->GetKineticEnergy() / MeV, 1.0);
   }
 }
@@ -246,7 +257,8 @@ void Run::AddPhantomPhoton(const G4DynamicParticle*)
 void Run::AddTargetElectron(const G4DynamicParticle* p)
 {
   ++fNeTar;
-  if (fAnalysisManager) {
+  if (fAnalysisManager)
+  {
     fAnalysisManager->FillH1(fHistoId[8], p->GetKineticEnergy() / MeV, 1.0);
   }
 }
@@ -256,7 +268,8 @@ void Run::AddTargetElectron(const G4DynamicParticle* p)
 void Run::AddPhantomElectron(const G4DynamicParticle* p)
 {
   ++fNePh;
-  if (fAnalysisManager) {
+  if (fAnalysisManager)
+  {
     fAnalysisManager->FillH1(fHistoId[7], p->GetKineticEnergy() / MeV, 1.0);
   }
 }
@@ -272,9 +285,11 @@ void Run::ScoreNewTrack(const G4Track* aTrack)
   const G4DynamicParticle* dp = aTrack->GetDynamicParticle();
 
   // primary particle
-  if (0 == pid) {
+  if (0 == pid)
+  {
     ++fNevt;
-    if (fVerbose) {
+    if (fVerbose)
+    {
       G4ThreeVector pos = aTrack->GetVertexPosition();
       G4ThreeVector dir = aTrack->GetMomentumDirection();
       G4cout << "TrackingAction: Primary " << particle->GetParticleName()
@@ -283,38 +298,48 @@ void Run::ScoreNewTrack(const G4Track* aTrack)
     }
     // secondary electron
   }
-  else if (0 < pid && particle == fElectron) {
-    if (fVerbose) {
+  else if (0 < pid && particle == fElectron)
+  {
+    if (fVerbose)
+    {
       G4cout << "TrackingAction: Secondary electron " << G4endl;
     }
     AddElectron();
-    if (pv == fPhantom) {
+    if (pv == fPhantom)
+    {
       AddPhantomElectron(dp);
     }
-    else if (pv == fTarget1 || pv == fTarget2) {
+    else if (pv == fTarget1 || pv == fTarget2)
+    {
       AddTargetElectron(dp);
     }
 
     // secondary positron
   }
-  else if (0 < pid && particle == fPositron) {
-    if (fVerbose) {
+  else if (0 < pid && particle == fPositron)
+  {
+    if (fVerbose)
+    {
       G4cout << "TrackingAction: Secondary positron " << G4endl;
     }
     AddPositron();
 
     // secondary gamma
   }
-  else if (0 < pid && particle == fGamma) {
-    if (fVerbose) {
+  else if (0 < pid && particle == fGamma)
+  {
+    if (fVerbose)
+    {
       G4cout << "TrackingAction: Secondary gamma; parentID= " << pid
              << " E= " << aTrack->GetKineticEnergy() << G4endl;
     }
     AddPhoton();
-    if (pv == fPhantom) {
+    if (pv == fPhantom)
+    {
       AddPhantomPhoton(dp);
     }
-    else if (pv == fTarget1 || pv == fTarget2) {
+    else if (pv == fTarget1 || pv == fTarget2)
+    {
       AddTargetPhoton(dp);
     }
   }
@@ -327,15 +352,18 @@ void Run::AddPhantomGamma(G4double e, G4double r)
   e /= MeV;
   fSumR += e;
   G4int bin = (G4int)(e / fStepE);
-  if (bin >= fNBinsE) {
+  if (bin >= fNBinsE)
+  {
     bin = fNBinsE - 1;
   }
   fGammaE[bin] += e;
   G4int bin1 = (G4int)(r / fStepR);
-  if (bin1 >= fNBinsR) {
+  if (bin1 >= fNBinsR)
+  {
     bin1 = fNBinsR - 1;
   }
-  if (fAnalysisManager) {
+  if (fAnalysisManager)
+  {
     G4AnalysisManager::Instance()->FillH1(fHistoId[6], e, 1.0);
     G4AnalysisManager::Instance()->FillH1(fHistoId[9], r, e * fVolumeR[bin1]);
   }
@@ -348,49 +376,61 @@ void Run::AddPhantomStep(G4double edep, G4double r1, G4double z1, G4double r2, G
 {
   ++fNstep;
   G4int nzbin = (G4int)(z0 / fStepZ);
-  if (fVerbose) {
+  if (fVerbose)
+  {
     G4cout << "Histo: edep(MeV)= " << edep / MeV << " at binz= " << nzbin << " r1= " << r1
            << " z1= " << z1 << " r2= " << r2 << " z2= " << z2 << " r0= " << r0 << " z0= " << z0
            << G4endl;
   }
-  if (nzbin == fScoreBin) {
+  if (nzbin == fScoreBin)
+  {
     G4int bin = (G4int)(r0 / fStepR);
-    if (bin >= fNBinsR) {
+    if (bin >= fNBinsR)
+    {
       bin = fNBinsR - 1;
     }
     double w = edep * fVolumeR[bin];
     fEdep[bin] += w;
 
-    if (fAnalysisManager) {
+    if (fAnalysisManager)
+    {
       G4AnalysisManager::Instance()->FillH1(fHistoId[0], r0, w);
       G4AnalysisManager::Instance()->FillH1(fHistoId[1], r0, w);
       G4AnalysisManager::Instance()->FillH1(fHistoId[2], r0, w);
     }
   }
   G4int bin1 = (G4int)(z1 / fStepZ);
-  if (bin1 >= fNBinsZ) {
+  if (bin1 >= fNBinsZ)
+  {
     bin1 = fNBinsZ - 1;
   }
   G4int bin2 = (G4int)(z2 / fStepZ);
-  if (bin2 >= fNBinsZ) {
+  if (bin2 >= fNBinsZ)
+  {
     bin2 = fNBinsZ - 1;
   }
-  if (bin1 == bin2) {
-    if (fAnalysisManager) {
+  if (bin1 == bin2)
+  {
+    if (fAnalysisManager)
+    {
       G4AnalysisManager::Instance()->FillH1(fHistoId[3], z0, edep);
-      if (r1 < fStepR) {
+      if (r1 < fStepR)
+      {
         G4double w = edep;
-        if (r2 > fStepR) {
+        if (r2 > fStepR)
+        {
           w *= (fStepR - r1) / (r2 - r1);
         }
         G4AnalysisManager::Instance()->FillH1(fHistoId[4], z0, w);
       }
     }
   }
-  else {
+  else
+  {
     G4int bin;
 
-    if (bin2 < bin1) {
+    if (bin2 < bin1)
+    {
       bin = bin2;
       G4double z = z2;
       bin2 = bin1;
@@ -404,14 +444,17 @@ void Run::AddPhantomStep(G4double edep, G4double r1, G4double z1, G4double r2, G
     G4double dz = z2 - z1;
     G4double dr = r2 - r1;
     G4double rr2 = r1 + dr * (zz2 - zz1) / dz;
-    for (bin = bin1; bin <= bin2; bin++) {
-      if (fAnalysisManager) {
+    for (bin = bin1; bin <= bin2; bin++)
+    {
+      if (fAnalysisManager)
+      {
         G4double de = edep * (zz2 - zz1) / dz;
         G4double zf = (zz1 + zz2) * 0.5;
         {
           G4AnalysisManager::Instance()->FillH1(fHistoId[3], zf, de);
         }
-        if (rr1 < fStepR) {
+        if (rr1 < fStepR)
+        {
           G4double w = de;
           if (rr2 > fStepR) w *= (fStepR - rr1) / (rr2 - rr1);
           {

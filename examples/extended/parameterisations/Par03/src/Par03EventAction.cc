@@ -58,14 +58,16 @@ void Par03EventAction::EndOfEventAction(const G4Event* aEvent)
 {
   fTimer.Stop();
   // Get hits collection ID (only once)
-  if (fHitCollectionID == -1) {
+  if (fHitCollectionID == -1)
+  {
     fHitCollectionID = G4SDManager::GetSDMpointer()->GetCollectionID("hits");
   }
   // Get hits collection
   auto hitsCollection =
     static_cast<Par03HitsCollection*>(aEvent->GetHCofThisEvent()->GetHC(fHitCollectionID));
 
-  if (hitsCollection == nullptr) {
+  if (hitsCollection == nullptr)
+  {
     G4ExceptionDescription msg;
     msg << "Cannot access hitsCollection ID " << fHitCollectionID;
     G4Exception("Par03EventAction::GetHitsCollection()", "MyCode0001", FatalException, msg);
@@ -73,7 +75,8 @@ void Par03EventAction::EndOfEventAction(const G4Event* aEvent)
   // Get analysis manager
   auto analysisManager = G4AnalysisManager::Instance();
   // Retrieve only once detector dimensions
-  if (fCellSizeZ == 0) {
+  if (fCellSizeZ == 0)
+  {
     fCellSizeZ = fDetector->GetLength() / fDetector->GetNbOfLayers();
     fCellSizeRho = fDetector->GetRadius() / fDetector->GetNbOfRhoCells();
   }
@@ -102,13 +105,15 @@ void Par03EventAction::EndOfEventAction(const G4Event* aEvent)
   G4double tDistance = 0., rDistance = 0.;
   G4double tFirstMoment = 0., tSecondMoment = 0.;
   G4double rFirstMoment = 0., rSecondMoment = 0.;
-  for (size_t iHit = 0; iHit < hitsCollection->entries(); iHit++) {
+  for (size_t iHit = 0; iHit < hitsCollection->entries(); iHit++)
+  {
     hit = static_cast<Par03Hit*>(hitsCollection->GetHit(iHit));
     hitZ = hit->GetZid();
     hitRho = hit->GetRhoId();
     hitEn = hit->GetEdep();
     hitType = hit->GetType();
-    if (hitEn > 0) {
+    if (hitEn > 0)
+    {
       totalEnergy += hitEn;
       tDistance = hitZ * fCellSizeZ * cosDirection
                   + (hitRho * fCellSizeRho - primaryEntrance.perp()) * sinDirection;
@@ -131,12 +136,14 @@ void Par03EventAction::EndOfEventAction(const G4Event* aEvent)
   analysisManager->FillH1(7, rFirstMoment);
 
   // Second loop over hits to calculate second moments
-  for (size_t iHit = 0; iHit < hitsCollection->entries(); iHit++) {
+  for (size_t iHit = 0; iHit < hitsCollection->entries(); iHit++)
+  {
     hit = static_cast<Par03Hit*>(hitsCollection->GetHit(iHit));
     hitEn = hit->GetEdep();
     hitZ = hit->GetZid();
     hitRho = hit->GetRhoId();
-    if (hitEn > 0) {
+    if (hitEn > 0)
+    {
       tDistance = hitZ * fCellSizeZ * cosDirection
                   + (hitRho * fCellSizeRho - primaryEntrance.r()) * sinDirection;
       rDistance = hitZ * fCellSizeZ * (-sinDirection)

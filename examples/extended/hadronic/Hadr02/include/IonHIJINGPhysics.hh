@@ -39,8 +39,8 @@
 // ------------------------------------------------------------
 //
 
-#ifndef G4IonHIJINGPhysics_h
-#define G4IonHIJINGPhysics_h 1
+#ifndef G4IONHIJINGPHYSICS_H
+#define G4IONHIJINGPHYSICS_H
 
 #include "G4VHadronPhysics.hh"
 #include "globals.hh"

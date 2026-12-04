@@ -63,11 +63,13 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
   G4cout << "Volume size : " << G4BestUnit(world_sizeXYZ, "Length") << G4endl;
 
   G4double buffer;
-  if (fPBC) {
+  if (fPBC)
+  {
     G4cout << "PeriodicBoundaryCondition is applied " << G4endl;
     buffer = 0.01 * nanometer;
   }
-  else {
+  else
+  {
     buffer = 0;
     G4cout << "PeriodicBoundaryCondition is not applied " << G4endl;
   }
@@ -77,7 +79,8 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
   auto logicWorld = new G4LogicalVolume(solidWorld, water, "World");
 
-  if (fPBC) {
+  if (fPBC)
+  {
     auto pbb = std::make_unique<PeriodicBoundaryBuilder>();
     fpPBCLogicVolume = pbb->Construct(logicWorld);
   }
@@ -109,10 +112,12 @@ void DetectorConstruction::ConstructSDandField()
   mfDetector->RegisterPrimitive(gValues);
   G4SDManager::GetSDMpointer()->AddNewDetector(mfDetector);
   G4String SDName;
-  if (fPBC) {
+  if (fPBC)
+  {
     SDName = fpPBCLogicVolume->GetName();
   }
-  else {
+  else
+  {
     SDName = fpPhysWorld->GetName();
   }
   SetSensitiveDetector(SDName, mfDetector);

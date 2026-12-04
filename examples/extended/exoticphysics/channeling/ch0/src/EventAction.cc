@@ -71,9 +71,11 @@ void EventAction::EndOfEventAction(const G4Event* evt)
   ssd[1] = G4ThreeVector(0., 0., 0.);
   ssd[2] = G4ThreeVector(0., 0., 0.);
 
-  if (fSDHT_ID == -1) {
+  if (fSDHT_ID == -1)
+  {
     G4String sdName;
-    if (SDman->FindSensitiveDetector(sdName = "telescope", 0)) {
+    if (SDman->FindSensitiveDetector(sdName = "telescope", 0))
+    {
       fSDHT_ID = SDman->GetCollectionID(sdName = "telescope/collection");
     }
   }
@@ -81,20 +83,26 @@ void EventAction::EndOfEventAction(const G4Event* evt)
   SensitiveDetectorHitsCollection* sdht = 0;
   G4HCofThisEvent* hce = evt->GetHCofThisEvent();
 
-  if (hce) {
-    if (fSDHT_ID != -1) {
+  if (hce)
+  {
+    if (fSDHT_ID != -1)
+    {
       G4VHitsCollection* aHCSD = hce->GetHC(fSDHT_ID);
       sdht = (SensitiveDetectorHitsCollection*)(aHCSD);
     }
   }
 
   int bTotalHits = 0;
-  if (sdht) {
+  if (sdht)
+  {
     int n_hit_sd = sdht->entries();
-    for (int i2 = 0; i2 < 3; i2++) {
-      for (int i1 = 0; i1 < n_hit_sd; i1++) {
+    for (int i2 = 0; i2 < 3; i2++)
+    {
+      for (int i1 = 0; i1 < n_hit_sd; i1++)
+      {
         SensitiveDetectorHit* aHit = (*sdht)[i1];
-        if (aHit->GetLayerID() == i2) {
+        if (aHit->GetLayerID() == i2)
+        {
           ssd[i2] = aHit->GetWorldPos();
           bTotalHits++;
         }
@@ -102,7 +110,8 @@ void EventAction::EndOfEventAction(const G4Event* evt)
     }
   }
 
-  if (bTotalHits > 2) {
+  if (bTotalHits > 2)
+  {
     G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
     G4double angXin = (ssd[1].x() - ssd[0].x()) / (ssd[1].z() - ssd[0].z());
     G4double angYin = (ssd[1].y() - ssd[0].y()) / (ssd[1].z() - ssd[0].z());

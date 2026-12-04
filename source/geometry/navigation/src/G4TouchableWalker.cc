@@ -375,6 +375,16 @@ void G4TouchableWalker::DescendAllParameterised(G4PVParameterised* pv, G4int dep
       }
     }
   }
+  else
+  {
+    // A regular/phantom structure (e.g. G4PhantomParameterisation) is
+    // navigated via the flat ComputeMaterial(copyNo) form and deliberately
+    // does not recompute a solid/transformation/material per instance; do
+    // not attempt to expand it here. Give the visitor a single callback so
+    // it can record the coverage gap rather than silently seeing nothing.
+    auto touchable = GetTouchableHistoryHandle();
+    fVisitor.VisitRegularStructure(touchable, pv, nReplicas, depth);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -441,6 +451,13 @@ void G4TouchableWalker::DescendLogicalVolume(G4LogicalVolume* lv, G4int depth)
 
   auto touchable = GetTouchableHistoryHandle();
   fVisitor.EnterLogicalVolume(touchable, lv, depth);
+
+  if (!fVisitor.DescendInto(touchable, lv, depth))
+  {
+    // Visitor asked to prune this subtree: no daughter is visited and
+    // LeaveLogicalVolume() is not called for this logical volume.
+    return;
+  }
 
   const std::size_t nDaughters = lv->GetNoDaughters();
 

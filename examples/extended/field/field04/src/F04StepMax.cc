@@ -35,7 +35,8 @@
 
 F04StepMax::F04StepMax(const G4String& aName) : G4VDiscreteProcess(aName)
 {
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << GetProcessName() << " is created " << G4endl;
   }
 }

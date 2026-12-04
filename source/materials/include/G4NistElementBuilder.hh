@@ -60,57 +60,132 @@
 const G4int maxNumElements = 108;
 const G4int maxAbundance = 3500;
 
+/** Create and hold G4Elements defined from NIST data
+ *
+ *  Creates elements as requested using the tabulated data. These can then be fetched and used.
+ */
 class G4NistElementBuilder
 {
   public:
 
+    /**
+     * Constructor for G4NistElementBuilder
+     * @param vb Verbosity level
+     */
     explicit G4NistElementBuilder(G4int vb);
+    /** Destructor */
     ~G4NistElementBuilder() = default;
 
-    // Find or build a G4Element by atomic number
+    /** Get the NIST element with Atomic Number Z
+     *
+     * @param Z Atomic Number
+     * @return Pointer to the element, if it exists, else nullptr
+     */
     inline G4Element* FindElement(G4int Z) const;
+    /**
+     * Find or build an element by atomic number
+     * @param Z Atomic number
+     * @param buildIsotopes If true, build with isotope composition
+     * @return Pointer to the element
+     */
     G4Element* FindOrBuildElement(G4int Z, G4bool buildIsotopes = true);
 
-    // Find  or build a G4Element by symbol
+    /**
+     * Find or build an element by symbol
+     * @param symb Element symbol
+     * @param buildIsotopes If true, build with isotope composition
+     * @return Pointer to the element
+     */
     G4Element* FindOrBuildElement(const G4String& symb, G4bool buildIsotopes = true);
-    // print element information
+    /**
+     * Print element information
+     * @param Z Atomic number
+     */
     void PrintElement(G4int Z) const;
 
-    // Access to the vector of Geant4 predefined element names
+    /**
+     * Get the vector of Geant4 predefined element names
+     * @return Reference to vector of element symbols
+     */
     const std::vector<G4String>& GetElementNames() const;
 
-    // Get atomic number by element symbol
+    /**
+     * Get the atomic number from element symbol
+     * @param symb Element symbol
+     * @return Atomic number
+     */
     G4int GetZ(const G4String& symb) const;
 
-    // Get atomic weight in atomic units by element symbol
+    /**
+     * Get the atomic mass in atomic mass units by element symbol
+     * @param symb Element symbol
+     * @return Atomic mass in AMU
+     */
     G4double GetAtomicMassAmu(const G4String& symb) const;
 
-    // Get atomic weight in atomic units - mean mass in units of amu of an atom
-    // with electron shell for the natural isotope composition
+    /**
+     * Get the atomic mass in atomic mass units by atomic number
+     * Mean mass of an atom with electron shell for natural isotope composition
+     * @param Z Atomic number
+     * @return Atomic mass in AMU
+     */
     inline G4double GetAtomicMassAmu(G4int Z) const;
 
-    // Get mass of isotope without electron shell in Geant4 energy units
+    /**
+     * Get the mass of an isotope without electron shell in Geant4 energy units
+     * @param Z Atomic number
+     * @param N Number of nucleons
+     * @return Isotope mass
+     */
     inline G4double GetIsotopeMass(G4int Z, G4int N) const;
 
-    // Get mass in Geant4 energy units of an atom of a particular isotope
-    // with the electron shell
+    /**
+     * Get the atomic mass in Geant4 energy units with electron shell
+     * @param Z Atomic number
+     * @param N Number of nucleons
+     * @return Atomic mass
+     */
     inline G4double GetAtomicMass(G4int Z, G4int N) const;
 
-    // Get total ionisation energy of an atom
+    /**
+     * Get the total ionisation energy of an atom
+     * @param Z Atomic number
+     * @return Total electron binding energy
+     */
     inline G4double GetTotalElectronBindingEnergy(G4int Z) const;
 
-    // Get natural isotope abundance
+    /**
+     * Get the natural isotope abundance
+     * @param Z Atomic number
+     * @param N Number of nucleons
+     * @return Isotope abundance fraction
+     */
     inline G4double GetIsotopeAbundance(G4int Z, G4int N) const;
 
-    // Get N for the first natural isotope
+    /**
+     * Get the neutron number (N) for the first natural isotope
+     * @param Z Atomic number
+     * @return Number of neutrons
+     */
     inline G4int GetNistFirstIsotopeN(G4int Z) const;
 
-    // Get number of natural isotopes
+    /**
+     * Get the number of natural isotopes for an element
+     * @param Z Atomic number
+     * @return Number of isotopes
+     */
     inline G4int GetNumberOfNistIsotopes(G4int Z) const;
 
-    // Get max Z in the Geant4 element database
+    /**
+     * Get the maximum number of elements in the NIST database
+     * @return Maximum atomic number supported
+     */
     inline G4int GetMaxNumElements() const;
 
+    /**
+     * Set the verbosity level
+     * @param val Verbosity level
+     */
     inline void SetVerbose(G4int);
 
   private:
@@ -224,6 +299,10 @@ inline G4int G4NistElementBuilder::GetNumberOfNistIsotopes(G4int Z) const
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+/**
+ * Get the list of element symbols defined in NIST database
+ * @return Reference to vector of element symbols
+ */
 inline const std::vector<G4String>& G4NistElementBuilder::GetElementNames() const
 {
   return elmSymbol;
@@ -231,6 +310,10 @@ inline const std::vector<G4String>& G4NistElementBuilder::GetElementNames() cons
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+/**
+ * Get the maximum number of elements supported in NIST database
+ * @return Maximum element count (maximum Z + 1)
+ */
 inline G4int G4NistElementBuilder::GetMaxNumElements() const
 {
   return maxNumElements - 1;
@@ -238,6 +321,10 @@ inline G4int G4NistElementBuilder::GetMaxNumElements() const
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+/**
+ * Set the verbosity level
+ * @param val Verbosity level
+ */
 inline void G4NistElementBuilder::SetVerbose(G4int val)
 {
   verbose = val;
@@ -245,6 +332,11 @@ inline void G4NistElementBuilder::SetVerbose(G4int val)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+/** Get the NIST element with Atomic Number Z
+ *
+ * @param Z Atomic Number
+ * @return Pointer to the element, if it exists, else nullptr
+ */
 inline G4Element* G4NistElementBuilder::FindElement(G4int Z) const
 {
   const G4ElementTable* theElementTable = G4Element::GetElementTable();

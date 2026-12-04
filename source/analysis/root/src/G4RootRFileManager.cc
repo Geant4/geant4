@@ -33,8 +33,8 @@
 #include "G4RootHnRFileManager.hh"
 #include "G4RootRFileDef.hh"
 
-#include "tools/rroot/file"
-#include "toolx/zlib"
+#include "tools/rroot/file.hh"
+#include "toolx/zlib.hh"
 
 using namespace G4Analysis;
 using namespace tools;

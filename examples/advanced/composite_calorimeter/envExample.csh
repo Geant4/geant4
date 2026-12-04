@@ -11,7 +11,3 @@ setenv CCAL_GLOBALPATH     ./dataglobal
 setenv CCAL_GEOMPATH       ./datageom
 setenv CCAL_VISPATH        ./datavis
 # ---
-
-
-
-

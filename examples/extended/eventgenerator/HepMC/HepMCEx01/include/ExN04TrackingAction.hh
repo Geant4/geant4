@@ -26,8 +26,8 @@
 /// \file ExN04TrackingAction.hh
 /// \brief Definition of the ExN04TrackingAction class
 
-#ifndef ExN04TrackingAction_h
-#define ExN04TrackingAction_h 1
+#ifndef EXN04TRACKINGACTION_H
+#define EXN04TRACKINGACTION_H
 
 #include "G4UserTrackingAction.hh"
 

@@ -64,7 +64,8 @@ int main(int argc, char** argv)
 {
   // detect interactive mode (if no arguments) and define UI session
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -79,14 +80,17 @@ int main(int argc, char** argv)
   G4String physName = "";
 
   // Physics List name defined via 3nd argument
-  if (argc >= 3) {
+  if (argc >= 3)
+  {
     physName = argv[2];
   }
 
   // Physics List name defined via environment variable
-  if ("" == physName) {
+  if ("" == physName)
+  {
     char* path = std::getenv("PHYSLIST");
-    if (nullptr != path) {
+    if (nullptr != path)
+    {
       physName = G4String(path);
     }
   }
@@ -94,17 +98,20 @@ int main(int argc, char** argv)
   G4cout << "PhysicsList: " << physName << G4endl;
 
   // reference PhysicsList via its name
-  if ("" != physName && factory.IsReferencePhysList(physName)) {
+  if ("" != physName && factory.IsReferencePhysList(physName))
+  {
     phys = factory.GetReferencePhysList(physName);
   }
 
   // local Physics List
-  if (nullptr == phys) {
+  if (nullptr == phys)
+  {
     phys = new PhysicsList();
   }
 
   // optional change of overlap cascade/string
-  if (argc >= 5) {
+  if (argc >= 5)
+  {
     auto param = G4HadronicParameters::Instance();
     G4double e1 = CLHEP::GeV * std::strtod(argv[3], 0);
     G4double e2 = CLHEP::GeV * std::strtod(argv[4], 0);
@@ -114,7 +121,8 @@ int main(int argc, char** argv)
     param->SetMaxEnergyTransitionFTF_Cascade(e2);
   }
 
-  if (argc >= 6) {
+  if (argc >= 6)
+  {
     auto param = G4HadronicParameters::Instance();
     param->SetEnableNUDEX(true);
   }
@@ -134,14 +142,16 @@ int main(int argc, char** argv)
   // get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (ui) {
+  if (ui)
+  {
     // interactive mode
     visManager = new G4VisExecutive;
     visManager->Initialize();
     ui->SessionStart();
     delete ui;
   }
-  else {
+  else
+  {
     // batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];

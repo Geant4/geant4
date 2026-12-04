@@ -18,7 +18,7 @@
 #
 #/testem/gun/setDefault
 /gun/particle ion
-/gun/ion 6 12 
+/gun/ion 6 12
 /gun/energy 1200 MeV
 #
 /tracking/verbose 0

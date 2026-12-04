@@ -27,7 +27,7 @@
 // ------------------------------------------------------------
 //      GEANT 4 class header file
 //      CERN Geneva Switzerland
-//     
+//
 //
 //      ------------ GammaRayTelAnalysis  ------
 //           by R.Giannitrapani, F. Longo & G.Santin (30 nov 2000)
@@ -46,69 +46,67 @@
 // -------------------------------------------------------------------
 // Class description:
 // Example of analysis in a simulation application (histograms, ntuples etc.)
-// This class follows the singleton design pattern; 
-// it is responsible for the analysis management and algorithms 
+// This class follows the singleton design pattern;
+// it is responsible for the analysis management and algorithms
 //
 // -------------------------------------------------------------------//
 
-#ifndef GammaRayTelAnalysis_h 
-#define GammaRayTelAnalysis_h 1
+#ifndef GAMMARAYTELANALYSIS_H
+#  define GAMMARAYTELANALYSIS_H 1
 
-#include "globals.hh"
-#include <vector>
-#include "G4ThreeVector.hh"
-#include "G4AnalysisManager.hh"
+#  include "G4AnalysisManager.hh"
+#  include "G4ThreeVector.hh"
+#  include "globals.hh"
+
+#  include <vector>
 
 class GammaRayTelAnalysisMessenger;
 class GammaRayTelDetectorConstruction;
 
-class GammaRayTelAnalysis {
-public:
-	~GammaRayTelAnalysis();
+class GammaRayTelAnalysis
+{
+  public:
+    ~GammaRayTelAnalysis();
 
-	void BeginOfRun();
+    void BeginOfRun();
 
-	void EndOfRun();
+    void EndOfRun();
 
-	void EndOfEvent(G4int flag);
+    void EndOfEvent(G4int flag);
 
-	void Init();
+    void Init();
 
-	void Finish();
+    void Finish();
 
-	void SetHisto2DMode(G4String value) {
-		histo2DMode = value;
-	}
+    void SetHisto2DMode(G4String value) { histo2DMode = value; }
 
-	auto GetHisto2DMode() -> G4String {
-		return histo2DMode;
-	}
+    auto GetHisto2DMode() -> G4String { return histo2DMode; }
 
-	void InsertPositionXZ(G4double x, G4double z);
+    void InsertPositionXZ(G4double x, G4double z);
 
-	void InsertPositionYZ(G4double y, G4double z);
+    void InsertPositionYZ(G4double y, G4double z);
 
-	void InsertEnergy(G4double energy);
+    void InsertEnergy(G4double energy);
 
-	void InsertHits(G4int planeNumber);
+    void InsertHits(G4int planeNumber);
 
-	void setNtuple(G4double energy, G4int planeNumber, G4double x, G4double y, G4double z);
+    void setNtuple(G4double energy, G4int planeNumber, G4double x, G4double y, G4double z);
 
-	static auto getInstance() -> GammaRayTelAnalysis*;
+    static auto getInstance() -> GammaRayTelAnalysis*;
 
-private:
-	GammaRayTelAnalysis();
+  private:
+    GammaRayTelAnalysis();
 
-	void Plot();
+    void Plot();
 
-	static GammaRayTelAnalysis *instance;
+    static GammaRayTelAnalysis* instance;
 
-	const GammaRayTelDetectorConstruction *detector{nullptr};
+    const GammaRayTelDetectorConstruction* detector{nullptr};
 
-	G4String histo2DMode;
+    G4String histo2DMode;
 
-	G4String histogramFileName;
+    G4String histogramFileName;
 
-	GammaRayTelAnalysisMessenger *analysisMessenger;
+    GammaRayTelAnalysisMessenger* analysisMessenger;
 };
 #endif

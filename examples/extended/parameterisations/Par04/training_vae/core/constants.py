@@ -8,7 +8,7 @@ N_CELLS_Z = 45
 # Segmentation in the r,phi direction.
 N_CELLS_R = 18
 N_CELLS_PHI = 50
-# Cell size in the r and z directions 
+# Cell size in the r and z directions
 SIZE_R = 2.325
 SIZE_Z = 3.4
 

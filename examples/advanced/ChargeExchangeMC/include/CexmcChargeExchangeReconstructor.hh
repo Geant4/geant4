@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,397 +44,330 @@
 #ifndef CEXMC_CHARGE_EXCHANGE_RECONSTRUCTOR_HH
 #define CEXMC_CHARGE_EXCHANGE_RECONSTRUCTOR_HH
 
-#include "CexmcReconstructor.hh"
-#include "CexmcProductionModelData.hh"
 #include "CexmcCommon.hh"
+#include "CexmcProductionModelData.hh"
+#include "CexmcReconstructor.hh"
 
-class  CexmcChargeExchangeReconstructorMessenger;
-struct  CexmcEnergyDepositStore;
-class  CexmcProductionModel;
-class  CexmcParticleGun;
+class CexmcChargeExchangeReconstructorMessenger;
+struct CexmcEnergyDepositStore;
+class CexmcProductionModel;
+class CexmcParticleGun;
 
-
-class  CexmcChargeExchangeReconstructor : public CexmcReconstructor
+class CexmcChargeExchangeReconstructor : public CexmcReconstructor
 {
-    public:
-        CexmcChargeExchangeReconstructor(
-                                const CexmcProductionModel *  productionModel );
+  public:
+    CexmcChargeExchangeReconstructor(const CexmcProductionModel* productionModel);
 
-        ~CexmcChargeExchangeReconstructor();
+    ~CexmcChargeExchangeReconstructor();
 
-    public:
-        void  Reconstruct( const CexmcEnergyDepositStore *  edStore );
+  public:
+    void Reconstruct(const CexmcEnergyDepositStore* edStore);
 
-    public:
-        G4double  GetOutputParticleMass( void ) const;
+  public:
+    G4double GetOutputParticleMass(void) const;
 
-        G4double  GetNucleusOutputParticleMass( void ) const;
+    G4double GetNucleusOutputParticleMass(void) const;
 
-        const CexmcProductionModelData &  GetProductionModelData( void ) const;
+    const CexmcProductionModelData& GetProductionModelData(void) const;
 
-        void      UseTableMass( G4bool  on );
+    void UseTableMass(G4bool on);
 
-        void      UseMassCut( G4bool  on );
+    void UseMassCut(G4bool on);
 
-        void      SetMassCutOPCenter( G4double  value );
+    void SetMassCutOPCenter(G4double value);
 
-        void      SetMassCutNOPCenter( G4double  value );
+    void SetMassCutNOPCenter(G4double value);
 
-        void      SetMassCutOPWidth( G4double  value );
+    void SetMassCutOPWidth(G4double value);
 
-        void      SetMassCutNOPWidth( G4double  value );
+    void SetMassCutNOPWidth(G4double value);
 
-        void      SetMassCutEllipseAngle( G4double  value );
+    void SetMassCutEllipseAngle(G4double value);
 
-        void      UseAbsorbedEnergyCut( G4bool  on );
+    void UseAbsorbedEnergyCut(G4bool on);
 
-        void      SetAbsorbedEnergyCutCLCenter( G4double  value );
+    void SetAbsorbedEnergyCutCLCenter(G4double value);
 
-        void      SetAbsorbedEnergyCutCRCenter( G4double  value );
+    void SetAbsorbedEnergyCutCRCenter(G4double value);
 
-        void      SetAbsorbedEnergyCutCLWidth( G4double  value );
+    void SetAbsorbedEnergyCutCLWidth(G4double value);
 
-        void      SetAbsorbedEnergyCutCRWidth( G4double  value );
+    void SetAbsorbedEnergyCutCRWidth(G4double value);
 
-        void      SetAbsorbedEnergyCutEllipseAngle( G4double  value );
+    void SetAbsorbedEnergyCutEllipseAngle(G4double value);
 
-        void      SetExpectedMomentumAmp( G4double );
+    void SetExpectedMomentumAmp(G4double);
 
-        void      SetExpectedMomentumAmpDiff( G4double );
+    void SetExpectedMomentumAmpDiff(G4double);
 
-        void      SetEDCollectionAlgorithm( CexmcEDCollectionAlgoritm  value );
+    void SetEDCollectionAlgorithm(CexmcEDCollectionAlgoritm value);
 
-        void      SetupBeamParticle( void );
+    void SetupBeamParticle(void);
 
-        G4bool    IsTableMassUsed( void ) const;
+    G4bool IsTableMassUsed(void) const;
 
-        G4bool    IsMassCutUsed( void ) const;
+    G4bool IsMassCutUsed(void) const;
 
-        G4double  GetMassCutOPCenter( void ) const;
+    G4double GetMassCutOPCenter(void) const;
 
-        G4double  GetMassCutNOPCenter( void ) const;
+    G4double GetMassCutNOPCenter(void) const;
 
-        G4double  GetMassCutOPWidth( void ) const;
+    G4double GetMassCutOPWidth(void) const;
 
-        G4double  GetMassCutNOPWidth( void ) const;
+    G4double GetMassCutNOPWidth(void) const;
 
-        G4double  GetMassCutEllipseAngle( void ) const;
+    G4double GetMassCutEllipseAngle(void) const;
 
-        G4bool    HasMassCutTriggered( void ) const;
+    G4bool HasMassCutTriggered(void) const;
 
-        G4bool    IsAbsorbedEnergyCutUsed( void ) const;
+    G4bool IsAbsorbedEnergyCutUsed(void) const;
 
-        G4double  GetAbsorbedEnergyCutCLCenter( void ) const;
+    G4double GetAbsorbedEnergyCutCLCenter(void) const;
 
-        G4double  GetAbsorbedEnergyCutCRCenter( void ) const;
+    G4double GetAbsorbedEnergyCutCRCenter(void) const;
 
-        G4double  GetAbsorbedEnergyCutCLWidth( void ) const;
+    G4double GetAbsorbedEnergyCutCLWidth(void) const;
 
-        G4double  GetAbsorbedEnergyCutCRWidth( void ) const;
+    G4double GetAbsorbedEnergyCutCRWidth(void) const;
 
-        G4double  GetAbsorbedEnergyCutEllipseAngle( void ) const;
+    G4double GetAbsorbedEnergyCutEllipseAngle(void) const;
 
-        G4double  GetExpectedMomentumAmp( void ) const;
+    G4double GetExpectedMomentumAmp(void) const;
 
-        CexmcEDCollectionAlgoritm  GetEDCollectionAlgorithm( void ) const;
+    CexmcEDCollectionAlgoritm GetEDCollectionAlgorithm(void) const;
 
-        G4bool    HasAbsorbedEnergyCutTriggered( void ) const;
+    G4bool HasAbsorbedEnergyCutTriggered(void) const;
 
-        G4bool    HasFullTrigger( void ) const;
+    G4bool HasFullTrigger(void) const;
 
-    private:
-        G4double                   outputParticleMass;
+  private:
+    G4double outputParticleMass;
 
-        G4double                   nucleusOutputParticleMass;
+    G4double nucleusOutputParticleMass;
 
-    private:
-        CexmcProductionModelData   productionModelData;
+  private:
+    CexmcProductionModelData productionModelData;
 
-    private:
-        G4bool                     useTableMass;
+  private:
+    G4bool useTableMass;
 
-        G4bool                     useMassCut;
+    G4bool useMassCut;
 
-        G4double                   massCutOPCenter;
+    G4double massCutOPCenter;
 
-        G4double                   massCutNOPCenter;
+    G4double massCutNOPCenter;
 
-        G4double                   massCutOPWidth;
+    G4double massCutOPWidth;
 
-        G4double                   massCutNOPWidth;
+    G4double massCutNOPWidth;
 
-        G4double                   massCutEllipseAngle;
+    G4double massCutEllipseAngle;
 
-        G4bool                     useAbsorbedEnergyCut;
+    G4bool useAbsorbedEnergyCut;
 
-        G4double                   absorbedEnergyCutCLCenter;
+    G4double absorbedEnergyCutCLCenter;
 
-        G4double                   absorbedEnergyCutCRCenter;
+    G4double absorbedEnergyCutCRCenter;
 
-        G4double                   absorbedEnergyCutCLWidth;
+    G4double absorbedEnergyCutCLWidth;
 
-        G4double                   absorbedEnergyCutCRWidth;
+    G4double absorbedEnergyCutCRWidth;
 
-        G4double                   absorbedEnergyCutEllipseAngle;
+    G4double absorbedEnergyCutEllipseAngle;
 
-        G4double                   expectedMomentumAmp;
+    G4double expectedMomentumAmp;
 
-        CexmcEDCollectionAlgoritm  edCollectionAlgorithm;
+    CexmcEDCollectionAlgoritm edCollectionAlgorithm;
 
-    private:
-        G4bool                     hasMassCutTriggered;
+  private:
+    G4bool hasMassCutTriggered;
 
-        G4bool                     hasAbsorbedEnergyCutTriggered;
+    G4bool hasAbsorbedEnergyCutTriggered;
 
-    private:
-        G4bool                                       beamParticleIsInitialized;
+  private:
+    G4bool beamParticleIsInitialized;
 
-        CexmcParticleGun *                           particleGun;
+    CexmcParticleGun* particleGun;
 
-        CexmcChargeExchangeReconstructorMessenger *  messenger;
+    CexmcChargeExchangeReconstructorMessenger* messenger;
 };
 
-
-inline G4double  CexmcChargeExchangeReconstructor::GetOutputParticleMass(
-                                                                    void ) const
+inline G4double CexmcChargeExchangeReconstructor::GetOutputParticleMass(void) const
 {
-    return outputParticleMass;
+  return outputParticleMass;
 }
 
-
-inline G4double  CexmcChargeExchangeReconstructor::GetNucleusOutputParticleMass(
-                                                                    void ) const
+inline G4double CexmcChargeExchangeReconstructor::GetNucleusOutputParticleMass(void) const
 {
-    return nucleusOutputParticleMass;
+  return nucleusOutputParticleMass;
 }
 
-
-inline const CexmcProductionModelData &
-        CexmcChargeExchangeReconstructor::GetProductionModelData( void ) const
+inline const CexmcProductionModelData&
+CexmcChargeExchangeReconstructor::GetProductionModelData(void) const
 {
-    return productionModelData;
+  return productionModelData;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::UseTableMass( G4bool  on )
+inline void CexmcChargeExchangeReconstructor::UseTableMass(G4bool on)
 {
-    useTableMass = on;
+  useTableMass = on;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::UseMassCut( G4bool  on )
+inline void CexmcChargeExchangeReconstructor::UseMassCut(G4bool on)
 {
-    useMassCut = on;
+  useMassCut = on;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::SetMassCutOPCenter(
-                                                            G4double  value )
+inline void CexmcChargeExchangeReconstructor::SetMassCutOPCenter(G4double value)
 {
-    massCutOPCenter = value;
+  massCutOPCenter = value;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::SetMassCutNOPCenter(
-                                                            G4double  value )
+inline void CexmcChargeExchangeReconstructor::SetMassCutNOPCenter(G4double value)
 {
-    massCutNOPCenter = value;
+  massCutNOPCenter = value;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::SetMassCutOPWidth(
-                                                            G4double  value )
+inline void CexmcChargeExchangeReconstructor::SetMassCutOPWidth(G4double value)
 {
-    massCutOPWidth = value;
+  massCutOPWidth = value;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::SetMassCutNOPWidth(
-                                                            G4double  value )
+inline void CexmcChargeExchangeReconstructor::SetMassCutNOPWidth(G4double value)
 {
-    massCutNOPWidth = value;
+  massCutNOPWidth = value;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::SetMassCutEllipseAngle(
-                                                            G4double  value )
+inline void CexmcChargeExchangeReconstructor::SetMassCutEllipseAngle(G4double value)
 {
-    massCutEllipseAngle = value;
+  massCutEllipseAngle = value;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::UseAbsorbedEnergyCut(
-                                                                G4bool  on )
+inline void CexmcChargeExchangeReconstructor::UseAbsorbedEnergyCut(G4bool on)
 {
-    useAbsorbedEnergyCut = on;
+  useAbsorbedEnergyCut = on;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::SetAbsorbedEnergyCutCLCenter(
-                                                            G4double  value )
+inline void CexmcChargeExchangeReconstructor::SetAbsorbedEnergyCutCLCenter(G4double value)
 {
-    absorbedEnergyCutCLCenter = value;
+  absorbedEnergyCutCLCenter = value;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::SetAbsorbedEnergyCutCRCenter(
-                                                            G4double  value )
+inline void CexmcChargeExchangeReconstructor::SetAbsorbedEnergyCutCRCenter(G4double value)
 {
-    absorbedEnergyCutCRCenter = value;
+  absorbedEnergyCutCRCenter = value;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::SetAbsorbedEnergyCutCLWidth(
-                                                            G4double  value )
+inline void CexmcChargeExchangeReconstructor::SetAbsorbedEnergyCutCLWidth(G4double value)
 {
-    absorbedEnergyCutCLWidth = value;
+  absorbedEnergyCutCLWidth = value;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::SetAbsorbedEnergyCutCRWidth(
-                                                            G4double  value )
+inline void CexmcChargeExchangeReconstructor::SetAbsorbedEnergyCutCRWidth(G4double value)
 {
-    absorbedEnergyCutCRWidth = value;
+  absorbedEnergyCutCRWidth = value;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::SetAbsorbedEnergyCutEllipseAngle(
-                                                            G4double  value )
+inline void CexmcChargeExchangeReconstructor::SetAbsorbedEnergyCutEllipseAngle(G4double value)
 {
-    absorbedEnergyCutEllipseAngle = value;
+  absorbedEnergyCutEllipseAngle = value;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::SetExpectedMomentumAmp(
-                                                            G4double  value )
+inline void CexmcChargeExchangeReconstructor::SetExpectedMomentumAmp(G4double value)
 {
-    expectedMomentumAmp = value;
+  expectedMomentumAmp = value;
 }
 
-
-inline void  CexmcChargeExchangeReconstructor::SetEDCollectionAlgorithm(
-                                            CexmcEDCollectionAlgoritm  value )
+inline void
+CexmcChargeExchangeReconstructor::SetEDCollectionAlgorithm(CexmcEDCollectionAlgoritm value)
 {
-    edCollectionAlgorithm = value;
+  edCollectionAlgorithm = value;
 }
 
-
-inline G4bool  CexmcChargeExchangeReconstructor::IsTableMassUsed( void ) const
+inline G4bool CexmcChargeExchangeReconstructor::IsTableMassUsed(void) const
 {
-    return useTableMass;
+  return useTableMass;
 }
 
-
-inline G4bool  CexmcChargeExchangeReconstructor::IsMassCutUsed( void ) const
+inline G4bool CexmcChargeExchangeReconstructor::IsMassCutUsed(void) const
 {
-    return useMassCut;
+  return useMassCut;
 }
 
-
-inline G4double  CexmcChargeExchangeReconstructor::GetMassCutOPCenter( void )
-                                                                        const
+inline G4double CexmcChargeExchangeReconstructor::GetMassCutOPCenter(void) const
 {
-    return massCutOPCenter;
+  return massCutOPCenter;
 }
 
-
-inline G4double  CexmcChargeExchangeReconstructor::GetMassCutNOPCenter( void )
-                                                                        const
+inline G4double CexmcChargeExchangeReconstructor::GetMassCutNOPCenter(void) const
 {
-    return massCutNOPCenter;
+  return massCutNOPCenter;
 }
 
-
-inline G4double  CexmcChargeExchangeReconstructor::GetMassCutOPWidth( void )
-                                                                        const
+inline G4double CexmcChargeExchangeReconstructor::GetMassCutOPWidth(void) const
 {
-    return massCutOPWidth;
+  return massCutOPWidth;
 }
 
-
-inline G4double  CexmcChargeExchangeReconstructor::GetMassCutNOPWidth( void )
-                                                                        const
+inline G4double CexmcChargeExchangeReconstructor::GetMassCutNOPWidth(void) const
 {
-    return massCutNOPWidth;
+  return massCutNOPWidth;
 }
 
-
-inline G4double  CexmcChargeExchangeReconstructor::GetMassCutEllipseAngle(
-                                                                    void ) const
+inline G4double CexmcChargeExchangeReconstructor::GetMassCutEllipseAngle(void) const
 {
-    return massCutEllipseAngle;
+  return massCutEllipseAngle;
 }
 
-
-inline G4bool  CexmcChargeExchangeReconstructor::HasMassCutTriggered( void )
-                                                                        const
+inline G4bool CexmcChargeExchangeReconstructor::HasMassCutTriggered(void) const
 {
-    return hasMassCutTriggered;
+  return hasMassCutTriggered;
 }
 
-
-inline G4bool  CexmcChargeExchangeReconstructor::IsAbsorbedEnergyCutUsed( void )
-                                                                        const
+inline G4bool CexmcChargeExchangeReconstructor::IsAbsorbedEnergyCutUsed(void) const
 {
-    return useAbsorbedEnergyCut;
+  return useAbsorbedEnergyCut;
 }
 
-
-inline G4double  CexmcChargeExchangeReconstructor::GetAbsorbedEnergyCutCLCenter(
-                                                                    void ) const
+inline G4double CexmcChargeExchangeReconstructor::GetAbsorbedEnergyCutCLCenter(void) const
 {
-    return absorbedEnergyCutCLCenter;
+  return absorbedEnergyCutCLCenter;
 }
 
-
-inline G4double  CexmcChargeExchangeReconstructor::GetAbsorbedEnergyCutCRCenter(
-                                                                    void ) const
+inline G4double CexmcChargeExchangeReconstructor::GetAbsorbedEnergyCutCRCenter(void) const
 {
-    return absorbedEnergyCutCRCenter;
+  return absorbedEnergyCutCRCenter;
 }
 
-
-inline G4double  CexmcChargeExchangeReconstructor::GetAbsorbedEnergyCutCLWidth(
-                                                                    void ) const
+inline G4double CexmcChargeExchangeReconstructor::GetAbsorbedEnergyCutCLWidth(void) const
 {
-    return absorbedEnergyCutCLWidth;
+  return absorbedEnergyCutCLWidth;
 }
 
-
-inline G4double  CexmcChargeExchangeReconstructor::GetAbsorbedEnergyCutCRWidth(
-                                                                    void ) const
+inline G4double CexmcChargeExchangeReconstructor::GetAbsorbedEnergyCutCRWidth(void) const
 {
-    return absorbedEnergyCutCRWidth;
+  return absorbedEnergyCutCRWidth;
 }
 
-
-inline G4double  CexmcChargeExchangeReconstructor::
-                                GetAbsorbedEnergyCutEllipseAngle( void ) const
+inline G4double CexmcChargeExchangeReconstructor::GetAbsorbedEnergyCutEllipseAngle(void) const
 {
-    return absorbedEnergyCutEllipseAngle;
+  return absorbedEnergyCutEllipseAngle;
 }
 
-
-inline G4double  CexmcChargeExchangeReconstructor::GetExpectedMomentumAmp(
-                                                                    void ) const
+inline G4double CexmcChargeExchangeReconstructor::GetExpectedMomentumAmp(void) const
 {
-    return expectedMomentumAmp;
+  return expectedMomentumAmp;
 }
 
-
-inline CexmcEDCollectionAlgoritm  CexmcChargeExchangeReconstructor::
-                                GetEDCollectionAlgorithm( void ) const
+inline CexmcEDCollectionAlgoritm
+CexmcChargeExchangeReconstructor::GetEDCollectionAlgorithm(void) const
 {
-    return edCollectionAlgorithm;
+  return edCollectionAlgorithm;
 }
 
-
-inline G4bool  CexmcChargeExchangeReconstructor::HasAbsorbedEnergyCutTriggered(
-                                                                    void ) const
+inline G4bool CexmcChargeExchangeReconstructor::HasAbsorbedEnergyCutTriggered(void) const
 {
-    return hasAbsorbedEnergyCutTriggered;
+  return hasAbsorbedEnergyCutTriggered;
 }
-
 
 #endif
-

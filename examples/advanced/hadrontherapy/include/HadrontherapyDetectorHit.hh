@@ -26,64 +26,69 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyDetectorHit_h
-#define HadrontherapyDetectorHit_h 1
+#ifndef HADRONTHERAPYDETECTORHIT_H
+#define HADRONTHERAPYDETECTORHIT_H
 
-
-#include "G4VHit.hh"
-#include "G4THitsCollection.hh"
 #include "G4Allocator.hh"
-
+#include "G4THitsCollection.hh"
+#include "G4VHit.hh"
 
 class HadrontherapyDetectorHit : public G4VHit
 {
-public:
-  HadrontherapyDetectorHit();
-  HadrontherapyDetectorHit(const HadrontherapyDetectorHit&);
-  virtual ~HadrontherapyDetectorHit();
- 
- 
-  const HadrontherapyDetectorHit& operator=(const HadrontherapyDetectorHit&);
- 
-  G4bool operator==(const HadrontherapyDetectorHit&) const;
+  public:
+    HadrontherapyDetectorHit();
+    HadrontherapyDetectorHit(const HadrontherapyDetectorHit&);
+    virtual ~HadrontherapyDetectorHit();
 
-//******************************MT
-inline void* operator new(size_t);
-inline void operator delete(void*);
-//******************************MT
+    const HadrontherapyDetectorHit& operator=(const HadrontherapyDetectorHit&);
 
-private:
-  G4int xHitID; // Hit x voxel 
-  G4int zHitID; // Hit z voxel
-  G4int yHitID; // Hit y voxel 
-  G4double energyDeposit; // Energy deposit associated with the hit
+    G4bool operator==(const HadrontherapyDetectorHit&) const;
 
-public:
-  // Methods to get the information - energy deposit and associated
-  // position in the phantom - of the hits stored in the hits collection  
- 
-  inline G4int GetXID() // Get x index of the voxel 
-  {return xHitID;}
+    //******************************MT
+    inline void* operator new(size_t);
+    inline void operator delete(void*);
+    //******************************MT
 
-  inline G4int GetZID() // Get y index of the voxel   
-  {return zHitID;}
+  private:
+    G4int xHitID;  // Hit x voxel
+    G4int zHitID;  // Hit z voxel
+    G4int yHitID;  // Hit y voxel
+    G4double energyDeposit;  // Energy deposit associated with the hit
 
-  inline G4int GetYID() // Get z index of the voxel  
-  {return yHitID;}
-   
-  inline G4double GetEdep() // Get energy deposit
-  {return energyDeposit;}
- 
-  // Methods to store the information of the hit ( energy deposit, position in the phantom )
-  // in the hits collection
+  public:
+    // Methods to get the information - energy deposit and associated
+    // position in the phantom - of the hits stored in the hits collection
 
-  inline void SetEdepAndPosition(G4int xx, G4int yy, G4int zz, G4double eDep)
-  {
-    xHitID = xx;
-    yHitID = yy;
-    zHitID = zz;
-    energyDeposit = eDep;
-  }
+    inline G4int GetXID()  // Get x index of the voxel
+    {
+      return xHitID;
+    }
+
+    inline G4int GetZID()  // Get y index of the voxel
+    {
+      return zHitID;
+    }
+
+    inline G4int GetYID()  // Get z index of the voxel
+    {
+      return yHitID;
+    }
+
+    inline G4double GetEdep()  // Get energy deposit
+    {
+      return energyDeposit;
+    }
+
+    // Methods to store the information of the hit ( energy deposit, position in the phantom )
+    // in the hits collection
+
+    inline void SetEdepAndPosition(G4int xx, G4int yy, G4int zz, G4double eDep)
+    {
+      xHitID = xx;
+      yHitID = yy;
+      zHitID = zz;
+      energyDeposit = eDep;
+    }
 };
 
 typedef G4THitsCollection<HadrontherapyDetectorHit> HadrontherapyDetectorHitsCollection;
@@ -93,23 +98,20 @@ extern G4ThreadLocal G4Allocator<HadrontherapyDetectorHit>* HadrontherapyDetecto
 
 inline void* HadrontherapyDetectorHit::operator new(size_t)
 {
- 
-  
- if(!HadrontherapyDetectorHitAllocator) 
-  HadrontherapyDetectorHitAllocator= new G4Allocator<HadrontherapyDetectorHit>;
- void *aHit;
+  if (!HadrontherapyDetectorHitAllocator)
+    HadrontherapyDetectorHitAllocator = new G4Allocator<HadrontherapyDetectorHit>;
+  void* aHit;
 
- aHit = (void *) HadrontherapyDetectorHitAllocator->MallocSingle();
- return aHit;
-
+  aHit = (void*)HadrontherapyDetectorHitAllocator->MallocSingle();
+  return aHit;
 }
 
-inline void HadrontherapyDetectorHit::operator delete(void *aHit)
+inline void HadrontherapyDetectorHit::operator delete(void* aHit)
 {
-if(!HadrontherapyDetectorHitAllocator) 
-  HadrontherapyDetectorHitAllocator= new G4Allocator<HadrontherapyDetectorHit>;
+  if (!HadrontherapyDetectorHitAllocator)
+    HadrontherapyDetectorHitAllocator = new G4Allocator<HadrontherapyDetectorHit>;
 
-HadrontherapyDetectorHitAllocator->FreeSingle((HadrontherapyDetectorHit*) aHit);
+  HadrontherapyDetectorHitAllocator->FreeSingle((HadrontherapyDetectorHit*)aHit);
 }
 
 #endif

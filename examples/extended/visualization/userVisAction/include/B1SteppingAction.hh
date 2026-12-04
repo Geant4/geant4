@@ -26,8 +26,8 @@
 /// \file B1SteppingAction.hh
 /// \brief Definition of the B1SteppingAction class
 
-#ifndef B1SteppingAction_h
-#define B1SteppingAction_h 1
+#ifndef B1STEPPINGACTION_H
+#define B1STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"

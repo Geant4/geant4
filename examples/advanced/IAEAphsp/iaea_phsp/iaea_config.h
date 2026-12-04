@@ -76,5 +76,3 @@ typedef long long IAEA_I64;
 #endif
 
 #endif
-
-

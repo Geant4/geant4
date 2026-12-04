@@ -98,7 +98,7 @@ List of fixes included in this public patch since the public release 10.3.p01:
       o G4LowEPPolarizedComptonModel: fixed FPE in comptation of std::acos().
       o Fixed compilation warnings on gcc-7.1.
     + standard:
-      o G4UniversalFluctuation: fixed numerical problem for sampling 
+      o G4UniversalFluctuation: fixed numerical problem for sampling
         low-energy anti-protons with very small steps.
       o G4NuclearStopping, G4ICRU49NuclearStoppingModel: fixed nuclear
         stopping power computation addressed in Hypernews post #1595 in the
@@ -125,12 +125,12 @@ List of fixes included in this public patch since the public release 10.3.p01:
     + models/de_excitation:
       o G4DeexPrecoParameters: disabled parameter change in G4_Idle state,
         only G4_PreInit is allowed; disabled correlated gamma;
-        set default time limit to 1000s (if radioactive decay is enabled this 
-        time may be set to the limit of the G4NuclideTable), this allows do 
+        set default time limit to 1000s (if radioactive decay is enabled this
+        time may be set to the limit of the G4NuclideTable), this allows do
         not create extra isomeres if radioactive decay is not included in the
         physics list
-      o G4LevelReader, G4LevelManager, G4PhotonEvaporation: for stable states 
-        (ground state isotopes) set life time to "-1"; changed all checks 
+      o G4LevelReader, G4LevelManager, G4PhotonEvaporation: for stable states
+        (ground state isotopes) set life time to "-1"; changed all checks
         accordingly.
       o G4LevelReader: issue fatal exception if data file is not open.
         Addressing problem report #1942.
@@ -175,7 +175,7 @@ List of fixes included in this public patch since the public release 10.3.p01:
     + extended/biasing/B02:
       o Removed unnecessary clearing of sampling.
     + extended/biasing/B03:
-      o B03PhysicsList: removed obsolete unnecessary instantiation of 
+      o B03PhysicsList: removed obsolete unnecessary instantiation of
         de-excitation sub-models.
       o Removed unnecessary clearing of sampling.
     + extended/eventgenerator/HepMC/MCTruth:
@@ -206,7 +206,7 @@ List of fixes included in this public patch since the public release 10.3.p01:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.3.p01.
   o  Technical notes distributed for release 10.3 are also applicable and

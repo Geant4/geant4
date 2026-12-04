@@ -67,7 +67,8 @@ ExN04PrimaryGeneratorMessenger::~ExN04PrimaryGeneratorMessenger()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void ExN04PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValues)
 {
-  if (command == fSelect) {
+  if (command == fSelect)
+  {
     fPrimaryAction->SetGenerator(newValues);
     G4cout << "current generator type: " << fPrimaryAction->GetGeneratorName() << G4endl;
   }
@@ -77,7 +78,8 @@ void ExN04PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String 
 G4String ExN04PrimaryGeneratorMessenger::GetCurrentValue(G4UIcommand* command)
 {
   G4String cv, st;
-  if (command == fSelect) {
+  if (command == fSelect)
+  {
     cv = fPrimaryAction->GetGeneratorName();
   }
 

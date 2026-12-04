@@ -27,45 +27,45 @@
 /// \file ChemGeoImporthh
 /// \brief Definition of the ChemGeoImport class
 
-#ifndef ChemGeoImport_HH
-#define ChemGeoImport_HH
-
-#include <map>
-#include <fstream>
-#include <algorithm>
-#include <set>
-
-#include "G4String.hh"
-#include "G4ThreeVector.hh"
-#include "G4Orb.hh"
-#include "G4VSolid.hh"
-#include "G4Box.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4SubtractionSolid.hh"
-#include "G4LogicalVolume.hh"
-#include "G4PVPlacement.hh"
-#include "G4NistManager.hh"
-#include "G4VisAttributes.hh"
-#include "G4H2O.hh"
-#include "G4Electron_aq.hh"
-#include "G4Scheduler.hh"
+#ifndef CHEMGEOIMPORT_HH
+#define CHEMGEOIMPORT_HH
 
 #include "UserMoleculeGun.hh"
+
+#include "G4Box.hh"
+#include "G4Electron_aq.hh"
+#include "G4H2O.hh"
+#include "G4LogicalVolume.hh"
+#include "G4NistManager.hh"
+#include "G4Orb.hh"
+#include "G4PVPlacement.hh"
+#include "G4Scheduler.hh"
+#include "G4String.hh"
+#include "G4SubtractionSolid.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "G4VSolid.hh"
+#include "G4VisAttributes.hh"
+
+#include <algorithm>
+#include <fstream>
+#include <map>
+#include <set>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 struct ChemMolecule
 {
-    ChemMolecule(G4String name, G4int copyNumber, G4ThreeVector position,
-                G4int strand, G4int state, G4int electronicLevel, G4int trackId)
+    ChemMolecule(G4String name, G4int copyNumber, G4ThreeVector position, G4int strand, G4int state,
+                 G4int electronicLevel, G4int trackId)
     {
-        fName = name;
-        fCopyNumber = copyNumber;
-        fPosition = position;
-        fStrand = strand;
-        fState = state;
-        fElectronicLevel = electronicLevel;
-        fTrackId = trackId;
+      fName = name;
+      fCopyNumber = copyNumber;
+      fPosition = position;
+      fStrand = strand;
+      fState = state;
+      fElectronicLevel = electronicLevel;
+      fTrackId = trackId;
     }
 
     ~ChemMolecule() {}
@@ -82,12 +82,9 @@ struct ChemMolecule
 
     friend G4bool operator==(const ChemMolecule& lhs, const ChemMolecule& rhs)
     {
-        return (lhs.fName == rhs.fName
-                && lhs.fCopyNumber == rhs.fCopyNumber
-                && lhs.fStrand == rhs.fStrand
-                && lhs.fState == rhs.fState
-                && lhs.fElectronicLevel == rhs.fElectronicLevel
-                && lhs.fTrackId == rhs.fTrackId);
+      return (lhs.fName == rhs.fName && lhs.fCopyNumber == rhs.fCopyNumber
+              && lhs.fStrand == rhs.fStrand && lhs.fState == rhs.fState
+              && lhs.fElectronicLevel == rhs.fElectronicLevel && lhs.fTrackId == rhs.fTrackId);
     }
 };
 
@@ -95,14 +92,14 @@ struct ChemMolecule
 
 class ChemGeoImport
 {
-public:
+  public:
     ChemGeoImport();
     ~ChemGeoImport();
 
-    void SetFactor(double factor){fFactor=factor;}
-    G4double GetFactor() const {return fFactor;}
+    void SetFactor(double factor) { fFactor = factor; }
+    G4double GetFactor() const { return fFactor; }
 
-    G4double GetSize() const {return fSize;}
+    G4double GetSize() const { return fSize; }
 
     void ParseFiles(const G4String& chemInputFile);
 
@@ -111,8 +108,9 @@ public:
 
     void Reset();
     G4String GetVoxelDefFilePath(G4String bareName);
-    G4bool IsFileParsed() {return fIsParsed;}
-private:
+    G4bool IsFileParsed() { return fIsParsed; }
+
+  private:
     G4bool fIsParsed{false};
 
     // Factor to scale the geometry
@@ -139,4 +137,4 @@ private:
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#endif // ChemGeoImport_HH
+#endif  // ChemGeoImport_HH

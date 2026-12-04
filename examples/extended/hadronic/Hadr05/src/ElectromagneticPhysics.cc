@@ -80,43 +80,51 @@ void ElectromagneticPhysics::ConstructProcess()
   //
   auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4String particleName = particle->GetParticleName();
 
-    if (particleName == "gamma") {
+    if (particleName == "gamma")
+    {
       ph->RegisterProcess(new G4RayleighScattering, particle);
       ph->RegisterProcess(new G4PhotoElectricEffect, particle);
       ph->RegisterProcess(new G4ComptonScattering, particle);
       ph->RegisterProcess(new G4GammaConversion, particle);
     }
-    else if (particleName == "e-") {
+    else if (particleName == "e-")
+    {
       ph->RegisterProcess(new G4eMultipleScattering(), particle);
       ph->RegisterProcess(new G4eIonisation, particle);
       ph->RegisterProcess(new G4eBremsstrahlung(), particle);
     }
-    else if (particleName == "e+") {
+    else if (particleName == "e+")
+    {
       ph->RegisterProcess(new G4eMultipleScattering(), particle);
       ph->RegisterProcess(new G4eIonisation, particle);
       ph->RegisterProcess(new G4eBremsstrahlung(), particle);
       ph->RegisterProcess(new G4eplusAnnihilation(), particle);
     }
-    else if (particleName == "mu+" || particleName == "mu-") {
+    else if (particleName == "mu+" || particleName == "mu-")
+    {
       ph->RegisterProcess(new G4MuMultipleScattering(), particle);
       ph->RegisterProcess(new G4MuIonisation, particle);
       ph->RegisterProcess(new G4MuBremsstrahlung(), particle);
       ph->RegisterProcess(new G4MuPairProduction(), particle);
     }
-    else if (particleName == "proton" || particleName == "pi-" || particleName == "pi+") {
+    else if (particleName == "proton" || particleName == "pi-" || particleName == "pi+")
+    {
       ph->RegisterProcess(new G4hMultipleScattering(), particle);
       ph->RegisterProcess(new G4hIonisation, particle);
     }
-    else if (particleName == "alpha" || particleName == "He3") {
+    else if (particleName == "alpha" || particleName == "He3")
+    {
       ph->RegisterProcess(new G4hMultipleScattering(), particle);
       ph->RegisterProcess(new G4ionIonisation, particle);
       ph->RegisterProcess(new G4NuclearStopping(), particle);
     }
-    else if (particleName == "GenericIon") {
+    else if (particleName == "GenericIon")
+    {
       ph->RegisterProcess(new G4hMultipleScattering(), particle);
       G4ionIonisation* ionIoni = new G4ionIonisation();
       ionIoni->SetEmModel(new G4IonParametrisedLossModel());

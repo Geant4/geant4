@@ -100,7 +100,7 @@ class G4MuonMinusAtomicCapture : public G4VRestProcess
 
     G4ElementSelector* fElementSelector;
 
-    G4HadronicInteraction* fEmCascade;
+    G4HadronicInteraction* fEmCascade;  // Owned by the interaction registry
 
     G4ParticleChange* theTotalResult;
 
@@ -110,5 +110,19 @@ class G4MuonMinusAtomicCapture : public G4VRestProcess
 
     G4Nucleus targetNucleus;
 };
+
+inline void G4MuonMinusAtomicCapture::SetElementSelector(G4ElementSelector* ptr)
+{
+  if (fElementSelector != ptr)
+  {
+    delete fElementSelector;
+    fElementSelector = ptr;
+  }
+}
+
+inline void G4MuonMinusAtomicCapture::SetEmCascade(G4HadronicInteraction* ptr)
+{
+  fEmCascade = ptr;
+}
 
 #endif

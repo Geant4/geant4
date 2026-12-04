@@ -35,17 +35,12 @@
 
 #include "globals.hh"
 
-class XrayFluoSimulation{
+class XrayFluoSimulation
+{
+  public:
+    XrayFluoSimulation() = default;
 
-public:
-  
-  XrayFluoSimulation()=default;
-  
-  ~XrayFluoSimulation()= default;
-  
-  void RunSimulation(int argc,char* argv[]);
-  
+    ~XrayFluoSimulation() = default;
+
+    void RunSimulation(int argc, char* argv[]);
 };
-
-
-

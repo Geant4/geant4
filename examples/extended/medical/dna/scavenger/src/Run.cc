@@ -53,18 +53,21 @@ Run::Run() : G4Run()
 
 void Run::RecordEvent(const G4Event* event)
 {
-  if (event->IsAborted()) {
+  if (event->IsAborted())
+  {
     return;
   }
   G4int CollectionID = G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/Species");
   // Hits collections
   G4HCofThisEvent* pHCE = event->GetHCofThisEvent();
-  if (!pHCE) {
+  if (!pHCE)
+  {
     return;
   }
   auto evtMap = dynamic_cast<G4THitsMap<G4double>*>(pHCE->GetHC(CollectionID));
   auto map = evtMap->GetMap();
-  for (const auto& it : *map) {
+  for (const auto& it : *map)
+  {
     G4double edep = *(it.second);
     fSumEne += edep;
   }
@@ -75,7 +78,8 @@ void Run::RecordEvent(const G4Event* event)
 
 void Run::Merge(const G4Run* aRun)
 {
-  if (aRun == this) {
+  if (aRun == this)
+  {
     return;
   }
   const auto localRun = dynamic_cast<const Run*>(aRun);

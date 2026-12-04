@@ -24,15 +24,14 @@
 // ********************************************************************
 //
 #include "DetectorConstruction1.hh"
-#include "DetectorConstruction0.hh"
+
 #include "CLHEP/Units/SystemOfUnits.h"
+#include "DetectorConstruction0.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void DetectorConstruction1(
-    std::vector<std::pair<G4String, G4double>> &aDzMap,
-    G4double &aViewpoint) {
-
+void DetectorConstruction1(std::vector<std::pair<G4String, G4double>>& aDzMap, G4double& aViewpoint)
+{
   // map means: position this material starting at z, where:
   // z += <second>
   // z = z0+ 0.5 * thickness[<first>]
@@ -41,20 +40,20 @@ void DetectorConstruction1(
 
   // WChambUpstream
   // world (and beam) starts at -45 m
-  aDzMap.push_back(std::make_pair("DWC", 12.2825 * CLHEP::m)); // at -32.7175 m
-  aDzMap.push_back(std::make_pair("CK3", 0.0 * CLHEP::m));     // at -30.69 m
-  aDzMap.push_back(std::make_pair("DWC", 56.2 * CLHEP::cm));   // at -30.073 cm
+  aDzMap.push_back(std::make_pair("DWC", 12.2825 * CLHEP::m));  // at -32.7175 m
+  aDzMap.push_back(std::make_pair("CK3", 0.0 * CLHEP::m));  // at -30.69 m
+  aDzMap.push_back(std::make_pair("DWC", 56.2 * CLHEP::cm));  // at -30.073 cm
   aDzMap.push_back(std::make_pair("DWC", 101.5 * CLHEP::cm));  // at -2900.3 cm
   aDzMap.push_back(std::make_pair("Scintillator_thin", 23.9 * CLHEP::cm));
   aDzMap.push_back(std::make_pair("Scintillator_thin", 13.9 * CLHEP::cm));
   aDzMap.push_back(std::make_pair("Scintillator_thin", 13.9 * CLHEP::cm));
   aDzMap.push_back(std::make_pair("Scintillator_thin", 103.8 * CLHEP::cm));
-  aDzMap.push_back(std::make_pair("DWC", 34.8 * CLHEP::cm)); // at -2700.5 cm
+  aDzMap.push_back(std::make_pair("DWC", 34.8 * CLHEP::cm));  // at -2700.5 cm
   // HaloCounters not implemented (as offset in X or Y)
 
   // WChambDown
-  aDzMap.push_back(std::make_pair("DWC", 18.15 * CLHEP::m)); // at -880 cm
-  aDzMap.push_back(std::make_pair("DWC", 7.145 * CLHEP::m)); // at -160 cm
+  aDzMap.push_back(std::make_pair("DWC", 18.15 * CLHEP::m));  // at -880 cm
+  aDzMap.push_back(std::make_pair("DWC", 7.145 * CLHEP::m));  // at -160 cm
 
   // S5
   aDzMap.push_back(std::make_pair("Scintillator", 1.354 * CLHEP::m));

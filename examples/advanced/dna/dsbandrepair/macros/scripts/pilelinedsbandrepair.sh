@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 numRankP=1 # Number of ranks(cpu/cores) for physical stage ( 1 is default value)
 numRankC=2 # Number of ranks(cores/cpus) for chemical stage( 4 is default value)
-flag="all"; #default, 
+flag="all"; #default,
 inputFolder="chem_input"
 physmacfile="dsbandrepair.in"  #change it if you use other files
 chemmacfile="chem.in" #change it if you use other files
 ##--------------------------------------------------------------------------------------------------------------------------##
 logfolder="logs"
-if [ ! -d $logfolder ]; then 
+if [ ! -d $logfolder ]; then
 # folder to contain logfiles
     mkdir "$logfolder"
     mkdir "$logfolder/phys"
     mkdir "$logfolder/chem"
-fi  
+fi
 ##--------------------------------------------------------------------------------------------------------------------------##
 ##Read input arguments
 for i in "$@"
@@ -28,7 +28,7 @@ echo "See $logfolder/* for running details"
 #START_TIME=$SECONDS
 ##--------------------------------------------------------------------------------------------------------------------------##
 #PhysStage:
-if [ $flag = "all" ] || [ $flag = "phys" ]; then 
+if [ $flag = "all" ] || [ $flag = "phys" ]; then
     if [ -d $logfolder/phys ]; then find $logfolder/phys/ -type f -delete;fi
     echo "Start running physical stage................."
     mpiexec -np $numRankP --bind-to none ./dsbandrepair $physmacfile > $logfolder/phys/log.dat

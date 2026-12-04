@@ -33,8 +33,8 @@
 #ifndef G4PARTICLEHPCONTENERGYANGULAR_HH
 #define G4PARTICLEHPCONTENERGYANGULAR_HH
 
-#include "G4Cache.hh"
 #include "G4InterpolationManager.hh"
+#include "G4ParticleHPCache.hh"
 #include "G4ParticleHPContAngularPar.hh"
 #include "G4VParticleHPEnergyAngular.hh"
 #include "G4ios.hh"
@@ -71,8 +71,8 @@ class G4ParticleHPContEnergyAngular : public G4VParticleHPEnergyAngular
     G4InterpolationManager theManager;  // knows the interpolation between stores
     G4ParticleHPContAngularPar* theAngular;
 
-    G4Cache<G4double> currentMeanEnergy;
-    G4Cache<G4ParticleHPContAngularPar*> fCacheAngular;
+    G4ParticleHPCache<G4double> currentMeanEnergy;
+    G4ParticleHPCache<G4ParticleHPContAngularPar*> fCacheAngular;
     const G4ParticleDefinition* theProjectile;
 };
 

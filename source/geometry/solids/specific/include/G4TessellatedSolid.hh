@@ -104,6 +104,7 @@
 #  include "G4VSolid.hh"
 #  include "G4Voxelizer.hh"
 
+#  include <array>
 #  include <iostream>
 #  include <map>
 #  include <set>
@@ -215,16 +216,16 @@ class G4TessellatedSolid : public G4VSolid
     virtual G4bool Normal(const G4ThreeVector& p, G4ThreeVector& n) const;
 
     /**
-     * Returns the the safety distance from outside the solid at a point 'p'.
+     * Returns the safety distance from outside the solid at a point 'p'.
      *  @param[in] p The point coordinates.
-     *  @param[in] aAccurate Accuracy flag, if false quickly computes and
-     *              returns the distance to the voxels bounding-box.
+     *  @param[in] aAccurate Retained for compatibility. Both values compute
+     *              the nearest facet distance, accelerated by the facet tree.
      *  @returns The safety distance.
      */
     virtual G4double SafetyFromOutside(const G4ThreeVector& p, G4bool aAccurate = false) const;
 
     /**
-     * Returns the the safety distance from inside the solid at a point 'p'.
+     * Returns the safety distance from inside the solid at a point 'p'.
      *  @param[in] p The point coordinates.
      *  @param[in] aAccurate Not used.
      *  @returns The safety distance.
@@ -393,12 +394,6 @@ class G4TessellatedSolid : public G4VSolid
                            G4bool status, G4SurfBits& checked);
 
     /**
-     * Utility to compare sorted voxels.
-     */
-    static G4bool CompareSortedVoxel(const std::pair<G4int, G4double>& l,
-                                     const std::pair<G4int, G4double>& r);
-
-    /**
      * Prepares a set of predefined random vectors, used to generate rays
      * from a user-defined point. Used in Inside() function to determine
      * whether the point is inside or outside of the tessellated solid.
@@ -409,7 +404,7 @@ class G4TessellatedSolid : public G4VSolid
     /**
      * Computes the minimum distance of a point 'p' from a 'facet'.
      */
-    G4double MinDistanceFacet(const G4ThreeVector& p, G4bool simple, G4VFacet*& facet) const;
+    G4double MinDistanceFacet(const G4ThreeVector& p, G4VFacet*& facet) const;
 
     /**
      * Computes if a point 'p' is outside or not of the computed extent,
@@ -420,9 +415,58 @@ class G4TessellatedSolid : public G4VSolid
 
   protected:
 
+    /**
+     * Index of a facet interior containing p, or -1 near edges/off the surface.
+     */
+    G4int InteriorSurfaceFacet(const G4ThreeVector& p) const;
+
+    /**
+     * Fast paths for derived solids. Edge/corner normals retain their own rules.
+     */
+    inline G4bool HasFacetTree() const;
+    inline G4bool UsesFacetTreeForEntry() const;
+
     G4double kCarToleranceHalf;
 
   private:
+
+    struct FacetPlaneData
+    {
+        G4ThreeVector anchor, normal;
+        std::array<G4ThreeVector, 4> inward;
+        std::array<G4double, 4> offset{};
+        G4int count = 0;
+    };
+    G4double FacetDistance(G4int index, const G4ThreeVector& p, G4double limit) const;
+    std::vector<FacetPlaneData> fFacetPlanes;
+
+    struct FacetTreeNode
+    {
+        G4ThreeVector lower, upper;
+        G4double padding = 0.;
+        G4int first = 0, count = 0, right = 0;
+    };
+    void BuildFacetTree();
+    G4int BuildFacetNode(G4int first, G4int last, const std::vector<FacetTreeNode>& bounds,
+                         G4int depth = 0);
+    static G4double FacetBoxDistance(const FacetTreeNode& node, const G4ThreeVector& p);
+    template<G4bool reciprocal = false>
+    static G4double FacetBoxEntry(const FacetTreeNode& node, const G4ThreeVector& p,
+                                  const G4ThreeVector& v, G4double limit);
+    template<G4bool bounded = false>
+    G4double NearestFacet(const G4ThreeVector& p, G4int& index) const;
+    G4int SurfaceFacet(const G4ThreeVector& p) const;
+    G4bool FacetProjectionInside(G4int index, const G4ThreeVector& p) const;
+    template<G4bool classify = false>
+    G4double IntersectFacetTree(const G4ThreeVector& p, const G4ThreeVector& v, G4bool outgoing,
+                                G4int& index, G4ThreeVector& normal) const;
+    EInside InsideFacetTree(const G4ThreeVector& p) const;
+
+  private:
+
+    /** Rebuilt on closure, never modified by a navigation query. */
+    std::vector<FacetTreeNode> fFacetTree;
+    std::vector<G4int> fFacetOrder;
 
     mutable G4bool fRebuildPolyhedron = false;
     mutable G4Polyhedron* fpPolyhedron = nullptr;
@@ -476,6 +520,16 @@ inline G4bool G4TessellatedSolid::OutsideOfExtent(const G4ThreeVector& p, G4doub
   return (p.x() < fMinExtent.x() - tolerance || p.x() > fMaxExtent.x() + tolerance
           || p.y() < fMinExtent.y() - tolerance || p.y() > fMaxExtent.y() + tolerance
           || p.z() < fMinExtent.z() - tolerance || p.z() > fMaxExtent.z() + tolerance);
+}
+
+inline G4bool G4TessellatedSolid::HasFacetTree() const
+{
+  return !fFacetTree.empty();
+}
+
+inline G4bool G4TessellatedSolid::UsesFacetTreeForEntry() const
+{
+  return HasFacetTree() && fFacets.size() >= 4096;
 }
 
 #endif

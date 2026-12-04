@@ -1,5 +1,5 @@
 # Time ps  G-value  Error
-# Laverne J A 2000 OH radicals and oxidizing products in the gamma radiolysis of water Radiat. Res. 153 196–200 
+# Laverne J A 2000 OH radicals and oxidizing products in the gamma radiolysis of water Radiat. Res. 153 196–200
 1534.2	4.379	0.219
 4150.7	3.783	0.189
 11529.7	3.381	0.169
@@ -17,7 +17,7 @@
 4127176.7	2.453	0.123
 
 
-# Jonah C D and Miller J R 1977 Yield and decay of the hydroxyl radical from 200 ps to 3 ns J. Phys. Chem. 81 1974–6 
+# Jonah C D and Miller J R 1977 Yield and decay of the hydroxyl radical from 200 ps to 3 ns J. Phys. Chem. 81 1974–6
 200	4.72	0.16
 3000	3.52	0.32
 
@@ -26,8 +26,6 @@
 100	4.6	0.25
 
 
-# El Omar A K et al 2011 Time-dependent radiolytic yield of O radical studied by picosecond pulse radiolysis J. Phys. Chem. A 115 12212–6  
+# El Omar A K et al 2011 Time-dependent radiolytic yield of O radical studied by picosecond pulse radiolysis J. Phys. Chem. A 115 12212–6
 10   4.8  0.12
 200  4.4  0.12
-
-

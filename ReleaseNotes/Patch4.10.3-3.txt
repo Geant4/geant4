@@ -30,7 +30,7 @@ List of fixes included in this public patch since the public release 10.3.p02:
   o Intercoms:
     ---------
     + Explicitly remove constness in G4AnyMethod by means of remove_const.
-      Addressing problem report #1803. 
+      Addressing problem report #1803.
 
   o Interfaces:
     ----------
@@ -71,7 +71,7 @@ List of fixes included in this public patch since the public release 10.3.p02:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.3.p02.
   o  Technical notes distributed for release 10.3 are also applicable and

@@ -24,50 +24,52 @@
 // ********************************************************************
 //
 
-#include "AnalysisManager.hh"
 #include "eRositaRunAction.hh"
+
+#include "AnalysisManager.hh"
 
 #include "G4Run.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-eRositaRunAction::eRositaRunAction()
+eRositaRunAction::eRositaRunAction() {}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
+
+eRositaRunAction::~eRositaRunAction() {}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
+
+void eRositaRunAction::BeginOfRunAction(const G4Run* run)
 {
+  timerRun.Start();
+
+  if (IsMaster())
+  {
+    G4cout << "--- Run " << run->GetRunID() << " (master) start." << G4endl;
+    AnalysisManager::Instance();
+  }
+  else
+  {
+    G4cout << "--- Run " << run->GetRunID() << " (worker) start." << G4endl;
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-eRositaRunAction::~eRositaRunAction()
+void eRositaRunAction::EndOfRunAction(const G4Run* run)
 {
-}
+  if (IsMaster())
+  {
+    G4cout << "--- Run " << run->GetRunID() << " (master) end."
+           << " Total number of events: " << run->GetNumberOfEvent() << "." << G4endl;
+    AnalysisManager::Instance()->Destroy();
+  }
+  else
+  {
+    G4cout << "--- Run " << run->GetRunID() << " (worker) end." << G4endl;
+  }
 
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-void eRositaRunAction::BeginOfRunAction(const G4Run *run)
-{
-    timerRun.Start();
-    
-    if (IsMaster()) {
-        G4cout << "--- Run " << run->GetRunID() << " (master) start." << G4endl;
-        AnalysisManager::Instance();
-    } else {
-        G4cout << "--- Run " << run->GetRunID() << " (worker) start." << G4endl;
-    }
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-void eRositaRunAction::EndOfRunAction(const G4Run *run)
-{
-    if (IsMaster()) {
-        G4cout << "--- Run " << run->GetRunID() << " (master) end."
-            << " Total number of events: " << run->GetNumberOfEvent() << "."
-            << G4endl;
-        AnalysisManager::Instance()->Destroy();
-    } else {
-        G4cout << "--- Run " << run->GetRunID() << " (worker) end." << G4endl;
-    }
-    
-    timerRun.Stop();
-    G4cout << "  "  << timerRun << G4endl;
+  timerRun.Stop();
+  G4cout << "  " << timerRun << G4endl;
 }

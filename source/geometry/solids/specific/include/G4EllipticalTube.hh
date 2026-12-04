@@ -48,7 +48,7 @@
 #  define G4GEOM_USE_UELLIPTICALTUBE 1
 #endif
 
-#if (defined(G4GEOM_USE_UELLIPTICALTUBE) && defined(G4GEOM_USE_SYS_USOLIDS))
+#if defined(G4GEOM_USE_UELLIPTICALTUBE)
 #  define G4UEllipticalTube G4EllipticalTube
 #  include "G4UEllipticalTube.hh"
 #else
@@ -225,6 +225,6 @@ class G4EllipticalTube : public G4VSolid
 
 #  include "G4EllipticalTube.icc"
 
-#endif  // defined(G4GEOM_USE_UELLIPTICALTUBE) && defined(G4GEOM_USE_SYS_USOLIDS)
+#endif  // defined(G4GEOM_USE_UELLIPTICALTUBE)
 
 #endif  // G4ELLIPTICALTUBE_HH

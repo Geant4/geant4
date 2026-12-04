@@ -26,7 +26,7 @@
 # no multiple scattering
 /process/inactivate msc
 #
-/testem/gun/setDefault 
+/testem/gun/setDefault
 /gun/particle gamma
 /gun/energy 100 MeV
 # spread beam spot

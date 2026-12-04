@@ -23,7 +23,8 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file LETAccumulable.cc
+//
+/// \file radiobiology/src/LETAccumulable.cc
 /// \brief Implementation of the RadioBio::LETAccumulable class
 
 #include "LETAccumulable.hh"
@@ -62,12 +63,12 @@ void LETAccumulable::Merge(const G4VAccumulable& rhs)
   fTotalLETD += other.GetTotalLETD();
 
   // Merges ion counters
-  auto rhsIonLetStore = other.GetIonLetStore();
+  const auto& rhsIonLetStore = other.GetIonLetStore();
 
   // Loop over rhs ions
-  for (unsigned int l = 0; l < rhsIonLetStore.size(); l++) {
+  for (std::size_t l = 0; l < rhsIonLetStore.size(); l++) {
     G4int PDGencoding = rhsIonLetStore[l].GetPDGencoding();
-    size_t q;
+    std::size_t q;
     // Loop over lhs ions to find the one
     for (q = 0; q < fIonLetStore.size(); q++) {
       // Check if primary status is the same
@@ -90,21 +91,15 @@ void LETAccumulable::Reset()
   if (GetVerboseLevel() > 0) {
     G4cout << "LETAccumulable::Reset()" << G4endl;
   }
-  if (fInitialized) {
-    fTotalLETT = 0.0;
-    fDTotalLETT = 0.0;
-    fDTotalLETD = 0.0;
-    fTotalLETD = 0.0;
-    fIonLetStore.clear();
-  }
-  else {
-    Initialize();
-  }
+  Initialize();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 // To accumulate given the hit
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
 void LETAccumulable::Accumulate(Hit* hit)
 {
   if (GetVerboseLevel() > 1) {
@@ -128,12 +123,15 @@ void LETAccumulable::Accumulate(Hit* hit)
   // Get voxel number
   G4int xIndex = hit->GetXindex();
   G4int yIndex = hit->GetYindex();
-  ;
   G4int zIndex = hit->GetZindex();
-  ;
 
-  G4int voxel =
-    VoxelizedSensitiveDetector::GetInstance()->GetThisVoxelNumber(xIndex, yIndex, zIndex);
+  auto* voxelizedDetector = VoxelizedSensitiveDetector::GetInstance();
+  const G4int voxel = voxelizedDetector->GetThisVoxelNumber(xIndex, yIndex, zIndex);
+  if (voxel < 0 || voxel >= voxelizedDetector->GetTotalVoxelNumber()) {
+    G4Exception("LETAccumulable::Accumulate", "InvalidVoxelIndex", JustWarning,
+                "Ignoring a LET contribution with an invalid voxel index.");
+    return;
+  }
 
   // Get mean kinetic energy
   G4double ekinMean = hit->GetEkinMean();
@@ -173,7 +171,7 @@ void LETAccumulable::Accumulate(Hit* hit)
   // Total track LET Denominator
   fDTotalLETT[voxel] += DX;
 
-  size_t l;
+  std::size_t l;
   for (l = 0; l < fIonLetStore.size(); l++) {
     // Judge species of the current particle and store it
     if (fIonLetStore[l].GetPDGencoding() == PDGencoding)
@@ -189,7 +187,7 @@ void LETAccumulable::Accumulate(Hit* hit)
 
     // Particle name
     G4String fullName = particleDef->GetParticleName();
-    G4String name = fullName.substr(0, fullName.find("["));  // Cut excitation energy [x.y]
+    G4String name = fullName.substr(0, fullName.find('['));  // Cut excitation energy [x.y]
 
     IonLet ion(trackID, PDGencoding, fullName, name, Z, A,
                VoxelizedSensitiveDetector::GetInstance()->GetTotalVoxelNumber());
@@ -222,7 +220,7 @@ void LETAccumulable::Initialize()
   fTotalLETD = array_type(0.0, voxNumber);
   fDTotalLETT = array_type(0.0, voxNumber);
   fDTotalLETD = array_type(0.0, voxNumber);
-  fInitialized = true;
+  fIonLetStore.clear();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

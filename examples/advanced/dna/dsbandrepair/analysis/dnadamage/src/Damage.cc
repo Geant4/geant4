@@ -31,28 +31,30 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-Damage::Damage(DamageType pType,unsigned int pChromo,unsigned int pEvt,unsigned int pStrand,unsigned long int pCopyNb,Position pPos,DamageCause pCause,DamageChromatin pChrom):
-fType(pType),
-fChromo(pChromo),
-fEvt(pEvt),
-fStrand(pStrand),
-fCopyNb(pCopyNb),
-fPosition(pPos),
-fCause(pCause),
-fChromatin(pChrom)
+Damage::Damage(DamageType pType, unsigned int pChromo, unsigned int pEvt, unsigned int pStrand,
+               unsigned long int pCopyNb, Position pPos, DamageCause pCause, DamageChromatin pChrom)
+  : fType(pType),
+    fChromo(pChromo),
+    fEvt(pEvt),
+    fStrand(pStrand),
+    fCopyNb(pCopyNb),
+    fPosition(pPos),
+    fCause(pCause),
+    fChromatin(pChrom)
+{}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+bool Damage::operator!=(const Damage& pDmg) const
 {
+  return (pDmg.fType != fType) && (pDmg.fCopyNb != fCopyNb) || (pDmg.fStrand != fStrand)
+         || (pDmg.fEvt != fEvt);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-bool Damage::operator != (const Damage& pDmg) const
+bool Damage::operator==(const Damage& pDmg) const
 {
-  return (pDmg.fType != fType)&&(pDmg.fCopyNb != fCopyNb)||(pDmg.fStrand != fStrand)||(pDmg.fEvt != fEvt);
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-bool Damage::operator == (const Damage& pDmg) const
-{
-  return (pDmg.fType != fType)&&(pDmg.fCopyNb == fCopyNb)&&(pDmg.fStrand == fStrand)&&(pDmg.fEvt == fEvt);
+  return (pDmg.fType != fType) && (pDmg.fCopyNb == fCopyNb) && (pDmg.fStrand == fStrand)
+         && (pDmg.fEvt == fEvt);
 }

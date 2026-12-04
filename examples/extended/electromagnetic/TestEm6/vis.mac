@@ -9,7 +9,7 @@
 #
 /run/initialize
 #
-# set magnetic field for visualization only, and limit 
+# set magnetic field for visualization only, and limit
 # the step for a proper visualization of the tracjectories
 #
 /testem/det/setField 100 tesla

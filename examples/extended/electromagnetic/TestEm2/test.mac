@@ -24,7 +24,7 @@
 #
 /process/em/verbose 1
 #/process/em/workerVerbose 1
-/process/em/UseSuperProcess true
+/process/em/UseGeneralProcess true
 /run/initialize
 #
 /gun/particle e-

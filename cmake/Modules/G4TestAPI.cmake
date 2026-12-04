@@ -243,4 +243,3 @@ function(geant4_add_test test)
     set_property(TEST ${test} PROPERTY LABELS Nightly)
   endif()
 endfunction()
-

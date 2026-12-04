@@ -91,10 +91,18 @@ G4UTrap::G4UTrap(const G4String& pName, const G4ThreeVector pt[8]) : Base_t(pNam
 // a Trd1.
 G4UTrap::G4UTrap(const G4String& pName, G4double pZ, G4double pY, G4double pX, G4double pLTX)
   : Base_t(pName, 0.5 * pZ, /*theta=*/0, /*phi=*/0, /*dy1=*/0.5 * pY,
-           /*dx1=*/0.5 * pX, /*dx2=*/0.5 * pLTX, /*Alpha1=*/0.5 * (pLTX - pX) / pY,
+           /*dx1=*/0.5 * pX, /*dx2=*/0.5 * pLTX,
+           /*Alpha1=*/std::atan(0.5 * (pLTX - pX) / pY),
            /*dy2=*/0.5 * pY, /*dx3=*/0.5 * pX, /*dx4=*/0.5 * pLTX,
-           /*Alpha2=*/0.5 * (pLTX - pX) / pY)
+           /*Alpha2=*/std::atan(0.5 * (pLTX - pX) / pY))
 {
+  // G4Trap's own wedge constructor stores 0.5*(pLTX-pX)/pY directly as
+  // fTalpha1/fTalpha2 (already a slope; see G4Trap.cc). The Alpha1/Alpha2
+  // slots here reach VecGeom's UnplacedTrapezoid constructor, which takes
+  // a true angle and applies Tan() itself, matching G4Trap's *general*
+  // 11-parameter constructor (fTalpha1 = std::tan(pAlp1)). Passing the
+  // slope through unconverted applied Tan() to an already-final slope,
+  // shearing the wedge by the wrong amount.
   CheckParameters();
 }
 

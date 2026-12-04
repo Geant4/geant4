@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -44,146 +44,122 @@
 #ifndef CEXMC_TRACK_POINTS_DIGITIZER_HH
 #define CEXMC_TRACK_POINTS_DIGITIZER_HH
 
-#include <G4VDigitizerModule.hh>
-#include "CexmcTrackPointInfo.hh"
 #include "CexmcSetup.hh"
+#include "CexmcTrackPointInfo.hh"
 
-class  G4String;
+#include <G4VDigitizerModule.hh>
 
+class G4String;
 
-class  CexmcTrackPointsDigitizer : public G4VDigitizerModule
+class CexmcTrackPointsDigitizer : public G4VDigitizerModule
 {
-    public:
-        explicit CexmcTrackPointsDigitizer( const G4String &  name );
+  public:
+    explicit CexmcTrackPointsDigitizer(const G4String& name);
 
-    public:
-        void  Digitize( void );
+  public:
+    void Digitize(void);
 
-    public:
-        const CexmcTrackPointInfo &  GetMonitorTP( void ) const;
+  public:
+    const CexmcTrackPointInfo& GetMonitorTP(void) const;
 
-        const CexmcTrackPointInfo &  GetTargetTPBeamParticle( void ) const;
+    const CexmcTrackPointInfo& GetTargetTPBeamParticle(void) const;
 
-        const CexmcTrackPointInfo &  GetTargetTPOutputParticle( void ) const;
+    const CexmcTrackPointInfo& GetTargetTPOutputParticle(void) const;
 
-        const CexmcTrackPointInfo &  GetTargetTPNucleusParticle( void ) const;
+    const CexmcTrackPointInfo& GetTargetTPNucleusParticle(void) const;
 
-        const CexmcTrackPointInfo &
-                GetTargetTPOutputParticleDecayProductParticle( 
-                                                        G4int  index ) const;
+    const CexmcTrackPointInfo& GetTargetTPOutputParticleDecayProductParticle(G4int index) const;
 
-        const CexmcTrackPointInfo &  GetVetoCounterTPLeft( void ) const;
+    const CexmcTrackPointInfo& GetVetoCounterTPLeft(void) const;
 
-        const CexmcTrackPointInfo &  GetVetoCounterTPRight( void ) const;
+    const CexmcTrackPointInfo& GetVetoCounterTPRight(void) const;
 
-        const CexmcTrackPointInfo &  GetCalorimeterTPLeft( void ) const;
+    const CexmcTrackPointInfo& GetCalorimeterTPLeft(void) const;
 
-        const CexmcTrackPointInfo &  GetCalorimeterTPRight( void ) const;
+    const CexmcTrackPointInfo& GetCalorimeterTPRight(void) const;
 
-    public:
-        G4bool    HasTriggered( void ) const;
+  public:
+    G4bool HasTriggered(void) const;
 
-    private:
-        void      InitializeData( void );
+  private:
+    void InitializeData(void);
 
-    private:
-        CexmcTrackPointInfo  monitorTP;
+  private:
+    CexmcTrackPointInfo monitorTP;
 
-        CexmcTrackPointInfo  targetTPBeamParticle;
+    CexmcTrackPointInfo targetTPBeamParticle;
 
-        CexmcTrackPointInfo  targetTPOutputParticle;
+    CexmcTrackPointInfo targetTPOutputParticle;
 
-        CexmcTrackPointInfo  targetTPNucleusParticle;
+    CexmcTrackPointInfo targetTPNucleusParticle;
 
-        CexmcTrackPointInfo  targetTPOutputParticleDecayProductParticle[ 2 ];
+    CexmcTrackPointInfo targetTPOutputParticleDecayProductParticle[2];
 
-        CexmcTrackPointInfo  vetoCounterTPLeft;
+    CexmcTrackPointInfo vetoCounterTPLeft;
 
-        CexmcTrackPointInfo  vetoCounterTPRight;
+    CexmcTrackPointInfo vetoCounterTPRight;
 
-        CexmcTrackPointInfo  calorimeterTPLeft;
+    CexmcTrackPointInfo calorimeterTPLeft;
 
-        CexmcTrackPointInfo  calorimeterTPRight;
+    CexmcTrackPointInfo calorimeterTPRight;
 
-        G4bool               hasTriggered;
+    G4bool hasTriggered;
 
-    private:
-        CexmcSetup::CalorimeterGeometryData  calorimeterGeometry;
+  private:
+    CexmcSetup::CalorimeterGeometryData calorimeterGeometry;
 };
 
-
-inline const CexmcTrackPointInfo &
-            CexmcTrackPointsDigitizer::GetMonitorTP( void ) const
+inline const CexmcTrackPointInfo& CexmcTrackPointsDigitizer::GetMonitorTP(void) const
 {
-    return monitorTP;
+  return monitorTP;
 }
 
-
-inline const CexmcTrackPointInfo &
-            CexmcTrackPointsDigitizer::GetTargetTPBeamParticle( void ) const
+inline const CexmcTrackPointInfo& CexmcTrackPointsDigitizer::GetTargetTPBeamParticle(void) const
 {
-    return targetTPBeamParticle;
+  return targetTPBeamParticle;
 }
 
-
-inline const CexmcTrackPointInfo &
-            CexmcTrackPointsDigitizer::GetTargetTPOutputParticle( void ) const
+inline const CexmcTrackPointInfo& CexmcTrackPointsDigitizer::GetTargetTPOutputParticle(void) const
 {
-    return targetTPOutputParticle;
+  return targetTPOutputParticle;
 }
 
-
-inline const CexmcTrackPointInfo &
-            CexmcTrackPointsDigitizer::GetTargetTPNucleusParticle( void ) const
+inline const CexmcTrackPointInfo& CexmcTrackPointsDigitizer::GetTargetTPNucleusParticle(void) const
 {
-    return targetTPNucleusParticle;
+  return targetTPNucleusParticle;
 }
 
-
-inline const CexmcTrackPointInfo &
-    CexmcTrackPointsDigitizer::GetTargetTPOutputParticleDecayProductParticle(
-                                                            G4int  index ) const
+inline const CexmcTrackPointInfo&
+CexmcTrackPointsDigitizer::GetTargetTPOutputParticleDecayProductParticle(G4int index) const
 {
-    if ( index == 1 )
-        return targetTPOutputParticleDecayProductParticle[ 1 ];
+  if (index == 1) return targetTPOutputParticleDecayProductParticle[1];
 
-    return targetTPOutputParticleDecayProductParticle[ 0 ];
+  return targetTPOutputParticleDecayProductParticle[0];
 }
 
-
-inline const CexmcTrackPointInfo &
-            CexmcTrackPointsDigitizer::GetVetoCounterTPLeft( void ) const
+inline const CexmcTrackPointInfo& CexmcTrackPointsDigitizer::GetVetoCounterTPLeft(void) const
 {
-    return vetoCounterTPLeft;
+  return vetoCounterTPLeft;
 }
 
-
-inline const CexmcTrackPointInfo &
-            CexmcTrackPointsDigitizer::GetVetoCounterTPRight( void ) const
+inline const CexmcTrackPointInfo& CexmcTrackPointsDigitizer::GetVetoCounterTPRight(void) const
 {
-    return vetoCounterTPRight;
+  return vetoCounterTPRight;
 }
 
-
-inline const CexmcTrackPointInfo &
-            CexmcTrackPointsDigitizer::GetCalorimeterTPLeft( void ) const
+inline const CexmcTrackPointInfo& CexmcTrackPointsDigitizer::GetCalorimeterTPLeft(void) const
 {
-    return calorimeterTPLeft;
+  return calorimeterTPLeft;
 }
 
-
-inline const CexmcTrackPointInfo &
-            CexmcTrackPointsDigitizer::GetCalorimeterTPRight( void ) const
+inline const CexmcTrackPointInfo& CexmcTrackPointsDigitizer::GetCalorimeterTPRight(void) const
 {
-    return calorimeterTPRight;
+  return calorimeterTPRight;
 }
 
-
-inline G4bool  CexmcTrackPointsDigitizer::HasTriggered( void ) const
+inline G4bool CexmcTrackPointsDigitizer::HasTriggered(void) const
 {
-    return hasTriggered;
+  return hasTriggered;
 }
-
 
 #endif
-

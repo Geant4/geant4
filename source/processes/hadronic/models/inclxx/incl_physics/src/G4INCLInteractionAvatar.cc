@@ -292,7 +292,7 @@ namespace G4INCL {
  
       if (check == 2) {
       INCL_DEBUG("Enforcing energy conservation: failed for SRC"
-                 << " , eventnb: " << theEventInfo.eventNumber << '\n');
+                 << " , eventnb: " << EventInfo::eventNumber << '\n');
       restoreSrcPartner(fs);
       }
 
@@ -322,7 +322,7 @@ namespace G4INCL {
  
         if (check == 2) {
         INCL_DEBUG("Mass of the produced delta below decay threshold for SRC"
-                   << " , eventnb: " << theEventInfo.eventNumber << '\n');
+                   << " , eventnb: " << EventInfo::eventNumber << '\n');
         restoreSrcPartner(fs);
         }
 
@@ -349,7 +349,7 @@ namespace G4INCL {
  
     if (check == 2) {
       INCL_DEBUG("Pauli: Blocked SRC!"
-                 << " , eventnb: " << theEventInfo.eventNumber << '\n');
+                 << " , eventnb: " << EventInfo::eventNumber << '\n');
       restoreSrcPartner(fs);
     }
 
@@ -383,7 +383,7 @@ namespace G4INCL {
  
       if (check == 2) {
       INCL_DEBUG("CDPP: Blocked for SRC"
-                 << " , eventnb: " << theEventInfo.eventNumber << '\n');
+                 << " , eventnb: " << EventInfo::eventNumber << '\n');
       restoreSrcPartner(fs);
       }
 
@@ -466,7 +466,7 @@ namespace G4INCL {
       (*i)->resetSrcPartner();
     }
     INCL_DEBUG("postInteraction end, src energy: "
-               << ediff << " , eventnb: " << theEventInfo.eventNumber << '\n');
+               << ediff << " , eventnb: " << EventInfo::eventNumber << '\n');
     }
     return;
   }

@@ -55,13 +55,13 @@
 #include <map>
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-Run::Run() : G4Run() {
-  const auto mfdet = dynamic_cast<G4MultiFunctionalDetector *>(
+Run::Run() : G4Run()
+{
+  const auto mfdet = dynamic_cast<G4MultiFunctionalDetector*>(
     G4SDManager::GetSDMpointer()->FindSensitiveDetector("mfDetector"));
   const G4int CollectionIDspecies =
-      G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/Species");
-  const G4int CollectionIDLET =
-      G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/LET");
+    G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/Species");
+  const G4int CollectionIDLET = G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/LET");
 
   fTotalLET = new G4THitsMap<G4double>("mfDetector", "LET");
   fScorerRun = mfdet->GetPrimitive(CollectionIDspecies);
@@ -70,36 +70,45 @@ Run::Run() : G4Run() {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-void Run::RecordEvent(const G4Event *event) {
-  if (event->IsAborted()) { return; }
+void Run::RecordEvent(const G4Event* event)
+{
+  if (event->IsAborted())
+  {
+    return;
+  }
 
-  const G4int CollectionID =
-      G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/Species");
+  const G4int CollectionID = G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/Species");
 
-  const G4int CollectionIDLET =
-      G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/LET");
+  const G4int CollectionIDLET = G4SDManager::GetSDMpointer()->GetCollectionID("mfDetector/LET");
 
   // Hits collections
   //
-  G4HCofThisEvent *HCE = event->GetHCofThisEvent();
-  if (!HCE) { return; }
+  G4HCofThisEvent* HCE = event->GetHCofThisEvent();
+  if (!HCE)
+  {
+    return;
+  }
 
-  const auto evtMap = static_cast<G4THitsMap<G4double> *>(HCE->GetHC(CollectionID));
+  const auto evtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(CollectionID));
 
-  const auto evtLET = static_cast<G4THitsMap<G4double> *>(HCE->GetHC(CollectionIDLET));
+  const auto evtLET = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(CollectionIDLET));
 
   const G4int nOfMap = evtLET->entries();
 
   const G4int nOftotal = fTotalLET->entries();
 
-  for (G4int i = 0; i < nOfMap; i++) {
-    G4double *LET = (*evtLET)[i];
-    if (!LET) { continue; }
+  for (G4int i = 0; i < nOfMap; i++)
+  {
+    G4double* LET = (*evtLET)[i];
+    if (!LET)
+    {
+      continue;
+    }
     fTotalLET->add(nOftotal + i, *LET);
   }
 
-  for (auto itr = evtMap->GetMap()->begin();
-       itr != evtMap->GetMap()->end(); ++itr) {
+  for (auto itr = evtMap->GetMap()->begin(); itr != evtMap->GetMap()->end(); ++itr)
+  {
     const G4double edep = *(itr->second);
     fSumEne += edep;
   }
@@ -109,25 +118,28 @@ void Run::RecordEvent(const G4Event *event) {
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-void Run::Merge(const G4Run *aRun) {
-  if (aRun == this) {
+void Run::Merge(const G4Run* aRun)
+{
+  if (aRun == this)
+  {
     return;
   }
 
-  const auto localRun = static_cast<const Run *>(aRun);
+  const auto localRun = static_cast<const Run*>(aRun);
   fSumEne += localRun->fSumEne;
 
   const G4int nOfMaster = fTotalLET->entries();
   const G4int nOfLocal = localRun->fTotalLET->entries();
-  for (G4int i = 0; i < nOfLocal; i++) {
-    G4double *LET = (*localRun->fTotalLET)[i];
+  for (G4int i = 0; i < nOfLocal; i++)
+  {
+    G4double* LET = (*localRun->fTotalLET)[i];
     if (!LET) continue;
     fTotalLET->add(nOfMaster + i, *LET);
   }
 
-  const auto masterScorer = dynamic_cast<ScoreSpecies *>(this->fScorerRun);
+  const auto masterScorer = dynamic_cast<ScoreSpecies*>(this->fScorerRun);
 
-  const auto localScorer = dynamic_cast<ScoreSpecies *>(localRun->fScorerRun);
+  const auto localScorer = dynamic_cast<ScoreSpecies*>(localRun->fScorerRun);
 
   masterScorer->AbsorbResultsFromWorkerScorer(localScorer);
   G4Run::Merge(aRun);

@@ -85,7 +85,8 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  for (G4int i = 0; i < fVertex; i++) {
+  for (G4int i = 0; i < fVertex; i++)
+  {
     G4ThreeVector Position = SamplePosition();
     G4double Energy = SampleSpectrum();
     G4ThreeVector Direction = G4RandomDirection();
@@ -101,12 +102,14 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
 void PrimaryGeneratorAction::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpSourceFileUI) {
+  if (command == fpSourceFileUI)
+  {
     fSourceFile = newValue;
     LoadSpectrum();
   }
 
-  if (command == fpVertexUI) {
+  if (command == fpVertexUI)
+  {
     fVertex = fpVertexUI->GetNewIntValue(newValue);
   }
 }
@@ -122,13 +125,16 @@ void PrimaryGeneratorAction::LoadSpectrum()
   SpectrumFile.open(fSourceFile);
   G4double x, y;
 
-  if (!SpectrumFile) {
+  if (!SpectrumFile)
+  {
     std::cout << "Source File: " + fSourceFile + " not found!!!" << std::endl;
     exit(1);
   }
 
-  else {
-    while (SpectrumFile >> x >> y) {
+  else
+  {
+    while (SpectrumFile >> x >> y)
+    {
       fEnergies.push_back(x);
       fEnergyWeights.push_back(y);
     }
@@ -142,10 +148,12 @@ G4double PrimaryGeneratorAction::SampleSpectrum()
   G4double Energy = 1 * eV;
   G4int Bins = fEnergyWeights.size();
 
-  while (true) {
+  while (true)
+  {
     G4double X = ((fEnergies[Bins - 1] - fEnergies[0]) * G4UniformRand()) + fEnergies[0];
     G4double Y = SampleProbability(X);
-    if (G4UniformRand() < Y) {
+    if (G4UniformRand() < Y)
+    {
       Energy = X * MeV;
       break;
     }
@@ -162,8 +170,10 @@ G4double PrimaryGeneratorAction::SampleProbability(G4double X)
 {
   G4double Y = 0;
 
-  for (std::size_t i = 0; i < fEnergies.size() - 1; i++) {
-    if (fEnergies[i] < X && X < fEnergies[i + 1]) {
+  for (std::size_t i = 0; i < fEnergies.size() - 1; i++)
+  {
+    if (fEnergies[i] < X && X < fEnergies[i + 1])
+    {
       G4double M = (fEnergyWeights[i + 1] - fEnergyWeights[i]) / (fEnergies[i + 1] - fEnergies[i]);
       G4double B = fEnergyWeights[i] - (M * fEnergies[i]);
       Y = M * X + B;
@@ -186,11 +196,13 @@ G4ThreeVector PrimaryGeneratorAction::SamplePosition()
   solid->CalculateExtent(kYAxis, voxelLimits, dontUse, ymin, ymax);
   solid->CalculateExtent(kZAxis, voxelLimits, dontUse, zmin, zmax);
 
-  while (true) {
+  while (true)
+  {
     testX = G4RandFlat::shoot(xmin, xmax);
     testY = G4RandFlat::shoot(ymin, ymax);
     testZ = G4RandFlat::shoot(zmin, zmax);
-    if (solid->Inside(G4ThreeVector(testX, testY, testZ)) == kInside) {
+    if (solid->Inside(G4ThreeVector(testX, testY, testZ)) == kInside)
+    {
       break;
     }
   }

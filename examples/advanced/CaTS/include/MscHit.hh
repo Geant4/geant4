@@ -43,10 +43,11 @@
 
 #pragma once
 
-#include "G4VHit.hh"
-#include "G4THitsCollection.hh"
 #include "G4Allocator.hh"
+#include "G4THitsCollection.hh"
 #include "G4ThreeVector.hh"
+#include "G4VHit.hh"
+
 #include <G4Types.hh>
 #include <G4ios.hh>
 #include <ostream>
@@ -54,30 +55,29 @@
 
 class MscHit : public G4VHit
 {
- public:
-  MscHit();
-  ~MscHit() = default;
-  MscHit(const MscHit&);
-  const MscHit& operator=(const MscHit&);
-  G4bool operator==(const MscHit&) const;
-  inline void* operator new(size_t);
-  inline void operator delete(void*);
-  void Draw() final;
-  inline void Print() final
-  {
-    G4cout << "MscHit KinE: " << fkinE << " Px: " << fmomentum.getX()
-           << " Py: " << fmomentum.getY() << " Pz: " << fmomentum.getZ()
-           << G4endl;
-  }
-  MscHit(G4double kinE, G4ThreeVector momentum);
-  inline void SetKinE(G4double kinE) { fkinE = kinE; };
-  inline G4double GetKinE() const { return fkinE; };
-  inline void SetMomentum(G4ThreeVector momentum) { fmomentum = momentum; };
-  inline G4ThreeVector GetMomentum() const { return fmomentum; };
+  public:
+    MscHit();
+    ~MscHit() = default;
+    MscHit(const MscHit&);
+    const MscHit& operator=(const MscHit&);
+    G4bool operator==(const MscHit&) const;
+    inline void* operator new(size_t);
+    inline void operator delete(void*);
+    void Draw() final;
+    inline void Print() final
+    {
+      G4cout << "MscHit KinE: " << fkinE << " Px: " << fmomentum.getX()
+             << " Py: " << fmomentum.getY() << " Pz: " << fmomentum.getZ() << G4endl;
+    }
+    MscHit(G4double kinE, G4ThreeVector momentum);
+    inline void SetKinE(G4double kinE) { fkinE = kinE; };
+    inline G4double GetKinE() const { return fkinE; };
+    inline void SetMomentum(G4ThreeVector momentum) { fmomentum = momentum; };
+    inline G4ThreeVector GetMomentum() const { return fmomentum; };
 
- private:
-  G4double fkinE{ 0 };
-  G4ThreeVector fmomentum{ 0, 0, 0 };
+  private:
+    G4double fkinE{0};
+    G4ThreeVector fmomentum{0, 0, 0};
 };
 
 using MscHitsCollection = G4THitsCollection<MscHit>;
@@ -85,14 +85,14 @@ extern G4ThreadLocal G4Allocator<MscHit>* MscHitAllocator;
 
 inline void* MscHit::operator new(size_t)
 {
-  if(!MscHitAllocator)
+  if (!MscHitAllocator)
   {
     MscHitAllocator = new G4Allocator<MscHit>;
   }
-  return (void*) MscHitAllocator->MallocSingle();
+  return (void*)MscHitAllocator->MallocSingle();
 }
 
 inline void MscHit::operator delete(void* aHit)
 {
-  MscHitAllocator->FreeSingle((MscHit*) aHit);
+  MscHitAllocator->FreeSingle((MscHit*)aHit);
 }

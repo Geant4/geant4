@@ -24,13 +24,13 @@
 // ********************************************************************
 //
 
-#ifndef DetectorMessenger_h
-#define DetectorMessenger_h 1
+#ifndef DETECTORMESSENGER_H
+#define DETECTORMESSENGER_H
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class G4UIdirectory;
 class G4UIcommand;
@@ -40,22 +40,19 @@ class DetectorConstruction;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-class DetectorMessenger: public G4UImessenger
+class DetectorMessenger : public G4UImessenger
 {
-public:
-  
-  DetectorMessenger(DetectorConstruction* geom);
-  virtual ~DetectorMessenger() override;
-    
-  void SetNewValue(G4UIcommand* command, G4String newValue) override;
+  public:
+    DetectorMessenger(DetectorConstruction* geom);
+    virtual ~DetectorMessenger() override;
 
-private:
-  
-  DetectorConstruction*  fGeom;
-  G4UIdirectory*             fGeomDir;
-  G4UIcmdWithADoubleAndUnit* fWorldXYCmd;
-  G4UIcmdWithADoubleAndUnit* fWorldZCmd;
+    void SetNewValue(G4UIcommand* command, G4String newValue) override;
+
+  private:
+    DetectorConstruction* fGeom;
+    G4UIdirectory* fGeomDir;
+    G4UIcmdWithADoubleAndUnit* fWorldXYCmd;
+    G4UIcmdWithADoubleAndUnit* fWorldZCmd;
 };
 
 #endif
-

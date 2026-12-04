@@ -55,8 +55,8 @@
 // )
 // ------------------------------------------------------------
 
-#ifndef HadronicInelasticModelCRMC_h
-#define HadronicInelasticModelCRMC_h
+#ifndef HADRONICINELASTICMODELCRMC_H
+#define HADRONICINELASTICMODELCRMC_H
 
 #include "CRMCinterface.h"
 

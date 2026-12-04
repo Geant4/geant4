@@ -42,8 +42,8 @@
 // Author: Laurent Desorgher (desorgher@phim.unibe.ch)
 //         Created - 2003-10-06
 // --------------------------------------------------------------------
-#ifndef G4BlinePrimaryGeneratorAction_h
-#define G4BlinePrimaryGeneratorAction_h 1
+#ifndef G4BLINEPRIMARYGENERATORACTION_H
+#define G4BLINEPRIMARYGENERATORACTION_H
 
 #include "G4ThreeVector.hh"
 #include "G4Types.hh"

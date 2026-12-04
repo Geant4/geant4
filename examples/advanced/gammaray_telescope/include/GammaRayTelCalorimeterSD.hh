@@ -34,8 +34,8 @@
 //
 // ************************************************************
 
-#ifndef GammaRayTelCalorimeterSD_h
-#define GammaRayTelCalorimeterSD_h 1
+#ifndef GAMMARAYTELCALORIMETERSD_H
+#define GAMMARAYTELCALORIMETERSD_H
 
 #include "GammaRayTelCalorimeterHit.hh"
 
@@ -46,37 +46,38 @@ class GammaRayTelDetectorConstruction;
 class G4HCofThisEvent;
 class G4Step;
 
-class GammaRayTelCalorimeterSD: public G4VSensitiveDetector {
-public:
-	explicit GammaRayTelCalorimeterSD(G4String name);
+class GammaRayTelCalorimeterSD : public G4VSensitiveDetector
+{
+  public:
+    explicit GammaRayTelCalorimeterSD(G4String name);
 
-	~GammaRayTelCalorimeterSD() override;
+    ~GammaRayTelCalorimeterSD() override;
 
-	void Initialize(G4HCofThisEvent* event) override;
+    void Initialize(G4HCofThisEvent* event) override;
 
-	auto ProcessHits(G4Step *step, G4TouchableHistory *history) -> G4bool  override;
+    auto ProcessHits(G4Step* step, G4TouchableHistory* history) -> G4bool override;
 
-	void EndOfEvent(G4HCofThisEvent *collection) override;
+    void EndOfEvent(G4HCofThisEvent* collection) override;
 
-	void clear() override;
+    void clear() override;
 
-	void DrawAll() override;
+    void DrawAll() override;
 
-	void PrintAll() override;
+    void PrintAll() override;
 
-private:
-	GammaRayTelCalorimeterHitsCollection *calorimeterCollection;
+  private:
+    GammaRayTelCalorimeterHitsCollection* calorimeterCollection;
 
-	GammaRayTelDetectorConstruction *detector;
+    GammaRayTelDetectorConstruction* detector;
 
-	G4int *calHitXID;
+    G4int* calHitXID;
 
-	G4int *calHitYID;
+    G4int* calHitYID;
 
-	G4int numberOfCALLayers;
+    G4int numberOfCALLayers;
 
-	G4int numberOfCALBars;
+    G4int numberOfCALBars;
 
-	G4int numberOfCALChannels;
+    G4int numberOfCALChannels;
 };
 #endif

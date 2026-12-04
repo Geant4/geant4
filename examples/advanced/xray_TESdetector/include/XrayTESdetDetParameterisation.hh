@@ -32,13 +32,11 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+#ifndef XRAYTESDETDETPARAMETERISATION_H
+#define XRAYTESDETDETPARAMETERISATION_H
 
-#ifndef XrayTESdetDetParameterisation_H
-#define XrayTESdetDetParameterisation_H 1
-
-#include "globals.hh"
 #include "G4VPVParameterisation.hh"
-
+#include "globals.hh"
 
 class G4VPhysicalVolume;
 class G4Box;
@@ -61,19 +59,17 @@ class G4Polyhedra;
 class XrayTESdetDetParameterisation : public G4VPVParameterisation
 {
   public:
-
-    explicit XrayTESdetDetParameterisation(G4int NoChambers, G4double startX, G4double spacingX, G4double startY, G4double spacingY);
+    explicit XrayTESdetDetParameterisation(G4int NoChambers, G4double startX, G4double spacingX,
+                                           G4double startY, G4double spacingY);
     ~XrayTESdetDetParameterisation() override = default;
-    void ComputeTransformation (const G4int copyNo, G4VPhysicalVolume* physVol) const override;
+    void ComputeTransformation(const G4int copyNo, G4VPhysicalVolume* physVol) const override;
 
   private:
-
     G4int fNoChambers;
     G4double fStartX;
     G4double fStartY;
     G4double fSpacingX;  // The distance between the chambers' center
     G4double fSpacingY;
-
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

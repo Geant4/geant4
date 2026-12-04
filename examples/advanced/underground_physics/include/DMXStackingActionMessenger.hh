@@ -33,14 +33,14 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // StackingActionMessenger header
 // --------------------------------------------------------------
 
-#ifndef DMXStackingActionMessenger_h
-#define DMXStackingActionMessenger_h 1
+#ifndef DMXSTACKINGACTIONMESSENGER_H
+#define DMXSTACKINGACTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -48,23 +48,20 @@
 class DMXStackingAction;
 class G4UIcmdWithABool;
 
-
-class DMXStackingActionMessenger: public G4UImessenger {
-
+class DMXStackingActionMessenger : public G4UImessenger
+{
   public:
     DMXStackingActionMessenger(DMXStackingAction*);
     ~DMXStackingActionMessenger();
-    
+
   public:
-    void SetNewValue(G4UIcommand* , G4String);
+    void SetNewValue(G4UIcommand*, G4String);
 
   private:
     DMXStackingAction* DMXAction;
 
   private:
     G4UIcmdWithABool* KillGammasCmd;
-    
 };
 
 #endif
-

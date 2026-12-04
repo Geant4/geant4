@@ -42,13 +42,12 @@
 #include "DetectorConstruction.hh"
 #include "PhysicsList.hh"
 
+#include "G4PhysListFactory.hh"
 #include "G4RunManagerFactory.hh"
 #include "G4Types.hh"
 #include "G4UIExecutive.hh"
 #include "G4UImanager.hh"
 #include "G4VisExecutive.hh"
-#include "G4PhysListFactory.hh"
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -56,7 +55,8 @@ int main(int argc, char** argv)
 {
   // Detect interactive mode (if no arguments) and define UI session
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -68,9 +68,9 @@ int main(int argc, char** argv)
     runManager->SetNumberOfThreads(2);
 
   // Set mandatory user initialization classes
-  
+
   // Physics
-  
+
   auto physlist = new PhysicsList();
   runManager->SetUserInitialization(physlist);
 
@@ -79,15 +79,16 @@ int main(int argc, char** argv)
   std::vector<G4String> physLists = factory.AvailablePhysLists();
   G4cout << "Available Reference Physics Lists:" << G4endl;
 
-  for (const auto& name : physLists) {
-        G4cout << "  " << name << G4endl;
+  for (const auto& name : physLists)
+  {
+    G4cout << "  " << name << G4endl;
   }
-  
+
   //
 
   auto detector = new DetectorConstruction();
   runManager->SetUserInitialization(detector);
-  
+
   // User action initialization
   runManager->SetUserInitialization(new ActionInitialization(detector));
 
@@ -96,13 +97,15 @@ int main(int argc, char** argv)
 
   // Get the pointer to the User Interface manager
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
-  if (nullptr == ui) {
+  if (nullptr == ui)
+  {
     // Batch mode
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
     UImanager->ApplyCommand(command + fileName);
   }
-  else {
+  else
+  {
     visManager = new G4VisExecutive;
     visManager->Initialize();
     UImanager->ApplyCommand("/control/execute vis.mac");

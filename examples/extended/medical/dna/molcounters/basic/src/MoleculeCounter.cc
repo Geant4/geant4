@@ -39,8 +39,6 @@
 // Author: Christian Velten (2025)
 //
 
-#include <memory>
-
 #include "MoleculeCounter.hh"
 
 #include "G4Event.hh"
@@ -52,6 +50,8 @@
 #include "G4Scheduler.hh"
 #include "G4UIcommand.hh"
 #include "G4UnitsTable.hh"
+
+#include <memory>
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 using G4VMoleculeCounterIndex = G4VMoleculeCounter::G4VMoleculeCounterIndex;
 
@@ -69,24 +69,29 @@ void MoleculeCounter::InitializeUser() {}
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 std::unique_ptr<G4VMoleculeCounterIndex> MoleculeCounter::BuildIndex(const G4Track* aTrack) const
 {
-  if (fVerbose > 1) {
+  if (fVerbose > 1)
+  {
     G4cout << "MoleculeCounter::BuildIndex(" << aTrack->GetTrackID() << " : "
            << GetMolecule(aTrack)->GetName() << ")" << G4endl;
   }
-  if (fIgnoreMoleculePosition) {
-    return std::make_unique<MoleculeCounterIndex>(
-      GetMolecule(aTrack)->GetMolecularConfiguration(), nullptr);
+  if (fIgnoreMoleculePosition)
+  {
+    return std::make_unique<MoleculeCounterIndex>(GetMolecule(aTrack)->GetMolecularConfiguration(),
+                                                  nullptr);
   }
-  else {
+  else
+  {
     const G4VTouchable* touchable = aTrack->GetNextTouchable();
     G4TouchableHistory* touchableHistory = nullptr;
 
     if (touchable == nullptr) touchable = aTrack->GetTouchable();
-    if (touchable == nullptr) {
+    if (touchable == nullptr)
+    {
       auto touchableHandle = G4MoleculeLocator::Instance()->LocateMoleculeTrack(aTrack);
       touchable = touchableHandle();
     }
-    if (touchable == nullptr) {  // still not found -- should never fire
+    if (touchable == nullptr)
+    {  // still not found -- should never fire
       G4ExceptionDescription errMsg;
       errMsg << "Molecule scorer requires a valid volume pointer."
              << " G4Track->GetVolume: " << aTrack->GetVolume()
@@ -95,7 +100,7 @@ std::unique_ptr<G4VMoleculeCounterIndex> MoleculeCounter::BuildIndex(const G4Tra
     }
 
     auto index = std::make_unique<MoleculeCounterIndex>(
-        GetMolecule(aTrack)->GetMolecularConfiguration(), touchable);
+      GetMolecule(aTrack)->GetMolecularConfiguration(), touchable);
 
     delete touchableHistory;
     return index;
@@ -106,16 +111,15 @@ std::unique_ptr<G4VMoleculeCounterIndex> MoleculeCounter::BuildIndex(const G4Tra
 std::unique_ptr<G4VMoleculeCounterIndex>
 MoleculeCounter::BuildIndex(const G4Track* aTrack, const G4StepPoint* aStepPoint) const
 {
-  return std::make_unique<MoleculeCounterIndex>(
-      GetMolecule(aTrack)->GetMolecularConfiguration(), aStepPoint->GetTouchable());
+  return std::make_unique<MoleculeCounterIndex>(GetMolecule(aTrack)->GetMolecularConfiguration(),
+                                                aStepPoint->GetTouchable());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 std::unique_ptr<G4VMoleculeCounterIndex>
 MoleculeCounter::BuildSimpleIndex(const G4MolecularConfiguration* configuration) const
 {
-  return std::make_unique<MoleculeCounterIndex>(
-    configuration, nullptr);
+  return std::make_unique<MoleculeCounterIndex>(configuration, nullptr);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

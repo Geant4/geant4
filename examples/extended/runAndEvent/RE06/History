@@ -5,6 +5,10 @@ which **must** added in reverse chronological order (newest at the top). It must
 be used as a substitute for writing good git commit messages!
 
 
+## 2026-09-28 I. Hrivnacova (exampleRE06-V11-04-00)
+- README.md: documented exampleRE06.MIC.in, exampleRE06.fileIO.in,
+  exampleRE06.large_N.in, retrieve.mac, retrieve_org.mac, store.mac.
+
 ## 2021-12-10 Ben Morgan (exampleRE06-V11-00-00)
 - Change to new Markdown History format
 
@@ -35,7 +39,7 @@ Nov 19, 2016 A. Dotti (exampleRE06-V10-02-00)
 - Setting SD explicitly to managers
 
 Feb 17, 2015 A. Dotti (exampleRE06-V10-01-00)
-- Adding new macro file for testing on Xeon Phi with 
+- Adding new macro file for testing on Xeon Phi with
   limited statistics
 
 Nov 24, 2014 M. Asai (exampleRE06-V10-00-04)
@@ -62,7 +66,7 @@ Oct 25, 2013 M.Asai (exampleRE06-V09-06-00)
 
 Feb 15, 2013 I. Hrivnacova
 - Applied coding guidelines (data members names and initialization)
-- Fixed GNUmakefile 
+- Fixed GNUmakefile
 
 Dec. 19, 2012 I.Hrivnacova
 - /novice/N07 moved in runAndEvent as RE06
@@ -78,7 +82,7 @@ Dec. 19, 2012 I.Hrivnacova
 - Updated vis usage
 
 March 17, 2010 Makoto Asai (exampleN07-V09-03-00)
-- ExN07PhysicsList 
+- ExN07PhysicsList
  - Change G4MultipleScattering to G4eMultipleScattering, G4MuMultipleScattering
    and G4hMultipleScattering.
 
@@ -87,7 +91,7 @@ October 30, 2009 John Allison (exampleN07-V09-02-00)
 
 May 07, 2008 J.Allison (exampleN07-V09-01-00)
 - Protected "/control/execute vis.mac" with G4VIS_USE flag.
-     
+
 May 03, 2007 M.Asai (exampleN07-V08-02-00)
 - ExN07ParallelWorld is introduced. Related modifications in
  exampleN07.cc, ExN07PhysicsList.hh, ExN07Run.hh, ExN07DetectorConstruction.cc,
@@ -103,7 +107,7 @@ June 16, 2006 G.Cosmo (exampleN07-V08-00-00)
 
 January 18, 2006 H.Kurashige
 - Fixed a bug in ExN07DetectorConstruction::SetGapMaterial().
-- Added ExN07DetectorConstruction::AddMaterial() and modified 
+- Added ExN07DetectorConstruction::AddMaterial() and modified
   ExN07DetectorMessenger class accordingly.
 - Updated sample.mac and retrieve.mac for modified ExN07DetectorMessenger.
 

@@ -32,12 +32,11 @@
 //   actually written.
 //
 
-#ifndef G4IAEAphspWriterStack_hh
-#define G4IAEAphspWriterStack_hh 1
+#ifndef G4IAEAPHSPWRITERSTACK_HH
+#define G4IAEAPHSPWRITERSTACK_HH
 
-
-#include "globals.hh"
 #include "G4ThreeVector.hh"
+#include "globals.hh"
 
 #include <set>
 #include <vector>
@@ -45,80 +44,70 @@
 class G4IAEAphspWriter;
 class G4Step;
 
-
 class G4IAEAphspWriterStack
 {
+  public:
+    G4IAEAphspWriterStack(const G4String filename);
+    ~G4IAEAphspWriterStack();
 
-public:
+    void AddZphsp(const G4double zphsp);
+    void ClearZphspVec();
+    void SetDataFromWriter(const G4IAEAphspWriter*);
+    void PrepareRun();
+    void PrepareNextEvent();
+    void StoreParticleIfEligible(const G4Step*);
+    void ClearRunVectors();
 
-  G4IAEAphspWriterStack(const G4String filename);
-  ~G4IAEAphspWriterStack();
+    void SetFileName(const G4String name) { fFileName = name; }
 
-  void AddZphsp(const G4double zphsp);
-  void ClearZphspVec();
-  void SetDataFromWriter(const G4IAEAphspWriter* );
-  void PrepareRun();
-  void PrepareNextEvent();
-  void StoreParticleIfEligible(const G4Step*);
-  void ClearRunVectors();
+    const G4String GetFileName() const { return fFileName; }
+    const std::vector<G4double>* GetZphspVec() const { return fZphspVec; }
+    std::vector<std::vector<G4int>*>* GetPDGMtrx() const { return fPDGMtrx; }
+    std::vector<std::vector<G4ThreeVector>*>* GetPosMtrx() const { return fPosMtrx; }
+    std::vector<std::vector<G4ThreeVector>*>* GetMomMtrx() const { return fMomMtrx; }
+    std::vector<std::vector<G4double>*>* GetEneMtrx() const { return fEneMtrx; }
+    std::vector<std::vector<G4double>*>* GetWtMtrx() const { return fWtMtrx; }
+    std::vector<std::vector<G4int>*>* GetNstatMtrx() const { return fNstatMtrx; }
 
-  void SetFileName(const G4String name)   { fFileName = name; }
+  private:
+    G4IAEAphspWriterStack() = default;
+    void StoreIAEAParticle(const G4Step* aStep, const G4int zStopIdx, const G4int pdgCode);
 
-  const G4String GetFileName() const                       {return fFileName;}
-  const std::vector<G4double>* GetZphspVec() const         {return fZphspVec;}
-  std::vector<std::vector<G4int>* >* GetPDGMtrx() const    {return fPDGMtrx;}
-  std::vector<std::vector<G4ThreeVector>* >* GetPosMtrx() const
-  {return fPosMtrx;}
-  std::vector<std::vector<G4ThreeVector>* >* GetMomMtrx() const
-  {return fMomMtrx;}
-  std::vector<std::vector<G4double>* >* GetEneMtrx() const {return fEneMtrx;}
-  std::vector<std::vector<G4double>* >* GetWtMtrx() const  {return fWtMtrx;}
-  std::vector<std::vector<G4int>* >* GetNstatMtrx() const  {return fNstatMtrx;}
+    // ------------
+    // DATA MEMBERS
+    // ------------
 
-  
-private:
+    // FILE PROPERTIES
 
-  G4IAEAphspWriterStack() = default;
-  void StoreIAEAParticle(const G4Step* aStep, const G4int zStopIdx,
-			 const G4int pdgCode);
+    G4String fFileName;
+    // Must include the path but not any of the IAEA extensions.
+    // (This is set from G4IAEAphspWriter)
 
+    std::vector<G4double>* fZphspVec = nullptr;
+    // Vector storing the z-value of the phsp planes.
 
-  // ------------
-  // DATA MEMBERS
-  // ------------
-  
-  // FILE PROPERTIES
+    // COUNTERS & TAGS
 
-  G4String fFileName;
-  // Must include the path but not any of the IAEA extensions.
-  // (This is set from G4IAEAphspWriter)
+    std::vector<G4int>* fIncrNumberVec = nullptr;
+    // Book-keeping of the number of previous events without having particles
+    // crossing the phsp plane.
+    // (i.e., the current incremental history number, or n_stat, of each phsp)
 
-  std::vector<G4double>* fZphspVec = nullptr;
-  // Vector storing the z-value of the phsp planes.
+    std::vector<std::set<G4int>*>* fPassingTracksVec = nullptr;
+    // Each set is meant to store the track ID of every particle
+    // crossing one of the planes during an event.
+    // This is done to avoid registering multiple crosses in the phsp file.
 
-  // COUNTERS & TAGS
+    // INFORMATION STORED DURING RUN
 
-  std::vector<G4int>* fIncrNumberVec = nullptr;
-  // Book-keeping of the number of previous events without having particles
-  // crossing the phsp plane.
-  // (i.e., the current incremental history number, or n_stat, of each phsp)
-
-  std::vector< std::set<G4int>* >* fPassingTracksVec = nullptr;
-  // Each set is meant to store the track ID of every particle
-  // crossing one of the planes during an event.
-  // This is done to avoid registering multiple crosses in the phsp file.
-
-  // INFORMATION STORED DURING RUN
-
-  // First component is the phsp plane, according to registration ordering.
-  // Second components are the dynamic variables.
-  std::vector< std::vector<G4int>* >*         fPDGMtrx = nullptr;
-  std::vector< std::vector<G4ThreeVector>* >* fPosMtrx = nullptr;
-  std::vector< std::vector<G4ThreeVector>* >* fMomMtrx = nullptr;
-  std::vector< std::vector<G4double>* >*      fEneMtrx = nullptr;
-  std::vector< std::vector<G4double>* >*      fWtMtrx = nullptr;
-  std::vector< std::vector<G4int>* >*         fNstatMtrx = nullptr;
-
+    // First component is the phsp plane, according to registration ordering.
+    // Second components are the dynamic variables.
+    std::vector<std::vector<G4int>*>* fPDGMtrx = nullptr;
+    std::vector<std::vector<G4ThreeVector>*>* fPosMtrx = nullptr;
+    std::vector<std::vector<G4ThreeVector>*>* fMomMtrx = nullptr;
+    std::vector<std::vector<G4double>*>* fEneMtrx = nullptr;
+    std::vector<std::vector<G4double>*>* fWtMtrx = nullptr;
+    std::vector<std::vector<G4int>*>* fNstatMtrx = nullptr;
 };
 
 #endif

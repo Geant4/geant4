@@ -19,7 +19,7 @@
   o Disabled multiple-scattering at post-step for position change,
     now all happening along-step.
   o All EM parameters now handled by G4EmParameters class and can be modified
-    via UI commands, G4EmProcessOptions class is obsolete and will be 
+    via UI commands, G4EmProcessOptions class is obsolete and will be
     removed soon.
   o Major revision of the QGS final-state model (note: this was already
     included in 10.2.beta, but did not enter in 10.2 due to the missing
@@ -36,7 +36,7 @@
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o Tested platforms:
     + Linux, gcc-4.8.4.
@@ -117,12 +117,12 @@ List of features and fixes included in this Beta release since 10.2.p02:
         3/4 RK, interpolation), DormandPrinceRK56 (9-stage 5/6 RK,
         interpolation, FSAL-able) and DormandPrinceRK78 (13-stage 7/8 RK,
         interpolation).
-      o Added TsitourasRK45 stepper. 
+      o Added TsitourasRK45 stepper.
       o First version of FSAL classes: FSAL Integrator Driver (concrete,
         stand-alone driver); FSAL Integrator Stepper (base class);
         FBogackiShampine45 (FSAL-version of BogackiShampine45 stepper);
         FDormandPrince745 (FSAL-version of FDormandPrince745 stepper).
-      o G4MagIntegratorStepper: added counter for calls to equation RHS, 
+      o G4MagIntegratorStepper: added counter for calls to equation RHS,
         with Get/Reset() methods.
       o G4HelixMixedStepper: fixes and added new (5th order) stepper choices.
       o Fix in G4CashKarp for the size of arrays holding intermediate values.
@@ -207,7 +207,7 @@ List of features and fixes included in this Beta release since 10.2.p02:
       o Added ability to import and export scaled shapes. Extended GDML schema
         by adding "scaledSolid" tag supporting scaled shapes.
       o New GDML schema version 3.1.4 (files: gdml.xsd, gdml_solids.xsd).
-        
+
   o Physics Lists:
     -------------
     + Builders:
@@ -341,7 +341,7 @@ List of features and fixes included in this Beta release since 10.2.p02:
         Added method NumberOfModels().
       o G4EmModelManager: reviewed and fixed model configuration for DNA
         physics.
-      o G4EmParameters: allow to change parameters only from the master thread 
+      o G4EmParameters: allow to change parameters only from the master thread
         and only at PreInit or Idle states.
       o G4EmCorrections: make part of data static, make internal vectors static,
         shared between threads.
@@ -390,13 +390,13 @@ List of features and fixes included in this Beta release since 10.2.p02:
     + models/de_excitation
       o G4EvaporationChannel, G4EvaporationProbability: fixed kinematics
         and added discrete excitation energy for the residual fragment
-        if the excitation is below maximum known level energy. 
+        if the excitation is below maximum known level energy.
       o G4NuclearLevelData: added extra methods allowing to access the maximum
         level energy per isotope in level DB. Added method FindLevel() allowing
         to find discrete level for any consumer model.
       o G4DeexPrecoParameters, G4NuclearLevelData: added new class for
-        parameters. 
-      o G4EvaporationProbability: fixed bug in computation of probability 
+        parameters.
+      o G4EvaporationProbability: fixed bug in computation of probability
         density function; use new method FindLevel() in G4NuclearLevelData when
         sampling kinetic energy of emitted particles; changed interface for
         sampling method. More detailed grid for probabilities.
@@ -438,7 +438,7 @@ List of features and fixes included in this Beta release since 10.2.p02:
         decay initialisation is incomplete, no effect on hadron inelastic
         interactions.
       o G4DeexPrecoParameters, G4NuclearLevelData, G4ExcitationHandler,
-        G4PhotonEvaporation: fixed initialisation in MT mode if physics-list 
+        G4PhotonEvaporation: fixed initialisation in MT mode if physics-list
         has only radioactive decay.
       o Added c++11 keywords in many headers.
       o Added warning in G4ExcitationHandler for super excited fragments;
@@ -473,7 +473,7 @@ List of features and fixes included in this Beta release since 10.2.p02:
       o Fix to address the baryon puzzle of NA49 data; <Pt> of baryons 1/2 at a
         string fragmentation setting up at 435 MeV/c, and <Pt> for barion 3/2
         production st 900 MeV/c.
-      o Fine tuning of G4LundStringFragmentation. <Pt> of mesons created at 
+      o Fine tuning of G4LundStringFragmentation. <Pt> of mesons created at
         quark fragmentation is decreased. <Pt> of baryons created at quark and
         di-quark is increased. Corrected fragmentation functions of qq-> B(1/2)
         and B(3/2). <Pt^2> is increased in 2 times.
@@ -525,7 +525,7 @@ List of features and fixes included in this Beta release since 10.2.p02:
       added PROCESSUI action.
     + Added G4MTRunManager::GetNumberActiveThreads() method.
     + Use new class G4MTBarrier to implement synchronization points.
-    + Introduced skeleton for new functionality to force workers to 
+    + Introduced skeleton for new functionality to force workers to
       execute UI commands w/o beamOn.
       Introduced new UI command: "/run/workersProcessCmds" to trigger
       execution of UI commands by workers even without a "/run/beamOn";
@@ -536,7 +536,7 @@ List of features and fixes included in this Beta release since 10.2.p02:
     + Disabled multi-scattering during post-step in G4PhysicsListHelper.
       Fixed default process ordering parameters for G4UnknownDecay that
       should not have AtRest.
-    + G4AdjointSimManager: correction in the use of run actions to avoid 
+    + G4AdjointSimManager: correction in the use of run actions to avoid
       infinite loop during an adjoint simulation.
     + G4AdjointPrimaryGenerationAction: removed 3 times splitting of primary
       adjoint gamma.
@@ -570,7 +570,7 @@ List of features and fixes included in this Beta release since 10.2.p02:
         conditions in G4VVisCommand; tracked error conditions for '/vis/open'
         and '/vis/drawTree' in G4VisCommandsCompound.
       o Improved '/vis/viewer/save'.
-      o Use SetWorldVolume() for OriginVolume drawing and filtering. 
+      o Use SetWorldVolume() for OriginVolume drawing and filtering.
       o Code cleanup in G4VisCommandsSceneHandler.
     + modeling:
       o Introduced drawing and filtering by touched volume.
@@ -595,7 +595,7 @@ List of features and fixes included in this Beta release since 10.2.p02:
       o G4TrajectoryFilterFactories: added
         G4TrajectoryTouchedVolumeFilterFactory.
       o Added new files and classes: G4TrajectoryDrawByTouchedVolume and
-        G4TrajectoryTouchedVolumeFilter.  
+        G4TrajectoryTouchedVolumeFilter.
       o G4ModelColourMap: sdded new access function GetBasicMap().
       o G4ModelingParameters: added VisAttributesModifier set commands.
       o Tidied uo G4TrajectoryDrawByOriginVolume.
@@ -696,7 +696,7 @@ List of features and fixes included in this Beta release since 10.2.p02:
         detector construction & its messenger classes; revised scoring, removed
         unused code and replaced histograms with standard calls to g4tools;
         added StackingAction which accounts XTR gamma, all gamma and all e-
-        spectra; changed to a modular physics list and introduced 
+        spectra; changed to a modular physics list and introduced
         TransitionRadiationPhysics builder; clean-up of the primary generator
         action; added test_suite.sh script.
     + extended/electromagnetic/TestEm11
@@ -767,4 +767,3 @@ List of features and fixes included in this Beta release since 10.2.p02:
       o Added command "/vis/drawVolume worlds" to vis.mac.
 
  ----------------------------------------------------------------------------
- 

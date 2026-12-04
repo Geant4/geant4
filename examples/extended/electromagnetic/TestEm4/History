@@ -1,8 +1,10 @@
 # Example TestEm4 History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
 
 ## 2025-03-04 Michel Maire (testem4-V11-03-00)
 - PhysicsList::ContructProcess() : add G4RayleighScattering
@@ -25,7 +27,7 @@ be used as a substitute for writing good git commit messages!
 ---
 
 # History entries prior to 11.0
-     
+
 06-10-21 I. Hrivnacova (testem4-V10-07-03)
 - Migration to new G4AnalysisManager.hh header;
   define the default output file type (root),
@@ -38,11 +40,11 @@ be used as a substitute for writing good git commit messages!
 
 25-05-21 mma (testem4-V10-07-01)
 - remove local SteppingVerbose
-     
+
 29-04-21 mma (testem4-V10-07-00)
-- Migrating to G4RunManagerFactory 
+- Migrating to G4RunManagerFactory
 - local SteppingVerbose inherits from G4SteppingVerboseWithUnits.
-  
+
 28-08-20 I. Hrivnacova (testem4-V10-06-01)
 - Updated README: removed paw instructions (as the HBOOK output
   is not supported anymore)
@@ -67,10 +69,10 @@ be used as a substitute for writing good git commit messages!
 14-10-16 G.Folger (testem4-V10-02-05)
 - remove direct use of theParticleIterator, use GetParticleTableIterator().
     fix required by clang39 on Linux and MAC
-	 
+
 29-09-16 mma  (testem4-V10-02-04)
 - rm double blanck lines
-	 
+
 20-07-16 mma  (testem4-V10-02-03)
 - rm double blanck lines
 
@@ -82,35 +84,35 @@ be used as a substitute for writing good git commit messages!
 
 10-12-15 V.Ivant (testem4-V10-02-00)
 - H.Burkhardt fixed root macro allowing to work both with root5 and 6
-    	 
+
 23-10-14 ma (testem4-V10-00-03)
 - improved output MT
- 
+
 21-10-14 mma (testem4-V10-00-02)
 - TestEm2.cc : option set nThreads via command
 
 10-09-14 mma (testem4-V10-00-01)
 - TestEm4.cc : SetNumberOfThreads( G4Threading::G4GetNumberOfCores() )
-     
-15-12-13 mma (testem4-V10-00-00)     
+
+15-12-13 mma (testem4-V10-00-00)
 - update vis.mac
-     
-08-11-13 mma (testem4-V09-06-11)     
+
+08-11-13 mma (testem4-V09-06-11)
 - Setting SteppingVerbose in main only in sequential mode.
 - remove hbook tools
-     
+
 06-11-13 mma (testem4-V09-06-10)
 - rm EventActionMessenger
 
-30-09-13 I.Hrivnacova (testem4-V09-06-09) 
+30-09-13 I.Hrivnacova (testem4-V09-06-09)
 - Updated for changes in analysis:
   removal of G4AnalysisManager::Create(isMaster)
-- Use G4Random instead of CLHEP::Random (needed for MT)  
+- Use G4Random instead of CLHEP::Random (needed for MT)
 
-11-07-13 I.Hrivnacova (testem4-V09-06-08) 
+11-07-13 I.Hrivnacova (testem4-V09-06-08)
 - Updated CMakeLists.txt and SharedFilesList.txt for added classes
   in Hbook analysis code
-     
+
 18-06-13 mma (testem4-V09-06-07)
 - SteppingVerbose: use G4Step::GetSecondaryInCurrentStep() .
 
@@ -119,7 +121,7 @@ be used as a substitute for writing good git commit messages!
    is moved from BeginOfRunAction to the constructor .
 
 -3-06-13 I.Hrivnacova (testem4-V09-06-05)
-- Make back Root default analysis output (changed by accident 
+- Make back Root default analysis output (changed by accident
   in previous update)
 
 -1-06-13 I.Hrivnacova (testem4-V09-06-04)
@@ -128,83 +130,83 @@ be used as a substitute for writing good git commit messages!
 
 31-05-13 mma (testem4-V09-06-03)
 - Cosmetic in SteppingAction.
-       
+
 29-05-13 J.Jacquemier (testem4-V09-06-02)
 - Migrated to multi-threading.
 
 14-04-13 I.Hrivnacova (testem4-V09-06-01)
 - Removed ExG4HbookAnalysisManager and related files and updated CMake/GNUmake
   files to use it from extended/common
-  
+
 13-02-13 I.Hrivnacova (testem4-V09-06-00)
 - Applied coding guidelines (virtual keyword, data members initialization)
 
 12-10-12 V.Ivant (testem4-V09-05-07)
 - Migration to the updated analysis tool and inplicit units
 - RunAction - by default do not save random number for each event
-    -because it is a serious overhead in CPU performance    
-     
+    -because it is a serious overhead in CPU performance
+
 11-10-12 mma (testem4-V09-05-06)
-- coding conventions: virtual 
-     
+- coding conventions: virtual
+
 27-08-12 mma (testem4-V09-05-05)
 - add .README
-     
+
 27-03-12 mma (testem4-V09-05-04)
 - all classes : apply G4 coding conventions
-     
-07-03-12 mma (testem4-V09-05-03)   
+
+07-03-12 mma (testem4-V09-05-03)
 - Handling random numbers : copy rndmSeed.mac from N03
-     
-22-02-12 mma (testem4-V09-05-02)   
+
+22-02-12 mma (testem4-V09-05-02)
 - file G4HbookAnalysisManager renamed ExG4HbookAnalysisManager
-     
+
 16-02-12 mma (testem4-V09-05-01)
 - RunAction.hh : modif in handling namespace for histogram format
-     
+
 07-02-12 mma (testem4-V09-05-00)
 - RunAction.hh and .cc : migrate to new g4tools histogramming system
-  Do not need aida anymore, nor G4ANALYSIS_USE 
-      
+  Do not need aida anymore, nor G4ANALYSIS_USE
+
 08-11-11 mma (testem4-V09-04-01)
 - modify SteppingVerbose for OutOfWorld
-         
+
 02-06-11 mma (testem4-V09-04-00)
 - PhysicsList migrated to the new approach based on G4PhysicsListHelper
- 
+
 09-11-10 M.Asai (testem4-V09-03-03)
 - Fix AIDA file option.
-    
+
 06-06-10 J.Perl (testem4-V09-03-02)
 - Remove unused variable in EventAction
 
 03-06-10 J.Perl (testem4-V09-03-01)
-- Updated vis usage 
+- Updated vis usage
 
 19-05-10 mma (testem4-V09-03-00)
 - TestEm4.cc : introduction of G4UIExecutive
-     
+
 12-09-08 mma (testem4-V09-01-03)
 - RunAction : change default histogram format
- 
+
 12-06-08 mma (testem4-V09-01-02)
-- Remove AIDA from GNUmakefile 
-     
-06-05-08 mma (testem4-V09-01-01) 
+- Remove AIDA from GNUmakefile
+
+06-05-08 mma (testem4-V09-01-01)
 - Update README for Aida implementations.
-           
-07-04-08 mma (testem4-V09-01-00) 
+
+07-04-08 mma (testem4-V09-01-00)
 - PhysicsList : replace G4MultipleScattering by G4eMultipleScattering
-      
-22-06-07 mma (testem4-V08-03-00) 
-- cosmetic in TestEm4.cc 
-     
-20-10-06 mma (testem4-V08-01-00) 
+
+22-06-07 mma (testem4-V08-03-00)
+- cosmetic in TestEm4.cc
+
+20-10-06 mma (testem4-V08-01-00)
 - GNUmakefile : LOADLIBS
-     
+
 19-05-06 mma (testem4-V08-00-01)
 - update README
-     
+
 31-01-06 mma (testem4-V08-00-00)
 - update macro TestEm4.in
 
@@ -213,10 +215,10 @@ be used as a substitute for writing good git commit messages!
 
 22-11-05 mma (testem4-V07-01-00)
 - update README for OpenScientist
-     
+
 01-06-05 mma (testem4-V07-00-01)
 - RunAction : option "--noErrors" for hbook;
-    
+
 3rd May 2005  John Allison  (examples-V07-00-03)
 - Replaced vis manager with G4VisExecutive.
 
@@ -225,19 +227,19 @@ be used as a substitute for writing good git commit messages!
 
 02 Dec 04: V.Ivant (testem4-V06-02-01)
 - Migration to cmath
-     
+
 24-09-04 mma (testem4-V06-02-00)
 - RunAction: modif in histo management for Jaida
-     
+
 21-06-04 mma (testem4-V06-01-01)
 - remove direct ROOT interface
-     
+
 30-03-04 mma (testem4-V06-01-00)
 - README: more information about ROOT installation
-      
+
 15-03-04 mma (testem4-V06-00-01)
-- put back G4ANALYSIS_USE in GNUmakefile 
-     
+- put back G4ANALYSIS_USE in GNUmakefile
+
 27-02-04 mma (testem4-V06-00-00)
 - example of histogram with ROOT: USE_ROOT
 
@@ -248,7 +250,7 @@ be used as a substitute for writing good git commit messages!
 
 24-10-03 mma (testem4-V05-02-02)
 - PhysListEmStandard: AddProcess(Bremsstrahlung,-1,3,3) ..etc..
-     
+
 06-10-03 mma (testem4-V05-02-01)
 - migration STD -> standard
 - G4ANALYSIS_USE
@@ -267,61 +269,61 @@ be used as a substitute for writing good git commit messages!
 
 12-02-03 mma (testem4-V05-00-00)
 -add a blank in SteppingVerbose
-     
+
 10-12-02 mma (testem4-V04-01-00)
 -migration to AIDA 3.0
 -UI commands under directory /testem/
-     
+
 05-06-02 mma (testem4-V04-00-02)
--do not delete histos in destructor 
-     
+-do not delete histos in destructor
+
 29-05-02 mma (testem4-V04-00-01)
 -old histograming package clhep/hist replaced by AIDA 2.2/anaphe
 
 06-02-02 mma (testem4-V04-00-00)
-     
+
 10-12-01 mma
 - PrimaryGenerator: uniform distribution in solid angle
 
-28-11-01  mma (testem4-V03-02-02) 
+28-11-01  mma (testem4-V03-02-02)
 - EventAction: DrawTrack "none"
 - small change in vis.mac
-- suppression of the rndm commands, now managed by G4RunManager: 
+- suppression of the rndm commands, now managed by G4RunManager:
   --> RunAction, EventAction. suppression of RunActionMessenger
 
-26-10-01  mma (testem4-V03-02-01) 
+26-10-01  mma (testem4-V03-02-01)
 - init.mac renamed vis.mac
-     
+
 19-10-01 Steve O'Neale (examples-V03-02-00)
 - Update reference output
 
 17-10-01  mma (testem4-V03-02-00)
 - new vis commands
 - 80 columns everywhere
-     
+
 21-02-01  mma (testem4-V03-00-03)
 - hbook histograms restored
 - set cppflag G4NOHIST = true in gnumakefile
-	       
+
 20-02-01  mma (testem4-V03-00-02)
 - verbose stepping adapted for STL
-- save rndm at begin of event     
-	           
+- save rndm at begin of event
+
 07-12-00  mma (testem4-V02-00-03 & testem-noHist)
 - remove hbook histograms: GNUmakefile,runAction,eventAction
-				   
+
 06-12-00  mma (testem4-V02-00-02 & testem-withHist)
 - update of init.mac for new vis commands.
 - G4UItcsh in the main()
-	  				
+
 25th November 2000 Steve O'Neale (tagset210)
-- Update test outputs for Change in energy cut table printout 
-  (cuts not calculated) 
+- Update test outputs for Change in energy cut table printout
+  (cuts not calculated)
 - After 50000 events the seeds are not the same as for Aug 28th.
 
 June 17, 2000  John Allison  (testem4-V01-00-00)
 - Updated TestEm4.out for geant4-01-01-ref-06.
-     
-17-01-00 - cppflag G4NOHIST to protect hbook histograms.     
+
+17-01-00 - cppflag G4NOHIST to protect hbook histograms.
 12.10.99 - moved to examples/extended/electromagnetic
 16.12.98 - created. Michel Maire

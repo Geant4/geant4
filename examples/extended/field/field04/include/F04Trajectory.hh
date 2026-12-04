@@ -26,8 +26,8 @@
 /// \file F04Trajectory.hh
 /// \brief Definition of the F04Trajectory class
 
-#ifndef F04Trajectory_h
-#define F04Trajectory_h 1
+#ifndef F04TRAJECTORY_H
+#define F04TRAJECTORY_H
 
 #include "G4Allocator.hh"
 #include "G4ParticleDefinition.hh"
@@ -46,6 +46,7 @@ using TrajectoryPointContainer = std::vector<G4VTrajectoryPoint*>;
 class F04Trajectory : public G4VTrajectory
 {
     //--------
+
   public:  // without description
     //--------
 
@@ -86,6 +87,7 @@ class F04Trajectory : public G4VTrajectory
     std::vector<G4AttValue>* CreateAttValues() const override;
 
     //---------
+
   private:
     //---------
 

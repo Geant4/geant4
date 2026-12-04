@@ -34,8 +34,8 @@
 //
 // ************************************************************
 
-#ifndef GammaRayTelAnticoincidenceSD_h
-#define GammaRayTelAnticoincidenceSD_h 1
+#ifndef GAMMARAYTELANTICOINCIDENCESD_H
+#define GAMMARAYTELANTICOINCIDENCESD_H
 
 #include "GammaRayTelAnticoincidenceHit.hh"
 
@@ -47,35 +47,36 @@ class GammaRayTelDetectorConstruction;
 class G4HCofThisEvent;
 class G4Step;
 
-class GammaRayTelAnticoincidenceSD: public G4VSensitiveDetector {
-public:
-	explicit GammaRayTelAnticoincidenceSD(G4String name);
+class GammaRayTelAnticoincidenceSD : public G4VSensitiveDetector
+{
+  public:
+    explicit GammaRayTelAnticoincidenceSD(G4String name);
 
-	~GammaRayTelAnticoincidenceSD() override;
+    ~GammaRayTelAnticoincidenceSD() override;
 
-	void Initialize(G4HCofThisEvent *collection) override;
+    void Initialize(G4HCofThisEvent* collection) override;
 
-	auto ProcessHits(G4Step *step, G4TouchableHistory *history) -> G4bool override;
+    auto ProcessHits(G4Step* step, G4TouchableHistory* history) -> G4bool override;
 
-	void EndOfEvent(G4HCofThisEvent *collection) override;
+    void EndOfEvent(G4HCofThisEvent* collection) override;
 
-	void clear() override;
+    void clear() override;
 
-	void DrawAll() override;
+    void DrawAll() override;
 
-	void PrintAll() override;
+    void PrintAll() override;
 
-private:
-	GammaRayTelAnticoincidenceHitsCollection *anticoincidenceCollection;
+  private:
+    GammaRayTelAnticoincidenceHitsCollection* anticoincidenceCollection;
 
-	GammaRayTelDetectorConstruction *detector;
+    GammaRayTelDetectorConstruction* detector;
 
-	G4int *hitLateralID;
+    G4int* hitLateralID;
 
-	G4int *hitTopID;
+    G4int* hitTopID;
 
-	G4int numberOfACDLateralTiles;
+    G4int numberOfACDLateralTiles;
 
-	G4int numberOfACDTopTiles;
+    G4int numberOfACDTopTiles;
 };
 #endif

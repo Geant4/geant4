@@ -192,7 +192,7 @@ void G4NtupleMessenger::SetNewValue(G4UIcommand* command, G4String newValues)
 
   if (command == fSetActivationAllCmd.get())
   {
-    fManager->SetActivation(fSetActivationAllCmd->GetNewBoolValue(newValues));
+    fManager->SetNtupleActivation(fSetActivationAllCmd->GetNewBoolValue(newValues));
     return;
   }
 

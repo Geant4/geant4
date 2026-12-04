@@ -1,5 +1,5 @@
 #
-# Macro file for TestEm9 
+# Macro file for TestEm9
 #
 # CMS PbWO4 model
 #
@@ -36,12 +36,12 @@
 /run/printProgress 1000
 #
 /testem/histo/fileName cms50gev
-/testem/histo/setHisto 0  250 0.60 0.85 
-/testem/histo/setHisto 1  200 0.80 1.00 
-/testem/histo/setHisto 2  100 0.90 1.00 
-/testem/histo/setHisto 10  80 0.80 0.88 
-/testem/histo/setHisto 11 100 0.75 0.85 
-/testem/histo/setHisto 12  40 0.94 0.98 
+/testem/histo/setHisto 0  250 0.60 0.85
+/testem/histo/setHisto 1  200 0.80 1.00
+/testem/histo/setHisto 2  100 0.90 1.00
+/testem/histo/setHisto 10  80 0.80 0.88
+/testem/histo/setHisto 11 100 0.75 0.85
+/testem/histo/setHisto 12  40 0.94 0.98
 #
 /run/beamOn 10000
 #

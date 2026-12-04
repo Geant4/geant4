@@ -101,9 +101,11 @@ void Par02FastSimModelEMCal::DoIt(const G4FastTrack& aFastTrack, G4FastStep& aFa
 
   // Consider only primary tracks (do nothing else for secondary e-, e+, gammas)
   G4ThreeVector Pos = aFastTrack.GetPrimaryTrack()->GetPosition();
-  if (!aFastTrack.GetPrimaryTrack()->GetParentID()) {
+  if (!aFastTrack.GetPrimaryTrack()->GetParentID())
+  {
     auto info = (Par02EventInformation*)G4EventManager::GetEventManager()->GetUserInformation();
-    if (info->GetDoSmearing()) {
+    if (info->GetDoSmearing())
+    {
       // Smearing according to the electromagnetic calorimeter resolution
       G4ThreeVector Porg = aFastTrack.GetPrimaryTrack()->GetMomentum();
       G4double res = fCalculateParametrisation->GetResolution(Par02DetectorParametrisation::eEMCAL,
@@ -142,7 +144,8 @@ void Par02FastSimModelEMCal::DoIt(const G4FastTrack& aFastTrack, G4FastStep& aFa
       // (which corresponds to the entrance of the electromagnetic calorimeter)
       aFastStep.ProposeTotalEnergyDeposited(Esm);
     }
-    else {
+    else
+    {
       // No smearing: simply setting the value of Edep
       ((Par02PrimaryParticleInformation*)(const_cast<G4PrimaryParticle*>(
                                             aFastTrack.GetPrimaryTrack()

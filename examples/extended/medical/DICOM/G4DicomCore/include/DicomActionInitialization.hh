@@ -26,8 +26,8 @@
 /// \file DicomActionInitialization.hh
 /// \brief Definition of the DicomActionInitialization class
 
-#ifndef dicomactioninitialization_hh_
-#define dicomactioninitialization_hh_
+#ifndef DICOMACTIONINITIALIZATION_HH_
+#define DICOMACTIONINITIALIZATION_HH_
 
 #include "G4VUserActionInitialization.hh"
 

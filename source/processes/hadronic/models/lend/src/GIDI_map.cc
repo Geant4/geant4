@@ -15,7 +15,7 @@
 #include <HAPI.hpp>
 
 static std::string GIDI_basePath( char const *a_path );
-static std::string GIDI_basePath( std::string const a_path );
+static std::string GIDI_basePath( std::string const &a_path );
 static std::string GIDI_addPaths( std::string const &a_base, std::string const &a_path );
 
 namespace GIDI {
@@ -1078,7 +1078,7 @@ static std::string GIDI_basePath( char const *a_path ) {
  * @return
  ***********************************************************************************************************/
 
-static std::string GIDI_basePath( std::string const a_path ) {
+static std::string GIDI_basePath( std::string const &a_path ) {
 
     return( GIDI_basePath( a_path.c_str( ) ) );
 }

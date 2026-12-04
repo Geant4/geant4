@@ -20,4 +20,3 @@
 :VOLU Chamber BOX 5.*cm 5.*cm $Z_HALF_LENGTH Water
 :PLACE Chamber 1 "my box" R00 0. 0. -$Z_HALF_LENGTH
 :PLACE Chamber 2 "my box" R00 0. 0. $Z_HALF_LENGTH
-

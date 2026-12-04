@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,49 +46,46 @@
 
 #ifdef CEXMC_USE_ROOT
 
-#include <G4UImessenger.hh>
+#  include <G4UImessenger.hh>
 
-class  G4UIcommand;
-class  G4UIcmdWithoutParameter;
-class  G4UIcmdWithAnInteger;
-class  G4UIcmdWithAString;
-class  CexmcHistoManager;
+class G4UIcommand;
+class G4UIcmdWithoutParameter;
+class G4UIcmdWithAnInteger;
+class G4UIcmdWithAString;
+class CexmcHistoManager;
 
-
-class  CexmcHistoManagerMessenger : public G4UImessenger
+class CexmcHistoManagerMessenger : public G4UImessenger
 {
-    public:
-        explicit CexmcHistoManagerMessenger(
-                                        CexmcHistoManager *  histoManager );
+  public:
+    explicit CexmcHistoManagerMessenger(CexmcHistoManager* histoManager);
 
-        ~CexmcHistoManagerMessenger();
+    ~CexmcHistoManagerMessenger();
 
-    public:
-        void  SetNewValue( G4UIcommand *  cmd, G4String  value );
+  public:
+    void SetNewValue(G4UIcommand* cmd, G4String value);
 
-    private:
-        CexmcHistoManager *        histoManager;
+  private:
+    CexmcHistoManager* histoManager;
 
-        G4UIcmdWithAnInteger *     setVerboseLevel;
+    G4UIcmdWithAnInteger* setVerboseLevel;
 
-        G4UIcmdWithoutParameter *  listHistos;
+    G4UIcmdWithoutParameter* listHistos;
 
-        G4UIcmdWithAString *       printHisto;
+    G4UIcmdWithAString* printHisto;
 
-#ifdef CEXMC_USE_ROOTQT
-        G4UIcmdWithAString *       drawHisto;
+#  ifdef CEXMC_USE_ROOTQT
+    G4UIcmdWithAString* drawHisto;
 
-        G4UIcmdWithAString *       addHistoMenu;
+    G4UIcmdWithAString* addHistoMenu;
 
-        G4UIcmdWithAString *       drawHistoOptions1D;
+    G4UIcmdWithAString* drawHistoOptions1D;
 
-        G4UIcmdWithAString *       drawHistoOptions2D;
+    G4UIcmdWithAString* drawHistoOptions2D;
 
-        G4UIcmdWithAString *       drawHistoOptions3D;
-#endif
+    G4UIcmdWithAString* drawHistoOptions3D;
+#  endif
 };
 
 #endif
 
 #endif
-

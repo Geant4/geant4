@@ -2,7 +2,7 @@
 
 # Define the Geant4 Module.
 geant4_add_module(G4RayTracer
-  PUBLIC_HEADERS 
+  PUBLIC_HEADERS
     G4RayTracer.hh
   PRIVATE_HEADERS
     G4RTJpeg.hh

@@ -28,7 +28,7 @@
 // Main Authors: G.Russo(a,b), C.Casarino*(c), G.C. Candiano(c), G.A.P. Cirrone(d), F.Romano(d)
 // Contributor Authors: S.Guatelli(e)
 // Past Authors: G.Arnetta(c), S.E.Mazzaglia(d)
-//    
+//
 //   (a) Fondazione Istituto San Raffaele G.Giglio, Cefalù, Italy
 //   (b) IBFM-CNR , Segrate (Milano), Italy
 //   (c) LATO (Laboratorio di Tecnologie Oncologiche), Cefalù, Italy
@@ -39,37 +39,39 @@
 //////////////////////////////////////////////////////////////////////////////////////////////
 //
 
-#include "G4SystemOfUnits.hh"
-#include "G4RunManager.hh" 
-#include "G4Region.hh"     
-#include "G4RegionStore.hh"   
 #include "IORTPhysicsList.hh"
+
 #include "IORTPhysicsListMessenger.hh"
 #include "IORTStepMax.hh"
+
+#include "G4Region.hh"
+#include "G4RegionStore.hh"
+#include "G4RunManager.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4VPhysicsConstructor.hh"
 
 // Physic lists (contained inside the Geant4 source code, in the 'physicslists folder')
+#include "G4DecayPhysics.hh"
+#include "G4Electron.hh"
+#include "G4EmExtraPhysics.hh"
+#include "G4EmLivermorePhysics.hh"
+#include "G4EmPenelopePhysics.hh"
 #include "G4EmStandardPhysics_option3.hh"
 #include "G4EmStandardPhysics_option4.hh"
-#include "G4EmLivermorePhysics.hh"  
-#include "G4EmPenelopePhysics.hh"   
-#include "G4EmExtraPhysics.hh"   
-#include "G4ParticleDefinition.hh"
-#include "G4ProductionCutsTable.hh"
-#include "G4ProcessManager.hh"
-#include "globals.hh"
-#include "G4Electron.hh"
 #include "G4Gamma.hh"
+#include "G4ParticleDefinition.hh"
 #include "G4Positron.hh"
+#include "G4ProcessManager.hh"
+#include "G4ProductionCutsTable.hh"
 #include "G4UnitsTable.hh"
-#include "G4DecayPhysics.hh"
+#include "globals.hh"
 
 IORTPhysicsList::IORTPhysicsList() : G4VModularPhysicsList()
 {
-  defaultCutValue = 0.1 *mm; 
-  cutForGamma     = defaultCutValue;
-  cutForElectron  = defaultCutValue;
-  cutForPositron  = defaultCutValue;
+  defaultCutValue = 0.1 * mm;
+  cutForGamma = defaultCutValue;
+  cutForElectron = defaultCutValue;
+  cutForPositron = defaultCutValue;
 
   // set cut values for gamma at first and for e- second and next for e+,
   // because some processes for e+/e- need cut values for gamma
@@ -78,8 +80,8 @@ IORTPhysicsList::IORTPhysicsList() : G4VModularPhysicsList()
   SetCutValue(cutForPositron, "e+");
 
   DumpCutValuesTable();
-  
-  stepMaxProcess  = 0;
+
+  stepMaxProcess = 0;
 
   pMessenger = new IORTPhysicsListMessenger(this);
 
@@ -113,7 +115,7 @@ void IORTPhysicsList::ConstructProcess()
   em_config.AddModels();
 
   // Set cuts for detector
-  SetDetectorCut(defaultCutValue); 
+  SetDetectorCut(defaultCutValue);
   // step limitation (as a full process)
   //
   AddStepMax();
@@ -121,48 +123,57 @@ void IORTPhysicsList::ConstructProcess()
 
 void IORTPhysicsList::AddPhysicsList(const G4String& name)
 {
+  if (verboseLevel > 1)
+  {
+    G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
+  }
+  if (name == emName) return;
 
-    if (verboseLevel>1) {
-	G4cout << "PhysicsList::AddPhysicsList: <" << name << ">" << G4endl;
-    }
-    if (name == emName) return;
+  if (name == "standard_opt3")
+  {
+    emName = name;
+    delete emPhysicsList;
+    emPhysicsList = new G4EmStandardPhysics_option3();
+    G4RunManager::GetRunManager()->PhysicsHasBeenModified();
+    G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: "
+              "G4EmStandardPhysics_option3"
+           << G4endl;
+  }
+  else if (name == "livermore")
+  {
+    emName = name;
+    delete emPhysicsList;
+    emPhysicsList = new G4EmLivermorePhysics();
+    G4RunManager::GetRunManager()->PhysicsHasBeenModified();
+    G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: G4EmLivermorePhysics"
+           << G4endl;
+  }
+  else if (name == "penelope")
+  {
+    emName = name;
+    delete emPhysicsList;
+    emPhysicsList = new G4EmPenelopePhysics();
+    G4RunManager::GetRunManager()->PhysicsHasBeenModified();
+    G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: G4EmPenelopePhysics"
+           << G4endl;
+  }
 
-  if (name == "standard_opt3") {
-	emName = name;
-	delete emPhysicsList;
-	emPhysicsList = new G4EmStandardPhysics_option3();
-	G4RunManager::GetRunManager() -> PhysicsHasBeenModified();
-	G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: G4EmStandardPhysics_option3" << G4endl;
+  else if (name == "standard_opt4")
+  {
+    emName = name;
+    delete emPhysicsList;
+    emPhysicsList = new G4EmStandardPhysics_option4();
+    G4RunManager::GetRunManager()->PhysicsHasBeenModified();
+    G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: "
+              "G4EmStandardPhysics_option4"
+           << G4endl;
+  }
 
-
-    } else if (name == "livermore") {   
-	emName = name;
-	delete emPhysicsList;
-	emPhysicsList = new G4EmLivermorePhysics();
-	G4RunManager::GetRunManager()-> PhysicsHasBeenModified();
-	G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: G4EmLivermorePhysics" << G4endl;
-
-    } else if (name == "penelope") {    
-	emName = name;
-	delete emPhysicsList;
-	emPhysicsList = new G4EmPenelopePhysics();
-	G4RunManager::GetRunManager()-> PhysicsHasBeenModified();
-	G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: G4EmPenelopePhysics" << G4endl;}
-
- else if (name == "standard_opt4") {
-	emName = name;
-	delete emPhysicsList;
-	emPhysicsList = new G4EmStandardPhysics_option4();
-	G4RunManager::GetRunManager() -> PhysicsHasBeenModified();
-	G4cout << "THE FOLLOWING ELECTROMAGNETIC PHYSICS LIST HAS BEEN ACTIVATED: G4EmStandardPhysics_option4" << G4endl;
-        }
-
-    else {
-
-	G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
-	    << " is not defined"
-	    << G4endl;
-    }
+  else
+  {
+    G4cout << "PhysicsList::AddPhysicsList: <" << name << ">"
+           << " is not defined" << G4endl;
+  }
 }
 
 void IORTPhysicsList::AddStepMax()
@@ -170,16 +181,17 @@ void IORTPhysicsList::AddStepMax()
   // Step limitation seen as a process
   stepMaxProcess = new IORTStepMax();
 
-  auto particleIterator=GetParticleIterator();
+  auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while ((*particleIterator)()){
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
 
     if (stepMaxProcess->IsApplicable(*particle) && pmanager)
-      {
-	pmanager ->AddDiscreteProcess(stepMaxProcess);
-      }
+    {
+      pmanager->AddDiscreteProcess(stepMaxProcess);
+    }
   }
 }
 
@@ -206,10 +218,9 @@ void IORTPhysicsList::SetDetectorCut(G4double cut)
   G4String regionName = "DetectorLog";
   G4Region* region = G4RegionStore::GetInstance()->GetRegion(regionName);
 
-  G4ProductionCuts* cuts = new G4ProductionCuts ;
-  cuts -> SetProductionCut(cut,"gamma");
-  cuts -> SetProductionCut(cut,"e-");
-  cuts -> SetProductionCut(cut,"e+");
-  region -> SetProductionCuts(cuts);
+  G4ProductionCuts* cuts = new G4ProductionCuts;
+  cuts->SetProductionCut(cut, "gamma");
+  cuts->SetProductionCut(cut, "e-");
+  cuts->SetProductionCut(cut, "e+");
+  region->SetProductionCuts(cuts);
 }
-

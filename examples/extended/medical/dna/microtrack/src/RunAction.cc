@@ -50,8 +50,7 @@ RunAction::RunAction()
   const G4double kinEmin = 0.;
   const G4double kinEmax = 300.;
   const G4double kinEbinWidth = 0.1;
-  const G4int kinEbins =
-    static_cast<G4int>((kinEmax - kinEmin) / kinEbinWidth);
+  const G4int kinEbins = static_cast<G4int>((kinEmax - kinEmin) / kinEbinWidth);
 
   // Logarithmic binning for energy histograms
   const G4int minLog10E = -4.;
@@ -59,10 +58,10 @@ RunAction::RunAction()
   const G4int nBinsLog10E = (maxLog10E - minLog10E) * 50;
 
   G4double binsLog10E[nBinsLog10E + 1];
-  G4double binWidthLog10E =
-    static_cast<G4double>((maxLog10E - minLog10E)) / nBinsLog10E;
+  G4double binWidthLog10E = static_cast<G4double>((maxLog10E - minLog10E)) / nBinsLog10E;
 
-  for (G4int ii = 0; ii <= nBinsLog10E; ii++) {
+  for (G4int ii = 0; ii <= nBinsLog10E; ii++)
+  {
     binsLog10E[ii] = std::pow(10., binWidthLog10E * ii + minLog10E);
   }
 
@@ -75,10 +74,10 @@ RunAction::RunAction()
   const G4int nBinsLog10W = (maxLog10W - minLog10W) * 50;
 
   G4double binsLog10W[nBinsLog10W + 1];
-  G4double binWidthLog10W =
-    static_cast<G4double>((maxLog10W - minLog10W)) / nBinsLog10W;
+  G4double binWidthLog10W = static_cast<G4double>((maxLog10W - minLog10W)) / nBinsLog10W;
 
-  for (G4int ii = 0; ii <= nBinsLog10W; ii++) {
+  for (G4int ii = 0; ii <= nBinsLog10W; ii++)
+  {
     binsLog10W[ii] = std::pow(10., binWidthLog10W * ii + minLog10W);
   }
 
@@ -93,75 +92,52 @@ RunAction::RunAction()
   //
 
   // Logarithmic binning  Energy histograms
-  analysisManager->CreateH1(
-    "fe",
-    "Energy imparted per event [keV] (log binning)",
-    vecBinsLog10E);
+  analysisManager->CreateH1("fe", "Energy imparted per event [keV] (log binning)", vecBinsLog10E);
 
-  analysisManager->CreateH1(
-    "efe",
-    "Weighted energy imparted per event [keV] (log binning)",
-    vecBinsLog10E);
-
-  analysisManager->CreateH1(
-    "e2fe",
-    "Squared-weighted energy imparted per event [keV] (log binning)",
-    vecBinsLog10E);
-
-  // Logarithmic binning for lineal energy histograms
-  analysisManager->CreateH1("fy", "Lineal energy [keV/um] (log binning)",
+  analysisManager->CreateH1("efe", "Weighted energy imparted per event [keV] (log binning)",
                             vecBinsLog10E);
 
   analysisManager->CreateH1(
-    "yfy",
-    "Dose-weighted lineal energy [keV/um] (log binning)", vecBinsLog10E);
+    "e2fe", "Squared-weighted energy imparted per event [keV] (log binning)", vecBinsLog10E);
 
-  analysisManager->CreateH1(
-    "y2fy",
-    "Squared-weighted lineal energy [keV/um] (log binning)", vecBinsLog10E);
+  // Logarithmic binning for lineal energy histograms
+  analysisManager->CreateH1("fy", "Lineal energy [keV/um] (log binning)", vecBinsLog10E);
+
+  analysisManager->CreateH1("yfy", "Dose-weighted lineal energy [keV/um] (log binning)",
+                            vecBinsLog10E);
+
+  analysisManager->CreateH1("y2fy", "Squared-weighted lineal energy [keV/um] (log binning)",
+                            vecBinsLog10E);
 
   // Logarithmic binning for specific energy histograms
-  analysisManager->CreateH1(
-    "fz",
-    "Single-event specific energy [Gy] (log binning)",
-    vecBinsLog10E);
+  analysisManager->CreateH1("fz", "Single-event specific energy [Gy] (log binning)", vecBinsLog10E);
+
+  analysisManager->CreateH1("zfz", "Dose-weighted single-event specific energy [Gy] (log binning)",
+                            vecBinsLog10E);
 
   analysisManager->CreateH1(
-    "zfz",
-    "Dose-weighted single-event specific energy [Gy] (log binning)",
-    vecBinsLog10E);
-
-  analysisManager->CreateH1(
-    "z2fz",
-    "Squared-weighted single-event specific energy [Gy] (log binning)",
-    vecBinsLog10E);
+    "z2fz", "Squared-weighted single-event specific energy [Gy] (log binning)", vecBinsLog10E);
 
   // Counters histograms
-  analysisManager->CreateH1(
-    "Nsel", "Number of selectable hits per event",
-    nBinsCount, minCount, maxCount);
+  analysisManager->CreateH1("Nsel", "Number of selectable hits per event", nBinsCount, minCount,
+                            maxCount);
 
-  analysisManager->CreateH1(
-    "Nsite", "Number of hits in site", nBinsCount,
-    minCount, maxCount);
+  analysisManager->CreateH1("Nsite", "Number of hits in site", nBinsCount, minCount, maxCount);
 
-  analysisManager->CreateH1("Nint",
-    "Number of selectable hits in site", nBinsCount,
-    minCount, maxCount);
+  analysisManager->CreateH1("Nint", "Number of selectable hits in site", nBinsCount, minCount,
+                            maxCount);
 
   // Kinetic energy at the entrance and exit histograms
-  analysisManager->CreateH1("KinE_in", "Kinetic energy at the entrance [MeV]",
-                            kinEbins, kinEmin, kinEmax);
-  analysisManager->CreateH1("KinE_out", "Kinetic energy at the exit [MeV]",
-                            kinEbins, kinEmin, kinEmax);
+  analysisManager->CreateH1("KinE_in", "Kinetic energy at the entrance [MeV]", kinEbins, kinEmin,
+                            kinEmax);
+  analysisManager->CreateH1("KinE_out", "Kinetic energy at the exit [MeV]", kinEbins, kinEmin,
+                            kinEmax);
 
   // 2D histogram for Nsite vs weighted Edep
-  analysisManager->CreateH2(
-    "Nsite_vs_e",
-    "Number of hits in site vs energy imparted [keV] (log-log)",
-    vecBinsLog10E, vecBinsLog10W);
+  analysisManager->CreateH2("Nsite_vs_e",
+                            "Number of hits in site vs energy imparted [keV] (log-log)",
+                            vecBinsLog10E, vecBinsLog10W);
 }
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -188,117 +164,86 @@ void RunAction::BeginOfRunAction(const G4Run* /*aRun*/)
   G4cout << "Using " << analysisManager->GetType() << G4endl;
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void RunAction::EndOfRunAction(const G4Run* /*aRun*/)
 {
   auto analysisManager = G4AnalysisManager::Instance();
 
-  if (IsMaster() && analysisManager->GetH1(1)) {
-
+  if (IsMaster() && analysisManager->GetH1(1))
+  {
     G4cout << G4endl;
 
-    G4cout << "----> print histogram statistics for the entire run: "
-           << G4endl << G4endl;
+    G4cout << "----> print histogram statistics for the entire run: " << G4endl << G4endl;
 
     // print histogram statistics
     //
 
     G4cout << "  Single-event energy imparted:\n"
-           << "  ----------------------------"
-           << G4endl << G4endl;
+           << "  ----------------------------" << G4endl << G4endl;
 
-    G4cout << "    Frequency-mean: \\varepsilon_{1,F} = "
-           << analysisManager->GetH1(0)->mean() << " keV "
-           << " (rms = " << analysisManager->GetH1(0)->rms() << " keV)"
-           << G4endl;
+    G4cout << "    Frequency-mean: \\varepsilon_{1,F} = " << analysisManager->GetH1(0)->mean()
+           << " keV "
+           << " (rms = " << analysisManager->GetH1(0)->rms() << " keV)" << G4endl;
 
-    G4cout << "    Dose-mean: \\varepsilon_{1,D} = "
-           << analysisManager->GetH1(1)->mean() << " keV "
-           << " (rms = " << analysisManager->GetH1(1)->rms() << " keV)"
-           << G4endl;
+    G4cout << "    Dose-mean: \\varepsilon_{1,D} = " << analysisManager->GetH1(1)->mean() << " keV "
+           << " (rms = " << analysisManager->GetH1(1)->rms() << " keV)" << G4endl;
 
-    G4cout << "    Squared-weighted histogram: mean = "
-           << analysisManager->GetH1(2)->mean() << " keV "
-           << " (rms = " << analysisManager->GetH1(2)->rms() << " keV)"
-           << G4endl;
+    G4cout << "    Squared-weighted histogram: mean = " << analysisManager->GetH1(2)->mean()
+           << " keV "
+           << " (rms = " << analysisManager->GetH1(2)->rms() << " keV)" << G4endl;
 
-    G4cout << G4endl
-           << "  Lineal energy:\n"
-           << "  -------------"
-           << G4endl << G4endl;
+    G4cout << G4endl << "  Lineal energy:\n"
+           << "  -------------" << G4endl << G4endl;
 
-    G4cout << "    Frequency-mean: y_F = "
-           << analysisManager->GetH1(3)->mean() << " keV/um "
-           << " (rms = " << analysisManager->GetH1(3)->rms() << " keV/um)"
-           << G4endl;
+    G4cout << "    Frequency-mean: y_F = " << analysisManager->GetH1(3)->mean() << " keV/um "
+           << " (rms = " << analysisManager->GetH1(3)->rms() << " keV/um)" << G4endl;
 
-    G4cout << "    Dose-mean: y_D = "
-           << analysisManager->GetH1(4)->mean() << " keV/um "
-           << " (rms = " << analysisManager->GetH1(4)->rms() << " keV/um)"
-           << G4endl;
+    G4cout << "    Dose-mean: y_D = " << analysisManager->GetH1(4)->mean() << " keV/um "
+           << " (rms = " << analysisManager->GetH1(4)->rms() << " keV/um)" << G4endl;
 
-    G4cout << "    Squared-weighted histogram: mean = "
-           << analysisManager->GetH1(5)->mean() << " keV/um "
-           << " (rms = " << analysisManager->GetH1(5)->rms() << " keV/um)"
-           << G4endl;
+    G4cout << "    Squared-weighted histogram: mean = " << analysisManager->GetH1(5)->mean()
+           << " keV/um "
+           << " (rms = " << analysisManager->GetH1(5)->rms() << " keV/um)" << G4endl;
 
-    G4cout << G4endl
-           << "  Single-event specific energy:\n"
-           << "  ----------------------------"
-           << G4endl << G4endl;
+    G4cout << G4endl << "  Single-event specific energy:\n"
+           << "  ----------------------------" << G4endl << G4endl;
 
-    G4cout << "    Frequency-mean: z_{1,F} = "
-           << analysisManager->GetH1(6)->mean() << " Gy "
-           << " (rms = " << analysisManager->GetH1(6)->rms() << " Gy)"
-           << G4endl;
+    G4cout << "    Frequency-mean: z_{1,F} = " << analysisManager->GetH1(6)->mean() << " Gy "
+           << " (rms = " << analysisManager->GetH1(6)->rms() << " Gy)" << G4endl;
 
-    G4cout << "    Dose-mean: z_{1,D} = "
-           << analysisManager->GetH1(7)->mean() << " Gy "
-           << " (rms = " << analysisManager->GetH1(7)->rms() << " Gy)"
-           << G4endl;
+    G4cout << "    Dose-mean: z_{1,D} = " << analysisManager->GetH1(7)->mean() << " Gy "
+           << " (rms = " << analysisManager->GetH1(7)->rms() << " Gy)" << G4endl;
 
-    G4cout << "    Squared-weighted histogram: mean = "
-           << analysisManager->GetH1(8)->mean() << " Gy"
-           << " (rms = " << analysisManager->GetH1(8)->rms() << " Gy)"
-           << G4endl;
+    G4cout << "    Squared-weighted histogram: mean = " << analysisManager->GetH1(8)->mean()
+           << " Gy"
+           << " (rms = " << analysisManager->GetH1(8)->rms() << " Gy)" << G4endl;
 
-    G4cout << G4endl
-           << "  Number of hits per event:\n"
-           << "  ------------------------"
-           << G4endl << G4endl;
+    G4cout << G4endl << "  Number of hits per event:\n"
+           << "  ------------------------" << G4endl << G4endl;
 
     G4cout << "    Eligible for site random placement, N_{sel}: mean = "
-           << analysisManager->GetH1(9)->mean()
-           << " (rms = " << analysisManager->GetH1(9)->rms() << ")"
-           << G4endl;
+           << analysisManager->GetH1(9)->mean() << " (rms = " << analysisManager->GetH1(9)->rms()
+           << ")" << G4endl;
 
-    G4cout << "    Within the site, N_{site}: mean = "
-           << analysisManager->GetH1(10)->mean()
-           << " (rms = " << analysisManager->GetH1(10)->rms() << ")"
-           << G4endl;
+    G4cout << "    Within the site, N_{site}: mean = " << analysisManager->GetH1(10)->mean()
+           << " (rms = " << analysisManager->GetH1(10)->rms() << ")" << G4endl;
 
     G4cout << "    Within the site and eligible for site random placement,"
            << " N_{int}: mean = " << analysisManager->GetH1(11)->mean()
-           << " (rms = " << analysisManager->GetH1(11)->rms() << ")"
-           << G4endl;
+           << " (rms = " << analysisManager->GetH1(11)->rms() << ")" << G4endl;
 
-    G4cout << G4endl
-           << "  Kinetic energy of the primary particle:\n"
-           << "  --------------------------------------"
-           << G4endl << G4endl;
+    G4cout << G4endl << "  Kinetic energy of the primary particle:\n"
+           << "  --------------------------------------" << G4endl << G4endl;
 
     G4cout << "    At entrance of SDbox, T_{in}: mean = "
            << G4BestUnit(analysisManager->GetH1(12)->mean(), "Energy")
-           << " (rms = "
-           << G4BestUnit(analysisManager->GetH1(12)->rms(), "Energy") << ")"
+           << " (rms = " << G4BestUnit(analysisManager->GetH1(12)->rms(), "Energy") << ")"
            << G4endl;
 
     G4cout << "    At exit of SDbox, T_{out}: mean = "
            << G4BestUnit(analysisManager->GetH1(13)->mean(), "Energy")
-           << " (rms = "
-           << G4BestUnit(analysisManager->GetH1(13)->rms(), "Energy") << ")"
+           << " (rms = " << G4BestUnit(analysisManager->GetH1(13)->rms(), "Energy") << ")"
            << G4endl;
 
     G4cout << G4endl;
@@ -308,7 +253,6 @@ void RunAction::EndOfRunAction(const G4Run* /*aRun*/)
   //
   analysisManager->Write();
   analysisManager->CloseFile();
-
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

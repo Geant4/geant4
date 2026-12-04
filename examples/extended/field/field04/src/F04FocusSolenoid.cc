@@ -55,7 +55,8 @@ void F04FocusSolenoid::AddFieldValue(const G4double point[4], G4double field[6])
 
   G4double Bz = (fB2 - fB1) * std::abs(local.z()) / (length / 2.) + fB1;
 
-  if (fHalf) {
+  if (fHalf)
+  {
     if (local.z() >= 0.) Bz = fB1;
   }
 

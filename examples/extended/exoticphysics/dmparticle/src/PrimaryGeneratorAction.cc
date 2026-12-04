@@ -58,7 +58,8 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
   // this function is called at the begining of event
-  if (0 == anEvent->GetEventID()) {
+  if (0 == anEvent->GetEventID())
+  {
     G4double z0 = -0.5 * (fDetector->GetWorldSizeZ()) + 1 * um;
     G4cout << "Event = " << anEvent->GetEventID() << "; z0 = " << z0;
     fParticleGun->SetParticlePosition(G4ThreeVector(0.0, 0.0, z0));

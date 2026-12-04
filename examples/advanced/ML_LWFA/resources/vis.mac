@@ -1,0 +1,95 @@
+# ------------------------- VISUALIZATION -------------------------
+/vis/open OGL 600x600-0+0                                         # Open an OpenGL viewer with a 600x600 pixel window
+/vis/drawVolume                                                   # Draw the full geometry
+#/vis/viewer/set/style wireframe                                  # (optional) Set geometry to wireframe style
+/vis/viewer/set/viewpointThetaPhi 0 0                             # Set the camera viewpoint angles theta=0, phi=0
+/vis/viewer/set/upVector 1 0 0                                    # Set the camera "up" vector
+/vis/viewer/set/viewpointVector -0.99 0 0.01                      # Set the camera pointing vector
+/vis/viewer/zoom 1.                                               # Set initial zoom to 1x
+/vis/viewer/set/auxiliaryEdge true                                # Display auxiliary edges for better visibility
+#/vis/set/lineWidth 2                                             # (optional) Set line width
+/vis/viewer/set/hiddenMarker true                                 # Enable hidden marker display
+/vis/scene/add/trajectories smooth                                # Add smoothed particle trajectories
+/vis/scene/endOfEventAction accumulate                            # Accumulate trajectories from multiple events
+
+# ------------------------- AXES / SCALE / INFO -------------------
+#/vis/scene/add/scale                                             # (optional) Add a simple scale line
+#/vis/scene/add/axes                                              # (optional) Add axes: x=red, y=green, z=blue
+#/vis/scene/add/eventID                                           # (optional) Display event ID
+/vis/scene/add/date                                               # Display the date stamp
+/vis/viewer/set/background white                                  # Set background color to white
+#/vis/scene/add/logo                                              # (optional) Add 3D logo
+
+# ------------------------- EVENT HANDLING ------------------------
+/vis/scene/endOfEventAction accumulate                            # Superimpose all events
+# /vis/scene/endOfEventAction accumulate 10                       # (optional) Accumulate limited number of events
+# /vis/scene/endOfEventAction refresh                             # (optional) Refresh scene each event
+
+/vis/scene/add/hits                                               # Display hits
+/tracking/storeTrajectory 1                                       # Store particle trajectories for visualization
+
+# ------------------------- GEOMETRY TEST -------------------------
+/geometry/test/run                                                # Run test geometry
+#/geometry/test/line_test                                         # (optional) Line test
+/vis/scene/add/trajectories smooth                                # Add smoothed trajectories
+#/vis/scene/add/magneticField                                     # (optional) Display magnetic field
+#/vis/scene/add/electricField                                     # (optional) Display electric field
+
+###################################################################
+################# PART FOR MESSENGER INFORMATION ##################
+###################################################################
+/ML_LWFA/geometry/setQ1Length 0.1 m                        # Set Q1 Length
+/ML_LWFA/geometry/setQ2Length 0.1 m                        # Set Q2 Length
+/ML_LWFA/geometry/setQ3Length 0.1 m                        # Set Q3 Length
+/ML_LWFA/geometry/setQ4Length 0.1 m                        # Set Q4 Length
+/ML_LWFA/geometry/setSourceQ1Distance 0.140 m              # Distance from source to Q1
+/ML_LWFA/geometry/setQ1Q2Distance 0.180 m                  # Distance between Q1 & Q2
+/ML_LWFA/geometry/setQ2Q3Distance 0.200 m                  # Distance between Q2 & Q3
+/ML_LWFA/geometry/setQ3Q4Distance 0.750 m                  # Distance between Q3 & Q4
+/ML_LWFA/geometry/setSourceCollimatorsDistance 2884.5 mm   # Distance from source to collimators
+
+/ML_LWFA/display/setStatusDisplayDump 1                    # Display Dump section (1) or not (0)
+/ML_LWFA/display/setStatusDisplayQuadrupoles 1             # Display quadrupoles (1) or not (0)
+
+/ML_LWFA/display/setStatusDisplayCollimators 1             # Display collimators (1) or not (0)
+/ML_LWFA/geometry/setHorizontalSlitOpening 0.4 mm          # Horizontal slit collimator (1st collimator)
+/ML_LWFA/geometry/setVerticalSlitOpening 0.2 mm            # Vertical slit opening (2nd collimator)
+
+
+/run/reinitializeGeometry                                         # Apply geometry changes
+
+# ------------------------- MAGNETIC FIELDS -----------------------
+/ML_LWFA/field/setQ1Gradient -40.777059 tesla/m            # Set constant Q1 gradient field
+/ML_LWFA/field/setQ2Gradient 29.517133 tesla/m             # Set constant Q2 gradient field
+/ML_LWFA/field/setQ3Gradient -7.928288 tesla/m             # Set constant Q3 gradient field
+/ML_LWFA/field/setQ4Gradient 8.503759 tesla/m              # Set constant Q4 gradient field
+/ML_LWFA/field/setConstantDipoleBField 0.65 tesla          # Set constant dipole field
+
+/ML_LWFA/step/SetTrackingStatus true                       # Enable tracking (true) or not (false)
+/ML_LWFA/step/SetTrackingStatusCollimators false           # Enable tracking (true) or not (false)
+                                                                  # after collision with collimators
+
+/tracking/verbose 1                                               # Enable or not detailed tracking output
+/run/verbose 1                                                    # Enable or not verbose run output
+
+###################################################################
+############ PART TO SIMULATE PARTICLE WITH PARTICLEGUN ###########
+###################################################################
+/ML_LWFA/gun/setStatusONNX 0                               # Enable ONNX-based particle gun (1) or disabled (0)
+/ML_LWFA/gun/setParticleName e-                            # Set particle type
+/ML_LWFA/laser/setOffsetLaserFocus 558                     # Laser focus offset in micrometers
+/ML_LWFA/laser/setNormVecPotential 1.43                    # Normalized vector potential
+/ML_LWFA/laser/setFracDopTargetChamber 0.0188              # Dopant fraction in target chamber (%)
+/ML_LWFA/laser/setPressure 58.6                            # Chamber pressure in mbar
+
+###################################################################
+########## PART TO SIMULATE PARTICLE WITH GPS (no setgun) #########
+###################################################################
+/gps/number 1                                                     # Generate 1 particle
+/gps/particle e-                                                  # Set particle type
+/gps/pos/type Point                                               # Particle generated at a point
+/gps/pos/centre 0.0 0.0 0.0 mm                                    # Particle start position
+/gps/direction 0.0 1.0 0.0                                        # Particle direction along Y-axis
+/gps/energy 220. MeV                                              # Particle energy
+
+/run/beamOn 1                                                     # Start simulation for 1 particle

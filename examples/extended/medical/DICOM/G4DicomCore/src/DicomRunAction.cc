@@ -90,7 +90,8 @@ void DicomRunAction::EndOfRunAction(const G4Run* aRun)
 
   const DicomRun* reRun = static_cast<const DicomRun*>(aRun);
   //--- Dump all scored quantities involved in DicomRun.
-  for (G4int i = 0; i < (G4int)fSDName.size(); i++) {
+  for (G4int i = 0; i < (G4int)fSDName.size(); i++)
+  {
     //
     //---------------------------------------------
     // Dump accumulated quantities for this RUN.
@@ -99,10 +100,13 @@ void DicomRunAction::EndOfRunAction(const G4Run* aRun)
     //---------------------------------------------
     G4THitsMap<G4double>* DoseDeposit = reRun->GetHitsMap(fSDName[i] + "/DoseDeposit");
 
-    if (DoseDeposit && DoseDeposit->GetMap()->size() != 0) {
+    if (DoseDeposit && DoseDeposit->GetMap()->size() != 0)
+    {
       std::map<G4int, G4double*>::iterator itr = DoseDeposit->GetMap()->begin();
-      for (; itr != DoseDeposit->GetMap()->end(); itr++) {
-        if (!IsMaster()) {
+      for (; itr != DoseDeposit->GetMap()->end(); itr++)
+      {
+        if (!IsMaster())
+        {
           local_total_dose += *(itr->second);
         }
         total_dose += *(itr->second);
@@ -110,26 +114,30 @@ void DicomRunAction::EndOfRunAction(const G4Run* aRun)
     }
   }
 
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     G4cout << "--------------------End of Global Run-----------------------" << G4endl;
     G4cout << " The run was " << nofEvents << " events " << G4endl;
     G4cout << "LOCAL TOTAL DOSE : \t" << local_total_dose / gray << " Gy" << G4endl;
     G4cout << "      TOTAL DOSE : \t" << total_dose / gray << " Gy" << G4endl;
   }
-  else {
+  else
+  {
     G4cout << "--------------------End of Local Run------------------------" << G4endl;
     G4cout << " The run was " << nofEvents << G4endl;
     G4cout << "LOCAL TOTAL DOSE : \t" << local_total_dose / gray << " Gy" << G4endl;
     G4cout << "      TOTAL DOSE : \t" << total_dose / gray << " Gy" << G4endl;
   }
 
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     G4cout << " ###### EndOfRunAction ###### " << G4endl;
     //- DicomRun object.
     const DicomRun* re02Run = static_cast<const DicomRun*>(aRun);
     //--- Dump all scored quantities involved in DicomRun.
 
-    for (G4int i = 0; i < (G4int)fSDName.size(); i++) {
+    for (G4int i = 0; i < (G4int)fSDName.size(); i++)
+    {
       //
       //---------------------------------------------
       // Dump accumulated quantities for this RUN.
@@ -147,11 +155,13 @@ void DicomRunAction::EndOfRunAction(const G4Run* aRun)
       fileout.open(fname);
       G4cout << " opened file " << fname << " for dose output" << G4endl;
 
-      if (DoseDeposit && DoseDeposit->GetMap()->size() != 0) {
+      if (DoseDeposit && DoseDeposit->GetMap()->size() != 0)
+      {
         std::ostream* myout = &G4cout;
         PrintHeader(myout);
         std::map<G4int, G4double*>::iterator itr = DoseDeposit->GetMap()->begin();
-        for (; itr != DoseDeposit->GetMap()->end(); itr++) {
+        for (; itr != DoseDeposit->GetMap()->end(); itr++)
+        {
           fileout << itr->first << "     " << *(itr->second) / CLHEP::gray << G4endl;
           // G4cout << "    " << itr->first
           //        << "     " << std::setprecision(6)
@@ -160,7 +170,8 @@ void DicomRunAction::EndOfRunAction(const G4Run* aRun)
         }
         G4cout << "=============================================" << G4endl;
       }
-      else {
+      else
+      {
         G4Exception("DicomRunAction", "000", JustWarning,
                     "DoseDeposit HitsMap is either a null pointer of the HitsMap was empty");
       }
@@ -183,7 +194,8 @@ void DicomRunAction::PrintHeader(std::ostream* out)
   std::string vname;
   *out << std::setw(10) << "Voxel"
        << " |";
-  for (std::vector<G4String>::iterator it = vecScoreName.begin(); it != vecScoreName.end(); it++) {
+  for (std::vector<G4String>::iterator it = vecScoreName.begin(); it != vecScoreName.end(); it++)
+  {
     // vname = FillString((*it),
     //                        ' ',
     //                        FieldValue+1,
@@ -199,17 +211,21 @@ std::string DicomRunAction::FillString(const std::string& name, char c, G4int n,
 {
   std::string fname("");
   G4int k = G4int(n - name.size());
-  if (k > 0) {
-    if (back) {
+  if (k > 0)
+  {
+    if (back)
+    {
       fname = name;
       fname += std::string(k, c);
     }
-    else {
+    else
+    {
       fname = std::string(k, c);
       fname += name;
     }
   }
-  else {
+  else
+  {
     fname = name;
   }
   return fname;

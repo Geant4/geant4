@@ -50,8 +50,10 @@ G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* aTrac
 {
   G4ClassificationOfNewTrack status = fUrgent;
 
-  if (fKillSecondary) {
-    if (aTrack->GetTrackID() > 1) {
+  if (fKillSecondary)
+  {
+    if (aTrack->GetTrackID() > 1)
+    {
       status = fKill;
     }
   }

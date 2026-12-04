@@ -36,8 +36,6 @@
 
 #include "G4VTwistSurface.hh"
 
-#include <vector>
-
 /**
  * @brief G4TwistBoxSide describes a twisted boundary surface for a trapezoid.
  * @ingroup geometry_solids_specific
@@ -46,6 +44,8 @@
 class G4TwistBoxSide : public G4VTwistSurface
 {
   public:
+
+    using G4VTwistSurface::DistanceToSurface;
 
     /**
      * Constructs a trapezoid twisted boundary surface, given its parameters.
@@ -128,6 +128,15 @@ class G4TwistBoxSide : public G4VTwistSurface
   private:
 
     /**
+     * Returns the 'distance' to surfaces through workspace.
+     *  @returns The number of solutions.
+     */
+    G4int DistanceToSurfaceWithWorkspace(const G4ThreeVector& gp, const G4ThreeVector& gv,
+                                         G4ThreeVector gxx[], G4double distance[], G4int areacode[],
+                                         G4bool isvalid[], ExactQueryWorkspace& workspace,
+                                         EValidate validate) override;
+
+    /**
      * Returns the area code for point 'xx' using or not surface tolerance.
      */
     G4int GetAreaCode(const G4ThreeVector& xx, G4bool withTol = true) override;
@@ -164,6 +173,8 @@ class G4TwistBoxSide : public G4VTwistSurface
     inline G4double GetValueA(G4double phi);
     inline G4double GetValueB(G4double phi);
     inline G4ThreeVector NormAng(G4double phi, G4double u);
+    inline void SurfacePointAndNormal(G4double phi, G4double u, G4ThreeVector& point,
+                                      G4ThreeVector& normal);
     inline G4double Xcoef(G4double u, G4double phi);
     // To calculate the w(u) function
 

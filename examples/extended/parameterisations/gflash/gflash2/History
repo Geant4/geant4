@@ -4,6 +4,10 @@ See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
 which **must** added in reverse chronological order (newest at the top). It must **not**
 be used as a substitute for writing good git commit messages!
 
+## 2026-09-28 I. Hrivnacova (exgflash2-V11-04-02)
+- Coding guidelines: wrapped the long ProcessHits signature in
+  ExGflash2SensitiveDetector.cc.
+
 ## 2026-05-28   I. Semeniouk  (exgflash2-V11-04-01)
   - clang-format code
   - remove delete GFlash classes in ExGflash2ParallelWorld
@@ -22,4 +26,3 @@ be used as a substitute for writing good git commit messages!
 ---
 
 # History entries prior to 11.0
-

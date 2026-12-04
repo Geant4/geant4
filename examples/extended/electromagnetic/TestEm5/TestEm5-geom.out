@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -55,7 +55,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
           ElmMassFraction: 100.00 %  ElmAbundance 100.00 % 
 
 
- The  WORLD   is made of 4.8 cm  of Aluminium. The transverse size (YZ) of the world is 2.4 cm 
+ The  WORLD   is made of 5 cm  of Aluminium. The transverse size (YZ) of the world is 3 cm 
  The ABSORBER is made of 3 cm  of H2Liq. The transverse size (YZ) is 2 cm 
  X position of the middle of the absorber 5 mm 
 #
@@ -101,11 +101,11 @@ Step#       X          Y          Z         KineE         dEStep    StepLeng   T
     0      -2 cm       0 fm       0 fm       1 eV           0 eV       0 fm       0 fm      World   initStep
     1      -1 cm       0 fm       0 fm       1 eV           0 eV       1 cm       1 cm      World   Transportation
     2       2 cm       0 fm       0 fm       1 eV           0 eV       3 cm       4 cm   Absorber   Transportation
-    3     2.4 cm       0 fm       0 fm       1 eV           0 eV       4 mm     4.4 cm      World   OutOfWorld
+    3     2.5 cm       0 fm       0 fm       1 eV           0 eV       5 mm     4.5 cm      World   OutOfWorld
  Run terminated.
 Run Summary
   Number of events processed : 1
-  User=0.000000s Real=0.000340s Sys=0.000000s
+  User=0.000000s Real=0.000299s Sys=0.000000s
 
  ======================== run summary ======================
 
@@ -113,14 +113,24 @@ Run Summary
 
  Total energy deposit in absorber per event = 0 eV  +- 0 eV 
 
+ Total energy transmitted per event = 1 eV  +- 8.39e-06 meV
+
+ Total energy reflected per event = 0 eV  +- 0 eV 
+
+ Energy deposit + energy transmitted + energy reflected = 1 eV 
+
+ Energy transmitted in % of the primary energy = 100 +- 8.39e-07
+
+ Energy reflected   in % of the primary energy = 0 +- 0
+
  -----> Mean dE/dx = 0 MeV/cm	(0 MeV*cm2/g)
 
  From formulas :
    restricted dEdx = 0 MeV/cm	(0 MeV*cm2/g)
    full dEdx       = 0 MeV/cm	(0 MeV*cm2/g)
 
- Leakage :  primary = 1 eV  +- 0 eV    secondaries = 0 eV  +- 0 eV 
- Energy balance :  edep + eleak = 1 eV 
+ Leakage :  primary = 1 eV  +- 8.39e-06 meV   secondaries = 0 eV  +- 0 eV 
+ Energy balance : Etot = edep + eleak = 1 eV    1 - Etot/Ebeam = 0
 
  Total track length (charged) in absorber per event = 0 fm  +- 0 fm 
  Total track length (neutral) in absorber per event = 3 cm  +- 0 fm 
@@ -185,7 +195,7 @@ N=17 V[N]={906770732717044781, 629165745432651234, 1235682547346241386, 68420008
  Run terminated.
 Run Summary
   Number of events processed : 6
-  User=0.000000s Real=0.000031s Sys=0.000000s
+  User=0.000000s Real=0.000032s Sys=0.000000s
 
  ======================== run summary ======================
 
@@ -193,14 +203,24 @@ Run Summary
 
  Total energy deposit in absorber per event = 0 eV  +- 0 eV 
 
+ Total energy transmitted per event = 1 eV  +- 3.425e-06 meV
+
+ Total energy reflected per event = 0 eV  +- 0 eV 
+
+ Energy deposit + energy transmitted + energy reflected = 1 eV 
+
+ Energy transmitted in % of the primary energy = 100 +- 3.425e-07
+
+ Energy reflected   in % of the primary energy = 0 +- 0
+
  -----> Mean dE/dx = 0 MeV/cm	(0 MeV*cm2/g)
 
  From formulas :
    restricted dEdx = 0 MeV/cm	(0 MeV*cm2/g)
    full dEdx       = 0 MeV/cm	(0 MeV*cm2/g)
 
- Leakage :  primary = 1 eV  +- 0 eV    secondaries = 0 eV  +- 0 eV 
- Energy balance :  edep + eleak = 1 eV 
+ Leakage :  primary = 1 eV  +- 3.425e-06 meV   secondaries = 0 eV  +- 0 eV 
+ Energy balance : Etot = edep + eleak = 1 eV    1 - Etot/Ebeam = 0
 
  Total track length (charged) in absorber per event = 0 fm  +- 0 fm 
  Total track length (neutral) in absorber per event = 3 cm  +- 0 fm 
@@ -234,5 +254,5 @@ N=17 V[N]={1977567618660788324, 300890354879745607, 1424437069285335120, 2296497
 ---------------------------------------
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 9 of which, static: 0
-Dynamic pools deleted: 9 / Total memory freed: 0.017 MB
+Dynamic pools deleted: 9 / Total memory freed: 0.014 MB
 ============================================================

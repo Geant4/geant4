@@ -143,3 +143,22 @@ inline G4bool G4AuxiliaryNavServices::CheckPointExiting(const G4VSolid* sampleSo
   }
   return exiting;
 }
+
+inline void G4AuxiliaryNavServices::CheckTransformedPoint(
+  const G4String& methodName, G4AffineTransform sampleTf, const G4ThreeVector& point,
+  const G4ThreeVector& inverseTransformedPoint, G4double relTolerance)
+{
+  sampleTf.Invert();
+  const G4ThreeVector pointOld = sampleTf.TransformPoint(point);
+  if ((inverseTransformedPoint - pointOld).mag2() > relTolerance * pointOld.mag2())
+  {
+    G4ExceptionDescription ed;
+    ed << "Discrepancy found in sample point calculation.  Size of diff= "
+       << (inverseTransformedPoint - pointOld).mag()
+       << "  Transformed sample points in local volume "
+       << "  New= " << std::setprecision(16) << inverseTransformedPoint << " vs "
+       << "  Old= " << std::setprecision(16) << pointOld
+       << "  Original point= " << std::setprecision(16) << point;
+    G4Exception(methodName.c_str(), "GeomNav0003", FatalException, ed);
+  }
+}

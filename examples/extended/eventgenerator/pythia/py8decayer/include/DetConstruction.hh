@@ -28,8 +28,8 @@
 ///
 /// \author J. Yarba; FNAL
 
-#ifndef DetConstruction_H
-#define DetConstruction_H
+#ifndef DETCONSTRUCTION_H
+#define DETCONSTRUCTION_H
 
 #include "CLHEP/Units/SystemOfUnits.h"
 

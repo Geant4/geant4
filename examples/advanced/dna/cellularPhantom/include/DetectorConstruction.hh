@@ -40,16 +40,16 @@
 // doi: 110.1088/0031-9155/57/8/2189
 // -----------------------------------------------------------------------------
 
-#ifndef DetectorConstruction_h
-#define DetectorConstruction_h 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "CellParameterisation.hh"
 
-#include "G4VUserDetectorConstruction.hh"
 #include "G4Box.hh"
-#include "G4Region.hh"
-#include "G4PVPlacement.hh"
 #include "G4PVParameterised.hh"
+#include "G4PVPlacement.hh"
+#include "G4Region.hh"
+#include "G4VUserDetectorConstruction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -57,15 +57,15 @@ class DetectorMessenger;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class DetectorConstruction : public G4VUserDetectorConstruction {
+class DetectorConstruction : public G4VUserDetectorConstruction
+{
   public:
-
     DetectorConstruction();
     ~DetectorConstruction() override = default;
 
-    G4VPhysicalVolume *Construct() override;
+    G4VPhysicalVolume* Construct() override;
 
-    inline auto *GetLogicalMedium() const { return fLogicMedium; };
+    inline auto* GetLogicalMedium() const { return fLogicMedium; };
 
     void SetTargetMaterial(const G4String&);
 
@@ -86,18 +86,17 @@ class DetectorConstruction : public G4VUserDetectorConstruction {
     void SetPhantomFileName(const G4String&);
 
   private:
-
     void DefineMaterials();
 
-    G4VPhysicalVolume *ConstructLine();
+    G4VPhysicalVolume* ConstructLine();
 
     G4double fDensityRed = 1.0;
     G4double fDensityGreen = 1.0;
     G4double fDensityBlue = 1.0;
 
-    G4double fShiftX = 0.*um;
-    G4double fShiftY = 0.*um;
-    G4double fShiftZ = 0.*um;
+    G4double fShiftX = 0. * um;
+    G4double fShiftY = 0. * um;
+    G4double fShiftZ = 0. * um;
 
     G4double fWorldSizeXY = 0.;
     G4double fWorldSizeZ = 0.;
@@ -105,25 +104,25 @@ class DetectorConstruction : public G4VUserDetectorConstruction {
     G4double fMediumSizeXY = 0.;
     G4double fMediumSizeZ = 0.;
 
-    G4Material *fDefaultMaterial = nullptr;
-    G4Material *fMediumMaterial = nullptr;
-    G4Material *fRedMaterial = nullptr;
-    G4Material *fGreenMaterial = nullptr;
-    G4Material *fBlueMaterial = nullptr;
-    G4Material *fPhantomMaterial = nullptr;
+    G4Material* fDefaultMaterial = nullptr;
+    G4Material* fMediumMaterial = nullptr;
+    G4Material* fRedMaterial = nullptr;
+    G4Material* fGreenMaterial = nullptr;
+    G4Material* fBlueMaterial = nullptr;
+    G4Material* fPhantomMaterial = nullptr;
 
-    G4VPhysicalVolume *fPhysiWorld = nullptr;
-    G4LogicalVolume *fLogicWorld = nullptr;
-    G4Box *fSolidWorld = nullptr;
+    G4VPhysicalVolume* fPhysiWorld = nullptr;
+    G4LogicalVolume* fLogicWorld = nullptr;
+    G4Box* fSolidWorld = nullptr;
 
-    G4VPhysicalVolume *fPhysiMedium = nullptr;
-    G4LogicalVolume *fLogicMedium = nullptr;
-    G4Box *fSolidMedium = nullptr;
+    G4VPhysicalVolume* fPhysiMedium = nullptr;
+    G4LogicalVolume* fLogicMedium = nullptr;
+    G4Box* fSolidMedium = nullptr;
 
-    G4VPhysicalVolume *fPhysiPhantom = nullptr;
-    G4LogicalVolume *fLogicPhantom = nullptr;
-    G4Box *fSolidPhantom = nullptr;
-    CellParameterisation *fPhantomParam = nullptr;
+    G4VPhysicalVolume* fPhysiPhantom = nullptr;
+    G4LogicalVolume* fLogicPhantom = nullptr;
+    G4Box* fSolidPhantom = nullptr;
+    CellParameterisation* fPhantomParam = nullptr;
 
     DetectorMessenger* fDetectorMessenger = nullptr;
 

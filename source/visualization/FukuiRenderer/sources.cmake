@@ -27,4 +27,3 @@ geant4_module_link_libraries(G4FR
     G4graphics_reps
     G4hepgeometry
     G4modeling)
-

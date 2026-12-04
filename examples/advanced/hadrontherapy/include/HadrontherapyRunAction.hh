@@ -26,14 +26,14 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyRunAction_h
-#define HadrontherapyRunAction_h 1
-
-#include "G4UserRunAction.hh"
-#include "G4RunManager.hh"
-#include "globals.hh"
+#ifndef HADRONTHERAPYRUNACTION_H
+#define HADRONTHERAPYRUNACTION_H
 
 #include "HadrontherapyRBEAccumulable.hh"
+
+#include "G4RunManager.hh"
+#include "G4UserRunAction.hh"
+#include "globals.hh"
 
 class G4Run;
 class HadrontherapyAnalysisManager;
@@ -43,30 +43,27 @@ class HadrontherapyFactory;
 
 class HadrontherapyRunAction : public G4UserRunAction
 {
-public:
-  HadrontherapyRunAction();
-  ~HadrontherapyRunAction();
+  public:
+    HadrontherapyRunAction();
+    ~HadrontherapyRunAction();
 
-public:
-  void BeginOfRunAction(const G4Run*);
-  void EndOfRunAction(const G4Run* );
-  void SelectEnergy(G4int); 
+  public:
+    void BeginOfRunAction(const G4Run*);
+    void EndOfRunAction(const G4Run*);
+    void SelectEnergy(G4int);
 
-  void AddEMProcess();
-  // Counts the number of electromagnetic processes
-  // of primary particles in the phantom
+    void AddEMProcess();
+    // Counts the number of electromagnetic processes
+    // of primary particles in the phantom
 
-  void AddHadronicProcess();
-  // Counts the number of hadronic processes 
-  // of primary particles in the phantom
+    void AddHadronicProcess();
+    // Counts the number of hadronic processes
+    // of primary particles in the phantom
 
-private:  
-  G4int electromagnetic;
-  G4int hadronic;
+  private:
+    G4int electromagnetic;
+    G4int hadronic;
 
-  HadrontherapyRBEAccumulable fRBEAccumulable;
+    HadrontherapyRBEAccumulable fRBEAccumulable;
 };
 #endif
-
-
-

@@ -94,10 +94,12 @@ void G4Pythia6DecayerMessenger::SetNewValue(G4UIcommand* command, G4String newVa
 {
   /// Apply command to the associated object.
 
-  if (command == fVerboseCmd) {
+  if (command == fVerboseCmd)
+  {
     fPythia6Decayer->SetVerboseLevel(fVerboseCmd->GetNewIntValue(newValue));
   }
-  else if (command == fDecayTypeCmd) {
+  else if (command == fDecayTypeCmd)
+  {
     fPythia6Decayer->ForceDecayType(EDecayType(fDecayTypeCmd->GetNewIntValue(newValue)));
   }
 }

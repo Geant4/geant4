@@ -13,7 +13,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2022-09-09 Susanna Guatelli (XRayFluo-V11-00-02)
 - Ranecu Engine removed. Default one now used
-  
+
 ## 2022-02-14 Gabriele Cosmo (XRayFluo-V11-00-01)
 - XrayFluoEventAction: fixed compilation warning on Intel-icx compiler
   for unused variable.
@@ -40,7 +40,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Migration to new G4AnalysisManager.hh header;
   define the default output file type (root),
   explicitly include G4RootAnalysisReader.
-  
+
 26.08.2021  I. Hrivnacova Tag:XRayFluo-V10-07-03
 - Updated for changes in the analysis category:
   G4VAnalysisReader::GetNtuple(const G4String&) is renamed in ReadNtuple

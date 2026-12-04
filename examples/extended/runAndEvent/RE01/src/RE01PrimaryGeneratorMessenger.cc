@@ -35,7 +35,7 @@
 #include "G4ios.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-RE01PrimaryGeneratorMessenger ::RE01PrimaryGeneratorMessenger(RE01PrimaryGeneratorAction* mpga)
+RE01PrimaryGeneratorMessenger::RE01PrimaryGeneratorMessenger(RE01PrimaryGeneratorAction* mpga)
   : G4UImessenger(), fMyAction(mpga), fMydetDirectory(0), fGenCmd(0)
 {
   fMydetDirectory = new G4UIdirectory("/mydet/");
@@ -57,9 +57,10 @@ RE01PrimaryGeneratorMessenger::~RE01PrimaryGeneratorMessenger()
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-void RE01PrimaryGeneratorMessenger ::SetNewValue(G4UIcommand* command, G4String newValue)
+void RE01PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fGenCmd) {
+  if (command == fGenCmd)
+  {
     fMyAction->SetHEPEvtGenerator(newValue == "PYTHIA");
   }
 }
@@ -69,11 +70,14 @@ G4String RE01PrimaryGeneratorMessenger::GetCurrentValue(G4UIcommand* command)
 {
   G4String cv;
 
-  if (command == fGenCmd) {
-    if (fMyAction->GetHEPEvtGenerator()) {
+  if (command == fGenCmd)
+  {
+    if (fMyAction->GetHEPEvtGenerator())
+    {
       cv = "PYTHIA";
     }
-    else {
+    else
+    {
       cv = "particleGun";
     }
   }

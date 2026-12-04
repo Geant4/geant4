@@ -148,7 +148,8 @@ void GB06ParallelWorldForSlices::Construct()
 
 void GB06ParallelWorldForSlices::ConstructSD()
 {
-  if (fBiasingFlag) {
+  if (fBiasingFlag)
+  {
     // -- Create the biasing operator:
     auto biasingOperator = new GB06BOptrSplitAndKillByImportance("neutron", "parallelOptr");
     // -- Tell it it is active for this parallel geometry, passing the world
@@ -166,7 +167,8 @@ void GB06ParallelWorldForSlices::ConstructSD()
     G4int nReplica = slicePhysical->GetMultiplicity();
     // -- We use and fill the map we defined in the biasing operator:
     G4int importance = 1;
-    for (G4int iReplica = 0; iReplica < nReplica; ++iReplica) {
+    for (G4int iReplica = 0; iReplica < nReplica; ++iReplica)
+    {
       (biasingOperator->GetImportanceMap())[iReplica] = importance;
       importance *= 2;
     }

@@ -23,11 +23,12 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-//GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example 
+// GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example
 
-//Authors and contributors
+// Authors and contributors
 
-// Author list to be updated, with names of co-authors and contributors from National Institute of Radiological Sciences (NIRS)
+// Author list to be updated, with names of co-authors and contributors from National Institute of
+// Radiological Sciences (NIRS)
 
 // Abdella M. Ahmed (1, 2), Andrew Chacon (1, 2), Harley Rutherford (1, 2),
 // Hideaki Tashima (3), Go Akamatsu (3), Akram Mohammadi (3), Eiji Yoshida (3), Taiga Yamaya (3)
@@ -37,11 +38,11 @@
 // (2) University of Wollongong, Australia
 // (3) National Institute of Radiological Sciences, Japan
 
-
 #include "doiPETActionInitialization.hh"
-#include "doiPETRunAction.hh"
+
 #include "doiPETEventAction.hh"
 #include "doiPETPrimaryGeneratorAction.hh"
+#include "doiPETRunAction.hh"
 #include "doiPETSteppingAction.hh"
 
 ////////////////////////  doiPETActionInitialization   ////////////////////////////////
@@ -49,42 +50,41 @@
 doiPETActionInitialization::doiPETActionInitialization()
 : G4VUserActionInitialization()
 {}*/
-doiPETActionInitialization::doiPETActionInitialization(doiPETAnalysis* analysisMan) : G4VUserActionInitialization()
+doiPETActionInitialization::doiPETActionInitialization(doiPETAnalysis* analysisMan)
+  : G4VUserActionInitialization()
 {
-	analysis = analysisMan;
+  analysis = analysisMan;
 }
 
-doiPETActionInitialization::~doiPETActionInitialization()
-{}
-
+doiPETActionInitialization::~doiPETActionInitialization() {}
 
 //
 void doiPETActionInitialization::BuildForMaster() const
 {
 #ifdef ANALYSIS_USE
-	 doiPETRunAction* runAction = new doiPETRunAction(analysis);
+  doiPETRunAction* runAction = new doiPETRunAction(analysis);
 #else
- 	doiPETRunAction* runAction = new doiPETRunAction();
+  doiPETRunAction* runAction = new doiPETRunAction();
 #endif
-	SetUserAction(runAction);
+  SetUserAction(runAction);
 }
 
 //
 void doiPETActionInitialization::Build() const
 {
-	doiPETPrimaryGeneratorAction* primary = new doiPETPrimaryGeneratorAction();
-	SetUserAction(primary);
+  doiPETPrimaryGeneratorAction* primary = new doiPETPrimaryGeneratorAction();
+  SetUserAction(primary);
 
 #ifdef ANALYSIS_USE
-	 doiPETRunAction* runAction = new doiPETRunAction(analysis);
+  doiPETRunAction* runAction = new doiPETRunAction(analysis);
 #else
- 	doiPETRunAction* runAction = new doiPETRunAction();
+  doiPETRunAction* runAction = new doiPETRunAction();
 #endif
-	SetUserAction(runAction);
+  SetUserAction(runAction);
 
-	SetUserAction(new doiPETEventAction());  
+  SetUserAction(new doiPETEventAction());
 
-	SetUserAction(new doiPETSteppingAction());
-}  
+  SetUserAction(new doiPETSteppingAction());
+}
 //
 ////////////////////////////////////////////////////////////////////////////////

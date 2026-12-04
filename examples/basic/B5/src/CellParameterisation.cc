@@ -41,7 +41,8 @@ namespace B5
 
 CellParameterisation::CellParameterisation()
 {
-  for (auto copyNo = 0; copyNo < kNofEmCells; copyNo++) {
+  for (auto copyNo = 0; copyNo < kNofEmCells; copyNo++)
+  {
     auto column = copyNo / kNofEmRows;
     auto row = copyNo % kNofEmRows;
     fXCell[copyNo] = (column - 9) * 15. * cm - 7.5 * cm;

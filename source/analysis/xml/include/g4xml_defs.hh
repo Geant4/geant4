@@ -31,7 +31,7 @@
 
 #include "g4hntools_defs.hh"
 
-#include "tools/waxml/ntuple"
+#include "tools/waxml/ntuple.hh"
 
 // Xml output specific types
 using G4XmlNtuple = tools::waxml::ntuple;

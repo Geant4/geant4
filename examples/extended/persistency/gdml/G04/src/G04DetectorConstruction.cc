@@ -67,7 +67,8 @@ void G04DetectorConstruction::ConstructSDandField()
   const G4GDMLAuxMapType* auxmap = fParser.GetAuxMap();
   G4cout << "Found " << auxmap->size() << " volume(s) with auxiliary information." << G4endl
          << G4endl;
-  for (G4GDMLAuxMapType::const_iterator iter = auxmap->begin(); iter != auxmap->end(); iter++) {
+  for (G4GDMLAuxMapType::const_iterator iter = auxmap->begin(); iter != auxmap->end(); iter++)
+  {
     G4cout << "Volume " << ((*iter).first)->GetName()
            << " has the following list of auxiliary information: " << G4endl << G4endl;
     for (G4GDMLAuxListType::const_iterator vit = (*iter).second.begin();
@@ -81,22 +82,26 @@ void G04DetectorConstruction::ConstructSDandField()
   // The same as above, but now we are looking for
   // sensitive detectors setting them for the volumes
 
-  for (G4GDMLAuxMapType::const_iterator iter = auxmap->begin(); iter != auxmap->end(); iter++) {
+  for (G4GDMLAuxMapType::const_iterator iter = auxmap->begin(); iter != auxmap->end(); iter++)
+  {
     G4cout << "Volume " << ((*iter).first)->GetName()
            << " has the following list of auxiliary information: " << G4endl << G4endl;
     for (G4GDMLAuxListType::const_iterator vit = (*iter).second.begin();
          vit != (*iter).second.end(); vit++)
     {
-      if ((*vit).type == "SensDet") {
+      if ((*vit).type == "SensDet")
+      {
         G4cout << "Attaching sensitive detector " << (*vit).value << " to volume "
                << ((*iter).first)->GetName() << G4endl << G4endl;
 
         G4VSensitiveDetector* mydet = SDman->FindSensitiveDetector((*vit).value);
-        if (mydet) {
+        if (mydet)
+        {
           G4LogicalVolume* myvol = (*iter).first;
           myvol->SetSensitiveDetector(mydet);
         }
-        else {
+        else
+        {
           G4cout << (*vit).value << " detector not found" << G4endl;
         }
       }

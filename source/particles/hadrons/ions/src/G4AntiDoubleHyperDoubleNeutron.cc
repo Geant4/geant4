@@ -66,7 +66,7 @@ G4AntiDoubleHyperDoubleNeutron* G4AntiDoubleHyperDoubleNeutron::Definition()
                                      0,               0,             0,
                         "anti_nucleus",               0,            -4,  -1020000040,
                                  false,       0.2631*ns,       nullptr,
-		                 false,        "static",    1020000040, 
+		                 false,        "static",    1020000040,
 		                   0.0,                0                             );
     // clang-format on
 

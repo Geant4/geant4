@@ -71,7 +71,8 @@ DetectorConstruction::~DetectorConstruction()
 
 G4VPhysicalVolume* DetectorConstruction::Construct()
 {
-  if (fWorld) {
+  if (fWorld)
+  {
     return fWorld;
   }
 
@@ -122,7 +123,8 @@ void DetectorConstruction::PrintParameters()
 
 void DetectorConstruction::SetSizeZ(G4double value)
 {
-  if (value > 0.0) {
+  if (value > 0.0)
+  {
     fAbsorSizeZ = value;
     fWorldSizeZ = 1.2 * fAbsorSizeZ;
   }
@@ -132,7 +134,8 @@ void DetectorConstruction::SetSizeZ(G4double value)
 
 void DetectorConstruction::SetSizeXY(G4double value)
 {
-  if (value > 0.0) {
+  if (value > 0.0)
+  {
     fAbsorSizeXY = value;
     fWorldSizeXY = 1.2 * fAbsorSizeXY;
   }
@@ -145,15 +148,18 @@ void DetectorConstruction::SetMaterial(const G4String& namemat)
   // search the material by its name
 
   G4Material* mat = G4NistManager::Instance()->FindOrBuildMaterial(namemat);
-  if (!mat) {
+  if (!mat)
+  {
     G4cout << "!!! DetectorConstruction::SetMaterial: WARNING Material <" << namemat
            << "> does not exist in DB" << G4endl;
     return;
   }
   // new material is found out
-  if (mat != fAbsorMaterial) {
+  if (mat != fAbsorMaterial)
+  {
     fAbsorMaterial = mat;
-    if (fLogAbsor) {
+    if (fLogAbsor)
+    {
       fLogAbsor->SetMaterial(mat);
     }
     G4RunManager::GetRunManager()->PhysicsHasBeenModified();

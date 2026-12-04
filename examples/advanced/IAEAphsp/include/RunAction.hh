@@ -24,45 +24,39 @@
 // ********************************************************************
 //
 
-#ifndef RunAction_h
-#define RunAction_h 1
+#ifndef RUNACTION_H
+#define RUNACTION_H
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 #include "G4UserRunAction.hh"
-
 #include "globals.hh"
 
 class G4Run;
 class G4IAEAphspWriterStack;
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 class RunAction : public G4UserRunAction
 {
-public:
+  public:
+    RunAction() = default;
+    virtual ~RunAction() override;
 
-  RunAction() = default;
-  virtual ~RunAction() override;
+    G4Run* GenerateRun() override;
+    // A derived G4Run is needed to store IAEAphsp particles during local run
+    // and to dump info into the IAEAphsp files using Run::Merge()
 
-  G4Run* GenerateRun() override;
-  // A derived G4Run is needed to store IAEAphsp particles during local run
-  // and to dump info into the IAEAphsp files using Run::Merge()
+    // void BeginOfRunAction(const G4Run*) override;
+    void EndOfRunAction(const G4Run*) override;
 
-  // void BeginOfRunAction(const G4Run*) override;
-  void EndOfRunAction(const G4Run*) override;
+    // Modifiers and setters
+    void SetIAEAphspWriterStack(const G4String& namePrefix);
+    void AddZphsp(const G4double val);
 
-  // Modifiers and setters
-  void SetIAEAphspWriterStack(const G4String& namePrefix);
-  void AddZphsp(const G4double val);
-
-
-private:
-
-  // IAEAphsp stack object for the local run
-  G4IAEAphspWriterStack* fIAEAphspWriterStack = nullptr;
-
+  private:
+    // IAEAphsp stack object for the local run
+    G4IAEAphspWriterStack* fIAEAphspWriterStack = nullptr;
 };
 
 #endif

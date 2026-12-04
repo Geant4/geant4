@@ -64,15 +64,18 @@
 Run::Run(DetectorConstruction* det) : G4Run(), fDetector(det), fParticle(0)
 {
   fSoma3DEdep = new G4double[fDetector->GetnbSomacomp()];
-  for (G4int i = 0; i < fDetector->GetnbSomacomp(); i++) {
+  for (G4int i = 0; i < fDetector->GetnbSomacomp(); i++)
+  {
     fSoma3DEdep[i] = 0.;
   }
   fDend3DEdep = new G4double[fDetector->GetnbDendritecomp()];
-  for (G4int i = 0; i < fDetector->GetnbDendritecomp(); i++) {
+  for (G4int i = 0; i < fDetector->GetnbDendritecomp(); i++)
+  {
     fDend3DEdep[i] = 0.;
   }
   fAxon3DEdep = new G4double[fDetector->GetnbAxoncomp()];
-  for (G4int i = 0; i < fDetector->GetnbAxoncomp(); i++) {
+  for (G4int i = 0; i < fDetector->GetnbAxoncomp(); i++)
+  {
     fAxon3DEdep[i] = 0.;
   }
 
@@ -121,10 +124,12 @@ void Run::CountProcesses(const G4VProcess* process)
 {
   G4String procName = process->GetProcessName();
   std::map<G4String, G4int>::iterator it = fProcCounter.find(procName);
-  if (it == fProcCounter.end()) {
+  if (it == fProcCounter.end())
+  {
     fProcCounter[procName] = 1;
   }
-  else {
+  else
+  {
     fProcCounter[procName]++;
   }
 }
@@ -134,10 +139,12 @@ void Run::CountProcesses(const G4VProcess* process)
 void Run::ParticleCount(G4String name, G4double Ekin)
 {
   std::map<G4String, ParticleData>::iterator it = fParticleDataMap1.find(name);
-  if (it == fParticleDataMap1.end()) {
+  if (it == fParticleDataMap1.end())
+  {
     fParticleDataMap1[name] = ParticleData(1, Ekin, Ekin, Ekin);
   }
-  else {
+  else
+  {
     ParticleData& data = it->second;
     data.fCount++;
     data.fEmean += Ekin;
@@ -154,10 +161,12 @@ void Run::ParticleCount(G4String name, G4double Ekin)
 void Run::ParticleCountNeuron(G4String name, G4double Ekin)
 {
   std::map<G4String, ParticleData>::iterator it = fParticleDataMap2.find(name);
-  if (it == fParticleDataMap2.end()) {
+  if (it == fParticleDataMap2.end())
+  {
     fParticleDataMap2[name] = ParticleData(1, Ekin, Ekin, Ekin);
   }
-  else {
+  else
+  {
     ParticleData& data = it->second;
     data.fCount++;
     data.fEmean += Ekin;
@@ -183,10 +192,12 @@ void Run::MoleculeCountNeuron(G4Molecule* molecule)
 {
   G4String moleculename = molecule->GetName();
   std::map<G4String, G4int>::iterator it = fMoleculeNumber.find(moleculename);
-  if (it == fMoleculeNumber.end()) {
+  if (it == fMoleculeNumber.end())
+  {
     fMoleculeNumber[moleculename] = 1;
   }
-  else {
+  else
+  {
     fMoleculeNumber[moleculename]++;
   }
 }
@@ -217,27 +228,33 @@ void Run::Merge(const G4Run* run)
 
   // map: processes count in simulation medium
   std::map<G4String, G4int>::const_iterator itp;
-  for (itp = localRun->fProcCounter.begin(); itp != localRun->fProcCounter.end(); ++itp) {
+  for (itp = localRun->fProcCounter.begin(); itp != localRun->fProcCounter.end(); ++itp)
+  {
     G4String procName = itp->first;
     G4int localCount = itp->second;
-    if (fProcCounter.find(procName) == fProcCounter.end()) {
+    if (fProcCounter.find(procName) == fProcCounter.end())
+    {
       fProcCounter[procName] = localCount;
     }
-    else {
+    else
+    {
       fProcCounter[procName] += localCount;
     }
   }
 
   // map: created particles count outside neuron structure
   std::map<G4String, ParticleData>::const_iterator itc;
-  for (itc = localRun->fParticleDataMap1.begin(); itc != localRun->fParticleDataMap1.end(); ++itc) {
+  for (itc = localRun->fParticleDataMap1.begin(); itc != localRun->fParticleDataMap1.end(); ++itc)
+  {
     G4String name = itc->first;
     const ParticleData& localData = itc->second;
-    if (fParticleDataMap1.find(name) == fParticleDataMap1.end()) {
+    if (fParticleDataMap1.find(name) == fParticleDataMap1.end())
+    {
       fParticleDataMap1[name] =
         ParticleData(localData.fCount, localData.fEmean, localData.fEmin, localData.fEmax);
     }
-    else {
+    else
+    {
       ParticleData& data = fParticleDataMap1[name];
       data.fCount += localData.fCount;
       data.fEmean += localData.fEmean;
@@ -250,14 +267,17 @@ void Run::Merge(const G4Run* run)
 
   // map: created particles count inside neuron structure
   std::map<G4String, ParticleData>::const_iterator itn;
-  for (itn = localRun->fParticleDataMap2.begin(); itn != localRun->fParticleDataMap2.end(); ++itn) {
+  for (itn = localRun->fParticleDataMap2.begin(); itn != localRun->fParticleDataMap2.end(); ++itn)
+  {
     G4String name = itn->first;
     const ParticleData& localData = itn->second;
-    if (fParticleDataMap2.find(name) == fParticleDataMap2.end()) {
+    if (fParticleDataMap2.find(name) == fParticleDataMap2.end())
+    {
       fParticleDataMap2[name] =
         ParticleData(localData.fCount, localData.fEmean, localData.fEmin, localData.fEmax);
     }
-    else {
+    else
+    {
       ParticleData& data = fParticleDataMap2[name];
       data.fCount += localData.fCount;
       data.fEmean += localData.fEmean;
@@ -269,26 +289,32 @@ void Run::Merge(const G4Run* run)
   }
 
   std::map<G4String, G4int>::const_iterator itm;
-  for (itm = localRun->fMoleculeNumber.begin(); itm != localRun->fMoleculeNumber.end(); ++itm) {
+  for (itm = localRun->fMoleculeNumber.begin(); itm != localRun->fMoleculeNumber.end(); ++itm)
+  {
     G4String moleculeName = itm->first;
     G4int localCount = itm->second;
-    if (fMoleculeNumber.find(moleculeName) == fMoleculeNumber.end()) {
+    if (fMoleculeNumber.find(moleculeName) == fMoleculeNumber.end())
+    {
       fMoleculeNumber[moleculeName] = localCount;
     }
-    else {
+    else
+    {
       fMoleculeNumber[moleculeName] += localCount;
     }
   }
 
   // hits compartments in neuron compartments
   //
-  for (G4int i = 0; i < fDetector->GetnbSomacomp(); i++) {
+  for (G4int i = 0; i < fDetector->GetnbSomacomp(); i++)
+  {
     fSoma3DEdep[i] += localRun->fSoma3DEdep[i];
   }
-  for (G4int i = 0; i < fDetector->GetnbDendritecomp(); i++) {
+  for (G4int i = 0; i < fDetector->GetnbDendritecomp(); i++)
+  {
     fDend3DEdep[i] += localRun->fDend3DEdep[i];
   }
-  for (G4int i = 0; i < fDetector->GetnbAxoncomp(); i++) {
+  for (G4int i = 0; i < fDetector->GetnbAxoncomp(); i++)
+  {
     fAxon3DEdep[i] += localRun->fAxon3DEdep[i];
   }
 
@@ -352,7 +378,8 @@ void Run::EndOfRun()
   // Stopping Power from input Table.
   G4EmCalculator emCalculator;
   G4double dEdxFull = 0.;
-  if (fParticle->GetPDGCharge() != 0.) {
+  if (fParticle->GetPDGCharge() != 0.)
+  {
     dEdxFull = emCalculator.ComputeTotalDEDX(fEkin, fParticle, material);
   }
 
@@ -363,7 +390,8 @@ void Run::EndOfRun()
   G4float tmp, En;
   G4int Ntrav = 0;
   FILE* fp = fopen("OutputPerEvent.out", "r");
-  while (1) {
+  while (1)
+  {
     ncols = fscanf(fp, " %f %f %f %f %f %f %f %f", &tmp, &tmp, &tmp, &tmp, &En, &tmp, &tmp, &tmp);
     if (ncols < 0) break;
     if (En > 0) Ntrav++;
@@ -389,7 +417,8 @@ void Run::EndOfRun()
          << "\n  Fluence dose ber beam          = " << FluenceDoseperBeam / (joule / kg) << " Gy"
          << G4endl;
 
-  if (numberOfEvent == 0) {
+  if (numberOfEvent == 0)
+  {
     G4cout.precision(dfprec);
     return;
   }
@@ -400,7 +429,8 @@ void Run::EndOfRun()
 
   G4int index = 0;
   std::map<G4String, G4int>::iterator it;
-  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++) {
+  for (it = fProcCounter.begin(); it != fProcCounter.end(); it++)
+  {
     G4String procName = it->first;
     G4int count = it->second;
     G4String space = " ";
@@ -414,7 +444,8 @@ void Run::EndOfRun()
   G4cout << "\n List of generated particles outside neuron structure:" << G4endl;
 
   std::map<G4String, ParticleData>::iterator itc;
-  for (itc = fParticleDataMap1.begin(); itc != fParticleDataMap1.end(); itc++) {
+  for (itc = fParticleDataMap1.begin(); itc != fParticleDataMap1.end(); itc++)
+  {
     G4String name = itc->first;
     ParticleData data = itc->second;
     G4int count = data.fCount;
@@ -435,7 +466,8 @@ void Run::EndOfRun()
   G4cout << "\n Number of secondary particles inside neuron structure:" << G4endl;
 
   std::map<G4String, ParticleData>::iterator itn;
-  for (itn = fParticleDataMap2.begin(); itn != fParticleDataMap2.end(); itn++) {
+  for (itn = fParticleDataMap2.begin(); itn != fParticleDataMap2.end(); itn++)
+  {
     G4String name = itn->first;
     ParticleData data = itn->second;
     G4int count = data.fCount;
@@ -450,7 +482,8 @@ void Run::EndOfRun()
   // if (1 ns < time <= 10 ns ) MoleculeCount(molname, time) ;
   G4int ind = 0;
   std::map<G4String, G4int>::iterator itm;
-  for (itm = fMoleculeNumber.begin(); itm != fMoleculeNumber.end(); itm++) {
+  for (itm = fMoleculeNumber.begin(); itm != fMoleculeNumber.end(); itm++)
+  {
     G4String moleculeName = itm->first;
     G4int count = itm->second;
     G4String space = " ";
@@ -480,8 +513,10 @@ void Run::EndOfRun()
   G4double somaCompDose2 = 0.;
   // Remove old outputs
   remove("Soma3DEdep.out");
-  for (G4int i = 0; i < fDetector->GetnbSomacomp(); i++) {
-    if (fSoma3DEdep[i] > 0.0) {
+  for (G4int i = 0; i < fDetector->GetnbSomacomp(); i++)
+  {
+    if (fSoma3DEdep[i] > 0.0)
+    {
       somaCompHit++;
       somaCompEdep += fSoma3DEdep[i];
       somaCompEdep2 += fSoma3DEdep[i] * fSoma3DEdep[i];
@@ -500,7 +535,8 @@ void Run::EndOfRun()
   // +- RMS : Root Mean Square
   G4double rmsEdepS = 0.;
   G4double rmsDoseS = 0.;
-  if (somaCompHit > 0) {
+  if (somaCompHit > 0)
+  {
     somaCompEdep /= somaCompHit;
     somaCompEdep2 /= somaCompHit;
     rmsEdepS = somaCompEdep2 - somaCompEdep * somaCompEdep;
@@ -524,8 +560,10 @@ void Run::EndOfRun()
   G4double DendCompDose2 = 0.;
   remove("Dend3DEdep.out");
   std::ofstream WriteDataInDend("Dend3DEdep.out", std::ios::app);
-  for (G4int i = 0; i < fDetector->GetnbDendritecomp(); i++) {
-    if (fDend3DEdep[i] > 0.0) {
+  for (G4int i = 0; i < fDetector->GetnbDendritecomp(); i++)
+  {
+    if (fDend3DEdep[i] > 0.0)
+    {
       DendCompHit++;
       DendCompEdep += fDend3DEdep[i];
       DendCompEdep2 += fDend3DEdep[i] * fDend3DEdep[i];
@@ -541,7 +579,8 @@ void Run::EndOfRun()
   // +- RMS : Root Mean Square
   G4double rmsEdepD = 0.;
   G4double rmsDoseD = 0.;
-  if (DendCompHit > 0) {
+  if (DendCompHit > 0)
+  {
     DendCompEdep /= DendCompHit;
     DendCompEdep2 /= DendCompHit;
     rmsEdepD = DendCompEdep2 - DendCompEdep * DendCompEdep;
@@ -565,8 +604,10 @@ void Run::EndOfRun()
   G4double AxonCompDose2 = 0.;
   remove("Axon3DEdep.out");
   std::ofstream WriteDataInAxon("Axon3DEdep.out", std::ios::app);
-  for (G4int i = 0; i < fDetector->GetnbAxoncomp(); i++) {
-    if (fAxon3DEdep[i] > 0.0) {
+  for (G4int i = 0; i < fDetector->GetnbAxoncomp(); i++)
+  {
+    if (fAxon3DEdep[i] > 0.0)
+    {
       AxonCompHit++;
       AxonCompEdep += fAxon3DEdep[i];
       AxonCompEdep2 += fAxon3DEdep[i] * fAxon3DEdep[i];
@@ -582,7 +623,8 @@ void Run::EndOfRun()
   // +- RMS : Root Mean Square
   G4double rmsEdepA = 0.;
   G4double rmsDoseA = 0.;
-  if (AxonCompHit > 0) {
+  if (AxonCompHit > 0)
+  {
     AxonCompEdep /= AxonCompHit;
     AxonCompEdep2 /= AxonCompHit;
     rmsEdepA = AxonCompEdep2 - AxonCompEdep * AxonCompEdep;

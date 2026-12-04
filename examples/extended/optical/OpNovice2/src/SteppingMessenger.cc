@@ -61,7 +61,8 @@ SteppingMessenger::~SteppingMessenger()
 
 void SteppingMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fKillOnSecondSurfaceCmd) {
+  if (command == fKillOnSecondSurfaceCmd)
+  {
     fSteppingAction->SetKillOnSecondSurface(G4UIcmdWithABool::GetNewBoolValue(newValue));
   }
 }

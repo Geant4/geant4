@@ -26,8 +26,8 @@
 /// \file ElectronPrimaryGeneratorAction.hh
 /// \brief Definition of the ElectronPrimaryGeneratorAction class
 
-#ifndef ElectronPrimaryGeneratorAction_h
-#define ElectronPrimaryGeneratorAction_h 1
+#ifndef ELECTRONPRIMARYGENERATORACTION_H
+#define ELECTRONPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 

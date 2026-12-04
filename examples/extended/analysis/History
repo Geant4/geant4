@@ -1,8 +1,17 @@
 # Example analysis History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-10-28 I. Hrivnacova (analysisExample-V11-04-00)
+- Reviewed and corrected AnaEx01, AnaEx03 and B1Con.
+- Improved handling of geometry changes, analysis output and multithreading.
+- Corrected convergence-history ordering and application-owned object cleanup.
+- See individual example History files for details.
+- Developed with assistance from OpenAI Codex (GPT-6).
 
 ## 2025-07-30 I. Hrivnacova (analysisExample-V11-03-00)
 - Migration of README pages to Markdown:

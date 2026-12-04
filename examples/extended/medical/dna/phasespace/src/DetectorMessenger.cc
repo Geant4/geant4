@@ -39,21 +39,21 @@
 //
 
 #include "DetectorMessenger.hh"
+
 #include "DetectorConstruction.hh"
 #include "PhysicsList.hh"
 
 #include "G4UIcmdWithABool.hh"
+#include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
 #include "G4UIcmdWithoutParameter.hh"
 #include "G4UIcommand.hh"
 #include "G4UIdirectory.hh"
 #include "G4UIparameter.hh"
-#include "G4UIcmdWithADoubleAndUnit.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-DetectorMessenger::DetectorMessenger(DetectorConstruction* Det)
-  : G4UImessenger(), fpDetector(Det)
+DetectorMessenger::DetectorMessenger(DetectorConstruction* Det) : G4UImessenger(), fpDetector(Det)
 {
   fpDetDir = new G4UIdirectory("/psp/");
   fpDetDir->SetGuidance("psp test commands");
@@ -64,35 +64,35 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction* Det)
   fpMaterCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
   fpMaterCmd->SetToBeBroadcasted(false);
 
-  fpDensityCmd = new G4UIcommand("/psp/setMatDens",this);
+  fpDensityCmd = new G4UIcommand("/psp/setMatDens", this);
   fpDensityCmd->SetGuidance("Set density of the target material");
-  G4UIparameter* symbPrm = new G4UIparameter("name",'s',false);
+  G4UIparameter* symbPrm = new G4UIparameter("name", 's', false);
   symbPrm->SetGuidance("material name");
   fpDensityCmd->SetParameter(symbPrm);
-  G4UIparameter* densityPrm = new G4UIparameter("density",'d',false);
+  G4UIparameter* densityPrm = new G4UIparameter("density", 'd', false);
   densityPrm->SetGuidance("density of material");
   densityPrm->SetParameterRange("density>0.");
   fpDensityCmd->SetParameter(densityPrm);
-  G4UIparameter* unitPrm = new G4UIparameter("unit",'s',false);
+  G4UIparameter* unitPrm = new G4UIparameter("unit", 's', false);
   unitPrm->SetGuidance("unit of density");
   G4String unitList = G4UIcommand::UnitsList(G4UIcommand::CategoryOf("g/cm3"));
   unitPrm->SetParameterCandidates(unitList);
   fpDensityCmd->SetParameter(unitPrm);
-  fpDensityCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fpDensityCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  fpWorldSizeCmd = new G4UIcmdWithADoubleAndUnit("/psp/setWorldSize",this);
+  fpWorldSizeCmd = new G4UIcmdWithADoubleAndUnit("/psp/setWorldSize", this);
   fpWorldSizeCmd->SetGuidance("Set size of the World");
-  fpWorldSizeCmd->SetParameterName("Size",false);
+  fpWorldSizeCmd->SetParameterName("Size", false);
   fpWorldSizeCmd->SetRange("Size>0.");
   fpWorldSizeCmd->SetUnitCategory("Length");
-  fpWorldSizeCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fpWorldSizeCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  fpScorerRadiusCmd = new G4UIcmdWithADoubleAndUnit("/psp/setScorerRadius",this);
+  fpScorerRadiusCmd = new G4UIcmdWithADoubleAndUnit("/psp/setScorerRadius", this);
   fpScorerRadiusCmd->SetGuidance("Set radius of the scoring sphere");
-  fpScorerRadiusCmd->SetParameterName("Size",false);
+  fpScorerRadiusCmd->SetParameterName("Size", false);
   fpScorerRadiusCmd->SetRange("Size>0.");
   fpScorerRadiusCmd->SetUnitCategory("Length");
-  fpScorerRadiusCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fpScorerRadiusCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -114,15 +114,15 @@ void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
   if (command == fpMaterCmd) fpDetector->SetMaterial(newValue);
 
   if (command == fpDensityCmd)
-   {
-     G4double dens;
-     G4String name, unt;
-     std::istringstream is(newValue);
-     is >> name >> dens >> unt;
-     dens *= G4UIcommand::ValueOf(unt);
-     fpDetector->MaterialWithDensity(name,dens);
-     fpDetector->SetMaterial(name);
-   }
+  {
+    G4double dens;
+    G4String name, unt;
+    std::istringstream is(newValue);
+    is >> name >> dens >> unt;
+    dens *= G4UIcommand::ValueOf(unt);
+    fpDetector->MaterialWithDensity(name, dens);
+    fpDetector->SetMaterial(name);
+  }
 
   if (command == fpWorldSizeCmd)
     fpDetector->SetWorldSize(fpWorldSizeCmd->GetNewDoubleValue(newValue));

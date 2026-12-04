@@ -26,12 +26,11 @@
 /// \file TrackingAction.hh
 /// \brief Definition of the TrackingAction class
 
-#ifndef TrackingAction_h
-#define TrackingAction_h 1
+#ifndef TRACKINGACTION_H
+#define TRACKINGACTION_H
 
 #include "G4UserTrackingAction.hh"
 
-class PrimaryGeneratorAction;
 class EventAction;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -39,15 +38,14 @@ class EventAction;
 class TrackingAction : public G4UserTrackingAction
 {
   public:
-    TrackingAction(PrimaryGeneratorAction*, EventAction*);
+    TrackingAction(EventAction*);
     ~TrackingAction() override = default;
 
     void PreUserTrackingAction(const G4Track*) override;
     void PostUserTrackingAction(const G4Track*) override;
 
   private:
-    PrimaryGeneratorAction* fPrimary = nullptr;
-    EventAction*        fEventAction = nullptr;
+    EventAction* fEventAction = nullptr;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

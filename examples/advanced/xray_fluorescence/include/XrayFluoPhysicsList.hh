@@ -29,8 +29,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef XrayFluoPhysicsList_h
-#define XrayFluoPhysicsList_h 1
+#ifndef XRAYFLUOPHYSICSLIST_H
+#define XRAYFLUOPHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"
@@ -40,42 +40,39 @@ class XrayFluoPhysicsListMessenger;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class XrayFluoPhysicsList: public G4VModularPhysicsList
+class XrayFluoPhysicsList : public G4VModularPhysicsList
 {
-public:
-  XrayFluoPhysicsList();
-  virtual ~XrayFluoPhysicsList();
+  public:
+    XrayFluoPhysicsList();
+    virtual ~XrayFluoPhysicsList();
 
-  void ConstructParticle();
-        
-  void AddPhysicsList(const G4String& name);
-    
-  void ConstructProcess();    
-  void AddDecay();
-  void AddStepMax();       
+    void ConstructParticle();
 
-  void SetCutForGamma(G4double);
-  void SetCutForElectron(G4double);
-  void SetCutForPositron(G4double);
-  void SetCutForProton(G4double);
-  void SetFluorescence(G4bool);
-  void SetPIXE(G4bool);
-    
-private:
+    void AddPhysicsList(const G4String& name);
 
-  XrayFluoPhysicsListMessenger* pMessenger; 
+    void ConstructProcess();
+    void AddDecay();
+    void AddStepMax();
 
-  G4String emName;
-  G4VPhysicsConstructor*  emPhysicsList;
-    
-  G4double cutForGamma;
-  G4double cutForElectron;
-  G4double cutForPositron;    
-  G4double cutForProton;    
+    void SetCutForGamma(G4double);
+    void SetCutForElectron(G4double);
+    void SetCutForPositron(G4double);
+    void SetCutForProton(G4double);
+    void SetFluorescence(G4bool);
+    void SetPIXE(G4bool);
 
+  private:
+    XrayFluoPhysicsListMessenger* pMessenger;
+
+    G4String emName;
+    G4VPhysicsConstructor* emPhysicsList;
+
+    G4double cutForGamma;
+    G4double cutForElectron;
+    G4double cutForPositron;
+    G4double cutForProton;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

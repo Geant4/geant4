@@ -75,10 +75,12 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   // this function is called at the begining of event
   //
   // randomize beam, if requested.
-  if (fRndmBeam > 0.) {
+  if (fRndmBeam > 0.)
+  {
     G4double s_proj = fRndmBeam / std::sqrt(2.);
     G4double x0, y0;
-    do {
+    do
+    {
       x0 = G4RandGauss::shoot(0., s_proj);
       y0 = G4RandGauss::shoot(0., s_proj);
     } while ((x0 * x0 + y0 * y0) > fR2World);

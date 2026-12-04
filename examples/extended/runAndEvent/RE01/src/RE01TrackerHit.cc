@@ -57,7 +57,8 @@ RE01TrackerHit::~RE01TrackerHit()
 void RE01TrackerHit::Draw()
 {
   G4VVisManager* pVVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVVisManager) {
+  if (pVVisManager)
+  {
     G4Circle circle(fPos);
     circle.SetScreenSize(0.04);
     circle.SetFillStyle(G4Circle::filled);
@@ -73,7 +74,8 @@ const std::map<G4String, G4AttDef>* RE01TrackerHit::GetAttDefs() const
 {
   G4bool isNew;
   std::map<G4String, G4AttDef>* store = G4AttDefStore::GetInstance("RE01TrackerHit", isNew);
-  if (isNew) {
+  if (isNew)
+  {
     G4String hitType("HitType");
     (*store)[hitType] = G4AttDef(hitType, "Hit Type", "Physics", "", "G4String");
 

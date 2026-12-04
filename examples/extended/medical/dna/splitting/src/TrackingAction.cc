@@ -46,7 +46,8 @@ TrackingAction::~TrackingAction() {}
 void TrackingAction::PreUserTrackingAction(const G4Track* aTrack)
 {
   // All primaries have a flag/label equal to 1
-  if (aTrack->GetParentID() == 0) {
+  if (aTrack->GetParentID() == 0)
+  {
     UserTrackInformation* parentInformation = new UserTrackInformation();
     parentInformation->SetSplitTrackID(1);
     G4Track* newTrack = (G4Track*)aTrack;
@@ -61,10 +62,13 @@ void TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
   UserTrackInformation* parentInformation = (UserTrackInformation*)(aTrack->GetUserInformation());
   // Pass the flag to all seconaries
   G4TrackVector* secondaries = fpTrackingManager->GimmeSecondaries();
-  if (secondaries) {
+  if (secondaries)
+  {
     size_t nbSec = secondaries->size();
-    for (size_t iSec = 0; iSec < nbSec; iSec++) {
-      if ((*secondaries)[iSec]->GetUserInformation() == 0) {
+    for (size_t iSec = 0; iSec < nbSec; iSec++)
+    {
+      if ((*secondaries)[iSec]->GetUserInformation() == 0)
+      {
         // Retrieve the flag
         UserTrackInformation* secondaryInformation = new UserTrackInformation();
         (*secondaries)[iSec]->SetUserInformation(secondaryInformation);

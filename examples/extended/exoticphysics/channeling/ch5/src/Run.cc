@@ -32,71 +32,68 @@
 
 #include "Run.hh"
 
-#include "G4RunManager.hh"
 #include "G4Event.hh"
-
-#include "G4SDManager.hh"
 #include "G4HCofThisEvent.hh"
-#include "G4THitsMap.hh"
+#include "G4RunManager.hh"
+#include "G4SDManager.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4THitsMap.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void Run::RecordEvent(const G4Event* event)
 {
-    //Retrieve total Edep in the Radiator Crystal
-    //Hit Detection System
-    if (fCollID_edep < 0) {
-        G4String fCollName = "multisd/edep";
-        //G4cout << "fCollName: " << fCollName << G4endl;
-        fCollID_edep = 
-            G4SDManager::GetSDMpointer()->GetCollectionID(fCollName);
-    }
-                
-    //get all Hits Collections of this Event
-    G4HCofThisEvent* HCE = event->GetHCofThisEvent();
-    if (!HCE) return;
+  // Retrieve total Edep in the Radiator Crystal
+  // Hit Detection System
+  if (fCollID_edep < 0)
+  {
+    G4String fCollName = "multisd/edep";
+    // G4cout << "fCollName: " << fCollName << G4endl;
+    fCollID_edep = G4SDManager::GetSDMpointer()->GetCollectionID(fCollName);
+  }
 
-    //fCollID_edep Hits Collection (map)
-    G4THitsMap<G4double>* evtMap = 
-        static_cast<G4THitsMap<G4double>*>(HCE->GetHC(fCollID_edep));
+  // get all Hits Collections of this Event
+  G4HCofThisEvent* HCE = event->GetHCofThisEvent();
+  if (!HCE) return;
 
-    //map iterator
-    std::map<G4int,G4double*>::iterator itr;
+  // fCollID_edep Hits Collection (map)
+  G4THitsMap<G4double>* evtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(fCollID_edep));
 
-    //scan the hits Collection with Energy deposit
-    G4double edep = 0.;
-    G4double EdepEvent = 0.;
-    for (itr = evtMap->GetMap()->begin(); itr != evtMap->GetMap()->end(); itr++) {
-        edep = *(itr->second);
-    
-        //accumulate Edep in the whole Run
-        fEdep += edep;
-        fEdep2 += edep*edep;
-                   
-        //accumulate Edep in the Event
-        EdepEvent += edep;
-    }
-    if (EdepEvent > 0) fGoodEvents++;
+  // map iterator
+  std::map<G4int, G4double*>::iterator itr;
 
+  // scan the hits Collection with Energy deposit
+  G4double edep = 0.;
+  G4double EdepEvent = 0.;
+  for (itr = evtMap->GetMap()->begin(); itr != evtMap->GetMap()->end(); itr++)
+  {
+    edep = *(itr->second);
 
-    //call base method
-    G4Run::RecordEvent(event);
-}  
+    // accumulate Edep in the whole Run
+    fEdep += edep;
+    fEdep2 += edep * edep;
+
+    // accumulate Edep in the Event
+    EdepEvent += edep;
+  }
+  if (EdepEvent > 0) fGoodEvents++;
+
+  // call base method
+  G4Run::RecordEvent(event);
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void Run::Merge(const G4Run* aRun)
 {
-    //accumulate variables from each instance (one for thread) of Run
-    const Run* localRun = static_cast<const Run*>(aRun);
-    fEdep += localRun->fEdep;
-    fEdep2 += localRun->fEdep2;
-    fGoodEvents += localRun->fGoodEvents;
+  // accumulate variables from each instance (one for thread) of Run
+  const Run* localRun = static_cast<const Run*>(aRun);
+  fEdep += localRun->fEdep;
+  fEdep2 += localRun->fEdep2;
+  fGoodEvents += localRun->fGoodEvents;
 
-    //call base method (to pass accumulated variables to the master thread)
-    G4Run::Merge(aRun);
-} 
+  // call base method (to pass accumulated variables to the master thread)
+  G4Run::Merge(aRun);
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-

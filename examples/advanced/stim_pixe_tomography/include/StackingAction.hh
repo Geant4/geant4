@@ -28,8 +28,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef StackingAction_h
-#define StackingAction_h 1
+#ifndef STACKINGACTION_H
+#define STACKINGACTION_H
 
 #include "G4UserStackingAction.hh"
 #include "globals.hh"
@@ -38,12 +38,11 @@
 
 class StackingAction : public G4UserStackingAction
 {
-public:
-  StackingAction();
-  ~StackingAction() override;
+  public:
+    StackingAction();
+    ~StackingAction() override;
 
-  G4ClassificationOfNewTrack ClassifyNewTrack(const G4Track*) override;
-
+    G4ClassificationOfNewTrack ClassifyNewTrack(const G4Track*) override;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

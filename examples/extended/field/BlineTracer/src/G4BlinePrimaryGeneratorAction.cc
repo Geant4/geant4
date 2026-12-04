@@ -46,7 +46,8 @@
 
 void G4BlinePrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  if (!fUserPrimaryAction) {
+  if (!fUserPrimaryAction)
+  {
     G4Exception("G4BlinePrimaryGeneratorAction::GeneratePrimaries()", "NullPointer", JustWarning,
                 "Primary generator action not defined !");
     return;
@@ -56,7 +57,8 @@ void G4BlinePrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   // by using the USER primary action while for the second part the previous
   // values are taken.
 
-  if (fFirstPartOfBline) {
+  if (fFirstPartOfBline)
+  {
     // set the position and time defined by using the USER primary action
 
     auto tmpEvent = new G4Event();

@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -59,16 +59,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -161,7 +157,7 @@ G4UCNBoundaryProcess -> BELOW critical velocity
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.096715000832neV
- MomDir:   (-0.21500696712803,0.97659656323985,0.005581823584351)
+ MomDir:   (-0.21500696712803,0.97659656323985,0.0055818235843509)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
@@ -175,7 +171,7 @@ G4UCNBoundaryProcess -> BELOW critical velocity
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.081506603937neV
- MomDir:   (-0.19505369661452,0.98077667671308,0.0055826385030971)
+ MomDir:   (-0.19505369661451,0.98077667671308,0.0055826385030971)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
@@ -196,616 +192,616 @@ G4UCNBoundaryProcess -> BELOW critical velocity
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.158177026749neV
- MomDir:   (0.14970679955338,-0.98871656022508,0.0052381011996146)
+ MomDir:   (0.14970679955337,-0.98871656022508,0.0052381011996146)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.051222792658neV
- MomDir:   (-0.14577993266946,0.9893012823431,0.0055842622784699)
+ MomDir:   (-0.14577993266945,0.9893012823431,0.0055842622784699)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.170547362866neV
- MomDir:   (0.12402046301376,-0.99226583776016,0.0052375536260129)
+ Ekin:     59.170547362865neV
+ MomDir:   (0.12402046301375,-0.99226583776016,0.0052375536260129)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.038116068564neV
- MomDir:   (-0.11719507601264,0.99309320928046,0.0055849654820293)
+ MomDir:   (-0.11719507601263,0.99309320928046,0.0055849654820293)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.181039703756neV
- MomDir:   (0.096209165154662,-0.99534736119394,0.0052370893165457)
+ Ekin:     59.181039703755neV
+ MomDir:   (0.096209165154653,-0.99534736119394,0.0052370893165457)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.02755618507neV
- MomDir:   (-0.086572231600536,0.99622991851547,0.0055855322354659)
+ MomDir:   (-0.086572231600526,0.99622991851548,0.0055855322354659)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.188958621767neV
- MomDir:   (0.066729769835733,-0.99775734243485,0.0052367389685322)
+ Ekin:     59.188958621766neV
+ MomDir:   (0.066729769835723,-0.99775734243485,0.0052367389685322)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.020248986726neV
- MomDir:   (-0.054426070781627,0.99850217839851,0.0055859245169285)
+ MomDir:   (-0.054426070781615,0.99850217839851,0.0055859245169285)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.193775254671neV
- MomDir:   (0.036082656764601,-0.99933508928549,0.0052365259059065)
+ MomDir:   (0.036082656764589,-0.99933508928549,0.0052365259059065)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.01668649408neV
- MomDir:   (-0.021314186773858,0.99975722090539,0.0055861157966471)
+ MomDir:   (-0.021314186773844,0.99975722090539,0.0055861157966471)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.195166239641neV
- MomDir:   (0.0048002320238675,-0.99997476828833,0.0052364643808523)
+ MomDir:   (0.0048002320238535,-0.99997476828833,0.0052364643808523)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.017109649702neV
- MomDir:   (0.012177443569162,0.99991024868849,0.0055860930752663)
+ MomDir:   (0.012177443569178,0.99991024868849,0.0055860930752663)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.193037955872neV
- MomDir:   (-0.026567108807606,-0.9996333163638,0.00523655851846)
+ MomDir:   (-0.026567108807621,-0.9996333163638,0.0052365585184601)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.021489797705neV
- MomDir:   (0.045451458671525,0.99895093127549,0.0055858578990959)
+ MomDir:   (0.045451458671542,0.99895093127549,0.0055858578990959)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.187533603364neV
- MomDir:   (-0.057466511752619,-0.99833369968749,0.0052368020088722)
+ MomDir:   (-0.057466511752636,-0.99833369968749,0.0052368020088722)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.02953089856neV
- MomDir:   (0.077917121499854,0.99694419361914,0.0055854262386376)
+ MomDir:   (0.077917121499873,0.99694419361913,0.0055854262386376)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.179022381624neV
- MomDir:   (-0.087358404641601,-0.99616317995548,0.0052371785779573)
+ MomDir:   (-0.087358404641619,-0.99616317995548,0.0052371785779573)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.040692234324neV
- MomDir:   (0.10900772685251,0.99402521355904,0.0055848272442937)
+ Ekin:     52.040692234323neV
+ MomDir:   (0.10900772685253,0.99402521355904,0.0055848272442937)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.168071895327neV
- MomDir:   (-0.11573112598173,-0.9932667684783,0.0052376631889745)
+ Ekin:     59.168071895326neV
+ MomDir:   (-0.11573112598175,-0.99326676847829,0.0052376631889745)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.054229162355neV
- MomDir:   (0.13819589495449,0.99038917221138,0.0055841010178041)
+ Ekin:     52.054229162354neV
+ MomDir:   (0.13819589495451,0.99038917221138,0.0055841010178041)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.155406579491neV
- MomDir:   (-0.14211330545893,-0.98983653671824,0.0052382238571538)
+ Ekin:     59.15540657949neV
+ MomDir:   (-0.14211330545895,-0.98983653671824,0.0052382238571538)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.069247715545neV
- MomDir:   (0.16500558299584,0.9862768294906,0.0055832956367961)
+ Ekin:     52.069247715544neV
+ MomDir:   (0.16500558299586,0.9862768294906,0.0055832956367961)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.141856139306neV
- MomDir:   (-0.16608319862886,-0.98609782773175,0.0052388239074265)
+ Ekin:     59.141856139305neV
+ MomDir:   (-0.16608319862888,-0.98609782773174,0.0052388239074265)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.084767797062neV
- MomDir:   (0.1890201514366,0.98195734044286,0.0055824637269766)
+ Ekin:     52.084767797061neV
+ MomDir:   (0.18902015143661,0.98195734044286,0.0055824637269766)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.128298587469neV
- MomDir:   (-0.18727462292814,-0.98229362414619,0.0052394244790435)
+ Ekin:     59.128298587468neV
+ MomDir:   (-0.18727462292815,-0.98229362414619,0.0052394244790435)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.099789476765neV
- MomDir:   (0.20988639534544,0.97770984761992,0.0055816588866081)
+ Ekin:     52.099789476764neV
+ MomDir:   (0.20988639534546,0.97770984761992,0.0055816588866082)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.115602421882neV
- MomDir:   (-0.20537960691594,-0.97866836037467,0.0052399870803432)
+ Ekin:     59.115602421881neV
+ MomDir:   (-0.20537960691595,-0.97866836037467,0.0052399870803433)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.113357367068neV
- MomDir:   (0.22731498109965,0.9738052949964,0.005580932237346)
+ Ekin:     52.113357367067neV
+ MomDir:   (0.22731498109967,0.9738052949964,0.0055809322373461)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.104571945296neV
- MomDir:   (-0.22014826071539,-0.97545234671669,0.005240476017632)
+ Ekin:     59.104571945295neV
+ MomDir:   (-0.2201482607154,-0.97545234671669,0.005240476017632)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.124619010518neV
- MomDir:   (0.24107813109449,0.97048966745282,0.0055803293181757)
+ Ekin:     52.124619010516neV
+ MomDir:   (0.2410781310945,0.97048966745282,0.0055803293181758)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.095898885022neV
- MomDir:   (-0.23138665392576,-0.97284775261377,0.005240860556134)
+ Ekin:     59.09589888502neV
+ MomDir:   (-0.23138665392577,-0.97284775261377,0.0052408605561341)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.132874367373neV
- MomDir:   (0.25100563171028,0.96796954379026,0.0055798874718905)
+ Ekin:     52.132874367371neV
+ MomDir:   (0.2510056317103,0.96796954379026,0.0055798874718905)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.09012254137neV
- MomDir:   (-0.23895362200147,-0.97101683673766,0.0052411167095358)
+ Ekin:     59.090122541369neV
+ MomDir:   (-0.23895362200148,-0.97101683673766,0.0052411167095359)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.137614591652neV
- MomDir:   (0.25698029550132,0.96640053570483,0.0055796338112704)
+ Ekin:     52.137614591651neV
+ MomDir:   (0.25698029550133,0.96640053570483,0.0055796338112705)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.087599856385neV
- MomDir:   (-0.24275741569471,-0.97007286666935,0.0052412285904156)
+ Ekin:     59.087599856384neV
+ MomDir:   (-0.24275741569472,-0.97007286666935,0.0052412285904156)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.138549145792neV
- MomDir:   (0.25893390601919,0.96587892644897,0.005579583805149)
+ Ekin:     52.13854914579neV
+ MomDir:   (0.25893390601919,0.96587892644896,0.0055795838051491)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.088486161257neV
- MomDir:   (-0.24275297673391,-0.97007397770569,0.0052411892820481)
+ Ekin:     59.088486161256neV
+ MomDir:   (-0.24275297673392,-0.97007397770569,0.0052411892820482)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.135620877629neV
- MomDir:   (0.25684445959797,0.96643664565756,0.0055797404954111)
+ Ekin:     52.135620877628neV
+ MomDir:   (0.25684445959798,0.96643664565755,0.0055797404954112)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.092726934791neV
- MomDir:   (-0.23894042173029,-0.97102008566746,0.0052410012124096)
+ Ekin:     59.09272693479neV
+ MomDir:   (-0.2389404217303,-0.97102008566746,0.0052410012124097)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.129008962468neV
- MomDir:   (0.25073522785979,0.96803962111951,0.005580094344465)
+ Ekin:     52.129008962467neV
+ MomDir:   (0.25073522785979,0.96803962111951,0.0055800943444651)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.100060669137neV
- MomDir:   (-0.23136504702039,-0.97285289244164,0.0052406760240543)
+ Ekin:     59.100060669136neV
+ MomDir:   (-0.23136504702039,-0.97285289244164,0.0052406760240544)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.1191196872neV
+ Ekin:     52.119119687199neV
  MomDir:   (0.2406758147521,0.97058951613562,0.005580623713264)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.110032855607neV
- MomDir:   (-0.22011882502598,-0.97545899084351,0.0052402339400257)
+ Ekin:     59.110032855606neV
+ MomDir:   (-0.22011882502598,-0.97545899084351,0.0052402339400258)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.106565093784neV
- MomDir:   (0.22678497995698,0.97392885879882,0.0055812959725261)
+ Ekin:     52.106565093783neV
+ MomDir:   (0.22678497995698,0.97392885879882,0.0055812959725262)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.122020834618neV
- MomDir:   (-0.2053431008977,-0.97867602220038,0.0052397026405339)
+ Ekin:     59.122020834617neV
+ MomDir:   (-0.2053431008977,-0.97867602220038,0.005239702640534)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.092129744323neV
- MomDir:   (0.20923474642711,0.97784950855976,0.0055820692407472)
+ Ekin:     52.092129744322neV
+ MomDir:   (0.20923474642711,0.97784950855976,0.0055820692407473)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.135268994876neV
- MomDir:   (-0.18723193184024,-0.98230176390266,0.0052391156785587)
+ Ekin:     59.135268994875neV
+ MomDir:   (-0.18723193184023,-0.98230176390266,0.0052391156785588)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.076726229295neV
- MomDir:   (0.18825495246358,0.98210432447852,0.0055828947259154)
+ Ekin:     52.076726229294neV
+ MomDir:   (0.18825495246358,0.98210432447852,0.0055828947259155)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.148933266104neV
- MomDir:   (-0.16603527512206,-0.98610589969993,0.005238510487318)
+ Ekin:     59.148933266103neV
+ MomDir:   (-0.16603527512206,-0.98610589969993,0.0052385104873181)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.061340776399neV
- MomDir:   (0.16413720818286,0.98642171456495,0.0055837196088075)
+ Ekin:     52.061340776398neV
+ MomDir:   (0.16413720818286,0.98642171456496,0.0055837196088076)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.16213310032neV
- MomDir:   (-0.14206111153876,-0.98984403050122,0.0052379260651234)
+ Ekin:     59.162133100319neV
+ MomDir:   (-0.14206111153875,-0.98984403050123,0.0052379260651235)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.046971321269neV
- MomDir:   (0.13723712217798,0.99052248120062,0.0055844903498243)
+ Ekin:     52.046971321268neV
+ MomDir:   (0.13723712217798,0.99052248120062,0.0055844903498244)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.174008233227neV
- MomDir:   (-0.1156755839574,-0.9932732398049,0.0052374004611378)
+ Ekin:     59.174008233226neV
+ MomDir:   (-0.11567558395739,-0.9932732398049,0.0052374004611379)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.034561558659neV
- MomDir:   (0.10797372760751,0.99413805891152,0.0055851562348243)
+ Ekin:     52.034561558658neV
+ MomDir:   (0.1079737276075,0.99413805891152,0.0055851562348244)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.183776606491neV
- MomDir:   (-0.087300364065345,-0.99616826921856,0.005236968222805)
+ Ekin:     59.18377660649neV
+ MomDir:   (-0.087300364065337,-0.99616826921856,0.0052369682228051)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.024935579798neV
- MomDir:   (0.076825278482751,0.9970289247781,0.0055856729111893)
+ Ekin:     52.024935579797neV
+ MomDir:   (0.076825278482741,0.9970289247781,0.0055856729111894)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.190789117067neV
- MomDir:   (-0.057406737236613,-0.99833713941379,0.0052366579939386)
+ Ekin:     59.190789117066neV
+ MomDir:   (-0.057406737236603,-0.99833713941379,0.0052366579939387)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.01873843936neV
- MomDir:   (0.044320998136808,0.99900172455575,0.0055860056198403)
+ Ekin:     52.018738439359neV
+ MomDir:   (0.044320998136797,0.99900172455576,0.0055860056198404)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.194576556701neV
- MomDir:   (-0.026506292172524,-0.99963493118383,0.0052364904630223)
+ Ekin:     59.1945765567neV
+ MomDir:   (-0.026506292172514,-0.99963493118383,0.0052364904630224)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.016388119042neV
- MomDir:   (0.011028898473555,0.9999235763446,0.0055861318180893)
+ Ekin:     52.016388119041neV
+ MomDir:   (0.011028898473543,0.9999235763446,0.0055861318180894)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.194884382984neV
- MomDir:   (0.0048614427542394,-0.99997447251646,0.0052364768475595)
+ Ekin:     59.194884382983neV
+ MomDir:   (0.0048614427542511,-0.99997447251646,0.0052364768475596)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.018043695476neV
- MomDir:   (-0.022459651825714,0.99973214420881,0.0055860429225722)
+ Ekin:     52.018043695475neV
+ MomDir:   (-0.022459651825727,0.9997321442088,0.0055860429225723)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.191691872809neV
- MomDir:   (0.036143623053868,-0.99933288565114,0.0052366180606224)
+ Ekin:     59.191691872808neV
+ MomDir:   (0.03614362305388,-0.99933288565114,0.0052366180606225)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.023593083093neV
- MomDir:   (-0.055547402964646,0.99844042660385,0.0055857449813661)
+ Ekin:     52.023593083092neV
+ MomDir:   (-0.05554740296466,0.99844042660385,0.0055857449813662)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.185213688795neV
- MomDir:   (0.066789825798335,-0.99775332322152,0.0052369046427352)
+ Ekin:     59.185213688794neV
+ MomDir:   (0.066789825798348,-0.99775332322152,0.0052369046427352)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.032661682566neV
- MomDir:   (-0.087649221305677,0.9961357432074,0.0055852581997018)
+ Ekin:     52.032661682565neV
+ MomDir:   (-0.087649221305691,0.99613574320739,0.0055852581997019)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.175883696039neV
- MomDir:   (0.096267585408649,-0.99534171142646,0.0052373174659461)
+ Ekin:     59.175883696038neV
+ MomDir:   (0.096267585408662,-0.99534171142646,0.0052373174659462)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.044640988825neV
- MomDir:   (-0.11820899543892,0.99297303360588,0.0055846153730075)
+ MomDir:   (-0.11820899543894,0.99297303360587,0.0055846153730076)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.164322705147neV
- MomDir:   (0.12407643709585,-0.99225883866233,0.0052378291393598)
+ Ekin:     59.164322705146neV
+ MomDir:   (0.12407643709586,-0.99225883866232,0.0052378291393599)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.058734115042neV
- MomDir:   (-0.14671402408,0.98916318959637,0.0055838593997974)
+ Ekin:     52.058734115041neV
+ MomDir:   (-0.14671402408001,0.98916318959636,0.0055838593997974)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.15129336059neV
- MomDir:   (0.14975942857485,-0.98870858833922,0.0052384059798564)
+ MomDir:   (0.14975942857486,-0.98870858833921,0.0052384059798565)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.074013622172neV
- MomDir:   (-0.17270585949591,0.98495762130085,0.0055830401343613)
+ Ekin:     52.074013622171neV
+ MomDir:   (-0.17270585949593,0.98495762130085,0.0055830401343614)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.137646421198neV
- MomDir:   (0.17291142448686,-0.98492344476731,0.0052390103671584)
+ MomDir:   (0.17291142448687,-0.9849234447673,0.0052390103671585)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.089486243452neV
- MomDir:   (-0.19578711599095,0.98063053395946,0.0055822108817841)
+ MomDir:   (-0.19578711599096,0.98063053395946,0.0055822108817841)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.124263065716neV
- MomDir:   (0.19318399968044,-0.98114855594089,0.0052396032842376)
+ Ekin:     59.124263065715neV
+ MomDir:   (0.19318399968046,-0.98114855594089,0.0052396032842377)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.104159088414neV
- MomDir:   (-0.21562432736311,0.97646044320598,0.0055814248343415)
+ MomDir:   (-0.21562432736313,0.97646044320598,0.0055814248343416)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.11199764517neV
- MomDir:   (0.21028716429913,-0.9776256182159,0.0052401468507467)
+ MomDir:   (0.21028716429914,-0.97762561821589,0.0052401468507468)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.11710255892neV
- MomDir:   (-0.23194743328149,0.97271231287968,0.0055807317078035)
+ MomDir:   (-0.2319474332815,0.97271231287968,0.0055807317078036)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.101624646214neV
- MomDir:   (0.22398852861927,-0.97457769063763,0.005240606682886)
+ MomDir:   (0.22398852861929,-0.97457769063762,0.0052406066828861)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.127506256523neV
- MomDir:   (-0.2445468278862,0.96962142644451,0.005580174773984)
+ Ekin:     52.127506256522neV
+ MomDir:   (-0.24454682788622,0.96962142644451,0.0055801747739841)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.093792737518neV
- MomDir:   (0.23411075099786,-0.97219580778201,0.0052409539494204)
+ MomDir:   (0.23411075099787,-0.97219580778201,0.0052409539494205)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.134725323788neV
- MomDir:   (-0.25326908127886,0.9673797798328,0.005579788418715)
+ MomDir:   (-0.25326908127887,0.9673797798328,0.0055797884187151)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.088987854134neV
- MomDir:   (0.24052820228715,-0.97062799983962,0.0052411670319385)
+ Ekin:     59.088987854133neV
+ MomDir:   (0.24052820228716,-0.97062799983962,0.0052411670319386)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.138315705neV
- MomDir:   (-0.25801244926958,0.96612548052884,0.0055795962959724)
+ MomDir:   (-0.2580124492696,0.96612548052884,0.0055795962959725)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.087506491221neV
- MomDir:   (0.24316373397006,-0.96997109645659,0.0052412327312907)
+ MomDir:   (0.24316373397007,-0.96997109645659,0.0052412327312908)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.138057577901neV
- MomDir:   (-0.25872314121254,0.96593540371609,0.0055796101077952)
+ Ekin:     52.138057577902neV
+ MomDir:   (-0.25872314121255,0.96593540371608,0.0055796101077953)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.089439819113neV
- MomDir:   (0.24198627102427,-0.97026551779089,0.0052411469875068)
+ MomDir:   (0.24198627102428,-0.97026551779089,0.0052411469875069)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.133966708226neV
- MomDir:   (-0.25539308181481,0.96682120336146,0.0055798290150785)
+ Ekin:     52.133966708227neV
+ MomDir:   (-0.25539308181482,0.96682120336145,0.0055798290150786)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
@@ -819,686 +815,2940 @@ G4UCNBoundaryProcess -> BELOW critical velocity
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.126293653149neV
- MomDir:   (-0.24805958848305,0.96872870375908,0.0055802396788423)
+ MomDir:   (-0.24805958848306,0.96872870375908,0.0055802396788424)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     59.102870721145neV
- MomDir:   (0.22829359649446,-0.97357823025181,0.0052405514383357)
+ MomDir:   (0.22829359649446,-0.97357823025181,0.0052405514383358)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
  Ekin:     52.115510800976neV
- MomDir:   (-0.23680700520959,0.97154068199228,0.0055808169329703)
+ MomDir:   (-0.23680700520959,0.97154068199228,0.0055808169329704)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** MR Model Diffuse Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     54.762436526021neV
- MomDir:   (0.69691111717527,-0.4546880856331,0.55459321988358)
+ Ekin:     54.762436526022neV
+ MomDir:   (0.69691111717516,-0.45468808563315,0.55459321988366)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.005117192277neV
- MomDir:   (-0.39719171284233,-0.74617743019579,0.53428268352604)
+ Ekin:     59.005117192278neV
+ MomDir:   (-0.39719171284255,-0.74617743019561,0.53428268352612)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     57.137617146327neV
- MomDir:   (-0.78156273055723,0.30719982535447,0.54294379589982)
+ Ekin:     57.137617146325neV
+ MomDir:   (-0.78156273055701,0.30719982535488,0.54294379589991)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.42309712358neV
- MomDir:   (0.27116127345593,0.77792846260089,0.56683231281674)
+ Ekin:     52.423097123578neV
+ MomDir:   (0.27116127345656,0.7779284626006,0.56683231281683)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.965712666773neV
- MomDir:   (0.78167505135556,-0.27725368361308,0.55867209435523)
+ Ekin:     53.965712666777neV
+ MomDir:   (0.78167505135523,-0.27725368361389,0.55867209435529)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.662795994311neV
- MomDir:   (-0.22053347734522,-0.81500996090522,0.53583929400081)
+ Ekin:     58.662795994313neV
+ MomDir:   (-0.22053347734619,-0.81500996090491,0.53583929400089)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     57.831912752228neV
- MomDir:   (-0.83284590129681,0.12295848269198,0.53967482452602)
+ Ekin:     57.831912752224neV
+ MomDir:   (-0.83284590129657,0.12295848269315,0.53967482452613)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.91634183524neV
- MomDir:   (0.07577970849336,0.82216388966218,0.5641843442672)
+ Ekin:     52.916341835236neV
+ MomDir:   (0.075779708494792,0.82216388966197,0.56418434426732)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.254779991997neV
- MomDir:   (0.8226211072725,-0.083745957497098,0.56238876986713)
+ Ekin:     53.254779992003neV
+ MomDir:   (0.82262110727229,-0.083745957498718,0.56238876986719)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.164704566982neV
- MomDir:   (-0.032475783044795,-0.84223678396783,0.53812872367786)
+ Ekin:     58.164704566988neV
+ MomDir:   (-0.03247578304653,-0.84223678396772,0.53812872367792)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.406791703821neV
- MomDir:   (-0.84091024227631,-0.066990417605797,0.53701233541121)
+ Ekin:     58.406791703816neV
+ MomDir:   (-0.84091024227639,-0.066990417603891,0.53701233541132)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.561084390882neV
- MomDir:   (-0.12312095835399,0.81876055434115,0.5607783735746)
+ Ekin:     53.561084390875neV
+ MomDir:   (-0.12312095835182,0.81876055434139,0.56077837357473)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.673415210911neV
- MomDir:   (0.81667080451842,0.11522510115985,0.56548383983094)
+ Ekin:     52.673415210918neV
+ MomDir:   (0.81667080451872,0.11522510115747,0.56548383983099)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     57.53257322827neV
- MomDir:   (0.15769332730684,-0.82605601662981,0.54107695562885)
+ Ekin:     57.53257322828neV
+ MomDir:   (0.15769332730441,-0.82605601663025,0.54107695562889)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.837083921085neV
- MomDir:   (-0.8059829709686,-0.25321576368878,0.53504507055773)
+ Ekin:     58.83708392108neV
+ MomDir:   (-0.80598297096932,-0.25321576368627,0.53504507055784)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     54.316224098324neV
- MomDir:   (-0.31427112894729,0.76885191955782,0.55686657585318)
+ Ekin:     54.316224098313neV
+ MomDir:   (-0.31427112894457,0.76885191955882,0.55686657585333)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.259979729986neV
- MomDir:   (0.76327584178892,0.30839626887891,0.56771624134156)
+ Ekin:     52.259979729992neV
+ MomDir:   (0.76327584179007,0.30839626887596,0.56771624134162)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.794462346306neV
- MomDir:   (0.34035512841494,-0.76654373545745,0.54458157166084)
+ Ekin:     56.794462346319neV
+ MomDir:   (0.340355128412,-0.76654373545874,0.54458157166086)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.103913935897neV
- MomDir:   (-0.73008065187107,-0.42661624541705,0.53383594943556)
+ Ekin:     59.103913935894neV
+ MomDir:   (-0.73008065187269,-0.42661624541416,0.53383594943566)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     55.136497730946neV
- MomDir:   (-0.48723900814547,0.67609997321924,0.55270876160449)
+ Ekin:     55.136497730931neV
+ MomDir:   (-0.48723900814248,0.67609997322126,0.55270876160465)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.044193826052neV
- MomDir:   (0.66473378112887,0.48424264625375,0.56889195791054)
+ Ekin:     52.044193826054neV
+ MomDir:   (0.66473378113114,0.48424264625054,0.56889195791061)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     55.985500062981neV
- MomDir:   (0.50569492755851,-0.66589659712882,0.54850192540578)
+ Ekin:     55.985500062998neV
+ MomDir:   (0.50569492755536,-0.66589659713121,0.54850192540578)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** MR Model Diffuse Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     54.011922469483neV
- MomDir:   (-0.77460153473506,0.18475062595534,-0.60486334704229)
+ Ekin:     56.094052707288neV
+ MomDir:   (-0.91761685968765,-0.048586744168703,-0.39448526855646)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.597654048484neV
- MomDir:   (0.59158200289168,-0.55928748290181,-0.58071356564491)
+ Ekin:     54.792142076099neV
+ MomDir:   (0.90733017485872,0.13204426523684,-0.39914441723381)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.06412121725neV
- MomDir:   (-0.30190338093553,0.72753507833295,-0.61607390658489)
+ Ekin:     57.227047032687neV
+ MomDir:   (-0.85365149670175,-0.34458884003475,-0.39056069118943)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.045495593447neV
- MomDir:   (-0.049038228702101,-0.81420192652655,-0.57850710882946)
+ Ekin:     53.65850084327neV
+ MomDir:   (0.80863731307651,0.42827976957592,-0.40333873465414)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.095600704978neV
- MomDir:   (0.42683244416051,0.66756303403667,-0.61006037422514)
+ Ekin:     58.194879911109neV
+ MomDir:   (-0.69431227060935,-0.60657205254069,-0.38729938801637)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     57.020012663872neV
- MomDir:   (-0.65307598755636,-0.47637486186597,-0.58869240309305)
+ Ekin:     52.72174407823neV
+ MomDir:   (0.60705144843844,0.68258030862893,-0.40690620690869)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.099582321979neV
- MomDir:   (0.80181924520139,0.069578268604068,-0.59350211672979)
+ Ekin:     58.883320625235neV
+ MomDir:   (-0.45074123413591,-0.80534792149808,-0.38502865502239)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.906049063681neV
- MomDir:   (-0.76764194488407,0.21011333704061,-0.6054570422848)
+ Ekin:     52.140374548668neV
+ MomDir:   (0.31726867299238,0.8555242713799,-0.409168437465)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.658614331375neV
- MomDir:   (0.57391913069531,-0.57770152036388,-0.5804117372962)
+ Ekin:     59.186733927334neV
+ MomDir:   (-0.14694825950525,-0.91154764749892,-0.38404048662552)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.045890252412neV
- MomDir:   (-0.27638161286639,0.73751826793751,-0.61618179827696)
+ Ekin:     52.040943025877neV
+ MomDir:   (-0.023436182748299,0.911982487768,-0.40955913778437)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.011441307498neV
- MomDir:   (-0.074754509094822,-0.81212570269242,-0.57867400701633)
+ Ekin:     59.050200419227neV
+ MomDir:   (0.17784767530837,-0.90583778639757,-0.38448421179779)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.183827137989neV
- MomDir:   (0.44950838224792,0.65298235156068,-0.60955415086697)
+ Ekin:     52.447600838242neV
+ MomDir:   (-0.35987460719929,0.83907816008934,-0.40796826880806)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.914534933977neV
- MomDir:   (-0.66759040396082,-0.4551066268463,-0.58923765217441)
+ Ekin:     58.499115909756neV
+ MomDir:   (0.47770856245801,-0.78903347313891,-0.3862909623854)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.213105380845neV
- MomDir:   (0.80407531766727,0.043925887506325,-0.59290252143592)
+ Ekin:     53.266314878674neV
+ MomDir:   (-0.63886690875869,0.65419351261705,-0.40482085043001)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.801721681849neV
- MomDir:   (-0.75983341100097,0.23529581906965,-0.60604378146713)
+ Ekin:     57.624909051218neV
+ MomDir:   (0.7142504829436,-0.58168871922869,-0.38921007378653)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.716591684745neV
- MomDir:   (0.5556570173098,-0.59556706661565,-0.58012511433069)
+ Ekin:     54.342240194227neV
+ MomDir:   (-0.82714737943933,0.39394410803589,-0.40079327892375)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.031965069859neV
- MomDir:   (-0.2504939396053,0.74663991649094,-0.6162642463452)
+ Ekin:     56.542431787261neV
+ MomDir:   (0.86445052708807,-0.31359322091745,-0.39291802963439)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.973970765205neV
- MomDir:   (-0.10041613297139,-0.8092219906372,-0.5788578151051)
+ Ekin:     55.52683898588neV
+ MomDir:   (-0.91293388424805,0.096661428803248,-0.39649500775355)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.274702801811neV
- MomDir:   (0.47166343144392,0.63766068015155,-0.60903404209223)
+ Ekin:     55.360238181547neV
+ MomDir:   (0.91767303695432,-0.013957230525321,-0.39709116454928)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.807551134656neV
- MomDir:   (-0.68142670215222,-0.43336216559488,-0.58979223716904)
+ Ekin:     56.701289731293neV
+ MomDir:   (-0.89640267556748,-0.20618001573533,-0.39236723148965)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.325951853803neV
- MomDir:   (0.8055053422898,0.018221545897356,-0.5923082970951)
+ Ekin:     54.182961643518neV
+ MomDir:   (0.86871803746156,0.29020942214593,-0.40138194115662)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.699079150688neV
- MomDir:   (-0.75117866535086,0.26026812503104,-0.6066227129069)
+ Ekin:     57.761552857488neV
+ MomDir:   (-0.7816040426874,-0.4878206624125,-0.38874943315476)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.771516922766neV
- MomDir:   (0.53681290260193,-0.61286318163663,-0.57985397143963)
+ Ekin:     53.13323863961neV
+ MomDir:   (0.71540954907609,0.56912108238608,-0.40532748571304)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.022380481871neV
- MomDir:   (-0.22427315225911,0.75488407123134,-0.61632101390182)
+ Ekin:     58.597613423263neV
+ MomDir:   (-0.57608116090293,-0.72052801161289,-0.38596616501179)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.933113755093neV
- MomDir:   (-0.12599423049929,-0.80549164043896,-0.57905843493022)
+ Ekin:     52.36308804193neV
+ MomDir:   (0.46444941980014,0.78586258397302,-0.40829736168454)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.368105763213neV
- MomDir:   (0.49327207680795,0.62161834683739,-0.60850085383402)
+ Ekin:     59.095405986093neV
+ MomDir:   (-0.29692299858572,-0.87414055291019,-0.38433712632107)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.69915742659neV
- MomDir:   (-0.69456864984909,-0.41116237863965,-0.59035573092687)
+ Ekin:     52.023554687155neV
+ MomDir:   (0.14184957286765,0.90115700430142,-0.40962757753325)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.438012938531neV
- MomDir:   (0.80610860505662,-0.0075093580812883,-0.59171997295585)
+ Ekin:     59.170309243633neV
+ MomDir:   (0.023534577597128,-0.92299408901145,-0.38409378452046)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.598252411994neV
- MomDir:   (-0.74168087192355,0.28500196362367,-0.60719302116656)
+ Ekin:     52.194453003918neV
+ MomDir:   (-0.20394958010582,0.88947131515788,-0.40895641367506)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.823329458811neV
- MomDir:   (0.51740319288478,-0.62957085792724,-0.57959854282201)
+ Ekin:     58.808311614567neV
+ MomDir:   (0.34084666150417,-0.85754731736454,-0.38527412555523)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.017164090948neV
- MomDir:   (-0.19775100107294,0.76223674608279,-0.61635191611267)
+ Ekin:     52.83451686479neV
+ MomDir:   (-0.51592113317883,0.75405976564318,-0.40647171387149)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.888903082553neV
- MomDir:   (-0.15146142252951,-0.8009363485402,-0.57927575736641)
+ Ekin:     58.073930523162neV
+ MomDir:   (0.61139751472834,-0.68984045937672,-0.38770248850235)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.463916867021neV
- MomDir:   (0.51431071811552,0.60487581528979,-0.60795537114908)
+ Ekin:     53.808166735708neV
+ MomDir:   (-0.75001615058554,0.52463905186421,-0.40277740641683)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.589450702514neV
- MomDir:   (-0.70700104459297,-0.38852796344195,-0.59092769825767)
+ Ekin:     57.076252429143neV
+ MomDir:   (0.80462118961443,-0.44681549383001,-0.39107627861699)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.54918191161neV
- MomDir:   (0.80588508957139,-0.033241765289875,-0.59113806124029)
+ Ekin:     54.957730402842neV
+ MomDir:   (-0.88503812991494,0.24056447094799,-0.39854265005665)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.499375703825neV
- MomDir:   (-0.7313442449274,0.30946863433647,-0.6077538644661)
+ Ekin:     55.928538205086neV
+ MomDir:   (0.90483462170089,-0.1587297818607,-0.39506855572401)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.871969870352neV
- MomDir:   (0.49744551057264,-0.64567100326338,-0.57935905926806)
+ Ekin:     56.150391756518neV
+ MomDir:   (-0.91681517031214,-0.06314632104417,-0.394287313547)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.016336108183neV
- MomDir:   (-0.17096067647111,0.76868505619513,-0.61635682155941)
+ Ekin:     54.735206505886neV
+ MomDir:   (0.90498528045302,0.14669579254462,-0.39935195831882)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.841376171552neV
- MomDir:   (-0.17678967047526,-0.79555890607286,-0.57950965426074)
+ Ekin:     57.278081210734neV
+ MomDir:   (-0.84812027673083,-0.35817628643942,-0.39038665964718)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.562012743854neV
- MomDir:   (0.53475613064213,0.58745473638813,-0.60739839762368)
+ Ekin:     53.607473549955neV
+ MomDir:   (0.80124733934196,0.44177563789862,-0.40353065181805)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.478532675326neV
- MomDir:   (-0.71870895066266,-0.36548066371274,-0.59150767424394)
+ Ekin:     58.235262959761neV
+ MomDir:   (-0.68437415375623,-0.61784724590918,-0.38716507899458)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.659350119856neV
- MomDir:   (0.80483547851439,-0.058950003926396,-0.59056307839349)
+ Ekin:     52.684069196169neV
+ MomDir:   (0.59488811183699,0.69312125243687,-0.40705167216874)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.402585832589neV
- MomDir:   (-0.72017430629756,0.33363865358237,-0.60830437889643)
+ Ekin:     58.907397546574neV
+ MomDir:   (-0.43718556271382,-0.81282366527808,-0.3849499615775)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.917380545976neV
- MomDir:   (0.47695872151526,-0.66114458825663,-0.57913574521825)
+ Ekin:     52.123600074301neV
+ MomDir:   (0.30155775951848,0.86115633223637,-0.40923427168725)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.019908667798neV
- MomDir:   (-0.14393671176234,0.77421739940295,-0.61633565649634)
+ Ekin:     59.190220394207neV
+ MomDir:   (-0.13133053332259,-0.91393319397286,-0.38402917593819)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.790575329127neV
- MomDir:   (-0.20195039783253,-0.78936329153468,-0.5797599768808)
+ Ekin:     52.049167923542neV
+ MomDir:   (-0.040330936247518,0.91140618529291,-0.4095267768916)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.662266006236neV
- MomDir:   (0.55458560776814,0.56937794148078,-0.60683075351497)
+ Ekin:     59.032293543423neV
+ MomDir:   (0.19334932887862,-0.90263120136189,-0.3845425221613)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.366509756705neV
- MomDir:   (-0.72967782523917,-0.34204325426043,-0.59209516428457)
+ Ekin:     52.478878924359neV
+ MomDir:   (-0.37513660779557,0.83242634292077,-0.40784667352227)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.768407405529neV
- MomDir:   (0.80296124983641,-0.084607863565347,-0.58999554293576)
+ Ekin:     58.462928044849neV
+ MomDir:   (0.49094334613533,-0.78080827185789,-0.38641049867175)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.308021414621neV
- MomDir:   (-0.70817799371682,0.3574818862239,-0.60884368292446)
+ Ekin:     53.313988073686neV
+ MomDir:   (-0.6503209212437,0.64292248315253,-0.40463981520574)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.959506312437neV
- MomDir:   (0.45596294372949,-0.67597279532732,-0.57892881593759)
+ Ekin:     57.575757749903neV
+ MomDir:   (0.72371315547831,-0.56975913130347,-0.38937616887008)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.027885235711neV
- MomDir:   (-0.11671486306313,0.77882362467248,-0.6162884084519)
+ Ekin:     54.398592242661neV
+ MomDir:   (-0.83375356945855,0.37998175832154,-0.4005856322411)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.736547938961neV
- MomDir:   (-0.22691462166123,-0.78235474712383,-0.58002655467586)
+ Ekin:     56.48581226403neV
+ MomDir:   (0.86936875456069,-0.29943052708563,-0.39311490437633)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.764545515728neV
- MomDir:   (0.57377710074194,0.55066941716461,-0.60625327352828)
+ Ekin:     55.585416763613neV
+ MomDir:   (-0.91448383585095,0.081711040669359,-0.39628603280971)
 G4UCNBoundaryProcess -> BELOW critical velocity
+ *** MR Model Diffuse Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.033665478617neV
+ MomDir:   (0.91283157598532,0.35080626130029,0.20898201098822)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.172413816486neV
+ MomDir:   (-0.30892478584224,-0.93028104993668,0.19784500201177)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.688971897355neV
+ MomDir:   (-0.53277454697748,0.82037239255212,0.20770271936411)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.763484428997neV
+ MomDir:   (0.96017008530362,-0.18915455166424,0.20565496072972)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.875498165696neV
+ MomDir:   (-0.74094599134649,-0.64160657134903,0.19834325173626)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.357442254882neV
+ MomDir:   (-0.0074247275892738,0.97760284732348,0.21032723628967)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.718101023523neV
+ MomDir:   (0.71904450731915,-0.66493500902641,0.20208025699016)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.647931019839neV
+ MomDir:   (-0.96491686693744,-0.16958089279783,0.20044390910556)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.04842391497neV
+ MomDir:   (0.5248541797561,0.82463804152803,0.21095068252407)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.323323083553neV
+ MomDir:   (0.27085183890644,-0.94176790380182,0.19927994562856)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.813331586501neV
+ MomDir:   (-0.91166271152712,0.35689310130649,0.20371159675102)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.87562912326neV
+ MomDir:   (0.88794376672109,0.40957521109217,0.20929408400613)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.140877465327neV
+ MomDir:   (-0.25090387526712,-0.94756726836931,0.19789774453254)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.889161417381neV
+ MomDir:   (-0.5848028967594,0.78423555899556,0.20731656940228)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.541584583003neV
+ MomDir:   (0.97022364380739,-0.12727940581848,0.2060728848044)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.960706796086neV
+ MomDir:   (-0.69993083757789,-0.68615860441238,0.19819987941057)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.464877265576neV
+ MomDir:   (-0.071723121790367,0.97504299133936,0.21011177701554)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.500855509469neV
+ MomDir:   (0.75946160794339,-0.61824317215761,0.20246838306398)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.828198971645neV
+ MomDir:   (-0.95252573098056,-0.22943891851712,0.2001312431622)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.024344901088neV
+ MomDir:   (0.46921916839535,0.85750369388611,0.21099949521752)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.172266059864neV
+ MomDir:   (0.32894828586455,-0.9230262218949,0.19953851488171)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.039853486308neV
+ MomDir:   (-0.93252314225106,0.29844583701708,0.20329946269824)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.729047910628neV
+ MomDir:   (0.85923743587913,0.46667466679566,0.20958478989426)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.095878507968neV
+ MomDir:   (-0.19192567668729,-0.9612342045575,0.19797307548461)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.095956103407neV
+ MomDir:   (-0.634256156558,0.7449182974161,0.20691993147826)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.323716724961neV
+ MomDir:   (0.97630159693223,-0.06479850245873,0.20648570387967)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.032993216561neV
+ MomDir:   (-0.65628948781478,-0.72804465426271,0.19807849349008)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.585628734376neV
+ MomDir:   (-0.13558814063506,0.96828212375099,0.20987040035079)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.279789108716neV
+ MomDir:   (0.79688687694955,-0.56904906413556,0.20286564014647)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.999459399857neV
+ MomDir:   (-0.93645915371673,-0.28828806034237,0.19983555160225)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.015919056304neV
+ MomDir:   (0.41155189080163,0.88662113806089,0.21101658399571)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.011158137908neV
+ MomDir:   (0.38579819410407,-0.90068504985115,0.19981540080952)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.264086486982neV
+ MomDir:   (-0.94959946810508,0.23894538395081,0.20289394683711)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.594616116154neV
+ MomDir:   (0.82682391356546,0.52184687172962,0.2098524682302)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.037589913031neV
+ MomDir:   (-0.13221148504701,-0.97123019336416,0.19807078209436)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.308437185522neV
+ MomDir:   (-0.68094715585186,0.70261129325116,0.20651474894833)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.110801425523neV
+ MomDir:   (0.9783619083248,-0.0019659210404783,0.20689154524418)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.092136158473neV
+ MomDir:   (-0.61019197047984,-0.76711794295365,0.19797934427735)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.719070508851neV
+ MomDir:   (-0.19873773500911,0.95737621409197,0.20960462154821)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.055763276366neV
+ MomDir:   (0.83116352836592,-0.51754057626824,0.20327061034555)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.161108421118neV
+ MomDir:   (-0.9168004317066,-0.34590997566571,0.19955765371828)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.023163417822neV
+ MomDir:   (0.35211885675613,0.91186101607415,0.21100189117868)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.840593150141neV
+ MomDir:   (0.44117885898559,-0.87482414370772,0.20010979978559)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.485160881351neV
+ MomDir:   (-0.96285229290833,0.17863545478844,0.20249650943582)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.472971919577neV
+ MomDir:   (0.79083262962566,0.57484224212775,0.21009557012206)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.966228423077neV
+ MomDir:   (-0.071984074312608,-0.97751663890937,0.19819059942562)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.525682673756neV
+ MomDir:   (-0.72470479814296,0.65751390621975,0.20610293223584)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.903742108401neV
+ MomDir:   (0.97637855324628,0.060962174575494,0.20728852846147)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.137962216979neV
+ MomDir:   (-0.56181426322353,-0.80324298051948,0.19790262222819)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.864527541405neV
+ MomDir:   (-0.2608990206258,0.94240038654912,0.20931605879284)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.829649853985neV
+ MomDir:   (0.86214716844869,-0.46391375784969,0.20368182347395)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.312588401355neV
+ MomDir:   (-0.89364417487505,-0.40209486612567,0.19929828736661)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.04601254517neV
+ MomDir:   (0.29119358358671,0.93311523653834,0.21095556929817)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.661197808594neV
+ MomDir:   (0.49487379813869,-0.84553616562947,0.20042084853728)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.702235360036neV
+ MomDir:   (-0.97225778110352,0.11775801676751,0.20210852671437)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.364694280699neV
+ MomDir:   (0.75141043177581,0.62542061301515,0.21031267159697)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.882052647397neV
+ MomDir:   (-0.01146708835766,-0.98006777292687,0.19833221209569)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.746771626233neV
+ MomDir:   (-0.76537386845026,0.60983273718708,0.20568634895976)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.703422469371neV
+ MomDir:   (0.97034143550647,0.12372827961451,0.20767477305362)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.170343689365neV
+ MomDir:   (-0.51133759950285,-0.83629530972819,0.19784846287321)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.021282908167neV
+ MomDir:   (-0.32180936296428,0.92344737451766,0.20900641235372)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.602328351455neV
+ MomDir:   (0.88970580304323,-0.40837199777867,0.20409775956992)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.45338743776neV
+ MomDir:   (-0.86709528674106,-0.45664168783544,0.19905811373124)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.084321523511neV
+ MomDir:   (0.22905460721271,0.95029704141566,0.21087797417293)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.473629110894neV
+ MomDir:   (0.54667330263013,-0.81292600601583,0.20074762497876)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.914498662932neV
+ MomDir:   (-0.9778068865784,0.056552440782174,0.20173129157728)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.270300137882neV
+ MomDir:   (0.70872082819973,0.67335242703277,0.21050248617289)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.785361364366neV
+ MomDir:   (0.049115503449088,-0.97887042089966,0.19849525538075)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.97078769025neV
+ MomDir:   (-0.80281473018627,0.55978035258137,0.2052668162656)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.510704036288neV
+ MomDir:   (0.96025633963508,0.18607423978035,0.20804840658076)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.189196489024neV
+ MomDir:   (-0.45894790603501,-0.86616122826036,0.19781695125691)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.188584331439neV
+ MomDir:   (-0.38121719441892,0.9006259904125,0.20867744505066)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.374683643557neV
+ MomDir:   (0.91371979345563,-0.35112532899735,0.20451685110008)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.583038485297neV
+ MomDir:   (-0.83726803279993,-0.50935822502708,0.19883772239844)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.137869567625neV
+ MomDir:   (0.165983588879,0.96334085375843,0.21076965555513)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.278571964173neV
+ MomDir:   (0.59637488587079,-0.77711012719485,0.20108914867242)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.121170819159neV
+ MomDir:   (-0.97950457421453,-0.0047452070268258,0.20136601526346)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.190241926678neV
+ MomDir:   (0.66294315619986,0.71841986526616,0.21066387644474)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.676492099968neV
+ MomDir:   (0.10953989791505,-0.97392378567898,0.1986793156156)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.196820255824neV
+ MomDir:   (-0.83690280268883,0.50757440325593,0.20484609835428)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.326425569882neV
+ MomDir:   (0.94614507401938,0.24774136468631,0.2084075697575)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.194478042392neV
+ MomDir:   (-0.40483609390793,-0.89273718547405,0.19780812607485)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.365646246319neV
+ MomDir:   (-0.43888157985511,0.87406016097906,0.20833097190081)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.147609375285neV
+ MomDir:   (0.93408138284131,-0.29239117901004,0.20493747501709)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.701114764485neV
+ MomDir:   (-0.80428613503046,-0.56005972897141,0.19863764241006)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.206361340083neV
+ MomDir:   (0.10226554215387,0.97220172430571,0.21063135128698)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.076744584343neV
+ MomDir:   (0.64378199960675,-0.73821738244263,0.20144436761022)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.321495505103neV
+ MomDir:   (-0.97736921604228,-0.065900301814846,0.20101384468142)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.124907912086neV
+ MomDir:   (0.61427390788944,0.76041611747402,0.21079585947539)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.555826269763neV
+ MomDir:   (0.16957998931037,-0.96523977016075,0.19888391922305)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.423956404338neV
+ MomDir:   (-0.86752686182706,0.45343928657084,0.20442592155258)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.151407866513neV
+ MomDir:   (0.92804661081316,0.30846840012864,0.20875041144938)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.186187515048neV
+ MomDir:   (-0.34920029466657,-0.91592882834128,0.19782197961334)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.551646511857neV
+ MomDir:   (-0.49457047500046,0.84388920973884,0.20796886051564)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.922015215021neV
+ MomDir:   (0.95069447518779,-0.23239649794691,0.2053579377317)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.807226594263neV
+ MomDir:   (-0.76828391835087,-0.60856725505242,0.19845835049552)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.289425637241neV
+ MomDir:   (0.038189632592847,0.97685539496806,0.21046398571779)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.868905422313neV
+ MomDir:   (0.68870316850932,-0.69639055497642,0.20181214191635)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.514735437038neV
+ MomDir:   (-0.97143289697117,-0.12667801806066,0.20067587404177)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.074618393558neV
+ MomDir:   (0.56292821135528,0.79914580822699,0.21089761983855)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.423795457554neV
+ MomDir:   (0.22900588307382,-0.95284421760844,0.19910851937511)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.651275589046neV
+ MomDir:   (-0.89458871714856,0.39760755714867,0.20400798427696)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.986452622377neV
+ MomDir:   (0.90601895907159,0.36799082899766,0.20907509554332)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.164368985997neV
+ MomDir:   (-0.29224753131622,-0.93565133101327,0.19785845246708)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.745723931587neV
+ MomDir:   (-0.54806036089332,0.81026845841359,0.20759303003122)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.698828847691neV
+ MomDir:   (0.96347562379771,-0.17137901505205,0.20577646985846)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.901022507805neV
+ MomDir:   (-0.72940741327986,-0.65470743670279,0.19830027175583)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.386614021956neV
+ MomDir:   (-0.025951296950385,0.97729914446721,0.21026866720994)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.655853532935neV
+ MomDir:   (0.73095298185166,-0.65178711346893,0.20219123877659)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.700177850707neV
+ MomDir:   (-0.96174209184964,-0.18684423607875,0.20035313875461)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.039617400233neV
+ MomDir:   (0.50913886075847,0.83442788745882,0.21096853105754)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** MR Model Diffuse Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.62364501333neV
+ MomDir:   (0.61635959076032,-0.71885867102179,-0.32147016342821)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.144408379804neV
+ MomDir:   (-0.60492270361887,-0.732719106449,-0.3117550860708)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.831302008212neV
+ MomDir:   (-0.82823492320039,0.46138906717335,-0.31803622542747)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.411902509502neV
+ MomDir:   (0.35260601230432,0.87521036735732,-0.33117338805693)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.672634828954neV
+ MomDir:   (0.90588394638439,-0.26883948776633,-0.32726076071016)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.307319631603neV
+ MomDir:   (-0.13128397861955,-0.94030737410551,-0.31398496645639)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.428799936506neV
+ MomDir:   (-0.94842973186544,-0.045819837772205,-0.31365839089714)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.8434292381neV
+ MomDir:   (-0.18855840842757,0.92611330145358,-0.3267413036058)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.324553600426neV
+ MomDir:   (0.90257247198138,0.27477996765952,-0.33144969783432)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.647919614246neV
+ MomDir:   (0.38574394321308,-0.86586784977154,-0.31855058782936)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.170929558444neV
+ MomDir:   (-0.78477608987031,-0.53570403904515,-0.31168521190229)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.818760557116neV
+ MomDir:   (-0.66171474406888,0.67760738570981,-0.3209078190281)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.06872932894neV
+ MomDir:   (0.59686127712216,0.73031360011802,-0.33226294008625)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.637289826084neV
+ MomDir:   (0.78921940794839,-0.5214633545162,-0.32435890000786)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.859565495899neV
+ MomDir:   (-0.38897553859527,-0.86662359354591,-0.31250852385831)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.693698338482neV
+ MomDir:   (-0.92258362915618,0.22182050533561,-0.3156502979971)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.003090437335neV
+ MomDir:   (0.091636993197602,0.93976069020844,-0.32932128175484)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.903180318511neV
+ MomDir:   (0.94409776914682,-0.0046987304492518,-0.32963210435904)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.577107373996neV
+ MomDir:   (0.12497974805638,-0.9405015659132,-0.31596972495887)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.916043966859neV
+ MomDir:   (-0.90260006384767,-0.2962181091993,-0.31235869849353)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.77815221303neV
+ MomDir:   (-0.4381337416754,0.83851098577229,-0.32394158600695)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.046092579409neV
+ MomDir:   (0.78744433844808,0.51911919255124,-0.33233518888467)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.674889150984neV
+ MomDir:   (0.60604879454207,-0.72763789855764,-0.32132218600142)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.152259010941neV
+ MomDir:   (-0.61501430665146,-0.72427830842185,-0.31173439746618)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.783407908046neV
+ MomDir:   (-0.82159231026802,0.47302613280113,-0.31817032136212)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.38789930961neV
+ MomDir:   (0.36552382528995,0.86986566128883,-0.33124924823454)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.716886952306neV
+ MomDir:   (0.90191243346491,-0.28203295165396,-0.32712593376674)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.339908010407neV
+ MomDir:   (-0.14438870399373,-0.93841377491693,-0.31389725899595)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.397587628365neV
+ MomDir:   (-0.94894799177682,-0.032611957783697,-0.3137422016756)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.797986789575neV
+ MomDir:   (-0.17503357137818,0.92871588268381,-0.32687927150774)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.346415456575neV
+ MomDir:   (0.90656533576173,0.26139294378601,-0.33138047759955)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.696333025529neV
+ MomDir:   (0.3734674496275,-0.87128309799773,-0.31841455245043)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.164837863873neV
+ MomDir:   (-0.79210627130679,-0.52479518021565,-0.31170125726226)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.767538105041neV
+ MomDir:   (-0.65194558124291,0.68694289575892,-0.32105516202701)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.059899307563neV
+ MomDir:   (0.60764295241548,0.72135473659447,-0.33229111690283)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.687186856014neV
+ MomDir:   (0.78165642513817,-0.5328231698114,-0.32421089240237)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.880159820953neV
+ MomDir:   (-0.40096454137271,-0.86116201603128,-0.31245386652546)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.652518134627neV
+ MomDir:   (-0.91935046472739,0.23470927704503,-0.31576300966789)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.966968190159neV
+ MomDir:   (0.10543773492655,0.93827310274563,-0.32943355736423)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.938130613936neV
+ MomDir:   (0.94396483603023,-0.018568812329691,-0.32952327314937)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.618870492159neV
+ MomDir:   (0.11178307096783,-0.9421995761942,-0.31585519413883)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.896448475283neV
+ MomDir:   (-0.90659940381262,-0.28368486487197,-0.31241065674714)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.727834794434neV
+ MomDir:   (-0.42598126141729,0.84469244840908,-0.32409046965624)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.053342907718neV
+ MomDir:   (0.79507236972637,0.50737425324768,-0.33231204317487)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.726011670346neV
+ MomDir:   (0.59563453958629,-0.73625149692988,-0.32117476320585)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.159418413756neV
+ MomDir:   (-0.62497102934573,-0.71571267860923,-0.3117155340315)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.73533718737neV
+ MomDir:   (-0.81479413181733,0.48455381249612,-0.31830508250973)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.364634481139neV
+ MomDir:   (0.37834281816782,0.86433899473875,-0.33132282462099)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.761440626251neV
+ MomDir:   (0.89775849463158,-0.29513893715181,-0.32699035627025)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.37189896297neV
+ MomDir:   (-0.15743907970851,-0.93634152292414,-0.31381123088354)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.365883953112neV
+ MomDir:   (-0.94928144813492,-0.019418929136607,-0.31382740068077)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.75299039903neV
+ MomDir:   (-0.16149145295884,0.93111814973647,-0.32701605748429)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.368942369884neV
+ MomDir:   (0.91035232452306,0.24797754180129,-0.33130919697113)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.744412272258neV
+ MomDir:   (0.36114445016498,-0.87651170230859,-0.31827962836339)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.158078227434neV
+ MomDir:   (-0.79927083429706,-0.51380673218867,-0.31171906486399)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.71635598268neV
+ MomDir:   (-0.64205882096467,0.69612453294413,-0.32120259191789)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.051865817251neV
+ MomDir:   (0.61827113793665,0.71225442941094,-0.33231675819768)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.737151712066neV
+ MomDir:   (0.77394903196761,-0.54404608402653,-0.32406288644614)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.900083015509neV
+ MomDir:   (-0.41285145602866,-0.85554618777886,-0.31240101765532)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.611001108106neV
+ MomDir:   (-0.91594230449216,0.24753093509404,-0.31587676554799)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.931469137165neV
+ MomDir:   (0.11919357394922,0.93658616196298,-0.32954400790892)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.973572888631neV
+ MomDir:   (0.94362973534675,-0.032403469512305,-0.32941301998098)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.660141938902neV
+ MomDir:   (0.098594036601546,-0.94370870548181,-0.31574213393917)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.876257664056neV
+ MomDir:   (-0.9104175079629,-0.27112003247701,-0.3124642206466)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.677770998442neV
+ MomDir:   (-0.41375904647639,0.85068951306289,-0.32423880678254)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.061359156831neV
+ MomDir:   (0.80251077285699,0.49554229817733,-0.33228645799311)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.776983919427neV
+ MomDir:   (0.58512363935237,-0.7446954851247,-0.32102797558145)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.1658864004neV
+ MomDir:   (-0.63478830089835,-0.70702748255627,-0.31169849526864)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.687113443046neV
+ MomDir:   (-0.80784445181138,0.49596675772314,-0.318440444842)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.342115208364neV
+ MomDir:   (0.39105714029592,0.85863395590278,-0.33139408986027)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.806274487486neV
+ MomDir:   (0.89342520349525,-0.30815224414007,-0.32685409618193)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.403284667641neV
+ MomDir:   (-0.17043053266943,-0.93409253628104,-0.3137268990668)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.333700652822neV
+ MomDir:   (-0.94943089554244,-0.0062450406594507,-0.31391395963964)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.708450830051neV
+ MomDir:   (-0.14793633889537,0.9333202315089,-0.32715162400699)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.392123618558neV
+ MomDir:   (0.91393371884726,0.2345377158759,-0.33123589386681)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.792149544998neV
+ MomDir:   (0.34877792150804,-0.88155384979824,-0.31814583350159)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.150655811947neV
+ MomDir:   (-0.80626928929592,-0.50274134968843,-0.31173862200841)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.665224874166neV
+ MomDir:   (-0.63205708031613,0.70515102970185,-0.32135007784762)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.044626443076neV
+ MomDir:   (0.62874416419115,0.70301563770548,-0.33233986991802)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.787172930043neV
+ MomDir:   (0.76609995484561,-0.55513060276359,-0.32391491639147)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.919335483438neV
+ MomDir:   (-0.424634573129,-0.84977819070205,-0.31234997344439)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.569157041689neV
+ MomDir:   (-0.91236065794887,0.26028325956573,-0.31599154200222)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.896598431693neV
+ MomDir:   (0.13290163776483,0.93470118770667,-0.32965261166745)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.009495664141neV
+ MomDir:   (0.94309393674976,-0.046199830611828,-0.32930138493071)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.700917049073neV
+ MomDir:   (0.085415221644277,-0.9450299435472,-0.31563055256205)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.855478528399neV
+ MomDir:   (-0.91405462895574,-0.25852616136298,-0.31251937408025)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.627970129472neV
+ MomDir:   (-0.40146993519171,0.85650174909437,-0.32438656713163)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.070134838647neV
+ MomDir:   (0.80975902149234,0.48362655603974,-0.33225845573125)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.827796671386neV
+ MomDir:   (0.57451893139808,-0.75296934696682,-0.32088184740427)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.171665986749neV
+ MomDir:   (-0.6444651385842,-0.69822505175228,-0.31168327233778)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.638746589411neV
+ MomDir:   (-0.80074529479356,0.50726330577669,-0.31857638248697)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.320341859492neV
+ MomDir:   (0.40366454824112,0.8527527113736,-0.33146303826863)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.85137946667neV
+ MomDir:   (0.88891454828007,-0.32107134352237,-0.32671718385293)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.434066223847neV
+ MomDir:   (-0.18336211726174,-0.93166818893532,-0.31364425656987)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.301040661018neV
+ MomDir:   (-0.94939722345008,0.0069090708002502,-0.31400187395295)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.664366480562neV
+ MomDir:   (-0.13436876476259,0.93532290047965,-0.3272859711239)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.415954984792neV
+ MomDir:   (0.91731079403872,0.22107368372094,-0.33116058567726)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.839550805763neV
+ MomDir:   (0.33636738991832,-0.88641108815519,-0.31801314720476)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.142572605683neV
+ MomDir:   (-0.81310332804027,-0.49159813612498,-0.31175992444232)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.614135550788neV
+ MomDir:   (-0.62193932997898,0.71402432256688,-0.3214976463494)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.038175581883neV
+ MomDir:   (0.63906453657355,0.69363754018764,-0.33236046837203)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.837261981682neV
+ MomDir:   (0.75810835640967,-0.56608010293517,-0.32376694859533)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.937926573277neV
+ MomDir:   (-0.4363178480776,-0.84385721788434,-0.31230070648885)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.526972148855neV
+ MomDir:   (-0.90860503838324,0.27297070994989,-0.31610738006893)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.862340657421neV
+ MomDir:   (0.14656683595213,0.93261829994465,-0.32975941109744)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.045910160576neV
+ MomDir:   (0.942358436723,-0.059963448534709,-0.32918833754679)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.741217818622neV
+ MomDir:   (0.072240605544677,-0.94616498631048,-0.31552038538044)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.834102255712neV
+ MomDir:   (-0.91751337986298,-0.24589703662703,-0.31257614296433)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.578403672609neV
+ MomDir:   (-0.38910765964842,0.86213283234574,-0.32453383274235)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.079670836688neV
+ MomDir:   (0.81682205375647,0.47162089116919,-0.33222803540617)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.87848287001neV
+ MomDir:   (0.56381445489628,-0.76107916670428,-0.32073628179352)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.176764071757neV
+ MomDir:   (-0.6540087221887,-0.68930000596604,-0.31166984627379)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.590201336369neV
+ MomDir:   (-0.79349209967882,0.51845184294999,-0.31871299673696)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.299296185511neV
+ MomDir:   (0.41617457460616,0.84669165935055,-0.33152972330938)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.89678712648neV
+ MomDir:   (0.88422420499332,-0.3339062267157,-0.32657952640116)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.464270049314neV
+ MomDir:   (-0.19624390077722,-0.9290675072711,-0.31356322861714)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.26788078215neV
+ MomDir:   (-0.94918100029217,0.02005344894717,-0.31409120947535)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.620704077226neV
+ MomDir:   (-0.12077880506053,0.93712813989208,-0.32741919563543)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.440450760242neV
+ MomDir:   (0.92048691730388,0.20757583899946,-0.33108323143293)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.886653229859neV
+ MomDir:   (0.32390381131968,-0.8910879290521,-0.31788146172784)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.133824735456neV
+ MomDir:   (-0.81977868108381,-0.48036890539689,-0.31178298344889)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.563050098393neV
+ MomDir:   (-0.61169827523446,0.72275130726071,-0.32164540713047)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.032506463608neV
+ MomDir:   (0.649240118328,0.68411384465278,-0.33237857377972)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.887455401099neV
+ MomDir:   (0.74996900132458,-0.57690321574178,-0.32361887571494)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.955872697125neV
+ MomDir:   (-0.44791042723152,-0.8377793304268,-0.3122531708196)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.484415440003neV
+ MomDir:   (-0.9046729358351,0.28560292025249,-0.31622436830636)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.828670360893neV
+ MomDir:   (0.16019910686207,0.93033632134927,-0.32986448026259)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.082840823059neV
+ MomDir:   (0.94142344076176,-0.07370437578605,-0.32907380657577)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.781076146607neV
+ MomDir:   (0.059060352202485,-0.94711532273914,-0.31541154105462)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.812113912813neV
+ MomDir:   (-0.92079669487137,-0.2332232248266,-0.31263456961033)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.529035398784neV
+ MomDir:   (-0.37666323645932,0.86758702355957,-0.32468070908362)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.089972226044neV
+ MomDir:   (0.8237053466651,0.45951698812984,-0.33219518282991)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.929080261021neV
+ MomDir:   (0.55300268338716,-0.76903142638018,-0.32059116863423)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.181185912749neV
+ MomDir:   (-0.66342646526187,-0.68024590405327,-0.31165820253748)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.541441973784neV
+ MomDir:   (-0.78607957022267,0.52954068559095,-0.31885039059472)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.278962865523neV
+ MomDir:   (0.42859619757395,0.84044666276725,-0.33159418943724)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.942529376168neV
+ MomDir:   (0.87935128211148,-0.34666637611374,-0.32644103038843)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.493919961334neV
+ MomDir:   (-0.20908555474739,-0.92628892399875,-0.31348374770188)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.234196604682neV
+ MomDir:   (-0.94878214032919,0.033197871755505,-0.31418203561512)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.577432635149neV
+ MomDir:   (-0.10715669950039,0.938737199676,-0.32755138787165)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.465627154697neV
+ MomDir:   (0.92346469042742,0.19403468834447,-0.33100378434824)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.933492091732neV
+ MomDir:   (0.31137816935356,-0.89558815538779,-0.31775067518281)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.124406098289neV
+ MomDir:   (-0.82630038671227,-0.46904536733688,-0.31180781628907)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.51193159346neV
+ MomDir:   (-0.60132637698522,0.73133819299355,-0.32179346763219)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.02761515675neV
+ MomDir:   (0.65927807528169,0.67443792667427,-0.3323941974767)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.937789168326neV
+ MomDir:   (0.7416762789236,-0.58760792454354,-0.32347059262888)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.973187611989neV
+ MomDir:   (-0.45942091189422,-0.83154014350898,-0.31220732766441)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.441455448206neV
+ MomDir:   (-0.90056128913844,0.29818907730612,-0.31634259700621)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.795564826182neV
+ MomDir:   (0.1738079995876,0.92785342275221,-0.32996788505302)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.120313190318neV
+ MomDir:   (0.94028847138202,-0.087432319661192,-0.32895771774609)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.820521566573neV
+ MomDir:   (0.045864865347883,-0.94788176616544,-0.31530393511295)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.789496840175neV
+ MomDir:   (-0.9239068164694,-0.22049539313053,-0.31269470108973)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.479830825105neV
+ MomDir:   (-0.36412765644413,0.87286784620187,-0.32482729700475)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.101046518259neV
+ MomDir:   (0.83041361148921,0.44730643912093,-0.33215987622591)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.979625235686neV
+ MomDir:   (0.54207593414476,-0.77683188971845,-0.32044640228523)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.18493427323neV
+ MomDir:   (-0.67272513570187,-0.67105603951898,-0.31164833325401)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.4924331156neV
+ MomDir:   (-0.77850201178506,0.54053755482025,-0.31898866668827)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.259329490215neV
+ MomDir:   (0.44093781571705,0.83401308573414,-0.33165647211367)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.988638308397neV
+ MomDir:   (0.87429235550997,-0.35936073994854,-0.32630160232592)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.523037168649neV
+ MomDir:   (-0.22189632776305,-0.92333030566216,-0.31340575357051)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.199962637721neV
+ MomDir:   (-0.9481999233687,0.046351818964619,-0.31427442498914)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.534523536632neV
+ MomDir:   (-0.093492892718117,0.9401506113861,-0.32768263140047)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.491502148098neV
+ MomDir:   (0.9262459644044,0.18044089352477,-0.33092219231799)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.98010067873neV
+ MomDir:   (0.29878151449727,-0.89991483084563,-0.31762069173592)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.114308456232neV
+ MomDir:   (-0.83267279148501,-0.45761916549985,-0.31183444596097)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.460744238633neV
+ MomDir:   (-0.5908158911957,0.73979049380959,-0.32194193262077)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.023500499735neV
+ MomDir:   (0.66918486271579,0.66460287271007,-0.33240734212346)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.988298561131neV
+ MomDir:   (0.73322424312428,-0.5982015510179,-0.32332199686164)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.989882448688neV
+ MomDir:   (-0.47085733930317,-0.82513485971092,-0.31216314534899)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.398060376074neV
+ MomDir:   (-0.89626651392783,0.3107378938716,-0.31646215780706)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.763004110287neV
+ MomDir:   (0.18740263921363,0.92516714985147,-0.33006968302387)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.15835372984neV
+ MomDir:   (0.93895239444909,-0.10115660682074,-0.32883999430549)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.859581197608neV
+ MomDir:   (0.032644823113445,-0.94846447366034,-0.31519749004095)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.766232771795neV
+ MomDir:   (-0.92684530570916,-0.20770434603624,-0.31275658893548)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.430757329339neV
+ MomDir:   (-0.35149192632775,0.87797808913583,-0.32497369235647)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.1129035459neV
+ MomDir:   (0.83695079454679,0.43498078933579,-0.33212208661321)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.030152708605neV
+ MomDir:   (0.53102640962724,-0.78448560007928,-0.32030188189684)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.188009486838neV
+ MomDir:   (-0.68191084599422,-0.6617234775746,-0.31164023703948)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.443139848164neV
+ MomDir:   (-0.77075336643314,0.55144955746952,-0.31912792685481)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.240386545746neV
+ MomDir:   (0.453207222221,0.82738583046529,-0.33171659782409)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.035146034231neV
+ MomDir:   (0.8690435035539,-0.37199770657192,-0.32616114918241)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.551640261153neV
+ MomDir:   (-0.23468501753709,-0.92018898016824,-0.31332919321468)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.165152449859neV
+ MomDir:   (-0.94743301447237,0.059524438690616,-0.31436845307117)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.491950612382neV
+ MomDir:   (-0.079778074893488,0.94136820320669,-0.32781300272824)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.518095340967neV
+ MomDir:   (0.9288318540402,0.16678531425785,-0.33083839841855)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.026510202179neV
+ MomDir:   (0.28610500383666,-0.90407030913264,-0.31749142181236)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.103521531633neV
+ MomDir:   (-0.83889955030266,-0.44608191569189,-0.31186290095912)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.40945350199neV
+ MomDir:   (-0.58015890917027,0.7481130194178,-0.32209090376469)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.020164031413neV
+ MomDir:   (0.67896621185937,0.65460152394606,-0.33241800192053)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.039018004193neV
+ MomDir:   (0.72460665280431,-0.60869074075744,-0.32317298901345)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.005965739454neV
+ MomDir:   (-0.4822271628382,-0.81855830273342,-0.31212059920358)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.35419824613neV
+ MomDir:   (-0.89178453105423,0.32325758081304,-0.31658314329617)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.730971079854neV
+ MomDir:   (0.2009916911779,0.92227445040561,-0.33016992323119)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.196989670586neV
+ MomDir:   (0.93741344572724,-0.11488614714028,-0.32872055756379)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.898279692826neV
+ MomDir:   (0.01939121345994,-0.94886296537657,-0.31509213537843)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.742301957097neV
+ MomDir:   (-0.92961305231196,-0.19484106308048,-0.31282028883835)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.381784267943neV
+ MomDir:   (-0.33874711153631,0.88291980915001,-0.32511998559965)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.125555345077neV
+ MomDir:   (0.84332007789466,0.42253158320756,-0.33208177819907)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.080695992412neV
+ MomDir:   (0.51984623967051,-0.79199687801122,-0.32015751173588)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.19040952134neV
+ MomDir:   (-0.69098904281313,-0.65224109296127,-0.31163391882925)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     56.393527882948neV
+ MomDir:   (-0.76282724888449,0.5622831662417,-0.31926827170974)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.222127397361neV
+ MomDir:   (0.46541157842635,0.82055937506852,-0.33177458409868)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     54.082084514939neV
+ MomDir:   (0.86360034271121,-0.38458507803042,-0.32601957889889)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.579745197735neV
+ MomDir:   (-0.24745994204091,-0.91686176465913,-0.31325402087005)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     58.129738811571neV
+ MomDir:   (-0.94647948393151,0.072724512924368,-0.31446419782968)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     53.44969022533neV
+ MomDir:   (-0.066003223558427,0.94238911528683,-0.32794257099193)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.545427801786neV
+ MomDir:   (0.93122275275837,0.15305905197489,-0.33075234141827)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     57.072749705354neV
+ MomDir:   (0.27333994180807,-0.9080562430914,-0.31736278230928)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     59.092033104109neV
+ MomDir:   (-0.84498362612737,-0.43442524557697,-0.31189321503045)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     55.358026260932neV
+ MomDir:   (-0.56934739904162,0.75630986557893,-0.32224047919608)
+G4UCNBoundaryProcess -> BELOW critical velocity
+ *** Specular Reflection *** 
+ *** StepTooSmall *** 
+ UCN at Boundary! 
+ vol1: World, vol2: Guide
+ Ekin:     52.017609919578neV
+ MomDir:   (0.68862711604482,0.64442652126667,-0.33242616283308)
+G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.253492879225neV
- MomDir:   (-0.73989363991504,-0.31823951198304,-0.59268964443971)
+ Ekin:     55.089980914552neV
+ MomDir:   (0.71581701301645,-0.6190814483081,-0.32302347319807)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.876242558706neV
- MomDir:   (0.80026476160878,-0.11018867814091,-0.58943597322933)
+ Ekin:     59.021443444951neV
+ MomDir:   (-0.49353723138955,-0.81180495187306,-0.31207967147302)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.215822082605neV
- MomDir:   (-0.69536375341347,0.38096768674376,-0.60937088221857)
+ Ekin:     57.309837056031neV
+ MomDir:   (-0.8871107957571,0.33575581821507,-0.31670564659623)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.99829502856neV
- MomDir:   (0.43447953996661,-0.69013716539732,-0.57873847486387)
+ Ekin:     52.699451448874neV
+ MomDir:   (0.21458332456137,0.91917170226551,-0.33026864606637)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.040260121044neV
- MomDir:   (-0.089331971412094,0.78249518435398,-0.61621512911195)
+ Ekin:     53.236248831825neV
+ MomDir:   (0.93566925797837,-0.12862939662727,-0.32859932744531)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.679346589359neV
- MomDir:   (-0.2516530890934,-0.77453983869786,-0.5803091943263)
+ Ekin:     57.936639185313neV
+ MomDir:   (0.0060953706935794,-0.94907614414128,-0.31498780782442)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.868716666967neV
- MomDir:   (0.59230935148447,0.53135426413476,-0.60566680454673)
+ Ekin:     58.717683286227neV
+ MomDir:   (-0.93221028484468,-0.18189673782838,-0.3128858603344)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.139595134916neV
- MomDir:   (-0.74934307562711,-0.29409394861661,-0.5932905733254)
+ Ekin:     54.332883098138neV
+ MomDir:   (-0.32588438042789,0.88769433353386,-0.32526626139979)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.982745774148neV
- MomDir:   (0.79674925115296,-0.13566589420349,-0.58888487494345)
+ Ekin:     52.139016034543neV
+ MomDir:   (0.84952388008754,0.40995041189702,-0.33203890878402)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.126124211954neV
- MomDir:   (-0.6817412126422,0.40406570060755,-0.6098850945692)
+ Ekin:     56.131286668662neV
+ MomDir:   (0.50852752478073,-0.79936931852147,-0.32001320151973)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.033699047959neV
- MomDir:   (0.41253025991073,-0.70362023378371,-0.57856490670291)
+ Ekin:     59.192130043709neV
+ MomDir:   (-0.6999644960382,-0.64260160889783,-0.31162938970499)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.057018551263neV
- MomDir:   (-0.061824506111899,0.78522537313953,-0.61611593375103)
+ Ekin:     56.343563714789neV
+ MomDir:   (-0.75471698366917,0.57304419907995,-0.31940980019739)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     58.619024850449neV
- MomDir:   (-0.27613777997036,-0.76592599173747,-0.58060770030548)
+ Ekin:     52.204548271915neV
+ MomDir:   (0.47755738663776,0.81352781259317,-0.33183043953966)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.974648782865neV
- MomDir:   (0.61016316565104,0.51145731803732,-0.6050721635547)
+ Ekin:     54.129485389321neV
+ MomDir:   (0.85795806406485,-0.39713004284803,-0.3258768009135)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     56.02492196455neV
- MomDir:   (-0.75801420299671,-0.26962992118669,-0.59389744371913)
+ Ekin:     58.607365254934neV
+ MomDir:   (-0.26022890966147,-0.91334499400886,-0.3131801981214)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     57.087817567336neV
- MomDir:   (0.79241842785688,-0.16101524117555,-0.58834269546074)
+ Ekin:     58.093693912596neV
+ MomDir:   (-0.94533682976902,0.0859604009866,-0.31456173916177)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     53.03905148113neV
- MomDir:   (-0.66731977180684,0.42674800234626,-0.61038550494679)
+ Ekin:     53.407721505281neV
+ MomDir:   (-0.052159690779334,0.94321181343602,-0.32807139718748)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     59.065674971094neV
- MomDir:   (0.39013544396121,-0.71640644765558,-0.57840827891958)
+ Ekin:     52.57352173715neV
+ MomDir:   (0.93341833792082,0.13925356037443,-0.33066395684468)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
  UCN at Boundary! 
  vol1: World, vol2: Guide
- Ekin:     52.078136374573neV
- MomDir:   (-0.034226845711076,0.7870092804759,-0.61599100275693)
+ Ekin:     57.118845627091neV
+ MomDir:   (0.26047790301148,-0.91187357050026,-0.3172346977647)
 G4UCNBoundaryProcess -> BELOW critical velocity
  *** Specular Reflection *** 
  *** StepTooSmall *** 
@@ -1508,7 +3758,7 @@ Terminate current event processing.
  Run terminated.
 Run Summary
   Number of events processed : 1
-  User=0.010000s Real=0.016535s Sys=0.000000s
+  User=0.030000s Real=0.039727s Sys=0.000000s
 Sum NoMT:                            0
 Sum NoMRT:                           0
 Sum NoMRCondition:                   0
@@ -1516,10 +3766,10 @@ Sum No. E < V Loss:                  0
 Sum No. E > V Ezero:                 0
 Sum No. E < V SpinFlip:              0
 Sum No. E > V Specular Reflection:   0
-Sum No. E < V Specular Reflection:   192
+Sum No. E < V Specular Reflection:   512
 Sum No. E < V Lambertian Reflection: 0
 Sum No. E > V MR DiffuseReflection:  0
-Sum No. E < V MR DiffuseReflection:  2
+Sum No. E < V MR DiffuseReflection:  4
 Sum No. E > V SnellTransmit:         0
 Sum No. E > V MR SnellTransmit:      0
 Sum No. E > V DiffuseTransmit:       0

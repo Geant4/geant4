@@ -61,7 +61,8 @@ RootIO::~RootIO() {}
 
 RootIO* RootIO::GetInstance()
 {
-  if (instance == 0) {
+  if (instance == 0)
+  {
     instance = new RootIO();
   }
   return instance;

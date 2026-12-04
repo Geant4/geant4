@@ -68,16 +68,20 @@ LXeEventMessenger::~LXeEventMessenger()
 
 void LXeEventMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fVerboseCmd) {
+  if (command == fVerboseCmd)
+  {
     fLXeEvent->SetEventVerbose(fVerboseCmd->GetNewIntValue(newValue));
   }
-  else if (command == fPmtThresholdCmd) {
+  else if (command == fPmtThresholdCmd)
+  {
     fLXeEvent->SetPMTThreshold(fPmtThresholdCmd->GetNewIntValue(newValue));
   }
-  else if (command == fForceDrawPhotonsCmd) {
+  else if (command == fForceDrawPhotonsCmd)
+  {
     fLXeEvent->SetForceDrawPhotons(fForceDrawPhotonsCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fForceDrawNoPhotonsCmd) {
+  else if (command == fForceDrawNoPhotonsCmd)
+  {
     fLXeEvent->SetForceDrawNoPhotons(fForceDrawNoPhotonsCmd->GetNewBoolValue(newValue));
   }
 }

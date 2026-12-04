@@ -27,7 +27,7 @@
 // - 09/12/98, G.Barrand : creation.
 
 #ifndef HEPVis_SbPainter_h
-#define HEPVis_SbPainter_h 
+#define HEPVis_SbPainter_h
 
 #include <Inventor/SbBasic.h>
 

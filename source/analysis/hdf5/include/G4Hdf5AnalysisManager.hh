@@ -35,7 +35,7 @@
 #include "G4ToolsAnalysisManager.hh"
 #include "globals.hh"
 
-#include "toolx/hdf5/ntuple"
+#include "toolx/hdf5/ntuple.hh"
 
 #include <memory>
 #include <string_view>

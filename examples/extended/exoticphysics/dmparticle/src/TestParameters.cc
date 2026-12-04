@@ -51,7 +51,8 @@ TestParameters* TestParameters::fManager = nullptr;
 
 TestParameters* TestParameters::GetPointer()
 {
-  if (!fManager) {
+  if (!fManager)
+  {
     fManager = new TestParameters();
   }
   return fManager;

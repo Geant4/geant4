@@ -82,9 +82,11 @@ G4double G4LDMBremsstrahlung::MinPrimaryEnergy(const G4ParticleDefinition*, cons
 void G4LDMBremsstrahlung::InitialiseEnergyLossProcess(const G4ParticleDefinition*,
                                                       const G4ParticleDefinition*)
 {
-  if (!isInitialised) {
+  if (!isInitialised)
+  {
     isInitialised = true;
-    if (!EmModel()) {
+    if (!EmModel())
+    {
       SetEmModel(new G4LDMBremModel());
     }
 

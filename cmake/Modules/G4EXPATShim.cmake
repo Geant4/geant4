@@ -1,5 +1,5 @@
 # - G4EXPATShim
-# 
+#
 # Geant4's Geant4Config.cmake file aims to support CMake 3.8 and newer
 # The EXPAT dependency is located through CMake's builtin FindEXPAT
 # module and linked through the EXPAT::EXPAT imported target.

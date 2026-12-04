@@ -24,8 +24,8 @@ E = 2 MV/m
  "Spin-frozen" happens when spin rotation cycle and muon rotation cycle
  are same. In this case, both cycles should be 149.5 nsec.
 
- See also:
- http://research.kek.jp/people/hiromi/MyHomePage/G-2_work_files/SpinStudyinEMfieldByGeant4.pdf
+ See also Hiromi Iinuma, "Spin Study in EM Field by Geant4"
+ (`SpinStudyinEMfieldByGeant4.pdf`; the former KEK-hosted copy is no longer available).
 
  Credit goes to Hiromi Iinuma from KEK.
 

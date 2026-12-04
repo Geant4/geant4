@@ -13,7 +13,7 @@
 /testem/det/nDivAbsor 1 100
 #
 /testem/phys/addPhysics  local	# em physics
-###/testem/phys/addPhysics  empenelope  	# em physics 
+###/testem/phys/addPhysics  empenelope  	# em physics
 #
 /run/initialize
 #

@@ -29,7 +29,7 @@ November 6th, 2021 I. Hrivnacova (ReverseMC01-V10-07-02)
 
 October 6th, 2021 I. Hrivnacova (ReverseMC01-V10-07-01)
 - Migration to new G4AnalysisManager.hh header;
-  added include of g4hntools_defs.hh for G4H1 typedefs 
+  added include of g4hntools_defs.hh for G4H1 typedefs
   (used in class headers)
 
 July 22nd, 2021 I.Hrivnacova (ReverseMC01-V10-07-00)
@@ -202,4 +202,3 @@ November 20th, 2009 L.Desorgher (ReverseMC01-V09-02-00)
 
 November 19th, 2009 L.Desorgher (no tag)
  -First commit to the Geant4 repository
-

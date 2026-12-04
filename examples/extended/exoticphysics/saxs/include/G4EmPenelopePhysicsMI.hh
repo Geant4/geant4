@@ -28,8 +28,8 @@
 
 // customized by gpaterno for MI in Rayleigh Scattering, March 2019
 
-#ifndef G4EmPenelopePhysicsMI_h
-#define G4EmPenelopePhysicsMI_h 1
+#ifndef G4EMPENELOPEPHYSICSMI_H
+#define G4EMPENELOPEPHYSICSMI_H
 
 #include "G4EmParticleList.hh"
 #include "G4VPhysicsConstructor.hh"

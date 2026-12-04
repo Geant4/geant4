@@ -39,7 +39,8 @@ void F05SteppingAction::UserSteppingAction(const G4Step* aStep)
 {
   G4String processName = aStep->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName();
 
-  if (processName != "DecayWithSpin") {
+  if (processName != "DecayWithSpin")
+  {
     G4Track* aTrack = aStep->GetTrack();
 
     G4String particleName = aStep->GetTrack()->GetDefinition()->GetParticleName();
@@ -47,8 +48,10 @@ void F05SteppingAction::UserSteppingAction(const G4Step* aStep)
     G4ThreeVector polDir = aTrack->GetPolarization();
     G4ThreeVector momDir = aTrack->GetMomentumDirection();
 
-    if (particleName == "mu+") {
-      if (momDir * polDir < (1. - 1.E-7)) {
+    if (particleName == "mu+")
+    {
+      if (momDir * polDir < (1. - 1.E-7))
+      {
         G4double cos_theta = momDir * polDir;
         G4double gTime = aTrack->GetGlobalTime();
 

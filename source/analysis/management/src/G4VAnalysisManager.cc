@@ -127,7 +127,15 @@ G4bool G4VAnalysisManager::CloseFileFromUI(G4bool reset)
 {
   // Close file is performed on workers first, then on master
 
-  if (!fState.GetIsMaster()) return true;
+  // Replay closes on workers created after the master processed the command.
+  if (!fState.GetIsMaster())
+  {
+    // Merged workers have ntuples to close/reset without a physical file.
+    // Keep skipping duplicate physical closes for non-merging workers.
+    const auto isMergedWorker =
+      fVNtupleFileManager && fVNtupleFileManager->GetMergeMode() == G4NtupleMergeMode::kSlave;
+    return (IsOpenFile() || isMergedWorker) ? CloseFile(reset) : true;
+  }
 
   auto result = true;
 

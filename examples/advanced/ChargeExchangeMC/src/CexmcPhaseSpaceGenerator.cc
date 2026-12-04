@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -43,61 +43,43 @@
 
 #include "CexmcPhaseSpaceGenerator.hh"
 
+CexmcPhaseSpaceGenerator::CexmcPhaseSpaceGenerator()
+  : fermiEnergyDepIsOn(false), totalEnergy(0.), totalMass(0.)
+{}
 
-CexmcPhaseSpaceGenerator::CexmcPhaseSpaceGenerator() :
-    fermiEnergyDepIsOn( false ), totalEnergy( 0. ), totalMass( 0. )
+CexmcPhaseSpaceGenerator::~CexmcPhaseSpaceGenerator() {}
+
+void CexmcPhaseSpaceGenerator::SetParticles(const CexmcPhaseSpaceInVector& inVec_,
+                                            const CexmcPhaseSpaceOutVector& outVec_)
 {
+  inVec = inVec_;
+  outVec = outVec_;
+  for (CexmcPhaseSpaceOutVector::const_iterator k(outVec.begin()); k != outVec.end(); ++k)
+  {
+    totalMass += k->mass;
+  }
+
+  ParticleChangeHook();
 }
 
-
-CexmcPhaseSpaceGenerator::~CexmcPhaseSpaceGenerator()
+void CexmcPhaseSpaceGenerator::SetFermiEnergyDependence(G4bool on)
 {
+  fermiEnergyDepIsOn = on;
+
+  FermiEnergyDepStatusChangeHook();
 }
 
-
-void  CexmcPhaseSpaceGenerator::SetParticles(
-                                    const CexmcPhaseSpaceInVector &  inVec_,
-                                    const CexmcPhaseSpaceOutVector &  outVec_ )
+G4bool CexmcPhaseSpaceGenerator::CheckKinematics(void)
 {
-    inVec = inVec_;
-    outVec = outVec_;
-    for ( CexmcPhaseSpaceOutVector::const_iterator  k( outVec.begin() );
-                                                        k != outVec.end(); ++k )
-    {
-        totalMass += k->mass;
-    }
+  totalEnergy = 0.;
+  for (CexmcPhaseSpaceInVector::const_iterator k(inVec.begin()); k != inVec.end(); ++k)
+  {
+    totalEnergy += (*k)->e();
+  }
 
-    ParticleChangeHook();
+  return totalEnergy > totalMass;
 }
 
+void CexmcPhaseSpaceGenerator::ParticleChangeHook(void) {}
 
-void  CexmcPhaseSpaceGenerator::SetFermiEnergyDependence( G4bool  on )
-{
-    fermiEnergyDepIsOn = on;
-
-    FermiEnergyDepStatusChangeHook();
-}
-
-
-G4bool  CexmcPhaseSpaceGenerator::CheckKinematics( void )
-{
-    totalEnergy = 0.;
-    for ( CexmcPhaseSpaceInVector::const_iterator  k( inVec.begin() );
-                                                        k != inVec.end(); ++k )
-    {
-        totalEnergy += ( *k )->e();
-    }
-
-    return totalEnergy > totalMass;
-}
-
-
-void  CexmcPhaseSpaceGenerator::ParticleChangeHook( void )
-{
-}
-
-
-void  CexmcPhaseSpaceGenerator::FermiEnergyDepStatusChangeHook( void )
-{
-}
-
+void CexmcPhaseSpaceGenerator::FermiEnergyDepStatusChangeHook(void) {}

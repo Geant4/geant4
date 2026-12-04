@@ -6,7 +6,7 @@
 /run/verbose 1
 /tracking/verbose 0
 #
-/testhadr/TargetMat        G4_PbWO4 
+/testhadr/TargetMat        G4_PbWO4
 /testhadr/TargetRadius     100  cm
 /testhadr/TargetLength     100 cm
 /testhadr/NumberDivZ       100

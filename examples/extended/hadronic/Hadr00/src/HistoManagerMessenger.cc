@@ -126,34 +126,44 @@ HistoManagerMessenger::~HistoManagerMessenger()
 
 void HistoManagerMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fbinCmd) {
+  if (command == fbinCmd)
+  {
     fHisto->SetNumberOfBinsE(fbinCmd->GetNewIntValue(newValue));
   }
-  else if (command == fnOfAbsCmd) {
+  else if (command == fnOfAbsCmd)
+  {
     fHisto->SetNumberOfBinsP(fnOfAbsCmd->GetNewIntValue(newValue));
   }
-  else if (command == fverbCmd) {
+  else if (command == fverbCmd)
+  {
     fHisto->SetVerbose(fverbCmd->GetNewIntValue(newValue));
   }
-  else if (command == fpartCmd) {
+  else if (command == fpartCmd)
+  {
     fHisto->SetParticleName(newValue);
   }
-  else if (command == fcsCmd) {
+  else if (command == fcsCmd)
+  {
     fHisto->SetElementName(newValue);
   }
-  else if (command == fe1Cmd) {
+  else if (command == fe1Cmd)
+  {
     fHisto->SetMinKinEnergy(fe1Cmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fe2Cmd) {
+  else if (command == fe2Cmd)
+  {
     fHisto->SetMaxKinEnergy(fe2Cmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fp1Cmd) {
+  else if (command == fp1Cmd)
+  {
     fHisto->SetMinMomentum(fp1Cmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fp2Cmd) {
+  else if (command == fp2Cmd)
+  {
     fHisto->SetMaxMomentum(fp2Cmd->GetNewDoubleValue(newValue));
   }
-  else if (command == fFCmd) {
+  else if (command == fFCmd)
+  {
     fHisto->SetHistoName(newValue);
   }
 }

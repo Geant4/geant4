@@ -26,8 +26,8 @@
 /// \file ActionInitialization.hh
 /// \brief Definition of the B1Con::ActionInitialization class
 
-#ifndef B1ActionInitialization_h
-#define B1ActionInitialization_h 1
+#ifndef B1ACTIONINITIALIZATION_H
+#define B1ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

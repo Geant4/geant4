@@ -28,6 +28,8 @@
 
 #include "TrackerSD.hh"
 
+#include "DetectorConstruction.hh"
+
 #include "G4AnalysisManager.hh"
 #include "G4Exception.hh"
 #include "G4ParticleDefinition.hh"
@@ -40,8 +42,6 @@
 #include "G4VProcess.hh"
 #include "Randomize.hh"
 #include "globals.hh"
-
-#include "DetectorConstruction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 TrackerSD::TrackerSD(const G4String& sdName, const G4String& hitsCollectionName,
@@ -60,12 +60,10 @@ TrackerSD::~TrackerSD() = default;
 void TrackerSD::Initialize(G4HCofThisEvent* hce)
 {
   // Create hits collection
-  fHitsCollection =
-    new TrackerHitColl(SensitiveDetectorName, collectionName[0]);
+  fHitsCollection = new TrackerHitColl(SensitiveDetectorName, collectionName[0]);
 
   // Add this collection in hce
-  G4int collID =
-    G4SDManager::GetSDMpointer()->GetCollectionID(collectionName[0]);
+  G4int collID = G4SDManager::GetSDMpointer()->GetCollectionID(collectionName[0]);
 
   hce->AddHitsCollection(collID, fHitsCollection);
 }
@@ -85,9 +83,11 @@ G4bool TrackerSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
   G4int parentID = aTrack->GetParentID();
 
   // Only for primary particles
-  if (parentID == 0) {
+  if (parentID == 0)
+  {
     // Check if the particle is entering or exiting
-    if (preStepPoint->GetStepStatus() == fGeomBoundary) {
+    if (preStepPoint->GetStepStatus() == fGeomBoundary)
+    {
       // Get the pre-step energy
       G4double preEnergy = preStepPoint->GetKineticEnergy();
 
@@ -95,7 +95,8 @@ G4bool TrackerSD::ProcessHits(G4Step* aStep, G4TouchableHistory*)
       G4AnalysisManager::Instance()->FillH1(12, preEnergy);
     }
 
-    if (postStepPoint->GetStepStatus() == fGeomBoundary) {
+    if (postStepPoint->GetStepStatus() == fGeomBoundary)
+    {
       // Get the post-step energy
       G4double postEnergy = postStepPoint->GetKineticEnergy();
 
@@ -129,15 +130,15 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
 {
   const auto nofHits = fHitsCollection->entries();
 
-  if (verboseLevel > 0) {
-    G4cout << "  Hits Collection: in this event, we have " << nofHits
-           << " hits in the tracker." << G4endl;
+  if (verboseLevel > 0)
+  {
+    G4cout << "  Hits Collection: in this event, we have " << nofHits << " hits in the tracker."
+           << G4endl;
   }
 
   // Get the DetectorConstruction instance
-  const DetectorConstruction* detConstruction =
-    static_cast<const DetectorConstruction*>(
-      G4RunManager::GetRunManager()->GetUserDetectorConstruction());
+  const DetectorConstruction* detConstruction = static_cast<const DetectorConstruction*>(
+    G4RunManager::GetRunManager()->GetUserDetectorConstruction());
 
   // Declare variables for the dimensions of the detector
   G4double HitSelRegZ = 0.;
@@ -147,21 +148,24 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
   G4ThreeVector hitPos;
   G4ThreeVector randCenterPos;
 
-  if (detConstruction) {
+  if (detConstruction)
+  {
     site_radius = detConstruction->GetSiteRadius();
     HitSelRegZ = detConstruction->GetHitSelRegZ();
     HitSelRegXY = detConstruction->GetHitSelRegXY();
     auto mat = G4Material::GetMaterial(detConstruction->GetMaterial());
     if (mat)
       DetDensity = mat->GetDensity();
-    else {
+    else
+    {
       G4ExceptionDescription msg;
       msg << "Material not found."
           << "Something unexpected has occurred." << G4endl;
       G4Exception("TrackerSD::EndOfEvent()", "TrackerSD002", JustWarning, msg);
     }
   }
-  else {
+  else
+  {
     G4ExceptionDescription msg;
     msg << "Detector construction not found."
         << "Something unexpected has occurred." << G4endl;
@@ -172,22 +176,21 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
   G4int nHint = 0;  // number of hits both in site and selection region
   G4double evtEdep = 0.;  // energy deposit in the event
 
-  if (nofHits > 0) {
+  if (nofHits > 0)
+  {
     const G4int maxTries = 1000;
     G4int tries = 0;
     G4bool found = false;
 
-    while (tries < maxTries && !found) {
+    while (tries < maxTries && !found)
+    {
       std::size_t randHit = static_cast<std::size_t>(G4UniformRand() * nofHits);
       auto hit = (*fHitsCollection)[randHit];
       G4ThreeVector hitPosition = hit->GetPosition();
 
-      if (hitPosition.x() > -HitSelRegXY / 2
-          && hitPosition.x() < HitSelRegXY / 2
-          && hitPosition.y() > -HitSelRegXY / 2
-          && hitPosition.y() < HitSelRegXY / 2
-          && hitPosition.z() > -HitSelRegZ / 2
-          && hitPosition.z() < HitSelRegZ / 2)
+      if (hitPosition.x() > -HitSelRegXY / 2 && hitPosition.x() < HitSelRegXY / 2
+          && hitPosition.y() > -HitSelRegXY / 2 && hitPosition.y() < HitSelRegXY / 2
+          && hitPosition.z() > -HitSelRegZ / 2 && hitPosition.z() < HitSelRegZ / 2)
       {
         hitPos = hitPosition;  // store valid hit position
 
@@ -196,47 +199,46 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
       ++tries;
     }
 
-    if (found) {
+    if (found)
+    {
       G4double site_radius2 = site_radius * site_radius;
 
       // Random placement of a sphere center containing the hit
       G4double xRand, yRand, zRand, randRad2;
-      do {
+      do
+      {
         xRand = (2 * G4UniformRand() - 1) * site_radius;
         yRand = (2 * G4UniformRand() - 1) * site_radius;
         zRand = (2 * G4UniformRand() - 1) * site_radius;
         randRad2 = xRand * xRand + yRand * yRand + zRand * zRand;
       } while (randRad2 > site_radius2);
 
-      randCenterPos = G4ThreeVector(xRand + hitPos.x(), yRand + hitPos.y(),
-                                    zRand + hitPos.z());
+      randCenterPos = G4ThreeVector(xRand + hitPos.x(), yRand + hitPos.y(), zRand + hitPos.z());
     }
 
-    else {
-      G4cout
-        << "In this event, no hits were found in the hit selection "
-        << "region after trying " << tries << " times." << G4endl
-        << "Please consider increasing the size of the hit selection region."
-        << G4endl;
+    else
+    {
+      G4cout << "In this event, no hits were found in the hit selection "
+             << "region after trying " << tries << " times." << G4endl
+             << "Please consider increasing the size of the hit selection region." << G4endl;
       return;  // Skip analysis if no valid hit was found
     }
   }
 
   // Loop over hits
-  for (std::size_t jj = 0; jj < nofHits; jj++) {
+  for (std::size_t jj = 0; jj < nofHits; jj++)
+  {
     auto hit2 = (*fHitsCollection)[jj];
     G4ThreeVector hit2Position = hit2->GetPosition();
 
-    G4bool inSlab =
-      (hit2Position.x() > -HitSelRegXY / 2 && hit2Position.x() < HitSelRegXY / 2
-       && hit2Position.y() > -HitSelRegXY / 2
-       && hit2Position.y() < HitSelRegXY / 2
-       && hit2Position.z() > -HitSelRegZ / 2
-       && hit2Position.z() < HitSelRegZ / 2);
+    G4bool inSlab = (hit2Position.x() > -HitSelRegXY / 2 && hit2Position.x() < HitSelRegXY / 2
+                     && hit2Position.y() > -HitSelRegXY / 2 && hit2Position.y() < HitSelRegXY / 2
+                     && hit2Position.z() > -HitSelRegZ / 2 && hit2Position.z() < HitSelRegZ / 2);
 
     // Check if the hit is within the site
     G4double dist = (hit2Position - randCenterPos).mag();
-    if (dist < site_radius) {
+    if (dist < site_radius)
+    {
       nHsite++;
       evtEdep += hit2->GetEdep();
     }
@@ -255,12 +257,12 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
   G4double y = (evtEdep) / ((4. / 3.) * site_radius);  // in keV/um
 
   // Calculate specific energy
-  G4double mass = ((4. / 3.) * CLHEP::pi * site_radius * site_radius
-                   * site_radius * DetDensity);
+  G4double mass = ((4. / 3.) * CLHEP::pi * site_radius * site_radius * site_radius * DetDensity);
   G4double z = (evtEdep / mass);
 
   // Fill histograms
-  if (nHint > 0) {
+  if (nHint > 0)
+  {
     // Define the weight
     G4double wght = G4double(nHsel) / G4double(nHint);
 
@@ -271,8 +273,7 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
     analysisManager->FillH1(1, evtEdep / keV, (evtEdep * wght / keV));
 
     // Histogram 2: Squared weighted energy imparted per event in keV^2
-    analysisManager->FillH1(2, evtEdep / keV,
-                            ((evtEdep * evtEdep * wght) / (keV * keV)));
+    analysisManager->FillH1(2, evtEdep / keV, ((evtEdep * evtEdep * wght) / (keV * keV)));
 
     // Histogram 3: Lineal energy in keV/um
     analysisManager->FillH1(3, y / (keV / um), wght);
@@ -281,8 +282,7 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
     analysisManager->FillH1(4, y / (keV / um), (y * wght / (keV / um)));
 
     // Histogram 5: Squared weighted lineal energy in (keV/um)^2
-    analysisManager->FillH1(5, y / (keV / um),
-                            (y * y * wght / ((keV / um) * (keV / um))));
+    analysisManager->FillH1(5, y / (keV / um), (y * y * wght / ((keV / um) * (keV / um))));
 
     // Histogram 6: Specific energy in keV/g
     analysisManager->FillH1(6, z / gray, wght);
@@ -305,7 +305,8 @@ void TrackerSD::EndOfEvent(G4HCofThisEvent*)
     // Histogram 14: Number of hits in site vs Energy imparted per event
     analysisManager->FillH2(0, evtEdep / keV, nHsite, 1.);
   }
-  else {
+  else
+  {
     G4ExceptionDescription msg;
     msg << "In this event, we had nHint == 0. "
         << "Something unexpected has occurred." << G4endl;

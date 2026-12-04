@@ -27,13 +27,13 @@
 // Authors (since 2007): S. Guatelli,University of Wollongong, Australia
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
-#ifndef G4HumanPhantomConstruction_H
-#define G4HumanPhantomConstruction_H 1
+#ifndef G4HUMANPHANTOMCONSTRUCTION_H
+#define G4HUMANPHANTOMCONSTRUCTION_H
 
-#include "G4VUserDetectorConstruction.hh"
 #include "G4HumanPhantomMessenger.hh"
-
+#include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"
+
 #include <map>
 
 class G4VPhysicalVolume;
@@ -41,24 +41,23 @@ class G4HumanPhantomMaterial;
 class G4HumanPhantomConstruction : public G4VUserDetectorConstruction
 {
   public:
-     G4HumanPhantomConstruction();
+    G4HumanPhantomConstruction();
     ~G4HumanPhantomConstruction();
-     G4VPhysicalVolume* Construct();
+    G4VPhysicalVolume* Construct();
 
-  void SetBodyPartSensitivity(G4String, G4bool);
+    void SetBodyPartSensitivity(G4String, G4bool);
 
-  void SetPhantomSex(G4String);
-  void SetPhantomModel(G4String);
-  void ConstructSDandField();
-  //G4VPhysicalVolume* GetMotherVolume(){return mother;};
- 
- private:
-  G4VPhysicalVolume* ConstructWorld();
-  G4HumanPhantomMaterial* fMaterial;
-  G4HumanPhantomMessenger* fMessenger;
-  std::map<std::string,G4bool> fSensitivities;
-  G4String                 fModel;
-  G4String                 fSex;
+    void SetPhantomSex(G4String);
+    void SetPhantomModel(G4String);
+    void ConstructSDandField();
+    // G4VPhysicalVolume* GetMotherVolume(){return mother;};
+
+  private:
+    G4VPhysicalVolume* ConstructWorld();
+    G4HumanPhantomMaterial* fMaterial;
+    G4HumanPhantomMessenger* fMessenger;
+    std::map<std::string, G4bool> fSensitivities;
+    G4String fModel;
+    G4String fSex;
 };
 #endif
-

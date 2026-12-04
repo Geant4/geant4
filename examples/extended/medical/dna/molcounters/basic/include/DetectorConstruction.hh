@@ -39,8 +39,8 @@
 // Author: Christian Velten (2025)
 //
 
-#ifndef DetectorConstruction_hh
-#define DetectorConstruction_hh 1
+#ifndef DETECTORCONSTRUCTION_HH
+#define DETECTORCONSTRUCTION_HH
 
 #include "G4VUserDetectorConstruction.hh"
 

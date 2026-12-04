@@ -61,12 +61,14 @@ void EventAction::BeginOfEventAction(const G4Event*)
 
 void EventAction::EndOfEventAction(const G4Event*)
 {
-  if (fTotalEnergyDeposit > 0) {
+  if (fTotalEnergyDeposit > 0)
+  {
     G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
     analysisManager->FillH1(1, fTotalEnergyDeposit);
 
-    for (int i = 0; i < fNumberOfSplit; i++) {
+    for (int i = 0; i < fNumberOfSplit; i++)
+    {
       G4int nIonizations = fNumberOfIonizations[i];
       analysisManager->FillH1(2, nIonizations);
     }
@@ -88,13 +90,16 @@ void EventAction::AddIonizationEvent(G4int idx, G4int n)
 {
   // if idx > 2, then the particle is a split particle
   // it goes to the corresponding index in the array
-  if (2 < idx) {
+  if (2 < idx)
+  {
     fNumberOfIonizations[idx - 3] += n;
   }
-  else {
+  else
+  {
     // if idx == 2 or 1, the particle is the original history.
     // This information must to be added to the entire array of ionizations
-    for (int i = 0; i < fNumberOfSplit; i++) {
+    for (int i = 0; i < fNumberOfSplit; i++)
+    {
       fNumberOfIonizations[i] += n;
     }
   }

@@ -28,22 +28,20 @@
 /// \brief Implementation of the FCALActionInitialization class
 
 #include "FCALActionInitialization.hh"
+
 #include "FCALPrimaryGeneratorAction.hh"
 #include "FCALRunAction.hh"
 #include "FCALSteppingAction.hh"
-#include "FCALTBEventAction.hh"
 #include "FCALSteppingVerbose.hh"
+#include "FCALTBEventAction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-FCALActionInitialization::FCALActionInitialization()
- : G4VUserActionInitialization()
-{}
+FCALActionInitialization::FCALActionInitialization() : G4VUserActionInitialization() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-FCALActionInitialization::~FCALActionInitialization()
-{}
+FCALActionInitialization::~FCALActionInitialization() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -58,17 +56,16 @@ void FCALActionInitialization::Build() const
 {
   SetUserAction(new FCALPrimaryGeneratorAction);
   SetUserAction(new FCALRunAction);
-    FCALSteppingAction* sa = new FCALSteppingAction;
-    SetUserAction(sa);
-    SetUserAction(new FCALTBEventAction(sa));
-  //SetUserAction(new FCALEventAction);
-}  
+  FCALSteppingAction* sa = new FCALSteppingAction;
+  SetUserAction(sa);
+  SetUserAction(new FCALTBEventAction(sa));
+  // SetUserAction(new FCALEventAction);
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 G4VSteppingVerbose* FCALActionInitialization::InitializeSteppingVerbose() const
 {
-    return new FCALSteppingVerbose;
+  return new FCALSteppingVerbose;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-

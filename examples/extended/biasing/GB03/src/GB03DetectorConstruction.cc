@@ -78,7 +78,8 @@ GB03DetectorConstruction::GB03DetectorConstruction(G4bool bf)
   // Material List
   G4String matList;
   const G4MaterialTable* matTbl = G4Material::GetMaterialTable();
-  for (size_t i = 0; i < G4Material::GetNumberOfMaterials(); i++) {
+  for (size_t i = 0; i < G4Material::GetNumberOfMaterials(); i++)
+  {
     matList += (*matTbl)[i]->GetName();
     matList += " ";
   }
@@ -124,11 +125,13 @@ GB03DetectorConstruction::~GB03DetectorConstruction()
 
 G4VPhysicalVolume* GB03DetectorConstruction::Construct()
 {
-  if (!fConstructed) {
+  if (!fConstructed)
+  {
     fConstructed = true;
     SetupGeometry();
   }
-  if (GetVerboseLevel() > 0) {
+  if (GetVerboseLevel() > 0)
+  {
     PrintCalorParameters();
   }
 
@@ -139,10 +142,12 @@ G4VPhysicalVolume* GB03DetectorConstruction::Construct()
 
 void GB03DetectorConstruction::ConstructSDandField()
 {
-  if (!fConstructedSDandField) {
+  if (!fConstructedSDandField)
+  {
     fConstructedSDandField = true;
     SetupDetectors();
-    if (fBiasingFlag) {
+    if (fBiasingFlag)
+    {
       SetupBiasing();
     }
   }
@@ -239,7 +244,8 @@ void GB03DetectorConstruction::DefineMaterials()
   auto Vacuum = new G4Material(name = "Galactic", z = 1., a = 1.01 * g / mole, density, kStateGas,
                                temperature, pressure);
 
-  if (GetVerboseLevel() > 1) {
+  if (GetVerboseLevel() > 1)
+  {
     G4cout << *(G4Material::GetMaterialTable()) << G4endl;
   }
 
@@ -347,18 +353,22 @@ void GB03DetectorConstruction::SetAbsorberMaterial(G4String materialChoice)
 {
   // search the material by its name
   G4Material* pttoMaterial = G4Material::GetMaterial(materialChoice);
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fAbsorberMaterial = pttoMaterial;
-    if (fConstructed) {
+    if (fConstructed)
+    {
       fCalorLogical->SetMaterial(fAbsorberMaterial);
       fLayerLogical->SetMaterial(fAbsorberMaterial);
     }
     G4RunManager::GetRunManager()->GeometryHasBeenModified();
-    if (GetVerboseLevel() > 1) {
+    if (GetVerboseLevel() > 1)
+    {
       PrintCalorParameters();
     }
   }
-  else {
+  else
+  {
     G4cerr << materialChoice << " is not defined. - Command is ignored." << G4endl;
   }
 }
@@ -376,17 +386,21 @@ void GB03DetectorConstruction::SetGapMaterial(G4String materialChoice)
 {
   // search the material by its name
   G4Material* pttoMaterial = G4Material::GetMaterial(materialChoice);
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fGapMaterial = pttoMaterial;
-    if (fConstructed) {
+    if (fConstructed)
+    {
       fGapLogical->SetMaterial(fGapMaterial);
     }
     G4RunManager::GetRunManager()->GeometryHasBeenModified();
-    if (GetVerboseLevel() > 1) {
+    if (GetVerboseLevel() > 1)
+    {
       PrintCalorParameters();
     }
   }
-  else {
+  else
+  {
     G4cerr << materialChoice << " is not defined. - Command is ignored." << G4endl;
   }
 }

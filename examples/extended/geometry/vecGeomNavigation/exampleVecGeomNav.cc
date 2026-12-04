@@ -108,7 +108,8 @@ int main(int argc, char** argv)
 
   // 5. Run the simulation in Interactive mode if requested ( flag: -i )
   //
-  if (parInteractive) {
+  if (parInteractive)
+  {
     G4UIExecutive* uiExec = 0;
     uiExec = new G4UIExecutive(argc, argv);
 
@@ -128,7 +129,8 @@ int main(int argc, char** argv)
     delete uiExec;
     delete visManager;
   }
-  else {
+  else
+  {
     // Print out the final random number - for batch only runs
     G4cout << G4endl
            << " ================================================================= " << G4endl
@@ -175,51 +177,64 @@ void PrintUsage()
 void GetInputArguments(int argc, char** argv)
 {
   // process arguments
-  if (argc == 1) {
+  if (argc == 1)
+  {
     PrintUsage();
     exit(0);
   }
-  if (argc == 2) {
+  if (argc == 2)
+  {
     parMacroFileName = argv[1];
     G4cout << " argc = 2  -- Filename = " << parMacroFileName << G4endl;
     return;
   }
 
   // Adapted from examples/basic/B4/exampleB4a.cc
-  for (G4int i = 1; i < argc; ++i) {
-    if (G4String(argv[i]) == "-m") {
-      if (++i < argc) {
+  for (G4int i = 1; i < argc; ++i)
+  {
+    if (G4String(argv[i]) == "-m")
+    {
+      if (++i < argc)
+      {
         parMacroFileName = argv[i];
         G4cout << " arg-parsing:  Macro file name= " << parMacroFileName << G4endl;
       }
-      else {
+      else
+      {
         G4cerr << " Parse Error: '-m' cannot be last argument.  Use it : -m <filename>" << G4endl;
         PrintUsage();
         exit(1);
       }
     }
-    else if (G4String(argv[i]) == "-g") {
-      if (++i < argc) {
+    else if (G4String(argv[i]) == "-g")
+    {
+      if (++i < argc)
+      {
         parGDMLFile = argv[i];
         G4cout << " arg-parsing:  GDML file name= " << parGDMLFile << G4endl;
       }
-      else {
+      else
+      {
         G4cerr << " Parse Error: '-m' cannot be last argument.  Use it : -m <filename>" << G4endl;
         PrintUsage();
         exit(1);
       }
     }
-    else if (G4String(argv[i]) == "-v") {
+    else if (G4String(argv[i]) == "-v")
+    {
       parUseVecGeom = true;
     }
-    else if (G4String(argv[i]) == "-o") {
+    else if (G4String(argv[i]) == "-o")
+    {
       parUseVecGeom = false;
     }
-    else if (G4String(argv[i]) == "-c") {
+    else if (G4String(argv[i]) == "-c")
+    {
       parCompareG4 = true;
       parUseVecGeom = true;
     }
-    else {
+    else
+    {
       G4cerr << "  Unknown argument : " << argv[i] << G4endl;
       PrintUsage();
       exit(1);
@@ -227,7 +242,8 @@ void GetInputArguments(int argc, char** argv)
   }
 
   // check if mandatory Geant4 macro file was provided
-  if (parMacroFileName == "" && !parInteractive) {
+  if (parMacroFileName == "" && !parInteractive)
+  {
     G4cerr << "  *** ERROR : either interactive mode or a Geant4 macro file is required. "
            << G4endl;
     PrintUsage();

@@ -31,7 +31,6 @@
 
 #include "G4LogicalVolume.hh"
 #include "G4Material.hh"
-#include "G4PVParameterised.hh"
 #include "G4PVPlacement.hh"
 #include "G4PVReplica.hh"
 #include "G4VPhysicalVolume.hh"
@@ -69,8 +68,10 @@ void G4VolumeTreeReporter::VisitReplica(G4PVReplica* pv, G4int depth)
 
 // ---------------------------------------------------------------------------
 
-void G4VolumeTreeReporter::VisitParameterised(G4PVParameterised* pv, G4int depth)
+void G4VolumeTreeReporter::VisitParameterised(G4PVReplica* pv, G4int depth)
 {
+  // 'pv' may actually be a G4PVDivision or G4ReplicatedSlice; G4PVReplica
+  // is their real common base with G4PVParameterised - see G4VVolumeVisitor.hh.
   EAxis axis;
   G4int nReplicas;
   G4double width, offset;

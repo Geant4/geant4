@@ -58,54 +58,141 @@
 class G4Isotope;
 using G4IsotopeTable = std::vector<G4Isotope*>;
 
+/** A chemical isotope, defined by its name, Z: atomic number and N: number of nucleons
+ *
+ * Optionally, one can define A, the mass of a mole, otherwise the Geant4 database value is used;
+ * and m, the isomer level.
+ *
+ * Once created, an Isotope is added to the internal isotope table.
+ *
+ * Isotopes can be assembled into elements via the G4Element class.
+ *
+ * IMPORTANT: as with G4Element, user code should not delete isotopes once created, as this will
+ * invalidate their G4IsotopeTable entry. Isotopes are deleted at the end of a Geant4 run.
+ */
 class G4Isotope
 {
   public:  // with description
 
-    // Make an isotope
+    /**
+     * Create an isotope
+     * @param name Isotope name
+     * @param z Atomic number
+     * @param n Number of nucleons
+     * @param a Mass of mole (optional, uses database if not provided)
+     * @param mlevel Isomer level (optional)
+     */
     G4Isotope(const G4String& name,  // its name
               G4int z,  // atomic number
               G4int n,  // number of nucleons
               G4double a = 0.,  // mass of mole
               G4int mlevel = 0);  // isomer level
 
+    /** Destructor */
     ~G4Isotope();
 
+    /** Deleted copy constructor */
     G4Isotope(const G4Isotope&) = delete;
+    /** Deleted assignment operator */
     G4Isotope& operator=(const G4Isotope&) = delete;
 
-    // Retrieval methods
+    /**
+     * Get the isotope name
+     * @return Reference to the isotope name
+     */
     const G4String& GetName() const { return fName; }
 
-    // Atomic number
+    /**
+     * Get the atomic number (Z)
+     * @return Atomic number
+     */
     G4int GetZ() const { return fZ; }
 
-    // Number of nucleous
+    /**
+     * Get the number of nucleons (N)
+     * @return Number of nucleons
+     */
     G4int GetN() const { return fN; }
 
-    // Atomic mass of mole in Geant4 units with electron shell
+    /**
+     * Get the atomic mass of mole in Geant4 units with electron shell
+     * @return Atomic mass
+     */
     G4double GetA() const { return fA; }
 
-    // Isomer level
+    /**
+     * Get the isomer level
+     * @return Isomer level
+     */
     G4int Getm() const { return fm; }
 
+    /**
+     * Get an isotope by name from the static table
+     * @param name Isotope name
+     * @param warning If true, print warning if isotope not found
+     * @return Pointer to the isotope, or nullptr if not found
+     */
     static G4Isotope* GetIsotope(const G4String& name, G4bool warning = false);
 
+    /**
+     * Get the static table of all defined isotopes
+     * @return Pointer to the static isotope table
+     */
     static const G4IsotopeTable* GetIsotopeTable();
 
+    /**
+     * Get the total number of defined isotopes
+     * @return Number of isotopes in the static table
+     */
     static std::size_t GetNumberOfIsotopes();
 
+    /**
+     * Get the index of this isotope in the static table
+     * @return Index in the isotope table
+     */
     std::size_t GetIndex() const { return fIndexInTable; }
 
-    friend std::ostream& operator<<(std::ostream&, const G4Isotope*);
+    /**
+     * Stream insertion operator for pointer to isotope
+     * @param os Output stream
+     * @param isotope Pointer to isotope to print
+     * @return Reference to the output stream
+     */
+    friend std::ostream& operator<<(std::ostream& os, const G4Isotope* isotope);
 
-    friend std::ostream& operator<<(std::ostream&, const G4Isotope&);
+    /**
+     * Stream insertion operator for isotope reference
+     * @param os Output stream
+     * @param isotope Reference to isotope to print
+     * @return Reference to the output stream
+     */
+    friend std::ostream& operator<<(std::ostream& os, const G4Isotope& isotope);
 
-    friend std::ostream& operator<<(std::ostream&, const G4IsotopeTable&);
+    /**
+     * Stream insertion operator for isotope table
+     * @param os Output stream
+     * @param table Reference to isotope table to print
+     * @return Reference to the output stream
+     */
+    friend std::ostream& operator<<(std::ostream& os, const G4IsotopeTable& table);
 
-    G4bool operator==(const G4Isotope&) const;
-    G4bool operator!=(const G4Isotope&) const;
+    /**
+     * Equality operator
+     * @param other Isotope to compare with
+     * @return True if isotopes are equal
+     */
+    G4bool operator==(const G4Isotope& other) const;
+    /**
+     * Inequality operator
+     * @param other Isotope to compare with
+     * @return True if isotopes are not equal
+     */
+    G4bool operator!=(const G4Isotope& other) const;
 
+    /**
+     * Set the isotope name
+     * @param name New name for the isotope
+     */
     void SetName(const G4String& name) { fName = name; }
 
   private:
@@ -116,6 +203,10 @@ class G4Isotope
     G4double fA;  // atomic mass of a mole
     G4int fm;  // isomer level
 
+    /**
+     * Get mutable reference to the static isotope table
+     * @return Reference to the static isotope table
+     */
     static G4IsotopeTable& GetIsotopeTableRef();
 
     std::size_t fIndexInTable;  // index in the Isotope table

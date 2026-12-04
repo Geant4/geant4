@@ -3,12 +3,12 @@
  How to compute and plot the QED processes including
  polarization.
  Two possible scenarios are available:
- - Polarization transfer of an incoming beam to final state particles 
+ - Polarization transfer of an incoming beam to final state particles
  - Material dependent transmission of a polarized beams.
- The method is explained below : see item Physics. 
-	
+ The method is explained below : see item Physics.
+
 ## GEOMETRY DEFINITION
- 
+
  The geometry consists of a single block of a homogeneous material,
  placed in a world.
 
@@ -17,34 +17,34 @@
  - the thickness of the box (sizeZ),
  - the  transverse dimension of the box (sizeXY).
 
- The default geometry (5mm of Iron, G4_Fe) is constructed in 
- DetectorConstruction, but the above parameters can be changed 
+ The default geometry (5mm of Iron, G4_Fe) is constructed in
+ DetectorConstruction, but the above parameters can be changed
  interactively via the commands defined in DetectorMessenger.
  Its polarization can be accessed via the G4PolarizationMessenger
- (see example macro file), and is given in the global coordinate 
- system. 
- 	
+ (see example macro file), and is given in the global coordinate
+ system.
+
 ## PHYSICS LIST
- 
+
  The physics list (PhysicsList) contains QED particle definitions (electrons,
  positrons and photons) and a general transportation process.
  In addition the user can add one of the two process modules:
   - 1. "standard"  - standard (unpolarized) EM physics
-  - 2. "polarized" - polarized EM physics 
-  
+  - 2. "polarized" - polarized EM physics
+
  These physics list contain the standard electromagnetic processes.
- 	 
+
 ## AN EVENT : THE PRIMARY GENERATOR
- 
+
  The primary kinematic consists of a single particle starting
  at the edge of the box. The type of the particle and its
  energy are set in PrimaryGeneratorAction (10 MeV electron).
  By default the G4ParticleGun polarization is zero.
  All parameter can be changed via the G4 build-in commands of
- ParticleGun class (see the macros provided with this example). 
- 	
+ ParticleGun class (see the macros provided with this example).
+
 ## PHYSICS
- 
+
  This example uses the following physics processes:
    - electromagnetic:
      -  photo-electric effect
@@ -54,12 +54,12 @@
      -  ionization
      -  multiple scattering
      -  annihilation
-     
+
    or
    - polarized electromagnetic:
      (incl. simulation of polarization transfer, and
       asymmetries for longitudinally polarized leptons, and
-      circularly polarized photons) 
+      circularly polarized photons)
        - polarized photo-electric effect
        - polarized Compton scattering
        - polarized pair production
@@ -67,21 +67,21 @@
        - polarized ionization
        - multiple scattering
        - polarized annihilation
-       
+
    and
    - transportation
 
  and defines the following particles:
- 
-   electron, positron, photon 
+
+   electron, positron, photon
 
 
 ## HISTOGRAMS
-         
+
  The test contains 12 built-in 1D histograms, which are managed by G4AnalysisManager.
  The histos can be individually activated with the command :
 ```
-/analysis/h1/set id nbBins  valMin valMax unit 
+/analysis/h1/set id nbBins  valMin valMax unit
 ```
  where unit is the desired unit for the histo (MeV or keV, etc..)
  (see the macro histos.mac).
@@ -98,14 +98,14 @@
   - 10  positron cos(theta)
   - 11  positron phi
   - 12  positron polarization
- 	 				
+
 ## VISUALIZATION
- 
- Simulated events can be displayed on top of a representation of 
+
+ Simulated events can be displayed on top of a representation of
  the geometry, see vis.mac for an example.
-	
+
 ## HOW TO START ?
- 
+
  - Execute Pol01 in 'batch' mode from the default macro file :
 ```
 % ./Pol01   pol01.in
@@ -121,9 +121,9 @@
 % gmake plots
 ```
 
- - A visualisation example is available by calling 
+ - A visualisation example is available by calling
 ```
-% ./Pol01  
+% ./Pol01
 [...]
 PreInit> /control/execute vis.mac
 ```

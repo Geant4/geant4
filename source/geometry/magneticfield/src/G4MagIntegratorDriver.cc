@@ -31,6 +31,7 @@
 
 #include "G4MagIntegratorDriver.hh"
 
+#include "G4FieldPropagationStats.hh"
 #include "G4FieldTrack.hh"
 #include "G4GeometryTolerance.hh"
 #include "G4SystemOfUnits.hh"
@@ -93,6 +94,7 @@ G4MagInt_Driver::~G4MagInt_Driver()
 G4bool G4MagInt_Driver::AccurateAdvance(G4FieldTrack& y_current, G4double hstep, G4double eps,
                                         G4double hinitial)
 {
+  G4FieldPropagationStats::CountAccurateAdvance();
   // Runge-Kutta driver with adaptive stepsize control. Integrate starting
   // values at y_current over hstep x2 with accuracy eps.
   // On output ystart is replaced by values at the end of the integration
@@ -536,6 +538,8 @@ void G4MagInt_Driver::OneGoodStep(G4double y[],  // InOut
       errmax_sq = std::max(errmax_sq, errspin_sq);
     }
 
+    G4FieldPropagationStats::CountIntegrationTrial(errmax_sq <= 1.0);
+
     if (errmax_sq <= 1.0)
     {
       break;
@@ -611,6 +615,7 @@ G4bool G4MagInt_Driver::QuickAdvance(G4FieldTrack& y_posvel,  // INOUT
                                      G4double hstep,  // In
                                      G4double& dchord_step, G4double& dyerr)
 {
+  G4FieldPropagationStats::CountQuickAdvance();
   G4double dyerr_pos_sq, dyerr_mom_rel_sq;
   G4double yerr_vec[G4FieldTrack::ncompSVEC], yarrin[G4FieldTrack::ncompSVEC],
     yarrout[G4FieldTrack::ncompSVEC];

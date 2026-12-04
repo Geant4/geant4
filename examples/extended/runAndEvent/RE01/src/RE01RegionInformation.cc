@@ -47,16 +47,20 @@ RE01RegionInformation::~RE01RegionInformation()
 void RE01RegionInformation::Print() const
 {
   G4cout << "I'm ";
-  if (fIsWorld) {
+  if (fIsWorld)
+  {
     G4cout << "World.";
   }
-  else if (fIsTracker) {
+  else if (fIsTracker)
+  {
     G4cout << "Tracker.";
   }
-  else if (fIsCalorimeter) {
+  else if (fIsCalorimeter)
+  {
     G4cout << "Calorimeter.";
   }
-  else {
+  else
+  {
     G4cout << "unknown.";
   }
   G4cout << G4endl;

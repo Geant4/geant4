@@ -78,6 +78,18 @@ namespace
 {
 constexpr G4double lambdaFactor = 0.8;
 constexpr G4double invLambdaFactor = 1.0 / lambdaFactor;
+
+// A rejected final state is model-owned, but its untransferred dynamic
+// particles have no other owner.
+void DeleteSecondariesAndClear(G4HadFinalState& result)
+{
+  const auto numberOfSecondaries = result.GetNumberOfSecondaries();
+  for (std::size_t i = 0; i < numberOfSecondaries; ++i)
+  {
+    delete result.GetSecondary(i)->GetParticle();
+  }
+  result.Clear();
+}
 }  // namespace
 
 //////////////////////////////////////////////////////////////////
@@ -684,8 +696,6 @@ G4HadFinalState* G4HadronicProcess::CheckResult(const G4HadProjectile& aPro,
         {
           continue;
         }
-        result->Clear();
-        result = nullptr;
         G4ExceptionDescription desc;
         desc << "Warning: Secondary with off-shell dynamic mass detected:  " << G4endl << " "
              << pdyn->GetDefinition()->GetParticleName() << ", PDG mass: " << mass_pdg
@@ -696,6 +706,8 @@ G4HadFinalState* G4HadronicProcess::CheckResult(const G4HadProjectile& aPro,
              << aPro.GetDefinition()->GetPDGEncoding() << "), "
              << " E= " << aPro.Get4Momentum().e() << ", target nucleus (" << aNucleus.GetZ_asInt()
              << ", " << aNucleus.GetA_asInt() << ")" << G4endl;
+        DeleteSecondariesAndClear(*result);
+        result = nullptr;
         G4Exception("G4HadronicProcess:CheckResult()", "had012",
                     epReportLevel < 0 ? EventMustBeAborted : JustWarning, desc);
         // must return here.....
@@ -709,9 +721,8 @@ G4HadFinalState* G4HadronicProcess::CheckResult(const G4HadProjectile& aPro,
     if (std::abs(deltaE) > checkLevels.second
         && std::abs(deltaE) > checkLevels.first * aPro.GetKineticEnergy())
     {
-      // do not delete result, this is a pointer to a data member;
-      result->Clear();
-      result = nullptr;
+      // Do not delete result: it is model-owned. Its untransferred secondary
+      // particles must nevertheless be destroyed.
       G4ExceptionDescription desc;
       desc << "Warning: Bad energy non-conservation detected, will "
            << (epReportLevel < 0 ? "abort the event" : "re-sample the interaction") << G4endl
@@ -721,6 +732,8 @@ G4HadFinalState* G4HadronicProcess::CheckResult(const G4HadProjectile& aPro,
            << " E= " << aPro.Get4Momentum().e() << ", target nucleus (" << aNucleus.GetZ_asInt()
            << ", " << aNucleus.GetA_asInt() << ")" << G4endl << " E(initial - final) = " << deltaE
            << " MeV." << G4endl;
+      DeleteSecondariesAndClear(*result);
+      result = nullptr;
       G4Exception("G4HadronicProcess:CheckResult()", "had012",
                   epReportLevel < 0 ? EventMustBeAborted : JustWarning, desc);
     }

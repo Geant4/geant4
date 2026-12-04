@@ -1,7 +1,7 @@
 #==========================- Pre-initialisation parameters -=========================
 
 #choose the type of phantom
-/changePhantom/setPhantom Phantom_spatialResolution 
+/changePhantom/setPhantom Phantom_spatialResolution
 
 #set the activity in the phantom
 /change/Activity 3840000 becquerel #3840000 becquerel
@@ -10,7 +10,7 @@
 /change/HalfLife 6586.2 s #Halflife of F-18
 
 #Change the size of the phantom
-/changePhantom/Radius 2 mm 
+/changePhantom/Radius 2 mm
 /changePhantom/Length 4 mm
 
 #Change the position of phantom. !!!Remember to change the source position as well.
@@ -26,7 +26,7 @@
 /gps/ion 9 18 0 0 # F-18
 /gps/energy 0
 /gps/pos/type Volume
-/gps/pos/shape Cylinder 
+/gps/pos/shape Cylinder
 /gps/pos/centre 10 0 0 mm
 /gps/pos/radius 0.5 mm
 /gps/pos/halfz  0.5 mm

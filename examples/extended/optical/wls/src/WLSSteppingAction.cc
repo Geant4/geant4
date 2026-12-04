@@ -127,16 +127,19 @@ void WLSSteppingAction::UserSteppingAction(const G4Step* theStep)
   G4String thePrePVname = " ";
   G4String thePostPVname = " ";
 
-  if (thePostPV) {
+  if (thePostPV)
+  {
     thePrePVname = thePrePV->GetName();
     thePostPVname = thePostPV->GetName();
   }
 
   // Recording data for start
   // static const G4ThreeVector ZHat = G4ThreeVector(0.0,0.0,1.0);
-  if (theTrack->GetParentID() == 0) {
+  if (theTrack->GetParentID() == 0)
+  {
     // This is a primary track
-    if (theTrack->GetCurrentStepNumber() == 1) {
+    if (theTrack->GetCurrentStepNumber() == 1)
+    {
       //        G4double x  = theTrack->GetVertexPosition().x();
       //        G4double y  = theTrack->GetVertexPosition().y();
       //        G4double z  = theTrack->GetVertexPosition().z();
@@ -152,14 +155,17 @@ void WLSSteppingAction::UserSteppingAction(const G4Step* theStep)
   static G4ThreadLocal G4ProcessManager* OpManager =
     G4OpticalPhoton::OpticalPhoton()->GetProcessManager();
 
-  if (OpManager) {
+  if (OpManager)
+  {
     G4int nproc = OpManager->GetPostStepProcessVector()->entries();
     G4ProcessVector* fPostStepDoItVector = OpManager->GetPostStepProcessVector(typeDoIt);
 
-    for (G4int i = 0; i < nproc; ++i) {
+    for (G4int i = 0; i < nproc; ++i)
+    {
       G4VProcess* fCurrentProcess = (*fPostStepDoItVector)[i];
       fOpProcess = dynamic_cast<G4OpBoundaryProcess*>(fCurrentProcess);
-      if (fOpProcess) {
+      if (fOpProcess)
+      {
         theStatus = fOpProcess->GetStatus();
         break;
       }
@@ -183,12 +189,14 @@ void WLSSteppingAction::UserSteppingAction(const G4Step* theStep)
 
     fInitGamma = std::acos(fInitGamma * rad);
 
-    if (fInitGamma / deg > 90.0) {
+    if (fInitGamma / deg > 90.0)
+    {
       fInitGamma = 180 * deg - fInitGamma;
     }
   }
   // Record Photons that missed the photon detector but escaped from readout
-  if (!thePostPV && trackInformation->IsStatus(EscapedFromReadOut)) {
+  if (!thePostPV && trackInformation->IsStatus(EscapedFromReadOut))
+  {
     // G4cout << "SteppingAction: status = EscapedFromReadOut" << G4endl;
     fEventAction->AddEscaped();
     // UpdateHistogramSuccess(thePostPoint,theTrack);
@@ -199,21 +207,25 @@ void WLSSteppingAction::UserSteppingAction(const G4Step* theStep)
 
   // Assumed photons are originated at the fiber OR
   // the fiber is the first material the photon hits
-  switch (theStatus) {
+  switch (theStatus)
+  {
     // Exiting the fiber
     case FresnelRefraction:
     case SameMaterial:
       fEventAction->AddExiting();
 
-      if (thePostPVname == "WLSFiber" || thePostPVname == "Clad1" || thePostPVname == "Clad2") {
+      if (thePostPVname == "WLSFiber" || thePostPVname == "Clad1" || thePostPVname == "Clad2")
+      {
         if (trackInformation->IsStatus(OutsideOfFiber))
           trackInformation->AddStatusFlag(InsideOfFiber);
 
         // Set the Exit flag when the photon refracted out of the fiber
       }
-      else if (trackInformation->IsStatus(InsideOfFiber)) {
+      else if (trackInformation->IsStatus(InsideOfFiber))
+      {
         // EscapedFromReadOut if the z position is the same as fiber's end
-        if (theTrack->GetPosition().z() == fDetector->GetWLSFiberEnd()) {
+        if (theTrack->GetPosition().z() == fDetector->GetWLSFiberEnd())
+        {
           trackInformation->AddStatusFlag(EscapedFromReadOut);
           fCounterEnd++;
           fEventAction->AddEscapedEnd();
@@ -241,7 +253,8 @@ void WLSSteppingAction::UserSteppingAction(const G4Step* theStep)
       fEventAction->AddTIR();
 
       // Kill the track if it's number of bounces exceeded the limit
-      if (fBounceLimit > 0 && fCounterBounce >= fBounceLimit) {
+      if (fBounceLimit > 0 && fCounterBounce >= fBounceLimit)
+      {
         theTrack->SetTrackStatus(fStopAndKill);
         trackInformation->AddStatusFlag(murderee);
         ResetCounters();
@@ -255,27 +268,32 @@ void WLSSteppingAction::UserSteppingAction(const G4Step* theStep)
       fCounterBounce++;
       fEventAction->AddBounce();
 
-      if (thePrePVname == "WLSFiber") {
+      if (thePrePVname == "WLSFiber")
+      {
         fCounterWLSBounce++;
         fEventAction->AddWLSBounce();
       }
-      else if (thePrePVname == "Clad1") {
+      else if (thePrePVname == "Clad1")
+      {
         fCounterClad1Bounce++;
         fEventAction->AddClad1Bounce();
       }
-      else if (thePrePVname == "Clad2") {
+      else if (thePrePVname == "Clad2")
+      {
         fCounterClad2Bounce++;
         fEventAction->AddClad1Bounce();
       }
 
       // Determine if the photon has reflected off the read-out end
-      if (theTrack->GetPosition().z() == fDetector->GetWLSFiberEnd()) {
+      if (theTrack->GetPosition().z() == fDetector->GetWLSFiberEnd())
+      {
         if (!trackInformation->IsStatus(ReflectedAtReadOut)
             && trackInformation->IsStatus(InsideOfFiber))
         {
           trackInformation->AddStatusFlag(ReflectedAtReadOut);
 
-          if (fDetector->IsPerfectFiber() && theStatus == TotalInternalReflection) {
+          if (fDetector->IsPerfectFiber() && theStatus == TotalInternalReflection)
+          {
             theTrack->SetTrackStatus(fStopAndKill);
             trackInformation->AddStatusFlag(murderee);
             // UpdateHistogramReflect(thePostPoint,theTrack);
@@ -293,7 +311,8 @@ void WLSSteppingAction::UserSteppingAction(const G4Step* theStep)
 
       fEventAction->AddReflected();
       // Check if it hits the mirror
-      if (thePostPVname == "Mirror") {
+      if (thePostPVname == "Mirror")
+      {
         trackInformation->AddStatusFlag(ReflectedAtMirror);
         fEventAction->AddMirror();
       }
@@ -313,7 +332,8 @@ void WLSSteppingAction::UserSteppingAction(const G4Step* theStep)
   }
 
   // Check for absorbed photons
-  if (theTrack->GetTrackStatus() != fAlive && trackInformation->IsStatus(InsideOfFiber)) {
+  if (theTrack->GetTrackStatus() != fAlive && trackInformation->IsStatus(InsideOfFiber))
+  {
     // UpdateHistogramAbsorb(thePostPoint,theTrack);
     ResetCounters();
     return;

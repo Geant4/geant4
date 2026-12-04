@@ -23,7 +23,7 @@ include(${Geant4_USE_FILE})
 #----------------------------------------------------------------------------
 # Locate sources and headers for this project
 #
-include_directories(${PROJECT_SOURCE_DIR}/include 
+include_directories(${PROJECT_SOURCE_DIR}/include
                     ${Geant4_INCLUDE_DIR})
 file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
 file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
@@ -42,7 +42,7 @@ target_link_libraries(TestEm2 ${Geant4_LIBRARIES})
 set(TestEm2_SCRIPTS
     egs4.mac run01.mac run02.mac run03.mac stepMax.mac TestEm2.in TestEm2.out vis.mac
   )
-  
+
 foreach(_script ${TestEm2_SCRIPTS})
   configure_file(
     ${PROJECT_SOURCE_DIR}/${_script}
@@ -55,4 +55,3 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS TestEm2 DESTINATION bin)
-

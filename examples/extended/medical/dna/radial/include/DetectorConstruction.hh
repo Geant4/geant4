@@ -38,8 +38,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef DetectorConstruction_h
-#define DetectorConstruction_h 1
+#ifndef DETECTORCONSTRUCTION_H
+#define DETECTORCONSTRUCTION_H
 
 #include "G4NistManager.hh"
 #include "G4PVPlacement.hh"
@@ -60,21 +60,19 @@ class DetectorConstruction : public G4VUserDetectorConstruction
 
     void SetWorldRadius(const G4double&);
     void SetWorldOffsetLength(const G4double&);
-    
+
     void SetCylinderLength(const G4double&);
     void SetCylinderThickness(const G4double&);
     void SetCylinderMinRadius(const G4double&);
     void SetCylinderMaxRadius(const G4double&);
 
-    G4double GetWorldOffsetLength() const {return fWorldOffsetLength;}
+    G4double GetWorldOffsetLength() const { return fWorldOffsetLength; }
 
-    G4int GetCylinderNumber() const {return fCylinderNumber;}
-    G4double GetCylinderThickness() const {return fCylinderThickness;}
-    G4double GetCylinderLength() const {return fCylinderLength;}
-    
-  
+    G4int GetCylinderNumber() const { return fCylinderNumber; }
+    G4double GetCylinderThickness() const { return fCylinderThickness; }
+    G4double GetCylinderLength() const { return fCylinderLength; }
+
   private:
-
     G4double fWorldRadius = 0;
     G4double fWorldOffsetLength = 0;
 

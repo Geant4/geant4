@@ -80,3 +80,19 @@ inline G4ThreeVector G4TwistTrapParallelSide::NormAng(G4double phi, G4double u)
     -(fDy2minus1 + fPhiTwist * u + fdeltaY * std::cos(phi) - fdeltaX * std::sin(phi)));
   return nvec.unit();
 }
+
+inline void G4TwistTrapParallelSide::SurfacePointAndNormal(G4double phi, G4double u,
+                                                           G4ThreeVector& point,
+                                                           G4ThreeVector& normal)
+{
+  const G4double sinPhi = std::sin(phi);
+  const G4double cosPhi = std::cos(phi);
+  const G4double xcoef = Xcoef(phi);
+
+  point.set(u * cosPhi - xcoef * sinPhi + fdeltaX * phi / fPhiTwist,
+            u * sinPhi + xcoef * cosPhi + fdeltaY * phi / fPhiTwist, 2 * fDz * phi / fPhiTwist);
+
+  G4ThreeVector nvec(-2 * fDz * sinPhi, 2 * fDz * cosPhi,
+                     -(fDy2minus1 + fPhiTwist * u + fdeltaY * cosPhi - fdeltaX * sinPhi));
+  normal = nvec.unit();
+}

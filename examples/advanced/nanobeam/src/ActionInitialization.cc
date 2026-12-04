@@ -27,27 +27,25 @@
 // Nucl.Instrum.Meth.B260:20-27, 2007
 
 #include "ActionInitialization.hh"
+
+#include "DetectorConstruction.hh"
 #include "PrimaryGeneratorAction.hh"
 #include "RunAction.hh"
 #include "SteppingAction.hh"
-#include "DetectorConstruction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 ActionInitialization::ActionInitialization(DetectorConstruction* detConstruction)
- : G4VUserActionInitialization(),
-   fDetectorConstruction(detConstruction)
+  : G4VUserActionInitialization(), fDetectorConstruction(detConstruction)
 {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-ActionInitialization::~ActionInitialization()
-{}
+ActionInitialization::~ActionInitialization() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void ActionInitialization::BuildForMaster() const
-{}
+void ActionInitialization::BuildForMaster() const {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -55,9 +53,9 @@ void ActionInitialization::Build() const
 {
   PrimaryGeneratorAction* generatorAction = new PrimaryGeneratorAction(fDetectorConstruction);
   SetUserAction(generatorAction);
-  
-  RunAction* runAction= new RunAction(fDetectorConstruction,generatorAction);
+
+  RunAction* runAction = new RunAction(fDetectorConstruction, generatorAction);
   SetUserAction(runAction);
 
-  SetUserAction(new SteppingAction(runAction,fDetectorConstruction));
-}  
+  SetUserAction(new SteppingAction(runAction, fDetectorConstruction));
+}

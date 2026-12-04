@@ -6,6 +6,12 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-18 Gabriele Cosmo (hadr-partonstring-mgt-V11-04-02)
+- Fixed leak by releasing the generated strings and their vector on every
+  scattering attempt in G4VPartonStringModel, including when the attempt is
+  retried.
+- Assisted by Codex GPT-6.2 Sol.
+
 ## 2026-05-25 Alberto Ribon (hadr-partonstring-mgt-V11-04-01)
 - G4VPartonStringModel : if at least one extra pion, the lightest hadron type,
   is produced during the string fragmentation phase, then the interaction
@@ -18,7 +24,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   These checks were not included in the first implementation released in Geant4
   version 11.4 : for this reason, this change should be included also in the
   next patch, 11.4.2.
-  Thanks to Dmitri Konstantinov for reporting it.  
+  Thanks to Dmitri Konstantinov for reporting it.
 
 ## 2025-12-23 Vladimir Ivanchenko (hadr-partonstring-mgt-V11-04-00)
 - G4VSplitableHadron - added G4HadronicException header.
@@ -31,7 +37,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4VSplitableHadron : changed the method Splitting() from "protected" to
   "public" (this is needed to change the status of SplitableHadron in
   G4FTFAnnihilation, to get isotropic distributions in annihilations at rest).
-  This change was made by Vladimir Uzhinsky. 
+  This change was made by Vladimir Uzhinsky.
 
 ## 2022-02-09 Gabriele Cosmo (hadr-partonstring-mgt-V11-00-01)
 - Fixed compilation warning on Intel compilers for unused variable.

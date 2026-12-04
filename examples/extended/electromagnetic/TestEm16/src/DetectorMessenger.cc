@@ -84,23 +84,28 @@ DetectorMessenger::DetectorMessenger(DetectorConstruction* Det) : G4UImessenger(
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fMaterCmd) {
+  if (command == fMaterCmd)
+  {
     fDetector->SetMaterial(newValue);
   }
 
-  if (command == fSizeCmd) {
+  if (command == fSizeCmd)
+  {
     fDetector->SetSize(fSizeCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fMaxStepCmd) {
+  if (command == fMaxStepCmd)
+  {
     fDetector->SetMaxStepSize(fMaxStepCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fMaxStepLength) {
+  if (command == fMaxStepLength)
+  {
     fDetector->SetMaxStepLength(fMaxStepLength->GetNewDoubleValue(newValue));
   }
 
-  if (command == fGeomFileCmd) {
+  if (command == fGeomFileCmd)
+  {
     fDetector->SetGeomFileName(newValue);
   }
 }

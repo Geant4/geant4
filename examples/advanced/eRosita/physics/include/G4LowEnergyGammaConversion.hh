@@ -42,13 +42,10 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDLOWENERGYGAMMACONVERSION_HH
-#define G4RDLOWENERGYGAMMACONVERSION_HH 1
-
+#define G4RDLOWENERGYGAMMACONVERSION_HH
 
 #include "G4VDiscreteProcess.hh"
-
 #include "globals.hh"
-#include "G4VDiscreteProcess.hh"
 class G4Track;
 class G4Step;
 class G4ParticleDefinition;
@@ -57,64 +54,50 @@ class G4RDVEMDataSet;
 class G4RDVCrossSectionHandler;
 class G4RDVRangeTest;
 
-class G4LowEnergyGammaConversion : public G4VDiscreteProcess {
+class G4LowEnergyGammaConversion : public G4VDiscreteProcess
+{
+  public:
+    G4LowEnergyGammaConversion(const G4String& processName = "LowEnConversion");
 
-public:
- 
-  G4LowEnergyGammaConversion(const G4String& processName ="LowEnConversion");
- 
-  ~G4LowEnergyGammaConversion();
+    ~G4LowEnergyGammaConversion();
 
-  G4bool IsApplicable(const G4ParticleDefinition& photon);
+    G4bool IsApplicable(const G4ParticleDefinition& photon);
 
-  void BuildPhysicsTable(const G4ParticleDefinition& photon);
+    void BuildPhysicsTable(const G4ParticleDefinition& photon);
 
+    G4VParticleChange* PostStepDoIt(const G4Track& aTrack, const G4Step& aStep);
 
-  G4VParticleChange* PostStepDoIt(const G4Track& aTrack, const G4Step& aStep);
- 
-  // For testing purpose only
-  G4double DumpMeanFreePath(const G4Track& aTrack, 
-			    G4double previousStepSize, 
-			    G4ForceCondition* condition) 
-  { return GetMeanFreePath(aTrack, previousStepSize, condition); }
+    // For testing purpose only
+    G4double DumpMeanFreePath(const G4Track& aTrack, G4double previousStepSize,
+                              G4ForceCondition* condition)
+    {
+      return GetMeanFreePath(aTrack, previousStepSize, condition);
+    }
 
-protected:
-  
-  G4double GetMeanFreePath(const G4Track& aTrack, 
-			   G4double previousStepSize, 
-			   G4ForceCondition* condition);
+  protected:
+    G4double GetMeanFreePath(const G4Track& aTrack, G4double previousStepSize,
+                             G4ForceCondition* condition);
 
-private:
+  private:
+    // Hide copy constructor and assignment operator as private
+    G4LowEnergyGammaConversion& operator=(const G4LowEnergyGammaConversion& right);
+    G4LowEnergyGammaConversion(const G4LowEnergyGammaConversion&);
 
-  // Hide copy constructor and assignment operator as private 
-  G4LowEnergyGammaConversion& operator=(const G4LowEnergyGammaConversion &right);
-  G4LowEnergyGammaConversion(const G4LowEnergyGammaConversion& );
+    G4double ScreenFunction1(G4double screenVariable);
+    G4double ScreenFunction2(G4double screenVariable);
 
-  G4double ScreenFunction1(G4double screenVariable);
-  G4double ScreenFunction2(G4double screenVariable);
-  
-  G4double lowEnergyLimit;  // low energy limit  applied to the process
-  G4double highEnergyLimit; // high energy limit applied to the process
+    G4double lowEnergyLimit;  // low energy limit  applied to the process
+    G4double highEnergyLimit;  // high energy limit applied to the process
 
-  G4RDVEMDataSet* meanFreePathTable;
-  G4RDVCrossSectionHandler* crossSectionHandler;
+    G4RDVEMDataSet* meanFreePathTable;
+    G4RDVCrossSectionHandler* crossSectionHandler;
 
-  G4RDVRangeTest* rangeTest;
+    G4RDVRangeTest* rangeTest;
 
-  const G4double intrinsicLowEnergyLimit; // intrinsic validity range
-  const G4double intrinsicHighEnergyLimit;
+    const G4double intrinsicLowEnergyLimit;  // intrinsic validity range
+    const G4double intrinsicHighEnergyLimit;
 
-  const G4double smallEnergy;
-
+    const G4double smallEnergy;
 };
 
 #endif
- 
-
-
-
-
-
-
-
-

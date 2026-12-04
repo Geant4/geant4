@@ -90,19 +90,23 @@ PhysicsListMessenger::~PhysicsListMessenger()
 
 void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fGammaToMuPairFacCmd) {
+  if (command == fGammaToMuPairFacCmd)
+  {
     fPhysList->SetGammaToMuPairFac(fGammaToMuPairFacCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAnnihiToMuPairFacCmd) {
+  if (command == fAnnihiToMuPairFacCmd)
+  {
     fPhysList->SetAnnihiToMuPairFac(fAnnihiToMuPairFacCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fAnnihiToHadronFacCmd) {
+  if (command == fAnnihiToHadronFacCmd)
+  {
     fPhysList->SetAnnihiToHadronFac(fAnnihiToHadronFacCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fListCmd) {
+  if (command == fListCmd)
+  {
     fPhysList->AddPhysicsList(newValue);
   }
 }

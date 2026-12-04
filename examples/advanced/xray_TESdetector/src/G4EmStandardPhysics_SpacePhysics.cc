@@ -31,65 +31,57 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 #include "G4EmStandardPhysics_SpacePhysics.hh"
 
-#include "G4SystemOfUnits.hh"
-#include "G4ParticleDefinition.hh"
-#include "G4LossTableManager.hh"
-#include "G4EmParameters.hh"
-#include "G4EmBuilder.hh"
-
-#include "G4ComptonScattering.hh"
-#include "G4GammaConversion.hh"
-#include "G4PhotoElectricEffect.hh"
-#include "G4RayleighScattering.hh"
-#include "G4PEEffectFluoModel.hh"
-#include "G4KleinNishinaModel.hh"
 #include "G4BetheHeitler5DModel.hh"
+#include "G4BuilderType.hh"
+#include "G4ComptonScattering.hh"
+#include "G4CoulombScattering.hh"
+#include "G4DummyModel.hh"
+#include "G4Electron.hh"
+#include "G4EmBuilder.hh"
+#include "G4EmModelActivator.hh"
+#include "G4EmParameters.hh"
+#include "G4Gamma.hh"
+#include "G4GammaConversion.hh"
+#include "G4GammaGeneralProcess.hh"
+#include "G4Generator2BN.hh"
+#include "G4Generator2BS.hh"
+#include "G4GenericIon.hh"
+#include "G4GoudsmitSaundersonMscModel.hh"
+#include "G4IonParametrisedLossModel.hh"
+#include "G4KleinNishinaModel.hh"
+#include "G4LivermoreIonisationModel.hh"
 #include "G4LivermorePhotoElectricModel.hh"
 #include "G4LivermorePolarizedRayleighModel.hh"
-#include "G4PhotoElectricAngularGeneratorPolarized.hh"
+#include "G4LossTableManager.hh"
 #include "G4LowEPComptonModel.hh"
 #include "G4LowEPPolarizedComptonModel.hh"
-
-#include "G4eMultipleScattering.hh"
-#include "G4hMultipleScattering.hh"
 #include "G4MscStepLimitType.hh"
-#include "G4UrbanMscModel.hh"
-#include "G4GoudsmitSaundersonMscModel.hh"
-#include "G4DummyModel.hh"
-#include "G4WentzelVIModel.hh"
-#include "G4CoulombScattering.hh"
-#include "G4eCoulombScatteringModel.hh"
-
-#include "G4eIonisation.hh"
-#include "G4eBremsstrahlung.hh"
-#include "G4Generator2BS.hh"
-#include "G4Generator2BN.hh"
-#include "G4SeltzerBergerModel.hh"
-#include "G4ePairProduction.hh"
-#include "G4LivermoreIonisationModel.hh"
+#include "G4NuclearStopping.hh"
+#include "G4PEEffectFluoModel.hh"
+#include "G4ParticleDefinition.hh"
 #include "G4PenelopeIonisationModel.hh"
+#include "G4PhotoElectricAngularGeneratorPolarized.hh"
+#include "G4PhotoElectricEffect.hh"
+#include "G4PhysicsListHelper.hh"
+#include "G4Positron.hh"
+#include "G4RayleighScattering.hh"
+#include "G4SeltzerBergerModel.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4UniversalFluctuation.hh"
 #include "G4UrbanFluctuation.hh"
-
+#include "G4UrbanMscModel.hh"
+#include "G4WentzelVIModel.hh"
+#include "G4eBremsstrahlung.hh"
+#include "G4eCoulombScatteringModel.hh"
+#include "G4eIonisation.hh"
+#include "G4eMultipleScattering.hh"
+#include "G4ePairProduction.hh"
 #include "G4eplusAnnihilation.hh"
-
 #include "G4hIonisation.hh"
+#include "G4hMultipleScattering.hh"
 #include "G4ionIonisation.hh"
-#include "G4IonParametrisedLossModel.hh"
-#include "G4NuclearStopping.hh"
-
-#include "G4Gamma.hh"
-#include "G4Electron.hh"
-#include "G4Positron.hh"
-#include "G4GenericIon.hh"
-
-#include "G4PhysicsListHelper.hh"
-#include "G4BuilderType.hh"
-#include "G4EmModelActivator.hh"
-#include "G4GammaGeneralProcess.hh"
 
 // factory
 #include "G4PhysicsConstructorFactory.hh"
@@ -103,22 +95,22 @@ G4EmStandardPhysics_SpacePhysics::G4EmStandardPhysics_SpacePhysics(G4int ver, co
   G4EmParameters* param = G4EmParameters::Instance();
   param->SetDefaults();
   param->SetVerbose(ver);
-  param->SetMinEnergy(100*CLHEP::eV);
-  param->SetLowestElectronEnergy(50*CLHEP::eV);
+  param->SetMinEnergy(100 * CLHEP::eV);
+  param->SetLowestElectronEnergy(50 * CLHEP::eV);
   param->SetNumberOfBinsPerDecade(20);
   param->ActivateAngularGeneratorForIonisation(true);
-  param->SetStepFunction(0.2, 10*CLHEP::um);
-  param->SetStepFunctionMuHad(0.05, 0.01*CLHEP::um);
-  param->SetStepFunctionLightIons(0.1, 20*CLHEP::um);
-  param->SetStepFunctionIons(0.1, 1*CLHEP::um);
-  param->SetUseMottCorrection(true); // use Mott-correction for e-/e+ msc gs
-  param->SetMscStepLimitType(fUseSafetyPlus); // for e-/e+ msc gs
-  param->SetMscSkin(3);              // error-free stepping for e-/e+ msc gs
-  param->SetMscRangeFactor(0.08);    // error-free stepping for e-/e+ msc gs
+  param->SetStepFunction(0.2, 10 * CLHEP::um);
+  param->SetStepFunctionMuHad(0.05, 0.01 * CLHEP::um);
+  param->SetStepFunctionLightIons(0.1, 20 * CLHEP::um);
+  param->SetStepFunctionIons(0.1, 1 * CLHEP::um);
+  param->SetUseMottCorrection(true);  // use Mott-correction for e-/e+ msc gs
+  param->SetMscStepLimitType(fUseSafetyPlus);  // for e-/e+ msc gs
+  param->SetMscSkin(3);  // error-free stepping for e-/e+ msc gs
+  param->SetMscRangeFactor(0.08);  // error-free stepping for e-/e+ msc gs
   param->SetMuHadLateralDisplacement(true);
   param->SetFluo(true);
   param->SetUseICRU90Data(true);
-  param->SetMaxNIELEnergy(1*CLHEP::MeV);
+  param->SetMaxNIELEnergy(1 * CLHEP::MeV);
   SetPhysicsType(bElectromagnetic);
 }
 
@@ -134,22 +126,22 @@ void G4EmStandardPhysics_SpacePhysics::ConstructParticle()
 
 void G4EmStandardPhysics_SpacePhysics::ConstructProcess()
 {
-  if(fVerbose > 1)
+  if (fVerbose > 1)
   {
     G4cout << "### " << GetPhysicsName() << " Construct Space Physics Processes " << G4endl;
   }
   G4EmBuilder::PrepareEMPhysics();
 
-  auto *ph = G4PhysicsListHelper::GetPhysicsListHelper();
-  auto *param = G4EmParameters::Instance();
+  auto* ph = G4PhysicsListHelper::GetPhysicsListHelper();
+  auto* param = G4EmParameters::Instance();
 
   // processes used by several particles
-  auto *hmsc = new G4hMultipleScattering("ionmsc");
+  auto* hmsc = new G4hMultipleScattering("ionmsc");
 
   // nuclear stopping is enabled if the energy limit above zero
   G4double nielEnergyLimit = param->MaxNIELEnergy();
   G4NuclearStopping* pnuc = nullptr;
-  if(nielEnergyLimit > 0.0)
+  if (nielEnergyLimit > 0.0)
   {
     pnuc = new G4NuclearStopping();
     pnuc->SetMaxKinEnergy(nielEnergyLimit);
@@ -159,23 +151,23 @@ void G4EmStandardPhysics_SpacePhysics::ConstructProcess()
   G4double highEnergyLimit = param->MscEnergyLimit();
 
   // Add gamma EM Processes
-  G4ParticleDefinition *particle = G4Gamma::Gamma();
+  G4ParticleDefinition* particle = G4Gamma::Gamma();
   G4bool polar = param->EnablePolarisation();
 
   // Photoelectric
-  auto *pe = new G4PhotoElectricEffect();
-  auto *peModel = new G4LivermorePhotoElectricModel();
+  auto* pe = new G4PhotoElectricEffect();
+  auto* peModel = new G4LivermorePhotoElectricModel();
   pe->SetEmModel(peModel);
-  if(polar)
+  if (polar)
   {
     peModel->SetAngularDistribution(new G4PhotoElectricAngularGeneratorPolarized());
   }
 
   // Compton scattering
-  auto *cs = new G4ComptonScattering;
+  auto* cs = new G4ComptonScattering;
   cs->SetEmModel(new G4KleinNishinaModel());
   G4VEmModel* cModel = nullptr;
-  if(polar)
+  if (polar)
   {
     cModel = new G4LowEPPolarizedComptonModel();
   }
@@ -183,24 +175,24 @@ void G4EmStandardPhysics_SpacePhysics::ConstructProcess()
   {
     cModel = new G4LowEPComptonModel();
   }
-  cModel->SetHighEnergyLimit(20*CLHEP::MeV);
+  cModel->SetHighEnergyLimit(20 * CLHEP::MeV);
   cs->AddEmModel(0, cModel);
 
   // Gamma conversion
-  auto *gc = new G4GammaConversion();
-  auto *conv = new G4BetheHeitler5DModel();
+  auto* gc = new G4GammaConversion();
+  auto* conv = new G4BetheHeitler5DModel();
   gc->SetEmModel(conv);
 
   // default Rayleigh scattering is Livermore
   G4RayleighScattering* rl = new G4RayleighScattering();
-  if(polar)
+  if (polar)
   {
     rl->SetEmModel(new G4LivermorePolarizedRayleighModel());
   }
 
-  if(param->GeneralProcessActive())
+  if (param->GeneralProcessActive())
   {
-    auto *sp = new G4GammaGeneralProcess();
+    auto* sp = new G4GammaGeneralProcess();
     sp->AddEmProcess(pe);
     sp->AddEmProcess(cs);
     sp->AddEmProcess(gc);
@@ -220,17 +212,17 @@ void G4EmStandardPhysics_SpacePhysics::ConstructProcess()
   particle = G4Electron::Electron();
 
   // multiple scattering
-  auto *msc = new G4eMultipleScattering();
+  auto* msc = new G4eMultipleScattering();
   // e-/e+ msc gs with Mott-correction
   // (Mott-correction is set through G4EmParameters)
-  auto *msc1 = new G4GoudsmitSaundersonMscModel();
-  auto *msc2 = new G4WentzelVIModel();
+  auto* msc1 = new G4GoudsmitSaundersonMscModel();
+  auto* msc2 = new G4WentzelVIModel();
   msc1->SetHighEnergyLimit(highEnergyLimit);
   msc2->SetLowEnergyLimit(highEnergyLimit);
   msc->SetEmModel(msc1);
   msc->SetEmModel(msc2);
 
-  auto *ssm = new G4eCoulombScatteringModel();
+  auto* ssm = new G4eCoulombScatteringModel();
   G4CoulombScattering* ss = new G4CoulombScattering();
   ss->SetEmModel(ssm);
   ss->SetMinKinEnergy(highEnergyLimit);
@@ -238,23 +230,23 @@ void G4EmStandardPhysics_SpacePhysics::ConstructProcess()
   ssm->SetActivationLowEnergyLimit(highEnergyLimit);
 
   // ionisation
-  auto *eioni = new G4eIonisation();
+  auto* eioni = new G4eIonisation();
   G4VEmModel* theIoniLiv = new G4LivermoreIonisationModel();
   eioni->SetFluctModel(new G4UrbanFluctuation());
-  theIoniLiv->SetHighEnergyLimit(0.1*CLHEP::MeV);
-  eioni->AddEmModel(0, theIoniLiv, new G4UniversalFluctuation() );
+  theIoniLiv->SetHighEnergyLimit(0.1 * CLHEP::MeV);
+  eioni->AddEmModel(0, theIoniLiv, new G4UniversalFluctuation());
 
   // bremsstrahlung
-  auto *brem = new G4eBremsstrahlung();
-  auto *br1 = new G4SeltzerBergerModel();
-  auto *br2 = new G4eBremsstrahlungRelModel();
+  auto* brem = new G4eBremsstrahlung();
+  auto* br1 = new G4SeltzerBergerModel();
+  auto* br2 = new G4eBremsstrahlungRelModel();
   br1->SetAngularDistribution(new G4Generator2BS());
   br2->SetAngularDistribution(new G4Generator2BS());
   brem->SetEmModel(br1);
   brem->SetEmModel(br2);
   br1->SetHighEnergyLimit(CLHEP::GeV);
 
-  auto *ee = new G4ePairProduction();
+  auto* ee = new G4ePairProduction();
 
   // register processes
   ph->RegisterProcess(msc, particle);
@@ -287,8 +279,8 @@ void G4EmStandardPhysics_SpacePhysics::ConstructProcess()
   // ionisation
   eioni = new G4eIonisation();
   eioni->SetFluctModel(new G4UrbanFluctuation());
-  auto *pen = new G4PenelopeIonisationModel();
-  pen->SetHighEnergyLimit(0.1*CLHEP::MeV);
+  auto* pen = new G4PenelopeIonisationModel();
+  pen->SetHighEnergyLimit(0.1 * CLHEP::MeV);
   eioni->AddEmModel(0, pen, new G4UniversalFluctuation());
 
   // bremsstrahlung
@@ -311,11 +303,14 @@ void G4EmStandardPhysics_SpacePhysics::ConstructProcess()
 
   // generic ion
   particle = G4GenericIon::GenericIon();
-  auto *ionIoni = new G4ionIonisation();
+  auto* ionIoni = new G4ionIonisation();
   ionIoni->SetEmModel(new G4IonParametrisedLossModel());
   ph->RegisterProcess(hmsc, particle);
   ph->RegisterProcess(ionIoni, particle);
-  if(nullptr != pnuc) { ph->RegisterProcess(pnuc, particle); }
+  if (nullptr != pnuc)
+  {
+    ph->RegisterProcess(pnuc, particle);
+  }
 
   // muons, hadrons, ions
   G4EmBuilder::ConstructCharged(hmsc, pnuc);

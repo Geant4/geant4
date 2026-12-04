@@ -64,4 +64,3 @@ add_custom_target(xray_telescope DEPENDS XrayTel)
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS XrayTel DESTINATION bin)
-

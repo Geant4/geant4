@@ -31,7 +31,7 @@
 #include "G4VSceneHandler.hh"
 #include "G4VVisCommand.hh"
 
-#include <tools/sg/separator>
+#include <tools/sg/separator.hh>
 
 #include <vector>
 

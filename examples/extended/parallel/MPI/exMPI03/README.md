@@ -22,18 +22,18 @@ are required for data files.
 - Score dose distribution in a water phantom.
 - Learn how to paralleized your applications.
 - Create a ROOT file containing histograms/trees in each node.
-  Each slave node generate a ROOT file, whose file name is different 
+  Each slave node generate a ROOT file, whose file name is different
   from each other.
 - MT is enabled.
 - One of each object supported by g4tools is instantiated: 1D, 2D and 3D
   histograms and 1D and 2D profiles.
-- Histograms and profiles are merged first among threads of the same 
-  MPI-rank and then across MPI-ranks. See RunActionMaster class for 
+- Histograms and profiles are merged first among threads of the same
+  MPI-rank and then across MPI-ranks. See RunActionMaster class for
   an example on how to use the mergers.
 - G4Run object and scorers (command line ones) are also merged via
   MPI.
 - Output: several root files are created: dose-rank*.root thread-merged
-  histograms for each rank; dose-merged.root, merged across threads and 
+  histograms for each rank; dose-merged.root, merged across threads and
   across ranks.
 
 How to build

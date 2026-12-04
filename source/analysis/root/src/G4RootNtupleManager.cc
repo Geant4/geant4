@@ -33,7 +33,7 @@
 #include "G4RootFileManager.hh"
 #include "G4RootMainNtupleManager.hh"
 
-#include "tools/wroot/file"
+#include "tools/wroot/file.hh"
 
 using namespace G4Analysis;
 using std::to_string;

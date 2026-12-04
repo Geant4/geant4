@@ -31,8 +31,8 @@
 //
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef SAXSPrimaryGeneratorAction_h
-#define SAXSPrimaryGeneratorAction_h 1
+#ifndef SAXSPRIMARYGENERATORACTION_H
+#define SAXSPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"

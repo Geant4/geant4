@@ -38,7 +38,8 @@ ProcessesCount::ProcessesCount(const G4String& name) : G4VAccumulable(name) {}
 
 void ProcessesCount::Count(const G4String& procName)
 {
-  if (const auto& [it, inserted] = fProcCounter.try_emplace(procName, 1); !inserted) {
+  if (const auto& [it, inserted] = fProcCounter.try_emplace(procName, 1); !inserted)
+  {
     it->second++;  // Exists already
   }
 }
@@ -49,7 +50,8 @@ void ProcessesCount::Print(G4PrintOptions /*options*/) const
 {
   G4int index = 0;
   std::map<G4String, G4int>::const_iterator it;
-  for (it = fProcCounter.cbegin(); it != fProcCounter.cend(); it++) {
+  for (it = fProcCounter.cbegin(); it != fProcCounter.cend(); it++)
+  {
     G4String procName = it->first;
     G4int count = it->second;
     G4cout << " " << std::setw(20) << procName << "=" << std::setw(7) << count
@@ -64,9 +66,11 @@ void ProcessesCount::Merge(const G4VAccumulable& other)
 {
   auto worker = dynamic_cast<const ProcessesCount&>(other);
 
-  for (const auto& proc : worker.fProcCounter) {
+  for (const auto& proc : worker.fProcCounter)
+  {
     const auto& [it, inserted] = fProcCounter.emplace(proc);
-    if (!inserted) {
+    if (!inserted)
+    {
       it->second += proc.second;  // proc exists already in master
     }
   }

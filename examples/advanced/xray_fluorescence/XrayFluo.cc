@@ -30,23 +30,19 @@
 // History:
 // -----------
 // 28 Nov 2001 Elena Guardincerri     Created
-//        2002 Alf moved everything to XrayFluoSimulation 
+//        2002 Alf moved everything to XrayFluoSimulation
 //
 // -------------------------------------------------------------------
 
-
 #include "XrayFluoSimulation.hh"
 
-int main(int argc, char* argv[]){
+int main(int argc, char* argv[])
+{
+  XrayFluoSimulation* simulation = new XrayFluoSimulation();
 
-  XrayFluoSimulation * simulation = new XrayFluoSimulation();  
-
-  simulation->RunSimulation(argc,argv);
+  simulation->RunSimulation(argc, argv);
 
   delete simulation;
 
   return 0;
 }
-
-
-

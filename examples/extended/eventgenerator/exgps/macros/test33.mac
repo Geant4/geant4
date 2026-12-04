@@ -11,7 +11,7 @@
 /gps/pos/rot2 0 0 1
 #
 # the incident surface is a disc of 10 cm
-/gps/pos/shape Circle 
+/gps/pos/shape Circle
 /gps/pos/centre -10. 0. 0. cm
 /gps/pos/radius 10. cm
 

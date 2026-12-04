@@ -115,11 +115,13 @@ void RunAction::EndOfRunAction(const G4Run*)
   G4cout << "RunAction: End of run actions are started " << isMaster
          << "  Nevt=  " << fRun->GetNumberOfEvent() << "  Edep= " << fRun->GetStat()->mean()
          << G4endl;
-  if (isMaster) {
+  if (isMaster)
+  {
     fRun->EndOfRun();
   }
   // save histos and close analysis
-  if (fAnalysisManager->IsActive()) {
+  if (fAnalysisManager->IsActive())
+  {
     fAnalysisManager->Write();
     fAnalysisManager->CloseFile();
     fAnalysisManager->Clear();

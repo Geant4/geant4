@@ -1,5 +1,5 @@
 
-# start from nothing, so repeated inclusion of this into CMake context doesnt repeat the flags 
+# start from nothing, so repeated inclusion of this into CMake context doesnt repeat the flags
 set(CMAKE_CXX_FLAGS)
 
 if(WIN32)
@@ -20,20 +20,24 @@ else(WIN32)
   #set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}  -std=c++0x")  ## huh nvcc compilation fails with this ???
   if (${CMAKE_CXX_COMPILER_ID} STREQUAL "Clang")
      # set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -std=c++11 -stdlib=libc++")
-     set(CMAKE_CXX_STANDARD 14)
-     set(CMAKE_CXX_STANDARD_REQUIRED on)
+     if(NOT CMAKE_CXX_STANDARD)
+        set(CMAKE_CXX_STANDARD 14)
+        set(CMAKE_CXX_STANDARD_REQUIRED on)
+     endif()
   else ()
       #set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
-      #set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -std=c++0x")
+      #set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -std=c++0x")   #needed for numpyserver- on Linux ?
      # set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -std=c++11")   #needed for numpyserver- on Linux ?
-     set(CMAKE_CXX_STANDARD 14)
-     set(CMAKE_CXX_STANDARD_REQUIRED on)
+     if(NOT CMAKE_CXX_STANDARD)
+        set(CMAKE_CXX_STANDARD 14)
+        set(CMAKE_CXX_STANDARD_REQUIRED on)
+     endif()
 
   endif ()
 
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fvisibility=hidden")
-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fvisibility-inlines-hidden") ## avoid boostrap visibility warning at link 
-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fdiagnostics-show-option") 
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fvisibility-inlines-hidden") ## avoid boostrap visibility warning at link
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fdiagnostics-show-option")
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-unused-function")
 
@@ -59,6 +63,3 @@ if(FLAGS_VERBOSE)
    message(STATUS "OpticksCompilationFlags.cmake : CMAKE_CXX_STANDARD : ${CMAKE_CXX_STANDARD} " )
    message(STATUS "OpticksCompilationFlags.cmake : CMAKE_CXX_STANDARD_REQUIRED : ${CMAKE_CXX_STANDARD_REQUIRED} " )
 endif()
-
-
-

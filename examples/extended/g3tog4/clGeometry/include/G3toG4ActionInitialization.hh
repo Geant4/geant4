@@ -26,8 +26,8 @@
 /// \file G3toG4ActionInitialization.hh
 /// \brief Definition of the G3toG4ActionInitialization class
 
-#ifndef G3toG4ActionInitialization_h
-#define G3toG4ActionInitialization_h 1
+#ifndef G3TOG4ACTIONINITIALIZATION_H
+#define G3TOG4ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

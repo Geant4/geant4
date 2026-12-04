@@ -5,6 +5,15 @@ which **must** added in reverse chronological order (newest at the top).
 It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
+
+## 2026-09-02 V.Ivanchenko (emstand-V11-04-05)
+- G4CoulombScattering - provided correct printout at initialisation (do not limit
+    per particle type).
+- G4eplusAnnihilation - a new limitation is added: positronium cannot be formed
+    in vaccum, the current limit is set to the density of the media (1.e^-5 g/cm3).
+- G4OrePowellAtRestModel and G4PolarizedOrePowellAtRestModel - minor change
+    in info printout to be uniform.
+
 ## 2026-06-13 D.Konstantinov (emstand-V11-04-04)
 - G4eplusTo3GammaOKVIModel - fixed the transverse direction sign of the third
   photon in on-fly 3-gamma positron annihilation. This restores zero total
@@ -15,7 +24,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2026-05-28 V.Ivanchenko (emstand-V11-04-03)
 - G4eeToTwoGammaModel, G4eplusTo2or3GammaModel - fixed problem #2730 on gamma
   spectra in annihilation on fly by restoring algorithm, which was used
-  in 11.2.2 and before. 
+  in 11.2.2 and before.
 
 ## 2026-05-18 V.Ivanchenko (emstand-V11-04-02)
 - G4UrbanMscModel - L.Urban proposed final optimisation of the step limit
@@ -34,7 +43,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2025-11-07 M.Novak (emstand-V11-03-16)
 - G4eDPWACoulombScatteringModel, G4eDPWAElasticDCS - fixed some of the mixed
   simulation mode functionalities of this numerical ELSEPA DCS based model for
-  e-/e+ Coulomb scattering (which are still not utilised) 
+  e-/e+ Coulomb scattering (which are still not utilised)
 
 ## 2025-11-05 M.Novak (emstand-V11-03-15)
 - G4GoudsmitSaundersonMscModel - adding back the "range-rejection" like

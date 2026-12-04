@@ -108,8 +108,8 @@ struct BitCode
     code = a_from.code;
     numBits = a_from.numBits;
     return *this;
-  }    
-  
+  }
+
   BitCode(uint16_t code_, uint8_t numBits_)
   : code(code_), numBits(numBits_) {}
   uint16_t code;       // JPEG's Huffman codes are limited to 16 bits

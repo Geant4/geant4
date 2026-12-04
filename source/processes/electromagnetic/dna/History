@@ -6,6 +6,95 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-18 Sebastien Incerti (emdna-V11-04-21)
+- fix of coverity 104581 in G4DNAQuinnPlasmonExcitationModel.cc
+- fix of coverity 104680 in G4DNAELSEPAElasticModel.cc
+
+## 2026-11-15 Dmitri Konstantinov (emdna-V11-04-20)
+- G4DNAOneStepThermalizationModel - Terrisol1990 below 1 eV: interpolate in
+  the table interval that contains the energy. std::lower_bound gave the
+  next interval, so the spread of the e-aq positions was off by up to +5%
+  (0.2-0.5 eV) and -10% (0.5-1 eV).
+- G4DNAOneStepThermalizationModel - Terrisol1990 uses the last value of its
+  table above 9 eV. It raised a fatal exception, but options 4 and 6 hand
+  electrons up to 10 and 11 eV to the solvation model: with this model and
+  chemistry the first electron solvated above 9 eV aborted the run.
+
+## 2026-11-13 Dmitri Konstantinov (emdna-V11-04-19)
+- G4DNAEmfietzoglouExcitationModel, G4DNABornExcitationModel1,
+  G4DNABornExcitationModel2, G4DNARPWBAExcitationModel - create the
+  excited water molecule only when the excitation happens. Before, when
+  the sampled level was at or above the particle energy, the particle
+  kept its energy and nothing was deposited, but the chemistry still got
+  an excited water molecule and its products.
+  - Emfietzoglou (option 4): 1-14 % of the excitations of 10-13.77 eV
+    electrons, 1.9 % of all excitation steps of 1 keV electrons.
+  - Born model 1: up to 56 % of the excitations at 10 eV.
+  - Results without chemistry do not change.
+- G4DNACPA100IonisationModel - every ionisation now ejects an electron
+  with the default (fast) sampling of option 6. Before, when the sampled
+  energy transfer was not above the binding energy, the H2O+ was created
+  but no electron (0.8 % of the ionisations above 100 eV, 2-11 % between
+  11 and 20 eV).
+  - Sample the energy transfer again for the same shell when it is not
+    above the binding energy.
+  - Just above a shell threshold, scale it from the next table row
+    instead of interpolating it from 0.
+
+## 2026-11-13 Hoang Tran (emdna-V11-04-18)
+- SBS chemistry loses reactions (in the Brownian bridge) because one coordinate
+is counted twice (k index). Claude fix from AI-assisted code review
+
+## 2026-11-11 Dmitri Konstantinov (emdna-V11-04-17)
+- G4DNAIRT::MakeReaction - make IRT chemistry reproducible: two runs with
+  the same seeds gave different results.
+  - Write the new positions to trackA and trackB. They were written to
+    G4ITReactionChange::GetTrackA/B(), which are ordered by track address,
+    so the two positions were exchanged for about half of the reactions.
+  - Remove the reactants from the space bins. They stayed there after being
+    killed: G4DNAIRT::Sampling read deleted tracks and, when the memory was
+    reused by a new molecule, sampled a wrong pair.
+- G4ITReactionSet::Instance() - moved to the source file, so that it can be
+  called from outside the library on Windows (unit test).
+
+## 2026-11-10 Sebastien Incerti (emdna-V11-04-16)
+Fixes for issues found by Claude during an AI-assisted code review.
+The issues concern the calculation of
+
+- scattering angles :
+G4DNAChampionElasticModel.cc (.unit() missing after .orthogonal())
+G4DNAELSEPAElasticModel.cc (corrected recoil factor by a factor 0.5, .unit())
+G4DNAIonElasticModel.cc (atan2 function replacing atan, and .unit())
+G4DNAPTBElasticModel.cc (.unit())
+G4DNAScreenedRutherfordElasticModel.cc (.unit())
+G4DNAUeharaScreenedRutherfordElasticModel.cc (.unit())
+
+- RBEBV formula for DNA materials :
+G4DNACPA100IonisationModel.cc
+
+## 2026-10-20 Juan Miguel Carceller (emdna-V11-04-15)
+- Give G4DNACPA100LogLogInterpolation.hh a unique header guard so it can be
+  included together with G4LogLogInterpolation.hh without suppressing either
+  declaration.
+
+## 2026-09-28 Hoang Tran (emdna-V11-04-14)
+- G4DNAMolecularReactionTable: was this reactant pair already registered?
+The table is filled symmetrically, so checking (R1, R2) is enough.
+
+## 2026-08-31 Vladimir Ivanchenko (emdna-V11-04-13)
+- G4DNARuddIonisationExtendedModel, G4DNARuddIonisationDynamicModel - fix the
+  problem of Bragg peak position for deuteron.
+- G4DNABornIonisationModel - use Verbose() instead of WorkerVerbose().
+
+## 2026-08-18 Marcin Pietrzak, Sebastien Incerti (emdna-V11-04-12)
+- Fix of Bugzilla 2756
+
+## 2026-07-08 Vladimir Ivanchenko (emdna-V11-04-11)
+- G4DNARuddIonisationExtendedModel - complete fix of the problem
+    Bugzilla problem report 2710 using prescription from model author.
+    Correction to delta-electron energy distribution is now different for
+    neutral hydrogen and helium.
+
 ## 2026-06-10 Gabriele Cosmo (emdna-V11-04-10)
 - Fixed compilation warning on Intel/icx compiler for variable defined
   but not used in G4_NO_VERBOSE mode in G4ITTransportation::AlongStepDoIt().
@@ -25,7 +114,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - G4DNARuddIonisationDynamicModel, G4DNARuddIonisationExtendedModel - fix problem
     Bugzilla problem report 2710 - correction factor should be applied only on
     cross section of Hydrogen; improved initialisation of static data.
-  
+
 ## 2026-05-13 Hoang Tran (emdna-V11-04-05)
 - fixed fixed the crash of "out of bounds" in Event Molecule Counter
 

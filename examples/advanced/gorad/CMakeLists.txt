@@ -43,7 +43,7 @@ target_link_libraries(gorad ${Geant4_LIBRARIES})
 #
 set(RS_SCRIPTS
     King.spec Trap.spec gps_focus.mac gps_point.mac run.mac
-    simpleCone.gdml test.mac vis.mac
+    Iodine125.mac Iodine125Source.gdml simpleCone.gdml test.mac vis.mac
   )
 
 foreach(_script ${RS_SCRIPTS})
@@ -53,11 +53,3 @@ foreach(_script ${RS_SCRIPTS})
     COPYONLY
     )
 endforeach()
-
-#----------------------------------------------------------------------------
-# Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
-#
-install(TARGETS gorad DESTINATION bin)
-# Below should go into share?
-install(FILES DESTINATION bin)
-

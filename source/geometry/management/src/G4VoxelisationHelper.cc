@@ -39,14 +39,7 @@
 
 G4VoxelisationHelper::G4VoxelisationHelper()
 {
-  fWallClockTimer = new G4Timer;
-
   ResetListOfVolumesToOptimise();
-}
-
-G4VoxelisationHelper::~G4VoxelisationHelper()
-{
-  delete fWallClockTimer;
 }
 
 // ***************************************************************************
@@ -55,24 +48,25 @@ G4VoxelisationHelper::~G4VoxelisationHelper()
 //
 void G4VoxelisationHelper::ReSetParallelOptimisation(G4bool verbose)
 {
+#ifdef G4GEOMETRY_VOXELDEBUG
   if (verbose)
   {
     G4cout << "** G4VoxelisationHelper::ReSetParallelOptimisation() called. "
            << " All the work (of voxel optimisation) WAS LEFT to the threads/tasks !" << G4endl
            << "   Clearing the state for this work." << G4endl;
   }
+#endif
   fParallelVoxelOptimisationUnderway = false;
   fParallelVoxelOptimisationFinished = false;
 
   // Keep values of options / verbosity for use in threads
-  fVerboseParallel = verbose;
+  fVerboseParallel = verbose || fRequestedVerboseParallel;
 
   // New effort -- reset all 'sums' & totals: total time, number of threads reporting
   fSumVoxelTime = 0.0;
+  fVoxelStatsReported = false;
   fNumberThreadsReporting = 0;
   fTotalNumberVolumesOptimised = 0;  // Number of volumes done
-
-  fWallClockStarted = false;  // Will need to restart it!
 
   // Reset the iterator -- else to be sure that work is done correctly
   fLogVolumeIterator = fVolumesToOptimise.cbegin();
@@ -89,7 +83,8 @@ void G4VoxelisationHelper::ReSetParallelOptimisation(G4bool verbose)
 //    i.e. either by master thread or a selected thread.
 // ***************************************************************************
 //
-void G4VoxelisationHelper::CreateListOfVolumesToOptimise(G4bool allOpts, G4bool verbose)
+void G4VoxelisationHelper::CreateListOfVolumesToOptimise(G4bool allOpts,
+                                                         [[maybe_unused]] G4bool verbose)
 {
   // Prepare the work - must be called only in one thread !!
 
@@ -132,12 +127,13 @@ void G4VoxelisationHelper::CreateListOfVolumesToOptimise(G4bool allOpts, G4bool 
     }
   }
 
+#ifdef G4GEOMETRY_VOXELDEBUG
   if (verbose)
   {
     G4cout << "** G4VoxelisationHelper::PrepareOptimisationWork: "
            << "  Number of volumes for voxelisation = " << fVolumesToOptimise.size() << G4endl;
   }
-
+#endif
   fLogVolumeIterator = fVolumesToOptimise.cbegin();
 }
 
@@ -147,11 +143,13 @@ void G4VoxelisationHelper::CreateListOfVolumesToOptimise(G4bool allOpts, G4bool 
 //
 void G4VoxelisationHelper::PrepareParallelOptimisation(G4bool allOpts, G4bool verbose)
 {
+#ifdef G4GEOMETRY_VOXELDEBUG
   if (verbose)
   {
     G4cout << "** G4VoxelisationHelper::PrepareParallelOptimisation() called."
            << " LEAVING all the work (of voxel optimisation) to the threads/tasks !" << G4endl;
   }
+#endif
   CreateListOfVolumesToOptimise(allOpts, verbose);
   ReSetParallelOptimisation(verbose);
 }
@@ -171,9 +169,6 @@ G4Mutex voxelStatsMutex = G4MUTEX_INITIALIZER;
 // Mutex to provide Statistics Results
 G4Mutex statResultsMutex = G4MUTEX_INITIALIZER;
 
-// Mutex to start wall clock (global) timer
-G4Mutex wallClockTimerMutex = G4MUTEX_INITIALIZER;
-
 // Mutex to write debug output
 G4Mutex outputDbgMutex = G4MUTEX_INITIALIZER;
 }  // namespace
@@ -190,18 +185,15 @@ void G4VoxelisationHelper::UndertakeOptimisation()
   // or do away with this entirely since it's not practically used?
   {
     G4AutoLock uo_lock(&statResultsMutex);
-    fParallelVoxelOptimisationUnderway = true;
-  }
-
-  // Start timer - if not already done
-  if ((!fWallClockStarted) && fVerboseParallel)
-  {
-    G4AutoLock startTimeLock(wallClockTimerMutex);
-    if (!fWallClockStarted)
+    if (fParallelVoxelOptimisationFinished)
     {
-      fWallClockTimer->Start();
-      fWallClockStarted = true;
+      return;
     }
+    if (fVerboseParallel && !fParallelVoxelOptimisationUnderway)
+    {
+      fWallClockTimer.Start();
+    }
+    fParallelVoxelOptimisationUnderway = true;
   }
 
   G4Timer fetimer;
@@ -250,48 +242,8 @@ void G4VoxelisationHelper::UndertakeOptimisation()
     }
   }
 
-  G4bool allDone = false;
-  G4int myCount = -1;
-
-  myCount = ReportWorkerIsDoneOptimising(numVolumesOptimised);
-  allDone = IsParallelOptimisationFinished();
-
-  if (allDone && (myCount == G4Threading::GetNumberOfRunningWorkerThreads()))
-  {
-    G4int badVolumes = CheckOptimisation();  // Check all voxels are created!
-    if (badVolumes > 0)
-    {
-      G4ExceptionDescription errmsg;
-      errmsg << " Expected that all voxelisation work is done, "
-             << "but found that voxels headers are missing in " << badVolumes << " volumes.";
-      G4Exception("G4VoxelisationHelper::UndertakeOptimisation()", "GeomMgt0002", FatalException,
-                  errmsg);
-    }
-
-    // Create report
-
-    if (fVerboseParallel)
-    {
-      fWallClockTimer->Stop();
-
-      std::ostream& report_stream = std::cout;  // G4cout; does not work!
-      report_stream << G4endl << "G4VoxelisationHelper::UndertakeOptimisation"
-                    << " -- Timing for Voxel Optimisation" << G4endl;
-      report_stream << "  - Elapsed time (real) = " << std::setprecision(4)
-                    << fWallClockTimer->GetRealElapsed() << "s (wall clock)"
-                    << ", user " << fWallClockTimer->GetUserElapsed() << "s"
-                    << ", system " << fWallClockTimer->GetSystemElapsed() << "s." << G4endl;
-      report_stream << "  - Sum voxel time (real) = " << fSumVoxelTime << "s.";
-      report_stream << std::setprecision(6) << G4endl << G4endl;
-
-      ReportVoxelStats(fGlobVoxelStats, fSumVoxelTime, report_stream);
-      report_stream.flush();
-    }
-  }
-  else
-  {
-    WaitForVoxelisationFinish(false);
-  }
+  ReportWorkerIsDoneOptimising(numVolumesOptimised);
+  WaitForVoxelisationFinish(false);
 }
 
 // ***************************************************************************
@@ -353,15 +305,17 @@ G4int G4VoxelisationHelper::ReportWorkerIsDoneOptimising(unsigned int numVolumes
   orderReporting = ++fNumberThreadsReporting;
   fTotalNumberVolumesOptimised += numVolumesOptimised;
 
+#ifdef G4GEOMETRY_VOXELDEBUG
   if (fVerboseParallel)
   {
     std::cout << "G4GeometryManager: the " << orderReporting << " worker has finished.  "
               << "  Total volumes voxelised = " << fTotalNumberVolumesOptimised << " out of "
               << fVolumesToOptimise.size() << G4endl;
   }
-
-  if (fNumberThreadsReporting == G4Threading::GetNumberOfRunningWorkerThreads()
-      || fTotalNumberVolumesOptimised == fVolumesToOptimise.size())
+#endif
+  if (!fParallelVoxelOptimisationFinished
+      && (fNumberThreadsReporting == G4Threading::GetNumberOfRunningWorkerThreads()
+          || fTotalNumberVolumesOptimised == fVolumesToOptimise.size()))
   {
     if (fVerboseParallel)
     {
@@ -390,25 +344,12 @@ G4int G4VoxelisationHelper::ReportWorkerIsDoneOptimising(unsigned int numVolumes
         G4Exception("G4GeometryManager::ReportWorkerIsDoneOptimising()", "G4GeomMgt1002",
                     JustWarning, errmsg);
       }
-      else
-      {
-        if (fTotalNumberVolumesOptimised == fVolumesToOptimise.size()
-            && (fNumberThreadsReporting < TotalThreads))
-        {
-          G4ExceptionDescription errmsg;
-          errmsg << " [thread " << tid << " ] "
-                 << " WARNING: All volumes optimised, yet only " << fNumberThreadsReporting
-                 << " threads reported out of " << TotalThreads;
-          G4Exception("G4GeometryManager::ReportWorkerIsDoneOptimising()", "G4GeomMgt1002",
-                      JustWarning, errmsg);
-        }
-      }  // -- End of Checks
     }
 
     // Report the end
     if (fNumberThreadsReporting <= G4Threading::GetNumberOfRunningWorkerThreads())
     {
-      // Close the work, and (if verbosity is on) report statistics
+      // Close the work; the master will report statistics after synchronisation
       RecordOptimisationIsFinished(fVerboseParallel);
     }
   }
@@ -422,18 +363,65 @@ G4int G4VoxelisationHelper::ReportWorkerIsDoneOptimising(unsigned int numVolumes
 //
 void G4VoxelisationHelper::RecordOptimisationIsFinished(G4bool verbose)
 {
-  if (verbose)  // G4cout does not work!
+  if (verbose)
   {
+    fWallClockTimer.Stop();
+  }
+#ifdef G4GEOMETRY_VOXELDEBUG
+  if (verbose)
+  {
+    // Output emitted by a worker at this stage, so G4cout is disabled as
+    // filtered out by G4MTcoutDestination. Therefore, using std::cout
+    //
     std::cout << "** G4VoxelisationHelper: All voxel optimisation work is completed!" << G4endl;
     std::cout << "   Total number of volumes optimised = " << fTotalNumberVolumesOptimised << " of "
               << fVolumesToOptimise.size() << " expected\n";
     std::cout << "   Number of workers reporting       = " << fNumberThreadsReporting << " of "
               << G4Threading::GetNumberOfRunningWorkerThreads() << " expected\n";
   }
+#endif
   assert(fTotalNumberVolumesOptimised == fVolumesToOptimise.size());
+
+  G4int badVolumes = CheckOptimisation();
+  if (badVolumes > 0)
+  {
+    G4ExceptionDescription errmsg;
+    errmsg << " Expected that all voxelisation work is done, "
+           << "but found that voxels headers are missing in " << badVolumes << " volumes.";
+    G4Exception("G4VoxelisationHelper::RecordOptimisationIsFinished()", "GeomMgt0002",
+                FatalException, errmsg);
+  }
 
   fParallelVoxelOptimisationFinished = true;
   fParallelVoxelOptimisationUnderway = false;  // It's no longer underway!
+}
+
+// ***************************************************************************
+// Report from the master, where G4cout is not filtered as worker initialisation.
+// ***************************************************************************
+//
+void G4VoxelisationHelper::ReportParallelOptimisationStats()
+{
+  if (!G4Threading::IsMasterThread())
+  {
+    return;
+  }
+
+  G4AutoLock lock(statResultsMutex);
+  if (fParallelVoxelOptimisationFinished && fVerboseParallel && !fVoxelStatsReported)
+  {
+    G4cout << G4endl << "G4VoxelisationHelper::UndertakeOptimisation"
+           << " -- Timing for Voxel Optimisation" << G4endl;
+    G4cout << "  - Elapsed time (real) = " << std::setprecision(4)
+           << fWallClockTimer.GetRealElapsed() << "s (wall clock)"
+           << ", user " << fWallClockTimer.GetUserElapsed() << "s"
+           << ", system " << fWallClockTimer.GetSystemElapsed() << "s." << G4endl;
+    G4cout << "  - Sum voxel time (real) = " << fSumVoxelTime << "s." << std::setprecision(6)
+           << G4endl << G4endl;
+
+    ReportVoxelStats(fGlobVoxelStats, fSumVoxelTime);
+    fVoxelStatsReported = true;
+  }
 }
 
 // ***************************************************************************

@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,31 +46,27 @@
 
 #include <G4UImessenger.hh>
 
-class  G4VPrimitiveScorer;
-class  G4UIcommand;
-class  G4UIcmdWithAnInteger;
-class  G4UIdirectory;
+class G4VPrimitiveScorer;
+class G4UIcommand;
+class G4UIcmdWithAnInteger;
+class G4UIdirectory;
 
-
-class  CexmcSensitiveDetectorMessenger : public G4UImessenger
+class CexmcSensitiveDetectorMessenger : public G4UImessenger
 {
-    public:
-        explicit CexmcSensitiveDetectorMessenger(
-                                            G4VPrimitiveScorer *  scorer );
+  public:
+    explicit CexmcSensitiveDetectorMessenger(G4VPrimitiveScorer* scorer);
 
-        ~CexmcSensitiveDetectorMessenger();
+    ~CexmcSensitiveDetectorMessenger();
 
-    public:
-        void  SetNewValue( G4UIcommand *  cmd, G4String  value );
+  public:
+    void SetNewValue(G4UIcommand* cmd, G4String value);
 
-    private:
-        G4VPrimitiveScorer *    scorer;
+  private:
+    G4VPrimitiveScorer* scorer;
 
-        G4UIdirectory *         detectorPath;
+    G4UIdirectory* detectorPath;
 
-        G4UIcmdWithAnInteger *  setVerboseLevel;
+    G4UIcmdWithAnInteger* setVerboseLevel;
 };
 
-
 #endif
-

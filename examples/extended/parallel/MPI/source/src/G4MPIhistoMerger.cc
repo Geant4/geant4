@@ -32,7 +32,7 @@
 
 #include "G4MPIhistoMerger.hh"
 
-#include "toolx/mpi/hmpi"
+#include "toolx/mpi/hmpi.hh"
 
 #include "G4MPImanager.hh"
 #include "G4VAnalysisManager.hh"
@@ -50,7 +50,8 @@ G4MPIhistoMerger::G4MPIhistoMerger(G4VAnalysisManager* m, G4int dest, G4int v)
 
 void G4MPIhistoMerger::Merge()
 {
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "Starting merging of histograms" << G4endl;
   }
 
@@ -61,13 +62,15 @@ void G4MPIhistoMerger::Merge()
   G4bool verbose = (verboseLevel > 1);
   G4int tag = G4MPImanager::kTAG_HISTO;
   toolx::mpi::hmpi* hmpi = new toolx::mpi::hmpi(G4cout, destination, tag, comm, verbose);
-  if (!manager->Merge(hmpi)) {
+  if (!manager->Merge(hmpi))
+  {
     G4cout << " Merge FAILED" << G4endl;
   }
 
   delete hmpi;
 
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "End merging of histograms" << G4endl;
   }
   MPI_Comm_free(&comm);

@@ -30,8 +30,8 @@
 // Created:  15 Jun 2010, B. Bozsogi
 // =======================================================================
 
-#ifndef G4MonopoleFieldMessenger_h
-#define G4MonopoleFieldMessenger_h
+#ifndef G4MONOPOLEFIELDMESSENGER_H
+#define G4MONOPOLEFIELDMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

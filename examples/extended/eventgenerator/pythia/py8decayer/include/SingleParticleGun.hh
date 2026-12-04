@@ -28,8 +28,8 @@
 ///
 /// \author J. Yarba; FNAL
 
-#ifndef SingleParticleGun_H
-#define SingleParticleGun_H
+#ifndef SINGLEPARTICLEGUN_H
+#define SINGLEPARTICLEGUN_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"

@@ -31,7 +31,7 @@
 #include <cmath>
 #ifndef M_PI
 #define M_PI       3.1415926535897931160E0
-#define M_PI_2     1.5707963267948965580E0  
+#define M_PI_2     1.5707963267948965580E0
 #endif
 
 #define SbMinimum(a,b) ((a)<(b)?a:b)

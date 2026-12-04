@@ -26,8 +26,8 @@
 /// \file SplitProcess.hh
 /// \brief Definition of the SplitProcess class
 
-#ifndef SplitProcess_hh
-#define SplitProcess_hh 1
+#ifndef SPLITPROCESS_HH
+#define SPLITPROCESS_HH
 
 #include "G4WrapperProcess.hh"
 

@@ -83,7 +83,7 @@ List of fixes included in this public patch to release 5.0:
       'no model found' case.
   + models/chiral_inv_phase_space
     o Minor fix for memory leak.
-    o Fixed calculation of the equivalent photon in electro-nuclear. 
+    o Fixed calculation of the equivalent photon in electro-nuclear.
   + models/generator/de_excitation
     o Improved performance for gamma evaporation (~30%).
     o Minor fix in method G4ExcitationHandler::transform() when calling
@@ -95,7 +95,7 @@ List of fixes included in this public patch to release 5.0:
     o Removed some redundant inclusions of headers.
   + models/generator/util
     o Critical fix for semi-infinite loop in G4Fancy3DNucleus and
-      G4FermiMomentum. 
+      G4FermiMomentum.
   + models/low_energy
     o G4LEKaonZeroLInelastic, G4LEKaonZeroSInelastic: fixed virtual
       destructor.
@@ -105,7 +105,7 @@ List of fixes included in this public patch to release 5.0:
     o Fixed recoil direction distribution for 14MeV neutrons in Silicon.
     o Fixed cases of uninitialised variables responsible for event
       irreproducibility.
-    o Optimized usage of poisson distribution to adopt G4Poisson. 
+    o Optimized usage of poisson distribution to adopt G4Poisson.
   + models/pre_equilibrium
     o Fixed warning.
   + models/radiative_decay
@@ -166,7 +166,7 @@ List of fixes included in this public patch to release 5.0:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 5.0.
   o  Technical notes distributed for release 5.0 are also applicable and

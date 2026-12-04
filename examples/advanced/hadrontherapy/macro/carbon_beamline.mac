@@ -1,14 +1,14 @@
 # G.A.P.Cirrone
 #
 # Default macro file. It is called if no argument is provided at run
-# 
-# i.e. simply typing $G4WORKDIR/bin/Linux-++/Hadrontherapy <no argument here!> 
+#
+# i.e. simply typing $G4WORKDIR/bin/Linux-++/Hadrontherapy <no argument here!>
 #
 # This macro can be used for a proton beam in water. Both electrmagnetic and
 # hadronic models are swiched on
 
 #########################
-# Set of the verboses 
+# Set of the verboses
 #
 /control/verbose 1
 /tracking/verbose 0
@@ -24,12 +24,12 @@
 
 ##########################
 # INFN-LNS transport beam line,
-# normally used for interdisciplinary 
+# normally used for interdisciplinary
 # researches with carbon and
 # and other ion beams is activated
 # with the following command
 #
-/geometrySetup/selectGeometry Carbon 
+/geometrySetup/selectGeometry Carbon
 
 ##########################
 # Initialisation procedure
@@ -40,7 +40,7 @@
 /process/had/rdm/thresholdForVeryLongDecayTime 1.0e+60 year
 
 ##########################
-# Set here the cut and the step max for the tracking. 
+# Set here the cut and the step max for the tracking.
 # Suggested values of cut and step:
 # Set cuts OUTSIDE the detector
 /run/setCut 10 mm
@@ -48,12 +48,12 @@
 #
 /run/setCutForRegion DetectorLog 0.1 mm
 
-/Step/waterPhantomStepMax 0.1 mm 
+/Step/waterPhantomStepMax 0.1 mm
 
 ##########################################################################################################
 #						PRIMARY PARTICLES
 
-# the beam spot is centered at the origin and is 
+# the beam spot is centered at the origin and is
 # of 1d gaussian shape with a 3mm central plateau
 #
 
@@ -76,8 +76,8 @@
 #
 
 /gps/ang/rot1 0 0 1
-/gps/ang/rot2 0 1 0 
-/gps/ang/type beam1d 
+/gps/ang/rot2 0 1 0
+/gps/ang/type beam1d
 /gps/ang/sigma_r 0. deg
 
 
@@ -101,7 +101,7 @@
 
 
 ##########################
-# Visualisation 
+# Visualisation
 #
 #/vis/open OGLI 600x600-0+0
 ##/vis/open  ## open the default viewer
@@ -126,10 +126,10 @@
 #########################
 # Display the event number
 # during the run
-# 
+#
 /run/printProgress 1000
 
-# Compute Dose and Fluence for secondary 
+# Compute Dose and Fluence for secondary
 #/analysis/secondary true
 
 

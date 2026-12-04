@@ -159,7 +159,7 @@ re-compilation) and a re-compilation of user applications is required.
 <P> </P>
 <UL>
 <LI>The data file G4EMLOW-6.50 should be used.</LI>
-<LI>It is recommended to use C++ interface to G4EmParameters and/or UI commands 
+<LI>It is recommended to use C++ interface to G4EmParameters and/or UI commands
     from G4EmParametersMessenger for EM parameters definition. The class
     G4EmProcessOptions still exist but may provide wrong configuration of
     EM physics, this class will be removed in the next public release.</LI>
@@ -169,10 +169,10 @@ re-compilation) and a re-compilation of user applications is required.
 <B>Hadronic physics</B>
 <P> </P>
 <UL>
-<LI>The new data sets <TT>G4PhotonEvaporation-4.3</TT>, 
-    <TT>G4RadioactiveDecay-5.1</TT> and <TT>G4ENSDFSTATE-2.1</TT> 
+<LI>The new data sets <TT>G4PhotonEvaporation-4.3</TT>,
+    <TT>G4RadioactiveDecay-5.1</TT> and <TT>G4ENSDFSTATE-2.1</TT>
     should be used. Updated also the optional data-set <TT>G4TENDL-1.3</TT></LI>
-<LI>The <TT>G4PhotonEvaporation-4.3</TT> data sets include two sets of gamma level data. 
+<LI>The <TT>G4PhotonEvaporation-4.3</TT> data sets include two sets of gamma level data.
     By default the old set (equivalent to <TT>G4PhotonEvaporation-3.2</TT>) is used.
     When radioactive-decay is enabled (G4RadioactiveDecayPhysics constructor added
     to the physics-list), the new data format for gamma-level data is used.</LI>
@@ -226,7 +226,7 @@ Please see the corresponding details in
     library (VecGeom version <TT>v00.03.00</TT>) should be specified.
     See the associated instructions file for configuration and installation.</LI>
 <LI>New magneticfield stepper classes G4BogackiShampine23 (BS23),
-    G4BogackiShampine45 (BS45) and DormandPrince745 (DP45), implementing 
+    G4BogackiShampine45 (BS45) and DormandPrince745 (DP45), implementing
     third order (BS23) and fifth order (BS45, DP45) embedded RK tableaus;
     together with new FSAL integrator driver classes and steppers.</LI>
 </UL>
@@ -241,7 +241,7 @@ Please see the corresponding details in
     configuration. It is also possible to define alternative reference physics
     configurations for a particular region on top of any other reference EM
     physics.</LI>
-<LI>A new process of <TT>e+e-</TT> pair creation by electron or positron is added 
+<LI>A new process of <TT>e+e-</TT> pair creation by electron or positron is added
     to <TT>Option3</TT> and <TT>Option4</TT> EM physics configurations.</LI>
 <LI>Sampling of lateral displacement for the Urban model has been updated in
     <TT>Option3</TT>, <TT>Option4</TT>, <TT>Livermore</TT> and <TT>Penelope</TT>
@@ -251,17 +251,17 @@ Please see the corresponding details in
 
 <B>Hadronic physics</B>
 <UL>
-<LI>Achieved consistent set of data - G4ENSDFSTATE-2.1, G4RadioactiveDecay-5.1, 
+<LI>Achieved consistent set of data - G4ENSDFSTATE-2.1, G4RadioactiveDecay-5.1,
     G4PhotonEvaporation-4.3, in terms of isomer excitation levels - and physics
     models which use these data - radioactive-decay and photon-evaporation,
     in terms of energy and lifetime of excited nuclides.</LI>
 <LI>Precompound/de-excitation code has been restructed in order to use the
     same data as radioactive-decay model and former, internal hard-coded data
-    are not used any longer. 
+    are not used any longer.
     The possibility to simulate correlated emissions of gammas has been
     introduced but not yet activated.</LI>
-<LI>Improved the evaporation spectrum of Bertini-like intra-nuclear cascade 
-    model (BERT). 
+<LI>Improved the evaporation spectrum of Bertini-like intra-nuclear cascade
+    model (BERT).
     This reduces the overproduction of low-energy neutrons and protons.</LI>
 <LI>Extended the INCLXX intra-nuclear cascade model to include eta and omega
     meson production.</LI>
@@ -349,7 +349,7 @@ Please see the corresponding details in
 
 <H2>6. Known Run-Time Problems and Limitations</H2>
 For a complete list of outstanding run-time problems and to submit any
-problem you may find while running this version of Geant4, please refer 
+problem you may find while running this version of Geant4, please refer
 to the
 <A TARGET="ext" HREF="http://cern.ch/geant4/problemreport">Geant4 Problem
 Reporting System</A>.
@@ -437,7 +437,7 @@ please refer to the corresponding History files provided in most packages):
     <UL>
     <LI>Enabled creating/configuring profiles without cut values (vmin, vmax).
         These values are now treated in a special way.</LI>
-    </UL></LI>    
+    </UL></LI>
     <LI><B>Ntuples</B>
     <UL>
     <LI>Implemented merging of ntuples in MT mode with Root output type.
@@ -449,7 +449,7 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
     <LI><B>Output types</B>
     <UL>
-    <LI> Stopped support of HBOOK output format.</LI> 
+    <LI> Stopped support of HBOOK output format.</LI>
     </UL></LI>
     <LI><B>Fixes</B>
     <UL>
@@ -457,11 +457,11 @@ please refer to the corresponding History files provided in most packages):
     <LI>Fixed writing of CSV profiles; fixed duplicating ntuple header.</LI>
     <LI>Use of nullptr and return 0. when the return type is double.</LI>
     <LI>Fixed compilation warnings on Windows-64.</LI>
-    </UL></LI>    
+    </UL></LI>
     <LI><B>g4tools</B>
     <UL>
     <LI>Updated the g4tools version to g4tools-2.3.0.</LI>
-    </UL></LI>    
+    </UL></LI>
 </UL>
 
 <A NAME="digits-notes">
@@ -479,7 +479,7 @@ please refer to the corresponding History files provided in most packages):
 <UL>
 <LI><B>Adjoint</B>
     <UL>
-    <LI>Added new adjoint process G4AdjointForcedInteractionForGamma to force the 
+    <LI>Added new adjoint process G4AdjointForcedInteractionForGamma to force the
         reverse interaction of adjoint gamma.</LI>
     <LI>Modification in G4AdjointBremsstrahlungModel to use the direcet angular
         model to compute the direction of the adjoint secondary.</LI>
@@ -529,13 +529,13 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4Scheduler: moved G4IosFlagsSaver to Process().</LI>
     <LI>Added G4VMoleculeCounter and enabled using custom molecule counter.
         Pass location information to molecule counter</LI>
-    <LI>G4ITNavigator2: relocate voxelNavigator before every call to 
+    <LI>G4ITNavigator2: relocate voxelNavigator before every call to
         ComputeStep() and ComputeSafety().</LI>
     <LI>Updated displacers; changed electron thermalization distribution in
         WaterDisplacer. OneStepTherm: two inner thermalization models can be
         chosen as template argument.</LI>
     <LI>G4VMolecularDissociationDisplacer: added missing initializer.</LI>
-    <LI>G4VMolecularDissociationDisplacer and G4DNAWaterDissociationDisplacer: 
+    <LI>G4VMolecularDissociationDisplacer and G4DNAWaterDissociationDisplacer:
         displacement types can be thread shared.</LI>
     <LI>Requires G4EMLOW-6.50 data-set.</LI>
     </UL></LI>
@@ -610,7 +610,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4VEnegryLossProcess, G4EmCorrections: removed unused class members.</LI>
     <LI>G4EmParameters, G4EmParametersMessenger: moved remaining parameters
         from G4EmProcessOptions, which now becomes obsolete.</LI>
-    <LI>G4EmParameters: allow to change parameters only from the master thread 
+    <LI>G4EmParameters: allow to change parameters only from the master thread
         and only at PreInit or Idle states.</LI>
     <LI>G4EmCalculator, G4LossTableBuilder, G4LossTableManager, G4VMscModel,
         G4VEmModel, G4VEmProcess, G4VEnergyLossProcess: use only G4EmParameters
@@ -637,7 +637,7 @@ please refer to the corresponding History files provided in most packages):
         limits are extended from 10 TeV to 100 TeV.</LI>
     <LI>Fixed typo in G4EmBiasingManager.
         Addressing problem report <A HREF="http://bugzilla-geant4.kek.jp/show_bug.cgi?id=1876">#1876</A>.</LI>
-    <LI>G4AtomicDeexcitation, G4EmParameters, G4EmParametersMessenger: added new 
+    <LI>G4AtomicDeexcitation, G4EmParameters, G4EmParametersMessenger: added new
         methods and UI command to define optional EM physics per geometrical region.
         Added interface and UI command to enable thread safe built-in Birks
         saturation corrections; added access to G4EmSaturation.</LI>
@@ -778,7 +778,7 @@ please refer to the corresponding History files provided in most packages):
         stand-alone driver); FSAL Integrator Stepper (base class);
         FBogackiShampine45 (FSAL-version of BogackiShampine45 stepper);
         FDormandPrince745 (FSAL-version of FDormandPrince745 stepper).</LI>
-    <LI>G4MagIntegratorStepper: added counter for calls to equation RHS, 
+    <LI>G4MagIntegratorStepper: added counter for calls to equation RHS,
         with Get/Reset() methods.</LI>
     <LI>G4HelixMixedStepper: fixes and added new (5th order) stepper choices.</LI>
     <LI>Fix in G4CashKarp for the size of arrays holding intermediate values.</LI>
@@ -1006,7 +1006,7 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
 <LI><B>Utility</B>
     <UL>
-    <LI>Fix in G4Nucleus::GetThermalNucleus() in branch on total energy 
+    <LI>Fix in G4Nucleus::GetThermalNucleus() in branch on total energy
         calculation using relativistic energy at higher energies.
         Addressing problem report <A HREF="http://bugzilla-geant4.kek.jp/show_bug.cgi?id=1911">#1911</A>.</LI>
     <LI><U>Models Utility</U>:
@@ -1035,12 +1035,12 @@ please refer to the corresponding History files provided in most packages):
         of run time members. Use new interface to the sampling of energy. Fixed kinematics
         and added discrete excitation energy for the residual fragment
         if the excitation is below maximum known level energy.</LI>
-    <LI>G4EvaporationProbability: fixed bug in computation of probability 
+    <LI>G4EvaporationProbability: fixed bug in computation of probability
         density function; use new method FindLevel() in G4NuclearLevelData when
         sampling kinetic energy of emitted particles; changed interface for
         sampling method. More detailed grid for probabilities.
         Use same sampling algorithm as in the pre-compound model (do not
-        interpolate probability). Tuned 
+        interpolate probability). Tuned
         protons/light ions probabilities, more accurate intergration.</LI>
     <LI>G4UnstableFragmentBreakUp: new class helping to decay exotic states which
         have zero probability to be de-excited via any of normal decays; now
@@ -1059,7 +1059,7 @@ please refer to the corresponding History files provided in most packages):
         level energy per isotope in level DB. Added method FindLevel() allowing
         to find discrete level for any consumer model; added method to access low-edge
         levels. Full description of floating levels and transition angular
-        momentum and parity; by default old files are downloaded; to enable 
+        momentum and parity; by default old files are downloaded; to enable
         reading of new files a flag should be changed
         inside G4DeexPrecoParameters.</LI>
     <LI>G4DeexPrecoParameters, G4NuclearLevelData: added new class for
@@ -1069,7 +1069,7 @@ please refer to the corresponding History files provided in most packages):
         initialisation printout.</LI>
     <LI>G4NucLevel, G4LevelManager, G4LevelReader, G4PhotonEvaporation: changed
         data structure for the transition data; instead of final energy, index
-        of final level, added multi-polarity of the transition. Substituted 
+        of final level, added multi-polarity of the transition. Substituted
         asserts by G4Exception.</LI>
     <LI>Added interface for correlated gamma emission simulation; added ability
         to sample correlated gamma emission in G4PhotonEvaporation and
@@ -1077,7 +1077,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>G4ExcitationHandler, G4EvaporationChannel, G4EvaporationProbability,
         G4NeutronRadCapture: use G4DeexPrecoParameters for initialisation;
         initialisation is done once at the first event.
-        This will allow for correlated gamma emission. Fixed initialisation 
+        This will allow for correlated gamma emission. Fixed initialisation
         in MT mode if physics-list has only radioactive decay. Use
         recent interface to GetIon().</LI>
     <LI>G4ExcitationHandler: allow addition of new evaporation or FermiBreakUp
@@ -1132,10 +1132,10 @@ please refer to the corresponding History files provided in most packages):
     </UL></LI>
 <LI><B>Lepto-nuclear</B>
     <UL>
-    <LI>G4MuonVDNuclearModel: increased number of points in energy from 8 to 73; 
+    <LI>G4MuonVDNuclearModel: increased number of points in energy from 8 to 73;
         G4ElementData is added instead of 3D array; data class is now static,
         shared between threads and mu+, mu-. Added ModelDescription() method,
-        code cleanup including removal not used headers. Reduced number of bins 
+        code cleanup including removal not used headers. Reduced number of bins
         for transfer energy from 1000 to 800.</LI>
     </UL></LI>
 <LI><B>Particle High Precision</B>
@@ -1166,7 +1166,7 @@ please refer to the corresponding History files provided in most packages):
 <LI><B>Parton-String</B>
     <UL>
     <LI>Reverted implementation to "stable" versions for both Fritiof (FTF)
-        and Quark-Gluon-String (QGS) models. 
+        and Quark-Gluon-String (QGS) models.
         For FTF, the model is similar to the one in G4 10.2.p02, except for
         the treatment of the excited nuclear remnant, in order to produce
         hadronic showers similar to those in G4 10.1.</LI>
@@ -1217,7 +1217,7 @@ please refer to the corresponding History files provided in most packages):
     <LI>Removed obsolete class G4RIsotopeTable.</LI>
     <LI>G4NuclearDecayChannel, G4RadioactiveDecay, G4RadioactiveDecaymessenger:
         switch to use new gamma level data.</LI>
-    <LI>G4RadioactiveDecay: enabled reading of floating levels and entry as unique 
+    <LI>G4RadioactiveDecay: enabled reading of floating levels and entry as unique
         nuclides into decay tables.</LI>
     <LI>Allow  nuclides with floating levels to decay in G4RadioactiveDecay and all
         specific decay channel classes.</LI>
@@ -1244,7 +1244,7 @@ please refer to the corresponding History files provided in most packages):
 <A NAME="interc-notes">
 <H3><I>Intercoms</I></H3></A>
 <UL>
-<LI>G4UIcontrolMessenger: added new commands strif, strdoif, ifBatch, 
+<LI>G4UIcontrolMessenger: added new commands strif, strdoif, ifBatch,
     ifInteractive, doifBatch and doifInteractive.
     Improved command <TT>/control/getVal</TT>.</LI>
 <LI>G4UIcommandTree: sdded GetFirstMatchedString() public method.</LI>
@@ -1419,12 +1419,12 @@ please refer to the corresponding History files provided in most packages):
             Reconfigured activation of atomic deexcitation.</LI>
         <LI>In all EM builders only one explicit constructor is left.
         <LI>Livermore and Penelope physics defined below 1 TeV (default 100 TeV).
-            Opt3, Livermore and Penelope enable sampling of lateral displacement 
+            Opt3, Livermore and Penelope enable sampling of lateral displacement
             for hadrons.</LI>
         <LI>G4EmDNAPhysicsActivator: new class for DNA models configuration.
             Introduced new methods for DNA configuration per particle type.
             G4EmModelActivator: take out DNA physics and move it to the new
-            class G4EmDNAPhysicsActivator. Use Uehara model with chemistry. 
+            class G4EmDNAPhysicsActivator. Use Uehara model with chemistry.
             Corrected elastic process name for ions.</LI>
         <LI>G4EmModelActivator: added configuration of EM physics per geometrical
             region via UI commands.</LI>
@@ -1460,7 +1460,7 @@ please refer to the corresponding History files provided in most packages):
         </UL></LI>
     <LI><U>gamma_lepto_nuclear</U>:
         <UL>
-        <LI>G4EmExtraPhysics, G4EmMessenger: added rare high energy EM processes, 
+        <LI>G4EmExtraPhysics, G4EmMessenger: added rare high energy EM processes,
             disabled by default but may be enabled via UI command or C++ interface.</LI>
         </UL></LI>
     <LI><U>hadron_inelastic</U>:
@@ -1516,7 +1516,7 @@ please refer to the corresponding History files provided in most packages):
       added PROCESSUI action.</LI>
   <LI>Added G4MTRunManager::GetNumberActiveThreads() method.</LI>
   <LI>Use new class G4MTBarrier to implement synchronization points.</LI>
-  <LI>Introduced skeleton for new functionality to force workers to 
+  <LI>Introduced skeleton for new functionality to force workers to
       execute UI commands w/o beamOn.
       Introduced new UI command: <TT>/run/workersProcessCmds</TT> to trigger
       execution of UI commands by workers even without a <TT>/run/beamOn</TT>;
@@ -1539,7 +1539,7 @@ please refer to the corresponding History files provided in most packages):
   <LI>Disabled multi-scattering during post-step in G4PhysicsListHelper.
       Fixed default process ordering parameters for G4UnknownDecay that
       should not have AtRest.</LI>
-  <LI>G4AdjointSimManager: correction in the use of run actions to avoid 
+  <LI>G4AdjointSimManager: correction in the use of run actions to avoid
       infinite loop during an adjoint simulation.</LI>
   <LI>G4AdjointPrimaryGenerationAction: removed 3 times splitting of primary
       adjoint gamma.</LI>
@@ -1559,7 +1559,7 @@ please refer to the corresponding History files provided in most packages):
       thread-local data from workspaces, as now happening inline in
       G4TWorkspacePool.
       Fixing compilation/linking errors on clang-3.9 and XCode-8 on MacOS.</LI>
-  <LI>Removed #define for 'aParticleIterator' in G4VPhysicsConstructor header. 
+  <LI>Removed #define for 'aParticleIterator' in G4VPhysicsConstructor header.
       Moved #define for 'theParticleIterator' to G4VUserPhysicsList source.</LI>
   <LI>G4GunManagerKernel: G4Exception is replaced with G4cout when the world
       volume is assigned at PreInit or Idle state.</LI>
@@ -1995,7 +1995,7 @@ please refer to the corresponding History files provided in most packages):
             <LI>Modification in RMC01AnalysisManager to loop over the list of tracks
                 reaching the external surface. Corrected computation of the mean and
                 error of energy deposition.</LI>
-            <LI>Modified physics-list to make use of the processes 
+            <LI>Modified physics-list to make use of the processes
                 G4AdjointForcedInteractionForGamma and G4eAdjointMultipleScattering.</LI>
             <LI>Use GetParticleIterator() method in place of 'theParticleIterator'.</LI>
             </UL></LI>
@@ -2072,7 +2072,7 @@ please refer to the corresponding History files provided in most packages):
                 detector construction & its messenger classes; revised scoring, removed
                 unused code and replaced histograms with standard calls to g4tools;
                 added StackingAction which accounts XTR gamma, all gamma and all e-
-                spectra; changed to a modular physics list and introduced 
+                spectra; changed to a modular physics list and introduced
                 TransitionRadiationPhysics builder; clean-up of the primary generator
                 action; added test_suite.sh script.</LI>
             <LI>DetectorConstruction, DetectorSimpleALICE: fixed run-time warning by
@@ -2119,7 +2119,7 @@ please refer to the corresponding History files provided in most packages):
         <LI><B>electromagnetic/TestEm17</B>
             <UL>
             <LI>Removed obsolete EventAction, EventActionMessenger classes.</LI>
-            <LI>HistoManager: fixed violation report in automatic checking of coding 
+            <LI>HistoManager: fixed violation report in automatic checking of coding
                 guidelines.</LI>
             </UL></LI>
         </UL></LI>

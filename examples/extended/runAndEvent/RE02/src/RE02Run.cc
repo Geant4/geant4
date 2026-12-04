@@ -71,15 +71,18 @@ RE02Run::RE02Run(const std::vector<G4String> mfdName) : G4Run()
   //  Get CollectionIDs for HitCollections.
   //=================================================
   G4int nMfd = mfdName.size();
-  for (G4int idet = 0; idet < nMfd; idet++) {  // Loop for all MFD.
+  for (G4int idet = 0; idet < nMfd; idet++)
+  {  // Loop for all MFD.
     G4String detName = mfdName[idet];
     //--- Seek and Obtain MFD objects from SDmanager.
     G4MultiFunctionalDetector* mfd =
       (G4MultiFunctionalDetector*)(pSDman->FindSensitiveDetector(detName));
     //
-    if (mfd) {
+    if (mfd)
+    {
       //--- Loop over the registered primitive scorers.
-      for (G4int icol = 0; icol < mfd->GetNumberOfPrimitives(); icol++) {
+      for (G4int icol = 0; icol < mfd->GetNumberOfPrimitives(); icol++)
+      {
         // Get Primitive Scorer object.
         G4VPrimitiveScorer* scorer = mfd->GetPrimitive(icol);
         // collection name and collectionID for HitsCollection,
@@ -90,7 +93,8 @@ RE02Run::RE02Run(const std::vector<G4String> mfdName) : G4Run()
         G4String fullCollectionName = detName + "/" + collectionName;
         G4int collectionID = pSDman->GetCollectionID(fullCollectionName);
         //
-        if (collectionID >= 0) {
+        if (collectionID >= 0)
+        {
           G4cout << "++ " << fullCollectionName << " id " << collectionID << G4endl;
           // Store obtained HitsCollection information into data members.
           // And, creates new G4THitsMap for accumulating quantities during RUN.
@@ -98,7 +102,8 @@ RE02Run::RE02Run(const std::vector<G4String> mfdName) : G4Run()
           fCollID.push_back(collectionID);
           fRunMap.push_back(new G4THitsMap<G4double>(detName, collectionName));
         }
-        else {
+        else
+        {
           G4cout << "** collection " << fullCollectionName << " not found. " << G4endl;
         }
       }
@@ -114,7 +119,8 @@ RE02Run::~RE02Run()
 {
   //--- Clear HitsMap for RUN
   G4int nMap = fRunMap.size();
-  for (G4int i = 0; i < nMap; i++) {
+  for (G4int i = 0; i < nMap; i++)
+  {
     if (fRunMap[i]) fRunMap[i]->clear();
   }
   fCollName.clear();
@@ -141,15 +147,19 @@ void RE02Run::RecordEvent(const G4Event* aEvent)
   // Sum up HitsMap of this Event  into HitsMap of this RUN
   //=======================================================
   G4int nCol = fCollID.size();
-  for (G4int i = 0; i < nCol; i++) {  // Loop over HitsCollection
+  for (G4int i = 0; i < nCol; i++)
+  {  // Loop over HitsCollection
     G4THitsMap<G4double>* evtMap = 0;
-    if (fCollID[i] >= 0) {  // Collection is attached to pHCE
+    if (fCollID[i] >= 0)
+    {  // Collection is attached to pHCE
       evtMap = (G4THitsMap<G4double>*)(pHCE->GetHC(fCollID[i]));
     }
-    else {
+    else
+    {
       G4cout << " Error evtMap Not Found " << i << G4endl;
     }
-    if (evtMap) {
+    if (evtMap)
+    {
       //=== Sum up HitsMap of this event to HitsMap of RUN.===
       *fRunMap[i] += *evtMap;
       //======================================================
@@ -166,8 +176,10 @@ void RE02Run::Merge(const G4Run* aRun)
   // Merge HitsMap of working threads
   //=======================================================
   G4int nCol = localRun->fCollID.size();
-  for (G4int i = 0; i < nCol; i++) {  // Loop over HitsCollection
-    if (localRun->fCollID[i] >= 0) {
+  for (G4int i = 0; i < nCol; i++)
+  {  // Loop over HitsCollection
+    if (localRun->fCollID[i] >= 0)
+    {
       *fRunMap[i] += *localRun->fRunMap[i];
     }
   }
@@ -197,8 +209,10 @@ G4THitsMap<G4double>* RE02Run::GetHitsMap(const G4String& detName, const G4Strin
 G4THitsMap<G4double>* RE02Run::GetHitsMap(const G4String& fullName)
 {
   G4int nCol = fCollName.size();
-  for (G4int i = 0; i < nCol; i++) {
-    if (fCollName[i] == fullName) {
+  for (G4int i = 0; i < nCol; i++)
+  {
+    if (fCollName[i] == fullName)
+    {
       return fRunMap[i];
     }
   }
@@ -215,9 +229,11 @@ void RE02Run::DumpAllScorer()
   // - Number of HitsMap in this RUN.
   G4int n = GetNumberOfHitsMap();
   // - GetHitsMap and dump values.
-  for (G4int i = 0; i < n; i++) {
+  for (G4int i = 0; i < n; i++)
+  {
     G4THitsMap<G4double>* runMap = GetHitsMap(i);
-    if (runMap) {
+    if (runMap)
+    {
       G4cout << " PrimitiveScorer RUN " << runMap->GetSDname() << "," << runMap->GetName()
              << G4endl;
       G4cout << " Number of entries " << runMap->entries() << G4endl;

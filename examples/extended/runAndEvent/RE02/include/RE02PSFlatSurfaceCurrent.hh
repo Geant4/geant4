@@ -26,8 +26,8 @@
 /// \file RE02PSFlatSurfaceCurrent.hh
 /// \brief Definition of the RE02PSFlatSurfaceCurrent class
 
-#ifndef RE02PSFlatSurfaceCurrent_h
-#define RE02PSFlatSurfaceCurrent_h 1
+#ifndef RE02PSFLATSURFACECURRENT_H
+#define RE02PSFLATSURFACECURRENT_H
 
 #include "G4PSFlatSurfaceCurrent.hh"
 ///////////////////////////////////////////////////////////////////////////////

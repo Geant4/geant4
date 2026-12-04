@@ -42,7 +42,7 @@ PhysicsList::PhysicsList()
 {
   SetDefaultCutValue(1.0 * nanometer);
   SetVerboseLevel(1);
-  RegisterConstructor("G4EmDNAPhysics_option2");
+  RegisterConstructor("G4EmDNAPhysics_option4");
   RegisterConstructor("G4EmDNAChemistry_option2");
   // This example works only with G4EmDNAChemistry_option2
   G4ProductionCutsTable::GetProductionCutsTable()->SetEnergyRange(100 * eV, 1 * GeV);
@@ -51,11 +51,13 @@ PhysicsList::PhysicsList()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 void PhysicsList::ConstructParticle()
 {
-  if (fDNAPhysicsList != nullptr) {
+  if (fDNAPhysicsList != nullptr)
+  {
     fDNAPhysicsList->ConstructParticle();
   }
 
-  if (fChemistryList_option2 != nullptr) {
+  if (fChemistryList_option2 != nullptr)
+  {
     fChemistryList_option2->ConstructParticle();
   }
 }
@@ -66,10 +68,12 @@ void PhysicsList::ConstructProcess()
 {
   AddTransportation();
 
-  if (fDNAPhysicsList != nullptr) {
+  if (fDNAPhysicsList != nullptr)
+  {
     fDNAPhysicsList->ConstructProcess();
   }
-  if (fChemistryList_option2 != nullptr) {
+  if (fChemistryList_option2 != nullptr)
+  {
     fChemistryList_option2->ConstructProcess();
   }
 }
@@ -78,35 +82,43 @@ void PhysicsList::ConstructProcess()
 
 void PhysicsList::RegisterConstructor(const G4String& name)
 {
-  if (name == fPhysDNAName) {
+  if (name == fPhysDNAName)
+  {
     return;
   }
 
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "===== Register constructor ==== " << name << G4endl;
   }
 
-  if (name == "G4EmDNAPhysics_option2") {
+  if (name == "G4EmDNAPhysics_option2")
+  {
     fDNAPhysicsList.reset(new G4EmDNAPhysics_option2(verboseLevel));
     fPhysDNAName = name;
   }
-  else if (name == "G4EmDNAPhysics_option4") {
+  else if (name == "G4EmDNAPhysics_option4")
+  {
     fDNAPhysicsList.reset(new G4EmDNAPhysics_option4(verboseLevel));
     fPhysDNAName = name;
   }
-  else if (name == "G4EmDNAPhysics_option6") {
+  else if (name == "G4EmDNAPhysics_option6")
+  {
     fDNAPhysicsList.reset(new G4EmDNAPhysics_option6(verboseLevel));
     fPhysDNAName = name;
   }
-  else if (name == "G4EmDNAPhysics_option8") {
+  else if (name == "G4EmDNAPhysics_option8")
+  {
     fDNAPhysicsList.reset(new G4EmDNAPhysics_option8(verboseLevel));
     fPhysDNAName = name;
   }
-  else if (name == "G4EmDNAChemistry_option2") {
+  else if (name == "G4EmDNAChemistry_option2")
+  {
     fChemistryList_option2.reset(new G4EmDNAChemistry_option2());
     fChemistryList_option2->SetVerboseLevel(verboseLevel);
   }
-  else {
+  else
+  {
     G4cout << "PhysicsList::RegisterConstructor: <" << name << ">"
            << " fails - name is not defined" << G4endl;
   }

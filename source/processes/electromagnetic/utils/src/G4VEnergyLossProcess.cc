@@ -284,14 +284,8 @@ void G4VEnergyLossProcess::PreparePhysicsTable(const G4ParticleDefinition& part)
   }
   lambdaFactor = theParameters->LambdaFactor();
   invLambdaFactor = 1.0 / lambdaFactor;
-  if (isMaster)
-  {
-    SetVerboseLevel(theParameters->Verbose());
-  }
-  else
-  {
-    SetVerboseLevel(theParameters->WorkerVerbose());
-  }
+  SetVerboseLevel(theParameters->Verbose());
+
   // integral option may be disabled
   if (!theParameters->Integral())
   {
@@ -412,7 +406,7 @@ void G4VEnergyLossProcess::BuildPhysicsTable(const G4ParticleDefinition& part)
   {
     G4cout << "### G4VEnergyLossProcess::BuildPhysicsTable() for " << GetProcessName()
            << " and particle " << part.GetParticleName() << "; the first particle "
-           << particle->GetParticleName();
+           << particle->GetParticleName() << " threadID=" << lManager->ThreadID();
     if (baseParticle)
     {
       G4cout << "; base: " << baseParticle->GetParticleName();
@@ -467,18 +461,9 @@ void G4VEnergyLossProcess::BuildPhysicsTable(const G4ParticleDefinition& part)
   }
 
   // protection against double printout
-  if (theParameters->IsPrintLocked())
-  {
-    return;
-  }
-
-  // explicitly defined printout by particle name
-  G4String num = part.GetParticleName();
   if (1 < verboseLevel
-      || (0 < verboseLevel
-          && (num == "e-" || num == "e+" || num == "mu+" || num == "mu-" || num == "proton"
-              || num == "pi+" || num == "pi-" || num == "kaon+" || num == "kaon-" || num == "alpha"
-              || num == "anti_proton" || num == "GenericIon" || num == "alpha+")))
+      || (isMaster && 1 == verboseLevel && 0 == lManager->RunNumber()
+          && G4EmTableUtil::IsForPrinting(part)))
   {
     StreamInfo(G4cout, part);
   }
@@ -743,7 +728,7 @@ G4double G4VEnergyLossProcess::PostStepGetPhysicalInteractionLength(const G4Trac
   }
 
   // forced biasing only for primary particles
-  if (biasManager)
+  if (nullptr != biasManager)
   {
     if (0 == track.GetParentID() && biasFlag
         && biasManager->ForcedInteractionRegion((G4int)currentCoupleIndex))

@@ -26,18 +26,17 @@
 /// \file DetectorConstruction.hh
 /// \brief Definition of the DetectorConstruction class
 
-#ifndef B1DetectorConstruction_h
-#define B1DetectorConstruction_h 1
+#ifndef B1DETECTORCONSTRUCTION_H
+#define B1DETECTORCONSTRUCTION_H
 
+#include "G4ChannelingFastSimModel.hh"
+#include "G4PVPlacement.hh"
+#include "G4Region.hh"
 #include "G4VUserDetectorConstruction.hh"
 #include "G4ios.hh"
 #include "globals.hh"
+
 #include <vector>
-
-#include "G4Region.hh"
-#include "G4PVPlacement.hh"
-
-#include "G4ChannelingFastSimModel.hh"
 
 class G4VPhysicalVolume;
 class G4LogicalVolume;
@@ -56,8 +55,7 @@ class DetectorConstruction : public G4VUserDetectorConstruction
     void ConstructSDandField() override;
 
   private:
-
-    //variables to remember
+    // variables to remember
     G4Material* fCrystalMaterial{nullptr};
     G4LogicalVolume* fLogicCrystal{nullptr};
     G4double fBendingAngle = 0.;

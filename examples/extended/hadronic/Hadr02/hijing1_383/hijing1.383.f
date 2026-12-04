@@ -75,7 +75,7 @@ C       state radiation, PYTHIA reorganize the two scattered
 C       partons and their final momenta will be a little
 C       different. The summed total momenta of the partons
 C       from the final state radiation are stored in HINT1(26-29)
-C       and HINT1(36-39) which are little different from 
+C       and HINT1(36-39) which are little different from
 C       HINT1(21-24) and HINT1(41-44).
 C
 C       Version 1.33
@@ -105,7 +105,7 @@ C       was reported by Matt Bloomer)
 C
 C
 C       Last modification on July 15, 1994. The option to trig on
-C       heavy quark production (charm IHPR2(18)=0 or beauty IHPR2(18)=1) 
+C       heavy quark production (charm IHPR2(18)=0 or beauty IHPR2(18)=1)
 C       is added. To do this, set IHPR2(3)=3. For inclusive production,
 C       one should reset HIPR1(10)=0.0. One can also trig larger pt
 C       QQbar production by giving HIPR1(10) a nonvanishing value.
@@ -117,22 +117,22 @@ C       HIPR1(23)(D=2.0).
 C
 C       Last modification on May 24, 1994.  The option to
 C       retain the information of all particles including those
-C       who have decayed is IHPR(21)=1 (default=0). KATT(I,3) is 
-C       added to contain the line number of the parent particle 
-C       of the current line which is produced via a decay. 
+C       who have decayed is IHPR(21)=1 (default=0). KATT(I,3) is
+C       added to contain the line number of the parent particle
+C       of the current line which is produced via a decay.
 C       KATT(I,4) is the status number of the particle: 11=particle
 C       which has decayed; 1=finally produced particle.
 C
 C
 C       Last modification on May 24, 1994( in HIJSFT when valence quark
-C       is quenched, the following error is corrected. 1.2*IHNT2(1) --> 
+C       is quenched, the following error is corrected. 1.2*IHNT2(1) -->
 C       1.2*IHNT2(1)**0.333333, 1.2*IHNT2(3) -->1.2*IHNT(3)**0.333333)
 C
 C
 C       Last modification on March 16, 1994 (heavy flavor production
 C       processes MSUB(81)=1 MSUB(82)=1 have been switched on,
 C       charm production is the default, B-quark option is
-C       IHPR2(18), when it is switched on, charm quark is 
+C       IHPR2(18), when it is switched on, charm quark is
 C       automatically off)
 C
 C
@@ -140,20 +140,20 @@ C       Last modification on March 23, 1994 (an error is corrected
 C       in the impact parameter dependence of the jet cross section)
 C
 C       Last modification Oct. 1993 to comply with non-vax
-C       machines' compiler 
+C       machines' compiler
 C
 C*********************************************
 C	LAST MODIFICATION April 5, 1991
-CQUARK DISTRIBUTIOIN (1-X)**A/(X**2+C**2/S)**B 
+CQUARK DISTRIBUTIOIN (1-X)**A/(X**2+C**2/S)**B
 C(A=HIPR1(44),B=HIPR1(46),C=HIPR1(45))
 C STRING FLIP, VENUS OPTION IHPR2(15)=1,IN WHICH ONE CAN HAVE ONE AND
-C TWO COLOR CHANGES, (1-W)**2,W*(1-W),W*(1-W),AND W*2, W=HIPR1(18), 
+C TWO COLOR CHANGES, (1-W)**2,W*(1-W),W*(1-W),AND W*2, W=HIPR1(18),
 C AMONG PT DISTRIBUTION OF SEA QUARKS IS CONTROLLED BY HIPR1(42)
 C
 C	gluon jets can form a single string system
 C
 C	initial state radiation is included
-C	
+C
 C	all QCD subprocesses are included
 c
 c	direct particles production is included(currently only direct
@@ -181,7 +181,7 @@ C NFP(k,11) total number of interactions this proj has suffered   *
 C PP(K,1)=PX,PP(K,2)=PY,PP(K,3)=PZ,PP(K,4)=E,PP(K,5)=M(invariant  *
 C mass), PP(K,6,7),PP(K,8,9)=transverse momentum of quark and     *
 C diquark,PP(K,10)=PT of the hard scattering between the valence  *
-C quarks; PP(K,14,15)=the mass of quark,diquark.       		  * 
+C quarks; PP(K,14,15)=the mass of quark,diquark.       		  *
 C******************************************************************
 C
 C****************************************************************
@@ -223,7 +223,7 @@ C
 	COMMON/RANSEED/NSEED
 	SAVE  /RANSEED/
 C
-	COMMON/LUJETS/N,K(9000,5),P(9000,5),V(9000,5)   
+	COMMON/LUJETS/N,K(9000,5),P(9000,5),V(9000,5)
 	SAVE  /LUJETS/
 	COMMON/LUDAT1/MSTU(200),PARU(200),MSTJ(200),PARJ(200)
 	SAVE  /LUDAT1/
@@ -238,7 +238,7 @@ c        write(*,*)"HIJING bmin bmax",BMIN,"=====", BMAX
 c       ----------------------------
         FRAME='CMS'      !khaled    //CMS
 C			********HIPR1(31) is in mb =0.1fm**2
-C*******THE FOLLOWING IS TO SELECT THE COORDINATIONS OF NUCLEONS 
+C*******THE FOLLOWING IS TO SELECT THE COORDINATIONS OF NUCLEONS
 C       BOTH IN PROJECTILE AND TARGET NUCLEAR( in fm)
 C
 	YP(1,1)=0.0
@@ -272,7 +272,7 @@ C		********choose phi form uniform phi distr 0 to 2*pi
 		DNBP3=(YP(3,KP)-YP(3,KP2))**2
 		DNBP=DNBP1+DNBP2+DNBP3
 		IF(DNBP.LT.HIPR1(29)*HIPR1(29)) GO TO 5
-C			********two neighbors cannot be closer than 
+C			********two neighbors cannot be closer than
 C				HIPR1(29)
 8	CONTINUE
 10	CONTINUE
@@ -329,7 +329,7 @@ C		********chose phi form uniform phi distr 0 to 2*pi
 		DNBT3=(YT(3,KT)-YT(3,KT2))**2
 		DNBT=DNBT1+DNBT2+DNBT3
 		IF(DNBT.LT.HIPR1(29)*HIPR1(29)) GO TO 15
-C			********two neighbors cannot be closer than 
+C			********two neighbors cannot be closer than
 C				HIPR1(29)
 18	CONTINUE
 20	CONTINUE
@@ -381,8 +381,8 @@ C			********Initialize for a new event
 	NSG=0
 	NCOLT=0
 
-C****	BB IS THE ABSOLUTE VALUE OF IMPACT PARAMETER,BB**2 IS 
-C       RANDOMLY GENERATED AND ITS ORIENTATION IS RANDOMLY SET 
+C****	BB IS THE ABSOLUTE VALUE OF IMPACT PARAMETER,BB**2 IS
+C       RANDOMLY GENERATED AND ITS ORIENTATION IS RANDOMLY SET
 C       BY THE ANGLE PHI  FOR EACH COLLISION.******************
 C
 
@@ -416,7 +416,7 @@ C		********mb=0.1*fm, YP is in fm,HIPR1(31) is in mb
 c           write(*,*)'R2 ROMG(R2)',R2, ROMG(R2), OMG0(R2)  KHal
 	      GS=1.0-EXP(-(HIPR1(30)+HINT1(18))*ROMG(R2)/HIPR1(31))
 	      RANTOT=RLU(0)
-              
+
 	      IF(RANTOT.GT.GS) GO TO 70
 	      GO TO 65
 	   ENDIF
@@ -499,8 +499,8 @@ C*****************************************************************
 C		********When IHPR2(8)=0 no jets are produced
 	IF(NFP(JP,6).LT.0 .OR. NFT(JT,6).LT.0) GO TO 160
 C		********jets can not be produced for (JP,JT)
-C			because not enough energy avaible for 
-C				JP or JT 
+C			because not enough energy avaible for
+C				JP or JT
 	R2=SCIP(JP,JT)
 	HINT1(18)=SJIP(JP,JT)
 	TT=ROMG(R2)*HINT1(18)/HIPR1(31)
@@ -559,7 +559,7 @@ C				already been produced here
 C		********create a hard interaction with specified P_T
 c				 when IHPR2(3)>0
 	IF(IHPR2(9).EQ.1.AND.JP.EQ.JPMINI.AND.JT.EQ.JTMINI) GO TO 110
-C		********create at least one pair of mini jets 
+C		********create at least one pair of mini jets
 C			when IHPR2(9)=1
 C
 	IF(IHPR2(8).GT.0 .AND.RNIP(JP,JT).LT.EXP(-TT)*
@@ -576,9 +576,9 @@ C
 	DO 150 I_JET=1,NJET
            CALL JETINI(JP,JT,0)
 	   CALL HIJHRD(JP,JT,JOUT,JFLG,1)
-C		********JFLG=1 jets valence quarks, JFLG=2 with 
+C		********JFLG=1 jets valence quarks, JFLG=2 with
 C			gluon jet, JFLG=3 with q-qbar prod for
-C			(JP,JT). If JFLG=0 jets can not be produced 
+C			(JP,JT). If JFLG=0 jets can not be produced
 C			this time. If JFLG=-1, error occured abandon
 C			this event. JOUT is the total hard scat for
 C			(JP,JT) up to now.
@@ -622,7 +622,7 @@ c
               NELT=NELT+1
            ENDIF
  202    continue
-c     
+c
 c*******************************
 
 
@@ -758,7 +758,7 @@ C       ****** identify the mother particle
 		   PATT(NATT,3)=P(I,3)
 		   PATT(NATT,4)=P(I,4)
 		   EATT=EATT+P(I,4)
-390		CONTINUE 
+390		CONTINUE
 400	   CONTINUE
 C		********Fragment the q-qq related string systems
 	ENDIF
@@ -810,7 +810,7 @@ c        real*4 efrm
 	EXTERNAL FNKICK,FNKICK2,FNSTRU,FNSTRUM,FNSTRUS
 	CALL TITLE
 c       ---------->khaled
-        FRAME='CMS'   
+        FRAME='CMS'
 c        FRAME='LAB'
         PROJ="A"
         TARG="B"
@@ -829,7 +829,7 @@ c	IHNT2(5)=0
 c	IHNT2(6)=0
 C
 
-        
+
 c	HINT1(8)=MAX(ULMASS(2112),ULMASS(2212))
 c	HINT1(9)=HINT1(8)
 C
@@ -837,7 +837,7 @@ c      ---------> closed by khaled
 c	IF(PROJ.NE.'A') THEN
 c		IF(PROJ.EQ.'P') THEN
 c		    IHNT2(5)=2212
-c		ELSE IF(PROJ.EQ.'PBAR') THEN 
+c		ELSE IF(PROJ.EQ.'PBAR') THEN
 c		    IHNT2(5)=-2212
 c		ELSE IF(PROJ.EQ.'PI+') THEN
 c		    IHNT2(5)=211
@@ -860,7 +860,7 @@ c	ENDIF
 c	IF(TARG.NE.'A') THEN
 c		IF(TARG.EQ.'P') THEN
 c		    IHNT2(6)=2212
-c		ELSE IF(TARG.EQ.'PBAR') THEN 
+c		ELSE IF(TARG.EQ.'PBAR') THEN
 c		    IHNT2(6)=-2212
 c		ELSE IF(TARG.EQ.'PI+') THEN
 c		    IHNT2(6)=211
@@ -968,12 +968,12 @@ C
 40	CONTINUE
 	HIPR1(31)=HIDAT(5)
 	HIPR1(30)=2.0*HIDAT(5)
-c       write(*,*)"hipr1(31--30)", hipr1(31),"<------>", hipr1(30)  !khaled 
+c       write(*,*)"hipr1(31--30)", hipr1(31),"<------>", hipr1(30)  !khaled
 C
 C
-        
+
 	 CALL HIJCRS
-       
+
 C
 	IF(IHPR2(5).NE.0) THEN
 		CALL HIFUN(3,0.0,36.0,FNKICK)
@@ -987,7 +987,7 @@ C		********booking for x distribution of valence quarks
 	EFRAME='Ecm'
 	IF(FRAME.EQ.'LAB') EFRAME='Elab'
 	WRITE(6,100) EFRAME,EFRM,PROJ,IHNT2(1),IHNT2(2),
-     &               TARG,IHNT2(3),IHNT2(4) 
+     &               TARG,IHNT2(3),IHNT2(4)
 100	FORMAT(//10X,'****************************************
      &  **********'/
      &	10X,'*',48X,'*'/
@@ -1051,27 +1051,27 @@ C
 C
 C
 	SUBROUTINE HIBOOST
-      	IMPLICIT DOUBLE PRECISION(D)  
-      	COMMON/LUJETS/N,K(9000,5),P(9000,5),V(9000,5) 
-      	SAVE /LUJETS/ 
-      	COMMON/LUDAT1/MSTU(200),PARU(200),MSTJ(200),PARJ(200) 
-      	SAVE /LUDAT1/ 
+      	IMPLICIT DOUBLE PRECISION(D)
+      	COMMON/LUJETS/N,K(9000,5),P(9000,5),V(9000,5)
+      	SAVE /LUJETS/
+      	COMMON/LUDAT1/MSTU(200),PARU(200),MSTJ(200),PARJ(200)
+      	SAVE /LUDAT1/
 	COMMON/HIPARNT/HIPR1(100),IHPR2(50),HINT1(100),IHNT2(50)
 	SAVE  /HIPARNT/
 	DO 100 I=1,N
 	   DBETA=P(I,3)/P(I,4)
 	   IF(ABS(DBETA).GE.1.D0) THEN
 	      DB=HINT1(2)
-	      IF(DB.GT.0.99999999D0) THEN 
-C		********Rescale boost vector if too close to unity. 
-		 WRITE(6,*) '(HIBOOT:) boost vector too large' 
+	      IF(DB.GT.0.99999999D0) THEN
+C		********Rescale boost vector if too close to unity.
+		 WRITE(6,*) '(HIBOOT:) boost vector too large'
 		 DB=0.99999999D0
-	      ENDIF 
+	      ENDIF
 	      DGA=1D0/SQRT(1D0-DB**2)
 	      DP3=P(I,3)
 	      DP4=P(I,4)
-	      P(I,3)=(DP3+DB*DP4)*DGA  
-	      P(I,4)=(DP4+DB*DP3)*DGA  
+	      P(I,3)=(DP3+DB*DP4)*DGA
+	      P(I,4)=(DP4+DB*DP3)*DGA
 	      GO TO 100
 	   ENDIF
 	   Y=0.5*DLOG((1.D0+DBETA)/(1.D0-DBETA))
@@ -1113,7 +1113,7 @@ C
         BBY=BB*SIN(PHI)                                         ! Uzhi
 c
 	IF(NTP.EQ.2) GO TO 400
-	IF(NTP.EQ.3) GO TO 2000 
+	IF(NTP.EQ.3) GO TO 2000
 C*******************************************************
 C Jet interaction for proj jet in the direction PHIP
 C******************************************************
@@ -1181,7 +1181,7 @@ C*******	rearrange according decending rd************
 		    RDT(J2)=RD
 		    LQT(J2)=LQ
  130		 CONTINUE
-		
+
 		 MP=0
 		 MT=0
 		 R0=0.0
@@ -1202,7 +1202,7 @@ C*******	rearrange according decending rd************
 		 IF(RN.GE.1.0-EXP(-DRR/HIPR1(13))) GO TO 210
 		 DP=DRR*HIPR1(14)
 		 IF(KFPJ(JP,I).NE.21) DP=0.5*DP
-C	********string tension of quark jet is 0.5 of gluon's 
+C	********string tension of quark jet is 0.5 of gluon's
 		 IF(DP.LE.0.2) GO TO 210
 		 IF(PTOT.LE.0.4) GO TO 290
 		 IF(PTOT.LE.DP) DP=PTOT-0.2
@@ -1225,7 +1225,7 @@ C		********reshuffle the energy when jet has mass
 		 DP2=DP*V2
 		 DP3=DP*V3
 C		********momentum and energy transfer from jet
-		 
+
 		 NPJ(LQP(MP))=NPJ(LQP(MP))+1
 		 KFPJ(LQP(MP),NPJ(LQP(MP)))=21
 		 PJPX(LQP(MP),NPJ(LQP(MP)))=DP1
@@ -1349,7 +1349,7 @@ C*******	rearrange according to decending rd************
 			  RDT(J2)=RD
 			  LQT(J2)=LQ
  530		       CONTINUE
-		       
+
 		       MP=0
 		       MT=0
 		       NQ=0
@@ -1370,7 +1370,7 @@ C*******	rearrange according to decending rd************
 		IF(RN.GE.1.0-EXP(-DRR/HIPR1(13))) GO TO 610
 		DP=DRR*HIPR1(14)
 		IF(KFTJ(JT,I).NE.21) DP=0.5*DP
-C	********string tension of quark jet is 0.5 of gluon's 
+C	********string tension of quark jet is 0.5 of gluon's
 		IF(DP.LE.0.2) GO TO 610
 		IF(PTOT.LE.0.4) GO TO 690
 		IF(PTOT.LE.DP) DP=PTOT-0.2
@@ -1519,7 +1519,7 @@ C*******	rearrange according to decending rd************
 		    RDT(J2)=RD
 		    LQT(J2)=LQ
  2530		 CONTINUE
-		
+
 		 MP=0
 		 MT=0
 		 NQ=0
@@ -1627,8 +1627,8 @@ C
 C
 C
 	SUBROUTINE HIJFRG(JTP,NTP,IERROR)
-C	NTP=1, fragment proj string, NTP=2, targ string, 
-C       NTP=3, independent 
+C	NTP=1, fragment proj string, NTP=2, targ string,
+C       NTP=3, independent
 C	strings from jets.  JTP is the line number of the string
 C*******Fragment all leading strings of proj and targ**************
 C	IHNT2(1)=atomic #, IHNT2(2)=proton #(=-1 if anti-proton)  *
@@ -1656,7 +1656,7 @@ C
 	SAVE  /LUDAT1/
 	COMMON/RANSEED/NSEED
 	SAVE  /RANSEED/
-	
+
 	IERROR=0
 	CALL LUEDIT(0)
 	N=0
@@ -1701,7 +1701,7 @@ C
 		PQ11=PP(JTP,6)
 		PQ12=PP(JTP,7)
 		AM1=PP(JTP,14)
-		AM2=PP(JTP,15)	
+		AM2=PP(JTP,15)
 	ENDIF
 C	********for NFP(JTP,15)=-1 NFP(JTP,1) IS IN -Z DIRECTION
 	PB1=PQ11+PQ21
@@ -1736,7 +1736,7 @@ C	********for NFP(JTP,15)=-1 NFP(JTP,1) IS IN -Z DIRECTION
 		PQ22=PT(JTP,7)
 		AM1=PT(JTP,15)
 		AM2=PT(JTP,14)
-	ENDIF	
+	ENDIF
 C	********for NFT(JTP,15)=1 NFT(JTP,1) IS IN +Z DIRECTION
 	PB1=PQ11+PQ21
 	PB2=PQ12+PQ22
@@ -1815,7 +1815,7 @@ C			********sort jets in order of y
 			DO 542 J=1,5
 				K(I+1,J)=0
 				V(I+1,J)=0
-542			CONTINUE				
+542			CONTINUE
 			I0=I
 			IF(IEX.EQ.1) I0=NPJ(JTP)-I+1
 C				********reverse the order of jets
@@ -1849,7 +1849,7 @@ C			********sort jets in order of y
 			DO 582 J=1,5
 				K(I+1,J)=0
 				V(I+1,J)=0
-582			CONTINUE				
+582			CONTINUE
 			I0=I
 			IF(IEX.EQ.1) I0=NTJ(JTP)-I+1
 C				********reverse the order of jets
@@ -1965,7 +1965,7 @@ C********************************************************************
 	ENDIF
 	I=I+1
 	IF(I.LE.NPJ(JP)) GO TO 100
-			
+
 	DO 200 I=1,NPJ(JP)-IQ
 	DO 200 J=I+1,NPJ(JP)-IQ
 		IF(Y(I).GT.Y(J)) GO TO 200
@@ -2026,7 +2026,7 @@ C			********sort in decending y
 	ENDIF
 	I=I+1
 	IF(I.LE.NTJ(JT)) GO TO 600
-			
+
 	DO 700 I=1,NTJ(JT)-IQ
 	DO 700 J=I+1,NTJ(JT)-IQ
 		IF(Y(I).LT.Y(J)) GO TO 700
@@ -2059,7 +2059,7 @@ C			********sort in acending y
 	I=I+1
 	IF(I.LE.NTJ(JT)) GO TO 800
 	RETURN
-	END	
+	END
 
 C
 C
@@ -2102,7 +2102,7 @@ C.....SM IS THE LARGEST MASS-SQUARED....
 30	CONTINUE
 	S=(SM+1.5*(P(JL,5)+P(JL+1,5)))**2
       	IF(SM.LT.HIPR1(5)) GOTO 2
-     
+
 C.....MAKE PLACE FOR ONE GLUON.....
       	IF(JL+1.EQ.N) GOTO 190
       	DO 160 J=N,JL+2,-1
@@ -2112,7 +2112,7 @@ C.....MAKE PLACE FOR ONE GLUON.....
 150   			P(J+1,M)=P(J,M)
 160   		CONTINUE
 190   	N=N+1
-     
+
 C.....BOOST TO REST SYSTEM FOR PARTICLES JL AND JL+1.....
       	P1=P(JL,1)+P(JL+1,1)
       	P2=P(JL,2)+P(JL+1,2)
@@ -2132,11 +2132,11 @@ C.....ROTATE TO Z-AXIS....
       	PHI=ULANGL(P(JL,1),P(JL,2))
       	CALL ATROBO(0.,-PHI,0.,0.,0.,IMIN,IMAX,IERROR)
       	CALL ATROBO(-THETA,0.,0.,0.,0.,IMIN,IMAX,IERROR)
-     
+
 C.....CREATE ONE GLUON AND ORIENTATE.....
-     
+
 1	CALL AR3JET(S,X1,X3,JL)
-      	CALL ARORIE(S,X1,X3,JL)		
+      	CALL ARORIE(S,X1,X3,JL)
 	IF(HIDAT(2).GT.0.0) THEN
       	   PTG1=SQRT(P(JL,1)**2+P(JL,2)**2)
       	   PTG2=SQRT(P(JL+1,1)**2+P(JL+1,2)**2)
@@ -2192,14 +2192,14 @@ C-----
 
 
 	SUBROUTINE AR3JET(S,X1,X3,JL)
-C     
+C
 	COMMON/HIPARNT/HIPR1(100),IHPR2(50),HINT1(100),IHNT2(50)
 	SAVE  /HIPARNT/
 	COMMON/LUJETS/N,K(9000,5),P(9000,5),V(9000,5)
 	SAVE  /LUJETS/
 	COMMON/RANSEED/NSEED
 	SAVE  /RANSEED/
-C     
+C
 	C=1./3.
       	IF(K(JL,2).NE.21 .AND. K(JL+1,2).NE.21) C=8./27.
       	EXP1=3
@@ -2220,9 +2220,9 @@ C
 		RETURN
       	ENDIF
       	NTRY=NTRY+1
-     
+
       	XT2=A*(XT2M/A)**(RLU(0)**(1./D))
-     
+
       	YMAX=ALOG(.5/SQRT(XT2)+SQRT(.25/XT2-1.))
       	Y=(2.*RLU(0)-1.)*YMAX
       	X1=1.-SQRT(XT2)*EXP(Y)
@@ -2237,25 +2237,25 @@ C
         X3=X3-SM1+SM3
      	ENDIF
       	IF(NEG.EQ.1) GOTO 1
-     
+
       	FG=2.*YMAX*C*(X1**EXP1+X3**EXP3)/D
       	XT2M=XT2
       	IF(FG.LT.RLU(0)) GOTO 1
-     
+
       	RETURN
       	END
 C*************************************************************
 
 
 	SUBROUTINE ARORIE(S,X1,X3,JL)
-C     
+C
 	COMMON/HIPARNT/HIPR1(100),IHPR2(50),HINT1(100),IHNT2(50)
 	SAVE  /HIPARNT/
 	COMMON/LUJETS/N,K(9000,5),P(9000,5),V(9000,5)
 	SAVE  /LUJETS/
 	COMMON/RANSEED/NSEED
 	SAVE  /RANSEED/
-C     
+C
      	W=SQRT(S)
      	X2=2.-X1-X3
      	E1=.5*X1*W
@@ -2267,7 +2267,7 @@ C
      &           +P(JL+1,5)**2+2.*E1*E3-S*(1.-X2))/(2.*P1*P3)
       	IF(ABS(CBET).GT.1.0) CBET=MAX(-1.,MIN(1.,CBET))
       	BET=ACOS(CBET)
-     
+
 C.....MINIMIZE PT1-SQUARED PLUS PT3-SQUARED.....
       	IF(P1.GE.P3) THEN
 	   PSI=.5*ULANGL(P1**2+P3**2*COS(2.*BET),-P3**2*SIN(2.*BET))
@@ -2282,7 +2282,7 @@ C.....MINIMIZE PT1-SQUARED PLUS PT3-SQUARED.....
 	   PT3=P3*SIN(PSI)
 	   PZ3=-P3*COS(PSI)
       	ENDIF
-     
+
       	DEL=2.0*HIPR1(40)*RLU(0)
       	P(JL,4)=E1
       	P(JL,1)=PT1*SIN(DEL)
@@ -2310,7 +2310,7 @@ C*******************************************************************
 	DIMENSION ROT(3,3),PV(3)
 	DOUBLE PRECISION DP(4),DBEX,DBEY,DBEZ,DGA,DGA2,DBEP,DGABEP
 	IERROR=0
-     
+
       	IF(IMIN.LE.0 .OR. IMAX.GT.N .OR. IMIN.GT.IMAX) RETURN
 
       	IF(THE**2+PHI**2.GT.1E-20) THEN
@@ -2333,7 +2333,7 @@ C**************	   IF(MOD(K(I,1)/10000,10).GE.6) GOTO 120
      &                     +ROT(J,3)*PV(3)
  120		 CONTINUE
 	ENDIF
-     
+
       	IF(BEX**2+BEY**2+BEZ**2.GT.1E-20) THEN
 C...LORENTZ BOOST (TYPICALLY FROM REST TO MOMENTUM/ENERGY=BETA)
         	DBEX=BEX
@@ -2357,7 +2357,7 @@ C*************	   IF(MOD(K(I,1)/10000,10).GE.6) GOTO 140
         	   P(I,4)=DGA*(DP(4)+DBEP)
 140   		CONTINUE
       	ENDIF
-     
+
       	RETURN
       	END
 C
@@ -2482,20 +2482,20 @@ C
 		ISUB28=0
 		IF(XSEC(11,1).NE.0) ISUB11=1
 		IF(XSEC(12,1).NE.0) ISUB12=1
-		IF(XSEC(28,1).NE.0) ISUB28=1		
+		IF(XSEC(28,1).NE.0) ISUB28=1
 		MINT(44)=MINT4-ISUB11-ISUB12-ISUB28
 		MINT(45)=MINT5-ISUB11-ISUB12-ISUB28
 		XSEC(0,1)=ATXS(0)-ATXS(11)-ATXS(12)-ATXS(28)
 		XSEC(11,1)=0.0
 		XSEC(12,1)=0.0
-		XSEC(28,1)=0.0	
+		XSEC(28,1)=0.0
 		DO 110 I=1,20
 		COEF(11,I)=0.0
 		COEF(12,I)=0.0
 		COEF(28,I)=0.0
 110		CONTINUE
-	ENDIF		
-C	********Scatter the valence quarks only once per NN 
+	ENDIF
+C	********Scatter the valence quarks only once per NN
 C       collision,
 C		afterwards only gluon can have hard scattering.
  155	CALL PYTHIA
@@ -2549,7 +2549,7 @@ C		********the total W+, W- must be positive
 		MISS=MISS+1
 		IF(MISS.LT.50) GO TO 155
 		RETURN
-	ENDIF  
+	ENDIF
 C		********the proj and targ remnants must have at least
 C			a CM energy that can produce two strings
 C			with minimum mass HIPR1(1)(see HIJSFT HIJFRG)
@@ -2565,7 +2565,7 @@ C
 	HINT1(53)=P(8,3)
 	HINT1(54)=P(8,4)
 	HINT1(55)=P(8,5)
-	HINT1(56)=SQRT(P(8,1)**2+P(8,2)**2) 
+	HINT1(56)=SQRT(P(8,1)**2+P(8,2)**2)
 	IHNT2(14)=K(7,2)
 	IHNT2(15)=K(8,2)
 C
@@ -2645,7 +2645,7 @@ C************************correction made on Oct. 14,1994*****
 		 PYP=PYP+P(I,2)
 		 PZP=PZP+P(I,3)
 		 PEP=PEP+P(I,4)
-		 GO TO 180 
+		 GO TO 180
 	      ENDIF
 	      JPP=JPP+1
 	      IP(JPP,1)=I
@@ -2672,7 +2672,7 @@ C************************correction made on Oct. 14,1994*****
 		 NFT(JT,10)=1
 		 IS8=1
 		 GO TO 180
-	      ENDIF			
+	      ENDIF
 	      IF(K(I,3).EQ.4.AND.(K(I,2).NE.21.OR.
      &                             I_INIRAD.EQ.0)) THEN
 		 PXT=PXT+P(I,1)
@@ -2937,7 +2937,7 @@ C
 			ENDIF
 			IPB(L0)=2*L0-2
 240		CONTINUE
-C		********move all the qqbar pair to the front of 
+C		********move all the qqbar pair to the front of
 C				the list, except the first pair
 		IP1=IP(2*LPQ-1,1)
 		IP2=IP(2*LPQ-1,2)
@@ -2965,7 +2965,7 @@ C				the last string system
 			IPB(-IP2)=IPB(1)
 		ENDIF
 		IPB(1)=JPP
-C		********move the first anti-quark to the end of the 
+C		********move the first anti-quark to the end of the
 C			last string system
 	ENDIF
 	IF(NSG.GE.MXSG) THEN
@@ -3055,7 +3055,7 @@ C*****************************************************************
 C
         COMMON/LUDAT1/MSTU(200),PARU(200),MSTJ(200),PARJ(200)
 	SAVE  /LUDAT1/
-	COMMON/LUDAT3/MDCY(500,3),MDME(2000,2),BRAT(2000),KFDP(2000,5)    
+	COMMON/LUDAT3/MDCY(500,3),MDME(2000,2),BRAT(2000),KFDP(2000,5)
 	SAVE  /LUDAT3/
         COMMON/PYSUBS/MSEL,MSUB(200),KFIN(2,-40:40),CKIN(200)
 	SAVE  /PYSUBS/
@@ -3288,7 +3288,7 @@ C
         MINT(12)=NFT(JT,4)
 	RETURN
 	END
-C            
+C
 C
 C
 	SUBROUTINE HIJINI
@@ -3410,13 +3410,13 @@ C
 C		********return ID of quark(IDQ) and anti-quark(IDQQ)
 C			for pions and kaons
 c
-C	Return LU ID for quarks and diquarks for proton(ID=2212) 
+C	Return LU ID for quarks and diquarks for proton(ID=2212)
 C	anti-proton(ID=-2212) and nuetron(ID=2112)
-C	LU ID for d=1,u=2, (ud)0=2101, (ud)1=2103, 
+C	LU ID for d=1,u=2, (ud)0=2101, (ud)1=2103,
 C       (dd)1=1103,(uu)1=2203.
 C	Use SU(6)  weight  proton=1/3d(uu)1 + 1/6u(ud)1 + 1/2u(ud)0
 C			  nurtron=1/3u(dd)1 + 1/6d(ud)1 + 1/2d(ud)0
-C 
+C
 	IDQ=2
 	IF(ABS(ID).EQ.2112) IDQ=1
 	IDQQ=2101
@@ -3437,10 +3437,10 @@ C
 		IDQ=-ID00
 	ENDIF
 	RETURN
-	END	
+	END
 C
 C*******************************************************************
-C	This subroutine performs elastic scatterings and possible 
+C	This subroutine performs elastic scatterings and possible
 C	elastic cascading within their own nuclei
 c*******************************************************************
 	SUBROUTINE HIJCSC(JP,JT)
@@ -3615,41 +3615,41 @@ C
 	DBY=PCM2/ECM
 	DBZ=PCM3/ECM
         DB=SQRT(DBX**2+DBY**2+DBZ**2)
-        IF(DB.GT.0.99999999D0) THEN 
-          DBX=DBX*(0.99999999D0/DB) 
-          DBY=DBY*(0.99999999D0/DB) 
-          DBZ=DBZ*(0.99999999D0/DB) 
-          DB=0.99999999D0   
-	  WRITE(6,*) ' (HIJELS) boost vector too large' 
-C		********Rescale boost vector if too close to unity. 
-        ENDIF   
-        DGA=1D0/SQRT(1D0-DB**2)      
+        IF(DB.GT.0.99999999D0) THEN
+          DBX=DBX*(0.99999999D0/DB)
+          DBY=DBY*(0.99999999D0/DB)
+          DBZ=DBZ*(0.99999999D0/DB)
+          DB=0.99999999D0
+	  WRITE(6,*) ' (HIJELS) boost vector too large'
+C		********Rescale boost vector if too close to unity.
+        ENDIF
+        DGA=1D0/SQRT(1D0-DB**2)
 C
 	DP1=SQRT(TT)*SIN(PHI)
 	DP2=SQRT(TT)*COS(PHI)
 	DP3=SQRT(PMAX-TT)
 	DP4=SQRT(PMAX+AM1)
-        DBP=DBX*DP1+DBY*DP2+DBZ*DP3   
-        DGABP=DGA*(DGA*DBP/(1D0+DGA)+DP4) 
+        DBP=DBX*DP1+DBY*DP2+DBZ*DP3
+        DGABP=DGA*(DGA*DBP/(1D0+DGA)+DP4)
         PSC1(1)=DP1+DGABP*DBX
-        PSC1(2)=DP2+DGABP*DBY  
-        PSC1(3)=DP3+DGABP*DBZ  
-        PSC1(4)=DGA*(DP4+DBP)    
-C	
+        PSC1(2)=DP2+DGABP*DBY
+        PSC1(3)=DP3+DGABP*DBZ
+        PSC1(4)=DGA*(DP4+DBP)
+C
 	DP1=-SQRT(TT)*SIN(PHI)
 	DP2=-SQRT(TT)*COS(PHI)
 	DP3=-SQRT(PMAX-TT)
 	DP4=SQRT(PMAX+AM2)
-        DBP=DBX*DP1+DBY*DP2+DBZ*DP3   
-        DGABP=DGA*(DGA*DBP/(1D0+DGA)+DP4) 
+        DBP=DBX*DP1+DBY*DP2+DBZ*DP3
+        DGABP=DGA*(DGA*DBP/(1D0+DGA)+DP4)
         PSC2(1)=DP1+DGABP*DBX
-        PSC2(2)=DP2+DGABP*DBY  
-        PSC2(3)=DP3+DGABP*DBZ  
+        PSC2(2)=DP2+DGABP*DBY
+        PSC2(3)=DP3+DGABP*DBZ
         PSC2(4)=DGA*(DP4+DBP)
 	RETURN
 	END
 C
-C	
+C
 C*******************************************************************
 C	   				                           *
 C		Subroutine HIJSFT		                   *
@@ -3685,7 +3685,7 @@ C*******************************************************************
 	SAVE  /DPMCOM2/
 C*******************************************************************
 C	JOUT-> the number
-C	of hard scatterings preceding this soft collision. 
+C	of hard scatterings preceding this soft collision.
 C       IHNT2(13)-> 1=
 C	double diffrac 2=single diffrac, 3=non-single diffrac.
 C*******************************************************************
@@ -3712,7 +3712,7 @@ C		********total W+,W- and center-of-mass energy
 		IF(EPP.LT.0.0) GO TO 1000
 		IF(EPM.LT.0.0) GO TO 1000
 		IF(ETP.LT.0.0) GO TO 1000
-		IF(ETM.LT.0.0) GO TO 1000    
+		IF(ETM.LT.0.0) GO TO 1000
 		IF(EPP/(EPM+0.01).LE.ETP/(ETM+0.01)) RETURN
 	ENDIF
 C		********For strings which does not follow a jet-prod,
@@ -3785,7 +3785,7 @@ C
 	      XX2=(-BB-SQRT(DD))/2.0
 	      DD1=ABS((XX1-XP0)/COS(PHI))
 	      DD2=ABS((XX2-XP0)/COS(PHI))
-C			
+C
 	      BB=2.0*SIN(PHI)*(COS(PHI)*(YT0-BY)-SIN(PHI)*XT0)-2.0*BX
 	      CC=(BX**2+(YT0-BY)**2-R2**2)*COS(PHI)**2+XT0*SIN(PHI)
      &           *(XT0*SIN(PHI)-2.0*COS(PHI)*(YT0-BY))
@@ -3873,10 +3873,10 @@ C
 C		********If jet is quenched the pt from valence quark
 C			hard scattering has to reduced by d*kapa
 C
-C   
+C
 10	PTP02=PP(JP,1)**2+PP(JP,2)**2
 	PTT02=PT(JT,1)**2+PT(JT,2)**2
-C	
+C
 	AMQ=MAX(PP(JP,14)+PP(JP,15),PT(JT,14)+PT(JT,15))
 	AMX=HIPR1(1)+AMQ
 C		********consider mass cut-off for strings which
@@ -3905,7 +3905,7 @@ C			must also include quark's mass
 			DTM0=ULMASS(NFDT)
 		ENDIF
 	ENDIF
-C	
+C
 	AMPN=SQRT(AMP0**2+PTP02)
 	AMTN=SQRT(AMT0**2+PTT02)
 	SNN=(AMPN+AMTN)**2+0.001
@@ -3969,7 +3969,7 @@ C               ********decite whether to have single-diffractive
 	ENDIF
 	PKC=HIRND2(3,0.0,PKCMX**2)
 	PKC=SQRT(PKC)
-	IF(PKC.GT.HIPR1(20)) 
+	IF(PKC.GT.HIPR1(20))
      &	   PKC=HIPR1(2)*SQRT(-ALOG(EXP(-HIPR1(20)**2/HIPR1(2)**2)
      &	       -RLU(0)*(EXP(-HIPR1(20)**2/HIPR1(2)**2)-
      &	       EXP(-PKCMX**2/HIPR1(2)**2))))
@@ -4005,7 +4005,7 @@ C****************************************
 	      PKC=0.0
 	      GO TO 30
 	   ENDIF
-	   IF(IHPR2(10).NE.0) 
+	   IF(IHPR2(10).NE.0)
      &	     WRITE(6,*) 'Error occured in Pt kick section of HIJSFT'
 	   GO TO 4000
 	ENDIF
@@ -4035,7 +4035,7 @@ C			********CM energy if proj=N*,targ=N
 	SXX=(AMPX+AMTX)**2
 
 C
-C	
+C
 C		********CM energy if proj=delta, targ=delta
 C****************There are many different cases**********
 c	IF(IHPR2(15).EQ.1) GO TO 500
@@ -4062,8 +4062,8 @@ c**** avoid questional branching to block.
                  NFT3=0
                  GO TO 400
               ENDIF
-C		********do not allow excited strings to have 
-C			single-diffr 
+C		********do not allow excited strings to have
+C			single-diffr
 	      IF(RLU(0).GT.0.5.OR.(NFT(JT,5).GT.2.OR.
      &		      NTJ(JT).NE.0.OR.NFT(JT,10).NE.0)) THEN
 		 D1=DPN
@@ -4182,7 +4182,7 @@ c*** this is identical to the statement following the next ELSE IF
 	   NFP3=NFDP
 	   NFT3=NFDT
 	   GO TO 100
-	ELSE IF(SW.GT.MAX(SPNTD,SPDTN)+0.001 
+	ELSE IF(SW.GT.MAX(SPNTD,SPDTN)+0.001
      &                      .AND. SW.LE.SDD+0.001) THEN
 	   IF(RLU(0).GT.0.5) THEN
 	      D1=DPD
@@ -4297,7 +4297,7 @@ C			********Fix proj mass*********
 C			********Fix targ mass*********
 C
 C*************non-single diffractive**********************
-C	both proj and targ may not be fixed in mass 
+C	both proj and targ may not be fixed in mass
 C*********************************************************
 C
 400	NFP5=3
@@ -4314,7 +4314,7 @@ C
 	XMAX1=(BB1+SQRT(BB1**2-4.0*D1))/2.0
 	XMIN2=(BB2-SQRT(BB2**2-4.0*D2))/2.0
 	XMAX2=(BB2+SQRT(BB2**2-4.0*D2))/2.0
-	MISS4=0	
+	MISS4=0
 410	X1=HIRND2(4,XMIN1,XMAX1)
 	X2=HIRND2(4,XMIN2,XMAX2)
 	IF(NFP(JP,5).EQ.3.OR.NFT(JT,5).EQ.3) THEN
@@ -4331,7 +4331,7 @@ C			********
 		X2=HIRND2(5,XMIN2,XMAX2)
 	ENDIF
 c	IF(IOPMAIN.EQ.3) X1=HIRND2(6,XMIN1,XMAX1)
-c	IF(IOPMAIN.EQ.2) X2=HIRND2(6,XMIN2,XMAX2) 
+c	IF(IOPMAIN.EQ.2) X2=HIRND2(6,XMIN2,XMAX2)
 C	********For q-qbar or (qq)-(qq)bar system use symetric
 C		distribution, for q-(qq) or qbar-(qq)bar use
 C		unsymetrical distribution
@@ -4373,7 +4373,7 @@ C
 	PT(JT,5)=SQRT(ETP*ETM-PTT2)
 	NFT(JT,3)=NFT3
 	NFT(JT,5)=NFT5
-C*****recoil PT from hard-inter is shared by two end-partons 
+C*****recoil PT from hard-inter is shared by two end-partons
 C       so that pt=p1+p2
 	PP(JP,1)=PP11-PKC11
 	PP(JP,2)=PP12-PKC12
@@ -4445,7 +4445,7 @@ C			********jets must be connected to string
 		NFT(JT,JSB)=NSB
 620		CONTINUE
 C		********when Ycm(JP)<Ycm(JT) after the collision
-C			exchange the positions of the two   
+C			exchange the positions of the two
 	ENDIF
 C
 	RETURN
@@ -4497,11 +4497,11 @@ C**************************************************
 	IF(IHPR2(10).EQ.0) RETURN
 	WRITE(6,*) ' ERROR OCCURED, HIJSFT NOT PERFORMED'
         WRITE(6,*) ' Abort this event'
-	WRITE(6,*) 'MTP,PTP2',EPP*EPM,PTP2,'  MTT,PTT2',ETP*ETM,PTT2 
+	WRITE(6,*) 'MTP,PTP2',EPP*EPM,PTP2,'  MTT,PTT2',ETP*ETM,PTT2
 	RETURN
 	END
 C
-C	
+C
 C***************************************
 	SUBROUTINE HIJFLV(ID)
 	COMMON/RANSEED/NSEED
@@ -4524,7 +4524,7 @@ C
 	SAVE  /RANSEED/
 	IF(IOPT.EQ.2) THEN
 		PT=HIRND2(7,0.0,PTMAX)
-		IF(PT.GT.HIPR1(8)) 
+		IF(PT.GT.HIPR1(8))
      &		PT=HIPR1(2)*SQRT(-ALOG(EXP(-HIPR1(8)**2/HIPR1(2)**2)
      &			-RLU(0)*(EXP(-HIPR1(8)**2/HIPR1(2)**2)-
      &			EXP(-PTMAX**2/HIPR1(2)**2))))
@@ -4564,7 +4564,7 @@ C     VOL 14, 5-6 1974
         DATA WW/0.0,.517,-0.149,-0.051,0.,-0.208,-0.161,13*0./
         DATA RMS/2.11,1.71,2.46,2.73,3.05,3.247,3.482,3.737,3.925,4.31,
      1        5.42,5.33,5.521,7*0./
-      
+
         SAVE IAA, RR, DD, WW, RMS
 C
       	A=IA
@@ -4636,7 +4636,7 @@ C
 C
 C
 	FUNCTION WDSAX1(X)
-C     			********THREE PARAMETER WOOD SAXON 
+C     			********THREE PARAMETER WOOD SAXON
 C                               FOR  PROJECTILE
 C       HINT1(72)=R, HINT1(73)=D, HINT1(74)=W, HINT1(75)=FNORM
 C
@@ -4652,7 +4652,7 @@ C
 C
 C
 	FUNCTION WDSAX2(X)
-C     			********THREE PARAMETER WOOD SAXON 
+C     			********THREE PARAMETER WOOD SAXON
 C                               FOR  TARGET
 C       HINT1(76)=R,HINT1(77)=D, HINT1(78)=W, HINT1(79)=FNORM
 C
@@ -4754,12 +4754,12 @@ C
         END
 C
 C
-C The next three subroutines are for Monte Carlo generation 
-C according to a given function FHB. One calls first HIFUN 
-C with assigned channel number I, low and up limits. Then to 
-C generate the distribution one can call HIRND(I) which gives 
+C The next three subroutines are for Monte Carlo generation
+C according to a given function FHB. One calls first HIFUN
+C with assigned channel number I, low and up limits. Then to
+C generate the distribution one can call HIRND(I) which gives
 C you a random number generated according to the given function.
-C 
+C
 	SUBROUTINE HIFUN(I,XMIN,XMAX,FHB)
 	COMMON/HIJHB/RR(10,201),XX(10,201)
 	SAVE  /HIJHB/
@@ -4797,7 +4797,7 @@ C
 	IF(J.GE.201) J=200
 	HIRND=(XX(I,J)+XX(I,J+1))/2.0
 	RETURN
-	END	
+	END
 C
 C
 C
@@ -4829,7 +4829,7 @@ C	This generate random number between XMIN and XMAX
 	IF(J.GE.201) J=200
 	HIRND2=(XX(I,J)+XX(I,J+1))/2.0
 	RETURN
-	END	
+	END
 C
 C
 C
@@ -4971,7 +4971,7 @@ C			calculated in the first call
 	DIMENSION FR(0:1000)
 c       --------------Khaled
 c       we need to save FR because it is calculated only once
-        COMMON/EIKONAL/FR             
+        COMMON/EIKONAL/FR
 c       --------------->end Khaled
 
 	DATA I0/0/
@@ -4980,9 +4980,9 @@ c       --------------->end Khaled
 	DO 50 I=1,1001
 	XR=(I-1)*0.01
 	FR(I-1)=OMG0(XR)
-    
+
 50	CONTINUE
-100	I0=1                             
+100	I0=1
 
 	IF(X.GE.10.0) THEN
 		ROMG=0.0
@@ -5027,7 +5027,7 @@ C
 	EXTERNAL FJET,FJETRIG
 C
 c************************
-c	NCALL give the number of inner-iteration, ITMX 
+c	NCALL give the number of inner-iteration, ITMX
 C       gives the limit of out-iteration. Nprn is an option
 C       ( 1: print the integration process. 0: do not print)
 C
@@ -5050,7 +5050,7 @@ C
 		CALL VEGAS(FJET,AVGI,SD,CHI2A)
 		HINT1(17)=AVGI/2.5682
 	ENDIF
-C		********Total inclusive jet cross section(Pt>P0) 
+C		********Total inclusive jet cross section(Pt>P0)
 C
 	IF(IHPR2(3).NE.0) THEN
 	   IP_CRS=0
@@ -5315,7 +5315,7 @@ C
         SAVE  /HIPARNT/
 	COMMON/NJET/N,IP_CRS
 	SAVE  /NJET/
-	DIMENSION F(2,7) 
+	DIMENSION F(2,7)
 	DLAM=HIPR1(15)
 	Q0=HIPR1(16)
 	S=DLOG(DLOG(QQ/DLAM**2)/DLOG(Q0**2/DLAM**2))
@@ -5509,7 +5509,7 @@ C...give all the switchs and parameters the default values
      &	1.5,  0.35, 0.5,  0.9,  2.0,  0.1,  1.5,  2.0, -1.0, -2.25,
      &	2.0,  0.5,  1.0,  2.0,  0.2,  2.0,  2.5,  0.3,  0.1,  1.4,
      &	1.6,  1.0,  2.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.4,  57.0,
-     &	28.5, 3.9,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  
+     &	28.5, 3.9,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,
      &	3.141592654,
      &	0.0,  0.4,  0.1,  1.5,  0.1, 0.25, 0.0,  0.5,  0.0,  0.0,
      &	50*0.0/
@@ -5570,7 +5570,7 @@ C
       SAVE  /BVEG1/
       COMMON/BVEG2/XI(50,10),SI,SI2,SWGT,SCHI,NDO,IT
       SAVE  /BVEG2/
-      COMMON/BVEG3/F,TI,TSI   
+      COMMON/BVEG3/F,TI,TSI
       SAVE  /BVEG3/
       EXTERNAL FXN
       DIMENSION D(50,10),DI(50,10),XIN(50),R(50),DX(10),DT(10),X(10)
@@ -5753,7 +5753,7 @@ C      WRITE(5,1113)
 C1113  FORMAT(1X,'PLEASE CHECK THE INTEGRAND AND THE LIMITS')
 C      WRITE(5,1114)
 C1114  FORMAT(1X,'**************END NOTICE*************')
-      END IF    
+      END IF
       IF(D(I,J).LE.1.0D-18) GO TO 24
       XO=DT(J)/D(I,J)
       R(I)=((XO-ONE)/XO/DLOG(XO))**ALPH
@@ -5994,6 +5994,6 @@ C
      &	'       Heavy Ion Jet INteraction Generator        '/10X,
      &	'                        by                        '/10X,
      &  '	    X. N. Wang  and  M. Gyulassy           '/10X,
-     &  ' 	    Lawrence Berkeley Laboratory           '//)	
+     &  ' 	    Lawrence Berkeley Laboratory           '//)
 	RETURN
 	END

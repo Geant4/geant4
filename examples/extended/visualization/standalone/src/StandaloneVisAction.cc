@@ -61,7 +61,8 @@ StandaloneVisAction::~StandaloneVisAction()
 void StandaloneVisAction::Draw()
 {
   G4VVisManager* pVisManager = G4VVisManager::GetConcreteInstance();
-  if (pVisManager) {
+  if (pVisManager)
+  {
     // Simple box...
     pVisManager->Draw(G4Box("box", 2 * cm, 2 * cm, 2 * cm), G4VisAttributes(G4Colour(1, 1, 0)));
 

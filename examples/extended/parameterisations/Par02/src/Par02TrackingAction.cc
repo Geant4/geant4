@@ -67,7 +67,8 @@ void Par02TrackingAction::PreUserTrackingAction(const G4Track* aTrack)
 
 void Par02TrackingAction::PostUserTrackingAction(const G4Track* aTrack)
 {
-  if (aTrack->GetTrackStatus() == fStopAndKill && aTrack->GetParentID() == 0) {
+  if (aTrack->GetTrackStatus() == fStopAndKill && aTrack->GetParentID() == 0)
+  {
     auto info = (Par02PrimaryParticleInformation*)aTrack->GetDynamicParticle()
                   ->GetPrimaryParticle()
                   ->GetUserInformation();

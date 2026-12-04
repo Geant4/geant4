@@ -73,7 +73,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 G4HIJING_Model::G4HIJING_Model(const G4String& nam) : G4VIntraNuclearTransportModel(nam), verbose(0)
 {
-  if (verbose > 3) {
+  if (verbose > 3)
+  {
     G4cout << " >>> G4HIJING_Model default constructor" << G4endl;
   }
 
@@ -184,46 +185,55 @@ G4HadFinalState* G4HIJING_Model::ApplyYourself(const G4HadProjectile& theTrack,
     hiparnt_.ihnt2[0] = AP1;
     hiparnt_.ihnt2[4] = 0;  // Special Projectile
   }
-  else if (id == 2212) {  //! proton
+  else if (id == 2212)
+  {  //! proton
 
     hiparnt_.ihnt2[0] = 1;
     hiparnt_.ihnt2[4] = 2212;
   }
-  else if (id == -2212) {  //! anti-proton
+  else if (id == -2212)
+  {  //! anti-proton
 
     hiparnt_.ihnt2[0] = 1;
     hiparnt_.ihnt2[4] = -2212;
   }
-  else if (id == 2112) {  //! neutron
+  else if (id == 2112)
+  {  //! neutron
 
     hiparnt_.ihnt2[0] = 1;
     hiparnt_.ihnt2[4] = 2112;
   }
-  else if (id == -2112) {  //! anti-neutron
+  else if (id == -2112)
+  {  //! anti-neutron
 
     hiparnt_.ihnt2[0] = 1;
     hiparnt_.ihnt2[4] = -2112;
   }
-  else if (id == 211) {  //! pi+
+  else if (id == 211)
+  {  //! pi+
     hiparnt_.ihnt2[0] = 1;  // needed by HIJING
     hiparnt_.ihnt2[4] = 211;
   }
-  else if (id == -211) {  //! pi-
+  else if (id == -211)
+  {  //! pi-
 
     hiparnt_.ihnt2[0] = 1;  // needed by HIJING
     hiparnt_.ihnt2[4] = -211;
   }
-  else if (id == 321) {  //! K+
+  else if (id == 321)
+  {  //! K+
 
     hiparnt_.ihnt2[0] = 1;  // needed by HIJING
     hiparnt_.ihnt2[4] = 321;
   }
-  else if (id == -321) {  //! K-
+  else if (id == -321)
+  {  //! K-
 
     hiparnt_.ihnt2[0] = 1;  // needed by HIJING
     hiparnt_.ihnt2[4] = -321;
   }
-  else {
+  else
+  {
     G4cout << " Sorry, No definition for PROJECTLE for HIJING::" << id << "found" << G4endl;
 
     // AND->
@@ -307,7 +317,8 @@ G4HadFinalState* G4HIJING_Model::ApplyYourself(const G4HadProjectile& theTrack,
 
   ///////////////////////// initialise/////////////////////
 
-  if (CurrentEvent == 0) {
+  if (CurrentEvent == 0)
+  {
     G4cout << "\n initialise HIJING, wait-------" << G4endl;
 
     G4cout << "\n" << G4endl;
@@ -330,14 +341,16 @@ G4HadFinalState* G4HIJING_Model::ApplyYourself(const G4HadProjectile& theTrack,
 
   //----------------------------------------------
 
-  do {
+  do
+  {
     G4cout << "HIJING_Model running-------------" << G4endl;
 
     hijing_(&bmin, &bmax);
 
     Nproduce = himain1_.natt;  // no of produced particles
 
-    if (Nproduce < 2) {
+    if (Nproduce < 2)
+    {
       G4cout << "===============Warning=====================================" << G4endl;
       G4cout << "-----------------------------------------------------------" << G4endl;
       G4cout << "Number of produced particles is very low:  " << himain1_.natt << G4endl;
@@ -350,7 +363,8 @@ G4HadFinalState* G4HIJING_Model::ApplyYourself(const G4HadProjectile& theTrack,
   G4double BB = hiparnt_.hint1[18];  // impact parameter HINT1(19)
   //     cout<<"HIJING=====impact parameter= "<<BB<<endl;
 
-  for (G4int i = 0; i < Nproduce; i++) {
+  for (G4int i = 0; i < Nproduce; i++)
+  {
     G4int pid = himain2_.katt[0][i];
 
     // Particle is a final state secondary and not a nucleus.
@@ -369,7 +383,8 @@ G4HadFinalState* G4HIJING_Model::ApplyYourself(const G4HadProjectile& theTrack,
     //         G4int chg_HIJ=luchge_ (&pid);
     //        if (chg_HIJ==0) continue;
 
-    if (pd) {
+    if (pd)
+    {
       // units are in MeV/c for G4
 
       G4double px = himain2_.patt[0][i] * GeV;
@@ -400,7 +415,8 @@ G4HadFinalState* G4HIJING_Model::ApplyYourself(const G4HadProjectile& theTrack,
   //
 
   //=======================================================================
-  if (verbose >= 3) {
+  if (verbose >= 3)
+  {
     //
     G4double TotalEafter = 0.0;
     G4ThreeVector TotalPafter;
@@ -408,7 +424,8 @@ G4HadFinalState* G4HIJING_Model::ApplyYourself(const G4HadProjectile& theTrack,
     G4int baryon = 0;
     G4int nSecondaries = theResult.GetNumberOfSecondaries();
 
-    for (G4int j = 0; j < nSecondaries; j++) {
+    for (G4int j = 0; j < nSecondaries; j++)
+    {
       TotalEafter += theResult.GetSecondary(j)->GetParticle()->GetTotalEnergy() / GeV;
 
       TotalPafter += theResult.GetSecondary(j)->GetParticle()->GetMomentum() / GeV;
@@ -441,7 +458,8 @@ G4HadFinalState* G4HIJING_Model::ApplyYourself(const G4HadProjectile& theTrack,
            << " GeV/c" << G4endl;
     G4cout << "----------------------------------------" << G4endl;
 
-    if (verbose >= 4) {
+    if (verbose >= 4)
+    {
       G4cout << "Total charge before collision  = " << (ZP + ZT)  //
              << G4endl;
       G4cout << "Total charge after collision    = " << charge << G4endl;

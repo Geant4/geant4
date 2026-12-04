@@ -26,8 +26,8 @@
 /// \file ActionInitialization.hh
 /// \brief Definition of the ActionInitialization class
 
-#ifndef ActionInitialization_h
-#define ActionInitialization_h 1
+#ifndef ACTIONINITIALIZATION_H
+#define ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
@@ -38,16 +38,14 @@ class PhysicsList;
 
 class ActionInitialization : public G4VUserActionInitialization
 {
-public:
-  ActionInitialization() = default;
-  ~ActionInitialization() override = default;
+  public:
+    ActionInitialization() = default;
+    ~ActionInitialization() override = default;
 
-  void BuildForMaster() const override;
-  void Build() const override;
-
+    void BuildForMaster() const override;
+    void Build() const override;
 };
 
 //.....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 #endif
-

@@ -72,4 +72,3 @@ foreach(_script ${DICOM_MACROS})
     ${PROJECT_BINARY_DIR}/${_script}
     COPYONLY)
 endforeach()
-

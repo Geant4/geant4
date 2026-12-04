@@ -250,7 +250,7 @@ ProtareSingle::ProtareSingle( Construction::Settings const &a_construction, std:
  ***********************************************************************************************************/
 
 ProtareSingle::ProtareSingle( Construction::Settings const &a_construction, HAPI::Node const &a_node, PoPI::Database const &a_pops,
-                ParticleSubstitution const &a_particleSubstitution, std::vector<std::string> const &a_libraries, 
+                ParticleSubstitution const &a_particleSubstitution, std::vector<std::string> const &a_libraries,
                 LUPI_maybeUnused std::string const &a_interaction, bool a_targetRequiredInGlobalPoPs, bool a_requiredInPoPs ) :
         Protare( ),
         m_doc( nullptr ),
@@ -258,6 +258,7 @@ ProtareSingle::ProtareSingle( Construction::Settings const &a_construction, HAPI
         m_numberOfLazyParsingHelperForms( 0 ),
         m_numberOfLazyParsingHelperFormsReplaced( 0 ),
         m_libraries( a_libraries ),
+        m_decayPositronium( a_construction.decayPositronium( ) ),
         m_pointwiseAverageProductEnergy( GIDI_averageEnergyChars, GIDI_labelChars ) {
 
     SetupInfo setupInfo( this );
@@ -307,6 +308,9 @@ void ProtareSingle::initialize( ) {
 
     m_photoAtomicIncoherentDoppler.setAncestor( this );
     m_photoAtomicIncoherentDoppler.setMoniker( GIDI_LLNL_photoAtomicIncoherentDoppler_Chars );
+
+    m_thickTargetBremsstrahlung.setAncestor( this );
+    m_thickTargetBremsstrahlung.setMoniker( GIDI_LLNL_thickTargetBremsstrahlung_Chars );
 
     m_pointwiseAverageProductEnergy.setAncestor( this );
     m_GRIN_continuumGammas = nullptr;
@@ -480,6 +484,9 @@ void ProtareSingle::initialize( Construction::Settings const &a_construction, HA
                         }
                     }
                 }
+            }
+            else if( label == GIDI_LLNL_thickTargetBremsstrahlung_Chars ) {
+                m_thickTargetBremsstrahlung.parse( a_construction, child1, a_setupInfo, nullptr );
             }
             else if( label == GIDI_LLNL_pointwiseAverageProductEnergies ) {
                 m_pointwiseAverageProductEnergy.parse( a_construction, child1.child( GIDI_averageEnergyChars ), a_setupInfo, a_pops, 
@@ -741,6 +748,35 @@ Styles::TemperatureInfos ProtareSingle::temperatures( ) const {
     std::sort( temperature_infos.begin( ), temperature_infos.end( ), sortTemperatures );
 
     return( temperature_infos );
+}
+
+/* *********************************************************************************************************//**
+ * This method returns a list of pointers, with each pointer being a **Suite** to a list of **Transportable**
+ * instances.
+ *
+ * @return                  A std::vector of GIDI::Suite const pointers.
+ ***********************************************************************************************************/
+
+std::vector<GIDI::Suite const *> ProtareSingle::listOfTransportableSuites( ) const {
+
+    std::vector<GIDI::Suite const *> listOfTransportables;
+
+    for( std::size_t i1 = 0; i1 < m_styles.size( ); ++i1 ) {
+        Styles::Base const *style1 = m_styles.get<Styles::Base>( i1 );
+
+        if( style1->moniker( ) == GIDI_heatedMultiGroupStyleChars ) {
+            Styles::HeatedMultiGroup const *style2 = static_cast<Styles::HeatedMultiGroup const *>( style1 );
+            Suite const &transportables = style2->transportables( );
+            listOfTransportables.push_back( &transportables); }
+        else if( style1->moniker( ) == GIDI_multiGroupStyleChars ) {
+            Styles::MultiGroup const *style2 = static_cast<Styles::MultiGroup const *>( style1 );
+            listOfTransportables.push_back( &(style2->transportables( )) );
+        }
+
+        if( listOfTransportables.size( ) > 0 ) break;           // This is a kludge for now as need to check if others are the same or difference.
+    }
+
+    return( listOfTransportables );
 }
 
 /* *********************************************************************************************************//**

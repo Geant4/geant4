@@ -23,79 +23,100 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-// Authors: Susanna Guatelli and Francesco Romano
-// susanna@uow.edu.au, francesco.romano@ct.infn.it
+// Authors: Susanna Guatelli, Francesco Romano and Giuliana Milluzzo
+// susanna@uow.edu.au, francesco.romano@ct.infn.it, giuliana.milluzzo@ct.infn.it
 //
 // Adapted from Hadrontherapy example
 // by Jacopo Magini: j.magini@surrey.ac.uk
 
-#ifndef DetectorMessenger_h
-#define DetectorMessenger_h 1
-
-#include "globals.hh"
-#include "G4UImessenger.hh"
-#include "G4String.hh"
+#ifndef DETECTORMESSENGER_H
+#define DETECTORMESSENGER_H
 
 #include "AnalysisManager.hh"
+
+#include "G4String.hh"
+#include "G4UImessenger.hh"
+#include "globals.hh"
 
 class G4UIdirectory;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithAString;
 class G4UIcmdWithoutParameter;
 class G4UIcmdWithABool;
+class G4UIcmdWithAnInteger;
 
-class DetectorMessenger: public G4UImessenger
+class DetectorMessenger : public G4UImessenger
 {
-public:
-  DetectorMessenger(AnalysisManager* analysis);
-  ~DetectorMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-  
-  // functions to read parameters
-  G4String GetDetectorType() { return detectorType; }
-  G4double GetDetectorSizeWidth() { return detectorWidth; }
-  G4double GetDetectorSizeThickness() { return detectorThickness; }
-  G4double GetSecondStageSizeWidth() { return secondStageWidth; }
-  G4double GetSecondStageSizeThickness() { return secondStageThickness; }
-  
-  G4bool IsPhantomEnabled() { return phantomEnabled; }
-  G4double GetDetectorPositionDepth() { return detectorDepth; }
-  
-  G4bool AreTherePendingChanges() { return geometryHasChanged; }
-    
-private:
-  G4UIdirectory* changeTheGeometryDir;      // UI directory for the geometry control
-  // subdirectories
-  G4UIdirectory* changeDetectorDimensionDir;
-  G4UIdirectory* changeDetectorPositionDir;
-  G4UIdirectory* changeSecondStageDimensionDir;
-  
-  // commands
-  G4UIcmdWithAString* changeTheDetectorCmd;
-  G4UIcmdWithADoubleAndUnit* changeDetectorSizeWidthCmd;
-  G4UIcmdWithADoubleAndUnit* changeDetectorSizeThicknessCmd;
-  G4UIcmdWithADoubleAndUnit* changeSecondStageSizeWidthCmd;
-  G4UIcmdWithADoubleAndUnit* changeSecondStageSizeThicknessCmd;
-  
-  G4UIcmdWithABool* enableWaterPhantomCmd;
-  
-  G4UIcmdWithADoubleAndUnit* changeDetectorPositionDepthCmd;
-  
-  G4UIcmdWithoutParameter *applyChangesToGeometryCmd;	// applies changes to detector
-  
-  // parameters to store
-  G4String detectorType;
-  G4double detectorWidth;
-  G4double detectorThickness;
-  G4double secondStageWidth;
-  G4double secondStageThickness;
-  G4bool phantomEnabled;
-  G4double detectorDepth;
-  
-  G4bool geometryHasChanged;
-  
-  AnalysisManager* analysis;
+  public:
+    DetectorMessenger(AnalysisManager* analysis);
+    ~DetectorMessenger();
+
+    void SetNewValue(G4UIcommand*, G4String);
+
+    // functions to read parameters
+    G4String GetDetectorType() { return detectorType; }
+    G4double GetDetectorSizeWidth() { return detectorWidth; }
+    G4double GetDetectorSizeThickness() { return detectorThickness; }
+    G4double GetSecondStageSizeWidth() { return secondStageWidth; }
+    G4double GetSecondStageSizeThickness() { return secondStageThickness; }
+    G4int GetNumSV_X() { return numSV_X; }
+    G4int GetNumSV_Y() { return numSV_Y; }
+    G4int GetNumPMMABlocksX() { return numPMMABlocksX; }
+    G4int GetNumPMMABlocksY() { return numPMMABlocksY; }
+    G4double GetSV_Xspacing() { return SV_Xspacing; }
+    G4double GetSV_Yspacing() { return SV_Yspacing; }
+    G4double GetBlockGapX() { return blockGapX; }
+    G4double GetBlockGapY() { return blockGapY; }
+    G4bool IsPhantomEnabled() { return phantomEnabled; }
+    G4double GetDetectorPositionDepth() { return detectorDepth; }
+
+    G4bool AreTherePendingChanges() { return geometryHasChanged; }
+
+  private:
+    G4UIdirectory* changeTheGeometryDir;  // UI directory for the geometry control
+    // subdirectories
+    G4UIdirectory* changeDetectorDimensionDir;
+    G4UIdirectory* changeDetectorPositionDir;
+    G4UIdirectory* changeSecondStageDimensionDir;
+    G4UIdirectory* siliconArrayDir;
+
+    // commands
+    G4UIcmdWithAString* changeTheDetectorCmd;
+    G4UIcmdWithADoubleAndUnit* changeDetectorSizeWidthCmd;
+    G4UIcmdWithADoubleAndUnit* changeDetectorSizeThicknessCmd;
+    G4UIcmdWithADoubleAndUnit* changeSecondStageSizeWidthCmd;
+    G4UIcmdWithADoubleAndUnit* changeSecondStageSizeThicknessCmd;
+    G4UIcmdWithAnInteger* setNumSV_XCmd;
+    G4UIcmdWithAnInteger* setNumSV_YCmd;
+    G4UIcmdWithAnInteger* setNumPMMABlocksXCmd;
+    G4UIcmdWithAnInteger* setNumPMMABlocksYCmd;
+    G4UIcmdWithADoubleAndUnit* setSV_XspacingCmd;
+    G4UIcmdWithADoubleAndUnit* setSV_YspacingCmd;
+    G4UIcmdWithADoubleAndUnit* setBlockGapXCmd;
+    G4UIcmdWithADoubleAndUnit* setBlockGapYCmd;
+    G4UIcmdWithABool* enableWaterPhantomCmd;
+
+    G4UIcmdWithADoubleAndUnit* changeDetectorPositionDepthCmd;
+    G4UIcmdWithoutParameter* applyChangesToGeometryCmd;  // applies changes to detector
+
+    // parameters to store
+    G4String detectorType;
+    G4double detectorWidth;
+    G4double detectorThickness;
+    G4double secondStageWidth;
+    G4double secondStageThickness;
+    G4bool phantomEnabled;
+    G4double detectorDepth;
+    G4int numSV_X;
+    G4int numSV_Y;
+    G4int numPMMABlocksX;
+    G4int numPMMABlocksY;
+    G4double SV_Xspacing;
+    G4double SV_Yspacing;
+    G4double blockGapX;
+    G4double blockGapY;
+    G4bool geometryHasChanged;
+
+    AnalysisManager* analysis;
 };
 #endif
-

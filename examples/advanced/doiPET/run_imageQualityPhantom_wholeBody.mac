@@ -2,7 +2,7 @@
 
 ########### Image Quality Phantom ####################
 #choose the type of phantom
-/changePhantom/setPhantom NEMA_imageQualityPhantom_wholeBody 
+/changePhantom/setPhantom NEMA_imageQualityPhantom_wholeBody
 
 #set the activity in the phantom
 /change/Activity 3840000 becquerel #3840000 becquerel
@@ -25,7 +25,7 @@
 /gps/energy 0 keV
 /gps/pos/type Volume
 /gps/pos/shape Sphere
-/gps/pos/centre 28.6 49.5367 0  mm 
+/gps/pos/centre 28.6 49.5367 0  mm
 /gps/pos/radius 5 mm
 /gps/ang/type iso
 
@@ -35,7 +35,7 @@
 /gps/energy 0 keV
 /gps/pos/type Volume
 /gps/pos/shape Sphere
-/gps/pos/centre -28.6 49.5367 0  mm 
+/gps/pos/centre -28.6 49.5367 0  mm
 /gps/pos/radius 6.5 mm
 /gps/ang/type iso
 
@@ -46,18 +46,18 @@
 /gps/energy 0 keV
 /gps/pos/type Volume
 /gps/pos/shape Sphere
-/gps/pos/centre -57.2 0 0  mm 
+/gps/pos/centre -57.2 0 0  mm
 /gps/pos/radius 8.5 mm
 /gps/ang/type iso
 
 
-#hotsphere4, diameter = 22 mm 
+#hotsphere4, diameter = 22 mm
 /gps/source/add 31.944
 /gps/ion 9 18 0 0 # F-18
 /gps/energy 0 keV
 /gps/pos/type Volume
 /gps/pos/shape Sphere
-/gps/pos/centre -28.6 -49.5367 0  mm 
+/gps/pos/centre -28.6 -49.5367 0  mm
 /gps/pos/radius 11 mm
 /gps/ang/type iso
 
@@ -71,7 +71,7 @@
 /gps/pos/shape Cylinder
 
 #The body phantom is shifted as discribed in the NEMA standard
-/gps/pos/centre 0 -35 -23 mm 
+/gps/pos/centre 0 -35 -23 mm
 /gps/pos/radius 147 mm
 /gps/pos/halfz  88.5 mm
 /gps/ang/type iso
@@ -80,22 +80,19 @@
 ########## activity for test phantom (line source) ###########
 #the same intensity as body phantom
 
-/gps/source/add 31579.9 
+/gps/source/add 31579.9
 /gps/particle ion
 /gps/ion 9 18 0 0 # F-18
 /gps/pos/type Volume
 /gps/pos/shape Cylinder
 
 #The line source shifted by +418 mm in z direction and 45 mm in the y direction toward the patient bed
-/gps/pos/centre 0 -45 432.5 mm 
+/gps/pos/centre 0 -45 432.5 mm
 /gps/pos/radius 1.6 mm
 /gps/pos/halfz  350 mm
 /gps/ang/type iso
 
 
-#/random/setSeeds  1 2 
+#/random/setSeeds  1 2
 
 /run/beamOn 10000
-
-
-

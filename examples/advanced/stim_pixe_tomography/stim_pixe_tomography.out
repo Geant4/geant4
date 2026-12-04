@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -33,16 +33,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -149,7 +145,7 @@ PhysicsList::AddPhysicsList: <binary_ion>
           ElmMassFraction:  12.19 %  ElmAbundance   6.15 % 
 
 
- The  WORLD   is made of 80 um  of G4_Galactic. The transverse size (YZ) of the world is 80 um 
+ The  WORLD   is made of 160 um  of G4_Galactic. The transverse size (YZ) of the world is 160 um 
  The ABSORBER is made of 40 um  of Body_10times. The transverse size (YZ) is 40 um 
  X position of the middle of the absorber 0 fm 
 ### HadronInelasticQBBC Construct Process:
@@ -178,7 +174,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -372,6 +367,7 @@ hBrems:  for proton  XStype:1  SubType=3
       Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
                hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+      ===== Limit on energy threshold has been applied 
 
 hPairProd:  for proton  XStype:1  SubType=4
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -390,6 +386,32 @@ nuclearStopping:  for proton applyCuts:1  SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV  deltaVI
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV  deltaVI
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV  deltaVI
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV  deltaVI
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -403,6 +425,23 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
     LindhardSorensen : Emin=    0 eV  Emax=  100 TeV  deltaVI
 
 nuclearStopping:  for GenericIon applyCuts:1  SubType=8 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+nuclearStopping:  for He3 applyCuts:1  SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
 
@@ -423,6 +462,45 @@ nuclearStopping:  for alpha applyCuts:1  SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
 
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV  deltaVI
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
+
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
         WentzelVIUni : Emin=    0 eV  Emax=  100 TeV Nbins=240 100 eV  - 100 TeV
@@ -441,6 +519,7 @@ hBrems:  for anti_proton  XStype:1  SubType=3
       Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
                hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+      ===== Limit on energy threshold has been applied 
 
 hPairProd:  for anti_proton  XStype:1  SubType=4
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -454,6 +533,32 @@ CoulombScat:  for anti_proton XStype:1 applyCuts:1  SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -473,6 +578,7 @@ hBrems:  for kaon+  XStype:1  SubType=3
       Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
                hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+      ===== Limit on energy threshold has been applied 
 
 hPairProd:  for kaon+  XStype:1  SubType=4
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -505,6 +611,7 @@ hBrems:  for kaon-  XStype:1  SubType=3
       Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
                hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+      ===== Limit on energy threshold has been applied 
 
 hPairProd:  for kaon-  XStype:1  SubType=4
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -537,6 +644,7 @@ muBrems:  for mu+  XStype:1  SubType=3
       Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
               MuBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+      ===== Limit on energy threshold has been applied 
 
 muPairProd:  for mu+  XStype:1  SubType=4
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -569,6 +677,7 @@ muBrems:  for mu-  XStype:1  SubType=3
       Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
               MuBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+      ===== Limit on energy threshold has been applied 
 
 muPairProd:  for mu-  XStype:1  SubType=4
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -601,6 +710,7 @@ hBrems:  for pi+  XStype:1  SubType=3
       Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
                hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+      ===== Limit on energy threshold has been applied 
 
 hPairProd:  for pi+  XStype:1  SubType=4
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -633,6 +743,7 @@ hBrems:  for pi-  XStype:1  SubType=3
       Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
                hBrem : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+      ===== Limit on energy threshold has been applied 
 
 hPairProd:  for pi-  XStype:1  SubType=4
       dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
@@ -646,6 +757,32 @@ CoulombScat:  for pi- XStype:1 applyCuts:1  SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV  deltaVI
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV  deltaVI
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -868,7 +1005,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -886,14 +1023,14 @@ Max 2J for sampling of angular correlations         10
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -907,7 +1044,7 @@ Projection_index 0 Slice_index 0 Pixel_index 0
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.000325s Sys=0.000000s
+  User=0.000000s Real=0.000334s Sys=0.000000s
 /gps/direction 1.000000 0.000000 0.000000
 /gps/pos/centre -36.000000 -14.400000 0.000000 um
 /run/beamOn 20
@@ -916,14 +1053,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -937,7 +1074,7 @@ Projection_index 0 Slice_index 0 Pixel_index 1
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.003140s Sys=0.000000s
+  User=0.000000s Real=0.003298s Sys=0.000000s
 /gps/direction 1.000000 0.000000 0.000000
 /gps/pos/centre -36.000000 0.000000 0.000000 um
 /run/beamOn 20
@@ -946,14 +1083,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -967,7 +1104,7 @@ Projection_index 0 Slice_index 0 Pixel_index 2
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.010000s Real=0.003012s Sys=0.000000s
+  User=0.000000s Real=0.002937s Sys=0.000000s
 /gps/direction 1.000000 0.000000 0.000000
 /gps/pos/centre -36.000000 14.400000 0.000000 um
 /run/beamOn 20
@@ -976,14 +1113,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -997,7 +1134,7 @@ Projection_index 0 Slice_index 0 Pixel_index 3
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.003065s Sys=0.000000s
+  User=0.010000s Real=0.003041s Sys=0.000000s
 /gps/direction 1.000000 0.000000 0.000000
 /gps/pos/centre -36.000000 28.800000 0.000000 um
 /run/beamOn 20
@@ -1006,14 +1143,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1027,7 +1164,7 @@ Projection_index 0 Slice_index 0 Pixel_index 4
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.000055s Sys=0.000000s
+  User=0.000000s Real=0.000046s Sys=0.000000s
 /gps/direction 0.809017 0.587785 0.000000
 /gps/pos/centre -12.196397 -44.459959 0.000000 um
 /run/beamOn 20
@@ -1036,14 +1173,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1057,7 +1194,7 @@ Projection_index 1 Slice_index 0 Pixel_index 0
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.000049s Sys=0.000000s
+  User=0.000000s Real=0.000041s Sys=0.000000s
 /gps/direction 0.809017 0.587785 0.000000
 /gps/pos/centre -20.660504 -32.810114 0.000000 um
 /run/beamOn 20
@@ -1066,14 +1203,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1087,7 +1224,7 @@ Projection_index 1 Slice_index 0 Pixel_index 1
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.002060s Sys=0.000000s
+  User=0.000000s Real=0.002037s Sys=0.000000s
 /gps/direction 0.809017 0.587785 0.000000
 /gps/pos/centre -29.124612 -21.160269 0.000000 um
 /run/beamOn 20
@@ -1096,14 +1233,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1117,7 +1254,7 @@ Projection_index 1 Slice_index 0 Pixel_index 2
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.010000s Real=0.003510s Sys=0.000000s
+  User=0.000000s Real=0.003902s Sys=0.000000s
 /gps/direction 0.809017 0.587785 0.000000
 /gps/pos/centre -37.588719 -9.510424 0.000000 um
 /run/beamOn 20
@@ -1126,14 +1263,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1147,7 +1284,7 @@ Projection_index 1 Slice_index 0 Pixel_index 3
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.002050s Sys=0.000000s
+  User=0.010000s Real=0.002132s Sys=0.000000s
 /gps/direction 0.809017 0.587785 0.000000
 /gps/pos/centre -46.052827 2.139420 0.000000 um
 /run/beamOn 20
@@ -1156,14 +1293,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1177,7 +1314,7 @@ Projection_index 1 Slice_index 0 Pixel_index 4
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.000045s Sys=0.000000s
+  User=0.000000s Real=0.000047s Sys=0.000000s
 /gps/direction 0.309017 0.951057 0.000000
 /gps/pos/centre 16.265816 -43.137724 0.000000 um
 /run/beamOn 20
@@ -1186,14 +1323,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1207,7 +1344,7 @@ Projection_index 2 Slice_index 0 Pixel_index 0
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.000042s Sys=0.000000s
+  User=0.000000s Real=0.000041s Sys=0.000000s
 /gps/direction 0.309017 0.951057 0.000000
 /gps/pos/centre 2.570602 -38.687879 0.000000 um
 /run/beamOn 20
@@ -1216,14 +1353,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1237,7 +1374,7 @@ Projection_index 2 Slice_index 0 Pixel_index 1
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.002867s Sys=0.000000s
+  User=0.000000s Real=0.002987s Sys=0.000000s
 /gps/direction 0.309017 0.951057 0.000000
 /gps/pos/centre -11.124612 -34.238035 0.000000 um
 /run/beamOn 20
@@ -1246,14 +1383,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1267,7 +1404,7 @@ Projection_index 2 Slice_index 0 Pixel_index 2
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.003019s Sys=0.000000s
+  User=0.000000s Real=0.002918s Sys=0.000000s
 /gps/direction 0.309017 0.951057 0.000000
 /gps/pos/centre -24.819826 -29.788190 0.000000 um
 /run/beamOn 20
@@ -1276,14 +1413,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1297,7 +1434,7 @@ Projection_index 2 Slice_index 0 Pixel_index 3
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.010000s Real=0.002751s Sys=0.000000s
+  User=0.000000s Real=0.002758s Sys=0.000000s
 /gps/direction 0.309017 0.951057 0.000000
 /gps/pos/centre -38.515039 -25.338345 0.000000 um
 /run/beamOn 20
@@ -1306,14 +1443,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1327,7 +1464,7 @@ Projection_index 2 Slice_index 0 Pixel_index 4
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.000046s Sys=0.000000s
+  User=0.000000s Real=0.000049s Sys=0.000000s
 /gps/direction -0.309017 0.951057 0.000000
 /gps/pos/centre 38.515039 -25.338345 0.000000 um
 /run/beamOn 20
@@ -1336,14 +1473,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1357,7 +1494,7 @@ Projection_index 3 Slice_index 0 Pixel_index 0
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.000043s Sys=0.000000s
+  User=0.010000s Real=0.000041s Sys=0.000000s
 /gps/direction -0.309017 0.951057 0.000000
 /gps/pos/centre 24.819826 -29.788190 0.000000 um
 /run/beamOn 20
@@ -1366,14 +1503,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1387,7 +1524,7 @@ Projection_index 3 Slice_index 0 Pixel_index 1
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.002828s Sys=0.000000s
+  User=0.000000s Real=0.002996s Sys=0.000000s
 /gps/direction -0.309017 0.951057 0.000000
 /gps/pos/centre 11.124612 -34.238035 0.000000 um
 /run/beamOn 20
@@ -1396,14 +1533,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1417,7 +1554,7 @@ Projection_index 3 Slice_index 0 Pixel_index 2
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.002954s Sys=0.000000s
+  User=0.000000s Real=0.003885s Sys=0.000000s
 /gps/direction -0.309017 0.951057 0.000000
 /gps/pos/centre -2.570602 -38.687879 0.000000 um
 /run/beamOn 20
@@ -1426,14 +1563,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1447,7 +1584,7 @@ Projection_index 3 Slice_index 0 Pixel_index 3
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.002738s Sys=0.000000s
+  User=0.000000s Real=0.002941s Sys=0.000000s
 /gps/direction -0.309017 0.951057 0.000000
 /gps/pos/centre -16.265816 -43.137724 0.000000 um
 /run/beamOn 20
@@ -1456,14 +1593,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1477,7 +1614,7 @@ Projection_index 3 Slice_index 0 Pixel_index 4
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.010000s Real=0.000045s Sys=0.000000s
+  User=0.000000s Real=0.000046s Sys=0.000000s
 /gps/direction -0.809017 0.587785 0.000000
 /gps/pos/centre 46.052827 2.139420 0.000000 um
 /run/beamOn 20
@@ -1486,14 +1623,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1507,7 +1644,7 @@ Projection_index 4 Slice_index 0 Pixel_index 0
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.000049s Sys=0.000000s
+  User=0.000000s Real=0.000041s Sys=0.000000s
 /gps/direction -0.809017 0.587785 0.000000
 /gps/pos/centre 37.588719 -9.510424 0.000000 um
 /run/beamOn 20
@@ -1516,14 +1653,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1537,7 +1674,7 @@ Projection_index 4 Slice_index 0 Pixel_index 1
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.002081s Sys=0.000000s
+  User=0.010000s Real=0.002200s Sys=0.000000s
 /gps/direction -0.809017 0.587785 0.000000
 /gps/pos/centre 29.124612 -21.160269 0.000000 um
 /run/beamOn 20
@@ -1546,14 +1683,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1567,7 +1704,7 @@ Projection_index 4 Slice_index 0 Pixel_index 2
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.003578s Sys=0.000000s
+  User=0.000000s Real=0.003878s Sys=0.000000s
 /gps/direction -0.809017 0.587785 0.000000
 /gps/pos/centre 20.660504 -32.810114 0.000000 um
 /run/beamOn 20
@@ -1576,14 +1713,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1597,7 +1734,7 @@ Projection_index 4 Slice_index 0 Pixel_index 3
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.002176s Sys=0.000000s
+  User=0.000000s Real=0.002033s Sys=0.000000s
 /gps/direction -0.809017 0.587785 0.000000
 /gps/pos/centre 12.196397 -44.459959 0.000000 um
 /run/beamOn 20
@@ -1606,14 +1743,14 @@ Run Summary
 
 Index : 0     used in the geometry : Yes
  Material : G4_Galactic
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
 
 Index : 1     used in the geometry : Yes
  Material : Body_10times
- Range cuts        :  gamma  10 Ang    e-  10 Ang    e+  10 Ang proton 10 Ang
+ Range cuts        :  gamma  1 nm     e-  1 nm     e+  1 nm  proton 1 nm 
  Energy thresholds :  gamma  900 eV     e-  900 eV     e+  900 eV  proton 100 meV
  Region(s) which use this couple : 
     DefaultRegionForTheWorld
@@ -1627,10 +1764,10 @@ Projection_index 4 Slice_index 0 Pixel_index 4
  Run terminated.
 Run Summary
   Number of events processed : 20
-  User=0.000000s Real=0.000046s Sys=0.000000s
+  User=0.000000s Real=0.000054s Sys=0.000000s
 Graphics systems deleted.
 Visualization Manager deleting...
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 9 of which, static: 0
-Dynamic pools deleted: 9 / Total memory freed: 0.042 MB
+Dynamic pools deleted: 9 / Total memory freed: 0.041 MB
 ============================================================

@@ -24,39 +24,43 @@
 // ********************************************************************
 //
 
-#ifndef eRositaPrimaryGeneratorAction_h
-#define eRositaPrimaryGeneratorAction_h 1
+#ifndef EROSITAPRIMARYGENERATORACTION_H
+#define EROSITAPRIMARYGENERATORACTION_H
 
-#include "globals.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"
+#include "globals.hh"
 
 class G4Event;
 class G4ParticleGun;
 
-class eRositaPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction {
-public:
+class eRositaPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
+{
+  public:
     explicit eRositaPrimaryGeneratorAction();
 
     ~eRositaPrimaryGeneratorAction() override;
 
     void GeneratePrimaries(G4Event* event) override;
 
-private:
+  private:
     G4ParticleGun* particleGun;
 
-    G4double positionX; // x position of a vertex
+    G4double positionX;  // x position of a vertex
 
-    G4double positionY; // y position of a vertex
+    G4double positionY;  // y position of a vertex
 
-    G4double positionZ; // z position of a vertex
+    G4double positionZ;  // z position of a vertex
 
     static constexpr auto INITIAL_MOMENTUM_DIRECTION_X{0.0};
-    G4double momentumDirectionX{INITIAL_MOMENTUM_DIRECTION_X}; // x component of initial momentum vector
+    G4double momentumDirectionX{
+      INITIAL_MOMENTUM_DIRECTION_X};  // x component of initial momentum vector
 
     static constexpr auto INITIAL_MOMENTUM_DIRECTION_Y{-0.5};
-    G4double momentumDirectionY{INITIAL_MOMENTUM_DIRECTION_Y}; // y component of initial momentum vector
+    G4double momentumDirectionY{
+      INITIAL_MOMENTUM_DIRECTION_Y};  // y component of initial momentum vector
 
     static constexpr auto INITIAL_MOMENTUM_DIRECTION_Z{-1.0};
-    G4double momentumDirectionZ{INITIAL_MOMENTUM_DIRECTION_Z}; // z component of initial momentum vector
+    G4double momentumDirectionZ{
+      INITIAL_MOMENTUM_DIRECTION_Z};  // z component of initial momentum vector
 };
 #endif

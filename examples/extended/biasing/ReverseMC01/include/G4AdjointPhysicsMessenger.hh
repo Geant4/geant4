@@ -42,8 +42,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef G4AdjointPhysicsMessenger_h
-#define G4AdjointPhysicsMessenger_h 1
+#ifndef G4ADJOINTPHYSICSMESSENGER_H
+#define G4ADJOINTPHYSICSMESSENGER_H
 #include "G4UImessenger.hh"
 #include "globals.hh"
 class G4AdjointPhysicsList;

@@ -77,7 +77,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
 G4bool PrimaryGeneratorAction::Notify(G4ApplicationState requestedState)
 {
-  if (requestedState == G4State_Idle) {
+  if (requestedState == G4State_Idle)
+  {
     if (fpParticleGun != 0) return true;
 
     fpParticleGun = new G4ParticleGun(1);

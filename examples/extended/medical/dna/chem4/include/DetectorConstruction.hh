@@ -35,8 +35,8 @@
 //
 //
 
-#ifndef CHEM4_DetectorConstruction_h
-#define CHEM4_DetectorConstruction_h 1
+#ifndef CHEM4_DETECTORCONSTRUCTION_H
+#define CHEM4_DETECTORCONSTRUCTION_H
 
 #include "ScoreSpecies.hh"
 

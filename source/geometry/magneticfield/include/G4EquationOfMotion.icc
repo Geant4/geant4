@@ -28,6 +28,8 @@
 // Author: John Apostolakis (CERN), 1998
 // -------------------------------------------------------------------
 
+#include "G4FieldPropagationStats.hh"
+
 inline const G4Field* G4EquationOfMotion::GetFieldObj() const
 {
   return itsField;
@@ -45,11 +47,13 @@ inline void G4EquationOfMotion::SetFieldObj(G4Field* pField)
 
 inline void G4EquationOfMotion::GetFieldValue(const G4double Point[4], G4double Field[]) const
 {
+  G4FieldPropagationStats::CountFieldEvaluation();
   itsField->GetFieldValue(Point, Field);
 }
 
 inline void G4EquationOfMotion::RightHandSide(const G4double y[], G4double dydx[]) const
 {
+  G4FieldPropagationStats::CountRHSEvaluation();
   G4double Field[G4Field::MAX_NUMBER_OF_COMPONENTS];
   G4double PositionAndTime[4];
 
@@ -67,6 +71,7 @@ inline void G4EquationOfMotion::RightHandSide(const G4double y[], G4double dydx[
 inline void G4EquationOfMotion::EvaluateRhsReturnB(const G4double y[], G4double dydx[],
                                                    G4double Field[]) const
 {
+  G4FieldPropagationStats::CountRHSEvaluation();
   G4double PositionAndTime[4];
 
   // Position

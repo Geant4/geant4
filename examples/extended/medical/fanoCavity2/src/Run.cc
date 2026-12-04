@@ -163,7 +163,8 @@ Run::Run(DetectorConstruction* det, PrimaryGeneratorAction* kin, bool isMaster)
   // histograms
   //
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  if (analysisManager->IsActive()) {
+  if (analysisManager->IsActive())
+  {
     analysisManager->OpenFile();
   }
 }
@@ -236,7 +237,8 @@ void Run::EndOfRun()
   // frequency of processes
   //
   G4cout << "\n Process calls frequency --->";
-  for (size_t i = 0; i < fProcCounter->size(); i++) {
+  for (size_t i = 0; i < fProcCounter->size(); i++)
+  {
     G4String procName = (*fProcCounter)[i]->GetName();
     G4int count = (*fProcCounter)[i]->GetCounter();
     G4cout << "  " << procName << "= " << count;
@@ -329,7 +331,8 @@ void Run::EndOfRun()
   G4cout.precision(prec);
 
   // delete and remove all contents in fProcCounter
-  while (fProcCounter->size() > 0) {
+  while (fProcCounter->size() > 0)
+  {
     OneProcessCount* aProcCount = fProcCounter->back();
     fProcCounter->pop_back();
     delete aProcCount;
@@ -368,7 +371,8 @@ void Run::Merge(const G4Run* run)
 
   // Merge ProcessCount varaibles
   std::vector<OneProcessCount*>::iterator it;
-  for (it = localRun->fProcCounter->begin(); it != localRun->fProcCounter->end(); it++) {
+  for (it = localRun->fProcCounter->begin(); it != localRun->fProcCounter->end(); it++)
+  {
     OneProcessCount* process = *it;
     for (G4int i = 0; i < process->GetCounter(); i++)
       this->CountProcesses(process->GetName());

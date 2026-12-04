@@ -69,7 +69,8 @@ void EventAction::EndOfEventAction(const G4Event*)
 {
   // Plot nb of inelastic interactions per event
 
-  if (fNbInelastic > 0.) {
+  if (fNbInelastic > 0.)
+  {
     Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
     run->AddInelastic(fNbInelastic);
@@ -83,7 +84,8 @@ void EventAction::EndOfEventAction(const G4Event*)
 
   // Plot energy deposited per event
 
-  if (fTotalEdep > 0.) {
+  if (fTotalEdep > 0.)
+  {
     Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
     run->AddEdep(fTotalEdep);

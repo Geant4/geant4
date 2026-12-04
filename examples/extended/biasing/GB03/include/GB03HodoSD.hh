@@ -26,8 +26,8 @@
 /// \file GB03HodoSD.hh
 /// \brief Definition of the GB03HodoSD class
 
-#ifndef GB03HodoSD_h
-#define GB03HodoSD_h 1
+#ifndef GB03HODOSD_H
+#define GB03HODOSD_H
 
 #include "GB03HodoHit.hh"
 

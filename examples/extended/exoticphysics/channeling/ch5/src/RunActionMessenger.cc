@@ -31,6 +31,7 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "RunActionMessenger.hh"
+
 #include "RunAction.hh"
 
 #include "G4UIcmdWithAString.hh"
@@ -39,26 +40,29 @@
 
 RunActionMessenger::RunActionMessenger(RunAction* runaction) : G4UImessenger()
 {
-    fRunAction = runaction;
-    
-    fSetFileNameCmd = new G4UIcmdWithAString("/run/setfilenamesave",this);
-    fSetFileNameCmd->SetGuidance("Set File Name Save");
-    fSetFileNameCmd->SetParameterName("SetFileNameSave",false);
-    fSetFileNameCmd->SetDefaultValue("output");
+  fRunAction = runaction;
+
+  fSetFileNameCmd = new G4UIcmdWithAString("/run/setfilenamesave", this);
+  fSetFileNameCmd->SetGuidance("Set File Name Save");
+  fSetFileNameCmd->SetParameterName("SetFileNameSave", false);
+  fSetFileNameCmd->SetDefaultValue("output");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-RunActionMessenger::~RunActionMessenger() {delete fSetFileNameCmd;}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-void RunActionMessenger::SetNewValue(G4UIcommand* command,G4String newValue) 
+RunActionMessenger::~RunActionMessenger()
 {
-    if (command == fSetFileNameCmd) {
-        fRunAction->SetFileName(newValue);
-    }
+  delete fSetFileNameCmd;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+void RunActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
+{
+  if (command == fSetFileNameCmd)
+  {
+    fRunAction->SetFileName(newValue);
+  }
+}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

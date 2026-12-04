@@ -43,22 +43,23 @@
 
 #pragma once
 
-#include "G4VSensitiveDetector.hh"
 #include "CalorimeterHit.hh"
+
+#include "G4VSensitiveDetector.hh"
 class G4Step;
 class G4HCofThisEvent;
 
 class CalorimeterSD : public G4VSensitiveDetector
 {
- public:
-  CalorimeterSD(G4String);
-  ~CalorimeterSD() = default;
-  void Initialize(G4HCofThisEvent*) final;
-  G4bool ProcessHits(G4Step*, G4TouchableHistory*) final;
-  void EndOfEvent(G4HCofThisEvent* hitCollection) final;
+  public:
+    CalorimeterSD(G4String);
+    ~CalorimeterSD() = default;
+    void Initialize(G4HCofThisEvent*) final;
+    G4bool ProcessHits(G4Step*, G4TouchableHistory*) final;
+    void EndOfEvent(G4HCofThisEvent* hitCollection) final;
 
- private:
-  CalorimeterHitsCollection* fCalorimeterHitsCollection{ nullptr };
-  G4int fHCID{ 0 };
-  G4bool verbose{ false };
+  private:
+    CalorimeterHitsCollection* fCalorimeterHitsCollection{nullptr};
+    G4int fHCID{0};
+    G4bool verbose{false};
 };

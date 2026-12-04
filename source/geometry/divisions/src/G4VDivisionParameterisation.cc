@@ -32,7 +32,6 @@
 
 #include "G4VDivisionParameterisation.hh"
 
-#include "G4AutoDelete.hh"
 #include "G4GeometryTolerance.hh"
 #include "G4ReflectedSolid.hh"
 #include "G4RotationMatrix.hh"
@@ -40,7 +39,6 @@
 #include "G4VSolid.hh"
 
 const G4int G4VDivisionParameterisation::verbose = 5;
-G4ThreadLocal G4RotationMatrix* G4VDivisionParameterisation::fRot = nullptr;
 
 //--------------------------------------------------------------------------
 G4VDivisionParameterisation::G4VDivisionParameterisation(EAxis axis, G4int nDiv, G4double step,
@@ -87,13 +85,15 @@ G4VSolid* G4VDivisionParameterisation::ComputeSolid(const G4int i, G4VPhysicalVo
 //--------------------------------------------------------------------------
 void G4VDivisionParameterisation::ChangeRotMatrix(G4VPhysicalVolume* physVol, G4double rotZ) const
 {
-  if (fRot == nullptr)
+  // G4PVReplica owns a separate rotation matrix for each phi replica, both
+  // on the master and in every worker.  Reuse that matrix rather than
+  // replacing it with a pointer shared by all divisions in the thread.
+  if (faxis == kPhi)
   {
-    fRot = new G4RotationMatrix();
-    G4AutoDelete::Register(fRot);
+    G4RotationMatrix* rotation = physVol->GetRotation();
+    *rotation = G4RotationMatrix();
+    rotation->rotateZ(rotZ);
   }
-  fRot->rotateZ(rotZ);
-  physVol->SetRotation(fRot);
 }
 
 //--------------------------------------------------------------------------

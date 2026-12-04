@@ -27,26 +27,30 @@
 /// \file FlashRunAction.hh
 /// \brief Definition of the FlashRunAction class
 
-#ifndef FlashRunAction_h
-#define FlashRunAction_h 1
+#ifndef FLASHRUNACTION_H
+#define FLASHRUNACTION_H
 
+#include "FlashDetectorConstruction.hh"
+
+#include "G4Accumulable.hh"
 #include "G4RunManager.hh"
 #include "G4UserRunAction.hh"
 #include "globals.hh"
+
 class G4Run;
 
-class FlashRunAction : public G4UserRunAction {
-public:
-  FlashRunAction();
-  virtual ~FlashRunAction();
+class FlashRunAction : public G4UserRunAction
+{
+  public:
+    FlashRunAction();
+    virtual ~FlashRunAction();
 
-  virtual void BeginOfRunAction(const G4Run *);
-  virtual void EndOfRunAction(const G4Run *);
+    virtual void BeginOfRunAction(const G4Run*);
+    virtual void EndOfRunAction(const G4Run*);
+    void SumDose(G4double dose) { fSumDose += dose; };
 
- 
-
-private:
- 
+  private:
+    G4Accumulable<G4double> fSumDose = 0.;
 };
 
 #endif

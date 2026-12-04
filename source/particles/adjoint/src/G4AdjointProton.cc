@@ -55,13 +55,13 @@ G4AdjointProton* G4AdjointProton::Definition()
     //  static const double   proton_mass_c2 = 938.27231 * MeV;
     // clang-format off
    anInstance = new G4ParticleDefinition(
-                 name,  proton_mass_c2,       0.0*MeV,       -eplus, 
-		    1,              +1,             0,          
-		    1,              +1,             0,             
+                 name,  proton_mass_c2,       0.0*MeV,       -eplus,
+		    1,              +1,             0,
+		    1,              +1,             0,
 	     "adjoint",               0,            +1,        100002212,
 		 true,            -1.0,          nullptr,
 		false,       "adjoint_ion",             0,
-                  0.0 
+                  0.0
              );
     // clang-format on
 

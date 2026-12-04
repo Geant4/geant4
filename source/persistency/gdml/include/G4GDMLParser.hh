@@ -143,6 +143,11 @@ class G4GDMLParser
     inline void AddVolumeAuxiliary(G4GDMLAuxStructType myaux, const G4LogicalVolume* const lvol);
     inline void SetOutputFileOverwrite(G4bool flag);
 
+    inline void SetHighPrecisionExport(G4bool flag);
+    //
+    // Enables 18 significant digits for floating-point export.
+    // Disabled by default. Call before Write().
+
   private:
 
     void ImportRegions();

@@ -28,22 +28,20 @@
 
 #include "PhysicsListMessenger.hh"
 
+#include "PhysicsList.hh"
+
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
 #include "G4UIdirectory.hh"
 
-#include "PhysicsList.hh"
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PhysicsListMessenger::PhysicsListMessenger(PhysicsList* phys)
-  : G4UImessenger(), fPL(phys)
+PhysicsListMessenger::PhysicsListMessenger(PhysicsList* phys) : G4UImessenger(), fPL(phys)
 {
   fPhysDir = std::make_unique<G4UIdirectory>("/physics/");
   fPhysDir->SetGuidance("Commands to set physics models and production cuts");
 
-  fPhysicsListCmd =
-    std::make_unique<G4UIcmdWithAString>("/physics/addPhysics", this);
+  fPhysicsListCmd = std::make_unique<G4UIcmdWithAString>("/physics/addPhysics", this);
   fPhysicsListCmd->SetGuidance("Add physics list by name.");
   fPhysicsListCmd->SetParameterName("PList", false);
   fPhysicsListCmd->AvailableForStates(G4State_PreInit);
@@ -57,7 +55,8 @@ PhysicsListMessenger::~PhysicsListMessenger() = default;
 
 void PhysicsListMessenger::SetNewValue(G4UIcommand* command, G4String newVal)
 {
-  if (command == fPhysicsListCmd.get()) {
+  if (command == fPhysicsListCmd.get())
+  {
     fPL->AddPhysicsList(newVal);
   }
 }

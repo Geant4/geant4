@@ -89,18 +89,21 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   G4VPhysicalVolume* boundPV = G4PhysicalVolumeStore::GetInstance()->GetVolume("boundingPV");
 
   G4ThreeVector boundPos;
-  if (boundPV) {
+  if (boundPV)
+  {
     boundPos = boundPV->GetTranslation();
   }
 
   G4LogicalVolume* boundLV = G4LogicalVolumeStore::GetInstance()->GetVolume("BoundingLV");
 
   G4Box* boundBox = 0;
-  if (boundLV) {
+  if (boundLV)
+  {
     boundBox = dynamic_cast<G4Box*>(boundLV->GetSolid());
   }
 
-  if (boundBox) {
+  if (boundBox)
+  {
     boundXHalfLength = boundBox->GetXHalfLength();
     boundYHalfLength = boundBox->GetYHalfLength();
     boundZHalfLength = boundBox->GetZHalfLength();
@@ -130,7 +133,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
     fpParticleGun->SetParticleMomentumDirection((positionDir - positionStart).unit());
   }
-  else {
+  else
+  {
     G4cerr << "Bounding volume not found." << G4endl;
     G4cerr << "Default particle kinematic used" << G4endl;
   }

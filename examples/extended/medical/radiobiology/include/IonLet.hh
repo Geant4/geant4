@@ -26,8 +26,8 @@
 /// \file IonLet.hh
 /// \brief Definition of the RadioBio::IonLet class
 
-#ifndef RadiobiologyIonLet_HH
-#define RadiobiologyIonLet_HH
+#ifndef RADIOBIOLOGYIONLET_HH
+#define RADIOBIOLOGYIONLET_HH
 
 #include "globals.hh"
 
@@ -36,7 +36,7 @@
 namespace RadioBio
 {
 
-/// class to save and hold data for LET of different ions
+/// Stores LET-related quantities for one ion species.
 class IonLet
 {
   public:
@@ -89,8 +89,8 @@ class IonLet
   private:
     G4bool fIsPrimary = true;  // True if particle is primary
     G4int fPDGencoding = -1;  // Particle data group id for the particle
-    G4String fFullName;  // AZ[excitation energy]: like He3[1277.4], ...
-    G4String fName;  // simple name no excitation energy: He3, He4, ...
+    G4String fFullName{};  // AZ[excitation energy]: like He3[1277.4], ...
+    G4String fName{};  // simple name no excitation energy: He3, He4, ...
     G4int fZ = -1;  // atomic number
     G4int fA = -1;  // mass number
 

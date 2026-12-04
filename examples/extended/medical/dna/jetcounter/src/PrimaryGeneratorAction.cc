@@ -52,13 +52,15 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
   // only first check is important as only user can set energy to -1,
   // hopefully...
-  if (energy == -1) {  // if energy is larger than zero, then the beam is
-                       // mono-energetic if the energy is set to zero, then the
-                       // energy is randomized, based on spectrum file
+  if (energy == -1)
+  {  // if energy is larger than zero, then the beam is
+     // mono-energetic if the energy is set to zero, then the
+     // energy is randomized, based on spectrum file
     fMonoEnergetic = false;
   }
 
-  if (!fMonoEnergetic) {
+  if (!fMonoEnergetic)
+  {
     energy = GenerateParticleEnergy();
   }
 
@@ -74,7 +76,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
 G4double PrimaryGeneratorAction::GenerateParticleEnergy()
 {
-  if (fEnergySpectrum_length == 0) {  // reading the spectrum file if not loaded yet
+  if (fEnergySpectrum_length == 0)
+  {  // reading the spectrum file if not loaded yet
     std::ifstream fin(fEnergySpectrumFilename);
     G4String len, gain, offset, counts;
     fin >> len >> gain >> offset;
@@ -83,7 +86,8 @@ G4double PrimaryGeneratorAction::GenerateParticleEnergy()
     fEnergySpectrum_offset = std::stod(offset);
 
     fEnergySpectrum_counts.resize(fEnergySpectrum_length);
-    for (G4int i = 0; i < fEnergySpectrum_length; i++) {
+    for (G4int i = 0; i < fEnergySpectrum_length; i++)
+    {
       fin >> counts;
       fEnergySpectrum_counts[i] = std::stoi(counts);
     }

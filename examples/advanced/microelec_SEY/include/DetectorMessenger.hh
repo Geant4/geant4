@@ -31,8 +31,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef DetectorMessenger_h
-#define DetectorMessenger_h 1
+#ifndef DETECTORMESSENGER_H
+#define DETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -50,38 +50,35 @@ class G4UIcmdWithoutParameter;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class DetectorMessenger: public G4UImessenger
+class DetectorMessenger : public G4UImessenger
 {
   public:
-  
-    DetectorMessenger(DetectorConstruction* );
-   ~DetectorMessenger();
-    
+    DetectorMessenger(DetectorConstruction*);
+    ~DetectorMessenger();
+
     void SetNewValue(G4UIcommand*, G4String) override;
-    
+
   private:
-  
-    DetectorConstruction*      fDetector;
-    
-    G4UIdirectory*             		  fTestemDir;
-    G4UIdirectory*             		  fDetDir;    
-    G4UIcmdWithAString*          fMaterCmd;
-	G4UIcmdWithAString*		   fMaterSurfCmd;
-	G4UIcmdWithAString*		   fMaterLayer1Cmd;
-	G4UIcmdWithAString*		   fMaterLayer2Cmd;
-	G4UIcmdWithAString*		   fMaterLayer3Cmd;
-	G4UIcmdWithAString*		   fMaterLayer4Cmd;
+    DetectorConstruction* fDetector;
+
+    G4UIdirectory* fTestemDir;
+    G4UIdirectory* fDetDir;
+    G4UIcmdWithAString* fMaterCmd;
+    G4UIcmdWithAString* fMaterSurfCmd;
+    G4UIcmdWithAString* fMaterLayer1Cmd;
+    G4UIcmdWithAString* fMaterLayer2Cmd;
+    G4UIcmdWithAString* fMaterLayer3Cmd;
+    G4UIcmdWithAString* fMaterLayer4Cmd;
     G4UIcmdWithADoubleAndUnit* fSizeCmd;
-	G4UIcmdWithADoubleAndUnit* fWidthCmd;
-	G4UIcmdWithADoubleAndUnit* fSizeSurfCmd;
-	G4UIcmdWithADoubleAndUnit* fSizeLayer1Cmd;
-	G4UIcmdWithADoubleAndUnit* fSizeLayer2Cmd;
-	G4UIcmdWithADoubleAndUnit* fSizeLayer3Cmd;
-	G4UIcmdWithADoubleAndUnit* fSizeLayer4Cmd;
-	G4UIcmdWithoutParameter* UpdateCmd;
+    G4UIcmdWithADoubleAndUnit* fWidthCmd;
+    G4UIcmdWithADoubleAndUnit* fSizeSurfCmd;
+    G4UIcmdWithADoubleAndUnit* fSizeLayer1Cmd;
+    G4UIcmdWithADoubleAndUnit* fSizeLayer2Cmd;
+    G4UIcmdWithADoubleAndUnit* fSizeLayer3Cmd;
+    G4UIcmdWithADoubleAndUnit* fSizeLayer4Cmd;
+    G4UIcmdWithoutParameter* UpdateCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

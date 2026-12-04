@@ -1,6 +1,6 @@
 macro sum.kumac
 *
-set * ; opt * 
+set * ; opt *
 *
 filecase keep
 
@@ -19,9 +19,9 @@ h/pl //lun1/6
 key 14 60.0  1 'Geant4-9.0p1' ! l
 
 exec data
- 
+
 set dmod 2 ; set hcol 2 ; set plci 2
-h/pl 2 s 
+h/pl 2 s
 key 14 55.0  2 'EGS4' ! l
 
 atitle t  '100 Edep/E0'
@@ -36,29 +36,29 @@ macro data
 * e- 30 GeV on 20 X0 Iron
 * Particle Data Group. Physics Review D 50-3 (1994)
 * cumulative longitudinal energy deposition
-* (from 0 to 20 X0 by bin of 0.5 X0 --> 40 bins) 
+* (from 0 to 20 X0 by bin of 0.5 X0 --> 40 bins)
 *
 * *** read data
 nbin=40
 vector/create vect(2,[nbin])
 vector/read vect sum.ascii
-**vector/write vect ! (1x,f6.1,3x,e12.6) 
+**vector/write vect ! (1x,f6.1,3x,e12.6)
 *
-* *** create and fill histogram		    
+* *** create and fill histogram
 Emin= 0.25
-Emax= 20.25		     
+Emax= 20.25
 create/1dhisto 2 '20 X0 iron.  e- GeV' [nbin] [Emin] [Emax]
 put/contents 2 vect(2)
-   
+
 **h/pl 2
 
 * *** save histo
 *
 **h/file 222 pdgsum.hbook ! n
 **hrout 0
- 
-return 
-	     
+
+return
+
 Macro Redraw-Axis
 set plci 1
    X1 = $GRAFINFO('WNXMIN')
@@ -73,4 +73,3 @@ set plci 1
    Tick XL [X1] !
 *   Tick YB ! [Y1]
    Return
-  

@@ -13,7 +13,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2023-04-08 Susanna Guatelli (ICRP145Phantoms-V11-01-02)
 - Code revision in the TETRun class
-  
+
 ## 2023-03-21 John Allison (ICRP145Phantoms-V11-01-01)
 - standalone.mac: Disable auto refresh *before* creating scene.
   - For auto-refresh viewers, without this change the viewer attempts
@@ -38,10 +38,10 @@ It must **not** be used as a substitute for writing good git commit messages!
 - QGSP_BIC_HP physics list adopted
 - general code review
 - Migration to c++11/14/17 features
-    
+
 ## 2022-09-09 Susanna Guatelli (ICRP145Phantoms-V11-00-01)
 - Ranecu Engine removed. Default one now used
-    
+
 ## 2022-07-24 John Allison (ICRP145Phantoms-V11-00-00)
 - First version.
   - New human phantom example, based on

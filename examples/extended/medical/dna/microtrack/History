@@ -6,9 +6,12 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-04 Miguel A. Cortes-Giraldo (microtrack-V11-04-01)
+- Fix processMicrotrack.C ROOT script to normalize properly microdosimetric
+distributions and add suitable axis scales and titles.
+
 ## 2026-04-20 Sebastien Incerti (microtrack-V11-04-00)
 - Reduction of the number of DNA physics constructors in the perspective of Geant4 12
 
 ## 2025-11-03 Miguel A. Cortes-Giraldo (microtrack-V11-03-00)
 - Created.
-     

@@ -33,14 +33,14 @@
 #ifndef DETECTOR_MESSENGER_HH
 #define DETECTOR_MESSENGER_HH
 
-#include <G4UImessenger.hh>
-#include <G4UIdirectory.hh>
-#include <G4UIcmdWithADouble.hh>
-#include <G4UIcmdWithoutParameter.hh>
-#include <G4UIcmdWithADoubleAndUnit.hh>
-#include <G4SystemOfUnits.hh>
-
 #include "DetectorConstruction.hh"
+
+#include <G4SystemOfUnits.hh>
+#include <G4UIcmdWithADouble.hh>
+#include <G4UIcmdWithADoubleAndUnit.hh>
+#include <G4UIcmdWithoutParameter.hh>
+#include <G4UIdirectory.hh>
+#include <G4UImessenger.hh>
 
 class DetectorConstruction;
 class G4UIdirectory;
@@ -55,22 +55,21 @@ class G4UIcmdWithADoubleAndUnit;
 /// - Phantom/voxelSide
 /// - Phantom/voxelDepth
 
-
 class DetectorMessenger : public G4UImessenger
 {
-public:
-	DetectorMessenger(DetectorConstruction* );
-	~DetectorMessenger();
-	void SetNewValue(G4UIcommand*, G4String) override;
+  public:
+    DetectorMessenger(DetectorConstruction*);
+    ~DetectorMessenger();
+    void SetNewValue(G4UIcommand*, G4String) override;
 
-private:
-	DetectorConstruction* detPointer;
+  private:
+    DetectorConstruction* detPointer;
 
-	G4UIcmdWithADoubleAndUnit* fieldSide;
-	G4UIcmdWithADoubleAndUnit* sourceToSkinDistance;
-	G4UIcmdWithADoubleAndUnit* phantomSide;
-	G4UIcmdWithADoubleAndUnit* voxelSide;
-	G4UIcmdWithADoubleAndUnit* voxelDepth;
+    G4UIcmdWithADoubleAndUnit* fieldSide;
+    G4UIcmdWithADoubleAndUnit* sourceToSkinDistance;
+    G4UIcmdWithADoubleAndUnit* phantomSide;
+    G4UIcmdWithADoubleAndUnit* voxelSide;
+    G4UIcmdWithADoubleAndUnit* voxelDepth;
 };
 
 #endif

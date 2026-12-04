@@ -36,6 +36,7 @@
 //
 // 080602 Fix memory leaks by T. Koi
 // 081120 Add EraseParticipant and InsertParticipant Methods by T. Koi
+// 260811 Add ResetCollisionCounter Method by A. Haga.
 
 #ifndef G4QMDSYSTEM_HH
 #define G4QMDSYSTEM_HH
@@ -73,6 +74,8 @@ class G4QMDSystem
     G4int GetTotalNumberOfParticipant() { return (G4int)participants.size(); }
 
     G4QMDParticipant* GetParticipant(G4int i) { return participants[i]; }
+
+    void ResetCollisionCounter() { numberOfCollision = 0; };
 
     void IncrementCollisionCounter() { ++numberOfCollision; }
 

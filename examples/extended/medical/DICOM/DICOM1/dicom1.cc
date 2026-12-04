@@ -72,14 +72,16 @@ int main(int argc, char** argv)
 {
   // Instantiate G4UIExecutive if interactive mode
   G4UIExecutive* ui = nullptr;
-  if (argc == 1) {
+  if (argc == 1)
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
   new G4tgrMessenger;
   char* part = std::getenv("DICOM_PARTIAL_PARAM");
   G4bool bPartial = FALSE;
-  if (part && G4String(part) == "1") {
+  if (part && G4String(part) == "1")
+  {
     bPartial = TRUE;
   }
 
@@ -96,10 +98,12 @@ int main(int argc, char** argv)
   unsigned nthreads = 4;
   unsigned env_threads = 0;
 
-  if (nthread_c) {
+  if (nthread_c)
+  {
     env_threads = unsigned(G4UIcommand::ConvertToDouble(nthread_c));
   }
-  if (env_threads > 0) {
+  if (env_threads > 0)
+  {
     nthreads = env_threads;
   }
 
@@ -114,7 +118,8 @@ int main(int argc, char** argv)
   DicomHandler* dcmHandler = 0;
 #endif
 
-  if (!bPartial) {
+  if (!bPartial)
+  {
 #ifdef G4_DCMTK
 
     theFileMgr = DicomFileMgr::GetInstance();
@@ -128,14 +133,17 @@ int main(int argc, char** argv)
 
     // Initialisation of physics, geometry, primary particles ...
     char* nest = std::getenv("DICOM_NESTED_PARAM");
-    if (nest && G4String(nest) == "1") {
+    if (nest && G4String(nest) == "1")
+    {
       theGeometry = new DicomNestedParamDetectorConstruction();
     }
-    else {
+    else
+    {
       theGeometry = new DicomRegularDetectorConstruction();
     }
   }
-  else {
+  else
+  {
     theGeometry = new DicomPartialDetectorConstruction();
   }
   runManager->SetUserInitialization(theGeometry);
@@ -159,12 +167,14 @@ int main(int argc, char** argv)
 
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (ui) {
+  if (ui)
+  {
     UImanager->ApplyCommand("/control/execute vis.mac");
     ui->SessionStart();
     delete ui;
   }
-  else {
+  else
+  {
     G4String command = "/control/execute ";
     G4String fileName = argv[1];
     UImanager->ApplyCommand(command + fileName);
@@ -173,7 +183,8 @@ int main(int argc, char** argv)
   delete visManager;
   delete runManager;
 
-  if (!bPartial) {
+  if (!bPartial)
+  {
 #ifdef G4_DCMTK
     delete theFileMgr;
 #endif

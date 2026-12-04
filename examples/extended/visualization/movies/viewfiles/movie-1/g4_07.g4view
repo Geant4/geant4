@@ -5,11 +5,11 @@
 /vis/viewer/set/projection orthogonal
 /vis/viewer/zoomTo 0.707957
 /vis/viewer/scaleTo 1 1 1
-/vis/viewer/set/targetPoint 0 0 0 fm 
+/vis/viewer/set/targetPoint 0 0 0 fm
 # Note that if you have not set a target point, the vis system sets
 # a target point based on the scene - plus any panning and dollying -
 # so don't be alarmed by strange coordinates here.
-/vis/viewer/dollyTo 0 fm 
+/vis/viewer/dollyTo 0 fm
 /vis/viewer/set/lightsMove object
 /vis/viewer/set/lightsVector 1 1 1
 /vis/viewer/set/rotationStyle constrainUpDirection
@@ -36,7 +36,7 @@
 /vis/viewer/set/cutawayMode union
 /vis/viewer/clearCutawayPlanes
 # No cutaway planes defined.
-/vis/viewer/set/explodeFactor 1 0 0 0 fm 
+/vis/viewer/set/explodeFactor 1 0 0 0 fm
 /vis/viewer/set/lineSegmentsPerCircle 24
 #
 # Touchable commands
@@ -44,9 +44,8 @@
 /vis/viewer/clearVisAttributesModifiers
 #
 # Time window commands
-/vis/viewer/set/timeWindow/startTime -1e+100 ns 
-/vis/viewer/set/timeWindow/endTime 1e+100 ns 
+/vis/viewer/set/timeWindow/startTime -1e+100 ns
+/vis/viewer/set/timeWindow/endTime 1e+100 ns
 /vis/viewer/set/timeWindow/fadeFactor 0
 /vis/viewer/set/timeWindow/displayHeadTime false
 /vis/viewer/set/timeWindow/displayLightFront false
-

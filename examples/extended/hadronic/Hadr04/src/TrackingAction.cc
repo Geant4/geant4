@@ -49,12 +49,14 @@ void TrackingAction::PreUserTrackingAction(const G4Track*)
 void TrackingAction::UpdateTrackInfo(G4double ekin, G4double trackl, G4double time)
 {
   const G4double thermal = 1 * eV;
-  if (ekin > thermal) {
+  if (ekin > thermal)
+  {
     fNbStep1++;
     fTrackLen1 = trackl;
     fTime1 = time;
   }
-  else {
+  else
+  {
     fNbStep2++;
     fTrackLen2 = trackl - fTrackLen1;
     fTime2 = time - fTime1;

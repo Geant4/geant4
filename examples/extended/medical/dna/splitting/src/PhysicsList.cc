@@ -169,7 +169,8 @@ void PhysicsList::ConstructEM()
   // Only if particle split is larger than 1, VRT is set
   if (fNumberOfSplit > 1) splitProcessActive = true;
 
-  while ((*particleIterator)()) {
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
     G4String particleName = particle->GetParticleName();
@@ -178,7 +179,8 @@ void PhysicsList::ConstructEM()
     // 1) Processes for the World region
     // *********************************
 
-    if (particleName == "e-") {
+    if (particleName == "e-")
+    {
       // STANDARD msc is active in the world
       G4eMultipleScattering* msc = new G4eMultipleScattering();
       msc->AddEmModel(1, new G4UrbanMscModel());
@@ -204,7 +206,8 @@ void PhysicsList::ConstructEM()
       dnaioni->SetEmModel(new G4DummyModel());
 
       // Variance reduction is set here
-      if (splitProcessActive) {
+      if (splitProcessActive)
+      {
         G4String splitRegion = "Target";
         G4cout << "- Split for e-e created in e-_G4DNAIonisation process activated"
                << "with split number " << fNumberOfSplit << " in region " << splitRegion << "-- "
@@ -214,7 +217,8 @@ void PhysicsList::ConstructEM()
 
         pmanager->AddDiscreteProcess(splitProcess);
       }
-      else {
+      else
+      {
         pmanager->AddDiscreteProcess(dnaioni);
       }
 
@@ -235,7 +239,8 @@ void PhysicsList::ConstructEM()
       pmanager->AddDiscreteProcess(ecap);
       // 7.4 eV is compatible with the validity range of the Champion's model
     }
-    else if (particleName == "proton") {
+    else if (particleName == "proton")
+    {
       // STANDARD msc is active in the world
       G4hMultipleScattering* msc = new G4hMultipleScattering();
       msc->AddEmModel(1, new G4UrbanMscModel());
@@ -263,14 +268,16 @@ void PhysicsList::ConstructEM()
       // no corresponding STANDARD process exist
       pmanager->AddDiscreteProcess(new G4DNAChargeDecrease("proton_G4DNAChargeDecrease"));
     }
-    else if (particleName == "hydrogen") {
+    else if (particleName == "hydrogen")
+    {
       // DNA processes are ACTIVE in the world since
       // no corresponding STANDARD processes exist
       pmanager->AddDiscreteProcess(new G4DNAIonisation("hydrogen_G4DNAIonisation"));
       pmanager->AddDiscreteProcess(new G4DNAExcitation("hydrogen_G4DNAExcitation"));
       pmanager->AddDiscreteProcess(new G4DNAChargeIncrease("hydrogen_G4DNAChargeIncrease"));
     }
-    else if (particleName == "GenericIon") {
+    else if (particleName == "GenericIon")
+    {
       // THIS IS NEEDED FOR STANDARD ALPHA G4ionIonisation PROCESS
 
       // STANDARD msc is active in the world
@@ -284,7 +291,8 @@ void PhysicsList::ConstructEM()
       hion->SetEmModel(new G4BetheBlochIonGasModel());
       pmanager->AddProcess(hion, -1, 2, 2);
     }
-    else if (particleName == "alpha") {
+    else if (particleName == "alpha")
+    {
       // STANDARD msc is active in the world
       G4hMultipleScattering* msc = new G4hMultipleScattering();
       msc->AddEmModel(1, new G4UrbanMscModel());
@@ -310,7 +318,8 @@ void PhysicsList::ConstructEM()
       // corresponding STANDARD process exist
       pmanager->AddDiscreteProcess(new G4DNAChargeDecrease("alpha_G4DNAChargeDecrease"));
     }
-    else if (particleName == "alpha+") {
+    else if (particleName == "alpha+")
+    {
       // DNA processes are ACTIVE in the world since no
       // corresponding STANDARD processes exist
       pmanager->AddDiscreteProcess(new G4DNAExcitation("alpha+_G4DNAExcitation"));
@@ -318,7 +327,8 @@ void PhysicsList::ConstructEM()
       pmanager->AddDiscreteProcess(new G4DNAChargeDecrease("alpha+_G4DNAChargeDecrease"));
       pmanager->AddDiscreteProcess(new G4DNAChargeIncrease("alpha+_G4DNAChargeIncrease"));
     }
-    else if (particleName == "helium") {
+    else if (particleName == "helium")
+    {
       // DNA processes are ACTIVE in the world since no
       // corresponding STANDARD processes exist
       pmanager->AddDiscreteProcess(new G4DNAExcitation("helium_G4DNAExcitation"));
@@ -443,7 +453,8 @@ void PhysicsList::ConstructGeneral() {}
 
 void PhysicsList::SetCuts()
 {
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     G4cout << "PhysicsList::SetCuts:";
     G4cout << "CutLength : " << G4BestUnit(defaultCutValue, "Length") << G4endl;
   }
@@ -455,7 +466,8 @@ void PhysicsList::SetCuts()
   SetCutValue(fCutForPositron, "e+");
   SetCutValue(fCutForProton, "proton");
 
-  if (verboseLevel > 0) {
+  if (verboseLevel > 0)
+  {
     DumpCutValuesTable();
   }
 }

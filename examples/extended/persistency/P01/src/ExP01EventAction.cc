@@ -60,7 +60,8 @@ void ExP01EventAction::EndOfEventAction(const G4Event* evt)
 
   // periodic printing
   //
-  if (event_id < 100 || event_id % 100 == 0) {
+  if (event_id < 100 || event_id % 100 == 0)
+  {
     G4cout << ">>> Event " << evt->GetEventID() << G4endl;
     G4cout << "    " << n_trajectories << " trajectories stored in this event." << G4endl;
   }

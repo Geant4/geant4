@@ -32,9 +32,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
-#ifndef XrayTESdetPhysicsList_h
-#define XrayTESdetPhysicsList_h 1
+#ifndef XRAYTESDETPHYSICSLIST_H
+#define XRAYTESDETPHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 #include "globals.hh"
@@ -44,25 +43,23 @@ class XrayTESdetPhysicsListMessenger;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class XrayTESdetPhysicsList: public G4VModularPhysicsList
+class XrayTESdetPhysicsList : public G4VModularPhysicsList
 {
-public:
+  public:
+    explicit XrayTESdetPhysicsList();
+    ~XrayTESdetPhysicsList() override;
+    void ConstructParticle() override;
+    void ConstructProcess() override;
+    void AddPhysicsList(const G4String& name);
+    void List();
 
-  explicit XrayTESdetPhysicsList();
-  ~XrayTESdetPhysicsList() override;
-  void ConstructParticle() override;
-  void ConstructProcess() override;
-  void AddPhysicsList(const G4String& name);
-  void List();
-
-private:
-
-  void fSetBuilderList1(G4bool flagHP = false);
-  XrayTESdetPhysicsListMessenger* fMessenger;
-  G4String fEmName;
-  G4VPhysicsConstructor* fEmPhysicsList;
-  G4VPhysicsConstructor* fParticleList;
-  std::vector<G4VPhysicsConstructor*> fHadronPhys;
+  private:
+    void fSetBuilderList1(G4bool flagHP = false);
+    XrayTESdetPhysicsListMessenger* fMessenger;
+    G4String fEmName;
+    G4VPhysicsConstructor* fEmPhysicsList;
+    G4VPhysicsConstructor* fParticleList;
+    std::vector<G4VPhysicsConstructor*> fHadronPhys;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

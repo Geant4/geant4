@@ -23,18 +23,19 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-// Authors: Susanna Guatelli and Francesco Romano
-// susanna@uow.edu.au, francesco.romano@ct.infn.it
+// Authors: Susanna Guatelli, Francesco Romano and Giuliana Milluzzo
+// susanna@uow.edu.au, francesco.romano@ct.infn.it, giuliana.milluzzo@ct.infn.it
 //
 // Code based on basic example B2
 
-#ifndef SensitiveDetector_h
-#define SensitiveDetector_h 1
+#ifndef SENSITIVEDETECTOR_H
+#define SENSITIVEDETECTOR_H
+
+#include "AnalysisManager.hh"
+#include "SensitiveDetectorHit.hh"
 
 #include "G4VSensitiveDetector.hh"
 
-#include "SensitiveDetectorHit.hh"
-#include "AnalysisManager.hh"
 #include <vector>
 
 class G4Step;
@@ -43,21 +44,28 @@ class G4HCofThisEvent;
 class SensitiveDetector : public G4VSensitiveDetector
 {
   public:
-    SensitiveDetector(const G4String& name, 
-                const G4String& hitsCollectionName,
-                G4bool isThisAMicrodosimeter, 
-                AnalysisManager*);
+    SensitiveDetector(const G4String& name, const G4String& hitsCollectionName,
+                      G4bool isThisAMicrodosimeter, AnalysisManager*,
+                      G4bool isSiliconArray = false);
+
     virtual ~SensitiveDetector();
-  
+
     // methods from base class
-    virtual void   Initialize(G4HCofThisEvent* hitCollection);
+    virtual void Initialize(G4HCofThisEvent* hitCollection);
     virtual G4bool ProcessHits(G4Step* step, G4TouchableHistory* history);
-    virtual void   EndOfEvent(G4HCofThisEvent* hitCollection);
+    virtual void EndOfEvent(G4HCofThisEvent* hitCollection);
 
   private:
     SensitiveDetectorHitsCollection* fHitsCollection;
     AnalysisManager* analysis;
-	G4bool isMicrod;
+    G4bool isMicrod;
+    struct ArrayScore
+    {
+        G4double edep = 0.;
+        G4double path = 0.;
+    };
+    G4bool isSiliconArray;
+    std::map<G4int, ArrayScore> fArrayScores;
 };
 
 #endif

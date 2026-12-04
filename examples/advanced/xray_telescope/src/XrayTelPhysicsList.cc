@@ -37,48 +37,47 @@
 // * Organisation:      ESA/ESTEC, Noordwijk, THe Netherlands           *
 // *                                                                    *
 // **********************************************************************
-// 
+//
 // CHANGE HISTORY
 // --------------
 //
 // 06.11.2000 R.Nartallo
 // - First implementation of xray_telescope Physics list
-// - Based on Chandra and XMM models 
-// 
+// - Based on Chandra and XMM models
+//
 //
 // **********************************************************************
 
 #include "XrayTelPhysicsList.hh"
 
-#include "globals.hh"
-#include "G4SystemOfUnits.hh"
+#include "G4Material.hh"
+#include "G4MaterialTable.hh"
 #include "G4ParticleDefinition.hh"
+#include "G4ParticleTable.hh"
+#include "G4ParticleTypes.hh"
 #include "G4ParticleWithCuts.hh"
 #include "G4ProcessManager.hh"
 #include "G4ProcessVector.hh"
-#include "G4ParticleTypes.hh"
-#include "G4ParticleTable.hh"
 #include "G4ShortLivedConstructor.hh"
-#include "G4Material.hh"
-#include "G4MaterialTable.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4ios.hh"
+#include "globals.hh"
 // Hadrons
-#include "G4MesonConstructor.hh"
 #include "G4BaryonConstructor.hh"
 #include "G4IonConstructor.hh"
+#include "G4MesonConstructor.hh"
 
-XrayTelPhysicsList::XrayTelPhysicsList():  G4VUserPhysicsList()
+XrayTelPhysicsList::XrayTelPhysicsList() : G4VUserPhysicsList()
 {
   // Default cut values
-  defaultCutValue = 2.0*mm;
-  cutForGamma     = 1.0*m;
-  cutForElectron  = 1.0*m;
+  defaultCutValue = 2.0 * mm;
+  cutForGamma = 1.0 * m;
+  cutForElectron = 1.0 * m;
 
   SetVerboseLevel(1);
 }
 
-XrayTelPhysicsList::~XrayTelPhysicsList()
-{}
+XrayTelPhysicsList::~XrayTelPhysicsList() {}
 
 void XrayTelPhysicsList::ConstructParticle()
 {
@@ -142,15 +141,14 @@ void XrayTelPhysicsList::ConstructIons()
 
 void XrayTelPhysicsList::ConstructAllShortLiveds()
 {
-  //Short-lived
+  // Short-lived
   G4ShortLivedConstructor slConstructor;
   slConstructor.ConstructParticle();
 }
 
-
 void XrayTelPhysicsList::ConstructProcess()
 {
-  // Transportation, electromagnetic and general processes 
+  // Transportation, electromagnetic and general processes
   AddTransportation();
   ConstructEM();
   ConstructGeneral();
@@ -160,102 +158,91 @@ void XrayTelPhysicsList::ConstructProcess()
 
 #include "G4ComptonScattering.hh"
 #include "G4GammaConversion.hh"
-#include "G4PhotoElectricEffect.hh"
-
-#include "G4eMultipleScattering.hh"
-#include "G4hMultipleScattering.hh"
-
-#include "G4eIonisation.hh"
-#include "G4eBremsstrahlung.hh"
-#include "G4eplusAnnihilation.hh"
-
-#include "G4MuIonisation.hh"
 #include "G4MuBremsstrahlung.hh"
+#include "G4MuIonisation.hh"
 #include "G4MuPairProduction.hh"
-
-#include "G4hIonisation.hh"
+#include "G4PhotoElectricEffect.hh"
+#include "G4eBremsstrahlung.hh"
+#include "G4eIonisation.hh"
+#include "G4eMultipleScattering.hh"
+#include "G4eplusAnnihilation.hh"
 #include "G4hBremsstrahlung.hh"
+#include "G4hIonisation.hh"
+#include "G4hMultipleScattering.hh"
 #include "G4hPairProduction.hh"
-
 #include "G4ionIonisation.hh"
 
 void XrayTelPhysicsList::ConstructEM()
 {
-  auto particleIterator=GetParticleIterator();
+  auto particleIterator = GetParticleIterator();
   particleIterator->reset();
 
-  while( (*particleIterator)() )
+  while ((*particleIterator)())
+  {
+    G4ParticleDefinition* particle = particleIterator->value();
+    G4ProcessManager* pmanager = particle->GetProcessManager();
+    G4String particleName = particle->GetParticleName();
+
+    if (particleName == "gamma")
     {
-      G4ParticleDefinition* particle = particleIterator->value();
-      G4ProcessManager* pmanager = particle->GetProcessManager();
-      G4String particleName = particle->GetParticleName();
-
-      if (particleName == "gamma")
-	{
-	  //gamma
-	  pmanager->AddDiscreteProcess(new G4PhotoElectricEffect());
-	  pmanager->AddDiscreteProcess(new G4ComptonScattering());
-	  pmanager->AddDiscreteProcess(new G4GammaConversion());
-	}
-      else if (particleName == "e-")
-	{
-	  //electron
-	  pmanager->AddProcess(new G4eMultipleScattering(),-1, 1,1);
-	  pmanager->AddProcess(new G4eIonisation(),       -1, 2,2);
-	  pmanager->AddProcess(new G4eBremsstrahlung(),   -1, 3,3);
-
-	} else if (particleName == "e+") {
-
-	  //positron
-	  pmanager->AddProcess(new G4eMultipleScattering(),-1, 1,1);
-	  pmanager->AddProcess(new G4eIonisation(),       -1, 2,2);
-	  pmanager->AddProcess(new G4eBremsstrahlung(),   -1, 3,3);
-	  pmanager->AddProcess(new G4eplusAnnihilation(),  0,-1,4);
-
-	} else if( particleName == "mu-" || 
-		   particleName == "mu+" ) {
-
-	  //muon  
-	  pmanager->AddProcess(new G4hMultipleScattering, -1, 1, 1);
-	  pmanager->AddProcess(new G4MuIonisation,        -1, 2, 2);
-	  pmanager->AddProcess(new G4MuBremsstrahlung,    -1, 3, 3);
-	  pmanager->AddProcess(new G4MuPairProduction,    -1, 4, 4);
-	  
-	} else if( particleName == "pi-" ||
-		   particleName == "pi+" ) {
-
-	  //pions
-	  pmanager->AddProcess(new G4hMultipleScattering, -1, 1, 1);
-	  pmanager->AddProcess(new G4hIonisation,         -1, 2, 2);
-	  pmanager->AddProcess(new G4hBremsstrahlung,     -1, 3, 3);
-	  pmanager->AddProcess(new G4hPairProduction,     -1, 4, 4);       
-     
-	} else if( particleName == "proton" ) {
-
-	  //proton  
-	  pmanager->AddProcess(new G4hMultipleScattering, -1, 1, 1);
-	  pmanager->AddProcess(new G4hIonisation,         -1, 2, 2);
-	  pmanager->AddProcess(new G4hBremsstrahlung,     -1, 3, 3);
-	  pmanager->AddProcess(new G4hPairProduction,     -1, 4, 4);       
-     
-	} else if( particleName == "alpha" || 
-		   particleName == "He3" || 
-		   particleName == "GenericIon" ) {
-
-	  //Ions 
-	  pmanager->AddProcess(new G4hMultipleScattering, -1, 1, 1);
-	  pmanager->AddProcess(new G4ionIonisation,       -1, 2, 2);
-	  
-	} else if ((!particle->IsShortLived()) &&
-	       (particle->GetPDGCharge() != 0.0) &&
-	       (particle->GetParticleName() != "chargedgeantino")) {
-
-	  //all others charged particles except geantino
-	  pmanager->AddProcess(new G4hMultipleScattering, -1, 1, 1);
-	  pmanager->AddProcess(new G4hIonisation,         -1, 2, 2);
-
-	}
+      // gamma
+      pmanager->AddDiscreteProcess(new G4PhotoElectricEffect());
+      pmanager->AddDiscreteProcess(new G4ComptonScattering());
+      pmanager->AddDiscreteProcess(new G4GammaConversion());
     }
+    else if (particleName == "e-")
+    {
+      // electron
+      pmanager->AddProcess(new G4eMultipleScattering(), -1, 1, 1);
+      pmanager->AddProcess(new G4eIonisation(), -1, 2, 2);
+      pmanager->AddProcess(new G4eBremsstrahlung(), -1, 3, 3);
+    }
+    else if (particleName == "e+")
+    {
+      // positron
+      pmanager->AddProcess(new G4eMultipleScattering(), -1, 1, 1);
+      pmanager->AddProcess(new G4eIonisation(), -1, 2, 2);
+      pmanager->AddProcess(new G4eBremsstrahlung(), -1, 3, 3);
+      pmanager->AddProcess(new G4eplusAnnihilation(), 0, -1, 4);
+    }
+    else if (particleName == "mu-" || particleName == "mu+")
+    {
+      // muon
+      pmanager->AddProcess(new G4hMultipleScattering, -1, 1, 1);
+      pmanager->AddProcess(new G4MuIonisation, -1, 2, 2);
+      pmanager->AddProcess(new G4MuBremsstrahlung, -1, 3, 3);
+      pmanager->AddProcess(new G4MuPairProduction, -1, 4, 4);
+    }
+    else if (particleName == "pi-" || particleName == "pi+")
+    {
+      // pions
+      pmanager->AddProcess(new G4hMultipleScattering, -1, 1, 1);
+      pmanager->AddProcess(new G4hIonisation, -1, 2, 2);
+      pmanager->AddProcess(new G4hBremsstrahlung, -1, 3, 3);
+      pmanager->AddProcess(new G4hPairProduction, -1, 4, 4);
+    }
+    else if (particleName == "proton")
+    {
+      // proton
+      pmanager->AddProcess(new G4hMultipleScattering, -1, 1, 1);
+      pmanager->AddProcess(new G4hIonisation, -1, 2, 2);
+      pmanager->AddProcess(new G4hBremsstrahlung, -1, 3, 3);
+      pmanager->AddProcess(new G4hPairProduction, -1, 4, 4);
+    }
+    else if (particleName == "alpha" || particleName == "He3" || particleName == "GenericIon")
+    {
+      // Ions
+      pmanager->AddProcess(new G4hMultipleScattering, -1, 1, 1);
+      pmanager->AddProcess(new G4ionIonisation, -1, 2, 2);
+    }
+    else if ((!particle->IsShortLived()) && (particle->GetPDGCharge() != 0.0)
+             && (particle->GetParticleName() != "chargedgeantino"))
+    {
+      // all others charged particles except geantino
+      pmanager->AddProcess(new G4hMultipleScattering, -1, 1, 1);
+      pmanager->AddProcess(new G4hIonisation, -1, 2, 2);
+    }
+  }
 }
 
 #include "G4Decay.hh"
@@ -263,15 +250,17 @@ void XrayTelPhysicsList::ConstructEM()
 void XrayTelPhysicsList::ConstructGeneral()
 {
   G4Decay* theDecayProcess = new G4Decay();
-  auto particleIterator=GetParticleIterator();
+  auto particleIterator = GetParticleIterator();
   particleIterator->reset();
-  while( (*particleIterator)() ){
+  while ((*particleIterator)())
+  {
     G4ParticleDefinition* particle = particleIterator->value();
     G4ProcessManager* pmanager = particle->GetProcessManager();
-    if (theDecayProcess->IsApplicable(*particle)) {
-      pmanager ->AddProcess(theDecayProcess);
-      pmanager ->SetProcessOrdering(theDecayProcess, idxPostStep);
-      pmanager ->SetProcessOrdering(theDecayProcess, idxAtRest);
+    if (theDecayProcess->IsApplicable(*particle))
+    {
+      pmanager->AddProcess(theDecayProcess);
+      pmanager->SetProcessOrdering(theDecayProcess, idxPostStep);
+      pmanager->SetProcessOrdering(theDecayProcess, idxAtRest);
     }
   }
 }
@@ -280,7 +269,8 @@ void XrayTelPhysicsList::SetCuts()
 {
   // defaultCutValue you have typed in is used
 
-  if (verboseLevel >1){
+  if (verboseLevel > 1)
+  {
     G4cout << "XrayTelPhysicsList::SetCuts:" << G4endl;
   }
 
@@ -289,11 +279,12 @@ void XrayTelPhysicsList::SetCuts()
   SetCutValue(cutForElectron, "e-");
   SetCutValue(cutForElectron, "e+");
 
-  // SetCutValueForOthers(defaultCutValue); 
- 
-  if (verboseLevel >1) { 
-    DumpCutValuesTable(); 
-  } 
+  // SetCutValueForOthers(defaultCutValue);
+
+  if (verboseLevel > 1)
+  {
+    DumpCutValuesTable();
+  }
 }
 
 void XrayTelPhysicsList::SetCutForGamma(G4double cut)
@@ -315,8 +306,3 @@ G4double XrayTelPhysicsList::GetCutForElectron() const
 {
   return cutForElectron;
 }
-
-
-
-
-

@@ -41,15 +41,16 @@
 /// \file CaTSClasses.hh
 /// \brief Declaration of the classes for generating dictionaries
 //
-#include "G4VHit.hh"
-#include "lArTPCHit.hh"
-#include "PhotonHit.hh"
-#include "InteractionHit.hh"
 #include "CalorimeterHit.hh"
 #include "DRCalorimeterHit.hh"
-#include "TrackerHit.hh"
-#include "MscHit.hh"
 #include "Event.hh"
+#include "InteractionHit.hh"
+#include "MscHit.hh"
+#include "PhotonHit.hh"
+#include "TrackerHit.hh"
+#include "lArTPCHit.hh"
+
+#include "G4VHit.hh"
 Event e;
 std::vector<PhotonHit*> p;
 std::vector<InteractionHit*> i;

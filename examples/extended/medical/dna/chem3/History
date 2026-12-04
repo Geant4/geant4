@@ -4,6 +4,10 @@ See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
 which **must** added in reverse chronological order (newest at the top). It must **not**
 be used as a substitute for writing good git commit messages!
 
+## 2026-09-28 I. Hrivnacova (chem3-V11-04-01)
+- README.md: corrected the vis_vm.mac filename and described its
+  trajectory and chemical-species visualisation settings.
+
 ## 2026-04-19 Sebastien Incerti (chem3-V11-04-00)
 - Reduction of the number of DNA physics constructors in the perspective of Geant4 12
 

@@ -26,8 +26,8 @@
 /// \file LXeRun.hh
 /// \brief Definition of the LXeRun class
 
-#ifndef LXeRun_h
-#define LXeRun_h 1
+#ifndef LXERUN_H
+#define LXERUN_H
 
 #include "G4Run.hh"
 #include "globals.hh"

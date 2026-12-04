@@ -64,10 +64,12 @@ class EventAction : public G4UserEventAction
 
     void AddEdepToNucleotide(G4int numStrand, G4int numNucl, G4double edep)
     {
-      if (numStrand == 1) {
+      if (numStrand == 1)
+      {
         fEdepStrand1[numNucl] += edep;
       }
-      else {
+      else
+      {
         fEdepStrand2[numNucl] += edep;
       }
     }

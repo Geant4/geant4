@@ -40,8 +40,8 @@
 // -------------------------------------------------------------------
 //
 
-#ifndef TrackingAction_h
-#define TrackingAction_h
+#ifndef TRACKINGACTION_H
+#define TRACKINGACTION_H
 
 #include "RunInitObserver.hh"
 

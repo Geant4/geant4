@@ -38,57 +38,54 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-G4ThreadLocal G4Allocator<GammaRayTelTrackerHit> *trackerHitAllocator{nullptr};
+G4ThreadLocal G4Allocator<GammaRayTelTrackerHit>* trackerHitAllocator{nullptr};
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelTrackerHit::GammaRayTelTrackerHit() {
+GammaRayTelTrackerHit::GammaRayTelTrackerHit() {}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
+
+GammaRayTelTrackerHit::~GammaRayTelTrackerHit() {}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
+
+GammaRayTelTrackerHit::GammaRayTelTrackerHit(const GammaRayTelTrackerHit& right)
+{
+  stripNumber = right.stripNumber;
+  siliconPlaneNumber = right.siliconPlaneNumber;
+  isXPlane = right.isXPlane;
+  siliconDepositedEnergy = right.siliconDepositedEnergy;
+  position = right.position;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelTrackerHit::~GammaRayTelTrackerHit() {
+auto GammaRayTelTrackerHit::operator=(const GammaRayTelTrackerHit& right)
+  -> const GammaRayTelTrackerHit&
+{
+  stripNumber = right.stripNumber;
+  siliconPlaneNumber = right.siliconPlaneNumber;
+  isXPlane = right.isXPlane;
+  siliconDepositedEnergy = right.siliconDepositedEnergy;
+  position = right.position;
+
+  return *this;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelTrackerHit::GammaRayTelTrackerHit(const GammaRayTelTrackerHit &right) {
-    stripNumber = right.stripNumber;
-    siliconPlaneNumber = right.siliconPlaneNumber;
-    isXPlane = right.isXPlane;
-    siliconDepositedEnergy = right.siliconDepositedEnergy;
-    position = right.position;
+auto GammaRayTelTrackerHit::operator==(const GammaRayTelTrackerHit& right) const -> G4bool
+{
+  return ((stripNumber == right.stripNumber) && (isXPlane == right.isXPlane)
+          && (siliconDepositedEnergy == right.siliconDepositedEnergy)
+          && (position == right.position));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-auto GammaRayTelTrackerHit::operator=(const GammaRayTelTrackerHit &right) -> const GammaRayTelTrackerHit& {
-    stripNumber = right.stripNumber;
-    siliconPlaneNumber = right.siliconPlaneNumber;
-    isXPlane = right.isXPlane;
-    siliconDepositedEnergy = right.siliconDepositedEnergy;
-    position = right.position;
-
-    return *this;
-}
+void GammaRayTelTrackerHit::Draw() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-auto GammaRayTelTrackerHit::operator==(const GammaRayTelTrackerHit &right) const -> G4bool {
-    return (
-        (stripNumber == right.stripNumber) &&
-        (isXPlane == right.isXPlane) &&
-        (siliconDepositedEnergy == right.siliconDepositedEnergy) &&
-        (position == right.position)
-    );
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-void GammaRayTelTrackerHit::Draw() {
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-void GammaRayTelTrackerHit::Print() {
-}
+void GammaRayTelTrackerHit::Print() {}

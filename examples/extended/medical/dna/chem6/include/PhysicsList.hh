@@ -42,8 +42,8 @@
 //
 //
 
-#ifndef CHEM6_PhysicsList_h
-#define CHEM6_PhysicsList_h 1
+#ifndef CHEM6_PHYSICSLIST_H
+#define CHEM6_PHYSICSLIST_H
 
 #include "G4VModularPhysicsList.hh"
 
@@ -64,7 +64,7 @@ class PhysicsList final : public G4VModularPhysicsList
   private:
     std::unique_ptr<G4VPhysicsConstructor> fEmDNAPhysicsList;
     std::unique_ptr<G4VPhysicsConstructor> fEmDNAChemistryList;
-    G4String fPhysDNAName = "G4EmDNAPhysics_option2";
+    G4String fPhysDNAName = "G4EmDNAPhysics_option4";
     G4String fChemDNAName = "G4EmDNAChemistry_option3";
     std::unique_ptr<PhysicsListMessenger> fMessenger;
 };

@@ -53,7 +53,7 @@ extern "C" {
 //
 // Important NB: Careful! The fact that a FORTRAN LOGICAL takes 4 bytes by default,
 // is obviously NOT guaranteed by any FORTRAN standard though!
-// A more portable approach would be to use ISO_C_BINDING 
+// A more portable approach would be to use ISO_C_BINDING
 // (but requires changes in FLUKA Fortran sources).
 
 typedef int32_t logical;

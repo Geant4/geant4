@@ -27,8 +27,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef PrimaryGeneratorMessenger_h
-#define PrimaryGeneratorMessenger_h 1
+#ifndef PRIMARYGENERATORMESSENGER_H
+#define PRIMARYGENERATORMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -40,23 +40,22 @@ class G4UIcmdWithADoubleAndUnit;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class PrimaryGeneratorMessenger: public G4UImessenger
+class PrimaryGeneratorMessenger : public G4UImessenger
 {
   public:
     PrimaryGeneratorMessenger(PrimaryGeneratorAction*);
-   ~PrimaryGeneratorMessenger();
-    
+    ~PrimaryGeneratorMessenger();
+
     void SetNewValue(G4UIcommand*, G4String);
-    
+
   private:
-    PrimaryGeneratorAction*    Action;
-    
-    G4UIdirectory*             gunDir;      
-    G4UIcmdWithoutParameter*   DefaultCmd;
+    PrimaryGeneratorAction* Action;
+
+    G4UIdirectory* gunDir;
+    G4UIcmdWithoutParameter* DefaultCmd;
     G4UIcmdWithADoubleAndUnit* RndmCmd;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

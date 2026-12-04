@@ -24,23 +24,21 @@
 // ********************************************************************
 //
 
-#ifndef SteppingAction_h
-#define SteppingAction_h 1
+#ifndef STEPPINGACTION_H
+#define STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 
 class G4Step;
 
-
-class SteppingAction: public G4UserSteppingAction
+class SteppingAction : public G4UserSteppingAction
 {
-public:
-  SteppingAction() = default;
+  public:
+    SteppingAction() = default;
 
-  virtual ~SteppingAction() override = default;
+    virtual ~SteppingAction() override = default;
 
-  // To store eligible particles in the IAEAphspWriterstack
-  virtual void UserSteppingAction(const G4Step* step) override;
-
+    // To store eligible particles in the IAEAphspWriterstack
+    virtual void UserSteppingAction(const G4Step* step) override;
 };
 #endif

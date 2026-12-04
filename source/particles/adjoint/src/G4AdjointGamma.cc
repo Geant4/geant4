@@ -60,9 +60,9 @@ G4AdjointGamma* G4AdjointGamma::Definition()
     //             shortlived      subType    anti_encoding
     // clang-format off
    anInstance = new G4ParticleDefinition(
-	         name,         0.0*MeV,       0.0*MeV,         0.0, 
-		    2,              -1,            -1,          
-		    0,               0,             0,             
+	         name,         0.0*MeV,       0.0*MeV,         0.0,
+		    2,              -1,            -1,
+		    0,               0,             0,
 	    "adjoint",               0,             0,    10000022,
 	         true,             0.0,          nullptr,
                 false,     "adj_gamma",      10000022

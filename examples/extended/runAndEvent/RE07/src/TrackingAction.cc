@@ -45,7 +45,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
   // get Run
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
-  if (track->GetTrackID() != 1) {
+  if (track->GetTrackID() != 1)
+  {
     run->AddSecondaryTrack(track);
   }
 }

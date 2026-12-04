@@ -47,7 +47,8 @@ OctreeNode::OctreeNode(const G4ThreeVector& position, const G4ThreeVector& halfL
 OctreeNode::~OctreeNode()
 {
   // Delete children
-  for (auto& it : fChildren) {
+  for (auto& it : fChildren)
+  {
     delete it;
   }
 }
@@ -101,18 +102,22 @@ OctreeNode* OctreeNode::GetChildFromPosition(const G4ThreeVector& pos)
 void OctreeNode::AddPhysicalVolume(G4VPhysicalVolume* pv)
 {
   // Consider adding test for the validity of the PV position
-  if (this->HasChildren()) {
+  if (this->HasChildren())
+  {
     OctreeNode* child = this->GetChildFromPosition(pv->GetTranslation());
     child->AddPhysicalVolume(pv);
   }
-  else {
+  else
+  {
     // if there are fMaxContents elements in the bin, we need to split
     // the bin before adding a new element.
-    if ((G4int)fContents.size() == fMaxContents) {
+    if ((G4int)fContents.size() == fMaxContents)
+    {
       this->Split();
       this->AddPhysicalVolume(pv);
     }
-    else {
+    else
+    {
       fContents.push_back(pv);
     }
   }
@@ -151,7 +156,8 @@ void OctreeNode::Split()
 
   // Distribute contents to children
 
-  for (int i = fContents.size() - 1; i >= 0; --i) {
+  for (int i = fContents.size() - 1; i >= 0; --i)
+  {
     G4VPhysicalVolume* pv = fContents[i];
     OctreeNode* child = this->GetChildFromPosition(pv->GetTranslation());
     assert(child != this);
@@ -168,9 +174,11 @@ std::vector<G4VPhysicalVolume*> OctreeNode::GetContents() const
   {
     std::vector<G4VPhysicalVolume*> vec;
     std::vector<G4VPhysicalVolume*> childCont;
-    for (auto it = fChildren.begin(); it != fChildren.end(); ++it) {
+    for (auto it = fChildren.begin(); it != fChildren.end(); ++it)
+    {
       childCont = (*it)->GetContents();
-      for (auto jt = childCont.begin(); jt != childCont.end(); ++jt) {
+      for (auto jt = childCont.begin(); jt != childCont.end(); ++jt)
+      {
         vec.push_back(*jt);
       }
     }
@@ -197,29 +205,37 @@ const std::vector<G4VPhysicalVolume*> OctreeNode::SearchOctree(const G4ThreeVect
   nodes.reserve(512);
   candidates.reserve(512);
 
-  if (this->HasChildren()) {
-    for (auto it = this->GetChildren().begin(); it != this->GetChildren().end(); it++) {
+  if (this->HasChildren())
+  {
+    for (auto it = this->GetChildren().begin(); it != this->GetChildren().end(); it++)
+    {
       candidates.push_back(*it);
     }
   }
-  else {
+  else
+  {
     candidates.push_back(this);
   }
 
   const OctreeNode* aNode;
   G4double d;
-  while (!candidates.empty()) {
+  while (!candidates.empty())
+  {
     aNode = candidates.back();
     candidates.pop_back();
     d = (aNode->GetPosition() - pos).mag() - aNode->GetHalfLengthsMag();
     // if node within circle
-    if (d < _rad) {
-      if (aNode->HasChildren()) {
-        for (auto it = aNode->GetChildren().begin(); it != aNode->GetChildren().end(); ++it) {
+    if (d < _rad)
+    {
+      if (aNode->HasChildren())
+      {
+        for (auto it = aNode->GetChildren().begin(); it != aNode->GetChildren().end(); ++it)
+        {
           candidates.push_back(*it);
         }
       }
-      else {
+      else
+      {
         nodes.push_back(aNode);
       }
     }
@@ -230,10 +246,13 @@ const std::vector<G4VPhysicalVolume*> OctreeNode::SearchOctree(const G4ThreeVect
   // Get the physical volumes
   G4double r2 = _rad * _rad;
   std::vector<G4VPhysicalVolume*> pvols;
-  for (auto it = nodes.begin(); it != nodes.end(); ++it) {
+  for (auto it = nodes.begin(); it != nodes.end(); ++it)
+  {
     std::vector<G4VPhysicalVolume*> conts = (*it)->GetContents();
-    for (auto jt = conts.begin(); jt != conts.end(); ++jt) {
-      if ((pos - (*jt)->GetTranslation()).mag2() < r2) {
+    for (auto jt = conts.begin(); jt != conts.end(); ++jt)
+    {
+      if ((pos - (*jt)->GetTranslation()).mag2() < r2)
+      {
         pvols.push_back((*jt));
       }
     }
@@ -257,29 +276,37 @@ void OctreeNode::SearchOctree(const G4ThreeVector& pos, std::vector<G4VPhysicalV
   nodes.reserve(512);
   candidates.reserve(512);
 
-  if (this->HasChildren()) {
-    for (auto it = this->GetChildren().begin(); it != this->GetChildren().end(); ++it) {
+  if (this->HasChildren())
+  {
+    for (auto it = this->GetChildren().begin(); it != this->GetChildren().end(); ++it)
+    {
       candidates.push_back(*it);
     }
   }
-  else {
+  else
+  {
     candidates.push_back(this);
   }
 
   const OctreeNode* aNode;
   G4double d;
-  while (!candidates.empty()) {
+  while (!candidates.empty())
+  {
     aNode = candidates.back();
     candidates.pop_back();
     d = (aNode->GetPosition() - pos).mag() - aNode->GetHalfLengthsMag();
     // if node within circle
-    if (d < _rad) {
-      if (aNode->HasChildren()) {
-        for (auto it = aNode->GetChildren().begin(); it != aNode->GetChildren().end(); it++) {
+    if (d < _rad)
+    {
+      if (aNode->HasChildren())
+      {
+        for (auto it = aNode->GetChildren().begin(); it != aNode->GetChildren().end(); it++)
+        {
           candidates.push_back(*it);
         }
       }
-      else {
+      else
+      {
         nodes.push_back(aNode);
       }
     }
@@ -287,10 +314,13 @@ void OctreeNode::SearchOctree(const G4ThreeVector& pos, std::vector<G4VPhysicalV
 
   // Get the physical volumes
   G4double r2 = _rad * _rad;
-  for (auto it = nodes.begin(); it != nodes.end(); ++it) {
+  for (auto it = nodes.begin(); it != nodes.end(); ++it)
+  {
     std::vector<G4VPhysicalVolume*> conts = (*it)->GetContents();
-    for (auto jt = conts.begin(); jt != conts.end(); ++jt) {
-      if ((pos - (*jt)->GetTranslation()).mag2() < r2) {
+    for (auto jt = conts.begin(); jt != conts.end(); ++jt)
+    {
+      if ((pos - (*jt)->GetTranslation()).mag2() < r2)
+      {
         out.push_back((*jt));
       }
     }
@@ -309,12 +339,14 @@ const std::vector<G4VPhysicalVolume*> OctreeNode::SearchOctree(const G4ThreeVect
 
 G4int OctreeNode::GetNumberOfTerminalNodes()
 {
-  if (!this->HasChildren()) {
+  if (!this->HasChildren())
+  {
     return 1;
   }
   // sum the number of nodes of each child
   G4int n = 0;
-  for (auto it = this->GetChildren().begin(); it != this->GetChildren().end(); ++it) {
+  for (auto it = this->GetChildren().begin(); it != this->GetChildren().end(); ++it)
+  {
     n = n + (*it)->GetNumberOfTerminalNodes();
   }
 

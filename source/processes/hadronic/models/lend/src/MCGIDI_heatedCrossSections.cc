@@ -163,15 +163,18 @@ LUPI_HOST_DEVICE void HeatedReactionCrossSectionContinuousEnergy::serialize( LUP
  * @param a_dFormat             [in]    C printf format specifier for any interger that is printed (e.g., "%14.7e").
  ***********************************************************************************************************/
 
-LUPI_HOST void HeatedReactionCrossSectionContinuousEnergy::print( LUPI_maybeUnused ProtareSingle const *a_protareSingle, std::string const &a_indent, 
-                LUPI_maybeUnused std::string const &a_iFormat, LUPI_maybeUnused std::string const &a_energyFormat, std::string const &a_dFormat ) const {
+LUPI_HOST void HeatedReactionCrossSectionContinuousEnergy::print( LUPI_maybeUnused ProtareSingle const *a_protareSingle, 
+                Vector<double> const &a_energies, std::string const &a_indent, LUPI_maybeUnused std::string const &a_iFormat, 
+                LUPI_maybeUnused std::string const &a_energyFormat, std::string const &a_dFormat ) const {
 
     std::cout << a_indent << "# Offset = " << m_offset << std::endl;
     std::cout << a_indent << "# Threshold = " << m_threshold << std::endl;
 
     std::cout << a_indent << "# Number of cross section points = " << m_crossSections.size( ) << std::endl;
-    for( auto iter = m_crossSections.begin( ); iter != m_crossSections.end( ); ++iter )
-        std::cout << a_indent << LUPI::Misc::argumentsToString( a_dFormat.c_str( ), *iter ) << std::endl;
+    std::size_t index = 0;
+    for( auto iter = m_crossSections.begin( ); iter != m_crossSections.end( ); ++iter, ++index )
+        std::cout << a_indent << LUPI::Misc::argumentsToString( a_energyFormat.c_str( ), a_energies[index] ) <<
+                LUPI::Misc::argumentsToString( a_dFormat.c_str( ), *iter ) << std::endl;
 }
 
 /*
@@ -247,7 +250,8 @@ LUPI_HOST_DEVICE void ContinuousEnergyGain::serialize( LUPI::DataBuffer &a_buffe
  * @param a_dFormat             [in]    C printf format specifier for any interger that is printed (e.g., "%14.7e").
  ***********************************************************************************************************/
 
-LUPI_HOST void ContinuousEnergyGain::print( LUPI_maybeUnused ProtareSingle const *a_protareSingle, std::string const &a_indent, LUPI_maybeUnused std::string const &a_iFormat, 
+LUPI_HOST void ContinuousEnergyGain::print( LUPI_maybeUnused ProtareSingle const *a_protareSingle, 
+                Vector<double> const &a_energies, std::string const &a_indent, LUPI_maybeUnused std::string const &a_iFormat, 
                 LUPI_maybeUnused std::string const &a_energyFormat, std::string const &a_dFormat ) const {
 
     std::cout << std::endl;
@@ -256,8 +260,10 @@ LUPI_HOST void ContinuousEnergyGain::print( LUPI_maybeUnused ProtareSingle const
     std::cout << a_indent << "# Use particle index = " << m_userParticleIndex << std::endl;
 
     std::cout << a_indent << "# Number of gains = " << m_gain.size( ) << std::endl;
-    for( auto iter = m_gain.begin( ); iter != m_gain.end( ); ++iter )
-        std::cout << a_indent << LUPI::Misc::argumentsToString( a_dFormat.c_str( ), *iter ) << std::endl;
+    std::size_t index = 0;
+    for( auto iter = m_gain.begin( ); iter != m_gain.end( ); ++iter, ++index )
+        std::cout << a_indent << LUPI::Misc::argumentsToString( a_energyFormat.c_str( ), a_energies[index] )
+                << LUPI::Misc::argumentsToString( a_dFormat.c_str( ), *iter ) << std::endl;
 }
 
 /*
@@ -622,7 +628,7 @@ LUPI_HOST_DEVICE HeatedCrossSectionContinuousEnergy::~HeatedCrossSectionContinuo
  * @return                              The index bounding *a_energy* in the member *m_energies*.
  ***********************************************************************************************************/
 
-LUPI_HOST_DEVICE std::size_t HeatedCrossSectionContinuousEnergy::evaluationInfo( std::size_t a_hashIndex, double a_energy, double *a_energyFraction ) const {
+LUPI_HOST_DEVICE_INLINE std::size_t HeatedCrossSectionContinuousEnergy::evaluationInfo( std::size_t a_hashIndex, double a_energy, double *a_energyFraction ) const {
 
     return Sampling::evaluationForHashIndex( a_hashIndex, m_hashIndices, a_energy, m_energies, a_energyFraction );
 }
@@ -678,7 +684,7 @@ LUPI_HOST_DEVICE double HeatedCrossSectionContinuousEnergy::URR_domainMax( ) con
 /*
 =========================================================
 */
-LUPI_HOST_DEVICE double HeatedCrossSectionContinuousEnergy::crossSection( URR_protareInfos const &a_URR_protareInfos, int a_URR_index, 
+LUPI_HOST_DEVICE_INLINE double HeatedCrossSectionContinuousEnergy::crossSection( URR_protareInfos const &a_URR_protareInfos, int a_URR_index, 
                 std::size_t a_hashIndex, double a_energy, LUPI_maybeUnused bool a_sampling ) const {
 
     double energy_fraction;
@@ -999,7 +1005,8 @@ LUPI_HOST void HeatedCrossSectionContinuousEnergy::print( ProtareSingle const *a
                 m_depositionMomentum[index], m_productionEnergy[index] ) << std::endl;
     }
 
-    for( auto iter = m_gains.begin( ); iter != m_gains.end( ); ++iter ) (*iter)->print( a_protareSingle, a_indent, a_iFormat, a_energyFormat, a_dFormat );
+    for( auto iter = m_gains.begin( ); iter != m_gains.end( ); ++iter ) 
+        (*iter)->print( a_protareSingle, m_energies, a_indent, a_iFormat, a_energyFormat, a_dFormat );
 
     std::cout << std::endl;
     std::cout << "# URR mode is ";
@@ -1027,7 +1034,7 @@ LUPI_HOST void HeatedCrossSectionContinuousEnergy::print( ProtareSingle const *a
 
         std::cout << a_indent << "# Reaction number " << reactionIndex << std::endl;
         std::cout << a_indent << "# Reaction label: " << reaction->label( ).c_str( ) << std::endl;
-        (*iter)->print( a_protareSingle, a_indent, a_iFormat, a_energyFormat, a_dFormat );
+        (*iter)->print( a_protareSingle, m_energies, a_indent, a_iFormat, a_energyFormat, a_dFormat );
     }
 }
 
@@ -1104,7 +1111,7 @@ LUPI_HOST void HeatedCrossSectionsContinuousEnergy::update( LUPI_maybeUnused LUP
  * @param a_sampling            [in]    If *true* the cross section is to be used for sampling, otherwise, just for looking up.
  ***********************************************************************************************************/
 
-LUPI_HOST_DEVICE double HeatedCrossSectionsContinuousEnergy::crossSection( URR_protareInfos const &a_URR_protareInfos, int a_URR_index, 
+LUPI_HOST_DEVICE_INLINE double HeatedCrossSectionsContinuousEnergy::crossSection( URR_protareInfos const &a_URR_protareInfos, int a_URR_index, 
                 std::size_t a_hashIndex, double a_temperature, double a_energy, bool a_sampling ) const {
 
     double cross_section;
@@ -1136,7 +1143,7 @@ LUPI_HOST_DEVICE double HeatedCrossSectionsContinuousEnergy::crossSection( URR_p
 
 template<typename T>
 LUPI_HOST_DEVICE void HeatedCrossSectionsContinuousEnergy::crossSectionVectorT( double a_temperature, double a_userFactor, 
-                std::size_t a_numberAllocated, T *a_crossSectionVector ) const {
+                std::size_t a_numberAllocated, T *a_crossSectionVector, LUPI_maybeUnused bool a_sampling ) const {
 
     std::size_t index1 = 0, index2 = 0;
     double fraction = 0.0;
@@ -1173,9 +1180,9 @@ LUPI_HOST_DEVICE void HeatedCrossSectionsContinuousEnergy::crossSectionVectorT( 
  ***********************************************************************************************************/
  
 LUPI_HOST_DEVICE void HeatedCrossSectionsContinuousEnergy::crossSectionVector( double a_temperature, double a_userFactor, 
-                std::size_t a_numberAllocated, double *a_crossSectionVector ) const {
+                std::size_t a_numberAllocated, double *a_crossSectionVector, bool a_sampling ) const {
 
-    crossSectionVectorT( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+    crossSectionVectorT( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
 }
 
 /* *********************************************************************************************************//**
@@ -1188,9 +1195,9 @@ LUPI_HOST_DEVICE void HeatedCrossSectionsContinuousEnergy::crossSectionVector( d
  ***********************************************************************************************************/
  
 LUPI_HOST_DEVICE void HeatedCrossSectionsContinuousEnergy::crossSectionVector( double a_temperature, double a_userFactor, 
-                std::size_t a_numberAllocated, float *a_crossSectionVector ) const {
+                std::size_t a_numberAllocated, float *a_crossSectionVector, bool a_sampling ) const {
 
-    crossSectionVectorT( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+    crossSectionVectorT( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
 }
 
 /* *********************************************************************************************************//**
@@ -1598,7 +1605,11 @@ LUPI_HOST void MultiGroupGain::write( FILE *a_file ) const {
 =========== HeatedReactionCrossSectionMultiGroup ===========
 ============================================================
 */
-LUPI_HOST_DEVICE HeatedReactionCrossSectionMultiGroup::HeatedReactionCrossSectionMultiGroup( ) {
+LUPI_HOST_DEVICE HeatedReactionCrossSectionMultiGroup::HeatedReactionCrossSectionMultiGroup( ) :
+        m_threshold( 0.0 ),
+        m_offset( 0 ),
+        m_crossSections( ),
+        m_augmentedThresholdCrossSection( 0.0 ) {
 
 }
 /*
@@ -2008,7 +2019,7 @@ LUPI_HOST_DEVICE double HeatedCrossSectionsMultiGroup::crossSection( std::size_t
  
 template<typename T>
 LUPI_HOST_DEVICE void HeatedCrossSectionsMultiGroup::crossSectionVectorT( double a_temperature, double a_userFactor, 
-                std::size_t a_numberAllocated, T *a_crossSectionVector ) const {
+                std::size_t a_numberAllocated, T *a_crossSectionVector, bool a_sampling ) const {
 
     std::size_t index1 = 0, index2 = 0;
     double fraction = 0.0;
@@ -2025,13 +2036,13 @@ LUPI_HOST_DEVICE void HeatedCrossSectionsMultiGroup::crossSectionVectorT( double
     }
 
     Vector<double> &totalCrossSection1 = m_heatedCrossSections[index1]->totalCrossSection( );
-    Vector<double> &totalCrossSection2 = m_heatedCrossSections[index2]->totalCrossSection( );
     std::size_t size = totalCrossSection1.size( );
     double factor1 = a_userFactor * ( 1.0 - fraction ), factor2 = a_userFactor * fraction;
 
     if( a_numberAllocated < totalCrossSection1.size( ) ) LUPI_THROW( "HeatedCrossSectionsMultiGroup::crossSectionVector: a_numberAllocated too small." );
     for( std::size_t i1 = 0; i1 < size; ++i1 ) {
-        a_crossSectionVector[i1] += static_cast<T>( factor1 * totalCrossSection1[i1] + factor2 * totalCrossSection2[i1] );
+        a_crossSectionVector[i1] += static_cast<T>( factor1 * m_heatedCrossSections[index1]->crossSection( i1, a_sampling ) 
+                + factor2 * m_heatedCrossSections[index2]->crossSection( i1, a_sampling ) );
     }
 }
 
@@ -2045,9 +2056,9 @@ LUPI_HOST_DEVICE void HeatedCrossSectionsMultiGroup::crossSectionVectorT( double
  ***********************************************************************************************************/
  
 LUPI_HOST_DEVICE void HeatedCrossSectionsMultiGroup::crossSectionVector( double a_temperature, double a_userFactor, 
-                std::size_t a_numberAllocated, double *a_crossSectionVector ) const {
+                std::size_t a_numberAllocated, double *a_crossSectionVector, bool a_sampling ) const {
 
-    crossSectionVectorT( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+    crossSectionVectorT( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
 }
 
 /* *********************************************************************************************************//**
@@ -2060,9 +2071,9 @@ LUPI_HOST_DEVICE void HeatedCrossSectionsMultiGroup::crossSectionVector( double 
  ***********************************************************************************************************/
  
 LUPI_HOST_DEVICE void HeatedCrossSectionsMultiGroup::crossSectionVector( double a_temperature, double a_userFactor, 
-                std::size_t a_numberAllocated, float *a_crossSectionVector ) const {
+                std::size_t a_numberAllocated, float *a_crossSectionVector, bool a_sampling ) const {
 
-    crossSectionVectorT( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector );
+    crossSectionVectorT( a_temperature, a_userFactor, a_numberAllocated, a_crossSectionVector, a_sampling );
 }
 
 /* *********************************************************************************************************//**

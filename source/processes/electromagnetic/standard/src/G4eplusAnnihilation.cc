@@ -72,6 +72,7 @@ namespace
 {
 constexpr G4double fTauPara = 0.12 * CLHEP::ns;
 constexpr G4double fTauOrto = 142. * CLHEP::ns;
+constexpr G4double limit_density = 1.e-4 * CLHEP::g / CLHEP::cm3;
 }  // namespace
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
@@ -187,7 +188,8 @@ G4VParticleChange* G4eplusAnnihilation::AtRestDoIt(const G4Track& track, const G
   secParticles.clear();
   G4double edep = 0.0;
   G4double ltime;
-  if (nullptr != f3GammaAtRestModel
+  // in low density gas the positronium state cannot be formed
+  if (nullptr != f3GammaAtRestModel && currentMaterial->GetDensity() > limit_density
       && G4UniformRand() < currentMaterial->GetIonisation()->GetOrtoPositroniumFraction())
   {
     f3GammaAtRestModel->SampleSecondaries(secParticles, edep, couple->GetMaterial());
@@ -287,7 +289,7 @@ G4VParticleChange* G4eplusAnnihilation::AtRestDoIt(const G4Track& track, const G
 
 void G4eplusAnnihilation::ProcessDescription(std::ostream& out) const
 {
-  out << "  Positron annihilation";
+  out << "  Positron annihilation ";
   G4VEmProcess::ProcessDescription(out);
 }
 

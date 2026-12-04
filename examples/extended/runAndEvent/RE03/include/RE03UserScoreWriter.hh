@@ -26,8 +26,8 @@
 /// \file RE03UserScoreWriter.hh
 /// \brief Definition of the RE03UserScoreWriter class
 
-#ifndef RE03UserScoreWriter_h
-#define RE03UserScoreWriter_h 1
+#ifndef RE03USERSCOREWRITER_H
+#define RE03USERSCOREWRITER_H
 
 #include "G4VScoreWriter.hh"
 #include "globals.hh"

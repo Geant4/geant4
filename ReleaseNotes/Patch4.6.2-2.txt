@@ -129,7 +129,7 @@ List of fixes included in this public patch since release 6.2-patch-01:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 6.2.
   o  Technical notes distributed for release 6.2 are also applicable and

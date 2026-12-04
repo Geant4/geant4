@@ -335,7 +335,7 @@ void FissionFragmentData::delayedNeutronProducts( DelayedNeutronProducts &a_dela
         DelayedNeutron const &delayedNeutron = *m_delayedNeutrons.get<DelayedNeutron>( index );
 
         PhysicalQuantity rate = *delayedNeutron.rate( ).get<PhysicalQuantity>( 0 );
-        a_delayedNeutronProducts.push_back( DelayedNeutronProduct( delayedNeutron.delayedNeutronIndex( ), rate, &delayedNeutron.product( ) ) );
+        a_delayedNeutronProducts.push_back( DelayedNeutronProduct( delayedNeutron.delayedNeutronIndex( ), std::move( rate ), &delayedNeutron.product( ) ) );
     }
 }
 

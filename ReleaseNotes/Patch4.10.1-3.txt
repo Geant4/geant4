@@ -57,7 +57,7 @@ List of fixes included in this public patch since the public release 10.1.p02:
         Addressing issue seen by ALICE (non-finishing of step due to poor
         advances).
       o G4VIntersectionLocator: added new logging methods & revised interfaces.
-      o G4NavigationLogger: added method to report issue with normal that 
+      o G4NavigationLogger: added method to report issue with normal that
         is the result of applying a rotation.
       o G4NormalNavigation, G4VoxelNavigation: added check of rotated exit
         normal.
@@ -188,7 +188,7 @@ List of fixes included in this public patch since the public release 10.1.p02:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.1, 10.1.p01 or 10.1.p02.
   o  Technical notes distributed for release 10.1 are also applicable and

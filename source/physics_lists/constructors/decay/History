@@ -6,7 +6,7 @@ be used as a substitute for writing good git commit messages!
 
 ## 2024-08-01 Alberto Ribon (phys-ctor-decay-V11-02-00)
 - G4UnknownDecayPhysics : extended to G4ChargedUnknownParticle.
-  ( This is part of ATLAS and LHCb request to assign automatically 
+  ( This is part of ATLAS and LHCb request to assign automatically
     ionisation and multiple scattering processes to charged primary particles
     with valid PDG code but not known to Geant4. )
 
@@ -28,8 +28,8 @@ be used as a substitute for writing good git commit messages!
   before decay.
 
 ## 2022-11-16 Vladimir Ivanchenko (phys-ctor-decay-V11-00-03)
-- added calls to G4EmBuilder and G4PhysListUtil in order to 
-  prevent from warnings on hyper-nuclei decays in the case of 
+- added calls to G4EmBuilder and G4PhysListUtil in order to
+  prevent from warnings on hyper-nuclei decays in the case of
   simplified custom Physics List
 
 ## 2022-08-16 Alberto Ribon (phys-ctor-decay-V11-00-02)
@@ -46,12 +46,12 @@ be used as a substitute for writing good git commit messages!
 # History entries prior to 11.0
 
 06-October-2020 Vladimir Ivanchenko  (phys-ctor-decay-V10-07-03)
-- G4RadioactiveDecayPhysics - Use SetAuger(..) method instead of 
+- G4RadioactiveDecayPhysics - Use SetAuger(..) method instead of
     the obsolete SetAugerCascade(..)
 
 25-August-2021 Dennis Wright      (part of physics-lists-V10-07-02)
 - G4RadioactiveDecayPhysics.cc: replace G4RadioactiveDecayBase with G4RadioactiveDecay
-  see top level History file 
+  see top level History file
 
 16-April-2021 Ben Morgan                (phys-ctor-decay-V10-07-01)
 - Migrate build to modular CMake API

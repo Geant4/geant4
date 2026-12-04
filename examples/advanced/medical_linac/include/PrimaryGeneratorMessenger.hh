@@ -33,14 +33,14 @@
 #ifndef PRIMARY_GENERATOR_MESSENGER_HH
 #define PRIMARY_GENERATOR_MESSENGER_HH
 
-#include <G4UImessenger.hh>
-#include <G4UIdirectory.hh>
+#include "PrimaryGeneratorAction.hh"
+
+#include <G4SystemOfUnits.hh>
 #include <G4UIcmdWithADoubleAndUnit.hh>
 #include <G4UIcmdWithAString.hh>
-#include <G4SystemOfUnits.hh>
-
-#include "PrimaryGeneratorAction.hh"
-//#include "HistoManager.hh"
+#include <G4UIdirectory.hh>
+#include <G4UImessenger.hh>
+// #include "HistoManager.hh"
 
 class PrimaryGeneratorAction;
 class HistoManager;
@@ -49,19 +49,18 @@ class G4UIcmdWithADoubleAndUnit;
 
 class PrimaryGeneratorMessenger : public G4UImessenger
 {
-	public:
-		PrimaryGeneratorMessenger(PrimaryGeneratorAction* );
-		~PrimaryGeneratorMessenger();
-		void SetNewValue(G4UIcommand*, G4String) override;
+  public:
+    PrimaryGeneratorMessenger(PrimaryGeneratorAction*);
+    ~PrimaryGeneratorMessenger();
+    void SetNewValue(G4UIcommand*, G4String) override;
 
-	private:
+  private:
+    PrimaryGeneratorAction* primaryGenPointer;
 
-		PrimaryGeneratorAction* primaryGenPointer;
-
-		G4UIcmdWithADoubleAndUnit* cmdGunRadius;
-		G4UIcmdWithADoubleAndUnit* cmdGunMeanEnergy;
-		G4UIcmdWithADoubleAndUnit* cmdGunStdEnergy;
-//		G4UIcmdWithAString*        cmdSource;
+    G4UIcmdWithADoubleAndUnit* cmdGunRadius;
+    G4UIcmdWithADoubleAndUnit* cmdGunMeanEnergy;
+    G4UIcmdWithADoubleAndUnit* cmdGunStdEnergy;
+    //		G4UIcmdWithAString*        cmdSource;
 };
 
 #endif /* PRIMARY_GENERATOR_MESSENGER_HH */

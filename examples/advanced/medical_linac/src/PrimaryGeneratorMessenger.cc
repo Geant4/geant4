@@ -40,43 +40,44 @@ PrimaryGeneratorMessenger::~PrimaryGeneratorMessenger()
 }
 
 PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction* myGun)
-: primaryGenPointer(myGun), cmdGunRadius(nullptr),
-  cmdGunMeanEnergy(nullptr), cmdGunStdEnergy(nullptr)
+  : primaryGenPointer(myGun),
+    cmdGunRadius(nullptr),
+    cmdGunMeanEnergy(nullptr),
+    cmdGunStdEnergy(nullptr)
 {
   cmdGunRadius = new G4UIcmdWithADoubleAndUnit("/PrimaryGenerator/gunRadius", this);
-  cmdGunRadius -> SetDefaultUnit("mm");
-  cmdGunRadius -> SetDefaultValue(1.);
-  primaryGenPointer -> SetGunRadius(1.*mm);
-  
+  cmdGunRadius->SetDefaultUnit("mm");
+  cmdGunRadius->SetDefaultValue(1.);
+  primaryGenPointer->SetGunRadius(1. * mm);
+
   cmdGunMeanEnergy = new G4UIcmdWithADoubleAndUnit("/PrimaryGenerator/gunMeanEnergy", this);
-  cmdGunMeanEnergy -> SetDefaultUnit("MeV");
-  cmdGunMeanEnergy -> SetDefaultValue(12.);
-  primaryGenPointer -> SetGunMeanEnergy(12.*MeV);
-  
+  cmdGunMeanEnergy->SetDefaultUnit("MeV");
+  cmdGunMeanEnergy->SetDefaultValue(12.);
+  primaryGenPointer->SetGunMeanEnergy(12. * MeV);
+
   cmdGunStdEnergy = new G4UIcmdWithADoubleAndUnit("/PrimaryGenerator/gunStdEnergy", this);
-  cmdGunStdEnergy -> SetDefaultUnit("MeV");
-  cmdGunStdEnergy -> SetDefaultValue(0.127);
-  primaryGenPointer -> SetGunStdEnergy(0.127*MeV);
+  cmdGunStdEnergy->SetDefaultUnit("MeV");
+  cmdGunStdEnergy->SetDefaultValue(0.127);
+  primaryGenPointer->SetGunStdEnergy(0.127 * MeV);
 }
 
 void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* cmd, G4String newValue)
 {
-  if ( cmd == cmdGunRadius )
-	{
-		cmdGunRadius -> GetNewUnitValue(newValue);
-		primaryGenPointer -> SetGunRadius(cmdGunRadius -> GetNewDoubleValue(newValue));
-	}
-  else if ( cmd == cmdGunMeanEnergy )
-	{
-		cmdGunMeanEnergy -> GetNewUnitValue(newValue);
-		primaryGenPointer -> SetGunMeanEnergy(cmdGunMeanEnergy -> GetNewDoubleValue(newValue));
-	}
-  else if ( cmd == cmdGunStdEnergy )
-	{
-		cmdGunStdEnergy -> GetNewUnitValue(newValue);
-		primaryGenPointer -> SetGunStdEnergy(cmdGunStdEnergy -> GetNewDoubleValue(newValue));
-	}
+  if (cmd == cmdGunRadius)
+  {
+    cmdGunRadius->GetNewUnitValue(newValue);
+    primaryGenPointer->SetGunRadius(cmdGunRadius->GetNewDoubleValue(newValue));
+  }
+  else if (cmd == cmdGunMeanEnergy)
+  {
+    cmdGunMeanEnergy->GetNewUnitValue(newValue);
+    primaryGenPointer->SetGunMeanEnergy(cmdGunMeanEnergy->GetNewDoubleValue(newValue));
+  }
+  else if (cmd == cmdGunStdEnergy)
+  {
+    cmdGunStdEnergy->GetNewUnitValue(newValue);
+    primaryGenPointer->SetGunStdEnergy(cmdGunStdEnergy->GetNewDoubleValue(newValue));
+  }
   else
     G4cerr << "PrimaryGeneratorMessenger::SetNewValue: command not found" << G4endl;
-  
 }

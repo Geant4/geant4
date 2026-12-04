@@ -4,9 +4,9 @@
 
 /run/initialize
 
-# Turn off randomization 
+# Turn off randomization
 /B5/generator/randomizePrimary false
-/B5/generator/sigmaMomentum 0. 
+/B5/generator/sigmaMomentum 0.
 /B5/generator/sigmaAngle 0.
 /run/printProgress 5
 #

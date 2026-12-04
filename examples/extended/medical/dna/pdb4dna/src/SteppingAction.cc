@@ -70,7 +70,8 @@ void SteppingAction::Initialize()
 
 void SteppingAction::UserSteppingAction(const G4Step* theStep)
 {
-  if (theStep->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName() != "Transportation") {
+  if (theStep->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName() != "Transportation")
+  {
     // Get position and edep of current step
     //
     G4double x = theStep->GetPreStepPoint()->GetPosition().x() / nanometer;
@@ -82,14 +83,17 @@ void SteppingAction::UserSteppingAction(const G4Step* theStep)
     G4LogicalVolume* theVolume =
       theStep->GetPreStepPoint()->GetPhysicalVolume()->GetLogicalVolume();
 
-    if ((edepStep > 0.) && (theVolume == targetVolume)) {
+    if ((edepStep > 0.) && (theVolume == targetVolume))
+    {
       // Add edep to this event
       //
       fpEventAction->AddEdepEvent(edepStep);
-      if (fpDetector->GetBarycenterList() == NULL) {
+      if (fpDetector->GetBarycenterList() == NULL)
+      {
         G4cout << "Barycenter list is null!!!" << G4endl;
       }
-      else {
+      else
+      {
         CheckAndProcessDNAHit(x, y, z, edepStep);
       }
     }
@@ -109,17 +113,20 @@ G4bool SteppingAction::CheckAndProcessDNAHit(G4double x, G4double y, G4double z,
                            y * 10., z * 10.,  // x10 => angstrom<->nm
                            numStrand, numNucl, intResidue);
 
-  if (hit == 1) {
+  if (hit == 1)
+  {
     if ((intResidue == 0) || (intResidue == 1))  // Edep in Phosphate or Sugar
     {
       fpEventAction->AddEdepToNucleotide(numStrand, numNucl, edepStep);
       return true;
     }
-    else {
+    else
+    {
       return false;
     }
   }
-  else {
+  else
+  {
     return false;
   }
 }

@@ -26,52 +26,47 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef PassiveCarbonBeamLineMessenger_h
-#define PassiveCarbonBeamLineMessenger_h 1
+#ifndef PASSIVECARBONBEAMLINEMESSENGER_H
+#define PASSIVECARBONBEAMLINEMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
-
+#include "globals.hh"
 
 class PassiveCarbonBeamLine;
 class G4UIdirectory;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithAString;
 
-class PassiveCarbonBeamLineMessenger: public G4UImessenger
+class PassiveCarbonBeamLineMessenger : public G4UImessenger
 {
   public:
-  PassiveCarbonBeamLineMessenger(PassiveCarbonBeamLine*);
-  ~PassiveCarbonBeamLineMessenger();
-    
+    PassiveCarbonBeamLineMessenger(PassiveCarbonBeamLine*);
+    ~PassiveCarbonBeamLineMessenger();
+
     void SetNewValue(G4UIcommand*, G4String);
-    
-private:
 
-  // Pointer to the detector component
-  PassiveCarbonBeamLine* passiveCarbon;
+  private:
+    // Pointer to the detector component
+    PassiveCarbonBeamLine* passiveCarbon;
 
+    G4UIdirectory* beamLineDir;  // Control of the beam line
 
-  G4UIdirectory* beamLineDir;  // Control of the beam line
- 
-  G4UIdirectory* RippleFilterDir;
-  // Control of the ripple filter component of the beam line
-  
-  G4UIdirectory* finalCollimatorDir;
-  // Control of the final collimator component of the beam line
-  
-  G4UIcmdWithAString* RippleFilterMatCmd;
-  // UI command to set the material of the RippleFilter component of
-  // the beam line
+    G4UIdirectory* RippleFilterDir;
+    // Control of the ripple filter component of the beam line
 
-  G4UIcmdWithADoubleAndUnit* RippleFilterXPositionCmd;
-  // UI command to change the X position of the ripple filter component of
-  // the beam line 
+    G4UIdirectory* finalCollimatorDir;
+    // Control of the final collimator component of the beam line
 
-  G4UIcmdWithADoubleAndUnit* innerRadiusFinalCollimatorCmd;
-  // UI command to set the inner radius of the final collimator component of 
-  // the beam line 
+    G4UIcmdWithAString* RippleFilterMatCmd;
+    // UI command to set the material of the RippleFilter component of
+    // the beam line
 
+    G4UIcmdWithADoubleAndUnit* RippleFilterXPositionCmd;
+    // UI command to change the X position of the ripple filter component of
+    // the beam line
+
+    G4UIcmdWithADoubleAndUnit* innerRadiusFinalCollimatorCmd;
+    // UI command to set the inner radius of the final collimator component of
+    // the beam line
 };
 #endif
-

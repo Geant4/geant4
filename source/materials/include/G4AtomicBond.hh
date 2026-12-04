@@ -35,18 +35,33 @@
 #include "G4Element.hh"
 #include "globals.hh"
 
+/**
+ * Represents an atomic bond between two atoms with specified type and properties.
+ */
 class G4AtomicBond
 {
   public:
 
+    /**
+     * Enumeration of bond types.
+     */
     enum theBondType
     {
-      Ionic = 0,
-      Covalent = 1,
-      Metallic = 2,
-      NA = -1
+      Ionic = 0, /**< Ionic bond type. */
+      Covalent = 1, /**< Covalent bond type. */
+      Metallic = 2, /**< Metallic bond type. */
+      NA = -1 /**< Not applicable/undefined bond type. */
     };
 
+    /**
+     * Constructor for G4AtomicBond.
+     * Initializes a bond between two atoms of specified types with given indices.
+     * @param aType The type of bond (Ionic, Covalent, or Metallic).
+     * @param firstAtomKind Pointer to the first atom element.
+     * @param firstAtomNumber Index of the first atom.
+     * @param secondAtomKind Pointer to the second atom element.
+     * @param secondAtomNumber Index of the second atom.
+     */
     G4AtomicBond(theBondType aType, G4Element* firstAtomKind, G4int firstAtomNumber,
                  G4Element* secondAtomKind, G4int secondAtomNumber)
       : theFirstAtomKind(firstAtomKind),
@@ -56,24 +71,75 @@ class G4AtomicBond
         theType(aType)
     {}
 
+    /**
+     * Destructor.
+     */
     virtual ~G4AtomicBond() = default;
 
+    /**
+     * Gets the element type of the first atom.
+     * @return Pointer to the first atom element.
+     */
     inline G4Element* GetFirstAtomKind() const { return theFirstAtomKind; };
+    /**
+     * Sets the element type of the first atom.
+     * @param aElement Pointer to the element to set.
+     */
     void SetFirstAtomKind(G4Element* aElement) { theFirstAtomKind = aElement; };
 
+    /**
+     * Gets the index number of the first atom.
+     * @return The index of the first atom.
+     */
     inline G4int GetFirstAtomNumber() const { return theFirstAtomNumber; };
+    /**
+     * Sets the index number of the first atom.
+     * @param aInt The index to set.
+     */
     void SetFirstAtomNumber(G4int aInt) { theFirstAtomNumber = aInt; };
 
+    /**
+     * Gets the element type of the second atom.
+     * @return Pointer to the second atom element.
+     */
     inline G4Element* GetSecondAtomKind() const { return theSecondAtomKind; };
+    /**
+     * Sets the element type of the second atom.
+     * @param aElement Pointer to the element to set.
+     */
     void SetSecondAtomKind(G4Element* aElement) { theSecondAtomKind = aElement; };
 
+    /**
+     * Gets the index number of the second atom.
+     * @return The index of the second atom.
+     */
     inline G4int GetSecondAtomNumber() const { return theSecondAtomNumber; };
+    /**
+     * Sets the index number of the second atom.
+     * @param aInt The index to set.
+     */
     void SetSecondAtomNumber(G4int aInt) { theSecondAtomNumber = aInt; };
 
+    /**
+     * Gets the type of the bond.
+     * @return The bond type.
+     */
     inline theBondType GetType() const { return theType; };
+    /**
+     * Sets the type of the bond.
+     * @param aType The bond type to set.
+     */
     void SetType(theBondType aType) { theType = aType; };
 
+    /**
+     * Gets the aromaticity status of the bond.
+     * @return True if the bond is aromatic, false otherwise.
+     */
     inline G4bool GetAromaticity() const { return theAromaticity; };
+    /**
+     * Sets the aromaticity status of the bond.
+     * @param aBool True to mark as aromatic, false otherwise.
+     */
     void SetAromaticity(G4bool aBool) { theAromaticity = aBool; };
 
   private:

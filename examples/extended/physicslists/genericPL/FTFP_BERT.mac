@@ -9,4 +9,3 @@
 /PhysicsList/RegisterPhysics G4StoppingPhysics
 /PhysicsList/RegisterPhysics G4IonPhysics
 /PhysicsList/RegisterPhysics G4NeutronTrackingCut
-

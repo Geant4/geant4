@@ -27,6 +27,9 @@
 #include "AnalysisMessenger.hh"
 
 #include "AnalysisManager.hh"
+#include "PSFReader.hh"
+
+#include <stdexcept>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -39,7 +42,13 @@ AnalysisMessenger::AnalysisMessenger(AnalysisManager* analysisManager)
     fpSaveSingleChain(new G4UIcmdWithAnInteger("/analysisDNA/diagnosticChain", this)),
     fpDSBDistance(new G4UIcmdWithAnInteger("/analysisDNA/dsbDistance", this)),
     fpTestClassifier(new G4UIcmdWithoutParameter("/analysisDNA/testClassifier", this)),
-    fpFileName(new G4UIcmdWithAString("/analysisDNA/fileName", this))
+    fpFileName(new G4UIcmdWithAString("/analysisDNA/fileName", this)),
+    // For PSF
+    fPSFDir(new G4UIdirectory("/psf/")),
+    fPatternCmd(new G4UIcmdWithAString("/psf/pattern", this)),
+    fNOriginalCmd(new G4UIcmdWithAString("/psf/nOriginal", this)),
+    fSamplingModeCmd(new G4UIcmdWithAString("/psf/samplingMode", this)),
+    fPSFNTupleName(new G4UIcmdWithAString("/psf/NTupleName", this))
 {
   // world geometry
   fpAnalysisDirectory->SetGuidance("App local commands for analysis");
@@ -64,32 +73,82 @@ AnalysisMessenger::AnalysisMessenger(AnalysisManager* analysisManager)
 
   fpFileName->SetGuidance("ROOT output file name");
   fpFileName->SetParameterName("ROOT output file name", false);
+
+  // For PSF
+  fPSFDir->SetGuidance("Phase-space file options");
+  fPatternCmd->SetGuidance("Path to ROOT phase-space files");
+  fPatternCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+  fNOriginalCmd->SetGuidance(
+    "Number of original primaries used to generate the PSF (long long supported)");
+  fNOriginalCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+  fSamplingModeCmd->SetGuidance(
+    "Default : PSF is read sequentially. "
+    "Sampling : events are sampled randomly "
+    "Sampling_wRplc : events are sampled with replacement");
+  fSamplingModeCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+  fPSFNTupleName->SetGuidance("NTuple name to be read");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void AnalysisMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpStrandDirectory.get()) {
+  if (command == fpStrandDirectory.get())
+  {
     fpAnalysisManager->SetStrandDirectory(newValue);
   }
-  else if (command == fpSaveStrands.get()) {
+  else if (command == fpSaveStrands.get())
+  {
     fpAnalysisManager->SetSaveStrands(G4UIcmdWithABool::GetNewBoolValue(newValue));
   }
-  else if (command == fpFragmentLength.get()) {
+  else if (command == fpFragmentLength.get())
+  {
     fpAnalysisManager->SetFragmentGap(G4UIcmdWithAnInteger::GetNewIntValue(newValue));
   }
-  else if (command == fpSaveSingleChain.get()) {
+  else if (command == fpSaveSingleChain.get())
+  {
     fpAnalysisManager->SetChainToSave(G4UIcmdWithAnInteger::GetNewIntValue(newValue));
   }
-  else if (command == fpDSBDistance.get()) {
+  else if (command == fpDSBDistance.get())
+  {
     fpAnalysisManager->SetDSBDistance(G4UIcmdWithAnInteger::GetNewIntValue(newValue));
   }
-  else if (command == fpTestClassifier.get()) {
+  else if (command == fpTestClassifier.get())
+  {
     fpAnalysisManager->TestClassification();
   }
-  else if (command == fpFileName.get()) {
+  else if (command == fpFileName.get())
+  {
     fpAnalysisManager->SetFileName(newValue);
+  }
+
+  // For PSF
+  else if (command == fPatternCmd.get())
+  {
+    PSFReader::Instance().SetPhaseSpacePattern(newValue);
+  }
+  else if (command == fNOriginalCmd.get())
+  {
+    try
+    {
+      const G4long val = std::stoll(newValue);
+      PSFReader::Instance().SetNofOriginal(val);
+      G4cout << "[INFO] /psf/nOriginal set to " << val << G4endl;
+    }
+    catch (const std::exception& e)
+    {
+      G4cerr << "[ERROR] Failed to parse /psf/nOriginal value: " << newValue << " (" << e.what()
+             << ")" << G4endl;
+    }
+  }
+  else if (command == fSamplingModeCmd.get())
+  {
+    PSFReader::Instance().SetPSFsamplingMode(newValue);
+  }
+  else if (command == fPSFNTupleName.get())
+  {
+    PSFReader::Instance().SetPSFNTupleName(newValue);
   }
 }
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

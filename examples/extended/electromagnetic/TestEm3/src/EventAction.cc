@@ -44,7 +44,8 @@ void EventAction::BeginOfEventAction(const G4Event*)
 {
   // initialize EnergyDeposit per event
   //
-  for (G4int k = 0; k < kMaxAbsor; k++) {
+  for (G4int k = 0; k < kMaxAbsor; k++)
+  {
     fEnergyDeposit[k] = fTrackLengthCh[k] = 0.0;
   }
   // initialize EnergyLeakage per event
@@ -75,7 +76,8 @@ void EventAction::EndOfEventAction(const G4Event*)
   Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
   G4double EdepTot = 0.;
-  for (G4int k = 1; k <= fDetector->GetNbOfAbsor(); k++) {
+  for (G4int k = 1; k <= fDetector->GetNbOfAbsor(); k++)
+  {
     run->FillPerEvent(k, fEnergyDeposit[k], fTrackLengthCh[k]);
     if (fEnergyDeposit[k] > 0.) G4AnalysisManager::Instance()->FillH1(k, fEnergyDeposit[k]);
     EdepTot += fEnergyDeposit[k];

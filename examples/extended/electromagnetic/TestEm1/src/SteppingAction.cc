@@ -60,12 +60,14 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
 
   G4double EdepStep = aStep->GetTotalEnergyDeposit();
 
-  if (EdepStep > 0.) {
+  if (EdepStep > 0.)
+  {
     run->AddEdep(EdepStep);
     fEventAction->AddEdep(EdepStep);
   }
   G4double niel = fNIELCalculator->ComputeNIEL(aStep);
-  if (niel > 0.) {
+  if (niel > 0.)
+  {
     run->AddNIEL(niel);
     fEventAction->AddNIEL(niel);
   }

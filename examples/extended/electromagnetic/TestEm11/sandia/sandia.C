@@ -11,13 +11,13 @@
    h1->SetStats(kFALSE);  // Eliminate statistics box
    h1->SetLineColor(4);   // blue
    h1->Draw("HIST");
-/*   
+/*
    TFile f2("./Ta.1000keV.opt2.root");
    TH1D* h2 = (TH1D*) f2.Get("8");
    h2->SetStats(kFALSE);  // Eliminate statistics box
    h2->SetLineColor(3);   // green
    h2->Draw("SAME HIST");
-*/   
+*/
 /* data
 * G.J.Lockwood et al.
 *     Sandia report SAND79-0414.UC-34a, February 1987
@@ -44,7 +44,7 @@
    // Print the histograms legend
    TLegend* legend = new TLegend(0.6,0.55,0.8,0.68);
    legend->AddEntry(h1,"ref10-opt3 ","l");
-   ////legend->AddEntry(h2,"ref10-opt2 ","l");   
+   ////legend->AddEntry(h2,"ref10-opt2 ","l");
    legend->AddEntry(pt,"Sandia data","P");
    legend->Draw();
 }

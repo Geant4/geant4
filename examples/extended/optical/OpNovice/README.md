@@ -16,14 +16,14 @@ examples/extended/optical/LXe and wls
  G4OpticalParametersMessenger class.
 
  - Define particles; including - *** G4OpticalPhoton     ***
- - Define processes; including 
+ - Define processes; including
    - *** G4Cerenkov          ***
    - *** G4Scintillation     ***
    - *** G4OpAbsorption      ***
    - *** G4OpRayleigh        ***
    - *** G4OpBoundaryProcess ***
 
- A messenger command allows to define interactively the 
+ A messenger command allows to define interactively the
  verbose level and the maximum number of Cerenkov photons per step
  (see for instance OpNovice.in)
 
@@ -45,10 +45,10 @@ defined in OpNoviceDetectorConstruction.
 ## G4VUserPrimaryGeneratorAction
 
  Use G4ParticleGun to shoot a charge particle into a Cerenkov radiator
- 
+
  A messenger command allows to define interactively the polarization of an
  primary optical photon (see for instance optPhoton.mac)
-    
+
  - See class OpNovicePrimaryGeneratorAction
 
 ## G4UserRunAction and G4Run
@@ -64,15 +64,15 @@ defined in OpNoviceDetectorConstruction.
  - See classes OpNoviceStackingAction and OpNoviceEventAction
 
 ## Visualisation
- 
+
  The Visualization Manager is set in the main().
  The initialisation of the drawing is done via a set of /vis/ commands
- in the macro vis.mac. This macro is automatically read from 
+ in the macro vis.mac. This macro is automatically read from
  the main in case of interactive running mode.
- 	
- The detector has a default view which is a longitudinal view of the tank. 	
+
+ The detector has a default view which is a longitudinal view of the tank.
  The tracks are drawn at the end of event, and erased at the end of run.
- 
+
 ## How to start
 
  - Compile and link to generate an executable
@@ -87,7 +87,7 @@ defined in OpNoviceDetectorConstruction.
    and it allows the user to override the Geant4 default number of
    threads. The number of threads can be also set via G4FORCENUMBEROFTHREADS
    environment variable which has the top priority.
- 
+
  - Execute OpNovice in 'batch' mode from macro files
    ```
    $ ./OpNovice -m OpNovice.in
@@ -121,4 +121,3 @@ gdml files
 ----------
 NoviceExample.gdml: example gdml file corresponding to
 OpNoviceDetectorConstruction
-      

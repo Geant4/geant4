@@ -51,7 +51,8 @@ TestParameters* TestParameters::fManager = nullptr;
 
 TestParameters* TestParameters::GetPointer()
 {
-  if (!fManager) {
+  if (!fManager)
+  {
     fManager = new TestParameters();
   }
   return fManager;
@@ -130,7 +131,8 @@ G4int TestParameters::GetMaxCluster() const
 
 void TestParameters::SetEnergyPerChannel(G4double value)
 {
-  if (value > 0.0) {
+  if (value > 0.0)
+  {
     fFactorALICE = 1. / value;
   }
 }
@@ -182,34 +184,6 @@ void TestParameters::SetPositionZ(G4double val)
 G4double TestParameters::GetPositionZ() const
 {
   return fPositionZ;
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-void TestParameters::SetBeamEnergy(G4double val)
-{
-  fBeamEnergy = val;
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-G4double TestParameters::GetBeamEnergy() const
-{
-  return fBeamEnergy;
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-void TestParameters::SetBeamParticle(const G4ParticleDefinition* ptr)
-{
-  fParticle = ptr;
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-const G4ParticleDefinition* TestParameters::GetBeamParticle() const
-{
-  return fParticle;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

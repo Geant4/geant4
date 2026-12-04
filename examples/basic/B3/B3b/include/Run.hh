@@ -26,11 +26,10 @@
 /// \file Run.hh
 /// \brief Definition of the B3b::Run class
 
-#ifndef B3bRun_h
-#define B3bRun_h 1
+#ifndef B3BRUN_H
+#define B3BRUN_H
 
 #include "G4Run.hh"
-
 #include "G4StatAnalysis.hh"
 #include "globals.hh"
 
@@ -57,8 +56,8 @@ class Run : public G4Run
     G4StatAnalysis GetStatDose() const { return fStatDose; }
 
   private:
-    G4int fCollID_cryst = -1;
-    G4int fCollID_patient = -1;
+    G4int fCrystalHCID = -1;
+    G4int fPatientHCID = -1;
     G4int fPrintModulo = 10000;
     G4int fGoodEvents = 0;
     G4double fSumDose = 0.;

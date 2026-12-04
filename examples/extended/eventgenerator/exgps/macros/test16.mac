@@ -4,7 +4,7 @@
 #
 /gps/particle geantino
 
-# source 
+# source
 /gps/pos/type Volume
 /gps/pos/shape Para
 /gps/pos/centre 2. 2. 2. cm

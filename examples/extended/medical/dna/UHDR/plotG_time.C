@@ -245,4 +245,3 @@ void plotG_time() {
   main->MapWindow();
 
 }
-

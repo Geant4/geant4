@@ -23,5 +23,3 @@ target_include_directories(G4DicomReader PUBLIC $<BUILD_INTERFACE:${PROJECT_SOUR
 target_link_libraries(G4DicomReader PUBLIC ${Geant4_LIBRARIES} DCMTK::DCMTK)
 
 add_library(G4DicomReader::G4DicomReader ALIAS G4DicomReader)
-
-

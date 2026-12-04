@@ -38,58 +38,51 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-G4ThreadLocal G4Allocator<GammaRayTelDigi> *digitAllocator{nullptr};
+G4ThreadLocal G4Allocator<GammaRayTelDigi>* digitAllocator{nullptr};
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelDigi::GammaRayTelDigi() {
-}
+GammaRayTelDigi::GammaRayTelDigi() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelDigi::~GammaRayTelDigi() {
-}
+GammaRayTelDigi::~GammaRayTelDigi() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-GammaRayTelDigi::GammaRayTelDigi(const GammaRayTelDigi &right) :
-    planeType(right.planeType),
+GammaRayTelDigi::GammaRayTelDigi(const GammaRayTelDigi& right)
+  : planeType(right.planeType),
     planeNumber(right.planeNumber),
     stripNumber(right.stripNumber),
     digitType(right.digitType),
     energy(right.energy)
+{}
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
+
+auto GammaRayTelDigi::operator=(const GammaRayTelDigi& right) -> const GammaRayTelDigi&
 {
+  planeType = right.planeType;
+  planeNumber = right.planeNumber;
+  stripNumber = right.stripNumber;
+  digitType = right.digitType;
+  energy = right.energy;
+  return *this;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-auto GammaRayTelDigi::operator=(const GammaRayTelDigi &right) -> const GammaRayTelDigi& {
-    planeType = right.planeType;
-    planeNumber = right.planeNumber;
-    stripNumber = right.stripNumber;
-    digitType = right.digitType;
-    energy = right.energy;
-    return *this;
+auto GammaRayTelDigi::operator==(const GammaRayTelDigi& right) const -> G4bool
+{
+  return ((planeType == right.planeType) && (planeNumber == right.planeNumber)
+          && (stripNumber == right.stripNumber) && (digitType == right.digitType)
+          && (energy == right.energy));
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-auto GammaRayTelDigi::operator==(const GammaRayTelDigi &right) const -> G4bool {
-    return (
-        (planeType == right.planeType) &&
-        (planeNumber == right.planeNumber) &&
-        (stripNumber == right.stripNumber) &&
-        (digitType == right.digitType) &&
-        (energy == right.energy)
-    );
-}
+void GammaRayTelDigi::Draw() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void GammaRayTelDigi::Draw() {
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-void GammaRayTelDigi::Print() {
-}
+void GammaRayTelDigi::Print() {}

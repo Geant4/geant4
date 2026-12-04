@@ -41,8 +41,8 @@
 //
 //---------------------------------------------------------------------------
 //
-#ifndef G4IonCRMCPhysics_h
-#define G4IonCRMCPhysics_h 1
+#ifndef G4IONCRMCPHYSICS_H
+#define G4IONCRMCPHYSICS_H
 
 #include "G4VHadronPhysics.hh"
 #include "globals.hh"

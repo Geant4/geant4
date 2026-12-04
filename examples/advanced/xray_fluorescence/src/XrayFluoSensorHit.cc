@@ -35,46 +35,43 @@
 
 #include "XrayFluoSensorHit.hh"
 
-G4ThreadLocal G4Allocator<XrayFluoSensorHit> *XrayFluoSensorHitAllocator = 0;
+G4ThreadLocal G4Allocator<XrayFluoSensorHit>* XrayFluoSensorHitAllocator = 0;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 XrayFluoSensorHit::XrayFluoSensorHit()
 {
-  EdepTot = 0.;  
+  EdepTot = 0.;
   EdepDetect = 0.;
 
- 
-  //  G4cout << "XrayFluoSensorHit created" << G4endl;   
- }
+  //  G4cout << "XrayFluoSensorHit created" << G4endl;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-XrayFluoSensorHit::XrayFluoSensorHit(const XrayFluoSensorHit& right):
-  G4VHit(right)
+XrayFluoSensorHit::XrayFluoSensorHit(const XrayFluoSensorHit& right) : G4VHit(right)
 {
-  EdepTot = right.EdepTot ; 
+  EdepTot = right.EdepTot;
 
   EdepDetect = right.EdepDetect;
 
-  //G4cout << "XrayFluoSensorHit created" << G4endl;  
+  // G4cout << "XrayFluoSensorHit created" << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 XrayFluoSensorHit::~XrayFluoSensorHit()
 {
-  //G4cout << "XrayFluo SensorHit deleted" << G4endl; 
+  // G4cout << "XrayFluo SensorHit deleted" << G4endl;
 }
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 const XrayFluoSensorHit& XrayFluoSensorHit::operator=(const XrayFluoSensorHit& right)
 {
-  EdepTot = right.EdepTot ; 
+  EdepTot = right.EdepTot;
   EdepDetect = right.EdepDetect;
- 
+
   return *this;
 }
 
@@ -85,23 +82,16 @@ G4bool XrayFluoSensorHit::operator==(const XrayFluoSensorHit&) const
   return false;
 }
 
-
 void XrayFluoSensorHit::Draw()
-{;}
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void XrayFluoSensorHit::Print()
-{;}
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-
-
-
-
-
-
-
-
-
-

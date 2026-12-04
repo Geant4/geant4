@@ -1,8 +1,26 @@
 # Example TestEm16 History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-10-08 I. Hrivnacova (testem16-V11-04-00)
+- Score reflection angles at photon creation, using the incoming step direction
+  and current-step secondaries; avoid dependence on later transport steps.
+- Accumulate the full track length between synchrotron emissions, including
+  intervening steps, and use current-step secondaries for photon scoring.
+- Set reflection output filenames before opening each run's analysis file.
+- Retain PreInit surface roughness settings and update the toolkit's shared
+  roughness only on the master; restrict synchrotron model selection to PreInit.
+- Refresh geometry when changing the GDML input, and bind material changes to
+  the current world logical volume after GDML reconstruction.
+- Enlarge the reflection GDML world to contain the displaced copper block.
+- Remove the obsolete detector-update command from run02.mac.
+- Release application-owned generator, analysis helper, detector control,
+  user-limit and physics helper objects at destruction.
+- Developed with assistance from OpenAI Codex.
 
 ## 2023-12-14 H.Burkhardt ( testem16-V11-02-00)
 - update README to document all macros
@@ -27,7 +45,7 @@ be used as a substitute for writing good git commit messages!
 ---
 
 # History entries prior to 11.0
-     
+
 06-10-21 I. Hrivnacova (testem16-V10-07-02)
 - Migration to new G4AnalysisManager.hh header;
   define the default output file type (root).
@@ -39,7 +57,7 @@ be used as a substitute for writing good git commit messages!
 
 11-05-21 mma (testem16-V10-07-00)
 - Migration to G4RunManagerFactory and G4SteppingVerboseWithUnits.
-       
+
 28-11-19 I. Hrivnacova  (testem16-V10-05-02)
 - Fixed a link in .README.txt
 
@@ -97,7 +115,7 @@ be used as a substitute for writing good git commit messages!
 01-08-14 V.Ivant (testem16-V10-00-01)
 - PhysicsList - removed SetCut() method, added Synchrotron radiation
     to all charged particles
-   
+
 09-06-14 mma (testem16-V10-00-00)
 - suppress EventAction and its messenger
 
@@ -113,24 +131,24 @@ be used as a substitute for writing good git commit messages!
 
 07-06-13 mma (testem16-V09-06-02)
 - Cosmetic in SteppingAction.
-     
+
 18-03-13 mma (testem16-V09-06-01)
 - Applied coding guidelines (long line)
-     
+
 13-02-13 I.Hrivnacova (testem16-V09-06-00)
 - Applied coding guidelines (virtual keyword, data members initialization)
 
 16-10-12 mma (testem16-V09-05-03)
 -use G4AnalysisManager
 - coding convention: virtual
- 
+
 12-10-12 V.Ivant (testem16-V09-05-02)
 - Migration to explicit units
 - Added Rayleigh scattering in the PhysicsList
-     
+
 15-04-12 mma (testem16-V09-05-01)
 - all classes : apply G4 coding conventions
-      
+
 12-03-12 mma (testem16-V09-05-00)
 - HistoManager.hh and .cc : migrate to new g4tools histogramming system
   Do not need aida anymore, nor G4ANALYSIS_USE
@@ -143,7 +161,7 @@ be used as a substitute for writing good git commit messages!
 13-10-10 V.Ivanchenko (testem16-V09-03-03)
 - SteppingAction - use const pointers for step/track objects;
                    use process subtype instead of name
-     
+
 06-06-10 J.Perl (testem16-V09-03-02)
 - Remove unused variable in EventAction
 
@@ -152,7 +170,7 @@ be used as a substitute for writing good git commit messages!
 
 20-05-10 mma (testem16-V09-03-00)
 - TestEm16.cc : introduction of G4UIExecutive
-     
+
 19-11-09 mma (testem16-V09-02-00)
 - PhysicsList : introduce eMultipleScattering and MuMultipleScattering
 
@@ -161,7 +179,7 @@ be used as a substitute for writing good git commit messages!
 
 12-06-08 mma (testem16-V09-01-01)
 - Remove AIDA from GNUmakefile
-     
+
 07-05-08 mma (testem16-V09-01-00)
 - README : update Aida informations
 
@@ -169,15 +187,15 @@ be used as a substitute for writing good git commit messages!
 - GNUmakefile - minor fix
 - HistoManager and HistoMessenger added (H.Burkhardt)
 - Command to modify upper step limit is added (H.Burkhardt)
-     
+
 24-10-06 mma (testem16-V08-01-00)
 - GNUmakefile : LOADLIBS
-     
+
 24-05-06 mma (testem16-V08-00-01)
 - remove PrimaryGeneratorMessenger
-     
+
 23-05-06 V.Ivant (testem16-V08-00-00)
 - first tag
-     
+
 20-05-06
 - created by Helmut Burkhardt

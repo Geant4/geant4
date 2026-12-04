@@ -29,15 +29,16 @@
 
 #include "ActionInitialization.hh"
 
-#include "PrimaryGeneratorAction.hh"
-#include "EventAction.hh"
-#include "RunAction.hh"
-#include "SteppingAction.hh"
-#include "PhysChemIO.hh"
 #include "DetectorConstruction.hh"
+#include "EventAction.hh"
 #include "ITSteppingAction.hh"
-#include "TimeStepAction.hh"
+#include "PhysChemIO.hh"
+#include "PrimaryGeneratorAction.hh"
+#include "RunAction.hh"
 #include "StackingAction.hh"
+#include "SteppingAction.hh"
+#include "TimeStepAction.hh"
+
 #include "G4DNAChemistryManager.hh"
 #include "G4Threading.hh"
 
@@ -47,39 +48,42 @@
 
 void ActionInitialization::BuildForMaster() const
 {
-    if (gRunMode == RunningMode::Phys) {
-        SetUserAction(new RunAction());
-    }
+  if (gRunMode == RunningMode::Phys)
+  {
+    SetUserAction(new RunAction());
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void ActionInitialization::Build() const
 {
-    PrimaryGeneratorAction* primGenAction = new PrimaryGeneratorAction();
-    SetUserAction(primGenAction);
-    SetUserAction(new RunAction);
-    if (gRunMode == RunningMode::Phys) {
-        EventAction* eventAction = new EventAction;
-        SetUserAction(eventAction);
-        SteppingAction* steppingAction = new SteppingAction(eventAction);
-        SetUserAction(steppingAction);
-        //pass- PhysChemIO to G4DNAChemistryManager
-        std::unique_ptr<G4VPhysChemIO> fPhysChemIO = std::make_unique<PhysChemIO>(steppingAction);
-        G4DNAChemistryManager::Instance()->SetPhysChemIO(std::move(fPhysChemIO));
-    }
+  PrimaryGeneratorAction* primGenAction = new PrimaryGeneratorAction();
+  SetUserAction(primGenAction);
+  SetUserAction(new RunAction);
+  if (gRunMode == RunningMode::Phys)
+  {
+    EventAction* eventAction = new EventAction;
+    SetUserAction(eventAction);
+    SteppingAction* steppingAction = new SteppingAction(eventAction);
+    SetUserAction(steppingAction);
+    // pass- PhysChemIO to G4DNAChemistryManager
+    std::unique_ptr<G4VPhysChemIO> fPhysChemIO = std::make_unique<PhysChemIO>(steppingAction);
+    G4DNAChemistryManager::Instance()->SetPhysChemIO(std::move(fPhysChemIO));
+  }
 
-    if (gRunMode == RunningMode::Chem) {
-        SetUserAction(new StackingAction());
-        G4bool chemistryFlag = G4DNAChemistryManager::Instance()->IsActivated();
-        if(chemistryFlag)
-        {
-            G4Scheduler::Instance()->SetVerbose(0);
-            G4Scheduler::Instance()->SetMaxZeroTimeAllowed(10000);     
-            TimeStepAction* timeStepAction = new TimeStepAction();
-            G4Scheduler::Instance()->SetUserAction(timeStepAction); 
-        }
+  if (gRunMode == RunningMode::Chem)
+  {
+    SetUserAction(new StackingAction());
+    G4bool chemistryFlag = G4DNAChemistryManager::Instance()->IsActivated();
+    if (chemistryFlag)
+    {
+      G4Scheduler::Instance()->SetVerbose(0);
+      G4Scheduler::Instance()->SetMaxZeroTimeAllowed(10000);
+      TimeStepAction* timeStepAction = new TimeStepAction();
+      G4Scheduler::Instance()->SetUserAction(timeStepAction);
     }
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

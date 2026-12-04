@@ -24,10 +24,10 @@
 // ********************************************************************
 //
 //
-// 
-// Based on G4AtomicTransition.cc by 
+//
+// Based on G4AtomicTransition.cc by
 // Elena Guardincerri (Elena.Guardincerri@ge.infn.it)
-// 
+//
 // Author: Alfonso Mantero (Alfonso.Mantero@ge.infn.it)
 //
 // History:
@@ -38,43 +38,42 @@
 
 #include "G4RDAugerTransition.hh"
 
-// the final shell in wich the electron goes is needed, to know the data for the auger electron emitted
-// (i.e. originating shell id, electron energy and transition probability) 
+// the final shell in wich the electron goes is needed, to know the data for the auger electron
+// emitted (i.e. originating shell id, electron energy and transition probability)
 
-G4RDAugerTransition::G4RDAugerTransition(G4int finalShell, std::vector<G4int> transIds,
-				     const std::map<G4int,std::vector<G4int>,std::less<G4int> >* idMap,
-				     const std::map<G4int,G4DataVector,std::less<G4int> >* energyMap,
-				     const std::map<G4int,G4DataVector,std::less<G4int> >* probabilityMap)
+G4RDAugerTransition::G4RDAugerTransition(
+  G4int finalShell, std::vector<G4int> transIds,
+  const std::map<G4int, std::vector<G4int>, std::less<G4int>>* idMap,
+  const std::map<G4int, G4DataVector, std::less<G4int>>* energyMap,
+  const std::map<G4int, G4DataVector, std::less<G4int>>* probabilityMap)
 {
   finalShellId = finalShell;
   augerOriginatingShellIdsMap = *idMap;
   augerTransitionEnergiesMap = *energyMap;
   augerTransitionProbabilitiesMap = *probabilityMap;
   transitionOriginatingShellIds = transIds;
-  
-
 }
 
-G4RDAugerTransition::~G4RDAugerTransition()
-{ 
-
-}
+G4RDAugerTransition::~G4RDAugerTransition() {}
 
 // Returns the ids of the shells from wich an auger electron culd came from, given th shell
 // from wich the transition electron cames from.
 
 const std::vector<G4int>* G4RDAugerTransition::AugerOriginatingShellIds(G4int startShellId) const
 {
-  std::map<G4int,std::vector<G4int>,std::less<G4int> >::const_iterator shellId = augerOriginatingShellIdsMap.find(startShellId);
+  std::map<G4int, std::vector<G4int>, std::less<G4int>>::const_iterator shellId =
+    augerOriginatingShellIdsMap.find(startShellId);
 
   const std::vector<G4int>* dataSet = &(*shellId).second;
-  //const std::vector<G4int>* dataOut = 0;
+  // const std::vector<G4int>* dataOut = 0;
 
-  if (dataSet->size() == 0) {G4cout << "Error: no auger Id found"<< G4endl;}
-  else {
-    
-    // dataOut = &dataSet;  
-
+  if (dataSet->size() == 0)
+  {
+    G4cout << "Error: no auger Id found" << G4endl;
+  }
+  else
+  {
+    // dataOut = &dataSet;
   }
 
   return dataSet;
@@ -84,7 +83,6 @@ const std::vector<G4int>* G4RDAugerTransition::AugerOriginatingShellIds(G4int st
 
 const std::vector<G4int>* G4RDAugerTransition::TransitionOriginatingShellIds() const
 {
-
   const std::vector<G4int>* dataSet = &transitionOriginatingShellIds;
   return dataSet;
 }
@@ -94,9 +92,9 @@ const std::vector<G4int>* G4RDAugerTransition::TransitionOriginatingShellIds() c
 
 const G4DataVector* G4RDAugerTransition::AugerTransitionEnergies(G4int startShellId) const
 {
-  std::map<G4int,G4DataVector,std::less<G4int> >::const_iterator shellId = augerTransitionEnergiesMap.find(startShellId);
+  std::map<G4int, G4DataVector, std::less<G4int>>::const_iterator shellId =
+    augerTransitionEnergiesMap.find(startShellId);
   const G4DataVector* dataSet = &(*shellId).second;
-
 
   return dataSet;
 }
@@ -106,13 +104,14 @@ const G4DataVector* G4RDAugerTransition::AugerTransitionEnergies(G4int startShel
 
 const G4DataVector* G4RDAugerTransition::AugerTransitionProbabilities(G4int startShellId) const
 {
-  std::map<G4int,G4DataVector,std::less<G4int> >::const_iterator shellId = augerTransitionProbabilitiesMap.find(startShellId);
+  std::map<G4int, G4DataVector, std::less<G4int>>::const_iterator shellId =
+    augerTransitionProbabilitiesMap.find(startShellId);
   const G4DataVector* dataSet = &(*shellId).second;
-  return dataSet; 
+  return dataSet;
 }
 
 G4int G4RDAugerTransition::FinalShellId() const
-{ 
+{
   return finalShellId;
 }
 
@@ -122,10 +121,10 @@ G4int G4RDAugerTransition::FinalShellId() const
 G4int G4RDAugerTransition::AugerOriginatingShellId(G4int index, G4int startShellId) const
 {
   const std::vector<G4int>* ids = AugerOriginatingShellIds(startShellId);
-  // G4int i = 
+  // G4int i =
   std::vector<G4int>::const_iterator pos = ids->begin();
   G4int n = 0;
-  n = *(pos+index);
+  n = *(pos + index);
   return n;
 }
 
@@ -135,12 +134,13 @@ G4int G4RDAugerTransition::AugerOriginatingShellId(G4int index, G4int startShell
 G4double G4RDAugerTransition::AugerTransitionEnergy(G4int index, G4int startShellId) const
 {
   const G4DataVector* energies = AugerTransitionEnergies(startShellId);
-    G4double energy = 0;    
-  if (index < (G4int) energies->size()) {
+  G4double energy = 0;
+  if (index < (G4int)energies->size())
+  {
     G4DataVector::const_iterator pos = energies->begin();
-    energy = *(pos+index);
+    energy = *(pos + index);
   }
-  return energy; 
+  return energy;
 }
 
 // Returns the probability of the auger emission, given the shell
@@ -148,39 +148,16 @@ G4double G4RDAugerTransition::AugerTransitionEnergy(G4int index, G4int startShel
 
 G4double G4RDAugerTransition::AugerTransitionProbability(G4int index, G4int startShellId) const
 {
-
-  const G4DataVector *probabilities = AugerTransitionProbabilities(startShellId);
+  const G4DataVector* probabilities = AugerTransitionProbabilities(startShellId);
   G4DataVector::const_iterator pos = probabilities->begin();
 
-  G4double probability = 0; 
-  probability = *(pos+index);
+  G4double probability = 0;
+  probability = *(pos + index);
 
-  return  probability;
-  
+  return probability;
 }
 
 G4int G4RDAugerTransition::TransitionOriginatingShellId(G4int index) const
 {
-  return  transitionOriginatingShellIds[index];
+  return transitionOriginatingShellIds[index];
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

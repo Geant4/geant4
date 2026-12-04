@@ -34,9 +34,16 @@
 //                  Underground Advanced
 //
 // This physics list is taken from the underground_physics example with small
-// modifications.  It is an example of a "flat" physics list with no dependence
-// on builders.  The physics covered would be suitable for a low background
+// modifications. Its physics is registered as a constructor so additional
+// constructors can be used through the modular physics list interface.
+// The physics covered would be suitable for a low background
 // experiment including the neutron_hp package
+//
+// Additional constructors must complement the built-in physics (for example,
+// step limiters, biasing or parallel worlds). The built-in constructor has type
+// zero: ReplacePhysics does not replace its EM, optical, hadronic or decay
+// components. Adding overlapping physics, including G4OpticalPhysics, can
+// register duplicate processes.
 //
 //
 //
@@ -47,6 +54,7 @@
 #define LBE_HH
 
 #include "G4VModularPhysicsList.hh"
+#include "G4VPhysicsConstructor.hh"
 #include "G4VUserPhysicsList.hh"
 #include "globals.hh"
 
@@ -71,10 +79,6 @@ class LBE : public G4VModularPhysicsList
 
   protected:
 
-    // Construct particle and physics
-    virtual void ConstructParticle();
-    virtual void ConstructProcess();
-
     // these methods Construct physics processes and register them
     virtual void ConstructGeneral();
     virtual void ConstructEM();
@@ -91,9 +95,27 @@ class LBE : public G4VModularPhysicsList
     virtual void ConstructAllShortLiveds();
     */
 
-    virtual void AddTransportation();
+    // Called after the modular list adds transportation, before LBE physics.
+    // Subclasses customizing the former AddTransportation hook should use this
+    // hook without adding transportation themselves.
+    virtual void AddSpecialCuts();
 
   private:
+
+    // Construct LBE physics under the modular list's construction lock.
+    class Physics : public G4VPhysicsConstructor
+    {
+      public:
+
+        explicit Physics(LBE* list);
+
+        void ConstructParticle() override;
+        void ConstructProcess() override;
+
+      private:
+
+        LBE* physicsList;
+    };
 
     G4int VerboseLevel;
     G4int OpVerbLevel;

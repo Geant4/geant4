@@ -33,8 +33,8 @@
 
 // Author: Vladimir Grichine (CERN), 17.11.2009
 // -------------------------------------------------------------------
-#ifndef G4EQMAGELECTRICFIELD_HH
-#define G4EQMAGELECTRICFIELD_HH
+#ifndef G4MONOPOLEEQ_HH
+#define G4MONOPOLEEQ_HH
 
 #include "G4ChargeState.hh"
 #include "G4ElectroMagneticField.hh"

@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,19 +46,16 @@
 
 #include <G4VSDFilter.hh>
 
-class  G4String;
-class  G4Step;
+class G4String;
+class G4Step;
 
-
-class  CexmcTrackPointsFilter : public G4VSDFilter
+class CexmcTrackPointsFilter : public G4VSDFilter
 {
-    public:
-        explicit CexmcTrackPointsFilter( const G4String &  name );
+  public:
+    explicit CexmcTrackPointsFilter(const G4String& name);
 
-    public:
-        G4bool  Accept( const G4Step *  step ) const;
+  public:
+    G4bool Accept(const G4Step* step) const;
 };
 
-
 #endif
-

@@ -377,6 +377,7 @@ class G4Trap : public G4CSGSolid
   private:
 
     G4double halfCarTolerance;
+    G4double fEntryTolerance;  // Guard outward entries at the Inside band
     G4double fDz, fTthetaCphi, fTthetaSphi;
     G4double fDy1, fDx1, fDx2, fTalpha1;
     G4double fDy2, fDx3, fDx4, fTalpha2;

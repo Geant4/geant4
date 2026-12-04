@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -102,7 +102,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -275,6 +274,32 @@ CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -288,6 +313,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 TeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -300,6 +338,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -332,6 +409,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -524,6 +627,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -784,7 +913,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -845,7 +974,7 @@ Index : 3     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=26.730000s Real=27.131809s Sys=0.010000s
+  User=24.380000s Real=24.576413s Sys=0.020000s
 
 
  ===============  Run::PrintInfo()  =============== 	 RunID = 0
@@ -861,198 +990,198 @@ Run Summary
  Number of events = 100
  Conversion factor: fluence from mm^-2 to cm^-2 = 100
  Particle fluence in unit of cm^-2 :
-   case=  0        tracker                       forward            all   0.0717856
-   case=  1        tracker                       forward       electron   0.000583659
-   case=  2        tracker                       forward          gamma   0.016213
+   case=  0        tracker                       forward            all   0.0649304
+   case=  1        tracker                       forward       electron   0.000728022
+   case=  2        tracker                       forward          gamma   0.015189
    case=  3        tracker                       forward           muon          0
-   case=  4        tracker                       forward       neutrino   0.000588501
-   case=  5        tracker                       forward           pion   0.000505012
-   case=  6        tracker                       forward        neutron   0.0537754
-   case=  7        tracker                       forward         proton   9.03539e-05
+   case=  4        tracker                       forward       neutrino   0.000516358
+   case=  5        tracker                       forward           pion   0.000455575
+   case=  6        tracker                       forward        neutron    0.04794
+   case=  7        tracker                       forward         proton   8.39792e-05
    case=  8        tracker                       forward            ion          0
-   case=  9        tracker                       forward     otherMeson   2.63411e-05
-   case= 10        tracker                       forward    otherBaryon   3.38356e-06
-   case= 11        tracker                      backward            all   0.0100129
-   case= 12        tracker                      backward       electron   0.000128648
-   case= 13        tracker                      backward          gamma   0.00331456
-   case= 14        tracker                      backward           muon   2.87085e-06
-   case= 15        tracker                      backward       neutrino   0.000254407
-   case= 16        tracker                      backward           pion   2.58851e-06
-   case= 17        tracker                      backward        neutron   0.00630591
-   case= 18        tracker                      backward         proton   3.88267e-06
+   case=  9        tracker                       forward     otherMeson   1.7454e-05
+   case= 10        tracker                       forward    otherBaryon          0
+   case= 11        tracker                      backward            all   0.00867777
+   case= 12        tracker                      backward       electron   0.000187126
+   case= 13        tracker                      backward          gamma   0.00296727
+   case= 14        tracker                      backward           muon          0
+   case= 15        tracker                      backward       neutrino   0.000216723
+   case= 16        tracker                      backward           pion          0
+   case= 17        tracker                      backward        neutron   0.00530044
+   case= 18        tracker                      backward         proton   6.2157e-06
    case= 19        tracker                      backward            ion          0
    case= 20        tracker                      backward     otherMeson          0
    case= 21        tracker                      backward    otherBaryon          0
-   case= 22        tracker   below 20 MeV        forward            all   0.0690297
-   case= 23        tracker   below 20 MeV        forward       electron   0.000501163
-   case= 24        tracker   below 20 MeV        forward          gamma   0.0157929
+   case= 22        tracker   below 20 MeV        forward            all   0.0625569
+   case= 23        tracker   below 20 MeV        forward       electron   0.000645548
+   case= 24        tracker   below 20 MeV        forward          gamma   0.0149183
    case= 25        tracker   below 20 MeV        forward           muon          0
-   case= 26        tracker   below 20 MeV        forward       neutrino   1.57205e-05
-   case= 27        tracker   below 20 MeV        forward           pion   1.09055e-12
-   case= 28        tracker   below 20 MeV        forward        neutron   0.0527008
-   case= 29        tracker   below 20 MeV        forward         proton   8.00744e-06
+   case= 26        tracker   below 20 MeV        forward       neutrino   3.85311e-05
+   case= 27        tracker   below 20 MeV        forward           pion          0
+   case= 28        tracker   below 20 MeV        forward        neutron   0.0469514
+   case= 29        tracker   below 20 MeV        forward         proton   3.09484e-06
    case= 30        tracker   below 20 MeV        forward            ion          0
-   case= 31        tracker   below 20 MeV        forward     otherMeson   1.10368e-05
+   case= 31        tracker   below 20 MeV        forward     otherMeson          0
    case= 32        tracker   below 20 MeV        forward    otherBaryon          0
-   case= 33        tracker   below 20 MeV       backward            all   0.00960332
-   case= 34        tracker   below 20 MeV       backward       electron   0.000125307
-   case= 35        tracker   below 20 MeV       backward          gamma   0.00330191
+   case= 33        tracker   below 20 MeV       backward            all   0.00829626
+   case= 34        tracker   below 20 MeV       backward       electron   0.000183589
+   case= 35        tracker   below 20 MeV       backward          gamma   0.00295155
    case= 36        tracker   below 20 MeV       backward           muon          0
-   case= 37        tracker   below 20 MeV       backward       neutrino   1.57205e-05
+   case= 37        tracker   below 20 MeV       backward       neutrino   2.23476e-05
    case= 38        tracker   below 20 MeV       backward           pion          0
-   case= 39        tracker   below 20 MeV       backward        neutron   0.00616039
-   case= 40        tracker   below 20 MeV       backward         proton          0
+   case= 39        tracker   below 20 MeV       backward        neutron   0.00513518
+   case= 40        tracker   below 20 MeV       backward         proton   3.59367e-06
    case= 41        tracker   below 20 MeV       backward            ion          0
    case= 42        tracker   below 20 MeV       backward     otherMeson          0
    case= 43        tracker   below 20 MeV       backward    otherBaryon          0
-   case= 44        tracker   above 20 MeV        forward            all   0.00275593
-   case= 45        tracker   above 20 MeV        forward       electron   8.24962e-05
-   case= 46        tracker   above 20 MeV        forward          gamma   0.000420068
+   case= 44        tracker   above 20 MeV        forward            all   0.00237347
+   case= 45        tracker   above 20 MeV        forward       electron   8.24738e-05
+   case= 46        tracker   above 20 MeV        forward          gamma   0.000270652
    case= 47        tracker   above 20 MeV        forward           muon          0
-   case= 48        tracker   above 20 MeV        forward       neutrino   0.000572781
-   case= 49        tracker   above 20 MeV        forward           pion   0.000505012
-   case= 50        tracker   above 20 MeV        forward        neutron   0.00107454
-   case= 51        tracker   above 20 MeV        forward         proton   8.23464e-05
+   case= 48        tracker   above 20 MeV        forward       neutrino   0.000477827
+   case= 49        tracker   above 20 MeV        forward           pion   0.000455575
+   case= 50        tracker   above 20 MeV        forward        neutron   0.000988607
+   case= 51        tracker   above 20 MeV        forward         proton   8.08844e-05
    case= 52        tracker   above 20 MeV        forward            ion          0
-   case= 53        tracker   above 20 MeV        forward     otherMeson   1.53043e-05
-   case= 54        tracker   above 20 MeV        forward    otherBaryon   3.38356e-06
-   case= 55        tracker   above 20 MeV       backward            all   0.000409538
-   case= 56        tracker   above 20 MeV       backward       electron   3.3413e-06
-   case= 57        tracker   above 20 MeV       backward          gamma   1.26484e-05
-   case= 58        tracker   above 20 MeV       backward           muon   2.87085e-06
-   case= 59        tracker   above 20 MeV       backward       neutrino   0.000238687
-   case= 60        tracker   above 20 MeV       backward           pion   2.58851e-06
-   case= 61        tracker   above 20 MeV       backward        neutron   0.00014552
-   case= 62        tracker   above 20 MeV       backward         proton   3.88267e-06
+   case= 53        tracker   above 20 MeV        forward     otherMeson   1.7454e-05
+   case= 54        tracker   above 20 MeV        forward    otherBaryon          0
+   case= 55        tracker   above 20 MeV       backward            all   0.000381511
+   case= 56        tracker   above 20 MeV       backward       electron   3.53721e-06
+   case= 57        tracker   above 20 MeV       backward          gamma   1.57212e-05
+   case= 58        tracker   above 20 MeV       backward           muon          0
+   case= 59        tracker   above 20 MeV       backward       neutrino   0.000194375
+   case= 60        tracker   above 20 MeV       backward           pion          0
+   case= 61        tracker   above 20 MeV       backward        neutron   0.000165255
+   case= 62        tracker   above 20 MeV       backward         proton   2.62204e-06
    case= 63        tracker   above 20 MeV       backward            ion          0
    case= 64        tracker   above 20 MeV       backward     otherMeson          0
    case= 65        tracker   above 20 MeV       backward    otherBaryon          0
-   case= 66         emCalo                       forward            all   0.0839093
-   case= 67         emCalo                       forward       electron   0.00126314
-   case= 68         emCalo                       forward          gamma   0.0222308
-   case= 69         emCalo                       forward           muon   4.48408e-06
-   case= 70         emCalo                       forward       neutrino   0.000489438
-   case= 71         emCalo                       forward           pion   0.000261022
-   case= 72         emCalo                       forward        neutron   0.0595358
-   case= 73         emCalo                       forward         proton   9.32689e-05
-   case= 74         emCalo                       forward            ion   9.02141e-07
-   case= 75         emCalo                       forward     otherMeson   2.66008e-05
-   case= 76         emCalo                       forward    otherBaryon   3.82758e-06
-   case= 77         emCalo                      backward            all   0.00475267
-   case= 78         emCalo                      backward       electron   2.793e-05
-   case= 79         emCalo                      backward          gamma   0.000726318
+   case= 66         emCalo                       forward            all   0.0803737
+   case= 67         emCalo                       forward       electron   0.00125683
+   case= 68         emCalo                       forward          gamma   0.0213901
+   case= 69         emCalo                       forward           muon   2.30897e-06
+   case= 70         emCalo                       forward       neutrino   0.000550482
+   case= 71         emCalo                       forward           pion   0.000279999
+   case= 72         emCalo                       forward        neutron   0.0567589
+   case= 73         emCalo                       forward         proton   0.000109616
+   case= 74         emCalo                       forward            ion   2.29923e-06
+   case= 75         emCalo                       forward     otherMeson   2.22483e-05
+   case= 76         emCalo                       forward    otherBaryon   8.69767e-07
+   case= 77         emCalo                      backward            all   0.00430433
+   case= 78         emCalo                      backward       electron   2.80754e-05
+   case= 79         emCalo                      backward          gamma   0.000595635
    case= 80         emCalo                      backward           muon          0
-   case= 81         emCalo                      backward       neutrino   0.000109343
+   case= 81         emCalo                      backward       neutrino   0.000109616
    case= 82         emCalo                      backward           pion          0
-   case= 83         emCalo                      backward        neutron   0.00388908
+   case= 83         emCalo                      backward        neutron   0.003571
    case= 84         emCalo                      backward         proton          0
    case= 85         emCalo                      backward            ion          0
    case= 86         emCalo                      backward     otherMeson          0
    case= 87         emCalo                      backward    otherBaryon          0
-   case= 88         emCalo   below 20 MeV        forward            all   0.081428
-   case= 89         emCalo   below 20 MeV        forward       electron   0.00102943
-   case= 90         emCalo   below 20 MeV        forward          gamma    0.02178
+   case= 88         emCalo   below 20 MeV        forward            all   0.0779374
+   case= 89         emCalo   below 20 MeV        forward       electron   0.00103473
+   case= 90         emCalo   below 20 MeV        forward          gamma   0.0209392
    case= 91         emCalo   below 20 MeV        forward           muon          0
-   case= 92         emCalo   below 20 MeV        forward       neutrino   3.39689e-05
-   case= 93         emCalo   below 20 MeV        forward           pion   2.96183e-06
-   case= 94         emCalo   below 20 MeV        forward        neutron   0.0585793
-   case= 95         emCalo   below 20 MeV        forward         proton   2.24885e-06
-   case= 96         emCalo   below 20 MeV        forward            ion          0
+   case= 92         emCalo   below 20 MeV        forward       neutrino   4.36343e-05
+   case= 93         emCalo   below 20 MeV        forward           pion   3.98327e-06
+   case= 94         emCalo   below 20 MeV        forward        neutron   0.055909
+   case= 95         emCalo   below 20 MeV        forward         proton   5.05385e-06
+   case= 96         emCalo   below 20 MeV        forward            ion   1.8591e-06
    case= 97         emCalo   below 20 MeV        forward     otherMeson          0
    case= 98         emCalo   below 20 MeV        forward    otherBaryon          0
-   case= 99         emCalo   below 20 MeV       backward            all   0.00463806
-   case=100         emCalo   below 20 MeV       backward       electron   2.793e-05
-   case=101         emCalo   below 20 MeV       backward          gamma   0.000726318
+   case= 99         emCalo   below 20 MeV       backward            all   0.00419237
+   case=100         emCalo   below 20 MeV       backward       electron   2.80754e-05
+   case=101         emCalo   below 20 MeV       backward          gamma   0.000595635
    case=102         emCalo   below 20 MeV       backward           muon          0
-   case=103         emCalo   below 20 MeV       backward       neutrino   8.27714e-06
+   case=103         emCalo   below 20 MeV       backward       neutrino   8.78105e-06
    case=104         emCalo   below 20 MeV       backward           pion          0
-   case=105         emCalo   below 20 MeV       backward        neutron   0.00387553
+   case=105         emCalo   below 20 MeV       backward        neutron   0.00355988
    case=106         emCalo   below 20 MeV       backward         proton          0
    case=107         emCalo   below 20 MeV       backward            ion          0
    case=108         emCalo   below 20 MeV       backward     otherMeson          0
    case=109         emCalo   below 20 MeV       backward    otherBaryon          0
-   case=110         emCalo   above 20 MeV        forward            all   0.00248131
-   case=111         emCalo   above 20 MeV        forward       electron   0.000233711
-   case=112         emCalo   above 20 MeV        forward          gamma   0.000450796
-   case=113         emCalo   above 20 MeV        forward           muon   4.48408e-06
-   case=114         emCalo   above 20 MeV        forward       neutrino   0.000455469
-   case=115         emCalo   above 20 MeV        forward           pion   0.00025806
-   case=116         emCalo   above 20 MeV        forward        neutron   0.000956444
-   case=117         emCalo   above 20 MeV        forward         proton   9.10201e-05
-   case=118         emCalo   above 20 MeV        forward            ion   9.02141e-07
-   case=119         emCalo   above 20 MeV        forward     otherMeson   2.66008e-05
-   case=120         emCalo   above 20 MeV        forward    otherBaryon   3.82758e-06
-   case=121         emCalo   above 20 MeV       backward            all   0.000114614
+   case=110         emCalo   above 20 MeV        forward            all   0.00243623
+   case=111         emCalo   above 20 MeV        forward       electron   0.000222096
+   case=112         emCalo   above 20 MeV        forward          gamma   0.000450931
+   case=113         emCalo   above 20 MeV        forward           muon   2.30897e-06
+   case=114         emCalo   above 20 MeV        forward       neutrino   0.000506847
+   case=115         emCalo   above 20 MeV        forward           pion   0.000276016
+   case=116         emCalo   above 20 MeV        forward        neutron   0.000849907
+   case=117         emCalo   above 20 MeV        forward         proton   0.000104562
+   case=118         emCalo   above 20 MeV        forward            ion   4.40126e-07
+   case=119         emCalo   above 20 MeV        forward     otherMeson   2.22483e-05
+   case=120         emCalo   above 20 MeV        forward    otherBaryon   8.69767e-07
+   case=121         emCalo   above 20 MeV       backward            all   0.000111956
    case=122         emCalo   above 20 MeV       backward       electron          0
    case=123         emCalo   above 20 MeV       backward          gamma          0
    case=124         emCalo   above 20 MeV       backward           muon          0
-   case=125         emCalo   above 20 MeV       backward       neutrino   0.000101066
+   case=125         emCalo   above 20 MeV       backward       neutrino   0.000100835
    case=126         emCalo   above 20 MeV       backward           pion          0
-   case=127         emCalo   above 20 MeV       backward        neutron   1.35473e-05
+   case=127         emCalo   above 20 MeV       backward        neutron   1.11206e-05
    case=128         emCalo   above 20 MeV       backward         proton          0
    case=129         emCalo   above 20 MeV       backward            ion          0
    case=130         emCalo   above 20 MeV       backward     otherMeson          0
    case=131         emCalo   above 20 MeV       backward    otherBaryon          0
-   case=132        hadCalo                       forward            all   0.00018621
-   case=133        hadCalo                       forward       electron   8.26678e-07
-   case=134        hadCalo                       forward          gamma   2.92517e-05
-   case=135        hadCalo                       forward           muon   1.64854e-07
-   case=136        hadCalo                       forward       neutrino   7.44436e-05
-   case=137        hadCalo                       forward           pion   4.84554e-07
-   case=138        hadCalo                       forward        neutron   8.05821e-05
-   case=139        hadCalo                       forward         proton   4.01496e-07
+   case=132        hadCalo                       forward            all   0.000237694
+   case=133        hadCalo                       forward       electron   1.11563e-06
+   case=134        hadCalo                       forward          gamma   4.29588e-05
+   case=135        hadCalo                       forward           muon          0
+   case=136        hadCalo                       forward       neutrino   9.3128e-05
+   case=137        hadCalo                       forward           pion   9.32449e-07
+   case=138        hadCalo                       forward        neutron   9.82383e-05
+   case=139        hadCalo                       forward         proton   1.18968e-06
    case=140        hadCalo                       forward            ion          0
-   case=141        hadCalo                       forward     otherMeson   5.47497e-08
+   case=141        hadCalo                       forward     otherMeson   1.30722e-07
    case=142        hadCalo                       forward    otherBaryon          0
-   case=143        hadCalo                      backward            all   2.90583e-05
+   case=143        hadCalo                      backward            all   3.01917e-05
    case=144        hadCalo                      backward       electron          0
    case=145        hadCalo                      backward          gamma          0
    case=146        hadCalo                      backward           muon          0
-   case=147        hadCalo                      backward       neutrino   2.90583e-05
+   case=147        hadCalo                      backward       neutrino   3.00697e-05
    case=148        hadCalo                      backward           pion          0
-   case=149        hadCalo                      backward        neutron          0
+   case=149        hadCalo                      backward        neutron   1.22056e-07
    case=150        hadCalo                      backward         proton          0
    case=151        hadCalo                      backward            ion          0
    case=152        hadCalo                      backward     otherMeson          0
    case=153        hadCalo                      backward    otherBaryon          0
-   case=154        hadCalo   below 20 MeV        forward            all   0.000105799
-   case=155        hadCalo   below 20 MeV        forward       electron   6.18519e-07
-   case=156        hadCalo   below 20 MeV        forward          gamma   2.89135e-05
+   case=154        hadCalo   below 20 MeV        forward            all   0.00013786
+   case=155        hadCalo   below 20 MeV        forward       electron   1.0343e-06
+   case=156        hadCalo   below 20 MeV        forward          gamma   4.2668e-05
    case=157        hadCalo   below 20 MeV        forward           muon          0
-   case=158        hadCalo   below 20 MeV        forward       neutrino   6.4213e-06
+   case=158        hadCalo   below 20 MeV        forward       neutrino   7.68945e-06
    case=159        hadCalo   below 20 MeV        forward           pion          0
-   case=160        hadCalo   below 20 MeV        forward        neutron   6.98462e-05
+   case=160        hadCalo   below 20 MeV        forward        neutron   8.64685e-05
    case=161        hadCalo   below 20 MeV        forward         proton          0
    case=162        hadCalo   below 20 MeV        forward            ion          0
    case=163        hadCalo   below 20 MeV        forward     otherMeson          0
    case=164        hadCalo   below 20 MeV        forward    otherBaryon          0
-   case=165        hadCalo   below 20 MeV       backward            all   1.88949e-06
+   case=165        hadCalo   below 20 MeV       backward            all   2.66848e-06
    case=166        hadCalo   below 20 MeV       backward       electron          0
    case=167        hadCalo   below 20 MeV       backward          gamma          0
    case=168        hadCalo   below 20 MeV       backward           muon          0
-   case=169        hadCalo   below 20 MeV       backward       neutrino   1.88949e-06
+   case=169        hadCalo   below 20 MeV       backward       neutrino   2.54642e-06
    case=170        hadCalo   below 20 MeV       backward           pion          0
-   case=171        hadCalo   below 20 MeV       backward        neutron          0
+   case=171        hadCalo   below 20 MeV       backward        neutron   1.22056e-07
    case=172        hadCalo   below 20 MeV       backward         proton          0
    case=173        hadCalo   below 20 MeV       backward            ion          0
    case=174        hadCalo   below 20 MeV       backward     otherMeson          0
    case=175        hadCalo   below 20 MeV       backward    otherBaryon          0
-   case=176        hadCalo   above 20 MeV        forward            all   8.04103e-05
-   case=177        hadCalo   above 20 MeV        forward       electron   2.08159e-07
-   case=178        hadCalo   above 20 MeV        forward          gamma   3.38253e-07
-   case=179        hadCalo   above 20 MeV        forward           muon   1.64854e-07
-   case=180        hadCalo   above 20 MeV        forward       neutrino   6.80223e-05
-   case=181        hadCalo   above 20 MeV        forward           pion   4.84554e-07
-   case=182        hadCalo   above 20 MeV        forward        neutron   1.0736e-05
-   case=183        hadCalo   above 20 MeV        forward         proton   4.01496e-07
+   case=176        hadCalo   above 20 MeV        forward            all   9.98333e-05
+   case=177        hadCalo   above 20 MeV        forward       electron   8.13236e-08
+   case=178        hadCalo   above 20 MeV        forward          gamma   2.90827e-07
+   case=179        hadCalo   above 20 MeV        forward           muon          0
+   case=180        hadCalo   above 20 MeV        forward       neutrino   8.54385e-05
+   case=181        hadCalo   above 20 MeV        forward           pion   9.32449e-07
+   case=182        hadCalo   above 20 MeV        forward        neutron   1.17698e-05
+   case=183        hadCalo   above 20 MeV        forward         proton   1.18968e-06
    case=184        hadCalo   above 20 MeV        forward            ion          0
-   case=185        hadCalo   above 20 MeV        forward     otherMeson   5.47497e-08
+   case=185        hadCalo   above 20 MeV        forward     otherMeson   1.30722e-07
    case=186        hadCalo   above 20 MeV        forward    otherBaryon          0
-   case=187        hadCalo   above 20 MeV       backward            all   2.71689e-05
+   case=187        hadCalo   above 20 MeV       backward            all   2.75233e-05
    case=188        hadCalo   above 20 MeV       backward       electron          0
    case=189        hadCalo   above 20 MeV       backward          gamma          0
    case=190        hadCalo   above 20 MeV       backward           muon          0
-   case=191        hadCalo   above 20 MeV       backward       neutrino   2.71689e-05
+   case=191        hadCalo   above 20 MeV       backward       neutrino   2.75233e-05
    case=192        hadCalo   above 20 MeV       backward           pion          0
    case=193        hadCalo   above 20 MeV       backward        neutron          0
    case=194        hadCalo   above 20 MeV       backward         proton          0
@@ -1061,105 +1190,105 @@ Run Summary
    case=197        hadCalo   above 20 MeV       backward    otherBaryon          0
  ------------------------------------------------------------- 
  Extra information: particle production 	 	      <N>      <E_kin> <Sum_Ekin> [MeV]
-   case=  0        tracker                           all     188.19    51.5204    9695.62
-   case=  1        tracker                      electron     106.25    2.04989    217.801
-   case=  2        tracker                         gamma      10.42    234.826    2446.89
-   case=  3        tracker                          muon       0.05    34.7548    1.73774
-   case=  4        tracker                      neutrino       0.13    49.8668    6.48269
-   case=  5        tracker                          pion       1.95    2560.89    4993.73
-   case=  6        tracker                       neutron       1.95    117.223    228.584
-   case=  7        tracker                        proton      48.89    3.88192    189.787
-   case=  8        tracker                           ion      18.29    1.49459     27.336
-   case=  9        tracker                    otherMeson       0.21    7481.62    1571.14
-   case= 10        tracker                   otherBaryon       0.05    242.652    12.1326
-   case= 11        tracker   below 20 MeV            all      182.4   0.529005    96.4905
-   case= 12        tracker   below 20 MeV       electron     105.83   0.300347    31.7857
-   case= 13        tracker   below 20 MeV          gamma       8.78    1.47245    12.9281
-   case= 14        tracker   below 20 MeV           muon       0.04    5.32185   0.212874
+   case=  0        tracker                           all     158.96    48.3485    7685.48
+   case=  1        tracker                      electron      91.24    3.64267    332.358
+   case=  2        tracker                         gamma       8.12     191.64    1556.11
+   case=  3        tracker                          muon       0.02    4.11981   0.0823963
+   case=  4        tracker                      neutrino       0.06    31.6954    1.90172
+   case=  5        tracker                          pion       1.39    3307.62    4597.59
+   case=  6        tracker                       neutron        1.3    97.1208    126.257
+   case=  7        tracker                        proton      42.09    5.61763    236.446
+   case=  8        tracker                           ion      14.59    1.44269    21.0489
+   case=  9        tracker                    otherMeson       0.11    7224.13    794.654
+   case= 10        tracker                   otherBaryon       0.04    475.777    19.0311
+   case= 11        tracker   below 20 MeV            all     154.82   0.523485     81.046
+   case= 12        tracker   below 20 MeV       electron      90.88   0.317253     28.832
+   case= 13        tracker   below 20 MeV          gamma       7.22    1.41079    10.1859
+   case= 14        tracker   below 20 MeV           muon       0.02    4.11981   0.0823963
    case= 15        tracker   below 20 MeV       neutrino          0          0          0
-   case= 16        tracker   below 20 MeV           pion          0          0          0
-   case= 17        tracker   below 20 MeV        neutron       1.34    4.84588    6.49348
-   case= 18        tracker   below 20 MeV         proton      48.37   0.648516    31.3687
-   case= 19        tracker   below 20 MeV            ion      18.04   0.759514    13.7016
+   case= 16        tracker   below 20 MeV           pion       0.01    2.88183   0.0288183
+   case= 17        tracker   below 20 MeV        neutron       0.82    5.03014    4.12472
+   case= 18        tracker   below 20 MeV         proton      41.51    0.66291    27.5174
+   case= 19        tracker   below 20 MeV            ion      14.35    0.70881    10.1714
    case= 20        tracker   below 20 MeV     otherMeson          0          0          0
-   case= 21        tracker   below 20 MeV    otherBaryon          0          0          0
-   case= 22        tracker   above 20 MeV            all       5.79    1657.88    9599.13
-   case= 23        tracker   above 20 MeV       electron       0.42    442.894    186.015
-   case= 24        tracker   above 20 MeV          gamma       1.64    1484.12    2433.96
-   case= 25        tracker   above 20 MeV           muon       0.01    152.487    1.52487
-   case= 26        tracker   above 20 MeV       neutrino       0.13    49.8668    6.48269
-   case= 27        tracker   above 20 MeV           pion       1.95    2560.89    4993.73
-   case= 28        tracker   above 20 MeV        neutron       0.61    364.083     222.09
-   case= 29        tracker   above 20 MeV         proton       0.52    304.651    158.418
-   case= 30        tracker   above 20 MeV            ion       0.25    54.5374    13.6343
-   case= 31        tracker   above 20 MeV     otherMeson       0.21    7481.62    1571.14
-   case= 32        tracker   above 20 MeV    otherBaryon       0.05    242.652    12.1326
-   case= 33         emCalo                           all      27849     5.5835     155495
-   case= 34         emCalo                      electron    16927.4    3.00088    50797.2
-   case= 35         emCalo                         gamma    9333.69    5.42376    50623.7
-   case= 36         emCalo                          muon       1.94    31.1154    60.3639
-   case= 37         emCalo                      neutrino       5.73     36.953     211.74
-   case= 38         emCalo                          pion      24.52    1364.46    33456.5
-   case= 39         emCalo                       neutron     553.67    11.5895    6416.76
-   case= 40         emCalo                        proton      46.05    93.2993    4296.43
-   case= 41         emCalo                           ion     953.25   0.886541    845.095
-   case= 42         emCalo                    otherMeson       2.15    3718.93    7995.69
-   case= 43         emCalo                   otherBaryon       0.63     1256.4    791.534
-   case= 44         emCalo   below 20 MeV            all    27202.1   0.968864    26355.1
-   case= 45         emCalo   below 20 MeV       electron    16656.1    0.79433    13230.5
-   case= 46         emCalo   below 20 MeV          gamma    9072.62    1.26537    11480.2
-   case= 47         emCalo   below 20 MeV           muon       1.81    4.16092    7.53127
-   case= 48         emCalo   below 20 MeV       neutrino       0.43     14.834    6.37861
-   case= 49         emCalo   below 20 MeV           pion       0.42    11.1387    4.67824
-   case= 50         emCalo   below 20 MeV        neutron     506.91    2.11467    1071.95
-   case= 51         emCalo   below 20 MeV         proton      20.15    9.94249    200.341
-   case= 52         emCalo   below 20 MeV            ion     943.56   0.373898    352.795
-   case= 53         emCalo   below 20 MeV     otherMeson       0.07    5.90651   0.413456
-   case= 54         emCalo   below 20 MeV    otherBaryon       0.03    13.1701   0.395103
-   case= 55         emCalo   above 20 MeV            all     646.92    199.623     129140
-   case= 56         emCalo   above 20 MeV       electron     271.29    138.474    37566.7
-   case= 57         emCalo   above 20 MeV          gamma     261.07    149.935    39143.5
-   case= 58         emCalo   above 20 MeV           muon       0.13    406.405    52.8326
-   case= 59         emCalo   above 20 MeV       neutrino        5.3    38.7475    205.362
-   case= 60         emCalo   above 20 MeV           pion       24.1    1388.04    33451.8
-   case= 61         emCalo   above 20 MeV        neutron      46.76    114.303    5344.81
-   case= 62         emCalo   above 20 MeV         proton       25.9     158.15    4096.09
-   case= 63         emCalo   above 20 MeV            ion       9.69     50.805      492.3
-   case= 64         emCalo   above 20 MeV     otherMeson       2.08    3843.88    7995.28
-   case= 65         emCalo   above 20 MeV    otherBaryon        0.6    1318.56    791.139
-   case= 66        hadCalo                           all    37620.2     2.8125     105807
-   case= 67        hadCalo                      electron      27785    1.16811      32456
-   case= 68        hadCalo                         gamma    7884.84    3.79868      29952
-   case= 69        hadCalo                          muon       3.66    22.0766    80.8004
-   case= 70        hadCalo                      neutrino      11.02    38.1931    420.888
-   case= 71        hadCalo                          pion      27.59    728.028    20086.3
-   case= 72        hadCalo                       neutron      714.1    14.5299    10375.8
-   case= 73        hadCalo                        proton     151.94    50.2227    7630.83
-   case= 74        hadCalo                           ion    1039.52   0.749938    779.575
-   case= 75        hadCalo                    otherMeson       1.91    1724.86    3294.49
-   case= 76        hadCalo                   otherBaryon       0.62    1177.43    730.008
-   case= 77        hadCalo   below 20 MeV            all    37103.6   0.646408    23984.1
-   case= 78        hadCalo   below 20 MeV       electron    27604.9   0.427025      11788
-   case= 79        hadCalo   below 20 MeV          gamma    7730.71    1.21297    9377.11
-   case= 80        hadCalo   below 20 MeV           muon       3.31    4.18101    13.8392
-   case= 81        hadCalo   below 20 MeV       neutrino        0.9    15.2097    13.6887
-   case= 82        hadCalo   below 20 MeV           pion       0.75    11.7099    8.78245
-   case= 83        hadCalo   below 20 MeV        neutron     628.03    2.52247    1584.19
-   case= 84        hadCalo   below 20 MeV         proton     103.03    7.92703    816.722
-   case= 85        hadCalo   below 20 MeV            ion    1031.79   0.369092    380.826
-   case= 86        hadCalo   below 20 MeV     otherMeson       0.16    5.64626   0.903401
-   case= 87        hadCalo   below 20 MeV    otherBaryon          0          0          0
-   case= 88        hadCalo   above 20 MeV            all      516.6    158.387    81822.6
-   case= 89        hadCalo   above 20 MeV       electron     180.08    114.771      20668
-   case= 90        hadCalo   above 20 MeV          gamma     154.13     133.49    20574.9
-   case= 91        hadCalo   above 20 MeV           muon       0.35    191.318    66.9612
-   case= 92        hadCalo   above 20 MeV       neutrino      10.12    40.2371    407.199
-   case= 93        hadCalo   above 20 MeV           pion      26.84    748.045    20077.5
-   case= 94        hadCalo   above 20 MeV        neutron      86.07    102.145    8791.61
-   case= 95        hadCalo   above 20 MeV         proton      48.91    139.319    6814.11
-   case= 96        hadCalo   above 20 MeV            ion       7.73    51.5847     398.75
-   case= 97        hadCalo   above 20 MeV     otherMeson       1.75    1882.05    3293.59
-   case= 98        hadCalo   above 20 MeV    otherBaryon       0.62    1177.43    730.008
+   case= 21        tracker   below 20 MeV    otherBaryon       0.01    10.3409   0.103409
+   case= 22        tracker   above 20 MeV            all       4.14    1836.82    7604.43
+   case= 23        tracker   above 20 MeV       electron       0.36    843.127    303.526
+   case= 24        tracker   above 20 MeV          gamma        0.9     1717.7    1545.93
+   case= 25        tracker   above 20 MeV           muon          0          0          0
+   case= 26        tracker   above 20 MeV       neutrino       0.06    31.6954    1.90172
+   case= 27        tracker   above 20 MeV           pion       1.38    3331.56    4597.56
+   case= 28        tracker   above 20 MeV        neutron       0.48    254.442    122.132
+   case= 29        tracker   above 20 MeV         proton       0.58    360.222    208.929
+   case= 30        tracker   above 20 MeV            ion       0.24    45.3227    10.8775
+   case= 31        tracker   above 20 MeV     otherMeson       0.11    7224.13    794.654
+   case= 32        tracker   above 20 MeV    otherBaryon       0.03    630.922    18.9277
+   case= 33         emCalo                           all    22178.1    5.74417     127395
+   case= 34         emCalo                      electron    13393.6    2.91964    39104.5
+   case= 35         emCalo                         gamma    7401.56    5.32625    39422.6
+   case= 36         emCalo                          muon       1.81    11.2701    20.3989
+   case= 37         emCalo                      neutrino       5.36    36.6256    196.313
+   case= 38         emCalo                          pion      22.93    1348.52    30921.6
+   case= 39         emCalo                       neutron     482.98    12.1771    5881.28
+   case= 40         emCalo                        proton      39.89    117.215    4675.69
+   case= 41         emCalo                           ion      827.6   0.797979    660.408
+   case= 42         emCalo                    otherMeson       1.98    3116.13    6169.94
+   case= 43         emCalo                   otherBaryon       0.42    814.618     342.14
+   case= 44         emCalo   below 20 MeV            all    21662.8   0.964505    20893.9
+   case= 45         emCalo   below 20 MeV       electron    13183.3   0.788982    10401.4
+   case= 46         emCalo   below 20 MeV          gamma     7197.3    1.26315    9091.29
+   case= 47         emCalo   below 20 MeV           muon       1.71    4.11981    7.04488
+   case= 48         emCalo   below 20 MeV       neutrino       0.39    15.6064    6.08649
+   case= 49         emCalo   below 20 MeV           pion       0.47    11.4677    5.38981
+   case= 50         emCalo   below 20 MeV        neutron     442.51    2.08801    923.963
+   case= 51         emCalo   below 20 MeV         proton      17.19    9.93752    170.826
+   case= 52         emCalo   below 20 MeV            ion     819.83    0.35014    287.055
+   case= 53         emCalo   below 20 MeV     otherMeson       0.05    10.0663   0.503313
+   case= 54         emCalo   below 20 MeV    otherBaryon       0.02    14.7563   0.295126
+   case= 55         emCalo   above 20 MeV            all     515.34    206.662     106501
+   case= 56         emCalo   above 20 MeV       electron     210.28    136.499    28703.1
+   case= 57         emCalo   above 20 MeV          gamma     204.26    148.494    30331.3
+   case= 58         emCalo   above 20 MeV           muon        0.1     133.54     13.354
+   case= 59         emCalo   above 20 MeV       neutrino       4.97     38.275    190.227
+   case= 60         emCalo   above 20 MeV           pion      22.46     1376.5    30916.2
+   case= 61         emCalo   above 20 MeV        neutron      40.47    122.494    4957.32
+   case= 62         emCalo   above 20 MeV         proton       22.7    198.452    4504.86
+   case= 63         emCalo   above 20 MeV            ion       7.77    48.0505    373.352
+   case= 64         emCalo   above 20 MeV     otherMeson       1.93     3196.6    6169.44
+   case= 65         emCalo   above 20 MeV    otherBaryon        0.4    854.612    341.845
+   case= 66        hadCalo                           all      42250    2.95785     124969
+   case= 67        hadCalo                      electron    31166.4    1.15946    36136.2
+   case= 68        hadCalo                         gamma    8871.67    3.81626    33856.6
+   case= 69        hadCalo                          muon       4.71    16.5582    77.9893
+   case= 70        hadCalo                      neutrino      14.22    37.2433      529.6
+   case= 71        hadCalo                          pion       35.7    758.592    27081.7
+   case= 72        hadCalo                       neutron     814.92    15.1726    12364.4
+   case= 73        hadCalo                        proton     177.48    50.3964    8944.36
+   case= 74        hadCalo                           ion    1161.84   0.762388    885.773
+   case= 75        hadCalo                    otherMeson        2.3     2105.5    4842.65
+   case= 76        hadCalo                   otherBaryon        0.8    312.157    249.725
+   case= 77        hadCalo   below 20 MeV            all    41651.6   0.647831    26983.2
+   case= 78        hadCalo   below 20 MeV       electron    30961.7   0.426792    13214.2
+   case= 79        hadCalo   below 20 MeV          gamma       8695    1.20906    10512.8
+   case= 80        hadCalo   below 20 MeV           muon       4.34    4.11981      17.88
+   case= 81        hadCalo   below 20 MeV       neutrino       1.23    15.0458    18.5064
+   case= 82        hadCalo   below 20 MeV           pion       0.94     11.402    10.7179
+   case= 83        hadCalo   below 20 MeV        neutron     714.93    2.53142    1809.79
+   case= 84        hadCalo   below 20 MeV         proton     120.01    7.99552    959.543
+   case= 85        hadCalo   below 20 MeV            ion    1153.32    0.37977    437.996
+   case= 86        hadCalo   below 20 MeV     otherMeson       0.15     8.0182    1.20273
+   case= 87        hadCalo   below 20 MeV    otherBaryon       0.06     10.751    0.64506
+   case= 88        hadCalo   above 20 MeV            all     598.38    163.752    97985.8
+   case= 89        hadCalo   above 20 MeV       electron     204.72    111.968      22922
+   case= 90        hadCalo   above 20 MeV          gamma     176.67    132.132    23343.8
+   case= 91        hadCalo   above 20 MeV           muon       0.37    162.458    60.1094
+   case= 92        hadCalo   above 20 MeV       neutrino      12.99    39.3451    511.093
+   case= 93        hadCalo   above 20 MeV           pion      34.76    778.798      27071
+   case= 94        hadCalo   above 20 MeV        neutron      99.99    105.557    10554.7
+   case= 95        hadCalo   above 20 MeV         proton      57.47    138.939    7984.82
+   case= 96        hadCalo   above 20 MeV            ion       8.52     52.556    447.777
+   case= 97        hadCalo   above 20 MeV     otherMeson       2.15    2251.84    4841.45
+   case= 98        hadCalo   above 20 MeV    otherBaryon       0.74    336.595     249.08
  ============================================================= 
 
 
@@ -1260,7 +1389,7 @@ Index : 6     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=34.790000s Real=35.586481s Sys=0.020000s
+  User=35.510000s Real=36.058726s Sys=0.020000s
 
 
  ===============  Run::PrintInfo()  =============== 	 RunID = 1
@@ -1276,198 +1405,198 @@ Run Summary
  Number of events = 100
  Conversion factor: fluence from mm^-2 to cm^-2 = 100
  Particle fluence in unit of cm^-2 :
-   case=  0        tracker                       forward            all   0.352154
-   case=  1        tracker                       forward       electron   0.000656181
-   case=  2        tracker                       forward          gamma   0.0133768
-   case=  3        tracker                       forward           muon   5.80344e-06
-   case=  4        tracker                       forward       neutrino   0.000503424
-   case=  5        tracker                       forward           pion   0.000438268
-   case=  6        tracker                       forward        neutron    0.33703
-   case=  7        tracker                       forward         proton   0.000111489
+   case=  0        tracker                       forward            all    0.36597
+   case=  1        tracker                       forward       electron   0.00155545
+   case=  2        tracker                       forward          gamma   0.022078
+   case=  3        tracker                       forward           muon          0
+   case=  4        tracker                       forward       neutrino   0.00071856
+   case=  5        tracker                       forward           pion   0.000519633
+   case=  6        tracker                       forward        neutron   0.340969
+   case=  7        tracker                       forward         proton   0.000109855
    case=  8        tracker                       forward            ion          0
-   case=  9        tracker                       forward     otherMeson   2.73751e-05
-   case= 10        tracker                       forward    otherBaryon   4.13276e-06
-   case= 11        tracker                      backward            all   0.233041
-   case= 12        tracker                      backward       electron   0.000121866
-   case= 13        tracker                      backward          gamma   0.00326484
+   case=  9        tracker                       forward     otherMeson   1.50627e-05
+   case= 10        tracker                       forward    otherBaryon   4.92071e-06
+   case= 11        tracker                      backward            all   0.233875
+   case= 12        tracker                      backward       electron   7.9872e-05
+   case= 13        tracker                      backward          gamma   0.00364406
    case= 14        tracker                      backward           muon          0
-   case= 15        tracker                      backward       neutrino   0.000219651
-   case= 16        tracker                      backward           pion   3.1881e-06
-   case= 17        tracker                      backward        neutron   0.229428
-   case= 18        tracker                      backward         proton   3.07643e-06
+   case= 15        tracker                      backward       neutrino   0.000254574
+   case= 16        tracker                      backward           pion   2.48159e-06
+   case= 17        tracker                      backward        neutron    0.22989
+   case= 18        tracker                      backward         proton   3.49698e-06
    case= 19        tracker                      backward            ion          0
    case= 20        tracker                      backward     otherMeson          0
    case= 21        tracker                      backward    otherBaryon          0
-   case= 22        tracker   below 20 MeV        forward            all   0.349373
-   case= 23        tracker   below 20 MeV        forward       electron   0.000506833
-   case= 24        tracker   below 20 MeV        forward          gamma   0.0130852
+   case= 22        tracker   below 20 MeV        forward            all   0.362042
+   case= 23        tracker   below 20 MeV        forward       electron   0.00111091
+   case= 24        tracker   below 20 MeV        forward          gamma   0.0211792
    case= 25        tracker   below 20 MeV        forward           muon          0
-   case= 26        tracker   below 20 MeV        forward       neutrino   2.11629e-05
-   case= 27        tracker   below 20 MeV        forward           pion   1.06088e-05
-   case= 28        tracker   below 20 MeV        forward        neutron   0.335746
-   case= 29        tracker   below 20 MeV        forward         proton   2.93207e-06
+   case= 26        tracker   below 20 MeV        forward       neutrino   6.35512e-05
+   case= 27        tracker   below 20 MeV        forward           pion   2.81652e-06
+   case= 28        tracker   below 20 MeV        forward        neutron   0.339658
+   case= 29        tracker   below 20 MeV        forward         proton   2.7223e-05
    case= 30        tracker   below 20 MeV        forward            ion          0
    case= 31        tracker   below 20 MeV        forward     otherMeson          0
    case= 32        tracker   below 20 MeV        forward    otherBaryon          0
-   case= 33        tracker   below 20 MeV       backward            all   0.232651
-   case= 34        tracker   below 20 MeV       backward       electron   0.000121866
-   case= 35        tracker   below 20 MeV       backward          gamma   0.00326484
+   case= 33        tracker   below 20 MeV       backward            all   0.233356
+   case= 34        tracker   below 20 MeV       backward       electron   7.9872e-05
+   case= 35        tracker   below 20 MeV       backward          gamma   0.00363588
    case= 36        tracker   below 20 MeV       backward           muon          0
-   case= 37        tracker   below 20 MeV       backward       neutrino   1.3753e-05
-   case= 38        tracker   below 20 MeV       backward           pion          0
-   case= 39        tracker   below 20 MeV       backward        neutron    0.22925
+   case= 37        tracker   below 20 MeV       backward       neutrino   1.40901e-05
+   case= 38        tracker   below 20 MeV       backward           pion   2.48159e-06
+   case= 39        tracker   below 20 MeV       backward        neutron   0.229624
    case= 40        tracker   below 20 MeV       backward         proton          0
    case= 41        tracker   below 20 MeV       backward            ion          0
    case= 42        tracker   below 20 MeV       backward     otherMeson          0
    case= 43        tracker   below 20 MeV       backward    otherBaryon          0
-   case= 44        tracker   above 20 MeV        forward            all   0.00278088
-   case= 45        tracker   above 20 MeV        forward       electron   0.000149348
-   case= 46        tracker   above 20 MeV        forward          gamma   0.000291648
-   case= 47        tracker   above 20 MeV        forward           muon   5.80344e-06
-   case= 48        tracker   above 20 MeV        forward       neutrino   0.000482261
-   case= 49        tracker   above 20 MeV        forward           pion   0.00042766
-   case= 50        tracker   above 20 MeV        forward        neutron   0.0012841
-   case= 51        tracker   above 20 MeV        forward         proton   0.000108557
+   case= 44        tracker   above 20 MeV        forward            all   0.00392826
+   case= 45        tracker   above 20 MeV        forward       electron   0.000444534
+   case= 46        tracker   above 20 MeV        forward          gamma   0.000898782
+   case= 47        tracker   above 20 MeV        forward           muon          0
+   case= 48        tracker   above 20 MeV        forward       neutrino   0.000655009
+   case= 49        tracker   above 20 MeV        forward           pion   0.000516816
+   case= 50        tracker   above 20 MeV        forward        neutron   0.0013105
+   case= 51        tracker   above 20 MeV        forward         proton   8.26325e-05
    case= 52        tracker   above 20 MeV        forward            ion          0
-   case= 53        tracker   above 20 MeV        forward     otherMeson   2.73751e-05
-   case= 54        tracker   above 20 MeV        forward    otherBaryon   4.13276e-06
-   case= 55        tracker   above 20 MeV       backward            all   0.000390181
+   case= 53        tracker   above 20 MeV        forward     otherMeson   1.50627e-05
+   case= 54        tracker   above 20 MeV        forward    otherBaryon   4.92071e-06
+   case= 55        tracker   above 20 MeV       backward            all   0.000518448
    case= 56        tracker   above 20 MeV       backward       electron          0
-   case= 57        tracker   above 20 MeV       backward          gamma          0
+   case= 57        tracker   above 20 MeV       backward          gamma   8.18094e-06
    case= 58        tracker   above 20 MeV       backward           muon          0
-   case= 59        tracker   above 20 MeV       backward       neutrino   0.000205898
-   case= 60        tracker   above 20 MeV       backward           pion   3.1881e-06
-   case= 61        tracker   above 20 MeV       backward        neutron   0.000178018
-   case= 62        tracker   above 20 MeV       backward         proton   3.07643e-06
+   case= 59        tracker   above 20 MeV       backward       neutrino   0.000240484
+   case= 60        tracker   above 20 MeV       backward           pion          0
+   case= 61        tracker   above 20 MeV       backward        neutron   0.000266287
+   case= 62        tracker   above 20 MeV       backward         proton   3.49698e-06
    case= 63        tracker   above 20 MeV       backward            ion          0
    case= 64        tracker   above 20 MeV       backward     otherMeson          0
    case= 65        tracker   above 20 MeV       backward    otherBaryon          0
-   case= 66         emCalo                       forward            all   0.205472
-   case= 67         emCalo                       forward       electron   0.000981094
-   case= 68         emCalo                       forward          gamma   0.0182215
-   case= 69         emCalo                       forward           muon   3.59991e-06
-   case= 70         emCalo                       forward       neutrino   0.000601092
-   case= 71         emCalo                       forward           pion   0.000251978
-   case= 72         emCalo                       forward        neutron   0.185287
-   case= 73         emCalo                       forward         proton   0.000100301
-   case= 74         emCalo                       forward            ion   4.99384e-06
-   case= 75         emCalo                       forward     otherMeson   1.84665e-05
-   case= 76         emCalo                       forward    otherBaryon   1.95288e-06
-   case= 77         emCalo                      backward            all   0.0471808
-   case= 78         emCalo                      backward       electron   6.95835e-05
-   case= 79         emCalo                      backward          gamma   0.00151275
+   case= 66         emCalo                       forward            all   0.193341
+   case= 67         emCalo                       forward       electron   0.000664574
+   case= 68         emCalo                       forward          gamma   0.0136305
+   case= 69         emCalo                       forward           muon   2.23758e-07
+   case= 70         emCalo                       forward       neutrino   0.000552709
+   case= 71         emCalo                       forward           pion   0.000212748
+   case= 72         emCalo                       forward        neutron   0.178167
+   case= 73         emCalo                       forward         proton   8.95713e-05
+   case= 74         emCalo                       forward            ion   1.90136e-06
+   case= 75         emCalo                       forward     otherMeson   2.03449e-05
+   case= 76         emCalo                       forward    otherBaryon   1.42336e-06
+   case= 77         emCalo                      backward            all   0.0480405
+   case= 78         emCalo                      backward       electron   5.43759e-05
+   case= 79         emCalo                      backward          gamma   0.00145447
    case= 80         emCalo                      backward           muon          0
-   case= 81         emCalo                      backward       neutrino   0.000119805
+   case= 81         emCalo                      backward       neutrino   0.000126095
    case= 82         emCalo                      backward           pion          0
-   case= 83         emCalo                      backward        neutron   0.0454787
+   case= 83         emCalo                      backward        neutron   0.0464055
    case= 84         emCalo                      backward         proton          0
    case= 85         emCalo                      backward            ion          0
    case= 86         emCalo                      backward     otherMeson          0
    case= 87         emCalo                      backward    otherBaryon          0
-   case= 88         emCalo   below 20 MeV        forward            all   0.203004
-   case= 89         emCalo   below 20 MeV        forward       electron   0.000860038
-   case= 90         emCalo   below 20 MeV        forward          gamma   0.0179388
+   case= 88         emCalo   below 20 MeV        forward            all   0.191296
+   case= 89         emCalo   below 20 MeV        forward       electron   0.000610883
+   case= 90         emCalo   below 20 MeV        forward          gamma   0.0134787
    case= 91         emCalo   below 20 MeV        forward           muon          0
-   case= 92         emCalo   below 20 MeV        forward       neutrino   4.93305e-05
-   case= 93         emCalo   below 20 MeV        forward           pion   2.16531e-06
-   case= 94         emCalo   below 20 MeV        forward        neutron   0.184146
-   case= 95         emCalo   below 20 MeV        forward         proton   5.48182e-06
+   case= 92         emCalo   below 20 MeV        forward       neutrino   5.41515e-05
+   case= 93         emCalo   below 20 MeV        forward           pion   4.187e-06
+   case= 94         emCalo   below 20 MeV        forward        neutron    0.17714
+   case= 95         emCalo   below 20 MeV        forward         proton   8.08426e-06
    case= 96         emCalo   below 20 MeV        forward            ion          0
-   case= 97         emCalo   below 20 MeV        forward     otherMeson   1.75406e-06
-   case= 98         emCalo   below 20 MeV        forward    otherBaryon   8.37041e-08
-   case= 99         emCalo   below 20 MeV       backward            all   0.0470538
-   case=100         emCalo   below 20 MeV       backward       electron   6.95835e-05
-   case=101         emCalo   below 20 MeV       backward          gamma   0.00151275
+   case= 97         emCalo   below 20 MeV        forward     otherMeson          0
+   case= 98         emCalo   below 20 MeV        forward    otherBaryon          0
+   case= 99         emCalo   below 20 MeV       backward            all   0.0479088
+   case=100         emCalo   below 20 MeV       backward       electron   5.43759e-05
+   case=101         emCalo   below 20 MeV       backward          gamma   0.00145447
    case=102         emCalo   below 20 MeV       backward           muon          0
-   case=103         emCalo   below 20 MeV       backward       neutrino   7.86283e-06
+   case=103         emCalo   below 20 MeV       backward       neutrino   9.48325e-06
    case=104         emCalo   below 20 MeV       backward           pion          0
-   case=105         emCalo   below 20 MeV       backward        neutron   0.0454636
+   case=105         emCalo   below 20 MeV       backward        neutron   0.0463905
    case=106         emCalo   below 20 MeV       backward         proton          0
    case=107         emCalo   below 20 MeV       backward            ion          0
    case=108         emCalo   below 20 MeV       backward     otherMeson          0
    case=109         emCalo   below 20 MeV       backward    otherBaryon          0
-   case=110         emCalo   above 20 MeV        forward            all   0.00246857
-   case=111         emCalo   above 20 MeV        forward       electron   0.000121056
-   case=112         emCalo   above 20 MeV        forward          gamma   0.000282718
-   case=113         emCalo   above 20 MeV        forward           muon   3.59991e-06
-   case=114         emCalo   above 20 MeV        forward       neutrino   0.000551762
-   case=115         emCalo   above 20 MeV        forward           pion   0.000249813
-   case=116         emCalo   above 20 MeV        forward        neutron   0.00114123
-   case=117         emCalo   above 20 MeV        forward         proton   9.48196e-05
-   case=118         emCalo   above 20 MeV        forward            ion   4.99384e-06
-   case=119         emCalo   above 20 MeV        forward     otherMeson   1.67125e-05
-   case=120         emCalo   above 20 MeV        forward    otherBaryon   1.86917e-06
-   case=121         emCalo   above 20 MeV       backward            all   0.000126981
+   case=110         emCalo   above 20 MeV        forward            all   0.002045
+   case=111         emCalo   above 20 MeV        forward       electron   5.36912e-05
+   case=112         emCalo   above 20 MeV        forward          gamma   0.000151886
+   case=113         emCalo   above 20 MeV        forward           muon   2.23758e-07
+   case=114         emCalo   above 20 MeV        forward       neutrino   0.000498557
+   case=115         emCalo   above 20 MeV        forward           pion   0.000208561
+   case=116         emCalo   above 20 MeV        forward        neutron   0.00102693
+   case=117         emCalo   above 20 MeV        forward         proton   8.14871e-05
+   case=118         emCalo   above 20 MeV        forward            ion   1.90136e-06
+   case=119         emCalo   above 20 MeV        forward     otherMeson   2.03449e-05
+   case=120         emCalo   above 20 MeV        forward    otherBaryon   1.42336e-06
+   case=121         emCalo   above 20 MeV       backward            all   0.000131678
    case=122         emCalo   above 20 MeV       backward       electron          0
    case=123         emCalo   above 20 MeV       backward          gamma          0
    case=124         emCalo   above 20 MeV       backward           muon          0
-   case=125         emCalo   above 20 MeV       backward       neutrino   0.000111942
+   case=125         emCalo   above 20 MeV       backward       neutrino   0.000116612
    case=126         emCalo   above 20 MeV       backward           pion          0
-   case=127         emCalo   above 20 MeV       backward        neutron   1.5039e-05
+   case=127         emCalo   above 20 MeV       backward        neutron   1.50663e-05
    case=128         emCalo   above 20 MeV       backward         proton          0
    case=129         emCalo   above 20 MeV       backward            ion          0
    case=130         emCalo   above 20 MeV       backward     otherMeson          0
    case=131         emCalo   above 20 MeV       backward    otherBaryon          0
-   case=132        hadCalo                       forward            all   0.000359812
-   case=133        hadCalo                       forward       electron   1.89639e-06
-   case=134        hadCalo                       forward          gamma   4.9387e-05
-   case=135        hadCalo                       forward           muon          0
-   case=136        hadCalo                       forward       neutrino   7.87237e-05
-   case=137        hadCalo                       forward           pion   9.66082e-07
-   case=138        hadCalo                       forward        neutron   0.000228344
-   case=139        hadCalo                       forward         proton   4.27448e-07
+   case=132        hadCalo                       forward            all   0.000439212
+   case=133        hadCalo                       forward       electron   3.32342e-06
+   case=134        hadCalo                       forward          gamma   8.05044e-05
+   case=135        hadCalo                       forward           muon   1.11332e-07
+   case=136        hadCalo                       forward       neutrino   7.91247e-05
+   case=137        hadCalo                       forward           pion   1.32248e-06
+   case=138        hadCalo                       forward        neutron   0.00027415
+   case=139        hadCalo                       forward         proton   4.24133e-07
    case=140        hadCalo                       forward            ion          0
-   case=141        hadCalo                       forward     otherMeson   6.73498e-08
+   case=141        hadCalo                       forward     otherMeson   2.51315e-07
    case=142        hadCalo                       forward    otherBaryon          0
-   case=143        hadCalo                      backward            all   4.1559e-05
+   case=143        hadCalo                      backward            all   4.26068e-05
    case=144        hadCalo                      backward       electron          0
-   case=145        hadCalo                      backward          gamma   5.93192e-07
+   case=145        hadCalo                      backward          gamma   1.32318e-06
    case=146        hadCalo                      backward           muon          0
-   case=147        hadCalo                      backward       neutrino   2.96513e-05
+   case=147        hadCalo                      backward       neutrino   3.09225e-05
    case=148        hadCalo                      backward           pion          0
-   case=149        hadCalo                      backward        neutron   1.13145e-05
+   case=149        hadCalo                      backward        neutron   1.03611e-05
    case=150        hadCalo                      backward         proton          0
    case=151        hadCalo                      backward            ion          0
    case=152        hadCalo                      backward     otherMeson          0
    case=153        hadCalo                      backward    otherBaryon          0
-   case=154        hadCalo   below 20 MeV        forward            all   0.000275396
-   case=155        hadCalo   below 20 MeV        forward       electron   1.89639e-06
-   case=156        hadCalo   below 20 MeV        forward          gamma   4.83827e-05
+   case=154        hadCalo   below 20 MeV        forward            all   0.000353462
+   case=155        hadCalo   below 20 MeV        forward       electron   2.7376e-06
+   case=156        hadCalo   below 20 MeV        forward          gamma   7.93535e-05
    case=157        hadCalo   below 20 MeV        forward           muon          0
-   case=158        hadCalo   below 20 MeV        forward       neutrino   6.426e-06
-   case=159        hadCalo   below 20 MeV        forward           pion   6.66694e-08
-   case=160        hadCalo   below 20 MeV        forward        neutron   0.000218624
+   case=158        hadCalo   below 20 MeV        forward       neutrino   6.67988e-06
+   case=159        hadCalo   below 20 MeV        forward           pion          0
+   case=160        hadCalo   below 20 MeV        forward        neutron   0.000264691
    case=161        hadCalo   below 20 MeV        forward         proton          0
    case=162        hadCalo   below 20 MeV        forward            ion          0
    case=163        hadCalo   below 20 MeV        forward     otherMeson          0
    case=164        hadCalo   below 20 MeV        forward    otherBaryon          0
-   case=165        hadCalo   below 20 MeV       backward            all   1.43304e-05
+   case=165        hadCalo   below 20 MeV       backward            all   1.44467e-05
    case=166        hadCalo   below 20 MeV       backward       electron          0
-   case=167        hadCalo   below 20 MeV       backward          gamma   5.93192e-07
+   case=167        hadCalo   below 20 MeV       backward          gamma   1.32318e-06
    case=168        hadCalo   below 20 MeV       backward           muon          0
-   case=169        hadCalo   below 20 MeV       backward       neutrino   2.42269e-06
+   case=169        hadCalo   below 20 MeV       backward       neutrino   2.76242e-06
    case=170        hadCalo   below 20 MeV       backward           pion          0
-   case=171        hadCalo   below 20 MeV       backward        neutron   1.13145e-05
+   case=171        hadCalo   below 20 MeV       backward        neutron   1.03611e-05
    case=172        hadCalo   below 20 MeV       backward         proton          0
    case=173        hadCalo   below 20 MeV       backward            ion          0
    case=174        hadCalo   below 20 MeV       backward     otherMeson          0
    case=175        hadCalo   below 20 MeV       backward    otherBaryon          0
-   case=176        hadCalo   above 20 MeV        forward            all   8.44156e-05
-   case=177        hadCalo   above 20 MeV        forward       electron          0
-   case=178        hadCalo   above 20 MeV        forward          gamma   1.00429e-06
-   case=179        hadCalo   above 20 MeV        forward           muon          0
-   case=180        hadCalo   above 20 MeV        forward       neutrino   7.22977e-05
-   case=181        hadCalo   above 20 MeV        forward           pion   8.99413e-07
-   case=182        hadCalo   above 20 MeV        forward        neutron   9.71942e-06
-   case=183        hadCalo   above 20 MeV        forward         proton   4.27448e-07
+   case=176        hadCalo   above 20 MeV        forward            all   8.57502e-05
+   case=177        hadCalo   above 20 MeV        forward       electron   5.85818e-07
+   case=178        hadCalo   above 20 MeV        forward          gamma   1.1509e-06
+   case=179        hadCalo   above 20 MeV        forward           muon   1.11332e-07
+   case=180        hadCalo   above 20 MeV        forward       neutrino   7.24448e-05
+   case=181        hadCalo   above 20 MeV        forward           pion   1.32248e-06
+   case=182        hadCalo   above 20 MeV        forward        neutron   9.45942e-06
+   case=183        hadCalo   above 20 MeV        forward         proton   4.24133e-07
    case=184        hadCalo   above 20 MeV        forward            ion          0
-   case=185        hadCalo   above 20 MeV        forward     otherMeson   6.73498e-08
+   case=185        hadCalo   above 20 MeV        forward     otherMeson   2.51315e-07
    case=186        hadCalo   above 20 MeV        forward    otherBaryon          0
-   case=187        hadCalo   above 20 MeV       backward            all   2.72286e-05
+   case=187        hadCalo   above 20 MeV       backward            all   2.81601e-05
    case=188        hadCalo   above 20 MeV       backward       electron          0
    case=189        hadCalo   above 20 MeV       backward          gamma          0
    case=190        hadCalo   above 20 MeV       backward           muon          0
-   case=191        hadCalo   above 20 MeV       backward       neutrino   2.72286e-05
+   case=191        hadCalo   above 20 MeV       backward       neutrino   2.81601e-05
    case=192        hadCalo   above 20 MeV       backward           pion          0
    case=193        hadCalo   above 20 MeV       backward        neutron          0
    case=194        hadCalo   above 20 MeV       backward         proton          0
@@ -1476,105 +1605,105 @@ Run Summary
    case=197        hadCalo   above 20 MeV       backward    otherBaryon          0
  ------------------------------------------------------------- 
  Extra information: particle production 	 	      <N>      <E_kin> <Sum_Ekin> [MeV]
-   case=  0        tracker                           all     214.11    41.8474    8959.94
-   case=  1        tracker                      electron     113.73    6.30252    716.786
-   case=  2        tracker                         gamma      32.95    59.1533     1949.1
-   case=  3        tracker                          muon       0.02    4.11981   0.0823963
-   case=  4        tracker                      neutrino       0.06    32.9147    1.97488
-   case=  5        tracker                          pion       1.35    3382.82     4566.8
-   case=  6        tracker                       neutron      10.95    24.8958    272.609
-   case=  7        tracker                        proton       0.79    464.419    366.891
-   case=  8        tracker                           ion      54.05   0.246521    13.3245
-   case=  9        tracker                    otherMeson       0.18    4899.77    881.958
-   case= 10        tracker                   otherBaryon       0.03    6346.89    190.407
-   case= 11        tracker   below 20 MeV            all     209.01   0.550898    115.143
-   case= 12        tracker   below 20 MeV       electron     112.96   0.350905    39.6382
-   case= 13        tracker   below 20 MeV          gamma      31.49    1.18566    37.3364
-   case= 14        tracker   below 20 MeV           muon       0.02    4.11981   0.0823963
-   case= 15        tracker   below 20 MeV       neutrino       0.01     12.811    0.12811
-   case= 16        tracker   below 20 MeV           pion       0.01    14.4258   0.144258
-   case= 17        tracker   below 20 MeV        neutron      10.08    2.24616    22.6413
-   case= 18        tracker   below 20 MeV         proton       0.45    8.79278    3.95675
-   case= 19        tracker   below 20 MeV            ion      53.98   0.206092    11.1248
+   case=  0        tracker                           all     298.93    61.2774    18317.7
+   case=  1        tracker                      electron      173.3    13.7919    2390.13
+   case=  2        tracker                         gamma      52.85    93.1701    4924.04
+   case=  3        tracker                          muon       0.03    4.11981   0.123594
+   case=  4        tracker                      neutrino       0.09    32.6054    2.93448
+   case=  5        tracker                          pion       2.14    3498.03    7485.79
+   case=  6        tracker                       neutron      12.31    46.9037    577.384
+   case=  7        tracker                        proton       0.91    478.776    435.686
+   case=  8        tracker                           ion      57.04   0.294593    16.8036
+   case=  9        tracker                    otherMeson       0.24    10079.7    2419.13
+   case= 10        tracker                   otherBaryon       0.02    3281.61    65.6322
+   case= 11        tracker   below 20 MeV            all     287.71   0.588753     169.39
+   case= 12        tracker   below 20 MeV       electron     170.93   0.363428    62.1207
+   case= 13        tracker   below 20 MeV          gamma      48.03    1.37063    65.8315
+   case= 14        tracker   below 20 MeV           muon       0.03    4.11981   0.123594
+   case= 15        tracker   below 20 MeV       neutrino          0          0          0
+   case= 16        tracker   below 20 MeV           pion          0          0          0
+   case= 17        tracker   below 20 MeV        neutron      11.35     2.2716    25.7827
+   case= 18        tracker   below 20 MeV         proton       0.46    7.90405    3.63586
+   case= 19        tracker   below 20 MeV            ion      56.91   0.209028    11.8958
    case= 20        tracker   below 20 MeV     otherMeson          0          0          0
-   case= 21        tracker   below 20 MeV    otherBaryon       0.01    9.08229   0.0908229
-   case= 22        tracker   above 20 MeV            all        5.1    1734.27     8844.8
-   case= 23        tracker   above 20 MeV       electron       0.77    879.412    677.147
-   case= 24        tracker   above 20 MeV          gamma       1.46    1309.43    1911.77
+   case= 21        tracker   below 20 MeV    otherBaryon          0          0          0
+   case= 22        tracker   above 20 MeV            all      11.22    1617.49    18148.3
+   case= 23        tracker   above 20 MeV       electron       2.37    982.283    2328.01
+   case= 24        tracker   above 20 MeV          gamma       4.82    1007.93    4858.21
    case= 25        tracker   above 20 MeV           muon          0          0          0
-   case= 26        tracker   above 20 MeV       neutrino       0.05    36.9354    1.84677
-   case= 27        tracker   above 20 MeV           pion       1.34    3407.96    4566.66
-   case= 28        tracker   above 20 MeV        neutron       0.87    287.319    249.968
-   case= 29        tracker   above 20 MeV         proton       0.34    1067.45    362.934
-   case= 30        tracker   above 20 MeV            ion       0.07     31.423    2.19961
-   case= 31        tracker   above 20 MeV     otherMeson       0.18    4899.77    881.958
-   case= 32        tracker   above 20 MeV    otherBaryon       0.02    9515.79    190.316
-   case= 33         emCalo                           all    31164.9    5.63994     175768
-   case= 34         emCalo                      electron    18867.8    3.01984    56977.8
-   case= 35         emCalo                         gamma    10953.9    5.21455    57119.5
-   case= 36         emCalo                          muon       2.42    22.5969    54.6844
-   case= 37         emCalo                      neutrino       7.18    37.1492    266.731
-   case= 38         emCalo                          pion      28.59    1246.91    35649.2
-   case= 39         emCalo                       neutron     823.37    11.3015    9305.28
-   case= 40         emCalo                        proton      52.83    103.525    5469.23
-   case= 41         emCalo                           ion      425.6    2.25606     960.18
-   case= 42         emCalo                    otherMeson        2.7    3457.57    9335.43
-   case= 43         emCalo                   otherBaryon        0.6    1050.83    630.499
-   case= 44         emCalo   below 20 MeV            all      30402    1.02885    31279.2
-   case= 45         emCalo   below 20 MeV       electron    18556.9   0.841443    15614.6
-   case= 46         emCalo   below 20 MeV          gamma    10654.5     1.2666      13495
-   case= 47         emCalo   below 20 MeV           muon       2.22    4.10271    9.10801
-   case= 48         emCalo   below 20 MeV       neutrino       0.62    14.9561    9.27277
-   case= 49         emCalo   below 20 MeV           pion       0.65    11.9586    7.77309
-   case= 50         emCalo   below 20 MeV        neutron     757.85    2.25417    1708.32
-   case= 51         emCalo   below 20 MeV         proton      18.45    12.3701    228.227
-   case= 52         emCalo   below 20 MeV            ion     410.74   0.501352    205.925
-   case= 53         emCalo   below 20 MeV     otherMeson       0.08    8.24548   0.659639
-   case= 54         emCalo   below 20 MeV    otherBaryon       0.02    18.4224   0.368448
-   case= 55         emCalo   above 20 MeV            all     762.92     189.39     144489
-   case= 56         emCalo   above 20 MeV       electron      310.9    133.043    41363.2
-   case= 57         emCalo   above 20 MeV          gamma     299.36    145.726    43624.5
-   case= 58         emCalo   above 20 MeV           muon        0.2    227.882    45.5764
-   case= 59         emCalo   above 20 MeV       neutrino       6.56    39.2467    257.459
-   case= 60         emCalo   above 20 MeV           pion      27.94    1275.64    35641.4
-   case= 61         emCalo   above 20 MeV        neutron      65.52    115.949    7596.96
-   case= 62         emCalo   above 20 MeV         proton      34.38    152.443       5241
-   case= 63         emCalo   above 20 MeV            ion      14.86    50.7574    754.255
-   case= 64         emCalo   above 20 MeV     otherMeson       2.62    3562.89    9334.77
-   case= 65         emCalo   above 20 MeV    otherBaryon       0.58    1086.43    630.131
-   case= 66        hadCalo                           all    34300.6    2.35199    80674.7
-   case= 67        hadCalo                      electron    25457.4   0.958258    24394.7
-   case= 68        hadCalo                         gamma    6629.56    3.47451    23034.5
-   case= 69        hadCalo                          muon       3.41    17.0161    58.0248
-   case= 70        hadCalo                      neutrino      10.33    36.7071    379.185
-   case= 71        hadCalo                          pion       22.6    659.937    14914.6
-   case= 72        hadCalo                       neutron     738.17    11.6198    8577.42
-   case= 73        hadCalo                        proton     116.11    45.7016    5306.41
-   case= 74        hadCalo                           ion    1320.81   0.480159    634.199
-   case= 75        hadCalo                    otherMeson       1.75    1855.92    3247.86
-   case= 76        hadCalo                   otherBaryon       0.48    266.371    127.858
-   case= 77        hadCalo   below 20 MeV            all    33918.1    0.61982    21023.1
-   case= 78        hadCalo   below 20 MeV       electron    25331.3   0.398674    10098.9
-   case= 79        hadCalo   below 20 MeV          gamma    6521.94    1.30771    8528.82
-   case= 80        hadCalo   below 20 MeV           muon       3.16    4.11981    13.0186
-   case= 81        hadCalo   below 20 MeV       neutrino        0.8      13.64     10.912
-   case= 82        hadCalo   below 20 MeV           pion        0.5    13.0555    6.52776
-   case= 83        hadCalo   below 20 MeV        neutron     665.15    2.09448    1393.14
-   case= 84        hadCalo   below 20 MeV         proton      79.81    7.77671    620.659
-   case= 85        hadCalo   below 20 MeV            ion    1315.26   0.265844    349.653
-   case= 86        hadCalo   below 20 MeV     otherMeson       0.12    6.12034    0.73444
-   case= 87        hadCalo   below 20 MeV    otherBaryon       0.05    13.7157   0.685784
-   case= 88        hadCalo   above 20 MeV            all      382.5    155.952    59651.6
-   case= 89        hadCalo   above 20 MeV       electron     126.07    113.396    14295.8
-   case= 90        hadCalo   above 20 MeV          gamma     107.62    134.786    14505.7
-   case= 91        hadCalo   above 20 MeV           muon       0.25    180.025    45.0062
-   case= 92        hadCalo   above 20 MeV       neutrino       9.53    38.6435    368.273
-   case= 93        hadCalo   above 20 MeV           pion       22.1    674.572    14908.1
-   case= 94        hadCalo   above 20 MeV        neutron      73.02    98.3878    7184.28
-   case= 95        hadCalo   above 20 MeV         proton       36.3    129.084    4685.75
-   case= 96        hadCalo   above 20 MeV            ion       5.55    51.2695    284.546
-   case= 97        hadCalo   above 20 MeV     otherMeson       1.63     1992.1    3247.12
-   case= 98        hadCalo   above 20 MeV    otherBaryon       0.43     295.75    127.172
+   case= 26        tracker   above 20 MeV       neutrino       0.09    32.6054    2.93448
+   case= 27        tracker   above 20 MeV           pion       2.14    3498.03    7485.79
+   case= 28        tracker   above 20 MeV        neutron       0.96    574.585    551.602
+   case= 29        tracker   above 20 MeV         proton       0.45    960.112    432.051
+   case= 30        tracker   above 20 MeV            ion       0.13    37.7522    4.90778
+   case= 31        tracker   above 20 MeV     otherMeson       0.24    10079.7    2419.13
+   case= 32        tracker   above 20 MeV    otherBaryon       0.02    3281.61    65.6322
+   case= 33         emCalo                           all    28544.7     5.1727     147653
+   case= 34         emCalo                      electron    17264.1    2.74492    47388.5
+   case= 35         emCalo                         gamma    9963.67    4.58719    45705.3
+   case= 36         emCalo                          muon       2.37    11.0694    26.2345
+   case= 37         emCalo                      neutrino       7.13     36.169    257.885
+   case= 38         emCalo                          pion      26.73    1206.33    32245.2
+   case= 39         emCalo                       neutron     808.56    10.3131    8338.77
+   case= 40         emCalo                        proton      49.83    97.4934     4858.1
+   case= 41         emCalo                           ion     419.61    2.14709    900.941
+   case= 42         emCalo                    otherMeson        2.2    3400.49    7481.08
+   case= 43         emCalo                   otherBaryon       0.54    835.482     451.16
+   case= 44         emCalo   below 20 MeV            all    27860.8     1.0221    28476.5
+   case= 45         emCalo   below 20 MeV       electron      16987   0.835658    14195.3
+   case= 46         emCalo   below 20 MeV          gamma    9701.78    1.25571    12182.6
+   case= 47         emCalo   below 20 MeV           muon       2.26    4.18626    9.46095
+   case= 48         emCalo   below 20 MeV       neutrino       0.65    15.2909     9.9391
+   case= 49         emCalo   below 20 MeV           pion       0.51     12.984    6.62185
+   case= 50         emCalo   below 20 MeV        neutron     745.24    2.21018    1647.11
+   case= 51         emCalo   below 20 MeV         proton      17.38     12.532    217.806
+   case= 52         emCalo   below 20 MeV            ion      405.9   0.509615    206.853
+   case= 53         emCalo   below 20 MeV     otherMeson       0.08    5.78951   0.463161
+   case= 54         emCalo   below 20 MeV    otherBaryon       0.05    8.19805   0.409902
+   case= 55         emCalo   above 20 MeV            all     683.91    174.258     119177
+   case= 56         emCalo   above 20 MeV       electron     277.12    119.779    33193.2
+   case= 57         emCalo   above 20 MeV          gamma     261.89    128.003    33522.7
+   case= 58         emCalo   above 20 MeV           muon       0.11    152.487    16.7735
+   case= 59         emCalo   above 20 MeV       neutrino       6.48    38.2632    247.946
+   case= 60         emCalo   above 20 MeV           pion      26.22    1229.54    32238.6
+   case= 61         emCalo   above 20 MeV        neutron      63.32     105.68    6691.66
+   case= 62         emCalo   above 20 MeV         proton      32.45    142.998    4640.29
+   case= 63         emCalo   above 20 MeV            ion      13.71    50.6264    694.088
+   case= 64         emCalo   above 20 MeV     otherMeson       2.12    3528.59    7480.62
+   case= 65         emCalo   above 20 MeV    otherBaryon       0.49    919.899     450.75
+   case= 66        hadCalo                           all    36482.1    2.68143    97823.9
+   case= 67        hadCalo                      electron    27070.6    1.08026    29243.2
+   case= 68        hadCalo                         gamma    7157.76    3.94519    28238.7
+   case= 69        hadCalo                          muon       3.58    24.2062    86.6582
+   case= 70        hadCalo                      neutrino      10.74    38.6125    414.698
+   case= 71        hadCalo                          pion      25.66    792.688    20340.4
+   case= 72        hadCalo                       neutron     756.21    12.2591    9270.42
+   case= 73        hadCalo                        proton     123.37    48.7129    6009.71
+   case= 74        hadCalo                           ion    1331.81   0.530906    707.066
+   case= 75        hadCalo                    otherMeson       1.83    1831.04     3350.8
+   case= 76        hadCalo                   otherBaryon       0.53    306.231    162.302
+   case= 77        hadCalo   below 20 MeV            all    36036.5   0.625766    22550.4
+   case= 78        hadCalo   below 20 MeV       electron    26919.3   0.404303    10883.5
+   case= 79        hadCalo   below 20 MeV          gamma    7025.47     1.3033    9156.33
+   case= 80        hadCalo   below 20 MeV           muon        3.3    4.11981    13.5954
+   case= 81        hadCalo   below 20 MeV       neutrino       0.89    13.9734    12.4363
+   case= 82        hadCalo   below 20 MeV           pion       0.62    12.1133    7.51023
+   case= 83        hadCalo   below 20 MeV        neutron     676.84    2.12455    1437.98
+   case= 84        hadCalo   below 20 MeV         proton      84.28    7.78309    655.959
+   case= 85        hadCalo   below 20 MeV            ion    1325.66    0.28802    381.817
+   case= 86        hadCalo   below 20 MeV     otherMeson       0.12    7.23813   0.868575
+   case= 87        hadCalo   below 20 MeV    otherBaryon       0.03    12.2877    0.36863
+   case= 88        hadCalo   above 20 MeV            all     445.57    168.938    75273.5
+   case= 89        hadCalo   above 20 MeV       electron     151.29    121.354    18359.7
+   case= 90        hadCalo   above 20 MeV          gamma     132.29    144.246    19082.4
+   case= 91        hadCalo   above 20 MeV           muon       0.28    260.938    73.0628
+   case= 92        hadCalo   above 20 MeV       neutrino       9.85    40.8388    402.262
+   case= 93        hadCalo   above 20 MeV           pion      25.04    812.015    20332.9
+   case= 94        hadCalo   above 20 MeV        neutron      79.37    98.6826    7832.44
+   case= 95        hadCalo   above 20 MeV         proton      39.09    136.959    5353.75
+   case= 96        hadCalo   above 20 MeV            ion       6.15     52.886    325.249
+   case= 97        hadCalo   above 20 MeV     otherMeson       1.71    1959.02    3349.93
+   case= 98        hadCalo   above 20 MeV    otherBaryon        0.5    323.868    161.934
  ============================================================= 
 
 
@@ -1683,7 +1812,7 @@ Index : 8     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=47.090000s Real=48.081341s Sys=0.020000s
+  User=44.390000s Real=44.694628s Sys=0.020000s
 
 
  ===============  Run::PrintInfo()  =============== 	 RunID = 2
@@ -1699,198 +1828,198 @@ Run Summary
  Number of events = 100
  Conversion factor: fluence from mm^-2 to cm^-2 = 100
  Particle fluence in unit of cm^-2 :
-   case=  0        tracker                       forward            all    0.20172
-   case=  1        tracker                       forward       electron   0.00286878
-   case=  2        tracker                       forward          gamma   0.0374777
-   case=  3        tracker                       forward           muon   3.29187e-06
-   case=  4        tracker                       forward       neutrino   0.0011526
-   case=  5        tracker                       forward           pion   0.000746642
-   case=  6        tracker                       forward        neutron   0.159268
-   case=  7        tracker                       forward         proton   0.000155276
-   case=  8        tracker                       forward            ion   8.94638e-06
-   case=  9        tracker                       forward     otherMeson   3.58985e-05
-   case= 10        tracker                       forward    otherBaryon   2.45164e-06
-   case= 11        tracker                      backward            all   0.0673578
-   case= 12        tracker                      backward       electron   0.000187766
-   case= 13        tracker                      backward          gamma   0.00641178
+   case=  0        tracker                       forward            all   0.236991
+   case=  1        tracker                       forward       electron   0.00348127
+   case=  2        tracker                       forward          gamma   0.0517956
+   case=  3        tracker                       forward           muon   6.66682e-06
+   case=  4        tracker                       forward       neutrino   0.00106515
+   case=  5        tracker                       forward           pion   0.00084431
+   case=  6        tracker                       forward        neutron   0.179503
+   case=  7        tracker                       forward         proton   0.000217717
+   case=  8        tracker                       forward            ion   4.15592e-06
+   case=  9        tracker                       forward     otherMeson   6.75792e-05
+   case= 10        tracker                       forward    otherBaryon   4.89888e-06
+   case= 11        tracker                      backward            all   0.0738443
+   case= 12        tracker                      backward       electron   0.000332238
+   case= 13        tracker                      backward          gamma   0.00752061
    case= 14        tracker                      backward           muon          0
-   case= 15        tracker                      backward       neutrino   0.000330332
-   case= 16        tracker                      backward           pion   2.72378e-06
-   case= 17        tracker                      backward        neutron   0.0604251
+   case= 15        tracker                      backward       neutrino   0.000414594
+   case= 16        tracker                      backward           pion   2.49076e-06
+   case= 17        tracker                      backward        neutron   0.0655744
    case= 18        tracker                      backward         proton          0
    case= 19        tracker                      backward            ion          0
    case= 20        tracker                      backward     otherMeson          0
    case= 21        tracker                      backward    otherBaryon          0
-   case= 22        tracker   below 20 MeV        forward            all   0.195877
-   case= 23        tracker   below 20 MeV        forward       electron   0.00205527
-   case= 24        tracker   below 20 MeV        forward          gamma   0.0360384
+   case= 22        tracker   below 20 MeV        forward            all     0.2294
+   case= 23        tracker   below 20 MeV        forward       electron   0.00230943
+   case= 24        tracker   below 20 MeV        forward          gamma   0.0496933
    case= 25        tracker   below 20 MeV        forward           muon          0
-   case= 26        tracker   below 20 MeV        forward       neutrino   0.000169953
-   case= 27        tracker   below 20 MeV        forward           pion   6.74878e-06
-   case= 28        tracker   below 20 MeV        forward        neutron   0.157602
-   case= 29        tracker   below 20 MeV        forward         proton          0
+   case= 26        tracker   below 20 MeV        forward       neutrino   4.70122e-05
+   case= 27        tracker   below 20 MeV        forward           pion   2.27379e-05
+   case= 28        tracker   below 20 MeV        forward        neutron   0.177312
+   case= 29        tracker   below 20 MeV        forward         proton   1.60421e-05
    case= 30        tracker   below 20 MeV        forward            ion          0
-   case= 31        tracker   below 20 MeV        forward     otherMeson   4.02896e-06
+   case= 31        tracker   below 20 MeV        forward     otherMeson          0
    case= 32        tracker   below 20 MeV        forward    otherBaryon          0
-   case= 33        tracker   below 20 MeV       backward            all   0.0668626
-   case= 34        tracker   below 20 MeV       backward       electron   0.000187766
-   case= 35        tracker   below 20 MeV       backward          gamma   0.00640411
+   case= 33        tracker   below 20 MeV       backward            all   0.0732315
+   case= 34        tracker   below 20 MeV       backward       electron   0.000326408
+   case= 35        tracker   below 20 MeV       backward          gamma   0.00750871
    case= 36        tracker   below 20 MeV       backward           muon          0
-   case= 37        tracker   below 20 MeV       backward       neutrino   3.58747e-05
+   case= 37        tracker   below 20 MeV       backward       neutrino   4.10746e-05
    case= 38        tracker   below 20 MeV       backward           pion          0
-   case= 39        tracker   below 20 MeV       backward        neutron   0.0602348
+   case= 39        tracker   below 20 MeV       backward        neutron   0.0653553
    case= 40        tracker   below 20 MeV       backward         proton          0
    case= 41        tracker   below 20 MeV       backward            ion          0
    case= 42        tracker   below 20 MeV       backward     otherMeson          0
    case= 43        tracker   below 20 MeV       backward    otherBaryon          0
-   case= 44        tracker   above 20 MeV        forward            all   0.00584315
-   case= 45        tracker   above 20 MeV        forward       electron   0.000813514
-   case= 46        tracker   above 20 MeV        forward          gamma   0.0014393
-   case= 47        tracker   above 20 MeV        forward           muon   3.29187e-06
-   case= 48        tracker   above 20 MeV        forward       neutrino   0.000982651
-   case= 49        tracker   above 20 MeV        forward           pion   0.000739893
-   case= 50        tracker   above 20 MeV        forward        neutron   0.00166597
-   case= 51        tracker   above 20 MeV        forward         proton   0.000155276
-   case= 52        tracker   above 20 MeV        forward            ion   8.94638e-06
-   case= 53        tracker   above 20 MeV        forward     otherMeson   3.18695e-05
-   case= 54        tracker   above 20 MeV        forward    otherBaryon   2.45164e-06
-   case= 55        tracker   above 20 MeV       backward            all   0.000495191
-   case= 56        tracker   above 20 MeV       backward       electron          0
-   case= 57        tracker   above 20 MeV       backward          gamma   7.66914e-06
+   case= 44        tracker   above 20 MeV        forward            all   0.00759044
+   case= 45        tracker   above 20 MeV        forward       electron   0.00117184
+   case= 46        tracker   above 20 MeV        forward          gamma   0.00210224
+   case= 47        tracker   above 20 MeV        forward           muon   6.66682e-06
+   case= 48        tracker   above 20 MeV        forward       neutrino   0.00101814
+   case= 49        tracker   above 20 MeV        forward           pion   0.000821572
+   case= 50        tracker   above 20 MeV        forward        neutron   0.00219167
+   case= 51        tracker   above 20 MeV        forward         proton   0.000201675
+   case= 52        tracker   above 20 MeV        forward            ion   4.15592e-06
+   case= 53        tracker   above 20 MeV        forward     otherMeson   6.75792e-05
+   case= 54        tracker   above 20 MeV        forward    otherBaryon   4.89888e-06
+   case= 55        tracker   above 20 MeV       backward            all   0.00061284
+   case= 56        tracker   above 20 MeV       backward       electron   5.82988e-06
+   case= 57        tracker   above 20 MeV       backward          gamma   1.18976e-05
    case= 58        tracker   above 20 MeV       backward           muon          0
-   case= 59        tracker   above 20 MeV       backward       neutrino   0.000294457
-   case= 60        tracker   above 20 MeV       backward           pion   2.72378e-06
-   case= 61        tracker   above 20 MeV       backward        neutron   0.000190342
+   case= 59        tracker   above 20 MeV       backward       neutrino   0.000373519
+   case= 60        tracker   above 20 MeV       backward           pion   2.49076e-06
+   case= 61        tracker   above 20 MeV       backward        neutron   0.000219102
    case= 62        tracker   above 20 MeV       backward         proton          0
    case= 63        tracker   above 20 MeV       backward            ion          0
    case= 64        tracker   above 20 MeV       backward     otherMeson          0
    case= 65        tracker   above 20 MeV       backward    otherBaryon          0
-   case= 66         emCalo                       forward            all   0.0688524
-   case= 67         emCalo                       forward       electron   0.000676222
-   case= 68         emCalo                       forward          gamma   0.010386
-   case= 69         emCalo                       forward           muon   8.89214e-07
-   case= 70         emCalo                       forward       neutrino   0.000634011
-   case= 71         emCalo                       forward           pion   0.000136368
-   case= 72         emCalo                       forward        neutron   0.0569509
-   case= 73         emCalo                       forward         proton   4.89704e-05
-   case= 74         emCalo                       forward            ion   3.6367e-06
-   case= 75         emCalo                       forward     otherMeson   1.22819e-05
-   case= 76         emCalo                       forward    otherBaryon   3.11916e-06
-   case= 77         emCalo                      backward            all   0.0021625
-   case= 78         emCalo                      backward       electron   3.64639e-05
-   case= 79         emCalo                      backward          gamma   0.00026459
+   case= 66         emCalo                       forward            all    0.06033
+   case= 67         emCalo                       forward       electron   0.000578001
+   case= 68         emCalo                       forward          gamma   0.00919051
+   case= 69         emCalo                       forward           muon   9.91997e-07
+   case= 70         emCalo                       forward       neutrino   0.000670274
+   case= 71         emCalo                       forward           pion   0.000107662
+   case= 72         emCalo                       forward        neutron   0.0497242
+   case= 73         emCalo                       forward         proton   4.32202e-05
+   case= 74         emCalo                       forward            ion   1.27269e-06
+   case= 75         emCalo                       forward     otherMeson   1.17391e-05
+   case= 76         emCalo                       forward    otherBaryon   2.06942e-06
+   case= 77         emCalo                      backward            all   0.0019428
+   case= 78         emCalo                      backward       electron   1.88888e-05
+   case= 79         emCalo                      backward          gamma   0.000197689
    case= 80         emCalo                      backward           muon          0
-   case= 81         emCalo                      backward       neutrino   0.000139182
+   case= 81         emCalo                      backward       neutrino   0.000144473
    case= 82         emCalo                      backward           pion          0
-   case= 83         emCalo                      backward        neutron   0.00172226
+   case= 83         emCalo                      backward        neutron   0.00158175
    case= 84         emCalo                      backward         proton          0
    case= 85         emCalo                      backward            ion          0
    case= 86         emCalo                      backward     otherMeson          0
    case= 87         emCalo                      backward    otherBaryon          0
-   case= 88         emCalo   below 20 MeV        forward            all   0.0671027
-   case= 89         emCalo   below 20 MeV        forward       electron   0.000625108
-   case= 90         emCalo   below 20 MeV        forward          gamma   0.0102503
+   case= 88         emCalo   below 20 MeV        forward            all   0.0586922
+   case= 89         emCalo   below 20 MeV        forward       electron   0.000510789
+   case= 90         emCalo   below 20 MeV        forward          gamma   0.00906973
    case= 91         emCalo   below 20 MeV        forward           muon          0
-   case= 92         emCalo   below 20 MeV        forward       neutrino   6.1584e-05
-   case= 93         emCalo   below 20 MeV        forward           pion   7.06102e-07
-   case= 94         emCalo   below 20 MeV        forward        neutron   0.0561619
-   case= 95         emCalo   below 20 MeV        forward         proton   2.75155e-06
-   case= 96         emCalo   below 20 MeV        forward            ion   4.66562e-07
+   case= 92         emCalo   below 20 MeV        forward       neutrino   6.24752e-05
+   case= 93         emCalo   below 20 MeV        forward           pion   4.54277e-07
+   case= 94         emCalo   below 20 MeV        forward        neutron   0.0490476
+   case= 95         emCalo   below 20 MeV        forward         proton   1.13028e-06
+   case= 96         emCalo   below 20 MeV        forward            ion          0
    case= 97         emCalo   below 20 MeV        forward     otherMeson          0
    case= 98         emCalo   below 20 MeV        forward    otherBaryon          0
-   case= 99         emCalo   below 20 MeV       backward            all   0.00203172
-   case=100         emCalo   below 20 MeV       backward       electron   3.64639e-05
-   case=101         emCalo   below 20 MeV       backward          gamma   0.00026459
+   case= 99         emCalo   below 20 MeV       backward            all   0.00180762
+   case=100         emCalo   below 20 MeV       backward       electron   1.88888e-05
+   case=101         emCalo   below 20 MeV       backward          gamma   0.000197689
    case=102         emCalo   below 20 MeV       backward           muon          0
-   case=103         emCalo   below 20 MeV       backward       neutrino   1.18559e-05
+   case=103         emCalo   below 20 MeV       backward       neutrino   9.29982e-06
    case=104         emCalo   below 20 MeV       backward           pion          0
-   case=105         emCalo   below 20 MeV       backward        neutron   0.00171881
+   case=105         emCalo   below 20 MeV       backward        neutron   0.00158175
    case=106         emCalo   below 20 MeV       backward         proton          0
    case=107         emCalo   below 20 MeV       backward            ion          0
    case=108         emCalo   below 20 MeV       backward     otherMeson          0
    case=109         emCalo   below 20 MeV       backward    otherBaryon          0
-   case=110         emCalo   above 20 MeV        forward            all   0.00174965
-   case=111         emCalo   above 20 MeV        forward       electron   5.11139e-05
-   case=112         emCalo   above 20 MeV        forward          gamma   0.000135755
-   case=113         emCalo   above 20 MeV        forward           muon   8.89214e-07
-   case=114         emCalo   above 20 MeV        forward       neutrino   0.000572427
-   case=115         emCalo   above 20 MeV        forward           pion   0.000135662
-   case=116         emCalo   above 20 MeV        forward        neutron   0.000789015
-   case=117         emCalo   above 20 MeV        forward         proton   4.62189e-05
-   case=118         emCalo   above 20 MeV        forward            ion   3.17014e-06
-   case=119         emCalo   above 20 MeV        forward     otherMeson   1.22819e-05
-   case=120         emCalo   above 20 MeV        forward    otherBaryon   3.11916e-06
-   case=121         emCalo   above 20 MeV       backward            all   0.000130773
+   case=110         emCalo   above 20 MeV        forward            all   0.00163776
+   case=111         emCalo   above 20 MeV        forward       electron   6.72122e-05
+   case=112         emCalo   above 20 MeV        forward          gamma   0.00012078
+   case=113         emCalo   above 20 MeV        forward           muon   9.91997e-07
+   case=114         emCalo   above 20 MeV        forward       neutrino   0.000607798
+   case=115         emCalo   above 20 MeV        forward           pion   0.000107208
+   case=116         emCalo   above 20 MeV        forward        neutron   0.0006766
+   case=117         emCalo   above 20 MeV        forward         proton   4.20899e-05
+   case=118         emCalo   above 20 MeV        forward            ion   1.27269e-06
+   case=119         emCalo   above 20 MeV        forward     otherMeson   1.17391e-05
+   case=120         emCalo   above 20 MeV        forward    otherBaryon   2.06942e-06
+   case=121         emCalo   above 20 MeV       backward            all   0.000135174
    case=122         emCalo   above 20 MeV       backward       electron          0
    case=123         emCalo   above 20 MeV       backward          gamma          0
    case=124         emCalo   above 20 MeV       backward           muon          0
-   case=125         emCalo   above 20 MeV       backward       neutrino   0.000127326
+   case=125         emCalo   above 20 MeV       backward       neutrino   0.000135174
    case=126         emCalo   above 20 MeV       backward           pion          0
-   case=127         emCalo   above 20 MeV       backward        neutron   3.44698e-06
+   case=127         emCalo   above 20 MeV       backward        neutron          0
    case=128         emCalo   above 20 MeV       backward         proton          0
    case=129         emCalo   above 20 MeV       backward            ion          0
    case=130         emCalo   above 20 MeV       backward     otherMeson          0
    case=131         emCalo   above 20 MeV       backward    otherBaryon          0
-   case=132        hadCalo                       forward            all   6.51181e-05
+   case=132        hadCalo                       forward            all   6.0011e-05
    case=133        hadCalo                       forward       electron          0
-   case=134        hadCalo                       forward          gamma   4.57239e-07
+   case=134        hadCalo                       forward          gamma   8.00858e-08
    case=135        hadCalo                       forward           muon          0
-   case=136        hadCalo                       forward       neutrino   6.08332e-05
+   case=136        hadCalo                       forward       neutrino   5.8253e-05
    case=137        hadCalo                       forward           pion          0
-   case=138        hadCalo                       forward        neutron   3.82767e-06
+   case=138        hadCalo                       forward        neutron   1.67799e-06
    case=139        hadCalo                       forward         proton          0
    case=140        hadCalo                       forward            ion          0
    case=141        hadCalo                       forward     otherMeson          0
    case=142        hadCalo                       forward    otherBaryon          0
-   case=143        hadCalo                      backward            all   3.1738e-05
+   case=143        hadCalo                      backward            all   3.15515e-05
    case=144        hadCalo                      backward       electron          0
    case=145        hadCalo                      backward          gamma          0
    case=146        hadCalo                      backward           muon          0
-   case=147        hadCalo                      backward       neutrino   3.1738e-05
+   case=147        hadCalo                      backward       neutrino   3.15515e-05
    case=148        hadCalo                      backward           pion          0
    case=149        hadCalo                      backward        neutron          0
    case=150        hadCalo                      backward         proton          0
    case=151        hadCalo                      backward            ion          0
    case=152        hadCalo                      backward     otherMeson          0
    case=153        hadCalo                      backward    otherBaryon          0
-   case=154        hadCalo   below 20 MeV        forward            all   8.54821e-06
+   case=154        hadCalo   below 20 MeV        forward            all   5.55343e-06
    case=155        hadCalo   below 20 MeV        forward       electron          0
-   case=156        hadCalo   below 20 MeV        forward          gamma   4.57239e-07
+   case=156        hadCalo   below 20 MeV        forward          gamma   8.00858e-08
    case=157        hadCalo   below 20 MeV        forward           muon          0
-   case=158        hadCalo   below 20 MeV        forward       neutrino   4.67167e-06
+   case=158        hadCalo   below 20 MeV        forward       neutrino   3.91027e-06
    case=159        hadCalo   below 20 MeV        forward           pion          0
-   case=160        hadCalo   below 20 MeV        forward        neutron   3.4193e-06
+   case=160        hadCalo   below 20 MeV        forward        neutron   1.56307e-06
    case=161        hadCalo   below 20 MeV        forward         proton          0
    case=162        hadCalo   below 20 MeV        forward            ion          0
    case=163        hadCalo   below 20 MeV        forward     otherMeson          0
    case=164        hadCalo   below 20 MeV        forward    otherBaryon          0
-   case=165        hadCalo   below 20 MeV       backward            all   3.04913e-06
+   case=165        hadCalo   below 20 MeV       backward            all   2.87394e-06
    case=166        hadCalo   below 20 MeV       backward       electron          0
    case=167        hadCalo   below 20 MeV       backward          gamma          0
    case=168        hadCalo   below 20 MeV       backward           muon          0
-   case=169        hadCalo   below 20 MeV       backward       neutrino   3.04913e-06
+   case=169        hadCalo   below 20 MeV       backward       neutrino   2.87394e-06
    case=170        hadCalo   below 20 MeV       backward           pion          0
    case=171        hadCalo   below 20 MeV       backward        neutron          0
    case=172        hadCalo   below 20 MeV       backward         proton          0
    case=173        hadCalo   below 20 MeV       backward            ion          0
    case=174        hadCalo   below 20 MeV       backward     otherMeson          0
    case=175        hadCalo   below 20 MeV       backward    otherBaryon          0
-   case=176        hadCalo   above 20 MeV        forward            all   5.65699e-05
+   case=176        hadCalo   above 20 MeV        forward            all   5.44576e-05
    case=177        hadCalo   above 20 MeV        forward       electron          0
    case=178        hadCalo   above 20 MeV        forward          gamma          0
    case=179        hadCalo   above 20 MeV        forward           muon          0
-   case=180        hadCalo   above 20 MeV        forward       neutrino   5.61616e-05
+   case=180        hadCalo   above 20 MeV        forward       neutrino   5.43427e-05
    case=181        hadCalo   above 20 MeV        forward           pion          0
-   case=182        hadCalo   above 20 MeV        forward        neutron   4.08374e-07
+   case=182        hadCalo   above 20 MeV        forward        neutron   1.14918e-07
    case=183        hadCalo   above 20 MeV        forward         proton          0
    case=184        hadCalo   above 20 MeV        forward            ion          0
    case=185        hadCalo   above 20 MeV        forward     otherMeson          0
    case=186        hadCalo   above 20 MeV        forward    otherBaryon          0
-   case=187        hadCalo   above 20 MeV       backward            all   2.86889e-05
+   case=187        hadCalo   above 20 MeV       backward            all   2.86775e-05
    case=188        hadCalo   above 20 MeV       backward       electron          0
    case=189        hadCalo   above 20 MeV       backward          gamma          0
    case=190        hadCalo   above 20 MeV       backward           muon          0
-   case=191        hadCalo   above 20 MeV       backward       neutrino   2.86889e-05
+   case=191        hadCalo   above 20 MeV       backward       neutrino   2.86775e-05
    case=192        hadCalo   above 20 MeV       backward           pion          0
    case=193        hadCalo   above 20 MeV       backward        neutron          0
    case=194        hadCalo   above 20 MeV       backward         proton          0
@@ -1899,108 +2028,108 @@ Run Summary
    case=197        hadCalo   above 20 MeV       backward    otherBaryon          0
  ------------------------------------------------------------- 
  Extra information: particle production 	 	      <N>      <E_kin> <Sum_Ekin> [MeV]
-   case=  0        tracker                           all     596.34    38.5823    23008.1
-   case=  1        tracker                      electron        447    5.34969    2391.31
-   case=  2        tracker                         gamma      89.47    58.6223    5244.94
-   case=  3        tracker                          muon       0.13    4.11981   0.535576
-   case=  4        tracker                      neutrino       0.41    32.1942    13.1996
-   case=  5        tracker                          pion       4.54    2760.26    12531.6
-   case=  6        tracker                       neutron      10.36    62.2849    645.272
-   case=  7        tracker                        proton       4.88    118.711     579.31
-   case=  8        tracker                           ion      39.13    1.52737    59.7661
-   case=  9        tracker                    otherMeson       0.39    3762.76    1467.48
-   case= 10        tracker                   otherBaryon       0.03    2491.83     74.755
-   case= 11        tracker   below 20 MeV            all     572.35   0.616049    352.595
-   case= 12        tracker   below 20 MeV       electron     441.43   0.352901    155.781
-   case= 13        tracker   below 20 MeV          gamma      80.52    1.53254      123.4
-   case= 14        tracker   below 20 MeV           muon       0.13    4.11981   0.535576
-   case= 15        tracker   below 20 MeV       neutrino       0.04    12.3514   0.494056
-   case= 16        tracker   below 20 MeV           pion       0.04    13.1979   0.527917
-   case= 17        tracker   below 20 MeV        neutron       8.17    3.48479    28.4707
-   case= 18        tracker   below 20 MeV         proton       3.41     6.1371    20.9275
-   case= 19        tracker   below 20 MeV            ion      38.59   0.579325    22.3562
-   case= 20        tracker   below 20 MeV     otherMeson       0.02    5.11493   0.102299
+   case=  0        tracker                           all     815.37    37.8172      30835
+   case=  1        tracker                      electron     606.14     7.1681    4344.87
+   case=  2        tracker                         gamma     128.86    62.9852    8116.28
+   case=  3        tracker                          muon       0.16    51.8937    8.30299
+   case=  4        tracker                      neutrino       0.48    38.7528    18.6014
+   case=  5        tracker                          pion       5.53    2544.45    14070.8
+   case=  6        tracker                       neutron      14.18     69.637    987.453
+   case=  7        tracker                        proton       6.92    90.3019    624.889
+   case=  8        tracker                           ion      52.44    1.11355    58.3948
+   case=  9        tracker                    otherMeson       0.58    4341.75    2518.22
+   case= 10        tracker                   otherBaryon       0.08    1089.47     87.158
+   case= 11        tracker   below 20 MeV            all     782.28   0.619769    484.833
+   case= 12        tracker   below 20 MeV       electron     598.03   0.338504    202.435
+   case= 13        tracker   below 20 MeV          gamma     115.95     1.5223     176.51
+   case= 14        tracker   below 20 MeV           muon       0.15    4.11981   0.617972
+   case= 15        tracker   below 20 MeV       neutrino       0.06    16.3716   0.982298
+   case= 16        tracker   below 20 MeV           pion       0.05    7.70474   0.385237
+   case= 17        tracker   below 20 MeV        neutron      11.35    3.53462    40.1179
+   case= 18        tracker   below 20 MeV         proton       4.87    6.15107    29.9557
+   case= 19        tracker   below 20 MeV            ion      51.82   0.652794    33.8278
+   case= 20        tracker   below 20 MeV     otherMeson          0          0          0
    case= 21        tracker   below 20 MeV    otherBaryon          0          0          0
-   case= 22        tracker   above 20 MeV            all      23.99    944.375    22655.5
-   case= 23        tracker   above 20 MeV       electron       5.57    401.352    2235.53
-   case= 24        tracker   above 20 MeV          gamma       8.95    572.239    5121.54
-   case= 25        tracker   above 20 MeV           muon          0          0          0
-   case= 26        tracker   above 20 MeV       neutrino       0.37    34.3393    12.7055
-   case= 27        tracker   above 20 MeV           pion        4.5    2784.68    12531.1
-   case= 28        tracker   above 20 MeV        neutron       2.19    281.644    616.801
-   case= 29        tracker   above 20 MeV         proton       1.47    379.852    558.383
-   case= 30        tracker   above 20 MeV            ion       0.54    69.2778      37.41
-   case= 31        tracker   above 20 MeV     otherMeson       0.37    3965.88    1467.37
-   case= 32        tracker   above 20 MeV    otherBaryon       0.03    2491.83     74.755
-   case= 33         emCalo                           all    56484.2    3.76545     212688
-   case= 34         emCalo                      electron      33716    2.14586      72350
-   case= 35         emCalo                         gamma    18399.2    3.85123    70859.7
-   case= 36         emCalo                          muon       3.71     15.093    55.9949
-   case= 37         emCalo                      neutrino      11.01    37.1083    408.562
-   case= 38         emCalo                          pion      36.03     1078.7    38865.6
-   case= 39         emCalo                       neutron    2114.39    5.98766    12660.3
-   case= 40         emCalo                        proton      79.41    91.7591    7286.59
-   case= 41         emCalo                           ion    2120.62   0.519396    1101.44
-   case= 42         emCalo                    otherMeson       2.91     2758.5    8027.23
-   case= 43         emCalo                   otherBaryon        0.8    1340.93    1072.74
-   case= 44         emCalo   below 20 MeV            all    55526.9   0.874756    48572.5
-   case= 45         emCalo   below 20 MeV       electron    33331.2    0.70967    23654.2
-   case= 46         emCalo   below 20 MeV          gamma    18035.6    1.19246    21506.7
+   case= 22        tracker   above 20 MeV            all      33.09      917.2    30350.2
+   case= 23        tracker   above 20 MeV       electron       8.11    510.781    4142.43
+   case= 24        tracker   above 20 MeV          gamma      12.91    615.009    7939.76
+   case= 25        tracker   above 20 MeV           muon       0.01    768.502    7.68502
+   case= 26        tracker   above 20 MeV       neutrino       0.42    41.9501    17.6191
+   case= 27        tracker   above 20 MeV           pion       5.48     2567.6    14070.4
+   case= 28        tracker   above 20 MeV        neutron       2.83    334.747    947.335
+   case= 29        tracker   above 20 MeV         proton       2.05    290.211    594.934
+   case= 30        tracker   above 20 MeV            ion       0.62    39.6241     24.567
+   case= 31        tracker   above 20 MeV     otherMeson       0.58    4341.75    2518.22
+   case= 32        tracker   above 20 MeV    otherBaryon       0.08    1089.47     87.158
+   case= 33         emCalo                           all    56862.2    3.70267     210542
+   case= 34         emCalo                      electron    34083.2    2.14925    73253.3
+   case= 35         emCalo                         gamma    18581.7    3.82282    71034.4
+   case= 36         emCalo                          muon       3.57    10.3437     36.927
+   case= 37         emCalo                      neutrino      10.75    35.5917    382.611
+   case= 38         emCalo                          pion      35.17    1062.87    37381.2
+   case= 39         emCalo                       neutron    2024.87    5.59716    11333.5
+   case= 40         emCalo                        proton       74.8    92.0822    6887.75
+   case= 41         emCalo                           ion    2044.41   0.529406    1082.32
+   case= 42         emCalo                    otherMeson       2.86    2836.88    8113.47
+   case= 43         emCalo                   otherBaryon       0.82    1263.53     1036.1
+   case= 44         emCalo   below 20 MeV            all    55891.8   0.881591    49273.7
+   case= 45         emCalo   below 20 MeV       electron    33685.1   0.716503    24135.5
+   case= 46         emCalo   below 20 MeV          gamma    18208.8    1.20134    21875.1
    case= 47         emCalo   below 20 MeV           muon       3.41    4.11981    14.0486
-   case= 48         emCalo   below 20 MeV       neutrino       0.89    14.5647    12.9626
-   case= 49         emCalo   below 20 MeV           pion       0.99    12.5121     12.387
-   case= 50         emCalo   below 20 MeV        neutron    2018.83    1.33716     2699.5
-   case= 51         emCalo   below 20 MeV         proton      29.58    12.4925    369.529
-   case= 52         emCalo   below 20 MeV            ion    2106.15   0.143321    301.856
-   case= 53         emCalo   below 20 MeV     otherMeson       0.11    5.21745    0.57392
-   case= 54         emCalo   below 20 MeV    otherBaryon       0.07    10.4081   0.728565
-   case= 55         emCalo   above 20 MeV            all     957.28     171.44     164116
-   case= 56         emCalo   above 20 MeV       electron     384.81    126.545    48695.9
-   case= 57         emCalo   above 20 MeV          gamma     363.62    135.727    49352.9
-   case= 58         emCalo   above 20 MeV           muon        0.3    139.821    41.9463
-   case= 59         emCalo   above 20 MeV       neutrino      10.12    39.0908    395.599
-   case= 60         emCalo   above 20 MeV           pion      35.04    1108.82    38853.2
-   case= 61         emCalo   above 20 MeV        neutron      95.56    104.236    9960.75
-   case= 62         emCalo   above 20 MeV         proton      49.83    138.813    6917.06
-   case= 63         emCalo   above 20 MeV            ion      14.47    55.2581    799.585
-   case= 64         emCalo   above 20 MeV     otherMeson        2.8    2866.66    8026.66
-   case= 65         emCalo   above 20 MeV    otherBaryon       0.73    1468.51    1072.01
-   case= 66        hadCalo                           all      19530    1.96195      38317
-   case= 67        hadCalo                      electron    11169.6    1.03167    11523.3
-   case= 68        hadCalo                         gamma    5975.39    1.93656    11571.7
-   case= 69        hadCalo                          muon       1.53    21.5795    33.0167
-   case= 70        hadCalo                      neutrino       4.63    39.2289     181.63
-   case= 71        hadCalo                          pion       9.72    593.291    5766.79
-   case= 72        hadCalo                       neutron    1110.95    4.47697    4973.69
-   case= 73        hadCalo                        proton      31.21    90.7052    2830.91
-   case= 74        hadCalo                           ion    1226.28   0.339853    416.755
-   case= 75        hadCalo                    otherMeson       0.54    1714.84    926.014
-   case= 76        hadCalo                   otherBaryon       0.19    490.414    93.1787
-   case= 77        hadCalo   below 20 MeV            all    19351.1   0.727824    14084.2
-   case= 78        hadCalo   below 20 MeV       electron    11117.6   0.569898    6335.91
-   case= 79        hadCalo   below 20 MeV          gamma    5929.33    1.04431    6192.06
-   case= 80        hadCalo   below 20 MeV           muon       1.38    4.14279    5.71705
-   case= 81        hadCalo   below 20 MeV       neutrino       0.42    14.5326    6.10368
-   case= 82        hadCalo   below 20 MeV           pion       0.26    12.2846    3.19401
-   case= 83        hadCalo   below 20 MeV        neutron     1069.4    1.19117    1273.84
-   case= 84        hadCalo   below 20 MeV         proton      11.65    12.6235    147.063
-   case= 85        hadCalo   below 20 MeV            ion    1220.94   0.0980067     119.66
-   case= 86        hadCalo   below 20 MeV     otherMeson       0.05    7.21272   0.360636
-   case= 87        hadCalo   below 20 MeV    otherBaryon       0.03    8.89075   0.266722
-   case= 88        hadCalo   above 20 MeV            all     178.93    135.432    24232.8
-   case= 89        hadCalo   above 20 MeV       electron      51.95    99.8533    5187.38
-   case= 90        hadCalo   above 20 MeV          gamma      46.06    116.796    5379.64
-   case= 91        hadCalo   above 20 MeV           muon       0.15    181.998    27.2997
-   case= 92        hadCalo   above 20 MeV       neutrino       4.21    41.6927    175.526
-   case= 93        hadCalo   above 20 MeV           pion       9.46     609.26     5763.6
-   case= 94        hadCalo   above 20 MeV        neutron      41.55    89.0457    3699.85
-   case= 95        hadCalo   above 20 MeV         proton      19.56    137.211    2683.85
-   case= 96        hadCalo   above 20 MeV            ion       5.34    55.6357    297.095
-   case= 97        hadCalo   above 20 MeV     otherMeson       0.49    1889.09    925.653
-   case= 98        hadCalo   above 20 MeV    otherBaryon       0.16      580.7     92.912
+   case= 48         emCalo   below 20 MeV       neutrino       0.87    14.1901    12.3454
+   case= 49         emCalo   below 20 MeV           pion       0.79    12.2078    9.64414
+   case= 50         emCalo   below 20 MeV        neutron    1935.06    1.32998     2573.6
+   case= 51         emCalo   below 20 MeV         proton      27.92    12.4207    346.786
+   case= 52         emCalo   below 20 MeV            ion    2029.55   0.150334     305.11
+   case= 53         emCalo   below 20 MeV     otherMeson       0.21    6.46763     1.3582
+   case= 54         emCalo   below 20 MeV    otherBaryon       0.02    11.9453   0.238906
+   case= 55         emCalo   above 20 MeV            all     970.39    166.189     161268
+   case= 56         emCalo   above 20 MeV       electron     398.11    123.378    49117.8
+   case= 57         emCalo   above 20 MeV          gamma     372.86    131.844    49159.3
+   case= 58         emCalo   above 20 MeV           muon       0.16    142.991    22.8785
+   case= 59         emCalo   above 20 MeV       neutrino       9.88    37.4763    370.266
+   case= 60         emCalo   above 20 MeV           pion      34.38    1087.02    37371.6
+   case= 61         emCalo   above 20 MeV        neutron      89.81    97.5385    8759.93
+   case= 62         emCalo   above 20 MeV         proton      46.88    139.526    6540.97
+   case= 63         emCalo   above 20 MeV            ion      14.86    52.3024    777.213
+   case= 64         emCalo   above 20 MeV     otherMeson       2.65    3061.17    8112.11
+   case= 65         emCalo   above 20 MeV    otherBaryon        0.8    1294.82    1035.86
+   case= 66        hadCalo                           all    18724.3    2.03196    38047.1
+   case= 67        hadCalo                      electron    10747.7    1.10749    11902.9
+   case= 68        hadCalo                         gamma    5753.01    2.04158    11745.2
+   case= 69        hadCalo                          muon       1.46    14.4538    21.1026
+   case= 70        hadCalo                      neutrino        4.4    38.1715    167.955
+   case= 71        hadCalo                          pion       9.57    605.306    5792.78
+   case= 72        hadCalo                       neutron    1039.15    4.41152    4584.23
+   case= 73        hadCalo                        proton      28.08    80.5299    2261.28
+   case= 74        hadCalo                           ion    1139.68   0.301941    344.116
+   case= 75        hadCalo                    otherMeson        0.9    1108.43    997.591
+   case= 76        hadCalo                   otherBaryon       0.35    656.709    229.848
+   case= 77        hadCalo   below 20 MeV            all    18544.6   0.738414    13693.6
+   case= 78        hadCalo   below 20 MeV       electron    10691.9   0.579596    6196.99
+   case= 79        hadCalo   below 20 MeV          gamma    5703.59    1.05789    6033.78
+   case= 80        hadCalo   below 20 MeV           muon       1.35    4.11981    5.56175
+   case= 81        hadCalo   below 20 MeV       neutrino       0.26    13.1025    3.40665
+   case= 82        hadCalo   below 20 MeV           pion       0.33    11.2363    3.70799
+   case= 83        hadCalo   below 20 MeV        neutron    1001.43    1.21201    1213.74
+   case= 84        hadCalo   below 20 MeV         proton      10.28    12.6761     130.31
+   case= 85        hadCalo   below 20 MeV            ion    1135.33   0.0927042     105.25
+   case= 86        hadCalo   below 20 MeV     otherMeson       0.08    6.81561   0.545249
+   case= 87        hadCalo   below 20 MeV    otherBaryon       0.03    10.0411   0.301232
+   case= 88        hadCalo   above 20 MeV            all     179.67    135.546    24353.5
+   case= 89        hadCalo   above 20 MeV       electron      55.75    102.348    5705.93
+   case= 90        hadCalo   above 20 MeV          gamma      49.42     115.57    5711.46
+   case= 91        hadCalo   above 20 MeV           muon       0.11     141.28    15.5408
+   case= 92        hadCalo   above 20 MeV       neutrino       4.14    39.7459    164.548
+   case= 93        hadCalo   above 20 MeV           pion       9.24    626.523    5789.07
+   case= 94        hadCalo   above 20 MeV        neutron      37.72    89.3554    3370.49
+   case= 95        hadCalo   above 20 MeV         proton       17.8    119.717    2130.97
+   case= 96        hadCalo   above 20 MeV            ion       4.35    54.9118    238.866
+   case= 97        hadCalo   above 20 MeV     otherMeson       0.82    1215.91    997.045
+   case= 98        hadCalo   above 20 MeV    otherBaryon       0.32    717.334    229.547
  ============================================================= 
 
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 11 of which, static: 0
-Dynamic pools deleted: 11 / Total memory freed: 0.15 MB
+Dynamic pools deleted: 11 / Total memory freed: 0.16 MB
 ============================================================

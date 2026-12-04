@@ -115,7 +115,8 @@ G4VPhysicalVolume* OpNoviceDetectorConstruction::Construct()
   G4int numEntries = 1;
   myMPT1->AddProperty("RINDEX", &photonEnergy[0], &refractiveIndex1[0], numEntries);
 
-  for (size_t i = 1; i < photonEnergy.size(); ++i) {
+  for (size_t i = 1; i < photonEnergy.size(); ++i)
+  {
     myMPT1->AddEntry("RINDEX", photonEnergy[i], refractiveIndex1[i]);
   }
 
@@ -266,13 +267,15 @@ G4VPhysicalVolume* OpNoviceDetectorConstruction::Construct()
 
   myST2->AddProperty("REFLECTIVITY", ephoton, reflectivity);
   myST2->AddProperty("EFFICIENCY", ephoton, efficiency);
-  if (fVerbose) {
+  if (fVerbose)
+  {
     G4cout << "Air Surface G4MaterialPropertiesTable:" << G4endl;
     myST2->DumpTable();
   }
   opAirSurface->SetMaterialPropertiesTable(myST2);
 
-  if (fDumpGdml) {
+  if (fDumpGdml)
+  {
     auto parser = new G4GDMLParser();
     parser->Write(fDumpGdmlFileName, world_phys);
   }
@@ -280,17 +283,20 @@ G4VPhysicalVolume* OpNoviceDetectorConstruction::Construct()
   ////////////////////////////////////////////////////////////////////////////
   // test user-defined properties
   G4String ed;
-  if (myMPT1->GetProperty("USERDEFINED") != nullptr) {
+  if (myMPT1->GetProperty("USERDEFINED") != nullptr)
+  {
     ed = "USERDEFINED != nullptr";
     PrintError(ed);
   }
   myMPT1->AddProperty("USERDEFINED", energy_water, mie_water, true, true);
-  if (myMPT1->GetProperty("USERDEFINED") == nullptr) {
+  if (myMPT1->GetProperty("USERDEFINED") == nullptr)
+  {
     ed = "USERDEFINED == nullptr";
     PrintError(ed);
   }
   [[maybe_unused]] G4int index_userdefined = -1;
-  if (myMPT1->GetProperty("USERDEFINED") != nullptr) {
+  if (myMPT1->GetProperty("USERDEFINED") != nullptr)
+  {
     index_userdefined = myMPT1->GetPropertyIndex("USERDEFINED");
   }
   if (!(index_userdefined >= 0
@@ -300,30 +306,36 @@ G4VPhysicalVolume* OpNoviceDetectorConstruction::Construct()
     PrintError(ed);
   }
   myMPT1->RemoveProperty("USERDEFINED");
-  if (myMPT1->GetProperty("USERDEFINED") != nullptr) {
+  if (myMPT1->GetProperty("USERDEFINED") != nullptr)
+  {
     ed = "USERDEFINED != nullptr at end";
     PrintError(ed);
   }
 
-  if (myMPT1->ConstPropertyExists("USERDEFINEDCONST") == true) {
+  if (myMPT1->ConstPropertyExists("USERDEFINEDCONST") == true)
+  {
     ed = "ConstProperty USERDEFINEDCONST already exists.";
     PrintError(ed);
   }
   myMPT1->AddConstProperty("USERDEFINEDCONST", 3.14, true);
-  if (myMPT1->ConstPropertyExists("USERDEFINEDCONST") == false) {
+  if (myMPT1->ConstPropertyExists("USERDEFINEDCONST") == false)
+  {
     ed = "ConstProperty USERDEFINEDCONST doesn't exist.";
     PrintError(ed);
   }
   [[maybe_unused]] G4int index_pi = -1;
-  if (myMPT1->ConstPropertyExists("USERDEFINEDCONST") == true) {
+  if (myMPT1->ConstPropertyExists("USERDEFINEDCONST") == true)
+  {
     index_pi = myMPT1->GetConstPropertyIndex("USERDEFINEDCONST");
   }
-  if (!(index_pi >= 0 && index_pi < (G4int)myMPT1->GetMaterialConstPropertyNames().size())) {
+  if (!(index_pi >= 0 && index_pi < (G4int)myMPT1->GetMaterialConstPropertyNames().size()))
+  {
     ed = "ConstProperty USERDEFINEDCONST index out of range.";
     PrintError(ed);
   }
   myMPT1->RemoveConstProperty("USERDEFINEDCONST");
-  if (myMPT1->ConstPropertyExists("USERDEFINEDCONST") == true) {
+  if (myMPT1->ConstPropertyExists("USERDEFINEDCONST") == true)
+  {
     ed = "ConstProperty USERDEFINEDCONST still exists.";
     PrintError(ed);
   }

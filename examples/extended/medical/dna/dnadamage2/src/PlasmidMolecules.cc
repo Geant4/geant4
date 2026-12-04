@@ -50,7 +50,8 @@ G4DNA_Deoxyribose* G4DNA_Deoxyribose::Definition()
 
   G4ParticleTable* pTable = G4ParticleTable::GetParticleTable();
   G4ParticleDefinition* anInstance = pTable->FindParticle(name);
-  if (anInstance == 0) {
+  if (anInstance == 0)
+  {
     const G4String formatedName = "DNA_Deoxy^{0}";
 
     G4double mass = 31.99546 * g / Avogadro * c_squared;
@@ -75,7 +76,8 @@ G4DNA_DamagedDeoxyriboseOH* G4DNA_DamagedDeoxyriboseOH::Definition()
 
   G4ParticleTable* pTable = G4ParticleTable::GetParticleTable();
   G4ParticleDefinition* anInstance = pTable->FindParticle(name);
-  if (anInstance == 0) {
+  if (anInstance == 0)
+  {
     const G4String formatedName = "DamagedDeoxyriboseOH^{0}";
 
     G4double mass = 31.99546 * g / Avogadro * c_squared;
@@ -100,7 +102,8 @@ G4DNA_DamagedDeoxyriboseH* G4DNA_DamagedDeoxyriboseH::Definition()
 
   G4ParticleTable* pTable = G4ParticleTable::GetParticleTable();
   G4ParticleDefinition* anInstance = pTable->FindParticle(name);
-  if (anInstance == 0) {
+  if (anInstance == 0)
+  {
     const G4String formatedName = "DamagedDeoxyriboseH^{0}";
 
     G4double mass = 31.99546 * g / Avogadro * c_squared;
@@ -125,7 +128,8 @@ G4DNA_DamagedDeoxyriboseEAQ* G4DNA_DamagedDeoxyriboseEAQ::Definition()
   // search in particle table]
   G4ParticleTable* pTable = G4ParticleTable::GetParticleTable();
   G4ParticleDefinition* anInstance = pTable->FindParticle(name);
-  if (anInstance == 0) {
+  if (anInstance == 0)
+  {
     const G4String formatedName = "DamagedDeoxyriboseEAQ^{0}";
 
     G4double mass = 31.99546 * g / Avogadro * c_squared;

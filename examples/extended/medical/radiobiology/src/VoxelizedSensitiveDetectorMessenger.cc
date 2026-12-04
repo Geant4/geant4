@@ -23,7 +23,8 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-/// \file VoxelizedSensitiveDetectorMessenger.cc
+//
+/// \file radiobiology/src/VoxelizedSensitiveDetectorMessenger.cc
 /// \brief Implementation of the RadioBio::VoxelizedSensitiveDetectorMessenger class
 
 #include "VoxelizedSensitiveDetectorMessenger.hh"
@@ -46,9 +47,9 @@ VoxelizedSensitiveDetectorMessenger::VoxelizedSensitiveDetectorMessenger(
   VoxelizedSensitiveDetector* VoxDet)
   : G4UImessenger(), fVoxelizedDetector(VoxDet)
 {
-  // Diretory for voxelization commands
+  // Directory for voxelization commands
   fVoxelsDir = new G4UIdirectory("/voxels/");
-  fVoxelsDir->SetGuidance("commands to change voxels size");
+  fVoxelsDir->SetGuidance("Commands to configure and rebuild the voxelized geometry.");
 
   // Set voxel size with a ThreeVector
   fVoxelSizeCmd = new G4UIcmdWith3VectorAndUnit("/voxels/setVoxelSizes", this);
@@ -88,10 +89,10 @@ VoxelizedSensitiveDetectorMessenger::VoxelizedSensitiveDetectorMessenger(
 
   // Update voxelized geometry
   fUpdateVoxCmd = new G4UIcmdWithoutParameter("/voxels/update", this);
-  fUpdateVoxCmd->SetGuidance("Update voxelized geometry");
-  fUpdateVoxCmd->SetGuidance("This command MUST be applied before \"beamOn\" ");
-  fUpdateVoxCmd->SetGuidance("if you changed voxelization");
+  fUpdateVoxCmd->SetGuidance("Rebuild the complete detector geometry.");
+  fUpdateVoxCmd->SetGuidance("Apply before beamOn after changing geometry dimensions or voxels.");
   fUpdateVoxCmd->AvailableForStates(G4State_Idle);
+  fUpdateVoxCmd->SetToBeBroadcasted(false);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

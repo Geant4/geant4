@@ -23,42 +23,39 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 //
-// 
+//
 //////////////////////////////////////////////////////////////////////////////////////////////
 
-#ifndef FLASHDetectorMessenger_h
-#define FLASHDetectorMessenger_h 1
+#ifndef FLASHDETECTORMESSENGER_H
+#define FLASHDETECTORMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class FlashDetectorConstruction;
 class G4UIdirectory;
 class G4UIcmdWith3VectorAndUnit;
-class G4UIcmdWithoutParameter; 
+class G4UIcmdWithoutParameter;
 class G4UIcmdWithAString;
-class G4UIcmdWithADoubleAndUnit;    
-class G4UIcmdWithABool;    
+class G4UIcmdWithADoubleAndUnit;
+class G4UIcmdWithABool;
 
-class FlashDetectorMessenger: public G4UImessenger
+class FlashDetectorMessenger : public G4UImessenger
 {
-public:
-  FlashDetectorMessenger(FlashDetectorConstruction* );
-  ~FlashDetectorMessenger();
-    
-  void SetNewValue(G4UIcommand*, G4String);
-    
-private:
+  public:
+    FlashDetectorMessenger(FlashDetectorConstruction*);
+    ~FlashDetectorMessenger();
 
-  // Pointer to the phantom/detector 
-  FlashDetectorConstruction* flashDetector;
+    void SetNewValue(G4UIcommand*, G4String);
 
-  G4UIdirectory *fChangeThePhantomDir,  *fChangeTheDetectorDir;
+  private:
+    // Pointer to the phantom/detector
+    FlashDetectorConstruction* flashDetector;
 
-  G4UIcmdWithoutParameter   *fUpdateCmd, *fUpdateCmd_d;
-  G4UIcmdWithAString        *fChangeThePhantomMaterialCmd, *fChangeTheDetectorMaterialCmd; 
-  G4UIcmdWithABool          *fActivateDetArrayCmd;
-    
+    G4UIdirectory *fChangeThePhantomDir, *fChangeTheDetectorDir;
+
+    G4UIcmdWithoutParameter *fUpdateCmd, *fUpdateCmd_d;
+    G4UIcmdWithAString *fChangeThePhantomMaterialCmd, *fChangeTheDetectorMaterialCmd;
+    G4UIcmdWithABool *fActivateDetArrayCmd, *fActivateCalorimeterCmd;
 };
 #endif
-

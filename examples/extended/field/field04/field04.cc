@@ -30,15 +30,13 @@
 #  include <unistd.h>
 #endif
 
-#include "G4Types.hh"
-
-#include "G4RunManagerFactory.hh"
-#include "F04SteppingVerbose.hh"
-
 #include "F04ActionInitialization.hh"
 #include "F04DetectorConstruction.hh"
 #include "F04PhysicsList.hh"
+#include "F04SteppingVerbose.hh"
 
+#include "G4RunManagerFactory.hh"
+#include "G4Types.hh"
 #include "G4UIExecutive.hh"
 #include "G4UImanager.hh"
 #include "G4VisExecutive.hh"
@@ -65,7 +63,8 @@ int main(int argc, char** argv)
   // argv[0] is always the name of the program
   // argv[1] points to the first argument, and so on
   //
-  if (argc > 7) {
+  if (argc > 7)
+  {
     PrintUsage();
     return 1;
   }
@@ -74,7 +73,8 @@ int main(int argc, char** argv)
   G4String physicsList = "QGSP_BERT";
   G4int randomSeed = 1234;
   G4String startPhase = "idle";
-  for (G4int i = 1; i < argc; i = i + 2) {
+  for (G4int i = 1; i < argc; i = i + 2)
+  {
     if (G4String(argv[i]) == "-m")
       macro = argv[i + 1];
     else if (G4String(argv[i]) == "-r")
@@ -83,7 +83,8 @@ int main(int argc, char** argv)
       physicsList = argv[i + 1];
     else if (G4String(argv[i]) == "-s")
       startPhase = argv[i + 1];
-    else {
+    else
+    {
       PrintUsage();
       return 1;
     }
@@ -92,7 +93,8 @@ int main(int argc, char** argv)
   // Instantiate G4UIExecutive if there are no arguments (interactive mode)
   //
   G4UIExecutive* ui = nullptr;
-  if (!macro.size()) {
+  if (!macro.size())
+  {
     ui = new G4UIExecutive(argc, argv);
   }
 
@@ -133,14 +135,17 @@ int main(int argc, char** argv)
 
   // Process macro or start UI session
   //
-  if (macro.size()) {
+  if (macro.size())
+  {
     // batch mode
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + macro);
   }
-  else {
+  else
+  {
     // interactive mode : define UI session
-    if (startPhase == "preinit") {
+    if (startPhase == "preinit")
+    {
       // start in PreInit> phase if requested
       G4cout << "At the prompt, issue commands to set up detector & field, then:" << G4endl;
       G4cout << "/run/initialize" << G4endl;
@@ -149,11 +154,13 @@ int main(int argc, char** argv)
       G4cout << "Then: " << G4endl;
       G4cout << "/run/beamOn … etc." << G4endl;
     }
-    else {
+    else
+    {
       // perform initialization and draw geometry
       UImanager->ApplyCommand("/control/execute init_vis.mac");
     }
-    if (ui->IsGUI()) {
+    if (ui->IsGUI())
+    {
       UImanager->ApplyCommand("/control/execute gui.mac");
     }
     ui->SessionStart();

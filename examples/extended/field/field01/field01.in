@@ -1,20 +1,20 @@
 #
 # Macro file for the test of field01 example
 #
-# It creates the default geometry (simple absorber cylinder )        
+# It creates the default geometry (simple absorber cylinder )
 #
 /tracking/verbose 1
 /run/verbose 1
 /control/verbose 2
 #/control/cout/ignoreThreadsExcept 0
 #
-# ******  Start of initialisation of classes for field propagation 
+# ******  Start of initialisation of classes for field propagation
 # Change the type of stepper used to integrate the ODE of motion
 #
 # Recommended and default since Geant4 10.4 (Dec 2017) - Dormand Prince (7) 4/5
-/field/stepperType DormandPrince745 
+/field/stepperType DormandPrince745
 
-# High efficiency 5th order embedded stepper - Tsitouras 
+# High efficiency 5th order embedded stepper - Tsitouras
 # /field/stepperType TsitourasRK45
 
 # Higher order Dormand Prince stepper - 6th order (for smoothest fields & long steps)
@@ -22,7 +22,7 @@
 #
 #
 # Different types of steppers can be chosen for integration in B-field:
-# 
+#
 # 745 - Dormand Prince 745 : established, efficient embedded method
 #                           recommended in literature, e.g. Hairer, Numerical Recipes
 #                           Used in several RK programs (e.g. DOPRI5 code)
@@ -50,30 +50,30 @@
 #
 # Control the (relative) accuracy of the integration.
 # ---------------------------------------------------
-# 1. DeltaOneStep: 
-## Errors of this size in an integration sub-step are acceptable except when 
+# 1. DeltaOneStep:
+## Errors of this size in an integration sub-step are acceptable except when
 #   it is limited by the relative integration error limits (epsilon_min/max)
 #
-/field/setDeltaOneStep  2.0e-05 mm 
+/field/setDeltaOneStep  2.0e-05 mm
 #
 #    DeltaOneStep is used to obtain a relative accuracy for the step:
 #       relative_eps = DeltaOneStep / step-length
-#  To ensure robustness the value of this is kept within the following limits: 
+#  To ensure robustness the value of this is kept within the following limits:
 # 2. Epsilon Min:  the minimum value of the relative integration error (EpsilonMin) -
 #
 /field/setMinimumEpsilonStep    5.0e-06
-# 
-#  This Limit to ensure that large steps do NOT result in a very low value of relative_eps 
+#
+#  This Limit to ensure that large steps do NOT result in a very low value of relative_eps
 #   (ie very high accuracy) that would result in integration requiring many steps and CPU cycles.
 #  Note: it is a dimensionless number
 #
 # 3. Epsilon Max:
 #
 /field/setMaximumEpsilonStep    5.0e-04
-# 
+#
 # A minimum value of the relative integration error (EpsilonMax). Also a dimensionless number");
-#  This Limit serves to ensure that a very small step does NOT result in a large relative error 
-#  (ie low accuracy) and unreliable results."); 
+#  This Limit serves to ensure that a very small step does NOT result in a large relative error
+#  (ie low accuracy) and unreliable results.");
 #
 
 #

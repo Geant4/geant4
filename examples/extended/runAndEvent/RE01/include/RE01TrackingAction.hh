@@ -26,8 +26,8 @@
 /// \file RE01TrackingAction.hh
 /// \brief Definition of the RE01TrackingAction class
 
-#ifndef RE01TrackingAction_h
-#define RE01TrackingAction_h 1
+#ifndef RE01TRACKINGACTION_H
+#define RE01TRACKINGACTION_H
 
 #include "G4UserTrackingAction.hh"
 

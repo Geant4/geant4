@@ -67,7 +67,8 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
   // randomize the beam, if requested.
   //
-  if (fRndmBeam) {
+  if (fRndmBeam)
+  {
     // distribution uniform in solid angle
     //
     G4double cosTheta = 2 * G4UniformRand() - 1., phi = twopi * G4UniformRand();

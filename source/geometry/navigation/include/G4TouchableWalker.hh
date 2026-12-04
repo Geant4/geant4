@@ -36,10 +36,12 @@
 //   walker.Walk(startPhysicalVolume);
 //
 // Traversal order for each node:
-//   1. VisitPlacement / VisitReplica / VisitParameterised  (physical vol)
-//   2. EnterLogicalVolume                                   (logical vol)
-//   3. Recurse into daughters (depth-first)
-//   4. LeaveLogicalVolume
+//   1. VisitPlacement / VisitReplica / VisitParameterised /
+//      VisitRegularStructure                                (physical vol)
+//   2. EnterLogicalVolume                                    (logical vol)
+//   3. DescendInto() - if false, the subtree is pruned here
+//   4. Recurse into daughters (depth-first)
+//   5. LeaveLogicalVolume
 //
 // In most uses we expect the Walk to start at the world volume.  This is
 //   the default behaviour if no volume is provided.
@@ -105,7 +107,9 @@ class G4TouchableWalker
      *             non-world kReplica or kParameterised start volume an artificial
      *             placement (whose logical volume is the replica's mother) is
      *             created internally so that all replica instances are visited.
-     *  @note Geometry must be closed before calling Walk().
+     *  @note Only requires that the navigator's world volume be defined (set
+     *        by G4RunManagerKernel::DefineWorldVolume during
+     *        InitializeGeometry); the geometry does not need to be closed.
      */
     void Walk(G4VPhysicalVolume* startVol = nullptr);
 

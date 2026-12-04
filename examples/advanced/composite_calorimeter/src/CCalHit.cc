@@ -29,29 +29,31 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "CCalHit.hh"
+
 #include <iostream>
 
-
-CCalHit::CCalHit() : 
-  entry(0), theIncidentEnergy(0.0), theTrackID(-1),
-  theUnitID(0), theTimeSlice(0.0), theEnergyDeposit(0.0)
+CCalHit::CCalHit()
+  : entry(0),
+    theIncidentEnergy(0.0),
+    theTrackID(-1),
+    theUnitID(0),
+    theTimeSlice(0.0),
+    theEnergyDeposit(0.0)
 {}
-
 
 CCalHit::~CCalHit() {}
 
-
-CCalHit::CCalHit(const CCalHit &right) :
-  entry( right.entry ), 
-  theIncidentEnergy( right.theIncidentEnergy ),
-  theTrackID( right.theTrackID ),
-  theUnitID( right.theUnitID ),
-  theTimeSlice( right.theTimeSlice ),
-  theEnergyDeposit( right.theEnergyDeposit ) 
+CCalHit::CCalHit(const CCalHit& right)
+  : entry(right.entry),
+    theIncidentEnergy(right.theIncidentEnergy),
+    theTrackID(right.theTrackID),
+    theUnitID(right.theUnitID),
+    theTimeSlice(right.theTimeSlice),
+    theEnergyDeposit(right.theEnergyDeposit)
 {}
 
-
-const CCalHit& CCalHit::operator=(const CCalHit &right) {
+const CCalHit& CCalHit::operator=(const CCalHit& right)
+{
   entry = right.entry;
   theIncidentEnergy = right.theIncidentEnergy;
   theTrackID = right.theTrackID;
@@ -61,51 +63,86 @@ const CCalHit& CCalHit::operator=(const CCalHit &right) {
   return *this;
 }
 
-
-CLHEP::Hep3Vector   CCalHit::getEntry() const          {return entry;}
-void         CCalHit::setEntry(CLHEP::Hep3Vector xyz)  { entry    = xyz; }
-
-G4double       CCalHit::getIncidentEnergy() const {return theIncidentEnergy; }
-void         CCalHit::setIncidentEnergy (G4double e){theIncidentEnergy  = e; }
-
-G4int          CCalHit::getTrackID() const         {return theTrackID; }
-void         CCalHit::setTrackID (G4int i)         { theTrackID = i; }
-
-unsigned int CCalHit::getUnitID() const          {return theUnitID; }
-void         CCalHit::setUnitID (unsigned int i) { theUnitID = i; }
-
-G4double       CCalHit::getTimeSlice() const       {return theTimeSlice; }
-void         CCalHit::setTimeSlice (G4double d)    { theTimeSlice = d; }
-G4int          CCalHit::getTimeSliceID() const     { if ( theTimeSlice > 1.0E9 ) return 999999999;
-                                                   return (G4int)theTimeSlice;}
-
-void CCalHit::setEnergyDeposit(const G4double e) { 
-  theEnergyDeposit = e; 
+CLHEP::Hep3Vector CCalHit::getEntry() const
+{
+  return entry;
+}
+void CCalHit::setEntry(CLHEP::Hep3Vector xyz)
+{
+  entry = xyz;
 }
 
-G4double CCalHit::getEnergyDeposit() const { 
-  return theEnergyDeposit; 
+G4double CCalHit::getIncidentEnergy() const
+{
+  return theIncidentEnergy;
+}
+void CCalHit::setIncidentEnergy(G4double e)
+{
+  theIncidentEnergy = e;
 }
 
-void CCalHit::addEnergyDeposit(const CCalHit& aHit) {
-  addEnergyDeposit( aHit.getEnergyDeposit() );
+G4int CCalHit::getTrackID() const
+{
+  return theTrackID;
+}
+void CCalHit::setTrackID(G4int i)
+{
+  theTrackID = i;
 }
 
-void  CCalHit::addEnergyDeposit(const G4double e) { 
-  theEnergyDeposit += e; 
+unsigned int CCalHit::getUnitID() const
+{
+  return theUnitID;
+}
+void CCalHit::setUnitID(unsigned int i)
+{
+  theUnitID = i;
 }
 
+G4double CCalHit::getTimeSlice() const
+{
+  return theTimeSlice;
+}
+void CCalHit::setTimeSlice(G4double d)
+{
+  theTimeSlice = d;
+}
+G4int CCalHit::getTimeSliceID() const
+{
+  if (theTimeSlice > 1.0E9) return 999999999;
+  return (G4int)theTimeSlice;
+}
 
-void CCalHit::print() {
+void CCalHit::setEnergyDeposit(const G4double e)
+{
+  theEnergyDeposit = e;
+}
+
+G4double CCalHit::getEnergyDeposit() const
+{
+  return theEnergyDeposit;
+}
+
+void CCalHit::addEnergyDeposit(const CCalHit& aHit)
+{
+  addEnergyDeposit(aHit.getEnergyDeposit());
+}
+
+void CCalHit::addEnergyDeposit(const G4double e)
+{
+  theEnergyDeposit += e;
+}
+
+void CCalHit::print()
+{
   G4cout << (*this);
 }
 
-
-std::ostream& operator<<(std::ostream& os, const CCalHit& hit) {
-  os << " Data of this CCalHit are:"<< G4endl
-     << " \t Time slice ID: " << hit.getTimeSliceID() << G4endl
-     << " \t Energy of primary particle (ID = " << hit.getTrackID()
-     << ") = " << hit.getIncidentEnergy() << " (MeV)"<< G4endl
+std::ostream& operator<<(std::ostream& os, const CCalHit& hit)
+{
+  os << " Data of this CCalHit are:" << G4endl << " \t Time slice ID: " << hit.getTimeSliceID()
+     << G4endl << " \t Energy of primary particle (ID = " << hit.getTrackID()
+     << ") = " << hit.getIncidentEnergy() << " (MeV)" << G4endl
      << " \t Entry point in Calorimeter unit number " << hit.getUnitID()
      << " is: " << hit.getEntry() << " (mm)" << G4endl
      << " \t EnergyDeposit = " << hit.getEnergyDeposit() << " (MeV)" << G4endl;

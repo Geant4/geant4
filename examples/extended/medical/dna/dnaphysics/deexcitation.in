@@ -16,7 +16,7 @@
 /process/em/deexcitationIgnoreCut true
 #
 # Physics
-/dna/test/addPhysics DNA_Opt2
+/dna/test/addPhysics DNA_Opt4
 #
 # Run initialization
 /run/initialize

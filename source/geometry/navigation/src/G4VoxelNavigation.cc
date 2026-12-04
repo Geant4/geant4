@@ -32,11 +32,13 @@
 
 #include "G4AuxiliaryNavServices.hh"
 #include "G4GeometryTolerance.hh"
+#include "G4Threading.hh"
 #include "G4VoxelSafety.hh"
+#include "G4ios.hh"
 
-// #include <cassert>
-
+#include <iomanip>
 #include <ostream>
+#include <sstream>
 
 // ********************************************************************
 // Constructor
@@ -161,6 +163,17 @@ G4VoxelNavigation::ComputeStep(const G4ThreeVector& localPoint, const G4ThreeVec
   fBList.Enlarge(localNoDaughters);
   fBList.Reset();
 
+  ++fComputeStepCalls;
+  // Protect against stale state -- due to any reason, including
+  //  stale TouchableHandle, initial position that is out-of-world ..
+  G4SmartVoxelHeader* const currentVoxelHeader = motherLogical->GetVoxelHeader();
+  if (fVoxelNode == nullptr || fVoxelHeaderStack[0] != currentVoxelHeader)
+  {
+    ReportVoxelAnomaly("G4VoxelNavigation::ComputeStep", localPoint, history, motherPhysical,
+                       currentVoxelHeader);
+    VoxelLocate(currentVoxelHeader, localPoint);
+  }
+
   initialNode = true;
   noStep = true;
 
@@ -171,6 +184,12 @@ G4VoxelNavigation::ComputeStep(const G4ThreeVector& localPoint, const G4ThreeVec
     for (contentNo = curNoVolumes - 1; contentNo >= 0; contentNo--)
     {
       sampleNo = curVoxelNode->GetVolume((G4int)contentNo);
+      if (sampleNo < 0 || sampleNo >= (G4int)motherLogical->GetNoDaughters())
+      {
+        ReportOutOfRangeIndex("G4VoxelNavigation::ComputeStep", sampleNo, motherPhysical,
+                              curVoxelNode, (G4int)contentNo, localPoint, history,
+                              currentVoxelHeader);
+      }
       if (!fBList.IsBlocked(sampleNo))
       {
         fBList.BlockVolume(sampleNo);
@@ -179,8 +198,7 @@ G4VoxelNavigation::ComputeStep(const G4ThreeVector& localPoint, const G4ThreeVec
         {
           G4AffineTransform sampleTf(samplePhysical->GetRotation(),
                                      samplePhysical->GetTranslation());
-          sampleTf.Invert();
-          const G4ThreeVector samplePoint = sampleTf.TransformPoint(localPoint);
+          const G4ThreeVector samplePoint = sampleTf.InverseTransformPoint(localPoint);
           const G4VSolid* sampleSolid = samplePhysical->GetLogicalVolume()->GetSolid();
           const G4double sampleSafety = sampleSolid->DistanceToIn(samplePoint);
 
@@ -188,9 +206,10 @@ G4VoxelNavigation::ComputeStep(const G4ThreeVector& localPoint, const G4ThreeVec
           {
             ourSafety = sampleSafety;
           }
+
           if (sampleSafety <= ourStep)
           {
-            sampleDirection = sampleTf.TransformAxis(localDirection);
+            sampleDirection = sampleTf.InverseTransformAxis(localDirection);
             G4double sampleStep = sampleSolid->DistanceToIn(samplePoint, sampleDirection);
 #ifdef G4VERBOSE
             if (fCheck)
@@ -688,6 +707,17 @@ G4double G4VoxelNavigation::ComputeSafety(const G4ThreeVector& localPoint,
   }
 #endif
   //
+  // Ensure that the current Voxel Header is correct for the current mother volume
+  //
+  G4SmartVoxelHeader* const currentVoxelHeader = motherLogical->GetVoxelHeader();
+  if (fVoxelNode == nullptr || fVoxelHeaderStack[0] != currentVoxelHeader)
+  {
+    ReportVoxelAnomaly("G4VoxelNavigation::ComputeSafety", localPoint, history, motherPhysical,
+                       currentVoxelHeader);
+    // Corrective action: Re-locate the voxel node for the current point
+    VoxelLocate(currentVoxelHeader, localPoint);
+  }
+
   // Compute daughter safeties
   //
   // Look only inside the current Voxel only (in the first version).
@@ -698,11 +728,16 @@ G4double G4VoxelNavigation::ComputeSafety(const G4ThreeVector& localPoint,
   for (contentNo = curNoVolumes - 1; contentNo >= 0; contentNo--)
   {
     sampleNo = curVoxelNode->GetVolume((G4int)contentNo);
+    if (sampleNo < 0 || sampleNo >= (G4int)motherLogical->GetNoDaughters())
+    {
+      ReportOutOfRangeIndex("G4VoxelNavigation::ComputeSafety", sampleNo, motherPhysical,
+                            curVoxelNode, (G4int)contentNo, localPoint, history,
+                            currentVoxelHeader);
+    }
     samplePhysical = motherLogical->GetDaughter(sampleNo);
 
     G4AffineTransform sampleTf(samplePhysical->GetRotation(), samplePhysical->GetTranslation());
-    sampleTf.Invert();
-    const G4ThreeVector samplePoint = sampleTf.TransformPoint(localPoint);
+    const G4ThreeVector samplePoint = sampleTf.InverseTransformPoint(localPoint);
     const G4VSolid* sampleSolid = samplePhysical->GetLogicalVolume()->GetSolid();
     G4double sampleSafety = sampleSolid->DistanceToIn(samplePoint);
     if (sampleSafety < ourSafety)
@@ -755,4 +790,124 @@ void G4VoxelNavigation::SetVerboseLevel(G4int level)
   {
     fpVoxelSafety->SetVerboseLevel(level);
   }
+}
+
+// ********************************************************************
+// ReportVoxelAnomaly
+// ********************************************************************
+//
+void G4VoxelNavigation::ReportVoxelAnomaly(const char* callingMethod,
+                                           const G4ThreeVector& localPoint,
+                                           const G4NavigationHistory& history,
+                                           const G4VPhysicalVolume* motherPhysical,
+                                           const G4SmartVoxelHeader* currentVoxelHeader)
+{
+  const G4LogicalVolume* motherLogical = motherPhysical->GetLogicalVolume();
+
+  if (fVoxelNode == nullptr)
+  {
+    G4ExceptionDescription ed;
+    ed << "Voxel node is null for logical volume '" << motherLogical->GetName() << "'";
+    ed << "In physical volume '" << motherPhysical->GetName() << "'";
+    ed << "Seen at global point '" << localPoint << "'";
+    ed << "The G4Navigator is in an inconsistent state.  Either "
+       << "it called VoxelNavigation when the voxel node is missing"
+       << " or a node has been removed.";
+    G4Exception("G4VoxelNavigation::ComputeStep", "GeomNav0002", FatalException, ed);
+    return;
+  }
+
+  unsigned long occurrence = ++fHeaderMismatchOccurrences;
+
+  G4ExceptionDescription ed;
+  ed << callingMethod << ": Anomalous state detected "
+     << " on thread " << G4Threading::G4GetThreadId() << " (occurrence " << occurrence << ", calls "
+     << fComputeStepCalls << " fraction= " << std::fixed << std::setprecision(3)
+     << (double)occurrence / fComputeStepCalls << "). " << G4endl;
+  ed << "fVoxelHeaderStack[0] doesn't match current header"
+     << "  In logical volume '" << motherLogical->GetName() << "'"
+     << "  physical vol '" << motherPhysical->GetName() << "'" << G4endl;
+  ed << "  localPoint = " << localPoint << G4endl;
+  ed << "  fVoxelHeaderStack[0]=" << (void*)fVoxelHeaderStack[0]
+     << "  currentVoxelHeader=" << (void*)currentVoxelHeader << G4endl;
+  ed << "  fVoxelDepth=" << fVoxelDepth << G4endl;
+  // Print full navigation history so we can see every level and its type
+  DumpHistory(ed, history);
+  ed << " Corrective action: Re-locating within voxel structure." << G4endl;
+  if (occurrence == 10 || (occurrence == 100) || (occurrence == 1000))
+  {
+    ed << "  Further occurrences will be reported at intervals of " << occurrence << G4endl;
+  }
+  G4Exception("G4VoxelNavigation::ComputeStep", "GeomNav1002", JustWarning, ed);
+}
+
+// ********************************************************************
+// DumpHistory
+// ********************************************************************
+//
+void G4VoxelNavigation::DumpHistory(std::ostream& os, const G4NavigationHistory& history) const
+{
+  G4int depth = (G4int)history.GetDepth();
+  os << "  Nav history (depth=" << depth << "):" << G4endl;
+  for (G4int d = 0; d <= depth; ++d)
+  {
+    auto* pv = history.GetVolume(d);
+    EVolume vtype = history.GetVolumeType(d);
+    os << "    [" << d << "] " << (pv ? pv->GetName() : G4String("NULL"))
+       << "  type=" << (int)vtype;
+    if (pv)
+    {
+      auto* lv = pv->GetLogicalVolume();
+      os << "  log='" << lv->GetName() << "'"
+         << "  hasVoxels=" << (lv->GetVoxelHeader() != nullptr);
+    }
+    os << G4endl;
+  }
+}
+
+// ********************************************************************
+// ReportOutOfRangeIndex
+// ********************************************************************
+//
+void G4VoxelNavigation::ReportOutOfRangeIndex(const char* callingMethod, G4int sampleNo,
+                                              const G4VPhysicalVolume* motherPhysical,
+                                              const G4SmartVoxelNode* curVoxelNode,
+                                              G4int voxelEntryIdx, const G4ThreeVector& localPoint,
+                                              const G4NavigationHistory& history,
+                                              const G4SmartVoxelHeader* currentVoxelHeader) const
+{
+  G4ExceptionDescription message;
+  G4LogicalVolume* motherLogical = motherPhysical->GetLogicalVolume();
+  auto curNoVolumes = curVoxelNode->GetNoContained();
+  G4ThreeVector globalPoint = history.GetTopTransform().Inverse().TransformPoint(localPoint);
+
+  message << "Voxel node returned out-of-range daughter index " << sampleNo
+          << " for logical volume '" << motherLogical->GetName() << "' which has "
+          << motherLogical->GetNoDaughters() << " daughters." << G4endl;
+  message << "  curVoxelNode addr=" << (void*)curVoxelNode << "  voxelEntryIndex=" << voxelEntryIdx
+          << "  curNoVolumes=" << curNoVolumes << G4endl;
+  message << "  VoxelHeader ptr=" << (void*)currentVoxelHeader
+          << "  fVoxelHeaderStack[0]= " << (void*)fVoxelHeaderStack[0] << G4endl;
+  message << "Current position (extrapolated): " << globalPoint << " in physical volume '"
+          << motherPhysical->GetName() << "' (logical volume '" << motherLogical->GetName() << "')"
+          << G4endl;
+  message << " Local position : " << localPoint << G4endl;
+  G4VSolid* motherSolid = motherLogical->GetSolid();
+  message << " Mother solid:  " << motherSolid->GetName() << "  dimensions: " << *motherSolid
+          << G4endl;
+  message << "Potential causes: " << G4endl
+          << " - the voxel information was incorrect at construction "
+          << " or has been overwritten, " << G4endl
+          << " - there is a volume which protrudes from its mother, causing  "
+          << " the VoxelNavigation to seek a voxel which does not exist " << G4endl
+          << " in its mother volume. " << G4endl
+          << " - the VoxelNavigation's state has been altered or corrupted." << G4endl;
+  message << " Recommendations: " << G4endl
+          << " - rerun setting the Navigator's verbose level to 1 and "
+          << " setting its CheckMode to get more information." << G4endl
+          << " - check your geometry for volumes that protrude their mother "
+          << " volume in the hierarchy, using the overlap checking options" << G4endl
+          << "   either during geometry construction or using interactive "
+          << " commands after this.";
+  G4Exception(callingMethod, "GeomNav0003", FatalException, message);  // Invalid Run Condition
 }

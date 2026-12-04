@@ -28,63 +28,65 @@
 // Contributions by F. Ambroglini INFN Perugia, Italy
 //
 
-#include"G4FemaleBuilder.hh"
+#include "G4FemaleBuilder.hh"
 
 #include "G4VBodyFactory.hh"
-//#include "G4MIRDBodyFactory.hh"
-//#include "G4ORNLFemaleBodyFactory.hh"
+// #include "G4MIRDBodyFactory.hh"
+// #include "G4ORNLFemaleBodyFactory.hh"
 
 G4FemaleBuilder::~G4FemaleBuilder()
-{ 
+{
   delete fBody;
-} 
+}
 
-void G4FemaleBuilder::BuildUterus(const G4String& colourName, G4bool solidVis, G4bool sensitivity )
+void G4FemaleBuilder::BuildUterus(const G4String& colourName, G4bool solidVis, G4bool sensitivity)
 
 {
   if (fTrunkVolume == nullptr)
-    G4Exception("G4FemaleBuilder::BuildUterus()", "human_phantom0006", FatalException, "The trunk volume is missing !!!!!");
+    G4Exception("G4FemaleBuilder::BuildUterus()", "human_phantom0006", FatalException,
+                "The trunk volume is missing !!!!!");
 
-  fBody -> CreateOrgan("Uterus", fTrunkVolume, colourName, solidVis, sensitivity);
+  fBody->CreateOrgan("Uterus", fTrunkVolume, colourName, solidVis, sensitivity);
 }
 
-void G4FemaleBuilder::BuildLeftOvary(const G4String& colourName, G4bool solidVis, G4bool sensitivity )
+void G4FemaleBuilder::BuildLeftOvary(const G4String& colourName, G4bool solidVis,
+                                     G4bool sensitivity)
 
 {
   if (fTrunkVolume == nullptr)
-    G4Exception("G4FemaleBuilder::BuildLeftOvary()", "human_phantom0007", FatalException, "The trunk volume is missing !!!!!");
+    G4Exception("G4FemaleBuilder::BuildLeftOvary()", "human_phantom0007", FatalException,
+                "The trunk volume is missing !!!!!");
 
-  fBody -> CreateOrgan("LeftOvary", fTrunkVolume, colourName,
- 		     solidVis, sensitivity);  
+  fBody->CreateOrgan("LeftOvary", fTrunkVolume, colourName, solidVis, sensitivity);
 }
 
-void G4FemaleBuilder::BuildRightOvary(const G4String& colourName, G4bool solidVis, G4bool sensitivity )
+void G4FemaleBuilder::BuildRightOvary(const G4String& colourName, G4bool solidVis,
+                                      G4bool sensitivity)
 
 {
   if (fTrunkVolume == nullptr)
-    G4Exception("G4FemaleBuilder::BuildRightOvary()", "human_phantom0008", FatalException, "The trunk volume is missing !!!!!");
+    G4Exception("G4FemaleBuilder::BuildRightOvary()", "human_phantom0008", FatalException,
+                "The trunk volume is missing !!!!!");
 
-  fBody -> CreateOrgan("RightOvary",fTrunkVolume, colourName,
- 		     solidVis, sensitivity);  
+  fBody->CreateOrgan("RightOvary", fTrunkVolume, colourName, solidVis, sensitivity);
 }
 
-void G4FemaleBuilder::BuildLeftBreast(const G4String& colourName,
-				      G4bool solidVis, G4bool sensitivity)
-{ 
+void G4FemaleBuilder::BuildLeftBreast(const G4String& colourName, G4bool solidVis,
+                                      G4bool sensitivity)
+{
   if (fMotherVolume == nullptr)
-    G4Exception("G4FemaleBuilder::BuildLeftBreast()", "human_phantom0009", FatalException, "The world volume is missing !!!!!");
+    G4Exception("G4FemaleBuilder::BuildLeftBreast()", "human_phantom0009", FatalException,
+                "The world volume is missing !!!!!");
 
-  fBody -> CreateOrgan("LeftBreast", fMotherVolume, colourName,
-		      solidVis, sensitivity);  
+  fBody->CreateOrgan("LeftBreast", fMotherVolume, colourName, solidVis, sensitivity);
 }
-  
-void G4FemaleBuilder::BuildRightBreast(const G4String& colourName, 
-				       G4bool solidVis, 
-				       G4bool sensitivity)
-{
- if (fMotherVolume == nullptr)
-   G4Exception("G4FemaleBuilder::BuildRightBreast()", "human_phantom0010", FatalException, "The world volume is missing !!!!!");
 
-  fBody -> CreateOrgan("RightBreast", fMotherVolume, colourName,
-		      solidVis, sensitivity);
+void G4FemaleBuilder::BuildRightBreast(const G4String& colourName, G4bool solidVis,
+                                       G4bool sensitivity)
+{
+  if (fMotherVolume == nullptr)
+    G4Exception("G4FemaleBuilder::BuildRightBreast()", "human_phantom0010", FatalException,
+                "The world volume is missing !!!!!");
+
+  fBody->CreateOrgan("RightBreast", fMotherVolume, colourName, solidVis, sensitivity);
 }

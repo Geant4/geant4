@@ -23,15 +23,15 @@
 *     * acceptance of all terms of the Geant4 Software license.          *
 *     ********************************************************************
 *    
-*    
-*    
+*
+*
       subroutine tog4
 ************************************************************************
-*     
+*
 *     tog4
-*     
+*
 *     Perform the translation to G4
-*     
+*
 ************************************************************************
       implicit none
 #include "gcbank.inc"
@@ -41,18 +41,18 @@
      >     jdiv, jd, iaxis, ivo, ndiv, numed, npar, natt, ivol, jin,
      >     nparv, npard, nr, irot, konly, nwbuf, isvol, nmat, ifield,
      >     nbits(5000), idtyp, nwhi, nwdi, iset, idet, j, in, jmx,
-     >     jdh, jdd, jdu, ndet, nn, nupar, npos, ndvol, ndivols, ii, 
+     >     jdh, jdd, jdu, ndet, nn, nupar, npos, ndvol, ndivols, ii,
      >     npositioned, iia(10000), imate, smixt
 
-      real c0, step, x, y, z, a, dens, radl, absl, fact(5000), 
-     >     fieldm, tmaxfd, stemax, deemax, epsil, stmin, orig(5000), 
+      real c0, step, x, y, z, a, dens, radl, absl, fact(5000),
+     >     fieldm, tmaxfd, stemax, deemax, epsil, stmin, orig(5000),
      >     upar(5000)
 
       character shape*4, name*4, dname*4, chonly*4, chmat*20, chtmed*20,
      >     chset*4, chdet*4, chnms(5000)*4, divols(maxdivols)*4
-*     
+*
       npositioned = 0
-*     
+*
 ***   count materials and convert
       call bankcnt(jmate,iia, nmate)
       print *,'Materials: ',nmate
@@ -76,7 +76,7 @@
             else
                jmx = lq(jma-5)
                write(6,102) imate, chmat, a, z, dens, radl, absl,
-     >              (j,q(jmx+j),q(jmx+nmixt+j),q(jmx+2*nmixt+j), 
+     >              (j,q(jmx+j),q(jmx+nmixt+j),q(jmx+2*nmixt+j),
      >              j=1,nmixt)
                call ksmixt(ii, chmat, q(jmx+1), q(jmx+nmixt+1),
      >              dens, smixt, q(jmx+2*nmixt+1))
@@ -84,9 +84,9 @@
          end if
       enddo
  101  format(1x,i5,1x,A12,f6.2,f5.1,f8.2,2f9.2)
- 102  format(1x,i5,1x,A12,f6.2,f5.1,f8.2,2f9.2,1x,i2, f6.2, f5.1, 
+ 102  format(1x,i5,1x,A12,f6.2,f5.1,f8.2,2f9.2,1x,i2, f6.2, f5.1,
      >     f6.2/(57x, i2, f6.2, f5.1, f6.2))
-*     
+*
 ***   count tracking media and convert
       call bankcnt(jtmed,iia, ntmed)
       print *,'Media: ',ntmed
@@ -107,16 +107,16 @@
          call kstmed(ii,chtmed,nmat,isvol,ifield,fieldm,tmaxfd,stemax,
      +        deemax,epsil,stmin,q(j+15),nwbuf)
       enddo
-*     
+*
 ***   count rotation matrices and convert
       call bankcnt(jrotm,iia, nrotm)
       print *,'Rotms: ',nrotm
       do i=1,nrotm
-         ii=iia(i) 
+         ii=iia(i)
          j = lq(jrotm-ii)
          call ksrotm(ii,q(j+11),q(j+12),q(j+13),q(j+14),q(j+15),q(j+16))
       enddo
-*     
+*
 ***   count volumes
       npos = 0
       call bankcnt(jvolum,iia, nvol)
@@ -222,7 +222,7 @@ c     print *,'Division volume ',name,'; no gsvolu call.'
             enddo
          endif
       enddo
-*     
+*
 ***   count sensitive detectors
       call bankcnt(jset,iia, nset)
       print *,'Sets: ',nset
@@ -256,9 +256,9 @@ c     print *,'Division volume ',name,'; no gsvolu call.'
          enddo
       enddo
       print *,'Positioned volumes (gspos, gsposp):',npositioned
-*     
+*
       call kgclos
-*     
+*
       end
 
       subroutine bankcnt(link,iia,nbanks)
@@ -267,7 +267,7 @@ c     print *,'Division volume ',name,'; no gsvolu call.'
       implicit none
 #include "gcbank.inc"
       integer i, link, nbanks, iia(*)
-*     
+*
       nbanks=0
       if (link.eq.0) return
 C*      do i=1,9999999

@@ -43,8 +43,8 @@
 //---------------------------------------------------------------
 //
 
-#ifndef GB06BOptrSplitAndKillByImportance_hh
-#define GB06BOptrSplitAndKillByImportance_hh 1
+#ifndef GB06BOPTRSPLITANDKILLBYIMPORTANCE_HH
+#define GB06BOPTRSPLITANDKILLBYIMPORTANCE_HH
 
 #include "G4VBiasingOperator.hh"
 
@@ -94,6 +94,7 @@ class GB06BOptrSplitAndKillByImportance : public G4VBiasingOperator
     // ---------------------------------------
     // -- Method specific to this application:
     // ---------------------------------------
+
   public:
     void SetParallelWorld(G4VPhysicalVolume* parallelWorld) { fParallelWorld = parallelWorld; }
 

@@ -50,7 +50,8 @@
 DetectorConstruction::DetectorConstruction(G4int vis)
   : fpDNAGeometry(new DNAGeometry()), fpDetectorMessenger(new DetectorMessenger(this))
 {
-  if (vis == 1) {
+  if (vis == 1)
+  {
     RegisterParallelWorld(fpDNAGeometry->GetDNAWorld());
   }
 }
@@ -97,7 +98,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
   G4double dnasx = fCellRadius.getX();
   G4double dnasy = fCellRadius.getY();
   G4double dnasz = fCellRadius.getZ();
-  if ((dnasx <= 0) || (dnasy <= 0) || (dnasz <= 0)) {
+  if ((dnasx <= 0) || (dnasy <= 0) || (dnasz <= 0))
+  {
     // Experiment in the world only
     G4cout << "No cell radius has been specified (or the radii are less than 0)." << G4endl;
     G4cout << "This will fill the entire world with water" << G4endl;
@@ -108,7 +110,8 @@ G4VPhysicalVolume* DetectorConstruction::ConstructDetector()
     fWorld = new G4PVPlacement(nullptr, G4ThreeVector(0), worldLogical, "world", nullptr, false, 0);
     pDnaRegionLogical = worldLogical;
   }
-  else {
+  else
+  {
     // experiment inside a cell.
     G4double wsize = 1.01 * fWorldSideLength / 2.;
     auto worldPhysical = new G4Box("WorldPhysical", wsize, wsize, wsize);

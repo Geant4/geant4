@@ -33,7 +33,7 @@ be used as a substitute for writing good git commit messages!
   - clang-tidy and clang-format on code
   - remove local History file and power-off.png
   - test.mac run twice with and without gflash
-  
+
 06-Oct-2021 I. Hrivnacova  (exgflash-V10-07-01)
 - Migration to new G4AnalysisManager.hh header;
   define the default output file type (root).
@@ -142,4 +142,3 @@ Dec 1st, 2005 G.Cosmo (exgflash-V07-01-00)
 Nov 4th, 2005 J.Weng
 --------------------
 - New example demonstrating usage 'gflash' shower parameterisation.
-

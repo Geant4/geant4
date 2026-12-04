@@ -26,31 +26,29 @@
 // Author: S. Guatelli,University of Wollongong, Australia susanna@uow.edu.au
 //
 #include "G4HumanPhantomActionInitialization.hh"
-#include "G4HumanPhantomPrimaryGeneratorAction.hh"
-#include "G4RunManager.hh"
-#include "G4HumanPhantomRunAction.hh"
-#include "G4HumanPhantomEventAction.hh"
+
 #include "G4GeneralParticleSource.hh"
+#include "G4HumanPhantomEventAction.hh"
+#include "G4HumanPhantomPrimaryGeneratorAction.hh"
+#include "G4HumanPhantomRunAction.hh"
+#include "G4RunManager.hh"
 
-G4HumanPhantomActionInitialization::G4HumanPhantomActionInitialization():
-G4VUserActionInitialization()
+G4HumanPhantomActionInitialization::G4HumanPhantomActionInitialization()
+  : G4VUserActionInitialization()
 {}
 
-G4HumanPhantomActionInitialization::~G4HumanPhantomActionInitialization()
-{}
+G4HumanPhantomActionInitialization::~G4HumanPhantomActionInitialization() {}
 
-void G4HumanPhantomActionInitialization::BuildForMaster() const
-{}
+void G4HumanPhantomActionInitialization::BuildForMaster() const {}
 
 void G4HumanPhantomActionInitialization::Build() const
-{   
-// Instantiate the analysis manager
-auto* analysis = new G4HumanPhantomAnalysisManager();
+{
+  // Instantiate the analysis manager
+  auto* analysis = new G4HumanPhantomAnalysisManager();
 
-SetUserAction(new G4HumanPhantomPrimaryGeneratorAction);
+  SetUserAction(new G4HumanPhantomPrimaryGeneratorAction);
 
-SetUserAction(new G4HumanPhantomRunAction(analysis));
-  
-SetUserAction(new G4HumanPhantomEventAction());
-}  
+  SetUserAction(new G4HumanPhantomRunAction(analysis));
 
+  SetUserAction(new G4HumanPhantomEventAction());
+}

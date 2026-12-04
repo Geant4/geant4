@@ -23,11 +23,12 @@
 // * acceptance of all terms of the Geant4 Software license.          *
 // ********************************************************************
 
-//GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example 
+// GEANT4 - Depth-of-Interaction enabled Positron emission tomography (PET) advanced example
 
-//Authors and contributors
+// Authors and contributors
 
-// Author list to be updated, with names of co-authors and contributors from National Institute of Radiological Sciences (NIRS)
+// Author list to be updated, with names of co-authors and contributors from National Institute of
+// Radiological Sciences (NIRS)
 
 // Abdella M. Ahmed (1, 2), Andrew Chacon (1, 2), Harley Rutherford (1, 2),
 // Hideaki Tashima (3), Go Akamatsu (3), Akram Mohammadi (3), Eiji Yoshida (3), Taiga Yamaya (3)
@@ -37,39 +38,33 @@
 // (2) University of Wollongong, Australia
 // (3) National Institute of Radiological Sciences, Japan
 
-
 #include "doiPETPrimaryGeneratorAction.hh"
-#include "G4RunManager.hh"
+
+#include "G4ChargedGeantino.hh"
 #include "G4Event.hh"
-#include "G4ParticleGun.hh"
-#include "G4ParticleTable.hh"
+#include "G4GeneralParticleSource.hh"
 #include "G4IonTable.hh"
 #include "G4ParticleDefinition.hh"
-#include "G4ChargedGeantino.hh"
+#include "G4ParticleGun.hh"
+#include "G4ParticleTable.hh"
+#include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
 #include "Randomize.hh"
-#include "G4GeneralParticleSource.hh"
-
-
 
 doiPETPrimaryGeneratorAction::doiPETPrimaryGeneratorAction()
-	: G4VUserPrimaryGeneratorAction(),
-	fParticleGun(0)
+  : G4VUserPrimaryGeneratorAction(), fParticleGun(0)
 {
-	// Definition of the General particle Source
-	fParticleGun  = new G4GeneralParticleSource();
+  // Definition of the General particle Source
+  fParticleGun = new G4GeneralParticleSource();
 }
 
 doiPETPrimaryGeneratorAction::~doiPETPrimaryGeneratorAction()
 {
-	delete fParticleGun;
+  delete fParticleGun;
 }
-
 
 void doiPETPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
-{           
-	//create vertex
-	fParticleGun->GeneratePrimaryVertex(anEvent);
+{
+  // create vertex
+  fParticleGun->GeneratePrimaryVertex(anEvent);
 }
-
-

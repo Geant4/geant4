@@ -6,6 +6,25 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-25 Makoto Asai (intercoms-V11-04-05)
+- G4UIcontrolMessenger.cc: Fixing a typo that mistakenly allowed zero-division
+  of /control/reminder command. Addressing to Bugzilla report #2808.
+
+## 2026-11-21 Ivana Hrivnacova (intercoms-V11-04-04)
+- Preserve double precision in internal unit conversions in G4GenericMessenger,
+  G4UIcmdWithADoubleAndUnit and G4UIcmdWith3VectorAndUnit, independently of
+  /control/useDoublePrecision. Use 17 significant digits for numeric round trips;
+  leave display formatting unchanged.
+- Assisted by Codex GPT-6.1 Sol.
+
+## 2026-10-13 Gabriele Cosmo (intercoms-V11-04-03)
+- Enabled /control/cout/setCoutFile and setCerrFile in sequential mode, using
+  the specified filenames and independent stream destinations. Restore screen
+  output to the current UI session with **Screen**.
+  Updated command guidance; retained worker-only file redirection in MT mode.
+  Addressing problem reports #2720 and #2736.
+- Assisted by Codex GPT-6.1 Sol.
+
 ## 2026-06-19 Ben Morgan (intercoms-V11-04-02)
 - Apply clang-format to all C++ files.
 
@@ -63,7 +82,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Remove use of no longer supported TiMemory.
 
 ## 2024-04-24 Makoto Asai (intercoms-V11-02-00)
-- G4UIparsing.hh : checking int or long int parameter value is withing the 
+- G4UIparsing.hh : checking int or long int parameter value is withing the
   range of G4int or G4long
 - G4GenericMessenger.cc : Addressing to Bug Report #2606
 
@@ -147,7 +166,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 30 August, 2021  J. Allison (intercoms-V10-07-10)
 - G4UIparameter::CandidateCheck :
    When candidate not found, print list of candidates.
-  
+
 11 July, 2021  M. Asai (intercoms-V10-07-08, -09)
 - G4GenericMessenger :
    Adding G4ThreeVector type without unit to DeclareProperty().
@@ -900,4 +919,3 @@ January 29, 98 M.Asai - (intercoms-00-03-01)
 
 December 19, 97 G. Cosmo - (alpha03)
 - Created.
-

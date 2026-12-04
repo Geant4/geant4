@@ -3,7 +3,7 @@
 # the menu bar of the G4UIXm sessions.
 # It has no effect with G4UIterminal.
 #
-# --- File --- 
+# --- File ---
 /gui/addMenu file File
 /gui/addButton file Continue continue
 /gui/addButton file Exit "exit"

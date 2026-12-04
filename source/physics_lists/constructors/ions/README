@@ -9,14 +9,14 @@
  string model (with Precompound/de-excitation) for the final state.
  BIC is used for projectiles of kinetic energies below 6 GeV/nucleon, and
  FTF above 3 GeV/nucleon.
- 
+
  G4IonINCLXXPhysics
  ------------------
  Inelastic ion-ion processes (for deuteron, triton, He3, alpha and
  generic ion projectiles), with Glauber-Gribov cross section and
  INCLXX and FTFP for the final state. INCLXX is used below 3 GeV/nucleon,
  and FTF above 2.9 GeV/nucleon.
- 
+
  G4IonPhysics
  ------------
  Currently equivalent to G4IonBinaryCascadePhysics.

@@ -45,11 +45,14 @@ DNAWorld::~DNAWorld() = default;
 void DNAWorld::Construct()
 {
   G4VPhysicalVolume* ghostWorld = GetWorld();
-  if (fpDNAVolumePointer == nullptr) {
+  if (fpDNAVolumePointer == nullptr)
+  {
     G4cout << "Error: The DNA volume pointer is not set in the DNAWorld" << G4endl;
   }
-  else {
-    if (fpDNAVolumeTranslation == nullptr) {
+  else
+  {
+    if (fpDNAVolumeTranslation == nullptr)
+    {
       fpDNAVolumeTranslation = new G4ThreeVector(0., 0., 0.);
     }
     new G4PVPlacement(fpDNAVolumeRotation, *fpDNAVolumeTranslation, "DNA", fpDNAVolumePointer,

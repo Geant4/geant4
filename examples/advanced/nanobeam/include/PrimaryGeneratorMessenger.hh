@@ -26,31 +26,28 @@
 // Please cite the following paper if you use this software
 // Nucl.Instrum.Meth.B260:20-27, 2007
 
-#ifndef PrimaryGeneratorMessenger_h
-#define PrimaryGeneratorMessenger_h 1
+#ifndef PRIMARYGENERATORMESSENGER_H
+#define PRIMARYGENERATORMESSENGER_H
 
-#include "G4UImessenger.hh"
 #include "G4UIcmdWithAnInteger.hh"
+#include "G4UImessenger.hh"
 
 class PrimaryGeneratorAction;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-class PrimaryGeneratorMessenger: public G4UImessenger
+class PrimaryGeneratorMessenger : public G4UImessenger
 {
   public:
-    
     PrimaryGeneratorMessenger(PrimaryGeneratorAction*);
-   ~PrimaryGeneratorMessenger();
-    
+    ~PrimaryGeneratorMessenger();
+
     void SetNewValue(G4UIcommand*, G4String);
-    
+
   private:
-    
     PrimaryGeneratorAction* fAction;
-    G4UIdirectory* fGunDir;         
-    G4UIcmdWithAnInteger* fEmissionCmd;        
+    G4UIdirectory* fGunDir;
+    G4UIcmdWithAnInteger* fEmissionCmd;
 };
 
 #endif
-

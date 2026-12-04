@@ -39,8 +39,8 @@
 // 05.04.05 V. Grichine, first version
 //
 
-#ifndef XTRTransparentRegRadModel_h
-#define XTRTransparentRegRadModel_h 1
+#ifndef XTRTRANSPARENTREGRADMODEL_H
+#define XTRTRANSPARENTREGRADMODEL_H
 
 #include "G4VXTRenergyLoss.hh"
 

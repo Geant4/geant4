@@ -26,8 +26,8 @@
 /// \file RE03ActionInitialization.hh
 /// \brief Definition of the RE03ActionInitialization class
 
-#ifndef RE03ActionInitialization_h
-#define RE03ActionInitialization_h 1
+#ifndef RE03ACTIONINITIALIZATION_H
+#define RE03ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

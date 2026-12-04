@@ -29,6 +29,8 @@ Reaction::Reaction( int a_ENDF_MT, std::string const &a_fissionGenre ) :
         m_twoBodyThreshold( 0.0 ),
         m_isPairProduction( false ),
         m_isPhotoAtomicIncoherentScattering( false ),
+        m_isPhotoAtomicIncoherentDopplerScattering( false ),
+        m_isPhotoelectric( false ),
         m_RutherfordScatteringPresent( false ),
         m_onlyRutherfordScatteringPresent( false ),
         m_nuclearPlusInterferencePresent( false ),
@@ -71,6 +73,8 @@ Reaction::Reaction( Construction::Settings const &a_construction, HAPI::Node con
         m_twoBodyThreshold( 0.0 ),
         m_isPairProduction( false ),
         m_isPhotoAtomicIncoherentScattering( false ),
+        m_isPhotoAtomicIncoherentDopplerScattering( false ),
+        m_isPhotoelectric( false ),
         m_RutherfordScatteringPresent( false ),
         m_onlyRutherfordScatteringPresent( false ),
         m_nuclearPlusInterferencePresent( false ),
@@ -87,6 +91,13 @@ Reaction::Reaction( Construction::Settings const &a_construction, HAPI::Node con
     m_isPhotoAtomicIncoherentScattering = false;
     if( m_doubleDifferentialCrossSection.size( ) > 0 )
         m_isPhotoAtomicIncoherentScattering = m_doubleDifferentialCrossSection.get<Form>( 0 )->type( ) == FormType::incoherentPhotonScattering;
+    if( m_ENDF_MT >= 534 && m_ENDF_MT <= 572 ) {
+        m_isPhotoelectric = true;
+    }
+    if( m_ENDF_MT >= 1534 && m_ENDF_MT <= 1572 ) {
+        m_isPhotoAtomicIncoherentDopplerScattering = true;
+    }
+    
 
     m_doubleDifferentialCrossSection.setAncestor( this );
     m_crossSection.setAncestor( this );

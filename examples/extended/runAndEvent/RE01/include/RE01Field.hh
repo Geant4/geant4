@@ -26,8 +26,8 @@
 /// \file RE01Field.hh
 /// \brief Definition of the RE01Field class
 
-#ifndef RE01Field_H
-#define RE01Field_H 1
+#ifndef RE01FIELD_H
+#define RE01FIELD_H
 
 #include "G4MagneticField.hh"
 #include "globals.hh"

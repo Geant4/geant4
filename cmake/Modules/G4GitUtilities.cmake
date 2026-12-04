@@ -69,7 +69,7 @@ function(geant4_git_find_dirty _basedir _output_modified _output_untracked)
     WORKING_DIRECTORY "${_basedir}"
     OUTPUT_VARIABLE GEANT4_GIT_UNTRACKED
     ERROR_VARIABLE GEANT4_GIT_UNTRACKED_ERROR)
-  
+
   if(GEANT4_GIT_UNTRACKED_ERROR)
     message(FATAL_ERROR "geant4_git_find_dirty: Calling `git status` failed with error: '${GEANT4_GIT_UNTRACKED_ERROR}'")
   endif()

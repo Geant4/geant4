@@ -25,11 +25,12 @@
 //
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef HadrontherapyDetectorSD_h
-#define HadrontherapyDetectorSD_h 1
+#ifndef HADRONTHERAPYDETECTORSD_H
+#define HADRONTHERAPYDETECTORSD_H
+
+#include "HadrontherapyDetectorHit.hh"
 
 #include "G4VSensitiveDetector.hh"
-#include "HadrontherapyDetectorHit.hh"
 #include "globals.hh"
 
 class G4Step;
@@ -38,23 +39,20 @@ class G4TouchableHistory;
 class HadrontherapyRBEAccumulable;
 class HadrontherapyDetectorSD : public G4VSensitiveDetector
 {
-public:
+  public:
     HadrontherapyDetectorSD(G4String name);
     ~HadrontherapyDetectorSD();
-    
-    
+
     std::ofstream ofs;
     void Initialize(G4HCofThisEvent*);
-    
-    G4bool ProcessHits(G4Step*aStep,G4TouchableHistory*ROhist);
-    
-    void EndOfEvent(G4HCofThisEvent*HCE);
-    
-private:
-    HadrontherapyDetectorHitsCollection *HitsCollection;
+
+    G4bool ProcessHits(G4Step* aStep, G4TouchableHistory* ROhist);
+
+    void EndOfEvent(G4HCofThisEvent* HCE);
+
+  private:
+    HadrontherapyDetectorHitsCollection* HitsCollection;
     G4String sensitiveDetectorName;
-    HadrontherapyRBEAccumulable* fRBEAccumulable{ nullptr };
+    HadrontherapyRBEAccumulable* fRBEAccumulable{nullptr};
 };
 #endif
-
-

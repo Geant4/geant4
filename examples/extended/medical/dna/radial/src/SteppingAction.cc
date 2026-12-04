@@ -38,55 +38,48 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#include "PrimaryGeneratorAction.hh"
 #include "SteppingAction.hh"
+
+#include "PrimaryGeneratorAction.hh"
 #include "Run.hh"
 
+#include "G4Alpha.hh"
+#include "G4DNAGenericIonsManager.hh"
 #include "G4Electron.hh"
 #include "G4Proton.hh"
-#include "G4Alpha.hh"
-#include "G4Tubs.hh"
-#include "G4DNAGenericIonsManager.hh"
-#include "G4SystemOfUnits.hh"
 #include "G4RunManager.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4Tubs.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-SteppingAction::SteppingAction()
-{}
+SteppingAction::SteppingAction() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-SteppingAction::~SteppingAction()
-{}
+SteppingAction::~SteppingAction() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void SteppingAction::UserSteppingAction(const G4Step* step)
 {
-  G4ParticleDefinition* partDef =
-    step->GetTrack()->GetDynamicParticle()->GetDefinition();
+  G4ParticleDefinition* partDef = step->GetTrack()->GetDynamicParticle()->GetDefinition();
 
   // Boolean to force kinetic energy value
   if (energyFix)
   {
     G4DNAGenericIonsManager* instance = G4DNAGenericIonsManager::Instance();
+    // Look the ions up once: GetIon searches a map by name.
+    static const G4ParticleDefinition* hydrogenDef = instance->GetIon("hydrogen");
+    static const G4ParticleDefinition* alphaPlusDef = instance->GetIon("alpha+");
+    static const G4ParticleDefinition* heliumDef = instance->GetIon("helium");
 
-    if ( partDef == G4Proton::ProtonDefinition()
-       ||
-       partDef == G4Alpha::AlphaDefinition()
-       ||
-       partDef == instance->GetIon("hydrogen")
-       ||
-       partDef == instance->GetIon("alpha+")
-       ||
-       partDef == instance->GetIon("helium")
-       ||
-       partDef->GetPDGCharge()>4 )
+    if (partDef == G4Proton::ProtonDefinition() || partDef == G4Alpha::AlphaDefinition()
+        || partDef == hydrogenDef || partDef == alphaPlusDef || partDef == heliumDef
+        || partDef->GetPDGCharge() > 4)
     {
-      const PrimaryGeneratorAction* primaryGenerator =
-        static_cast<const PrimaryGeneratorAction*>
-        (G4RunManager::GetRunManager()->GetUserPrimaryGeneratorAction());
+      const PrimaryGeneratorAction* primaryGenerator = static_cast<const PrimaryGeneratorAction*>(
+        G4RunManager::GetRunManager()->GetUserPrimaryGeneratorAction());
 
       G4double primaryEnergy = primaryGenerator->GetPrimaryKineticEnergy();
 
@@ -95,12 +88,12 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
       // of the ion at post step
       step->GetPostStepPoint()->SetKineticEnergy(primaryEnergy);
 
-      //G4cout << "-------------- NEW STEP ------------"
-      //  <<  step->GetPreStepPoint()->GetKineticEnergy()/eV << G4endl;
-      //G4cout << "-----Kinetic energy at PreStepPoint="
-      //  <<  step->GetPreStepPoint()->GetKineticEnergy()/eV << G4endl;
-      //G4cout << "-----Kinetic energy at PostStepPoint="
-      // << step->GetPostStepPoint()->GetKineticEnergy()/eV << G4endl;
+      // G4cout << "-------------- NEW STEP ------------"
+      //   <<  step->GetPreStepPoint()->GetKineticEnergy()/eV << G4endl;
+      // G4cout << "-----Kinetic energy at PreStepPoint="
+      //   <<  step->GetPreStepPoint()->GetKineticEnergy()/eV << G4endl;
+      // G4cout << "-----Kinetic energy at PostStepPoint="
+      //  << step->GetPostStepPoint()->GetKineticEnergy()/eV << G4endl;
     }
   }
 
@@ -110,20 +103,17 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   // Absorbed dose deposited by electrons only
 
-  if (partDef == G4Electron::ElectronDefinition()) {
-
-    G4VPhysicalVolume* volume =
-      step->GetPreStepPoint()->GetTouchableHandle()->GetVolume();
+  if (partDef == G4Electron::ElectronDefinition())
+  {
+    G4VPhysicalVolume* volume = step->GetPreStepPoint()->GetTouchableHandle()->GetVolume();
     if (!volume) return;
 
     G4LogicalVolume* logicVol = volume->GetLogicalVolume();
-    G4double dose = step->GetTotalEnergyDeposit()/logicVol->GetMass();
+    G4double dose = step->GetTotalEnergyDeposit() / logicVol->GetMass();
 
-    Run* run
-       = static_cast<Run*>
-       (G4RunManager::GetRunManager()->GetNonConstCurrentRun());
+    Run* run = static_cast<Run*>(G4RunManager::GetRunManager()->GetNonConstCurrentRun());
 
-    if (dose>0) run->AddCylDoseDeposit(volume->GetCopyNo(), dose);
+    if (dose > 0) run->AddCylDoseDeposit(volume->GetCopyNo(), dose);
 
     /*
     // Mass computation check
@@ -142,6 +132,5 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
       G4cout << "mass/kg=" << logicVol->GetMass()/kg << G4endl;
     }
     */
-  } // electron
-
+  }  // electron
 }

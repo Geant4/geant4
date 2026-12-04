@@ -109,7 +109,8 @@ G4int main()
   G4cout << "targetZ = " << targetZ << G4endl;
 
   // Event loop
-  for (G4int eventIndex = 0; eventIndex < numEvents; ++eventIndex) {
+  for (G4int eventIndex = 0; eventIndex < numEvents; ++eventIndex)
+  {
     G4cout << "Start event index = " << eventIndex << G4endl;
 
     const G4DynamicParticle dynamicParticle =

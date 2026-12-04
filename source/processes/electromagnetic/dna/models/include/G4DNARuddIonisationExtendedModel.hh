@@ -156,6 +156,7 @@ class G4DNARuddIonisationExtendedModel : public G4VEmModel
     G4bool isIon{false};
     G4bool isFirst{false};
     G4bool isHelium{false};
+    G4bool isHydrogen{false};
     G4bool statCode{false};
     G4bool useDNAWaterStructure{true};
 

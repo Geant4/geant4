@@ -2,7 +2,7 @@
 # in a directory defined via  CRMCROOT environment variable
 # Defines:  CRMC_FOUND
 #           CRMC_INCLUDE_DIR
-#           CRMC_LIBRARIES 
+#           CRMC_LIBRARIES
 #           CRMC_LIBRARY_DIR
 #           CRMC_BUILD_DIR
 # Note: this file could eventually be moved into geant4/cmake/Modules/ .
@@ -22,7 +22,6 @@ if (CRMC_LIBRARIES)
    message(STATUS "CRMC_LIBRARY_DIR = ${CRMC_LIBRARY_DIR}")
    message(STATUS "CRMC_BUILD_DIR = ${CRMC_BUILD_DIR}")
 else()
-   message(STATUS "CRMC library not found; try to set a CRMCROOT environment variable 
-           to the base installation path or add -DCRMCROOT = to the cmake command")      
+   message(STATUS "CRMC library not found; try to set a CRMCROOT environment variable
+           to the base installation path or add -DCRMCROOT = to the cmake command")
 endif()
-

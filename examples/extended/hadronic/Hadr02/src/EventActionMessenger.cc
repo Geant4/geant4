@@ -78,11 +78,13 @@ EventActionMessenger::~EventActionMessenger()
 
 void EventActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fIonCmd) {
+  if (command == fIonCmd)
+  {
     HistoManager::GetPointer()->SetIonPhysics(newValue);
   }
 
-  if (command == fDebugCmd) {
+  if (command == fDebugCmd)
+  {
     fEventAction->AddEventToDebug(fDebugCmd->GetNewIntValue(newValue));
   }
 }

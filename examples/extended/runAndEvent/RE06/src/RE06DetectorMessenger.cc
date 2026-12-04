@@ -54,7 +54,8 @@ RE06DetectorMessenger::RE06DetectorMessenger(RE06DetectorConstruction* det)
 
   G4String matList;
   const G4MaterialTable* matTbl = G4Material::GetMaterialTable();
-  for (size_t i = 0; i < G4Material::GetNumberOfMaterials(); i++) {
+  for (size_t i = 0; i < G4Material::GetNumberOfMaterials(); i++)
+  {
     matList += (*matTbl)[i]->GetName();
     matList += " ";
   }
@@ -107,22 +108,28 @@ RE06DetectorMessenger::~RE06DetectorMessenger()
 
 void RE06DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fAbsMaterialCmd) {
+  if (command == fAbsMaterialCmd)
+  {
     fDetector->SetAbsorberMaterial(newValue);
   }
-  else if (command == fGapMaterialCmd) {
+  else if (command == fGapMaterialCmd)
+  {
     fDetector->SetGapMaterial(newValue);
   }
-  else if (command == fNumLayerCmd) {
+  else if (command == fNumLayerCmd)
+  {
     fDetector->SetNumberOfLayers(fNumLayerCmd->GetNewIntValue(newValue));
   }
-  else if (command == fSerialCmd) {
+  else if (command == fSerialCmd)
+  {
     fDetector->SetSerialGeometry(fSerialCmd->GetNewBoolValue(newValue));
   }
-  else if (command == fVerboseCmd) {
+  else if (command == fVerboseCmd)
+  {
     fDetector->SetVerboseLevel(fVerboseCmd->GetNewIntValue(newValue));
   }
-  else if (command == fAddMaterialCmd) {
+  else if (command == fAddMaterialCmd)
+  {
     fDetector->AddMaterial();
     UpdateMaterialList();
   }
@@ -133,22 +140,28 @@ void RE06DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 G4String RE06DetectorMessenger::GetCurrentValue(G4UIcommand* command)
 {
   G4String ans;
-  if (command == fAbsMaterialCmd) {
+  if (command == fAbsMaterialCmd)
+  {
     ans = fDetector->GetAbsorberMaterial();
   }
-  else if (command == fGapMaterialCmd) {
+  else if (command == fGapMaterialCmd)
+  {
     ans = fDetector->GetGapMaterial();
   }
-  else if (command == fNumLayerCmd) {
+  else if (command == fNumLayerCmd)
+  {
     ans = fNumLayerCmd->ConvertToString(fDetector->GetNumberOfLayers());
   }
-  else if (command == fSerialCmd) {
+  else if (command == fSerialCmd)
+  {
     ans = fSerialCmd->ConvertToString(fDetector->IsSerial());
   }
-  else if (command == fSerialCmd) {
+  else if (command == fSerialCmd)
+  {
     ans = fSerialCmd->ConvertToString(fDetector->IsSerial());
   }
-  else if (command == fVerboseCmd) {
+  else if (command == fVerboseCmd)
+  {
     ans = fVerboseCmd->ConvertToString(fDetector->GetVerboseLevel());
   }
   return ans;
@@ -160,15 +173,18 @@ void RE06DetectorMessenger::UpdateMaterialList()
 {
   G4String matList;
   const G4MaterialTable* matTbl = G4Material::GetMaterialTable();
-  for (size_t i = 0; i < G4Material::GetNumberOfMaterials(); i++) {
+  for (size_t i = 0; i < G4Material::GetNumberOfMaterials(); i++)
+  {
     matList += (*matTbl)[i]->GetName();
     matList += " ";
   }
 
-  if (fAbsMaterialCmd != 0) {
+  if (fAbsMaterialCmd != 0)
+  {
     fAbsMaterialCmd->SetCandidates(matList);
   }
-  if (fGapMaterialCmd != 0) {
+  if (fGapMaterialCmd != 0)
+  {
     fGapMaterialCmd->SetCandidates(matList);
   }
 }

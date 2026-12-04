@@ -147,6 +147,10 @@ void G4GenericPolycone::Create(G4double phiStart, G4double phiTotal, G4Reducible
       endPhi += twopi;
     }
   }
+  fSinStartPhi = phiIsOpen ? std::sin(startPhi) : 0.;
+  fCosStartPhi = phiIsOpen ? std::cos(startPhi) : 1.;
+  fSinEndPhi = phiIsOpen ? std::sin(endPhi) : 0.;
+  fCosEndPhi = phiIsOpen ? std::cos(endPhi) : 1.;
 
   //
   // Allocate corner array.
@@ -179,6 +183,7 @@ void G4GenericPolycone::Create(G4double phiStart, G4double phiTotal, G4Reducible
   //
   G4PolyconeSideRZ *corner = corners, *prev = corners + numCorner - 1, *nextNext;
   G4VCSGface** face = faces;
+  const G4bool profileIsConvex = rz->IsConvex();
   do  // Loop checking, 13.08.2015, G.Cosmo
   {
     next = corner + 1;
@@ -214,7 +219,8 @@ void G4GenericPolycone::Create(G4double phiStart, G4double phiTotal, G4Reducible
       // through the two points of the segment do not
       // split the r/z cross section
       //
-      allBehind = !rz->BisectedBy(corner->r, corner->z, next->r, next->z, kCarTolerance);
+      allBehind =
+        profileIsConvex || !rz->BisectedBy(corner->r, corner->z, next->r, next->z, kCarTolerance);
     }
 
     *face++ = new G4PolyconeSide(prev, corner, next, nextNext, startPhi, endPhi - startPhi,
@@ -239,6 +245,9 @@ void G4GenericPolycone::Create(G4double phiStart, G4double phiTotal, G4Reducible
   // Make enclosingCylinder
   //
   enclosingCylinder = new G4EnclosingCylinder(rz, phiIsOpen, phiStart, phiTotal);
+
+  BuildZSectionIndex();
+  BuildRZIndex(profileIsConvex);
 }
 
 // Fake default constructor - sets only member data and allocates memory
@@ -300,7 +309,12 @@ void G4GenericPolycone::CopyStuff(const G4GenericPolycone& source)
   startPhi = source.startPhi;
   endPhi = source.endPhi;
   phiIsOpen = source.phiIsOpen;
+  fSinStartPhi = source.fSinStartPhi;
+  fCosStartPhi = source.fCosStartPhi;
+  fSinEndPhi = source.fSinEndPhi;
+  fCosEndPhi = source.fCosEndPhi;
   numCorner = source.numCorner;
+  fRZConvex = source.fRZConvex;
 
   //
   // The corner array
@@ -329,6 +343,9 @@ void G4GenericPolycone::CopyStuff(const G4GenericPolycone& source)
   fRebuildPolyhedron = false;
   delete fpPolyhedron;
   fpPolyhedron = nullptr;
+
+  fRZSection = source.fRZSection;
+  fRZVoxel = CopyZCandidateData(source.fRZVoxel);
 }
 
 // Reset
@@ -361,7 +378,15 @@ EInside G4GenericPolycone::Inside(const G4ThreeVector& p) const
   //
   // Long answer
   //
-  return G4VCSGfaceted::Inside(p);
+  if (fRZSection.empty()) return G4VCSGfaceted::Inside(p);
+  if (fRZConvex) return InsideRZ(p);
+  const EInside rz = InsideRZSections(p.perp(), p.z(), fRZSection, fRZVoxel);
+  return CombineInside(rz, PhiState(p));
+}
+
+G4ThreeVector G4GenericPolycone::SurfaceNormal(const G4ThreeVector& p) const
+{
+  return !fRZSection.empty() ? SurfaceNormalRZ(p) : G4VCSGfaceted::SurfaceNormal(p);
 }
 
 // DistanceToIn
@@ -379,9 +404,17 @@ G4double G4GenericPolycone::DistanceToIn(const G4ThreeVector& p, const G4ThreeVe
     return kInfinity;
   }
 
+  // Move distant rays near the solid before forming intersection coefficients.
   //
-  // Long answer
-  //
+  const G4double extent = enclosingCylinder->GetMaxExtent();
+  const G4double shift = -p.dot(v) - extent;
+  if (shift > 100. * extent)
+  {
+    const G4ThreeVector q(std::fma(shift, v.x(), p.x()), std::fma(shift, v.y(), p.y()),
+                          std::fma(shift, v.z(), p.z()));
+    const G4double distance = G4VCSGfaceted::DistanceToIn(q, v);
+    return distance < kInfinity ? shift + distance : kInfinity;
+  }
   return G4VCSGfaceted::DistanceToIn(p, v);
 }
 
@@ -389,7 +422,200 @@ G4double G4GenericPolycone::DistanceToIn(const G4ThreeVector& p, const G4ThreeVe
 //
 G4double G4GenericPolycone::DistanceToIn(const G4ThreeVector& p) const
 {
-  return G4VCSGfaceted::DistanceToIn(p);
+  if (fRZSection.empty())
+  {
+    return G4VCSGfaceted::DistanceToIn(p);
+  }
+  if (!phiIsOpen)
+  {
+    return DistanceToRZ(p, false);
+  }
+  const EInside phi = PhiState(p);
+  if (phi != kOutside)
+  {
+    return DistanceToRZ(p, false);
+  }
+  const G4double phiSafety = DistanceToPhiBoundary(p);
+  const EInside rz =
+    fRZConvex ? InsideRZOnly(p) : InsideRZSections(p.perp(), p.z(), fRZSection, fRZVoxel);
+  if (rz != kOutside)
+  {
+    return phiSafety;
+  }
+  return std::max(DistanceToRZ(p, false), phiSafety);
+}
+
+G4double G4GenericPolycone::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
+                                          const G4bool calcNorm, G4bool* validNorm,
+                                          G4ThreeVector* n) const
+{
+  return G4VCSGfaceted::DistanceToOut(p, v, calcNorm, validNorm, n);
+}
+
+G4double G4GenericPolycone::DistanceToOut(const G4ThreeVector& p) const
+{
+  if (fRZSection.empty())
+  {
+    return G4VCSGfaceted::DistanceToOut(p);
+  }
+  if (!phiIsOpen)
+  {
+    return DistanceToRZ(p, true);
+  }
+  return std::min(DistanceToRZ(p, true), DistanceToPhiBoundary(p));
+}
+
+void G4GenericPolycone::BuildRZIndex(G4bool profileIsConvex)
+{
+  fRZSection.clear();
+  fRZVoxel.reset();
+  fRZConvex = false;
+  if (numCorner < 3)
+  {
+    return;
+  }
+  fRZVoxel = MakeZCandidateData(numFace);
+  fRZSection.reserve(numCorner);
+  for (G4int i = 0; i < numCorner; ++i)
+  {
+    const auto& a = corners[i];
+    const auto& b = corners[(i + 1) % numCorner];
+    if (!HasRZEdge(a, b))
+    {
+      continue;
+    }
+    RZSection sec;
+    if (!InitRZSection(sec, a, b))
+    {
+      continue;
+    }
+    AddRZSectionCandidate(sec, fRZSection, fRZVoxel.get());
+  }
+
+  fRZConvex = !fRZSection.empty();
+  for (const auto& sec : fRZSection)
+  {
+    G4bool hasPositive = false;
+    G4bool hasNegative = false;
+    for (G4int j = 0; !profileIsConvex && j < numCorner; ++j)
+    {
+      const auto& c = corners[j];
+      const G4double side = (c.r - sec.r0) * sec.rNorm + (c.z - sec.z0) * sec.zNorm;
+      if (side > kCarTolerance)
+      {
+        hasPositive = true;
+      }
+      else if (side < -kCarTolerance)
+      {
+        hasNegative = true;
+      }
+      if (hasPositive && hasNegative)
+      {
+        fRZConvex = false;
+        break;
+      }
+    }
+    if (!fRZConvex)
+    {
+      break;
+    }
+  }
+
+  BuildRZVoxel(fRZSection, fRZVoxel);
+}
+
+EInside G4GenericPolycone::InsideRZOnly(const G4ThreeVector& p) const
+{
+  const G4double rho = p.perp();
+
+  // Retain slab lookup for long profiles; its finite-segment test also
+  // handles points just beyond an end cap.
+  //
+  if (fRZSection.size() > 66 && fRZVoxel != nullptr && !fRZVoxel->candidate.empty())
+  {
+    return InsideRZSections(rho, p.z(), fRZSection, fRZVoxel);
+  }
+  const G4double tol = 0.5 * kCarTolerance;
+  EInside answer = kInside;
+
+  // A convex profile is the intersection of its inward half-planes.
+  // Do not discard end caps when the point lies just beyond their Z range.
+  //
+  for (const auto& sec : fRZSection)
+  {
+    const G4double distance = (rho - sec.r0) * sec.rNorm + (p.z() - sec.z0) * sec.zNorm;
+    if (distance > tol)
+    {
+      return kOutside;
+    }
+    if (distance >= -tol)
+    {
+      answer = kSurface;
+    }
+  }
+  return answer;
+}
+
+G4ThreeVector G4GenericPolycone::SurfaceNormalRZ(const G4ThreeVector& p) const
+{
+  const G4double rho = p.perp();
+  const G4double z = p.z();
+  G4double best = kInfinity;
+  const RZSection* bestSection = nullptr;
+  auto check = [&](G4int i) {
+    const auto& sec = fRZSection[i];
+    const G4double dr = rho - sec.r0;
+    const G4double dz = z - sec.z0;
+    const G4double q = std::max(0., std::min(sec.length, dr * sec.rS + dz * sec.zS));
+    const G4double rr = dr - q * sec.rS;
+    const G4double zz = dz - q * sec.zS;
+    const G4double dist2 = rr * rr + zz * zz;
+    if (dist2 < best)
+    {
+      best = dist2;
+      bestSection = &sec;
+    }
+  };
+  if (fRZVoxel == nullptr || fRZVoxel->candidate.empty())
+  {
+    for (G4int i = 0; i < G4int(fRZSection.size()); ++i)
+    {
+      check(i);
+    }
+  }
+  else
+  {
+    for (auto i : fRZVoxel->global)
+    {
+      check(i);
+    }
+    for (auto i : FindZCandidates(fRZVoxel->boundary, fRZVoxel->candidate, z))
+    {
+      check(i);
+    }
+    if (bestSection == nullptr)
+    {
+      for (G4int i = 0; i < G4int(fRZSection.size()); ++i)
+      {
+        check(i);
+      }
+    }
+  }
+  if (bestSection == nullptr)
+  {
+    return G4VCSGfaceted::SurfaceNormal(p);
+  }
+  G4ThreeVector phiNormal;
+  const G4double phiDistance = DistanceToPhiBoundary(p, &phiNormal);
+  if (phiDistance * phiDistance < best)
+  {
+    return phiNormal;
+  }
+  if (rho > 0.)
+  {
+    return {bestSection->rNorm * p.x() / rho, bestSection->rNorm * p.y() / rho, bestSection->zNorm};
+  }
+  return G4ThreeVector(0., 0., bestSection->zNorm).unit();
 }
 
 // BoundingLimits
@@ -793,7 +1019,10 @@ G4ThreeVector G4GenericPolycone::GetPointOnSurface() const
   if (fElements == nullptr)
   {
     G4AutoLock l(&surface_elementsMutex);
-    SetSurfaceElements();
+    if (fElements == nullptr)
+    {
+      SetSurfaceElements();
+    }
     l.unlock();
   }
 

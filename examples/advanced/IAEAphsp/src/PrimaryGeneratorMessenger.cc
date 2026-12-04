@@ -24,79 +24,74 @@
 // ********************************************************************
 //
 
-
-#include "G4UIdirectory.hh"
-#include "G4UIcmdWithADoubleAndUnit.hh"
-#include "G4UIcmdWithAnInteger.hh"
-
 #include "PrimaryGeneratorMessenger.hh"
+
 #include "PrimaryGeneratorAction.hh"
 
+#include "G4UIcmdWithADoubleAndUnit.hh"
+#include "G4UIcmdWithAnInteger.hh"
+#include "G4UIdirectory.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PrimaryGeneratorMessenger::
-PrimaryGeneratorMessenger(PrimaryGeneratorAction* gen)
-  : fGen(gen)
+PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction* gen) : fGen(gen)
 {
   fBeamDir = new G4UIdirectory("/my_beam/");
   fBeamDir->SetGuidance("Example-specific commands to set beam properties");
 
-  fKinECmd = new G4UIcmdWithADoubleAndUnit("/my_beam/kinE",this);
+  fKinECmd = new G4UIcmdWithADoubleAndUnit("/my_beam/kinE", this);
   fKinECmd->SetGuidance("Set the beam kinetic energy");
-  fKinECmd->SetParameterName("kinE",false);
+  fKinECmd->SetParameterName("kinE", false);
   fKinECmd->SetUnitCategory("Energy");
-  fKinECmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fKinECmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  fDECmd = new G4UIcmdWithADoubleAndUnit("/my_beam/DE",this);
+  fDECmd = new G4UIcmdWithADoubleAndUnit("/my_beam/DE", this);
   fDECmd->SetGuidance("Set the beam energy half-width, flat distribution");
-  fDECmd->SetParameterName("DE",false);
+  fDECmd->SetParameterName("DE", false);
   fDECmd->SetUnitCategory("Energy");
-  fDECmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fDECmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  fX0Cmd = new G4UIcmdWithADoubleAndUnit("/my_beam/X0",this);
+  fX0Cmd = new G4UIcmdWithADoubleAndUnit("/my_beam/X0", this);
   fX0Cmd->SetGuidance("Set X position of the center of the beam.");
-  fX0Cmd->SetParameterName("X0",false);
+  fX0Cmd->SetParameterName("X0", false);
   fX0Cmd->SetUnitCategory("Length");
-  fX0Cmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fX0Cmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  fY0Cmd = new G4UIcmdWithADoubleAndUnit("/my_beam/Y0",this);
+  fY0Cmd = new G4UIcmdWithADoubleAndUnit("/my_beam/Y0", this);
   fY0Cmd->SetGuidance("Set Y position of the center of the beam.");
-  fY0Cmd->SetParameterName("Y0",false);
+  fY0Cmd->SetParameterName("Y0", false);
   fY0Cmd->SetUnitCategory("Length");
-  fY0Cmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fY0Cmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  fZ0Cmd = new G4UIcmdWithADoubleAndUnit("/my_beam/Z0",this);
+  fZ0Cmd = new G4UIcmdWithADoubleAndUnit("/my_beam/Z0", this);
   fZ0Cmd->SetGuidance("Set Z position of the center of the beam.");
-  fZ0Cmd->SetParameterName("Z0",false);
+  fZ0Cmd->SetParameterName("Z0", false);
   fZ0Cmd->SetUnitCategory("Length");
-  fZ0Cmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fZ0Cmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  fDXCmd = new G4UIcmdWithADoubleAndUnit("/my_beam/DX",this);
+  fDXCmd = new G4UIcmdWithADoubleAndUnit("/my_beam/DX", this);
   fDXCmd->SetGuidance("Set the beam half-width for X, flat distribution");
-  fDXCmd->SetParameterName("DX",false);
+  fDXCmd->SetParameterName("DX", false);
   fDXCmd->SetUnitCategory("Length");
-  fDXCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fDXCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  fDYCmd = new G4UIcmdWithADoubleAndUnit("/my_beam/DY",this);
+  fDYCmd = new G4UIcmdWithADoubleAndUnit("/my_beam/DY", this);
   fDYCmd->SetGuidance("Set the beam half-width for Y, flat distribution");
-  fDYCmd->SetParameterName("DY",false);
+  fDYCmd->SetParameterName("DY", false);
   fDYCmd->SetUnitCategory("Length");
-  fDYCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fDYCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-  fDZCmd = new G4UIcmdWithADoubleAndUnit("/my_beam/DZ",this);
+  fDZCmd = new G4UIcmdWithADoubleAndUnit("/my_beam/DZ", this);
   fDZCmd->SetGuidance("Set the beam half-width for Z, flat distribution");
-  fDZCmd->SetParameterName("DZ",false);
+  fDZCmd->SetParameterName("DZ", false);
   fDZCmd->SetUnitCategory("Length");
-  fDZCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
+  fDZCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
   fVerboseCmd = new G4UIcmdWithAnInteger("/my_beam/verbose", this);
   fVerboseCmd->SetGuidance("Set primary generator verbose");
-  fVerboseCmd->SetParameterName("verb",false);
-  fVerboseCmd->AvailableForStates(G4State_PreInit,G4State_Idle);
-
+  fVerboseCmd->SetParameterName("verb", false);
+  fVerboseCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
@@ -114,11 +109,9 @@ PrimaryGeneratorMessenger::~PrimaryGeneratorMessenger()
   delete fVerboseCmd;
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command,
-                                            G4String newValue)
+void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
   if (command == fKinECmd)
     fGen->SetKinE(fKinECmd->GetNewDoubleValue(newValue));
@@ -139,4 +132,3 @@ void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command,
   else if (command == fVerboseCmd)
     fGen->SetVerbose(fVerboseCmd->GetNewIntValue(newValue));
 }
-

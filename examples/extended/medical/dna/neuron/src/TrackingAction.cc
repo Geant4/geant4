@@ -131,7 +131,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
   // if (volumeStep != volumeMedium) run->ParticleCountNeuron(name,energy);
 
   // particles outside neuron structure
-  if (volumeStep == volumeMedium || volumeStep == volumeSlice) {
+  if (volumeStep == volumeMedium || volumeStep == volumeSlice)
+  {
     run->ParticleCount(name, energy);
   }
   // count secondary particles in neuron
@@ -144,7 +145,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
 
 void TrackingAction::PostUserTrackingAction(const G4Track* track)
 {
-  if (track->GetTrackID() == 1) {
+  if (track->GetTrackID() == 1)
+  {
     G4cout << "End of tracking primary particle, its final energy is :"
            << G4BestUnit(track->GetKineticEnergy(), "Energy") << G4endl;
   }

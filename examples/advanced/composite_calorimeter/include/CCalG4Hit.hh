@@ -28,44 +28,39 @@
 // Description: G4 Hit class for Calorimeters (Ecal, Hcal, ...)
 ///////////////////////////////////////////////////////////////////////////////
 
-#ifndef CCalG4Hit_h
-#define CCalG4Hit_h 1
+#ifndef CCALG4HIT_H
+#define CCALG4HIT_H
 
-#include "G4VHit.hh"
 #include "CCalHit.hh"
 
+#include "G4VHit.hh"
 
 class CCalG4Hit : public G4VHit, public CCalHit
 {
+    friend std::ostream& operator<<(std::ostream& os, const CCalG4Hit& hit);
 
-  friend std::ostream& operator<< (std::ostream& os, const CCalG4Hit& hit);
+  public:
+    CCalG4Hit();
+    ~CCalG4Hit();
+    CCalG4Hit(const CCalG4Hit& right);
+    const CCalG4Hit& operator=(const CCalG4Hit& right);
+    G4bool operator==(const CCalG4Hit&) { return 0; }
 
-public:
+  public:
+    void Draw() {}
+    void Print();
 
-  CCalG4Hit();
-  ~CCalG4Hit();
-  CCalG4Hit(const CCalG4Hit & right);
-  const CCalG4Hit& operator=(const CCalG4Hit & right); 
-  G4bool operator==(const CCalG4Hit &){return 0;}
+    G4double getEM() const;
+    void setEM(double e);
 
-public:
+    G4double getHadr() const;
+    void setHadr(G4double e);
 
-  void Draw(){}
-  void Print();
+    void addEnergyDeposit(const CCalG4Hit& aHit);
+    void addEnergyDeposit(G4double em, G4double hd);
 
-  G4double getEM() const;
-  void   setEM (double e);
-  
-  G4double getHadr() const;
-  void   setHadr (G4double e);
-  
-  void  addEnergyDeposit(const CCalG4Hit& aHit);
-  void  addEnergyDeposit(G4double em, G4double hd);
-
-private:
-
-  G4double elem; // EnergyDeposit of EM particles
-  G4double hadr; // EnergyDeposit of HD particles
-
+  private:
+    G4double elem;  // EnergyDeposit of EM particles
+    G4double hadr;  // EnergyDeposit of HD particles
 };
 #endif

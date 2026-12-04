@@ -27,16 +27,17 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "ActionInitializationMessenger.hh"
+
 #include "ActionInitialization.hh"
-#include "G4UIdirectory.hh"
+
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithAString.hh"
+#include "G4UIdirectory.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-ActionInitializationMessenger::
-ActionInitializationMessenger(ActionInitialization* act)
-  :fAction(act)
+ActionInitializationMessenger::ActionInitializationMessenger(ActionInitialization* act)
+  : fAction(act)
 {
   fActionDir = new G4UIdirectory("/action/");
   fActionDir->SetGuidance("Commands for action initialization status");
@@ -47,36 +48,25 @@ ActionInitializationMessenger(ActionInitialization* act)
   fIAEAphspWriterDir = new G4UIdirectory("/action/IAEAphspWriter/");
   fIAEAphspWriterDir->SetGuidance("Commands to set IAEAphsp writer object.");
 
-  fIAEAphspReaderFileCmd =
-    new G4UIcmdWithAString("/action/IAEAphspReader/fileName",this);
-  fIAEAphspReaderFileCmd
-    ->SetGuidance("Set IAEAphsp source file name, including path if needed.");
-  fIAEAphspReaderFileCmd
-    ->SetGuidance("(.IAEAphsp or .IAEAheader extension must not be written)");  
-  fIAEAphspReaderFileCmd->SetParameterName("name",false);
+  fIAEAphspReaderFileCmd = new G4UIcmdWithAString("/action/IAEAphspReader/fileName", this);
+  fIAEAphspReaderFileCmd->SetGuidance("Set IAEAphsp source file name, including path if needed.");
+  fIAEAphspReaderFileCmd->SetGuidance("(.IAEAphsp or .IAEAheader extension must not be written)");
+  fIAEAphspReaderFileCmd->SetParameterName("name", false);
   fIAEAphspReaderFileCmd->AvailableForStates(G4State_PreInit);
 
-  fIAEAphspWriterFileCmd =
-    new G4UIcmdWithAString("/action/IAEAphspWriter/namePrefix",this);
-  fIAEAphspWriterFileCmd
-    ->SetGuidance("Set the name prefix of IAEAphsp output files, ");
-  fIAEAphspWriterFileCmd
-    ->SetGuidance("including path if needed.");
-  fIAEAphspWriterFileCmd
-    ->SetGuidance("Name pattern: \"prefix_zphsp[_runID].IAEA[phsp|header]\".");
+  fIAEAphspWriterFileCmd = new G4UIcmdWithAString("/action/IAEAphspWriter/namePrefix", this);
+  fIAEAphspWriterFileCmd->SetGuidance("Set the name prefix of IAEAphsp output files, ");
+  fIAEAphspWriterFileCmd->SetGuidance("including path if needed.");
+  fIAEAphspWriterFileCmd->SetGuidance("Name pattern: \"prefix_zphsp[_runID].IAEA[phsp|header]\".");
   fIAEAphspWriterFileCmd->SetGuidance("NOTE:");
-  fIAEAphspWriterFileCmd
-    ->SetGuidance("At least ONE zphsp value must be issued.");
-  fIAEAphspWriterFileCmd->SetParameterName("prefix",false);
+  fIAEAphspWriterFileCmd->SetGuidance("At least ONE zphsp value must be issued.");
+  fIAEAphspWriterFileCmd->SetParameterName("prefix", false);
   fIAEAphspWriterFileCmd->AvailableForStates(G4State_PreInit);
 
-  fIAEAphspWriterZphspCmd =
-    new G4UIcmdWithADoubleAndUnit("/action/IAEAphspWriter/zphsp", this);
-  fIAEAphspWriterZphspCmd
-    ->SetGuidance("Add z-coordinate of output phsp plane.");
-  fIAEAphspWriterZphspCmd
-    ->SetGuidance("At least one value is NEEDED to get this writer working.");
-  fIAEAphspWriterZphspCmd->SetParameterName("zphsp",false);
+  fIAEAphspWriterZphspCmd = new G4UIcmdWithADoubleAndUnit("/action/IAEAphspWriter/zphsp", this);
+  fIAEAphspWriterZphspCmd->SetGuidance("Add z-coordinate of output phsp plane.");
+  fIAEAphspWriterZphspCmd->SetGuidance("At least one value is NEEDED to get this writer working.");
+  fIAEAphspWriterZphspCmd->SetParameterName("zphsp", false);
   fIAEAphspWriterZphspCmd->SetDefaultUnit("cm");
   fIAEAphspWriterZphspCmd->SetUnitCandidates("cm mm m");
   fIAEAphspWriterZphspCmd->AvailableForStates(G4State_PreInit);
@@ -96,16 +86,15 @@ ActionInitializationMessenger::~ActionInitializationMessenger()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void ActionInitializationMessenger::SetNewValue(G4UIcommand* command,
-						G4String newValue)
+void ActionInitializationMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if ( command == fIAEAphspReaderFileCmd )
+  if (command == fIAEAphspReaderFileCmd)
     fAction->SetIAEAphspReader(newValue);
 
-  else if ( command == fIAEAphspWriterFileCmd )
+  else if (command == fIAEAphspWriterFileCmd)
     fAction->SetIAEAphspWriterPrefix(newValue);
 
-  else if ( command == fIAEAphspWriterZphspCmd )
+  else if (command == fIAEAphspWriterZphspCmd)
     fAction->AddZphsp(fIAEAphspWriterZphspCmd->GetNewDoubleValue(newValue));
 }
 

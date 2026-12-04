@@ -43,43 +43,43 @@
 
 #pragma once
 
-#include "G4VHit.hh"
-#include "G4THitsCollection.hh"
 #include "G4Allocator.hh"
+#include "G4THitsCollection.hh"
 #include "G4ThreeVector.hh"
+#include "G4VHit.hh"
 
 class TrackerHit : public G4VHit
 {
- public:
-  TrackerHit();
-  ~TrackerHit() = default;
-  TrackerHit(const TrackerHit&);
-  const TrackerHit& operator=(const TrackerHit&);
-  G4bool operator==(const TrackerHit&) const;
-  inline void* operator new(size_t);
-  inline void operator delete(void*);
-  void Draw() final;
+  public:
+    TrackerHit();
+    ~TrackerHit() = default;
+    TrackerHit(const TrackerHit&);
+    const TrackerHit& operator=(const TrackerHit&);
+    G4bool operator==(const TrackerHit&) const;
+    inline void* operator new(size_t);
+    inline void operator delete(void*);
+    void Draw() final;
 
-  inline void Print() final
-  {
-    G4cout << "TrackerHit  id:  " << fid << " Edep: " << fEdep
-           << " X: " << fposition.getX() << " Y: " << fposition.getY()
-           << " Z: " << fposition.getZ() << " time: " << ftime << G4endl;
-  }
+    inline void Print() final
+    {
+      G4cout << "TrackerHit  id:  " << fid << " Edep: " << fEdep << " X: " << fposition.getX()
+             << " Y: " << fposition.getY() << " Z: " << fposition.getZ() << " time: " << ftime
+             << G4endl;
+    }
 
-  TrackerHit(G4double edep, G4ThreeVector position, G4double time);
-  inline void SetEdep(G4double Edep) { fEdep = Edep; }
-  inline G4double GetEdep() { return fEdep; }
-  inline void SetTime(G4double time) { ftime = time; }
-  inline G4double GetTime() const { return ftime; }
-  inline void SetPosition(G4ThreeVector position) { fposition = position; }
-  inline G4ThreeVector GetPosition() const { return fposition; }
+    TrackerHit(G4double edep, G4ThreeVector position, G4double time);
+    inline void SetEdep(G4double Edep) { fEdep = Edep; }
+    inline G4double GetEdep() { return fEdep; }
+    inline void SetTime(G4double time) { ftime = time; }
+    inline G4double GetTime() const { return ftime; }
+    inline void SetPosition(G4ThreeVector position) { fposition = position; }
+    inline G4ThreeVector GetPosition() const { return fposition; }
 
- private:
-  G4int fid{ 0 };
-  G4double fEdep{ 0 };
-  G4ThreeVector fposition{ 0, 0, 0 };
-  G4double ftime{ 0 };
+  private:
+    G4int fid{0};
+    G4double fEdep{0};
+    G4ThreeVector fposition{0, 0, 0};
+    G4double ftime{0};
 };
 
 using TrackerHitsCollection = G4THitsCollection<TrackerHit>;
@@ -87,14 +87,14 @@ extern G4ThreadLocal G4Allocator<TrackerHit>* TrackerHitAllocator;
 
 inline void* TrackerHit::operator new(size_t)
 {
-  if(!TrackerHitAllocator)
+  if (!TrackerHitAllocator)
   {
     TrackerHitAllocator = new G4Allocator<TrackerHit>;
   }
-  return (void*) TrackerHitAllocator->MallocSingle();
+  return (void*)TrackerHitAllocator->MallocSingle();
 }
 
 inline void TrackerHit::operator delete(void* aHit)
 {
-  TrackerHitAllocator->FreeSingle((TrackerHit*) aHit);
+  TrackerHitAllocator->FreeSingle((TrackerHit*)aHit);
 }

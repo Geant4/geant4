@@ -32,6 +32,7 @@
 //     /event/
 //     /event/abort
 //     /event/verbose
+//     /event/checkPrimaryMass
 
 // Author: M.Asai, SLAC
 // --------------------------------------------------------------------
@@ -44,6 +45,7 @@ class G4EventManager;
 class G4UIdirectory;
 class G4UIcmdWithoutParameter;
 class G4UIcmdWithAnInteger;
+class G4UIcmdWithABool;
 
 class G4EvManMessenger : public G4UImessenger
 {
@@ -60,6 +62,7 @@ class G4EvManMessenger : public G4UImessenger
     G4UIdirectory* eventDirectory = nullptr;
     G4UIcmdWithoutParameter* abortCmd = nullptr;
     G4UIcmdWithAnInteger* verboseCmd = nullptr;
+    G4UIcmdWithABool* checkPrimaryMassCmd = nullptr;
     G4UIcmdWithoutParameter* storeEvtCmd = nullptr;
 };
 

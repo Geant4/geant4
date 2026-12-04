@@ -24,8 +24,8 @@
 // ********************************************************************
 //
 
-#ifndef eRositaTrackerSD_h
-#define eRositaTrackerSD_h 1
+#ifndef EROSITATRACKERSD_H
+#define EROSITATRACKERSD_H
 
 #include "eRositaTrackerHit.hh"
 
@@ -34,19 +34,20 @@
 class G4HCofThisEvent;
 class G4Step;
 
-class eRositaTrackerSD : public G4VSensitiveDetector {
-public:    
+class eRositaTrackerSD : public G4VSensitiveDetector
+{
+  public:
     explicit eRositaTrackerSD(G4String name);
-    
+
     ~eRositaTrackerSD() override;
 
     void EndOfEvent(G4HCofThisEvent* collection) override;
-    
+
     void Initialize(G4HCofThisEvent* collection) override;
-    
+
     auto ProcessHits(G4Step* step, G4TouchableHistory* history) -> G4bool override;
 
-private:
+  private:
     eRositaTrackerHitsCollection* trackerCollection;
 };
 #endif

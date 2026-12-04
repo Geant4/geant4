@@ -47,11 +47,6 @@
 #  include "G4VisExtent.hh"
 #  include "G4VoxelLimits.hh"
 
-namespace
-{
-G4Mutex polyhedronMutex = G4MUTEX_INITIALIZER;
-}
-
 using namespace CLHEP;
 
 ////////////////////////////////////////////////////////////////////////
@@ -566,13 +561,27 @@ G4double G4Tet::DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v, co
   {
     G4double tmp = fNormal[i].dot(v);
     cosa[i] = tmp;
-    ind[nside] = (G4int)(tmp > 0) * i;
+    ind[nside] = i;
     nside += (G4int)(tmp > 0);
     dist[i] = fNormal[i].dot(p) - fDist[i];
   }
 
   // Find intersection (in most of cases nside == 1)
   G4double tout = DBL_MAX;
+  // Distance-only queries need no winning-face bookkeeping.
+  if (!calcNorm)
+  {
+    for (G4int i = 0; i < nside; ++i)
+    {
+      const G4int k = ind[i];
+      if (dist[k] >= -halfTolerance)
+      {
+        return 0.;
+      }
+      tout = std::min(tout, -dist[k] / cosa[k]);
+    }
+    return tout;
+  }
   G4int iside = 0;
   for (G4int i = 0; i < nside; ++i)
   {
@@ -766,15 +775,14 @@ G4Polyhedron* G4Tet::CreatePolyhedron() const
 //
 G4Polyhedron* G4Tet::GetPolyhedron() const
 {
+  G4RecursiveAutoLock l(&GetPolyhedronMutex());
   if (fpPolyhedron == nullptr || fRebuildPolyhedron
       || fpPolyhedron->GetNumberOfRotationStepsAtTimeOfCreation()
            != fpPolyhedron->GetNumberOfRotationSteps())
   {
-    G4AutoLock l(&polyhedronMutex);
     delete fpPolyhedron;
     fpPolyhedron = CreatePolyhedron();
     fRebuildPolyhedron = false;
-    l.unlock();
   }
   return fpPolyhedron;
 }

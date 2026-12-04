@@ -249,6 +249,7 @@ class DNAGeometry : public G4VDNAMolecularGeometry
     DNAWorld* fpDNAPhysicsWorld;
 
     // Members for placement transformations
+
   public:
     inline int64_t GetNumberOfPlacements() const
     {
@@ -298,6 +299,7 @@ class DNAGeometry : public G4VDNAMolecularGeometry
                                  G4bool);
 
     // Lookup methods for chemistry handling
+
   public:
     // Unique ID generators
     inline int64_t GetGlobalPairID(G4int, G4int, int64_t) const;

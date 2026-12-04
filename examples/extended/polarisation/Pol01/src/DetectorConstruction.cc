@@ -69,14 +69,16 @@ void DetectorConstruction::ConstructMaterials()
   auto nistManager = G4NistManager::Instance();
 
   fTargetMaterial = nistManager->FindOrBuildMaterial("G4_Fe");
-  if (fTargetMaterial == nullptr) {
+  if (fTargetMaterial == nullptr)
+  {
     G4cerr << "### ERROR - Material: <"
            << "G4_Fe"
            << "> not found" << G4endl;
   }
 
   fWorldMaterial = nistManager->FindOrBuildMaterial("G4_Galactic");
-  if (fWorldMaterial == nullptr) {
+  if (fWorldMaterial == nullptr)
+  {
     G4cerr << "### ERROR -  Material: <"
            << "G4_Galactic"
            << "> not found" << G4endl;
@@ -157,13 +159,16 @@ void DetectorConstruction::SetTargetMaterial(G4String materialChoice)
 {
   // search the material by its name
   G4Material* mat = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
-  if (mat != fTargetMaterial) {
-    if (mat) {
+  if (mat != fTargetMaterial)
+  {
+    if (mat)
+    {
       fTargetMaterial = mat;
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
       UpdateGeometry();
     }
-    else {
+    else
+    {
       G4cout << "### Warning!  Target material: <" << materialChoice << "> not found" << G4endl;
     }
   }
@@ -175,13 +180,16 @@ void DetectorConstruction::SetWorldMaterial(G4String materialChoice)
 {
   // search the material by its name
   G4Material* mat = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
-  if (mat != fWorldMaterial) {
-    if (mat) {
+  if (mat != fWorldMaterial)
+  {
+    if (mat)
+    {
       fWorldMaterial = mat;
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
       UpdateGeometry();
     }
-    else {
+    else
+    {
       G4cout << "### Warning! World material: <" << materialChoice << "> not found" << G4endl;
     }
   }

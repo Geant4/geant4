@@ -60,7 +60,8 @@ ExP01TrackerSD::~ExP01TrackerSD()
 void ExP01TrackerSD::Initialize(G4HCofThisEvent* HCE)
 {
   fTrackerCollection = new ExP01TrackerHitsCollection(SensitiveDetectorName, collectionName[0]);
-  if (fHCID < 0) {
+  if (fHCID < 0)
+  {
     G4cout << "CalorimeterSD::Initialize:  " << SensitiveDetectorName << "   " << collectionName[0]
            << G4endl;
     fHCID = G4SDManager::GetSDMpointer()->GetCollectionID(collectionName[0]);

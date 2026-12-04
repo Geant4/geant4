@@ -26,8 +26,8 @@
 /// \file DicomFileCT.hh
 /// \brief Definition of the DicomFileCT class
 
-#ifndef DicomFileCT__HH
-#define DicomFileCT__HH
+#ifndef DICOMFILECT__HH
+#define DICOMFILECT__HH
 
 #include "DicomVFileImage.hh"
 

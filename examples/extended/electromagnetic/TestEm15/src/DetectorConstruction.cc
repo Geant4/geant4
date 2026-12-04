@@ -220,11 +220,13 @@ void DetectorConstruction::SetMaterial(G4String materialChoice)
   // search the material by its name
   G4Material* pttoMaterial = G4NistManager::Instance()->FindOrBuildMaterial(materialChoice);
 
-  if (pttoMaterial) {
+  if (pttoMaterial)
+  {
     fMaterial = pttoMaterial;
     UpdateGeometry();
   }
-  else {
+  else
+  {
     G4cout << "\n--> warning from DetectorConstruction::SetMaterial : " << materialChoice
            << " not found" << G4endl;
   }

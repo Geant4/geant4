@@ -35,7 +35,7 @@
 #include "G4ToolsAnalysisManager.hh"
 #include "globals.hh"
 
-#include "tools/wroot/ntuple"
+#include "tools/wroot/ntuple.hh"
 
 #include <memory>
 #include <string_view>

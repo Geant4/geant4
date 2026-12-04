@@ -32,27 +32,22 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
-#ifndef XraySPOHistoManager_h
-#define XraySPOHistoManager_h 1
-
-#include "globals.hh"
+#ifndef XRAYSPOHISTOMANAGER_H
+#define XRAYSPOHISTOMANAGER_H
 
 #include "G4AnalysisManager.hh"
+#include "globals.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class XraySPOHistoManager
 {
   public:
-
     explicit XraySPOHistoManager();
     ~XraySPOHistoManager() = default;
 
   private:
-
     void Book();
-
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

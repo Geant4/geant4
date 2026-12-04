@@ -26,8 +26,8 @@
 /// \file OpNoviceActionInitialization.hh
 /// \brief Definition of the OpNoviceActionInitialization class
 
-#ifndef OpNoviceActionInitialization_h
-#define OpNoviceActionInitialization_h 1
+#ifndef OPNOVICEACTIONINITIALIZATION_H
+#define OPNOVICEACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 

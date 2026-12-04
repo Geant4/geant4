@@ -54,6 +54,9 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES ".*Clang")
   # - Full optimization plus debug info (basically -O3 -g)
   set(CMAKE_CXX_FLAGS_FULLRELWITHDEBINFO_INIT "${CMAKE_CXX_FLAGS_RELEASE_INIT} -g")
 
+  # - Coverage testing (basically debug plus coverage)
+  set(CMAKE_CXX_FLAGS_COVERAGE_INIT "${CMAKE_CXX_FLAGS_DEBUG_INIT} --coverage")
+
   # - Multithreading
   __configure_tls_models()
   set(GEANT4_MULTITHREADED_CXX_FLAGS "-pthread")
@@ -80,7 +83,7 @@ endif()
 # Sufficient id on all platforms?
 if(CMAKE_CXX_COMPILER_ID MATCHES "Intel")
   # Warnings
-  set(CMAKE_CXX_FLAGS_INIT "-W -Wall -pedantic -Wno-non-virtual-dtor -Wno-long-long -Wwrite-strings -Wpointer-arith -Woverloaded-virtual -Wno-variadic-macros -Wshadow -fp-model precise -diag-disable=10441")
+  set(CMAKE_CXX_FLAGS_INIT "-W -Wall -pedantic -Wno-c2y-extensions -Wno-non-virtual-dtor -Wno-long-long -Wwrite-strings -Wpointer-arith -Woverloaded-virtual -Wno-variadic-macros -Wshadow -fp-model precise -diag-disable=10441")
   # Use pipes rather than temp files
   set(CMAKE_CXX_FLAGS_INIT "${CMAKE_CXX_FLAGS_INIT} -pipe")
 

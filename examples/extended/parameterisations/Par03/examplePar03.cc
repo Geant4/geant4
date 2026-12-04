@@ -61,18 +61,22 @@ int main(int argc, char** argv)
     " [option(s)] \n No additional arguments triggers an interactive mode "
     "executing vis.mac macro. \n Options:\n\t-h\t\tdisplay this help "
     "message\n\t-m MACRO\ttriggers a batch mode executing MACRO\n");
-  for (G4int i = 1; i < argc; ++i) {
+  for (G4int i = 1; i < argc; ++i)
+  {
     G4String argument(argv[i]);
-    if (argument == "-h" || argument == "--help") {
+    if (argument == "-h" || argument == "--help")
+    {
       G4cout << helpMsg << G4endl;
       return 0;
     }
-    else if (argument == "-m") {
+    else if (argument == "-m")
+    {
       batchMacroName = G4String(argv[i + 1]);
       useInteractiveMode = false;
       ++i;
     }
-    else {
+    else
+    {
       G4Exception(
         "main", "Unknown argument", FatalErrorInArgument,
         ("Unknown argument passed to " + G4String(argv[0]) + " : " + argument + "\n" + helpMsg)
@@ -114,13 +118,15 @@ int main(int argc, char** argv)
   visManager->Initialize();
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
-  if (useInteractiveMode) {
+  if (useInteractiveMode)
+  {
     auto ui = new G4UIExecutive(argc, argv);
     UImanager->ApplyCommand("/control/execute vis.mac");
     ui->SessionStart();
     delete ui;
   }
-  else {
+  else
+  {
     G4String command = "/control/execute ";
     UImanager->ApplyCommand(command + batchMacroName);
   }

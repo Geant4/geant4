@@ -26,8 +26,8 @@
 /// \file TrackInformation.hh
 /// \brief Definition of the TrackInformation class
 
-#ifndef TrackInformation_h
-#define TrackInformation_h 1
+#ifndef TRACKINFORMATION_H
+#define TRACKINFORMATION_H
 
 #include "G4Allocator.hh"
 #include "G4VUserTrackInformation.hh"

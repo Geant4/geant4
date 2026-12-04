@@ -28,11 +28,19 @@
 // G4PSDoseDeposit
 #include "G4PSDoseDeposit.hh"
 
+#include "G4AutoLock.hh"
 #include "G4UnitsTable.hh"
 #include "G4VPVParameterisation.hh"
 #include "G4VPhysicalVolume.hh"
 #include "G4VScoreHistFiller.hh"
 #include "G4VSolid.hh"
+
+#include <memory>
+
+namespace
+{
+G4Mutex doseSolidMutex = G4MUTEX_INITIALIZER;
+}
 
 ////////////////////////////////////////////////////////////////////////////////
 // (Description)
@@ -123,6 +131,35 @@ void G4PSDoseDeposit::SetUnit(const G4String& unit)
 
 G4double G4PSDoseDeposit::ComputeVolume(G4Step* aStep, G4int idx)
 {
-  G4VSolid* solid = ComputeSolid(aStep, idx);
+  auto physVol = aStep->GetPreStepPoint()->GetPhysicalVolume();
+  auto physParam = physVol->GetParameterisation();
+  if (physParam == nullptr)
+  {
+    return physVol->GetLogicalVolume()->GetSolid()->GetCubicVolume();
+  }
+
+  if (idx < 0)
+  {
+    G4ExceptionDescription desc;
+    desc << "Incorrect replica number --- GetReplicaNumber : " << idx << G4endl;
+    G4Exception("G4PSDoseDeposit::ComputeVolume()", "DetPS0001", FatalException, desc);
+    return 0.;
+  }
+
+  // Transportation may already have configured the shared solid for the
+  // post-step replica. Compute the pre-step volume on a copy so that scoring
+  // does not change the geometry used for subsequent navigation.
+  // Cloning and deleting solids modify the shared G4SolidStore. Keep the lock
+  // alive until after the temporary solid is destroyed, also on exception paths.
+  //
+  G4AutoLock lock(&doseSolidMutex);
+  std::unique_ptr<G4VSolid> solid(physParam->ComputeSolid(idx, physVol)->Clone());
+  if (solid == nullptr)
+  {
+    G4Exception("G4PSDoseDeposit::ComputeVolume()", "SCORER0124", FatalException,
+                "Cannot clone the parameterised solid to calculate its volume.");
+    return 0.;
+  }
+  solid->ComputeDimensions(physParam, idx, physVol);
   return solid->GetCubicVolume();
 }

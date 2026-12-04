@@ -66,11 +66,13 @@ PrimaryGeneratorMessenger::~PrimaryGeneratorMessenger()
 
 void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fDefaultCmd) {
+  if (command == fDefaultCmd)
+  {
     fAction->SetDefaultKinematic();
   }
 
-  if (command == fRndmCmd) {
+  if (command == fRndmCmd)
+  {
     fAction->SetRndmBeam(fRndmCmd->GetNewDoubleValue(newValue));
   }
 }

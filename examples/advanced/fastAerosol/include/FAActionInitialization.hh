@@ -25,8 +25,8 @@
 //
 // (copied from B1ActionInitialization)
 
-#ifndef ActionInitialization_h
-#define ActionInitialization_h 1
+#ifndef ACTIONINITIALIZATION_H
+#define ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
@@ -36,11 +36,9 @@ class ActionInitialization : public G4VUserActionInitialization
 {
   public:
     explicit ActionInitialization();
-    virtual ~ActionInitialization()=default;
+    virtual ~ActionInitialization() = default;
 
     virtual void BuildForMaster() const override;
     virtual void Build() const override;
 };
 #endif
-
-    

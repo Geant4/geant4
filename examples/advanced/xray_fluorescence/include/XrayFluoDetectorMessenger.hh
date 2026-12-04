@@ -33,11 +33,11 @@
 //
 // -------------------------------------------------------------------
 
-#ifndef XrayFluoDetectorMessenger_h
-#define XrayFluoDetectorMessenger_h 1
+#ifndef XRAYFLUODETECTORMESSENGER_H
+#define XRAYFLUODETECTORMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class XrayFluoDetectorConstruction;
 class G4UIdirectory;
@@ -49,31 +49,24 @@ class G4UIcmdWithADoubleAndUnit;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class XrayFluoDetectorMessenger: public G4UImessenger
+class XrayFluoDetectorMessenger : public G4UImessenger
 {
+  public:
+    XrayFluoDetectorMessenger(XrayFluoDetectorConstruction*);
+    ~XrayFluoDetectorMessenger();
 
-public:
-  XrayFluoDetectorMessenger(XrayFluoDetectorConstruction* );
-  ~XrayFluoDetectorMessenger();
-  
-  void SetNewValue(G4UIcommand*, G4String);
-  
-private:
-  XrayFluoDetectorConstruction*    Detector;
-  G4UIdirectory*             detDir;
-  
-  G4UIcmdWithoutParameter*   UpdateCmd;
-  G4UIcmdWithAString* sampleCmd;
-  G4UIcmdWithAString* detectorCmd;
-  G4UIcmdWithABool* granularityFlagCmd;
-  G4UIcmdWithADoubleAndUnit* grainDiaCmd;
-  G4UIcmdWithADoubleAndUnit* OhmicPosThicknessCmd;
+    void SetNewValue(G4UIcommand*, G4String);
 
+  private:
+    XrayFluoDetectorConstruction* Detector;
+    G4UIdirectory* detDir;
+
+    G4UIcmdWithoutParameter* UpdateCmd;
+    G4UIcmdWithAString* sampleCmd;
+    G4UIcmdWithAString* detectorCmd;
+    G4UIcmdWithABool* granularityFlagCmd;
+    G4UIcmdWithADoubleAndUnit* grainDiaCmd;
+    G4UIcmdWithADoubleAndUnit* OhmicPosThicknessCmd;
 };
 
 #endif
-
-
-
-
-

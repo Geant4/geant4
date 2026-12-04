@@ -33,6 +33,18 @@ else()
   message(STATUS "G4 Examples: ROOT package not found --> doiPET disabled")
 endif()
 
+
+if(Geant4_gdml_FOUND AND ROOT_FOUND)
+  add_subdirectory(ML_LWFA)
+else()
+  if(NOT Geant4_gdml_FOUND)
+    message(STATUS "G4 Examples: GDML not installed --> ML_LWFA disabled")
+  elseif(NOT ROOT_FOUND)
+    message(STATUS "G4 Examples: ROOT package not found --> ML_LWFA disabled")
+  endif()
+endif()
+
+
 add_subdirectory(eRosita)
 add_subdirectory(gammaknife)
 add_subdirectory(gammaray_telescope)

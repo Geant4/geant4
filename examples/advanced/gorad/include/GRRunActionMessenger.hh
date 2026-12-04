@@ -25,10 +25,19 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
@@ -36,13 +45,10 @@
 //   Header file of a messenger class that handles histograms and
 //   n-tuple in GRRunAction.
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#ifndef GRRunActionMessenger_H
-#define GRRunActionMessenger_H 1
+#ifndef GRRUNACTIONMESSENGER_H
+#define GRRUNACTIONMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"
@@ -55,12 +61,12 @@ class G4UIcmdWithABool;
 class G4UIcmdWithAnInteger;
 class G4UIcmdWithoutParameter;
 
-class GRRunActionMessenger: public G4UImessenger
+class GRRunActionMessenger : public G4UImessenger
 {
   public:
     GRRunActionMessenger(GRRunAction*);
     virtual ~GRRunActionMessenger();
-    virtual void SetNewValue(G4UIcommand*,G4String);
+    virtual void SetNewValue(G4UIcommand*, G4String);
     virtual G4String GetCurrentValue(G4UIcommand*);
 
   private:
@@ -70,33 +76,34 @@ class GRRunActionMessenger: public G4UImessenger
   private:
     GRRunAction* pRA;
 
-    G4UIdirectory* 		anaDir;
-    G4UIcmdWithAString*         fileCmd;
-    G4UIcmdWithAnInteger*	verboseCmd;
-    G4UIcmdWithoutParameter*    listCmd;
-    G4UIcmdWithAnInteger*	openCmd;
-    G4UIcmdWithAnInteger*       plotCmd;
-    G4UIcmdWithABool*           carryCmd;
-    G4UIcmdWithoutParameter*    flushCmd;
-    G4UIcmdWithoutParameter*    resetCmd;
-    G4UIcommand*                idOffsetCmd;
+    G4UIdirectory* anaDir;
+    G4UIcmdWithAString* fileCmd;
+    G4UIcmdWithAnInteger* verboseCmd;
+    G4UIcmdWithoutParameter* listCmd;
+    G4UIcmdWithAnInteger* openCmd;
+    G4UIcmdWithAnInteger* plotCmd;
+    G4UIcmdWithABool* carryCmd;
+    G4UIcmdWithoutParameter* flushCmd;
+    G4UIcmdWithoutParameter* resetCmd;
+    G4UIcommand* idOffsetCmd;
 
-    G4UIdirectory*              oneDDir;
-    G4UIcommand*                create1DCmd;
-    G4UIcommand*                create1DPrimPCmd;
-    G4UIcommand*                create1DPlotPCmd;
-    G4UIcmdWithoutParameter*    set1DCmd;
-    G4UIcommand*                config1DCmd;
-    G4UIcommand*                title1DCmd;
-    G4UIcmdWithABool*           set1DYaxisLogCmd;
+    G4UIdirectory* oneDDir;
+    G4UIcommand* create1DCmd;
+    G4UIcommand* create1DPrimPCmd;
+    G4UIcommand* create1DPlotPCmd;
+    G4UIcmdWithoutParameter* set1DCmd;
+    G4UIcommand* config1DCmd;
+    G4UIcommand* title1DCmd;
+    G4UIcmdWithABool* set1DYaxisLogCmd;
 
-    G4UIdirectory*              onePDir;
-    G4UIcommand*                create1PCmd;
-    G4UIcommand*                set1PCmd;
-    G4UIcommand*                title1PCmd;
+    G4UIdirectory* onePDir;
+    G4UIcommand* create1PCmd;
+    G4UIcommand* set1PCmd;
+    G4UIcommand* title1PCmd;
 
-    G4UIdirectory*              ntupleDir;
-    G4UIcommand*                addColumnCmd;
+    G4UIdirectory* ntupleDir;
+    G4UIcommand* addColumnCmd;
+    G4UIcommand* recordTrackCmd;
 
   private:
     G4int currentID;
@@ -104,7 +111,7 @@ class GRRunActionMessenger: public G4UImessenger
   private:
     inline G4bool CheckID(G4UIcommand* cmd)
     {
-      if(currentID<0)
+      if (currentID < 0)
       {
         G4ExceptionDescription ed;
         ed << "There is no currently opened histogram. Create or open one.";
@@ -115,7 +122,7 @@ class GRRunActionMessenger: public G4UImessenger
     }
     inline G4bool CheckOpenID(G4UIcommand* /*cmd*/)
     {
-      if(currentID>=0)
+      if (currentID >= 0)
       {
         G4cout << "Previously opened histogram <" << currentID << "> is closed." << G4endl;
         currentID = -1;
@@ -125,4 +132,3 @@ class GRRunActionMessenger: public G4UImessenger
 };
 
 #endif
-

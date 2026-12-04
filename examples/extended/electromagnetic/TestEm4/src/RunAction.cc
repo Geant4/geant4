@@ -77,14 +77,16 @@ void RunAction::EndOfRunAction(const G4Run* run)
 
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
-  if (isMaster) {
+  if (isMaster)
+  {
     // Run conditions
     //  note: There is no primary generator action object for "master"
     //        run manager for multi-threaded mode.
     PrimaryGeneratorAction* generatorAction =
       (PrimaryGeneratorAction*)(G4RunManager::GetRunManager()->GetUserPrimaryGeneratorAction());
     G4String runCondition = " ";
-    if (generatorAction) {
+    if (generatorAction)
+    {
       G4ParticleGun* particleGun = generatorAction->GetParticleGun();
       runCondition = particleGun->GetParticleDefinition()->GetParticleName();
       runCondition += " of ";
@@ -95,7 +97,8 @@ void RunAction::EndOfRunAction(const G4Run* run)
 
     G4cout << G4endl << "--------------------End of Global Run------------------------";
     G4cout << G4endl << " The run consists of " << nofEvents << " " << runCondition << G4endl;
-    if (analysisManager->GetH1(1)) {
+    if (analysisManager->GetH1(1))
+    {
       G4cout << " Energy deposit per event:  mean = "
              << G4BestUnit(analysisManager->GetH1(1)->mean(), "Energy")
              << "    rms = " << G4BestUnit(analysisManager->GetH1(1)->rms(), "Energy") << G4endl

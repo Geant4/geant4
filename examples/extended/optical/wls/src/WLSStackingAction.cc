@@ -41,12 +41,14 @@ G4ClassificationOfNewTrack WLSStackingAction::ClassifyNewTrack(const G4Track* aT
   // keep primary particle
   if (aTrack->GetParentID() == 0) return fUrgent;
 
-  if (particleType == G4OpticalPhoton::OpticalPhotonDefinition()) {
+  if (particleType == G4OpticalPhoton::OpticalPhotonDefinition())
+  {
     // keep optical photon
     ++fPhotonCounter;
     return fUrgent;
   }
-  else {
+  else
+  {
     // discard all other secondaries
     // return fKill;
   }

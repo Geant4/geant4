@@ -24,13 +24,13 @@
 // ********************************************************************
 //
 
-#ifndef PrimaryGeneratorMessenger_h
-#define PrimaryGeneratorMessenger_h 1
+#ifndef PRIMARYGENERATORMESSENGER_H
+#define PRIMARYGENERATORMESSENGER_H
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
+#include "globals.hh"
 
 class G4UIdirectory;
 class G4UIcommand;
@@ -41,31 +41,27 @@ class PrimaryGeneratorAction;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
-class PrimaryGeneratorMessenger: public G4UImessenger
+class PrimaryGeneratorMessenger : public G4UImessenger
 {
-public:
-  
-  PrimaryGeneratorMessenger(PrimaryGeneratorAction* gen);
-  virtual ~PrimaryGeneratorMessenger() override;
-    
-  void SetNewValue(G4UIcommand* command, G4String newValue) override;
+  public:
+    PrimaryGeneratorMessenger(PrimaryGeneratorAction* gen);
+    virtual ~PrimaryGeneratorMessenger() override;
 
-private:
-  
-  PrimaryGeneratorAction*  fGen;
+    void SetNewValue(G4UIcommand* command, G4String newValue) override;
 
-  G4UIdirectory*             fBeamDir;
-  G4UIcmdWithADoubleAndUnit* fKinECmd;
-  G4UIcmdWithADoubleAndUnit* fDECmd;
-  G4UIcmdWithADoubleAndUnit* fX0Cmd;
-  G4UIcmdWithADoubleAndUnit* fY0Cmd;
-  G4UIcmdWithADoubleAndUnit* fZ0Cmd;
-  G4UIcmdWithADoubleAndUnit* fDXCmd;
-  G4UIcmdWithADoubleAndUnit* fDYCmd;
-  G4UIcmdWithADoubleAndUnit* fDZCmd;
-  G4UIcmdWithAnInteger*      fVerboseCmd;
+  private:
+    PrimaryGeneratorAction* fGen;
 
+    G4UIdirectory* fBeamDir;
+    G4UIcmdWithADoubleAndUnit* fKinECmd;
+    G4UIcmdWithADoubleAndUnit* fDECmd;
+    G4UIcmdWithADoubleAndUnit* fX0Cmd;
+    G4UIcmdWithADoubleAndUnit* fY0Cmd;
+    G4UIcmdWithADoubleAndUnit* fZ0Cmd;
+    G4UIcmdWithADoubleAndUnit* fDXCmd;
+    G4UIcmdWithADoubleAndUnit* fDYCmd;
+    G4UIcmdWithADoubleAndUnit* fDZCmd;
+    G4UIcmdWithAnInteger* fVerboseCmd;
 };
 
 #endif
-

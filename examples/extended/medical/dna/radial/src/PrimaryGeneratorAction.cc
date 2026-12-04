@@ -39,6 +39,7 @@
 //
 
 #include "PrimaryGeneratorAction.hh"
+
 #include "DetectorConstruction.hh"
 
 #include "G4RunManager.hh"
@@ -63,16 +64,15 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction()
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  const DetectorConstruction* detectorConstruction =
-      static_cast<const DetectorConstruction*>
-      (G4RunManager::GetRunManager()->GetUserDetectorConstruction());
+  const DetectorConstruction* detectorConstruction = static_cast<const DetectorConstruction*>(
+    G4RunManager::GetRunManager()->GetUserDetectorConstruction());
 
   G4double cylindersLength = detectorConstruction->GetCylinderLength();
   G4double worldOffsetLength = detectorConstruction->GetWorldOffsetLength();
 
   G4double gunX = 0.0;
   G4double gunY = 0.0;
-  G4double gunZ = -0.5 * cylindersLength - worldOffsetLength ;
+  G4double gunZ = -0.5 * cylindersLength - worldOffsetLength;
 
   fParticleGun->SetParticlePosition(G4ThreeVector(gunX, gunY, gunZ));
 

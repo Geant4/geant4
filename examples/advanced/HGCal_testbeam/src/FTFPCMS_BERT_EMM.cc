@@ -25,21 +25,21 @@
 //
 #include "FTFPCMS_BERT_EMM.hh"
 
-#include "G4EmStandardPhysics.hh"
+#include "CMSHadronPhysicsFTFP_BERT.hh"
+
 #include "G4DecayPhysics.hh"
 #include "G4EmExtraPhysics.hh"
+#include "G4EmStandardPhysics.hh"
 #include "G4HadronElasticPhysics.hh"
+#include "G4HadronPhysicsFTFP_BERT.hh"
 #include "G4IonPhysics.hh"
 #include "G4NeutronTrackingCut.hh"
 #include "G4StoppingPhysics.hh"
 
-#include "G4HadronPhysicsFTFP_BERT.hh"
-#include "CMSHadronPhysicsFTFP_BERT.hh"
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-FTFPCMS_BERT_EMM::FTFPCMS_BERT_EMM(G4int ver) {
-
+FTFPCMS_BERT_EMM::FTFPCMS_BERT_EMM(G4int ver)
+{
   defaultCutValue = 0.7 * CLHEP::mm;
   SetVerboseLevel(ver);
 
@@ -77,4 +77,7 @@ FTFPCMS_BERT_EMM::~FTFPCMS_BERT_EMM() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void FTFPCMS_BERT_EMM::SetCuts() { SetCutsWithDefault(); }
+void FTFPCMS_BERT_EMM::SetCuts()
+{
+  SetCutsWithDefault();
+}

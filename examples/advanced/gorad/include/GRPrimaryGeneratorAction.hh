@@ -25,23 +25,29 @@
 //
 //  Gorad (Geant4 Open-source Radiation Analysis and Design)
 //
-//  Author : Makoto Asai (SLAC National Accelerator Laboratory)
+//  Author : Makoto Asai
+//           SLAC National Accelerator Laboratory and
+//           Thomas Jefferson National Accelerator Facility
 //
-//  Development of Gorad is funded by NASA Johnson Space Center (JSC)
-//  under the contract NNJ15HK11B.
+//  Development of Gorad is funded by
+//   - NASA Johnson Space Center (JSC) under the contract NNJ15HK11B
+//   - DOE SBIR under the contract DE-SC0020720
+//
+// ********************************************************************
+//
+// History
+//   September 8th, 2020 : first release
+//   November 5th, 2026  : second release
 //
 // ********************************************************************
 //
 // GRPrimaryGeneratorAction.hh
 //   Header file of Gorad primary generator action class
 //
-// History
-//   September 8th, 2020 : first implementation
-//
 // ********************************************************************
 
-#ifndef GRPrimaryGeneratorAction_h
-#define GRPrimaryGeneratorAction_h 1
+#ifndef GRPRIMARYGENERATORACTION_H
+#define GRPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
@@ -54,13 +60,13 @@ class G4ParticleDefinition;
 class GRPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
   public:
-    GRPrimaryGeneratorAction(G4bool,G4bool);
+    GRPrimaryGeneratorAction(G4bool, G4bool);
     virtual ~GRPrimaryGeneratorAction();
-    
+
     virtual void GeneratePrimaries(G4Event*);
- 
+
   private:
-    G4ParticleGun* fParticleGun;   
+    G4ParticleGun* fParticleGun;
     G4GeneralParticleSource* fParticleSource;
 };
 

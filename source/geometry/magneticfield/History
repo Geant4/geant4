@@ -6,6 +6,61 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-21 Gabriele Cosmo (field-V11-04-06)
+- Fixed G4BorisDriver::AccurateAdvance() to return false when integration
+  stops before reaching the requested curve length, so chord advancement
+  reports the actual distance advanced. Addressing problem report #2805.
+
+## 2026-11-03 Ivana Hrivnacova (field-V11-04-05)
+Optimise field propagation and add optional diagnostics:
+- Reuse FSAL endpoint derivatives across chord advances when the complete
+  retained field-track state is unchanged, and invalidate cached derivatives
+  when tracking starts or the equation or stepper changes.
+- Add G4FieldPropagationStats with optional per-thread counters for field and
+  RHS evaluations, integration and chord trials, reintegrations, interpolation
+  reuse and FSAL derivative reuse.
+- Reduce the chord-error calculation from two square roots to one.
+- Remove legacy integration-driver counters superseded by
+  G4FieldPropagationStats, and restrict endpoint-distance checks to
+  G4DEBUG_FIELD builds.
+- Add a standalone field-propagation benchmark suite under test/benchmarks,
+  covering the field examples, generic, FSAL and interpolation drivers in a
+  non-uniform magnetic field, and the multithreaded ParFullCMS workload. Include
+  repeatable baseline/comparison runs, propagation counters and trajectory
+  checks.
+  Developed with assistance from OpenAI Codex (GPT 5.6 Sol)
+
+## 2026-10-27 Gabriele Cosmo (field-V11-04-04)
+- Fixed out-of-bounds accesses in G4BogackiShampine45 and G4TsitourasRK45
+  DistChord() for six integration variables by sizing buffers for the full
+  state and preserving the initial time for the auxiliary step.
+  Addressing problem report #2790.
+
+## 2026-10-20 Juan Miguel Carceller (field-V11-04-03)
+- Give G4MonopoleEq.hh a unique header guard so it can be included together
+  with G4EqMagElectricField.hh without suppressing either declaration.
+
+## 2026-09-27 Ivana Hrivnacova (field-V11-04-02)
+Add explicit field integration driver selection:
+- Add a driver type to G4FieldParameters and expose it through the
+  /field/driverType UI command.
+- Support explicit selection of the integration, FSAL, and interpolation
+  drivers while retaining the existing stepper-based choice as the default.
+  Validate driver and stepper compatibility in G4FieldSetup.
+  Developed with assistance from OpenAI Codex.
+
+## 2026-09-14 Ivana Hrivnacova (field-V11-04-01)
+- Preserve concrete stepper types in G4FieldSetup:
+  Construct type-specific integration drivers for built-in field steppers
+  instead of instantiating their drivers with G4MagIntegratorStepper as
+  the template parameter.
+  - create G4IntegrationDriver<ConcreteStepper> for regular steppers
+  - retain type-specific FSAL driver construction
+  - use polymorphic fallback for user-provided steppers
+  - support both magnetic and electromagnetic field configurations
+  - correct driver ownership during repeated field updates
+  Developed with assistance from OpenAI Codex.
+
 ## 2026-02-19 Gabriele Cosmo (field-V11-04-00)
 - Fixed reported Coverity defect for restoring original stream precision in
   G4FieldManager::ReportBadEpsilonValue().
@@ -54,7 +109,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   - Extracted default parameters values as constexpr in new namespace 'G4FieldDefaults',
     so that they can be used in other classes as default parameters in functions
     declarations
-    - Replaced defalut values in 'G4FieldManager' and 'G4ChordFinder' with 
+    - Replaced defalut values in 'G4FieldManager' and 'G4ChordFinder' with
     'G4FieldDefaults' constants
   - Added functions for accessing the field, stepper and equation types
     using the enum types defined in 'G4FieldParameters':
@@ -64,7 +119,7 @@ It must **not** be used as a substitute for writing good git commit messages!
           virtual G4FieldType GetFieldType() const = 0;
        G4EquationOfMotion.hh:
           virtual G4EquationType GetEquationType() const { return kUserEquation; }
-    and their implementation in all derived classes defined in the magneticfield category  
+    and their implementation in all derived classes defined in the magneticfield category
   - Updated enums 'G4EquationType' and  'G4StepperType' with missing constants
     with a comment that these equations/templated steppers are not built by G4FieldBuilder
   - Renamed 'const G4String& G4DormandPrince745::StepperType() const;' in 'StepperTypeName'
@@ -128,7 +183,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   * Withdrew interim changes that made QSS the default method for full testing.
 
 ## 2023-05-26 Lucio Santi
-- Fixes for open issues: 
+- Fixes for open issues:
   * default values for QSS made stricter dQRel=0.001, dQMin=0.0001 (QSSDriver.icc)
     to improve behaviour in full experiment test
   * implemented missing DistChord method -- needed to enable stepping with Chord limit
@@ -157,8 +212,8 @@ It must **not** be used as a substitute for writing good git commit messages!
   in input parameters for steppers.
 
 ## 2023-01-09 Ben Morgan (field-V11-01-01)
-- Use PROJECT_ scoped _SOURCE/BINARY_DIR variables in place of CMAKE_ 
-  scope version to ease use of Geant4 as a CMake subproject. 
+- Use PROJECT_ scoped _SOURCE/BINARY_DIR variables in place of CMAKE_
+  scope version to ease use of Geant4 as a CMake subproject.
   - Fixes [GitHub PR #52](https://github.com/Geant4/geant4/pull/52)
 
 ## 2022-12-09 Laurie Nevay             (field-V11-01-00)
@@ -171,17 +226,17 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2022-11-14 John Apostolakis         (field-V11-00-04)
 - Revised G4FieldManager to ensure that epsilon_min / _max parameters
   are less than a 'maximum accepted' accuracy (now=0.02) to ensure robust
-  behaviour of the integration. Improved their Set methods, adding 
+  behaviour of the integration. Improved their Set methods, adding
    - warnings if min > max, with corrective behaviour,  and
    - a fatal exception in case of values outside the accepted range.
-   
+
   To cope with needs of legacy applications or existing needs for performance,
   the value of the 'ceiling' maximum accepted accuracy can be modified using
-  the new static method 
+  the new static method
        G4FieldManager::SetMaxAcceptedEpsilon( maxAccept, softFail);
   but must remain under or equal to a final ceiling currently of
        fMaxFinalEpsilon=0.03
-  
+
 ## 2022-11-10 Gabriele Cosmo (field-V11-00-03)
 - Fixed compilation warnings for implicit type conversions on macOS/XCode 14.1.
 

@@ -30,12 +30,12 @@
 
 #include "RunActionMessenger.hh"
 
+#include "RunAction.hh"
+
 #include "G4Tokenizer.hh"
 #include "G4UIcmdWithABool.hh"
 #include "G4UIcmdWithAnInteger.hh"
 #include "G4UIdirectory.hh"
-
-#include "RunAction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -93,17 +93,20 @@ RunActionMessenger::~RunActionMessenger()
 
 void RunActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fScanParamsCmd) {
+  if (command == fScanParamsCmd)
+  {
     G4Tokenizer next(newValue);
     G4int nbProjections = StoI(next());
     G4int nbSlices = StoI(next());
     G4int nbPixels = StoI(next());
     fRunAction->SetScanParameters(nbProjections, nbSlices, nbPixels);
   }
-  else if (command == resumeCmd) {
+  else if (command == resumeCmd)
+  {
     fRunAction->SetInterruptionFlag(resumeCmd->GetNewBoolValue(newValue));
   }
-  else if (command == resumeProjectionIndexCmd) {
+  else if (command == resumeProjectionIndexCmd)
+  {
     fRunAction->SetResumeProjectionIndex(resumeProjectionIndexCmd->GetNewIntValue(newValue));
   }
 }

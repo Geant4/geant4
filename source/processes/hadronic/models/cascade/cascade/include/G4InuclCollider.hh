@@ -50,6 +50,7 @@
 
 class G4CascadParticle;
 class G4ElementaryParticleCollider;
+class G4InuclNuclei;
 class G4IntraNucleiCascader;
 class G4InuclParticle;
 class G4KineticTrackVector;
@@ -84,6 +85,10 @@ class G4InuclCollider : public G4CascadeColliderBase
     G4bool photonuclearOkay(G4CollisionOutput& checkOutput) const;
 
   private:
+
+    // Check for unchanged target recoil from an elastic-like cascade trial
+    static G4bool elasticLikeNucleusTrial(const G4CollisionOutput& checkOutput,
+                                          G4int projectileType, const G4InuclNuclei& target);
 
     G4ElementaryParticleCollider* theElementaryParticleCollider;
     G4IntraNucleiCascader* theIntraNucleiCascader;

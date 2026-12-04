@@ -65,7 +65,8 @@ RunActionMessenger::~RunActionMessenger()
 
 void RunActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fFactoryCmd) {
+  if (command == fFactoryCmd)
+  {
     fRun->SetHistoName(newValue);
   }
 }

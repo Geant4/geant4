@@ -25,8 +25,8 @@
 //
 //
 
-#ifndef ActionInitialization_h
-#define ActionInitialization_h 1
+#ifndef ACTIONINITIALIZATION_H
+#define ACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
@@ -36,7 +36,7 @@ class ActionInitialization : public G4VUserActionInitialization
 {
   public:
     ActionInitialization(DetectorConstruction*);
-    ~ActionInitialization()  override;
+    ~ActionInitialization() override;
 
     void BuildForMaster() const override;
     void Build() const override;
@@ -46,5 +46,3 @@ class ActionInitialization : public G4VUserActionInitialization
 };
 
 #endif
-
-    

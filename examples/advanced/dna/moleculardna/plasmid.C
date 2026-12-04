@@ -29,6 +29,16 @@
 
   void BinLogX(TH1 * h);
 
+// Standard error of the mean of a sample of size n:
+//   s2 = sum of squared values, s = sum of values.
+// Two overloads preserve the exact integer vs. floating division of the caller.
+Double_t SEM(Float_t s2, Int_t s,   Long64_t n);
+Double_t SEM(Double_t s2, Double_t s, Long64_t n);
+
+// Relative error contribution of a yield: sqrt( (n*SD/total)^2 + (SD_dose/dose)^2 ).
+Double_t RelErr(Long64_t n, Double_t SD, Double_t total, Double_t SD_dose, Double_t dose);
+
+
   gROOT->Reset();
   gStyle->SetPalette(1);
   gROOT->SetStyle("Plain");
@@ -58,9 +68,9 @@
   TFile* f = TFile::Open(ifile);
 
   // Initialize Variables
-  Int_t EB, ES, OHB, OHS, HB, HS, FL;
-  Int_t total_EB, total_ES, total_OHB, total_OHS, total_HB, total_HS, total_FL;
-  Float_t total_EB2, total_ES2, total_OHB2, total_OHS2, total_HB2, total_HS2, total_FL2;
+  Int_t EB, ES, OHB, OHS, HB, HS;
+  Int_t total_EB, total_ES, total_OHB, total_OHS, total_HB, total_HS;
+  Float_t total_EB2, total_ES2, total_OHB2, total_OHS2, total_HB2, total_HS2;
   Float_t SD_EB, SD_ES, SD_OHB, SD_OHS, SD_HB, SD_HS;
   Float_t SD_SSB, SD_SSBp, SD_SSB2p, SD_sSSB, SD_SSBd, SD_SSBi, SD_SSBm;
   Float_t SD_DSB, SD_DSBp, SD_DSBpp, SD_sDSB, SD_DSBd, SD_DSBi, SD_DSBm, SD_DSBh;
@@ -191,7 +201,7 @@
     std::cout << "Not enough entries in the \"primary_source\" TTree (" << (long)number << " entries)\n";
     gApplication->Terminate(0);
   }
-  
+
   vector<pair<int, int64_t>> DSBBPID;
 
   // For reading species production
@@ -285,12 +295,12 @@
   }
 
   // Calculate the SEM
-  SD_EB = sqrt(abs(((total_EB2 / nentries) - pow(total_EB / nentries, 2))) / (nentries - 1));
-  SD_ES = sqrt(abs(((total_ES2 / nentries) - pow(total_ES / nentries, 2))) / (nentries - 1));
-  SD_OHB = sqrt(abs(((total_OHB2 / nentries) - pow(total_OHB / nentries, 2))) / (nentries - 1));
-  SD_OHS = sqrt(abs(((total_OHS2 / nentries) - pow(total_OHS / nentries, 2))) / (nentries - 1));
-  SD_HB = sqrt(abs(((total_HB2 / nentries) - pow(total_HB / nentries, 2))) / (nentries - 1));
-  SD_HS = sqrt(abs(((total_HS2 / nentries) - pow(total_HS / nentries, 2))) / (nentries - 1));
+  SD_EB = SEM(total_EB2, total_EB, nentries);
+  SD_ES = SEM(total_ES2, total_ES, nentries);
+  SD_OHB = SEM(total_OHB2, total_OHB, nentries);
+  SD_OHS = SEM(total_OHS2, total_OHS, nentries);
+  SD_HB = SEM(total_HB2, total_HB, nentries);
+  SD_HS = SEM(total_HS2, total_HS, nentries);
 
   // Read damage classification SSB, SSB+, 2SSB, DSB, DSB+, DSB++
   // As they have been defined in: Nikjoo, H., O’Neill, O., Goodhead, T., & Terrissol, M. 1997,
@@ -326,13 +336,13 @@
   }
 
   // Calculate the SEM
-  SD_SSB = sqrt(abs(((total_SSB2 / nentriesC) - pow(total_SSB / nentriesC, 2))) / (nentriesC - 1));
-  SD_SSBp = sqrt(abs(((total_SSBp2 / nentriesC) - pow(total_SSBp / nentriesC, 2))) / (nentriesC - 1));
-  SD_SSB2p = sqrt(abs(((total_SSB2p2 / nentriesC) - pow(total_SSB2p / nentriesC, 2))) / (nentriesC - 1));
+  SD_SSB = SEM(total_SSB2, total_SSB, nentriesC);
+  SD_SSBp = SEM(total_SSBp2, total_SSBp, nentriesC);
+  SD_SSB2p = SEM(total_SSB2p2, total_SSB2p, nentriesC);
 
-  SD_DSB = sqrt(abs(((total_DSB2 / nentriesC) - pow(total_DSB / nentriesC, 2))) / (nentriesC - 1));
-  SD_DSBp = sqrt(abs(((total_DSBp2 / nentriesC) - pow(total_DSBp / nentriesC, 2))) / (nentriesC - 1));
-  SD_DSBpp = sqrt(abs(((total_DSBpp2 / nentriesC) - pow(total_DSBpp / nentriesC, 2))) / (nentriesC - 1));
+  SD_DSB = SEM(total_DSB2, total_DSB, nentriesC);
+  SD_DSBp = SEM(total_DSBp2, total_DSBp, nentriesC);
+  SD_DSBpp = SEM(total_DSBpp2, total_DSBpp, nentriesC);
 
   // Read damage classification SSBd, SSBi, SSBm, DSBd, DSBi, DSBm, DSBh
   // As they have been defined in: Nikjoo, H., O’Neill, O., Goodhead, T., & Terrissol, M. 1997,
@@ -391,34 +401,34 @@
   }
 
   // Calculate the SEM
-  SD_sSSB = sqrt(abs(((total_sSSB2 / nentriesS) - pow(total_sSSB / nentriesS, 2))) / (nentriesS - 1));
-  SD_SSBd = sqrt(abs(((total_SSBd2 / nentriesS) - pow(total_SSBd / nentriesS, 2))) / (nentriesS - 1));
-  SD_SSBi = sqrt(abs(((total_SSBi2 / nentriesS) - pow(total_SSBi / nentriesS, 2))) / (nentriesS - 1));
-  SD_SSBm = sqrt(abs(((total_SSBm2 / nentriesS) - pow(total_SSBm / nentriesS, 2))) / (nentriesS - 1));
+  SD_sSSB = SEM(total_sSSB2, total_sSSB, nentriesS);
+  SD_SSBd = SEM(total_SSBd2, total_SSBd, nentriesS);
+  SD_SSBi = SEM(total_SSBi2, total_SSBi, nentriesS);
+  SD_SSBm = SEM(total_SSBm2, total_SSBm, nentriesS);
 
-  SD_sDSB = sqrt(abs(((total_sDSB2 / nentriesS) - pow(total_sDSB / nentriesS, 2))) / (nentriesS - 1));
-  SD_DSBd = sqrt(abs(((total_DSBd2 / nentriesS) - pow(total_DSBd / nentriesS, 2))) / (nentriesS - 1));
-  SD_DSBi = sqrt(abs(((total_DSBi2 / nentriesS) - pow(total_DSBi / nentriesS, 2))) / (nentriesS - 1));
-  SD_DSBm = sqrt(abs(((total_DSBm2 / nentriesS) - pow(total_DSBm / nentriesS, 2))) / (nentriesS - 1));
-  SD_DSBh = sqrt(abs(((total_DSBh2 / nentriesS) - pow(total_DSBh / nentriesS, 2))) / (nentriesS - 1));
+  SD_sDSB = SEM(total_sDSB2, total_sDSB, nentriesS);
+  SD_DSBd = SEM(total_DSBd2, total_DSBd, nentriesS);
+  SD_DSBi = SEM(total_DSBi2, total_DSBi, nentriesS);
+  SD_DSBm = SEM(total_DSBm2, total_DSBm, nentriesS);
+  SD_DSBh = SEM(total_DSBh2, total_DSBh, nentriesS);
 
   // Measure the Deposited Energy in the whole volume that includes DNA chain
   Long64_t totnentries =0;
-  tree = (TTree*)f->Get("tuples/chromosome_hits");
-  tree->SetBranchAddress("e_chromosome_kev", &EnergyDeposited_eV);
-  nentries = tree->GetEntries();
-  totnentries+=nentries;
-  for (int i = 0; i < nentries; i++) {
+  tree = (TTree *) f->Get("tuples/chromosome_hits");
+  tree->SetBranchAddress("e_chromosome_kev",&EnergyDeposited_eV);
+  Long64_t nentriesD = tree->GetEntries();
+  totnentries+=nentriesD;
+  for(int i = 0;i<nentriesD;i++){
     tree->GetEntry(i);
-    acc_edep += EnergyDeposited_eV * 1e3;
-    acc_edep2 += EnergyDeposited_eV * EnergyDeposited_eV * 1e6;
+    acc_edep += EnergyDeposited_eV *1e3;
+    acc_edep2 += EnergyDeposited_eV *EnergyDeposited_eV *1e6;
   }
-  
+
   // Close the root file to free space
   f->Close();
   // Calculate the absorbed dose
   dose = acc_edep * eVtoJ / mass;
-  SD_dose = sqrt(abs(((acc_edep2 / totnentries) - pow(acc_edep / totnentries,2)))/(totnentries -1))* eVtoJ / mass;
+  SD_dose = SEM(acc_edep2, acc_edep, totnentries)* eVtoJ / mass;
 
   double norm = 1;
   // Calculate the yields, together with their error
@@ -429,11 +439,11 @@
   HB_yield = (Double_t)total_HB / dose / Nbp;
   HS_yield = (Double_t)total_HS / dose / Nbp;
 
-  if(0<total_EB )SD_EB_yield  = total_EB  / dose / Nbp * sqrt(pow(SD_EB  /total_EB  ,2)+pow(SD_dose/dose,2))/EB_yield ;
-  if(0<total_ES )SD_ES_yield  = total_ES  / dose / Nbp * sqrt(pow(SD_ES  /total_ES  ,2)+pow(SD_dose/dose,2))/ES_yield ;
-  if(0<total_OHB)SD_OHB_yield = total_OHB / dose / Nbp * sqrt(pow(SD_OHB /total_OHB ,2)+pow(SD_dose/dose,2))/OHB_yield;
-  if(0<total_OHS)SD_OHS_yield = total_OHS / dose / Nbp * sqrt(pow(SD_OHS /total_OHS ,2)+pow(SD_dose/dose,2))/OHS_yield;
-  if(0<total_HB )SD_HB_yield  = total_HB  / dose / Nbp * sqrt(pow(SD_HB  /total_HB  ,2)+pow(SD_dose/dose,2))/HB_yield ;
+  if(0<total_EB )SD_EB_yield  = EB_yield * RelErr(nentries, SD_EB, total_EB, SD_dose, dose)/EB_yield ;
+  if(0<total_ES )SD_ES_yield  = ES_yield * RelErr(nentries, SD_ES, total_ES, SD_dose, dose)/ES_yield ;
+  if(0<total_OHB)SD_OHB_yield = OHB_yield * RelErr(nentries, SD_OHB, total_OHB, SD_dose, dose)/OHB_yield;
+  if(0<total_OHS)SD_OHS_yield = OHS_yield * RelErr(nentries, SD_OHS, total_OHS, SD_dose, dose)/OHS_yield;
+  if(0<total_HB )SD_HB_yield  = HB_yield * RelErr(nentries, SD_HB, total_HB, SD_dose, dose)/HB_yield ;
   if(0<total_HS )SD_HS_yield  = total_HS  / dose / Nbp * sqrt(pow(SD_HS  /total_HS  ,2)+pow(SD_dose/dose,2))/HS_yield ;
   //Previous method
   //SD_EB_yield = SD_EB / dose / Nbp;
@@ -451,12 +461,12 @@
   DSBp_yield = (Double_t)norm * total_DSBp / dose / Nbp;
   DSBpp_yield = (Double_t)norm * total_DSBpp / dose / Nbp;
 
-  if(0<total_SSB  )SD_SSB_yield   = norm * total_SSB   / dose / Nbp * sqrt(pow(SD_SSB   /total_SSB   ,2)+pow(SD_dose/dose,2))/SSB_yield  ;
-  if(0<total_SSBp )SD_SSBp_yield  = norm * total_SSBp  / dose / Nbp * sqrt(pow(SD_SSBp  /total_SSBp  ,2)+pow(SD_dose/dose,2))/SSBp_yield ;
-  if(0<total_SSB2p)SD_SSB2p_yield = norm * total_SSB2p / dose / Nbp * sqrt(pow(SD_SSB2p /total_SSB2p ,2)+pow(SD_dose/dose,2))/SSB2p_yield;
-  if(0<total_DSB  )SD_DSB_yield   = norm * total_DSB   / dose / Nbp * sqrt(pow(SD_DSB   /total_DSB   ,2)+pow(SD_dose/dose,2))/DSB_yield  ;
-  if(0<total_DSBp )SD_DSBp_yield  = norm * total_DSBp  / dose / Nbp * sqrt(pow(SD_DSBp  /total_DSBp  ,2)+pow(SD_dose/dose,2))/DSBp_yield ;
-  if(0<total_DSBpp)SD_DSBpp_yield = norm * total_DSBpp / dose / Nbp * sqrt(pow(SD_DSBpp /total_DSBpp ,2)+pow(SD_dose/dose,2))/DSBpp_yield;
+  if(0<total_SSB  )SD_SSB_yield   = SSB_yield * RelErr(nentriesC, SD_SSB, total_SSB, SD_dose, dose)/SSB_yield  ;
+  if(0<total_SSBp )SD_SSBp_yield  = SSBp_yield * RelErr(nentriesC, SD_SSBp, total_SSBp, SD_dose, dose)/SSBp_yield ;
+  if(0<total_SSB2p)SD_SSB2p_yield = SSB2p_yield * RelErr(nentriesC, SD_SSB2p, total_SSB2p, SD_dose, dose)/SSB2p_yield;
+  if(0<total_DSB  )SD_DSB_yield   = DSB_yield * RelErr(nentriesC, SD_DSB, total_DSB, SD_dose, dose)/DSB_yield  ;
+  if(0<total_DSBp )SD_DSBp_yield  = DSBp_yield * RelErr(nentriesC, SD_DSBp, total_DSBp, SD_dose, dose)/DSBp_yield ;
+  if(0<total_DSBpp)SD_DSBpp_yield = DSBpp_yield * RelErr(nentriesC, SD_DSBpp, total_DSBpp, SD_dose, dose)/DSBpp_yield;
   //Previous method
   //SD_SSB_yield = norm * SD_SSB / dose / Nbp;
   //SD_SSBp_yield = norm * SD_SSBp / dose / Nbp;
@@ -476,15 +486,15 @@
   DSBm_yield = (Double_t)norm * total_DSBm / dose / Nbp;
   DSBh_yield = (Double_t)norm * total_DSBh / dose / Nbp;
 
-  if(0<total_sSSB)SD_sSSB_yield = norm * total_sSSB/ dose / Nbp* sqrt(pow(SD_sSSB /total_sSSB,2)+pow(SD_dose/dose,2))/sSSB_yield;
-  if(0<total_SSBi)SD_SSBi_yield = norm * total_SSBi/ dose / Nbp* sqrt(pow(SD_SSBi /total_SSBi,2)+pow(SD_dose/dose,2))/SSBi_yield;
-  if(0<total_SSBd)SD_SSBd_yield = norm * total_SSBd/ dose / Nbp* sqrt(pow(SD_SSBd /total_SSBd,2)+pow(SD_dose/dose,2))/SSBd_yield;
-  if(0<total_SSBm)SD_SSBm_yield = norm * total_SSBm/ dose / Nbp* sqrt(pow(SD_SSBm /total_SSBm,2)+pow(SD_dose/dose,2))/SSBm_yield;
-  if(0<total_sDSB)SD_sDSB_yield = norm * total_sDSB/ dose / Nbp* sqrt(pow(SD_sDSB /total_sDSB,2)+pow(SD_dose/dose,2))/sDSB_yield;
-  if(0<total_DSBi)SD_DSBi_yield = norm * total_DSBi/ dose / Nbp* sqrt(pow(SD_DSBi /total_DSBi,2)+pow(SD_dose/dose,2))/DSBi_yield;
-  if(0<total_DSBd)SD_DSBd_yield = norm * total_DSBd/ dose / Nbp* sqrt(pow(SD_DSBd /total_DSBd,2)+pow(SD_dose/dose,2))/DSBd_yield;
-  if(0<total_DSBm)SD_DSBm_yield = norm * total_DSBm/ dose / Nbp* sqrt(pow(SD_DSBm /total_DSBm,2)+pow(SD_dose/dose,2))/DSBm_yield;
-  if(0<total_DSBh)SD_DSBh_yield = norm * total_DSBh/ dose / Nbp* sqrt(pow(SD_DSBh /total_DSBh,2)+pow(SD_dose/dose,2))/DSBh_yield;
+  if(0<total_sSSB)SD_sSSB_yield = sSSB_yield * RelErr(nentriesS, SD_sSSB, total_sSSB, SD_dose, dose)/sSSB_yield;
+  if(0<total_SSBi)SD_SSBi_yield = SSBi_yield * RelErr(nentriesS, SD_SSBi, total_SSBi, SD_dose, dose)/SSBi_yield;
+  if(0<total_SSBd)SD_SSBd_yield = SSBd_yield * RelErr(nentriesS, SD_SSBd, total_SSBd, SD_dose, dose)/SSBd_yield;
+  if(0<total_SSBm)SD_SSBm_yield = SSBm_yield * RelErr(nentriesS, SD_SSBm, total_SSBm, SD_dose, dose)/SSBm_yield;
+  if(0<total_sDSB)SD_sDSB_yield = sDSB_yield * RelErr(nentriesS, SD_sDSB, total_sDSB, SD_dose, dose)/sDSB_yield;
+  if(0<total_DSBi)SD_DSBi_yield = DSBi_yield * RelErr(nentriesS, SD_DSBi, total_DSBi, SD_dose, dose)/DSBi_yield;
+  if(0<total_DSBd)SD_DSBd_yield = DSBd_yield * RelErr(nentriesS, SD_DSBd, total_DSBd, SD_dose, dose)/DSBd_yield;
+  if(0<total_DSBm)SD_DSBm_yield = DSBm_yield * RelErr(nentriesS, SD_DSBm, total_DSBm, SD_dose, dose)/DSBm_yield;
+  if(0<total_DSBh)SD_DSBh_yield = DSBh_yield * RelErr(nentriesS, SD_DSBh, total_DSBh, SD_dose, dose)/DSBh_yield;
   //Previous method
   //SD_sSSB_yield = norm * SD_sSSB / dose / Nbp;
   //SD_SSBi_yield = norm * SD_SSBi / dose / Nbp;
@@ -631,4 +641,29 @@ void BinLogX(TH1* h)
   }
   axis->Set(bins, new_bins);
   delete[] new_bins;
+}
+
+//==============================================================================//
+//                           HELPER FUNCTION DEFINITIONS                         //
+//==============================================================================//
+
+// Standard error of the mean: sqrt( abs( (s2/n - ((double)s/n)^2) ) / (n-1) )
+// The sum s is cast to Double_t before dividing (as in the original macro),
+// while s2 retains its original type so the s2/n division keeps the same
+// float vs. double behaviour of the caller.
+Double_t SEM(Float_t s2, Int_t s, Long64_t n) {
+  return sqrt(abs(((s2 / n) - pow((Double_t) s / n, 2))) / (n - 1));
+}
+Double_t SEM(Double_t s2, Double_t s, Long64_t n) {
+  return sqrt(abs(((s2 / n) - pow(s / n, 2))) / (n - 1));
+}
+
+// Relative error of a yield: sqrt( (n*SD/total)^2 + (SD_dose/dose)^2 )
+// The factor n reproduces the original formula (SDs are SEMs already scaled by 1/sqrt(n),
+// so multiplying by n reconstructs the standard deviation).
+// The n*SD/total term is computed in Float_t to reproduce the original macro, which
+// multiplies/divides the Float_t SD and Int_t total variables in single precision.
+Double_t RelErr(Long64_t n, Double_t SD, Double_t total, Double_t SD_dose, Double_t dose) {
+  Float_t term = n * (Float_t) SD / (Int_t) total;
+  return sqrt(pow(term, 2) + pow(SD_dose / dose, 2));
 }

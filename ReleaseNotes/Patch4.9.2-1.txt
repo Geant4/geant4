@@ -55,12 +55,12 @@ List of fixes included in this public patch since the public release 9.2:
       DNA charge change processes.
     + Added protections against FPE in G4hLowEnergyLoss.
     + Fixes problem report 953 (also report in Hypernews EM forum #893).
-    + Fixed bug for ICRU73 ion model. 
+    + Fixed bug for ICRU73 ion model.
 
   o Materials:
     ---------
     + G4MaterialStoppingICRU73: added 4 missing materials from ICRU'73.
-    + G4SimpleMaterialStoppingICRU73: fixed typo in density of Mo. 
+    + G4SimpleMaterialStoppingICRU73: fixed typo in density of Mo.
 
   o Hadronic Processes:
     ------------------
@@ -138,7 +138,7 @@ List of fixes included in this public patch since the public release 9.2:
         built-in surface check for placement and parameterised volumes.
         By default the overlap check is off. To activate it, use call to the
         parser 'SetOverlapCheck(true)' before reading the GDML file.
-        Required for resolving overlap issues fixed above. 
+        Required for resolving overlap issues fixed above.
 
   o Particles:
     ---------
@@ -201,7 +201,7 @@ List of fixes included in this public patch since the public release 9.2:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 9.2
   o  Technical notes distributed for release 9.2 are also applicable and

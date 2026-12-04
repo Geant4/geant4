@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -35,16 +35,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -160,7 +156,6 @@ Min kinetic energy for tables                      10 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -222,16 +217,17 @@ Screening factor                                   1
 =======================================================================
 Fluorescence enabled                               1
 Directory in G4LEDATA for fluorescence data files  fluor
-Auger electron cascade enabled                     0
+Auger electron cascade enabled                     1
 PIXE atomic de-excitation enabled                  0
-De-excitation module ignores cuts                  0
+De-excitation module ignores cuts                  1
 Type of PIXE cross section for hadrons             Empirical
 Type of PIXE cross section for e+-                 Livermore
 =======================================================================
 
 ### ===  Deexcitation model UAtomDeexcitation is activated for 1 region:
-          DefaultRegionForTheWorld  1  0  0
-### ===  Ignore cuts flag:   0
+          DefaultRegionForTheWorld  1  1  0
+### ===  Auger flag: 1
+### ===  Ignore cuts flag:   1
 
 phot:  for gamma SubType=12 BuildTable=0
       LambdaPrime table from 200 keV to 100 TeV in 174 bins 
@@ -358,6 +354,46 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
 nuclearStopping:  for GenericIon SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+======================================================================
+======          Radioactive Decay Physics Parameters           =======
+======================================================================
+min MeanLife (from G4NuclideTable)                1 ns 
+Max life time (from G4DeexPrecoParameters)        1000 ps 
+Internal e- conversion flag                       1
+Stored internal conversion coefficients           1
+Enabled atomic relaxation mode                    1
+Enable correlated gamma emission                  0
+Max 2J for sampling of angular correlations       10
+Atomic de-excitation enabled                      1
+Auger electron emission enabled                   1
+Check EM cuts disabled for atomic de-excitation   1
+Use Bearden atomic level energies                 0
+Use ANSTO fluorescence model                      0
+Threshold for very long decay time at rest        1 y  
+======================================================================
+
+====================================================================
+                  HADRONIC PROCESSES SUMMARY (verbose level 1)
+-------------------------------------------------------------------------
+                           Hadronic Processes for GenericIon
+  Process: RadioactiveDecay
+
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+nuclearStopping:  for He3 SubType=8 BuildTable=0
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+   ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
 
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -375,6 +411,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
 nuclearStopping:  for alpha SubType=8 BuildTable=0
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
    ICRU49NucStopping : Emin=    0 eV  Emax=    1 MeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV  deltaVI
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV  deltaVI
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV  deltaVI
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -401,6 +476,32 @@ hPairProd:  for anti_proton  XStype:1  SubType=4
       Sampling table 17x1001, from 7.50618 GeV to 100 TeV 
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
            hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV  deltaVI
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV  deltaVI
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -558,6 +659,32 @@ hPairProd:  for pi-  XStype:1  SubType=4
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
            hPairProd : Emin=    0 eV  Emax=  100 TeV  ModifiedMephi
 
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.05 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV  deltaVI
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV  deltaVI
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 10 eV  to 100 TeV in 260 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.1, 0.02 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV  deltaVI
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV  deltaVI
+
 ========= Table of registered couples ============================
 
 Index : 0     used in the geometry : Yes
@@ -623,8 +750,8 @@ Run 0 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001721s Sys=0.000000s
-	  User TOT = 0	  Real TOT = 0.00187198
+  User=0.000000s Real=0.002945s Sys=0.000000s
+	  User TOT = 0	  Real TOT = 0.00308149
  Summary of Run 0 :
 /run/geometryModified
 
@@ -693,8 +820,8 @@ Run 1 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.001076s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.00301902
+  User=0.000000s Real=0.002191s Sys=0.010000s
+	  User TOT = 0	  Real TOT = 0.00535195
  Summary of Run 1 :
 /run/geometryModified
 
@@ -763,8 +890,8 @@ Run 2 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001142s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.00423153
+  User=0.000000s Real=0.001924s Sys=0.000000s
+	  User TOT = 0	  Real TOT = 0.00734838
  Summary of Run 2 :
 /run/geometryModified
 
@@ -833,8 +960,8 @@ Run 3 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001053s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.00535508
+  User=0.000000s Real=0.001676s Sys=0.000000s
+	  User TOT = 0	  Real TOT = 0.00911495
  Summary of Run 3 :
 /run/geometryModified
 
@@ -903,8 +1030,8 @@ Run 4 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001070s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.00649618
+  User=0.010000s Real=0.001977s Sys=0.000000s
+	  User TOT = 0.01	  Real TOT = 0.011163
  Summary of Run 4 :
 /run/geometryModified
 
@@ -973,8 +1100,8 @@ Run 5 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001001s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.00757074
+  User=0.000000s Real=0.002217s Sys=0.000000s
+	  User TOT = 0.01	  Real TOT = 0.0134611
  Summary of Run 5 :
 /run/geometryModified
 
@@ -1043,8 +1170,8 @@ Run 6 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001381s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.00901505
+  User=0.000000s Real=0.001981s Sys=0.000000s
+	  User TOT = 0.01	  Real TOT = 0.0155128
  Summary of Run 6 :
 /run/geometryModified
 
@@ -1113,8 +1240,8 @@ Run 7 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001007s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0100924
+  User=0.000000s Real=0.001625s Sys=0.000000s
+	  User TOT = 0.01	  Real TOT = 0.0172106
  Summary of Run 7 :
 /run/geometryModified
 
@@ -1183,8 +1310,8 @@ Run 8 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000918s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.011078
+  User=0.000000s Real=0.001811s Sys=0.000000s
+	  User TOT = 0.01	  Real TOT = 0.0190911
  Summary of Run 8 :
 /run/geometryModified
 
@@ -1253,8 +1380,8 @@ Run 9 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001009s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0121489
+  User=0.010000s Real=0.001923s Sys=0.000000s
+	  User TOT = 0.02	  Real TOT = 0.0210885
  Summary of Run 9 :
 /run/geometryModified
 
@@ -1323,8 +1450,8 @@ Run 10 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000926s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0131432
+  User=0.000000s Real=0.001801s Sys=0.000000s
+	  User TOT = 0.02	  Real TOT = 0.0229591
  Summary of Run 10 :
 /run/geometryModified
 
@@ -1393,8 +1520,8 @@ Run 11 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000933s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0141378
+  User=0.000000s Real=0.001722s Sys=0.000000s
+	  User TOT = 0.02	  Real TOT = 0.0247645
  Summary of Run 11 :
 /run/geometryModified
 
@@ -1463,8 +1590,8 @@ Run 12 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000956s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.015156
+  User=0.000000s Real=0.001507s Sys=0.000000s
+	  User TOT = 0.02	  Real TOT = 0.02635
  Summary of Run 12 :
 /run/geometryModified
 
@@ -1533,8 +1660,8 @@ Run 13 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000969s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0161907
+  User=0.000000s Real=0.001646s Sys=0.000000s
+	  User TOT = 0.02	  Real TOT = 0.028062
  Summary of Run 13 :
 /run/geometryModified
 
@@ -1603,8 +1730,8 @@ Run 14 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001052s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0173092
+  User=0.010000s Real=0.002174s Sys=0.000000s
+	  User TOT = 0.03	  Real TOT = 0.0303184
  Summary of Run 14 :
 /run/geometryModified
 
@@ -1673,8 +1800,8 @@ Run 15 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001063s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0184355
+  User=0.000000s Real=0.001926s Sys=0.000000s
+	  User TOT = 0.03	  Real TOT = 0.032315
  Summary of Run 15 :
 /run/geometryModified
 
@@ -1743,8 +1870,8 @@ Run 16 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001031s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0195409
+  User=0.000000s Real=0.002656s Sys=0.010000s
+	  User TOT = 0.03	  Real TOT = 0.0350422
  Summary of Run 16 :
 /run/geometryModified
 
@@ -1813,8 +1940,8 @@ Run 17 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001413s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0210339
+  User=0.000000s Real=0.002166s Sys=0.000000s
+	  User TOT = 0.03	  Real TOT = 0.0372748
  Summary of Run 17 :
 /run/geometryModified
 
@@ -1883,8 +2010,8 @@ Run 18 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001118s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0222257
+  User=0.000000s Real=0.001952s Sys=0.000000s
+	  User TOT = 0.03	  Real TOT = 0.0392958
  Summary of Run 18 :
 /run/geometryModified
 
@@ -1953,8 +2080,8 @@ Run 19 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001070s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0233637
+  User=0.000000s Real=0.002064s Sys=0.000000s
+	  User TOT = 0.03	  Real TOT = 0.0414343
  Summary of Run 19 :
 /run/geometryModified
 
@@ -2023,8 +2150,8 @@ Run 20 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000985s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0244162
+  User=0.000000s Real=0.001800s Sys=0.000000s
+	  User TOT = 0.03	  Real TOT = 0.0433092
  Summary of Run 20 :
 /run/geometryModified
 
@@ -2093,8 +2220,8 @@ Run 21 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001472s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0259526
+  User=0.000000s Real=0.002067s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.0454443
  Summary of Run 21 :
 /run/geometryModified
 
@@ -2163,8 +2290,8 @@ Run 22 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000835s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0268629
+  User=0.000000s Real=0.002165s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.0476781
  Summary of Run 22 :
 /run/geometryModified
 
@@ -2233,8 +2360,8 @@ Run 23 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001014s Sys=0.010000s
-	  User TOT = 0.01	  Real TOT = 0.0279415
+  User=0.000000s Real=0.001433s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.0491776
  Summary of Run 23 :
 /run/geometryModified
 
@@ -2303,8 +2430,8 @@ Run 24 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000980s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0290006
+  User=0.000000s Real=0.001620s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.0508724
  Summary of Run 24 :
 /run/geometryModified
 
@@ -2373,8 +2500,8 @@ Run 25 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001005s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0300694
+  User=0.000000s Real=0.002165s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.0531222
  Summary of Run 25 :
 /run/geometryModified
 
@@ -2443,8 +2570,8 @@ Run 26 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001184s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0313201
+  User=0.000000s Real=0.002227s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.0554274
  Summary of Run 26 :
 /run/geometryModified
 
@@ -2513,8 +2640,8 @@ Run 27 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000939s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0323285
+  User=0.000000s Real=0.001925s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.057426
  Summary of Run 27 :
 /run/geometryModified
 
@@ -2583,8 +2710,8 @@ Run 28 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000897s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0332865
+  User=0.000000s Real=0.002002s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.0595115
  Summary of Run 28 :
 /run/geometryModified
 
@@ -2653,8 +2780,8 @@ Run 29 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000936s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0342862
+  User=0.000000s Real=0.002314s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.061897
  Summary of Run 29 :
 /run/geometryModified
 
@@ -2723,8 +2850,8 @@ Run 30 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001142s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0355064
+  User=0.000000s Real=0.001953s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.0639346
  Summary of Run 30 :
 /run/geometryModified
 
@@ -2793,8 +2920,8 @@ Run 31 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001015s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0365854
+  User=0.000000s Real=0.002117s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.0661378
  Summary of Run 31 :
 /run/geometryModified
 
@@ -2863,8 +2990,8 @@ Run 32 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000913s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0375655
+  User=0.000000s Real=0.002164s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.0683759
  Summary of Run 32 :
 /run/geometryModified
 
@@ -2933,8 +3060,8 @@ Run 33 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000754s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0383803
+  User=0.000000s Real=0.001797s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.0702487
  Summary of Run 33 :
 /run/geometryModified
 
@@ -3003,8 +3130,8 @@ Run 34 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000873s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0393145
+  User=0.000000s Real=0.001691s Sys=0.010000s
+	  User TOT = 0.04	  Real TOT = 0.0720115
  Summary of Run 34 :
 /run/geometryModified
 
@@ -3073,8 +3200,8 @@ Run 35 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000898s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0402738
+  User=0.000000s Real=0.002079s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.0741651
  Summary of Run 35 :
 /run/geometryModified
 
@@ -3143,8 +3270,8 @@ Run 36 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000842s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.041177
+  User=0.000000s Real=0.001869s Sys=0.000000s
+	  User TOT = 0.04	  Real TOT = 0.0761028
  Summary of Run 36 :
 /run/geometryModified
 
@@ -3213,8 +3340,8 @@ Run 37 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000880s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0421244
+  User=0.010000s Real=0.001761s Sys=0.000000s
+	  User TOT = 0.05	  Real TOT = 0.0779373
  Summary of Run 37 :
 /run/geometryModified
 
@@ -3283,8 +3410,8 @@ Run 38 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000977s Sys=0.000000s
-	  User TOT = 0.01	  Real TOT = 0.0431922
+  User=0.000000s Real=0.001864s Sys=0.000000s
+	  User TOT = 0.05	  Real TOT = 0.0798673
  Summary of Run 38 :
 /run/geometryModified
 
@@ -3353,8 +3480,8 @@ Run 39 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.001169s Sys=0.000000s
-	  User TOT = 0.02	  Real TOT = 0.0444245
+  User=0.000000s Real=0.002030s Sys=0.000000s
+	  User TOT = 0.05	  Real TOT = 0.0819672
  Summary of Run 39 :
 /run/geometryModified
 
@@ -3423,8 +3550,8 @@ Run 40 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000995s Sys=0.000000s
-	  User TOT = 0.02	  Real TOT = 0.045487
+  User=0.000000s Real=0.002406s Sys=0.000000s
+	  User TOT = 0.05	  Real TOT = 0.0844433
  Summary of Run 40 :
 /run/geometryModified
 
@@ -3493,8 +3620,8 @@ Run 41 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001213s Sys=0.000000s
-	  User TOT = 0.02	  Real TOT = 0.0467637
+  User=0.010000s Real=0.001672s Sys=0.000000s
+	  User TOT = 0.06	  Real TOT = 0.08618
  Summary of Run 41 :
 /run/geometryModified
 
@@ -3563,8 +3690,8 @@ Run 42 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000983s Sys=0.000000s
-	  User TOT = 0.02	  Real TOT = 0.047811
+  User=0.000000s Real=0.001748s Sys=0.000000s
+	  User TOT = 0.06	  Real TOT = 0.0880103
  Summary of Run 42 :
 /run/geometryModified
 
@@ -3633,8 +3760,8 @@ Run 43 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001029s Sys=0.000000s
-	  User TOT = 0.02	  Real TOT = 0.0489092
+  User=0.000000s Real=0.001796s Sys=0.000000s
+	  User TOT = 0.06	  Real TOT = 0.089886
  Summary of Run 43 :
 /run/geometryModified
 
@@ -3703,8 +3830,8 @@ Run 44 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000955s Sys=0.000000s
-	  User TOT = 0.02	  Real TOT = 0.0499324
+  User=0.000000s Real=0.001564s Sys=0.000000s
+	  User TOT = 0.06	  Real TOT = 0.0915174
  Summary of Run 44 :
 /run/geometryModified
 
@@ -3773,8 +3900,8 @@ Run 45 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000943s Sys=0.000000s
-	  User TOT = 0.02	  Real TOT = 0.0509384
+  User=0.000000s Real=0.002104s Sys=0.000000s
+	  User TOT = 0.06	  Real TOT = 0.0936905
  Summary of Run 45 :
 /run/geometryModified
 
@@ -3843,8 +3970,8 @@ Run 46 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001109s Sys=0.000000s
-	  User TOT = 0.02	  Real TOT = 0.0521152
+  User=0.010000s Real=0.001705s Sys=0.000000s
+	  User TOT = 0.07	  Real TOT = 0.0954692
  Summary of Run 46 :
 /run/geometryModified
 
@@ -3913,8 +4040,8 @@ Run 47 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000959s Sys=0.000000s
-	  User TOT = 0.02	  Real TOT = 0.0531415
+  User=0.000000s Real=0.001707s Sys=0.000000s
+	  User TOT = 0.07	  Real TOT = 0.0972458
  Summary of Run 47 :
 /run/geometryModified
 
@@ -3983,8 +4110,8 @@ Run 48 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000827s Sys=0.000000s
-	  User TOT = 0.02	  Real TOT = 0.0540348
+  User=0.000000s Real=0.002327s Sys=0.000000s
+	  User TOT = 0.07	  Real TOT = 0.0996471
  Summary of Run 48 :
 /run/geometryModified
 
@@ -4053,8 +4180,8 @@ Run 49 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000909s Sys=0.000000s
-	  User TOT = 0.02	  Real TOT = 0.0550069
+  User=0.000000s Real=0.001732s Sys=0.000000s
+	  User TOT = 0.07	  Real TOT = 0.101454
  Summary of Run 49 :
 /run/geometryModified
 
@@ -4123,8 +4250,8 @@ Run 50 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.000975s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0560526
+  User=0.000000s Real=0.001995s Sys=0.000000s
+	  User TOT = 0.07	  Real TOT = 0.103522
  Summary of Run 50 :
 /run/geometryModified
 
@@ -4193,8 +4320,8 @@ Run 51 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000937s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0570502
+  User=0.000000s Real=0.001781s Sys=0.000000s
+	  User TOT = 0.07	  Real TOT = 0.105385
  Summary of Run 51 :
 /run/geometryModified
 
@@ -4263,8 +4390,8 @@ Run 52 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000802s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0579192
+  User=0.000000s Real=0.001355s Sys=0.000000s
+	  User TOT = 0.07	  Real TOT = 0.106814
  Summary of Run 52 :
 /run/geometryModified
 
@@ -4333,8 +4460,8 @@ Run 53 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000823s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0588248
+  User=0.010000s Real=0.001798s Sys=0.000000s
+	  User TOT = 0.08	  Real TOT = 0.10868
  Summary of Run 53 :
 /run/geometryModified
 
@@ -4403,8 +4530,8 @@ Run 54 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001047s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0599364
+  User=0.000000s Real=0.001534s Sys=0.000000s
+	  User TOT = 0.08	  Real TOT = 0.110289
  Summary of Run 54 :
 /run/geometryModified
 
@@ -4473,8 +4600,8 @@ Run 55 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001024s Sys=0.010000s
-	  User TOT = 0.03	  Real TOT = 0.0610246
+  User=0.000000s Real=0.001773s Sys=0.000000s
+	  User TOT = 0.08	  Real TOT = 0.11213
  Summary of Run 55 :
 /run/geometryModified
 
@@ -4543,8 +4670,8 @@ Run 56 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000829s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0619301
+  User=0.000000s Real=0.001680s Sys=0.000000s
+	  User TOT = 0.08	  Real TOT = 0.11388
  Summary of Run 56 :
 /run/geometryModified
 
@@ -4613,8 +4740,8 @@ Run 57 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000893s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0628865
+  User=0.000000s Real=0.001881s Sys=0.000000s
+	  User TOT = 0.08	  Real TOT = 0.115829
  Summary of Run 57 :
 /run/geometryModified
 
@@ -4683,8 +4810,8 @@ Run 58 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001120s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0640731
+  User=0.000000s Real=0.002041s Sys=0.000000s
+	  User TOT = 0.08	  Real TOT = 0.11795
  Summary of Run 58 :
 /run/geometryModified
 
@@ -4753,8 +4880,8 @@ Run 59 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000925s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.065069
+  User=0.010000s Real=0.001906s Sys=0.000000s
+	  User TOT = 0.09	  Real TOT = 0.119929
  Summary of Run 59 :
 /run/geometryModified
 
@@ -4823,8 +4950,8 @@ Run 60 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000996s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0661383
+  User=0.000000s Real=0.001840s Sys=0.000000s
+	  User TOT = 0.09	  Real TOT = 0.121838
  Summary of Run 60 :
 /run/geometryModified
 
@@ -4893,8 +5020,8 @@ Run 61 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000961s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0671747
+  User=0.000000s Real=0.001864s Sys=0.010000s
+	  User TOT = 0.09	  Real TOT = 0.123786
  Summary of Run 61 :
 /run/geometryModified
 
@@ -4963,8 +5090,8 @@ Run 62 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001075s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0683133
+  User=0.000000s Real=0.002252s Sys=0.000000s
+	  User TOT = 0.09	  Real TOT = 0.126115
  Summary of Run 62 :
 /run/geometryModified
 
@@ -5033,8 +5160,8 @@ Run 63 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001157s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0695406
+  User=0.010000s Real=0.001597s Sys=0.000000s
+	  User TOT = 0.1	  Real TOT = 0.127782
  Summary of Run 63 :
 /run/geometryModified
 
@@ -5103,8 +5230,8 @@ Run 64 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000797s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0703996
+  User=0.000000s Real=0.001653s Sys=0.000000s
+	  User TOT = 0.1	  Real TOT = 0.129502
  Summary of Run 64 :
 /run/geometryModified
 
@@ -5173,8 +5300,8 @@ Run 65 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001027s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0714881
+  User=0.000000s Real=0.001868s Sys=0.000000s
+	  User TOT = 0.1	  Real TOT = 0.131438
  Summary of Run 65 :
 /run/geometryModified
 
@@ -5243,8 +5370,8 @@ Run 66 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000792s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0723436
+  User=0.000000s Real=0.002009s Sys=0.000000s
+	  User TOT = 0.1	  Real TOT = 0.133513
  Summary of Run 66 :
 /run/geometryModified
 
@@ -5313,8 +5440,8 @@ Run 67 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000836s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0732409
+  User=0.000000s Real=0.002100s Sys=0.000000s
+	  User TOT = 0.1	  Real TOT = 0.135687
  Summary of Run 67 :
 /run/geometryModified
 
@@ -5383,8 +5510,8 @@ Run 68 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000872s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0741788
+  User=0.000000s Real=0.001835s Sys=0.000000s
+	  User TOT = 0.1	  Real TOT = 0.137593
  Summary of Run 68 :
 /run/geometryModified
 
@@ -5453,8 +5580,8 @@ Run 69 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000878s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0751272
+  User=0.000000s Real=0.002238s Sys=0.000000s
+	  User TOT = 0.1	  Real TOT = 0.139916
  Summary of Run 69 :
 /run/geometryModified
 
@@ -5523,8 +5650,8 @@ Run 70 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001092s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0762893
+  User=0.000000s Real=0.001829s Sys=0.000000s
+	  User TOT = 0.1	  Real TOT = 0.141817
  Summary of Run 70 :
 /run/geometryModified
 
@@ -5593,8 +5720,8 @@ Run 71 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000977s Sys=0.010000s
-	  User TOT = 0.03	  Real TOT = 0.07733
+  User=0.000000s Real=0.001860s Sys=0.000000s
+	  User TOT = 0.1	  Real TOT = 0.143743
  Summary of Run 71 :
 /run/geometryModified
 
@@ -5663,8 +5790,8 @@ Run 72 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000965s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0783637
+  User=0.000000s Real=0.001630s Sys=0.000000s
+	  User TOT = 0.1	  Real TOT = 0.145452
  Summary of Run 72 :
 /run/geometryModified
 
@@ -5733,8 +5860,8 @@ Run 73 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000972s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0793992
+  User=0.000000s Real=0.001513s Sys=0.000000s
+	  User TOT = 0.1	  Real TOT = 0.147031
  Summary of Run 73 :
 /run/geometryModified
 
@@ -5803,8 +5930,8 @@ Run 74 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001110s Sys=0.000000s
-	  User TOT = 0.03	  Real TOT = 0.0805778
+  User=0.010000s Real=0.001697s Sys=0.000000s
+	  User TOT = 0.11	  Real TOT = 0.148807
  Summary of Run 74 :
 /run/geometryModified
 
@@ -5873,8 +6000,8 @@ Run 75 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.001000s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.0816443
+  User=0.000000s Real=0.001535s Sys=0.000000s
+	  User TOT = 0.11	  Real TOT = 0.15041
  Summary of Run 75 :
 /run/geometryModified
 
@@ -5943,8 +6070,8 @@ Run 76 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001060s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.082769
+  User=0.000000s Real=0.001624s Sys=0.000000s
+	  User TOT = 0.11	  Real TOT = 0.152104
  Summary of Run 76 :
 /run/geometryModified
 
@@ -6013,8 +6140,8 @@ Run 77 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000886s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.0837216
+  User=0.000000s Real=0.001709s Sys=0.000000s
+	  User TOT = 0.11	  Real TOT = 0.153886
  Summary of Run 77 :
 /run/geometryModified
 
@@ -6083,8 +6210,8 @@ Run 78 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000969s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.084773
+  User=0.000000s Real=0.001764s Sys=0.000000s
+	  User TOT = 0.11	  Real TOT = 0.15573
  Summary of Run 78 :
 /run/geometryModified
 
@@ -6153,8 +6280,8 @@ Run 79 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001094s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.0859328
+  User=0.000000s Real=0.001844s Sys=0.000000s
+	  User TOT = 0.11	  Real TOT = 0.157642
  Summary of Run 79 :
 /run/geometryModified
 
@@ -6223,8 +6350,8 @@ Run 80 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000921s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.0869177
+  User=0.010000s Real=0.001897s Sys=0.000000s
+	  User TOT = 0.12	  Real TOT = 0.159606
  Summary of Run 80 :
 /run/geometryModified
 
@@ -6293,8 +6420,8 @@ Run 81 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001080s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.0880779
+  User=0.000000s Real=0.001586s Sys=0.000000s
+	  User TOT = 0.12	  Real TOT = 0.161267
  Summary of Run 81 :
 /run/geometryModified
 
@@ -6363,8 +6490,8 @@ Run 82 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001112s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.0892552
+  User=0.000000s Real=0.001556s Sys=0.000000s
+	  User TOT = 0.12	  Real TOT = 0.162889
  Summary of Run 82 :
 /run/geometryModified
 
@@ -6433,8 +6560,8 @@ Run 83 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001286s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.0906104
+  User=0.000000s Real=0.001733s Sys=0.000000s
+	  User TOT = 0.12	  Real TOT = 0.164689
  Summary of Run 83 :
 /run/geometryModified
 
@@ -6503,8 +6630,8 @@ Run 84 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001119s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.0917949
+  User=0.000000s Real=0.001626s Sys=0.000000s
+	  User TOT = 0.12	  Real TOT = 0.166382
  Summary of Run 84 :
 /run/geometryModified
 
@@ -6573,8 +6700,8 @@ Run 85 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000852s Sys=0.010000s
-	  User TOT = 0.04	  Real TOT = 0.092719
+  User=0.010000s Real=0.001760s Sys=0.000000s
+	  User TOT = 0.13	  Real TOT = 0.168211
  Summary of Run 85 :
 /run/geometryModified
 
@@ -6643,8 +6770,8 @@ Run 86 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001033s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.0938202
+  User=0.000000s Real=0.001825s Sys=0.000000s
+	  User TOT = 0.13	  Real TOT = 0.170122
  Summary of Run 86 :
 /run/geometryModified
 
@@ -6713,8 +6840,8 @@ Run 87 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000944s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.0948259
+  User=0.000000s Real=0.001560s Sys=0.000000s
+	  User TOT = 0.13	  Real TOT = 0.171755
  Summary of Run 87 :
 /run/geometryModified
 
@@ -6783,8 +6910,8 @@ Run 88 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000851s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.0957408
+  User=0.000000s Real=0.001688s Sys=0.000000s
+	  User TOT = 0.13	  Real TOT = 0.173529
  Summary of Run 88 :
 /run/geometryModified
 
@@ -6853,8 +6980,8 @@ Run 89 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000999s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.0968105
+  User=0.000000s Real=0.001946s Sys=0.000000s
+	  User TOT = 0.13	  Real TOT = 0.175563
  Summary of Run 89 :
 /run/geometryModified
 
@@ -6923,8 +7050,8 @@ Run 90 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000809s Sys=0.000000s
-	  User TOT = 0.04	  Real TOT = 0.0976886
+  User=0.000000s Real=0.002279s Sys=0.010000s
+	  User TOT = 0.13	  Real TOT = 0.177916
  Summary of Run 90 :
 /run/geometryModified
 
@@ -6993,8 +7120,8 @@ Run 91 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.001083s Sys=0.000000s
-	  User TOT = 0.05	  Real TOT = 0.098836
+  User=0.000000s Real=0.002293s Sys=0.000000s
+	  User TOT = 0.14	  Real TOT = 0.180298
  Summary of Run 91 :
 /run/geometryModified
 
@@ -7063,8 +7190,8 @@ Run 92 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001172s Sys=0.000000s
-	  User TOT = 0.05	  Real TOT = 0.100171
+  User=0.000000s Real=0.002056s Sys=0.000000s
+	  User TOT = 0.14	  Real TOT = 0.182428
  Summary of Run 92 :
 /run/geometryModified
 
@@ -7133,8 +7260,8 @@ Run 93 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000978s Sys=0.000000s
-	  User TOT = 0.05	  Real TOT = 0.101214
+  User=0.000000s Real=0.001763s Sys=0.000000s
+	  User TOT = 0.14	  Real TOT = 0.184262
  Summary of Run 93 :
 /run/geometryModified
 
@@ -7203,8 +7330,8 @@ Run 94 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001139s Sys=0.000000s
-	  User TOT = 0.05	  Real TOT = 0.102436
+  User=0.000000s Real=0.001712s Sys=0.000000s
+	  User TOT = 0.14	  Real TOT = 0.186041
  Summary of Run 94 :
 /run/geometryModified
 
@@ -7273,8 +7400,8 @@ Run 95 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.001099s Sys=0.000000s
-	  User TOT = 0.05	  Real TOT = 0.103598
+  User=0.000000s Real=0.002532s Sys=0.000000s
+	  User TOT = 0.14	  Real TOT = 0.18866
  Summary of Run 95 :
 /run/geometryModified
 
@@ -7343,8 +7470,8 @@ Run 96 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.000906s Sys=0.000000s
-	  User TOT = 0.05	  Real TOT = 0.104571
+  User=0.010000s Real=0.001869s Sys=0.000000s
+	  User TOT = 0.15	  Real TOT = 0.190613
  Summary of Run 96 :
 /run/geometryModified
 
@@ -7413,8 +7540,8 @@ Run 97 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.017337s Sys=0.000000s
-	  User TOT = 0.05	  Real TOT = 0.12199
+  User=0.000000s Real=0.001992s Sys=0.000000s
+	  User TOT = 0.15	  Real TOT = 0.19269
  Summary of Run 97 :
 /run/geometryModified
 
@@ -7483,8 +7610,8 @@ Run 98 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020991s Sys=0.000000s
-	  User TOT = 0.05	  Real TOT = 0.143085
+  User=0.000000s Real=0.002282s Sys=0.000000s
+	  User TOT = 0.15	  Real TOT = 0.19506
  Summary of Run 98 :
 /run/geometryModified
 
@@ -7553,8 +7680,8 @@ Run 99 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021878s Sys=0.010000s
-	  User TOT = 0.05	  Real TOT = 0.165058
+  User=0.000000s Real=0.002276s Sys=0.000000s
+	  User TOT = 0.15	  Real TOT = 0.197412
  Summary of Run 99 :
 /run/geometryModified
 
@@ -7623,8 +7750,8 @@ Run 100 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020947s Sys=0.000000s
-	  User TOT = 0.05	  Real TOT = 0.186093
+  User=0.000000s Real=0.001591s Sys=0.000000s
+	  User TOT = 0.15	  Real TOT = 0.199074
  Summary of Run 100 :
 /run/geometryModified
 
@@ -7693,8 +7820,8 @@ Run 101 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021926s Sys=0.000000s
-	  User TOT = 0.05	  Real TOT = 0.208113
+  User=0.000000s Real=0.001652s Sys=0.000000s
+	  User TOT = 0.15	  Real TOT = 0.200796
  Summary of Run 101 :
 /run/geometryModified
 
@@ -7763,8 +7890,8 @@ Run 102 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020958s Sys=0.000000s
-	  User TOT = 0.05	  Real TOT = 0.229161
+  User=0.010000s Real=0.021783s Sys=0.000000s
+	  User TOT = 0.16	  Real TOT = 0.222661
  Summary of Run 102 :
 /run/geometryModified
 
@@ -7833,8 +7960,8 @@ Run 103 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.022009s Sys=0.000000s
-	  User TOT = 0.05	  Real TOT = 0.251266
+  User=0.000000s Real=0.020628s Sys=0.000000s
+	  User TOT = 0.16	  Real TOT = 0.243378
  Summary of Run 103 :
 /run/geometryModified
 
@@ -7903,8 +8030,8 @@ Run 104 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.021749s Sys=0.000000s
-	  User TOT = 0.06	  Real TOT = 0.27311
+  User=0.000000s Real=0.021954s Sys=0.000000s
+	  User TOT = 0.16	  Real TOT = 0.265422
  Summary of Run 104 :
 /run/geometryModified
 
@@ -7973,8 +8100,8 @@ Run 105 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020862s Sys=0.000000s
-	  User TOT = 0.06	  Real TOT = 0.294062
+  User=0.000000s Real=0.020828s Sys=0.010000s
+	  User TOT = 0.16	  Real TOT = 0.286334
  Summary of Run 105 :
 /run/geometryModified
 
@@ -8043,8 +8170,8 @@ Run 106 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.022137s Sys=0.000000s
-	  User TOT = 0.06	  Real TOT = 0.316298
+  User=0.010000s Real=0.021966s Sys=0.000000s
+	  User TOT = 0.17	  Real TOT = 0.308383
  Summary of Run 106 :
 /run/geometryModified
 
@@ -8113,8 +8240,8 @@ Run 107 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020643s Sys=0.000000s
-	  User TOT = 0.06	  Real TOT = 0.337042
+  User=0.000000s Real=0.020818s Sys=0.000000s
+	  User TOT = 0.17	  Real TOT = 0.329288
  Summary of Run 107 :
 /run/geometryModified
 
@@ -8183,8 +8310,8 @@ Run 108 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021911s Sys=0.000000s
-	  User TOT = 0.06	  Real TOT = 0.359035
+  User=0.000000s Real=0.021888s Sys=0.000000s
+	  User TOT = 0.17	  Real TOT = 0.35127
  Summary of Run 108 :
 /run/geometryModified
 
@@ -8253,8 +8380,8 @@ Run 109 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021001s Sys=0.000000s
-	  User TOT = 0.06	  Real TOT = 0.380114
+  User=0.000000s Real=0.020915s Sys=0.000000s
+	  User TOT = 0.17	  Real TOT = 0.372272
  Summary of Run 109 :
 /run/geometryModified
 
@@ -8323,8 +8450,8 @@ Run 110 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.022059s Sys=0.000000s
-	  User TOT = 0.06	  Real TOT = 0.402255
+  User=0.010000s Real=0.021813s Sys=0.000000s
+	  User TOT = 0.18	  Real TOT = 0.394173
  Summary of Run 110 :
 /run/geometryModified
 
@@ -8393,8 +8520,8 @@ Run 111 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.021947s Sys=0.000000s
-	  User TOT = 0.07	  Real TOT = 0.424289
+  User=0.000000s Real=0.021941s Sys=0.000000s
+	  User TOT = 0.18	  Real TOT = 0.41621
  Summary of Run 111 :
 /run/geometryModified
 
@@ -8463,8 +8590,8 @@ Run 112 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020891s Sys=0.000000s
-	  User TOT = 0.07	  Real TOT = 0.445276
+  User=0.000000s Real=0.020875s Sys=0.000000s
+	  User TOT = 0.18	  Real TOT = 0.437192
  Summary of Run 112 :
 /run/geometryModified
 
@@ -8533,8 +8660,8 @@ Run 113 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.022034s Sys=0.000000s
-	  User TOT = 0.07	  Real TOT = 0.467396
+  User=0.000000s Real=0.021933s Sys=0.000000s
+	  User TOT = 0.18	  Real TOT = 0.459217
  Summary of Run 113 :
 /run/geometryModified
 
@@ -8603,8 +8730,8 @@ Run 114 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020857s Sys=0.000000s
-	  User TOT = 0.07	  Real TOT = 0.488342
+  User=0.000000s Real=0.020787s Sys=0.000000s
+	  User TOT = 0.18	  Real TOT = 0.480088
  Summary of Run 114 :
 /run/geometryModified
 
@@ -8673,8 +8800,8 @@ Run 115 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021927s Sys=0.010000s
-	  User TOT = 0.07	  Real TOT = 0.510354
+  User=0.010000s Real=0.022006s Sys=0.000000s
+	  User TOT = 0.19	  Real TOT = 0.502197
  Summary of Run 115 :
 /run/geometryModified
 
@@ -8743,8 +8870,8 @@ Run 116 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020929s Sys=0.000000s
-	  User TOT = 0.07	  Real TOT = 0.531372
+  User=0.000000s Real=0.021423s Sys=0.000000s
+	  User TOT = 0.19	  Real TOT = 0.523722
  Summary of Run 116 :
 /run/geometryModified
 
@@ -8813,8 +8940,8 @@ Run 117 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021949s Sys=0.000000s
-	  User TOT = 0.07	  Real TOT = 0.553406
+  User=0.000000s Real=0.021191s Sys=0.000000s
+	  User TOT = 0.19	  Real TOT = 0.545008
  Summary of Run 117 :
 /run/geometryModified
 
@@ -8883,8 +9010,8 @@ Run 118 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.022016s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.5755
+  User=0.000000s Real=0.020991s Sys=0.000000s
+	  User TOT = 0.19	  Real TOT = 0.566084
  Summary of Run 118 :
 /run/geometryModified
 
@@ -8953,8 +9080,8 @@ Run 119 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021006s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.596594
+  User=0.000000s Real=0.022006s Sys=0.000000s
+	  User TOT = 0.19	  Real TOT = 0.588178
  Summary of Run 119 :
 /run/geometryModified
 
@@ -9023,8 +9150,8 @@ Run 120 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021961s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.618635
+  User=0.010000s Real=0.021012s Sys=0.010000s
+	  User TOT = 0.2	  Real TOT = 0.60928
  Summary of Run 120 :
 /run/geometryModified
 
@@ -9093,8 +9220,8 @@ Run 121 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021025s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.639746
+  User=0.000000s Real=0.021862s Sys=0.000000s
+	  User TOT = 0.2	  Real TOT = 0.631225
  Summary of Run 121 :
 /run/geometryModified
 
@@ -9163,8 +9290,8 @@ Run 122 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021879s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.661711
+  User=0.000000s Real=0.020870s Sys=0.000000s
+	  User TOT = 0.2	  Real TOT = 0.65218
  Summary of Run 122 :
 /run/geometryModified
 
@@ -9233,8 +9360,8 @@ Run 123 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.035291s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.697106
+  User=0.000000s Real=0.021906s Sys=0.000000s
+	  User TOT = 0.2	  Real TOT = 0.674168
  Summary of Run 123 :
 /run/geometryModified
 
@@ -9303,8 +9430,8 @@ Run 124 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.007543s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.704733
+  User=0.000000s Real=0.020723s Sys=0.000000s
+	  User TOT = 0.2	  Real TOT = 0.694988
  Summary of Run 124 :
 /run/geometryModified
 
@@ -9373,8 +9500,8 @@ Run 125 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021611s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.72643
+  User=0.010000s Real=0.022094s Sys=0.000000s
+	  User TOT = 0.21	  Real TOT = 0.717168
  Summary of Run 125 :
 /run/geometryModified
 
@@ -9443,8 +9570,8 @@ Run 126 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020831s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.747341
+  User=0.000000s Real=0.021828s Sys=0.000000s
+	  User TOT = 0.21	  Real TOT = 0.739076
  Summary of Run 126 :
 /run/geometryModified
 
@@ -9513,8 +9640,8 @@ Run 127 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021915s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.769333
+  User=0.000000s Real=0.020846s Sys=0.000000s
+	  User TOT = 0.21	  Real TOT = 0.759999
  Summary of Run 127 :
 /run/geometryModified
 
@@ -9583,8 +9710,8 @@ Run 128 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021893s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.791307
+  User=0.000000s Real=0.021986s Sys=0.000000s
+	  User TOT = 0.21	  Real TOT = 0.782063
  Summary of Run 128 :
 /run/geometryModified
 
@@ -9653,8 +9780,8 @@ Run 129 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020923s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.812311
+  User=0.000000s Real=0.021011s Sys=0.000000s
+	  User TOT = 0.21	  Real TOT = 0.803155
  Summary of Run 129 :
 /run/geometryModified
 
@@ -9723,8 +9850,8 @@ Run 130 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021888s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.834285
+  User=0.010000s Real=0.022035s Sys=0.000000s
+	  User TOT = 0.22	  Real TOT = 0.825282
  Summary of Run 130 :
 /run/geometryModified
 
@@ -9793,8 +9920,8 @@ Run 131 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021915s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.856288
+  User=0.000000s Real=0.021109s Sys=0.000000s
+	  User TOT = 0.22	  Real TOT = 0.846481
  Summary of Run 131 :
 /run/geometryModified
 
@@ -9863,8 +9990,8 @@ Run 132 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020933s Sys=0.000000s
-	  User TOT = 0.08	  Real TOT = 0.877311
+  User=0.000000s Real=0.021759s Sys=0.000000s
+	  User TOT = 0.22	  Real TOT = 0.868342
  Summary of Run 132 :
 /run/geometryModified
 
@@ -9933,8 +10060,8 @@ Run 133 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021982s Sys=0.010000s
-	  User TOT = 0.08	  Real TOT = 0.899372
+  User=0.000000s Real=0.020813s Sys=0.000000s
+	  User TOT = 0.22	  Real TOT = 0.889239
  Summary of Run 133 :
 /run/geometryModified
 
@@ -10003,8 +10130,8 @@ Run 134 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.021015s Sys=0.000000s
-	  User TOT = 0.09	  Real TOT = 0.920462
+  User=0.010000s Real=0.022091s Sys=0.010000s
+	  User TOT = 0.23	  Real TOT = 0.911417
  Summary of Run 134 :
 /run/geometryModified
 
@@ -10073,8 +10200,8 @@ Run 135 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021987s Sys=0.000000s
-	  User TOT = 0.09	  Real TOT = 0.942524
+  User=0.000000s Real=0.020738s Sys=0.000000s
+	  User TOT = 0.23	  Real TOT = 0.932256
  Summary of Run 135 :
 /run/geometryModified
 
@@ -10143,8 +10270,8 @@ Run 136 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.022025s Sys=0.000000s
-	  User TOT = 0.09	  Real TOT = 0.964629
+  User=0.000000s Real=0.022045s Sys=0.000000s
+	  User TOT = 0.23	  Real TOT = 0.954384
  Summary of Run 136 :
 /run/geometryModified
 
@@ -10213,8 +10340,8 @@ Run 137 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020814s Sys=0.000000s
-	  User TOT = 0.09	  Real TOT = 0.985519
+  User=0.000000s Real=0.020727s Sys=0.000000s
+	  User TOT = 0.23	  Real TOT = 0.975191
  Summary of Run 137 :
 /run/geometryModified
 
@@ -10283,8 +10410,8 @@ Run 138 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021906s Sys=0.000000s
-	  User TOT = 0.09	  Real TOT = 1.0075
+  User=0.000000s Real=0.021879s Sys=0.000000s
+	  User TOT = 0.23	  Real TOT = 0.997157
  Summary of Run 138 :
 /run/geometryModified
 
@@ -10353,8 +10480,8 @@ Run 139 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021947s Sys=0.000000s
-	  User TOT = 0.09	  Real TOT = 1.02953
+  User=0.010000s Real=0.021921s Sys=0.000000s
+	  User TOT = 0.24	  Real TOT = 1.01916
  Summary of Run 139 :
 /run/geometryModified
 
@@ -10423,8 +10550,8 @@ Run 140 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021027s Sys=0.000000s
-	  User TOT = 0.09	  Real TOT = 1.05064
+  User=0.000000s Real=0.020944s Sys=0.000000s
+	  User TOT = 0.24	  Real TOT = 1.04019
  Summary of Run 140 :
 /run/geometryModified
 
@@ -10493,8 +10620,8 @@ Run 141 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021787s Sys=0.000000s
-	  User TOT = 0.09	  Real TOT = 1.07251
+  User=0.000000s Real=0.021857s Sys=0.000000s
+	  User TOT = 0.24	  Real TOT = 1.06215
  Summary of Run 141 :
 /run/geometryModified
 
@@ -10563,8 +10690,8 @@ Run 142 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021024s Sys=0.000000s
-	  User TOT = 0.09	  Real TOT = 1.09361
+  User=0.000000s Real=0.020946s Sys=0.000000s
+	  User TOT = 0.24	  Real TOT = 1.0832
  Summary of Run 142 :
 /run/geometryModified
 
@@ -10633,8 +10760,8 @@ Run 143 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021912s Sys=0.000000s
-	  User TOT = 0.09	  Real TOT = 1.11561
+  User=0.010000s Real=0.021797s Sys=0.000000s
+	  User TOT = 0.25	  Real TOT = 1.1051
  Summary of Run 143 :
 /run/geometryModified
 
@@ -10703,8 +10830,8 @@ Run 144 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.022214s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.13791
+  User=0.000000s Real=0.020833s Sys=0.000000s
+	  User TOT = 0.25	  Real TOT = 1.12602
  Summary of Run 144 :
 /run/geometryModified
 
@@ -10773,8 +10900,8 @@ Run 145 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020619s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.15862
+  User=0.000000s Real=0.021885s Sys=0.000000s
+	  User TOT = 0.25	  Real TOT = 1.14798
  Summary of Run 145 :
 /run/geometryModified
 
@@ -10843,8 +10970,8 @@ Run 146 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021780s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.18049
+  User=0.000000s Real=0.020946s Sys=0.000000s
+	  User TOT = 0.25	  Real TOT = 1.16901
  Summary of Run 146 :
 /run/geometryModified
 
@@ -10913,8 +11040,8 @@ Run 147 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021737s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.20232
+  User=0.010000s Real=0.021850s Sys=0.000000s
+	  User TOT = 0.26	  Real TOT = 1.19096
  Summary of Run 147 :
 /run/geometryModified
 
@@ -10983,8 +11110,8 @@ Run 148 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020955s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.22337
+  User=0.000000s Real=0.021756s Sys=0.000000s
+	  User TOT = 0.26	  Real TOT = 1.21282
  Summary of Run 148 :
 /run/geometryModified
 
@@ -11053,8 +11180,8 @@ Run 149 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021792s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.24526
+  User=0.000000s Real=0.020937s Sys=0.000000s
+	  User TOT = 0.26	  Real TOT = 1.23385
  Summary of Run 149 :
 /run/geometryModified
 
@@ -11123,8 +11250,8 @@ Run 150 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020800s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.26617
+  User=0.000000s Real=0.020851s Sys=0.000000s
+	  User TOT = 0.26	  Real TOT = 1.25479
  Summary of Run 150 :
 /run/geometryModified
 
@@ -11193,8 +11320,8 @@ Run 151 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021877s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.28814
+  User=0.010000s Real=0.022087s Sys=0.000000s
+	  User TOT = 0.27	  Real TOT = 1.27697
  Summary of Run 151 :
 /run/geometryModified
 
@@ -11263,8 +11390,8 @@ Run 152 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021877s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.31011
+  User=0.000000s Real=0.020725s Sys=0.000000s
+	  User TOT = 0.27	  Real TOT = 1.2978
  Summary of Run 152 :
 /run/geometryModified
 
@@ -11333,8 +11460,8 @@ Run 153 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020808s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.33101
+  User=0.000000s Real=0.022099s Sys=0.000000s
+	  User TOT = 0.27	  Real TOT = 1.32
  Summary of Run 153 :
 /run/geometryModified
 
@@ -11403,8 +11530,8 @@ Run 154 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021769s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.35287
+  User=0.000000s Real=0.020924s Sys=0.000000s
+	  User TOT = 0.27	  Real TOT = 1.34101
  Summary of Run 154 :
 /run/geometryModified
 
@@ -11473,8 +11600,8 @@ Run 155 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020859s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.37382
+  User=0.010000s Real=0.021977s Sys=0.000000s
+	  User TOT = 0.28	  Real TOT = 1.36308
  Summary of Run 155 :
 /run/geometryModified
 
@@ -11543,8 +11670,8 @@ Run 156 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021872s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.39579
+  User=0.000000s Real=0.031072s Sys=0.000000s
+	  User TOT = 0.28	  Real TOT = 1.39425
  Summary of Run 156 :
 /run/geometryModified
 
@@ -11613,8 +11740,8 @@ Run 157 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021903s Sys=0.000000s
-	  User TOT = 0.1	  Real TOT = 1.4178
+  User=0.000000s Real=0.022162s Sys=0.000000s
+	  User TOT = 0.28	  Real TOT = 1.41652
  Summary of Run 157 :
 /run/geometryModified
 
@@ -11683,8 +11810,8 @@ Run 158 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.020767s Sys=0.000000s
-	  User TOT = 0.11	  Real TOT = 1.43865
+  User=0.000000s Real=0.020741s Sys=0.000000s
+	  User TOT = 0.28	  Real TOT = 1.43736
  Summary of Run 158 :
 /run/geometryModified
 
@@ -11753,8 +11880,8 @@ Run 159 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021830s Sys=0.000000s
-	  User TOT = 0.11	  Real TOT = 1.46058
+  User=0.000000s Real=0.021998s Sys=0.000000s
+	  User TOT = 0.28	  Real TOT = 1.45945
  Summary of Run 159 :
 /run/geometryModified
 
@@ -11823,8 +11950,8 @@ Run 160 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021017s Sys=0.000000s
-	  User TOT = 0.11	  Real TOT = 1.4817
+  User=0.010000s Real=0.021023s Sys=0.000000s
+	  User TOT = 0.29	  Real TOT = 1.48056
  Summary of Run 160 :
 /run/geometryModified
 
@@ -11893,8 +12020,8 @@ Run 161 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021793s Sys=0.000000s
-	  User TOT = 0.11	  Real TOT = 1.5036
+  User=0.000000s Real=0.021012s Sys=0.000000s
+	  User TOT = 0.29	  Real TOT = 1.50166
  Summary of Run 161 :
 /run/geometryModified
 
@@ -11963,8 +12090,8 @@ Run 162 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020926s Sys=0.000000s
-	  User TOT = 0.11	  Real TOT = 1.52463
+  User=0.000000s Real=0.022204s Sys=0.000000s
+	  User TOT = 0.29	  Real TOT = 1.52396
  Summary of Run 162 :
 /run/geometryModified
 
@@ -12033,8 +12160,8 @@ Run 163 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021888s Sys=0.000000s
-	  User TOT = 0.11	  Real TOT = 1.54662
+  User=0.000000s Real=0.020619s Sys=0.000000s
+	  User TOT = 0.29	  Real TOT = 1.54467
  Summary of Run 163 :
 /run/geometryModified
 
@@ -12103,8 +12230,8 @@ Run 164 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021831s Sys=0.000000s
-	  User TOT = 0.11	  Real TOT = 1.56855
+  User=0.000000s Real=0.022083s Sys=0.000000s
+	  User TOT = 0.29	  Real TOT = 1.56684
  Summary of Run 164 :
 /run/geometryModified
 
@@ -12173,8 +12300,8 @@ Run 165 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020866s Sys=0.000000s
-	  User TOT = 0.11	  Real TOT = 1.58951
+  User=0.000000s Real=0.020885s Sys=0.000000s
+	  User TOT = 0.29	  Real TOT = 1.5878
  Summary of Run 165 :
 /run/geometryModified
 
@@ -12243,8 +12370,8 @@ Run 166 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.021767s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.61137
+  User=0.000000s Real=0.021833s Sys=0.010000s
+	  User TOT = 0.29	  Real TOT = 1.60973
  Summary of Run 166 :
 /run/geometryModified
 
@@ -12313,8 +12440,8 @@ Run 167 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021805s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.63327
+  User=0.000000s Real=0.021747s Sys=0.000000s
+	  User TOT = 0.29	  Real TOT = 1.63157
  Summary of Run 167 :
 /run/geometryModified
 
@@ -12383,8 +12510,8 @@ Run 168 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020775s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.65413
+  User=0.000000s Real=0.020869s Sys=0.000000s
+	  User TOT = 0.29	  Real TOT = 1.65252
  Summary of Run 168 :
 /run/geometryModified
 
@@ -12453,8 +12580,8 @@ Run 169 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021867s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.67609
+  User=0.000000s Real=0.022115s Sys=0.000000s
+	  User TOT = 0.29	  Real TOT = 1.67473
  Summary of Run 169 :
 /run/geometryModified
 
@@ -12523,8 +12650,8 @@ Run 170 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020789s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.69698
+  User=0.010000s Real=0.020927s Sys=0.000000s
+	  User TOT = 0.3	  Real TOT = 1.69575
  Summary of Run 170 :
 /run/geometryModified
 
@@ -12593,8 +12720,8 @@ Run 171 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021869s Sys=0.010000s
-	  User TOT = 0.12	  Real TOT = 1.71894
+  User=0.000000s Real=0.021962s Sys=0.000000s
+	  User TOT = 0.3	  Real TOT = 1.71789
  Summary of Run 171 :
 /run/geometryModified
 
@@ -12663,8 +12790,8 @@ Run 172 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021869s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.7409
+  User=0.000000s Real=0.020693s Sys=0.000000s
+	  User TOT = 0.3	  Real TOT = 1.73867
  Summary of Run 172 :
 /run/geometryModified
 
@@ -12733,8 +12860,8 @@ Run 173 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020844s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.76184
+  User=0.000000s Real=0.021034s Sys=0.000000s
+	  User TOT = 0.3	  Real TOT = 1.75981
  Summary of Run 173 :
 /run/geometryModified
 
@@ -12803,8 +12930,8 @@ Run 174 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021872s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.78381
+  User=0.010000s Real=0.022241s Sys=0.000000s
+	  User TOT = 0.31	  Real TOT = 1.78214
  Summary of Run 174 :
 /run/geometryModified
 
@@ -12873,8 +13000,8 @@ Run 175 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020806s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.80471
+  User=0.000000s Real=0.021624s Sys=0.000000s
+	  User TOT = 0.31	  Real TOT = 1.80386
  Summary of Run 175 :
 /run/geometryModified
 
@@ -12943,8 +13070,8 @@ Run 176 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021815s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.82661
+  User=0.000000s Real=0.020998s Sys=0.000000s
+	  User TOT = 0.31	  Real TOT = 1.82495
  Summary of Run 176 :
 /run/geometryModified
 
@@ -13013,8 +13140,8 @@ Run 177 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021878s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.84858
+  User=0.000000s Real=0.020870s Sys=0.000000s
+	  User TOT = 0.31	  Real TOT = 1.84591
  Summary of Run 177 :
 /run/geometryModified
 
@@ -13083,8 +13210,8 @@ Run 178 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020938s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.86965
+  User=0.000000s Real=0.022081s Sys=0.000000s
+	  User TOT = 0.31	  Real TOT = 1.86807
  Summary of Run 178 :
 /run/geometryModified
 
@@ -13153,8 +13280,8 @@ Run 179 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021835s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.89159
+  User=0.010000s Real=0.020872s Sys=0.000000s
+	  User TOT = 0.32	  Real TOT = 1.88903
  Summary of Run 179 :
 /run/geometryModified
 
@@ -13223,8 +13350,8 @@ Run 180 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020949s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.91263
+  User=0.000000s Real=0.022052s Sys=0.000000s
+	  User TOT = 0.32	  Real TOT = 1.91117
  Summary of Run 180 :
 /run/geometryModified
 
@@ -13293,8 +13420,8 @@ Run 181 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021735s Sys=0.010000s
-	  User TOT = 0.12	  Real TOT = 1.93446
+  User=0.000000s Real=0.021026s Sys=0.000000s
+	  User TOT = 0.32	  Real TOT = 1.93229
  Summary of Run 181 :
 /run/geometryModified
 
@@ -13363,8 +13490,8 @@ Run 182 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021788s Sys=0.000000s
-	  User TOT = 0.12	  Real TOT = 1.95634
+  User=0.000000s Real=0.021885s Sys=0.010000s
+	  User TOT = 0.32	  Real TOT = 1.9543
  Summary of Run 182 :
 /run/geometryModified
 
@@ -13433,8 +13560,8 @@ Run 183 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.020829s Sys=0.000000s
-	  User TOT = 0.13	  Real TOT = 1.97728
+  User=0.010000s Real=0.020745s Sys=0.000000s
+	  User TOT = 0.33	  Real TOT = 1.97521
  Summary of Run 183 :
 /run/geometryModified
 
@@ -13503,8 +13630,8 @@ Run 184 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021829s Sys=0.000000s
-	  User TOT = 0.13	  Real TOT = 1.9992
+  User=0.000000s Real=0.021531s Sys=0.000000s
+	  User TOT = 0.33	  Real TOT = 1.99685
  Summary of Run 184 :
 /run/geometryModified
 
@@ -13573,8 +13700,8 @@ Run 185 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021868s Sys=0.000000s
-	  User TOT = 0.13	  Real TOT = 2.02116
+  User=0.000000s Real=0.020785s Sys=0.000000s
+	  User TOT = 0.33	  Real TOT = 2.01772
  Summary of Run 185 :
 /run/geometryModified
 
@@ -13643,8 +13770,8 @@ Run 186 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020728s Sys=0.000000s
-	  User TOT = 0.13	  Real TOT = 2.042
+  User=0.000000s Real=0.021959s Sys=0.000000s
+	  User TOT = 0.34	  Real TOT = 2.03977
  Summary of Run 186 :
 /run/geometryModified
 
@@ -13713,8 +13840,8 @@ Run 187 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021811s Sys=0.000000s
-	  User TOT = 0.13	  Real TOT = 2.06391
+  User=0.000000s Real=0.021036s Sys=0.000000s
+	  User TOT = 0.34	  Real TOT = 2.06089
  Summary of Run 187 :
 /run/geometryModified
 
@@ -13783,8 +13910,8 @@ Run 188 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021851s Sys=0.000000s
-	  User TOT = 0.13	  Real TOT = 2.08586
+  User=0.000000s Real=0.021804s Sys=0.000000s
+	  User TOT = 0.34	  Real TOT = 2.08279
  Summary of Run 188 :
 /run/geometryModified
 
@@ -13853,8 +13980,8 @@ Run 189 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020685s Sys=0.000000s
-	  User TOT = 0.13	  Real TOT = 2.10664
+  User=0.000000s Real=0.021032s Sys=0.000000s
+	  User TOT = 0.34	  Real TOT = 2.10391
  Summary of Run 189 :
 /run/geometryModified
 
@@ -13923,8 +14050,8 @@ Run 190 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021624s Sys=0.000000s
-	  User TOT = 0.13	  Real TOT = 2.12836
+  User=0.000000s Real=0.021868s Sys=0.000000s
+	  User TOT = 0.34	  Real TOT = 2.12586
  Summary of Run 190 :
 /run/geometryModified
 
@@ -13993,8 +14120,8 @@ Run 191 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021141s Sys=0.000000s
-	  User TOT = 0.13	  Real TOT = 2.14959
+  User=0.010000s Real=0.020983s Sys=0.000000s
+	  User TOT = 0.35	  Real TOT = 2.14694
  Summary of Run 191 :
 /run/geometryModified
 
@@ -14063,8 +14190,8 @@ Run 192 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021985s Sys=0.010000s
-	  User TOT = 0.13	  Real TOT = 2.17165
+  User=0.000000s Real=0.021908s Sys=0.000000s
+	  User TOT = 0.35	  Real TOT = 2.16896
  Summary of Run 192 :
 /run/geometryModified
 
@@ -14133,8 +14260,8 @@ Run 193 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.010000s Real=0.021838s Sys=0.000000s
-	  User TOT = 0.14	  Real TOT = 2.19357
+  User=0.000000s Real=0.020791s Sys=0.000000s
+	  User TOT = 0.35	  Real TOT = 2.18987
  Summary of Run 193 :
 /run/geometryModified
 
@@ -14203,8 +14330,8 @@ Run 194 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020853s Sys=0.000000s
-	  User TOT = 0.14	  Real TOT = 2.21454
+  User=0.010000s Real=0.021688s Sys=0.000000s
+	  User TOT = 0.36	  Real TOT = 2.21166
  Summary of Run 194 :
 /run/geometryModified
 
@@ -14273,8 +14400,8 @@ Run 195 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021765s Sys=0.000000s
-	  User TOT = 0.14	  Real TOT = 2.23639
+  User=0.000000s Real=0.020801s Sys=0.000000s
+	  User TOT = 0.36	  Real TOT = 2.23256
  Summary of Run 195 :
 /run/geometryModified
 
@@ -14343,8 +14470,8 @@ Run 196 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021939s Sys=0.000000s
-	  User TOT = 0.14	  Real TOT = 2.25842
+  User=0.000000s Real=0.021896s Sys=0.000000s
+	  User TOT = 0.36	  Real TOT = 2.25455
  Summary of Run 196 :
 /run/geometryModified
 
@@ -14413,8 +14540,8 @@ Run 197 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020917s Sys=0.000000s
-	  User TOT = 0.14	  Real TOT = 2.27942
+  User=0.000000s Real=0.020958s Sys=0.000000s
+	  User TOT = 0.36	  Real TOT = 2.27559
  Summary of Run 197 :
 /run/geometryModified
 
@@ -14483,8 +14610,8 @@ Run 198 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021877s Sys=0.000000s
-	  User TOT = 0.14	  Real TOT = 2.30138
+  User=0.000000s Real=0.021864s Sys=0.000000s
+	  User TOT = 0.36	  Real TOT = 2.29755
  Summary of Run 198 :
 /run/geometryModified
 
@@ -14553,8 +14680,8 @@ Run 199 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.020852s Sys=0.000000s
-	  User TOT = 0.14	  Real TOT = 2.32233
+  User=0.010000s Real=0.020961s Sys=0.000000s
+	  User TOT = 0.37	  Real TOT = 2.3186
  Summary of Run 199 :
 /run/geometryModified
 
@@ -14623,13 +14750,13 @@ Run 200 starts ...
  Run terminated.
 Run Summary
   Number of events processed : 10
-  User=0.000000s Real=0.021837s Sys=0.000000s
-	  User TOT = 0.14	  Real TOT = 2.34426
+  User=0.000000s Real=0.021959s Sys=0.000000s
+	  User TOT = 0.37	  Real TOT = 2.34065
  Summary of Run 200 :
 /score/dumpQuantityToFile boxMesh_1 eDep eDep_scorer.out
 Graphics systems deleted.
 Visualization Manager deleting...
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 10 of which, static: 0
-Dynamic pools deleted: 10 / Total memory freed: 0.05 MB
+Dynamic pools deleted: 10 / Total memory freed: 0.052 MB
 ============================================================

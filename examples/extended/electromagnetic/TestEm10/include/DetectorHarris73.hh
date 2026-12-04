@@ -28,8 +28,8 @@
 
 // Setup from F. Harris et al NIM 107 (1973) 413-422 (fig.5b)
 
-#ifndef DetectorHarris73_h
-#define DetectorHarris73_h 1
+#ifndef DETECTORHARRIS73_H
+#define DETECTORHARRIS73_H
 
 #include "RadiatorDescription.hh"
 

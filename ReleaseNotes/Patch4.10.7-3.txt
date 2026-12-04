@@ -104,7 +104,7 @@ List of fixes included in this public patch since the public release 10.7.p02:
       o G4NeutronCaptureXS: fixed bug in isotope data access.
     + models/de_excitation
       o In G4PhotonEvaporation, changed de-excitation logic from levels, which
-        has no data on transitions: instead of transition to closest level 
+        has no data on transitions: instead of transition to closest level
         continue transition is performed.
         Attempting fix for problem report #2434, by reducing production of
         fragments with high excitation and high angular momentum.
@@ -135,7 +135,7 @@ List of fixes included in this public patch since the public release 10.7.p02:
       o Added protection against potential division by zero in function
         STCyclotronRun::EndOfRun().
     + extended/hadronic:
-      o Hadr01: in HistoManager, DetectorConstruction and DetectorMessenger 
+      o Hadr01: in HistoManager, DetectorConstruction and DetectorMessenger
         corrected counting of leaking neutrons.
         Addressing problem report #2441.
     + extended/persistency:
@@ -145,7 +145,7 @@ List of fixes included in this public patch since the public release 10.7.p02:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 10.7 or 10.7.p01/p02.
   o  Technical notes distributed for release 10.7 are also applicable and

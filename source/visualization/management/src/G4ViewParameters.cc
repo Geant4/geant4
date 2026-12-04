@@ -854,7 +854,7 @@ void G4ViewParameters::PrintDifferences(const G4ViewParameters& v) const
       (fXGeometryString      != v.fXGeometryString)      ||
       (fGeometryMask         != v.fGeometryMask)         ||
       (fAutoRefresh          != v.fAutoRefresh)          ||
-      (fBackgroundColour     != v.fBackgroundColour)     || 
+      (fBackgroundColour     != v.fBackgroundColour)     ||
       (fPicking              != v.fPicking)              ||
       (fRotationStyle        != v.fRotationStyle)        ||
       (fTransparencyByDepth  != v.fTransparencyByDepth)  ||

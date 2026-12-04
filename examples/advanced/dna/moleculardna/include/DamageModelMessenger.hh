@@ -64,6 +64,7 @@ class DamageModelMessenger : public G4UImessenger
     void SetNewValue(G4UIcommand*, G4String) override;
 
   protected:
+
   private:
     DamageModel* fpDamageModel;
     G4UIdirectory* fpDamageDirectory;

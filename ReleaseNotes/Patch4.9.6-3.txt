@@ -70,8 +70,8 @@ List of fixes included in this public patch since the public release 9.6.p02:
       o G4VMultipleScattering: increased lowest limit from 1 eV to 10 eV to
         avoid semi-infinite loop for low-energy particle tracking;
         fixed re-computation of post-step safety in AlongStepDoIt method.
-      o G4VEnergyLossProcess, G4VEmProcess: set interaction length to 
-        DBL_MAX if process is de-activated (fixed problem of DNA simulation); 
+      o G4VEnergyLossProcess, G4VEmProcess: set interaction length to
+        DBL_MAX if process is de-activated (fixed problem of DNA simulation);
         fixed CrossSectionPerVolume access method.
       o Fixed typo in G4EmBiasingManager.
 
@@ -96,7 +96,7 @@ List of fixes included in this public patch since the public release 9.6.p02:
       o G4ParticleLargerEkin, G4ParticleLargerBeta: correct ">=" to ">"
         conditions to avoid error in case that both inputs are identical.
     + models/de_excitation:
-      o G4NeutronRadCapture: fixed run time memory leak, fixed time of 
+      o G4NeutronRadCapture: fixed run time memory leak, fixed time of
         reaction products.
       o G4ExcitationHandler: if FermiBreakUp returns unchanged fragment
         delete it to avoid minor memory leak; addressing HyperNews post
@@ -160,7 +160,7 @@ List of fixes included in this public patch since the public release 9.6.p02:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 9.6.
   o  Technical notes distributed for release 9.6 are also applicable and

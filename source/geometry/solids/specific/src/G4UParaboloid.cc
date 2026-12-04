@@ -102,16 +102,19 @@ G4double G4UParaboloid::GetRadiusPlusZ() const
 void G4UParaboloid::SetZHalfLength(G4double dz)
 {
   SetDz(dz);
+  fRebuildPolyhedron = true;
 }
 
 void G4UParaboloid::SetRadiusMinusZ(G4double r1)
 {
   SetRlo(r1);
+  fRebuildPolyhedron = true;
 }
 
 void G4UParaboloid::SetRadiusPlusZ(G4double r2)
 {
   SetRhi(r2);
+  fRebuildPolyhedron = true;
 }
 
 //////////////////////////////////////////////////////////////////////////

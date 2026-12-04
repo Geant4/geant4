@@ -40,82 +40,80 @@
 //    This class makes use of the UltraFresnelLensParameterisation class.
 //    The lens profile is define through the GetSagita method.
 //
-#include <cmath>
 #include "UltraFresnelLens.hh"
+
 #include "UltraFresnelLensParameterisation.hh"
 
-#include "G4PhysicalConstants.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4Material.hh"
-#include "G4MaterialTable.hh"
-#include "G4Tubs.hh"
 #include "G4Cons.hh"
 #include "G4LogicalVolume.hh"
-#include "G4PVPlacement.hh"
+#include "G4Material.hh"
+#include "G4MaterialTable.hh"
 #include "G4PVParameterised.hh"
+#include "G4PVPlacement.hh"
+#include "G4PhysicalConstants.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4ThreeVector.hh"
+#include "G4Tubs.hh"
 #include "G4VisAttributes.hh"
 
-UltraFresnelLens::UltraFresnelLens(G4double Diameter, G4int nGrooves, G4Material* Material, G4VPhysicalVolume * MotherPV, G4ThreeVector Pos)
+#include <cmath>
+
+UltraFresnelLens::UltraFresnelLens(G4double Diameter, G4int nGrooves, G4Material* Material,
+                                   G4VPhysicalVolume* MotherPV, G4ThreeVector Pos)
 {
+  LensMaterial = Material;
+  LensDiameter = Diameter;
+  NumberOfGrooves = nGrooves;
+  GrooveWidth = (Diameter / 2.0) / nGrooves;
+  LensPosition = Pos;
 
- LensMaterial    = Material ;
- LensDiameter    = Diameter ;
- NumberOfGrooves = nGrooves;
- GrooveWidth     = (Diameter/2.0)/nGrooves ;
- LensPosition    = Pos ;
+  if (GrooveWidth <= 0)
+  {
+    G4Exception("UltraFresnelLens::UltraFresnelLens()", "AirSh001", FatalException,
+                "UltraFresnelLens constructor: GrooveWidth<=0");
+  }
 
- if( GrooveWidth <= 0 ){
-   G4Exception("UltraFresnelLens::UltraFresnelLens()","AirSh001",FatalException,
-	       "UltraFresnelLens constructor: GrooveWidth<=0");
-   }
+  auto Rmin1 = (NumberOfGrooves - 1) * (GrooveWidth);
+  auto Rmax1 = (NumberOfGrooves - 0) * (GrooveWidth);
+  LensThickness = GetSagita(Rmax1) - GetSagita(Rmin1);  // Height of the highest groove
 
-
-auto  Rmin1 = (NumberOfGrooves-1)*(GrooveWidth) ;
-auto  Rmax1 = (NumberOfGrooves-0)*(GrooveWidth) ;
-LensThickness   = GetSagita(Rmax1)-GetSagita(Rmin1) ; // Height of the highest groove
-
-BuildLens(MotherPV) ;
-
+  BuildLens(MotherPV);
 }
 
-
-UltraFresnelLens::~UltraFresnelLens(  )
-{;}
+UltraFresnelLens::~UltraFresnelLens()
+{
+  ;
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void UltraFresnelLens::BuildLens(G4VPhysicalVolume *MotherPV){
+void UltraFresnelLens::BuildLens(G4VPhysicalVolume* MotherPV)
+{
+  auto StartPhi = 0.0;
+  auto DeltaPhi = twopi;
 
-auto StartPhi = 0.0 ;
-auto DeltaPhi = twopi ;
+  auto LensMotherDz = LensThickness;
 
-auto  LensMotherDz = LensThickness ;
+  auto LensMotherCylinder = new G4Tubs("LensMotherCylinder", 0.0 * mm, LensDiameter / 2.0,
+                                       LensMotherDz / 2.0, StartPhi, DeltaPhi);
 
+  auto LensMotherMaterial = MotherPV->GetLogicalVolume()->GetMaterial();
+  auto LensMotherLV =
+    new G4LogicalVolume(LensMotherCylinder, LensMotherMaterial, "LensMotherLV", 0, 0, 0);
+  auto LensMotherPV =
+    new G4PVPlacement(0, LensPosition, "LensMotherPV", LensMotherLV, MotherPV, false, 0);
 
-auto LensMotherCylinder
-    = new G4Tubs("LensMotherCylinder",0.0*mm,LensDiameter/2.0,LensMotherDz/2.0,StartPhi,DeltaPhi);
+  LensMotherLV->SetVisAttributes(G4VisAttributes::GetInvisible());
 
-auto LensMotherMaterial = MotherPV->GetLogicalVolume()->GetMaterial() ;
-auto LensMotherLV
-    = new G4LogicalVolume(LensMotherCylinder,LensMotherMaterial,"LensMotherLV",0,0,0);
-auto LensMotherPV
-    = new G4PVPlacement(0,LensPosition,"LensMotherPV",LensMotherLV,MotherPV,false,0);
+  auto solidGroove = new G4Cons("Groove", 40.0 * mm, 50.0 * mm, 40.0 * mm, 40.001 * mm, 1.0 * mm,
+                                StartPhi, DeltaPhi);
 
-LensMotherLV->SetVisAttributes (G4VisAttributes::GetInvisible());
+  auto logicalGroove = new G4LogicalVolume(solidGroove, LensMaterial, "Groove_log", 0, 0, 0);
 
+  auto FresnelLensParam = new UltraFresnelLensParameterisation(this);
 
-auto solidGroove
-  = new G4Cons("Groove",40.0*mm,50.0*mm,40.0*mm,40.001*mm,1.0*mm,StartPhi,DeltaPhi);
-
-auto logicalGroove
-    = new G4LogicalVolume(solidGroove,LensMaterial,"Groove_log",0,0,0);
-
-auto FresnelLensParam = new UltraFresnelLensParameterisation(this);
-
-LensPhysicalVolume =
- new G4PVParameterised("LensPV",logicalGroove,LensMotherPV,kZAxis,NumberOfGrooves,FresnelLensParam) ;
-
+  LensPhysicalVolume = new G4PVParameterised("LensPV", logicalGroove, LensMotherPV, kZAxis,
+                                             NumberOfGrooves, FresnelLensParam);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -123,33 +121,31 @@ LensPhysicalVolume =
 G4double UltraFresnelLens::GetSagita(G4double radius)
 {
   auto Conic = -1.0;
-  auto Curvature = 0.00437636761488/mm ;
-  G4double Aspher[8] = {4.206739256e-05/(mm),
-                        9.6440152e-10/(mm3),
-                       -1.4884317e-15/(mm2*mm3),
-			                  0.0/(mm*mm3*mm3),
-			                  0.0/(mm3*mm3*mm3),
-			                  0.0/(mm2*mm3*mm3*mm3),
-			                  0.0/(mm*mm3*mm3*mm3*mm3),
-			                  0.0/(mm*3*mm3*mm3*mm3*mm3)
-                            };
+  auto Curvature = 0.00437636761488 / mm;
+  G4double Aspher[8] = {4.206739256e-05 / (mm),
+                        9.6440152e-10 / (mm3),
+                        -1.4884317e-15 / (mm2 * mm3),
+                        0.0 / (mm * mm3 * mm3),
+                        0.0 / (mm3 * mm3 * mm3),
+                        0.0 / (mm2 * mm3 * mm3 * mm3),
+                        0.0 / (mm * mm3 * mm3 * mm3 * mm3),
+                        0.0 / (mm * 3 * mm3 * mm3 * mm3 * mm3)};
 
-  auto TotAspher = 0.0*mm ;
+  auto TotAspher = 0.0 * mm;
 
-  for(G4int k=1;k<9;k++){
-    TotAspher += Aspher[k-1]*std::pow(radius,2*k) ;
+  for (G4int k = 1; k < 9; k++)
+  {
+    TotAspher += Aspher[k - 1] * std::pow(radius, 2 * k);
   }
 
-  auto ArgSqrt = 1.0-(1.0+Conic)*std::pow(Curvature,2)*std::pow(radius,2) ;
+  auto ArgSqrt = 1.0 - (1.0 + Conic) * std::pow(Curvature, 2) * std::pow(radius, 2);
 
-  if (ArgSqrt < 0.0){
-    G4Exception("UltraFresnelLens::GetSagita()","AirSh002",
-		FatalException,
-		"UltraFresnelLensParameterisation::Sagita: Square Root of <0 !");
+  if (ArgSqrt < 0.0)
+  {
+    G4Exception("UltraFresnelLens::GetSagita()", "AirSh002", FatalException,
+                "UltraFresnelLensParameterisation::Sagita: Square Root of <0 !");
   }
-  auto Sagita_value = Curvature*std::pow(radius,2)/(1.0+std::sqrt(ArgSqrt)) + TotAspher;
+  auto Sagita_value = Curvature * std::pow(radius, 2) / (1.0 + std::sqrt(ArgSqrt)) + TotAspher;
 
-  return Sagita_value ;
-
-
+  return Sagita_value;
 }

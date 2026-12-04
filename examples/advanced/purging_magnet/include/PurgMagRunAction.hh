@@ -34,11 +34,12 @@
 //
 //
 
-#ifndef PurgMagRunAction_h
-#define PurgMagRunAction_h 1
+#ifndef PURGMAGRUNACTION_H
+#define PURGMAGRUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
+
 #include <iostream>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
@@ -47,35 +48,19 @@ class G4Run;
 
 class PurgMagRunAction : public G4UserRunAction
 {
-public:
-  
-  PurgMagRunAction();
-  ~PurgMagRunAction();
+  public:
+    PurgMagRunAction();
+    ~PurgMagRunAction();
 
-  void BeginOfRunAction(const G4Run*);
-  void EndOfRunAction(const G4Run*);
-    
-  void  SetRndmFreq(G4int   val)  {saveRndm = val;}
-  G4int GetRndmFreq()             {return saveRndm;}
+    void BeginOfRunAction(const G4Run*);
+    void EndOfRunAction(const G4Run*);
 
+    void SetRndmFreq(G4int val) { saveRndm = val; }
+    G4int GetRndmFreq() { return saveRndm; }
 
-private:
-  G4int saveRndm;
-  void Book();
-
+  private:
+    G4int saveRndm;
+    void Book();
 };
 
 #endif
-
-
-
-
-
-
-
-
-
-
-
-
-

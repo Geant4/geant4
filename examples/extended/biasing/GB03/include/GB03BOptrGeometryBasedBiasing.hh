@@ -26,8 +26,8 @@
 /// \file GB03BOptrGeometryBasedBiasing.hh
 /// \brief Definition of the GB03BOptrGeometryBasedBiasing class
 
-#ifndef GB03BOptrGeometryBasedBiasing_h
-#define GB03BOptrGeometryBasedBiasing_h 1
+#ifndef GB03BOPTRGEOMETRYBASEDBIASING_H
+#define GB03BOPTRGEOMETRYBASEDBIASING_H
 
 #include "GB03BOptnSplitOrKillOnBoundary.hh"
 

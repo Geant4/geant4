@@ -26,7 +26,7 @@ include(${Geant4_USE_FILE})
 set(GEOMETRY_NEEDS_DOWNLOAD TRUE)
 set(GEOMETRY_FILE_NAME "VoxelStraight.fab2g4dna")
 set(GEOMETRY_LOCAL_FILENAME "${PROJECT_BINARY_DIR}/${GEOMETRY_FILE_NAME}")
-set(GEOMETRY_DATASETS_URL 
+set(GEOMETRY_DATASETS_URL
 "https://cern.ch/geant4-data/examples/dna/dnadamage1/${GEOMETRY_FILE_NAME}")
 set(HASH_MD5 "3e28151dc4c4647af3ae37d0385fc443")
 
@@ -45,9 +45,9 @@ if(GEOMETRY_NEEDS_DOWNLOAD)
 
   list(GET DownloadStatus 0 DownloadReturnStatus)
   if(DownloadReturnStatus)
-    message(STATUS "Geometry-data: download FAILED: ${DownloadReturnStatus}, 
+    message(STATUS "Geometry-data: download FAILED: ${DownloadReturnStatus},
     This example needs internet for the geometry data file,
-    even configuring done and complied. 
+    even configuring done and complied.
     Please, check your connection.
     ")
   else()
@@ -76,7 +76,7 @@ target_link_libraries(dnadamage1 ${Geant4_LIBRARIES} )
 # relies on these scripts being in the current working directory.
 #
 
-file(GLOB MAC_FILES ${PROJECT_SOURCE_DIR}/*.mac 
+file(GLOB MAC_FILES ${PROJECT_SOURCE_DIR}/*.mac
      ${PROJECT_SOURCE_DIR}/*.in
      ${PROJECT_SOURCE_DIR}/*.C
      ${PROJECT_SOURCE_DIR}/include/DNAVolumeType.hh
@@ -94,5 +94,3 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS dnadamage1 DESTINATION bin)
-
-

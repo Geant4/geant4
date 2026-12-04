@@ -55,7 +55,7 @@ List of fixes included in this public patch since the public release 9.1:
     + G4UItcsh: fixed problem with <Ctl-D> termination for bash users.
     + G4UIQt: some improvements for Qt3, corrections of some bugs.
     + G4UIQt_moc: added versions for QT_MOC_REVISION 28,58 and 59.
- 
+
   o Electromagnetic Processes:
     -------------------------
     + Standard:
@@ -76,15 +76,15 @@ List of fixes included in this public patch since the public release 9.1:
     ------------------
     + cross_sections:
       o G4PhotoNuclearCrossSection and G4ElectroNuclearCrossSection: fixed
-        wrong return value (was zero instead of pseudo-inf) and commented out 
+        wrong return value (was zero instead of pseudo-inf) and commented out
         extra debug warning. Moved unnecessary inline methods to implementation.
     + models/chiral_inv_phase_space:
       o Fixed problem of non-reproducibility induced by
         G4QElasticCrossSection.  (*)
       o Reduce memory allocation induced by use std::deque collection in    (*)
         G4QHadron class; temporary workaround by replacing it with std::list.
-      o G4ChiralInvariantPhaseSpace: moved some unnecessary inline methods to 
-        implementation and fixed non-reproducibility due to difference in 
+      o G4ChiralInvariantPhaseSpace: moved some unnecessary inline methods to
+        implementation and fixed non-reproducibility due to difference in
         initialisation.
       o G4StringChipsInterface: fixed non-reproducibility due to difference in
         initialisation.  (*)
@@ -94,7 +94,7 @@ List of fixes included in this public patch since the public release 9.1:
       o G4DiffuseElastic: removed dependency on other elastic models.
       o G4ElasticHadrNucleusHE: fixed non-reproducibility problem.
         Removed commented part of old code and added more formatting.
-      o G4HadronElastic: restored threshold to G4ElasticHadrNucleusHE 
+      o G4HadronElastic: restored threshold to G4ElasticHadrNucleusHE
         model at 1 GeV.
 
   o Persistency:
@@ -126,8 +126,8 @@ List of fixes included in this public patch since the public release 9.1:
       o Added PhysListStandardNR PhysList in which G4ScreenedNuclearRecoil
         process is used ("standardNR");
       o Added computation of mean NIEL energy loss.
-      o Fixed experimental physics lists if single scattering models are used 
-        instead of multiple scattering. Set nuclear stopping flag for ionisation 
+      o Fixed experimental physics lists if single scattering models are used
+        instead of multiple scattering. Set nuclear stopping flag for ionisation
         to "false".
     + extended/gdml:
       o Added entity.gdml and materials.xml to demonstrate the ability of
@@ -143,7 +143,7 @@ List of fixes included in this public patch since the public release 9.1:
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 9.1
   o  Technical notes distributed for release 9.1 are also applicable and

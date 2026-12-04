@@ -27,15 +27,16 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef EventAction_h
-#define EventAction_h 1
+#ifndef EVENTACTION_H
+#define EVENTACTION_H
+
+#include "DetectorConstruction.hh"
 
 #include "G4UserEventAction.hh"
-#include "DetectorConstruction.hh"
 #include "globals.hh"
 
-#include <vector>
 #include <map>
+#include <vector>
 
 class PrimaryGeneratorAction;
 
@@ -43,34 +44,31 @@ class PrimaryGeneratorAction;
 
 class EventAction : public G4UserEventAction
 {
-  public:  
+  public:
     EventAction(DetectorConstruction*, PrimaryGeneratorAction*);
-   ~EventAction();
+    ~EventAction();
 
     void BeginOfEventAction(const G4Event*);
-    void   EndOfEventAction(const G4Event*);
-    
-    void SumDeStep(G4int, G4int, G4int, G4double);
-	
-	void WriteFibers(const G4Event*);
-			         	    
+    void EndOfEventAction(const G4Event*);
 
-  private:  
-    DetectorConstruction*   detector;
+    void SumDeStep(G4int, G4int, G4int, G4double);
+
+    void WriteFibers(const G4Event*);
+
+  private:
+    DetectorConstruction* detector;
     PrimaryGeneratorAction* primary;
-	
-	G4int nbOfModules, nbOfLayers, kLayerMax;     
-    std::vector<G4double>   EtotLayer;
-    std::vector<G4double>   EvisLayer;
-	
-	G4double EtotCalor;
-	G4double EvisCalor;
-	
-	std::map<G4int, G4double> EvisFiber;
+
+    G4int nbOfModules, nbOfLayers, kLayerMax;
+    std::vector<G4double> EtotLayer;
+    std::vector<G4double> EvisLayer;
+
+    G4double EtotCalor;
+    G4double EvisCalor;
+
+    std::map<G4int, G4double> EvisFiber;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-
-    

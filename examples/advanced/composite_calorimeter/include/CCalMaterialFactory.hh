@@ -30,70 +30,72 @@
 //              only if asked. A parallel structure with the file information
 //              is keeped in a CCalMaterial pointer vector (CCalMaterialTable).
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalMaterialFactory_h
-#define CCalMaterialFactory_h 1
+#ifndef CCALMATERIALFACTORY_H
+#define CCALMATERIALFACTORY_H
+
+#include "CCalAMaterial.hh"
+#include "CCalMaterial.hh"
+
+#include "G4ElementTable.hh"
+#include "G4MaterialTable.hh"
 
 #include <fstream>
 
-#include "CCalMaterial.hh"
-#include "CCalAMaterial.hh"
-
-#include "G4MaterialTable.hh"
-#include "G4ElementTable.hh"
-
-typedef std::vector<CCalMaterial*>  CCalMaterialTable;
+typedef std::vector<CCalMaterial*> CCalMaterialTable;
 typedef std::vector<CCalAMaterial*> CCalAMaterialTable;
 
-class CCalMaterialFactory {
-public:
-  enum MatDescription {byWeight, byVolume, byAtomic};
+class CCalMaterialFactory
+{
+  public:
+    enum MatDescription
+    {
+      byWeight,
+      byVolume,
+      byAtomic
+    };
 
-  ~CCalMaterialFactory();
-  
-  static CCalMaterialFactory* getInstance(const G4String&, const G4String&);
-  static CCalMaterialFactory* getInstance(const G4String&);
-  static CCalMaterialFactory* getInstance();
+    ~CCalMaterialFactory();
 
-  G4Material* findMaterial(const G4String& ) const;
-  G4Element*  findElement (const G4String& ) const;
+    static CCalMaterialFactory* getInstance(const G4String&, const G4String&);
+    static CCalMaterialFactory* getInstance(const G4String&);
+    static CCalMaterialFactory* getInstance();
 
-  //Adds a new CCal Material to the list and returns a G4Material.
-  G4Element*  addElement  (const G4String&, const G4String&, G4double,
-                           G4double, G4double );
-  //Adds a new CCal Material to the list and returns a G4Material.
-  G4Material* addMaterial(const G4String& nam, G4double density, 
-                          G4int nconst, G4String mats[], G4double prop[],
-                          MatDescription md=byWeight);
+    G4Material* findMaterial(const G4String&) const;
+    G4Element* findElement(const G4String&) const;
 
-  void readElements (const G4String&);
-  void readMaterials(const G4String&);
+    // Adds a new CCal Material to the list and returns a G4Material.
+    G4Element* addElement(const G4String&, const G4String&, G4double, G4double, G4double);
+    // Adds a new CCal Material to the list and returns a G4Material.
+    G4Material* addMaterial(const G4String& nam, G4double density, G4int nconst, G4String mats[],
+                            G4double prop[], MatDescription md = byWeight);
 
-protected:
-  void readElements(std::ifstream&);
-  void readMaterials(std::ifstream&);
+    void readElements(const G4String&);
+    void readMaterials(const G4String&);
 
-private:
-  //Constructor
-  CCalMaterialFactory();
+  protected:
+    void readElements(std::ifstream&);
+    void readMaterials(std::ifstream&);
 
-  G4Material*    findG4Material   (const G4String& ) const;
-  CCalMaterial*  findCCalMaterial (const G4String& ) const;
-  CCalAMaterial* findCCalAMaterial(const G4String& ) const;
+  private:
+    // Constructor
+    CCalMaterialFactory();
 
-  //Adds a CCalMaterial to the list. Used by readMaterials and addMaterial.
-  CCalMaterial* addCCalMaterial(const G4String& nam, G4double density, 
-                                G4int nconst, G4String mats[], G4double prop[],
-                                MatDescription md=byWeight);
+    G4Material* findG4Material(const G4String&) const;
+    CCalMaterial* findCCalMaterial(const G4String&) const;
+    CCalAMaterial* findCCalAMaterial(const G4String&) const;
 
-private:
-  static CCalMaterialFactory* instance;
+    // Adds a CCalMaterial to the list. Used by readMaterials and addMaterial.
+    CCalMaterial* addCCalMaterial(const G4String& nam, G4double density, G4int nconst,
+                                  G4String mats[], G4double prop[], MatDescription md = byWeight);
 
-  static G4String elementfile; //File with the elements.
-  static G4String mixturefile; //File with the materials.
+  private:
+    static CCalMaterialFactory* instance;
 
-  CCalMaterialTable  theCCalMaterials;  //Where the CCalMaterials are stored
-  CCalAMaterialTable theCCalAMaterials; //Where the CCalAMaterials are stored
+    static G4String elementfile;  // File with the elements.
+    static G4String mixturefile;  // File with the materials.
 
+    CCalMaterialTable theCCalMaterials;  // Where the CCalMaterials are stored
+    CCalAMaterialTable theCCalAMaterials;  // Where the CCalAMaterials are stored
 };
 
 #endif

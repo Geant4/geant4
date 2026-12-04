@@ -26,8 +26,8 @@
 /// \file LXePrimaryGeneratorAction.hh
 /// \brief Definition of the LXePrimaryGeneratorAction class
 
-#ifndef LXePrimaryGeneratorAction_h
-#define LXePrimaryGeneratorAction_h 1
+#ifndef LXEPRIMARYGENERATORACTION_H
+#define LXEPRIMARYGENERATORACTION_H
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 

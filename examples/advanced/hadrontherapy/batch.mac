@@ -1,7 +1,7 @@
 # A.Tramontana, G.A.P.Cirrone, J.Pipek
 # INFN-LNS
 #######################
-# Set of the verboses # 
+# Set of the verboses #
 #######################
 #
 /control/verbose 1
@@ -15,7 +15,7 @@
 
 /Physics/addPhysics standard_opt4
 
-# Initialize geometry and physic 
+# Initialize geometry and physic
 /run/initialize
 
 # If you use radioactive decay, then uncomment the following UI command,
@@ -44,8 +44,8 @@
 #
 
 /gps/ang/rot1 0 0 1
-/gps/ang/rot2 0 1 0 
-/gps/ang/type beam1d 
+/gps/ang/rot2 0 1 0
+/gps/ang/type beam1d
 /gps/ang/sigma_r 0. deg
 
 
@@ -56,10 +56,10 @@
 /gps/ene/sigma 0.3 MeV
 
 
-/Step/waterPhantomStepMax 1 mm 
+/Step/waterPhantomStepMax 1 mm
 
 
-##################################################				
+##################################################
 #	    DETECTOR DESCRIPTION
 /changePhantom/size 40 40 40  cm
 /changePhantom/position 20 0 0 cm
@@ -71,4 +71,4 @@
 
 /event/printEventNumber 100
 
-/run/beamOn 500 
+/run/beamOn 500

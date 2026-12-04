@@ -26,10 +26,12 @@
 /// \file Scorer.hh
 /// \brief Definition of the Scorer class
 
-#ifndef scorer_h
-#define scorer_h 1
+#ifndef SCORER_H
+#define SCORER_H
 
 #include "G4DNAMesh.hh"
+#include "G4DNAMolecularReactionTable.hh"
+#include "G4MoleculeTable.hh"
 #include "G4THitsMap.hh"
 #include "G4UIcmdWith3VectorAndUnit.hh"
 #include "G4UIcmdWithADoubleAndUnit.hh"
@@ -38,10 +40,9 @@
 #include "G4UIdirectory.hh"
 #include "G4UImessenger.hh"
 #include "G4VPrimitiveScorer.hh"
-#include "G4DNAMolecularReactionTable.hh"
+
 #include <memory>
 #include <set>
-#include "G4MoleculeTable.hh"
 class G4DNAEventScheduler;
 
 class G4VAnalysisManager;
@@ -165,18 +166,17 @@ class Scorer : public G4VPrimitiveScorer
       fpEventScheduler = pEventScheduler;
     }
 
-private:
-  std::unique_ptr<TR> fpScorer;
-  G4int fHCID = -1;
-  G4THitsMap<G4double> *fpEvtMap = nullptr;
-  G4VChemistryWorld *fpChemistryWorld = nullptr;
-  G4DNAEventScheduler *fpEventScheduler = nullptr;
-  const InterPulseAction*  fPulseActionInfo = nullptr;
-  const G4MolecularConfiguration* fH3Op = nullptr;
-  const G4MolecularConfiguration* fOHm = nullptr;
-  const G4MolecularConfiguration* fH2O = nullptr;
-  const G4MolecularConfiguration* fO2 = nullptr;
-
+  private:
+    std::unique_ptr<TR> fpScorer;
+    G4int fHCID = -1;
+    G4THitsMap<G4double>* fpEvtMap = nullptr;
+    G4VChemistryWorld* fpChemistryWorld = nullptr;
+    G4DNAEventScheduler* fpEventScheduler = nullptr;
+    const InterPulseAction* fPulseActionInfo = nullptr;
+    const G4MolecularConfiguration* fH3Op = nullptr;
+    const G4MolecularConfiguration* fOHm = nullptr;
+    const G4MolecularConfiguration* fH2O = nullptr;
+    const G4MolecularConfiguration* fO2 = nullptr;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
@@ -187,7 +187,7 @@ Scorer<TR>::Scorer() : G4VPrimitiveScorer(typeid(TR).name()), fpScorer(new TR)
   fH3Op = G4MoleculeTable::Instance()->GetConfiguration("H3Op(B)");
   fOHm = G4MoleculeTable::Instance()->GetConfiguration("OHm(B)");
   fH2O = G4MoleculeTable::Instance()->GetConfiguration("H2O");
-  fO2 =   G4MoleculeTable::Instance()->GetConfiguration("O2");
+  fO2 = G4MoleculeTable::Instance()->GetConfiguration("O2");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....

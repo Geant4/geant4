@@ -164,6 +164,7 @@ geant4_module_link_libraries(G4phys_builders
     G4hadronic_deex_handler
     G4hadronic_inclxx_interface
     G4hadronic_mgt
+    G4hadronic_nudex
     G4hadronic_proc
     G4hadronic_qgstring
     G4hadronic_xsect

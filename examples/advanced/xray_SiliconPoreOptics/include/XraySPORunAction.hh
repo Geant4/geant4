@@ -32,13 +32,12 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+#ifndef XRAYSPORUNACTION_H
+#define XRAYSPORUNACTION_H
 
-#ifndef XraySPORunAction_h
-#define XraySPORunAction_h 1
-
+#include "G4AnalysisManager.hh"
 #include "G4UserRunAction.hh"
 #include "globals.hh"
-#include "G4AnalysisManager.hh"
 
 class XraySPOHistoManager;
 
@@ -47,14 +46,12 @@ class XraySPOHistoManager;
 class XraySPORunAction : public G4UserRunAction
 {
   public:
-
     explicit XraySPORunAction();
     ~XraySPORunAction() override = default;
     void BeginOfRunAction(const G4Run*) override;
     void EndOfRunAction(const G4Run*) override;
 
   private:
-
     XraySPOHistoManager* fHistoManager = nullptr;
 };
 

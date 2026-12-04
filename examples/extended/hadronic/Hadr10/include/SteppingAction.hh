@@ -26,8 +26,8 @@
 /// \file SteppingAction.hh
 /// \brief Definition of the SteppingAction class
 
-#ifndef SteppingAction_H
-#define SteppingAction_H 1
+#ifndef STEPPINGACTION_H
+#define STEPPINGACTION_H
 
 #include "CLHEP/Units/SystemOfUnits.h"
 

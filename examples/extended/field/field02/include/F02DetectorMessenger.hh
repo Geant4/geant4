@@ -26,8 +26,8 @@
 /// \file F02DetectorMessenger.hh
 /// \brief Definition of the F02DetectorMessenger class
 
-#ifndef F02DetectorMessenger_h
-#define F02DetectorMessenger_h 1
+#ifndef F02DETECTORMESSENGER_H
+#define F02DETECTORMESSENGER_H
 
 #include "G4UImessenger.hh"
 

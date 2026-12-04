@@ -69,17 +69,34 @@ void PrimaryGeneratorAction::SetDefaultKinematic()
   fParticleGun->SetParticleMomentumDirection(G4ThreeVector(1., 0., 0.));
   fParticleGun->SetParticleEnergy(30. * MeV);
   G4double x0 = -0.4999 * (fDetector->GetWorldSizeX());
-  fParticleGun->SetParticlePosition(G4ThreeVector(x0, 0.0, 0.0));
+  fDefaultPosition = G4ThreeVector(x0, 0.0, 0.0);
+  fUseDefaultPosition = true;
+  fParticleGun->SetParticlePosition(fDefaultPosition);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
+  // Follow geometry changes unless the user has changed /gun/position.
+  if (fUseDefaultPosition)
+  {
+    if (fParticleGun->GetParticlePosition() == fDefaultPosition)
+    {
+      fDefaultPosition.setX(-0.4999 * fDetector->GetWorldSizeX());
+      fParticleGun->SetParticlePosition(fDefaultPosition);
+    }
+    else
+    {
+      fUseDefaultPosition = false;
+    }
+  }
+
   // this function is called at the begining of event
   //
   // randomize the beam, if requested.
-  if (fRndmBeam > 0.) {
+  if (fRndmBeam > 0.)
+  {
     G4ThreeVector oldPosition = fParticleGun->GetParticlePosition();
     G4double rbeam = 0.5 * (fDetector->GetAbsorberSizeYZ()) * fRndmBeam;
     G4double x0 = oldPosition.x();

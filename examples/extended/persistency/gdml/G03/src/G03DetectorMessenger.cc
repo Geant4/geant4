@@ -76,10 +76,12 @@ G03DetectorMessenger::~G03DetectorMessenger()
 
 void G03DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fTheReadCommand) {
+  if (command == fTheReadCommand)
+  {
     fTheDetector->SetReadFile(newValue);
   }
-  if (command == fTheWriteCommand) {
+  if (command == fTheWriteCommand)
+  {
     fTheDetector->SetWriteFile(newValue);
   }
 }

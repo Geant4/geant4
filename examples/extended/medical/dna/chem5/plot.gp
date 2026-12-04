@@ -51,7 +51,7 @@ plot fileName1 u 1:(stringcolumn(4) eq "e_aq^-1" ? $2 : 1/0) w l ls 1 title "e-_
      "data/e_aq.txt" index 1 u 1:2:3 w errorbars pt 5 ps 4 lc 0 notitle,\
      "data/e_aq.txt" index 2 u 1:2:3 w errorbars pt 6 ps 4 lc 0 notitle,\
      "data/e_aq.txt" index 3 u 1:2:3 w errorbars pt 7 ps 4 lc 0 notitle
-     
+
 
 ############### H3O #################
 

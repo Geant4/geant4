@@ -21,7 +21,7 @@ $RECORD_CONTENTS:
     0     // Extra floats stored ?
     1     // Extra longs stored ?
     2     // EGS LATCH
-    
+
 $RECORD_CONSTANT:
     80.0000     // Constant Z
 

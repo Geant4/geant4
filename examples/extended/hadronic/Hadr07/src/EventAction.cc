@@ -44,7 +44,8 @@ EventAction::EventAction(DetectorConstruction* det) : fDetector(det) {}
 void EventAction::BeginOfEventAction(const G4Event*)
 {
   // energy deposited per event
-  for (G4int k = 0; k < kMaxAbsor; k++) {
+  for (G4int k = 0; k < kMaxAbsor; k++)
+  {
     fEdepAbsor[k] = 0.0;
   }
 
@@ -77,8 +78,10 @@ void EventAction::EndOfEventAction(const G4Event*)
   //
   G4AnalysisManager* analysis = G4AnalysisManager::Instance();
   G4double TotalEdep(0.);
-  for (G4int k = 1; k <= fDetector->GetNbOfAbsor(); k++) {
-    if (fEdepAbsor[k] > 0.) {
+  for (G4int k = 1; k <= fDetector->GetNbOfAbsor(); k++)
+  {
+    if (fEdepAbsor[k] > 0.)
+    {
       run->AddEdep(k, fEdepAbsor[k]);
       analysis->FillH1(k, fEdepAbsor[k]);
       TotalEdep += fEdepAbsor[k];

@@ -37,8 +37,8 @@
 //---------------------------------------------------------------
 //   Initial version                         Nov. 2014 M. Verderi
 
-#ifndef GB04BOptnBremSplitting_hh
-#define GB04BOptnBremSplitting_hh 1
+#ifndef GB04BOPTNBREMSPLITTING_HH
+#define GB04BOPTNBREMSPLITTING_HH
 
 #include "G4ParticleChange.hh"
 #include "G4VBiasingOperation.hh"

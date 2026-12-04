@@ -73,7 +73,8 @@ void RunAction::BeginOfRunAction(const G4Run* aRun)
 {
   G4cout << "### Run " << aRun->GetRunID() << " start." << G4endl;
 
-  if (!fAnalysisManager) {
+  if (!fAnalysisManager)
+  {
     BookHisto();
   }
 
@@ -85,12 +86,14 @@ void RunAction::BeginOfRunAction(const G4Run* aRun)
   fRange = 0;
   fProjRange = fProjRange2 = 0.;
   fEdeptot = fEniel = 0.;
-  for (G4int j = 0; j < kMaxTally; ++j) {
+  for (G4int j = 0; j < kMaxTally; ++j)
+  {
     fTallyEdep[j] = 0.;
   }
   fKinematic->ResetEbeamCumul();
 
-  if (fAnalysisManager->IsActive()) {
+  if (fAnalysisManager->IsActive())
+  {
     fAnalysisManager->OpenFile();
 
     // histogram "1" is defined by the length of the target
@@ -98,7 +101,8 @@ void RunAction::BeginOfRunAction(const G4Run* aRun)
     G4double length = fDetector->GetAbsorSizeX();
     G4double stepMax = fPhysics->GetStepMaxProcess()->GetMaxStep();
     G4int nbBins = 100;
-    if (stepMax < DBL_MAX) {
+    if (stepMax < DBL_MAX)
+    {
       G4int nb = (G4int)(0.5 + length / stepMax);
       nbBins = std::min(std::max(nbBins, nb), 10000);
     }
@@ -127,7 +131,8 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
 
   // compute projected range and straggling
   //
-  if (fRange > 0) {
+  if (fRange > 0)
+  {
     fProjRange /= fRange;
     fProjRange2 /= fRange;
   }
@@ -154,11 +159,13 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
   // print dose in tallies
   //
   G4int tallyNumber = fDetector->GetTallyNumber();
-  if (tallyNumber > 0) {
+  if (tallyNumber > 0)
+  {
     G4double Ebeam = fKinematic->GetEbeamCumul();
     G4cout << "\n---------------------------------------------------------\n";
     G4cout << " Cumulated Doses : \tEdep      \tEdep/Ebeam \tDose" << G4endl;
-    for (G4int j = 0; j < tallyNumber; ++j) {
+    for (G4int j = 0; j < tallyNumber; ++j)
+    {
       G4double Edep = fTallyEdep[j], ratio = 100 * Edep / Ebeam;
       G4double tallyMass = fDetector->GetTallyMass(j);
       G4double Dose = Edep / tallyMass;
@@ -169,10 +176,12 @@ void RunAction::EndOfRunAction(const G4Run* aRun)
     G4cout << G4endl;
   }
 
-  if (fAnalysisManager->IsActive()) {
+  if (fAnalysisManager->IsActive())
+  {
     // normalize histograms
     //
-    for (G4int j = 1; j < 3; ++j) {
+    for (G4int j = 1; j < 3; ++j)
+    {
       G4double binWidth = fAnalysisManager->GetH1Width(j);
       G4double fac = (mm / MeV) / (nbofEvents * binWidth);
       fAnalysisManager->ScaleH1(j, fac);
@@ -217,7 +226,8 @@ void RunAction::BookHisto()
 
   // Create all histograms as inactivated
   // as we have not yet set nbins, vmin, vmax
-  for (G4int k = 0; k < kMaxHisto; ++k) {
+  for (G4int k = 0; k < kMaxHisto; ++k)
+  {
     G4int ih = fAnalysisManager->CreateH1(id[k], title[k], nbins, vmin, vmax);
     G4bool activ = false;
     if (k == 1) activ = true;

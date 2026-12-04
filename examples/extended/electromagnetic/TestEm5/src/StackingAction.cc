@@ -58,7 +58,8 @@ G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* aTrac
   G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
 
   // keep primary particle
-  if (aTrack->GetParentID() == 0) {
+  if (aTrack->GetParentID() == 0)
+  {
     return fUrgent;
   }
 
@@ -80,35 +81,43 @@ G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* aTrac
   G4double energy = aTrack->GetKineticEnergy();
   G4double charge = aTrack->GetDefinition()->GetPDGCharge();
 
-  if (charge != 0.) {
+  if (charge != 0.)
+  {
     analysisManager->FillH1(2, energy);
     analysisManager->FillH1(4, energy);
-    if (procID >= 51 && procID <= 65) {
+    if (procID >= 51 && procID <= 65)
+    {
       analysisManager->FillH1(58, energy);
       analysisManager->FillH1(60, energy);
     }
-    else if (_AugerElectron == modelID) {
+    else if (_AugerElectron == modelID)
+    {
       analysisManager->FillH1(50, energy);
       analysisManager->FillH1(52, energy);
     }
-    else if (_ePIXE == modelID) {
+    else if (_ePIXE == modelID)
+    {
       analysisManager->FillH1(54, energy);
       analysisManager->FillH1(56, energy);
     }
   }
 
-  if (aTrack->GetDefinition() == G4Gamma::Gamma()) {
+  if (aTrack->GetDefinition() == G4Gamma::Gamma())
+  {
     analysisManager->FillH1(3, energy);
     analysisManager->FillH1(5, energy);
-    if (procID >= 51 && procID <= 65) {
+    if (procID >= 51 && procID <= 65)
+    {
       analysisManager->FillH1(59, energy);
       analysisManager->FillH1(61, energy);
     }
-    else if (_Fluorescence == modelID) {
+    else if (_Fluorescence == modelID)
+    {
       analysisManager->FillH1(51, energy);
       analysisManager->FillH1(53, energy);
     }
-    else if (_GammaPIXE == modelID) {
+    else if (_GammaPIXE == modelID)
+    {
       analysisManager->FillH1(55, energy);
       analysisManager->FillH1(57, energy);
     }
@@ -116,8 +125,10 @@ G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* aTrac
 
   // stack or delete secondaries
   G4ClassificationOfNewTrack status = fUrgent;
-  if (0 < fKillSecondary) {
-    if (fKillSecondary == 1) {
+  if (0 < fKillSecondary)
+  {
+    if (fKillSecondary == 1)
+    {
       fEventAction->AddEnergy(energy);
     }
     status = fKill;

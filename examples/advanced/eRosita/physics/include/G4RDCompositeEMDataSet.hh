@@ -42,62 +42,66 @@
 // -------------------------------------------------------------------
 
 #ifndef G4RDCOMPOSITEEMDATASET_HH
-#define G4RDCOMPOSITEEMDATASET_HH 1
+#define G4RDCOMPOSITEEMDATASET_HH
 
-#include <vector>
-#include <CLHEP/Units/SystemOfUnits.h>
-
-#include "globals.hh"
 #include "G4RDVEMDataSet.hh"
+#include "globals.hh"
+
+#include <CLHEP/Units/SystemOfUnits.h>
+#include <vector>
 
 class G4RDVDataSetAlgorithm;
 
-class G4RDCompositeEMDataSet : public G4RDVEMDataSet 
+class G4RDCompositeEMDataSet : public G4RDVEMDataSet
 {
-public:
-  G4RDCompositeEMDataSet(G4RDVDataSetAlgorithm* argAlgorithm, 
-		       G4double eUnit=CLHEP::MeV, 
-		       G4double dataUnit=CLHEP::barn, 
-		       G4int zMin=1, 
-		       G4int zMax=99); 
+  public:
+    G4RDCompositeEMDataSet(G4RDVDataSetAlgorithm* argAlgorithm, G4double eUnit = CLHEP::MeV,
+                           G4double dataUnit = CLHEP::barn, G4int zMin = 1, G4int zMax = 99);
 
-  virtual ~G4RDCompositeEMDataSet();
- 
-  virtual G4double FindValue(G4double x, G4int componentId=0) const;
-  
-  virtual void PrintData(void) const;
+    virtual ~G4RDCompositeEMDataSet();
 
-  virtual const G4RDVEMDataSet* GetComponent(G4int componentId) const { return components[componentId]; }
-  virtual void AddComponent(G4RDVEMDataSet* dataSet) { components.push_back(dataSet); }
-  virtual size_t NumberOfComponents() const { return components.size(); }
+    virtual G4double FindValue(G4double x, G4int componentId = 0) const;
 
-  virtual const G4DataVector& GetEnergies(G4int componentId) const { return GetComponent(componentId)->GetEnergies(0); }
-  virtual const G4DataVector& GetData(G4int componentId) const { return GetComponent(componentId)->GetData(0); }
-  virtual void SetEnergiesData(G4DataVector* x, G4DataVector* data, G4int componentId);
+    virtual void PrintData(void) const;
 
-  virtual G4bool LoadData(const G4String& fileName);
-  virtual G4bool SaveData(const G4String& fileName) const;
+    virtual const G4RDVEMDataSet* GetComponent(G4int componentId) const
+    {
+      return components[componentId];
+    }
+    virtual void AddComponent(G4RDVEMDataSet* dataSet) { components.push_back(dataSet); }
+    virtual size_t NumberOfComponents() const { return components.size(); }
 
- virtual G4double RandomSelect(G4int componentId) const;
+    virtual const G4DataVector& GetEnergies(G4int componentId) const
+    {
+      return GetComponent(componentId)->GetEnergies(0);
+    }
+    virtual const G4DataVector& GetData(G4int componentId) const
+    {
+      return GetComponent(componentId)->GetData(0);
+    }
+    virtual void SetEnergiesData(G4DataVector* x, G4DataVector* data, G4int componentId);
 
-   
-private:
+    virtual G4bool LoadData(const G4String& fileName);
+    virtual G4bool SaveData(const G4String& fileName) const;
 
-  void CleanUpComponents(void);
-  
-  // Hide copy constructor and assignment operator 
-  G4RDCompositeEMDataSet();
-  G4RDCompositeEMDataSet(const G4RDCompositeEMDataSet& copy);
-  G4RDCompositeEMDataSet& operator=(const G4RDCompositeEMDataSet& right);
+    virtual G4double RandomSelect(G4int componentId) const;
 
-  std::vector<G4RDVEMDataSet*> components;    // Owned pointers
+  private:
+    void CleanUpComponents(void);
 
-  G4RDVDataSetAlgorithm* algorithm;           // Owned pointer 
-  
-  G4double unitEnergies;
-  G4double unitData;
+    // Hide copy constructor and assignment operator
+    G4RDCompositeEMDataSet();
+    G4RDCompositeEMDataSet(const G4RDCompositeEMDataSet& copy);
+    G4RDCompositeEMDataSet& operator=(const G4RDCompositeEMDataSet& right);
 
-  G4int minZ;
-  G4int maxZ;
+    std::vector<G4RDVEMDataSet*> components;  // Owned pointers
+
+    G4RDVDataSetAlgorithm* algorithm;  // Owned pointer
+
+    G4double unitEnergies;
+    G4double unitData;
+
+    G4int minZ;
+    G4int maxZ;
 };
 #endif /* G4COMPOSITEEMDATASET_HH */

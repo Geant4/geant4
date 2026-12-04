@@ -1,4 +1,4 @@
-#---Adding all eventgenerator examples subdirectories explicitly 
+#---Adding all eventgenerator examples subdirectories explicitly
 
 cmake_minimum_required(VERSION 3.16...3.27)
 
@@ -18,8 +18,8 @@ find_package(HepMC QUIET)
 if(HEPMC_FOUND)
   add_subdirectory(HepMC)
 else()
-  message(STATUS "G4 Examples: HepMC package not found. --> HepMC examples disabled.") 
-endif()   
+  message(STATUS "G4 Examples: HepMC package not found. --> HepMC examples disabled.")
+endif()
 
 #----------------------------------------------------------------------------
 # decayer6 example requires Pythia6
@@ -28,7 +28,7 @@ find_package(Pythia6 QUIET)
 if(Pythia6_FOUND)
   add_subdirectory(pythia/decayer6)
 else()
-  message(STATUS "G4 Examples: Pythia6 package not found. --> decayer6 example disabled.") 
+  message(STATUS "G4 Examples: Pythia6 package not found. --> decayer6 example disabled.")
 endif()
 
 #----------------------------------------------------------------------------
@@ -38,5 +38,5 @@ find_package(Pythia8 QUIET)
 if (Pythia8_FOUND)
   add_subdirectory(pythia/py8decayer)
 else()
-  message(STATUS "G4 Examples: Pythia8 package not found. --> py8decayer example disabled.") 
+  message(STATUS "G4 Examples: Pythia8 package not found. --> py8decayer example disabled.")
 endif()

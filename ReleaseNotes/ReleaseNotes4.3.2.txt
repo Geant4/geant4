@@ -13,9 +13,9 @@ related History files):
     - Added G4VIS_BUILD_ASCIITREE_DRIVER, G4VIS_USE_ASCIITREE and
       G4VIS_BUILD_GAGTREE_DRIVER, G4VIS_USE_GAGTREE variables to
       activate module for ascii/GAG hierachycal tree of geometry volumes.
-    - Introduced changes for persistency: common.gmk is now split in three, 
-      one general, and one for specific for transient and persistent each. 
-      Dependencies now much better handled in persistency. 
+    - Introduced changes for persistency: common.gmk is now split in three,
+      one general, and one for specific for transient and persistent each.
+      Dependencies now much better handled in persistency.
     - Removed G4_NO_CBRT flag from WIN32-VC.gmk, no more needed.
 
   o Event:
@@ -42,17 +42,17 @@ related History files):
     - Migrated code to native STL vector. Removed all references to
       Rogue-Wave wrappers.
     - Management:
-      o Adopt explicit initialisation for 'minExtents' and 'maxExtents' 
+      o Adopt explicit initialisation for 'minExtents' and 'maxExtents'
         in G4SmartVoxelHeader::BuildNodes(...).
     - Boolean solids:
-      o Fix in G4IntersectionSolid::DistanceToIn(p,v) resolving 
-        bug observed in problem report #153. 
+      o Fix in G4IntersectionSolid::DistanceToIn(p,v) resolving
+        bug observed in problem report #153.
     - BREPS solids:
-      o Fixes to allow -ansi compilation on Linux-g++, gcc-2.95-2 compiler: 
-        - G4Ray: changed usage of hypot(x,y) to sqrt(x*x+y*y). 
-        - G4Hyperbola: changed usage of atanh(x) to 0.5*log((1+x)/(1-x)). 
+      o Fixes to allow -ansi compilation on Linux-g++, gcc-2.95-2 compiler:
+        - G4Ray: changed usage of hypot(x,y) to sqrt(x*x+y*y).
+        - G4Hyperbola: changed usage of atanh(x) to 0.5*log((1+x)/(1-x)).
       o G4ProjectedSurface: corrected initialisation of temporary
-        G4Point3D objects, to use the correct CLHEP constructor. 
+        G4Point3D objects, to use the correct CLHEP constructor.
     - CSG solids:
       o Added G4CSGDEBUG preprocessor flag to discriminate for debug
         verbosity specific to CSG solids. Included in G4Exception of
@@ -67,48 +67,48 @@ related History files):
     - STEP reader:
       - Fix for porting on Linux-g++ 2.95-2 -ansi: removed usage of
         strdup() in dirobj.cc; replaced with existing solution for
-        __O3DB__. 
+        __O3DB__.
     - Volumes:
       o G4AuxiliaryNavServices::CheckPointOnSurface(): added additional
         check to resolve endless looping of G4Navigator in case the track
-        is passing through a point, edge or surface shared by two solids. 
-        Fixes problem report #185. 
-      o Fixes in G4ReplicaNavigation for bug reports #253 and #254: 
+        is passing through a point, edge or surface shared by two solids.
+        Fixes problem report #185.
+      o Fixes in G4ReplicaNavigation for bug reports #253 and #254:
         - in VoxelLocate(...), treated particular case of rotational
-          symmetry  with extent over 360 degrees. 
+          symmetry  with extent over 360 degrees.
         - in DistanceToOutPhi(...), fix to correctly handle cases where
           the starting point is on boundary of replicas and direction is
-          along boundary. 
+          along boundary.
       o Enabled the use of different field managers for different parts
         of the detector. This first implementation allows a volume that
-        has a field manager to override the global one. 
+        has a field manager to override the global one.
         - Note: All field managers currently must refer to fields
-                in global coordinates. 
+                in global coordinates.
         - New ability: setting of the delta accuracy parameters differently
                 in different volumes (even while maintaining the same
                 field as the global one).
       o Added new parameter to G4PropagatorInField 'fEpsilonMin' which is
-        the minimal relative accuracy for MF driving. 
+        the minimal relative accuracy for MF driving.
 
   o Global:
     ------
-    - Added contructor to G4DataVector with additional argument 
+    - Added contructor to G4DataVector with additional argument
       for initialising values of collection.
     - Removed definition of cbrt() in globals.hh to allow ANSI compilation
       on Linux-g++ architecture with compiler gcc-2.95-2.
     - Defined 'str_size' as G4std::string::size_type and replaced usage of
-      'size_t' in G4String and G4SubString. Fixes problem report #40. 
+      'size_t' in G4String and G4SubString. Fixes problem report #40.
 
   o Graphics Representations:
     ------------------------
   - Fixes in HepPolyhedron:
-    o Extended implementation to cover unforeseen earlier situation 
-      during preselection of faces without intersection. 
+    o Extended implementation to cover unforeseen earlier situation
+      during preselection of faces without intersection.
     o Made GetNumberOfRotationSteps() static and public.
-    o Added GetSurfaceArea() and GetVolume(). 
-  - Fixed warnings about possible use of uninitialized variables. 
+    o Added GetSurfaceArea() and GetVolume().
+  - Fixed warnings about possible use of uninitialized variables.
   - Migrated to STL vector. Removed references to RW wrappers.
-  - Bug fix in BooleanProcessor to address problem report #153. 
+  - Bug fix in BooleanProcessor to address problem report #153.
 
   o Hadronic Processes:
     ------------------
@@ -116,27 +116,27 @@ related History files):
     removal of most warnings detected by Linux ANSI pedantic setup.
   - Management:
     o Fixes memory leak in G4InelasticInteraction: systematic search
-      for leaks - energy scan 50MeV-10GeV. 
+      for leaks - energy scan 50MeV-10GeV.
   - High energy model:
     o Energy- OR Momentum- conservation, can be chosen by the user.
     o Added production of Evaporation particles.
     o Better description of experimental data, mainly in Strange
-      Particle Production.    
+      Particle Production.
     o Cleared compilation warnings on Linux-g++.
     o Minor bug-fix in G4HEPionMinusInelastic.
     o Introduced temporary workaround in G4HEInelastic for high energy
       problem (number of particles created in one event larger than
       allocation).
     o Missing initialization of strangeness corrected, removing energy
-      non-conservation in rare cases. 
+      non-conservation in rare cases.
   - Generator models:
     o Upgrade of angular distributions and fission yields in pre-compound
       and evaporation models.
-    o Defined local cbrt() in G4FermiMomentum, to allow porting 
+    o Defined local cbrt() in G4FermiMomentum, to allow porting
       on gcc-2.95-2 ANSI setup.
     o De-excitation: interface adjustment in G4ParaFissionModel.
     o Kinetic model: fixed exceptional condition for inelastic scattering
-      off Hydrogene. No recoil required. 
+      off Hydrogene. No recoil required.
   - Radiative-decay model:
     o Fixes to cowork with STL vector migration of 'geometry'.
   - Low energy neutron transport model:
@@ -150,7 +150,7 @@ related History files):
   - Utilities:
     o Fixed memory leak in G4ReactionDynamics: systematic search for
       leaks - energy scan verification 50MeV-10GeV.
-    o Fixed bug in nuclear reactions for light ions. 
+    o Fixed bug in nuclear reactions for light ions.
 
   o Materials:
     ---------
@@ -170,8 +170,8 @@ related History files):
   o Persistency:
     -----------
     - Removed useless declaration of typedef G4ThreeVectorList.
-    - Adapted to new config setup. 
-    - Changed usage of NULL to 0. 
+    - Adapted to new config setup.
+    - Changed usage of NULL to 0.
 
   o Run and Intercoms:
     -----------------
@@ -189,7 +189,7 @@ related History files):
     - Fixed problem of vertex information loss for suspended tracks.
       Fixes problem report #240.
     - Fix to G4SteppingManager to explicitly initialise values in STL
-      collections members of the class. 
+      collections members of the class.
 
   o Transportation:
     --------------
@@ -213,11 +213,11 @@ related History files):
       This requires two new environment variables:
       G4VIS_BUILD_GAGTREE_DRIVER and G4VIS_USE_GAGTREE.
     - Migration to STL vector. Removed references to RW wrappers.
-    - Removed OS dependence from the DAWN-network driver. 
-      * gethostname() removed 
-      * removed G4SocketConfig.hh and G4SocketMacro.hh. 
-      NOTE: now "setenv G4DAWN_HOST_NAME hostname" is mandatory to use 
-            the DAWN-network driver. 
+    - Removed OS dependence from the DAWN-network driver.
+      * gethostname() removed
+      * removed G4SocketConfig.hh and G4SocketMacro.hh.
+      NOTE: now "setenv G4DAWN_HOST_NAME hostname" is mandatory to use
+            the DAWN-network driver.
 
   o G4toG4 Tool:
     -----------
@@ -231,12 +231,12 @@ related History files):
 
   o Examples:
     --------
-    - exampleN03: updated visualization macros in visTutor: 
-      o Commands /vis/set/XXX's are replaced with /vis/viewer/set/XXX 
-      o Commands /vis/camera/XXX's are replaced with /vis/viewer/XXX 
-        except for /vis/camera/spin. 
+    - exampleN03: updated visualization macros in visTutor:
+      o Commands /vis/set/XXX's are replaced with /vis/viewer/set/XXX
+      o Commands /vis/camera/XXX's are replaced with /vis/viewer/XXX
+        except for /vis/camera/spin.
       o Added exN03Tree0.mac for ASCII DTREE and exN03Tree1.mac for
-        GAG DTREE 
+        GAG DTREE
     - Migrated novice/N05 to STL vector.
     - Added new interactive commands in extended/electromagnetic/TestEm5.
     - Updated examples:
@@ -244,7 +244,7 @@ related History files):
       o extended/persistency/PersistentEx01 and PersistentEx02
       o advanced/xray_telescope
 
-Notes: 
+Notes:
 
   o  Geant4 3.2 is based on STL and can be installed with strict
      ISO/ANSI C++ compliant setup or not. See notes below.
@@ -297,7 +297,7 @@ Platforms configured but not tested and not supported:
 2. ANAPHE and CLHEP
 -------------------
 
-Geant4 3.2 requires the installation of CLHEP. 
+Geant4 3.2 requires the installation of CLHEP.
 
 See CLHEP (http://cern.ch/clhep/INSTALLATION/clhep.html).
 Tests have been performed with CLHEP 1.6.0.0.
@@ -307,7 +307,7 @@ if the compiler is capable. You need to explicitly disable CLHEP settings in
 case you wish non-ISO/ANSI setup on specific compilers.
 
 Geant4 3.2 coworks with ANAPHE 3.6.0 and components included therein:
-  Objectivity 6.1 
+  Objectivity 6.1
   ObjectSpace 2.1
   HepODBMS 0.3.2.9
   CLHEP 1.6.0.0
@@ -435,7 +435,7 @@ on reducing them.
 The following messages can be written to error output while tracking.  We
 believe none give rise to incorrect behaviour.
 
-  o G4PropagateInField: Warning: Particle is looping 
-    -  tracking in field will be stopped. 
+  o G4PropagateInField: Warning: Particle is looping
+    -  tracking in field will be stopped.
        It has performed 10000 steps in Field  while a maximum of 10000
-       are allowed. 
+       are allowed.

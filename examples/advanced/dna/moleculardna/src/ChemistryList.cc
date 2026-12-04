@@ -36,6 +36,7 @@
 #include "DetectorConstruction.hh"
 #include "IRTDamageReactionModel.hh"
 
+#include "G4ChemDissociationChannels_option1.hh"
 #include "G4ChemicalMoleculeFinder.hh"
 #include "G4DNABrownianTransportation.hh"
 #include "G4DNAElectronHoleRecombination.hh"
@@ -67,7 +68,6 @@
 #include "G4RunManager.hh"
 #include "G4VDNAHitModel.hh"
 #include "G4VDNAReactionModel.hh"
-#include "G4ChemDissociationChannels_option1.hh"
 
 ChemistryList::ChemistryList() : G4VUserChemistryList(true)
 {
@@ -94,15 +94,13 @@ void ChemistryList::ConstructMolecule()
   G4Oxygen::Definition();
   G4O3::Definition();
 
-  auto G4OHm = new G4MoleculeDefinition("OH",/*mass*/ 17.00734 * g / Avogadro * c_squared,
-                                        2.8e-9 * (m * m / s), -1,
-                                        5, 0.958 * angstrom, // radius
-                                        2 // number of atoms
-                                        );
+  auto G4OHm = new G4MoleculeDefinition("OH", /*mass*/ 17.00734 * g / Avogadro * c_squared,
+                                        2.8e-9 * (m * m / s), -1, 5, 0.958 * angstrom,  // radius
+                                        2  // number of atoms
+  );
 
   auto G4HO2m = new G4MoleculeDefinition("HO_2", 33.0034 * g / Avogadro * c_squared,
-                                         2.3e-9 * (m * m / s), -1, 0,
-                                         2.1 * angstrom, 3);
+                                         2.3e-9 * (m * m / s), -1, 0, 2.1 * angstrom, 3);
   //____________________________________________________________________________
 
   G4MoleculeTable::Instance()->CreateConfiguration("H3Op", G4H3O::Definition());
@@ -600,11 +598,13 @@ void ChemistryList::ConstructProcess()
   G4VProcess* process =
     G4ProcessTable::GetProcessTable()->FindProcess("e-_G4DNAVibExcitation", "e-");
 
-  if (process != nullptr) {
+  if (process != nullptr)
+  {
     auto* vibExcitation = (G4DNAVibExcitation*)process;
     G4VEmModel* model = vibExcitation->EmModel();
     auto* sancheExcitationMod = dynamic_cast<G4DNASancheExcitationModel*>(model);
-    if (sancheExcitationMod != nullptr) {
+    if (sancheExcitationMod != nullptr)
+    {
       sancheExcitationMod->ExtendLowEnergyLimit(0.025 * eV);
     }
   }
@@ -614,7 +614,8 @@ void ChemistryList::ConstructProcess()
   //
   process = G4ProcessTable::GetProcessTable()->FindProcess("e-_G4DNAElectronSolvation", "e-");
 
-  if (process == nullptr) {
+  if (process == nullptr)
+  {
     ph->RegisterProcess(new G4DNAElectronSolvation("e-_G4DNAElectronSolvation"),
                         G4Electron::Definition());
   }
@@ -625,10 +626,12 @@ void ChemistryList::ConstructProcess()
   G4MoleculeTable* theMoleculeTable = G4MoleculeTable::Instance();
   G4MoleculeDefinitionIterator iterator = theMoleculeTable->GetDefintionIterator();
   iterator.reset();
-  while (iterator()) {
+  while (iterator())
+  {
     G4MoleculeDefinition* moleculeDef = iterator.value();
 
-    if (moleculeDef != G4H2O::Definition()) {
+    if (moleculeDef != G4H2O::Definition())
+    {
       auto brown = new G4DNABrownianTransportation();
       ph->RegisterProcess(brown, moleculeDef);
 
@@ -643,7 +646,8 @@ void ChemistryList::ConstructProcess()
         ph->RegisterProcess(staticMoleculeReactionProcess, moleculeDef);
       }
     }
-    else {
+    else
+    {
       moleculeDef->GetProcessManager()->AddRestProcess(new G4DNAElectronHoleRecombination(), 2);
       auto* dissociationProcess = new G4DNAMolecularDissociation("H2O_DNAMolecularDecay");
       dissociationProcess->SetDisplacer(moleculeDef, new G4DNAWaterDissociationDisplacer);
@@ -660,17 +664,18 @@ void ChemistryList::ConstructTimeStepModel(G4DNAMolecularReactionTable*
                                            /*reactionTable*/)
 {
   auto model = G4EmParameters::Instance()->GetTimeStepModel();
-  if(model == G4ChemTimeStepModel::IRT_syn)
+  if (model == G4ChemTimeStepModel::IRT_syn)
   {
     RegisterTimeStepModel(new G4DNAIndependentReactionTimeModel(), 0);
-  }else
+  }
+  else
   {
     G4ExceptionDescription exceptionDescription;
     exceptionDescription << "This example uses only IRT_syn";
     G4Exception(
-        "ChemistryList"
-        "ConstructTimeStepModel",
-        "ConstructTimeStepModel", FatalException, exceptionDescription);
+      "ChemistryList"
+      "ConstructTimeStepModel",
+      "ConstructTimeStepModel", FatalException, exceptionDescription);
   }
 }
 

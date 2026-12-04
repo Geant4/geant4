@@ -181,31 +181,38 @@ DetectorMessenger::~DetectorMessenger()
 
 void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fMaterCmd) {
+  if (command == fMaterCmd)
+  {
     fDetector->SetMaterial(newValue);
   }
 
-  if (command == fWMaterCmd) {
+  if (command == fWMaterCmd)
+  {
     fDetector->SetWorldMaterial(newValue);
   }
 
-  if (command == fSizeXCmd) {
+  if (command == fSizeXCmd)
+  {
     fDetector->SetSizeX(fSizeXCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fSizeYZCmd) {
+  if (command == fSizeYZCmd)
+  {
     fDetector->SetSizeYZ(fSizeYZCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fMagFieldCmd) {
+  if (command == fMagFieldCmd)
+  {
     fDetector->SetMagField(fMagFieldCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fTalNbCmd) {
+  if (command == fTalNbCmd)
+  {
     fDetector->SetTallyNumber(fTalNbCmd->GetNewIntValue(newValue));
   }
 
-  if (command == fTalDefCmd) {
+  if (command == fTalDefCmd)
+  {
     G4int num;
     G4double v1, v2, v3;
     G4String unt;
@@ -216,7 +223,8 @@ void DetectorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
     fDetector->SetTallySize(num, vec);
   }
 
-  if (command == fTalPosiCmd) {
+  if (command == fTalPosiCmd)
+  {
     G4int num;
     G4double v1, v2, v3;
     G4String unt;

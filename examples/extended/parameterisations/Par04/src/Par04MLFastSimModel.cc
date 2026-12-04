@@ -110,8 +110,10 @@ void Par04MLFastSimModel::DoIt(const G4FastTrack& aFastTrack, G4FastStep& aFastS
 
   // deposit energy in the detector using calculated values of energy deposits
   // and positions
-  for (size_t iHit = 0; iHit < fPositions.size(); iHit++) {
-    if (fEnergies[iHit] > 0.0005) {
+  for (size_t iHit = 0; iHit < fPositions.size(); iHit++)
+  {
+    if (fEnergies[iHit] > 0.0005)
+    {
       // Place hit in the physical readout of the detector
       fParallelHitMaker->make(G4FastHit(fPositions[iHit], fEnergies[iHit]), aFastTrack);
       // Place hit in the virtual grid, for validation purposes

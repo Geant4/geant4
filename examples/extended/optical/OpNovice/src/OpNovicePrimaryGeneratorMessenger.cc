@@ -65,12 +65,15 @@ OpNovicePrimaryGeneratorMessenger::~OpNovicePrimaryGeneratorMessenger()
 
 void OpNovicePrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fPolarCmd) {
+  if (command == fPolarCmd)
+  {
     G4double angle = fPolarCmd->GetNewDoubleValue(newValue);
-    if (angle == -360.0 * deg) {
+    if (angle == -360.0 * deg)
+    {
       fOpNoviceAction->SetOptPhotonPolar();
     }
-    else {
+    else
+    {
       fOpNoviceAction->SetOptPhotonPolar(angle);
     }
   }

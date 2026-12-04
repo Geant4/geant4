@@ -43,8 +43,8 @@
 //---------------------------------------------------------------
 //
 
-#ifndef GB05BOptrSplitAndKillByCrossSection_hh
-#define GB05BOptrSplitAndKillByCrossSection_hh 1
+#ifndef GB05BOPTRSPLITANDKILLBYCROSSSECTION_HH
+#define GB05BOPTRSPLITANDKILLBYCROSSSECTION_HH
 
 #include "G4VBiasingOperator.hh"
 class G4BOptnChangeCrossSection;
@@ -94,6 +94,7 @@ class GB05BOptrSplitAndKillByCrossSection : public G4VBiasingOperator
     // ---------------------------------------
     // -- Each "absorbing" process that the biasing has to counterbalance
     // -- its action for has to be passed to the biasing operator
+
   public:
     void AddProcessToEquipoise(G4String processName);
 

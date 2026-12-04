@@ -35,39 +35,35 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
  */
 
-#include <G4ios.hh>
 #include "CexmcPrimitiveScorer.hh"
+
 #include "CexmcSensitiveDetectorMessenger.hh"
 
+#include <G4ios.hh>
 
-CexmcPrimitiveScorer::CexmcPrimitiveScorer( const G4String &  name ) :
-    G4VPrimitiveScorer( name ), messenger( NULL )
-{
-}
-
+CexmcPrimitiveScorer::CexmcPrimitiveScorer(const G4String& name)
+  : G4VPrimitiveScorer(name), messenger(NULL)
+{}
 
 CexmcPrimitiveScorer::~CexmcPrimitiveScorer()
 {
-    delete messenger;
+  delete messenger;
 }
 
-
-void  CexmcPrimitiveScorer::InitializeMessenger( void )
+void CexmcPrimitiveScorer::InitializeMessenger(void)
 {
-    messenger = new CexmcSensitiveDetectorMessenger( this );
+  messenger = new CexmcSensitiveDetectorMessenger(this);
 }
 
-
-void  CexmcPrimitiveScorer::PrintHeader( G4int  nmbOfEntries ) const
+void CexmcPrimitiveScorer::PrintHeader(G4int nmbOfEntries) const
 {
-    G4cout << " --- MultiFunctionalDet " << detector->GetName() << G4endl;
-    G4cout << "     PrimitiveScorer " << primitiveName << G4endl;
-    G4cout << "     Number of entries " << nmbOfEntries << G4endl;
+  G4cout << " --- MultiFunctionalDet " << detector->GetName() << G4endl;
+  G4cout << "     PrimitiveScorer " << primitiveName << G4endl;
+  G4cout << "     Number of entries " << nmbOfEntries << G4endl;
 }
-

@@ -27,6 +27,5 @@
 :REGION tubeReg "my tube"
 :REGION chamberReg chamber
 
-:CUTS tubeReg 10. 1. 
+:CUTS tubeReg 10. 1.
 :CUTS chamberReg 0.1 0.1 0.1
- 

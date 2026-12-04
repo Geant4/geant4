@@ -16,7 +16,7 @@
 /testhadr/Physics         QBBC
 /testhadr/Physics         RadioactiveDecay
 #
-#/physics_lists/factory/addRadioactiveDecay 
+#/physics_lists/factory/addRadioactiveDecay
 #
 /run/initialize
 #

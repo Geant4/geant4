@@ -46,8 +46,7 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-ActionInitialization::ActionInitialization(DetectorConstruction* det)
-:fDetectorConstruction(det)
+ActionInitialization::ActionInitialization(DetectorConstruction* det) : fDetectorConstruction(det)
 {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

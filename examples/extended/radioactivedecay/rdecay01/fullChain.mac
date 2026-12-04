@@ -23,7 +23,7 @@
 /analysis/h1/set 8  100  0. 1.e+11 y	#time of life
 /analysis/h1/set 9  100  40. 100. MeV  	#EvisTot
 #
-/run/printProgress 10000  
+/run/printProgress 10000
 /run/beamOn 100000
 
 #limit the chain

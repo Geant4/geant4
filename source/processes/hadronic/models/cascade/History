@@ -6,24 +6,71 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-28 Dmitri Konstantinov (hadr-casc-V11-04-06)
+- G4CascadeT33piNChannel: the pi+ p 6-body channel 31 repeated
+  n pi+ pi+ pi- K+ K0bar instead of n pi+ pi+ pi0 K0 K0bar, the only missing
+  charge assignment of that particle pattern; the isospin-mirror pi- n table
+  had the mirrored duplicate instead of p pi- pi- pi0 K+ K-.
+- G4CascadeOmegaMinusNChannel: the 4-body channel 30 repeated
+  Xi0 Sigma- K0 K0bar instead of Xi- Sigma- K+ K0bar, the mirror of the
+  Omega- p channel Xi0 Sigma+ K- K0.
+  The duplicated final states were produced with the summed cross section
+  of both entries and the missing ones never.
+- G4CascadeSampler::findFinalStateIndex: when a multiplicity has only one
+  channel, it returned that channel's position in the full list of channels
+  instead of 0, its position within the multiplicity.  The caller then read
+  the wrong entry, past the end of the array.  No result changes: the only
+  such channels (mu- p, 3 to 9 bodies) have zero cross section, so they are
+  never chosen.
+- Unit test of all channel tables (conservation, uniqueness, non-negative
+  cross sections, single-channel index) added in
+  tests/ctests_source/processes/hadronic.
+
+## 2026-10-27 Julia Yarba (hadr-casc-V11-04-05)
+- G4CascadeFinalStateAlgorithm::GenerateCosTheta: correct the acceptance-rejection procedure
+  for generating the polar angle theta by uniformly sampling cos(theta) in (-1,1) for final
+  states with 4-or-more bodies. Results from simulations of hadron-nucleon interactions using
+  the updated algorithm were presented at the Hadronic Working Group meeting on Sept. 16, 2026.
+  Preliminary tests of hadron-Carbon interactions at 3 or 8 GeV/c, including comparisons with
+  HARP experimental data, have not revealed any major concerns.
+- G4CascadeFinalStateAlgorithm: introduce a separate angular cutoff, maxSinTheta=0.9999999,
+  for generating the polar angle in final states with four or more particles by sampling
+  cos(theta) in (-1,1). The historical cutoff, maxCosTheta=0.9999, was applied to both
+  cos(theta) and sin(theta). When applied to sin(theta), it cuts the region |cos(theta)| < 0.014.
+  The historical cutoff maxCosTheta=0.9999 is also retained for use with the As11_2 algorithm.
+
+## 2026-09-22 Dmitri Konstantinov (hadr-casc-V11-04-04)
+- G4ElementaryParticleCollider: added the missing setVerboseLevel() override,
+  propagating verbosity to the final-state generator at set-time as the other
+  colliders already do, and removed the equivalent call from
+  generateSCMfinalState() where it ran once per elementary collision and
+  pushed the value into all 15 G4TwoBodyAngularDist objects each time.
+  No change in results or in verbose output.
+
+## 2026-06-25 Dmitri Konstantinov (hadr-casc-V11-04-03)
+- G4InuclCollider now retries elastic-like hadron-nucleus cascade trials
+  before de-excitation.  This avoids sending an unchanged ground-state target
+  recoil fragment to de-excitation and then removing it during recoil-fragment
+  cleanup, which leaves only the original projectile and causes a later retry.
+
 ## 2026-06-16 Alvaro Tolosa-Delgado (hadr-casc-V11-04-02)
-- Fixed Bertini secondary creator model IDs in G4CascadeInterface, tagging 
-    particles from precompound and evaporation stages with their corresponding 
+- Fixed Bertini secondary creator model IDs in G4CascadeInterface, tagging
+    particles from precompound and evaporation stages with their corresponding
     submodel instead of always using model_BertiniCascade.
 
 ## 2026-04-23 Julia Yarba (hadr-casc-V11-04-01)
 - G4CascadeFinalStateAlgorithm::GenerateCosTheta
-    For 4-or-higher body generation of cos(theta)b revert to the original 
+    For 4-or-higher body generation of cos(theta)b revert to the original
     algorithm sin(theta)*exp(-sin(theta)) (i.e. pt*sin(-pt)) but sample
-    cos(theta) from (-1.,1.) and calculate sin(theta). This replaced sampling 
+    cos(theta) from (-1.,1.) and calculate sin(theta). This replaced sampling
     sin(theta) from (0.,1.) and reflecting calculated cos(theta) if rndm>0.5
     which in turn was causing a symmetric double bump in the Feynman-x distribution.
-    The update removes the aforementioned issue in the xF spectra. Based on initial 
+    The update removes the aforementioned issue in the xF spectra. Based on initial
     validation, the update also repairs unphysical bumps in the centain spectra
-    of secondary pions coming from h+A interactions and does not induce any 
+    of secondary pions coming from h+A interactions and does not induce any
     additional unphysical effects in the simulated spectra of secondary pions,
     protons, and neutrons resulting from h+A interactions.
-   
+
 ## 2025-12-16 Gabriele Cosmo (hadr-casc-V11-04-00)
 - Directly use std::cbrt(double) in G4InuclSpecialFunctions, as now standard
   and available in <cmath>, replacing old ad-hoc implementation.
@@ -57,7 +104,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - Fixed reported Coverity defect in G4NucleiModel for unitialised data.
 
 ## 2024-01-29 Dennis Wright (hadr-casc-V11-02-02)
-- G4CascadeFinalStateAlgorithm::GenerateCosTheta() 
+- G4CascadeFinalStateAlgorithm::GenerateCosTheta()
     For 4-body and higher-body generation of cosTheta, use direct sampling
     of exp(1 - cosTheta) instead of previously used rejection method on
     sinTheta * exp(-sinTheta). This removes the reflection about cosTheta = 0
@@ -79,10 +126,10 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 ## 2023-12-11 Dennis Wright (hadr-casc-V11-02-00)
 - improved calculation of di-nucleon density using Levinger quasi-deuteron
-  model proposed by Einar Elen (Lund) and Natalia Toro (SLAC) : 
+  model proposed by Einar Elen (Lund) and Natalia Toro (SLAC) :
     - add method G4NucleiModel::setDinucleonDensityScale() to calculate
       correction factor to be applied to dinucleon densities
-    - modify method G4NucleiModel::getCurrentDensity() to apply this factor 
+    - modify method G4NucleiModel::getCurrentDensity() to apply this factor
 
 ## 2023-11-17 Vladimir Ivantchenko (hadr-casc-V11-01-03)
 - G4CascadeParamMessenger - fixed memory leak at exit and simplified the code.
@@ -99,7 +146,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 	 information!)
 
 ## 2023-04-05 Dennis Wright (hadr-casc-V11-01-01)
-- Fix coverity bug 60840: incorrect integer divide in fission part of 
+- Fix coverity bug 60840: incorrect integer divide in fission part of
   G4EquilibriumEvaporator::deExcite.  Changed RHS to G4double.
 
 ## 2023-03-14 Alberto Ribon (hadr-casc-V11-01-00)

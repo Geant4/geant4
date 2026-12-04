@@ -69,7 +69,7 @@ o Processes - Electromagnetic
   + lowenergy:
     o G4LivermorePolarizedComptonModel: improved/corrected references to
       quantum entanglement papers.
- 
+
 o Processes - Hadronic
   --------------------
   + cross_sections:
@@ -155,7 +155,7 @@ o Visualization
   + Tree:
     o Moved 'fVerbosityGuidance' to G4ASCIITree factory to fix sanitizer
       warnings. Addressing problem report #2699.
- 
+
 o Examples
   --------
   + advanced/dna/moleculardna:
@@ -179,7 +179,7 @@ o Examples
  ----------------------------------------------------------------------------
 
                              Technical Notes
-                             --------------- 
+                             ---------------
 
   o  This patch should be applied on top of release 11.4 series.
   o  Technical notes distributed for release 11.4 are also applicable and

@@ -26,8 +26,8 @@
 /// \file F04ElementField.hh
 /// \brief Definition of the F04ElementField class
 
-#ifndef F04ElementField_h
-#define F04ElementField_h 1
+#ifndef F04ELEMENTFIELD_H
+#define F04ELEMENTFIELD_H
 
 #include "CLHEP/Units/SystemOfUnits.h"
 

@@ -32,22 +32,18 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
-#ifndef XraySPOActionInitialization_h
-#define XraySPOActionInitialization_h 1
+#ifndef XRAYSPOACTIONINITIALIZATION_H
+#define XRAYSPOACTIONINITIALIZATION_H
 
 #include "G4VUserActionInitialization.hh"
 
 class XraySPOActionInitialization : public G4VUserActionInitialization
 {
-
   public:
-
     XraySPOActionInitialization() = default;
     ~XraySPOActionInitialization() override = default;
     void BuildForMaster() const override;
     void Build() const override;
-
 };
 
 #endif

@@ -33,12 +33,12 @@
 //
 // -------------------------------------------------------------------
 
-
-#ifndef XrayFluoRunAction_h
-#define XrayFluoRunAction_h 1
+#ifndef XRAYFLUORUNACTION_H
+#define XRAYFLUORUNACTION_H
 
 #include "G4UserRunAction.hh"
 #include "globals.hh"
+
 #include <map>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
@@ -49,67 +49,60 @@ class G4DataVector;
 
 class XrayFluoRunAction : public G4UserRunAction
 {
+  public:
+    XrayFluoRunAction();
 
-public:
-  XrayFluoRunAction();
-  
-  ~XrayFluoRunAction();
-  const XrayFluoDataSet* GetSet() const;
-  const XrayFluoDataSet* GetGammaSet() const;
-  const XrayFluoDataSet* GetAlphaSet() const;
-  
-  //  const XrayFluoDataSet* GetEfficiencySet();
-  G4DataVector* GetEnergies() const;
-  G4DataVector* GetData() const;
-  
-  
-public:
-  void BeginOfRunAction(const G4Run*);
-  void EndOfRunAction(const G4Run*);
-  
-  //returns the sum of the element of data
-  G4double GetDataSum() const;
-  
-  //calulates the maximum integer contained in energy
-  //choose from dataMap and energyMap the set of values
-  //corresponding to the calculated integer
-  //returns a value of energy chosen randomly from this set 
-  //  G4double GetInfData(G4double energy, G4double random, G4int posIndex);
-  
-  //calulates the minimum integer contained in energy
-  //choose from dataMap and energyMap the set of values
-  //corresponding to the calculated integer
-  //returns a value of energy chosen randomly from this set 
-  //  G4double GetSupData(G4double energy, G4double random, G4int posIndex);
-  
-private:
+    ~XrayFluoRunAction();
+    const XrayFluoDataSet* GetSet() const;
+    const XrayFluoDataSet* GetGammaSet() const;
+    const XrayFluoDataSet* GetAlphaSet() const;
 
-  void Initialise();
-  G4bool isInitialized;
+    //  const XrayFluoDataSet* GetEfficiencySet();
+    G4DataVector* GetEnergies() const;
+    G4DataVector* GetData() const;
 
-  const XrayFluoDataSet* dataSet;
-  
-  //stores the data of the incident gamma spectrum
-  const XrayFluoDataSet* dataGammaSet;
+  public:
+    void BeginOfRunAction(const G4Run*);
+    void EndOfRunAction(const G4Run*);
 
-  //stores the data of the incident alpha spectrum
-  const XrayFluoDataSet* dataAlphaSet;  
+    // returns the sum of the element of data
+    G4double GetDataSum() const;
 
-  //stores the energy data of the proton and alpha spectra
-  G4DataVector* energies;
+    // calulates the maximum integer contained in energy
+    // choose from dataMap and energyMap the set of values
+    // corresponding to the calculated integer
+    // returns a value of energy chosen randomly from this set
+    //   G4double GetInfData(G4double energy, G4double random, G4int posIndex);
 
-  //stores the data of the proton and alpha spectra
-   G4DataVector* data;
-  
-  //read the data for protons and alpha spectra
-  void ReadData(G4double,G4String);
+    // calulates the minimum integer contained in energy
+    // choose from dataMap and energyMap the set of values
+    // corresponding to the calculated integer
+    // returns a value of energy chosen randomly from this set
+    //   G4double GetSupData(G4double energy, G4double random, G4int posIndex);
 
-  //read the data for the response function if the detector
-  //void ReadResponse(const G4String& fileName);
-  
- 
+  private:
+    void Initialise();
+    G4bool isInitialized;
 
+    const XrayFluoDataSet* dataSet;
+
+    // stores the data of the incident gamma spectrum
+    const XrayFluoDataSet* dataGammaSet;
+
+    // stores the data of the incident alpha spectrum
+    const XrayFluoDataSet* dataAlphaSet;
+
+    // stores the energy data of the proton and alpha spectra
+    G4DataVector* energies;
+
+    // stores the data of the proton and alpha spectra
+    G4DataVector* data;
+
+    // read the data for protons and alpha spectra
+    void ReadData(G4double, G4String);
+
+    // read the data for the response function if the detector
+    // void ReadResponse(const G4String& fileName);
 };
 
 #endif
-

@@ -37,27 +37,26 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #include "PhysicsList.hh"
+
 #include "PhysicsListMessenger.hh"
 
-#include "globals.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4PhysListFactory.hh"
-#include "G4VModularPhysicsList.hh"
-#include "G4VPhysicsConstructor.hh"
-
+#include "G4BaryonConstructor.hh"
 #include "G4BosonConstructor.hh"
+#include "G4IonConstructor.hh"
 #include "G4LeptonConstructor.hh"
 #include "G4MesonConstructor.hh"
-#include "G4BaryonConstructor.hh"
-#include "G4IonConstructor.hh"
+#include "G4PhysListFactory.hh"
 #include "G4ShortLivedConstructor.hh"
-
+#include "G4SystemOfUnits.hh"
+#include "G4VModularPhysicsList.hh"
+#include "G4VPhysicsConstructor.hh"
+#include "globals.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-PhysicsList::PhysicsList(): G4VModularPhysicsList()
+PhysicsList::PhysicsList() : G4VModularPhysicsList()
 {
-  SetDefaultCutValue(1.0*mm);
+  SetDefaultCutValue(1.0 * mm);
 
   // This is to force setting the physics list with macro command
   fPhysListIsSet = false;
@@ -66,7 +65,6 @@ PhysicsList::PhysicsList(): G4VModularPhysicsList()
   fMessenger = new PhysicsListMessenger(this);
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 PhysicsList::~PhysicsList()
@@ -74,19 +72,19 @@ PhysicsList::~PhysicsList()
   delete fMessenger;
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::ConstructParticle()
 {
-  if(fVerbose > 0) {
+  if (fVerbose > 0)
+  {
     G4cout << "### PhysicsList Construct Particles" << G4endl;
   }
   // This method is invoked when the Geant4 application starts
   // (do not mix with run initialization).
 
   // (Taken from G4DecayPhysics)
-  G4BosonConstructor  pBosonConstructor;
+  G4BosonConstructor pBosonConstructor;
   pBosonConstructor.ConstructParticle();
 
   G4LeptonConstructor pLeptonConstructor;
@@ -105,48 +103,46 @@ void PhysicsList::ConstructParticle()
   pShortLivedConstructor.ConstructParticle();
 }
 
-
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::ConstructProcess()
 {
-  if(fVerbose > 0) {
+  if (fVerbose > 0)
+  {
     G4cout << "### PhysicsList Construct Processes" << G4endl;
   }
 
   if (fPhysListIsSet)
     G4VModularPhysicsList::ConstructProcess();
   else
-    G4Exception("PhysicsList::ConstructProcess()", "PhysList001",
-		FatalException, "No PHYSICS LIST has been set!");
+    G4Exception("PhysicsList::ConstructProcess()", "PhysList001", FatalException,
+                "No PHYSICS LIST has been set!");
 }
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void PhysicsList::SetPhysicsList(const G4String& name)
 {
-  if(fVerbose > 0)
-    G4cout << "### PhysicsList set physics list <" << name
-           << "> " << G4endl;
+  if (fVerbose > 0) G4cout << "### PhysicsList set physics list <" << name << "> " << G4endl;
 
-  if (!fPhysListIsSet) {
+  if (!fPhysListIsSet)
+  {
     G4PhysListFactory factory;
     G4VModularPhysicsList* phys = factory.GetReferencePhysList(name);
 
     size_t ii = 0;
     const G4VPhysicsConstructor* elem = phys->GetPhysics(ii);
-    G4VPhysicsConstructor* tmp = const_cast<G4VPhysicsConstructor*> (elem);
-    while (elem) {
+    G4VPhysicsConstructor* tmp = const_cast<G4VPhysicsConstructor*>(elem);
+    while (elem)
+    {
       RegisterPhysics(tmp);
       G4cout << "PhysicsList Type: " << elem->GetPhysicsType() << G4endl;
       G4cout << "PhysicsList Name: " << elem->GetPhysicsName() << G4endl;
       elem = phys->GetPhysics(++ii);
-      tmp = const_cast<G4VPhysicsConstructor*> (elem);
+      tmp = const_cast<G4VPhysicsConstructor*>(elem);
     }
 
-    G4cout << name << " reference physics List has been ACTIVATED."
-	   << G4endl;
+    G4cout << name << " reference physics List has been ACTIVATED." << G4endl;
 
     // Update the flag, the physics list is set
     fPhysListIsSet = true;

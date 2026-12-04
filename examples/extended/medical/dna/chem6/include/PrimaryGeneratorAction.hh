@@ -33,25 +33,27 @@
 // J. Comput. Phys. 274 (2014) 841-882
 // The Geant4-DNA web site is available at http://geant4-dna.org
 
-#ifndef CHEM6_PrimaryGeneratorAction_h
-#define CHEM6_PrimaryGeneratorAction_h 1
+#ifndef CHEM6_PRIMARYGENERATORACTION_H
+#define CHEM6_PRIMARYGENERATORACTION_H
 
 #include "G4ParticleGun.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"
+
 #include <memory>
 
-class PrimaryGeneratorAction final : public G4VUserPrimaryGeneratorAction {
-public:
-  PrimaryGeneratorAction();
+class PrimaryGeneratorAction final : public G4VUserPrimaryGeneratorAction
+{
+  public:
+    PrimaryGeneratorAction();
 
-  ~PrimaryGeneratorAction() override = default;
+    ~PrimaryGeneratorAction() override = default;
 
-  void GeneratePrimaries(G4Event *) override;
+    void GeneratePrimaries(G4Event*) override;
 
-  const G4ParticleGun *GetParticleGun() const { return fParticleGun.get(); }
+    const G4ParticleGun* GetParticleGun() const { return fParticleGun.get(); }
 
-private:
-  std::unique_ptr<G4ParticleGun> fParticleGun;
+  private:
+    std::unique_ptr<G4ParticleGun> fParticleGun;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

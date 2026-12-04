@@ -32,8 +32,8 @@
 #include "F03DetectorMessenger.hh"
 
 #include "G4AutoDelete.hh"
-#include "G4GeometryManager.hh"
 #include "G4FieldBuilder.hh"
+#include "G4GeometryManager.hh"
 #include "G4LogicalVolume.hh"
 #include "G4LogicalVolumeStore.hh"
 #include "G4Material.hh"
@@ -54,7 +54,7 @@ F03DetectorConstruction::F03DetectorConstruction()
   fDetectorMessenger = new F03DetectorMessenger(this);
 
   // create field builder
-  // this will create commands for field parameters 
+  // this will create commands for field parameters
   G4FieldBuilder* fieldBuilder = G4FieldBuilder::Instance();
   // fieldBuilder->SetVerboseLevel(2);
 
@@ -207,7 +207,8 @@ G4VPhysicalVolume* F03DetectorConstruction::ConstructCalorimeter()
 {
   // Cleanup old geometry
 
-  if (fPhysiWorld) {
+  if (fPhysiWorld)
+  {
     G4GeometryManager::GetInstance()->OpenGeometry();
     G4PhysicalVolumeStore::GetInstance()->Clean();
     G4LogicalVolumeStore::GetInstance()->Clean();
@@ -263,7 +264,8 @@ G4VPhysicalVolume* F03DetectorConstruction::ConstructCalorimeter()
   G4double zStart = 0.5 * (-radThick + radSliceThick) + fDetGap;
   // start on the board of radiator enevelope + det gap
 
-  for (G4int j = 0; j < fFoilNumber; j++) {
+  for (G4int j = 0; j < fFoilNumber; j++)
+  {
     G4double zSlice = zStart + j * radSliceThick;
     G4cout << zSlice / mm << " mm"
            << "\t";
@@ -309,9 +311,11 @@ void F03DetectorConstruction::SetAbsorberMaterial(G4String materialChoice)
 
   // search the material by its name
   G4Material* material;
-  for (size_t j = 0; j < theMaterialTable->size(); j++) {
+  for (size_t j = 0; j < theMaterialTable->size(); j++)
+  {
     material = (*theMaterialTable)[j];
-    if (material->GetName() == materialChoice) {
+    if (material->GetName() == materialChoice)
+    {
       fAbsorberMaterial = material;
       fLogicAbsorber->SetMaterial(material);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -328,9 +332,11 @@ void F03DetectorConstruction::SetWorldMaterial(G4String materialChoice)
 
   // search the material by its name
   G4Material* material;
-  for (size_t j = 0; j < theMaterialTable->size(); j++) {
+  for (size_t j = 0; j < theMaterialTable->size(); j++)
+  {
     material = (*theMaterialTable)[j];
-    if (material->GetName() == materialChoice) {
+    if (material->GetName() == materialChoice)
+    {
       fWorldMaterial = material;
       fLogicWorld->SetMaterial(material);
       G4RunManager::GetRunManager()->PhysicsHasBeenModified();
@@ -392,7 +398,8 @@ void F03DetectorConstruction::SetFieldValue(G4ThreeVector value)
   fFieldVector = value;
 
   G4UniformMagField* magField = nullptr;
-  if (fFieldVector != G4ThreeVector(0.,0.,0.)) {
+  if (fFieldVector != G4ThreeVector(0., 0., 0.))
+  {
     magField = new G4UniformMagField(fFieldVector);
   }
 
@@ -403,13 +410,13 @@ void F03DetectorConstruction::SetFieldValue(G4ThreeVector value)
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-
 void F03DetectorConstruction::SetLocalFieldValue(G4ThreeVector value)
 {
   fLocalFieldVector = value;
 
   G4UniformMagField* magField = nullptr;
-  if (fLocalFieldVector != G4ThreeVector(0.,0.,0.)) {
+  if (fLocalFieldVector != G4ThreeVector(0., 0., 0.))
+  {
     magField = new G4UniformMagField(fLocalFieldVector);
   }
 
@@ -424,7 +431,8 @@ void F03DetectorConstruction::ConstructSDandField()
 {
   // Sensitive Detectors: Absorber
 
-  if (!fCalorimeterSD.Get()) {
+  if (!fCalorimeterSD.Get())
+  {
     auto calorimeterSD = new F03CalorimeterSD("CalorSD", this);
     fCalorimeterSD.Put(calorimeterSD);
   }

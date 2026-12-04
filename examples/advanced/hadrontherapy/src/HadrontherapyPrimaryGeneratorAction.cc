@@ -27,109 +27,96 @@
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
 #include "HadrontherapyPrimaryGeneratorAction.hh"
+
+#include "HadrontherapyDetectorSD.hh"
+#include "HadrontherapyMatrix.hh"
 #include "HadrontherapyPrimaryGeneratorMessenger.hh"
 
-#include "HadrontherapyMatrix.hh"
-#include "HadrontherapyDetectorSD.hh"
-#include "G4SystemOfUnits.hh"
 #include "G4Event.hh"
-#include "G4ParticleGun.hh"
 #include "G4GeneralParticleSource.hh"
-#include "G4ParticleTable.hh"
-#include "G4ParticleDefinition.hh"
-#include "Randomize.hh"
 #include "G4IonTable.hh"
-
-
-#include "G4VUserPrimaryGeneratorAction.hh"
+#include "G4ParticleDefinition.hh"
+#include "G4ParticleGun.hh"
 #include "G4ParticleTable.hh"
-
-#include "G4Event.hh"
-#include "G4Timer.hh"
-
 #include "G4RunManager.hh"
-
-
+#include "G4SystemOfUnits.hh"
+#include "G4Timer.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
+#include "Randomize.hh"
 
 /////////////////////////////////////////////////////////////////////////////
-HadrontherapyPrimaryGeneratorAction::HadrontherapyPrimaryGeneratorAction() :
-  fNewSource(false)
+HadrontherapyPrimaryGeneratorAction::HadrontherapyPrimaryGeneratorAction() : fNewSource(false)
 {
-    PrimaryGeneratorMessenger = new HadrontherapyPrimaryGeneratorMessenger(this);
-    particleGun = new G4GeneralParticleSource();
-    calculatedPhaseSpaceFileIN = "NULL";
+  PrimaryGeneratorMessenger = new HadrontherapyPrimaryGeneratorMessenger(this);
+  particleGun = new G4GeneralParticleSource();
+  calculatedPhaseSpaceFileIN = "NULL";
 }
 
 /////////////////////////////////////////////////////////////////////////////
 HadrontherapyPrimaryGeneratorAction::~HadrontherapyPrimaryGeneratorAction()
 {
-    delete PrimaryGeneratorMessenger;
-    delete particleGun;
+  delete PrimaryGeneratorMessenger;
+  delete particleGun;
 }
 
 /////////////////////////////////////////////////////////////////////////////
 void HadrontherapyPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-  if(fNewSource==true)
+  if (fNewSource == true)
+  {
+    std::ifstream in(calculatedPhaseSpaceFileIN);
+    G4double e, xpos, ypos, zpos, dirx, diry, dirz;
+    G4int PDG;
+    G4ThreeVector pos, dir;
+
+    if (in.eof())
     {
-      std::ifstream in(calculatedPhaseSpaceFileIN);
-      G4double e, xpos, ypos, zpos,dirx,diry,dirz;
-      G4int PDG;
-      G4ThreeVector pos,dir;
-      
-      if(in.eof())
-        {
-	  G4Exception("HadrontherapyPrimaryGeneratorAction", "NoParticles", FatalException, "No more particles in the file");
-        }
-      
-      while(!in.eof())
-        {
-	  
-	  in >> e >> xpos >> ypos >>zpos >>dirx>>diry>>dirz >> PDG;
-	  dir= G4ThreeVector(dirx,diry,dirz);
-	  particleGun->GetCurrentSource()->GetEneDist()->SetMonoEnergy(e);
-          
-	  particleGun->GetCurrentSource()->GetParticlePosition().setX(xpos);
-	  particleGun->GetCurrentSource()->GetParticlePosition().setY(ypos);
-	  particleGun->GetCurrentSource()->GetParticlePosition().setZ(zpos);
-	  particleGun->GetCurrentSource()->GetAngDist()->SetParticleMomentumDirection(dir);
-          
-	  G4ParticleDefinition* particleDef = nullptr;
-	  if (PDG > 1000000000)
-            {
-	      int a=(PDG-1000000000)-(((PDG-1000000000)/10)*10);
-	      if(a>0)
-                {
-		  PDG=PDG-a;
-		  particleDef = G4IonTable::GetIonTable()->GetIon(PDG);
-		  G4String Nome = particleDef->GetParticleName();
-                }
-	      
-	      else
-                {
-		  particleDef = G4IonTable::GetIonTable()->GetIon(PDG);
-		  G4String Nome = particleDef->GetParticleName();
-                }
-            }
-	  
-	  else
-            {
-	      particleDef = G4ParticleTable::GetParticleTable()->FindParticle(PDG);
-            }
-	  
-	  particleGun->GetCurrentSource()->SetParticleDefinition(particleDef);
-	  particleGun->GeneratePrimaryVertex(anEvent);
-          
-        }
-        
-        in.close();
-        
+      G4Exception("HadrontherapyPrimaryGeneratorAction", "NoParticles", FatalException,
+                  "No more particles in the file");
     }
-    else
+
+    while (!in.eof())
     {
-        particleGun->GeneratePrimaryVertex(anEvent);
+      in >> e >> xpos >> ypos >> zpos >> dirx >> diry >> dirz >> PDG;
+      dir = G4ThreeVector(dirx, diry, dirz);
+      particleGun->GetCurrentSource()->GetEneDist()->SetMonoEnergy(e);
+
+      particleGun->GetCurrentSource()->GetParticlePosition().setX(xpos);
+      particleGun->GetCurrentSource()->GetParticlePosition().setY(ypos);
+      particleGun->GetCurrentSource()->GetParticlePosition().setZ(zpos);
+      particleGun->GetCurrentSource()->GetAngDist()->SetParticleMomentumDirection(dir);
+
+      G4ParticleDefinition* particleDef = nullptr;
+      if (PDG > 1000000000)
+      {
+        int a = (PDG - 1000000000) - (((PDG - 1000000000) / 10) * 10);
+        if (a > 0)
+        {
+          PDG = PDG - a;
+          particleDef = G4IonTable::GetIonTable()->GetIon(PDG);
+          G4String Nome = particleDef->GetParticleName();
+        }
+
+        else
+        {
+          particleDef = G4IonTable::GetIonTable()->GetIon(PDG);
+          G4String Nome = particleDef->GetParticleName();
+        }
+      }
+
+      else
+      {
+        particleDef = G4ParticleTable::GetParticleTable()->FindParticle(PDG);
+      }
+
+      particleGun->GetCurrentSource()->SetParticleDefinition(particleDef);
+      particleGun->GeneratePrimaryVertex(anEvent);
     }
-    
+
+    in.close();
+  }
+  else
+  {
+    particleGun->GeneratePrimaryVertex(anEvent);
+  }
 }
-
-

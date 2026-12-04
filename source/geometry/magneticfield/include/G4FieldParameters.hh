@@ -139,6 +139,19 @@ enum G4StepperType
 };
 
 /**
+ * @brief G4FieldDriverType defines the available field integration drivers.
+ * @ingroup geometry_magneticfield
+ */
+
+enum G4FieldDriverType
+{
+  kDefaultDriver,  ///< Select the driver from the stepper type
+  kIntegrationDriver,  ///< G4IntegrationDriver
+  kFSALIntegrationDriver,  ///< G4FSALIntegrationDriver
+  kInterpolationDriver  ///< G4InterpolationDriver
+};
+
+/**
  * @brief G4FieldDefaults defines the magnetic field parameters defaults.
  * @ingroup geometry_magneticfield
  *
@@ -209,6 +222,11 @@ class G4FieldParameters
     static G4String StepperTypeName(G4StepperType stepper);
 
     /**
+     * Returns the field integration driver type as a string.
+     */
+    static G4String DriverTypeName(G4FieldDriverType driver);
+
+    /**
      * Returns the field type for given field type name.
      */
     static G4FieldType GetFieldType(const G4String& name);
@@ -222,6 +240,11 @@ class G4FieldParameters
      * Returns the stepper type for given stepper type name.
      */
     static G4StepperType GetStepperType(const G4String& name);
+
+    /**
+     * Returns the field integration driver type for given driver type name.
+     */
+    static G4FieldDriverType GetDriverType(const G4String& name);
 
     /**
      * Prints all customisable accuracy parameters.
@@ -244,6 +267,11 @@ class G4FieldParameters
      * Sets the type of integrator of particle's equation of motion.
      */
     void SetStepperType(G4StepperType stepper);
+
+    /**
+     * Sets the field integration driver type.
+     */
+    void SetDriverType(G4FieldDriverType driver);
 
     /**
      * Sets the user defined equation of motion.
@@ -311,6 +339,11 @@ class G4FieldParameters
      * Gets the type of integrator of particle's equation of motion.
      */
     const G4StepperType& GetStepperType() const;
+
+    /**
+     * Gets the field integration driver type.
+     */
+    const G4FieldDriverType& GetDriverType() const;
 
     /**
      * Gets the user defined equation of motion.
@@ -394,6 +427,9 @@ class G4FieldParameters
 
     /** Type of integrator of particle's equation of motion. */
     G4StepperType fStepper = kDormandPrince745;
+
+    /** Field integration driver type. */
+    G4FieldDriverType fDriver = kDefaultDriver;
 
     /** User defined equation of motion. */
     G4EquationOfMotion* fUserEquation = nullptr;

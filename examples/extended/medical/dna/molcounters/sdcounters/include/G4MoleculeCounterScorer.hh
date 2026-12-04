@@ -40,12 +40,12 @@
 //
 
 #ifndef G4MOLECULECOUNTERSCORER_HH
-#define G4MOLECULECOUNTERSCORER_HH 1
+#define G4MOLECULECOUNTERSCORER_HH
 
 #include "G4MoleculeCounter.hh"
 #include "G4VPrimitiveMoleculeScorer.hh"
 
-//------------------------------------------------------------------------------
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo.....
 
 class G4MoleculeCounterScorer
   : public G4VPrimitiveMoleculeScorer<G4MoleculeCounter, G4MoleculeCounterIndex, G4String>

@@ -26,8 +26,8 @@
 /// \file EventAction.hh
 /// \brief Definition of the B4a::EventAction class
 
-#ifndef B4aEventAction_h
-#define B4aEventAction_h 1
+#ifndef B4AEVENTACTION_H
+#define B4AEVENTACTION_H
 
 #include "G4UserEventAction.hh"
 #include "globals.hh"

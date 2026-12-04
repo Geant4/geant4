@@ -30,7 +30,8 @@
 #ifndef G4PARTICLEHPPRODUCT_HH
 #define G4PARTICLEHPPRODUCT_HH
 
-#include "G4Cache.hh"
+#include "G4ParticleHPCache.hh"
+#include "G4ParticleHPManager.hh"
 #include "G4ParticleHPVector.hh"
 #include "G4ReactionProductVector.hh"
 #include "G4VParticleHPEnergyAngular.hh"
@@ -40,12 +41,6 @@
 #include <fstream>
 
 class G4ParticleDefinition;
-
-enum G4HPMultiMethod
-{
-  G4HPMultiPoisson,
-  G4HPMultiBetweenInts
-};
 
 class G4ParticleHPProduct
 {
@@ -110,7 +105,7 @@ class G4ParticleHPProduct
 
     // cashed values
     //
-    G4Cache<toBeCached> fCache;
+    G4ParticleHPCache<toBeCached> fCache;
 
     G4HPMultiMethod theMultiplicityMethod;
     G4ParticleHPVector theYield;

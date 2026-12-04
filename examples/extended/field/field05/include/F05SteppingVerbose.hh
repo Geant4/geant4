@@ -41,8 +41,8 @@
 //
 //---------------------------------------------------------------
 
-#ifndef F05SteppingVerbose_h
-#define F05SteppingVerbose_h 1
+#ifndef F05STEPPINGVERBOSE_H
+#define F05STEPPINGVERBOSE_H
 
 #include "G4SteppingVerbose.hh"
 

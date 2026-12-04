@@ -26,17 +26,16 @@
 // Author: S. Guatelli, susanna@uow.edu.au
 //
 #include "BrachyActionInitialization.hh"
+
 #include "BrachyPrimaryGeneratorAction.hh"
-#include "BrachySteppingAction.hh"
 #include "BrachyRunAction.hh"
+#include "BrachySteppingAction.hh"
+
 #include "G4RunManager.hh"
 
-BrachyActionInitialization::BrachyActionInitialization():
-G4VUserActionInitialization()
-{}
+BrachyActionInitialization::BrachyActionInitialization() : G4VUserActionInitialization() {}
 
-BrachyActionInitialization::~BrachyActionInitialization()
-{}
+BrachyActionInitialization::~BrachyActionInitialization() {}
 
 void BrachyActionInitialization::BuildForMaster() const
 {
@@ -44,11 +43,10 @@ void BrachyActionInitialization::BuildForMaster() const
 }
 
 void BrachyActionInitialization::Build() const
-{   
-SetUserAction(new BrachyPrimaryGeneratorAction()); 
+{
+  SetUserAction(new BrachyPrimaryGeneratorAction());
 
-SetUserAction(new BrachyRunAction());
+  SetUserAction(new BrachyRunAction());
 
-SetUserAction(new BrachySteppingAction());	
-}  
-
+  SetUserAction(new BrachySteppingAction());
+}

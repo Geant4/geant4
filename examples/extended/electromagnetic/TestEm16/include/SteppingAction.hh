@@ -26,11 +26,13 @@
 /// \file SteppingAction.hh
 /// \brief Definition of the SteppingAction class
 
-#ifndef SteppingAction_h
-#define SteppingAction_h 1
+#ifndef STEPPINGACTION_H
+#define STEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"
+
+#include <map>
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -41,6 +43,10 @@ class SteppingAction : public G4UserSteppingAction
     ~SteppingAction() override = default;
 
     void UserSteppingAction(const G4Step*) override;
+
+  private:
+    G4int fEventID = -1;
+    std::map<G4int, G4double> fLastEmissionLength;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

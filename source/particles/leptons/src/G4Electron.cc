@@ -66,9 +66,9 @@ G4Electron* G4Electron::Definition()
 
     // clang-format off
     anInstance = new G4ParticleDefinition(
-                 name,  electron_mass_c2,       0.0*MeV,    -1.*eplus, 
-		    1,                 0,             0,          
-		    0,                 0,             0,             
+                 name,  electron_mass_c2,       0.0*MeV,    -1.*eplus,
+		    1,                 0,             0,
+		    0,                 0,             0,
 	     "lepton",                 1,             0,          11,
 		 true,              -1.0,          nullptr,
              false,                  "e"

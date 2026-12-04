@@ -76,13 +76,15 @@ void HistoManager::Book()
 
   // Create all histograms as inactivated
   // as we have not yet set nbins, vmin, vmax
-  for (G4int k = 0; k <= kMaxHisto; k++) {
+  for (G4int k = 0; k <= kMaxHisto; k++)
+  {
     G4int ih = analysisManager->CreateH1(id[k], title[k], nbins, vmin, vmax);
     analysisManager->SetH1Activation(ih, false);
   }
 
   G4String title2;
-  for (G4int k = 1; k < kMaxAbsor; k++) {
+  for (G4int k = 1; k < kMaxAbsor; k++)
+  {
     title2 = "Edep in absorber " + id[k];
     G4int ih = analysisManager->CreateH1(id[kMaxHisto + k], title2, nbins, vmin, vmax);
     analysisManager->SetH1Activation(ih, false);

@@ -24,12 +24,14 @@
 // ********************************************************************
 //
 #include "CMSHadronPhysicsFTFP_BERT.hh"
+
 #include "G4SystemOfUnits.hh"
 #include "G4Threading.hh"
 
 CMSHadronPhysicsFTFP_BERT::CMSHadronPhysicsFTFP_BERT(G4int)
-    : G4HadronPhysicsFTFP_BERT("hInelastic FTFP_BERT", false) {
-  minFTFP_pion = 3 * CLHEP::GeV; 
+  : G4HadronPhysicsFTFP_BERT("hInelastic FTFP_BERT", false)
+{
+  minFTFP_pion = 3 * CLHEP::GeV;
   maxBERT_pion = 12 * CLHEP::GeV;
   minFTFP_kaon = 3 * CLHEP::GeV;
   maxBERT_kaon = 6 * CLHEP::GeV;
@@ -41,8 +43,10 @@ CMSHadronPhysicsFTFP_BERT::CMSHadronPhysicsFTFP_BERT(G4int)
 
 CMSHadronPhysicsFTFP_BERT::~CMSHadronPhysicsFTFP_BERT() {}
 
-void CMSHadronPhysicsFTFP_BERT::ConstructProcess() {
-  if (G4Threading::IsMasterThread()) {
+void CMSHadronPhysicsFTFP_BERT::ConstructProcess()
+{
+  if (G4Threading::IsMasterThread())
+  {
     DumpBanner();
   }
   CreateModels();

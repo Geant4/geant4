@@ -49,21 +49,27 @@ SteppingAction::~SteppingAction() {}
 
 void SteppingAction::UserSteppingAction(const G4Step* step)
 {
+  G4StepPoint* prePoint = step->GetPreStepPoint();
+  if (prePoint->GetTouchableHandle()->GetVolume()->GetLogicalVolume()
+      == fDetector->GetLogicalWorld())
+    return;
+
   G4double edep = step->GetTotalEnergyDeposit();
   if (edep <= 0.) return;
 
-  G4StepPoint* prePoint = step->GetPreStepPoint();
   G4StepPoint* postPoint = step->GetPostStepPoint();
 
   G4int copyNb = prePoint->GetTouchableHandle()->GetCopyNumber();
-  if (copyNb > 0) {
+  if (copyNb > 0)
+  {
     fRunAction->FillTallyEdep(copyNb - 1, edep);
   }
 
   G4double niel = step->GetNonIonizingEnergyDeposit();
   fRunAction->FillEdep(edep, niel);
 
-  if (step->GetTrack()->GetTrackID() == 1) {
+  if (step->GetTrack()->GetTrackID() == 1)
+  {
     fRunAction->AddPrimaryStep();
     /*
     G4cout << step->GetTrack()->GetMaterial()->GetName()
@@ -82,7 +88,8 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
   G4double x1 = prePoint->GetPosition().x() + xmax * 0.5;
   G4double x2 = postPoint->GetPosition().x() + xmax * 0.5;
-  if (x1 >= 0.0 && x2 <= xmax) {
+  if (x1 >= 0.0 && x2 <= xmax)
+  {
     G4double x = x1 + G4UniformRand() * (x2 - x1);
     if (step->GetTrack()->GetDefinition()->GetPDGCharge() == 0.) x = x2;
     G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();

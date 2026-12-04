@@ -226,7 +226,8 @@ int main(int, char**)
   // are swtiched on, then only FTFP and INCL can handle the nuclear interactions
   // of light hypernuclei, and only FTFP is capable of handling the nuclear
   // interactions of light anti-hypernuclei.
-  if (G4HadronicParameters::Instance()->EnableHyperNuclei()) {
+  if (G4HadronicParameters::Instance()->EnableHyperNuclei())
+  {
     if (namePhysics == "FTFP_BERT" || namePhysics == "FTFP_INCLXX" || namePhysics == "FTFP"
         || namePhysics == "INCL")
     {
@@ -238,7 +239,8 @@ int main(int, char**)
       vecProjectiles.push_back("doublehyperdoubleneutron");
       vecProjectiles.push_back("hyperHe5");
     }
-    if (namePhysics == "FTFP_BERT" || namePhysics == "FTFP_INCLXX" || namePhysics == "FTFP") {
+    if (namePhysics == "FTFP_BERT" || namePhysics == "FTFP_INCLXX" || namePhysics == "FTFP")
+    {
       // Light anti-hypernuclei
       vecProjectiles.push_back("anti_hypertriton");
       vecProjectiles.push_back("anti_hyperalpha");
@@ -259,7 +261,8 @@ int main(int, char**)
   ions->CreateAllIsomer();
 
   const G4bool isProjectileIon = false;  //***LOOKHERE***  HADRON (false) OR ION (true) PROJECTILE?
-  if (isProjectileIon) {
+  if (isProjectileIon)
+  {
     minEnergy = 40.0 * 13.0 * CLHEP::GeV;  //***LOOKHERE***  ION PROJECTILE MIN Ekin
     maxEnergy = 40.0 * 13.0 * CLHEP::GeV;  //***LOOKHERE***  ION PROJECTILE MAX Ekin
     G4int ionZ = 18, ionA = 40;  //***LOOKHERE***  ION PROJECTILE (Z, A)
@@ -307,11 +310,13 @@ int main(int, char**)
   HadronicGenerator* theHadronicGenerator = new HadronicGenerator(namePhysics);
   //****************************************************************************
 
-  if (theHadronicGenerator == nullptr) {
+  if (theHadronicGenerator == nullptr)
+  {
     G4cerr << "ERROR: theHadronicGenerator is NULL !" << G4endl;
     return 1;
   }
-  else if (!theHadronicGenerator->IsPhysicsCaseSupported()) {
+  else if (!theHadronicGenerator->IsPhysicsCaseSupported())
+  {
     G4cerr << "ERROR: this physics case is NOT supported !" << G4endl;
     return 2;
   }
@@ -319,7 +324,8 @@ int main(int, char**)
   // Loop over the collisions
   G4double rnd1, rnd2, rnd3, rnd4, rnd5, rnd6, normalization, projectileEnergy;
   G4VParticleChange* aChange = nullptr;
-  for (G4int i = 0; i < numCollisions; ++i) {
+  for (G4int i = 0; i < numCollisions; ++i)
+  {
     // Draw some random numbers to select the hadron-nucleus interaction:
     // projectile hadron, projectile kinetic energy, projectile direction, and target material.
     rnd1 = CLHEP::HepRandom::getTheEngine()->flat();
@@ -335,14 +341,16 @@ int main(int, char**)
     normalization = 1.0 / std::sqrt(rnd2 * rnd2 + rnd3 * rnd3 + rnd4 * rnd4);
     const G4bool isOnSmearingDirection = true;  //***LOOKHERE***
     G4ThreeVector aDirection = G4ThreeVector(0.0, 0.0, 1.0);  //***LOOKHERE***
-    if (isOnSmearingDirection) {
+    if (isOnSmearingDirection)
+    {
       aDirection = G4ThreeVector(normalization * rnd2, normalization * rnd3, normalization * rnd4);
     }
     // Sample the projectile hadron from the vector vecProjectiles
     G4int index_projectile = std::trunc(rnd5 * numProjectiles);
     G4String nameProjectile = vecProjectiles[index_projectile];
     G4ParticleDefinition* projectile = partTable->FindParticle(nameProjectile);
-    if (projectileNucleus) {
+    if (projectileNucleus)
+    {
       nameProjectile = projectileNucleus->GetParticleName();
       projectile = projectileNucleus;
     }
@@ -351,18 +359,22 @@ int main(int, char**)
     G4int index_material = std::trunc(rnd6 * numMaterials);
     G4String nameMaterial = vecMaterials[index_material];
     G4Material* material = G4NistManager::Instance()->FindOrBuildMaterial(nameMaterial);
-    if (material == nullptr) {
+    if (material == nullptr)
+    {
       G4cerr << "ERROR: Material " << nameMaterial << " is not found !" << G4endl;
       return 3;
     }
-    if (isPrintingEnabled) {
+    if (isPrintingEnabled)
+    {
       G4cout << "\t Collision " << i << " ; projectile=" << nameProjectile;
-      if (projectileNucleus) {
+      if (projectileNucleus)
+      {
         G4cout << " ; Ekin[MeV]/nucleon="
                << projectileEnergy
                     / static_cast<G4double>(std::abs(projectileNucleus->GetBaryonNumber()));
       }
-      else {
+      else
+      {
         G4cout << " ; Ekin[MeV]=" << projectileEnergy;
       }
       G4cout << " ; direction=" << aDirection << " ; material=" << nameMaterial;
@@ -375,7 +387,8 @@ int main(int, char**)
 
     G4int nsec = aChange ? aChange->GetNumberOfSecondaries() : 0;
     G4bool isPrintingOfSecondariesEnabled = false;
-    if (isPrintingEnabled) {
+    if (isPrintingEnabled)
+    {
       G4cout << G4endl << "\t --> #secondaries=" << nsec
              << " ; impactParameter[fm]=" << theHadronicGenerator->GetImpactParameter() / fermi
              << " ; #projectileSpectatorNucleons="
@@ -383,15 +396,18 @@ int main(int, char**)
              << " ; #targetSpectatorNucleons="
              << theHadronicGenerator->GetNumberOfTargetSpectatorNucleons()
              << " ; #NNcollisions=" << theHadronicGenerator->GetNumberOfNNcollisions() << G4endl;
-      if (i % printingGap == 0) {
+      if (i % printingGap == 0)
+      {
         isPrintingOfSecondariesEnabled = true;
         G4cout << "\t \t List of produced secondaries: " << G4endl;
       }
     }
     // Loop over produced secondaries and eventually print out some information.
-    for (G4int j = 0; j < nsec; ++j) {
+    for (G4int j = 0; j < nsec; ++j)
+    {
       const G4DynamicParticle* sec = aChange->GetSecondary(j)->GetDynamicParticle();
-      if (isPrintingOfSecondariesEnabled) {
+      if (isPrintingOfSecondariesEnabled)
+      {
         G4cout << "\t \t \t j=" << j << "\t" << sec->GetDefinition()->GetParticleName()
                << "\t p=" << sec->Get4Momentum() << " MeV" << G4endl;
       }

@@ -24,11 +24,11 @@
 // ********************************************************************
 //
 
-#ifndef G4HumanPhantomAnalysisManager_HH
-#define G4HumanPhantomAnalysisManager_HH
+#ifndef G4HUMANPHANTOMANALYSISMANAGER_HH
+#define G4HUMANPHANTOMANALYSISMANAGER_HH
 
-#include "globals.hh"
 #include "G4AnalysisManager.hh"
+#include "globals.hh"
 
 /*
 Author: Susanna Guatelli, University of Wollongong, Australia
@@ -45,29 +45,24 @@ const G4int MaxNtCol = 2;
 
 class G4HumanPhantomAnalysisManager
 {
+  public:
+    G4HumanPhantomAnalysisManager();
+    ~G4HumanPhantomAnalysisManager() = default;
 
-public:
-  G4HumanPhantomAnalysisManager();
-  ~G4HumanPhantomAnalysisManager() = default;
-  
+    void book();
+    // Create the output ROOT file
+    // Create the ntuple and histograms
 
-  void book();
-  // Create the output ROOT file 
-  // Create the ntuple and histograms
+    void FillNtupleWithEnergyDeposition(G4int, G4double);
+    // Method to fill the ntuple with the energy deposition, integrated over a run,
+    // in each organ identified with an integer
 
-  void FillNtupleWithEnergyDeposition(G4int,G4double);
-  // Method to fill the ntuple with the energy deposition, integrated over a run, 
-  // in each organ identified with an integer
+    void save();
+    // This method if called at the end of the run to store the
+    // results in the ROOT file
 
-  void save();
- // This method if called at the end of the run to store the 
- // results in the ROOT file
-
-private:
-    G4bool fFactoryOn; 
-    G4int         fNtColId[MaxNtCol];
+  private:
+    G4bool fFactoryOn;
+    G4int fNtColId[MaxNtCol];
 };
 #endif
-
-
-

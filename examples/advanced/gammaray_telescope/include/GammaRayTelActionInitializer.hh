@@ -34,21 +34,21 @@
 //
 // ************************************************************
 
-#ifndef GammaRayTelActionInitializer_h
-#define GammaRayTelActionInitializer_h 1
+#ifndef GAMMARAYTELACTIONINITIALIZER_H
+#define GAMMARAYTELACTIONINITIALIZER_H
 
 #include "G4VUserActionInitialization.hh"
 #include "globals.hh"
 
-class GammaRayTelActionInitializer : public G4VUserActionInitialization {
-public:
+class GammaRayTelActionInitializer : public G4VUserActionInitialization
+{
+  public:
     explicit GammaRayTelActionInitializer();
 
-    ~GammaRayTelActionInitializer(){;};
+    ~GammaRayTelActionInitializer() { ; };
 
     void Build() const override;
 
     void BuildForMaster() const override;
 };
 #endif
-

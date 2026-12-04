@@ -75,10 +75,12 @@ PerspectiveVisAction::PerspectiveVisAction()
 void PerspectiveVisAction::Draw()
 {
   fpVisManager = G4VVisManager::GetConcreteInstance();
-  if (fpVisManager) {
+  if (fpVisManager)
+  {
     // All scenes assume upvector z and origin on "floor"...
 
-    if (fScene == "room-and-chair") {
+    if (fScene == "room-and-chair")
+    {
       RoomAndChair();
     }
   }
@@ -132,8 +134,10 @@ void PerspectiveVisAction::Chair(const G4VisAttributes& visAtts, const G4Transfo
                transform * G4Translate3D(0., -fChairY + fChairThickness, fChairZ + fChairSeat));
   ExtendedDraw(G4Box("chair-seat", fChairX, fChairY, fChairThickness), visAtts,
                transform * G4TranslateZ3D(-fChairThickness + 2. * fChairSeat));
-  for (int i = -1; i < 2; i += 2) {
-    for (int j = -1; j < 2; j += 2) {
+  for (int i = -1; i < 2; i += 2)
+  {
+    for (int j = -1; j < 2; j += 2)
+    {
       ExtendedDraw(
         G4Box("chair-leg", fChairThickness, fChairThickness, fChairSeat - fChairThickness), visAtts,
         transform
@@ -155,36 +159,44 @@ void PerspectiveVisAction::ExtendedDraw(const G4VSolid& solid, const G4VisAttrib
 
   // Draw extended edges as requested...
   G4bool any = false, A = false, X = false, Y = false, Z = false;
-  if (G4StrUtil::contains(fOptionString, "a")) {
+  if (G4StrUtil::contains(fOptionString, "a"))
+  {
     A = true;
     any = true;
   }
-  if (G4StrUtil::contains(fOptionString, "x")) {
+  if (G4StrUtil::contains(fOptionString, "x"))
+  {
     X = true;
     any = true;
   }
-  if (G4StrUtil::contains(fOptionString, "y")) {
+  if (G4StrUtil::contains(fOptionString, "y"))
+  {
     Y = true;
     any = true;
   }
-  if (G4StrUtil::contains(fOptionString, "z")) {
+  if (G4StrUtil::contains(fOptionString, "z"))
+  {
     Z = true;
     any = true;
   }
-  if (any) {
+  if (any)
+  {
     G4Polyhedron* polyhedron = solid.GetPolyhedron();
     G4bool isAuxEdgeVisible = false;  // How do I pick this up???   Can't.
     G4bool notLastFace;
-    do {
+    do
+    {
       G4int n;
       G4Point3D nodes[4];
       notLastFace = polyhedron->GetNextFacet(n, nodes);
       G4bool notLastEdge;
-      do {
+      do
+      {
         G4Point3D v1, v2;
         G4int edgeFlag;
         notLastEdge = polyhedron->GetNextEdge(v1, v2, edgeFlag);
-        if (isAuxEdgeVisible || edgeFlag > 0) {
+        if (isAuxEdgeVisible || edgeFlag > 0)
+        {
           G4Vector3D v21 = v2 - v1;
           // Check for components of actual edge...
           G4Vector3D v21a = v21;

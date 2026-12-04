@@ -50,7 +50,8 @@ void TrackingAction::PreUserTrackingAction(const G4Track* track)
 void TrackingAction::PostUserTrackingAction(const G4Track* track)
 {
   // energy balance of primary particle
-  if (track->GetTrackID() == 1) {
+  if (track->GetTrackID() == 1)
+  {
     G4double Ekin2 = track->GetKineticEnergy();
     G4double dElost = fEkin1 - Ekin2;
     fRunAction->EnergyBalance(dElost);

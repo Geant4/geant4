@@ -5,7 +5,7 @@
 /run/verbose 2
 #
 /testhadr/det/setIsotopeMat Au196 79 196 19.30 g/cm3
-/testhadr/det/setSize 100 m 
+/testhadr/det/setSize 100 m
 #
 /run/initialize
 #

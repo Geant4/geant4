@@ -1,14 +1,14 @@
 #
 # Macro file for the test of field01 example
 #
-# It creates the default geometry (simple absorber cylinder )        
+# It creates the default geometry (simple absorber cylinder )
 #
 /tracking/verbose 1
 /run/verbose 1
 #
-# ******  Start of initialisation of classes for field propagation 
+# ******  Start of initialisation of classes for field propagation
 #
-# /field/setMinStep 0.1 mm  
+# /field/setMinStep 0.1 mm
 #
 #
 # ******  Initialisation of classes for field propagation is done
@@ -55,7 +55,7 @@
 /calor/setAbsZpos  20990 mm   # default 21990.0*mm
 /calor/setWorldZ  45000 mm    # default 44000.*mm
 /calor/setWorldR  23000 mm    # default 22000.*mm
-/field/setFieldZ 1.0 kG       # default field 3*tesla in X-direction 
+/field/setFieldZ 1.0 kG       # default field 3*tesla in X-direction
 #
 /gun/random   on       # default "off"
 /gun/xvertex  100 mm   # default 0

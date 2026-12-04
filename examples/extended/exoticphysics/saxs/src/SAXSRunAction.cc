@@ -96,7 +96,8 @@ SAXSRunAction::~SAXSRunAction()
 void SAXSRunAction::BeginOfRunAction(const G4Run*)
 {
   // open the output file
-  if (!fIsFileOpened) {
+  if (!fIsFileOpened)
+  {
     fAnalysisManager->OpenFile(fFileName);
     fIsFileOpened = true;
   }
@@ -110,15 +111,18 @@ void SAXSRunAction::EndOfRunAction(const G4Run* run)
   if (nofEvents == 0) return;
 
   // print
-  if (IsMaster()) {
+  if (IsMaster())
+  {
     G4cout << G4endl << "--------------------End of Global Run-----------------------" << G4endl
            << " The run had " << nofEvents << " events";
   }
-  else {
+  else
+  {
     G4cout << G4endl << "--------------------End of Local Run------------------------" << G4endl
            << " The run had " << nofEvents << " events";
   }
-  if (fIsFileOpened) {
+  if (fIsFileOpened)
+  {
     fAnalysisManager->Write();
     fAnalysisManager->CloseFile();
   }

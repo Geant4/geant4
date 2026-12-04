@@ -26,8 +26,8 @@
 /// \file GammaNuclearPhysicsLEND.hh
 /// \brief Definition of the GammaNuclearPhysicsLEND class
 
-#ifndef GammaNuclearPhysicsLEND_h
-#define GammaNuclearPhysicsLEND_h 1
+#ifndef GAMMANUCLEARPHYSICSLEND_H
+#define GAMMANUCLEARPHYSICSLEND_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

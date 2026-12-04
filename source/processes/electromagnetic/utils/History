@@ -6,6 +6,50 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-10-26 S.Diederichs (emutils-V11-04-18)
+- Build cross section tables for MSC models on master thread for
+  G4TransportationWithMsc, after building the XS tables has been moved to
+  G4EmTableUtil in emutils-V11-02-04.
+- G4EmTableUtil now takes the G4EmModelManager as an argument, such that it is
+  callable from the G4TransportationWithMsc as well. The shared helper is now
+  used in both G4VMultipleScattering and G4TransportationWithMsc.
+
+## 2026-10-21 G.Cosmo (emutils-V11-04-17)
+- G4EmBiasingManager: skip null secondary entries in both directional-splitting
+  overloads, preventing crashes with Livermore Compton atomic relaxation.
+  Addressing problem report #2746.
+
+## 2026-10-14 S.Diederichs (emutils-V11-04-16)
+- G4LossTableManager: skip registered energy-loss processes with no particle
+  during table construction and verbose diagnostics. Custom tracking managers
+  may leave ordinary processes registered but unprepared.
+  Assisted by Codex (GPT-6.1).
+
+## 2026-10-09 V.Ivanchenko (emutils-V11-04-15)
+- G4EmParametersMessenger - fixed typo in parameter name (problem #2775)
+
+## 2026-09-30 V.Ivanchenko (emutils-V11-04-14)
+- G4VEmProcess - fixed possible read out of the boundary (problem #2770)
+
+## 2026-08-24 V.Ivanchenko (emutils-V11-04-13)
+- G4EmTableUtil - added a new method IsForPrinting(..) allowing select the list
+    of particles for print of the process/model information in one place.
+    This list is extended to deuterons and some hadrons, for which hadronic
+    information is printed but EM information was not printed.
+- G4VEmProcess, G4VEnergyLossProcess, G4VMultipleScattering, G4TransportationWithMsc
+    use G4EmTableUtil::IsForPrinting(..) method to identify particles, for which the
+    default printout is needed; the method G4EmParameters::IsForPrinting(..) is not used.
+- G4EmParameters - simplified usage of flag for printing EM parameters, it is
+    now only used for dump of the EM parameters table of this class, so atomic
+    pattern is not needed; 'workerVerbose' member is removed, warning is added to
+    corresponding methods, only 'verbose' is used in consumer classes.
+- G4LossTableManager - added new methods RunNumber() and ThreadID(); internal
+    variable 'run' is now incremented in one place of the code both in the master
+    and worker threads; do not set flags into the class G4EmParameters.
+- G4EmDataRegistry - protection locks are used in several methods to avoid
+    potential data race in the case of non-standard use of the class; removed obsolete
+    private method.
+
 ## 2026-05-22 A. Ribon (emutils-V11-04-12)
 - G4EmTableUtil, G4EmUtility, G4LossTableManager, G4VEnergyLossProcess :
   rolled back to their version as in 11.4.ref02, i.e. before emutils-V11-04-05,
@@ -14,8 +58,8 @@ It must **not** be used as a substitute for writing good git commit messages!
   * The changes in G4EmDataRegistry and G4VMultipleScattering made in
     emutils-V11-04-05 have been kept (because they are not causing problems
     to the reproducibility: for G4VMultipleScattering.cc, the changes are
-    trivial and not related to parallel physics initialisation; 
-    for G4EmDataRegistry, new methods, related to parallel physics 
+    trivial and not related to parallel physics initialisation;
+    for G4EmDataRegistry, new methods, related to parallel physics
     initialisation, have been added, but they are not used).
   * The optimized computation of mass ratio for ions introduced in
     emutils-V11-04-07 in G4VEnergyLossProcess has been integrated.
@@ -70,7 +114,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2026-02-15 V.Ivanchenko (emutils-V11-04-03)
 - G4LossTableBuilder - in order to avoid data race in backward propagator add
   extra logical parameter to public methods, should not affect any existing
-  application. 
+  application.
 
 ## 2026-01-30 V.Ivanchenko (emutils-V11-04-02)
 - Most classes from the sublibrary are modified to prepare implementation of

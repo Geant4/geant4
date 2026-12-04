@@ -24,22 +24,22 @@
 // ********************************************************************
 //
 // TETParameterisation.hh
-// 
+//
 // Author: Haegin Han
 // Reference: ICRP Publication 145. Ann. ICRP 49(3), 2020.
 // Geant4 Contributors: J. Allison and S. Guatelli
 //
 
-#ifndef TETParameterisation_h
-#define TETParameterisation_h 1
+#ifndef TETPARAMETERISATION_H
+#define TETPARAMETERISATION_H
 
 #include "TETModelImport.hh"
 
-#include "globals.hh"
+#include "G4Material.hh"
 #include "G4VPVParameterisation.hh"
 #include "G4VSolid.hh"
-#include "G4Material.hh"
 #include "G4VisAttributes.hh"
+#include "globals.hh"
 
 #include <map>
 
@@ -58,21 +58,18 @@ class TETParameterisation : public G4VPVParameterisation
   public:
     explicit TETParameterisation(TETModelImport* tetData);
     virtual ~TETParameterisation() = default;
-    
-    virtual G4VSolid* ComputeSolid(
-    		       const G4int copyNo, G4VPhysicalVolume* ) override;
-    
-    virtual void ComputeTransformation(
-                   const G4int,G4VPhysicalVolume*) const override;
 
-    virtual G4Material* ComputeMaterial(const G4int copyNo,
-                                        G4VPhysicalVolume* phy,
+    virtual G4VSolid* ComputeSolid(const G4int copyNo, G4VPhysicalVolume*) override;
+
+    virtual void ComputeTransformation(const G4int, G4VPhysicalVolume*) const override;
+
+    virtual G4Material* ComputeMaterial(const G4int copyNo, G4VPhysicalVolume* phy,
                                         const G4VTouchable*) override;
 
   private:
-    TETModelImport*                    fTetData;
-    std::map<G4int, G4VisAttributes*>  fVisAttMap;
-    G4bool                             fIsforVis;
+    TETModelImport* fTetData;
+    std::map<G4int, G4VisAttributes*> fVisAttMap;
+    G4bool fIsforVis;
 };
 
 #endif

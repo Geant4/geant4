@@ -92,7 +92,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   //
   G4AnalysisManager* analysis = G4AnalysisManager::Instance();
   G4int ih = 1;
-  if (aStep->GetTrack()->GetTrackStatus() == fAlive) {
+  if (aStep->GetTrack()->GetTrackStatus() == fAlive)
+  {
     G4double energy = endPoint->GetKineticEnergy();
     analysis->FillH1(ih, energy);
     //
@@ -106,7 +107,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   // secondaries
   //
   const std::vector<const G4Track*>* secondary = aStep->GetSecondaryInCurrentStep();
-  for (size_t lp = 0; lp < (*secondary).size(); lp++) {
+  for (size_t lp = 0; lp < (*secondary).size(); lp++)
+  {
     particle = (*secondary)[lp]->GetDefinition();
     G4String name = particle->GetParticleName();
     G4String type = particle->GetParticleType();
@@ -134,7 +136,8 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
       ih = 10;
     if (ih > 0) analysis->FillH1(ih, energy);
     // atomic mass
-    if (type == "nucleus") {
+    if (type == "nucleus")
+    {
       G4int A = particle->GetAtomicMass();
       analysis->FillH1(13, A);
     }
@@ -161,13 +164,15 @@ void SteppingAction::UserSteppingAction(const G4Step* aStep)
   const G4String conver[] = {"0",  "",    "2 ",  "3 ",  "4 ",  "5 ",  "6 ",  "7 ", "8 ",
                              "9 ", "10 ", "11 ", "12 ", "13 ", "14 ", "15 ", "16 "};
   std::map<G4ParticleDefinition*, G4int>::iterator ip;
-  for (ip = fParticleFlag.begin(); ip != fParticleFlag.end(); ip++) {
+  for (ip = fParticleFlag.begin(); ip != fParticleFlag.end(); ip++)
+  {
     particle = ip->first;
     G4String name = particle->GetParticleName();
     G4int nb = ip->second;
     if (nb > kMax) nb = kMax;
     G4String Nb = conver[nb];
-    if (particle == G4Gamma::Gamma()) {
+    if (particle == G4Gamma::Gamma())
+    {
       run->CountGamma(nb);
       Nb = "N ";
       name = "gamma or e-";

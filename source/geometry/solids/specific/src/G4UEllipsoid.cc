@@ -118,11 +118,24 @@ G4double G4UEllipsoid::GetZTopCut() const
 void G4UEllipsoid::SetSemiAxis(G4double x, G4double y, G4double z)
 {
   Base_t::SetSemiAxes(x, y, z);
+  fRebuildPolyhedron = true;
 }
 
 void G4UEllipsoid::SetZCuts(G4double newzBottomCut, G4double newzTopCut)
 {
   Base_t::SetZCuts(newzBottomCut, newzTopCut);
+  fRebuildPolyhedron = true;
+}
+
+////////////////////////////////////////////////////////////////////////
+//
+// Dispatch to parameterisation for replication mechanism dimension
+// computation & modification.
+
+void G4UEllipsoid::ComputeDimensions(G4VPVParameterisation* p, const G4int n,
+                                     const G4VPhysicalVolume* pRep)
+{
+  p->ComputeDimensions(*(G4Ellipsoid*)this, n, pRep);
 }
 
 //////////////////////////////////////////////////////////////////////////

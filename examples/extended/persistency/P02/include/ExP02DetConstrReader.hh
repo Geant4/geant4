@@ -26,8 +26,8 @@
 /// \file ExP02DetConstrReader.hh
 /// \brief Definition of the ExP02DetConstrReader class
 
-#ifndef ExP02DetConstrReader_h
-#define ExP02DetConstrReader_h 1
+#ifndef EXP02DETCONSTRREADER_H
+#define EXP02DETCONSTRREADER_H
 
 #include "G4VUserDetectorConstruction.hh"
 #include "globals.hh"

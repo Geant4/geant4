@@ -79,11 +79,13 @@ EventActionMessenger::~EventActionMessenger()
 
 void EventActionMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
 {
-  if (command == fpThresEdepCmd) {
+  if (command == fpThresEdepCmd)
+  {
     fpEventAction->SetEnergyThresForSSB(fpThresEdepCmd->GetNewDoubleValue(newValue));
   }
 
-  if (command == fpThresDistCmd) {
+  if (command == fpThresDistCmd)
+  {
     fpEventAction->SetDistanceThresForDSB(fpThresDistCmd->GetNewIntValue(newValue));
   }
 }

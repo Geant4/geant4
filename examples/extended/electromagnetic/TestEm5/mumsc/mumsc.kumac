@@ -1,6 +1,6 @@
 macro mumsc.kumac
 *
-set * ; opt * 
+set * ; opt *
 *
 filecase keep
 
@@ -38,7 +38,7 @@ atitle radius(mm)  nb
 exec Redraw-Axis
 
 return
-     
+
 Macro Redraw-Axis
 set plci 1
    X1 = $GRAFINFO('WNXMIN')
@@ -53,4 +53,3 @@ set plci 1
    Tick XL [X1] !
 *   Tick YB ! [Y1]
    Return
-  

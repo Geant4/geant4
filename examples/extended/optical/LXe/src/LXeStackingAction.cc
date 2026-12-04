@@ -43,9 +43,11 @@ LXeStackingAction::LXeStackingAction(LXeEventAction* ea) : fEventAction(ea) {}
 G4ClassificationOfNewTrack LXeStackingAction::ClassifyNewTrack(const G4Track* aTrack)
 {
   // Count what process generated the optical photons
-  if (aTrack->GetDefinition() == G4OpticalPhoton::OpticalPhotonDefinition()) {
+  if (aTrack->GetDefinition() == G4OpticalPhoton::OpticalPhotonDefinition())
+  {
     // particle is optical photon
-    if (aTrack->GetParentID() > 0) {
+    if (aTrack->GetParentID() > 0)
+    {
       // particle is secondary
       if (aTrack->GetCreatorProcess()->GetProcessName() == "Scintillation")
         fEventAction->IncPhotonCount_Scint();

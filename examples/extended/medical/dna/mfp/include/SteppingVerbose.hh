@@ -37,8 +37,8 @@
 // The Geant4-DNA web site is available at http://geant4-dna.org
 //
 
-#ifndef SteppingVerbose_h
-#define SteppingVerbose_h 1
+#ifndef STEPPINGVERBOSE_H
+#define STEPPINGVERBOSE_H
 
 #include "G4SteppingVerbose.hh"
 

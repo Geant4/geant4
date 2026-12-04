@@ -27,29 +27,27 @@
 // File: CCalSeppingAction.hh
 // Description: Stepping action needed for analysis
 ///////////////////////////////////////////////////////////////////////////////
-#ifndef CCalSteppingAction_h
-#define CCalSteppingAction_h
+#ifndef CCALSTEPPINGACTION_H
+#define CCALSTEPPINGACTION_H
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"
 
 class G4Step;
 
-class CCalSteppingAction : public G4UserSteppingAction 
+class CCalSteppingAction : public G4UserSteppingAction
 {
-  
-public:
-  CCalSteppingAction();
-  virtual ~CCalSteppingAction();
-      
-  virtual void UserSteppingAction(const G4Step* aStep);    
-  void endOfEvent();
+  public:
+    CCalSteppingAction();
+    virtual ~CCalSteppingAction();
 
-private:
+    virtual void UserSteppingAction(const G4Step* aStep);
+    void endOfEvent();
 
-  G4float        LateralProfile[70];
-  G4float        timeDeposit[200];
-  G4int          timeHistoMaxBin;
+  private:
+    G4float LateralProfile[70];
+    G4float timeDeposit[200];
+    G4int timeHistoMaxBin;
 };
 
 #endif

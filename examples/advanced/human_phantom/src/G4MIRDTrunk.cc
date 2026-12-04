@@ -26,33 +26,33 @@
 //
 // Previous authors: G. Guerrieri, S. Guatelli and M. G. Pia, INFN Genova, Italy
 // Authors (since 2007): S. Guatelli, University of Wollongong, Australia
-// 
+//
 // Contribution: F. Ambroglini INFN Perugia, Italy
-// 
+//
 
 #include "G4MIRDTrunk.hh"
-#include "globals.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4SDManager.hh"
-#include "G4VisAttributes.hh"
-#include "G4HumanPhantomMaterial.hh"
+
 #include "G4EllipticalTube.hh"
+#include "G4HumanPhantomColour.hh"
+#include "G4HumanPhantomMaterial.hh"
+#include "G4PVPlacement.hh"
 #include "G4RotationMatrix.hh"
+#include "G4SDManager.hh"
+#include "G4SystemOfUnits.hh"
 #include "G4ThreeVector.hh"
 #include "G4VPhysicalVolume.hh"
-#include "G4PVPlacement.hh"
-#include "G4HumanPhantomColour.hh"
+#include "G4VisAttributes.hh"
+#include "globals.hh"
 
-
-G4VPhysicalVolume* G4MIRDTrunk::Construct(const G4String& volumeName, G4VPhysicalVolume* mother, 
-					  const G4String& colourName, G4bool wireFrame,G4bool )
+G4VPhysicalVolume* G4MIRDTrunk::Construct(const G4String& volumeName, G4VPhysicalVolume* mother,
+                                          const G4String& colourName, G4bool wireFrame, G4bool)
 {
   auto* material = new G4HumanPhantomMaterial();
-   
-  G4cout<<"Construct "<<volumeName<<" with mother volume "<<mother->GetName()<<G4endl;
-   
-  auto* soft = material -> GetMaterial("soft_tissue");
- 
+
+  G4cout << "Construct " << volumeName << " with mother volume " << mother->GetName() << G4endl;
+
+  auto* soft = material->GetMaterial("soft_tissue");
+
   delete material;
 
   // MIRD Male trunk
@@ -61,26 +61,21 @@ G4VPhysicalVolume* G4MIRDTrunk::Construct(const G4String& volumeName, G4VPhysica
   G4double dy = 10. * cm;
   G4double dz = 35. * cm;
 
-  auto* trunk = new G4EllipticalTube("Trunk",dx, dy, dz);
+  auto* trunk = new G4EllipticalTube("Trunk", dx, dy, dz);
 
-  auto* logicTrunk = new G4LogicalVolume(trunk, soft, 
-	 					    "logical" + volumeName,
-						    nullptr, nullptr, nullptr);
+  auto* logicTrunk =
+    new G4LogicalVolume(trunk, soft, "logical" + volumeName, nullptr, nullptr, nullptr);
   // Define rotation and position here!
   auto* rm = new G4RotationMatrix();
-  rm->rotateX(180.*degree); 
-  rm->rotateY(180.*degree); 
-  G4VPhysicalVolume* physTrunk = new G4PVPlacement(rm,
-						   //G4ThreeVector(0.* cm, 0. *cm, 28.*cm), //FA
-						   G4ThreeVector(0.* cm, 0. *cm, 35.*cm),
-						   "physicalTrunk",
-						   logicTrunk,
-						   mother,
-						   false,
-						   0, true);
+  rm->rotateX(180. * degree);
+  rm->rotateY(180. * degree);
+  G4VPhysicalVolume* physTrunk = new G4PVPlacement(
+    rm,
+    // G4ThreeVector(0.* cm, 0. *cm, 28.*cm), //FA
+    G4ThreeVector(0. * cm, 0. * cm, 35. * cm), "physicalTrunk", logicTrunk, mother, false, 0, true);
   // Visualization Attributes
   auto* colourPointer = new G4HumanPhantomColour();
-  G4Colour colour = colourPointer -> GetColour(colourName);
+  G4Colour colour = colourPointer->GetColour(colourName);
   auto* TrunkVisAtt = new G4VisAttributes(colour);
   TrunkVisAtt->SetForceSolid(wireFrame);
   logicTrunk->SetVisAttributes(TrunkVisAtt);
@@ -89,19 +84,19 @@ G4VPhysicalVolume* G4MIRDTrunk::Construct(const G4String& volumeName, G4VPhysica
 
   // Testing Trunk Volume
   G4double TrunkVol = logicTrunk->GetSolid()->GetCubicVolume();
-  G4cout << "Volume of Trunk = " << TrunkVol/cm3 << " cm^3" << G4endl;
-  
+  G4cout << "Volume of Trunk = " << TrunkVol / cm3 << " cm^3" << G4endl;
+
   // Testing Trunk Material
   G4String TrunkMat = logicTrunk->GetMaterial()->GetName();
   G4cout << "Material of Trunk = " << TrunkMat << G4endl;
-  
+
   // Testing Density
   G4double TrunkDensity = logicTrunk->GetMaterial()->GetDensity();
-  G4cout << "Density of Material = " << TrunkDensity*cm3/g << " g/cm^3" << G4endl;
+  G4cout << "Density of Material = " << TrunkDensity * cm3 / g << " g/cm^3" << G4endl;
 
   // Testing Mass
   G4double TrunkMass = (TrunkVol)*TrunkDensity;
-  G4cout << "Mass of Trunk = " << TrunkMass/gram << " g" << G4endl;
-  
+  G4cout << "Mass of Trunk = " << TrunkMass / gram << " g" << G4endl;
+
   return physTrunk;
 }

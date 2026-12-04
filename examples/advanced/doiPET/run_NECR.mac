@@ -1,7 +1,7 @@
 #==========================- Pre-initialisation parameters -=========================
 
 #choose the type of phantom
-/changePhantom/setPhantom NEMA_phantom_NECR 
+/changePhantom/setPhantom NEMA_phantom_NECR
 
 #set the activity in the phantom
 /change/Activity 3840000 becquerel #3840000 becquerel
@@ -30,11 +30,11 @@
 /gps/pos/type Volume
 #/gps/pos/shape Sphere
 /gps/pos/shape Cylinder
-/gps/pos/centre 0 -45 0 mm 
+/gps/pos/centre 0 -45 0 mm
 /gps/pos/radius 3.2 mm
 /gps/pos/halfz  350 mm
 /gps/ang/type iso
 
-#/random/setSeeds  1 2 
+#/random/setSeeds  1 2
 
 /run/beamOn 1000000

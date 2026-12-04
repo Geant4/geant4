@@ -26,8 +26,8 @@
 /// \file DicomNestedParamDetectorConstruction.hh
 /// \brief Definition of the DicomNestedParamDetectorConstruction class
 
-#ifndef DicomNestedParamDetectorConstruction_h
-#define DicomNestedParamDetectorConstruction_h 1
+#ifndef DICOMNESTEDPARAMDETECTORCONSTRUCTION_H
+#define DICOMNESTEDPARAMDETECTORCONSTRUCTION_H
 
 #include "DicomDetectorConstruction.hh"
 

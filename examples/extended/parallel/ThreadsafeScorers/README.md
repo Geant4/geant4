@@ -175,3 +175,8 @@
         % ./ts_scorers run.mac
         % ./ts_scorers run.mac > run.out
 
+Additional batch macros:
+
+- `restart.mac`: Restore the random-engine state from
+  restart_random_seed_info/G4Master_run0.rndm, enable per-event state saving and run
+  10000 events.

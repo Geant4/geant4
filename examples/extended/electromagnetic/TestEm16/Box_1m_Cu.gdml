@@ -14,7 +14,7 @@
     </material>
   </materials>
   <solids>
-    <box name="top_Solid" x="110.00000000000001" y="110.00000000000001" z="110.00000000000001" lunit="cm"/>
+    <box name="top_Solid" x="110.00000000000001" y="210" z="110.00000000000001" lunit="cm"/>
     <box name="myBox_Solid" x="100" y="100" z="100" lunit="cm"/>
   </solids>
   <structure>

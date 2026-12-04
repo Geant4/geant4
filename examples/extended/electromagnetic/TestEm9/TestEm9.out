@@ -10,7 +10,7 @@
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -63,7 +63,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               20
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -170,19 +169,19 @@ Rayl:  for gamma applyCuts:1  SubType=11 BuildTable=1
 
 TransportationWithMsc: for e-
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-            UrbanMsc : Emin=    0 eV  Emax=  100 MeV
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
           StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
           StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
       ===== EM models for the G4Region  VertexDetector ======
-  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
           StepLim=SafetyPlus Rfact=0.08 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
-        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
           StepLim=SafetyPlus Rfact=0.08 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
       ===== EM models for the G4Region  MuonDetector ======
-            UrbanMsc : Emin=    0 eV  Emax=  100 MeV
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 eIoni:  for e-  XStype:3  SubType=2
@@ -212,19 +211,19 @@ CoulombScat:  for e- XStype:1 applyCuts:1  SubType=1 BuildTable=1
 
 TransportationWithMsc: for e+
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
-            UrbanMsc : Emin=    0 eV  Emax=  100 MeV
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
           StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
           StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
       ===== EM models for the G4Region  VertexDetector ======
-  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV
+  GoudsmitSaunderson : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
           StepLim=SafetyPlus Rfact=0.08 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
-        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
           StepLim=SafetyPlus Rfact=0.08 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=3 Llim=1 mm
       ===== EM models for the G4Region  MuonDetector ======
-            UrbanMsc : Emin=    0 eV  Emax=  100 MeV
+            UrbanMsc : Emin=    0 eV  Emax=  100 MeV Nbins=120 100 eV  - 100 MeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
-        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV
+        WentzelVIUni : Emin=  100 MeV Emax=  100 TeV Nbins=120 100 MeV - 100 TeV
           StepLim=UseSafety Rfact=0.04 Gfact=2.5 Sfact=0.6 DispFlag:1 Skin=1 Llim=1 mm
 
 eIoni:  for e+  XStype:3  SubType=2
@@ -301,6 +300,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 TeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -313,6 +325,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -345,6 +396,32 @@ CoulombScat:  for anti_proton XStype:1 applyCuts:1  SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -538,6 +615,32 @@ CoulombScat:  for pi- XStype:1 applyCuts:1  SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 240 bins
+      Lambda tables from threshold to 100 TeV, 20 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
 ========= Table of registered couples ============================
 
 Index : 0     used in the geometry : Yes
@@ -606,39 +709,43 @@ Index : 7     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=0.330000s Real=0.331141s Sys=0.000000s
+  User=0.330000s Real=0.339453s Sys=0.000000s
 RunAction: End of run actions are started
 HistoManager: End of run actions are started   RunID# 0
 =================================================================
 Number of events             100
-Average number of e-         405.8
-Average number of gamma      639.6
-Average number of e+         48.15
-Average number of steps      2951
-Edep 1x1 =                   0.8327 +- 0.002958  res=  3.552 %   100
-Edep 3x3 =                   0.961 +- 0.001096  res=  1.141 %   100
-Edep 5x5 =                   0.9814 +- 0.0008819  res=  0.8986 %   100
+Average number of e-         405.4
+Average number of gamma      640.6
+Average number of e+         48.3
+Average number of steps      2959
+Edep 1x1 =                   0.8297 +- 0.003228  res=  3.891 %   100
+Edep 3x3 =                   0.9608 +- 0.001268  res=  1.299 %   97
+Edep 5x5 =                   0.9824 +- 0.0007911  res=  0.7766 %   93
+===========  Mean values without trancating =====================
+Edep 1x1 =                   0.8297 +- 0.003228  res=  3.891 %
+Edep 3x3 =                   0.9592 +- 0.001565  res=  1.631 %
+Edep 5x5 =                   0.9798 +- 0.001281  res=  1.308 %
 ===========  Ratios without trancating ===========================
-  E1/E9  =                   0.8665 +- 0.002867
-  E1/E25 =                   0.8485 +- 0.003028
-  E9/E25 =                   0.9792 +- 0.0008853
+  E1/E9  =                   0.865 +- 0.003031
+  E1/E25 =                   0.8468 +- 0.003134
+  E9/E25 =                   0.979 +- 0.0008491
 Beam Energy                  1 GeV
 ==================================================================
 
 
 <<<<<ACCEPTANCE>>>>> 100 events for Crystal Calorimeter
-Edep1x1: 0.8327  delEdep1x1= -0.1673 nrms= -1.673
-Erms1x1: 0.02958  delErms1x1= -0.9704 nrms= -9.704
-Edep3x3: 0.961  delEdep3x3= -0.03902 nrms= -0.3902
-Erms3x3: 0.01096  delErms3x3= -0.989 nrms= -9.89
-Edep5x5: 0.9814  delEdep5x5= -0.01858 nrms= -0.1858
-Erms5x5: 0.008819  delErms5x5= -0.9912 nrms= -9.912
-<<<<<END>>>>>   IS ACCEPTED
+Edep1x1: 0.8297  delEdep1x1= 0.002566 nrms= 0.863
+Erms1x1: 0.03228  delErms1x1= 0.002544 nrms= 0.8553
+Edep3x3: 0.9608  delEdep3x3= 0.003817 nrms= 2.968
+Erms3x3: 0.01249  delErms3x3= -0.000375 nrms= -0.2916
+Edep5x5: 0.9824  delEdep5x5= 0.003098 nrms= 3.504
+Erms5x5: 0.007629  delErms5x5= -0.001211 nrms= -1.37
+<<<<<END>>>>>   IS NOT ACCEPTED
 
    Z  bremsstrahlung photoeffect  compton    conversion
-  13           0           0         157           0
-  53         261          43           0          46
-  55         281          47           0          48
+  13           0           0         158           0
+  53         262          43           0          45
+  55         280          48           0          48
 #
 /testem/det/acceptance1 0.0136 0.0001 500
 /testem/det/acceptance9 0.0139 0.0001 500
@@ -716,22 +823,22 @@ Index : 7     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 1000
-  User=0.550000s Real=0.558303s Sys=0.000000s
+  User=0.570000s Real=0.568885s Sys=0.000000s
 RunAction: End of run actions are started
 HistoManager: End of run actions are started   RunID# 1
 =================================================================
 Number of events             1000
-Average number of e-         67.15
-Average number of gamma      59.4
-Average number of e+         3.264
-Average number of steps      406.1
-Edep 1x1 =                   0.01381 +- 0.0001643
-Edep 3x3 =                   0.01412 +- 0.0001836
-Edep 5x5 =                   0.01417 +- 0.0001862
+Average number of e-         73.26
+Average number of gamma      68.59
+Average number of e+         3.917
+Average number of steps      450.2
+Edep 1x1 =                   0.01367 +- 0.0001299
+Edep 3x3 =                   0.01395 +- 0.0001441
+Edep 5x5 =                   0.014 +- 0.0001465
 ===========  Ratios without trancating ===========================
-  E1/E9  =                   0.9842 +- 0.0006908
-  E1/E25 =                   0.9816 +- 0.0007807
-  E9/E25 =                   0.9973 +- 0.0002009
+  E1/E9  =                   0.9839 +- 0.0006911
+  E1/E25 =                   0.9813 +- 0.0007735
+  E9/E25 =                   0.9973 +- 0.000174
 Beam Energy                  20 GeV
 ==================================================================
 
@@ -747,6 +854,9 @@ Beam Energy                  20 GeV
 /process/em/setSecBiasing conv World 0.0 1 MeV
 /run/physicsModified
 /run/physicsModified
+/testem/det/acceptance1 0.8271 0.02974 2.5
+/testem/det/acceptance9 0.9570 0.01286 2.5
+/testem/det/acceptance25 0.9793 0.00884 2.5
 /gun/particle e-
 /gun/energy 1 GeV
 /run/beamOn 100
@@ -839,22 +949,26 @@ Index : 7     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=0.220000s Real=0.228701s Sys=0.000000s
+  User=0.220000s Real=0.214827s Sys=0.000000s
 RunAction: End of run actions are started
 HistoManager: End of run actions are started   RunID# 2
 =================================================================
 Number of events             100
-Average number of e-         171.7
-Average number of gamma      221.9
-Average number of e+         47.57
-Average number of steps      1842
-Edep 1x1 =                   0.8384 +- 0.003368  res=  4.017 %   100
-Edep 3x3 =                   0.9638 +- 0.003004  res=  3.117 %   100
-Edep 5x5 =                   0.985 +- 0.003081  res=  3.128 %   100
+Average number of e-         169.9
+Average number of gamma      221.7
+Average number of e+         47.96
+Average number of steps      1828
+Edep 1x1 =                   0.8305 +- 0.00297  res=  3.467 %   94
+Edep 3x3 =                   0.9566 +- 0.002129  res=  1.915 %   74
+Edep 5x5 =                   0.9745 +- 0.001701  res=  1.259 %   52
+===========  Mean values without trancating =====================
+Edep 1x1 =                   0.8344 +- 0.003598  res=  4.312 %
+Edep 3x3 =                   0.9556 +- 0.00331  res=  3.464 %
+Edep 5x5 =                   0.9768 +- 0.003202  res=  3.278 %
 ===========  Ratios without trancating ===========================
-  E1/E9  =                   0.87 +- 0.002802
-  E1/E25 =                   0.8513 +- 0.002789
-  E9/E25 =                   0.9785 +- 0.001003
+  E1/E9  =                   0.8733 +- 0.002676
+  E1/E25 =                   0.8544 +- 0.002901
+  E9/E25 =                   0.9784 +- 0.001193
 Beam Energy                  1 GeV
 ==================================================================
 
@@ -962,27 +1076,31 @@ Index : 7     used in the geometry : Yes
  Run terminated.
 Run Summary
   Number of events processed : 100
-  User=0.240000s Real=0.241178s Sys=0.000000s
+  User=0.240000s Real=0.244384s Sys=0.000000s
 RunAction: End of run actions are started
 HistoManager: End of run actions are started   RunID# 3
 =================================================================
 Number of events             100
-Average number of e-         172.6
-Average number of gamma      223.7
-Average number of e+         47.58
-Average number of steps      1840
-Edep 1x1 =                   0.8316 +- 0.003825  res=  4.599 %   100
-Edep 3x3 =                   0.9549 +- 0.003001  res=  3.142 %   100
-Edep 5x5 =                   0.9764 +- 0.003033  res=  3.107 %   100
+Average number of e-         174
+Average number of gamma      222
+Average number of e+         47.34
+Average number of steps      1848
+Edep 1x1 =                   0.8347 +- 0.003335  res=  3.935 %   97
+Edep 3x3 =                   0.9554 +- 0.002032  res=  1.754 %   68
+Edep 5x5 =                   0.9769 +- 0.001426  res=  1.043 %   51
+===========  Mean values without trancating =====================
+Edep 1x1 =                   0.8317 +- 0.003659  res=  4.399 %
+Edep 3x3 =                   0.9534 +- 0.003563  res=  3.737 %
+Edep 5x5 =                   0.9767 +- 0.003515  res=  3.599 %
 ===========  Ratios without trancating ===========================
-  E1/E9  =                   0.8709 +- 0.002984
-  E1/E25 =                   0.8519 +- 0.003301
-  E9/E25 =                   0.9781 +- 0.001022
+  E1/E9  =                   0.8726 +- 0.002792
+  E1/E25 =                   0.8518 +- 0.002979
+  E9/E25 =                   0.9761 +- 0.001136
 Beam Energy                  1 GeV
 ==================================================================
 
 #
 ================== Deleting memory pools ===================
 Number of memory pools allocated: 9 of which, static: 0
-Dynamic pools deleted: 9 / Total memory freed: 0.096 MB
+Dynamic pools deleted: 9 / Total memory freed: 0.087 MB
 ============================================================

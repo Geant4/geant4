@@ -36,84 +36,76 @@
 
 #include "PurgMagRunAction.hh"
 
+#include "G4AnalysisManager.hh"
 #include "G4Run.hh"
 #include "G4UnitsTable.hh"
-#include "G4AnalysisManager.hh"
 #include "Randomize.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 PurgMagRunAction::PurgMagRunAction()
-{   
-  saveRndm = 1;  
+{
+  saveRndm = 1;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-PurgMagRunAction::~PurgMagRunAction()
-{}
+PurgMagRunAction::~PurgMagRunAction() {}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void PurgMagRunAction::BeginOfRunAction(const G4Run* aRun)
-{  
-  //Analysis must be handled by master and workers
-  Book();  
-  
-  if (IsMaster())    
-    G4cout << "---> Run " << aRun->GetRunID() << " (master) start." 
-	   << G4endl;
-  else
-    G4cout << "---> Run " << aRun->GetRunID() << " (worker) start." 
-	   << G4endl;
+{
+  // Analysis must be handled by master and workers
+  Book();
 
-  
+  if (IsMaster())
+    G4cout << "---> Run " << aRun->GetRunID() << " (master) start." << G4endl;
+  else
+    G4cout << "---> Run " << aRun->GetRunID() << " (worker) start." << G4endl;
+
   // save Rndm status
   if (saveRndm > 0 && IsMaster())
-    { 
-      G4Random::showEngineStatus();
-      G4Random::saveEngineStatus("beginOfRun.rndm");
-    }
-      
+  {
+    G4Random::showEngineStatus();
+    G4Random::saveEngineStatus("beginOfRun.rndm");
+  }
 }
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void PurgMagRunAction::EndOfRunAction(const G4Run* aRun)
-{      
-  if (IsMaster())    
+{
+  if (IsMaster())
     G4cout << "Total number of event = " << aRun->GetNumberOfEvent() << G4endl;
   else
-    G4cout << "Partial number of event in this worker = " 
-	   << aRun->GetNumberOfEvent() << G4endl;
- 
-       
+    G4cout << "Partial number of event in this worker = " << aRun->GetNumberOfEvent() << G4endl;
+
   if (IsMaster())
+  {
+    // save Rndm status
+    if (saveRndm == 1)
     {
-      // save Rndm status
-      if (saveRndm == 1)
-	{ 
-	  G4Random::showEngineStatus();
-	  G4Random::saveEngineStatus("endOfRun.rndm");
-	}             
-    }            
+      G4Random::showEngineStatus();
+      G4Random::saveEngineStatus("endOfRun.rndm");
+    }
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-void PurgMagRunAction::Book() 
+void PurgMagRunAction::Book()
 {
   // Get/create analysis manager
   G4AnalysisManager* man = G4AnalysisManager::Instance();
   man->SetDefaultFileType("csv");
- 
+
   // Open an output file
-  man->OpenFile("purgmag"); 
+  man->OpenFile("purgmag");
   man->SetFirstNtupleId(1);
-  
+
   // Create 1st ntuple (id = 1)
-  //    
+  //
   man->CreateNtuple("n101", "Electron");
   man->CreateNtupleDColumn("ex");
   man->CreateNtupleDColumn("ey");
@@ -126,7 +118,7 @@ void PurgMagRunAction::Book()
   G4cout << "Ntuple-1 created" << G4endl;
 
   // Create 2nd ntuple (id = 2)
-  //    
+  //
   man->CreateNtuple("n102", "Gamma");
   man->CreateNtupleDColumn("gx");
   man->CreateNtupleDColumn("gy");
@@ -137,7 +129,7 @@ void PurgMagRunAction::Book()
   man->CreateNtupleDColumn("gpz");
   man->FinishNtuple();
   G4cout << "Ntuple-2 created" << G4endl;
- 
+
   // Create 3rd ntuple (id = 3)
   //
   man->CreateNtuple("n103", "Positron");
@@ -153,6 +145,3 @@ void PurgMagRunAction::Book()
 
   return;
 }
-
-
-

@@ -35,7 +35,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -46,52 +46,45 @@
 
 #ifdef CEXMC_USE_PERSISTENCY
 
-#include <boost/serialization/access.hpp>
-#include <boost/serialization/map.hpp>
-#include <G4Types.hh>
+#  include <G4Types.hh>
+#  include <boost/serialization/access.hpp>
+#  include <boost/serialization/map.hpp>
 
-class  G4DecayTable;
+class G4DecayTable;
 
+typedef std::map<G4int, G4double> CexmcDecayBranchesStore;
 
-typedef std::map< G4int, G4double >  CexmcDecayBranchesStore;
-
-
-class  CexmcSimpleDecayTableStore
+class CexmcSimpleDecayTableStore
 {
-    friend class  boost::serialization::access;
+    friend class boost::serialization::access;
 
-    public:
-        CexmcSimpleDecayTableStore();
+  public:
+    CexmcSimpleDecayTableStore();
 
-        CexmcSimpleDecayTableStore( const G4DecayTable *  decayTable );
+    CexmcSimpleDecayTableStore(const G4DecayTable* decayTable);
 
-    public:
-        const CexmcDecayBranchesStore &  GetDecayBranches( void ) const;
+  public:
+    const CexmcDecayBranchesStore& GetDecayBranches(void) const;
 
-    private:
-        template  < typename  Archive >
-        void  serialize( Archive &  archive, const unsigned int  version );
+  private:
+    template<typename Archive>
+    void serialize(Archive& archive, const unsigned int version);
 
-    private:
-        CexmcDecayBranchesStore  decayBranches;
+  private:
+    CexmcDecayBranchesStore decayBranches;
 };
 
-
-inline const CexmcDecayBranchesStore &
-                    CexmcSimpleDecayTableStore::GetDecayBranches( void ) const
+inline const CexmcDecayBranchesStore& CexmcSimpleDecayTableStore::GetDecayBranches(void) const
 {
-    return decayBranches;
+  return decayBranches;
 }
 
-
-template  < typename  Archive >
-void  CexmcSimpleDecayTableStore::serialize( Archive &  archive,
-                                             const unsigned int )
+template<typename Archive>
+void CexmcSimpleDecayTableStore::serialize(Archive& archive, const unsigned int)
 {
-    archive & decayBranches;
+  archive & decayBranches;
 }
 
 #endif
 
 #endif
-

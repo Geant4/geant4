@@ -45,30 +45,26 @@
 // project headers
 #include "MscHit.hh"
 
-template <class Type>
+template<class Type>
 class G4Allocator;
 G4ThreadLocal G4Allocator<MscHit>* MscHitAllocator = nullptr;
 
-MscHit::MscHit()
-  : G4VHit()
-{}
-MscHit::MscHit(G4double E, G4ThreeVector mom)
-  : G4VHit()
+MscHit::MscHit() : G4VHit() {}
+MscHit::MscHit(G4double E, G4ThreeVector mom) : G4VHit()
 {
-  this->fkinE     = E;
+  this->fkinE = E;
   this->fmomentum = mom;
 }
 
-MscHit::MscHit(const MscHit& right)
-  : G4VHit()
+MscHit::MscHit(const MscHit& right) : G4VHit()
 {
-  fkinE     = right.fkinE;
+  fkinE = right.fkinE;
   fmomentum = right.fmomentum;
 }
 
 const MscHit& MscHit::operator=(const MscHit& right)
 {
-  fkinE     = right.fkinE;
+  fkinE = right.fkinE;
   fmomentum = right.fmomentum;
   return *this;
 }

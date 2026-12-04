@@ -73,7 +73,8 @@ void Run::RecordEvent(const G4Event* event)
 
   auto evtMap = static_cast<G4THitsMap<G4double>*>(HCE->GetHC(CollectionID));
 
-  for (auto itr = evtMap->GetMap()->begin(); itr != evtMap->GetMap()->end(); itr++) {
+  for (auto itr = evtMap->GetMap()->begin(); itr != evtMap->GetMap()->end(); itr++)
+  {
     G4double edep = *(itr->second);
     fSumEne += edep;
   }
@@ -85,7 +86,8 @@ void Run::RecordEvent(const G4Event* event)
 
 void Run::Merge(const G4Run* aRun)
 {
-  if (aRun == this) {
+  if (aRun == this)
+  {
     return;
   }
 

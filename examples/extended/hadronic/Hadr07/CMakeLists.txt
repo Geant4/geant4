@@ -23,10 +23,10 @@ include(${Geant4_USE_FILE})
 #----------------------------------------------------------------------------
 # Locate sources and headers for this project
 #
-include_directories(${PROJECT_SOURCE_DIR}/include 
+include_directories(${PROJECT_SOURCE_DIR}/include
                     ${Geant4_INCLUDE_DIR})
 file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
-file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)     
+file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
 
 #----------------------------------------------------------------------------
 # Add the executable, and link it to the Geant4 libraries
@@ -40,10 +40,10 @@ target_link_libraries(Hadr07 ${Geant4_LIBRARIES})
 # relies on these scripts being in the current working directory.
 #
 set(Hadr07_SCRIPTS
-   hadr07.in Na22.mac alpha.mac ionC12.mac multiLayers.mac neutron.mac 
+   hadr07.in Na22.mac alpha.mac ionC12.mac multiLayers.mac neutron.mac
    proton.mac vis.mac water.mac plotHisto.C plot2.C
   )
-  
+
 foreach(_script ${Hadr07_SCRIPTS})
   configure_file(
     ${PROJECT_SOURCE_DIR}/${_script}
@@ -56,4 +56,3 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS Hadr07 DESTINATION bin)
-

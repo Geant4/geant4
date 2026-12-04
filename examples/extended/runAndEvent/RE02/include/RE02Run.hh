@@ -26,8 +26,8 @@
 /// \file RE02Run.hh
 /// \brief Definition of the RE02Run class
 
-#ifndef RE02Run_h
-#define RE02Run_h 1
+#ifndef RE02RUN_H
+#define RE02RUN_H
 
 #include "G4Event.hh"
 #include "G4Run.hh"

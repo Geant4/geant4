@@ -36,56 +36,55 @@
 #include "PhysicsList.hh"
 
 #include "G4RunManagerFactory.hh"
+#include "G4ScoringManager.hh"
+#include "G4UIExecutive.hh"
 #include "G4UImanager.hh"
 #include "G4VisExecutive.hh"
-#include "G4UIExecutive.hh"
-#include "G4ScoringManager.hh"
 
 int main(int argc, char** argv)
 {
   G4UIExecutive* ui = nullptr;
   if (argc == 1)
-    {
-      ui = new G4UIExecutive(argc, argv);
-    }
+  {
+    ui = new G4UIExecutive(argc, argv);
+  }
 
-  //construct the run manager
-  auto* runManager = G4RunManagerFactory::CreateRunManager();  
+  // construct the run manager
+  auto* runManager = G4RunManagerFactory::CreateRunManager();
 
-  runManager -> SetUserInitialization(new PhysicsList());
-  
-  runManager -> SetUserInitialization(new DetectorConstruction());
-  runManager -> SetUserInitialization(new ActionInitialization());
+  runManager->SetUserInitialization(new PhysicsList());
 
+  runManager->SetUserInitialization(new DetectorConstruction());
+  runManager->SetUserInitialization(new ActionInitialization());
 
   G4ScoringManager::GetScoringManager();
   // Initialize visualization
   //
   G4VisManager* visManager = new G4VisExecutive;
   visManager->Initialize();
-  
+
   // Get the pointer to the User Interface manager
   //
   G4UImanager* UImanager = G4UImanager::GetUIpointer();
-  
-  if ( ! ui )
-    {
-      // batch mode
-      G4String command = "/control/execute ";
-      G4String fileName = argv[1];
-      UImanager->ApplyCommand(command+fileName);
-    }
-  else {
+
+  if (!ui)
+  {
+    // batch mode
+    G4String command = "/control/execute ";
+    G4String fileName = argv[1];
+    UImanager->ApplyCommand(command + fileName);
+  }
+  else
+  {
     // interactive mode
     UImanager->ApplyCommand("/control/execute vis.mac");
     ui->SessionStart();
     delete ui;
   }
-  
+
   // Job termination
   delete visManager;
   delete runManager;
 
   return 0;
-  
 }

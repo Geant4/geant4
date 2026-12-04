@@ -1,8 +1,15 @@
 # Example exoticphysics History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
+
+-------------------------------------------------------------------------------
+
+## 2026-10-14 M. Kelsey (exExoticPhysics-V11-04-00)
+- Removal of obsolete early G4CMP development code
+  - Entire phonon/ example removed (now exists as G4CMP/examples/phonon)
+  - README.md: Removed "Examplephonon" block.
 
 ## 2025-07-30 I. Hrivnacova (exExoticPhysics-V11-03-00)
 - Migration of README pages to Markdown:
@@ -21,8 +28,8 @@ be used as a substitute for writing good git commit messages!
     and simplified comments.
 
 ## 2023-01-09 Ben Morgan (exExoticPhysics-V11-01-00)
-- Use PROJECT_ scoped _SOURCE/BINARY_DIR variables in place of CMAKE_ 
-  scope version to ease use of Geant4 as a CMake subproject. 
+- Use PROJECT_ scoped _SOURCE/BINARY_DIR variables in place of CMAKE_
+  scope version to ease use of Geant4 as a CMake subproject.
   - Fixes [GitHub PR #52](https://github.com/Geant4/geant4/pull/52)
 
 ## 2021-12-10 Ben Morgan (exExoticPhysics-V11-00-00)
@@ -70,4 +77,3 @@ be used as a substitute for writing good git commit messages!
 
 29 October 2012: I. Hrivnacova (exExoticphysics-V09-05-00)
 - Updated top files (makefiles, READMEs) with added phononExample.
-

@@ -52,8 +52,8 @@
 // Prog. Nucl. Sci. Tec. 2 (2011) 503-508
 //
 
-#ifndef DNADAMAGE2_moleculeinserter_h
-#define DNADAMAGE2_moleculeinserter_h 1
+#ifndef DNADAMAGE2_MOLECULEINSERTER_H
+#define DNADAMAGE2_MOLECULEINSERTER_H
 
 #include "G4ITGun.hh"
 #include "G4ThreeVector.hh"

@@ -26,28 +26,31 @@
 //
 //
 // This example is provided by the Geant4-DNA collaboration
-// Any report or published results obtained using the Geant4-DNA software 
+// Any report or published results obtained using the Geant4-DNA software
 // shall cite the following Geant4-DNA collaboration publication:
 // Med. Phys. 37 (2010) 4692-4708
 // The Geant4-DNA web site is available at http://geant4-dna.org
-// 
+//
 // If you use this example, please cite the following publication:
 // Rad. Prot. Dos. 133 (2009) 2-11
 //
 #include "StepMax.hh"
+
 #include "PhysicsListMessenger.hh"
-#include "G4VPhysicalVolume.hh"
+
 #include "G4TransportationProcessType.hh"
+#include "G4VPhysicalVolume.hh"
 
 StepMax::StepMax(PhysicsListMessenger* mess)
-  : G4VEmProcess("UserMaxStep", fGeneral),fMessenger(mess),
-    fMaxChargedStep(DBL_MAX),isInitialised(false)
+  : G4VEmProcess("UserMaxStep", fGeneral),
+    fMessenger(mess),
+    fMaxChargedStep(DBL_MAX),
+    isInitialised(false)
 {
-  SetProcessSubType(static_cast<G4int>(STEP_LIMITER));  
+  SetProcessSubType(static_cast<G4int>(STEP_LIMITER));
 }
 
-StepMax::~StepMax() 
-{}
+StepMax::~StepMax() {}
 
 G4bool StepMax::IsApplicable(const G4ParticleDefinition& part)
 {
@@ -56,30 +59,30 @@ G4bool StepMax::IsApplicable(const G4ParticleDefinition& part)
 
 void StepMax::PreparePhysicsTable(const G4ParticleDefinition&)
 {
-  if(isInitialised) {
+  if (isInitialised)
+  {
     isInitialised = false;
   }
 }
 
 void StepMax::BuildPhysicsTable(const G4ParticleDefinition&)
 {
-  if(!isInitialised) {
+  if (!isInitialised)
+  {
     fMaxChargedStep = fMessenger->GetMaxChargedStep();
     isInitialised = true;
-    if(fMaxChargedStep < DBL_MAX) {
+    if (fMaxChargedStep < DBL_MAX)
+    {
       G4cout << GetProcessName() << ":  SubType= " << GetProcessSubType()
              << "  Step limit(mm)= " << fMaxChargedStep << G4endl;
     }
   }
 }
 
-void StepMax::InitialiseProcess(const G4ParticleDefinition*)
-{}
+void StepMax::InitialiseProcess(const G4ParticleDefinition*) {}
 
-G4double 
-StepMax::PostStepGetPhysicalInteractionLength(const G4Track&,
-                                              G4double,
-                                              G4ForceCondition* condition)
+G4double StepMax::PostStepGetPhysicalInteractionLength(const G4Track&, G4double,
+                                                       G4ForceCondition* condition)
 {
   // condition is set to "Not Forced"
   *condition = NotForced;
@@ -92,5 +95,3 @@ G4VParticleChange* StepMax::PostStepDoIt(const G4Track& aTrack, const G4Step&)
   aParticleChange.Initialize(aTrack);
   return &aParticleChange;
 }
-
-

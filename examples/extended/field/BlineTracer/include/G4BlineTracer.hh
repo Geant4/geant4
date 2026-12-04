@@ -41,8 +41,8 @@
 // Author: Laurent Desorgher (desorgher@phim.unibe.ch)
 //         Created - 2003-10-06
 // --------------------------------------------------------------------
-#ifndef G4BlineTracer_h
-#define G4BlineTracer_h 1
+#ifndef G4BLINETRACER_H
+#define G4BLINETRACER_H
 
 #include "CLHEP/Units/SystemOfUnits.h"
 

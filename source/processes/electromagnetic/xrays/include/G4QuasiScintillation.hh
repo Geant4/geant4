@@ -54,6 +54,8 @@
 #include "globals.hh"
 
 #include <map>
+#include <set>
+#include <utility>
 
 class G4PhysicsTable;
 class G4Step;
@@ -213,6 +215,9 @@ class G4QuasiScintillation : public G4VRestDiscreteProcess
 
     G4int secID = -1;  // creator modelID
     G4int fNumEnergyWarnings = 0;
+
+    // (material index, component number) pairs already warned at runtime
+    std::set<std::pair<std::size_t, G4int>> fEmptyComponentWarnings;
 };
 
 ////////////////////

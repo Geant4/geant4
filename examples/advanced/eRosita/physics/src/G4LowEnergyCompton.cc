@@ -43,45 +43,43 @@
 // -------------------------------------------------------------------
 
 #include "G4LowEnergyCompton.hh"
-#include "Randomize.hh"
-#include "G4PhysicalConstants.hh"
-#include "G4SystemOfUnits.hh"
-#include "G4ParticleDefinition.hh"
-#include "G4Track.hh"
-#include "G4Step.hh"
+
+#include "G4DynamicParticle.hh"
+#include "G4Electron.hh"
+#include "G4EnergyLossTables.hh"
 #include "G4ForceCondition.hh"
 #include "G4Gamma.hh"
-#include "G4Electron.hh"
-#include "G4DynamicParticle.hh"
-#include "G4VParticleChange.hh"
-#include "G4ThreeVector.hh"
-#include "G4EnergyLossTables.hh"
-#include "G4RDVCrossSectionHandler.hh"
-#include "G4RDCrossSectionHandler.hh"
-#include "G4RDVEMDataSet.hh"
-#include "G4RDCompositeEMDataSet.hh"
-#include "G4RDVDataSetAlgorithm.hh"
-#include "G4RDLogLogInterpolation.hh"
-#include "G4RDVRangeTest.hh"
-#include "G4RDRangeTest.hh"
-#include "G4RDRangeNoTest.hh"
 #include "G4MaterialCutsCouple.hh"
-
+#include "G4ParticleDefinition.hh"
+#include "G4PhysicalConstants.hh"
+#include "G4RDCompositeEMDataSet.hh"
+#include "G4RDCrossSectionHandler.hh"
+#include "G4RDLogLogInterpolation.hh"
+#include "G4RDRangeNoTest.hh"
+#include "G4RDRangeTest.hh"
+#include "G4RDVCrossSectionHandler.hh"
+#include "G4RDVDataSetAlgorithm.hh"
+#include "G4RDVEMDataSet.hh"
+#include "G4RDVRangeTest.hh"
+#include "G4Step.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "G4Track.hh"
+#include "G4VParticleChange.hh"
+#include "Randomize.hh"
 
 G4LowEnergyCompton::G4LowEnergyCompton(const G4String& processName)
   : G4VDiscreteProcess(processName),
-    lowEnergyLimit(250*eV),
-    highEnergyLimit(100*GeV),
-    intrinsicLowEnergyLimit(10*eV),
-    intrinsicHighEnergyLimit(100*GeV)
+    lowEnergyLimit(250 * eV),
+    highEnergyLimit(100 * GeV),
+    intrinsicLowEnergyLimit(10 * eV),
+    intrinsicHighEnergyLimit(100 * GeV)
 {
-  if (lowEnergyLimit < intrinsicLowEnergyLimit ||
-      highEnergyLimit > intrinsicHighEnergyLimit)
-    {
-      G4Exception("G4LowEnergyCompton::G4LowEnergyCompton()",
-                  "OutOfRange", FatalException,
-                  "Energy outside intrinsic process validity range!");
-    }
+  if (lowEnergyLimit < intrinsicLowEnergyLimit || highEnergyLimit > intrinsicHighEnergyLimit)
+  {
+    G4Exception("G4LowEnergyCompton::G4LowEnergyCompton()", "OutOfRange", FatalException,
+                "Energy outside intrinsic process validity range!");
+  }
 
   crossSectionHandler = new G4RDCrossSectionHandler;
 
@@ -97,14 +95,12 @@ G4LowEnergyCompton::G4LowEnergyCompton(const G4String& processName)
   // For Doppler broadening
   shellData.SetOccupancyData();
 
-   if (verboseLevel > 0)
-     {
-       G4cout << GetProcessName() << " is created " << G4endl
-	      << "Energy range: "
-	      << lowEnergyLimit / keV << " keV - "
-	      << highEnergyLimit / GeV << " GeV"
-	      << G4endl;
-     }
+  if (verboseLevel > 0)
+  {
+    G4cout << GetProcessName() << " is created " << G4endl
+           << "Energy range: " << lowEnergyLimit / keV << " keV - " << highEnergyLimit / GeV
+           << " GeV" << G4endl;
+  }
 }
 
 G4LowEnergyCompton::~G4LowEnergyCompton()
@@ -115,9 +111,8 @@ G4LowEnergyCompton::~G4LowEnergyCompton()
   delete rangeTest;
 }
 
-void G4LowEnergyCompton::BuildPhysicsTable(const G4ParticleDefinition& )
+void G4LowEnergyCompton::BuildPhysicsTable(const G4ParticleDefinition&)
 {
-
   crossSectionHandler->Clear();
   G4String crossSectionFile = "comp/ce-cs-";
   crossSectionHandler->LoadData(crossSectionFile);
@@ -130,8 +125,7 @@ void G4LowEnergyCompton::BuildPhysicsTable(const G4ParticleDefinition& )
   shellData.LoadData(file);
 }
 
-G4VParticleChange* G4LowEnergyCompton::PostStepDoIt(const G4Track& aTrack,
-						    const G4Step& aStep)
+G4VParticleChange* G4LowEnergyCompton::PostStepDoIt(const G4Track& aTrack, const G4Step& aStep)
 {
   // The scattered gamma energy is sampled according to Klein - Nishina formula.
   // then accepted or rejected depending on the Scattering Function multiplied
@@ -154,24 +148,24 @@ G4VParticleChange* G4LowEnergyCompton::PostStepDoIt(const G4Track& aTrack,
   G4double photonEnergy0 = incidentPhoton->GetKineticEnergy();
 
   if (photonEnergy0 <= lowEnergyLimit)
-    {
-      aParticleChange.ProposeTrackStatus(fStopAndKill);
-      aParticleChange.ProposeEnergy(0.);
-      aParticleChange.ProposeLocalEnergyDeposit(photonEnergy0);
-      return G4VDiscreteProcess::PostStepDoIt(aTrack,aStep);
-    }
+  {
+    aParticleChange.ProposeTrackStatus(fStopAndKill);
+    aParticleChange.ProposeEnergy(0.);
+    aParticleChange.ProposeLocalEnergyDeposit(photonEnergy0);
+    return G4VDiscreteProcess::PostStepDoIt(aTrack, aStep);
+  }
 
-  G4double e0m = photonEnergy0 / electron_mass_c2 ;
+  G4double e0m = photonEnergy0 / electron_mass_c2;
   G4ParticleMomentum photonDirection0 = incidentPhoton->GetMomentumDirection();
   G4double epsilon0 = 1. / (1. + 2. * e0m);
   G4double epsilon0Sq = epsilon0 * epsilon0;
   G4double alpha1 = -std::log(epsilon0);
   G4double alpha2 = 0.5 * (1. - epsilon0Sq);
-  G4double wlPhoton = h_Planck*c_light/photonEnergy0;
+  G4double wlPhoton = h_Planck * c_light / photonEnergy0;
 
   // Select randomly one element in the current material
   const G4MaterialCutsCouple* couple = aTrack.GetMaterialCutsCouple();
-  G4int Z = crossSectionHandler->SelectRandomAtom(couple,photonEnergy0);
+  G4int Z = crossSectionHandler->SelectRandomAtom(couple, photonEnergy0);
 
   // Sample the energy of the scattered photon
   G4double epsilon;
@@ -180,38 +174,38 @@ G4VParticleChange* G4LowEnergyCompton::PostStepDoIt(const G4Track& aTrack,
   G4double sinT2;
   G4double gReject;
   do
+  {
+    if (alpha1 / (alpha1 + alpha2) > G4UniformRand())
     {
-      if ( alpha1/(alpha1+alpha2) > G4UniformRand())
-	{
-	  epsilon = std::exp(-alpha1 * G4UniformRand());  // std::pow(epsilon0,G4UniformRand())
-	  epsilonSq = epsilon * epsilon;
-	}
-      else
-	{
-	  epsilonSq = epsilon0Sq + (1. - epsilon0Sq) * G4UniformRand();
-	  epsilon = std::sqrt(epsilonSq);
-	}
+      epsilon = std::exp(-alpha1 * G4UniformRand());  // std::pow(epsilon0,G4UniformRand())
+      epsilonSq = epsilon * epsilon;
+    }
+    else
+    {
+      epsilonSq = epsilon0Sq + (1. - epsilon0Sq) * G4UniformRand();
+      epsilon = std::sqrt(epsilonSq);
+    }
 
-      oneCosT = (1. - epsilon) / ( epsilon * e0m);
-      sinT2 = oneCosT * (2. - oneCosT);
-      G4double x = std::sqrt(oneCosT/2.) / (wlPhoton/cm);
-      G4double scatteringFunction = scatterFunctionData->FindValue(x,Z-1);
-      gReject = (1. - epsilon * sinT2 / (1. + epsilonSq)) * scatteringFunction;
+    oneCosT = (1. - epsilon) / (epsilon * e0m);
+    sinT2 = oneCosT * (2. - oneCosT);
+    G4double x = std::sqrt(oneCosT / 2.) / (wlPhoton / cm);
+    G4double scatteringFunction = scatterFunctionData->FindValue(x, Z - 1);
+    gReject = (1. - epsilon * sinT2 / (1. + epsilonSq)) * scatteringFunction;
 
-    }  while(gReject < G4UniformRand()*Z);
+  } while (gReject < G4UniformRand() * Z);
 
   G4double cosTheta = 1. - oneCosT;
-  G4double sinTheta = std::sqrt (sinT2);
-  G4double phi = twopi * G4UniformRand() ;
+  G4double sinTheta = std::sqrt(sinT2);
+  G4double phi = twopi * G4UniformRand();
   G4double dirX = sinTheta * std::cos(phi);
   G4double dirY = sinTheta * std::sin(phi);
-  G4double dirZ = cosTheta ;
+  G4double dirZ = cosTheta;
 
   // Doppler broadening -  Method based on:
-  // Y. Namito, S. Ban and H. Hirayama, 
-  // "Implementation of the Doppler Broadening of a Compton-Scattered Photon Into the EGS4 Code" 
+  // Y. Namito, S. Ban and H. Hirayama,
+  // "Implementation of the Doppler Broadening of a Compton-Scattered Photon Into the EGS4 Code"
   // NIM A 349, pp. 489-494, 1994
-  
+
   // Maximum number of sampling iterations
   G4int maxDopplerIterations = 1000;
   G4double bindingE = 0.;
@@ -220,79 +214,81 @@ G4VParticleChange* G4LowEnergyCompton::PostStepDoIt(const G4Track& aTrack,
   G4int iteration = 0;
   G4double eMax = photonEnergy0;
   do
+  {
+    iteration++;
+    // Select shell based on shell occupancy
+    G4int shell = shellData.SelectRandomShell(Z);
+    bindingE = shellData.BindingEnergy(Z, shell);
+
+    eMax = photonEnergy0 - bindingE;
+
+    // Randomly sample bound electron momentum (memento: the data set is in Atomic Units)
+    G4double pSample = profileData.RandomSelectMomentum(Z, shell);
+    // Rescale from atomic units
+    G4double pDoppler = pSample * fine_structure_const;
+    G4double pDoppler2 = pDoppler * pDoppler;
+    G4double var2 = 1. + oneCosT * e0m;
+    G4double var3 = var2 * var2 - pDoppler2;
+    G4double var4 = var2 - pDoppler2 * cosTheta;
+    G4double var = var4 * var4 - var3 + pDoppler2 * var3;
+    if (var > 0.)
     {
-      iteration++;
-      // Select shell based on shell occupancy
-      G4int shell = shellData.SelectRandomShell(Z);
-      bindingE = shellData.BindingEnergy(Z,shell);
-      
-      eMax = photonEnergy0 - bindingE;
-     
-      // Randomly sample bound electron momentum (memento: the data set is in Atomic Units)
-      G4double pSample = profileData.RandomSelectMomentum(Z,shell);
-      // Rescale from atomic units
-      G4double pDoppler = pSample * fine_structure_const;
-      G4double pDoppler2 = pDoppler * pDoppler;
-      G4double var2 = 1. + oneCosT * e0m;
-      G4double var3 = var2*var2 - pDoppler2;
-      G4double var4 = var2 - pDoppler2 * cosTheta;
-      G4double var = var4*var4 - var3 + pDoppler2 * var3;
-      if (var > 0.)
-	{
-	  G4double varSqrt = std::sqrt(var);        
-	  G4double scale = photonEnergy0 / var3;  
-          // Random select either root
- 	  if (G4UniformRand() < 0.5) photonE = (var4 - varSqrt) * scale;               
-	  else photonE = (var4 + varSqrt) * scale;
-	} 
+      G4double varSqrt = std::sqrt(var);
+      G4double scale = photonEnergy0 / var3;
+      // Random select either root
+      if (G4UniformRand() < 0.5)
+        photonE = (var4 - varSqrt) * scale;
       else
-	{
-	  photonE = -1.;
-	}
-   } while ( iteration <= maxDopplerIterations && 
-	     (photonE < 0. || photonE > eMax || photonE < eMax*G4UniformRand()) );
- 
+        photonE = (var4 + varSqrt) * scale;
+    }
+    else
+    {
+      photonE = -1.;
+    }
+  } while (iteration <= maxDopplerIterations
+           && (photonE < 0. || photonE > eMax || photonE < eMax * G4UniformRand()));
+
   // End of recalculation of photon energy with Doppler broadening
   // Revert to original if maximum number of iterations threshold has been reached
   if (iteration >= maxDopplerIterations)
-    {
-      photonE = photonEoriginal;
-      bindingE = 0.;
-    }
+  {
+    photonE = photonEoriginal;
+    bindingE = 0.;
+  }
 
   // Update G4VParticleChange for the scattered photon
 
-  G4ThreeVector photonDirection1(dirX,dirY,dirZ);
+  G4ThreeVector photonDirection1(dirX, dirY, dirZ);
   photonDirection1.rotateUz(photonDirection0);
   aParticleChange.ProposeMomentumDirection(photonDirection1);
- 
+
   G4double photonEnergy1 = photonE;
-  //G4cout << "--> PHOTONENERGY1 = " << photonE/keV << G4endl;
+  // G4cout << "--> PHOTONENERGY1 = " << photonE/keV << G4endl;
 
   if (photonEnergy1 > 0.)
-    {
-      aParticleChange.ProposeEnergy(photonEnergy1) ;
-    }
+  {
+    aParticleChange.ProposeEnergy(photonEnergy1);
+  }
   else
-    {
-      aParticleChange.ProposeEnergy(0.) ;
-      aParticleChange.ProposeTrackStatus(fStopAndKill);
-    }
+  {
+    aParticleChange.ProposeEnergy(0.);
+    aParticleChange.ProposeTrackStatus(fStopAndKill);
+  }
 
   // Kinematics of the scattered electron
   G4double eKineticEnergy = photonEnergy0 - photonEnergy1 - bindingE;
   G4double eTotalEnergy = eKineticEnergy + electron_mass_c2;
 
-  G4double electronE = photonEnergy0 * (1. - epsilon) + electron_mass_c2; 
-  G4double electronP2 = electronE*electronE - electron_mass_c2*electron_mass_c2;
+  G4double electronE = photonEnergy0 * (1. - epsilon) + electron_mass_c2;
+  G4double electronP2 = electronE * electronE - electron_mass_c2 * electron_mass_c2;
   G4double sinThetaE = -1.;
   G4double cosThetaE = 0.;
   if (electronP2 > 0.)
-    {
-      cosThetaE = (eTotalEnergy + photonEnergy1 )* (1. - epsilon) / std::sqrt(electronP2);
-      sinThetaE = -1. * std::sqrt(1. - cosThetaE * cosThetaE); 
-    }
-  
+  {
+    cosThetaE = (eTotalEnergy + photonEnergy1) * (1. - epsilon) / std::sqrt(electronP2);
+    sinThetaE = -1. * std::sqrt(1. - cosThetaE * cosThetaE);
+  }
+
   G4double eDirX = sinThetaE * std::cos(phi);
   G4double eDirY = sinThetaE * std::sin(phi);
   G4double eDirZ = cosThetaE;
@@ -301,34 +297,35 @@ G4VParticleChange* G4LowEnergyCompton::PostStepDoIt(const G4Track& aTrack,
 
   G4double safety = aStep.GetPostStepPoint()->GetSafety();
 
-  if (rangeTest->Escape(G4Electron::Electron(),couple,eKineticEnergy,safety))
-    {
-      G4ThreeVector eDirection(eDirX,eDirY,eDirZ);
-      eDirection.rotateUz(photonDirection0);
+  if (rangeTest->Escape(G4Electron::Electron(), couple, eKineticEnergy, safety))
+  {
+    G4ThreeVector eDirection(eDirX, eDirY, eDirZ);
+    eDirection.rotateUz(photonDirection0);
 
-      G4DynamicParticle* electron = new G4DynamicParticle (G4Electron::Electron(),eDirection,eKineticEnergy) ;
-      aParticleChange.SetNumberOfSecondaries(1);
-      aParticleChange.AddSecondary(electron);
-      // Binding energy deposited locally
-      aParticleChange.ProposeLocalEnergyDeposit(bindingE);
-    }
+    G4DynamicParticle* electron =
+      new G4DynamicParticle(G4Electron::Electron(), eDirection, eKineticEnergy);
+    aParticleChange.SetNumberOfSecondaries(1);
+    aParticleChange.AddSecondary(electron);
+    // Binding energy deposited locally
+    aParticleChange.ProposeLocalEnergyDeposit(bindingE);
+  }
   else
-    {
-      aParticleChange.SetNumberOfSecondaries(0);
-      aParticleChange.ProposeLocalEnergyDeposit(eKineticEnergy + bindingE);
-    }
+  {
+    aParticleChange.SetNumberOfSecondaries(0);
+    aParticleChange.ProposeLocalEnergyDeposit(eKineticEnergy + bindingE);
+  }
 
-  return G4VDiscreteProcess::PostStepDoIt( aTrack, aStep);
+  return G4VDiscreteProcess::PostStepDoIt(aTrack, aStep);
 }
 
 G4bool G4LowEnergyCompton::IsApplicable(const G4ParticleDefinition& particle)
 {
-  return ( &particle == G4Gamma::Gamma() );
+  return (&particle == G4Gamma::Gamma());
 }
 
 G4double G4LowEnergyCompton::GetMeanFreePath(const G4Track& track,
-					     G4double, // previousStepSize
-					     G4ForceCondition*)
+                                             G4double,  // previousStepSize
+                                             G4ForceCondition*)
 {
   const G4DynamicParticle* photon = track.GetDynamicParticle();
   G4double energy = photon->GetKineticEnergy();
@@ -336,8 +333,11 @@ G4double G4LowEnergyCompton::GetMeanFreePath(const G4Track& track,
   size_t materialIndex = couple->GetIndex();
 
   G4double meanFreePath;
-  if (energy > highEnergyLimit) meanFreePath = meanFreePathTable->FindValue(highEnergyLimit,materialIndex);
-  else if (energy < lowEnergyLimit) meanFreePath = DBL_MAX;
-  else meanFreePath = meanFreePathTable->FindValue(energy,materialIndex);
+  if (energy > highEnergyLimit)
+    meanFreePath = meanFreePathTable->FindValue(highEnergyLimit, materialIndex);
+  else if (energy < lowEnergyLimit)
+    meanFreePath = DBL_MAX;
+  else
+    meanFreePath = meanFreePathTable->FindValue(energy, materialIndex);
   return meanFreePath;
 }

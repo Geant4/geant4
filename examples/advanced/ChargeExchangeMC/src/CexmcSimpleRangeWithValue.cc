@@ -35,39 +35,34 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
  */
 
-#include <iostream>
-#include <iomanip>
-#include <G4UnitsTable.hh>
 #include "CexmcSimpleRangeWithValue.hh"
 
+#include <G4UnitsTable.hh>
+#include <iomanip>
+#include <iostream>
 
-std::ostream &  operator<<( std::ostream &  out,
-                        const CexmcEnergyRangeWithDoubleValue &  range )
+std::ostream& operator<<(std::ostream& out, const CexmcEnergyRangeWithDoubleValue& range)
 {
-    out << "[ " << std::setw( 3 ) << G4BestUnit( range.bottom, "Energy" ) <<
-           ", " << std::setw( 3 ) << G4BestUnit( range.top, "Energy" ) <<
-           " )   " << range.value;
+  out << "[ " << std::setw(3) << G4BestUnit(range.bottom, "Energy") << ", " << std::setw(3)
+      << G4BestUnit(range.top, "Energy") << " )   " << range.value;
 
-    return out;
+  return out;
 }
 
-
-std::ostream &  operator<<( std::ostream &  out,
-                        const CexmcEnergyRangeWithDoubleValueList &  ranges )
+std::ostream& operator<<(std::ostream& out, const CexmcEnergyRangeWithDoubleValueList& ranges)
 {
-    out << std::endl;
-    for ( CexmcEnergyRangeWithDoubleValueList::const_iterator
-                                  k( ranges.begin() ); k != ranges.end(); ++k )
-    {
-        out << "          " << *k << std::endl;
-    }
+  out << std::endl;
+  for (CexmcEnergyRangeWithDoubleValueList::const_iterator k(ranges.begin()); k != ranges.end();
+       ++k)
+  {
+    out << "          " << *k << std::endl;
+  }
 
-    return out;
+  return out;
 }
-

@@ -37,9 +37,9 @@
 
 class StackingAction : public G4UserStackingAction
 {
-public:
-  //! Main interface
-  G4ClassificationOfNewTrack   ClassifyNewTrack (const G4Track*);
+  public:
+    //! Main interface
+    G4ClassificationOfNewTrack ClassifyNewTrack(const G4Track*);
 };
 
 #endif

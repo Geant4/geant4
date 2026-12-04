@@ -34,15 +34,16 @@
 // Author:     Andreia Trindade (andreia@lip.pt)
 //             Pedro Rodrigues  (psilva@lip.pt)
 //             Luis Peralta     (luis@lip.pt)
-// 
+//
 // Creation date: 21 March 2003
 //
-// Modifications: 
+// Modifications:
 // 21 Mar 2003       A. Trindade    First implementation acording with new design
-// 24 Mar 2003                      & Fix in Tsai generator in order to prevent theta generation above pi
-//               
+// 24 Mar 2003                      & Fix in Tsai generator in order to prevent theta generation
+// above pi
 //
-// Class Description: 
+//
+// Class Description:
 //
 // Concrete class for Bremsstrahlung Angular Distribution Generation - Tsai Model
 // Further documentation available from http://www.ge.infn.it/geant4/lowE
@@ -50,37 +51,30 @@
 // -------------------------------------------------------------------
 //
 
-#ifndef G4RDModifiedTsai_h
-#define G4RDModifiedTsai_h 1
+#ifndef G4RDMODIFIEDTSAI_H
+#define G4RDMODIFIEDTSAI_H
 
+#include "G4RDVBremAngularDistribution.hh"
 #include "G4ios.hh"
 #include "globals.hh"
-#include "G4RDVBremAngularDistribution.hh"
 
 class G4RDModifiedTsai : public G4RDVBremAngularDistribution
 {
+  public:
+    G4RDModifiedTsai(const G4String& name);
 
-public:
+    ~G4RDModifiedTsai();
 
-  G4RDModifiedTsai(const G4String& name);
+    G4double PolarAngle(const G4double initial_energy, const G4double final_energy, const G4int Z);
 
-  ~G4RDModifiedTsai();
+    void PrintGeneratorInformation() const;
 
-  G4double PolarAngle(const G4double initial_energy,
-		      const G4double final_energy,
-		      const G4int Z);
+  protected:
 
-  void PrintGeneratorInformation() const;
-
-protected:
-
-private:
-
-  // hide assignment operator 
-     G4RDModifiedTsai & operator=(const  G4RDModifiedTsai &right);
-     G4RDModifiedTsai(const  G4RDModifiedTsai&);
-
+  private:
+    // hide assignment operator
+    G4RDModifiedTsai& operator=(const G4RDModifiedTsai& right);
+    G4RDModifiedTsai(const G4RDModifiedTsai&);
 };
 
 #endif
-

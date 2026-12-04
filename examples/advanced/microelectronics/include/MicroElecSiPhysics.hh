@@ -28,54 +28,48 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-#ifndef MicroElecSiPhysics_h
-#define MicroElecSiPhysics_h 1
+#ifndef MICROELECSIPHYSICS_H
+#define MICROELECSIPHYSICS_H
 
-
-#include "G4VUserPhysicsList.hh"
-#include "G4ProcessManager.hh"
 #include "G4ParticleTypes.hh"
-
-
+#include "G4ProcessManager.hh"
+#include "G4VUserPhysicsList.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
-class MicroElecSiPhysics: public G4VUserPhysicsList
+class MicroElecSiPhysics : public G4VUserPhysicsList
 
 {
-public:
+  public:
+    MicroElecSiPhysics();
+    virtual ~MicroElecSiPhysics();
 
-  MicroElecSiPhysics();
-  virtual ~MicroElecSiPhysics();
+    void SetGammaCut(G4double);
+    void SetElectronCut(G4double);
+    void SetPositronCut(G4double);
+    void SetProtonCut(G4double);
 
-  void SetGammaCut(G4double);
-  void SetElectronCut(G4double);
-  void SetPositronCut(G4double);
-  void SetProtonCut(G4double);
-  
-protected:
+  protected:
+    // these methods construct particles
+    void ConstructBosons();
+    void ConstructLeptons();
+    void ConstructBarions();
 
-  // these methods construct particles 
-  void ConstructBosons();
-  void ConstructLeptons();
-  void ConstructBarions();
+    // these methods construct physics processes and register them
+    void ConstructGeneral();
+    void ConstructEM();
 
-  // these methods construct physics processes and register them
-  void ConstructGeneral();
-  void ConstructEM();
+    // Construct particle and physics
+    void ConstructParticle();
+    void ConstructProcess();
 
-  // Construct particle and physics
-  void ConstructParticle();
-  void ConstructProcess();
-  
-  // set cuts
-  void SetCuts();
-    
-private:
-  G4double cutForGamma;
-  G4double cutForElectron;
-  G4double cutForPositron;
-  G4double cutForProton;
-  
+    // set cuts
+    void SetCuts();
+
+  private:
+    G4double cutForGamma;
+    G4double cutForElectron;
+    G4double cutForPositron;
+    G4double cutForProton;
 };
 #endif

@@ -95,14 +95,18 @@ void GB03RunAction::BeginOfRunAction(const G4Run* /*run*/)
 void GB03RunAction::EndOfRunAction(const G4Run* brun)
 {
   auto run = static_cast<const GB03Run*>(brun);
-  if (isMaster) {
-    if (fVerbose > 0) {
+  if (isMaster)
+  {
+    if (fVerbose > 0)
+    {
       G4cout << "for the entire run " << run->GetNumberOfEvent() << G4endl << G4endl;
       run->GetPartCounter()->Print();
     }
   }
-  else {
-    if (fVerbose > 2) {
+  else
+  {
+    if (fVerbose > 2)
+    {
       G4cout << "for the local thread " << G4endl << G4endl;
       run->GetPartCounter()->Print();
     }

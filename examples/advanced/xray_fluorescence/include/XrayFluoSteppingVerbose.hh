@@ -33,28 +33,22 @@
 //
 // -------------------------------------------------------------------
 
-
 class XrayFluoSteppingVerbose;
 
-#ifndef XrayFluoSteppingVerbose_h
-#define XrayFluoSteppingVerbose_h 1
+#ifndef XRAYFLUOSTEPPINGVERBOSE_H
+#define XRAYFLUOSTEPPINGVERBOSE_H
 
 #include "G4SteppingVerbose.hh"
 
-class XrayFluoSteppingVerbose : public G4SteppingVerbose {
+class XrayFluoSteppingVerbose : public G4SteppingVerbose
+{
+  public:
+    // Constructor/Destructor
+    XrayFluoSteppingVerbose();
+    ~XrayFluoSteppingVerbose();
 
-public: 
- 
-// Constructor/Destructor
-  XrayFluoSteppingVerbose();
- ~XrayFluoSteppingVerbose();
-
-  void StepInfo();
-  void TrackingStarted();
-
-
-
+    void StepInfo();
+    void TrackingStarted();
 };
 
 #endif
-

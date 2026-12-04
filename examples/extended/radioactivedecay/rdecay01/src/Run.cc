@@ -48,10 +48,12 @@ void Run::SetPrimary(G4ParticleDefinition* particle, G4double energy)
 void Run::ParticleCount(G4String name, G4double Ekin, G4double meanLife)
 {
   std::map<G4String, ParticleData>::iterator it = fParticleDataMap.find(name);
-  if (it == fParticleDataMap.end()) {
+  if (it == fParticleDataMap.end())
+  {
     fParticleDataMap[name] = ParticleData(1, Ekin, Ekin, Ekin, meanLife);
   }
-  else {
+  else
+  {
     ParticleData& data = it->second;
     data.fCount++;
     data.fEmean += Ekin;
@@ -77,14 +79,16 @@ void Run::SetTimeWindow(G4double t1, G4double t2)
 void Run::CountInTimeWindow(G4String name, G4bool life1, G4bool life2, G4bool decay)
 {
   std::map<G4String, ActivityData>::iterator it = fActivityMap.find(name);
-  if (it == fActivityMap.end()) {
+  if (it == fActivityMap.end())
+  {
     G4int n1(0), n2(0), nd(0);
     if (life1) n1 = 1;
     if (life2) n2 = 1;
     if (decay) nd = 1;
     fActivityMap[name] = ActivityData(n1, n2, nd);
   }
-  else {
+  else
+  {
     ActivityData& data = it->second;
     if (life1) data.fNlife_t1++;
     if (life2) data.fNlife_t2++;
@@ -183,14 +187,17 @@ void Run::Merge(const G4Run* run)
 
   // maps
   std::map<G4String, ParticleData>::const_iterator itn;
-  for (itn = localRun->fParticleDataMap.begin(); itn != localRun->fParticleDataMap.end(); ++itn) {
+  for (itn = localRun->fParticleDataMap.begin(); itn != localRun->fParticleDataMap.end(); ++itn)
+  {
     G4String name = itn->first;
     const ParticleData& localData = itn->second;
-    if (fParticleDataMap.find(name) == fParticleDataMap.end()) {
+    if (fParticleDataMap.find(name) == fParticleDataMap.end())
+    {
       fParticleDataMap[name] = ParticleData(localData.fCount, localData.fEmean, localData.fEmin,
                                             localData.fEmax, localData.fTmean);
     }
-    else {
+    else
+    {
       ParticleData& data = fParticleDataMap[name];
       data.fCount += localData.fCount;
       data.fEmean += localData.fEmean;
@@ -207,14 +214,17 @@ void Run::Merge(const G4Run* run)
   fTimeWindow2 = localRun->fTimeWindow2;
 
   std::map<G4String, ActivityData>::const_iterator ita;
-  for (ita = localRun->fActivityMap.begin(); ita != localRun->fActivityMap.end(); ++ita) {
+  for (ita = localRun->fActivityMap.begin(); ita != localRun->fActivityMap.end(); ++ita)
+  {
     G4String name = ita->first;
     const ActivityData& localData = ita->second;
-    if (fActivityMap.find(name) == fActivityMap.end()) {
+    if (fActivityMap.find(name) == fActivityMap.end())
+    {
       fActivityMap[name] =
         ActivityData(localData.fNlife_t1, localData.fNlife_t2, localData.fNdecay_t1t2);
     }
-    else {
+    else
+    {
       ActivityData& data = fActivityMap[name];
       data.fNlife_t1 += localData.fNlife_t1;
       data.fNlife_t2 += localData.fNlife_t2;
@@ -237,7 +247,8 @@ void Run::EndOfRun()
          << G4BestUnit(fEkin, "Energy");
   G4cout << "\n ===========================================================\n";
   G4cout << G4endl;
-  if (nbEvents == 0) {
+  if (nbEvents == 0)
+  {
     return;
   }
 
@@ -249,7 +260,8 @@ void Run::EndOfRun()
   G4cout << " Nb of generated particles: \n" << G4endl;
 
   std::map<G4String, ParticleData>::iterator it;
-  for (it = fParticleDataMap.begin(); it != fParticleDataMap.end(); it++) {
+  for (it = fParticleDataMap.begin(); it != fParticleDataMap.end(); it++)
+  {
     G4String name = it->first;
     ParticleData data = it->second;
     G4int count = data.fCount;
@@ -272,7 +284,8 @@ void Run::EndOfRun()
   // energy momentum balance
   //
 
-  if (fDecayCount > 0) {
+  if (fDecayCount > 0)
+  {
     G4double Ebmean = fEkinTot[0] / fDecayCount;
     G4double Pbmean = fPbalance[0] / fDecayCount;
 
@@ -287,7 +300,8 @@ void Run::EndOfRun()
 
   // total time of life
   //
-  if (fTimeCount > 0) {
+  if (fTimeCount > 0)
+  {
     G4double Tmean = fEventTime[0] / fTimeCount;
     G4double halfLife = Tmean * std::log(2.);
 
@@ -299,7 +313,8 @@ void Run::EndOfRun()
 
   // total visible Energy
   //
-  if (fTimeCount > 0) {
+  if (fTimeCount > 0)
+  {
     G4double Evmean = fEvisEvent[0] / fTimeCount;
 
     G4cout << "\n   Total visible energy (full chain) : mean = " << std::setw(wid)
@@ -313,7 +328,8 @@ void Run::EndOfRun()
   G4double molMass = fParticle->GetAtomicMass() * g / mole;
   G4double nAtoms_perUnitOfMass = Avogadro / molMass;
   G4double Activity_perUnitOfMass = 0.0;
-  if (pTimeMean > 0.0) {
+  if (pTimeMean > 0.0)
+  {
     Activity_perUnitOfMass = nAtoms_perUnitOfMass / pTimeMean;
   }
 
@@ -324,7 +340,8 @@ void Run::EndOfRun()
 
   // activities in time window
   //
-  if (fTimeWindow2 > 0.) {
+  if (fTimeWindow2 > 0.)
+  {
     G4double dt = fTimeWindow2 - fTimeWindow1;
     G4cout << "   Activities in time window [t1, t2] = [" << G4BestUnit(fTimeWindow1, "Time")
            << ", " << G4BestUnit(fTimeWindow2, "Time")
@@ -332,7 +349,8 @@ void Run::EndOfRun()
            << G4endl;
 
     std::map<G4String, ActivityData>::iterator ita;
-    for (ita = fActivityMap.begin(); ita != fActivityMap.end(); ita++) {
+    for (ita = fActivityMap.begin(); ita != fActivityMap.end(); ita++)
+    {
       G4String name = ita->first;
       ActivityData data = ita->second;
       G4int n1 = data.fNlife_t1;

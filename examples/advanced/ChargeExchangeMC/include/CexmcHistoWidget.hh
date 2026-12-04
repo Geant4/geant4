@@ -36,7 +36,7 @@
  *       Revision:  none
  *       Compiler:  gcc
  *
- *         Author:  Alexey Radkov (), 
+ *         Author:  Alexey Radkov (),
  *        Company:  PNPI
  *
  * =============================================================================
@@ -47,21 +47,19 @@
 
 #ifdef CEXMC_USE_ROOTQT
 
-#include <TQtWidget.h>
+#  include <TQtWidget.h>
 
-class  QContextMenuEvent;
+class QContextMenuEvent;
 
-
-class  CexmcHistoWidget : public TQtWidget
+class CexmcHistoWidget : public TQtWidget
 {
-    public:
-        CexmcHistoWidget();
+  public:
+    CexmcHistoWidget();
 
-    public:
-        void  contextMenuEvent( QContextMenuEvent *  event );
+  public:
+    void contextMenuEvent(QContextMenuEvent* event);
 };
 
 #endif
 
 #endif
-

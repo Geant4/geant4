@@ -30,6 +30,8 @@
 // This class builds and places the G4ImportanceProcess.
 // If the object is deleted the process is removed from the
 // process list.
+// In multithreaded applications, deletion must take place while all
+// configured process managers are still alive and workers are idle.
 //
 // Author: Michael Dressel, CERN
 // --------------------------------------------------------------------
@@ -40,7 +42,11 @@
 #include "G4Types.hh"
 #include "G4VSamplerConfigurator.hh"
 
+#include <map>
+
 class G4ImportanceProcess;
+class G4ProcessManager;
+class G4ProcessTable;
 class G4VImportanceAlgorithm;
 class G4VIStore;
 class G4VPhysicalVolume;
@@ -75,7 +81,14 @@ class G4ImportanceConfigurator : public G4VSamplerConfigurator
     G4VIStore& fIStore;
     G4bool fDeleteIalg = false;
     const G4VImportanceAlgorithm* fIalgorithm = nullptr;
-    G4ImportanceProcess* fImportanceProcess = nullptr;
+    struct ProcessEntry
+    {
+        G4ImportanceProcess* process;
+        G4ProcessManager* manager;
+        G4ProcessTable* table;
+    };
+    // The configurator is shared, but each thread has its own process manager.
+    std::map<G4int, ProcessEntry> fImportanceProcesses;
     G4bool paraflag = false;
 };
 

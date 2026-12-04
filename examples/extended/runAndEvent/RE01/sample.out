@@ -11,7 +11,7 @@ Environment variable "G4FORCE_RUN_MANAGER_TYPE" enabled with value == Serial. Fo
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04-ref-06    (30-June-2026)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -33,16 +33,12 @@ Registered graphics systems are:
   TOOLSSG_OFFSCREEN (TSG_OFFSCREEN, TSG_FILE)
   OpenGLImmediateQt (OGLIQt, OGLI)
   OpenGLStoredQt (OGLSQt, OGLS)
-  OpenGLImmediateXm (OGLIXm, OGLIQt_FALLBACK)
-  OpenGLStoredXm (OGLSXm, OGLSQt_FALLBACK)
-  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK, OGLIXm_FALLBACK)
-  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK, OGLSXm_FALLBACK)
+  OpenGLImmediateX (OGLIX, OGLIQt_FALLBACK)
+  OpenGLStoredX (OGLSX, OGLSQt_FALLBACK)
   RayTracerX (RTX)
   RayTracerQt (RTQt)
-  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_XT_GLES_FALLBACK)
+  TOOLSSG_X11_GLES (TSG_X11_GLES, TSGX11, TSG_QT_GLES_FALLBACK)
   TOOLSSG_X11_ZB (TSG_X11_ZB, TSGX11ZB)
-  TOOLSSG_XT_GLES (TSG_XT_GLES, TSGXt, TSG_QT_GLES_FALLBACK)
-  TOOLSSG_XT_ZB (TSG_XT_ZB, TSGXtZB)
   TOOLSSG_QT_GLES (TSG_QT_GLES, TSGQt, TSG, OGL)
   TOOLSSG_QT_ZB (TSG_QT_ZB, TSGQtZB, TSGZB)
 You may choose a graphics system (driver) with a parameter of
@@ -116,7 +112,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -289,6 +284,32 @@ CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -302,6 +323,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 TeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -314,6 +348,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -346,6 +419,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -538,6 +637,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -809,7 +934,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -826,659 +951,935 @@ Max 2J for sampling of angular correlations         10
 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : part0005
-      issued by : G4PrimaryParticle::Set4Momentum
+      issued by : G4PrimaryTransformer::GenerateSingleTrack()
 Primary particle PDG=25 deltaMass(MeV)=303782 is larger than the tolerance(MeV)=1
  Specified mass(MeV)=303782 while PDG mass(MEV)=0
  To change the tolerance or the exception severity, use G4PrimaryTransformer::SetKETolerance() method.
+ To disable this check, use /event/checkPrimaryMass false.
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : part0005
-      issued by : G4PrimaryParticle::Set4Momentum
+      issued by : G4PrimaryTransformer::GenerateSingleTrack()
 Primary particle PDG=-2 deltaMass(MeV)=5.6 is larger than the tolerance(MeV)=1
  Specified mass(MeV)=5.6 while PDG mass(MEV)=0
  To change the tolerance or the exception severity, use G4PrimaryTransformer::SetKETolerance() method.
+ To disable this check, use /event/checkPrimaryMass false.
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : part0005
-      issued by : G4PrimaryParticle::Set4Momentum
+      issued by : G4PrimaryTransformer::GenerateSingleTrack()
 Primary particle PDG=2 deltaMass(MeV)=5.6 is larger than the tolerance(MeV)=1
  Specified mass(MeV)=5.6 while PDG mass(MEV)=0
  To change the tolerance or the exception severity, use G4PrimaryTransformer::SetKETolerance() method.
+ To disable this check, use /event/checkPrimaryMass false.
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : part0005
-      issued by : G4PrimaryParticle::Set4Momentum
+      issued by : G4PrimaryTransformer::GenerateSingleTrack()
 Primary particle PDG=2 deltaMass(MeV)=5.6 is larger than the tolerance(MeV)=1
  Specified mass(MeV)=5.6 while PDG mass(MEV)=0
  To change the tolerance or the exception severity, use G4PrimaryTransformer::SetKETolerance() method.
+ To disable this check, use /event/checkPrimaryMass false.
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : part0005
-      issued by : G4PrimaryParticle::Set4Momentum
+      issued by : G4PrimaryTransformer::GenerateSingleTrack()
 Primary particle PDG=-3 deltaMass(MeV)=199 is larger than the tolerance(MeV)=1
  Specified mass(MeV)=199 while PDG mass(MEV)=0
  To change the tolerance or the exception severity, use G4PrimaryTransformer::SetKETolerance() method.
+ To disable this check, use /event/checkPrimaryMass false.
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : part0005
-      issued by : G4PrimaryParticle::Set4Momentum
+      issued by : G4PrimaryTransformer::GenerateSingleTrack()
 Primary particle PDG=3 deltaMass(MeV)=199 is larger than the tolerance(MeV)=1
  Specified mass(MeV)=199 while PDG mass(MEV)=0
  To change the tolerance or the exception severity, use G4PrimaryTransformer::SetKETolerance() method.
+ To disable this check, use /event/checkPrimaryMass false.
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : part0005
-      issued by : G4PrimaryParticle::Set4Momentum
+      issued by : G4PrimaryTransformer::GenerateSingleTrack()
 Primary particle PDG=2101 deltaMass(MeV)=579.333 is larger than the tolerance(MeV)=1
  Specified mass(MeV)=579.333 while PDG mass(MEV)=0
  To change the tolerance or the exception severity, use G4PrimaryTransformer::SetKETolerance() method.
+ To disable this check, use /event/checkPrimaryMass false.
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : part0005
-      issued by : G4PrimaryParticle::Set4Momentum
+      issued by : G4PrimaryTransformer::GenerateSingleTrack()
 Primary particle PDG=2103 deltaMass(MeV)=771.333 is larger than the tolerance(MeV)=1
  Specified mass(MeV)=771.333 while PDG mass(MEV)=0
  To change the tolerance or the exception severity, use G4PrimaryTransformer::SetKETolerance() method.
+ To disable this check, use /event/checkPrimaryMass false.
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
 
 -------- WWWW ------- G4Exception-START -------- WWWW -------
 *** G4Exception : part0005
-      issued by : G4PrimaryParticle::Set4Momentum
+      issued by : G4PrimaryTransformer::GenerateSingleTrack()
 Primary particle PDG=2 deltaMass(MeV)=5.6 is larger than the tolerance(MeV)=1
  Specified mass(MeV)=5.6 while PDG mass(MEV)=0
  To change the tolerance or the exception severity, use G4PrimaryTransformer::SetKETolerance() method.
+ To disable this check, use /event/checkPrimaryMass false.
 *** This is just a warning message. ***
 -------- WWWW -------- G4Exception-END --------- WWWW -------
 
 
 Tracks in tracking region have been processed. -- Stage 0 over.
 
-Source track ID 1358 (gamma,2.1834516517837[GeV]) at (140.36743503412,479.89267881678,-280.93489363356)
+Source track ID 4176 (e-,1.525993601623[GeV]) at (139.49942051198,480.14571921118,-281.02281278062)
 Original primary track ID 1 (unknown,305.48142430119[GeV])
-Cell[8,9]    2.0584745884226 [GeV]
-Cell[8,8]    0.0071800908553424 [GeV]
-Cell[8,10]    0.085311285850056 [GeV]
-Cell[8,12]    0.00037946196437191 [GeV]
-Cell[8,11]    0.00083920654742826 [GeV]
-Cell[11,30]    0.0013993533799223 [GeV]
-Cell[7,9]    0.013101024544272 [GeV]
-Cell[7,8]    0.0091476455978023 [GeV]
-Cell[7,12]    0.0011153096220719 [GeV]
-Cell[7,10]    0.00074328324220161 [GeV]
-Cell[8,7]    0.00075495129548637 [GeV]
-Cell[8,36]    0.0050054504622527 [GeV]
-###  Total energy deposition in calorimeter by a source track in 12 cells : 2.1834516517838 (GeV)
+Cell[8,9]    1.2316931545215 [GeV]
+Cell[8,10]    0.2536753855629 [GeV]
+Cell[9,7]    0.00012732545712344 [GeV]
+Cell[4,25]    0.00021960176343887 [GeV]
+Cell[4,42]    0.00029139714656113 [GeV]
+Cell[8,8]    0.011748027121768 [GeV]
+Cell[7,9]    0.0050798776687089 [GeV]
+Cell[10,42]    0.00021570085856043 [GeV]
+Cell[7,10]    0.0048495020585964 [GeV]
+Cell[8,11]    0.0020008974085199 [GeV]
+Cell[6,26]    0.00010671422385439 [GeV]
+Cell[9,45]    0.00075099317685863 [GeV]
+Cell[6,44]    0.00052173723681813 [GeV]
+Cell[8,28]    0.00097804651436987 [GeV]
+Cell[10,5]    0.0003448173840447 [GeV]
+Cell[6,36]    0.001443712760871 [GeV]
+Cell[7,41]    0.00051099891 [GeV]
+Cell[11,38]    0.00089687166220103 [GeV]
+###  Total energy deposition in calorimeter by a source track in 18 cells : 1.5154547614367 (GeV)
 
-Source track ID 1359 (gamma,2.6236888246096[GeV]) at (140.52666893237,479.84607461015,-280.93932872606)
+Source track ID 4178 (gamma,1.889207601502[GeV]) at (140.35690745832,479.8957579816,-280.9256186188)
 Original primary track ID 1 (unknown,305.48142430119[GeV])
-Cell[8,9]    2.3951692302824 [GeV]
-Cell[8,8]    0.015870789119892 [GeV]
-Cell[8,10]    0.17467378488771 [GeV]
-Cell[8,12]    0.0011193021332844 [GeV]
-Cell[8,11]    0.0071525479070712 [GeV]
-Cell[7,9]    0.0088727608142768 [GeV]
-Cell[7,8]    0.0013454179365758 [GeV]
-Cell[7,10]    0.00088276546822706 [GeV]
-Cell[8,7]    0.00048696751225874 [GeV]
-Cell[8,13]    0.00017229389987532 [GeV]
-Cell[9,10]    0.0002414065399362 [GeV]
-Cell[6,42]    0.00045412838622971 [GeV]
-Cell[13,31]    0.0010451017299365 [GeV]
-Cell[8,6]    0.00048044401591885 [GeV]
-Cell[6,43]    0.0022747122150939 [GeV]
-Cell[8,4]    0.00015663927195902 [GeV]
-Cell[7,35]    0.0028779884891232 [GeV]
-Cell[5,29]    0.0025181526589287 [GeV]
-Cell[8,0]    0.001986491737978 [GeV]
-Cell[8,2]    0.00012116994277897 [GeV]
-Cell[8,21]    0.0018198611358917 [GeV]
-###  Total energy deposition in calorimeter by a source track in 21 cells : 2.6197219560854 (GeV)
+Cell[8,9]    1.681485893106 [GeV]
+Cell[8,10]    0.16352029464399 [GeV]
+Cell[8,8]    0.012749280337414 [GeV]
+Cell[7,9]    0.0032324673991706 [GeV]
+Cell[7,10]    0.012558727571346 [GeV]
+Cell[8,11]    0.0099500228431275 [GeV]
+Cell[7,8]    0.0034635341862146 [GeV]
+Cell[9,9]    5.685022128279e-05 [GeV]
+Cell[8,12]    0.00033289746037523 [GeV]
+Cell[11,30]    0.00078638351069606 [GeV]
+Cell[13,31]    0.00078473086795248 [GeV]
+###  Total energy deposition in calorimeter by a source track in 11 cells : 1.8889210821476 (GeV)
 
-Source track ID 1282 (e+,68.768542490865[GeV]) at (140.81257786382,479.76225144893,-280.92566176248)
+Source track ID 4179 (gamma,0.069101662750584[GeV]) at (140.34895051409,479.89808510724,-280.91434049645)
 Original primary track ID 1 (unknown,305.48142430119[GeV])
-Cell[8,9]    63.13680228924 [GeV]
-Cell[8,8]    0.3025382047763 [GeV]
-Cell[8,10]    3.7830237721508 [GeV]
-Cell[8,12]    0.010989166137904 [GeV]
-Cell[8,11]    0.077891381146803 [GeV]
-Cell[7,9]    0.65785306887588 [GeV]
-Cell[7,8]    0.06125962365734 [GeV]
-Cell[7,12]    0.0030522440834354 [GeV]
-Cell[7,10]    0.27604030981099 [GeV]
-Cell[8,7]    0.019307085329355 [GeV]
-Cell[8,13]    0.00032830338543985 [GeV]
-Cell[9,10]    0.0088957978488422 [GeV]
-Cell[8,6]    0.0014673126464634 [GeV]
-Cell[7,47]    0.00023961769626035 [GeV]
-Cell[9,5]    0.0040918250454202 [GeV]
-Cell[0,33]    0.00094421534034626 [GeV]
-Cell[7,7]    0.010323751315159 [GeV]
-Cell[11,34]    0.00045519448630332 [GeV]
-Cell[1,28]    0.0013796507034991 [GeV]
-Cell[9,9]    0.014737491756245 [GeV]
-Cell[10,26]    0.0013577068040574 [GeV]
-Cell[10,25]    0.00055743651767309 [GeV]
-Cell[8,41]    0.0018235243637703 [GeV]
-Cell[9,6]    0.0034012557769437 [GeV]
-Cell[9,8]    0.015193560647758 [GeV]
-Cell[8,45]    0.0012117780740427 [GeV]
-Cell[9,45]    0.002926308638369 [GeV]
-Cell[7,36]    0.0013108989022816 [GeV]
-Cell[8,47]    0.0060141187071027 [GeV]
-Cell[4,31]    0.00050894037978008 [GeV]
-Cell[11,40]    0.0010202656246595 [GeV]
-Cell[10,29]    0.0016709192282322 [GeV]
-Cell[5,37]    0.00083403823202595 [GeV]
-Cell[4,30]    0.0022301157647013 [GeV]
-Cell[6,36]    0.0010833370541907 [GeV]
-Cell[5,47]    3.3678391686408e-05 [GeV]
-Cell[5,45]    0.00050948733753546 [GeV]
-Cell[4,45]    6.1679275240749e-06 [GeV]
-Cell[10,31]    0.00090845796913758 [GeV]
-Cell[7,42]    0.0014892181603112 [GeV]
-Cell[8,18]    0.0011673127661577 [GeV]
-Cell[7,11]    0.035721265555024 [GeV]
-Cell[6,9]    0.0033159915036661 [GeV]
-Cell[9,36]    0.00030312890709307 [GeV]
-Cell[9,32]    0.00051099891 [GeV]
-Cell[7,40]    0.001482777181458 [GeV]
-Cell[11,21]    0.00051099891 [GeV]
-Cell[9,1]    0.00039370743834424 [GeV]
-Cell[6,30]    0.0037589092475323 [GeV]
-Cell[9,7]    0.001449643440114 [GeV]
-Cell[6,22]    0.0010853590480963 [GeV]
-Cell[2,30]    0.0013772296017351 [GeV]
-Cell[13,28]    6.7031484430601e-05 [GeV]
-Cell[10,14]    0.00037254738782464 [GeV]
-Cell[9,11]    0.0016580814498209 [GeV]
-Cell[7,41]    0.0017167699768237 [GeV]
-Cell[12,34]    0.00096020364551251 [GeV]
-Cell[9,4]    2.1626055822708e-06 [GeV]
-Cell[9,20]    4.6689954569729e-05 [GeV]
-Cell[8,20]    2.7932899119833e-05 [GeV]
-Cell[9,19]    1.7439015209675e-10 [GeV]
-Cell[11,3]    0.00011444659522942 [GeV]
-Cell[11,4]    0.00015478229686312 [GeV]
-Cell[10,4]    1.8588414465057e-06 [GeV]
-Cell[10,3]    8.172742318493e-07 [GeV]
-Cell[6,20]    0.0006679036987158 [GeV]
-Cell[5,20]    0.0019616731131729 [GeV]
-Cell[5,21]    0.00028311479388435 [GeV]
-Cell[6,21]    0.00032335833434206 [GeV]
-Cell[5,22]    3.2974639907479e-11 [GeV]
-Cell[10,9]    1.2733034952021e-05 [GeV]
-Cell[10,7]    7.2081699116552e-05 [GeV]
-Cell[10,8]    2.3711808580629e-08 [GeV]
-Cell[9,27]    8.6190436559264e-06 [GeV]
-Cell[8,27]    4.9597793258727e-06 [GeV]
-Cell[8,24]    0.00072296903186839 [GeV]
-Cell[8,25]    4.8735176392256e-08 [GeV]
-Cell[2,18]    0.00084159587026764 [GeV]
-Cell[4,0]    0.0039384176541933 [GeV]
-Cell[3,0]    0.00060904066794978 [GeV]
-Cell[3,1]    3.0197337238178e-06 [GeV]
-Cell[4,1]    1.7962049014386e-08 [GeV]
-Cell[3,2]    7.0668909302185e-10 [GeV]
-Cell[17,24]    2.3728489963105e-05 [GeV]
-Cell[17,23]    9.9359896557871e-06 [GeV]
-Cell[16,7]    0.0010227049151806 [GeV]
-Cell[15,7]    0.00017940093672132 [GeV]
-Cell[15,16]    7.3391944169998e-08 [GeV]
-Cell[7,44]    0.00038123372762233 [GeV]
-Cell[8,42]    0.0020488906549717 [GeV]
-Cell[8,39]    0.0018265411899872 [GeV]
-Cell[8,38]    4.6566128730774e-13 [GeV]
-Cell[9,21]    0.0022221617695889 [GeV]
-Cell[6,8]    0.00032966062566412 [GeV]
-Cell[9,22]    0.00042659279551443 [GeV]
-Cell[10,20]    0.0013103314766476 [GeV]
-Cell[6,27]    0.0011870543084327 [GeV]
-Cell[14,40]    1.8692591260105e-06 [GeV]
-Cell[13,41]    8.9705223217607e-08 [GeV]
-Cell[13,40]    3.2251439512265e-06 [GeV]
-Cell[7,13]    0.00051099891 [GeV]
-Cell[8,22]    0.00014306629417181 [GeV]
-Cell[6,31]    0.00032261410462412 [GeV]
-Cell[6,10]    0.00031179640803692 [GeV]
-Cell[6,11]    0.0005180120830578 [GeV]
-Cell[6,25]    0.0009097703708113 [GeV]
-Cell[8,33]    0.00055739432619926 [GeV]
-Cell[9,25]    0.00075115873333749 [GeV]
-Cell[4,25]    0.0015771673904006 [GeV]
-Cell[5,25]    0.0004334409057789 [GeV]
-Cell[1,21]    0.00014853293630351 [GeV]
-Cell[1,45]    0.0001019804546576 [GeV]
-Cell[8,31]    0.000687911511081 [GeV]
-Cell[9,14]    0.00041846979139754 [GeV]
-Cell[9,12]    3.7857185299395e-05 [GeV]
-Cell[4,24]    0.0016167960387183 [GeV]
-Cell[6,29]    0.00091370292940175 [GeV]
-Cell[7,3]    0.00089233572398177 [GeV]
-Cell[7,38]    0.00089980422644948 [GeV]
-###  Total energy deposition in calorimeter by a source track in 119 cells : 68.504088049338 (GeV)
+Cell[8,9]    0.064405578909125 [GeV]
+Cell[8,10]    0.00086056052984358 [GeV]
+Cell[3,35]    0.00051099891 [GeV]
+Cell[9,15]    0.00046057280983899 [GeV]
+Cell[12,41]    0.00040329392861846 [GeV]
+Cell[8,30]    0.0012817655718632 [GeV]
+Cell[5,43]    0.00051099891 [GeV]
+###  Total energy deposition in calorimeter by a source track in 7 cells : 0.068433769569289 (GeV)
 
-Source track ID 1254 (mu+,97.44941385898[GeV]) at (421.34117450922,269.20552494923,1659.1265973404)
+Source track ID 4177 (e+,7.9370167915926[GeV]) at (140.48052276892,479.85958646522,-280.92981930681)
 Original primary track ID 1 (unknown,305.48142430119[GeV])
-Cell[18,4]    0.377236936823 [GeV]
-Cell[19,4]    0.41370408969839 [GeV]
-Cell[19,3]    0.010441663844848 [GeV]
-Cell[19,1]    0.0004008986735725 [GeV]
-Cell[19,2]    3.5027281965247e-05 [GeV]
-Cell[18,3]    0.013123622699028 [GeV]
-Cell[18,7]    0.00051099891 [GeV]
-Cell[18,17]    0.00063629041609034 [GeV]
-Cell[11,14]    0.0012393626169165 [GeV]
-Cell[16,30]    0.00051099891 [GeV]
-Cell[17,25]    0.0011055039146148 [GeV]
-###  Total energy deposition in calorimeter by a source track in 11 cells : 0.81894539378843 (GeV)
+Cell[8,9]    7.2759502043218 [GeV]
+Cell[8,10]    0.46744815965989 [GeV]
+Cell[4,42]    0.0045742845512252 [GeV]
+Cell[8,8]    0.029351106224853 [GeV]
+Cell[7,9]    0.061596370326925 [GeV]
+Cell[7,10]    0.024577846277281 [GeV]
+Cell[8,11]    0.015036600143221 [GeV]
+Cell[7,8]    0.0030982289314366 [GeV]
+Cell[9,9]    0.007778727059943 [GeV]
+Cell[8,12]    0.0022814858900471 [GeV]
+Cell[4,43]    0.00012948993844192 [GeV]
+Cell[4,41]    0.0005481131761508 [GeV]
+Cell[8,26]    0.0011460947937884 [GeV]
+Cell[6,9]    0.00027182673579014 [GeV]
+Cell[7,12]    0.0004842260326767 [GeV]
+Cell[7,11]    0.00033436256352051 [GeV]
+Cell[7,7]    0.00040998770788847 [GeV]
+Cell[13,38]    0.00040904936219658 [GeV]
+Cell[8,21]    0.0013830469199909 [GeV]
+Cell[8,7]    0.00067805533531693 [GeV]
+Cell[9,10]    0.0039916352771947 [GeV]
+Cell[7,39]    0.00044011642269359 [GeV]
+Cell[7,32]    0.0048535264737598 [GeV]
+Cell[13,24]    0.0043121757286157 [GeV]
+Cell[14,24]    0.0010228255541316 [GeV]
+Cell[12,31]    0.0020014151696635 [GeV]
+Cell[4,44]    0.0010604014881418 [GeV]
+Cell[13,23]    0.00026831452627125 [GeV]
+Cell[9,4]    0.00080297532093211 [GeV]
+Cell[6,28]    0.0016792874618276 [GeV]
+Cell[11,34]    0.00051099891 [GeV]
+Cell[4,27]    0.00051099891 [GeV]
+Cell[8,24]    0.00051099891 [GeV]
+Cell[8,6]    0.0011276107339748 [GeV]
+Cell[6,30]    0.00053101902349435 [GeV]
+Cell[6,11]    0.00065835375658102 [GeV]
+Cell[2,44]    0.00051099891 [GeV]
+Cell[5,36]    0.00051099891 [GeV]
+###  Total energy deposition in calorimeter by a source track in 38 cells : 7.9227919174397 (GeV)
 
-Source track ID 1255 (mu-,49.167079992799[GeV]) at (-250.01069624685,-433.00652623507,234.23628055323)
+Source track ID 4162 (gamma,0.098914293049589[GeV]) at (140.37137917044,479.89152514895,-280.92151789395)
 Original primary track ID 1 (unknown,305.48142430119[GeV])
-Cell[13,31]    0.0043743757589279 [GeV]
-Cell[16,30]    0.0084524221754242 [GeV]
-Cell[11,31]    0.0076807166001318 [GeV]
-Cell[11,32]    0.39419267716999 [GeV]
-Cell[12,32]    0.57429540206979 [GeV]
-Cell[13,32]    0.4392076018038 [GeV]
-Cell[14,32]    0.86693708901861 [GeV]
-Cell[15,32]    0.56053433603317 [GeV]
-Cell[16,32]    0.43770950277657 [GeV]
-Cell[17,32]    0.056685168200608 [GeV]
-Cell[16,31]    0.04086957536106 [GeV]
-Cell[15,31]    0.037800056815579 [GeV]
-Cell[14,31]    0.05730657801668 [GeV]
-Cell[14,33]    0.004361573268086 [GeV]
-Cell[14,30]    0.0046915963863354 [GeV]
-Cell[15,30]    0.022495377271956 [GeV]
-Cell[15,33]    0.0039712346523666 [GeV]
-Cell[14,34]    0.0027825055537978 [GeV]
-Cell[15,34]    0.01329193834712 [GeV]
-Cell[17,30]    0.00061611666060276 [GeV]
-Cell[17,31]    0.0011671186222947 [GeV]
-Cell[15,29]    0.00085963455444505 [GeV]
-Cell[16,29]    1.5338868252002e-05 [GeV]
-Cell[12,31]    0.070484735630055 [GeV]
-Cell[12,30]    0.0018319496784074 [GeV]
-###  Total energy deposition in calorimeter by a source track in 25 cells : 3.6126146212941 (GeV)
+Cell[8,9]    0.092322610121304 [GeV]
+Cell[8,10]    0.0065916829282852 [GeV]
+###  Total energy deposition in calorimeter by a source track in 2 cells : 0.098914293049589 (GeV)
 
-Source track ID 1251 (gamma,0.17435926984906[GeV]) at (-435.61886373265,245.43065326131,445.72700190816)
+Source track ID 4173 (gamma,6.0959373691827e-05[GeV]) at (434.03103840356,248.22783426186,-570.0590189137)
+Original primary track ID 1 (unknown,305.48142430119[GeV])
+Cell[7,3]    6.0959373691827e-05 [GeV]
+###  Total energy deposition in calorimeter by a source track in 1 cells : 6.0959373691827e-05 (GeV)
+
+Source track ID 4164 (gamma,0.099476226268556[GeV]) at (140.38615778308,479.88720206201,-280.91216911482)
+Original primary track ID 1 (unknown,305.48142430119[GeV])
+Cell[8,9]    0.093365076629565 [GeV]
+Cell[8,10]    0.0061111496389911 [GeV]
+###  Total energy deposition in calorimeter by a source track in 2 cells : 0.099476226268556 (GeV)
+
+Source track ID 4165 (gamma,0.21219016253663[GeV]) at (140.68610362218,479.79935415506,-280.89484461242)
+Original primary track ID 1 (unknown,305.48142430119[GeV])
+Cell[8,9]    0.20270093824533 [GeV]
+Cell[8,10]    0.0068657578781085 [GeV]
+Cell[8,8]    0.0026234664131913 [GeV]
+###  Total energy deposition in calorimeter by a source track in 3 cells : 0.21219016253663 (GeV)
+
+Source track ID 4166 (gamma,0.60033122890564[GeV]) at (140.68712514939,479.79905462308,-280.89134120332)
+Original primary track ID 1 (unknown,305.48142430119[GeV])
+Cell[8,9]    0.55548565082721 [GeV]
+Cell[8,10]    0.037735179474703 [GeV]
+Cell[8,8]    0.0038380630000172 [GeV]
+Cell[7,9]    0.00051099891 [GeV]
+Cell[11,29]    0.00091233718894162 [GeV]
+Cell[10,31]    0.0013717164432549 [GeV]
+###  Total energy deposition in calorimeter by a source track in 6 cells : 0.59985394584413 (GeV)
+
+Source track ID 4167 (gamma,0.00049092421730629[GeV]) at (231.18912899364,443.34138836247,-247.0242331668)
+Original primary track ID 1 (unknown,305.48142430119[GeV])
+Cell[8,8]    0.00049092421730629 [GeV]
+###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00049092421730629 (GeV)
+
+Source track ID 4168 (gamma,55.280431521808[GeV]) at (140.78126203684,479.77144168793,-280.8904498683)
+Original primary track ID 1 (unknown,305.48142430119[GeV])
+Cell[8,9]    51.009438423752 [GeV]
+Cell[8,10]    2.970348854151 [GeV]
+Cell[9,7]    0.00023536585123268 [GeV]
+Cell[8,8]    0.27370791216077 [GeV]
+Cell[7,9]    0.44279499823722 [GeV]
+Cell[7,10]    0.17631626702158 [GeV]
+Cell[8,11]    0.089019427617377 [GeV]
+Cell[6,26]    0.00099385274690594 [GeV]
+Cell[6,36]    0.0014315541797025 [GeV]
+Cell[7,8]    0.064865263289331 [GeV]
+Cell[9,9]    0.011515147776016 [GeV]
+Cell[8,12]    0.0099850460145768 [GeV]
+Cell[6,9]    0.00092390889174155 [GeV]
+Cell[7,12]    0.0012039161753881 [GeV]
+Cell[7,11]    0.033749369501948 [GeV]
+Cell[7,7]    0.0063688201142217 [GeV]
+Cell[8,7]    0.0051601625571351 [GeV]
+Cell[9,10]    0.0064690177982386 [GeV]
+Cell[7,32]    0.00083492871555268 [GeV]
+Cell[11,34]    0.00077615987566997 [GeV]
+Cell[8,6]    0.00061107196137912 [GeV]
+Cell[6,11]    0.002222037061295 [GeV]
+Cell[5,0]    0.00095672058922749 [GeV]
+Cell[11,36]    0.0013869644686071 [GeV]
+Cell[6,35]    0.00067701498618127 [GeV]
+Cell[6,37]    9.0231245849282e-08 [GeV]
+Cell[7,36]    1.0229694100872e-07 [GeV]
+Cell[7,37]    5.1135430112481e-11 [GeV]
+Cell[5,40]    0.00097747338438786 [GeV]
+Cell[8,40]    0.0019217229247444 [GeV]
+Cell[5,47]    0.00036380410467149 [GeV]
+Cell[9,8]    0.0026199850466864 [GeV]
+Cell[9,6]    0.00071934937755693 [GeV]
+Cell[7,6]    0.00077319669347312 [GeV]
+Cell[7,28]    0.00022293967840766 [GeV]
+Cell[7,33]    0.0037829475994828 [GeV]
+Cell[10,37]    0.00067120794507514 [GeV]
+Cell[10,38]    0.00021569095171719 [GeV]
+Cell[9,38]    0.00050018172200919 [GeV]
+Cell[9,39]    2.5198170258136e-06 [GeV]
+Cell[8,13]    0.00090320076287459 [GeV]
+Cell[11,1]    0.00028533063980735 [GeV]
+Cell[11,4]    0.00040838317250662 [GeV]
+Cell[11,0]    0.0002036276689812 [GeV]
+Cell[10,46]    0.0014311667527643 [GeV]
+Cell[8,32]    0.0012117517169414 [GeV]
+Cell[8,33]    0.00073683016789397 [GeV]
+Cell[8,5]    0.0013336226620567 [GeV]
+Cell[6,10]    0.00052348659577724 [GeV]
+Cell[11,16]    0.00030189581789983 [GeV]
+Cell[1,36]    0.004233871616536 [GeV]
+Cell[10,44]    0.0023842162136905 [GeV]
+Cell[6,7]    0.0039255278373573 [GeV]
+Cell[7,13]    0.0017821008068571 [GeV]
+Cell[8,45]    9.0830238832496e-08 [GeV]
+Cell[8,0]    0.0013551930814167 [GeV]
+Cell[10,22]    0.0018916936330779 [GeV]
+Cell[7,44]    0.00053748282025664 [GeV]
+Cell[8,46]    0.00091559860895223 [GeV]
+Cell[9,24]    0.0010252936943226 [GeV]
+Cell[9,43]    0.0013448678232526 [GeV]
+Cell[10,41]    0.0020886792155193 [GeV]
+Cell[6,12]    0.00067669219899683 [GeV]
+Cell[6,33]    0.0035899589460799 [GeV]
+Cell[9,12]    0.00056943231963596 [GeV]
+Cell[2,30]    0.0011881740930398 [GeV]
+Cell[1,30]    0.00038043065704947 [GeV]
+Cell[10,24]    0.00097280016059971 [GeV]
+Cell[7,40]    0.00039590384178783 [GeV]
+Cell[7,47]    0.00024868216542083 [GeV]
+Cell[2,42]    0.0022053029093228 [GeV]
+Cell[10,29]    0.003607215558627 [GeV]
+Cell[6,27]    0.0010483138398059 [GeV]
+Cell[8,19]    0.0014656258066206 [GeV]
+###  Total energy deposition in calorimeter by a source track in 74 cells : 55.169935861955 (GeV)
+
+Source track ID 4072 (e+,5.8559205387779[GeV]) at (141.55003562382,479.54518808439,-280.89501880167)
+Original primary track ID 1 (unknown,305.48142430119[GeV])
+Cell[8,9]    5.331581863546 [GeV]
+Cell[8,10]    0.40563820213512 [GeV]
+Cell[9,7]    0.0003324798641884 [GeV]
+Cell[8,8]    0.022282732729278 [GeV]
+Cell[7,9]    0.032874888421302 [GeV]
+Cell[7,10]    0.0090843811677322 [GeV]
+Cell[8,11]    0.0051766506096423 [GeV]
+Cell[7,8]    0.0074443741522475 [GeV]
+Cell[9,9]    0.0012915793337278 [GeV]
+Cell[8,12]    0.00033206670970391 [GeV]
+Cell[7,12]    0.00048540682009501 [GeV]
+Cell[7,11]    0.0005107768438055 [GeV]
+Cell[8,7]    0.0022440306966809 [GeV]
+Cell[9,10]    0.0010885424253578 [GeV]
+Cell[11,34]    0.00011836729815006 [GeV]
+Cell[7,36]    0.00034763968549969 [GeV]
+Cell[9,8]    0.0015732515560548 [GeV]
+Cell[10,38]    0.00051099891 [GeV]
+Cell[9,39]    0.0040895297925688 [GeV]
+Cell[8,13]    0.00013458965689756 [GeV]
+Cell[9,12]    0.002883012714208 [GeV]
+Cell[7,23]    0.0021539698893566 [GeV]
+Cell[9,14]    0.00024031097217924 [GeV]
+Cell[7,34]    0.0022024831480704 [GeV]
+Cell[6,18]    0.0009325615634763 [GeV]
+Cell[1,29]    0.0012127213947666 [GeV]
+Cell[8,14]    0.00047205927511152 [GeV]
+Cell[5,29]    0.0025640462467567 [GeV]
+Cell[11,24]    0.00027889821761489 [GeV]
+Cell[8,4]    0.00024500411329705 [GeV]
+Cell[8,18]    0.00033323179525985 [GeV]
+Cell[6,34]    0.00088859005980095 [GeV]
+Cell[10,9]    0.00021343011981762 [GeV]
+Cell[9,11]    0.00069271357440402 [GeV]
+Cell[9,19]    0.00080553379708041 [GeV]
+Cell[14,32]    0.0015760397755826 [GeV]
+Cell[7,4]    0.00051099891 [GeV]
+###  Total energy deposition in calorimeter by a source track in 37 cells : 5.8453479579209 (GeV)
+
+Source track ID 4041 (mu+,97.449358747702[GeV]) at (421.3607275359,269.1749195048,1659.0728345858)
+Original primary track ID 1 (unknown,305.48142430119[GeV])
+Cell[18,4]    0.17384381038752 [GeV]
+Cell[19,4]    0.17031364305165 [GeV]
+###  Total energy deposition in calorimeter by a source track in 2 cells : 0.34415745343916 (GeV)
+
+Source track ID 4042 (mu-,49.169184489421[GeV]) at (-250.06480884422,-432.97527802139,234.27277836562)
+Original primary track ID 1 (unknown,305.48142430119[GeV])
+Cell[13,31]    0.015780868624231 [GeV]
+Cell[12,31]    0.012583098692533 [GeV]
+Cell[14,32]    0.56484167648183 [GeV]
+Cell[11,31]    0.1096994898914 [GeV]
+Cell[11,32]    0.5227309756576 [GeV]
+Cell[12,32]    0.62082025873999 [GeV]
+Cell[13,32]    0.43604862660124 [GeV]
+Cell[15,32]    0.84708911710525 [GeV]
+Cell[16,32]    0.57726506591705 [GeV]
+Cell[17,32]    0.020587138510025 [GeV]
+Cell[16,31]    0.011986279076783 [GeV]
+Cell[15,31]    0.035085767722591 [GeV]
+Cell[14,31]    0.0029125550132615 [GeV]
+Cell[12,33]    0.00060222593313229 [GeV]
+Cell[10,32]    0.00024837911346042 [GeV]
+###  Total energy deposition in calorimeter by a source track in 15 cells : 3.7782815230804 (GeV)
+
+Source track ID 4038 (gamma,0.17435926984906[GeV]) at (-435.61886485607,245.43065126734,445.72702578076)
 Original primary track ID 41 (unknown,2.6699951779791[GeV])
-Cell[12,20]    0.16580781247831 [GeV]
-Cell[12,19]    0.007980446638534 [GeV]
-Cell[12,17]    0.0005710107322123 [GeV]
-###  Total energy deposition in calorimeter by a source track in 3 cells : 0.17435926984906 (GeV)
+Cell[10,31]    0.00052091684582567 [GeV]
+Cell[12,20]    0.16839490506072 [GeV]
+Cell[12,21]    0.0013557662921038 [GeV]
+Cell[12,19]    0.0039931020097103 [GeV]
+###  Total energy deposition in calorimeter by a source track in 4 cells : 0.17426469020836 (GeV)
 
-Source track ID 978 (pi+,0.27833373541665[GeV]) at (242.19300445326,437.4271923348,11.036468991664)
+Source track ID 3712 (pi+,0.27711081705439[GeV]) at (229.57435416064,444.17971127881,26.61281655123)
 Original primary track ID 41 (unknown,2.6699951779791[GeV])
-Cell[10,7]    0.159660260512 [GeV]
-Cell[10,8]    0.012349261714075 [GeV]
-Cell[10,6]    0.013366929076141 [GeV]
-###  Total energy deposition in calorimeter by a source track in 3 cells : 0.18537645130222 (GeV)
+Cell[9,7]    0.0020754178901723 [GeV]
+Cell[4,25]    0.00011732621590659 [GeV]
+Cell[10,42]    0.0011408996341172 [GeV]
+Cell[10,5]    0.00061001993637183 [GeV]
+Cell[9,9]    0.00097966636318788 [GeV]
+Cell[5,43]    7.4559284607631e-05 [GeV]
+Cell[8,26]    0.00010826500456278 [GeV]
+Cell[9,10]    0.00051573708752288 [GeV]
+Cell[9,4]    2.7448760141851e-05 [GeV]
+Cell[4,27]    9.4157005369198e-06 [GeV]
+Cell[9,8]    0.0056246596111648 [GeV]
+Cell[9,6]    0.0050696325105305 [GeV]
+Cell[7,33]    6.5545552934054e-06 [GeV]
+Cell[11,0]    1.4504330154068e-06 [GeV]
+Cell[10,46]    1.2634561198865e-06 [GeV]
+Cell[10,41]    0.0014445836613581 [GeV]
+Cell[8,14]    6.5701417042874e-07 [GeV]
+Cell[10,9]    0.0035071020015572 [GeV]
+Cell[9,11]    0.00013714956296019 [GeV]
+Cell[11,32]    6.9712392289603e-06 [GeV]
+Cell[12,20]    0.00058692278467026 [GeV]
+Cell[12,21]    0.0032518832116206 [GeV]
+Cell[10,8]    0.14260561498852 [GeV]
+Cell[10,7]    0.047788102419389 [GeV]
+Cell[10,2]    0.00026208674626765 [GeV]
+Cell[11,8]    8.7311491370201e-12 [GeV]
+Cell[12,18]    0.00068723118596351 [GeV]
+Cell[12,17]    3.8589363386743e-05 [GeV]
+Cell[3,37]    1.9484159362037e-05 [GeV]
+Cell[7,0]    1.0879904759349e-05 [GeV]
+Cell[7,1]    0.0010781152698175 [GeV]
+Cell[7,2]    4.3165210115944e-05 [GeV]
+Cell[8,2]    3.796349960794e-07 [GeV]
+Cell[10,43]    2.0287689694669e-06 [GeV]
+Cell[3,26]    2.9918393585831e-05 [GeV]
+Cell[3,24]    3.0554995813873e-05 [GeV]
+Cell[3,23]    0.0023117393876116 [GeV]
+Cell[3,25]    0.00026632110163268 [GeV]
+Cell[11,28]    2.8436554130167e-06 [GeV]
+Cell[5,6]    2.7087837224826e-06 [GeV]
+Cell[14,40]    2.0286288374336e-05 [GeV]
+Cell[12,13]    1.6603120020591e-06 [GeV]
+Cell[11,39]    0.00013609042878852 [GeV]
+Cell[11,21]    3.107957843099e-06 [GeV]
+Cell[11,14]    3.7513580376981e-05 [GeV]
+Cell[13,43]    2.3415946925525e-05 [GeV]
+Cell[13,39]    1.8111376150046e-05 [GeV]
+Cell[13,40]    0.0030247148864619 [GeV]
+Cell[13,41]    1.6919483994116e-07 [GeV]
+Cell[13,42]    2.3849869114656e-07 [GeV]
+Cell[11,5]    0.0027226650733352 [GeV]
+Cell[11,47]    0.00018880482603288 [GeV]
+Cell[10,47]    0.0010404547289896 [GeV]
+Cell[10,27]    0.0019473574695653 [GeV]
+Cell[10,6]    2.8616630414035e-05 [GeV]
+Cell[9,5]    0.0019119008542869 [GeV]
+Cell[2,31]    1.6940300702117e-07 [GeV]
+Cell[2,18]    1.1743121178029e-05 [GeV]
+Cell[8,27]    2.4046436068602e-05 [GeV]
+Cell[9,27]    1.0951662057778e-05 [GeV]
+Cell[13,5]    6.0386477562133e-06 [GeV]
+Cell[11,20]    0.00028698525171069 [GeV]
+Cell[11,19]    7.1483201509182e-09 [GeV]
+Cell[10,19]    4.6473439851979e-10 [GeV]
+Cell[4,26]    0.00059724872420611 [GeV]
+Cell[9,22]    1.8647639953997e-06 [GeV]
+Cell[5,42]    1.6770232177805e-06 [GeV]
+Cell[6,42]    6.2000745674595e-07 [GeV]
+Cell[11,33]    0.0017296707642993 [GeV]
+Cell[11,25]    3.0574330594391e-08 [GeV]
+Cell[15,4]    2.4880177865271e-05 [GeV]
+Cell[14,3]    4.1546094289515e-06 [GeV]
+Cell[14,37]    3.6896188976243e-07 [GeV]
+Cell[15,37]    0.0071978099449107 [GeV]
+Cell[9,1]    0.0013051157694805 [GeV]
+Cell[9,2]    0.00014020221730003 [GeV]
+###  Total energy deposition in calorimeter by a source track in 76 cells : 0.24292604362317 (GeV)
 
-Source track ID 1167 (gamma,0.12620965025075[GeV]) at (-487.28249080485,-112.0525508635,703.8898101186)
+Source track ID 3960 (gamma,0.12620965025075[GeV]) at (-487.28249871647,-112.05251645829,703.88980983234)
 Original primary track ID 41 (unknown,2.6699951779791[GeV])
-Cell[13,25]    0.12122211080939 [GeV]
-Cell[15,46]    0.00047818300560744 [GeV]
-Cell[14,45]    0.00038652938128 [GeV]
-Cell[13,1]    0.0033228094346462 [GeV]
-Cell[13,0]    0.00080001761982423 [GeV]
-###  Total energy deposition in calorimeter by a source track in 5 cells : 0.12620965025075 (GeV)
+Cell[13,25]    0.12376248167727 [GeV]
+Cell[13,11]    0.00039890945291829 [GeV]
+Cell[13,26]    0.0015813771433324 [GeV]
+Cell[16,46]    0.000466881977226 [GeV]
+###  Total energy deposition in calorimeter by a source track in 4 cells : 0.12620965025075 (GeV)
 
-Source track ID 1168 (gamma,0.088297327870564[GeV]) at (61.272111377026,-496.23152697849,76.525402521714)
+Source track ID 3961 (gamma,0.088297327870564[GeV]) at (61.272140716902,-496.23152335575,76.525361149958)
 Original primary track ID 41 (unknown,2.6699951779791[GeV])
-Cell[10,36]    0.085658170460022 [GeV]
-Cell[10,35]    0.0021281585005428 [GeV]
-Cell[10,37]    0.00051099891 [GeV]
-###  Total energy deposition in calorimeter by a source track in 3 cells : 0.088297327870564 (GeV)
+Cell[10,37]    0.024371768220074 [GeV]
+Cell[10,36]    0.06392555965049 [GeV]
+###  Total energy deposition in calorimeter by a source track in 2 cells : 0.088297327870564 (GeV)
 
-Source track ID 983 (pi+,0.88675114109579[GeV]) at (3.9935535212572,499.98405127591,750.99897712308)
+Source track ID 3717 (pi+,0.88668634386039[GeV]) at (4.744226862597,499.97749180486,749.55636497165)
 Original primary track ID 41 (unknown,2.6699951779791[GeV])
-Cell[11,34]    3.5511912568609e-06 [GeV]
-Cell[13,11]    0.070457653427781 [GeV]
-Cell[14,11]    0.45326585716147 [GeV]
-Cell[14,10]    0.025917743127907 [GeV]
-Cell[15,12]    0.0051607645903069 [GeV]
-Cell[13,10]    0.0051183094463371 [GeV]
-Cell[15,11]    0.015749691013191 [GeV]
-Cell[15,10]    0.0074269715612582 [GeV]
-Cell[14,9]    9.3112993691989e-05 [GeV]
-Cell[15,9]    0.0034138542512893 [GeV]
-Cell[14,8]    3.4523928933368e-06 [GeV]
-Cell[13,8]    2.9657383038284e-10 [GeV]
-Cell[16,11]    0.0070151673591707 [GeV]
-Cell[15,8]    0.002277051627457 [GeV]
-Cell[16,12]    0.0086564274981414 [GeV]
-Cell[11,33]    0.00039911822574027 [GeV]
-Cell[12,33]    0.00015616101179535 [GeV]
-Cell[16,10]    0.0044708001871309 [GeV]
-Cell[17,12]    0.0011289790826437 [GeV]
-Cell[17,11]    0.0017615557625288 [GeV]
-Cell[16,9]    0.0081472561256453 [GeV]
-Cell[17,9]    3.680804735086e-05 [GeV]
-Cell[17,10]    5.4865702277198e-05 [GeV]
-Cell[16,13]    1.683032406163e-06 [GeV]
-Cell[16,14]    3.2101524993777e-11 [GeV]
-Cell[18,11]    1.8489850879178e-07 [GeV]
-Cell[16,8]    0.0026450749504918 [GeV]
-###  Total energy deposition in calorimeter by a source track in 27 cells : 0.62336209499735 (GeV)
+Cell[13,31]    2.0770039118361e-05 [GeV]
+Cell[11,16]    5.0969495293884e-07 [GeV]
+Cell[6,12]    0.00040902081855813 [GeV]
+Cell[12,20]    1.8216302428414e-05 [GeV]
+Cell[12,21]    0.00020638424079436 [GeV]
+Cell[11,8]    2.2403335984563e-05 [GeV]
+Cell[12,13]    0.00017312779508673 [GeV]
+Cell[11,21]    0.00081141160660013 [GeV]
+Cell[11,14]    3.5207776818424e-09 [GeV]
+Cell[11,5]    6.5917145093408e-09 [GeV]
+Cell[11,20]    2.3696920834482e-09 [GeV]
+Cell[10,19]    0.00014416585843164 [GeV]
+Cell[5,42]    0.0053206994921515 [GeV]
+Cell[14,37]    0.0020525458852409 [GeV]
+Cell[13,11]    0.31737571108764 [GeV]
+Cell[14,15]    2.182727275067e-05 [GeV]
+Cell[4,20]    0.00035645063276297 [GeV]
+Cell[4,19]    1.0477378964424e-12 [GeV]
+Cell[13,13]    0.00075345723953876 [GeV]
+Cell[14,4]    0.0008044948838625 [GeV]
+Cell[15,12]    0.0046604768461676 [GeV]
+Cell[15,11]    7.0075234071965e-06 [GeV]
+Cell[15,10]    0.00030663515922026 [GeV]
+Cell[15,21]    4.9152745050378e-06 [GeV]
+Cell[17,31]    1.3386097096372e-05 [GeV]
+Cell[18,18]    6.4014498859251e-05 [GeV]
+Cell[16,33]    0.001034672935491 [GeV]
+Cell[9,18]    0.00039517864357913 [GeV]
+Cell[9,17]    0.00078684550584137 [GeV]
+Cell[9,16]    0.0073714214189053 [GeV]
+Cell[12,37]    0.00039509020861078 [GeV]
+Cell[12,36]    0.001121034562623 [GeV]
+Cell[12,35]    0.00012116709028525 [GeV]
+Cell[11,37]    8.4829308149334e-05 [GeV]
+Cell[11,23]    1.8566513899714e-06 [GeV]
+Cell[12,30]    0.00017001269155298 [GeV]
+Cell[16,4]    6.7148648668081e-09 [GeV]
+Cell[17,43]    4.9785032209911e-05 [GeV]
+Cell[14,14]    0.0015735831207481 [GeV]
+Cell[14,13]    0.0012336646855841 [GeV]
+Cell[13,10]    0.0027107819476847 [GeV]
+Cell[13,9]    2.5067129172385e-10 [GeV]
+Cell[13,12]    0.0054755431059916 [GeV]
+Cell[12,14]    0.0027975442522987 [GeV]
+Cell[12,15]    9.3640701379627e-09 [GeV]
+Cell[11,15]    0.0010235755555919 [GeV]
+Cell[12,16]    0.00076899846378194 [GeV]
+Cell[11,17]    1.9670987967402e-09 [GeV]
+Cell[12,42]    1.3565101573477e-05 [GeV]
+Cell[14,11]    0.0078498556711423 [GeV]
+Cell[14,12]    0.012206230284058 [GeV]
+Cell[18,47]    4.7120673116297e-08 [GeV]
+Cell[17,23]    4.0709452332521e-07 [GeV]
+Cell[13,44]    0.0039101210186707 [GeV]
+Cell[14,44]    0.00033062506422857 [GeV]
+Cell[14,45]    5.346147884211e-08 [GeV]
+Cell[14,36]    0.002581387726553 [GeV]
+Cell[14,10]    0.0004672236517506 [GeV]
+Cell[13,21]    1.3403754239334e-05 [GeV]
+Cell[12,6]    4.731461481083e-05 [GeV]
+Cell[8,39]    0.00014434874876808 [GeV]
+Cell[11,6]    0.0034200785827143 [GeV]
+Cell[12,5]    2.0307753248971e-06 [GeV]
+Cell[5,10]    0.00017268650403685 [GeV]
+Cell[5,9]    0.00070302052206603 [GeV]
+Cell[15,41]    0.0046567376153781 [GeV]
+Cell[15,42]    7.6584902069499e-07 [GeV]
+Cell[16,42]    0.0012120410870096 [GeV]
+Cell[16,41]    1.5660215467506e-08 [GeV]
+Cell[15,40]    0.00058149734841978 [GeV]
+Cell[16,40]    0.00028192144848151 [GeV]
+Cell[15,29]    0.0011532252324632 [GeV]
+Cell[14,42]    0.0014359612024252 [GeV]
+Cell[14,29]    2.2511770366691e-05 [GeV]
+Cell[10,40]    1.0807932558237e-05 [GeV]
+Cell[12,12]    0.039296367028223 [GeV]
+Cell[15,1]    0.00017120100618013 [GeV]
+Cell[15,0]    0.0034852807970674 [GeV]
+Cell[15,47]    0.0024370230595721 [GeV]
+Cell[16,47]    7.2729235171209e-08 [GeV]
+Cell[16,0]    0.00072934689789588 [GeV]
+Cell[15,3]    7.1115723520052e-05 [GeV]
+Cell[14,9]    0.0046971273910504 [GeV]
+Cell[15,9]    0.00063112810962919 [GeV]
+Cell[15,38]    1.2294369209485e-05 [GeV]
+Cell[14,39]    1.8225257440463e-07 [GeV]
+Cell[15,14]    0.00047558445163213 [GeV]
+Cell[15,13]    2.2576309129704e-05 [GeV]
+Cell[18,22]    7.7556794567499e-06 [GeV]
+Cell[19,28]    3.2088710053358e-05 [GeV]
+Cell[19,29]    0.001960446134296 [GeV]
+Cell[18,29]    3.1940671939424e-05 [GeV]
+Cell[18,30]    5.5011756819567e-07 [GeV]
+Cell[16,14]    0.0014177018621476 [GeV]
+Cell[17,12]    0.00016027964312752 [GeV]
+Cell[16,12]    3.1561949872412e-05 [GeV]
+Cell[17,41]    2.3717974458123e-05 [GeV]
+Cell[17,42]    2.5101809180342e-05 [GeV]
+Cell[15,34]    2.1111423557159e-05 [GeV]
+Cell[17,13]    0.0054421992110388 [GeV]
+Cell[17,5]    4.1656484827399e-06 [GeV]
+Cell[17,28]    0.00066496859812207 [GeV]
+Cell[16,28]    2.0993850304194e-06 [GeV]
+Cell[17,29]    0.00222306462062 [GeV]
+Cell[16,15]    0.00040070216497199 [GeV]
+Cell[17,14]    0.0018590386666225 [GeV]
+Cell[19,32]    3.1446155568119e-05 [GeV]
+###  Total energy deposition in calorimeter by a source track in 107 cells : 0.46825037293939 (GeV)
 
-Source track ID 1060 (mu-,0.54171954749454[GeV]) at (-92.622454702108,-491.34619250072,1168.3858202745)
+Source track ID 3786 (pi-,0.65414877197296[GeV]) at (-91.736492520858,-491.51237618189,1124.7931812481)
 Original primary track ID 41 (unknown,2.6699951779791[GeV])
-Cell[15,34]    0.038430138938289 [GeV]
-Cell[16,34]    0.094582975777197 [GeV]
-Cell[16,35]    0.15612743262641 [GeV]
-###  Total energy deposition in calorimeter by a source track in 3 cells : 0.28914054734189 (GeV)
+Cell[17,41]    3.6298284256191e-05 [GeV]
+Cell[15,34]    0.098049212195731 [GeV]
+Cell[16,34]    0.0078260260359952 [GeV]
+Cell[16,35]    0.13280068081666 [GeV]
+Cell[16,36]    0.0077782630005877 [GeV]
+Cell[17,36]    0.23012796052039 [GeV]
+Cell[17,37]    0.077012335183878 [GeV]
+Cell[17,38]    0.043066406430527 [GeV]
+Cell[18,41]    0.0032236484175052 [GeV]
+Cell[18,40]    0.00052355659819023 [GeV]
+Cell[17,35]    0.0013508741997628 [GeV]
+Cell[18,36]    0.040616904349389 [GeV]
+Cell[18,34]    0.0027795896989658 [GeV]
+Cell[18,35]    0.0010408817303593 [GeV]
+Cell[18,37]    0.00082084285817524 [GeV]
+###  Total energy deposition in calorimeter by a source track in 15 cells : 0.64705348032037 (GeV)
 
-Source track ID 949 (gamma,0.23818895051853[GeV]) at (-24.111052240173,-499.41831880686,-17.911064377671)
+Source track ID 3708 (gamma,0.23818895051853[GeV]) at (-24.111052240173,-499.41831880686,-17.911064377671)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[9,36]    0.0092825225639362 [GeV]
-Cell[10,35]    0.0015631614226224 [GeV]
-Cell[9,35]    0.22513122416878 [GeV]
-Cell[18,9]    0.0016037600734204 [GeV]
-Cell[9,13]    0.00060828228977071 [GeV]
+Cell[10,36]    0.00059823139692613 [GeV]
+Cell[9,35]    0.22719063654757 [GeV]
+Cell[9,34]    0.0083674777558217 [GeV]
+Cell[9,36]    0.00092511245080104 [GeV]
+Cell[10,35]    0.0011074923674152 [GeV]
 ###  Total energy deposition in calorimeter by a source track in 5 cells : 0.23818895051853 (GeV)
 
-Source track ID 975 (gamma,0.026380955920972[GeV]) at (244.80731568907,435.96946932682,97.272496463756)
+Source track ID 3709 (gamma,0.33413532464401[GeV]) at (245.8933673121,435.35784351717,97.500310757389)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[10,7]    0.0018301997015936 [GeV]
-Cell[10,8]    0.024550756219379 [GeV]
-###  Total energy deposition in calorimeter by a source track in 2 cells : 0.026380955920972 (GeV)
+Cell[10,9]    0.0002284910493158 [GeV]
+Cell[10,8]    0.30702915883036 [GeV]
+Cell[10,7]    0.020937251931198 [GeV]
+Cell[11,8]    0.00027686453191738 [GeV]
+Cell[10,6]    0.0022126828803999 [GeV]
+Cell[9,2]    0.0017178493129339 [GeV]
+Cell[7,25]    0.00051099891 [GeV]
+###  Total energy deposition in calorimeter by a source track in 7 cells : 0.33291329744613 (GeV)
 
-Source track ID 951 (e-,0.26584625079758[GeV]) at (241.34795514629,437.89401063123,97.887560476838)
+Source track ID 917 (pi-,0.7950180083926[GeV]) at (475.99865481322,-153.05319537992,-1370.4443692)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[9,20]    0.00022668555517829 [GeV]
-Cell[10,9]    0.0072049539360566 [GeV]
-Cell[10,7]    0.025674435477238 [GeV]
-Cell[10,8]    0.21457910197384 [GeV]
-Cell[11,8]    0.0063499795820193 [GeV]
-Cell[11,7]    0.00302188670059 [GeV]
-Cell[7,20]    0.0018770994448855 [GeV]
-Cell[15,43]    0.0019617987803577 [GeV]
-Cell[11,39]    0.0035057827637045 [GeV]
-###  Total energy deposition in calorimeter by a source track in 9 cells : 0.26440172421387 (GeV)
+Cell[4,42]    5.2684681916162e-05 [GeV]
+Cell[2,44]    7.7654543915514e-05 [GeV]
+Cell[7,28]    0.00051909583559825 [GeV]
+Cell[2,42]    1.6989724652376e-05 [GeV]
+Cell[3,45]    0.24067970836465 [GeV]
+Cell[1,3]    1.0424220818095e-06 [GeV]
+Cell[1,2]    9.2839958161903e-06 [GeV]
+Cell[2,45]    0.16910954370098 [GeV]
+Cell[3,14]    7.7319095144048e-06 [GeV]
+Cell[3,15]    3.4964213555213e-06 [GeV]
+Cell[1,41]    6.0678881398189e-05 [GeV]
+Cell[1,40]    0.00010746068629612 [GeV]
+Cell[2,41]    9.8044627542322e-06 [GeV]
+Cell[2,40]    7.4466057911309e-05 [GeV]
+Cell[3,46]    0.0035275118809504 [GeV]
+Cell[2,46]    0.0034457110669976 [GeV]
+Cell[4,14]    7.9396410728805e-07 [GeV]
+Cell[3,47]    0.0076476450925135 [GeV]
+Cell[1,23]    0.0024600614380208 [GeV]
+Cell[2,23]    0.00027431252612746 [GeV]
+Cell[3,44]    0.00090094925180077 [GeV]
+Cell[3,43]    1.6628374003176e-06 [GeV]
+Cell[5,4]    0.00021518704699622 [GeV]
+Cell[2,5]    4.5103542797733e-06 [GeV]
+Cell[3,13]    2.2064467601012e-05 [GeV]
+Cell[9,44]    0.0012766530683542 [GeV]
+Cell[1,24]    0.005164688716664 [GeV]
+Cell[0,39]    5.9543006645981e-06 [GeV]
+Cell[4,8]    2.3816947563319e-05 [GeV]
+Cell[3,8]    0.001215425794521 [GeV]
+Cell[4,7]    2.3099382826786e-07 [GeV]
+Cell[3,7]    1.3211014584158e-07 [GeV]
+Cell[0,22]    0.0012509325793789 [GeV]
+Cell[0,21]    1.9662547856569e-10 [GeV]
+Cell[2,27]    0.00071962584005402 [GeV]
+Cell[7,27]    0.00038706838957842 [GeV]
+Cell[7,26]    1.6169339596672e-07 [GeV]
+Cell[3,20]    0.00010660520836245 [GeV]
+Cell[3,19]    0.0032934728494271 [GeV]
+Cell[3,18]    4.1158839394484e-09 [GeV]
+Cell[2,8]    1.3348830165341e-05 [GeV]
+Cell[3,9]    1.1084237485193e-07 [GeV]
+Cell[3,0]    8.8359479256042e-06 [GeV]
+Cell[2,36]    0.0043988793231423 [GeV]
+Cell[2,37]    0.0019646299008513 [GeV]
+Cell[4,46]    2.0474442408158e-10 [GeV]
+Cell[2,11]    0.003072691971239 [GeV]
+Cell[2,10]    0.0045927229719683 [GeV]
+Cell[1,18]    0.00084438696939412 [GeV]
+Cell[2,2]    0.0019434000530917 [GeV]
+Cell[0,23]    3.3662459201878e-05 [GeV]
+Cell[1,22]    4.3404882775803e-05 [GeV]
+Cell[0,24]    0.0012037485848845 [GeV]
+Cell[0,25]    0.00026582702356393 [GeV]
+Cell[2,24]    0.00044564488493006 [GeV]
+Cell[2,25]    0.0025151875507029 [GeV]
+Cell[1,12]    0.00017492341419688 [GeV]
+Cell[1,13]    1.8669939767051e-06 [GeV]
+Cell[5,24]    1.0849891136672e-05 [GeV]
+Cell[2,13]    0.0016847456919298 [GeV]
+Cell[3,21]    1.004758029012e-06 [GeV]
+Cell[0,2]    1.779134850949e-06 [GeV]
+Cell[0,1]    4.9616687465459e-07 [GeV]
+Cell[2,43]    1.4694006900982e-06 [GeV]
+###  Total energy deposition in calorimeter by a source track in 64 cells : 0.46589844227273 (GeV)
 
-Source track ID 954 (gamma,0.0007023656933511[GeV]) at (179.65684304547,-466.60842121305,31.14686585149)
+Source track ID 918 (neutron,1.1034210417447[GeV]) at (482.44896942725,-131.31257326923,-1180.7504905472)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[10,38]    0.00031593918482267 [GeV]
-Cell[10,43]    0.00012217410896346 [GeV]
-###  Total energy deposition in calorimeter by a source track in 2 cells : 0.00043811329378612 (GeV)
+Cell[4,44]    0.0037171769386284 [GeV]
+Cell[5,47]    1.2858072295785e-10 [GeV]
+Cell[5,6]    0.00065174057478919 [GeV]
+Cell[3,45]    0.0041005818766484 [GeV]
+Cell[2,45]    4.2891797977518e-07 [GeV]
+Cell[3,46]    0.010934602263697 [GeV]
+Cell[2,46]    1.1941660458206e-06 [GeV]
+Cell[3,47]    0.0060614194666929 [GeV]
+Cell[5,4]    0.00018581101608925 [GeV]
+Cell[3,20]    0.0006455571417855 [GeV]
+Cell[3,0]    0.0046589941296004 [GeV]
+Cell[4,46]    0.0089589441551805 [GeV]
+Cell[2,2]    0.00064389252980117 [GeV]
+Cell[3,21]    1.4898548613473e-06 [GeV]
+Cell[4,47]    0.0043493104104268 [GeV]
+Cell[2,20]    0.00015680871933557 [GeV]
+Cell[2,21]    0.00018050858956758 [GeV]
+Cell[3,22]    8.2479455996918e-06 [GeV]
+Cell[4,45]    0.0020923287015079 [GeV]
+Cell[5,45]    6.04957449425e-05 [GeV]
+Cell[5,44]    1.7104579697502e-05 [GeV]
+Cell[5,46]    0.0022243803793163 [GeV]
+Cell[4,0]    0.0035746323884558 [GeV]
+Cell[4,1]    1.8772573184833e-09 [GeV]
+Cell[3,1]    0.00096012577384697 [GeV]
+Cell[5,5]    0.00079117955656727 [GeV]
+Cell[2,47]    4.6100467443466e-11 [GeV]
+Cell[2,1]    0.0058789279525476 [GeV]
+Cell[3,3]    0.001637535256936 [GeV]
+###  Total energy deposition in calorimeter by a source track in 29 cells : 0.062493421082486 (GeV)
 
-Source track ID 955 (gamma,0.0011928774369156[GeV]) at (-306.42261091243,-395.10148509163,-75.805528400102)
+Source track ID 919 (proton,0.98961348190087[GeV]) at (-491.56575569484,91.450029131563,-934.61520569352)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[9,30]    0.0011928774369156 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.0011928774369156 (GeV)
+Cell[5,22]    0.051341468900866 [GeV]
+###  Total energy deposition in calorimeter by a source track in 1 cells : 0.051341468900866 (GeV)
 
-Source track ID 961 (gamma,0.0009440976735025[GeV]) at (284.90906763951,410.88541368219,36.189409292169)
+Source track ID 920 (gamma,0.00083368445232378[GeV]) at (462.49715072842,189.99048809899,-1234.0249555793)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[10,7]    0.0009440976735025 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.0009440976735025 (GeV)
+Cell[3,3]    0.00083368445232378 [GeV]
+###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00083368445232378 (GeV)
 
-Source track ID 962 (gamma,0.00011538949223998[GeV]) at (275.18715812633,417.45901355984,140.3299494706)
+Source track ID 921 (gamma,0.0002330927878997[GeV]) at (439.58703803463,-238.25036409613,-1039.9136144692)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[10,7]    0.00011538949223998 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00011538949223998 (GeV)
+Cell[4,44]    0.0002330927878997 [GeV]
+###  Total energy deposition in calorimeter by a source track in 1 cells : 0.0002330927878997 (GeV)
 
-Source track ID 963 (gamma,0.00031564388054375[GeV]) at (-488.00743624672,-108.85192771792,-572.54335264871)
+Source track ID 922 (gamma,0.00018527091156819[GeV]) at (495.9205615559,-63.74007080384,-1078.2976650696)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[7,25]    0.00031564388054375 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00031564388054375 (GeV)
+Cell[4,47]    0.00018527091156819 [GeV]
+###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00018527091156819 (GeV)
 
-Source track ID 964 (gamma,0.00061430118130513[GeV]) at (-399.62881309227,-300.49427905779,-647.83848987204)
+Source track ID 668 (gamma,0.59980090891317[GeV]) at (255.70125883361,-429.67064855643,-1133.3038487825)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[6,28]    0.00061430118130513 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00061430118130513 (GeV)
+Cell[8,9]    0.0003000188416116 [GeV]
+Cell[9,9]    7.6286543896914e-05 [GeV]
+Cell[4,41]    0.00091570417736355 [GeV]
+Cell[12,31]    0.00014987971183503 [GeV]
+Cell[5,29]    0.0015601115304429 [GeV]
+Cell[3,37]    0.00025753086301018 [GeV]
+Cell[3,23]    0.00039787874530936 [GeV]
+Cell[3,18]    0.001539393197731 [GeV]
+Cell[2,25]    0.00051099891 [GeV]
+Cell[4,40]    0.49151479106384 [GeV]
+Cell[1,4]    0.00051099891 [GeV]
+Cell[4,39]    0.054074179416085 [GeV]
+Cell[2,29]    0.0007980952109755 [GeV]
+Cell[5,27]    0.00040135774602292 [GeV]
+Cell[3,40]    0.015856926354217 [GeV]
+Cell[2,9]    0.00047242937076325 [GeV]
+Cell[4,2]    0.0017024626227511 [GeV]
+Cell[3,39]    0.01582548989987 [GeV]
+Cell[3,38]    0.0039185494634446 [GeV]
+Cell[4,38]    0.0033923517594954 [GeV]
+Cell[3,30]    0.00043260670732586 [GeV]
+Cell[3,36]    0.00079230285302021 [GeV]
+Cell[4,18]    0.00029534822408307 [GeV]
+Cell[0,10]    0.00019967538931038 [GeV]
+###  Total energy deposition in calorimeter by a source track in 24 cells : 0.59589536751241 (GeV)
 
-Source track ID 965 (gamma,0.0097463092484482[GeV]) at (275.55669147315,417.21518402902,-41.763526517343)
+Source track ID 669 (gamma,0.053266099197347[GeV]) at (183.99452658146,464.9150612618,-1027.4560009351)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[9,7]    0.0097463092484482 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.0097463092484482 (GeV)
-
-Source track ID 966 (gamma,0.00013043619231534[GeV]) at (152.12913611242,476.29478891301,-96.590907006234)
-Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[9,9]    0.00013043619231534 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00013043619231534 (GeV)
-
-Source track ID 967 (gamma,0.00051099891[GeV]) at (212.51474967103,452.58974930091,-183.69641891248)
-Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[9,8]    0.00051099891 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00051099891 (GeV)
-
-Source track ID 968 (gamma,0.00051099891[GeV]) at (498.87849837914,-33.470044143591,751.77609879049)
-Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[13,47]    0.00051099891 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00051099891 (GeV)
-
-Source track ID 827 (pi-,1.7949532168514[GeV]) at (442.56972084414,-232.66293686777,-1864.0872967441)
-Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[0,44]    0.15752708896316 [GeV]
-Cell[0,43]    0.00073389705606258 [GeV]
-###  Total energy deposition in calorimeter by a source track in 2 cells : 0.15826098601922 (GeV)
-
-Source track ID 692 (gamma,0.59980090891317[GeV]) at (255.70125682303,-429.67064975295,-1133.3038386186)
-Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[4,40]    0.4532098308022 [GeV]
-Cell[3,40]    0.013034412815088 [GeV]
-Cell[4,39]    0.11242741427577 [GeV]
-Cell[3,39]    0.0055432877469454 [GeV]
-Cell[1,31]    0.001092627807791 [GeV]
-Cell[4,29]    0.00050961535681239 [GeV]
-Cell[2,22]    0.00073259295318553 [GeV]
-Cell[4,10]    0.00091332798936034 [GeV]
-Cell[4,15]    0.00051099891 [GeV]
-Cell[6,14]    0.00089761540828252 [GeV]
-Cell[2,25]    0.0014735121883038 [GeV]
-Cell[3,19]    0.00048793286137338 [GeV]
-Cell[0,7]    0.0014677852114174 [GeV]
-Cell[0,6]    0.00051099891 [GeV]
-###  Total energy deposition in calorimeter by a source track in 14 cells : 0.59281195323652 (GeV)
-
-Source track ID 693 (gamma,0.053266099197347[GeV]) at (183.99450398366,464.91507020509,-1027.4558928295)
-Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[4,9]    0.045493445185827 [GeV]
-Cell[7,29]    0.00029006940932913 [GeV]
-Cell[4,8]    0.00102199782 [GeV]
-Cell[6,15]    0.00047095955434028 [GeV]
-Cell[0,15]    0.0057207280795496 [GeV]
-Cell[7,26]    0.00026889914830144 [GeV]
+Cell[5,9]    0.001680482468039 [GeV]
+Cell[4,8]    0.0018380808771584 [GeV]
+Cell[4,9]    0.045087377569408 [GeV]
+Cell[4,10]    0.0036046941721121 [GeV]
+Cell[5,39]    0.00050929483234983 [GeV]
+Cell[1,35]    0.00054616927827985 [GeV]
 ###  Total energy deposition in calorimeter by a source track in 6 cells : 0.053266099197347 (GeV)
 
-Source track ID 690 (gamma,0.39597382458922[GeV]) at (-372.59430012837,-333.42688480663,-1802.3851787588)
+Source track ID 666 (gamma,0.39597382458922[GeV]) at (-372.59430050468,-333.42688438611,-1802.3851739916)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[1,21]    0.0004626214482361 [GeV]
-Cell[1,45]    0.0022748842414317 [GeV]
-Cell[4,10]    0.00021778805561944 [GeV]
-Cell[0,7]    0.00030901561770667 [GeV]
-Cell[0,29]    0.31559624266163 [GeV]
-Cell[0,30]    0.0043273537869325 [GeV]
-Cell[1,29]    0.0014288129305628 [GeV]
-Cell[0,4]    0.00051099891 [GeV]
-Cell[3,42]    0.00051099891 [GeV]
-Cell[0,20]    0.00093927613052637 [GeV]
-Cell[1,33]    0.0010198532674615 [GeV]
-Cell[0,1]    0.00044262309198432 [GeV]
-Cell[2,2]    0.00070107091534102 [GeV]
-Cell[1,39]    0.00051099891 [GeV]
-Cell[1,6]    0.00051099891 [GeV]
-Cell[0,28]    0.001135043249566 [GeV]
-###  Total energy deposition in calorimeter by a source track in 16 cells : 0.330898581037 (GeV)
+Cell[8,8]    0.0031941679726578 [GeV]
+Cell[7,44]    0.0021249024751547 [GeV]
+Cell[1,29]    0.0041646153210911 [GeV]
+Cell[0,29]    0.37154612099674 [GeV]
+Cell[3,17]    0.00050071697494016 [GeV]
+Cell[0,30]    0.003319521908272 [GeV]
+Cell[0,28]    0.00102199782 [GeV]
+###  Total energy deposition in calorimeter by a source track in 7 cells : 0.38587204346886 (GeV)
 
-Source track ID 691 (gamma,0.02130681471934[GeV]) at (476.42903549195,151.70818745277,-84.417540034317)
+Source track ID 667 (gamma,0.02130681471934[GeV]) at (476.4290346293,151.70819016187,-84.417513925369)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[9,2]    0.016555887888334 [GeV]
-Cell[5,27]    0.00030796089926055 [GeV]
-Cell[9,3]    0.0042731567136096 [GeV]
-###  Total energy deposition in calorimeter by a source track in 3 cells : 0.021137005501204 (GeV)
+Cell[9,2]    0.02130681471934 [GeV]
+###  Total energy deposition in calorimeter by a source track in 1 cells : 0.02130681471934 (GeV)
 
-Source track ID 689 (gamma,0.19239638056034[GeV]) at (-414.65189179906,279.39901329006,-1130.2072663309)
+Source track ID 665 (gamma,0.19239638056034[GeV]) at (-414.65189048035,279.39901524713,-1130.2072566179)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[2,30]    0.00045399559297272 [GeV]
-Cell[3,19]    0.0060219017357115 [GeV]
-Cell[5,27]    0.0010054594224395 [GeV]
-Cell[4,19]    0.16817397920444 [GeV]
-Cell[4,47]    0.00051099891 [GeV]
-Cell[3,20]    0.00032380634947476 [GeV]
-Cell[8,35]    0.00051099891 [GeV]
-Cell[2,31]    0.00035712268925432 [GeV]
-Cell[3,23]    0.0064655677674572 [GeV]
-###  Total energy deposition in calorimeter by a source track in 9 cells : 0.18382383058175 (GeV)
+Cell[7,40]    0.00051099891 [GeV]
+Cell[4,19]    0.18023526596866 [GeV]
+Cell[3,19]    0.0059047418977929 [GeV]
+Cell[4,18]    0.0015095439585895 [GeV]
+Cell[5,13]    0.00051099891 [GeV]
+Cell[0,8]    0.0037248309153012 [GeV]
+###  Total energy deposition in calorimeter by a source track in 6 cells : 0.19239638056034 (GeV)
 
-Source track ID 683 (gamma,0.25162621009879[GeV]) at (499.02634665386,-31.188224465416,957.00761078074)
+Source track ID 659 (gamma,0.25162621009879[GeV]) at (499.02634695275,-31.188219682987,957.0075330259)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[16,30]    0.00055462839541549 [GeV]
-Cell[17,25]    0.00080577206215247 [GeV]
-Cell[16,32]    0.00084547974975797 [GeV]
-Cell[15,31]    0.0010507334364589 [GeV]
-Cell[17,30]    0.011430211930197 [GeV]
-Cell[15,46]    0.018923903908223 [GeV]
-Cell[16,14]    0.00054612584173313 [GeV]
-Cell[14,47]    0.17398162479246 [GeV]
-Cell[14,1]    0.00051099891 [GeV]
-Cell[15,23]    0.00040354141603126 [GeV]
-Cell[15,4]    0.0017742451307058 [GeV]
-Cell[14,0]    0.001905494388898 [GeV]
-Cell[15,38]    0.0005759386541385 [GeV]
-Cell[17,13]    0.00051099891 [GeV]
-Cell[15,47]    0.0027652487733938 [GeV]
-Cell[18,32]    0.0014363494929863 [GeV]
-Cell[19,37]    0.00084543545215861 [GeV]
-Cell[19,30]    0.006651422925581 [GeV]
-Cell[19,31]    0.00051099891 [GeV]
-Cell[19,33]    0.0053794853351059 [GeV]
-Cell[13,12]    0.0010470888363065 [GeV]
-###  Total energy deposition in calorimeter by a source track in 21 cells : 0.2324557272517 (GeV)
+Cell[14,4]    0.00071430137970055 [GeV]
+Cell[15,0]    0.00099276510663953 [GeV]
+Cell[15,47]    0.076223218058493 [GeV]
+Cell[15,14]    0.00051099891 [GeV]
+Cell[14,47]    0.14746753267461 [GeV]
+Cell[18,20]    0.00045991606500257 [GeV]
+Cell[18,19]    5.1082844997431e-05 [GeV]
+Cell[16,20]    0.015118556179857 [GeV]
+Cell[10,0]    0.00030564748080356 [GeV]
+Cell[15,46]    0.0090630786251551 [GeV]
+Cell[15,45]    0.00028823327900342 [GeV]
+###  Total energy deposition in calorimeter by a source track in 11 cells : 0.25119533060426 (GeV)
 
-Source track ID 626 (gamma,0.23940053141976[GeV]) at (-378.30991304726,-326.92752972207,1067.9855851714)
+Source track ID 582 (gamma,0.23940053141976[GeV]) at (-378.30992239195,-326.9275189087,1067.9856456112)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[15,29]    0.20564899276343 [GeV]
-Cell[15,9]    0.00051099891 [GeV]
-Cell[16,8]    0.000350464770513 [GeV]
-Cell[15,28]    0.025897995385665 [GeV]
-Cell[19,15]    0.0014181626792113 [GeV]
-Cell[18,14]    0.00057462488656041 [GeV]
-Cell[18,8]    0.00080202668306559 [GeV]
-Cell[13,6]    0.00046203440534497 [GeV]
-Cell[18,25]    0.0011667288234251 [GeV]
-###  Total energy deposition in calorimeter by a source track in 9 cells : 0.23683202930721 (GeV)
+Cell[15,31]    0.0012011272275641 [GeV]
+Cell[15,29]    0.22586029960328 [GeV]
+Cell[15,30]    0.0099218005437066 [GeV]
+Cell[16,29]    0.0024173040452025 [GeV]
+###  Total energy deposition in calorimeter by a source track in 4 cells : 0.23940053141976 (GeV)
 
-Source track ID 358 (gamma,0.41164872010706[GeV]) at (-456.42208397931,204.15406255077,168.67818602361)
+Source track ID 343 (gamma,0.41164872010707[GeV]) at (-456.42208752029,204.15405463429,168.67819706506)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[11,21]    0.0016791114922198 [GeV]
-Cell[10,20]    0.3868998029991 [GeV]
-Cell[12,20]    0.00065743756869493 [GeV]
-Cell[11,20]    0.01755059596584 [GeV]
-Cell[10,21]    0.0031701645684704 [GeV]
-Cell[10,19]    0.0016916075127353 [GeV]
-###  Total energy deposition in calorimeter by a source track in 6 cells : 0.41164872010706 (GeV)
+Cell[10,22]    0.0012706559874144 [GeV]
+Cell[9,19]    7.2982774099728e-09 [GeV]
+Cell[11,21]    0.01786063362187 [GeV]
+Cell[11,20]    0.10168720643662 [GeV]
+Cell[10,19]    0.00083344851318702 [GeV]
+Cell[10,20]    0.281939620653 [GeV]
+Cell[10,21]    0.0012556527839905 [GeV]
+Cell[10,18]    9.1659090248868e-06 [GeV]
+###  Total energy deposition in calorimeter by a source track in 8 cells : 0.40485639120338 (GeV)
 
-Source track ID 359 (gamma,0.17556583448629[GeV]) at (-370.26452143871,336.01217859441,-37.728261351246)
+Source track ID 344 (gamma,0.1755658344863[GeV]) at (-370.26450845391,336.01219290285,-37.728286758698)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[9,19]    6.6208197982494e-05 [GeV]
-Cell[9,18]    0.17503773285928 [GeV]
-Cell[10,18]    0.00046189342903062 [GeV]
-###  Total energy deposition in calorimeter by a source track in 3 cells : 0.17556583448629 (GeV)
+Cell[7,37]    0.0012812650243249 [GeV]
+Cell[9,19]    0.003677449503185 [GeV]
+Cell[9,1]    0.00053055101172792 [GeV]
+Cell[9,18]    0.16694420462775 [GeV]
+Cell[9,17]    0.00015410952125129 [GeV]
+Cell[9,16]    0.00086421576251451 [GeV]
+Cell[10,17]    0.0011507329412213 [GeV]
+###  Total energy deposition in calorimeter by a source track in 7 cells : 0.17460252839198 (GeV)
 
-Source track ID 357 (gamma,0.41324573943274[GeV]) at (303.44001238969,-397.39672731534,976.47730315274)
+Source track ID 342 (gamma,0.41324573943274[GeV]) at (303.44001238969,-397.39672731534,976.47730315274)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[14,40]    0.002769587579564 [GeV]
-Cell[15,10]    0.0011103009164767 [GeV]
-Cell[15,40]    0.29429399015772 [GeV]
-Cell[15,41]    0.098772918979607 [GeV]
-Cell[15,39]    0.0061410309904803 [GeV]
-Cell[14,41]    0.003809625105559 [GeV]
-Cell[18,13]    0.0012368089245009 [GeV]
-###  Total energy deposition in calorimeter by a source track in 7 cells : 0.4081342626539 (GeV)
+Cell[14,40]    0.21503217772615 [GeV]
+Cell[12,16]    0.0006164322517768 [GeV]
+Cell[13,21]    0.00037184104385701 [GeV]
+Cell[15,41]    0.077928406362077 [GeV]
+Cell[15,42]    0.00051099891 [GeV]
+Cell[15,40]    0.074009099866302 [GeV]
+Cell[16,40]    0.0011061736488271 [GeV]
+Cell[18,5]    0.00051099891 [GeV]
+Cell[14,41]    0.032689653283499 [GeV]
+Cell[13,27]    0.0025751367701224 [GeV]
+Cell[15,39]    0.0023796854254564 [GeV]
+Cell[13,14]    0.00033940735700672 [GeV]
+###  Total energy deposition in calorimeter by a source track in 12 cells : 0.40807001155507 (GeV)
 
-Source track ID 306 (gamma,0.00048969154015137[GeV]) at (-322.52983188736,382.06610362961,-252.65755529258)
+Source track ID 306 (gamma,0.00048969154015137[GeV]) at (-322.52983188736,382.06610362961,-252.65755529257)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
 Cell[8,17]    0.00048969154015137 [GeV]
 ###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00048969154015137 (GeV)
 
 Source track ID 307 (neutron,1.0143763312966[GeV]) at (-451.39383360382,215.04326770315,222.90888235516)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[9,10]    9.6100848168135e-10 [GeV]
-Cell[9,9]    5.6801285040819e-08 [GeV]
-Cell[11,21]    0.00042835812683601 [GeV]
-Cell[10,9]    4.1548428703209e-07 [GeV]
-Cell[10,20]    0.0038513012374851 [GeV]
-Cell[16,30]    6.1964776675683e-05 [GeV]
-Cell[11,20]    0.0048585433378454 [GeV]
-Cell[10,21]    0.002008722419372 [GeV]
-Cell[10,19]    0.00022731965494188 [GeV]
-Cell[10,18]    6.477175169789e-05 [GeV]
-Cell[10,47]    0.0012697507349372 [GeV]
-Cell[11,19]    0.0018703583359647 [GeV]
-Cell[10,33]    0.0018835175063603 [GeV]
-Cell[9,23]    1.4613108971389e-05 [GeV]
-Cell[4,41]    1.2113793083699e-05 [GeV]
-Cell[5,11]    0.00047001115130934 [GeV]
-Cell[5,12]    2.4780552507764e-07 [GeV]
-Cell[11,22]    7.6865109918003e-05 [GeV]
-Cell[10,10]    1.1584401363507e-08 [GeV]
-###  Total energy deposition in calorimeter by a source track in 19 cells : 0.017098943681906 (GeV)
+Cell[8,8]    6.2258528778329e-06 [GeV]
+Cell[7,33]    1.4715201100444e-06 [GeV]
+Cell[9,38]    0.0019446693748959 [GeV]
+Cell[11,16]    0.00035292628458501 [GeV]
+Cell[7,34]    0.0004590903403049 [GeV]
+Cell[12,17]    0.00030348009555564 [GeV]
+Cell[11,21]    0.0030639994488821 [GeV]
+Cell[11,20]    0.0057981133211279 [GeV]
+Cell[11,19]    0.00085889219990793 [GeV]
+Cell[10,19]    8.5877786659694e-10 [GeV]
+Cell[4,20]    1.0551089624073e-05 [GeV]
+Cell[4,19]    6.0414946005949e-08 [GeV]
+Cell[12,16]    7.346775419137e-09 [GeV]
+Cell[11,17]    0.00058823468685216 [GeV]
+Cell[10,20]    0.00076204339492199 [GeV]
+Cell[10,21]    1.6270783729851e-05 [GeV]
+Cell[13,47]    3.6267055256758e-06 [GeV]
+Cell[10,3]    2.0487856236286e-06 [GeV]
+Cell[4,22]    0.0001424254354622 [GeV]
+Cell[4,21]    5.2057876018807e-08 [GeV]
+Cell[11,22]    0.00045586284161845 [GeV]
+Cell[10,23]    2.264898022986e-05 [GeV]
+Cell[10,12]    3.5584427405638e-05 [GeV]
+Cell[10,13]    0.00054628299125523 [GeV]
+Cell[11,18]    5.7554654532623e-06 [GeV]
+Cell[9,37]    0.00019483180850536 [GeV]
+###  Total energy deposition in calorimeter by a source track in 26 cells : 0.01557515651283 (GeV)
 
-Source track ID 308 (neutron,0.95449841692733[GeV]) at (-487.73363969883,110.07223403808,-96.350976778912)
+Source track ID 309 (neutron,0.94585012798549[GeV]) at (-497.98421276001,44.852244556895,-184.61231267875)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[9,22]    0.0023782308721712 [GeV]
-Cell[10,22]    0.0047246505608962 [GeV]
-Cell[10,23]    0.00045650490083835 [GeV]
-###  Total energy deposition in calorimeter by a source track in 3 cells : 0.0075593863339057 (GeV)
+Cell[9,22]    3.094879642731e-07 [GeV]
+Cell[9,23]    0.0062317182963468 [GeV]
+###  Total energy deposition in calorimeter by a source track in 2 cells : 0.0062320277843111 (GeV)
 
-Source track ID 310 (gamma,0.0036781810765127[GeV]) at (-449.87554943967,218.2017186375,-181.79609073164)
+Source track ID 311 (gamma,0.00010738324281237[GeV]) at (-457.78087084934,201.08872241978,522.46926439318)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[9,20]    0.0036781810765127 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.0036781810765127 (GeV)
+Cell[12,20]    0.00010738324281237 [GeV]
+###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00010738324281237 (GeV)
 
-Source track ID 311 (gamma,0.0011935886015807[GeV]) at (-499.29442492567,26.553290533246,-300.91182194265)
+Source track ID 251 (gamma,0.0056427967396733[GeV]) at (494.13049068219,76.387552508113,1188.44122618)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[8,23]    0.0011935886015807 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.0011935886015807 (GeV)
+Cell[15,1]    0.00021350505140692 [GeV]
+Cell[16,1]    0.0054292916882664 [GeV]
+###  Total energy deposition in calorimeter by a source track in 2 cells : 0.0056427967396733 (GeV)
 
-Source track ID 312 (gamma,0.00059638310754378[GeV]) at (499.99803448338,-1.4019674580659,-436.28586731348)
+Source track ID 252 (gamma,0.0052219633887345[GeV]) at (-442.96417515312,231.91105952695,-491.21346290911)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[7,47]    0.00059638310754378 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00059638310754378 (GeV)
+Cell[7,20]    0.0052219633887345 [GeV]
+###  Total energy deposition in calorimeter by a source track in 1 cells : 0.0052219633887345 (GeV)
 
-Source track ID 313 (gamma,0.00038396296086521[GeV]) at (-195.95310817699,460.00258629249,327.95984795549)
-Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[11,15]    0.00038396296086521 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00038396296086521 (GeV)
-
-Source track ID 251 (gamma,0.0056427967396733[GeV]) at (494.13049068219,76.38755250811,1188.4412261799)
-Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[16,1]    0.0056427967396733 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.0056427967396733 (GeV)
-
-Source track ID 252 (gamma,0.0052219633887345[GeV]) at (-442.96417515312,231.91105952696,-491.2134629091)
-Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[7,20]    0.0047109644787345 [GeV]
-Cell[6,45]    0.00024566680634999 [GeV]
-Cell[7,30]    0.00026533210365001 [GeV]
-###  Total energy deposition in calorimeter by a source track in 3 cells : 0.0052219633887345 (GeV)
-
-Source track ID 253 (gamma,0.0013327477574231[GeV]) at (-308.41678190003,393.54680616469,-407.02105335374)
+Source track ID 253 (gamma,0.0013327477574231[GeV]) at (-308.41678190003,393.54680616469,-407.02105335375)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
 Cell[7,16]    0.0013327477574231 [GeV]
 ###  Total energy deposition in calorimeter by a source track in 1 cells : 0.0013327477574231 (GeV)
@@ -1488,174 +1889,179 @@ Original primary track ID 43 (unknown,52.984237098069[GeV])
 Cell[8,21]    0.0043968335052791 [GeV]
 ###  Total energy deposition in calorimeter by a source track in 1 cells : 0.0043968335052791 (GeV)
 
-Source track ID 243 (gamma,0.0017508924093049[GeV]) at (-493.63572910471,-79.522116114068,-140.91877154223)
+Source track ID 243 (gamma,0.0017508924093048[GeV]) at (-493.63572910471,-79.522116114097,-140.9187715422)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[9,25]    0.0017508924093049 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.0017508924093049 (GeV)
+Cell[9,25]    0.0017508924093048 [GeV]
+###  Total energy deposition in calorimeter by a source track in 1 cells : 0.0017508924093048 (GeV)
 
 Source track ID 215 (pi+,1.0808886954416[GeV]) at (389.82820998448,-313.10376347194,505.54462039611)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[11,40]    2.9871080187149e-06 [GeV]
-Cell[10,14]    2.1634357690345e-06 [GeV]
-Cell[10,4]    1.1117588655907e-08 [GeV]
-Cell[10,3]    7.4584271976619e-07 [GeV]
-Cell[10,8]    8.8765447726473e-06 [GeV]
-Cell[14,40]    0.00038645191910518 [GeV]
-Cell[13,41]    0.0074544114963413 [GeV]
-Cell[13,40]    0.0044307753721652 [GeV]
-Cell[6,31]    8.7379271863028e-06 [GeV]
-Cell[14,30]    1.495502947364e-06 [GeV]
-Cell[15,29]    0.0010408742691833 [GeV]
-Cell[14,45]    0.00080746802659337 [GeV]
-Cell[3,20]    2.3397423210554e-06 [GeV]
-Cell[15,4]    0.0013030139200715 [GeV]
-Cell[14,41]    1.9324943423271e-11 [GeV]
-Cell[12,42]    0.50613356535013 [GeV]
-Cell[12,41]    0.016189351219735 [GeV]
-Cell[12,43]    0.006237495143145 [GeV]
-Cell[13,43]    0.040998013240351 [GeV]
-Cell[13,44]    0.0040356333930734 [GeV]
-Cell[12,39]    0.00040615113187584 [GeV]
-Cell[12,38]    1.581924650236e-05 [GeV]
-Cell[12,37]    0.00010582922365302 [GeV]
-Cell[14,29]    1.6412663680967e-06 [GeV]
-Cell[14,6]    4.2448911155134e-05 [GeV]
-Cell[14,7]    7.75274267653e-07 [GeV]
-Cell[13,21]    5.755137859876e-05 [GeV]
-Cell[10,2]    3.7796158558194e-06 [GeV]
-Cell[10,1]    7.7732824336636e-05 [GeV]
-Cell[13,42]    0.0077314033716856 [GeV]
-Cell[15,6]    4.6745811443543e-05 [GeV]
-Cell[14,4]    1.7177850648295e-05 [GeV]
-Cell[15,3]    0.00011911841932224 [GeV]
-Cell[15,5]    1.4595512413962e-07 [GeV]
-Cell[14,3]    0.0012329099008444 [GeV]
-Cell[12,40]    0.0022894722650139 [GeV]
-Cell[11,42]    0.033831991725367 [GeV]
-Cell[11,43]    0.0041252063061839 [GeV]
-Cell[12,44]    0.0020165589789409 [GeV]
-Cell[12,45]    0.0029103704015736 [GeV]
-Cell[13,45]    0.056445937023069 [GeV]
-Cell[5,16]    1.7036520293914e-06 [GeV]
-Cell[1,32]    2.3573774087708e-06 [GeV]
-Cell[12,2]    1.6639313544147e-06 [GeV]
-Cell[13,22]    3.6261867624376e-05 [GeV]
-Cell[16,15]    2.0872634269153e-05 [GeV]
-Cell[14,39]    2.2798494683229e-09 [GeV]
-Cell[11,41]    1.3772565172985e-05 [GeV]
-Cell[15,20]    0.00095751601025039 [GeV]
-Cell[15,19]    0.00038301971091823 [GeV]
-Cell[16,20]    1.874905071179e-05 [GeV]
-Cell[16,19]    5.8164342772216e-07 [GeV]
-Cell[16,18]    1.2867822988483e-08 [GeV]
-Cell[16,17]    1.000496956749e-08 [GeV]
-Cell[13,46]    0.0027265447882001 [GeV]
-Cell[14,46]    0.00022972954949523 [GeV]
-###  Total energy deposition in calorimeter by a source track in 56 cells : 0.70491597540588 (GeV)
+Cell[12,41]    5.7855616537722e-05 [GeV]
+Cell[12,21]    3.5420138738118e-07 [GeV]
+Cell[11,8]    1.026829106695e-05 [GeV]
+Cell[14,40]    0.0091541897989118 [GeV]
+Cell[13,43]    0.0036869851321545 [GeV]
+Cell[13,39]    3.6787296907278e-05 [GeV]
+Cell[13,40]    0.020209458674941 [GeV]
+Cell[13,41]    0.014423358905873 [GeV]
+Cell[13,42]    0.46661250290871 [GeV]
+Cell[12,42]    0.11866308318997 [GeV]
+Cell[13,44]    0.0001187451562547 [GeV]
+Cell[14,44]    0.0014102673332019 [GeV]
+Cell[14,45]    4.3624424330233e-05 [GeV]
+Cell[15,41]    0.0067293156898653 [GeV]
+Cell[15,42]    5.4308097532726e-05 [GeV]
+Cell[16,42]    2.7282447945254e-08 [GeV]
+Cell[16,41]    1.0417396038065e-06 [GeV]
+Cell[15,40]    0.0020567967300424 [GeV]
+Cell[16,40]    0.0021150389449093 [GeV]
+Cell[14,42]    0.00050926513016147 [GeV]
+Cell[14,39]    0.00035075303886909 [GeV]
+Cell[18,19]    8.0702741979621e-06 [GeV]
+Cell[15,45]    1.5172294638433e-08 [GeV]
+Cell[14,41]    0.009562776701123 [GeV]
+Cell[12,40]    0.0026085389512286 [GeV]
+Cell[12,4]    1.4037900955486e-05 [GeV]
+Cell[12,3]    6.7682272050433e-06 [GeV]
+Cell[12,43]    0.0025242770532037 [GeV]
+Cell[12,44]    0.0044106145740605 [GeV]
+Cell[11,9]    1.3328826753423e-08 [GeV]
+Cell[12,39]    0.0011978777801062 [GeV]
+Cell[14,43]    0.00039584624241036 [GeV]
+Cell[13,37]    0.013910994784081 [GeV]
+Cell[13,36]    7.8185084733865e-05 [GeV]
+Cell[18,10]    0.008529266089076 [GeV]
+Cell[18,9]    0.0042690883292125 [GeV]
+Cell[19,6]    0.0011192966421216 [GeV]
+Cell[19,10]    1.2021619922621e-05 [GeV]
+Cell[19,9]    5.0721356819849e-06 [GeV]
+Cell[19,11]    0.00056988781532232 [GeV]
+Cell[18,12]    4.2651648982428e-07 [GeV]
+Cell[18,11]    2.9928017206885e-05 [GeV]
+Cell[12,45]    0.0032211903663523 [GeV]
+Cell[13,45]    0.00015173664918211 [GeV]
+Cell[13,46]    2.2518160153595e-07 [GeV]
+Cell[11,45]    0.0013261050264412 [GeV]
+Cell[11,46]    2.5042629137374e-05 [GeV]
+Cell[11,44]    0.0011104250509579 [GeV]
+Cell[11,43]    2.098758500324e-09 [GeV]
+Cell[18,17]    0.00043479595290717 [GeV]
+Cell[18,16]    9.2858140322846e-05 [GeV]
+###  Total energy deposition in calorimeter by a source track in 51 cells : 0.7018594119188 (GeV)
 
 Source track ID 212 (gamma,0.028595474656773[GeV]) at (328.1859462591,377.21874910722,-300.64113703351)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[8,7]    0.0026108281898964 [GeV]
-Cell[8,6]    0.025984646466877 [GeV]
-###  Total energy deposition in calorimeter by a source track in 2 cells : 0.028595474656773 (GeV)
+Cell[8,6]    0.028594532254469 [GeV]
+###  Total energy deposition in calorimeter by a source track in 1 cells : 0.028594532254469 (GeV)
 
 Source track ID 213 (gamma,0.46372847760985[GeV]) at (-465.99474696938,181.24264342847,-913.38295933636)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[5,20]    0.022514878071172 [GeV]
-Cell[5,21]    0.34024684090668 [GeV]
-Cell[4,6]    0.00085595622837974 [GeV]
-Cell[6,12]    0.00051099891 [GeV]
-Cell[4,20]    0.0096176338385128 [GeV]
-Cell[4,21]    0.075517802103906 [GeV]
-Cell[5,1]    0.0014667024210035 [GeV]
-Cell[4,32]    0.00051099891 [GeV]
-Cell[3,36]    0.0013043960805079 [GeV]
-Cell[3,37]    0.00081184209523825 [GeV]
-Cell[1,7]    0.0013691890423302 [GeV]
-###  Total energy deposition in calorimeter by a source track in 11 cells : 0.45472723860773 (GeV)
+Cell[6,33]    0.003333963758384 [GeV]
+Cell[4,20]    0.0013867312818438 [GeV]
+Cell[4,19]    0.0046321439334142 [GeV]
+Cell[3,19]    0.00066521219224124 [GeV]
+Cell[3,18]    0.00044074857356635 [GeV]
+Cell[4,2]    0.0021906937910869 [GeV]
+Cell[4,18]    0.0021933625547871 [GeV]
+Cell[4,10]    0.0014723039578676 [GeV]
+Cell[4,21]    0.02197505064292 [GeV]
+Cell[5,21]    0.3900160699993 [GeV]
+Cell[5,20]    0.03298090896052 [GeV]
+Cell[5,19]    0.00033515551928139 [GeV]
+Cell[5,1]    0.00039151325595592 [GeV]
+###  Total energy deposition in calorimeter by a source track in 13 cells : 0.46201385842117 (GeV)
 
 Source track ID 210 (gamma,0.21067608644927[GeV]) at (-247.62061538533,-434.37775131352,-1046.3393876227)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[4,31]    0.062381755191343 [GeV]
-Cell[5,45]    0.0011421052735207 [GeV]
-Cell[3,2]    0.00072465368876935 [GeV]
-Cell[12,45]    0.00032905238816153 [GeV]
-Cell[4,32]    0.13795761596854 [GeV]
-Cell[5,39]    0.00051099891 [GeV]
-Cell[0,14]    0.00051099891 [GeV]
-Cell[13,5]    0.0012428602066115 [GeV]
-Cell[5,3]    0.00051099891 [GeV]
-Cell[1,3]    0.0026204143965911 [GeV]
-###  Total energy deposition in calorimeter by a source track in 10 cells : 0.20793145384353 (GeV)
+Cell[2,8]    0.0022516820324718 [GeV]
+Cell[1,13]    0.0013527853094844 [GeV]
+Cell[4,1]    0.0014159238067656 [GeV]
+Cell[4,32]    0.17545097791878 [GeV]
+Cell[4,31]    0.019053997882014 [GeV]
+Cell[4,11]    0.00036056965064717 [GeV]
+Cell[2,12]    0.00080744505505803 [GeV]
+Cell[3,11]    0.00092462426973953 [GeV]
+Cell[1,20]    0.00067523355666666 [GeV]
+Cell[4,29]    0.00017477935989971 [GeV]
+Cell[6,5]    0.00051099891 [GeV]
+###  Total energy deposition in calorimeter by a source track in 11 cells : 0.20297901775153 (GeV)
 
 Source track ID 208 (gamma,0.06726801612498[GeV]) at (-461.11390251385,-193.32348255824,-562.35052722159)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[7,26]    0.00093578935899815 [GeV]
-Cell[7,27]    0.066332226765982 [GeV]
-###  Total energy deposition in calorimeter by a source track in 2 cells : 0.06726801612498 (GeV)
+Cell[6,26]    0.0048637024105132 [GeV]
+Cell[6,27]    0.0026098817984995 [GeV]
+Cell[7,25]    0.00074212595720837 [GeV]
+Cell[7,27]    0.056666529749747 [GeV]
+Cell[7,26]    0.002385776209012 [GeV]
+###  Total energy deposition in calorimeter by a source track in 5 cells : 0.06726801612498 (GeV)
 
 Source track ID 209 (gamma,1.2213291054873[GeV]) at (-495.81010252032,64.593670268736,-1525.2871340715)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[9,1]    0.0011908516171849 [GeV]
-Cell[2,30]    0.00081278655513492 [GeV]
-Cell[3,0]    0.00028074330742318 [GeV]
-Cell[2,22]    0.46783886331272 [GeV]
-Cell[0,7]    0.00048742004663214 [GeV]
-Cell[0,29]    0.00051099891 [GeV]
-Cell[10,1]    0.0013563869717785 [GeV]
-Cell[2,23]    0.60988535673215 [GeV]
-Cell[0,35]    0.002418559184767 [GeV]
-Cell[2,7]    0.0010157077332483 [GeV]
-Cell[2,14]    0.00063444627416527 [GeV]
-Cell[3,32]    0.00051099891 [GeV]
-Cell[2,42]    0.00063755720947278 [GeV]
-Cell[3,29]    0.0014793687880506 [GeV]
-Cell[1,22]    0.049110636220328 [GeV]
-Cell[1,23]    0.032529386421013 [GeV]
-Cell[0,0]    0.00065850810699726 [GeV]
-Cell[9,41]    0.00074743615900634 [GeV]
-Cell[2,3]    0.00060936613586962 [GeV]
-Cell[0,37]    0.00042746973138147 [GeV]
-Cell[5,10]    0.00045656950962586 [GeV]
-Cell[1,0]    0.0013182454371449 [GeV]
-Cell[2,6]    0.0022940220885 [GeV]
-Cell[8,43]    0.00043954277888524 [GeV]
-Cell[6,6]    0.00073524867699679 [GeV]
-Cell[2,27]    0.00096203628803667 [GeV]
-Cell[2,24]    0.00020650404554182 [GeV]
-Cell[3,5]    0.00051099891 [GeV]
-Cell[1,36]    0.00061792207219605 [GeV]
-Cell[3,46]    0.00051099891 [GeV]
-Cell[2,47]    0.00077383139811963 [GeV]
-Cell[0,27]    0.0069682831397808 [GeV]
-Cell[1,35]    0.00097601291299783 [GeV]
-Cell[2,19]    0.0032912287860067 [GeV]
-Cell[1,16]    0.00049054926891294 [GeV]
-Cell[1,15]    0.0014777988415331 [GeV]
-Cell[1,2]    0.00030473332800589 [GeV]
-Cell[3,8]    0.00051099891 [GeV]
-Cell[6,40]    0.00075886632019068 [GeV]
-Cell[4,37]    0.00040469513059487 [GeV]
-###  Total energy deposition in calorimeter by a source track in 40 cells : 1.1971519350804 (GeV)
+Cell[8,8]    0.00017733142536462 [GeV]
+Cell[6,44]    0.0023443085869434 [GeV]
+Cell[5,40]    0.00091316435366379 [GeV]
+Cell[14,31]    0.00051099891 [GeV]
+Cell[1,3]    0.0018218542112872 [GeV]
+Cell[3,15]    0.0010717453813338 [GeV]
+Cell[1,23]    0.017305889859294 [GeV]
+Cell[2,23]    0.77696130615926 [GeV]
+Cell[3,8]    0.0011202925583907 [GeV]
+Cell[2,8]    0.00044560573134132 [GeV]
+Cell[2,10]    0.00049347037586929 [GeV]
+Cell[1,22]    0.018139437465842 [GeV]
+Cell[1,12]    0.0030945979298488 [GeV]
+Cell[0,1]    0.0014235164039884 [GeV]
+Cell[2,43]    0.00051099891 [GeV]
+Cell[2,21]    0.00022044789860918 [GeV]
+Cell[5,45]    0.00051099891 [GeV]
+Cell[4,0]    0.00051099891 [GeV]
+Cell[1,4]    0.00060690049228314 [GeV]
+Cell[2,9]    0.00038187651636253 [GeV]
+Cell[1,35]    0.00051099891 [GeV]
+Cell[0,8]    0.00051099891 [GeV]
+Cell[16,20]    0.0003150494653007 [GeV]
+Cell[4,13]    0.00032781910936623 [GeV]
+Cell[8,3]    0.0017459204326938 [GeV]
+Cell[7,46]    0.0089956596667505 [GeV]
+Cell[2,22]    0.33060164292793 [GeV]
+Cell[0,4]    0.00037547346802932 [GeV]
+Cell[1,27]    0.0019200894848795 [GeV]
+Cell[0,37]    0.00051099891 [GeV]
+Cell[1,21]    0.0016040670850892 [GeV]
+Cell[3,41]    0.00051099891 [GeV]
+Cell[1,15]    0.0044782670213793 [GeV]
+Cell[1,16]    0.00061800246900399 [GeV]
+Cell[5,38]    0.00051099891 [GeV]
+Cell[2,16]    0.0025556505102367 [GeV]
+Cell[1,10]    0.0073477282703784 [GeV]
+Cell[1,7]    0.00059107799338938 [GeV]
+Cell[4,3]    1.475875741401e-05 [GeV]
+Cell[0,45]    0.00051099891 [GeV]
+Cell[2,26]    0.00020459865030116 [GeV]
+Cell[0,41]    0.00052374676135507 [GeV]
+Cell[2,15]    0.00077749394795632 [GeV]
+Cell[2,14]    0.0015758988166818 [GeV]
+Cell[16,21]    0.011012181096836 [GeV]
+###  Total energy deposition in calorimeter by a source track in 45 cells : 1.2072168603847 (GeV)
 
-Source track ID 93 (proton,1.0787784795135[GeV]) at (346.96497473307,-360.02125813412,-1899.6771592578)
+Source track ID 93 (proton,1.0787784795135[GeV]) at (346.9649747332,-360.021258134,-1899.6771592578)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
 Cell[0,41]    0.14050646651355 [GeV]
 ###  Total energy deposition in calorimeter by a source track in 1 cells : 0.14050646651355 (GeV)
 
-Source track ID 95 (gamma,0.00028999105909403[GeV]) at (433.86188770914,-248.52336387844,-1813.4551067916)
+Source track ID 95 (gamma,0.00028999105909469[GeV]) at (433.86188770951,-248.5233638778,-1813.4551067911)
 Original primary track ID 43 (unknown,52.984237098069[GeV])
-Cell[0,44]    0.00028999105909403 [GeV]
-###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00028999105909403 (GeV)
+Cell[0,44]    0.00028999105909469 [GeV]
+###  Total energy deposition in calorimeter by a source track in 1 cells : 0.00028999105909469 (GeV)
 
 >>> Summary of Event 0
 
 Tracker hits --------------------------------------------------------------
-323 hits are stored in RE01TrackerHitsCollection.
+392 hits are stored in RE01TrackerHitsCollection.
 
 Calorimeter hits --------------------------------------------------------------
-399 hits are stored in RE01CalorimeterHitsCollection.
-     Total energy deposition in calorimeter : 85.424624762548 (GeV)
+510 hits are stored in RE01CalorimeterHitsCollection.
+     Total energy deposition in calorimeter : 86.021739177804 (GeV)
 
 Trajectories in tracker --------------------------------------------------------------
 

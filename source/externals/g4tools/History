@@ -6,6 +6,45 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-11-12 Ivana Hrivnacova (g4tools-V11-04-19)
+- Omit entry-offset tables for fixed-size scalar int, float and double ROOT
+  ntuple columns, storing entries with a fixed byte stride.
+  - Update branch metadata and both flushed and embedded basket headers
+    consistently, including MPI basket reconstruction.
+  - Retain entry-offset tables for variable-size columns.
+- Developed with assistance from OpenAI Codex (GPT 6.1 Sol).
+
+## 2026-11-11 Ivana Hrivnacova (g4tools-V11-04-18)
+- Move ROOT MT basket preparation and compression outside the shared file
+  mutex in all three ntuple layouts, allowing workers to compress concurrently.
+  - Keep file-offset allocation, writes and branch metadata updates locked.
+  - Write each basket group under one lock in the column-wise layout that
+    preserves rows, maintaining alignment between columns.
+  - Retain the serial basket write path and bound the compressed-buffer memory
+    retained while preparing a basket group.
+- Clear the branch basket pointer before transferring ownership in pfill and
+  end_pfill, preventing use-after-free during cleanup after a failed basket write.
+- Developed with assistance from OpenAI Codex (GPT 6.1 Sol).
+
+## 2026-10-11 Gabriele Cosmo (g4tools-V11-04-17)
+- Fixed HDF5 Boolean scalar serialization in toolx/hdf5/T_tools.hh by
+  converting through an int buffer, preserving the existing file datatype.
+  Prevents reading uninitialised bytes beyond histogram axis flags, reported
+  by Valgrind in AnaEx01, and overwriting adjacent bytes when reading them.
+  Assisted by Codex (GPT 6.1).
+
+## 2026-09-03 Ben Morgan (g4tools-V11-04-16)
+- Migrate G4tools headers/includes to use .hh extension for clarity and discoverability.
+  - Extension chosen for consistency with remainder of toolkit.
+
+## 2026-09-02 Ben Morgan (g4tools-V11-04-15)
+- Rationalize header and namespace ordering for clarity.
+
+## 2026-06-19 Ben Morgan (g4tools-V11-04-14)
+- Update toolx/hdf5 API to support HDF5 1.8-2.X
+  - Addresses issue reported in [GitHub PR 109](https://github.com/Geant4/geant4/pull/109),
+    but more generally so full HDF5 2 can be used transparently.
+
 ## 2026-06-19 Ben Morgan (g4tools-V11-04-13)
 - Apply clang-format to all C++ files.
   - Protect X11 header ordering changes to avoid compile errors from use of private
@@ -39,7 +78,7 @@ It must **not** be used as a substitute for writing good git commit messages!
   array::fill().
 
 ## 2026-04-25 Ben Morgan (g4tools-V11-04-08)
-- Tidy unused/irrelevant/redundant code from within tools/sg plotting. 
+- Tidy unused/irrelevant/redundant code from within tools/sg plotting.
 
 ## 2026-02-16 John Allison (g4tools-V11-04-07)
 - sf_rot and sf_vec:
@@ -67,7 +106,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 ## 2026-01-26 Ben Morgan (g4tools-V11-04-02)
 - Modernize, simplify, and optimize string-related functions.
   - Remove unused default arguments.
-  - Use C++17 to simplify and optimize functions. 
+  - Use C++17 to simplify and optimize functions.
   - Unify string-to-value functionality, including optimized path for integrals.
 
 ## 2025-12-11 Ben Morgan (g4tools-V11-04-01)
@@ -146,7 +185,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - tools/version: pass to 7.1.0.
 
 ## 2025-08-12 Ben Morgan (g4tools-V11-03-11)
-- Remove no longer requirred `cmem_alloc_copy` function 
+- Remove no longer requirred `cmem_alloc_copy` function
 
 ## 2025-08-12 Guy Barrand (g4tools-V11-03-10)
 - add tools/sg/shade_model node to handle Gouraud shading.
@@ -338,7 +377,7 @@ It must **not** be used as a substitute for writing good git commit messages!
 - gl2ps: gl2psPrintPostScriptPixmap(): pass greyscale, nbit in arguments to avoid a "Logically dead code" issue.
 - gl2ps: gl2psPDFgroupListInit(): have a gl2psPDFgroupObjectInit(&gro) to avoid an "Uninitialized pointer read" issue.
 - gl2ps: remove commented out code about a "class gl2ps" at end.
-- sg/text: corrections in update_sg() about "Copy-paste error". 
+- sg/text: corrections in update_sg() about "Copy-paste error".
 
 ## 2022-03-30 Guy Barrand (g4tools-V11-00-04)
 - tools/version: pass to 5.7.0.

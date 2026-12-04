@@ -26,63 +26,59 @@
 // Hadrontherapy advanced example for Geant4
 // See more at: https://twiki.cern.ch/twiki/bin/view/Geant4/AdvancedExamplesHadrontherapy
 
-#ifndef TrentoPassiveProtonBeamLineMessenger_h
-#define TrentoPassiveProtonBeamLineMessenger_h 1
+#ifndef TRENTOPASSIVEPROTONBEAMLINEMESSENGER_H
+#define TRENTOPASSIVEPROTONBEAMLINEMESSENGER_H
 
-#include "globals.hh"
 #include "G4UImessenger.hh"
-
+#include "globals.hh"
 
 class TrentoPassiveProtonBeamLine;
 class G4UIdirectory;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithAString;
 
-class TrentoPassiveProtonBeamLineMessenger: public G4UImessenger
+class TrentoPassiveProtonBeamLineMessenger : public G4UImessenger
 {
   public:
-  TrentoPassiveProtonBeamLineMessenger(TrentoPassiveProtonBeamLine*);
-  ~TrentoPassiveProtonBeamLineMessenger();
-    
+    TrentoPassiveProtonBeamLineMessenger(TrentoPassiveProtonBeamLine*);
+    ~TrentoPassiveProtonBeamLineMessenger();
+
     void SetNewValue(G4UIcommand*, G4String);
-    
-private:
 
-  // Pointer to the detector component
-  TrentoPassiveProtonBeamLine* TrentoPassiveProton;
+  private:
+    // Pointer to the detector component
+    TrentoPassiveProtonBeamLine* TrentoPassiveProton;
 
-  G4UIdirectory* changeTheBeamLineDir;
-  G4UIcmdWithAString*        changeTheBeamLineNameCmd; // Control the name of the beam line 
+    G4UIdirectory* changeTheBeamLineDir;
+    G4UIcmdWithAString* changeTheBeamLineNameCmd;  // Control the name of the beam line
 
-  G4UIdirectory* modulatorDir; // Control of the modulator 
-  G4UIdirectory* beamLineDir;  // Control of the beam line
- 
-  //G4UIdirectory* ScatteringFoilDir;
-  // Control of the first scattering foil component of the beam line
-  
-  G4UIcmdWithADoubleAndUnit* ScatteringFoilXSizeCmd;
-  // UI command to set half of the X size of the rangeShifter component of
-  // the beam line
-    
-  G4UIcmdWithAString* scatteringFoilMatCmd;
-  // UI command to set the material of the rangeShifter component of
-  // the beam line
-    
-  G4UIcmdWithADoubleAndUnit* preCollimatorXSizeCmd;
+    G4UIdirectory* modulatorDir;  // Control of the modulator
+    G4UIdirectory* beamLineDir;  // Control of the beam line
+
+    // G4UIdirectory* ScatteringFoilDir;
+    //  Control of the first scattering foil component of the beam line
+
+    G4UIcmdWithADoubleAndUnit* ScatteringFoilXSizeCmd;
+    // UI command to set half of the X size of the rangeShifter component of
+    // the beam line
+
+    G4UIcmdWithAString* scatteringFoilMatCmd;
+    // UI command to set the material of the rangeShifter component of
+    // the beam line
+
+    G4UIcmdWithADoubleAndUnit* preCollimatorXSizeCmd;
     // UI command to set half of the X size of the pre collimator component of
     // the beam line
-    
-  G4UIcmdWithADoubleAndUnit* preCollimatorXPositionCmd;
-  // UI command to set the position X of the pre collimator in
-  // the beam line
-    
-  G4UIcmdWithADoubleAndUnit* AirTubeYSizeCmd;
-  // UI command to set the position X of the pre collimator in
-  // the beam line
 
-  G4UIcmdWithADoubleAndUnit* AirTubeZSizeCmd;
-  // UI command to set outer radius of collimator
+    G4UIcmdWithADoubleAndUnit* preCollimatorXPositionCmd;
+    // UI command to set the position X of the pre collimator in
+    // the beam line
 
+    G4UIcmdWithADoubleAndUnit* AirTubeYSizeCmd;
+    // UI command to set the position X of the pre collimator in
+    // the beam line
+
+    G4UIcmdWithADoubleAndUnit* AirTubeZSizeCmd;
+    // UI command to set outer radius of collimator
 };
 #endif
-

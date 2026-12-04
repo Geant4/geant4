@@ -74,21 +74,21 @@ void G4EmMultiModel::AddModel(G4VEmModel* p)
 void G4EmMultiModel::Initialise(const G4ParticleDefinition* p, const G4DataVector& cuts)
 {
   G4EmParameters* param = G4EmParameters::Instance();
-  G4int verb = IsMaster() ? param->Verbose() : param->WorkerVerbose();
+  G4int verb = param->Verbose();
   if (verb > 0)
   {
     G4cout << "### Initialisation of EM MultiModel " << GetName() << " including following list of "
            << nModels << " models:" << G4endl;
+    for (G4int i = 0; i < nModels; ++i)
+    {
+      G4cout << "    " << (model[i])->GetName();
+    }
+    G4cout << G4endl;
   }
   for (G4int i = 0; i < nModels; ++i)
   {
-    G4cout << "    " << (model[i])->GetName();
     (model[i])->SetParticleChange(pParticleChange, GetModelOfFluctuations());
     (model[i])->Initialise(p, cuts);
-  }
-  if (verb > 0)
-  {
-    G4cout << G4endl;
   }
 }
 

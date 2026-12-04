@@ -26,8 +26,8 @@
 /// \file G4ChannelingPhysics.hh
 /// \brief Definition of the G4ChannelingPhysics class
 
-#ifndef G4ChannelingPhysics_h
-#define G4ChannelingPhysics_h 1
+#ifndef G4CHANNELINGPHYSICS_H
+#define G4CHANNELINGPHYSICS_H
 
 #include "G4VPhysicsConstructor.hh"
 #include "globals.hh"

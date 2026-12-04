@@ -26,8 +26,8 @@
 /// \file GB05SD.hh
 /// \brief Definition of the GB05SD class
 
-#ifndef GB05SD_h
-#define GB05SD_h 1
+#ifndef GB05SD_H
+#define GB05SD_H
 
 #include "G4VSensitiveDetector.hh"
 

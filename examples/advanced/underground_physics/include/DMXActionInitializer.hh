@@ -27,8 +27,8 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-#ifndef DMXActionInitializer_h
-#define DMXActionInitializer_h 1
+#ifndef DMXACTIONINITIALIZER_H
+#define DMXACTIONINITIALIZER_H
 
 #include "G4VUserActionInitialization.hh"
 #include "globals.hh"
@@ -37,17 +37,14 @@
 
 class DMXActionInitializer : public G4VUserActionInitialization
 {
-public:
+  public:
+    DMXActionInitializer();
+    ~DMXActionInitializer() { ; };
 
-  DMXActionInitializer();
-  ~DMXActionInitializer(){;};
-  
-  void Build() const;
-  void BuildForMaster() const;
-  
+    void Build() const;
+    void BuildForMaster() const;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 #endif
-

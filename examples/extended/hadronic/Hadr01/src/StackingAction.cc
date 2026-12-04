@@ -69,21 +69,25 @@ G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track* aTrac
 {
   G4ClassificationOfNewTrack status = fUrgent;
 
-  if (aTrack->GetTrackStatus() == fAlive) {
+  if (aTrack->GetTrackStatus() == fAlive)
+  {
     fHistoManager->ScoreNewTrack(aTrack);
   }
 
   const G4ParticleDefinition* part = aTrack->GetDefinition();
 
-  if (fHistoManager->GetVerbose() > 1) {
+  if (fHistoManager->GetVerbose() > 1)
+  {
     G4cout << "Track #" << aTrack->GetTrackID() << " of " << part->GetParticleName()
            << " E(MeV)= " << aTrack->GetKineticEnergy() / MeV
            << " produced by Track ID= " << aTrack->GetParentID() << G4endl;
   }
 
   // stack or delete secondaries
-  if (aTrack->GetTrackID() > 1) {
-    if (fKillSecondary || fParticle == part) {
+  if (aTrack->GetTrackID() > 1)
+  {
+    if (fKillSecondary || fParticle == part)
+    {
       status = fKill;
     }
   }

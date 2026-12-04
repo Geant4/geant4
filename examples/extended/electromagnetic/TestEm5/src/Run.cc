@@ -69,6 +69,10 @@ void Run::Merge(const G4Run* run)
   //
   fEnergyDeposit += localRun->fEnergyDeposit;
   fEnergyDeposit2 += localRun->fEnergyDeposit2;
+  fEnergyTransmitted += localRun->fEnergyTransmitted;
+  fEnergyTransmitted2 += localRun->fEnergyTransmitted2;
+  fEnergyReflected += localRun->fEnergyReflected;
+  fEnergyReflected2 += localRun->fEnergyReflected2;
   fTrakLenCharged += localRun->fTrakLenCharged;
   fTrakLenCharged2 += localRun->fTrakLenCharged2;
   fTrakLenNeutral += localRun->fTrakLenNeutral;
@@ -124,6 +128,29 @@ void Run::EndOfRun()
   else
     rmsEdep = 0.;
 
+  fEnergyTransmitted /= TotNbofEvents;
+  fEnergyTransmitted2 /= TotNbofEvents;
+  G4double rmsEtrans = fEnergyTransmitted2 - fEnergyTransmitted * fEnergyTransmitted;
+  if (rmsEtrans > 0.)
+    rmsEtrans = std::sqrt(rmsEtrans / TotNbofEvents);
+  else
+    rmsEtrans = 0.;
+
+  fEnergyReflected /= TotNbofEvents;
+  fEnergyReflected2 /= TotNbofEvents;
+  G4double rmsErefl = fEnergyReflected2 - fEnergyReflected * fEnergyReflected;
+  if (rmsErefl > 0.)
+    rmsErefl = std::sqrt(rmsErefl / TotNbofEvents);
+  else
+    rmsErefl = 0.;
+
+  G4double etot = fEnergyDeposit + fEnergyTransmitted + fEnergyReflected;
+  // Compare deposited energy plus kinetic-energy leakage with beam kinetic energy.
+  // Rest-mass conversion, such as positron annihilation, can give a nonzero
+  // residual with this convention; no rest-energy correction is applied.
+  G4double de = (fEkin > 0.0) ? 1.0 - EnergyBalance / fEkin : 0.0;
+  G4double percentOfPrimary = (fEkin > 0.0) ? 100. / fEkin : 0.;
+
   fTrakLenCharged /= TotNbofEvents;
   fTrakLenCharged2 /= TotNbofEvents;
   G4double rmsTLCh = fTrakLenCharged2 - fTrakLenCharged * fTrakLenCharged;
@@ -169,14 +196,17 @@ void Run::EndOfRun()
   reflect[1] = 100. * fReflect[1] / TotNbofEvents;
 
   G4double rmsMsc = 0., tailMsc = 0.;
-  if (fMscEntryCentral > 0) {
+  if (fMscEntryCentral > 0)
+  {
     fMscProjecTheta /= fMscEntryCentral;
     fMscProjecTheta2 /= fMscEntryCentral;
     rmsMsc = fMscProjecTheta2 - fMscProjecTheta * fMscProjecTheta;
-    if (rmsMsc > 0.) {
+    if (rmsMsc > 0.)
+    {
       rmsMsc = std::sqrt(rmsMsc);
     }
-    if (fTransmit[1] > 0.0) {
+    if (fTransmit[1] > 0.0)
+    {
       tailMsc = 100. - (100. * fMscEntryCentral) / (2 * fTransmit[1]);
     }
   }
@@ -206,7 +236,8 @@ void Run::EndOfRun()
 
   G4EmCalculator emCalculator;
   G4double dEdxTable = 0., dEdxFull = 0.;
-  if (fParticle->GetPDGCharge() != 0.) {
+  if (fParticle->GetPDGCharge() != 0.)
+  {
     dEdxTable = emCalculator.GetDEDX(fEkin, fParticle, material);
     dEdxFull = emCalculator.ComputeTotalDEDX(fEkin, fParticle, material);
   }
@@ -233,6 +264,21 @@ void Run::EndOfRun()
          << G4BestUnit(fEnergyDeposit, "Energy") << " +- " << G4BestUnit(rmsEdep, "Energy")
          << G4endl;
 
+  G4cout << "\n Total energy transmitted per event = " << G4BestUnit(fEnergyTransmitted, "Energy")
+         << " +- " << G4BestUnit(rmsEtrans, "Energy") << G4endl;
+
+  G4cout << "\n Total energy reflected per event = " << G4BestUnit(fEnergyReflected, "Energy")
+         << " +- " << G4BestUnit(rmsErefl, "Energy") << G4endl;
+  // ******************************************************************
+  G4cout << "\n Energy deposit + energy transmitted + energy reflected = "
+         << G4BestUnit(etot, "Energy") << G4endl;
+
+  G4cout << "\n Energy transmitted in % of the primary energy = "
+         << percentOfPrimary * fEnergyTransmitted << " +- " << percentOfPrimary * rmsEtrans
+         << G4endl;
+  G4cout << "\n Energy reflected   in % of the primary energy = "
+         << percentOfPrimary * fEnergyReflected << " +- " << percentOfPrimary * rmsErefl << G4endl;
+
   G4cout << "\n -----> Mean dE/dx = " << meandEdx / (MeV / cm) << " MeV/cm"
          << "\t(" << stopPower / (MeV * cm2 / g) << " MeV*cm2/g)" << G4endl;
 
@@ -248,7 +294,8 @@ void Run::EndOfRun()
          << "   secondaries = " << G4BestUnit(fEnergyLeak[1], "Energy") << " +- "
          << G4BestUnit(rmsEl1, "Energy") << G4endl;
 
-  G4cout << " Energy balance :  edep + eleak = " << G4BestUnit(EnergyBalance, "Energy") << G4endl;
+  G4cout << " Energy balance : Etot = edep + eleak = " << G4BestUnit(EnergyBalance, "Energy")
+         << ";   1 - Etot/Ebeam = " << de << G4endl;
 
   G4cout << "\n Total track length (charged) in absorber per event = "
          << G4BestUnit(fTrakLenCharged, "Length") << " +- " << G4BestUnit(rmsTLCh, "Length")

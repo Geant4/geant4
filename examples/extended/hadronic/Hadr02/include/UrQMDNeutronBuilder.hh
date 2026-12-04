@@ -36,8 +36,8 @@
 //
 //----------------------------------------------------------------------------
 //
-#ifndef UrQMDNeutronBuilder_h
-#define UrQMDNeutronBuilder_h 1
+#ifndef URQMDNEUTRONBUILDER_H
+#define URQMDNEUTRONBUILDER_H
 
 #include "G4HadronElasticProcess.hh"
 #include "G4HadronInelasticProcess.hh"

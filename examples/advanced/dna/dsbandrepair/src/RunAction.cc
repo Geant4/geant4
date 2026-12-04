@@ -28,68 +28,70 @@
 /// \brief Implementation of the RunAction class
 
 #include "RunAction.hh"
-#include "G4Run.hh"
+
 #include "Analysis.hh"
 #include "DetectorConstruction.hh"
+
 #include "G4DNAChemistryManager.hh"
 #include "G4Filesystem.hh"
+#include "G4Run.hh"
 #ifdef USE_MPI
-#include "G4MPImanager.hh"
+#  include "G4MPImanager.hh"
 #endif
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 RunAction::RunAction() : G4UserRunAction()
 {
-    auto myana = Analysis::GetAnalysis();
-    myana->Book();
+  auto myana = Analysis::GetAnalysis();
+  myana->Book();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void RunAction::BeginOfRunAction(const G4Run*)
 {
-    Analysis* myana = Analysis::GetAnalysis();
-    if (gRunMode == RunningMode::Phys) {
-        std::ostringstream fname;
-        G4String slash = "";
+  Analysis* myana = Analysis::GetAnalysis();
+  if (gRunMode == RunningMode::Phys)
+  {
+    std::ostringstream fname;
+    G4String slash = "";
 #if defined(_WIN32) || defined(WIN32)
-        slash= "\\";
+    slash = "\\";
 #else
-        G4String slashu = "/";
-        slash = slashu;
+    G4String slashu = "/";
+    slash = slashu;
 #endif
 
 #ifdef USE_MPI
-        G4int rank = G4MPImanager::GetManager()->GetRank();
-        fname<<myana->GetPhysOutFolderName()<<slash<<"phys_output"<<"_rank"<<rank;
+    G4int rank = G4MPImanager::GetManager()->GetRank();
+    fname << myana->GetPhysOutFolderName() << slash << "phys_output" << "_rank" << rank;
 #else
-        fname<<myana->GetPhysOutFolderName()<<slash<<"phys_output";
+    fname << myana->GetPhysOutFolderName() << slash << "phys_output";
 #endif
-        myana->SetFileName(fname.str());
-        myana->OpenFile();
-    }
+    myana->SetFileName(fname.str());
+    myana->OpenFile();
+  }
 
-    if (gRunMode == RunningMode::Chem) {
-        myana->OpenFile(myana->GetChemOutFolderName());
-    }
+  if (gRunMode == RunningMode::Chem)
+  {
+    myana->OpenFile(myana->GetChemOutFolderName());
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void RunAction::EndOfRunAction(const G4Run*)
-{   
-    WriteNtuple();
+{
+  WriteNtuple();
 }
-
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
 
 void RunAction::WriteNtuple()
 {
-    Analysis* myana = Analysis::GetAnalysis();
-    myana-> Save();
-	myana-> Close();
+  Analysis* myana = Analysis::GetAnalysis();
+  myana->Save();
+  myana->Close();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo....
-

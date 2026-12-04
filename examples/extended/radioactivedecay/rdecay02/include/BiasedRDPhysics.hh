@@ -26,8 +26,8 @@
 /// \file BiasedRDPhysics.hh
 /// \brief Definition of the BiasedRDPhysics class
 
-#ifndef BiasedRDPhysics_h
-#define BiasedRDPhysics_h 1
+#ifndef BIASEDRDPHYSICS_H
+#define BIASEDRDPHYSICS_H
 
 #include "G4VPhysicsConstructor.hh"
 

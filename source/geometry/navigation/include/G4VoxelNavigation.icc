@@ -120,10 +120,20 @@ inline G4bool G4VoxelNavigation::LevelLocate(G4NavigationHistory& history,
   //
   // Search daughters in volume
   //
+  const G4int nDaughters = G4int(targetLogical->GetNoDaughters());
 
   for (auto sampleNo = targetNoDaughters - 1; sampleNo >= 0; sampleNo--)
   {
-    samplePhysical = targetLogical->GetDaughter(targetVoxelNode->GetVolume(sampleNo));
+    G4int daughterIdx = targetVoxelNode->GetVolume(sampleNo);
+
+    if (daughterIdx < 0 || daughterIdx >= nDaughters)
+    {
+      const G4ThreeVector localPt = history.GetTopTransform().TransformPoint(globalPoint);
+      ReportOutOfRangeIndex("G4VoxelNavigation::LevelLocate", daughterIdx, targetPhysical,
+                            targetVoxelNode, sampleNo, localPt, history, targetVoxelHeader);
+    }
+
+    samplePhysical = targetLogical->GetDaughter(daughterIdx);
     if (samplePhysical != blockedVol)
     {
       // Setup history

@@ -26,8 +26,8 @@
 /// \file G4MonopolePhysicsMessenger.hh
 /// \brief Definition of the G4MonopolePhysicsMessenger class
 
-#ifndef G4MonopolePhysicsMessenger_h
-#define G4MonopolePhysicsMessenger_h 1
+#ifndef G4MONOPOLEPHYSICSMESSENGER_H
+#define G4MONOPOLEPHYSICSMESSENGER_H
 
 #include "G4UImessenger.hh"
 #include "globals.hh"

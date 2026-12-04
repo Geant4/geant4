@@ -1,9 +1,32 @@
 # Example gorad History
 
 See `CONTRIBUTING.rst` for details of **required** info/format for each entry,
-which **must** added in reverse chronological order (newest at the top). It must **not**
-be used as a substitute for writing good git commit messages!
+which **must** added in reverse chronological order (newest at the top).
+It must **not** be used as a substitute for writing good git commit messages!
 
+-------------------------------------------------------------------------------
+
+## 2026-11-11 Makoto Asai (gorad-V11-04-02)
+- Fix the size and location of the probe in Iodine125.mac.
+- Make /process/had/rdm/thresholdForVeryLongDecayTime command applied only if
+  Radioactive Decay Module is used.
+- Convert README to README.md and update.
+
+## 2026-11-04 Makoto Asai (gorad-V11-04-01)
+- Introducing new functionalities
+  - In addition to spherical biasing volume, cuboid biasing volume is available
+  - For spherical biasing volume, option of biasing outward is added
+  - A primitive scorer to record a phase-space file is added with corresponding
+    UI commands
+  - Two primary particle generation options added (Beam line, radioactive volume)
+  - Add a new macro file of Iodine125 brachytherapy seed to demonstrate recording
+    phase-space file and radioactive volume source
+- Some code clean-up and update CMakeLists.txt
+
+## 2026-09-22 Makoto Asai (gorad-V11-04-00)
+- GRPrimGenActionMessenger.cc
+  - Avoid invoking G4Tokenizer () operator more than once in one line. It causes
+    the order of tokens unpredictably reordered.
 
 ## 2023-11-15 I. Hrivnacova (gorad-V11-01-01)
 - Updated vis.mac:
@@ -72,5 +95,3 @@ September 23rd, 2020  Makoto Asai  (gorad-V10-06-01)
 
 September 8th, 2020  Makoto Asai  (gorad-V10-06-00)
 - First introduction of Gorad.
-
-

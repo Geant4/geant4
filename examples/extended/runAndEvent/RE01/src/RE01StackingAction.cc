@@ -56,11 +56,12 @@ RE01StackingAction::~RE01StackingAction()
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-G4ClassificationOfNewTrack RE01StackingAction ::ClassifyNewTrack(const G4Track* aTrack)
+G4ClassificationOfNewTrack RE01StackingAction::ClassifyNewTrack(const G4Track* aTrack)
 {
   G4ClassificationOfNewTrack classification = fUrgent;
 
-  if (fStage == 0) {
+  if (fStage == 0)
+  {
     RE01TrackInformation* trackInfo;
     if (aTrack->GetTrackStatus() == fSuspend)  // Track reached to calorimeter
     {
@@ -89,10 +90,12 @@ G4VHitsCollection* RE01StackingAction::GetCalCollection()
 {
   G4SDManager* SDMan = G4SDManager::GetSDMpointer();
   G4RunManager* runMan = G4RunManager::GetRunManager();
-  if (fCalorimeterHitsColID < 0) {
+  if (fCalorimeterHitsColID < 0)
+  {
     fCalorimeterHitsColID = SDMan->GetCollectionID("calCollection");
   }
-  if (fCalorimeterHitsColID >= 0) {
+  if (fCalorimeterHitsColID >= 0)
+  {
     const G4Event* currentEvent = runMan->GetCurrentEvent();
     G4HCofThisEvent* HCE = currentEvent->GetHCofThisEvent();
     return HCE->GetHC(fCalorimeterHitsColID);
@@ -104,13 +107,15 @@ G4VHitsCollection* RE01StackingAction::GetCalCollection()
 void RE01StackingAction::NewStage()
 {
   // G4cout << "+++++++++++ Stage " << fStage << G4endl;
-  if (fStage == 0) {
+  if (fStage == 0)
+  {
     // display trajetory information in the tracking region
     G4cout << G4endl;
     G4cout << "Tracks in tracking region have been processed. -- Stage 0 over." << G4endl;
     G4cout << G4endl;
   }
-  else {
+  else
+  {
     // display calorimeter information caused by a "source" track
     // in the tracker region
     //    G4cout << G4endl;
@@ -118,15 +123,19 @@ void RE01StackingAction::NewStage()
     //           << "in tracker region is over." << G4endl;
     //    G4cout << G4endl;
     RE01CalorimeterHitsCollection* CHC = (RE01CalorimeterHitsCollection*)GetCalCollection();
-    if (CHC) {
+    if (CHC)
+    {
       int n_hit = CHC->entries();
       G4double totE = 0;
       G4int n_hitByATrack = 0;
-      for (int i = 0; i < n_hit; i++) {
+      for (int i = 0; i < n_hit; i++)
+      {
         G4double edepByATrack = (*CHC)[i]->GetEdepByATrack();
-        if (edepByATrack > 0.) {
+        if (edepByATrack > 0.)
+        {
           totE += edepByATrack;
-          if (n_hitByATrack == 0) {
+          if (n_hitByATrack == 0)
+          {
             (*CHC)[i]->GetTrackInformation()->Print();
           }
           n_hitByATrack++;
@@ -135,7 +144,8 @@ void RE01StackingAction::NewStage()
           (*CHC)[i]->ClearEdepByATrack();
         }
       }
-      if (n_hitByATrack > 0) {
+      if (n_hitByATrack > 0)
+      {
         G4cout << "###  Total energy deposition in calorimeter by a source track in "
                << n_hitByATrack << " cells : " << totE / GeV << " (GeV)" << G4endl;
         G4cout << G4endl;
@@ -143,7 +153,8 @@ void RE01StackingAction::NewStage()
     }
   }
 
-  if (stackManager->GetNUrgentTrack()) {
+  if (stackManager->GetNUrgentTrack())
+  {
     // Transfer all tracks in Urgent stack to Waiting stack, since all tracks
     // in Waiting stack have already been transfered to Urgent stack before
     // invokation of this method.

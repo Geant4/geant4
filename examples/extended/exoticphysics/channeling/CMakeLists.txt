@@ -1,4 +1,4 @@
-#---Adding all channeling examples subdirectories explicitly 
+#---Adding all channeling examples subdirectories explicitly
 
 cmake_minimum_required(VERSION 3.16...3.27)
 

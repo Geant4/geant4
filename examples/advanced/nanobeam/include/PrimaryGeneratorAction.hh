@@ -26,19 +26,18 @@
 // Please cite the following paper if you use this software
 // Nucl.Instrum.Meth.B260:20-27, 2007
 
-#ifndef PrimaryGeneratorAction_h
-#define PrimaryGeneratorAction_h 1
-
-#include <CLHEP/Matrix/Matrix.h>
-
-#include "Randomize.hh"
-
-#include "G4VUserPrimaryGeneratorAction.hh"
-#include "G4ParticleGun.hh"
-#include "G4ParticleTable.hh"
-#include "G4Event.hh"
+#ifndef PRIMARYGENERATORACTION_H
+#define PRIMARYGENERATORACTION_H
 
 #include "DetectorConstruction.hh"
+
+#include "G4Event.hh"
+#include "G4ParticleGun.hh"
+#include "G4ParticleTable.hh"
+#include "G4VUserPrimaryGeneratorAction.hh"
+#include "Randomize.hh"
+
+#include <CLHEP/Matrix/Matrix.h>
 
 class PrimaryGeneratorMessenger;
 
@@ -46,37 +45,35 @@ class PrimaryGeneratorMessenger;
 
 class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
-public:
+  public:
+    PrimaryGeneratorAction(DetectorConstruction*);
+    ~PrimaryGeneratorAction();
 
-  PrimaryGeneratorAction(DetectorConstruction*);    
-  ~PrimaryGeneratorAction();
-  
-  void GeneratePrimaries(G4Event*);
+    void GeneratePrimaries(G4Event*);
 
-  G4ParticleGun* GetParticleGun() {return fParticleGun;};
-  
-  void SetEmission (G4int);
+    G4ParticleGun* GetParticleGun() { return fParticleGun; };
 
-  CLHEP::HepMatrix GetMatrix(){return fBeamMatrix;};
-  
-  G4int fEmission;
- 
-private:
-  
-  G4double XYofAngle(G4double);	
-  
-  G4ParticleGun* fParticleGun;
-  
-  DetectorConstruction* fDetector;
-  
-  PrimaryGeneratorMessenger* fGunMessenger;     
-  
-  G4double fAngleMax;
-  
-  G4bool fShoot;
-  
-  // Matrix
-  CLHEP::HepMatrix fBeamMatrix;	
+    void SetEmission(G4int);
+
+    CLHEP::HepMatrix GetMatrix() { return fBeamMatrix; };
+
+    G4int fEmission;
+
+  private:
+    G4double XYofAngle(G4double);
+
+    G4ParticleGun* fParticleGun;
+
+    DetectorConstruction* fDetector;
+
+    PrimaryGeneratorMessenger* fGunMessenger;
+
+    G4double fAngleMax;
+
+    G4bool fShoot;
+
+    // Matrix
+    CLHEP::HepMatrix fBeamMatrix;
 };
 
 #endif

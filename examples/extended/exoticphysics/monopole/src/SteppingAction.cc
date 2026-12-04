@@ -47,7 +47,8 @@ SteppingAction::~SteppingAction() {}
 void SteppingAction::UserSteppingAction(const G4Step* aStep)
 {
   G4double edep = aStep->GetTotalEnergyDeposit();
-  if (edep <= 0.) {
+  if (edep <= 0.)
+  {
     return;
   }
 

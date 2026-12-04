@@ -1,15 +1,15 @@
 # Macro file for example B2
-# 
+#
 # Can be run in batch, without graphic
 # or interactively: Idle> /control/execute run1.mac
 #
-# Change the default number of workers (in multi-threading mode) 
+# Change the default number of workers (in multi-threading mode)
 #/run/numberOfThreads 4
 #
 # Initialize kernel
 /run/initialize
 #
-# Default kinematics: 
+# Default kinematics:
 # proton 3 GeV in direction (0.,0.,1.)
 # 1 event with tracking/verbose
 #
@@ -27,7 +27,7 @@
 /B2/det/setTargetMaterial G4_WATER
 /B2/det/setChamberMaterial G4_Ar
 /run/beamOn 3
-# 
+#
 # set a magnetic field and max allowed step length
 # 3 event with printing hits
 #

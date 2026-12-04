@@ -47,8 +47,9 @@
 ////////////////////////////////////////////////////////////////////
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-RE02NestedPhantomParameterisation ::RE02NestedPhantomParameterisation(
-  const G4ThreeVector& voxelSize, G4int nz, std::vector<G4Material*>& mat)
+RE02NestedPhantomParameterisation::RE02NestedPhantomParameterisation(const G4ThreeVector& voxelSize,
+                                                                     G4int nz,
+                                                                     std::vector<G4Material*>& mat)
   : G4VNestedParameterisation(),
     fdX(voxelSize.x()),
     fdY(voxelSize.y()),
@@ -62,7 +63,8 @@ RE02NestedPhantomParameterisation ::RE02NestedPhantomParameterisation(
   // of voxles.
   fpZ.clear();
   G4double zp;
-  for (G4int iz = 0; iz < fNz; iz++) {
+  for (G4int iz = 0; iz < fNz; iz++)
+  {
     zp = (-fNz + 1 + 2 * iz) * fdZ;
     fpZ.push_back(zp);
   }
@@ -78,9 +80,9 @@ RE02NestedPhantomParameterisation::~RE02NestedPhantomParameterisation()
 //
 // Material assignment to geometry.
 //
-G4Material* RE02NestedPhantomParameterisation ::ComputeMaterial(G4VPhysicalVolume* /*currentVol*/,
-                                                                const G4int copyNo,
-                                                                const G4VTouchable* parentTouch)
+G4Material* RE02NestedPhantomParameterisation::ComputeMaterial(G4VPhysicalVolume* /*currentVol*/,
+                                                               const G4int copyNo,
+                                                               const G4VTouchable* parentTouch)
 {
   if (parentTouch == 0)
     return fMat[0];  // protection for initialization and
@@ -125,8 +127,8 @@ G4Material* RE02NestedPhantomParameterisation::GetMaterial(G4int i) const
 //
 // Transformation of voxels.
 //
-void RE02NestedPhantomParameterisation ::ComputeTransformation(const G4int copyNo,
-                                                               G4VPhysicalVolume* physVol) const
+void RE02NestedPhantomParameterisation::ComputeTransformation(const G4int copyNo,
+                                                              G4VPhysicalVolume* physVol) const
 {
   G4ThreeVector position(0., 0., fpZ[copyNo]);
   physVol->SetTranslation(position);
@@ -136,8 +138,8 @@ void RE02NestedPhantomParameterisation ::ComputeTransformation(const G4int copyN
 //
 // Dimensions are always same in this RE02 example.
 //
-void RE02NestedPhantomParameterisation ::ComputeDimensions(G4Box& box, const G4int,
-                                                           const G4VPhysicalVolume*) const
+void RE02NestedPhantomParameterisation::ComputeDimensions(G4Box& box, const G4int,
+                                                          const G4VPhysicalVolume*) const
 {
   box.SetXHalfLength(fdX);
   box.SetYHalfLength(fdY);

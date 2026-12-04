@@ -73,7 +73,8 @@ void EventAction::EndOfEventAction(const G4Event* event)
   //
   auto eventID = event->GetEventID();
   auto printModulo = G4RunManager::GetRunManager()->GetPrintProgress();
-  if ((printModulo > 0) && (eventID % printModulo == 0)) {
+  if ((printModulo > 0) && (eventID % printModulo == 0))
+  {
     G4cout << "   Absorber: total energy: " << std::setw(7) << G4BestUnit(fEnergyAbs, "Energy")
            << "       total track length: " << std::setw(7) << G4BestUnit(fTrackLAbs, "Length")
            << G4endl << "        Gap: total energy: " << std::setw(7)

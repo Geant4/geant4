@@ -26,13 +26,12 @@
 /// \file DriftChamberSD.hh
 /// \brief Definition of the B5::DriftChamberSD class
 
-#ifndef B5DriftChamberSD_h
-#define B5DriftChamberSD_h 1
-
-#include "G4VSensitiveDetector.hh"
+#ifndef B5DRIFTCHAMBERSD_H
+#define B5DRIFTCHAMBERSD_H
 
 #include "DriftChamberHit.hh"
 
+#include "G4VSensitiveDetector.hh"
 #include "globals.hh"
 
 class G4Step;

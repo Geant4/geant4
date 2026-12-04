@@ -33,43 +33,39 @@
 // Comments
 //
 //                  Underground Advanced
-//               by A. Howard and H. Araujo 
+//               by A. Howard and H. Araujo
 //                    (27th November 2001)
 //
 // PmtSD (sensitive detector) header
 // --------------------------------------------------------------
 
-#ifndef DMXPmtSD_h
-#define DMXPmtSD_h 1
+#ifndef DMXPMTSD_H
+#define DMXPMTSD_H
 
-
+#include "DMXPmtHit.hh"
 
 #include "G4VSensitiveDetector.hh"
 #include "globals.hh"
 
-#include "DMXPmtHit.hh"
-
 class G4Step;
 class G4HCofThisEvent;
 
-class DMXPmtSD : public G4VSensitiveDetector {
+class DMXPmtSD : public G4VSensitiveDetector
+{
+  public:
+    DMXPmtSD(G4String);
+    ~DMXPmtSD();
 
-   public:
-  
-     DMXPmtSD(G4String);
-     ~DMXPmtSD();
-  
-     void Initialize(G4HCofThisEvent*);
-     G4bool ProcessHits(G4Step*,G4TouchableHistory*);
-     void EndOfEvent(G4HCofThisEvent*);
-     void clear();
-     void DrawAll();
-     void PrintAll();
-  
+    void Initialize(G4HCofThisEvent*);
+    G4bool ProcessHits(G4Step*, G4TouchableHistory*);
+    void EndOfEvent(G4HCofThisEvent*);
+    void clear();
+    void DrawAll();
+    void PrintAll();
+
   private:
-  
-     DMXPmtHitsCollection* pmtCollection;
-     G4int HitID;
+    DMXPmtHitsCollection* pmtCollection;
+    G4int HitID;
 };
 
 #endif

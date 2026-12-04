@@ -218,7 +218,9 @@ void G4EmDNABuilder::ConstructStandardEmPhysics(const G4double emin_elec,
     {
       msc_model_el = new G4UrbanMscModel();
     }
-    msc_model_el->SetActivationLowEnergyLimit(highEnergyElastic);
+    // Claude fix to avoid msc active in option 4 above 1 MeV
+    // msc_model_el->SetActivationLowEnergyLimit(highEnergyElastic);
+    msc_model_el->SetActivationLowEnergyLimit(std::max(highEnergyElastic, emin_elec));
 
     msc_el->SetEmModel(msc_model_el);
     ph->RegisterProcess(msc_el, elec);

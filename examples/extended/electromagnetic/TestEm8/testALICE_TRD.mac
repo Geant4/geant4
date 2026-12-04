@@ -1,7 +1,7 @@
 #
 # Macro file for the initialization phase of "TestEm8.cc"
 #
-# It creates the default geometry (simple absorber cylinder )        
+# It creates the default geometry (simple absorber cylinder )
 #
 /control/verbose 2
 /control/cout/ignoreThreadsExcept 0
@@ -27,10 +27,10 @@
 #
 # normalisation of energy is done for PAI model at 3 GeV/c
 /testem/phys/setNbinsE  100
-/testem/phys/setMaxE    0.25 MeV  
+/testem/phys/setMaxE    0.25 MeV
 /testem/phys/setEnergyPerChannel 1.0 keV
 /testem/phys/setNbinsCl 100
-/testem/phys/setMaxCl   2500  
+/testem/phys/setMaxCl   2500
 /testem/phys/setNormFactor 0.3686
 /testem/phys/setEnergySmear 1 keV
 #
@@ -42,7 +42,7 @@
 #
 #/run/particle/dumpCutValues
 #
-/testem/stepmax   17.2 mm
+/testem/stepMax   17.2 mm
 #
 /gun/direction 0. 0.258819 0.965926
 #

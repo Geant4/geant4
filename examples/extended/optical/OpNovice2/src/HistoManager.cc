@@ -111,7 +111,8 @@ void HistoManager::Book()
   // 26
   analysisMan->CreateH1("Spike reflection", "Spike reflected photons", n, xmn, xmx);
 
-  for (G4int i = 0; i < analysisMan->GetNofH1s(); ++i) {
+  for (G4int i = 0; i < analysisMan->GetNofH1s(); ++i)
+  {
     analysisMan->SetH1Activation(i, false);
   }
 }

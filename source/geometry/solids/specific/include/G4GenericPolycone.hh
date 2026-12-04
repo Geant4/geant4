@@ -56,6 +56,9 @@
 #  include "G4PolyconeSide.hh"
 #  include "G4VCSGfaceted.hh"
 
+#  include <memory>
+#  include <vector>
+
 class G4EnclosingCylinder;
 class G4ReduciblePolygon;
 class G4VCSGface;
@@ -106,8 +109,13 @@ class G4GenericPolycone : public G4VCSGfaceted
      * solids, as defined in the base class G4VSolid.
      */
     EInside Inside(const G4ThreeVector& p) const override;
+    G4ThreeVector SurfaceNormal(const G4ThreeVector& p) const override;
     G4double DistanceToIn(const G4ThreeVector& p, const G4ThreeVector& v) const override;
     G4double DistanceToIn(const G4ThreeVector& p) const override;
+    G4double DistanceToOut(const G4ThreeVector& p, const G4ThreeVector& v,
+                           const G4bool calcNorm = false, G4bool* validNorm = nullptr,
+                           G4ThreeVector* n = nullptr) const override;
+    G4double DistanceToOut(const G4ThreeVector& p) const override;
     void BoundingLimits(G4ThreeVector& pMin, G4ThreeVector& pMax) const override;
     G4bool CalculateExtent(const EAxis pAxis, const G4VoxelLimits& pVoxelLimit,
                            const G4AffineTransform& pTransform, G4double& pmin,
@@ -187,16 +195,36 @@ class G4GenericPolycone : public G4VCSGfaceted
      */
     void SetSurfaceElements() const;
 
+    /**
+     * RZ section auxiliary methods for fast retrieval.
+     */
+    void BuildRZIndex(G4bool profileIsConvex = false);
+    EInside PhiState(const G4ThreeVector& p) const;
+    G4double DistanceToPhiBoundary(const G4ThreeVector& p, G4ThreeVector* normal = nullptr) const;
+    EInside InsideRZOnly(const G4ThreeVector& p) const;
+    inline EInside InsideRZ(const G4ThreeVector& p) const;
+    inline G4double DistanceToRZ(const G4ThreeVector& p, G4bool outgoing) const;
+    G4ThreeVector SurfaceNormalRZ(const G4ThreeVector& p) const;
+
   private:
+
+    using RZSection = G4RZSection;
 
     /** Original parameters. */
     G4double startPhi;  // Starting phi value (0 < phiStart < 2pi)
     G4double endPhi;  // end phi value (0 < endPhi-phiStart < 2pi)
     G4bool phiIsOpen = false;  // true if there is a phi segment
+    G4double fSinStartPhi = 0.;
+    G4double fCosStartPhi = 1.;
+    G4double fSinEndPhi = 0.;
+    G4double fCosEndPhi = 1.;
     G4int numCorner;  // number RZ points
     G4PolyconeSideRZ* corners = nullptr;  // corner r,z points
 
     G4EnclosingCylinder* enclosingCylinder = nullptr;  // Our quick test
+    G4bool fRZConvex = false;
+    std::vector<RZSection> fRZSection;
+    std::unique_ptr<G4ZCandidateData> fRZVoxel;
 
     struct surface_element
     {

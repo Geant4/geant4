@@ -68,27 +68,34 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   // 3. Boundary between wall inner layer (innerWall) and Target, i.e.
   // interaction energy of the particle.
 
-  if (step->GetTrack()->GetParticleDefinition()->GetParticleName() == "alpha") {
+  if (step->GetTrack()->GetParticleDefinition()->GetParticleName() == "alpha")
+  {
     // 1. and 2. - particle crossing the boundary between World volume
-    if (step->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "worldPhys") {
+    if (step->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "worldPhys")
+    {
       auto physVol = step->GetPostStepPoint()->GetPhysicalVolume();
       // the above may be a null pointer as the particle can leave world, so it
       // has to be tested:
-      if (physVol) {
+      if (physVol)
+      {
         // 1. to Mylar wall
-        if (physVol->GetName() == "wallPhys") {
+        if (physVol->GetName() == "wallPhys")
+        {
           fEventAction->RecordInitialEnergy(step->GetTrack()->GetKineticEnergy());
         }
         // 2. to silicon detector
-        if (physVol->GetName() == "enDetPhys") {
+        if (physVol->GetName() == "enDetPhys")
+        {
           fEventAction->RecordFinalEnergy(step->GetTrack()->GetKineticEnergy());
         }
       }
     }
 
     // 3. - particle crossing the boundary from wall inner layer to the target
-    if (step->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "innerWallPhys") {
-      if (step->GetPostStepPoint()->GetPhysicalVolume()->GetName() == "targetPhys") {
+    if (step->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "innerWallPhys")
+    {
+      if (step->GetPostStepPoint()->GetPhysicalVolume()->GetName() == "targetPhys")
+      {
         fEventAction->RecordInteractionEnergy(step->GetTrack()->GetKineticEnergy());
       }
     }
@@ -97,8 +104,10 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
   // ////////////////////////////////////////
   // counting individual ionization acts
   // only ionisations in the target will be recorded
-  if (step->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "targetPhys") {
-    if (step->GetTotalEnergyDeposit() != 0) {
+  if (step->GetPreStepPoint()->GetPhysicalVolume()->GetName() == "targetPhys")
+  {
+    if (step->GetTotalEnergyDeposit() != 0)
+    {
       G4String process_name = step->GetPostStepPoint()->GetProcessDefinedStep()->GetProcessName();
 
       // counting ionisations caused only by electrons and alpha particles:

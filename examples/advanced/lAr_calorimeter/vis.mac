@@ -68,12 +68,9 @@
 # For file-based drivers, use this to create an empty detector view:
 #/vis/viewer/flush
 #
-# set magnetic field for visualization only, and limit 
+# set magnetic field for visualization only, and limit
 # the step for a proper visualization of the tracjectories
 #
 #/calor/setField 4 tesla
 #/tracking/stepMax 1 m
 #/tracking/stepMax 0.25 cm
-
-
-
