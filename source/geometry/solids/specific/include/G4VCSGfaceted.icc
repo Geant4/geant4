@@ -512,21 +512,28 @@ inline EInside G4VCSGfaceted::PhiState(G4bool phiIsOpen, G4double startPhi, G4do
   {
     return kInside;
   }
-  if (p.x() == 0. && p.y() == 0.)
+  const G4double tol = 0.5 * kCarTolerance;
+  const G4double rho2 = p.x() * p.x() + p.y() * p.y();
+  if (rho2 <= tol * tol)
   {
     return kSurface;
   }
-  const G4double tol = 0.5 * kCarTolerance;
   const G4double crossStart = cStart * p.y() - sStart * p.x();
   const G4double crossEnd = p.x() * sEnd - p.y() * cEnd;
-  const G4bool shortSection = (endPhi - startPhi) <= CLHEP::pi;
-  const G4bool inside = shortSection ? (crossStart >= -tol && crossEnd >= -tol)
-                                     : (crossStart >= -tol || crossEnd >= -tol);
-  if (!inside)
+  const G4double dotStart = p.x() * cStart + p.y() * sStart;
+  const G4double dotEnd = p.x() * cEnd + p.y() * sEnd;
+  if ((dotStart >= 0. && std::fabs(crossStart) <= tol)
+      || (dotEnd >= 0. && std::fabs(crossEnd) <= tol))
   {
-    return kOutside;
+    return kSurface;
   }
-  return (std::fabs(crossStart) <= tol || std::fabs(crossEnd) <= tol) ? kSurface : kInside;
+  const G4double dPhi = endPhi - startPhi;
+  const G4bool shortSection = (dPhi > 0.5 * CLHEP::pi && dPhi < 1.5 * CLHEP::pi)
+                                ? (cStart * sEnd - sStart * cEnd >= 0.)
+                                : (dPhi <= CLHEP::pi);
+  const G4bool inside =
+    shortSection ? (crossStart >= 0. && crossEnd >= 0.) : (crossStart >= 0. || crossEnd >= 0.);
+  return inside ? kInside : kOutside;
 }
 
 inline G4double G4VCSGfaceted::DistanceToPhiBoundary(G4bool phiIsOpen, G4double sStart,
@@ -538,21 +545,40 @@ inline G4double G4VCSGfaceted::DistanceToPhiBoundary(G4bool phiIsOpen, G4double 
   {
     return kInfinity;
   }
-  const G4double dStart = std::fabs(cStart * p.y() - sStart * p.x());
-  const G4double dEnd = std::fabs(p.x() * sEnd - p.y() * cEnd);
-  if (dStart <= dEnd)
+  const G4double dotStart = p.x() * cStart + p.y() * sStart;
+  const G4double dotEnd = p.x() * cEnd + p.y() * sEnd;
+  const G4double rho = (dotStart < 0. || dotEnd < 0.) ? p.perp() : 0.;
+  const G4double dStart = dotStart >= 0. ? std::fabs(cStart * p.y() - sStart * p.x()) : rho;
+  const G4double dEnd = dotEnd >= 0. ? std::fabs(p.x() * sEnd - p.y() * cEnd) : rho;
+  if (normal != nullptr)
   {
-    if (normal != nullptr)
+    const G4double tol = 0.5 * kCarTolerance;
+    if ((dStart <= tol && dEnd <= tol) || dStart == dEnd)
+    {
+      const G4ThreeVector nSum(sStart - sEnd, cEnd - cStart, 0.);
+      const G4ThreeVector uSum(cStart + cEnd, sStart + sEnd, 0.);
+      const G4double nMag2 = nSum.mag2();
+      const G4double uMag2 = uSum.mag2();
+      if (nMag2 >= uMag2)
+      {
+        *normal = nSum / std::sqrt(nMag2);
+      }
+      else
+      {
+        const G4double sign = (cStart * sEnd - sStart * cEnd < 0.) ? 1. : -1.;
+        *normal = (sign / std::sqrt(uMag2)) * uSum;
+      }
+    }
+    else if (dStart < dEnd)
     {
       normal->set(sStart, -cStart, 0.);
     }
-    return dStart;
+    else
+    {
+      normal->set(-sEnd, cEnd, 0.);
+    }
   }
-  if (normal != nullptr)
-  {
-    normal->set(-sEnd, cEnd, 0.);
-  }
-  return dEnd;
+  return std::min(dStart, dEnd);
 }
 
 template<typename Visit>

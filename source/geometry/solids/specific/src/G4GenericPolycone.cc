@@ -431,7 +431,7 @@ G4double G4GenericPolycone::DistanceToIn(const G4ThreeVector& p) const
     return DistanceToRZ(p, false);
   }
   const EInside phi = PhiState(p);
-  if (phi != kOutside)
+  if (phi == kInside)
   {
     return DistanceToRZ(p, false);
   }
@@ -440,7 +440,7 @@ G4double G4GenericPolycone::DistanceToIn(const G4ThreeVector& p) const
     fRZConvex ? InsideRZOnly(p) : InsideRZSections(p.perp(), p.z(), fRZSection, fRZVoxel);
   if (rz != kOutside)
   {
-    return phiSafety;
+    return phi == kSurface ? 0. : phiSafety;
   }
   return std::max(DistanceToRZ(p, false), phiSafety);
 }
