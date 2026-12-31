@@ -6,6 +6,13 @@ It must **not** be used as a substitute for writing good git commit messages!
 
 -------------------------------------------------------------------------------
 
+## 2026-12-31 Tamas Almos Vami
+- G4hIonisation: use the mass of the base particle for the energy limit between
+    the low-energy model and G4BetheBlochModel, because the models are selected
+    with the scaled energy. Before, heavy charged particles used the low-energy
+    model up to relativistic velocities, which since emstand-V10-07-21 gives
+    wrong delta electrons. Particles without a base particle are unchanged.
+
 ## 2026-09-02 V.Ivanchenko (emstand-V11-04-05)
 - G4CoulombScattering - provided correct printout at initialisation (do not limit
     per particle type).
