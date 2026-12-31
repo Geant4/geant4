@@ -144,7 +144,10 @@ void G4hIonisation::InitialiseEnergyLossProcess(const G4ParticleDefinition* part
     // model limit defined for protons
     mass = part->GetPDGMass();
     ratio = electron_mass_c2 / mass;
-    eth = 2.0 * MeV * mass / proton_mass_c2;
+    // models are selected with the energy scaled to the base particle
+    const G4double limitMass =
+      (nullptr != theBaseParticle) ? theBaseParticle->GetPDGMass() : mass;
+    eth = 2.0 * MeV * limitMass / proton_mass_c2;
 
     G4EmParameters* param = G4EmParameters::Instance();
     G4double emin = param->MinKinEnergy();
